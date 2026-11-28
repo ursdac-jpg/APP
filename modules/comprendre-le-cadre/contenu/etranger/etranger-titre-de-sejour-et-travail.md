@@ -7,7 +7,7 @@ tags: [titre de séjour, autorisation de travail, droit au travail, étranger, r
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-09
+verifie_le: 2026-11-27
 lexique:
   - terme: "autorisation de travail"
     definition: "Accord donné par l'administration pour qu'une personne étrangère occupe un emploi précis, chez un employeur précis. C'est l'employeur qui la demande."
@@ -43,6 +43,7 @@ revisions:
   - "2026-11-05 : relu dans Chrome : page Service Public F15898 (vérifiée le 1er mai 2026, signalée « en cours de mise à jour » après un décret d'octobre 2026) : carte « salarié » en CDI, « travailleur temporaire » en CDD, autorisation de travail exigée, visa de long séjour valant titre de séjour pour une première admission ; Légifrance (décret 2026-308) : inscription à France Travail avec un document de séjour autorisant le travail salarié ; recherche : carte de résident, « vie privée et familiale » (avec exceptions) et « passeport talent » dispensent d'autorisation de travail ; « travailleur saisonnier », la demande faite par l'employeur « avant l'arrivée » et le récépissé n'ont pas pu être confirmés (retirés ou non relus) ; date de vérification inchangée"
   - "2026-11 : 2026-11-08 : nouveautés du 30 octobre 2026 ajoutées d'après l'actualité Service-Public du 6 novembre 2026 (délai de décision de la préfecture, changement d'employeur, chômage avec une carte travailleur temporaire, carte bleue européenne) ; texte complet du décret n° 2026-1001 du 26 octobre 2026 (Journal officiel du 29 octobre 2026) et de l'actualité Service-Public relus par Claude sur les copies collées par Denis le 2026-11-08"
   - "2026-11 : 2026-11-09 : durée et conditions de la carte « talent carte bleue européenne » ajoutées d'après la page Service-Public F16922 (vérifiée le 1er juin 2026, signalée « en cours de mise à jour » après le décret du 26 octobre 2026), page ouverte et relue le 2026-11-09 ; le montant du seuil de rémunération n'est pas recopié, il change chaque année"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : décret du 26 octobre 2026, entrée en vigueur le 30 octobre et actualité du 6 novembre 2026 confirmés sur les pages Service-Public ; la date du Journal officiel (29 octobre 2026) avait été relue le 08/11/2026 sur le texte copié par Denis ; le décret n° 2026-308 est relu sur Légifrance (copie de Denis du 27/11/2026, Journal officiel du 25 avril 2026) : l'inscription à France Travail demande un document de séjour autorisant le travail salarié"
 phrase_generale: "Le droit de travailler dépend du titre de séjour que l'on détient. Plusieurs règles ont changé récemment : les délais et les conditions se vérifient sur la fiche officielle et auprès de la préfecture."
 maj_resume: "2026-11-09 : Les nouveautés du décret du 26 octobre 2026 sont ajoutées : le délai de décision de la préfecture, le changement d’employeur et le chômage avec une carte de travailleur temporaire. La durée et les conditions de la carte « talent carte bleue européenne » sont aussi précisées."
 collecte: etranger.collecte.md

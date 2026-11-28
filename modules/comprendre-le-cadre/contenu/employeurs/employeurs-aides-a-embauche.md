@@ -7,7 +7,7 @@ tags: [aides employeur, apprentissage, alternance, Agefiph, exonérations zonée
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "aide à l'embauche d'un apprenti"
     definition: "Aide financière versée à l'employeur pour un contrat d'apprentissage, renouvelée chaque année par décret et modulée selon la taille de l'entreprise et le niveau de qualification visé."
@@ -20,6 +20,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : les deux aides (aide unique et aide exceptionnelle) sont présentées séparément, comme sur la page Service Public ; montants des entreprises de 250 salariés et plus corrigés (1 500 € bac+2, 750 € de bac+3 au master)"
   - "2026-11-03 : relu sur entreprendre.service-public.gouv.fr (actualité du 10/03/2026 et fiche vérifiée le 22/07/2026, décret n° 2026-168 du 6 mars 2026) : montants détaillés par niveau de diplôme et taille d'entreprise, aide versée au titre de la première année du contrat, contrats conclus depuis le 8 mars 2026 et commençant avant le 1er janvier 2027"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-aides-employeurs-apprentis (lue au navigateur), service-public-aide-apprentis-2026 (10/03/2026), entreprendre-aides-contrat-apprentissage (22/07/2026))"
 phrase_generale: "À côté des obligations, des aides financières existent pour certains employeurs qui embauchent, par exemple une aide pour recruter un apprenti. Leur montant, leur durée et les conditions pour en bénéficier changent souvent : avant de compter dessus, confirmez-les auprès de France Travail, de l'Urssaf ou sur les sources officielles indiquées plus bas."
 collecte: employeurs.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [DALO, droit au logement opposable, commission de médiation, logement soc
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 delai:
   - "Droits et recours | 2 mois pour contester, 4 mois pour saisir le tribunal | Votre demande de logement prioritaire (DALO) est refusée, ou reconnue sans proposition de logement | Si la commission refuse, vous avez deux mois pour contester. Si vous êtes reconnu prioritaire mais qu'aucune proposition n'arrive, vous pouvez saisir le tribunal administratif dans un délai de quatre mois."
 lexique:
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
   - "Les départements où le recours est dématérialisé"
 revisions:
   - "2026-11-04 : page Service Public F18005 relue : la commission a trois mois pour décider (six mois en outre-mer) ; le délai de trois ou six mois selon le département concerne la proposition de logement du préfet"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-dalo (08/07/2026))"
 phrase_generale: "Le droit au logement opposable est un recours de dernier ressort pour les personnes sans logement ou très mal logées quand rien n'avance : on saisit la commission de médiation de son département. Les conditions, les délais de démarche et les suites possibles changent : renseignez-vous auprès de votre mairie, d'une association ou consultez les sources officielles indiquées plus bas."
 collecte: logement.collecte.md
 ---

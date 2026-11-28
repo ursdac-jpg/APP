@@ -73,3 +73,33 @@ test('le niveau : « main » pour Denis, « assistant » pour un site testé par
   prev.annoter('employeurs', cartes, t);
   assert.deepEqual(cartes.map((c) => c.prevalidee.niveau), ['main', 'assistant']);
 });
+
+test('la base « annuaire-officiel » (structures de l’annuaire Service-Public) : niveau « assistant », libellé qui dit d’où viennent adresse et numéro', () => {
+  const v = { nom: 'N' };
+  const t = prev.ecrire('', 'lieux', [{ id: 'a', base: 'annuaire-officiel', valeurs: v }], ['a']);
+  assert.equal(prev.lire(t).lignes[0].base, 'annuaire-officiel');
+  const cartes = [{ id: 'a', valeurs: v }];
+  prev.annoter('lieux', cartes, t);
+  assert.equal(cartes[0].prevalidee.niveau, 'assistant');
+  assert.match(cartes[0].prevalidee.libelle, /annuaire officiel de l’administration/);
+});
+
+test('la base « page-lue » (page de recrutement trouvée sur le site) : niveau « assistant », libellé qui dit que l’assistant l’a lue', () => {
+  const v = { nom: 'N' };
+  const t = prev.ecrire('', 'offres', [{ id: 'a', base: 'page-lue', valeurs: v }], ['a']);
+  assert.equal(prev.lire(t).lignes[0].base, 'page-lue');
+  const cartes = [{ id: 'a', valeurs: v }];
+  prev.annoter('offres', cartes, t);
+  assert.equal(cartes[0].prevalidee.niveau, 'assistant');
+  assert.match(cartes[0].prevalidee.libelle, /ouverte et lue par l’assistant/);
+});
+
+test('la base « repertoire-officiel » : niveau « assistant », libellé qui dit que le numéro n\'est pas vérifié, relue telle quelle', () => {
+  const v = { nom: 'N' };
+  const t = prev.ecrire('', 'employeurs', [{ id: 'a', base: 'repertoire-officiel', valeurs: v }], ['a']);
+  assert.equal(prev.lire(t).lignes[0].base, 'repertoire-officiel');
+  const cartes = [{ id: 'a', valeurs: v }];
+  prev.annoter('employeurs', cartes, t);
+  assert.equal(cartes[0].prevalidee.niveau, 'assistant');
+  assert.match(cartes[0].prevalidee.libelle, /numéro non vérifié/);
+});

@@ -7,7 +7,7 @@ tags: [Agirc-Arrco, retraite complémentaire, points, valeur du point, majoratio
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "Agirc-Arrco"
     definition: "Régime de retraite complémentaire obligatoire des salariés du privé, par points : les cotisations sont converties en points, qui sont reconvertis en pension au départ."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Les règles de majoration et de rachat de points"
 revisions:
   - "2026-11-03 : relu sur Service Public : retraite complémentaire Agirc-Arrco (vérifiée le 01/11/2026) et actualité du 15/10/2026 sur la revalorisation de 1,4 % au 1er novembre 2026 ; la phrase rédigée à la première personne dans la version d'origine a été remplacée"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-agirc-arrco (01/11/2026), service-public-revalorisation-agirc-arrco (15/10/2026))"
 phrase_generale: "Dans le secteur privé, on cotise à la retraite de base de l'Assurance retraite et à la retraite complémentaire de l'Agirc-Arrco, et les pensions s'additionnent. Les taux, la valeur du point et les règles de calcul changent régulièrement : pour estimer votre pension, consultez votre espace personnel ou les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---

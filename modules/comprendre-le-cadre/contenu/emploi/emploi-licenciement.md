@@ -7,7 +7,7 @@ tags: [licenciement, motif personnel, licenciement économique, entretien préal
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "entretien préalable"
     definition: "Rendez-vous obligatoire avant tout licenciement. Vous y êtes convoqué par lettre, vous pouvez être assisté, et l'employeur vous explique ce qu'il vous reproche."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Les mesures d'accompagnement du licenciement économique"
 revisions:
   - "2026-11-04 : la page Service Public (F2839, procédure) confirme la convocation cinq jours ouvrables avant l'entretien, l'assistance par un collègue ou un conseiller, la notification deux jours ouvrables après par lettre recommandée énonçant le motif et l'absence de préavis en cas de faute grave ; la définition du motif personnel ou économique, la durée du préavis, le seuil de huit mois d'ancienneté, le droit au chômage et le délai de douze mois pour les prud'hommes n'y figurent pas (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-licenciement-motif-personnel (11/05/2026), service-public-indemnite-licenciement (20/11/2026))"
 phrase_generale: "Un licenciement met fin à un CDI à l'initiative de l'employeur, pour une cause réelle et sérieuse, selon une procédure encadrée avec un entretien préalable. Les délais, les indemnités et les droits au chômage changent régulièrement : si vous êtes concerné, demandez conseil à un syndicat ou à un conseiller, ou consultez les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---

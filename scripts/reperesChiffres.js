@@ -63,6 +63,9 @@ function reperes(texte) {
       if (m[0].length === 0) { re.lastIndex++; continue; }
       if (pris.some(function (p) { return d < p[1] && f > p[0]; })) { continue; }
       if (EXCEPTIONS.some(function (x) { return x.test(m[0]); }) && !/\d{4}/.test(m[0])) { continue; }
+      // « d'un mois à l'autre », « d'un an sur l'autre » : une tournure, jamais une durée à tenir à jour (27/11/2026 : « d'un mois à l'autre »
+      // repéré comme durée avait poussé le mot « Prime » à perdre ces mots et à recevoir une fausse ligne « Prime de fin d'année : un mois »).
+      if (r[0] === 'duree' && /^un\s/i.test(m[0]) && /^\s+(?:à|sur)\s+l['’]autre\b/i.test(t.slice(f, f + 14))) { continue; }
       pris.push([d, f]);
       sortie.push({ cat: r[0], texte: m[0], debut: d, fin: f });
     }

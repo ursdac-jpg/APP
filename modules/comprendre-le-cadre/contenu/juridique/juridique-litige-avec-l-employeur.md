@@ -7,7 +7,7 @@ tags: [conseil de prud'hommes, licenciement, salaire impayé, délais de prescri
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 delai:
   - "Droits et recours | 12 mois, 2 ans ou 3 ans pour saisir le conseil de prud'hommes | Vous avez un litige avec votre employeur | Il faut saisir le conseil de prud'hommes dans les 12 mois après un licenciement, dans les 2 ans pour un problème lié à l'exécution du contrat, et dans les 3 ans pour des salaires non payés."
 lexique:
@@ -22,6 +22,7 @@ sources:
   - code-travail-conseil-prudhommes
   - service-public-requete-prudhommes-salarie
   - legifrance-decret-2026-683-prudhommes
+  - service-public-saisir-prudhommes
 ce_qui_change_souvent:
   - "Les délais pour agir selon le type de litige"
   - "Le barème des indemnités de licenciement sans cause réelle et sérieuse"
@@ -32,6 +33,7 @@ revisions:
   - "2026-10 : pour les affaires portées devant le conseil à partir du 1er octobre 2026 (décret du 27 juillet 2026), il n'est plus nécessaire de joindre toutes ses pièces à la requête : la liste des pièces et le dernier bulletin de salaire suffisent, les pièces étant transmises ensuite à l'autre partie avant l'audience ; vérifié sur Légifrance le 2026-10-05"
   - "2026-03 : un timbre fiscal de 50 euros est exigé pour saisir le conseil de prud'hommes, sauf aide juridictionnelle"
   - "2026-11-04 : la page Code du travail numérique confirme la conciliation puis le jugement, la contribution de 50 euros pour les instances introduites depuis le 1er mars 2026 (sauf aide juridictionnelle, formulation corrigée : ce n'est pas un « timbre fiscal ») et la simplification du dépôt à partir du 1er octobre 2026 ; l'avocat non obligatoire et la durée des jugements n'y figurent pas (retirés) ; les délais de saisine et le barème avaient été confirmés le 2026-11-03 sur d'autres pages"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : les délais de 12 mois (rupture), 2 ans (exécution du contrat) et 3 ans (salaires), absents des sources citées, sont confirmés par la fiche Service-Public F2360 (vérifiée le 12/11/2026), ajoutée aux sources"
 phrase_generale: "Le conseil de prud'hommes règle les désaccords entre un salarié et son employeur : salaire non payé, licenciement jugé injustifié, contrat mal appliqué, documents non remis. Les délais pour agir et la procédure changent régulièrement : demandez conseil à un syndicat ou à un point d'accès au droit, ou consultez les sources officielles indiquées plus bas."
 collecte: juridique.collecte.md
 ---

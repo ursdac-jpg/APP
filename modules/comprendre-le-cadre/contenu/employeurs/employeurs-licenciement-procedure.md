@@ -7,7 +7,7 @@ tags: [licenciement, motif réel et sérieux, procédure, prud'hommes, employeur
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "motif réel et sérieux"
     definition: "Fait précis et vérifiable que l'employeur doit invoquer pour licencier - jamais une simple impression."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Le barème des indemnités en cas de litige"
 revisions:
   - "2026-11-04 : la page Code du travail numérique confirme la cause réelle et sérieuse à justifier, l'entretien préalable et la lettre de licenciement ; le « fait précis et vérifiable », la requalification, les indemnités supplémentaires et les indemnités de fin de contrat n'y figurent pas (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-licenciement-motif-personnel (19/09/2025), travail-emploi-procedure-licenciement (26/09/2025))"
 collecte: employeurs.collecte.md
 ---
 

@@ -7,7 +7,7 @@ tags: [école de la deuxième chance, E2C, EPIDE, sans diplôme, remise à nivea
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "école de la deuxième chance"
     definition: "Parcours individualisé de 4 à 18 mois, en alternance avec des stages, pour les 16-25 ans sans diplôme. Gratuit, avec une rémunération de stagiaire de la formation professionnelle."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Les villes où ces structures sont implantées"
 revisions:
   - "2026-11-04 : page Service Public F1190 relue : la prime de l'Épide est mensuelle et versée trois mois après la fin du parcours ; l'aspect militaire et l'uniforme ne figurent pas sur la page, retirés"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-e2c (12/06/2026), service-public-epide (01/04/2026))"
 phrase_generale: "Quitter l'école sans diplôme n'est pas une porte fermée : l'école de la deuxième chance et l'EPIDE sont des dispositifs différents pour reprendre un parcours. Les âges, les conditions d'entrée et les durées changent selon les dispositifs : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

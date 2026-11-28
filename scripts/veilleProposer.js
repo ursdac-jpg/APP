@@ -119,7 +119,7 @@ function controler(jour) {
   r.propositions.forEach(function (p) {
     if (p.erreur) { console.log('- ' + p.id + ' : ERREUR : ' + p.erreur); erreurs++; return; }
     if (p.type === 'changements') {
-      console.log('- ' + p.id + ' : ' + p.lignes.length + ' changement(s).');
+      console.log('- ' + p.id + ' : ' + p.lignes.length + ' changement(s).' + (p.deja ? ' ' + p.deja + ' autre(s) ignoré(s) : même intitulé qu\'un changement déjà publié (changer l\'intitulé pour une mise à jour).' : ''));
       p.lignes.forEach(function (l, i) {
         const pb = chg.verifierChangement(l);
         if (pb.length) { console.log('    ligne ' + (i + 1) + ' (' + (l.intitule || 'sans intitulé').slice(0, 50) + ') : à compléter : ' + pb.join(' ')); erreurs++; }
@@ -134,7 +134,7 @@ function controler(jour) {
     console.log('- ' + p.id + ' : ' + l.items.length + ' proposition(s) de fiche.');
     l.items.forEach(function (x) {
       const q = x.proposition || {};
-      console.log('    ' + (q.genre || '?') + ' ' + (q.fiche || q.titre || '') + (x.problemes && x.problemes.length ? ' : à corriger : ' + x.problemes.map(function (z) { return typeof z === 'string' ? z : (z.message || z.texte || JSON.stringify(z)); }).join(' ; ') : ' : ok'));
+      console.log('    ' + (q.genre || '?') + ' ' + (q.fiche || q.titre || '') + (x.problemes && x.problemes.length ? ' : à corriger : ' + x.problemes.map(function (z) { return typeof z === 'string' ? z : (z.message || z.texte || JSON.stringify(z)); }).join(' ; ') : ' : ok' + (x.relue ? ' (relue sans écart)' : (q.genre === 'maj' ? ' (change : ' + ((x.champsChanges || []).map(function (c) { return c.libelle || c.cle; }).concat(x.corps ? ['texte'] : []).join(', ') || 'rien de visible') + ')' : ''))));
       if (x.problemes && x.problemes.length) { erreurs++; }
       if (q.genre !== 'brut' && dejaEcarte('fiche', q)) { erreurs++; }
     });

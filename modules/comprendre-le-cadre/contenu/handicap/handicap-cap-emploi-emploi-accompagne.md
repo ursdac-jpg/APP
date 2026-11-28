@@ -7,7 +7,7 @@ tags: [Cap emploi, emploi accompagné, travailleur handicapé, référent, maint
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "Cap emploi"
     definition: "Réseau départemental qui accompagne les personnes ayant une reconnaissance de travailleur handicapé, vers l'emploi et pour se maintenir en poste. Il travaille en lien avec France Travail."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Les conditions d'entrée dans l'emploi accompagné"
 revisions:
   - "2026-11-04 : l'orientation vers l'emploi accompagné (demande à la MDPH, préconisation par Cap emploi, France Travail, l'employeur ou la mission locale) est confirmée ; la présence « dans chaque département » de Cap emploi n'est pas sur la page (retirée) ; le lien avec l'employeur est assuré par la plateforme"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-cap-emploi (lue au navigateur), service-public-emploi-accompagne (12/01/2026))"
 collecte: handicap.collecte.md
 ---
 

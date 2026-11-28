@@ -7,7 +7,7 @@ tags: [OFII, contrat d'intégration républicaine, CIR, formation linguistique, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "OFII"
     definition: "Office français de l'immigration et de l'intégration : l'établissement public qui organise l'accueil des personnes étrangères, dont le contrat d'intégration républicaine et ses formations."
@@ -31,6 +31,7 @@ revisions:
   - "2026-09-06 : les pages immigration.interieur.gouv.fr sur la formation linguistique du CIR renvoient une erreur 404 (rubrique Intégration réorganisée) ; sources repointées vers service-public (F17048) et l'OFII. À vérifier en relecture : les évolutions du parcours d'intégration au 1er janvier 2026 (heures, niveau visé)."
   - "2026-09-08 : vérification sur service-public (F17048, page vérifiée le 26 juin 2026) et l'arrêté du 22 juillet 2025. La formation du CIR vise désormais le niveau A2 (au lieu de A1) ; durée jusqu'à 600 heures ; formation à distance sur plateforme en ligne confirmée. Ajout du fait nouveau : depuis le 1er janvier 2026, le niveau de français est une condition pour un premier titre pluriannuel (A2) ou une première carte de résident (B1). La formation complémentaire d'environ 100 heures vers le B1 n'est plus détaillée sur service-public : formulation assouplie."
   - "2026-11-04 : la gratuité de la formation et les parcours de perfectionnement vers le B1 ne figurent pas sur les pages relues (retirés) ; durée, niveau A2 visé et modalités relus"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-contrat-integration-republicaine (26/06/2026), ofii-accueil-integration (lue au navigateur))"
 phrase_generale: "Le contrat d'intégration républicaine signé avec l'OFII comprend une formation civique et, si le niveau de français le demande, une formation de langue. Le nombre d'heures, le niveau à atteindre et les règles de prescription peuvent changer : renseignez-vous auprès de l'OFII ou consultez les sources officielles indiquées plus bas."
 collecte: francais.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [contrat d'engagement, France Travail, obligations, sanctions, offre raiso
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "contrat d'engagement"
     definition: "Document signé avec l'organisme qui vous accompagne, qui fixe votre projet, un plan d'action et les actions à réaliser. Il remplace les anciens contrats depuis 2025."
@@ -30,6 +30,7 @@ ce_qui_change_souvent:
 revisions:
   - "2025-06 : nouveau barème de sanctions (suspension-remobilisation puis suppression), décret n° 2025-478 du 30 mai 2025"
   - "2026-11-04 : la page Service Public (F14926) confirme le délai de trente jours au plus tard, l'actualisation mensuelle de la situation, l'actualisation périodique du contrat et la suppression de l'allocation avec radiation après le refus de deux offres raisonnables ; les ateliers et immersions, les heures d'activité et leurs réductions, la suspension avec versement après coup n'y figurent pas (retirés) ; « depuis 2025 » ne concerne que les bénéficiaires du RSA"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-contrat-engagement (17/08/2026), francetravail-contrat-engagement, travail-emploi-bareme-sanctions (lue au navigateur))"
 phrase_generale: "Dès l'inscription à France Travail, un contrat d'engagement est élaboré avec la structure qui vous accompagne : il contient un point sur votre situation, l'emploi recherché, un plan d'action et des actions concrètes. Les délais, les obligations et les conséquences d'un manquement peuvent évoluer : avant de signer, confirmez-les auprès de la structure qui vous accompagne ou sur les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---

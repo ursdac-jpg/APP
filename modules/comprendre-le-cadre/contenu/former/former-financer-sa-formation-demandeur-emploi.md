@@ -7,7 +7,7 @@ tags: [aide individuelle à la formation, action de formation conventionnée, pr
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "action de formation conventionnée"
     definition: "Formation achetée par France Travail sur un métier qui recrute. Le demandeur d'emploi qui y entre n'a rien à payer."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
   - "L'offre du programme régional de formation"
 revisions:
   - "2026-11-04 : la participation de 150 euros et le montant plus élevé à partir de vingt-six ans ne figurent pas sur la page relue (retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-formation-demandeur-emploi (30/01/2026), francetravail-cpf-aif-poec)"
 collecte: former.collecte.md
 ---
 

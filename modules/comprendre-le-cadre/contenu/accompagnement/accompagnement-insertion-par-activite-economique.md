@@ -7,7 +7,7 @@ tags: [insertion par l'activité économique, IAE, entreprise d'insertion, chant
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "insertion par l'activité économique"
     definition: "Dispositif qui permet à des personnes très éloignées de l'emploi de travailler dans une structure dédiée, avec un contrat, un salaire et un accompagnement, pour rebondir vers un emploi durable."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
   - "Les modalités d'entrée (auto-candidature, prescripteurs habilités)"
 revisions:
   - "2026-11-04 : la page Service Public cite les moins de 26 ans et les plus de 50 ans comme critères complémentaires à cumuler ; durée minimale de quatre mois, plafond de deux ans en principe et CDI à partir de 57 ans confirmés ; le lien entre le CDDI et les quatre mois est une déduction de la page"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-iae (16/10/2026), plateforme-inclusion-emplois (non ouverte : site bloqué))"
 phrase_generale: "L'insertion par l'activité économique permet de reprendre un travail dans une structure spéciale, avec un vrai contrat, un salaire et un accompagnateur, quand on est très éloigné de l'emploi. Les publics concernés, la durée des contrats et les conditions d'entrée changent : renseignez-vous auprès d'un conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [pension d'invalidité, CPAM, MSA, catégories 1 2 3, arrêt de travail]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "pension d'invalidité"
     definition: "Revenu de remplacement versé par la CPAM ou la MSA à une personne dont la capacité de travail est fortement réduite par une maladie ou un accident non professionnel."
@@ -21,6 +21,8 @@ sources:
 ce_qui_change_souvent:
   - "Les montants de la pension par catégorie (revalorisés chaque année)"
 phrase_generale: "La pension d'invalidité est un revenu de remplacement versé à une personne dont la capacité de travail est fortement réduite par une maladie ou un accident d'origine non professionnelle. Les critères, les montants et les démarches changent régulièrement : renseignez-vous auprès de votre caisse d'assurance maladie ou consultez les sources officielles indiquées plus bas."
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (ameli-demander-pension-invalidite, ameli-entree-invalidite)"
 collecte: handicap.collecte.md
 ---
 

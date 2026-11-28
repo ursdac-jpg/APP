@@ -1018,9 +1018,24 @@ test('mtOffreDeLEmployeur : le bouton « Ses offres publiées » n\'existe que s
 
 test('une seule source : une fiche d\'employeur dont la page est dans offres.txt ne garde pas une autre adresse dans sa colonne « page de recrutement »', () => {
   L.mtParserEmployeurs(texteEmployeurs).lignes.forEach((e) => {
-    const o = offresReelles.filter((x) => x.employeur === e.id)[0];
+    const o = offresReelles.filter((x) => L.mtEmployeursDeLOffre(x).indexOf(e.id) !== -1)[0];
     if (e.recrutement && o) { assert.equal(e.recrutement, o.page, e.id); }
   });
+});
+
+test('une page d\'offres partagée par plusieurs fiches (page d\'un groupe) : une seule ligne, chaque fiche y retrouve son bouton « Ses offres publiées »', () => {
+  const o = L.mtParserOffres('acc | employeur | Accor | hotellerie-restauration | national | https://careers.accor.com/ | ibis, mercure,novotel | s | 2026-10-12 | |').lignes;
+  assert.deepEqual(L.mtEmployeursDeLOffre(o[0]), ['ibis', 'mercure', 'novotel']);
+  assert.equal(L.mtOffreDeLEmployeur(o, 'mercure', '2026-10-17').id, 'acc');
+  assert.equal(L.mtOffreDeLEmployeur(o, 'novotel', '2026-10-17').id, 'acc');
+  assert.equal(L.mtOffreDeLEmployeur(o, 'merc', '2026-10-17'), null);
+  assert.deepEqual(L.mtEmployeursDeLOffre({ employeur: '' }), []);
+  const ctxE = Object.assign({}, ctx, { employeurs: ['ibis', 'mercure'] });
+  assert.deepEqual(L.mtVerifierOffres('acc | employeur | Accor | hotellerie-restauration | national | https://careers.accor.com/ | ibis,mercure | s | 2026-10-12 | |', ctxE), []);
+  const e1 = L.mtVerifierOffres('acc | employeur | Accor | hotellerie-restauration | national | https://careers.accor.com/ | ibis,inconnu | s | 2026-10-12 | |', ctxE);
+  assert.ok(e1.some((m) => m.indexOf('fiche d’employeur inconnue : inconnu') !== -1), JSON.stringify(e1));
+  const e2 = L.mtVerifierOffres('acc | employeur | Accor | hotellerie-restauration | national | https://careers.accor.com/ | ibis,ibis | s | 2026-10-12 | |', ctxE);
+  assert.ok(e2.some((m) => m.indexOf('nommée deux fois') !== -1), JSON.stringify(e2));
 });
 
 test('mtRechercherOffres : « offres » ou « recrutement » propose la rubrique, le nom d\'un employeur de la liste aussi, jamais une page masquée ni d\'un autre département', () => {
@@ -1132,6 +1147,31 @@ test('mtVerifierEmployeurs : la marque « Via prospection » est contrôlée (fo
 
 test('contenu/employeurs.txt : aucune fiche ne mentionne la prospection ailleurs qu\'au début de sa source', () => {
   L.mtParserEmployeurs(texteEmployeurs).lignes.forEach((e) => { if (/prospection/i.test(e.source)) { assert.equal(L.mtViaProspection(e), true, e.id); } });
+});
+
+// ---------- marque « Petit employeur local » (chantier docs/CHANTIER_RECENSEMENT_PAR_COMMUNE.md) ----------
+
+const lignePetit = (source, nature, site) => ['petit-a', nature || 'local', 'Exemple Petit A', 'commerce-vente', 'Bergerac:1 rue A', '', site || '', '', 'spontanee', source, ''].join(' | ');
+
+test('mtPetitEmployeur : seule la forme exacte « Petit employeur local ; » au début de la source compte', () => {
+  assert.equal(L.mtPetitEmployeur({ source: 'Petit employeur local ; répertoire officiel des entreprises' }), true);
+  assert.equal(L.mtPetitEmployeur({ source: '  Petit employeur local ; Sirene' }), true);
+  ['petit employeur local ; Sirene', 'Petit employeur local', 'Sirene ; Petit employeur local ;', '', undefined].forEach((s) => assert.equal(L.mtPetitEmployeur({ source: s }), false, String(s)));
+  assert.equal(L.mtPetitEmployeur(null), false);
+});
+
+test('mtVerifierEmployeurs : la marque « Petit employeur local » est contrôlée (forme exacte, employeur local, sans site)', () => {
+  assert.deepEqual(L.mtVerifierEmployeurs(lignePetit('Petit employeur local ; répertoire officiel des entreprises'), ctx), []);
+  const refus = (ligne, morceau) => { const e = L.mtVerifierEmployeurs(ligne, ctx); assert.ok(e.some((m) => m.indexOf(morceau) !== -1), 'attendu « ' + morceau + ' », obtenu : ' + JSON.stringify(e)); };
+  refus(lignePetit('petit employeur local ; Sirene'), 'Petit employeur local ;');
+  refus(lignePetit('Sirene ; Petit employeur local ;'), 'Petit employeur local ;');
+  refus(lignePetit('Petit employeur local ; Sirene', 'enseigne'), 'employeur local (nature');
+  refus(lignePetit('Petit employeur local ; Sirene', 'local', 'https://exemple.fr'), 'ni site');
+});
+
+test('une fiche « Petit employeur local » reste dans les listes habituelles (pas de rubrique à part)', () => {
+  const liste = L.mtParserEmployeurs(base + '\n' + lignePetit('Petit employeur local ; Sirene')).lignes;
+  assert.deepEqual(L.mtSeparerProspection(liste).normaux.map((e) => e.id), ['x1', 'petit-a']);
 });
 
 test('message « agences nombreuses » : seulement une enseigne de banque, assurance ou immobilier', () => {

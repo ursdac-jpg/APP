@@ -7,7 +7,7 @@ tags: [travail en détention, contrat d'emploi pénitentiaire, acte d'engagement
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "contrat d'emploi pénitentiaire"
     definition: "Contrat signé depuis mai 2022 par une personne détenue qui travaille. Il fixe la rémunération minimale, la durée de travail et l'emploi du temps, et remplace l'ancien acte d'engagement."
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
 revisions:
   - "2022-05 : le contrat d'emploi pénitentiaire remplace l'acte d'engagement"
   - "2026-11-04 : la page du ministère de la Justice date les droits du 1er mai 2022 ; les accidents du travail et le congé maternité n'y figurent pas (retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (justice-gouv-travail-detention (12/05/2023), atigip-travail-penitentiaire)"
 phrase_generale: "Travailler ou se former pendant la détention construit une expérience, des droits, et pèse dans une demande d'aménagement de peine, avec un contrat d'emploi pénitentiaire pour les personnes qui travaillent. Les conditions, les rémunérations et les droits associés changent régulièrement : renseignez-vous auprès du service pénitentiaire d'insertion et de probation ou consultez les sources officielles indiquées plus bas."
 collecte: justice.collecte.md
 ---

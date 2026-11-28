@@ -7,7 +7,7 @@ tags: [congé supplémentaire de naissance, naissance, adoption, congé parental
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-16
+verifie_le: 2026-11-27
 delai:
   - "Famille et enfants | 9 mois au plus tard | Un enfant est né ou arrivé dans votre foyer | Le congé supplémentaire de naissance doit commencer au plus tard 9 mois après la naissance ou l'arrivée de l'enfant."
 lexique:
@@ -30,6 +30,7 @@ revisions:
   - "2026-11-03 : fiche créée d'après la page de Service Public « Congé supplémentaire de naissance d'un salarié du secteur privé » (vérifiée le 03/06/2026, ouverte le 03/11/2026) et l'actualité « Entrée en vigueur du congé supplémentaire de naissance » (publiée le 03/06/2026, mise à jour le 23/06/2026). Le dispositif est récent et a été précisé par plusieurs décrets du 30 mai 2026 : à relire régulièrement"
   - "2026-11 : 2026-11-15 : COMPLÉMENT d'après la page Caf « Tout savoir sur le congé supplémentaire de naissance » (09/11/2026), relevée par ChatGPT ; page relue et vérifiée le 16/11/2026 (ligne suivante), compléments repris dans la fiche"
   - "2026-11 : 2026-11-16 : page Caf « Tout savoir sur le congé supplémentaire de naissance » (09/11/2026) ouverte et relue, foire aux questions comprise : à signaler à la Caf depuis l'espace personnel, déclaration trimestrielle de ressources, indemnités prises en compte pour le RSA, la prime d'activité, l'AAH et les aides au logement, trop-perçu en cas d'oubli, prime à la naissance non touchée, allocations de présence parentale et de proche aidant ajoutées aux cumuls interdits, délai de 9 mois prolongé en cas de naissance multiple"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-conge-supplementaire-naissance (03/06/2026), service-public-conge-supplementaire-naissance-modalites (03/06/2026), caf-conge-supplementaire-de-naissance)"
 phrase_generale: "Un congé supplémentaire de naissance, indemnisé, peut s'ajouter aux congés existants après l'arrivée d'un enfant ; c'est un droit personnel de chaque parent. Sa durée, son indemnisation et les démarches sont récents et peuvent évoluer : confirmez-les auprès de votre employeur, de votre caisse ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-11-16 : La fiche précise comment le signaler à la Caf depuis votre espace personnel, la déclaration trimestrielle de ressources, et les indemnités du congé prises en compte pour le RSA, la prime d’activité, l’AAH et les aides au logement. La liste des allocations qui ne se cumulent pas avec ce congé s’allonge : l’allocation de présence parentale et celle de proche aidant s’y ajoutent. Le délai de 9 mois est prolongé en cas de naissance multiple."
 collecte: garde.collecte.md

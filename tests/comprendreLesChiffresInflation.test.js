@@ -50,10 +50,10 @@ test('données : chaque poste affiché existe pour le mois, le mois d\'avant et 
 
 test('phrase sous le chiffre : le rythme comparé au mois d\'avant et à l\'an dernier, sans jamais se tromper de sens', () => {
   const faire = (l, p, a) => { const x = clone(I); x.dernier.sur_un_an = l; x.precedent.sur_un_an = p; x.il_y_a_un_an.sur_un_an = a; return M._comprendreLesChiffresInflationPhrase(x); };
-  assert.equal(faire(3.4, 3.1, 0.9), 'Sur un an, les prix montent plus vite qu’en septembre et plus vite qu’il y a un an.');
-  assert.equal(faire(2.0, 2.5, 4.0), 'Sur un an, les prix montent moins vite qu’en septembre et moins vite qu’il y a un an.');
-  assert.equal(faire(2.0, 1.5, 4.0), 'Sur un an, les prix montent plus vite qu’en septembre, mais moins vite qu’il y a un an.');
-  assert.equal(faire(2.0, 2.0, 2.0), 'Sur un an, les prix montent au même rythme qu’en septembre et au même rythme qu’il y a un an.');
+  assert.equal(faire(3.4, 3.1, 0.9), 'Sur un an, les prix montent plus vite qu’en octobre et plus vite qu’il y a un an.');
+  assert.equal(faire(2.0, 2.5, 4.0), 'Sur un an, les prix montent moins vite qu’en octobre et moins vite qu’il y a un an.');
+  assert.equal(faire(2.0, 1.5, 4.0), 'Sur un an, les prix montent plus vite qu’en octobre, mais moins vite qu’il y a un an.');
+  assert.equal(faire(2.0, 2.0, 2.0), 'Sur un an, les prix montent au même rythme qu’en octobre et au même rythme qu’il y a un an.');
   assert.equal(faire(-0.4, 0.2, 1.0), 'Sur un an, les prix baissent.');
 });
 
@@ -63,7 +63,7 @@ test('carte : tous les postes, flèches rouge et verte avec leur mot, sous-poste
   assert.equal((h.match(/<tr( class="sous")?><td class="nom">/g) || []).length, 8, 'huit lignes');
   assert.equal((h.match(/<tr class="sous">/g) || []).length, 2, 'deux sous-postes');
   assert.ok(h.includes('comprendre-les-chiffres-sens-fl--hausse') && h.includes('comprendre-les-chiffres-sens-fl--baisse') && h.includes('comprendre-les-chiffres-sens-fl--stable'));
-  assert.ok(h.includes('comprendre-les-chiffres-sens--hausse'), 'pastille du chiffre principal en rouge');
+  assert.ok(h.includes('comprendre-les-chiffres-sens--baisse'), 'pastille du chiffre principal : le rythme ralentit (2,9 % après 3,4 %)');
   // le mot accompagne toujours la flèche
   (h.match(/<span class="comprendre-les-chiffres-sens-fl[^>]*>[^<]*<\/span>/g) || []).forEach((t) => assert.match(t, /en hausse|en baisse|stable/));
   // chaque chiffre porte sa source ; aucun tiret long
@@ -71,8 +71,8 @@ test('carte : tous les postes, flèches rouge et verte avec leur mot, sous-poste
   assert.ok(chiffres.length >= 30);
   assert.equal(chiffres.length, sources.length);
   assert.ok(!new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']').test(h));
-  assert.ok(h.includes('Il y a un an (octobre 2025)'));
-  assert.ok(h.includes('8,0 %') && h.includes('-2,2 %'), 'produits frais : octobre 2026 et octobre 2025');
+  assert.ok(h.includes('Il y a un an (novembre 2025)'));
+  assert.ok(h.includes('9,4 %') && h.includes('-2,8 %'), 'produits frais : novembre 2026 et novembre 2025');
 });
 
 test('carte : le suivi dans le temps propose 12 mois, 5 ans et depuis janvier 2017, un graphique chacun', () => {
@@ -92,11 +92,11 @@ test('carte : une série qui ne finit pas au bon mois (ou trop courte) ne montre
   assert.ok(!M._comprendreLesChiffresRenduCarteInflation(court, ETAT).includes('inflation-graphe'));
   const sans = clone(D); delete sans.inflation.serie_sur_un_an;
   const h = M._comprendreLesChiffresRenduCarteInflation(sans, ETAT);
-  assert.ok(!h.includes('inflation-graphe') && h.includes('3,4 %'));
+  assert.ok(!h.includes('inflation-graphe') && h.includes('2,9 %'));
 });
 
 test('carte : sans « il y a un an » ni mois d\'avant par poste, la carte reste lisible', () => {
   const x = clone(D); delete x.inflation.il_y_a_un_an;
   const h = M._comprendreLesChiffresRenduCarteInflation(x, ETAT);
-  assert.ok(h.includes('Ensemble des prix') && !h.includes('Il y a un an (octobre'));
+  assert.ok(h.includes('Ensemble des prix') && !h.includes('Il y a un an (novembre'));
 });

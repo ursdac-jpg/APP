@@ -7,7 +7,7 @@ tags: [VAE, validation des acquis de l'expérience, diplôme, France VAE, jury, 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "validation des acquis de l'expérience"
     definition: "Procédure qui permet d'obtenir tout ou partie d'un diplôme, d'un titre ou d'un certificat reconnu grâce à son expérience, sans repasser par la formation."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page Service Public confirme l'absence de durée minimale, le congé de quarante-huit heures par session et la demande trente jours avant ; la mention « réforme de 2023-2024 » n'y figure pas (retirée)"
   - "2023-2024 : suppression de la condition d'un an d'expérience minimale, portail unique France VAE"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-vae (13/08/2026), france-vae)"
 phrase_generale: "La validation des acquis de l'expérience permet d'obtenir un diplôme, un titre ou un certificat grâce à ce que vous avez appris en travaillant, sans repasser toute la formation. Les conditions de durée d'expérience, les étapes et les financements changent régulièrement : renseignez-vous auprès d'un conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: former.collecte.md
 ---

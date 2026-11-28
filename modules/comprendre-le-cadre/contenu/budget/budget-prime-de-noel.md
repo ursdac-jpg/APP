@@ -7,7 +7,7 @@ tags: [prime de Noël, prime de fin d'année, RSA, ASS, AER, Caf, décembre, aid
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-16
+verifie_le: 2026-11-27
 lexique:
   - terme: "prime de Noël"
     definition: "Aide exceptionnelle versée une seule fois par foyer, en fin d'année, à certaines personnes qui touchent le RSA, l'allocation de solidarité spécifique ou l'allocation équivalent retraite."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-15 : fiche créée d'après la page Caf « Prime de Noël » (actualité du 10/11/2026), relevée par ChatGPT ; page relue et vérifiée le 16/11/2026 (ligne suivante), montants ajoutés"
   - "2026-11 : 2026-11-16 : page ouverte et relue en entier : concernés si RSA, ASS ou AER perçus en novembre ou en décembre 2026, versement à partir du 15 décembre 2026 (janvier 2027 si le droit commence en décembre), montants ajoutés (RSA selon la situation familiale, ASS ou AER seules, Mayotte), aide non imposable, versement toujours annoncé sous réserve de la parution du décret"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (caf-prime-de-noel)"
 phrase_generale: "Une aide exceptionnelle de fin d'année, la prime de Noël, est versée chaque année par la Caf à certaines personnes qui touchent le RSA, l'ASS ou l'AER, sans démarche à faire. La date et les montants dépendent d'un décret et de la composition du foyer : consultez la page de la Caf indiquée plus bas."
 collecte: budget.collecte.md
 ---

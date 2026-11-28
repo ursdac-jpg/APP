@@ -7,7 +7,7 @@ tags: [permis, points, suspension, annulation, invalidation, stage de récupéra
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "stage de récupération de points"
     definition: "Stage de deux jours agréé par la préfecture qui permet de récupérer jusqu'à 4 points, une fois par an au maximum."
@@ -27,6 +27,7 @@ ce_qui_change_souvent:
   - "Les délais avant de pouvoir repasser le permis"
 revisions:
   - "2026-11-04 : la page Service Public (F14208) confirme 12 points (6 en permis probatoire), le stage (jusqu'à 4 points, un par an, deux jours, environ 200 euros) et la fin du droit de conduire en cas d'invalidation ; la lettre 48SI (la page cite 48N), les délais de récupération, le délai de six mois et la visite médicale n'y figurent pas (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-stage-recuperation-points (27/02/2026), service-public-permis-invalide-solde-points-nul (19/06/2026))"
 phrase_generale: "Le permis fonctionne avec un capital de points, qui peuvent revenir avec le temps si l'on ne commet pas de nouvelle infraction ; un permis suspendu ou annulé suit d'autres règles. Les délais et les démarches dépendent de votre situation : renseignez-vous auprès de votre préfecture ou consultez les sources officielles indiquées plus bas."
 collecte: mobilite.collecte.md
 ---

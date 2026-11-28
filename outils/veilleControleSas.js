@@ -23,6 +23,27 @@ const JOURS_ENTRE_TESTS = 30;
 const RE_PROTECTION_ROBOTS = /^https?:\/\/[^/]*(perfdrive|radware|captcha|datadome|px-cdn|perimeterx|challenges?\.cloudflare|incapsula|imperva|sucuri)/i;
 const FICHIERS_CONTROLABLES ={ sas: ['employeurs', 'lieux', 'offres'], registre: ['employeurs', 'lieux', 'offres'] };
 
+// Petit employeur local (brique B.82) : pas de site à lire. Le contrôle demande au répertoire officiel des entreprises si l'établissement (SIRET écrit dans la source
+// par le recensement par commune) est toujours ouvert. Seule cette adresse publique est interrogée ; rien n'est écrit.
+const RE_PETIT_EMPLOYEUR = /^Petit employeur local ;/;
+const RE_SIRET = /SIRET (\d{14})/;
+const URL_REPERTOIRE = 'https://recherche-entreprises.api.gouv.fr/search?per_page=5&q=';
+function petitEmployeur(v) { return RE_PETIT_EMPLOYEUR.test(String((v && v.source) || '').trim()); }
+function siretDe(v) { const m = String((v && v.source) || '').match(RE_SIRET); return m ? m[1] : ''; }
+// Rend { etat: 'ouvert' | 'ferme' | 'introuvable' | 'sans-reponse', url } (url : la page publique de l'établissement, à ouvrir à la main).
+async function lireRepertoire(siret, appeler) {
+  const url = 'https://annuaire-entreprises.data.gouv.fr/etablissement/' + siret;
+  try {
+    const r = await (appeler || fetch)(URL_REPERTOIRE + siret, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) { return { etat: 'sans-reponse', url: url }; }
+    const j = await r.json();
+    let trouve = null;
+    (j.results || []).forEach(function (u) { (u.matching_etablissements || []).forEach(function (e) { if (e.siret === siret) { trouve = e; } }); });
+    if (!trouve) { return { etat: 'introuvable', url: url }; }
+    return { etat: trouve.etat_administratif === 'A' ? 'ouvert' : 'ferme', url: url };
+  } catch (e) { return { etat: 'sans-reponse', url: url }; }
+}
+
 function adresseHttps(v) { const s = String(v || '').trim(); return /^https:\/\/\S+$/.test(s) ? s : ''; }
 
 // Les adresses et les numéros à vérifier d'une carte (ligne rendue par depot.listerSas(fichier) ou depot.listerTerritoire(fichier)).
@@ -33,7 +54,7 @@ function tachesDeCarte(l, fichier) {
   const etabs = l.etabs || [], numeros = [];
   if (String(v.telephone || '').trim()) { numeros.push(String(v.telephone).trim()); }
   etabs.forEach(function (e) { if (e.telephone && numeros.indexOf(e.telephone) === -1) { numeros.push(e.telephone); } });
-  return { id: l.id, nom: v.nom || l.nom || '', commune: etabs.length ? etabs[0].commune : '', site: adresseHttps(v.site), recrutement: adresseHttps(v.recrutement), numeros: numeros };
+  return { id: l.id, nom: v.nom || l.nom || '', commune: etabs.length ? etabs[0].commune : '', site: adresseHttps(v.site), recrutement: adresseHttps(v.recrutement), numeros: numeros, siret: petitEmployeur(v) ? siretDe(v) : '' };
 }
 
 // Le verdict d'une carte, avec son motif. Jamais une décision : un indice pour trier.
@@ -42,6 +63,8 @@ function tachesDeCarte(l, fichier) {
 //   main    : le site ne peut pas être confirmé (sans site, introuvable, refuse les robots, sans réponse, mène ailleurs, nom non retrouvé).
 // Rend { verdict, motif }.
 function verdictDe(r) {
+  // Petit employeur local : le verdict vient du répertoire officiel (ouvert = confirmé ; fermé = à traiter ; sinon à regarder à la main).
+  if (r.repertoire) { return r.repertoire.etat === 'ouvert' ? { verdict: 'complet', motif: '' } : (r.repertoire.etat === 'ferme' ? { verdict: 'main', motif: 'ferme-repertoire' } : { verdict: 'main', motif: 'repertoire-incertain' }); }
   const s = r.site;
   if (!s || !s.url) { return { verdict: 'main', motif: 'sans-site' }; }
   if (s.etat === 'absente') { return { verdict: 'main', motif: 'introuvable' }; }
@@ -59,7 +82,9 @@ function verdictDe(r) {
 function resume(r) {
   if (!r) { return null; }
   const nums = r.numeros || [];
-  return { date: r.date || '', verdict: r.verdict || '', motif: r.motif || '', site: r.site ? r.site.etat : '', recrutement: r.recrutement ? r.recrutement.etat : '', numeros: nums.filter(function (n) { return n.trouve; }).length + '/' + nums.length };
+  const res = { date: r.date || '', verdict: r.verdict || '', motif: r.motif || '', site: r.site ? r.site.etat : '', recrutement: r.recrutement ? r.recrutement.etat : '', numeros: nums.filter(function (n) { return n.trouve; }).length + '/' + nums.length };
+  if (r.repertoire) { res.repertoire = r.repertoire.etat; }   // petit employeur local : ce que disait le répertoire officiel la fois précédente
+  return res;
 }
 
 function creerControleSas(racine, depot, options) {
@@ -100,7 +125,11 @@ function creerControleSas(racine, depot, options) {
         const sortie = { date: date, nom: c.nom || '' };
         const numerosTrouves = {};
         c.numeros.forEach(function (n) { numerosTrouves[n] = false; });
-        if (!c.site) { sortie.site = { url: '', etat: 'absente', detail: 'La carte n\'a pas de site : cherchez-le avec « Chercher le site sur le web ».' }; }
+        if (c.siret) {
+          sortie.repertoire = await lireRepertoire(c.siret, opt.fetch);
+          sortie.site = { url: '', etat: 'absente', detail: 'Petit employeur local : pas de site, contrôle par le répertoire officiel des entreprises.' };
+        }
+        else if (!c.site) { sortie.site = { url: '', etat: 'absente', detail: 'La carte n\'a pas de site : cherchez-le avec « Chercher le site sur le web ».' }; }
         else {
           const s = await lireUneFois(c.site, cache), p = controle.preuvesDePage(s.page, c);
           sortie.site = { url: c.site, etat: s.etat, detail: s.detail, finale: s.finale || '', pagesContact: s.pagesContact || [], recrutementTrouve: s.recrutementTrouve || [] };
@@ -174,7 +203,7 @@ function creerControleSas(racine, depot, options) {
     if (!r.ok) { mensuel.enCours = false; return r; }
     return { ok: true, fiches: etapes.reduce(function (n, e) { return n + e.ids.length; }, 0) };
   }
-  const MOTIFS_A_TRAITER = ['introuvable', 'ailleurs'];
+  const MOTIFS_A_TRAITER = ['introuvable', 'ailleurs', 'ferme-repertoire'];
   // Une adresse à traiter : disparue ou menant ailleurs. Une page de protection contre les robots (le site refuse d'être lu) n'est pas une adresse disparue : elle reste « à ouvrir à la main ».
   function problemeDuTest(x) { return MOTIFS_A_TRAITER.indexOf(x.motif) !== -1 && !(x.motif === 'ailleurs' && RE_PROTECTION_ROBOTS.test((x.site && x.site.finale) || '')); }
   function champAdresse(fichier) { return fichier === 'offres' ? 'page' : 'site'; }
@@ -286,7 +315,7 @@ function creerControleSas(racine, depot, options) {
           const corrigee = testee !== actuelle, finaleTestee = (x.site && x.site.finale) || '', gd = gardees[fichier + ':' + l.id];
           const gardee = !corrigee && x.motif === 'ailleurs' && gd && gd.url === testee && gd.finale === finaleTestee;
           if (gardee) { r.gardees++; }
-          r.problemes.push({ id: l.id, nom: (l.valeurs && l.valeurs.nom) || l.nom || l.id, motif: x.motif, url: testee, finale: finaleTestee, etat: corrigee ? 'corrigee' : (gardee ? 'gardee' : 'a-corriger'), urlActuelle: corrigee ? actuelle : '', gardeeLe: gardee ? gd.date || '' : '' });
+          r.problemes.push({ id: l.id, nom: (l.valeurs && l.valeurs.nom) || l.nom || l.id, motif: x.motif, url: testee, finale: finaleTestee, etat: corrigee ? 'corrigee' : (gardee ? 'gardee' : 'a-corriger'), urlActuelle: corrigee ? actuelle : '', gardeeLe: gardee ? gd.date || '' : '', repertoire: (x.repertoire && x.repertoire.url) || '' });
         }
       });
       // Les fiches supprimées depuis le test : on ne les voit plus dans le registre, mais le résultat du test (du même passage) les garde.
@@ -322,4 +351,4 @@ function creerControleSas(racine, depot, options) {
   return { demarrer: demarrer, etat: etat, attendre: attendre, demarrerMensuel: demarrerMensuel, demarrerMisesDeCote: demarrerMisesDeCote, bilanMensuel: bilanMensuel, nouvelleAdresse: nouvelleAdresse, numeroVerifie: numeroVerifie, garderTelleQuelle: garderTelleQuelle, nePlusGarderTelleQuelle: nePlusGarderTelleQuelle, chemin: function (genre, fichier) { return cheminDe(genre || 'sas', fichier || 'employeurs'); } };
 }
 
-module.exports = { creerControleSas: creerControleSas, tachesDeCarte: tachesDeCarte, verdictDe: verdictDe, resume: resume, FICHIERS_CONTROLABLES: FICHIERS_CONTROLABLES, RE_PROTECTION_ROBOTS: RE_PROTECTION_ROBOTS };
+module.exports = { creerControleSas: creerControleSas, tachesDeCarte: tachesDeCarte, lireRepertoire: lireRepertoire, verdictDe: verdictDe, resume: resume, FICHIERS_CONTROLABLES: FICHIERS_CONTROLABLES, RE_PROTECTION_ROBOTS: RE_PROTECTION_ROBOTS };

@@ -7,7 +7,7 @@ tags: [microcrédit, prêt, emploi, mobilité, permis, voiture, accompagnement, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "microcrédit personnel accompagné"
     definition: "Petit prêt bancaire pour financer un projet d'insertion, réservé aux personnes sans accès au crédit classique. Il passe toujours par un accompagnant."
@@ -21,7 +21,8 @@ sources:
 ce_qui_change_souvent:
   - "Le montant maximum et la durée de remboursement"
   - "La liste des réseaux accompagnants habilités"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-microcredit-personnel (10/04/2026), banque-france-microcredit)"
 phrase_generale: "Le microcrédit personnel accompagné est un petit prêt pour financer un projet qui aide à travailler, quand une banque classique a refusé un crédit : voiture, permis, formation, équipement. Les montants, les durées et les conditions changent selon les organismes : demandez à un conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: budget.collecte.md
 ---

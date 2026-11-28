@@ -7,7 +7,7 @@ tags: [leasing social, voiture électrique, location, aide de l'État, trajet do
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "leasing social"
     definition: "Aide de l'État pour louer une voiture électrique neuve avec un loyer mensuel plafonné, sur au moins 3 ans, réservée aux personnes à revenus modestes qui roulent beaucoup pour leur travail."
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
   - "Le loyer maximum"
 revisions:
   - "2026-11-03 : relu sur Service Public (vérifiée le 31/07/2026) et sur le site des ministères de la Transition écologique (mis à jour le 16/07/2026) : plafond de 16 880 euros par part, loyer de 200 euros au plus, aide de 29 % plafonnée à 6 500 ou 9 000 euros, contrat signé à partir du 16/07/2026"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-leasing-social (31/07/2026), primealaconversion-leasing-social-2026 (07/11/2023))"
 phrase_generale: "Le leasing social est une aide de l'État pour louer une voiture électrique neuve avec un loyer mensuel plafonné, destinée aux personnes qui ont besoin d'une voiture pour travailler mais qui ne peuvent pas en acheter une. Les conditions, les plafonds de ressources et les périodes d'ouverture changent selon les périodes : vérifiez-les sur les sources officielles indiquées plus bas."
 collecte: mobilite.collecte.md
 ---

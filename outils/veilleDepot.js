@@ -1309,12 +1309,12 @@ function creerDepot(racine, options) {
     const tRegistre = lireOuNull(path.resolve(racine, liens.CHEMIN_LIENS));
     const registre = tRegistre ? liens.analyser(tRegistre.toString('utf8')).lignes.filter(function (l) { return l.nom; }).map(function (l) { return { nom: l.nom, date: l.date || '' }; }) : [];
     // Les CHOIX proposés à l'ecran (sources du rayon, mots du Lexique lies, mots de recherche du rayon) : calcules ici, jamais devines par l'ecran.
-    const autres = [];
+    const autres = [], sourcesFichesRayon = (Array.isArray(c.sources) ? c.sources : []).slice();
     try {
       fs.readdirSync(path.resolve(racine, ...DOSSIER_CADRE, r)).forEach(function (nom) {
         if (nom === n || !RE_FICHE.test(nom) || /.collecte.md$/.test(nom) || nom === 'readme.md') { return; }
         const b = lireOuNull(path.resolve(racine, ...DOSSIER_CADRE, r, nom)), x = b ? ficheChamps.lire(b.toString('utf8')) : null;
-        if (x && x.ok) { const cx = ficheChamps.champs(x); autres.push({ voir_aussi: Array.isArray(cx.voir_aussi_lexique) ? cx.voir_aussi_lexique : [], tags: Array.isArray(cx.tags) ? cx.tags : [] }); }
+        if (x && x.ok) { const cx = ficheChamps.champs(x); if (Array.isArray(cx.sources)) { cx.sources.forEach(function (s) { sourcesFichesRayon.push(s); }); } autres.push({ voir_aussi: Array.isArray(cx.voir_aussi_lexique) ? cx.voir_aussi_lexique : [], tags: Array.isArray(cx.tags) ? cx.tags : [] }); }
       });
     } catch (e) { /* rayon illisible : pas de suggestions */ }
     // Les phrases du bouton « vers Comprendre les chiffres » deja utilisees par des fiches de TOUS les rayons (proposees en un clic, jamais ecrites toutes seules).
@@ -1332,6 +1332,10 @@ function creerDepot(racine, options) {
     const tCollecte = lireOuNull(path.resolve(racine, ...DOSSIER_CADRE, r, r + '.collecte.md')), tLex = lireOuNull(path.resolve(racine, CHEMIN_LEXIQUE));
     const entrees = (tLex && lexique.lireEntrees(tLex.toString('utf8'))) || [];
     const sourcesRayon = choix.sourcesDuRayon(tCollecte ? tCollecte.toString('utf8') : '', registre);
+    // Les sources ajoutées par la veille (registre des adresses) n'entrent pas dans la collecte d'origine du rayon : celles que citent les fiches du rayon
+    // sont proposées aussi (27/11/2026 : après la veille complète, 62 sources sur 422 manquaient aux choix, et l'enregistrement de Denis était refusé).
+    const dateReg = {}; registre.forEach(function (x) { dateReg[x.nom] = x.date; });
+    sourcesFichesRayon.forEach(function (s) { if (typeof s === 'string' && dateReg[s] !== undefined && !sourcesRayon.some(function (x) { return x.nom === s; })) { sourcesRayon.push({ nom: s, titre: s, date: dateReg[s] }); } });
     const choixSortie = {
       sourcesRayon: sourcesRayon, lexique: choix.motsDuLexique(entrees), nbFichesRayon: autres.length + 1,
       propositions: choix.propositionsVoirAussi({ id: String(id), titre: champsSortie.titre || '', pour_qui: champsSortie.pour_qui || '', corps: ficheChamps.corpsDe(fi), voir_aussi: champsSortie.voir_aussi_lexique || [] }, autres, entrees),
@@ -1581,7 +1585,7 @@ function creerDepot(racine, options) {
       if (d && d.fiche && it.genre !== 'brut') { /* une reponse collee DANS une carte remplace la proposition de cette fiche */ if (it.fiche !== d.fiche) { r.notes.push('La fiche « ' + it.fiche + ' » n\'est pas celle de cette carte (« ' + d.fiche + ' ») : gardée telle quelle, à part.'); } }
       // Les adresses données par le bloc [SOURCES] de la réponse comptent déjà à la lecture (elles sont gardées avec la proposition à l'import) : pas de fausse alerte « source sans adresse ».
       const ev = fichesSas.evaluer(Object.assign({}, it, { sources_detail: it.sourcesDetail || [] }), cx);
-      return { proposition: it, problemes: ev.problemes, ressemble: ev.ressemble || [], exigeRevision: ev.exigeRevision, champsChanges: ev.champsChanges, corps: ev.corps, id: fichesSas.idDe(it.genre, it.fiche, it.champs && it.champs.texte) };
+      return { proposition: it, problemes: ev.problemes, ressemble: ev.ressemble || [], exigeRevision: ev.exigeRevision, relue: !!ev.relue, champsChanges: ev.champsChanges, corps: ev.corps, id: fichesSas.idDe(it.genre, it.fiche, it.champs && it.champs.texte) };
     });
     r.aujourdhui = aujourdhui();
     return r;

@@ -7,7 +7,7 @@ tags: [agriculture, forêt, gazole non routier, GNR, aide exceptionnelle, CUMA, 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-09
+verifie_le: 2026-11-27
 lexique:
   - terme: "gazole non routier (GNR)"
     definition: "Gazole destiné aux engins qui ne roulent pas sur la route, comme les engins agricoles et forestiers."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Les pièces à joindre à la demande"
 revisions:
   - "2026-11-09 : page « Aide pour les entreprises réalisant des travaux agricoles et forestiers touchées par la hausse du prix du gazole non routier » de l'administration fiscale (impots.gouv.fr, modifiée le 04/11/2026) ouverte et relue : décrets n° 2026-334, 2026-477, 2026-982 et 2026-1014, tarif, dates de dépôt, pièces à joindre"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (impots-gouv-aide-gnr-agricole (05/05/2026))"
 phrase_generale: "Une aide exceptionnelle de l'État existe pour les entreprises qui achètent du gazole non routier pour des travaux agricoles ou forestiers. Elle est prolongée de période en période : les mois couverts, le tarif et les dates de dépôt de la demande se lisent sur la page de l'administration fiscale indiquée plus bas."
 collecte: agriculture.collecte.md
 ---

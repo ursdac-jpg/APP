@@ -153,6 +153,19 @@ var NV_DOMAINE_CADRE = [
   ["insertion par l'activite economique", 'accompagnement'],
   ['assurance chomage et france travail', 'accompagnement'],
   ['retraite et parentalite', 'seniors'],
+  // Domaines ajoutés au balayage de l'outil de veille avec les nouveaux rayons (27/11/2026 : enregistrement refusé, domaine non rangé) ;
+  // tests/nouveautes.test.js vérifie désormais que chaque domaine de BAL_DOMAINES (outils/veille.html) est rangé ici.
+  ["garde d'enfant et aides aux familles", 'garde'],
+  ['budget, dettes et droits sociaux', 'budget'],
+  ['parents separes', 'parents-separes'],
+  ['justice : sortie de detention', 'justice'],
+  ['acces au droit et questions juridiques', 'juridique'],
+  ['apprendre le francais', 'francais'],
+  ['creer son activite', 'creer'],
+  ['employeurs et recrutement', 'employeurs'],
+  ['agriculture', 'agriculture'],
+  ['fonction publique', 'fonction-publique'],
+  ['armees', 'armees'],
   ['propre a la region', 'region'],
   ['annonce, pas encore en vigueur', 'autres']
 ];

@@ -7,7 +7,7 @@ tags: [fonction publique, apprentissage, concours, limite d'âge, handicap, pare
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "contrat d'apprentissage dans la fonction publique"
     definition: "Contrat de travail de droit privé, à durée limitée, qui alterne formation en centre de formation d'apprentis et périodes dans une administration."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Les conditions de chaque concours"
 revisions:
   - "2026-11-03 : fiches Service Public relues : apprentissage dans la fonction publique (vérifiée le 30/07/2026) et concours de la fonction publique (vérifiée le 11/09/2026)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-concours-fonction-publique (11/09/2026), service-public-apprentissage-fonction-publique (30/07/2026))"
 phrase_generale: "La fonction publique recrute surtout par concours, mais elle forme aussi des apprentis et assouplit les limites d'âge dans plusieurs situations. Les conditions d'âge et de contrat changent selon les concours et les années : vérifiez-les sur le site du concours visé ou sur les sources officielles indiquées plus bas."
 collecte: fonction-publique.collecte.md
 ---

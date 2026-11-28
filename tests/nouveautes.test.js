@@ -177,7 +177,13 @@ test('table domaine vers cadre : tous les domaines des fichiers de balayage sont
   domaines.forEach((d) => assert.ok(L.nvDomaineConnu(d), 'domaine non rangé dans NV_DOMAINE_CADRE : ' + d));
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
   const bloc = src.slice(src.indexOf('var RAYON_LABEL = {'), src.indexOf('var RAYON_LABEL = {') + 12000);
-  const rayons = (bloc.match(/^  (\w+): \{ icone/gm) || []).map((l) => l.trim().split(':')[0]);
+  const rayons = (bloc.match(/^  '?[\w-]+'?: \{ icone/gm) || []).map((l) => l.trim().split(':')[0].replace(/'/g, ''));
+  // Chaque domaine que l'outil de veille propose au balayage doit être rangé (27/11/2026 : trois domaines neufs ont fait échouer un enregistrement).
+  const veille = fs.readFileSync(path.join(__dirname, '..', 'outils', 'veille.html'), 'utf8');
+  const balDom = veille.slice(veille.indexOf('var BAL_DOMAINES = ['), veille.indexOf('];', veille.indexOf('var BAL_DOMAINES = [')));
+  const listeBal = (balDom.match(/^\s+"([^"]+)"/gm) || []).map((l) => l.trim().replace(/^"|"$/g, ''));
+  assert.ok(listeBal.length >= 20, 'les domaines du balayage de l\'outil sont lus');
+  listeBal.forEach((d) => assert.ok(L.nvDomaineConnu(d), 'domaine du balayage de l\'outil non rangé dans NV_DOMAINE_CADRE : ' + d));
   assert.ok(rayons.length >= 15, 'les rayons sont lus');
   L.NV_DOMAINE_CADRE.forEach((l) => assert.ok(rayons.indexOf(l[1]) !== -1 || L.NV_CADRES_A_PART[l[1]], 'cadre inconnu : ' + l[1]));
   assert.strictEqual(L.nvCadreDuDomaine('Propre à la région Nouvelle-Aquitaine ou au département de la Dordogne (24)'), 'region');

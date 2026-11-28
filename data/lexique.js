@@ -220,14 +220,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['hausse des prix', 'vie chère', 'coût de la vie'],
     corps: "L'inflation est la hausse générale des prix des biens et des services : avec la même somme d'argent, on peut acheter un peu moins de choses qu'avant. En France, l'Insee la mesure chaque mois avec l'indice des prix à la consommation : il suit un grand panier de produits et de services, relevés mois après mois, chacun compté selon son poids dans les dépenses des ménages, et compare avec un an plus tôt. Elle monte, par exemple, quand le prix du pétrole ou celui de produits alimentaires frais augmente (à cause du climat ou de tensions dans le monde), ou quand une taxe est relevée. Elle ralentit quand les cours internationaux des matières premières baissent. Elle sert de repère pour revaloriser certains montants, comme le Smic, certaines pensions ou les loyers.",
     detailsAJour: {
-      verifieLe: '2026-11-05',
-      source: { nom: 'Insee, Informations rapides n° 271 : prix à la consommation, octobre 2026 (résultats définitifs publiés le 13 novembre 2026)', url: 'https://www.insee.fr/fr/statistiques/9131332' },
+      verifieLe: '2026-11-27',
+      source: { nom: 'Insee, Informations rapides n° 295 : prix à la consommation, novembre 2026 (résultats provisoires publiés le 27 novembre 2026)', url: 'https://www.insee.fr/fr/statistiques/9161375' },
       lignes: [
-        { libelle: 'Inflation sur un an, octobre 2026', valeur: '+ 3,4 % (septembre 2026 : + 3,1 %)', categorie: 'pourcent', peutChanger: true },
-        { libelle: 'Énergie sur un an', valeur: '+ 24,1 %', categorie: 'pourcent', peutChanger: true },
-        { libelle: 'Alimentation sur un an', valeur: '+ 1,2 %', categorie: 'pourcent', peutChanger: true },
-        { libelle: 'Services sur un an', valeur: '+ 2,6 %', categorie: 'pourcent', peutChanger: true },
-        { libelle: 'Prochaine publication de l\'Insee', valeur: '27 novembre 2026 (estimation de novembre)', categorie: 'date', peutChanger: true }
+        { libelle: 'Inflation sur un an, novembre 2026 (estimation provisoire)', valeur: '+ 2,9 % (octobre 2026 : + 3,4 %)', categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Énergie sur un an', valeur: '+ 19,2 %', categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Alimentation sur un an', valeur: '+ 1,3 %', categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Services sur un an', valeur: '+ 2,3 %', categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Prochaine publication de l\'Insee', valeur: '11 décembre 2026 (chiffre définitif de novembre), puis 5 janvier 2027 (estimation de décembre)', categorie: 'date', peutChanger: true }
       ],
       phraseGenerale: "L'inflation est la hausse générale des prix. L'Insee publie son chiffre chaque mois : consultez la source officielle pour le taux le plus récent."
     },

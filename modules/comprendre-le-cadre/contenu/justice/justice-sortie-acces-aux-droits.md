@@ -7,7 +7,7 @@ tags: [sortie de détention, levée d'écrou, papiers d'identité, santé, RSA, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "levée d'écrou"
     definition: "Le moment officiel de la sortie de détention. Plusieurs droits, mis en pause ou attachés à la détention, sont alors à réactiver ou à ouvrir."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "L'organisation de l'hébergement d'urgence des sortants"
 revisions:
   - "2026-11-04 : la complémentaire santé solidaire et le circuit du service d'accueil et d'orientation ne sont pas confirmés par la page relue (assouplis) ; le paragraphe sur la domiciliation est retiré"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-allocations-apres-prison (04/02/2025), service-public-droits-detenus (25/09/2026), justice-guide-droits-sociaux-ppsmj (19/02/2018))"
 collecte: justice.collecte.md
 ---
 

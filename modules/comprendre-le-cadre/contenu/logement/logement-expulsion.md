@@ -7,7 +7,7 @@ tags: [expulsion, loyers impayés, commandement de payer, trêve hivernale, juge
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "commandement de payer"
     definition: "Document remis par un commissaire de justice qui réclame les loyers en retard. Il ouvre un délai de six semaines pour régler ou trouver un accord."
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-03 : trêve hivernale 2026-2027 du 1er novembre 2026 au 31 mars 2027, procédures qui peuvent reprendre dès le 1er avril, relue sur ecologie.gouv.fr (mise à jour le 02/11/2026)"
   - "2026-11-04 : six semaines pour payer, délais de paiement jusqu'à trois ans, deux mois après le commandement de quitter les lieux (le juge peut l'avoir réduit), trêve et SOS loyers impayés gratuit relus et confirmés sur la page Service Public"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-loyers-impayes-expulsion (06/08/2026), ecologie-treve-hivernale-2026 (31/10/2025))"
 phrase_generale: "Un propriétaire ne peut jamais vous forcer à quitter votre logement sans une décision de justice, même en cas de loyers impayés : la procédure suit des étapes, avec un délai à chacune. Les délais et les possibilités d'aide changent selon les situations : dès les premières difficultés, demandez conseil à une association, à votre mairie ou à un point d'accès au droit, ou consultez les sources officielles indiquées plus bas."
 collecte: logement.collecte.md
 ---

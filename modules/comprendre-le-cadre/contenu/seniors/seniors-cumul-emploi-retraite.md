@@ -7,7 +7,7 @@ tags: [cumul emploi-retraite, retraite, reprise d'activité, taux plein, seconde
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-16
+verifie_le: 2026-11-27
 lexique:
   - terme: "cumul intégral"
     definition: "Possibilité de percevoir sa pension de retraite en entier en même temps qu'un revenu d'activité, sans limite de montant. Il faut avoir liquidé toutes ses retraites et remplir une condition d'âge ou de durée."
@@ -32,6 +32,7 @@ revisions:
   - "2026-11-04 : la page Service Public (A18914) confirme les règles à partir du 1er janvier 2027 (l'âge seul compte, déduction avant l'âge légal, seuil de 7 000 euros bruts annoncé et réduction de la moitié du dépassement entre l'âge légal et 67 ans, cumul libre à partir de 67 ans, décret non publié) ; la seconde pension de la réforme de 2023 n'y figure pas (paragraphe retiré)"
   - "2026-11 : 2026-11-15 : la page Service Public A18914 est datée du 10/11/2026 (relevé de ChatGPT et de Perplexity) : le seuil de 7 000 euros bruts par année civile y est donné sans la mention « annoncé » et s'applique aux revenus d'activité et de remplacement ; la phrase « décret non publié » est donc retirée du texte. Page relue et vérifiée le 16/11/2026 (ligne suivante) : décrets, réduction plafonnée à un tiers et nouveaux droits à partir de 67 ans confirmés."
   - "2026-11 : 2026-11-16 : page Service Public A18914 (mise à jour le 10/11/2026) ouverte et relue : les deux décrets attendus (2026-1016 et 2026-1017) sont parus au Journal officiel du 3 novembre 2026 ; seuil de 7 000 euros bruts par année civile, revalorisé chaque année comme le plafond de la Sécurité sociale ; avant l'âge légal, déduction dès le premier euro sans réduire la pension de plus d'un tiers ; à partir de 67 ans, cumul libre et nouveaux droits à retraite ; dérogations pour certaines activités ; la réforme ne vise que les premières pensions à partir de 2027"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-cumul-emploi-retraite (lue au navigateur), lassuranceretraite, service-public-cumul-emploi-retraite-2027 (22/05/2026), legifrance-decret-2026-1016-cumul-emploi-retraite (non ouverte : site bloqué), legifrance-decret-2026-1017-cumul-emploi-retraite (non ouverte : site bloqué))"
 phrase_generale: "Le cumul emploi-retraite permet de continuer à travailler, ou de reprendre une activité, après avoir demandé sa retraite, avec des règles différentes selon la situation. Les plafonds, les conditions et les effets sur la pension changent régulièrement : renseignez-vous auprès de votre caisse de retraite ou consultez les sources officielles indiquées plus bas."
 maj_resume: "2026-11-16 : Les deux décrets attendus sont parus au Journal officiel du 3 novembre 2026. Le seuil de 7 000 euros bruts par année civile est confirmé, et il est revalorisé chaque année comme le plafond de la Sécurité sociale. À partir de 67 ans, le cumul est libre et ouvre de nouveaux droits à la retraite. La réforme ne concerne que les premières pensions à partir de 2027."
 collecte: seniors.collecte.md

@@ -7,7 +7,7 @@ tags: [fin de contrat, certificat de travail, attestation France Travail, solde 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "attestation destinée à France Travail"
     definition: "Document de fin de contrat. L'employeur le transmet directement à France Travail (le plus souvent par la déclaration sociale) et vous en remet un exemplaire signé. Il sert à ouvrir des droits au chômage."
@@ -29,6 +29,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page Service Public (F40, CDD) confirme les trois documents remis ; la transmission par la déclaration sociale, le délai de contestation du solde, la portabilité de la mutuelle et les prud'hommes n'y figurent pas (délais précis retirés ; le reste à confirmer sur une page dédiée)"
   - "2026-11-05 : durée de la portabilité de la mutuelle corrigée d'après la page Service Public F20744 (vérifiée le 26 novembre 2025) : pendant l'indemnisation chômage, dans la limite de la durée du dernier contrat, au maximum 12 mois (et non « jusqu'à douze mois » dans tous les cas) ; la condition est que la fin du contrat ouvre droit au chômage et ne résulte pas d'une faute lourde ; l'employeur le signale dans le certificat de travail ; la gratuité est indiquée par l'Urssaf (page non rouverte ce jour, connexion refusée), non reprise sur la page Service Public ; délai de six mois à compter de la signature pour contester le reçu pour solde de tout compte, par lettre recommandée avec avis de réception, confirmé sur la page Service Public F86 (vérifiée le 30 janvier 2026)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-fin-cdd (22/01/2024), service-public-solde-tout-compte (30/01/2026), service-public-portabilite-mutuelle (26/11/2025))"
 phrase_generale: "Quand un contrat se termine, quel que soit le motif, l'employeur doit remettre plusieurs documents au salarié, dont le certificat de travail et l'attestation destinée à France Travail. Les documents, les délais et les possibilités de contester changent selon la situation : vérifiez-les auprès de votre employeur ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---

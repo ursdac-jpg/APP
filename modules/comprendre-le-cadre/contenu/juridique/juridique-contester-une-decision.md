@@ -7,7 +7,7 @@ tags: [recours amiable, RAPO, médiateur, commission de recours amiable, délais
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "recours amiable"
     definition: "Demande de réexamen adressée à l'organisme qui a pris la décision, avant toute action devant un tribunal. Souvent obligatoire."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-10 : précision sur la suite d'un refus de la commission de recours amiable de la CAF (deux mois pour saisir le tribunal judiciaire ; le médiateur est une autre voie) ; recoupé sur des extraits de pages caf.fr et sur service-public.fr le 2026-10-05 (page caf.fr protégée par un contrôle anti-robot, non ouverte)"
   - "2026-11-04 : la page Service Public (F2474) confirme le délai général de deux mois (recours gracieux, hiérarchique), le silence valant rejet après deux mois et l'effet du recours sur le délai de saisine du tribunal administratif ; les délais propres à la Caf, à France Travail et à la MDPH n'y figurent pas (délais Caf rendus généraux)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (francetravail-contester-decision, caf-faire-une-reclamation (11/05/2026))"
 phrase_generale: "Une décision d'un organisme se conteste, mais il faut respecter la marche à suivre et les délais indiqués sur le courrier : souvent, une réclamation puis un réexamen règlent le problème. Les délais et les recours changent selon l'organisme : lisez attentivement votre courrier et demandez conseil à un point d'accès au droit, ou consultez les sources officielles indiquées plus bas."
 collecte: juridique.collecte.md
 ---

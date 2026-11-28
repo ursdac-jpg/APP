@@ -240,3 +240,20 @@ test('« Ce qui change » (maj_resume) : lu dans la réponse, proposé dans le d
   const nouv = S.construirePrompt(Object.assign({}, rec, { genre: 'nouv' }), ctx(), 'SOCLE');
   assert.ok(nouv.indexOf('maj_resume') === -1);
 });
+
+test('evaluer : relue sans écart (aucun champ changé, une ligne de révision nouvelle) = publiable, date avancée, journal « redatée »', () => {
+  const rec = { genre: 'maj', rayon: 'emploi', fiche: ID, titre: 't', champs: { texte: corpsActuel }, revision: 'relue sur la page officielle le 31/10/2026, sans écart' };
+  const ev = S.evaluer(rec, ctx());
+  assert.deepStrictEqual(ev.problemes, []);
+  assert.strictEqual(ev.relue, true);
+  assert.strictEqual(ev.demande.type, 'fiche-champs'); assert.strictEqual(ev.demande.datation, 'redater');
+  const r = F.appliquerModification(TEXTE_REEL, { changements: ev.demande.changements, revision: ev.demande.revision, datation: ev.demande.datation }, { aujourdhui: AUJ, sourcesConnues: null, lexiqueIds: null });
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.resume.action, 'redatée', 'une relecture sans écart n\'entre pas dans « Ce qui a changé récemment »');
+  assert.match(r.texte, /verifie_le: 2026-10-31/);
+  assert.match(r.texte, /2026-10 : relue sur la page officielle le 31\/10\/2026, sans écart/);
+  assert.strictEqual(F.corpsDe(F.lire(r.texte)), corpsActuel, 'le texte de la fiche ne change pas');
+  // Une fois publiée, la même proposition est « déjà à jour » (pas une seconde relecture).
+  const apres = S.evaluer(rec, ctx({ trouverFiche: (id) => (id === ID ? { rayon: 'emploi', texte: r.texte } : null) }));
+  assert.match(apres.problemes.join(' '), /ne change rien/);
+});

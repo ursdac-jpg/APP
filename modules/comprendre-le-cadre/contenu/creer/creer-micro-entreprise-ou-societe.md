@@ -7,7 +7,7 @@ tags: [micro-entreprise, auto-entrepreneur, société, EURL, SASU, entreprise in
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "micro-entreprise"
     definition: "Régime simplifié de l'entreprise individuelle : cotisations et impôt calculés sur le chiffre d'affaires, peu de formalités, plafond de chiffre d'affaires à respecter."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
   - "Les seuils de franchise de TVA"
 revisions:
   - "2026-11-04 : la phrase sur la protection du patrimoine (loi de 2022) n'est pas confirmée par la page relue (retirée)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (entreprendre-regime-micro-entreprise (13/05/2026), urssaf-autoentrepreneur-essentiel)"
 collecte: creer.collecte.md
 ---
 

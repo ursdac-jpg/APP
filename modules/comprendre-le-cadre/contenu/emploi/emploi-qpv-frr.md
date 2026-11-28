@@ -7,7 +7,7 @@ tags: [QPV, FRR, ZRR, territoire, emploi franc]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "QPV"
     definition: "Quartier prioritaire de la politique de la ville, classé fragile par l'État selon le niveau de revenu de ses habitants."
@@ -19,7 +19,6 @@ voir_aussi_lexique:
   - emploi-franc
 sources:
   - service-public-simulateur-frr
-  - francetravail-qpv
   - service-public-emploi-franc
 ce_qui_change_souvent:
   - "Le classement exact des communes en FRR / FRR+ (révisé périodiquement)"
@@ -27,6 +26,7 @@ revisions:
   - "2024-07 : les ZRR sont remplacées par le zonage France Ruralités Revitalisation (FRR / FRR+)"
   - "2024-12 : le dispositif « emploi franc », lié aux QPV, prend fin (aucune embauche à partir de 2025 n'y ouvre plus droit)"
   - "2026-11-04 : la page Service Public Entreprendre (F34547) confirme les QPV et la fin de l'emploi franc pour les contrats signés jusqu'au 31 décembre 2024 ; le simulateur officiel confirme le classement FRR et FRR+ ; la date de juillet 2024 et les aides à la création d'entreprise en zone FRR ne figurent pas sur ces pages (retirées)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : la page de France Travail sur les QPV ne répond plus (erreur 404), retirée des sources ; les QPV, la fin de l'emploi franc au 31 décembre 2024 et le zonage FRR restent confirmés par la fiche Entreprendre Service-Public F34547 (vérifiée le 18/12/2025) et le simulateur officiel (vérifié le 30/09/2025)"
 phrase_generale: "Des zonages du territoire, les quartiers prioritaires de la politique de la ville et les zones rurales fragiles, peuvent ouvrir des aides à l'embauche ou à la création d'entreprise selon l'adresse. Les listes de communes et de quartiers, et les aides rattachées, sont revues régulièrement : vérifiez votre adresse sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---

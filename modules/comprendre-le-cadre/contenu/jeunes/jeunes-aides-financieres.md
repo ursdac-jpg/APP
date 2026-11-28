@@ -7,7 +7,7 @@ tags: [aides financières, jeune, fonds d'aide aux jeunes, allocation CEJ, mobil
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "fonds d'aide aux jeunes"
     definition: "Aide ponctuelle du conseil départemental, versée via la Mission locale, pour un besoin urgent d'un jeune de 18 à 25 ans en difficulté d'insertion."
@@ -20,7 +20,8 @@ ce_qui_change_souvent:
   - "Les montants et conditions du fonds d'aide aux jeunes (fixés par le département)"
   - "Le montant de l'allocation du contrat d'engagement jeune"
   - "Les aides propres à chaque Mission locale et collectivité"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cej (01/04/2026), un-jeune-une-solution)"
 phrase_generale: "Plusieurs aides existent pour les jeunes qui ont peu ou pas de revenus, comme l'allocation du contrat d'engagement jeune ou d'autres aides ponctuelles, car le RSA est en principe réservé aux adultes plus âgés. Les montants, les âges et les conditions changent régulièrement : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [mutuelle d'entreprise, complémentaire santé, prévoyance, ANI, obligati
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "complémentaire santé collective"
     definition: "Mutuelle d'entreprise que tout employeur du secteur privé doit proposer à ses salariés, avec un panier de soins minimum."
@@ -18,12 +18,14 @@ voir_aussi_lexique:
   - prevoyance-complementaire
 sources:
   - urssaf-complementaire-sante
+  - legifrance-ani-prevoyance-cadres
 ce_qui_change_souvent:
   - "Le contenu exact du panier de soins minimal"
   - "Les cas de dispense d'adhésion pour le salarié"
 revisions:
   - "2026-11-04 : la page de l'Urssaf (publiée le 22 janvier 2024) confirme l'obligation pour l'employeur du secteur privé de proposer une complémentaire santé avec un panier de soins minimum, le financement d'au moins 50 % du prix total, et les cas de dispense d'adhésion ; « depuis 2016 », le panier « fixé par la loi » et la prévoyance obligatoire pour les cadres n'y figurent pas (retirés ; la prévoyance reste à confirmer sur une page dédiée)"
   - "2026-11-04 : l'accord national interprofessionnel du 17 novembre 2017 sur la prévoyance des cadres (Légifrance, sans date de mise à jour affichée) confirme la cotisation à la charge exclusive de l'employeur (1,50 % de la tranche inférieure au plafond de la Sécurité sociale), son versement à un organisme de prévoyance ou d'assurance et son affectation prioritaire au décès ; la date de vérification de la fiche est inchangée"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : l'article 1er de l'accord national interprofessionnel du 17 novembre 2017 (Légifrance, en vigueur, étendu) confirme la cotisation de 1,50 % à la charge exclusive de l'employeur, son versement à une institution de prévoyance ou à un organisme d'assurance et son affectation prioritaire au décès ; page ajoutée aux sources"
 phrase_generale: "Tout employeur du secteur privé doit proposer à ses salariés une complémentaire santé collective : ce n'est pas un avantage facultatif mais une obligation légale. Le contenu minimal de la couverture et les règles de financement évoluent : confirmez-les auprès de l'Urssaf ou sur les sources officielles indiquées plus bas."
 collecte: employeurs.collecte.md
 ---

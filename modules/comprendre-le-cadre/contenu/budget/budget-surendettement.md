@@ -7,7 +7,7 @@ tags: [surendettement, dettes, commission de surendettement, Banque de France, d
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "commission de surendettement"
     definition: "Groupe qui examine les dossiers de surendettement, dans chaque département. Elle dépend de la Banque de France. C'est elle qui décide de l'orientation du dossier ; elle ne paie pas les dettes et ne prête pas d'argent."
@@ -27,6 +27,7 @@ ce_qui_change_souvent:
   - "Les critères d'appréciation de la recevabilité et de la bonne foi"
 revisions:
   - "2026-09 : fiche scindée en deux. Celle-ci garde le dépôt du dossier, le rôle de la commission et la décision de recevabilité ; les effets de la recevabilité et les trois issues passent dans « Surendettement : ce qui change une fois le dossier recevable »."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-surendettement, banque-france-procedure-surendettement, banque-france-detail-procedure-surendettement)"
 phrase_generale: "Quand les dettes deviennent impossibles à rembourser malgré vos efforts, vous pouvez déposer un dossier de surendettement auprès de la commission de votre département, gratuitement. Les délais, les décisions possibles et les démarches changent régulièrement : demandez à la Banque de France ou consultez les sources officielles indiquées plus bas."
 collecte: budget.collecte.md
 ---

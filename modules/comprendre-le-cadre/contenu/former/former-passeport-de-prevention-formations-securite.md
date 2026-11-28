@@ -7,7 +7,7 @@ tags: [passeport de prévention, Mon Passeport Prévention, formation, santé et
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-23
+verifie_le: 2026-11-27
 lexique:
   - terme: "passeport de prévention"
     definition: "Espace en ligne qui rassemble les formations et les qualifications d'une personne en santé et sécurité au travail, pour qu'elle en garde la trace tout au long de sa vie professionnelle."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les formations que l'on peut ajouter soi-même"
 revisions:
   - "2026-11-23 : fiche créée d'après l'actualité du Portail d'information du Passeport de prévention « Mon Passeport Prévention ouvre son espace aux travailleurs et aux demandeurs d'emploi » (publiée le 13/11/2026), page copiée par Denis le 23/11/2026 et relue en entier, ainsi que la liste des actualités du même site ; les pages d'aide (FAQ) citées par l'article n'ont pas été lues"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (passeport-prevention-espace-travailleurs-demandeurs-emploi (13/11/2026), moncompteformation (non ouverte : site bloqué))"
 phrase_generale: "Les travailleurs et les demandeurs d'emploi disposent désormais d'un espace personnel, Mon Passeport Prévention, pour retrouver leurs formations en santé et sécurité au travail, les compléter et les montrer à un employeur ou à un recruteur. Les modalités de connexion et de partage peuvent évoluer : elles se lisent sur le site officiel indiqué plus bas."
 collecte: former.collecte.md
 ---

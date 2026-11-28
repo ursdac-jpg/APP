@@ -7,7 +7,7 @@ tags: [médecine du travail, visite de reprise, aménagement de poste, inaptitud
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-05
+verifie_le: 2026-11-27
 delai:
   - "Droits et recours | 15 jours pour contester | Vous n'êtes pas d'accord avec l'avis du médecin du travail | La contestation se fait devant le conseil de prud'hommes, dans les 15 jours qui suivent la remise de l'avis. Passé ce délai, elle n'est plus recevable."
 lexique:
@@ -26,12 +26,14 @@ sources:
   - travail-emploi-reclassement-inaptitude
   - service-public-inaptitude-maladie
   - travail-emploi-recours-avis-inaptitude
+  - service-public-dispense-visite-reprise
 ce_qui_change_souvent:
   - "Les règles de la visite de reprise et de la procédure d'inaptitude"
   - "Les indemnités en cas de licenciement pour inaptitude"
 revisions:
   - "2026-10 : pour les arrêts de travail délivrés à partir du 15 juin 2026, la visite de reprise peut être évitée si une visite de pré-reprise récente (30 jours) a conclu qu'aucun aménagement n'était nécessaire ; chacun peut tout de même la demander ; vérifié sur service-public.fr le 2026-10-05"
   - "2026-11-03 : paragraphe sur la contestation d'un avis du médecin du travail ajouté d'après la page du ministère du Travail « Quels recours contre un avis d'inaptitude ? » (mise à jour le 24/09/2026, ouverte le 03/11/2026) ; cette page s'adresse d'abord aux conseils de prud'hommes et aux médecins-inspecteurs, seuls le délai, le tribunal compétent et l'objet de la contestation sont repris ici"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : la date du 15 juin 2026, absente des sources citées, est confirmée par l'actualité Service-Public du 18 juin 2026 sur la visite de reprise, ajoutée aux sources ; le délai de 15 jours pour contester un avis d'inaptitude est confirmé par la page du ministère du Travail (mise à jour le 24/09/2026, lue au navigateur)"
 phrase_generale: "Le médecin du travail suit votre santé au fil de votre carrière et peut proposer un aménagement du poste ou, si le poste n'est plus possible, constater une inaptitude. Les visites, les délais et les droits qui en découlent changent selon les situations : renseignez-vous auprès du service de prévention et de santé au travail ou consultez les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

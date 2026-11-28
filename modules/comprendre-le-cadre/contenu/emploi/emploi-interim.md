@@ -7,7 +7,7 @@ tags: [intérim, travail temporaire, ETT, contrat de mission, indemnité de fin 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "entreprise de travail temporaire"
     definition: "L'agence d'intérim. C'est elle qui est votre employeur, qui vous paie et vous met à disposition d'une entreprise utilisatrice le temps d'une mission."
@@ -27,6 +27,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page Service Public confirme dix-huit mois en général et deux renouvellements, avec d'autres plafonds selon le motif ; la liste des pièces à apporter à l'agence n'y figure pas (conseil pratique conservé, non vérifié)"
   - "2026-11-05 : aucune page officielle ne donne la liste des pièces demandées pour s'inscrire en agence (les résultats trouvés sont des sites d'agences et des guides, qui s'accordent seulement sur la pièce d'identité, la carte Vitale, le RIB et le CV, et précisent que chaque agence a ses règles) : la liste détaillée est retirée, il reste un conseil prudent (CV et pièce d'identité) et le renvoi vers l'agence"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-interim (19/06/2026))"
 voir_aussi_chiffres: "Comment on est embauché ici"
 phrase_generale: "L'intérim fait intervenir l'agence d'intérim, qui est votre employeur, et l'entreprise où vous effectuez une mission, avec un contrat de mission signé avec l'agence ; l'intérim d'insertion ajoute un accompagnement vers l'emploi durable. Les durées maximales et les indemnités changent régulièrement : confirmez-les auprès de votre agence ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md

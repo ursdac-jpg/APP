@@ -7,7 +7,7 @@ tags: [APL, ALS, ALF, aide au logement, CAF, MSA, loyer, ressources]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-09
+verifie_le: 2026-11-27
 lexique:
   - terme: "APL"
     definition: "Aide personnalisée au logement. Elle concerne les logements conventionnés, c'est-à-dire ayant fait l'objet d'un accord entre le propriétaire et l'État."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page Service Public confirme les ressources sur douze mois actualisées tous les trois mois, l'aide due à partir du mois qui suit la demande (versement le 5 du mois) et la règle des étudiants étrangers (précisée) ; le plafond de loyer n'y figure pas (retiré)"
   - "2026-11 : 2026-11-09 : revalorisation du 1er octobre ajoutée d'après l'actualité Service-Public « L'APL revalorisée au 1er octobre » (publiée le 11 septembre 2026, mise à jour le 30 septembre 2026), ouverte et relue le 2026-11-09"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aides-au-logement-caf (01/07/2026), service-public-actu-apl-revalorisation-oct-2026 (11/09/2026))"
 phrase_generale: "La CAF (ou la MSA pour le régime agricole) verse une aide au logement à beaucoup de locataires aux revenus modestes, et c'est elle qui détermine laquelle de ces aides vous concerne. Les conditions, les plafonds et les montants changent régulièrement : faites une simulation auprès de la CAF ou consultez les sources officielles indiquées plus bas."
 maj_resume: "2026-11-09 : La revalorisation des aides au logement du 1er octobre 2026 est ajoutée."
 collecte: logement.collecte.md

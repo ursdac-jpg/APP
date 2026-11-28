@@ -7,7 +7,7 @@ tags: [C2S, complémentaire santé solidaire, ASS, AAH, assurance maladie]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-07
+verifie_le: 2026-11-27
 lexique:
   - terme: "C2S"
     definition: "complémentaire santé solidaire : une aide pour payer sa complémentaire santé (elle remplace l'ancienne CMU-C)"
@@ -24,7 +24,8 @@ ce_qui_change_souvent:
   - "La proposition systématique de la C2S payante aux personnes qui touchent l'ASS, en place depuis le 1er juillet 2026"
   - "Les conditions pour les personnes qui touchent l'AAH, notamment ne pas avoir travaillé dans les 3 mois avant la demande"
   - "Les plafonds de ressources de la C2S"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue sans écart sur Service-Public F10027 (vérifiée le 01/07/2026), relue le 27/11/2026 : C2S payante proposée aux allocataires de l'ASS vivant seuls sans enfant depuis le 01/07/2026, trois conditions pour l'AAH, simulateur"
 phrase_generale: "Les personnes qui touchent l'allocation de solidarité spécifique ou l'allocation aux adultes handicapés peuvent avoir droit à la complémentaire santé solidaire, parfois proposée automatiquement par la caisse d'assurance maladie. Les conditions et le prix dépendent de votre situation : renseignez-vous auprès de votre caisse ou sur Service-Public.fr."
 collecte: sante.collecte.md
 ---

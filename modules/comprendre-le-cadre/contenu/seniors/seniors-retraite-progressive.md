@@ -7,7 +7,7 @@ tags: [retraite progressive, fin de carrière, temps partiel, pension, 60 ans, t
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "retraite progressive"
     definition: "Dispositif qui permet, en fin de carrière, de passer à temps partiel tout en touchant une partie de sa pension de retraite, et en continuant à cotiser."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-03 : relu sur service-public.gouv.fr (vérifié le 17/11/2025) : la demande à la caisse se fait au plus tôt cinq mois avant la date souhaitée (et non au moins quatre mois avant) ; le délai de deux mois pour la demande à l'employeur est confirmé"
   - "2026-11-04 : la page Service Public (A18399, signalée comme ancienne) confirme 60 ans, 150 trimestres, temps partiel entre 40 et 80 %, l'accord de l'employeur et le dépôt de la demande cinq mois avant ; le cas des indépendants, la lettre recommandée, l'accord tacite après deux mois, la cotisation à temps plein et la perte définitive en cas de reprise à temps complet n'y figurent pas (retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-retraite-progressive (19/12/2025, lue au navigateur), travail-emploi-systeme-regimes-retraite (lue au navigateur))"
 phrase_generale: "La retraite progressive permet de réduire son temps de travail en fin de carrière tout en touchant déjà une partie de sa pension, ce qui donne une transition en douceur. L'âge, la durée de travail et le calcul de la pension changent régulièrement : demandez à votre caisse de retraite ou consultez les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---

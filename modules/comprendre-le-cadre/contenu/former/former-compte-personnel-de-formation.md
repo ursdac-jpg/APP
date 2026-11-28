@@ -3,11 +3,11 @@ id: former-compte-personnel-de-formation
 rayon: former
 titre: "Le compte personnel de formation (CPF) : comment ça marche ?"
 pour_qui: "Utile si vous voulez suivre une formation et savoir ce que votre CPF peut financer."
-tags: [CPF, compte personnel de formation, Mon compte formation, formation certifiante, bilan de compétences, abondement]
+tags: [CPF, compte personnel de formation, Mon compte formation, formation certifiante, bilan de compétences, abondement, participation forfaitaire]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "compte personnel de formation"
     definition: "Compte, exprimé en euros, que chaque personne active alimente en travaillant, pour financer une formation, un bilan de compétences ou une VAE."
@@ -23,10 +23,11 @@ sources:
   - moncompteformation
 ce_qui_change_souvent:
   - "Le montant crédité chaque année et le plafond"
-  - "La participation forfaitaire laissée à la charge du titulaire (150 euros en 2026)"
+  - "La participation forfaitaire laissée à la charge du titulaire (150 euros en 2026, hausse prévue par le projet de loi de finances pour 2027)"
   - "La liste des formations éligibles"
 revisions:
   - "2026 : la participation forfaitaire du titulaire passe de 100 à 150 euros par formation (montant revu chaque 1er janvier, confirmé sur service-public.fr le 2026-09-05)"
+  - "2026-11 : 2026-11-27 : service-public.fr (page vérifiée le 27/06/2026, relue le 27/11/2026) confirme 500 et 5 000 euros, 800 et 8 000 euros, et la participation de 150 euros ; elle signale que le projet de loi de finances pour 2027 prévoit une hausse de cette participation selon la situation et la formation, y compris pour une demande validée à partir du 2 octobre 2026 : phrase ajoutée"
 phrase_generale: "Le compte personnel de formation est un compte en euros alimenté en travaillant, qui vous suit tout au long de votre vie active, même au chômage. Les sommes ajoutées chaque année, le plafond et les restes à charge changent régulièrement : pour connaître votre solde et les règles à jour, consultez votre compte en ligne ou les sources officielles indiquées plus bas."
 collecte: former.collecte.md
 ---
@@ -37,7 +38,7 @@ Pour un salarié à temps plein, il se remplit de 500 euros par an, jusqu'à un 
 
 Il permet de financer une formation qui débouche sur un diplôme ou un titre reconnu, un bilan de compétences, une validation des acquis de l'expérience, et le permis de conduire dans certains cas.
 
-Depuis 2026, une participation de 150 euros reste à votre charge pour chaque formation. Vous en êtes dispensé si vous êtes demandeur d'emploi, ou si l'employeur, France Travail ou la région la prennent en charge.
+Depuis 2026, une participation de 150 euros reste à votre charge pour chaque formation. Vous en êtes dispensé si vous êtes demandeur d'emploi, ou si l'employeur, France Travail ou la région la prennent en charge. Attention : le projet de loi de finances pour 2027 prévoit d'augmenter cette participation selon votre situation et la formation choisie, y compris pour certaines demandes faites depuis octobre 2026. Tant que la loi n'est pas votée, la règle actuelle s'applique : vérifiez le montant affiché sur Mon compte formation au moment de vous inscrire.
 
 Quand le compte ne suffit pas, un abondement peut le compléter. Votre conseiller ou un conseil en évolution professionnelle peut vous aider à monter ce financement.
 

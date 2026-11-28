@@ -7,7 +7,7 @@ tags: [casier judiciaire, bulletin n° 3, bulletin n° 2, effacement, réhabilit
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "bulletin n° 3"
     definition: "Le relevé le plus limité du casier judiciaire : seulement les condamnations lourdes. C'est le seul que la personne peut demander elle-même : il ne peut être délivré à personne d'autre."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page de Service Public (F35453, publiée le 20 octobre 2025) confirme que le bulletin n° 2 peut être délivré aux organismes qui exercent une activité culturelle, éducative ou sociale auprès des mineurs et à certaines autorités (préfets, autorités militaires, organismes de contrôle d'une profession), et qu'un employeur ne peut le solliciter que pour un poste en contact avec des mineurs ; cette page ne traite pas du bulletin n° 3"
   - "2026-11-04 : le formulaire de demande du bulletin n° 3 (Service Public) confirme qu'il ne peut être demandé que par la personne concernée ou son représentant légal et qu'il ne peut en aucun cas être délivré à un tiers (amende prévue) ; « un employeur peut le demander pour certains postes » et « aucun bulletin n'est demandé pour la grande majorité des emplois » n'y figurent pas (retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-casier-judiciaire-bulletins (20/08/2026))"
 phrase_generale: "Le casier judiciaire comporte plusieurs relevés, appelés bulletins, dont le contenu et les personnes qui peuvent les consulter diffèrent, et une condamnation peut s'effacer dans certaines conditions. Les délais d'effacement et les règles changent selon les situations : renseignez-vous auprès d'un conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: justice.collecte.md
 ---

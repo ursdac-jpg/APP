@@ -7,7 +7,7 @@ tags: [transports en commun, carte de réduction régionale, transport à la dem
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "carte de réduction régionale des transports"
     definition: "Tarif réduit sur les trains et les cars d'une région, proposé par certaines régions aux personnes à faibles ressources. Le nom, le tarif et les conditions varient d'une région à l'autre."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Les tarifs réduits des réseaux de bus des agglomérations"
 revisions:
   - "2026-11-04 : la page de la Carte Solidaire (Nouvelle-Aquitaine) confirme une carte de réduction pour les personnes à faibles ressources ; la priorité des demandeurs d'emploi au transport à la demande, la gratuité pour les demandeurs d'emploi, la gratuité des applications de covoiturage et les aides au vélo n'y figurent pas (retirées ou assouplies)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (transports-nouvelle-aquitaine-carte-solidaire, transports-nouvelle-aquitaine-tad)"
 collecte: mobilite.collecte.md
 voir_aussi_chiffres: "Combien de personnes n'ont pas de voiture ici"
 ---

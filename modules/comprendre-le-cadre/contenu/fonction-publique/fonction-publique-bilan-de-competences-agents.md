@@ -7,7 +7,7 @@ tags: [fonction publique, bilan de compétences, agent public, reconversion, con
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "bilan de compétences"
     definition: "Un accompagnement qui aide à faire le point sur ses compétences et ses envies pour construire un projet d'évolution professionnelle."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Les règles de la fonction publique territoriale (non traitée ici)"
 revisions:
   - "2026-11-03 : deux fiches Service Public relues (fonction publique d'État et hospitalière, vérifiées le 01/08/2026). Elles annoncent qu'un arrêté, prévu par le décret n° 2026-366 du 7 mai 2026, précisera les règles d'organisation : à reprendre à sa parution. La fonction publique territoriale n'est pas décrite : aucune page ouverte."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-bilan-competences-fpe (01/08/2026), service-public-bilan-competences-fph (01/08/2026))"
 phrase_generale: "Un agent public, fonctionnaire ou contractuel, peut demander un bilan de compétences pour préparer une évolution ou une reconversion. Les règles, les durées et les organismes qui s'en occupent peuvent changer : renseignez-vous auprès de votre service des ressources humaines ou consultez les sources officielles indiquées plus bas."
 collecte: fonction-publique.collecte.md
 ---

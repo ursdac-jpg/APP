@@ -7,7 +7,7 @@ tags: [Programme Vacances-Travail, PVT, Australie, séjour à l'étranger, deuxi
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-23
+verifie_le: 2026-11-27
 lexique:
   - terme: "Programme Vacances-Travail (PVT)"
     definition: "Dispositif qui permet à un jeune de partir dans un autre pays pour voyager, avec le droit d'y travailler pour financer son séjour. Les conditions dépendent du pays d'origine et de la destination."
@@ -20,6 +20,7 @@ ce_qui_change_souvent:
   - "Le nombre de places disponibles chaque année"
 revisions:
   - "2026-11-23 : fiche créée d'après l'actualité de Service-Public « Programme Vacances-Travail en Australie : les règles changent » (publiée le 20/11/2026), page copiée par Denis le 23/11/2026 et relue en entier ; l'annonce du gouvernement australien du 17/11/2026 n'a pas été lue directement"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-pvt-australie-regles-changent (20/11/2026))"
 phrase_generale: "Le gouvernement australien a annoncé de nouvelles règles, plus strictes, pour prolonger son séjour en Australie avec un Programme Vacances-Travail. Les dates, les durées de travail et les places disponibles se lisent sur la page de Service-Public indiquée plus bas, qui peut être mise à jour."
 collecte: jeunes.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [fonction publique, agent public, activité accessoire, assistant familial
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-16
+verifie_le: 2026-11-27
 lexique:
   - terme: "activité accessoire"
     definition: "Activité exercée en plus de l'emploi public, avec l'autorisation de l'administration employeur."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-15 : fiche créée d'après l'actualité Service-Public A19131 du 09/11/2026, relevée par ChatGPT et par Perplexity ; page relue et vérifiée le 16/11/2026 (ligne suivante), délai de réponse confirmé"
   - "2026-11 : 2026-11-16 : page ouverte et relue en entier : définition de l'assistant familial, accueil continu ou intermittent (continu au-delà de 15 jours consécutifs), contenu de la demande écrite, délai de réponse d'un mois (deux mois si des informations manquent), silence valant refus"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-assistant-familial-agents-publics (09/11/2026))"
 phrase_generale: "Un agent public peut désormais être autorisé par son administration à exercer, en plus de son emploi, une activité d'assistant familial. Les conditions et les délais se confirment auprès de votre administration ou sur la page de Service-Public indiquée plus bas."
 collecte: fonction-publique.collecte.md
 ---

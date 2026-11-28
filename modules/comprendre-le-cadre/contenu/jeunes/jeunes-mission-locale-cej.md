@@ -7,7 +7,7 @@ tags: [Mission locale, contrat d'engagement jeune, CEJ, moins de 26 ans, accompa
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "Mission locale"
     definition: "Structure qui accompagne gratuitement les jeunes de 16 à 25 ans sortis du système scolaire, sur l'emploi et la formation, mais aussi le logement, la santé, la mobilité."
@@ -23,7 +23,8 @@ ce_qui_change_souvent:
   - "Le montant de l'allocation du contrat d'engagement jeune"
   - "Le nombre d'heures d'activités et sa modulation"
   - "Les règles de cumul avec d'autres aides"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cej (01/04/2026), francetravail-allocation-cej)"
 phrase_generale: "Pour les jeunes qui ne sont plus à l'école, la Mission locale est le premier interlocuteur : l'accompagnement est gratuit et couvre l'emploi, la formation, mais aussi le logement, la santé et la mobilité. Les âges concernés, la durée du contrat d'engagement jeune et l'allocation changent régulièrement : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

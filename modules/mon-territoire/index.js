@@ -589,6 +589,7 @@ function _mtLigneEmployeur(e, communePersonne, communeVue) {
     '<span class="d-block fw-semibold">' + _mtEsc(e.nom) + '</span>' +
     '<span class="d-block small">' + _mtNatureLibelle(e) + ' · ' + _mtEsc(lieux) + '</span>' +
     (mtViaProspection(e) ? '<span class="d-block small">' + _mtEsc(_mtLibelleSecteur(e.secteur)) + '</span>' + _mtPastilleProspection() : '') +
+    (mtPetitEmployeur(e) ? _mtPastillePetitEmployeur() : '') +
     (proche ? '<span class="badge text-bg-light mt-1"><i class="bi bi-geo-alt"></i> Dans votre intercommunalité</span>' : '') +
     '<button type="button" class="btn btn-sm btn-primary mt-2" data-mt-fiche="' + _mtEsc(e.id) + '">Voir la fiche</button></div>';
 }
@@ -663,6 +664,8 @@ function _mtRenduListe() {
 // Rubrique « Via prospection » (chantier docs/CHANTIER_VIA_PROSPECTION_QUI_FAIT_QUOI_2026-10-18.md) : les employeurs repérés par l'outil de prospection, à part des listes habituelles.
 // Mêmes briques que le reste du module : puces de secteur avec compteur (comme « Où voir les offres »), bandeau des communes (B.32), cartes d'employeur.
 // ------------------------------------------------------------
+// Pastille « Petit employeur local » (recensement par commune, maquette validée le 28/11/2026) : même place et même forme que la pastille « Via prospection ».
+function _mtPastillePetitEmployeur() { return '<span class="badge text-bg-secondary mt-1"><i class="bi bi-shop"></i> ' + MT_MARQUE_PETIT_EMPLOYEUR + '</span>'; }
 function _mtPastilleProspection() { return '<span class="badge text-bg-primary mt-1"><i class="bi bi-binoculars"></i> ' + MT_MARQUE_PROSPECTION + '</span>'; }
 function _mtPhraseProspection() {
   return 'Cet employeur a été repéré lors d’une démarche de prospection, pas parce qu’il a publié une offre. Nous ne savons pas s’il recrute en ce moment : une candidature spontanée est possible, et il vaut mieux téléphoner d’abord.';
@@ -1036,13 +1039,16 @@ function _mtRenduFiche() {
   var offre = mtOffreDeLEmployeur(_mtDonnees.offres, e.id, aujourdhui);
   if (offre) { actions += '<span class="d-inline-block">' + _mtBoutonOffres(offre.page, 'Ses offres publiées', 'btn btn-primary') + '<span class="d-block small text-muted">L’employeur publie lui-même ses offres sur cette page. Vous quittez l’application.</span></span> '; }
   else if (aff.recrutement) { actions += _mtBoutonLienExterne(e.recrutement, 'Page de recrutement') + ' '; }   // repli : l'adresse notée sur la fiche elle-même quand la page n'est pas (encore) dans offres.txt
-  var noteSite = e.enAttente ? '<p class="small text-muted mb-0"><i class="bi bi-pause-circle"></i> ' + _mtEsc(MT_MESSAGE_ATTENTE + ((e.telephone || telsMagasins) ? MT_MESSAGE_ATTENTE_TELEPHONE : '')) + '</p>'
+  var petitEmployeur = mtPetitEmployeur(e);
+  var noteSite = petitEmployeur ? '' : e.enAttente ? '<p class="small text-muted mb-0"><i class="bi bi-pause-circle"></i> ' + _mtEsc(MT_MESSAGE_ATTENTE + ((e.telephone || telsMagasins) ? MT_MESSAGE_ATTENTE_TELEPHONE : '')) + '</p>'
     : ((!aff.site && e.nom) ? '<p class="small text-muted mb-0">Le site de l’organisme n’est pas encore vérifié : il sera indiqué ici dès que ce sera fait.</p>' : '');
   var viaProspection = mtViaProspection(e);
   var messageAgences = mtMessageAgencesNombreuses(e);
   return _mtTitre('bi-building', e.nom) +
     (viaProspection ? '<p class="text-center">' + _mtPastilleProspection() + '</p>' : '') +
+    (petitEmployeur ? '<p class="text-center">' + _mtPastillePetitEmployeur() + '</p>' : '') +
     '<div class="comprendre-le-cadre-encart mb-3">' + infos + '</div>' +
+    (petitEmployeur ? _mtEncart('bi-shop', '<strong>Petite entreprise sans site internet :</strong> présentez-vous sur place ou téléphonez.') : '') +
     (e.nbMagasinsGeneres ? '<p class="small text-muted"><i class="bi bi-info-circle"></i> Les magasins ajoutés viennent du registre officiel des entreprises' + (_mtDonnees.releveMagasins ? ' (relevé du ' + _mtDateFr(_mtDonnees.releveMagasins) + ')' : '') + ' : la liste peut être incomplète ou dépassée. ' + (e.etablissementsListe.some(function (x) { return (x.genere || x.telephoneReleve) && x.telephone; }) ? 'Les numéros ajoutés viennent des sites des enseignes ou des contributeurs d’OpenStreetMap (© OpenStreetMap, licence ODbL) : ils peuvent avoir changé. ' : '') + 'Appelez avant de vous déplacer.</p>' : '') +
     (messageAgences ? _mtEncart('bi-info-circle', _mtEsc(messageAgences)) : '') +
     (viaProspection ? _mtEncart('bi-binoculars', '<strong>Pourquoi cet employeur est ici ?</strong> ' + _mtEsc(_mtPhraseProspection())) : '') +

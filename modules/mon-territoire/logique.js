@@ -379,6 +379,12 @@ function mtMessageAgencesNombreuses(employeur) {
   return (employeur && employeur.nature === 'enseigne' && MT_SECTEURS_AGENCES_NOMBREUSES.indexOf(employeur.secteur) !== -1) ? MT_MESSAGE_AGENCES_NOMBREUSES : '';
 }
 function mtViaProspection(employeur) { return MT_RE_MARQUE_PROSPECTION.test(String((employeur && employeur.source) || '').trim()); }
+// Marque « Petit employeur local » (recensement par commune, décisions 3, 4 et 6 de Denis du 28/11/2026, maquette docs/MAQUETTE_PETITS_EMPLOYEURS_LOCAUX_2026-11-28.html) :
+// une petite entreprise de proximité sans site internet, relevée dans le répertoire officiel des entreprises, porte « Petit employeur local ; » au DÉBUT de sa colonne source.
+// Elle reste dans les listes habituelles (pas de rubrique à part) ; la carte et la fiche montrent une pastille et l'encart « Petite entreprise sans site internet ».
+var MT_MARQUE_PETIT_EMPLOYEUR = 'Petit employeur local';
+var MT_RE_MARQUE_PETIT_EMPLOYEUR = /^Petit employeur local ;/;
+function mtPetitEmployeur(employeur) { return MT_RE_MARQUE_PETIT_EMPLOYEUR.test(String((employeur && employeur.source) || '').trim()); }
 // { normaux, prospection } : chaque fiche est dans UNE SEULE des deux listes.
 function mtSeparerProspection(employeurs) {
   var r = { normaux: [], prospection: [] };
@@ -771,6 +777,9 @@ function mtVerifierEmployeurs(texte, contexte) {
     // La marque ne se devine pas : forme exacte au début de la source, sinon la fiche passerait en silence dans les listes habituelles.
     if (!mtViaProspection(e) && /prospection/i.test(e.source || '')) { erreurs.push(ou + 'la marque doit s’écrire exactement « Via prospection ; » au début de la source (le mot « prospection » ne doit pas apparaître ailleurs)'); }
     if (mtViaProspection(e) && e.nature !== 'local') { erreurs.push(ou + 'une fiche « Via prospection » est un employeur local (nature « local »)'); }
+    if (!mtPetitEmployeur(e) && /petit employeur local/i.test(e.source || '')) { erreurs.push(ou + 'la marque doit s’écrire exactement « Petit employeur local ; » au début de la source'); }
+    if (mtPetitEmployeur(e) && e.nature !== 'local') { erreurs.push(ou + 'une fiche « Petit employeur local » est un employeur local (nature « local »)'); }
+    if (mtPetitEmployeur(e) && (e.site || e.recrutement)) { erreurs.push(ou + 'une fiche « Petit employeur local » n’a ni site ni page de recrutement (sinon, retirer la marque)'); }
     MT_COLONNES_EMPLOYEURS.forEach(function (c) { if (MT_RE_TIRET_LONG.test(e[c] || '')) { erreurs.push(ou + 'tiret long interdit (' + c + ')'); } });
   });
   return erreurs;
@@ -860,9 +869,12 @@ function mtOffresParGroupe(offres, dep, aujourdhuiIso, cleSecteur) {
   return r;
 }
 
+// Les fiches d'employeurs liées à une page d'offres : la colonne « employeur » peut en nommer plusieurs, séparées par des virgules (une page de groupe partagée par plusieurs enseignes, décision de Denis 28/11/2026 : une seule ligne, jamais de doublon).
+function mtEmployeursDeLOffre(o) { return String((o && o.employeur) || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+
 // La page d'offres d'un employeur qui a une fiche (bouton « Ses offres publiées »), ou null.
 function mtOffreDeLEmployeur(offres, idEmployeur, aujourdhuiIso) {
-  var l = offres.filter(function (o) { return o.employeur === idEmployeur && mtFraicheurOffre(o.date, aujourdhuiIso) !== 'masquee'; });
+  var l = offres.filter(function (o) { return mtEmployeursDeLOffre(o).indexOf(idEmployeur) !== -1 && mtFraicheurOffre(o.date, aujourdhuiIso) !== 'masquee'; });
   return l.length ? l[0] : null;
 }
 
@@ -909,7 +921,11 @@ function mtVerifierOffres(texte, contexte) {
     if (MT_TERRITOIRES_OFFRES.indexOf(o.territoire) === -1) { erreurs.push(ou + 'territoire inconnu : ' + o.territoire); }
     if (!/^https:\/\/\S+$/.test(o.page)) { erreurs.push(ou + 'page : une adresse https est attendue'); }
     if (MT_ADRESSES_INTERDITES_OFFRES.test(o.page)) { erreurs.push(ou + 'page d’un intermédiaire ou d’un site qui recopie des offres : interdit'); }
-    if (o.employeur && contexte.employeurs && contexte.employeurs.indexOf(o.employeur) === -1) { erreurs.push(ou + 'fiche d’employeur inconnue : ' + o.employeur); }
+    var liees = mtEmployeursDeLOffre(o);
+    liees.forEach(function (x, i) {
+      if (contexte.employeurs && contexte.employeurs.indexOf(x) === -1) { erreurs.push(ou + 'fiche d’employeur inconnue : ' + x); }
+      if (liees.indexOf(x) !== i) { erreurs.push(ou + 'fiche d’employeur nommée deux fois : ' + x); }
+    });
     if (!o.date) { erreurs.push(ou + 'sans date de vérification à la main : la ligne ne doit pas exister'); }
     else if (!MT_RE_DATE.test(o.date)) { erreurs.push(ou + 'date invalide (AAAA-MM-JJ)'); }
     else if (contexte.aujourdhui && mtFraicheur(o.date, contexte.aujourdhui) === 'future') { erreurs.push(ou + 'date dans le futur'); }
@@ -1012,9 +1028,9 @@ if (typeof module !== 'undefined') {
     mtNbFacultativesFin: mtNbFacultativesFin, mtCompleterFin: mtCompleterFin, mtColonnesAEcrire: mtColonnesAEcrire, MT_COLONNES_FACULTATIVES_FIN: MT_COLONNES_FACULTATIVES_FIN, mtUrlCarte: mtUrlCarte, mtEstTelephone: mtEstTelephone, mtTelephoneAffiche: mtTelephoneAffiche, mtMailAffiche: mtMailAffiche, mtEstTactile: mtEstTactile,
     mtParserLieux: mtParserLieux, MT_MARQUE_PETITE_STRUCTURE: MT_MARQUE_PETITE_STRUCTURE, mtPetiteStructure: mtPetiteStructure, MT_RE_MAIL: MT_RE_MAIL, mtRayonMigre: mtRayonMigre, mtLieuxDuRayon: mtLieuxDuRayon, mtLieuEnStructure: mtLieuEnStructure, mtCarteStructureHtml: mtCarteStructureHtml, mtBoutonSignalerCarteHtml: mtBoutonSignalerCarteHtml, mtHrefTelephone: mtHrefTelephone, mtEchapperHtml: mtEchapperHtml, mtRechercherLieux: mtRechercherLieux, mtLieuxVisibles: mtLieuxVisibles, MT_DEPARTEMENTS: MT_DEPARTEMENTS, MT_DEPARTEMENT_PAR_DEFAUT: MT_DEPARTEMENT_PAR_DEFAUT, mtDepartement: mtDepartement, mtDepartementOuvert: mtDepartementOuvert, mtDepartementsOuverts: mtDepartementsOuverts, mtMajuscule: mtMajuscule, mtNomsDesDepartementsOuverts: mtNomsDesDepartementsOuverts, mtPhraseTerritoireNonCouvert: mtPhraseTerritoireNonCouvert, mtCommunesDuDepartement: mtCommunesDuDepartement, mtEmployeursDuDepartement: mtEmployeursDuDepartement, mtRequeteSensible: mtRequeteSensible, mtVerifierLieux: mtVerifierLieux,
     mtFreinsCorrespondants: mtFreinsCorrespondants, mtFreinParTitre: mtFreinParTitre, mtLieuxPourFrein: mtLieuxPourFrein, mtTypeDeFicheLexique: mtTypeDeFicheLexique, mtLieuxDuType: mtLieuxDuType,
-    MT_MARQUE_PROSPECTION: MT_MARQUE_PROSPECTION, mtViaProspection: mtViaProspection, mtMessageAgencesNombreuses: mtMessageAgencesNombreuses, mtSeparerProspection: mtSeparerProspection,
+    MT_MARQUE_PROSPECTION: MT_MARQUE_PROSPECTION, mtViaProspection: mtViaProspection, MT_MARQUE_PETIT_EMPLOYEUR: MT_MARQUE_PETIT_EMPLOYEUR, mtPetitEmployeur: mtPetitEmployeur, mtMessageAgencesNombreuses: mtMessageAgencesNombreuses, mtSeparerProspection: mtSeparerProspection,
     mtRechercherEmployeurs: mtRechercherEmployeurs, mtRechercherSecteurs: mtRechercherSecteurs, mtVerifierEmployeurs: mtVerifierEmployeurs,
     MT_COLONNES_OFFRES: MT_COLONNES_OFFRES, MT_GROUPES_OFFRES: MT_GROUPES_OFFRES, MT_VALIDITE_OFFRES_MOIS: MT_VALIDITE_OFFRES_MOIS, mtParserOffres: mtParserOffres, mtFraicheurOffre: mtFraicheurOffre, mtGroupeOffre: mtGroupeOffre,
-    MT_ADRESSES_INTERDITES_OFFRES: MT_ADRESSES_INTERDITES_OFFRES, mtOffresVisibles: mtOffresVisibles, mtOffresParGroupe: mtOffresParGroupe, mtOffreDeLEmployeur: mtOffreDeLEmployeur, mtVerifierOffres: mtVerifierOffres, mtRechercherOffres: mtRechercherOffres, mtTelephoneValide: mtTelephoneValide, mtFormaterTelephone: mtFormaterTelephone, mtLiensDepuisRegistre: mtLiensDepuisRegistre, mtLienAffichable: mtLienAffichable
+    MT_ADRESSES_INTERDITES_OFFRES: MT_ADRESSES_INTERDITES_OFFRES, mtOffresVisibles: mtOffresVisibles, mtOffresParGroupe: mtOffresParGroupe, mtEmployeursDeLOffre: mtEmployeursDeLOffre, mtOffreDeLEmployeur: mtOffreDeLEmployeur, mtVerifierOffres: mtVerifierOffres, mtRechercherOffres: mtRechercherOffres, mtTelephoneValide: mtTelephoneValide, mtFormaterTelephone: mtFormaterTelephone, mtLiensDepuisRegistre: mtLiensDepuisRegistre, mtLienAffichable: mtLienAffichable
   };
 }

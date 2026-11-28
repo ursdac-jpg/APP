@@ -7,7 +7,7 @@ tags: [armées, Légion étrangère, engagement, premier contrat, sélection, na
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "Légion étrangère"
     definition: "Un corps de l'armée de terre qui recrute des volontaires, français ou étrangers, pour un premier contrat de cinq ans."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Les centres de recrutement et les dates de sélection"
 revisions:
   - "2026-11-03 : page d'accueil du site officiel de recrutement de la Légion étrangère (legion-recrute.com) ouverte et relue ; elle ne porte pas de date de mise à jour. Aucun montant de solde n'est repris : la page n'en donne pas. Les sites privés d'orientation militaire se contredisent sur l'âge minimal et sur la naturalisation : seule la page officielle est suivie."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (legion-recrute-conditions)"
 phrase_generale: "La Légion étrangère recrute des volontaires, français ou étrangers, avec des conditions d'âge, de sélection et de durée de contrat. Ces conditions peuvent changer : pour savoir si vous pouvez candidater, rendez-vous au centre d'information et de recrutement le plus proche ou consultez les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---

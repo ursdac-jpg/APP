@@ -410,3 +410,14 @@ test('API : les taches programmees sont reservees au bon jeton et passent par le
     assert.deepStrictEqual(appels, [['lire'], ['agir', { op: 'fait', id: 'smic-annonce' }]]);
   } finally { await s.fermer(); }
 });
+
+test('serveur de veille : un bandeau demande de relancer l\'outil quand son code a changé depuis le lancement (consigne 623)', async () => {
+  const s = await lancer({ codePerime: () => true });
+  try {
+    const t = (await requete(s.port, '/veille.html')).corps.toString('utf8');
+    assert.ok(t.indexOf('mis à jour depuis que vous l') !== -1, 'bandeau présent');
+    assert.ok(t.indexOf('<body><div class="note warn" role="alert"') !== -1, 'bandeau placé dans la vraie balise body, pas dans le commentaire de l\'en-tête');
+  } finally { await s.fermer(); }
+  const s2 = await lancer({ codePerime: () => false });
+  try { assert.ok((await requete(s2.port, '/veille.html')).corps.toString('utf8').indexOf('mis à jour depuis que vous l') === -1, 'pas de bandeau sinon'); } finally { await s2.fermer(); }
+});

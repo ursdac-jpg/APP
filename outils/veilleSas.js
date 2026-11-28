@@ -17,7 +17,7 @@ const E = require('./veilleEcartes.js');
 const CHEMINS = { lieux: 'outils/sas/lieux.sas.txt', employeurs: 'outils/sas/employeurs.sas.txt', complements: 'outils/sas/complements.sas.txt', offres: 'outils/sas/offres.sas.txt' };
 const COLONNES = { lieux: T.FICHIERS.lieux.colonnes, employeurs: T.FICHIERS.employeurs.colonnes, complements: ['cible', 'registre', 'telephone', 'source'], offres: T.FICHIERS.offres.colonnes };
 const MAX_LIGNES = 100;   // un import (collage de lignes dans le sas) : inchangé
-const MAX_ACTIONS_SAS = 1500;   // retirer du sas les fiches validées en un seul « Enregistrer » (demande de Denis, 04/11/2026) ; les sas font environ 1 000 fiches au plus
+const MAX_ACTIONS_SAS = 3000;   // retirer du sas les fiches validées en un seul « Enregistrer » (demande de Denis, 04/11/2026, relevé le 28/11/2026 : un sas peut dépasser 2 000 fiches)
 const RE_ID = /^[a-z0-9][a-z0-9-]{1,80}$/;
 const SOURCE_ABSENTE = 'proposée par un assistant, source non donnée';
 const TIRET_LONG = new RegExp(String.fromCharCode(0x2013) + '|' + String.fromCharCode(0x2014), 'g');
@@ -524,10 +524,11 @@ function appliquer(fichier, texteSas, actions, registres, ctx, aujourdhui) {
       const r = analyserLot(fichier, String(ac.ligne || ''), registres, sans.texte, ctx, aujourdhui);
       if (!r.ok) { return { ok: false, erreur: id + ' : ' + r.erreur }; }
       if (r.lignes.length !== 1 || r.lignes[0].statut !== 'prete') { return { ok: false, erreur: id + ' : la ligne corrigée n\'est pas valide (' + ((r.lignes[0] && r.lignes[0].problemes[0] && r.lignes[0].problemes[0].message) || (r.lignes[0] && r.lignes[0].statut) || 'illisible') + ').' }; }
-      // Les marques « Via prospection ; » et « Petite structure ; » (début de la source) ne se perdent ni ne s'ajoutent en corrigeant une carte du sas : la fiche changerait de rubrique en silence.
+      // Les marques « Via prospection ; », « Petite structure ; » et « Petit employeur local ; » (début de la source) ne se perdent ni ne s'ajoutent en corrigeant une carte du sas : la fiche changerait de rubrique en silence.
       const avant = (lireSas(texte, colonnes).lignes.filter(function (l) { return l.id === id; })[0] || {}).valeurs || {}, apres = r.lignes[0].valeurs || {};
       if (colonnes.indexOf('source') !== -1) {
         if (L.mtViaProspection(avant) !== L.mtViaProspection(apres)) { return { ok: false, erreur: id + ' : le début de la source (« Via prospection ; ») ne peut pas être changé ici : la fiche changerait de rubrique.' }; }
+        if (L.mtPetitEmployeur(avant) !== L.mtPetitEmployeur(apres)) { return { ok: false, erreur: id + ' : le début de la source (« Petit employeur local ; ») ne peut pas être changé ici : la fiche changerait de catégorie.' }; }
         if (L.mtPetiteStructure(avant) !== L.mtPetiteStructure(apres)) { return { ok: false, erreur: id + ' : le début de la source (« Petite structure ; ») ne peut pas être changé ici : la fiche changerait de catégorie.' }; }
       }
       const nouvelle = T.formater(colonnes, Object.assign({}, r.lignes[0].valeurs, { date: '' }));

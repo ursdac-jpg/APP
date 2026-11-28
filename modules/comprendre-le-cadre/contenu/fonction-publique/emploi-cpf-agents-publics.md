@@ -7,7 +7,7 @@ tags: [CPF, agent public, fonction publique, formation, heures, conversion, droi
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "CPF d'un agent public"
     definition: "Compte personnel de formation alimenté en heures (et non en euros) pour les agents de la fonction publique."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les règles de conversion des droits en euros"
 revisions:
   - "2026-11-03 : relu sur Service Public : compte personnel de formation dans la fonction publique d'État (vérifiée le 01/08/2026) : 25 heures par an jusqu'à 150 heures, conversion des euros à raison d'une heure pour 15 euros, compte d'engagement citoyen à raison d'une heure pour 12 euros, refus et commission administrative paritaire"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cpf-fpe (01/08/2026))"
 phrase_generale: "Dans la fonction publique, le compte personnel de formation se compte en heures et non en euros, et les règles varient selon le statut de l'agent. Le nombre d'heures acquises, le plafond et les conditions d'un refus peuvent changer : renseignez-vous auprès de votre service des ressources humaines ou consultez les sources officielles indiquées plus bas."
 collecte: fonction-publique.collecte.md
 ---

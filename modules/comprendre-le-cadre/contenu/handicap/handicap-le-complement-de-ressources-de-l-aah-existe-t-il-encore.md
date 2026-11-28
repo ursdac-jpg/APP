@@ -7,7 +7,7 @@ tags: [complément de ressources, AAH, garantie de ressources, suppression, 2019
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-07
+verifie_le: 2026-11-27
 lexique:
   - terme: "AAH"
     definition: "allocation aux adultes handicapés"
@@ -22,7 +22,8 @@ ce_qui_change_souvent:
   - "Le montant du complément (179,31 € par mois) et de la garantie de ressources (1 220,90 € par mois), selon la page vérifiée le 1er avril 2026"
   - "La fin du maintien de 10 ans pour les personnes qui le touchaient à la date de suppression"
   - "Une mesure de la loi de finances pour 2024 sur l'AAH après l'âge de la retraite, dont la date dépend d'un décret"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-complement-ressources (09/11/2026))"
 phrase_generale: "Le complément de ressources de l'allocation aux adultes handicapés n'est plus accordé aux nouvelles demandes, mais certaines personnes qui le touchaient déjà peuvent le garder pour une durée limitée. Les règles et les montants évoluent : la CAF peut vous renseigner sur votre situation."
 collecte: handicap.collecte.md
 ---

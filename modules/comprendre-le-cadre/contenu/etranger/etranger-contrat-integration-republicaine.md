@@ -7,7 +7,7 @@ tags: [contrat d'intégration républicaine, CIR, OFII, formation civique, forma
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "OFII"
     definition: "Office français de l'immigration et de l'intégration. L'établissement public qui reçoit les personnes étrangères arrivant en France et organise leur parcours d'intégration."
@@ -30,6 +30,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-03 : niveaux A2 (carte pluriannuelle) et B1 (carte de résident), examen civique de 40 questions et test de français confirmés sur immigration.interieur.gouv.fr (page sans date affichée)"
   - "2026-10 : depuis le 1er janvier 2026, la formation civique se termine par l'examen civique (40 questions, 80 % de réussite), nécessaire pour une carte pluriannuelle ; niveau de français demandé : A2 pour une carte pluriannuelle, B1 pour une carte de résident ; vérifié sur service-public.fr (page vérifiée le 26 juin 2026) le 2026-10-05"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-contrat-integration-republicaine (26/06/2026), ofii-accueil-integration (lue au navigateur), interieur-parcours-integration-republicaine (lue au navigateur))"
 phrase_generale: "Après un premier titre de séjour, la personne qui souhaite rester en France signe avec l'État un contrat d'intégration républicaine, préparé par l'OFII, qui comprend notamment des formations. Sa durée, ses obligations et ses conditions peuvent changer : renseignez-vous auprès de l'OFII ou consultez les sources officielles indiquées plus bas."
 collecte: etranger.collecte.md
 ---

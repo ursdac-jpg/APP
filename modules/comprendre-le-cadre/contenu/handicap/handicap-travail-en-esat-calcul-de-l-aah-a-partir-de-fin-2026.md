@@ -7,7 +7,7 @@ tags: [AAH, Esat, calcul de l'AAH, décret 2026, ressources du dernier trimestre
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-07
+verifie_le: 2026-11-27
 lexique:
   - terme: "AAH"
     definition: "allocation aux adultes handicapés"
@@ -19,11 +19,13 @@ voir_aussi_lexique: []
 sources:
   - legifrance-decret-2026-547-aah
   - caf-aah-esat-declaration-trimestrielle
+  - caf-aah-esat-partenaires-2026
 ce_qui_change_souvent:
   - "Les dates d'application : 1er octobre, 1er novembre ou 1er décembre 2026 selon le mois d'ouverture du droit"
   - "La base de calcul de l'AAH pour les personnes qui travaillent en Esat"
   - "Les précisions que la CAF donne sur l'application du décret"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : l'application en trois vagues (octobre, novembre ou décembre 2026 selon le mois de la demande d'AAH) est confirmée par le document de la Caf pour les partenaires du 25/09/2026, ajouté aux sources ; la date du décret (n° 2026-547 du 25 juin 2026) est confirmée sur une copie du Journal officiel du 27 juin 2026, Légifrance restant bloqué"
 phrase_generale: "La façon de calculer l'allocation aux adultes handicapés pour les personnes qui travaillent en Esat a changé par décret, avec une application progressive selon la date d'ouverture du droit. La CAF qui verse votre allocation peut vous dire à partir de quand le nouveau calcul vous concerne."
 collecte: handicap.collecte.md
 ---

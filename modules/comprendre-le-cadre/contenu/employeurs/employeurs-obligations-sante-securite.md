@@ -7,7 +7,7 @@ tags: [DUERP, document unique d'évaluation des risques, sécurité au travail, 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "document unique d'évaluation des risques professionnels (DUERP)"
     definition: "Document obligatoire dès l'embauche du premier salarié, qui recense les risques identifiés dans l'entreprise pour la santé et la sécurité. Mis à jour régulièrement, transmis au service de prévention et de santé au travail."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les modalités de conservation et de transmission du DUERP"
 revisions:
   - "2026-11-04 : la page de l'INRS confirme le DUERP dès l'embauche du premier salarié, sa mise à jour annuelle au-delà de onze salariés et lors de tout aménagement important, la contravention de 5e classe et le service de prévention et de santé au travail ; l'obligation générale d'adapter le poste et de maintenir la capacité à occuper un emploi n'y figure pas (paragraphe retiré)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (ameli-duerp, inrs-duerp-obligations (04/10/2024), inrs-mortel-ton-taf)"
 phrase_generale: "Dès l'embauche du premier salarié, l'employeur doit évaluer les risques professionnels, adapter le poste et assurer des formations de sécurité. Les obligations précises et les échéances de mise à jour changent selon la taille de l'entreprise et le secteur : consultez les sources officielles indiquées plus bas."
 collecte: employeurs.collecte.md
 ---

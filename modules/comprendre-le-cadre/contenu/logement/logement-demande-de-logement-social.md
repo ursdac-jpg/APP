@@ -7,7 +7,7 @@ tags: [logement social, HLM, numéro unique d'enregistrement, plafond de ressour
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "numéro unique d'enregistrement"
     definition: "Numéro attribué dès qu'une demande de logement social est déposée. Il sert à suivre la demande, à la renouveler, et il garde l'ancienneté."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Les pièces demandées et les modalités de dépôt"
 revisions:
   - "2026-11-04 : la page Service Public (F869) confirme une demande par département (un seul dossier en Île-de-France), le dépôt en ligne ou à un guichet enregistreur, les plafonds selon la région et le foyer, les priorités ; le numéro unique, le renouvellement annuel, l'avis d'imposition d'il y a deux ans et la commission d'attribution n'y figurent pas (assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-demande-logement-social (11/09/2026))"
 collecte: logement.collecte.md
 ---
 

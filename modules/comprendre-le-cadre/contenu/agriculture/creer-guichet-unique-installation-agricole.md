@@ -7,7 +7,7 @@ tags: [agriculture, installation, guichet unique, France Services Agriculture, c
 territoire: region
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "France Services Agriculture"
     definition: "Réseau en cours de création qui offrira, à partir du 1er janvier 2027, un guichet unique par département pour informer, orienter et accompagner les porteurs de projet agricole et les futurs cédants."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Les niveaux d'accompagnement et les dates de mise en place"
 revisions:
   - "2026-11-03 : article de Cap Métiers Nouvelle-Aquitaine (29/10/2026) relu : entrée en service le 1er janvier 2027, deux niveaux d'accompagnement, appel à candidatures de la DRAAF pour agréer les structures (décret n° 2026-323 du 28 avril 2026) ; l'article précise que les liens publics destinés aux candidats sont encore à venir"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (capmetiers-france-services-agriculture)"
 phrase_generale: "Un guichet unique doit regrouper à terme, dans chaque département, l'accueil des personnes qui veulent s'installer en agriculture. Les dates de mise en place et les missions exactes peuvent évoluer : pour savoir à qui vous adresser aujourd'hui, demandez à la chambre d'agriculture ou consultez les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

@@ -75,6 +75,19 @@ test('lireEtClasser : répond (avec la page), mène ailleurs, refuse les robots,
   assert.strictEqual(delai.etat, 'sans-reponse');
 });
 
+test('lireEtClasser : un site muet sans « www. » mais qui répond avec « www. » est signalé « mène ailleurs » vers l\'adresse avec « www. » (jamais vers un autre site)', async () => {
+  const muet = Object.assign(new Error('refusé'), { cause: { code: 'ECONNREFUSED' } });
+  const f = reseau({ 'https://cfa.fr/': muet, 'https://www.cfa.fr/': page('<title>CFA</title>'), 'https://seul.fr/': muet, 'https://www.seul.fr/': muet, 'https://fuite.fr/': muet, 'https://www.fuite.fr/': new Response('', { status: 301, headers: { location: 'https://autre.com/' } }), 'https://autre.com/': page('<title>Autre</title>') });
+  const o = { fetch: f, resoudre: PUBLIC };
+  const r = await C.lireEtClasser('https://cfa.fr/', o);
+  assert.strictEqual(r.etat, 'ailleurs'); assert.strictEqual(r.finale, 'https://www.cfa.fr/'); assert.match(r.detail, /www/);
+  assert.strictEqual((await C.lireEtClasser('https://seul.fr/', o)).etat, 'sans-reponse', 'muet aussi avec « www. »');
+  assert.strictEqual((await C.lireEtClasser('https://fuite.fr/', o)).etat, 'sans-reponse', 'la version « www. » qui mène vers un autre site ne compte pas');
+  const deja = reseau({ 'https://www.deja.fr/': muet });
+  assert.strictEqual((await C.lireEtClasser('https://www.deja.fr/', { fetch: deja, resoudre: PUBLIC })).etat, 'sans-reponse');
+  assert.deepStrictEqual(deja.appels, ['https://www.deja.fr/'], 'pas de « www.www. »');
+});
+
 test('garde-fous : une redirection vers un site privé, local ou en http n\'est JAMAIS suivie ; un nom qui pointe vers une adresse privée n\'est jamais ouvert', async () => {
   const f = reseau({
     'https://piege.fr/': new Response('', { status: 302, headers: { location: 'https://interne.exemple/secret' } }),
@@ -453,4 +466,30 @@ test('retest réduit : seules les fiches mises de côté sont revérifiées, le 
     tables.lieux[0].attente = undefined; tables.employeurs[0].attente = undefined;
     assert.strictEqual(c.demarrerMisesDeCote().ok, false);
   } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
+});
+
+// ---------- Petit employeur local (brique B.82, docs/CHANTIER_RECENSEMENT_PAR_COMMUNE.md) : contrôle par le répertoire officiel ----------
+const SasPetit = require('../outils/veilleControleSas.js');
+const repertoireFaux = (etat, siret) => function () { return Promise.resolve({ ok: true, json: () => Promise.resolve({ results: [{ matching_etablissements: [{ siret: siret, etat_administratif: etat }] }] }) }); };
+
+test('tachesDeCarte : un petit employeur local donne son SIRET, une autre fiche non', () => {
+  const petit = { id: 'p', valeurs: { nom: 'Exemple', source: 'Petit employeur local ; répertoire officiel, SIRET 12345678900011, ouvert le 03/04/2026' }, etabs: [] };
+  assert.equal(tachesDeCarte(petit, 'employeurs').siret, '12345678900011');
+  const autre = { id: 'a', valeurs: { nom: 'Exemple', source: 'Sirene, SIRET 12345678900011' }, etabs: [] };
+  assert.equal(tachesDeCarte(autre, 'employeurs').siret, '');
+});
+
+test('verdictDe : le répertoire décide pour un petit employeur (ouvert, fermé, incertain)', () => {
+  assert.deepEqual(verdictDe({ repertoire: { etat: 'ouvert' }, site: { url: '', etat: 'absente' } }), { verdict: 'complet', motif: '' });
+  assert.deepEqual(verdictDe({ repertoire: { etat: 'ferme' } }), { verdict: 'main', motif: 'ferme-repertoire' });
+  assert.deepEqual(verdictDe({ repertoire: { etat: 'sans-reponse' } }), { verdict: 'main', motif: 'repertoire-incertain' });
+});
+
+test('lireRepertoire : ouvert, fermé, introuvable, sans réponse', async () => {
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('A', '12345678900011'))).etat, 'ouvert');
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('F', '12345678900011'))).etat, 'ferme');
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('A', '99999999900011'))).etat, 'introuvable');
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', () => Promise.resolve({ ok: false }))).etat, 'sans-reponse');
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', () => Promise.reject(new Error('réseau')))).etat, 'sans-reponse');
+  assert.match((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('A', '12345678900011'))).url, /^https:\/\/annuaire-entreprises\.data\.gouv\.fr\/etablissement\/12345678900011$/);
 });

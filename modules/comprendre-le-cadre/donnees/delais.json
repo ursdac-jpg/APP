@@ -7,7 +7,7 @@
   "fiche": "emploi-csp",
   "rayon": "emploi",
   "titre": "Le contrat de sécurisation professionnelle (CSP), comment ça marche ?",
-  "verifie_le": "2026-11-04"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Droits et recours",
@@ -17,7 +17,7 @@
   "fiche": "handicap-inaptitude-medecine-du-travail",
   "rayon": "handicap",
   "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus",
-  "verifie_le": "2026-10-05"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Droits et recours",
@@ -27,7 +27,7 @@
   "fiche": "juridique-litige-avec-l-employeur",
   "rayon": "juridique",
   "titre": "Un litige avec l'employeur : le conseil de prud'hommes",
-  "verifie_le": "2026-11-04"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Droits et recours",
@@ -37,7 +37,7 @@
   "fiche": "logement-droit-au-logement-opposable",
   "rayon": "logement",
   "titre": "Le droit au logement opposable (DALO) : faire reconnaître un besoin prioritaire",
-  "verifie_le": "2026-11-04"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Famille et enfants",
@@ -47,7 +47,7 @@
   "fiche": "garde-aide-france-travail",
   "rayon": "garde",
   "titre": "L'aide à la garde d'enfants de France Travail (AGE) pour reprendre un emploi ou une formation",
-  "verifie_le": "2026-11-04"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Famille et enfants",
@@ -57,7 +57,7 @@
   "fiche": "garde-conge-supplementaire-de-naissance",
   "rayon": "garde",
   "titre": "Le congé supplémentaire de naissance : du temps en plus après l'arrivée d'un enfant",
-  "verifie_le": "2026-11-16"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Argent et banque",
@@ -67,7 +67,7 @@
   "fiche": "budget-droit-au-compte",
   "rayon": "budget",
   "titre": "Une banque refuse de m'ouvrir un compte : le droit au compte",
-  "verifie_le": "2026-11-03"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Créer son activité",
@@ -77,7 +77,7 @@
   "fiche": "creer-aides-a-la-creation",
   "rayon": "creer",
   "titre": "Créer son activité en gardant un filet : ACRE, ARE, ARCE, RSA",
-  "verifie_le": "2026-10-13"
+  "verifie_le": "2026-11-27"
  },
  {
   "theme": "Se former",
@@ -87,6 +87,6 @@
   "fiche": "former-projet-de-transition-professionnelle",
   "rayon": "former",
   "titre": "Le projet de transition professionnelle : se former pour changer de métier en gardant son salaire",
-  "verifie_le": "2026-11-04"
+  "verifie_le": "2026-11-27"
  }
 ]

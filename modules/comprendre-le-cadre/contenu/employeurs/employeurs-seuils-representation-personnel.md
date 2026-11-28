@@ -7,7 +7,7 @@ tags: [CSE, comité social et économique, délégué syndical, seuil d'effectif
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "comité social et économique (CSE)"
     definition: "Instance qui représente les salariés auprès de l'employeur. Obligatoire dès que l'effectif de 11 salariés est atteint pendant plus de 12 mois consécutifs."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page du ministère du Travail (CSE de 11 à 49 salariés, mise à jour le 11 décembre 2025) confirme le seuil de 11 salariés pendant plus de 12 mois consécutifs, un titulaire et un suppléant de 11 à 24 salariés, deux titulaires et deux suppléants de 25 à 49 salariés, et la dispense pour l'employeur de 11 à 20 salariés si personne ne se porte candidat sous 30 jours ; le délégué syndical à partir de 50 salariés et la dérogation pour désigner un élu du CSE n'y figurent pas (retirés, à confirmer sur une page dédiée)"
   - "2026-11-04 : la page du ministère du Travail (les délégués syndicaux, publiée le 26 août 2016) confirme la désignation d'un délégué syndical dans une entreprise ou un établissement d'au moins 50 salariés et, en dessous, la désignation d'un membre de la délégation du personnel au CSE"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-cse-11-49 (11/12/2025, lue au navigateur))"
 phrase_generale: "Les obligations d'un employeur en matière de représentation du personnel grandissent avec la taille de l'entreprise, par exemple la mise en place d'un comité social et économique. Les seuils d'effectif et les délais peuvent changer : pour savoir ce qui s'applique à une entreprise, consultez les sources officielles indiquées plus bas."
 collecte: employeurs.collecte.md
 ---

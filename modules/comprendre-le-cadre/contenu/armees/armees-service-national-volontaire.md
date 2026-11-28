@@ -7,7 +7,7 @@ tags: [armées, service national, volontaire, jeunes, Cirfa, 10 mois, Défense+]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "service national"
     definition: "Un engagement militaire volontaire de dix mois dans les armées, ouvert aux personnes de 18 à 25 ans, avec sélection et solde."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Le nombre de places et la solde"
 revisions:
   - "2026-11-03 : fiche Service Public « Service national » (vérifiée le 15/09/2026) ouverte et relue. La page dit que le dispositif doit débuter en septembre 2026 avec environ 3 000 volontaires et propose une section pour une candidature en 2027 : à reconfirmer sur le site des armées."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-service-national (15/09/2026))"
 phrase_generale: "Le service national volontaire est un engagement dans les armées, volontaire et sélectif, ouvert à de jeunes adultes. L'âge, la durée, les conditions de candidature et la rémunération peuvent évoluer : renseignez-vous auprès du centre d'information et de recrutement des armées ou consultez les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---

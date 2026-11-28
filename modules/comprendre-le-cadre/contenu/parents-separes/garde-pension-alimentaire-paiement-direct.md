@@ -7,7 +7,7 @@ tags: [pension alimentaire, impayé, paiement direct, commissaire de justice, pa
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "paiement direct"
     definition: "Procédure par laquelle un commissaire de justice demande à un tiers qui doit de l'argent au parent débiteur de verser directement la pension alimentaire au parent créancier."
@@ -27,6 +27,7 @@ ce_qui_change_souvent:
   - "Les démarches possibles avec la CAF ou l'Aripa"
 revisions:
   - "2026-11-03 : relu sur Service Public : paiement direct (vérifiée le 18/11/2024, page ancienne) et pension alimentaire impayée (vérifiée le 30/01/2026) : un seul jour de retard suffit, impayés des 6 mois précédents, réponse du tiers sous 8 jours, versement en 12 mensualités, amende de 1 500 euros (3 000 en cas de récidive) pour le tiers"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-paiement-direct (18/11/2024), service-public-asf (01/04/2026), service-public-pension-impayee (30/01/2026))"
 phrase_generale: "Quand une pension alimentaire n'est pas payée, la procédure de paiement direct peut être lancée dès le premier impayé : un commissaire de justice demande le paiement à l'employeur ou à la banque du parent qui doit payer. Les délais, les frais et les démarches changent régulièrement : renseignez-vous auprès de la CAF, d'un commissaire de justice ou consultez les sources officielles indiquées plus bas."
 collecte: parents-separes.collecte.md
 ---

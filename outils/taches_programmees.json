@@ -168,8 +168,8 @@
       ],
       "sources": [
         {
-          "nom": "Insee, indice des prix à la consommation",
-          "url": "https://www.insee.fr/fr/statistiques/2121597"
+          "nom": "Insee, « L'essentiel sur... l'inflation » (lien vers la dernière publication mensuelle)",
+          "url": "https://www.insee.fr/fr/statistiques/4268033"
         }
       ],
       "faite": "2026-11-17",
@@ -195,11 +195,11 @@
       ],
       "sources": [
         {
-          "nom": "Insee, indice des prix à la consommation",
-          "url": "https://www.insee.fr/fr/statistiques/2121597"
+          "nom": "Insee, « L'essentiel sur... l'inflation » (lien vers la dernière publication mensuelle)",
+          "url": "https://www.insee.fr/fr/statistiques/4268033"
         }
       ],
-      "faite": null,
+      "faite": "2026-11-27",
       "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
@@ -212,12 +212,39 @@
       }
     },
     {
+      "id": "inflation-novembre-definitif",
+      "titre": "Inflation de novembre : chiffre définitif",
+      "date": "2026-12-11",
+      "estimee": false,
+      "pourquoi": "Le bloc « Le Smic et l'inflation » affiche l'estimation provisoire de novembre (2,9 % sur un an, publiée le 27/11/2026). Le chiffre définitif paraît le 11/12/2026 (date annoncée par l'Insee sur la publication du 27/11).",
+      "quoi": "Inflation sur un an (ensemble des prix), puis énergie, alimentation, services, et variation sur un mois, pour novembre 2026, version définitive. Puis l'estimation de décembre paraît le 05/01/2027.",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/donnees/smic-inflation.json"
+      ],
+      "sources": [
+        {
+          "nom": "Insee, « L'essentiel sur... l'inflation » (lien vers la dernière publication mensuelle)",
+          "url": "https://www.insee.fr/fr/statistiques/4268033"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-11-27",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Inflation » : chiffre définitif de novembre, le mois d'avant, il y a un an, la série du graphique (smic-inflation.json)",
+          "Ligne « détails à jour » du mot « Inflation » du Lexique"
+        ],
+        "nouveaute": "Inutile pour une mise à jour mensuelle courante : aucune ligne, sauf si une rubrique nouvelle est créée (alors ajouter une ligne)"
+      }
+    },
+    {
       "id": "smic-annonce",
-      "titre": "Smic : y a-t-il une annonce de hausse ?",
+      "titre": "Smic : appliquer le nouveau montant du 1er décembre 2026",
       "date": "2026-12-01",
-      "estimee": true,
-      "pourquoi": "Le discours du Premier ministre du 09/11/2026 (vie-publique.fr, discours 305299) annonce un Smic en hausse de 1,6 % au 1er décembre 2026, soit environ 1 502 euros par mois (montant très probablement net, le texte ne le précise pas). Le décret n'est pas encore publié au Journal officiel : le fichier du Smic dit toujours 12,31 euros depuis le 01/06/2026 et ne doit pas changer avant ce décret. À faire à la parution : relever le texte officiel (brut, horaire, date d'effet), puis appliquer la marche à suivre de `docs/VERIFICATIONS_A_DATE_FIXE.md`. Rubrique « Ce qui change au prochain Smic » : EN RÉSERVE (décision de Denis, 23/11/2026) ; ni audit ni maquette avant le décret, à reproposer seulement après la mise à jour des chiffres (mode A, effort haut).",
-      "quoi": "Montant du Smic horaire brut, date d'effet, texte officiel (décret ou arrêté, date de parution au Journal officiel). Dire clairement si rien n'est encore publié.",
+      "estimee": false,
+      "pourquoi": "Le décret n° 2026-1082 du 25/11/2026 est paru au Journal officiel du 26/11/2026 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987), relu le 27/11/2026 : à partir du 01/12/2026, 12,51 euros brut de l'heure, 1 897,35 euros brut par mois pour 35 heures, hausse de 1,6 %, minimum garanti 4,39 euros, Mayotte 9,71 euros ; net estimé 1 501,94 euros selon info.gouv.fr (« Ce qui change en décembre 2026 »). Décision de Denis du 27/11/2026 : l'application garde 12,31 euros jusqu'au 30/11 et passe au nouveau montant le 01/12/2026. Ce jour-là : appliquer la marche à suivre de `docs/VERIFICATIONS_A_DATE_FIXE.md` (smic-inflation.json, smic-dares.md, mots du Lexique, tous les textes qui citent 1 867,02 euros ou 12,31 euros, tests figés), et faire retirer par Denis l'entrée « Hausse du Smic de 1,6 % annoncée » du balayage de novembre (remplacée par « Smic : 12,51 euros de l'heure au 1er décembre 2026, le décret est paru », proposée le 27/11/2026). Rubrique « Ce qui change au prochain Smic » : EN RÉSERVE (décision de Denis, 23/11/2026), à reproposer seulement après la mise à jour des chiffres (mode A, effort haut). Le changement du balayage « Smic : 12,51 euros de l'heure au 1er décembre 2026 » attend dans le sas depuis le 27/11/2026 (le test du Smic refuse un montant absent de smic-inflation.json) : le valider dans le même passage, une fois smic-inflation.json à jour.",
+      "quoi": "Rien à rechercher : le décret est relevé. Appliquer les montants le 01/12/2026.",
       "fichiers": [
         "modules/comprendre-les-chiffres/donnees/smic-inflation.json",
         "modules/comprendre-les-chiffres/contenu/smic-dares.md",
@@ -254,7 +281,7 @@
       "titre": "Smic : décret de revalorisation publié ?",
       "date": "2026-12-15",
       "estimee": true,
-      "pourquoi": "En 2025, le décret est paru le 18/12. Même mission que la tâche précédente, à refaire si rien n'était publié le 1er décembre.",
+      "pourquoi": "En 2025, le décret est paru le 18/12. Même mission que la tâche précédente, à refaire si rien n'était publié le 1er décembre. Fait le 27/11/2026 : décret n° 2026-1082 paru au Journal officiel du 26/11/2026 ; application des montants le 01/12/2026, voir la tâche « Smic : appliquer le nouveau montant du 1er décembre 2026 ».",
       "quoi": "Même relevé que « Smic : y a-t-il une annonce de hausse ? », avec la date d'application.",
       "fichiers": [
         "modules/comprendre-les-chiffres/donnees/smic-inflation.json",
@@ -266,7 +293,7 @@
           "url": "https://www.legifrance.gouv.fr/jorf"
         }
       ],
-      "faite": null,
+      "faite": "2026-11-27",
       "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
@@ -751,6 +778,66 @@
           "Vidéo de présentation, si l’accueil a changé"
         ],
         "nouveaute": "Seulement si un texte ou un écran visible a changé : ajouter une ligne"
+      }
+    },
+    {
+      "id": "csp-apres-2026",
+      "titre": "CSP : prolongé après le 31/12/2026 ?",
+      "date": "2026-12-15",
+      "estimee": true,
+      "pourquoi": "La fiche emploi/emploi-csp dit que le contrat de sécurisation professionnelle est prolongé jusqu'au 31/12/2026. Au 27/11/2026, ni Service-Public (F13819, vérifiée le 06/08/2026) ni les actualités de l'Unédic n'annoncent la suite pour 2027 (contrôle du lot 4 de la veille complète).",
+      "quoi": "Le CSP est-il prolongé en 2027 (texte, durée, conditions) ? Si rien n'est publié, le dire clairement.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/emploi/emploi-csp.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service-Public, contrat de sécurisation professionnelle",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F13819"
+        },
+        {
+          "nom": "Unédic, actualités",
+          "url": "https://www.unedic.org/actualites"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-11-27",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Fiche « emploi-csp » : date de fin du dispositif"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
+      }
+    },
+    {
+      "id": "metiers-en-tension-apres-2026",
+      "titre": "Régularisation « métiers en tension » : prolongée après le 31/12/2026 ?",
+      "date": "2027-01-05",
+      "estimee": false,
+      "pourquoi": "La fiche etranger/etranger-regularisation-par-le-travail dit que la carte de séjour « métiers en tension » (article L. 435-4 du Ceseda, loi du 26 janvier 2024) n'existe que jusqu'au 31/12/2026, sauf prolongation par la loi. Au 27/11/2026, aucune prolongation adoptée n'a été trouvée (sites d'avocats seulement ; Légifrance n'a pas pu être ouvert, contrôle du lot 5 de la veille complète).",
+      "quoi": "La voie L. 435-4 est-elle prolongée ou remplacée (texte, date, conditions) ? Si rien n'est publié, retirer de la fiche la phrase sur cette voie et garder l'admission exceptionnelle au séjour.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/etranger/etranger-regularisation-par-le-travail.md"
+      ],
+      "sources": [
+        {
+          "nom": "Légifrance, Ceseda, admission exceptionnelle au séjour",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070158/LEGISCTA000042772028/"
+        },
+        {
+          "nom": "Ministère de l'Intérieur, liste des métiers en tension",
+          "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/liste-des-metiers-en-tension-pour-travailleurs-etrangers"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-11-27",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Fiche « etranger-regularisation-par-le-travail » : voie des métiers en tension"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
       }
     }
   ]

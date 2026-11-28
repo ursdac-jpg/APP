@@ -7,7 +7,7 @@ tags: [accompagnement, France Travail, Mission locale, Cap emploi, RSA, orientat
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "organisme référent"
     definition: "Structure chargée de vous accompagner après votre inscription à France Travail : France Travail, la Mission locale, Cap emploi ou le département, selon votre situation."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Le partage des publics entre France Travail et le département"
 revisions:
   - "2026-11-04 : la page du ministère du Travail sur la loi pour le plein emploi ne mentionne aucun délai d'orientation de six semaines ; le délai est retiré du texte"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-loi-plein-emploi (05/02/2025, lue au navigateur), travail-emploi-accompagnement-renove-rsa (27/03/2025, lue au navigateur))"
 phrase_generale: "Depuis la loi pour le plein emploi, toute personne sans emploi qui cherche du travail est inscrite à France Travail, y compris les bénéficiaires du RSA et les jeunes suivis par la Mission locale ; être inscrit ne veut pas dire être suivi par un conseiller France Travail. Les structures et les règles d'orientation évoluent : pour savoir qui vous accompagne, demandez à France Travail ou consultez les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---

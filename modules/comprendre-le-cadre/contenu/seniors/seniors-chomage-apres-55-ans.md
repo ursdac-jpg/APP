@@ -7,7 +7,7 @@ tags: [chômage, allocation chômage, ARE, 55 ans, seniors, durée d'indemnisati
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-08
+verifie_le: 2026-11-27
 lexique: []
 voir_aussi_lexique: []
 sources:
@@ -19,7 +19,8 @@ ce_qui_change_souvent:
   - "L'âge à partir duquel le maintien des droits jusqu'à la retraite est possible"
   - "Le nombre de jours en plus accordés pour une formation"
   - "Les conditions du maintien des droits"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (unedic-duree-indemnisation (05/10/2026), unedic-parametres-avril-2026, unedic-ce-qui-change-1er-avril-2025 (25/02/2025))"
 phrase_generale: "Les règles du chômage ne sont pas les mêmes pour les personnes en fin de carrière, et elles changent régulièrement. Les durées et les âges se vérifient sur le site de l'Unédic ou auprès de votre conseiller France Travail."
 collecte: seniors.collecte.md
 ---

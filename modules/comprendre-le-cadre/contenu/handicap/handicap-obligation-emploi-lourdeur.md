@@ -7,7 +7,7 @@ tags: [obligation d'emploi, OETH, 6 pour cent, AGEFIPH, reconnaissance de la lou
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "obligation d'emploi des travailleurs handicapés"
     definition: "Règle qui impose à tout employeur d'au moins 20 salariés d'employer 6 % de personnes handicapées, ou de verser une contribution."
@@ -22,7 +22,8 @@ sources:
 ce_qui_change_souvent:
   - "Le montant de l'aide liée à la lourdeur du handicap"
   - "Les règles de calcul de la contribution des employeurs"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-oeth (13/03/2026), service-public-rlh (01/06/2026))"
 phrase_generale: "Des mécanismes agissent en arrière-plan de l'emploi des personnes handicapées : l'obligation d'emploi imposée aux entreprises d'une certaine taille, et une aide quand le handicap pèse lourd sur le travail. Les seuils, les pourcentages et les montants changent régulièrement : consultez les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

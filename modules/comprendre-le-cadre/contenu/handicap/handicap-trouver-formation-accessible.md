@@ -7,7 +7,7 @@ tags: [formation, accessibilité, handicap, QuiForme, Carif-Oref, organisme de f
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "Carif-Oref"
     definition: "Réseau régional qui informe sur la formation et l'emploi. Il recense les organismes de formation et les centres de formation des apprentis dans l'outil QuiForme."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Les informations affichées dans la fiche de chaque organisme"
 revisions:
   - "2026-11-03 : fiche rédigée d'après le communiqué de l'Agefiph et du Réseau des Carif-Oref (septembre 2026) et l'outil QuiForme (ouverts le 03/11/2026) ; les chiffres cités sont ceux du communiqué"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (agefiph-quiforme (01/10/2026), intercariforef-quiforme)"
 phrase_generale: "Un outil public de recherche d'organismes de formation propose un filtre « Accueil handicap » pour repérer les formations où l'on sera bien accueilli. Les organismes listés et les informations affichées évoluent régulièrement : pour une formation précise, contactez directement l'organisme ou consultez les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

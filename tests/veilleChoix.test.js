@@ -78,7 +78,8 @@ test('lireFiche (vrai depot, lecture seule) : chaque fiche propose des choix du 
     (r.champs.sources || []).forEach((s) => { sources++; if (r.choix.sourcesRayon.some((x) => x.nom === s)) { dansRayon++; } });
   });
   assert.ok(fiches >= 120);
-  assert.ok(dansRayon / sources >= 0.9, 'au moins 90 % des sources des fiches sont dans la liste de leur rayon (mesure du 2026-10-18 : 97 %) : ' + dansRayon + '/' + sources);
+  // Depuis le 27/11/2026, la liste du rayon reprend aussi les sources du registre que citent ses fiches : toute source d'une fiche, si elle est au registre, est proposée.
+  assert.ok(dansRayon / sources >= 0.97, 'au moins 97 % des sources des fiches sont dans la liste de leur rayon : ' + dansRayon + '/' + sources);
 });
 
 test('guillemetsFr : aucun texte propose ne contient de guillemet droit (il serait refuse a l\'enregistrement) ; tous les mots du vrai Lexique passent', () => {

@@ -51,6 +51,9 @@ test('Aucun texte du Lexique ni des fiches ne cite un montant mensuel du Smic ab
   const base = path.join(RACINE, 'modules/comprendre-le-cadre/contenu');
   fs.readdirSync(base).forEach((rayon) => {
     const d = path.join(base, rayon);
+    // Le balayage est une archive datée des changements officiels : il cite le montant annoncé à la date de l'annonce (Smic à venir, anciens montants),
+    // ce n'est pas un texte à tenir à jour (27/11/2026 : l'annonce du Smic du 1er décembre bloquait l'enregistrement de Denis).
+    if (rayon === 'balayage') { return; }
     if (fs.statSync(d).isDirectory()) { fs.readdirSync(d).filter((f) => /\.md$/.test(f)).forEach((f) => fichiers.push(path.relative(RACINE, path.join(d, f)))); }
   });
   const trouves = [];

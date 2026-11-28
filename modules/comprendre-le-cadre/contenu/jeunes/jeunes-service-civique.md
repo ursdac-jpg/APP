@@ -7,7 +7,7 @@ tags: [service civique, engagement, indemnité, mission d'intérêt général, j
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "service civique"
     definition: "Engagement volontaire de 6 à 12 mois sur une mission d'intérêt général, pour les 16-25 ans (30 ans si handicap), indemnisé par l'État, sans condition de diplôme."
@@ -21,7 +21,8 @@ sources:
 ce_qui_change_souvent:
   - "Le montant de l'indemnité et de la prestation de subsistance"
   - "Les compléments pour les boursiers et allocataires du RSA"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-service-civique (17/07/2026), service-civique-gouv)"
 phrase_generale: "Le service civique est un engagement sur une mission utile à la société, indemnisé et sans condition de diplôme : aider des personnes âgées, accompagner des élèves, protéger l'environnement, animer des activités. Les âges, la durée et l'indemnité changent régulièrement : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

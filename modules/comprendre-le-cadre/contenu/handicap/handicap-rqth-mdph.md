@@ -7,7 +7,7 @@ tags: [RQTH, travailleur handicapé, MDPH, reconnaissance, aménagement de poste
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "RQTH"
     definition: "Reconnaissance de la qualité de travailleur handicapé. Décision de la MDPH qui ouvre l'accès à des aides et à un accompagnement pour l'emploi. Elle est confidentielle."
@@ -23,7 +23,8 @@ ce_qui_change_souvent:
   - "La durée d'attribution et les cas d'attribution à vie"
   - "La reconnaissance automatique pour certains jeunes"
   - "La liste des droits ouverts"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-rqth (24/03/2026), travail-emploi-droits-travailleurs-handicapes (lue au navigateur))"
 phrase_generale: "La reconnaissance de la qualité de travailleur handicapé s'adresse aux personnes dont un problème de santé réduit les possibilités de trouver ou de garder un emploi, même sans handicap visible, et se demande à la maison départementale des personnes handicapées. Les démarches, les durées de validité et les délais de réponse changent : renseignez-vous auprès de la maison départementale ou consultez les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

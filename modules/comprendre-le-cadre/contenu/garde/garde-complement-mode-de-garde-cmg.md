@@ -7,7 +7,7 @@ tags: [CMG, CAF, Paje, assistante maternelle, garde à domicile, Pajemploi]
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "CMG"
     definition: "Complément de libre choix du mode de garde : aide de la CAF, versée dans le cadre de la Paje, qui prend en charge une partie du coût de la garde d'un jeune enfant."
@@ -29,6 +29,7 @@ revisions:
   - "2025-09 : réforme du CMG emploi direct (décrets n° 2025-514 et 2025-515 du 30 mai 2025), calcul aux heures déclarées et fin du reste à charge minimum de 15 pour cent ; versement à chaque parent en résidence alternée depuis le 1er décembre 2025 ; confirmé sur service-public.fr et caf.fr le 2026-09-05"
   - "2026-11-04 : les pages de l'Urssaf (mise à jour du 24 avril 2026) et de monenfant.fr confirment le CMG jusqu'aux 12 ans de l'enfant pour une personne qui vit seule avec lui depuis le 1er septembre 2025, le versement individuel à chaque parent depuis le 1er décembre 2025, le versement jusqu'aux 6 ans de l'enfant le plus jeune et un montant qui varie selon les ressources du foyer et l'âge du plus jeune enfant ; le CMG « majoré », les bénéficiaires du RSA ou de l'allocation aux adultes handicapés sans condition d'activité, les demandeurs d'emploi indemnisés et les personnes en formation, la limite à l'emploi direct pour la prolongation jusqu'aux 12 ans et le nombre d'enfants n'y figurent pas (retirés ou assouplis)"
   - "2026-11-04 : la page de la Caf (CMG) confirme les situations ouvrant droit (au moins une heure de travail le mois de la demande, RSA avec démarche d'insertion professionnelle, allocation aux adultes handicapés, allocation de solidarité spécifique, étudiant, service civique) et la majoration de 30 % pour une personne seule avec son ou ses enfants ; les demandeurs d'emploi indemnisés et les personnes en formation n'y figurent pas (restent retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cmg (01/04/2026), solidarites-cmg (lue au navigateur), legifrance-decret-2025-515-cmg (non ouverte : site bloqué), urssaf-evolution-cmg (24/04/2026), mesdroitssociaux-simulateur-cmg (non ouverte : site bloqué))"
 phrase_generale: "Le CMG est une aide de la CAF (ou de la MSA) qui prend en charge une partie du coût de la garde d'un jeune enfant par une assistante maternelle, une garde à domicile ou une micro-crèche. Les conditions pour y avoir droit, les montants et l'âge limite de l'enfant dépendent de votre situation et changent régulièrement : le plus sûr est de les vérifier auprès de la CAF ou sur les sources officielles indiquées plus bas."
 collecte: garde.collecte.md
 ---

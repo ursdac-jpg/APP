@@ -7,7 +7,7 @@ tags: [départ volontaire retraite, retraite, préavis, indemnité de départ, C
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "indemnité de départ volontaire à la retraite"
     definition: "Somme versée par l'employeur au salarié qui part de lui-même pour prendre sa retraite, à partir d'une certaine ancienneté. Elle est plus élevée si la convention collective le prévoit."
@@ -20,6 +20,7 @@ ce_qui_change_souvent:
   - "Le barème de l'indemnité légale de départ à la retraite"
 revisions:
   - "2026-11-04 : la page Service Public (F13965) confirme l'indemnité de départ à la retraite (au moins dix ans d'ancienneté, convention collective possiblement plus favorable) et un préavis identique à celui du licenciement ; les paliers de durée du préavis, l'écrit et l'absence de droit au chômage n'y figurent pas (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-depart-volontaire-retraite (15/05/2026, lue au navigateur))"
 phrase_generale: "Le départ volontaire à la retraite, c'est quitter son CDI de sa propre décision pour faire valoir ses droits à la retraite : ce n'est pas une démission. L'âge, la durée d'assurance, le préavis et l'indemnité changent selon la situation et la convention : avant de partir, confirmez-les auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [AGEFIPH, aides financières, travailleur handicapé, aménagement, format
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "AGEFIPH"
     definition: "Association pour la gestion du fonds pour l'insertion professionnelle des personnes handicapées. Elle finance des aides et des services pour l'emploi des personnes handicapées du secteur privé."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "La liste des aides et des appuis spécifiques"
 revisions:
   - "2025-10 : révision de l'offre de services et d'aides financières de l'AGEFIPH"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (agefiph-aides-financieres, agefiph-evolution-offre (05/11/2025))"
 phrase_generale: "L'AGEFIPH aide les personnes handicapées du secteur privé à chaque étape de leur parcours professionnel : se former, être recrutée, s'intégrer dans l'entreprise, créer son activité ou garder son emploi. Les aides disponibles et leurs montants changent régulièrement : renseignez-vous auprès de l'AGEFIPH ou d'un conseiller, ou consultez les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

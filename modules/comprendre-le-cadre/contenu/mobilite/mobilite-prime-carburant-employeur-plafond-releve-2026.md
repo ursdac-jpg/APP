@@ -7,7 +7,7 @@ tags: [prime carburant, prime de transport, carburant, salarié, employeur, traj
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-18
+verifie_le: 2026-11-27
 lexique:
   - terme: "exonération de cotisations"
     definition: "Une somme exonérée de cotisations et de contributions sociales n'est pas soumise à ces prélèvements, dans la limite d'un plafond."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-18 : fiche proposée d'après l'actualité Service-Public A18926 (publiée le 24/10/2026, mise à jour le 13/11/2026), page copiée par Denis et relue en entier ; relevée d'abord par ChatGPT ; source unique : la page elle-même renvoie vers les décrets du 20 et du 21 octobre 2026 qui n'ont pas été relus"
   - "2026-11 : 2026-11-18 : relecture croisée avec la page de l'Urssaf « Frais de transport domicile - lieu de travail : mesures 2026 » (mise à jour le 30/10/2026), ouverte et relue : la limite habituelle pour le carburant n'est plus donnée (la page Service-Public parle de 300 euros, l'Urssaf dit « déjà relevé de 300 à 600 € ») ; les assouplissements de conditions sont détaillés d'après l'Urssaf ; les deux sites ne disent pas la même chose pour la recharge des véhicules électriques (Service-Public : exclue, Urssaf : incluse), la fiche renvoie à l'employeur"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-prime-transport-plafond-2026 (24/10/2026), urssaf-prime-carburant-2026 (30/10/2026))"
 phrase_generale: "Votre employeur peut, s'il le souhaite, vous verser une prime pour vos frais de carburant ou de recharge entre votre domicile et votre travail. La limite d'exonération de cotisations est relevée pour une durée limitée. Le montant, la période et les conditions se lisent sur les pages de Service-Public et de l'Urssaf indiquées plus bas."
 maj_resume: "2026-11-18 : Pour une durée limitée, la prime carburant peut être versée même si vous avez des transports en commun près de chez vous, même si votre emploi du temps ne rend pas la voiture indispensable, et même si votre employeur paie déjà une partie de votre abonnement de transport."
 collecte: mobilite.collecte.md

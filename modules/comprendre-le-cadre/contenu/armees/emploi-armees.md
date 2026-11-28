@@ -7,7 +7,7 @@ tags: [armée, militaire, CIRFA, engagement, JDC]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-14
+verifie_le: 2026-11-27
 lexique: []
 voir_aussi_lexique: []
 sources:
@@ -18,6 +18,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : limites d'âge relues sur la FAQ de sengager.fr : de 17 ans et demi à 29 ans pour un militaire du rang, jusqu'à 32 ans pour un sous-officier ou un officier (et non « autour de 30 ans »)"
   - "2026-11-03 : paragraphe sur le service national remplacé par un renvoi vers les deux nouvelles fiches (pages Service Public ouvertes ce jour) ; le reste de la fiche n'est pas relu à nouveau"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (sengager-faq)"
 phrase_generale: "Les armées recrutent de nombreux métiers, pas seulement des métiers de combat, et le point de départ est un rendez-vous gratuit, sans engagement, au centre d'information et de recrutement le plus proche. Les conditions d'âge, de santé et de durée de contrat changent selon les corps : confirmez-les auprès du centre ou sur les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---

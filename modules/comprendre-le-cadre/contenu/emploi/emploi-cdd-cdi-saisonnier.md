@@ -7,7 +7,7 @@ tags: [CDD, CDI, contrat saisonnier, durée, renouvellement, prime de précarit�
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "prime de précarité"
     definition: "Indemnité de fin de contrat versée à la fin d'un CDD, d'au moins 10 % de la rémunération brute totale. Elle n'est pas due dans plusieurs cas, dont le contrat saisonnier."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-10 : précision sur les cas où la prime de précarité n'est pas due (rupture à l'initiative du salarié, faute grave) ; vérifié sur service-public.fr (F803 et F40) le 2026-10-05"
   - "2026-11-04 : la limite de deux renouvellements n'est pas confirmée sur la page relue (retirée)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cdd (21/08/2026), service-public-prime-precarite (06/10/2026))"
 voir_aussi_chiffres: "Comment on est embauché ici"
 phrase_generale: "Le CDI est la forme normale du contrat de travail, sans date de fin ; le CDD ne peut servir qu'à une tâche précise et temporaire ; le contrat saisonnier suit des règles propres. Les durées maximales, les indemnités et les délais changent selon les secteurs et les lois : confirmez-les auprès d'un conseiller ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md

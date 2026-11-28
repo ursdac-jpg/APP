@@ -7,7 +7,7 @@ tags: [propriétaire, héritage, travaux, rénovation, Anah, MaPrimeRénov', MaP
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "Anah"
     definition: "Agence nationale de l'habitat. Elle accorde des aides aux propriétaires pour améliorer les logements existants : économie d'énergie, adaptation, mise en sécurité."
@@ -31,6 +31,7 @@ ce_qui_change_souvent:
   - "L'accueil de France Rénov' dans chaque département"
 revisions:
   - "2026-11-04 : les pages du service public, de l'Anah, d'Action Logement (prêt travaux pour les salariés du secteur privé) et du réseau des ADIL (conseil gratuit, neutre, aides aux travaux comprises) confirment l'essentiel ; le caractère gratuit et confidentiel de l'accompagnement social d'Action Logement, l'ADIL « par département » (certaines sont interdépartementales) et SOLIHA ne sont pas confirmés (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-maprimerenov (01/09/2026), anah-accueil (23/09/2026), actionlogement-pret-travaux, actionlogement-pret-accession, anil-reseau-adil)"
 collecte: logement.collecte.md
 ---
 

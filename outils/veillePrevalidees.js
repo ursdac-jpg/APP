@@ -19,16 +19,20 @@ const BASES = {
   'texte-denis': 'Adresses et numéros copiés par Denis depuis la page officielle',
   'denis-main': 'Site ouvert et confirmé à la main par Denis',
   'test-et-assistant': 'Site testé : l\'assistant a lu la page, le nom et la zone y figurent',
-  'appel-denis': 'Numéro confirmé par un appel de Denis'
+  'appel-denis': 'Numéro confirmé par un appel de Denis',
+  'repertoire-officiel': 'Adresse confirmée par le répertoire officiel des entreprises (établissement ouvert) ; numéro non vérifié',
+  'annuaire-officiel': 'Adresse et numéro recopiés de l’annuaire officiel de l’administration (Service-Public) ; type et description proposés par l’assistant',
+  'fiche-employeur': 'Page de recrutement déjà vérifiée par Denis dans la fiche de l’employeur, rangée ici avec la fiche',
+  'page-lue': 'Page de recrutement trouvée sur le site de l’employeur ou de la structure, ouverte et lue par l’assistant (titre gardé en preuve)'
 };
-// Le niveau d'une base : « main » = vérifié par Denis lui-même (texte copié, site ouvert, appel) ; « assistant » = l'assistant a lu la page et l'adresse a été testée (Denis n'a pas encore ouvert la page).
-const NIVEAUX = { 'texte-denis': 'main', 'denis-main': 'main', 'appel-denis': 'main', 'test-et-assistant': 'assistant' };
+// Le niveau d'une base : « main » = vérifié par Denis lui-même (texte copié, site ouvert, appel) ; « assistant » = contrôlé par l'assistant sans que Denis ait ouvert la page (page lue et adresse testée, ou adresse retrouvée ouverte dans le répertoire officiel des entreprises, sans numéro).
+const NIVEAUX = { 'texte-denis': 'main', 'denis-main': 'main', 'appel-denis': 'main', 'test-et-assistant': 'assistant', 'repertoire-officiel': 'assistant', 'annuaire-officiel': 'assistant', 'fiche-employeur': 'main', 'page-lue': 'assistant' };
 // Une fiche déposée par la prospection (marque « Via prospection ; ») dont les coordonnées ont été vérifiées à la main par Denis, avec la date écrite par la prospection : « vérifiées à la main le JJ/MM/AAAA ».
 const RE_VERIFIEE_PROSPECTION = /^Via prospection ;.*vérifiées? à la main le \d{2}\/\d{2}\/\d{4}/;
 function baseDepuisSource(valeurs) { return RE_VERIFIEE_PROSPECTION.test(String((valeurs && valeurs.source) || '').trim()) ? 'denis-main' : ''; }
 const ENTETE = [
   '# Fiches du sas PRE-VALIDEES : deja controlees, que Denis peut retrouver et cocher en bloc dans l\'outil de veille. L\'application NE LIT PAS ce fichier.',
-  '# Format : sas (employeurs, lieux ou offres) | identifiant de la fiche | base du controle (texte-denis, denis-main, test-et-assistant ou appel-denis) | empreinte de la fiche au moment du controle.',
+  '# Format : sas (employeurs, lieux ou offres) | identifiant de la fiche | base du controle (texte-denis, denis-main, test-et-assistant, appel-denis, repertoire-officiel, annuaire-officiel, fiche-employeur ou page-lue) | empreinte de la fiche au moment du controle.',
   '# Si la fiche est modifiee ensuite, l\'empreinte ne correspond plus et le repere devient « modifiee depuis ». Aucune date ici : la date est celle du commit.'
 ];
 

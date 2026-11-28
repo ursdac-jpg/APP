@@ -1,7 +1,7 @@
 // Inscrit le repère « Pré-validée » de fiches du sas dans outils/sas/prevalidees.txt (le fichier que l'outil de veille lit pour afficher l'étoile).
 // À n'utiliser que pour des fiches réellement contrôlées, avec l'accord de Denis. Ne publie rien, ne date rien, ne touche à aucune fiche du sas.
 // Usage :
-//   node scripts/veille_sas/prevalider.js <sas> <base> <id1,id2,...>     (base : texte-denis | denis-main | test-et-assistant | appel-denis)
+//   node scripts/veille_sas/prevalider.js <sas> <base> <id1,id2,...>     (base : texte-denis | denis-main | test-et-assistant | appel-denis | repertoire-officiel | annuaire-officiel)
 //   node scripts/veille_sas/prevalider.js <sas> --amorcer                  (employeurs seulement : reprend la convention déjà en place, source avec « Denis » = texte-denis, source avec « testés » = test-et-assistant)
 //   DRY=1 devant la commande : simule et affiche seulement le nombre de lignes.
 const fs = require('fs'), path = require('path');

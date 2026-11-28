@@ -7,7 +7,7 @@ tags: [armées, volontariat, réserve opérationnelle, engagement, Cirfa, gendar
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "volontariat dans les armées"
     definition: "Engagement d'au moins 3 mois, pour les 17-26 ans, qui permet de s'initier aux métiers des armes avant de signer un contrat d'engagement. Une solde mensuelle est versée."
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
   - "Les dispositifs pour les moins de 25 ans (service militaire volontaire)"
 revisions:
   - "2026-11-03 : fiches Service Public relues : volontariat dans les armées et réserve opérationnelle (toutes deux vérifiées le 18/08/2026) ; les démarches d'inscription ont été précisées armée par armée"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-volontariat-armees (18/08/2026), service-public-reserve-operationnelle (05/11/2026))"
 phrase_generale: "Le volontariat et la réserve sont des façons d'essayer l'armée ou de la servir en gardant un autre emploi, sans passer par le contrat d'engagement. Les durées, les conditions et les indemnités changent régulièrement : renseignez-vous auprès du centre d'information et de recrutement des armées ou consultez les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---

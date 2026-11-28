@@ -7,7 +7,7 @@ tags: [SPIP, conseiller pénitentiaire d'insertion et de probation, probation, m
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "SPIP"
     definition: "Service pénitentiaire d'insertion et de probation. Service de l'administration pénitentiaire, présent dans chaque département, qui suit les personnes condamnées en détention et à l'extérieur."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Les programmes d'accompagnement proposés"
 revisions:
   - "2026-11-04 : la page du ministère de la Justice (suivi en milieu ouvert) confirme le contrôle des obligations fixées par le juge, les rapports aux magistrats et les partenaires du soin, de l'hébergement et de l'insertion professionnelle ; la formation, l'accès aux droits, l'orientation vers France Travail et la mission locale, l'instruction des aménagements de peine (décidés par le juge de l'application des peines) et le greffe du tribunal n'y figurent pas (retirés ou corrigés) ; le rôle en détention n'était pas sur cette page"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (justice-gouv-spip, justice-fr-suivi-milieu-ouvert)"
 collecte: justice.collecte.md
 ---
 

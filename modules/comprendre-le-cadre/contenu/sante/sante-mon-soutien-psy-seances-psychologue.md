@@ -7,7 +7,7 @@ tags: [santé mentale, psychologue, Mon soutien psy, Assurance maladie, tiers pa
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-23
+verifie_le: 2026-11-27
 lexique:
   - terme: "Mon soutien psy"
     definition: "Dispositif de l'Assurance maladie qui permet de voir un psychologue partenaire, avec des séances en partie remboursées."
@@ -31,6 +31,7 @@ revisions:
   - "2026-11 : 2026-11-09 : page « Remboursement de séances chez le psychologue : dispositif Mon soutien psy » de l'Assurance maladie (ameli.fr, datée du 16 septembre 2026) ouverte et relue ; page « Ce qui change en octobre 2026 » (info.gouv.fr, modifiée le 21 octobre 2026) pour le tiers payant"
   - "2026-11 : 2026-11-18 : actualité ameli.fr du 17/11/2026 « Mon journal mental : une application gratuite pour prendre soin de sa santé mentale » (page copiée par Denis et relue en entier) : dernier paragraphe ajouté, sans changement du dispositif Mon soutien psy"
   - "2026-11 : 2026-11-23 : actualité de Service-Public « Santé mentale : un nouveau dispositif en ligne pour aider les jeunes » (publiée le 20/11/2026, page copiée par Denis et relue en entier) : paragraphe ajouté sur le site Santé Mentale Étudiant, sans changement du dispositif Mon soutien psy ; la page du site lui-même n'a pas été lue"
+  - "2026-11 : 2026-11-27 : page ameli « Mon soutien psy » relue le 27/11/2026 : 12 séances au plus, dès 3 ans, attestation de carte Vitale, Santé Psy Étudiant confirmés ; ajout : pour les mineurs en affection de longue durée, le nombre de séances n'est plus plafonné dans le cadre d'un protocole de soin"
 phrase_generale: "Un dispositif de l'Assurance maladie, « Mon soutien psy », permet de voir un psychologue partenaire avec des séances en partie remboursées. Le prix de la séance, la part remboursée et le nombre de séances peuvent changer : ils se lisent sur le site de l'Assurance maladie."
 maj_resume: "2026-11-23 : Les étudiants peuvent aussi s'appuyer sur un site officiel, Santé Mentale Étudiant, qui les aide, eux et leurs proches, à s'informer et à trouver l'aide la mieux adaptée."
 collecte: sante.collecte.md
@@ -40,7 +41,7 @@ Si vous traversez une période difficile, ou si vous vous inquiétez pour votre 
 
 Il y a deux façons d'y entrer. Vous pouvez en parler à un médecin (votre médecin traitant, un médecin de l'hôpital, de la protection maternelle et infantile ou du milieu scolaire pour un enfant, un médecin du service de santé de l'université pour un étudiant) ou à une sage-femme. Il ou elle vous remet un courrier à donner au psychologue de votre choix, et peut repérer les situations d'urgence. Ou bien vous prenez directement rendez-vous avec un psychologue partenaire, sans passer par un médecin. Les psychologues partenaires se trouvent dans l'annuaire du dispositif, sur le site de l'Assurance maladie : seuls ceux qui ont signé une convention avec l'Assurance maladie en font partie.
 
-Le parcours commence par un entretien d'évaluation, au cabinet du psychologue, qui décide avec vous du nombre de séances de suivi. L'Assurance maladie prend en charge au maximum 12 séances par année civile et par personne : un entretien d'évaluation et jusqu'à 11 séances de suivi. Selon la situation, certaines séances de suivi peuvent se faire par vidéo, si vous et le psychologue êtes d'accord. Vous pouvez arrêter à tout moment ou changer de psychologue partenaire, en lui disant combien de séances vous avez déjà faites. Pour un mineur, les parents ou tuteurs doivent donner leur accord.
+Le parcours commence par un entretien d'évaluation, au cabinet du psychologue, qui décide avec vous du nombre de séances de suivi. L'Assurance maladie prend en charge au maximum 12 séances par année civile et par personne : un entretien d'évaluation et jusqu'à 11 séances de suivi. Pour un enfant ou un adolescent en affection de longue durée, le nombre de séances n'est plus limité quand elles font partie d'un protocole de soin : le médecin vous le précisera. Selon la situation, certaines séances de suivi peuvent se faire par vidéo, si vous et le psychologue êtes d'accord. Vous pouvez arrêter à tout moment ou changer de psychologue partenaire, en lui disant combien de séances vous avez déjà faites. Pour un mineur, les parents ou tuteurs doivent donner leur accord.
 
 Pour le premier rendez-vous, apportez votre attestation de carte Vitale papier et, si un médecin ou une sage-femme vous a orienté, son courrier. Les étudiants peuvent aussi avoir droit à des séances gratuites avec le dispositif « Santé Psy Étudiant », qui peut s'ajouter à « Mon soutien psy ».
 

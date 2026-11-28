@@ -7,7 +7,7 @@ tags: [agriculture, sécheresse, indemnité de solidarité nationale, pertes de 
 territoire: 24
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "indemnité de solidarité nationale (ISN)"
     definition: "Indemnisation gérée par l'État pour des exploitants agricoles non assurés qui ont subi des pertes de récoltes à cause d'un aléa climatique reconnu."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les dates d'ouverture et de fermeture de la téléprocédure"
 revisions:
   - "2026-11-03 : communiqué de la préfecture de la Dordogne du 28/10/2026 relu : productions reconnues sur tout le département, téléprocédure AléaNAT ouverte du 01/11/2026 au 31/12/2026, coordonnées de la direction départementale des territoires (courriel et deux numéros de téléphone)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (dordogne-gouv-isn-secheresse-2026 (28/10/2026))"
 phrase_generale: "Après une sécheresse reconnue, une indemnité de solidarité nationale peut aider les agriculteurs de la Dordogne qui n'étaient pas assurés contre les pertes de récoltes. Les conditions, les montants et les dates de demande dépendent de chaque décision : renseignez-vous auprès des services de l'État ou de la chambre d'agriculture, ou consultez les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

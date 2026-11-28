@@ -7,7 +7,7 @@ tags: [apprentissage, employeur, CFA, alternance, 1jeune1solution, recherche d'e
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "cellule régionale d'accompagnement à l'apprentissage"
     definition: "Équipe mise en place dans chaque région avec l'appui du préfet. Elle aide les jeunes qui le demandent à s'inscrire en formation par apprentissage et à chercher un employeur."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "L'organisation des cellules régionales d'accompagnement"
 revisions:
   - "2026-11-03 : fiche rédigée d'après la page du ministère du Travail « Faire de l'apprentissage un levier de réussite pour tous les jeunes et les entreprises » (mise à jour le 26/10/2026, ouverte le 03/11/2026) : le ministère constate que de nombreuses personnes inscrites en apprentissage n'ont pas encore trouvé de contrat"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-mobiliser-employeurs-apprentissage (17/11/2026, lue au navigateur))"
 phrase_generale: "Être inscrit dans une formation en apprentissage est une bonne étape, mais il faut aussi une entreprise qui signe le contrat : plusieurs personnes et structures peuvent vous aider à en trouver une. Les dispositifs d'aide et les délais changent selon les périodes : demandez à votre centre de formation, à la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

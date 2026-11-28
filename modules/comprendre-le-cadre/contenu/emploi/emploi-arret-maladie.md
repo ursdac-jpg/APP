@@ -7,7 +7,7 @@ tags: [arrêt maladie, arrêt de travail, indemnités journalières, délai de c
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "arrêt de travail"
     definition: "Prescription d'un médecin, d'une sage-femme ou d'un chirurgien-dentiste qui vous dispense de travailler pour des raisons de santé pendant une durée donnée."
@@ -33,6 +33,7 @@ revisions:
   - "2026-11-03 : relu sur service-public.gouv.fr (actualité du 20/10/2026) et sur Légifrance (décret n° 2026-866 du 16 septembre 2026, Journal officiel du 18/09/2026) : la durée maximale passe de trois ans à un an quand la participation de l'assuré n'est pas limitée ou supprimée (soins non pris en charge à 100 %), elle reste de trois ans quand elle l'est ; la page Service Public résume en « hors accident du travail, maladie professionnelle et affection de longue durée » ; les personnes déjà en arrêt depuis plus de six mois au 15 octobre 2026 restent à l'ancienne règle ; la règle des 31 et 62 jours est confirmée sur la page A18962"
   - "2026-10 : fiche créée. Depuis le 1er septembre 2026, un arrêt initial ne peut pas dépasser 31 jours ni une prolongation 62 jours, sauf justification du médecin ; pour les arrêts prescrits à partir du 15 octobre 2026, les indemnités sont limitées à un an (au lieu de trois) pour une affection de longue durée non exonérante (décret du 16 septembre 2026) ; pour les arrêts délivrés à partir du 15 juin 2026, la visite de reprise peut être évitée dans un cas précis ; vérifié sur ameli.fr, service-public.fr et Légifrance le 2026-10-05"
   - "2026-11-04 : durées de 31 et 62 jours à partir du 1er septembre 2026 relues et conformes à la page officielle"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (ameli-arret-maladie-salarie, service-public-plafonnement-arrets-travail (16/06/2026), service-public-arret-maladie-duree-2026 (24/09/2026), legifrance-decret-2026-866-ald (non ouverte : site bloqué), service-public-dispense-visite-reprise (18/06/2026), travail-emploi-visite-reprise (lue au navigateur))"
 phrase_generale: "Un arrêt de travail est une prescription médicale qui dispense de travailler pour raison de santé ; il faut le transmettre rapidement à l'employeur et à l'assurance maladie. La durée, les indemnités et les règles de reprise changent régulièrement : confirmez-les auprès de votre caisse d'assurance maladie ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---

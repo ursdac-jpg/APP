@@ -7,7 +7,7 @@ tags: [agriculture, assurance récolte, multirisque climatique, subvention, PAC,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "assurance récolte"
     definition: "Un contrat qui protège l'exploitation contre les pertes de récolte dues au climat. L'État en subventionne une partie de la prime."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Le taux de subvention et les niveaux de garantie"
 revisions:
   - "2026-11-03 : page « Assurance récolte, réponses aux questions fréquemment posées » du ministère de l'Agriculture (mise à jour du 12 janvier 2026) ouverte et relue. Les dates ci-dessous sont celles de la campagne 2026 : elles sont passées et changent chaque année."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (agriculture-gouv-assurance-recolte)"
 phrase_generale: "L'assurance récolte protège une exploitation agricole contre les pertes dues au climat, et l'État en subventionne une partie de la prime. Le taux de la subvention, les cultures concernées et les dates à respecter changent d'une campagne à l'autre : renseignez-vous auprès de votre assureur, de la chambre d'agriculture ou sur les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

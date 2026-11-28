@@ -7,7 +7,7 @@ tags: [fonction publique, concours, sans concours, PACTE, contractuel, catégori
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique: []
 voir_aussi_lexique: []
 sources:
@@ -17,6 +17,7 @@ ce_qui_change_souvent:
   - "Les corps de catégorie C ouverts sans concours"
 revisions:
   - "2026-11-04 : la page de la fonction publique confirme les trois catégories A, B et C, le recrutement sans concours dans certains emplois de catégorie C (adjoints administratifs et techniques), le PACTE (alternance sans concours, 16 à 28 ans ou 45 ans et plus) et les agents contractuels ; les trois voies de concours précises, la procédure sur dossier, les aides RSA, ASS ou AAH et le site « Choisir le service public » n'y figurent pas (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (fonction-publique-voies-acces (29/09/2022))"
 phrase_generale: "La fonction publique recrute de plusieurs façons : le concours est la voie la plus courante, mais pas la seule. Les niveaux de diplôme demandés, les calendriers des concours et les voies sans concours changent régulièrement : vérifiez-les sur les sources officielles indiquées plus bas."
 collecte: fonction-publique.collecte.md
 ---

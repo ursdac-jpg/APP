@@ -7,7 +7,7 @@ tags: [période d'essai, rupture, employeur, délai de prévenance, prud'hommes]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "délai de prévenance"
     definition: "Préavis court que l'employeur doit respecter avant de mettre fin à la période d'essai, dès que la personne a un peu d'ancienneté dans l'entreprise."
@@ -16,10 +16,12 @@ voir_aussi_lexique:
 sources:
   - travail-emploi-periode-essai
   - code-travail-periode-essai-salarie
+  - service-public-periode-essai
 ce_qui_change_souvent:
   - "Les durées maximales selon les conventions collectives"
 revisions:
   - "2026-11-04 : durées, renouvellement et délais de prévenance confirmés sur la page Service Public ; « pas d'entretien préalable, pas d'indemnité » n'y figure pas (retiré)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur la fiche Service-Public F1643 vérifiée le 12/08/2026 (service-public-periode-essai), les deux pages du Code du travail numérique ne s'affichant qu'en partie"
 phrase_generale: "Pour l'employeur, la période d'essai est le seul moment où il peut mettre fin au contrat sans suivre la procédure de licenciement, en respectant un délai de prévenance. La durée maximale et les délais changent selon la catégorie du poste et la convention : confirmez-les sur les sources officielles indiquées plus bas."
 collecte: employeurs.collecte.md
 ---

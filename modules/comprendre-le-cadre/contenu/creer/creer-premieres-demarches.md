@@ -7,7 +7,7 @@ tags: [guichet unique, INPI, immatriculation, SIREN, SIRET, registre national de
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "guichet unique des formalités des entreprises"
     definition: "Site en ligne, géré par l'Institut national de la propriété industrielle, par lequel passent obligatoirement toutes les formalités de création, de modification et de cessation d'entreprise."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Les obligations de compte bancaire dédié et de déclaration de TVA"
 revisions:
   - "2026-11-04 : la page Service Public Entreprendre (R61572) confirme que le guichet unique concerne toutes les entreprises, quelle que soit leur forme ; la liste des pièces, l'attribution automatique du SIREN, l'obligation du compte bancaire dédié et la gratuité du conseil n'y figurent pas (retirées ou assouplies)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (entreprendre-guichet-unique (23/01/2025))"
 collecte: creer.collecte.md
 ---
 

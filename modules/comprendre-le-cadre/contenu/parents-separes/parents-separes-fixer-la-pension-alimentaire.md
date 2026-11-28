@@ -7,7 +7,7 @@ tags: [pension alimentaire, juge aux affaires familiales, convention parentale, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "juge aux affaires familiales"
     definition: "Le juge qui décide des questions familiales : résidence de l'enfant, pension alimentaire, droit de visite. On le saisit avec un formulaire."
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
   - "Les démarches pour saisir le juge"
 revisions:
   - "2026-11-03 : fiche Service Public « Pension alimentaire pour un enfant » (vérifiée le 12/03/2025, page ancienne) relue ; fiche CMG et résidence alternée (vérifiée le 26/06/2026) relue pour la dernière partie. Aucun montant n'est repris : seul le juge ou l'accord des parents fixe le chiffre."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-pension-alimentaire-enfant, service-public-cmg-residence-alternee) ; « 18 ans » correspond à la majorité citée par Service-Public"
 phrase_generale: "La pension alimentaire sert à payer ce dont l'enfant a besoin chaque jour, et le parent chez qui l'enfant vit moins y contribue : le montant se fixe par un accord entre les parents ou par le juge. Les barèmes, les règles de calcul et les démarches changent : renseignez-vous auprès de la CAF, d'un point d'accès au droit ou consultez les sources officielles indiquées plus bas."
 collecte: parents-separes.collecte.md
 ---

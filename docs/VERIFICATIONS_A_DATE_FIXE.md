@@ -8,8 +8,8 @@ Source unique des deux séries : `modules/comprendre-les-chiffres/donnees/smic-i
 
 | Prochaine échéance | Ce qui sort |
 |---|---|
-| 2026-11-13 | Résultats définitifs d'octobre 2026 (remplacent l'estimation provisoire) |
-| 2026-11-27 | Estimation provisoire de novembre 2026 |
+| 2026-12-11 | Résultats définitifs de novembre 2026 (remplacent l'estimation provisoire du 27/11/2026) |
+| 2027-01-05 | Estimation provisoire de décembre 2026 |
 | Ensuite | Chaque fin de mois (le calendrier de l'Insee donne la date exacte) |
 
 Ce que fait l'application sans intervention : à la date `prochaine_publication` du fichier, la carte retire le vieux chiffre et affiche « Un nouveau chiffre est paru. Voyez le plus récent sur le site de l'Insee », avec le lien vers la source.
@@ -24,6 +24,7 @@ Ce que fait l'application sans intervention : à la date `prochaine_publication`
 
 | Prochaine échéance | Pourquoi |
 |---|---|
+| 2026-12-01 | Hausse de 1,6 % (décret n° 2026-1082 paru le 26/11/2026, relu le 27/11/2026) : appliquer 12,51 euros de l'heure et 1 897,35 euros par mois ce jour-là, pas avant (décision de Denis du 27/11/2026) |
 | 2027-01-01 | Revalorisation annuelle : à revérifier dès l'annonce (décembre 2026) |
 | 2027-05-05 | Limite : six mois après la vérification du 2026-11-05, l'application retire le montant si rien n'a été revérifié |
 | Si les prix montent de 2 % ou plus | Revalorisation automatique en cours d'année : à revérifier dès l'annonce |

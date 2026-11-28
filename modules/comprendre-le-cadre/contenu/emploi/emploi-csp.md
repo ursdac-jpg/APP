@@ -7,7 +7,7 @@ tags: [CSP, licenciement économique, ASP, France Travail, reclassement]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 delai:
   - "Emploi et ruptures de contrat | 21 jours pour répondre | Vous êtes licencié pour motif économique et on vous propose un contrat de sécurisation professionnelle | Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé."
 lexique:
@@ -29,6 +29,7 @@ revisions:
   - "2026-11-03 : la prolongation du CSP jusqu'au 31 décembre 2026 est confirmée par un arrêté du 24 décembre 2025, sur entreprendre.service-public.gouv.fr (actualité du 07/01/2026) ; l'avenant n° 11 cité plus bas n'apparaît pas sur cette page ; page unedic.org non rouverte ce jour"
   - "2026-10 : le CSP est prolongé jusqu'au 31 décembre 2026 dans les conditions actuelles (avenant n° 11 du 25 novembre 2025) ; vérifié sur unedic.org le 2026-10-05"
   - "2026-11-04 : la page Service Public dit que l'ASP est au moins équivalente à l'ARE à partir d'un an d'ancienneté (plus « plus favorable ») et ne confirme pas le préavis tel quel pour ce cas (retiré)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (unedic-csp-prolongation-2026 (27/11/2026), entreprendre-prolongation-csp-2026 (07/01/2026), service-public-csp (06/08/2026), travail-emploi-csp (lue au navigateur))"
 phrase_generale: "Le contrat de sécurisation professionnelle est proposé par l'employeur à un salarié en CDI dont le licenciement économique est envisagé, avec un temps de réflexion pour répondre. Les conditions, les délais et les indemnités changent régulièrement : demandez à France Travail ou consultez les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---

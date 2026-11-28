@@ -7,7 +7,7 @@ tags: [sortie de détention, France Travail justice, insertion par l'activité �
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "France Travail justice"
     definition: "Conseillers France Travail spécialisés qui reçoivent les personnes détenues sur leur lieu de détention pour les inscrire et préparer leur projet professionnel."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page France Travail (« J'entre, je sors de prison ») confirme les conseillers spécialisés Justice en détention, la demande auprès du service pénitentiaire d'insertion et de probation et la possibilité de demander à être inscrit ou maintenu inscrit ; les structures d'insertion en prison, le travail d'intérêt général et le casier réservé aux métiers réglementés n'y figurent pas (la page dit au contraire que certains emplois peuvent exiger le casier) : retirés ou corrigés"
   - "2026-11-04 : la page de l'ATIGIP (ministère de la Justice, publiée le 23 février 2026) confirme les programmes personnalisés d'accompagnement à l'insertion professionnelle et le rôle des structures d'insertion et des entreprises adaptées ; le casier judiciaire et les emplois concernés n'ont pas pu être confirmés (phrase conservée en attente)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (francetravail-entre-sors-de-prison, atigip-travail-penitentiaire)"
 collecte: justice.collecte.md
 ---
 

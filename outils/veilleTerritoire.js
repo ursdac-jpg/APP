@@ -17,14 +17,14 @@ const vm = require('vm');
 const L = require('../modules/mon-territoire/logique.js');
 
 const RE_ID = /^[a-z0-9][a-z0-9-]{1,80}$/;
-const MAX_ACTIONS = 1000;   // demande de Denis (04/11/2026) : valider 500 fiches du sas d'un seul « Enregistrer » ; le travail par action est court, un seul enregistrement Git, une seule annulation.
+const MAX_ACTIONS = 2500;   // demande de Denis (04/11/2026, puis 28/11/2026 : tout un sas d'environ 2 300 fiches) : valider les fiches du sas d'un seul « Enregistrer » ; le travail par action est court, un seul enregistrement Git, une seule annulation.
 
 const LIBELLES = {
   id: 'Identifiant', type: 'Type', nom: 'Nom', description: 'Ce qu\'il fait', commune: 'Commune', zone: 'Zone desservie (epci:code ; commune:Nom, vide si pas relevée)', telephone: 'Téléphone',
   site: 'Site (https://...)', adresse: 'Adresse (numéro, rue, code postal, commune)', mail: 'Mail (adresse de service, jamais celle d’une personne)', portee: 'Portée', rayons: 'Rayons de Comprendre le cadre', source: 'Source', date: 'Dernière vérification',
   nature: 'Nature', secteur: 'Secteur', etablissements: 'Établissements (Commune:adresse ; Commune:adresse)', recrutement: 'Page de recrutement (https://...)',
   modes: 'Modes de candidature',
-  famille: 'Famille', territoire: 'Territoire', page: 'Page où l\'employeur publie ses offres (https://...)', employeur: 'Fiche d\'employeur liée (identifiant, vide si aucune)',
+  famille: 'Famille', territoire: 'Territoire', page: 'Page où l\'employeur publie ses offres (https://...)', employeur: 'Fiches d\'employeurs liées (aucune, une ou plusieurs)',
   controle: 'Dernier contrôle automatique', stages: 'Stages (réservé)'
 };
 
@@ -104,7 +104,7 @@ function formater(colonnes, v) {
 }
 
 // Longueur permise d'un champ : 800 caractères, sauf la liste des établissements d'une enseigne (une enseigne de 39 magasins en fait plus de 2 000 ; limite relevée le 04/11/2026 après un refus de Carrefour).
-const LONGUEUR_MAX = 800, LONGUEUR_MAX_ETABLISSEMENTS = 4000, LONGUEUR_MAX_SOURCE = 1500;   // la note de source est un texte libre (la fiche Cofel en compte 822)
+const LONGUEUR_MAX = 800, LONGUEUR_MAX_ETABLISSEMENTS = 4000, LONGUEUR_MAX_SOURCE = 2000;   // la note de source est un texte libre (la fiche Cofel en compte 822 ; Carglass, enseigne, 1 566 : relevé à 2 000 à la demande de Denis le 28/11/2026)
 function longueurMax(colonne) { return colonne === 'etablissements' ? LONGUEUR_MAX_ETABLISSEMENTS : (colonne === 'source' ? LONGUEUR_MAX_SOURCE : LONGUEUR_MAX); }
 // Rend '' si le champ est correct, sinon la raison EXACTE (barre verticale / retour à la ligne, ou trop long) : l'ancien message accusait toujours la barre verticale.
 function problemeDeValeur(x, colonne) {
@@ -196,6 +196,7 @@ function appliquer(fichier, texte, actions, aujourdhui, ctx) {
       if (f.colonnes.indexOf('source') !== -1 && L.mtViaProspection(lignes[i].valeurs) !== L.mtViaProspection(v)) { return { ok: false, erreur: id + ' : le début de la source (« Via prospection ; ») ne peut pas être changé ici : la fiche changerait de rubrique.' }; }
       // Les numeros PAR MAGASIN (colonne « etablissements », « Commune:adresse:05 53 00 00 00 ») sont aussi des coordonnees : un numero qui change demande une nouvelle verification.
       // La marque « Petite structure » (début de la source) suit la même règle : on ne la pose ni ne la retire en modifiant la fiche.
+      if (f.colonnes.indexOf('source') !== -1 && L.mtPetitEmployeur(lignes[i].valeurs) !== L.mtPetitEmployeur(v)) { return { ok: false, erreur: id + ' : le début de la source (« Petit employeur local ; ») ne peut pas être changé ici : la fiche changerait de catégorie.' }; }
       if (f.colonnes.indexOf('source') !== -1 && L.mtPetiteStructure(lignes[i].valeurs) !== L.mtPetiteStructure(v)) { return { ok: false, erreur: id + ' : le début de la source (« Petite structure ; ») ne peut pas être changé ici : la fiche changerait de catégorie.' }; }
       const numerosMagasins = function (x) { return f.colonnes.indexOf('etablissements') !== -1 ? L.mtParserEtablissements(x.etablissements).map(function (e) { return e.telephone; }).join('|') : ''; };
       const coordonneeChangee = f.coordonnees.some(function (c) { return String(lignes[i].valeurs[c] || '') !== String(v[c] || ''); }) || numerosMagasins(lignes[i].valeurs) !== numerosMagasins(v);

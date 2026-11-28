@@ -4180,7 +4180,7 @@
       "la plateforme de l'inclusion et le site du Conseil national de l'inclusion dans l'emploi : actualités sur les structures d'insertion par l'activité économique, les contrats aidés et les parcours d'insertion",
       "travail-emploi.gouv.fr : les actualités et textes sur l'insertion par l'activité économique, les parcours emploi compétences et les contrats aidés",
       "agefiph.fr, fiphfp.fr et handicap.gouv.fr : les actualités sur l'emploi des personnes en situation de handicap, l'obligation d'emploi et les aides",
-      "cheops.org (Cap emploi) et les sites des MDPH : les nouveautés de fonctionnement",
+      "cheops-ops.org et capemploi.info (réseau Cap emploi) et les sites des MDPH : les nouveautés de fonctionnement",
       "service-public.gouv.fr : les actualités et l'article « Ce qui change » de chaque mois de la période",
       "legifrance.gouv.fr : les décrets et arrêtés du Journal officiel sur l'insertion, les contrats aidés et le handicap"] },
     { titre: "RSA, prime d'activité, AAH, jeunes et mobilité", doms: [5, 8, 7], ou: [
@@ -6224,7 +6224,7 @@
   window.addEventListener('focus', window.majTestRafraichir);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { window.majTestRafraichir(); } });
   var MAJ_TEST_LIBELLES = { lieux: 'Structures', employeurs: 'Employeurs', offres: 'Pages d\'offres' };
-  var MAJ_TEST_MOTIFS = { introuvable: 'ne répond plus', ailleurs: 'mène vers un autre site' };
+  var MAJ_TEST_MOTIFS = { introuvable: 'ne répond plus', ailleurs: 'mène vers un autre site', 'ferme-repertoire': 'fermé d’après le répertoire officiel' };
   // ---- Les lignes du test, en trois groupes (maquette docs/maquettes/maquette-test-adresses-du-mois.html) : ne répondent plus (rouge), ont déménagé (orange), déjà traitées (vert). ----
   function majTestBtnFiche(fichier, p, classe, texte) { return '<button class="btn ' + classe + '" type="button" data-maj-fiche="' + echap(fichier) + '" data-maj-id="' + echap(p.id || '') + '" data-maj-nom="' + echap(p.nom) + '">' + texte + '</button>'; }
   function majTestLigne(etiquette, valeur, suite) { return '<div class="mt-ligne"><span class="mt-etiq">' + etiquette + '</span><span class="mono">' + echap(valeur) + '</span>' + (suite || '') + '</div>'; }
@@ -6252,6 +6252,13 @@
       return '<div class="mt-fiche violet"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache mt-violet">Marquée : lien à masquer</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
         + majTestLigne('Adresse enregistrée', p.url)
         + '<div class="mt-rangee"><span class="mini" style="align-self:center"><strong>Pas encore enregistré.</strong> Le bouton violet « Enregistrer » en haut de la liste valide toutes les fiches marquées d’un coup.</span><button class="btn petit" type="button" data-maj-demarquer="' + echap(f) + '"' + ids + '>Annuler le marquage</button></div></div>';
+    }
+    // Petit employeur local (brique B.82) : pas de site ; le répertoire officiel des entreprises le dit fermé. On vérifie sur la page publique, puis on ouvre la fiche pour la retirer.
+    if (p.motif === 'ferme-repertoire') {
+      var voirRep = /^https:\/\//.test(p.repertoire || '') ? '<a class="btn primaire" href="' + echap(p.repertoire) + '" target="_blank" rel="noopener noreferrer">Voir dans le répertoire officiel ↗</a>' : '';
+      return '<div class="mt-fiche rouge"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache mt-rouge">Fermé d’après le répertoire officiel</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
+        + '<div class="mt-actions mt-deux"><div class="mt-action">' + voirRep + '<span class="mini">Petit employeur local, sans site : vérifiez d’abord sur la page officielle de l’établissement.</span></div>'
+        + '<div class="mt-action">' + majTestBtnFiche(f, p, 'neutre', 'Ouvrir la fiche') + '<span class="mini">Fermeture confirmée : retirez la fiche ; la ligne passe en « traitée ».</span></div></div></div>';
     }
     var h = '<div class="mt-fiche rouge"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache mt-rouge">Ne répond plus</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
       + majTestLigne('Adresse enregistrée', p.url);
@@ -8947,6 +8954,18 @@
     if (plus) { plus.insertAdjacentHTML('beforebegin', terrLigneEtab(['', '', ''])); }
     else if (moins) { var z = moins.closest('[data-terr-etabs]'), l = moins.closest('[data-terr-etab]'); if (z.querySelectorAll('[data-terr-etab]').length > 1) { l.parentNode.removeChild(l); } else { [].forEach.call(l.querySelectorAll('input'), function (i) { i.value = ''; }); } }
   });
+  // Une fiche d'employeur liée à une page d'offres : une case cochée (décochée = détachée à l'enregistrement).
+  function terrCaseEmployeur(id, nom) {
+    return '<label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" value="' + esc(id) + '" style="width:auto" checked> ' + esc(nom) + '</label>';
+  }
+  document.addEventListener('change', function (ev) {
+    var s = ev.target && ev.target.closest && ev.target.closest('[data-terr-employeur-plus]');
+    if (!s || !s.value) { return; }
+    var cases = s.parentNode.querySelector('[data-terr-champ="employeur"]'), id = s.value, nom = s.options[s.selectedIndex].text;
+    var deja = [].filter.call(cases.querySelectorAll('input[type=checkbox]'), function (c) { return c.value === id; })[0];
+    if (deja) { deja.checked = true; } else { cases.insertAdjacentHTML('beforeend', terrCaseEmployeur(id, nom)); }
+    s.value = '';
+  });
   // Liste des communes proposées (Dordogne et Haute-Vienne), pour l'autocomplétion des champs « commune ».
   function terrListeCommunes() {
     var dl = document.getElementById('terrListeCommunes');
@@ -8981,8 +9000,13 @@
         return '<label class="mini" style="display:block">' + esc(c.libelle) + ' <span class="mini">(choisissez dans la liste proposée)</span><br><input type="text" data-terr-champ="commune" value="' + esc(v) + '" list="terrListeCommunes" autocomplete="off" style="width:100%"></label>';
       }
       if (c.cle === 'employeur' && terr.donnees.employeursChoix) {
-        return '<label class="mini" style="display:block">' + esc(c.libelle) + '<br><select data-terr-champ="employeur" style="width:100%"><option value="">(aucune fiche)</option>' +
-          terr.donnees.employeursChoix.map(function (x) { return '<option value="' + esc(x.v) + '"' + (x.v === v ? ' selected' : '') + '>' + esc(x.l) + '</option>'; }).join('') + '</select></label>';
+        /* Une même page d'offres peut servir à plusieurs fiches (page d'un groupe : Accor pour Ibis, Mercure, Novotel...) : cases à cocher des fiches liées + liste pour en rattacher une autre (décision de Denis, 28/11/2026). */
+        var liees = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean), nomFiche = {};
+        terr.donnees.employeursChoix.forEach(function (x) { nomFiche[x.v] = x.l; });
+        return '<div class="mini" style="display:block">' + esc(c.libelle) + ' <span class="mini">(décochez une fiche pour la détacher)</span><br><div data-terr-champ="employeur" data-terr-cases style="display:flex;flex-direction:column;gap:.2rem;margin-top:.2rem">' +
+          liees.map(function (id) { return terrCaseEmployeur(id, nomFiche[id] || id); }).join('') + '</div>' +
+          '<select data-terr-employeur-plus style="width:100%;margin-top:.3rem"><option value="">+ Rattacher une fiche d’employeur</option>' +
+          terr.donnees.employeursChoix.map(function (x) { return '<option value="' + esc(x.v) + '">' + esc(x.l) + '</option>'; }).join('') + '</select></div>';
       }
       if (c.cle === 'modes' && terr.donnees.modesLibelles) {
         var choisis = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -9590,7 +9614,7 @@
     if (r.verdict === 'complet' || r.verdict === 'partiel') { return r.verdict; }
     return (r.motif === 'sans-site' || r.motif === 'introuvable') ? 'chercher' : 'ouvrir';
   }
-  var SAS_CTL_MOTIFS = { numero: 'numéro non retrouvé', recrutement: 'page de recrutement à revoir', 'sans-site': 'pas de site', introuvable: 'le site ne répond plus', refuse: 'refuse les robots', 'sans-reponse': 'sans réponse', ailleurs: 'mène ailleurs', nom: 'nom non retrouvé' };
+  var SAS_CTL_MOTIFS = { numero: 'numéro non retrouvé', recrutement: 'page de recrutement à revoir', 'sans-site': 'pas de site', introuvable: 'le site ne répond plus', refuse: 'refuse les robots', 'sans-reponse': 'sans réponse', ailleurs: 'mène ailleurs', nom: 'nom non retrouvé', 'ferme-repertoire': 'fermé d’après le répertoire officiel', 'repertoire-incertain': 'répertoire officiel à regarder' };
   var SAS_CTL_ETATS = { repond: ['p-ok', 'répond'], ailleurs: ['p-warn', 'mène ailleurs'], refuse: ['p-warn', 'refuse les robots'], absente: ['p-alert', 'ne répond plus'], 'sans-reponse': ['p-warn', 'sans réponse'] };
   function sasCtlPastille(l) {
     var r = sasCtlDe(l);
@@ -9858,7 +9882,7 @@
   }
   function sasHtmlFiche(l, d) {
     var v = l.valeurs, dec = sas.attente[l.id], c = d.fichier === 'complements', h = '<div class="fiche-sas' + (sasEtatSas(l, d.fichier) ? ' etiquetee e-' + sasEtatSas(l, d.fichier).etat : '') + (dec ? ' choisie choisie-' + (dec === 'ecarter' ? 'ecarter' : 'publier') : '') + '">' + sasHtmlEtiqPrev(l, d.fichier);
-    h += '<span style="float:right">' + (!c && d.fichier === 'employeurs' && (v.nature === 'enseigne' || v.nature === 'local') && l.etabs && l.etabs.length ? htmlBoutonsAutresMagasins(l.nom, sasEtabsCourants(l), l.depsEnseigne, v.nature, 'sas|' + l.id) : '') + '</span><strong>' + esc(l.nom) + '</strong> <span class="pastille p-neutre">' + esc(c ? (l.generee ? 'numéro à chercher' : 'numéro à ajouter') : sasLibType(v.type || v.nature || v.famille || '')) + '</span>' + (!c && d.fichier === 'lieux' && sasPetite(v) ? ' <span class="pastille p-neutre">Petite structure</span>' : '') + (sasVientDeProspection(d.fichier, v) ? ' <span class="pastille p-prosp">Vient de la prospection</span>' : '') + (sasCtlAvec(d.fichier) ? sasCtlPastille(l) : '');
+    h += '<span style="float:right">' + (!c && d.fichier === 'employeurs' && (v.nature === 'enseigne' || v.nature === 'local') && l.etabs && l.etabs.length ? htmlBoutonsAutresMagasins(l.nom, sasEtabsCourants(l), l.depsEnseigne, v.nature, 'sas|' + l.id) : '') + '</span><strong>' + esc(l.nom) + '</strong> <span class="pastille p-neutre">' + esc(c ? (l.generee ? 'numéro à chercher' : 'numéro à ajouter') : sasLibType(v.type || v.nature || v.famille || '')) + '</span>' + (!c && d.fichier === 'lieux' && sasPetite(v) ? ' <span class="pastille p-neutre">Petite structure</span>' : '') + (!c && d.fichier === 'employeurs' && sasPetitEmp(v) ? ' <span class="pastille p-neutre">Petit employeur local</span>' : '') + (!c && d.fichier === 'employeurs' && sasInstalleRecent(v) ? ' <span class="pastille p-prosp">Installé en ' + esc(sasInstalleRecent(v)) + ' : à vérifier en priorité</span>' : '') + (sasVientDeProspection(d.fichier, v) ? ' <span class="pastille p-prosp">Vient de la prospection</span>' : '') + (sasCtlAvec(d.fichier) ? sasCtlPastille(l) : '');
     if (l.ecartee) { var ec0 = l.ecartee; h += note('warn', '<strong>Un employeur de ce nom a déjà été écarté</strong> le ' + esc(dateFr(ec0.ecarte_le)) + ' : ' + esc(ec0.motifLibelle || '') + (ec0.precision ? ' (' + esc(ec0.precision) + ')' : '') + (ec0.lieu ? ', ' + esc(ec0.lieu) : '') + '. Est-ce le même ?'); }
     if (c) {
       // Où se trouve la structure : sans cela, impossible de savoir de quelle ville ou de quel département on parle (deux associations de même nom).
@@ -9916,7 +9940,7 @@
     return h + '</div>';
   }
   var SAS_PAGE = 10;
-  var SAS_LOT = 100;   // « Seulement les 100 premières » : pour valider un grand sas par paquets, un « Enregistrer » après chaque paquet
+  var SAS_LOTS = [100, 1000];   // « Seulement les 100 (ou 1 000) premières » : pour valider un grand sas par paquets, un « Enregistrer » après chaque paquet (1 000 ajouté à la demande de Denis, 28/11/2026)
   function sasNormaliser(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function sasValeursDistinctes(d, cle) {
     var vus = {}; d.lignes.forEach(function (l) { var x = l.valeurs && (cle === 'type' ? (l.valeurs.type || l.valeurs.nature || l.valeurs.famille) : (cle === 'portee' ? (l.valeurs.portee || l.valeurs.territoire) : l.valeurs[cle])); if (x) { vus[x] = true; } });
@@ -9940,6 +9964,24 @@
   }
   // Petites structures (chantier docs/CHANTIER_PETITES_STRUCTURES_2026-10-19.md) : reconnues par « Petite structure ; » au début de la source (même règle que l'application : modules/mon-territoire/logique.js, mtPetiteStructure).
   function sasPetite(v) { return /^Petite structure ;/.test(String((v && v.source) || '').trim()); }
+  // Petits employeurs locaux (recensement par commune, docs/CHANTIER_RECENSEMENT_PAR_COMMUNE.md, brique B.82) : « Petit employeur local ; » au début de la source (même règle que l'application, mtPetitEmployeur).
+  function sasPetitEmp(v) { return /^Petit employeur local ;/.test(String((v && v.source) || '').trim()); }
+  // Repère pour Denis seul (décision 5 du 28/11/2026, jamais affiché au public) : la date d'ouverture écrite par le recensement dans la source, « ouvert le JJ/MM/AAAA ».
+  // Rend l'année si l'établissement a ouvert il y a moins d'un an, sinon ''.
+  function sasInstalleRecent(v) {
+    var m = String((v && v.source) || '').match(/ouvert le (\d{2})\/(\d{2})\/(\d{4})/);
+    if (!m) { return ''; }
+    var jours = (Date.now() - new Date(+m[3], +m[2] - 1, +m[1]).getTime()) / 864e5;
+    return (jours >= 0 && jours <= 365) ? m[3] : '';
+  }
+  function sasHtmlFiltreCatEmp(d) {
+    var np = 0, nr = 0; d.lignes.forEach(function (l) { var v = l.valeurs || {}; if (sasPetitEmp(v)) { np++; } if (sasInstalleRecent(v)) { nr++; } });
+    if (!np && !nr) { return ''; }
+    return '<select id="sasFiltreCat" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories (' + d.lignes.length + ')</option>' +
+      '<option value="petitsemp"' + (sas.fCat === 'petitsemp' ? ' selected' : '') + '>Petits employeurs locaux (' + np + ')</option>' +
+      '<option value="recents"' + (sas.fCat === 'recents' ? ' selected' : '') + '>Installés depuis moins d’un an (' + nr + ')</option>' +
+      '<option value="autresemp"' + (sas.fCat === 'autresemp' ? ' selected' : '') + '>Les autres employeurs (' + (d.lignes.length - np) + ')</option></select>';
+  }
   function sasHtmlFiltreCat(d) {
     var np = 0; d.lignes.forEach(function (l) { if (sasPetite(l.valeurs || {})) { np++; } });
     var sc = d.lignes.filter(function (l) { var v = l.valeurs || {}; return !v.telephone && !v.mail; }).length;
@@ -9972,6 +10014,9 @@
       if (sas.fCat === 'petites' && !sasPetite(v)) { return false; }
       if (sas.fCat === 'autres' && sasPetite(v)) { return false; }
       if (sas.fCat === 'sanscontact' && (v.telephone || v.mail)) { return false; }
+      if (sas.fCat === 'petitsemp' && !sasPetitEmp(v)) { return false; }
+      if (sas.fCat === 'autresemp' && sasPetitEmp(v)) { return false; }
+      if (sas.fCat === 'recents' && !sasInstalleRecent(v)) { return false; }
       if (sas.fLot === 'prospection' && !sasVientDeProspection(d.fichier, v)) { return false; }
       if (sas.fMag === 'undep' && (!l.depsEnseigne || l.depsEnseigne.length !== 1)) { return false; }
       if (sas.fMag && sas.fMag !== 'undep') {
@@ -10043,7 +10088,7 @@
     var nreg = f.filter(function (l, i) { return ee[i] && ee[i].etat === 'regard'; }).length;
     if (prets.length) {
       var np = prets.length, dejaC = prets.filter(function (l) { return sas.attente[l.id] === 'publier'; }).length, sansCoche = prets.filter(function (l) { return !sas.attente[l.id]; }).length;
-      h += '<div class="note lot-prev"><span>&#10003; <strong>' + np + ' fiche' + (np > 1 ? 's' : '') + ' prête' + (np > 1 ? 's' : '') + '</strong> dans la liste affichée (toutes les pages, selon vos filtres' + (dejaC ? ' ; ' + dejaC + ' déjà avec « C’est bon »' : '') + '). Ce sont des fiches déjà contrôlées ou lues par un assistant. Choisissez d’abord une origine, un type ou une recherche pour ne prendre qu’un bloc, ou prenez-les par paquets de ' + SAS_LOT + ' : « Enregistrer » après chaque paquet, puis recommencez. Rien n’est publié avant « Enregistrer ».</span> <button class="btn primaire petit" type="button" data-sas="prev-cocher">Mettre « C’est bon » sur ces ' + np + '</button>' + (sansCoche > SAS_LOT ? ' <button class="btn primaire petit" type="button" data-sas="prev-cocher-lot">Seulement sur les ' + SAS_LOT + (dejaC ? ' suivantes' : ' premières') + '</button>' : '') + (nmain && nmain < np ? ' <button class="btn primaire petit" type="button" data-sas="prev-cocher-main">Seulement sur les ' + nmain + ' contrôlées par vous</button>' : '') + ' <button class="btn petit" type="button" data-sas="prev-decocher"' + (dejaC ? '' : ' disabled') + '>Retirer le « C’est bon » de ces fiches</button></div>';
+      h += '<div class="note lot-prev"><span>&#10003; <strong>' + np + ' fiche' + (np > 1 ? 's' : '') + ' prête' + (np > 1 ? 's' : '') + '</strong> dans la liste affichée (toutes les pages, selon vos filtres' + (dejaC ? ' ; ' + dejaC + ' déjà avec « C’est bon »' : '') + '). Ce sont des fiches déjà contrôlées ou lues par un assistant. Choisissez d’abord une origine, un type ou une recherche pour ne prendre qu’un bloc, ou prenez-les par paquets de ' + SAS_LOTS.join(' ou de ') + ' : « Enregistrer » après chaque paquet, puis recommencez. Rien n’est publié avant « Enregistrer ».</span> <button class="btn primaire petit" type="button" data-sas="prev-cocher">Mettre « C’est bon » sur ces ' + np + '</button>' + SAS_LOTS.filter(function (n) { return sansCoche > n; }).map(function (n) { return ' <button class="btn primaire petit" type="button" data-sas="prev-cocher-lot" data-sas-lot="' + n + '">Seulement sur les ' + n + (dejaC ? ' suivantes' : ' premières') + '</button>'; }).join('') + (nmain && nmain < np ? ' <button class="btn primaire petit" type="button" data-sas="prev-cocher-main">Seulement sur les ' + nmain + ' contrôlées par vous</button>' : '') + ' <button class="btn petit" type="button" data-sas="prev-decocher"' + (dejaC ? '' : ' disabled') + '>Retirer le « C’est bon » de ces fiches</button></div>';
     }
     var ndp = f.filter(function (l, i) { return ee[i] && ee[i].base === 'dejapubliee'; }).length;
     if (nreg) { h += '<div class="note lot-regard"><span><strong>' + nreg + ' fiche' + (nreg > 1 ? 's' : '') + ' à regarder</strong> dans cette liste : elles ne sont jamais cochées en bloc, à revérifier une par une.' + (ndp ? ' <strong>' + ndp + ' sont déjà publiées</strong> (même identifiant que dans « Qui fait quoi ») : les enregistrer ferait échouer l’enregistrement. Les écarter les retire du sas, la fiche publiée reste telle quelle.' : '') + '</span>' + (ndp ? ' <button class="btn primaire petit" type="button" data-sas="ecarter-publiees">Écarter ces ' + ndp + ' fiche' + (ndp > 1 ? 's' : '') + ' déjà publiée' + (ndp > 1 ? 's' : '') + '</button>' : '') + '</div>'; }
@@ -10291,7 +10336,7 @@
         '<select id="sasFiltreType" aria-label="Filtrer par type">' + sasOptionsFiltre(sasValeursDistinctes(d, 'type'), sas.fType, 'Tous les types') + '</select>' +
         (d.fichier === 'lieux' || d.fichier === 'offres' ? '<select id="sasFiltrePortee" aria-label="Filtrer par portée">' + sasOptionsFiltre(sasValeursDistinctes(d, 'portee'), sas.fPortee, 'Toutes les portées') + '</select>' : '') +
         (d.fichier === 'employeurs' || d.fichier === 'offres' ? sasHtmlFiltreSecteur(d) : '') +
-        (d.fichier === 'employeurs' ? sasHtmlFiltreLot(d) + '<select id="sasFiltreMag" aria-label="Filtrer par nombre de magasins"><option value="">Tous les employeurs</option><option value="plusieurs"' + (sas.fMag === 'plusieurs' ? ' selected' : '') + '>Plusieurs magasins (pour vérifier chaque numéro)</option><option value="telmanquant"' + (sas.fMag === 'telmanquant' ? ' selected' : '') + '>Plusieurs magasins dont un numéro manque</option><option value="undep"' + (sas.fMag === 'undep' ? ' selected' : '') + '>Enseigne présente dans un seul département (à chercher dans l’autre)</option></select>' : '') +
+        (d.fichier === 'employeurs' ? sasHtmlFiltreLot(d) + sasHtmlFiltreCatEmp(d) + '<select id="sasFiltreMag" aria-label="Filtrer par nombre de magasins"><option value="">Tous les employeurs</option><option value="plusieurs"' + (sas.fMag === 'plusieurs' ? ' selected' : '') + '>Plusieurs magasins (pour vérifier chaque numéro)</option><option value="telmanquant"' + (sas.fMag === 'telmanquant' ? ' selected' : '') + '>Plusieurs magasins dont un numéro manque</option><option value="undep"' + (sas.fMag === 'undep' ? ' selected' : '') + '>Enseigne présente dans un seul département (à chercher dans l’autre)</option></select>' : '') +
         (d.fichier === 'lieux' ? sasHtmlFiltreLot(d) + sasHtmlFiltreCat(d) : '') +
         '<select id="sasFiltreEtat" aria-label="Filtrer par choix"><option value="">Toutes les fiches</option><option value="sans"' + (sas.fEtat === 'sans' ? ' selected' : '') + '>Sans choix pour l\'instant</option><option value="choisies"' + (sas.fEtat === 'choisies' ? ' selected' : '') + '>Avec un choix en attente</option></select>' +
         sasHtmlFiltrePrev(d) + '<button class="btn petit' + (sas.tableau ? ' primaire' : '') + '" type="button" data-sas="tableau-bascule" aria-pressed="' + sas.tableau + '">' + (sas.tableau ? 'Revenir aux fiches' : 'Voir en tableau') + '</button> <button class="btn petit" type="button" data-sas="effacer-filtres">Effacer la recherche</button></div>' + (sasCtlAvec(d.fichier) ? sasHtmlControle() : '');
@@ -10540,7 +10585,7 @@
     if (t.getAttribute('data-sas-ouvrir')) { sas.tableau = false; sas.q = t.getAttribute('data-sas-ouvrir'); sas.page = 1; sasRendre(); return; }
     if (a === 'prev-cocher' || a === 'prev-cocher-main' || a === 'prev-cocher-lot' || a === 'prev-decocher') {
       if (sas.liste) {
-        var restant = SAS_LOT;
+        var restant = parseInt(t.getAttribute('data-sas-lot'), 10) || SAS_LOTS[0];
         sasFiltrer(sas.liste).forEach(function (l) {
           var e = sasEtatSas(l, sas.liste.fichier); if (!e || e.etat !== 'pret') { return; }
           if (a === 'prev-cocher-main' && e.base !== 'main') { return; }
@@ -11569,7 +11614,15 @@
   var fc = { lignes: [], attente: {}, rev: {}, redater: {}, src: {}, texte: {}, msg: {}, ecart: {}, lien: {} };
   var FC_GENRES = { maj: { k: 'fc-maj', lib: 'Mise à jour d\'une fiche' }, nouv: { k: 'fc-nouv', lib: 'Nouvelle fiche' }, ret: { k: 'fc-ret', lib: 'Retrait' }, brut: { k: 'fc-brut', lib: 'Information brute' } };
   function fcLigne(id) { return fc.lignes.filter(function (x) { return x.id === id; })[0]; }
-  function fcPrev(l) { return fc.src[l.id] !== undefined ? !!fc.src[l.id] : !!l.prev; }
+  // Consigne 624 (Denis, 27/11/2026) : la case « J'ai ouvert les sources » ne sert qu'aux nouvelles fiches et aux sources nouvelles.
+  // Une mise à jour dont toutes les sources sont déjà au registre des adresses est pré-vérifiée d'office (Denis peut toujours décocher).
+  function fcSourcesConnues(l) { return !!l && l.genre === 'maj' && !(l.sourcesAAjouter || []).length && (l.sources || []).every(function (s) { return s && s.auRegistre; }); }
+  function fcPrev(l) { return fc.src[l.id] !== undefined ? !!fc.src[l.id] : (!!l.prev || fcSourcesConnues(l)); }
+  // Validation par lots (consigne 624) : l'enregistrement accepte 60 fichiers au plus (veilleDepot.publier) ; 50 fiches laissent la place au sas, au registre et aux changements.
+  var FC_LOT = 50;
+  function fcNbValidees() { return Object.keys(fc.attente).filter(function (k) { return fc.attente[k] === 'valider'; }).length; }
+  function fcLotCandidates() { return fcFiltrees().filter(function (x) { return x.genre === 'maj' && fcPrev(x) && !fcBloquages(x).length && !fc.attente[x.id]; }); }
+  function fcLotTexte() { var place = Math.max(0, FC_LOT - fcNbValidees()), n = Math.min(place, fcLotCandidates().length); return { n: n, texte: n ? 'Valider un lot de ' + n + ' mise' + (n > 1 ? 's' : '') + ' à jour' : (place ? 'Aucune mise à jour à valider par lot' : 'Lot plein (' + FC_LOT + ') : cliquez sur « Enregistrer »') }; }
   function fcRevision(l) { return String(fc.rev[l.id] !== undefined ? fc.rev[l.id] : (l.revision || '')).trim(); }
   function fcBloquages(l) {
     if (l.genre === 'brut') { return ['Une information brute ne se publie pas : préparez-en une fiche, ou écartez-la']; }
@@ -11705,7 +11758,9 @@
     }
     if (l.genre === 'maj') {
       h += '<div class="chg-champ"><label>Ce que j\'ai changé' + (l.exigeRevision ? '' : ' (facultatif)') + '</label><div class="valeur"><input type="text" data-fc-rev="' + id + '" value="' + esc(fc.rev[l.id] !== undefined ? fc.rev[l.id] : (l.revision || '')) + '"' + (dec ? ' readonly' : '') + ' autocomplete="off"><div class="mini">Une phrase simple : elle est écrite dans l\'historique de la fiche.</div></div></div>';
-      h += '<label class="chg-source"><input type="checkbox" data-fc-redater="' + id + '"' + (fc.redater[l.id] ? ' checked' : '') + (dec ? ' disabled' : '') + '> Redater : la fiche entière et ses sources ont été relues aujourd\'hui (sinon la date de vérification ne change pas)</label>';
+      h += l.relue
+        ? '<div class="note ok"><span><strong>Relue sans écart</strong> : rien ne change dans le texte. Seules la ligne « Ce que j\'ai changé » et la date de vérification seront écrites ; la fiche n\'apparaîtra pas dans « Ce qui a changé récemment ».</span></div>'
+        : '<label class="chg-source"><input type="checkbox" data-fc-redater="' + id + '"' + (fc.redater[l.id] ? ' checked' : '') + (dec ? ' disabled' : '') + '> Redater : la fiche entière et ses sources ont été relues aujourd\'hui (sinon la date de vérification ne change pas)</label>';
     }
     if (dec) {
       h += '<div class="note ' + (dec === 'valider' ? 'ok' : 'alert') + '"><span>' + (dec === 'valider' ? 'Sera <strong>publié</strong> à « Enregistrer » (fiche écrite, tests lancés, annulation possible).' : 'Sera <strong>écarté</strong> : retiré du sas, jamais publié, gardé dans l’historique « Écartées ».') + '</span> <button class="btn petit" type="button" data-fc-annuler="' + id + '">Changer d\'avis</button></div>' + (dec === 'ecarter' ? ecartZoneHtml('f', l.id) : '');
@@ -11732,6 +11787,7 @@
         + fcFiltrees().filter(function (x) { return x.genre !== 'brut' && fcPrev(x) && !fcBloquages(x).length && !fc.attente[x.id]; }).length;
       bulk.disabled = !n; bulk.textContent = 'C\'est bon pour les ' + n + ' pré-vérifié' + (n > 1 ? 's' : '') + ' affiché' + (n > 1 ? 's' : '');
     }
+    var lotB = $d('fcLotMaj'); if (lotB) { var lt = fcLotTexte(); lotB.disabled = !lt.n; lotB.textContent = lt.texte; }
   }
   function fcFiltrees() {
     var q = String(chg.q || '').toLowerCase().trim(), f = chg.filtre;
@@ -12083,7 +12139,7 @@
     var prevAff = liste.filter(function (l) { return chgPrev(l) && !chgBloquages(l).length && !chg.attente[l.id]; });
     var prevFc = lf.filter(function (l) { return l.genre !== 'brut' && fcPrev(l) && !fcBloquages(l).length && !fc.attente[l.id]; });
     var nbPrevAff = prevAff.length + prevFc.length;
-    if (!ec) { h += '<div class="btn-rangee"><button class="btn petit" type="button" id="chgPrevTous"' + (nbPrevAff ? '' : ' disabled') + '>C\'est bon pour les ' + nbPrevAff + ' pré-vérifié' + (nbPrevAff > 1 ? 's' : '') + ' affiché' + (nbPrevAff > 1 ? 's' : '') + '</button> <span class="mini">Rien n\'est public avant « Enregistrer ».</span></div>'; }
+    if (!ec) { h += '<div class="btn-rangee"><button class="btn petit" type="button" id="chgPrevTous"' + (nbPrevAff ? '' : ' disabled') + '>C\'est bon pour les ' + nbPrevAff + ' pré-vérifié' + (nbPrevAff > 1 ? 's' : '') + ' affiché' + (nbPrevAff > 1 ? 's' : '') + '</button>' + (function () { var lt = fcLotTexte(); return lf.some(function (x) { return x.genre === 'maj'; }) ? ' <button class="btn primaire petit" type="button" id="fcLotMaj"' + (lt.n ? '' : ' disabled') + '>' + esc(lt.texte) + '</button>' : ''; })() + ' <span class="mini">Rien n\'est public avant « Enregistrer ». Les mises à jour se valident par lots de ' + FC_LOT + ' au plus (redatées : la fiche a été relue en entier) ; les nouvelles fiches, une par une.</span></div>'; }
     h += '</div>' + (ec ? '' : legendeH);
     if (ec) { h += ecarteesHtml(); }
     else {
@@ -12159,7 +12215,7 @@
       var lf = fcLigne(id); if (!lf) { return; }
       if (fc.attente[id] === 'valider' && lf.demande) {
         var d = JSON.parse(JSON.stringify(lf.demande));
-        if (d.type === 'fiche-champs' && lf.genre === 'maj') { d.revision = fcRevision(lf); d.datation = fc.redater[id] ? 'redater' : 'garder'; }
+        if (d.type === 'fiche-champs' && lf.genre === 'maj') { d.revision = fcRevision(lf); d.datation = (lf.relue || fc.redater[id]) ? 'redater' : 'garder'; }
         fichiers.push(d); nbFcPubliees++;
       }
       var eF = fc.ecart[id] || {};
@@ -12175,7 +12231,10 @@
     if (sortisFc.length) { fichiers.push({ type: 'fiches-sas', actions: sortisFc }); }
     var b = $d('chgEnregistrer'); if (b) { b.disabled = true; b.textContent = 'Enregistrement...'; }
     $d('chgResultat').innerHTML = note('', 'Vérification et enregistrement en cours (une vingtaine de secondes). <strong>Ne fermez ni cette page ni la fenêtre noire avant le message « Enregistré ».</strong>');
+    function montrerResultat() { var zr = $d('chgResultat'); if (zr && zr.scrollIntoView) { zr.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+    montrerResultat();
     appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
+      setTimeout(montrerResultat, 50);
       if (r.ok) {
         var rc = r.resumeChangements || { valides: 0, retires: 0 };
         $d('chgResultat').innerHTML = note('ok', '<strong>Enregistré</strong> (enregistrement ' + esc(r.commit) + ')' + (actions.length ? ' : ' + (rc.valides || 0) + ' changement' + ((rc.valides || 0) > 1 ? 's' : '') + ' publié' + ((rc.valides || 0) > 1 ? 's' : '') + ' dans le digest (marque « Vérifié le »), ' + (rc.retires || 0) + ' écarté' + ((rc.retires || 0) > 1 ? 's' : '') + '. Regardez le résultat dans « Ce qui a changé récemment »' : '') + '.' + (actions.length || nbFcPubliees ? ' Les vérifications automatiques sont vertes.' : ' Rien n\'a été publié : seul le sas a changé.'));
@@ -12559,7 +12618,8 @@
     var rz = t.getAttribute('data-chg-reset'); if (rz) { delete chg.edits[rz]; if (chg.verif[rz]) { chg.verif[rz].remplis = {}; chg.verif[rz].sourceOk = false; } chgRendre(); return; }
     var an = t.getAttribute('data-chg-annuler'); if (an) { delete chg.attente[an]; chgRendre(); return; }
     var pg = t.getAttribute('data-chg-page'); if (pg !== null) { chg.page += +pg; chgRendre(); $d('chgFenetre').scrollTop = 0; return; }
-    if (t.id === 'chgPrevTous') { chgFiltrees().forEach(function (l) { if (chgPrev(l) && !chgBloquages(l).length && !chg.attente[l.id]) { chg.attente[l.id] = 'valider'; } }); fcFiltrees().forEach(function (l) { if (l.genre !== 'brut' && fcPrev(l) && !fcBloquages(l).length && !fc.attente[l.id]) { fc.attente[l.id] = 'valider'; } }); chgRendre(); return; }
+    if (t.id === 'fcLotMaj') { var placeL = FC_LOT - fcNbValidees(); fcLotCandidates().slice(0, Math.max(0, placeL)).forEach(function (l) { fc.attente[l.id] = 'valider'; fc.redater[l.id] = true; }); chgRendre(); return; }
+    if (t.id === 'chgPrevTous') { chgFiltrees().forEach(function (l) { if (chgPrev(l) && !chgBloquages(l).length && !chg.attente[l.id]) { chg.attente[l.id] = 'valider'; } }); var placeP = FC_LOT - fcNbValidees(); fcFiltrees().forEach(function (l) { if (placeP > 0 && l.genre !== 'brut' && fcPrev(l) && !fcBloquages(l).length && !fc.attente[l.id]) { fc.attente[l.id] = 'valider'; placeP--; } }); chgRendre(); return; }
     if (t.id === 'chgToutAfficher') { chg.filtre = ''; chg.dom = ''; chg.q = ''; chg.page = 0; chgRendre(); return; }
     if (t.id === 'chgEnregistrer') { chgEnregistrer(); return; }
     if (t.id === 'chgToutAnnuler') { chg.attente = {}; fc.attente = {}; chg.ecart = {}; fc.ecart = {}; $d('chgResultat').innerHTML = ''; chgRendre(); return; }
@@ -14200,6 +14260,7 @@
       h += '<div class="note ok"><span>&#10003;</span><span>' + vers + ' proposition' + (vers > 1 ? 's' : '') + ' versée' + (vers > 1 ? 's' : '') + ' dans ' + dest + '. <button class="btn" type="button" data-tp-sas="1">Ouvrir l\u2019écran de validation</button></span></div>';
     } else {
       h += '<div class="btn-rangee"><button class="btn primaire" type="button" data-tp-verser="' + pid + '"' + (n ? '' : ' disabled') + '>Verser ' + n + ' proposition' + (n > 1 ? 's' : '') + ' dans ' + dest + '</button></div>';
+      if (e.erreurVersement) { h += '<div class="note warn" role="alert"><span>&#9888;&#65039;</span><span>Impossible de verser dans le sas : ' + echap(e.erreurVersement) + '</span></div>'; }
     }
     return h;
   }
@@ -14213,14 +14274,27 @@
     majBoutonClaude();
     var rz = $t('tcPropResume'), cn = compterNotifClaude();
     if (rz) { rz.innerHTML = cn.n ? '<div class="note warn"><span>&#128230;</span><span><strong>Claude a déposé ' + cn.n + ' proposition' + (cn.n > 1 ? 's' : '') + ' qui attend' + (cn.n > 1 ? 'ent' : '') + ' d’être versée' + (cn.n > 1 ? 's' : '') + ' (' + echap(cn.noms.join(' ; ')) + ').</strong> Elles sont dans les cartes ci-dessous, avec un bouton « Verser ». Tant que vous ne les avez pas versées, le sas des fiches reste vide. <button class="btn petit" type="button" data-tp-aller="1">Aller à la première</button></span></div>' : ''; }
-    if (z) { z.innerHTML = orphelines.length ? '<div class="note warn"><span>&#9888;&#65039;</span><span>Claude a déposé des propositions pour : ' + echap(orphelines.join(', ')) + '. Ces cartes ne sont pas affichées aujourd\u2019hui (rayon non dû ou liste à actualiser).</span></div>' : ''; }
+    // Propositions d'une carte non affichée aujourd'hui (rayon non dû, veille complète de tous les rayons) : leur propre carte, avec le bouton « Verser »
+    // (essai de Denis, 27/11/2026 : 18 propositions visibles sur 182, les autres rayons n'avaient qu'un avertissement, sans bouton).
+    if (z) {
+      var hO = '';
+      orphelines.forEach(function (pid) {
+        var corps = htmlProp(pid); if (!corps) { return; }
+        var nom = pid === 'fiches-hebdo' ? 'Veille de la semaine' : rayonDeProp(pid) ? 'Rayon « ' + rayonDeProp(pid).replace(/-/g, ' ') + ' »' : pid;
+        hO += '<div class="tc-carte"><div class="tc-tete"><strong>' + echap(nom) + '</strong></div><div class="tc-prop">' + corps + '</div></div>';
+      });
+      z.innerHTML = hO ? '<h2 class="tc-groupe">Propositions des cartes qui ne sont pas prévues aujourd’hui</h2>' + hO : '';
+    }
   }
   function verserProp(pid, btn) {
     var e = _tc.prop[pid]; if (!e) { return; }
     var choisis = e.items.filter(function (x, i) { return e.coche[i]; }); if (!choisis.length) { return; }
     btn.disabled = true; btn.textContent = 'Versement en cours (une vingtaine de secondes)...';
     var fini = function (r, n) {
-      if (r && r.ok) { noterVersee(pid, n); rendrePropositions(); compterSas(false); return; }
+      // Essai de Denis, 27/11/2026 : deux propositions déjà au sas, « Verser » ne faisait « rien » (le refus s'affichait en haut de la page, loin du bouton, et la carte restait « à verser »).
+      if (r && r.ok) { e.erreurVersement = ''; noterVersee(pid, n); rendrePropositions(); compterSas(false); return; }
+      if (r && (r.code === 'fiches-sas-rien' || r.code === 'fiches-sas-deja')) { e.erreurVersement = ''; noterVersee(pid, n); compterSas(false).then(function () { rendrePropositions(); }); return; }
+      e.erreurVersement = (r && r.erreur) || 'erreur inconnue';
       rendrePropositions();
       $t('tcNote').innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Impossible de verser dans le sas : ' + echap((r && r.erreur) || 'erreur inconnue') + '</span></div>';
     };

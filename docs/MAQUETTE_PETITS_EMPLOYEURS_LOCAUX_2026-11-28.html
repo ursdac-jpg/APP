@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  Maquette - « Petit employeur local » : pastille sur la carte et sur la fiche d'un employeur sans site internet (recensement par commune, consigne 626).
+  Chantier : recensement par commune (docs/ETAT_DES_CHANTIERS.md, partie 0), décisions 1 à 5 de Denis du 28/11/2026.
+  Statut : PROPOSITION, rien n'est codé dans l'application.
+
+  Les écrans 1 et 2 chargent les VRAIES feuilles de style de l'application et reprennent le HTML réel des cartes et des fiches
+  (modules/mon-territoire/index.js : _mtLigneEmployeur et la fiche employeur). L'écran 3 (outil de veille) est INDICATIF.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_PETITS_EMPLOYEURS_LOCAUX_2026-11-28.html
+  Les noms d'employeurs sont INVENTÉS (« Exemple A »...) : aucune vraie entreprise dans ce dépôt public. Textes à relire par Denis.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Petits employeurs locaux</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/comprendre-le-cadre/comprendre-le-cadre.css">
+<style>
+  body { background: var(--bg-page, #f4f6fb); }
+  .mq-barre { position: sticky; top: 0; z-index: 20; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-page { max-width: 980px; margin: 0 auto; padding: 1rem 1rem 4rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  .mq-ecran[hidden] { display: none; }
+  .mq-note { font-size: .85rem; color: var(--text-muted); border-left: 3px solid var(--border-strong); padding: .2rem .7rem; margin: .8rem 0; }
+  .mq-outil { border: 1px solid var(--border-strong); border-radius: .6rem; background: var(--bg-card); padding: .8rem 1rem; margin-bottom: .6rem; }
+  .mq-etat { display: inline-block; font-size: .75rem; font-weight: 700; padding: .05rem .5rem; border-radius: 1rem; border: 1px solid var(--border-strong); margin-right: .3rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-shop"></i> Maquette : petits employeurs locaux</span>
+  <button type="button" class="btn btn-sm btn-primary" data-mq-ecran="1">1. Liste de la commune</button>
+  <button type="button" class="btn btn-sm btn-outline-primary" data-mq-ecran="2">2. Fiche</button>
+  <button type="button" class="btn btn-sm btn-outline-primary" data-mq-ecran="3">3. Outil de veille</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="mqSombre" aria-pressed="false"><i class="bi bi-moon-stars"></i> Mode sombre</button>
+</div>
+<div class="mq-page">
+  <div class="mq-avertissement">
+    <strong>PROPOSITION, rien n'est codé.</strong> Les noms sont inventés. À valider : (1) la <strong>pastille « Petit employeur local »</strong> sur la carte et sur la fiche ; (2) la <strong>phrase d'aide</strong> qui remplace « Le site de l'organisme n'est pas encore vérifié » ; (3) dans l'outil de veille, le <strong>repère « Installé en 2026 »</strong> pour vous seul. Les boutons en haut changent d'écran ; le mode sombre marche aussi.
+  </div>
+
+  <!-- ÉCRAN 1 : liste des employeurs d'un secteur, commune choisie -->
+  <section class="mq-ecran" data-mq="1">
+    <h1 class="h3 text-center mt-3"><i class="bi bi-shop titre-icone-accent"></i> Commerce et vente</h1>
+    <p class="text-center">Bergerac (24100)</p>
+    <div class="mt-grille-employeurs">
+      <div class="comprendre-le-cadre-encart mt-carte-employeur">
+        <span class="d-block fw-semibold">Exemple A, supermarché</span>
+        <span class="d-block small">Enseigne · Bergerac (24100)</span>
+        <button type="button" class="btn btn-sm btn-primary mt-2">Voir la fiche</button>
+      </div>
+      <div class="comprendre-le-cadre-encart mt-carte-employeur">
+        <span class="d-block fw-semibold">Exemple B, boulangerie</span>
+        <span class="d-block small">Employeur local · Bergerac (24100)</span>
+        <span class="badge text-bg-secondary mt-1"><i class="bi bi-shop"></i> Petit employeur local</span>
+        <button type="button" class="btn btn-sm btn-primary mt-2" data-mq-ecran="2">Voir la fiche</button>
+      </div>
+      <div class="comprendre-le-cadre-encart mt-carte-employeur">
+        <span class="d-block fw-semibold">Exemple C, salon de coiffure</span>
+        <span class="d-block small">Employeur local · Bergerac (24100)</span>
+        <span class="badge text-bg-secondary mt-1"><i class="bi bi-shop"></i> Petit employeur local</span>
+        <button type="button" class="btn btn-sm btn-primary mt-2">Voir la fiche</button>
+      </div>
+      <div class="comprendre-le-cadre-encart mt-carte-employeur">
+        <span class="d-block fw-semibold">Exemple D, magasin de bricolage</span>
+        <span class="d-block small">Enseigne · Bergerac (24100)</span>
+        <button type="button" class="btn btn-sm btn-primary mt-2">Voir la fiche</button>
+      </div>
+    </div>
+    <p class="mq-note">Les petits employeurs restent mélangés aux autres, dans le même ordre qu'aujourd'hui. Seule la pastille les distingue (même place et même forme que la pastille « Via prospection »).</p>
+  </section>
+
+  <!-- ÉCRAN 2 : fiche d'un petit employeur -->
+  <section class="mq-ecran" data-mq="2" hidden>
+    <h1 class="h3 text-center mt-3"><i class="bi bi-building titre-icone-accent"></i> Exemple B, boulangerie</h1>
+    <p class="text-center"><span class="badge text-bg-secondary mt-1"><i class="bi bi-shop"></i> Petit employeur local</span></p>
+    <div class="comprendre-le-cadre-encart mb-3">
+      <span class="d-block"><i class="bi bi-building"></i> Employeur local · Commerce et vente</span>
+      <span class="d-block mb-1"><span class="d-block"><i class="bi bi-geo-alt"></i> <strong>Bergerac (24100)</strong> : 12 rue de l'Exemple <a class="btn btn-sm btn-outline-primary bouton-externe ms-1" href="#" onclick="return false"><i class="bi bi-map" aria-hidden="true"></i> Voir sur la carte</a></span></span>
+      <span class="d-block"><i class="bi bi-clock-history"></i> Vérifié le 28/11/2026</span>
+    </div>
+    <div class="comprendre-le-cadre-encart mb-3"><i class="bi bi-shop"></i> <strong>Petite entreprise sans site internet :</strong> présentez-vous sur place ou téléphonez.</div>
+    <details class="bloc-depli bd-ok" open><summary>Comment candidater ici ?</summary><div class="bloc-depli-corps">
+      <span class="badge rounded-pill text-bg-light me-1">Candidature spontanée</span>
+      <p class="small text-muted mt-2 mb-0">Ces repères informent, ils ne sont pas à cocher. Nous ne savons pas à quelle fréquence cet employeur recrute et ne l'affirmons jamais.</p>
+    </div></details>
+    <details class="bloc-depli bd-warn" open><summary>Avant d'y aller</summary><div class="bloc-depli-corps"><ul class="mb-0">
+      <li>Téléphonez d'abord pour demander à qui remettre votre candidature.</li><li>Ayez votre CV à jour sur vous, ou envoyez-le avant.</li>
+      <li>Préparez une phrase simple : qui vous êtes et le poste qui vous intéresse.</li></ul></div></details>
+    <p class="small text-muted mt-3">Ni recommandation ni garantie de recrutement. Liste non exhaustive.</p>
+    <p class="mq-note">Ce qui change par rapport à une fiche ordinaire : la pastille sous le titre, l'encart « Petite entreprise sans site internet » (il remplace la phrase « Le site de l'organisme n'est pas encore vérifié »), et aucun bouton « Voir le site ». Le téléphone s'affiche seulement s'il a été vérifié ; sinon, seule l'adresse.</p>
+  </section>
+
+  <!-- ÉCRAN 3 : outil de veille, sas des employeurs (INDICATIF) -->
+  <section class="mq-ecran" data-mq="3" hidden>
+    <h2 class="h5">Outil de veille, sas des employeurs (aspect indicatif)</h2>
+    <div class="mq-outil">
+      <div><strong>Exemple B, boulangerie</strong> · Bergerac · Commerce et vente</div>
+      <div class="mt-1"><span class="mq-etat"><i class="bi bi-shop"></i> Petit employeur local</span><span class="mq-etat"><i class="bi bi-stars"></i> Installé en 2026 : à vérifier en priorité</span><span class="mq-etat">Pré-validée</span></div>
+      <div class="small mt-1">12 rue de l'Exemple, 24100 Bergerac · pas de site · numéro non vérifié</div>
+      <div class="small text-muted">Source : répertoire officiel des entreprises, établissement ouvert, 1 à 2 salariés, ouvert le 03/04/2026</div>
+      <div class="mt-2"><button type="button" class="btn btn-sm btn-primary">Valider</button> <button type="button" class="btn btn-sm btn-outline-secondary">Écarter</button></div>
+    </div>
+    <div class="mq-outil">
+      <div><strong>Exemple C, salon de coiffure</strong> · Bergerac · Services à la personne</div>
+      <div class="mt-1"><span class="mq-etat"><i class="bi bi-shop"></i> Petit employeur local</span><span class="mq-etat">Pré-validée</span></div>
+      <div class="small mt-1">4 place de l'Exemple, 24100 Bergerac · pas de site · numéro non vérifié</div>
+      <div class="small text-muted">Source : répertoire officiel des entreprises, établissement ouvert, 3 à 5 salariés</div>
+    </div>
+    <p class="mq-note">« Installé en 2026 » n'apparaît que dans l'outil de veille, jamais dans l'application (décision 5). Le contrôle régulier de l'outil vérifiera dans le répertoire officiel que l'établissement est toujours ouvert, puisqu'il n'y a pas de site à contrôler.</p>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('[data-mq-ecran]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = b.getAttribute('data-mq-ecran');
+      document.querySelectorAll('.mq-ecran').forEach(function (s) { s.hidden = s.getAttribute('data-mq') !== n; });
+      document.querySelectorAll('.mq-barre [data-mq-ecran]').forEach(function (x) { x.className = 'btn btn-sm ' + (x.getAttribute('data-mq-ecran') === n ? 'btn-primary' : 'btn-outline-primary'); });
+      window.scrollTo(0, 0);
+    });
+  });
+  document.getElementById('mqSombre').addEventListener('click', function () {
+    var html = document.documentElement, sombre = html.getAttribute('data-theme') === 'sombre';
+    if (sombre) { html.removeAttribute('data-theme'); } else { html.setAttribute('data-theme', 'sombre'); }
+    this.setAttribute('aria-pressed', String(!sombre));
+  });
+</script>
+</body>
+</html>

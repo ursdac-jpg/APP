@@ -7,7 +7,7 @@ tags: [majoration pour la vie autonome, MVA, AAH, logement indépendant, MDPH, C
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "majoration pour la vie autonome (MVA)"
     definition: "Complément mensuel versé aux personnes qui touchent l'AAH à taux plein ou l'allocation supplémentaire d'invalidité et qui vivent dans un logement indépendant."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Les conditions de ressources et de logement"
 revisions:
   - "2026-11-03 : relu sur Service Public : majoration pour la vie autonome (vérifiée le 22/04/2026) : montant de 104,77 euros par mois, versée sans démarche avec l'AAH, demande à la MDPH pour l'allocation supplémentaire d'invalidité, versement maintenu jusqu'au 60e jour d'hospitalisation, d'hébergement ou d'incarcération"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-mva (22/04/2026))"
 phrase_generale: "La majoration pour la vie autonome est un complément qui aide à faire face aux dépenses du quotidien quand on touche certaines allocations et qu'on vit dans un logement indépendant. Les conditions et le montant changent régulièrement : confirmez-les auprès de la CAF ou sur les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

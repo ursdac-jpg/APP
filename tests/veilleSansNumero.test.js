@@ -31,3 +31,16 @@ test('sans numéro : les cartes sont les fiches publiées sans numéro, hors pro
   assert.strictEqual(cartes[0].generee, true);
   assert.strictEqual(S.cartesSansNumero(registres, 'lieux | c | 2026-03-01', '2026-10-18', ['d']).length, 2, 'confirmation de plus de six mois : la fiche revient');
 });
+
+test('sans numéro : le numéro court tiré du nom vaut pour une structure (« Le 115 »), jamais pour un employeur (restaurant « 116 », « Le 165 »)', () => {
+  const T = require('../outils/veilleTerritoire.js');
+  const lieu = T.formater(T.FICHIERS.lieux.colonnes, { id: 'samu', type: 'association', nom: 'Le 115', description: 'd', commune: '', zone: '', telephone: '', site: '', source: '', date: '2026-10-01' });
+  const emp = (id, nom) => T.formater(T.FICHIERS.employeurs.colonnes, { id: id, nature: 'local', nom: nom, secteur: 'hotellerie-restauration', etablissements: 'Limoges:116 avenue', telephone: '', site: '', recrutement: '', modes: 'spontanee', source: 's', date: '2026-10-01' });
+  const cartes = S.cartesSansNumero({ lieux: lieu, employeurs: [emp('r1', '116'), emp('r2', 'Le 165')].join('\n') }, '', '2026-11-28', []);
+  const par = {}; cartes.forEach((c) => { par[c.valeurs.cible] = c; });
+  assert.strictEqual(par.samu.valeurs.telephone, '115');
+  assert.strictEqual(par.samu.numeroCourt, true);
+  assert.strictEqual(par.r1.valeurs.telephone, '');
+  assert.strictEqual(par.r1.numeroCourt, false);
+  assert.strictEqual(par.r2.valeurs.telephone, '');
+});

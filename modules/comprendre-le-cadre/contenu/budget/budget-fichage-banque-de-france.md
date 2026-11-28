@@ -7,7 +7,7 @@ tags: [FICP, fichage, interdit bancaire, Banque de France, incident de paiement,
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-10-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "FICP"
     definition: "Fichier des incidents de remboursement des crédits aux particuliers, tenu par la Banque de France. Les banques le consultent avant d'accorder un prêt."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Les conditions de radiation anticipée"
 revisions:
   - "2026-10 : retrait d'une phrase non confirmée par les sources (conséquence sur la location de longue durée) ; durées d'inscription confirmées sur service-public.fr et banque-france.fr le 2026-10-05"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-ficp (25/09/2025), banque-france-ficp)"
 phrase_generale: "Être fiché à la Banque de France veut dire, le plus souvent, être inscrit dans le fichier des incidents de remboursement des crédits aux particuliers, après des impayés répétés ou le dépôt d'un dossier de surendettement. La durée d'inscription et les conditions pour en sortir changent selon les situations : renseignez-vous auprès de la Banque de France ou consultez les sources officielles indiquées plus bas."
 collecte: budget.collecte.md
 ---

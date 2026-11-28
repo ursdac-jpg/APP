@@ -7,7 +7,7 @@ tags: [fonds de solidarité pour le logement, FSL, dépôt de garantie, impayés
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "fonds de solidarité pour le logement"
     definition: "Aide du conseil départemental, sous conditions de ressources, pour entrer dans un logement ou s'y maintenir. Elle peut prendre la forme d'un prêt ou d'une subvention."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Le partage entre prêt et subvention"
 revisions:
   - "2026-11-04 : la page Service Public cite le dépôt de garantie, le premier loyer, les frais d'agence, l'assurance, le déménagement, les équipements de première nécessité, les dettes de loyer, les factures d'énergie, d'eau et de téléphone et les frais de commissaire de justice ; l'ouverture des compteurs et les charges n'y figurent pas (retirés) ; les critères exacts dépendent de chaque département"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-fsl (12/12/2025))"
 collecte: logement.collecte.md
 ---
 

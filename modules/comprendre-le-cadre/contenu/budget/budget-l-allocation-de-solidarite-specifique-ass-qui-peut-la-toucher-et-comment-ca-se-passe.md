@@ -7,7 +7,7 @@ tags: [ASS, allocation de solidarité spécifique, fin de droits, France Travail
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-08
+verifie_le: 2026-11-27
 lexique:
   - terme: "ASS"
     definition: "allocation de solidarité spécifique, versée par France Travail après la fin des allocations chômage"
@@ -26,7 +26,8 @@ ce_qui_change_souvent:
   - "Le montant journalier de l'ASS et le montant mensuel qui en découle, revalorisés par décret (19,48 € par jour, soit 584,40 € pour 30 jours, selon la fiche vérifiée le 1er avril 2026)."
   - "Le plafond de ressources pour une personne seule (1 363,60 € par mois) et pour un couple (2 142,80 € par mois)."
   - "Les seuils à partir desquels l'ASS est réduite : 779,20 € pour une personne seule, 1 558,40 € pour un couple."
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-ass (01/04/2026))"
 phrase_generale: "L'ASS est une allocation versée par France Travail aux personnes qui ont épuisé leurs droits au chômage, qui cherchent activement un emploi et dont les ressources sont limitées. Les montants, les plafonds et les seuils de ressources sont revalorisés régulièrement : ils se vérifient sur la fiche officielle."
 collecte: budget.collecte.md
 ---

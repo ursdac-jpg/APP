@@ -7,7 +7,7 @@ tags: [RSA, accompagnement, orientation, référent unique, contrat d'engagement
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "orientation"
     definition: "Décision, prise après le diagnostic, du type d'accompagnement dont vous relevez : plutôt emploi, plutôt social, ou entre les deux."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Le partage des allocataires entre France Travail et le département"
 revisions:
   - "2026-11-04 : la page Service Public parle d'une diminution du nombre d'heures (handicap, invalidité, parent isolé d'un enfant de moins de 12 ans), pas de dispenses ; l'âge et la condition « sans solution de garde » ne figurent pas sur la page"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-accompagnement-renove-rsa (27/03/2025, lue au navigateur), travail-emploi-loi-plein-emploi (05/02/2025, lue au navigateur))"
 phrase_generale: "Quand on touche le RSA, on est inscrit à France Travail et on signe un contrat d'engagement, puis on est orienté vers un accompagnement. Les règles, les durées et les obligations évoluent régulièrement : avant toute démarche, confirmez-les auprès de la personne qui vous suit ou sur les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---

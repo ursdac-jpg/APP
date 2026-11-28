@@ -7,7 +7,7 @@ tags: [proche aidant, AJPA, congé, CAF, MSA]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "congé de proche aidant"
     definition: "Congé permettant de suspendre ou réduire son activité pour accompagner un proche en perte d'autonomie ou en situation de handicap."
@@ -19,6 +19,8 @@ sources:
   - pour-les-personnes-agees-conge-proche-aidant
   - pour-les-personnes-agees-ajpa
 phrase_generale: "Le congé de proche aidant permet de suspendre ou de réduire son activité pour accompagner un proche en perte d'autonomie ou en situation de handicap, avec une allocation journalière sous conditions. Les durées, les montants et les conditions changent régulièrement : confirmez-les auprès de votre employeur, de la CAF ou sur les sources officielles indiquées plus bas."
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : 66 jours par proche et 264 jours au maximum retrouvés sur les pages du site pour-les-personnes-agees.gouv.fr (congé de proche aidant, allocation journalière du proche aidant)"
 collecte: handicap.collecte.md
 ---
 

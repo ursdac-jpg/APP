@@ -7,7 +7,7 @@ tags: [démission, reconversion, chômage, ARE, projet réel et sérieux, Transi
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-18
+verifie_le: 2026-11-27
 lexique:
   - terme: "projet réel et sérieux"
     definition: "Projet de reconversion ou de création d'entreprise jugé cohérent et réalisable par une commission. Sa validation ouvre le droit au chômage après démission."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : d'après la page France Travail, « au moins » 1 300 jours dans les 60 mois ; le délai de six mois concerne l'inscription et la demande d'allocation après la notification de la décision, pas la démission ; le contrôle a lieu dans les six mois suivant l'ouverture du droit ; la gratuité du conseil en évolution professionnelle n'y figure pas (retirée)"
   - "2026-11 : 2026-11-18 : page Unédic du 18/11/2026 (étude conjointe France compétences, Apec et Unédic) ajoutée en dernier paragraphe, sans changement de règle ; d'après le texte de la page Transitions Pro (texte copié, sans date), précisions ajoutées : le conseil en évolution professionnelle est gratuit et obligatoire pour déposer la demande, et les congés sans solde, sabbatiques ou périodes de disponibilité ne comptent pas dans la durée de travail exigée ; à confirmer sur la page en ligne ; la page Transitions Pro parle d'un délai de six mois à partir de l'attestation pour démissionner, ce qui diffère de la page France Travail : la fiche garde la version France Travail"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (transitionspro-demission-reconversion, francetravail-demission-reconversion, unedic-etude-demission-reconversion (27/11/2026))"
 phrase_generale: "Démissionner ne donne normalement pas droit au chômage, sauf dans le cadre du dispositif démission-reconversion, pour un salarié en CDI qui a un projet réel et sérieux de reconversion, de création ou de reprise d'entreprise. Les conditions, la durée de travail exigée et les démarches changent régulièrement : avant de démissionner, confirmez-les auprès de France Travail ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-11-18 : Le conseil en évolution professionnelle, gratuit, est une étape obligatoire avant de démissionner. Les congés sans solde, les congés sabbatiques et les périodes de disponibilité ne comptent pas dans la durée de travail exigée. Une étude récente montre que la démarche est exigeante, mais que la grande majorité des personnes concernées lancent leur projet."
 collecte: former.collecte.md

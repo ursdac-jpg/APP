@@ -7,7 +7,7 @@ tags: [Action Logement, Visale, garantie loyer, Loca-Pass, dépôt de garantie, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "garantie Visale"
     definition: "Caution locative gratuite d'Action Logement. En cas de loyer impayé, elle paie le bailleur, qui n'a donc pas besoin d'un garant, puis se fait rembourser par le locataire."
@@ -28,6 +28,7 @@ ce_qui_change_souvent:
   - "Le montant maximum de l'avance Loca-Pass"
 revisions:
   - "2026-11-04 : la page Action Logement confirme Visale gratuite (Action Logement avance les sommes, à rembourser), les trois premières années d'occupation, les 30 ans et moins et les salariés du privé sous plafond de salaire, les salariés en mutation ; le caractère reconductible (il faut une nouvelle demande), le plafond de loyer, le montant et le délai du Loca-Pass n'y figurent pas (corrigés ou retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (actionlogement-garantie-visale, actionlogement-avance-loca-pass, service-public-avance-loca-pass (11/09/2026))"
 phrase_generale: "Action Logement propose une garantie qui remplace le garant et une avance pour le dépôt de garantie, pour faciliter l'entrée dans un logement. Les conditions d'âge, de revenus et de contrat, les plafonds et les montants changent régulièrement : vérifiez-les sur le site d'Action Logement ou sur les sources officielles indiquées plus bas."
 collecte: logement.collecte.md
 ---

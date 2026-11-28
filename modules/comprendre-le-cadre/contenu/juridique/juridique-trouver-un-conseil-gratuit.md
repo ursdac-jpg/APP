@@ -7,7 +7,7 @@ tags: [point-justice, accès au droit, consultation d'avocat gratuite, CDAD, inf
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "point-justice"
     definition: "Lieu d'accueil gratuit et confidentiel qui renseigne sur les droits et les démarches, oriente vers le bon interlocuteur et propose des consultations d'avocats. Regroupe les anciens points d'accès au droit et maisons de justice et du droit."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Les thèmes couverts par chaque permanence"
 revisions:
   - "2026-11-04 : la page Service Public confirme les consultations gratuites d'avocats (points-justice, Ordre, tribunal) et que seule la première est gratuite ; l'organisation départementale, l'ADIL, France Victimes, le point conseil budget et le code du travail numérique n'y figurent pas (retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-consulter-avocat-gratuit (22/07/2026), justice-fr-annuaires)"
 collecte: juridique.collecte.md
 ---
 

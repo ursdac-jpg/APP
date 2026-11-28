@@ -7,7 +7,7 @@ tags: [point conseil budget, PCB, budget, accompagnement, gratuit, impayés, sur
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "point conseil budget"
     definition: "Lieu d'accompagnement sur le budget, gratuit et confidentiel, labellisé par l'État. Il conseille, il n'accorde pas d'argent."
@@ -20,6 +20,7 @@ ce_qui_change_souvent:
   - "Les structures qui les portent"
 revisions:
   - "2026-11-04 : la page du ministère des Solidarités confirme le service gratuit, confidentiel, ouvert à tous, labellisé par l'État, avec accompagnement budgétaire et à la procédure de surendettement ; les exemples (courrier de relance, reprise d'emploi, séparation), les unions départementales des associations familiales et la mention « ne prête pas d'argent » n'y figurent pas (retirés ou remplacés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (solidarites-point-conseil-budget (09/02/2023, lue au navigateur))"
 collecte: budget.collecte.md
 ---
 

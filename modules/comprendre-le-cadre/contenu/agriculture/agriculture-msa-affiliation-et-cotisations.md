@@ -7,7 +7,7 @@ tags: [agriculture, MSA, affiliation, cotisations, chef d'exploitation, nouvel i
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "MSA"
     definition: "La Mutualité sociale agricole : l'organisme de protection sociale des agriculteurs et des salariés agricoles, à la place de l'Urssaf et de l'Assurance maladie."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "Le mode de calcul des cotisations des nouveaux installés"
 revisions:
   - "2026-11-03 : trois pages de la MSA ouvertes et relues (statut du chef d'exploitation et conditions d'installation, mises à jour le 19/10/2026 ; cotisations des nouveaux installés, mise à jour le 17/06/2026). Les montants et les seuils ne sont pas repris : ils changent et la MSA les donne."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (msa-statut-chef-exploitation (19/10/2026), msa-conditions-installation (19/10/2026), msa-cotisations-nouveaux-installes (17/06/2026))"
 phrase_generale: "En agriculture, la protection sociale passe par la MSA et non par l'Urssaf : c'est elle qui devient votre interlocutrice pour l'assurance maladie, la retraite, les accidents du travail et les prestations familiales. Les délais d'affiliation, les cotisations et les conditions changent régulièrement : renseignez-vous auprès de la MSA ou consultez les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

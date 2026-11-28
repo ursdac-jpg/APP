@@ -7,7 +7,7 @@ tags: [agriculture, BPREA, formation, reconversion agricole, capacité professio
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "BPREA"
     definition: "Brevet professionnel responsable d'entreprise agricole : un diplôme de niveau 4 (niveau bac) qui prépare à diriger une exploitation."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Le financement de la formation pour les demandeurs d'emploi"
 revisions:
   - "2026-11-03 : fiche du répertoire national des certifications professionnelles (RNCP38093, enregistrement valable jusqu'au 01/01/2029) ouverte et relue. La page Onisep citée en source répond par une erreur 403 : elle n'est pas reprise. Les centres de formation et le financement ne sont pas décrits faute de page officielle de la région lue."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (francecompetences-rncp-bprea)"
 phrase_generale: "Le BPREA est le diplôme le plus courant pour se reconvertir vers l'agriculture : il prépare à devenir agriculteur, éleveur ou chef de culture. Les voies d'accès, les conditions d'entrée et les financements changent régulièrement : demandez à un conseiller ou au centre de formation, ou consultez les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

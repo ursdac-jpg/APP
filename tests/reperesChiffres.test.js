@@ -67,3 +67,8 @@ test('reperes : « un jour » et « un trimestre » en tournure ne sont pas des 
   assert.deepStrictEqual(R.reperes('Le dispositif pourrait être relancé un jour, de trimestre en trimestre, d\'un trimestre à l\'autre.'), []);
   assert.deepStrictEqual(R.reperes('Un délai de carence de 1 jour puis 3 trimestres.').map((r) => r.texte), ['1 jour', '3 trimestres']);
 });
+
+test('reperes : « d\'un mois à l\'autre », « d\'un an sur l\'autre » sont des tournures (mais « un mois de préavis » reste une durée)', () => {
+  assert.deepStrictEqual(R.reperes('Elle peut varier ou disparaître d\'un mois à l\'autre, ou d\'un an sur l’autre.'), []);
+  assert.deepStrictEqual(R.reperes('Un mois de préavis, puis 2 mois à l\'autre bout.').map((r) => r.texte), ['Un mois', '2 mois']);
+});

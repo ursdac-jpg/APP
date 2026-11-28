@@ -7,7 +7,7 @@ tags: [O2R, repérage, remobilisation, invisibles, loi plein emploi, accompagnem
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "offre de repérage et de remobilisation"
     definition: "Accompagnement renforcé, créé par la loi pour le plein emploi, qui va chercher les personnes très éloignées de l'emploi, y compris celles qui ne sont inscrites nulle part, pour les remettre en mouvement."
@@ -29,6 +29,7 @@ revisions:
   - "2026-11-04 : information donnée par Denis (non sourcée par une page officielle) : l'O2R s'arrête à la fin de 2026, avec la fin du référent, et tous les conseillers du réseau pour l'emploi pouvaient prescrire ; à confirmer sur une page officielle"
   - "2026-11-05 : recherche d'une page officielle sur l'arrêt de l'O2R : la réponse du ministère du Travail et des Solidarités à la question écrite n° 17512 (Journal officiel du 27 octobre 2026) confirme que l'O2R est une mesure de la loi pour le plein emploi et que ses crédits ont baissé de 28 % en 2026 par rapport à 2025, mais ne mentionne ni fin du dispositif, ni échéance, ni référent : l'arrêt à la fin de 2026 reste l'information de Denis, non confirmée par un texte officiel (phrase conservée en attente de sa décision)"
   - "2026-11-05 : sur décision de Denis, la phrase sur l'arrêt de l'O2R à la fin de 2026 est retirée, avec celle sur les conseillers qui pouvaient orienter, issue de la même information non confirmée ; à remettre si une page officielle les confirme"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-loi-plein-emploi (05/02/2025, lue au navigateur))"
 phrase_generale: "L'offre de repérage et de remobilisation est un accompagnement pour les personnes qui sont très loin de l'emploi et qui ne savent pas par où reprendre. Les personnes concernées, la durée et les démarches peuvent évoluer : le plus sûr est de demander à un conseiller ou de consulter les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---

@@ -85,6 +85,17 @@ test('aucun tiret long dans ce qui a été écrit', () => {
 test('toute fiche révisée depuis le 15/11/2026 figure dans « Dans les fiches »', () => {
   const contenu = path.join(RACINE, 'modules', 'comprendre-le-cadre', 'contenu');
   const presentes = new Set(JSON.parse(fs.readFileSync(G.SORTIE, 'utf8')).map(function (f) { return f.id; }));
+  // Une fiche « relue sans écart » (décision de Denis du 27/11/2026) reçoit une ligne de révision, mais le journal la note « redatée » :
+  // elle reste volontairement hors de « Dans les fiches ». Le garde-fou l'excepte quand le journal a une ligne « redatée » à la date de sa dernière révision ou après
+  // (27/11/2026 : enregistrement de Denis refusé, 22 fiches relues signalées à tort).
+  const journal = path.join(RACINE, 'outils', 'journal_modifications.txt');
+  const redatees = {};
+  (fs.existsSync(journal) ? fs.readFileSync(journal, 'utf8') : '').split(/\r?\n/).forEach(function (ligne) {
+    const c = ligne.split(' | ');
+    if (c.length < 4 || c[1].trim() !== 'cadre' || c[3].trim() !== 'redatée') { return; }
+    const d = c[0].trim().slice(0, 10), id = c[2].trim();
+    if (!redatees[id] || d > redatees[id]) { redatees[id] = d; }
+  });
   const absentes = [];
   fs.readdirSync(contenu).forEach(function (rayon) {
     const dossier = path.join(contenu, rayon);
@@ -96,7 +107,8 @@ test('toute fiche révisée depuis le 15/11/2026 figure dans « Dans les fiches 
       if (!bloc) { return; }
       const dates = Array.from(bloc[1].matchAll(/^  - "?(?:\d{4}-\d{2} : )?(\d{4}-\d{2}-\d{2})/gm)).map(function (m) { return m[1]; }).sort();
       const derniere = dates[dates.length - 1];
-      if (derniere && derniere >= '2026-11-15' && !presentes.has(nom.replace(/\.md$/, ''))) { absentes.push(nom.replace(/\.md$/, '')); }
+      const idF = nom.replace(/\.md$/, '');
+      if (derniere && derniere >= '2026-11-15' && !presentes.has(idF) && !(redatees[idF] && redatees[idF] >= derniere)) { absentes.push(idF); }
     });
   });
   assert.deepStrictEqual(absentes, [], 'fiches absentes du bloc « Dans les fiches » : ' + absentes.join(', '));

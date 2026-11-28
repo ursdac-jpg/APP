@@ -7,7 +7,7 @@ tags: [GEIQ, alternance, groupement d'employeurs, qualification]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "GEIQ"
     definition: "Groupement d'employeurs pour l'insertion et la qualification : un groupement d'entreprises qui embauche directement une personne éloignée de l'emploi en alternance, et la met à disposition de ses adhérents à tour de rôle."
@@ -15,12 +15,14 @@ voir_aussi_lexique:
   - geiq
 sources:
   - travail-emploi-geiq
+  - lesgeiq-brochure-entreprises
 structures:
   - asso-geiq-24
 revisions:
   - "2026-11-04 : la page Code du travail numérique confirme que le groupement est l'employeur, le contrat d'alternance, le public en difficulté d'accès à l'emploi recruté sur son potentiel et l'accompagnement social et professionnel individualisé ; « d'un même secteur », l'absence de condition de diplôme, « emploi durable » et la comparaison avec l'insertion par l'activité économique n'y figurent pas (retirés) ; le GEIQ du bâtiment de Bergerac n'était pas sur cette page"
   - "2026-11-04 : la page de Dora (GEIQ du bâtiment) confirme une association pilotée et gérée par des entreprises pour favoriser l'insertion et le recrutement, des parcours de formation en alternance de 6 à 24 mois qui visent une qualification, et le recrutement et l'accompagnement du salarié par le GEIQ ; le territoire exact de cette fiche Dora n'est pas indiqué, la mention de Bergerac reste à confirmer"
   - "2026-11-04 : la fiche Dora du GEIQ 24 (publiée le 9 novembre 2022) confirme un groupement d'employeurs spécialisé dans le BTP aux adhérents exclusivement du BTP ; seuls l'électricité et la plomberie sont listés comme métiers (couverture, charpente, maçonnerie et la mention de Bergerac n'y figurent pas, retirées)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : la page du ministère du Travail (mise à jour le 24/11/2026, seules les règles de l'aide aux employeurs y changent) ne donne pas la durée des parcours ; la durée de 6 à 24 mois est confirmée par la brochure de la Fédération des Geiq, ajoutée aux sources"
 phrase_generale: "Un groupement d'employeurs pour l'insertion et la qualification embauche une personne en alternance et la met à disposition des entreprises du groupement, pour qu'elle se qualifie sur un métier qui recrute. Les conditions d'entrée, la durée du contrat et les aides changent régulièrement : demandez à un conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---

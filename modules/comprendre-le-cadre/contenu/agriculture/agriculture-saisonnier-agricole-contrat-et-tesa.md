@@ -7,7 +7,7 @@ tags: [agriculture, saisonnier, Tesa, CDD, vendanges, bulletin de paie, MSA]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "Tesa"
     definition: "Titre emploi simplifié agricole : un service de la MSA qui permet à un employeur agricole de préparer le contrat de travail et le bulletin de paie d'un salarié en CDD."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Les règles pour les salariés étrangers"
 revisions:
   - "2026-11-03 : page de la MSA sur le Tesa simplifié ouverte et relue (mise à jour le 31/03/2026). La page s'adresse aux employeurs : ce que le salarié reçoit est repris, rien d'autre."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (msa-tesa-simplifie (31/03/2026))"
 phrase_generale: "Dans les petites exploitations agricoles, l'employeur utilise souvent le Tesa, un service de la MSA, pour embaucher quelqu'un en CDD, notamment pour un travail saisonnier ou les vendanges. La durée maximale du contrat et les cas d'usage changent selon les règles en vigueur : confirmez-les auprès de la MSA ou sur les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

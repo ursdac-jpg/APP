@@ -7,7 +7,7 @@ tags: [rupture conventionnelle, CDI, indemnité, homologation, administration du
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "rupture conventionnelle"
     definition: "Fin d'un CDI décidée d'un commun accord entre l'employeur et le salarié. Ce n'est ni un licenciement, ni une démission."
@@ -30,6 +30,7 @@ revisions:
   - "2026-09 : à compter du 1er septembre 2026, durée maximale d'indemnisation chômage raccourcie pour les ruptures conventionnelles individuelles (15 mois avant 55 ans au lieu de 18, 20,5 mois à partir de 55 ans) ; confirmé sur unedic.org et code.travail.gouv.fr le 2026-09-05 ; la rupture conventionnelle collective n'est pas concernée"
   - "2026-11-04 : la page de l'Unédic confirme le droit à l'allocation, les durées maximales de 15 mois et de 20,5 mois pour les fins de contrat à partir du 1er septembre 2026 et le fait que seule la date de fin de contrat compte ; la comparaison avec dix-huit mois n'y figure pas (retirée) ; les délais de rétractation et d'homologation n'étaient pas sur cette page (à confirmer sur Service Public)"
   - "2026-11-05 : la page Service Public F19030 (vérifiée le 26 juin 2026) confirme quinze jours calendaires de rétractation, quinze jours ouvrables d'homologation avec homologation en l'absence de réponse, et une indemnité au moins égale à l'indemnité légale de licenciement"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-rupture-conventionnelle (26/06/2026), travail-emploi-rupture-conventionnelle (lue au navigateur), unedic-rupture-conventionnelle (07/10/2026))"
 phrase_generale: "La rupture conventionnelle met fin à un CDI d'un commun accord : elle n'est ni un licenciement ni une démission, et personne ne peut l'imposer. Les délais, les indemnités et les démarches changent régulièrement : avant de signer, confirmez-les auprès d'un conseiller ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---

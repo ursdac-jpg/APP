@@ -7,7 +7,7 @@ tags: [pension alimentaire, Aripa, intermédiation financière, CAF, MSA, sépar
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "Aripa"
     definition: "L'agence qui collecte la pension alimentaire auprès du parent qui doit la payer et la reverse à l'autre parent, avec la Caf ou la MSA."
@@ -25,6 +25,7 @@ ce_qui_change_souvent:
   - "Les pénalités et les frais en cas de non-réponse"
 revisions:
   - "2026-11-03 : page du Service public des pensions alimentaires (Caf, MSA) ouverte et relue, elle ne porte pas de date de mise à jour ; actualité de la Caf du 24/02/2023 relue. Les montants de pénalités ne sont pas repris : ils varient selon les documents."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (caf-pension-alimentaire-intermediation, caf-intermediation-automatique)"
 phrase_generale: "L'Aripa, avec la CAF ou la MSA, peut collecter la pension alimentaire auprès du parent qui doit payer et la verser à celui qui la reçoit, ce qui évite les retards et les tensions. Les conditions, les délais et les démarches changent : renseignez-vous auprès de la CAF ou consultez les sources officielles indiquées plus bas."
 collecte: parents-separes.collecte.md
 ---

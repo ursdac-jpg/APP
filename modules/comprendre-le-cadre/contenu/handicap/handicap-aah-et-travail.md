@@ -7,7 +7,7 @@ tags: [AAH, allocation aux adultes handicapés, MDPH, CDAPH, CAF, cumul emploi, 
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-08
+verifie_le: 2026-11-27
 lexique:
   - terme: "AAH"
     definition: "Allocation aux adultes handicapés : un revenu minimum versé par la CAF aux personnes en situation de handicap ayant de faibles ressources, sur décision de la MDPH."
@@ -26,6 +26,7 @@ revisions:
   - "2026-10 : à partir du 1er octobre 2026, les personnes qui travaillent en ESAT et touchent l'AAH déclarent leurs revenus à la CAF tous les trois mois (au lieu d'une fois par an), avec un passage progressif en octobre, novembre ou décembre 2026 ; vérifié sur caf.fr le 2026-10-05"
   - "2026-11 : 2026-11-08 : les conditions d'accès, le montant, la déconjugalisation et les délais de la MDPH sont maintenant dans deux fiches dédiées (conditions, demande) pour ne pas les écrire à deux endroits"
   - "2026-11 : 2026-11-08 : précisions de la page Caf « AAH et ESAT : une nouvelle façon de déclarer vos revenus » (29/09/2026), relue sur la copie collée par Denis : revenus à déclarer, montants en net imposable et formulaire non prérempli, avis par courriel ou SMS, deux déclarations si la prime d'activité est aussi versée"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aah (14/09/2026), caf-aah-esat-declaration-trimestrielle, service-public-aah-ass-cumul-2027 (19/10/2026))"
 phrase_generale: "L'allocation aux adultes handicapés est un revenu minimum versé par la CAF aux personnes en situation de handicap qui ont de faibles ressources, et elle peut se cumuler en partie avec un travail. Les conditions, les montants et les règles de cumul changent régulièrement : avant de reprendre une activité, confirmez-les auprès de la CAF ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-11-08 : La fiche précise comment déclarer ses revenus pour l’AAH quand on travaille en ESAT : revenus à déclarer, montants en net imposable, formulaire non prérempli, avis par courriel ou SMS, et deux déclarations si la prime d’activité est aussi versée. Les conditions d’accès, le montant et les délais de la MDPH se lisent maintenant dans deux fiches dédiées."
 collecte: handicap.collecte.md

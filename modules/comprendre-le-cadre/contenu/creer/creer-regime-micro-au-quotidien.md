@@ -7,7 +7,7 @@ tags: [micro-entrepreneur, chiffre d'affaires, cotisations sociales, franchise d
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "franchise de TVA"
     definition: "Dispense de facturer la TVA tant que le chiffre d'affaires reste sous certains seuils. Au-delà, la TVA doit être facturée et reversée."
@@ -25,7 +25,8 @@ ce_qui_change_souvent:
   - "Les plafonds de chiffre d'affaires et les seuils de TVA"
   - "Les taux de cotisations sociales et l'exonération ACRE de la première année (réduite depuis juillet 2026)"
   - "Le plafond de revenu fiscal pour le versement libératoire"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (urssaf-autoentrepreneur-essentiel, urssaf-seuils-2026, entreprendre-franchise-tva (01/01/2026))"
 phrase_generale: "Le régime micro-entrepreneur est simple mais il a ses règles : déclarations régulières du chiffre d'affaires, cotisations sociales calculées sur ce que vous gagnez, plafonds à ne pas dépasser. Les taux et les plafonds changent régulièrement : pour connaître ceux qui s'appliquent aujourd'hui, consultez l'Urssaf ou les sources officielles indiquées plus bas."
 collecte: creer.collecte.md
 ---

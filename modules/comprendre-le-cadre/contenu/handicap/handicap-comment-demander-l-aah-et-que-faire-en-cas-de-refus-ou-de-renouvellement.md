@@ -7,7 +7,7 @@ tags: [AAH, demande, MDPH, CDAPH, recours, RAPO, renouvellement, délai]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-08
+verifie_le: 2026-11-27
 lexique:
   - terme: "MDPH"
     definition: "maison départementale des personnes handicapées, qui reçoit et instruit les demandes"
@@ -25,7 +25,8 @@ sources:
 ce_qui_change_souvent:
   - "Les délais de réponse de la MDPH (4 mois) et de recours (2 mois) peuvent être modifiés par un texte."
   - "Les téléservices proposés selon la MDPH du lieu de résidence : tous ne proposent pas la demande en ligne."
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aah (14/09/2026))"
 phrase_generale: "La demande d'AAH se dépose auprès de la MDPH du lieu de résidence, qui l'instruit et répond dans un délai fixé. Un silence prolongé vaut refus, et un refus peut être contesté dans des délais courts, d'abord auprès de la MDPH. Les délais exacts se vérifient sur la fiche officielle."
 collecte: handicap.collecte.md
 ---

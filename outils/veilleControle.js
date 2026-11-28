@@ -195,6 +195,11 @@ async function lirePage(url, opt) {
   return { etat: 'sans-reponse', detail: 'Trop de redirections : ouvrez la page à la main.', finale: courante };
 }
 
+// La même adresse avec « www. » devant le nom du site, ou '' si elle en a déjà un (ou n'est pas une adresse https lisible).
+function adresseAvecWww(url) {
+  try { const u = new URL(url); if (u.protocol !== 'https:' || /^www\./i.test(u.hostname)) { return ''; } u.hostname = 'www.' + u.hostname; return u.href; } catch (e) { return ''; }
+}
+
 // Une adresse -> { etat, detail, finale, page } où page = analyserHtml(...) quand la page répond. États : repond | ailleurs | refuse | absente | sans-reponse.
 async function lireEtClasser(url, opt) {
   let lue;
@@ -203,6 +208,15 @@ async function lireEtClasser(url, opt) {
   } catch (e) {
     const code = String((e && (e.code || (e.cause && e.cause.code))) || '');
     if (/ENOTFOUND|EAI_AGAIN|ERR_NAME_NOT_RESOLVED/.test(code)) { return { etat: 'absente', detail: 'Le site n’existe pas (nom de domaine introuvable) : cherchez le vrai site avec « Chercher le site sur le web ».' }; }
+    // Certains sites ne répondent qu'avec « www. » devant leur nom (27/11/2026 : CFA académique, Voyages Duverneuil, Hercule Poireau, restés « sans réponse » deux mois de suite).
+    // On essaie donc une fois la même adresse avec « www. » : si elle répond, la fiche est signalée « mène ailleurs » avec cette adresse, que Denis peut prendre d'un clic.
+    const avecWww = adresseAvecWww(url);
+    if (avecWww && !(opt && opt.sansWww)) {
+      try {
+        const w = await lirePage(avecWww, opt);
+        if (!w.etat && w.statut >= 200 && w.statut < 300 && hote(w.finale) === hote(url)) { return { etat: 'ailleurs', detail: 'Le site ne répond qu’avec « www. » devant son nom : prenez la nouvelle adresse.', finale: w.finale }; }
+      } catch (e2) { /* même résultat que sans « www. » */ }
+    }
     return { etat: 'sans-reponse', detail: 'Le site n’a pas répondu à temps : réessayez, ou ouvrez la page à la main.' };
   }
   if (lue.etat) { return { etat: lue.etat, detail: lue.detail, finale: lue.finale }; }

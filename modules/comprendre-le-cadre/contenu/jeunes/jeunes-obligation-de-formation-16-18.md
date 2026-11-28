@@ -7,7 +7,7 @@ tags: [obligation de formation, 16-18 ans, décrochage scolaire, Mission locale,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "obligation de formation"
     definition: "Depuis 2020, tout jeune de 16 à 18 ans doit être dans un parcours : école, apprentissage, emploi, service civique ou un dispositif d'accompagnement."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page 1jeune1solution confirme l'obligation depuis la rentrée 2020 jusqu'à dix-huit ans et les solutions citées ; la prépa-apprentissage, le « droit d'être recontacté » et l'alerte d'une plateforme n'y figurent pas (retirés ; la phrase sur la plateforme reste à confirmer sur une page de l'Éducation nationale)"
   - "2026-11-05 : page de l'Éducation nationale relue en entier dans Chrome (mise en ligne le 9 septembre 2021) : plateforme de suivi et d'appui aux décrocheurs, rôle de la Mission locale, contact du représentant légal, saisine du conseil départemental seulement si le manquement persiste après les mesures prises ; le paragraphe qui faisait passer le dossier au conseil départemental dès l'absence de réponse était inexact et est corrigé"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (education-obligation-formation-16-18 (sans date, lue au navigateur))"
 phrase_generale: "Les jeunes mineurs qui ne sont plus à l'école ont droit à un accompagnement : ils doivent toujours être quelque part, à l'école, en apprentissage, en emploi, en service civique ou dans un dispositif d'accompagnement. Les âges et les dispositifs concernés peuvent changer : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

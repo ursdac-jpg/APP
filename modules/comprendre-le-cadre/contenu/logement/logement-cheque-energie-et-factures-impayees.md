@@ -7,7 +7,7 @@ tags: [chèque énergie, facture d'énergie, électricité, gaz, impayé, trêve
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "chèque énergie"
     definition: "Aide financière pour les personnes à revenus modestes, qui sert à régler des dépenses d'énergie : électricité, gaz, combustibles de chauffage, charges d'énergie du loyer en logement social."
@@ -27,6 +27,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-03 : relu sur Service Public : chèque énergie (vérifiée le 17/10/2025, page ancienne) et impayés de factures (vérifiée le 19/11/2025, page ancienne), et sur le site des ministères de la Transition écologique (trêve hivernale du 1er novembre 2026 au 31 mars 2027) ; les plafonds du chèque énergie sont à relire sur la page officielle pour l'année en cours"
   - "2026-11-03 : paragraphe sur les nouvelles plages d'heures creuses ajouté, d'après la page de Service Public rouverte ce jour (publiée le 02/10/2025, mise à jour le 03/11/2026)."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cheque-energie (17/10/2025), service-public-treve-hivernale-energie (19/11/2025), ecologie-treve-hivernale-2026 (31/10/2025), service-public-heures-creuses-plages (02/10/2025))"
 phrase_generale: "Quand une facture d'énergie ne peut pas être payée, il existe une aide, le chèque énergie, et des règles qui encadrent les coupures. Les conditions, les montants et les périodes de protection changent régulièrement : renseignez-vous auprès de votre fournisseur, de votre mairie ou consultez les sources officielles indiquées plus bas."
 collecte: logement.collecte.md
 ---

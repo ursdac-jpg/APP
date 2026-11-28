@@ -7,7 +7,7 @@ tags: [inspection du travail, DREETS, salaire impayé, harcèlement, représenta
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "inspection du travail"
     definition: "Service de l'État (au sein de la DREETS) qui contrôle l'application du droit du travail dans les entreprises et renseigne salariés et employeurs."
@@ -26,6 +26,7 @@ revisions:
   - "2026-11-04 : la page Code du travail numérique sur le conseil de prud'hommes confirme seulement la conciliation puis le jugement et la possibilité de se faire assister ; les recours décrits ici (courrier, inspection du travail, harcèlement, représentants du personnel) n'y figurent pas : la confidentialité du nom et la présence aux entretiens sont retirées, le reste est à confirmer sur des pages dédiées"
   - "2026-11-04 : les pages du ministère du Travail confirment le rôle de l'inspection du travail, la définition du harcèlement moral, le droit d'alerte des membres de la délégation du personnel au CSE et leur possibilité de saisir l'inspection ; les modes de saisine de l'inspection et le rôle des syndicats n'y figurent pas (retirés)"
   - "2026-11-05 : la page Service Public F32247 (vérifiée le 31 octobre 2025) confirme les interlocuteurs en cas de harcèlement au travail : hiérarchie et employeur, médecine du travail, représentants du personnel, plainte, Défenseur des droits (discrimination ou harcèlement sexuel), aide juridictionnelle ; le référent harcèlement, l'inspection du travail et les prud'hommes (délai de cinq ans) ressortent des pages du ministère du Travail et de Service Public relevées par recherche"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (code-travail-conseil-prudhommes (24/08/2026), defenseur-des-droits-accueil)"
 collecte: juridique.collecte.md
 ---
 

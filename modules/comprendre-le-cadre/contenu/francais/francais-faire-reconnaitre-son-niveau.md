@@ -7,7 +7,7 @@ tags: [DILF, DELF, DALF, TCF, DCL, France Éducation international, certificatio
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "DELF"
     definition: "Diplôme d'études en langue française : diplôme officiel passé par niveau, de A1 à B2, valable à vie."
@@ -18,11 +18,13 @@ voir_aussi_lexique:
 sources:
   - fei-diplomes-tests
   - fei-centres-examen
+  - fei-tcf-tout-public
 ce_qui_change_souvent:
   - "Les tarifs d'inscription, fixés par chaque centre d'examen"
   - "Les sessions et les délais d'inscription"
 revisions:
   - "2026-11-04 : le DILF, la validité à vie du DELF et la notion de centre agréé n'étaient pas confirmés par les pages relues (retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : DELF, DALF et TCF confirmés sur la page des diplômes et tests de France Éducation international ; la validité de deux ans du TCF, absente de cette page, est confirmée par la page du TCF tout public, ajoutée aux sources"
 phrase_generale: "Pour prouver son niveau de français, il faut un diplôme ou un test officiel, qui diffère selon la situation : séjour, nationalité, formation ou emploi. Les diplômes acceptés, les tarifs et les lieux d'examen changent : vérifiez ce qu'on vous demande et où passer l'examen sur les sources officielles indiquées plus bas."
 collecte: francais.collecte.md
 ---

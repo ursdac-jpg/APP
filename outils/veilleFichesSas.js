@@ -317,7 +317,16 @@ function evaluer(rec, ctx) {
     sortie.phrase = { valeur: phraseFinale, exigee: ficheChamps.aChiffres(corpsFinal) };
     problemesDePhrase(phraseFinale, sortie.phrase.exigee, pb);
   }
-  if (!Object.keys(ch).length) { pb.push(MESSAGE_RIEN_A_CHANGER); return sortie; }
+  // Relecture sans écart (Denis, 27/11/2026) : aucun champ ne change, mais une ligne de révision nouvelle dit que la fiche et ses sources ont été relues.
+  // Publiée, elle n'ajoute que cette ligne et avance la date de vérification ; le journal la note « redatée », donc elle n'entre pas dans « Ce qui a changé récemment ».
+  if (!Object.keys(ch).length) {
+    const revRelue = String(rec.revision || '').trim();
+    const dejaNotee = (Array.isArray(actuels.revisions) ? actuels.revisions : []).some(function (x) { return String(x).replace(/^\d{4}-\d{2}\s*:\s*/, '').trim() === revRelue; });
+    if (!revRelue || dejaNotee) { pb.push(MESSAGE_RIEN_A_CHANGER); return sortie; }
+    sortie.relue = true;
+    sortie.demande = { type: 'fiche-champs', rayon: existante.rayon, nom: rec.fiche + '.md', changements: {}, revision: revRelue, formeSeule: false, datation: 'redater' };
+    return sortie;
+  }
   const clM = sourcesAClasser((ch.sources || []).filter(function (s) { return (actuels.sources || []).indexOf(s) === -1; }), rec, cx);
   sortie.sourcesAAjouter = clM.aAjouter; problemesDeSources(clM, pb);
   // Le contrôle de la fiche connaît déjà ces sources (ajoutées au registre en même temps, ou signalées plus haut) : pas de second message.
@@ -431,7 +440,7 @@ function appliquer(texteSas, actions, ctx) {
 function lister(texteSas, ctx) {
   const lignes = parserSas(texteSas).map(function (r) {
     const ev = evaluer(r, ctx);
-    return { id: r.id, genre: r.genre, rayon: r.rayon, fiche: r.fiche, titre: r.titre, creeLe: r.cree_le, depuisChangement: r.depuis_changement || null, origine: r.origine, prev: (ctx && ctx.prevDe) ? ctx.prevDe(r) : '', revision: r.revision || '', problemes: ev.problemes, sourcesAAjouter: ev.sourcesAAjouter, phrase: ev.phrase || null, exigeRevision: ev.exigeRevision, demande: ev.demande, ressemble: ev.ressemble || [], champsChanges: ev.champsChanges, corps: ev.corps, sources: ev.sources.map(function (nom) {
+    return { id: r.id, genre: r.genre, rayon: r.rayon, fiche: r.fiche, titre: r.titre, creeLe: r.cree_le, depuisChangement: r.depuis_changement || null, origine: r.origine, prev: (ctx && ctx.prevDe) ? ctx.prevDe(r) : '', revision: r.revision || '', problemes: ev.problemes, sourcesAAjouter: ev.sourcesAAjouter, phrase: ev.phrase || null, exigeRevision: ev.exigeRevision, relue: !!ev.relue, demande: ev.demande, ressemble: ev.ressemble || [], champsChanges: ev.champsChanges, corps: ev.corps, sources: ev.sources.map(function (nom) {
       const d = (r.sources_detail || []).filter(function (x) { return x.nom === nom; })[0] || {}, reg = (ctx && ctx.adresseDe) ? ctx.adresseDe(nom) : '';
       // adresse : celle du registre quand la source y est ; adressePropose : celle donnée par la collecte, à ajouter au registre après vérification
       return { nom: nom, adresse: reg || d.url || '', auRegistre: !!reg, titre: d.titre || '', adressePropose: reg ? '' : (d.url || ''), aAjouter: ev.sourcesAAjouter.some(function (x) { return x.nom === nom; }) };

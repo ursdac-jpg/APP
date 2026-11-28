@@ -7,7 +7,7 @@ tags: [désert médical, médecin traitant, accès aux soins, CPAM, zone sous-do
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "désert médical"
     definition: "Territoire où le nombre de médecins (ou d'un autre professionnel de santé) est nettement plus faible que la moyenne, avec des délais de rendez-vous qui s'allongent."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Le classement ARS des zones sous-dotées (zones d'intervention prioritaire, zones d'action complémentaire)"
 revisions:
   - "2026-11-04 : les pages d'ameli confirment les organisations coordonnées territoriales (téléconsultations), le remboursement réduit hors parcours de soins, l'accès direct au chirurgien-dentiste et au psychiatre pour les 16 à 25 ans ; pour l'ophtalmologue et le gynécologue, la page exige un médecin traitant déclaré (corrigé) ; la gratuité de l'annuaire sans compte et le numéro 3646 n'y figurent pas (retirés)"
+  - "2026-11 : 2026-11-27 : relue sur les pages d'ameli (organisations coordonnées territoriales, médecin traitant du 13/01/2026) et Service-Public F163 (vérifiée le 21/08/2026), le 27/11/2026 : sans écart de fond ; double virgule corrigée"
 phrase_generale: "Un désert médical n'est pas qu'une question de campagne isolée : certains quartiers de grandes villes sont aussi concernés, et cela ne dit rien de la valeur d'un territoire. Les zones concernées et les mesures d'aide changent régulièrement : pour trouver un professionnel près de chez vous, renseignez-vous auprès de votre caisse d'assurance maladie ou consultez les sources officielles indiquées plus bas."
 collecte: sante.collecte.md
 ---
@@ -37,7 +38,7 @@ Ne pas avoir de médecin traitant a une conséquence concrète : le remboursemen
 Que faire concrètement si vous n'avez pas de médecin traitant :
 
 - **L'Annuaire santé** (service de l'Assurance maladie) permet de chercher un médecin, un dentiste ou un autre professionnel près de chez vous, et de voir s'il accepte de nouveaux patients.
-- Si aucun médecin n'a de place, une **organisation coordonnée territoriale** peut exister sur votre secteur : un regroupement de professionnels qui s'organise pour répondre plus vite,, notamment par téléconsultation.
+- Si aucun médecin n'a de place, une **organisation coordonnée territoriale** peut exister sur votre secteur : un regroupement de professionnels qui s'organise pour répondre plus vite, notamment par téléconsultation.
 - Pour toute question sur vos droits ou votre carte Vitale, la CPAM reste votre interlocuteur (sur ameli.fr).
 - Si les démarches en ligne sont difficiles, une **maison France Services** peut vous aider gratuitement, sans rendez-vous.
 

@@ -7,7 +7,7 @@ tags: [apprentissage, contrat d'apprentissage, alternance, CFA, diplôme, salair
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "contrat d'apprentissage"
     definition: "Contrat de travail qui alterne des périodes en entreprise et des cours dans un centre de formation d'apprentis, pour préparer un diplôme ou un titre professionnel."
@@ -22,7 +22,8 @@ ce_qui_change_souvent:
   - "Les pourcentages du SMIC versés selon l'âge et l'année du contrat"
   - "L'âge maximum et les cas de dérogation"
   - "Les aides versées à l'employeur"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-apprentissage (08/09/2026))"
 phrase_generale: "L'apprentissage permet de préparer un diplôme tout en travaillant dans une entreprise : c'est un vrai contrat de travail, avec un salaire et des droits de salarié. Les âges, les rémunérations, la durée et les aides changent régulièrement : avant de signer, confirmez-les auprès de votre centre de formation ou sur les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---

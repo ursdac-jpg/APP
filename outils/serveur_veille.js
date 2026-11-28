@@ -115,6 +115,14 @@ function creerServeur(options) {
   const prospection = opt.prospection || creerProspection(racine, { fetch: opt.fetchControle });
   const ouvrir = opt.ouvrir || ouvrirParDefaut;
   const jeton = opt.jeton || crypto.randomBytes(24).toString('hex');
+  // Code modifié depuis le lancement (consigne 623, Denis, 27/11/2026 : serveur lancé le 23/11, les fiches « relue » du 27/11 comptées « déjà prises en compte ») :
+  // la page est relue à chaque chargement, mais les modules .js restent ceux du lancement. La page le dit alors elle-même, avec la marche à suivre.
+  const lanceLe = Date.now();
+  function codePerime() {
+    if (typeof opt.codePerime === 'function') { return !!opt.codePerime(); }
+    try { return fs.readdirSync(DOSSIER).some(function (n) { return /\.js$/.test(n) && fs.statSync(path.join(DOSSIER, n)).mtimeMs > lanceLe; }); } catch (e) { return false; }
+  }
+  const BANDEAU_PERIME = '<div class="note warn" role="alert" style="margin:.8rem"><span>&#9888;&#65039;</span><span><strong>L\'outil a été mis à jour depuis que vous l\'avez lancé.</strong> Fermez la fenêtre noire, puis relancez « Lancer l\'outil de veille ». Sans cela, certaines propositions de Claude peuvent être mal comptées ou mal affichées.</span></div>';
 
   // Rend la valeur (ou la promesse) du module au navigateur ; une erreur interne devient une reponse 500 propre.
   function repondreResultat(res, valeur) {
@@ -250,7 +258,9 @@ function creerServeur(options) {
       let corps = contenu;
       if (f.nom === 'veille.html') {
         // Le jeton est ecrit dans la page : seule la page servie par ce serveur le connait (un autre site ne peut pas la lire).
-        corps = Buffer.from(contenu.toString('utf8').replace('<head>', '<head><meta name="veille-jeton" content="' + jeton + '">'), 'utf8');
+        let page = contenu.toString('utf8').replace('<head>', '<head><meta name="veille-jeton" content="' + jeton + '">');
+        if (codePerime()) { page = page.replace(/^<body>/m, function () { return '<body>' + BANDEAU_PERIME; }); }
+        corps = Buffer.from(page, 'utf8');
       }
       repondre(res, 200, f.type, req.method === 'HEAD' ? '' : corps);
     });

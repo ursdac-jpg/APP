@@ -7,7 +7,7 @@ tags: [sans abri, hébergement d'urgence, 115, SIAO, maraude, accueil de jour, d
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-05
+verifie_le: 2026-11-27
 lexique:
   - terme: "115"
     definition: "Numéro gratuit, joignable jour et nuit, pour une personne sans hébergement. Il oriente vers une place d'hébergement d'urgence quand il y en a une."
@@ -25,6 +25,7 @@ sources:
   - dihal-115-siao
   - solidarites-domiciliation
   - dihal-aller-vers-accueils-de-jour-maraudes
+  - dihal-moderniser-le-115
 ce_qui_change_souvent:
   - "Le nombre de places d'hébergement d'urgence disponibles"
   - "Les horaires et adresses des accueils de jour"
@@ -32,6 +33,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page du ministère des Solidarités sur la domiciliation confirme le CCAS ou la mairie, les organismes agréés par le préfet, la durée d'un an renouvelable de droit et les droits ouverts ; la gratuité n'y figure pas (retirée) ; le 115, le SIAO et les accueils de jour n'étaient pas sur cette page (à confirmer)"
   - "2026-11-05 : relu dans Chrome : page Service Public F2003 (vérifiée le 6 août 2026) : centre d'hébergement d'urgence pour tous publics, 115 accessible 24 h sur 24 ; page de la Dihal sur les accueils de jour et les maraudes : 115 géré par les SIAO, accueils de jour et maraudes, domiciliation par les accueils de jour et les CCAS ; l'annuaire de Service Public donne le 115 gratuit et ouvert 24 h sur 24 ; « sans condition de papiers ni de ressources », « on ne remet personne à la rue sans solution » et « se laver, laver son linge » ne figurent pas sur ces pages (retirés ou assouplis)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 : accueils de jour, maraudes et domiciliation confirmés sur les pages de la Dihal et du ministère des Solidarités (lues au navigateur) ; le 115 gratuit, jour et nuit, géré par le SIAO, confirmé par la page « Moderniser le 115 » de la Dihal, ajoutée aux sources"
 phrase_generale: "Chercher un emploi est presque impossible quand on ne sait pas où dormir : un réseau existe pour ces situations, et le premier réflexe est d'appeler le numéro d'urgence de l'hébergement. Les places disponibles, les horaires d'accueil et les structures changent chaque jour : appelez ou rendez-vous dans une structure d'accueil, ou consultez les sources officielles indiquées plus bas."
 collecte: logement.collecte.md
 ---

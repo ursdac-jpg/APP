@@ -7,7 +7,7 @@ tags: [mode de garde, assistante maternelle, crèche, relais petite enfance, mon
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "relais petite enfance (RPE)"
     definition: "Service public local, gratuit et neutre, qui informe les familles sur les modes de garde du territoire, les aides et les démarches d'employeur. Il ne garde pas les enfants."
@@ -29,6 +29,7 @@ revisions:
   - "2026-11-04 : la page monenfant.fr confirme le relais petite enfance (service de proximité qui informe et accompagne le parent employeur), le recensement des assistantes maternelles, crèches et relais et le simulateur de coût ; « service public, gratuit », la formation obligatoire avant l'agrément et la liste en mairie ou à la PMI n'y figurent pas (retirés) ; la déclaration par Pajemploi, le contrat écrit et la PMI restent à confirmer sur des pages dédiées"
   - "2026-11-04 : la foire aux questions de monenfant.fr confirme que le relais petite enfance est un lieu gratuit d'information et d'accompagnement pour les parents et les professionnels"
   - "2026-11-05 : page Service Public F16841 (vérifiée le 8 septembre 2025) : le contrat de travail avec une assistante maternelle est un contrat écrit, des formalités déclaratives sont obligatoires à l'embauche ; Pajemploi (Urssaf) est l'interlocuteur des déclarations (recherche sur le site Pajemploi) ; agrément délivré par le conseil départemental ; la page du ministère du Travail citée en source était bloquée par un contrôle anti-robot, le détail des congés et de la rupture n'est pas repris ; ponctuation corrigée (virgule en trop après « département »)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (solidarites-choisir-mode-accueil (lue au navigateur), monenfant-rpe (non ouverte : site bloqué), caf-rpe, travail-emploi-assistant-maternel-obligations (lue au navigateur))"
 collecte: garde.collecte.md
 voir_aussi_chiffres: "Combien de places d'accueil pour les enfants ici"
 ---

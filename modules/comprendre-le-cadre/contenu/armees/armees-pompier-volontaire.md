@@ -7,7 +7,7 @@ tags: [sapeur-pompier volontaire, SDIS, engagement, secours, centre d'incendie e
 territoire: 87
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "sapeur-pompier volontaire"
     definition: "Une personne qui s'engage à secourir les autres, en plus de son activité habituelle. Elle n'est ni salariée ni fonctionnaire et reçoit des indemnités."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "La façon de déposer sa candidature"
 revisions:
   - "2026-11-03 : page du SDIS 87 « Sapeurs-pompiers volontaires » ouverte et relue (sans date de mise à jour). Elle décrit les règles de la Haute-Vienne ; les autres départements ont chacun leur service et leurs pages. Les montants d'indemnités ne sont pas repris. Les tests physiques cités ne concernent que certains centres de Limoges."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (sdis87-pompiers-volontaires)"
 phrase_generale: "Un sapeur-pompier volontaire secourt les autres en plus de son activité habituelle : il n'est ni salarié ni fonctionnaire. Les conditions, la durée de l'engagement et la procédure de candidature dépendent du service départemental d'incendie et de secours : renseignez-vous auprès de lui ou consultez les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---

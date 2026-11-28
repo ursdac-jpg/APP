@@ -7,7 +7,7 @@ tags: [Puma, complémentaire santé solidaire, C2S, médecin traitant, parcours 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-09
+verifie_le: 2026-11-27
 lexique:
   - terme: "Puma (protection universelle maladie)"
     definition: "Droit de toute personne qui travaille ou réside en France de manière stable et régulière à la prise en charge de ses frais de santé."
@@ -30,6 +30,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-03 : relu sur Service Public : la CMU existe-t-elle toujours ? (vérifiée le 31/08/2026, adresse F13239 redirigée vers F34306), complémentaire santé solidaire (vérifiée le 01/07/2026) et médecin traitant (vérifiée le 21/08/2026)"
   - "2026-11 : 2026-11-09 : plafond annuel des franchises médicales et des participations forfaitaires relevé au 1er octobre 2026, d'après la page « Ce qui change en octobre 2026 » (info.gouv.fr, modifiée le 21 octobre 2026), ouverte et relue le 2026-11-09"
+  - "2026-11 : 2026-11-27 : relue sans écart le 27/11/2026 sur Service-Public F34306 (vérifiée le 31/08/2026), F10027 (01/07/2026), F163 (21/08/2026) et info.gouv.fr « Ce qui change en octobre 2026 » (modifiée le 21/10/2026) : Puma depuis 2016, plafond des franchises de 100 à 140 euros, accès facilité à la C2S, consultations remboursées sans passer par le médecin traitant"
 phrase_generale: "La protection universelle maladie couvre en principe toute personne qui travaille ou réside en France de manière stable et régulière, et une complémentaire santé solidaire aide les personnes à revenus modestes. Les conditions, les plafonds et les démarches changent régulièrement : confirmez-les auprès de votre caisse d'assurance maladie ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-11-09 : Le plafond annuel des franchises médicales et des participations forfaitaires a été relevé au 1er octobre 2026."
 collecte: sante.collecte.md

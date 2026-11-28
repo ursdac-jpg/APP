@@ -7,7 +7,7 @@ tags: [Fondation de la 2ème Chance, aide financière, formation qualifiante, cr
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "aide de dernier recours"
     definition: "Une aide qui n'intervient qu'après avoir demandé toutes les autres (France Travail, Région, aides de droit commun). Elle complète, elle ne remplace pas."
@@ -24,6 +24,7 @@ ce_qui_change_souvent:
   - "La liste des structures qui peuvent accompagner le montage du dossier"
 revisions:
   - "2026-11-04 : les pages de la Fondation confirment les plafonds, les moyennes (relevées en 2019) et l'âge ; elles ne mentionnent ni parrainage par un bénévole, ni délai, ni aide de dernier recours, ni limite à la France métropolitaine (phrases retirées)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (fondation-deuxieme-chance, fondation-deuxieme-chance-etre-aide)"
 phrase_generale: "Une fondation aide des personnes qui ont traversé une épreuve lourde et se retrouvent en difficulté, mais avec un projet concret de formation ou de création d'activité. Le montant de l'aide, les conditions et la manière de candidater changent : renseignez-vous auprès de la fondation ou consultez les sources officielles indiquées plus bas."
 collecte: former.collecte.md
 ---

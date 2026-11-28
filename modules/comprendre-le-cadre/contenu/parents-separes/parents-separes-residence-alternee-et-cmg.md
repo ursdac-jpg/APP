@@ -7,7 +7,7 @@ tags: [résidence alternée, CMG, Pajemploi, Caf, garde d'enfant, séparation]
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "résidence alternée"
     definition: "L'enfant vit à tour de rôle chez chacun de ses parents, par exemple une semaine sur deux."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "Les règles de calcul, qui ont changé en septembre 2025"
 revisions:
   - "2026-11-03 : page Service Public « CMG emploi direct » (vérifiée le 26 juin 2026) ouverte et relue. Le barème et les plafonds de ressources ne sont pas repris : la page ne les donne pas, elle renvoie à un simulateur."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cmg-residence-alternee (26/06/2026))"
 phrase_generale: "Quand l'enfant vit en alternance chez chacun de ses parents, chacun peut recevoir le complément de libre choix du mode de garde, à condition d'employer lui-même une assistante maternelle ou une garde à domicile. Les conditions, les montants et les dates d'application changent régulièrement : confirmez-les auprès de la CAF ou sur les sources officielles indiquées plus bas."
 collecte: parents-separes.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [armées, service militaire volontaire, SMV, jeunes, insertion, formation,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "service militaire volontaire (SMV)"
     definition: "Un dispositif des armées pour les jeunes de 18 à 25 ans sans emploi : formation militaire de base, formation à un métier, permis de conduire, logement et repas pris en charge."
@@ -20,6 +20,7 @@ ce_qui_change_souvent:
   - "Les conditions d'accès"
 revisions:
   - "2026-11-03 : fiche Service Public « Qu'est-ce que le service militaire volontaire ? » (vérifiée le 18/08/2026) ouverte et relue. À ne pas confondre avec le nouveau service national de dix mois (autre fiche) ni avec le service militaire adapté, réservé aux jeunes sans emploi des Outre-mer."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-smv (18/08/2026))"
 phrase_generale: "Le service militaire volontaire est un dispositif des armées qui propose une formation encadrée et un premier métier à des jeunes éloignés de l'emploi. L'âge, les conditions d'entrée et les durées peuvent changer : renseignez-vous auprès du centre d'information et de recrutement des armées ou consultez les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---

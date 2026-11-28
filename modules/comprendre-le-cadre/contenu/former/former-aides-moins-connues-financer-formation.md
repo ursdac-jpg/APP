@@ -7,7 +7,7 @@ tags: [financement formation, bourse, formations sanitaires et sociales, Institu
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "reste à charge"
     definition: "La part du coût d'une formation qu'aucun financeur ne prend en charge et qui resterait à votre charge. Ces aides servent souvent à le couvrir."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Le périmètre des formations concernées"
 revisions:
   - "2026-11-04 : la page de la Région Nouvelle-Aquitaine confirme la bourse sur critères sociaux alignée sur l'enseignement supérieur, les formations concernées et sa destination aux étudiants en formation initiale ; l'adresse boursesanitairesociale.fr et la date du 26 novembre 2026 n'y figurent pas (remplacées par l'adresse et la période de la page) ; l'Institut de l'Engagement, l'Agefiph et la Fondation de la 2ème Chance n'étaient pas sur cette page"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (region-na-bourses-sanitaires-sociales, institut-engagement, agefiph-aides-financieres)"
 phrase_generale: "Quand le compte personnel de formation et les aides de France Travail ne suffisent pas, d'autres aides, moins connues, peuvent financer une partie du coût d'une formation ou d'une reconversion. Leur existence, leurs montants et leurs conditions changent selon les territoires et les années : demandez à un conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: former.collecte.md
 ---

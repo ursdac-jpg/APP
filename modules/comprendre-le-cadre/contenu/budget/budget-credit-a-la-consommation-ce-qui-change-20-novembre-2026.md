@@ -7,7 +7,7 @@ tags: [crédit à la consommation, mini-crédit, paiement en plusieurs fois, loc
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-18
+verifie_le: 2026-11-27
 lexique:
   - terme: "fiche d'informations précontractuelles européennes normalisées"
     definition: "Document que le prêteur doit vous remettre avant de signer : il résume les éléments essentiels du contrat (montant, durée, taux, coût total) pour comparer plusieurs offres. On l'appelle aussi FIPEN."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les obligations du prêteur en cas de difficultés de remboursement"
 revisions:
   - "2026-11-18 : fiche proposée d'après l'actualité Service-Public A18451 (publiée le 17/09/2025, mise à jour le 17/11/2026), page copiée par Denis et relue en entier ; le découvert bancaire n'est pas repris, il a sa propre fiche"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-credit-conso-reforme-2026 (17/09/2025))"
 phrase_generale: "De nouvelles règles s'appliquent aux crédits à la consommation, y compris aux petits crédits et aux paiements en plusieurs fois, pour mieux protéger les emprunteurs. Les détails et la date d'application se lisent sur la page de Service-Public indiquée plus bas."
 collecte: budget.collecte.md
 ---

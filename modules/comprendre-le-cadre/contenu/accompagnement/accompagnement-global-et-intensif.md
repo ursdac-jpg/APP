@@ -7,7 +7,7 @@ tags: [accompagnement global, accompagnement intensif, travailleur social, sous-
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "accompagnement global"
     definition: "Suivi à deux voix, par un conseiller France Travail et un travailleur social du département, pour les personnes qui ont à la fois des difficultés sociales et un projet d'emploi."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-09-06 : les pages francetravail.fr « France Travail vous accompagne » (accompagnement global et intensif) ont disparu du site candidat (restructuration) ; sources repointées vers le contrat d'engagement (service-public F14926) et la loi pour le plein emploi. Dispositifs inchangés sur le fond."
   - "2026-11-04 : la page France Travail (Hauts-de-France) confirme l'accompagnement global par un conseiller France Travail et un travailleur social du conseil départemental, pour des personnes avec un projet d'emploi et des difficultés de logement ou d'argent ; l'accompagnement intensif (durée, rythme) et la sous-traitance à un organisme extérieur n'y figurent pas (assouplis ou retirés)"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-contrat-engagement (17/08/2026), travail-emploi-loi-plein-emploi (lue au navigateur))"
 collecte: accompagnement.collecte.md
 ---
 

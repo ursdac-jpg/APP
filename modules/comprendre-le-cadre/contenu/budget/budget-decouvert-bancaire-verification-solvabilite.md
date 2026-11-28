@@ -7,7 +7,7 @@ tags: [découvert bancaire, banque, solvabilité, crédit, budget, agios, 20 nov
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-16
+verifie_le: 2026-11-27
 lexique:
   - terme: "analyse de solvabilité"
     definition: "Vérification, par la banque, que vous aurez les moyens de rembourser avant qu'elle vous accorde un crédit ou un découvert."
@@ -20,6 +20,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-15 : fiche créée d'après l'actualité Service-Public A18569 du 12/11/2026, relevée par Perplexity ; page relue et vérifiée le 16/11/2026 (ligne suivante)"
   - "2026-11 : 2026-11-16 : page ouverte et relue en entier : seuils actuels (200 euros et un mois), éléments analysés, absence de droit au découvert, agios, consultation du fichier des incidents facultative pour les petits découverts ; l'exemple « bulletins de salaire, relevés de compte » est retiré, car il ne figure pas sur la page"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-decouvert-solvabilite (03/11/2025))"
 phrase_generale: "Une banque doit désormais vérifier votre capacité à rembourser avant de vous accorder un découvert, quel qu'en soit le montant. Les détails se lisent sur la page de Service-Public indiquée plus bas."
 collecte: budget.collecte.md
 ---

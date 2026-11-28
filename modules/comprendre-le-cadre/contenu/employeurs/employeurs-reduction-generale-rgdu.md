@@ -7,7 +7,7 @@ tags: [réduction générale, RGDU, cotisations patronales, coût employeur, Smi
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "RGDU"
     definition: "Réduction générale dégressive unique : allègement des cotisations sociales patronales, plus fort au niveau du Smic et qui diminue quand le salaire augmente."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "La formule de calcul de la réduction"
 revisions:
   - "2026-11-03 : relu sur Service Public Entreprendre (vérifié le 15/06/2026) et sur le site de l'Urssaf (mis à jour le 13/07/2026) : plafond de 3 Smic au 1er janvier 2026 (ou 2,9293 Smic au 1er juin 2026), Smic mensuel brut de 1 823,03 euros, 1,6 Smic à Mayotte, particuliers employeurs exclus"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (entreprendre-rgdu (15/06/2026), urssaf-rgdu (13/07/2026))"
 phrase_generale: "Une réduction générale des cotisations patronales allège le coût d'une embauche quand le salaire reste proche du Smic. Son calcul, ses plafonds et ses taux sont revus régulièrement : pour connaître ceux qui s'appliquent aujourd'hui, consultez l'Urssaf ou les sources officielles indiquées plus bas."
 collecte: employeurs.collecte.md
 ---

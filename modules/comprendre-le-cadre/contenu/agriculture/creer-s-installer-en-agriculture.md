@@ -7,7 +7,7 @@ tags: [installation agricole, exploitation, PAIT, point accueil installation, ch
 territoire: region
 statut: actif
 frein: false
-verifie_le: 2026-10-13
+verifie_le: 2026-11-27
 lexique:
   - terme: "PAIT"
     definition: "Point Accueil Installation Transmission : le premier interlocuteur, gratuit et neutre, pour tout projet agricole. Il y en a un par département, à la chambre d'agriculture."
@@ -35,6 +35,7 @@ ce_qui_change_souvent:
   - "L'organisation du BPREA (durée, présentiel ou distance, centres)"
 revisions:
   - "2026-09 : en Nouvelle-Aquitaine, depuis le 1er juin 2023, la Dotation Jeune Agriculteur (DJA) a laissé place à la Dotation Nouveaux et Jeunes Agriculteurs (DNJA), ouverte de 18 à 55 ans (jeunes agriculteurs de 18 à 40 ans, nouveaux agriculteurs de 41 à 54 ans) ; source : page DNJA du guide des aides de la Région, vérifiée le 2026-09-08 ; les montants par zone restent à confirmer"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (chambres-agriculture-sinstaller, chambre-agriculture-dordogne, onisep-bprea, region-na-dnja)"
 phrase_generale: "Devenir agriculteur, c'est créer ou reprendre une entreprise, avec ses règles propres, et tout un réseau existe en Dordogne pour accompagner ce projet. Les aides, les conditions d'installation et les démarches changent régulièrement : demandez à la chambre d'agriculture ou consultez les sources officielles indiquées plus bas."
 collecte: agriculture.collecte.md
 ---

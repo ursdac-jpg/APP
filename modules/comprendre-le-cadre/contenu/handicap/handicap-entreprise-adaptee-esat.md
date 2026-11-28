@@ -7,7 +7,7 @@ tags: [entreprise adaptée, ESAT, milieu protégé, milieu adapté, contrat de t
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "entreprise adaptée"
     definition: "Entreprise du secteur ordinaire dont l'effectif est majoritairement composé de personnes handicapées, avec un contrat de travail classique et un salaire au moins égal au SMIC."
@@ -27,6 +27,7 @@ ce_qui_change_souvent:
   - "Les droits des travailleurs d'ESAT (qui se rapprochent de ceux des salariés)"
 revisions:
   - "2026-11-04 : page Service Public F1654 relue : le contrat signé en ESAT s'appelle « contrat d'accompagnement par le travail »"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-entreprise-adaptee (01/06/2026), service-public-esat (26/06/2026))"
 phrase_generale: "L'entreprise adaptée est une vraie entreprise, avec un contrat de travail classique et les mêmes droits que partout ailleurs, alors que l'ESAT relève d'un autre cadre. Les statuts, les rémunérations et les droits changent selon les structures : renseignez-vous auprès de la structure qui vous oriente ou consultez les sources officielles indiquées plus bas."
 collecte: handicap.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [droit au compte, ouvrir un compte, compte bancaire, refus, Banque de Fran
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 delai:
   - "Argent et banque | 3 jours ouvrés | Une banque a refusé de vous ouvrir un compte | Après la désignation d'une banque par la Banque de France, celle-ci envoie la liste des pièces dans les trois jours ouvrés, puis ouvre le compte dans un délai de trois jours ouvrés."
 lexique:
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Les délais de la procédure"
 revisions:
   - "2026-11-03 : relu sur service-public.gouv.fr (vérifié le 19/10/2026) : la banque désignée envoie d'abord la liste des pièces dans les trois jours ouvrés après la notification de sa désignation, puis ouvre le compte dans un délai de trois jours ouvrés si tous les documents sont fournis ; la désignation est valable six mois"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-droit-au-compte (19/10/2026), banque-france-droit-au-compte)"
 phrase_generale: "Toute personne qui réside en France a le droit d'avoir un compte bancaire : si une banque refuse, ce refus déclenche une procédure qui garantit l'ouverture d'un compte. Les délais de réponse et les démarches changent régulièrement : demandez à un conseiller ou à la Banque de France, ou consultez les sources officielles indiquées plus bas."
 collecte: budget.collecte.md
 ---

@@ -7,7 +7,7 @@ tags: [conseil en évolution professionnelle, CEP, accompagnement gratuit, proje
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "conseil en évolution professionnelle"
     definition: "Accompagnement gratuit et personnalisé pour faire le point sur sa situation, explorer des pistes d'évolution et construire un plan d'action, avec les financements."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Les modalités de rendez-vous (sur place, par téléphone, en visioconférence)"
 revisions:
   - "2026-11-04 : la liste des opérateurs par profil (APEC, Mission locale) n'est pas détaillée sur les pages relues ; remplacée par un renvoi à l'outil « Trouver son opérateur CEP » du site officiel"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cep (20/02/2026), mon-cep (non ouverte : site bloqué))"
 collecte: former.collecte.md
 ---
 

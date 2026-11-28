@@ -7,7 +7,7 @@ tags: [fonction publique, handicap, concours, aménagement des épreuves, médec
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "médecin agréé"
     definition: "Médecin généraliste ou spécialiste inscrit sur une liste établie dans chaque département par le préfet. Il établit le certificat qui permet d'aménager les épreuves d'un concours."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les conditions du recrutement par contrat"
 revisions:
   - "2026-11-03 : relu sur Service Public : recrutement d'une personne handicapée dans la fonction publique (vérifiée le 20/08/2026) : concours aménagé et recrutement par contrat, certificat d'un médecin agréé, absence de limite d'âge"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-recrutement-handicap-fonction-publique (20/08/2026))"
 phrase_generale: "Une personne en situation de handicap peut entrer dans la fonction publique par un concours aux épreuves aménagées, ou par un contrat suivi d'une titularisation. Les conditions, les limites d'âge et les aménagements dépendent de la situation : renseignez-vous auprès de la structure qui recrute ou consultez les sources officielles indiquées plus bas."
 collecte: fonction-publique.collecte.md
 ---

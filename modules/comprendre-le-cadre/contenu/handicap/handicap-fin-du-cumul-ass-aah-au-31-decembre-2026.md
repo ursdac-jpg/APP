@@ -7,7 +7,7 @@ tags: [ASS, AAH, cumul, fin du cumul, 2027, allocation de solidarité spécifiqu
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-07
+verifie_le: 2026-11-27
 lexique:
   - terme: "ASS"
     definition: "allocation de solidarité spécifique : une allocation pour les personnes qui ont épuisé leurs droits au chômage et cherchent un emploi"
@@ -24,7 +24,8 @@ ce_qui_change_souvent:
   - "La date de fin du cumul : le 31 décembre 2026, avec un dernier versement d'ASS début janvier 2027"
   - "Le montant de l'AAH, revalorisé régulièrement"
   - "Les démarches demandées par France Travail et par la CAF au moment de l'échéance"
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aah-ass-cumul-2027 (19/10/2026), service-public-ass (01/04/2026), legifrance-loi-2016-1917-article-87 (non ouverte : site bloqué))"
 phrase_generale: "Depuis plusieurs années, une personne qui peut toucher l'allocation aux adultes handicapés ne peut plus toucher en même temps l'allocation de solidarité spécifique, sauf pour d'anciens droits qui arrivent à leur terme. Les dates et ce que cela change pour votre situation se vérifient auprès de France Travail ou de la CAF."
 collecte: handicap.collecte.md
 ---

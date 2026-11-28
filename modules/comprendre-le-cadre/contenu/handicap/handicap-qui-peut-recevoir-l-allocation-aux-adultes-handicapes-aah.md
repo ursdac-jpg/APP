@@ -7,7 +7,7 @@ tags: [AAH, allocation aux adultes handicapés, taux d'incapacité, CDAPH, déco
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-08
+verifie_le: 2026-11-27
 lexique:
   - terme: "AAH"
     definition: "allocation aux adultes handicapés, aide financière versée par la Caf ou la MSA"
@@ -29,7 +29,8 @@ ce_qui_change_souvent:
   - "Les plafonds annuels de ressources : 12 499 € sans enfant, puis 18 749 €, 24 998 €, 31 248 € et 37 497 € de 1 à 4 enfants à charge. Pour une personne en couple déjà bénéficiaire, 22 623 € pour le couple sans enfant."
   - "L'année des revenus pris en compte : pour une demande faite en 2026, ceux de l'avis d'imposition de 2024."
   - "Le montant de l'AAH réduite en cas d'hospitalisation longue (312 € par mois)."
-revisions: []
+revisions:
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aah (14/09/2026))"
 phrase_generale: "L'AAH est une aide versée aux adultes dont le handicap limite fortement l'accès à l'emploi, sous condition d'incapacité, d'âge, de résidence et de ressources personnelles. Les montants et plafonds sont revalorisés régulièrement : ils se vérifient sur la fiche officielle."
 collecte: handicap.collecte.md
 ---

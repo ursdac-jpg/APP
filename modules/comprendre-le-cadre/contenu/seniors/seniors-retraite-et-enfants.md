@@ -7,7 +7,7 @@ tags: [retraite, enfants, parentalité, trimestres, maternité, congé parental,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "majoration de durée d'assurance"
     definition: "Trimestres de retraite supplémentaires accordés, par exemple pour la maternité, l'adoption ou l'éducation d'un enfant. Ils s'ajoutent aux trimestres cotisés."
@@ -23,6 +23,7 @@ ce_qui_change_souvent:
   - "Les plafonds de ressources de l'assurance vieillesse des parents au foyer"
 revisions:
   - "2026-11-03 : fiche rédigée d'après la page du ministère du Travail « Retraite et parentalité » (publiée le 19/10/2026, ouverte le 03/11/2026) : nouvelles règles pour les pensions qui prennent effet à partir du 1er septembre 2026 (article 104 de la loi de financement de la Sécurité sociale pour 2026, décret du 29 juillet 2026) ; les plafonds de ressources de l'AVPF ne figurent pas sur cette page"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-retraite-parentalite (19/10/2026, lue au navigateur))"
 phrase_generale: "Avoir eu ou élevé des enfants peut améliorer la retraite de plusieurs façons : des trimestres en plus, un calcul de pension plus favorable ou une majoration. Les règles ont changé selon les dates de départ et peuvent encore évoluer : vérifiez votre situation auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---

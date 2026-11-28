@@ -307,7 +307,8 @@ function appliquerModification(texte, demande, contexte) {
   if (!r.ok) { return r; }
   if (r.texte === String(texte)) { return { ok: false, erreur: 'Ces modifications ne changent rien à la fiche.' }; }
   const touches = Object.keys(ch).filter(function (k) { return k !== 'revisions' && k !== 'retire_le' && k !== 'verifie_le'; });
-  if (action === 'modifiée' && !touches.length && ch.verifie_le !== undefined) { action = 'redatée'; }
+  // Rien de visible ne change (seulement la date de vérification et/ou une ligne de révision « relue ») : « redatée », hors de « Ce qui a changé récemment ».
+  if (action === 'modifiée' && !touches.length) { action = 'redatée'; }
   return { ok: true, texte: r.texte, resume: { champs: Object.keys(ch).concat(supprimer), action: action, phrase: d.formeSeule ? 'simple correction de forme' : revision } };
 }
 

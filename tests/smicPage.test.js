@@ -10,8 +10,8 @@ const D = JSON.parse(fs.readFileSync(path.join(__dirname, '../modules/comprendre
 
 test('Péremption : le Smic reste affiché six mois, l\'inflation jusqu\'à la prochaine publication', () => {
   assert.deepEqual(M._comprendreLesChiffresSmicEtat(D, '2026-11-05'), { smicAJour: true, inflationAJour: true });
-  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2026-11-27').inflationAJour, false);
-  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2026-11-26').inflationAJour, true);
+  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-01-05').inflationAJour, false);
+  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-01-04').inflationAJour, true);
   assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-05-04').smicAJour, true);
   assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-05-05').smicAJour, false);
 });
@@ -34,9 +34,9 @@ test('Cartes : chaque chiffre porte sa source, aucun tiret long, le vieux chiffr
     assert.ok(!/[\u2013\u2014]/.test(h));
   });
   assert.ok(smic.includes('12,31\u00a0€') && smic.includes('1\u00a0867,02\u00a0€') && smic.includes('2,41\u00a0%'));
-  assert.ok(infl.includes('3,4\u00a0%') && !infl.includes('Estimation provisoire'), 'les r\u00e9sultats d\u2019octobre sont d\u00e9finitifs (Insee, 13 novembre 2026)');
+  assert.ok(infl.includes('2,9\u00a0%'), 'estimation provisoire de novembre (Insee, 27 novembre 2026)');
   const vieux = M._comprendreLesChiffresRenduCarteSmic(D, { smicAJour: false, inflationAJour: false });
   assert.ok(!vieux.includes('12,31') && vieux.includes('comprendre-les-chiffres-indic-absent') && vieux.includes('Ouvrir la page'));
   const vieuxI = M._comprendreLesChiffresRenduCarteInflation(D, { smicAJour: false, inflationAJour: false });
-  assert.ok(!vieuxI.includes('3,4') && vieuxI.includes('Un nouveau chiffre est paru'));
+  assert.ok(!vieuxI.includes('2,9') && vieuxI.includes('Un nouveau chiffre est paru'));
 });

@@ -7,7 +7,7 @@ tags: [information retraite, relevé de carrière, compte retraite, Assurance re
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "relevé de carrière"
     definition: "Document qui récapitule tous vos trimestres et vos revenus déclarés, régime par régime, depuis le début de votre vie active. Il sert de base au calcul de la pension : il faut le vérifier et signaler les oublis."
@@ -26,6 +26,7 @@ revisions:
   - "2026-11-04 : la page info-retraite.fr confirme le compte retraite, les démarches et les simulations en ligne ; le relevé de carrière, l'estimation du montant, FranceConnect, la CARSAT, l'entretien information retraite à partir de 45 ans et France services n'y figurent pas (détails retirés ou assouplis ; la CARSAT Nouvelle-Aquitaine reste à confirmer)"
   - "2026-11-04 : les pages d'info-retraite.fr et de Service Public confirment le compte retraite (informations personnalisées, simulations) et l'entretien information retraite (dès 45 ans, personnalisé et gratuit) ; la CARSAT Nouvelle-Aquitaine reste à confirmer"
   - "2026-11-04 : la page « contacts » de l'Assurance retraite indique que la Dordogne dépend de la Carsat Aquitaine et la Haute-Vienne de la Carsat Centre-Ouest (Limoges) : la mention « Carsat Nouvelle-Aquitaine » était fausse et est corrigée"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-ou-sinformer-retraite (lue au navigateur), info-retraite, lassuranceretraite)"
 phrase_generale: "La retraite ne dépend pas de France Travail : elle est gérée par l'Assurance retraite pour les salariés du privé, par les régimes complémentaires, et par d'autres caisses selon la profession. Les adresses, les services en ligne et les règles changent régulièrement : pour connaître vos droits, consultez votre caisse ou les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---

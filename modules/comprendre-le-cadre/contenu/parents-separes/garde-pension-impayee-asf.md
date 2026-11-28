@@ -7,7 +7,7 @@ tags: [pension alimentaire, allocation de soutien familial, ASF, parent isolé, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "allocation de soutien familial (ASF)"
     definition: "Allocation versée par la CAF ou la MSA à la personne qui élève seule un enfant privé de l'aide de l'un de ses parents."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Les démarches de recouvrement"
 revisions:
   - "2026-11-03 : relu sur Service Public : allocation de soutien familial (vérifiée le 01/04/2026), pension alimentaire impayée (vérifiée le 30/01/2026) et paiement direct (vérifiée le 18/11/2024) ; le seuil de l'ASF est de 200,78 euros sur la page, qui écrit aussi 201,78 euros dans un intertitre"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-asf (01/04/2026), service-public-paiement-direct (18/11/2024), service-public-pension-impayee (30/01/2026))"
 phrase_generale: "Quand l'autre parent ne paie pas la pension alimentaire, une aide existe : l'allocation de soutien familial, versée par la CAF ou par la MSA. Les conditions, le montant et les démarches changent régulièrement : confirmez-les auprès de la CAF ou sur les sources officielles indiquées plus bas."
 collecte: parents-separes.collecte.md
 ---

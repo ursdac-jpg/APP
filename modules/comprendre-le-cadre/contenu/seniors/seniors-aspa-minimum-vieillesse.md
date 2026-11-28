@@ -7,7 +7,7 @@ tags: [ASPA, minimum vieillesse, retraite, faibles ressources, caisse de retrait
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "ASPA"
     definition: "Allocation de solidarité aux personnes âgées : prestation mensuelle versée par la caisse de retraite aux retraités qui ont de faibles ressources et vivent en France. On l'appelle aussi minimum vieillesse."
@@ -21,6 +21,7 @@ ce_qui_change_souvent:
   - "Les âges d'ouverture du droit"
 revisions:
   - "2026-11-03 : relu sur Service Public : Aspa (vérifiée le 23/06/2026) : plafond de 1 620,18 euros brut par mois pour un couple depuis le 1er janvier 2026 (le plafond d'une personne seule n'est pas repris), âges d'ouverture, séjour de plus de 9 mois, demande à la caisse de retraite ou, sans retraite, à la mairie"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aspa (23/06/2026))"
 phrase_generale: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée par la caisse de retraite aux personnes qui ont de faibles ressources et vivent en France. L'âge, les plafonds de ressources et le montant changent régulièrement : confirmez-les auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---

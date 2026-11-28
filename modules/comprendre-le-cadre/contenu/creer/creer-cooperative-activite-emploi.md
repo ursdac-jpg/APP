@@ -7,7 +7,7 @@ tags: [coopérative d'activité et d'emploi, CAE, CAPE, entrepreneur salarié, C
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-04
+verifie_le: 2026-11-27
 lexique:
   - terme: "coopérative d'activité et d'emploi"
     definition: "Structure qui héberge des entrepreneurs : ils développent leur activité sous le numéro de la coopérative, avec un contrat de travail et un accompagnement."
@@ -26,6 +26,7 @@ ce_qui_change_souvent:
   - "Le taux de la contribution versée à la coopérative"
 revisions:
   - "2026-11-04 : la page Service Public (F37875) indique une contribution de 10 % en moyenne du chiffre d'affaires (et non 8 à 15 %), et un contrat Cape de 12 mois renouvelable 2 fois"
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (entreprendre-tester-activite-cae (13/08/2026), les-cae-coop (non ouverte : site bloqué))"
 phrase_generale: "La coopérative d'activité et d'emploi permet de tester son activité en devenant entrepreneur salarié au sein d'une coopérative, avec un accompagnement et une protection sociale. Les étapes, les durées et les conditions changent selon les coopératives : contactez-en une ou consultez les sources officielles indiquées plus bas."
 collecte: creer.collecte.md
 ---

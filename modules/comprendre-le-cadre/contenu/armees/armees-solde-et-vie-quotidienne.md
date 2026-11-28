@@ -7,7 +7,7 @@ tags: [armée, solde, militaire du rang, logement, permissions, CNMSS, CIRFA]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-03
+verifie_le: 2026-11-27
 lexique:
   - terme: "solde"
     definition: "Le salaire d'un militaire. Le mot « solde » remplace le mot « salaire » dans les armées."
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
   - "La durée du logement en régiment"
 revisions:
   - "2026-11-03 : FAQ officielle du recrutement de l'armée de Terre (sengager.fr) et fiche « militaire du rang » du même site relues. Le montant est donné « hors primes » et pour une personne célibataire sans enfant ; le détail des primes n'est pas donné sur ces pages."
+  - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (sengager-faq, sengager-militaire-du-rang)"
 phrase_generale: "La solde est le salaire d'un militaire ; elle s'accompagne souvent d'un logement et de congés, qui dépendent du statut et de la situation de chacun. Les montants et les règles sont revus régulièrement : pour connaître ce qui s'applique aujourd'hui, renseignez-vous auprès du centre d'information et de recrutement des armées ou consultez les sources officielles indiquées plus bas."
 collecte: armees.collecte.md
 ---
