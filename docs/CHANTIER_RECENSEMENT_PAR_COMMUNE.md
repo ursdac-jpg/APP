@@ -64,3 +64,14 @@ Un seul endroit pour toutes les pages de recrutement : l’onglet des pages d’
 - [ ] D3. Après la validation de Denis : vider la ligne « page de recrutement » des 264 fiches dont la page est publiée dans l’onglet ; ranger de même les fiches du sas des employeurs une fois publiées.
 - [x] D4. Chercher les pages de recrutement indiquées sur les sites des employeurs et des structures qui n’en ont pas (dont la vraie page des Briconautes), avec preuve lue, déposées dans le sas des pages d’offres.
   Fait le 28/11/2026 : 934 sites lus (employeurs publiés sans page, agences d’intérim exclues, et structures publiées). 432 liens trouvés, tri strict sur le titre de la page puis relecture : 72 lignes déposées dans le sas, pré-validées « page-lue » (16 employeurs rattachés à leur fiche, 56 structures sans rattachement). 2 fiches rattachées à une ligne déjà publiée (ADMR La Voie Verte à l’ADMR de Dordogne, Seris). Écartées : pages destinées aux employeurs qui recrutent, pages sans offre, autre organisme, intérim, organisme déjà présent dans l’onglet. Briconautes : site injoignable (connexion refusée), aucune page propre trouvée, la fiche garde sa page Indeed. Scripts et résultats : `outils/retours/2026-11-28/recrutement/` (chercher.js, filtrer.js, deposer.js).
+
+## 8. Source à utiliser : la liste des associations de la mairie (consigne 637, 29/11/2026)
+
+Idée de Denis : quand une association est introuvable ailleurs, ou pour recenser celles d'une commune, aller sur le site de la mairie chercher sa « liste des associations » (souvent un PDF, avec une date de mise à jour). Premier cas : la fiche effacée « AFRPA Bessines-Laurière » retrouvée sous son nouveau nom « A.S.P.F. » dans la liste de Bessines-sur-Gartempe (mise à jour le 03/11/2026), refaite et déposée « Prête : un clic » (base `texte-denis`).
+
+Comment s'en servir :
+- Chercher « liste des associations » + le nom de la commune, ou la rubrique « Vie associative » du site de la mairie ; noter la date de mise à jour de la liste comme preuve.
+- Ne garder que les associations utiles au public : social et solidarité, aide alimentaire, accès aux droits, santé, handicap, emploi et insertion, aide aux devoirs, services à la personne (qui sont aussi des employeurs). Les clubs de sport, de loisirs et les comités des fêtes ne sont pas pour l'application.
+- Jamais le nom d'une personne dans une fiche. Un numéro de portable ou un courriel au nom d'un bénévole n'est pas repris sans l'accord de Denis : garder l'adresse et le courriel de l'association.
+- Une association locale d'un réseau déjà au registre au niveau départemental (Restos du Cœur, Secours populaire, Secours catholique) : proposer l'antenne au sas, jamais la publier sans le choix de Denis.
+- Ordre de passage : les 37 villes-centres de la section 1, puis les communes des fiches effacées ou douteuses.

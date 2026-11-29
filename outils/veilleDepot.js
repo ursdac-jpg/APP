@@ -33,6 +33,7 @@ const choix = require('./veilleChoix.js');
 const chiffres = require('./veilleChiffres.js');
 const appuis = require('./veilleAppuis.js');
 const sansNumero = require('./veilleSansNumero.js');
+const sansSite = require('./veilleSansSite.js');
 const attente = require('./veilleAttente.js');
 const motsVerifies = require('./veilleMotsVerifies.js');
 const logiqueTerritoire = require('../modules/mon-territoire/logique.js');
@@ -241,6 +242,12 @@ function validerFichier(racine, f, rayons) {
     if (!Array.isArray(f.actions) || !f.actions.length) { return { ok: false, erreur: 'Aucune fiche à marquer « sans numéro ».' }; }
     const cheminN = sansNumero.CHEMIN.join('/');
     return { ok: true, chemin: cheminN, type: 'sans-numero', fichier: '', rayon: '', nom: path.basename(cheminN), texte: '', actions: f.actions };
+  }
+  if (type === 'sans-site') {
+    // « Pas de site, c'est normal » ou « site à chercher » : la décision de Denis (date du jour) est gardée dans un petit fichier suivi par Git, que l'application ne lit pas (29/11/2026).
+    if (!Array.isArray(f.actions) || !f.actions.length) { return { ok: false, erreur: 'Aucune fiche à marquer « sans site ».' }; }
+    const cheminS = sansSite.CHEMIN.join('/');
+    return { ok: true, chemin: cheminS, type: 'sans-site', fichier: '', rayon: '', nom: path.basename(cheminS), texte: '', actions: f.actions };
   }
   if (type === 'mots-verifies') {
     // « Ce mot du Lexique a été revérifié aujourd'hui » : la date est gardée dans un petit fichier de l'outil, que l'application ne lit pas.
@@ -508,7 +515,7 @@ function creerDepot(racine, options) {
     const courantDe = function (chemin) { return prevus[chemin] || lireOuNull(path.resolve(racine, chemin)); };   // plusieurs mots d'un coup : chacun repart du résultat du précédent
     const nouvelles = [];
     const journalAjouts = [];
-    let resumeListe = null, motsAjoutes = [], motsRemplaces = [], resumeLiens = null, resumeTerritoire = null, resumeSas = null, resumeSansNumero = null, resumeAttente = null, resumeChangements = null, resumeFichesSas = null;
+    let resumeListe = null, motsAjoutes = [], motsRemplaces = [], resumeLiens = null, resumeTerritoire = null, resumeSas = null, resumeSansNumero = null, resumeSansSite = null, resumeAttente = null, resumeChangements = null, resumeFichesSas = null;
     const resumeEcartes = { remis: [] };
     // Historique des ecartees (jamais lu par l'application) : lu tel qu'il est AU MOMENT de chaque etape de cette publication.
     const ecartesCourants = function () { const b = courantDe(ecartes.CHEMIN); return b ? ecartes.parser(b.toString('utf8')) : []; };
@@ -682,6 +689,21 @@ function creerDepot(racine, options) {
         v.actions.forEach(function (a) { journalAjouts.push(maintenant() + ' | sans-numero | ' + a.registre + ' : ' + a.id + ' | confirmée'); });
         continue;
       }
+      if (v.type === 'sans-site') {
+        const courantS = (lireOuNull(path.resolve(racine, v.chemin)) || Buffer.from('')).toString('utf8');
+        // La fiche doit exister : au registre (fiche publiée) ou dans son sas (fiche pas encore publiée).
+        const regsS = registresDuDepot(), idsS = {};
+        ['lieux', 'employeurs'].forEach(function (k) {
+          idsS[k] = territoire.analyser(regsS[k], territoire.FICHIERS[k].colonnes).lignes.map(function (x) { return x.id; });
+          const ts = lireOuNull(path.resolve(racine, sas.CHEMINS[k]));
+          if (ts) { ts.toString('utf8').split(/\r?\n/).forEach(function (l) { if (l.trim() && l.trim()[0] !== '#') { idsS[k].push(l.split('|')[0].trim()); } }); }
+        });
+        const r = sansSite.appliquer(courantS, v.actions, aujourdhui(), idsS);
+        if (!r.ok) { return { ok: false, code: 'sans-site', erreur: r.erreur }; }
+        prevus[v.chemin] = Buffer.from(r.texte, 'utf8'); resumeSansSite = r.resume;
+        v.actions.forEach(function (a) { journalAjouts.push(maintenant() + ' | sans-site | ' + a.registre + ' : ' + a.id + ' | ' + (a.op === 'normal' ? 'pas de site, normal' : 'site à chercher')); });
+        continue;
+      }
       if (v.type === 'mots-verifies') {
         const courantV = (lireOuNull(path.resolve(racine, v.chemin)) || Buffer.from('')).toString('utf8');
         const tLex = lireTexteDepot(CHEMIN_LEXIQUE), motsLex = tLex === null ? null : lexique.lireMots(tLex);
@@ -842,7 +864,7 @@ function creerDepot(racine, options) {
     } catch (e) { restaurer(); return { ok: false, code: 'ecriture', erreur: 'Ecriture impossible : ' + (e && e.message) }; }
 
     // Regeneration des copies derivees, puis tests.
-    const seulementSas = valides.every(function (v) { return v.type === 'sas' || v.type === 'fiches-sas' || v.type === 'ecartes' || v.type === 'mots-liste' || v.type === 'sans-numero' || v.type === 'mots-verifies' || (v.type === 'changements' && !v.actions.some(function (a) { return a && (a.op === 'valider' || a.op === 'lier'); })); });   // le sas n'est pas lu par l'application : rien a regenerer, rien a tester
+    const seulementSas = valides.every(function (v) { return v.type === 'sas' || v.type === 'fiches-sas' || v.type === 'ecartes' || v.type === 'mots-liste' || v.type === 'sans-numero' || v.type === 'sans-site' || v.type === 'mots-verifies' || (v.type === 'changements' && !v.actions.some(function (a) { return a && (a.op === 'valider' || a.op === 'lier'); })); });   // le sas n'est pas lu par l'application : rien a regenerer, rien a tester
     const etapes = [];
     const base = path.join(racine, 'scripts', 'genererBaseVeille.js');
     if (!seulementSas && fs.existsSync(base)) { etapes.push(lancer(process.execPath, ['scripts/genererBaseVeille.js'])); }
@@ -883,7 +905,7 @@ function creerDepot(racine, options) {
     return {
       ok: true, commit: hash.slice(0, 8), fichiers: valides.map(function (v) { return v.chemin; }),
       nouvelles: nouvelles.map(function (v) { return v.nom.replace(/\.md$/, ''); }),
-      nouveauxMots: motsAjoutes, motsRemplaces: motsRemplaces, resumeLiens: resumeLiens, resumeTerritoire: resumeTerritoire, resumeSas: resumeSas, resumeSansNumero: resumeSansNumero, resumeAttente: resumeAttente, resumeChangements: resumeChangements, resumeFichesSas: resumeFichesSas, resumeEcartes: resumeEcartes, resumeFiches: resumeFiches, resumeChiffres: resumeChiffres,
+      nouveauxMots: motsAjoutes, motsRemplaces: motsRemplaces, resumeLiens: resumeLiens, resumeTerritoire: resumeTerritoire, resumeSas: resumeSas, resumeSansNumero: resumeSansNumero, resumeSansSite: resumeSansSite, resumeAttente: resumeAttente, resumeChangements: resumeChangements, resumeFichesSas: resumeFichesSas, resumeEcartes: resumeEcartes, resumeFiches: resumeFiches, resumeChiffres: resumeChiffres,
       avertissementsLexique: avertissementsLexique, resumeLexique: resumeLexique, resumeListe: resumeListe, remplaces: remplaces,
       resteAFaire: valides.some(function (v) { return v.type === 'fiche'; }) && !valides.some(function (v) { return v.type === 'liens'; }) ? ['Dater les nouvelles adresses : ouvrez « Les adresses » dans le panneau Dépôt, cliquez chaque lien, puis « Valider » (il faut ouvrir et juger chaque page).'] : []
     };
@@ -1008,7 +1030,7 @@ function creerDepot(racine, options) {
       const tn = lireOuNull(path.resolve(racine, sansNumero.CHEMIN.join('/')));
       sansNumero.cartesSansNumero(regs, tn ? tn.toString('utf8') : '', aujourdhui(), r.lignes.map(function (x) { return x.valeurs.cible; })).forEach(function (c) { r.lignes.push(c); });
     }
-    if (r.ok) { r.aujourdhui = aujourdhui(); annoterEtablissements(r.lignes); if (f === 'employeurs') { annoterPresenceEnseignes(r.lignes); } const tp = lireOuNull(path.resolve(racine, prevalidees.CHEMIN.join('/'))); prevalidees.annoter(f, r.lignes, tp ? tp.toString('utf8') : ''); if (f === 'employeurs' || f === 'lieux') { const tr = lireOuNull(path.resolve(racine, regardees.CHEMIN.join('/'))); regardees.annoter(r.lignes, tr ? tr.toString('utf8') : ''); } }
+    if (r.ok) { r.aujourdhui = aujourdhui(); annoterEtablissements(r.lignes); if (f === 'employeurs') { annoterPresenceEnseignes(r.lignes); } const tp = lireOuNull(path.resolve(racine, prevalidees.CHEMIN.join('/'))); prevalidees.annoter(f, r.lignes, tp ? tp.toString('utf8') : ''); if (f === 'employeurs' || f === 'lieux') { const tr = lireOuNull(path.resolve(racine, regardees.CHEMIN.join('/'))); regardees.annoter(r.lignes, tr ? tr.toString('utf8') : ''); const tss = lireOuNull(path.resolve(racine, sansSite.CHEMIN.join('/'))); sansSite.annoter(f, r.lignes, tss ? tss.toString('utf8') : '', aujourdhui()); } }
     return r;
   }
 
@@ -1511,7 +1533,7 @@ function creerDepot(racine, options) {
     const t = lireOuNull(path.resolve(racine, f.chemin));
     if (!t) { return { ok: false, erreur: 'Registre introuvable (' + f.chemin + ').' }; }
     const r = territoire.lister(String(fichier), t.toString('utf8'), aujourdhui(), territoire.contexteDepuis(racine, aujourdhui()));
-    if (r.ok) { const m = dernieresModifications(String(fichier)); r.lignes.forEach(function (l) { if (m[l.id]) { l.modifieLe = m[l.id]; } }); annoterEtablissements(r.lignes); if (String(fichier) === 'employeurs') { annoterPresenceEnseignes(r.lignes); annoterMagasinsReleves(r.lignes); } annoterAttente(String(fichier), r.lignes); }
+    if (r.ok) { const m = dernieresModifications(String(fichier)); r.lignes.forEach(function (l) { if (m[l.id]) { l.modifieLe = m[l.id]; } }); annoterEtablissements(r.lignes); if (String(fichier) === 'employeurs') { annoterPresenceEnseignes(r.lignes); annoterMagasinsReleves(r.lignes); } annoterAttente(String(fichier), r.lignes); if (String(fichier) === 'employeurs' || String(fichier) === 'lieux') { const tss = lireOuNull(path.resolve(racine, sansSite.CHEMIN.join('/'))); sansSite.annoter(String(fichier), r.lignes, tss ? tss.toString('utf8') : '', aujourdhui()); } }
     return r;
   }
 

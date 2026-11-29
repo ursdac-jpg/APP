@@ -94,6 +94,21 @@ test('la base « page-lue » (page de recrutement trouvée sur le site) : niveau
   assert.match(cartes[0].prevalidee.libelle, /ouverte et lue par l’assistant/);
 });
 
+test('le sas des téléphones (complements) accepte le repère « numero-lu » ; un autre numéro rend la ligne « modifiée depuis »', () => {
+  const v = { cible: 'a', registre: 'employeurs', telephone: '05 55 00 00 00', source: 'https://exemple.fr' };
+  const t = prev.ecrire('', 'complements', [{ id: 'a', base: 'numero-lu', valeurs: v }], ['a']);
+  assert.equal(prev.lire(t).lignes[0].sas, 'complements');
+  const cartes = [{ id: 'a', valeurs: v }, { id: 'a2', valeurs: v }];
+  prev.annoter('complements', cartes, t);
+  assert.equal(cartes[0].prevalidee.niveau, 'assistant');
+  assert.equal(cartes[0].prevalidee.valide, true);
+  assert.match(cartes[0].prevalidee.libelle, /Numéro lu sur la page/);
+  assert.equal(cartes[1].prevalidee, undefined);
+  const autre = [{ id: 'a', valeurs: Object.assign({}, v, { telephone: '05 55 11 11 11' }) }];
+  prev.annoter('complements', autre, t);
+  assert.equal(autre[0].prevalidee.valide, false);
+});
+
 test('la base « repertoire-officiel » : niveau « assistant », libellé qui dit que le numéro n\'est pas vérifié, relue telle quelle', () => {
   const v = { nom: 'N' };
   const t = prev.ecrire('', 'employeurs', [{ id: 'a', base: 'repertoire-officiel', valeurs: v }], ['a']);

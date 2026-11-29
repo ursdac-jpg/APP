@@ -9100,7 +9100,7 @@
         ligne += '<tr class="attente att-modifier"><td colspan="5"><strong>Inaccessible pour l\'instant</strong><br><span class="mini">La fiche reste ; le lien n\'est plus montré au public (message neutre, téléphone conservé). Date du constat : aujourd\'hui. L\'outil retestera le site chaque mois.</span><br><label class="mini">Raison <select data-terr-inacc-motif><option value="maintenance">maintenance</option><option value="securite">fermé pour raison de sécurité</option><option value="panne">panne</option><option value="autre">autre raison</option></select></label> <button class="btn petit primaire" type="button" data-terr-inacc-ok="' + esc(l.id) + '">OK</button> <button class="btn petit" type="button" data-terr-non="1">Annuler</button></td></tr>';
       }
       if (terr.modif === l.id) {
-        ligne += '<tr class="attente att-modifier"><td colspan="5">' + terrChamps(Object.assign({}, v, (terr.brouillon && terr.brouillon[l.id]) || {}), false, (l.magasinsReleves && !(terr.brouillon && terr.brouillon[l.id] && terr.brouillon[l.id].etablissements !== undefined)) ? l.magasinsReleves : null) + '<label style="display:flex;gap:.4rem;align-items:center;margin:.4rem 0"><input type="checkbox" data-terr-dater style="width:auto"> J\'ai ouvert l\'adresse, la page est bonne (la fiche sera datée d\'aujourd\'hui)</label>' + (terr.fichier === 'offres' ? '' : '<label style="display:flex;gap:.4rem;align-items:center;margin:.4rem 0"><input type="checkbox" data-terr-tel-verifie style="width:auto"> J\'ai vérifié le numéro de téléphone : il est bon (case indépendante de la précédente ; non cochée, rien ne change)</label>') + '<button class="btn petit primaire" type="button" data-terr-ok="' + esc(l.id) + '">OK</button> <button class="btn petit" type="button" data-terr-non="1">Annuler</button></td></tr>';
+        ligne += '<tr class="attente att-modifier"><td colspan="5">' + terrChamps(Object.assign({}, v, (terr.brouillon && terr.brouillon[l.id]) || {}), false, (l.magasinsReleves && !(terr.brouillon && terr.brouillon[l.id] && terr.brouillon[l.id].etablissements !== undefined)) ? l.magasinsReleves : null) + '<label style="display:flex;gap:.4rem;align-items:center;margin:.4rem 0"><input type="checkbox" data-terr-dater style="width:auto"> J\'ai ouvert l\'adresse, la page est bonne (la fiche sera datée d\'aujourd\'hui)</label>' + (terr.fichier === 'offres' ? '' : '<label style="display:flex;gap:.4rem;align-items:center;margin:.4rem 0"><input type="checkbox" data-terr-tel-verifie style="width:auto"> J\'ai vérifié le numéro de téléphone (ou qu\'il n\'y en a pas) : la fiche sera aussi datée d\'aujourd\'hui</label>') + '<button class="btn petit primaire" type="button" data-terr-ok="' + esc(l.id) + '">OK</button> <button class="btn petit" type="button" data-terr-non="1">Annuler</button></td></tr>';
       }
       return ligne;
     }).join('');
@@ -9271,12 +9271,13 @@
     else if (ok) {
       var ligne = terr.donnees.lignes.filter(function (l) { return l.id === ok; })[0], zone = t.parentNode, nouv = terrLire(zone), change = {};
       Object.keys(nouv).forEach(function (k) { if (nouv[k] !== (ligne.valeurs[k] || '')) { change[k] = nouv[k]; } });
-      var dater = !!zone.querySelector('[data-terr-dater]').checked;
+      // Décision Denis du 29/11/2026 : l'une OU l'autre case vaut vérification (les deux sont presque la même chose pour lui) ; la fiche est datée d'aujourd'hui.
+      var caseTel = zone.querySelector('[data-terr-tel-verifie]');
+      var dater = !!zone.querySelector('[data-terr-dater]').checked || !!(caseTel && caseTel.checked);
       if (!Object.keys(change).length) { if (dater) { terr.enAttente[ok] = { op: 'valider', id: ok }; } }
       else { terr.enAttente[ok] = { op: 'modifier', id: ok, valeurs: change, dater: dater }; }
-      // Le numéro vérifié est noté tout de suite sur ce poste (rien n'est publié par cette case) ; indépendante de la case du site, jamais obligatoire.
-      var caseTel = zone.querySelector('[data-terr-tel-verifie]');
-      if (caseTel && caseTel.checked) {
+      // Le numéro vérifié est noté tout de suite sur ce poste (rien n'est publié par cette case). Sans numéro saisi, rien à noter : la case vaut seulement vérification.
+      if (caseTel && caseTel.checked && nouv.telephone) {
         appeler('/api/registre/controle/numero-verifie', { fichier: terr.fichier, id: ok, numero: nouv.telephone || '' }).then(function (rt) {
           if (rt && rt.ok) { $d('terrResultat').innerHTML = note('ok', 'Numéro de téléphone noté comme vérifié. Il ne sera plus signalé « non retrouvé » tant qu’il ne change pas.'); regCtlCharger(); if (typeof window.majTestRafraichir === 'function') { window.majTestRafraichir(); } }
           else { $d('terrResultat').innerHTML = note('warn', 'Le numéro n’a pas pu être noté comme vérifié. ' + esc((rt && rt.erreur) || '')); }
@@ -9348,7 +9349,7 @@
 
   // ---------- Qui fait quoi : le sas (importer plusieurs fiches, puis les verifier une a une) ----------
   // Les fiches proposees par un assistant vont dans un SAS que l'application ne lit jamais ; chacune ne devient publique que quand vous avez ouvert son site et clique « C'est bon ».
-  var sas = { mode: 'coller', fichier: 'lieux', texte: '', analyse: null, coches: {}, fait: null, liste: null, attente: {}, edits: {}, corr: null, nb: 0, page: 1, q: '', fType: '', fPortee: '', fSecteur: '', fEtat: '', fMag: '', fLot: '', fCat: '', fCtl: '', fPrev: '', fOrig: '', fSite: '', tableau: false, tri: { col: '', sens: 1 }, siteOuvert: {}, secteurs: null, pont: null, pontMsg: '', ecart: {} };
+  var sas = { mode: 'coller', fichier: 'lieux', texte: '', analyse: null, coches: {}, fait: null, liste: null, attente: {}, edits: {}, sansSite: {}, corr: null, nb: 0, page: 1, q: '', fType: '', fPortee: '', fSecteur: '', fEtat: '', fMag: '', fLot: '', fCat: '', fCtl: '', fPrev: '', fOrig: '', fSite: '', tableau: false, tri: { col: '', sens: 1 }, siteOuvert: {}, secteurs: null, pont: null, pontMsg: '', ecart: {} };
   var SAS_NOMS = { lieux: 'des structures (logement, mobilité, accompagnement...)', employeurs: 'des employeurs (par secteur)', complements: 'des numéros de téléphone à ajouter aux fiches déjà connues', offres: 'des pages d’offres des employeurs (fonction publique, grands employeurs, groupements...)' };
   var SAS_SAS = { lieux: 'Structures', employeurs: 'Employeurs', complements: 'Téléphones', offres: 'Pages d’offres' };
   // Noms lisibles des valeurs de « type » (nature d'un employeur, famille d'une page d'offres) et des territoires, pour les filtres et les cartes.
@@ -9609,7 +9610,17 @@
     return r;
   }
   // Le groupe de filtre d'une carte : non (pas contrôlée) | complet | partiel | chercher (site absent ou introuvable) | ouvrir (à ouvrir à la main pour une autre raison).
+  // « Sans site » (décision de Denis du 29/11/2026) : null si la fiche a un site ou n'est pas concernée ; sinon { decision: 'normal' | 'a-chercher' | '', suggestion, date, enAttente }.
+  function sasSansSite(l) {
+    if (!l || !l.sansSite) { return null; }
+    var site = String((ctlCtx ? (l.valeurs && l.valeurs.site) : sasValeur(l, 'site')) || '').trim(); if (site) { return null; }
+    var att = ctlCtx ? '' : (sas.sansSite[l.id] || '');
+    return { decision: att || l.sansSite.decision || '', suggestion: l.sansSite.suggestion || '', date: att ? '' : (l.sansSite.date || ''), enAttente: !!att };
+  }
   function sasCtlVerdict(l) {
+    var ss = sasSansSite(l);
+    if (ss && (ss.decision === 'normal' || (!ss.decision && ss.suggestion))) { return 'normal'; }
+    if (ss && ss.decision === 'a-chercher') { return 'chercher'; }
     var r = sasCtlDe(l); if (!r || r.perime) { return 'non'; }
     if (r.verdict === 'complet' || r.verdict === 'partiel') { return r.verdict; }
     return (r.motif === 'sans-site' || r.motif === 'introuvable') ? 'chercher' : 'ouvrir';
@@ -9617,6 +9628,9 @@
   var SAS_CTL_MOTIFS = { numero: 'numéro non retrouvé', recrutement: 'page de recrutement à revoir', 'sans-site': 'pas de site', introuvable: 'le site ne répond plus', refuse: 'refuse les robots', 'sans-reponse': 'sans réponse', ailleurs: 'mène ailleurs', nom: 'nom non retrouvé', 'ferme-repertoire': 'fermé d’après le répertoire officiel', 'repertoire-incertain': 'répertoire officiel à regarder' };
   var SAS_CTL_ETATS = { repond: ['p-ok', 'répond'], ailleurs: ['p-warn', 'mène ailleurs'], refuse: ['p-warn', 'refuse les robots'], absente: ['p-alert', 'ne répond plus'], 'sans-reponse': ['p-warn', 'sans réponse'] };
   function sasCtlPastille(l) {
+    var ss = sasSansSite(l), gs = ss ? sasCtlVerdict(l) : '';
+    if (gs === 'normal') { return ss.decision === 'normal' ? ' <span class="pastille p-neutre" title="Vous avez confirmé que cette fiche n’a pas de site : inutile de le chercher">sans site, c’est normal' + (ss.enAttente ? ' (à enregistrer)' : '') + '</span>' : ' <span class="pastille p-neutre" title="' + esc('Suggestion de l’outil : ' + ss.suggestion + '. À confirmer d’un clic sous le site.') + '">sans site : sûrement normal, à confirmer</span>'; }
+    if (gs === 'chercher' && ss.decision === 'a-chercher') { return ' <span class="pastille p-alert" title="Vous avez choisi de chercher le site de cette fiche">à chercher : pas de site' + (ss.enAttente ? ' (à enregistrer)' : '') + '</span>'; }
     var r = sasCtlDe(l);
     if (!r) { return ''; }
     if (r.perime) { return ' <span class="pastille p-neutre" title="Le site ou la page de recrutement a changé depuis le contrôle">à recontrôler</span>'; }
@@ -9624,6 +9638,19 @@
     if (g === 'complet') { return ' <span class="pastille p-ok" title="Le site répond avec le nom de l’employeur, la page de recrutement répond et chaque numéro est retrouvé sur une page lue : les preuves sont sous chaque ligne">tout retrouvé</span>'; }
     if (g === 'partiel') { return ' <span class="pastille p-warn" title="Le site est bon, mais une information reste à vérifier à la main : voir sous la ligne concernée">à compléter : ' + esc(mot) + '</span>'; }
     return ' <span class="pastille ' + (g === 'chercher' ? 'p-alert' : 'p-warn') + '" title="Le site ne peut pas être confirmé automatiquement : voir pourquoi sous le site">' + (g === 'chercher' ? 'à chercher' : 'à ouvrir') + ' : ' + esc(mot) + '</span>';
+  }
+  // Le bloc « sans site » sous le champ du site : la suggestion de l'outil, la décision de Denis et les deux boutons (rien n'est enregistré avant « Enregistrer »).
+  function sasHtmlSansSite(l, dec) {
+    var ss = sasSansSite(l); if (!ss || dec) { return ''; }
+    var id = escAttrWeb(l.id), h = '<div class="mini" style="margin-top:.3rem">';
+    if (ss.decision === 'normal') { h += '<strong>Pas de site, c’est normal</strong>' + (ss.enAttente ? ' (votre choix, à enregistrer)' : ' : confirmé par vous le ' + esc(dateFr(ss.date)) + '.'); }
+    else if (ss.decision === 'a-chercher') { h += '<strong>Site à chercher</strong>' + (ss.enAttente ? ' (votre choix, à enregistrer)' : ' : choisi par vous le ' + esc(dateFr(ss.date)) + '.'); }
+    else if (ss.suggestion) { h += '<strong>Sûrement normal qu’il n’y ait pas de site</strong> : ' + esc(ss.suggestion) + '. Confirmez, ou gardez la fiche dans « à chercher ».'; }
+    else { h += 'Pas de site. Si cette fiche n’en a pas, c’est peut-être normal : dites-le, il ne sera plus à chercher.'; }
+    h += '</div><div class="btn-rangee">' + (ss.decision === 'normal' ? '' : '<button class="btn petit" type="button" data-sas-sanssite="' + id + '|normal">Pas de site : c’est normal</button> ') +
+      (ss.decision === 'a-chercher' ? '' : '<button class="btn petit" type="button" data-sas-sanssite="' + id + '|a-chercher">Le chercher quand même</button>') +
+      (ss.enAttente ? ' <button class="btn petit" type="button" data-sas-sanssite="' + id + '|annuler">Annuler ce choix</button>' : '') + '</div>';
+    return h;
   }
   // Les preuves d'une adresse (site ou page de recrutement) : ce que le contrôle a vu, en clair.
   function sasCtlPreuves(l, quoi) {
@@ -9692,9 +9719,9 @@
   function sasHtmlControle() {
     var f = sas.fCtl, bt = function (v, t) { return '<button class="btn petit' + (f === v ? ' primaire' : '') + '" type="button" data-sas-ctl-f="' + v + '" aria-pressed="' + (f === v) + '">' + t + '</button>'; };
     return '<div class="barre"><button class="btn primaire petit" type="button" data-sas-ctl="page"' + (sasCtl.enCours ? ' disabled' : '') + '>Contrôler cette page (' + SAS_PAGE + ' cartes)</button> <button class="btn petit" type="button" data-sas-ctl="tout"' + (sasCtl.enCours ? ' disabled' : '') + '>Contrôler tout le sas (en fond)</button> <button class="btn petit" type="button" data-sas-ctl="claude" title="Copie une demande toute prête à coller dans une séance Claude : les cartes à compléter ou à ouvrir de la liste affichée">Préparer une demande pour Claude</button> ' +
-      '<span class="mini">Contrôle :</span> ' + bt('', 'Toutes') + ' ' + bt('complet', 'Tout retrouvé') + ' ' + bt('partiel', 'À compléter') + ' ' + bt('chercher', 'À chercher') + ' ' + bt('ouvrir', 'À ouvrir') + ' ' + bt('non', 'Pas encore contrôlées') + '</div>' +
+      '<span class="mini">Contrôle :</span> ' + bt('', 'Toutes') + ' ' + bt('complet', 'Tout retrouvé') + ' ' + bt('partiel', 'À compléter') + ' ' + bt('chercher', 'À chercher') + ' ' + bt('normal', 'Sans site, c’est normal') + ' ' + bt('ouvrir', 'À ouvrir') + ' ' + bt('non', 'Pas encore contrôlées') + '</div>' +
       '<div class="mini" id="sasCtlEtat">' + esc(sasCtlTexte()) + '</div>' +
-      '<div class="mini" style="color:var(--text-muted)">Le contrôle ouvre le site et la page de recrutement de chaque carte, cherche le nom, la commune et le numéro dans le texte de la page, et montre ce qu\'il a trouvé. Il ne valide rien, ne date rien et n\'écrit dans aucun registre. <strong>Tout retrouvé</strong> = site, pages et numéros retrouvés ; <strong>à compléter</strong> = site bon mais un numéro (ou la page de recrutement) reste à vérifier ; <strong>à chercher</strong> = pas de site ou site introuvable ; <strong>à ouvrir</strong> = site qui refuse les robots, mène ailleurs ou dont le nom n\'est pas retrouvé.</div>';
+      '<div class="mini" style="color:var(--text-muted)">Le contrôle ouvre le site et la page de recrutement de chaque carte, cherche le nom, la commune et le numéro dans le texte de la page, et montre ce qu\'il a trouvé. Il ne valide rien, ne date rien et n\'écrit dans aucun registre. <strong>Tout retrouvé</strong> = site, pages et numéros retrouvés ; <strong>à compléter</strong> = site bon mais un numéro (ou la page de recrutement) reste à vérifier ; <strong>à chercher</strong> = pas de site ou site introuvable ; <strong>sans site, c’est normal</strong> = crèche, permanence, petit commerce ou artisan de proximité : ces fiches n’ont en général pas de site (l’outil le suggère, vous le confirmez d’un clic sous le site) ; <strong>à ouvrir</strong> = site qui refuse les robots, mène ailleurs ou dont le nom n\'est pas retrouvé.</div>';
   }
   // ---------- Magasins trouvés sur le site OFFICIEL de l'enseigne (lus par Claude avec un vrai navigateur, fichier local outils/controles/magasins_officiels.json) ----------
   // Pour chaque carte d'enseigne qui a une liste officielle (pour son département) : les magasins officiels avec adresse, numéro et source, ce qui est déjà sur la carte, ce qui manque
@@ -9840,6 +9867,8 @@
     if (l.generee && l.numeroCourt && String((l.valeurs && l.valeurs.telephone) || '').trim()) { return { etat: 'pret', base: 'numerocourt', raison: 'Le numéro (' + l.valeurs.telephone + ') est écrit dans le nom même de la fiche : un clic' }; }
     if (l.generee) { return { etat: 'jamais', base: 'rien', raison: 'Aucun numéro connu : à chercher sur le site de la structure' }; }
     /* Décision de Denis (05/11/2026) : tout ce qu'on n'a pas pu valider avec certitude est « Jamais vérifiée » ; il le regarde lui-même, puis le valide ou l'efface. */
+    /* Demande de Denis (28/11/2026) : une fiche revérifiée par l'assistant, dont la remarque commence par « À regarder », passe en « À regarder » avec cette remarque pour raison (le point précis à voir). */
+    if (l.regardee && /^À regarder/.test(String(l.regardee.remarque || ''))) { return { etat: 'regard', base: 'arevoir', raison: l.regardee.remarque }; }
     if (l.regardee) { return { etat: 'jamais', base: 'regardee', raison: 'Déjà regardée le ' + l.regardee.date.split('-').reverse().join('/') + ' sans pouvoir la valider avec certitude : à vérifier par vous' }; }
     if (/présence (locale |en Dordogne ou en Haute-Vienne )?(n.est pas |non )(lue|établie|démontrée)/i.test(String((l.valeurs && l.valeurs.source) || ''))) { return { etat: 'jamais', base: 'presence', raison: 'On n’est pas sûr que cet employeur ou cette structure existe en Dordogne ou en Haute-Vienne : à vérifier par vous' }; }
     if (String((l.valeurs && l.valeurs.source) || '').indexOf('À contrôler par le responsable') !== -1) { return { etat: 'regard', base: 'acontroler', raison: 'Mise de côté par le dossier Cloud (doute ou doublon possible)' }; }
@@ -9917,7 +9946,7 @@
         var k = ch[0], val = sasValeur(l, k), estUrl = /^https?:\/\//i.test(val.trim());
         h += '<tr><td style="width:11rem">' + ch[1] + '</td><td class="adresse"><input type="text" data-sas-champ="' + esc(l.id) + '|' + k + '" value="' + esc(val) + '" placeholder="' + esc(ch[2]) + '" aria-label="' + esc(ch[1]) + '"' + ro + ' style="width:100%">' +
           (k !== 'telephone' ? '<span data-sas-liens="' + k + '">' + boutonsLiensChamp(val, k) + '</span>' : '') +
-          (k === 'site' ? '<div style="margin-top:.3rem">' + boutonsWeb(Object.assign({ nom: l.nom, portee: (l.fiche && l.fiche.portee) || v.portee }, vE), ['site', 'carte'], l.id + '|telephone') + '</div>' + (sasCtlAvec(d.fichier) ? sasCtlPreuves(l, 'site') + sasHtmlSitePartage(l) : '') : '') +
+          (k === 'site' ? '<div style="margin-top:.3rem">' + boutonsWeb(Object.assign({ nom: l.nom, portee: (l.fiche && l.fiche.portee) || v.portee }, vE), ['site', 'carte'], l.id + '|telephone') + '</div>' + sasHtmlSansSite(l, dec) + (sasCtlAvec(d.fichier) ? sasCtlPreuves(l, 'site') + sasHtmlSitePartage(l) : '') : '') +
           (k === 'recrutement' ? '<div style="margin-top:.3rem">' + boutonsWeb(Object.assign({ nom: l.nom }, vE), ['recrutement']) + '</div>' + (sasCtlAvec(d.fichier) ? sasCtlPreuves(l, 'recrutement') : '') : '') +
           (k === 'telephone' ? '<div style="margin-top:.3rem">' + boutonsWeb(Object.assign({ nom: l.nom, portee: (l.fiche && l.fiche.portee) || v.portee }, vE), ['telephone'], l.id + '|telephone') + '</div>' : '') +
           (k === 'page' ? '<div style="margin-top:.3rem">' + boutonsWeb(Object.assign({ nom: l.nom }, vE), ['recrutement']) + '</div>' + (sasCtlAvec(d.fichier) ? sasCtlPreuves(l, 'site') + sasHtmlSitePartage(l) : '') : '') +
@@ -10328,7 +10357,7 @@
     return h;
   }
   function sasHtmlListe() {
-    var d = sas.liste, n = Object.keys(sas.attente).length;
+    var d = sas.liste, n = Object.keys(sas.attente).length + Object.keys(sas.sansSite || {}).length;
     var h = '<div class="barre"><label>Le sas des : <select id="sasFichierListe">' + Object.keys(SAS_SAS).map(function (k) { return '<option value="' + k + '"' + (k === sas.fichier ? ' selected' : '') + '>' + esc(SAS_SAS[k]) + '</option>'; }).join('') + '</select></label> <button class="btn" type="button" data-sas="recommencer">Importer plusieurs fiches</button></div>';
     if (!d) { return h + '<p class="mini">Chargement...</p>'; }
     if (d.lignes.length) {
@@ -10400,8 +10429,9 @@
     return String(x || '').trim();
   }
   function sasEnregistrer() {
-    var d = sas.liste, ids = Object.keys(sas.attente); if (!d || !ids.length) { return; }
+    var d = sas.liste, ids = Object.keys(sas.attente), ssIds = Object.keys(sas.sansSite || {}); if (!d || (!ids.length && !ssIds.length)) { return; }
     var reg = {}, retirer = [], sansNum = [], manque = [], sansRaison = [];
+    var sansSiteAct = ssIds.filter(function (id) { return d.fichier === 'lieux' || d.fichier === 'employeurs'; }).map(function (id) { return { op: sas.sansSite[id], registre: d.fichier, id: id }; });
     var dejaPub = ids.filter(function (id) { var x = d.lignes.filter(function (y) { return y.id === id; })[0]; return x && x.doublon && x.doublon.ou === 'registre' && x.doublon.raison === 'identifiant' && (sas.attente[id] === 'publier' || sas.attente[id] === 'sanstel'); });
     if (dejaPub.length) { $d('sasResultat').innerHTML = note('warn', '<strong>' + dejaPub.length + ' fiche' + (dejaPub.length > 1 ? 's existent' : ' existe') + ' déjà dans les fiches publiées</strong> (' + esc(dejaPub.slice(0, 3).join(', ')) + (dejaPub.length > 3 ? ' et ' + (dejaPub.length - 3) + ' autre(s)' : '') + '). Rien n’a été enregistré. Écartez-les (état « À regarder », origine « Déjà publiées », bouton « Écarter »), puis enregistrez.'); return; }
     var aCorr = ids.filter(function (id) { var x = d.lignes.filter(function (y) { return y.id === id; })[0]; return x && sasAProblemes(x) && (sas.attente[id] === 'publier' || sas.attente[id] === 'sanstel'); });
@@ -10430,14 +10460,15 @@
     var fichiers = Object.keys(reg).map(function (f) { return { type: 'territoire', fichier: f, actions: reg[f] }; });
     if (retirer.length) { fichiers.push({ type: 'sas', fichier: d.fichier, actions: retirer }); }
     if (sansNum.length) { fichiers.push({ type: 'sans-numero', actions: sansNum }); }
+    if (sansSiteAct.length) { fichiers.push({ type: 'sans-site', actions: sansSiteAct }); }
     if (!fichiers.length) { $d('sasResultat').innerHTML = note('warn', 'Rien à enregistrer : aucun numéro saisi.'); return; }
     var b = document.querySelector('#sasContenu [data-sas="enregistrer"]'); if (b) { b.disabled = true; b.textContent = 'Enregistrement...'; }
     $d('sasResultat').innerHTML = note('', 'Vérification et enregistrement en cours (une vingtaine de secondes). <strong>Ne fermez ni cette page ni la fenêtre noire avant le message « Enregistré ».</strong>');
     appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
       if (r.ok) {
         var rt = r.resumeTerritoire || {}, rs = r.resumeSas || {};
-        $d('sasResultat').innerHTML = note('ok', '<strong>Enregistré</strong> (enregistrement ' + esc(r.commit) + ') : ' + ((rt.ajoutes || 0) + (rt.modifies || 0)) + ' fiche' + (((rt.ajoutes || 0) + (rt.modifies || 0)) > 1 ? 's' : '') + ' publiée' + (((rt.ajoutes || 0) + (rt.modifies || 0)) > 1 ? 's' : '') + ' avec la date du jour, ' + (rs.retires || 0) + ' retirée' + ((rs.retires || 0) > 1 ? 's' : '') + ' du sas' + ((r.resumeSansNumero && (r.resumeSansNumero.ajoutes + r.resumeSansNumero.renouveles)) ? ', ' + (r.resumeSansNumero.ajoutes + r.resumeSansNumero.renouveles) + ' fiche(s) notée(s) « sans numéro » avec la date du jour' : '') + '.');
-        sas.attente = {}; sas.edits = {}; sas.ecart = {}; $d('depotAnnuler').style.display = 'inline-block'; sasCompter(); sasChargerListe().then(function () { var a = $d('sasAnnulerPub'); if (a) { a.style.display = 'inline-block'; } });
+        $d('sasResultat').innerHTML = note('ok', '<strong>Enregistré</strong> (enregistrement ' + esc(r.commit) + ') : ' + ((rt.ajoutes || 0) + (rt.modifies || 0)) + ' fiche' + (((rt.ajoutes || 0) + (rt.modifies || 0)) > 1 ? 's' : '') + ' publiée' + (((rt.ajoutes || 0) + (rt.modifies || 0)) > 1 ? 's' : '') + ' avec la date du jour, ' + (rs.retires || 0) + ' retirée' + ((rs.retires || 0) > 1 ? 's' : '') + ' du sas' + ((r.resumeSansNumero && (r.resumeSansNumero.ajoutes + r.resumeSansNumero.renouveles)) ? ', ' + (r.resumeSansNumero.ajoutes + r.resumeSansNumero.renouveles) + ' fiche(s) notée(s) « sans numéro » avec la date du jour' : '') + ((r.resumeSansSite && (r.resumeSansSite.normal + r.resumeSansSite.aChercher)) ? ', ' + r.resumeSansSite.normal + ' fiche(s) notée(s) « pas de site, c’est normal » et ' + r.resumeSansSite.aChercher + ' « site à chercher »' : '') + '.');
+        sas.attente = {}; sas.edits = {}; sas.ecart = {}; sas.sansSite = {}; $d('depotAnnuler').style.display = 'inline-block'; sasCompter(); sasChargerListe().then(function () { var a = $d('sasAnnulerPub'); if (a) { a.style.display = 'inline-block'; } });
       } else {
         $d('sasResultat').innerHTML = note('warn', '<strong>Rien n\'a été enregistré.</strong> ' + esc(r.erreur || '') + detailEchec(r) + '<br>Vos choix restent à l\'écran : corrigez puis recommencez, ou prévenez Claude en lui copiant ce message.');
         sasRendre();
@@ -10469,7 +10500,7 @@
   $d('terrSasOuvrir').addEventListener('click', function () { sasOuvrir('liste'); sas.fichier = sas.fichier || 'lieux'; sasChargerListe(); });
   $d('sasFermer').addEventListener('click', function () {
     if (Object.keys(sas.attente).length && !window.confirm('Vous avez des choix non enregistrés. Fermer quand même (ils seront perdus) ?')) { return; }
-    sas.attente = {}; sas.edits = {}; sas.ecart = {}; sas.corr = null; $d('sasFenetre').style.display = 'none'; sasCompter();
+    sas.attente = {}; sas.edits = {}; sas.ecart = {}; sas.sansSite = {}; sas.corr = null; $d('sasFenetre').style.display = 'none'; sasCompter();
   });
   $d('sasContenu').addEventListener('input', function (e) {
     if (!e.target) { return; }
@@ -10506,6 +10537,8 @@
       return;
     }
     if (ctlF !== null) { sas.fCtl = ctlF; sas.page = 1; sasRendre(); return; }
+    var ssChoix = t.getAttribute('data-sas-sanssite');
+    if (ssChoix) { var ssP = ssChoix.split('|'); if (ssP[1] === 'annuler') { delete sas.sansSite[ssP[0]]; } else { sas.sansSite[ssP[0]] = ssP[1]; } sasRendre(); return; }
     if (siteVoir) { sas.fSite = siteVoir; sas.page = 1; sasRendre(); $d('sasFenetre').scrollTop = 0; return; }
     if (siteOuvert) { sas.siteOuvert[siteOuvert] = true; sasRendre(); return; }
     if (t.getAttribute('data-sas-site-raz')) { sas.fSite = ''; sas.page = 1; sasRendre(); return; }

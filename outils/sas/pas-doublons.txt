@@ -33,3 +33,10 @@ ars-nouvelle-aquitaine-delegation-dordogne-24 | agence-regionale-de-sante-nouvel
 ars-nouvelle-aquitaine-delegation-haute-vienne-87 | agence-regionale-de-sante-nouvelle-aquitaine-region | délégation départementale et siège régional, même numéro unique de l'ARS
 la-traverse-acces-aux-droits-bergerac-24 | asso-la-traverse-bergerac-24 | deux services différents du même tiers-lieu : permanence accès aux droits et numérique, et lieu de coworking pour créer son activité
 action-logement-accompagnement-social-national | action-logement-prets-salaries-national | deux services différents d'Action Logement, qui ont le même numéro national
+point-justice-brantome-en-perigord-24 | cdad-dordogne | consultation d’avocat à Brantôme, organisée par le CDAD (même site) : lieu distinct
+bureau-aide-juridictionnelle-limoges-87 | bureau-d-aide-aux-victimes-du-tribunal-judiciaire-de-limoges-87 | deux services différents du même tribunal (même standard)
+restos-du-coeur-bessines-sur-gartempe-87 | asso-restos-du-coeur-87 | centre local de Bessines et association départementale
+secours-catholique-bessines-sur-gartempe-87 | secours-catholique-nouvelle-aquitaine-region | équipe locale de Bessines et fiche régionale
+secours-catholique-delegation-limousin-87 | secours-catholique-nouvelle-aquitaine-region | délégation départementale et fiche régionale
+secours-catholique-delegation-perigord-agenais-24 | secours-catholique-nouvelle-aquitaine-region | délégation départementale et fiche régionale
+secours-catholique-bessines-sur-gartempe-87 | secours-catholique-delegation-limousin-87 | équipe locale de Bessines et délégation du Limousin

@@ -1,2 +1,6 @@
 # Sas des telephones : numeros PROPOSES pour des fiches deja publiees. L'application NE LIT PAS ce fichier.
 # Format : cible (identifiant de la fiche) | registre (lieux ou employeurs) | telephone | source (page ou le numero figure).
+perigord-habitat-24 | lieux | 05 53 02 15 00 | https://www.perigordhabitat.fr/deja-locataire/mes-documents/attachment/notice-avis-decheance-ph-2025-2
+unisylva | employeurs | 05 55 77 00 81 | https://unisylva.fr/
+credit-agricole-centre-ouest | employeurs | 05 55 05 75 50 | https://www.credit-agricole.fr/ca-centreouest/particulier/informations/mentions-legales.html
+campanile-dordogne | employeurs | 05 53 09 00 37 | https://www.dordogne-perigord-tourisme.fr/offres/brit-hotel-ampaline-boulazac-boulazac-isle-manoire-fr-2939521/

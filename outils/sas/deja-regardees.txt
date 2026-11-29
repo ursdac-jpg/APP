@@ -1,21 +1,8 @@
 # Fiches du sas que Denis a déjà regardées à la main (site ouvert, rien de plus à relever) : le script des messages pour Perplexity ne les reprend pas. Ce n'est PAS une pré-validation : aucune donnée n'est jugée vérifiée. L'application ne lit pas ce fichier.
 # Format : identifiant | date | remarque
-casier-judiciaire-national-service-public-national | 2026-11-04 | site ouvert par Denis, rien de plus relevé
 spada-limoges-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-point-regional-conseil-vae-haute-vienne-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
 ccas-saint-yrieix-la-perche-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-reseau-egee-nouvelle-aquitaine-region | 2026-11-04 | site ouvert par Denis, rien de plus relevé
 point-justice-perigueux-24 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-creche-maison-enfance-montignac-24 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-creche-isle-aux-bambins-24 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-federation-centres-sociaux-perigord-24 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-apajh-nouvelle-aquitaine-region | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-association-valentin-hauy-national | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-point-justice-france-services-haute-vienne-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-point-justice-le-dorat-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-point-justice-saint-yrieix-la-perche-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-point-justice-panazol-87 | 2026-11-04 | site ouvert par Denis, rien de plus relevé
-afpa-nouvelle-aquitaine-region | 2026-11-04 | site ouvert par Denis, rien de plus relevé
 point-justice-bergerac-24 | 2026-11-04 | page du CDAD 24 ouverte par Denis
 point-justice-mussidan-24 | 2026-11-04 | page du CDAD 24 ouverte par Denis
 point-justice-nontron-24 | 2026-11-04 | page du CDAD 24 ouverte par Denis
@@ -29,7 +16,6 @@ point-justice-vergt-24 | 2026-11-04 | page du CDAD 24 ouverte par Denis
 creche-maison-des-doudous-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 creche-maison-petit-prince-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 creche-le-xylophone-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
-creche-gambada-caneda-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 micro-creche-petitous-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 micro-creche-lutins-edith-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 hestia-cada-limoges-87 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
@@ -39,8 +25,6 @@ cmp-enfants-montpon-24 | 2026-11-05 | message 1 passé par trois assistants et t
 hopital-de-jour-addictologie-envol-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 cmp-saint-leonard-de-noblat-87 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 cmpp-limoges-87 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
-fac-sarlat-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
-fac-thiviers-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 creche-clos-chassaing-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 creche-valentine-bussiere-24 | 2026-11-05 | message 1 passé par trois assistants et testé par Claude ; rien de plus de fiable à relever
 ccas-saint-junien-87 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
@@ -52,7 +36,6 @@ maison-d-arret-de-perigueux-24 | 2026-11-05 | message 2 passé par un assistant 
 maison-d-arret-de-limoges-87 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 centre-de-detention-de-neuvic-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 coactions-region | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-fdsea-haute-vienne-service-employeurs-87 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 gem-bergerac-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 gem-excideuil-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 gem-montpon-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
@@ -61,7 +44,6 @@ gem-nontron-24 | 2026-11-05 | message 2 passé par un assistant et testé par Cl
 gem-perigueux-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 gem-sarlat-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 gem-terrasson-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-part-age-evs-bergerac-24 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 parcours-confiance-microcredit-national | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 action-logement-prets-salaries-national | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 bibliotheque-francophone-multimedia-limoges-87 | 2026-11-05 | message 2 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
@@ -100,8 +82,6 @@ ceid-perigueux-24 | 2026-11-05 | messages 3 et 4 passés par un assistant et tes
 maison-des-adolescents-dordogne-24 | 2026-11-05 | messages 3 et 4 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
 cmpp-bergerac-24 | 2026-11-05 | messages 3 et 4 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
 apare-cada-perigueux-24 | 2026-11-05 | messages 3 et 4 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-asp-plateforme-vae-hopital-national | 2026-11-05 | messages 3 et 4 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-bureau-aide-juridictionnelle-limoges-87 | 2026-11-05 | messages 3 et 4 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
 service-accueil-unique-justiciable-bergerac-24 | 2026-11-05 | message 5 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 atelier-sao-bergerac-24 | 2026-11-05 | message 5 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 atelier-hebergement-bergerac-24 | 2026-11-05 | message 5 passé par un assistant et testé par Claude ; rien de plus de fiable à relever
@@ -146,39 +126,23 @@ france-services-belves-creation-24 | 2026-11-05 | messages 6 et 7 passés par un
 incubatest-bge-limousin-87 | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
 bge-nouvelle-aquitaine-region | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
 initiative-france-national | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-perinatalite-bergerac-24 | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-gem-les-univers-singuliers-perigueux-24 | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-garage-solidaire-mon-garage-solidaire-24 | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-ville-limoges-creches-87 | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
-maison-justice-droit-perigueux-24 | 2026-11-05 | messages 6 et 7 passés par un assistant et testés par Claude ; rien de plus de fiable à relever
 chapelle-saint-martin | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-camping-lac-arfeuille | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 sdis-24-perigueux | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-premiere-classe-dordogne | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 camping-auberoche-24 | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-laboratoire-departemental-dordogne | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 chu-limoges | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 cci-haute-vienne-ecoles | 2026-11-05 | message 1 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-geiq-sana-87 | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 cdos-haute-vienne | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 pixine | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-spa-dordogne | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 centre-hospitalier-saint-yrieix | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 amad-sud-bergeracois | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 service-aide-personne-sarladais | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 free-dom-limoges | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-weston-limoges | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 france-paratonnerres | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 cc-porte-oceane-limousin | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 smd3 | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-veolia-dordogne | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 an-carrosserie | 2026-11-05 | message 2 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 ligue-enseignement-87 | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-cfp-academie-limoges | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-social-beaubreuil | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 soutien-partage-evasion | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-caricature | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-savencia | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 cral87-limoges | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 cartonnerie-lacaux-bosmie-l-aiguille | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 royal-limoges | 2026-11-05 | message 3 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
@@ -192,147 +156,15 @@ sdis-87-limoges | 2026-11-05 | message 4 des employeurs passé par un assistant 
 chaux-de-saint-astier-24 | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 ceraquitaine-saint-aulaye-24 | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 cofidur-ems-boulazac-24 | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-c-and-a-haute-vienne | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 domaine-dessendieras | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 the-originals-haute-vienne | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 clinique-francheville | 2026-11-05 | message 4 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 clinique-pasteur-bergerac | 2026-11-05 | message 5 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-domusvi | 2026-11-05 | message 5 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 adom-limousin | 2026-11-05 | message 5 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 nge-routes-limoges | 2026-11-05 | message 6 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-stef-limoges | 2026-11-05 | message 6 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-xpo-logistics-limoges | 2026-11-05 | message 6 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-dhl-freight-limoges | 2026-11-05 | message 6 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-db-schenker-limoges | 2026-11-05 | message 6 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-madeleines-bijou | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-orano-mining | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-engie-solutions-haute-vienne | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
 valeo-limoges | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-conseil-departemental-dordogne | 2026-11-05 | page de recrutement mise à jour ; numéro de téléphone non retrouvé
-agc-dordogne | 2026-11-05 | confusion possible avec la Chambre d'agriculture ; il s'agit d'une association de gestion et de comptabilité (AGC Périgord, CréaVallée, Coulounieix-Chamiers) ; site agc24.fr non joignable
-mutualite-francaise-dordogne | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-exco-haute-vienne | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-urssaf-limousin | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-ag2r-la-mondiale-limoges | 2026-11-05 | message 7 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-sarl-pepinieres-laplace | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-pepinieres-du-perigord | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-idverde-dordogne | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-serpe-dordogne | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-ocealia-haute-vienne | 2026-11-05 | Denis ne la trouve pas en 87 ; des sources publiques placent des sites d'Océalia en Haute-Vienne (Janailhac, Saint-Yrieix-la-Perche, Bellac) mais l'adresse de Limoges n'est pas établie ; site non joignable
-pepiniere-pres-du-chiron | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-puygrenier-centre-vert | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-les-serres-du-ponteix | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-les-serres-de-ventadour | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-paprec-crv24 | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-derichebourg-proprete | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-samsic-proprete-dordogne | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-nicollin-dordogne | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-samsic-facility-limoges | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-matei-environnement | 2026-11-05 | message 8 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever (adresse et téléphone non confirmés)
-challancin-limoges | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-de-guglielmi-ad | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-autobilan-perigord | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-sdal-peugeot | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-auto-palais | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-garage-charbonnier | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-citroen-midi-auto87 | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-ld-auto-87 | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-speedauto-limoges | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 competence-securite | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-weesure-protection | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-provencale-securite | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-limousin-securite | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-aps-87 | 2026-11-05 | message 9 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-social-arche | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-loft-fitness-perigueux | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-social-entre-deux | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-temps-jeunes-terrasson | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-alsc-bellevue-sainte-claire | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-social-alchimis | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-aplose | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-cste | 2026-11-05 | site ouvert, numéro 05 54 54 35 41 affiché ; adresse à vérifier
-neosoft-limoges | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-antoine-girard | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-au-tour-des-traditions | 2026-11-05 | message 11 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-charcuterie-anthony-filet | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
 servolle-charcuterie | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
-deperry | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
-boulangerie-gavroche | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
-au-fin-palais | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
-les-beigneurs | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
-boulangerie-sainte-claire | 2026-11-05 | message 12 des employeurs : aucune page ouverte par l'assistant, rien de fiable à relever
-peny-ebenisterie | 2026-11-05 | site ouvert : atelier de Gardonne, numéro 06 79 58 20 05 identique à la fiche ; adresse complète à vérifier
-atelier-isa | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-haviland | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-raynaud | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-deshoulieres | 2026-11-05 | Denis ne la trouve pas ; une fiche de l'office de tourisme (Visit Limousin) donne Porcelaine Philippe Deshoulières au 21 rue de la Mauvendière à Limoges ; à vérifier
-emaux-cheron | 2026-11-05 | site presque vide ; un atelier Chéron (Chéron-Tessier) existe à Limoges, 17 rue Gustave Flaubert, autre adresse que celle de la fiche ; à vérifier
-atelier-desmetiers | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-mathys-by-kristel | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-stylcoiffure-laetis | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-le-grain-de-beaute | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-fabio-salsa-limoges | 2026-11-05 | portail du réseau ouvert ; salon de Limoges non affiché ; à vérifier
-emy-avet | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-me-and-my-salon | 2026-11-05 | message 13 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-univhairspa | 2026-11-05 | message 15 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-mon-salon-saint-victurnien | 2026-11-05 | message 15 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-stratege | 2026-11-05 | message 15 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-studio-emia | 2026-11-05 | message 15 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-clinique-beaublanc | 2026-11-05 | message 15 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-panaveto-panazol | 2026-11-05 | message 15 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
 vitadom | 2026-11-05 | page de recrutement trouvée ; adresses des agences à vérifier
-fiducial-securite-limoges | 2026-11-05 | page de recrutement ouverte (redirigée vers la rubrique carrière) ; agence de Limoges à vérifier
-protectim-security-limoges | 2026-11-05 | site protégé contre les robots, non relu ; agence de Limoges à vérifier
-goron-limoges | 2026-11-05 | portail de recrutement ajouté ; agence de Limoges à vérifier
-psl-securite | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-gpsi-securite | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-apm-securite-87 | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-lynx-securite-europe | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-credit-agricole-services-immobiliers | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-axa-assurance-et-banque | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-mma | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-institution-sainte-marthe-saint-front | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-3ifa-limoges | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-alfred-fournier | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-les-vaseix-mfr | 2026-11-05 | réseau MFR ouvert ; maison des Vaseix non relue
-centre-social-jean-moulin | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-centre-social-brunetiere | 2026-11-05 | message 10 des employeurs passé par un assistant et testé par Claude ; rien de plus de fiable à relever
-france-terre-d-asile-bergerac-24 | 2026-11-05 | message 1 des structures passé par ChatGPT : aucune page de l'antenne de Bergerac trouvée
-point-justice-brantome-en-perigord-24 | 2026-11-05 | la page n'affiche ni adresse ni numéro local : 05 53 06 39 33 est le numéro du CDAD 24 (Périgueux) ; adresse venue de l'annuaire de l'administration, à confirmer
-point-justice-cite-judiciaire-limoges-87 | 2026-11-05 | page ouverte, aucun numéro propre relevé
-mediatheque-pierre-fanlac-perigueux-24 | 2026-11-05 | message 1 passé par ChatGPT : aucune donnée relevée
-cjd-national | 2026-11-05 | message 2 : siège au 35 rue Saint-Sabin à Paris confirmé, mais le numéro n'apparaît pas sur la page (ChatGPT donne 01 53 23 92 50, la fiche 01 53 35 03 00)
-altipole-87 | 2026-11-05 | message 2 : site en erreur 502, ChatGPT n'a trouvé aucune page officielle
-initiative-nouvelle-aquitaine-region | 2026-11-05 | message 3 : le site initiative-nouvelleaquitaine.org répond en erreur 502 (Denis : mort) ; le réseau existe, un autre site initiative-nouvelleaquitaine.fr est cité mais n'a pas pu être ouvert par Claude
-entre-deux-region | 2026-11-05 | message 3 : ChatGPT donne un numéro et une adresse venant d'un livret d'été de la ville, sans lien clair avec la structure : non retenu
-accueils-de-jour-haute-vienne-87 | 2026-11-05 | message 3 : plusieurs établissements, pas de coordonnées uniques à relever
-coopalpha-limousin-87 | 2026-11-05 | message 3 : ChatGPT corrige sans donner de coordonnées
-entreprises-adaptees-esat-haute-vienne-87 | 2026-11-05 | message 3 : aucune page trouvée par ChatGPT
-habitat-jeunes-haute-vienne-87 | 2026-11-05 | message 3 : aucune page trouvée par ChatGPT
-france-travail-conseillers-justice-haute-vienne-87 | 2026-11-05 | message 3 : aucune page propre trouvée par ChatGPT
-geiq-haute-vienne-87 | 2026-11-05 | message 3 : aucune page trouvée par ChatGPT
-inclusion-numerique-haute-vienne-87 | 2026-11-05 | message 3 : aucune page trouvée par ChatGPT
-espace-economie-emploi-riberacois-24 | 2026-11-05 | message 3 : adresse 36 rue du 26 mars 1944 à Ribérac tirée d'un PDF de 2017, trop ancien, sans numéro
-adefa-dordogne-24 | 2026-11-05 | message 3 : aucune page trouvée par ChatGPT
-club-dordogne-entrepreneurs-24 | 2026-11-05 | message 4 : le site ne répond pas (Denis : mort), mais le club existe, rattaché à la CCI de la Dordogne, pôle de Bergerac (1 rue Ragueneau) ; numéro 06 63 12 53 61 non retrouvé
-60-000-rebonds-nouvelle-aquitaine-dordogne-24 | 2026-11-05 | message 4 : la page indique que le relais de Périgueux est en cours de création ; seul numéro : celui de la région (06 88 84 99 04) : à ne pas publier tant que le relais n'est pas ouvert
-empp-bergerac-24 | 2026-11-05 | message 4 : ChatGPT ne donne que le standard du centre hospitalier (05 53 82 82 82), pas le numéro de l'équipe
-banque-postale-l-appui-microcredit-national | 2026-11-05 | message 4 : ChatGPT confirme 09 69 36 39 20, page non relue par Claude
-chlorophylle-condat | 2026-11-05 | message 1 relancé : ChatGPT ne trouve aucun site ni établissement
-centre-hospitalier-bellac | 2026-11-05 | page des offres d'emploi de l'hôpital du Haut Limousin ouverte (hihl.fr), mais adresses et numéros des trois sites non relus par Claude
-centre-hospitalier-eymoutiers | 2026-11-05 | message 1 relancé : ChatGPT ne trouve aucun site
-sotec-groupe-massy | 2026-11-05 | message 1 relancé : ChatGPT ne trouve aucun site
-chez-sylvain-panazol | 2026-11-05 | message 1 relancé : l'établissement existe (annuaire d'accessibilité) mais aucun numéro relu ; Denis n'a pas relevé celui de Panazol
-fredange-ambulances-rouffignacoises | 2026-11-05 | site dordogneambulances.fr relu par Claude : numéro 05 53 05 41 52 confirmé, pas de page recrutement, mais aucune adresse sur le site (ChatGPT donne 32 voie des Farges, d'après un recueil de la préfecture)
-ambulances-taxis-lalinde | 2026-11-05 | message 1 relancé : ChatGPT ne trouve aucun site
-assad-dordogne | 2026-11-05 | message 1 relancé : adresse à Cubjac (Le Maine) vue dans une liste du Département de 2023, non relue par Claude
-afrpa-bessines-lauriere | 2026-11-05 | ChatGPT ne trouve qu'un recueil de la préfecture de 2016 : trop ancien pour valider
-entreprise-generale-batiment-creysse | 2026-11-05 | ChatGPT donne le site babilon.fr (6 route de la Nauve, 05 53 23 78 76) mais le site répond « indisponible » à Claude : à confirmer
-ets-ribeiro | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
-batifrere-electricite | 2026-11-05 | numéro 07 50 15 94 96 et adresse vus sur une page de la mairie de Siorac, non relue par Claude
-gebo-tp | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
-bus-lavalade | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
-europ-voyages-87 | 2026-11-05 | Denis dit « pas de présence en 24 ni 87 » : mais la société SARL Europ Voyages 87 a son siège à Panazol (28 rue ou avenue Adrien Pressemane, 87350), d'après un annuaire d'entreprises ; son site redirige vers une autre adresse et ne s'ouvre plus : présence probable, adresse et numéro à confirmer
 crc-logistique | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
 viandes-logistique-distribution | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
-mta-limoges | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement

@@ -109,7 +109,8 @@ test('presence des enseignes : chaque enseigne connait les departements ou une f
   const depot = creerDepot(RACINE, {});
   ['listerSas', 'listerTerritoire'].forEach((fn) => {
     const lignes = depot[fn]('employeurs').lignes.filter((l) => l.valeurs.nature === 'enseigne');
-    assert.ok(lignes.length >= 5, fn);
+    // Le sas se vide quand Denis valide les enseignes : le minimum ne vaut que pour le registre (29/11/2026).
+    if (fn === 'listerTerritoire') { assert.ok(lignes.length >= 5, fn); }
     lignes.forEach((l) => {
       assert.ok(Array.isArray(l.depsEnseigne), fn + ' ' + l.id + ' : depsEnseigne absent');
       (l.etabs || []).forEach((e) => { if (e.dep) { assert.ok(l.depsEnseigne.indexOf(e.dep) !== -1, fn + ' ' + l.id + ' : le departement de ses propres magasins manque'); } });

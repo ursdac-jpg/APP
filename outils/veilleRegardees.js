@@ -4,6 +4,7 @@
    Une fiche listée dans outils/sas/deja-regardees.txt a déjà été regardée (par Denis ou par Claude, avec un assistant), mais sans qu'on puisse la valider : la page ne confirme pas tout,
    ou l'on n'est pas sûr que l'employeur ou la structure existe en Dordogne ou en Haute-Vienne. Dans le sas, elle est alors « Jamais vérifiée » (décision de Denis, 05/11/2026) :
    Denis la regarde lui-même et décide de la valider ou de l'effacer. Une fiche pré-validée (« Prête : un clic ») passe avant ce repère.
+   Exception (demande de Denis, 28/11/2026) : une remarque qui commence par « À regarder » range la fiche en « À regarder », avec la remarque pour raison (le point précis à voir).
    Format du fichier (suivi par Git ; L'APPLICATION NE LIT PAS CE FICHIER) : « identifiant | date AAAA-MM-JJ | remarque libre » (la remarque peut contenir « | »).
    Aucune dépendance (Node seul).
    ============================================================ */

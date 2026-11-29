@@ -420,6 +420,22 @@ test('depot : les fiches publiées sans numéro sont listées dans le sas des nu
   } finally { nettoyerDepot(d); }
 });
 
+test('depot : « pas de site, c\'est normal » est mémorisé avec la date du jour et revient sur la carte du sas', () => {
+  const d = depotJetable();
+  try {
+    const depot = creerDepot(d, { aujourdhui: () => AUJ, maintenant: () => AUJ + ' 14:32' });
+    const cible = depot.listerSas('employeurs').lignes.filter(function (l) { return l.sansSite; })[0];
+    if (!cible) { return; }   // aucune fiche sans site dans ce jeu de données
+    const r = depot.publier([{ type: 'sans-site', actions: [{ op: 'normal', registre: 'employeurs', id: cible.id }] }]);
+    assert.ok(r.ok, r.erreur);
+    assert.deepStrictEqual(r.resumeSansSite, { normal: 1, aChercher: 0 });
+    assert.ok(new RegExp('employeurs \\| ' + cible.id + ' \\| ' + AUJ + ' \\| normal').test(fs.readFileSync(path.join(d, 'modules/mon-territoire/contenu/sans-site.txt'), 'utf8')));
+    const apres = depot.listerSas('employeurs').lignes.filter(function (l) { return l.id === cible.id; })[0];
+    assert.strictEqual(apres.sansSite.decision, 'normal');
+    assert.strictEqual(depot.publier([{ type: 'sans-site', actions: [{ op: 'normal', registre: 'employeurs', id: 'fiche-inconnue' }] }]).ok, false);
+  } finally { nettoyerDepot(d); }
+});
+
 // ---------- communes ecrites comme dans la liste officielle (pont depuis la prospection) ----------
 test('corrigerForme : une commune ecrite sans accent ou en majuscules prend l\'ecriture officielle, et le dit', () => {
   const lieu = S.corrigerForme({ id: 'x-87', commune: 'PERIGUEUX', nom: 'N' }, ['id', 'commune', 'nom'], CTX);
