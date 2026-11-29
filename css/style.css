@@ -5295,7 +5295,8 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-pulse .nv-entree--jaune { animation-delay: 1.2s; }
 .nv-pulse .nv-entree--turquoise { animation-delay: 2.4s; }
 .nv-pulse .nv-entree--vert { animation-delay: 3.6s; }
-.nv-pulse .nv-entree:hover, .nv-pulse .nv-entree:focus-visible { animation: none; }
+/* Survol ou clavier : la couleur foncée s'affiche par-dessus sans arrêter l'animation. L'arrêter (animation: none) la faisait repartir de zéro à la sortie, décalée des trois autres : au bout de quelques survols, l'ordre bleu, jaune, turquoise, vert se mélangeait. */
+.nv-pulse .nv-entree:hover, .nv-pulse .nv-entree:focus-visible { background: color-mix(in srgb, var(--nv-fond) 65%, var(--nv-trait) 35%) !important; }
 .nv-compte { font-size: .8rem; font-weight: 800; padding: .05rem .6rem; border-radius: 999px; background: var(--bg-card); }
 .nv-compte[hidden] { display: none; }
 .nv-compte--bleu { color: var(--accent-texte); border: 1px solid var(--accent); }
@@ -5303,7 +5304,11 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-compte--jaune { color: var(--warning-strong); border: 1px solid var(--warning-border); }
 .nv-choix-titre { text-align: center; font-size: 1.3rem; margin: .4rem 0 .3rem; }
 .nv-explic { border: 1px solid var(--border-strong); border-left: 6px solid var(--nv-trait); border-radius: 12px; background: var(--bg-card); padding: .8rem 1rem; margin: .7rem auto; max-width: 46rem; }
-.nv-explic-titre { font-weight: 800; margin-bottom: .25rem; }
+.nv-explic { display: block; width: 100%; text-align: left; font: inherit; color: var(--text-strong); cursor: pointer; }
+.nv-explic:hover, .nv-explic:focus-visible { border-color: var(--nv-trait); background: color-mix(in srgb, var(--bg-card) 85%, var(--nv-trait) 15%); outline: none; box-shadow: 0 0 0 2px var(--nv-trait); }
+.nv-explic-titre { display: flex; align-items: center; gap: .4rem; font-weight: 800; margin-bottom: .25rem; }
+.nv-explic-texte { display: block; }
+.nv-explic-ouvrir { margin-left: auto; flex-shrink: 0; font-size: .85rem; font-weight: 700; color: var(--nv-texte); border: 1px solid var(--nv-trait); border-radius: 999px; padding: .05rem .7rem; }
 .nv-explic-titre .bi { color: var(--nv-texte); }
 .nv-intro { text-align: center; color: var(--text-muted); max-width: 46rem; margin: 0 auto 1rem; }
 .nv-btn-ovale { min-height: 44px; padding: .35rem 1.4rem; border: 2px solid var(--accent); border-radius: 999px; background: var(--bg-card); color: var(--accent-texte); font-weight: 700; cursor: pointer; }

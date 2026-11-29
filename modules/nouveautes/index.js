@@ -146,10 +146,11 @@ function _nvMajTitreEntree() {
 
 function _nvPanneauChoix() {
   return '<h2 class="nv-choix-titre">Que voulez-vous regarder ?</h2>' +
-    '<p class="nv-intro">Cette page a quatre parties. Choisissez celle qui vous intéresse avec l’un des quatre boutons ci-dessus.</p>' +
+    '<p class="nv-intro">Cette page a quatre parties. Choisissez celle qui vous intéresse avec l’un des quatre boutons ci-dessus, ou en cliquant sur sa présentation ci-dessous.</p>' +
     NV_ENTREES.map(function (cle) {
       var e = _NV_ENTREES_AFFICHAGE[cle];
-      return '<div class="nv-explic nv-entree--' + e.couleur + '"><div class="nv-explic-titre"><i class="bi ' + e.icone + '" aria-hidden="true"></i> ' + e.titre + '</div><p class="mb-0">' + _NV_EXPLICATIONS[cle] + '</p></div>';
+      // Chaque présentation est un bouton : un clic ouvre la partie, exactement comme le bouton du haut (décision de Denis du 29/11/2026).
+      return '<button type="button" class="nv-explic nv-entree--' + e.couleur + '" data-nv-explic="' + cle + '"><span class="nv-explic-titre"><i class="bi ' + e.icone + '" aria-hidden="true"></i> ' + e.titre + '<span class="nv-explic-ouvrir">Ouvrir <i class="bi bi-chevron-right" aria-hidden="true"></i></span></span><span class="nv-explic-texte">' + _NV_EXPLICATIONS[cle] + '</span></button>';
     }).join('') +
     '<div class="nv-neuf" id="nvNeuf"><p class="mb-2">Vous voulez retrouver les « Nouveau » comme à votre première visite ?</p>' +
     '<button type="button" class="nv-btn-ovale" id="nvRemettreNeuf"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Tout remettre à neuf</button></div>';
@@ -265,6 +266,13 @@ function _nvRectangleFiltre(zone, basculer) {
 function _nvBrancherPanneau(zone) {
   zone.querySelectorAll('[data-nv-route]').forEach(function (b) {
     b.addEventListener('click', function () { nvEssayer(b.getAttribute('data-nv-route')); });
+  });
+  zone.querySelectorAll('[data-nv-explic]').forEach(function (b) {   // présentation cliquée = bouton du haut ; l'écran remonte sur les boutons pour montrer le début de la partie
+    b.addEventListener('click', function () {
+      _nvAfficherEntree(b.getAttribute('data-nv-explic'));
+      var rangee = document.querySelector('.nv-entrees');
+      if (rangee && rangee.getBoundingClientRect().top < 0) { rangee.scrollIntoView({ block: 'start' }); }
+    });
   });
   var neuf = zone.querySelector('#nvRemettreNeuf');
   if (neuf) { neuf.addEventListener('click', _nvRemettreANeuf); }
