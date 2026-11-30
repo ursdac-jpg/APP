@@ -2,10 +2,10 @@
   "taches": [
     {
       "id": "smic-limite-mai-2027",
-      "titre": "Smic : revérifier avant le retrait automatique du 05/05/2027",
-      "date": "2027-04-28",
+      "titre": "Smic : revérifier avant le retrait automatique du 30/05/2027",
+      "date": "2027-05-23",
       "estimee": false,
-      "pourquoi": "Six mois après la vérification du 05/11/2026, l'application retire le montant du Smic si rien n'a été revérifié (limite du 05/05/2027, voir `docs/VERIFICATIONS_A_DATE_FIXE.md`). La date de la tâche est une semaine avant la limite. Si le Smic a été revérifié à la revalorisation de janvier, cette tâche est déjà faite.",
+      "pourquoi": "Six mois après la vérification du 30/11/2026 (Smic du 1er décembre 2026 appliqué ce jour-là), l'application retire le montant du Smic si rien n'a été revérifié (limite du 30/05/2027, voir `docs/VERIFICATIONS_A_DATE_FIXE.md`). La date de la tâche est une semaine avant la limite. Si le Smic a été revérifié à la revalorisation de janvier, cette tâche est déjà faite.",
       "quoi": "Montant du Smic horaire brut en vigueur, date d'effet, texte officiel, et les règles qui gardent la valeur du 1er janvier (cumul emploi-retraite, RGDU).",
       "fichiers": [
         "modules/comprendre-les-chiffres/donnees/smic-inflation.json (verifie_le)",
@@ -243,7 +243,7 @@
       "titre": "Smic : appliquer le nouveau montant du 1er décembre 2026",
       "date": "2026-12-01",
       "estimee": false,
-      "pourquoi": "Le décret n° 2026-1082 du 25/11/2026 est paru au Journal officiel du 26/11/2026 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987), relu le 27/11/2026 : à partir du 01/12/2026, 12,51 euros brut de l'heure, 1 897,35 euros brut par mois pour 35 heures, hausse de 1,6 %, minimum garanti 4,39 euros, Mayotte 9,71 euros ; net estimé 1 501,94 euros selon info.gouv.fr (« Ce qui change en décembre 2026 »). Décision de Denis du 27/11/2026 : l'application garde 12,31 euros jusqu'au 30/11 et passe au nouveau montant le 01/12/2026. Ce jour-là : appliquer la marche à suivre de `docs/VERIFICATIONS_A_DATE_FIXE.md` (smic-inflation.json, smic-dares.md, mots du Lexique, tous les textes qui citent 1 867,02 euros ou 12,31 euros, tests figés), et faire retirer par Denis l'entrée « Hausse du Smic de 1,6 % annoncée » du balayage de novembre (remplacée par « Smic : 12,51 euros de l'heure au 1er décembre 2026, le décret est paru », proposée le 27/11/2026). Rubrique « Ce qui change au prochain Smic » : EN RÉSERVE (décision de Denis, 23/11/2026), à reproposer seulement après la mise à jour des chiffres (mode A, effort haut). Le changement du balayage « Smic : 12,51 euros de l'heure au 1er décembre 2026 » attend dans le sas depuis le 27/11/2026 (le test du Smic refuse un montant absent de smic-inflation.json) : le valider dans le même passage, une fois smic-inflation.json à jour.",
+      "pourquoi": "Le décret n° 2026-1082 du 25/11/2026 est paru au Journal officiel du 26/11/2026 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987), relu le 27/11/2026 : à partir du 01/12/2026, 12,51 euros brut de l'heure, 1 897,35 euros brut par mois pour 35 heures, hausse de 1,6 %, minimum garanti 4,39 euros, Mayotte 9,71 euros ; net estimé 1 501,94 euros selon info.gouv.fr (« Ce qui change en décembre 2026 »). Décision de Denis du 27/11/2026 : l'application garde 12,31 euros jusqu'au 30/11 et passe au nouveau montant le 01/12/2026. FAIT le 30/11/2026, un jour plus tôt, à la demande de Denis (veille Perplexity du 30/11) : smic-inflation.json, carte du Smic, mot « Smic » du Lexique et tests à jour ; net horaire non publié, ligne retirée. Ce jour-là : appliquer la marche à suivre de `docs/VERIFICATIONS_A_DATE_FIXE.md` (smic-inflation.json, smic-dares.md, mots du Lexique, tous les textes qui citent 1 867,02 euros ou 12,31 euros, tests figés), et faire retirer par Denis l'entrée « Hausse du Smic de 1,6 % annoncée » du balayage de novembre (remplacée par « Smic : 12,51 euros de l'heure au 1er décembre 2026, le décret est paru », proposée le 27/11/2026). Rubrique « Ce qui change au prochain Smic » : EN RÉSERVE (décision de Denis, 23/11/2026), à reproposer seulement après la mise à jour des chiffres (mode A, effort haut). Le changement du balayage « Smic : 12,51 euros de l'heure au 1er décembre 2026 » attend dans le sas depuis le 27/11/2026 (le test du Smic refuse un montant absent de smic-inflation.json) : le valider dans le même passage, une fois smic-inflation.json à jour.",
       "quoi": "Rien à rechercher : le décret est relevé. Appliquer les montants le 01/12/2026.",
       "fichiers": [
         "modules/comprendre-les-chiffres/donnees/smic-inflation.json",
@@ -264,7 +264,7 @@
           "url": "https://www.vie-publique.fr/discours/305299"
         }
       ],
-      "faite": null,
+      "faite": "2026-11-30",
       "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",

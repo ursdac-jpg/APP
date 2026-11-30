@@ -41,7 +41,7 @@ test('Rubrique salaires, département : médiane France, moyenne France, moyenne
 test('Rubrique salaires : les chiffres sont ceux du fichier de l’Insee (jamais écrits à la main) et chacun garde sa source', () => {
   const h = rubrique('dep', '24');
   assert.ok(h.includes('2 190 €') && h.includes('2 733 €') && h.includes('2 194 €'), 'médiane France, moyenne France, moyenne Dordogne');
-  assert.ok(h.includes('1 478 €'), 'Smic net arrondi à l’euro');
+  assert.ok(h.includes('1 502 €'), 'Smic net arrondi à l’euro (1 501,94 € au 1er décembre 2026)');
   assert.equal(sansSource(h), 0, 'aucun chiffre sans source au survol');
   assert.ok(/data-source="[^"]*salaire net mensuel médian, France"/.test(h), 'source de la médiane');
   assert.ok(/data-source="[^"]*salaire net mensuel moyen, Dordogne"/.test(h), 'source de la moyenne du département');
@@ -121,11 +121,12 @@ test('Aucune invitation à lire un mot du Lexique dans tout le module (consigne 
 test('Carte du Smic : « Ce que cela veut dire, concrètement » est calculé à partir des montants, chaque chiffre avec sa source', () => {
   const h = M._comprendreLesChiffresRenduCarteSmic(D, ETAT_OK).replace(/[\u00a0\u202f]/g, ' ');
   assert.ok(h.includes('Ce que cela veut dire, concrètement'));
-  assert.ok(/Ce que la hausse change :<\/b> <span[^>]*>0,29 €<\/span> de plus de l’heure, soit <span[^>]*>43,99 €<\/span> brut de plus par mois/.test(h), 'hausse : 12,31 − 12,02 et 1 867,02 − 1 823,03');
-  assert.ok(/<span[^>]*>22 404,24 €<\/span> brut, soit <span[^>]*>17 735,16 €<\/span> net/.test(h), 'douze mois');
-  assert.ok(/À mi-temps \(17 h 30 par semaine\) :<\/b> environ <span[^>]*>933,51 €<\/span>/.test(h), 'mi-temps');
-  assert.ok(/Une heure de travail au Smic<\/b> laisse environ <span[^>]*>9,74 €<\/span> net/.test(h), 'net par heure');
-  assert.ok(/data-source="Calcul : 1 867,02 € moins 1 823,03 €, à partir des montants de Service-public\.gouv\.fr/.test(h), 'le calcul garde sa source');
+  assert.ok(/Ce que la hausse change :<\/b> <span[^>]*>0,20 €<\/span> de plus de l’heure, soit <span[^>]*>30,33 €<\/span> brut de plus par mois/.test(h), 'hausse : 12,51 − 12,31 et 1 897,35 − 1 867,02');
+  assert.ok(/<span[^>]*>22 768,20 €<\/span> brut, soit <span[^>]*>18 023,28 €<\/span> net/.test(h), 'douze mois');
+  assert.ok(/À mi-temps \(17 h 30 par semaine\) :<\/b> environ <span[^>]*>948,68 €<\/span>/.test(h), 'mi-temps');
+  // Le Smic horaire net du 1er décembre 2026 n\'est pas encore publié par Service-public.gouv.fr : la ligne n\'est pas écrite (30/11/2026).
+  assert.ok(!h.includes('Une heure de travail au Smic'), 'net par heure absent de la source');
+  assert.ok(/data-source="Calcul : 1 897,35 € moins 1 867,02 €, à partir des montants de Service-public\.gouv\.fr/.test(h), 'le calcul garde sa source');
   assert.equal(sansSource(h), 0, 'aucun chiffre sans source');
   // montant manquant : la ligne n'est pas écrite
   const E = JSON.parse(JSON.stringify(D.smic.en_vigueur)); delete E.horaire_net_indicatif;

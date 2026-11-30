@@ -1,23 +1,31 @@
 {
-  "_lisez_moi": "SOURCE UNIQUE des valeurs du Smic et de l'inflation (consigne 117 de Denis, 05/11/2026). Aucun autre fichier ne doit recopier un montant du Smic sans qu'il figure ici (test tests/smicSource.test.js). Valeurs relevées sur des pages officielles ouvertes le 2026-11-05. À revérifier : le Smic à chaque revalorisation (1er janvier, ou en cours d'année quand les prix montent d'au moins 2 %), l'inflation à chaque publication mensuelle de l'INSEE.",
-  "verifie_le": "2026-11-05",
+  "_lisez_moi": "SOURCE UNIQUE des valeurs du Smic et de l'inflation (consigne 117 de Denis, 05/11/2026). Aucun autre fichier ne doit recopier un montant du Smic sans qu'il figure ici (test tests/smicSource.test.js). Valeurs relevées sur des pages officielles ouvertes le 2026-11-05 (inflation) et le 2026-11-30 (Smic du 1er décembre 2026). À revérifier : le Smic à chaque revalorisation (1er janvier, ou en cours d'année quand les prix montent d'au moins 2 %), l'inflation à chaque publication mensuelle de l'INSEE. « premier_janvier » garde le Smic du 1er janvier de l'année : le cumul emploi-retraite et la RGDU s'y réfèrent même après une hausse en cours d'année (30/11/2026).",
+  "verifie_le": "2026-11-30",
   "smic": {
     "en_vigueur": {
-      "effet": "2026-06-01",
-      "horaire_brut": 12.31,
-      "mensuel_brut_35h": 1867.02,
-      "horaire_net_indicatif": 9.74,
-      "mensuel_net_indicatif": 1477.93,
-      "pourcentage": 2.41,
-      "annonce": "2026-05-18",
-      "decision": "2026-05-22",
-      "decision_libelle": "Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance, publié au Journal officiel du 22 mai 2026",
-      "declencheur": "Revalorisation automatique en cours d'année : les prix à la consommation ont augmenté d'au moins 2 % depuis la dernière revalorisation (seuil franchi le 13 mai 2026)."
+      "effet": "2026-12-01",
+      "horaire_brut": 12.51,
+      "mensuel_brut_35h": 1897.35,
+      "mensuel_net_indicatif": 1501.94,
+      "pourcentage": 1.6,
+      "minimum_garanti": 4.39,
+      "annonce": "2026-11-09",
+      "decision": "2026-11-25",
+      "decision_nature": "décret",
+      "decision_libelle": "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance, publié au Journal officiel du 26 novembre 2026",
+      "pourquoi_titre": "Pourquoi une hausse dès le 1er décembre ?",
+      "declencheur": "La hausse de chaque 1er janvier a été avancée d’un mois : annoncée le 9 novembre 2026 à la conférence sociale, elle s’applique dès le 1er décembre 2026. Elle tient compte de l’inflation prévue pour la fin de l’année, avec un « coup de pouce » décidé par le Gouvernement."
     },
     "precedent": {
+      "effet": "2026-06-01",
+      "horaire_brut": 12.31,
+      "horaire_brut_avant": 12.02,
+      "mensuel_brut_35h": 1867.02,
+      "mensuel_net_indicatif": 1477.93
+    },
+    "premier_janvier": {
       "effet": "2026-01-01",
       "horaire_brut": 12.02,
-      "horaire_brut_avant": 11.88,
       "mensuel_brut_35h": 1823.03
     },
     "regles_qui_gardent_la_valeur_du_1er_janvier": [
@@ -27,8 +35,9 @@
     ],
     "regle_revalorisation": "Le Smic est revalorisé chaque année au 1er janvier. En cours d'année, s'il y a une hausse d'au moins 2 % de l'indice des prix à la consommation depuis la dernière revalorisation, il est augmenté automatiquement dans les mêmes proportions. Le gouvernement peut aussi le relever à tout moment (« coup de pouce »).",
     "sources": [
-      { "nom": "Service-public.gouv.fr, fiche « Salaire minimum interprofessionnel de croissance (Smic) » (vérifiée par la page le 1er juin 2026)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" },
-      { "nom": "Service-public.gouv.fr, actualité « Le Smic va augmenter le 1er juin »", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18916" },
+      { "nom": "Service-public.gouv.fr, actualité « Quelle revalorisation pour le Smic à compter du 1er décembre ? » (26 novembre 2026)", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17008" },
+      { "nom": "Légifrance, décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987" },
+      { "nom": "Service-public.gouv.fr, fiche « Salaire minimum interprofessionnel de croissance (Smic) »", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" },
       { "nom": "Insee, Salaire minimum interprofessionnel de croissance (Smic)", "url": "https://www.insee.fr/fr/statistiques/1375188" }
     ]
   },

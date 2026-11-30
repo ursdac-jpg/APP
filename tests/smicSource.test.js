@@ -16,23 +16,31 @@ test('Smic : les montants mensuels sont cohérents avec les montants horaires (3
   assert.strictEqual(arrondi(S.precedent.horaire_brut * 35 * 52 / 12), S.precedent.mensuel_brut_35h);
 });
 
+// Le pourcentage est celui du texte officiel, parfois arrondi (décret du 25/11/2026 : « 1,6 % » pour 12,31 € vers 12,51 €, soit 1,62 %) : écart toléré de 0,05 point.
 test('Smic : le pourcentage de la dernière revalorisation correspond aux deux montants horaires', () => {
-  assert.strictEqual(arrondi((S.en_vigueur.horaire_brut / S.precedent.horaire_brut - 1) * 100), S.en_vigueur.pourcentage);
+  assert.ok(Math.abs(arrondi((S.en_vigueur.horaire_brut / S.precedent.horaire_brut - 1) * 100) - S.en_vigueur.pourcentage) <= 0.05);
 });
 
-test('Smic : dates lisibles, décision avant ou le jour de l\'effet, aucune date d\'effet future', () => {
+// Décision de Denis du 30/11/2026 : un montant déjà publié au Journal officiel peut être affiché jusqu\'à un mois avant sa date d\'effet (le Smic du 1er décembre 2026, mis en ligne le 30/11).
+test('Smic : dates lisibles, décision avant ou le jour de l\'effet, texte paru avant la vérification, effet au plus un mois après', () => {
   ['effet', 'annonce', 'decision'].forEach((k) => assert.match(S.en_vigueur[k], /^\d{4}-\d{2}-\d{2}$/, k));
   assert.match(S.precedent.effet, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(S.en_vigueur.decision <= S.en_vigueur.effet);
   assert.ok(S.precedent.effet < S.en_vigueur.effet);
-  assert.ok(S.en_vigueur.effet <= SOURCE.verifie_le, 'la date d\'effet ne peut pas dépasser la date de vérification');
+  assert.ok(S.en_vigueur.decision <= SOURCE.verifie_le, 'le texte officiel doit être paru avant la vérification');
+  const unMoisApres = new Date(SOURCE.verifie_le + 'T00:00:00Z'); unMoisApres.setUTCMonth(unMoisApres.getUTCMonth() + 1);
+  assert.ok(S.en_vigueur.effet <= unMoisApres.toISOString().slice(0, 10), 'la date d\'effet ne dépasse pas d\'un mois la date de vérification');
+  assert.match(S.premier_janvier.effet, /^\d{4}-01-01$/);
+  assert.ok(S.premier_janvier.effet <= S.precedent.effet);
 });
 
 test('Règles qui gardent le Smic du 1er janvier : les montants cités se déduisent du Smic du 1er janvier', () => {
   const texte = S.regles_qui_gardent_la_valeur_du_1er_janvier.join(' ');
-  assert.ok(texte.indexOf(fr(arrondi(S.precedent.horaire_brut * 1820 * 1.6 / 12))) !== -1, 'plafond du cumul (160 %)');
-  assert.ok(texte.indexOf(fr(arrondi(S.precedent.horaire_brut * 1820 / 3))) !== -1, 'tiers du Smic annuel');
-  assert.ok(texte.indexOf(fr(S.precedent.mensuel_brut_35h)) !== -1, 'Smic mensuel du 1er janvier');
+  const J = S.premier_janvier;
+  assert.strictEqual(arrondi(J.horaire_brut * 35 * 52 / 12), J.mensuel_brut_35h);
+  assert.ok(texte.indexOf(fr(arrondi(J.horaire_brut * 1820 * 1.6 / 12))) !== -1, 'plafond du cumul (160 %)');
+  assert.ok(texte.indexOf(fr(arrondi(J.horaire_brut * 1820 / 3))) !== -1, 'tiers du Smic annuel');
+  assert.ok(texte.indexOf(fr(J.mensuel_brut_35h)) !== -1, 'Smic mensuel du 1er janvier');
 });
 
 test('Inflation : valeurs plausibles, mois lisibles, prochaine publication après la dernière', () => {
@@ -46,7 +54,7 @@ test('Inflation : valeurs plausibles, mois lisibles, prochaine publication aprè
 });
 
 test('Aucun texte du Lexique ni des fiches ne cite un montant mensuel du Smic absent de la source', () => {
-  const connus = [fr(S.en_vigueur.mensuel_brut_35h), fr(S.precedent.mensuel_brut_35h)];
+  const connus = [fr(S.en_vigueur.mensuel_brut_35h), fr(S.precedent.mensuel_brut_35h), fr(S.premier_janvier.mensuel_brut_35h)];
   const fichiers = ['data/lexique.js', 'data/lexique-renvois-cadre.js'];
   const base = path.join(RACINE, 'modules/comprendre-le-cadre/contenu');
   fs.readdirSync(base).forEach((rayon) => {

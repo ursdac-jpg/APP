@@ -1,5 +1,12 @@
 [
  {
+  "id": "former-passeport-de-prevention-formations-securite",
+  "rayon": "former",
+  "titre": "Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail",
+  "date": "2026-11-30",
+  "ajoutee": "2026-11-23"
+ },
+ {
   "id": "accompagnement-clause-sociale-plie",
   "rayon": "accompagnement",
   "titre": "La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi",
@@ -297,13 +304,6 @@
   "id": "accompagnement-art-d-acceder-a-l-emploi",
   "rayon": "accompagnement",
   "titre": "L'Art d'accéder à l'emploi : un projet créatif en groupe, puis une rencontre avec des recruteurs",
-  "date": "2026-11-23",
-  "ajoutee": "2026-11-23"
- },
- {
-  "id": "former-passeport-de-prevention-formations-securite",
-  "rayon": "former",
-  "titre": "Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail",
   "date": "2026-11-23",
   "ajoutee": "2026-11-23"
  },

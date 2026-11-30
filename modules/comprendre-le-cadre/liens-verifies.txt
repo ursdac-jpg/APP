@@ -544,3 +544,4 @@ solidarites-aide-carburant-aides-a-domicile | https://solidarites.gouv.fr/vous-e
 economie-prime-coup-de-pouce-vehicules-electriques | https://www.economie.gouv.fr/particuliers/voyager-et-se-deplacer/achat-dun-vehicule-electrique-pouvez-vous-beneficier-de-la-prime-coup-de-pouce-vehicules-particuliers-electriques | 2026-11-27 | national
 service-public-actualite-a19043 | https://www.service-public.gouv.fr/particuliers/actualites/A19043 | 2026-11-27 | national
 mes-aides-reparer-vehicule-nouvelle-aquitaine | https://mes-aides.francetravail.fr/transport/reparer-votre-vehicule/nouvelle-aquitaine | 2026-11-27 | national
+passeport-prevention-deploiement-periode-transitoire | https://passeport-prevention.travail-emploi.gouv.fr/actualites/actualites-dans-le-deploiement-du-passeport-de-prevention | 2026-11-30 | national

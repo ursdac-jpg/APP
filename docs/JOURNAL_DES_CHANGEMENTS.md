@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-11-30 | Comprendre les chiffres | Smic du 1er décembre 2026 appliqué : 12,51 € de l'heure, 1 897,35 € brut par mois (décret du 25 novembre 2026), carte, Nouveautés et mot « Smic » du Lexique | fait le 2026-11-30
 2026-11-26 | Mon plan | Ouvert au public : depuis « Ce qui compte pour moi » et « Ma synthèse », un plan de quatre semaines préparé avec un assistant en ligne (petites actions, obstacles et réponse prévue, cases « Fait », impression, « Joindre à Ma synthèse »), avec sa ligne dans les Nouveautés | fait le 2026-11-26
 2026-11-25 | Bien utiliser l’IA, Explorer les métiers | Le film de présentation est maintenant sur la carte de chaque chemin, au même endroit dans les deux modules (les quatre tuiles de Bien utiliser l’IA ; avant les trois repères dans Explorer les métiers) ; le bouton du film reste lisible sur téléphone | à condenser
 2026-11-25 | Ce qui compte pour moi | Un film de présentation pour chacune des trois parties (Ce que j’aimerais, Ce qui compte, Ce que j’ai vécu), avec voix et sous-titres, placé sous le titre de la partie avant ses cartes ; rien n’est écrit ni enregistré dans les films | à condenser

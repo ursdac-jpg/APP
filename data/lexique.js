@@ -198,14 +198,15 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['salaire minimum', 'salaire minimum de croissance', 'hausse du Smic', 'revalorisation du Smic'],
     corps: "Le Smic (salaire minimum interprofessionnel de croissance) est le salaire horaire le plus bas qu'un employeur a le droit de verser à une personne salariée en France : en dessous, ce n'est pas légal. Il est revalorisé chaque année au début de janvier, et aussi en cours d'année quand les prix montent trop vite. Le montant le plus souvent cité est le Smic brut, avant le retrait des cotisations : le montant net, reçu sur le compte, est plus bas. Certaines règles, comme le cumul emploi-retraite ou la réduction des cotisations patronales (RGDU), gardent la valeur du Smic de janvier même après une hausse en cours d'année : la source officielle de chaque règle dit laquelle est retenue.",
     detailsAJour: {
-      verifieLe: '2026-11-05',
-      source: { nom: 'Service-public.gouv.fr, fiche « Salaire minimum interprofessionnel de croissance (Smic) » (vérifiée par la page le 1er juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2300' },
+      verifieLe: '2026-11-30',
+      source: { nom: 'Service-public.gouv.fr, actualité « Quelle revalorisation pour le Smic à compter du 1er décembre ? » (26 novembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A17008' },
       lignes: [
-        { libelle: 'Smic horaire brut', valeur: '12,31 € depuis le 1er juin 2026', categorie: 'montant', peutChanger: true },
-        { libelle: 'Smic mensuel brut (35 heures par semaine)', valeur: '1 867,02 €', categorie: 'montant', peutChanger: true },
-        { libelle: 'Smic mensuel net, à titre indicatif', valeur: '1 477,93 €', categorie: 'montant', peutChanger: true },
-        { libelle: 'Dernière revalorisation', valeur: '+ 2,41 % le 1er juin 2026 (arrêté du 22 mai 2026), automatique car les prix ont monté d\'au moins 2 %', categorie: 'pourcent', peutChanger: true },
-        { libelle: 'Avant cette hausse (1er janvier 2026)', valeur: '12,02 € de l\'heure, 1 823,03 € par mois brut', categorie: 'montant', peutChanger: true },
+        { libelle: 'Smic horaire brut', valeur: '12,51 € depuis le 1er décembre 2026', categorie: 'montant', peutChanger: true },
+        { libelle: 'Smic mensuel brut (35 heures par semaine)', valeur: '1 897,35 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Smic mensuel net, à titre indicatif', valeur: '1 501,94 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Dernière revalorisation', valeur: '+ 1,6 % le 1er décembre 2026 (décret du 25 novembre 2026) : la hausse de janvier avancée d\'un mois, avec un coup de pouce', categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Avant cette hausse (1er juin 2026)', valeur: '12,31 € de l\'heure, 1 867,02 € par mois brut', categorie: 'montant', peutChanger: true },
+        { libelle: 'Smic du 1er janvier 2026', valeur: '12,02 € de l\'heure, 1 823,03 € par mois brut', categorie: 'montant', peutChanger: true },
         { libelle: 'Règles qui gardent le Smic de janvier', valeur: 'cumul emploi-retraite, RGDU', categorie: 'seuil', peutChanger: true }
       ],
       phraseGenerale: "Le Smic est le salaire horaire minimum légal en France. Il est revalorisé au moins une fois par an, et en cours d'année quand les prix montent trop vite. Son montant change régulièrement : consultez la source officielle."

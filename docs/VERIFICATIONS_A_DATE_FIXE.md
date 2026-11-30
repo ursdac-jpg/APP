@@ -24,9 +24,9 @@ Ce que fait l'application sans intervention : à la date `prochaine_publication`
 
 | Prochaine échéance | Pourquoi |
 |---|---|
-| 2026-12-01 | Hausse de 1,6 % (décret n° 2026-1082 paru le 26/11/2026, relu le 27/11/2026) : appliquer 12,51 euros de l'heure et 1 897,35 euros par mois ce jour-là, pas avant (décision de Denis du 27/11/2026) |
+| 2026-12-01 | FAIT le 2026-11-30 (un jour plus tôt, à la demande de Denis) : hausse de 1,6 % (décret n° 2026-1082 paru le 26/11/2026), 12,51 euros de l'heure et 1 897,35 euros par mois appliqués |
 | 2027-01-01 | Revalorisation annuelle : à revérifier dès l'annonce (décembre 2026) |
-| 2027-05-05 | Limite : six mois après la vérification du 2026-11-05, l'application retire le montant si rien n'a été revérifié |
+| 2027-05-30 | Limite : six mois après la vérification du 2026-11-30, l'application retire le montant si rien n'a été revérifié |
 | Si les prix montent de 2 % ou plus | Revalorisation automatique en cours d'année : à revérifier dès l'annonce |
 
 À faire à chaque échéance :

@@ -12,8 +12,8 @@ test('Péremption : le Smic reste affiché six mois, l\'inflation jusqu\'à la p
   assert.deepEqual(M._comprendreLesChiffresSmicEtat(D, '2026-11-05'), { smicAJour: true, inflationAJour: true });
   assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-01-05').inflationAJour, false);
   assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-01-04').inflationAJour, true);
-  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-05-04').smicAJour, true);
-  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-05-05').smicAJour, false);
+  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-05-29').smicAJour, true);
+  assert.equal(M._comprendreLesChiffresSmicEtat(D, '2027-05-30').smicAJour, false);
 });
 
 test('Formatage : virgule, espace insécable, jamais de point', () => {
@@ -33,10 +33,11 @@ test('Cartes : chaque chiffre porte sa source, aucun tiret long, le vieux chiffr
     assert.equal(chiffres.length, sources.length);
     assert.ok(!/[\u2013\u2014]/.test(h));
   });
-  assert.ok(smic.includes('12,31\u00a0€') && smic.includes('1\u00a0867,02\u00a0€') && smic.includes('2,41\u00a0%'));
+  assert.ok(smic.includes('12,51\u00a0€') && smic.includes('1\u00a0897,35\u00a0€') && smic.includes('1,60\u00a0%'));
+  assert.ok(smic.includes('décret publié au Journal officiel') && smic.includes('Pourquoi une hausse dès le 1er décembre ?') && smic.includes('gardent le Smic du 1er janvier 2026'));
   assert.ok(infl.includes('2,9\u00a0%'), 'estimation provisoire de novembre (Insee, 27 novembre 2026)');
   const vieux = M._comprendreLesChiffresRenduCarteSmic(D, { smicAJour: false, inflationAJour: false });
-  assert.ok(!vieux.includes('12,31') && vieux.includes('comprendre-les-chiffres-indic-absent') && vieux.includes('Ouvrir la page'));
+  assert.ok(!vieux.includes('12,51') && vieux.includes('comprendre-les-chiffres-indic-absent') && vieux.includes('Ouvrir la page'));
   const vieuxI = M._comprendreLesChiffresRenduCarteInflation(D, { smicAJour: false, inflationAJour: false });
   assert.ok(!vieuxI.includes('2,9') && vieuxI.includes('Un nouveau chiffre est paru'));
 });

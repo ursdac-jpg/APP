@@ -748,7 +748,7 @@ function _comprendreLesChiffresSmicLecture(E, P, verifPhrase) {
 }
 
 function _comprendreLesChiffresRenduCarteSmic(D, etat) {
-  var S = D.smic, E = S.en_vigueur, P = S.precedent;
+  var S = D.smic, E = S.en_vigueur, P = S.precedent, J = S.premier_janvier || P;   // J : le Smic du 1er janvier, gardé par le cumul emploi-retraite et la RGDU (30/11/2026)
   var enClair = _comprendreLesChiffresSmicMoisEnClair;
   var corps = '<p class="comprendre-les-chiffres-indic-q">Combien vaut le Smic aujourd’hui ?</p>';
   var src0 = S.sources[0];
@@ -769,13 +769,13 @@ function _comprendreLesChiffresRenduCarteSmic(D, etat) {
   corps += '<p class="comprendre-les-chiffres-compare"><b>Avant le ' + enClair(E.effet).replace(/ \d{4}$/, '') + ' :</b> ' +
     _comprendreLesChiffresSmicChiffre(_comprendreLesChiffresFormatEuros(P.horaire_brut), 'Service-public.gouv.fr, Smic horaire brut du ' + enClair(P.effet) + ' - ' + verifPhrase) + ' de l’heure &nbsp;&bull;&nbsp; ' +
     _comprendreLesChiffresSmicChiffre(_comprendreLesChiffresFormatEuros(P.mensuel_brut_35h), 'Service-public.gouv.fr, Smic mensuel brut du ' + enClair(P.effet) + ' - ' + verifPhrase) + ' par mois</p>';
-  corps += '<p class="comprendre-les-chiffres-compare"><b>Décidé le :</b> ' + enClair(E.decision) + ' (arrêté publié au Journal officiel)</p>';
+  corps += '<p class="comprendre-les-chiffres-compare"><b>Décidé le :</b> ' + enClair(E.decision) + ' (' + _comprendreLesChiffresEchappe(E.decision_nature || 'arrêté') + ' publié au Journal officiel)</p>';
   corps += _comprendreLesChiffresSmicLecture(E, P, verifPhrase);
-  corps += '<details class="comprendre-les-chiffres-depli"><summary><span class="comprendre-les-chiffres-depli-titre">Pourquoi une hausse en cours d’année ?</span>' +
+  corps += '<details class="comprendre-les-chiffres-depli"><summary><span class="comprendre-les-chiffres-depli-titre">' + _comprendreLesChiffresEchappe(E.pourquoi_titre || 'Pourquoi une hausse en cours d’année ?') + '</span>' +
     '<span class="comprendre-les-chiffres-depli-clic">Cliquez pour ouvrir</span></summary>' +
     '<div class="comprendre-les-chiffres-depli-corps">' +
     '<p class="comprendre-les-chiffres-compare mb-1">' + _comprendreLesChiffresEchappe(E.declencheur) + '</p>' +
-    '<p class="comprendre-les-chiffres-compare mb-0">Le cumul emploi-retraite et la réduction des cotisations patronales (RGDU) gardent le Smic du ' + enClair(P.effet) + '.</p>' +
+    '<p class="comprendre-les-chiffres-compare mb-0">Le cumul emploi-retraite et la réduction des cotisations patronales (RGDU) gardent le Smic du ' + enClair(J.effet) + '.</p>' +
     '</div></details>';
   corps += _comprendreLesChiffresSmicSourceLigne('D’après Service-public.gouv.fr', src0, 'vérifié le ' + verifie);
   return '<div class="comprendre-les-chiffres-indic" id="carte-smic">' + corps + '</div>';
