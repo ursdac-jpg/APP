@@ -7251,3 +7251,4 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 
 /* Accueil : la ligne de film « chercher depuis l'accueil » (consigne 701), centrée sous la barre de recherche, à la largeur de la barre. */
 .accueil-geste-recherche { max-width: 46rem; margin: .4rem auto 0; }
+.nv-geste-video { max-width: 46rem; margin: .4rem auto .8rem; }

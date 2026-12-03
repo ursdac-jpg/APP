@@ -79,6 +79,7 @@
     'disquette': { fichier: 'videos/pilotes/disquette.mp4', libelle: 'Voir à quoi sert la disquette', duree: '23 s' },
     'projet': { fichier: 'videos/gestes/projet.mp4', libelle: 'Voir comment remplir cette page', duree: '28 s' },
     'chercher-accueil': { fichier: 'videos/gestes/chercher-accueil.mp4', libelle: 'Voir comment chercher depuis l’accueil', duree: '25 s' },
+    'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'Voir comment fonctionnent les nouveautés et leurs filtres', duree: '44 s' },
     'main-ctrl': { fichier: 'videos/gestes/main-ctrl.mp4', libelle: 'Voir comment copier et coller à la main', duree: '29 s' }
   };
   var LIBELLE_PAR_DEFAUT = 'Voir la présentation en vidéo';

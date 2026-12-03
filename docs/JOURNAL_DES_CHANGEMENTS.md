@@ -649,3 +649,4 @@
 2026-12-03 | Coller la réponse | Quand vous choisissez de coller vous-même la réponse de l’assistant, une petite ligne « Voir comment copier et coller à la main » montre les touches Ctrl + A, Ctrl + C puis Ctrl + V, avec les touches affichées à l’écran.
 2026-12-03 | Introduction | La page et le diaporama de l’Introduction présentent maintenant les deux repères (temps à prévoir et autonomie), avec la même légende que les pages de module. Les images de l’accueil et des onze pages de module sont refaites, telles que le public les voit.
 2026-12-03 | Introduction | La page « La vidéo de présentation » utilise le lecteur commun (vignette, frise des passages, résumé) ; film refait avec la voix des autres vidéos (4 min 34 s) et ancien fichier de sous-titres retiré.
+2026-12-03 | Nouveautés | Sous le titre de la page, une ligne « Voir comment fonctionnent les nouveautés et leurs filtres » ouvre un film de 44 secondes : le bouton, les quatre parties et les filtres.

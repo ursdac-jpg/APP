@@ -732,6 +732,7 @@ function pageNouveautes() {
   _nvEntree = _nvEntree === 'choix' ? 'choix' : nvEntreeValide(_nvEntree);
   app.innerHTML = '<div class="page-catalogue-contenu nv-page">' +
     '<div class="text-center"><h1><i class="bi bi-megaphone" aria-hidden="true"></i> Nouveautés</h1></div>' +
+    (typeof htmlVideoGeste === 'function' ? '<div class="nv-geste-video">' + htmlVideoGeste('nouveautes') + '</div>' : '') +
     _nvEntreesHtml() + '<h2 class="nv-titre-entree" id="nvTitreEntree" hidden></h2><div id="nvPanneau" role="tabpanel"></div></div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null) + '</div>';
   if (typeof remonterDefinirCible === 'function') { remonterDefinirCible('.nv-filtres', '#nvPlier'); }

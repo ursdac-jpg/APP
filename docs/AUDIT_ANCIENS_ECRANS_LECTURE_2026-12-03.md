@@ -48,3 +48,31 @@ Les six cartes de création d'une fiche (collecte, rédaction, relecture, ajout 
 
 - Le digest du mois (fichier Markdown du balayage) sert-il encore à quelque chose ? Sinon G6 se réduit à la cohérence.
 - Le détail par fiche dans « Ma base » (colonne de contrôle) vous est-il utile au quotidien ? Sinon G4 est abandonnée.
+
+## Mise à jour du 03/12/2026 : fonctions reprises dans l'onglet (rien n'est encore retiré)
+
+Principe tenu : **aucune règle n'a été recopiée**. L'onglet « Travailler avec Claude » appelle désormais les MÊMES fonctions que les anciens écrans (`lireVeilleRapide`, `lireControle`, `balCalculerCouverture`, `coherenceBalayage`, `preuveBlocLot`), paramétrées pour lire le texte enregistré d'une carte. Les messages à copier viennent déjà des mêmes constructeurs que l'ancien chemin (`assemblerVeilleRapide`, `assemblerBalayage`, `texteControle`) : la rédaction des demandes aux assistants est identique, à condition de ne jamais retirer ces constructeurs.
+
+| # | Reprise | État |
+|---|---|---|
+| G1 | « Retrouver les passages » sur la veille de la semaine, chaque rayon et chaque message du balayage | FAIT, essayé en vrai (trois passages inventés : correctement signalés « contredits », fiche « à jour » rétrogradée en « à vérifier à la main ») |
+| G2 | Fiches publiées à lire sous chaque signal | FAIT (carte identique à l'ancien écran, 12 414 signes de part et d'autre sur la vraie veille du 23/11/2026) |
+| G3 | Confirmé par les deux assistants / vu par un seul | FAIT (même lecture) |
+| G4 | État par fiche (alimente « Ma base »), rapport incomplet, fiches à regarder, nouveaux sujets, boutons « Préparer la mise à jour » et « Retirer cette fiche » | FAIT : l'état par fiche est enregistré comme avant, SANS écrire de date de passage (seul « Terminé » en écrit) ; bouton « Copier le message pour les fiches manquantes » |
+| G5 | Couverture du balayage, domaine par domaine (pages ouvertes, « rien trouvé » avec trop peu de pages), plus la reprise des domaines non couverts déjà présente | FAIT |
+| G6 | Cohérence du balayage | FAIT (11 points repérés sur la vraie réponse, comme l'ancien écran) ; **digest Markdown du balayage : non repris, décision de Denis attendue** |
+
+Comparaison ancien et nouveau écran, sur le même texte réel : cartes de signaux identiques ; rapport de rayon identique, sauf les deux écarts voulus (bouton de reprise propre à l'onglet, pas de bloc « Et maintenant ? » ni de liste des sites non lus, déjà montrée plus bas par l'onglet) ; balayage identique, sauf « Relisez le digest ci-dessous » qui n'a plus de sens.
+
+### Reste avant tout retrait
+
+1. Essai réel par Denis, sur une vraie veille, de la « Lecture par l'outil » de l'onglet.
+2. Décision sur le digest du balayage et la colonne de contrôle de « Ma base » (questions plus haut).
+3. Retirer écran par écran, un commit chacun, en gardant les constructeurs de messages et les fonctions de lecture désormais partagées avec l'onglet.
+
+## Décisions de Denis du 03/12/2026
+
+- **Digest Markdown du balayage : inutile.** Il ne sera pas repris dans l'onglet (G6 réduit à la cohérence, déjà reprise).
+- **Colonne de contrôle de « Ma base » : inutile.** Elle pourra disparaître avec les anciens écrans.
+- **À vérifier avant le retrait** : l'état par fiche (`_controle.rayons[x].parId`) n'alimente pas seulement cette colonne. Il alimente aussi le bloc « En attente de traitement » de l'accueil guidé (`fichesEnAttente`), le détail d'une fiche et les boutons « Préparer la mise à jour » (`traiter`). Avant de retirer quoi que ce soit : regarder ce que montre réellement ce bloc de l'accueil, et demander à Denis s'il le garde.
+- Le retrait attend toujours l'essai réel de Denis sur une vraie veille.
