@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  Maquette (01/12/2026, consigne 659) : « Candidature express », page « Vos documents », onglet CV : le rectangle des coordonnées devient un petit résumé.
+  Statut : PROPOSITION, rien n'est codé. Les données sont INVENTÉES.
+  Aujourd'hui : un grand rectangle saumon, avec tout le formulaire, dès que des coordonnées ont été reprises ; il disparaît entièrement après « Enregistrer mon identité ».
+  La maquette montre, au choix (boutons en haut) :
+   - 4 situations de départ : tout est repris / la ville et le code postal manquent / aucune coordonnée (corps du CV seul) / (le formulaire ouvert depuis « Modifier ») ;
+   - le résumé : les six informations qui seront sur le CV, rien d'autre ;
+   - « Modifier » ou « Compléter » : le grand rectangle actuel, avec ses champs ;
+   - après « Enregistrer mon identité » : DEUX comportements à comparer (le résumé reste en place / la rubrique disparaît comme aujourd'hui).
+  Les contrôles sont câblés. Ouverture : http://localhost:8123/docs/MAQUETTE_COORDONNEES_CANDIDATURE_EXPRESS_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Coordonnées de la candidature express</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--bg-page, #f0f4fa); }
+  [hidden] { display: none !important; }
+  .mq-barre { position: sticky; top: 0; z-index: 30; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-barre .mq-groupe { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+  .mq-barre .btn.actif { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; }
+  .mq-page { max-width: 900px; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  .mq-carte { border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .mq-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px); background: var(--text-strong); color: var(--bg-card); padding: .6rem 1rem; border-radius: 10px; }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  .mq-q li { margin-bottom: .6rem; }
+  /* Le résumé proposé */
+  .mq-resume { border: 1px solid var(--border-strong); border-left: 4px solid var(--success-strong); border-radius: 12px; background: var(--bg-card); padding: .7rem 1rem; margin-bottom: 1rem; }
+  .mq-resume--manque { border-left-color: var(--warning-strong); background: var(--warning-bg-subtle); }
+  .mq-resume h3 { font-size: 1rem; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-resume dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem 1rem; margin: 0; font-size: .95rem; }
+  @media (max-width: 640px) { .mq-resume dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mq-resume dt { font-size: .78rem; font-weight: 600; color: var(--text-muted, inherit); margin: 0; }
+  .mq-resume dd { margin: 0; overflow-wrap: anywhere; }
+  .mq-resume dd.vide { color: var(--warning-strong); font-weight: 700; }
+  .mq-resume .mq-actions { margin-top: .7rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-ok { color: var(--success-strong); font-weight: 700; }
+  .mq-disparu { border: 2px dashed var(--border-strong); border-radius: 10px; padding: .5rem .8rem; font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-lightning-charge"></i> Maquette : coordonnées</span>
+  <span class="mq-groupe"><small>Situation :</small>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-sit="complet">Tout est repris</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-sit="partiel">Ville et code postal manquent</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-sit="vide">Aucune coordonnée</button></span>
+  <span class="mq-groupe"><small>Après « Enregistrer » :</small>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-apres="reste">Le résumé reste</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-apres="disparait">La rubrique disparaît</button></span>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button>
+</div>
+
+<div class="mq-page cma-parcours">
+  <div class="mq-avertissement"><strong>PROPOSITION, rien n'est codé.</strong> Choisissez une situation et un comportement « après l'enregistrement » dans la barre du haut, puis essayez « Modifier » ou « Compléter », corrigez un champ, et « Enregistrer mon identité ». Seul l'onglet « Voir mon CV » est concerné : sur la lettre à nombre de caractères, aucune coordonnée n'est utile (elle est déjà sans adresse ni date).</div>
+
+  <div class="text-center"><h1><i class="bi bi-lightning-charge"></i> Candidature express</h1></div>
+  <div class="cv-section"><div class="cma-onglets" role="tablist" aria-label="Vos documents">
+    <button type="button" class="cma-onglet" role="tab" aria-selected="true"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir mon CV</button>
+    <button type="button" class="cma-onglet" role="tab" aria-selected="false"><i class="bi bi-envelope-paper" aria-hidden="true"></i> Voir ma lettre</button></div></div>
+
+  <div id="zoneCoordonnees"></div>
+
+  <div class="mq-carte"><p class="mb-0"><strong>Ce module travaille la forme, pas le fond.</strong> Pour une correction plus profonde (des compétences, du contenu, un manque à combler), retournez voir votre assistant [...] <span class="text-muted">(la suite de la page ne change pas : modèles de CV, « Importer une autre réponse de l’assistant », « Corriger à la main »)</span></p></div>
+
+  <div class="mq-q">
+    <strong>Ce que la maquette propose, et mon avis</strong>
+    <ol class="mb-0 mt-2">
+      <li><strong>Un résumé de six informations</strong> (nom, prénom, téléphone, e-mail, code postal, ville), comme sur le CV. Si elles sont toutes là, la personne n'a rien à faire : pas de bouton à cliquer pour continuer.</li>
+      <li><strong>Une information manque (ville, code postal...)</strong> : le résumé la montre en orange, « à compléter », et le bouton devient « Compléter mes coordonnées ». Rien ne bloque la suite (comme aujourd'hui pour le CV).</li>
+      <li><strong>Plus rien du tout (corps du CV seul)</strong> : on n'invente rien ; le grand rectangle apparaît d'emblée, ouvert, avec les cadres orange à remplir.</li>
+      <li><strong>Après « Enregistrer mon identité », je recommande que le résumé reste en place</strong> (avec « Vos coordonnées sont enregistrées » et « Modifier »). La personne voit tout de suite ce qu'elle vient de corriger, et sait que c'est pris en compte. Si la rubrique disparaît entièrement (comportement actuel), elle n'a plus aucune trace de ce qui sera sur son CV. Coût : une petite carte de plus, une fois les coordonnées justes.</li>
+      <li><strong>L'adresse postale et le lien</strong> n'apparaissent pas dans le résumé (strict minimum demandé) ; ils restent dans le grand rectangle, derrière « Modifier ».</li>
+    </ol>
+  </div>
+</div>
+<div class="mq-toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var SIT = {
+    complet: { prenom: 'Camille', nom: 'Martin', tel: '06.12.34.56.78', email: 'camille.martin@exemple.fr', cp: '87000', ville: 'Limoges', adresse: '', lien: '' },
+    partiel: { prenom: 'Camille', nom: 'Martin', tel: '06.12.34.56.78', email: 'camille.martin@exemple.fr', cp: '', ville: '', adresse: '', lien: '' },
+    vide: { prenom: '', nom: '', tel: '', email: '', cp: '', ville: '', adresse: '', lien: '' }
+  };
+  var etat = { sit: 'complet', apres: 'reste', id: null, mode: 'resume', enregistre: false };
+  function q(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var tt; function toast(t) { var x = q('toast'); x.textContent = t; x.hidden = false; clearTimeout(tt); tt = setTimeout(function () { x.hidden = true; }, 3000); }
+  function minimumOk(i) { return !!(i.prenom && i.nom && (i.tel || i.email)); }
+  function sixOk(i) { return !!(i.prenom && i.nom && i.tel && i.email && i.cp && i.ville); }
+
+  function demarrer(sit) {
+    etat.sit = sit; etat.id = JSON.parse(JSON.stringify(SIT[sit])); etat.enregistre = false;
+    etat.mode = minimumOk(etat.id) ? 'resume' : 'formulaire';
+    rendre();
+  }
+
+  function resume() {
+    var i = etat.id, tout = sixOk(i);
+    var champ = function (lib, val) { return '<div><dt>' + lib + '</dt><dd class="' + (val ? '' : 'vide') + '">' + (val ? esc(val) : 'à compléter') + '</dd></div>'; };
+    var titre = etat.enregistre
+      ? '<span class="mq-ok">&#10003;</span> Vos coordonnées sont enregistrées'
+      : (tout ? '<span class="mq-ok">&#10003;</span> Voici vos coordonnées, telles qu’elles apparaîtront sur le CV' : '<span aria-hidden="true">&#9888;&#65039;</span> Il manque une information sur vos coordonnées');
+    var aide = tout ? '<span class="small text-muted">Elles sont justes ? Vous n’avez rien à faire. Sinon :</span>' : '<span class="small">Complétez-les pour qu’elles apparaissent sur le CV.</span>';
+    return '<div class="mq-resume' + (tout ? '' : ' mq-resume--manque') + '" id="mqResume"><h3>' + titre + '</h3>' +
+      '<dl>' + champ('Nom', i.nom) + champ('Prénom', i.prenom) + champ('Téléphone', i.tel) + champ('E-mail', i.email) + champ('Code postal', i.cp) + champ('Ville', i.ville) + '</dl>' +
+      '<div class="mq-actions">' + (etat.enregistre ? '' : aide + ' ') +
+      '<button type="button" class="btn btn-sm ' + (tout ? 'btn-outline-secondary' : 'btn-primary') + '" id="mqModifier">' + (tout ? 'Modifier' : '&#8594; Compléter mes coordonnées') + '</button></div></div>';
+  }
+
+  function formulaire() {
+    var i = etat.id;
+    var f = function (id, lib, val, cls, col, extra) { return '<div class="' + col + '"><label class="form-label small fw-semibold mb-1" for="' + id + '">' + lib + '</label><input type="text" class="form-control form-control-sm ' + cls + '" id="' + id + '" value="' + esc(val) + '"' + (extra || '') + '></div>'; };
+    var titre = minimumOk(i) ? 'Vérifiez et corrigez vos coordonnées.' : 'Il manque vos coordonnées.';
+    var texte = minimumOk(i) ? 'Corrigez ce qui doit l’être, puis enregistrez.' : 'Vous n’avez peut-être copié que le corps de votre CV : l’application ne peut pas les inventer. Remplissez les cadres orange.';
+    return '<div class="cv-section" id="mqRectangle" style="border-left:3px solid var(--warning-border);background:var(--warning-bg-subtle);">' +
+      '<p class="mb-2" style="color:var(--warning-strong);"><strong>&#9888;&#65039; ' + titre + '</strong> ' + texte + '</p>' +
+      '<div class="d-flex flex-wrap gap-2 mb-2"><span class="jeton jeton--radio jeton--compact">Madame</span><span class="jeton jeton--radio jeton--compact">Monsieur</span><span class="jeton jeton--radio jeton--compact is-actif">Ne pas préciser</span></div>' +
+      '<p class="small text-muted mb-2">&#128274; Votre nom, votre adresse et vos coordonnées ne sont jamais transmis à l’assistant.</p>' +
+      '<div class="bandeau-champs-orange">Les cadres orange sont à remplir.</div>' +
+      '<div class="row g-2 align-items-end mt-1">' + f('fPrenom', 'Prénom', i.prenom, 'champ-a-completer', 'col-12 col-md-6') + f('fNom', 'Nom', i.nom, 'champ-a-completer', 'col-12 col-md-6') + '</div>' +
+      '<div class="row g-2 mt-1">' + f('fTel', 'Téléphone', i.tel, 'champ-a-completer', 'col-12 col-md-6', ' inputmode="tel"') + f('fEmail', 'E-mail', i.email, 'champ-a-completer', 'col-12 col-md-6') + '</div>' +
+      '<div class="row g-2 mt-1">' + f('fAdresse', 'Adresse postale', i.adresse, 'champ-optionnel', 'col-12 col-md-6') + f('fCp', 'Code postal', i.cp, 'champ-a-completer', 'col-5 col-md-2', ' maxlength="5" inputmode="numeric"') + f('fVille', 'Ville', i.ville, 'champ-a-completer', 'col-7 col-md-4') + '</div>' +
+      '<div class="row g-2 mt-1">' + f('fLien', 'Lien LinkedIn ou site personnel', i.lien, 'champ-optionnel', 'col-12') + '</div>' +
+      '<p class="small text-muted mt-1 mb-0">Sur un CV, le code postal et la ville suffisent. L’adresse précise n’est plus attendue ; ne la renseignez que si c’est utile.</p>' +
+      '<button type="button" class="btn btn-primary btn-sm mt-2" id="mqEnregistrer"' + (minimumOk(i) ? '' : ' disabled') + '>&#128190; Enregistrer mon identité</button>' +
+      (minimumOk(i) ? '' : '<p class="small text-muted mt-1 mb-0" id="mqMini">Renseignez au moins le prénom, le nom et un moyen de contact (téléphone ou courriel).</p>') + '</div>';
+  }
+
+  function rendre() {
+    var z = q('zoneCoordonnees');
+    var h;
+    if (etat.mode === 'formulaire') { h = formulaire(); }
+    else if (etat.enregistre && etat.apres === 'disparait') { h = '<div class="mq-disparu"><strong>(Comportement actuel : la rubrique a disparu.)</strong> La personne ne voit plus rien de ce qu’elle vient d’enregistrer.</div>'; }
+    else { h = resume(); }
+    z.innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sit]'), function (b) { b.classList.toggle('actif', b.getAttribute('data-sit') === etat.sit); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-apres]'), function (b) { b.classList.toggle('actif', b.getAttribute('data-apres') === etat.apres); });
+    var m = q('mqModifier'); if (m) { m.addEventListener('click', function () { etat.mode = 'formulaire'; etat.enregistre = false; rendre(); }); }
+    var cles = { fPrenom: 'prenom', fNom: 'nom', fTel: 'tel', fEmail: 'email', fCp: 'cp', fVille: 'ville', fAdresse: 'adresse', fLien: 'lien' };
+    Object.keys(cles).forEach(function (id) {
+      var el = q(id); if (!el) { return; }
+      el.addEventListener('input', function () {
+        if (id === 'fCp') { el.value = el.value.replace(/[^0-9]/g, '').slice(0, 5); }
+        etat.id[cles[id]] = el.value;
+        var b = q('mqEnregistrer'); if (b) { b.disabled = !minimumOk(etat.id); var mi = q('mqMini'); if (mi) { mi.hidden = minimumOk(etat.id); } }
+      });
+    });
+    var e = q('mqEnregistrer'); if (e) { e.addEventListener('click', function () { etat.enregistre = true; etat.mode = 'resume'; toast('Identité enregistrée.'); rendre(); }); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sit]'), function (b) { b.addEventListener('click', function () { demarrer(b.getAttribute('data-sit')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-apres]'), function (b) { b.addEventListener('click', function () { etat.apres = b.getAttribute('data-apres'); rendre(); }); });
+  q('mqTheme').addEventListener('click', function () { var s = document.documentElement.getAttribute('data-theme') === 'sombre'; if (s) { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); } });
+  demarrer('complet');
+})();
+</script>
+</body>
+</html>

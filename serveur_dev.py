@@ -34,7 +34,53 @@ MOTIF_NOM = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$')
 class GestionnaireSansCache(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-cache')
+        # Annonce les « plages d'octets » : sans cela, le navigateur ne sait pas se placer à un instant d'une vidéo
+        # (curseur de lecture, boutons « Voir ce passage ») et repart du début. Les hébergeurs habituels le font déjà.
+        self.send_header('Accept-Ranges', 'bytes')
         super().end_headers()
+
+    def send_head(self):
+        """Comme le serveur standard, mais répond aux demandes de plage d'octets (en-tête Range, réponse 206)."""
+        entete = self.headers.get('Range')
+        chemin = self.translate_path(self.path)
+        self._octets_a_envoyer = None
+        if not entete or not os.path.isfile(chemin):
+            return super().send_head()
+        m = re.match(r'^bytes=(\d*)-(\d*)$', entete.strip())
+        if not m or (m.group(1) == '' and m.group(2) == ''):
+            return super().send_head()
+        taille = os.path.getsize(chemin)
+        if m.group(1) == '':
+            debut, fin = max(0, taille - int(m.group(2))), taille - 1
+        else:
+            debut = int(m.group(1))
+            fin = min(int(m.group(2)), taille - 1) if m.group(2) else taille - 1
+        if debut >= taille or debut > fin:
+            self.send_response(416)
+            self.send_header('Content-Range', 'bytes */' + str(taille))
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return None
+        fichier = open(chemin, 'rb')
+        fichier.seek(debut)
+        self._octets_a_envoyer = fin - debut + 1
+        self.send_response(206)
+        self.send_header('Content-Type', self.guess_type(chemin))
+        self.send_header('Content-Range', 'bytes %d-%d/%d' % (debut, fin, taille))
+        self.send_header('Content-Length', str(self._octets_a_envoyer))
+        self.end_headers()
+        return fichier
+
+    def copyfile(self, source, destination):
+        reste = getattr(self, '_octets_a_envoyer', None)
+        if reste is None:
+            return super().copyfile(source, destination)
+        while reste > 0:
+            bloc = source.read(min(65536, reste))
+            if not bloc:
+                break
+            destination.write(bloc)
+            reste -= len(bloc)
 
     def _repondre(self, code, texte):
         corps = texte.encode('utf-8')

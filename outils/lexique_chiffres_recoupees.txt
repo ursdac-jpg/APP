@@ -1,0 +1,88 @@
+# Fiches du Lexique dont les chiffres ont été recoupés par Claude (réponses de deux assistants en ligne, pages officielles lues, valeurs corrigées au besoin).
+# L'outil de veille propose de cocher ces fiches d'un coup pour dater leurs chiffres. Un identifiant par ligne. Ajouter les fiches d'un lot seulement après son recoupement.
+# Lot 1 (01/12/2026)
+rsa
+prime-activite
+cpf-plafonds-2026
+acre
+arret-de-travail-indemnites-journalieres
+accident-travail-maladie-professionnelle
+aide-a-la-mobilite
+surendettement
+# Lot 2 (01/12/2026)
+francetravail-missionlocale-capemploi
+aide-carburant-grands-rouleurs
+credit-conso-nouvelles-regles-2026
+aides-garde-enfants
+proche-aidant
+conge-maternite-paternite
+mobilite-internationale
+travail-de-nuit
+# Lot 3 (01/12/2026)
+bprea
+dnja
+fondation-2eme-chance
+csp
+desert-medical
+conseil-de-prud-hommes
+foyer-jeunes-travailleurs
+visite-de-reprise
+# Lot 4 (01/12/2026)
+demandeur-emploi-longue-duree
+neet
+ecole-2e-chance
+epide
+ecole-de-production
+service-civique
+obligation-de-formation
+psad
+# Lot 5 (01/12/2026)
+cumul-emploi-retraite
+suspension-reforme-retraites-2026
+entretien-information-retraite
+diplomes-de-francais
+cape
+fonds-d-aide-aux-jeunes
+indemnite-legale-de-licenciement
+# Lot 6 (01/12/2026), relus sur les pages officielles pendant le contrôle des fiches liées (consigne 667)
+maprimerenov
+maprimeadapt
+prets-action-logement-salaries
+naturalisation-par-decret
+plafond-securite-sociale
+interim
+periode-essai
+rupture-conventionnelle
+homologation-rupture-conventionnelle
+mobili-jeune
+microcredit-personnel
+prime-carburant-exoneration
+cmg
+frr
+asf
+france-services-agriculture
+# Lot 6 (01/12/2026)
+cpf
+abandon-de-poste
+emploi-franc
+erip
+saisie-sur-salaire
+radiation
+inscription-automatique-france-travail-2025
+defaillance-entreprise
+# Lot 7 (01/12/2026)
+guichet-unique-entreprises
+contrat-d-engagement
+index-egalite-professionnelle
+complementaire-sante-collective
+delegue-syndical
+visite-d-information-et-de-prevention
+attestation-de-demande-d-asile
+examen-civique
+# Lot 8 (01/12/2026)
+liberation-sous-contrainte
+contrat-emploi-penitentiaire
+prescription-delai
+commandement-de-payer
+permis-a-1-euro-par-jour
+taux-d-emploi

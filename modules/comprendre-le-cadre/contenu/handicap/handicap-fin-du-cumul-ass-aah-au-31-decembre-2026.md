@@ -15,7 +15,8 @@ lexique:
     definition: "allocation aux adultes handicapés : un revenu minimum versé aux personnes en situation de handicap qui ont de faibles ressources"
   - terme: "actualisation mensuelle"
     definition: "la déclaration que l'on fait chaque mois à France Travail pour continuer à être indemnisé"
-voir_aussi_lexique: []
+voir_aussi_lexique:
+  - aah
 sources:
   - service-public-aah-ass-cumul-2027
   - service-public-ass

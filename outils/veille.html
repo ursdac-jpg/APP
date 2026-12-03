@@ -191,7 +191,7 @@
   .btn-claude .notif-nb { display:inline-block; min-width:1.4rem; margin-left:.45rem; padding:0 .4rem; border-radius:999px; background:var(--notif-texte); color:var(--notif); font-weight:800; text-align:center; }
   /* Bouton « Sas à valider » sous celui de Claude : neutre quand le sas est vide, violet avec le nombre de propositions quand il en reste (violet, pour ne pas le confondre avec l'orange de Claude). */
   .btn-sas { position:fixed; top:3.1rem; left:.6rem; font-size:.8rem; z-index:30; }
-  /* Bouton « Prospection » sous celui du sas (consigne 280) : ouvre directement la recherche de nouvelles structures. Bleu (la couleur d'accent de l'outil) avec le nombre de fiches à regarder quand il y en a ; sinon neutre. */
+  /* Bouton « Prospection » sous celui du sas (consigne 671) : ouvre directement la recherche de nouvelles structures. Bleu (la couleur d'accent de l'outil) avec le nombre de fiches à regarder quand il y en a ; sinon neutre. */
   .btn-prosp { position:fixed; top:5.6rem; left:.6rem; font-size:.8rem; z-index:30; }
   .btn.btn-prosp.a-prosp { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); font-weight:700; }
   .btn-prosp .notif-nb { display:inline-block; min-width:1.4rem; margin-left:.6rem; padding:0 .4rem; border-radius:999px; background:var(--accent); color:var(--bg-card); text-align:center; }
@@ -220,6 +220,8 @@
   .tc-motif { margin:.3rem 0; font-size:.92rem; font-weight:600; color:var(--warn); }
   .tc-motif:empty { display:none; }
   .tc-prop:empty { display:none; }
+  .tc-termine { margin:.5rem 0; }
+  .tc-termine:empty { display:none; }
   .tc-prop { margin:.6rem 0 .2rem; padding:.6rem .8rem; border:1px dashed var(--accent); border-radius:var(--radius); background:var(--bg-subtle); }
   .tc-prop h3 { margin:0 0 .2rem; font-size:.98rem; color:var(--accent); }
   .tc-prop .tp-item { display:grid; grid-template-columns:auto 1fr; gap:.2rem .6rem; padding:.4rem 0; border-top:1px solid var(--border); font-size:.92rem; }
@@ -411,11 +413,47 @@
   .afm-etat.retard { background:var(--alert-bg); color:var(--alert); }
   .afm-etat.bientot { background:var(--warn-bg); color:var(--warn); }
   .afm-etat.ok { background:var(--ok-bg); color:var(--ok); }
+  .afm-etapes { margin:.3rem 0 0; display:flex; flex-wrap:wrap; gap:.3rem; }
+  .afm-pe { display:inline-block; font-size:.78rem; font-weight:600; border-radius:999px; padding:.1rem .6rem; background:var(--bg-subtle); color:var(--text-muted); border:1px solid var(--border-strong); }
+  .afm-pe.fait { background:var(--ok-bg); color:var(--ok); border-color:var(--ok); }
+  .afm-pe.attente { background:var(--action-bg); color:var(--action); border-color:var(--action); }
+  .afm-pe.manque { background:var(--warn-bg); color:var(--warn); border-color:var(--warn); }
   .afm-puce { display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--border-strong); background:var(--bg-card,#fff); color:var(--text); border-radius:999px; padding:.35rem .9rem; font:inherit; font-size:.9rem; cursor:pointer; }
   .afm-reglages { background:var(--bg-card,#fff); border:1px solid var(--border-strong); border-radius:12px; padding:.8rem 1rem; margin:.7rem 0; }
   .afm-reg { display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; border-bottom:1px solid var(--border); padding:.4rem 0; font-size:.9rem; }
   .afm-reg label { display:flex; align-items:center; gap:.4rem; }
   .afm-reg input[type=checkbox] { width:auto; }
+  /* La barre « Où j'en suis » (maquette validée le 02/12/2026) : une ligne par durée, une case par tâche, l'état écrit en toutes lettres (jamais la couleur seule). */
+  .afm-barre { background:var(--bg-card,#fff); border:1px solid var(--border-strong); border-radius:12px; padding:.8rem 1rem; margin:.7rem 0; }
+  .afm-resume { font-size:1rem; font-weight:700; color:var(--text-strong); margin:.1rem 0 .2rem; }
+  .afm-legende2 { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.82rem; color:var(--text-muted); margin:.2rem 0 .6rem; }
+  .afm-legende2 b { font-weight:800; }
+  .afm-bl { display:grid; grid-template-columns:11.5rem 1fr; gap:.4rem .8rem; padding:.6rem 0; border-top:1px solid var(--border); align-items:start; }
+  .afm-bl.choisi { background:var(--accent-bg); border-radius:10px; padding-left:.5rem; padding-right:.5rem; }
+  .afm-lib { all:unset; cursor:pointer; display:block; }
+  .afm-lib:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .afm-lib strong { display:block; color:var(--text-strong); font-size:1rem; }
+  .afm-lib .afm-sous { font-size:.78rem; color:var(--text-muted); display:block; }
+  .afm-lib .afm-cpt { font-size:.8rem; font-weight:700; margin-top:.15rem; display:block; }
+  .afm-cases { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .afm-case { flex:1 1 9.5rem; max-width:15rem; border-radius:10px; padding:.4rem .6rem; border:2px solid var(--border-strong); font:inherit; font-size:.82rem; line-height:1.25; text-align:left; display:block; box-sizing:border-box; }
+  button.afm-case { cursor:pointer; }
+  button.afm-case:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .afm-case .afm-mot { display:block; font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; }
+  .afm-case .afm-nom { display:block; font-weight:600; }
+  .afm-case .afm-det { display:block; font-weight:400; font-size:.76rem; margin-top:.1rem; }
+  .afm-case.ok { background:var(--ok-bg); border-color:var(--ok); color:var(--ok); }
+  .afm-case.bientot { background:var(--warn-bg); border:2px dashed var(--warn); color:var(--warn); }
+  .afm-case.retard { background:var(--alert); border-color:var(--alert); color:#fff; }
+  body.dark .afm-case.retard { color:#2a0d09; }
+  .afm-case.cours { background:var(--action-bg); border-color:var(--action); color:var(--action); }
+  .afm-case.venir { background:var(--bg-subtle); border:1px solid var(--border-strong); color:var(--text-muted); }
+  .afm-pc { display:inline-block; font-size:.76rem; font-weight:700; border-radius:999px; padding:0 .55rem; margin-right:.25rem; background:var(--bg-subtle); color:var(--text-muted); }
+  .afm-pc.retard { background:var(--alert); color:#fff; } body.dark .afm-pc.retard { color:#2a0d09; }
+  .afm-pc.bientot { background:var(--warn-bg); color:var(--warn); border:1px dashed var(--warn); }
+  .afm-pc.ok { background:var(--ok-bg); color:var(--ok); }
+  .afm-pc.cours { background:var(--action-bg); color:var(--action); }
+  @media (max-width:760px) { .afm-bl { grid-template-columns:1fr; } }
 
   /* Le guide en 4 gestes : la barre et la navigation sont posées dans la carte réelle ; .g-hors cache ce qui n'est pas du geste en cours. */
   .g-hors { display:none !important; }
@@ -827,7 +865,7 @@
         <div class="carte-tache" onclick="majVers(entrerFocusControleSource)"><div><div class="titre-tache">Un lien ne répond plus</div><div class="sous-tache">À la demande : une adresse citée par une fiche renvoie une erreur</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majVers(entrerFocusMaBase)"><div><div class="titre-tache">Ma base de fiches</div><div class="sous-tache">Charger vos fiches : sert aux rayons et au contrôle</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majMontrer('messages')"><div><div class="titre-tache">Tous les messages pour l'assistant</div><div class="sous-tache">La liste complète, avec un bouton pour ouvrir chacun</div></div><span class="fleche">&#8250;</span></div>
-        <div class="carte-tache" onclick="voirClassique()"><div><div class="titre-tache">Tous les outils et réglages</div><div class="sous-tache">Rythme de contrôle par rayon, import manuel, dépôt, comment ça marche</div></div><span class="fleche">&#8250;</span></div>
+        <div class="carte-tache" onclick="voirClassique()"><div><div class="titre-tache">Tous les outils et réglages</div><div class="sous-tache">Import manuel, dépôt, comment ça marche (les rythmes se règlent dans « Réglages » de l'accueil)</div></div><span class="fleche">&#8250;</span></div>
       </div>
     </div>
 
@@ -1925,14 +1963,6 @@
   <div id="groupeReglages">
   <h2 class="section-veille" data-mode="entretenir">Réglages et gestion</h2>
 
-  <details class="avance" data-mode="entretenir" id="detCadence">
-    <summary>Rythme de contrôle par rayon</summary>
-    <div class="corps">
-      <p class="sous-titre" style="margin-top:.4rem">Tous les rayons ne bougent pas au même rythme. « Ce mois-ci » ne vous réclame un rayon que quand sa cadence est due. Réglé une fois, gardé.</p>
-      <div class="cadence-grille" id="cadenceGrille"></div>
-    </div>
-  </details>
-
   <details class="avance" data-mode="entretenir" id="detLectureAuto">
     <summary>Lecture automatique des réponses copiées</summary>
     <div class="corps">
@@ -2049,6 +2079,9 @@
   <p class="sous-titre">Ce message dit à Claude où sont les réponses et ce qu'il doit en faire. Il est prêt dès qu'une réponse est enregistrée. Tout ce que vous avez apporté est gardé dans un fichier du jour : vous pouvez fermer l'outil sans rien perdre. Claude écrit un plan, puis traite un bloc après l'autre, dans l'ordre de la page, sans rien sauter, et enchaîne sans attendre.</p>
   <div class="btn-rangee"><button class="btn primaire" id="tcCopierMessage" type="button" onclick="tcCopierMessage(this)">Copier le message pour Claude</button></div>
   <h3 style="margin-top:1.2rem">Quand Claude a fini de tout traiter</h3>
+  <p class="sous-titre">Pour ne rien oublier, cliquez d’abord sur « Contrôler la fin du parcours » : l’outil regarde seulement (il n’écrit rien) si vos fiches apparaissent bien dans Nouveautés.</p>
+  <div class="btn-rangee"><button class="btn" id="tcControlerFin" type="button" onclick="tcControlerFin(this)">Contrôler la fin du parcours</button></div>
+  <div id="tcFinResultat"></div>
   <p class="sous-titre">Cliquez ici pour ranger les réponses déjà traitées : elles sont mises de côté (rien n’est supprimé) et l’onglet repart vide pour la prochaine fois. À ne pas faire avant que Claude ait fini.</p>
   <div class="btn-rangee"><button class="btn" id="tcArchiver" type="button" onclick="tcArchiver(this)">Mettre de côté les réponses traitées</button></div>
   <div class="code" id="tcMessage" style="display:none"></div>
@@ -2126,15 +2159,16 @@
     }
     return _cadence;
   }
-  function majCadence(r, v) { chargerCadence()[r] = v; try { localStorage.setItem('veille_cadence', JSON.stringify(_cadence)); } catch (e) {} rendrePanneauMois(); }
-  function rendreCadenceGrille() {
-    var c = chargerCadence(), g = $('cadenceGrille'); if (!g) return;
-    g.innerHTML = Object.keys(RAYONS).map(function (r) {
-      return '<div><label>' + echap(RAYONS[r]) + '</label><select onchange="majCadence(\'' + r + '\', this.value)">'
+  function majCadence(r, v) { chargerCadence()[r] = v; try { localStorage.setItem('veille_cadence', JSON.stringify(_cadence)); } catch (e) {} rendrePanneauMois(); if (typeof afmRendre === 'function') { afmRendre(); } }
+  // Réglage unique des rythmes (consigne 699) : la grille « un rythme par rayon » vit dans « Réglages » de l'accueil, à côté du rythme de chaque tâche.
+  function cadenceGrilleHtml() {
+    var c = chargerCadence();
+    return '<div class="cadence-grille">' + Object.keys(RAYONS).map(function (r) {
+      return '<div><label>' + echap(RAYONS[r]) + '</label><select data-afm-cad="' + r + '" aria-label="Rythme du rayon ' + echap(RAYONS[r]) + '">'
         + ['mensuel', 'trimestriel', 'semestriel'].map(function (v) {
           return '<option value="' + v + '"' + (c[r] === v ? ' selected' : '') + '>' + v + '</option>';
         }).join('') + '</select></div>';
-    }).join('');
+    }).join('') + '</div>';
   }
   // Date du dernier contrôle d'un rayon : celle notée dans l'outil (ce navigateur) si elle existe, sinon la plus récente date de
   // vérification des fiches du rayon (champ verifie_le, lu dans les fichiers). Évite « Jamais vérifié » partout dans un navigateur neuf.
@@ -2229,7 +2263,7 @@
   /* ---------- Blocs communs de rédaction (prompt 2) ---------- */
   var TON = "Écris pour une personne réelle qui va te lire, pas pour un système. Elle peut être un professionnel de l'insertion ou une personne en recherche d'emploi. Vocabulaire professionnel mais toujours expliqué. Phrases courtes. Jamais condescendant, jamais un pavé technique. Commence par le cas concret. Ton posé, clair, un peu chaleureux : ni administratif, ni familier. Développe chaque sigle une fois. Ne conclus jamais à la place de la personne : tu expliques, elle décide.";
   var REGLES2 = TON + "\n\nPour chaque fiche : une synthèse humaine qui garde le maximum de détails utiles, sans recopier le matériau. Garde les nuances et les cas particuliers importants : ne lisse pas au point de perdre l'information. Dix à vingt lignes. Pas de numéro d'article dans le corps du texte (ils vont dans les sources). Ce qui bouge (montants, listes, délais) va dans « ce qui change souvent », pas dans le corps. Ces fiches servent à la fois la Dordogne et la Haute-Vienne : une règle nationale n'est jamais présentée comme propre à un département (aucun nom de département dans le titre ni dans le corps, sauf si le matériau dit expressément que l'information est locale). Aucune adresse postale, aucun numéro de téléphone, aucun courriel et aucune adresse de site dans le corps du texte : pour orienter vers une structure (Agefiph, Cap emploi, MDPH, France Travail, CAF...), écris seulement son nom, sans ses coordonnées ; l'application renvoie d'un clic vers la fiche de la structure, avec ses coordonnées exactes et à jour. N'écris jamais de coordonnées de mémoire : si le matériau en contient, ne les recopie pas. N'ajoute AUCUN fait qui ne serait pas dans le matériau ci-dessus : si le matériau ne dit rien sur un point, la fiche n'en parle pas, elle ne comble pas le vide. Chaque fiche dont le texte cite un chiffre, une date ou une durée a aussi une « phrase_generale » : une ou deux phrases SANS AUCUN chiffre (ni en chiffres, ni en lettres devant une unité comme « deux ans » ou « trente jours »), 500 caractères au plus, qui disent la règle en général et où trouver les montants et les dates. Elle remplace le texte de la fiche quand celle-ci a six mois ou plus. Pour une fiche qui existe déjà (identifiant listé plus haut) et dont le texte change, ajoute aussi « maj_resume » : une ou deux phrases simples, comme on le dirait à voix haute, qui disent ce qui est nouveau dans la fiche pour la personne qui la lit (sans date, 450 caractères au plus, jamais le mot « IA » ni le nom d'un assistant en ligne). Je publie ces textes tels quels après une relecture.";
-  var FICHE_MODELE = "[FICHE 1]\nid: laisse vide pour un sujet nouveau ; recopie l'identifiant exact si la fiche correspond à un sujet déjà existant listé plus haut\ntitre: une question qu'une personne se pose vraiment\npour_qui: une phrase, dans quel cas cette fiche sert\nterritoire: national\nverifie_le: " + moisCourant() + "\ntags: mot-clé, mot-clé, mot-clé\nlexique:\n- terme = définition courte\nsources:\n- les noms-courts du matériau utiles à CETTE fiche (2 à 8), repris exactement, un par ligne\nce_qui_change_souvent:\n- trois à cinq points maximum, seulement ce qui bouge vraiment\nphrase_generale: une ou deux phrases sans aucun chiffre (obligatoire si le texte cite un chiffre, une date ou une durée)\nmaj_resume: seulement pour une fiche déjà existante : ce qui change pour la personne, en une ou deux phrases simples (laisse vide pour un sujet nouveau)\ntexte:\nla fiche complète, dix à vingt lignes, prête à publier, au ton demandé\n[/FICHE 1]\n\n[FICHE 2]\n... même structure ...\n[/FICHE 2]";
+  var FICHE_MODELE = "[FICHE 1]\nid: laisse vide pour un sujet nouveau ; recopie l'identifiant exact si la fiche correspond à un sujet déjà existant listé plus haut\ntitre: une question qu'une personne se pose vraiment\npour_qui: une phrase, dans quel cas cette fiche sert\nterritoire: national\nverifie_le: " + moisCourant() + "\ntags: mot-clé, mot-clé, mot-clé\nlexique:\n- terme = définition courte\nsources:\n- les noms-courts du matériau utiles à CETTE fiche (2 à 8), repris exactement, un par ligne\nce_qui_change_souvent:\n- trois à cinq points maximum, seulement ce qui bouge vraiment\nchiffres: seulement si la fiche cite des montants, des dates ou des durées ; une ligne par chiffre, au format « libellé | valeur | catégorie » (catégories : date, montant, duree, pourcent, ref, seuil ; huit lignes au plus ; chaque valeur figure telle quelle dans le texte). Pour une fiche déjà existante qui a cette liste, recopie-la et ne change que ce que tes sources montrent périmé : le Lexique reprend ces lignes\nphrase_generale: une ou deux phrases sans aucun chiffre (obligatoire si le texte cite un chiffre, une date ou une durée)\nmaj_resume: seulement pour une fiche déjà existante : ce qui change pour la personne, en une ou deux phrases simples (laisse vide pour un sujet nouveau)\ntexte:\nla fiche complète, dix à vingt lignes, prête à publier, au ton demandé\n[/FICHE 1]\n\n[FICHE 2]\n... même structure ...\n[/FICHE 2]";
 
   /* ---------- Veille de la semaine : les pages d'actualités à ouvrir ---------- */
   // SOURCE UNIQUE des adresses : le message donné aux assistants (assemblerVeilleRapide) ET la liste « sites que personne n'a pu lire » (onglet Travailler avec Claude) la lisent.
@@ -4076,10 +4110,24 @@
     _veilleHebdo = entrees;
     if (entrees.length) { msg.innerHTML += preuveBlocLot('hebdo', lotsH, lireVeilleRapide, sansH); }
     if (/\[SITES-NON-OUVERTS\]/i.test(t)) { msg.innerHTML += htmlSitesNonOuverts(sitesVH, 'À ouvrir par vous : un changement trouvé là se colle avec « Coller un texte trouvé à la main ».'); }
-    if (!nonVerifie) { try { localStorage.setItem('veille_hebdo_derniere', jourCourant()); } catch (e) {} noterPassage('veille', jourCourant()); }
+    // Plus de date de passage écrite ici (consigne 699) : voir le bouton « Terminé » de l'onglet « Travailler avec Claude ».
     rendreVeilleHebdoResultat();
     rendreMenuCadreGuide();
     memoire();
+  }
+  // Pour chaque signal : les fiches publiées qui en parlent peut-être déjà (consigne 699, amélioration 1). L'outil PROPOSE, il ne tranche pas et ne cache aucun signal :
+  // il ne voit que les mots identiques, une même information reformulée peut lui échapper.
+  function veilleHebdoProches(e) {
+    if (!window.VeilleRessemblance || !_base.length) { return ''; }
+    var ex = _base.filter(function (x) { return x.statut !== 'retire'; }).map(function (x) { return { id: x.id, rayon: x.rayon, titre: x.titre, tags: x.tags, sources: x.sources, texte: x.corps, statut: x.statut }; });
+    var l = window.VeilleRessemblance.signauxProches(e, ex, (window.BASE_VEILLE && window.BASE_VEILLE.adresses) || {});
+    var h = '<div class="sous-tache" style="margin-top:.45rem"><strong>Fiches publiées à lire avant de décider</strong>';
+    if (!l.length) { return h + ' : aucune ne ressemble à ce signal. Probablement un sujet nouveau (à confirmer en cherchant dans « Ma base »).</div>'; }
+    var lib = { source: 'Même page source', fort: 'Très proche', proche: 'À regarder' };
+    return h + '<ul style="margin:.25rem 0 0 1.1rem;padding:0">' + l.map(function (x) {
+      return '<li><span class="pastille-ver ' + (x.niveau === 'proche' ? 'pv-warn' : 'pv-ok') + '">' + lib[x.niveau] + '</span> ' + echap(x.titre) + ' <span class="mono">(' + echap(RAYONS[x.rayon] || x.rayon) + ')</span>'
+        + (x.communs.length ? ' : mots en commun, ' + echap(x.communs.join(', ')) : '') + '</li>';
+    }).join('') + '</ul><div class="mini">Si une de ces fiches dit déjà la même chose, rien à faire. Si elle est en retard sur ce signal, c\'est une mise à jour. Sinon, c\'est une fiche nouvelle.</div></div>';
   }
   function rendreVeilleHebdoResultat() {
     var box = $('veilleHebdoResultat'); if (!box) return;
@@ -4090,6 +4138,7 @@
         + (e.par && e.par.length ? '<div style="margin:.25rem 0">' + (e.par.length > 1 ? '<span class="pastille-ver pv-ok">Confirmé par ' + echap(e.par.join(' et ')) + '</span>' : '<span class="pastille-ver pv-warn">Vu seulement par ' + echap(e.par[0]) + ' : à confirmer</span>') + '</div>' : '')
         + '<div class="sous-tache">' + echap(RAYONS[e.rayon] || e.rayon) + ' &mdash; ' + echap(e.ce_qui_change)
         + (e.date_effet ? ' (effet : ' + echap(e.date_effet) + ')' : '') + (e.complement ? '<br><em>Complément (' + echap(e.complement) + ')</em>' : '') + (e.pv ? '<br>' + preuveHtml(e.pv).replace(/^<br>/, '') : '') + '</div>'
+        + veilleHebdoProches(e)
         + '<button class="btn primaire" style="margin-top:.6rem" onclick="demarrerFicheDepuisSignal(\'' + esc(e.rayon) + '\',\'' + esc(e.signal) + '\')">Créer ou compléter la fiche</button>'
         + '</div></div>';
     }).join('');
@@ -4601,7 +4650,8 @@
     if (!sites.length) { return h + '<p class="sous-titre">Aucun site signalé. Cela ne prouve pas que tout a été lu' + (couvertureAuDessus ? ' : fiez-vous à la couverture ci-dessus.' : '.') + '</p>'; }
     return h + sites.map(function (s) {
       var lien = s.url ? '<a href="' + echap(s.url) + '" target="_blank" rel="noopener noreferrer">' + echap(s.url) + '</a>' : '<em>pas d’adresse donnée</em>';
-      return '<div style="margin:.25rem 0">&#128279; <strong>' + echap(s.site) + '</strong> : ' + lien + (s.raison ? ' (' + echap(s.raison) + ')' : '') + (s.cherchait ? '<br><span class="sous-titre">Il cherchait : ' + echap(s.cherchait) + '</span>' : '') + '</div>';
+      return '<div style="margin:.25rem 0">&#128279; <strong>' + echap(s.site) + '</strong> : ' + lien + (s.raison ? ' (' + echap(s.raison) + ')' : '') + (s.cherchait ? '<br><span class="sous-titre">Il cherchait : ' + echap(s.cherchait) + '</span>' : '')
+        + (s.url && s.url.indexOf('https://') === 0 ?'<br><button class="btn" type="button" style="margin-top:.3rem" data-url="' + echap(s.url) + '" onclick="tcLirePage(this)">Essayer de lire cette page</button><div class="lp-res"></div>' : '') + '</div>';
     }).join('') + '<p class="sous-titre">' + (aide || 'À ouvrir par vous. Pour un changement trouvé là, passez par « Importer un texte à la main ».') + '</p>';
   }
   // [SITES-NON-OUVERTS] : « site | adresse | raison | ce que je cherchais », une ligne par site ; « aucun » = rien.
@@ -4745,7 +4795,7 @@
       + coherenceHtml(coherenceBalayage(), 'bal')
       + preuveBlocLot('bal', lotsB, lireBalayage, sansB);
     balRendreCouverture(domaines, couv, sites);
-    marquerTrimFait('balayage', b.moisFin);
+    // Plus de date de passage écrite ici (02/12/2026, consigne 699) : le passage est noté par le bouton « Terminé » de l'onglet « Travailler avec Claude ».
     memoire();
   }
   function construireBalayageMd() {
@@ -5020,7 +5070,7 @@
       + htmlSuiviReponse(t, ATTENDUS_CHIFFRES, 'éléments');
     $('etapeLectureChi').style.display = 'block';
     $('btnLectureChi').style.display = 'flex';
-    marquerTrimFait('chiffres', b.moisFin);
+    // Plus de date de passage écrite ici (consigne 699) : voir le bouton « Terminé » de l'onglet « Travailler avec Claude ».
     memoire();
   }
   // TACHE (2026-09-12, retour Denis) : la lecture et la synthèse courte ne
@@ -5837,7 +5887,7 @@
       + coherenceHtml(coherenceConfronter(), 'conf')
       + preuveBlocLot('conf', lotsC, lireConfronter, sansC)
       + (/\[SITES-NON-OUVERTS\]/i.test(t) ? htmlSitesNonOuverts(balLireSites(t), 'À ouvrir par vous : un signal qui en dépend n\'a pas été confronté.') : '');
-    marquerTrimFait('confronter', b.moisFin);
+    // Plus de date de passage écrite ici (consigne 699) : voir le bouton « Terminé » de l'onglet « Travailler avec Claude ».
     memoire();
   }
   function coherenceConfronter() {
@@ -7537,7 +7587,8 @@
       afmRendreAttente(); afmChargerAttente(true); afmChargerLot(true);
     });
   }
-  var AFM_RYTHMES = { 7: 'chaque semaine', 30: 'chaque mois', 91: 'chaque trimestre', 365: 'chaque année', 0: 'à la demande' };
+  var AFM_RYTHMES = { 7: 'chaque semaine', 30: 'chaque mois', 91: 'chaque trimestre', 182: 'tous les 6 mois', 365: 'chaque année', 0: 'à la demande' };
+  var _afmPeriode = 'tout';
   var AFM_TRIM_DE = { mois: 'balayage', reseau: 'confronter', chiffres: 'chiffres', lexique: 'lexique', manuel: 'balayage-manuel' };
   var AFM_FAIT_DE = { balayage: 'mois', confronter: 'reseau', chiffres: 'chiffres', lexique: 'lexique', 'balayage-manuel': 'manuel' };
   var _afmFaits = null, _afmReg = null, _afmAdr = null, _afmAdrApp = null, _afmReessai = false, _afmToutes = false, _afmAide = false, _afmReglages = false;
@@ -7610,11 +7661,29 @@
     { id: 'reseau', icone: '&#128478;', titre: 'Ce qui circule dans le réseau', sous: 'Le non officiel, comparé aux sources officielles', duree: '15 min', rythme: 91, groupe: 'Chaque trimestre', guide: 'detConfronter', ouvrir: function () { entrerFocusConfronter(); } },
     { id: 'lexique', icone: '&#128213;', titre: 'Les mots du Lexique', sous: 'Mots nouveaux ou changés', duree: '15 min', rythme: 91, groupe: 'Chaque trimestre', ouvrir: function () { entrerFocusLexique(); } },
     { id: 'manuel', icone: '&#127760;', titre: 'Les sites à ouvrir à la main', sous: 'Ce que les assistants ne peuvent pas lire', duree: '15 min', rythme: 91, groupe: 'Chaque trimestre', ouvrir: function () { entrerFocusBalayageManuel(); } },
-    { id: 'portrait', icone: '&#129517;', titre: 'Le portrait du territoire', sous: 'Une fois par an (la date de passage n\'est pas encore suivie)', duree: '30 min', rythme: 0, groupe: 'Chaque année', ouvrir: function () { entrerFocusPortrait(); } },
-    { id: 'ue', icone: '&#127466;&#127482;', titre: 'La France dans l\'Union européenne', sous: 'Une fois par an (la date de passage n\'est pas encore suivie)', duree: '20 min', rythme: 0, groupe: 'Chaque année', ouvrir: function () { entrerFocusChiffresUe(); } },
+    { id: 'portrait', icone: '&#129517;', titre: 'Le portrait du territoire', sous: 'Une fois par an', duree: '30 min', rythme: 365, groupe: 'Chaque année', ouvrir: function () { entrerFocusPortrait(); } },
+    { id: 'ue', icone: '&#127466;&#127482;', titre: 'La France dans l\'Union européenne', sous: 'Une fois par an', duree: '20 min', rythme: 365, groupe: 'Chaque année', ouvrir: function () { entrerFocusChiffresUe(); } },
     { id: 'lien', icone: '&#129513;', titre: 'Un lien ne répond plus', sous: 'Une adresse citée par une fiche renvoie une erreur', duree: '10 min', rythme: 0, groupe: 'À la demande', ouvrir: function () { entrerFocusControleSource(); } },
     { id: 'texte', icone: '&#128203;', titre: 'Coller un texte trouvé à la main', sous: 'Un site qui bloque les robots, un document, un mail', duree: '10 min', rythme: 0, groupe: 'À la demande', ouvrir: function () { ouvrirImportManuel('cadre'); } }
   ];
+  // « En cours » (décision de Denis, 02/12/2026) : des réponses sont collées dans « Travailler avec Claude » pour cette tâche, mais Denis n'a pas encore cliqué sur « Terminé ». Lit les mêmes clés que l'onglet (réponses : veille_travailler_claude, cartes terminées : veille_tc_termine).
+  var AFM_CARTES_DE = { veille: /^hebdo$/, mois: /^balayage-/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
+  function afmEnCours(id) {
+    var motif = AFM_CARTES_DE[id]; if (!motif) { return 0; }
+    var rep = {}, term = {};
+    try { var o = JSON.parse(localStorage.getItem('veille_travailler_claude') || '{}'); rep = (o && o.rep) || {}; } catch (e) {}
+    try { term = JSON.parse(localStorage.getItem('veille_tc_termine') || '{}') || {}; } catch (e) {}
+    return Object.keys(rep).filter(function (k) { return motif.test(k) && String(rep[k] || '').trim() && !term[k]; }).length;
+  }
+  // Une seule fois : avant le bouton « Terminé », la date de la veille de la semaine s'écrivait dès la première réponse collée. Si une date du jour a été écrite ainsi sans qu'aucune carte n'ait été terminée, elle est retirée du navigateur (le dépôt, lui, est corrigé à la main).
+  (function () {
+    try {
+      if (localStorage.getItem('veille_tc_termine') !== null || localStorage.getItem('veille_migration_termine') === '1') { return; }
+      localStorage.setItem('veille_migration_termine', '1');
+      var j = jourCourant();
+      if (localStorage.getItem('veille_hebdo_derniere') === j) { localStorage.removeItem('veille_hebdo_derniere'); }
+    } catch (e) { /* sans importance */ }
+  })();
   // Les tâches telles qu'elles sont aujourd'hui : rythme choisi, âge du dernier passage, affichée ou non.
   function afmTaches() {
     var reg = afmReg();
@@ -7625,6 +7694,8 @@
       t.visible = r.v !== false;
       t.depuis = afmJours(afmDateFaite(d.id));
       t.absente = false;
+      t.enCours = afmEnCours(d.id);
+      t.verser = typeof window.tcAVerser === 'function' ? window.tcAVerser(d.id) : 0;
       if (d.id === 'adresses') {
         if (!_afmAdr) { t.absente = true; } else { t.depuis = _afmAdr.jours; if (_afmAdr.enCours) { t.sous = 'Le test est en cours.'; } }
       }
@@ -7642,28 +7713,38 @@
           }
         }
       }
+      t.etapes = typeof window.tcEtapes === 'function' ? window.tcEtapes(d.id, t.arg) : null;
       return t;
     });
   }
   function afmStatut(t) {
+    if (t.statutFixe) { return t.statutFixe; }
     if (!t.rythme) { return 'demande'; }
     if (t.depuis === null || t.depuis > t.rythme) { return 'retard'; }
     if (t.depuis >= t.rythme - Math.max(2, Math.round(t.rythme * 0.15))) { return 'bientot'; }
     return 'ok';
   }
   function afmUrgence(t) { var s = afmStatut(t); return s === 'retard' ? 0 : (s === 'bientot' ? 1 : (s === 'ok' ? 3 : 4)); }
-  function afmRatio(t) { return t.depuis === null ? 999 : t.depuis / t.rythme; }
+  function afmRatio(t) { if (t.statutFixe) { return t.statutFixe === 'retard' ? 2 - t.jfixe / 100 : 1 - t.jfixe / 100; } return t.depuis === null ? 999 : t.depuis / t.rythme; }
   function afmAge(t) {
+    if (t.ageFixe) { return t.ageFixe; }
     if (!t.rythme) { return ''; }
     if (t.depuis === null) { return 'aucune date de passage notée'; }
     return t.depuis === 0 ? 'faite aujourd\'hui' : 'dernière fois il y a ' + t.depuis + ' jour' + (t.depuis > 1 ? 's' : '');
   }
-  function afmLibEtat(t) { var s = afmStatut(t); return s === 'retard' ? 'en retard' : (s === 'bientot' ? 'bientôt' : (s === 'ok' ? 'à jour' : '')); }
+  function afmLibEtat(t) { var s = afmStatut(t); if (t.motFixe) { return t.motFixe; } return s === 'retard' ? 'en retard' : (s === 'bientot' ? 'bientôt' : (s === 'ok' ? 'à jour' : '')); }
+  // Les pastilles d'étape sous chaque tâche (maquette validée le 02/12/2026) : ce qui est reçu, ce qui manque, ce que Claude a déposé.
+  function afmPuceEnCours(t) {
+    var chips = t.etapes && t.etapes.length ? t.etapes : (t.enCours ? [['manque', 'en cours : ' + t.enCours + ' réponse' + (t.enCours > 1 ? 's' : '') + ' collée' + (t.enCours > 1 ? 's' : '') + ', pas terminée']] : []);
+    if (!chips.length) { return ''; }
+    return '<div class="afm-etapes">' + chips.map(function (c) { return '<span class="afm-pe ' + c[0] + '">' + echap(c[1]) + '</span>'; }).join('') + '</div>';
+  }
+  function afmMotBouton(t) { if (t.statutFixe) { return 'Voir la tâche'; } return t.verser ? 'Verser' : (t.enCours ? 'Reprendre' : 'Commencer'); }
   function afmLigne(t) {
     var s = afmStatut(t);
     return '<div class="afm-tache"><span class="afm-ico">' + t.icone + '</span><div class="afm-corps"><div class="afm-titre">' + echap(t.titre) + (t.rythme ? ' <span class="afm-etat ' + s + '">' + afmLibEtat(t) + '</span>' : '') + '</div>'
-      + '<div class="sous-tache">' + echap(t.sous) + (t.rythme ? (t.sous ? ' · ' : '') + echap(afmAge(t)) : '') + '</div></div>'
-      + '<button class="btn' + (s === 'retard' ? ' primaire' : '') + '" type="button" data-afm-go="' + t.id + '">Commencer</button></div>';
+      + '<div class="sous-tache">' + echap(t.sous) + (t.rythme ? (t.sous ? ' · ' : '') + echap(afmAge(t)) : '') + '</div>' + afmPuceEnCours(t) + '</div>'
+      + '<button class="btn' + (s === 'retard' || t.enCours || t.verser ? ' primaire' : '') + '" type="button" data-afm-go="' + t.id + '">' + afmMotBouton(t) + '</button></div>';
   }
   function afmChargerAdresses() {
     if (typeof window.majTestAPI !== 'object') {
@@ -7683,6 +7764,104 @@
       if (JSON.stringify(nouveau) !== JSON.stringify(_afmAdrApp)) { _afmAdrApp = nouveau; afmRendre(); }
     }).catch(function () { /* hors lanceur */ });
   }
+  // ---------- La barre « Où j'en suis » (décision de Denis, 03/12/2026, maquette du 02/12/2026) ----------
+  var AFM_PERIODES = [
+    { id: 'sem', lib: 'Cette semaine', sous: 'à refaire chaque semaine' },
+    { id: 'mois', lib: 'Ce mois-ci', sous: 'à refaire chaque mois' },
+    { id: 'trim', lib: 'Ce trimestre', sous: 'à refaire tous les 3 mois' },
+    { id: 'sem6', lib: 'Tous les 6 mois', sous: 'à refaire deux fois par an' },
+    { id: 'an', lib: 'Cette année', sous: 'à refaire une fois par an' },
+    { id: 'dates', lib: 'Dates fixes', sous: 'tâches programmées (Smic, inflation, chiffres officiels…)' }
+  ];
+  var AFM_ICO = { ok: '&#10003;', bientot: '&#9203;', retard: '&#9888;', cours: '&#9684;', venir: '&#9723;' };
+  var AFM_MOT = { ok: 'À jour', bientot: 'Bientôt', retard: 'En retard', cours: 'En cours', venir: 'À venir' };
+  var AFM_SEUIL_DATE = 14;   // une date fixe passe en « Bientôt » 14 jours avant sa date
+  // La ligne de la barre où range une tâche selon son rythme en jours (30 jours : mois, 90 : trimestre, 180 : six mois...).
+  function afmPeriodeDe(r) { return !r ? '' : (r <= 7 ? 'sem' : (r <= 31 ? 'mois' : (r <= 92 ? 'trim' : (r <= 183 ? 'sem6' : (r <= 366 ? 'an' : ''))))); }
+  function afmPeriodeTache(t) { return t.periode || afmPeriodeDe(t.rythme); }
+  function afmEnCoursRayon(r) {
+    var rep = {}, term = {};
+    try { var o = JSON.parse(localStorage.getItem('veille_travailler_claude') || '{}'); rep = (o && o.rep) || {}; } catch (e) {}
+    try { term = JSON.parse(localStorage.getItem('veille_tc_termine') || '{}') || {}; } catch (e) {}
+    return !!(String(rep['rayon-' + r] || '').trim() && !term['rayon-' + r]);
+  }
+  // Les tâches programmées (outils/taches_programmees.json, lues par le second script) : seulement celles qui approchent ou sont dépassées. null hors lanceur.
+  function afmFixes() {
+    var l = typeof window.tpPourAccueil === 'function' ? window.tpPourAccueil() : null;
+    if (!l) { return null; }
+    var sortie = [], venir = 0, auj = jourCourant();
+    l.forEach(function (x) {
+      if (x.etat === 'faite') { return; }
+      var j = Math.round((Date.parse(x.date + 'T00:00:00Z') - Date.parse(auj + 'T00:00:00Z')) / 86400000);
+      var s = x.etat === 'retard' ? 'retard' : (x.etat === 'afaire' || j <= AFM_SEUIL_DATE ? 'bientot' : 'venir');
+      if (s === 'venir') { venir++; return; }
+      sortie.push({ id: 'tp:' + x.id, icone: '&#128197;', titre: x.titre, sous: 'Prévu le ' + x.dateFr + (x.estimee ? ' (date estimée)' : ''), duree: '', rythme: 1, statutFixe: s, motFixe: x.etat === 'afaire' ? 'à faire' : '', ageFixe: x.etatTexte, periode: 'dates', jfixe: j, groupe: 'Dates fixes', visible: true, enCours: 0, verser: 0, etapes: null });
+    });
+    return { liste: sortie, venir: venir };
+  }
+  function afmCasesBarre(suivies, fixes) {
+    var lignes = { sem: [], mois: [], trim: [], sem6: [], an: [], dates: [] }, aJour = { mois: 0, trim: 0, sem6: 0 };
+    suivies.forEach(function (t) {
+      if (t.id === 'rayon') { return; }
+      var p = afmPeriodeDe(t.rythme); if (!p) { return; }
+      var s = (t.enCours || t.verser) ? 'cours' : afmStatut(t);
+      var det = s === 'cours' ? (t.etapes && t.etapes.length ? t.etapes.map(function (c) { return c[1]; }).join(' · ') : 'réponses collées, pas terminé') : afmAge(t);
+      lignes[p].push({ s: s, nom: t.titre, det: det, go: t.id });
+    });
+    var regR = afmReg().rayon;
+    if (_base.length && !(regR && regR.v === false)) {
+      var cad = chargerCadence();
+      Object.keys(RAYONS).forEach(function (r) {
+        if (!fichesDuRayon(r).length) { return; }
+        var cle = cad[r] || 'trimestriel', p = cle === 'mensuel' ? 'mois' : (cle === 'semestriel' ? 'sem6' : 'trim');
+        var pseudo = { rythme: (MOIS_CADENCE[cle] || 3) * 30, depuis: afmJours(dateControleRayon(r)) };
+        var s = afmEnCoursRayon(r) ? 'cours' : afmStatut(pseudo);
+        if (s === 'ok') { aJour[p]++; return; }
+        lignes[p].push({ s: s, nom: 'Rayon « ' + RAYONS[r] + ' » (' + cle + ')', det: s === 'cours' ? 'réponse collée, pas terminée' : afmAge(pseudo), rayon: r });
+      });
+      Object.keys(aJour).forEach(function (p) { if (aJour[p]) { lignes[p].push({ s: 'ok', nom: aJour[p] + ' rayon' + (aJour[p] > 1 ? 's' : '') + ' à jour', det: 'contrôlés dans leur délai' }); } });
+    }
+    if (fixes) {
+      fixes.liste.forEach(function (t) { lignes.dates.push({ s: t.statutFixe, mot: t.motFixe ? 'À faire' : '', nom: t.titre, det: t.ageFixe + ' · ' + t.sous.charAt(0).toLowerCase() + t.sous.slice(1), go: t.id }); });
+      if (fixes.venir) { lignes.dates.push({ s: 'venir', nom: '+ ' + fixes.venir + ' autre' + (fixes.venir > 1 ? 's' : '') + ' date' + (fixes.venir > 1 ? 's' : '') + ' fixe' + (fixes.venir > 1 ? 's' : ''), det: 'dans « Tâches programmées »', act: 'tp-avenir' }); }
+    }
+    return lignes;
+  }
+  function afmCaseHtml(c) {
+    var inner = '<span class="afm-mot">' + AFM_ICO[c.s] + ' ' + (c.mot || AFM_MOT[c.s]) + '</span><span class="afm-nom">' + echap(c.nom) + '</span><span class="afm-det">' + echap(c.det) + '</span>';
+    var attr = c.go ? ' data-afm-go="' + echap(c.go) + '"' : (c.rayon ? ' data-afm-rayon="' + echap(c.rayon) + '"' : (c.act ? ' data-afm-act="' + c.act + '"' : ''));
+    return attr ? '<button type="button" class="afm-case ' + c.s + '"' + attr + '>' + inner + '</button>' : '<div class="afm-case ' + c.s + '">' + inner + '</div>';
+  }
+  function afmCompteurs(cases) {
+    var n = { retard: 0, cours: 0, bientot: 0, ok: 0, venir: 0 };
+    cases.forEach(function (c) { n[c.s] += c.nb || 1; });
+    return n;
+  }
+  function afmCptHtml(n) {
+    var p = [];
+    if (n.retard) { p.push('<span class="afm-pc retard">' + n.retard + ' en retard</span>'); }
+    if (n.cours) { p.push('<span class="afm-pc cours">' + n.cours + ' en cours</span>'); }
+    if (n.bientot) { p.push('<span class="afm-pc bientot">' + n.bientot + ' bientôt</span>'); }
+    if (n.ok) { p.push('<span class="afm-pc ok">' + n.ok + ' à jour</span>'); }
+    return p.join('') || '<span class="afm-pc">rien à faire</span>';
+  }
+  function afmBarreHtml(suivies, fixes) {
+    var lignes = afmCasesBarre(suivies, fixes), tous = [];
+    AFM_PERIODES.forEach(function (p) { lignes[p.id].forEach(function (c) { if (c.s !== 'venir' && !(c.s === 'ok' && !c.go)) { tous.push(c); } }); });
+    var n = afmCompteurs(tous);
+    var h = '<div class="afm-barre"><div class="afm-resume">En ce moment : ' + (n.retard ? n.retard + ' en retard' : 'aucun retard') + ', ' + (n.cours ? n.cours + ' en cours' : 'rien en cours') + ', ' + (n.bientot ? n.bientot + ' bientôt à faire' : 'rien qui approche') + '.</div>'
+      + '<div class="afm-legende2"><span><b>' + AFM_ICO.ok + ' À jour</b> : fait dans le délai</span><span><b>' + AFM_ICO.bientot + ' Bientôt</b> : pâle, pointillés</span><span><b>' + AFM_ICO.retard + ' En retard</b> : plein, foncé</span><span><b>' + AFM_ICO.cours + ' En cours</b> : réponses collées, pas terminé</span><span><b>' + AFM_ICO.venir + ' À venir</b> : date fixe éloignée</span></div>';
+    AFM_PERIODES.forEach(function (p) {
+      var cs = lignes[p.id]; if (!cs.length) { return; }
+      var cn = afmCompteurs(cs.filter(function (c) { return c.s !== 'venir'; }).map(function (c) { return c.go || c.rayon ? c : { s: c.s, nb: parseInt(c.nom, 10) || 1 }; }));
+      h += '<div class="afm-bl' + (_afmPeriode === p.id ? ' choisi' : '') + '"><div><button type="button" class="afm-lib" data-afm-act="periode" data-afm-p="' + p.id + '" aria-label="Voir seulement : ' + echap(p.lib) + '"><strong>' + echap(p.lib) + '</strong><span class="afm-sous">' + echap(p.sous) + '</span><span class="afm-cpt">' + afmCptHtml(cn) + '</span></button></div><div class="afm-cases">' + cs.map(afmCaseHtml).join('') + '</div></div>';
+    });
+    return h + '<div class="btn-rangee" style="margin-top:.6rem"><button class="btn petit" type="button" data-afm-act="periode" data-afm-p="tout">Tout afficher</button><span class="sous-titre">Un clic sur une période ne montre que ses tâches dans la liste plus bas.</span></div></div>';
+  }
+  function afmCommencerRayon(r) {
+    if (typeof window.tcPeutOuvrir === 'function' && window.tcPeutOuvrir('rayon', r)) { window.tcOuvrirCarte('rayon', r); return; }
+    entrerFocusControleRayon(r); _dernierSousMenu = 'accueil'; _majLibelleRetourFocus();
+  }
   function afmRendre() {
     var box = $('afmCorps'); if (!box) { return; }
     afmChargerAdresses();
@@ -7696,22 +7875,23 @@
     var suivies = affichees.filter(function (t) { return t.rythme; });
     var tri = suivies.slice().sort(function (a, b) { return afmUrgence(a) - afmUrgence(b) || afmRatio(b) - afmRatio(a); });
     var nbOk = suivies.filter(function (t) { return afmStatut(t) === 'ok'; }).length;
-    var aFaire = tri.filter(function (t) { var s = afmStatut(t); return s === 'retard' || s === 'bientot'; });
-    var h = '<div class="afm-jauge" role="img" aria-label="' + nbOk + ' tâches à jour sur ' + suivies.length + '">' + tri.map(function (t) { return '<i class="' + afmStatut(t) + '" title="' + echap(t.titre) + '"></i>'; }).join('') + '</div>'
-      + '<div class="afm-legende"><span><span class="afm-pt ok"></span>à jour</span><span><span class="afm-pt bientot"></span>bientôt à faire</span><span><span class="afm-pt retard"></span>en retard</span><span>' + nbOk + ' tâche' + (nbOk > 1 ? 's' : '') + ' à jour sur ' + suivies.length + '</span></div>';
+    var fixes = afmFixes();
+    var aFaire = tri.filter(function (t) { var s = afmStatut(t); return s === 'retard' || s === 'bientot' || t.enCours || t.verser; }).concat(fixes ? fixes.liste : []).sort(function (a, b) { return afmUrgence(a) - afmUrgence(b) || afmRatio(b) - afmRatio(a); });
+    var h = afmBarreHtml(suivies, fixes);
     if (!aFaire.length) {
       h += '<div class="afm-suivant"><div class="afm-etiq">Prochaine étape</div><div class="afm-grand">Tout est à jour</div><p class="sous-titre" style="margin:.2rem 0 0">Rien à faire pour le moment. La prochaine tâche arrivera bientôt : elle apparaîtra ici.</p></div>';
     } else {
       var t0 = aFaire[0];
       h += '<div class="afm-suivant"><div class="afm-etiq">À faire maintenant</div><div class="afm-ligne"><span class="afm-grosse-ico">' + t0.icone + '</span><div><div class="afm-grand">' + echap(t0.titre) + '</div>'
         + (t0.sous ? '<p class="sous-titre" style="margin:.2rem 0">' + echap(t0.sous) + '</p>' : '')
-        + '<p style="margin:.3rem 0"><span class="afm-etat ' + afmStatut(t0) + '" style="margin-left:0">' + afmLibEtat(t0) + '</span> <span class="sous-titre">' + echap(afmAge(t0)) + ' · environ ' + echap(t0.duree) + '</span></p></div></div>'
-        + '<div class="btn-rangee"><button class="btn primaire" type="button" data-afm-go="' + t0.id + '" style="font-size:1.05rem;padding:.7rem 1.3rem">Commencer</button></div></div>';
+        + '<p style="margin:.3rem 0"><span class="afm-etat ' + afmStatut(t0) + '" style="margin-left:0">' + afmLibEtat(t0) + '</span> <span class="sous-titre">' + echap(afmAge(t0)) + (t0.duree ? ' · environ ' + echap(t0.duree) : '') + '</span></p>' + afmPuceEnCours(t0) + '</div></div>'
+        + '<div class="btn-rangee"><button class="btn primaire" type="button" data-afm-go="' + t0.id + '" style="font-size:1.05rem;padding:.7rem 1.3rem">' + afmMotBouton(t0) + '</button></div></div>';
     }
     h += '<div id="afmLot"></div>';
     h += '<div class="btn-rangee"><button class="afm-puce" type="button" data-afm-act="valider" id="afmPuceValider">À valider &#8250;</button><button class="afm-puce" type="button" data-afm-act="attente" id="afmPuceAttente" style="display:none"></button></div><div id="afmAttente"></div>';
-    var reste = aFaire.slice(1);
-    h += '<h3 class="afm-h3">Ensuite</h3>' + (reste.length ? reste.map(afmLigne).join('') : '<p class="sous-titre">Rien d\'autre en attente.</p>');
+    var reste = _afmPeriode === 'tout' ? aFaire.slice(1) : aFaire.filter(function (t) { return afmPeriodeTache(t) === _afmPeriode; });
+    var libP = AFM_PERIODES.filter(function (p) { return p.id === _afmPeriode; })[0];
+    h += '<h3 class="afm-h3">Ensuite' + (libP ? ' : ' + echap(libP.lib) : '') + '</h3>' + (reste.length ? reste.map(afmLigne).join('') : '<p class="sous-titre">' + (libP ? 'Rien en attente pour cette période.' : 'Rien d\'autre en attente.') + '</p>');
     h += '<div class="btn-rangee"><button class="btn" type="button" data-afm-act="toutes">' + (_afmToutes ? 'Masquer la liste complète' : 'Voir toutes les tâches') + '</button>'
       + '<button class="btn" type="button" data-afm-act="aide">J\'ai besoin d\'aide</button></div>';
     if (_afmAide) {
@@ -7753,15 +7933,21 @@
       + '<div class="afm-h3">Rythme de chaque tâche</div>'
       + '<p class="sous-titre">À quel rythme refaire chaque tâche, et lesquelles afficher. Cela ne change aucun message ni aucune fiche.</p>'
       + ts.map(function (t) {
-        var choix = t.rythmeFixe ? '<span class="sous-titre">rythme de chaque rayon : voir « Tous les outils »</span>'
-          : '<select data-afm-ryth="' + t.id + '" aria-label="Rythme : ' + echap(t.titre) + '">' + [7, 30, 91, 365, 0].map(function (v) { return '<option value="' + v + '"' + (t.rythme === v ? ' selected' : '') + '>' + AFM_RYTHMES[v] + '</option>'; }).join('') + '</select>';
+        var choix = t.rythmeFixe ? '<span class="sous-titre">rythme de chaque rayon : voir plus bas</span>'
+          : '<select data-afm-ryth="' + t.id + '" aria-label="Rythme : ' + echap(t.titre) + '">' + [7, 30, 91, 182, 365, 0].map(function (v) { return '<option value="' + v + '"' + (t.rythme === v ? ' selected' : '') + '>' + AFM_RYTHMES[v] + '</option>'; }).join('') + '</select>';
         return '<div class="afm-reg"><label><input type="checkbox" data-afm-vis="' + t.id + '"' + (t.visible ? ' checked' : '') + '> ' + echap(t.titre) + '</label>' + choix + '</div>';
       }).join('')
+      + '<div class="afm-h3">Rythme de contrôle de chaque rayon</div>'
+      + '<p class="sous-titre">Tous les rayons ne bougent pas au même rythme. L\'outil ne vous réclame un rayon que quand son rythme est dépassé.</p>'
+      + cadenceGrilleHtml()
       + '<div class="btn-rangee"><button class="btn" type="button" data-afm-act="reset">Remettre les réglages d\'origine</button><button class="btn" type="button" data-afm-act="fermer-reglages">Fermer</button></div></div>';
   }
   // Ouvre l'écran existant de la tâche ; « Retour » ramène ici (sauf pour une page de « Mise à jour », qui garde son propre retour).
   function afmCommencer(id) {
+    if (String(id).indexOf('tp:') === 0) { if (typeof window.tpOuvrirTache === 'function') { window.tpOuvrirTache(String(id).slice(3)); } return; }
     var t = afmTaches().filter(function (x) { return x.id === id; })[0]; if (!t) { return; }
+    // Un seul parcours (consigne 699) : « Commencer » ouvre la carte de la tâche dans l'onglet « Travailler avec Claude ».
+    if (typeof window.tcPeutOuvrir === 'function' && window.tcPeutOuvrir(t.id, t.arg)) { window.tcOuvrirCarte(t.id, t.arg); return; }
     t.ouvrir(t);
     if (t.preparer) { t.preparer(); }
     if (!t.menu) { _dernierSousMenu = 'accueil'; _majLibelleRetourFocus(); }
@@ -7771,20 +7957,24 @@
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) { return; }
     var go = b.getAttribute('data-afm-go'), act = b.getAttribute('data-afm-act');
     if (go) { afmCommencer(go); return; }
+    var ry = b.getAttribute('data-afm-rayon'); if (ry) { afmCommencerRayon(ry); return; }
     if (b.getAttribute('data-afm-att')) { afmAgirAttente(b.getAttribute('data-afm-att'), b.getAttribute('data-afm-fiche')); return; }
-    if (act === 'toutes') { _afmToutes = !_afmToutes; afmRendre(); }
+    if (act === 'periode') { _afmPeriode = b.getAttribute('data-afm-p') || 'tout'; afmRendre(); }
+    else if (act === 'tp-avenir') { if (typeof window.tpOuvrirPanneau === 'function') { window.tpOuvrirPanneau('avenir'); } }
+    else if (act === 'toutes') { _afmToutes = !_afmToutes; afmRendre(); }
     else if (act === 'aide') { _afmAide = !_afmAide; afmRendre(); }
     else if (act === 'valider') { majOuvrirAValider(); }
     else if (act === 'attente') { _afmAttOuvert = !_afmAttOuvert; if (_afmAttOuvert) { _afmAttMsg = ''; afmChargerAttente(true); } afmRendreAttente(); }
     else if (act === 'lot') { if (_afmLot && typeof window.lotAPI === 'object') { window.lotAPI.ouvrir(_afmLot.lot); } }
     else if (act === 'reglages') { _afmReglages = !_afmReglages; afmRendre(); }
     else if (act === 'fermer-reglages') { _afmReglages = false; afmRendre(); }
-    else if (act === 'reset') { _afmReg = {}; afmEcrireReg(); afmRendre(); }
+    else if (act === 'reset') { _afmReg = {}; afmEcrireReg(); _cadence = null; try { localStorage.removeItem('veille_cadence'); } catch (x) {} afmRendre(); }
   }
   function afmSurChangement(e) {
     var t = e.target, id;
     if (t.getAttribute && t.getAttribute('data-afm-lot')) { try { localStorage.setItem('veille_lot_taille', t.value); } catch (x) {} afmChargerLot(true); }
     else if (t.getAttribute && (id = t.getAttribute('data-afm-niv'))) { try { localStorage.setItem('veille_niveau', id); } catch (x) {} afmRendre(); }
+    else if ((id = t.getAttribute && t.getAttribute('data-afm-cad'))) { majCadence(id, t.value); }
     else if ((id = t.getAttribute && t.getAttribute('data-afm-ryth'))) { (afmReg()[id] = afmReg()[id] || {}).r = parseInt(t.value, 10); afmEcrireReg(); afmRendre(); }
     else if ((id = t.getAttribute && t.getAttribute('data-afm-vis'))) { (afmReg()[id] = afmReg()[id] || {}).v = !!t.checked; afmEcrireReg(); afmRendre(); }
   }
@@ -7820,7 +8010,6 @@
   chargerBaseCache();
   chargerBaseAuto();
   rendreRegistre();
-  rendreCadenceGrille();
   if ($('porAnneeInput') && !$('porAnneeInput').value) $('porAnneeInput').value = anneeCourante();
   if ($('ueAnneeInput') && !$('ueAnneeInput').value) $('ueAnneeInput').value = anneeCourante();
   assembler1();
@@ -8332,6 +8521,7 @@
   <div id="lexResultat" aria-live="polite"></div>
   <div id="lexVueListe">
     <p class="mini">La liste est lue directement dans <code>data/lexique.js</code> : rien à charger. Les mots sont de purs textes, sans date dans le fichier : la colonne « Dernière modification » vient du journal de l'outil.</p>
+    <div id="lexMigrTout"></div>
     <div class="barre fen-collant-bande">
       <input type="text" id="lexRecherche" placeholder="Chercher (titre, identifiant, mot de recherche)" autocomplete="off">
       <select id="lexFiltre" aria-label="Filtre">
@@ -8339,6 +8529,8 @@
         <option value="chiffre">Répertoire : tous les mots avec un chiffre ou une date dans le texte</option>
         <option value="details-reverifier">Chiffres à revérifier (bientôt, périmés, jamais vérifiés)</option>
         <option value="mot-reverifier">Mots à revérifier (jamais vérifiés ou plus de 6 mois)</option>
+        <option value="fiches-arevoir">Mots dont une fiche liée dit autre chose sur un montant, un taux, une durée ou un plafond (à revoir)</option>
+        <option value="fiches-aregarder">Mots dont une fiche liée diffère seulement sur un âge ou une année, ou est plus récente (moins urgent)</option>
         <option value="details-ajour">Chiffres à jour (ou faits qui ne changent pas)</option>
         <option value="second-chiffre">Second niveau (« En savoir plus ») avec des chiffres</option>
         <option value="second-reverifier">Second niveau à revérifier (bientôt, périmé, jamais vérifié)</option>
@@ -11651,7 +11843,7 @@
   // Une mise à jour dont toutes les sources sont déjà au registre des adresses est pré-vérifiée d'office (Denis peut toujours décocher).
   function fcSourcesConnues(l) { return !!l && l.genre === 'maj' && !(l.sourcesAAjouter || []).length && (l.sources || []).every(function (s) { return s && s.auRegistre; }); }
   function fcPrev(l) { return fc.src[l.id] !== undefined ? !!fc.src[l.id] : (!!l.prev || fcSourcesConnues(l)); }
-  // Validation par lots (consigne 624) : l'enregistrement accepte 60 fichiers au plus (veilleDepot.publier) ; 50 fiches laissent la place au sas, au registre et aux changements.
+  // Validation par lots (consigne 624) : l'enregistrement accepte 100 fichiers au plus (veilleDepot.publier) ; 50 fiches laissent la place au sas, au registre et aux changements.
   var FC_LOT = 50;
   function fcNbValidees() { return Object.keys(fc.attente).filter(function (k) { return fc.attente[k] === 'valider'; }).length; }
   function fcLotCandidates() { return fcFiltrees().filter(function (x) { return x.genre === 'maj' && fcPrev(x) && !fcBloquages(x).length && !fc.attente[x.id]; }); }
@@ -11754,6 +11946,18 @@
       h += '<div class="chg-champ"><label>' + esc(x.libelle) + '</label><div class="valeur fc-val">' + (x.avant ? (/\n/.test(x.avant + x.apres) ? fcDiffLignes(x.avant, x.apres) : fcDiffMots(x.avant, x.apres)) : '<ins class="chg-ins">' + esc(x.apres) + '</ins>') + '</div></div>';
     });
     if (l.corps) { h += '<div class="chg-champ"><label>Texte de la fiche</label><div class="valeur">' + fcDiffCorps(l.corps.avant, l.corps.apres) + '</div></div>'; }
+    // Source unique des chiffres (consigne 682) : ce que la publication de cette fiche change AUSSI dans le Lexique (les mots qui lisent leurs chiffres ici), sans rien à saisir.
+    if ((l.effetLexique || []).length) {
+      h += '<div class="chg-champ"><label>Ce que cela change aussi dans le Lexique</label><div class="valeur">'
+        + "<div class=\"mini\">Ces mots lisent leurs chiffres dans cette fiche : ils sont mis à jour tout seuls à l'enregistrement, vous n'avez rien à recopier.</div>"
+        + l.effetLexique.map(function (m) {
+          var dates = m.avantDate !== m.apresDate ? ' <span class="mini">vérifié le ' + esc(dateFr(m.avantDate)) + ' &#8594; ' + esc(dateFr(m.apresDate)) + '</span>' : '';
+          var sautLigne = String.fromCharCode(10), avantTxt = m.avant.join(sautLigne), apresTxt = m.apres.join(sautLigne);
+          var lignes = avantTxt !== apresTxt ? '<div class="fc-val">' + fcDiffLignes(avantTxt, apresTxt) + '</div>' : '<div class="mini">Les chiffres ne changent pas, seule la date de vérification avance.</div>';
+          var retard = (m.corpsEnRetard || []).length ? '<div class="note warn"><span>&#9888;&#65039;</span><span>Le texte du mot cite encore ' + esc(m.corpsEnRetard.join(', ')) + ', qui ne figure plus dans la fiche : à corriger ensuite dans le Lexique.</span></div>' : '';
+          return '<div class="fc-source"><strong>' + esc(m.titre) + '</strong>' + dates + lignes + retard + '</div>';
+        }).join('') + '</div></div>';
+    }
     // Les sources EN ENTIER : nom court, texte complet donné par la collecte, adresse ; celles qui ne sont pas au registre se complètent ici même.
     h += '<div class="chg-champ"><label>Sources</label><div class="valeur">' + (l.sources || []).map(function (s) {
       var cle = id + '||' + esc(s.nom), ouvrir = s.adresse ? ' <a class="btn petit" href="' + esc(s.adresse) + '" target="_blank" rel="noopener noreferrer">Ouvrir la source</a>' : '';
@@ -12709,7 +12913,7 @@
   function lxCharger() {
     return appeler('/api/lexique/lister').then(function (r) {
       if (!r.ok) { lxMsg(note('warn', '<strong>Liste impossible.</strong> ' + esc(r.erreur || ''))); return false; }
-      lx.mots = r.mots; lx.univers = r.univers; lx.registres = r.registres; lx.aideRegistres = r.aideRegistres || {}; lx.regles = r.regles; lx.evolution = r.evolution || []; lx.categories = r.categories || {}; lx.migr = r.migrations || {}; lx.aujourdhui = r.aujourdhui; lx.seuil = r.seuilMois || 6;
+      lx.mots = r.mots; lx.univers = r.univers; lx.registres = r.registres; lx.aideRegistres = r.aideRegistres || {}; lx.regles = r.regles; lx.evolution = r.evolution || []; lx.categories = r.categories || {}; lx.migr = r.migrations || {}; lx.recoupees = r.recoupees || []; lx.aujourdhui = r.aujourdhui; lx.seuil = r.seuilMois || 6;
       lxCompterARevoir(); lxRemplirCategories();
       var choisi = $d('lexUnivers').value;
       $d('lexUnivers').innerHTML = '<option value="">Toutes les familles</option>' + Object.keys(lx.univers).sort(function (a, b) { return lx.univers[a].localeCompare(lx.univers[b], 'fr'); }).map(function (k) { return '<option value="' + lxA(k) + '">' + esc(lx.univers[k]) + '</option>'; }).join('');
@@ -12719,7 +12923,39 @@
   }
 
   /* --- les mots --- */
+  // Enregistrement en une fois de toutes les propositions de migration des chiffres (une seule vérification, tout ou rien, annulable par « Défaire la dernière publication »).
+  function lxRendreMigrTout() {
+    var z = $d('lexMigrTout'); if (!z) { return; }
+    var n = Object.keys(lx.migr || {}).length;
+    if (!n) { z.innerHTML = ''; return; }
+    z.innerHTML = '<div class="lot-pre"><strong>' + n + ' proposition' + (n > 1 ? 's' : '') + ' de migration des chiffres en attente</strong> <span class="mini">Chaque fiche garde le message général « chiffres à vérifier » tant que vous n\'avez pas ouvert sa source officielle et cliqué « Marquer comme vérifié ».</span>'
+      + '<div class="barre"><label><input type="checkbox" id="lexMigrToutRelu" style="width:auto"> J\'ai relu les propositions</label> '
+      + '<button class="btn primaire" type="button" id="lexMigrToutBtn" disabled>Enregistrer les ' + n + ' propositions d\'un coup</button></div>'
+      + '<p class="mini">Tout est vérifié en une fois : si une seule fiche pose problème, rien n\'est enregistré et le message dit laquelle. Après l\'enregistrement, « Défaire la dernière publication » remet tout comme avant.</p></div>';
+  }
+  function lxMigrerTout(b) {
+    var ids = Object.keys(lx.migr || {}); if (!ids.length) { return; }
+    var fichiers = ids.map(function (id) {
+      var p = lx.migr[id], champs = { corps: p.fond };
+      if (p.titre) { champs.titre = p.titre; } if (p.titreDeTri) { champs.titreDeTri = p.titreDeTri; } if (p.registres && p.registres.length) { champs.registres = p.registres; }
+      if (p.lignes.length) { champs.details = { verifieLe: '', source: { nom: p.source.nom, url: p.source.url }, lignes: p.lignes.map(function (l) { return { libelle: l.libelle, valeur: l.valeur, categorie: l.categorie, peutChanger: !!l.peutChanger }; }) }; }
+      return { type: 'lexique-champs', id: id, champs: champs, phrase: 'Chiffres déplacés dans le bloc (migration, lot ' + (p.lot || '?') + ')' };
+    });
+    b.disabled = true; b.textContent = 'Enregistrement...';
+    lxMsg(note('', 'Vérification et enregistrement de ' + ids.length + ' fiches en cours (une à deux minutes). <strong>Ne fermez ni cette page ni la fenêtre noire avant le message « Enregistré ».</strong>'));
+    appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
+      if (r.ok) {
+        lxMsg(note('ok', '<strong>Enregistré</strong> (enregistrement ' + esc(r.commit) + ') : ' + (r.resumeLexique || []).length + ' fiches. Les vérifications automatiques sont vertes.'));
+        $d('depotAnnuler').style.display = 'inline-block';
+        lxCharger();
+      } else {
+        lxMsg(note('warn', '<strong>Rien n\'a été enregistré.</strong> ' + esc(r.erreur || '') + detailEchec(r) + '<br>Corrigez la fiche citée (bouton « Proposition de migration » sur sa ligne), ou prévenez Claude en lui copiant ce message.'));
+        lxRendreMigrTout();
+      }
+    });
+  }
   function lxRendreListe() {
+    lxRendreMigrTout();
     var q = lxNorm($d('lexRecherche').value), f = $d('lexFiltre').value, u = $d('lexUnivers').value, t = $d('lexType').value, cat = $d('lexCategorie').value;
     var l = lx.mots.filter(function (m) {
       if (u && m.univers !== u) { return false; }
@@ -12731,6 +12967,8 @@
       if (f === 'second-chiffre') { return (m.secondNiveau || []).some(function (e) { return e.chiffres; }); }
       if (f === 'second-reverifier') { return (m.secondNiveau || []).some(function (e) { return e.chiffres && e.suiviEtat !== 'ajour'; }); }
       if (f === 'mot-reverifier') { return m.verifEtat !== 'recent'; }
+      if (f === 'fiches-arevoir') { return !!m.fichesARevoir && m.fichesARevoir.niveau === 'fort'; }
+      if (f === 'fiches-aregarder') { return !!m.fichesARevoir && m.fichesARevoir.niveau === 'faible'; }
       if (f === 'details-ajour') { return m.detailsEtat === 'ajour' || m.detailsEtat === 'stable'; }
       if (f === 'sansvariante') { return !m.variantes.length; }
       if (f === 'sansrenvoi') { return !m.relations.length; }
@@ -12741,12 +12979,12 @@
     if (f === 'mot-reverifier') { l.sort(function (a, b) { return (a.verifieLe || '') < (b.verifieLe || '') ? -1 : ((a.verifieLe || '') > (b.verifieLe || '') ? 1 : 0); }); }
     if (f === 'modifies') { l.sort(function (a, b) { return a.modifieLe < b.modifieLe ? 1 : (a.modifieLe > b.modifieLe ? -1 : 0); }); }
     $d('lexStats').textContent = lx.mots.length + ' mots dans le Lexique. ' + l.length + ' correspondent' + (l.length > lx.nbAff ? ' (les ' + lx.nbAff + ' premiers sont montrés).' : '.');
-    var cpt = { chiffre: 0, 'details-reverifier': 0, 'mot-reverifier': 0, sansvariante: 0, sansrenvoi: 0, jamaiscite: 0 };
-    lx.mots.forEach(function (m) { if (lxAChiffre(m)) { cpt.chiffre++; } if (lxARevoir(m)) { cpt['details-reverifier']++; } if (m.verifEtat !== 'recent') { cpt['mot-reverifier']++; } if (!m.variantes.length) { cpt.sansvariante++; } if (!m.relations.length) { cpt.sansrenvoi++; } if (!m.entrants && !m.citeParCadre) { cpt.jamaiscite++; } });
-    $d('lexResume').innerHTML = '<span class="mini">À regarder :</span> ' + [['chiffre', 'avec un chiffre ou une date'], ['details-reverifier', 'chiffres à revérifier'], ['mot-reverifier', 'mots à revérifier (vérification du contenu)'], ['sansrenvoi', 'sans renvoi'], ['sansvariante', 'sans mot de recherche'], ['jamaiscite', 'cités par aucun autre mot']].map(function (x) { return '<button class="btn petit' + (f === x[0] ? ' primaire' : '') + (x[0] === 'chiffre' || x[0] === 'details-reverifier' ? ' filtre-chiffres' : (x[0] === 'mot-reverifier' ? ' filtre-contenu' : '')) + '" type="button" data-lx-resume="' + x[0] + '">' + cpt[x[0]] + ' ' + x[1] + '</button>'; }).join(' ') + (f !== 'tout' ? ' <button class="btn petit" type="button" data-lx-resume="tout">Tout afficher</button>' : '');
+    var cpt = { chiffre: 0, 'details-reverifier': 0, 'mot-reverifier': 0, 'fiches-arevoir': 0, 'fiches-aregarder': 0, sansvariante: 0, sansrenvoi: 0, jamaiscite: 0 };
+    lx.mots.forEach(function (m) { if (lxAChiffre(m)) { cpt.chiffre++; } if (lxARevoir(m)) { cpt['details-reverifier']++; } if (m.verifEtat !== 'recent') { cpt['mot-reverifier']++; } if (m.fichesARevoir && m.fichesARevoir.niveau === 'fort') { cpt['fiches-arevoir']++; } if (m.fichesARevoir && m.fichesARevoir.niveau === 'faible') { cpt['fiches-aregarder']++; } if (!m.variantes.length) { cpt.sansvariante++; } if (!m.relations.length) { cpt.sansrenvoi++; } if (!m.entrants && !m.citeParCadre) { cpt.jamaiscite++; } });
+    $d('lexResume').innerHTML = '<span class="mini">À regarder :</span> ' + [['chiffre', 'avec un chiffre ou une date'], ['details-reverifier', 'chiffres à revérifier'], ['mot-reverifier', 'mots à revérifier (vérification du contenu)'], ['fiches-arevoir', 'dont une fiche liée est à revoir (montant, taux, durée, plafond)'], ['fiches-aregarder', 'à regarder si le temps (âges, années, fiche plus récente)'],['sansrenvoi', 'sans renvoi'], ['sansvariante', 'sans mot de recherche'], ['jamaiscite', 'cités par aucun autre mot']].map(function (x) { return '<button class="btn petit' + (f === x[0] ? ' primaire' : '') + (x[0] === 'chiffre' || x[0] === 'details-reverifier' ? ' filtre-chiffres' : (x[0] === 'mot-reverifier' ? ' filtre-contenu' : '')) + '" type="button" data-lx-resume="' + x[0] + '">' + cpt[x[0]] + ' ' + x[1] + '</button>'; }).join(' ') + (f !== 'tout' ? ' <button class="btn petit" type="button" data-lx-resume="tout">Tout afficher</button>' : '');
     lx.visibles = l;
     $d('lexCorps').innerHTML = l.slice(0, lx.nbAff).map(function (m) {
-      return '<tr><td><input type="checkbox" style="width:auto" data-lx-sel="' + lxA(m.id) + '"' + (lx.sel[m.id] ? ' checked' : '') + ' aria-label="Cocher ' + lxA(m.titre) + '"></td><td><strong>' + esc(m.titre) + '</strong>' + (lxLotDe(m.id) ? ' <span class="etiq etiq-lot">pré-enregistré</span>' : '') + (m.type === 'notion' ? ' <span class="mini">notion</span>' : '') + (lxAChiffre(m) ? ' <span class="etiq etiq-chiffres">chiffre ou date</span>' : '') + (m.detailsEtat && m.detailsEtat !== 'sans' ? ' <span class="etiq etiq-chiffres' + (lxARevoir(m) ? '' : ' calme') + '">chiffres : ' + esc(LX_ETATS_DETAILS[m.detailsEtat] || m.detailsEtat) + '</span>' : '') + '<br><span class="etiq etiq-contenu' + (m.verifEtat === 'recent' ? ' calme' : '') + '">' + (m.verifEtat === 'jamais' ? 'contenu jamais vérifié' : (m.verifEtat === 'a-revoir' ? 'contenu à revérifier (vérifié le ' : 'contenu vérifié le ') + esc(dateFr(m.verifieLe)) + (m.verifEtat === 'a-revoir' ? ')' : '')) + '</span><br><span class="mini mono">' + esc(m.id) + '</span></td><td>' + esc(lx.univers[m.univers] || m.univers) + '</td><td>' + m.variantes.length + ' sur ' + (lx.regles.maxVariantes || 4) + '</td><td>' + m.relations.length + ' (cité ' + m.entrants + ' fois)</td><td>' + (m.modifieLe ? esc(lxQuand(m.modifieLe)) : '<span class="mini">avant le journal</span>') + '</td><td><button class="btn petit" type="button" data-lx-modifier="' + lxA(m.id) + '">Modifier</button>' + (lx.migr && lx.migr[m.id] ? '<br><button class="btn petit primaire" type="button" data-lx-migrer="' + lxA(m.id) + '">Proposition de migration (lot ' + esc(String(lx.migr[m.id].lot || '?')) + ')</button>' : '') + '</td></tr>';
+      return '<tr><td><input type="checkbox" style="width:auto" data-lx-sel="' + lxA(m.id) + '"' + (lx.sel[m.id] ? ' checked' : '') + ' aria-label="Cocher ' + lxA(m.titre) + '"></td><td><strong>' + esc(m.titre) + '</strong>' + (lxLotDe(m.id) ? ' <span class="etiq etiq-lot">pré-enregistré</span>' : '') + (m.fichesRelues ? ' <span class="etiq calme" title="Les chiffres de ce mot ont été relus sur leur source officielle, après la dernière vérification des fiches liées">chiffres relus sur la source</span>' : '') + (m.fichesARevoir ? ' <span class="etiq' + (m.fichesARevoir.niveau === 'fort' ? '' : ' calme') + '">' + (m.fichesARevoir.niveau === 'fort' ? 'fiche liée à revoir' : 'fiche liée à regarder, moins urgent') + '</span><div class="mini">' + esc(m.fichesARevoir.phrase) + '</div>' : '') + (m.type === 'notion' ? ' <span class="mini">notion</span>' : '') + (lxAChiffre(m) ? ' <span class="etiq etiq-chiffres">chiffre ou date</span>' : '') + (m.detailsEtat && m.detailsEtat !== 'sans' ? ' <span class="etiq etiq-chiffres' + (lxARevoir(m) ? '' : ' calme') + '">chiffres : ' + esc(LX_ETATS_DETAILS[m.detailsEtat] || m.detailsEtat) + '</span>' : '') + '<br><span class="etiq etiq-contenu' + (m.verifEtat === 'recent' ? ' calme' : '') + '">' + (m.verifEtat === 'jamais' ? 'contenu jamais vérifié' : (m.verifEtat === 'a-revoir' ? 'contenu à revérifier (vérifié le ' : 'contenu vérifié le ') + esc(dateFr(m.verifieLe)) + (m.verifEtat === 'a-revoir' ? ')' : '')) + '</span><br><span class="mini mono">' + esc(m.id) + '</span></td><td>' + esc(lx.univers[m.univers] || m.univers) + '</td><td>' + m.variantes.length + ' sur ' + (lx.regles.maxVariantes || 4) + '</td><td>' + m.relations.length + ' (cité ' + m.entrants + ' fois)</td><td>' + (m.modifieLe ? esc(lxQuand(m.modifieLe)) : '<span class="mini">avant le journal</span>') + '</td><td><button class="btn petit" type="button" data-lx-modifier="' + lxA(m.id) + '">Modifier</button>' + (lx.migr && lx.migr[m.id] ? '<br><button class="btn petit primaire" type="button" data-lx-migrer="' + lxA(m.id) + '">Proposition de migration (lot ' + esc(String(lx.migr[m.id].lot || '?')) + ')</button>' : '') + '</td></tr>';
     }).join('') || '<tr><td colspan="7" class="mini">Aucun mot ne correspond.</td></tr>';
     $d('lexPlus').style.display = l.length > lx.nbAff ? 'inline-block' : 'none';
     $d('lexLot').style.display = f === 'details-reverifier' ? 'block' : 'none';
@@ -12801,8 +13039,20 @@
     if (!l.length) { return ''; }
     return '<div class="fic-ligne"><span class="eti">En savoir plus</span><div class="val"><p class="mini">Lecture seule : ' + l.map(function (e) { return esc(e.titre) + (e.chiffres ? ' (chiffres, ' + esc(LX_ETATS_SUIVI[e.suiviEtat] || e.suiviEtat) + (e.verifieLe ? ', vérifié le ' + esc(dateFr(e.verifieLe)) : '') + ')' : ' (sans chiffre)'); }).join(' ; ') + '. Pour le modifier, demandez à Claude.</p></div></div>';
   }
+  // Un mot dont les chiffres sont lus dans une fiche du cadre (consigne 682) : les lignes et la date viennent de la fiche, rien à saisir ici sauf la source officielle et la phrase générale.
+  function lxBlocDetailsDepuisFiche(c, d, dep, ch) {
+    var h = '<div class="fic-ligne' + (ch.details ? ' change' : '') + '" data-lx-c="details"><span class="eti">Les chiffres à jour</span><div class="val">';
+    h += '<div class="note" data-lx-depuis-fiche="1"><span>&#128279;</span><span><strong>Les chiffres de ce mot sont lus dans la fiche « ' + esc(dep.titre) + ' »</strong>' + (dep.verifieLe ? ', vérifiée le <strong>' + esc(dateFr(dep.verifieLe)) + '</strong>' : '') + '.<br><span class="mini">Rien à tenir ici. Quand la fiche est mise à jour, ce mot l\'est aussi, automatiquement, à l\'enregistrement. Pour changer un chiffre, ouvrez la fiche.</span> ' + (dep.rayon ? '<button class="btn petit primaire" type="button" data-lx-ouvrir-fiche="' + lxA(dep.rayon + '|' + dep.fiche) + '">Ouvrir la fiche</button>' : '') + '</span></div>';
+    if (dep.corpsEnRetard && dep.corpsEnRetard.length) { h += '<div class="note warn"><strong>Le texte du mot cite encore ' + esc(dep.corpsEnRetard.join(', ')) + '</strong>, qui n' + String.fromCharCode(39) + 'est plus dans la fiche. Les chiffres ci-dessous sont à jour, pas la phrase du mot : corrigez-la dans « Texte du mot » au-dessus, ou demandez à Claude.</div>'; }
+    h += lxDatalistsDetails() + '<p class="mini"><strong>Lecture seule</strong> (' + (d.verifieLe ? 'vérifiés le ' + esc(dateFr(d.verifieLe)) : 'jamais vérifiés') + ') :</p><ul class="mini">' + d.lignes.map(function (l) { return '<li>' + esc(l.libelle) + ' : <strong>' + esc(l.valeur) + '</strong></li>'; }).join('') + '</ul>';
+    h += '<div class="fic-sous"><input type="text" data-lx-dsrc="nom" list="lexSrcDl" value="' + lxA(d.source.nom) + '" placeholder="Source officielle (nom)" style="min-width:14rem"><input type="text" data-lx-dsrc="url" value="' + lxA(d.source.url) + '" placeholder="https://adresse-de-la-source" style="min-width:18rem"></div>';
+    h += '<div class="fic-sous"><label class="mini" for="lexDetGen" style="display:block;width:100%">Phrase générale (sans aucun chiffre) : elle remplace le texte du mot quand la vérification de la fiche a plus de ' + (lx.seuil || 6) + ' mois</label><textarea id="lexDetGen" data-lx-dgen="1" rows="3" style="width:100%">' + esc(d.phraseGenerale || '') + '</textarea></div>';
+    return h + '</div></div>';
+  }
   function lxBlocDetails(c, ed, ch) {
     var d = c.details, max = (lx.regles && lx.regles.maxLignesDetails) || 8;
+    var depF = c.id && d && !d.illisible ? (lxMot(c.id) || {}).chiffresDepuisFiche : null;
+    if (depF) { return lxBlocDetailsDepuisFiche(c, d, depF, ch); }
     var h = '<div class="fic-ligne' + (ch.details ? ' change' : '') + '" data-lx-c="details"><span class="eti">Les chiffres à jour</span><div class="val">';
     if (d && d.illisible) { return h + note('warn', 'Le bloc des chiffres de cette fiche ne se lit pas (' + esc(d.illisible) + '). Il n\'est pas modifiable ici : à corriger avec Claude.') + '</div></div>'; }
     h += '<div id="lexDetRep">' + lxHtmlReperes() + '</div>' + lxDatalistsDetails();
@@ -12995,10 +13245,12 @@
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) { return; }
     if (b.hasAttribute('data-lx-modifier')) { lxOuvrirMot(b.getAttribute('data-lx-modifier')); return; }
     if (b.hasAttribute('data-lx-migrer')) { lxOuvrirAvecMigration(b.getAttribute('data-lx-migrer')); return; }
+    if (b.id === 'lexMigrToutBtn') { lxMigrerTout(b); return; }
     if (!lx.cur) { return; }
     var c = lx.cur;
     if (b.hasAttribute('data-lx-reg-reco')) { c.registres = lxRecoRegistres(c).reco.slice(); lx.relu = false; lxRendreForme(); lxPlanifierVerif(); return; }
     if (b.hasAttribute('data-lx-var-sup')) { c.variantes.splice(parseInt(b.getAttribute('data-lx-var-sup'), 10), 1); lx.relu = false; lxRendreForme(); lxPlanifierVerif(); }
+    else if (b.hasAttribute('data-lx-ouvrir-fiche')) { var pf = b.getAttribute('data-lx-ouvrir-fiche').split('|'); $d('ficFenetre').style.display = 'block'; $d('ficTitreFenetre').textContent = 'Les fiches de « Comprendre le cadre »'; ficOrig = null; ficCur = null; ficOuvrirFiche(pf[0], pf[1]); }
     else if (b.id === 'lexDetAjout') { c.details = lxDetailsVide(); lx.detOuvert = false; lx.relu = false; lxRendreForme(); lxPlanifierVerif(); }
     else if (b.id === 'lexDetLigne') { c.details.lignes.push({ libelle: '', valeur: '', categorie: 'montant', peutChanger: true }); lx.relu = false; lxRendreForme(); lxPlanifierVerif(); }
     else if (b.hasAttribute('data-lx-dsup')) { c.details.lignes.splice(parseInt(b.getAttribute('data-lx-dsup'), 10), 1); lx.relu = false; lxRendreForme(); lxPlanifierVerif(); }
@@ -13160,11 +13412,34 @@
   function lxIdsCoches() { return Object.keys(lx.sel).filter(function (k) { return lx.sel[k] && lxMot(k); }); }
   function lxRendreBarreSel() {
     var z = $d('lexSelBarre'); if (!z) { return; }
-    var n = lxIdsCoches().length, aff = Math.min(lx.visibles.length, lx.nbAff);
+    var n = lxIdsCoches().length, aff = Math.min(lx.visibles.length, lx.nbAff), nbRec = lxFichesRecoupeesAttente().length, nbCh = lxFichesChiffresCochees().length;
     z.innerHTML = '<span class="mini">Valider le contenu de plusieurs mots d\'un coup :</span> <button class="btn petit" type="button" data-lx-sel-tout="affiches">Cocher les ' + aff + ' affichés</button>'
       + (lx.visibles.length > aff ? ' <button class="btn petit" type="button" data-lx-sel-tout="liste">Cocher les ' + lx.visibles.length + ' mots de cette liste</button>' : '')
       + ' <button class="btn petit" type="button" data-lx-sel-tout="rien">Tout décocher</button> <span class="mini">' + n + ' coché' + (n > 1 ? 's' : '') + '</span> '
-      + '<button class="btn petit btn-contenu" type="button" id="lexSelMarquer"' + (n ? '' : ' disabled') + '>Marquer ' + (n === 1 ? 'le mot coché' : (n > 1 ? 'les ' + n + ' mots cochés' : 'les mots cochés')) + ' comme vérifié' + (n === 1 ? '' : 's') + ' aujourd\'hui</button>';
+      + '<button class="btn petit btn-contenu" type="button" id="lexSelMarquer"' + (n ? '' : ' disabled') + '>Marquer ' + (n === 1 ? 'le mot coché' : (n > 1 ? 'les ' + n + ' mots cochés' : 'les mots cochés')) + ' comme vérifié' + (n === 1 ? '' : 's') + ' aujourd\'hui</button>'
+      + '<div class="fic-sous" style="margin-top:.5rem"><span class="mini"><strong>Chiffres à jour :</strong> dater d\'un coup les chiffres des fiches recoupées (valeurs lues sur leur source par un assistant, par vous ou par Claude).</span> '
+      + (nbRec ? '<button class="btn petit btn-verif" type="button" id="lexSelRecoupees">Cocher les ' + nbRec + ' fiches recoupées</button> ' : '<span class="mini">Aucune fiche recoupée en attente.</span> ')
+      + '<button class="btn petit btn-verif" type="button" id="lexSelChiffres"' + (nbCh ? '' : ' disabled') + '>Marquer les chiffres de ' + nbCh + ' fiche' + (nbCh > 1 ? 's' : '') + ' cochée' + (nbCh > 1 ? 's' : '') + ' comme vérifiés aujourd\'hui</button></div>';
+  }
+  function lxFichesChiffresCochees() { return lxIdsCoches().filter(function (id) { var m = lxMot(id); return m && !m.chiffresDepuisFiche && m.details && !m.details.illisible && m.details.lignes && m.details.lignes.length && m.details.verifieLe !== lx.aujourdhui; }); }
+  function lxFichesRecoupeesAttente() { return (lx.recoupees || []).filter(function (id) { var m = lxMot(id); return m && !m.chiffresDepuisFiche && m.details && !m.details.illisible && m.details.lignes && m.details.lignes.length && m.details.verifieLe !== lx.aujourdhui; }); }
+  function lxMarquerChiffresSelection(b) {
+    var ids = lxFichesChiffresCochees(); if (!ids.length) { return; }
+    var noms = ids.map(function (id) { return '- ' + lxMot(id).titre; }).join('\n');
+    var horsListe = ids.filter(function (id) { return (lx.recoupees || []).indexOf(id) === -1; }).length;
+    if (!window.confirm('Vous confirmez que les chiffres de ces ' + ids.length + ' fiches ont été lus sur leur source officielle (par un assistant, par vous ou par Claude) et sont justes ?\n\n' + noms + (horsListe ? '\n\nATTENTION : ' + horsListe + ' de ces fiches ne figurent pas dans la liste des fiches recoupées.' : '') + '\n\nLa date du jour sera notée sur chacune. Les valeurs ne changent pas.')) { return; }
+    b.disabled = true;
+    var fichiers = ids.map(function (id) {
+      var d = lxCopie(lxMot(id).details); d.verifieLe = lx.aujourdhui;
+      return { type: 'lexique-champs', id: id, champs: { details: d }, phrase: 'Chiffres vérifiés sur leur source le ' + dateFr(lx.aujourdhui) };
+    });
+    lxMsg(note('', 'Enregistrement de ' + ids.length + ' fiches en cours (une à deux minutes). <strong>Ne fermez ni cette page ni la fenêtre noire avant le message « Enregistré ».</strong>'));
+    appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
+      if (!r.ok) { b.disabled = false; lxMsg(note('warn', '<strong>Rien n\'a été enregistré.</strong> ' + esc(r.erreur || '') + detailEchec(r) + '<br>Rien n\'a changé : corrigez la fiche citée ou prévenez Claude en lui copiant ce message.')); return; }
+      lxMsg(note('ok', '<strong>Enregistré</strong> (enregistrement ' + esc(r.commit) + ') : les chiffres de ' + ids.length + ' fiches sont datés du ' + esc(dateFr(lx.aujourdhui)) + '.'));
+      $d('depotAnnuler').style.display = 'inline-block';
+      lx.sel = {}; lxCharger();
+    });
   }
   function lxMarquerSelection(b) {
     var ids = lxIdsCoches(); if (!ids.length) { return; }
@@ -13185,6 +13460,8 @@
       lxRendreListe();
     }
     else if (b.id === 'lexSelMarquer') { lxMarquerSelection(b); }
+    else if (b.id === 'lexSelRecoupees') { lx.sel = {}; lxFichesRecoupeesAttente().forEach(function (id) { lx.sel[id] = true; }); $d('lexFiltre').value = 'tout'; $d('lexRecherche').value = ''; $d('lexUnivers').value = ''; lx.nbAff = 600; lxRendreListe(); lxRendreBarreSel(); }
+    else if (b.id === 'lexSelChiffres') { lxMarquerChiffresSelection(b); }
     else if (b.hasAttribute('data-lx-lot-reprendre')) { lxOuvrirMot(b.getAttribute('data-lx-lot-reprendre')); }
     else if (b.hasAttribute('data-lx-lot-retirer')) { lxLotRetirer(b.getAttribute('data-lx-lot-retirer')); lxRendreListe(); }
     else if (b.id === 'lexLotVider') { if (window.confirm('Vider le lot ? Les mots pré-enregistrés sont oubliés (le Lexique n\'a pas été touché).')) { lx.lot = []; lxLotSauver(); lxRendreListe(); } }
@@ -13218,6 +13495,7 @@
       }
     });
   }
+  $d('lexMigrTout').addEventListener('change', function (e) { if (e.target.id === 'lexMigrToutRelu') { $d('lexMigrToutBtn').disabled = !e.target.checked; } });
   $d('lexVueAvant').addEventListener('change', function (e) { if (e.target.id === 'lexAvantRelu') { $d('lexEnregistrer').disabled = !e.target.checked; $d('lexPreEnregistrer').disabled = !e.target.checked; } });
   $d('lexVueAvant').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) { return; }
@@ -13555,6 +13833,7 @@
     lx.cur.corps = p.fond;
     if (p.titre) { lx.cur.titre = p.titre; }
     if (p.titreDeTri) { lx.cur.titreDeTri = p.titreDeTri; }
+    if (p.registres && p.registres.length) { lx.cur.registres = p.registres.slice(); }
     if (p.lignes.length) { lx.cur.details = { verifieLe: '', source: { nom: p.source.nom, url: p.source.url }, lignes: p.lignes.map(function (l) { return { libelle: l.libelle, valeur: l.valeur, categorie: l.categorie, peutChanger: !!l.peutChanger }; }) }; }
     lx.phrase = 'Chiffres déplacés dans le bloc (migration, lot ' + (p.lot || '?') + ')';
     lx.relu = false; lx.detOuvert = false; lxRendreForme(); lxPlanifierVerif();
@@ -13643,7 +13922,12 @@
   function tpAppliquer(r) {
     if (r && r.ok) { tp.liste = r.taches; tp.compte = r.compte; tp.aujourdhui = r.aujourdhui; tp.erreur = ''; } else { tp.erreur = (r && r.erreur) || 'erreur inconnue'; }
     tpRendre();
+    try { if (typeof afmRendre === 'function') { afmRendre(); } } catch (e) { /* l'accueil n'est pas chargé */ }   // la ligne « Dates fixes » de l'accueil lit la même liste
   }
+  // Pont vers l'accueil (barre « Où j'en suis ») : la même liste, jamais recopiée. null tant que le serveur n'a pas répondu (ou hors lanceur).
+  window.tpPourAccueil = function () { return (tp.erreur || !tp.aujourdhui) ? null : tp.liste; };
+  window.tpOuvrirTache = function (id) { var t = tpTache(id); if (!t) { return; } tp.filtre = t.etat === 'avenir' ? 'avenir' : (t.etat === 'faite' ? 'faite' : 'afaire'); tp.ouverte = id; tpBasculer(true); };
+  window.tpOuvrirPanneau = function (filtre) { tp.filtre = filtre || 'afaire'; tp.ouverte = null; tpBasculer(true); };
   function tpCharger() {
     return appeler('/api/taches/lire', {}).then(function (r) {
       tpAppliquer(r);
@@ -13804,6 +14088,13 @@
   // Les réponses ne sont plus limitées au jour même (demande de Denis, 09/11/2026) : elles restent d'un jour à l'autre jusqu'à ce qu'on les efface ou qu'on les mette de côté une fois traitées.
   function lireLocal() { try { var o = JSON.parse(localStorage.getItem(CLE) || '{}'); return o && o.rep ? o.rep : {}; } catch (e) { return {}; } }
   function ecrireLocal() { try { localStorage.setItem(CLE, JSON.stringify({ jour: jourLocal(), rep: _tc.rep })); } catch (e) { /* tant pis */ } }
+  // « Terminé » (décision de Denis, 02/12/2026, option A) : une carte n'est « faite » que quand Denis clique lui-même sur « Terminé ». Avant, la date de passage s'écrivait toute seule dès qu'une seule réponse utilisable était collée : la veille de la semaine passait « à jour » sans la réponse de l'autre assistant et sans les sites non lus. Une réponse ajoutée ou effacée rouvre la carte.
+  var CLE_TERMINE = 'veille_tc_termine';
+  function lireTermine() { try { var o = JSON.parse(localStorage.getItem(CLE_TERMINE) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function ecrireTermine(o) { try { localStorage.setItem(CLE_TERMINE, JSON.stringify(o)); } catch (e) { /* tant pis */ } }
+  function estTermine(id) { return !!lireTermine()[id]; }
+  function oublierTermine(id) { var t = lireTermine(); if (t[id]) { delete t[id]; ecrireTermine(t); } }
+  function rafraichirAFaire() { try { if (typeof afmRendre === 'function') { afmRendre(); } } catch (e) { /* l'écran « À faire maintenant » n'est pas chargé */ } }
 
   /* ---------- La veille de la semaine : plusieurs réponses côte à côte et sites que personne n'a pu lire (décision de Denis, 08/11/2026, consigne 180) ---------- */
   // Les réponses s'ajoutent dans UN seul fichier (hebdo.md), chacune sous une ligne « === Réponse de ChatGPT (collée à 21:27) === » : jamais remplacées, jamais refusées pour leur format.
@@ -13842,7 +14133,7 @@
     });
     ordre.forEach(function (k) {
       var v = vus[k], lecteurs = lus.filter(function (r) { return Object.keys(r.lu.ouverts).some(function (d) { return semCleDe(d, libre) === k; }); }).map(function (r) { return r.auteur; });
-      if (lecteurs.length && !(textes && textes[k])) { lues.push({ cle: k, nom: v.site ? v.site.nom : v.domaine, par: lecteurs }); } else { liste.push(v); }
+      if (lecteurs.length && !(textes && textes[k])) { lues.push({ cle: k, nom: v.site ? v.site.nom : v.domaine, par: lecteurs, url: v.site ? v.site.url : (v.urlAssistant || '') }); } else { liste.push(v); }
     });
     return { liste: liste, lues: lues };
   }
@@ -13890,6 +14181,7 @@
     var aide = hebdo ? 'Ces pages n’ont été lues ni par l’un ni par l’autre des assistants (bloquées, introuvables ou non essayées). Ouvrez-les vous-même, copiez le texte, collez-le ici. Une page lue par au moins un assistant n’apparaît pas.'
       : 'Ces pages n’ont été lues ni par l’un ni par l’autre des assistants (bloquées par un robot anti-lecture, introuvables ou non essayées). Ouvrez-les vous-même, copiez le texte, puis collez-le ici : il est ajouté aux réponses de cette carte, à côté de celles de ChatGPT et de Perplexity, et Claude l’analyse avec elles pour voir s’il y a des fiches à faire. Une page lue par au moins un assistant n’apparaît pas.';
     return '<' + (hebdo ? 'div class="tc-carte"' : 'div class="tc-sem-bloc"') + ' id="tc_sem_sites' + suf + '"><div class="tc-tete"><strong>Sites que personne n’a pu lire (<span id="sem_nb_sites' + suf + '">0</span>)</strong></div>'
+      + (hebdo ? '<div class="jorf-bloc" style="margin:.4rem 0 .8rem"><strong>Le Journal officiel, lu par l’outil</strong><p class="sous-titre" style="margin:.2rem 0 .4rem">Légifrance refuse les robots, mais le même Journal officiel est publié en données ouvertes : un clic, l’outil lit les 7 derniers jours, classe chaque texte (à lire, à regarder, autre : rien n’est caché) et le rapproche de vos fiches. Cela remplace la copie à la main de Légifrance.</p><div class="btn-rangee"><button class="btn primaire" type="button" onclick="tcLireJorf(this)">Lire le Journal officiel avec l’outil</button></div><div class="jorf-res"></div></div>' : '')
       + '<p class="sous-titre" style="margin:.3rem 0">' + aide + '</p>'
       + '<div id="sem_sites' + suf + '"></div><details id="sem_lues_zone' + suf + '" style="display:none"><summary>Pages déjà lues par un assistant (<span id="sem_nb_lues' + suf + '">0</span>)</summary><div id="sem_lues' + suf + '" class="sous-titre"></div></details></div>';
   }
@@ -13939,7 +14231,7 @@
     $t('sem_nb_sites' + suf).textContent = restant;
     $t('sem_lues_zone' + suf).style.display = calc.lues.length ? '' : 'none';
     $t('sem_nb_lues' + suf).textContent = calc.lues.length;
-    $t('sem_lues' + suf).innerHTML = calc.lues.map(function (l) { return '<div>&#9989; ' + echap(l.nom) + ' : lue par ' + echap(l.par.join(' et ')) + '</div>'; }).join('');
+    $t('sem_lues' + suf).innerHTML = calc.lues.map(function (l) { return '<div>&#9989; ' + echap(l.nom) + ' : lue par ' + echap(l.par.join(' et ')) + (/^https:\/\//.test(l.url || '') ? ' <a href="' + echap(l.url) + '" target="_blank" rel="noopener noreferrer">Ouvrir le site</a>' : '') + '</div>'; }).join('');
   }
   function semAjouter(auteur, txt, btn, depuisZone, card) {
     card = card || 'hebdo'; var suf = semSuf(card);
@@ -14116,21 +14408,21 @@
       + '<button class="btn" type="button" data-tc="vers-main" data-id="' + id + '">Aller chercher moi-même</button></div>'
       + '<p class="sous-titre" style="margin:.1rem 0 .4rem">Collez ce message dans la conversation où l\u2019assistant a répondu. S\u2019il refuse encore, lancez le prompt avec l\u2019autre assistant (boutons de cette carte), ou ouvrez vous-même les sites de la section « À aller chercher vous-même ».</p>';
   }
-  // Une réponse compte comme « passage fait » seulement si elle est utilisable et complète.
+  // Une réponse peut être « terminée » seulement si elle est utilisable et complète.
   function reponseTerminee(id) { var a = analyserReponse(id, _tc.rep[id]); return !!(_tc.rep[id] || '').trim() && a.niveau !== 'inutilisable' && !a.coupee; }
-  // Dit à l'écran « À faire maintenant » qu'un passage a eu lieu (mêmes fonctions que les anciens écrans de lecture).
+  // Dit à l'écran « À faire maintenant » qu'un passage a eu lieu (mêmes fonctions que les anciens écrans de lecture). Appelée SEULEMENT par le bouton « Terminé » (jamais à l'enregistrement d'une réponse).
   function noterPassageDe(id) {
-    if (!reponseTerminee(id)) { return; }
     var j = jourCourant();
     if (id === 'hebdo') { try { localStorage.setItem('veille_hebdo_derniere', j); } catch (e) {} noterPassage('veille', j); }
     else if (/^rayon-/.test(id)) { noterPassage('rayon:' + id.slice(6), j); }
     else if (/^balayage-/.test(id)) {
       var tous = _tc.liste.filter(function (y) { return /^balayage-/.test(y.id); });
-      if (tous.length && tous.every(function (y) { return reponseTerminee(y.id); })) { marquerTrimFait('balayage', balInfoCourant().moisFin); }
+      if (tous.length && tous.every(function (y) { return estTermine(y.id); })) { marquerTrimFait('balayage', balInfoCourant().moisFin); }
     }
     else if (id === 'chiffres') { marquerTrimFait('chiffres', infoTrim('chiMois', 'chiPeriode').moisFin); }
     else if (id === 'reseau') { marquerTrimFait('confronter', infoTrim('confMois', 'confPeriode').moisFin); }
     else if (id === 'lexique') { marquerTrimFait('lexique'); }
+    else if (id === 'portrait' || id === 'ue') { noterPassage(id, j); }   // une fois par an : la date vit dans outils/passages.json comme les autres
   }
 
   /* ---------- Les propositions de Claude (lot 4a) : Claude les dépose dans outils/retours/<jour>/propositions/, l'onglet les verse dans les sas qui existent déjà ---------- */
@@ -14155,7 +14447,7 @@
     if (!AVEC_SERVEUR) { _tc.prop = {}; rendrePropositions(); return Promise.resolve(); }
     return appelerTc('/api/propositions/lister', {}).then(function (r) {
       _tc.prop = {}; if (!r || !r.ok) { return []; }
-      _tc.propDossier = r.dossier || '';
+      _tc.propDossier = r.dossier || ''; _tc.propJour = r.jour || '';
       var attente = [];
       r.propositions.forEach(function (p) {
         var e = { id: p.id, type: p.type, erreur: p.erreur || '', items: [], notes: [], coche: [], sig: signatureProp(p.texte || (p.lignes ? JSON.stringify(p.lignes) : '') || p.erreur) };
@@ -14168,6 +14460,7 @@
             if (l && l.ok) {
               // Une proposition qui « ne change rien à la fiche actuelle » est déjà prise en compte (fiche écrite directement) : ni comptée, ni à verser (essai de Denis, 09/11/2026 : 5 doublons dans le sas).
               var tous = l.items || [];
+              e.fiches = tous.filter(function (x) { return x && x.proposition && x.proposition.fiche && x.proposition.genre !== 'ret'; }).map(function (x) { return { fiche: x.proposition.fiche, titre: x.proposition.titre || x.proposition.fiche }; });
               e.items = tous.filter(function (x) { return !itemDejaPrisEnCompte(x); });
               e.deja = tous.length - e.items.length; e.notes = l.notes || [];
             } else { e.erreur = (l && l.erreur) || 'Texte illisible.'; }
@@ -14342,14 +14635,35 @@
   function etatDe(id) { return _tc.etat[id] || ''; }
   // « 2026-11-03 à 10:12 » -> « (le 03/11/2026 à 10:12) » : de quand date l'enregistrement de cette réponse.
   function quandEnregistre(id) { var le = _tc.meta[id]; return le && /^\d{4}-\d{2}-\d{2} à \d{2}:\d{2}$/.test(le) ? ' (le ' + dateFr(le.slice(0, 10)) + ' à ' + le.slice(-5) + ')' : ''; }
+  // Le bloc « Terminé » d'une carte : ce qui est déjà reçu, ce qui manque (dit sans bloquer), et le bouton que Denis clique lui-même quand il a fini.
+  function htmlTermine(id) {
+    var tm = lireTermine()[id], lignes = [];
+    if (semAvecAjout(id)) {
+      var noms = [];
+      semSections(_tc.rep[id]).forEach(function (q) { if (!semEstMain(q.auteur) && noms.indexOf(q.auteur) < 0) { noms.push(q.auteur); } });
+      var manque = ['ChatGPT', 'Perplexity'].filter(function (n) { return !noms.some(function (q) { return q.toLowerCase().indexOf(n.toLowerCase()) >= 0; }); });
+      lignes.push(noms.length ? 'Réponses reçues : ' + noms.join(' et ') + '.' : 'Aucune réponse reçue pour le moment.');
+      if (noms.length && manque.length) { lignes.push('Pas encore de réponse de ' + manque.join(' ni de ') + '.'); }
+      var nl = 0; try { nl = semNonLusDe(id).length; } catch (er) { nl = 0; }
+      if (nl) { lignes.push(nl + ' site' + (nl > 1 ? 's' : '') + ' que personne n’a pu lire (à ouvrir vous-même ou à laisser).'); }
+    }
+    var lib = id === 'hebdo' ? 'la veille de la semaine' : 'cette carte';
+    return '<div class="note' + (tm ? ' ok' : '') + '"><span>' + (tm ? '&#9989;' : '&#128204;') + '</span><span>'
+      + (tm ? '<strong>Terminé le ' + echap(dateFr(tm)) + '.</strong> Ajouter ou effacer une réponse rouvre la carte.'
+        : '<strong>Pas encore terminé.</strong> ' + lignes.map(echap).join(' ') + ' Tant que vous n’avez pas cliqué sur « Terminé », la tâche reste « en cours » dans « À faire maintenant ».')
+      + '</span></div>'
+      + (tm ? '' : '<div class="btn-rangee"><button class="btn primaire" type="button" data-tc="termine" data-id="' + id + '">Terminé : j’ai fini ' + lib + '</button></div>');
+  }
+  function majTermine(id) { var z = $t('tt_' + id); if (z) { z.innerHTML = htmlTermine(id); } }
   function majCarte(id) {
-    var el = $t('tc_' + id); if (!el) { if (/^main-sem-/.test(id)) { semRendre(); majCompteur(); } return; }
+    var el = $t('tc_' + id); if (!el) { if (/^main-sem-/.test(id)) { semRendre(); majCompteur(); majTermine('hebdo'); } return; }
     var texte = (_tc.rep[id] || '').trim(), e = etatDe(id), a = analyserReponse(id, texte);
-    el.classList.toggle('faite', !!texte && e !== 'erreur' && a.niveau === 'ok');
+    el.classList.toggle('faite', !!texte && e !== 'erreur' && a.niveau === 'ok' && estTermine(id));
+    majTermine(id);
     el.classList.toggle('attention', !!texte && e !== 'erreur' && a.niveau === 'attention');
     el.classList.toggle('inutilisable', !!texte && e !== 'erreur' && a.niveau === 'inutilisable');
     el.classList.toggle('erreur', e === 'erreur');
-    el.querySelector('.tc-etat').textContent = e === 'erreur' ? 'Non enregistrée' : !texte ? 'À faire' : a.niveau === 'inutilisable' ? 'Réponse inutilisable' : a.coupee ? 'Réponse coupée' : a.niveau === 'attention' ? 'À vérifier' : (AVEC_SERVEUR ? 'Réponse enregistrée sur votre ordinateur' + quandEnregistre(id) : 'Réponse collée (non enregistrée)');
+    el.querySelector('.tc-etat').textContent = e === 'erreur' ? 'Non enregistrée' : !texte ? 'À faire' : estTermine(id) ? 'Terminé' : a.niveau === 'inutilisable' ? 'Réponse inutilisable' : a.coupee ? 'Réponse coupée' : a.niveau === 'attention' ? 'À vérifier' : 'En cours : ' + (AVEC_SERVEUR ? 'réponse enregistrée sur votre ordinateur' + quandEnregistre(id) : 'réponse collée (non enregistrée)') + ', pas encore terminé';
     el.querySelector('.tc-motif').textContent = texte && a.niveau !== 'ok' ? a.motif + (a.niveau === 'inutilisable' ? ' Relancez l\u2019assistant (ou essayez l\u2019autre) ou allez chercher vous-même.' : '') : '';
     var zr = el.querySelector('.tc-relance'); if (zr) { zr.innerHTML = texte && e !== 'erreur' && a.niveau !== 'ok' ? htmlRelance(id, a) : ''; }
     // Scan du mois : les domaines que la réponse n'a pas couverts, et un bouton qui copie le message pour les reprendre (le même message que l'écran du balayage).
@@ -14386,7 +14700,8 @@
     var x = _tc.liste.filter(function (y) { return y.id === id; })[0]; if (!x) { return; }
     ecrireLocal();
     var a = analyserReponse(id, _tc.rep[id]);
-    noterPassageDe(id);
+    oublierTermine(id);   // une réponse ajoutée ou effacée rouvre la carte : plus jamais de « fait » tout seul
+    rafraichirAFaire();
     if (!AVEC_SERVEUR) { majCarte(id); return; }
     appelerTc('/api/retours/enregistrer', { id: id, titre: x.titre, categorie: x.categorie, rubrique: x.rubrique, reponse: _tc.rep[id] || '', qualite: a.niveau, motif: a.motif }).then(function (r) {
       _tc.etat[id] = r && r.ok ? '' : 'erreur';
@@ -14428,6 +14743,7 @@
           : '<textarea data-tc-rep="' + x.id + '" placeholder="La réponse de l\'assistant s\'affiche ici. Vous pouvez aussi la coller avec Ctrl+V."></textarea>'
             + '<div class="btn-rangee"><button class="btn" type="button" data-tc="coller" data-id="' + x.id + '">Coller la réponse</button>'
             + '<button class="btn" type="button" data-tc="effacer" data-id="' + x.id + '">Effacer cette réponse</button></div>')
+        + ((x.id === 'profil-decoupes' || x.id === 'medecins') ? '' : '<div class="tc-termine" id="tt_' + x.id + '"></div>')
         + ((x.id === 'profil-decoupes' || x.id === 'medecins') ? '' : '<div class="tc-claude-bloc"><button class="btn btn-pour-claude" type="button" data-tc="claude" data-id="' + x.id + '">Envoyer à Claude : trier cette réponse avec nos fiches</button>'
           + '<p class="sous-titre" style="margin:.4rem 0 0">Quand vous avez ajouté toutes les réponses de cette carte, un clic copie le message pour Claude : il compare ce que disent les assistants à nos fiches (doublons, modifications, sources, précisions, fiches périmées, fiches à créer). Collez-le ensuite dans Claude.</p>'
           + '<details><summary>Voir le message pour Claude</summary><div class="code" id="tcm_' + x.id + '" style="max-height:16rem;overflow:auto;white-space:pre-wrap"></div></details></div>')
@@ -14441,6 +14757,8 @@
     $t('tcListe').innerHTML = h;
     _tc.liste.forEach(function (x) { majCarte(x.id); });
     rendrePropositions();
+    scrollerVersCarte();
+    rafraichirAFaire();
   }
 
   // Veille de la semaine : les pages que personne n'a pu lire, et ce que je demande en plus pour cette veille.
@@ -14489,7 +14807,10 @@
   function consignesTri(n) {
     return n + ". Doublons : pour chaque sujet de chaque réponse, cherche dans TOUTES les fiches publiées (modules/comprendre-le-cadre/contenu/<rayon>/<id>.md, tous rayons confondus) et lance node scripts/veilleDoublons.js <fichier-réponse> <rayon>. Ouvre et lis le texte des fiches proches.\n"
       + (n + 1) + ". Tri : pour chaque sujet, tranche et dis-moi en une ligne par sujet : DÉJÀ COUVERTE (rien à faire) ; MISE À JOUR (information changée ou plus récente, précision manquante, source supplémentaire ou meilleure : dépose seulement ce qui change, avec la preuve) ; COMPLÉMENT (un fait qui manque à une fiche existante : ajoute-le à cette fiche, jamais dans une nouvelle) ; RETRAIT ou correction (fiche obsolète, plus à jour ou devenue fausse) ; NOUVELLE (aucune fiche publiée ne couvre le sujet : range-la dans le rayon du sujet). Jamais deux fiches qui disent la même chose : si une nouvelle fiche reprend des passages d'une fiche existante, retire-les d'un des deux côtés et renvoie vers l'autre. Ne dégrade jamais une fiche publiée plus précise ou plus récente que la réponse.\n"
-      + (n + 2) + ". Qualité rédactionnelle, que je veux certaine : français impeccable avec accents, ton simple et rassurant pour des personnes peu à l'aise avec l'informatique, jamais de tiret cadratin, jamais le mot « IA », jamais de diagnostic sur la personne. Pour chaque fiche, une preuve (adresse, date, passage recopié). Une information qui n'a qu'une seule source reste « à vérifier ».\n";
+      + (n + 2) + ". Qualité rédactionnelle, que je veux certaine : français impeccable avec accents, ton simple et rassurant pour des personnes peu à l'aise avec l'informatique, jamais de tiret cadratin, jamais le mot « IA », jamais de diagnostic sur la personne. Pour chaque fiche, une preuve (adresse, date, passage recopié). Une information qui n'a qu'une seule source reste « à vérifier ».\n"
+      + (n + 3) + ". Sources et liens, OBLIGATOIRE : chaque fiche, mise à jour ou retrait que tu déposes donne l'adresse (https) de CHAQUE page qui la justifie, avec la date de la page et un passage recopié. Une page que j'ai ouverte et copiée moi-même (section « texte copié à la main sur <site> », ou capture d'écran) compte comme lue : cite son adresse et la date de la page. Une page que tu n'as pas pu ouvrir toi-même mais qu'un assistant ou moi avons lue reste citée avec son adresse, en disant qui l'a lue. Toute source nouvelle va dans le bloc [SOURCES] (identifiant | titre | adresse). Jamais une information sans lien.\n"
+      + (n + 4) + ". Vérifications bornées : tu as le droit d'ouvrir toi-même des pages, SEULEMENT dans ces cas : une information vue par un seul assistant ; une preuve faible (page d'accueil ou de liste au lieu de l'article) ; deux réponses qui se contredisent ; une date ou un montant « à vérifier » ; un site que personne n'a pu lire. Ouvre alors seulement la page concernée (celle qui est citée, ou la page officielle du sujet), cite l'adresse réellement lue et le passage recopié ; si tu n'y arrives pas, dis-le et laisse l'information « à vérifier ». Hors de ces cas, aucune recherche : tu ne fais pas de recherche large.\n"
+      + (n + 5) + ". Pistes de sites : si un site qui n'est pas dans nos sources touche nos sujets (aides, emploi, formation, droits, logement, santé, justice) et pourrait compléter une fiche ou en justifier une nouvelle, donne-moi dans ta réponse finale une liste « À aller chercher par vous » : l'adresse, ce qu'il faut y copier, la fiche concernée ou à créer, et pourquoi. Je l'ouvrirai et je te donnerai le texte copié.\n";
   }
   // Ce que Claude doit savoir des textes copiés à la main et des sites que personne n'a lus, pour une carte.
   function noteMains(card) {
@@ -14511,12 +14832,12 @@
       + "Ce que l'assistant devait faire : " + x.fait + "\n"
       + "Ses réponses sont dans " + dossier + "/" + x.id + ".md (ignoré par Git)" + (sx.length > 1 ? " : " + sx.length + " réponses côte à côte (" + sx.map(function (q) { return q.auteur; }).join(', ') + "), séparées par des lignes « === Réponse de ... === ». Lis-les toutes : elles se complètent, et plusieurs parties d'un même assistant se lisent à la suite" : '') + (a.niveau === 'attention' ? ". Attention : " + a.motif : '') + "." + (x.id === 'hebdo' ? '' : noteMains(x.id)) + noteCouverture(x) + "\n\n"
       + (x.id === 'hebdo' ? blocSemaine() : '') + blocEcartees()
-      + "Ma demande : tu ne cherches rien sur Internet. Tu tries ces informations avec ce que nous possédons déjà, et tu me proposes ce qu'il faut faire, que je validerai une par une.\n"
+      + "Ma demande : tu tries ces informations avec ce que nous possédons déjà, et tu me proposes ce qu'il faut faire, que je validerai une par une. Pas de recherche large sur Internet : seulement les vérifications bornées décrites ci-dessous.\n"
       + "1. Lis .claude/commands/veille.md et applique-le pour cette seule carte (CLAUDE.md et git status d'abord).\n"
       + consignesTri(2)
-      + (sortie ? "5. Dépose " + sortie + ", dans " + dossier + "/propositions/. Tu ne modifies pas les fiches publiées ni outils/sas/. Je verserai dans les sas depuis l'onglet, puis je validerai.\n" : "5. Cette carte n'a pas de fichier à déposer : montre-moi ce que tu calcules ou proposes dans la conversation, avant d'appliquer quoi que ce soit.\n")
-      + "6. Contrôle : node scripts/veilleProposer.js controler, jusqu'à « Rien à corriger ».\n"
-      + "7. Pour finir, dis-moi sans jargon : ce que tu as déposé, ce qui est déjà couvert, ce qui est périmé, et ce que je dois encore t'apporter (articles à ouvrir à la main, avec le lien).\n\n"
+      + (sortie ? "8. Dépose " + sortie + ", dans " + dossier + "/propositions/. Tu ne modifies pas les fiches publiées ni outils/sas/. Je verserai dans les sas depuis l'onglet, puis je validerai.\n" : "8. Cette carte n'a pas de fichier à déposer : montre-moi ce que tu calcules ou proposes dans la conversation, avant d'appliquer quoi que ce soit.\n")
+      + "9. Contrôle : node scripts/veilleProposer.js controler, jusqu'à « Rien à corriger ».\n"
+      + "10. Pour finir, dis-moi sans jargon : ce que tu as déposé, ce qui est déjà couvert, ce qui est périmé, ce que tu as vérifié toi-même (avec l'adresse de chaque page lue), et ce que je dois encore t'apporter : articles et sites à ouvrir à la main, avec le lien (liste « À aller chercher par vous »).\n\n"
       + "(Si la commande /veille n'existe pas dans cette session : lis .claude/commands/veille.md et applique-le tel quel.)";
   }
   // Ce que Denis a déjà écarté (consigne 185) : donné à Claude seulement, jamais aux assistants en ligne. Le contrôle de dépôt le refuse de toute façon.
@@ -14593,6 +14914,58 @@
     if (ouvert) { charger(); }
     window.scrollTo(0, 0);
   };
+  // « Commencer » sur l'accueil ouvre ICI la carte de la tâche : un seul parcours pour chaque tâche (décision de Denis, 02/12/2026, consigne 699). Les anciens écrans restent sous « Tous les modules et outils ».
+  var CARTE_DE_TACHE = { veille: 'hebdo', chiffres: 'chiffres', reseau: 'reseau', lexique: 'lexique', portrait: 'portrait', ue: 'ue' };
+  function carteDeTache(tache, arg) {
+    if (CARTE_DE_TACHE[tache]) { return CARTE_DE_TACHE[tache]; }
+    if (tache === 'rayon') { return arg ? 'rayon-' + arg : ''; }
+    if (tache === 'mois') {
+      var cs = _tc.liste.filter(function (y) { return /^balayage-/.test(y.id); });
+      var ouverte = cs.filter(function (y) { return !estTermine(y.id); })[0] || cs[0];
+      return ouverte ? ouverte.id : '';
+    }
+    return '';
+  }
+  function scrollerVersCarte() {
+    var a = _tc.aOuvrir; if (!a) { return; }
+    var id = carteDeTache(a.tache, a.arg), el = id ? $t('tc_' + id) : null;
+    if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); _tc.aOuvrir = null; }
+  }
+  window.tcPeutOuvrir = function (tache, arg) { return !!CARTE_DE_TACHE[tache] || tache === 'mois' || (tache === 'rayon' && !!arg); };
+  window.tcOuvrirCarte = function (tache, arg) {
+    _tc.aOuvrir = { tache: tache, arg: arg || '' };
+    if (!document.body.classList.contains('vue-claude')) { window.tcBasculer(); }
+    setTimeout(scrollerVersCarte, 150); setTimeout(scrollerVersCarte, 900);
+  };
+  // Les petites pastilles d'étape de l'accueil : ce qui est reçu, ce qui manque, ce que Claude a déposé. Lit les réponses gardées par le navigateur (même si l'onglet n'est pas encore ouvert) et les propositions déjà chargées.
+  var TACHE_CARTES = { veille: /^hebdo$/, mois: /^balayage-/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
+  var TACHE_PROPS = { veille: /^fiches-hebdo$/, mois: /^(?:fiches-mois-\d+|balayage)$/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^fiches-rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
+  window.tcEtapes = function (tache) {
+    var motif = TACHE_CARTES[tache]; if (!motif) { return null; }
+    if (!Object.keys(_tc.rep).length) { _tc.rep = lireLocal(); }
+    var term = lireTermine(), chips = [], ids = Object.keys(_tc.rep).filter(function (k) { return motif.test(k) && (_tc.rep[k] || '').trim(); });
+    var ouverts = ids.filter(function (k) { return !term[k]; });
+    var versees = lireVersees(), aVerser = 0;
+    Object.keys(_tc.prop || {}).forEach(function (k) { if (TACHE_PROPS[tache].test(k) && versees[k] === undefined) { var e = _tc.prop[k]; aVerser += e.erreur ? 1 : (e.items || []).length; } });
+    if (!ouverts.length && !aVerser) { return ids.length ? null : [['vide', 'aucune réponse collée']]; }
+    if (tache === 'mois') {
+      var tot = _tc.liste.filter(function (y) { return /^balayage-/.test(y.id); }).length;
+      chips.push(['fait', ids.length + (tot ? ' message' + (ids.length > 1 ? 's' : '') + ' sur ' + tot : ' message' + (ids.length > 1 ? 's' : '')) + ' avec réponse']);
+    } else if (ouverts.length) {
+      var id = ouverts[0], noms = [];
+      semSections(_tc.rep[id]).forEach(function (q) { if (!semEstMain(q.auteur)) { noms.push(q.auteur.toLowerCase()); } });
+      ['ChatGPT', 'Perplexity'].forEach(function (n) { var a = noms.some(function (q) { return q.indexOf(n.toLowerCase()) >= 0; }); chips.push([a ? 'fait' : 'manque', a ? n + ' collé' : n + ' manque']); });
+      var nl = 0; try { nl = semNonLusDe(id).length; } catch (er) { nl = 0; }
+      if (nl) { chips.push(['manque', nl + ' site' + (nl > 1 ? 's' : '') + ' non lu' + (nl > 1 ? 's' : '')]); }
+    }
+    if (aVerser) { chips.push(['attente', 'Claude a déposé ' + aVerser + ' proposition' + (aVerser > 1 ? 's' : '') + ' : à verser']); }
+    return chips;
+  };
+  window.tcAVerser = function (tache) {
+    var versees = lireVersees(), n = 0;
+    Object.keys(_tc.prop || {}).forEach(function (k) { if (TACHE_PROPS[tache] && TACHE_PROPS[tache].test(k) && versees[k] === undefined) { var e = _tc.prop[k]; n += e.erreur ? 1 : (e.items || []).length; } });
+    return n;
+  };
   // Le bouton « Travailler avec Claude » devient orange, avec un nombre, tant que Claude a déposé des propositions pas encore versées dans les sas.
   function compterNotifClaude() {
     var versees = lireVersees(), n = 0, noms = [];
@@ -14627,7 +15000,7 @@
       if (change && !sansRendu) { rendrePropositions(); }
     });
   }
-  // Le bouton « Prospection » (consigne 280) : ouvre l'écran de la prospection depuis n'importe où, y compris l'onglet « Travailler avec Claude ». Le nombre est celui de la carte « Chaque mois » : fiches à regarder plus fiches publiées à revoir.
+  // Le bouton « Prospection » (consigne 671) : ouvre l'écran de la prospection depuis n'importe où, y compris l'onglet « Travailler avec Claude ». Le nombre est celui de la carte « Chaque mois » : fiches à regarder plus fiches publiées à revoir.
   window.ouvrirProspectionDirect = function () {
     if (document.body.classList.contains('vue-claude')) { window.tcBasculer(); }
     if (typeof window.ouvrirProspectionGuide === 'function') { window.ouvrirProspectionGuide(); }
@@ -14668,14 +15041,119 @@
   // Regarde s'il y a du nouveau chez Claude sans ouvrir l'onglet (au démarrage, au retour sur la fenêtre, puis toutes les 30 secondes). Onglet ouvert : il se met à jour tout seul.
   function verifierNotifClaude() {
     if (!AVEC_SERVEUR || document.body.classList.contains('vue-claude') || document.hidden) { return; }
-    chargerPropositions().then(majBoutonClaude, majBoutonClaude);
+    var avant = JSON.stringify(compterNotifClaude());
+    var apres = function () { majBoutonClaude(); if (JSON.stringify(compterNotifClaude()) !== avant) { rafraichirAFaire(); } };
+    chargerPropositions().then(apres, apres);
   }
   window.tcVerifierNotif = verifierNotifClaude;
   window.addEventListener('focus', verifierNotifClaude);
   document.addEventListener('visibilitychange', verifierNotifClaude);
   setInterval(verifierNotifClaude, 30000);
   setTimeout(verifierNotifClaude, 1500);
+  setTimeout(rafraichirAFaire, 0);   // l'accueil s'est dessiné avant ce script : il se redessine avec les pastilles d'étape
   window.tcActualiser = function () { charger(); };
+  // Fin de parcours (consigne 699, amélioration 2) : ne fait que LIRE. Dit si les fiches proposées aujourd'hui apparaissent dans « Ce qui a changé récemment » (Nouveautés) et si ce bloc est à jour ;
+  // la décision de mettre de côté reste à Denis, par le bouton d'à côté.
+  window.tcControlerFin = function (btn) {
+    var z = $t('tcFinResultat');
+    if (!AVEC_SERVEUR) { flash(btn, 'Lancez l’outil avec le lanceur'); return; }
+    chargerPropositions().then(function () { return appelerTc('/api/fin/etat', {}); }).then(function (r) {
+      if (!r || !r.ok) { z.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap((r && r.erreur) || 'Contrôle impossible.') + '</span></div>'; return; }
+      var jour = _tc.propJour || '', fiches = [], vus = {};
+      Object.keys(_tc.prop || {}).forEach(function (k) { ((_tc.prop[k] && _tc.prop[k].fiches) || []).forEach(function (f) { if (!vus[f.fiche]) { vus[f.fiche] = true; fiches.push(f); } }); });
+      var absentes = fiches.filter(function (f) { return !(r.recentes[f.fiche] && r.recentes[f.fiche] >= jour); });
+      var nRep = _tc.liste.filter(function (x) { return (_tc.rep[x.id] || '').trim(); }).length, h = '';
+      if (!fiches.length) { h += '<div class="note ok"><span>&#9989;</span><span>Aucune fiche n’a été proposée aujourd’hui : rien à retrouver dans Nouveautés.</span></div>'; }
+      else if (!absentes.length) { h += '<div class="note ok"><span>&#9989;</span><span>Les ' + fiches.length + ' fiche' + (fiches.length > 1 ? 's' : '') + ' proposée' + (fiches.length > 1 ? 's' : '') + ' aujourd’hui apparaissent dans « Ce qui a changé récemment » (Nouveautés).</span></div>'; }
+      else {
+        h += '<div class="note warn"><span>&#9888;&#65039;</span><span>' + (fiches.length - absentes.length) + ' fiche' + (fiches.length - absentes.length > 1 ? 's' : '') + ' sur ' + fiches.length + ' apparaissent dans Nouveautés. <strong>Pas encore dans Nouveautés :</strong><br>'
+          + absentes.map(function (f) { return '&bull; ' + echap(f.titre); }).join('<br>') + '<br>Une fiche y apparaît une fois validée dans le sas. Si vous l’avez déjà validée, dites-le à Claude : il contrôlera le journal.</span></div>';
+      }
+      if (r.aJour === false) { h += '<div class="note warn"><span>&#9888;&#65039;</span><span>Le bloc « Dans les fiches » de Nouveautés n’est pas à jour par rapport au journal des modifications. Demandez à Claude de le régénérer.</span></div>'; }
+      h += '<div class="note ' + (nRep ? 'warn' : 'ok') + '"><span>' + (nRep ? '&#128230;' : '&#9989;') + '</span><span>' + (nRep ? nRep + ' réponse' + (nRep > 1 ? 's' : '') + ' enregistrée' + (nRep > 1 ? 's' : '') + ' à ranger : quand tout est bon ci-dessus, cliquez sur « Mettre de côté les réponses traitées ».' : 'Aucune réponse à ranger : l’onglet est vide.') + '</span></div>';
+      z.innerHTML = h;
+    });
+  };
+  // « Lire le Journal officiel avec l'outil » (consigne 699, amélioration 5 reprise) : Légifrance bloque la lecture automatique, mais la DILA publie le MÊME Journal officiel en données
+  // ouvertes. L'outil lit les 7 derniers jours (un clic), classe chaque texte (à lire, à regarder, autre : aucun n'est caché), le rapproche des fiches publiées, puis Denis garde le résultat
+  // pour Claude (fichier main-sem-legifrance, comme un texte copié à la main).
+  var JORF_NATURES = { LOI: 'Loi', DECRET: 'Décret', ARRETE: 'Arrêté', ORDONNANCE: 'Ordonnance', DECISION: 'Décision', AVIS: 'Avis', CIRCULAIRE: 'Circulaire', INSTRUCTION: 'Instruction', DELIBERATION: 'Délibération' };
+  var _jorf = null;
+  function jorfNature(n) { return JORF_NATURES[n] || (n ? n.charAt(0) + n.slice(1).toLowerCase().replace(/_/g, ' ') : 'Texte'); }
+  function jorfDateFr(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || ''); }
+  function jorfRayons(x) { return (x.rayons || []).map(function (r) { return RAYONS[r.rayon] || r.rayon; }).join(', '); }
+  // Rapproche chaque texte des fiches publiées ; un texte « autre » qui ressemble fortement à une fiche remonte en « à regarder ».
+  function jorfTrier(r) {
+    var ex = _base.filter(function (b) { return b.statut !== 'retire'; }).map(function (b) { return { id: b.id, rayon: b.rayon, titre: b.titre, tags: b.tags, sources: b.sources, texte: b.corps, statut: b.statut }; });
+    r.items.forEach(function (x) {
+      x.proches = [];
+      if (!window.VeilleRessemblance || !ex.length || x.niveau === 'autre' && x.bruit) { return; }
+      var p = window.VeilleRessemblance.signauxProches({ signal: x.titre, ce_qui_change: '', rayon: (x.rayons && x.rayons[0] && x.rayons[0].rayon) || '' }, ex, {});
+      x.proches = p;
+      if (x.niveau === 'autre' && p.length && p[0].niveau === 'fort' && p[0].communs.length >= 4) { x.niveau = 'regarder'; x.raisons = (x.raisons || []).concat(['ressemble à la fiche « ' + p[0].titre + ' »']); }
+    });
+    var rang = { lire: 0, regarder: 1, autre: 2 };
+    r.items.sort(function (a, b) { return rang[a.niveau] - rang[b.niveau] || b.score - a.score || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0); });
+    return r;
+  }
+  function jorfMarkdown(r) {
+    var lire = r.items.filter(function (x) { return x.niveau === 'lire'; }), reg = r.items.filter(function (x) { return x.niveau === 'regarder'; }), aut = r.items.filter(function (x) { return x.niveau === 'autre'; });
+    var cnt = function (l) { return l.reduce(function (n, x) { return n + (x.n || 1); }, 0); };
+    var ligne = function (x, long) {
+      var s = '- ' + jorfNature(x.nature) + ' | ' + x.titre.slice(0, long ? 400 : 160) + (x.n > 1 ? ' (' + x.n + ' textes semblables)' : '') + ' | publié le ' + jorfDateFr(x.date) + ' | rayons : ' + (jorfRayons(x) || 'aucun');
+      if (long) { s += ' | ' + (x.raisons || []).join(' ; ') + ' | ' + x.url + (x.proches && x.proches.length ? ' | fiches publiées proches : ' + x.proches.map(function (p) { return p.id; }).join(', ') : ' | aucune fiche publiée proche'); }
+      return s;
+    };
+    return '# Journal officiel du ' + jorfDateFr(r.du) + ' au ' + jorfDateFr(r.au) + ', lu par l\'outil (données ouvertes de la DILA, le même Journal officiel que Légifrance)\n'
+      + 'Source : echanges.dila.gouv.fr/OPENDATA/JORF. ' + r.nbTextes + ' textes lus (' + (r.parutions || []).filter(function (p) { return /^JORF/.test(p); }).join(' ; ') + '). Tri par l\'outil : ' + cnt(lire) + ' à lire, ' + cnt(reg) + ' à regarder, ' + cnt(aut) + ' sans lien avec les rayons (nominations, textes de routine, traités : non repris ici, visibles dans l\'outil).\n'
+      + 'Le tri propose, il ne tranche pas : un texte « à regarder » peut compter. Les liens sont ceux du Journal officiel sur Légifrance.\n\n'
+      + '## À lire (' + cnt(lire) + ')\n' + (lire.map(function (x) { return ligne(x, true); }).join('\n') || '(aucun)') + '\n\n'
+      + '## À regarder (' + cnt(reg) + ')\n' + (reg.map(function (x) { return ligne(x, false); }).join('\n') || '(aucun)') + '\n';
+  }
+  function jorfListeHtml(l, long) {
+    return l.map(function (x) {
+      return '<li style="margin:.3rem 0">' + (x.titre.toLowerCase().indexOf(jorfNature(x.nature).toLowerCase()) === 0 ? '' : '<strong>' + echap(jorfNature(x.nature)) + '</strong> ') + echap(x.titre.length > (long ? 320 : 180) ? x.titre.slice(0, long ? 320 : 180) + '...' : x.titre) + (x.n > 1 ? ' <span class="pastille-ver pv-warn">' + x.n + ' textes semblables</span>' : '')
+        + '<br><span class="sous-titre">' + echap(jorfDateFr(x.date)) + (jorfRayons(x) ? ' · ' + echap(jorfRayons(x)) : '') + (x.raisons && x.raisons.length ? ' · ' + echap(x.raisons.join(' ; ')) : '') + '</span>'
+        + (x.proches && x.proches.length ? '<br><span class="sous-titre">Fiches publiées proches : ' + x.proches.map(function (p) { return echap(p.titre.slice(0, 90)); }).join(' | ') + '</span>' : '')
+        + (/^https:\/\/www\.legifrance\.gouv\.fr\//.test(x.url) ? ' <a href="' + echap(x.url) + '" target="_blank" rel="noopener noreferrer">Ouvrir sur Légifrance</a>' : '') + '</li>';
+    }).join('');
+  }
+  window.tcLireJorf = function (btn) {
+    var z = btn.parentNode.parentNode.querySelector('.jorf-res');
+    if (!AVEC_SERVEUR) { flash(btn, 'Lancez l’outil avec le lanceur'); return; }
+    btn.disabled = true; btn.textContent = 'Lecture du Journal officiel en cours (une dizaine de secondes)...';
+    appelerTc('/api/jorf/lire', { jours: 7 }).then(function (r) {
+      btn.disabled = false; btn.textContent = 'Relire le Journal officiel avec l’outil';
+      if (!r || !r.ok) { z.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap((r && r.erreur) || 'Lecture impossible.') + '</span></div>'; return; }
+      _jorf = jorfTrier(r);
+      var lire = r.items.filter(function (x) { return x.niveau === 'lire'; }), reg = r.items.filter(function (x) { return x.niveau === 'regarder'; }), aut = r.items.filter(function (x) { return x.niveau === 'autre'; });
+      var cnt = function (l) { return l.reduce(function (n, x) { return n + (x.n || 1); }, 0); };
+      z.innerHTML = '<div class="note ok"><span>&#9989;</span><span><strong>' + r.nbTextes + ' textes du Journal officiel</strong> du ' + echap(jorfDateFr(r.du)) + ' au ' + echap(jorfDateFr(r.au)) + ' (' + echap((r.parutions || []).filter(function (p) { return /^JORF/.test(p); }).join(' ; ')) + '). Triés par l’outil : <strong>' + cnt(lire) + ' à lire</strong>, ' + cnt(reg) + ' à regarder, ' + cnt(aut) + ' sans lien avec vos rayons. Le tri propose, il ne tranche pas : rien n’est caché.'
+        + (r.erreurs && r.erreurs.length ? '<br>Archives non lues : ' + echap(r.erreurs.join(' ; ')) : '') + '</span></div>'
+        + '<h4 style="margin:.6rem 0 .2rem">À lire (' + cnt(lire) + ')</h4><ul style="margin:.2rem 0 0 1.1rem;padding:0">' + (jorfListeHtml(lire, true) || '<li>Aucun.</li>') + '</ul>'
+        + '<details style="margin-top:.5rem"><summary>À regarder (' + cnt(reg) + ')</summary><ul style="margin:.3rem 0 0 1.1rem;padding:0">' + jorfListeHtml(reg, false) + '</ul></details>'
+        + '<details style="margin-top:.4rem"><summary>Sans lien avec vos rayons (' + cnt(aut) + ' : nominations, textes de routine, traités)</summary><ul style="margin:.3rem 0 0 1.1rem;padding:0">' + jorfListeHtml(aut, false) + '</ul></details>'
+        + '<div class="btn-rangee"><button class="btn primaire" type="button" id="jorfGarder">Garder ce résultat pour Claude</button></div>';
+      z.querySelector('#jorfGarder').onclick = function () { semSauverSite('legifrance', jorfMarkdown(_jorf), 'hebdo'); };
+    });
+  };
+  // « Essayer de lire cette page » (consigne 699, amélioration 5) : l'outil ouvre UNE page publique à la demande de Denis et lui rend le texte à relire. Beaucoup de sites officiels refusent la lecture
+  // automatique (contrôle anti-robot) : l'outil le dit alors simplement, sans jamais le contourner, et Denis ouvre la page lui-même.
+  window.tcLirePage = function (btn) {
+    var z = btn.parentNode.querySelector('.lp-res'), url = btn.getAttribute('data-url') || '';
+    if (!AVEC_SERVEUR) { flash(btn, 'Lancez l’outil avec le lanceur'); return; }
+    btn.disabled = true; btn.textContent = 'Lecture en cours...';
+    appelerTc('/api/page/lire', { adresse: url }).then(function (r) {
+      btn.disabled = false; btn.textContent = 'Essayer de lire cette page';
+      if (!r || !r.ok) { z.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap((r && r.erreur) || 'Lecture impossible.') + '</span></div>'; return; }
+      if (r.etat !== 'lue') { z.innerHTML = '<div class="note warn"><span>&#128279;</span><span>' + echap(r.detail || 'Page non lisible.') + ' Utilisez le lien ci-dessus.</span></div>'; return; }
+      z.innerHTML = '<div class="note ok"><span>&#9989;</span><span>Page lue : « ' + echap(r.titre || r.adresse) + ' » (' + r.texte.length + ' caractères' + (r.tronque ? ', début seulement' : '') + '). Relisez, copiez, puis collez-la dans « Coller un texte trouvé à la main ».</span></div>'
+        + '<textarea readonly rows="8" style="width:100%;margin-top:.4rem" aria-label="Texte de la page"></textarea>'
+        + '<div class="btn-rangee"><button class="btn" type="button">Copier le texte de la page</button></div>';
+      var ta = z.querySelector('textarea'); ta.value = r.texte;
+      z.querySelector('.btn-rangee button').onclick = function () { var b2 = this; copierTexteSur(r.texte).then(function (ok) { flash(b2, ok ? 'Texte copié' : 'Sélectionnez le texte ci-dessus'); }); };
+    });
+  };
   window.tcArchiver = function (btn) {
     var n = _tc.liste.filter(function (x) { return (_tc.rep[x.id] || '').trim(); }).length;
     if (!AVEC_SERVEUR) { flash(btn, 'Lancez l’outil avec le lanceur'); return; }
@@ -14683,7 +15161,7 @@
     if (!window.confirm('Mettre de côté les ' + n + ' réponses ? À faire seulement quand Claude a fini de les traiter. Elles sont rangées dans outils/retours/_traitees (rien n’est supprimé) et ne reviennent plus dans cet onglet.')) { return; }
     appelerTc('/api/retours/archiver', {}).then(function (r) {
       if (!r || !r.ok) { flash(btn, (r && r.erreur) || 'Impossible de mettre de côté'); return; }
-      _tc.rep = {}; _tc.meta = {}; _tc.etat = {}; ecrireLocal(); rendre(); majCompteur();
+      _tc.rep = {}; _tc.meta = {}; _tc.etat = {}; ecrireLocal(); ecrireTermine({}); rendre(); majCompteur(); rafraichirAFaire();
       $t('tcNote').innerHTML = '<div class="note ok"><span>&#9989;</span><span>' + r.archivees + ' réponse' + (r.archivees > 1 ? 's mises' : ' mise') + ' de côté dans ' + echap(r.dossier || 'outils/retours/_traitees') + '. L’onglet repart vide pour la prochaine fois.</span></div>';
     });
   };
@@ -14728,6 +15206,16 @@
     } else if (act === 'effacer') {
       if (!(_tc.rep[id] || '').trim() || !window.confirm('Effacer la réponse de « ' + x.titre + ' » ?')) { return; }
       _tc.rep[id] = ''; sauver(id);
+    } else if (act === 'termine') {
+      if (estTermine(id)) { return; }
+      if (!reponseTerminee(id)) {
+        var at = analyserReponse(id, _tc.rep[id]);
+        flash(b, !(_tc.rep[id] || '').trim() ? 'Ajoutez d’abord une réponse' : at.coupee ? 'Réponse coupée : ajoutez la suite d’abord' : 'Réponse inutilisable : relancez ou allez chercher vous-même');
+        return;
+      }
+      var tm = lireTermine(); tm[id] = jourLocal(); ecrireTermine(tm);
+      noterPassageDe(id);
+      majCarte(id); rafraichirAFaire();
     }
   });
   document.addEventListener('click', function (e) {

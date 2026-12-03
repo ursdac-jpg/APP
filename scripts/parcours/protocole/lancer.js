@@ -12,10 +12,14 @@ const { Journal, ouvrirPage, pilote } = require('./outils.js');
   const j = new Journal(nom);
   const { b, p, erreurs } = await ouvrirPage(largeur);
   const a = pilote(p, j);
+  // PAYSAGE=1 : téléphone tourné en paysage (812 x 375), même navigateur de test, même écran tactile (recette finale, axe 3).
+  if (process.env.PAYSAGE === '1') { await p.setViewportSize({ width: 812, height: 375 }); await p.waitForTimeout(600); }
   try { await parcours.jouer(a, j); } catch (e) { j.ko('ARRÊT du protocole : ' + e.message.slice(0, 300)); }
   erreurs.forEach((x) => j.ko('erreur navigateur : ' + x));
-  fs.mkdirSync(path.join(__dirname, 'sorties'), { recursive: true });
-  fs.writeFileSync(path.join(__dirname, 'sorties', nom + '_' + largeur + '.json'), JSON.stringify({ nom, largeur, lignes: j.lignes, ecrans: j.ecrans }, null, 1));
+  // SORTIE_DIR : dossier de sortie au choix (recette finale, scripts/recette/lancerRecette.js) ; THEME=sombre ajoute « _sombre » au nom du fichier.
+  const dossier = process.env.SORTIE_DIR || path.join(__dirname, 'sorties');
+  fs.mkdirSync(dossier, { recursive: true });
+  fs.writeFileSync(path.join(dossier, nom + '_' + largeur + (process.env.THEME === 'sombre' ? '_sombre' : '') + '.json'), JSON.stringify({ nom, largeur, theme: process.env.THEME === 'sombre' ? 'sombre' : 'clair', lignes: j.lignes, ecrans: j.ecrans }, null, 1));
   console.log('\n' + nom + ' (' + largeur + ' px) : ' + j.ecrans.length + ' écrans contrôlés, ' + j.lignes.filter((l) => l.n === 'ECART').length + ' écart(s)');
   j.lignes.filter((l) => l.n !== 'ECART').forEach((l) => console.log('  ' + l.n + ' : ' + l.t));
   await b.close();

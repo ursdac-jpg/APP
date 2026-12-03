@@ -371,8 +371,13 @@ function buiaRendreModeles() {
     '<div class="page-catalogue-contenu buia-page" id="buiaRacine">' +
     htmlBandeRepriseModule(htmlBoutonRevoirModule('btnBuiaRevoir', BUIA_ICONE, 'Revoir la présentation', false), '') +
     htmlTitreEtapeModule(BUIA_ICONE, BUIA_NOM, _buiaEsc(BUIA_C2_TITRE), _buiaEsc(BUIA_C2_SOUS_TITRE)) +
+    // Temps et autonomie du chemin, sur sa première page de travail (consigne 677).
+    (c.etape === 0 && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['buia', 'modeles']) : '') +
+    // Le film du chemin, sur sa première page de travail : il n'apparaît qu'après le choix du chemin (consigne 691).
+    (c.etape === 0 && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-modeles') : '') +
     (typeof barreEtapesModule === 'function' ? barreEtapesModule(BUIA_C2_ETAPES, c.etape) : '') +
-    '<div id="buiaC2Corps">' + _buiaC2HtmlEcran() + '</div></div>' +
+    '<div id="buiaC2Corps">' + _buiaC2HtmlEcran() + '</div>' +
+    (c.etape === 0 && typeof htmlLegendePage === 'function' ? htmlLegendePage(['buia', 'modeles']) : '') + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation(BUIA_ROUTE, dernier ? BUIA_ROUTE : 'x', dernier ? 'Choisir un chemin' : (c.etape === 1 ? 'J’ai la réponse &#8594;' : undefined),
       { onclickPrecedent: 'buiaC2Precedent()', onclickSuivant: 'buiaC2Suivant()', libelleExact: dernier || c.etape === 1 }) + '</div>';
   var btnRevoir = _buiaById('btnBuiaRevoir');

@@ -421,3 +421,44 @@ test('serveur de veille : un bandeau demande de relancer l\'outil quand son code
   const s2 = await lancer({ codePerime: () => false });
   try { assert.ok((await requete(s2.port, '/veille.html')).corps.toString('utf8').indexOf('mis à jour depuis que vous l') === -1, 'pas de bandeau sinon'); } finally { await s2.fermer(); }
 });
+
+test('API : la fin de parcours est reservee au bon jeton et passe par le seul module de lecture', async () => {
+  const f = faux();
+  const appels = [];
+  const fin = { etat: () => { appels.push('etat'); return { ok: true, recentes: { 'budget-ass': '2026-12-03' }, aJour: true }; } };
+  const s = await lancer({ depot: f.depot, envoi: f.envoi, ouvrir: f.ouvrir, fin });
+  try {
+    assert.strictEqual((await requete(s.port, '/api/fin/etat', { method: 'POST', headers: { 'Content-Type': 'application/json' } }, '{}')).code, 403);
+    assert.deepStrictEqual(appels, [], 'rien sans jeton');
+    const r = await requete(s.port, '/api/fin/etat', { method: 'POST', headers: entetesJson(s.jeton) }, '{}');
+    assert.deepStrictEqual(JSON.parse(r.corps.toString('utf8')).recentes, { 'budget-ass': '2026-12-03' });
+    assert.deepStrictEqual(appels, ['etat']);
+  } finally { await s.fermer(); }
+});
+
+test('API : « Lire cette page » est reservee au bon jeton et ouvre une seule page par demande', async () => {
+  const f = faux();
+  const demandes = [];
+  const s = await lancer({ depot: f.depot, envoi: f.envoi, ouvrir: f.ouvrir, resoudreControle: () => Promise.resolve([{ address: '93.184.216.34' }]), fetchControle: (u) => { demandes.push(u); return Promise.resolve(new Response('<html><head><title>T</title></head><body><p>' + 'Un texte assez long pour être lu par l\'outil, avec des informations utiles. '.repeat(10) + '</p></body></html>', { status: 200, headers: { 'content-type': 'text/html' } })); } });
+  try {
+    assert.strictEqual((await requete(s.port, '/api/page/lire', { method: 'POST', headers: { 'Content-Type': 'application/json' } }, json({ adresse: 'https://a.gouv.fr/p' }))).code, 403);
+    assert.deepStrictEqual(demandes, [], 'rien sans jeton');
+    const r = await requete(s.port, '/api/page/lire', { method: 'POST', headers: entetesJson(s.jeton) }, json({ adresse: 'https://a.gouv.fr/p' }));
+    const v = JSON.parse(r.corps.toString('utf8'));
+    assert.strictEqual(v.etat, 'lue'); assert.deepStrictEqual(demandes, ['https://a.gouv.fr/p']);
+  } finally { await s.fermer(); }
+});
+
+test('API : « Lire le Journal officiel » est reserve au bon jeton et ne contacte que le serveur des donnees ouvertes', async () => {
+  const f = faux();
+  const demandes = [];
+  const fetchJorf = (u) => { demandes.push(u); return Promise.resolve(new Response('', { status: 503 })); };
+  const s = await lancer({ depot: f.depot, envoi: f.envoi, ouvrir: f.ouvrir, fetchJorf });
+  try {
+    assert.strictEqual((await requete(s.port, '/api/jorf/lire', { method: 'POST', headers: { 'Content-Type': 'application/json' } }, '{}')).code, 403);
+    assert.deepStrictEqual(demandes, [], 'rien sans jeton');
+    const r = await requete(s.port, '/api/jorf/lire', { method: 'POST', headers: entetesJson(s.jeton) }, json({ jours: 7, adresse: 'https://autre.exemple/' }));
+    assert.strictEqual(JSON.parse(r.corps.toString('utf8')).ok, false);
+    assert.deepStrictEqual(demandes, ['https://echanges.dila.gouv.fr/OPENDATA/JORF/'], 'l\'adresse ne vient jamais de la requete');
+  } finally { await s.fermer(); }
+});

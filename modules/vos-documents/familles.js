@@ -21,6 +21,7 @@ var VD_TITRES_RAPIDES = { lettre: 'Ma lettre de motivation rapide', entretien: '
 function _vdBarre(s) {
   if (s.essaiModeles) { return { famille: 'essai-modeles', barre: 'ESSAI', indexBarre: null }; }
   if (s.origine === 'cv-sans-assistant' && s.modeFidele) { return { famille: 'voie3', barre: 'CSA', indexBarre: 4 }; }
+  if (s.origineCma && s.modeFidele) { return { famille: 'voie4', barre: 'CMA', indexBarre: 1 }; }   // entrée « Directement aux modèles de CV » (consigne 639) : sa propre barre à deux repères, « Vos documents » est le dernier
   if (s.decouverteVersResultats) { return { famille: 'recit', barre: 'DECOUVERTE', indexBarre: s.cvTermine ? 7 : 6 }; }
   if (s.origine === 'un-cv-plusieurs-metiers') { return { famille: 'ucpm', barre: 'UCPM', indexBarre: s.aspectUcpm ? 4 : 2 }; }
   if (s.origine === 'prepa-entretien' && s.docActif === 'entretien') { return { famille: 'prepa-entretien', barre: 'PREPA_ENTRETIEN', indexBarre: 3 }; }

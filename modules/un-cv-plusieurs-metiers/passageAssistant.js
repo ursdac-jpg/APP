@@ -48,7 +48,7 @@ function ucpmHtmlStyleEcriture(type) {
   if (typeof appliquerDefautsStyleCV === 'function') { appliquerDefautsStyleCV(type); }
   return '<div class="cv-section mb-3" id="ucpmStyleEcriture"><h4>&#127898;&#65039; Réglez le style d’écriture</h4>' +
     '<p class="small mb-2" style="color:var(--text-muted);">Ces choix partent avec la demande : l’assistant écrit selon le niveau de langage, le ton et la longueur que vous choisissez.</p>' +
-    contenuRectangleStyleCV(type, true) + '</div>';
+    contenuRectangleStyleCV(type, true, false, true) + '</div>';   // 4e argument : pas de question sur le maximum de caractères ici (plusieurs lettres à la fois)
 }
 function ucpmCablerStyleEcriture(type, rerender) {
   if (typeof wireRectangleStyleCV === 'function' && document.getElementById('ucpmStyleEcriture')) { wireRectangleStyleCV(type, rerender); }

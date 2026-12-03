@@ -9,6 +9,31 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-01', origine: 'nous', titre: 'Lexique : quatre chiffres ou délais corrigés après une relecture sur les pages officielles',
+    signale: 'Le mot « ACRE » annonçait un délai de 45 jours pour la demande, la « visite d’information et de prévention » un rythme de quatre ans, le « taux d’emploi » ne parlait que des 20-64 ans, et le mot « Prime » était coupé au milieu d’une phrase avec un montant qui ne venait d’aucune page officielle.',
+    corrige: 'ACRE : 60 jours à partir du début de l’activité. Visite d’information et de prévention : au plus tous les cinq ans, ou tous les trois ans dans certains cas. Taux d’emploi : 15-64 ans, avec le repère européen des 20-64 ans. « Prime » : phrase rétablie, montant retiré. Le congé supplémentaire de naissance indique aussi le nouveau formulaire en ligne obligatoire depuis le 1er novembre 2026.' },
+  { date: '2026-11-30', origine: 'nous', titre: 'Utilisation au clavier : blocs repliables, cartes à cocher, croix et boutons de l’accueil',
+    signale: 'Au clavier (touche Tab), on ne pouvait pas atteindre les titres de blocs repliables, les cartes à cocher, les croix pour retirer un élément ni les versions de la lettre, et le contour qui montre où l’on se trouve manquait sur de nombreux boutons. Sur téléphone, les petites croix étaient difficiles à toucher.',
+    corrige: 'Tout cela s’atteint maintenant avec Tab et s’active avec Entrée ou Espace, le contour bleu se voit partout, les champs sans titre sont annoncés par un nom pour un lecteur d’écran, et les croix ont une zone de toucher confortable.' },
+  { date: '2026-11-30', origine: 'nous', titre: 'Stage d’immersion : cocher « Quand pouvez-vous commencer ? » faisait planter la page',
+    signale: 'En choisissant un stage d’immersion (PMSMP), cocher une disponibilité ne marchait pas et la page pouvait se bloquer. Des informations du stage d’immersion, comme le métier visé ou la date de début, n’étaient pas toujours reprises dans le texte envoyé à l’assistant ni dans le résumé de la candidature.',
+    corrige: 'La disponibilité se coche et s’enregistre pour le stage d’immersion, et ses informations sont reprises partout comme pour le stage, l’alternance et la formation.' },
+  { date: '2026-11-30', origine: 'nous', titre: 'Lettre : le bouton « Copier le texte » pouvait télécharger un fichier au lieu de copier',
+    signale: 'Sur certains téléphones ou navigateurs, toucher « Copier le texte » pour la lettre téléchargeait un fichier au lieu de copier le texte, alors que le message disait « copié ».',
+    corrige: 'Le texte de la lettre est maintenant vraiment copié, comme pour le CV : vous pouvez le coller où vous voulez.' },
+
+  { date: '2026-11-30', origine: 'nous', titre: 'Ce qui compte pour moi : un mot très long pouvait déborder de la page',
+    signale: 'Sur certains navigateurs (Firefox), un mot très long écrit dans une carte ou une note pouvait dépasser du cadre et obliger à faire glisser la page sur le côté.',
+    corrige: 'Les mots trop longs passent maintenant à la ligne et restent dans le cadre. Rien ne change pour les textes ordinaires.' },
+
+  { date: '2026-11-30', origine: 'nous', titre: 'Disquette : un fichier abîmé est maintenant refusé avec un message',
+    signale: 'Si le fichier d’une session avait été abîmé ou modifié (par exemple avec un éditeur de texte), l’importer pouvait casser l’application sans rien dire.',
+    corrige: 'Le fichier est vérifié avant d’être importé. S’il est abîmé, un message simple l’explique et votre session en cours reste intacte.' },
+
+  { date: '2026-11-30', origine: 'nous', titre: 'Lettre : les pastilles de couleur étaient difficiles à toucher sur téléphone',
+    signale: 'Sur téléphone, dans le choix de la couleur de la lettre, les petits ronds de couleur étaient trop petits et trop serrés : il fallait viser avec précision.',
+    corrige: 'La zone à toucher autour de chaque rond est maintenant assez grande, et les ronds sont un peu plus espacés. Sur un grand écran, rien ne change.' },
+
   { date: '2026-11-25', origine: 'nous', titre: 'Téléphone : la page zoomait toute seule en touchant une zone de saisie',
     signale: 'Sur certains téléphones (iPhone), toucher une zone où écrire faisait agrandir toute la page, qui restait zoomée ensuite.',
     corrige: 'Sur téléphone, les zones de saisie ont maintenant une écriture assez grande pour que la page ne bouge plus toute seule. Sur un grand écran, rien ne change.' },
@@ -111,5 +136,11 @@ var PROBLEMES_CORRIGES = [
     corrige: 'Votre intitulé reste tel que vous l’avez écrit ; le métier choisi sert seulement à proposer des missions et des compétences.' },
   { date: '2026-11-21', origine: 'nous', titre: 'Lettre : le message sous « Continuer » pour un stage',
     signale: 'En choisissant « Stage » sans préciser le type, « Continuer » restait grisé avec une phrase qui ne parlait que de la situation actuelle.',
-    corrige: 'La phrase dit maintenant qu’il faut aussi dire de quel type de stage il s’agit.' }
+    corrige: 'La phrase dit maintenant qu’il faut aussi dire de quel type de stage il s’agit.' },
+  { date: '2026-12-01', origine: 'nous', titre: 'CV : « Rectangles arrondis » très rempli sur deux pages',
+    signale: 'Avec un CV bien rempli (plusieurs expériences et quatre certifications), le modèle « Rectangles arrondis » s’imprimait sur deux pages, la deuxième ne contenant que le bas du CV.',
+    corrige: 'Si le CV dépasse encore la page après le resserrage, les barres de rubrique deviennent un peu plus fines : le CV tient sur une seule page, avec un texte un peu plus gros qu’avant. Un CV qui tient déjà ne change pas.' },
+  { date: '2026-12-01', origine: 'nous', titre: 'CV : « Bandeau diagonal » imprimé avec une page vide',
+    signale: 'Quand le CV remplissait toute la page, « Bandeau diagonal » s’imprimait sur deux pages, la deuxième étant vide.',
+    corrige: 'L’impression retire deux pixels du blanc du bas de la feuille : le CV tient sur une seule page, sans rien changer à l’écran.' }
 ];

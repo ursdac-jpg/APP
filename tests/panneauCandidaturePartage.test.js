@@ -8,6 +8,8 @@
    ============================================================ */
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
 
 // metiers.js se charge AVANT le stub DOM (il garde ses accès au DOM derrière typeof document).
 const metiers = require('../data/metiers.js');
@@ -79,8 +81,10 @@ test('htmlRecapContexteEnvoi : tout rempli => pas de phrase « Retour » ; aucun
 function faireBloc(id) {
   const enfants = [];
   const classes = new Set();
+  const classesCorps = new Set();
   const corps = {
     attrs: {},
+    classList: { add: (c) => classesCorps.add(c), remove: (c) => classesCorps.delete(c), contains: (c) => classesCorps.has(c) },
     setAttribute(k, v) { this.attrs[k] = v; },
     removeAttribute(k) { delete this.attrs[k]; },
     hasAttribute(k) { return k in this.attrs; },
@@ -121,8 +125,12 @@ test('appliquerVerrouBlocs : bloc inactif => verrouillé (sens interdit, jamais 
   assert.equal(b.classList.contains('bloc-verrouille'), true);
   assert.equal(b._corps.getAttribute('aria-disabled'), 'true');
   assert.equal(b._corps.hasAttribute('inert'), false);
+  // la raison s'affiche aussi près de la souris, avec la bulle partagée (suit la souris)
+  assert.equal(b._corps.classList.contains('bulle-info-hover'), true);
+  assert.match(b._corps.getAttribute('data-tooltip'), /Déposez d’abord votre CV/);
+  assert.equal(b._corps.hasAttribute('data-tooltip-souris'), true);
   assert.equal(b._enfants.length, 1);
-  assert.match(b._enfants[0].textContent, /Déposez d’abord votre CV/);
+  assert.match(b._enfants[0].innerHTML, /Déposez d’abord votre CV/);
   // rappelé deux fois : jamais de message en double
   metiers.appliquerVerrouBlocs([{ id: 'blocX', actif: false, message: 'Déposez d’abord votre CV' }]);
   assert.equal(b._enfants.length, 1);
@@ -130,6 +138,8 @@ test('appliquerVerrouBlocs : bloc inactif => verrouillé (sens interdit, jamais 
   assert.equal(b.classList.contains('bloc-verrouille'), false);
   assert.equal(b._corps.hasAttribute('aria-disabled'), false);
   assert.equal(b._enfants.length, 0);
+  assert.equal(b._corps.classList.contains('bulle-info-hover'), false);
+  assert.equal(b._corps.hasAttribute('data-tooltip'), false);
   // Lot 5 : une partie pas encore atteinte n'est pas montree du tout
   metiers.appliquerVerrouBlocs([{ id: 'blocX', actif: false, masque: true }]);
   assert.equal(b.style.display, 'none');
@@ -303,4 +313,25 @@ test('courriel écrit sans arobase (un « a » à la place) : reconnu, masquable
 test('un vrai courriel n’est pas détecté deux fois', () => {
   const trouves = metiers.detecterCoordonneesSensibles('Contact : marie.exemple@gmail.com');
   assert.equal(trouves.filter((t) => t.icone === String.fromCodePoint(0x1F4E7)).length, 1);
+});
+
+test('« point 1 » devient la pastille numérotée des blocs, partout où un message de blocage s’affiche (consigne 680)', () => {
+  const f = metiers.htmlPastillesPoints;
+  assert.equal(typeof f, 'function');
+  assert.equal(f('Déposez d’abord votre CV (point 1).'), 'Déposez d’abord votre CV (point <span class="verrou-num" role="img" aria-label="1">1</span>).');
+  assert.match(f('Complétez d’abord le point 2 : x'), /point <span class="verrou-num" role="img" aria-label="2">2<\/span> : x/);
+  assert.equal(f('Aucun numéro ici.'), 'Aucun numéro ici.');
+  assert.equal(f('Un point 12 ne change pas'), 'Un point 12 ne change pas', 'seulement un chiffre isolé de 1 à 9');
+  assert.equal(f('a < b & c'), 'a &lt; b &amp; c', 'le texte est échappé (jamais de HTML venu du message)');
+  assert.equal(f('<strong>point 3</strong>', true), '<strong>point <span class="verrou-num" role="img" aria-label="3">3</span></strong>', 'texte déjà en HTML : seuls les chiffres changent');
+  const lire = (fch) => fs.readFileSync(path.join(__dirname, '..', fch), 'utf8');
+  assert.ok(lire('js/app.js').includes("htmlPastillesPoints(contenuBulle)"), 'la bulle partagée');
+  assert.ok(lire('js/app.js').includes("htmlPastillesPoints(options.suivantDesactiveMessage, true)"), 'la barre du bas');
+  assert.ok(lire('data/metiers.js').includes("p.innerHTML = '\\uD83D\\uDD12 ' + htmlPastillesPoints("), 'le message sous le titre du bloc');
+  const css = lire('css/style.css');
+  const regle = css.slice(css.indexOf('.verrou-num {'), css.indexOf('.verrou-num {') + 330);
+  assert.ok(/border-radius: 50%/.test(regle) && /var\(--accent-solide\)/.test(regle) && /color: #fff/.test(regle), 'même image que .preparer-num : chiffre blanc sur rond de couleur');
+  ['premier point', 'deuxième point', 'troisième point', '(partie 1)', '(partie 2)', '(partie 3)'].forEach((mot) => {
+    ['modules/cv-mon-assistant/logique.js', 'modules/cv-mon-assistant/index.js', 'modules/regard-recruteur/index.js', 'modules/coherence-transversale/ui.js'].forEach((fch) => assert.ok(!lire(fch).includes(mot), fch + ' : ' + mot));
+  });
 });

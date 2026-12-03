@@ -1649,7 +1649,8 @@
       // l'espace de départ et l'échelle de l'aperçu dépendent des parcours joués avant : on vérifie le cran (multiple de 4) et que l'espace a bien changé
       cas('espacer à la main : l’espace se cale sur un cran de 4 px', typeof esp === 'number' && esp > 0 && esp % 4 === 0, esp);
     }
-    // barre d'une rubrique : trois curseurs
+    // barre d'une rubrique : trois curseurs (le document est relu : la feuille est reecrite dans un nouveau cadre a chaque reglage, consigne 648)
+    d = document.getElementById('mqFrame').contentDocument;
     var titre = d.querySelector('h2[data-rub="Certifications"]');
     if (titre) {
       titre.dispatchEvent(new d.defaultView.MouseEvent('click', { bubbles: true })); await attente(400);

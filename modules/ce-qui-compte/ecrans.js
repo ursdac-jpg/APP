@@ -154,10 +154,14 @@ function _cqcpmTete(icone, titre) {
 }
 function cqcpmHtmlInvitation(carte) {
   var d = carte.invitation;
+  // Repères de temps et d'autonomie de la carte (consigne 677), sur la page qui la présente.
   return '<p class="chapeau text-center" style="font-size:1.05rem">' + _cqcpmEsc(carte.pour) + '</p>' +
+    (typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['compte', carte.id]) : '') +
     '<div class="cqcpm-bloc">' + _cqcpmTete('bi-pencil', 'Ce que vous faites') + '<p>' + _cqcpmEsc(d.faites) + '</p></div>' +
     '<div class="cqcpm-bloc">' + _cqcpmTete('bi-card-list', 'Ce que vous obtenez') + '<p>' + _cqcpmEsc(d.obtenez) + '</p></div>' +
-    '<div class="cqcpm-bloc">' + _cqcpmTete('bi-info-circle', 'À savoir') + '<p>' + _cqcpmEsc(d.savoir) + ' Prévoyez le temps qu’il faut. Rien n’est enregistré tant que vous ne choisissez pas de garder le résultat.</p></div>';
+    '<div class="cqcpm-bloc">' + _cqcpmTete('bi-info-circle', 'À savoir') + '<p>' + _cqcpmEsc(d.savoir) + ' Prévoyez le temps qu’il faut. Rien n’est enregistré tant que vous ne choisissez pas de garder le résultat.</p></div>' +
+    // Légende des repères, en bas de la page (consigne 678).
+    (typeof htmlLegendePage === 'function' ? htmlLegendePage(['compte', carte.id]) : '');
 }
 // La fin d'une rubrique de l'accueil (consigne 601) : deux phrases sur ce que la partie cherche, puis un bloc dépliant « Plus d'informations »
 // (la finalité de la partie, puis pour chaque carte ce que la personne y fait, ce qu'elle obtient et ce qu'il faut savoir : lus dans `invitation`, jamais recopiés).

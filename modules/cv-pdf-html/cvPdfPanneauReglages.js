@@ -1099,6 +1099,8 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // missions), qui prime alors sur le mode quel qu\'il soit.
 'var _cvPdfAfficherMissionsFormation = null;' +
 'var _cvPdfEspacementFormations = 4;' +
+// Consigne 668 (01/12/2026) : « Rectangles arrondis » seulement, barres de rubrique plus fines ; posé UNIQUEMENT par le resserrage automatique quand le CV déborde encore (jamais par un clic).
+'var _cvPdfBarresFines = false;' +
 // TACHE (chantier "Formations", 2026-09-28, DECISION DE DENIS : "toutes les
 // formations seront visibles et toutes les formations auront des missions",
 // meme comportement que la carte "Experience personnelle") : memes 3
@@ -1799,6 +1801,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // sinon le choix explicite de la personne prime toujours.
 '    afficherMissionsFormation: !!_cvPdfAfficherMissionsFormation,' +
 '    espacementFormations: _cvPdfEspacementFormations,' +
+'    barresFines: _cvPdfBarresFines,' +
 '    competencesProfessionnellesMax: _cvPdfCompetencesProMax,' +
 '    competencesComportementalesMax: _cvPdfCompetencesComportementalesMax,' +
 '    competencesEnHaut: _cvPdfCompetencesEnHaut,' +
@@ -3819,7 +3822,8 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '    interligne: _pdfLireTheme("interligne", "normal"),' +
 '    espParas: _pdfLireTheme("espacementParas", "normal"),' +
 '    marge: (typeof _cvPdfChoixMq.margePage === "number") ? _cvPdfChoixMq.margePage : 10,' +
-'    espForm: _cvPdfEspacementFormations' +
+'    espForm: _cvPdfEspacementFormations,' +
+'    barres: !!_cvPdfBarresFines' +
 '  };' +
 '}' +
 'function _pdfLeviersEspaces() {' +
@@ -3845,6 +3849,14 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '      if (j < 0 || j >= liste.length) { return null; }' +
 '      _pdfMqChoix("margePage", liste[j]);' +
 '      return function () { _pdfMqChoix("margePage", m); };' +
+'    },' +
+// Consigne 668 : barres de rubrique plus fines, seulement pour « Rectangles arrondis » (la feuille porte alors la classe cv-rect) ; dernier levier du resserrage, premier rendu par « aérer ».
+'    barresFines: function (sens) {' +
+'      if (!document.querySelector("#conteneurPage .cv-rect")) { return null; }' +
+'      var avantB = !!_cvPdfBarresFines;' +
+'      if ((sens < 0 && avantB) || (sens > 0 && !avantB)) { return null; }' +
+'      _cvPdfBarresFines = (sens < 0);' +
+'      return function () { _cvPdfBarresFines = avantB; };' +
 '    },' +
 '    espForm: function (sens) {' +
 '      var e = _cvPdfEspacementFormations;' +
@@ -3931,7 +3943,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '}' +
 'function _pdfEssayerTasserEspaces(hauteur, cible) {' +
 '  var leviers = _pdfLeviersEspaces();' +
-'  var noms = ["interligne", "espParas", "marge", "espForm", "missionsPro", "missionsPerso", "missionsFormations", "styleCompetences"];' +
+'  var noms = ["interligne", "espParas", "marge", "espForm", "missionsPro", "missionsPerso", "missionsFormations", "styleCompetences", "barresFines"];' +
 '  var progres = true;' +
 '  while (progres && hauteur > cible + 2) {' +
 '    progres = false;' +
@@ -3945,7 +3957,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 'var _SEUIL_AERER = 0.9;' +
 'function _pdfEssayerAererEspaces(hauteur) {' +
 '  var leviers = _pdfLeviersEspaces();' +
-'  var noms = ["espForm", "interligne", "espParas", "marge", "missionsPro", "missionsPerso", "missionsFormations", "styleCompetences"];' +
+'  var noms = ["barresFines", "espForm", "interligne", "espParas", "marge", "missionsPro", "missionsPerso", "missionsFormations", "styleCompetences"];' +
 '  var progres = true;' +
 '  while (progres && hauteur < HAUTEUR_CIBLE_PX * _SEUIL_AERER) {' +
 '    progres = false;' +
@@ -3970,6 +3982,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  if (avant.interligne !== apres.interligne) { l.push("Interlignes : " + noms[avant.interligne] + " → " + noms[apres.interligne]); }' +
 '  if (avant.espParas !== apres.espParas) { l.push("Espace entre les blocs : " + nomsEsp[avant.espParas] + " → " + nomsEsp[apres.espParas]); }' +
 '  if (avant.marge !== apres.marge) { l.push("Marges : " + avant.marge + " mm → " + apres.marge + " mm"); }' +
+'  if (avant.barres !== apres.barres) { l.push("Barres de rubrique : " + (apres.barres ? "plus fines" : "normales")); }' +
 '  if (avant.espForm !== apres.espForm) { l.push("Espace entre les formations : " + avant.espForm + " px → " + apres.espForm + " px"); }' +
 '  if (cas === "tient") { l.push("Le CV tient maintenant sur une page."); }' +
 '  else if (cas === "depasse" && _pdfPlancherEchelleAuto) { l.push("Le CV dépasse encore un peu la page : appuyez sur « Mise en page » pour resserrer davantage, ou consultez les suggestions."); }' +
@@ -4535,6 +4548,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // Retour Denis 2026-10-19 (option A) : apres un changement de modele, si le CV depasse la page il est resserre avec les leviers du bouton « Mise en page » ; jamais agrandi,
 // jamais touche quand tout tient (les reglages de la personne ne bougent pas). A4 seulement.
 'function _pdfResserrerSiDepasse() {' +
+'  _cvPdfBarresFines = false;' +
 '  try {' +
 '    if (document.getElementById("regFormatCV").value.indexOf("A4") !== 0) { return; }' +
 '    var cible = HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable();' +
@@ -5649,6 +5663,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _cvPdfPositionDatesPerso = "";' +
 '  _cvPdfAfficherMissionsFormation = null;' +
 '  _cvPdfEspacementFormations = 4;' +
+'  _cvPdfBarresFines = false;' +
 '  _cvPdfCompetencesProMax = null;' +
 '  _cvPdfCompetencesComportementalesMax = null;' +
 '  _cvPdfCompetencesEnHaut = null;' +
@@ -5772,6 +5787,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  etat.positionDatesPerso = _cvPdfPositionDatesPerso;' +
 '  etat.afficherMissionsFormation = _cvPdfAfficherMissionsFormation;' +
 '  etat.espacementFormations = _cvPdfEspacementFormations;' +
+'  etat.barresFines = !!_cvPdfBarresFines;' +
 '  etat.competencesProMax = _cvPdfCompetencesProMax;' +
 '  etat.competencesComportementalesMax = _cvPdfCompetencesComportementalesMax;' +
 '  etat.competencesEnHaut = _cvPdfCompetencesEnHaut;' +
@@ -5869,6 +5885,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _cvPdfPositionDatesPerso = etat.positionDatesPerso || "";' +
 '  _cvPdfAfficherMissionsFormation = (typeof etat.afficherMissionsFormation === "boolean") ? etat.afficherMissionsFormation : null;' +
 '  _cvPdfEspacementFormations = (typeof etat.espacementFormations === "number") ? etat.espacementFormations : 4;' +
+'  _cvPdfBarresFines = !!etat.barresFines;' +
 '  _cvPdfCompetencesProMax = (typeof etat.competencesProMax === "number") ? etat.competencesProMax : null;' +
 '  _cvPdfCompetencesComportementalesMax = (typeof etat.competencesComportementalesMax === "number") ? etat.competencesComportementalesMax : null;' +
 '  _cvPdfCompetencesEnHaut = (etat.competencesEnHaut === null || etat.competencesEnHaut === undefined) ? null : !!etat.competencesEnHaut;' +

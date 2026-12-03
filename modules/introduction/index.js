@@ -34,10 +34,12 @@ function _introPhraseModeles() {
   return introPhraseModeles(s, c);
 }
 
-// Les trois points de départ des documents : lus dans MES_DOCUMENTS_PARCOURS (data/metiers.js), jamais recopiés. Le nombre de chemins de chacun est écrit ici, car la page du module le montre.
+// Les points de départ des documents (aujourd'hui quatre, avec « Candidature express ») : lus dans MES_DOCUMENTS_PARCOURS (data/metiers.js), jamais recopiés ; une tuile fermée au public n'y figure pas. Le nombre de chemins de chacun est écrit ici, car la page du module le montre.
 var INTRO_NB_CHEMINS = { 'Créer un nouveau CV': 3, 'Reprendre mon CV': 3, 'Lettre et entretien en version rapide': 2 };
+// Le nombre de points de départ écrit en lettres (jamais en dur : il suit les tuiles ouvertes).
+function introNombreEnLettres(n) { return ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit'][n] || String(n); }
 function _introPointsDeDepart() {
-  return (typeof MES_DOCUMENTS_PARCOURS !== 'undefined' ? MES_DOCUMENTS_PARCOURS : []).map(function (p) {
+  return (typeof MES_DOCUMENTS_PARCOURS !== 'undefined' ? MES_DOCUMENTS_PARCOURS : []).filter(function (p) { return typeof p.ouvert !== 'function' || p.ouvert(); }).map(function (p) {
     var n = INTRO_NB_CHEMINS[p.titre];
     return { titre: p.titre, icone: p.icone, infobulle: p.infobulle, chemins: n ? n + ' chemins' : '' };
   });
@@ -90,6 +92,15 @@ function _introBlocBoutonsHaut() {
     '<div class="ip-encart"><i class="bi bi-compass" aria-hidden="true"></i><span>Et tout à droite, le bouton <strong>Introduction</strong> vous ramène à cette page, quand vous voulez.</span></div></div>';
 }
 
+// « Deux repères pour choisir » (consignes 678 et 685) : le temps à prévoir et l'autonomie demandée, expliqués avec la légende commune (data/tempsModules.js, une seule source).
+function _introBlocReperes() {
+  if (typeof htmlLegendeReperes !== 'function') { return ''; }
+  return '<div class="cv-section ip-reperes"><h4><i class="bi bi-signpost-split" aria-hidden="true"></i> Deux repères pour choisir</h4>' +
+    '<p>Sous le titre de chaque module et de chaque chemin, vous voyez deux repères : <strong>le temps à prévoir</strong> et <strong>l’autonomie demandée</strong>. Ils servent à choisir sans mauvaise surprise, jamais à vous juger.</p>' +
+    htmlLegendeReperes('legTitreIntro').replace(' id="legendeReperes" tabindex="-1"', '') +
+    '<p class="mb-0 mt-2">Vous les retrouvez, expliqués, en bas de chaque page de présentation.</p></div>';
+}
+
 function pageIntroduction() {
   if (!_introOuverte()) { naviguerVers('cv'); return; }
   var ouverts = _introLibellesOuverts();
@@ -101,7 +112,7 @@ function pageIntroduction() {
     '<div class="text-center"><h1><i class="bi bi-compass" aria-hidden="true"></i> Introduction</h1>' +
     '<p class="sousTitre">Cette application, en quelques mots et en images.</p></div>' +
 
-    '<div class="cv-section ip-accroche"><p class="mb-0">Chercher un emploi, ce n’est pas facile. <strong>Cette application s’adapte à chacun</strong>, que l’on soit à l’aise avec l’informatique ou non : elle vous accompagne, à votre rythme. Personne ne vous juge et rien n’est obligatoire.</p></div>' +
+    '<div class="cv-section ip-accroche"><p class="mb-0">Chercher un emploi, ce n’est pas facile. <strong>Cette application s’adapte à chacun</strong>, que vous soyez à l’aise avec l’informatique ou non : elle vous accompagne, à votre rythme. Personne ne vous juge et rien n’est obligatoire.</p></div>' +
     '<div class="cv-section ip-voies"><h4>&#127916; Deux façons de la découvrir</h4>' +
       '<div class="ip-voies-deux">' +
         '<button type="button" class="ip-voie" id="btnIntroDiaporama"><i class="bi bi-easel" aria-hidden="true"></i><strong>En diaporama</strong><span>Pour la présenter à plusieurs, ou avancer image par image.</span></button>' +
@@ -125,11 +136,13 @@ function pageIntroduction() {
       '</ol>' +
       '<div class="ip-encart"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i><span><strong>Vous gardez toujours la main.</strong> Rien ne se décide sans vous, et rien n’est envoyé sans votre geste.</span></div></div>' +
 
+    _introBlocReperes() +
+
     (function () {
       var points = _introPointsDeDepart();
       if (!points.length) { return ''; }
-      return '<div class="cv-section"><h4>&#128196; Pour vos documents : trois points de départ</h4>' +
-        '<p>Sur l’accueil, la carte « Mes documents » vous propose trois points de départ, selon l’état de votre CV. Chacun a ses propres <strong>chemins</strong>, avec une vidéo pour les présenter.</p>' +
+      return '<div class="cv-section"><h4>&#128196; Pour vos documents : ' + introNombreEnLettres(points.length) + ' points de départ</h4>' +
+        '<p>Sur l’accueil, la carte « Mes documents » vous propose ' + introNombreEnLettres(points.length) + ' points de départ, selon votre situation (avez-vous déjà un CV ? voulez-vous aller très vite avec votre propre assistant ?). Chacun a ses propres <strong>chemins</strong>, avec une vidéo pour les présenter.</p>' +
         '<ul class="ip-liste">' + points.map(function (p) {
           return '<li><i class="bi ' + p.icone + '" aria-hidden="true"></i><span><strong>' + p.titre + '</strong>' + (p.chemins ? ' (' + p.chemins + ')' : '') + ' : ' + p.infobulle + '</span></li>';
         }).join('') + '</ul></div>';

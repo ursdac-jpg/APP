@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : une seule source pour les chiffres du Lexique et des fiches</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--sub:#f1f4f9;--txt:#1b2430;--strong:#0b1a33;--muted:#5a6a7e;--bord:#d5dbe4;--acc:#0f766e;--accbg:#e2f5f3;--ok:#198754;--okbg:#d9f4e4;--warn:#b45309;--warnbg:#fdf1d9;--ko:#a3372b;--kobg:#fbe6e3;--sas:#6b3fa0;--sasbg:#efe6f8}
+[data-theme="sombre"]{--bg:#12161f;--card:#1b212c;--sub:#222834;--txt:#dbe2ee;--strong:#e8edf5;--muted:#a8b3c4;--bord:#3d4759;--acc:#7ee8dc;--accbg:#0f2e2b;--ok:#35c79a;--okbg:#17301f;--warn:#f5a742;--warnbg:#3a2c14;--ko:#eda69c;--kobg:#3a1e1b;--sas:#cdb2f0;--sasbg:#2a2140}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;padding:0 16px 80px}
+.page{max-width:980px;margin:0 auto}
+h1{font-size:1.4rem;color:var(--strong);margin:1.2rem 0 .3rem}
+h2{font-size:1.1rem;color:var(--strong);margin:1.1rem 0 .4rem}
+h3{font-size:1rem;color:var(--strong);margin:.9rem 0 .2rem}
+p{margin:.4rem 0}.muted{color:var(--muted)}.mini{font-size:.86rem}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:6px;padding:.4rem 1rem;font-weight:600}
+.btn.plein{background:var(--acc);color:var(--card)}
+.btn.petit{padding:.15rem .6rem;font-size:.86rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.theme{position:fixed;top:10px;right:10px;z-index:9;background:var(--card);border:1px solid var(--bord);color:var(--txt);border-radius:6px;padding:.3rem .7rem}
+nav.onglets{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;position:sticky;top:0;background:var(--bg);padding:.5rem 0;z-index:4}
+nav.onglets button{border:1px solid var(--bord);background:var(--card);color:var(--txt);border-radius:6px;padding:.4rem .8rem;font-weight:600}
+nav.onglets button.actif{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.ecran{display:none}.ecran.actif{display:block}
+.carte{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:.8rem 1rem;margin:.7rem 0}
+.barre{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.note{border:1px solid var(--bord);background:var(--sub);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
+.note.ok{border-color:var(--ok);background:var(--okbg)}
+.note.warn{border-color:var(--warn);background:var(--warnbg)}
+.note.ko{border-color:var(--ko);background:var(--kobg)}
+.source-fiche{border:2px solid var(--sas);background:var(--sasbg);border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}
+.source-fiche strong{color:var(--sas)}
+.ligne{display:flex;flex-wrap:wrap;gap:.3rem .8rem;border-top:1px solid var(--bord);padding:.45rem 0;align-items:flex-start}
+.ligne>.eti{flex:0 0 17rem;color:var(--muted);font-size:.9rem;padding-top:.3rem}
+.ligne>.val{flex:1 1 16rem;min-width:0}
+.ligne.change{border-left:4px solid var(--warn);padding-left:.6rem;background:var(--warnbg)}
+input[type=text]{font:inherit;width:100%;background:var(--card);color:var(--txt);border:1px solid var(--bord);border-radius:6px;padding:.3rem .5rem}
+input[disabled]{background:var(--sub);color:var(--muted)}
+.cadenas{display:inline-block;border:1px solid var(--bord);background:var(--sub);color:var(--muted);border-radius:6px;padding:.1rem .5rem;font-size:.82rem;margin-left:.4rem}
+.etiq{display:inline-block;border-radius:6px;padding:0 .5rem;font-size:.78rem;font-weight:700;border:1px solid var(--bord);background:var(--sub);color:var(--muted);margin-right:.3rem}
+.etiq.v{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.etiq.s{background:var(--sasbg);border-color:var(--sas);color:var(--sas)}
+.fen{border:2px solid var(--bord);border-radius:12px;background:var(--bg);padding:.6rem 1rem 1rem;margin:.8rem 0}
+.fen-titre{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bord);padding-bottom:.4rem;margin-bottom:.5rem}
+.fen-titre h2{margin:0}
+.avap{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.4rem 0}
+.avap div{border-radius:6px;padding:.35rem .6rem;font-size:.92rem}
+.avap .av{background:var(--kobg)}.avap .ap{background:var(--okbg)}
+@media(max-width:620px){.avap{grid-template-columns:1fr}}
+pre{background:var(--sub);border:1px solid var(--bord);border-radius:8px;padding:.6rem .8rem;overflow:auto;font-size:.85rem;line-height:1.45;white-space:pre-wrap}
+.appli{border:1px solid var(--bord);border-radius:10px;background:var(--card);padding:.2rem 1rem .8rem;margin:.6rem 0}
+.appli dl{margin:.3rem 0}.appli dt{font-weight:700;margin-top:.5rem}.appli dd{margin:0 0 .2rem}
+.fleche{font-weight:800;color:var(--muted);margin:0 .3rem}
+.mini-liste{margin:.2rem 0 0 1.1rem;padding:0}
+.reglage{position:fixed;left:10px;bottom:10px;z-index:9;background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:.5rem .8rem;max-width:300px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.reglage[hidden]{display:none}
+.reglage button.x{float:right;border:0;background:transparent;color:var(--txt);font-size:1.1rem}
+</style>
+</head>
+<body>
+<button class="theme" type="button" id="btnTheme">Mode sombre</button>
+<div class="page">
+<h1>Maquette : une seule source pour les chiffres du Lexique et des fiches</h1>
+<p class="muted">Règle : quand un mot du Lexique donne un chiffre (date, montant, durée, plafond) qui vient d'une fiche du cadre, <strong>la fiche est la seule source</strong>. Vous ne validez qu'un endroit. Les écrans montrent l'exemple réel du mot « ASPA » et de sa fiche. Le montant « 1 650,00 € » de l'écran 2 est inventé, pour montrer le mécanisme. Les boutons sont câblés.</p>
+
+<nav class="onglets" id="onglets">
+  <button type="button" data-ec="mot" class="actif">1. Le mot dans l'outil</button>
+  <button type="button" data-ec="sas">2. La fiche change, le mot suit</button>
+  <button type="button" data-ec="public">3. Ce que voit la personne</button>
+  <button type="button" data-ec="garde">4. Ce que l'outil refuse</button>
+  <button type="button" data-ec="points">5. Points à trancher</button>
+</nav>
+
+<!-- ===== ÉCRAN 1 ===== -->
+<section class="ecran actif" id="ec-mot">
+  <p class="mini muted">Fenêtre « Le Lexique » de l'outil de veille, un mot ouvert. Cas A : un mot lié à sa fiche (ASPA). Cas B : un mot sans fiche (RSA), qui reste comme aujourd'hui.</p>
+  <h2>Cas A : « ASPA », lié à la fiche du cadre</h2>
+  <div class="fen">
+    <div class="fen-titre"><h2>Le Lexique : ASPA</h2><button class="btn" type="button">Retour à la liste</button></div>
+    <div class="source-fiche">
+      <strong>Les chiffres de ce mot sont lus dans la fiche</strong> « L'ASPA : un complément quand la retraite est trop faible », vérifiée le <strong>27/11/2026</strong>.
+      <br><span class="mini">Rien à tenir ici. Quand la fiche est mise à jour, ce mot l'est aussi, automatiquement. Pour changer un chiffre, ouvrez la fiche.</span>
+      <div class="barre" style="margin:.4rem 0 0"><button class="btn plein petit" type="button">Ouvrir la fiche</button><span class="etiq v">à jour avec la fiche</span></div>
+    </div>
+    <h3>Les chiffres à jour <span class="cadenas">lecture seule</span></h3>
+    <div class="ligne"><span class="eti">Âge (cas général)</span><div class="val"><input type="text" disabled value="dès 65 ans"></div></div>
+    <div class="ligne"><span class="eti">Âge (carrière longue ou handicap)</span><div class="val"><input type="text" disabled value="dès 62 ans"></div></div>
+    <div class="ligne"><span class="eti">Séjour en France</span><div class="val"><input type="text" disabled value="plus de 9 mois dans l'année de versement"></div></div>
+    <div class="ligne"><span class="eti">Plafond de ressources du couple</span><div class="val"><input type="text" disabled value="1 620,18 € brut par mois depuis le 1er janvier 2026"></div></div>
+    <div class="ligne"><span class="eti">Revenus pris en compte</span><div class="val"><input type="text" disabled value="3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé"></div></div>
+    <h3>Ce qui reste à tenir sur le mot lui-même</h3>
+    <div class="ligne"><span class="eti">Source officielle (nom)</span><div class="val"><input type="text" value="Service-public.gouv.fr, fiche « Allocation de solidarité aux personnes âgées (Aspa) »"></div></div>
+    <div class="ligne"><span class="eti">Source officielle (adresse)</span><div class="val"><input type="text" value="https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"></div></div>
+    <p class="mini muted">Le nom et l'adresse de la source restent sur le mot : les fiches du cadre ne portent que des identifiants de sources, pas leur adresse. Ils changent très rarement et ne se périment pas.</p>
+    <div class="barre"><button class="btn" type="button" id="detacher">Détacher ce mot de la fiche (reprendre la main sur ses chiffres)</button></div>
+    <div class="note warn" id="noteDetacher" hidden><strong>Attention :</strong> le mot aurait de nouveau ses propres chiffres, à valider séparément de la fiche. À éviter, sauf si la fiche ne couvre plus le sujet.</div>
+  </div>
+
+  <h2>Cas B : « RSA », sans fiche liée (comme aujourd'hui)</h2>
+  <div class="fen">
+    <div class="fen-titre"><h2>Le Lexique : RSA</h2></div>
+    <div class="note"><strong>Aucune fiche du cadre ne cite ce mot.</strong> Ses chiffres restent saisis ici, avec leur date de vérification. Le mot est alors sa propre source : un seul endroit à valider, là aussi.</div>
+    <div class="ligne"><span class="eti">Âge à partir duquel le RSA est ouvert</span><div class="val"><input type="text" value="25 ans (sauf conditions)"></div></div>
+    <div class="ligne"><span class="eti">Inscription à France Travail</span><div class="val"><input type="text" value="obligatoire, avec un contrat d'engagement"></div></div>
+  </div>
+</section>
+
+<!-- ===== ÉCRAN 2 ===== -->
+<section class="ecran" id="ec-sas">
+  <p class="mini muted">Dans « Sas à valider » : une mise à jour de fiche proposée par la veille. Elle change un chiffre qui est aussi dans un mot du Lexique. L'écran vous le dit avant que vous validiez : <strong>un seul clic valide la fiche et le mot.</strong> (Exemple inventé : revalorisation au 1er janvier 2027.)</p>
+  <div class="fen" id="fenSas">
+    <div class="fen-titre"><h2>À valider : mise à jour d'une fiche</h2></div>
+    <p><strong>L'ASPA : un complément quand la retraite est trop faible</strong> <span class="etiq s">mise à jour proposée</span></p>
+    <h3>Ce qui change dans la fiche</h3>
+    <div class="ligne change"><span class="eti">Plafond de ressources du couple</span><div class="val">
+      <div class="avap"><div class="av"><strong>Avant</strong><br>1 620,18 € brut par mois depuis le 1er janvier 2026</div><div class="ap"><strong>Après</strong><br>1 650,00 € brut par mois depuis le 1er janvier 2027</div></div></div></div>
+    <div class="ligne"><span class="eti">Date de vérification de la fiche</span><div class="val">27/11/2026 <span class="fleche">&rarr;</span> 04/01/2027</div></div>
+    <h3>Ce que cela change AUSSI dans le Lexique</h3>
+    <div class="note" id="impactLex">
+      <strong>1 mot du Lexique suit cette fiche : « ASPA ».</strong>
+      <ul class="mini-liste"><li>Plafond de ressources du couple : 1 620,18 € <span class="fleche">&rarr;</span> 1 650,00 €</li><li>Date de vérification du mot : 27/11/2026 <span class="fleche">&rarr;</span> 04/01/2027</li></ul>
+      <span class="mini muted">Rien à saisir ni à valider de plus : le mot est recopié depuis la fiche à l'enregistrement.</span>
+    </div>
+    <div class="note ok" id="verifs"><strong>Contrôles automatiques :</strong> le chiffre de l'en-tête est bien dans le texte de la fiche &#10003; &nbsp; le fichier du Lexique sera régénéré &#10003; &nbsp; les tests seront lancés &#10003;</div>
+    <div class="barre"><button class="btn plein" type="button" id="publier">C'est bon, publier cette fiche (et le mot ASPA)</button><button class="btn" type="button" id="ecarter">Écarter</button></div>
+    <div class="note ok" id="apresPub" hidden><strong>Publié.</strong> La fiche est à jour et le mot « ASPA » aussi (plafond 1 650,00 €, vérifié le 04/01/2027). Un bouton « Annuler le dernier enregistrement » reste disponible, comme aujourd'hui. <button class="btn petit" type="button" data-aller="public">Voir ce que voit la personne</button></div>
+    <div class="note" id="apresEcart" hidden>Mise à jour écartée : ni la fiche ni le mot ne changent.</div>
+  </div>
+  <p class="mini muted">Si la fiche ne cite aucun mot du Lexique à chiffres, la ligne « Ce que cela change AUSSI dans le Lexique » indique « Aucun mot du Lexique n'est concerné ».</p>
+</section>
+
+<!-- ===== ÉCRAN 3 ===== -->
+<section class="ecran" id="ec-public">
+  <p class="mini muted">Le Lexique de l'application, tel que la personne le voit : même présentation qu'aujourd'hui. La date « Vérifié le » est celle de la fiche.</p>
+  <div class="appli">
+    <h2>ASPA</h2>
+    <p>Allocation de solidarité aux personnes âgées : prestation mensuelle versée par la caisse de retraite aux retraités qui ont de faibles ressources et vivent en France.</p>
+    <h3 style="font-size:.95rem">Les chiffres à jour</h3>
+    <dl>
+      <dt>Âge (cas général)</dt><dd>dès 65 ans</dd>
+      <dt>Plafond de ressources du couple</dt><dd id="pubPlafond">1 620,18 € brut par mois depuis le 1er janvier 2026</dd>
+    </dl>
+    <p class="mini muted" id="pubDate">Vérifié le 27/11/2026.</p>
+    <button class="btn petit" type="button">Service-public.gouv.fr (vous quittez l'application)</button>
+  </div>
+  <div class="barre"><button class="btn petit" type="button" data-aller="sas">&larr; Retour à l'écran 2</button></div>
+</section>
+
+<!-- ===== ÉCRAN 4 ===== -->
+<section class="ecran" id="ec-garde">
+  <p class="mini muted">Les garde-fous. Ils protègent contre le risque de deux textes qui se contredisent à nouveau. Essayez de casser la fiche :</p>
+  <div class="carte">
+    <h3 style="margin-top:0">La fiche proposée</h3>
+    <div class="ligne"><span class="eti">Ligne de l'en-tête (chiffres)</span><div class="val"><input type="text" id="gEntete" value="Plafond de ressources du couple | 1 650,00 € brut par mois | montant"></div></div>
+    <div class="ligne"><span class="eti">Texte de la fiche (paragraphe)</span><div class="val"><input type="text" id="gTexte" value="Pour un couple, le total des revenus ne doit pas dépasser 1 650,00 € brut par mois."></div></div>
+    <div class="barre"><button class="btn plein" type="button" id="verifier">Lancer les contrôles</button><button class="btn" type="button" id="casser">Casser : changer le chiffre du texte seulement</button><button class="btn" type="button" id="reparer">Remettre les deux pareils</button></div>
+    <div id="resGarde"></div>
+  </div>
+  <div class="carte">
+    <h3 style="margin-top:0">Les trois contrôles prévus</h3>
+    <ol class="mini">
+      <li><strong>Dans la fiche :</strong> chaque chiffre de l'en-tête doit aussi figurer dans le texte de la fiche. Sinon, la fiche est refusée au sas, avec le chiffre cité (le bouton « publier » reste grisé, comme pour les autres problèmes déjà contrôlés).</li>
+      <li><strong>Du mot à la fiche :</strong> un mot qui dit « mes chiffres viennent de la fiche X » doit viser une fiche qui existe et qui porte des chiffres. Sinon, les tests échouent.</li>
+      <li><strong>Fichier généré à jour :</strong> comme pour l'index des renvois, un test échoue si le fichier des chiffres du Lexique ne correspond plus aux fiches.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== ÉCRAN 5 ===== -->
+<section class="ecran" id="ec-points">
+  <div class="carte">
+    <h2 style="margin-top:0">À quoi ressemble la fiche, vue de l'intérieur</h2>
+    <p class="mini muted">Ce n'est pas vous qui l'écrivez : Claude et la veille s'en chargent. Vous le voyez au sas, sous forme de « avant / après » (écran 2). Une ligne simple par chiffre, dans l'en-tête de la fiche :</p>
+<pre>ce_qui_change_souvent:
+  - "Le plafond de ressources (revalorisé chaque année)"
+chiffres:
+  - "Âge (cas général) | dès 65 ans | seuil"
+  - "Âge (carrière longue ou handicap) | dès 62 ans | seuil"
+  - "Plafond de ressources du couple | 1 620,18 € brut par mois depuis le 1er janvier 2026 | montant"</pre>
+    <p class="mini muted">Et sur le mot, dans <code>data/lexique.js</code> : une seule ligne <code>chiffresDepuis: 'seniors-aspa-minimum-vieillesse'</code> à la place de ses lignes de chiffres, plus le nom et l'adresse de la source.</p>
+  </div>
+  <div class="carte">
+    <h2 style="margin-top:0">Quatre points à trancher, avec ma recommandation</h2>
+    <h3>A. Le pilote : quels mots ?</h3>
+    <p><strong>ASPA, MVA, Agirc-Arrco, Leasing social, AAH (Recommandé).</strong> Les quatre premiers ont une seule fiche et tous leurs chiffres sont déjà dans son texte : aucun chiffre n'est déclaré vérifié sans l'être. L'AAH, qui cite 5 fiches, teste le choix de la fiche de référence. Bénéfice : on prouve le mécanisme sur 5 mots avant de toucher les 78 autres. Risque : en cas de problème, il touche 5 mots seulement, annulables d'un clic.</p>
+    <h3>B. Un mot qui cite plusieurs fiches : laquelle fait foi ?</h3>
+    <p><strong>Une seule, désignée par vous au moment de la migration (Recommandé)</strong> : celle qui traite le sujet du mot (pour l'AAH : « Qui peut recevoir l'AAH »). Bénéfice : une règle claire, un seul endroit. Risque : si un chiffre ne figure que dans une autre fiche, il faudra l'ajouter à la fiche de référence. <br>Autre option : fusionner les chiffres de toutes les fiches. Bénéfice : rien à choisir. Risque : deux fiches qui se contredisent produiraient un chiffre au hasard.</p>
+    <h3>C. Les chiffres du mot que la fiche ne dit pas</h3>
+    <p>Cela concerne 61 lignes sur 163. <strong>On ne les migre pas dans le pilote ; elles restent sur le mot, signalées par le contrôle déjà en place (Recommandé).</strong> Bénéfice : aucune date de fiche ne couvre un chiffre que personne n'a relu. Risque : ces mots gardent un temps deux endroits à valider. Au fil des lots, chaque chiffre soit entre dans la fiche (avec sa source), soit sort du mot.</p>
+    <h3>D. La veille doit relire aussi l'en-tête des fiches</h3>
+    <p><strong>Oui, indispensable (Recommandé).</strong> Les consignes de collecte disent aujourd'hui de relire le texte des fiches ; elles diront aussi de relire la ligne « chiffres ». Le contrôle 1 de l'écran 4 évite déjà qu'un chiffre vieillisse seul dans l'en-tête, mais il faut que la veille mette les deux à jour ensemble. Sans cela, le gain d'une seule source est annulé.</p>
+    <h3>Ce que ce chantier ne fait pas</h3>
+    <p class="mini">Il ne touche ni au texte des fiches ni aux prompts. Le Lexique public lit le même fichier qu'aujourd'hui : zéro changement visible pour la personne, sauf une date « Vérifié le » toujours alignée sur celle de la fiche.</p>
+  </div>
+</section>
+</div>
+
+<div class="reglage" id="reglage">
+  <button class="x" type="button" id="fermerRegl" aria-label="Fermer le panneau">&times;</button>
+  <strong>Recommencer</strong>
+  <div class="barre" style="margin:.3rem 0 0"><button class="btn petit" type="button" id="raz">Remettre les écrans à zéro</button></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function aller(nom) {
+    document.querySelectorAll('#onglets button').forEach(function (x) { x.classList.toggle('actif', x.getAttribute('data-ec') === nom); });
+    document.querySelectorAll('.ecran').forEach(function (e) { e.classList.toggle('actif', e.id === 'ec-' + nom); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('#onglets button').forEach(function (b) { b.addEventListener('click', function () { aller(b.getAttribute('data-ec')); }); });
+  document.querySelectorAll('[data-aller]').forEach(function (b) { b.addEventListener('click', function () { aller(b.getAttribute('data-aller')); }); });
+  $('detacher').addEventListener('click', function () { $('noteDetacher').hidden = !$('noteDetacher').hidden; });
+  $('publier').addEventListener('click', function () {
+    $('apresPub').hidden = false; $('apresEcart').hidden = true; $('publier').disabled = true; $('ecarter').disabled = true;
+    $('pubPlafond').textContent = '1 650,00 € brut par mois depuis le 1er janvier 2027'; $('pubDate').textContent = 'Vérifié le 04/01/2027.';
+  });
+  $('ecarter').addEventListener('click', function () { $('apresEcart').hidden = false; $('apresPub').hidden = true; });
+  function nb(s) { var m = String(s).match(/\d[\d  ]*(?:,\d+)?/g) || []; return m.map(function (x) { return x.replace(/[  ]/g, ''); }); }
+  function verifier() {
+    var e = $('gEntete').value.split('|'), val = e.length > 1 ? e[1] : '', t = $('gTexte').value;
+    var manque = nb(val).filter(function (n) { return n.length >= 2 && nb(t).indexOf(n) === -1; });
+    $('resGarde').innerHTML = manque.length
+      ? '<div class="note ko"><strong>Fiche refusée : le bouton « publier » reste grisé.</strong><br>Le chiffre « ' + manque[0].replace(/^(\d)(\d{3})/, '$1 $2') + ' » est dans l\'en-tête de la fiche mais ne figure plus dans son texte. Corrigez l\'un ou l\'autre : les deux doivent dire la même chose. Le mot du Lexique n\'a pas été touché.</div>'
+      : '<div class="note ok"><strong>Contrôles réussis :</strong> l\'en-tête et le texte disent la même chose. Le mot du Lexique peut être régénéré.</div>';
+  }
+  $('verifier').addEventListener('click', verifier);
+  $('casser').addEventListener('click', function () { $('gTexte').value = 'Pour un couple, le total des revenus ne doit pas dépasser 1 640,00 € brut par mois.'; verifier(); });
+  $('reparer').addEventListener('click', function () { $('gTexte').value = 'Pour un couple, le total des revenus ne doit pas dépasser 1 650,00 € brut par mois.'; verifier(); });
+  $('raz').addEventListener('click', function () {
+    $('apresPub').hidden = true; $('apresEcart').hidden = true; $('publier').disabled = false; $('ecarter').disabled = false;
+    $('pubPlafond').textContent = '1 620,18 € brut par mois depuis le 1er janvier 2026'; $('pubDate').textContent = 'Vérifié le 27/11/2026.';
+    $('noteDetacher').hidden = true; $('resGarde').innerHTML = ''; $('gTexte').value = 'Pour un couple, le total des revenus ne doit pas dépasser 1 650,00 € brut par mois.';
+  });
+  $('fermerRegl').addEventListener('click', function () { $('reglage').hidden = true; });
+  $('btnTheme').addEventListener('click', function () {
+    var s = document.documentElement.getAttribute('data-theme') === 'sombre';
+    if (s) { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); }
+    $('btnTheme').textContent = s ? 'Mode sombre' : 'Mode clair';
+  });
+})();
+</script>
+</body>
+</html>

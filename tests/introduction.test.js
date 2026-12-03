@@ -128,14 +128,6 @@ test('image agrandie : la barre du bas passe au-dessus du fond gris, Retour ferm
   assert.ok(lire('css/style.css').indexOf('#fenetreERIP.visible) .ip-barre-fixe { z-index: 2100; }') !== -1, 'la barre passe au-dessus du fond gris');
 });
 
-test('vidéo : le texte sous le lecteur est lu dans le fichier de sous-titres, une phrase par ligne', () => {
-  const vtt = 'WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nVoici APP, l\'Accompagnement\nde Parcours Professionnel.\n\n00:00:04.000 --> 00:00:06.000\nUne application qui s\'adapte à chacun,\nà l\'aise avec l\'informatique ou non.\n';
-  assert.deepStrictEqual(L.introTexteDepuisVtt(vtt), ['Voici APP, l\'Accompagnement de Parcours Professionnel.', 'Une application qui s\'adapte à chacun, à l\'aise avec l\'informatique ou non.']);
-  assert.deepStrictEqual(L.introTexteDepuisVtt(''), []);
-  assert.deepStrictEqual(L.introTexteDepuisVtt(null), []);
-  assert.deepStrictEqual(L.introTexteDepuisVtt('WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nSans point final'), ['Sans point final']);
-});
-
 test('vidéo : page, route, aide, recherche, deux boutons de même poids sur la page Introduction', () => {
   const html = lire('index.html');
   assert.ok(html.indexOf('modules/introduction/video.js') !== -1 && html.indexOf('modules/introduction/video.js') < html.indexOf('<script src="js/app.js"'), 'video.js avant app.js');
@@ -145,8 +137,8 @@ test('vidéo : page, route, aide, recherche, deux boutons de même poids sur la 
   assert.ok(/route:introduction-video', ouvertSi: 'INTRO_OUVERTE'/.test(lire('data/baseConnaissancesERIP.js')), 'recherche de l’accueil, fermée avec l’Introduction');
   const ui = lire('modules/introduction/video.js');
   assert.ok(/function pageVideoIntroduction\(\) \{\s*if \(!_introOuverte\(\)\) \{ naviguerVers\('cv'\); return; \}/.test(ui), 'fermée comme l’Introduction');
-  assert.strictEqual((ui.match(/INTRO_VIDEO_VTT/g) || []).length >= 3, true, 'le même fichier de sous-titres alimente la piste et le texte');
-  assert.ok(/barreNavigation\('introduction', null\)/.test(ui) && !/btnIntroVideoTexte/.test(ui) && /<details class="bloc-depli" id="ipVideoTexteBloc"/.test(ui) && !/sansAccueil: true/.test(ui), 'Retour ramène à l’Introduction, Accueil présent, texte de la vidéo pliable dans sa rubrique (pas dans la barre)');
+  assert.ok(/htmlVideoPresentation\('introduction'\)/.test(ui) && !/presentation\.(mp4|vtt)/.test(ui), 'la page utilise le lecteur commun, plus l’ancien fichier de sous-titres');
+  assert.ok(/barreNavigation\('introduction', null\)/.test(ui) && !/btnIntroVideoTexte/.test(ui) && !/sansAccueil: true/.test(ui), 'Retour ramène à l’Introduction, Accueil présent');
   const page = lire('modules/introduction/index.js');
   assert.ok(/id="btnIntroVideo"/.test(page) && /naviguerVers\('introduction-video'\)/.test(page), 'bouton vidéo sur la page Introduction');
   const m1 = page.match(/class="ip-voie" id="btnIntroDiaporama"/), m2 = page.match(/class="ip-voie" id="btnIntroVideo"/);

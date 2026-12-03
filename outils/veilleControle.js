@@ -268,5 +268,5 @@ function preuvesDePage(page, carte) {
   };
 }
 
-module.exports = { controler: controler, classer: classer, hote: hote, MAX_ADRESSES: MAX_ADRESSES, lirePage: lirePage, lireEtClasser: lireEtClasser, liensContact: liensContact, liensRecrutement: liensRecrutement, analyserHtml: analyserHtml, preuvesDePage: preuvesDePage, numeroNational: numeroNational, ipPrivee: ipPrivee, normaliser: normaliser, TAILLE_MAX_LECTURE: TAILLE_MAX_LECTURE };
+module.exports = { controler: controler, classer: classer, hote: hote, MAX_ADRESSES: MAX_ADRESSES, lirePage: lirePage, lireEtClasser: lireEtClasser, liensContact: liensContact, liensRecrutement: liensRecrutement, analyserHtml: analyserHtml, preuvesDePage: preuvesDePage, numeroNational: numeroNational, ipPrivee: ipPrivee, normaliser: normaliser, decoderEntites: decoderEntites, TAILLE_MAX_LECTURE: TAILLE_MAX_LECTURE };
 

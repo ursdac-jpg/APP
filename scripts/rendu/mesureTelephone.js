@@ -126,7 +126,7 @@ function remplirChamps() {
 }
 // Clavier ouvert (écran réduit en hauteur par le test) : pour chaque champ de texte visible, le fait défiler au centre, puis vérifie qu'il est bien dans l'écran et qu'aucun élément fixe (barre du bas, bouton) ne le couvre.
 function controleClavier() {
-  const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && (!e.checkVisibility || e.checkVisibility()); };   // checkVisibility : un champ dans un bloc replié (details fermé) est tenu pour absent, la personne ne peut pas y écrire (recette finale, 30/11/2026)
   const nom = (e) => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : ''));
   const champs = [].slice.call(document.querySelectorAll('#app input, #app textarea')).filter((e) => !e.disabled && !e.readOnly && ['checkbox', 'radio', 'file', 'hidden', 'range', 'color', 'button', 'submit'].indexOf(e.type) === -1 && vis(e));
   const defauts = [];
@@ -137,7 +137,9 @@ function controleClavier() {
     const haut = Math.min(r.height, H - 20);
     // trois points du champ (haut, milieu, bas visible) : le dessus doit être le champ lui-même (ou l'un de ses parents)
     const pts = [r.top + 6, r.top + Math.min(r.height, H) / 2, Math.min(r.bottom, H) - 6];
-    const couvert = pts.filter((y) => { if (y < 0 || y > H) { return false; } const t = document.elementFromPoint(r.left + Math.min(20, r.width / 2), y); return t && t !== e && !e.contains(t) && !t.contains(e) && !(t.tagName === 'LABEL' && t.control === e); });
+    const couvert = pts.filter((y) => { if (y < 0 || y > H) { return false; } const t = document.elementFromPoint(r.left + Math.min(20, r.width / 2), y); if (!t || t === e || e.contains(t) || t.contains(e) || (t.tagName === 'LABEL' && t.control === e)) { return false; }
+      // Un champ de la page derrière une fenêtre ouverte n'est pas à la portée de la personne : la fenêtre le couvre par conception (recette finale, 30/11/2026).
+      const fen = t.closest('[class*="fenetre-erip"], [role="dialog"], dialog'); return !(fen && !fen.contains(e)); });
     if (r.width > 0 && (r.left < -1 || r.right > innerWidth + 1)) { defauts.push(nom(e) + ' sort de l\'écran (' + Math.round(r.left) + ' à ' + Math.round(r.right) + ')'); }
     else if (couvert.length) { const t = document.elementFromPoint(r.left + Math.min(20, r.width / 2), couvert[0]); defauts.push(nom(e) + ' est couvert par ' + (t ? nom(t) : '?') + ' quand le clavier est ouvert'); }
     else if (haut < Math.min(r.height, 60)) { defauts.push(nom(e) + ' reste trop peu visible'); }

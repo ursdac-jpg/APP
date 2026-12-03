@@ -198,7 +198,7 @@ test('publier : refuse hors de la branche principale, liste vide, trop de fichie
   try {
     const depot = creerDepot(d);
     assert.strictEqual(depot.publier([]).code, 'vide');
-    assert.strictEqual(depot.publier(new Array(61).fill({ type: 'balayage', nom: '2026-09.md', texte: 'x' })).code, 'trop');
+    assert.strictEqual(depot.publier(new Array(101).fill({ type: 'balayage', nom: '2026-09.md', texte: 'x' })).code, 'trop');
     const f = { type: 'balayage', nom: '2026-09.md', texte: 'x' };
     assert.strictEqual(depot.publier([f, f]).code, 'invalide');
     git(d, 'checkout', '-q', '-b', 'autre');

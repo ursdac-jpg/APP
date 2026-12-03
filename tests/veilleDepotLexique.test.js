@@ -203,3 +203,48 @@ test('publier : si la verification du Lexique echoue, tout est remis comme avant
     assert.ok(!fs.existsSync(path.join(d, 'outils/evolution_lexique.txt')));
   } finally { nettoyer(d); }
 });
+
+test('publier : plusieurs fiches avec leur bloc de chiffres en une seule publication (bouton « tout enregistrer » des migrations), puis annulation d\'un coup', () => {
+  const d = creerDepotDeTest();
+  try {
+    const depot = creerDepot(d, { maintenant: horloge });
+    const avant = lire(d, 'data/lexique.js');
+    const bloc = (nom) => ({ verifieLe: '', source: { nom: nom, url: 'https://www.service-public.fr' }, lignes: [{ libelle: 'Durée maximale', valeur: '18 mois', categorie: 'duree', peutChanger: true }] });
+    const phrase = 'Chiffres déplacés dans le bloc (migration, lot 1)';
+    const r = depot.publier([
+      { type: 'lexique-champs', id: 'cdi', champs: { corps: 'Un CDI est un contrat sans date de fin prevue. Il reste le plus courant.', details: bloc('service-public.fr') }, phrase: phrase },
+      { type: 'lexique-champs', id: 'cdd', champs: { corps: 'Un CDD est un contrat qui a une date de fin. Il remplace ou renforce une equipe.', details: bloc('service-public.fr') }, phrase: phrase }
+    ]);
+    assert.ok(r.ok, JSON.stringify(r));
+    assert.strictEqual(r.resumeLexique.length, 2);
+    const apres = lire(d, 'data/lexique.js');
+    assert.ok(/remplace ou renforce/.test(apres) && /reste le plus courant/.test(apres));
+    assert.strictEqual((apres.match(/18 mois/g) || []).length, 2);
+    const a = depot.annuler();
+    assert.ok(a.ok, JSON.stringify(a));
+    assert.strictEqual(lire(d, 'data/lexique.js'), avant);
+  } finally { nettoyer(d); }
+});
+
+test('publier : dater d\'un coup les chiffres de plusieurs fiches (bouton « marquer les chiffres cochés »), la liste des fiches recoupées est lue dans le dépôt', () => {
+  const d = creerDepotDeTest();
+  try {
+    const depot = creerDepot(d, { maintenant: horloge });
+    assert.deepStrictEqual(depot.listerMots().recoupees, []);
+    ecrire(d, 'outils/lexique_chiffres_recoupees.txt', '# commentaire\ncdi\n\ncdd # fin de ligne\n');
+    assert.deepStrictEqual(depot.listerMots().recoupees, ['cdi', 'cdd']);
+    git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'liste');
+    const bloc = (v) => ({ verifieLe: v, source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr' }, lignes: [{ libelle: 'Durée maximale', valeur: '18 mois', categorie: 'duree', peutChanger: true }] });
+    const r1 = depot.publier([
+      { type: 'lexique-champs', id: 'cdi', champs: { details: bloc('') }, phrase: 'bloc ajouté' },
+      { type: 'lexique-champs', id: 'cdd', champs: { details: bloc('') }, phrase: 'bloc ajouté' }
+    ]);
+    assert.ok(r1.ok, JSON.stringify(r1));
+    const r2 = depot.publier([
+      { type: 'lexique-champs', id: 'cdi', champs: { details: bloc('2026-12-01') }, phrase: 'Chiffres vérifiés sur leur source le 01/12/2026' },
+      { type: 'lexique-champs', id: 'cdd', champs: { details: bloc('2026-12-01') }, phrase: 'Chiffres vérifiés sur leur source le 01/12/2026' }
+    ]);
+    assert.ok(r2.ok, JSON.stringify(r2));
+    assert.strictEqual((lire(d, 'data/lexique.js').match(/2026-12-01/g) || []).length, 2);
+  } finally { nettoyer(d); }
+});

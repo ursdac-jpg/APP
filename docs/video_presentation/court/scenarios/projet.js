@@ -36,8 +36,9 @@ module.exports = {
     await p.evaluate(() => { const e = document.querySelector('#btnExpProOuvrir'); if (e) e.scrollIntoView({ block: 'center', behavior: 'instant' }); }); await dormir(0.4);
     await o.cliquer(p.locator('#btnExpProOuvrir'), 700); await dormir(0.8);
     await p.evaluate(() => { const e = [...document.querySelectorAll('h3,h4,h5,div')].find(x => x.textContent.trim() === 'Ajouter une expérience'); if (e) e.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -120); }); await dormir(0.5);
-    await o.cliquer(p.getByPlaceholder(/Vendeur/), 600); await p.getByPlaceholder(/Vendeur/).pressSequentially('Agent polyvalent', { delay: 60 }); await dormir(0.3);
-    await o.cliquer(p.getByPlaceholder(/Boulangerie Martin/), 600); await p.getByPlaceholder(/Boulangerie Martin/).pressSequentially('Entreprise exemple', { delay: 60 }); await dormir(0.4);
+    await o.cliquer(p.locator('#mcPanPoste'), 600); await p.locator('#mcPanPoste').pressSequentially('Agent polyvalent', { delay: 60 }); await dormir(0.3);
+    await o.cliquer(p.locator('#mcPanEntreprise'), 600); await p.locator('#mcPanEntreprise').pressSequentially('Entreprise exemple', { delay: 60 }); await dormir(0.4);
+    await p.evaluate(() => { const e = document.querySelector('#mcPanRacine'); if (e) { e.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -90); } }); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('c4');
     await o.survol(p.locator('#btnSuivantNavigation'), 900); await dormir(0.8);

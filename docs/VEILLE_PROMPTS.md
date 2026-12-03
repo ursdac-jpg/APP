@@ -298,6 +298,11 @@ sources:
 - les noms-courts du matériau utiles à CETTE fiche (2 à 8), repris exactement, un par ligne
 ce_qui_change_souvent:
 - trois à cinq points maximum, seulement ce qui bouge vraiment
+chiffres: seulement si la fiche cite des montants, des dates ou des durées ; une ligne par chiffre,
+  au format « libellé | valeur | catégorie » (catégories : date, montant, duree, pourcent, ref, seuil ;
+  huit lignes au plus ; chaque valeur figure telle quelle dans le texte). Pour une fiche déjà existante
+  qui a cette liste, recopie-la et ne change que ce que tes sources montrent périmé : le Lexique
+  reprend ces lignes
 texte:
 la fiche complète, dix à vingt lignes, prête à publier, au ton demandé
 [/FICHE 1]

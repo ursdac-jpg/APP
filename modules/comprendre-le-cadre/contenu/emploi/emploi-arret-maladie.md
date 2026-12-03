@@ -29,6 +29,14 @@ ce_qui_change_souvent:
   - "La durée maximale d'un arrêt et de ses prolongations"
   - "La durée pendant laquelle les indemnités peuvent être versées, surtout pour les affections de longue durée"
   - "Les conditions de la visite de reprise"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Plafond de durée d'un arrêt initial | 31 jours | duree"
+  - "Plafond de durée de chaque prolongation | 62 jours | duree"
+  - "Date du plafonnement de la durée des arrêts | depuis le 1er septembre 2026 | date"
+  - "Durée maximale des indemnités pour ces arrêts très longs (soins non pris en charge à 100 %) | un an (au lieu de trois ans) | duree"
+  - "Durée maximale des indemnités, affection de longue durée prise en charge à 100 % | trois ans | duree"
+  - "Date de la limitation à un an | pour les arrêts prescrits à partir du 15 octobre 2026 (et les arrêts en cours qui atteignent six mois après cette date) | date"
 revisions:
   - "2026-11-03 : relu sur service-public.gouv.fr (actualité du 20/10/2026) et sur Légifrance (décret n° 2026-866 du 16 septembre 2026, Journal officiel du 18/09/2026) : la durée maximale passe de trois ans à un an quand la participation de l'assuré n'est pas limitée ou supprimée (soins non pris en charge à 100 %), elle reste de trois ans quand elle l'est ; la page Service Public résume en « hors accident du travail, maladie professionnelle et affection de longue durée » ; les personnes déjà en arrêt depuis plus de six mois au 15 octobre 2026 restent à l'ancienne règle ; la règle des 31 et 62 jours est confirmée sur la page A18962"
   - "2026-10 : fiche créée. Depuis le 1er septembre 2026, un arrêt initial ne peut pas dépasser 31 jours ni une prolongation 62 jours, sauf justification du médecin ; pour les arrêts prescrits à partir du 15 octobre 2026, les indemnités sont limitées à un an (au lieu de trois) pour une affection de longue durée non exonérante (décret du 16 septembre 2026) ; pour les arrêts délivrés à partir du 15 juin 2026, la visite de reprise peut être évitée dans un cas précis ; vérifié sur ameli.fr, service-public.fr et Légifrance le 2026-10-05"

@@ -24,6 +24,8 @@ const CAS = [
     attendu: { famille: 'reformuler', barre: 'REFORMULER', indexBarre: 4, titre: 'Vos documents', retour: { type: 'route', cible: 'cv' }, fin: 'accueil' } },
   { nom: '06 voie 3', s: { modeCreation: 'maj', modeFidele: true, docActif: 'cv', origine: 'cv-sans-assistant' },
     attendu: { famille: 'voie3', barre: 'CSA', indexBarre: 4, titre: 'Vos documents', retour: { type: 'route', cible: 'cv-sans-assistant' }, fin: 'accueil' } },
+  { nom: '06 ter voie 4 (Directement aux modèles de CV)', s: { modeCreation: 'maj', modeFidele: true, origineCma: true, docActif: 'cv', origine: 'projet' },
+    attendu: { famille: 'voie4', barre: 'CMA', indexBarre: 1, titre: 'Vos documents', retour: { type: 'route', cible: 'projet' }, fin: 'accueil' } },
   { nom: '07 lettre rapide', s: { modeCreation: 'pret', docActif: 'lettre', origine: 'cv' },
     attendu: { famille: 'pret', barre: 'PREPARER_LETTRE_ENTRETIEN', indexBarre: 4, titre: 'Ma lettre de motivation rapide', retour: { type: 'route', cible: 'cv' }, fin: 'accueil' } },
   { nom: '07 bis entretien rapide', s: { modeCreation: 'pret', docActif: 'entretien', origine: 'cv' },
@@ -54,6 +56,11 @@ test('precedence : l’essai de modeles l’emporte sur tout', () => {
 
 test('precedence : la voie 3 passe avant le recit et avant « Mettre a jour »', () => {
   assert.equal(familleVosDocuments({ origine: 'cv-sans-assistant', modeFidele: true, decouverteVersResultats: true, modeCreation: 'maj', docActif: 'cv' }).famille, 'voie3');
+});
+
+test('precedence : la voie 4 (origineCma + mode fidele) passe avant le recit et avant « Mettre a jour », mais pas sans le mode fidele', () => {
+  assert.equal(familleVosDocuments({ origineCma: true, modeFidele: true, decouverteVersResultats: true, modeCreation: 'maj', docActif: 'cv', origine: 'projet' }).famille, 'voie4');
+  assert.equal(familleVosDocuments({ origineCma: true, modeFidele: false, modeCreation: 'maj', docActif: 'cv', origine: 'projet' }).famille, 'maj');
 });
 
 test('precedence : le recit passe avant « Un CV, plusieurs metiers » et avant les modes de creation', () => {

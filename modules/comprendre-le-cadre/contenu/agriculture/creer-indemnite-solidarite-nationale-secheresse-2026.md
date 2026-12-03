@@ -19,6 +19,9 @@ sources:
 ce_qui_change_souvent:
   - "La liste des productions reconnues"
   - "Les dates d'ouverture et de fermeture de la téléprocédure"
+chiffres:
+  - "Territoire concerné par le communiqué | la Dordogne seulement | seuil"
+  - "Téléprocédure AléaNAT | ouverte du 1er novembre au 31 décembre 2026 | date"
 revisions:
   - "2026-11-03 : communiqué de la préfecture de la Dordogne du 28/10/2026 relu : productions reconnues sur tout le département, téléprocédure AléaNAT ouverte du 01/11/2026 au 31/12/2026, coordonnées de la direction départementale des territoires (courriel et deux numéros de téléphone)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (dordogne-gouv-isn-secheresse-2026 (28/10/2026))"

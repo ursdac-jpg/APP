@@ -143,6 +143,9 @@ function ouvrirApercuPdfHtml(type, dossierSource) {
   conteneurVisible.appendChild(scaleWrap);
   conteneur.innerHTML = '';
   conteneur.appendChild(conteneurVisible);
+  // Garde (02/12/2026) : un nouveau dessin de la page peut survenir au milieu de celui-ci (le champ qui perd le focus relance « rerender » pendant que la page est reconstruite) ;
+  // l'iframe n'est alors plus dans la page et n'a pas de fenêtre. Le dessin extérieur, qui continue ensuite, refait l'aperçu : rien à faire ici.
+  if (!iframe.contentWindow || !iframe.contentDocument) { return; }
   iframe.contentWindow.__cvPdfDossierSource = dossierSource;
   // TACHE (retour utilisateur : "Personnaliser doit m'emmener direct dans
   // le grand aperçu -- le petit aperçu embarqué reste juste un aperçu")

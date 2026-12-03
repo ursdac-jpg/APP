@@ -20,16 +20,24 @@ sources:
 ce_qui_change_souvent:
   - "Les durées maximales par catégorie et les règles de renouvellement"
   - "Les durées prévues par les conventions collectives"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "CDI, employé ou ouvrier | 2 mois, 4 mois avec un renouvellement | duree"
+  - "CDI, technicien ou agent de maîtrise | 3 mois, 6 mois avec un renouvellement | duree"
+  - "CDI, cadre | 4 mois, 8 mois avec un renouvellement | duree"
+  - "CDD de 6 mois ou moins | 1 jour par semaine, au maximum 2 semaines | duree"
+  - "Prévenance si le salarié rompt | 24 heures (moins de 8 jours de présence) ou 48 heures (8 jours et plus) | duree"
 revisions:
   - "2026-11-04 : durées, renouvellement et délais de prévenance (employeur et salarié) relus et confirmés sur la page Service Public"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-periode-essai (12/08/2026))"
+  - "2026-12 : durées avec renouvellement ajoutées, repris du mot « période d'essai » du Lexique (vérifié le 02/12/2026 sur Service-Public.fr, fiche « Période d'essai »), pour que le texte de la fiche et le mot du Lexique disent la même chose"
 phrase_generale: "La période d'essai sert à vérifier, des deux côtés, que le poste convient : elle n'est pas obligatoire, et si elle existe, elle est écrite dans le contrat. Sa durée maximale, son renouvellement et le délai pour y mettre fin changent selon la catégorie du poste et la convention : confirmez-les sur votre contrat ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
 ---
 
 La période d'essai sert à vérifier, des deux côtés, que le poste convient. Elle n'est pas obligatoire : si elle existe, elle est écrite dans le contrat.
 
-Pour un CDI, la durée maximale dépend de votre catégorie : deux mois pour un ouvrier ou un employé, trois mois pour un agent de maîtrise ou un technicien, quatre mois pour un cadre. Elle peut être renouvelée une fois si la convention de branche le prévoit et si le contrat le mentionne, avec votre accord écrit.
+Pour un CDI, la durée maximale dépend de votre catégorie : deux mois pour un ouvrier ou un employé, trois mois pour un agent de maîtrise ou un technicien, quatre mois pour un cadre. Elle peut être renouvelée une fois si la convention de branche le prévoit et si le contrat le mentionne, avec votre accord écrit. Avec le renouvellement, elle peut aller jusqu'à quatre mois pour un ouvrier ou un employé, six mois pour un agent de maîtrise ou un technicien, huit mois pour un cadre.
 
 Pour un CDD, elle est plus courte : un jour par semaine de contrat, sans dépasser deux semaines pour un contrat de six mois ou moins, un mois au-delà.
 

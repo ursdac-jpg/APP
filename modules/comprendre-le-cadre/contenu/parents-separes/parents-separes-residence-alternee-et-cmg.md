@@ -15,6 +15,7 @@ lexique:
     definition: "Complément de libre choix du mode de garde : aide de la Caf ou de la MSA qui prend en charge une partie du coût de la garde d'un jeune enfant."
 voir_aussi_lexique:
   - pajemploi
+  - cmg
 sources:
   - service-public-cmg-residence-alternee
 ce_qui_change_souvent:

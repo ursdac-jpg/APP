@@ -21,10 +21,17 @@ sources:
 ce_qui_change_souvent:
   - "L'âge d'ouverture et le nombre de trimestres exigés"
   - "Les bornes de temps partiel autorisées"
+chiffres:
+  - "Âge minimum | 60 ans | seuil"
+  - "Durée d'assurance | 150 trimestres | seuil"
+  - "Temps partiel | entre 40 % et 80 % d'un temps complet | pourcent"
+  - "Demande à l'employeur | au moins 2 mois avant la date souhaitée, par lettre recommandée | duree"
+  - "Demande aux caisses de retraite | au plus tôt 5 mois avant la date souhaitée | duree"
 revisions:
   - "2026-11-03 : relu sur service-public.gouv.fr (vérifié le 17/11/2025) : la demande à la caisse se fait au plus tôt cinq mois avant la date souhaitée (et non au moins quatre mois avant) ; le délai de deux mois pour la demande à l'employeur est confirmé"
   - "2026-11-04 : la page Service Public (A18399, signalée comme ancienne) confirme 60 ans, 150 trimestres, temps partiel entre 40 et 80 %, l'accord de l'employeur et le dépôt de la demande cinq mois avant ; le cas des indépendants, la lettre recommandée, l'accord tacite après deux mois, la cotisation à temps plein et la perte définitive en cas de reprise à temps complet n'y figurent pas (retirés)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-retraite-progressive (19/12/2025, lue au navigateur), travail-emploi-systeme-regimes-retraite (lue au navigateur))"
+  - "2026-12 : délai de demande à l'employeur ajouté (deux mois avant, par lettre recommandée), repris du mot « retraite progressive » du Lexique (vérifié le 03/11/2026 sur Service-Public.fr, fiche « Retraite progressive du salarié »), pour que le texte de la fiche et le mot du Lexique disent la même chose"
 phrase_generale: "La retraite progressive permet de réduire son temps de travail en fin de carrière tout en touchant déjà une partie de sa pension, ce qui donne une transition en douceur. L'âge, la durée de travail et le calcul de la pension changent régulièrement : demandez à votre caisse de retraite ou consultez les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---
@@ -33,7 +40,7 @@ La retraite progressive permet de réduire son temps de travail en fin de carri�
 
 Trois conditions, pour les pensions qui prennent effet à partir du 1er septembre 2025 : avoir au moins 60 ans, réunir au moins 150 trimestres tous régimes de retraite confondus, et passer à un temps partiel compris entre 40 % et 80 % d'un temps plein.
 
-La démarche se fait en deux temps. D'abord, vous demandez à votre employeur son accord pour passer à temps partiel ; un refus doit être motivé. Ensuite, vous transmettez votre demande de retraite progressive à votre caisse de retraite, cinq mois avant la date à laquelle vous souhaitez qu'elle démarre.
+La démarche se fait en deux temps. D'abord, vous demandez à votre employeur son accord pour passer à temps partiel, par lettre recommandée, au moins deux mois avant la date souhaitée ; un refus doit être motivé. Ensuite, vous transmettez votre demande de retraite progressive à votre caisse de retraite, cinq mois avant la date à laquelle vous souhaitez qu'elle démarre.
 
 Pendant toute cette période, vous continuez à cotiser, donc à acquérir des droits pour votre retraite définitive.
 

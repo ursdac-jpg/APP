@@ -26,6 +26,12 @@ ce_qui_change_souvent:
   - "Les possibilités de cumul avec d'autres aides, notamment le complément de libre choix du mode de garde"
   - "Les démarches en ligne pour les indépendants et les demandeurs d'emploi"
   - "L'effet des indemnités du congé sur les ressources prises en compte par la Caf"
+chiffres:
+  - "Durée | 1 à 2 mois par parent, fractionnable en 2 périodes d'un mois | duree"
+  - "Délai pour commencer | dans les 9 mois suivant la naissance ou l'arrivée de l'enfant, après les autres congés | duree"
+  - "Indemnisation dans le secteur privé | 70 % du salaire plafonné le 1er mois, 60 % le 2e mois | pourcent"
+  - "Prévenir l'employeur | au moins 1 mois avant (15 jours si le congé suit un congé de paternité ou d'adoption) | duree"
+  - "Déclaration par l'employeur | signalement DSN et formulaire en ligne sur le Compte entreprise, le même jour ; formulaire obligatoire depuis le 1er novembre 2026 | date"
 revisions:
   - "2026-11-03 : fiche créée d'après la page de Service Public « Congé supplémentaire de naissance d'un salarié du secteur privé » (vérifiée le 03/06/2026, ouverte le 03/11/2026) et l'actualité « Entrée en vigueur du congé supplémentaire de naissance » (publiée le 03/06/2026, mise à jour le 23/06/2026). Le dispositif est récent et a été précisé par plusieurs décrets du 30 mai 2026 : à relire régulièrement"
   - "2026-11 : 2026-11-15 : COMPLÉMENT d'après la page Caf « Tout savoir sur le congé supplémentaire de naissance » (09/11/2026), relevée par ChatGPT ; page relue et vérifiée le 16/11/2026 (ligne suivante), compléments repris dans la fiche"

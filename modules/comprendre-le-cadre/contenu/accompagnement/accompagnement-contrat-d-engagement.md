@@ -27,15 +27,19 @@ ce_qui_change_souvent:
   - "Le barème des sanctions"
   - "Le nombre d'heures d'activité prévues au contrat"
   - "Les cas de diminution du nombre d'heures d'activité"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Contrat d’engagement obligatoire pour toute personne nouvellement inscrite | depuis le 1er janvier 2025 | date | stable"
 revisions:
   - "2025-06 : nouveau barème de sanctions (suspension-remobilisation puis suppression), décret n° 2025-478 du 30 mai 2025"
   - "2026-11-04 : la page Service Public (F14926) confirme le délai de trente jours au plus tard, l'actualisation mensuelle de la situation, l'actualisation périodique du contrat et la suppression de l'allocation avec radiation après le refus de deux offres raisonnables ; les ateliers et immersions, les heures d'activité et leurs réductions, la suspension avec versement après coup n'y figurent pas (retirés) ; « depuis 2025 » ne concerne que les bénéficiaires du RSA"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-contrat-engagement (17/08/2026), francetravail-contrat-engagement, travail-emploi-bareme-sanctions (lue au navigateur))"
+  - "2026-12 : ajout du 1er janvier 2025, date depuis laquelle le contrat d'engagement est obligatoire pour toute personne nouvellement inscrite (page France Travail relue le 02/12/2026), pour que le texte de la fiche et le mot « contrat d'engagement » du Lexique disent la même chose"
 phrase_generale: "Dès l'inscription à France Travail, un contrat d'engagement est élaboré avec la structure qui vous accompagne : il contient un point sur votre situation, l'emploi recherché, un plan d'action et des actions concrètes. Les délais, les obligations et les conséquences d'un manquement peuvent évoluer : avant de signer, confirmez-les auprès de la structure qui vous accompagne ou sur les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---
 
-Dès votre inscription à France Travail, un contrat d'engagement est élaboré avec la structure qui vous accompagne, dans les trente jours au plus tard.
+Dès votre inscription à France Travail, un contrat d'engagement est élaboré avec la structure qui vous accompagne, dans les trente jours au plus tard. Depuis le 1er janvier 2025, il est obligatoire pour toute personne nouvellement inscrite.
 
 Il contient un point sur votre situation, l'emploi que vous cherchez, un plan d'action, et des actions concrètes : formation, reconversion, aide à la mobilité, démarches. Le contenu est fixé avec vous, selon votre situation.
 

@@ -73,6 +73,8 @@ var MODULES_RECHERCHABLES = [
     motsCles: ['reformuler mon cv', 'presenter mon cv', 'mettre en forme mon cv', 'remettre mon cv au propre', 'rendre mon cv presentable', 'cv mal presente', 'cv pas assez professionnel', 'ameliorer la formulation de mon cv', 'meilleure formulation cv', 'vocabulaire de mon cv', 'reformulation cv'], cible: 'carte:mesdocuments' },
   { titre: 'Le refaire moi-même dans un modèle (Reprendre mon CV)', desc: 'Sans assistant : vous classez et vous vérifiez les informations de votre CV, puis vous choisissez un de nos modèles. Rien n’est reformulé.',
     motsCles: ['refaire mon cv moi meme', 'le refaire moi meme dans un modele', 'mon cv dans un modele', 'mettre mon cv en page', 'cv sans assistant', 'sans assistant', 'garder mes mots', 'ne rien changer a mon cv', 'changer la mise en page de mon cv', 'classer mon cv'], cible: 'route:cv-sans-assistant-intro' },
+  { titre: 'Candidature express', desc: 'La façon la plus rapide de candidater : avec votre propre assistant en ligne, vous obtenez votre CV dans un modèle et, si vous le voulez, une lettre de motivation à nombre de caractères. Votre CV et l’offre d’emploi visée sont indispensables. Vous décidez du contenu, l’application s’occupe de la forme.',
+    motsCles: ['candidature express', 'candidature rapide', 'lettre avec nombre de caracteres', 'lettre a nombre de caracteres', 'directement aux modeles', 'aller directement aux modeles de cv', 'acces direct aux modeles', 'je sais utiliser un assistant', 'mon assistant en ligne', 'mon propre assistant', 'utiliser mon assistant', 'mon assistant me connait', 'donner mon cv a mon assistant', 'donner mon cv a un assistant', 'fichier de mon assistant', 'coller la reponse de mon assistant', 'cv a ma facon', 'lettre de recommandation', 'lettres de recommandation', 'recommandation', 'offre d emploi', 'deposer mes documents', 'cv et lettre'], cible: 'route:cv-mon-assistant-intro' },
   { titre: 'Écrire ma lettre de motivation avec l’assistant', desc: 'Écrire une lettre de motivation avec un assistant, phrase par phrase.',
     motsCles: ['lettre', 'lettre de motivation', 'motivation', 'co-construire ma lettre'], cible: 'route:co-lettre' },
   { titre: 'M’entraîner à un entretien d’embauche', desc: 'S’entraîner aux questions d’un entretien, à l’écrit ou à l’oral.',
@@ -187,7 +189,7 @@ function rechercherBaseConnaissances(texte) {
   // Les fiches generees du ROME (niveau 'rome') ne figurent pas ici : leurs intitules arrivent par le repertoire elargi (js/app.js), mieux classes
   // et en nombre limite ; sinon une recherche comme « agent » afficherait une centaine de cartes (import du ROME, consigne 263).
   var metiersTrouves = (BASE_CONNAISSANCES_ERIP.metiers || []).filter(function (m) { return m.niveau !== 'rome' && correspond(m.nom); });
-  if (metiersTrouves.length) { resultats.push({ categorie: 'Metiers', icone: '💼', resultats: metiersTrouves, type: 'metier' }); }
+  if (metiersTrouves.length) { resultats.push({ categorie: 'Métiers', icone: '💼', resultats: metiersTrouves, type: 'metier' }); }
 
   // Competences (savoir-faire) et Savoir-etre : issues de categorieCompetence
   if (BASE_CONNAISSANCES_ERIP.competences) {
@@ -198,8 +200,8 @@ function rechercherBaseConnaissances(texte) {
       if (BASE_CONNAISSANCES_ERIP.competences[terme] === 'Savoir-faire') { savoirFaireTrouves.push(terme); }
       else if (BASE_CONNAISSANCES_ERIP.competences[terme] === 'Savoir-etre') { savoirEtreTrouves.push(terme); }
     });
-    if (savoirFaireTrouves.length) { resultats.push({ categorie: 'Competences', icone: '⚙️', resultats: savoirFaireTrouves, type: 'texte' }); }
-    if (savoirEtreTrouves.length) { resultats.push({ categorie: 'Savoir-etre', icone: '🤝', resultats: savoirEtreTrouves, type: 'texte' }); }
+    if (savoirFaireTrouves.length) { resultats.push({ categorie: 'Compétences', icone: '⚙️', resultats: savoirFaireTrouves, type: 'texte' }); }
+    if (savoirEtreTrouves.length) { resultats.push({ categorie: 'Savoir-être', icone: '🤝', resultats: savoirEtreTrouves, type: 'texte' }); }
   }
 
   // Savoirs : agreges depuis metiers + actions + environnements (pas de liste dediee)

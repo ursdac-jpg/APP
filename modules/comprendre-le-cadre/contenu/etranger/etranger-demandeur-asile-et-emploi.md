@@ -30,6 +30,10 @@ ce_qui_change_souvent:
   - "Les effets du Pacte européen sur la migration et l'asile (en vigueur depuis juin 2026)"
   - "Les durées des titres de séjour pour les personnes protégées"
   - "Les conditions d'accès au RSA pour les personnes protégées"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Délai sans décision de l’Ofpra avant de pouvoir demander l’autorisation de travail | six mois | duree"
+  - "Point de départ de ce délai pour les demandes à partir du 12 juin 2026 | date d’enregistrement de la demande au guichet unique (GUDA) | date"
 revisions:
   - "2026-10 : depuis le 12 juin 2026 (Pacte européen sur la migration et l'asile), les personnes qui font l'objet d'une décision de transfert vers un autre pays européen (procédure Dublin) n'ont plus accès au marché du travail ; le délai de six mois démarre à l'enregistrement de la demande ; vérifié sur service-public.fr (page vérifiée le 16 septembre 2026) le 2026-10-05"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-acces-travail-demandeur-asile (16/09/2026), service-public-protection-subsidiaire (01/07/2026), immigration-interieur-protection-internationale (lue au navigateur))"

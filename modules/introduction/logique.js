@@ -112,15 +112,6 @@ function introPhraseModeles(sobres, creatifs) {
   return '<strong>' + (s + c) + ' modèles</strong> : ' + s + ' sobres et ' + c + ' créatifs';
 }
 
-// Le texte de la vidéo, lu dans son fichier de sous-titres (une seule source, jamais recopié) : les lignes des sous-titres sont jointes, puis coupées en phrases.
-function introTexteDepuisVtt(vtt) {
-  var texte = String(vtt || '').replace(/\r/g, '').split(/\n\s*\n/).map(function (bloc) {
-    return bloc.split('\n').filter(function (l) { return l && l.indexOf('-->') === -1 && l.indexOf('WEBVTT') !== 0 && !/^[0-9]+$/.test(l); }).join(' ');
-  }).join(' ').replace(/\s+/g, ' ').trim();
-  var phrases = texte.match(/[^.!?]+[.!?]+/g);
-  return phrases ? phrases.map(function (p) { return p.trim(); }) : (texte ? [texte] : []);
-}
-
 // Vrai si l'Introduction est visible : mêmes conditions que « Qui fait quoi » (ouvert au public, poste local ou aperçu). `mtOuvertFn` : la fonction mtOuvert() ; absente = fermé.
 function introEstOuverte(mtOuvertFn) {
   try { return typeof mtOuvertFn === 'function' && !!mtOuvertFn(); } catch (e) { return false; }
@@ -131,5 +122,5 @@ if (typeof module !== 'undefined' && module.exports) {
     introFiltrerParOuverture: introFiltrerParOuverture, introEstOuverte: introEstOuverte, introPhraseModeles: introPhraseModeles,
     INTRO_TITRES_BOUTONS_HAUT: INTRO_TITRES_BOUTONS_HAUT, introChoisirBoutonsHaut: introChoisirBoutonsHaut,
     INTRO_TITRES_DIAPO_BOUTONS: INTRO_TITRES_DIAPO_BOUTONS, INTRO_PHRASES_COURTES_BOUTONS: INTRO_PHRASES_COURTES_BOUTONS,
-    introPhraseCourteBouton: introPhraseCourteBouton, introBornerDiapo: introBornerDiapo, introTexteDepuisVtt: introTexteDepuisVtt };
+    introPhraseCourteBouton: introPhraseCourteBouton, introBornerDiapo: introBornerDiapo };
 }

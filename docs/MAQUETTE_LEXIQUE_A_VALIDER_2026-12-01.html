@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : le bandeau « À valider » du Lexique</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--sub:#f1f4f9;--txt:#1b2430;--strong:#0b1a33;--muted:#5a6a7e;--bord:#d5dbe4;--acc:#0f766e;--accbg:#e2f5f3;--ok:#198754;--okbg:#d9f4e4;--warn:#b45309;--warnbg:#fdf1d9;--ko:#a3372b;--kobg:#fbe6e3;--sas:#6b3fa0;--sasbg:#efe6f8;--saumon:#b4532a;--saumonbg:#fbe9e1}
+[data-theme="sombre"]{--bg:#12161f;--card:#1b212c;--sub:#222834;--txt:#dbe2ee;--strong:#e8edf5;--muted:#a8b3c4;--bord:#3d4759;--acc:#7ee8dc;--accbg:#0f2e2b;--ok:#35c79a;--okbg:#17301f;--warn:#f5a742;--warnbg:#3a2c14;--ko:#eda69c;--kobg:#3a1e1b;--sas:#cdb2f0;--sasbg:#2a2140;--saumon:#f0a888;--saumonbg:#3a2218}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;padding:0 16px 80px}
+.page{max-width:980px;margin:0 auto}
+h1{font-size:1.4rem;color:var(--strong);margin:1.2rem 0 .3rem}
+h2{font-size:1.1rem;color:var(--strong);margin:1.2rem 0 .4rem}
+h3{font-size:1rem;color:var(--strong);margin:.2rem 0 .3rem}
+p{margin:.4rem 0}.muted{color:var(--muted)}.mini{font-size:.86rem}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:6px;padding:.4rem 1rem;font-weight:600}
+.btn.plein{background:var(--acc);color:var(--card)}
+.btn.petit{padding:.15rem .6rem;font-size:.86rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.theme{position:fixed;top:10px;right:10px;z-index:9;background:var(--card);border:1px solid var(--bord);color:var(--txt);border-radius:6px;padding:.3rem .7rem}
+nav.onglets{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;position:sticky;top:0;background:var(--bg);padding:.5rem 0;z-index:4}
+nav.onglets button{border:1px solid var(--bord);background:var(--card);color:var(--txt);border-radius:6px;padding:.4rem .8rem;font-weight:600}
+nav.onglets button.actif{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.ecran{display:none}.ecran.actif{display:block}
+.carte{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:.8rem 1rem;margin:.7rem 0}
+.barre{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.note{border:1px solid var(--bord);background:var(--sub);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
+.note.ok{border-color:var(--ok);background:var(--okbg)}
+.note.warn{border-color:var(--warn);background:var(--warnbg)}
+.fen{border:2px solid var(--bord);border-radius:12px;background:var(--bg);padding:.6rem 1rem 1rem;margin:.8rem 0}
+.fen-titre{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bord);padding-bottom:.4rem;margin-bottom:.5rem}
+.fen-titre h2{margin:0}
+.nb{display:inline-block;min-width:1.5rem;text-align:center;border-radius:999px;padding:0 .45rem;margin-left:.5rem;font-size:.82rem;font-weight:800;background:var(--sas);color:var(--card)}
+.btn-sas{border-color:var(--sas);color:var(--sas);background:var(--sasbg)}
+.btn-lex{border-color:var(--acc)}
+/* le bandeau */
+.bandeau{border:2px solid var(--sas);border-radius:12px;background:var(--card);padding:.2rem 1rem .8rem;margin:.8rem 0}
+.bandeau>h2{color:var(--sas);margin:.7rem 0 .2rem}
+.bloc{border-top:1px solid var(--bord);padding:.7rem 0}
+.bloc:first-of-type{border-top:0}
+.bloc .tete{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.gros{font-size:1.6rem;font-weight:800;color:var(--sas);line-height:1}
+.etiq{display:inline-block;border-radius:6px;padding:0 .5rem;font-size:.78rem;font-weight:700;border:1px solid var(--bord);background:var(--sub);color:var(--muted);margin-right:.3rem}
+.etiq.fort{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.etiq.calme{background:var(--sub)}
+.etiq.sau{background:var(--saumonbg);border-color:var(--saumon);color:var(--saumon)}
+.liste{margin:.4rem 0 0;padding:0;list-style:none}
+.liste li{border:1px solid var(--bord);border-radius:8px;padding:.45rem .7rem;margin:.35rem 0;background:var(--sub)}
+.liste li.fait{opacity:.55}
+.avap{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.4rem}
+.avap div{border-radius:6px;padding:.35rem .6rem;font-size:.9rem}
+.avap .av{background:var(--kobg)}.avap .ap{background:var(--okbg)}
+@media(max-width:620px){.avap{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--bord);padding:.35rem .4rem;text-align:left}
+details>summary{cursor:pointer;color:var(--acc);font-weight:600}
+.reglage{position:fixed;left:10px;bottom:10px;z-index:9;background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:.5rem .8rem;max-width:300px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.reglage[hidden]{display:none}
+.reglage button.x{float:right;border:0;background:transparent;color:var(--txt);font-size:1.1rem}
+.chip{border:1px solid var(--bord);background:var(--card);color:var(--txt);border-radius:999px;padding:.1rem .7rem;font-size:.86rem}
+.chip.actif{border-color:var(--acc);background:var(--accbg);color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<button class="theme" type="button" id="btnTheme">Mode sombre</button>
+<div class="page">
+<h1>Maquette : le bandeau « À valider » du Lexique</h1>
+<p class="muted">Pour l'outil de veille (poste de Denis). But : voir tout de suite ce qui attend votre validation dans le Lexique, et le valider en un ou deux clics. Les boutons de cette maquette sont câblés : essayez-les. Les mots, les nombres (52, 34, 2, 32) et les dates viennent du dépôt au 01/12/2026 ; les quatre « mots modifiés par Claude » du bloc 2 sont des exemples de présentation.</p>
+
+<nav class="onglets" id="onglets">
+  <button type="button" data-ec="accueil" class="actif">1. Accueil de l'outil</button>
+  <button type="button" data-ec="lexique">2. Dans le Lexique</button>
+  <button type="button" data-ec="points">3. Points à trancher</button>
+</nav>
+
+<!-- ============ ÉCRAN 1 ============ -->
+<section class="ecran actif" id="ec-accueil">
+  <p class="mini muted">En haut de l'outil, à gauche, comme aujourd'hui. Le bouton violet « Sas à valider » compte déjà les fiches et les changements. Nouveauté : le bouton « Ouvrir le Lexique » porte lui aussi un nombre.</p>
+  <div class="carte">
+    <div class="barre">
+      <button class="btn" type="button">Travailler avec Claude</button>
+      <button class="btn btn-sas" type="button">Sas à valider<span class="nb" id="nbSas">3</span></button>
+      <button class="btn" type="button">Prospection</button>
+    </div>
+    <h2 style="margin-top:1rem">9. Le Lexique</h2>
+    <p class="mini muted">Retrouvez un mot pour le modifier champ par champ, avec l'avant et l'après et le suivi de son évolution ; proposez, rédigez et publiez de nouveaux mots.</p>
+    <div class="barre">
+      <button class="btn plein" type="button" id="ouvrirLex">Ouvrir le Lexique<span class="nb" id="nbLexAccueil" style="background:var(--card);color:var(--sas)">58</span></button>
+      <span class="mini muted" id="phraseAccueil">52 mots à dater, 4 mots modifiés à relire, 2 mots signalés à revoir (les 32 autres « à regarder » ne comptent pas dans ce nombre).</span>
+    </div>
+  </div>
+  <p class="mini muted">Le nombre du bouton = ce qui demande VOTRE geste : mots à dater + mots modifiés à relire + mots signalés « à revoir » (montant, taux, durée, plafond). Les 32 mots « à regarder, moins urgents » n'y sont pas, pour ne pas vous noyer.</p>
+</section>
+
+<!-- ============ ÉCRAN 2 ============ -->
+<section class="ecran" id="ec-lexique">
+  <div class="fen">
+    <div class="fen-titre"><h2>Le Lexique</h2><button class="btn" type="button">Fermer</button></div>
+
+    <div class="bandeau" id="bandeau">
+      <h2>À valider dans le Lexique <span class="nb" id="nbBandeau">58</span></h2>
+      <p class="mini muted" id="phraseBandeau">Trois choses attendent votre geste. Rien n'est daté sans votre clic.</p>
+
+      <!-- Bloc 1 -->
+      <div class="bloc" id="bloc1">
+        <div class="tete">
+          <div><span class="gros" id="n1">52</span> <strong>mots dont les chiffres ont été relus sur leur source officielle, à dater</strong></div>
+          <div class="barre" style="margin:0"><button class="btn plein" type="button" id="dater">Dater ces 52 mots d'aujourd'hui (01/12/2026)</button></div>
+        </div>
+        <p class="mini muted">Un assistant en ligne, vous ou Claude avez lu les chiffres de chaque mot sur la page officielle, et ils sont justes. Il ne manque que la date. Les textes des mots ne changent pas.</p>
+        <details><summary>Voir les 52 mots (RSA, Prime d'activité, Les plafonds du CPF, ACRE, Arrêt de travail et indemnités journalières, ...)</summary>
+          <p class="mini">RSA ; Prime d'activité ; Les plafonds du CPF ; ACRE ; Arrêt de travail et indemnités journalières ; Accident du travail et maladie professionnelle ; Aide à la mobilité ; Surendettement ; MaPrimeRénov' ; Intérim ; Période d'essai ; Rupture conventionnelle ; Mobili-Jeune ; CMG ; ASF ; France Services Agriculture ; CPF ; Abandon de poste ; ... (la liste complète s'affiche ici, un mot par ligne, décochable)</p>
+        </details>
+        <div class="note warn" id="confirm1" hidden>
+          <strong>Vous confirmez que les chiffres de ces 52 mots ont été lus sur leur source officielle et sont justes ?</strong>
+          <p class="mini" style="margin:.2rem 0">La date du jour sera notée sur chacun. Les valeurs ne changent pas. (C'est la même question que l'outil pose aujourd'hui, dans sa fenêtre d'avertissement.)</p>
+          <div class="barre" style="margin:.2rem 0"><button class="btn plein" type="button" id="ouiDater">Oui, dater les 52 mots</button><button class="btn" type="button" id="nonDater">Annuler</button></div>
+        </div>
+        <div class="note ok" id="fait1" hidden><strong>Enregistré :</strong> les chiffres de 52 mots sont datés du 01/12/2026. Un bouton « Annuler le dernier enregistrement » reste disponible, comme aujourd'hui.</div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="bloc" id="bloc2">
+        <div class="tete">
+          <div><span class="gros" id="n2">4</span> <strong>mots modifiés par Claude depuis votre dernière relecture</strong></div>
+          <div class="barre" style="margin:0"><button class="btn" type="button" id="toutRelu">Marquer les 4 comme relus</button></div>
+        </div>
+        <p class="mini muted">Quand Claude corrige un mot (un chiffre, une source, une date), il le note dans un fichier de suivi. Vous voyez ici l'avant et l'après, et « J'ai relu » fait disparaître la ligne. Rien n'est défait : le mot est déjà corrigé, c'est votre contrôle.</p>
+        <ul class="liste" id="liste2">
+          <li data-m="1"><div class="barre" style="margin:0;justify-content:space-between"><span><strong>France Services Agriculture</strong> <span class="etiq">source corrigée</span> <span class="mini muted">le 01/12/2026</span></span><button class="btn petit" type="button" data-relu="1">J'ai relu</button></div>
+            <div class="avap"><div class="av"><strong>Avant</strong><br>Texte réglementaire non précisé.</div><div class="ap"><strong>Après</strong><br>Agrément délivré par la DRAAF (décrets n° 2026-386 et n° 2026-387 du 20 mai 2026) ; cahier des charges fixé par le décret n° 2026-323 du 28 avril 2026.</div></div></li>
+          <li data-m="2"><div class="barre" style="margin:0;justify-content:space-between"><span><strong>Homologation de la rupture conventionnelle</strong> <span class="etiq">source précisée</span> <span class="mini muted">le 01/12/2026</span></span><button class="btn petit" type="button" data-relu="2">J'ai relu</button></div>
+            <div class="avap"><div class="av"><strong>Avant</strong><br>Source générale.</div><div class="ap"><strong>Après</strong><br>Source : Service-Public, fiche F19030.</div></div></li>
+          <li data-m="3"><div class="barre" style="margin:0;justify-content:space-between"><span><strong>Aide à la mobilité</strong> <span class="etiq">source précisée</span> <span class="mini muted">le 01/12/2026</span></span><button class="btn petit" type="button" data-relu="3">J'ai relu</button></div>
+            <div class="avap"><div class="av"><strong>Avant</strong><br>Source générale.</div><div class="ap"><strong>Après</strong><br>Source : page France Travail « Aide à la mobilité pour une formation ».</div></div></li>
+          <li data-m="4"><div class="barre" style="margin:0;justify-content:space-between"><span><strong>Allocation de soutien familial (ASF)</strong> <span class="etiq">date de vérification</span> <span class="mini muted">le 01/12/2026</span></span><button class="btn petit" type="button" data-relu="4">J'ai relu</button></div>
+            <div class="avap"><div class="av"><strong>Avant</strong><br>Vérifié le 03/11/2026.</div><div class="ap"><strong>Après</strong><br>Vérifié le 01/12/2026 sur les pages de la Caf et de Service-Public ; 200,78 € confirmé.</div></div></li>
+        </ul>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="bloc" id="bloc3">
+        <div class="tete">
+          <div><span class="gros" id="n3">34</span> <strong>mots signalés : une fiche du cadre dit peut-être autre chose</strong></div>
+          <div class="barre" style="margin:0"><button class="btn" type="button" id="voirRevoir">Voir les 2 à revoir</button><button class="btn" type="button" id="voirRegarder">Voir les 32 à regarder</button></div>
+        </div>
+        <p class="mini muted">Ceux-ci demandent un jugement, pas seulement une date : on ne peut pas les valider d'un clic. <span class="etiq fort">2 à revoir</span> un montant, un taux, une durée ou un plafond de la fiche liée diffère. <span class="etiq calme">32 à regarder</span> seulement un âge, une année, ou une fiche liée plus récente.</p>
+        <div id="listeSignales" hidden></div>
+      </div>
+    </div>
+
+    <p class="mini muted">Plus bas, comme aujourd'hui : la recherche, les filtres, la liste des mots, la barre « Valider le contenu de plusieurs mots d'un coup » (elle reste, pour les cas particuliers).</p>
+    <table><thead><tr><th>Mot</th><th>Famille</th><th>Dernière modification</th></tr></thead><tbody><tr><td><strong>RSA</strong></td><td>Argent</td><td>01/12/2026</td></tr><tr><td><strong>Prime d'activité</strong></td><td>Argent</td><td>01/12/2026</td></tr><tr><td colspan="3" class="mini muted">...</td></tr></tbody></table>
+  </div>
+</section>
+
+<!-- ============ ÉCRAN 3 ============ -->
+<section class="ecran" id="ec-points">
+  <div class="carte">
+    <h2>Trois points à trancher, avec ma recommandation</h2>
+    <h3>A. Où mettre le bandeau ?</h3>
+    <p><strong>Tout en haut de la fenêtre du Lexique (Recommandé)</strong> : vous le voyez dès l'ouverture, sans chercher. Il est refermable une fois tout traité, et il disparaît quand il n'y a rien à valider (message « Rien n'attend votre validation dans le Lexique »). Risque : une ligne de plus en haut de la fenêtre. <br>Autre option : l'intégrer au bouton violet « Sas à valider ». Bénéfice : un seul endroit pour tout. Risque : mélange des genres, et le sas parle de fiches proposées, pas de dates à poser.</p>
+    <h3>B. Le bloc 2 « mots modifiés par Claude » : oui ou non ?</h3>
+    <p>Aujourd'hui l'outil ne sait pas dire ce que <strong>Claude</strong> a changé dans le Lexique : son journal ne retient que ce que vous modifiez avec l'outil. <strong>Faisable et simple (Recommandé)</strong> : à chaque correction d'un mot, Claude ajoute une ligne (mot, avant, après, date) dans un fichier de suivi `outils/lexique_a_relire.txt`, dans le même commit. L'outil le lit et affiche le bloc 2. Bénéfice : vous voyez tout ce que Claude a touché, avec l'avant et l'après, sans fouiller le dépôt. Risque : si Claude oublie la ligne, le mot n'apparaît pas ; je l'ajoute donc comme règle de travail, avec un test qui compare les mots changés dans le commit et le fichier de suivi.<br>Sans ce bloc : le bandeau n'affiche que les blocs 1 et 3, plus rapide à coder, mais vous ne voyez pas mes corrections de contenu.</p>
+    <h3>C. Que compte le nombre du bouton d'accueil ?</h3>
+    <p><strong>Seulement ce qui demande votre geste (Recommandé)</strong> : mots à dater + mots à relire + mots « à revoir » = 58 aujourd'hui. Les 32 « à regarder » restent visibles dans le bloc 3 mais ne gonflent pas le nombre (sinon il ne baisserait jamais). Risque : vous pourriez oublier ces 32 ; le bloc 3 les rappelle à chaque ouverture.</p>
+    <h3>Ce que le bouton « Dater » ne fera jamais</h3>
+    <p>Il ne date pas un mot qui n'est pas dans le registre des mots relus sur la source officielle, il demande toujours la même confirmation qu'aujourd'hui, et le bouton « Annuler le dernier enregistrement » reste disponible.</p>
+  </div>
+</section>
+</div>
+
+<div class="reglage" id="reglage">
+  <button class="x" type="button" id="fermerRegl" aria-label="Fermer le panneau">&times;</button>
+  <strong>Essayer les états</strong>
+  <div class="barre" style="margin:.3rem 0 0">
+    <button class="chip actif" type="button" data-etat="plein">Il y a du travail</button>
+    <button class="chip" type="button" data-etat="vide">Rien à valider</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var etat = { n1: 52, n2: 4, rev: 2, reg: 32 };
+  function total() { return etat.n1 + etat.n2 + etat.rev; }
+  function maj() {
+    var t = total();
+    $('n1').textContent = etat.n1; $('n2').textContent = etat.n2; $('n3').textContent = etat.rev + etat.reg;
+    $('nbBandeau').textContent = t; $('nbLexAccueil').textContent = t;
+    $('nbBandeau').style.display = t ? '' : 'none'; $('nbLexAccueil').style.display = t ? '' : 'none';
+    $('dater').textContent = 'Dater ces ' + etat.n1 + ' mots d\'aujourd\'hui (01/12/2026)';
+    $('dater').disabled = !etat.n1; $('toutRelu').disabled = !etat.n2;
+    $('bloc1').querySelector('details').style.display = etat.n1 ? '' : 'none';
+    $('toutRelu').textContent = 'Marquer les ' + etat.n2 + ' comme relus';
+    $('bloc1').style.opacity = etat.n1 ? 1 : .6; $('bloc2').style.opacity = etat.n2 ? 1 : .6;
+    $('phraseAccueil').textContent = t ? (etat.n1 + ' mots à dater, ' + etat.n2 + ' mots modifiés à relire, ' + etat.rev + ' mots signalés à revoir (les ' + etat.reg + ' autres « à regarder » ne comptent pas dans ce nombre).') : 'Rien n\'attend votre validation dans le Lexique.';
+    $('phraseBandeau').textContent = t ? 'Des choses attendent votre geste. Rien n\'est daté sans votre clic.' : 'Rien n\'attend votre validation dans le Lexique. Les 32 mots « à regarder » restent disponibles plus bas, si vous avez le temps.';
+    $('voirRevoir').textContent = 'Voir les ' + etat.rev + ' à revoir';
+  }
+  document.querySelectorAll('#onglets button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#onglets button').forEach(function (x) { x.classList.toggle('actif', x === b); });
+      document.querySelectorAll('.ecran').forEach(function (e) { e.classList.toggle('actif', e.id === 'ec-' + b.getAttribute('data-ec')); });
+    });
+  });
+  $('ouvrirLex').addEventListener('click', function () { document.querySelector('#onglets button[data-ec="lexique"]').click(); });
+  $('dater').addEventListener('click', function () { $('confirm1').hidden = false; $('fait1').hidden = true; });
+  $('nonDater').addEventListener('click', function () { $('confirm1').hidden = true; });
+  $('ouiDater').addEventListener('click', function () { $('confirm1').hidden = true; $('fait1').hidden = false; etat.n1 = 0; maj(); });
+  function relu(li) { li.classList.add('fait'); var b = li.querySelector('button'); b.disabled = true; b.textContent = 'Relu'; etat.n2 = document.querySelectorAll('#liste2 li:not(.fait)').length; maj(); }
+  document.querySelectorAll('[data-relu]').forEach(function (b) { b.addEventListener('click', function () { relu(b.closest('li')); }); });
+  $('toutRelu').addEventListener('click', function () { document.querySelectorAll('#liste2 li:not(.fait)').forEach(relu); });
+  var SIGN = {
+    revoir: [['CPF (plafonds)', 'Chiffre du mot absent de la fiche : 26 (Mise en place des plafonds selon ce qui est financé).'], ['Abandon de poste', 'Chiffres du mot absents de la fiche : 17 et 21 (Réforme de la présomption de démission).']],
+    regarder: [['ACRE', 'Âges du mot absents de la fiche : 18 et 25 (Jeunes concernés).'], ['EPIDE', 'Âges : 17 et 25.'], ['AAH', 'Une fiche liée a été vérifiée le 27/11/2026, après ce mot.'], ['Puma', 'Une fiche liée a été vérifiée le 27/11/2026, après ce mot.'], ['...', 'et 28 autres mots']]
+  };
+  function montrer(k) {
+    var z = $('listeSignales'); z.hidden = false;
+    z.innerHTML = '<ul class="liste">' + SIGN[k].map(function (x) { return '<li><strong>' + x[0] + '</strong> <span class="etiq ' + (k === 'revoir' ? 'fort' : 'calme') + '">' + (k === 'revoir' ? 'à revoir' : 'à regarder') + '</span><div class="mini">' + x[1] + '</div></li>'; }).join('') + '</ul><p class="mini muted">Un clic sur un mot l\'ouvre dans la fiche du mot, comme aujourd\'hui (valeurs de la fiche liée à côté, source officielle un clic plus loin).</p>';
+  }
+  $('voirRevoir').addEventListener('click', function () { montrer('revoir'); });
+  $('voirRegarder').addEventListener('click', function () { montrer('regarder'); });
+  document.querySelectorAll('[data-etat]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('[data-etat]').forEach(function (x) { x.classList.toggle('actif', x === c); });
+      if (c.getAttribute('data-etat') === 'vide') { etat = { n1: 0, n2: 0, rev: 0, reg: 32 }; $('fait1').hidden = true; document.querySelectorAll('#liste2 li').forEach(function (l) { l.classList.add('fait'); }); $('nbSas').textContent = '3'; }
+      else { etat = { n1: 52, n2: 4, rev: 2, reg: 32 }; $('fait1').hidden = true; document.querySelectorAll('#liste2 li').forEach(function (l) { l.classList.remove('fait'); var b = l.querySelector('button'); b.disabled = false; b.textContent = 'J\'ai relu'; }); }
+      $('listeSignales').hidden = true; maj();
+    });
+  });
+  $('fermerRegl').addEventListener('click', function () { $('reglage').hidden = true; });
+  $('btnTheme').addEventListener('click', function () {
+    var s = document.documentElement.getAttribute('data-theme') === 'sombre';
+    if (s) { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); }
+    $('btnTheme').textContent = s ? 'Mode sombre' : 'Mode clair';
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

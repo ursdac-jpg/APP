@@ -1,0 +1,38 @@
+# Rapport de recette : parcours réels rejoués (axe 2, consigne 638), 30/11/2026
+
+Lanceur : `node scripts/recette/lancerRecette.js` (voir son en-tête). Sorties brutes : `scripts/recette/sorties/2026-11-30_paysage/` (hors Git).
+
+## Verdict de l'axe 2 : PASSE
+
+- Combinaisons jouées : **22 sur 22** (22 parcours, largeurs 375, thèmes clair).
+- Non jouées (plantage ou délai dépassé) : **0**.
+- Écrans contrôlés : 209. Écarts relevés : **0**, dans 0 combinaison(s).
+- Seuil : 0 non joué et 0 écart (bouton mort, débordement, impasse, tiret long, mot « IA », contraste faible, mesure téléphone).
+
+## Détail par parcours
+
+| Parcours | Largeur | Thème | Résultat | Écrans | Écarts |
+|---|---|---|---|---|---|
+| analyseAts | 375 | clair | ok | 4 | 0 |
+| analyseBilan | 375 | clair | ok | 5 | 0 |
+| analyseCoherence | 375 | clair | ok | 2 | 0 |
+| analyseRegard | 375 | clair | ok | 2 | 0 |
+| boiteCompetences | 375 | clair | ok | 2 | 0 |
+| boiteOutils | 375 | clair | ok | 0 | 0 |
+| cqcpmCartes | 375 | clair | ok | 42 | 0 |
+| creerAlaMain | 375 | clair | ok | 11 | 0 |
+| creerAssistant | 375 | clair | ok | 27 | 0 |
+| creerRecit | 375 | clair | ok | 17 | 0 |
+| ficheRapide | 375 | clair | ok | 9 | 0 |
+| informer | 375 | clair | ok | 3 | 0 |
+| lettreRapide | 375 | clair | ok | 9 | 0 |
+| orientationComparer | 375 | clair | ok | 3 | 0 |
+| orientationUcpm | 375 | clair | ok | 3 | 0 |
+| preparerEntretien | 375 | clair | ok | 6 | 0 |
+| preparerLettre | 375 | clair | ok | 5 | 0 |
+| reprendreRecit | 375 | clair | ok | 0 | 0 |
+| reprendreVoie1 | 375 | clair | ok | 10 | 0 |
+| reprendreVoie2 | 375 | clair | ok | 5 | 0 |
+| reprendreVoie3 | 375 | clair | ok | 6 | 0 |
+| tourCartes | 375 | clair | ok | 38 | 0 |
+

@@ -20,6 +20,9 @@ sources:
 ce_qui_change_souvent:
   - "Le barème des tranches saisissables, revu chaque année"
   - "Le montant du RSA qui sert de plancher insaisissable"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Procédure par un commissaire de justice | depuis le 1er juillet 2025 | date | stable"
 revisions:
   - "2025-07 : la saisie sur salaire passe par un commissaire de justice, plus par le tribunal (loi du 20 novembre 2023, décret du 12 février 2025)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-saisie-remuneration (01/04/2026))"

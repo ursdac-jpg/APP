@@ -1700,7 +1700,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .cv-rect .rc-ico .icone-ligne { width: 1.1em; height: 1.1em; margin: 0 8px 0 0; vertical-align: -0.2em; }' +
 '  .cv-rect.agrandir .rc-barre { font-size: calc(var(--tt, 13px) * 1.27 * 1.2); }' +
 '  .cv-rect.justif .rc-item li, .cv-rect.justif .rc-accroche { text-align: justify; }' +
-'  .cv-rect .rc-barre { background: var(--cv); color: #fff; font-weight: 700; text-align: center; font-size: calc(var(--tt, 13px) * 1.2); border-radius: 12px; padding: 5px 12px; margin: ' + Math.max(8, Math.round(16 * esp * multParas)) + 'px 0 ' + Math.max(6, Math.round(12 * esp)) + 'px; }' +
+'  .cv-rect .rc-barre { background: var(--cv); color: #fff; font-weight: 700; text-align: center; font-size: calc(var(--tt, 13px) * 1.2); border-radius: 12px; padding: ' + (opts.barresFines ? '4px' : '5px') + ' 12px; margin: ' + (opts.barresFines ? Math.min(9, Math.max(8, Math.round(16 * esp * multParas))) : Math.max(8, Math.round(16 * esp * multParas))) + 'px 0 ' + (opts.barresFines ? Math.min(6, Math.max(6, Math.round(12 * esp))) : Math.max(6, Math.round(12 * esp))) + 'px; }' +
 '  .cv-rect .rc-boxes { display: grid; grid-template-columns: 100%; padding: 4px 0 6px; }' +
 '  .cv-rect .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }' +
 '  .cv-rect .paire.trois { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }' +
@@ -2618,7 +2618,9 @@ cssPuces +
 '  .cv.sepcol .corps.deux > div:first-child { border-right: 1px solid #d5dbe4; padding-right: 8px; }' +
 '  .cv.sans-icoc .coord div::before { display: none; }' +
 '  .cv .icone-ligne { width: 0.85em; height: 0.85em; vertical-align: -0.1em; margin-right: 0.32em; flex-shrink: 0; }' +
-'  @media print { .page-a4.cv { margin: 0 auto; box-shadow: none; } .cv .item { break-inside: avoid; } }' +
+// Consigne 669 (01/12/2026) : le resserrage accepte jusqu'à 2 px de trop (HAUTEUR_CIBLE_PX + 2) ; à l'impression ces 2 px, pris dans le blanc du bas de la feuille, ouvraient une 2e page vide.
+// On retire donc 2 px de ce blanc (8 mm) à l'impression seulement : rien ne bouge à l'écran, rien ne change pour un CV qui tient déjà.
+'  @media print { .page-a4.cv { margin: 0 auto; box-shadow: none; padding-bottom: calc(8mm - 2px); } .cv .item { break-inside: avoid; } }' +
 '';
 
   var bandeNom = nomVert ? '<div class="bande-nom-vert"><span>' + ed('nom', nomComplet) + '</span></div>' : '';

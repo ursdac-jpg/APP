@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!--
+  Maquette (01/12/2026, demande de Denis) : « Directement aux modèles de CV », carte « Je dépose mes documents ». DEUXIÈME VERSION.
+  Statut : PROPOSITION, rien n'est codé. Les textes d'exemple sont INVENTÉS.
+  Nouveautés de cette version (retours de Denis, consigne 651) : boutons qui ne disparaissent plus au survol ; petit texte d'information en haut de chaque rectangle
+  (CV, lettre de recommandation, lettre de motivation) ; plusieurs documents de chaque sorte, fichier ou texte collé, mélangés comme on veut ; compteurs dans les rectangles et
+  dans « Ce qui partira à l'assistant » ; phrase sur le fond en bas de la partie 1 ; nouvelle partie 2 « Voulez-vous aussi une lettre de motivation ? » (même question que la
+  lettre rapide : feuille ou texte à coller avec un maximum de caractères) ; page « Vos documents » avec deux onglets « Voir mon CV » / « Voir ma lettre ».
+  Les contrôles sont câblés : rectangles, dépôt d'un fichier (le nom est lu), texte collé, relecture, validation, « Changer », « Revoir le texte », ajout et retrait de documents,
+  offre, récapitulatif, question de la lettre, compteur de caractères qui suit ce que vous tapez, onglets, mode sombre. La relecture et le masquage réels de l'application ne sont
+  PAS refaits ici : une zone de texte les représente.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_DEPOT_DOCUMENTS_ONGLETS_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Je dépose mes documents</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--bg-page, #f0f4fa); }
+  .mq-barre { position: sticky; top: 0; z-index: 30; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-page { max-width: 980px; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  [hidden] { display: none !important; }
+  .mq-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px); background: var(--text-strong); color: var(--bg-card); padding: .6rem 1rem; border-radius: .6rem; font-size: .9rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .mq-note { font-size: .88rem; color: var(--text-muted); border-left: 3px solid var(--border-strong); padding: .3rem .8rem; margin: 1.4rem 0 .4rem; }
+
+  /* Les rectangles de documents (proposition : à déplacer dans css/style.css au codage, avec le même préfixe .cma-) */
+  .mq-tuiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  @media (max-width: 700px) { .mq-tuiles { grid-template-columns: minmax(0, 1fr); } }
+  .mq-tuile { display: flex; align-items: center; gap: .8rem; text-align: left; width: 100%; min-height: 76px; padding: .9rem 1rem; border-radius: 14px;
+    border: 3px solid var(--accent-solide); background: var(--accent-solide); color: #fff; cursor: pointer; transition: filter .12s; }
+  .mq-tuile:hover { filter: brightness(1.1); }
+  .mq-tuile:focus-visible { outline: 3px solid var(--accent-texte); outline-offset: 2px; }
+  .mq-tuile > .bi:first-child { font-size: 1.9rem; flex: 0 0 auto; }
+  .mq-tuile .mq-tuile-corps { flex: 1 1 auto; min-width: 0; }
+  .mq-tuile strong { display: block; font-size: 1.05rem; line-height: 1.25; }
+  .mq-tuile .mq-etat { display: block; font-size: .88rem; line-height: 1.3; }
+  .mq-tuile .mq-fleche { flex: 0 0 auto; font-size: 1.1rem; }
+  .mq-tuile--fait { background: var(--success-bg-subtle); border-color: var(--success); color: var(--text-strong); }
+  .mq-tuile--fait > .bi:first-child { color: var(--success); }
+  .mq-tuile--ouvert { box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 6px var(--accent-solide); }
+  .mq-nb { flex: 0 0 auto; min-width: 2.2rem; height: 2.2rem; padding: 0 .4rem; border-radius: 999px; background: var(--success); color: #fff; font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; }
+  .mq-panneau { border: 2px solid var(--accent-solide); border-radius: 14px; background: var(--bg-card); padding: 1rem; margin-top: .9rem; }
+  .mq-panneau h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+  .mq-info { border: 1px solid var(--accent); border-left-width: 5px; border-radius: 10px; background: var(--accent-bg-subtle); padding: .7rem .9rem; margin-bottom: 1rem; font-size: .93rem; line-height: 1.45; }
+  .mq-info p { margin: 0 0 .4rem; }
+  .mq-info ul { margin: .2rem 0 .4rem; padding-left: 1.2rem; }
+  .mq-info li { margin-bottom: .2rem; }
+  .mq-info > :last-child { margin-bottom: 0; }
+  .mq-separateur { display: flex; align-items: center; gap: .7rem; margin: 1.3rem 0 .7rem; color: var(--text-muted); font-size: .9rem; font-weight: 600; }
+  .mq-separateur::before, .mq-separateur::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border-strong); }
+  .mq-btn-plein { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; font-weight: 600; min-height: 44px; }
+  /* Le survol de Bootstrap (.btn:hover) remet un fond transparent : il faut redire le fond, la bordure et le texte au survol, au clavier et à l'appui. */
+  .btn.mq-btn-plein:hover, .btn.mq-btn-plein:focus-visible, .btn.mq-btn-plein:active { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; filter: brightness(1.12); }
+  .btn.mq-btn-plein:disabled { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; opacity: .55; filter: none; }
+  .mq-dep-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  @media (max-width: 640px) { .mq-dep-choix { grid-template-columns: minmax(0, 1fr); } }
+  .mq-dep-carte { border: 2px solid var(--border-strong); border-radius: 12px; padding: .9rem; text-align: center; display: flex; flex-direction: column; gap: .5rem; align-items: center; background: var(--bg-card); }
+  .mq-dep-carte .bi { font-size: 1.8rem; color: var(--accent-texte); }
+  .mq-dep-carte .btn { min-height: 44px; }
+  .mq-fait-ligne { background: var(--success-bg-subtle); border: 2px solid var(--success); border-radius: 12px; padding: .7rem .9rem; font-weight: 700; }
+  .mq-revoir > summary { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-bg-subtle); color: var(--accent-texte); font-weight: 600; cursor: pointer; }
+  .mq-texte-revu { white-space: pre-wrap; border: 1px solid var(--border-strong); border-radius: 8px; padding: .6rem .8rem; background: var(--bg-subtle); font-size: .9rem; margin-top: .5rem; }
+  .mq-doc-item { border-top: 1px solid var(--border); padding-top: .8rem; margin-top: .8rem; }
+  .mq-doc-item:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .mq-recap { border: 2px solid var(--border-strong); border-radius: 14px; padding: .8rem 1rem; background: var(--bg-card); margin-top: 1rem; }
+  .mq-recap ul { list-style: none; padding: 0; margin: .3rem 0 .4rem; }
+  .mq-recap li { padding: .15rem 0; }
+  .mq-recap ul ul { margin: .1rem 0 .2rem 1.5rem; font-size: .9rem; color: var(--text-muted); }
+  .mq-ok { color: var(--success); font-weight: 700; }
+  .mq-bas { margin-top: 1rem; border: 2px solid var(--border-strong); border-radius: 12px; padding: .7rem .9rem; background: var(--bg-subtle); font-size: .93rem; }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  .mq-q li { margin-bottom: .5rem; }
+
+  /* Page « Vos documents » : onglets */
+  .mq-onglets { display: flex; gap: .5rem; flex-wrap: wrap; border-bottom: 2px solid var(--border-strong); margin-bottom: 1rem; }
+  .mq-onglet { min-height: 44px; padding: .5rem 1.1rem; border: 2px solid var(--border-strong); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg-subtle); color: var(--text-strong); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+  .mq-onglet:hover { background: var(--accent-bg-subtle); }
+  .mq-onglet[aria-selected="true"] { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; }
+  .mq-onglet[aria-selected="true"]:hover { background: var(--accent-solide); filter: brightness(1.1); }
+  .mq-feuille { border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); padding: 1.2rem 1.4rem; max-width: 560px; margin: 0 auto; }
+  .mq-feuille .mq-ligne { height: 9px; border-radius: 99px; background: var(--border); margin: .5rem 0; }
+  .mq-compteur { margin: .5rem 0; border-radius: 10px; padding: .55rem .85rem; font-weight: 600; border: 1px solid; }
+  .mq-compteur--ok { border-color: var(--success-strong); background: var(--success-bg-subtle); color: var(--success-strong); }
+  .mq-compteur--court { border-color: var(--warning-strong); background: var(--warning-bg-subtle); color: var(--warning-strong); }
+  .mq-compteur--trop { border-color: var(--danger); background: var(--danger-bg-subtle); color: var(--danger); }
+  .mq-compteur .mq-barre-nb { height: 10px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: .4rem; }
+  .mq-compteur .mq-barre-nb > div { height: 100%; background: currentColor; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-layout-text-window"></i> Maquette : je dépose mes documents (version 2)</span>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqExemple">Voir : tout renseigné</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqZero">Remettre à zéro</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button>
+</div>
+
+<div class="mq-page cma-parcours">
+  <div class="mq-avertissement"><strong>PROPOSITION, rien n'est codé.</strong> Cliquez sur les trois rectangles et sur l'offre d'emploi, répondez à la question de la lettre, puis regardez la page « Vos documents » tout en bas : tout est câblé. La relecture et le masquage réels de l'application ne sont pas refaits ici, une zone de texte les représente. Les personnes et les textes sont inventés.</div>
+
+  <div class="text-center">
+    <h1><i class="bi bi-lightning-charge"></i> Directement aux modèles de CV</h1>
+    <p class="sousTitre">Tout se passe sur cette page : vous donnez vos documents à votre assistant, vous collez sa réponse ici, puis vous choisissez votre modèle.</p>
+  </div>
+
+  <details class="bloc-depli" open>
+    <summary><span class="preparer-num">1</span><span class="preparer-titre">Comment donner vos documents à l’assistant ?</span><span class="pilule-etat pe-info" id="pilule1">À choisir</span></summary>
+    <div class="bloc-depli-corps">
+      <div class="cma-grille">
+        <button type="button" class="carte-objectif carte-objectif--actif" id="carteDepot" aria-pressed="true">
+          <i class="bi bi-shield-check" aria-hidden="true"></i><span class="carte-objectif-titre">Je dépose mes documents</span>
+          <span class="cma-carte-resume">L’application s’occupe de tout : elle prépare le message et ouvre l’assistant en ligne pour vous.</span>
+          <span class="cma-carte-point">Vous déposez votre CV, et si vous le voulez vos lettres et l’offre d’emploi visée.</span>
+          <span class="cma-carte-point">L’application vous aide à masquer vos coordonnées avant l’envoi.</span>
+          <span class="cma-carte-point">Vous n’avez qu’à coller (Ctrl + V) dans l’assistant, à envoyer, puis à revenir coller sa réponse ici.</span>
+        </button>
+        <button type="button" class="carte-objectif" id="carteMoiMeme" aria-pressed="false">
+          <i class="bi bi-chat-left-text" aria-hidden="true"></i><span class="carte-objectif-titre">Je fais la demande moi-même</span>
+          <span class="cma-carte-resume">Vous gardez la main : l’application vous donne seulement la consigne à copier.</span>
+          <span class="cma-carte-point">Vous collez la consigne dans l’assistant en ligne que vous utilisez déjà, avec vos documents (CV, lettres, offre d’emploi).</span>
+          <span class="cma-carte-point">Rien n’est déposé ici : c’est vous qui décidez de ce que vous envoyez.</span>
+          <span class="cma-carte-point">Vous revenez ensuite coller la réponse de l’assistant ici.</span>
+        </button>
+      </div>
+
+      <div id="zoneDepot" class="mt-3">
+        <p class="preparer-detail mb-2"><strong>Touchez un rectangle pour déposer vos documents.</strong> Il est bleu tant qu’il est vide, il devient vert dès qu’il est renseigné, avec le nombre de documents déposés. Si votre texte est déjà nettoyé, il n’y aura rien à masquer : vous validez simplement.</p>
+        <div class="mq-tuiles" id="tuiles" role="group" aria-label="Vos documents"></div>
+        <div id="panneau"></div>
+
+        <div class="mq-separateur">À part, si vous répondez à une offre</div>
+        <button type="button" class="mq-tuile" id="tuileOffre" aria-expanded="false">
+          <i class="bi bi-briefcase" aria-hidden="true"></i>
+          <span class="mq-tuile-corps"><strong>Offre d’emploi visée</strong><span class="mq-etat" id="etatOffre"></span></span>
+          <i class="bi bi-chevron-down mq-fleche" aria-hidden="true"></i>
+        </button>
+        <div id="panneauOffre" class="mq-panneau" hidden>
+          <div class="mq-info">
+            <p><strong>Collez ici le texte de l’offre.</strong> Sinon, laissez vide : cela ne change rien.</p>
+            <p>L’assistant relève dans l’offre les compétences que l’employeur attend. Quand elles figurent dans vos documents, il les <strong>met en avant en premier</strong> sur votre CV. Rien n’est inventé.</p>
+          </div>
+          <textarea class="form-control" rows="6" id="offreTexte" aria-label="Texte de l’offre d’emploi" placeholder="Collez ici le texte de l’offre d’emploi..."></textarea>
+        </div>
+
+        <div class="mq-recap" id="recap" aria-live="polite"></div>
+        <div class="mq-bas"><i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Ce module travaille la forme : il range et met en page ce que vous lui donnez.</strong> Si vous avez le temps de peaufiner le contenu de vos documents, faites ensuite un autre parcours, qui travaille sur le fond.</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="bloc-depli" open>
+    <summary><span class="preparer-num">2</span><span class="preparer-titre">Voulez-vous aussi une lettre de motivation ?</span><span class="pilule-etat pe-ok" id="pilule2l">Non, juste le CV</span></summary>
+    <div class="bloc-depli-corps" id="blocLettre"></div>
+  </details>
+
+  <details class="bloc-depli" open>
+    <summary><span class="preparer-num">3</span><span class="preparer-titre">Choisissez votre assistant</span><span class="pilule-etat pe-attente" id="pilule2">Renseignez d’abord votre CV</span></summary>
+    <div class="bloc-depli-corps">
+      <p class="preparer-detail" id="texte2">Cette partie se débloque dès que votre CV est renseigné.</p>
+      <div class="d-flex gap-2 flex-wrap" id="assistants">
+        <button type="button" class="btn btn-outline-primary" data-a="ChatGPT" disabled>ChatGPT</button>
+        <button type="button" class="btn btn-outline-primary" data-a="Gemini" disabled>Gemini</button>
+        <button type="button" class="btn btn-outline-primary" data-a="Claude" disabled>Claude</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="mq-note">Partie 4 « Collez la réponse de l’assistant » : inchangée, elle ne figure pas dans cette maquette. Ensuite la personne arrive sur la page « Vos documents » ci-dessous.</div>
+
+  <div class="mq-separateur">Page « Vos documents » (après la réponse de l’assistant)</div>
+  <div class="cv-section" id="vosDocs"></div>
+
+  <div class="mq-q">
+    <strong>Points à trancher avec Denis</strong>
+    <ol class="mb-0 mt-2">
+      <li><strong>Plusieurs documents partout</strong> : j’ai permis d’ajouter plusieurs CV, plusieurs lettres de recommandation et plusieurs lettres de motivation, six documents au maximum en tout, fichier ou texte collé, mélangés comme on veut. Cela vous convient-il ?</li>
+      <li><strong>Le tri par l’assistant</strong> : avec plusieurs CV, je propose que l’assistant <em>range d’abord ce qui sert le métier visé</em> (compétences et missions les plus utiles en premier) sans supprimer d’expériences ni de formations. C’est facile à changer si vous préférez qu’il retire ce qui ne sert pas.</li>
+      <li><strong>Question de la lettre</strong> : « Non, juste le CV » est choisi d’office, pour que personne ne soit bloqué. Les deux réponses de la lettre rapide sont reprises telles quelles (feuille ou courriel, texte à coller avec maximum de caractères). Voir mes deux réponses dans le message.</li>
+      <li><strong>Onglets de « Vos documents »</strong> : l’onglet « Voir ma lettre » n’existe que si la personne a demandé une lettre. Les deux onglets sont à la même hauteur et le bouton « Valider » est commun. Est-ce bien ce que vous imaginiez ?</li>
+      <li><strong>Vert et ordre</strong> : fond vert pâle, cadre vert, coche et pastille avec le nombre. Ordre : CV, lettre de recommandation, lettre de motivation, comme vous l’avez dit.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="mq-toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var DOCS = [
+    { cle: 'cv',  titre: 'CV', icone: 'bi-file-earmark-person', vide: 'À renseigner : indispensable', nom: 'CV', unite: ['CV', 'CV'] },
+    { cle: 'rec', titre: 'Lettre de recommandation', icone: 'bi-patch-check', vide: 'À renseigner si vous en avez une', nom: 'lettre de recommandation', unite: ['lettre de recommandation', 'lettres de recommandation'] },
+    { cle: 'mot', titre: 'Lettre de motivation', icone: 'bi-envelope-paper', vide: 'À renseigner si vous en avez une', nom: 'lettre de motivation', unite: ['lettre de motivation', 'lettres de motivation'] }
+  ];
+  var INFOS = {
+    cv:
+      '<p><strong>Déposez ici le ou les CV qui se rapprochent le plus du métier ou de l’offre que vous visez.</strong></p>' +
+      '<ul><li><strong>Un fichier</strong> : l’application le lit, puis vous aide à masquer ce que vous ne voulez pas transmettre (par exemple vos coordonnées).</li>' +
+      '<li><strong>Du texte copié</strong> : vous copiez le texte depuis votre CV et vous le collez. Vous pouvez le nettoyer vous-même avant de valider.</li>' +
+      '<li><strong>Plusieurs CV</strong> : deux, trois ou plus, en mélangeant comme vous voulez fichiers et textes collés. Chaque CV a sa propre zone.</li></ul>' +
+      '<p class="mb-0">Plus l’assistant a d’informations liées au métier visé, mieux il choisit : c’est lui qui fait le tri entre ce qui est utile pour ce métier et ce qui l’est moins. <strong>Le CV est le document qui compte le plus.</strong></p>',
+    rec:
+      '<p><strong>Une lettre de recommandation est écrite par une autre personne</strong> (ancien employeur, tuteur, collègue, client...). Déposez celles qui sont liées au métier ou à l’expérience que vous visez.</p>' +
+      '<p>L’assistant s’appuie à fond dessus : <strong>ce qu’un tiers dit de vous, vos compétences et vos qualités, compte comme une preuve</strong>. Après le CV, c’est le document qui pèse le plus.</p>' +
+      '<p class="mb-0">Fichier ou texte collé, comme pour le CV, et vous pouvez en mettre plusieurs.</p>',
+    mot:
+      '<p><strong>Une lettre de motivation a un poids plus léger.</strong> Elle est souvent écrite avec l’aide d’un assistant ou d’un modèle, et elle peut contenir des éléments qui ne sont pas exacts : l’assistant s’en sert seulement pour repérer des éléments à faire ressortir sur votre CV.</p>' +
+      '<p class="mb-0">Ce n’est pas forcément la lettre de ce poste : une lettre proche, ou une lettre écrite pour ce poste, conviennent. Fichier ou texte collé, et vous pouvez en mettre plusieurs.</p>'
+  };
+  var EXEMPLE_CV = 'Jean Dupont\nVendeur chez Magasin A de 2019 à 2021.\nCAP Vente 2014\nCompétences : conseil client, caisse, accueil des clients.';
+  var EXEMPLE_REC = 'Je recommande Jean Dupont : sérieux, ponctuel, à l’aise avec la clientèle.';
+  var EXEMPLE_MOT = 'Madame, Monsieur, je souhaite postuler au poste de vendeur dans votre magasin.';
+  var EXEMPLE_LETTRE = 'Madame, Monsieur,\n\nVotre magasin recherche un vendeur capable d’accueillir chaque client avec le même soin, aux heures calmes comme aux heures de pointe. C’est exactement ce que j’ai fait pendant deux ans chez Magasin A : conseiller, encaisser, ranger les rayons et garder le sourire.\n\nL’accueil des clients et le conseil sont mes points forts. J’ai appris à repérer vite ce que cherche une personne, à lui proposer l’article qui lui convient et à gérer la caisse sans erreur, même quand la file s’allonge. Mon CAP Vente m’a donné les bases ; la pratique m’a donné l’aisance.\n\nDans votre équipe, je viendrais apporter de la régularité et de la bonne humeur, et je suis disponible tout de suite. Je serais heureux de vous rencontrer pour vous en parler.\n\nDans l’attente de votre réponse, je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.';
+  var MAX_DOCS = 6;
+  var PALIERS = [[1200, '1 200'], [1500, '1 500 (France Travail)'], [2000, '2 000'], [4000, '4 000 (Indeed)']];
+  var etat;
+  function item() { return { phase: 'vide', via: '', nom: '', texte: '' }; }
+  function zero() {
+    etat = { ouvert: 'cv', cv: [item()], rec: [item()], mot: [item()], offre: '', offreOuverte: false,
+      lettre: { veut: false, mode: 'plafond', max: 1500, autre: false, texte: EXEMPLE_LETTRE }, onglet: 'cv' };
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function q(id) { return document.getElementById(id); }
+  function nf(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var toastTimer;
+  function toast(t) { var e = q('toast'); e.textContent = t; e.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.hidden = true; }, 3400); }
+
+  function faits(cle) { return etat[cle].filter(function (i) { return i.phase === 'fait'; }); }
+  function totalDocs() { return etat.cv.length + etat.rec.length + etat.mot.length; }
+  function pluriel(d, n) { return d.unite[n > 1 ? 1 : 0]; }
+  function viaResume(liste) {
+    var f = liste.filter(function (i) { return i.via === 'fichier'; }).length, t = liste.length - f, p = [];
+    if (f) { p.push(f + (f > 1 ? ' fichiers' : ' fichier')); }
+    if (t) { p.push(t + (t > 1 ? ' textes collés' : ' texte collé')); }
+    return p.join(', ');
+  }
+  function libelleDoc(it) { return it.via === 'fichier' ? 'fichier « ' + esc(it.nom) + ' »' : 'texte collé'; }
+
+  function rendreTuiles() {
+    q('tuiles').innerHTML = DOCS.map(function (d) {
+      var f = faits(d.cle), n = f.length, fait = n > 0, ouvert = etat.ouvert === d.cle;
+      var etatTxt = fait ? '&#10003; ' + n + ' ' + pluriel(d, n) + '<br><span style="font-weight:400;">' + esc(viaResume(f)) + '</span>' : esc(d.vide);
+      return '<button type="button" class="mq-tuile' + (fait ? ' mq-tuile--fait' : '') + (ouvert ? ' mq-tuile--ouvert' : '') + '" data-tuile="' + d.cle + '" aria-expanded="' + ouvert + '">' +
+        '<i class="bi ' + (fait ? 'bi-check-circle-fill' : d.icone) + '" aria-hidden="true"></i>' +
+        '<span class="mq-tuile-corps"><strong>' + d.titre + '</strong><span class="mq-etat">' + etatTxt + '</span></span>' +
+        (fait ? '<span class="mq-nb" aria-hidden="true">' + n + '</span>' : '') +
+        '<i class="bi ' + (ouvert ? 'bi-chevron-up' : 'bi-chevron-down') + ' mq-fleche" aria-hidden="true"></i></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tuile]'), function (b) {
+      b.addEventListener('click', function () { var c = b.getAttribute('data-tuile'); etat.ouvert = (etat.ouvert === c) ? null : c; rendre(); });
+    });
+  }
+  function rendreOffre() {
+    var fait = !!etat.offre.trim();
+    var b = q('tuileOffre');
+    b.className = 'mq-tuile' + (fait ? ' mq-tuile--fait' : '') + (etat.offreOuverte ? ' mq-tuile--ouvert' : '');
+    b.setAttribute('aria-expanded', etat.offreOuverte);
+    b.firstElementChild.className = 'bi ' + (fait ? 'bi-check-circle-fill' : 'bi-briefcase');
+    q('etatOffre').textContent = fait ? '✓ Offre d’emploi renseignée' : 'À renseigner si vous répondez à une offre';
+    b.lastElementChild.className = 'bi ' + (etat.offreOuverte ? 'bi-chevron-up' : 'bi-chevron-down') + ' mq-fleche';
+    q('panneauOffre').hidden = !etat.offreOuverte;
+  }
+  function texteLettreChoix() {
+    var L = etat.lettre;
+    if (!L.veut) { return 'Non, juste le CV'; }
+    return L.mode === 'plafond' ? 'Oui : texte à coller, ' + nf(L.max) + ' caractères au maximum' : 'Oui : sur une feuille ou dans un courriel';
+  }
+  function rendreRecap() {
+    var cv = faits('cv');
+    var ok = '<span class="mq-ok">&#10003;</span> ', non = '<span class="text-muted">&#9675;</span> ';
+    var sous = function (liste, nom) { return '<ul>' + liste.map(function (it, i) { return '<li>' + nom + ' ' + (i + 1) + ' : ' + libelleDoc(it) + '</li>'; }).join('') + '</ul>'; };
+    var ligneDoc = function (d) {
+      var f = faits(d.cle), n = f.length;
+      if (!n) { return '<li>' + non + (d.cle === 'cv' ? 'CV : pas encore renseigné' : '<span class="text-muted">' + d.titre + ' : non renseignée</span>') + '</li>'; }
+      return '<li>' + ok + '<strong>' + n + ' ' + pluriel(d, n) + '</strong> (' + esc(viaResume(f)) + ')' + (n > 1 || d.cle === 'cv' ? sous(f, d.cle === 'cv' ? 'CV' : 'Lettre') : '') + '</li>';
+    };
+    var offre = !!etat.offre.trim();
+    q('recap').innerHTML = '<strong>Ce qui partira à l’assistant</strong><ul>' +
+      ligneDoc(DOCS[0]) + ligneDoc(DOCS[1]) + ligneDoc(DOCS[2]) +
+      '<li>' + (offre ? ok + 'Offre d’emploi' : non + '<span class="text-muted">Offre d’emploi : non renseignée</span>') + '</li>' +
+      '<li>' + (etat.lettre.veut ? ok + 'Lettre de motivation à écrire : ' + esc(texteLettreChoix().replace(/^Oui : /, '')) : non + '<span class="text-muted">Lettre de motivation à écrire : non demandée</span>') + '</li></ul>' +
+      '<p class="preparer-detail mb-0">Un document non renseigné ne change rien : seul le CV est indispensable. Poids pour l’assistant : le CV d’abord, la lettre de recommandation presque autant, la lettre de motivation le moins.</p>';
+    var pret = cv.length > 0;
+    q('pilule1').textContent = pret ? 'Fait' : 'À choisir';
+    q('pilule1').className = 'pilule-etat ' + (pret ? 'pe-ok' : 'pe-info');
+    q('pilule2').textContent = pret ? 'À choisir' : 'Renseignez d’abord votre CV';
+    q('pilule2').className = 'pilule-etat ' + (pret ? 'pe-info' : 'pe-attente');
+    q('texte2').textContent = pret ? 'Cliquez sur un assistant : l’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet.' : 'Cette partie se débloque dès que votre CV est renseigné.';
+    Array.prototype.forEach.call(document.querySelectorAll('#assistants button'), function (b) { b.disabled = !pret; });
+  }
+
+  function zoneItem(d, i) {
+    var it = etat[d.cle][i];
+    var sfx = d.cle + '-' + i;
+    var n = etat[d.cle].length;
+    var entete = '';
+    if (n > 1) {
+      entete = '<div class="d-flex justify-content-between align-items-center mb-2"><strong>' + (d.cle === 'cv' ? 'CV' : 'Lettre') + ' ' + (i + 1) + '</strong>' +
+        '<button type="button" class="btn btn-outline-secondary btn-sm" data-retirer="' + sfx + '">Retirer</button></div>';
+    }
+    var h = '<div class="mq-doc-item" data-item="' + sfx + '">' + entete;
+    if (it.phase === 'vide') {
+      h += '<div class="mq-dep-choix">' +
+        '<div class="mq-dep-carte"><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i><strong>Un fichier</strong><span class="small text-muted">PDF, Word, texte, photo</span>' +
+        '<input type="file" class="visually-hidden" id="f-' + sfx + '" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,.heic" tabindex="-1">' +
+        '<button type="button" class="btn mq-btn-plein" data-fichier="' + sfx + '">Choisir un fichier</button><span class="small text-muted">ou glissez-le ici</span></div>' +
+        '<div class="mq-dep-carte"><i class="bi bi-clipboard-check" aria-hidden="true"></i><strong>Du texte copié</strong><span class="small text-muted">Votre ' + esc(d.nom) + ' est déjà dans un document ouvert ? Copiez-le, puis collez-le.</span>' +
+        '<button type="button" class="btn mq-btn-plein" data-coller="' + sfx + '">Coller le texte</button></div></div>';
+    } else if (it.phase === 'collage') {
+      h += '<p class="small text-muted mb-1">Collez ici le texte de votre ' + esc(d.nom) + ' :</p>' +
+        '<textarea class="form-control mb-2" rows="7" id="t-' + sfx + '" placeholder="Collez votre texte ici...">' + esc(it.texte) + '</textarea>' +
+        '<button type="button" class="btn mq-btn-plein" id="lire-' + sfx + '" ' + (it.texte.trim() ? '' : 'disabled') + '>Relire et masquer ce texte</button> ' +
+        '<button type="button" class="btn btn-outline-secondary" data-annuler="' + sfx + '">Annuler</button>';
+    } else if (it.phase === 'relecture') {
+      h += '<div class="depot-info mb-2"><p class="mb-0 small"><strong>&#128161; ' + (it.via === 'fichier' ? 'Fichier « ' + esc(it.nom) + ' » lu' : 'Texte collé') + '</strong> : relisez-le et masquez ce que vous ne voulez pas transmettre. <em>(Dans l’application, c’est l’écran actuel de relecture et de masquage, inchangé.)</em></p></div>' +
+        '<textarea class="form-control mb-2" rows="7" id="r-' + sfx + '">' + esc(it.texte) + '</textarea>' +
+        '<button type="button" class="btn mq-btn-plein" data-valider="' + sfx + '">Valider le texte relu et masqué</button> ' +
+        '<button type="button" class="btn btn-outline-secondary" data-annuler="' + sfx + '">Annuler</button>';
+    } else {
+      h += '<div class="mq-fait-ligne">&#9989; ' + (it.via === 'fichier' ? 'Fichier « ' + esc(it.nom) + ' » déposé par vous' : 'Texte collé par vous') + ' : relu et validé</div>' +
+        '<div class="d-flex gap-2 flex-wrap align-items-start mt-2">' +
+        '<button type="button" class="btn btn-outline-secondary" data-changer="' + sfx + '">Changer ce document</button>' +
+        '<details class="mq-revoir"><summary>Revoir le texte relu et masqué</summary><div class="mq-texte-revu">' + esc(it.texte) + '</div></details></div>';
+    }
+    return h + '</div>';
+  }
+
+  function rendrePanneau() {
+    var cible = q('panneau');
+    var d = DOCS.filter(function (x) { return x.cle === etat.ouvert; })[0];
+    if (!d) { cible.innerHTML = ''; return; }
+    var h = '<div class="mq-panneau" role="region" aria-label="' + esc(d.titre) + '"><h3><i class="bi ' + d.icone + '"></i> ' + d.titre + '</h3>' +
+      '<div class="mq-info">' + INFOS[d.cle] + '</div>';
+    etat[d.cle].forEach(function (it, i) { h += zoneItem(d, i); });
+    var tousFaits = etat[d.cle].every(function (i) { return i.phase === 'fait'; });
+    if (tousFaits) {
+      if (totalDocs() < MAX_DOCS) { h += '<div class="mt-3"><button type="button" class="btn mq-btn-plein" id="ajouterDoc"><i class="bi bi-plus-circle" aria-hidden="true"></i> Ajouter ' + (d.cle === 'cv' ? 'un autre CV' : 'une autre ' + d.nom) + '</button></div>'; }
+      else { h += '<p class="small text-muted mt-3 mb-0">Six documents au maximum en tout : retirez-en un pour en ajouter un autre.</p>'; }
+    }
+    cible.innerHTML = h + '</div>';
+    brancher(d);
+  }
+  function trouver(sfx) { var p = sfx.split('-'); return etat[p[0]][parseInt(p[1], 10)]; }
+  function brancher(d) {
+    var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    each('[data-fichier]', function (b) {
+      var sfx = b.getAttribute('data-fichier'), inp = q('f-' + sfx);
+      b.addEventListener('click', function () { inp.click(); });
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0]; if (!f) { return; }
+        var it = trouver(sfx); it.nom = f.name; it.via = 'fichier';
+        var fin = function (t) { it.texte = t; it.phase = 'relecture'; rendre(); };
+        if (/\.txt$/i.test(f.name) && f.text) { f.text().then(fin); } else { fin('(Contenu du fichier « ' + f.name + ' » lu par l’application.)\n' + EXEMPLE_CV); }
+      });
+    });
+    each('[data-coller]', function (b) { b.addEventListener('click', function () { var it = trouver(b.getAttribute('data-coller')); it.phase = 'collage'; it.via = 'texte'; it.nom = ''; rendre(); }); });
+    each('textarea[id^="t-"]', function (z) {
+      var sfx = z.id.slice(2), lire = q('lire-' + sfx);
+      z.focus();
+      z.addEventListener('input', function () { trouver(sfx).texte = z.value; lire.disabled = !z.value.trim(); });
+      lire.addEventListener('click', function () { trouver(sfx).phase = 'relecture'; rendre(); });
+    });
+    each('[data-valider]', function (b) { b.addEventListener('click', function () { var sfx = b.getAttribute('data-valider'), it = trouver(sfx); it.texte = q('r-' + sfx).value; it.phase = 'fait'; rendre(); }); });
+    var vider = function (it) { it.phase = 'vide'; it.texte = ''; it.nom = ''; it.via = ''; };
+    each('[data-annuler]', function (b) { b.addEventListener('click', function () { vider(trouver(b.getAttribute('data-annuler'))); rendre(); }); });
+    each('[data-changer]', function (b) { b.addEventListener('click', function () { vider(trouver(b.getAttribute('data-changer'))); rendre(); }); });
+    each('[data-retirer]', function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-retirer').split('-'); etat[p[0]].splice(parseInt(p[1], 10), 1); rendre(); }); });
+    var aj = q('ajouterDoc'); if (aj) { aj.addEventListener('click', function () { etat[d.cle].push(item()); rendre(); }); }
+  }
+
+  /* ----- Partie 2 : la lettre de motivation ----- */
+  function jeton(attr, valeur, libelle, actif) {
+    return '<button type="button" class="jeton jeton--radio jeton--compact' + (actif ? ' is-actif' : '') + '" ' + attr + '="' + valeur + '" aria-pressed="' + actif + '">' + libelle + '</button>';
+  }
+  function rendreBlocLettre() {
+    var L = etat.lettre, h = '';
+    h += '<p class="preparer-detail">L’assistant peut écrire en même temps, dans la même réponse, une <strong>lettre de motivation</strong> collée à l’offre et cohérente avec votre CV. Une seule version. Vous la retrouverez sur la page « Vos documents ».</p>';
+    h += '<div class="assistant-jetons">' + jeton('data-lettre-veut', 'non', 'Non, juste le CV', !L.veut) + jeton('data-lettre-veut', 'oui', 'Oui, écrire aussi ma lettre', L.veut) + '</div>';
+    if (L.veut) {
+      if (!etat.offre.trim()) {
+        h += '<div class="mt-3" role="alert" style="border:2px solid var(--warning-strong);border-left-width:8px;border-radius:12px;background:var(--warning-bg-subtle);color:var(--text-strong);padding:1rem 1.1rem;font-size:1.05rem;line-height:1.45;">' +
+          '<p class="mb-2" style="font-size:1.15rem;font-weight:700;"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true" style="color:var(--warning-strong);"></i> Sans offre d’emploi, votre lettre sera générique.</p>' +
+          '<p class="mb-2">Elle ne sera pas écrite pour un poste précis : l’assistant ne saura pas à quelle entreprise ni à quelles missions elle répond.</p>' +
+          '<p class="mb-0">Pour une lettre collée à une offre, déposez le texte de l’offre dans la partie 1, rectangle « Offre d’emploi visée ».</p></div>';
+      }
+      var estPalier = PALIERS.some(function (p) { return p[0] === L.max; });
+      var autreActif = L.mode === 'plafond' && (!estPalier || L.autre);
+      h += '<div class="assistant-groupe mt-3" id="questionPlafondLettre"><p class="assistant-groupe-titre"><span aria-hidden="true">&#128203;</span>Où sera lue votre lettre ?</p>' +
+        '<p class="assistant-groupe-aide">Si un site vous demande de coller le texte dans une case limitée, choisissez la deuxième réponse : l’assistant écrira directement à la bonne longueur.</p>' +
+        '<div class="assistant-jetons">' + jeton('data-plafond-mode', 'libre', 'Sur une feuille ou dans un courriel', L.mode === 'libre') +
+        jeton('data-plafond-mode', 'plafond', 'Collée dans un formulaire en ligne, avec un maximum de caractères', L.mode === 'plafond') + '</div>';
+      if (L.mode === 'plafond') {
+        h += '<p class="assistant-groupe-aide" style="margin-top:.6rem;"><strong>Quel est ce maximum ?</strong> Recopiez le nombre indiqué sous la case du formulaire.</p><div class="assistant-jetons">' +
+          PALIERS.map(function (p) { return jeton('data-plafond-n', p[0], p[1], p[0] === L.max && !autreActif); }).join('') + jeton('data-plafond-n', 'autre', 'Un autre nombre', autreActif) +
+          (autreActif ? '<input type="number" inputmode="numeric" id="plafondAutre" class="form-control form-control-sm" style="width:9rem;" min="300" max="10000" step="50" placeholder="Par exemple 1800" aria-label="Maximum de caractères" value="' + (estPalier ? '' : L.max) + '">' : '') +
+          '</div><p class="assistant-groupe-aide">Les espaces comptent. L’application recompte la lettre à son arrivée et vous prévient si elle dépasse : les assistants se trompent souvent en comptant.</p>';
+      }
+      h += '</div>';
+    }
+    q('blocLettre').innerHTML = h;
+    q('pilule2l').textContent = L.veut ? (L.mode === 'plafond' ? 'Oui : ' + nf(L.max) + ' caractères' : 'Oui : feuille ou courriel') : 'Non, juste le CV';
+    var each = function (sel, fn) { Array.prototype.forEach.call(q('blocLettre').querySelectorAll(sel), fn); };
+    each('[data-lettre-veut]', function (b) { b.addEventListener('click', function () { etat.lettre.veut = b.getAttribute('data-lettre-veut') === 'oui'; if (!etat.lettre.veut) { etat.onglet = 'cv'; } rendre(); }); });
+    each('[data-plafond-mode]', function (b) { b.addEventListener('click', function () { etat.lettre.mode = b.getAttribute('data-plafond-mode'); etat.lettre.autre = false; rendre(); }); });
+    each('[data-plafond-n]', function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-plafond-n');
+        if (v === 'autre') { etat.lettre.autre = true; } else { etat.lettre.autre = false; etat.lettre.max = parseInt(v, 10); }
+        rendre();
+      });
+    });
+    var au = q('plafondAutre');
+    if (au) { au.addEventListener('change', function () { var n = parseInt(au.value, 10); if (n >= 300 && n <= 10000) { etat.lettre.max = n; rendre(); } else { toast('Entre 300 et 10 000 caractères.'); } }); }
+  }
+
+  /* ----- Page « Vos documents » : onglets ----- */
+  function compteurHtml(n, max) {
+    var niveau, pc, phrase, ref = nf(n) + ' sur ' + nf(max) + ' caractères';
+    if (n > max) { niveau = 'trop'; pc = 100; phrase = ref + ' : ' + nf(n - max) + ' en trop. Retirez une phrase dans la case ci-dessus.'; }
+    else if (n < max * 0.8) { niveau = 'court'; pc = Math.round(n / max * 100); phrase = ref + ' : il reste de la place (' + nf(max - n) + '). Vous pouvez ajouter un exemple.'; }
+    else { niveau = 'ok'; pc = Math.round(n / max * 100); phrase = ref + ' : la lettre tient dans la case.'; }
+    return '<div class="mq-compteur mq-compteur--' + niveau + '" id="compteur" role="status">' + esc(phrase) + '<div class="mq-barre-nb"><div style="width:' + pc + '%"></div></div></div>';
+  }
+  function rendreVosDocs() {
+    var L = etat.lettre;
+    if (!L.veut && etat.onglet === 'lettre') { etat.onglet = 'cv'; }
+    var h = '<div class="mb-3"><p class="mb-1"><strong>Ce module travaille la forme, pas le fond.</strong> Si votre CV a des manques ou des choses à enrichir, retournez voir votre assistant : demandez-lui ce changement, puis demandez-lui le JSON complet compatible avec l’application, et réimportez-le ici.</p></div>';
+    h += '<div class="mq-onglets" role="tablist" aria-label="Vos documents">' +
+      '<button type="button" class="mq-onglet" role="tab" id="ongCv" aria-selected="' + (etat.onglet === 'cv') + '" data-onglet="cv"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir mon CV</button>' +
+      (L.veut ? '<button type="button" class="mq-onglet" role="tab" id="ongLettre" aria-selected="' + (etat.onglet === 'lettre') + '" data-onglet="lettre"><i class="bi bi-envelope-paper" aria-hidden="true"></i> Voir ma lettre</button>' : '') + '</div>';
+    if (etat.onglet === 'cv') {
+      h += '<div role="tabpanel" aria-labelledby="ongCv"><div class="mq-feuille"><div class="mq-ligne" style="width:55%;height:14px;"></div><div class="mq-ligne" style="width:35%;"></div><div class="mq-ligne"></div><div class="mq-ligne" style="width:90%;"></div><div class="mq-ligne" style="width:80%;"></div><div class="mq-ligne"></div><div class="mq-ligne" style="width:70%;"></div></div>' +
+        '<p class="text-center text-muted small mt-2 mb-0">Ici, la mise en page du CV : modèles, couleurs, aperçu, exactement comme aujourd’hui (non refaits dans la maquette).</p></div>';
+    } else {
+      h += '<div role="tabpanel" aria-labelledby="ongLettre">';
+      if (L.mode === 'plafond') {
+        h += '<div style="border:1px solid var(--border-strong);border-radius:14px;background:var(--bg-card);padding:1rem;">' +
+          '<p class="fw-bold mb-1">&#128203; Texte à coller dans le formulaire</p>' +
+          '<p class="small text-muted mb-2">Seulement la lettre, de la formule d’appel à la formule de politesse : sans adresses ni date, que le formulaire ne demande pas. Vous pouvez la corriger ici, le compteur suit.</p>' +
+          '<textarea id="texteLettre" class="form-control" rows="14" aria-label="Texte de la lettre à coller" style="line-height:1.5;">' + esc(L.texte) + '</textarea>' +
+          '<div id="zoneCompteur">' + compteurHtml(L.texte.length, L.max) + '</div>' +
+          '<div class="d-flex flex-wrap gap-2 align-items-center"><button type="button" class="btn btn-primary" id="btnCopierLettre">&#128203; Copier le texte</button>' +
+          '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnExempleTrop">Maquette : voir une lettre trop longue</button></div>' +
+          '<p class="small mt-2 mb-0" id="msgCopie" role="status" style="font-weight:600;"></p></div>';
+      } else {
+        h += '<div class="mq-feuille"><p class="mb-2"><strong>Objet : candidature au poste de vendeur</strong></p>' + esc(L.texte).replace(/\n/g, '<br>') + '</div>' +
+          '<p class="text-center text-muted small mt-2 mb-0">Ici, la lettre sur une feuille, avec ses boutons PDF et Word, comme dans la lettre rapide (non refaits dans la maquette).</p>';
+      }
+      h += '</div>';
+    }
+    h += '<div class="mq-bas"><i class="bi bi-eye" aria-hidden="true"></i> <strong>Relisez les deux avant de valider :</strong> le CV et la lettre racontent la même histoire. Passez de l’un à l’autre avec les onglets, corrigez si besoin, puis validez.</div>' +
+      '<div class="d-flex flex-wrap gap-2 mt-3"><button type="button" class="btn mq-btn-plein" id="btnValiderDocs">Valider mes documents</button>' +
+      '<button type="button" class="btn btn-outline-secondary" id="btnCorrigerMain"><i class="bi bi-pencil" aria-hidden="true"></i> Corriger à la main</button></div>';
+    q('vosDocs').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-onglet]'), function (b) { b.addEventListener('click', function () { etat.onglet = b.getAttribute('data-onglet'); rendreVosDocs(); }); });
+    var z = q('texteLettre');
+    if (z) {
+      z.addEventListener('input', function () { etat.lettre.texte = z.value; q('zoneCompteur').innerHTML = compteurHtml(z.value.length, etat.lettre.max); });
+      q('btnCopierLettre').addEventListener('click', function () {
+        try { if (navigator.clipboard) { navigator.clipboard.writeText(z.value); } } catch (e) { /* maquette */ }
+        var m = q('msgCopie'); m.style.color = 'var(--success-strong)'; m.textContent = '✓ Le texte de la lettre est copié (' + nf(z.value.length) + ' caractères) : collez-le dans le formulaire avec Ctrl + V.';
+      });
+      q('btnExempleTrop').addEventListener('click', function () { etat.lettre.texte = EXEMPLE_LETTRE + '\n\n' + EXEMPLE_LETTRE.split('\n\n').slice(1, 3).join('\n\n'); rendreVosDocs(); });
+    }
+    q('btnValiderDocs').addEventListener('click', function () { toast('Maquette : le CV est prêt à télécharger' + (etat.lettre.veut ? ', et le texte de la lettre est prêt à copier.' : '.')); });
+    q('btnCorrigerMain').addEventListener('click', function () { toast('Maquette : « Corriger à la main » ouvre la page « Vos informations », comme aujourd’hui.'); });
+  }
+
+  function rendre() { rendreTuiles(); rendrePanneau(); rendreOffre(); rendreRecap(); rendreBlocLettre(); rendreVosDocs(); }
+
+  q('tuileOffre').addEventListener('click', function () { etat.offreOuverte = !etat.offreOuverte; rendreOffre(); if (etat.offreOuverte) { q('offreTexte').focus(); } });
+  q('offreTexte').addEventListener('input', function () { etat.offre = q('offreTexte').value; rendreOffre(); rendreRecap(); rendreBlocLettre(); });
+  q('mqZero').addEventListener('click', function () { zero(); q('offreTexte').value = ''; rendre(); });
+  q('mqExemple').addEventListener('click', function () {
+    zero();
+    etat.cv = [{ phase: 'fait', via: 'fichier', nom: 'cv_vente_2024.pdf', texte: EXEMPLE_CV }, { phase: 'fait', via: 'texte', nom: '', texte: EXEMPLE_CV }, { phase: 'fait', via: 'texte', nom: '', texte: EXEMPLE_CV }];
+    etat.rec = [{ phase: 'fait', via: 'fichier', nom: 'avis_ancien_employeur.pdf', texte: EXEMPLE_REC }];
+    etat.mot = [{ phase: 'fait', via: 'texte', nom: '', texte: EXEMPLE_MOT }];
+    etat.offre = 'Vendeur H/F en magasin, CDI, temps plein.'; q('offreTexte').value = etat.offre; etat.offreOuverte = true;
+    etat.lettre.veut = true; etat.ouvert = null;
+    rendre();
+  });
+  q('mqTheme').addEventListener('click', function () {
+    var h = document.documentElement, sombre = h.getAttribute('data-theme') === 'sombre';
+    if (sombre) { h.removeAttribute('data-theme'); } else { h.setAttribute('data-theme', 'sombre'); }
+    q('mqTheme').innerHTML = sombre ? '<i class="bi bi-moon-stars"></i> Mode sombre' : '<i class="bi bi-sun"></i> Mode clair';
+  });
+  q('carteMoiMeme').addEventListener('click', function () { toast('Maquette : l’autre carte (« Je fais la demande moi-même ») reste telle qu’elle est dans l’application.'); });
+  Array.prototype.forEach.call(document.querySelectorAll('#assistants button'), function (b) {
+    b.addEventListener('click', function () { toast('Maquette : l’application copierait le message pour ' + b.getAttribute('data-a') + ' et l’ouvrirait dans un nouvel onglet.'); });
+  });
+  zero(); rendre();
+})();
+</script>
+</body>
+</html>

@@ -43,10 +43,11 @@ ne part du module.
 
 - Fichier `contenu/<AAAA-MM>.md` (dernier mois du trimestre couvert), produit par
   `outils/veille.html` (prompt `[CHIFFRES]`, `docs/VEILLE_PROMPTS.md` § 5ter.1).
-- `_comprendreLesChiffresChargerDigest()` : `fetch` des 8 trimestres candidats,
-  garde le premier trouvé comme digest courant, note les autres comme archives.
-  Les 404 des mois absents sont attendus (même schéma que le Balayage de
-  « Comprendre le cadre »).
+- `_comprendreLesChiffresChargerDigest()` : `fetch` des seuls trimestres publiés parmi les 8
+  candidats (liste `contenu/digests.json`, générée par `scripts/genererManifesteDigests.js`, lue par
+  `modules/digests-publies/logique.js`), garde le premier comme digest courant, note les autres
+  comme archives. Même chose pour `portrait-<année>.md` et `ue-<année>.md`. Plus aucune erreur 404
+  au démarrage (30/11/2026) ; l'outil de veille régénère la liste à chaque publication.
 - `_comprendreLesChiffresParserDigest(md)` : front-matter (`periode`,
   `publie_le`, `prochaine_maj`) + corps découpé par `## <section>` ; une entrée
   par puce `- <territoire> : **valeur** (date) ; précédent : x ; il y a un an : y.

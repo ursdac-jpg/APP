@@ -5,7 +5,8 @@
    en ligne (réponses collées) et les données de départ. Chaque écran traversé est contrôlé (voir `controleEcran`), chaque « Retour » est joué puis rejoué en avant.
    Jamais chargé par l'application. Lancement : `node scripts/parcours/protocole/lancer.js [identifiant]` (NODE_PATH vers le node_modules de Playwright).
    ============================================================ */
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+const chromium = playwright[process.env.MOTEUR || 'chromium'];   // MOTEUR=firefox ou webkit : autres navigateurs (recette finale, axe 3, consigne 638)
 const { ouvrir } = require('../lancerEssais.js');
 const telephone = require('../../rendu/mesureTelephone.js');   // mesure « téléphone » (source unique, audit du 24/11/2026)
 
@@ -41,7 +42,8 @@ window.__P = (function () {
     if (!app || !t.trim()) { out.push('écran vide'); }
     if (/undefined|NaN|\\[object|null\\b/.test(t)) { out.push('texte cassé : ' + (t.match(/.{0,25}(undefined|NaN|\\[object|null\\b).{0,25}/) || [''])[0].replace(/\\s+/g, ' ')); }
     if (/[\\u2014\\u2013]/.test(t)) { out.push('tiret long visible'); }
-    if (/(^|[^A-Za-zÀ-ÿ])IA([^A-Za-zÀ-ÿ]|$)/.test(t)) { out.push('mot « IA » visible'); }
+    // Dérogation décidée par Denis (22/11/2026) : le module « Bien utiliser l'IA » (routes #bien-utiliser-ia*) parle d'IA, c'est son sujet.
+    if (/(^|[^A-Za-zÀ-ÿ])IA([^A-Za-zÀ-ÿ]|$)/.test(t) && !/^#bien-utiliser-ia/.test(location.hash)) { out.push('mot « IA » visible'); }
     if (document.documentElement.scrollWidth > window.innerWidth + 1) { out.push('débordement horizontal (' + document.documentElement.scrollWidth + ' > ' + window.innerWidth + ')'); }
     if (!document.querySelector('#app h1') && !document.querySelector('#app h2')) { out.push('aucun titre'); }
     if (!P.boutonRetour() && !/^#(cv|)$/.test(location.hash)) { out.push('pas de bouton Retour dans la barre du bas'); }
@@ -95,7 +97,9 @@ class Journal {
 async function ouvrirPage(largeur) {
   const b = await chromium.launch();
   // À 480 px ou moins : un téléphone simulé (écran tactile), et chaque écran reçoit aussi la mesure « téléphone » (voir `verifier`).
-  const p = await ouvrir(b, largeur || 1280, (largeur || 1280) <= 480 ? telephone.optionsTelephone(largeur) : undefined);
+  const optionsTel = (largeur || 1280) <= 480 ? Object.assign({}, telephone.optionsTelephone(largeur)) : undefined;
+  if (optionsTel && process.env.MOTEUR === 'firefox') { delete optionsTel.isMobile; }   // Firefox ne sait pas simuler un téléphone (isMobile) : écran étroit et tactile seulement
+  const p = await ouvrir(b, largeur || 1280, optionsTel);
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push('PAGEERR ' + e.message.slice(0, 200)));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) { erreurs.push('CONSOLE ' + m.text().slice(0, 200)); } });
@@ -104,6 +108,11 @@ async function ouvrirPage(largeur) {
   await p.mouse.click(3, 600);   // vrai clic : sans lui Chrome ignore l'historique créé par script (leçon 9.45)
   await p.addScriptTag({ content: SCRIPT_PAGE });
   await p.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* rien */ } });
+  // Recette finale (consigne 638) : THEME=sombre joue le parcours en mode sombre (même clé et même attribut que la roue), CONTRASTE=1 ajoute le contrôle de contraste du texte.
+  if (process.env.THEME === 'sombre') {
+    await p.evaluate(() => { try { localStorage.setItem('erip_preferences_affichage', JSON.stringify({ theme: 'sombre' })); } catch (e) { /* rien */ } document.documentElement.setAttribute('data-theme', 'sombre'); });
+  }
+  if (process.env.CONTRASTE === '1') { await p.addScriptTag({ content: require('./contraste.js').SCRIPT_CONTRASTE }); }
   return { b, p, erreurs };
 }
 
@@ -129,6 +138,17 @@ function pilote(p, j) {
       if (larg <= 480) {
         const m = await p.evaluate(telephone.mesurer, { seuil: telephone.SEUIL_CIBLE });
         telephone.anomalies(m, larg).forEach((a) => an.push('téléphone : ' + a));
+        // CLAVIER_PARTOUT=1 (recette finale, axe 3) : sur chaque écran qui a un champ de texte, simule aussi le clavier ouvert (écran de 420 px de haut).
+        if (process.env.CLAVIER_PARTOUT === '1' && !process.env.PAYSAGE) {
+          const haut = await p.evaluate(() => window.innerHeight);
+          const aChamp = await p.evaluate(() => [].slice.call(document.querySelectorAll('#app input, #app textarea')).some((x) => !x.disabled && !x.readOnly && ['checkbox', 'radio', 'file', 'hidden', 'range', 'color', 'button', 'submit'].indexOf(x.type) === -1 && window.__P.visible(x)));
+          if (aChamp) {
+            await p.setViewportSize({ width: larg, height: 420 }); await p.waitForTimeout(250);
+            const r = await p.evaluate(telephone.controleClavier);
+            await p.setViewportSize({ width: larg, height: haut }); await p.waitForTimeout(250);
+            r.forEach((x) => an.push('téléphone : clavier ouvert : ' + x));
+          }
+        }
       }
       if (attendu && attendu.hash && e.hash !== attendu.hash) { an.push('page attendue ' + attendu.hash + ' mais ' + e.hash); }
       if (attendu && attendu.etape && !new RegExp('\\[' + attendu.etape + '\\]').test(e.barre)) { an.push('étape courante attendue « ' + attendu.etape + ' » mais barre : ' + e.barre); }

@@ -34,9 +34,18 @@ fs.readdirSync(CONTENU).sort().forEach(function (rayon) {
   });
 });
 
+// Les adresses du registre (identifiant de source -> adresse https) : l'outil s'en sert pour reconnaître qu'un signal de la veille cite la même page qu'une fiche (consigne 699).
+var adresses = {};
+try {
+  fs.readFileSync(path.join(CONTENU, '..', 'liens-verifies.txt'), 'utf8').split(/\r?\n/).forEach(function (l) {
+    var p = l.split('|').map(function (x) { return x.trim(); });
+    if (p.length >= 2 && /^[a-z0-9][a-z0-9-]*$/.test(p[0]) && /^https:\/\/\S+$/.test(p[1])) { adresses[p[0]] = p[1]; }
+  });
+} catch (e) { console.error('Adresses du registre non lues : ' + e.message); }
+
 var contenu = '// FICHIER GENERE par scripts/genererBaseVeille.js : ne pas modifier a la main.\n'
   + '// Copie des fiches de modules/comprendre-le-cadre/contenu/ pour outils/veille.html.\n'
-  + 'window.BASE_VEILLE = ' + JSON.stringify({ genere: dateDuJour(), motifAChiffres: require('../outils/veilleFiche.js').MOTIF_A_CHIFFRES, fiches: fiches }) + ';\n';
+  + 'window.BASE_VEILLE = ' + JSON.stringify({ genere: dateDuJour(), motifAChiffres: require('../outils/veilleFiche.js').MOTIF_A_CHIFFRES, adresses: adresses, fiches: fiches }) + ';\n';
 fs.writeFileSync(SORTIE, contenu, 'utf8');
 console.log('outils/base_fiches.js ecrit : ' + fiches.length + ' fiches, ' + Math.round(contenu.length / 1024) + ' Ko.');
 

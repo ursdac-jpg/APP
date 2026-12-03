@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  Maquette (01/12/2026, consigne 663) : « Candidature express », chemin « Déposer mes documents ».
+  Statut : PROPOSITION, rien n'est codé. Les textes sont des brouillons à valider mot pour mot. Les données sont INVENTÉES.
+  Ce que la maquette montre :
+   1. Vue « Page de départ » : les étapes se débloquent dans l'ordre. Le CV ET l'offre d'emploi sont à compléter (indispensables) ; les lettres déposées sont « un plus ».
+      Étape 2 (la lettre) grisée tant que le CV et l'offre manquent ; étape 3 (assistant) grisée tant que la question de la lettre n'a pas reçu de réponse ; étape 4 (collage) grisée tant que l'assistant n'est pas choisi.
+      Les blocs grisés sont ceux déjà utilisés ailleurs dans l'application (classe .bloc-verrouille + message), pas un nouveau système.
+   2. Vue « Onglet lettre, non demandée » : la page « Vos documents » quand la personne a répondu « Non, juste le CV ».
+  Les contrôles sont câblés : cliquez sur un rectangle pour le marquer rempli (dans l'application, ce clic ouvre la zone de dépôt), puis les étapes suivantes se débloquent.
+  Mode sombre : bouton en haut. Ouverture : http://localhost:8123/docs/MAQUETTE_CANDIDATURE_EXPRESS_ETAPES_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Candidature express, les étapes</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--bg-page, #f0f4fa); }
+  [hidden] { display: none !important; }
+  .mq-barre { position: sticky; top: 0; z-index: 30; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-page { max-width: 900px; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  .mq-q li { margin-bottom: .6rem; }
+  .mq-lettre-non { border: 2px solid var(--border-strong); border-left: 8px solid var(--accent-solide); border-radius: 14px; background: var(--bg-card); padding: 1.1rem 1.2rem; }
+  .mq-lettre-non h2 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .5rem; }
+  .mq-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px); background: var(--text-strong); color: var(--bg-card); padding: .6rem 1rem; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-lightning-charge"></i> Maquette : Candidature express, les étapes</span>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-vue="depart">1. Page de départ</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-vue="lettre">2. Onglet lettre, non demandée</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqRaz"><i class="bi bi-arrow-counterclockwise"></i> Tout remettre à zéro</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button>
+</div>
+
+<div class="mq-page cma-parcours">
+  <div class="mq-avertissement"><strong>PROPOSITION, rien n'est codé.</strong> Cliquez sur les rectangles pour les remplir (dans l'application, ce clic ouvre la zone de dépôt) et regardez les étapes se débloquer. Les textes sont des brouillons à corriger ensemble.</div>
+  <div id="contenu"></div>
+  <div class="mq-q"><strong>Mes trois questions pour vous</strong>
+    <ol class="mb-0 mt-2">
+      <li><strong>La question de la lettre : aucune réponse cochée au départ ?</strong> Aujourd'hui « Non, juste le CV » est coché d'office, et la personne peut passer sans voir la question. Je propose qu'aucun choix ne soit coché : elle doit répondre, et c'est ce qui débloque l'assistant. Un clic de plus, mais plus de lettre manquée par distraction. <em>(Recommandé)</em></li>
+      <li><strong>Onglet lettre quand elle n'est pas demandée :</strong> je propose de garder l'onglet « Voir ma lettre » avec une page courte qui explique et qui offre le bouton « Recommencer avec une lettre » (vue 2), plutôt qu'un onglet grisé ou absent : une personne qui cherche sa lettre comprend tout de suite pourquoi elle n'existe pas.</li>
+      <li><strong>« Recommencer avec une lettre » :</strong> les documents déposés (CV, offre, lettres) sont gardés ; la personne retombe sur l'étape 2 avec « Oui » à choisir, puis refait la demande à l'assistant. Attention : la nouvelle réponse remplace le CV actuel, c'est dit en clair sur la page.</li>
+    </ol>
+  </div>
+</div>
+<div class="mq-toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var vide = function () { return { vue: 'depart', cv: false, offre: false, lettres: false, veut: null, mode: 'plafond', assistant: false }; };
+  var etat = vide();
+  function q(id) { return document.getElementById(id); }
+  var tt; function toast(t) { var x = q('toast'); x.textContent = t; x.hidden = false; clearTimeout(tt); tt = setTimeout(function () { x.hidden = true; }, 3400); }
+
+  function tuile(cle, icone, titre, videTxt, faitTxt, nb) {
+    var fait = !!etat[cle];
+    return '<button type="button" class="cma-tuile' + (fait ? ' cma-tuile--fait' : '') + '" data-tuile="' + cle + '">' +
+      '<i class="bi ' + (fait ? 'bi-check-circle-fill' : icone) + ' cma-tuile-icone" aria-hidden="true"></i>' +
+      '<span class="cma-tuile-corps"><strong>' + titre + '</strong><span class="cma-tuile-etat">' + (fait ? '&#10003; ' + faitTxt : videTxt) + '</span></span>' +
+      (fait && nb ? '<span class="cma-tuile-nb" aria-hidden="true">' + nb + '</span>' : '') +
+      '<i class="bi bi-chevron-down cma-tuile-fleche" aria-hidden="true"></i></button>';
+  }
+
+  function verrou(id, ouvert, num, titre, pilule, corps, message) {
+    // Même structure que les autres modules : bloc-verrouille + bloc-verrou-message
+    return '<details class="bloc-depli' + (ouvert ? '' : ' bloc-verrouille') + '"' + (ouvert ? ' open' : '') + ' id="' + id + '"><summary><span class="preparer-num">' + num + '</span><span class="preparer-titre">' + titre + '</span>' + pilule + '</summary>' +
+      (ouvert ? '<div class="bloc-depli-corps">' + corps + '</div>' : '<p class="bloc-verrou-message"><i class="bi bi-lock" aria-hidden="true"></i> ' + message + '</p>') + '</details>';
+  }
+
+  function pageDepart() {
+    var etape1 = etat.cv && etat.offre;
+    var manque = [];
+    if (!etat.cv) { manque.push('votre CV'); }
+    if (!etat.offre) { manque.push('l’offre d’emploi'); }
+    var recap = '<div class="cma-recap" aria-live="polite"><strong>Ce qui partira à l’assistant</strong><ul>' +
+      '<li>' + (etat.cv ? '<span class="cma-recap-ok">&#10003;</span> <strong>1 CV</strong>' : '<span class="text-muted">&#9675; CV : à compléter</span>') + '</li>' +
+      '<li>' + (etat.offre ? '<span class="cma-recap-ok">&#10003;</span> <strong>Offre d’emploi</strong>' : '<span class="text-muted">&#9675; Offre d’emploi : à compléter</span>') + '</li>' +
+      '<li>' + (etat.lettres ? '<span class="cma-recap-ok">&#10003;</span> <strong>1 lettre</strong> (un plus)' : '<span class="text-muted">&#9675; Lettre déposée : aucune (ce n’est pas grave)</span>') + '</li></ul>' +
+      '<p class="preparer-detail mb-0">' + (etape1 ? 'Le CV et l’offre sont là : vous pouvez passer à l’étape suivante.' : 'Il manque : <strong>' + manque.join(' et ') + '</strong>. Sans eux, la suite reste fermée : l’offre permet d’écrire pour un poste précis, sans rien inventer.') + '</p></div>';
+
+    var bloc1 = '<details class="bloc-depli" open id="b1"><summary><span class="preparer-num">1</span><span class="preparer-titre">Vos documents</span><span class="pilule-etat ' + (etape1 ? 'pe-ok' : 'pe-info') + '">' + (etape1 ? 'Fait' : 'À compléter') + '</span></summary>' +
+      '<div class="bloc-depli-corps"><p class="preparer-detail mb-2"><strong>Ces deux rectangles sont indispensables.</strong> Touchez-les pour déposer votre CV (fichier ou texte copié) et l’offre d’emploi que vous visez.</p>' +
+      '<div class="cma-separateur">Indispensables</div>' +
+      '<div class="cma-tuiles" style="grid-template-columns: repeat(2, minmax(0, 1fr));">' + tuile('cv', 'bi-file-earmark-person', 'Mon CV', 'À compléter', '1 CV déposé', 1) + tuile('offre', 'bi-briefcase', 'Offre d’emploi visée', 'À compléter', 'Offre renseignée') + '</div>' +
+      '<div class="cma-separateur">Un plus, si vous en avez</div>' +
+      '<div class="cma-tuiles" style="grid-template-columns: minmax(0, 1fr);">' + tuile('lettres', 'bi-envelope-paper', 'Mes lettres (recommandation, motivation)', 'Aucune', '1 lettre déposée', 1) + '</div>' +
+      recap + '</div></details>';
+
+    var jeton = function (v, lib, actif) { return '<button type="button" class="jeton jeton--radio jeton--compact' + (actif ? ' is-actif' : '') + '" data-lettre="' + v + '" aria-pressed="' + actif + '">' + lib + '</button>'; };
+    var repondu = etat.veut !== null;
+    var pil2 = !etape1 ? '<span class="pilule-etat pe-attente">Après l’étape 1</span>' : (repondu ? '<span class="pilule-etat pe-ok">' + (etat.veut === 'oui' ? 'Oui : ' + (etat.mode === 'plafond' ? '1 500 caractères' : 'feuille ou courriel') : 'Non, juste le CV') + '</span>' : '<span class="pilule-etat pe-info">À choisir</span>');
+    var forme = etat.veut === 'oui' ? '<div class="mt-3"><p class="mb-1"><strong>Où sera lue votre lettre ?</strong></p><div class="assistant-jetons">' +
+      '<button type="button" class="jeton jeton--radio jeton--compact' + (etat.mode === 'plafond' ? ' is-actif' : '') + '" data-mode="plafond">Un texte à coller (nombre de caractères limité)</button>' +
+      '<button type="button" class="jeton jeton--radio jeton--compact' + (etat.mode === 'feuille' ? ' is-actif' : '') + '" data-mode="feuille">Sur une feuille ou dans un courriel</button></div>' +
+      '<p class="small text-muted mt-2 mb-0">Comme vous avez déposé l’offre d’emploi, la lettre sera écrite pour ce poste précis.</p></div>' : '';
+    var corps2 = '<p class="preparer-detail">L’assistant peut écrire en même temps, dans la même réponse, une <strong>lettre de motivation</strong> collée à l’offre et cohérente avec votre CV. <strong>Si vous ne la demandez pas maintenant, il faudra recommencer pour en avoir une.</strong></p>' +
+      '<div class="assistant-jetons">' + jeton('non', 'Non, juste le CV', etat.veut === 'non') + jeton('oui', 'Oui, écrire aussi ma lettre', etat.veut === 'oui') + '</div>' + forme;
+    var bloc2 = verrou('b2', etape1, 2, 'Voulez-vous aussi une lettre de motivation ?', pil2, corps2, 'Disponible dès que votre CV et l’offre d’emploi sont renseignés (étape 1).');
+
+    var corps3 = '<p class="text-muted small mb-3">Cliquez sur un assistant : l’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet.</p>' +
+      '<div class="assistant-jetons"><button type="button" class="jeton jeton--compact" data-assistant="1">ChatGPT</button><button type="button" class="jeton jeton--compact" data-assistant="1">Claude</button><button type="button" class="jeton jeton--compact" data-assistant="1">Gemini</button></div>';
+    var bloc3 = verrou('b3', etape1 && repondu, 3, 'Choisissez votre assistant', etat.assistant ? '<span class="pilule-etat pe-ok">ChatGPT</span>' : (etape1 && repondu ? '<span class="pilule-etat pe-info">À choisir</span>' : '<span class="pilule-etat pe-attente">Après l’étape 2</span>'), corps3, 'Disponible dès que vous avez répondu à la question sur la lettre (étape 2).');
+    var bloc4 = verrou('b4', etat.assistant, 4, 'Collez la réponse de l’assistant', etat.assistant ? '<span class="pilule-etat pe-info">À faire</span>' : '<span class="pilule-etat pe-attente">Après l’étape 3</span>', '<p class="preparer-detail">Collez ici la réponse de l’assistant : vous arrivez directement sur vos modèles de CV.</p>', 'Disponible dès que vous avez choisi un assistant (étape 3).');
+
+    return '<div class="text-center"><h1><i class="bi bi-lightning-charge"></i> Candidature express</h1><p class="sousTitre">Tout se passe sur cette page : vous donnez vos documents à votre assistant, vous collez sa réponse ici, puis vous choisissez votre modèle.</p></div>' +
+      bloc1 + bloc2 + bloc3 + bloc4;
+  }
+
+  function pageLettreNon() {
+    return '<div class="text-center"><h1><i class="bi bi-lightning-charge"></i> Candidature express</h1></div><div class="cv-section">' +
+      '<div class="cma-onglets" role="tablist"><button type="button" class="cma-onglet" role="tab" aria-selected="false"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir mon CV</button>' +
+      '<button type="button" class="cma-onglet" role="tab" aria-selected="true" style="background: var(--accent-bg-subtle);"><i class="bi bi-envelope-paper" aria-hidden="true"></i> Voir ma lettre</button></div>' +
+      '<div class="mq-lettre-non"><h2><i class="bi bi-envelope-paper" aria-hidden="true"></i> Vous n’avez pas demandé de lettre de motivation</h2>' +
+      '<p>Au moment de votre demande, vous avez répondu « Non, juste le CV » : l’assistant n’a donc pas écrit de lettre.</p>' +
+      '<p><strong>Pour en avoir une, il faut recommencer.</strong> Vos documents sont gardés : vous répondez « Oui » à la question de la lettre, puis vous refaites la demande à l’assistant.</p>' +
+      '<p class="small text-muted">Attention : la nouvelle réponse de l’assistant remplacera le CV que vous voyez actuellement.</p>' +
+      '<button type="button" class="btn btn-primary" id="mqRecommencer"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Recommencer avec une lettre</button></div></div>';
+  }
+
+  function dessiner() {
+    q('contenu').innerHTML = etat.vue === 'depart' ? pageDepart() : pageLettreNon();
+    Array.prototype.forEach.call(document.querySelectorAll('.mq-barre [data-vue]'), function (b) { b.classList.toggle('btn-primary', b.getAttribute('data-vue') === etat.vue); b.classList.toggle('btn-outline-secondary', b.getAttribute('data-vue') !== etat.vue); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tuile]'), function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-tuile'); etat[c] = !etat[c]; if (!(etat.cv && etat.offre)) { etat.veut = null; etat.assistant = false; } dessiner(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lettre]'), function (b) { b.addEventListener('click', function () { etat.veut = b.getAttribute('data-lettre'); dessiner(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.addEventListener('click', function () { etat.mode = b.getAttribute('data-mode'); dessiner(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-assistant]'), function (b) { b.addEventListener('click', function () { etat.assistant = true; dessiner(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('.bloc-verrouille'), function (d) { d.addEventListener('click', function (ev) { ev.preventDefault(); var m = d.querySelector('.bloc-verrou-message'); if (m) { m.classList.remove('bloc-verrou-message--rappel'); void m.offsetWidth; m.classList.add('bloc-verrou-message--rappel'); } }); });
+    var r = q('mqRecommencer'); if (r) { r.addEventListener('click', function () { etat.vue = 'depart'; etat.cv = true; etat.offre = true; etat.veut = null; etat.assistant = false; dessiner(); toast('Vos documents sont gardés : répondez maintenant à la question de la lettre (étape 2).'); }); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.mq-barre [data-vue]'), function (b) { b.addEventListener('click', function () { etat.vue = b.getAttribute('data-vue'); dessiner(); }); });
+  q('mqRaz').addEventListener('click', function () { etat = vide(); dessiner(); });
+  q('mqTheme').addEventListener('click', function () { var s = document.documentElement.getAttribute('data-theme') === 'sombre'; if (s) { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); } });
+  dessiner();
+})();
+</script>
+</body>
+</html>

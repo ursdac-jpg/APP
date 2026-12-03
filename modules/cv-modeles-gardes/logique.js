@@ -32,7 +32,7 @@ var MG_CLES_PDF_STYLE = [
 
 // Réglages du moteur PDF liés au CONTENU de la personne ou à son format de page : jamais rapportés d'un modèle gardé (restent ceux du vrai CV).
 var MG_CLES_PDF_CONTENU = [
-  'echelle', 'regFormatCV', 'regSansAccroche', 'regLettreJointe', 'regRegroupementActif', 'regOrdreExperiences', 'ordrePersonnalise', 'rubriquesForceesColonne',
+  'echelle', 'barresFines', 'regFormatCV', 'regSansAccroche', 'regLettreJointe', 'regRegroupementActif', 'regOrdreExperiences', 'ordrePersonnalise', 'rubriquesForceesColonne',
   'textesEdites', 'experiencesTout', 'experiencesChoisies', 'missionsParExperience', 'missionsChoisies', 'missionsGlobal', 'ordreExperiencesMien',
   'ordreFormationsMien', 'ordreFormations', 'ordreExpPersoMien', 'ordreExpPerso', 'certifsRubrique', 'ordreMissions', 'reglagesRubriquesMq',
   'qualitesMetierActives', 'afficherCompPro', 'afficherCompComp', 'afficherMissionsFormation', 'competencesProMax', 'competencesComportementalesMax',

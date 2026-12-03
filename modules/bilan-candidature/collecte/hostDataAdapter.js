@@ -87,7 +87,7 @@ function bilanLecteursParDefaut() {
     lireMetierViseEstDomaine: function () {
       if (typeof dossier === 'undefined' || !dossier) { return false; }
       var o = dossier.objectif;
-      var obj = o && dossier[o];
+      var obj = o && (typeof detailsObjectifDossier === 'function' ? detailsObjectifDossier(o) : dossier[o]);
       if (obj && obj.poste) { return false; }
       if (dossier.metierCible) { return false; }
       return !!dossier.secteurCible;

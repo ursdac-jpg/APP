@@ -67,12 +67,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["boîte d'intérim", "mission d'intérim"],
     corps: "L'intérim consiste à travailler pour une entreprise cliente tout en étant employé officiellement par une agence de travail temporaire. Chaque mission a une fin fixée à l'avance.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Contrat de travail temporaire (intérim) » (fiche vérifiée le 19 juin 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F11215" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-Public.fr, « Contrat de travail temporaire (intérim) » (fiche vérifiée le 19 juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F11215' },
       lignes: [
-        { libelle: "Durée maximale d'une mission, cas courants", valeur: "18 mois, renouvellement compris", categorie: 'duree', peutChanger: true },
-        { libelle: "Indemnité de fin de mission", valeur: "au moins 10 % de la rémunération brute totale, sauf règle conventionnelle contraire", categorie: 'pourcent', peutChanger: true },
-        { libelle: "Délai de carence entre deux missions sur le même poste", valeur: "un tiers de la durée du contrat précédent s'il a duré 14 jours ou plus, la moitié sinon", categorie: 'duree', peutChanger: true }
+        { libelle: "Durée maximale d'une mission, cas courants", valeur: '18 mois, renouvellement compris', categorie: 'duree', peutChanger: true },
+        { libelle: 'Indemnité de fin de mission', valeur: 'au moins 10 % de la rémunération brute totale, sauf règle conventionnelle contraire', categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Délai de carence entre deux missions sur le même poste', valeur: "un tiers de la durée du contrat précédent s'il a duré 14 jours ou plus, la moitié sinon", categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "Une mission d'intérim a une durée maximale et se termine par une indemnité de fin de mission. Les durées et les pourcentages dépendent du motif et de la convention collective : vérifiez-les sur la page officielle."
     },
@@ -105,14 +105,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["temps d'essai", 'essai'],
     corps: "La période d'essai est un temps, situé au début d'un contrat de travail, pendant lequel l'employeur et la personne recrutée vérifient que le poste correspond à ce qui était attendu de part et d'autre. Y mettre fin pendant cette période obéit à des règles différentes de celles d'un contrat déjà confirmé.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Période d'essai » (fiche vérifiée le 12 août 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1643" },
+      verifieLe: '2026-12-02',
+      source: { nom: "Service-Public.fr, « Période d'essai » (fiche vérifiée le 12 août 2026)", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1643' },
       lignes: [
-        { libelle: "CDI, employé ou ouvrier", valeur: "2 mois, 4 mois avec un renouvellement", categorie: 'duree', peutChanger: true },
-        { libelle: "CDI, technicien ou agent de maîtrise", valeur: "3 mois, 6 mois avec un renouvellement", categorie: 'duree', peutChanger: true },
-        { libelle: "CDI, cadre", valeur: "4 mois, 8 mois avec un renouvellement", categorie: 'duree', peutChanger: true },
-        { libelle: "CDD de 6 mois ou moins", valeur: "1 jour par semaine, au maximum 2 semaines", categorie: 'duree', peutChanger: true },
-        { libelle: "Prévenance si le salarié rompt", valeur: "24 heures (moins de 8 jours de présence) ou 48 heures (8 jours et plus)", categorie: 'duree', peutChanger: true }
+        { libelle: 'CDI, employé ou ouvrier', valeur: '2 mois, 4 mois avec un renouvellement', categorie: 'duree', peutChanger: true },
+        { libelle: 'CDI, technicien ou agent de maîtrise', valeur: '3 mois, 6 mois avec un renouvellement', categorie: 'duree', peutChanger: true },
+        { libelle: 'CDI, cadre', valeur: '4 mois, 8 mois avec un renouvellement', categorie: 'duree', peutChanger: true },
+        { libelle: 'CDD de 6 mois ou moins', valeur: '1 jour par semaine, au maximum 2 semaines', categorie: 'duree', peutChanger: true },
+        { libelle: 'Prévenance si le salarié rompt', valeur: '24 heures (moins de 8 jours de présence) ou 48 heures (8 jours et plus)', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "La période d'essai n'est pas obligatoire : elle existe seulement si le contrat la prévoit. Sa durée maximale dépend du type de contrat et de la catégorie, et la convention collective peut la raccourcir : vérifiez-la sur la page officielle."
     },
@@ -323,14 +323,7 @@ var LEXIQUE_FICHES = [
     id: 'primes', titre: 'Prime', titreDeTri: 'Prime', type: 'terme',
     univers: 'bulletin-salaire', registres: ['langage-rh'],
     variantesRecherche: ["prime de fin d'année", 'argent en plus sur la paie'],
-    corps: "Une prime est une somme versée en plus du salaire de base, liée à une occasion précise : une performance, un objectif atteint, une période de l'année, entre autres. Contrairement au salaire de base, son versement n'est pas systématique : elle peut varier ou disparaître d' à l'autre selon ce qui la déclenche.",
-    detailsAJour: {
-      verifieLe: '2026-10-29',
-      source: { nom: 'www.service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2301?lang=fr' },
-      lignes: [
-        { libelle: 'Prime de fin d’année', valeur: 'un mois', categorie: 'duree', peutChanger: true }
-      ]
-    },
+    corps: "Une prime est une somme versée en plus du salaire de base, liée à une occasion précise : une performance, un objectif atteint, une période de l'année, entre autres. Contrairement au salaire de base, son versement n'est pas systématique : elle peut varier ou disparaître d'un mois à l'autre selon ce qui la déclenche.",
     relations: [
       { ficheId: 'bulletin-salaire', type: 'voir-aussi' }
     ]
@@ -697,7 +690,14 @@ var LEXIQUE_FICHES = [
     id: 'cpf', titre: 'CPF', titreDeTri: 'CPF', type: 'terme',
     univers: 'formation', registres: ['langage-administratif'],
     variantesRecherche: ['compte personnel de formation', 'financer ma formation'],
-    corps: "Le CPF (compte personnel de formation) permet de financer une formation à partir d'un compte associé à chaque personne active, alimenté au fil de sa vie professionnelle. Seule une formation reconnue par l'État peut être financée par ce moyen : inscrite au RNCP ou au RS (répertoire spécifique), ou un autre dispositif éligible comme la VAE, un bilan de compétences ou certains permis de conduire. Depuis 2026, un plafond différent s'applique aussi selon ce qui est financé.",
+    corps: "Le CPF (compte personnel de formation) permet de financer une formation à partir d'un compte associé à chaque personne active, alimenté au fil de sa vie professionnelle. Seule une formation reconnue par l'État peut être financée par ce moyen : inscrite au RNCP ou au RS (répertoire spécifique), ou un autre dispositif éligible comme la VAE, un bilan de compétences ou certains permis de conduire. Un plafond différent s'applique aussi selon ce qui est financé.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr (fiche F10705)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
+      lignes: [
+        { libelle: 'Mise en place des plafonds selon ce qui est financé', valeur: 'depuis le 26 février 2026', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'rncp', type: 'voir-aussi' }, { ficheId: 'rs', type: 'voir-aussi' },
       { ficheId: 'abondement-cpf', type: 'voir-aussi' }
@@ -771,7 +771,19 @@ var LEXIQUE_FICHES = [
     id: 'arret-de-travail-indemnites-journalieres', titre: 'Arrêt de travail et indemnités journalières', titreDeTri: 'Arret de travail et indemnites journalieres',
     type: 'terme', univers: 'protection-sociale', registres: ['langage-administratif'],
     variantesRecherche: ['IJ', 'arrêt maladie', 'qui me paie pendant un arrêt de travail', 'carence arrêt maladie'],
-    corps: "Un arrêt de travail, prescrit par un médecin, suspend le contrat pendant une maladie ou un accident. Depuis le 1er septembre 2026, un décret plafonne sa durée : 31 jours pour un arrêt initial, 62 jours pour chaque prolongation, sauf si le médecin justifie d'aller au-delà. Pour les arrêts prescrits à partir du 15 octobre 2026, la durée maximale d'indemnisation passe de trois ans à un an pour certains arrêts de plus de six mois dont les soins ne sont pas pris en charge à 100 % ; les affections de longue durée prises en charge à 100 % gardent trois ans. Pendant cette période, la Sécurité sociale (CPAM ou MSA) verse des indemnités journalières (IJ), qui ne remplacent qu'une partie du salaire, après un délai de carence de quelques jours ; l'employeur peut compléter selon la convention collective ou l'ancienneté. Un arrêt qui se prolonge peut déboucher, selon la situation, sur une visite de reprise, un aménagement de poste, ou l'examen d'une pension d'invalidité si la capacité de travail reste durablement réduite.",
+    corps: "Un arrêt de travail, prescrit par un médecin, suspend le contrat pendant une maladie ou un accident. Depuis une date récente, un décret plafonne sa durée : un plafond pour un arrêt initial, un plafond plus long pour chaque prolongation, sauf si le médecin justifie d'aller au-delà. Depuis une date récente aussi, pour certains arrêts très longs dont les soins ne sont pas pris en charge intégralement, les indemnités journalières ne sont plus versées au-delà d'une durée limitée, plus courte qu'auparavant ; les affections prises en charge intégralement gardent la durée la plus longue. Pendant cette période, la Sécurité sociale (CPAM ou MSA) verse des indemnités journalières (IJ), qui ne remplacent qu'une partie du salaire, après un délai de carence de quelques jours ; l'employeur peut compléter selon la convention collective ou l'ancienneté. Un arrêt qui se prolonge peut déboucher, selon la situation, sur une visite de reprise, un aménagement de poste, ou l'examen d'une pension d'invalidité si la capacité de travail reste durablement réduite.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: "Service-Public et Légifrance : durée maximale d'indemnisation des arrêts longs", url: 'https://www.service-public.gouv.fr/particuliers/actualites/A19066' },
+      lignes: [
+        { libelle: "Plafond de durée d'un arrêt initial", valeur: '31 jours', categorie: 'duree', peutChanger: true },
+        { libelle: 'Plafond de durée de chaque prolongation', valeur: '62 jours', categorie: 'duree', peutChanger: true },
+        { libelle: 'Date du plafonnement de la durée des arrêts', valeur: 'depuis le 1er septembre 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Durée maximale des indemnités pour ces arrêts très longs (soins non pris en charge à 100 %)', valeur: 'un an (au lieu de trois ans)', categorie: 'duree', peutChanger: true },
+        { libelle: 'Durée maximale des indemnités, affection de longue durée prise en charge à 100 %', valeur: 'trois ans', categorie: 'duree', peutChanger: true },
+        { libelle: 'Date de la limitation à un an', valeur: 'pour les arrêts prescrits à partir du 15 octobre 2026 (et les arrêts en cours qui atteignent six mois après cette date)', categorie: 'date', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'medecine-travail', type: 'voir-aussi' },
       { ficheId: 'pension-invalidite', type: 'voir-aussi' },
@@ -782,7 +794,15 @@ var LEXIQUE_FICHES = [
     id: 'accident-travail-maladie-professionnelle', titre: 'Accident du travail et maladie professionnelle (AT/MP)', titreDeTri: 'Accident du travail et maladie professionnelle',
     type: 'terme', univers: 'sante-travail', registres: ['langage-administratif'],
     variantesRecherche: ['AT/MP', 'accident du travail', 'maladie professionnelle', 'accident de trajet'],
-    corps: "Un accident du travail (y compris sur le trajet domicile-travail) ou une maladie professionnelle reconnue suivent des règles plus protectrices qu'un arrêt de travail ordinaire : les soins sont pris en charge intégralement, les indemnités journalières sont plus élevées, et le licenciement est très encadré pendant tout l'arrêt. Pour un accident ou une maladie survenue à partir du 1er janvier 2027, ces indemnités journalières sont versées 4 ans maximum ; au-delà, l'incapacité est considérée comme permanente et un autre régime d'indemnisation prend le relais. Si des séquelles durables restent après la guérison, une rente peut être versée, dont le montant dépend du taux d'incapacité reconnu. Si l'employeur a commis une faute inexcusable (danger connu et non prévenu), une indemnisation complémentaire peut être demandée.",
+    corps: "Un accident du travail (y compris sur le trajet domicile-travail) ou une maladie professionnelle reconnue suivent des règles plus protectrices qu'un arrêt de travail ordinaire : les soins sont pris en charge intégralement, les indemnités journalières sont plus élevées, et le licenciement est très encadré pendant tout l'arrêt. Pour un accident ou une maladie survenue à partir d'une date récente, ces indemnités journalières sont versées pendant une durée maximale ; au-delà, l'incapacité est considérée comme permanente et un autre régime d'indemnisation prend le relais. Si des séquelles durables restent après la guérison, une rente peut être versée, dont le montant dépend du taux d'incapacité reconnu. Si l'employeur a commis une faute inexcusable (danger connu et non prévenu), une indemnisation complémentaire peut être demandée.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Légifrance (décret n° 2026-501 du 12 juin 2026)', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054245628' },
+      lignes: [
+        { libelle: "Date à partir de laquelle la durée maximale s'applique", valeur: 'à partir du 1er janvier 2027', categorie: 'date', peutChanger: true },
+        { libelle: 'Durée maximale des indemnités journalières', valeur: '4 ans', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'arret-de-travail-indemnites-journalieres', type: 'a-ne-pas-confondre' },
       { ficheId: 'medecine-travail', type: 'voir-aussi' },
@@ -848,9 +868,16 @@ var LEXIQUE_FICHES = [
   },
   {
     id: 'francetravail-missionlocale-capemploi', titre: 'France Travail, Mission Locale ou Cap Emploi ?', titreDeTri: 'France Travail, Mission Locale ou Cap Emploi',
-    type: 'notion', gabarit: 'comparatif', univers: 'structures-organismes', registres: [],
+    type: 'notion', gabarit: 'comparatif', univers: 'structures-organismes', registres: ['langage-administratif', 'langage-cip'],
     variantesRecherche: ['différence entre France Travail, Mission Locale et Cap Emploi', "quelle structure choisir pour l'emploi"],
-    corps: "Les trois accompagnent vers l'emploi, mais chacun avec un public ou un rôle différent. France Travail accompagne toute personne en recherche d'emploi, quel que soit son âge ou sa situation. La Mission Locale se concentre sur les jeunes de 16 à 25 ans, avec un accompagnement souvent plus large que la seule recherche d'emploi. Cap Emploi accompagne spécifiquement les personnes en situation de handicap. Une personne peut être suivie par plusieurs de ces structures en même temps, qui se coordonnent entre elles.",
+    corps: "Les trois accompagnent vers l'emploi, mais chacun avec un public ou un rôle différent. France Travail accompagne toute personne en recherche d'emploi, quel que soit son âge ou sa situation. La Mission Locale se concentre sur les jeunes, avec un accompagnement souvent plus large que la seule recherche d'emploi. Cap Emploi accompagne spécifiquement les personnes en situation de handicap. Une personne peut être suivie par plusieurs de ces structures en même temps, qui se coordonnent entre elles.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: "Annuaire de l'administration (service-public.gouv.fr)", url: 'https://lannuaire.service-public.gouv.fr/ile-de-france/paris/b7c5ef55-664f-4e16-90c3-87518a823b81' },
+      lignes: [
+        { libelle: 'Âge des jeunes suivis par la Mission Locale', valeur: 'de 16 à 25 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'france-travail', type: 'voir-aussi' }, { ficheId: 'mission-locale', type: 'voir-aussi' }, { ficheId: 'cap-emploi', type: 'voir-aussi' }
     ]
@@ -1018,20 +1045,20 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
-    id: 'cpf-plafonds-2026', titre: 'Les plafonds du CPF depuis 2026', titreDeTri: 'Plafonds du CPF depuis 2026', type: 'terme',
+    id: 'cpf-plafonds-2026', titre: 'Les plafonds du CPF', titreDeTri: 'Plafonds du CPF', type: 'terme',
     univers: 'formation', registres: ['langage-administratif'],
     variantesRecherche: ['plafond CPF 1500 euros', 'montant maximum CPF', 'le CPF ne couvre plus tout'],
-    corps: "Depuis un décret entré en vigueur le 26 février 2026, l'utilisation du CPF est plafonnée selon ce qui est financé : 1 500 € pour une certification du RS (répertoire spécifique), sauf la certification CléA qui n'est pas concernée ; 1 600 € pour un bilan de compétences, si aucun n'a déjà été financé par le CPF au cours des 5 dernières années ; 900 € pour la préparation aux permis de conduire légers (A1, A2, B, B1, BE). Les formations inscrites au RNCP ne sont soumises à aucun de ces plafonds. Au-delà du plafond, la personne elle-même ou un autre financeur (AIF, Région...) peut compléter la différence.",
+    corps: "Depuis un décret récent, l'utilisation du CPF est plafonnée selon ce qui est financé : les certifications du répertoire spécifique (sauf la certification CléA, qui n'est pas concernée), le bilan de compétences et la préparation aux permis de conduire légers ont chacun un plafond. Les formations inscrites au RNCP ne sont soumises à aucun de ces plafonds. Au-delà du plafond, la personne elle-même ou un autre financeur (AIF, Région...) peut compléter la différence.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
-      source: { nom: "Service-Public.fr, « Compte personnel de formation (CPF) » (page vérifiée le 27 juin 2026)", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
+      verifieLe: '2026-12-02',
+      source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
       lignes: [
-        { libelle: "Certification du répertoire spécifique (hors CléA)", valeur: "1 500 € au maximum", categorie: 'montant', peutChanger: true },
-        { libelle: "Bilan de compétences", valeur: "1 600 € au maximum", categorie: 'montant', peutChanger: true },
-        { libelle: "Permis de conduire du groupe léger (A1, A2, B, B1, BE)", valeur: "900 € au maximum", categorie: 'montant', peutChanger: true },
-        { libelle: "Participation forfaitaire à la charge du titulaire", valeur: "150 €, revalorisée chaque 1er janvier", categorie: 'montant', peutChanger: true }
-      ],
-      phraseGenerale: "Le CPF est plafonné pour certaines formations, et une participation reste à la charge de la personne. Les montants sont revus régulièrement : vérifiez-les sur la page officielle."
+        { libelle: 'Plafond pour une certification du répertoire spécifique (hors CléA)', valeur: '1 500 €', categorie: 'montant', peutChanger: true },
+        { libelle: "Plafond pour un bilan de compétences (si aucun n'a déjà été financé par le CPF au cours des 5 dernières années)", valeur: '1 600 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond pour la préparation aux permis de conduire légers (A1, A2, B, B1, BE)', valeur: '900 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Formations inscrites au RNCP', valeur: 'pas concernées : seules ces trois catégories sont plafonnées', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Entrée en vigueur du décret', valeur: '26 février 2026', categorie: 'date', peutChanger: false }
+      ]
     },
     relations: [
       { ficheId: 'cpf', type: 'voir-aussi' }, { ficheId: 'rs', type: 'voir-aussi' },
@@ -1302,7 +1329,14 @@ var LEXIQUE_FICHES = [
     id: 'abandon-de-poste', titre: 'Abandon de poste', titreDeTri: 'Abandon de poste', type: 'terme',
     univers: 'droit-travail', registres: ['langage-juridique', 'langage-france-travail'],
     variantesRecherche: ['quitter son travail sans prévenir', 'ne plus se présenter au travail', 'présomption de démission'],
-    corps: "Un abandon de poste, c'est ne plus se présenter au travail sans justification ni accord de l'employeur. Depuis une réforme de 2023, l'employeur peut mettre la personne en demeure de reprendre son poste ou d'expliquer son absence ; sans réponse dans le délai fixé, elle est présumée démissionnaire, ce qui ferme en principe le droit à l'allocation chômage. Cette présomption peut être contestée devant le conseil de prud'hommes, notamment si l'abandon fait suite à un manquement grave de l'employeur (harcèlement, salaire impayé...). Ce n'est jamais une façon sûre de quitter un emploi rapidement.",
+    corps: "Un abandon de poste, c'est ne plus se présenter au travail sans justification ni accord de l'employeur. Depuis une réforme récente, l'employeur peut mettre la personne en demeure de reprendre son poste ou d'expliquer son absence ; sans réponse dans le délai fixé, elle est présumée démissionnaire, ce qui ferme en principe le droit à l'allocation chômage. Cette présomption peut être contestée devant le conseil de prud'hommes, notamment si l'abandon fait suite à un manquement grave de l'employeur (harcèlement, salaire impayé...). Ce n'est jamais une façon sûre de quitter un emploi rapidement.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, actualité sur la présomption de démission (A16525)', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A16525' },
+      lignes: [
+        { libelle: 'Réforme de la présomption de démission', valeur: 'loi du 21 décembre 2022, décret du 17 avril 2023', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'demission-legitime', type: 'voir-aussi' },
       { ficheId: 'are', type: 'voir-aussi' },
@@ -1315,12 +1349,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["partir à l'amiable", "rupture à l'amiable", 'départ négocié', "quitter son emploi d'un commun accord"],
     corps: "Une rupture conventionnelle est une fin de contrat de travail décidée d'un commun accord entre l'employeur et le salarié, formalisée par une convention signée des deux parties. Elle se distingue à la fois du licenciement et de la démission, chacun décidé par une seule des deux parties.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Rupture conventionnelle d'un CDI » (fiche vérifiée le 26 juin 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19030" },
+      verifieLe: '2026-12-02',
+      source: { nom: "Service-Public.fr, « Rupture conventionnelle d'un CDI » (fiche vérifiée le 26 juin 2026)", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F19030' },
       lignes: [
-        { libelle: "Délai de rétractation", valeur: "15 jours calendaires après la signature de la convention", categorie: 'duree', peutChanger: true },
-        { libelle: "Délai d'instruction de la demande d'homologation", valeur: "15 jours ouvrables, sans réponse la convention est homologuée", categorie: 'duree', peutChanger: true },
-        { libelle: "Indemnité spécifique", valeur: "au moins égale à l'indemnité légale de licenciement", categorie: 'montant', peutChanger: true }
+        { libelle: 'Délai de rétractation', valeur: '15 jours calendaires après la signature de la convention', categorie: 'duree', peutChanger: true },
+        { libelle: "Délai d'instruction de la demande d'homologation", valeur: '15 jours ouvrables, sans réponse la convention est homologuée', categorie: 'duree', peutChanger: true },
+        { libelle: 'Indemnité spécifique', valeur: "au moins égale à l'indemnité légale de licenciement", categorie: 'montant', peutChanger: true }
       ],
       phraseGenerale: "La rupture conventionnelle se signe à deux, puis laisse un délai pour se rétracter et un délai pour l'homologation. Les délais et le montant de l'indemnité dépendent de la situation : vérifiez-les sur la page officielle."
     },
@@ -1412,11 +1446,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['ZRR', 'zone de revitalisation rurale', 'ZFRR', 'aides zone rurale fragile'],
     corps: "Une zone France Ruralités Revitalisation (FRR, ou ZFRR) est une commune rurale classée fragile par l'État, ce qui ouvre des avantages fiscaux et sociaux (exonération de cotisations patronales, d'impôt sur les bénéfices, de cotisation foncière des entreprises) aux entreprises installées sur place, avec un niveau renforcé (FRR+) pour les communes les plus isolées. Ce zonage coexiste avec l'ancien zonage des zones de revitalisation rurale (ZRR) : les communes classées en ZRR au 30 juin 2024 bénéficient des effets du classement en FRR, et la loi de finances pour 2026 prolonge cette mesure jusqu'au 31 décembre 2029, au lieu du 31 décembre 2027. Cette loi élargit aussi les exonérations aux activités sédentaires. Pour un employeur, la question est de savoir si sa commune figure sur la liste officielle, fixée par arrêté. Utile aussi pour situer les difficultés propres à un territoire rural, à côté des QPV qui concernent les quartiers urbains.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.fr, actualité « Territoires ruraux (ZFRR, ZRR) et activités sédentaires : les nouveautés 2026 » (24 février 2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18076" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.fr, actualité « Territoires ruraux (ZFRR, ZRR) et activités sédentaires : les nouveautés 2026 » (24 février 2026)', url: 'https://entreprendre.service-public.gouv.fr/actualites/A18076' },
       lignes: [
-        { libelle: 'Maintien des communes classées en ZRR', valeur: 'jusqu\'au 31 décembre 2029', categorie: 'date', peutChanger: true },
-        { libelle: 'Chiffre d\'affaires réalisable hors zone', valeur: 'au plus 25 %', categorie: 'pourcent', peutChanger: true }
+        { libelle: 'Maintien des communes classées en ZRR', valeur: "jusqu'au 31 décembre 2029", categorie: 'date', peutChanger: true },
+        { libelle: "Chiffre d'affaires réalisable hors zone", valeur: 'au plus 25 %', categorie: 'pourcent', peutChanger: true }
       ],
       phraseGenerale: "Une zone France Ruralités Revitalisation est une commune rurale classée fragile par l'État, ce qui ouvre des avantages fiscaux et sociaux aux entreprises installées sur place. Ce zonage coexiste avec l'ancien zonage des zones de revitalisation rurale, dont les communes gardent un temps les effets de leur classement. Les listes de communes et les dates de maintien peuvent changer : consultez la source officielle pour les informations à jour."
     },
@@ -1429,7 +1463,16 @@ var LEXIQUE_FICHES = [
     id: 'emploi-franc', titre: 'Emploi franc (dispositif arrêté)', titreDeTri: 'Emploi franc',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-france-travail', 'langage-administratif'],
     variantesRecherche: ['aide embauche QPV', 'prime employeur quartier prioritaire'],
-    corps: "L'emploi franc était une aide financière versée à une entreprise qui embauchait, en CDI ou en CDD d'au moins six mois, une personne résidant en QPV. Le dispositif a pris fin le 31 décembre 2024 et n'a pas été reconduit : aucune embauche à partir de 2025 n'y ouvre droit. Les entreprises qui avaient embauché avant cette date continuent de toucher l'aide pour la durée restante. Le terme peut encore apparaître dans un contrat plus ancien, ou revenir si le dispositif était un jour relancé.",
+    corps: "L'emploi franc était une aide financière versée à une entreprise qui embauchait, en CDI ou en CDD d'une certaine durée, une personne résidant en QPV. Le dispositif a pris fin et n'a pas été reconduit : aucune embauche récente n'y ouvre droit. Les entreprises qui avaient embauché avant cette date continuent de toucher l'aide pour la durée restante. Le terme peut encore apparaître dans un contrat plus ancien, ou revenir si le dispositif était un jour relancé.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr (fiche F34547) ; durée des CDD : France Travail, page « Recruteurs : profitez de l’opportunité des emplois francs »', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F34547' },
+      lignes: [
+        { libelle: 'Fin du dispositif', valeur: '31 décembre 2024', categorie: 'date', peutChanger: false },
+        { libelle: "Embauches ouvrant droit à l'aide", valeur: 'aucune à partir de 2025', categorie: 'date', peutChanger: false },
+        { libelle: "CDD concernés avant l'arrêt", valeur: "CDD d'au moins six mois", categorie: 'duree', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'qpv', type: 'voir-aussi' },
       { ficheId: 'clause-sociale', type: 'voir-aussi' }
@@ -1467,7 +1510,17 @@ var LEXIQUE_FICHES = [
     id: 'acre', titre: "ACRE (aide à la création ou reprise d'entreprise)", titreDeTri: 'ACRE aide a la creation ou reprise d entreprise',
     type: 'terme', univers: 'entrepreneuriat-independance', registres: ['langage-administratif'],
     variantesRecherche: ["aide création d'entreprise", 'exonération cotisations première année', 'aide reprise entreprise'],
-    corps: "L'ACRE réduit les cotisations sociales pendant les douze premiers mois d'une entreprise, en micro-entreprise comme en société. Depuis 2026, elle n'est plus automatique : elle est réservée à certains publics (demandeurs d'emploi, bénéficiaires du RSA ou de l'ASS, jeunes de 18 à 25 ans, personnes qui créent en quartier prioritaire de la politique de la ville, entre autres) et se demande auprès de l'Urssaf, en général dans les 45 jours qui suivent la création ou la reprise. Elle ne peut pas être redemandée avant plusieurs années si on en a déjà bénéficié.",
+    corps: "L'ACRE réduit les cotisations sociales pendant les premiers mois d'une entreprise, en micro-entreprise comme en société. Elle n'est plus automatique : elle est réservée à certains publics (demandeurs d'emploi, bénéficiaires du RSA ou de l'ASS, jeunes, personnes qui créent en quartier prioritaire de la politique de la ville, entre autres) et se demande auprès de l'Urssaf, en général dans un délai court qui suit la création ou la reprise. Elle ne peut pas être redemandée avant plusieurs années si on en a déjà bénéficié.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Urssaf', url: 'https://www.urssaf.fr/accueil/actualites/acre-nouvelles-regles-demarches.html' },
+      lignes: [
+        { libelle: 'Durée de la réduction des cotisations', valeur: "12 mois, ou jusqu'à la fin du troisième trimestre civil suivant le début d'activité pour un micro-entrepreneur", categorie: 'duree', peutChanger: true },
+        { libelle: 'Jeunes concernés', valeur: 'de 18 à 25 ans (29 ans si handicap reconnu), ou moins de 30 ans sans allocation chômage', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Délai pour la demander', valeur: "60 jours au plus après le début de l'activité", categorie: 'duree', peutChanger: true },
+        { libelle: "Fin de l'attribution automatique", valeur: 'depuis le 1er janvier 2026', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'auto-entrepreneur', type: 'voir-aussi' },
       { ficheId: 'qpv', type: 'voir-aussi' },
@@ -1770,7 +1823,15 @@ var LEXIQUE_FICHES = [
     id: 'aide-a-la-mobilite', titre: 'Aide à la mobilité', titreDeTri: 'Aide a la mobilite', type: 'terme',
     univers: 'accompagnement-insertion', registres: ['langage-cip'],
     variantesRecherche: ['aide au permis', 'permis de conduire', 'frais de deplacement', 'se deplacer pour un emploi'],
-    corps: "L'aide à la mobilité de France Travail peut prendre en charge une partie des frais de déplacement, de repas ou d'hébergement liés à une recherche d'emploi, une reprise de travail ou une formation éloignée (plus de 60 km ou 2 heures aller-retour du domicile). Elle s'adresse surtout aux personnes inscrites et non indemnisées, ou faiblement indemnisées. Elle ne finance pas le permis de conduire : l'aide au permis B versée par France Travail a pris fin le 1er avril 2026. Pour le permis, d'autres pistes existent : aides du conseil régional, financement par le CPF, auto-écoles sociales et solidaires. En parler à son conseiller ou à un travailleur social permet de voir ce qui est possible.",
+    corps: "L'aide à la mobilité de France Travail peut prendre en charge une partie des frais de déplacement, de repas ou d'hébergement liés à une recherche d'emploi, une reprise de travail ou une formation éloignée du domicile. Elle s'adresse surtout aux personnes inscrites et non indemnisées, ou faiblement indemnisées. Elle ne finance pas le permis de conduire. Pour le permis, d'autres pistes existent : aides du conseil régional, financement par le CPF, auto-écoles sociales et solidaires. En parler à son conseiller ou à un travailleur social permet de voir ce qui est possible.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'France Travail, page « Aide à la mobilité pour une formation »', url: 'https://www.francetravail.fr/candidat/en-formation/les-dispositifs/jentre-en-formation---laide-au-d.html' },
+      lignes: [
+        { libelle: 'Éloignement minimal du domicile', valeur: 'plus de 60 km ou 2 heures aller-retour', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Aide au permis B de France Travail', valeur: 'terminée le 1er avril 2026', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'frein-emploi', type: 'voir-aussi' },
       { ficheId: 'aide-carburant-grands-rouleurs', type: 'voir-aussi' }
@@ -1780,17 +1841,17 @@ var LEXIQUE_FICHES = [
     id: 'aide-carburant-grands-rouleurs', titre: 'Aide carburant « grands rouleurs »', titreDeTri: 'Aide carburant grands rouleurs', type: 'terme',
     univers: 'mobilite-budget', registres: ['langage-administratif'],
     variantesRecherche: ['aide 100 euros carburant', 'grand rouleur', 'aide trajet domicile travail voiture'],
-    corps: "Une aide de 100 € existe pour les personnes qui utilisent beaucoup leur véhicule pour se rendre au travail : au moins 15 km par trajet domicile-travail, ou au moins 8 000 km par an pour un motif professionnel. Elle est réservée aux foyers sous un plafond de ressources et suppose d'avoir résidé fiscalement en France l'année de référence. La demande, à faire en ligne, a une fenêtre limitée dans le temps, régulièrement prolongée : mieux vaut vérifier la date limite en cours plutôt que de se fier à une date déjà passée.",
+    corps: "Une aide existe pour les personnes qui utilisent beaucoup leur véhicule pour se rendre au travail. Elle est réservée aux foyers sous un plafond de ressources et suppose d'être domicilié fiscalement en France. Les personnes qui l'ont déjà reçue la reçoivent de nouveau automatiquement ; les autres la demandent en ligne sur impots.gouv.fr. La demande a une fenêtre limitée dans le temps, régulièrement prolongée : mieux vaut vérifier la date limite en cours plutôt que de se fier à une date déjà passée.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
-      source: { nom: "impots.gouv.fr, « Extension de l'aide de 100 € pour les travailleurs grands rouleurs » (page du 1er octobre 2026, modifiée le 27 octobre 2026)", url: 'https://www.impots.gouv.fr/actualite/extension-de-laide-de-100-eu-pour-les-travailleurs-grands-rouleurs' },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-Public : aide « grands rouleurs »', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18903' },
       lignes: [
-        { libelle: "Montant", valeur: "100 € par période", categorie: 'montant', peutChanger: true },
-        { libelle: "Périodes concernées", valeur: "du 1er avril au 30 septembre 2026, puis du 1er octobre au 31 décembre 2026 (une seule fois par véhicule pour la seconde période)", categorie: 'date', peutChanger: true },
-        { libelle: "Plafond de ressources", valeur: "22 770 € de revenu fiscal de référence par part, d'après les revenus de 2024", categorie: 'seuil', peutChanger: true },
-        { libelle: "Distance", valeur: "au moins 15 km par trajet domicile-travail, ou plus de 8 000 km par an pour l'activité professionnelle", categorie: 'seuil', peutChanger: true }
-      ],
-      phraseGenerale: "Cette aide dépend d'un plafond de ressources et d'une distance parcourue. Les dates et le plafond changent d'une période à l'autre : vérifiez-les sur le site des impôts."
+        { libelle: "Montant de l'aide", valeur: '100 € pour octobre à décembre 2026 (50 € auparavant)', categorie: 'montant', peutChanger: true },
+        { libelle: 'Revenu fiscal de référence par part (année 2024)', valeur: '22 770 € au plus (16 880 € auparavant)', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Distance domicile-travail', valeur: 'au moins 15 km par trajet', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Ou kilométrage professionnel', valeur: 'au moins 8 000 km par an', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Date limite de la demande', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true }
+      ]
     },
     relations: [
       { ficheId: 'aide-a-la-mobilite', type: 'voir-aussi' },
@@ -1801,7 +1862,14 @@ var LEXIQUE_FICHES = [
     id: 'surendettement', titre: 'Surendettement', titreDeTri: 'Surendettement', type: 'terme',
     univers: 'accompagnement-insertion', registres: ['langage-cip'],
     variantesRecherche: ['dossier de surendettement', 'banque de france', 'trop de dettes', 'retablissement personnel'],
-    corps: "Le surendettement, c'est quand une personne ne peut plus faire face à ses dettes (crédits, loyers en retard, factures) malgré ses efforts. On peut déposer un dossier de surendettement à la Banque de France, en ligne, par courrier ou en agence : c'est un service public et c'est gratuit. Une commission examine la situation, en général en cinq à six semaines, puis propose une solution : délais de paiement, réaménagement des dettes, ou effacement quand la situation est trop bloquée. Un travailleur social (CCAS, Maison des solidarités) peut aider à constituer le dossier.",
+    corps: "Le surendettement, c'est quand une personne ne peut plus faire face à ses dettes (crédits, loyers en retard, factures) malgré ses efforts. On peut déposer un dossier de surendettement à la Banque de France, en ligne, par courrier ou en agence : c'est un service public et c'est gratuit. Une commission examine la situation, en quelques semaines, puis propose une solution : délais de paiement, réaménagement des dettes, ou effacement quand la situation est trop bloquée. Un travailleur social (CCAS, Maison des solidarités) peut aider à constituer le dossier.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Banque de France', url: 'https://www.banque-france.fr' },
+      lignes: [
+        { libelle: "Délai habituel d'examen par la commission", valeur: 'en général cinq à six semaines', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'assistante-sociale', type: 'voir-aussi' },
       { ficheId: 'frein-emploi', type: 'voir-aussi' },
@@ -1809,10 +1877,19 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
-    id: 'credit-conso-nouvelles-regles-2026', titre: 'De nouvelles règles pour le crédit à la consommation (2026)', titreDeTri: 'Nouvelles regles credit a la consommation 2026', type: 'terme',
+    id: 'credit-conso-nouvelles-regles-2026', titre: 'De nouvelles règles pour le crédit à la consommation', titreDeTri: 'Nouvelles regles credit a la consommation', type: 'terme',
     univers: 'mobilite-budget', registres: ['langage-administratif', 'langage-juridique'],
     variantesRecherche: ['crédit à la consommation nouvelles règles', 'prévention du surendettement crédit', 'mini-crédit encadré'],
-    corps: "À partir du 20 novembre 2026, les règles de protection sur le crédit à la consommation s'étendent à des crédits jusque-là moins encadrés : crédits sans frais ni intérêts, crédits de moins de 200 €, crédits très courts (moins de 3 mois) et locations avec option d'achat. Les publicités devront afficher un avertissement sur le coût du crédit et ne plus mettre en avant la facilité d'y accéder. L'objectif est de prévenir le surendettement, notamment celui qui vient de petits crédits répétés qui s'accumulent sans qu'on s'en rende compte.",
+    corps: "Les règles de protection sur le crédit à la consommation s'étendent à des crédits jusque-là moins encadrés : crédits sans frais ni intérêts, petits crédits, crédits très courts et locations avec option d'achat. Les publicités doivent désormais afficher un avertissement sur le coût du crédit et ne plus mettre en avant la facilité d'y accéder. L'objectif est de prévenir le surendettement, notamment celui qui vient de petits crédits répétés qui s'accumulent sans qu'on s'en rende compte.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18451' },
+      lignes: [
+        { libelle: 'Entrée en vigueur des nouvelles règles', valeur: '20 novembre 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Petits crédits concernés', valeur: 'moins de 200 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Crédits très courts concernés', valeur: 'moins de 3 mois', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'surendettement', type: 'voir-aussi' },
       { ficheId: 'reste-a-vivre', type: 'voir-aussi' }
@@ -1822,7 +1899,16 @@ var LEXIQUE_FICHES = [
     id: 'aides-garde-enfants', titre: "Aides à la garde d'enfants", titreDeTri: 'Aides a la garde d enfants', type: 'terme',
     univers: 'accompagnement-insertion', registres: ['langage-cip'],
     variantesRecherche: ['AGEPI', 'aide a la garde d enfants', 'faire garder mon enfant', 'complement mode de garde'],
-    corps: "L'AGE (Aide à la Garde d'Enfants) de France Travail aide à payer la garde d'un ou plusieurs enfants de moins de 12 ans au moment d'une reprise d'emploi ou d'une entrée en formation. Depuis 2024, elle a remplacé l'AGEPI et n'est plus réservée aux parents seuls : toutes les familles concernées peuvent la demander. C'est une somme forfaitaire, qui varie selon le nombre d'enfants et le nombre d'heures ; elle se demande depuis l'espace personnel France Travail, dans le mois qui suit la reprise ou l'entrée en formation. La CAF propose aussi un complément pour le mode de garde, et les crèches appliquent des tarifs adaptés aux revenus.",
+    corps: "L'AGE (Aide à la Garde d'Enfants) de France Travail aide à payer la garde d'un ou plusieurs enfants au moment d'une reprise d'emploi ou d'une entrée en formation. Elle a remplacé l'AGEPI et n'est plus réservée aux parents seuls : toutes les familles concernées peuvent la demander. C'est une somme forfaitaire, qui varie selon le nombre d'enfants et le nombre d'heures ; elle se demande depuis l'espace personnel France Travail. La CAF propose aussi un complément pour le mode de garde, et les crèches appliquent des tarifs adaptés aux revenus.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'France Travail', url: 'https://www.francetravail.fr/candidat/vos-recherches/les-aides-financieres/reprise-demploi---laide-a-la-gar.html' },
+      lignes: [
+        { libelle: 'Âge des enfants concernés', valeur: 'moins de 12 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Délai pour la demander', valeur: "au plus tard dans les 3 mois qui suivent la reprise ou l'entrée en formation", categorie: 'duree', peutChanger: true },
+        { libelle: "Remplacement de l'AGEPI", valeur: 'depuis le 1er mai 2024', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'caf', type: 'voir-aussi' },
       { ficheId: 'frein-emploi', type: 'voir-aussi' },
@@ -1844,7 +1930,15 @@ var LEXIQUE_FICHES = [
     id: 'proche-aidant', titre: 'Proche aidant : congé et allocation (AJPA)', titreDeTri: 'Proche aidant conge et allocation AJPA',
     type: 'terme', univers: 'protection-sociale', registres: ['langage-administratif'],
     variantesRecherche: ['congé de proche aidant', 'AJPA', 'aider un parent malade en travaillant', 'accompagner un proche dépendant'],
-    corps: "Le congé de proche aidant permet de suspendre ou réduire son activité pour accompagner un proche en perte d'autonomie ou en situation de handicap (conjoint, parent, enfant, ou une personne avec qui existent des liens étroits et stables). Pendant ce congé, l'allocation journalière du proche aidant (AJPA), versée par la CAF ou la MSA, compense en partie la perte de revenu, dans la limite de 66 jours par personne aidée ; ce plafond peut être repris pour accompagner jusqu'à quatre proches différents au cours d'une carrière. Le contrat de travail est suspendu, jamais rompu : le poste est retrouvé à la fin du congé.",
+    corps: "Le congé de proche aidant permet de suspendre ou réduire son activité pour accompagner un proche en perte d'autonomie ou en situation de handicap (conjoint, parent, enfant, ou une personne avec qui existent des liens étroits et stables). Pendant ce congé, l'allocation journalière du proche aidant (AJPA), versée par la CAF ou la MSA, compense en partie la perte de revenu. Le contrat de travail est suspendu, jamais rompu : le poste est retrouvé à la fin du congé.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'CAF', url: 'https://www.caf.fr/allocataires/actualites/actualites-nationales/aider-plus-et-plus-longtemps-grace-l-allocation-du-proche-aidant' },
+      lignes: [
+        { libelle: "Plafond de l'allocation", valeur: '66 jours par personne aidée', categorie: 'duree', peutChanger: true },
+        { libelle: 'Reprise du plafond', valeur: "jusqu'à quatre proches différents au cours d'une carrière", categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'frein-emploi', type: 'voir-aussi' },
       { ficheId: 'mdph', type: 'voir-aussi' },
@@ -1855,7 +1949,14 @@ var LEXIQUE_FICHES = [
     id: 'conge-maternite-paternite', titre: 'Congés maternité et paternité : protection de l’emploi', titreDeTri: 'Conges maternite et paternite protection de l emploi',
     type: 'terme', univers: 'droit-travail', registres: ['langage-juridique', 'langage-administratif'],
     variantesRecherche: ['grossesse et licenciement', 'protection grossesse travail', 'reprendre son poste après un congé maternité', 'congé paternité droits'],
-    corps: "Pendant toute la grossesse et pendant les dix semaines qui suivent le retour de congé maternité, un licenciement est en principe nul, sans que la salariée ait à prouver un lien avec sa grossesse ; elle peut demander sa réintégration. Le congé paternité bénéficie d'une protection proche : l'employeur ne peut pas licencier pendant ce congé, sauf faute grave ou motif étranger à la naissance. Dans les deux cas, la personne retrouve son emploi ou un poste équivalent, avec au moins la même rémunération, à son retour.",
+    corps: "Pendant toute la grossesse et pendant une période qui suit le retour de congé maternité, un licenciement est en principe nul, sans que la salariée ait à prouver un lien avec sa grossesse ; elle peut demander sa réintégration. Le congé paternité bénéficie d'une protection proche : l'employeur ne peut pas licencier pendant ce congé, sauf faute grave ou motif étranger à la naissance. Dans les deux cas, la personne retrouve son emploi ou un poste équivalent, avec au moins la même rémunération, à son retour.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2265' },
+      lignes: [
+        { libelle: 'Protection après le retour de congé maternité', valeur: 'dix semaines', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'discrimination-embauche', type: 'voir-aussi' },
       { ficheId: 'aides-garde-enfants', type: 'voir-aussi' },
@@ -1903,7 +2004,14 @@ var LEXIQUE_FICHES = [
     id: 'mobilite-internationale', titre: 'Mobilité internationale', titreDeTri: 'Mobilite internationale', type: 'terme',
     univers: 'dispositifs', registres: ['langage-cip'],
     variantesRecherche: ['partir a l etranger', 'travailler a l etranger', 'erasmus', 'stage etranger'],
-    corps: "La mobilité internationale regroupe les dispositifs pour se former, faire un stage ou travailler dans un autre pays. Erasmus+ finance des périodes de formation ou de stage à l'étranger, y compris pour des demandeurs d'emploi et des apprentis, en prenant en charge une partie des frais. Le Corps européen de solidarité propose des missions de volontariat aux 18-30 ans. Le réseau EURES rassemble les offres d'emploi et les informations pays par pays en Europe. Une Mission Locale peut aider à monter une convention de stage à l'étranger.",
+    corps: "La mobilité internationale regroupe les dispositifs pour se former, faire un stage ou travailler dans un autre pays. Erasmus+ finance des périodes de formation ou de stage à l'étranger, y compris pour des demandeurs d'emploi et des apprentis, en prenant en charge une partie des frais. Le Corps européen de solidarité propose des missions de volontariat à des jeunes. Le réseau EURES rassemble les offres d'emploi et les informations pays par pays en Europe. Une Mission Locale peut aider à monter une convention de stage à l'étranger.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F119' },
+      lignes: [
+        { libelle: 'Âge pour le Corps européen de solidarité', valeur: '18-30 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'stage', type: 'voir-aussi' },
       { ficheId: 'alternance', type: 'voir-aussi' }
@@ -1981,7 +2089,14 @@ var LEXIQUE_FICHES = [
     id: 'travail-de-nuit', titre: 'Travail de nuit', titreDeTri: 'Travail de nuit', type: 'terme',
     univers: 'conditions-travail', registres: ['langage-rh', 'langage-juridique'],
     variantesRecherche: ['horaires de nuit', 'poste de nuit'],
-    corps: "Le travail de nuit désigne une activité exercée sur une plage horaire nocturne définie par la loi ou un accord d'entreprise, généralement une partie de la période comprise entre 21h et 6h. Il concerne certains secteurs par nature (santé, sécurité, industrie continue) et ouvre droit à des contreparties spécifiques, comme un repos compensateur ou une majoration de salaire, dont le détail dépend de chaque entreprise ou convention collective.",
+    corps: "Le travail de nuit désigne une activité exercée sur une plage horaire nocturne définie par la loi ou un accord d'entreprise, généralement une partie de la période de nuit. Il concerne certains secteurs par nature (santé, sécurité, industrie continue) et ouvre droit à des contreparties spécifiques, comme un repos compensateur ou une majoration de salaire, dont le détail dépend de chaque entreprise ou convention collective.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Code du travail numérique', url: 'https://code.travail.gouv.fr/code-du-travail/l3122-20' },
+      lignes: [
+        { libelle: 'Période habituelle de nuit', valeur: 'entre 21h et 6h', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'astreintes', type: 'voir-aussi' }, { ficheId: 'convention-collective', type: 'voir-aussi' }, { ficheId: 'compte-professionnel-de-prevention', type: 'voir-aussi' }
     ]
@@ -2065,7 +2180,14 @@ var LEXIQUE_FICHES = [
     id: 'erip', titre: 'ERIP', titreDeTri: 'ERIP', type: 'terme',
     univers: 'structures-organismes', registres: ['langage-administratif'],
     variantesRecherche: ["espace régional d'information de proximité", 'espace métiers', "où me renseigner sur les métiers et la formation"],
-    corps: "Un ERIP (espace régional d'information de proximité) est un lieu d'accueil du réseau mis en place par la Région Nouvelle-Aquitaine. On peut y venir librement et gratuitement, à tout âge et quelle que soit sa situation, pour s'informer sur les métiers, la formation, la recherche d'emploi, la VAE ou la création d'entreprise, et être orienté vers le bon interlocuteur. Chaque ERIP est porté par une structure locale, souvent une mission locale, une maison de l'emploi ou un organisme de formation. Le réseau existe depuis 2020 : il a réuni sous un même nom des réseaux plus anciens, comme l'Espace métiers Aquitaine.",
+    corps: "Un ERIP (espace régional d'information de proximité) est un lieu d'accueil du réseau mis en place par la Région Nouvelle-Aquitaine. On peut y venir librement et gratuitement, à tout âge et quelle que soit sa situation, pour s'informer sur les métiers, la formation, la recherche d'emploi, la VAE ou la création d'entreprise, et être orienté vers le bon interlocuteur. Chaque ERIP est porté par une structure locale, souvent une mission locale, une maison de l'emploi ou un organisme de formation. Le réseau existe depuis plusieurs années : il a réuni sous un même nom des réseaux plus anciens, comme l'Espace métiers Aquitaine.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Région Nouvelle-Aquitaine, page « ERIP, points d’information et de conseil »', url: 'https://www.nouvelle-aquitaine.fr/les-actions/economie-et-emploi/formation-professionnelle-et-emploi/erip-points-informations-et-conseils' },
+      lignes: [
+        { libelle: 'Création du réseau ERIP', valeur: 'depuis 2020', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'mission-locale', type: 'voir-aussi' }, { ficheId: 'cep', type: 'voir-aussi' }, { ficheId: 'vae', type: 'voir-aussi' }
     ]
@@ -2083,7 +2205,14 @@ var LEXIQUE_FICHES = [
     id: 'bprea', titre: 'BPREA', titreDeTri: 'BPREA', type: 'terme',
     univers: 'formation', registres: ['langage-administratif'],
     variantesRecherche: ["brevet professionnel responsable d'entreprise agricole", 'capacité professionnelle agricole', "se reconvertir dans l'agriculture"],
-    corps: "Le BPREA (brevet professionnel responsable d'entreprise agricole) est un diplôme de niveau bac, en formation continue, souvent en un an, en centre ou à distance. Il forme des chefs d'exploitation : conduite des productions, gestion, commercialisation. Il s'obtient bloc par bloc. C'est la voie la plus courante pour une reconversion vers l'agriculture, car il donne la capacité professionnelle agricole, exigée pour s'installer avec les aides publiques.",
+    corps: "Le BPREA (brevet professionnel responsable d'entreprise agricole) est un diplôme de niveau bac, en formation continue, en centre ou à distance. Il forme des chefs d'exploitation : conduite des productions, gestion, commercialisation. Il s'obtient bloc par bloc. C'est la voie la plus courante pour une reconversion vers l'agriculture, car il donne la capacité professionnelle agricole, exigée pour s'installer avec les aides publiques.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Onisep', url: 'https://www.onisep.fr/ressources/univers-formation/formations/lycees/bp-responsable-d-entreprise-agricole' },
+      lignes: [
+        { libelle: 'Durée habituelle de la formation', valeur: 'de un à deux ans selon la voie', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'pait', type: 'voir-aussi' }, { ficheId: 'dnja', type: 'voir-aussi' }, { ficheId: 'reconversion', type: 'voir-aussi' }
     ]
@@ -2092,16 +2221,33 @@ var LEXIQUE_FICHES = [
     id: 'dnja', titre: 'DNJA (ex-DJA)', titreDeTri: 'DNJA', type: 'terme',
     univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ['dotation nouveaux et jeunes agriculteurs', 'dotation jeune agriculteur', "aide à l'installation en agriculture"],
-    corps: "La DNJA (dotation nouveaux et jeunes agriculteurs) est une aide versée en capital au moment de l'installation en agriculture, cofinancée par la Région et l'Europe. En Nouvelle-Aquitaine, depuis 2023, elle a remplacé la DJA (dotation jeune agriculteur) et l'ouvre plus largement : de 18 à 55 ans, avec un diplôme agricole ou une expérience équivalente. Son montant dépend de la zone et du projet. La demande passe par le PAIT puis un plan de professionnalisation.",
+    corps: "La DNJA (dotation nouveaux et jeunes agriculteurs) est une aide versée en capital au moment de l'installation en agriculture, cofinancée par la Région et l'Europe. En Nouvelle-Aquitaine, elle a remplacé la DJA (dotation jeune agriculteur) et l'ouvre plus largement : à toute personne en âge de s'installer, avec un diplôme agricole ou une expérience équivalente. Son montant dépend de la zone et du projet. La demande passe par le PAIT puis un plan de professionnalisation.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Région Nouvelle-Aquitaine', url: 'https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/installation-dotation-nouveaux-et-jeunes-agriculteurs-dnja' },
+      lignes: [
+        { libelle: 'Remplacement de la DJA en Nouvelle-Aquitaine', valeur: 'depuis 2023', categorie: 'date', peutChanger: false },
+        { libelle: 'Âge des personnes concernées', valeur: 'de 18 ans à moins de 55 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'pait', type: 'voir-aussi' }, { ficheId: 'bprea', type: 'voir-aussi' }
     ]
   },
   {
     id: 'fondation-2eme-chance', titre: 'La Fondation de la 2ème Chance', titreDeTri: "Fondation de la 2ème Chance", type: 'terme',
-    univers: 'dispositifs', registres: [],
+    univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ['fondation deuxième chance', 'aide de dernier recours pour se former', 'aide après une épreuve de vie'],
-    corps: "La Fondation de la 2ème Chance aide des personnes de 18 à 62 ans qui ont traversé de lourdes épreuves de vie, sont aujourd'hui en situation de précarité, et portent un projet concret. Elle finance une formation qualifiante (jusqu'à 5 000 euros) ou une création ou reprise d'entreprise (jusqu'à 8 000 euros), avec un parrainage par un bénévole. C'est une aide de dernier recours : il faut avoir cherché les autres financements avant. Le dossier se monte avec une structure d'accompagnement.",
+    corps: "La Fondation de la 2ème Chance aide des personnes qui ont traversé de lourdes épreuves de vie, sont aujourd'hui en situation de précarité, et portent un projet concret. Elle finance une formation qualifiante ou une création ou reprise d'entreprise, avec un parrainage par un bénévole. C'est une aide de dernier recours : il faut avoir cherché les autres financements avant. Le dossier se monte avec une structure d'accompagnement.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Fondation de la 2ème Chance', url: 'https://www.deuxiemechance.org/faq' },
+      lignes: [
+        { libelle: 'Âge des personnes aidées', valeur: 'de 18 à 62 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Plafond pour une formation qualifiante', valeur: "jusqu'à 5 000 euros", categorie: 'montant', peutChanger: true },
+        { libelle: "Plafond pour une création ou reprise d'entreprise", valeur: "jusqu'à 8 000 euros", categorie: 'montant', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'reconversion', type: 'voir-aussi' }, { ficheId: 'frein-emploi', type: 'voir-aussi' }, { ficheId: 'cep', type: 'voir-aussi' }
     ]
@@ -2144,7 +2290,15 @@ var LEXIQUE_FICHES = [
     id: 'rsa', titre: 'RSA', titreDeTri: 'RSA', type: 'terme',
     univers: 'protection-sociale', registres: ['langage-administratif', 'langage-cip'],
     variantesRecherche: ['revenu de solidarité active', 'RMI', "je n'ai plus de revenus"],
-    corps: "Le RSA (revenu de solidarité active) est une allocation qui assure un revenu minimum aux personnes de 25 ans et plus (ou plus jeunes sous conditions) dont les ressources sont très faibles, qu'elles travaillent un peu ou pas du tout. Il est versé par la CAF ou la MSA et complète les autres ressources du foyer jusqu'à un montant qui dépend de la composition de la famille. Depuis 2025, il s'accompagne d'une inscription à France Travail et d'un contrat d'engagement. Une assistante sociale ou un CCAS aide à faire la demande et à vérifier ce à quoi on a droit.",
+    corps: "Le RSA (revenu de solidarité active) est une allocation qui assure un revenu minimum aux personnes à partir d'un certain âge (ou plus jeunes sous conditions) dont les ressources sont très faibles, qu'elles travaillent un peu ou pas du tout. Il est versé par la CAF ou la MSA et complète les autres ressources du foyer jusqu'à un montant qui dépend de la composition de la famille. Il s'accompagne désormais d'une inscription à France Travail et d'un contrat d'engagement. Une assistante sociale ou un CCAS aide à faire la demande et à connaître ses droits.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'CAF', url: 'https://www.caf.fr' },
+      lignes: [
+        { libelle: 'Âge à partir duquel le RSA est ouvert (sauf conditions)', valeur: '25 ans et plus', categorie: 'seuil', peutChanger: true },
+        { libelle: "Inscription à France Travail et contrat d'engagement", valeur: 'depuis 2025', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'prime-activite', type: 'a-ne-pas-confondre' },
       { ficheId: 'rsa-ou-prime-activite', type: 'voir-aussi' },
@@ -2155,7 +2309,14 @@ var LEXIQUE_FICHES = [
     id: 'prime-activite', titre: "Prime d'activité", titreDeTri: 'Prime d activite', type: 'terme',
     univers: 'protection-sociale', registres: ['langage-administratif', 'langage-cip'],
     variantesRecherche: ["prime pour l'activité", 'complément de salaire CAF', 'RSA activité'],
-    corps: "La prime d'activité est un complément de revenu versé par la CAF ou la MSA aux personnes qui travaillent, salariées ou indépendantes, mais dont les revenus restent modestes. Elle vise à ce que reprendre ou garder un emploi peu rémunéré reste plus avantageux que de ne pas travailler. Son montant dépend des revenus d'activité et de la situation du foyer ; elle se demande puis se renouvelle en déclarant ses ressources tous les trois mois. On peut estimer son droit avec le simulateur de la CAF ou en parler à un travailleur social.",
+    corps: "La prime d'activité est un complément de revenu versé par la CAF ou la MSA aux personnes qui travaillent, salariées ou indépendantes, mais dont les revenus restent modestes. Elle vise à ce que reprendre ou garder un emploi peu rémunéré reste plus avantageux que de ne pas travailler. Son montant dépend des revenus d'activité et de la situation du foyer ; elle se demande puis se renouvelle en déclarant ses ressources à intervalle régulier. On peut estimer son droit avec le simulateur de la CAF ou en parler à un travailleur social.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'CAF', url: 'https://www.caf.fr' },
+      lignes: [
+        { libelle: 'Fréquence de la déclaration de ressources', valeur: 'tous les trois mois', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'rsa', type: 'a-ne-pas-confondre' },
       { ficheId: 'rsa-ou-prime-activite', type: 'voir-aussi' },
@@ -2177,14 +2338,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['allocation aux adultes handicapés', 'allocation handicap'],
     corps: "L'AAH (allocation aux adultes handicapés) est un revenu versé par la CAF ou la MSA aux personnes dont le handicap est reconnu par la maison départementale des personnes handicapées et qui ne peuvent pas, ou seulement en partie, tirer un revenu suffisant d'un emploi. Elle peut se cumuler, pour partie, avec un salaire. La reconnaissance passe par un dossier déposé à la maison départementale, distinct de la RQTH même si les deux se demandent souvent ensemble.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Allocation aux adultes handicapés (AAH) » (fiche vérifiée le 14 septembre 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12242" },
+      verifieLe: '2026-11-27',
+      source: { nom: 'Service-Public.fr, « Allocation aux adultes handicapés (AAH) » (fiche vérifiée le 14 septembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12242' },
       lignes: [
-        { libelle: "Montant maximal par mois", valeur: "1 041,59 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Plafond annuel de ressources, personne seule sans enfant", valeur: "12 499 €", categorie: 'montant', peutChanger: true },
+        { libelle: 'Montant maximal par mois', valeur: '1 041,59 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond annuel de ressources, personne seule sans enfant', valeur: '12 499 €', categorie: 'montant', peutChanger: true },
         { libelle: "Taux d'incapacité", valeur: "au moins 80 %, ou 50 à 79 % avec une restriction durable d'accès à l'emploi", categorie: 'seuil', peutChanger: true },
-        { libelle: "Durée d'attribution (taux d'au moins 80 %)", valeur: "de 1 à 10 ans, ou à vie si le handicap ne peut pas évoluer favorablement", categorie: 'duree', peutChanger: true },
-        { libelle: "Délai de réponse de la commission", valeur: "4 mois, sans réponse la demande est réputée rejetée", categorie: 'duree', peutChanger: true }
+        { libelle: "Durée d'attribution (taux d'au moins 80 %)", valeur: 'de 1 à 10 ans, ou à vie si le handicap ne peut pas évoluer favorablement', categorie: 'duree', peutChanger: true },
+        { libelle: 'Délai de réponse de la commission', valeur: '4 mois, sans réponse la demande est réputée rejetée', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "L'AAH dépend du taux d'incapacité, des ressources et du lieu de résidence. Le montant et les plafonds changent : vérifiez-les sur la page officielle ou auprès de la Caf ou de la MSA."
     },
@@ -2229,15 +2390,14 @@ var LEXIQUE_FICHES = [
     id: 'csp', titre: 'CSP (contrat de sécurisation professionnelle)', titreDeTri: 'CSP contrat de securisation professionnelle',
     type: 'terme', univers: 'dispositifs', registres: ['langage-france-travail', 'langage-administratif'],
     variantesRecherche: ['contrat de sécurisation professionnelle', 'licenciement économique accompagnement', 'ASP allocation sécurisation professionnelle'],
-    corps: "Le CSP est proposé à un salarié dont le licenciement économique est envisagé, dans les entreprises de moins de 1 000 salariés. En l'acceptant, la personne quitte l'entreprise plus tôt (pas de préavis à effectuer) et bénéficie, à la place de l'ARE classique, d'un accompagnement renforcé par France Travail pendant douze mois maximum et d'une allocation spécifique, l'ASP. Le choix se fait dans un délai limité après la proposition de l'employeur : accepter ou refuser est réversible seulement avant la signature.",
+    corps: "Le CSP est proposé à un salarié dont le licenciement économique est envisagé, dans les entreprises qui n'atteignent pas un certain effectif. En l'acceptant, la personne quitte l'entreprise plus tôt (pas de préavis à effectuer) et bénéficie, à la place de l'ARE classique, d'un accompagnement renforcé par France Travail pendant une durée limitée et d'une allocation spécifique, l'ASP. Le choix se fait dans un délai limité après la proposition de l'employeur : accepter ou refuser est réversible seulement avant la signature.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Contrat de sécurisation professionnelle (CSP) » (fiche consultée le 03/11/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31688" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'France Travail', url: 'https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/contrat-de-securisation-professi.html' },
       lignes: [
-        { libelle: "Délai de réflexion pour accepter ou refuser", valeur: "21 jours", categorie: 'duree', peutChanger: true },
-        { libelle: "Durée de versement de l'allocation", valeur: "12 mois à compter de la prise d'effet du contrat (salarié avec au moins 1 an d'ancienneté)", categorie: 'duree', peutChanger: true }
-      ],
-      phraseGenerale: "Le contrat de sécurisation professionnelle laisse un délai de réflexion pour accepter ou refuser. Les durées et le montant de l'allocation changent selon l'ancienneté : vérifiez-les sur la page officielle ou sur un simulateur de France Travail."
+        { libelle: 'Effectif des entreprises concernées', valeur: 'moins de 1 000 salariés', categorie: 'seuil', peutChanger: true },
+        { libelle: "Durée de l'accompagnement renforcé", valeur: 'douze mois maximum', categorie: 'duree', peutChanger: true }
+      ]
     },
     relations: [
       { ficheId: 'are', type: 'a-ne-pas-confondre' },
@@ -2270,7 +2430,14 @@ var LEXIQUE_FICHES = [
     id: 'desert-medical', titre: 'Désert médical', titreDeTri: 'Desert medical',
     type: 'terme', univers: 'acces-aux-soins', registres: ['langage-cip', 'langage-administratif'],
     variantesRecherche: ['zone sous-dotée', 'pas de médecin traitant', 'manque de médecins près de chez moi'],
-    corps: "Un désert médical est un territoire où le nombre de médecins (ou d'un autre professionnel de santé) est nettement plus faible que la moyenne, avec des délais de rendez-vous qui s'allongent. Ce n'est pas qu'une question de campagne : certains quartiers de grandes villes sont aussi concernés. En pratique, une personne sans médecin traitant peut chercher un professionnel qui accepte de nouveaux patients sur l'Annuaire santé (service gratuit de l'Assurance maladie, sans compte à créer), ou contacter les « organisations coordonnées territoriales » du secteur (regroupements de professionnels, parfois joignables par téléconsultation en attendant). Certains spécialistes restent accessibles sans médecin traitant ni pénalité de remboursement : ophtalmologue, gynécologue, dentiste, psychiatre pour les 16-25 ans.",
+    corps: "Un désert médical est un territoire où le nombre de médecins (ou d'un autre professionnel de santé) est nettement plus faible que la moyenne, avec des délais de rendez-vous qui s'allongent. Ce n'est pas qu'une question de campagne : certains quartiers de grandes villes sont aussi concernés. En pratique, une personne sans médecin traitant peut chercher un professionnel qui accepte de nouveaux patients sur l'Annuaire santé (service gratuit de l'Assurance maladie, sans compte à créer), ou contacter les « organisations coordonnées territoriales » du secteur (regroupements de professionnels, parfois joignables par téléconsultation en attendant). Certains spécialistes restent accessibles sans médecin traitant ni pénalité de remboursement : ophtalmologue, gynécologue, dentiste, psychiatre pour les jeunes.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Ameli', url: 'https://www.ameli.fr/assure/remboursements/rembourse/consultations-telemedecine/metropole' },
+      lignes: [
+        { libelle: "Âge pour l'accès direct au psychiatre sans médecin traitant", valeur: '16-25 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     voirAussiChiffres: "Voir où en est l'accès aux soins ici",
     relations: [
       { ficheId: 'css', type: 'voir-aussi' },
@@ -2364,7 +2531,15 @@ var LEXIQUE_FICHES = [
     id: 'conseil-de-prud-hommes', titre: "Conseil de prud'hommes", titreDeTri: 'Conseil de prud hommes',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-juridique'],
     variantesRecherche: ["prud'hommes", 'litige avec mon employeur', 'CPH', 'contester un licenciement'],
-    corps: "Le conseil de prud'hommes est le tribunal qui juge les litiges entre un salarié (ou un apprenti) et son employeur nés du contrat de travail : salaire non payé, heures non réglées, licenciement contesté, requalification d'un CDD... Il est composé de juges non professionnels, à parts égales représentants des salariés et des employeurs. On peut le saisir seul ou assisté (avocat, défenseur syndical) ; une phase de conciliation précède le jugement. Depuis le 1er mars 2026, la saisine demande un timbre fiscal (sauf pour les personnes qui ont l'aide juridictionnelle), en plus des frais éventuels d'avocat. Depuis le 1er octobre 2026, il suffit de joindre à la demande la liste des pièces et le dernier bulletin de salaire : les pièces sont transmises ensuite à l'employeur, avant l'audience.",
+    corps: "Le conseil de prud'hommes est le tribunal qui juge les litiges entre un salarié (ou un apprenti) et son employeur nés du contrat de travail : salaire non payé, heures non réglées, licenciement contesté, requalification d'un CDD... Il est composé de juges non professionnels, à parts égales représentants des salariés et des employeurs. On peut le saisir seul ou assisté (avocat, défenseur syndical) ; une phase de conciliation précède le jugement. La saisine demande désormais un timbre fiscal (sauf pour les personnes qui ont l'aide juridictionnelle), en plus des frais éventuels d'avocat. Il suffit aussi de joindre à la demande la liste des pièces et le dernier bulletin de salaire : les pièces sont transmises ensuite à l'employeur, avant l'audience.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2360' },
+      lignes: [
+        { libelle: 'Timbre fiscal pour saisir le conseil', valeur: 'depuis le 1er mars 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Saisine simplifiée (liste des pièces et dernier bulletin de salaire)', valeur: 'depuis le 1er octobre 2026', categorie: 'date', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'inspection-du-travail', type: 'voir-aussi' },
       { ficheId: 'licenciement', type: 'voir-aussi' },
@@ -2529,8 +2704,8 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['Mobili Jeune', 'aide au loyer alternance', 'aide logement apprenti', 'loyer alternant'],
     corps: "Mobili-Jeune est une aide d'Action Logement qui prend en charge une partie du loyer d'un jeune en alternance, c'est-à-dire en contrat d'apprentissage ou de professionnalisation dans une entreprise du secteur privé. Elle sert à celui ou celle qui doit se loger près de son lieu de formation ou de travail. Pour y avoir droit, plusieurs conditions se cumulent : un salaire en dessous d'un plafond, un logement éloigné de l'ancienne adresse ou un trajet long, ou bien deux loyers à payer à la fois. Le logement doit être loué : location, colocation, foyer, résidence sociale ou internat. L'aide se calcule sur le loyer, une fois déduite l'aide au logement de la CAF. La demande se fait en ligne sur la plateforme d'Action Logement, avec la quittance de loyer et les bulletins de salaire. Elle peut se cumuler avec l'avance Loca-Pass et la garantie Visale.",
     detailsAJour: {
-      verifieLe: '2026-10-27',
-      source: { nom: "Action Logement, page « Aide Mobili-Jeune »", url: 'https://www.actionlogement.fr/aide-mobili-jeune' },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Action Logement, page « Aide Mobili-Jeune »', url: 'https://www.actionlogement.fr/aide-mobili-jeune' },
       lignes: [
         { libelle: 'Âge', valeur: 'moins de 30 ans (au-delà, possible avec une reconnaissance de handicap)', categorie: 'seuil', peutChanger: true },
         { libelle: 'Plafond de salaire', valeur: '120 % du SMIC brut mensuel', categorie: 'pourcent', peutChanger: true },
@@ -2553,7 +2728,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['Ma Prime Renov', 'aide travaux Anah', 'aide rénovation énergétique', 'prime rénovation logement'],
     corps: "MaPrimeRénov' est une aide de l'Anah (Agence nationale de l'habitat) pour financer des travaux de rénovation énergétique dans un logement. Elle s'adresse aux propriétaires qui occupent leur logement ou le louent, selon leurs ressources. Elle existe sous deux formes : la rénovation d'ampleur, pour un ensemble de travaux qui améliore nettement la performance du logement, et le parcours par geste, pour un type de travaux à la fois. Pour la rénovation d'ampleur, un rendez-vous avec France Rénov' est obligatoire et un accompagnateur est proposé pour suivre le projet. La demande se fait en ligne, avant la signature des devis : les travaux ne doivent pas commencer avant l'accord de l'Anah.",
     detailsAJour: {
-      verifieLe: '2026-10-27',
+      verifieLe: '2026-12-02',
       source: { nom: "Service-public.gouv.fr, fiche « MaPrimeRénov' (propriétaires occupants) »", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F35083' },
       lignes: [
         { libelle: 'Ancienneté du logement', valeur: 'construit depuis au moins 15 ans (en métropole)', categorie: 'seuil', peutChanger: true },
@@ -2577,7 +2752,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['Ma Prime Adapt', 'aide adaptation logement', 'adapter son logement', 'aide Anah handicap'],
     corps: "MaPrimeAdapt' est une aide de l'Anah (Agence nationale de l'habitat) pour financer des travaux qui adaptent le logement à l'âge ou au handicap de la personne qui y vit : par exemple un monte-escalier, une douche à la place d'une baignoire, des WC surélevés, une rampe d'accès ou l'élargissement d'une porte. Elle s'adresse aux propriétaires qui occupent leur logement et aux locataires du parc privé, dont le bailleur a donné son accord écrit, selon leur âge ou leur situation de handicap et leurs ressources. La demande se fait en ligne après un premier contact avec France Rénov', et les travaux ne doivent pas commencer avant l'accord de l'Anah.",
     detailsAJour: {
-      verifieLe: '2026-10-27',
+      verifieLe: '2026-12-02',
       source: { nom: "Service-public.gouv.fr, fiche « MaPrimeAdapt' : travaux d'adaptation du logement »", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F37501' },
       lignes: [
         { libelle: 'Âge', valeur: "70 ans ou plus, ou 60 à 69 ans avec un classement en GIR (perte d'autonomie)", categorie: 'seuil', peutChanger: true },
@@ -2598,8 +2773,8 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['prêt travaux Action Logement', 'prêt accession Action Logement', 'prêt salarié propriétaire', 'prêt 1 % logement'],
     corps: "Action Logement propose aux salariés de certaines entreprises du secteur privé deux prêts à conditions avantageuses. Le prêt travaux finance des travaux dans la résidence principale d'un salarié propriétaire : mise aux normes, amélioration, adaptation au handicap, sécurité. Les travaux d'agrandissement en sont exclus. Le prêt accession complète un prêt principal pour acheter sa résidence principale. Dans les deux cas, la demande se fait en ligne et il faut attendre l'accord avant de commencer les travaux ou de signer chez le notaire.",
     detailsAJour: {
-      verifieLe: '2026-10-27',
-      source: { nom: "Action Logement, pages « Prêt travaux » et « Prêt accession »", url: 'https://www.actionlogement.fr/le-pret-travaux-amelioration' },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Action Logement, pages « Prêt travaux » et « Prêt accession »', url: 'https://www.actionlogement.fr/le-pret-travaux-amelioration' },
       lignes: [
         { libelle: 'Entreprise du salarié', valeur: 'secteur privé non agricole, au moins 10 salariés', categorie: 'seuil', peutChanger: true },
         { libelle: 'Prêt travaux : montant', valeur: "jusqu'à 10 000 €, jusqu'à 100 % du prix des travaux", categorie: 'montant', peutChanger: true },
@@ -2640,7 +2815,15 @@ var LEXIQUE_FICHES = [
     id: 'foyer-jeunes-travailleurs', titre: 'Foyer de jeunes travailleurs (FJT)', titreDeTri: 'Foyer de jeunes travailleurs',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-cip'],
     variantesRecherche: ['FJT', 'résidence habitat jeunes', 'se loger quand on est jeune'],
-    corps: "Un foyer de jeunes travailleurs (FJT), aussi appelé résidence habitat jeunes, propose un logement meublé temporaire, souvent de quelques mois à deux ans, aux 16-30 ans en emploi, en alternance, en formation, en stage ou en recherche : jeunes actifs, apprentis, saisonniers, personnes en mobilité. La redevance ouvre droit aux aides au logement. Un accompagnement à l'autonomie (budget, démarches, mobilité) et des espaces collectifs font partie du principe.",
+    corps: "Un foyer de jeunes travailleurs (FJT), aussi appelé résidence habitat jeunes, propose un logement meublé temporaire, pour une durée limitée, à des jeunes en emploi, en alternance, en formation, en stage ou en recherche : jeunes actifs, apprentis, saisonniers, personnes en mobilité. La redevance ouvre droit aux aides au logement. Un accompagnement à l'autonomie (budget, démarches, mobilité) et des espaces collectifs font partie du principe.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2018' },
+      lignes: [
+        { libelle: 'Durée habituelle du séjour', valeur: 'souvent de quelques mois à deux ans', categorie: 'duree', peutChanger: true },
+        { libelle: 'Âge des jeunes accueillis', valeur: "de 16 à 25 ans en priorité, jusqu'à 30 ans", categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'visale', type: 'voir-aussi' },
       { ficheId: 'aides-au-logement', type: 'voir-aussi' }
@@ -2756,7 +2939,14 @@ var LEXIQUE_FICHES = [
     id: 'saisie-sur-salaire', titre: 'Saisie sur salaire', titreDeTri: 'Saisie sur salaire',
     type: 'terme', univers: 'droit-travail', registres: ['langage-juridique', 'langage-administratif'],
     variantesRecherche: ['saisie des rémunérations', 'prélèvement sur mon salaire', 'fraction insaisissable', 'un créancier prend sur ma paie'],
-    corps: "Une saisie sur salaire, ou saisie des rémunérations, permet à un créancier muni d'un titre exécutoire de se faire payer une dette en prélevant une partie du salaire directement chez l'employeur. La loi fixe un barème : seule une fraction du salaire est saisissable, et une part, la fraction insaisissable, est toujours laissée à la personne pour vivre. Depuis 2025, la procédure passe par un commissaire de justice et non plus par le tribunal. On peut demander des délais ou contester le montant.",
+    corps: "Une saisie sur salaire, ou saisie des rémunérations, permet à un créancier muni d'un titre exécutoire de se faire payer une dette en prélevant une partie du salaire directement chez l'employeur. La loi fixe un barème : seule une fraction du salaire est saisissable, et une part, la fraction insaisissable, est toujours laissée à la personne pour vivre. La procédure passe désormais par un commissaire de justice et non plus par le tribunal. On peut demander des délais ou contester le montant.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr (fiche F115)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F115' },
+      lignes: [
+        { libelle: 'Procédure par un commissaire de justice', valeur: 'depuis le 1er juillet 2025', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'surendettement', type: 'voir-aussi' },
       { ficheId: 'reste-a-vivre', type: 'voir-aussi' }
@@ -2779,11 +2969,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['petit prêt quand on a peu de revenus', 'prêt pour le permis ou la voiture', 'crédit refusé par la banque'],
     corps: "Le microcrédit personnel accompagné est un petit prêt bancaire, sur une durée courte, destiné à des personnes sans accès au crédit classique (revenus modestes, emploi précaire, éventuelle inscription au FICP). Il finance un projet qui aide à l'insertion ou à la vie quotidienne : permis de conduire, voiture pour aller travailler, équipement, formation, mobilité. Il est toujours associé à un accompagnement (travailleur social, association, point conseil budget) et une partie du risque est garantie par un fonds public.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Microcrédit personnel » (fiche vérifiée le 10 avril 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F21375" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-Public.fr, « Microcrédit personnel » (fiche vérifiée le 10 avril 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F21375' },
       lignes: [
-        { libelle: "Montant maximal", valeur: "8 000 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Durée de remboursement", valeur: "de 6 mois à 7 ans", categorie: 'duree', peutChanger: true }
+        { libelle: 'Montant maximal', valeur: '8 000 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Durée de remboursement', valeur: 'de 6 mois à 7 ans', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "Le microcrédit personnel est un petit prêt qui passe par un organisme d'accompagnement. Le montant maximal et les durées peuvent changer : vérifiez-les sur la page officielle."
     },
@@ -2816,7 +3006,14 @@ var LEXIQUE_FICHES = [
     id: 'radiation', titre: 'Radiation de France Travail', titreDeTri: 'Radiation de France Travail',
     type: 'terme', univers: 'demarches-administratives', registres: ['langage-france-travail', 'langage-administratif'],
     variantesRecherche: ['radiation France Travail', 'radié de la liste', "plus d'allocation après un rendez-vous manqué"],
-    corps: "Une radiation, c'est le fait d'être retiré de la liste des demandeurs d'emploi par France Travail, en général pour un manquement constaté (absence à un rendez-vous, refus répété d'une offre raisonnable d'emploi, défaut d'actualisation) ou à la demande de la personne. Elle suspend le versement des allocations pendant une durée fixée. Depuis 2025, elle intervient le plus souvent après une phase de suspension puis de remobilisation. On peut la contester par un recours amiable, puis devant le tribunal. Se réinscrire reste toujours possible ensuite.",
+    corps: "Une radiation, c'est le fait d'être retiré de la liste des demandeurs d'emploi par France Travail, en général pour un manquement constaté (absence à un rendez-vous, refus répété d'une offre raisonnable d'emploi, défaut d'actualisation) ou à la demande de la personne. Elle suspend le versement des allocations pendant une durée fixée. Elle intervient désormais le plus souvent après une phase de suspension puis de remobilisation. On peut la contester par un recours amiable, puis devant le tribunal. Se réinscrire reste toujours possible ensuite.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Légifrance, décret n° 2025-478 du 30 mai 2025 relatif aux sanctions applicables aux demandeurs d’emploi', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051672648' },
+      lignes: [
+        { libelle: 'Radiation après suspension puis remobilisation', valeur: 'depuis le 1er juin 2025', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'actualisation', type: 'voir-aussi' },
       { ficheId: 'recours-amiable', type: 'voir-aussi' },
@@ -2919,7 +3116,15 @@ var LEXIQUE_FICHES = [
     id: 'visite-de-reprise', titre: 'Visite de reprise', titreDeTri: 'Visite de reprise',
     type: 'terme', univers: 'sante-travail', registres: ['langage-juridique', 'langage-rh'],
     variantesRecherche: ["rendez-vous médecine du travail après un arrêt", 'visite de préreprise', 'reprise après un long arrêt'],
-    corps: "La visite de reprise est le rendez-vous avec la médecine du travail organisé par l'employeur après un arrêt de travail assez long (maladie, accident du travail, maternité). Le médecin vérifie si le poste est compatible avec l'état de santé, propose des aménagements ou un aménagement du temps de travail, ou constate une inaptitude. Tant qu'elle n'a pas eu lieu, l'arrêt est considéré comme non terminé. Une visite de préreprise peut être demandée avant, pour anticiper. Depuis le 15 juin 2026, pour les arrêts de travail délivrés à partir de cette date, la visite de reprise n'est plus obligatoire si une visite de préreprise a eu lieu dans les trente jours avant le retour et que le médecin a conclu qu'aucun aménagement n'était nécessaire ; l'employeur, le médecin du travail ou le salarié peuvent la demander quand même.",
+    corps: "La visite de reprise est le rendez-vous avec la médecine du travail organisé par l'employeur après un arrêt de travail assez long (maladie, accident du travail, maternité). Le médecin vérifie si le poste est compatible avec l'état de santé, propose des aménagements ou un aménagement du temps de travail, ou constate une inaptitude. Tant qu'elle n'a pas eu lieu, l'arrêt est considéré comme non terminé. Une visite de préreprise peut être demandée avant, pour anticiper. Depuis une date récente, pour les arrêts de travail délivrés à partir de cette date, la visite de reprise n'est plus obligatoire si une visite de préreprise a eu lieu peu de temps avant le retour et que le médecin a conclu qu'aucun aménagement n'était nécessaire ; l'employeur, le médecin du travail ou le salarié peuvent la demander quand même.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Code du travail numérique', url: 'https://code.travail.gouv.fr/fiche-service-public/un-salarie-doit-il-passer-une-visite-medicale-apres-un-arret-de-travail' },
+      lignes: [
+        { libelle: 'Date à partir de laquelle la visite de reprise peut être évitée', valeur: 'depuis le 15 juin 2026 (arrêts délivrés à partir de cette date)', categorie: 'date', peutChanger: true },
+        { libelle: 'Délai de la visite de préreprise avant le retour', valeur: 'dans les trente jours avant le retour', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'medecine-travail', type: 'voir-aussi' },
       { ficheId: 'aptitude-ou-inaptitude', type: 'voir-aussi' },
@@ -3003,10 +3208,17 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
-    id: 'inscription-automatique-france-travail-2025', titre: "L'inscription automatique à France Travail depuis 2025", titreDeTri: 'Inscription automatique a France Travail depuis 2025',
+    id: 'inscription-automatique-france-travail-2025', titre: "L'inscription automatique à France Travail", titreDeTri: 'Inscription automatique a France Travail',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-france-travail', 'langage-administratif'],
     variantesRecherche: ['pourquoi le nombre de chômeurs a changé', 'rupture de série chômage', 'inscription automatique RSA France Travail', 'loi pour le plein emploi inscription'],
-    corps: "Depuis le 1er janvier 2025, la loi pour le plein emploi rend l'inscription à France Travail automatique pour les personnes qui touchent le RSA, ainsi que pour leur conjoint, concubin ou partenaire de PACS. Avant cette date, l'inscription restait volontaire. Ces personnes signent un contrat d'engagement et sont classées dans les mêmes catégories statistiques que les autres inscrits (A, B, C...). Conséquence pour la lecture des chiffres : le nombre total de personnes inscrites peut bouger fortement d'un trimestre à l'autre sans que le marché du travail ait changé, simplement parce que la façon de compter a changé. Les statisticiens parlent alors d'une rupture de série.",
+    corps: "La loi pour le plein emploi rend l'inscription à France Travail automatique pour les personnes qui touchent le RSA, ainsi que pour leur conjoint, concubin ou partenaire de PACS. Auparavant, l'inscription restait volontaire. Ces personnes signent un contrat d'engagement et sont classées dans les mêmes catégories statistiques que les autres inscrits (A, B, C...). Conséquence pour la lecture des chiffres : le nombre total de personnes inscrites peut bouger fortement d'un trimestre à l'autre sans que le marché du travail ait changé, simplement parce que la façon de compter a changé. Les statisticiens parlent alors d'une rupture de série.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr (fiche F286)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F286' },
+      lignes: [
+        { libelle: "Début de l'inscription automatique", valeur: 'depuis le 1er janvier 2025', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'rsa', type: 'voir-aussi' },
       { ficheId: 'contrat-d-engagement', type: 'voir-aussi' },
@@ -3031,7 +3243,14 @@ var LEXIQUE_FICHES = [
     id: 'demandeur-emploi-longue-duree', titre: "Demandeur d'emploi de longue durée", titreDeTri: 'Demandeur d emploi de longue duree',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-cip', 'langage-france-travail'],
     variantesRecherche: ['chômeur longue durée', "inscrit depuis plus d'un an", 'DELD', "éloigné de l'emploi depuis longtemps"],
-    corps: "On parle de demandeur d'emploi de longue durée quand une personne a été inscrite à France Travail en catégorie A pendant au moins douze mois au cours des quinze derniers mois. C'est un repère très utilisé dans l'accompagnement, parce que plus l'éloignement de l'emploi dure, plus les freins ont tendance à se cumuler (confiance, réseau, santé, mobilité). Certains dispositifs et certaines clauses sociales visent en priorité ce public. Ce n'est jamais un jugement sur la personne, seulement une donnée de contexte.",
+    corps: "On parle de demandeur d'emploi de longue durée quand une personne est inscrite à France Travail depuis longtemps sans interruption significative. C'est un repère très utilisé dans l'accompagnement, parce que plus l'éloignement de l'emploi dure, plus les freins ont tendance à se cumuler (confiance, réseau, santé, mobilité). Certains dispositifs et certaines clauses sociales visent en priorité ce public. Ce n'est jamais un jugement sur la personne, seulement une donnée de contexte.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Insee', url: 'https://www.insee.fr/fr/statistiques/7767059' },
+      lignes: [
+        { libelle: "Durée d'inscription qui définit la longue durée", valeur: 'un an ou plus', categorie: 'duree', peutChanger: true }
+      ]
+    },
     voirAussiChiffres: "Voir le chômage de longue durée ici",
     relations: [
       { ficheId: 'frein-emploi', type: 'voir-aussi' },
@@ -3065,7 +3284,14 @@ var LEXIQUE_FICHES = [
     id: 'neet', titre: 'NEET (ni en emploi, ni en études, ni en formation)', titreDeTri: 'NEET',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-administratif'],
     variantesRecherche: ['NEET', 'jeune ni en emploi ni en formation', 'jeune sans rien', 'jeune décrocheur'],
-    corps: "NEET est un sigle anglais qui désigne les jeunes, en général de 15 à 29 ans, qui ne sont ni en emploi, ni en études, ni en formation à un moment donné. C'est un indicateur suivi au niveau européen pour repérer les jeunes les plus exposés au décrochage. Être NEET est une situation, pas une caractéristique durable : beaucoup le sont pour quelques mois, entre deux étapes. Les missions locales et les plateformes de repérage s'adressent en priorité à ce public.",
+    corps: "NEET est un sigle anglais qui désigne les jeunes, dans une tranche d'âge définie, qui ne sont ni en emploi, ni en études, ni en formation à un moment donné. C'est un indicateur suivi au niveau européen pour repérer les jeunes les plus exposés au décrochage. Être NEET est une situation, pas une caractéristique durable : beaucoup le sont pour quelques mois, entre deux étapes. Les missions locales et les plateformes de repérage s'adressent en priorité à ce public.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Insee', url: 'https://www.insee.fr/fr/statistiques/9118603' },
+      lignes: [
+        { libelle: "Tranche d'âge habituelle", valeur: 'de 15 à 29 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'mission-locale', type: 'voir-aussi' },
       { ficheId: 'frein-emploi', type: 'voir-aussi' }
@@ -3122,7 +3348,7 @@ var LEXIQUE_FICHES = [
     id: 'creations-entreprises-micro-entrepreneurs', titre: "Créations d'entreprises et micro-entrepreneurs", titreDeTri: 'Creations d entreprises et micro entrepreneurs',
     type: 'notion', gabarit: 'decryptage', univers: 'entrepreneuriat-independance', registres: ['langage-administratif'],
     variantesRecherche: ['nombre de créations d\'entreprises', 'beaucoup de créations d\'entreprises', 'micro-entrepreneurs et statistiques', 'créations d\'emplois ou d\'entreprises'],
-    corps: "Quand on annonce un nombre de créations d'entreprises, ce nombre compte aussi les micro-entrepreneurs : des personnes qui se mettent à leur compte, souvent seules, parfois en complément d'un autre travail. Beaucoup de créations ne veut donc pas dire beaucoup d'emplois nouveaux : une création peut être une personne qui s'est créé son propre emploi, ou une activité d'appoint. L'Insee publie ces chiffres et les compare à la même période un an plus tôt, ce qui permet de voir si le mouvement s'accélère ou ralentit.",
+    corps: "Quand on annonce un nombre de créations d'entreprises, ce nombre compte aussi les micro-entrepreneurs : des personnes qui se mettent à leur compte, souvent seules, parfois en complément d'un autre travail. Beaucoup de créations ne veut donc pas dire beaucoup d'emplois nouveaux : une création peut être une personne qui s'est créé son propre emploi, ou une activité d'appoint. L'Insee publie ces chiffres et les compare à la même période de l'année précédente, ce qui permet de voir si le mouvement s'accélère ou ralentit.",
     relations: [
       { ficheId: 'auto-entrepreneur', type: 'voir-aussi' },
       { ficheId: 'entreprise-individuelle-ou-societe', type: 'voir-aussi' },
@@ -3133,7 +3359,7 @@ var LEXIQUE_FICHES = [
     id: 'radiation-d-office-entreprise', titre: "Radiation d'office d'une entreprise", titreDeTri: 'Radiation d office d une entreprise',
     type: 'terme', univers: 'entrepreneuriat-independance', registres: ['langage-administratif', 'langage-juridique'],
     variantesRecherche: ['entreprise radiée', 'radiée du registre du commerce', 'radiation greffe', 'entreprise radiée d\'office'],
-    corps: "Une entreprise peut être retirée du registre du commerce sur décision du greffe, sans que son dirigeant l'ait demandé : c'est une radiation d'office. Elle peut notamment intervenir après la clôture d'une liquidation. Dans les annonces légales, la mention peut figurer, mais tous les greffes ne la publient pas de la même façon. Une radiation d'office ne dit pas à quel moment l'activité s'est arrêtée, et ce n'est pas forcément une fermeture récente. Ces annonces peuvent être publiées par lots, ce qui fait monter fortement le total d'un mois sans que davantage d'entreprises aient fermé ce mois-là.",
+    corps: "Une entreprise peut être retirée du registre du commerce sur décision du greffe, sans que son dirigeant l'ait demandé : c'est une radiation d'office. Elle peut notamment intervenir après la clôture d'une liquidation. Dans les annonces légales, la mention peut figurer, mais tous les greffes ne la publient pas de la même façon. Une radiation d'office ne dit pas à quel moment l'activité s'est arrêtée, et ce n'est pas forcément une fermeture récente. Ces annonces peuvent être publiées par lots, ce qui fait monter fortement le total d'une période sans que davantage d'entreprises aient fermé durant cette période.",
     relations: [
       { ficheId: 'radiation', type: 'a-ne-pas-confondre' },
       { ficheId: 'defaillance-entreprise', type: 'voir-aussi' },
@@ -3144,7 +3370,14 @@ var LEXIQUE_FICHES = [
     id: 'defaillance-entreprise', titre: "Défaillance d'entreprise", titreDeTri: 'Defaillance d entreprise',
     type: 'terme', univers: 'entrepreneuriat-independance', registres: ['langage-administratif', 'langage-juridique'],
     variantesRecherche: ['faillite', 'entreprise en difficulté', 'liquidation judiciaire', 'redressement judiciaire'],
-    corps: "En statistique, une entreprise est dite défaillante quand elle ne peut plus payer ses dettes avec ce qu'elle possède. Elle est comptée le jour où un tribunal ouvre un redressement judiciaire (pour tenter de continuer l'activité) ou une liquidation judiciaire (pour y mettre fin). Le total sur douze mois est la référence : un niveau très bas ou très haut sur une année peut avoir des causes générales, comme des tribunaux fermés ou des aides exceptionnelles. Dans les annonces légales, une même procédure produit plusieurs annonces : compter les annonces n'est pas compter les entreprises.",
+    corps: "En statistique, une entreprise est dite défaillante quand elle ne peut plus payer ses dettes avec ce qu'elle possède. Elle est comptée le jour où un tribunal ouvre un redressement judiciaire (pour tenter de continuer l'activité) ou une liquidation judiciaire (pour y mettre fin). Le total sur une période glissante est la référence : un niveau très bas ou très haut sur une année peut avoir des causes générales, comme des tribunaux fermés ou des aides exceptionnelles. Dans les annonces légales, une même procédure produit plusieurs annonces : compter les annonces n'est pas compter les entreprises.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Banque de France, page « Défaillances d’entreprises »', url: 'https://www.banque-france.fr/fr/statistiques/entreprises/defaillances-dentreprises-2026-09' },
+      lignes: [
+        { libelle: 'Période de référence du total des défaillances', valeur: 'douze mois', categorie: 'duree', peutChanger: false }
+      ]
+    },
     voirAussiChiffres: "Voir les ouvertures de procédures de votre département",
     relations: [
       { ficheId: 'radiation-d-office-entreprise', type: 'voir-aussi' },
@@ -3207,7 +3440,14 @@ var LEXIQUE_FICHES = [
     id: 'guichet-unique-entreprises', titre: 'Guichet unique des formalités des entreprises', titreDeTri: 'Guichet unique des formalites des entreprises',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-administratif'],
     variantesRecherche: ['où créer son entreprise', 'INPI guichet unique', 'immatriculer mon entreprise', 'formalités de création'],
-    corps: "Depuis 2023, toutes les formalités des entreprises (création, modification, cessation) passent par un site internet unique géré par l'INPI, quel que soit le statut ou l'activité. On y dépose une seule fois son dossier, qui est ensuite transmis aux organismes concernés (Insee pour le numéro SIREN, impôts, sécurité sociale, greffe). Il a remplacé les anciens centres de formalités des entreprises.",
+    corps: "Toutes les formalités des entreprises (création, modification, cessation) passent désormais par un site internet unique géré par l'INPI, quel que soit le statut ou l'activité. On y dépose une seule fois son dossier, qui est ensuite transmis aux organismes concernés (Insee pour le numéro SIREN, impôts, sécurité sociale, greffe). Il a remplacé les anciens centres de formalités des entreprises.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'INPI, page « Textes réglementaires du guichet unique »', url: 'https://www.inpi.fr/ressources/formalites-dentreprises/textes-reglementaires-du-guichet-unique' },
+      lignes: [
+        { libelle: 'Mise en place du guichet unique', valeur: 'depuis le 1er janvier 2023', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'siren-ou-siret', type: 'voir-aussi' },
       { ficheId: 'auto-entrepreneur', type: 'voir-aussi' }
@@ -3291,7 +3531,14 @@ var LEXIQUE_FICHES = [
     id: 'ecole-2e-chance', titre: "École de la deuxième chance (E2C)", titreDeTri: 'Ecole de la deuxieme chance',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-administratif', 'langage-cip'],
     variantesRecherche: ['E2C', 'deuxième chance', 'école pour les jeunes sans diplôme', 'reprendre après avoir tout arrêté'],
-    corps: "Une école de la deuxième chance (E2C) accueille des jeunes de 16 à 25 ans sortis du système scolaire sans diplôme ni qualification et sans emploi. Le parcours, individualisé et rémunéré au titre de la formation professionnelle, alterne remise à niveau des savoirs de base, travail sur le projet, stages en entreprise et suivi personnalisé. L'entrée se fait toute l'année, sans condition de diplôme, souvent via la mission locale.",
+    corps: "Une école de la deuxième chance (E2C) accueille des jeunes sortis du système scolaire sans diplôme ni qualification et sans emploi. Le parcours, individualisé et rémunéré au titre de la formation professionnelle, alterne remise à niveau des savoirs de base, travail sur le projet, stages en entreprise et suivi personnalisé. L'entrée se fait toute l'année, sans condition de diplôme, souvent via la mission locale.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Onisep', url: 'https://www.onisep.fr/orientation/les-ecoles-de-la-deuxieme-chance' },
+      lignes: [
+        { libelle: 'Âge des jeunes accueillis', valeur: 'de 16 à 25 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'ecole-2e-chance-ou-epide', type: 'voir-aussi' },
       { ficheId: 'mission-locale', type: 'voir-aussi' },
@@ -3302,7 +3549,14 @@ var LEXIQUE_FICHES = [
     id: 'epide', titre: "EPIDE (établissement pour l'insertion dans l'emploi)", titreDeTri: 'EPIDE',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-administratif'],
     variantesRecherche: ['EPIDE', 'internat pour jeunes sans emploi', 'cadre militaire insertion jeunes'],
-    corps: "L'EPIDE (établissement pour l'insertion dans l'emploi) propose aux 17 à 25 ans sans diplôme ni emploi, volontaires, un parcours en internat de plusieurs mois, avec un cadre proche du milieu militaire (uniforme, horaires, discipline) mais civil. Le programme mêle remise à niveau, savoir-être, sport, préparation au permis et construction du projet professionnel. Il est rémunéré. L'orientation passe par la mission locale.",
+    corps: "L'EPIDE (établissement pour l'insertion dans l'emploi) propose aux jeunes sans diplôme ni emploi, volontaires, un parcours en internat de plusieurs mois, avec un cadre proche du milieu militaire (uniforme, horaires, discipline) mais civil. Le programme mêle remise à niveau, savoir-être, sport, préparation au permis et construction du projet professionnel. Il est rémunéré. L'orientation passe par la mission locale.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'EPIDE', url: 'https://www.epide.fr/a-propos-de-lepide' },
+      lignes: [
+        { libelle: 'Âge des jeunes accueillis', valeur: '17 à 25 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'ecole-2e-chance-ou-epide', type: 'voir-aussi' },
       { ficheId: 'mission-locale', type: 'voir-aussi' }
@@ -3312,7 +3566,14 @@ var LEXIQUE_FICHES = [
     id: 'ecole-de-production', titre: 'École de production', titreDeTri: 'Ecole de production',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-administratif'],
     variantesRecherche: ['apprendre un métier en produisant', 'faire pour apprendre', 'atelier plutôt que lycée'],
-    corps: "Une école de production forme des jeunes de 15 à 18 ans en rupture scolaire, sans qualification et en difficulté sociale. Sous statut scolaire, ils préparent un diplôme professionnel (CAP, bac professionnel ou certification professionnelle) dans des secteurs d'activité en tension : l'automobile, le bâtiment, l'industrie, les métiers du bois, les métiers paysagers, la restauration.",
+    corps: "Une école de production forme des jeunes en rupture scolaire, sans qualification et en difficulté sociale. Sous statut scolaire, ils préparent un diplôme professionnel (CAP, bac professionnel ou certification professionnelle) dans des secteurs d'activité en tension : l'automobile, le bâtiment, l'industrie, les métiers du bois, les métiers paysagers, la restauration.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Onisep', url: 'https://www.onisep.fr/orientation/decrochage-les-etablissements-ou-reprendre-des-etudes' },
+      lignes: [
+        { libelle: 'Âge des jeunes accueillis', valeur: 'de 15 à 18 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'alternance', type: 'a-ne-pas-confondre' },
       { ficheId: 'orientation', type: 'voir-aussi' },
@@ -3323,7 +3584,14 @@ var LEXIQUE_FICHES = [
     id: 'service-civique', titre: 'Service civique', titreDeTri: 'Service civique',
     type: 'terme', univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ['mission de service civique', 'engagement volontaire jeune', "s'engager quelques mois", 'volontariat associatif'],
-    corps: "Le service civique est un engagement volontaire de plusieurs mois dans une mission d'intérêt général, au sein d'une association, d'une collectivité ou d'un établissement public : solidarité, environnement, éducation, sport, culture, santé. Il est ouvert aux 16-25 ans (30 ans en situation de handicap), sans condition de diplôme, et donne lieu à une indemnité. Ce n'est ni un emploi, ni un stage : c'est une expérience qui peut aider à mûrir un projet, reprendre confiance et étoffer un parcours.",
+    corps: "Le service civique est un engagement volontaire de plusieurs mois dans une mission d'intérêt général, au sein d'une association, d'une collectivité ou d'un établissement public : solidarité, environnement, éducation, sport, culture, santé. Il est ouvert aux jeunes, sans condition de diplôme, et donne lieu à une indemnité. Ce n'est ni un emploi, ni un stage : c'est une expérience qui peut aider à mûrir un projet, reprendre confiance et étoffer un parcours.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service Civique', url: 'https://www.service-civique.gouv.fr/etre-volontaire' },
+      lignes: [
+        { libelle: 'Âge des personnes concernées', valeur: '16-25 ans (30 ans en situation de handicap)', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'stage', type: 'a-ne-pas-confondre' },
       { ficheId: 'mission-locale', type: 'voir-aussi' },
@@ -3331,10 +3599,17 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
-    id: 'obligation-de-formation', titre: 'Obligation de formation des 16-18 ans', titreDeTri: 'Obligation de formation des 16-18 ans',
+    id: 'obligation-de-formation', titre: 'Obligation de formation des jeunes', titreDeTri: 'Obligation de formation des jeunes',
     type: 'terme', univers: 'droit-travail', registres: ['langage-administratif'],
     variantesRecherche: ['obligation de formation 16 18 ans', 'un jeune mineur sans rien', "jusqu'à quel âge on doit étudier ou travailler"],
-    corps: "L'instruction obligatoire jusqu'à l'âge de 16 ans est prolongée par l'obligation de formation jusqu'à 18 ans. Elle permet à tous les jeunes mineurs sans école, formation ou emploi d'accéder à une solution proposée par l'Éducation nationale, les missions locales ou leurs partenaires : poursuite d'études, retour en formation initiale ou dispositif d'insertion professionnelle. Les missions locales, les centres d'information et d'orientation et les réseaux de partenaires repèrent les jeunes concernés.",
+    corps: "L'instruction obligatoire est prolongée par l'obligation de formation. Elle permet à tous les jeunes mineurs sans école, formation ou emploi d'accéder à une solution proposée par l'Éducation nationale, les missions locales ou leurs partenaires : poursuite d'études, retour en formation initiale ou dispositif d'insertion professionnelle. Les missions locales, les centres d'information et d'orientation et les réseaux de partenaires repèrent les jeunes concernés.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Onisep', url: 'https://www.onisep.fr/orientation/obligation-de-formation-accompagner-les-jeunes-de-16-18-ans' },
+      lignes: [
+        { libelle: 'Âge des jeunes concernés', valeur: 'de 16 à 18 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'psad', type: 'voir-aussi' },
       { ficheId: 'mission-locale', type: 'voir-aussi' }
@@ -3344,7 +3619,14 @@ var LEXIQUE_FICHES = [
     id: 'psad', titre: "Plateforme de suivi et d'appui aux décrocheurs (PSAD)", titreDeTri: 'Plateforme de suivi et d appui aux decrocheurs',
     type: 'terme', univers: 'structures-organismes', registres: ['langage-administratif'],
     variantesRecherche: ['PSAD', 'plateforme décrochage', "être recontacté après avoir quitté l'école"],
-    corps: "Les plateformes de suivi et d'appui aux décrocheurs (PSAD) interviennent après le repérage, par les missions locales, les centres d'information et d'orientation et les réseaux de partenaires, des jeunes de 16 à 18 ans qui ne sont ni en études, ni en formation, ni en emploi. Elles prennent contact avec ces jeunes pour leur proposer un entretien personnalisé.",
+    corps: "Les plateformes de suivi et d'appui aux décrocheurs (PSAD) interviennent après le repérage, par les missions locales, les centres d'information et d'orientation et les réseaux de partenaires, des jeunes qui ne sont ni en études, ni en formation, ni en emploi. Elles prennent contact avec ces jeunes pour leur proposer un entretien personnalisé.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Onisep', url: 'https://www.onisep.fr/orientation/obligation-de-formation-accompagner-les-jeunes-de-16-18-ans' },
+      lignes: [
+        { libelle: 'Âge des jeunes concernés', valeur: 'de 16 à 18 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'obligation-de-formation', type: 'voir-aussi' },
       { ficheId: 'mission-locale', type: 'voir-aussi' },
@@ -3434,7 +3716,7 @@ var LEXIQUE_FICHES = [
     id: 'primo-arrivant', titre: 'Primo-arrivant', titreDeTri: 'Primo-arrivant',
     type: 'terme', univers: 'demarches-administratives', registres: ['langage-administratif', 'langage-cip'],
     variantesRecherche: ['primo arrivant', 'arrivé récemment en France', 'moins de cinq ans en France'],
-    corps: "« Primo-arrivant » désigne une personne étrangère non européenne, admise à séjourner durablement en France depuis moins de cinq ans, qui s'engage dans un parcours d'intégration. Cette qualité ouvre l'accès à des dispositifs dédiés : formation linguistique renforcée, actions d'accompagnement vers l'emploi, points d'information spécialisés. Elle sert de repère pour orienter, jamais d'étiquette.",
+    corps: "« Primo-arrivant » désigne une personne étrangère non européenne, admise à séjourner durablement en France depuis peu de temps, qui s'engage dans un parcours d'intégration. Cette qualité ouvre l'accès à des dispositifs dédiés : formation linguistique renforcée, actions d'accompagnement vers l'emploi, points d'information spécialisés. Elle sert de repère pour orienter, jamais d'étiquette.",
     relations: [
       { ficheId: 'contrat-integration-republicaine', type: 'voir-aussi' },
       { ficheId: 'fle', type: 'voir-aussi' },
@@ -3547,17 +3829,13 @@ var LEXIQUE_FICHES = [
     id: 'cumul-emploi-retraite', titre: 'Cumul emploi-retraite', titreDeTri: 'Cumul emploi-retraite',
     type: 'terme', univers: 'droit-travail', registres: ['langage-administratif', 'langage-juridique'],
     variantesRecherche: ['travailler en touchant sa retraite', 'reprendre un emploi à la retraite', 'cumul retraite et salaire'],
-    corps: "Le cumul emploi-retraite permet de reprendre ou de continuer une activité professionnelle tout en touchant sa pension de retraite. Il peut être « intégral » : la pension est versée en entier, sans limite de revenu, quand on a l'âge du taux plein et toutes ses conditions ; sinon il est « plafonné » : la somme du salaire et de la pension ne doit pas dépasser un certain niveau, faute de quoi la pension est réduite. Depuis 2023, reprendre une activité peut, sous conditions, générer de nouveaux droits.",
+    corps: "Le cumul emploi-retraite permet de reprendre ou de continuer une activité professionnelle tout en touchant sa pension de retraite. Il peut être « intégral » : la pension est versée en entier, sans limite de revenu, quand on a l'âge du taux plein et toutes ses conditions ; sinon il est « plafonné » : la somme du salaire et de la pension ne doit pas dépasser un certain niveau, faute de quoi la pension est réduite. Depuis une réforme récente, reprendre une activité peut, sous conditions, générer de nouveaux droits.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Cumul emploi-retraite du salarié » (fiche vérifiée le 1er janvier 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F13243" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, actualité « Cumul emploi-retraite : de nouveaux droits à pension »', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A16717' },
       lignes: [
-        { libelle: "Plafond du cumul plafonné", valeur: "160 % du Smic, soit 2 916,85 € brut par mois, ou le dernier salaire mensuel brut si c'est plus avantageux", categorie: 'montant', peutChanger: true },
-        { libelle: "Activité de faible importance (cumul intégral sans taux plein)", valeur: "moins du tiers du Smic annuel : 7 292,13 € brut pour une retraite en 2026", categorie: 'montant', peutChanger: true },
-        { libelle: "Cumul intégral", valeur: "retraite à taux plein et toutes les pensions liquidées, entre 62 et 67 ans avec le nombre de trimestres exigé, ou à 67 ans et plus", categorie: 'seuil', peutChanger: true },
-        { libelle: "Changement des règles", valeur: "à compter du 1er janvier 2027 (loi de financement de la sécurité sociale pour 2026)", categorie: 'date', peutChanger: true }
-      ],
-      phraseGenerale: "Reprendre un travail en étant retraité est possible, avec ou sans plafond selon la situation. Les plafonds changent chaque année et les règles vont changer : vérifiez-les sur la page officielle ou auprès de l'Assurance retraite."
+        { libelle: "Nouveaux droits en cas de reprise d'activité", valeur: 'depuis le 1er septembre 2023', categorie: 'date', peutChanger: true }
+      ]
     },
     relations: [
       { ficheId: 'cumul-integral-ou-cumul-plafonne', type: 'voir-aussi' },
@@ -3566,10 +3844,19 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
-    id: 'suspension-reforme-retraites-2026', titre: 'La suspension de la réforme des retraites (2026-2028)', titreDeTri: 'Suspension de la reforme des retraites 2026-2028', type: 'terme',
+    id: 'suspension-reforme-retraites-2026', titre: 'La suspension de la réforme des retraites', titreDeTri: 'Suspension de la reforme des retraites', type: 'terme',
     univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ['réforme des retraites suspendue', 'départ retraite carrière longue 2026', 'bonification retraite enfants'],
-    corps: "Depuis le 1er septembre 2026, la réforme des retraites de 2023 est suspendue jusqu'en 2028 : le relèvement de l'âge légal de départ et l'allongement de la durée d'assurance sont gelés pour les générations concernées par cette période. Les conditions de départ anticipé pour carrière longue sont assouplies pendant la suspension. Les règles de calcul liées aux enfants évoluent aussi, pour réduire les écarts entre parents dans l'accès à un départ anticipé. Ce que cela change concrètement dépend de l'année de naissance et de la carrière de chacun, et peut encore bouger d'ici 2028 : un entretien information retraite permet de le vérifier avec précision, plutôt qu'une règle générale à retenir par cœur.",
+    corps: "La réforme des retraites est suspendue pour une période limitée : le relèvement de l'âge légal de départ et l'allongement de la durée d'assurance sont gelés pour les générations concernées par cette période. Les conditions de départ anticipé pour carrière longue sont assouplies pendant la suspension. Les règles de calcul liées aux enfants évoluent aussi, pour réduire les écarts entre parents dans l'accès à un départ anticipé. Ce que cela change concrètement dépend de l'année de naissance et de la carrière de chacun, et peut encore bouger : un entretien information retraite permet de le vérifier avec précision, plutôt qu'une règle générale à retenir par cœur.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, actualité sur la suspension de la réforme des retraites', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18825' },
+      lignes: [
+        { libelle: 'Début de la suspension', valeur: 'depuis le 1er septembre 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Fin prévue de la suspension', valeur: "jusqu'en 2028", categorie: 'date', peutChanger: true },
+        { libelle: 'Réforme concernée', valeur: 'celle de 2023', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'entretien-information-retraite', type: 'voir-aussi' },
       { ficheId: 'releve-de-carriere', type: 'voir-aussi' },
@@ -3582,14 +3869,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['réduire son temps de travail en fin de carrière', 'temps partiel avant la retraite', 'partir en douceur'],
     corps: "La retraite progressive permet, à partir d'un certain âge et avec une durée d'assurance suffisante, de réduire son temps de travail tout en touchant une partie de sa pension pour compenser la baisse de salaire. On continue à cotiser, ce qui augmente la pension définitive au moment du départ complet. C'est un moyen d'aménager une fin de carrière plutôt que de s'arrêter d'un coup. La demande se fait auprès de l'employeur puis de la caisse de retraite.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Retraite progressive du salarié » (fiche vérifiée le 17 novembre 2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12842" },
+      verifieLe: '2026-11-27',
+      source: { nom: 'Service-Public.fr, « Retraite progressive du salarié » (fiche vérifiée le 17 novembre 2025)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12842' },
       lignes: [
-        { libelle: "Âge minimum", valeur: "60 ans", categorie: 'seuil', peutChanger: true },
-        { libelle: "Durée d'assurance", valeur: "150 trimestres", categorie: 'seuil', peutChanger: true },
-        { libelle: "Temps partiel", valeur: "entre 40 % et 80 % d'un temps complet", categorie: 'pourcent', peutChanger: true },
-        { libelle: "Demande à l'employeur", valeur: "au moins 2 mois avant la date souhaitée, par lettre recommandée", categorie: 'duree', peutChanger: true },
-        { libelle: "Demande aux caisses de retraite", valeur: "au plus tôt 5 mois avant la date souhaitée", categorie: 'duree', peutChanger: true }
+        { libelle: 'Âge minimum', valeur: '60 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: "Durée d'assurance", valeur: '150 trimestres', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Temps partiel', valeur: "entre 40 % et 80 % d'un temps complet", categorie: 'pourcent', peutChanger: true },
+        { libelle: "Demande à l'employeur", valeur: 'au moins 2 mois avant la date souhaitée, par lettre recommandée', categorie: 'duree', peutChanger: true },
+        { libelle: 'Demande aux caisses de retraite', valeur: 'au plus tôt 5 mois avant la date souhaitée', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "La retraite progressive permet de réduire son temps de travail en touchant une partie de sa retraite. L'âge, le nombre de trimestres et les délais changent : vérifiez-les sur la page officielle."
     },
@@ -3611,7 +3898,14 @@ var LEXIQUE_FICHES = [
     id: 'entretien-information-retraite', titre: 'Entretien information retraite', titreDeTri: 'Entretien information retraite',
     type: 'terme', univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ['entretien retraite à 45 ans', 'rendez-vous conseiller retraite', 'estimation de ma retraite'],
-    corps: "L'entretien information retraite est un rendez-vous gratuit, proposé à partir de 45 ans, avec un conseiller de sa caisse de retraite. Il fait le point sur la carrière enregistrée, estime les droits futurs selon différents âges de départ, et répond aux questions (rachat de trimestres, périodes à l'étranger, effet d'un temps partiel...). Il n'engage à rien et peut être demandé plusieurs fois au fil de la carrière.",
+    corps: "L'entretien information retraite est un rendez-vous gratuit, proposé à partir d'un certain âge, avec un conseiller de sa caisse de retraite. Il fait le point sur la carrière enregistrée, estime les droits futurs selon différents âges de départ, et répond aux questions (rachat de trimestres, périodes à l'étranger, effet d'un temps partiel...). Il n'engage à rien et peut être demandé plusieurs fois au fil de la carrière.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Entretien information retraite »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F17904' },
+      lignes: [
+        { libelle: 'Âge à partir duquel il est proposé', valeur: 'à partir de 45 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'releve-de-carriere', type: 'voir-aussi' },
       { ficheId: 'evolution-professionnelle', type: 'voir-aussi' }
@@ -3913,7 +4207,16 @@ var LEXIQUE_FICHES = [
     id: 'diplomes-de-francais', titre: 'Les diplômes et tests de français (DELF, DILF, TCF)', titreDeTri: 'Diplomes et tests de francais',
     type: 'terme', univers: 'formation', registres: ['langage-administratif'],
     variantesRecherche: ['DELF', 'DILF', 'TCF', 'diplôme de français pour étranger'],
-    corps: "Plusieurs certifications attestent le niveau de français d'une personne non francophone. Le DILF valide un premier niveau (A1). Le DELF, en plusieurs versions dont une « pro », couvre les niveaux A1 à B2 et se passe une fois pour toutes. Le TCF est un test dont le résultat, valable deux ans, situe le niveau sur toute l'échelle : il est souvent demandé pour un titre de séjour ou la naturalisation. On choisit selon l'objectif : garder un diplôme, ou fournir un résultat récent.",
+    corps: "Plusieurs certifications attestent le niveau de français d'une personne non francophone. Le DILF valide un premier niveau. Le DELF, en plusieurs versions dont une « pro », couvre plusieurs niveaux et se passe une fois pour toutes. Le TCF est un test dont le résultat, valable pendant une durée limitée, situe le niveau sur toute l'échelle : il est souvent demandé pour un titre de séjour ou la naturalisation. On choisit selon l'objectif : garder un diplôme, ou fournir un résultat récent.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'France Éducation international, page « Diplômes et tests »', url: 'https://www.france-education-international.fr/hub/diplomes-tests' },
+      lignes: [
+        { libelle: 'Niveau validé par le DILF', valeur: 'A1.1', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Niveaux couverts par le DELF', valeur: 'de A1 à B2', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Validité du résultat du TCF', valeur: 'deux ans', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'cecrl', type: 'voir-aussi' },
       { ficheId: 'fle', type: 'voir-aussi' }
@@ -3957,7 +4260,14 @@ var LEXIQUE_FICHES = [
     id: 'contrat-d-engagement', titre: "Contrat d'engagement", titreDeTri: 'Contrat d engagement',
     type: 'terme', univers: 'dispositifs', registres: ['langage-france-travail', 'langage-administratif'],
     variantesRecherche: ['contrat d engagement France Travail', 'PPAE', 'ce que je signe avec mon conseiller', 'engagements réciproques'],
-    corps: "Le contrat d'engagement est le document signé avec France Travail, la mission locale ou Cap emploi au début d'un accompagnement. Il précise le projet, les actions prévues de part et d'autre, un rythme de contacts et des engagements réciproques : la structure accompagne et propose, la personne s'implique dans les démarches convenues. Depuis 2025, il remplace l'ancien projet personnalisé d'accès à l'emploi et concerne aussi les bénéficiaires du RSA. Il se révise quand la situation change.",
+    corps: "Le contrat d'engagement est le document signé avec France Travail, la mission locale ou Cap emploi au début d'un accompagnement. Il précise le projet, les actions prévues de part et d'autre, un rythme de contacts et des engagements réciproques : la structure accompagne et propose, la personne s'implique dans les démarches convenues. Il remplace l'ancien projet personnalisé d'accès à l'emploi et concerne aussi les bénéficiaires du RSA. Il se révise quand la situation change.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'France Travail, page « Le contrat d’engagement »', url: 'https://www.francetravail.fr/candidat/francetravail-et-vous/contrat-d-engagement.html' },
+      lignes: [
+        { libelle: 'Contrat d’engagement obligatoire pour toute personne nouvellement inscrite', valeur: 'depuis le 1er janvier 2025', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'actualisation', type: 'voir-aussi' },
       { ficheId: 'diagnostic-partage', type: 'voir-aussi' },
@@ -4208,7 +4518,14 @@ var LEXIQUE_FICHES = [
     id: 'cape', titre: "Contrat d'appui au projet d'entreprise (CAPE)", titreDeTri: "Contrat d appui au projet d entreprise CAPE",
     type: 'terme', univers: 'entrepreneuriat-independance', registres: ['langage-administratif'],
     variantesRecherche: ['CAPE cooperative', 'tester une activite avant de creer', 'phase de test entreprise'],
-    corps: "Le CAPE (contrat d'appui au projet d'entreprise) permet de préparer la création d'une activité avec l'appui d'une structure accompagnatrice (une entreprise ou une association, par exemple une coopérative d'activité et d'emploi), en conservant sous conditions ses aides sociales, comme l'allocation chômage ou le RSA. Il dure un an au plus, renouvelable deux fois, soit jusqu'à 36 mois.",
+    corps: "Le CAPE est une phase de test, dans une coopérative d'activité et d'emploi, pour développer une activité sans créer d'entreprise et sans perdre ses allocations : pendant une durée limitée, la personne facture ses clients sous le numéro de la coopérative, avant de décider si elle poursuit avec un contrat d'entrepreneur salarié associé.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: "Service-public.gouv.fr, fiche « Contrat d'appui au projet d'entreprise (Cape) »", url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F11299' },
+      lignes: [
+        { libelle: 'Durée maximale du CAPE', valeur: "jusqu'à 36 mois", categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'cae', type: 'voir-aussi' }
     ]
@@ -4256,7 +4573,14 @@ var LEXIQUE_FICHES = [
     id: 'fonds-d-aide-aux-jeunes', titre: "Fonds d'aide aux jeunes (FAJ)", titreDeTri: 'Fonds d aide aux jeunes FAJ',
     type: 'terme', univers: 'dispositifs', registres: ['langage-cip', 'langage-administratif'],
     variantesRecherche: ['FAJ', 'aide urgente jeune 18-25 ans', 'aide ponctuelle jeune insertion'],
-    corps: "Le fonds d'aide aux jeunes est une aide financière ponctuelle du conseil départemental, versée via la Mission locale, pour répondre à un besoin urgent d'un jeune de 18 à 25 ans en difficulté d'insertion (transport, alimentation, logement...). Le montant et les conditions varient d'un département à l'autre.",
+    corps: "Le fonds d'aide aux jeunes est une aide financière ponctuelle du conseil départemental, versée via la Mission locale, pour répondre à un besoin urgent d'un jeune en difficulté d'insertion (transport, alimentation, logement...). Le montant et les conditions varient d'un département à l'autre.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Quelles aides pour financer le permis de conduire ? » (F13609), rubrique sur le Fonds d’aide aux jeunes', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F13609' },
+      lignes: [
+        { libelle: 'Âge des jeunes concernés', valeur: 'de 18 à 25 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'mission-locale', type: 'voir-aussi' }
     ]
@@ -4286,7 +4610,16 @@ var LEXIQUE_FICHES = [
     id: 'indemnite-legale-de-licenciement', titre: 'Indemnité légale de licenciement', titreDeTri: 'Indemnite legale de licenciement',
     type: 'terme', univers: 'droit-travail', registres: ['langage-juridique'],
     variantesRecherche: ['montant indemnite licenciement', 'combien indemnite de licenciement'],
-    corps: "L'indemnité légale de licenciement est due par l'employeur à tout salarié licencié ayant au moins huit mois d'ancienneté, sauf faute grave ou lourde. Elle vaut un quart de mois de salaire par année d'ancienneté jusqu'à dix ans, puis un tiers de mois par année au-delà. Une convention collective ou le contrat de travail peuvent prévoir un montant plus favorable.",
+    corps: "L'indemnité légale de licenciement est due par l'employeur à tout salarié licencié ayant une ancienneté minimale, sauf faute grave ou lourde. Elle vaut une fraction de mois de salaire par année d'ancienneté, plus élevée au-delà d'un certain seuil d'ancienneté. Une convention collective ou le contrat de travail peuvent prévoir un montant plus favorable.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: "Code du travail numérique, fiche « L'indemnité légale de licenciement » et article R1234-2", url: 'https://code.travail.gouv.fr/fiche-ministere-travail/lindemnite-legale-de-licenciement' },
+      lignes: [
+        { libelle: 'Ancienneté minimale', valeur: 'au moins huit mois', categorie: 'duree', peutChanger: true },
+        { libelle: "Montant jusqu'à dix ans d'ancienneté", valeur: "un quart de mois de salaire par année d'ancienneté", categorie: 'montant', peutChanger: true },
+        { libelle: "Montant au-delà de dix ans d'ancienneté", valeur: 'un tiers de mois de salaire par année au-delà', categorie: 'montant', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'licenciement', type: 'voir-aussi' }
     ]
@@ -4295,7 +4628,14 @@ var LEXIQUE_FICHES = [
     id: 'homologation-rupture-conventionnelle', titre: 'Homologation (rupture conventionnelle)', titreDeTri: 'Homologation rupture conventionnelle',
     type: 'terme', univers: 'droit-travail', registres: ['langage-administratif'],
     variantesRecherche: ['homologation rupture conventionnelle', 'validation rupture conventionnelle par administration'],
-    corps: "L'homologation est la validation de la rupture conventionnelle par l'administration du travail (la DDETS), après le délai de rétractation. Elle vérifie que le consentement du salarié est libre et que l'indemnité prévue respecte au moins le minimum légal. Sans réponse dans les 15 jours ouvrables, l'homologation est considérée comme acquise.",
+    corps: "L'homologation est la validation de la rupture conventionnelle par l'administration du travail (la DDETS), après le délai de rétractation. Elle vérifie que le consentement du salarié est libre et que l'indemnité prévue respecte au moins le minimum légal. Sans réponse dans le délai légal, l'homologation est considérée comme acquise.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: "Service-public.gouv.fr, fiche « Rupture conventionnelle d'un salarié du secteur privé »", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F19030' },
+      lignes: [
+        { libelle: "Délai de réponse de l'administration", valeur: '15 jours ouvrables', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'rupture-conventionnelle', type: 'voir-aussi' }
     ]
@@ -4304,7 +4644,15 @@ var LEXIQUE_FICHES = [
     id: 'index-egalite-professionnelle', titre: "L'index de l'égalité professionnelle", titreDeTri: "Index de l egalite professionnelle",
     type: 'terme', univers: 'ressources-humaines', registres: ['langage-rh', 'langage-administratif'],
     variantesRecherche: ['index egapro', 'note egalite femmes hommes entreprise'],
-    corps: "L'index de l'égalité professionnelle est une note sur 100 points que toute entreprise d'au moins 50 salariés doit calculer et publier chaque année, à partir de plusieurs indicateurs sur les écarts entre femmes et hommes (rémunération, augmentations, promotions, retour de congé maternité, présence parmi les plus hauts salaires). Une note trop basse pendant plusieurs années peut entraîner une pénalité financière pour l'entreprise.",
+    corps: "L'index de l'égalité professionnelle est une note chiffrée que toute entreprise au-dessus d'un certain effectif doit calculer et publier chaque année, à partir de plusieurs indicateurs sur les écarts entre femmes et hommes (rémunération, augmentations, promotions, retour de congé maternité, présence parmi les plus hauts salaires). Une note trop basse pendant plusieurs années peut entraîner une pénalité financière pour l'entreprise.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Index de l’égalité professionnelle » (F35103)', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F35103' },
+      lignes: [
+        { libelle: 'Note maximale', valeur: '100 points', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Effectif des entreprises concernées', valeur: 'au moins 50 salariés', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'discrimination', type: 'voir-aussi' }
     ]
@@ -4322,7 +4670,14 @@ var LEXIQUE_FICHES = [
     id: 'complementaire-sante-collective', titre: 'Complémentaire santé collective', titreDeTri: 'Complementaire sante collective',
     type: 'terme', univers: 'protection-sociale', registres: ['langage-rh', 'langage-administratif'],
     variantesRecherche: ['mutuelle obligatoire entreprise', 'mutuelle collective employeur'],
-    corps: "La complémentaire santé collective est la mutuelle d'entreprise que tout employeur du secteur privé doit proposer à ses salariés depuis 2016, avec un panier de soins minimal fixé par la loi et une participation financière de l'employeur d'au moins la moitié de la cotisation.",
+    corps: "La complémentaire santé collective est la mutuelle d'entreprise que tout employeur du secteur privé doit proposer à ses salariés depuis plusieurs années, avec un panier de soins minimal fixé par la loi et une participation financière de l'employeur d'au moins la moitié de la cotisation.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Complémentaire santé collective » (F33754)', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F33754' },
+      lignes: [
+        { libelle: 'Part minimale de la cotisation financée par l’employeur', valeur: 'au moins 50 %', categorie: 'pourcent', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'css', type: 'a-ne-pas-confondre' },
       { ficheId: 'prevoyance-complementaire', type: 'voir-aussi' }
@@ -4350,7 +4705,14 @@ var LEXIQUE_FICHES = [
     id: 'delegue-syndical', titre: 'Délégué syndical', titreDeTri: 'Delegue syndical',
     type: 'terme', univers: 'droit-travail', registres: ['langage-rh', 'langage-juridique'],
     variantesRecherche: ['delegue syndical entreprise', 'representant syndicat entreprise'],
-    corps: "Le délégué syndical est désigné par un syndicat représentatif pour négocier avec l'employeur. Chaque syndicat représentatif dans une entreprise ou un établissement d'au moins 50 salariés peut en désigner un. Dans un établissement plus petit, les syndicats représentatifs peuvent désigner, pour la durée de son mandat, un membre de la délégation du personnel au CSE comme délégué syndical. C'est un mandat distinct de celui d'élu du CSE, même si la même personne peut cumuler les deux.",
+    corps: "Le délégué syndical est un salarié désigné par un syndicat représentatif pour négocier avec l'employeur (accords d'entreprise, salaires...). Sa désignation n'est en principe possible qu'à partir d'un certain effectif, une dérogation permettant, dans les entreprises plus petites, de désigner un élu du CSE pour ce rôle. C'est un mandat distinct de celui d'élu du CSE, même si la même personne peut cumuler les deux.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Code du travail numérique, article L2143-3', url: 'https://code.travail.gouv.fr/code-du-travail/l2143-3' },
+      lignes: [
+        { libelle: 'Effectif minimal pour désigner un délégué syndical', valeur: 'à partir de 50 salariés', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'cse', type: 'a-ne-pas-confondre' }
     ]
@@ -4359,7 +4721,16 @@ var LEXIQUE_FICHES = [
     id: 'visite-d-information-et-de-prevention', titre: "Visite d'information et de prévention (VIP)", titreDeTri: "Visite d information et de prevention VIP",
     type: 'terme', univers: 'sante-travail', registres: ['langage-administratif'],
     variantesRecherche: ['VIP visite medicale embauche', 'visite medicale a l embauche'],
-    corps: "La visite d'information et de prévention (VIP) est la visite médicale que l'employeur doit organiser pour chaque salarié dans les trois mois suivant sa prise de poste, puis la renouveler périodiquement (tous les quatre ans en général, avec une visite intermédiaire à deux ans). Contrairement à l'ancienne visite médicale d'embauche, elle peut être réalisée par un professionnel de santé autre qu'un médecin.",
+    corps: "La visite d’information et de prévention (VIP) est la visite médicale que l’employeur doit organiser pour chaque salarié dans un délai fixé suivant sa prise de poste, puis la renouveler périodiquement, selon une fréquence fixée par le médecin du travail dans la limite d’un maximum. Contrairement à l’ancienne visite médicale d’embauche, elle peut être réalisée par un professionnel de santé autre qu’un médecin. Les salariés exposés à certains risques bénéficient d’un suivi plus rapproché (suivi individuel renforcé), avec une visite intermédiaire.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Code du travail numérique, articles R4624-16 et R4624-28 et fiche sur la visite d’information et de prévention', url: 'https://code.travail.gouv.fr/code-du-travail/r4624-16' },
+      lignes: [
+        { libelle: 'Délai après la prise de poste', valeur: 'dans les trois mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Renouvellement de la visite d’information et de prévention', valeur: 'au plus tous les cinq ans', categorie: 'duree', peutChanger: true },
+        { libelle: 'Visite intermédiaire (suivi individuel renforcé seulement)', valeur: 'au plus tard deux ans après la visite avec le médecin du travail', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'visite-de-reprise', type: 'voir-aussi' }
     ]
@@ -4471,7 +4842,15 @@ var LEXIQUE_FICHES = [
     id: 'attestation-de-demande-d-asile', titre: "Attestation de demande d'asile", titreDeTri: 'Attestation de demande d asile',
     type: 'terme', univers: 'demarches-administratives', registres: ['langage-administratif', 'langage-juridique'],
     variantesRecherche: ['ADA demande asile', 'papier pendant ma demande d asile', 'preuve demande asile en cours'],
-    corps: "L'attestation de demande d'asile (ADA) atteste qu'une demande d'asile est en cours d'examen par l'OFPRA ou en recours devant la Cour nationale du droit d'asile. Elle autorise à rester en France pendant l'instruction. Après six mois sans décision, sa durée de validité conditionne la possibilité, pour un employeur, de demander une autorisation de travail.",
+    corps: "L'attestation de demande d'asile (ADA) atteste qu'une demande d'asile est en cours d'examen par l'OFPRA ou en recours devant la Cour nationale du droit d'asile. Elle autorise à rester en France pendant l'instruction. Après un certain délai sans décision, sa durée de validité conditionne la possibilité, pour un employeur, de demander une autorisation de travail.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Demandeur d’asile : autorisation de travail » (F2741)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2741' },
+      lignes: [
+        { libelle: 'Délai sans décision de l’Ofpra avant de pouvoir demander l’autorisation de travail', valeur: 'six mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Point de départ de ce délai pour les demandes à partir du 12 juin 2026', valeur: 'date d’enregistrement de la demande au guichet unique (GUDA)', categorie: 'date', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'ofpra', type: 'voir-aussi' }
     ]
@@ -4482,14 +4861,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['devenir francais', 'demande de nationalite francaise', 'decret de naturalisation'],
     corps: "La naturalisation par décret est la voie principale pour devenir français quand on ne l'est pas de naissance ni par mariage. C'est une demande, pas un droit : après un dossier, un entretien d'assimilation en préfecture et une enquête, l'État décide seul. En cas d'accord, le nom de la personne paraît dans un décret publié au Journal officiel.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Naturalisation par décret » (fiche vérifiée le 16 juillet 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2213" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-Public.fr, « Naturalisation par décret » (fiche vérifiée le 16 juillet 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2213' },
       lignes: [
-        { libelle: "Résidence en France exigée", valeur: "5 ans, ou 2 ans dans certains cas (diplômés de l'enseignement supérieur français, services rendus à la France, intégration exceptionnelle)", categorie: 'duree', peutChanger: true },
-        { libelle: "Timbre fiscal", valeur: "255 € (127,50 € en Guyane)", categorie: 'montant', peutChanger: true },
+        { libelle: 'Résidence en France exigée', valeur: "5 ans, ou 2 ans dans certains cas (diplômés de l'enseignement supérieur français, services rendus à la France, intégration exceptionnelle)", categorie: 'duree', peutChanger: true },
+        { libelle: 'Timbre fiscal', valeur: '255 € (127,50 € en Guyane)', categorie: 'montant', peutChanger: true },
         { libelle: "Délai de réponse de l'administration", valeur: "18 mois à partir du récépissé, 12 mois si l'on vit en France depuis au moins 10 ans", categorie: 'duree', peutChanger: true }
       ],
-      phraseGenerale: "La naturalisation par décret demande une durée de résidence, une connaissance suffisante du français et un timbre fiscal. Les durées et les montants changent : vérifiez-les sur la page officielle."
+      phraseGenerale: 'La naturalisation par décret demande une durée de résidence, une connaissance suffisante du français et un timbre fiscal. Les durées et les montants changent : vérifiez-les sur la page officielle.'
     },
     relations: [
       { ficheId: 'examen-civique', type: 'voir-aussi' }
@@ -4499,16 +4878,13 @@ var LEXIQUE_FICHES = [
     id: 'examen-civique', titre: 'Examen civique', titreDeTri: 'Examen civique',
     type: 'terme', univers: 'demarches-administratives', registres: ['langage-administratif'],
     variantesRecherche: ['examen civique naturalisation', 'questionnaire valeurs de la republique', 'test civique quarante questions'],
-    corps: "L'examen civique est un questionnaire en français, obligatoire depuis le 1er janvier 2026, sur les valeurs, les institutions, l'histoire et le fonctionnement de la société françaises. Il est exigé pour la naturalisation par décret et pour certaines cartes de séjour de longue durée, avec des dispenses (personnes réfugiées, personnes âgées installées depuis longtemps, handicap empêchant l'évaluation).",
+    corps: "L'examen civique est un questionnaire en français, obligatoire depuis une date récente, sur les valeurs, les institutions, l'histoire et le fonctionnement de la société françaises. Il est exigé pour la naturalisation par décret et pour certaines cartes de séjour de longue durée, avec des dispenses (personnes réfugiées, personnes âgées installées depuis longtemps, handicap empêchant l'évaluation).",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Examen civique » (fiche vérifiée le 16 juillet 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39426" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr (fiche F39530)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39530' },
       lignes: [
-        { libelle: "Nombre de questions", valeur: "40, à choix multiples", categorie: 'seuil', peutChanger: true },
-        { libelle: "Bonnes réponses nécessaires", valeur: "32", categorie: 'seuil', peutChanger: true },
-        { libelle: "Durée maximale", valeur: "45 minutes", categorie: 'duree', peutChanger: true }
-      ],
-      phraseGenerale: "L'examen civique est un questionnaire passé sur support numérique dans un centre agréé. Le nombre de questions et le seuil de réussite peuvent changer : vérifiez-les sur la page officielle."
+        { libelle: "Obligation de l'examen civique", valeur: 'depuis le 1er janvier 2026', categorie: 'date', peutChanger: true }
+      ]
     },
     relations: [
       { ficheId: 'naturalisation-par-decret', type: 'voir-aussi' }
@@ -4520,12 +4896,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['echanger permis etranger', 'accord reciprocite permis', 'pays accord permis conduire'],
     corps: "Un accord de réciprocité est un accord entre la France et un autre pays qui permet d'échanger le permis de conduire de l'un contre celui de l'autre, sans repasser l'examen. Il ne concerne que certains pays hors Union européenne : sans un tel accord, il faut repasser le code et la conduite en France.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-Public.fr, « Échange d'un permis de conduire étranger » (fiche vérifiée le 1er juin 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1460" },
+      verifieLe: '2026-11-27',
+      source: { nom: "Service-Public.fr, « Échange d'un permis de conduire étranger » (fiche vérifiée le 1er juin 2026)", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1460' },
       lignes: [
-        { libelle: "Timbre fiscal électronique", valeur: "40 € (20 € en Guyane), payé à la fin de la démarche en ligne", categorie: 'montant', peutChanger: true },
-        { libelle: "Validité d'un permis hors UE et EEE après installation", valeur: "1 an à partir de la résidence normale en France", categorie: 'duree', peutChanger: true },
-        { libelle: "Délai pour demander l'échange, étranger arrivé en France", valeur: "1 an à compter de la résidence normale", categorie: 'duree', peutChanger: true }
+        { libelle: 'Timbre fiscal électronique', valeur: '40 € (20 € en Guyane), payé à la fin de la démarche en ligne', categorie: 'montant', peutChanger: true },
+        { libelle: "Validité d'un permis hors UE et EEE après installation", valeur: '1 an à partir de la résidence normale en France', categorie: 'duree', peutChanger: true },
+        { libelle: "Délai pour demander l'échange, étranger arrivé en France", valeur: '1 an à compter de la résidence normale', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "Un permis étranger peut s'échanger contre un permis français, dans un délai limité après l'installation en France. Le prix et les délais changent selon le pays d'origine : vérifiez-les sur la page officielle."
     },
@@ -4557,7 +4933,17 @@ var LEXIQUE_FICHES = [
     id: 'liberation-sous-contrainte', titre: 'Libération sous contrainte', titreDeTri: 'Liberation sous contrainte',
     type: 'terme', univers: 'dispositifs', registres: ['langage-juridique', 'langage-administratif'],
     variantesRecherche: ['liberation sous contrainte', 'sortie automatique fin de peine', 'trois mois de prison restants'],
-    corps: "La libération sous contrainte est un aménagement de peine dont bénéficie, en principe automatiquement, une personne condamnée à moins de deux ans à qui il reste trois mois de prison à exécuter, sauf décision contraire motivée du juge de l'application des peines. Pour une peine de deux à cinq ans, elle est possible aux deux tiers de la peine, mais elle est alors examinée au cas par cas.",
+    corps: "La libération sous contrainte est un aménagement de peine dont bénéficie, en principe automatiquement, une personne condamnée à une peine courte à qui il reste peu de temps de prison à exécuter, sauf décision contraire motivée du juge de l'application des peines. Pour une peine plus longue, elle est possible à une étape avancée de la peine, mais elle est alors examinée au cas par cas.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Ministère de la Justice, Infos rapides Justice n° 36 (mars 2026)', url: 'https://www.justice.gouv.fr/sites/default/files/2026-03/Infos_rapides_Justice_n36_0.pdf' },
+      lignes: [
+        { libelle: 'Peine concernée (en principe automatique)', valeur: 'deux ans ou moins', categorie: 'duree', peutChanger: true },
+        { libelle: 'Temps de prison restant à exécuter', valeur: 'trois mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Peine plus longue (examen au cas par cas)', valeur: 'cinq ans au plus', categorie: 'duree', peutChanger: true },
+        { libelle: 'Moment possible pour une peine plus longue', valeur: 'aux deux tiers de la peine', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'amenagement-de-peine', type: 'voir-aussi' }
     ]
@@ -4593,7 +4979,14 @@ var LEXIQUE_FICHES = [
     id: 'contrat-emploi-penitentiaire', titre: "Contrat d'emploi pénitentiaire", titreDeTri: 'Contrat d emploi penitentiaire',
     type: 'terme', univers: 'contrats-statuts-emploi', registres: ['langage-administratif', 'langage-juridique'],
     variantesRecherche: ['contrat emploi penitentiaire', 'travailler en detention', 'remplace acte engagement detenu'],
-    corps: "Le contrat d'emploi pénitentiaire est le contrat signé, depuis mai 2022, par une personne détenue qui travaille. Il remplace l'ancien acte d'engagement et fixe une rémunération minimale, une durée de travail et un emploi du temps. Des droits sociaux s'ouvrent progressivement à ces travailleurs (retraite, assurance chômage, accidents du travail, congé maternité), à un rythme distinct de celui des salariés classiques.",
+    corps: "Le contrat d'emploi pénitentiaire est le contrat signé par une personne détenue qui travaille. Il remplace l'ancien acte d'engagement et fixe une rémunération minimale, une durée de travail et un emploi du temps. Des droits sociaux s'ouvrent progressivement à ces travailleurs (retraite, assurance chômage, accidents du travail, congé maternité), à un rythme distinct de celui des salariés classiques.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Ministère de la Justice, actualité « Réforme du travail pénitentiaire : entrée en vigueur »', url: 'https://www.justice.gouv.fr/actualites/actualite/reforme-du-travail-penitentiaire-entre-vigueur' },
+      lignes: [
+        { libelle: "Mise en place du contrat d'emploi pénitentiaire", valeur: 'depuis le 1er mai 2022', categorie: 'date', peutChanger: false }
+      ]
+    },
     relations: [
       { ficheId: 'france-travail-justice', type: 'voir-aussi' }
     ]
@@ -4612,7 +5005,16 @@ var LEXIQUE_FICHES = [
     id: 'prescription-delai', titre: 'Prescription (délai)', titreDeTri: 'Prescription delai',
     type: 'terme', univers: 'droit-travail', registres: ['langage-juridique'],
     variantesRecherche: ['delai de prescription prud hommes', 'delai pour saisir le juge', 'jusqu a quand agir contre mon employeur'],
-    corps: "La prescription est le délai au-delà duquel il n'est plus possible de saisir le conseil de prud'hommes. Il varie selon le litige : douze mois après un licenciement, deux ans pour un désaccord sur l'exécution du contrat, trois ans pour des salaires non payés. Passé ce délai, la demande n'est plus recevable, quel que soit le fond du dossier.",
+    corps: "La prescription est le délai au-delà duquel il n'est plus possible de saisir le conseil de prud'hommes. Il varie selon le litige : court après un licenciement, plus long pour un désaccord sur l'exécution du contrat, plus long encore pour des salaires non payés. Passé ce délai, la demande n'est plus recevable, quel que soit le fond du dossier.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Code du travail numérique, articles L1471-1 et L3245-1', url: 'https://code.travail.gouv.fr/code-du-travail/l1471-1' },
+      lignes: [
+        { libelle: 'Délai après un licenciement', valeur: 'douze mois', categorie: 'duree', peutChanger: true },
+        { libelle: "Délai pour un désaccord sur l'exécution du contrat", valeur: 'deux ans', categorie: 'duree', peutChanger: true },
+        { libelle: 'Délai pour des salaires non payés', valeur: 'trois ans', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'conseil-de-prud-hommes', type: 'voir-aussi' },
       { ficheId: 'prescription', type: 'a-ne-pas-confondre' }
@@ -4633,7 +5035,14 @@ var LEXIQUE_FICHES = [
     id: 'commandement-de-payer', titre: 'Commandement de payer', titreDeTri: 'Commandement de payer',
     type: 'terme', univers: 'demarches-administratives', registres: ['langage-juridique', 'langage-administratif'],
     variantesRecherche: ['commandement de payer loyer', 'premiere etape expulsion', 'document commissaire de justice loyer impaye'],
-    corps: "Le commandement de payer est le document remis par un commissaire de justice qui réclame les loyers en retard : c'est la première étape d'une procédure d'expulsion. Il ouvre un délai de six semaines pour régler la dette ou trouver un accord avant que le propriétaire ne saisisse le juge.",
+    corps: "Le commandement de payer est le document remis par un commissaire de justice qui réclame les loyers en retard : c'est la première étape d'une procédure d'expulsion. Il ouvre un délai légal pour régler la dette ou trouver un accord avant que le propriétaire ne saisisse le juge.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Loyers impayés et expulsion du locataire » (F31272)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F31272' },
+      lignes: [
+        { libelle: 'Délai pour régler la dette ou trouver un accord', valeur: 'six semaines', categorie: 'duree', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'treve-hivernale', type: 'voir-aussi' }
     ]
@@ -4642,7 +5051,14 @@ var LEXIQUE_FICHES = [
     id: 'permis-a-1-euro-par-jour', titre: 'Permis à 1 euro par jour', titreDeTri: 'Permis a 1 euro par jour',
     type: 'terme', univers: 'mobilite-budget', registres: ['langage-administratif'],
     variantesRecherche: ['permis un euro par jour', 'pret permis sans interet jeune', 'financer permis 15 25 ans'],
-    corps: "Le permis à 1 euro par jour est un prêt sans intérêt pour financer le permis de conduire, réservé aux 15-25 ans à leur première inscription : l'État prend en charge les intérêts, la personne rembourse par petites mensualités. Il faut passer par une auto-école ayant signé la convention avec l'État.",
+    corps: "Le permis à un euro par jour est un prêt sans intérêt pour financer le permis de conduire, réservé aux jeunes à leur première inscription : l'État prend en charge les intérêts, la personne rembourse par petites mensualités. Il faut passer par une auto-école ayant signé la convention avec l'État.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, fiche « Quelles aides pour financer le permis de conduire ? » (F13609)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F13609' },
+      lignes: [
+        { libelle: 'Âge des personnes concernées', valeur: 'de 15 à 25 ans à la signature du contrat de formation', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     relations: [
       { ficheId: 'auto-ecole-sociale', type: 'voir-aussi' }
     ]
@@ -4692,7 +5108,15 @@ var LEXIQUE_FICHES = [
     id: 'taux-d-emploi', titre: "Taux d'emploi", titreDeTri: 'Taux d emploi',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-administratif'],
     variantesRecherche: ['taux emploi france', 'part de la population qui travaille', 'taux emploi seniors'],
-    corps: "Le taux d'emploi mesure la part d'une population qui a un travail, à la différence du taux de chômage qui mesure la part des personnes sans emploi parmi celles qui en cherchent un. Il se calcule le plus souvent sur les 20-64 ans, et se décline par tranche d'âge (par exemple le taux d'emploi des seniors, 55-64 ans). Les deux taux ne bougent pas forcément ensemble : un chômage bas peut coexister avec un taux d'emploi faible, si beaucoup de personnes sont sorties du marché du travail (retraite anticipée, découragement, études longues) sans être comptées comme chômeuses.",
+    corps: "Le taux d'emploi mesure la part d'une population qui a un travail, à la différence du taux de chômage qui mesure la part des personnes sans emploi parmi celles qui en cherchent un. Il se calcule le plus souvent sur la population en âge de travailler, et se décline par tranche d'âge (par exemple le taux d'emploi des seniors). Les deux taux ne bougent pas forcément ensemble : un chômage bas peut coexister avec un taux d'emploi faible, si beaucoup de personnes sont sorties du marché du travail (retraite anticipée, découragement, études longues) sans être comptées comme chômeuses.",
+    detailsAJour: {
+      verifieLe: '2026-12-02',
+      source: { nom: 'Insee, Insee Références « Emploi et chômage en Europe » (édition 2026)', url: 'https://www.insee.fr/fr/statistiques/8733105' },
+      lignes: [
+        { libelle: "Tranche d'âge habituelle du calcul", valeur: '15 à 64 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: "Tranche d'âge des seniors", valeur: '55-64 ans', categorie: 'seuil', peutChanger: true }
+      ]
+    },
     voirAussiChiffres: "Comparer le taux d'emploi de la France à l'Union européenne ici",
     relations: [
       { ficheId: 'chomage-au-sens-du-bit', type: 'voir-aussi' }
@@ -4735,7 +5159,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["complément mode de garde", "aide de la CAF pour la garde", "aide assistante maternelle", "aide garde à domicile"],
     corps: "Le CMG « emploi direct » est une aide versée par la Caf, ou par la MSA, à un parent qui emploie lui-même une assistante maternelle agréée ou une garde à domicile pour garder son enfant. Il prend en charge une partie du coût de la garde. En général, l'enfant doit avoir moins de 6 ans ; un parent isolé peut le toucher jusqu'aux 12 ans de l'enfant. Il fait partie de la Paje, l'ensemble des aides pour l'accueil du jeune enfant, et une autre version existe pour l'accueil dans une structure, décrite sur une page à part. Le montant dépend des ressources du foyer, du nombre d'enfants, du coût horaire de la garde et du nombre d'heures de garde par mois. Les cotisations sociales sont prises en charge à 100 % pour une assistante maternelle agréée et à 50 % pour une garde à domicile, dans la limite d'un plafond mensuel. Chaque mois, le parent déclare la rémunération versée sur le service Pajemploi, qui calcule et verse le CMG. Un simulateur permet d'estimer le montant.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-12-02',
       source: { nom: 'Service-public.gouv.fr, fiche « Complément de libre choix de mode de garde (CMG) : emploi direct » (vérifiée le 26 juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39152' },
       lignes: [
         { libelle: "Âge de l'enfant (cas général)", valeur: 'moins de 6 ans', categorie: 'seuil', peutChanger: true },
@@ -4785,7 +5209,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["réduction générale", "réduction Fillon", "allègement de cotisations patronales", "exonération bas salaires"],
     corps: "La RGDU est une réduction des cotisations sociales que paie l'employeur. Elle est la plus forte au niveau du Smic et diminue à mesure que le salaire augmente. Depuis le 1er janvier 2026, elle s'applique aux rémunérations inférieures à 3 fois le Smic, et elle porte le nom de « réduction générale dégressive unique ». Pour la salariée ou le salarié, rien ne change sur la fiche de paie : la réduction concerne seulement ce que l'employeur verse en plus du salaire. Les particuliers employeurs ne sont pas concernés.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr (entreprises), fiche « Réduction générale dégressive unique (RGDU) de cotisations patronales » (vérifiée le 15 juin 2026)', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F24542' },
       lignes: [
         { libelle: 'Plafond de rémunération', valeur: '3 fois le Smic au 1er janvier 2026 (ou 2,9293 Smic au 1er juin 2026, selon le calcul)', categorie: 'seuil', peutChanger: true },
@@ -4808,7 +5232,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["location voiture électrique pas chère", "voiture électrique 200 euros par mois", "location sociale voiture électrique", "leasing social 2026"],
     corps: "Le leasing social est une aide de l'État pour louer une voiture électrique neuve avec un loyer mensuel plafonné à 200 € TTC, sur au moins 3 ans. Il s'adresse aux personnes majeures dont le revenu fiscal de référence par part est de 16 880 € au plus et qui font beaucoup de route pour leur travail : plus de 10 kilomètres entre le domicile et le lieu de travail avec leur véhicule personnel, ou plus de 8 000 kilomètres par an pour leur activité. On fait la demande auprès d'un professionnel de l'automobile, qui vérifie les conditions, avance l'aide et la déduit du premier loyer, qui est alors de 0 €. L'édition 2026 s'applique aux contrats signés à partir du 16 juillet 2026. On ne peut en bénéficier qu'une seule fois, et les conditions peuvent changer à chaque édition.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Location sociale de voitures électriques (Leasing social 2026) » (vérifiée le 31 juillet 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39280' },
       lignes: [
         { libelle: 'Revenu fiscal de référence par part', valeur: '16 880 € au plus', categorie: 'seuil', peutChanger: true },
@@ -4882,7 +5306,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["indemnité de solidarité nationale", "calamité agricole", "AléaNAT", "pertes de récoltes non assurées"],
     corps: "L'indemnité de solidarité nationale est une indemnisation gérée par l'État pour des exploitants agricoles qui n'étaient pas assurés et qui ont subi des pertes de récoltes à cause d'un aléa climatique. En Dordogne, la commission compétente a reconnu les pertes liées à la sécheresse de 2026 sur tout le département pour plusieurs productions : grandes cultures, légumes frais et industriels, petits fruits. La demande se fait par une téléprocédure en ligne, AléaNAT, ouverte du 1er novembre au 31 décembre 2026. La direction départementale des territoires renseigne sur la démarche.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: "Préfecture de la Dordogne, communiqué « Indemnité de solidarité nationale : ouverture du dispositif d'indemnisation » (28 octobre 2026)", url: 'https://www.dordogne.gouv.fr/Publications/Espace-Presse/Communiques-de-presse-2026/Indemnite-de-solidarite-nationale-Ouverture-du-dispositif-d-indemnisation' },
       lignes: [
         { libelle: 'Territoire concerné par le communiqué', valeur: 'la Dordogne seulement', categorie: 'seuil', peutChanger: true },
@@ -4903,11 +5327,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["guichet unique installation agricole", "installation agriculteur", "cédant agricole", "loi d'orientation agricole"],
     corps: "France Services Agriculture est un réseau en cours de création : un guichet unique dans chaque département à partir du 1er janvier 2027, pour informer, orienter et accompagner les personnes qui ont un projet agricole et les futurs cédants. Il sera tenu par les chambres d'agriculture et par des structures agréées par le préfet de région. Il est issu de la loi d'orientation agricole. Deux niveaux d'accompagnement sont prévus : l'un pour l'accompagnement, l'autre pour des expertises spécifiques. En attendant, le point d'accueil installation-transmission de la chambre d'agriculture reste la porte d'entrée.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-12-02',
       source: { nom: "Cap Métiers Nouvelle-Aquitaine, « Agriculture : bientôt un accompagnement personnalisé à l'installation » (29 octobre 2026)", url: 'https://pro.cap-metiers.fr/formation-vae/agriculture-bientot-un-accompagnement-personnalise-a-linstallation/' },
       lignes: [
         { libelle: 'Entrée en service du guichet unique', valeur: 'à partir du 1er janvier 2027', categorie: 'date', peutChanger: true },
-        { libelle: 'Structures agréées', valeur: 'appel à candidatures de la DRAAF pour agréer les structures (décret n° 2026-323 du 28 avril 2026)', categorie: 'ref', peutChanger: true }
+        { libelle: 'Structures agréées', valeur: 'agrément délivré par la DRAAF (décrets n° 2026-386 et n° 2026-387 du 20 mai 2026), après appel à candidatures', categorie: 'ref', peutChanger: true },
+        { libelle: 'Cahier des charges des structures', valeur: 'fixé par le décret n° 2026-323 du 28 avril 2026', categorie: 'ref', peutChanger: true }
       ],
       phraseGenerale: "France Services Agriculture est un réseau de guichets uniques, un par département, pour informer, orienter et accompagner les personnes qui ont un projet agricole et les futurs cédants. Il est tenu par les chambres d'agriculture et par des structures agréées. Son calendrier de mise en place peut évoluer : le point d'accueil installation-transmission de la chambre d'agriculture reste la porte d'entrée."
     },
@@ -4925,7 +5350,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["allocation de soutien familial", "pension alimentaire non versée", "parent isolé aide CAF", "ASF différentielle"],
     corps: "L'ASF est versée par la Caf, ou par la MSA, à la personne qui élève seule son enfant privé de l'aide de l'un de ses parents. Il faut vivre seul, résider en France et avoir au moins un enfant à charge pour lequel l'autre parent ne participe plus à l'entretien depuis au moins 1 mois, ou verse une pension alimentaire inférieure à 200,78 €. Le montant est de 200,78 € par mois et par enfant. Si une pension est fixée mais impayée, l'ASF est versée à titre d'avance et la Caf peut agir à la place du parent pour la récupérer. Si aucune pension n'est fixée, l'ASF est versée pendant 4 mois : il faut saisir le juge aux affaires familiales dans ce délai pour la garder. L'ASF est supprimée si l'on vit en couple.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-12-02',
       source: { nom: 'Service-public.gouv.fr, fiche « Allocation de soutien familial (ASF) : parents séparés » (vérifiée le 1er avril 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F815' },
       lignes: [
         { libelle: "Montant de l'ASF", valeur: '200,78 € par mois et par enfant', categorie: 'montant', peutChanger: true },
@@ -5050,7 +5475,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["réserviste", "réserve militaire", "réserve gendarmerie", "engagement réserve"],
     corps: "La réserve opérationnelle permet de servir dans les armées en renfort temporaire, tout en gardant un autre emploi. L'engagement se fait par un contrat de 1 à 5 ans, renouvelable, avec une rémunération. Il faut être français (la Légion étrangère accueille certains étrangers anciens militaires), avoir au moins 17 ans, la limite d'âge étant de 72 ans, avoir fait la journée de mobilisation, ne pas avoir été condamné à une peine qui retire les droits civiques ou l'accès à un emploi public, et être apte médicalement. Chaque armée peut fixer un âge cible plus précis. La plupart des armées demandent de candidater en ligne.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Réserve opérationnelle dans les armées » (vérifiée le 18 août 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1188' },
       lignes: [
         { libelle: 'Durée du contrat', valeur: 'de 1 à 5 ans, renouvelable', categorie: 'duree', peutChanger: true },
@@ -5072,7 +5497,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["prime de transport", "prime carburant salarié", "frais de carburant employeur", "plafond exonération prime transport"],
     corps: "Un employeur peut verser à un salarié une prime pour les frais de carburant qu'il engage sur ses trajets entre le domicile et le lieu de travail. Quand toutes les conditions sont remplies, elle peut être exonérée de cotisations et de contributions sociales, jusqu'à un plafond par an et par salarié. Ce plafond, déjà relevé de 300 à 600 €, est fixé à 1 000 € pour les primes versées jusqu'au 31 décembre 2026. Jusqu'à cette date, selon l'Urssaf, la prime peut aussi être versée si le domicile ou le lieu de travail est desservi par un transport collectif, et même si l'employeur participe déjà à l'abonnement de transport en commun. Ces mesures temporaires s'appliquent aussi aux frais d'alimentation des véhicules électriques, hybrides rechargeables ou à hydrogène. À ne pas confondre avec l'aide « grands rouleurs » : celle-ci n'est pas versée par l'employeur.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-12-02',
       source: { nom: 'Urssaf, « Frais de transport domicile - lieu de travail : mesures 2026 » (mis à jour le 30 octobre 2026)', url: 'https://www.urssaf.fr/accueil/actualites/prime-carburant-2026.html' },
       lignes: [
         { libelle: "Plafond d'exonération habituel", valeur: '300 €, déjà relevé à 600 € par an et par salarié', categorie: 'montant', peutChanger: true },
@@ -5117,7 +5542,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["déclarer un médecin traitant", "parcours de soins coordonnés", "hors parcours de soins", "choisir son médecin traitant"],
     corps: "Le médecin traitant est votre premier interlocuteur pour votre santé. On le déclare à sa caisse d'assurance maladie. Pour un enfant de moins de 16 ans, l'un des parents choisit le médecin traitant. Quand on consulte en dehors du parcours de soins, le remboursement est moins élevé. On est remboursé normalement, même sans passer par son médecin traitant, pour certaines consultations : le psychiatre (pour les moins de 26 ans), le gynécologue, l'ophtalmologue, le stomatologue (à condition d'avoir déclaré un médecin traitant), les chirurgiens-dentistes et les sages-femmes.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Médecin traitant et parcours de soins coordonnés » (vérifiée le 21 août 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F163' },
       lignes: [
         { libelle: 'Enfant', valeur: 'moins de 16 ans : un des parents choisit le médecin traitant', categorie: 'seuil', peutChanger: true },
@@ -5138,7 +5563,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["aide facture électricité", "aide facture gaz", "aide chauffage", "chèque énergie papier"],
     corps: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. Il faut que le revenu fiscal de référence du foyer soit inférieur à 11 000 € par unité de consommation, d'après l'avis d'imposition d'il y a deux ans. Depuis le 15 février 2025, il ne finance plus les travaux de rénovation énergétique. Les droits sont ouverts du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante. Un centre d'assistance gratuit répond aux questions. La page officielle qui décrit ces règles date d'octobre 2025 : à relire pour l'année en cours.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Chèque énergie » (vérifiée le 17 octobre 2025, page ancienne)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33667' },
       lignes: [
         { libelle: 'Revenu fiscal de référence', valeur: "moins de 11 000 € par unité de consommation (avis d'imposition d'il y a deux ans)", categorie: 'seuil', peutChanger: true },
@@ -5161,7 +5586,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["minimum vieillesse", "allocation personnes âgées", "complément retraite faible", "retraite trop faible"],
     corps: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par la caisse de retraite (Carsat, MSA...). Son montant varie selon que l'on vit seul ou en couple. Dans le cas général, on peut l'obtenir dès 65 ans ; dès 62 ans pour une retraite anticipée pour carrière longue ou pour handicap. Pour un couple, depuis le 1er janvier 2026, le total des revenus ne doit pas dépasser 1 620,18 € brut par mois ; pour une personne seule, le plafond est plus bas. Les revenus pris en compte sont ceux des 3 mois qui précèdent le début du droit, recalculés sur 12 mois si ce total est dépassé. Si l'on n'a aucune retraite, la demande se fait auprès de la caisse qui verserait la pension.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Allocation de solidarité aux personnes âgées (Aspa) » (vérifiée le 23 juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16871' },
       lignes: [
         { libelle: 'Âge (cas général)', valeur: 'dès 65 ans', categorie: 'seuil', peutChanger: true },
@@ -5186,7 +5611,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["majoration vie autonome", "complément AAH", "aide AAH logement indépendant"],
     corps: "La majoration pour la vie autonome est un complément versé aux personnes qui touchent l'AAH à taux plein (ou en complément d'une retraite, d'une pension d'invalidité ou d'une rente d'accident du travail), ou l'allocation supplémentaire d'invalidité, et qui vivent dans un logement indépendant. Il faut notamment un taux d'incapacité permanente d'au moins 80 %, percevoir une aide personnelle au logement et ne pas avoir de revenu d'activité professionnelle. Son montant est de 104,77 € par mois. Elle est versée jusqu'au 60e jour d'hospitalisation, d'hébergement en établissement ou d'incarcération. Avec l'AAH, aucune démarche n'est à faire ; avec l'allocation supplémentaire d'invalidité, il faut la demander à la MDPH, qui répond dans un délai de 4 mois.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Majoration pour la vie autonome (MVA) » (vérifiée le 22 avril 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12903' },
       lignes: [
         { libelle: "Taux d'incapacité permanente", valeur: 'au moins 80 %', categorie: 'seuil', peutChanger: true },
@@ -5260,7 +5685,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["retraite complémentaire", "points de retraite", "valeur du point", "pension complémentaire"],
     corps: "L'Agirc-Arrco est le régime de retraite complémentaire obligatoire des salariés du secteur privé. C'est un régime par points : les cotisations sont converties en points de retraite, et à l'âge de la retraite ces points sont reconvertis en pension, qui s'ajoute à la retraite de base de l'Assurance retraite. La pension est versée le premier jour ouvré de chaque mois ; elle est majorée si l'on a eu ou élevé au moins 3 enfants. On peut racheter des points pour certaines périodes, comme des années d'études supérieures. La valeur de service du point est de 1,4587 € (page vérifiée le 1er novembre 2026) et une revalorisation de 1,4 % des pensions complémentaires a été décidée au 1er novembre 2026.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Retraite complémentaire dans le privé : Agirc-Arrco » (vérifiée le 1er novembre 2026) et actualité sur la revalorisation du 15 octobre 2026', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F15396' },
       lignes: [
         { libelle: 'Valeur de service du point', valeur: '1,4587 €', categorie: 'montant', peutChanger: true },
@@ -5284,7 +5709,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["retraite anticipée", "départ anticipé", "commencé à travailler jeune", "partir avant 62 ans"],
     corps: "La retraite anticipée pour carrière longue permet à celles et ceux qui ont commencé à travailler jeune de partir avant l'âge minimum de départ, fixé entre 62 et 64 ans selon l'année de naissance. Il faut avoir commencé à travailler avant 16, 18, 20 ou 21 ans, et justifier d'un nombre de trimestres cotisés, tous régimes confondus, dont une part en tout début d'activité. Certaines périodes peuvent être retenues comme cotisées : les périodes de maternité, les trimestres du compte professionnel de prévention et les périodes de pension d'invalidité (2 trimestres au plus). D'autres comptent dans la limite de 4 trimestres chacune : l'assurance vieillesse des parents au foyer et des aidants, le service national, le chômage indemnisé, et la maladie ou l'accident du travail indemnisés. Les seuils dépendent de l'année de naissance et la réforme de 2023 est suspendue jusqu'en 2028.",
     detailsAJour: {
-      verifieLe: '2026-11-03',
+      verifieLe: '2026-11-27',
       source: { nom: 'Service-public.gouv.fr, fiche « Retraite anticipée pour carrière longue du salarié » (vérifiée le 1er septembre 2026) et actualité du 15 juillet 2026', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F13845' },
       lignes: [
         { libelle: 'Âge minimum de départ', valeur: "entre 62 et 64 ans selon l'année de naissance", categorie: 'seuil', peutChanger: true },
@@ -5292,7 +5717,7 @@ var LEXIQUE_FICHES = [
         { libelle: "Trimestres en tout début d'activité", valeur: "5 trimestres, ou 4 si l'on est né entre le 1er octobre et le 31 décembre", categorie: 'duree', peutChanger: true },
         { libelle: "Pension d'invalidité retenue", valeur: '2 trimestres au plus', categorie: 'duree', peutChanger: true },
         { libelle: 'Autres périodes retenues', valeur: '4 trimestres au plus pour chaque type de période', categorie: 'duree', peutChanger: true },
-        { libelle: 'Suspension de la réforme', valeur: "jusqu'en 2028 (loi de financement de la Sécurité sociale pour 2026)", categorie: 'date', peutChanger: true },
+        { libelle: 'Suspension de la réforme', valeur: "la réforme de 2023, jusqu'en 2028 (loi de financement de la Sécurité sociale pour 2026)", categorie: 'date', peutChanger: true },
         { libelle: 'Décret du 7 mai 2026', valeur: "personnes nées entre 1964 et 1970 dont la retraite prend effet à partir du 1er septembre 2026 : l'âge de départ peut être avancé de quelques mois", categorie: 'ref', peutChanger: true }
       ],
       phraseGenerale: "La retraite anticipée pour carrière longue permet à celles et ceux qui ont commencé à travailler jeune de partir avant l'âge minimum de départ. Il faut avoir commencé à travailler tôt et justifier d'un nombre de trimestres cotisés, dont une part en tout début d'activité. Certaines périodes, comme la maternité, le service national ou le chômage indemnisé, peuvent compter, dans des limites précises. Les seuils dépendent de l'année de naissance et la réforme des retraites a modifié ces règles : consultez la source officielle."
@@ -5311,14 +5736,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["PASS", "plafond de la sécu", "plafond de la sécurité sociale", "tranche 1 tranche 2"],
     corps: "Le plafond annuel de la Sécurité sociale, ou PASS, est un montant fixé chaque année, qui sert de référence pour calculer le montant maximal de certaines prestations (indemnités journalières, pensions d'invalidité, retraites du régime général) et certaines cotisations. Il est de 48 060 € en 2026, soit 4 005 € par mois. Le Bulletin officiel de la Sécurité sociale annonce 48 900 € pour 2027, soit 4 075 € par mois (+1,74 %). L'arrêté qui le fixe doit être publié avant la fin de 2026 : ce chiffre est annoncé, pas encore confirmé par un texte du Journal officiel.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.gouv.fr, actualité « Sécurité sociale : quel sera le plafond annuel en 2027 ? » (19 octobre 2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A15386" },
+      verifieLe: '2026-12-02',
+      source: { nom: 'Service-public.gouv.fr, actualité « Sécurité sociale : quel sera le plafond annuel en 2027 ? » (19 octobre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A15386' },
       lignes: [
-        { libelle: "Plafond annuel en 2026", valeur: "48 060 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Plafond mensuel en 2026", valeur: "4 005 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Plafond annuel en 2027 (annoncé)", valeur: "48 900 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Plafond mensuel en 2027 (annoncé)", valeur: "4 075 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Hausse annoncée pour 2027", valeur: "1,74 %", categorie: 'pourcent', peutChanger: true }
+        { libelle: 'Plafond annuel en 2026', valeur: '48 060 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond mensuel en 2026', valeur: '4 005 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond annuel en 2027 (annoncé)', valeur: '48 900 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond mensuel en 2027 (annoncé)', valeur: '4 075 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Hausse annoncée pour 2027', valeur: '1,74 %', categorie: 'pourcent', peutChanger: true }
       ],
       phraseGenerale: "Le plafond annuel de la Sécurité sociale, ou PASS, est un montant fixé chaque année, qui sert de référence pour calculer le montant maximal de certaines prestations, comme les indemnités journalières, les pensions d'invalidité et les retraites du régime général, ainsi que certaines cotisations. Il est réévalué chaque année au début de l'année, par un arrêté : consultez la source officielle pour le montant en vigueur."
     },
@@ -5358,13 +5783,13 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["pension alimentaire impayée", "récupérer pension alimentaire", "saisie pension", "procédure paiement direct"],
     corps: "Le paiement direct est une procédure pour récupérer une pension alimentaire impayée. Le parent qui doit la recevoir peut la lancer dès le premier impayé, un seul jour de retard suffit, à condition d'avoir une décision de justice ou une convention qui fixe la pension. Un commissaire de justice la notifie, dans les 8 jours, à un tiers qui verse de l'argent au parent débiteur, par exemple son employeur ou sa banque ; ce tiers paie alors la pension directement au parent créancier. Elle couvre les impayés des 6 mois qui précèdent la notification et tous les impayés à venir, et les frais sont à la charge du parent débiteur. Le tiers qui ne verse pas la pension risque une amende de 1 500 € au plus (3 000 € en cas de récidive) ; un créancier de mauvaise foi, jusqu'à 10 000 €.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.gouv.fr, fiche « Pension alimentaire impayée : qu'est-ce que la procédure de paiement direct ? » (page vérifiée le 18 novembre 2024)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F998" },
+      verifieLe: '2026-11-27',
+      source: { nom: "Service-public.gouv.fr, fiche « Pension alimentaire impayée : qu'est-ce que la procédure de paiement direct ? » (page vérifiée le 18 novembre 2024)", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F998' },
       lignes: [
-        { libelle: "Délai pour notifier la procédure au tiers", valeur: "8 jours", categorie: 'duree', peutChanger: true },
-        { libelle: "Impayés couverts avant la notification", valeur: "6 mois", categorie: 'duree', peutChanger: true },
-        { libelle: "Amende du tiers qui ne verse pas la pension", valeur: "1 500 € au plus (3 000 € en cas de récidive)", categorie: 'montant', peutChanger: true },
-        { libelle: "Amende du créancier de mauvaise foi", valeur: "jusqu'à 10 000 €", categorie: 'montant', peutChanger: true }
+        { libelle: 'Délai pour notifier la procédure au tiers', valeur: '8 jours', categorie: 'duree', peutChanger: true },
+        { libelle: 'Impayés couverts avant la notification', valeur: '6 mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Amende du tiers qui ne verse pas la pension', valeur: '1 500 € au plus (3 000 € en cas de récidive)', categorie: 'montant', peutChanger: true },
+        { libelle: 'Amende du créancier de mauvaise foi', valeur: "jusqu'à 10 000 €", categorie: 'montant', peutChanger: true }
       ],
       phraseGenerale: "Le paiement direct est une procédure pour récupérer une pension alimentaire impayée. Le parent qui doit la recevoir peut la lancer dès le premier impayé, à condition d'avoir une décision de justice ou une convention qui fixe la pension. Un commissaire de justice la notifie à un tiers qui verse de l'argent au parent débiteur, par exemple son employeur ou sa banque, et ce tiers paie alors la pension directement au parent créancier. Les délais, les périodes couvertes et les amendes sont fixés par la loi : consultez la source officielle."
     },
@@ -5472,14 +5897,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["CPF fonctionnaire", "CPF agent public", "formation fonctionnaire", "heures de formation fonction publique"],
     corps: "Dans la fonction publique d'État, le compte personnel de formation est alimenté en heures : un agent reçoit 25 heures à la fin de chaque année, jusqu'à 150 heures au maximum. Un agent qui veut prévenir une inaptitude à ses fonctions peut bénéficier de 150 heures supplémentaires, sur avis du médecin du travail. Les droits en euros acquis dans le secteur privé sont convertis en heures à raison d'une heure pour 15 € (une heure pour 12 € pour les droits du compte d'engagement citoyen), dans la limite de 150 heures. Si une demande de formation est refusée deux années de suite, la troisième ne peut l'être qu'après avis de la commission administrative paritaire.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.gouv.fr, fiche « Compte personnel de formation (CPF) dans la fonction publique d'État (FPE) » (page vérifiée le 1er août 2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F18090" },
+      verifieLe: '2026-11-27',
+      source: { nom: "Service-public.gouv.fr, fiche « Compte personnel de formation (CPF) dans la fonction publique d'État (FPE) » (page vérifiée le 1er août 2026)", url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F18090' },
       lignes: [
-        { libelle: "Heures ajoutées à la fin de chaque année", valeur: "25 heures", categorie: 'duree', peutChanger: true },
-        { libelle: "Plafond du compte", valeur: "150 heures", categorie: 'seuil', peutChanger: true },
-        { libelle: "Heures supplémentaires pour prévenir une inaptitude", valeur: "150 heures", categorie: 'duree', peutChanger: true },
-        { libelle: "Conversion des droits en euros acquis dans le privé", valeur: "1 heure pour 15 €", categorie: 'montant', peutChanger: true },
-        { libelle: "Conversion des droits du compte d'engagement citoyen", valeur: "1 heure pour 12 €", categorie: 'montant', peutChanger: true }
+        { libelle: 'Heures ajoutées à la fin de chaque année', valeur: '25 heures', categorie: 'duree', peutChanger: true },
+        { libelle: 'Plafond du compte', valeur: '150 heures', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Heures supplémentaires pour prévenir une inaptitude', valeur: '150 heures', categorie: 'duree', peutChanger: true },
+        { libelle: 'Conversion des droits en euros acquis dans le privé', valeur: '1 heure pour 15 €', categorie: 'montant', peutChanger: true },
+        { libelle: "Conversion des droits du compte d'engagement citoyen", valeur: '1 heure pour 12 €', categorie: 'montant', peutChanger: true }
       ],
       phraseGenerale: "Dans la fonction publique d'État, le compte personnel de formation est alimenté en heures, à la fin de chaque année, jusqu'à un plafond. Un agent qui veut prévenir une inaptitude à ses fonctions peut bénéficier d'heures supplémentaires, sur avis du médecin du travail. Les droits en euros acquis dans le secteur privé sont convertis en heures, dans une limite fixée. Le nombre d'heures et les taux de conversion changent : consultez la source officielle."
     },
@@ -5849,14 +6274,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["CSN", "congé parental court", "congé après paternité", "congé de naissance supplémentaire"],
     corps: "Le congé supplémentaire de naissance donne à chaque parent 1 à 2 mois de congé indemnisé, en plus des congés de maternité, de paternité et d'accueil de l'enfant, ou d'adoption. Il est en vigueur depuis le 1er juillet 2026 pour les enfants nés ou adoptés à partir du 1er janvier 2026. C'est un droit individuel, qui ne se transfère pas à l'autre parent : les parents peuvent le prendre en même temps ou l'un après l'autre. Il doit commencer dans les 9 mois suivant la naissance ou l'arrivée de l'enfant, après les autres congés. Le salarié prévient son employeur au moins 1 mois avant, par lettre recommandée avec accusé de réception ou remise en main propre.",
     detailsAJour: {
-      verifieLe: "2026-11-03",
-      source: { nom: "Service-public.fr, actualités « Entrée en vigueur du congé supplémentaire de naissance » (3 juin 2026, mise à jour le 23 juin 2026) et « De nouvelles modalités pour déclarer un congé supplémentaire de naissance » (7 octobre 2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18939" },
+      verifieLe: '2026-11-27',
+      source: { nom: "Service-public.fr, actualités « Entrée en vigueur du congé supplémentaire de naissance » (3 juin 2026, mise à jour le 23 juin 2026) et « De nouvelles modalités pour déclarer un congé supplémentaire de naissance » (7 octobre 2026), puis l'actualité du 3 novembre 2026 sur le nouveau formulaire en ligne (entreprendre.service-public.gouv.fr/actualites/A19127)", url: 'https://entreprendre.service-public.gouv.fr/actualites/A18939' },
       lignes: [
-        { libelle: "Durée", valeur: "1 à 2 mois par parent, fractionnable en 2 périodes d'un mois", categorie: 'duree', peutChanger: true },
-        { libelle: "Délai pour commencer", valeur: "dans les 9 mois suivant la naissance ou l'arrivée de l'enfant, après les autres congés", categorie: 'duree', peutChanger: true },
-        { libelle: "Indemnisation dans le secteur privé", valeur: "70 % du salaire plafonné le 1er mois, 60 % le 2e mois", categorie: 'pourcent', peutChanger: true },
+        { libelle: 'Durée', valeur: "1 à 2 mois par parent, fractionnable en 2 périodes d'un mois", categorie: 'duree', peutChanger: true },
+        { libelle: 'Délai pour commencer', valeur: "dans les 9 mois suivant la naissance ou l'arrivée de l'enfant, après les autres congés", categorie: 'duree', peutChanger: true },
+        { libelle: 'Indemnisation dans le secteur privé', valeur: '70 % du salaire plafonné le 1er mois, 60 % le 2e mois', categorie: 'pourcent', peutChanger: true },
         { libelle: "Prévenir l'employeur", valeur: "au moins 1 mois avant (15 jours si le congé suit un congé de paternité ou d'adoption)", categorie: 'duree', peutChanger: true },
-        { libelle: "Déclaration par l'employeur", valeur: "formulaire et signalement DSN, depuis le 1er octobre 2026", categorie: 'date', peutChanger: true }
+        { libelle: "Déclaration par l'employeur", valeur: 'signalement DSN et formulaire en ligne sur le Compte entreprise, le même jour ; formulaire obligatoire depuis le 1er novembre 2026', categorie: 'date', peutChanger: true }
       ],
       phraseGenerale: "Le congé supplémentaire de naissance donne à chaque parent un congé indemnisé en plus des congés de maternité, de paternité et d'accueil de l'enfant, ou d'adoption. C'est un droit individuel, qui ne se transfère pas à l'autre parent. Les dates, les délais, la durée et le taux d'indemnisation peuvent changer : consultez la source officielle pour les valeurs à jour."
     },

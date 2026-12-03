@@ -43,7 +43,16 @@
   <link rel="stylesheet" href="modules/comprendre-les-chiffres/comprendre-les-chiffres.css">
   <!-- Module « Un regard sur mon CV » (ex Regard recruteur), voir modules/regard-recruteur/ARCHITECTURE_TECHNIQUE.md. -->
   <link rel="stylesheet" href="modules/regard-recruteur/regard-recruteur.css">
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="d42a6cc9-1794-476e-9f22-dbe1ab93f73a"></script>
+  <!-- Suivi d'usage : rien n'est envoyé depuis un poste de développement ou de test (adresse locale, fichier ouvert directement). Sans ce filtre, nos essais comptaient comme des erreurs de visiteurs
+       (recette finale, 30/11/2026). Seul le site en ligne (https://ursdac-jpg.github.io/APP/) et tout autre hébergeur réel comptent. Brique commune : à ne pas dupliquer. -->
+  <script>
+    window.umamiAvantEnvoi = function (type, payload) {
+      var h = location.hostname || '';
+      if (h === '' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === 'app.local' || /\.(localhost|test)$/.test(h)) { return false; }
+      return payload;
+    };
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="d42a6cc9-1794-476e-9f22-dbe1ab93f73a" data-before-send="umamiAvantEnvoi"></script>
 </head>
 <body>
 
@@ -414,6 +423,7 @@
   <script src="modules/lettre-core/destinataireLettreCo.js" charset="UTF-8"></script>
   <script src="modules/lettre-core/normaliserDonneesLettre.js" charset="UTF-8"></script>
   <script src="modules/lettre-core/construireMessageLettreCo.js" charset="UTF-8"></script>
+  <script src="modules/lettre-core/plafondCaracteresLettre.js" charset="UTF-8"></script>
   <script src="modules/lettre-core/raisonsBlocageLettreCo.js" charset="UTF-8"></script>
   <script src="modules/lettre-core/situationCandidatureLettreCo.js" charset="UTF-8"></script>
   <script src="modules/lettre-core/disponibilitesLettreCo.js" charset="UTF-8"></script>
@@ -676,6 +686,8 @@
   <script src="modules/bien-utiliser-ia/modelesUi.js" charset="UTF-8"></script>
   <script src="modules/bien-utiliser-ia/libreUi.js" charset="UTF-8"></script>
   <script src="modules/bien-utiliser-ia/index.js" charset="UTF-8"></script>
+  <!-- Liste des mois de digest réellement publiés (plus d'erreur 404 au démarrage) : lue par « Comprendre le cadre » et « Comprendre les chiffres ». -->
+  <script src="modules/digests-publies/logique.js" charset="UTF-8"></script>
   <script src="modules/comprendre-le-cadre/index.js" charset="UTF-8"></script>
   <!-- Module « Comprendre les chiffres » (2e sous-carte de « Se tenir informé »),
        page routée, pure consultation. Chargé avant js/app.js (référencé dans
@@ -702,10 +714,14 @@
   <script src="modules/cv-sans-assistant/logique.js" charset="UTF-8"></script>
   <script src="modules/cv-sans-assistant/lecteurPdf.js" charset="UTF-8"></script>
   <script src="modules/cv-sans-assistant/index.js" charset="UTF-8"></script>
+  <!-- Entrée à part de « Mes documents » (consigne 639, lot 4a) : « Directement aux modèles de CV » ; logique pure puis interface ; avant js/app.js (route 'cv-mon-assistant'). -->
+  <script src="modules/cv-mon-assistant/logique.js" charset="UTF-8"></script>
+  <script src="modules/cv-mon-assistant/index.js" charset="UTF-8"></script>
   <!-- Astuce de dictée selon l'appareil (brique commune, consigne 85) ; avant js/app.js et les modules. -->
   <script src="modules/astuce-dictee/astuceDictee.js" charset="UTF-8"></script>
   <script src="modules/message-affichage/messageAffichage.js" charset="UTF-8"></script>
   <!-- Vidéos de présentation (brique commune, lot E) : htmlVideoPresentation(), appelée par les pages de présentation ; avant js/app.js. -->
+  <script src="data/resumesVideos.js" charset="UTF-8"></script>
   <script src="modules/video-presentation/videoPresentation.js" charset="UTF-8"></script>
   <!-- Repère de temps à trois niveaux (consignes 605 à 607) : niveaux + htmlRepereTempsModule / htmlRepereTempsChemin ; avant js/app.js et les modules. -->
   <script src="data/tempsModules.js" charset="UTF-8"></script>

@@ -22,6 +22,9 @@ sources:
 ce_qui_change_souvent:
   - "Les délais de la procédure et les possibilités de délais accordés par le juge"
   - "Les aides mobilisables pour rembourser une dette de loyer"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Délai pour régler la dette ou trouver un accord | six semaines | duree"
 revisions:
   - "2026-11-03 : trêve hivernale 2026-2027 du 1er novembre 2026 au 31 mars 2027, procédures qui peuvent reprendre dès le 1er avril, relue sur ecologie.gouv.fr (mise à jour le 02/11/2026)"
   - "2026-11-04 : six semaines pour payer, délais de paiement jusqu'à trois ans, deux mois après le commandement de quitter les lieux (le juge peut l'avoir réduit), trêve et SOS loyers impayés gratuit relus et confirmés sur la page Service Public"

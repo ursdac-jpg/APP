@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+  MAQUETTE (01/12/2026, consigne 666) : le repère d'AUTONOMIE à côté du repère de TEMPS, sur la MÊME LIGNE, pour chaque module et chaque chemin.
+  Statut : PROPOSITION, rien n'est codé. Les niveaux d'autonomie sont des propositions de Claude à corriger par Denis (colonne modifiable du tableau, vue 3). Les niveaux de temps sont ceux déjà en place (data/tempsModules.js), sauf « Candidature express » (ajouté ici).
+  Vues : (1) page de présentation d'un module : temps et autonomie sur une ligne ; (2) cartes de chemins, sur ordinateur et sur téléphone ; (3) tableau des 23 modules et de leurs chemins, à valider : cliquez sur les billes d'une ligne pour changer son niveau, modifiez les mots, puis « Copier ma configuration ».
+  Ce qui est modifiable : l'intitulé (« Autonomie : »), les trois mots, le niveau de chaque ligne. Les billes d'autonomie ont la même forme et la même teinte que celles du temps (une seule teinte, décision du 25/11) ; ce qui les distingue : une petite icône (horloge pour le temps, panneau pour l'autonomie) et le mot.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_TEMPS_ET_AUTONOMIE_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : temps et autonomie</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { margin: 0; background: var(--bg-page, var(--bg-card)); color: var(--text-strong); }
+  [hidden] { display: none !important; }
+  .mq-barre { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .55rem .8rem; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); position: sticky; top: 0; z-index: 20; }
+  .mq-barre button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 8px; padding: .3rem .7rem; cursor: pointer; }
+  .mq-barre button.actif { background: var(--accent-solide); color: #fff; border-color: var(--accent-solide); }
+  .mq-barre .mq-droite { margin-left: auto; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .mq-vue { margin: 1rem auto; padding: 0 16px 5rem; max-width: 980px; }
+  .mq-note { color: var(--text-muted); font-size: .92rem; margin: .4rem 0 1rem; }
+  .mq-fond { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 1.1rem; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  .mq-reglages { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+  .mq-reglages label { font-size: .85rem; display: block; }
+  .mq-reglages input { width: 100%; }
+  .mq-tel { max-width: 375px; margin: 0 auto 1rem; border: 6px solid var(--border-strong); border-radius: 22px; padding: .8rem; background: var(--bg-card); }
+  .mq-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .mq-carte { border: 2px solid var(--accent-solide); border-radius: 14px; padding: .8rem; background: var(--bg-card); text-align: center; }
+  .mq-carte h3 { font-size: 1.02rem; margin: .3rem 0 .2rem; }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  /* --- La ligne : temps et autonomie côte à côte --- */
+  .repere-ligne2 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem 1.2rem; margin: .3rem 0 .7rem; }
+  .repere-ligne2.gauche { justify-content: flex-start; }
+  .repere-ligne2 .repere-temps-ligne { margin: 0; }
+  /* Deux pastilles de la même taille : même largeur minimale pour le temps et l'autonomie */
+  .repere-ligne2 .repere-temps { min-width: 12.5rem; }
+  .repere-ligne2.large .repere-temps { min-width: 19.5rem; }
+  .repere-ico { color: var(--accent-texte); margin-right: .25rem; font-size: 1rem; }
+  /* L'autonomie reprend EXACTEMENT les billes du temps : mêmes règles, autre attribut */
+  .repere-temps[data-autonomie="1"] .repere-temps-pts i:nth-child(-n+1),
+  .repere-temps[data-autonomie="2"] .repere-temps-pts i:nth-child(-n+2),
+  .repere-temps[data-autonomie="3"] .repere-temps-pts i { background: var(--accent-texte); }
+  /* Tableau */
+  .mq-tab { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  .mq-tab th, .mq-tab td { border-bottom: 1px solid var(--border-strong); padding: .35rem .5rem; text-align: left; vertical-align: middle; }
+  .mq-tab tr.mod td { background: var(--accent-bg-subtle); font-weight: 700; }
+  .mq-tab td.chemin { padding-left: 1.6rem; font-weight: 400; }
+  .mq-tab td.cliquable { cursor: pointer; user-select: none; }
+  .mq-tab td.cliquable:hover { background: var(--bg-subtle); }
+  .mq-tab .repere-temps { font-size: .85rem; }
+  .mq-pq { font-size: .85rem; color: var(--text-muted); }
+  .mq-estime { font-size: .72rem; background: var(--warning-bg-subtle); border: 1px solid var(--warning-strong); border-radius: 99px; padding: 0 .4rem; color: var(--text-strong); }
+  .mq-nouveau { font-size: .75rem; background: var(--warning-bg-subtle); border: 1px solid var(--warning-strong); border-radius: 99px; padding: 0 .5rem; margin-left: .4rem; }
+  textarea.mq-sortie { width: 100%; min-height: 8rem; font-family: monospace; font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <strong><i class="bi bi-clock"></i> + <i class="bi bi-compass"></i> Temps et autonomie</strong>
+  <button type="button" data-vue="module">1. Page d'un module</button>
+  <button type="button" data-vue="cartes">2. Cartes de chemins</button>
+  <button type="button" data-vue="tableau">3. Tableau à valider</button>
+  <span class="mq-droite"><button type="button" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button></span>
+</div>
+
+<div class="mq-vue">
+  <div class="mq-fond"><strong>PROPOSITION, rien n'est codé.</strong> Les mots ci-dessous se modifient en direct : tout ce qui est à l'écran suit.
+    <div class="mq-reglages" style="margin-top:.6rem">
+      <div><label>Intitulé (page de module)<input id="mqPre" type="text" value="Autonomie :"></label></div>
+      <div><label>Niveau 1<input id="mqM1" type="text" value="Pas à pas"></label></div>
+      <div><label>Niveau 2<input id="mqM2" type="text" value="Des choix à faire"></label></div>
+      <div><label>Niveau 3<input id="mqM3" type="text" value="Vous menez"></label></div>
+      <div><label>Jeux de mots proposés
+        <select id="mqJeu">
+          <option value="">(mes mots ci-contre : jeu A choisi par Denis)</option>
+          <option value="A">A. Pas à pas / Des choix à faire / Vous menez</option>
+          <option value="B">B. Je me laisse guider / Je participe / Je mène</option>
+          <option value="C">C. Facile à suivre / À mener avec attention / À mener de bout en bout</option>
+          <option value="D">D. Guidé / Un peu de pilotage / Libre</option>
+        </select></label></div>
+      <div><label>Icône de l'autonomie
+        <select id="mqIcone">
+          <option value="compass">Boussole (choix de Denis)</option>
+          <option value="signpost-split">Panneau de direction</option>
+          <option value="joystick">Manette (tenir les commandes)</option>
+          <option value="sliders">Curseurs (je règle)</option>
+          <option value="hand-index">Main qui montre (je décide)</option>
+          <option value="person-walking">Silhouette qui marche</option>
+          <option value="bicycle">Vélo (sans les petites roues)</option>
+          <option value="key">Clé</option>
+        </select></label></div>
+    </div>
+  </div>
+  <div id="contenu"></div>
+</div>
+
+<script>
+(function () {
+  var TEMPS_MOTS = { 1: 'Rapide', 2: 'Un peu plus long', 3: 'À votre rythme' };
+  // id : [nom, niveau temps module, niveau autonomie module, { chemin : [nom, temps, autonomie] }]
+  var DONNEES = [
+    ['creer', 'Créer un nouveau CV', 2, 2, { assistant: ['Avec l’assistant en ligne', 1, 2], recit: ['À partir de mon récit', 1, 2], main: ['À la main, sans assistant', 3, 3] }],
+    ['reprendre', 'Reprendre mon CV', 2, 1, { maj: ['Le garder et le compléter', 1, 1], reformuler: ['Le reformuler et le présenter', 1, 1], sans: ['Le refaire moi-même dans un modèle', 3, 2] }],
+    ['cma', 'Candidature express', 1, 3, { depot: ['Je dépose mes documents', 2, 2], moi: ['Je fais la demande moi-même', 1, 3] }, true],
+    ['rapide', 'Lettre et entretien en version rapide', 1, 1, { lettre: ['Ma lettre de motivation rapide', 1, 1], entretien: ['Ma fiche de préparation à l’entretien', 1, 1] }],
+    ['lettre', 'Écrire ma lettre avec l’assistant', 2, 2, null],
+    ['entretien', 'M’entraîner à un entretien', 2, 2, null],
+    ['employeurs', 'Employeurs près de chez moi', 1, 1, null],
+    ['reperes', 'Mes Repères', 1, 2, null],
+    ['carnet', 'Mon Carnet', 1, 2, null],
+    ['lexique', 'Lexique', 1, 1, null],
+    ['competences', 'Découvrir mes compétences', 2, 2, null],
+    ['compte', 'Ce qui compte pour moi', 3, 2, { envies: ['Si rien ne m’arrêtait', 2, 2], inspirent: ['Ceux qui m’inspirent', 2, 2], journee: ['Ma journée idéale de travail', 2, 2], valeurs: ['Ce qui compte au travail', 2, 2], conditions: ['Comment je veux travailler', 2, 2], experiences: ['Mes expériences, côté ressenti', 3, 2], aide: ['Ce qui m’a aidé quand c’était difficile', 3, 2], pas: ['Mon prochain petit pas', 1, 2] }],
+    ['buia', 'Bien utiliser l’IA', 3, 2, { comprendre: ['Je veux comprendre', 1, 1], fonctionne: ['Je veux savoir comment il fonctionne', 2, 1], modeles: ['J’ai un papier ou une situation', 2, 2], ecrire: ['Je veux écrire ma propre demande', 3, 3] }],
+    ['bilan', 'Analyser ma candidature', 2, 1, null],
+    ['regard', 'Un regard sur mon CV', 2, 1, null],
+    ['ats', 'Les mots de votre CV (ATS)', 2, 1, null],
+    ['coherence', 'Cohérence de mon dossier', 2, 1, null],
+    ['cadre', 'Comprendre le cadre', 1, 1, null],
+    ['chiffres', 'Comprendre les chiffres', 1, 1, null],
+    ['quifaitquoi', 'Qui fait quoi', 1, 1, null],
+    ['pistes', 'Comparer mes pistes', 2, 2, null],
+    ['ucpm', 'Un CV, plusieurs métiers', 2, 2, null],
+    ['metiers', 'Explorer les métiers', 3, 2, { metier: ['Chercher un métier', 1, 2], actions: ['Partir de vos envies', 2, 2], q: ['Répondre à un questionnaire', 3, 1], recrute: ['Les emplois en demande', 1, 1] }]
+  ];
+  // Pourquoi ce niveau. v = 1 : appuyé sur ce que dit la page de présentation ou le code ; v = 0 : estimation, à confirmer.
+  var RAISONS = {
+    'creer': ['Deux chemins sur trois demandent de raconter et de valider page par page ; le troisième demande tout écrire.', 1],
+    'creer.assistant': ['« On écrit tout ensemble, depuis le début » : vous apportez la matière, vous validez chaque étape, copier-coller guidé.', 1],
+    'creer.recit': ['Le récit est « le cœur du parcours » : vous racontez avec vos mots, écran après écran.', 1],
+    'creer.main': ['Aucun assistant : vous écrivez tout, y compris l’accroche (« vous l’écrivez, ou vous vous en passez »).', 1],
+    'reprendre': ['Deux chemins sur trois sont guidés (CV déposé, copier-coller guidé) ; le troisième se fait seul.', 1],
+    'reprendre.maj': ['Votre CV existe déjà ; l’application prépare le texte, « rien à taper pour démarrer ».', 1],
+    'reprendre.reformuler': ['Même déroulé guidé : vous relisez et acceptez ce qui vous convient.', 1],
+    'reprendre.sans': ['Pas de copier-coller, mais vous refaites vous-même les rubriques dans un modèle, à partir de votre CV déposé.', 1],
+    'cma': ['Le module suppose de savoir se servir de votre propre assistant en ligne (« pour qui sait l’utiliser »).', 1],
+    'cma.depot': ['Quatre parties qui se débloquent dans l’ordre ; vous déposez et relisez vos documents, puis un clic prépare la demande.', 1],
+    'cma.moi': ['Vous copiez la consigne et vous la donnez vous-même à votre assistant, avec vos documents : personne ne vous guide.', 1],
+    'rapide': ['Une seule page, « vous êtes guidé à chaque étape ».', 1],
+    'rapide.lettre': ['Copier-coller guidé, rien à rédiger.', 1],
+    'rapide.entretien': ['Copier-coller guidé, rien à rédiger.', 1],
+    'lettre': ['Vous échangez avec l’assistant pour construire votre lettre, avec un échange approfondi possible.', 1],
+    'entretien': ['Vous répondez vous-même aux questions, à l’écrit ou à l’oral : c’est le principe de l’entraînement.', 1],
+    'employeurs': ['Consultation d’une liste par secteur, rien à rédiger (non relu en détail).', 0],
+    'reperes': ['Un espace où vous écrivez vos propres réflexions (non relu en détail).', 0],
+    'carnet': ['Notes libres que vous écrivez vous-même, dictée possible.', 1],
+    'lexique': ['Consultation et recherche de mots, rien à produire (non relu en détail).', 0],
+    'competences': ['Vous décrivez des expériences et réglez des choix avant l’écriture (non relu en détail).', 0],
+    'compte': ['Chaque carte vous demande de choisir ou d’écrire quelques lignes sur vous : d’où un même niveau partout.', 1],
+    'compte.envies': ['Vous écrivez de 3 à 10 envies d’une phrase, puis une petite fiche pour trois d’entre elles.', 1],
+    'compte.inspirent': ['Vous choisissez 1 à 3 personnes ou œuvres et répondez à 3 questions pour chacune.', 1],
+    'compte.journee': ['Vous racontez cinq moments de la journée, quelques lignes chacun.', 1],
+    'compte.valeurs': ['Vous rangez 19 repères en trois piles, puis répondez à 3 questions.', 1],
+    'compte.conditions': ['Pour chaque situation, vous choisissez parmi trois réponses : surtout des choix.', 1],
+    'compte.experiences': ['Vous choisissez 1 à 3 expériences et répondez à 4 questions pour chacune.', 1],
+    'compte.aide': ['Vous repérez ce qui vous a soutenu : plutôt des choix, mais sur un sujet personnel (à confirmer).', 0],
+    'compte.pas': ['Vous choisissez ou écrivez une petite action et notez ce dont vous voulez parler.', 1],
+    'buia': ['Deux chemins à lire, un à compléter, un à écrire soi-même.', 1],
+    'buia.comprendre': ['Lecture, « pour qui n’a jamais utilisé d’assistant ».', 1],
+    'buia.fonctionne': ['Lecture, deux niveaux (« Les bases », « Pour aller plus loin »).', 1],
+    'buia.modeles': ['La demande est déjà écrite : vous la complétez avec votre papier ou votre situation, puis vous la copiez.', 1],
+    'buia.ecrire': ['« Pour un sujet que les modèles ne couvrent pas » : la demande est entièrement à vous.', 1],
+    'bilan': ['Copier-coller guidé, « rien à taper pour démarrer » ; vous masquez vos coordonnées.', 1],
+    'regard': ['Guidé, avec une image de votre CV à joindre et à masquer vous-même.', 1],
+    'ats': ['Copier-coller guidé ; vous masquez vos coordonnées avant l’envoi.', 1],
+    'coherence': ['Vous donnez vos documents, l’application signale : « vous gardez la main sur chaque correction ».', 1],
+    'cadre': ['Fiches à consulter ; la vérification par l’assistant est facultative (« pour tout le reste, sans assistant »).', 1],
+    'chiffres': ['Fiches à consulter, même fonctionnement que le cadre.', 1],
+    'quifaitquoi': ['Consultation (non relu en détail).', 0],
+    'pistes': ['Vous apportez vos pistes et vos questions, l’assistant rapporte des sources que vous comparez.', 1],
+    'ucpm': ['Un CV par métier : vous choisissez le titre, l’accroche et l’aspect de chacun (non relu en détail).', 0],
+    'metiers': ['Trois façons de chercher, des choix à faire dans chacune, un chemin de simple consultation.', 1],
+    'metiers.metier': ['Vous cherchez et faites « autant de choix que vous voulez » : vous menez la recherche.', 1],
+    'metiers.actions': ['Cinq pages de choix (avec qui, quoi faire, où, à éviter, facile ou difficile).', 1],
+    'metiers.q': ['Questions à répondre, « pas de bonne ou de mauvaise réponse », le résultat arrive à la fin.', 1],
+    'metiers.recrute': ['Consultation des emplois en demande.', 1]
+  };
+  var vue = 'module';
+  function q(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function mot(n) { return esc(q('mqM' + n).value); }
+  function temps(n, prefixe) {
+    return '<span class="repere-temps" data-niveau="' + n + '" role="img" aria-label="Temps à prévoir : ' + esc(TEMPS_MOTS[n]) + '"><i class="bi bi-clock repere-ico" aria-hidden="true"></i><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      (prefixe ? '<span class="repere-temps-pre" aria-hidden="true">Temps à prévoir :</span>' : '') + '<span class="repere-temps-mot" aria-hidden="true">' + TEMPS_MOTS[n] + '</span></span>';
+  }
+  function autonomie(n, prefixe) {
+    return '<span class="repere-temps" data-autonomie="' + n + '" role="img" aria-label="Autonomie : ' + mot(n) + '"><i class="bi bi-' + q('mqIcone').value + ' repere-ico" aria-hidden="true"></i><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      (prefixe ? '<span class="repere-temps-pre" aria-hidden="true">' + esc(q('mqPre').value) + '</span>' : '') + '<span class="repere-temps-mot" aria-hidden="true">' + mot(n) + '</span></span>';
+  }
+  function ligne(t, a, prefixe, gauche) { return '<div class="repere-ligne2' + (gauche ? ' gauche' : '') + (prefixe ? ' large' : '') + '">' + temps(t, prefixe) + autonomie(a, prefixe) + '</div>'; }
+  function trouver(id) { return DONNEES.filter(function (d) { return d[0] === id; })[0]; }
+
+  function vueModule() {
+    function page(id, accroche) { var d = trouver(id); return '<div class="mq-fond text-center"><h1 style="font-size:1.7rem">' + esc(d[1]) + '</h1><p class="sousTitre">' + accroche + '</p>' + ligne(d[2], d[3], true) + '</div>'; }
+    return '<p class="mq-note">Le repère se pose sous la phrase d\'accroche de la page de présentation de chaque module, comme le temps aujourd\'hui. Les deux sont sur la même ligne ; sur un écran étroit, la ligne passe à la ligne du dessous plutôt que de déborder.</p>' +
+      page('cma', 'Pour une personne qui utilise déjà un assistant en ligne : vous lui donnez vos documents et vous arrivez sur votre CV et votre lettre.') +
+      page('compte', 'Des cartes pour mettre des mots sur ce qui compte pour vous.') +
+      page('lexique', 'Les mots du monde du travail, expliqués simplement.') +
+      '<p class="mq-note">Sur téléphone :</p><div class="mq-tel">' + page('cma', 'Pour une personne qui utilise déjà un assistant en ligne.') + '</div>';
+  }
+  function vueCartes() {
+    function cartes(id) { var d = trouver(id), c = d[4]; return '<h5>' + esc(d[1]) + '</h5><div class="mq-cartes">' + Object.keys(c).map(function (k) { return '<div class="mq-carte"><div class="repere-ligne2">' + temps(c[k][1], false) + autonomie(c[k][2], false) + '</div><h3>' + esc(c[k][0]) + '</h3></div>'; }).join('') + '</div>'; }
+    return '<p class="mq-note">Sur une carte de chemin, comme le temps aujourd\'hui : au-dessus du titre, sans intitulé (l\'icône et le mot suffisent). Les deux pastilles ont la même taille ; les cartes étant étroites, elles passent l\'une sous l\'autre. <strong>Question 3 en bas de page.</strong></p>' +
+      '<div class="mq-fond">' + cartes('reprendre') + '</div><div class="mq-fond">' + cartes('cma') + '</div><div class="mq-fond">' + cartes('buia') + '</div>' +
+      '<p class="mq-note">Sur téléphone (les cartes sont l\'une sous l\'autre) :</p><div class="mq-tel"><div class="mq-carte"><div class="repere-ligne2">' + temps(3, false) + autonomie(2, false) + '</div><h3>Le refaire moi-même dans un modèle</h3></div></div>';
+  }
+  function raison(cle) { var r = RAISONS[cle]; if (!r) { return '<td></td>'; } return '<td class="mq-pq">' + (r[1] ? '' : '<span class="mq-estime">à confirmer</span> ') + esc(r[0]) + '</td>'; }
+  function vueTableau() {
+    var h = '<p class="mq-note"><strong>À valider ou corriger.</strong> Cliquez sur les billes d\'une ligne pour changer son niveau d\'AUTONOMIE (1, 2, 3, puis retour à 1). Le temps est celui déjà en place. Les niveaux viennent maintenant d\'une lecture des pages de présentation et du code (colonne « Pourquoi ce niveau ») ; les lignes marquées « à confirmer » sont des estimations. Le niveau d\'un module est ce qu\'il demande dans l\'ensemble. Définition : 1 = l\'application déroule, vous suivez (lecture, copier-coller guidé) ; 2 = vous faites des choix et écrivez quelques lignes ; 3 = vous menez : vous formulez ou vous utilisez votre assistant sans guidage. Puis « Copier ma configuration » et collez-la-moi.</p>' +
+      '<div class="mq-fond"><table class="mq-tab"><thead><tr><th>Module / chemin</th><th>Temps</th><th>Autonomie (cliquez)</th><th>Pourquoi ce niveau</th></tr></thead><tbody>';
+    DONNEES.forEach(function (d) {
+      h += '<tr class="mod"><td>' + esc(d[1]) + (d[5] ? '<span class="mq-nouveau">nouveau dans le tableau</span>' : '') + '</td><td>' + temps(d[2], false) + '</td><td class="cliquable" data-id="' + d[0] + '">' + autonomie(d[3], false) + '</td>' + raison(d[0]) + '</tr>';
+      if (d[4]) { Object.keys(d[4]).forEach(function (k) { var c = d[4][k]; h += '<tr><td class="chemin">' + esc(c[0]) + '</td><td>' + temps(c[1], false) + '</td><td class="cliquable" data-id="' + d[0] + '" data-chemin="' + k + '">' + autonomie(c[2], false) + '</td>' + raison(d[0] + '.' + k) + '</tr>'; }); }
+    });
+    return h + '</tbody></table></div><div class="mq-fond"><button type="button" class="btn btn-primary" id="mqCopier"><i class="bi bi-clipboard"></i> Copier ma configuration</button> <span id="mqMsg" class="mq-note"></span><textarea class="mq-sortie" id="mqSortie" readonly aria-label="Ma configuration"></textarea></div>';
+  }
+  function dessiner() {
+    q('contenu').innerHTML = (vue === 'module' ? vueModule() : vue === 'cartes' ? vueCartes() : vueTableau()) +
+      '<div class="mq-q"><strong>Mes trois questions pour vous</strong><ol class="mb-0 mt-2">' +
+      '<li><strong>Tranché par Denis (01/12/2026) :</strong> jeu de mots A avec « Des choix à faire » au milieu, « Pas à pas » et « Vous menez » ; icône boussole ; temps « À votre rythme » ; deux pastilles de la même taille.</li>' +
+      '<li><strong>Le niveau d\'un module entier :</strong> quand ses chemins ont des niveaux différents (« Candidature express » : 2 et 3), le tableau donne un niveau d\'ensemble. Cela vous convient ?</li>' +
+      '<li><strong>Dernière vérification :</strong> les lignes marquées « à confirmer » du tableau (vue 3).</li></ol></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('.mq-barre [data-vue]'), function (b) { b.classList.toggle('actif', b.getAttribute('data-vue') === vue); });
+    Array.prototype.forEach.call(document.querySelectorAll('td.cliquable'), function (td) {
+      td.addEventListener('click', function () {
+        var d = trouver(td.getAttribute('data-id')), k = td.getAttribute('data-chemin');
+        if (k) { d[4][k][2] = d[4][k][2] % 3 + 1; } else { d[3] = d[3] % 3 + 1; }
+        dessiner();
+      });
+    });
+    var c = q('mqCopier');
+    if (c) { c.addEventListener('click', function () {
+      var sortie = {}; DONNEES.forEach(function (d) { var o = { autonomie: d[3] }; if (d[4]) { o.chemins = {}; Object.keys(d[4]).forEach(function (k) { o.chemins[k] = d[4][k][2]; }); } sortie[d[0]] = o; });
+      var txt = JSON.stringify({ intitule: q('mqPre').value, icone: q('mqIcone').value, mots: { 1: q('mqM1').value, 2: q('mqM2').value, 3: q('mqM3').value }, niveaux: sortie }, null, 1);
+      q('mqSortie').value = txt;
+      try { navigator.clipboard.writeText(txt); q('mqMsg').textContent = 'Copié : collez-le dans la conversation avec Claude.'; } catch (e) { q('mqMsg').textContent = 'Sélectionnez le texte ci-dessous et copiez-le.'; }
+    }); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.mq-barre [data-vue]'), function (b) { b.addEventListener('click', function () { vue = b.getAttribute('data-vue'); dessiner(); }); });
+  ['mqPre', 'mqM1', 'mqM2', 'mqM3'].forEach(function (id) { q(id).addEventListener('input', dessiner); });
+  var JEUX = { A: ['Pas à pas', 'Des choix à faire', 'Vous menez'], B: ['Je me laisse guider', 'Je participe', 'Je mène'], C: ['Facile à suivre', 'À mener avec attention', 'À mener de bout en bout'], D: ['Guidé', 'Un peu de pilotage', 'Libre'] };
+  q('mqJeu').addEventListener('change', function () { var j = JEUX[q('mqJeu').value]; if (j) { q('mqM1').value = j[0]; q('mqM2').value = j[1]; q('mqM3').value = j[2]; } dessiner(); });
+  q('mqIcone').addEventListener('change', dessiner);
+  q('mqTheme').addEventListener('click', function () { var s = document.documentElement.getAttribute('data-theme') === 'sombre'; if (s) { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); } });
+  dessiner();
+})();
+</script>
+</body>
+</html>

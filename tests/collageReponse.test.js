@@ -302,3 +302,26 @@ test('« Pourquoi c’est utile » : la phrase du module suit « Ce qui se passe
   assert.equal(base({ etat: 'coupe', module: avec }).pourquoi, '');
   assert.equal(base({ etat: 'ouvert' }).pourquoi, '');   // module sans phrase : rien d'affiché
 });
+
+test('geste « coller la réponse » (consigne 701) : sur le retour de l’assistant, seulement pour le module qui le demande, jamais avec un autre geste', () => {
+  const f = C.modeleFenetreCollage;
+  const base = { mode: 'reponse', nomAssistant: 'Claude', passage: '' };
+  const avec = f(Object.assign({}, base, { etat: 'pret', module: { videoCollage: 'coller-reponse' } }));
+  const sans = f(Object.assign({}, base, { etat: 'pret', module: {} }));
+  const ouvert = f(Object.assign({}, base, { etat: 'ouvert', module: { videoCollage: 'coller-reponse' } }));
+  assert.strictEqual(avec.videoAssistant, 'coller-reponse');
+  assert.strictEqual(sans.videoAssistant, '', 'les autres modules gardent leur comportement');
+  assert.notStrictEqual(ouvert.videoAssistant, 'coller-reponse', 'l’assistant ouvert garde sa vidéo, pas deux gestes à la fois');
+  ['ats/index.js', 'regard-recruteur/index.js', 'cv-mon-assistant/index.js'].forEach((fichier) => {
+    assert.ok(/videoCollage: 'coller-reponse'/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'modules', fichier), 'utf8')), fichier);
+  });
+});
+
+test('geste « faire à la main » (consigne 701) : seulement quand la personne colle elle-même, jamais en même temps qu’un autre geste', () => {
+  const f = C.modeleFenetreCollage;
+  const base = { mode: 'reponse', nomAssistant: 'Claude', module: { videoCollage: 'coller-reponse' } };
+  assert.strictEqual(f(Object.assign({}, base, { etat: 'main' })).videoAssistant, 'main-ctrl');
+  assert.strictEqual(f(Object.assign({}, base, { etat: 'pret' })).videoAssistant, 'coller-reponse');
+  assert.strictEqual(f({ mode: 'reponse', etat: 'main', nomAssistant: 'Claude', module: {} }).videoAssistant, 'main-ctrl', 'pour tous les modules');
+  assert.strictEqual(f({ mode: 'complement', etat: 'main', nomAssistant: 'Claude', module: {} }).videoAssistant, '', 'jamais pour un complément');
+});

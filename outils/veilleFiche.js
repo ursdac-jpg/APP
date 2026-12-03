@@ -10,10 +10,10 @@
 
 // Clés dont la valeur s'écrit entre guillemets, clés en liste (une ligne « - » par élément, éléments entre guillemets ou non).
 const CLES_TEXTE_GUILLEMETS = ['titre', 'pour_qui', 'periode', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'retire_raison'];
-const CLES_TEXTE_BRUT = ['id', 'rayon', 'territoire', 'statut', 'verifie_le', 'collecte', 'type', 'publie_le', 'retire_le', 'remplace_par', 'frein'];
-const CLES_LISTES = { sources: false, structures: false, voir_aussi_lexique: false, ce_qui_change_souvent: true, revisions: true, delai: false };
+const CLES_TEXTE_BRUT = ['id', 'rayon', 'territoire', 'statut', 'verifie_le', 'chiffres_verifie_le', 'collecte', 'type', 'publie_le', 'retire_le', 'remplace_par', 'frein'];
+const CLES_LISTES = { sources: false, structures: false, voir_aussi_lexique: false, ce_qui_change_souvent: true, chiffres: true, revisions: true, delai: false };
 // Clés qu'une personne peut modifier depuis l'outil (id, rayon, collecte restent verrouillés).
-const CLES_MODIFIABLES = ['titre', 'pour_qui', 'tags', 'territoire', 'statut', 'frein', 'verifie_le', 'lexique', 'voir_aussi_lexique', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'sources', 'structures', 'ce_qui_change_souvent', 'revisions', 'retire_le', 'retire_raison', 'remplace_par'];
+const CLES_MODIFIABLES = ['titre', 'pour_qui', 'tags', 'territoire', 'statut', 'frein', 'verifie_le', 'lexique', 'voir_aussi_lexique', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'sources', 'structures', 'ce_qui_change_souvent', 'chiffres', 'chiffres_verifie_le', 'revisions', 'retire_le', 'retire_raison', 'remplace_par'];
 const CLES_VERROUILLEES = ['id', 'rayon', 'collecte'];
 
 function echapGuillemets(v) { return String(v).replace(/"/g, '\\"'); }
@@ -168,7 +168,7 @@ function phraseDeMajResume(valeur) { const m = RE_MAJ_RESUME.exec(String(valeur 
 const MOTIF_A_CHIFFRES = '\\d|\\b(?:un|une)[ -](?:mois|an|ann[ée]e|semaine|jour|heure|euro)s?\\b|\\b(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|mille)(?:[- ][a-zéèêû]+){0,2}[ -](?:mois|jours?|ans?|ann[ée]es?|semaines?|heures?|euros?|pour cent|salari[ée]s?)\\b';
 function aChiffres(texte) { return new RegExp(MOTIF_A_CHIFFRES, 'i').test(String(texte || '')); }
 // Champs que la demande ne fixe jamais directement : la date passe par « redater », les révisions par la phrase « ce que j'ai changé ».
-const CHAMPS_GERES_A_PART = ['verifie_le', 'revisions', 'retire_le'];
+const CHAMPS_GERES_A_PART = ['verifie_le', 'chiffres_verifie_le', 'revisions', 'retire_le'];
 
 function toutesLesChaines(v, sortie) {
   if (typeof v === 'string') { sortie.push(v); }

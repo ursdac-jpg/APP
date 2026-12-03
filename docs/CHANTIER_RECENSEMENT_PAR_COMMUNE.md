@@ -61,7 +61,7 @@ Un seul endroit pour toutes les pages de recrutement : l’onglet des pages d’
 
 - [x] D1. Une page d’offres rattachée à plusieurs fiches (site et outil de veille).
 - [x] D2. Rattacher les fiches publiées et déposer les pages nouvelles dans le sas.
-- [ ] D3. Après la validation de Denis : vider la ligne « page de recrutement » des 264 fiches dont la page est publiée dans l’onglet ; ranger de même les fiches du sas des employeurs une fois publiées.
+- [x] D3 (fait le 01/12/2026 : 257 fiches vidées, 2 laissées car la page diffère : CNAM Limoges, SFR Business ; 2 lignes du lot non publiées) Après la validation de Denis : vider la ligne « page de recrutement » des 264 fiches dont la page est publiée dans l’onglet ; ranger de même les fiches du sas des employeurs une fois publiées.
 - [x] D4. Chercher les pages de recrutement indiquées sur les sites des employeurs et des structures qui n’en ont pas (dont la vraie page des Briconautes), avec preuve lue, déposées dans le sas des pages d’offres.
   Fait le 28/11/2026 : 934 sites lus (employeurs publiés sans page, agences d’intérim exclues, et structures publiées). 432 liens trouvés, tri strict sur le titre de la page puis relecture : 72 lignes déposées dans le sas, pré-validées « page-lue » (16 employeurs rattachés à leur fiche, 56 structures sans rattachement). 2 fiches rattachées à une ligne déjà publiée (ADMR La Voie Verte à l’ADMR de Dordogne, Seris). Écartées : pages destinées aux employeurs qui recrutent, pages sans offre, autre organisme, intérim, organisme déjà présent dans l’onglet. Briconautes : site injoignable (connexion refusée), aucune page propre trouvée, la fiche garde sa page Indeed. Scripts et résultats : `outils/retours/2026-11-28/recrutement/` (chercher.js, filtrer.js, deposer.js).
 
@@ -75,3 +75,74 @@ Comment s'en servir :
 - Jamais le nom d'une personne dans une fiche. Un numéro de portable ou un courriel au nom d'un bénévole n'est pas repris sans l'accord de Denis : garder l'adresse et le courriel de l'association.
 - Une association locale d'un réseau déjà au registre au niveau départemental (Restos du Cœur, Secours populaire, Secours catholique) : proposer l'antenne au sas, jamais la publier sans le choix de Denis.
 - Ordre de passage : les 37 villes-centres de la section 1, puis les communes des fiches effacées ou douteuses.
+
+### Section 8, avancement (30/11/2026)
+
+- **Périmètre strict (décision de Denis, 30/11/2026)** : aide alimentaire et matérielle, hébergement, accès aux droits, emploi et insertion, aide aux devoirs, illettrisme et innumérisme, famille et parentalité, handicap, aide aux personnes étrangères. Écartés : clubs et loisirs, associations de malades, associations nationales sans accueil local, associations hors de la commune.
+- **Périgueux FAIT** : l'annuaire de la mairie (431 associations, 44 pages, catégories lisibles, aucune date de mise à jour affichée : la date de lecture sert de preuve) a été lu par script depuis le navigateur. 137 dans des catégories utiles, une cinquantaine après le tri strict, dont 30 déjà au registre ou au sas. 11 propositions écrites dans `outils/sas/lieux.sas.txt`, NON pré-validées (Denis valide une à une) : ADEPAPE 24, ADSEA 24, AGIR abcd, Cassiopea, Club de prévention Le Chemin, ECTI Dordogne, Saint-Vincent-de-Paul, API (innumérisme), 100 pour 1 Périgord, CNL 24, Valentin Haüy Dordogne.
+- **Règles appliquées** : aucun numéro de portable ni courriel nominatif repris (AGIR, ECTI, AVH, 100 pour 1 : sans téléphone ; ADSEA, API : sans courriel) ; aucune fiche sans moyen de contact (« Accueil et partage » laissée de côté : portable et courriel de personne seulement) ; antennes de réseaux déjà au registre (Restos, Secours populaire et catholique, Croix-Rouge) non reproposées.
+- **Mise en garde** : la recherche d'une liste varie beaucoup d'une commune à l'autre (Limoges : brochure PDF du forum des associations ; Bellac : aucune liste trouvée par la recherche). Une commune sans liste lisible est notée « pas de liste » ici, jamais comblée par des annuaires privés.
+- **RESTE** : les 36 autres villes-centres, dans l'ordre de la section 1 ; validation des 11 fiches de Périgueux par Denis.
+
+### Section 8, sondage des 36 autres communes (01/12/2026)
+
+Sondage fait par script (pages d'accueil des 36 sites de mairie lues, pages d'associations repérées et lues, rien téléchargé, rien écrit dans le sas). Résultat :
+- **Pages d'association exploitables et riches** (une fiche par association, ou rubrique « solidarité ») : Aixe-sur-Vienne, Ambazac, Boulazac Isle Manoire, Boisseuil, Coulounieix-Chamiers, Isle, Le Palais-sur-Vienne, Marsac-sur-l'Isle, Montpon-Ménestérol, Neuvic, Panazol, Rilhac-Rancon, Saint-Astier, Saint-Junien, Terrasson-Lavilledieu.
+- **Pages minces ou sans contenu lisible par script** : Bassillac et Auberoche, Bergerac (nouvel annuaire dynamique), Bellac, Brantôme en Périgord, Champcevinel, Chancelade, Condat-sur-Vienne, Couzeix, Feytiat, Prigonrieux, Rochechouart, Saint-Léonard-de-Noblat, Saint-Yrieix-la-Perche, Sanilhac, Trélissac (annuaire de contacts à part).
+- **Liste en PDF seulement ou absente** : Limoges (brochure PDF du forum, le site refuse le téléchargement automatique : le navigateur a ouvert une fenêtre d'enregistrement, erreur de Claude, aucun fichier gardé), Sarlat-la-Canéda (guide des associations en PDF), Nontron, Ribérac, Verneuil-sur-Vienne (PDF), La Roche-Chalais (rien).
+- **Constat sur le contenu** : la plupart des lignes « solidarité » sont des antennes de réseaux déjà au registre (Secours populaire, Secours catholique, Restos du Cœur, Croix-Rouge, FNATH, UNAFAM, Mission locale), dont les pages de mairie ne donnent le plus souvent qu'un numéro de portable de bénévole (non repris, règle ci-dessus) ; les vraies associations locales nouvelles sont rares (par exemple Action Solidarité Entraide et Action Ressources et Partage à Saint-Astier, Bellevue Partage et le GEM à Saint-Junien, Amis sans frontière et ABAIHA à Isle, Centre d'animation sociale d'Ambazac, Partage à tout âge à Boisseuil).
+- **Décision à prendre par Denis avant d'écrire plus** : que faire des antennes locales de réseaux dont la mairie ne donne qu'un portable de bénévole.
+
+### Section 8, point de reprise (01/12/2026, pause demandée par Denis)
+
+- **Décision de Denis (01/12/2026)** : les antennes locales de réseaux (Secours populaire, Secours catholique, Restos du Cœur, Croix-Rouge) sont gardées avec le courriel seul quand la page de mairie ne donne qu'un portable de bénévole. Un enchaînement des communes a été demandé.
+- **Fait** : Périgueux (11 fiches dans `outils/sas/lieux.sas.txt`, non pré-validées) ; sondage des 36 autres sites de mairie (voir plus haut). Les pages lues sont dans le dossier temporaire de la session, non gardées : à relire par script (`outils/retours/2026-11-28/recensement/` contient `sondage_mairies.json` avec les adresses des pages d'associations).
+- **Candidats repérés, PAS ENCORE ÉCRITS dans le sas** (contrôle de doublons au registre déjà fait : aucun doublon trouvé ; Centre d'animation sociale d'Ambazac et Interm'Aide 24 existent déjà, donc exclus) :
+  - Aixe-sur-Vienne : Secours catholique (48 avenue Raymond Poincaré, courriel limousin@secours-catholique.org), Secours populaire (même adresse, courriel secpopaixe.spf87@gmail.com).
+  - Ambazac : Croix-Rouge, unité locale (05 19 56 12 49, ul.ambazac@croix-rouge.fr).
+  - Boulazac Isle Manoire : Restos du Cœur (09 83 57 22 02 sur la fiche de la mairie) : ÉCARTÉ le 01/12/2026, la fiche ne donne que ce numéro et la distribution du jeudi 18 h citée plus haut appartient à une autre association (maintien d'une agriculture paysanne).
+  - Le Palais-sur-Vienne : Secours populaire, pavillon Jean Rostand, 16 rue Jules Ferry (mercredi 14 h à 17 h accueil social, aide alimentaire, vestiaire) ; pas de numéro repris (celui de la fiche est celui d'une personne).
+  - Saint-Astier : Action Solidarité Entraide (AASE, 05 53 54 02 40, aase@aase.fr, aase.fr), Secours catholique (05 24 13 08 49, boutique solidaire rue Victor Hugo), Aïda24 La Caravane Solidaire (courriel seul).
+- **À faire à la reprise** : écrire ces fiches (script `ecrire.js` de la session perdu : reprendre le patron des fiches de Périgueux, colonne source « page des associations de la mairie de X, lue le JJ/MM/AAAA »), puis lire les communes riches restantes (Boisseuil, Coulounieix-Chamiers, Isle, Marsac-sur-l'Isle, Montpon-Ménestérol, Neuvic, Panazol, Rilhac-Rancon, Saint-Junien, Terrasson-Lavilledieu) rubrique « solidarité » par rubrique, puis les communes à pages minces. Limoges, Sarlat, Nontron, Ribérac, Verneuil : PDF, l'enregistrement dans le dossier du projet doit être fait par Denis.
+- **Constat de rendement** : peu de vraies nouveautés par commune (0 à 3), la plupart des pages ne donnent ni adresse ni téléphone d'association. À dire à Denis avant de continuer au-delà des communes riches.
+
+- **Écrit le 01/12/2026** : 7 fiches dans `outils/sas/lieux.sas.txt` (non pré-validées) : Secours catholique et Secours populaire d'Aixe-sur-Vienne, Croix-Rouge d'Ambazac, Secours populaire du Palais-sur-Vienne, AASE, Secours catholique et Aïda24 de Saint-Astier. Vérificateur du registre : aucune erreur.
+
+### Section 8, bilan de la reprise (01/12/2026)
+
+- **Lu sans rien à ajouter** : Marsac-sur-l'Isle (Banque alimentaire déjà au registre), Rilhac-Rancon (rien de nouveau), Coulounieix-Chamiers (AFAC 24, 3S, ADIL, ADMD déjà au registre), Isle (une seule association utile, sans contact), Saint-Junien et Montpon-Ménestérol (pages de menu, rubriques solidarité sans fiches lisibles par script).
+- **Restent possibles, faible valeur** (antennes de réseaux, adresse et courriel seuls, portables de bénévoles non repris) : Neuvic (Secours catholique, Restos du Cœur, ANACE à identifier), Terrasson-Lavilledieu (Périgord Ressources, Croix-Rouge, Secours catholique, Restos du Cœur), Montpon-Ménestérol (Croix-Rouge, Secours catholique, Secours populaire, Restos du Cœur), Boisseuil (Partage à tout âge).
+- **Total proposé au sas pour la section 8** : 18 fiches (Périgueux 11, autres communes 7), toutes à valider une à une par Denis.
+- **Recommandation** : s'arrêter là pour les communes à pages minces (rendement trop faible), valider d'abord ces 18 fiches, puis reprendre si Denis le souhaite les antennes ci-dessus et les listes PDF (Limoges, Sarlat, Nontron, Ribérac, Verneuil-sur-Vienne) que Denis enregistrerait dans le dossier du projet.
+
+### Section 8, Montpon-Ménestérol (01/12/2026)
+
+5 structures proposées au sas (Croix-Rouge, Secours catholique, Restos du Cœur, Secours populaire, Jardins du Cœur), lues sur la page des associations de la mairie. Numéros de portable de bénévoles non repris. Sas : 23 fiches proposées au total, aucune pré-validée. Reste du repérage : Neuvic (adresse d'ANACE à vérifier), Terrasson (seulement des numéros de présidents), Boisseuil, communes à pages minces, communes dont la liste est en PDF (Limoges, Sarlat, Nontron, Ribérac, Verneuil : téléchargement soumis à l'accord de Denis). Ensuite : aperçu de toutes les fiches pour Denis.
+
+### Section 8, PDF et annuaire de Limoges (01/12/2026)
+
+Avec l'accord de Denis : PDF de Nontron (167 065 octets) et guide de Sarlat 2025-2026 (437 808 octets) téléchargés dans le dossier temporaire, hors dépôt. Nontron : 3 antennes (Croix-Rouge, Secours catholique, Restos du Cœur ; contacts de bénévoles non repris). Sarlat : 1 fiche (Croix-Rouge). Limoges : annuaire en ligne lu page par page dans le navigateur (444 associations, 111 en « Santé solidarité »), 8 fiches nouvelles (ATD Quart Monde, Petits Frères des Pauvres, CNL 87, UFC-Que Choisir 87, Reliance, SNC, Arène boutique club emploi, Familles Rurales). Sas : 35 fiches proposées, aucune pré-validée. Écartés faute d'intérêt strict ou de contact institutionnel : associations de maladies, loisirs, groupements d'employeurs, aide à domicile. Reste : Neuvic, Terrasson, Boisseuil, communes à pages minces, Ribérac (PDF de 2021 sans contacts) et Verneuil, puis l'aperçu de toutes les fiches.
+
+### Section 8, fin du repérage (01/12/2026)
+
+Balayage des pages des 27 autres communes : Neuvic (3), Saint-Junien (2) et Marsac-sur-l'Isle (1) donnent 6 fiches nouvelles. Les autres (Bergerac, Boulazac, Coulounieix, Isle, Bellac, Trélissac, Terrasson, Boisseuil, etc.) n'affichent que des menus ou des numéros de bénévoles : rien de repris. Ribérac (PDF de 2021 sans contacts) et Verneuil laissés. Sas : 41 fiches proposées par cette section, aucune pré-validée. Aperçu complet : `outils/retours/2026-12-01/apercu_fiches_sas.html`. Reste : validation de Denis dans l'outil de veille, puis tâche D3.
+
+### Section 8, relecture complète de 7 communes (01/12/2026)
+
+Le balayage automatique précédent était trop superficiel (annuaires dynamiques, sous-pages « solidarité » non lues). Relecture réelle de Boulazac (96 entrées, rien de nouveau : Restos et France Alzheimer déjà au registre), Isle (1 : Amis Sans Frontières), Bergerac (annuaire en ligne, catégories Solidarités, Aide humanitaire, Autres : 3), Terrasson (2), Coulounieix-Chamiers (3) ; Bellac (REMPART déjà au registre) et Trélissac (rien). Sas : 50 fiches proposées par cette section, aucune pré-validée. Pas encore relues de la même façon : Bassillac, Brantôme, Champcevinel, Chancelade, Sanilhac, Prigonrieux, Boisseuil, Condat, Couzeix, Feytiat, Panazol, Rochechouart, Saint-Léonard, Saint-Yrieix, Rilhac-Rancon, Verneuil.
+
+### Section 8, relecture des 16 petites communes (01/12/2026)
+
+Exploration des sous-pages (solidarité, action sociale, annuaires, y compris pagination) de Bassillac, Brantôme, Champcevinel, Chancelade, Sanilhac, Prigonrieux, Boisseuil, Condat, Couzeix, Feytiat, Panazol, Rilhac-Rancon, Rochechouart, Saint-Léonard, Saint-Yrieix, Verneuil. Résultat : 2 fiches (Secours populaire de Rochechouart, Restos du Cœur de Brantôme) et le jour de distribution des Restos de Saint-Junien ajouté. Les autres communes n'ont aucune structure caritative ni d'insertion sur leurs pages. Non lu : le guide PDF 2026-2027 de Saint-Léonard-de-Noblat (téléchargement non autorisé pour ce fichier) et le guide PDF de Boulazac. Sas : 52 fiches proposées par cette section, aucune pré-validée.
+
+### Section 8, fiches rendues « Prêtes : un clic » (01/12/2026)
+
+Décision de Denis : des coordonnées recopiées de la page officielle d'une mairie n'ont rien à vérifier. Nouvelle base de pré-validation `page-mairie` (niveau assistant) dans `outils/veillePrevalidees.js` ; 51 fiches du sas des structures la portent dans `outils/sas/prevalidees.txt`. La seule fiche « À regarder » (Banque alimentaire de Marsac-sur-l'Isle, même téléphone que la Banque alimentaire de la Dordogne déjà publiée) est écartée du sas. Adresse d'ANACE corrigée (Delaporte, comme sur la page de la mairie).
+
+### Section 8, publication (01/12/2026)
+
+51 fiches publiées par Denis (sas des structures vide). Ligne ajoutée au journal et aux Nouveautés. Tâche D3 faite dans la foulée.
+
+### Tâche D3, solde (01/12/2026)
+
+Les 4 « cas restants » étaient des fausses alertes : CNAM Limoges, SFR Business, et les 5 fiches Groupe Zéphyr (Senior Compagnie, Free Dom) et BPCE avaient été publiées sous des lignes corrigées ou scindées, avec la même page que la fiche : lignes vidées. Lidl (déjà rattaché) vidée. Trois fiches (Geodis Road Limoges, Musée Adrien Dubouché, Yelloh Pomport Beach) avaient la même page qu'une ligne publiée sans y être rattachées : rattachées puis vidées. Plus aucune fiche ne double une page de l'onglet.

@@ -98,6 +98,7 @@ function pageCvSansAssistantIntro() {
     detourCtaId: 'btnCsaRevenirModuleBas',
     onRevenir: _prepLERevenirModule,
     onRevenirExpr: '_prepLERevenirModule()',
+    temps: ['reprendre', 'sans'],   // repères de temps et d'autonomie du chemin (consigne 677)
     titre: '<i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle',
     sousTitre: 'Votre CV est déjà complet : vous en refaites seulement la mise en page, sans assistant en ligne.',
     etapes: CSA_NAV_ETAPES,
@@ -212,6 +213,7 @@ function _csaRendre() {
     '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1>' +
     '<p class="sousTitre"><strong>Classer les informations</strong><br>Nous avons découpé votre CV en blocs. Ce qui est sûr est déjà classé. Pour le reste, <strong>c’est vous qui choisissez</strong> : touchez la pastille d’un bloc pour changer sa rubrique. ' +
     'Les ciseaux, à droite d’une ligne, coupent le bloc après cette ligne. Quand nous avons une idée pour un bloc encore incertain, elle est proposée sous la forme « Peut-être : ... ? » : un toucher pour l’accepter.</p></div>' +
+    (typeof htmlFilmPremierePage === 'function' ? htmlFilmPremierePage() : '') +   // le film du chemin choisi (consigne 698)
     alerte + '<div class="csa-legende">' + legende + '</div><div class="csa-resume" id="csaResume"></div><div id="csaBlocs"></div>' +
     '<p class="small text-muted text-center mt-3" id="csaAvantBarre"></p></div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', 'cv-sans-assistant', 'Continuer', { onclickPrecedent: 'csaRetourMaVoie()', onclickSuivant: 'csaContinuer()' }) + '</div>';

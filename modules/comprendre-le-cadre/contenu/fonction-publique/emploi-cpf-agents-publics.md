@@ -19,6 +19,12 @@ sources:
 ce_qui_change_souvent:
   - "Le plafond d'heures et le montant d'heures versées chaque année"
   - "Les règles de conversion des droits en euros"
+chiffres:
+  - "Heures ajoutées à la fin de chaque année | 25 heures | duree"
+  - "Plafond du compte | 150 heures | seuil"
+  - "Heures supplémentaires pour prévenir une inaptitude | 150 heures | duree"
+  - "Conversion des droits en euros acquis dans le privé | 1 heure pour 15 € | montant"
+  - "Conversion des droits du compte d'engagement citoyen | 1 heure pour 12 € | montant"
 revisions:
   - "2026-11-03 : relu sur Service Public : compte personnel de formation dans la fonction publique d'État (vérifiée le 01/08/2026) : 25 heures par an jusqu'à 150 heures, conversion des euros à raison d'une heure pour 15 euros, compte d'engagement citoyen à raison d'une heure pour 12 euros, refus et commission administrative paritaire"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cpf-fpe (01/08/2026))"

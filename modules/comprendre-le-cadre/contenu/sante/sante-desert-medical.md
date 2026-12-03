@@ -24,6 +24,9 @@ voir_aussi_chiffres: "Voir où en est l'accès aux soins ici"
 ce_qui_change_souvent:
   - "Les organisations coordonnées territoriales actives sur le secteur"
   - "Le classement ARS des zones sous-dotées (zones d'intervention prioritaire, zones d'action complémentaire)"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge pour l'accès direct au psychiatre sans médecin traitant | 16-25 ans | seuil"
 revisions:
   - "2026-11-04 : les pages d'ameli confirment les organisations coordonnées territoriales (téléconsultations), le remboursement réduit hors parcours de soins, l'accès direct au chirurgien-dentiste et au psychiatre pour les 16 à 25 ans ; pour l'ophtalmologue et le gynécologue, la page exige un médecin traitant déclaré (corrigé) ; la gratuité de l'annuaire sans compte et le numéro 3646 n'y figurent pas (retirés)"
   - "2026-11 : 2026-11-27 : relue sur les pages d'ameli (organisations coordonnées territoriales, médecin traitant du 13/01/2026) et Service-Public F163 (vérifiée le 21/08/2026), le 27/11/2026 : sans écart de fond ; double virgule corrigée"

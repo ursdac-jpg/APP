@@ -41,12 +41,16 @@ test('reperes : jamais deux reperes sur le meme texte, ordonnes par position, ex
 // Mesure sur le vrai Lexique (20 octobre 2026) : 64 fiches avec un chiffre quelque part, 70 fiches avec au moins un repere.
 // Les fiches qui ont un chiffre mais AUCUN repere ne sont que des noms ou des numeros : la liste est courte, ecrite, et ne peut pas grandir sans qu'on la relise.
 const NOMS_A_CHIFFRE = ['casier-judiciaire', 'hebergement-urgence', 'violences', 'addictologie', 'o2r', 'siao-115', 'accueil-de-jour', 'pension-invalidite', 'bulletin-n-3', 'bulletin-2-ou-bulletin-3', 'cecrl'];
+// Deux fiches dont le seul chiffre est dans leur nom (« E2C », « 2ème Chance ») une fois leurs chiffres déplacés dans le bloc (migration, décembre 2026) : acceptées avant comme après la migration.
+const NOMS_APRES_MIGRATION = ['ecole-2e-chance', 'fondation-2eme-chance'];
 test('mesure sur le vrai Lexique : tout chiffre est un repere, sauf dans les noms et numeros listes ; aucune fiche qui avait un chiffre n\'est perdue', () => {
   const tous = lex.lireMots(fs.readFileSync(path.join(__dirname, '..', 'data', 'lexique.js'), 'utf8'));
   const avecChiffre = tous.filter((m) => /\d/.test(m.corps));
   const sansRepere = avecChiffre.filter((m) => !R.reperes(m.corps).length).map((m) => m.id).sort();
-  assert.deepStrictEqual(sansRepere, NOMS_A_CHIFFRE.slice().sort(), 'une fiche avec un chiffre et aucun repere : soit un nom a ajouter a la liste apres relecture, soit un repere que le detecteur rate');
-  const avecRepere = tous.filter((m) => R.reperes(m.corps).length);
+  const attendus = NOMS_A_CHIFFRE.concat(NOMS_APRES_MIGRATION.filter((id) => sansRepere.indexOf(id) !== -1)).sort();
+  assert.deepStrictEqual(sansRepere, attendus, 'une fiche avec un chiffre et aucun repere : soit un nom a ajouter a la liste apres relecture, soit un repere que le detecteur rate');
+  // Une fiche migrée n'a plus de chiffre dans son texte : ses chiffres sont dans le bloc « Les chiffres à jour » (elle compte toujours).
+  const avecRepere = tous.filter((m) => R.reperes(m.corps).length || (m.details && Array.isArray(m.details.lignes) && m.details.lignes.length));
   assert.ok(avecRepere.length >= 64, 'le detecteur ne repere jamais moins que l\'ancien reperage (' + avecRepere.length + ')');
   // aucun repere n'est un faux positif de type « nom a chiffre » dans les fiches de la liste
   NOMS_A_CHIFFRE.forEach((id) => assert.deepStrictEqual(R.reperes(tous.filter((m) => m.id === id)[0].corps), [], id));

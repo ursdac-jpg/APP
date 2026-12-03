@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  Maquette (01/12/2026, consigne 652) : page « Vos documents » de « Directement aux modèles de CV », avec les deux onglets agrandis et la page de la lettre PROPRE À CE MODULE.
+  Statut : PROPOSITION, rien n'est codé pour la page de la lettre (les onglets agrandis, eux, sont déjà dans l'application). Les textes d'exemple sont INVENTÉS.
+  Ce que la maquette montre :
+   - les deux onglets, grands, avec la phrase qui dit où cliquer pour aller de l'un à l'autre ;
+   - lettre en « texte à coller » : seulement la ligne « À l'attention de », le texte, la barre de caractères et « Copier le texte ». Aucun modèle, aucune mise en page,
+     ni feuille A4, ni message par mail, ni coordonnées, police ou couleur ;
+   - lettre « sur une feuille ou dans un courriel » : on garde toutes les options actuelles (rappelées ici en une liste, la page actuelle n'est pas refaite) ;
+   - « À qui s'adresse la lettre » : avec une offre, l'assistant lit le destinataire dans l'offre et l'écrit en tête du texte ; sans offre, un petit choix propose la ligne.
+  Les contrôles sont câblés : onglets, deux façons de lire la lettre, avec ou sans offre, choix du destinataire, compteur qui suit ce que vous tapez, copie, mode sombre.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_LETTRE_DU_MODULE_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - La lettre du module</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--bg-page, #f0f4fa); }
+  [hidden] { display: none !important; }
+  .mq-barre { position: sticky; top: 0; z-index: 30; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-page { max-width: 900px; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  .mq-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px); background: var(--text-strong); color: var(--bg-card); padding: .6rem 1rem; border-radius: .6rem; font-size: .9rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .mq-carte { border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); padding: 1rem; margin-bottom: 1rem; }
+  .mq-carte h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .mq-btn-plein { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; font-weight: 600; min-height: 44px; }
+  .btn.mq-btn-plein:hover, .btn.mq-btn-plein:focus-visible, .btn.mq-btn-plein:active { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; filter: brightness(1.12); }
+  .mq-feuille { border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); padding: 1.2rem 1.4rem; max-width: 560px; margin: 0 auto; }
+  .mq-feuille .mq-ligne { height: 9px; border-radius: 99px; background: var(--border); margin: .5rem 0; }
+  .mq-compteur { margin: .5rem 0; border-radius: 10px; padding: .55rem .85rem; font-weight: 600; border: 1px solid; }
+  .mq-compteur--ok { border-color: var(--success-strong); background: var(--success-bg-subtle); color: var(--success-strong); }
+  .mq-compteur--court { border-color: var(--warning-strong); background: var(--warning-bg-subtle); color: var(--warning-strong); }
+  .mq-compteur--trop { border-color: var(--danger); background: var(--danger-bg-subtle); color: var(--danger); }
+  .mq-compteur .mq-barre-nb { height: 10px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: .4rem; }
+  .mq-compteur .mq-barre-nb > div { height: 100%; background: currentColor; }
+  .mq-liste-actuelle { columns: 2; column-gap: 2rem; font-size: .93rem; }
+  @media (max-width: 640px) { .mq-liste-actuelle { columns: 1; } }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  .mq-q li { margin-bottom: .5rem; }
+  /* Onglets : mêmes règles que dans l'application (.cma-onglet, css/style.css) */
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-envelope-paper"></i> Maquette : la lettre du module</span>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqOffre">Offre : présente</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqMode">Lettre : texte à coller</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button>
+</div>
+
+<div class="mq-page cma-parcours">
+  <div class="mq-avertissement"><strong>PROPOSITION, rien n'est codé pour la page de la lettre.</strong> En haut, deux boutons de la maquette : « Offre » (présente ou absente) et « Lettre » (texte à coller, ou feuille et courriel). Cliquez aussi sur les deux onglets. Les textes sont inventés.</div>
+
+  <div class="text-center"><h1>&#128196; Vos documents</h1></div>
+  <div class="cv-section" id="blocOnglets"></div>
+  <div id="contenu"></div>
+
+  <div class="mq-q">
+    <strong>Points à trancher avec Denis</strong>
+    <ol class="mb-0 mt-2">
+      <li><strong>« À l'attention de »</strong> : la ligne fait partie du texte et <em>compte dans le maximum de caractères</em> (c'est ce que le formulaire comptera). Avec une offre, l'assistant la lit dans l'offre (service, contact) et l'écrit lui-même ; sans offre, la ligne n'existe pas tant que la personne ne la demande pas. Cela vous convient-il ?</li>
+      <li><strong>Sans offre</strong> : trois choix en boutons (« Service recrutement », « Ressources humaines », « Une personne précise » avec un champ pour son nom), et un bouton « Pas de ligne ». La ligne est insérée tout en haut du texte, juste avant « Madame, Monsieur, ». Préférez-vous « Pour le service » plutôt que « À l'attention de » ?</li>
+      <li><strong>Texte à coller</strong> : la page ne montre rien d'autre que le texte, la barre de caractères et « Copier le texte ». Si le site accepte aussi un fichier, la personne peut toujours changer de réponse dans la partie 2 (feuille ou courriel) : je ne mets pas de bouton PDF ici. Êtes-vous d'accord ?</li>
+      <li><strong>Feuille ou courriel</strong> : la page actuelle de la lettre rapide est gardée telle quelle (feuille A4, message par mail, destinataire, mise en page, police, couleur, coordonnées). Seul l'ajout : les onglets en haut.</li>
+    </ol>
+  </div>
+</div>
+<div class="mq-toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var CORPS = 'Madame, Monsieur,\n\nVotre magasin recherche un vendeur capable d’accueillir chaque client avec le même soin. C’est ce que j’ai fait pendant deux ans chez Magasin A : conseiller, encaisser, ranger les rayons et garder le sourire.\n\nL’accueil et le conseil sont mes points forts. J’ai appris à repérer vite ce que cherche une personne et à gérer la caisse sans erreur, même quand la file s’allonge.\n\nJe suis disponible tout de suite et je serais heureux de vous rencontrer.\n\nJe vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.';
+  var LIGNE_OFFRE = 'À l’attention du service recrutement de Magasin A, Madame Martin,';
+  var MAX = 1500;
+  var e = { onglet: 'lettre', offre: true, mode: 'texte', texte: LIGNE_OFFRE + '\n\n' + CORPS, choix: '', nom: '' };
+  function q(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function nf(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var tt; function toast(t) { var x = q('toast'); x.textContent = t; x.hidden = false; clearTimeout(tt); tt = setTimeout(function () { x.hidden = true; }, 3400); }
+
+  function compteur(n) {
+    var niveau, pc, phrase, ref = nf(n) + ' sur ' + nf(MAX) + ' caractères';
+    if (n > MAX) { niveau = 'trop'; pc = 100; phrase = ref + ' : ' + nf(n - MAX) + ' en trop. Retirez une phrase dans la case ci-dessus.'; }
+    else if (n < MAX * 0.8) { niveau = 'court'; pc = Math.round(n / MAX * 100); phrase = ref + ' : il reste de la place (' + nf(MAX - n) + '). Vous pouvez ajouter un exemple.'; }
+    else { niveau = 'ok'; pc = Math.round(n / MAX * 100); phrase = ref + ' : la lettre tient dans la case.'; }
+    return '<div class="mq-compteur mq-compteur--' + niveau + '" role="status">' + esc(phrase) + '<div class="mq-barre-nb"><div style="width:' + pc + '%"></div></div></div>';
+  }
+  function onglets() {
+    var on = function (d, i, t) { return '<button type="button" class="cma-onglet" role="tab" data-onglet="' + d + '" aria-selected="' + (e.onglet === d) + '"><i class="bi ' + i + '" aria-hidden="true"></i> ' + t + '</button>'; };
+    var renvoi = e.onglet === 'lettre'
+      ? 'Vous êtes sur votre <strong>lettre</strong>. Pour revenir au CV, cliquez sur l’onglet <strong>« Voir mon CV »</strong>.'
+      : 'Vous êtes sur votre <strong>CV</strong>. Pour voir et récupérer votre lettre de motivation, cliquez sur l’onglet <strong>« Voir ma lettre »</strong>.';
+    q('blocOnglets').innerHTML = '<div class="cma-onglets" role="tablist" aria-label="Vos documents">' + on('cv', 'bi-file-earmark-person', 'Voir mon CV') + on('lettre', 'bi-envelope-paper', 'Voir ma lettre') + '</div>' +
+      '<p class="cma-onglets-renvoi"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> ' + renvoi + ' Relisez les deux avant de terminer : le CV et la lettre racontent la même histoire.</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-onglet]'), function (b) { b.addEventListener('click', function () { e.onglet = b.getAttribute('data-onglet'); rendre(); }); });
+  }
+  function ligneChoix() {
+    var jeton = function (v, t, actif) { return '<button type="button" class="jeton jeton--radio jeton--compact' + (actif ? ' is-actif' : '') + '" data-choix="' + v + '" aria-pressed="' + actif + '">' + t + '</button>'; };
+    return '<div class="assistant-groupe mb-3"><p class="assistant-groupe-titre"><span aria-hidden="true">&#128236;</span>À qui s’adresse la lettre ?</p>' +
+      '<p class="assistant-groupe-aide">Vous n’avez pas collé d’offre d’emploi : l’assistant ne connaît pas le destinataire. Vous pouvez ajouter une ligne « À l’attention de » en haut du texte. Cette ligne compte dans les caractères.</p>' +
+      '<div class="assistant-jetons">' + jeton('recrutement', 'Service recrutement', e.choix === 'recrutement') + jeton('rh', 'Ressources humaines', e.choix === 'rh') + jeton('personne', 'Une personne précise', e.choix === 'personne') + jeton('aucune', 'Pas de ligne', e.choix === 'aucune' || !e.choix) + '</div>' +
+      (e.choix === 'personne' ? '<div class="mt-2"><input type="text" id="nomDest" class="form-control" style="max-width:22rem;" placeholder="Par exemple : Madame Martin" aria-label="Nom de la personne" value="' + esc(e.nom) + '"></div>' : '') + '</div>';
+  }
+  function corpsSansLigne(t) { var m = t.match(/^À l’attention[^\n]*\n\n/); return m ? t.slice(m[0].length) : t; }
+  function lignePourChoix() {
+    if (e.choix === 'recrutement') { return 'À l’attention du service recrutement,'; }
+    if (e.choix === 'rh') { return 'À l’attention du service des ressources humaines,'; }
+    if (e.choix === 'personne') { return e.nom.trim() ? 'À l’attention de ' + e.nom.trim() + ',' : ''; }
+    return '';
+  }
+  function appliquerLigne() { var c = corpsSansLigne(e.texte), l = lignePourChoix(); e.texte = l ? l + '\n\n' + c : c; }
+
+  function rendreCv() {
+    q('contenu').innerHTML = '<div class="mq-feuille"><div class="mq-ligne" style="width:55%;height:14px;"></div><div class="mq-ligne" style="width:35%;"></div><div class="mq-ligne"></div><div class="mq-ligne" style="width:90%;"></div><div class="mq-ligne" style="width:80%;"></div><div class="mq-ligne"></div><div class="mq-ligne" style="width:70%;"></div></div>' +
+      '<p class="text-center text-muted small mt-2">Ici, la mise en page du CV : modèles, couleurs, aperçu, exactement comme aujourd’hui (non refaits dans la maquette).</p>';
+  }
+  function rendreLettreTexte() {
+    var h = '';
+    if (!e.offre) { h += ligneChoix(); }
+    h += '<div class="mq-carte"><h3>&#128203; Votre lettre de motivation : texte à coller dans le formulaire</h3>' +
+      (e.offre ? '<p class="small text-muted mb-2">L’assistant a lu dans votre offre à qui la lettre s’adresse et l’a écrit en première ligne.</p>' : '') +
+      '<p class="small text-muted mb-2">Seulement la lettre, de la première ligne à la formule de politesse : sans adresses ni date, que le formulaire ne demande pas. Vous pouvez la corriger ici, le compteur suit.</p>' +
+      '<div id="zoneCompteurHaut">' + compteur(e.texte.length) + '</div>' +
+      '<textarea id="texte" class="form-control" rows="16" aria-label="Texte de la lettre à coller" style="line-height:1.5;">' + esc(e.texte) + '</textarea>' +
+      '<div class="d-flex flex-wrap gap-2 align-items-center mt-2"><button type="button" class="btn btn-primary btn-lg" id="btnCopier">&#128203; Copier le texte</button>' +
+      '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnTrop">Maquette : voir une lettre trop longue</button></div>' +
+      '<p class="small mt-2 mb-0" id="msgCopie" role="status" style="font-weight:600;"></p></div>';
+    q('contenu').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-choix]'), function (b) { b.addEventListener('click', function () { e.choix = b.getAttribute('data-choix'); appliquerLigne(); rendre(); }); });
+    var nd = q('nomDest'); if (nd) { nd.addEventListener('input', function () { e.nom = nd.value; appliquerLigne(); q('texte').value = e.texte; q('zoneCompteurHaut').innerHTML = compteur(e.texte.length); }); }
+    var z = q('texte');
+    z.addEventListener('input', function () { e.texte = z.value; q('zoneCompteurHaut').innerHTML = compteur(z.value.length); });
+    q('btnCopier').addEventListener('click', function () {
+      try { if (navigator.clipboard) { navigator.clipboard.writeText(z.value); } } catch (x) { /* maquette */ }
+      var m = q('msgCopie'); m.style.color = 'var(--success-strong)'; m.textContent = '✓ Le texte de la lettre est copié (' + nf(z.value.length) + ' caractères) : collez-le dans le formulaire avec Ctrl + V.';
+    });
+    q('btnTrop').addEventListener('click', function () { e.texte = e.texte + '\n\n' + CORPS.split('\n\n').slice(1, 4).join('\n\n'); rendre(); });
+  }
+  function rendreLettreFeuille() {
+    q('contenu').innerHTML = '<div class="mq-carte"><h3>&#128209; Votre lettre sur une feuille ou dans un courriel : la page actuelle est gardée</h3>' +
+      '<p class="small text-muted">Quand la personne a répondu « Sur une feuille ou dans un courriel » dans la partie 2, elle retrouve toutes les options de la lettre rapide, sans rien en moins :</p>' +
+      '<ul class="mq-liste-actuelle"><li>Format : Feuille A4, Message par mail</li><li>Mise en page (la lettre tient sur une page)</li><li>À qui s’adresse la lettre (service, personne, adresse de l’entreprise)</li><li>Modèles de lettre et couleur</li><li>Police d’écriture</li><li>Coordonnées imprimées en haut à gauche</li><li>Téléchargements : PDF et Word</li></ul>' +
+      '<div class="mq-feuille mt-2"><p class="mb-2"><strong>Objet : candidature au poste de vendeur</strong></p>' + esc(CORPS).replace(/\n/g, '<br>') + '</div>' +
+      '<p class="text-center text-muted small mt-2 mb-0">Aperçu simplifié : la vraie page est celle de la lettre rapide (non refaite dans la maquette).</p></div>';
+  }
+  function rendre() {
+    onglets();
+    if (e.onglet === 'cv') { rendreCv(); } else if (e.mode === 'texte') { rendreLettreTexte(); } else { rendreLettreFeuille(); }
+    q('mqOffre').textContent = 'Offre : ' + (e.offre ? 'présente' : 'absente');
+    q('mqMode').textContent = 'Lettre : ' + (e.mode === 'texte' ? 'texte à coller' : 'feuille ou courriel');
+  }
+  q('mqOffre').addEventListener('click', function () { e.offre = !e.offre; e.choix = ''; e.texte = (e.offre ? LIGNE_OFFRE + '\n\n' : '') + CORPS; rendre(); });
+  q('mqMode').addEventListener('click', function () { e.mode = e.mode === 'texte' ? 'feuille' : 'texte'; rendre(); });
+  q('mqTheme').addEventListener('click', function () {
+    var h = document.documentElement, sombre = h.getAttribute('data-theme') === 'sombre';
+    if (sombre) { h.removeAttribute('data-theme'); } else { h.setAttribute('data-theme', 'sombre'); }
+    q('mqTheme').innerHTML = sombre ? '<i class="bi bi-moon-stars"></i> Mode sombre' : '<i class="bi bi-sun"></i> Mode clair';
+  });
+  rendre();
+})();
+</script>
+</body>
+</html>

@@ -21,6 +21,9 @@ sources:
 ce_qui_change_souvent:
   - "Les acteurs chargés du suivi"
   - "Les solutions proposées et les dispositifs partenaires"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des jeunes concernés | de 16 à 18 ans | seuil"
 revisions:
   - "2026-11-04 : la page 1jeune1solution confirme l'obligation depuis la rentrée 2020 jusqu'à dix-huit ans et les solutions citées ; la prépa-apprentissage, le « droit d'être recontacté » et l'alerte d'une plateforme n'y figurent pas (retirés ; la phrase sur la plateforme reste à confirmer sur une page de l'Éducation nationale)"
   - "2026-11-05 : page de l'Éducation nationale relue en entier dans Chrome (mise en ligne le 9 septembre 2021) : plateforme de suivi et d'appui aux décrocheurs, rôle de la Mission locale, contact du représentant légal, saisine du conseil départemental seulement si le manquement persiste après les mesures prises ; le paragraphe qui faisait passer le dossier au conseil départemental dès l'absence de réponse était inexact et est corrigé"

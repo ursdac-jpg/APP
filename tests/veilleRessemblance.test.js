@@ -89,3 +89,34 @@ test('sas des fiches : une nouvelle proposition qui répète une fiche publiée 
   assert.strictEqual(fichesSas.appliquer(texteSas, [{ op: 'pas-doublon', id: 'nouv-inconnue', fiche: 'handicap-aah-et-travail' }], cx).ok, false);
   assert.strictEqual(fichesSas.appliquer(texteSas, [{ op: 'pas-doublon', id: 'nouv-x', fiche: 'Pas Valide !' }], cx).ok, false);
 });
+
+// ---------- Signaux de la veille de la semaine (consigne 699, amélioration 1) ----------
+const FICHES_SIGNAUX = [
+  { id: 'budget-ass', rayon: 'budget', titre: 'L\'allocation de solidarité spécifique (ASS) : qui peut la toucher', tags: ['ASS', 'allocation de solidarité spécifique'], sources: ['service-public-ass'], texte: 'L\'allocation de solidarité spécifique est versée aux personnes qui ont épuisé leurs droits au chômage. Son montant journalier est revalorisé chaque année.' },
+  { id: 'handicap-agefiph', rayon: 'handicap', titre: 'L\'AGEFIPH : les aides pour l\'emploi', tags: ['AGEFIPH'], sources: ['agefiph-accueil'], texte: 'L\'AGEFIPH finance des aides pour les personnes reconnues travailleurs handicapés.' },
+  { id: 'emploi-arret', rayon: 'emploi', titre: 'L\'arrêt maladie : combien de temps', tags: ['arrêt maladie'], sources: [], texte: 'Un arrêt maladie est prescrit par un médecin.' }
+];
+const ADRESSES_SIGNAUX = { 'service-public-ass': 'https://www.service-public.fr/particuliers/vosdroits/F15/', 'agefiph-accueil': 'https://www.agefiph.fr' };
+
+test('un signal qui reprend les mots d\'une fiche la propose, avec les mots en commun écrits avec leurs accents', () => {
+  const r = R.signauxProches({ signal: 'Allocation de solidarité spécifique : nouveau montant', rayon: 'budget', ce_qui_change: 'Le montant journalier de l\'ASS est revalorisé' }, FICHES_SIGNAUX, ADRESSES_SIGNAUX);
+  assert.strictEqual(r[0].id, 'budget-ass');
+  assert.ok(r[0].communs.indexOf('solidarité') !== -1 && r[0].communs.indexOf('spécifique') !== -1, r[0].communs.join(','));
+  assert.ok(r.every(function (x) { return x.id !== 'emploi-arret'; }));
+});
+
+test('un signal sur un sujet absent des fiches ne propose rien', () => {
+  assert.deepStrictEqual(R.signauxProches({ signal: 'Inauguration d\'un nouveau stade municipal', rayon: 'emploi', ce_qui_change: 'La commune inaugure un stade' }, FICHES_SIGNAUX, ADRESSES_SIGNAUX), []);
+});
+
+test('la même page source (écrite autrement) est reconnue, mais l\'accueil d\'un site ne suffit pas', () => {
+  const memePage = R.signauxProches({ signal: 'Bulletin sans rapport', ce_qui_change: 'xyz', preuve: 'https://service-public.fr/particuliers/vosdroits/F15?utm_source=x' }, FICHES_SIGNAUX, ADRESSES_SIGNAUX);
+  assert.strictEqual(memePage[0].id, 'budget-ass'); assert.strictEqual(memePage[0].niveau, 'source'); assert.strictEqual(memePage[0].memeSource, true);
+  const autrePage = R.signauxProches({ signal: 'Bulletin sans rapport', ce_qui_change: 'xyz', preuve: 'https://www.agefiph.fr/actualites/une-page' }, FICHES_SIGNAUX, ADRESSES_SIGNAUX);
+  assert.deepStrictEqual(autrePage, []);
+});
+
+test('un signal vide ne plante pas et ne propose rien', () => {
+  assert.deepStrictEqual(R.signauxProches({}, FICHES_SIGNAUX, {}), []);
+  assert.deepStrictEqual(R.signauxProches(null, [], null), []);
+});

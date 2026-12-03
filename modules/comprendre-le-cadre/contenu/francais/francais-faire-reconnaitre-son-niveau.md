@@ -19,17 +19,26 @@ sources:
   - fei-diplomes-tests
   - fei-centres-examen
   - fei-tcf-tout-public
+  - fei-dilf
 ce_qui_change_souvent:
   - "Les tarifs d'inscription, fixés par chaque centre d'examen"
   - "Les sessions et les délais d'inscription"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Niveau validé par le DILF | A1.1 | seuil"
+  - "Niveaux couverts par le DELF | de A1 à B2 | seuil"
+  - "Validité du résultat du TCF | deux ans | duree"
 revisions:
   - "2026-11-04 : le DILF, la validité à vie du DELF et la notion de centre agréé n'étaient pas confirmés par les pages relues (retirés)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : DELF, DALF et TCF confirmés sur la page des diplômes et tests de France Éducation international ; la validité de deux ans du TCF, absente de cette page, est confirmée par la page du TCF tout public, ajoutée aux sources"
+  - "2026-12 : DILF (niveau A1.1) remis dans la fiche, confirmé par la page du diplôme sur le site de France Éducation international relue le 02/12/2026, pour que le texte de la fiche et le mot « diplômes de français » du Lexique disent la même chose"
 phrase_generale: "Pour prouver son niveau de français, il faut un diplôme ou un test officiel, qui diffère selon la situation : séjour, nationalité, formation ou emploi. Les diplômes acceptés, les tarifs et les lieux d'examen changent : vérifiez ce qu'on vous demande et où passer l'examen sur les sources officielles indiquées plus bas."
 collecte: francais.collecte.md
 ---
 
 Pour prouver votre niveau de français, il faut un diplôme ou un test officiel. Plusieurs existent, selon votre situation.
+
+Le DILF, diplôme initial de langue française, valide le premier niveau, A1.1 : il s'adresse aux personnes qui débutent en français.
 
 Le DELF se passe niveau par niveau, de A1 à B2. C'est un diplôme. Le DALF concerne les niveaux avancés C1 et C2.
 

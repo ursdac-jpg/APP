@@ -3186,6 +3186,14 @@ function _verrouArreter(evenement) {
     msg.classList.remove('bloc-verrou-message--rappel'); void msg.offsetWidth; msg.classList.add('bloc-verrou-message--rappel');
   }
 }
+// Un message de blocage qui renvoie à un bloc numéroté dit « point 1 », « point 2 » : à l'affichage, le chiffre devient la MÊME pastille que devant les titres des blocs
+// (chiffre blanc sur rond de couleur, consigne 680). Une seule fonction, lue par le message sous le titre, par la bulle partagée et par la barre du bas ; le texte brut reste « point 1 »
+// (lecteur d'écran, attribut title). `dejaHtml` : le texte est déjà du HTML (seuls les chiffres sont remplacés) ; sinon il est échappé d'abord.
+function htmlPastillesPoints(texte, dejaHtml) {
+  var h = String(texte == null ? '' : texte);
+  if (!dejaHtml) { h = h.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  return h.replace(/\bpoint ([1-9])\b/g, function (tout, n) { return 'point <span class="verrou-num" role="img" aria-label="' + n + '">' + n + '</span>'; });
+}
 function appliquerVerrouBlocs(regles) {
   (regles || []).forEach(function (r) {
     var bloc = document.getElementById(r.id);
@@ -3198,6 +3206,13 @@ function appliquerVerrouBlocs(regles) {
       if (!corps.getAttribute('data-verrou-cable')) {
         corps.setAttribute('data-verrou-cable', '1');
         ['click', 'mousedown', 'keydown', 'focusin', 'input', 'change'].forEach(function (nom) { corps.addEventListener(nom, _verrouArreter, true); });
+      }
+      // Au survol d'un point désactivé, la raison s'affiche près de la souris, en plus du message sous le titre (retour Denis, 01/12/2026) : c'est la bulle PARTAGÉE
+      // de l'application (.bulle-info-hover, initBulleInfoHoverFlottante, js/app.js ; brique B.11), en mode « suit la souris » (data-tooltip-souris). Jamais une 2e bulle.
+      if (r.actif) {
+        corps.classList.remove('bulle-info-hover'); corps.removeAttribute('data-tooltip'); corps.removeAttribute('data-tooltip-souris');
+      } else {
+        corps.classList.add('bulle-info-hover'); corps.setAttribute('data-tooltip', r.message || 'Déposez et validez d’abord votre CV (point 1).'); corps.setAttribute('data-tooltip-souris', '1');
       }
       if (r.actif) {
         corps.removeAttribute('aria-disabled');
@@ -3220,13 +3235,13 @@ function appliquerVerrouBlocs(regles) {
     if (!r.actif && corps) {
       var p = document.createElement('p');
       p.className = 'bloc-verrou-message';
-      p.textContent = '\uD83D\uDD12 ' + (r.message || 'Déposez et validez d’abord votre CV (partie 1).');
+      p.innerHTML = '\uD83D\uDD12 ' + htmlPastillesPoints(r.message || 'Déposez et validez d’abord votre CV (point 1).');
       bloc.insertBefore(p, corps);
     }
   });
 }
-var MSG_VERROU_CV_A_DEPOSER = 'Déposez d’abord votre CV (partie 1) : ce point s’active ensuite.';
-var MSG_VERROU_CV_A_VALIDER = 'Validez d’abord votre CV : relisez-le, masquez ce que vous ne voulez pas transmettre et enregistrez (partie précédente). Ce point s’active ensuite.';
+var MSG_VERROU_CV_A_DEPOSER = 'Déposez d’abord votre CV (point 1) : ce point s’active ensuite.';
+var MSG_VERROU_CV_A_VALIDER = 'Validez d’abord votre CV : relisez-le, masquez ce que vous ne voulez pas transmettre et enregistrez (point précédent). Ce point s’active ensuite.';
 // Cable le suivi du choix de la personne sur un bloc -- a appeler UNE fois
 // par rendu (l'element <details> est recree a chaque rendu, jamais reutilise,
 // donc jamais de risque de cabler 2 fois le meme element). L'evenement natif
@@ -3804,10 +3819,10 @@ function htmlDepotCVEnPage(cfg) {
     var id = (cfg.avecIdentite && typeof dossier !== 'undefined' && dossier.identite) || null;
     var gardes = id ? [[id.prenom, id.nom].filter(Boolean).join(' '), _depotPageTelAffiche(id.telephone), id.email,
       [id.adresse, [id.codePostal, id.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter(Boolean) : [];
-    return '<div class="cv-section" style="margin-top:.2rem;"><strong>&#9989; Déposé et relu</strong> ' + (cfg.nomFait ? echapperAttribut(cfg.nomFait) : 'texte collé') + '</div>' +
+    return '<div class="cv-section" style="margin-top:.2rem;"><strong>&#9989; ' + (cfg.libelleFait ? cfg.libelleFait : 'Déposé et relu') + '</strong> ' + (cfg.libelleFait ? '' : (cfg.nomFait ? echapperAttribut(cfg.nomFait) : 'texte collé')) + '</div>' +
       (gardes.length ? '<p class="small mt-2 mb-1"><strong>Gardé chez vous pour pré-remplir votre CV et votre lettre :</strong> ' + echapperAttribut(gardes.join(' · ')) + '</p>' : '') +
       '<button type="button" class="btn btn-outline-secondary btn-sm mt-1" id="depotPageChanger' + sfx + '">Changer de ' + echapperAttribut(nomDoc) + '</button>' +
-      (cfg.texteFait ? '<details class="mt-2"><summary class="small" style="cursor:pointer;">Revoir le texte relu et masqué</summary>' +
+      (cfg.texteFait ? '<details class="mt-2"><summary class="small depot-revoir" style="cursor:pointer;">Revoir le texte relu et masqué</summary>' +
         '<div class="depot-texte-revu mt-2">' + echapperAttribut(cfg.texteFait) + '</div></details>' : '');
   }
   // phase 'depot' : deux cartes de meme poids (maquette validee par Denis, presentation A)
@@ -4576,11 +4591,13 @@ function htmlPageIntroModuleParcours(config) {
       (config.sousTitre ? '<p class="sousTitre">' + config.sousTitre + '</p>' : '') +
       '</div>')) +
     // Repère de temps du module (consigne 606, data/tempsModules.js) : sous la phrase d'accroche, avant la vidéo. config.temps = identifiant du module dans TEMPS_MODULES.
-    (config.temps && typeof htmlRepereTempsModule === 'function' ? htmlRepereTempsModule(config.temps) : '') +
+    (config.temps && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(config.temps) : '') +
     // Vidéo de présentation du module (lot E) : un bouton-ligne fermé, le lecteur se déplie au clic (modules/video-presentation).
     (config.video && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation(config.video) : '') +
     (config.syntheseHTML || '') +
     config.blocsHTML +
+    // Légende des repères, en bas de la page (consigne 678) : les repères du haut y descendent d'un clic.
+    (typeof htmlLegendePage === 'function' ? htmlLegendePage(config.temps) : '') +
     (config.sansMultilingue ? '' : htmlEncartMultilingue(!!config.multilingueCourte)) +
     // config.ctaMasque : la page porte deja son choix ailleurs (bloc
     // "Continuer / Recommencer" de _introBlocReprise) -> pas de gros bouton
@@ -5807,6 +5824,9 @@ function _coLettreBrancherDepot() {
     });
   });
 
+  // Maximum de caractères (consigne 641) : même câblage que partout, source unique dans js/app.js.
+  if (typeof cablerQuestionPlafondLettre === 'function') { cablerQuestionPlafondLettre('lettre', _coLettreRendreDepot); }
+
   var btnSuite = document.getElementById('btnCoLettreVersAssistant');
   if (btnSuite) { btnSuite.addEventListener('click', _coLettreAllerVersAssistant); }
   // Les champs de la candidature (nom de l'entreprise, metier...) ne re-rendent pas la page : le bouton se met a jour a la saisie.
@@ -5874,16 +5894,16 @@ var _prepLEMode = null;  // null (jamais visite) | 'pret' | 'maj' | 'reformuler'
 var _reprendreCvActif = false;
 var _reprendreCvDepuis = false;
 // Les trois voies de « Reprendre mon CV » : source unique du titre, de la phrase et de la pastille, lue par la page de présentation ET par les cartes de la page de dépôt (cohérence demandée par Denis, 25/10/2026).
-// UNE SEULE SOURCE du bloc « voie » des pages de présentation (consigne 192 / 246, 10/11/2026) : pastille, icône, titre, phrase, vidéo, trois repères, bouton de départ éventuel.
+// UNE SEULE SOURCE du bloc « voie » des pages de présentation (consigne 192 / 246, 10/11/2026) : pastille, icône, titre, phrase, trois repères, bouton de départ éventuel.
+// Aucun film ici (consigne 691) : un film de chemin n'apparaît que sur la page du chemin choisi, jamais sur la page qui propose les chemins.
 // Lu par « Reprendre mon CV » (_reprendreCvPresVoie), « Lettre et entretien en version rapide » (_htmlParcoursRapidePresentation) et « Créer un nouveau CV » (_creerCvVoiePresentation).
-// o : { pastille, icone, titre, mode, phrase, situation, video (id de vidéo, facultatif), listeHtml, departHTML (facultatif), id (facultatif, pour le repérage) }.
+// o : { pastille, icone, titre, mode, phrase, situation, listeHtml, departHTML (facultatif), id (facultatif, pour le repérage) }.
 function _htmlVoiePresentation(o) {
   return '<div class="voie-presentation"' + (o.id ? ' data-voie="' + o.id + '"' : '') + '>' +
     // Repère de temps du chemin (consigne 606, data/tempsModules.js) : au-dessus du titre. o.temps = [identifiant du module, identifiant du chemin].
     (o.temps && typeof htmlRepereTempsChemin === 'function' ? htmlRepereTempsChemin(o.temps[0], o.temps[1]) : '') +
     '<div class="voie-presentation-tete"><span class="carte-voie-num">' + o.pastille + '</span><i class="bi ' + o.icone + '" aria-hidden="true"></i><strong>' + o.titre + '</strong></div>' +
     '<p class="voie-presentation-phrase"><strong>' + o.mode + '</strong> ' + o.phrase + ' <span class="small" style="color:var(--text-muted);">' + o.situation + '</span></p>' +
-    (o.video && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation(o.video) : '') +
     '<ul class="mb-0" style="padding-left:1.25rem;">' + o.listeHtml + '</ul>' +
     (o.departHTML ? '<div class="mt-3">' + o.departHTML + '</div>' : '') + '</div>';
 }
@@ -5898,7 +5918,7 @@ function _reprendreCvPresVoie(id, situation, listeHtml) {
   var v = _reprendreCvVoie(id);
   // Vidéo de cette voie (lot E) : maj -> reprendre-garder, reformuler -> reprendre-reformuler, sans -> reprendre-sans.
   return _htmlVoiePresentation({ pastille: 'Chemin ' + v.num, icone: v.icone, titre: v.titre, mode: v.mode, phrase: v.phrase, situation: situation,
-    video: id === 'maj' ? 'reprendre-garder' : 'reprendre-' + id, listeHtml: listeHtml, temps: ['reprendre', id] });
+    listeHtml: listeHtml, temps: ['reprendre', id] });
 }
 function _reprendreCvPastilleVoie(id) { return '<span class="carte-voie-num">Chemin ' + _reprendreCvVoie(id).num + '</span>'; }
 // Les deux parcours de « Lettre et entretien en version rapide » : source unique du nom, de la phrase et de la pastille, lue par la page de présentation, les cartes de la page de dépôt et
@@ -5915,7 +5935,7 @@ function _htmlParcoursRapidePresentation(id, situation, listeHtml) {
   var p = _parcoursRapideDef(id);
   // Vidéo de ce parcours (lot E) : pret-lettre, pret-entretien.
   return _htmlVoiePresentation({ pastille: 'Chemin ' + p.num, icone: p.icone, titre: p.titre, mode: p.mode, phrase: p.phrase, situation: situation,
-    video: 'pret-' + id, listeHtml: listeHtml, temps: ['rapide', id] });
+    listeHtml: listeHtml, temps: ['rapide', id] });
 }
 function titreParcoursRapide(id) {
   var p = id && _parcoursRapideDef(id);
@@ -6105,6 +6125,18 @@ function _prepLEBandeRevoirSurEcran(routeEcran) {
   var logo = (dossier.modeCreation === 'maj') ? 'bi-pencil-square' : 'bi-file-earmark-check';
   return _htmlBandeRevoirModule(logo, "_prepLEVoirPresentation('" + routeEcran + "')");
 }
+// Film du chemin choisi, sur sa PREMIÈRE page de travail (consigne 698, 02/12/2026) : dès que la personne a choisi un chemin, elle trouve son film en haut de la page où elle arrive,
+// sans avoir à lancer le chemin puis à cliquer « Revoir la présentation » (ce bouton reste). Le départ de chaque chemin note { cle, route } ; la page qui porte cette route
+// appelle htmlFilmPremierePage() (une seule source : le lecteur de modules/video-presentation, jamais un second). Rien n'est sauvegardé : la page du module efface la mémoire.
+var _filmPremierePage = null;
+function _filmPremierePageDepart(cle, route) { _filmPremierePage = { cle: cle, route: route }; return route; }
+function htmlFilmPremierePage() {
+  var f = _filmPremierePage;
+  if (!f || f.route !== pageActuelle || typeof htmlVideoPresentation !== 'function') { return ''; }
+  // « Créer à la main » et « avec l'assistant » partagent la page « Votre objectif » avec d'autres modules : le film ne suit que le CV réellement commencé.
+  if ((f.cle === 'creer-main' || f.cle === 'creer-assistant') && !(typeof dossier !== 'undefined' && dossier && dossier.modeCreation === 'nouveau')) { return ''; }
+  return htmlVideoPresentation(f.cle);
+}
 // La bande « Revoir la présentation » (bouton + note de la première fois), commune aux parcours de « Mes documents » : `appelJs` est l'appel du clic.
 function _htmlBandeRevoirModule(logo, appelJs) {
   if (typeof htmlBandeRepriseModule !== 'function') { return ''; }
@@ -6171,6 +6203,7 @@ function _reprendreCvRecommencer() {
   if (typeof viderContenuCVDossier === 'function') { viderContenuCVDossier(); }
   _prepLEEtat = null; _prepLEEcran = 'intro'; _prepLEDetour = false; _reprendreCvDepuis = false;
   if (typeof csaReinitialiser === 'function') { csaReinitialiser(); }
+  if (typeof cmaReinitialiser === 'function') { cmaReinitialiser(); }
   naviguerVers('reprendre-cv');
 }
 
@@ -6179,23 +6212,26 @@ function _reprendreCvChoisirVoie(voie) {
   _reprendreCvActif = false;
   _reprendreCvDepuis = true;
   if (voie !== 'sans' && typeof csaDesengager === 'function') { csaDesengager(); }   // une autre voie : « Continuer » ne rouvre pas la voie 3
+  if (typeof cmaDesengager === 'function') { cmaDesengager(); }   // idem pour « Directement aux modèles de CV » (modules/cv-mon-assistant)
   if (voie === 'maj') {
     _prepLEMode = 'maj'; _prepLEEcran = 'depot';   // Lot 4a : les cartes d'objectif d'abord, le premier passage chez l'assistant ensuite
     if (typeof trackEvenement === 'function') { trackEvenement('reprendre_cv_voie', { voie: 'garder' }); trackEvenement('mettre_a_jour_cv_vers_assistant'); }
-    naviguerVers(typeof _reprendreCvRouteVoie1 === 'function' ? _reprendreCvRouteVoie1() : 'mettre-a-jour-cv');   // consigne 408 (lot 3) : la question « qui choisit les missions » vient d'abord
+    // consigne 408 (lot 3) : la question « qui choisit les missions » vient d'abord ; consigne 698 : le film du chemin est en haut de cette première page.
+    naviguerVers(_filmPremierePageDepart('reprendre-garder', typeof _reprendreCvRouteVoie1 === 'function' ? _reprendreCvRouteVoie1() : 'mettre-a-jour-cv'));
   } else if (voie === 'reformuler') {
     _prepLEMode = 'reformuler'; _prepLEEcran = 'depot';
     if (typeof trackEvenement === 'function') { trackEvenement('reprendre_cv_voie', { voie: 'reformuler' }); }
-    naviguerVers('reformuler-cv');
+    naviguerVers(_filmPremierePageDepart('reprendre-reformuler', 'reformuler-cv'));
   } else if (voie === 'sans') {
     // Voie 3 (Lot 7) : sans assistant, le CV deja depose est classe puis verifie dans le module cv-sans-assistant.
     _prepLEMode = 'maj'; _prepLEEcran = 'depot';
     if (typeof trackEvenement === 'function') { trackEvenement('reprendre_cv_voie', { voie: 'sans_assistant' }); }
-    naviguerVers('cv-sans-assistant');
+    naviguerVers(_filmPremierePageDepart('reprendre-sans', 'cv-sans-assistant'));
   }
 }
 
 function _reprendreCvRendreIntro() {
+  _filmPremierePage = null;   // la page des trois chemins efface le film de la première page (consigne 698)
   var travailEnCours = !!(_prepLEEtat && _prepLEEtat.cvTexte);
   var via = (typeof dossier !== 'undefined' && dossier) ? dossier._modeCreationVia : null;
   var syntheseHTML = '';
@@ -6624,6 +6660,7 @@ function _majCvRendreIntro() {
     });
   }
   var config = {
+    temps: ['reprendre', 'maj'],   // repères de temps et d'autonomie du chemin (consigne 677)
     carteRetour: 'mesdocuments',
     routeRetour: 'reprendre-cv',   // protocole de test 11/11/2026 (D3) : « Retour » ramène à la page commune « Reprendre mon CV », pas à la fenêtre « Mes documents »
     detour: _prepLEDetour,
@@ -6851,7 +6888,7 @@ function _reformulerCvRendreEchange() {
     : '<details class="bloc-depli" id="reformulerBlocB">' +
       '<summary><span class="preparer-num">2</span><span class="preparer-titre">Collez la réponse de l’assistant</span>' +
       '<span class="pilule-etat pe-attente">Choisissez d’abord un assistant</span></summary>' +
-      '<div class="bloc-depli-corps"><p class="preparer-detail">Cette partie se débloque dès que vous avez choisi un assistant ci-dessus.</p></div></details>';
+      '<div class="bloc-depli-corps"><p class="preparer-detail">Ce point se débloque dès que vous avez choisi un assistant ci-dessus.</p></div></details>';
 
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
     barreEtapesModule(REFORMULER_CV_NAV_ETAPES, etapeBarre) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
@@ -8106,6 +8143,7 @@ function _reformulerCvRendreIntro() {
     });
   }
   var config = {
+    temps: ['reprendre', 'reformuler'],   // repères de temps et d'autonomie du chemin (consigne 677)
     carteRetour: 'mesdocuments',
     routeRetour: 'reprendre-cv',   // protocole de test 11/11/2026 (D3) : « Retour » ramène à la page commune « Reprendre mon CV », pas à la fenêtre « Mes documents »
     detour: _prepLEDetour,
@@ -8212,7 +8250,8 @@ function _creerCvRecommencer(sansAssistant) {
   // (voire "Vos documents") heritee de l'ANCIEN CV termine dans cette meme
   // session, alors que celui-ci recommence de zero.
   _creerCvOublierProgressionBarre();
-  naviguerVers(typeof _creerCvRouteDepart === 'function' ? _creerCvRouteDepart() : 'objectif');   // consigne 401 : avec l'assistant, la question « qui choisit les missions » vient d'abord
+  // consigne 401 : avec l'assistant, la question « qui choisit les missions » vient d'abord ; consigne 698 : le film du chemin choisi est en haut de cette première page.
+  naviguerVers(_filmPremierePageDepart(sansAssistant === true ? 'creer-main' : 'creer-assistant', typeof _creerCvRouteDepart === 'function' ? _creerCvRouteDepart() : 'objectif'));
 }
 // « À partir de mon récit » est le troisième parcours de « Créer un nouveau CV » (F11, 25/10/2026) : un seul parcours à la fois.
 // Fait : le parcours est allé jusqu'au bout (drapeau persistant du module). Commencé : sa session est vivante en mémoire (elle n'est pas dans la disquette).
@@ -8308,19 +8347,19 @@ function _creerCvSyntheseClassique(sansPour) {
 // Les trois façons de faire de « Créer un nouveau CV » : source unique de l'ordre (consigne 246 de Denis : 1 avec l'assistant, 2 à partir de mon récit, 3 à la main, sans assistant),
 // de la pastille, du titre, de la phrase, de la vidéo et du bouton de départ. Lue par la page commune ; les pages propres de chaque voie gardent leurs textes d'origine.
 var CREER_CV_VOIES = [
-  { id: 'assistant', num: 1, icone: 'bi-chat-dots', titre: 'Avec l’assistant en ligne', mode: 'Avec l’assistant.', video: 'creer-assistant',
+  { id: 'assistant', num: 1, icone: 'bi-chat-dots', titre: 'Avec l’assistant en ligne', mode: 'Avec l’assistant.',
     phrase: 'Vous remplissez vos informations, puis l’assistant vous aide à les formuler : phrase d’accroche, missions reformulées.',
     situation: '« je veux de l’aide pour bien dire les choses »', departId: 'btnCreerCvAvecAssistant', departLibelle: 'Commencer avec l’assistant &#8594;',
     liste: '<li><strong>Ce que ça fait :</strong> vous remplissez votre objectif, votre parcours et votre projet ; vous copiez un texte, vous le collez chez un assistant en ligne dans un nouvel onglet, puis vous revenez coller sa réponse ici ; vous choisissez un modèle et vous exportez.</li>' +
       '<li><strong>Pour qui :</strong> pour dire plus clairement ce que vous avez fait, avec une phrase d’accroche et des missions bien formulées.</li>' +
       '<li><strong>Ce que ça ne fait pas :</strong> rien ne se remplit tout seul : vous validez chaque étape.</li>' },
-  { id: 'recit', num: 2, icone: 'bi-book', titre: 'À partir de mon récit', mode: 'Avec l’assistant.', video: 'creer-recit',
+  { id: 'recit', num: 2, icone: 'bi-book', titre: 'À partir de mon récit', mode: 'Avec l’assistant.',
     phrase: 'Vous racontez ce que vous avez vécu et fait, avec vos mots, et l’assistant en tire vos expériences et vos compétences.',
     situation: '« je n’ai jamais eu de CV, ou je pars de loin »', departId: 'btnCreerCvRecit', departLibelle: 'Raconter mon parcours &#8594;',
     liste: '<li><strong>Ce que ça fait :</strong> vous racontez au clavier ou à la voix, sans forme imposée ; l’assistant en tire des expériences et des compétences ; pour chacune, vous choisissez la formulation qui vous ressemble.</li>' +
       '<li><strong>Pour qui :</strong> un métier, l’aide à des proches, du bénévolat, une passion suivie longtemps : tout cela contient des compétences. Pour qui n’a jamais eu de CV ou repart de loin.</li>' +
       '<li><strong>Ce que ça ne fait pas :</strong> inventer quoi que ce soit : une compétence n’apparaît que si elle vient de votre récit.</li>' },
-  { id: 'main', num: 3, icone: 'bi-pencil', titre: 'À la main, sans assistant', mode: 'Sans assistant.', video: 'creer-main',
+  { id: 'main', num: 3, icone: 'bi-pencil', titre: 'À la main, sans assistant', mode: 'Sans assistant.',
     phrase: 'Vous écrivez vous-même vos informations, étape par étape. Rien n’est envoyé nulle part.',
     situation: '« je veux garder la main sur chaque mot »', departId: 'btnCreerCvSansAssistant', departLibelle: 'Commencer à la main &#8594;',
     liste: '<li><strong>Ce que ça fait :</strong> vous écrivez vous-même votre objectif, votre parcours et votre projet, puis vous choisissez un modèle et vous exportez.</li>' +
@@ -8335,7 +8374,7 @@ function _creerCvVoiePresentation(id, depart) {
     ? '<button type="button" class="btn btn-primary" id="' + v.departId + '">' + v.departLibelle + '</button>'
     : '<p class="small mb-0" style="color:var(--text-muted);">' + depart + '</p>';
   return _htmlVoiePresentation({ id: id, pastille: 'Chemin ' + v.num, icone: v.icone, titre: v.titre, mode: v.mode, phrase: v.phrase, situation: v.situation,
-    video: v.video, listeHtml: v.liste, departHTML: departHTML, temps: ['creer', id] });
+    listeHtml: v.liste, departHTML: departHTML, temps: ['creer', id] });
 }
 // La section des trois voies. `voieEngagee` : l'id de la voie du CV commencé ou terminé (null au premier choix) ; `fait` : ce CV est terminé.
 function _creerCvSectionVoies(voieEngagee, fait) {
@@ -8366,6 +8405,8 @@ function _creerCvDemarrerRecit(pageBlanche, apres) {
     if (typeof demarrerDecouverteCompetences === 'function') { demarrerDecouverteCompetences(); }
     if (typeof apres === 'function') { apres(); }
   };
+  // Consigne 698 : le film du chemin est en haut de la première page (la question « Avant de commencer » si elle est posée, sinon la première étape du récit).
+  _filmPremierePageDepart('creer-recit', (typeof _decouverteRenduEtape !== 'function' && typeof MC_OUVERT !== 'undefined' && MC_OUVERT === true && typeof missionsChoixPourRecit === 'function') ? 'choix-missions' : 'decouverte');
   // Consigne 408 (lot 4) : une NOUVELLE session du recit commence par la question « qui choisit les missions » ; elle ne demarre qu'apres la reponse.
   if (typeof _decouverteRenduEtape !== 'function' && typeof missionsChoixPourRecit === 'function' && missionsChoixPourRecit(demarrer)) { return; }
   demarrer();
@@ -8442,6 +8483,7 @@ function _creerCvPresentationRendre(sans) {
   var enDetour = !!(_creerCvDetour && dossier.modeCreation === 'nouveau');
   var synth = enDetour ? { html: '', actions: [], etat: null } : _creerCvSyntheseClassique(sans);
   var config = {
+    temps: ['creer', sans ? 'main' : 'assistant'],   // repères de temps et d'autonomie du chemin (consigne 677)
     carteRetour: 'mesdocuments',
     routeRetour: 'creer-cv',   // « Retour » : la page des trois parcours
     detour: enDetour,
@@ -8470,6 +8512,7 @@ function pageCreerCvAssistant() { _creerCvPresentationRendre(false); }
 
 function pageCreerCv() {
   _creerCvDetour = false; _creerCvDetourRetourRoute = null;
+  _filmPremierePage = null;   // la page des trois chemins efface le film de la première page (consigne 698)
   var recitFait = _creerCvRecitFait();
   var recitEnCours = _creerCvRecitEnCours();
   var classique = _creerCvSyntheseClassique(null);
@@ -8739,6 +8782,8 @@ function htmlPreparerLettreEntretienDepliante() {
       '<span class="preparer-oblig">nécessaire</span>' +
       '<span class="pilule-etat ' + ((reformulerCibleOk && situationConnue) ? 'pe-ok">Renseigné' : 'pe-info">Nécessaire pour adapter le vocabulaire') + '</span></summary>' +
       '<div class="bloc-depli-corps">' +
+      // Version rapide, consigne 698 : le film du chemin choisi est ici, sur la page du choix, des que la carte est choisie.
+      (estPret && choixRapide && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('pret-' + choixRapide) : '') +
       // Decision Denis 2026-09-30 : la situation (les six cartes) est choisie ICI, avant le passage a l'assistant, pour qu'il adapte
       // le vocabulaire des competences ; l'ecran « Votre objectif » de la fin du parcours n'est plus montre (voir _reformulerCvVersModele).
       (objectifDeCandidaterActif() ? '' : '<p>Dites pourquoi vous faites ce CV : cela permet à l’assistant d’adapter le vocabulaire de vos compétences. Selon votre choix, quelques questions apparaissent ensuite.</p>') +
@@ -8754,7 +8799,7 @@ function htmlPreparerLettreEntretienDepliante() {
       blocObjectifRapide = choixRapide ? htmlBlocObjectif
         : '<details class="bloc-depli" id="prepLEBloc4"><summary><span class="preparer-num">' + (n + 1) + '</span><span class="preparer-titre">Votre objectif</span>' +
           '<span class="pilule-etat pe-attente">Choisissez d’abord ce que vous voulez préparer</span></summary>' +
-          '<div class="bloc-depli-corps"><p class="preparer-detail">Cette partie se débloque dès que vous avez choisi, ci-dessus, la lettre de motivation ou la fiche d’entretien.</p></div></details>';
+          '<div class="bloc-depli-corps"><p class="preparer-detail">Ce point se débloque dès que vous avez choisi, ci-dessus, la lettre de motivation ou la fiche d’entretien.</p></div></details>';
     } else { blocs.push(htmlBlocObjectif); }
   }
   // TACHE (retour utilisateur 2026-09-16, "des informations qui sont en
@@ -8797,7 +8842,7 @@ function htmlPreparerLettreEntretienDepliante() {
     // transmettre.
     var choixPremier = dossier.pretChoixPremier || null;
     var pretPeutContinuer = cvPresent && relu;
-    var pretMsgBloquee = 'Carte bloquée : déposez d’abord votre CV (partie 1), puis vous pourrez choisir.';
+    var pretMsgBloquee = 'Carte bloquée : déposez d’abord votre CV (point 1), puis vous pourrez choisir.';
     blocs.push(
       '<details class="bloc-depli' + (choixPremier ? ' bd-ok' : '') + '" id="prepLEBloc3"' + (ouvertBlocDepliManuel(etat, 'bloc3', !choixPremier) ? ' open' : '') + '>' +
       '<summary><span class="preparer-num">' + n + '</span><span class="preparer-titre">Que voulez-vous préparer en premier ?</span>' +
@@ -8805,7 +8850,7 @@ function htmlPreparerLettreEntretienDepliante() {
       '<span class="pilule-etat ' + (choixPremier ? 'pe-ok">' + (choixPremier === 'lettre' ? 'Chemin 1 : lettre' : 'Chemin 2 : fiche') : 'pe-info">À choisir') + '</span></summary>' +
       '<div class="bloc-depli-corps">' +
       '<p>Version rapide, à partir de votre CV seul. Cliquez sur une carte pour choisir ; vous pourrez préparer l’autre ensuite.</p>' +
-      (pretPeutContinuer ? '' : '<p class="preparer-detail" id="prepLEVoieMsg"><strong>Les deux cartes sont bloquées pour l’instant :</strong> déposez d’abord votre CV (partie 1 ci-dessus). Il sera relu à ce moment-là, puis vous pourrez choisir.</p>') +
+      (pretPeutContinuer ? '' : '<p class="preparer-detail" id="prepLEVoieMsg"><strong>Les deux cartes sont bloquées pour l’instant :</strong> déposez d’abord votre CV (point 1 ci-dessus). Il sera relu à ce moment-là, puis vous pourrez choisir.</p>'.replace(/\bpoint ([1-9])\b/, function (tout, n) { return htmlPastillesPoints(tout, true); })) +
       '<div class="grille-objectif grille-objectif--deux">' +
       PARCOURS_RAPIDES.map(function (p) {
         return '<button type="button" class="carte-objectif' + (choixPremier === p.id ? ' carte-objectif--actif' : '') + (pretPeutContinuer ? '' : ' carte-objectif--bloquee') + '" data-pret-choix-premier="' + p.id + '"' +
@@ -8824,7 +8869,7 @@ function htmlPreparerLettreEntretienDepliante() {
   // depose ET relu. La troisieme voie arrive avec le chantier « CV sans assistant ».
   if (estReprendre) {
     var voiePeutContinuer = cvPresent && relu;
-    var voieMsgBloquee = 'Chemin bloqué : déposez d’abord votre CV (partie 1), puis vous pourrez choisir.';
+    var voieMsgBloquee = 'Chemin bloqué : déposez d’abord votre CV (point 1), puis vous pourrez choisir.';
     // Pas de n++ : le compteur a deja avance pour ce bloc (la verification du texte est integree au bloc 1, il n'y a donc pas de « 2 » sauté).
     blocs.push(
       '<details class="bloc-depli" id="prepLEBloc2"' + (ouvertBlocDepliManuel(etat, 'bloc2', voiePeutContinuer) ? ' open' : '') + '>' +
@@ -8832,7 +8877,7 @@ function htmlPreparerLettreEntretienDepliante() {
       '<span class="preparer-oblig">à choisir</span><span class="pilule-etat pe-info">À choisir</span></summary>' +
       '<div class="bloc-depli-corps">' +
       '<p>Trois chemins différents : choisissez-en un en cliquant sur sa carte. Votre CV déposé reste là : vous pourrez changer d’avis sans le redéposer.</p>' +
-      (voiePeutContinuer ? '' : '<p class="preparer-detail" id="reprendreVoieMsg"><strong>Les trois chemins sont bloqués pour l’instant :</strong> déposez d’abord votre CV (partie 1 ci-dessus). Il sera relu à ce moment-là, puis vous pourrez choisir.</p>') +
+      (voiePeutContinuer ? '' : '<p class="preparer-detail" id="reprendreVoieMsg"><strong>Les trois chemins sont bloqués pour l’instant :</strong> déposez d’abord votre CV (point 1 ci-dessus). Il sera relu à ce moment-là, puis vous pourrez choisir.</p>'.replace(/\bpoint ([1-9])\b/, function (tout, n) { return htmlPastillesPoints(tout, true); })) +
       '<div class="grille-objectif">' +
       REPRENDRE_CV_VOIES.map(function (v) {
         var bloquee = !voiePeutContinuer || (v.id === 'sans' && !(typeof CSA_OUVERT !== 'undefined' && CSA_OUVERT));   // la voie 3 reste fermee tant que CSA_OUVERT est faux (Lot 7, sous-lot 7b)
@@ -8865,6 +8910,7 @@ function htmlPreparerLettreEntretienDepliante() {
     barreHaut + bandePres +
     '<div class="text-center"><h1><i class="bi ' + logoModule + '"></i> ' + (estReprendre ? 'Reprendre votre CV' : (estReformuler ? 'Préparer votre CV' : (estMaj ? 'Préparer la mise à jour' : 'Lettre et entretien en version rapide'))) + '</h1>' +
     '<p class="sousTitre">Tout se prépare ici, sur une seule page qui se déplie. Vous pourrez rouvrir une partie déjà faite à tout moment.</p></div>' +
+    htmlFilmPremierePage() +   // « Reprendre mon CV », voies 1 et 2 : le film du chemin choisi (consigne 698)
     htmlBlocsAvecLiaisonsPrepLE(blocs, estReprendre, estPret) +
     // Voir nos modèles (maquette 3 validée par Denis, 2026-10-27) : invitation libre, sous les deux points, jamais bloquée par le dépôt.
     (estReprendre && typeof mgHtmlInvitation === 'function' ? mgHtmlInvitation() : '') +
@@ -9162,7 +9208,7 @@ function _prepLERendreEchange() {
     : '<details class="bloc-depli" id="prepLEEchangeBlocB">' +
       '<summary><span class="preparer-num">2</span><span class="preparer-titre">Collez la réponse de l’assistant</span>' +
       '<span class="pilule-etat pe-attente">Choisissez d’abord un assistant</span></summary>' +
-      '<div class="bloc-depli-corps"><p class="preparer-detail">Cette partie se débloque dès que vous avez choisi un assistant ci-dessus.</p></div></details>';
+      '<div class="bloc-depli-corps"><p class="preparer-detail">Ce point se débloque dès que vous avez choisi un assistant ci-dessus.</p></div></details>';
 
   // 25/10/2026 (point 5) : en version rapide, le grand titre est le nom du parcours choisi ; l'icône du module reste.
   var titrePage = estMajEchange ? 'Préparer la mise à jour' : (titreParcoursRapide(dossier.pretChoixPremier) || 'Lettre et entretien en version rapide');
@@ -9171,6 +9217,8 @@ function _prepLERendreEchange() {
     barreEtapesModule(navEtapesEchange, etapeBarre) + _prepLEBandeRevoirSurEcran(estMajEchange ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien') +
     '<div class="text-center"><h1><i class="bi ' + logoPage + '"></i> ' + titrePage + '</h1>' +
     '<p class="sousTitre">' + (assistantChoisi ? SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI : 'Votre CV part chez l’assistant de votre choix, puis vous revenez coller sa réponse ici. Tout se passe sur cette page.') + '</p></div>' +
+    // Le film du chemin choisi (« version rapide » : lettre ou fiche d'entretien), seulement ici, après le choix du chemin (consigne 691).
+    (!estMajEchange && dossier.pretChoixPremier && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('pret-' + dossier.pretChoixPremier) : '') +
     blocA + blocB +
     '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_prepLERetourDepot()' }) + '</div>';
@@ -9380,6 +9428,15 @@ var MES_DOCUMENTS_PARCOURS = [
     infobulle: 'Quand vous avez déjà un CV, complet ou non, bien présenté ou non.'
   },
   {
+    // Consigne 639 (décision de Denis, 01/12/2026) : entrée à part, pas un chemin de « Reprendre mon CV » (qui exige un dépôt). Modules/cv-mon-assistant ; la tuile n'apparaît que si CMA_OUVERT.
+    btnId: 'btnCarteAccueilCvAssistant',
+    icone: 'bi-lightning-charge',
+    titre: 'Candidature express',
+    description: 'Avec votre propre assistant : vous décidez du contenu, l’application met en page votre CV et prépare votre lettre de motivation.',
+    infobulle: 'La façon la plus rapide de candidater : vous donnez votre CV et l’offre d’emploi visée (une lettre de recommandation ou de motivation, si vous en avez) et vous obtenez votre CV dans un modèle, avec, si vous le voulez, une lettre de motivation prête à coller. Pour qui sait utiliser un assistant en ligne.',
+    ouvert: function () { return typeof CMA_OUVERT !== 'undefined' && CMA_OUVERT === true; }
+  },
+  {
     btnId: 'btnCarteAccueilCvPret',
     icone: 'bi-file-earmark-check',
     titre: 'Lettre et entretien en version rapide',
@@ -9388,14 +9445,20 @@ var MES_DOCUMENTS_PARCOURS = [
   }
 ];
 
+// Les entrées de « Mes documents » ouvertes au public : lues à chaque affichage (une entrée peut avoir son interrupteur, `ouvert`).
+function mesDocumentsParcoursOuverts() {
+  return MES_DOCUMENTS_PARCOURS.filter(function (p) { return typeof p.ouvert !== 'function' || p.ouvert(); });
+}
+
 var INFOS_CARTE_ACCUEIL = {
   mesdocuments: {
     // TACHE (chantier « Reformuler et presenter mon CV », etape 1 ; option A
     // 2026-09-07 apres retour Denis : la bulle disait deux fois le nom de
     // chaque module) : structure alignee sur les autres cartes -- une phrase
     // d'intro, puis une ligne par parcours (infobulle = "quand le choisir").
-    intro: 'Trois chemins, selon l’état de votre CV et ce que vous voulez en faire.',
-    items: MES_DOCUMENTS_PARCOURS.map(function (p) { return [p.titre, p.icone, p.infobulle]; })
+    intro: 'Des points de départ différents, selon l’état de votre CV et ce que vous voulez en faire.',
+    // Lu à chaque affichage : une entrée peut s'ouvrir ou se fermer (interrupteur `ouvert`), après le chargement de ce fichier.
+    get items() { return mesDocumentsParcoursOuverts().map(function (p) { return [p.titre, p.icone, p.infobulle]; }); }
   },
   preparer: {
     intro: 'De quoi arriver plus tranquille le jour de la rencontre. Les deux outils partent de votre CV, tel que vous l’avez : un fichier, une photo ou un texte collé.',
@@ -9596,7 +9659,7 @@ function ouvrirCarteAccueil(id) {
   // reconfigurer (decision 2026-08-31). ---
   var CONFIGS = {
     mesdocuments: { titre: '<i class="bi bi-folder2-open titre-icone-accent"></i> Mes documents',
-      tuiles: MES_DOCUMENTS_PARCOURS.map(function (p) { return tuile(p.btnId, p.icone, p.titre, p.description); }) },
+      tuiles: mesDocumentsParcoursOuverts().map(function (p) { return tuile(p.btnId, p.icone, p.titre, p.description); }) },
     preparer: { titre: '<i class="bi bi-person titre-icone-accent"></i> Me préparer à candidater', tuiles: [
       tuile('btnCarteAccueilLettre', 'bi-pen', 'Écrire ma lettre avec l’assistant',
         'Vous écrivez la lettre avec un assistant, phrase par phrase, en prenant le temps.'),
@@ -9762,6 +9825,14 @@ function ouvrirCarteAccueil(id) {
       _prepLEEcran = 'intro'; _prepLEDetour = false; _prepLEMode = 'pret';
       if (typeof fermerFenetreERIP === 'function') { fermerFenetreERIP(); }
       naviguerVers('preparer-lettre-entretien');
+    });
+    // « Directement aux modèles de CV » (consigne 639) : entrée à part. La présentation d'abord ; ce que la personne a déjà rangé avec son assistant se reprend depuis là.
+    brancher('btnCarteAccueilCvAssistant', function () {
+      track('reprendre_mon_assistant');
+      dossier.decouverteTerminee = false;
+      _prepLEMode = 'maj'; _reprendreCvActif = false; _prepLEDetour = false;
+      if (typeof fermerFenetreERIP === 'function') { fermerFenetreERIP(); }
+      naviguerVers('cv-mon-assistant-intro');
     });
     // F9 (25/10/2026) : tuile unique « Reprendre mon CV » (remplace les gestionnaires de « Reformuler et presenter » et de « Mettre a jour »). Les routes
     // 'reformuler-cv' et 'mettre-a-jour-cv' restent : reprises, disquettes, favoris.
@@ -10194,7 +10265,7 @@ function htmlSyntheseAvantAssistant(cfg) {
   var rc = dossier.rechercheCandidature || {};
   var objectif = (typeof OBJECTIF_CHOIX_CANDIDATURE !== 'undefined' ? OBJECTIF_CHOIX_CANDIDATURE : []).filter(function (o) { return o.id === dossier.objectif; })[0];
   var secteur = (typeof SECTEURS_APP !== 'undefined' ? SECTEURS_APP : []).filter(function (s) { return s.cle === dossier.secteurCible; })[0];
-  var detailsObjectif = dossier.objectif && dossier[dossier.objectif];
+  var detailsObjectif = typeof detailsObjectifDossier === 'function' ? detailsObjectifDossier(dossier.objectif) : (dossier.objectif && dossier[dossier.objectif]);
   var jetonsCand = jetonsCandidatureSynthese({
     libelleObjectif: objectif ? objectif.title : '', metierCible: dossier.metierCible, secteurLibelle: secteur ? secteur.libelle : '',
     intituleDomaine: (typeof intituleDomaineActuel === 'function') ? intituleDomaineActuel() : '', entreprise: rc.entreprise, typeStructure: rc.typeStructure,
@@ -10208,6 +10279,12 @@ function htmlSyntheseAvantAssistant(cfg) {
   // Choix : les réglages d'écriture, modifiables
   var prefs = (dossier.preferencesIAParType && dossier.preferencesIAParType[cfg.type]) || {};
   var jetonsChoix = jetonsChoixSynthese(prefs, GROUPES_STYLE_CV, STYLE_CV_DEFAUTS, LABELS_SITUATION_ACTUELLE[dossier.situationActuelle] || '');
+  // Maximum de caractères de la lettre (consigne 641) : il remplace la longueur, ce choix se voit aussi ici.
+  var maxCarSynthese = (cfg.type === 'lettre' && typeof plafondCaracteresValide === 'function') ? plafondCaracteresValide(prefs.plafondCaracteres) : 0;
+  if (maxCarSynthese) {
+    jetonsChoix = jetonsChoix.filter(function (j) { return j.indexOf('Longueur') !== 0; });
+    jetonsChoix.push('Maximum : ' + formaterNombreLettre(maxCarSynthese) + ' caractères');
+  }
   h += _syntheseLigne(true, 'Vos choix d’écriture pour l’assistant',
     _syntheseJetons(jetonsChoix) +
     '<div class="synthese-detail">Niveau du poste, langage, vocabulaire, ton, longueur et situation : ils sont déjà pris en compte dans le message pour l’assistant. Si ça ne correspond pas à vos attentes (plus ou moins exigeant, autre ton), vous pouvez les changer ici.</div>' +
@@ -11429,6 +11506,7 @@ function pageDecouverteIntro() {
     actionsSynthese.push({ id: 'btnDecouverteRepriseRecommencer', action: decouverteConfirmerRecommencer });
   }
   var config = {
+    temps: ['creer', 'recit'],   // repères de temps et d'autonomie du chemin (consigne 677)
     carteRetour: 'mesdocuments',
     routeRetour: 'creer-cv',   // « À partir de mon récit » est le troisième parcours de « Créer un nouveau CV » : « Retour » y ramène
     detour: enDetour,
@@ -12039,6 +12117,7 @@ if (typeof module !== "undefined" && module.exports) {
     _reformulerCvTitreExperiencePerso: _reformulerCvTitreExperiencePerso,
     // Regles « un CV n'existe que s'il est valide » (2026-09-29), testees dans
     // tests/panneauCandidaturePartage.test.js.
-    appliquerVerrouBlocs: appliquerVerrouBlocs
+    appliquerVerrouBlocs: appliquerVerrouBlocs,
+    htmlPastillesPoints: htmlPastillesPoints
   };
 }

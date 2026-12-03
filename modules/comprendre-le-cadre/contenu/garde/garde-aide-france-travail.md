@@ -23,6 +23,11 @@ ce_qui_change_souvent:
   - "Le seuil d'allocation journalière en dessous duquel on y a droit"
   - "Les montants forfaitaires selon le nombre d'enfants et la durée d'activité"
   - "Le délai pour déposer la demande"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des enfants concernés | moins de 12 ans | seuil"
+  - "Délai pour la demander | au plus tard dans les 3 mois qui suivent la reprise ou l'entrée en formation | duree"
+  - "Remplacement de l'AGEPI | depuis le 1er mai 2024 | date | stable"
 revisions:
   - "2026-11-04 : deux pages France Travail relues : celle de la formation parle de l'AGE pour les enfants de moins de 12 ans (demande dans les 3 mois) ; celle de la reprise d'emploi parle encore de l'AGEPI, pour les personnes qui élèvent seules des enfants de moins de 10 ans (CDI, CDD ou intérim d'au moins 3 mois), sans délai ni montant. Le conseiller tranche"
   - "2024-05 : l'AGEPI, réservée aux parents isolés, devient l'AGE, ouverte à toutes les familles"

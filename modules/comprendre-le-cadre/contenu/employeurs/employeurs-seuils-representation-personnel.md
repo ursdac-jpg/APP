@@ -21,6 +21,9 @@ sources:
 ce_qui_change_souvent:
   - "Le nombre exact de représentants élus selon la taille de l'entreprise"
   - "Les conditions de la dérogation pour désigner un délégué syndical entre 11 et 50 salariés"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Effectif minimal pour désigner un délégué syndical | à partir de 50 salariés | seuil"
 revisions:
   - "2026-11-04 : la page du ministère du Travail (CSE de 11 à 49 salariés, mise à jour le 11 décembre 2025) confirme le seuil de 11 salariés pendant plus de 12 mois consécutifs, un titulaire et un suppléant de 11 à 24 salariés, deux titulaires et deux suppléants de 25 à 49 salariés, et la dispense pour l'employeur de 11 à 20 salariés si personne ne se porte candidat sous 30 jours ; le délégué syndical à partir de 50 salariés et la dérogation pour désigner un élu du CSE n'y figurent pas (retirés, à confirmer sur une page dédiée)"
   - "2026-11-04 : la page du ministère du Travail (les délégués syndicaux, publiée le 26 août 2016) confirme la désignation d'un délégué syndical dans une entreprise ou un établissement d'au moins 50 salariés et, en dessous, la désignation d'un membre de la délégation du personnel au CSE"

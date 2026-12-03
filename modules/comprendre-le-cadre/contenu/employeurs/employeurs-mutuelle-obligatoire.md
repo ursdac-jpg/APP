@@ -22,6 +22,9 @@ sources:
 ce_qui_change_souvent:
   - "Le contenu exact du panier de soins minimal"
   - "Les cas de dispense d'adhésion pour le salarié"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Part minimale de la cotisation financée par l’employeur | au moins 50 % | pourcent"
 revisions:
   - "2026-11-04 : la page de l'Urssaf (publiée le 22 janvier 2024) confirme l'obligation pour l'employeur du secteur privé de proposer une complémentaire santé avec un panier de soins minimum, le financement d'au moins 50 % du prix total, et les cas de dispense d'adhésion ; « depuis 2016 », le panier « fixé par la loi » et la prévoyance obligatoire pour les cadres n'y figurent pas (retirés ; la prévoyance reste à confirmer sur une page dédiée)"
   - "2026-11-04 : l'accord national interprofessionnel du 17 novembre 2017 sur la prévoyance des cadres (Légifrance, sans date de mise à jour affichée) confirme la cotisation à la charge exclusive de l'employeur (1,50 % de la tranche inférieure au plafond de la Sécurité sociale), son versement à un organisme de prévoyance ou d'assurance et son affectation prioritaire au décès ; la date de vérification de la fiche est inchangée"

@@ -1174,8 +1174,8 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
 .sous-carte-accueil:hover,
 .sous-carte-accueil:focus-visible {
   border-color: var(--accent);
-  outline: none;
 }
+.sous-carte-accueil:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .sous-carte-accueil i {
   color: var(--accent-texte);
   font-size: 1.7rem;
@@ -1345,7 +1345,7 @@ summary > .bi:first-child { color: var(--accent-texte); }
   padding: 0;
 }
 .carte-accueil-info-trigger:hover,
-.carte-accueil-info-trigger:focus-visible { opacity: 1; outline: none; }
+.carte-accueil-info-trigger:focus-visible { opacity: 1; outline: 3px solid var(--accent); outline-offset: 2px; }
 .carte-accueil-info-trigger.carte-accueil-info-pulse {
   animation: pulseAccentPersistant 1.8s ease-in-out 3;
 }
@@ -2489,6 +2489,129 @@ html, :root { scroll-behavior: auto; }
 .synthese-confid { margin-top: 0.7rem; padding: 0.6rem 0.8rem; background: var(--success-bg-subtle); border-radius: 10px; font-size: 0.9rem; }
 .grille-objectif--deux { grid-template-columns: repeat(2, minmax(0, 20rem)); justify-content: center; }
 @media (max-width: 640px) { .grille-objectif--deux { grid-template-columns: minmax(0, 20rem); } }
+/* « Directement aux modèles de CV » (consigne 650, retour de Denis du 01/12/2026) : deux cartes sur toute la largeur avec leurs explications, boutons pleins et bien visibles, cibles tactiles confortables.
+   Tout est limité à la page du chemin (.cma-parcours) : la brique de dépôt partagée des autres modules ne change pas. */
+.cma-parcours .cma-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.65rem, 1.5vw, 1.1rem); margin-bottom: 0.5rem; }
+@media (max-width: 640px) { .cma-parcours .cma-grille { grid-template-columns: minmax(0, 1fr); } }
+.cma-parcours .cma-grille .carte-objectif { align-items: stretch; text-align: left; }
+.cma-parcours .cma-grille .carte-objectif > .bi { align-self: center; }
+.cma-parcours .cma-grille .carte-objectif-titre { text-align: center; }
+.cma-parcours .cma-carte-resume { font-weight: 600; color: var(--text-strong); font-size: 0.95rem; line-height: 1.35; text-align: center; }
+.cma-parcours .cma-carte-point { position: relative; display: block; padding-left: 1.1rem; font-size: 0.9rem; line-height: 1.4; color: var(--text-muted); }
+.cma-parcours .cma-carte-point::before { content: "\2022"; position: absolute; left: 0.2rem; color: var(--accent-texte); font-weight: 700; }
+.cma-parcours .btn { min-height: 44px; }
+.cma-parcours .depot-carte .btn-outline-primary,
+.cma-parcours .cma-ajouts .btn-primary { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; font-weight: 600; }
+.cma-parcours .depot-carte .btn-outline-primary:hover,
+.cma-parcours .depot-carte .btn-outline-primary:focus-visible,
+.cma-parcours .depot-carte .btn-outline-primary:active,
+.cma-parcours .cma-ajouts .btn-primary:hover,
+.cma-parcours .cma-ajouts .btn-primary:focus-visible,
+.cma-parcours .cma-ajouts .btn-primary:active { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; filter: brightness(1.12); }
+.cma-parcours .depot-revoir { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-bg-subtle); color: var(--accent-texte); font-size: 0.95rem; font-weight: 600; }
+.cma-parcours .cma-offre { border: 2px solid var(--accent); border-radius: 14px; background: var(--accent-bg-subtle); padding: 1rem; }
+.cma-parcours .cma-offre textarea { background: var(--bg-card); border: 2px solid var(--border-strong); }
+.cma-parcours .cma-consigne-centre { text-align: center; margin: 1.1rem 0 0.8rem; }
+.cma-parcours .cma-consigne-centre .btn { min-width: min(100%, 18rem); font-weight: 700; }
+/* Rectangles de documents (consigne 651) : bleus tant qu'ils sont vides, verts avec le nombre dès qu'un document est déposé. */
+.cma-parcours .cma-tuiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+@media (max-width: 700px) { .cma-parcours .cma-tuiles { grid-template-columns: minmax(0, 1fr); } }
+.cma-parcours .cma-tuiles--deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .cma-parcours .cma-tuiles--deux { grid-template-columns: minmax(0, 1fr); } }
+.cma-lettre-non { border: 2px solid var(--border-strong); border-left: 8px solid var(--accent-solide); border-radius: 14px; background: var(--bg-card); padding: 1.1rem 1.2rem; margin-top: 1rem; }
+.cma-lettre-non h2 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.5rem; }
+.cma-parcours .cma-tuile { display: flex; align-items: center; gap: 0.8rem; text-align: left; width: 100%; min-height: 76px; padding: 0.9rem 1rem; border-radius: 14px; border: 3px solid var(--accent-solide); background: var(--accent-solide); color: #fff; cursor: pointer; transition: filter 0.12s; }
+.cma-parcours .cma-tuile:hover { filter: brightness(1.1); }
+.cma-parcours .cma-tuile:focus-visible { outline: 3px solid var(--accent-texte); outline-offset: 2px; }
+.cma-parcours .cma-tuile-icone { font-size: 1.9rem; flex: 0 0 auto; }
+.cma-parcours .cma-tuile-corps { flex: 1 1 auto; min-width: 0; }
+.cma-parcours .cma-tuile strong { display: block; font-size: 1.05rem; line-height: 1.25; }
+.cma-parcours .cma-tuile-etat { display: block; font-size: 0.88rem; line-height: 1.3; }
+.cma-parcours .cma-tuile-via { font-weight: 400; }
+.cma-parcours .cma-tuile-fleche { flex: 0 0 auto; font-size: 1.1rem; }
+.cma-parcours .cma-tuile--fait { background: var(--success-bg-subtle); border-color: var(--success); color: var(--text-strong); }
+.cma-parcours .cma-tuile--fait .cma-tuile-icone { color: var(--success); }
+.cma-parcours .cma-tuile--ouvert { box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 6px var(--accent-solide); }
+.cma-parcours .cma-tuile-nb { flex: 0 0 auto; min-width: 2.2rem; height: 2.2rem; padding: 0 0.4rem; border-radius: 999px; background: var(--success-strong); color: #fff; font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; }
+.cma-parcours .cma-panneau { border: 2px solid var(--accent-solide); border-radius: 14px; background: var(--bg-card); padding: 1rem; margin-top: 0.9rem; }
+.cma-parcours .cma-panneau-titre { font-size: 1.05rem; margin: 0 0 0.6rem; }
+.cma-parcours .cma-info { border: 1px solid var(--accent); border-left-width: 5px; border-radius: 10px; background: var(--accent-bg-subtle); padding: 0.7rem 0.9rem; margin-bottom: 1rem; font-size: 0.93rem; line-height: 1.45; }
+.cma-parcours .cma-info p { margin: 0 0 0.4rem; }
+.cma-parcours .cma-info ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+.cma-parcours .cma-info li { margin-bottom: 0.2rem; }
+.cma-parcours .cma-info > :last-child { margin-bottom: 0; }
+.cma-parcours .cma-zone { border-top: 1px solid var(--border); padding-top: 0.8rem; margin-top: 0.8rem; }
+.cma-parcours .cma-info + .cma-zone { border-top: 0; padding-top: 0; margin-top: 0; }
+.cma-parcours .cma-separateur { display: flex; align-items: center; gap: 0.7rem; margin: 1.3rem 0 0.7rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+.cma-parcours .cma-separateur::before, .cma-parcours .cma-separateur::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border-strong); }
+.cma-parcours .cma-recap { border: 2px solid var(--border-strong); border-radius: 14px; padding: 0.8rem 1rem; background: var(--bg-card); margin-top: 1rem; }
+.cma-parcours .cma-recap ul { list-style: none; padding: 0; margin: 0.3rem 0 0.4rem; }
+.cma-parcours .cma-recap li { padding: 0.15rem 0; }
+.cma-parcours .cma-recap ul ul { margin: 0.1rem 0 0.2rem 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
+.cma-parcours .cma-recap-ok { color: var(--success); font-weight: 700; }
+.cma-parcours .cma-bas { margin-top: 1rem; border: 2px solid var(--border-strong); border-radius: 12px; padding: 0.7rem 0.9rem; background: var(--bg-subtle); font-size: 0.93rem; }
+.cma-parcours .cma-alerte { margin-top: 1rem; border: 2px solid var(--warning-strong); border-left-width: 8px; border-radius: 12px; background: var(--warning-bg-subtle); color: var(--text-strong); padding: 1rem 1.1rem; font-size: 1.05rem; line-height: 1.45; }
+.cma-parcours .cma-alerte[hidden] { display: none; }
+.cma-parcours .cma-alerte p { margin: 0 0 0.5rem; }
+.cma-parcours .cma-alerte-titre { font-size: 1.15rem; font-weight: 700; }
+.cma-parcours .cma-alerte-titre .bi { color: var(--warning-strong); }
+/* Onglets « Voir mon CV » / « Voir ma lettre » (consigne 652) : grands, deux grosses cases qui se partagent la largeur ; l'onglet ouvert est plein, l'autre est cerné de bleu pour dire qu'on peut y aller. */
+.cma-onglets { display: flex; gap: 0.6rem; margin-bottom: 0.7rem; }
+.cma-onglet { flex: 1 1 0; min-height: 60px; padding: 0.6rem 1rem; border: 3px solid var(--accent-solide); border-radius: 12px; background: var(--bg-card); color: var(--accent-texte); font-size: 1.15rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.cma-onglet .bi { font-size: 1.5rem; }
+.cma-onglet:hover { background: var(--accent-bg-subtle); }
+.cma-onglet[aria-selected="true"], .cma-onglet[aria-selected="true"]:hover { background: var(--accent-solide); color: #fff; box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 5px var(--accent-solide); }
+.cma-onglets-renvoi { border-left: 5px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0 0 0.8rem; font-size: 0.95rem; }
+@media (max-width: 480px) { .cma-onglet { font-size: 1rem; flex-direction: column; gap: 0.2rem; } }
+/* Page de la lettre propre au module (texte à coller, consigne 652) : une seule carte, le texte, le compteur et le bouton de copie. */
+.cma-carte-lettre { border: 2px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.cma-carte-lettre .cma-panneau-titre { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.cma-carte-lettre .cma-rappel-max { border-left: 5px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0 0 0.7rem; font-size: 1rem; }
+#cmaCorrigerLettre .cma-panneau-titre { font-size: 1.15rem; margin: 0 0 0.5rem; }
+/* Import d'une nouvelle réponse (CV et lettre) : étapes numérotées, phrase à envoyer montrée en clair, gros bouton qui lit la réponse copiée (consigne 654). */
+.cma-etapes-import { list-style: none; counter-reset: etape; padding: 0; margin: 0 0 0.5rem; }
+.cma-etapes-import > li { counter-increment: etape; position: relative; margin: 0 0 1rem; padding: 0.2rem 0 1rem 3.6rem; border-bottom: 1px solid var(--border-strong); min-height: 2.8rem; }
+.cma-etapes-import > li:last-child { border-bottom: 0; padding-bottom: 0.2rem; }
+.cma-etapes-import > li::before { content: counter(etape); position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--accent-solide); color: #fff; font-size: 1.4rem; font-weight: 800; line-height: 2.6rem; text-align: center; box-shadow: 0 0 0 3px var(--accent-bg-subtle); }
+.cma-coord { border: 1px solid var(--border-strong); border-left: 5px solid var(--success-strong); border-radius: 12px; background: var(--bg-card); padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+.cma-coord--manque { border-left-color: var(--warning-strong); background: var(--warning-bg-subtle); }
+.cma-coord-titre { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.6rem; }
+.cma-coord-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.cma-coord-ligne { display: grid; grid-template-columns: 1.6rem 6.5rem minmax(0, 1fr); align-items: baseline; gap: 0.4rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border-strong); font-size: 1.05rem; }
+.cma-coord-ligne i { color: var(--accent); font-size: 1.1rem; }
+.cma-coord-lib { color: var(--text-strong); }
+.cma-coord-val { overflow-wrap: anywhere; color: var(--text-strong); font-weight: 700; }
+.cma-coord-vide { color: var(--warning-strong); }
+.cma-coord-actions { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; }
+@media (max-width: 640px) { .cma-coord-liste { grid-template-columns: 1fr; } .cma-coord-ligne { grid-template-columns: 1.6rem 6rem minmax(0, 1fr); } }
+.cma-choix-import { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.4rem 0 1rem; }
+.cma-choix-import label { display: block; cursor: pointer; border: 2px solid var(--border-strong); border-radius: 12px; padding: 0.8rem 1rem; background: var(--bg-card); min-height: 44px; }
+.cma-choix-import label:hover { border-color: var(--accent); }
+.cma-choix-import label.coche { border-color: var(--accent); background: var(--accent-bg-subtle); }
+.cma-choix-import input { margin-right: 0.4rem; }
+.cma-choix-sous { display: block; font-size: 0.9rem; margin-top: 0.25rem; font-weight: 400; }
+@media (max-width: 640px) { .cma-choix-import { grid-template-columns: 1fr; } }
+.cma-ligne-import { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.8rem; }
+.cma-colonne-main { display: flex; flex-direction: column; align-items: flex-end; text-align: right; max-width: 19rem; }
+.cma-dictee { margin-top: 0.8rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-subtle); font-size: 0.95rem; }
+.cma-dictee-liste { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.cma-dictee-ligne { padding: 0.45rem 0.6rem; margin-bottom: 0.4rem; border-radius: 8px; border: 1px solid transparent; }
+.cma-dictee-cet-appareil { border-color: var(--accent); background: var(--accent-bg-subtle); }
+.cma-dictee-pastille { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.55rem; border-radius: 99px; background: var(--accent-solide); color: #fff; font-size: 0.8rem; font-weight: 700; }
+@media (max-width: 480px) { .cma-colonne-main { align-items: flex-start; text-align: left; } .cma-etapes-import > li { padding-left: 3.2rem; } }
+.cma-etapes-import textarea.cma-phrase-envoyer { margin-top: 0.5rem; border: 2px solid var(--accent); border-radius: 10px; background: var(--bg-card); color: var(--text-strong); padding: 0.6rem 0.8rem; font-size: 0.95rem; line-height: 1.5; }
+.cma-etapes-import textarea.cma-phrase-envoyer:focus { box-shadow: 0 0 0 3px var(--accent-bg-subtle); border-color: var(--accent); }
+.cma-etapes-import textarea.form-control { background-color: var(--bg-card); color: var(--text-strong); border: 2px solid var(--border-strong); }
+.cma-etapes-import ~ div textarea.form-control { background-color: var(--bg-card); color: var(--text-strong); border: 2px solid var(--border-strong); }
+/* « Coller à la main » (secours, discret) et « Corriger à la main » (autre démarche, autre couleur et autre icône) : jamais confondus (consigne 655). */
+.cma-btn-coller-main { font-weight: 600; }
+.cma-corriger-main { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+.cma-btn-corriger { background: var(--warning-bg-subtle); border: 2px solid var(--warning-strong); color: var(--text-strong); font-weight: 700; padding: 0.55rem 1.1rem; }
+.cma-btn-corriger .bi { color: var(--warning-strong); }
+.cma-btn-corriger:hover, .cma-btn-corriger:focus-visible, .cma-btn-corriger:active { background: var(--warning-bg-subtle); border-color: var(--warning-strong); color: var(--text-strong); filter: brightness(0.95); }
+.cma-etapes-import .btn-primary:hover, .cma-etapes-import .btn-primary:focus-visible { background-color: var(--bs-btn-hover-bg); border-color: var(--bs-btn-hover-border-color); color: #fff; filter: brightness(1.12); }
+.cma-carte-lettre textarea, #cmaNomDest { font-size: 1rem; background-color: var(--bg-card); color: var(--text-strong); border: 2px solid var(--border-strong); }
+.cma-carte-lettre .btn.btn-primary:hover, .cma-carte-lettre .btn.btn-primary:focus-visible { background-color: var(--bs-btn-hover-bg); border-color: var(--bs-btn-hover-border-color); color: #fff; filter: brightness(1.12); }
 .encart-approfondir { margin: 1rem 0; padding: 0.9rem 1rem; border: 2px solid var(--accent); border-radius: 14px; background: var(--accent-bg-subtle); }
 .encart-approfondir-titre { font-weight: 700; margin-bottom: 0.4rem; font-size: 1.05rem; }
 .voie-presentation { border: 2px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); padding: 0.9rem 1rem; margin-bottom: 0.9rem; }
@@ -4463,6 +4586,8 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
   width: clamp(2.05rem, 3rem - 1vw, 2.5rem); height: clamp(2.05rem, 3rem - 1vw, 2.5rem); border-radius: 50%;
   background: var(--accent-solide); color: #fff; font-size: clamp(1.1rem, 1.55rem - 1vw, 1.25rem); font-weight: 700;
 }
+/* Pastille de numéro dans un message de blocage (« point 1 », consigne 680) : la même image que devant les titres des blocs (chiffre blanc sur rond de couleur), à la taille du texte. */
+.verrou-num { display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em; margin: 0 .1em; border-radius: 50%; background: var(--accent-solide); color: #fff; font-weight: 700; font-size: .9em; line-height: 1; vertical-align: middle; flex-shrink: 0; }
 .bilan-preparer .preparer-titre { font-weight: 700; font-size: clamp(1.2rem, 1.8rem - 1vw, 1.4rem); }
 .bloc-depli > summary .preparer-oblig {
   font-size: 0.72rem; font-weight: 600; color: var(--text-muted);
@@ -5645,7 +5770,8 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
 .btn-revoir-module { min-height: 44px; font-size: 0.875rem; }
 .note-revoir-module button, [data-couleur-lettre] { position: relative; }
 .note-revoir-module button::after { content: ""; position: absolute; inset: -12px; }
-[data-couleur-lettre]::after { content: ""; position: absolute; inset: -7px; }
+/* Zone à toucher de 44 px : le bouton fait 30 px bordure comprise (24 px de fond), donc -10 px de chaque côté (recette finale, 30/11/2026 : -7 px ne donnait que 38 px). L'écart entre pastilles est de 14 px (voir js/app.js) pour que les zones ne se chevauchent pas. */
+[data-couleur-lettre]::after { content: ""; position: absolute; inset: -10px; }
 .assistant-aide { font-size: 0.875rem; }
 /* Reglages de l'assistant (niveau, ton, secteur, situation : jetons compacts) : textes a 14 px minimum, jetons de 44 px. */
 .jeton--compact { font-size: 0.875rem; min-height: 44px; }
@@ -5767,10 +5893,8 @@ body:has(.ip-barre-fixe) #fenetreERIP .fenetre-erip-boite { max-height: calc(100
 .ip-voie:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { .ip-voies-deux { grid-template-columns: 1fr; } .ip-voie { min-height: 0; } }
 /* Page de la vidéo de présentation. */
-.ip-video-cadre { margin: 1rem auto 1.2rem; max-width: min(100%, calc((100vh - 19rem) * 16 / 9)); background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong); }
-.ip-video-cadre video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-.ip-video-absente { padding: 1.2rem; background: var(--bg-card); color: var(--text-strong); }
-.ip-video-texte p { margin: 0 0 .5rem; }
+/* Page de la vidéo de présentation : le lecteur est le composant commun (.vp), le cadre ne fait que le centrer. */
+.ip-video-cadre { margin: 1rem auto 1.2rem; max-width: 52rem; }
 @media (max-width: 640px) {
   .ip-figures-deux, .ip-figures-trois, .ip-modeles { grid-template-columns: 1fr; }
 }
@@ -6575,7 +6699,7 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
 /* Consigne 399 (16/11/2026) : choix de la langue et du niveau (« Vos informations ») : menus grands, contour bien visible, l'un sous l'autre. Variables existantes : le mode sombre est déjà couvert. */
 .langue-saisie { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; max-width: 34rem; }
 .langue-saisie > div { width: 100%; }
-.langue-saisie .langue-saisie-champ { font-size: 1.05rem; min-height: 3rem; border: 2px solid var(--accent); border-radius: 0.6rem; background-color: var(--bg-card); color: var(--text-strong); }
+.langue-saisie .langue-saisie-champ { font-size: 1.05rem; min-height: 3rem; border: 2px solid var(--accent); border-radius: 0.6rem; background-color: var(--bg-card); color: var(--text-strong); overflow: hidden; text-overflow: ellipsis; }
 .langue-saisie .langue-saisie-champ:focus { border-color: var(--accent); box-shadow: 0 0 0 0.25rem var(--accent-bg-subtle); }
 .langue-saisie #ajouterLangueBtn { width: auto; }
 
@@ -6864,6 +6988,8 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
 .cqcpm-bloc ul { margin: .3rem 0; padding-left: 1.2rem; }
 .cqcpm-note, .cqcpm-bloc .cqcpm-note { font-size: .9rem; color: var(--text-muted); }
 .cqcpm-res li, .cqcpm-res .texte { color: var(--text-strong); }
+/* Texte écrit par la personne : un mot très long sans coupure possible (adresse, collage) ne doit jamais élargir la page. Trouvé dans Firefox par la recette finale (axe 3, 30/11/2026). */
+.cqcpm-page { overflow-wrap: break-word; }
 .cqcpm-fiches { list-style: none; padding: 0; }
 .cqcpm-fiches li { padding: .5rem 0; border-bottom: 1px solid var(--border); }
 .cqcpm-fiches li:last-child { border-bottom: 0; }
@@ -7068,6 +7194,60 @@ label.mpl-source { cursor: pointer; }
 .repere-temps[data-niveau="3"] .repere-temps-pts i { background: var(--accent-texte); }
 .repere-temps .repere-temps-pre { display: inline; margin: 0; font-size: .85rem; font-weight: 400; color: var(--text-muted); }
 .repere-temps .repere-temps-mot { display: inline; margin: 0; font-size: .85rem; color: var(--text-strong); }
-.repere-temps-ligne { display: block; }
+/* Légende des repères (consigne 678) : deux colonnes (temps, autonomie), une pastille et sa phrase par niveau. Variables seulement. */
+.leg-bloc { scroll-margin-top: 4.5rem; border: 1px solid var(--border-strong); border-radius: 1.1rem; background: var(--bg-card); padding: 1rem 1.2rem; margin-top: 1.5rem; }
+.leg-bloc.leg-eclair { animation: legEclair 1.6s ease-out; }
+@keyframes legEclair { 0% { box-shadow: 0 0 0 4px var(--accent-solide); } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* Introduction : la légende dans sa rubrique n'a pas de cadre en plus (consigne 685). Diaporama : les pastilles des repères à la taille de l'écran projeté. */
+.ip-reperes .leg-bloc { border: 0; padding: 0; margin-top: .6rem; background: transparent; }
+.ip-reperes .leg-bloc h4 { font-size: 1rem; }
+.idp-reperes .repere-temps { font-size: 2cqw; flex: 0 0 auto; }
+.idp-reperes .repere-temps .repere-temps-mot, .idp-reperes .repere-temps .repere-temps-pre { font-size: 2cqw; }
+.idp-reperes .repere-temps .repere-ico { font-size: 2.6cqw; }
+.idp-reperes .repere-temps .repere-temps-pts i { width: 1.5cqw; height: 1.5cqw; }
+.idp-reperes { gap: 1.8cqw; }
+.idp-reperes li { flex-direction: column; align-items: flex-start; gap: .5cqw; font-size: 2.2cqw; }
+@media (prefers-reduced-motion: reduce) { .leg-bloc.leg-eclair { animation: none; box-shadow: 0 0 0 3px var(--accent-solide); } }
+/* Repère cliquable d'une page de présentation : un bouton qui garde l'aspect de la pastille (consigne 678). */
+button.repere-temps--clic { cursor: pointer; font-family: inherit; }
+button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { border-color: var(--accent-solide); outline: 2px solid var(--accent-solide); outline-offset: 2px; }
+.leg-bloc h4 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.leg-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.leg-col h5 { font-size: 1rem; margin: 0 0 .4rem; display: flex; align-items: center; gap: .4rem; }
+.leg-intro { margin: 0 0 .6rem; font-size: .93rem; }
+.leg-ligne { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .55rem; }
+.leg-ligne .repere-temps { flex-shrink: 0; }
+.leg-ligne p { margin: 0; font-size: .93rem; }
+@media (max-width: 640px) { .leg-grille { grid-template-columns: 1fr; } }
+
+/* Repère d'autonomie (consigne 666) : mêmes points que le temps, posés sur la MÊME ligne, deux pastilles de la même taille (largeur minimale commune). Icônes : horloge (temps), boussole (autonomie). */
+.repere-temps[data-autonomie="1"] .repere-temps-pts i:nth-child(-n+1),
+.repere-temps[data-autonomie="2"] .repere-temps-pts i:nth-child(-n+2),
+.repere-temps[data-autonomie="3"] .repere-temps-pts i { background: var(--accent-texte); }
+.repere-temps .repere-ico { display: inline-block; margin: 0 .1rem 0 0; font-size: 1rem; line-height: 1; color: var(--accent-texte); }
+.repere-temps-ligne { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1.2rem; }
+.repere-temps-ligne { gap: .3rem .5rem; }
+.repere-temps-ligne .repere-temps { min-width: 11.8rem; padding: .2rem .55rem .2rem .4rem; gap: .15rem .3rem; }
+.repere-temps-ligne--page { gap: .3rem 1.2rem; }
+.repere-temps-ligne--page .repere-temps { min-width: 19.5rem; padding: .2rem .7rem .2rem .5rem; gap: .15rem .4rem; }
 /* Cartes dont le contenu est aligné à gauche : le repère suit (sinon il reste centré, comme sur une page de module). */
-.cml-entree .repere-temps-ligne, .voie-presentation .repere-temps-ligne { text-align: left; margin: .1rem 0 .5rem; }
+.cml-entree .repere-temps-ligne, .voie-presentation .repere-temps-ligne { justify-content: flex-start; text-align: left; margin: .1rem 0 .5rem; }
+@media (max-width: 420px) {
+  .repere-temps-ligne--page .repere-temps { min-width: 0; width: 100%; max-width: 19.5rem; }
+}
+
+/* Focus visible au clavier (recette finale, axe 4, 30/11/2026) : au moins un contour net, aux couleurs du thème (clair et sombre par --accent), sur tout ce qui se touche au clavier.
+   Règle de repli à spécificité nulle : toute règle propre à un composant (anneau, ombre) la remplace. Les boutons Bootstrap n'avaient aucun repère : règle dédiée. Visible au clavier seulement (:focus-visible), jamais au toucher ni à la souris. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .btn-check:focus-visible + .btn, [data-clavier-clic]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Croix et pastilles modifiables (recette finale, axe 4, 30/11/2026) : sur téléphone, zone de toucher de 44 px sans agrandir visiblement la pastille (marges négatives). */
+@media (max-width: 480px) {
+  .pastille-mini-texte { min-height: 44px; box-sizing: border-box; }
+  .pastille-mini-croix { min-height: 44px; min-width: 44px; box-sizing: border-box; justify-content: center; }
+  .metier-resume-suppr { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -12px -14px -12px -10px; }
+}
+.carte-version-lettre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Accueil : la ligne de film « chercher depuis l'accueil » (consigne 701), centrée sous la barre de recherche, à la largeur de la barre. */
+.accueil-geste-recherche { max-width: 46rem; margin: .4rem auto 0; }

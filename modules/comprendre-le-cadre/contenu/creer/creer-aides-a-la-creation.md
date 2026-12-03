@@ -28,17 +28,24 @@ ce_qui_change_souvent:
   - "Les modalités de demande de l'ACRE (plus automatique depuis 2026)"
   - "Le plafonnement du cumul ARE et revenus d'entreprise"
   - "Le pourcentage des droits versé au titre de l'ARCE"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Durée de la réduction des cotisations | 12 mois, ou jusqu'à la fin du troisième trimestre civil suivant le début d'activité pour un micro-entrepreneur | duree"
+  - "Jeunes concernés | de 18 à 25 ans (29 ans si handicap reconnu), ou moins de 30 ans sans allocation chômage | seuil"
+  - "Délai pour la demander | 60 jours au plus après le début de l'activité | duree"
+  - "Fin de l'attribution automatique | depuis le 1er janvier 2026 | date | stable"
 revisions:
   - "2026-07 : pour les micro-entreprises créées à partir du 1er juillet 2026, l'ACRE abaisse les cotisations d'un quart (au lieu de la moitié) ; demande à l'URSSAF dans les 60 jours (décret du 6 février 2026) ; confirmé sur service-public.fr le 2026-09-05"
   - "2025-04 : le maintien de l'ARE pendant la création d'entreprise est plafonné à 60 % du reliquat de droits (nouvelles ouvertures de droits depuis le 1er avril 2025) ; confirmé le 2026-09-05"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-acre (01/07/2026), entreprendre-arce (13/08/2026), francetravail-creer-entreprise)"
+  - "2026-12 : durée distinguée selon le statut (douze mois, ou fin du troisième trimestre civil pour un micro-entrepreneur), âges des jeunes précisés (18 à 25 ans, 29 ans si handicap, ou moins de trente ans sans allocation chômage) et fin de l'attribution automatique datée du 1er janvier 2026, d'après la fiche Service-Public F11677 (vérifiée le 1er juillet 2026) relue le 02/12/2026 ; les lignes du mot « ACRE » du Lexique sont corrigées dans le même passage"
 phrase_generale: "Plusieurs dispositifs, comme l'ACRE, l'ARE, l'ARCE ou le RSA, limitent le risque quand on crée une activité avec peu de revenus. Les taux, les durées et les conditions changent souvent : avant de vous lancer, confirmez-les auprès de France Travail, de l'Urssaf ou sur les sources officielles indiquées plus bas."
 collecte: creer.collecte.md
 ---
 
 Créer une activité quand on a peu de revenus fait peur, à juste titre. Plusieurs dispositifs limitent le risque.
 
-L'ACRE réduit vos cotisations sociales la première année. Pour les micro-entreprises créées à partir du 1er juillet 2026, elle les abaisse d'un quart, au lieu de la moitié auparavant. Elle n'est pas automatique : il faut la demander à l'URSSAF dans les soixante jours qui suivent le début de l'activité. Elle est réservée à certaines situations : par exemple les personnes au RSA, les demandeurs d'emploi inscrits depuis plus de six mois, les jeunes de moins de trente ans qui ne touchent pas le chômage, ou les créateurs installés en quartier prioritaire. La liste complète est sur le site de l'URSSAF.
+L'ACRE réduit vos cotisations sociales pendant douze mois pour la plupart des créateurs ; pour un micro-entrepreneur, jusqu'à la fin du troisième trimestre civil qui suit le début de l'activité, soit entre dix et douze mois selon la date de départ. Pour les micro-entreprises créées à partir du 1er juillet 2026, elle les abaisse d'un quart, au lieu de la moitié auparavant. Elle n'est plus automatique depuis le 1er janvier 2026 : il faut la demander à l'URSSAF dans les soixante jours qui suivent le début de l'activité. Elle est réservée à certaines situations : par exemple les personnes au RSA, les demandeurs d'emploi inscrits depuis plus de six mois, les jeunes de 18 à 25 ans (jusqu'à 29 ans si le handicap est reconnu), les personnes de moins de trente ans qui ne touchent pas le chômage, ou les créateurs installés en quartier prioritaire. La liste complète est sur le site de l'URSSAF.
 
 Ensuite, deux options s'excluent l'une l'autre, si vous avez des droits au chômage.
 

@@ -25,6 +25,10 @@ sources:
 ce_qui_change_souvent:
   - "Le montant et la durée exacts de l'ASP selon l'ancienneté"
   - "La durée du délai de réflexion et les modalités de la mise en demeure"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Effectif des entreprises concernées | moins de 1 000 salariés | seuil"
+  - "Durée de l'accompagnement renforcé | douze mois maximum | duree"
 revisions:
   - "2026-11-03 : la prolongation du CSP jusqu'au 31 décembre 2026 est confirmée par un arrêté du 24 décembre 2025, sur entreprendre.service-public.gouv.fr (actualité du 07/01/2026) ; l'avenant n° 11 cité plus bas n'apparaît pas sur cette page ; page unedic.org non rouverte ce jour"
   - "2026-10 : le CSP est prolongé jusqu'au 31 décembre 2026 dans les conditions actuelles (avenant n° 11 du 25 novembre 2025) ; vérifié sur unedic.org le 2026-10-05"

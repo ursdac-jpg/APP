@@ -65,16 +65,16 @@ accroche rassurante → « À quoi ça sert » → « Ce qui va se passer » →
 
 Chaque page d'intro de module devrait couvrir **à peu près la même quantité d'information** que celle d'« Analyser ma candidature » (voir chantier « Équilibrer les pages d'introduction des modules », `TACHES_VALIDEES.md`).
 
-### 5ter. La carte d'un chemin : le film est au même endroit dans tous les modules (Denis, 25/11/2026)
+### 5ter. Le film d'un chemin n'apparaît que sur la page du chemin choisi (Denis, 02/12/2026, consigne 691 ; remplace la règle du 25/11/2026)
 
-Maquette validée : `docs/maquettes/maquette-films-sur-les-cartes-2026-11-25.html`. Chaque chemin d'un module (ou chaque rubrique qui regroupe des cartes) a sa carte, et **son film sur cette carte**. Ordre unique, dans tous les modules :
-pastille ou icône → repère de temps → titre → phrase qui dit à qui le chemin s'adresse → description → **film** (le bouton fermé du composant `htmlVideoPresentation`, jamais un lecteur ouvert) → détails (points, listes) → bouton.
+Une page qui PROPOSE plusieurs chemins (carte d'accueil de module, page de présentation du module, écran d'entrée) ne montre **aucun film de chemin**, seulement le film du module quand il existe. Le film d'un chemin n'apparaît qu'après le choix, **sur la page du chemin** : sa page de présentation ou, quand il n'en a pas, sa première page de travail. Consigne 698 (Denis, 02/12/2026, option A) : **dès que la personne a choisi un chemin, son film est en haut de la première page où elle arrive**, sans lancer le chemin ni cliquer « Revoir la présentation » (ce bouton reste, et la page de présentation du chemin garde son film : même lecteur, même film).
 
-- Le film n'est jamais ailleurs que sur la carte : pas en haut de l'écran du chemin une fois entré (un seul endroit, jamais deux).
-- Dans « Créer », « Reprendre » et « Version rapide », la carte est le bloc du chemin de leur page de présentation (les cartes-boutons de la page de dépôt ne peuvent pas contenir un bouton).
-- « Ce qui compte pour moi » : un film par rubrique (clé `ce-qui-compte-<rubrique>`), sous la phrase de la rubrique et avant ses cartes ; les cartes elles-mêmes n'ont pas de film. Une rubrique sans film n'affiche rien (le composant renvoie une chaîne vide si la clé est inconnue).
-- Dans une carte étroite (tuile, téléphone), l'aperçu du film passe au-dessus du texte du bouton (règle de conteneur dans `videoPresentation.css`).
-- Un module futur qui a plusieurs chemins applique cet ordre. Le test `tests/harmonieFilmsCartes.test.js` vérifie l'ordre dans chaque module.
+- Modèle : « Candidature express » (film du module sur la présentation, film du chemin dans le détail du chemin choisi).
+- Sur la vignette d'un film de chemin : le rappel du **temps à prévoir et de l'autonomie** du chemin (même source que les cartes, `data/tempsModules.js`, champ `temps: [module, chemin]` de `VIDEOS_PRESENTATION`).
+- Où est chaque film de chemin : Créer et Reprendre : en haut de la première page du chemin choisi (« Avant de commencer » quand la question est posée, sinon « Votre objectif », la première étape du récit, la page de dépôt ou la page « Classer les informations »), et sur la page de présentation du chemin (mécanisme `_filmPremierePageDepart` / `htmlFilmPremierePage` de `data/metiers.js`) ; Explorer les métiers : page « Présentation de ce chemin » ; Version rapide (lettre, fiche d'entretien) : dans « Votre objectif », sur la page du choix, dès la carte choisie, puis sur la page d'échange ; Bien utiliser l'IA : première page de travail de chaque chemin (étape 1) ; Candidature express : détail du chemin.
+- « Ce qui compte pour moi » : un film par rubrique (clé `ce-qui-compte-<rubrique>`), sous la phrase de la rubrique et avant ses cartes (un film de rubrique n'est pas un film de chemin) ; les cartes n'ont pas de film.
+- Dans une page de travail, un geste (`htmlVideoGeste`) ne s'affiche qu'après le choix qui le concerne (ex. le geste de l'assistant choisi pour la demande d'offres).
+- Le test `tests/harmonieFilmsCartes.test.js` vérifie cette règle dans chaque module.
 
 ### 5bis. Comportements de navigation et d'état (OBLIGATOIRES, Denis 2026-08-30)
 

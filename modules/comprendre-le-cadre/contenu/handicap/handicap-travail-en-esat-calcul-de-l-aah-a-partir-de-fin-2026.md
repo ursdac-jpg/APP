@@ -15,7 +15,8 @@ lexique:
     definition: "établissement et service d'accompagnement par le travail : une structure où des personnes en situation de handicap travaillent avec un accompagnement"
   - terme: "ressources du dernier trimestre"
     definition: "vos ressources des trois derniers mois, au lieu de celles de l'avant-dernière année"
-voir_aussi_lexique: []
+voir_aussi_lexique:
+  - aah
 sources:
   - legifrance-decret-2026-547-aah
   - caf-aah-esat-declaration-trimestrielle

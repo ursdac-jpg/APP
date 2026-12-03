@@ -93,6 +93,50 @@
     return sortie.sort(function (a, b) { return b.poids - a.poids; }).slice(0, max || 25);
   }
 
-  const api = { chercher: chercher, autresRayonsProches: autresRayonsProches, recoupement: recoupement, SEUIL_THEME: SEUIL_THEME, SEUIL_TEXTE: SEUIL_TEXTE };
+  // ---------- Signaux de la veille de la semaine (consigne 699, amélioration 1) ----------
+  // Un signal tient en une phrase : le comparateur des fiches entières ne s'y applique pas. Ici, chaque mot du signal pèse d'autant plus qu'il est rare dans l'ensemble des
+  // fiches (un mot comme « allocation » dit peu, « aménagement » ou « TZCLD » dit beaucoup) ; on regarde quelle part du poids du signal une fiche recoupe.
+  // Le résultat PROPOSE des fiches à lire : il ne dit jamais « déjà couvert » et ne cache aucun signal. Une même adresse de page source compte comme preuve forte.
+  const MOTS_VIDES_SIGNAL = VIDES.concat(['cette', 'ces', 'leur', 'leurs', 'aussi', 'entre', 'sous', 'vers', 'dont', 'ainsi', 'selon', 'apres', 'avant', 'pendant', 'lors', 'nouveau', 'nouvelle', 'nouvelles', 'nouveaux', 'publie', 'publiee', 'paru', 'parue', 'texte', 'mise', 'mis', 'prevu', 'prevue', 'janvier', 'fevrier', 'mars', 'avril', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre']);
+  function motsSignal(s) { return Array.from(new Set(norm(s).split(' ').filter(function (w) { return w.length >= 4 && !/^[0-9]+$/.test(w) && MOTS_VIDES_SIGNAL.indexOf(w) === -1; }).map(function (w) { return w.length > 5 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; }))); }
+  // Adresse sans « https://www. », sans ?suivi ni # ni barre finale : la même page écrite de deux façons se reconnaît.
+  function adresseCourte(u) {
+    const m = /https?:\/\/[^\s|)\]>]+/.exec(String(u || ''));
+    return m ? m[0].replace(/[?#].*$/, '').replace(/\/+$/, '').replace(/^https?:\/\/(?:www\.)?/i, '').toLowerCase() : '';
+  }
+  // signal : { signal, ce_qui_change, rayon, source, preuve } ; existantes : comme pour chercher() ; adresses : { identifiantDeSource: 'https://...' } (facultatif).
+  // Rend au plus 3 fiches : { id, rayon, titre, niveau: 'source' | 'fort' | 'proche', part (0 à 100), communs: [mots], memeSource: bool }.
+  let memoSignaux = null;
+  function signauxProches(signal, existantes, adresses) {
+    const s = signal || {}, ad = adresses || {};
+    const texteSignal = (s.signal || '') + ' ' + (s.ce_qui_change || ''), sw = motsSignal(texteSignal), orig = {};
+    String(texteSignal).split(/[^A-Za-zÀ-ÿ0-9]+/).forEach(function (t) { const k = motsSignal(t)[0]; if (k && !orig[k]) { orig[k] = t.toLowerCase(); } });
+    const adrSignal = adresseCourte((s.preuve || '') + ' ' + (s.source || ''));
+    if (!sw.length && !adrSignal) { return []; }
+    // Les ensembles de mots des fiches sont calculés une fois par liste de fiches (même tableau, même longueur) : un tri de centaines de signaux reste instantané.
+    if (!(memoSignaux && memoSignaux.ref === existantes && memoSignaux.n === (Array.isArray(existantes) ? existantes.length : -1))) {
+      const ex0 = propres(existantes), jeux0 = ex0.map(function (e) { return { e: e, corps: new Set(motsSignal(e.texte)), tete: new Set(motsSignal(e.titre + ' ' + e.tags.join(' '))) }; }), df0 = {};
+      jeux0.forEach(function (j) { new Set(Array.from(j.corps).concat(Array.from(j.tete))).forEach(function (w) { df0[w] = (df0[w] || 0) + 1; }); });
+      memoSignaux = { ref: existantes, n: Array.isArray(existantes) ? existantes.length : -1, jeux: jeux0, df: df0, N: Math.max(1, ex0.length) };
+    }
+    const jeux = memoSignaux.jeux, df = memoSignaux.df, N = memoSignaux.N;
+    const poids = function (w) { return Math.log(1 + N / Math.max(0.5, df[w] || 0)); };
+    const total = sw.reduce(function (n, w) { return n + poids(w); }, 0) || 1;
+    const sortie = [];
+    jeux.forEach(function (j) {
+      const e = j.e;
+      const communs = sw.filter(function (w) { return j.corps.has(w) || j.tete.has(w); });
+      const pc = communs.reduce(function (n, w) { return n + poids(w) * (j.tete.has(w) ? 1.5 : 1); }, 0);
+      const part = Math.min(1, (pc / total) * (s.rayon && s.rayon === e.rayon ? 1.15 : 1));
+      const memeSource = !!adrSignal && e.sources.some(function (id) { const a = adresseCourte(ad[id] || ''); return !!a && (a === adrSignal || (a.indexOf('/') > 0 && adrSignal.indexOf(a + '/') === 0) || (adrSignal.indexOf('/') > 0 && a.indexOf(adrSignal + '/') === 0)); });
+      if (memeSource || (part >= 0.3 && communs.length >= 3)) {
+        sortie.push({ id: e.id, rayon: e.rayon, titre: e.titre, niveau: memeSource ? 'source' : (part >= 0.6 ? 'fort' : 'proche'), part: Math.round(part * 100), communs: communs.sort(function (a, b) { return poids(b) - poids(a); }).slice(0, 5).map(function (w) { return orig[w] || w; }), memeSource: memeSource });
+      }
+    });
+    const rang = { source: 0, fort: 1, proche: 2 };
+    return sortie.sort(function (a, b) { return rang[a.niveau] - rang[b.niveau] || b.part - a.part; }).slice(0, MAX);
+  }
+
+  const api = { chercher: chercher, signauxProches: signauxProches, adresseCourte: adresseCourte, autresRayonsProches: autresRayonsProches, recoupement: recoupement, SEUIL_THEME: SEUIL_THEME, SEUIL_TEXTE: SEUIL_TEXTE };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; } else { racine.VeilleRessemblance = api; }
 })(typeof window !== 'undefined' ? window : this);

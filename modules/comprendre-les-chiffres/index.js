@@ -502,18 +502,28 @@ function _comprendreLesChiffresAnPrecedentDepuisSerie(e) {
   return true;
 }
 
+// Les trimestres candidats qui existent vraiment, du plus récent au plus ancien. Seuls ceux de la liste des mois publiés (digests.json,
+// modules/digests-publies/logique.js) sont demandés : aucune erreur 404 dans la console.
+function _comprendreLesChiffresMoisPublies() {
+  var candidats = _comprendreLesChiffresMoisTrimestres(COMPRENDRE_LES_CHIFFRES_NB_TRIMESTRES);
+  return typeof digestsPubliesLireMois === 'function' ? digestsPubliesLireMois(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU, candidats) : Promise.resolve(candidats);
+}
+
 // Charge le digest courant (premier <mois>.md qui existe parmi les
 // trimestres candidats) + repère les mois d'archive présents. Un seul
 // appel par session ; puis re-rend l'écran.
 function _comprendreLesChiffresChargerDigest() {
   if (_comprendreLesChiffresChargement === 'encours' || _comprendreLesChiffresChargement === 'ok') { return; }
   _comprendreLesChiffresChargement = 'encours';
-  var mois = _comprendreLesChiffresMoisTrimestres(COMPRENDRE_LES_CHIFFRES_NB_TRIMESTRES);
-  Promise.all(mois.map(function (m) {
-    return fetch(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + m + '.md')
-      .then(function (r) { return r.ok ? r.text() : null; })
-      .catch(function () { return null; });
-  })).then(function (textes) {
+  var mois = [];
+  _comprendreLesChiffresMoisPublies().then(function (publies) {
+    mois = publies;
+    return Promise.all(mois.map(function (m) {
+      return fetch(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + m + '.md')
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .catch(function () { return null; });
+    }));
+  }).then(function (textes) {
     var courant = null, archive = [];
     textes.forEach(function (t, i) {
       if (!t) { return; }
@@ -2877,10 +2887,14 @@ function _comprendreLesChiffresChargerDoc(type) {
   setEtat('encours');
   var prefixe = type === 'ue' ? 'ue-' : 'portrait-';
   var annees = _comprendreLesChiffresAnneesRecentes(5);
-  Promise.all(annees.map(function (a) {
-    return fetch(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + prefixe + a + '.md')
-      .then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
-  })).then(function (textes) {
+  // Seules les années réellement publiées sont demandées (liste digests.json) : aucune erreur 404.
+  var anneesPubliees = typeof digestsPubliesLireAnnees === 'function' ? digestsPubliesLireAnnees(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU, type, annees) : Promise.resolve(annees);
+  anneesPubliees.then(function (liste) {
+    return Promise.all(liste.map(function (a) {
+      return fetch(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + prefixe + a + '.md')
+        .then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+    }));
+  }).then(function (textes) {
     var doc = null;
     textes.forEach(function (t) { if (t && !doc) { doc = _comprendreLesChiffresParserDocAnnuel(t); } });
     if (!doc) { setEtat('vide'); }
@@ -6019,9 +6033,8 @@ function comprendreLesChiffresLireFiches(suite) {
   var lire = function (url, texte) {
     return fetch(url).then(function (r) { return r.ok ? (texte ? r.text() : r.json()) : null; }).catch(function () { return null; });
   };
-  var mois = _comprendreLesChiffresMoisTrimestres(COMPRENDRE_LES_CHIFFRES_NB_TRIMESTRES);
   Promise.all([
-    Promise.all(mois.map(function (m) { return lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + m + '.md', true); })),
+    _comprendreLesChiffresMoisPublies().then(function (mois) { return Promise.all(mois.map(function (m) { return lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + m + '.md', true); })); }),
     lire(COMPRENDRE_LES_CHIFFRES_SMIC_URL, false),
     lire(COMPRENDRE_LES_CHIFFRES_BMO_URL, false)
   ]).then(function (r) {

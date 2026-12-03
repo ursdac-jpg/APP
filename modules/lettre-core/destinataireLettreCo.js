@@ -71,7 +71,7 @@ function entrepriseCibleDuDossierLettreCo(d) {
   var rc = dossier.rechercheCandidature;
   var ent = rc && typeof rc.entreprise === 'string' ? rc.entreprise.trim() : '';
   if (ent) { return ent; }
-  var obj = dossier.objectif && dossier[dossier.objectif];
+  var obj = typeof detailsObjectifDossier === 'function' ? detailsObjectifDossier(dossier.objectif) : (dossier.objectif && dossier[dossier.objectif]);
   var ancien = obj && typeof obj.structure === 'string' ? obj.structure.trim() : '';
   return ancien || '';
 }

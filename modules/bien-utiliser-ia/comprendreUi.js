@@ -187,9 +187,14 @@ function buiaRendreComprendre() {
     '<div class="page-catalogue-contenu buia-page" id="buiaRacine">' +
     htmlBandeRepriseModule(htmlBoutonRevoirModule('btnBuiaRevoir', BUIA_ICONE, 'Revoir la présentation', false), '') +
     htmlTitreEtapeModule(BUIA_ICONE, BUIA_NOM, _buiaEsc(BUIA_C1_ROUTE_TITRE), _buiaEsc(BUIA_C1_SOUS_TITRE)) +
+    // Temps et autonomie du chemin, sur sa première page de travail (consigne 677).
+    (c.etape === 0 && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['buia', 'comprendre']) : '') +
+    // Le film du chemin, sur sa première page de travail : il n'apparaît qu'après le choix du chemin (consigne 691).
+    (c.etape === 0 && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-comprendre') : '') +
     (typeof barreEtapesModule === 'function' ? barreEtapesModule(buiaC1Etapes(), c.etape) : '') +
     '<div id="buiaC1Niveaux">' + _buiaC1HtmlNiveaux() + '</div>' +
-    '<div id="buiaC1Corps">' + _buiaC1HtmlEcran() + '</div></div>' +
+    '<div id="buiaC1Corps">' + _buiaC1HtmlEcran() + '</div>' +
+    (c.etape === 0 && typeof htmlLegendePage === 'function' ? htmlLegendePage(['buia', 'comprendre']) : '') + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation(BUIA_ROUTE, dernier ? BUIA_ROUTE : 'x', dernier ? BUIA_C1_FICHE.boutonFin : undefined,
       { onclickPrecedent: 'buiaC1Precedent()', onclickSuivant: 'buiaC1Suivant()', libelleExact: dernier }) + '</div>';
   var btnRevoir = document.getElementById('btnBuiaRevoir');

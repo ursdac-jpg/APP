@@ -219,6 +219,11 @@ function modeleFenetreCollage(entree) {
   }
   // Petite vidéo « comment faire sur ChatGPT » (lot D1) : seulement quand l'assistant est ouvert et que c'est ChatGPT ou Perplexity (les images sont celles de leur site).
   modele.videoAssistant = (mode === 'reponse' && etat === 'ouvert') ? (/chatgpt/i.test(a) ? 'chatgpt-demande' : (/perplexity/i.test(a) ? 'perplexity-demande' : '')) : '';
+  // Geste « coller la réponse » (consigne 701) : sur le retour de l'assistant (« Je suis de retour » cliqué), seulement pour le module qui le demande (m.videoCollage). Jamais deux gestes en même temps :
+  // l'assistant ouvert garde sa vidéo, l'échec garde la sienne dans le pied.
+  if (mode === 'reponse' && etat === 'pret' && m.videoCollage) { modele.videoAssistant = String(m.videoCollage); }
+  // Geste « faire à la main » (Ctrl + A, Ctrl + C, Ctrl + V), consigne 701 : seulement quand la personne a choisi de coller elle-même (état « main »), pour tous les modules.
+  if (mode === 'reponse' && etat === 'main') { modele.videoAssistant = 'main-ctrl'; }
   modele.conseil = mode === 'reponse' ? [m.conseil, e.conseilAssistant].filter(Boolean).join(' ') : '';
 
   // zone du gros bouton : avant la réponse, et quand il manque la fin (le gros bouton devient « Coller la suite »)

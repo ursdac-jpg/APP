@@ -20,6 +20,11 @@ sources:
 ce_qui_change_souvent:
   - "Le montant de la majoration"
   - "Les conditions de ressources et de logement"
+chiffres:
+  - "Taux d'incapacité permanente | au moins 80 % | seuil"
+  - "Montant | 104,77 € par mois | montant"
+  - "Maintien du versement | jusqu'au 60e jour d'hospitalisation, d'hébergement ou d'incarcération | duree"
+  - "Réponse de la MDPH (allocation supplémentaire d'invalidité) | 4 mois ; sans réponse, rejet implicite | duree"
 revisions:
   - "2026-11-03 : relu sur Service Public : majoration pour la vie autonome (vérifiée le 22/04/2026) : montant de 104,77 euros par mois, versée sans démarche avec l'AAH, demande à la MDPH pour l'allocation supplémentaire d'invalidité, versement maintenu jusqu'au 60e jour d'hospitalisation, d'hébergement ou d'incarcération"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-mva (22/04/2026))"

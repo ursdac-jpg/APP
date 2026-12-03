@@ -19,6 +19,11 @@ ce_qui_change_souvent:
   - "Les types de crédits concernés"
   - "Les informations à remettre avant la signature"
   - "Les obligations du prêteur en cas de difficultés de remboursement"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Entrée en vigueur des nouvelles règles | 20 novembre 2026 | date"
+  - "Petits crédits concernés | moins de 200 € | montant"
+  - "Crédits très courts concernés | moins de 3 mois | duree"
 revisions:
   - "2026-11-18 : fiche proposée d'après l'actualité Service-Public A18451 (publiée le 17/09/2025, mise à jour le 17/11/2026), page copiée par Denis et relue en entier ; le découvert bancaire n'est pas repris, il a sa propre fiche"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-credit-conso-reforme-2026 (17/09/2025))"

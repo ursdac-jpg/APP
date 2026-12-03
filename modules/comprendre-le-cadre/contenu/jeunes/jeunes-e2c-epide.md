@@ -24,6 +24,9 @@ ce_qui_change_souvent:
   - "Les montants de la rémunération et de l'allocation"
   - "Les durées de parcours"
   - "Les villes où ces structures sont implantées"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des jeunes accueillis | de 16 à 25 ans | seuil"
 revisions:
   - "2026-11-04 : page Service Public F1190 relue : la prime de l'Épide est mensuelle et versée trois mois après la fin du parcours ; l'aspect militaire et l'uniforme ne figurent pas sur la page, retirés"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-e2c (12/06/2026), service-public-epide (01/04/2026))"

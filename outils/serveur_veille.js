@@ -18,6 +18,13 @@
        Lexique, chiffres, liens des modules) ; ses seuls fichiers ecrits sont outils/controles/adresses.json et outils/controles/adresses_gardees.json (chemins fixes, ignores par Git) ;
      - EXCEPTION ASSUMEE : « Retrouver le passage » (/api/preuve/verifier) ouvre les adresses https citees dans une reponse d'assistant que Denis a collee, apres son clic ; memes
        garde-fous (site public, sans port ni identifiant, 40 pages au plus, 500 Ko, lecture seule, rien n'est garde ni ecrit) ;
+     - EXCEPTION ASSUMEE : « Lire le Journal officiel de la semaine » (/api/jorf/lire, veilleJorf.js) lit, apres un clic de Denis, les archives du Journal officiel que la DILA publie en donnees
+       ouvertes (UN seul serveur ecrit dans le code : echanges.dila.gouv.fr/OPENDATA/JORF/, 14 archives au plus, 40 Mo au plus chacune, aucune redirection suivie, tout en memoire : rien n'est ecrit
+       sur le disque ni execute) ; il remplace la lecture de Legifrance, que son controle anti-robot interdit ;
+     - EXCEPTION ASSUMEE : « Lire cette page » (/api/page/lire, veillePage.js) ouvre, apres un clic de Denis, UNE page publique par demande (adresse https sans port ni identifiant, site prive ou local refuse,
+       redirections verifiees une a une, 500 Ko au plus, jamais de contournement d'un controle anti-robot) et rend son texte a l'ecran ; rien n'est garde ni ecrit ;
+     - la fin de parcours (/api/fin/etat, veilleFin.js) LIT, sans rien ecrire, UN seul fichier de chemin fixe (modules/comprendre-le-cadre/donnees/fiches-recentes.json) et le journal des modifications
+       par le generateur existant, pour dire si les fiches versees apparaissent dans « Ce qui a change recemment » ; aucun acces reseau ;
      - lecture d'UN dossier hors depot : le pont depuis l'outil de prospection (/api/pont/...) lit, en LECTURE SEULE, trois fichiers de noms fixes dans le dossier voisin
        PROSPECTION/donnees/pont (chemin fixe calcule a partir du depot, 1 Mo au plus, aucun autre fichier de PROSPECTION, rien n'est ecrit ni supprime) ;
      - EXCEPTION ASSUMEE : les dates de dernier passage (/api/passages/...) lisent et ecrivent UN seul fichier, outils/passages.json (chemin fixe, cles et dates
@@ -45,8 +52,11 @@ const { creerGithub } = require('./veilleGithub.js');
 const { creerControleSas } = require('./veilleControleSas.js');
 const { creerAdresses } = require('./veilleAdresses.js');
 const veilleOfficiels = require('./veilleOfficiels.js');
+const veillePage = require('./veillePage.js');
+const veilleJorf = require('./veilleJorf.js');
 const veillePreuveVerif = require('./veillePreuveVerif.js');
 const { creerPassages } = require('./veillePassages.js');
+const { creerFin } = require('./veilleFin.js');
 const { creerTaches } = require('./veilleTaches.js');
 const { creerRetours } = require('./veilleRetours.js');
 const { creerProspection } = require('./veilleProspection.js');
@@ -110,6 +120,7 @@ function creerServeur(options) {
   const controleSas = opt.controleSas || creerControleSas(racine, depot, { fetch: opt.fetchControle, resoudre: opt.resoudreControle });
   const adresses = opt.adresses || creerAdresses(racine, { fetch: opt.fetchControle, controleSas: controleSas });
   const passages = opt.passages || creerPassages(racine);
+  const fin = opt.fin || creerFin(racine);
   const taches = opt.taches || creerTaches(racine);
   const retours = opt.retours || creerRetours(racine);
   const prospection = opt.prospection || creerProspection(racine, { fetch: opt.fetchControle });
@@ -160,6 +171,9 @@ function creerServeur(options) {
       case '/api/retours/enregistrer': return repondreResultat(res, retours.enregistrer(donnees));
       case '/api/retours/archiver': return repondreResultat(res, retours.archiver());
       // Les propositions que Claude a déposées aujourd'hui (outils/retours/<jour>/propositions/, noms de fichier fermés) : lecture seule.
+      case '/api/jorf/lire': return repondreResultat(res, veilleJorf.lire(donnees, { fetch: opt.fetchJorf || opt.fetchControle, aujourdhui: opt.aujourdhui }));
+      case '/api/page/lire': return repondreResultat(res, veillePage.lire(donnees, { fetch: opt.fetchControle, resoudre: opt.resoudreControle }));
+      case '/api/fin/etat': return repondreResultat(res, fin.etat());
       case '/api/propositions/lister': return repondreResultat(res, retours.propositions());
       case '/api/preuve/verifier': return repondreResultat(res, veillePreuveVerif.verifier(donnees && donnees.lignes, { fetch: opt.fetchControle, resoudre: opt.resoudreControle }));
       // Les adresses de l'application (consigne 92) : ouvre les adresses ECRITES dans les fichiers du depot, en lecture ; ecrit seulement outils/controles/adresses*.json.

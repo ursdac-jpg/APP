@@ -98,6 +98,7 @@ function pageChoixMissions() {
   var html = (reprise ? barreEtapesModule(MAJ_CV_NAV_ETAPES, 0) : (recit ? '' : afficherProgression('objectif'))) +
     '<div class="page-catalogue-contenu">' +
     '<div class="text-center"><h1>Avant de commencer</h1><p class="sousTitre">Une seule question, importante pour la suite de ce CV.</p></div>' +
+    (typeof htmlFilmPremierePage === 'function' ? htmlFilmPremierePage() : '') +   // le film du chemin choisi (consigne 698)
     '<div class="cv-section"><h2 style="font-size:1.2rem;margin-bottom:.3rem">Qui choisit les missions et les compétences de vos expériences ?</h2>' +
     '<p class="mb-1">Pour chaque métier que vous avez fait, il faut choisir ce que vous y faisiez et ce que vous savez faire. Vous décidez comment on s’y prend.</p>' +
     '<div class="cm-cartes" role="radiogroup" aria-label="Qui choisit les missions et les compétences ?">' +

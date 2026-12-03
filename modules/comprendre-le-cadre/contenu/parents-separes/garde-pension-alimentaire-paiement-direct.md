@@ -25,6 +25,11 @@ sources:
 ce_qui_change_souvent:
   - "Les délais et les sanctions de la procédure"
   - "Les démarches possibles avec la CAF ou l'Aripa"
+chiffres:
+  - "Délai pour notifier la procédure au tiers | 8 jours | duree"
+  - "Impayés couverts avant la notification | 6 mois | duree"
+  - "Amende du tiers qui ne verse pas la pension | 1 500 € au plus (3 000 € en cas de récidive) | montant"
+  - "Amende du créancier de mauvaise foi | jusqu'à 10 000 € | montant"
 revisions:
   - "2026-11-03 : relu sur Service Public : paiement direct (vérifiée le 18/11/2024, page ancienne) et pension alimentaire impayée (vérifiée le 30/01/2026) : un seul jour de retard suffit, impayés des 6 mois précédents, réponse du tiers sous 8 jours, versement en 12 mensualités, amende de 1 500 euros (3 000 en cas de récidive) pour le tiers"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-paiement-direct (18/11/2024), service-public-asf (01/04/2026), service-public-pension-impayee (30/01/2026))"

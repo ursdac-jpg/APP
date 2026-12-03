@@ -30,6 +30,10 @@ sources:
 ce_qui_change_souvent:
   - "Les règles de la visite de reprise et de la procédure d'inaptitude"
   - "Les indemnités en cas de licenciement pour inaptitude"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Date à partir de laquelle la visite de reprise peut être évitée | depuis le 15 juin 2026 (arrêts délivrés à partir de cette date) | date"
+  - "Délai de la visite de préreprise avant le retour | dans les trente jours avant le retour | duree"
 revisions:
   - "2026-10 : pour les arrêts de travail délivrés à partir du 15 juin 2026, la visite de reprise peut être évitée si une visite de pré-reprise récente (30 jours) a conclu qu'aucun aménagement n'était nécessaire ; chacun peut tout de même la demander ; vérifié sur service-public.fr le 2026-10-05"
   - "2026-11-03 : paragraphe sur la contestation d'un avis du médecin du travail ajouté d'après la page du ministère du Travail « Quels recours contre un avis d'inaptitude ? » (mise à jour le 24/09/2026, ouverte le 03/11/2026) ; cette page s'adresse d'abord aux conseils de prud'hommes et aux médecins-inspecteurs, seuls le délai, le tribunal compétent et l'objet de la contestation sont repris ici"

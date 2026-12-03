@@ -51,7 +51,7 @@ function _idpConstruireDiapos() {
       _idpLigne('bi-search', 'Découvrir des métiers') +
       _idpLigne('bi-signpost-split', 'Réfléchir à la direction à prendre') + '</ul>' });
 
-  d.push({ notes: 'Montrer l’écran d’accueil réel. Le message : de grandes cartes, on choisit celle qui nous parle. Rien n’est imposé.',
+  d.push({ notes: 'Montrer l’écran d’accueil réel. Le message : de grandes cartes, la personne choisit celle qui lui parle. Rien n’est imposé.',
     html: '<h2>Un point de départ à choisir</h2><div class="idp-colonnes idp-egal"><p class="idp-grand">De grandes cartes.<br>Vous choisissez par laquelle commencer.</p>' +
       _idpFig('accueil', 'Capture de l’accueil de l’application', '') + '</div>' });
 
@@ -64,6 +64,19 @@ function _idpConstruireDiapos() {
   d.push({ notes: 'Phrase clé à dire lentement. C’est la réponse à la peur de « l’ordinateur qui décide ».',
     html: _idpCentre('bi-hand-index-thumb', '<h2>Vous gardez toujours la main</h2>', '<p class="idp-grand">Rien ne se décide sans vous.<br>Rien n’est envoyé sans votre geste.</p>') });
 
+  if (typeof LEGENDE_REPERES !== 'undefined' && typeof htmlRepereTemps === 'function') {
+    // Phrases courtes, propres au diaporama (un écran se lit en un coup d'œil) ; les mots des pastilles, eux, sont lus à la source (data/tempsModules.js).
+    var _idpCourtTemps = { 1: 'Une séance courte', 2: 'Une séance plus longue, ou deux courtes', 3: 'Le temps qu’il faut, en plusieurs fois' };
+    var _idpCourtAutonomie = { 1: 'L’application vous guide', 2: 'Vous choisissez et vous écrivez un peu', 3: 'Vous formulez vous-même' };
+    var _idpNiveaux = function (fabrique, phrases) {
+      return '<ul class="idp-liste idp-reperes">' + [1, 2, 3].map(function (n) { return '<li>' + fabrique(n, false) + '<span>' + phrases[n] + '</span></li>'; }).join('') + '</ul>';
+    };
+    d.push({ notes: 'Sous chaque titre de module et de chemin, deux repères. Le temps à prévoir : jamais de minutes annoncées, chacun avance à son rythme. L’autonomie : ce que le chemin demande, jamais ce que la personne vaut. Dire que chaque page de présentation les explique en bas.',
+      html: '<h2><i class="bi bi-signpost-split" aria-hidden="true"></i>Deux repères pour choisir</h2><p class="idp-sous">Ce que le chemin demande, jamais ce que vous valez.</p>' +
+        '<div class="idp-colonnes idp-egal"><div><p><strong><i class="bi bi-clock" aria-hidden="true"></i> Temps à prévoir</strong></p>' + _idpNiveaux(htmlRepereTemps, _idpCourtTemps) + '</div>' +
+        '<div><p><strong><i class="bi bi-compass" aria-hidden="true"></i> Autonomie</strong></p>' + _idpNiveaux(htmlRepereAutonomie, _idpCourtAutonomie) + '</div></div>' });
+  }
+
   if (boutons.length) {
     d.push({ notes: 'Montrer du doigt les boutons en haut de l’écran sur le vrai écran si possible. Ils facilitent beaucoup la navigation.',
       html: '<h2>Les boutons du haut de l’écran</h2><ul class="idp-liste">' + boutons.map(function (b) {
@@ -74,7 +87,7 @@ function _idpConstruireDiapos() {
 
   var points = _introPointsDeDepart();
   if (points.length) {
-    d.push({ notes: 'La carte « Mes documents » de l’accueil : trois points de départ, selon que la personne a un CV ou non. Chacun a ses chemins, avec une vidéo pour les présenter. Ne pas détailler : Camille en montre un.',
+    d.push({ notes: 'La carte « Mes documents » de l’accueil : quatre points de départ, selon que la personne a un CV ou non, ou qu’elle veut aller très vite avec son propre assistant (« Candidature express », qui demande de savoir utiliser un assistant en ligne). Chacun a ses chemins, avec une vidéo pour les présenter. Ne pas détailler : Camille en montre un.',
       html: '<h2><i class="bi bi-files" aria-hidden="true"></i>Pour vos documents</h2><ul class="idp-liste">' + points.map(function (p) {
         return _idpLigne(p.icone, '<strong>' + p.titre + '</strong>' + (p.chemins ? ' : ' + p.chemins : ''));
       }).join('') + '</ul>' });
@@ -83,11 +96,11 @@ function _idpConstruireDiapos() {
   d.push({ notes: 'Camille est un personnage inventé. Premier écran : trois chemins pour créer son CV (avec l’assistant, à partir de son récit, à la main). Deuxième écran : elle dit ce qu’elle cherche. La barre du haut dit toujours où l’on en est.',
     html: '<h2><i class="bi bi-file-earmark-person" aria-hidden="true"></i>Camille crée son CV (1/2)</h2>' + _idpBarreEtapes([0]) +
       '<div class="idp-images idp-n2">' + _idpFig('i_cv_1_choix', 'Capture : choisir comment commencer', 'Elle choisit comment commencer') +
-      _idpFig('i_cv_2_objectif', 'Capture : dire ce que l’on cherche', 'Elle dit ce qu’elle cherche') + '</div>' });
+      _idpFig('i_cv_2_objectif', 'Capture : dire ce qu’elle cherche', 'Elle dit ce qu’elle cherche') + '</div>' });
 
   d.push({ notes: 'Troisième écran : des propositions déjà prêtes à cocher, sur ce qu’elle a déjà fait (les personnes aidées, les gestes, les lieux de travail) : la personne choisit celles qui lui ressemblent. Quatrième écran : son profil, ses compétences repérées et des métiers à regarder.',
     html: '<h2><i class="bi bi-file-earmark-person" aria-hidden="true"></i>Camille crée son CV (2/2)</h2>' + _idpBarreEtapes([2, 3, 4]) +
-      '<div class="idp-images idp-n2">' + _idpFig('i_cv_3_parcours', 'Capture : choisir ce que l’on a déjà fait', 'Elle choisit ce qu’elle a déjà fait') +
+      '<div class="idp-images idp-n2">' + _idpFig('i_cv_3_parcours', 'Capture : choisir ce qu’elle a déjà fait', 'Elle choisit ce qu’elle a déjà fait') +
       _idpFig('i_cv_4_profil', 'Capture : découvrir son profil', 'Elle découvre son profil') + '</div>' });
 
   d.push({ notes: 'Dire le chiffre, il est lu dans l’application et suit chaque modèle ajouté. Le texte ne change jamais, seule la présentation change.',
@@ -140,7 +153,7 @@ function _idpConstruireDiapos() {
     html: '<h2><i class="bi bi-phone" aria-hidden="true"></i>Elle s’adapte à votre écran</h2><p class="idp-sous">Téléphone, tablette, ordinateur : tout est là, partout.</p>' +
       '<div class="idp-images idp-n1">' + _idpFig('i_appareils', 'Le même accueil sur un téléphone, une tablette, un ordinateur portable et un grand écran', '') + '</div>' });
 
-  d.push({ notes: 'Les quatre principes. C’est la diapositive sur laquelle on peut prendre le plus de temps avec un groupe de professionnels.',
+  d.push({ notes: 'Les quatre principes. C’est la diapositive sur laquelle vous pouvez prendre le plus de temps avec un groupe de professionnels.',
     html: '<h2><i class="bi bi-lightbulb" aria-hidden="true"></i>Ce qui guide cette application</h2><ul class="idp-liste">' +
       _idpLigne('bi-clock', '<strong>Votre rythme</strong> : aucune obligation, aucun délai') +
       _idpLigne('bi-slash-circle', '<strong>Pas de note, pas de comparaison</strong>') +

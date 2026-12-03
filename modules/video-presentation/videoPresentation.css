@@ -1,6 +1,6 @@
 /* Vidéo de présentation (lot E, consigne 178) : habillage « C », une vignette tirée de la vraie vidéo. Un vrai bouton (cadre, fond, coins arrondis, jamais du texte souligné).
    Toutes les couleurs viennent des jetons de l'application : le mode sombre suit tout seul (--accent, --accent-bg-subtle, --border, --text-muted y ont leur valeur sombre). */
-.vp { max-width: 720px; margin: 0.7rem auto 1.1rem; }
+.vp { max-width: 960px; margin: 0.7rem auto 1.1rem; }
 .vp-bouton {
   width: 100%; display: flex; align-items: center; gap: 0.9rem; text-align: left; cursor: pointer;
   border: 2px solid var(--accent); border-radius: 12px; background: var(--accent-bg-subtle); color: var(--text-strong);
@@ -13,17 +13,21 @@
 .vp-icone { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 0.95rem; padding-left: 0.12rem; }
 .vp-texte { flex: 1 1 auto; line-height: 1.25; min-width: 0; }
 .vp-texte strong { display: block; font-size: 1rem; }
-.vp-texte span { font-size: 0.85rem; color: var(--text-muted); }
+.vp-texte > span:not(.repere-temps-ligne) { font-size: 0.85rem; color: var(--text-muted); }
+/* Rappel du temps et de l'autonomie du chemin, sous le texte de la vignette d'un film de chemin (consigne 691) : alignés à gauche, plus petits que sur les cartes. */
+.vp-texte .repere-temps-ligne { justify-content: flex-start; text-align: left; margin: 0.35rem 0 0; gap: 0.3rem 0.5rem; }
+.vp-texte .repere-temps-ligne .repere-temps { min-width: 0; font-size: 0.82rem; }
 .vp-duree { flex: 0 0 auto; font-size: 0.85rem; font-weight: 600; color: var(--accent-texte, var(--accent)); white-space: nowrap; }
 .vp-chevron { flex: 0 0 auto; transition: transform 0.2s; color: var(--accent-texte, var(--accent)); }
 .vp.ouvert .vp-chevron { transform: rotate(180deg); }
 .vp-lecteur { margin-top: 0.7rem; text-align: center; }
-.vp-lecteur video { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+.vp-lecteur { scroll-margin-top: 5.5rem; }   /* la page remonte à la vidéo sous les boutons fixes du haut (consigne 690) */
+.vp-lecteur video { width: 100%; max-width: 960px; aspect-ratio: 1600 / 1020; max-height: calc(100vh - 23rem); min-height: 14rem; object-fit: contain; background: #000; border-radius: 10px; }   /* la hauteur laisse la place, dans l'écran, à la frise et au passage en clair sous la vidéo */   /* film 1600 x 1020 (image + bande de sous-titres) : agrandi, plein écran possible */
 .vp-note { color: var(--text-muted); font-size: 0.85rem; margin: 0.4rem 0 0; }
 /* Dans une voie ou un parcours de la présentation : le bouton prend la largeur de la voie, sans marge de centrage. */
 .voie-presentation .vp { margin: 0.5rem 0 0.7rem; max-width: none; }
-/* Dans une carte de chemin (tuile de Bien utiliser l'IA, carte d'Explorer les métiers, rubrique de Ce qui compte pour moi) : le bouton prend la largeur de la carte, sans marge de centrage (décision de Denis du 25/11/2026, le film est au même endroit dans tous les modules). */
-.buia-intention .vp, .cml-entree .vp, .cqcpm-theme-bloc .vp { align-self: stretch; max-width: none; margin: 0.2rem 0 0.3rem; }
+/* Dans une rubrique de Ce qui compte pour moi (film de rubrique, jamais de chemin : consigne 691) : le bouton prend la largeur de la rubrique, sans marge de centrage. */
+.cqcpm-theme-bloc .vp { align-self: stretch; max-width: none; margin: 0.2rem 0 0.3rem; }
 /* Carte étroite (quatre tuiles côte à côte, téléphone) : l'aperçu passe au-dessus du texte, qui ne s'écrit plus mot par mot. La mesure est celle de la carte, pas celle de l'écran. */
 .vp { container-type: inline-size; }
 @container (max-width: 330px) {
@@ -55,8 +59,64 @@
 .vm-duree { flex: 0 0 auto; font-size: 0.82rem; font-weight: 600; color: var(--accent-texte, var(--accent)); white-space: nowrap; }
 .vm-chevron { flex: 0 0 auto; transition: transform 0.2s; color: var(--accent-texte, var(--accent)); }
 .vm.ouvert .vm-chevron { transform: rotate(180deg); }
-.vm .vp-lecteur video { max-width: 560px; }
+.vm .vp-lecteur video { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .vm-bouton, .vm-chevron { transition: none; } }
 
 /* Écran tactile (25/11/2026, audit téléphone) : la ligne de vidéo se touche sur 44 px au moins. */
 @media (pointer: coarse), (max-width: 768px) { .vm-bouton { min-height: 44px; } }
+
+/* Résumé sous la vidéo (consignes 687 à 689, maquette docs/MAQUETTE_RESUME_VIDEO_2026-12-02.html) : une ligne qui invite à cliquer, l'essentiel en une phrase,
+   puis un point par passage. Toutes les couleurs viennent des jetons de l'application (le mode sombre suit). */
+.vp-resume { margin: .7rem auto 0; max-width: 960px; text-align: left; border: 2px solid var(--accent); border-radius: 12px; background: var(--bg-card); overflow: hidden; }
+.vp-resume > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: .55rem .9rem; font-weight: 700; font-size: .98rem; color: var(--text-strong); background: var(--accent-bg-subtle); }
+.vp-resume > summary::-webkit-details-marker { display: none; }
+.vp-resume > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* Icône « feuille de points » (dessinée, aucun caractère) puis, à droite, une petite flèche dessinée qui se retourne quand le bloc est ouvert. */
+.vp-resume-icone { flex: 0 0 auto; color: var(--accent-texte, var(--accent)); }
+.vp-resume-fleche { display: inline-block; width: .5rem; height: .5rem; margin: 0 .15rem .15rem .45rem; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg); transition: transform .2s; vertical-align: middle; }
+.vp-resume[open] .vp-resume-fleche { transform: rotate(225deg); margin-bottom: 0; }
+.vp-resume-etat { display: inline-flex; align-items: center; margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--accent-texte, var(--accent)); white-space: nowrap; }
+.vp-resume .vr-reduire, .vp-resume[open] .vr-lire { display: none; }
+.vp-resume[open] .vr-reduire { display: inline; }
+.vp-resume-corps { border-top: 1px solid var(--border); padding: .8rem .95rem .9rem; }
+.vr-essentiel { border-left: 5px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 10px 10px 0; padding: .6rem .85rem; margin: 0 0 .9rem; }
+.vr-essentiel small { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .15rem; }
+.vr-essentiel p { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+.vr-titre { font-size: .85rem; font-weight: 700; color: var(--text-muted); margin: 0 0 .4rem; }
+/* Les points se rangent en colonnes selon la largeur disponible (1 sur téléphone, 2 puis 3 sur grand écran) : une vidéo à 10 ou 15 étapes reste lisible sans longue liste (consigne 693). */
+.vr-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: .4rem; }
+.vr-point { width: 100%; display: flex; gap: .7rem; align-items: flex-start; text-align: left; font: inherit; color: var(--text-strong); cursor: pointer; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; transition: background .15s, border-color .15s; }
+.vr-point:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg-card)); }
+.vr-point:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vr-num { flex: 0 0 auto; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent-bg-subtle); border: 2px solid var(--accent); color: var(--accent-texte, var(--accent)); font-weight: 800; font-size: .9rem; margin-top: .1rem; }
+.vr-txt { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
+.vr-txt strong { display: block; font-size: 1rem; }
+.vr-txt span { font-size: .93rem; color: var(--text-strong); }
+.vr-voir { flex: 0 0 auto; align-self: center; font-size: .78rem; font-weight: 700; color: var(--accent-texte, var(--accent)); white-space: nowrap; }
+.vr-point.en-cours { background: var(--accent-bg-subtle); border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.vr-point.en-cours .vr-num { background: var(--accent); color: #fff; }
+/* Frise des passages (consigne 690), juste sous la vidéo : la barre de lecture du navigateur ne reçoit pas de repères, cette ligne la double à la même échelle.
+   Un repère numéroté par passage ; toucher un repère = comme toucher le point : la vidéo se place là, se lance, le passage s'écrit dessous. */
+.vf { max-width: 960px; margin: .35rem auto 0; padding: 0 .9rem; }
+.vf-ligne { position: relative; height: 2.6rem; }
+.vf-ligne::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--border); }
+.vf-avance { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--accent); width: 0; pointer-events: none; }
+.vf-repere { position: absolute; top: 50%; width: 2.2rem; height: 2.2rem; margin: -1.1rem 0 0 -1.1rem; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer; font: inherit; font-weight: 800; font-size: .92rem; color: var(--accent-texte, var(--accent)); background: var(--bg-card); border: 2px solid var(--accent); transition: transform .12s, background .15s; }
+.vf-deux { height: 4.6rem; }
+.vf-deux::before, .vf-deux .vf-avance { top: 1.3rem; margin-top: -3px; }
+.vf-deux .vf-repere { top: 1.3rem; }
+.vf-deux .vf-repere.vf-bas { top: 3.4rem; }
+.vf-repere:hover { transform: scale(1.12); background: var(--accent-bg-subtle); }
+.vf-repere:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vf-repere.en-cours { background: var(--accent); color: #fff; }
+/* Ce passage, en clair : juste sous la frise, le texte que dit la voix, pour qui ne peut pas mettre le son. */
+.vr-passage { position: relative; max-width: 960px; margin: .5rem auto 0; padding: .6rem 2.6rem .7rem .95rem; text-align: left; border-left: 5px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--accent-bg-subtle); }
+.vr-passage[hidden] { display: none; }
+.vr-passage small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--text-muted); }
+.vr-passage strong { display: block; font-size: 1.02rem; margin: .1rem 0 .25rem; }
+.vr-passage p { margin: 0; font-size: 1.02rem; line-height: 1.55; }
+.vr-passage-x { position: absolute; top: .35rem; right: .45rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text-strong); cursor: pointer; font: inherit; }
+.vr-passage-x:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vr-aide { font-size: .82rem; color: var(--text-muted); margin: .6rem 0 0; }
+@media (max-width: 480px) { .vr-voir { display: none; } .vf { padding: 0 1.1rem; } .vf-repere { width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; } }
+@media (prefers-reduced-motion: reduce) { .vp-resume-fleche, .vr-point, .vf-repere { transition: none; } }

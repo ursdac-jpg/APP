@@ -28,6 +28,10 @@ ce_qui_change_souvent:
   - "Le barème des indemnités de licenciement sans cause réelle et sérieuse"
   - "Les frais de saisine"
   - "Les pièces à joindre à la saisine"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Timbre fiscal pour saisir le conseil | depuis le 1er mars 2026 | date"
+  - "Saisine simplifiée (liste des pièces et dernier bulletin de salaire) | depuis le 1er octobre 2026 | date"
 revisions:
   - "2026-11-03 : relu sur Légifrance (décret n° 2026-683 du 27 juillet 2026, article 10 : la requête est accompagnée d'un bordereau des pièces et du dernier bulletin de salaire afférent au litige ou de toute pièce permettant de déterminer l'activité de l'employeur ; article 21 : applicable aux instances introduites à compter du 1er octobre 2026) ; la page service-public F2360 décrit encore l'ancienne règle (toutes les pièces avec la requête)"
   - "2026-10 : pour les affaires portées devant le conseil à partir du 1er octobre 2026 (décret du 27 juillet 2026), il n'est plus nécessaire de joindre toutes ses pièces à la requête : la liste des pièces et le dernier bulletin de salaire suffisent, les pièces étant transmises ensuite à l'autre partie avant l'audience ; vérifié sur Légifrance le 2026-10-05"

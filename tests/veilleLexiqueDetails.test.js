@@ -101,7 +101,7 @@ test('details : le controle d\'un mot (verifierMot) bloque un bloc mal forme ou 
   assert.ok(illisible.erreurs.some((m) => /ne se lit pas/.test(m)));
   const diffs = mots.differences(original, mot);
   assert.strictEqual(diffs.length, 1);
-  assert.match(diffs[0].apres, /vérifié le 2026-10-12 ; source : service-public.fr ; Plafond pour un bilan de compétences : 1 600 €/);
+  assert.match(diffs[0].apres, /vérifié le 2026-10-12 ; source : service-public\.fr( \(https?:[^)]*\))? ; Plafond pour un bilan de compétences : 1 600 €/);
   assert.match(diffs[0].apres, /\(fait passé\)/);
 });
 

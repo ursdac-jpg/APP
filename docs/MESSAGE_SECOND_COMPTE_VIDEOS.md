@@ -1,0 +1,30 @@
+# Message à donner au second compte (à copier en entier)
+
+Bonjour. Tu reprends, à ma place, un chantier engagé sur le projet APP : **refaire toutes les vidéos de l'application**. Le premier compte a atteint sa limite d'usage. Tout ce qui a été fait est commité sur `master` ; **rien n'est poussé sur GitHub**. Tu ne pousses rien non plus : Denis le fera avec toi une fois le travail finalisé.
+
+## Avant toute chose, dans cet ordre
+1. Lance `/app` : tu relis `CLAUDE.md`, `docs/TRAVAILLER_AVEC_DENIS.md` et l'état des chantiers. Fais `git log` et `git status` pour voir l'état réel.
+2. Lis **`docs/CHANTIER_VIDEOS_REFAITES.md`** : c'est le document de passation complet (ce qui est fait, le mode d'emploi de la chaîne de tournage, l'ordre de travail, les pièges, le point ouvert).
+3. Lis les consignes **663 à 665, 679 et 684 à 696** de `docs/CONSIGNES_DE_DENIS_A_SUIVRE.md` : elles font foi. Lis aussi `docs/REPERTOIRE_VIDEOS_2026-12-02.md` (état des vidéos et quatre questions encore ouvertes pour Denis).
+4. Consulte, en lecture ciblée seulement, `docs/LECONS_A_NE_PAS_REPRODUIRE.md` (en particulier 9.247 sur la voix lue en anglais, 9.129 sur les sites tiers non automatisables) et la fiche B.63 de `docs/BRIQUES_COMMUNES.md`.
+
+## Ce qui est fait
+Le nouveau lecteur de vidéos (clic sur la vignette = lecture ; frise de repères numérotés sous la vidéo ; « Ce passage, en clair » sous la vidéo ; résumé « Cliquez ici pour lire l'essentiel » avec points en colonnes), la chaîne de tournage en haute définition (films de 1600 x 1020, voix Kokoro `ff_siwis`), la correction des mots lus en anglais, et **trois films refaits et validés par Denis** (Candidature express : module, chemin « Je dépose mes documents », chemin « Je fais la demande moi-même »). Les 4024 tests sont verts.
+
+## Ce que tu as à faire, dans cet ordre
+1. **Audit des pages (consigne 691)**, avec la même rigueur que celui de la séance : ouvre le code réel, ne suppose rien. Le relevé de départ est au point 6 du document de passation ; complète-le par un tableau (page, vidéos visibles avant le choix, chargement). Présente le résultat à Denis (ce qui est simple, ce qui est risqué, ce qui bloque), attends son feu vert, maquette si doute d'interface.
+2. **Homogénéiser** : la vidéo d'un chemin n'apparaît qu'après le choix du chemin (à généraliser partout) ; sur la vignette d'une vidéo de chemin, le rappel du temps à prévoir et de l'autonomie. Un seul composant (B.63), grep sur tout le dépôt avant de toucher une signature partagée.
+3. **Refaire toutes les vidéos des modules et des chemins** (45 clés dans `VIDEOS_PRESENTATION`, 3 déjà faites), lot par lot, un commit par lot. Chaque scénario est relu contre l'écran ACTUEL de l'application. Durées libres (consigne 693) : description de module 2 à 3 minutes, chemins autant d'étapes que nécessaire.
+4. **Refaire les petits gestes** (18 clés dans `VIDEOS_GESTES`), **30 secondes au plus** chacun, puis **ajouter les vidéos manquantes** (passages importants sans vidéo, avec ton avis d'utilité à Denis).
+5. **En tout dernier : l'Introduction de l'application** (consigne 685) : diapositives complétées (même 10 de plus), vidéo de 5 à 10 minutes avec la même frise, texte écrit revu, principe du temps et de l'autonomie ajouté.
+6. À la fin : une ligne « vidéos actualisées » (jamais « voix changée ») dans `data/nouveautes.js`, le journal des changements, `BRIQUES_COMMUNES.md`, `ETAT_DES_CHANTIERS.md`.
+
+## Les deux points que Denis a le plus soulignés (dernières consignes)
+- **Le texte des voix doit être parfait (consigne 694).** Une faute (« Candidature en express ») a fait lire la voix avec un accent anglais. Avant CHAQUE tournage : relis tout le texte (accents, orthographe, fautes de frappe), dis « Candidature express » exactement comme le nom du module, et lis l'alerte « ATTENTION : un mot est lu en anglais » du script `voix_court.py` ; ajoute le mot à la liste `PRON` plutôt que de changer la phrase affichée. Les sous-titres et la synthèse écrite doivent rester correctement écrits.
+- **Le film doit coller au comportement réel de l'application (consigne 695).** Dans le film de l'accueil, Denis ne voit pas la mise en avant bleu-gris (couleur de pulse) qu'il voit dans l'application autour des lignes de module des tuiles ; la pulsation de la disquette, elle, se voit. La cause n'est PAS trouvée (point 7 du document : les puces ont bien leur fond, les pulsations observées sur un navigateur neuf sont la disquette et le « i » de la tuile). **Commence par demander à Denis quel écran et quel effet exactement**, observe l'application réelle, puis corrige les scénarios. Règle générale : compare chaque écran filmé à l'écran réel et laisse le temps à une pulsation de se voir.
+
+## Règles de travail à ne pas oublier
+Français impeccable avec les accents, jamais de tiret cadratin ni demi-cadratin, jamais le mot « IA » visible (sauf le module « Bien utiliser l'IA »), mode sombre, une seule source de vérité, `npm test` vert et `node scripts/checkLexique.js` avant chaque commit, test navigateur obligatoire pour `js/app.js` et `modules/*/index.js`, jamais `git add -A`, jamais de `push`, date système réelle, consigne notée dans le registre AVANT de coder, une seule tâche active. Annonce le mode recommandé et l'effort au début de chaque tâche. Denis n'est pas programmeur : dis tout de suite si quelque chose n'est pas faisable, et présente tout choix avec une recommandation, les bénéfices et les risques de chaque option.
+
+## Outils et pièges
+Serveur de dev : outil de preview, configuration `site-v2-python-server`, port 8123 (jamais avec Bash). Commande de tournage et dossier de travail `C:/Users/Denis/video_travail` : voir le point 3 du document de passation. Dans le shell Bash, les séquences d'antislash sont interprétées : écris tes scripts avec l'outil d'écriture de fichier puis lance-les. Le panneau latéral de l'application ne sait pas lire les vidéos : fais ouvrir les pages de visionnage dans le navigateur habituel de Denis. À la fin de chaque séance, mets à jour `docs/CHANTIER_VIDEOS_REFAITES.md` (passation).

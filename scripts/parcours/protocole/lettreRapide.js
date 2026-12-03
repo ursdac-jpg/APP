@@ -22,7 +22,7 @@ async function jouer(a, j, parcours) {
   j.info('après le dépôt : ' + e.hash + ' « ' + e.h1 + ' » bouton « ' + e.avant + ' » raison « ' + e.raison + ' » barre ' + e.barre);
   const btns = await a.ev(() => [].slice.call(document.querySelectorAll('#app button, #app summary')).filter((x) => window.__P.visible(x)).map((x) => (x.id ? '#' + x.id + ' ' : '') + window.__P.lib(x).slice(0, 50)).join(' ; '));
   j.info('boutons : ' + btns);
-  j.info('parcours ' + parcours + ' : ' + await a.clic('', 'PARCOURS ' + parcours)); await a.attendre(800);
+  j.info('parcours ' + parcours + ' : ' + await a.clic('', 'CHEMIN ' + parcours)); await a.attendre(800);
   e = await a.ecran();
   j.info('après le choix du parcours : bouton « ' + e.avant + ' » raison « ' + e.raison + ' »');
   j.info('objectif : ' + await a.clic('.carte-objectif', 'Candidature spontanée')); await a.attendre(600);

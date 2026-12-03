@@ -18,14 +18,22 @@ ce_qui_change_souvent:
   - "Le montant de l'aide et la période couverte"
   - "Les plafonds de revenus"
   - "La date limite pour déposer la demande"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Montant de l'aide | 100 € pour octobre à décembre 2026 (50 € auparavant) | montant"
+  - "Revenu fiscal de référence par part (année 2024) | 22 770 € au plus (16 880 € auparavant) | seuil"
+  - "Distance domicile-travail | au moins 15 km par trajet | seuil"
+  - "Ou kilométrage professionnel | au moins 8 000 km par an | seuil"
+  - "Date limite de la demande | 31 décembre 2026 | date"
 revisions:
   - "2026-11-18 : fiche proposée d'après l'actualité Service-Public A18903 (publiée le 06/05/2026, mise à jour le 27/10/2026), page ouverte et relue en entier ; les textes cités (décret du 15 octobre 2026 et arrêtés) n'ont pas été relus"
   - "2026-11 : 2026-11-27 : A18903 relue, conditions et plafonds inchangés ; ajout des aides à domicile, d'après la page du ministère du Travail et des Solidarités publiée le 05/11/2026, relue en entier"
+  - "2026-12 : montants et plafond de revenu d'avant ajoutés, repris du mot « aide carburant grands rouleurs » du Lexique (vérifié le 02/12/2026 sur Service-Public, aide « grands rouleurs »), pour que le texte de la fiche et le mot du Lexique disent la même chose"
 phrase_generale: "L'État propose une aide carburant aux personnes qui font beaucoup de kilomètres pour travailler et qui répondent à des conditions de revenus. Le montant, la période, les plafonds et la date limite changent : consultez la page de Service-Public indiquée plus bas, qui propose aussi un simulateur."
 collecte: mobilite.collecte.md
 ---
 
-Pour amoindrir l'effet de la hausse du prix du carburant, l'État verse depuis mai 2026 une aide aux personnes qui font beaucoup de kilomètres pour travailler. On les appelle les « grands rouleurs ». L'aide est renouvelée pour les mois d'octobre, novembre et décembre 2026 et son montant passe à 100 euros pour cette période.
+Pour amoindrir l'effet de la hausse du prix du carburant, l'État verse depuis mai 2026 une aide aux personnes qui font beaucoup de kilomètres pour travailler. On les appelle les « grands rouleurs ». L'aide est renouvelée pour les mois d'octobre, novembre et décembre 2026 et son montant passe à 100 euros pour cette période. Auparavant, l'aide était de 50 euros et le revenu fiscal de référence par part (année 2024) ne devait pas dépasser 16 880 euros : ce plafond est maintenant de 22 770 euros.
 
 Qui peut en bénéficier ? Il faut remplir toutes ces conditions.
 - Être domicilié fiscalement en France, être né avant le 1er janvier 2009, et avoir déclaré un revenu d'activité : salaires (le chômage et la préretraite ne comptent pas), bénéfices industriels et commerciaux, bénéfices non commerciaux ou bénéfices agricoles.

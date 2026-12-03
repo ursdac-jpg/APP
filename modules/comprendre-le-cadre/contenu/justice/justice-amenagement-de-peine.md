@@ -25,6 +25,12 @@ sources:
 ce_qui_change_souvent:
   - "Les seuils de peine ou de reliquat pour chaque mesure"
   - "Les règles de la libération sous contrainte"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Peine concernée (en principe automatique) | deux ans ou moins | duree"
+  - "Temps de prison restant à exécuter | trois mois | duree"
+  - "Peine plus longue (examen au cas par cas) | cinq ans au plus | duree"
+  - "Moment possible pour une peine plus longue | aux deux tiers de la peine | seuil"
 revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (justice-fr-amenagements-de-peine (13/12/2024), service-public-liberation-sous-contrainte (27/04/2026))"
 phrase_generale: "Une peine de prison ferme peut être exécutée autrement qu'en cellule à temps plein quand un projet sérieux existe : emploi, formation, soins. C'est le juge de l'application des peines qui décide, selon des conditions qui changent avec la peine et la situation : renseignez-vous auprès du conseiller pénitentiaire d'insertion et de probation ou consultez les sources officielles indiquées plus bas."

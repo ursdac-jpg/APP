@@ -24,6 +24,11 @@ ce_qui_change_souvent:
   - "Le plafond de revenus du chèque énergie"
   - "Les règles de coupure et de réduction de puissance"
   - "Les plages horaires des heures creuses"
+chiffres:
+  - "Revenu fiscal de référence | moins de 11 000 € par unité de consommation (avis d'imposition d'il y a deux ans) | seuil"
+  - "Unités de consommation | 1 pour le premier déclarant, 0,5 pour le second, 0,3 pour chaque autre personne à charge | seuil"
+  - "Travaux de rénovation énergétique | plus financés depuis le 15 février 2025 | date | stable"
+  - "Droits ouverts | du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante | date"
 revisions:
   - "2026-11-03 : relu sur Service Public : chèque énergie (vérifiée le 17/10/2025, page ancienne) et impayés de factures (vérifiée le 19/11/2025, page ancienne), et sur le site des ministères de la Transition écologique (trêve hivernale du 1er novembre 2026 au 31 mars 2027) ; les plafonds du chèque énergie sont à relire sur la page officielle pour l'année en cours"
   - "2026-11-03 : paragraphe sur les nouvelles plages d'heures creuses ajouté, d'après la page de Service Public rouverte ce jour (publiée le 02/10/2025, mise à jour le 03/11/2026)."

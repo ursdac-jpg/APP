@@ -9,3 +9,12 @@
 
 # ---- Structures de l annuaire officiel absentes du sas (API ouverte lue le 03/11/2026) : assurance maladie, MSA, Urssaf, MDPH, PMI, points conseil budget, ADIL, Cap emploi, missions locales ; à vérifier une à une dans l outil de veille ----
 # ---- Apport du 03/11/2026 (autre compte, pages officielles lues) : syndicats, médiathèques, CeGIDD ; à vérifier une à une dans l'outil de veille ----
+# ---- Annuaire des associations de la mairie de Périgueux, lu le 30/11/2026 (consigne 637, périmètre strict) : 11 structures utiles au parcours et absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Pages des associations des mairies d’Aixe-sur-Vienne, Ambazac, Le Palais-sur-Vienne et Saint-Astier, lues le 01/12/2026 (consigne 637, périmètre strict, antennes avec courriel seul) : 7 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Page des associations de la mairie de Montpon-Ménestérol, lue le 01/12/2026 (consigne 637, périmètre strict, numéros de bénévoles non repris) : 5 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Annuaire PDF des associations de la mairie de Nontron (mai 2025), lu le 01/12/2026 (consigne 637, périmètre strict, numéros de bénévoles non repris) : 3 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Guide PDF des associations de la mairie de Sarlat-la-Canéda (2025-2026), lu le 01/12/2026 (consigne 637, périmètre strict) : 1 structure absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Annuaire en ligne des associations de la mairie de Limoges, lu le 01/12/2026 (consigne 637, périmètre strict) : 8 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Pages des associations des mairies de Neuvic, Saint-Junien et Marsac-sur-l’Isle, lues le 01/12/2026 (consigne 637, périmètre strict) : 6 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Pages des associations des mairies de Neuvic, Saint-Junien et Marsac-sur-l’Isle, lues le 01/12/2026 (consigne 637, périmètre strict) : 6 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----
+# ---- Pages des associations des mairies de Neuvic, Saint-Junien et Marsac-sur-l’Isle, lues le 01/12/2026 (consigne 637, périmètre strict) : 6 structures absentes du registre ; à vérifier une à une dans l’outil de veille ----

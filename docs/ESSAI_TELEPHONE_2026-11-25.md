@@ -7,7 +7,9 @@ Feuille d'essai préparée le 25/11/2026. Elle sert à Denis pour tester l'appli
 1. Le téléphone et l'ordinateur doivent être sur **le même Wi-Fi**.
 2. Le serveur de l'application tourne sur l'ordinateur (port 8124 pendant cette séance).
 3. Sur le téléphone, ouvrir le navigateur et taper : `http://192.168.1.114:8124`
-4. Si la page ne s'ouvre pas : le pare-feu de Windows bloque sans doute le réseau (il est classé « Public »). Dire à Claude « la page ne s'ouvre pas », une autre voie sera proposée.
+4. Sur un téléphone Android récent, Chrome peut afficher « Ce site est inaccessible » avec le code `ERR_LOCAL_NETWORK_PERMISSION_MISSING` et un cadre « Se connecter aux appareils à proximité ? ». C'est une permission à **accorder** (jamais à refuser) : « Continuer », puis « Autorisations », « Appareils à proximité », « Autoriser », puis recharger la page. Constaté le 30/11/2026 sur le téléphone de Denis.
+5. Pour ne pas taper l'adresse (le clavier du téléphone la déforme parfois), flasher un code carré avec l'application Appareil photo du téléphone, puis copier le lien et le coller dans Chrome (le lien ouvert directement depuis l'appareil photo peut échouer).
+6. Si la page ne s'ouvre pas : le pare-feu de Windows bloque sans doute le réseau (il est classé « Public »). Dire à Claude « la page ne s'ouvre pas », une autre voie sera proposée.
 
 Limite connue : les modules encore fermés au public (Bien utiliser l'IA, Ce qui compte pour moi, Mes compétences) ne sont visibles que sur l'ordinateur lui-même. Sur le téléphone ils renvoient à l'accueil. Leur affichage au téléphone a été vérifié par le balayage automatique, pas à la main.
 

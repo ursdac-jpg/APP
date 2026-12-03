@@ -182,3 +182,25 @@ Français impeccable, accents partout, toute date affichée à l'écran en jour/
 ## 10. Ce qui a été consulté pour cette préparation (20 octobre 2026)
 
 `CLAUDE.md`, `docs/TRAVAILLER_AVEC_DENIS.md`, `docs/CHANTIER_MODERNISATION_LEXIQUE_VEILLE_2026-10-20.md`, `docs/DOCTRINE_LEXIQUE.md` (principes), `outils/veilleMots.js` (`extraitChiffre`), `outils/veilleLexique.js`, `modules/lexique/index.js` (rendu d'une fiche), `modules/comprendre-le-cadre/index.js` (`verifie_le`), `data/lexique.js` (mesures des 64 fiches). Mesures faites par des scripts de lecture seule hors dépôt.
+
+---
+
+## Règle commune de recoupement des chiffres (décision Denis, 01/12/2026)
+
+Objectif : que toutes les fiches du Lexique reçoivent le même niveau de preuve avant que leurs chiffres soient datés, sans que Denis rouvre chaque fiche. Une fiche n'entre dans `outils/lexique_chiffres_recoupees.txt` (celle que l'outil propose de cocher d'un coup) que si **toutes ses lignes** remplissent la règle.
+
+**Le standard, pour chaque ligne du bloc « Les chiffres à jour » :**
+1. La valeur exacte est lue sur **une page officielle précise** (service-public, Légifrance, Urssaf, France Travail, CAF, Ameli, Banque de France, ministère, texte du décret...), jamais sur un site d'information ou un forum.
+2. La lecture vient d'**une de ces trois origines** : un assistant en ligne qui cite la phrase de la page ; Claude qui lit la page ; Denis qui colle le texte de la page (cas des sites qui bloquent les robots : Urssaf, Légifrance, ministère du Travail, captcha).
+3. La source du bloc est la **page précise** qui contient la valeur, pas le nom du site.
+4. Les deux assistants (ChatGPT, Perplexity) sont demandés pour recouper. Si l'un échoue et que l'autre cite la page, la ligne passe. Si les deux échouent, ou s'ils se contredisent, Claude cherche et lit lui-même ; sinon Denis colle la page.
+
+**Une ligne qui ne passe pas la règle** ne reste jamais telle quelle : elle est (a) corrigée sur la valeur lue, (b) reformulée pour ne dire que ce que la page dit vraiment, ou (c) retirée du bloc. Une fiche avec une ligne « non vérifiable » n'est jamais inscrite dans la liste des fiches recoupées.
+
+**Pièges déjà rencontrés (à ne pas reproduire) :**
+- Un assistant « corrige » à tort : il confond une durée de contrat avec une durée de séjour, ou une limite extrême avec la règle par défaut (travail de nuit 21 h à 7 h au lieu de 21 h à 6 h). Toujours relire la correction proposée avant de l'appliquer.
+- Une ancienne page officielle donne encore une valeur périmée (délai de l'aide à la garde : un mois, alors que la page actuelle dit trois mois).
+- Un chiffre au futur dans le texte alors que la date est passée (les règles du crédit à la consommation sont en vigueur depuis le 20 novembre 2026).
+- Une mention « jamais écrite » sur la page : on reformule sur ce que la page affirme (« seules ces trois catégories sont plafonnées » plutôt que « aucun plafond »).
+
+**Lots faits au 01/12/2026 :** lots 1 à 8 (61 fiches recoupées selon cette règle, plus « primo-arrivant » dont la ligne « moins de cinq ans » a été retirée : aucune page officielle actuelle ne la donne, le critère officiel est la première admission au séjour). Plus aucune fiche à passer en lot : le recoupement des 62 fiches migrées est terminé. Reste à Denis de cocher les fiches recoupées et de dater leurs chiffres dans l'outil de veille.

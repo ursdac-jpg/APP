@@ -1,24 +1,35 @@
-/* Présentation du chemin « Chercher un métier » (environ 1 minute). Clé : chemin-metier. Parcours joué dans l'application réelle, depuis l'écran des quatre chemins.
-   Refaite le 21/11/2026 (consigne 520) : nouveau nom du chemin, niveau de la liste (échelle de pistes) et cartes enrichies (ce que vous y feriez, à savoir sur ce métier). */
-const { preparer, versModule, versAccueilModule, entrerChemin, dormir } = require('./metiers-commun');
+/* Film du chemin « Chercher un métier » (Explorer les métiers). Clé : chemin-metier.
+   Le film commence sur la page propre du chemin (celle qui porte sa vidéo : repères, quatre façons de trouver un métier), puis suit le chemin dans l'application réelle.
+   Repères lus dans data/tempsModules.js : chemin « rapide » et « des choix à faire ». */
+const { arriverSurPresentationChemin, reperesPage, versTexte, dormir } = require('./metiers-commun');
 module.exports = {
+  cleApp: 'chemin-metier',
+  essentiel: 'Vous avez un métier en tête, ou vous voulez comprendre un métier que vous connaissez mal : ce chemin vous mène à sa fiche.',
+  etapes: true,
   blocs: [
-    { id: 'c1', voix: 'Chercher un métier, c’est pour vous si vous avez un métier en tête, ou si vous voulez mieux comprendre un métier que vous connaissez mal.', sous_titre: 'Chercher un métier : vous avez un métier en tête, ou vous voulez le comprendre.' },
-    { id: 'c2', voix: 'Vous tapez le nom du métier, un autre nom, un sigle, ou un simple mot. Vous pouvez aussi partir de ce que vous savez faire, de votre niveau d’études ou d’un secteur.', sous_titre: 'Un nom, un sigle, un mot, ou vos compétences, votre niveau, un secteur.' },
-    { id: 'c3', voix: 'Plus vous faites de choix, plus la liste se précise, et elle porte un nom, de piste éloignée à piste précise. Chaque carte montre ce que vous y feriez et ce qu’il faut savoir du métier.', sous_titre: 'La liste porte un nom qui dit sa précision. Chaque carte : ce que vous y feriez, à savoir.' },
-    { id: 'c4', voix: 'La fiche du métier dit ce qu’il demande : les savoir-être, les savoir-faire et les savoirs. Elle donne aussi le niveau pour y accéder et ses conditions de travail.', sous_titre: 'La fiche : savoir-être, savoir-faire, savoirs, niveau, conditions de travail.' },
-    { id: 'c5', voix: 'En bas de la fiche, vous trouvez des métiers proches, et vous pouvez chercher des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier.', sous_titre: 'Des métiers proches, des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier.' }
+    { id: 'c1', cle: 'Le chemin', voix: 'Chercher un métier, c’est pour vous si vous avez un métier en tête, ou si vous voulez mieux comprendre un métier que vous connaissez mal. Ce chemin vous mène à sa fiche, pour que vous lisiez ce que fait le métier avant de décider quoi que ce soit.', sous_titre: 'Chercher un métier : vous avez un métier en tête, ou vous voulez le comprendre.' },
+    { id: 'c1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, des choix à faire.', sous_titre: 'Temps : rapide. Autonomie : des choix à faire.' },
+    { id: 'c1c', cle: 'Quatre façons de le trouver', voix: 'Il y a quatre façons de trouver un métier : par son nom, par un autre nom, par un sigle, ou par un secteur. Vous pouvez aussi partir de ce que vous savez faire. Voyons maintenant le chemin lui-même.', sous_titre: 'Par son nom, un autre nom, un sigle, un secteur, ou vos compétences.' },
+    { id: 'c2', cle: 'La recherche', voix: 'Vous tapez le nom du métier, un autre nom, un sigle, ou un simple mot. Vous pouvez aussi partir de ce que vous savez faire, de votre niveau d’études ou d’un secteur.', sous_titre: 'Un nom, un sigle, un mot, ou vos compétences, votre niveau, un secteur.' },
+    { id: 'c3', cle: 'La liste', voix: 'Plus vous faites de choix, plus la liste se précise, et elle porte un nom, de piste éloignée à piste précise. Chaque carte montre ce que vous y feriez et ce qu’il faut savoir du métier.', sous_titre: 'La liste porte un nom qui dit sa précision. Chaque carte : ce que vous y feriez, à savoir.' },
+    { id: 'c4', cle: 'La fiche du métier', voix: 'La fiche du métier dit ce qu’il demande : les savoir-être, les savoir-faire et les savoirs. Elle donne aussi le niveau pour y accéder et ses conditions de travail.', sous_titre: 'La fiche : savoir-être, savoir-faire, savoirs, niveau, conditions de travail.' },
+    { id: 'c5', cle: 'Métiers proches et offres', voix: 'En bas de la fiche, vous trouvez des métiers proches, et vous pouvez chercher des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier.', sous_titre: 'Des métiers proches, des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier.' }
   ],
   async jouer(o) {
     const p = o.p;
-    await preparer(o); await versModule(o); await versAccueilModule(o);
-    await p.mouse.move(640, 620); o.mx = 640; o.my = 620; await dormir(0.4);
+    await arriverSurPresentationChemin(o, 'metier');
     o.commencer();
     await o.bloc('c1');
-    await o.survol(p.locator('[data-cml="entrer"]').nth(0), 900); await dormir(1.0);
+    await dormir(1.0);
+    await o.finDeVoix(0.3);
+    await o.bloc('c1b');
+    await reperesPage(o);
+    await o.finDeVoix(0.3);
+    await o.bloc('c1c');
+    await versTexte(o, 'Quatre façons de le trouver', 110);
     await o.finDeVoix(0.3);
     await o.bloc('c2');
-    await entrerChemin(o, 'metier');
+    await o.cliquer(p.locator('#btnCmlCommencerChemin'), 700); await dormir(1.5);
     await o.cliquer(p.locator('#pmQ'), 700); await p.keyboard.type('écoute', { delay: 90 }); await dormir(1.2);
     await o.cliquer(p.locator('button[data-pm="add"]').first(), 800); await dormir(0.8);
     await o.cliquer(p.locator('#pmQ'), 600); await p.locator('#pmQ').fill(''); await p.keyboard.type('organiser', { delay: 90 }); await dormir(1.2);

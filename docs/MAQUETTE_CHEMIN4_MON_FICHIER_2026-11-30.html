@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<!--
+  Version 3 (30/11/2026, 2e série de retouches de Denis) : trois façons de donner ses informations reformulées, avertissement si un courriel ou un téléphone reste dans le texte collé,
+  « Mon assistant me connaît déjà » sans consigne à part, nouveau bloc « Changer quelque chose avec mon assistant » dans « Vos informations », vraie capture de « Vos documents ».
+  Maquette (version 2, après les retouches de Denis du 30/11/2026, consigne 644) - « Reprendre mon CV », chemin 4 : « J'ai déjà un assistant en ligne » (consigne 639, Mode A, [effort : haut]).
+  Statut : PROPOSITION, rien n'est codé. Les personnes des exemples sont INVENTÉES.
+  Principe des retouches : réutiliser les composants communs de l'application (dépôt du CV en page avec masquage, choix de l'assistant, fenêtre « Collez la réponse »,
+  bloc « Quelques passages à préciser », page « Vos informations ») ; la consigne n'est jamais montrée.
+  Les contrôles sont câblés : cartes, présentation, un ou plusieurs CV, trois façons de donner ses informations, choix de l'assistant, « Je suis de retour », collage
+  (le fichier collé est réellement lu), page « Vos informations » (modifier, effacer, contradictions), mode sombre.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_CHEMIN4_MON_FICHIER_2026-11-30.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Reprendre mon CV, chemin 4</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  :root { --mq-alerte: #c2410c; --mq-alerte-fond: #fff4ec; }
+  [data-theme="sombre"] { --mq-alerte: #fb923c; --mq-alerte-fond: #3a2412; }
+  body { background: var(--bg-page, #f0f4fa); }
+  .mq-barre { position: sticky; top: 0; z-index: 30; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-page { max-width: 980px; margin: 0 auto; padding: 1rem 1rem 7rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  .mq-ecran[hidden], [hidden] { display: none !important; }
+  .mq-note { font-size: .85rem; color: var(--text-muted); border-left: 3px solid var(--border-strong); padding: .2rem .7rem; margin: 1.2rem 0 .4rem; }
+  .mq-encart { display: flex; gap: .7rem; align-items: flex-start; background: var(--accent-bg-subtle); border-left: 3px solid var(--accent); border-radius: .5rem; padding: .7rem .9rem; margin: .8rem 0; }
+  .mq-encart > i { font-size: 1.3rem; color: var(--accent); }
+  .mq-attention { border-left-color: var(--mq-alerte); }
+  .mq-attention > i { color: var(--mq-alerte); }
+  .mq-toast { position: fixed; left: 50%; bottom: 5rem; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px); background: var(--text-strong); color: var(--bg-card); padding: .6rem 1rem; border-radius: .6rem; font-size: .9rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .mq-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .7rem; margin: .6rem 0; }
+  .mq-choix button { text-align: left; border: 2px solid var(--border-strong); border-radius: 12px; background: var(--bg-card); padding: .8rem .9rem; color: var(--text-strong); display: flex; flex-direction: column; gap: .15rem; }
+  .mq-choix button i { font-size: 1.4rem; color: var(--accent); }
+  .mq-choix button span { font-size: .85rem; color: var(--text-muted); }
+  .mq-choix button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg-subtle); }
+  .mq-retour-lecture { border: 1px solid var(--border-strong); border-radius: .6rem; padding: .6rem .8rem; background: var(--bg-card); margin-top: .6rem; }
+  .mq-retour-lecture.ko { border-color: #b91c1c; }
+  .mq-bas { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; background: var(--bg-card); border-top: 1px solid var(--border-strong); z-index: 20; }
+  .mq-ligne { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border: 1px solid var(--border-strong); border-left: 5px solid var(--border-strong); border-radius: .5rem; background: var(--bg-card); padding: .5rem .7rem; margin-bottom: .5rem; }
+  .mq-ligne .texte { flex: 1 1 240px; }
+  .mq-ligne.contradiction { border-left-color: var(--mq-alerte); background: var(--mq-alerte-fond); }
+  .mq-pastille-alerte { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--mq-alerte); border: 1px solid var(--mq-alerte); border-radius: 999px; padding: 0 .5rem; margin-right: .3rem; }
+  .mq-modeles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; margin-top: .6rem; }
+  .mq-modele { border: 1px solid var(--border-strong); border-radius: .5rem; background: var(--bg-card); padding: .5rem; text-align: center; font-size: .8rem; }
+  .mq-modele .feuille { height: 90px; background: var(--bg-hover); border-radius: .3rem; margin-bottom: .3rem; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+  .mq-tableau { width: 100%; font-size: .88rem; border-collapse: collapse; }
+  .mq-tableau th, .mq-tableau td { border: 1px solid var(--border-strong); padding: .35rem .5rem; vertical-align: top; }
+  .mq-tag { display: inline-block; font-size: .72rem; font-weight: 700; border: 1px solid var(--border-strong); border-radius: .4rem; padding: 0 .35rem; }
+  .mq-depots { display: flex; flex-direction: column; gap: .4rem; margin: .5rem 0; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-pencil-square"></i> Maquette 2 : Reprendre mon CV, chemin 4</span>
+  <button type="button" class="btn btn-sm btn-outline-secondary" data-aller="e1">1 Départ</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" data-aller="e2">2 Présentation</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" data-aller="e3">3 Le chemin</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" data-aller="e4">4 Vos informations</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" data-aller="e5">5 Vos documents</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" data-aller="e6">6 Inventaire et plan</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="mqSombre"><i class="bi bi-moon"></i> Mode sombre</button>
+</div>
+
+<div class="mq-page">
+  <div class="mq-avertissement"><strong>Maquette, rien n'est codé.</strong> Parcours conseillé : écran 1, clic sur la carte 4, « Commencer », puis dans l'écran 3 : « Plusieurs CV », « Je les dépose ici » (ajoutez deux CV), « Aller sur ChatGPT », « Je suis de retour », « Remplir un exemple », « Lire la réponse », « Continuer ». Vous arrivez sur « Vos informations » avec deux informations contradictoires à corriger.</div>
+
+  <!-- ===== ÉCRAN 1 : page de départ ===== -->
+  <section class="mq-ecran" id="e1">
+    <div class="bilan-preparer">
+      <div class="text-center"><h1><i class="bi bi-pencil-square"></i> Reprendre votre CV</h1>
+      <p class="sousTitre">Tout se prépare ici, sur une seule page qui se déplie. Vous pourrez rouvrir une partie déjà faite à tout moment.</p></div>
+      <details class="bloc-depli" open>
+        <summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span><span class="pilule-etat pe-attente">À déposer</span></summary>
+        <div class="bloc-depli-corps"><p class="preparer-detail">Pour les chemins 1, 2 et 3, vous déposez votre CV ici, une seule fois. <strong>Le chemin 4 a son propre dépôt</strong>, car il peut recevoir plusieurs CV.</p>
+        <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Déposer mon CV (comme aujourd'hui, inchangé)</button></div>
+      </details>
+      <details class="bloc-depli" open>
+        <summary><span class="preparer-num">2</span><span class="preparer-titre">Que voulez-vous faire de votre CV ?</span><span class="pilule-etat pe-info">À choisir</span></summary>
+        <div class="bloc-depli-corps">
+          <p>Quatre chemins différents : choisissez-en un en cliquant sur sa carte. <strong>Les chemins 1, 2 et 3 restent bloqués tant que votre CV n'est pas déposé. Le chemin 4 est toujours ouvert.</strong></p>
+          <div class="grille-objectif">
+            <button type="button" class="carte-objectif carte-objectif--bloquee" aria-disabled="true" data-carte="1"><span class="carte-voie-num">Chemin 1</span><i class="bi bi-pencil-square"></i><span class="carte-objectif-titre">Le garder et le compléter</span><span class="carte-objectif-desc"><strong>Avec l’assistant.</strong> Il lit mon CV, puis je le mets à jour : j’ajoute, je corrige, je complète.</span></button>
+            <button type="button" class="carte-objectif carte-objectif--bloquee" aria-disabled="true" data-carte="2"><span class="carte-voie-num">Chemin 2</span><i class="bi bi-brush"></i><span class="carte-objectif-titre">Le reformuler et le présenter</span><span class="carte-objectif-desc"><strong>Avec l’assistant.</strong> Je reformule mes phrases et j’améliore la présentation de mon CV, sans rien y ajouter.</span></button>
+            <button type="button" class="carte-objectif carte-objectif--bloquee" aria-disabled="true" data-carte="3"><span class="carte-voie-num">Chemin 3</span><i class="bi bi-grid-3x3-gap"></i><span class="carte-objectif-titre">Le refaire moi-même dans un modèle</span><span class="carte-objectif-desc"><strong>Sans assistant.</strong> Je reprends mes informations et je les remets en page moi-même, dans le modèle de mon choix.</span></button>
+            <button type="button" class="carte-objectif" id="carte4"><span class="carte-voie-num">Chemin 4</span><i class="bi bi-chat-square-text"></i><span class="carte-objectif-titre">Je sais utiliser un assistant en ligne</span><span class="carte-objectif-desc"><strong>Avec mon assistant, à ma façon.</strong> Je lui donne mon ou mes CV et mes consignes, je reçois mes informations rangées et je viens pour les modèles.</span></button>
+          </div>
+        </div>
+      </details>
+    </div>
+    <p class="mq-note">La carte 4 est la seule ouverte sans CV déposé. Son titre dit pour qui elle est (retouche 6). À valider : « Je sais utiliser un assistant en ligne ».</p>
+  </section>
+
+  <!-- ===== ÉCRAN 2 : présentation du chemin (même forme que les trois autres) ===== -->
+  <section class="mq-ecran" id="e2" hidden>
+    <div class="bilan-preparer">
+      <div class="text-center"><h1><i class="bi bi-pencil-square"></i> Reprendre mon CV</h1><p class="sousTitre">Chemin 4 : pour celles et ceux qui utilisent déjà un assistant en ligne.</p></div>
+      <div class="voie-presentation">
+        <div class="voie-presentation-tete"><span class="carte-voie-num">Chemin 4</span><i class="bi bi-chat-square-text" aria-hidden="true"></i><strong>Je sais utiliser un assistant en ligne</strong></div>
+        <p class="voie-presentation-phrase"><strong>Avec mon assistant, à ma façon.</strong> Je lui donne mon ou mes CV et mes consignes, et je viens ici pour les modèles. <span class="small" style="color:var(--text-muted);">Pour une personne qui sait déjà quoi demander à un assistant et comment le demander.</span></p>
+        <ul class="mb-0" style="padding-left:1.25rem;">
+          <li><strong>Ici, on travaille la forme, pas le fond.</strong> L’application range vos informations et vous propose des modèles de CV. Le contenu de votre CV, c’est vous et votre assistant qui le décidez.</li>
+          <li><strong>Vous pouvez affiner vos demandes.</strong> Après notre consigne, ajoutez les vôtres dans la conversation : par exemple « mets en avant plus de compétences ».</li>
+          <li><strong>Pensez à l’offre d’emploi.</strong> Si vous visez une offre, collez-la dans l’application (partie 3) ou directement dans la conversation avec votre assistant : votre CV en tiendra compte.</li>
+          <li><strong>Un ou plusieurs CV.</strong> Avec plusieurs CV, l’assistant réunit tout, garde une seule version de chaque information et vous signale ce qui ne concorde pas.</li>
+        </ul>
+        <div class="mt-3"><button type="button" class="btn btn-primary" id="btnCommencer">Commencer &#8594;</button></div>
+      </div>
+    </div>
+    <p class="mq-note">Même forme que les présentations des chemins 1 à 3 (pastille, titre, phrase, quatre repères). Pas de mention « sans cartes d’objectif » (retouche 5). Une vidéo pourra s’y ajouter plus tard, comme pour les autres chemins.</p>
+  </section>
+
+  <!-- ===== ÉCRAN 3 : le chemin ===== -->
+  <section class="mq-ecran" id="e3" hidden>
+    <div class="bilan-preparer">
+      <div class="text-center"><h1><i class="bi bi-chat-square-text"></i> Je sais utiliser un assistant en ligne</h1>
+      <p class="sousTitre">Tout se passe sur cette page : vous donnez vos informations à votre assistant, vous collez sa réponse ici, puis vous choisissez votre modèle.</p></div>
+
+      <details class="bloc-depli" open id="b1">
+        <summary><span class="preparer-num">1</span><span class="preparer-titre">Combien de CV avez-vous ?</span><span class="pilule-etat pe-ok" id="p1">Un seul CV</span></summary>
+        <div class="bloc-depli-corps">
+          <div class="mq-choix" role="group" aria-label="Nombre de CV">
+            <button type="button" id="choixUn" aria-pressed="true"><i class="bi bi-file-earmark-text"></i><strong>Un seul CV</strong><span>L’assistant le range, sans rien changer.</span></button>
+            <button type="button" id="choixPlusieurs" aria-pressed="false"><i class="bi bi-files"></i><strong>Plusieurs CV</strong><span>L’assistant les réunit : toutes les informations de chacun, une seule version, et un signalement de ce qui ne concorde pas.</span></button>
+          </div>
+        </div>
+      </details>
+
+      <details class="bloc-depli" open id="b2">
+        <summary><span class="preparer-num">2</span><span class="preparer-titre">Comment donner <span id="t2">votre CV</span> à l’assistant ?</span><span class="pilule-etat pe-info" id="p2">À choisir</span></summary>
+        <div class="bloc-depli-corps">
+          <div class="mq-choix" role="group" aria-label="Façon de donner ses informations">
+            <button type="button" data-facon="depot" aria-pressed="false"><i class="bi bi-shield-check"></i><strong>Je <span class="t-le">le</span> dépose ici</strong><span>L’application <span class="t-lit">le lit</span> et <strong>m’aide à masquer</strong> mon téléphone, mon adresse et mon courriel avant l’envoi.</span></button>
+            <button type="button" data-facon="colle" aria-pressed="false"><i class="bi bi-clipboard-check"></i><strong>Je copie le texte et je le colle ici</strong><span>J’ai <strong>déjà retiré moi-même</strong> mes informations personnelles : l’application ne masque rien.</span></button>
+            <button type="button" data-facon="connait" aria-pressed="false"><i class="bi bi-person-lines-fill"></i><strong>Mon assistant me connaît déjà</strong><span>Je ne dépose rien : mon assistant a déjà mes informations (il garde la mémoire de mes échanges) et me les donne rangées.</span></button>
+          </div>
+          <div id="facon-depot" hidden>
+            <p class="preparer-detail">Déposez <span class="t-cv">votre CV</span> (fichier ou texte collé), relisez-le, masquez ce que vous ne voulez pas transmettre. <span class="t-plus" hidden>Un CV après l’autre : chacun est relu et masqué séparément.</span></p>
+            <div class="mq-depots" id="listeDepots"></div>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnAjouterDepot"><i class="bi bi-plus-lg"></i> <span id="libAjout">Déposer mon CV</span></button>
+            <p class="preparer-detail mt-2 mb-0">Dans la vraie page, c’est le dépôt en page déjà utilisé partout (fichier, texte collé, image lue, relecture, masquage) : ici, simulé par une ligne par CV.</p>
+          </div>
+          <div id="facon-colle" hidden>
+            <label class="form-label small mb-1" for="texteColle">Collez ici <span class="t-cv">votre CV</span>, déjà débarrassé de vos informations personnelles :</label>
+            <textarea class="form-control" rows="4" id="texteColle" placeholder="Collez votre texte ici..."></textarea>
+            <div class="mq-encart mq-attention mt-2"><i class="bi bi-shield-exclamation"></i><div>L’application ne masque rien dans ce cas. <strong>Elle regarde seulement si elle repère un téléphone ou un courriel dans votre texte</strong> et vous prévient : vous restez libre de continuer.</div></div>
+            <div class="mq-encart mq-attention" id="alerteSensible" hidden><i class="bi bi-exclamation-triangle"></i><div><strong>Attention : votre texte semble contenir <span id="alerteSensibleQuoi"></span>.</strong> Si vous ne voulez pas le transmettre, retirez-le avant de continuer.</div></div>
+          </div>
+          <div id="facon-connait" hidden>
+            <div class="mq-encart"><i class="bi bi-info-circle"></i><div><strong>Rien d’autre à faire que de choisir votre assistant (partie 4).</strong> Le message qui lui est copié est le même que pour les autres façons : il lui demande de répondre avec ce qu’il sait déjà de vous, sans rien inventer, et de laisser vide ce qu’il ignore. Vous n’avez rien à copier de ce que l’assistant sait de vous.</div></div>
+            <div class="mq-encart mq-attention"><i class="bi bi-exclamation-triangle"></i><div><strong>Cela ne marche que si votre assistant se souvient de vous</strong> (un compte, et la mémoire des échanges activée). Un assistant utilisé sans compte ne sait rien de vous : choisissez alors une des deux autres façons.</div></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="bloc-depli" open id="b3">
+        <summary><span class="preparer-num">3</span><span class="preparer-titre">L’offre d’emploi visée</span><span class="pilule-etat pe-info" id="p3">À compléter</span></summary>
+        <div class="bloc-depli-corps">
+          <p class="preparer-detail">Vous visez une offre ? Collez-la ici : l’assistant en tiendra compte pour ranger vos informations. Vous pouvez aussi la coller plus tard, directement dans la conversation avec votre assistant. Sans offre, laissez vide.</p>
+          <textarea class="form-control" rows="3" id="texteOffre" placeholder="Collez ici le texte de l’offre (à compléter)"></textarea>
+        </div>
+      </details>
+
+      <details class="bloc-depli" open id="b4">
+        <summary><span class="preparer-num">4</span><span class="preparer-titre">Choisissez votre assistant</span><span class="pilule-etat pe-attente" id="p4">À choisir</span></summary>
+        <div class="bloc-depli-corps" id="corps4">
+          <p class="text-muted small mb-3">Cliquez sur un assistant. L’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet. Il vous restera à faire <strong>Ctrl + V</strong> dans sa fenêtre de conversation, puis à envoyer.</p>
+          <div class="choix-ia-conseil"><p class="choix-ia-conseil-titre">Le plus simple : ChatGPT</p><p>Il s’utilise tout de suite, sans compte à créer ni mot de passe à retenir.</p>
+            <button type="button" class="btn btn-success btn-lg" data-assistant="ChatGPT">Aller sur ChatGPT &#8594;</button></div>
+          <p class="small mt-3 mb-1">Vous avez déjà un compte chez un autre assistant ? Choisissez-le ici :</p>
+          <div class="d-flex gap-2 flex-wrap"><button type="button" class="btn btn-outline-primary btn-sm" data-assistant="Claude">Claude</button><button type="button" class="btn btn-outline-primary btn-sm" data-assistant="Gemini">Gemini</button><button type="button" class="btn btn-outline-primary btn-sm" data-assistant="Mistral">Mistral</button><button type="button" class="btn btn-outline-primary btn-sm" data-assistant="Perplexity">Perplexity</button></div>
+          <details class="bloc-depli mt-3"><summary>&#128203; Ce qui va se passer, et vos données <span class="bilan-accordeon-invite">Cliquez ici pour voir</span></summary>
+            <div class="bloc-depli-corps"><p class="mb-1">Notre consigne (une demande écrite à l’avance) est copiée pour vous. Elle est collée avec <span class="t-cv">votre CV</span> quand vous faites Ctrl + V. Vous la verrez dans la conversation de votre assistant, jamais dans l’application.</p>
+            <p class="mb-0">&#128274; <span id="phraseDonnees">Votre CV a été relu et masqué au moment du dépôt.</span></p></div></details>
+        </div>
+      </details>
+
+      <details class="bloc-depli" open id="b5">
+        <summary><span class="preparer-num">5</span><span class="preparer-titre">Collez la réponse de l’assistant</span><span class="pilule-etat pe-attente" id="p5">Choisissez d’abord un assistant</span></summary>
+        <div class="bloc-depli-corps" id="corps5"><p class="preparer-detail">Cette partie se débloque dès que vous avez choisi un assistant ci-dessus.</p></div>
+      </details>
+    </div>
+    <div class="mq-bas">
+      <button type="button" class="btn btn-outline-secondary" data-aller="e2">&#8592; Précédent</button>
+      <button type="button" class="btn btn-primary" id="btnContinuer" disabled>Vérifier mes informations &#8594;</button>
+    </div>
+    <p class="mq-note">Les blocs 4 et 5 sont ceux des autres parcours (choix de l’assistant, fenêtre « Collez la réponse », « Je suis de retour »). « Vérifier mes informations » reste grisé tant que la réponse n’est pas lue sans erreur. La consigne n’apparaît nulle part.</p>
+  </section>
+
+  <!-- ===== ÉCRAN 4 : Vos informations ===== -->
+  <section class="mq-ecran" id="e4" hidden>
+    <div class="bilan-preparer">
+      <div class="text-center"><h1><i class="bi bi-person-lines-fill"></i> Vos informations</h1>
+      <p class="sousTitre">Voici tout ce que l’assistant a rangé. <strong>Rien n’a été inventé par l’application.</strong> Pour chaque ligne, vous pouvez la modifier ou l’effacer.</p></div>
+
+      <details class="bloc-depli bd-warn" open id="passages">
+        <summary><span class="preparer-titre">Quelques passages à préciser</span><span class="pilule-etat pe-attente" id="pilPassages">0 à préciser</span></summary>
+        <div class="bloc-depli-corps" id="corpsPassages"></div>
+      </details>
+      <details class="bloc-depli" id="blocReimport">
+        <summary><i class="bi bi-chat-square-text" aria-hidden="true"></i>&nbsp;<span class="preparer-titre">Changer quelque chose avec mon assistant</span><span class="pilule-etat pe-info" id="pilReimport">À votre convenance</span></summary>
+        <div class="bloc-depli-corps">
+          <p class="preparer-detail">Vous voulez insister sur certaines compétences ou expériences, en réduire d’autres, ou ajouter un oubli ? Retournez dans <strong>la même conversation</strong> avec votre assistant et dites-lui ce que vous voulez. Demandez-lui ensuite le fichier complet, puis revenez le coller ici.</p>
+          <div class="d-flex gap-2 flex-wrap mb-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnRouvrirAssistant"><i class="bi bi-box-arrow-up-right"></i> Rouvrir <span class="nomAss">mon assistant</span></button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnCopierPhrase"><i class="bi bi-clipboard"></i> Copier la phrase à lui envoyer</button>
+          </div>
+          <label for="zoneReimport" class="visually-hidden">Nouvelle réponse de l’assistant</label>
+          <textarea id="zoneReimport" class="form-control" rows="3" placeholder="Collez ici la nouvelle réponse de votre assistant"></textarea>
+          <div class="mt-2 d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary btn-sm" id="btnLireReimport">Lire la nouvelle réponse</button><button type="button" class="btn btn-outline-secondary btn-sm" id="btnExemple2">Remplir un exemple de 2e réponse (maquette seulement)</button></div>
+          <div id="choixReimport" class="mq-retour-lecture" hidden>
+            <p class="mb-2"><strong>Que faire de cette nouvelle version ?</strong></p>
+            <label class="d-block mb-1"><input type="radio" name="modeReimport" value="remplacer" checked> <strong>La remplacer</strong> : elle prend la place de tout ce qui est affiché ici. <span class="preparer-detail">Les changements que vous avez faits à la main sur cette page sont perdus. Ce qui n’est plus dans la nouvelle version disparaît.</span></label>
+            <label class="d-block mb-2"><input type="radio" name="modeReimport" value="ajouter"> <strong>L’ajouter</strong> : seul ce qui manque est ajouté. <span class="preparer-detail">Rien n’est retiré ni modifié.</span></label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAppliquerReimport">Appliquer</button>
+          </div>
+        </div>
+      </details>
+      <div id="alerteIdentite" class="mq-encart" hidden><i class="bi bi-person-lines-fill"></i><div><strong>Votre identité est à compléter.</strong> <span id="alerteTexte"></span></div></div>
+
+      <h2 class="h5 mt-3">Expériences professionnelles</h2><div id="listeExp"></div>
+      <h2 class="h5 mt-3">Formations</h2><div id="listeForm"></div>
+      <h2 class="h5 mt-3">Compétences</h2><div id="listeComp"></div>
+    </div>
+    <div class="mq-bas">
+      <button type="button" class="btn btn-outline-secondary" data-aller="e3">&#8592; Précédent</button>
+      <button type="button" class="btn btn-primary" data-aller="e5">Voir les modèles de CV &#8594;</button>
+    </div>
+    <p class="mq-note">Nouveau dans cette page : le bloc « Changer quelque chose avec mon assistant » (essayez-le : « Remplir un exemple de 2e réponse », « Lire », puis « Remplacer » ou « L’ajouter »). C’est la page « Vos informations » existante : modifier ou effacer chaque ligne y existe déjà. Nouveau : l’orange. Une ligne dont les CV ne concordent pas porte un trait orange, un fond orange pâle et une pastille <strong>écrite</strong> « À vérifier » (jamais la couleur seule). Chaque contradiction est aussi posée en question dans le bloc « Quelques passages à préciser » existant, avec un bouton par valeur possible : un clic corrige la ligne.</p>
+  </section>
+
+  <!-- ===== ÉCRAN 5 : Vos documents ===== -->
+  <section class="mq-ecran" id="e5" hidden>
+    <div class="bilan-preparer">
+      <div class="text-center"><h1><i class="bi bi-file-earmark-richtext"></i> Vos documents</h1></div>
+      <p class="text-center"><strong>Capture de la vraie page de l’application</strong>, avec le CV de l’exemple (fictif), telle qu’on y arrive depuis ce chemin :</p>
+      <p class="text-center"><img src="MAQUETTE_CHEMIN4_VOS_DOCUMENTS_REEL_2026-11-30.jpg" alt="Capture de la page Vos documents : La mise en page, réglages à gauche, aperçu du CV à droite, bouton Valider le CV" style="max-width:100%;border:1px solid var(--border-strong);border-radius:.5rem;"></p>
+    </div>
+    <p class="mq-note">Vous aviez raison : on arrive <strong>directement sur la page du CV</strong> (« La mise en page » : réglages à gauche, aperçu du CV à droite, bouton « Valider le CV »), pas sur quatre cartes de modèles. Mon schéma précédent était faux et trompeur. Le choix du modèle et des couleurs se fait dans cette page, comme dans les autres chemins : rien ne change. Seule la barre d’étapes du haut est propre au chemin 4.</p>
+  </section>
+
+  <!-- ===== ÉCRAN 6 : inventaire et plan ===== -->
+  <section class="mq-ecran" id="e6" hidden>
+    <h2 class="h4">Inventaire et plan</h2>
+    <table class="mq-tableau">
+      <thead><tr><th>Élément</th><th>État</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td>Chemins 1, 2, 3</td><td><span class="mq-tag">GARDÉ</span></td><td>Comportement, cartes bloquées et textes inchangés.</td></tr>
+        <tr><td>Dépôt du CV en page, avec masquage</td><td><span class="mq-tag">GARDÉ</span></td><td>La brique commune <code>htmlDepotCVEnPage</code>. Seule nouveauté : pouvoir en déposer plusieurs (une ligne par CV) <span class="mq-tag">À VÉRIFIER</span> : la brique garde un seul texte aujourd’hui, il faudra un petit mécanisme « plusieurs dépôts ».</td></tr>
+        <tr><td>Choix de l’assistant, copie et ouverture, « Je suis de retour », « Collez la réponse »</td><td><span class="mq-tag">GARDÉ</span></td><td>Fenêtres et fonctions communes, sans différence. La consigne n’est jamais affichée.</td></tr>
+        <tr><td>Lecture de la réponse et application au dossier</td><td><span class="mq-tag">GARDÉ</span></td><td>Même analyse que le chemin 1.</td></tr>
+        <tr><td>« Quelques passages à préciser » et « Vos informations » (modifier, effacer)</td><td><span class="mq-tag">GARDÉ</span></td><td>Existants. Les contradictions y arrivent par le champ de questions déjà prévu (<code>pointsAVerifier</code>), avec un bouton par valeur <span class="mq-tag">À VÉRIFIER</span> au code : la liste de boutons existe dans le bloc, à confirmer pour ce champ.</td></tr>
+        <tr><td>Arrivée sur « Vos documents » : directement sur la page du CV (« La mise en page »)</td><td><span class="mq-tag">GARDÉ</span></td><td>Capture réelle dans l’écran 5. Même mécanisme que le chemin 3, mode fidèle (rien ajouté ni déduit). Pas de texte à ce sujet pour la personne (retouche 5).</td></tr>
+        <tr><td>Façon « Mon assistant me connaît déjà »</td><td><span class="mq-tag">NOUVEAU</span></td><td><strong>Aucune consigne à part</strong> : le même message que pour les autres façons (partie 4), avec une phrase de plus qui dit de répondre avec ce que l’assistant sait déjà, sans inventer, en laissant vide ce qu’il ignore. Avertissement écrit : inutile avec un assistant sans compte, qui ne se souvient de rien.</td></tr>
+        <tr><td>Façon « Je copie le texte et je le colle ici » : repérage d’un téléphone ou d’un courriel</td><td><span class="mq-tag">NOUVEAU</span></td><td>L’application ne masque rien mais prévient si elle repère un courriel ou un téléphone dans le texte collé (avertissement, jamais un blocage). Utilise le repérage déjà écrit pour le dépôt <span class="mq-tag">À VÉRIFIER</span> au code.</td></tr>
+        <tr><td>« Changer quelque chose avec mon assistant » dans « Vos informations »</td><td><span class="mq-tag">NOUVEAU</span></td><td>Rouvrir l’assistant (bouton existant « Rouvrir le site »), copier une phrase courte à lui envoyer, coller la nouvelle réponse, puis choisir : <strong>remplacer</strong> (retire ce qui n’y est plus, perd les modifications faites à la main) ou <strong>ajouter</strong> (ajoute seulement ce qui manque, ne retire rien : mécanisme d’import actuel).</td></tr>
+        <tr><td>Carte et page de présentation du chemin 4</td><td><span class="mq-tag">NOUVEAU</span></td><td>Source unique <code>REPRENDRE_CV_VOIES</code> ; textes de la retouche 6.</td></tr>
+        <tr><td>Page du chemin (5 blocs)</td><td><span class="mq-tag">NOUVEAU</span></td><td>Un ou plusieurs CV, trois façons de donner ses informations, offre visée (à compléter), assistant, réponse.</td></tr>
+        <tr><td>Trait orange et pastille « À vérifier » sur une ligne contradictoire</td><td><span class="mq-tag">NOUVEAU</span></td><td>Petit style clair et sombre ; la ligne est repérée par l’alerte que l’assistant a écrite. Pastille en toutes lettres, jamais la couleur seule.</td></tr>
+        <tr><td>Consigne, un CV (à partir d’<code>extraction-cv.md</code>, non modifié)</td><td><span class="mq-tag">GARDÉ</span></td><td>Le CV est collé avec elle quand la personne dépose ici ; la variante « mon assistant me connaît » est une courte consigne à part <span class="mq-tag">NOUVEAU</span>.</td></tr>
+        <tr><td>Consigne, plusieurs CV</td><td><span class="mq-tag">NOUVEAU</span></td><td>Nouveau fichier de <code>prompts/</code>. Ordres écrits : réunir <strong>toutes</strong> les informations de <strong>tous</strong> les CV ; une seule version de chaque information, la plus complète ; ne rien inventer ; si deux CV ne concordent pas (années, périodes, intitulés), <strong>ne pas trancher</strong> : garder la valeur la plus probable, la signaler dans l’alerte de la ligne et poser la question avec les deux valeurs. <strong>Rédigé par Claude, testé et validé par Denis.</strong></td></tr>
+        <tr><td>Offre d’emploi (à compléter)</td><td><span class="mq-tag">NOUVEAU</span></td><td>Ajoutée à la consigne si la personne la colle ; sinon le conseil de la coller dans la conversation.</td></tr>
+        <tr><td>Recherche (accueil et Lexique), aide, mode sombre, Umami</td><td><span class="mq-tag">NOUVEAU</span></td><td>Branchés dès la création.</td></tr>
+      </tbody>
+    </table>
+    <h2 class="h5 mt-4">Plan en cases (proposé)</h2>
+    <ul>
+      <li>[ ] <code>[effort : haut]</code> <strong>4a</strong> : carte, présentation, page du chemin avec UN CV et les trois façons de donner ses informations, choix de l’assistant, collage, « Vos informations », arrivée sur « Vos documents », tests Node et navigateur.</li>
+      <li>[ ] <code>[effort : haut]</code> <strong>4b</strong> : PLUSIEURS CV (dépôts multiples, nouvelle consigne, contradictions : trait orange, pastille, questions), puis essai réel de Denis avec ses deux CV.</li>
+      <li>[ ] <code>[effort : bas]</code> <strong>4c</strong> : vidéo, mots de recherche, aide, journal et « Nouveautés ».</li>
+    </ul>
+  </section>
+</div>
+<div class="mq-toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var plusieurs = false, facon = null, assistant = null, retour = false, donnees = null;
+  var depots = [];
+  var EXEMPLE = '```json\n' + JSON.stringify({
+    identite: { civilite: 'Madame', nom: 'Exemple', prenom: 'Camille', telephone: '', email: '', adresse: '', codePostal: '87000', ville: 'Limoges', lien: '' },
+    presentation: { titre: 'Chargée de clientèle', accroche: 'Dix ans d’écoute et de conseil auprès de clients particuliers.' },
+    experiences: [
+      { poste: 'Chargée de clientèle', entreprise: 'Assurances Exemple', lieu: 'Limoges', dateDebut: '2018', dateFin: '', stage: null, missions: ['Accueillir les clients', 'Traiter les dossiers de sinistre'], confiance: 'faible', alertes: ['Dates différentes dans les deux CV : 2018 et 2019.'] },
+      { poste: 'Conseillère de vente', entreprise: 'Boutique Exemple', lieu: 'Limoges', dateDebut: '2014', dateFin: '2018', stage: null, missions: ['Conseiller la clientèle'], confiance: 'elevee', alertes: [] },
+      { poste: 'Vendeuse', entreprise: 'Magasin Exemple', lieu: 'Brive', dateDebut: '2011', dateFin: '2014', stage: null, missions: ['Tenir la caisse'], confiance: 'moyenne', alertes: ['Intitulé différent : « Vendeuse » ou « Employée de libre-service ».'] }
+    ],
+    formations: [{ niveau: 'Bac +2', intitule: 'BTS Assurance', annee: '2014', etablissement: '', lieu: '', missions: [], confiance: 'elevee', alertes: [] }],
+    competences: { savoirFaire: ['Gestion de sinistres', 'Relation client'], savoirEtre: ['Écoute'], savoirs: [] },
+    langues: [], certifications: [], logiciels: ['Excel'], permis: { possede: true, categories: ['B'], vehicule: true }, loisirs: [], engagements: [], informationsNonClassees: [],
+    pointsAVerifier: [
+      { titre: 'Début du poste de chargée de clientèle', extrait: 'Assurances Exemple', question: 'Vos deux CV ne donnent pas la même date de début : laquelle est la bonne ?', suggestions: ['2018', '2019'] },
+      { titre: 'Intitulé du poste chez Magasin Exemple', extrait: 'Magasin Exemple', question: 'Vos deux CV ne donnent pas le même intitulé : lequel garder ?', suggestions: ['Vendeuse', 'Employée de libre-service'] }
+    ]
+  }) + '\n```';
+
+  function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { el.hidden = true; }, 3200); }
+  function aller(id) { ['e1', 'e2', 'e3', 'e4', 'e5', 'e6'].forEach(function (e) { $(e).hidden = (e !== id); }); window.scrollTo(0, 0); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-aller]'), function (b) { b.addEventListener('click', function () { aller(b.getAttribute('data-aller')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carte]'), function (c) { c.addEventListener('click', function () { toast('Chemin bloqué : déposez d’abord votre CV (partie 1), puis vous pourrez choisir.'); }); });
+  $('carte4').addEventListener('click', function () { aller('e2'); });
+  $('btnCommencer').addEventListener('click', function () { aller('e3'); });
+
+  function majTextes() {
+    var t = plusieurs ? 'vos CV' : 'votre CV';
+    Array.prototype.forEach.call(document.querySelectorAll('.t-cv'), function (e) { e.textContent = t; });
+    $('t2').textContent = t; $('p1').textContent = plusieurs ? 'Plusieurs CV' : 'Un seul CV';
+    Array.prototype.forEach.call(document.querySelectorAll('.t-le'), function (e) { e.textContent = plusieurs ? 'les' : 'le'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.t-lit'), function (e) { e.textContent = plusieurs ? 'les lit' : 'le lit'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.t-plus'), function (e) { e.hidden = !plusieurs; });
+    $('libAjout').textContent = plusieurs ? 'Déposer un CV' : 'Déposer mon CV';
+    $('btnAjouterDepot').hidden = (!plusieurs && depots.length >= 1);
+    $('choixUn').setAttribute('aria-pressed', plusieurs ? 'false' : 'true'); $('choixPlusieurs').setAttribute('aria-pressed', plusieurs ? 'true' : 'false');
+    $('phraseDonnees').textContent = facon === 'depot' ? (plusieurs ? 'Vos CV ont été relus et masqués au moment du dépôt.' : 'Votre CV a été relu et masqué au moment du dépôt.') :
+      facon === 'colle' ? 'Le texte part tel que vous l’avez collé : l’application n’a rien masqué.' : facon === 'connait' ? 'Aucun CV n’est envoyé par l’application : votre assistant répond avec ce qu’il sait déjà de vous.' : 'Rien n’est envoyé avant que vous choisissiez un assistant.';
+    var ok = (facon === 'depot' && depots.length) || (facon === 'colle' && $('texteColle').value.trim()) || facon === 'connait';
+    $('p2').textContent = ok ? 'Fait' : 'À choisir'; $('p2').className = 'pilule-etat ' + (ok ? 'pe-ok' : 'pe-info');
+  }
+  function dessinerDepots() {
+    $('listeDepots').innerHTML = depots.map(function (d, i) { return '<div class="depot-fichier"><span>&#128193; <strong>' + d + '</strong> <span class="text-muted small">relu, coordonnées masquées</span></span><button type="button" class="btn btn-outline-secondary btn-sm" data-retirer="' + i + '">Retirer</button></div>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-retirer]'), function (b) { b.addEventListener('click', function () { depots.splice(+b.getAttribute('data-retirer'), 1); dessinerDepots(); majTextes(); }); });
+  }
+  $('choixUn').addEventListener('click', function () { plusieurs = false; depots = depots.slice(0, 1); dessinerDepots(); majTextes(); });
+  $('choixPlusieurs').addEventListener('click', function () { plusieurs = true; majTextes(); });
+  $('btnAjouterDepot').addEventListener('click', function () { depots.push('CV ' + (depots.length + 1) + ' (exemple).pdf'); dessinerDepots(); majTextes(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-facon]'), function (b) {
+    b.addEventListener('click', function () {
+      facon = b.getAttribute('data-facon');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-facon]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      ['depot', 'colle', 'connait'].forEach(function (f) { $('facon-' + f).hidden = (f !== facon); });
+      majTextes();
+    });
+  });
+  $('texteColle').addEventListener('input', function () {
+    var v = $('texteColle').value, quoi = [];
+    if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(v)) { quoi.push('un courriel'); }
+    if (/(?:\+33|0033|\b0)\s?[1-9](?:[\s.-]?\d{2}){4}\b/.test(v)) { quoi.push('un numéro de téléphone'); }
+    $('alerteSensible').hidden = !quoi.length; $('alerteSensibleQuoi').textContent = quoi.join(' et ');
+    majTextes();
+  });
+  $('texteOffre').addEventListener('input', function () { var v = $('texteOffre').value.trim(); $('p3').textContent = v ? 'Fait' : 'À compléter'; $('p3').className = 'pilule-etat ' + (v ? 'pe-ok' : 'pe-info'); });
+
+  function dessiner5() {
+    if (!assistant) { return; }
+    if (!retour) {
+      $('corps5').innerHTML = '<div class="text-center" style="background:var(--accent-bg-subtle);border-radius:8px;padding:.75rem .8rem;"><p class="small mb-2">' + assistant + ' est ouvert dans un autre onglet. Faites <strong>Ctrl + V</strong> dans sa conversation, envoyez, puis revenez ici une fois sa réponse copiée.</p><button type="button" class="btn btn-primary rounded-pill" id="btnRetour">&#8617; Je suis de retour</button> <button type="button" class="btn btn-sm btn-outline-secondary" id="btnChanger">Changer d’assistant</button></div>';
+      $('btnRetour').addEventListener('click', function () { retour = true; dessiner5(); });
+      $('btnChanger').addEventListener('click', function () { assistant = null; retour = false; $('p4').textContent = 'À choisir'; $('p4').className = 'pilule-etat pe-attente'; $('corps4').hidden = false; $('corps5').innerHTML = '<p class="preparer-detail">Cette partie se débloque dès que vous avez choisi un assistant ci-dessus.</p>'; $('p5').textContent = 'Choisissez d’abord un assistant'; });
+      $('p5').textContent = 'En attente de votre retour'; $('p5').className = 'pilule-etat pe-attente'; return;
+    }
+    $('corps5').innerHTML = '<label for="zoneColle" class="visually-hidden">Réponse de l’assistant</label><textarea id="zoneColle" class="form-control" rows="5" placeholder="Collez ici la réponse de votre assistant"></textarea><div class="mt-2 d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" id="btnLire">Lire la réponse</button><button type="button" class="btn btn-outline-secondary" id="btnExemple">Remplir un exemple (maquette seulement)</button></div><div id="lecture" class="mq-retour-lecture" hidden></div>';
+    $('p5').textContent = 'À faire'; $('p5').className = 'pilule-etat pe-info';
+    $('btnExemple').addEventListener('click', function () { $('zoneColle').value = EXEMPLE; });
+    $('btnLire').addEventListener('click', lireReponse);
+    $('zoneColle').addEventListener('input', function () { $('btnContinuer').disabled = true; $('lecture').hidden = true; });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-assistant]'), function (b) {
+    b.addEventListener('click', function () {
+      if (!((facon === 'depot' && depots.length) || (facon === 'colle' && $('texteColle').value.trim()) || facon === 'connait')) { toast('Choisissez d’abord comment donner ' + (plusieurs ? 'vos CV' : 'votre CV') + ' (partie 2).'); $('b2').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      assistant = b.getAttribute('data-assistant'); retour = false;
+      Array.prototype.forEach.call(document.querySelectorAll('.nomAss'), function (e) { e.textContent = assistant; });
+      $('corps4').hidden = true; $('p4').textContent = assistant; $('p4').className = 'pilule-etat pe-ok';
+      toast('La consigne est copiée et ' + assistant + ' s’ouvre. Faites Ctrl + V dans sa conversation.');
+      dessiner5();
+    });
+  });
+
+  function lire(texte) {
+    var m = texte.match(/```(?:json)?\s*([\s\S]*?)```/); var brut = m ? m[1] : texte;
+    var i = brut.indexOf('{'), j = brut.lastIndexOf('}'); if (i < 0 || j <= i) { return null; }
+    try { return JSON.parse(brut.slice(i, j + 1)); } catch (e) { return null; }
+  }
+  function lireReponse() {
+    var zone = $('lecture'); var d = lire($('zoneColle').value); zone.hidden = false; donnees = d;
+    if (!d) { zone.className = 'mq-retour-lecture ko'; zone.innerHTML = '<strong>Je n’ai pas pu lire cette réponse.</strong> Vérifiez que vous avez copié tout le bloc de code. Vous pouvez demander à votre assistant : « Redonne-moi uniquement le bloc de code. »'; $('btnContinuer').disabled = true; return; }
+    var n = function (x) { return Array.isArray(x) ? x.length : 0; };
+    zone.className = 'mq-retour-lecture';
+    zone.innerHTML = '<strong>Réponse lue.</strong> L’assistant vient de ranger ' + n(d.experiences) + ' expérience(s), ' + n(d.formations) + ' formation(s) et des compétences. Vous vérifiez à l’étape suivante : rien n’a été inventé par l’application.';
+    $('btnContinuer').disabled = false; $('p5').textContent = 'Lue'; $('p5').className = 'pilule-etat pe-ok';
+  }
+  $('btnContinuer').addEventListener('click', function () { if (!$('btnContinuer').disabled) { construireInformations(); aller('e4'); } });
+
+  function echap(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ligne(texte, alertes, id) {
+    var c = alertes && alertes.length;
+    return '<div class="mq-ligne' + (c ? ' contradiction' : '') + '" id="' + id + '"><div class="texte">' + (c ? '<span class="mq-pastille-alerte">À vérifier</span>' : '') + '<span data-texte>' + echap(texte) + '</span>' +
+      (c ? '<div class="small" style="color:var(--mq-alerte);" data-alerte>' + echap(alertes.join(' ')) + '</div>' : '') + '</div>' +
+      '<button type="button" class="btn btn-outline-secondary btn-sm" data-modifier="' + id + '">Modifier</button><button type="button" class="btn btn-outline-danger btn-sm" data-effacer="' + id + '">Effacer</button></div>';
+  }
+  function construireInformations() {
+    var d = donnees || {}, comp = d.competences || {};
+    $('listeExp').innerHTML = (d.experiences || []).map(function (e, i) { return ligne(e.poste + ', ' + e.entreprise + ' (' + e.dateDebut + (e.dateFin ? ' à ' + e.dateFin : ' à aujourd’hui') + ')', e.alertes, 'exp' + i); }).join('');
+    $('listeForm').innerHTML = (d.formations || []).map(function (f, i) { return ligne(f.intitule + ' (' + f.annee + ')', f.alertes, 'for' + i); }).join('');
+    $('listeComp').innerHTML = [].concat(comp.savoirFaire || [], comp.savoirEtre || []).map(function (c, i) { return ligne(c, [], 'cmp' + i); }).join('');
+    var pts = d.pointsAVerifier || [];
+    $('corpsPassages').innerHTML = pts.map(function (p, i) {
+      return '<div class="cv-section mb-3" data-pt="' + i + '"><p class="mb-1"><strong>' + echap(p.titre) + '</strong></p><p class="preparer-detail mb-2">Passage retrouvé dans le document : « ' + echap(p.extrait) + ' »</p><p class="mb-1">' + echap(p.question) + '</p><div class="d-flex gap-2 flex-wrap">' +
+        (p.suggestions || []).map(function (s) { return '<button type="button" class="btn btn-outline-primary btn-sm" data-choix="' + i + '" data-valeur="' + echap(s) + '">' + echap(s) + '</button>'; }).join('') +
+        '<button type="button" class="btn btn-outline-secondary btn-sm" data-passer="' + i + '">Je ne sais pas, passer cette question</button></div></div>';
+    }).join('');
+    $('pilPassages').textContent = pts.length + ' à préciser'; $('pilPassages').className = 'pilule-etat pe-attente'; $('passages').hidden = !pts.length;
+    var ident = d.identite || {}; var manque = ['telephone', 'email'].filter(function (c) { return !ident[c]; });
+    $('alerteIdentite').hidden = !manque.length; $('alerteTexte').textContent = 'À compléter : ' + manque.map(function (c) { return c === 'telephone' ? 'le téléphone' : 'le courriel'; }).join(', ') + '. L’application ne les a pas reçus (masqués ou absents).';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-effacer]'), function (b) { b.addEventListener('click', function () { var el = $(b.getAttribute('data-effacer')); if (el) { el.remove(); toast('Ligne effacée.'); } }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modifier]'), function (b) {
+      b.addEventListener('click', function () {
+        var el = $(b.getAttribute('data-modifier')), sp = el.querySelector('[data-texte]'), inp = el.querySelector('input');
+        if (!inp) { inp = document.createElement('input'); inp.className = 'form-control form-control-sm'; inp.value = sp.textContent; sp.after(inp); sp.hidden = true; b.textContent = 'Enregistrer'; inp.focus(); }
+        else { sp.textContent = inp.value; sp.hidden = false; inp.remove(); b.textContent = 'Modifier'; }
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-choix]'), function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-choix'), p = pts[i], bloc = b.closest('[data-pt]');
+        var cible = (p.titre.indexOf('Magasin') > -1) ? $('exp2') : $('exp0');
+        if (cible) { var sp = cible.querySelector('[data-texte]'); sp.textContent = sp.textContent.replace(p.suggestions[0] === b.getAttribute('data-valeur') ? p.suggestions[1] : p.suggestions[0], b.getAttribute('data-valeur')); cible.classList.remove('contradiction'); var pa = cible.querySelector('.mq-pastille-alerte'), al = cible.querySelector('[data-alerte]'); if (pa) { pa.remove(); } if (al) { al.remove(); } }
+        bloc.innerHTML = '<p class="mb-0"><i class="bi bi-check-circle"></i> Corrigé : ' + echap(b.getAttribute('data-valeur')) + '. La ligne est mise à jour.</p>'; bloc.setAttribute('data-fait', '1');
+        var restantes = document.querySelectorAll('#corpsPassages [data-pt]:not([data-fait])').length;
+        $('pilPassages').textContent = restantes ? restantes + ' à préciser' : 'terminé'; $('pilPassages').className = 'pilule-etat ' + (restantes ? 'pe-attente' : 'pe-ok');
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-passer]'), function (b) { b.addEventListener('click', function () { var bloc = b.closest('[data-pt]'); bloc.innerHTML = '<p class="mb-0 preparer-detail">Question passée. La ligne reste marquée « À vérifier ».</p>'; bloc.setAttribute('data-fait', '1'); }); });
+  }
+  // --- Changer quelque chose avec mon assistant : nouvelle réponse, à remplacer ou à ajouter ---
+  var EXEMPLE2 = '```json\n' + JSON.stringify({
+    identite: { civilite: 'Madame', nom: 'Exemple', prenom: 'Camille', telephone: '', email: '', adresse: '', codePostal: '87000', ville: 'Limoges', lien: '' },
+    presentation: { titre: 'Chargée de clientèle', accroche: 'Dix ans d’écoute et de conseil auprès de clients particuliers.' },
+    experiences: [{ poste: 'Chargée de clientèle', entreprise: 'Assurances Exemple', lieu: 'Limoges', dateDebut: '2018', dateFin: '', stage: null, missions: ['Accueillir les clients', 'Traiter les dossiers de sinistre', 'Former deux nouveaux collègues'], confiance: 'elevee', alertes: [] }],
+    formations: [{ niveau: 'Bac +2', intitule: 'BTS Assurance', annee: '2014', etablissement: '', lieu: '', missions: [], confiance: 'elevee', alertes: [] }],
+    competences: { savoirFaire: ['Gestion de sinistres', 'Relation client', 'Négociation'], savoirEtre: ['Écoute'], savoirs: [] }, pointsAVerifier: []
+  }) + '\n```';
+  var nouvelle = null;
+  $('btnExemple2').addEventListener('click', function () { $('zoneReimport').value = EXEMPLE2; });
+  $('btnRouvrirAssistant').addEventListener('click', function () { toast((assistant || 'Votre assistant') + ' s’ouvre dans un nouvel onglet : retrouvez votre conversation.'); });
+  $('btnCopierPhrase').addEventListener('click', function () { toast('Phrase copiée : « Redonne-moi le bloc de code complet de mon CV, avec ces changements. » Collez-la dans la conversation.'); });
+  $('btnLireReimport').addEventListener('click', function () {
+    nouvelle = lire($('zoneReimport').value);
+    if (!nouvelle) { toast('Je n’ai pas pu lire cette réponse : copiez tout le bloc de code.'); $('choixReimport').hidden = true; return; }
+    $('choixReimport').hidden = false;
+  });
+  $('btnAppliquerReimport').addEventListener('click', function () {
+    var mode = document.querySelector('input[name=modeReimport]:checked').value;
+    if (mode === 'remplacer') { donnees = nouvelle; }
+    else {
+      var ancien = donnees || {}, cle = function (e) { return (e.poste || '') + '|' + (e.entreprise || ''); };
+      var connus = (ancien.experiences || []).map(cle);
+      ancien.experiences = (ancien.experiences || []).concat((nouvelle.experiences || []).filter(function (e) { return connus.indexOf(cle(e)) < 0; }));
+      var ac = ancien.competences || (ancien.competences = {}), nc = nouvelle.competences || {};
+      ['savoirFaire', 'savoirEtre'].forEach(function (k) { ac[k] = (ac[k] || []).concat((nc[k] || []).filter(function (x) { return (ac[k] || []).indexOf(x) < 0; })); });
+      donnees = ancien;
+    }
+    construireInformations(); $('choixReimport').hidden = true; $('zoneReimport').value = ''; $('pilReimport').textContent = 'Nouvelle version appliquée'; $('pilReimport').className = 'pilule-etat pe-ok';
+    toast(mode === 'remplacer' ? 'La nouvelle version a remplacé les informations affichées.' : 'Ce qui manquait a été ajouté, rien n’a été retiré.');
+  });
+  $('mqSombre').addEventListener('click', function () { var h = document.documentElement; if (h.getAttribute('data-theme') === 'sombre') { h.removeAttribute('data-theme'); } else { h.setAttribute('data-theme', 'sombre'); } });
+  majTextes();
+})();
+</script>
+</body>
+</html>

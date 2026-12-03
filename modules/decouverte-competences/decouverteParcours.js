@@ -633,6 +633,7 @@ function ouvrirDecouverteCompetences() {
         : '') +
       htmlBandeRepriseModule(_decBouton, _decEncart) +
       '<div class="text-center"><h1>' + etape.titre + '</h1></div>' +
+      (numero === 1 && typeof htmlFilmPremierePage === 'function' ? htmlFilmPremierePage() : '') +   // « À partir de mon récit » : le film du chemin choisi (consigne 698)
       // Une etape simple est posee dans une carte .cv-section (look de
       // l'app). Une etape deja composee de plusieurs cartes (Preparer,
       // Vos competences) demande etape.sansCarte pour ne pas empiler
@@ -2848,7 +2849,7 @@ function ouvrirDecouverteCompetences() {
         section(1, 'Votre parcours', recitEnrichi, 'indispensable') +
         section(2, 'Ce que vous visez', viseeEnrichi, 'à compléter'),
       peutContinuer: recOK,
-      raisonBlocage: !recOK ? 'Racontez d’abord votre parcours (partie 1).' : null,
+      raisonBlocage: !recOK ? 'Racontez d’abord votre parcours (point 1).' : null,
       libelleContinuer: 'Continuer →',
       onAfficher: function () {
         rec.onAfficher();

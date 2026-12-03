@@ -1,0 +1,14 @@
+{
+  "genere_par": "scripts/genererManifesteDigests.js : fichier généré, ne pas modifier à la main",
+  "mois": [
+    "2026-06"
+  ],
+  "annees": {
+    "portrait": [
+      2026
+    ],
+    "ue": [
+      2026
+    ]
+  }
+}

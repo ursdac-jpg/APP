@@ -27,6 +27,9 @@ ce_qui_change_souvent:
   - "Le montant forfaitaire du RSA et de la prime d'activité"
   - "Les règles de cumul lors d'une reprise d'activité"
   - "Le volume d'heures d'accompagnement prévu au contrat d'engagement"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Fréquence de la déclaration de ressources | tous les trois mois | duree"
 revisions:
   - "2026-11-04 : la page de la Caf (RSA et prime d'activité) confirme les montants identiques pendant trois mois, le calcul automatique de la prime d'activité à la reprise d'un emploi et la déclaration trimestrielle ; la page du ministère du Travail confirme l'inscription automatique à France Travail depuis janvier 2025 et le contrat d'engagement ; la MSA, le cumul des premiers mois, la phrase sur le gain du travail, la simulation en ligne et les heures d'activité par semaine n'y figurent pas (retirés)"
   - "2026-11-04 : la page du ministère du Travail sur l'accompagnement rénové des allocataires du RSA confirme une cible de 15 heures d'activités hebdomadaires"

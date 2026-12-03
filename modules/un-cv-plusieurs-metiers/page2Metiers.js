@@ -559,6 +559,7 @@ function ucpmLancerOffres(etat, cochees, ui) {
     var finir = function (t) {
       if (typeof copierTexteVersPressePapier === 'function') { copierTexteVersPressePapier(t); }
       var fen = window.open(assistant.url, '_blank');
+      if (fen) { try { fen.opener = null; } catch (e) { /* sans effet */ } }   // la page ouverte ne garde aucun lien vers l'application (recette finale, axe 5, 30/11/2026)
       if (!fen && typeof afficherToast === 'function') {
         afficherToast('Votre demande est copiée, mais le navigateur a bloqué l’ouverture : ouvrez ' + _ucpmEsc(assistant.nom) + ' vous-même, puis collez-la.', 9000);
       } else { aviser(); }

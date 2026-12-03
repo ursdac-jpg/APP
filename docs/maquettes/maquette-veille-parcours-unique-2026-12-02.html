@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : un seul parcours pour chaque tâche de veille (02/12/2026)</title>
+<style>  :root {
+    --bg-page:#f4f6fb; --bg-card:#fff; --bg-subtle:#f1f4f9;
+    --text:#1b2430; --text-strong:#0b1a33; --text-muted:#5a6a7e;
+    --border:#e2e8f0; --border-strong:#d5dbe4;
+    --accent:#0369a1; --accent-bg:#e2f0f8;
+    --ok:#198754; --ok-bg:#d9f4e4;
+    --prev:#7a4a00; --prev-bg:#ffefb8; --prev-bord:#d99a00;
+    --pret:#176b3a; --pret-bord:#2e9b5c; --regard:#b45309; --regard-bg:#fdf1d9; --regard-bord:#d99a00; --jamais:#4b5868; --jamais-bg:#eceff3; --jamais-bord:#9aa5b4;
+    --o-mois:#1d5fa8; --o-trim:#6b3fa0; --o-rep:#a15c00; --o-fc-maj:#1b7a3d; --o-fc-nouv:#0e7490; --o-fc-ret:#b3362b; --o-fc-brut:#6b7280;
+    --warn:#b45309; --warn-bg:#fdf1d9;
+    --notif:#c2410c; --notif-texte:#ffffff; --sas:#6d28d9; --sas-texte:#ffffff; --pourclaude:#be185d; --pourclaude-texte:#ffffff;
+    --alert:#a3372b; --alert-bg:#fbe6e3;
+    --verif:#c4553a; --verif-bg:#fde5de; --verif-texte:#fff;
+    --contenu:#6a4fb3; --contenu-bg:#ebe5f9; --contenu-texte:#fff;
+    --action:#1f5fb4; --action-bg:#e3eefb;
+    --radius:10px; --shadow:0 10px 30px rgba(20,35,60,.10);
+  }
+  body.dark {
+    --bg-page:#12161f; --bg-card:#1b212c; --bg-subtle:#222834;
+    --text:#dbe2ee; --text-strong:#e8edf5; --text-muted:#a8b3c4;
+    --border:#313a4a; --border-strong:#3d4759;
+    --accent:#38bdf8; --accent-bg:#16283a;
+    --ok:#35c79a; --ok-bg:#17301f;
+    --prev:#ffd166; --prev-bg:#3a2f10; --prev-bord:#c99a2e;
+    --pret:#6fdc9b; --pret-bord:#3fae6e; --regard:#f5a742; --regard-bg:#3a2c14; --regard-bord:#c99a2e; --jamais:#b4bfcf; --jamais-bg:#2a313d; --jamais-bord:#5d6a7d;
+    --o-mois:#6fb1f2; --o-trim:#b99af0; --o-rep:#f0b35a; --o-fc-maj:#5fcf86; --o-fc-nouv:#5ec9e6; --o-fc-ret:#f08a80; --o-fc-brut:#a6b0bf;
+    --warn:#f5a742; --warn-bg:#3a2c14;
+    --notif:#f59e3a; --notif-texte:#2a1700; --sas:#a78bfa; --sas-texte:#1e1033; --pourclaude:#f472b6; --pourclaude-texte:#2a0a1a;
+    --alert:#eda69c; --alert-bg:#3a1f1b;
+    --verif:#f0987f; --verif-bg:#40201a; --verif-texte:#2a1209;
+    --contenu:#c3b0f5; --contenu-bg:#2a2144; --contenu-texte:#1d1233;
+    --action:#8bb8f2; --action-bg:#172a45;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg-page); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
+  main { max-width:840px; margin:0 auto; padding:1.2rem 1rem 4rem; }
+  h1 { font-size:1.4rem; color:var(--text-strong); margin:.2rem 0; }
+  h2 { font-size:1.05rem; color:var(--text-strong); margin:0 0 .5rem; display:flex; align-items:center; }
+  h3 { font-size:.9rem; color:var(--text-strong); margin:.8rem 0 .3rem; }
+  p { margin:.5rem 0; }
+  .sous-titre { color:var(--text-muted); font-size:.9rem; margin:.2rem 0 1rem; }
+  /* Signalé par Denis le 2026-09-26 : sans règle à soi, un lien <a> prend le bleu par défaut du
+     navigateur -- illisible ("bleu fluo") sur les fonds sombres de cet outil. Couleur du thème,
+     déjà lisible dans les deux modes (--accent). */
+  a { color:var(--accent); }
+  a:visited { color:var(--accent); }
+  a:hover { text-decoration-thickness:2px; }
+
+  .carte { background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+    padding:1rem 1.1rem; margin-bottom:.9rem; box-shadow:var(--shadow); }
+  .num { display:inline-flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem;
+    border-radius:50%; background:var(--accent); color:#fff; font-size:.8rem; font-weight:700; margin-right:.55rem; }
+  body.dark .num { color:#04202e; }
+
+  label { display:block; font-size:.82rem; color:var(--text-muted); margin:.6rem 0 .2rem; }
+  input, select, textarea { width:100%; font:inherit; color:var(--text); background:var(--bg-page);
+    border:1px solid var(--border-strong); border-radius:9px; padding:.5rem .65rem; }
+  textarea { resize:vertical; min-height:90px; }
+  .mono { font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-size:.82rem; }
+  .rangee { display:flex; gap:.7rem; flex-wrap:wrap; }
+  .rangee > * { flex:1; min-width:150px; }
+
+  .btn { font:inherit; border-radius:var(--radius); padding:.5rem 1rem; border:1px solid var(--border-strong);
+    background:var(--bg-card); color:var(--text-strong); cursor:pointer; font-weight:600; }
+  .btn.primaire { background:var(--accent); border-color:var(--accent); color:#fff; }
+  body.dark .btn.primaire { color:#04202e; }
+  /* Les boutons « Faire vérifier par un assistant » ont leur couleur à eux, le saumon : ceux que Denis joue le plus, repérables d'un coup d'oeil. UNE seule définition (docs/BRIQUES_COMMUNES.md). */
+  .btn.btn-verif { background:var(--verif); border-color:var(--verif); color:var(--verif-texte); }
+  .btn.btn-verif:hover { filter:brightness(1.08); }
+  .zone-verif { border:2px solid var(--verif); background:var(--verif-bg); border-radius:var(--radius); padding:.7rem .9rem; margin:.6rem 0; text-align:left; }
+  .zone-verif textarea { width:100%; min-height:6rem; margin:.4rem 0; font:.82rem ui-monospace,Consolas,monospace; background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:8px; padding:.5rem; }
+  .zone-verif table { width:100%; border-collapse:collapse; font-size:.85rem; margin:.4rem 0; background:var(--bg-card); border-radius:8px; }
+  .zone-verif td { padding:.35rem .5rem; border-bottom:1px solid var(--border); vertical-align:top; }
+  .pastille-ver { display:inline-block; border-radius:999px; padding:.1rem .6rem; font-size:.78rem; font-weight:600; white-space:nowrap; background:var(--bg-subtle); }
+  .pastille-ver.pv-ok { background:var(--ok-bg); color:var(--ok); } .pastille-ver.pv-warn { background:var(--warn-bg); color:var(--warn); } .pastille-ver.pv-alert { background:var(--alert-bg); color:var(--alert); }
+  /* Deux sortes de vérification dans le Lexique : SAUMON = chiffres ou dates ; VIOLET = contenu du mot (définition, noms, pratiques). */
+  .btn.btn-contenu { background:var(--contenu); border-color:var(--contenu); color:var(--contenu-texte); }
+  .btn.btn-contenu:hover { filter:brightness(1.08); }
+  .zone-verif.zone-contenu { border-color:var(--contenu); background:var(--contenu-bg); }
+  .etiq { display:inline-block; border-radius:999px; padding:.05rem .55rem; font-size:.78rem; font-weight:700; border:2px solid; white-space:nowrap; }
+  .etiq-chiffres { color:var(--verif); background:var(--verif-bg); border-color:var(--verif); }
+  .etiq-contenu { color:var(--contenu); background:var(--contenu-bg); border-color:var(--contenu); }
+  .etiq.calme { font-weight:600; opacity:.75; border-style:dashed; }
+  .btn.filtre-chiffres { border-color:var(--verif); } .btn.filtre-contenu { border-color:var(--contenu); }
+  .legende-lex { display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius); padding:.45rem .7rem; margin:.4rem 0; font-size:.85rem; }
+  /* Le BLEU dit « c'est ici qu'il faut agir » : la ligne du formulaire qui empêche d'enregistrer, la boîte des raisons, le lot de mots pré-enregistrés. */
+  #lexFenetre [data-lx-c].a-corriger { border-left:5px solid var(--action); padding-left:.6rem; background:var(--action-bg); border-radius:6px; }
+  #lexFenetre .zone-corriger { border:2px solid var(--action); background:var(--action-bg); border-radius:var(--radius); padding:.5rem .7rem; margin:.4rem 0; }
+  #lexFenetre .zone-corriger > strong.t { color:var(--action); display:block; margin-bottom:.2rem; }
+  #lexFenetre .lot-pre { border:2px solid var(--action); background:var(--action-bg); border-radius:var(--radius); padding:.5rem .8rem; margin:.5rem 0; }
+  #lexFenetre .lot-pre ul { margin:.3rem 0 .5rem 1.1rem; padding:0; }
+  #lexFenetre .lot-pre li { margin:.25rem 0; }
+  .etiq-lot { color:var(--action); background:var(--action-bg); border-color:var(--action); }
+  #lexFenetre .reco { font-size:.86rem; background:var(--action-bg); border:1px dashed var(--action); border-radius:6px; padding:.3rem .55rem; margin:.3rem 0 .5rem; }
+  #lexFenetre .reg-choix { display:block; margin:.3rem 0; }
+  #lexFenetre .reg-choix input { width:auto; margin-right:.35rem; }
+  #lexFenetre .reg-reco { color:var(--action); font-weight:700; font-size:.8rem; }
+  .zone-verif .avant { background:var(--alert-bg); border-radius:6px; padding:.15rem .5rem; margin:.15rem 0; text-decoration:line-through; }
+  .zone-verif .apres { background:var(--ok-bg); border-radius:6px; padding:.15rem .5rem; margin:.15rem 0; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  /* Un lien en forme de bouton ressemble à un bouton (jamais souligné), dans toutes les fenêtres : Denis préfère de vrais boutons. */
+  a.btn, a.btn:hover, a.btn:focus { display:inline-block; text-decoration:none; }
+  .btn-rangee { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.7rem; }
+
+  .code { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.8rem .9rem;
+    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-size:.78rem; color:var(--text);
+    white-space:pre-wrap; overflow-x:auto; line-height:1.5; cursor:text; max-height:340px; overflow-y:auto; }
+  .note { display:flex; gap:.5rem; align-items:flex-start; background:var(--accent-bg);
+    border-left:3px solid var(--accent); border-radius:8px; padding:.55rem .8rem; margin:.5rem 0; font-size:.88rem; }
+  .note.ok { background:var(--ok-bg); border-left-color:var(--ok); }
+  .note.warn { background:var(--warn-bg); border-left-color:var(--warn); }
+  .note.alert { background:var(--alert-bg); border-left-color:var(--alert); }
+
+  details.avance { border:1px solid var(--border); border-radius:10px; margin:.6rem 0; background:var(--bg-subtle); }
+  details.avance > summary { cursor:pointer; padding:.6rem .8rem; font-weight:700; font-size:.85rem; color:var(--text-strong); }
+  details.avance .corps { padding:0 .8rem .8rem; }
+
+  .etape-inactive { opacity:.45; pointer-events:none; }
+
+  .apercu { border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:.6rem; }
+  .apercu .barre { background:var(--bg-subtle); border-bottom:1px solid var(--border); padding:.4rem .8rem;
+    font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--text-muted); }
+  .apercu .corps { padding:.9rem 1rem; }
+  .apercu .bloc-explique { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.8rem .9rem; margin:.5rem 0; }
+  .apercu .bloc-vivant { background:var(--accent-bg); border:1px solid var(--accent); border-radius:10px; padding:.8rem .9rem; margin:.5rem 0; }
+  .apercu .bandeau-revise { background:var(--accent-bg); border:1px solid var(--accent); border-radius:9px; padding:.5rem .8rem; margin:.4rem 0; font-size:.85rem; }
+  .apercu .tampon { display:inline-block; font-size:.76rem; color:var(--text-muted); background:var(--bg-card);
+    border:1px solid var(--border); border-radius:999px; padding:.15rem .6rem; margin-top:.4rem; }
+
+  table.registre { width:100%; border-collapse:collapse; font-size:.82rem; margin:.5rem 0; }
+  table.registre th, table.registre td { border:1px solid var(--border); padding:.4rem .5rem; text-align:left; vertical-align:top; }
+  table.registre th { background:var(--bg-subtle); }
+
+  .toggle-theme { position:fixed; top:.6rem; right:.6rem; font-size:.8rem; }
+  /* Onglet « Travailler avec Claude » : le deuxième chemin (les assistants cherchent, Claude compare aux fiches) */
+  .btn-claude { position:fixed; top:.6rem; left:.6rem; font-size:.8rem; z-index:30; }
+  /* Orange tant que Claude a déposé des propositions qui n'ont pas encore été versées dans les sas ; sinon le bouton reste tel quel. */
+  .btn.btn-claude.a-notif { background:var(--notif); border-color:var(--notif); color:var(--notif-texte); font-weight:700; }
+  /* Quand il y a vraiment quelque chose à verser, le bouton orange du haut et les boutons « Verser » des cartes pulsent doucement pour qu'on les voie (demande de Denis, 09/11/2026). Aucun mouvement si le système demande moins d'animations. */
+  @keyframes tc-pulse { 0% { box-shadow:0 0 0 0 rgba(217,119,6,.65); } 70% { box-shadow:0 0 0 .7rem rgba(217,119,6,0); } 100% { box-shadow:0 0 0 0 rgba(217,119,6,0); } }
+  .btn.btn-claude.a-notif, .btn[data-tp-verser]:not([disabled]) { animation:tc-pulse 1.8s ease-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .btn.btn-claude.a-notif, .btn[data-tp-verser]:not([disabled]) { animation:none; } }
+  .btn-claude .notif-nb { display:inline-block; min-width:1.4rem; margin-left:.45rem; padding:0 .4rem; border-radius:999px; background:var(--notif-texte); color:var(--notif); font-weight:800; text-align:center; }
+  /* Bouton « Sas à valider » sous celui de Claude : neutre quand le sas est vide, violet avec le nombre de propositions quand il en reste (violet, pour ne pas le confondre avec l'orange de Claude). */
+  .btn-sas { position:fixed; top:3.1rem; left:.6rem; font-size:.8rem; z-index:30; }
+  /* Bouton « Prospection » sous celui du sas (consigne 671) : ouvre directement la recherche de nouvelles structures. Bleu (la couleur d'accent de l'outil) avec le nombre de fiches à regarder quand il y en a ; sinon neutre. */
+  .btn-prosp { position:fixed; top:5.6rem; left:.6rem; font-size:.8rem; z-index:30; }
+  .btn.btn-prosp.a-prosp { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); font-weight:700; }
+  .btn-prosp .notif-nb { display:inline-block; min-width:1.4rem; margin-left:.6rem; padding:0 .4rem; border-radius:999px; background:var(--accent); color:var(--bg-card); text-align:center; }
+  /* « Envoyer à Claude » sur chaque carte : rose vif, une couleur que rien d'autre n'a dans l'outil, pour le repérer d'un coup d'œil. */
+  .btn.btn-pour-claude { background:var(--pourclaude); border-color:var(--pourclaude); color:var(--pourclaude-texte); font-weight:700; font-size:1rem; padding:.7rem 1.2rem; }
+  .tc-claude-bloc { margin:.8rem 0 .4rem; padding:.7rem .8rem; border:2px solid var(--pourclaude); border-radius:10px; }
+  .btn.btn-sas.a-sas { background:var(--sas); border-color:var(--sas); color:var(--sas-texte); font-weight:700; }
+  .btn-sas .notif-nb { display:inline-block; min-width:1.4rem; margin-left:.6rem; padding:0 .4rem; border-radius:999px; background:var(--sas-texte); color:var(--sas); text-align:center; }
+  #travClaude { display:none; max-width:840px; margin:0 auto; padding:3rem 1rem 4rem; }
+  body.vue-claude main { display:none; }
+  body.vue-claude #travClaude { display:block; }
+  /* Noms des rubriques et des cartes bien visibles : plus grands que les boutons et en couleur (demande de Denis, 09/11/2026). */
+  .btn.choisi { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
+  .zone-ecart { border:2px solid var(--accent); background:var(--accent-bg); border-radius:var(--radius); padding:.6rem .8rem; margin:.5rem 0; }
+  .zone-ecart input { max-width:420px; margin:.3rem 0; }
+  .zone-ecart label { display:block; margin:.35rem 0; }
+  .zone-ecart label input, .zone-ecart label select { display:block; margin-top:.15rem; }
+  .carte-ecartee { border:1px solid var(--border); border-left:6px solid var(--text-muted); border-radius:var(--radius); padding:.6rem .8rem; margin:.5rem 0; background:var(--bg-card); }
+  .tc-groupe { margin:1.6rem 0 .5rem; font-size:1.45rem; color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.25rem; }
+  .tc-carte > .tc-tete > strong { font-size:1.3rem; line-height:1.25; color:var(--accent); }
+  .tc-carte { margin:.5rem 0; padding:.7rem .85rem; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-card); }
+  .tc-carte.faite { border-left:6px solid var(--ok); }
+  .tc-carte.attention { border-left:6px solid var(--warn); }
+  .tc-carte.inutilisable { border-left:6px solid var(--warn); background:var(--warn-bg); }
+  .tc-carte.attention .tc-etat, .tc-carte.inutilisable .tc-etat { background:var(--warn-bg); color:var(--warn); border-color:var(--warn); }
+  .tc-motif { margin:.3rem 0; font-size:.92rem; font-weight:600; color:var(--warn); }
+  .tc-motif:empty { display:none; }
+  .tc-prop:empty { display:none; }
+  .tc-termine { margin:.5rem 0; }
+  .tc-termine:empty { display:none; }
+  .tc-prop { margin:.6rem 0 .2rem; padding:.6rem .8rem; border:1px dashed var(--accent); border-radius:var(--radius); background:var(--bg-subtle); }
+  .tc-prop h3 { margin:0 0 .2rem; font-size:.98rem; color:var(--accent); }
+  .tc-prop .tp-item { display:grid; grid-template-columns:auto 1fr; gap:.2rem .6rem; padding:.4rem 0; border-top:1px solid var(--border); font-size:.92rem; }
+  .tc-prop .tp-src { color:var(--text-muted); font-size:.82rem; word-break:break-all; }
+  .tc-prop .tp-pb { color:var(--alert); font-size:.85rem; }
+  .tc-tete { display:flex; flex-wrap:wrap; gap:.4rem .7rem; align-items:baseline; }
+  .tc-etat { font-size:.8rem; font-weight:700; padding:.05rem .5rem; border-radius:1rem; background:var(--bg-subtle); color:var(--text-muted); border:1px solid var(--border-strong); }
+  .tc-carte.faite .tc-etat { background:var(--ok-bg); color:var(--ok); border-color:var(--ok); }
+  .tc-carte.erreur .tc-etat { background:var(--alert-bg); color:var(--alert); border-color:var(--alert); }
+  .tc-carte textarea { min-height:90px; }
+  /* La veille de la semaine : plusieurs réponses côte à côte, sites que personne n'a pu lire (décision de Denis, 08/11/2026, consigne 180). */
+  .tc-sem-bloc { border:1px solid var(--accent); border-radius:8px; padding:.6rem .75rem; margin:.7rem 0 .2rem; background:var(--bg-card); }
+  .tc-sem-ligne { border:1px solid var(--border); border-radius:8px; padding:.55rem .75rem; margin:.45rem 0; background:var(--bg-card); }
+  .tc-sem-ligne.fait { background:var(--bg-subtle); }
+  .tc-sem-ligne .tete { display:flex; flex-wrap:wrap; gap:.4rem .6rem; align-items:center; }
+  .tc-sem-ligne .qui { font-weight:700; color:var(--text-strong); }
+  .tc-sem-ligne .adr { font-family:ui-monospace,Consolas,monospace; font-size:.8rem; word-break:break-all; color:var(--text-muted); }
+  .tc-sem-ligne .ou { font-size:.85rem; margin:.2rem 0; color:var(--text-muted); }
+  /* Un bouton déjà utilisé change de couleur : on voit d'un coup d'œil ce qui est collé. */
+  .btn.fait-ok { background:var(--ok-bg); border-color:var(--ok); color:var(--ok); font-weight:700; }
+  .tc-carte details { margin:.3rem 0; }
+  #tcMessage { white-space:pre-wrap; }
+  .pied { color:var(--text-muted); font-size:.8rem; text-align:center; margin-top:2rem; }
+
+  .mode-bar { display:flex; gap:.5rem; margin:.7rem 0 1.1rem; }
+  .mode-bar .btn { flex:1; }
+  .mode-bar .btn.actif { background:var(--accent); border-color:var(--accent); color:#fff; }
+  body.dark .mode-bar .btn.actif { color:#04202e; }
+  .panneau-mois { background:var(--accent-bg); border:1px solid var(--accent); border-radius:12px; padding:.9rem 1.1rem; margin-bottom:.9rem; }
+  .panneau-mois h2 { margin-bottom:.3rem; }
+  .puce-rayon { display:inline-block; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:999px;
+    padding:.2rem .7rem; margin:.2rem .3rem .2rem 0; font-size:.82rem; cursor:pointer; color:var(--text-strong); }
+  .puce-rayon:hover { border-color:var(--accent); }
+  .puce-rayon.faite { opacity:.55; cursor:default; }
+  mark { background:#fde68a; color:#1b2430; padding:0 .1em; border-radius:3px; }
+  body.dark mark { background:#7c5e1e; color:#f4f6fb; }
+  .cadence-grille { display:grid; grid-template-columns:1fr 1fr; gap:.4rem .8rem; }
+  .cadence-grille label { margin:.3rem 0 0; }
+  .section-veille { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--text-muted); margin:1.4rem 0 .3rem; padding-bottom:.2rem; border-bottom:1px solid var(--border); }
+  .ligne-trim { display:flex; align-items:center; gap:.5rem; margin:.25rem 0; font-size:.9rem; cursor:pointer; }
+  .ligne-trim .case { font-size:1rem; }
+  .ligne-trim.faite { color:var(--text-muted); }
+
+  /* Regroupement visuel par module nourri (retour Denis, 2026-09-05) :
+     un rectangle par destination (Comprendre le cadre / Chiffres /
+     Lexique), pour qu'une personne qui n'a pas participe a la conception
+     voie d'un coup d'oeil ce que chaque bloc alimente. Purement visuel,
+     aucun changement de logique : les elements a l'interieur gardent
+     leurs id et leur cablage exacts. */
+  .groupe-module { border:2px solid var(--border-strong); border-radius:14px; padding:.2rem 1rem 1rem; margin:1.1rem 0; }
+  .groupe-module-titre { display:inline-flex; align-items:center; gap:.4rem; font-size:.82rem; font-weight:800;
+    text-transform:uppercase; letter-spacing:.03em; border-radius:999px; padding:.35rem .8rem; margin:-1px 0 .8rem -1px; }
+  .groupe-module.cadre { border-color:var(--accent); }
+  .groupe-module.cadre > .groupe-module-titre { background:var(--accent-bg); color:var(--accent); }
+  .groupe-module.chiffres { border-color:#7c3aed; }
+  .groupe-module.chiffres > .groupe-module-titre { background:#efe6fd; color:#6b21a8; }
+  body.dark .groupe-module.chiffres > .groupe-module-titre { background:#2e1a4d; color:#d8b4fe; }
+  .groupe-module.lexique { border-color:#0f766e; }
+  .groupe-module.lexique > .groupe-module-titre { background:#e2f5f3; color:#0f5f58; }
+  body.dark .groupe-module.lexique > .groupe-module-titre { background:#0f2e2b; color:#7ee8dc; }
+
+  /* Guide "Comment ça marche ?" (retour Denis, 2026-09-05) : pense pour
+     quelqu'un qui n'a jamais vu cet outil ni participe a sa conception.
+     Bouton bien visible en haut de page, jamais discret comme un simple
+     <details class="avance">. */
+  .guide-demarrage { border:2px solid var(--ok); border-radius:14px; background:var(--ok-bg); margin:.8rem 0 1.2rem; }
+  .guide-demarrage > summary { cursor:pointer; padding:.8rem 1rem; font-weight:800; font-size:1rem; color:var(--ok); list-style:none; }
+  .guide-demarrage > summary::-webkit-details-marker { display:none; }
+  .guide-demarrage > summary::before { content:"❓ "; }
+  .guide-demarrage[open] > summary::before { content:"🔽 "; }
+  .guide-demarrage .corps { padding:0 1.1rem 1.1rem; }
+  .guide-demarrage h3 { margin-top:1.1rem; }
+  .guide-demarrage h3:first-child { margin-top:.2rem; }
+  .guide-demarrage ol, .guide-demarrage ul { padding-left:1.3rem; line-height:1.6; }
+  .guide-demarrage li { margin-bottom:.3rem; }
+
+  /* ===================================================================
+     ACCUEIL GUIDÉ (chantier 2026-09-22, maquette docs/MAQUETTE_VEILLE_
+     PARCOURS_2026-09-22.html validée par Denis à l'écran, bloc par
+     bloc). Principe : « habiller », jamais réécrire -- ces classes
+     n'ajoutent qu'une présentation par-dessus les cartes/details/
+     fonctions déjà existants (mêmes id, même câblage). Voir
+     docs/CHANTIER_VEILLE_ACCUEIL_GUIDE_2026-09-22.md pour l'état
+     d'avancement (quels blocs de la maquette sont déjà habillés ici).
+     =================================================================== */
+
+  .carte-module { display:block; width:100%; text-align:left; background:var(--bg-card,#fff);
+    border:2px solid var(--border-strong); border-radius:16px; padding:1.1rem 1.2rem; margin-bottom:.9rem;
+    cursor:pointer; box-shadow:var(--shadow); font:inherit; }
+  .carte-module.cadre { border-color:var(--accent); }
+  .carte-module.maj { border-color:var(--accent); background:var(--accent-bg); }
+  .carte-module.chiffres { border-color:#7c3aed; }
+  body.dark .carte-module.chiffres { border-color:#d8b4fe; }
+  .carte-module.lexique { border-color:#0f766e; }
+  .carte-module.qfq { border-color:#b45309; }
+  .carte-module.adresses { border-color:var(--action); }
+  .pastille-ver.pv-jamais { background:var(--jamais-bg); color:var(--jamais); }
+  .adr-barre { height:.7rem; border-radius:999px; background:var(--bg-subtle); border:1px solid var(--border); overflow:hidden; }
+  .adr-barre > div { height:100%; width:0; background:var(--accent); transition:width .2s; }
+  /* « Prospection des structures » (consigne 270) : une ligne par structure, avec case, pastilles et texte de la source. */
+  .prosp-fiche { display:flex; gap:.7rem; align-items:flex-start; padding:.7rem 0; border-top:1px solid var(--border); }
+  .prosp-fiche:first-child { border-top:none; }
+  .prosp-fiche input[type=checkbox] { width:1.2rem; height:1.2rem; margin-top:.25rem; flex-shrink:0; }
+  .prosp-fiche .prosp-vide { width:1.2rem; flex-shrink:0; }
+  .prosp-fiche .corps { flex:1; min-width:0; }
+  .prosp-fiche .nom { font-weight:700; color:var(--text-strong); font-size:.95rem; word-break:break-word; }
+  .prosp-fiche .infos { color:var(--text-muted); font-size:.85rem; margin-top:.1rem; }
+  .prosp-fiche .prosp-coord { margin-top:.35rem; font-size:.88rem; line-height:1.5; word-break:break-word; }
+  .prosp-fiche .alertes { margin-top:.3rem; display:flex; flex-wrap:wrap; gap:.3rem; }
+  .prosp-fiche details { margin-top:.35rem; font-size:.84rem; }
+  .prosp-fiche details summary { cursor:pointer; color:var(--text-muted); }
+  .prosp-fiche.decoche { opacity:.6; }
+  /* Une couleur par état (demande de Denis, 15/11/2026) : vert = prête pour le sas, orange = à trancher, violet = à classer à la main, sans cadre = écartée. */
+  .prosp-fiche.f-pret, .prosp-fiche.f-aclasser { border:2px solid var(--ok); border-radius:12px; padding:.7rem .8rem; margin:.5rem 0; background:var(--bg-card); }
+  .prosp-fiche.f-pret { border-color:var(--ok); }
+  .prosp-fiche.f-aclasser { border-color:var(--contenu); }
+  .pastille-ver.pv-classer { background:var(--contenu-bg); color:var(--contenu); }
+  #sasFenetre .p-prosp { background:var(--action-bg); color:var(--action); }
+  .pastille-ver.pv-attention { background:var(--action-bg); color:var(--action); }
+  .btn.f-bleu { border:2px solid var(--action); }
+  button.mt-compteur { font:inherit; text-align:left; cursor:pointer; color:inherit; }
+  button.mt-compteur:disabled { cursor:default; opacity:.55; }
+  button.mt-compteur.vert { color:var(--ok); } button.mt-compteur.ambre { color:var(--warn); } button.mt-compteur.violet { color:var(--contenu); }
+  button.mt-compteur.choisi { outline:3px solid currentColor; outline-offset:2px; }
+  button.mt-compteur small { display:block; font-size:.72rem; font-weight:600; text-decoration:underline; margin-top:.15rem; }
+  .btn.f-vert { border:2px solid var(--ok); } .btn.f-violet { border:2px solid var(--contenu); } .btn.f-orange { border:2px solid var(--warn); }
+  .prosp-trancher { border:2px solid var(--warn); border-radius:12px; padding:.8rem .9rem; margin:.7rem 0; background:var(--bg-card); }
+  .prosp-compare { width:100%; border-collapse:collapse; font-size:.86rem; margin:.4rem 0 .2rem; }
+  .prosp-compare th { text-align:left; color:var(--text-muted); font-weight:600; width:22%; vertical-align:top; padding:.25rem .4rem; }
+  .prosp-compare td { padding:.25rem .4rem; vertical-align:top; border-top:1px solid var(--border); word-break:break-word; }
+  .prosp-compare thead th, .prosp-compare thead td { border-top:none; font-weight:700; color:var(--text-strong); }
+  .prosp-compare td.prosp-diff { background:var(--warn-bg); }
+  .prosp-choix { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; margin-top:.5rem; }
+  .prosp-choix-btn { text-align:left; }
+  .prosp-choix-btn small { display:block; font-weight:400; color:var(--text-muted); font-size:.78rem; }
+  .prosp-rapproche { border-top:1px solid var(--border); margin-top:.4rem; }
+  .prosp-rapproche:first-of-type { border-top:none; }
+  .prosp-form { border:1px dashed var(--border-strong); border-radius:10px; padding:.6rem .7rem; margin-top:.6rem; background:var(--bg-subtle); }
+  .prosp-raisons { display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0; }
+  .prosp-raisons button { font:inherit; font-size:.84rem; border-radius:999px; padding:.25rem .8rem; border:1px solid var(--border-strong); background:var(--bg-card); color:var(--text-strong); cursor:pointer; font-weight:600; }
+  .prosp-raisons button.actif { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
+  .prosp-form input[type=text] { font:inherit; width:100%; padding:.4rem .6rem; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-card); color:var(--text); }
+  .btn.prosp-discret { background:none; border-style:dashed; color:var(--text-muted); }
+  @media (max-width:520px) { .prosp-choix { grid-template-columns:1fr; } }
+  .adr-famille { display:flex; gap:.7rem; align-items:flex-start; padding:.55rem 0; border-bottom:1px solid var(--border); }
+  .adr-famille:last-child { border-bottom:0; }
+  .adr-famille input { width:auto; margin-top:.35rem; }
+  .adr-ligne { border:1px solid var(--border); border-radius:10px; padding:.7rem .9rem; margin-bottom:.6rem; background:var(--bg-card); }
+  .adr-ligne.gardee { background:var(--bg-subtle); }
+  .adr-adr { font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-size:.8rem; word-break:break-all; color:var(--text-muted); margin-top:.3rem; }
+  .adr-ou { font-size:.85rem; margin:.25rem 0; }
+  .adr-saisie { margin-top:.5rem; }
+  .btn.adr-petit { padding:.3rem .7rem; font-size:.85rem; }
+  .btn.adr-petit.actif { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
+  body.dark .carte-module.qfq { border-color:#fcd34d; }
+  body.dark .carte-module.lexique { border-color:#7ee8dc; }
+  .carte-module .entete { display:flex; align-items:center; gap:.6rem; margin-bottom:.3rem; }
+  .carte-module .icone { font-size:1.6rem; }
+  .carte-module .titre { font-size:1.05rem; font-weight:800; color:var(--text-strong); }
+  .carte-module .desc { color:var(--text-muted); font-size:.88rem; margin:.2rem 0 .6rem; }
+
+  .badge-accueil { display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; font-weight:700;
+    border-radius:999px; padding:.25rem .65rem; }
+  .badge-accueil.a-faire { background:var(--warn-bg); color:var(--warn); }
+  .badge-accueil.a-jour { background:var(--ok-bg); color:var(--ok); }
+
+  /* Écran « À faire maintenant » (accueil guidé). Les couleurs viennent des variables communes : le mode sombre est déjà prévu. Le mot porte l'information, jamais la couleur seule. */
+  .afm-haut { display:flex; justify-content:space-between; align-items:flex-start; gap:.8rem; flex-wrap:wrap; }
+  .afm-jauge { display:flex; gap:4px; margin:.7rem 0 .2rem; }
+  .afm-jauge i { flex:1; height:12px; border-radius:3px; background:var(--bg-subtle); border:1px solid var(--border); display:block; }
+  .afm-jauge i.ok { background:var(--ok); border-color:var(--ok); }
+  .afm-jauge i.bientot { background:var(--warn); border-color:var(--warn); }
+  .afm-jauge i.retard { background:var(--alert); border-color:var(--alert); }
+  .afm-legende { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.8rem; color:var(--text-muted); }
+  .afm-pt { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:.3rem; vertical-align:-1px; }
+  .afm-pt.ok { background:var(--ok); } .afm-pt.bientot { background:var(--warn); } .afm-pt.retard { background:var(--alert); }
+  .afm-suivant { background:var(--accent-bg); border:2px solid var(--accent); border-radius:14px; padding:1rem 1.1rem; margin:.9rem 0; }
+  .afm-etiq { font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); }
+  .afm-grand { font-size:1.2rem; font-weight:800; color:var(--text-strong); margin:.15rem 0; }
+  .afm-ligne { display:flex; align-items:flex-start; }
+  .afm-grosse-ico { font-size:2rem; line-height:1; margin-right:.7rem; }
+  .afm-h3 { font-size:.95rem; font-weight:800; margin:1.2rem 0 .3rem; color:var(--text-strong); }
+  .afm-tache { display:flex; align-items:center; gap:.8rem; background:var(--bg-card,#fff); border:1px solid var(--border); border-radius:12px; padding:.65rem .9rem; margin:.4rem 0; }
+  .afm-ico { font-size:1.4rem; width:2rem; text-align:center; flex-shrink:0; }
+  .afm-corps { flex:1; min-width:0; }
+  .afm-titre { font-weight:700; color:var(--text-strong); }
+  .afm-etat { display:inline-block; font-size:.76rem; border-radius:999px; padding:0 .55rem; margin-left:.3rem; font-weight:700; }
+  .afm-etat.retard { background:var(--alert-bg); color:var(--alert); }
+  .afm-etat.bientot { background:var(--warn-bg); color:var(--warn); }
+  .afm-etat.ok { background:var(--ok-bg); color:var(--ok); }
+  .afm-puce { display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--border-strong); background:var(--bg-card,#fff); color:var(--text); border-radius:999px; padding:.35rem .9rem; font:inherit; font-size:.9rem; cursor:pointer; }
+  .afm-reglages { background:var(--bg-card,#fff); border:1px solid var(--border-strong); border-radius:12px; padding:.8rem 1rem; margin:.7rem 0; }
+  .afm-reg { display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; border-bottom:1px solid var(--border); padding:.4rem 0; font-size:.9rem; }
+  .afm-reg label { display:flex; align-items:center; gap:.4rem; }
+  .afm-reg input[type=checkbox] { width:auto; }
+
+  /* Le guide en 4 gestes : la barre et la navigation sont posées dans la carte réelle ; .g-hors cache ce qui n'est pas du geste en cours. */
+  .g-hors { display:none !important; }
+  .g-hors.reponse-ouverte { display:block !important; }
+  /* Carnet du balayage : une ligne par message */
+  .bal-ligne { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; margin:.4rem 0; padding:.6rem .8rem; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-card); }
+  .bal-ligne.courant { border:2px solid var(--accent); }
+  .bal-rond { display:flex; align-items:center; justify-content:center; flex:none; width:1.9rem; height:1.9rem; border-radius:50%; border:2px solid var(--border-strong); font-weight:800; }
+  .bal-ligne.fait .bal-rond { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .bal-ligne.partiel .bal-rond { border-color:var(--warn); color:var(--warn); }
+  .bal-titre { flex:1 1 14rem; min-width:12rem; }
+  .bal-etat { font-size:.9rem; color:var(--text-muted); }
+  .bal-barre { height:.55rem; border-radius:.3rem; background:var(--border); margin:.3rem 0 .2rem; }
+  .bal-barre > div { height:100%; border-radius:.3rem; background:var(--accent); }   /* « Voir la réponse collée » montre la case même quand le geste 3 est caché */
+  .guide-barre { background:var(--accent-bg); border:2px solid var(--accent); border-radius:14px; padding:.8rem 1rem; margin:.6rem 0 1rem; }
+  .guide-etapes { display:flex; gap:.4rem; margin:.2rem 0 .6rem; }
+  .guide-e { flex:1; text-align:center; font-size:.8rem; color:var(--text-muted); }
+  .guide-rond { display:flex; align-items:center; justify-content:center; width:2rem; height:2rem; margin:0 auto .2rem; border-radius:50%; border:2px solid var(--border-strong); background:var(--bg-card,#fff); font-weight:800; }
+  .guide-e.fait .guide-rond { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .guide-e.courant .guide-rond { border-color:var(--accent); color:var(--accent); }
+  .guide-e.courant { color:var(--text); font-weight:700; }
+  .guide-barre h2 { margin:.2rem 0; }
+  .guide-expl { background:var(--bg-card,#fff); border-radius:8px; padding:.5rem .8rem; font-size:.92rem; margin:.5rem 0; }
+  .guide-perdu { margin:.4rem 0 0; font-size:.9rem; }
+  .guide-perdu summary { cursor:pointer; color:var(--accent); font-weight:600; }
+  .guide-perdu div { background:var(--bg-card,#fff); border:1px dashed var(--border-strong); border-radius:8px; padding:.5rem .8rem; margin-top:.3rem; }
+  .guide-nav { margin:1rem 0 .4rem; }
+  .guide-nav label { display:flex; align-items:center; gap:.5rem; margin:.4rem 0; }
+  .guide-nav input[type=checkbox] { width:auto; }
+  .afm-niv label { display:block; background:var(--bg-card,#fff); border:1px solid var(--border); border-radius:8px; padding:.5rem .7rem; margin:.3rem 0; cursor:pointer; }
+  .afm-niv input { width:auto; margin-right:.5rem; }
+  .afm-lot { background:var(--bg-card,#fff); border:1px solid var(--border-strong); border-radius:14px; padding:.8rem 1rem; margin:.8rem 0; }
+  .afm-att-carte { background:var(--bg-card,#fff); border:1px solid var(--border-strong); border-radius:14px; padding:.8rem 1rem; margin:.6rem 0; }
+  .afm-apercu { border:1px dashed var(--border-strong); border-radius:10px; padding:.55rem .8rem; margin:.5rem 0; background:var(--bg-soft,transparent); }
+  .afm-apercu-etiq { font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); }
+  details.afm-modules > summary { cursor:pointer; font-weight:800; color:var(--text-strong); margin:1.4rem 0 .7rem; }
+
+  .entete-module-guide { display:flex; align-items:center; gap:.6rem; margin-bottom:.2rem; }
+  .entete-module-guide .pastille { width:2.2rem; height:2.2rem; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-size:1.15rem; flex-shrink:0; background:var(--accent-bg); color:var(--accent); }
+  .entete-module-guide .pastille.chiffres { background:#efe6fd; color:#6b21a8; }
+  body.dark .entete-module-guide .pastille.chiffres { background:#2e1a4d; color:#d8b4fe; }
+  .entete-module-guide .pastille.lexique { background:#e2f5f3; color:#0f5f58; }
+  body.dark .entete-module-guide .pastille.lexique { background:#0f2e2b; color:#7ee8dc; }
+
+  .groupe-frequence { margin:1.1rem 0; }
+  .etiquette-frequence { display:inline-block; font-size:.72rem; font-weight:800; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--text-muted); border-bottom:2px solid var(--border-strong);
+    padding-bottom:.25rem; margin-bottom:.55rem; }
+  .carte-tache { display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+    background:var(--bg-card,#fff); border:1px solid var(--border); border-radius:12px; padding:.75rem .95rem;
+    margin-bottom:.55rem; cursor:pointer; box-shadow:0 2px 8px rgba(20,35,60,.05); }
+  .carte-tache .titre-tache { font-weight:700; color:var(--text-strong); font-size:.95rem; }
+  .carte-tache .sous-tache { color:var(--text-muted); font-size:.82rem; margin-top:.1rem; }
+  .carte-tache .fleche { color:var(--text-muted); font-size:1.1rem; flex-shrink:0; }
+  .etat-tache { font-size:.76rem; font-weight:700; border-radius:999px; padding:.2rem .6rem; white-space:nowrap; }
+  .etat-tache.du { background:var(--warn-bg); color:var(--warn); }
+  .etat-tache.fait { background:var(--ok-bg); color:var(--ok); }
+  /* Le test des adresses du mois : trois groupes colorés (rouge, orange, vert), un bouton par couleur avec sa phrase. */
+  .etat-tache.mt-rouge { background:var(--alert-bg); color:var(--alert); }
+  .mt-titre { font-size:1rem; margin:1.1rem 0 .4rem; color:var(--text-strong); display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+  .mt-compteurs { display:flex; gap:.6rem; flex-wrap:wrap; margin:.7rem 0 .3rem; }
+  .mt-compteur { flex:1; min-width:140px; border-radius:var(--radius); padding:.45rem .8rem; border:1px solid var(--border); background:var(--bg-subtle); font-size:.9rem; }
+  .mt-compteur b { font-size:1.4rem; display:block; line-height:1.1; }
+  .mt-compteur.rouge { background:var(--alert-bg); border-color:var(--alert); color:var(--alert); }
+  .mt-compteur.ambre { background:var(--warn-bg); border-color:var(--warn); color:var(--warn); }
+  .mt-compteur.vert { background:var(--ok-bg); border-color:var(--ok); color:var(--ok); }
+  .mt-barre { height:8px; border-radius:99px; background:var(--bg-subtle); overflow:hidden; margin:.4rem 0 .2rem; }
+  .mt-barre i { display:block; height:100%; background:var(--ok); }
+  .mt-legende { display:flex; gap:1rem; flex-wrap:wrap; font-size:.82rem; color:var(--text-muted); margin:.5rem 0 0; }
+  .mt-legende span::before { content:""; display:inline-block; width:.8rem; height:.8rem; border-radius:3px; margin-right:.35rem; vertical-align:-1px; }
+  .mt-legende .r::before { background:var(--alert); } .mt-legende .a::before { background:var(--warn); } .mt-legende .v::before { background:var(--ok); } .mt-legende .c::before { background:var(--contenu); }
+  .mt-compteur.violet { background:var(--contenu-bg); border-color:var(--contenu); color:var(--contenu); }
+  .mt-fiche.violet { border-left-color:var(--contenu); }
+  .etat-tache.mt-violet { background:var(--contenu-bg); color:var(--contenu); }
+  .btn.mt-cote { border:2px solid var(--contenu); color:var(--contenu); background:var(--bg-card); }
+  .btn.mt-cote-plein { background:var(--contenu); border-color:var(--contenu); color:var(--contenu-texte); }
+  .mt-barre-marques { position:sticky; top:0; z-index:5; display:flex; gap:.8rem; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:.5rem 0; padding:.6rem .8rem; border-radius:var(--radius); background:var(--contenu-bg); border:2px solid var(--contenu); }
+  .mt-occupe { margin-top:.5rem; }
+  .mt-actions.mt-deux { grid-template-columns:1fr 1fr; } .mt-actions.mt-quatre { grid-template-columns:1fr 1fr; }
+  .mt-fiche { border:1px solid var(--border); border-left-width:6px; border-radius:var(--radius); background:var(--bg-card); padding:.6rem .8rem; margin:.45rem 0; }
+  .mt-fiche.rouge { border-left-color:var(--alert); } .mt-fiche.ambre { border-left-color:var(--warn); } .mt-fiche.vert { border-left-color:var(--ok); padding:.4rem .8rem; }
+  .mt-ligne { display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap; margin:.15rem 0; }
+  .mt-etiq { color:var(--text-muted); font-size:.82rem; min-width:8rem; }
+  .mt-registre, .mt-fin { margin-left:auto; color:var(--text-muted); font-size:.82rem; }
+  .mt-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin-top:.5rem; padding-top:.5rem; border-top:1px dashed var(--border-strong); }
+  .mt-actions.mt-une { grid-template-columns:1fr 2fr; }
+  .mt-action { display:flex; flex-direction:column; gap:.25rem; align-items:flex-start; }
+  .mt-action .btn { width:100%; }
+  .btn.neutre { background:var(--bg-subtle); }
+  .btn.mt-garder { border:2px solid var(--ok); color:var(--ok); background:var(--bg-card); }
+  a.btn { text-decoration:none; display:inline-block; }
+  .mt-fiche .mini, .mt-confirmer .mini { font-size:.82rem; color:var(--text-muted); }
+  .mt-confirmer { margin-top:.5rem; padding:.6rem .8rem; border-radius:var(--radius); background:var(--accent-bg); border:2px solid var(--accent); }
+  .mt-rangee { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.5rem; }
+  @media (max-width:720px) { .mt-actions, .mt-actions.mt-une, .mt-actions.mt-deux, .mt-actions.mt-quatre { grid-template-columns:1fr; } .mt-etiq { min-width:0; } }
+  .etat-tache.a-venir { background:var(--bg-subtle); color:var(--text-muted); }
+
+  /* Date de dernière vérification / de signalement, code couleur (demande Denis 2026-09-22) : le mot
+     porte l'info, jamais la couleur seule (daltonisme). */
+  .date-verif { display:block; font-size:.72rem; font-weight:600; margin-top:.2rem; }
+  .date-verif.frais { color:var(--ok); }
+  .date-verif.tiede { color:var(--warn); }
+  .date-verif.perime { color:var(--alert); }
+  .date-verif.jamais { color:var(--text-muted); font-weight:400; font-style:italic; }
+
+  .fil-etapes { display:flex; align-items:center; gap:.35rem; margin:.2rem 0 1.1rem; flex-wrap:wrap; }
+  .fil-etapes .point { width:1.9rem; height:1.9rem; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-size:.82rem; font-weight:800; background:var(--bg-subtle);
+    color:var(--text-muted); border:2px solid var(--border-strong); flex-shrink:0; }
+  .fil-etapes .point.faite { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .fil-etapes .point.actif { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .fil-etapes .trait { flex:1; min-width:.6rem; height:2px; background:var(--border-strong); }
+  .fil-etapes .trait.faite { background:var(--ok); }
+
+  .bloc-destinataire { display:flex; align-items:center; gap:.6rem; background:var(--accent-bg);
+    border:1px solid var(--accent); border-radius:10px; padding:.6rem .8rem; margin:.8rem 0; font-size:.88rem; }
+  .bloc-destinataire strong { color:var(--accent); }
+  /* Navigation entre les 6 cartes de "Créer ou compléter une fiche" (bug attrapé par Denis, 2026-09-22 :
+     la carte 1 disait "revenez à l'étape 2" sans aucun moyen d'y aller -- le focus n'isolait qu'UNE
+     carte, sans jamais construire les boutons pour passer a la suivante ou revenir a la precedente). */
+  .lien-etape-precedente { background:none; border:none; color:var(--text-muted); font:inherit;
+    font-weight:600; cursor:pointer; padding:.3rem 0; margin-bottom:.6rem; display:block; }
+  .lien-etape-precedente:hover { color:var(--text-strong); }
+  .bloc-retour { display:flex; align-items:center; gap:.6rem; background:var(--bg-subtle);
+    border:1px dashed var(--border-strong); border-radius:10px; padding:.55rem .8rem; margin:.6rem 0 0; font-size:.85rem; color:var(--text-muted); }
+  .bloc-claude { display:flex; align-items:center; gap:.6rem; background:var(--alert-bg);
+    border:2px solid var(--alert); border-radius:10px; padding:.65rem .85rem; margin:.8rem 0; font-size:.88rem; }
+  .bloc-claude strong { color:var(--alert); }
+  .etiquette-claude { display:inline-flex; align-items:center; gap:.35rem; font-size:.74rem; font-weight:800;
+    text-transform:uppercase; letter-spacing:.04em; background:var(--alert); color:#fff; border-radius:999px;
+    padding:.2rem .6rem; margin-bottom:.5rem; }
+
+  /* Mode focus : #outilClassique (tout l'outil d'avant, inchangé, voir plus bas dans le HTML) est
+     masqué par défaut derrière le nouvel accueil guidé -- jamais réécrit, juste habillé (retour Denis,
+     2026-09-22 : "trop de prompts visibles à la fois"). entrerFocus()/quitterFocus()/voirClassique()
+     (script en bas de page) pilotent l'affichage : jamais de logique dupliquée, les cartes/details
+     d'origine gardent leur id et leur câblage exacts. Second niveau, une fois #outilClassique visible
+     pour une étape précise : n'affiche que le groupe-module puis la carte/details marqués .focus-actif
+     par JS, masque leurs frères et sœurs directs (jamais par profondeur, pour rester fiable quelle que
+     soit l'imbrication réelle). */
+  #outilClassique { display:none; }
+  #outilClassique.visible { display:block; }
+  body.focus-guide .mode-bar,
+  body.focus-guide .guide-demarrage,
+  body.focus-guide #detImportManuel,
+  body.focus-guide #groupeReglages,
+  body.focus-guide #outilClassique > h2.section-veille { display:none !important; }
+  body.focus-guide #detImportManuel.focus-actif { display:block !important; }
+  body.focus-guide .groupe-module { display:none !important; }
+  body.focus-guide .groupe-module.focus-actif { display:block !important; }
+  /* Masque TOUT enfant direct qui n'est pas l'element vise -- generique plutot qu'une liste de
+     types (carte/details/panneau/h2/titre/texte d'intro...), pour ne jamais laisser passer un type
+     de contenu oublie (bug attrape avec le paragraphe d'intro de "Comprendre les chiffres"). */
+  body.focus-guide .groupe-module.focus-actif > :not(.focus-actif) { display:none !important; }
+  body.focus-guide .groupe-module.focus-actif > .focus-actif { display:block !important; }
+
+  /* Contrôle mensuel : la grille de rayons datée (nouvelle, JS) remplace visuellement le <select>
+     d'origine en mode guidé ; le <select> reste la source de vérité pour assemblerControle(), juste
+     caché. Le mode "cycle" (plusieurs rayons à la suite) reste réservé à la vue classique : décision
+     de Denis le 2026-09-22, un seul rayon à la fois dans le nouveau parcours. */
+  body.focus-guide .bloc-cycle, body.focus-guide .bloc-select-classique { display:none; }
+  body:not(.focus-guide) .choix-rayon-guide { display:none; }
+  .choix-rayon-guide button { text-align:left; background:var(--bg-subtle); border:2px solid var(--border);
+    border-radius:10px; padding:.6rem .7rem; font:inherit; font-weight:600; color:var(--text-strong); cursor:pointer; }
+  .choix-rayon-guide button.selectionne { border-color:var(--accent); background:var(--accent-bg); color:var(--accent); }
+  #sasFenetre .chiffres, #chgFenetre .chiffres { display:flex; gap:.7rem; flex-wrap:wrap; margin:.6rem 0; }
+  #sasFenetre .chiffre, #chgFenetre .chiffre { flex:1 1 9rem; border-radius:var(--radius); padding:.5rem .8rem; text-align:center; }
+  #sasFenetre .chiffre strong, #chgFenetre .chiffre strong { display:block; font-size:1.5rem; line-height:1.1; }
+  #sasFenetre textarea, #chgFenetre textarea { width:100%; min-height:13rem; font:.85rem ui-monospace,Consolas,monospace; background:var(--bg-subtle); color:var(--text); border:1px solid var(--border-strong); border-radius:var(--radius); padding:.6rem; }
+  #sasFenetre .ligne-edit, #chgFenetre .ligne-edit { width:100%; font:.8rem ui-monospace,Consolas,monospace; margin:.3rem 0; }
+  #sasFenetre .pastille, #chgFenetre .pastille { display:inline-block; border-radius:999px; padding:.1rem .6rem; font-size:.78rem; font-weight:600; white-space:nowrap; }
+  #sasFenetre .p-ok, #chgFenetre .p-ok { background:var(--ok-bg); color:var(--ok); } #sasFenetre .p-warn, #chgFenetre .p-warn { background:var(--warn-bg); color:var(--warn); } #sasFenetre .p-alert, #chgFenetre .p-alert { background:var(--alert-bg); color:var(--alert); } #sasFenetre .p-neutre, #chgFenetre .p-neutre { background:var(--bg-subtle); color:var(--text-muted); }
+  #sasFenetre .fiche-sas, #chgFenetre .fiche-sas { border:1px solid var(--border-strong); border-radius:var(--radius); padding:.7rem .9rem; margin:.7rem 0; background:var(--bg-card); }
+  #sasFenetre .fiche-sas.choisie, #chgFenetre .fiche-sas.choisie { background:var(--warn-bg); }
+  #sasFenetre .fiche-sas { position:relative; }
+  #sasFenetre .fiche-sas.etiquetee { padding-top:3.3rem; }
+  #sasFenetre .fiche-sas.e-pret { border:2px solid var(--pret-bord); }
+  #sasFenetre .fiche-sas.e-regard { border:2px solid var(--regard-bord); }
+  #sasFenetre .fiche-sas.e-jamais { border-style:dashed; }
+  #sasFenetre .etiq-prev { position:absolute; top:0; right:0; display:flex; align-items:center; gap:.5rem; max-width:85%; background:var(--bg-card); border-left:2px solid; border-bottom:2px solid; border-bottom-left-radius:var(--radius); border-top-right-radius:calc(var(--radius) - 2px); padding:.3rem .8rem; font-size:.9rem; font-weight:800; line-height:1.2; }
+  #sasFenetre .etiq-prev .etoile { font-size:1.6rem; line-height:1; }
+  #sasFenetre .etiq-prev .raison { font-size:.78rem; font-weight:600; }
+  #sasFenetre .etiq-prev.e-pret { color:var(--pret); border-color:var(--pret-bord); }
+  #sasFenetre .etiq-prev.e-regard { background:var(--regard-bg); color:var(--regard); border-color:var(--regard-bord); }
+  #sasFenetre .etiq-prev.e-jamais { background:var(--jamais-bg); color:var(--jamais); border-color:var(--jamais-bord); }
+  #sasFenetre .sas-etats { display:grid; grid-template-columns:repeat(3, 1fr); gap:.5rem; margin:.4rem 0 .8rem; }
+  #sasFenetre .etat-case { text-align:left; font:inherit; cursor:pointer; background:var(--bg-card); color:var(--text); border:2px solid var(--border-strong); border-left-width:8px; border-radius:8px; padding:.5rem .7rem; }
+  #sasFenetre .etat-case .n { font-size:1.5rem; font-weight:800; line-height:1.1; display:block; } #sasFenetre .etat-case .t { font-weight:700; font-size:.92rem; display:block; } #sasFenetre .etat-case .d { font-size:.78rem; color:var(--text-muted); display:block; }
+  #sasFenetre .etat-case.e-pret { border-left-color:var(--pret-bord); } #sasFenetre .etat-case.e-pret .n, #sasFenetre .etat-case.e-pret .t { color:var(--pret); }
+  #sasFenetre .etat-case.e-regard { border-left-color:var(--regard-bord); } #sasFenetre .etat-case.e-regard .n, #sasFenetre .etat-case.e-regard .t { color:var(--regard); }
+  #sasFenetre .etat-case.e-jamais { border-left-color:var(--jamais-bord); } #sasFenetre .etat-case.e-jamais .n, #sasFenetre .etat-case.e-jamais .t { color:var(--jamais); }
+  #sasFenetre .etat-case.actif { background:var(--bg-subtle); border-color:var(--accent); }
+  @media (max-width:640px) { #sasFenetre .sas-etats { grid-template-columns:1fr; } }
+  #sasFenetre .tab-sas { overflow-x:auto; margin:.6rem 0; }
+  #sasFenetre .tab-sas table { border-collapse:collapse; width:100%; font-size:.82rem; }
+  #sasFenetre .tab-sas th, #sasFenetre .tab-sas td { text-align:left; padding:.3rem .5rem; border-bottom:1px solid var(--border); vertical-align:top; }
+  #sasFenetre .tab-sas th { border-bottom:2px solid var(--border-strong); white-space:nowrap; }
+  #sasFenetre .tab-sas td.prev-pret { color:var(--pret); font-weight:700; } #sasFenetre .tab-sas td.prev-regard { color:var(--regard); font-weight:700; } #sasFenetre .tab-sas td.prev-jamais { color:var(--jamais); }
+  #sasFenetre .note.lot-prev { background:var(--bg-subtle); border-left:6px solid var(--pret-bord); flex-wrap:wrap; align-items:center; }
+  #sasFenetre .note.lot-regard { background:var(--regard-bg); border-left:6px solid var(--regard-bord); color:var(--regard); }
+  #sasFenetre a.btn, #chgFenetre a.btn { display:inline-block; text-decoration:none; }</style>
+<style>  #depotPastille { position:fixed; right:14px; bottom:14px; z-index:900; display:none; }
+  /* Tâches programmées (consigne 233) : tout en bas à gauche, sur la même ligne que « Dépôt » ; affiché seulement quand l'outil est ouvert avec le lanceur. */
+  #tpBouton { position:fixed; left:14px; bottom:14px; z-index:900; display:none; }
+  body { padding-bottom:4.5rem; }   /* la barre du bas (Tâches programmées à gauche, Dépôt à droite) ne cache plus la fin de la page */
+  #tpBouton .tp-badge { display:inline-block; min-width:1.4rem; text-align:center; border-radius:999px; background:var(--alert); color:#fff; font-size:.78rem; font-weight:800; padding:0 .4rem; margin-left:.45rem; }
+  body.dark #tpBouton .tp-badge { color:#2a0d09; }
+  #tpBouton.a-notif { animation:tc-pulse 1.8s ease-out infinite; }
+  @media (prefers-reduced-motion: reduce) { #tpBouton.a-notif { animation:none; } }
+  #tpPanneau { position:fixed; left:14px; bottom:62px; z-index:901; width:min(560px, calc(100vw - 28px)); max-height:80vh; overflow:auto; display:none;
+    background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:12px; box-shadow:var(--shadow); padding:.9rem 1rem; }
+  #tpPanneau .tp-entete { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+  #tpPanneau h2 { margin:.2rem 0 .3rem; }
+  .carte-tp { border:1px solid var(--border); border-left:6px solid var(--border-strong); border-radius:10px; padding:.7rem .85rem; margin:.6rem 0; background:var(--bg-card); }
+  .carte-tp.afaire { border-left-color:var(--warn); background:var(--warn-bg); }
+  .carte-tp.retard { border-left-color:var(--alert); background:var(--alert-bg); }
+  .carte-tp.faite { border-left-color:var(--ok); background:var(--bg-subtle); }
+  .carte-tp .tp-tete { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+  .carte-tp .tp-tete strong { flex:1 1 14rem; }
+  .carte-tp dl { margin:.4rem 0; font-size:.86rem; display:grid; grid-template-columns:8.5rem 1fr; gap:.2rem .6rem; }
+  .carte-tp dt { color:var(--text-muted); font-weight:700; }
+  .carte-tp dd { margin:0; }
+  .tp-past { display:inline-block; border-radius:999px; padding:.1rem .65rem; font-size:.78rem; font-weight:700; white-space:nowrap; background:var(--bg-subtle); color:var(--text-muted); }
+  .tp-past.tp-ok { background:var(--ok-bg); color:var(--ok); } .tp-past.tp-warn { background:var(--warn-bg); color:var(--warn); } .tp-past.tp-alert { background:var(--alert-bg); color:var(--alert); } .tp-past.tp-info { background:var(--accent-bg); color:var(--accent); }
+  .tp-zone { background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.55rem .7rem; margin:.5rem 0; }
+  .tp-zone pre { white-space:pre-wrap; font:inherit; font-size:.82rem; margin:.3rem 0; max-height:16rem; overflow:auto; background:var(--bg-card); border:1px solid var(--border); border-radius:6px; padding:.5rem; }
+  .tp-rub { margin:.1rem 0 0; padding-left:1.1rem; }
+  .tp-zone label { font-size:.82rem; font-weight:700; display:block; margin:.5rem 0 .15rem; }
+  .tp-zone input[type=text], .tp-zone input[type=date], .tp-zone textarea { width:100%; max-width:none; }
+  .tp-zone textarea { min-height:5.5rem; resize:vertical; }
+  @media (max-width:640px) { .carte-tp dl { grid-template-columns:1fr; } }
+  #depotPanneau { position:fixed; right:14px; bottom:62px; z-index:901; width:min(460px, calc(100vw - 28px)); max-height:78vh; overflow:auto; display:none;
+    background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:12px; box-shadow:var(--shadow); padding:.9rem 1rem; }
+  #depotPanneau h2 { margin:.2rem 0 .4rem; }
+  #depotPanneau .sep { border-top:1px solid var(--border); margin:.9rem 0 .5rem; }
+  #depotPanneau ul { margin:.3rem 0; padding-left:1.1rem; font-size:.84rem; }
+  #depotPanneau li { margin:.15rem 0; word-break:break-all; }
+  #depotPanneau .retirer { border:0; background:none; color:var(--alert); cursor:pointer; font-weight:700; padding:0 .3rem; }
+  #depotPanneau .mini { font-size:.8rem; color:var(--text-muted); }
+  #depotPanneau input[type=text] { max-width:11rem; }
+  #depotPanneau #ghConfigBloc input[type=text], #depotPanneau #ghConfigBloc input[type=password] { max-width:none; }
+  /* Le jeton est un champ texte masqué par la mise en forme (pas un champ « mot de passe ») : le navigateur ne propose plus d'enregistrer un mot de passe (consigne 135.8). */
+  .champ-masque { -webkit-text-security:disc; text-security:disc; }
+  .code.prompt-replie:not(.prompt-ouvert) { display:none !important; }
+  /* Apres une lecture reussie, le grand cadre de la reponse se replie (il n'a plus d'utilite) ; vide, il reapparait tout seul. */
+  textarea.reponse-repliee:not(:placeholder-shown):not(.reponse-ouverte) { display:none !important; }
+  textarea.reponse-repliee:placeholder-shown + .reponse-statut { display:none; }
+  .reponse-statut { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0; padding:.55rem .75rem; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-card); }
+  .voir-prompt { margin:.2rem 0 .5rem; }
+  .lecture-auto-note { margin:.4rem 0; }
+  #chgFenetre .fiche-chg { position:relative; border:1px solid var(--border-strong); border-radius:var(--radius); padding:.7rem 6.5rem .7rem .9rem; margin:.7rem 0; background:var(--bg-card); border-left-width:6px; }
+  #chgFenetre .fiche-chg.o-mois { border-left-color:var(--o-mois); } #chgFenetre .fiche-chg.o-trim { border-left-color:var(--o-trim); } #chgFenetre .fiche-chg.o-rep { border-left-color:var(--o-rep); }
+  #chgFenetre .fiche-chg.o-fc-maj { border-left-color:var(--o-fc-maj); } #chgFenetre .fiche-chg.o-fc-nouv { border-left-color:var(--o-fc-nouv); } #chgFenetre .fiche-chg.o-fc-ret { border-left-color:var(--o-fc-ret); } #chgFenetre .fiche-chg.o-fc-brut { border-left-color:var(--o-fc-brut); }
+  #chgFenetre .p-fc-maj { background:var(--o-fc-maj); color:#fff; } #chgFenetre .p-fc-nouv { background:var(--o-fc-nouv); color:#fff; } #chgFenetre .p-fc-ret { background:var(--o-fc-ret); color:#fff; } #chgFenetre .p-fc-brut { background:var(--o-fc-brut); color:#fff; }
+  body.dark #chgFenetre .p-fc-maj, body.dark #chgFenetre .p-fc-nouv, body.dark #chgFenetre .p-fc-ret, body.dark #chgFenetre .p-fc-brut { color:#10151b; }
+  #vueMenuMajGuide .fc-titre { margin:1rem 0 .3rem; font-size:1rem; } #vueMenuMajGuide .fc-table { width:100%; border-collapse:collapse; } #vueMenuMajGuide .fc-table td { padding:.45rem .3rem; border-top:1px solid var(--border); vertical-align:top; } #vueMenuMajGuide .fc-lecture { margin:.3rem 0 .6rem 1.2rem; padding:0; } #vueMenuMajGuide .fc-lecture li { margin:.25rem 0; }
+  #vueMenuMajGuide #majFcCollage { width:100%; box-sizing:border-box; }
+  #chgFenetre .fc-titre { margin:1rem 0 .2rem; font-size:1rem; } #chgFenetre .fc-par { margin:.3rem 0; } #chgFenetre .fc-val { white-space:pre-wrap; }
+  #chgFenetre .fc-brut { white-space:pre-wrap; background:var(--bg-subtle); border:1px solid var(--border); border-radius:6px; padding:.5rem .6rem; max-height:14rem; overflow:auto; font-size:.85rem; }
+  #chgFenetre .p-o-mois { background:var(--o-mois); color:#fff; } #chgFenetre .p-o-trim { background:var(--o-trim); color:#fff; } #chgFenetre .p-o-rep { background:var(--o-rep); color:#fff; }
+  body.dark #chgFenetre .p-o-mois, body.dark #chgFenetre .p-o-trim, body.dark #chgFenetre .p-o-rep { color:#10151b; }
+  #chgFenetre .badge-prev { position:absolute; top:.6rem; right:.7rem; font-weight:800; font-size:.85rem; background:var(--prev-bg); color:var(--prev); border:2px solid var(--prev-bord); border-radius:6px; padding:.15rem .5rem; }
+  #chgFenetre .badge-averifier { position:absolute; top:.6rem; right:.7rem; font-size:.8rem; color:var(--text-muted); border:1px dashed var(--border-strong); border-radius:6px; padding:.15rem .5rem; }
+  #chgFenetre .chg-del { background:var(--alert-bg); color:var(--alert); text-decoration:line-through; padding:0 .2rem; border-radius:3px; }
+  #chgFenetre .chg-ins { background:var(--ok-bg); color:var(--ok); font-weight:700; text-decoration:none; padding:0 .2rem; border-radius:3px; }
+  /* Le haut de la fenêtre « À valider » reste visible quand on descend : titre et bouton Fermer, puis nombres, filtres et « C'est bon pour les pré-vérifiés ». */
+  #liensFenetre .fen-collant-titre, #terrFenetre .fen-collant-titre, #sasFenetre .fen-collant-titre, #chgFenetre .fen-collant-titre, #ficFenetre .fen-collant-titre, #lexFenetre .fen-collant-titre { position:sticky; top:-.9rem; z-index:6; display:flex; justify-content:space-between; align-items:center; gap:1rem; height:3.4rem; box-sizing:border-box; margin:-.9rem -1.1rem 0; padding:0 1.1rem; background:var(--bg-card); }
+  #liensFenetre .fen-collant-titre h2, #terrFenetre .fen-collant-titre h2, #sasFenetre .fen-collant-titre h2, #chgFenetre .fen-collant-titre h2, #ficFenetre .fen-collant-titre h2, #lexFenetre .fen-collant-titre h2 { margin:0; }
+  #liensFenetre .fen-collant-bande, #terrFenetre .fen-collant-bande, #sasFenetre .fen-collant-bande, #chgFenetre .fen-collant-bande, #ficFenetre .fen-collant-bande, #lexFenetre .fen-collant-bande { position:sticky; top:2.5rem; z-index:5; margin-left:-1.1rem; margin-right:-1.1rem; padding:.3rem 1.1rem .5rem; background:var(--bg-card); border-bottom:1px solid var(--border-strong); }
+  #chgFenetre .chg-collant-bande { position:sticky; top:2.5rem; z-index:5; margin:0 -1.1rem; padding:.1rem 1.1rem .5rem; background:var(--bg-card); border-bottom:1px solid var(--border-strong); }
+  #chgFenetre .chg-collant-bande .filtres-chg { margin:.3rem 0; } #chgFenetre .chg-collant-bande .barre { margin:.2rem 0; }
+  #chgFenetre .legende-chg { display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; font-size:.82rem; color:var(--text-muted); margin:.5rem 0; }
+  #chgFenetre .filtres-chg { display:flex; flex-wrap:wrap; gap:.6rem; margin:.5rem 0; } #chgFenetre .filtres-chg label { display:block; font-size:.8rem; color:var(--text-muted); }
+  #vueMenuMajGuide .tete-maj { display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap; }
+  #vueMenuMajGuide .groupe-maj { font-weight:700; margin:1.1rem 0 .1rem; }
+  #chgFenetre .fiche-chg.choisie { background:var(--warn-bg); }
+  #chgFenetre .pastille { display:inline-block; border-radius:999px; padding:.1rem .6rem; font-size:.78rem; font-weight:600; white-space:nowrap; }
+  #chgFenetre .p-neutre { background:var(--bg-subtle); color:var(--text-muted); } #chgFenetre .p-warn { background:var(--warn-bg); color:var(--warn); } #chgFenetre .p-ok { background:var(--ok-bg); color:var(--ok); }
+  #chgFenetre .chg-champ { display:flex; flex-wrap:wrap; gap:.3rem .8rem; align-items:flex-start; border-top:1px solid var(--border); padding:.35rem 0; font-size:.88rem; }
+  #chgFenetre .chg-champ > label { flex:0 0 11rem; color:var(--text-muted); padding-top:.25rem; }
+  #chgFenetre .chg-champ > .valeur { flex:1 1 18rem; min-width:0; }
+  #chgFenetre .chg-champ input[type=text], #chgFenetre .chg-champ textarea { width:100%; font:inherit; background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; padding:.3rem .5rem; }
+  #chgFenetre .chg-champ textarea { min-height:4.5rem; }
+  #chgFenetre .chg-texte { margin-top:.5rem; padding:.5rem .6rem; border:1px dashed var(--border-strong); border-radius:8px; }
+  #chgFenetre .chg-texte details { margin-top:.4rem; }
+  #chgFenetre .chg-comp { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.5rem; margin:.4rem 0; }
+  #chgFenetre .chg-comp > div { border:1px solid var(--border); border-radius:6px; padding:.35rem .5rem; }
+  #chgFenetre .chg-comp pre { white-space:pre-wrap; margin:.2rem 0 0; font:inherit; font-size:.84rem; }
+  #chgFenetre .chg-champ .attendu { border:2px solid var(--warn); }
+  #chgFenetre .chg-apercu { background:var(--bg-subtle); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:.6rem .8rem; margin:.5rem 0; font-size:.92rem; }
+  #chgFenetre .chg-apercu .t { font-weight:700; margin-bottom:.3rem; }
+  #chgFenetre .chg-apercu .quoi { border-left:3px solid var(--accent); background:var(--bg-card); padding:.3rem .6rem; margin:.4rem 0; }
+  #chgFenetre .chg-apercu .puce { display:inline-block; border:1px solid var(--border-strong); border-radius:.6rem; padding:.05rem .55rem; font-size:.8rem; font-weight:600; margin:.1rem .25rem .1rem 0; background:var(--bg-card); color:var(--text-muted); }
+  #chgFenetre .chg-apercu .puce.v { background:var(--ok-bg); color:var(--ok); border-color:var(--ok); } #chgFenetre .chg-apercu .puce.a { background:var(--warn-bg); color:var(--warn); border-color:var(--warn); }
+  #chgFenetre details.chg-publie { margin:.4rem 0; } #chgFenetre details.chg-publie pre { white-space:pre-wrap; font:.8rem ui-monospace,Consolas,monospace; background:var(--bg-subtle); padding:.5rem .7rem; border-radius:6px; }
+  #chgFenetre .chg-verif { border-top:1px solid var(--border); margin-top:.6rem; padding-top:.5rem; }
+  #chgFenetre .chg-verif textarea { width:100%; min-height:6rem; font:.82rem ui-monospace,Consolas,monospace; background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; padding:.4rem .6rem; }
+  #chgFenetre .chg-verif summary { cursor:pointer; font-weight:600; margin:.3rem 0; }
+  #chgFenetre .chg-source { display:block; margin:.5rem 0; font-weight:600; }
+  #chgFenetre .fc-source { margin:.5rem 0; padding:.5rem .6rem; border:1px solid var(--border); border-radius:6px; background:var(--bg-subtle); overflow-wrap:anywhere; }
+  #chgFenetre .fc-src-ajout label.mini { display:block; margin:.3rem 0; }
+  #chgFenetre .fc-src-ajout input[type=text], #chgFenetre .fc-src-ajout select { width:100%; max-width:none; }
+  #chgFenetre .fc-src-manuel { margin:.5rem 0; }
+  #chgFenetre .chg-sansobjet { display:inline-block; margin:.3rem 0; font-size:.88rem; }
+  #chgFenetre .chg-prop td.garder { width:4rem; text-align:center; } #chgFenetre .chg-prop tr.refuse td { background:var(--warn-bg); }
+  #chgFenetre .chg-pb { color:var(--warn); font-weight:600; font-size:.86rem; margin:.4rem 0 0; }
+  #chgFenetre a.btn { display:inline-block; text-decoration:none; }
+  #liensFenetre, #terrFenetre, #sasFenetre , #chgFenetre , #ficFenetre , #lexFenetre { position:fixed; inset:2vh 2vw; z-index:950; display:none; background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:12px; box-shadow:var(--shadow); overflow:auto; padding:.9rem 1.1rem 5rem; }
+  #liensFenetre h2, #terrFenetre h2, #sasFenetre h2, #chgFenetre h2, #ficFenetre h2, #lexFenetre h2 { margin:.1rem 0 .3rem; }
+  #liensFenetre .barre, #terrFenetre .barre, #sasFenetre .barre, #chgFenetre .barre, #ficFenetre .barre, #lexFenetre .barre { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0; }
+  #liensFenetre .barre > *, #terrFenetre .barre > *, #sasFenetre .barre > *, #chgFenetre .barre > *, #ficFenetre .barre > *, #lexFenetre .barre > * { flex:0 1 auto; }
+  #liensFenetre input[type=text], #liensFenetre select, #terrFenetre input[type=text], #sasFenetre input[type=text], #chgFenetre input[type=text], #ficFenetre input[type=text], #lexFenetre input[type=text], #terrFenetre select, #sasFenetre select, #chgFenetre select, #ficFenetre select, #lexFenetre select { width:auto; min-width:9rem; max-width:100%; }
+  #liensFenetre table, #terrFenetre table, #sasFenetre table, #chgFenetre table, #ficFenetre table, #lexFenetre table { width:100%; border-collapse:collapse; font-size:.86rem; }
+  #liensFenetre th, #terrFenetre th, #sasFenetre th, #chgFenetre th, #ficFenetre th, #lexFenetre th { text-align:left; color:var(--text-muted); font-weight:600; padding:.3rem .4rem; border-bottom:1px solid var(--border-strong); position:sticky; top:0; background:var(--bg-card); }
+  #liensFenetre td, #terrFenetre td, #sasFenetre td, #chgFenetre td, #ficFenetre td, #lexFenetre td { padding:.35rem .4rem; border-bottom:1px solid var(--border); vertical-align:top; }
+  #liensFenetre td.adresse, #terrFenetre td.adresse, #sasFenetre td.adresse, #chgFenetre td.adresse, #ficFenetre td.adresse, #lexFenetre td.adresse { word-break:break-all; max-width:26rem; }
+  #liensFenetre .vieux, #terrFenetre .vieux, #sasFenetre .vieux, #chgFenetre .vieux, #ficFenetre .vieux, #lexFenetre .vieux { color:var(--warn); font-weight:600; } #liensFenetre .jamais, #terrFenetre .jamais, #sasFenetre .jamais, #chgFenetre .jamais, #ficFenetre .jamais, #lexFenetre .jamais { color:var(--alert); font-weight:600; } #liensFenetre .bon, #terrFenetre .bon, #sasFenetre .bon, #chgFenetre .bon, #ficFenetre .bon, #lexFenetre .bon { color:var(--ok); }
+  #liensFenetre .attente, #terrFenetre .attente, #sasFenetre .attente, #chgFenetre .attente, #ficFenetre .attente, #lexFenetre .attente { background:var(--warn-bg); }
+  /* Ce que chaque choix va FAIRE, lisible d'un coup d'œil : vert = validé ou ajouté, bleu = modifié, rouge = supprimé ou écarté (plus de fond unique pour tout). */
+  :is(#liensFenetre, #terrFenetre) tr.att-valider, :is(#liensFenetre, #terrFenetre) tr.att-ajouter { background:var(--ok-bg); box-shadow:inset 8px 0 0 var(--ok); }
+  :is(#liensFenetre, #terrFenetre) tr.att-modifier { background:var(--accent-bg); box-shadow:inset 8px 0 0 var(--accent); }
+  :is(#liensFenetre, #terrFenetre) tr.att-supprimer { background:var(--alert-bg); box-shadow:inset 8px 0 0 var(--alert); }
+  :is(#liensFenetre, #terrFenetre) tr.att-supprimer td:first-child strong, :is(#liensFenetre, #terrFenetre) tr.att-supprimer td:first-child .mono { text-decoration:line-through; }
+  :is(#liensFenetre, #terrFenetre) td.etat-valider, :is(#liensFenetre, #terrFenetre) td.etat-ajouter { color:var(--ok); font-weight:700; }
+  :is(#liensFenetre, #terrFenetre) td.etat-modifier { color:var(--accent); font-weight:700; }
+  :is(#liensFenetre, #terrFenetre) td.etat-supprimer { color:var(--alert); font-weight:700; }
+  #sasFenetre .fiche-sas.choisie-publier, #chgFenetre .fiche-chg.choisie-valider, #ficFenetre .fiche-chg.choisie-valider, #lexFenetre .fiche-chg.choisie-valider { background:var(--ok-bg); border-left:8px solid var(--ok); }
+  #sasFenetre .fiche-sas.choisie-ecarter, #chgFenetre .fiche-chg.choisie-ecarter, #ficFenetre .fiche-chg.choisie-ecarter, #lexFenetre .fiche-chg.choisie-ecarter { background:var(--alert-bg); border-left:8px solid var(--alert); }
+  .btn-adresse { display:inline-block; margin:.15rem .2rem .15rem 0; text-decoration:none; white-space:nowrap; }
+  #repriseBandeau { position:fixed; top:0; left:0; right:0; z-index:1200; display:none; background:var(--alert-bg); color:var(--text); border-bottom:3px solid var(--alert); padding:.7rem 1rem; max-height:60vh; overflow:auto; box-shadow:var(--shadow); }
+  #repriseBandeau pre { white-space:pre-wrap; word-break:break-all; font-size:.78rem; max-height:14rem; overflow:auto; background:var(--bg-card); padding:.4rem .6rem; border-radius:6px; }
+  #liensFenetre .petit, #terrFenetre .petit, #sasFenetre .petit, #chgFenetre .petit, #ficFenetre .petit, #lexFenetre .petit { font:inherit; font-size:.8rem; padding:.2rem .55rem; }
+  #liensFenetre .pied, #terrFenetre .pied, #sasFenetre .pied, #chgFenetre .pied, #ficFenetre .pied, #lexFenetre .pied { position:sticky; bottom:-5rem; background:var(--bg-card); border-top:1px solid var(--border-strong); padding:.6rem 0; margin-top:.6rem; display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+  .web-multi { background:var(--warn-bg); border:1px solid var(--warn); border-left:5px solid var(--warn); border-radius:8px; padding:.35rem .6rem; margin:.3rem 0; font-size:.88rem; }
+  .web-magasins { margin:.2rem 0 .2rem 1.2rem; padding:0; font-size:.88rem; } .web-magasins li { margin:.1rem 0; } .web-dep { display:inline-block; border:1px solid var(--border-strong); background:var(--bg-subtle); border-radius:6px; padding:0 .4rem; font-size:.78rem; font-weight:700; color:var(--text-muted); }
+  /* Modifier une fiche du cadre (écrans 2 et 3) */
+  #ficFenetre .fic-ligne, #lexFenetre .fic-ligne { display:flex; flex-wrap:wrap; gap:.3rem .8rem; border-top:1px solid var(--border); padding:.5rem 0; align-items:flex-start; }
+  #ficFenetre .fic-ligne > .eti, #lexFenetre .fic-ligne > .eti { flex:0 0 11rem; color:var(--text-muted); padding-top:.25rem; font-size:.88rem; }
+  #ficFenetre .fic-ligne > .val, #lexFenetre .fic-ligne > .val { flex:1 1 18rem; min-width:0; }
+  #ficFenetre .fic-ligne input[type=text], #lexFenetre .fic-ligne input[type=text], #ficFenetre .fic-ligne textarea, #lexFenetre .fic-ligne textarea { width:100%; max-width:none; font:inherit; background:var(--bg-card); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; padding:.3rem .5rem; }
+  #ficFenetre .fic-ligne textarea, #lexFenetre .fic-ligne textarea { min-height:4rem; resize:vertical; }
+  #ficFenetre .fic-ligne.change, #lexFenetre .fic-ligne.change { border-left:5px solid var(--warn); padding-left:.6rem; background:var(--warn-bg); }
+  #ficFenetre .fic-cadenas, #lexFenetre .fic-cadenas { display:inline-block; border:1px solid var(--border-strong); background:var(--bg-subtle); color:var(--text-muted); border-radius:6px; padding:.05rem .5rem; font-size:.85rem; }
+  #ficFenetre .fic-sous, #lexFenetre .fic-sous { display:flex; flex-wrap:wrap; gap:.4rem; margin:.25rem 0; align-items:flex-start; }
+  #ficFenetre .fic-sous input[type=text], #lexFenetre .fic-sous input[type=text] { flex:1 1 12rem; width:auto; }
+  #ficFenetre .fic-verif, #lexFenetre .fic-verif { margin:.2rem 0; font-size:.9rem; }
+  #ficFenetre .fic-verif.ok::before, #lexFenetre .fic-verif.ok::before { content:"\2713  "; color:var(--ok); font-weight:800; }
+  #ficFenetre .fic-verif.warn::before, #lexFenetre .fic-verif.warn::before { content:"!  "; color:var(--warn); font-weight:800; }
+  #ficFenetre .fic-verif.ko::before, #lexFenetre .fic-verif.ko::before { content:"\2715  "; color:var(--alert); font-weight:800; }
+  #ficFenetre .fic-diff, #lexFenetre .fic-diff { border-left:6px solid var(--border-strong); border-radius:0 8px 8px 0; padding:.45rem .8rem; margin:.45rem 0; background:var(--bg-card); }
+  #ficFenetre .fic-diff.ajoute, #lexFenetre .fic-diff.ajoute { border-left-color:var(--ok); background:var(--ok-bg); }
+  #ficFenetre .fic-diff.modifie, #lexFenetre .fic-diff.modifie { border-left-color:var(--warn); background:var(--warn-bg); }
+  #ficFenetre .fic-diff.retire, #lexFenetre .fic-diff.retire { border-left-color:var(--alert); background:var(--alert-bg); }
+  #lexFenetre .sort-entre { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:.45rem 0; }
+  @media (max-width:640px) { #lexFenetre .sort-entre { grid-template-columns:1fr; } }
+  #lexFenetre .sort-entre > div { border-radius:8px; padding:.45rem .8rem; border:2px solid; }
+  #lexFenetre .sort-entre .sort { border-color:var(--alert); background:var(--alert-bg); }
+  #lexFenetre .sort-entre .entre { border-color:var(--ok); background:var(--ok-bg); }
+  #lexFenetre .sort-entre ul { margin:.25rem 0 0; padding-left:1.1rem; }
+  #lexFenetre .sort-entre .nom { font-weight:800; font-size:.85rem; }
+  #ficFenetre .fic-diff .nom, #lexFenetre .fic-diff .nom { font-weight:800; font-size:.85rem; }
+  #ficFenetre .fic-diff .avant, #lexFenetre .fic-diff .avant { text-decoration:line-through; color:var(--alert); }
+  #ficFenetre .fic-diff .apres, #lexFenetre .fic-diff .apres { color:var(--ok); font-weight:600; }
+  #ficFenetre .fic-legende span, #lexFenetre .fic-legende span { margin-right:1rem; font-size:.88rem; } #ficFenetre .fic-legende i, #lexFenetre .fic-legende i { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:.3rem; }
+  #ficFenetre .fic-apercu, #lexFenetre .fic-apercu { border:1px solid var(--border-strong); border-radius:10px; background:var(--bg-card); padding:.6rem 1rem; max-width:40rem; }
+  #ficFenetre .fic-liste, #lexFenetre .fic-liste { border:1px solid var(--border-strong); border-radius:8px; max-height:15rem; overflow:auto; margin:.4rem 0; background:var(--bg-card); }
+  #ficFenetre .fic-item, #lexFenetre .fic-item { display:flex; gap:.6rem; align-items:center; padding:.35rem .6rem; border-bottom:1px solid var(--border); font-size:.9rem; }
+  #ficFenetre .fic-item:last-child, #lexFenetre .fic-item:last-child { border-bottom:0; } #ficFenetre .fic-item .t, #lexFenetre .fic-item .t { flex:1; min-width:0; } #ficFenetre .fic-item.pris, #lexFenetre .fic-item.pris { background:var(--ok-bg); }
+  #ficFenetre .fic-puce, #lexFenetre .fic-puce { display:inline-flex; gap:.3rem; align-items:center; border:1px solid var(--border-strong); border-radius:999px; padding:.05rem .2rem .05rem .7rem; margin:.15rem .25rem .15rem 0; background:var(--bg-subtle); font-size:.88rem; }
+  #ficFenetre .fic-puce button, #lexFenetre .fic-puce button { border:0; background:transparent; color:var(--alert); font-weight:800; padding:0 .4rem; cursor:pointer; }
+  #ficFenetre .fic-puce.sugg, #lexFenetre .fic-puce.sugg { background:var(--bg-card); padding:.05rem .7rem; cursor:pointer; border-style:dashed; color:var(--accent); } #ficFenetre .fic-puce.sugg.pris, #lexFenetre .fic-puce.sugg.pris { border-style:solid; background:var(--ok-bg); color:var(--ok); }
+  @media (max-width:640px) { #ficFenetre .fic-ligne > .eti, #lexFenetre .fic-ligne > .eti { flex:1 0 100%; } }</style>
+<style>
+  body { background:var(--bg-page); color:var(--text); font-family:system-ui,Segoe UI,Arial,sans-serif; margin:0; }
+  .etapes-ligne { margin:.3rem 0 0; display:flex; flex-wrap:wrap; gap:.3rem; }
+  .pe { display:inline-block; font-size:.78rem; font-weight:600; border-radius:999px; padding:.1rem .6rem; background:var(--bg-subtle); color:var(--text-muted); border:1px solid var(--border-strong); }
+  .pe.fait { background:var(--ok-bg); color:var(--ok); border-color:var(--ok); }
+  .pe.attente { background:var(--action-bg); color:var(--action); border-color:var(--action); }
+  .pe.manque { background:var(--warn-bg); color:var(--warn); border-color:var(--warn); }
+  .fil { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0 .8rem; }
+  .fil span { font-size:.85rem; font-weight:600; padding:.15rem .7rem; border-radius:999px; border:1px solid var(--border-strong); background:var(--bg-subtle); color:var(--text-muted); }
+  .fil span.fait { background:var(--ok-bg); color:var(--ok); border-color:var(--ok); }
+  .fil span.cours { background:var(--accent-bg); color:var(--accent); border-color:var(--accent); }
+  section.et { border-top:1px solid var(--border); padding:.6rem 0; }
+  section.et h4 { margin:.1rem 0 .3rem; font-size:1.05rem; color:var(--accent); }
+  section.et .num { display:inline-block; width:1.6rem; height:1.6rem; line-height:1.6rem; text-align:center; border-radius:50%; background:var(--accent); color:#fff; font-size:.9rem; margin-right:.3rem; }
+  section.et.off { opacity:.45; }
+  .deux { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+  .deux .col { border:1px solid var(--border-strong); border-radius:8px; padding:.6rem .8rem; background:var(--bg-subtle); }
+  table.tab { width:100%; border-collapse:collapse; font-size:.9rem; margin:.4rem 0; }
+  table.tab th, table.tab td { text-align:left; vertical-align:top; padding:.4rem .5rem; border-top:1px solid var(--border); }
+  table.tab th { color:var(--text-muted); font-size:.8rem; }
+  .carte { background:var(--bg-card); border:1px solid var(--border-strong); border-radius:var(--radius); }
+  @media (max-width:760px) { .deux { grid-template-columns:1fr; } }
+</style>
+</head><body>
+<main style="max-width:62rem;margin:0 auto;padding:1rem">
+<h1 style="margin:.2rem 0">Maquette : un seul parcours pour chaque tâche de veille</h1>
+<p class="sous-titre">Rien ici n'est branché : c'est une maquette à regarder et à critiquer. Le style est celui de l'outil. Les exemples sont ceux de la veille de la semaine du 02/12/2026. Les boutons « État de l'exemple » ci-dessous changent seulement l'affichage, pour voir chaque moment du parcours.</p>
+
+<div class="note"><span>&#128073;</span><span><strong>État de l'exemple :</strong>
+  <button class="btn" data-etat="0" type="button">1. Rien collé</button>
+  <button class="btn" data-etat="1" type="button">2. Une réponse sur deux</button>
+  <button class="btn" data-etat="2" type="button">3. Deux réponses lues</button>
+  <button class="btn" data-etat="3" type="button">4. Claude a déposé</button>
+  <button class="btn" data-etat="4" type="button">5. Terminé</button>
+  <button class="btn" type="button" onclick="document.body.classList.toggle('dark')">Mode sombre</button></span></div>
+
+<h2 class="section-veille" style="margin-top:1.4rem">A. L'accueil de l'outil (inchangé, avec une ligne d'étape par tâche)</h2>
+<div class="carte" id="accueil" style="padding:1rem">
+  <h3 style="margin:.1rem 0">À faire maintenant</h3>
+  <div class="sous-titre">Aujourd'hui, mercredi 2 décembre 2026</div>
+  <div id="acc-jauge"></div>
+  <div class="afm-legende"><span><span class="afm-pt ok"></span>à jour</span><span><span class="afm-pt bientot"></span>bientôt à faire</span><span><span class="afm-pt retard"></span>en retard</span></div>
+  <div class="afm-suivant" id="acc-suivant"></div>
+  <h3 class="afm-h3">Ensuite</h3>
+  <div class="afm-tache"><span class="afm-ico">&#128197;</span><div class="afm-corps"><div class="afm-titre">Ce qui a changé ce mois-ci <span class="afm-etat retard">en retard</span></div><div class="sous-tache">Sept messages, un par groupe de domaines · aucune date de passage notée</div>
+    <div class="etapes-ligne"><span class="pe vide">0 réponse sur 14</span></div></div><button class="btn primaire" type="button" data-vers-carte>Commencer</button></div>
+  <div class="afm-tache"><span class="afm-ico">&#128202;</span><div class="afm-corps"><div class="afm-titre">Les chiffres clés du trimestre <span class="afm-etat bientot">bientôt</span></div><div class="sous-tache">Les 5 chiffres et la lecture du territoire · dernière fois il y a 80 jours</div>
+    <div class="etapes-ligne"><span class="pe fait">2 réponses lues</span><span class="pe fait">message pour Claude copié</span><span class="pe attente">Claude a déposé 3 propositions : à verser</span></div></div><button class="btn" type="button">Verser</button></div>
+</div>
+<p class="sous-titre">Ce qui change : une ligne de petites pastilles sous chaque tâche dit où vous en êtes. Le reste (jauge, légende, couleurs, tri par retard, « Commencer ») reste exactement comme aujourd'hui. Le bouton change de mot selon l'étape : « Commencer », « Reprendre », « Verser », « Valider ».</p>
+
+<h2 class="section-veille" style="margin-top:1.4rem" id="carte">B. La carte de la tâche (ouverte par « Commencer », dans l'onglet « Travailler avec Claude »)</h2>
+<div class="tc-carte" id="tc_carte">
+  <div class="tc-tete"><span class="tc-etat" id="tc-etat">À faire</span><strong>La veille de la semaine</strong></div>
+  <p class="sous-titre" style="margin:.3rem 0">Du 26/11/2026 au 02/12/2026 · Légifrance, service-public.fr, ministère du Travail, Unédic, France Travail, Caf, Ameli, Agefiph, Vie publique</p>
+  <div class="fil" id="fil"></div>
+
+  <section class="et" data-et="1"><h4><span class="num">1</span> Les prompts</h4>
+    <p class="sous-titre">Le même prompt va aux deux assistants (il vient de la même fonction qu'aujourd'hui).</p>
+    <div class="btn-rangee"><button class="btn primaire" type="button">Copier et ouvrir ChatGPT</button><button class="btn primaire" type="button">Copier et ouvrir Perplexity</button><button class="btn" type="button">Copier seulement</button><button class="btn" type="button">Voir le prompt</button></div></section>
+
+  <section class="et" data-et="2"><h4><span class="num">2</span> Les réponses</h4>
+    <div class="deux">
+      <div class="col"><strong>ChatGPT</strong> <span class="pastille-ver pv-ok" id="c-chatgpt">Réponse reçue</span>
+        <div class="sous-titre" id="c-chatgpt-det">4 signaux · 5 sites non ouverts mentionnés</div>
+        <div class="btn-rangee"><button class="btn" type="button">Ajouter une réponse de ChatGPT</button></div></div>
+      <div class="col"><strong>Perplexity</strong> <span class="pastille-ver pv-warn" id="c-perplexity">Pas encore</span>
+        <div class="sous-titre" id="c-perplexity-det">Collez la réponse ici, ou ajoutez la suite si elle a été coupée.</div>
+        <div class="btn-rangee"><button class="btn primaire" type="button">Ajouter la réponse de Perplexity</button></div></div>
+    </div>
+    <div class="note warn" id="sites-nonlus"><span>&#127760;</span><span><strong>Sites que personne n'a pu lire : 4.</strong> Ministère du Travail (bloqué), France Travail (page vide), Vie publique (bloqué), décret n° 2026-1110 (bloqué). Ouvrez-les vous-même et collez le texte, ou laissez-les : Claude les verra dans sa liste de vérifications.
+      <div class="btn-rangee"><button class="btn" type="button">Ouvrir le ministère du Travail</button><button class="btn" type="button">Coller un texte lu à la main</button></div></span></div></section>
+
+  <section class="et" data-et="3"><h4><span class="num">3</span> Ce que l'outil lit tout seul (sans Claude)</h4>
+    <p class="sous-titre">Les deux réponses sont réunies sans doublon. L'outil ouvre les pages citées et cherche le passage recopié.</p>
+    <table class="tab"><thead><tr><th>Signal</th><th>Vu par</th><th>Preuve</th><th>Nos fiches</th><th>Action</th></tr></thead><tbody>
+      <tr><td>Le Smic passe à 12,51 € au 01/12/2026</td><td><span class="pastille-ver pv-warn">les deux, preuves différentes</span></td><td><span class="pastille-ver pv-ok">passage retrouvé (Légifrance)</span><br><span class="pastille-ver pv-alert">Perplexity : seulement un titre de liste</span></td><td><span class="pastille-ver pv-ok">déjà couvert (Smic appliqué le 30/11 dans le Lexique et les chiffres)</span></td><td>Rien à déposer</td></tr>
+      <tr><td>Carte Vitale : connexion FranceConnect depuis le 23/11/2026</td><td><span class="pastille-ver pv-ok">les deux</span></td><td><span class="pastille-ver pv-ok">passage retrouvé</span></td><td><span class="pastille-ver pv-classer">nouveau</span></td><td>Proposer à Claude</td></tr>
+      <tr><td>Encadrement des loyers prolongé jusqu'au 24/11/2028</td><td><span class="pastille-ver pv-warn">ChatGPT seul</span></td><td><span class="pastille-ver pv-ok">passage retrouvé</span></td><td><span class="pastille-ver pv-classer">nouveau (rayon logement)</span></td><td>Proposer à Claude</td></tr>
+      <tr><td>Calendrier 2027 des versements Caf</td><td><span class="pastille-ver pv-warn">ChatGPT seul</span></td><td><span class="pastille-ver pv-ok">passage retrouvé</span></td><td><span class="pastille-ver pv-attention">mise à jour possible (dates de paiement)</span></td><td>Proposer à Claude</td></tr>
+      <tr><td>Loi du 30/11/2026 : territoires zéro chômeur de longue durée</td><td><span class="pastille-ver pv-warn">Perplexity seul</span></td><td><span class="pastille-ver pv-alert">preuve faible : page d'accueil</span></td><td><span class="pastille-ver pv-classer">nouveau</span></td><td><button class="btn" type="button">Copier la relance pour Perplexity</button></td></tr>
+      <tr><td>Chatbot de la Caf, 24 h sur 24</td><td><span class="pastille-ver pv-warn">Perplexity seul</span></td><td><span class="pastille-ver pv-ok">passage retrouvé</span></td><td><span class="pastille-ver pv-jamais">pas un changement de droit</span></td><td>À vous de voir</td></tr>
+    </tbody></table>
+    <div class="note"><span>&#128269;</span><span><strong>Zones d'ombre : 4.</strong> Une preuve faible (zéro chômeur), un montant écrit seulement par un assistant (Smic chez Perplexity), le décret n° 2026-1110 non ouvert, la date d'effet « à vérifier » pour les loyers. Aucune contradiction de chiffres entre les deux réponses.</span></div>
+    <p class="sous-titre">Sans Claude, le chemin continue comme aujourd'hui : « Créer ou compléter la fiche » prépare le prompt de rédaction d'une fiche, vous le donnez à un assistant, vous collez le résultat, et vous validez dans le sas.</p></section>
+
+  <section class="et" data-et="4"><h4><span class="num">4</span> Pour Claude, si vous en avez besoin</h4>
+    <p class="sous-titre">Un clic copie un seul message. Il contient les deux réponses déjà réunies sans doublon, ce que l'outil a lu, vos écartés, et la <strong>liste de vérifications</strong> ci-dessous.</p>
+    <div class="note"><span>&#128204;</span><span><strong>Liste de vérifications (les seules pages que Claude peut ouvrir) :</strong>
+      <ol style="margin:.3rem 0 0 1.2rem"><li>Loi du 30/11/2026, zéro chômeur : ouvrir la page du texte sur Légifrance ou Vie publique, citer le passage.</li>
+      <li>Décret n° 2026-1110 (France compétences) : ouvrir le texte, dire s'il change un droit.</li>
+      <li>Loyers : trouver la date d'effet de chaque disposition.</li>
+      <li>Les 4 sites non lus : seulement si leur contenu manque à une fiche.</li></ol>
+      <span class="sous-titre">Claude cite pour chaque point l'adresse de la page réellement lue. Hors de cette liste, il ne cherche rien.</span></span></div>
+    <div class="btn-rangee"><button class="btn btn-pour-claude" type="button">Envoyer à Claude : trier cette réponse avec nos fiches</button><button class="btn" type="button">Voir le message</button></div></section>
+
+  <section class="et" data-et="5"><h4><span class="num">5</span> Les propositions de Claude</h4>
+    <div class="tc-prop" style="display:block"><h3>4 propositions déposées</h3>
+      <div class="tp-item"><span class="pastille-ver pv-ok">Mise à jour</span><span>Calendrier des versements Caf : nouvelles dates de 2027 <span class="tp-src">preuve : service-public.gouv.fr, passage retrouvé</span></span></div>
+      <div class="tp-item"><span class="pastille-ver pv-classer">Nouvelle fiche</span><span>Application carte Vitale et FranceConnect</span></div>
+      <div class="tp-item"><span class="pastille-ver pv-classer">Nouvelle fiche</span><span>Encadrement des loyers : prolongation et délais de contestation</span></div>
+      <div class="tp-item"><span class="pastille-ver pv-jamais">Déjà couvert</span><span>Smic : rien à déposer (appliqué le 30/11)</span></div>
+      <div class="btn-rangee"><button class="btn primaire" type="button">Verser dans le sas</button></div></div>
+    <p class="sous-titre">Après le versement : validation une par une dans « Sas à valider ». Les fiches publiées apparaissent ensuite dans Nouveautés, bloc « Dans les fiches ».</p></section>
+
+  <section class="et" data-et="6"><h4><span class="num">6</span> Terminé</h4>
+    <div class="note" id="note-fin"><span>&#128204;</span><span id="fin-txt"></span></div>
+    <div class="btn-rangee" id="fin-btn"><button class="btn primaire" type="button" id="btn-termine">Terminé : j'ai fini la veille de la semaine</button></div></section>
+</div>
+
+<h2 class="section-veille" style="margin-top:1.4rem">C. Ce qui est gardé, et où il va</h2>
+<table class="tab"><thead><tr><th>Ce qui existe aujourd'hui</th><th>Où il est dans la maquette</th></tr></thead><tbody>
+<tr><td>Prompts, boutons ChatGPT / Perplexity, période à couvrir</td><td>Étape 1 (mêmes fonctions, une seule source)</td></tr>
+<tr><td>Plusieurs réponses côte à côte, réponse coupée complétée, message de relance</td><td>Étape 2</td></tr>
+<tr><td>Sites non lus, texte copié à la main</td><td>Étape 2 (bloc orange) et liste de vérifications</td></tr>
+<tr><td>Rapprochement des deux assistants, « confirmé par les deux » ou « vu par un seul »</td><td>Étape 3, colonne « Vu par »</td></tr>
+<tr><td>Pages ouvertes par l'outil pour retrouver le passage recopié</td><td>Étape 3, colonne « Preuve »</td></tr>
+<tr><td>« Créer ou compléter la fiche » (chemin sans Claude)</td><td>Étape 3, dernière phrase et colonne « Action »</td></tr>
+<tr><td>Message pour Claude, écartés, propositions, sas, Nouveautés</td><td>Étapes 4 et 5</td></tr>
+<tr><td>Rappels de l'accueil, retard, « Commencer »</td><td>Partie A, avec une ligne d'étape en plus</td></tr>
+<tr><td>Anciens écrans</td><td>Gardés dans « Tous les modules et outils » jusqu'à la preuve que rien ne manque</td></tr>
+</tbody></table>
+</main>
+
+<script>
+(function(){
+  var ETATS = [
+    { etat:'À faire', pe:[['vide','0 réponse sur 2']], bouton:'Commencer', fil:[1,0,0,0,0,0], chat:['pv-warn','Pas encore','Collez la réponse ici, ou ajoutez la suite si elle a été coupée.'], perp:['pv-warn','Pas encore','Collez la réponse ici, ou ajoutez la suite si elle a été coupée.'], actives:[1,2], fin:'Pas encore terminé. Aucune réponse reçue pour le moment.', sites:false, jauge:'rr' },
+    { etat:'En cours : une réponse enregistrée, pas encore terminé', pe:[['fait','ChatGPT collé'],['manque','Perplexity manque'],['manque','4 sites non lus']], bouton:'Reprendre', fil:[2,1,0,0,0,0], chat:['pv-ok','Réponse reçue','4 signaux · 5 sites non ouverts mentionnés'], perp:['pv-warn','Pas encore','Collez la réponse ici, ou ajoutez la suite si elle a été coupée.'], actives:[1,2], fin:'Pas encore terminé. Réponses reçues : ChatGPT. Pas encore de réponse de Perplexity. 4 sites que personne n’a pu lire (à ouvrir vous-même ou à laisser).', sites:true, jauge:'rr' },
+    { etat:'En cours : deux réponses lues, prêtes pour Claude', pe:[['fait','2 réponses lues'],['manque','4 zones d’ombre'],['attente','prête pour Claude']], bouton:'Reprendre', fil:[2,2,2,1,0,0], chat:['pv-ok','Réponse reçue','4 signaux · 5 sites non ouverts mentionnés'], perp:['pv-ok','Réponse reçue','4 signaux · 1 site non ouvert (Agefiph)'], actives:[1,2,3,4], fin:'Pas encore terminé. Réponses reçues : ChatGPT et Perplexity. 4 sites que personne n’a pu lire (à ouvrir vous-même ou à laisser).', sites:true, jauge:'rr' },
+    { etat:'En cours : propositions à verser', pe:[['fait','2 réponses lues'],['fait','message pour Claude copié'],['attente','Claude a déposé 4 propositions : à verser']], bouton:'Verser', fil:[2,2,2,2,1,0], chat:['pv-ok','Réponse reçue','4 signaux'], perp:['pv-ok','Réponse reçue','4 signaux'], actives:[1,2,3,4,5], fin:'Pas encore terminé. Il reste 4 propositions à verser, puis à valider dans le sas.', sites:true, jauge:'rr' },
+    { etat:'Terminé', pe:[['fait','Terminé le 02/12/2026']], bouton:'', fil:[2,2,2,2,2,2], chat:['pv-ok','Réponse reçue','4 signaux'], perp:['pv-ok','Réponse reçue','4 signaux'], actives:[1,2,3,4,5,6], fin:'Terminé le 02/12/2026. Ajouter ou effacer une réponse rouvre la carte.', sites:false, jauge:'ok' }
+  ];
+  var NOMS = ['Étape 1','Étape 2','Étape 3','Étape 4','Étape 5','Étape 6'];
+  var LIB = ['Prompts','Réponses','Lecture de l’outil','Pour Claude','Propositions','Terminé'];
+  function chip(p) { return '<span class="pe ' + p[0] + '">' + p[1] + '</span>'; }
+  function montrer(n) {
+    var e = ETATS[n];
+    document.getElementById('tc-etat').textContent = e.etat;
+    document.getElementById('fil').innerHTML = LIB.map(function (l, i) { var s = e.fil[i]; return '<span class="' + (s === 2 ? 'fait' : s === 1 ? 'cours' : '') + '">' + (s === 2 ? '&#10003; ' : '') + (i + 1) + '. ' + l + '</span>'; }).join('');
+    ['chatgpt','perplexity'].forEach(function (k) { var d = k === 'chatgpt' ? e.chat : e.perp, b = document.getElementById('c-' + k); b.className = 'pastille-ver ' + d[0]; b.textContent = d[1]; document.getElementById('c-' + k + '-det').textContent = d[2]; });
+    document.querySelectorAll('section.et').forEach(function (s) { s.classList.toggle('off', e.actives.indexOf(+s.getAttribute('data-et')) < 0); });
+    document.getElementById('sites-nonlus').style.display = e.sites ? '' : 'none';
+    document.getElementById('fin-txt').innerHTML = '<strong>' + e.fin.split('.')[0] + '.</strong> ' + e.fin.split('.').slice(1).join('.').trim() + (n < 4 ? ' Tant que vous n’avez pas cliqué sur « Terminé », la tâche reste « en cours » dans « À faire maintenant ».' : '');
+    document.getElementById('btn-termine').style.display = n < 4 ? '' : 'none';
+    // accueil
+    var jauge = n === 4 ? ['ok','ok','retard','bientot','ok','ok','ok','ok'] : ['retard','retard','retard','bientot','ok','ok','ok','ok'];
+    document.getElementById('acc-jauge').innerHTML = '<div class="afm-jauge">' + jauge.map(function (c) { return '<i class="' + c + '"></i>'; }).join('') + '</div>';
+    var suivant = n === 4
+      ? '<div class="afm-etiq">À faire maintenant</div><div class="afm-ligne"><span class="afm-grosse-ico">&#128197;</span><div><div class="afm-grand">Ce qui a changé ce mois-ci</div><p class="sous-titre" style="margin:.2rem 0">Sept messages, un par groupe de domaines</p><p style="margin:.3rem 0"><span class="afm-etat retard" style="margin-left:0">en retard</span> <span class="sous-titre">aucune date de passage notée · environ 25 min</span></p></div></div><div class="btn-rangee"><button class="btn primaire" type="button" data-vers-carte style="font-size:1.05rem;padding:.7rem 1.3rem">Commencer</button></div>'
+      : '<div class="afm-etiq">À faire maintenant</div><div class="afm-ligne"><span class="afm-grosse-ico">&#128270;</span><div><div class="afm-grand">La veille de la semaine</div><p class="sous-titre" style="margin:.2rem 0">Ce qui est paru dans les 7 derniers jours (décrets, actualités)</p><p style="margin:.3rem 0"><span class="afm-etat retard" style="margin-left:0">en retard</span> <span class="sous-titre">dernière fois il y a 9 jours · environ 10 min</span></p><div class="etapes-ligne">' + e.pe.map(chip).join('') + '</div></div></div><div class="btn-rangee"><button class="btn primaire" type="button" data-vers-carte style="font-size:1.05rem;padding:.7rem 1.3rem">' + e.bouton + '</button></div>';
+    document.getElementById('acc-suivant').innerHTML = suivant;
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-etat]'); if (b) { montrer(+b.getAttribute('data-etat')); return; }
+    if (ev.target.closest('[data-vers-carte]')) { document.getElementById('carte').scrollIntoView({ behavior: 'smooth' }); }
+    if (ev.target.id === 'btn-termine') { montrer(4); }
+  });
+  montrer(1);
+})();
+</script>
+</body></html>

@@ -1,30 +1,33 @@
-/* Lot C : présentation de Mes Repères (environ 1 minute), avec le Regard Extérieur et le Deuxième Regard.
-   Objectif, spécificité, bouton propre « Garder comme Repère » (consigne 175), complémentarité (Lexique, assistant), disquette.
-   Départ : tuile Boîte à outils, trois réflexions fictives semées hors film, dont deux déjà lues par l'assistant. */
-const { dormir } = require('../lib');
-const URL = 'http://localhost:8123/index.html';
+/* Film de présentation du module « Mes Repères ». Clé : reperes.
+   Le film commence sur la page de présentation du module (repères de temps et d'autonomie), puis montre une réflexion gardée, la liste, « Garder comme Repère » ailleurs dans l'application,
+   le Regard Extérieur, les Repères déjà analysés, le Deuxième Regard et la disquette. Cinq réflexions fictives sont semées au moment d'ouvrir la page des Repères (deux déjà lues par l'assistant).
+   Repères lus dans data/tempsModules.js : rapide, des choix à faire. */
+const { dormir, ouvrirModule, reperesPage } = require('./boite-commun');
 module.exports = {
+  cleApp: 'reperes',
+  essentiel: 'Un endroit pour poser une réflexion en quelques mots et la retrouver plus tard, avec, si vous le voulez, le regard d’un assistant sur ce que vous choisissez.',
   blocs: [
-    { id: 'r1', voix: 'Mes Repères est l’endroit où poser une réflexion, en quelques mots, pour la retrouver quand vous en aurez besoin.', sous_titre: 'Mes Repères : poser une réflexion en quelques mots, pour la retrouver plus tard.' },
-    { id: 'r2', voix: 'Cliquez sur Garder une réflexion. Vous pouvez choisir un type : une question, une idée, un sujet à approfondir, un sujet à discuter.', sous_titre: '« Garder une réflexion » : question, idée, sujet à approfondir ou à discuter.' },
-    { id: 'r3', voix: 'Vos Repères restent rangés sur cette page, du plus récent au plus ancien. Vous les relisez, les modifiez ou les supprimez quand vous voulez.', sous_titre: 'Vos Repères restent rangés ici : relire, modifier, supprimer, quand vous voulez.' },
-    { id: 'r4', voix: 'Ailleurs dans l’application, le bouton Garder comme Repère met de côté une information, ici une fiche du Lexique, pour y revenir.', sous_titre: 'Ailleurs, « Garder comme Repère » met une information de côté, ici une fiche du Lexique.' },
-    { id: 'r5', voix: 'Quand vous avez quelques Repères, Demander un Regard Extérieur vous donne l’avis d’un assistant sur ceux que vous choisissez.', sous_titre: '« Demander un Regard Extérieur » : l’avis d’un assistant sur les Repères choisis.' },
-    { id: 'r6', voix: 'L’onglet Déjà analysés réunit ce que l’assistant a lu. Le Deuxième Regard va plus loin, seulement sur les points qui vous intéressent.', sous_titre: '« Déjà analysés », puis « Deuxième Regard » : aller plus loin sur ce qui vous intéresse.' },
-    { id: 'r7', voix: 'Rien n’est lu automatiquement. Et pensez à l’icône disquette : l’application ne garde pas de compte, c’est elle qui sauvegarde vos Repères.', sous_titre: 'Rien n’est lu automatiquement. L’icône disquette sauvegarde vos Repères.' }
+    { id: 'r1', cle: 'Le module', voix: 'Mes Repères est l’endroit où poser une réflexion, en quelques mots, pour la retrouver quand vous en aurez besoin.', sous_titre: 'Mes Repères : poser une réflexion en quelques mots, pour la retrouver plus tard.' },
+    { id: 'r1b', cle: 'Deux repères', voix: 'En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, des choix à faire.', sous_titre: 'Deux repères : rapide, des choix à faire.' },
+    { id: 'r2', cle: 'Garder une réflexion', voix: 'Cliquez sur Garder une réflexion. Vous pouvez choisir un type : une question, une idée, un sujet à approfondir, un sujet à discuter.', sous_titre: '« Garder une réflexion » : question, idée, sujet à approfondir ou à discuter.' },
+    { id: 'r3', cle: 'La liste', voix: 'Vos Repères restent rangés sur cette page, du plus récent au plus ancien. Vous les relisez, les modifiez ou les supprimez quand vous voulez.', sous_titre: 'Vos Repères restent rangés ici : relire, modifier, supprimer, quand vous voulez.' },
+    { id: 'r4', cle: 'Ailleurs dans l’application', voix: 'Ailleurs dans l’application, le bouton Garder comme Repère met de côté une information, ici une fiche du Lexique, pour y revenir.', sous_titre: 'Ailleurs, « Garder comme Repère » met une information de côté, ici une fiche du Lexique.' },
+    { id: 'r5', cle: 'Le Regard Extérieur', voix: 'Quand vous avez quelques Repères, Demander un Regard Extérieur vous donne l’avis d’un assistant sur ceux que vous choisissez.', sous_titre: '« Demander un Regard Extérieur » : l’avis d’un assistant sur les Repères choisis.' },
+    { id: 'r6', cle: 'Deuxième Regard', voix: 'L’onglet Déjà analysés réunit ce que l’assistant a lu. Le Deuxième Regard va plus loin, seulement sur les points qui vous intéressent.', sous_titre: '« Déjà analysés », puis « Deuxième Regard » : aller plus loin sur ce qui vous intéresse.' },
+    { id: 'r7', cle: 'La disquette', voix: 'Rien n’est lu automatiquement. Et pensez à l’icône disquette : l’application ne garde pas de compte, c’est elle qui sauvegarde vos Repères.', sous_titre: 'Rien n’est lu automatiquement. L’icône disquette sauvegarde vos Repères.' }
   ],
   async jouer(o) {
     const p = o.p;
-    await p.goto(URL); await p.waitForFunction(() => typeof naviguerVers !== 'undefined'); await dormir(1.5);
-    await p.evaluate(() => { try { localStorage.clear(); } catch (e) {} }); await p.reload(); await p.waitForFunction(() => typeof naviguerVers !== 'undefined'); await dormir(1.5);
-    await p.mouse.move(640, 620); o.mx = 640; o.my = 620; await dormir(0.4);
-    // ---- début du film
+    await ouvrirModule(o, 'boiteaoutils', 'btnCarteAccueilReperes');
     o.commencer();
     await o.bloc('r1');
-    await o.cliquer(p.locator('[data-carte-accueil="boiteaoutils"]'), 800); await dormir(0.4);
-    await o.cliquer(p.locator('#fenetreERIP .sous-carte-accueil', { hasText: 'Mes Repères' }).first(), 650); await dormir(1.5);
-    await p.evaluate(() => window.scrollBy(0, 250)); await dormir(1.3);
+    await dormir(1.0);
     await o.finDeVoix(0.3);
+    await o.bloc('r1b');
+    await reperesPage(o);
+    await o.finDeVoix(0.3);
+    await o.bloc('r2');
+    await o.defiler(250, 1400); await dormir(0.6);
     await o.cliquer(p.locator('#btnReperesIntroCommencer'), 700); await dormir(1.0);
     await p.evaluate(() => {
       dossier.reperes = [
@@ -37,7 +40,6 @@ module.exports = {
       naviguerVers('reperes');
     });
     await dormir(1.2);
-    await o.bloc('r2');
     await o.cliquer(p.locator('[data-repere-trigger="reperesPickerLibre"]'), 800); await dormir(0.8);
     await o.survol(p.locator('[data-repere-type="question"]').first(), 600);
     await o.survol(p.locator('[data-repere-type="discuter"]').first(), 700);

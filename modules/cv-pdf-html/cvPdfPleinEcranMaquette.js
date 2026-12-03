@@ -1144,18 +1144,50 @@ function _mqAjusterEchelle() {
 }
 window.addEventListener('resize', function () { if (_mqEl('mqFrame') && _mqEl('mqEchelle')) { _mqAjusterEchelle(); } });
 
+// Echange SANS CLIGNOTEMENT (consigne 640 puis 648, 01/12/2026) : la feuille est reecrite en entier a chaque reglage (document.open). Reecrire dans le cadre qui est a l'ecran
+// le vide un instant (blanc d'une a deux secondes sur un poste lent) ; la nouvelle feuille est donc ecrite dans un NOUVEAU cadre pose sous l'ancien, qui reste affiche
+// (identifiant « mqFrameAncien », sans reaction au pointeur) jusqu'a ce que la nouvelle ait eu le temps de se dessiner. Le nouveau cadre prend tout de suite l'identifiant
+// « mqFrame » : tout le code qui lit « mqFrame » apres _mqRendu() voit donc la feuille a jour, comme avant. Au tout premier rendu (cadre encore vide), on ecrit en place.
+var _mqJetonEchange = 0;   // numero du dernier echange : seul le dernier retire l'ancien cadre (gestes tres rapproches)
+function _mqEchangerCadre(f) {
+  var encours = _mqEl('mqFrameAncien');
+  var cad = f.parentNode, dd = null;
+  try { dd = f.contentDocument; } catch (e) { dd = null; }
+  if (!cad || !dd || !dd.querySelector('.page-a4')) { if (encours && encours.parentNode) { encours.parentNode.removeChild(encours); } return { cadre: f, ancien: null }; }
+  var neuf = f.cloneNode(false);   // meme titre, meme largeur, meme hauteur, meme echelle
+  _mqJetonEchange++;
+  if (encours && encours.parentNode) {
+    // Un echange n'est pas fini : le cadre courant n'a peut-etre jamais ete dessine. L'ancien cadre deja a l'ecran reste le rideau, le cadre courant est retire.
+    cad.removeChild(f); cad.appendChild(neuf);
+    return { cadre: neuf, ancien: encours, jeton: _mqJetonEchange };
+  }
+  f.id = 'mqFrameAncien';
+  f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  f.style.position = 'absolute'; f.style.top = '0'; f.style.left = '0'; f.style.zIndex = '2'; f.style.pointerEvents = 'none';
+  cad.appendChild(neuf);
+  return { cadre: neuf, ancien: f, jeton: _mqJetonEchange };
+}
+function _mqRetirerAncienApresDessin(ancien, jeton) {
+  if (!ancien) { return; }
+  var fait = false;
+  function retirer() { if (fait || jeton !== _mqJetonEchange) { return; } fait = true; if (ancien.parentNode) { ancien.parentNode.removeChild(ancien); } }
+  requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(retirer, 300); }); });
+  setTimeout(retirer, 900);   // onglet en arriere-plan : les images d'ecran ne tombent pas, on retire quand meme
+}
+
 // Ecrit la feuille dans l'iframe du plein ecran, a partir du rendu courant du panneau.
 function _mqRendu() {
   var w = _mqPanneau(), f = _mqEl('mqFrame'); if (!w || !f) { return; }
   var res = w._pdfMqResultat().resultat;
   var m = _mqPlein.mode;
   var classes = (m.deplacer ? 'mode-deplacer ' : '') + (m.retirer ? 'mode-retirer ' : '') + (m.retirerRubrique ? 'mode-retirer-rubrique ' : '') + (m.entete ? 'mode-entete ' : '') + (m.couleurs ? 'mode-couleurs ' : '') + (m.rubriques ? 'mode-rubriques ' : '') + (m.texte ? 'mode-texte ' : '') + (_mqTactile() ? 'tactile ' : '') + (_mqAgrandi() ? 'zoome' : '');
+  var echange = _mqEchangerCadre(f); f = echange.cadre;
   var d = f.contentDocument;
   d.open();
   d.write('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>' + res.css + _MQ_CSS_MODES + '</style></head><body class="' + classes + '">' + res.pageHtml + '</body></html>');
   d.close();
   var feuille = d.querySelector('.page-a4');
-  if (!feuille) { return; }
+  if (!feuille) { _mqRetirerAncienApresDessin(echange.ancien, echange.jeton); return; }
   feuille.style.margin = '0 auto';
   if (typeof _pdfMqApresRendu === 'function') { _pdfMqApresRendu(feuille); }
   // Formes decoratives choisies par la personne : posees sur le grand apercu comme sur l'apercu du panneau (cvPdfFormesDeco.js, une seule regle ; jamais bloquant).
@@ -1172,6 +1204,7 @@ function _mqRendu() {
   f.style.height = (h + 30) + 'px';
   _mqAjusterEchelle();
   _mqBrancher(d, feuille);
+  _mqRetirerAncienApresDessin(echange.ancien, echange.jeton);
   if (m.entete && _mqPlein.bl) { _mqMajBarreBloc(); }
   if (!m.entete) { _mqEl('mqHint').textContent = _mqTexteAide(); }
 }

@@ -21,6 +21,11 @@ sources:
 ce_qui_change_souvent:
   - "Le plafond de rémunération (en multiples du Smic)"
   - "La formule de calcul de la réduction"
+chiffres:
+  - "Plafond de rémunération | 3 fois le Smic au 1er janvier 2026 (ou 2,9293 Smic au 1er juin 2026, selon le calcul) | seuil"
+  - "Smic mensuel brut retenu | 1 823,03 € | montant"
+  - "Mayotte | 1,6 Smic en 2026 | seuil"
+  - "Particuliers employeurs | non concernés | seuil | stable"
 revisions:
   - "2026-11-03 : relu sur Service Public Entreprendre (vérifié le 15/06/2026) et sur le site de l'Urssaf (mis à jour le 13/07/2026) : plafond de 3 Smic au 1er janvier 2026 (ou 2,9293 Smic au 1er juin 2026), Smic mensuel brut de 1 823,03 euros, 1,6 Smic à Mayotte, particuliers employeurs exclus"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (entreprendre-rgdu (15/06/2026), urssaf-rgdu (13/07/2026))"

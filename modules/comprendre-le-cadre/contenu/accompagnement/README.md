@@ -26,7 +26,7 @@ ministère du Travail, France Travail, économie.gouv.fr), consignée dans `acco
    - IAE : CDD d'insertion 4 à 24 mois, CDI possible à 57 ans, entrée via
      emplois.inclusion.beta.gouv.fr, Pass IAE.
    - `accompagnement-clause-sociale-plie` : **révision 2026-08 ajoutée le 2026-09-08** (clause
-     sociale obligatoire au 22 août 2026 pour les marchés en procédure formalisée, loi Climat et
+     sociale obligatoire en août 2026 pour les marchés en procédure formalisée, loi Climat et
      résilience). Repéré en recherche web (DREETS, service-public, presse spécialisée) ; le guide
      DAJ `economie-clauses-sociales` est protégé (Cloudflare), non ouvert directement : périmètre
      exact des marchés concernés et calendrier à confirmer sur travail-emploi.gouv.fr ou le guide DAJ.

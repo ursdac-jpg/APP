@@ -23,6 +23,9 @@ sources:
 ce_qui_change_souvent:
   - "Les modalités et la durée de la prépa-apprentissage"
   - "Les métiers et diplômes proposés en école de production"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des jeunes accueillis | de 15 à 18 ans | seuil"
 revisions:
   - "2026-11-04 : la page du ministère du Travail confirme la prépa-apprentissage pour les jeunes de 16 à 29 ans révolus (sans limite d'âge pour les personnes en situation de handicap), la durée de quelques jours à plusieurs mois, la rémunération des stagiaires de la formation professionnelle et le public visé ; la page de l'Onisep confirme l'école de production pour les 15 à 18 ans, le statut scolaire, les diplômes et les six secteurs ; « dès quinze ans » pour la prépa-apprentissage, la gratuité, la découverte de métiers, la recherche d'un employeur, les commandes de clients, la part de production et la gratuité pour la famille n'y figurent pas (retirés)"
   - "2026-11-04 : la page du ministère du Travail (publiée le 5 mai 2023) indique que les accompagnements prépa-apprentissage se sont terminés au plus tard le 31 décembre 2024 : la fiche est passée à l'imparfait et renvoie à la Mission locale ; la gratuité et la façon de s'inscrire n'y figurent pas"

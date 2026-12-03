@@ -57,9 +57,10 @@ Pour chaque rayon :
 
 1. `node scripts/genererBaseVeille.js` : régénère `outils/base_fiches.js`, la copie lue par l'outil de veille (sinon `npm test` échoue, test `tests/baseVeille.test.js`).
 2. `node scripts/genererRenvoisCadre.js` si une fiche a changé ses `voir_aussi_lexique`.
-3. `node scripts/checkLexique.js` si le Lexique a changé.
-4. `npm test` entièrement vert.
-5. Vérifier une fiche modifiée dans l'application (module « Comprendre le cadre »).
+3. `node scripts/genererManifesteDigests.js` si un digest (balayage ou chiffres, mensuel, trimestriel ou annuel) a été ajouté ou renommé à la main. Par l'outil de veille, c'est automatique. Sans cela, le digest n'est pas lu par l'application et `tests/manifesteDigests.test.js` échoue.
+4. `node scripts/checkLexique.js` si le Lexique a changé.
+5. `npm test` entièrement vert.
+6. Vérifier une fiche modifiée dans l'application (module « Comprendre le cadre »).
 6. Commit sur `master` avec **chemins explicites** (jamais `git add -A`), message en français. **Jamais de push** sans demande de Denis.
 7. Mettre à jour `docs/MAJ_CONTENU_<date>.md` et la partie 0 de `docs/ETAT_DES_CHANTIERS.md`.
 

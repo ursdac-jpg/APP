@@ -5,6 +5,15 @@
     "test": "node --test \"tests/*.test.js\"",
     "telephone": "node scripts/rendu/balayageTelephone.js",
     "telephone:parcours": "node scripts/rendu/balayageTelephoneParcours.js",
-    "telephone:modules": "node scripts/rendu/balayageTelephoneModules.js"
+    "telephone:modules": "node scripts/rendu/balayageTelephoneModules.js",
+    "recette:rapide": "node scripts/recette/lancerRecette.js --rapide",
+    "recette:complete": "node scripts/recette/lancerRecette.js",
+    "recette:moteurs": "node scripts/recette/lancerRecette.js --rapide --moteur firefox && node scripts/recette/lancerRecette.js --rapide --moteur webkit",
+    "recette:telephone": "node scripts/recette/essaiTelephoneAuto.js && node scripts/recette/essaiSimulations.js && node scripts/recette/lancerRecette.js --paysage",
+    "recette:securite": "node scripts/recette/essaiSecurite.js",
+    "recette:erreurs": "node scripts/recette/essaiErreursReelles.js",
+    "recette:accessibilite": "node scripts/recette/auditAccessibilite.js",
+    "recette:cv": "node scripts/recette/essaiPleinEcranCv.js",
+    "lexique:fiches": "node scripts/controleLexiqueFiches.js"
   }
 }

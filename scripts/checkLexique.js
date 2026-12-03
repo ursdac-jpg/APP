@@ -22,6 +22,7 @@
 var fs = require('fs');
 var path = require('path');
 var renvoisCadre = require('./genererRenvoisCadre.js');
+var chiffresDesFiches = require('./genererChiffresLexique.js');
 
 var CHEMIN_DONNEES = path.join(__dirname, '..', 'data', 'lexique.js');
 
@@ -378,6 +379,12 @@ function verifier() {
 
   var messageRenvoisCadre = renvoisCadre.verifierFraicheur();
   if (messageRenvoisCadre) { erreurs.push(messageRenvoisCadre); }
+
+  // -- Mots dont les chiffres sont lus dans une fiche (consigne 682) : le registre est cohérent et le bloc du mot est identique à ce que dit la fiche --
+  var chiffresMots = chiffresDesFiches.calculer(path.join(__dirname, '..'));
+  chiffresMots.erreurs.forEach(function (m) { erreurs.push('Chiffres lus dans une fiche : ' + m); });
+  chiffresMots.avertissements.forEach(function (m) { avertissements.push('Fiche "chiffres lus dans une fiche" : ' + m); });
+  if (chiffresMots.ok && chiffresMots.modifies.length) { erreurs.push('Les chiffres des mots « ' + chiffresMots.modifies.join(', ') + ' » ne sont plus ceux de leur fiche : relancer "node scripts/genererChiffresLexique.js".'); }
 
   return {
     erreurs: erreurs, avertissements: avertissements,

@@ -118,3 +118,13 @@ test('la base « repertoire-officiel » : niveau « assistant », libellé qui d
   assert.equal(cartes[0].prevalidee.niveau, 'assistant');
   assert.match(cartes[0].prevalidee.libelle, /numéro non vérifié/);
 });
+
+test('le repère « page-mairie » (coordonnées lues sur la page officielle d’une mairie) rend la fiche prête, niveau assistant', () => {
+  const v = { nom: 'Exemple', commune: 'Périgueux', telephone: '05 53 00 00 00', source: 'Annuaire de la mairie, lu le 01/12/2026' };
+  const t = prev.ecrire('', 'lieux', [{ id: 'exemple-24', base: 'page-mairie', valeurs: v }], ['exemple-24']);
+  const cartes = [{ id: 'exemple-24', valeurs: v }];
+  prev.annoter('lieux', cartes, t);
+  assert.equal(cartes[0].prevalidee.niveau, 'assistant');
+  assert.equal(cartes[0].prevalidee.valide, true);
+  assert.match(cartes[0].prevalidee.libelle, /mairie/);
+});

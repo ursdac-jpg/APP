@@ -13,9 +13,24 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "L'allocation aux adultes handicapés (AAH) et le travail"
     },
     {
+      "ficheId": "handicap-fin-du-cumul-ass-aah-au-31-decembre-2026",
+      "rayon": "handicap",
+      "titre": "Je touche l'ASS et l'AAH en même temps : que se passe-t-il au 31 décembre 2026 ?"
+    },
+    {
       "ficheId": "handicap-majoration-vie-autonome",
       "rayon": "handicap",
       "titre": "La majoration pour la vie autonome : un complément de l'AAH pour vivre chez soi"
+    },
+    {
+      "ficheId": "handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah",
+      "rayon": "handicap",
+      "titre": "Qui peut recevoir l'allocation aux adultes handicapés (AAH) ?"
+    },
+    {
+      "ficheId": "handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026",
+      "rayon": "handicap",
+      "titre": "Je travaille en Esat : comment mon AAH est-elle calculée à partir de fin 2026 ?"
     }
   ],
   "abandon-de-poste": [
@@ -495,6 +510,11 @@ var LEXIQUE_RENVOIS_CADRE = {
   ],
   "cmg": [
     {
+      "ficheId": "garde-complement-mode-de-garde-cmg",
+      "rayon": "garde",
+      "titre": "Le complément de libre choix du mode de garde (CMG) : l'aide de la CAF pour payer la garde"
+    },
+    {
       "ficheId": "garde-conge-supplementaire-de-naissance",
       "rayon": "garde",
       "titre": "Le congé supplémentaire de naissance : du temps en plus après l'arrivée d'un enfant"
@@ -503,6 +523,11 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "parents-separes-fixer-la-pension-alimentaire",
       "rayon": "parents-separes",
       "titre": "Fixer la pension alimentaire pour un enfant : l'accord entre parents ou le juge"
+    },
+    {
+      "ficheId": "parents-separes-residence-alternee-et-cmg",
+      "rayon": "parents-separes",
+      "titre": "Résidence alternée : chaque parent peut toucher l'aide pour faire garder l'enfant (CMG)"
     }
   ],
   "commandement-de-payer": [

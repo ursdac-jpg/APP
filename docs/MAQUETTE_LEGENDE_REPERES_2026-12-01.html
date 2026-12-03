@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  MAQUETTE (01/12/2026, consigne 678) : la légende des repères de temps et d'autonomie, en bas de chaque page de présentation de module.
+  Statut : PROPOSITION, rien n'est codé. Les textes se modifient en direct (zone « Textes à valider » en haut) ; « Copier mes textes » me les donne.
+  Ce que vous voyez : (1) une page de module avec ses deux repères CLIQUABLES ; (2) un clic descend à la légende, en bas, qui s'éclaire un instant ; (3) la flèche ronde en bas à droite remonte (elle existe déjà dans l'application).
+  Sur téléphone : la légende passe en une seule colonne.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_LEGENDE_REPERES_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : légende des repères</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { margin: 0; background: var(--bg-page, var(--bg-card)); color: var(--text-strong); }
+  .mq-barre { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .55rem .8rem; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); position: sticky; top: 0; z-index: 20; }
+  .mq-barre button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 8px; padding: .3rem .7rem; cursor: pointer; }
+  .mq-vue { margin: 1rem auto; padding: 0 16px 6rem; max-width: 900px; }
+  .mq-fond { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 1.1rem; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  .mq-note { color: var(--text-muted); font-size: .92rem; margin: .4rem 0 1rem; }
+  .mq-textes label { display: block; font-size: .8rem; font-weight: 700; margin-top: .5rem; }
+  .mq-textes textarea, .mq-textes input { width: 100%; font-size: .9rem; }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  /* Repères cliquables : un bouton qui garde l'aspect de la pastille */
+  .repere-ligne-clic { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; margin: .3rem 0 .7rem; }
+  .repere-ligne-clic button.repere-temps { cursor: pointer; font: inherit; min-width: 19.5rem; padding: .2rem .7rem .2rem .5rem; }
+  .repere-ligne-clic button.repere-temps:hover, .repere-ligne-clic button.repere-temps:focus-visible { border-color: var(--accent-solide); outline: 2px solid var(--accent-solide); outline-offset: 2px; }
+  .repere-ico { color: var(--accent-texte); margin-right: .25rem; font-size: 1rem; }
+  .repere-temps[data-autonomie="1"] .repere-temps-pts i:nth-child(-n+1),
+  .repere-temps[data-autonomie="2"] .repere-temps-pts i:nth-child(-n+2),
+  .repere-temps[data-autonomie="3"] .repere-temps-pts i { background: var(--accent-texte); }
+  .leg-bloc { scroll-margin-top: 4.5rem; border: 1px solid var(--border-strong); border-radius: 1.1rem; background: var(--bg-card); padding: 1rem 1.2rem; margin-top: 1.5rem; }
+  .leg-bloc.eclair { animation: legEclair 1.6s ease-out; }
+  @keyframes legEclair { 0% { box-shadow: 0 0 0 4px var(--accent-solide); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .leg-bloc h4 { font-size: 1.1rem; margin: 0 0 .6rem; }
+  .leg-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .leg-col h5 { font-size: 1rem; margin: 0 0 .5rem; display: flex; align-items: center; gap: .4rem; }
+  .leg-ligne { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .55rem; }
+  .leg-ligne .repere-temps { flex-shrink: 0; min-width: 0; }
+  .leg-ligne p { margin: 0; font-size: .93rem; }
+  .leg-pied { margin: .7rem 0 0; font-size: .93rem; color: var(--text-muted); }
+  @media (max-width: 640px) { .leg-grille { grid-template-columns: 1fr; } .repere-ligne-clic button.repere-temps { min-width: 0; width: 100%; max-width: 19.5rem; } }
+  .mq-haut { position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--accent-solide); background: var(--bg-card); color: var(--accent-solide); font-size: 1.3rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="mq-barre"><strong><i class="bi bi-info-circle"></i> Légende des repères</strong>
+  <button type="button" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button></div>
+
+<div class="mq-vue">
+  <div class="mq-fond mq-textes">
+    <strong>Textes à valider</strong> (ils se modifient en direct) :
+    <label for="tTitre">Titre de la légende</label><input id="tTitre" value="Comment lire ces deux repères">
+    <label for="tIntroT">Phrase du temps</label><textarea id="tIntroT" rows="2">Une idée de la durée, sans aucune minute annoncée : vous avancez à votre façon, et vous pouvez vous arrêter et reprendre.</textarea>
+    <label for="tT1">Temps : Rapide</label><textarea id="tT1" rows="2">Une séance courte suffit pour aller au bout.</textarea>
+    <label for="tT2">Temps : Un peu plus long</label><textarea id="tT2" rows="2">Prévoyez une séance plus longue, ou deux courtes.</textarea>
+    <label for="tT3">Temps : À votre rythme</label><textarea id="tT3" rows="2">Prenez le temps qu’il faut, en plusieurs fois si vous voulez : rien n’est chronométré.</textarea>
+    <label for="tIntroA">Phrase de l’autonomie</label><textarea id="tIntroA" rows="2">Ce que ce chemin vous demande, jamais ce que vous valez : aucun niveau n’est meilleur qu’un autre.</textarea>
+    <label for="tA1">Autonomie : Pas à pas</label><textarea id="tA1" rows="2">L’application vous guide d’écran en écran : vous suivez.</textarea>
+    <label for="tA2">Autonomie : Des choix à faire</label><textarea id="tA2" rows="2">Vous choisissez, et vous écrivez quelques lignes sur vous.</textarea>
+    <label for="tA3">Autonomie : Vous menez</label><textarea id="tA3" rows="2">Vous formulez vous-même, ou vous utilisez votre assistant en ligne sans que l’application vous guide.</textarea>
+    <label for="tPied">Phrase du bas</label><input id="tPied" value="Cliquez sur un repère, en haut de la page, pour revenir ici.">
+    <p style="margin:.7rem 0 0"><button type="button" class="btn btn-outline-primary btn-sm" id="mqCopier"><i class="bi bi-clipboard"></i> Copier mes textes</button> <span id="mqMsg" class="mq-note"></span></p>
+  </div>
+
+  <p class="mq-note">Une page de présentation de module (ici « Candidature express »). Cliquez sur « Temps à prévoir » ou sur « Autonomie » : la page descend à la légende, tout en bas. La flèche ronde remonte.</p>
+  <div class="mq-fond text-center">
+    <h1 style="font-size:1.7rem"><i class="bi bi-lightning-charge"></i> Candidature express</h1>
+    <p class="sousTitre">Votre CV mis en page et, si vous le voulez, votre lettre de motivation prête à coller.</p>
+    <div class="repere-ligne-clic">
+      <button type="button" class="repere-temps" data-niveau="1" data-aller="legende" aria-label="Temps à prévoir : rapide. Aller à l’explication en bas de la page."><i class="bi bi-clock repere-ico" aria-hidden="true"></i><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-pre" aria-hidden="true">Temps à prévoir :</span><span class="repere-temps-mot" aria-hidden="true">Rapide</span></button>
+      <button type="button" class="repere-temps" data-autonomie="3" data-aller="legende" aria-label="Autonomie : vous menez. Aller à l’explication en bas de la page."><i class="bi bi-compass repere-ico" aria-hidden="true"></i><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-pre" aria-hidden="true">Autonomie :</span><span class="repere-temps-mot" aria-hidden="true">Vous menez</span></button>
+    </div>
+  </div>
+  <div class="mq-fond"><h4>À quoi ça sert</h4><p>Obtenir très vite un CV dans un modèle et, si vous le souhaitez, une lettre de motivation qui tient dans le nombre de caractères du formulaire où vous postulez.</p></div>
+  <div class="mq-fond"><h4>Comment ça se passe</h4><p>Vous donnez votre CV et l’offre d’emploi, vous choisissez votre assistant, puis vous collez sa réponse ici.</p></div>
+  <div class="mq-fond"><h4>Ce qui reste à vous</h4><p>Le contenu : l’application s’occupe de la forme.</p></div>
+  <div class="mq-fond"><h4>Votre vie privée</h4><p>Avant l’envoi, vous masquez ce que vous ne voulez pas transmettre.</p></div>
+
+  <div class="leg-bloc" id="legende" tabindex="-1" aria-labelledby="legTitre">
+    <h4 id="legTitre"><i class="bi bi-info-circle"></i> <span id="oTitre"></span></h4>
+    <div class="leg-grille">
+      <div class="leg-col">
+        <h5><i class="bi bi-clock" style="color:var(--accent-texte)"></i> Le temps</h5>
+        <p class="leg-intro" id="oIntroT" style="font-size:.93rem"></p>
+        <div class="leg-ligne"><span class="repere-temps" data-niveau="1"><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-mot">Rapide</span></span><p id="oT1"></p></div>
+        <div class="leg-ligne"><span class="repere-temps" data-niveau="2"><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-mot">Un peu plus long</span></span><p id="oT2"></p></div>
+        <div class="leg-ligne"><span class="repere-temps" data-niveau="3"><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-mot">À votre rythme</span></span><p id="oT3"></p></div>
+      </div>
+      <div class="leg-col">
+        <h5><i class="bi bi-compass" style="color:var(--accent-texte)"></i> L’autonomie</h5>
+        <p class="leg-intro" id="oIntroA" style="font-size:.93rem"></p>
+        <div class="leg-ligne"><span class="repere-temps" data-autonomie="1"><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-mot">Pas à pas</span></span><p id="oA1"></p></div>
+        <div class="leg-ligne"><span class="repere-temps" data-autonomie="2"><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-mot">Des choix à faire</span></span><p id="oA2"></p></div>
+        <div class="leg-ligne"><span class="repere-temps" data-autonomie="3"><span class="repere-temps-pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="repere-temps-mot">Vous menez</span></span><p id="oA3"></p></div>
+      </div>
+    </div>
+    <p class="leg-pied" id="oPied"></p>
+  </div>
+
+  <div class="mq-q"><strong>Mes questions pour vous</strong><ol class="mb-0 mt-2">
+    <li><strong>Les textes ci-dessus vous conviennent-ils ?</strong> Modifiez-les directement en haut, puis « Copier mes textes ». Je les ai écrits pour dire ce que le chemin demande, jamais ce que la personne vaut.</li>
+    <li><strong>La phrase du bas</strong> (« Cliquez sur un repère… ») est-elle utile, ou la flèche ronde de remontée suffit-elle ?</li>
+    <li><strong>Sur les cartes de chemins</strong> (pas seulement sur les pages de présentation), un clic sur un repère mène aussi à cette légende, mais la carte est elle-même cliquable (elle ouvre le chemin). Je propose de ne rendre cliquables que les repères de la page de présentation, et de laisser les cartes entières mener au chemin. D’accord ?</li>
+    <li><strong>Même texte partout :</strong> la légende est identique sur toutes les pages (une seule source dans l’application), et les modules sans chemins la gardent aussi, car leurs deux repères existent.</li></ol></div>
+</div>
+<button type="button" class="mq-haut" id="mqHaut" aria-label="Remonter en haut de la page"><i class="bi bi-arrow-up"></i></button>
+
+<script>
+(function () {
+  function q(id) { return document.getElementById(id); }
+  var champs = [['tTitre', 'oTitre'], ['tIntroT', 'oIntroT'], ['tT1', 'oT1'], ['tT2', 'oT2'], ['tT3', 'oT3'], ['tIntroA', 'oIntroA'], ['tA1', 'oA1'], ['tA2', 'oA2'], ['tA3', 'oA3'], ['tPied', 'oPied']];
+  function maj() { champs.forEach(function (c) { q(c[1]).textContent = q(c[0]).value; }); }
+  champs.forEach(function (c) { q(c[0]).addEventListener('input', maj); });
+  maj();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-aller="legende"]'), function (b) {
+    b.addEventListener('click', function () {
+      var cible = q('legende');
+      cible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      cible.classList.remove('eclair'); void cible.offsetWidth; cible.classList.add('eclair');
+      setTimeout(function () { try { cible.focus({ preventScroll: true }); } catch (e) {} }, 400);
+    });
+  });
+  q('mqHaut').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  q('mqTheme').addEventListener('click', function () { if (document.documentElement.getAttribute('data-theme') === 'sombre') { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); } });
+  q('mqCopier').addEventListener('click', function () {
+    var o = {}; champs.forEach(function (c) { o[c[0]] = q(c[0]).value; });
+    var txt = JSON.stringify(o, null, 1);
+    try { navigator.clipboard.writeText(txt); q('mqMsg').textContent = 'Copié : collez-le dans la conversation.'; } catch (e) { q('mqMsg').textContent = 'Copie impossible ici.'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -102,8 +102,11 @@ validateur, pas un générateur). Le module lit les fichiers source directement 
    la maquette), seulement dans l'écran « Près de chez moi », filtrées par le département de
    `CLE_DEPARTEMENT_RESSOURCES`.
 5. Les digests trimestriels (`contenu/balayage/`, `contenu/chiffres/`) suivent le même principe de
-   lecture à la demande, jamais préchargés : les 8 derniers trimestres civils complets sont tentés un
-   par un (`fetch()` tolérant au 404), sans manifeste séparé - le nom du fichier fait foi.
+   lecture à la demande, jamais préchargés. Depuis le 30/11/2026, seuls les mois réellement publiés sont
+   demandés : la liste `digests.json` de chaque dossier (générée par `scripts/genererManifesteDigests.js`,
+   lue par `modules/digests-publies/logique.js`) remplace l'ancien balayage à l'aveugle, qui produisait
+   des erreurs 404 dans la console à chaque démarrage. Le nom du fichier reste la source ; la liste n'en
+   est que le reflet, vérifié par `tests/manifesteDigests.test.js` et régénéré par l'outil de veille.
    `contenu/a-confronter/` n'est pas encore lu par le module (voir étape 6 ci-dessous).
 
 ## Façade publique
@@ -220,8 +223,8 @@ de recherche envoyé par `lexique_recherche_utilisee`, plus exposé que tout ce 
    réel : route `'comprendre-le-cadre'` dans `js/app.js`, script + feuille de style dans `index.html`,
    stub dans `tests/_domStub.js`. Le module est désormais accessible depuis l'accueil réel d'ERIP.
 6. ✅ 2 des 5 « outils » de la maquette comme écrans de consultation : Balayage (« Ce qui a changé
-   récemment ») et Chiffres (« Comprendre les chiffres »), chargés sans manifeste séparé (le nom de
-   fichier fait foi, `<dernier-mois-du-trimestre>.md`). **Volontairement laissés de côté**, à trancher
+   récemment ») et Chiffres (« Comprendre les chiffres »), chargés d'après la liste des mois publiés
+   (`digests.json`, voir le point 5 plus haut ; le nom de fichier reste `<dernier-mois-du-trimestre>.md`). **Volontairement laissés de côté**, à trancher
    avec Denis avant de les construire : le digest Lexique (pas un digest du module, il alimente
    `docs/CORPUS_LEXIQUE.md`, décision VEILLE_PROMPTS.md 5quater), le digest À confronter (alimente un
    bloc par rayon, pas un écran à part, et aucun contenu réel pour aucun des 3 digests à ce jour), le

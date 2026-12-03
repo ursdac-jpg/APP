@@ -515,7 +515,6 @@ cmvEnregistrerVue('accueil', {
     var repere = function (icone, titre, texte) { return '<li><i class="bi ' + icone + '" aria-hidden="true"></i><span><b>' + titre + '</b>' + texte + '</span></li>'; };
     var carte = function (icone, titre, pour, faites, obtenez, savoir, chemin, libelle) {
       return '<div class="cml-entree"><i class="bi ' + icone + ' ico" aria-hidden="true"></i>' + (typeof htmlRepereTempsChemin === 'function' ? htmlRepereTempsChemin('metiers', chemin) : '') + '<h3>' + titre + '</h3><p class="cml-pour">' + pour + '</p>' +
-        (typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation(CMV_PRESENTATIONS[chemin].video) : '') +
         '<ul class="cml-reperes">' + repere('bi-pencil', 'Ce que vous faites', faites) + repere('bi-card-list', 'Ce que vous obtenez', obtenez) + repere('bi-info-circle', 'À savoir', savoir) + '</ul>' +
         '<button type="button" class="btn btn-primary" data-cml="entrer" data-chemin="' + chemin + '">' + libelle + '</button>' +
         '<button type="button" class="btn btn-outline-secondary" data-cml="presenter" data-chemin="' + chemin + '"><i class="bi bi-info-circle" aria-hidden="true"></i> Présentation de ce chemin</button></div>';
@@ -563,9 +562,8 @@ function cmvPlusDeMetiers() {
 }
 function pageIntroComprendreLesMetiers() {
   if (!cmvOuvert()) { naviguerVers('cv'); return; }
-  var bloc = function (icone, titre, fait, fort, video) {
-    return '<div class="cml-bloc"><h3><i class="bi ' + icone + '" aria-hidden="true"></i> ' + titre + '</h3><p><b>Ce qu’il fait :</b> ' + fait + '</p><p><b>Son point fort :</b> ' + fort + '</p>' +
-      (video && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation(video) : '') + '</div>';
+  var bloc = function (icone, titre, fait, fort) {
+    return '<div class="cml-bloc"><h3><i class="bi ' + icone + '" aria-hidden="true"></i> ' + titre + '</h3><p><b>Ce qu’il fait :</b> ' + fait + '</p><p><b>Son point fort :</b> ' + fort + '</p></div>';
   };
   var config = {
     temps: 'metiers',   // repère de temps (data/tempsModules.js, consigne 606)
@@ -600,16 +598,16 @@ function pageIntroComprendreLesMetiers() {
         '<p>Trois chemins pour explorer et comprendre des métiers à partir de vous, un qui part de la demande des employeurs. Vous pouvez en essayer un, puis un autre.</p>' +
         bloc('bi-search', 'Chercher un métier',
           'vous cherchez un métier précis, par son nom, un autre nom, un sigle ou son secteur, ou vous partez de ce que vous savez faire. Vous lisez sa fiche.',
-          'vous voyez ce que le métier demande vraiment, et vous pouvez de là découvrir des métiers proches.', 'chemin-metier') +
+          'vous voyez ce que le métier demande vraiment, et vous pouvez de là découvrir des métiers proches.') +
         bloc('bi-list-check', 'Partir de vos envies',
           'vous choisissez ce qui vous plaît (avec qui ou avec quoi, quelles actions, quels lieux, ce qui serait facile ou difficile pour vous). Des métiers vous sont proposés.',
-          'il part de vous, pas d’un métier. C’est le plus utile quand vous ne savez pas quel métier choisir.', 'chemin-actions') +
+          'il part de vous, pas d’un métier. C’est le plus utile quand vous ne savez pas quel métier choisir.') +
         bloc('bi-hexagon', 'Répondre à un questionnaire',
           'vous répondez à ' + cmvNombreQuestions() + ' questions en quatre parties. Votre résultat s’affiche à la fin, avec des métiers qui lui correspondent.',
-          'c’est le plus complet. Il repose sur beaucoup de réponses, pour des pistes plus justes.', 'chemin-questionnaire') +
+          'c’est le plus complet. Il repose sur beaucoup de réponses, pour des pistes plus justes.') +
         (typeof CMV_NOM_RECRUTE === 'string' ? bloc('bi-briefcase', CMV_NOM_RECRUTE,
           'vous cherchez surtout un emploi. Aucune question, et ce ne sont pas vos envies qui guident : vous voyez les métiers que les employeurs de votre département disent vouloir pourvoir, les emplois saisonniers et les endroits où l’on recrute en continu, avec les fiches pour candidater.',
-          'il va droit au concret. Pour l’instant, il ne couvre que la Dordogne et la Haute-Vienne.', 'chemin-recrute') : '') +
+          'il va droit au concret. Pour l’instant, il ne couvre que la Dordogne et la Haute-Vienne.') : '') +
         '<p class="cml-note mb-0 mt-2">Chaque chemin a aussi sa propre page de présentation : vous la trouvez sur la carte du chemin.</p>') +
       _introBlocSection('&#128218; Ce que vous trouvez dans ce module',
         '<p>Des fiches pour ' + cmvPlusDeMetiers() + ' métiers. Une fiche dit ce que fait le métier, ce qu’il demande (savoir-faire, savoir-être, savoirs), le niveau pour y accéder, ses conditions de travail (horaires, effort, environnement, contact avec les autres) et des métiers proches.</p>' +
@@ -666,6 +664,7 @@ function _cmvPageIntroChemin(chemin) {
     if (!cmvOuvert()) { naviguerVers('cv'); return; }
     var d = CMV_PRESENTATIONS[chemin], fabrique = (typeof window !== 'undefined') ? window[d.corps] : null;
     var config = {
+      temps: ['metiers', chemin],   // repères de temps et d'autonomie du chemin (consigne 677)
       routeRetour: CMV_ROUTE,
       detour: _cmvDetourPresentation && _cmvDetourChemin === chemin,
       detourLogo: CMV_ICONE,

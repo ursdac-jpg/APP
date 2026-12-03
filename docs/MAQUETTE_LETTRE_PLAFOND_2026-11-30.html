@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : lettre avec un maximum de caractères</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--sub:#f1f4f9;--txt:#1b2230;--muted:#5b6677;--bord:#d5dbe6;--acc:#1f5fbf;--accbg:#e3edfb;--ok:#157347;--okbg:#e4f4ea;--warn:#8a5a00;--warnbg:#fff4d6;--bad:#b02a37;--badbg:#fbe7e9;--new:#7a2e8a;--newbg:#f3e6f7}
+[data-theme="sombre"]{--bg:#12161d;--card:#1b212c;--sub:#222a37;--txt:#e8edf5;--muted:#a3adbd;--bord:#364055;--acc:#7fb0ff;--accbg:#223555;--ok:#6fd39b;--okbg:#173a28;--warn:#f0c36a;--warnbg:#3b2f10;--bad:#ff9aa5;--badbg:#44202a;--new:#e3a8f2;--newbg:#3a2342}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:0 16px 80px}
+.page{max-width:1100px;margin:0 auto}
+h1{font-size:1.6rem;margin:1rem 0 .3rem}
+h2{font-size:1.2rem;margin:0}
+p{margin:.4rem 0}.muted{color:var(--muted)}.small{font-size:.875rem}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.haut{position:sticky;top:0;z-index:5;background:var(--bg);padding:.5rem 0;display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--bord)}
+.mini{border:1px solid var(--bord);background:var(--card);border-radius:999px;padding:.25rem .8rem;font-size:.875rem}
+.rect{background:var(--card);border:2px solid var(--bord);border-radius:14px;margin:1rem 0;padding:.9rem 1.1rem 1.1rem}
+.etiq{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:.1rem .65rem;background:var(--sub);border:1px solid var(--bord);margin-right:.4rem}
+.etiq.new{background:var(--newbg);border-color:var(--new);color:var(--new)}
+.groupe{border:1px solid var(--bord);border-left:3px solid var(--acc);border-radius:10px;padding:.6rem .9rem;margin:.6rem 0;background:var(--card)}
+.groupe.new{border-left-color:var(--new);background:var(--newbg)}
+.groupe.grise{opacity:.55}
+.groupe .titre{font-weight:700;margin:0}
+.jetons{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0;align-items:center}
+.jeton{border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:.4rem .95rem;font-weight:600;font-size:.9rem}
+.jeton:hover{background:var(--accbg)}
+.jeton[aria-pressed="true"]{background:var(--acc);color:#fff}
+[data-theme="sombre"] .jeton[aria-pressed="true"]{color:#12161d}
+input[type=number]{width:9rem;border:2px solid var(--bord);border-radius:10px;padding:.35rem .6rem;background:var(--card)}
+.consigne{white-space:pre-wrap;background:var(--sub);border:1px dashed var(--bord);border-radius:10px;padding:.7rem .9rem;font:.9rem/1.45 ui-monospace,Consolas,monospace}
+.grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem;align-items:start}
+@media (max-width:760px){.grille{grid-template-columns:minmax(0,1fr)}}
+.fmt{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.fmt button{border:2px solid var(--bord);background:var(--card);border-radius:10px;padding:.45rem .9rem;font-weight:600}
+.fmt button.actif{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+textarea{width:100%;min-height:360px;border:2px solid var(--bord);border-radius:10px;padding:.7rem .9rem;background:var(--card);line-height:1.5;resize:vertical}
+.compteur{margin:.5rem 0;border-radius:10px;padding:.55rem .85rem;font-weight:600;border:1px solid var(--bord);background:var(--sub)}
+.compteur.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.compteur.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.compteur.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.barre{height:10px;border-radius:99px;background:var(--bord);overflow:hidden;margin-top:.4rem}
+.barre>i{display:block;height:100%;background:currentColor}
+.btn{border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:10px;padding:.55rem 1.1rem;font-weight:700}
+.btn.p{background:var(--acc);color:#fff}
+[data-theme="sombre"] .btn.p{color:#12161d}
+.retour{margin-top:.5rem;font-weight:600;min-height:1.4rem}
+.notes li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="haut">
+  <strong>Maquette du 30/11/2026 : lettre avec un maximum de caractères (consigne 641)</strong>
+  <span><button class="mini" id="bascule" type="button">Mode sombre</button></span>
+</div>
+
+<h1>Trois temps, dans l'ordre où la personne les vit</h1>
+<p class="muted">Tout est cliquable. Le compteur et le bouton de copie fonctionnent vraiment. Ce n'est qu'une maquette : rien n'est encore dans l'application.</p>
+
+<!-- ========== TEMPS 1 ========== -->
+<div class="rect">
+  <h2><span class="etiq">1</span>Avant l'assistant : « Régler le style du texte » de la lettre</h2>
+  <p class="small muted">Cet écran existe déjà et sert aux deux chemins de lettre. Seule la carte violette est nouvelle. Les autres réglages sont ceux d'aujourd'hui.</p>
+
+  <div class="groupe"><p class="titre">Niveau de langage souhaité</p>
+    <div class="jetons"><span class="jeton" aria-pressed="false">Naturel</span><span class="jeton" aria-pressed="true">Professionnel</span><span class="jeton" aria-pressed="false">Très professionnel</span></div></div>
+
+  <div class="groupe new" id="carteOu">
+    <p class="titre"><span class="etiq new">Nouveau</span>Où sera lue votre lettre ?</p>
+    <p class="small muted">Si un site vous demande de coller le texte dans une case limitée, choisissez la deuxième réponse : l'assistant écrira directement à la bonne longueur.</p>
+    <div class="jetons" id="jetonsOu">
+      <button type="button" class="jeton" data-ou="libre" aria-pressed="true">Sur une feuille ou dans un courriel</button>
+      <button type="button" class="jeton" data-ou="plafond" aria-pressed="false">Collée dans un formulaire en ligne, avec un maximum de caractères</button>
+    </div>
+    <div id="paliers" hidden>
+      <p class="small" style="margin-top:.6rem"><strong>Quel est ce maximum ?</strong> Recopiez le nombre indiqué sous la case du formulaire.</p>
+      <div class="jetons" id="jetonsPaliers">
+        <button type="button" class="jeton" data-n="1200" aria-pressed="false">1 200</button>
+        <button type="button" class="jeton" data-n="1500" aria-pressed="true">1 500 (France Travail)</button>
+        <button type="button" class="jeton" data-n="2000" aria-pressed="false">2 000</button>
+        <button type="button" class="jeton" data-n="4000" aria-pressed="false">4 000 (Indeed)</button>
+        <button type="button" class="jeton" data-n="autre" aria-pressed="false">Un autre nombre</button>
+        <input type="number" id="autreN" min="300" max="10000" step="50" placeholder="Par exemple 1800" hidden aria-label="Maximum de caractères">
+      </div>
+      <p class="small muted">Les espaces comptent. Votre CV en PDF reste possible si le site accepte aussi un fichier joint.</p>
+    </div>
+  </div>
+
+  <div class="groupe" id="carteLongueur"><p class="titre">Longueur souhaitée</p>
+    <p class="small muted" id="aideLongueur">La quantité de détails dans le texte.</p>
+    <div class="jetons"><span class="jeton" aria-pressed="false">Très synthétique</span><span class="jeton" aria-pressed="true">Équilibrée</span><span class="jeton" aria-pressed="false">Détaillée</span></div></div>
+</div>
+
+<!-- ========== TEMPS 2 ========== -->
+<div class="rect">
+  <h2><span class="etiq">2</span>Ce que l'assistant reçoit en plus (invisible pour la personne)</h2>
+  <p class="small muted">Une ligne ajoutée au message déjà préparé par l'application, au même endroit que le niveau de langage et le ton. Elle ne part que si la personne a choisi un maximum. Formulation à valider par Denis.</p>
+  <div class="consigne" id="consigne"></div>
+</div>
+
+<!-- ========== TEMPS 3 ========== -->
+<div class="rect">
+  <h2><span class="etiq">3</span>Après l'assistant : la lettre arrive dans « La mise en page »</h2>
+  <p class="small muted">Quand un maximum a été choisi au temps 1, un troisième format apparaît à côté des deux autres et il est choisi d'office. Sans maximum, rien ne change.</p>
+  <div class="grille">
+    <div>
+      <p class="small" style="margin-bottom:0"><strong>Format</strong></p>
+      <div class="fmt" id="fmt">
+        <button type="button">Feuille A4</button>
+        <button type="button">Message par mail</button>
+        <button type="button" class="actif" id="fmtTexte">Texte à coller (1 500 caractères)</button>
+      </div>
+      <p class="small muted">« Texte à coller » : seulement le corps de la lettre, de « Monsieur » à la formule de fin. Sans adresses, sans date : le formulaire n'en veut pas.</p>
+      <p class="small" style="margin-top:1rem"><strong>Pour essayer le compteur</strong></p>
+      <div class="jetons">
+        <button type="button" class="jeton" data-ex="bon" aria-pressed="false">Lettre qui tient</button>
+        <button type="button" class="jeton" data-ex="long" aria-pressed="false">Lettre trop longue</button>
+        <button type="button" class="jeton" data-ex="court" aria-pressed="false">Lettre très courte</button>
+      </div>
+    </div>
+    <div>
+      <textarea id="texte" aria-label="Texte de la lettre"></textarea>
+      <div class="compteur" id="compteur"></div>
+      <div class="jetons">
+        <button type="button" class="btn p" id="copier">Copier le texte</button>
+        <button type="button" class="btn" id="pdf">Enregistrer en PDF</button>
+      </div>
+      <p class="retour" id="retour" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="rect">
+  <h2>Points à trancher ou à savoir</h2>
+  <ul class="notes small">
+    <li><strong>Sauts de ligne.</strong> Ici chaque saut de ligne compte pour 1 caractère. Certains formulaires en comptent 2. Je ne peux pas le savoir sans un essai réel sur le formulaire de France Travail. En attendant, la maquette garde 1 % de marge dans la consigne.</li>
+    <li><strong>Longueur souhaitée.</strong> Quand un maximum est choisi, ce réglage est grisé et remplacé par le maximum (essayez au temps 1).</li>
+    <li><strong>Le texte de la lettre.</strong> Le compteur ne compte que la lettre : la formule d'appel, le corps et la formule de politesse. L'objet et la signature n'y sont pas, car un formulaire ne les demande pas.</li>
+    <li><strong>Trop long malgré la consigne.</strong> Le compteur devient rouge et dit combien de caractères retirer. La personne corrige elle-même dans la case. L'application ne coupe jamais le texte toute seule.</li>
+    <li><strong>Prompts de lettre.</strong> Ils demandent aujourd'hui 330 à 420 mots. La consigne dit que le maximum les remplace. Si l'assistant hésite, une phrase dans le prompt réglerait le doute : c'est à Denis de décider.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+(function () {
+  var EX = {
+    bon: "Monsieur le Directeur,\n\nJe vous adresse ma candidature au poste de conseiller en insertion professionnelle (offre 216FMYG). Titulaire depuis novembre 2026 du titre professionnel de CIP, j’ai réalisé trois stages à Bergerac : à la Mission Locale (dispositif O2R), à l’ERIP et au PLIE. Ce qui me plaît dans ce métier, c’est de construire avec chaque personne un parcours réaliste et durable vers l’emploi.\n\nJ’y ai mené des entretiens, repéré les besoins et les freins, réalisé un diagnostic partagé, animé et créé des ateliers collectifs, suivi des dossiers sur VIeSION et fait des prescriptions. J’ai travaillé avec les entreprises, le conseil départemental, France Travail et les autres partenaires du territoire, comme votre offre le demande. Ces stages sont ma première expérience du métier.\n\nAvant cela, j’ai animé et accompagné des groupes pendant près de vingt ans, auprès d’enfants, d’adolescents et d’adultes. Mes tuteurs ont retenu mon écoute et mon sens de l’analyse. Je parle roumain, anglais et russe, ce qui peut aider auprès de personnes qui maîtrisent encore peu le français. Je vis en Dordogne, j’ai le permis B et un véhicule.\n\nJe serais heureux de vous rencontrer pour échanger sur ce poste. Mon CV est joint. Je vous prie d’agréer, Monsieur le Directeur, l’expression de mes salutations distinguées.",
+    court: "Monsieur le Directeur,\n\nJe vous adresse ma candidature au poste de conseiller en insertion professionnelle (offre 216FMYG). Titulaire du titre professionnel de CIP depuis novembre 2026, j’ai réalisé trois stages à Bergerac.\n\nJe vous prie d’agréer, Monsieur le Directeur, l’expression de mes salutations distinguées."
+  };
+  EX.long = EX.bon.replace("Je serais heureux", "Je souhaite exercer ce métier dans la durée, auprès de personnes qui ont besoin d’un accompagnement attentif, régulier et réaliste, au sein d’une équipe dont je partage les valeurs d’accueil et de solidarité.\n\nJe serais heureux");
+
+  var etat = { ou: "libre", n: 1500 };
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = function (x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
+
+  function bascule(groupe, attr, valeur) {
+    groupe.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === valeur)); });
+  }
+  function majConsigne() {
+    var c = $("consigne");
+    if (etat.ou === "libre") {
+      c.textContent = "(aucune ligne ajoutée : le message part comme aujourd’hui)";
+    } else {
+      var bas = Math.floor(etat.n * 0.95);
+      c.textContent = "- Maximum de caractères : le texte de la lettre, de la formule d’appel à la formule de politesse (objet et signature exclus), ne doit JAMAIS dépasser " + nf(etat.n) + " caractères, espaces compris. Visez entre " + nf(bas) + " et " + nf(Math.floor(etat.n * 0.99)) + " caractères. Gardez les idées les plus importantes pour le poste et retirez d’abord les formules et les répétitions. Cette règle remplace toute règle de longueur en mots.";
+    }
+    var plafond = etat.ou === "plafond";
+    $("carteLongueur").classList.toggle("grise", plafond);
+    $("aideLongueur").textContent = plafond ? "Remplacée par le maximum de caractères choisi ci-dessus." : "La quantité de détails dans le texte.";
+    $("fmtTexte").textContent = "Texte à coller (" + nf(etat.n) + " caractères)";
+    majCompteur();
+  }
+  function majCompteur() {
+    var t = $("texte").value, n = t.length, max = etat.n, c = $("compteur");
+    var part = Math.min(100, Math.round(n / max * 100));
+    var barre = '<div class="barre"><i style="width:' + part + '%"></i></div>';
+    if (n > max) {
+      c.className = "compteur bad";
+      c.innerHTML = nf(n) + " sur " + nf(max) + " caractères : " + nf(n - max) + " en trop. Retirez une phrase dans la case ci-dessus." + barre;
+    } else if (n < max * 0.8) {
+      c.className = "compteur warn";
+      c.innerHTML = nf(n) + " sur " + nf(max) + " caractères : il reste de la place (" + nf(max - n) + "). Vous pouvez ajouter un exemple." + barre;
+    } else {
+      c.className = "compteur ok";
+      c.innerHTML = nf(n) + " sur " + nf(max) + " caractères : la lettre tient dans la case." + barre;
+    }
+  }
+  function charger(cle) { $("texte").value = EX[cle]; bascule(document.querySelector('[data-ex]').parentNode, "data-ex", cle); majCompteur(); }
+
+  $("jetonsOu").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ou]"); if (!b) { return; }
+    etat.ou = b.getAttribute("data-ou"); bascule($("jetonsOu"), "data-ou", etat.ou);
+    $("paliers").hidden = etat.ou !== "plafond"; majConsigne();
+  });
+  $("jetonsPaliers").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-n]"); if (!b) { return; }
+    var v = b.getAttribute("data-n"); bascule($("jetonsPaliers"), "data-n", v);
+    $("autreN").hidden = v !== "autre";
+    if (v === "autre") { $("autreN").focus(); var x = parseInt($("autreN").value, 10); if (x >= 300) { etat.n = x; } } else { etat.n = parseInt(v, 10); }
+    majConsigne();
+  });
+  $("autreN").addEventListener("input", function () { var x = parseInt(this.value, 10); if (x >= 300) { etat.n = x; majConsigne(); } });
+  document.querySelectorAll("[data-ex]").forEach(function (b) { b.addEventListener("click", function () { charger(b.getAttribute("data-ex")); }); });
+  $("texte").addEventListener("input", majCompteur);
+  $("copier").addEventListener("click", function () {
+    var t = $("texte").value, r = $("retour");
+    var fin = function () { r.style.color = "var(--ok)"; r.textContent = "✓ Le texte de la lettre est copié (" + nf(t.length) + " caractères) : collez-le dans le formulaire avec Ctrl + V."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(fin, fin); } else { fin(); }
+  });
+  $("pdf").addEventListener("click", function () { $("retour").style.color = "var(--muted)"; $("retour").textContent = "(Maquette : le PDF complet reste disponible comme aujourd’hui, pour les sites qui acceptent un fichier.)"; });
+  $("bascule").addEventListener("click", function () {
+    var s = document.documentElement.getAttribute("data-theme") === "sombre";
+    if (s) { document.documentElement.removeAttribute("data-theme"); } else { document.documentElement.setAttribute("data-theme", "sombre"); }
+  });
+  charger("bon"); majConsigne();
+})();
+</script>
+</body>
+</html>

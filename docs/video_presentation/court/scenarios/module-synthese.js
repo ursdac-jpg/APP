@@ -1,13 +1,16 @@
-/* Présentation de « Ma synthèse » (environ 1 minute 20) : la page, « Mon parcours », la lecture par l'assistant en ligne, la disquette. Clé : synthese. Parcours joué dans l'application réelle. */
+/* Film de présentation de « Ma synthèse » (module Explorer les métiers). Clé : synthese.
+   Le film commence sur la page de la synthèse elle-même (le passage fictif et la navigation sont joués avant), puis montre « Mon parcours », la lecture par l'assistant en ligne et la disquette. */
 const { preparer, versModule, versAccueilModule, dormir } = require('./metiers-commun');
 module.exports = {
+  cleApp: 'synthese',
+  essentiel: 'Une seule page pour rassembler ce que vous avez trouvé dans Explorer les métiers : vos résultats, votre parcours, des pistes de réflexion.',
   blocs: [
-    { id: 's1', voix: 'Ma synthèse rassemble, sur une seule page, ce que vous avez trouvé dans Explorer les métiers : le métier retenu, vos envies, vos résultats.', sous_titre: 'Ma synthèse : vos résultats rassemblés sur une seule page.' },
-    { id: 's2', voix: 'Vous pouvez y ajouter ce que les tests ne disent pas : votre niveau d’études, ce qui compte pour vous en ce moment, vos propres mots.', sous_titre: 'Ce que les tests ne disent pas : niveau d’études, ce qui compte pour vous, vos mots.' },
-    { id: 's3', voix: 'Dans Mon parcours, vous ajoutez les métiers que vous avez déjà exercés, jusqu’à cinq. Pour chacun, vous cochez ce que vous avez vraiment pratiqué.', sous_titre: 'Mon parcours : jusqu’à cinq métiers exercés, et ce que vous y avez pratiqué.' },
-    { id: 's4', voix: 'L’application montre alors ce qui vous servirait déjà pour une piste, et ce qui resterait à construire. Ce n’est pas un CV : seuls des noms de métiers et de compétences peuvent être lus.', sous_titre: 'Ce qui vous servirait déjà, ce qui resterait à construire. Ce n’est pas un CV.' },
-    { id: 's5', voix: 'Si vous le souhaitez, vous demandez à l’assistant en ligne de lire l’ensemble. Vous relisez la demande avant qu’elle parte, puis vous revenez coller sa réponse. Il propose des pistes de réflexion, jamais une note.', sous_titre: 'L’assistant en ligne lit l’ensemble : vous relisez la demande, puis vous collez sa réponse.' },
-    { id: 's6', voix: 'Enfin, vous pouvez garder votre synthèse dans la disquette, ou l’imprimer. Rien n’est conservé sans votre accord.', sous_titre: 'Garder la synthèse dans la disquette, ou l’imprimer.' }
+    { id: 's1', cle: 'La synthèse', voix: 'Ma synthèse rassemble, sur une seule page, ce que vous avez trouvé dans Explorer les métiers : le métier retenu, vos envies, vos résultats.', sous_titre: 'Ma synthèse : vos résultats rassemblés sur une seule page.' },
+    { id: 's2', cle: 'Ce que les tests ne disent pas', voix: 'Vous pouvez y ajouter ce que les tests ne disent pas : votre niveau d’études, ce qui compte pour vous en ce moment, vos propres mots.', sous_titre: 'Ce que les tests ne disent pas : niveau d’études, ce qui compte pour vous, vos mots.' },
+    { id: 's3', cle: 'Mon parcours', voix: 'Dans Mon parcours, vous ajoutez les métiers que vous avez déjà exercés, jusqu’à cinq. Pour chacun, vous cochez ce que vous avez vraiment pratiqué.', sous_titre: 'Mon parcours : jusqu’à cinq métiers exercés, et ce que vous y avez pratiqué.' },
+    { id: 's4', cle: 'Ce qui vous servirait déjà', voix: 'L’application montre alors ce qui vous servirait déjà pour une piste, et ce qui resterait à construire. Ce n’est pas un CV : seuls des noms de métiers et de compétences peuvent être lus.', sous_titre: 'Ce qui vous servirait déjà, ce qui resterait à construire. Ce n’est pas un CV.' },
+    { id: 's5', cle: 'L’assistant en ligne', voix: 'Si vous le souhaitez, vous demandez à l’assistant en ligne de lire l’ensemble. Vous relisez la demande avant qu’elle parte, puis vous revenez coller sa réponse. Il propose des pistes de réflexion, jamais une note.', sous_titre: 'L’assistant en ligne lit l’ensemble : vous relisez la demande, puis vous collez sa réponse.' },
+    { id: 's6', cle: 'La disquette', voix: 'Enfin, vous pouvez garder votre synthèse dans la disquette, ou l’imprimer. Rien n’est conservé sans votre accord.', sous_titre: 'Garder la synthèse dans la disquette, ou l’imprimer.' }
   ],
   async jouer(o) {
     const p = o.p;
@@ -15,10 +18,11 @@ module.exports = {
     // Un passage fictif (Animateur retenu) pour que la synthèse existe.
     await p.evaluate(async () => { _synChargerFiches(); for (let k = 0; k < 80 && !_synFichesPretes(); k++) { await new Promise(r => setTimeout(r, 250)); } const D = pmdDonnees(), i = D.m.findIndex(r => r[0] === 'Cuisinier de collectivité'); synBasculerRetenu(1, D.m[i][0], D.m[i].code); cmvRendre(); });
     await dormir(1.0);
-    await p.mouse.move(640, 620); o.mx = 640; o.my = 620; await dormir(0.4);
+    await p.evaluate(() => cmvAller('synthese')); await dormir(1.5);
+    await p.evaluate(() => window.scrollTo(0, 0)); await o.aller(80, 420, 300); await dormir(0.4);
     o.commencer();
     await o.bloc('s1');
-    await o.cliquer(p.locator('[data-cml="aller"][data-vue="synthese"]'), 800); await dormir(1.5);
+    await dormir(1.0);
     await o.defiler(250, 1800); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('s2');

@@ -60,7 +60,7 @@ async function versAssistant(a, j) {
 
 async function jouer(a, j, voie) {
   await deposerCv(a, j);
-  j.info('choix de la voie ' + voie + ' : ' + await a.clic('', 'VOIE ' + voie));
+  j.info('choix de la voie ' + voie + ' : ' + await a.clic('', 'CHEMIN ' + voie));
   await a.attendre(900);
   if (process.env.REPRISE) { await require('./reprise.js').tester(a, j, 'reprise voie ' + voie + ' (Reprendre)', 'reprendre-cv'); return; }
   await passerChoixMissions(a, j, voie === 3 ? 'moi' : 'assistant');

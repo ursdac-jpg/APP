@@ -63,6 +63,18 @@ function creer(p, duree) {
     const y0 = await p.evaluate(() => window.scrollY); const n = Math.max(6, Math.round(ms / 40));
     for (let i = 1; i <= n; i++) { await p.evaluate(v => window.scrollTo(0, v), y0 + (y - y0) * (i / n)); await dormir(ms / 1000 / n); }
   };
+  // Touches du clavier à l'écran (geste « faire à la main », consigne 701) : une pastille par touche, en bas de l'écran, le temps de la phrase. Rien d'autre n'est modifié dans la page.
+  o.touches = async (liste, ms = 1600) => {
+    await p.evaluate(l => {
+      const e = document.createElement('div'); e.id = '__touches';
+      e.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483645;display:flex;gap:10px;align-items:center;pointer-events:none;font:700 30px/1 system-ui,Segoe UI,sans-serif;color:#111;';
+      e.innerHTML = l.map(k => '<span style="min-width:64px;padding:12px 18px;text-align:center;background:#fff;border:3px solid #111;border-bottom-width:7px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)">' + k + '</span>').join('<span style="font-size:26px;color:#fff;text-shadow:0 1px 3px #000">+</span>');
+      document.documentElement.appendChild(e);
+    }, liste);
+    await dormir(ms / 1000);
+    await p.evaluate(() => { const e = document.getElementById('__touches'); if (e) e.remove(); });
+    await dormir(0.3);
+  };
   return o;
 }
 module.exports = { dormir, CURSEUR, creer };

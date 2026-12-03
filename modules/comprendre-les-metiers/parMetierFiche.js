@@ -161,6 +161,9 @@ function _pmfCopierPuisOuvrir(texte, zone, ouvrir) {
 }
 function _pmfDireOuverture(A, bloque) {
   var p = document.getElementById('pmfOuvert'); if (!p) { return; }
+  // Le geste de l'assistant choisi, et seulement lui (ChatGPT : aussi la recherche web, qui change la réponse) : consigne 691.
+  var g = document.getElementById('pmfGeste');
+  if (g && typeof htmlVideoGeste === 'function') { g.innerHTML = htmlVideoGeste(A.id + '-demande') + (A.id === 'chatgpt' ? htmlVideoGeste('chatgpt-recherche-web') : ''); }
   p.innerHTML = bloque
     ? 'La demande est copiée, mais votre navigateur a bloqué l’ouverture de ' + _pmfE(A.nom) + '. Ouvrez-le avec ce bouton : <a class="btn btn-outline-primary btn-sm" href="' + _pmfE(A.url) + '" target="_blank" rel="noopener">Ouvrir ' + _pmfE(A.nom) + '</a>. Dans sa zone de conversation, faites ensuite <span class="cle-pulse">Ctrl + V</span>, puis appuyez sur <strong>Entrée</strong>.'
     : 'La demande est copiée. ' + _pmfE(A.nom) + ' s’ouvre dans un nouvel onglet : cliquez dans sa zone de conversation, faites <span class="cle-pulse">Ctrl + V</span>, puis appuyez sur <strong>Entrée</strong>. Vous pourrez revenir ici ensuite.';
@@ -217,7 +220,8 @@ function _pmfFormulaireOffres(sujet, avecChoix) {
       '<div class="mt-2 d-flex flex-wrap gap-2"><button type="button" class="btn btn-outline-primary" data-pmf="copier"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier la demande</button>' +
       PMF_ASSISTANTS_OFFRES.map(function (id) { var A = _pmfAssistant(id); return A ? '<button type="button" class="btn btn-outline-primary" data-pmf="copierouvrir" data-v="' + id + '"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Copier et ouvrir ' + _pmfE(A.nom) + '</button>' : ''; }).join('') + '</div>' +
       '<p class="note mt-2 mb-0" id="pmfOuvert" role="status" aria-live="polite"></p>' +
-      (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('chatgpt-demande') + htmlVideoGeste('perplexity-demande') + htmlVideoGeste('chatgpt-recherche-web') : '') + '</div>';
+      // Les gestes de l'assistant n'apparaissent qu'après le choix de l'assistant (consigne 691) : voir _pmfDireOuverture.
+      '<div id="pmfGeste"></div></div>';
   }
   return h;
 }

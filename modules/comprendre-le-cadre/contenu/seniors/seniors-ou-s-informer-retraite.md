@@ -22,6 +22,9 @@ sources:
   - lassuranceretraite
 ce_qui_change_souvent:
   - "Les services en ligne du compte retraite"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge à partir duquel il est proposé | à partir de 45 ans | seuil"
 revisions:
   - "2026-11-04 : la page info-retraite.fr confirme le compte retraite, les démarches et les simulations en ligne ; le relevé de carrière, l'estimation du montant, FranceConnect, la CARSAT, l'entretien information retraite à partir de 45 ans et France services n'y figurent pas (détails retirés ou assouplis ; la CARSAT Nouvelle-Aquitaine reste à confirmer)"
   - "2026-11-04 : les pages d'info-retraite.fr et de Service Public confirment le compte retraite (informations personnalisées, simulations) et l'entretien information retraite (dès 45 ans, personnalisé et gratuit) ; la CARSAT Nouvelle-Aquitaine reste à confirmer"

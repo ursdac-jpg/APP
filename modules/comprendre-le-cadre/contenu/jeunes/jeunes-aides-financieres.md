@@ -20,8 +20,12 @@ ce_qui_change_souvent:
   - "Les montants et conditions du fonds d'aide aux jeunes (fixés par le département)"
   - "Le montant de l'allocation du contrat d'engagement jeune"
   - "Les aides propres à chaque Mission locale et collectivité"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des jeunes concernés | de 18 à 25 ans | seuil"
 revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cej (01/04/2026), un-jeune-une-solution)"
+  - "2026-12 : âge des jeunes concernés par le fonds d'aide aux jeunes précisé (de 18 à 25 ans), d'après la fiche Service Public relue le 02/12/2026, pour que le texte de la fiche et le mot « fonds d'aide aux jeunes » du Lexique disent la même chose"
 phrase_generale: "Plusieurs aides existent pour les jeunes qui ont peu ou pas de revenus, comme l'allocation du contrat d'engagement jeune ou d'autres aides ponctuelles, car le RSA est en principe réservé aux adultes plus âgés. Les montants, les âges et les conditions changent régulièrement : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
 collecte: jeunes.collecte.md
 ---
@@ -30,7 +34,7 @@ Il n'y a pas de RSA avant vingt-cinq ans, sauf cas particulier. Mais plusieurs a
 
 L'allocation du contrat d'engagement jeune, versée pendant ce parcours par la Mission locale ou France Travail, peut atteindre 566 euros par mois depuis avril 2026, selon vos ressources.
 
-Le fonds d'aide aux jeunes est une aide ponctuelle du conseil départemental, demandée par la Mission locale, pour un besoin urgent : transport, hébergement, alimentation, permis, frais de formation. Son montant et ses conditions dépendent du département.
+Le fonds d'aide aux jeunes est une aide ponctuelle du conseil départemental, demandée par la Mission locale, pour un besoin urgent : transport, hébergement, alimentation, permis, frais de formation. Il concerne les jeunes de 18 à 25 ans. Son montant et ses conditions dépendent du département.
 
 L'aide à la mobilité de France Travail couvre les frais liés à un entretien, une formation ou une reprise d'emploi éloignée du domicile.
 

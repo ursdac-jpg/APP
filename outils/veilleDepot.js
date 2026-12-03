@@ -36,6 +36,8 @@ const sansNumero = require('./veilleSansNumero.js');
 const sansSite = require('./veilleSansSite.js');
 const attente = require('./veilleAttente.js');
 const motsVerifies = require('./veilleMotsVerifies.js');
+const chiffresFiches = require('./veilleChiffresFiches.js');   // Une seule source pour les chiffres (consigne 682) : la fiche écrit, le mot est recopié
+const motsFiches = require('./veilleMotsFiches.js');   // Lexique et fiches liés (consigne 660) : compare, ne réécrit rien
 const logiqueTerritoire = require('../modules/mon-territoire/logique.js');
 const RE_TERRITOIRE_CHIFFRES = /^(departements-region|regions-france|zones-emploi|entreprises-departements|salaires-insee|niveau-de-vie-insee|age-insee|formation-insee|secteurs-insee|temps-partiel-insee|generalistes-insee|demandeurs-dares|portrait-chiffres|europe-eurostat|europe-economie-eurostat|smic-dares|pouvoir-achat-insee|(medecins|dentistes|pharmaciens|specialistes)-(departements-region|regions-france))\.md$/;
 
@@ -77,7 +79,7 @@ const RAYONS_HORS_FICHES = ['balayage', 'methode'];
 const DOSSIER_CADRE = ['modules', 'comprendre-le-cadre', 'contenu'];
 const DOSSIER_CHIFFRES = ['modules', 'comprendre-les-chiffres', 'contenu'];
 // Tous les fichiers que « genererBaseVeille.js » réécrit : sauvegardés avant, remis en cas d'échec, enregistrés avec la publication (leçon 9.122 : l'index de la recherche et les délais manquaient, un échec les laissait modifiés).
-const FICHIERS_GENERES = [['outils', 'base_fiches.js'], ['data', 'lexique-renvois-cadre.js'], ['data', 'indexFichesCadre.js'], ['modules', 'comprendre-le-cadre', 'donnees', 'delais.json'], ['modules', 'comprendre-le-cadre', 'donnees', 'fiches-recentes.json']];
+const FICHIERS_GENERES = [['outils', 'base_fiches.js'], ['data', 'lexique-renvois-cadre.js'], ['data', 'lexique.js'], ['data', 'indexFichesCadre.js'], ['modules', 'comprendre-le-cadre', 'donnees', 'delais.json'], ['modules', 'comprendre-le-cadre', 'donnees', 'fiches-recentes.json'], ['modules', 'comprendre-le-cadre', 'contenu', 'balayage', 'digests.json'], ['modules', 'comprendre-les-chiffres', 'contenu', 'digests.json']];
 
 // Lance une commande avec des arguments fixes (jamais un shell). Rend { code, sortie }.
 function lancerCommande(racine, programme, args, options) {
@@ -497,7 +499,7 @@ function creerDepot(racine, options) {
 
   function publierInterne(fichiers, options) {
     if (!Array.isArray(fichiers) || !fichiers.length) { return { ok: false, code: 'vide', erreur: 'Aucun fichier a publier.' }; }
-    if (fichiers.length > 60) { return { ok: false, code: 'trop', erreur: 'Trop de fichiers d\'un coup (60 au plus).' }; }
+    if (fichiers.length > 100) { return { ok: false, code: 'trop', erreur: 'Trop de fichiers d\'un coup (100 au plus).' }; }
     if (branche() !== 'master') { return { ok: false, code: 'branche', erreur: 'Le depot n\'est pas sur la branche principale (master) : changez de branche avant de publier.' }; }
     const rayons = rayonsExistants(racine);
     const valides = [], erreurs = [], vus = {};
@@ -556,6 +558,11 @@ function creerDepot(racine, options) {
         if (v.type === 'lexique-champs') {
           const original = tousLx.filter(function (x) { return x.id === v.nom; })[0];
           if (!original) { return { ok: false, code: 'mot-absent', erreur: v.nom + ' : ce mot n\'existe pas dans le Lexique (la creation d\'un mot ne passe pas par cette voie).' }; }
+          // Les chiffres d'un mot lié à une fiche ne se saisissent pas ici (consigne 682) : seules la source officielle et la phrase générale du bloc restent modifiables.
+          const lie = motsDepuisFiches(motsFiches.lireRenvois(lireTexteDepot('data/lexique-renvois-cadre.js') || ''))[v.nom];
+          if (lie && v.champs && v.champs.details && original.details && (JSON.stringify(v.champs.details.lignes) !== JSON.stringify(original.details.lignes) || v.champs.details.verifieLe !== original.details.verifieLe)) {
+            return { ok: false, code: 'chiffres-de-la-fiche', erreur: v.nom + ' : ses chiffres sont lus dans la fiche « ' + lie.titre + ' ». Pour les changer, modifiez la fiche : le mot est mis à jour tout seul à l\'enregistrement.' };
+          }
           const mot = Object.assign({}, original, v.champs);
           const verif = motsLexique.verifierMot(mot, tousLx.filter(function (x) { return x.id !== v.nom; }), { original: original, phrase: v.phrase, transition: transitionIds() });
           if (verif.erreurs.length) { return { ok: false, code: 'lexique-mot', erreur: v.nom + ' : ' + verif.erreurs[0], erreurs: verif.erreurs }; }
@@ -870,6 +877,12 @@ function creerDepot(racine, options) {
     if (!seulementSas && fs.existsSync(base)) { etapes.push(lancer(process.execPath, ['scripts/genererBaseVeille.js'])); }
     const renvois = path.join(racine, 'scripts', 'genererRenvoisCadre.js');
     if (!seulementSas && fs.existsSync(renvois)) { etapes.push(lancer(process.execPath, ['scripts/genererRenvoisCadre.js'])); }
+    // Les chiffres des mots du Lexique lus dans une fiche (consigne 682) : la fiche vient de changer, le mot est recopié depuis elle dans le même enregistrement.
+    const chiffresMots = path.join(racine, 'scripts', 'genererChiffresLexique.js');
+    if (!seulementSas && fs.existsSync(chiffresMots)) { etapes.push(lancer(process.execPath, ['scripts/genererChiffresLexique.js'])); }
+    // La liste des mois de digest publiés (balayage et chiffres) : un nouveau digest entre dans l'application sans erreur 404 et sans geste de plus.
+    const moisDigests = path.join(racine, 'scripts', 'genererManifesteDigests.js');
+    if (!seulementSas && fs.existsSync(moisDigests)) { etapes.push(lancer(process.execPath, ['scripts/genererManifesteDigests.js'])); }
     const echecGen = etapes.find(function (r) { return r.code !== 0; });
     if (echecGen) { restaurer(); return { ok: false, code: 'generation', erreur: 'La mise a jour des copies de l\'outil a echoue : rien n\'est publie.', details: echecGen.sortie.split('\n').slice(-15).join('\n') }; }
     let avertissementsLexique = [];
@@ -1047,6 +1060,14 @@ function creerDepot(racine, options) {
     mots.forEach(function (m) { m.relations.forEach(function (r) { entrants[r[0]] = (entrants[r[0]] || 0) + 1; }); });
     cols.forEach(function (c) { c.fiches.forEach(function (id) { (parColl[id] = parColl[id] || []).push(c.titre); }); });
     const module_ = lireTexteDepot('modules/lexique/index.js') || '', R = motsLexique.REGLES, seuilDetails = motsLexique.lireSeuilDetails(module_);
+    // Lexique et fiches liés (consigne 660) : pour chaque mot à bloc de chiffres, les fiches du cadre qui le citent, plus récentes que lui ou sans l'un de ses chiffres (lecture seule).
+    const liens = motsFiches.controler(mots, motsFiches.lireRenvois(lireTexteDepot('data/lexique-renvois-cadre.js') || ''), function (rayon, id) {
+      if (!/^[a-z0-9-]+$/.test(String(rayon)) || !/^[a-z0-9-]+$/.test(String(id))) { return null; }
+      return motsFiches.lireFicheMarkdown(lireTexteDepot('modules/comprendre-le-cadre/contenu/' + rayon + '/' + id + '.md'));
+    }, idsRecoupes());   // les mots relus sur leur source officielle (registre existant) ne sont plus signalés tant qu'aucune fiche liée n'est plus récente qu'eux (consigne 667)
+    // Une seule source pour les chiffres (consigne 682) : les mots dont le bloc est recopié depuis une fiche (registre), avec le titre et la date de cette fiche (lecture seule dans l'écran).
+    const depuisFiche = motsDepuisFiches(motsFiches.lireRenvois(lireTexteDepot('data/lexique-renvois-cadre.js') || ''));
+    mots.forEach(function (m) { if (depuisFiche[m.id]) { depuisFiche[m.id].corpsEnRetard = chiffresFiches.nombresEnRetard(m.corps, m.details).map(function (n) { return n.replace('.', ','); }); } });   // les chiffres que la phrase du mot cite encore alors que sa fiche ne les porte plus
     const parSecond = {};   // le second niveau (« En savoir plus ») de chaque mot : lecture seule, avec ses chiffres et l'etat de son suivi (consigne 95 etendue)
     lexique.lireSecondNiveau(t).forEach(function (e) {
       const x = { id: e.id, titre: e.titre, chiffres: reperesChiffres.categoriesDe(e.corps).length > 0, suiviEtat: motsLexique.etatSuivi(e.suivi, aujourdhui(), seuilDetails), verifieLe: (e.suivi && e.suivi.verifieLe) || '' };
@@ -1054,7 +1075,7 @@ function creerDepot(racine, options) {
     });
     return {
       ok: true, aujourdhui: aujourdhui(),
-      seuilMois: seuilDetails, migrations: propositionsMigration(), categories: reperesChiffres.CATEGORIES, mots: mots.map(function (m) { return Object.assign({}, m, { detailsEtat: motsLexique.etatDetails(m.details, aujourdhui(), seuilDetails), secondNiveau: parSecond[m.id] || [], collections: parColl[m.id] || [], entrants: entrants[m.id] || 0, citeParCadre: citations[m.id] || 0, reperes: reperesChiffres.categoriesDe(m.corps), modifieLe: modifs[m.id] || '', verifieLe: verifs[m.id] || '', verifEtat: motsVerifies.etat(verifs[m.id], aujourdhui(), motsVerifies.SEUIL_MOIS) }); }),
+      seuilMois: seuilDetails, migrations: propositionsMigration(), recoupees: idsRecoupes(), categories: reperesChiffres.CATEGORIES, mots: mots.map(function (m) { return Object.assign({}, m, { chiffresDepuisFiche: depuisFiche[m.id] || null, detailsEtat: motsLexique.etatDetails(m.details, aujourdhui(), seuilDetails), secondNiveau: parSecond[m.id] || [], collections: parColl[m.id] || [], entrants: entrants[m.id] || 0, citeParCadre: citations[m.id] || 0, reperes: reperesChiffres.categoriesDe(m.corps), modifieLe: modifs[m.id] || '', verifieLe: verifs[m.id] || '', verifEtat: motsVerifies.etat(verifs[m.id], aujourdhui(), motsVerifies.SEUIL_MOIS), fichesRelues: !!(liens.parMot[m.id] && liens.parMot[m.id].relu), fichesARevoir: liens.parMot[m.id] && motsFiches.niveauMot(liens.parMot[m.id]) ? { phrase: motsFiches.phrase(liens.parMot[m.id]), plusRecentes: liens.parMot[m.id].plusRecentes.length, chiffresAbsents: liens.parMot[m.id].chiffresAbsents.length, niveau: motsFiches.niveauMot(liens.parMot[m.id]) } : null, fichesLiees: liens.parMot[m.id] ? liens.parMot[m.id].liees.length : 0 }); }),
       univers: motsLexique.libellesDepuis(module_, '_LEXIQUE_LIBELLES_UNIVERS', R.UNIVERS_CONNUS), registres: motsLexique.libellesDepuis(module_, '_LEXIQUE_LIBELLES_REGISTRES', R.REGISTRES_CONNUS), aideRegistres: motsLexique.AIDE_REGISTRES,
       regles: { maxVariantes: R.MAX_VARIANTES, maxVoirAussi: R.MAX_VOIR_AUSSI, maxNePasConfondre: R.MAX_A_NE_PAS_CONFONDRE, gabarits: R.GABARITS_CONNUS, maxLignesDetails: R.MAX_LIGNES_DETAILS },
       evolution: motsLexique.lireEvolution(lireTexteDepot(motsLexique.CHEMIN_EVOLUTION) || '').slice(0, 3000)
@@ -1076,6 +1097,23 @@ function creerDepot(racine, options) {
     const vus = ideesLexique.parser(lireTexteDepot(ideesLexique.CHEMIN_LISTE) || '').map(function (l) { return l.mot; });
     const r = ideesLexique.repererIdees(racine, tous, vus, {});
     return { ok: true, idees: r.idees, total: r.total, lus: r.lus };
+  }
+  // Fiches dont les chiffres ont ete recoupes (outils/lexique_chiffres_recoupees.txt) : l'outil propose de les cocher d'un coup pour dater leurs chiffres.
+  // Les mots dont les chiffres sont lus dans une fiche (outils/lexique_chiffres_depuis_fiches.txt) : { idMot: { fiche, rayon, titre, verifieLe } }.
+  function motsDepuisFiches(renvois) {
+    const sortie = {};
+    chiffresFiches.lireLiens(lireTexteDepot('outils/lexique_chiffres_depuis_fiches.txt') || '').forEach(function (l) {
+      if (!l.mot || !l.fiche) { return; }
+      const r = ((renvois || {})[l.mot] || []).filter(function (x) { return x.ficheId === l.fiche; })[0] || {};
+      let verifieLe = '';
+      if (r.rayon && /^[a-z0-9-]+$/.test(String(r.rayon))) { const lue = chiffresFiches.lireChiffresFiche(lireTexteDepot('modules/comprendre-le-cadre/contenu/' + r.rayon + '/' + l.fiche + '.md') || ''); verifieLe = lue ? lue.verifieLe : ''; }   // la date que prend le mot : la plus récente entre la fiche et la relecture de ses chiffres
+      sortie[l.mot] = { fiche: l.fiche, rayon: r.rayon || '', titre: r.titre || l.fiche, verifieLe: verifieLe };
+    });
+    return sortie;
+  }
+  function idsRecoupes() {
+    const brut = lireTexteDepot('outils/lexique_chiffres_recoupees.txt');
+    return brut ? brut.split(String.fromCharCode(10)).map(function (l) { return l.replace(/#.*$/, '').trim(); }).filter(Boolean) : [];
   }
   // Les propositions de migration des chiffres (case M7) : outils/sas/migration_chiffres.sas.txt, une ligne JSON par fiche. Seules celles dont la fiche est ENCORE sur la liste de transition sont proposees.
   function propositionsMigration() {
@@ -1577,7 +1615,26 @@ function creerDepot(racine, options) {
       fichesExistantes: function () { if (!cacheExistantes) { cacheExistantes = fichesPourRessemblance(rayons); } return cacheExistantes; },
       sourcesConnues: registre ? registre.map(function (l) { return l.nom; }) : null,
       lexiqueIds: tLexique ? lexique.identifiantsExistants(tLexique.toString('utf8')) : null,
-      adresseDe: function (nom) { const l = registre && registre.filter(function (x) { return x.nom === nom; })[0]; return l ? l.adresse : ''; }
+      adresseDe: function (nom) { const l = registre && registre.filter(function (x) { return x.nom === nom; })[0]; return l ? l.adresse : ''; },
+      // Source unique des chiffres (consigne 682) : ce que la fiche proposée (texte complet après application) changerait dans les mots du Lexique qui lisent leurs chiffres chez elle.
+      chiffresLexique: function (ficheId, texteFiche) {
+        const f = chiffresFiches.lireChiffresFiche(texteFiche);
+        const liens = chiffresFiches.lireLiens(lireTexteDepot('outils/lexique_chiffres_depuis_fiches.txt') || '').filter(function (l) { return l.fiche === ficheId; });
+        const erreurs = chiffresFiches.verifierChiffresFiche(texteFiche), mots = [];
+        if (!liens.length) { return { erreurs: erreurs, mots: mots }; }
+        const motsLx = tLexique ? lexique.lireMots(tLexique.toString('utf8')) : [];
+        liens.forEach(function (l) {
+          const m = motsLx.filter(function (x) { return x.id === l.mot; })[0];
+          if (!m || !m.details || m.details.illisible) { return; }
+          const voulu = chiffresFiches.detailsDepuisFiche(f, m.details);
+          if (!voulu) { erreurs.push('Le mot « ' + (m.titre || l.mot) + ' » du Lexique lit ses chiffres dans cette fiche : elle ne peut pas rester sans chiffres dans son en-tête (clé « chiffres »).'); return; }
+          const texteLigne = function (x) { return x.libelle + ' : ' + x.valeur; };
+          const avant = (m.details.lignes || []).map(texteLigne), apres = voulu.lignes.map(texteLigne);
+          if (JSON.stringify(avant) === JSON.stringify(apres) && m.details.verifieLe === voulu.verifieLe) { return; }
+          mots.push({ id: l.mot, titre: m.titre || l.mot, avant: avant, apres: apres, avantDate: m.details.verifieLe || '', apresDate: voulu.verifieLe, corpsEnRetard: chiffresFiches.nombresEnRetard(m.corps, voulu).map(function (n) { return n.replace('.', ','); }) });
+        });
+        return { erreurs: erreurs, mots: mots };
+      }
     };
   }
   // Le repere « pre-verifie » : un petit fichier LOCAL (outils/controles/, ignore par Git), { id: { emp, date } }. Il ne vaut que pour la version de la proposition qu'il a vue.
@@ -1607,7 +1664,7 @@ function creerDepot(racine, options) {
       if (d && d.fiche && it.genre !== 'brut') { /* une reponse collee DANS une carte remplace la proposition de cette fiche */ if (it.fiche !== d.fiche) { r.notes.push('La fiche « ' + it.fiche + ' » n\'est pas celle de cette carte (« ' + d.fiche + ' ») : gardée telle quelle, à part.'); } }
       // Les adresses données par le bloc [SOURCES] de la réponse comptent déjà à la lecture (elles sont gardées avec la proposition à l'import) : pas de fausse alerte « source sans adresse ».
       const ev = fichesSas.evaluer(Object.assign({}, it, { sources_detail: it.sourcesDetail || [] }), cx);
-      return { proposition: it, problemes: ev.problemes, ressemble: ev.ressemble || [], exigeRevision: ev.exigeRevision, relue: !!ev.relue, champsChanges: ev.champsChanges, corps: ev.corps, id: fichesSas.idDe(it.genre, it.fiche, it.champs && it.champs.texte) };
+      return { proposition: it, problemes: ev.problemes, ressemble: ev.ressemble || [], exigeRevision: ev.exigeRevision, relue: !!ev.relue, champsChanges: ev.champsChanges, effetLexique: ev.effetLexique || [], corps: ev.corps, id: fichesSas.idDe(it.genre, it.fiche, it.champs && it.champs.texte) };
     });
     r.aujourdhui = aujourdhui();
     return r;

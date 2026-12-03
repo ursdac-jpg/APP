@@ -445,8 +445,8 @@ function ctBrancherCollecte() {
   var _entretienFait = _lettreOk && !!etat.entretien;
   appliquerVerrouBlocs([
     { id: 'ctCollecteBlocLettre', actif: _cvOk, message: MSG_VERROU_CV_A_DEPOSER },
-    { id: 'ctCollecteBlocEntretien', actif: _lettreOk, message: 'Déposez d’abord votre lettre de motivation (partie 2) : ce point s’active ensuite.' },
-    { id: 'ctCollecteBlocOffre', actif: _entretienFait, message: 'Déposez d’abord votre préparation d’entretien, ou dites que vous n’en avez pas (partie 3) : ce point s’active ensuite.' }
+    { id: 'ctCollecteBlocEntretien', actif: _lettreOk, message: 'Déposez d’abord votre lettre de motivation (point 2) : ce point s’active ensuite.' },
+    { id: 'ctCollecteBlocOffre', actif: _entretienFait, message: 'Déposez d’abord votre préparation d’entretien, ou dites que vous n’en avez pas (point 3) : ce point s’active ensuite.' }
   ]);
 
   // Les trois zones de depot (CV, lettre, preparation d'entretien) : depot, relecture et masquage EN PAGE.

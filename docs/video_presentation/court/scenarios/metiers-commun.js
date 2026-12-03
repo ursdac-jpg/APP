@@ -9,7 +9,8 @@ async function preparer(o) {
   o.ctx.on('page', pg => { pg.close().catch(() => {}); });
   await p.goto(URL); await p.waitForFunction(() => typeof naviguerVers !== 'undefined'); await dormir(1.5);
   await p.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) {} }); await p.reload(); await p.waitForFunction(() => typeof naviguerVers !== 'undefined'); await dormir(1.5);
-  await p.mouse.move(640, 620); o.mx = 640; o.my = 620; await dormir(0.4);
+  // Le pointeur attend dans la marge de gauche : au milieu de l'écran il survolait une carte sans rapport avec le film.
+  await p.mouse.move(80, 420); o.mx = 80; o.my = 420; await dormir(0.4);
 }
 
 // Depuis l'accueil de l'application : la carte « Vous hésitez encore ? », puis « Explorer les métiers » (page de présentation du module).
@@ -27,4 +28,19 @@ async function entrerChemin(o, cle) {
   const b = o.p.locator('[data-cml="entrer"]').nth({ metier: 0, actions: 1, q: 2, recrute: 3 }[cle]);
   await o.cliquer(b, 700); await dormir(1.5);
 }
-module.exports = { preparer, versModule, versAccueilModule, entrerChemin, dormir };
+// Hors film : de l'accueil à la page de présentation d'un chemin (celle qui porte sa vidéo, consigne 691), par le bouton « Présentation de ce chemin » de sa carte (cle : metier, actions, q, recrute).
+async function arriverSurPresentationChemin(o, cle) {
+  const p = o.p;
+  await preparer(o); await versModule(o); await versAccueilModule(o);
+  await o.cliquer(p.locator('[data-cml="presenter"]').nth({ metier: 0, actions: 1, q: 2, recrute: 3 }[cle]), 600); await dormir(1.5);
+  await p.evaluate(() => window.scrollTo(0, 0)); await o.aller(640, 620, 300); await dormir(0.4);
+}
+// Survol des deux repères (temps, puis autonomie) du haut de la page courante (data/tempsModules.js).
+async function reperesPage(o) {
+  const l = o.p.locator('.repere-temps-ligne--page .repere-temps');
+  await o.survol(l.first(), 900); await dormir(0.8);
+  await o.survol(l.nth(1), 900); await dormir(0.6);
+}
+// Une seule source pour faire défiler jusqu'à un texte : celle de la carte « Mes documents ».
+const { versTexte } = require('./mesdocuments-commun');
+module.exports = { preparer, versModule, versAccueilModule, entrerChemin, arriverSurPresentationChemin, reperesPage, versTexte, dormir };

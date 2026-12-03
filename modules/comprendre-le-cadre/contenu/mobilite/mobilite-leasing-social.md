@@ -23,6 +23,13 @@ ce_qui_change_souvent:
   - "Les dates d'ouverture de chaque édition et le plafond de revenus"
   - "Le montant de l'aide et la liste des véhicules éligibles"
   - "Le loyer maximum"
+chiffres:
+  - "Revenu fiscal de référence par part | 16 880 € au plus | seuil"
+  - "Distance domicile-travail (ou kilométrage professionnel) | plus de 10 km avec son véhicule personnel, ou plus de 8 000 km par an dans le cadre de son activité | seuil"
+  - "Loyer mensuel | 200 € TTC au plus, hors assurances obligatoires et options ; au moins un modèle proposé à 140 € ou moins (hors Outre-mer) | montant"
+  - "Durée du contrat | 3 ans ou plus ; pour l'édition 2026, contrat signé à partir du 16 juillet 2026, jusqu'au 31 décembre 2031 | duree"
+  - "Montant de l'aide | 29 % du coût d'achat hors options, plafonnée à 6 500 € (9 000 € si le véhicule est produit en Europe) | montant"
+  - "Cumul | pas de cumul avec la prime « coup de pouce » pour les véhicules électriques | ref"
 revisions:
   - "2026-11-03 : relu sur Service Public (vérifiée le 31/07/2026) et sur le site des ministères de la Transition écologique (mis à jour le 16/07/2026) : plafond de 16 880 euros par part, loyer de 200 euros au plus, aide de 29 % plafonnée à 6 500 ou 9 000 euros, contrat signé à partir du 16/07/2026"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-leasing-social (31/07/2026), primealaconversion-leasing-social-2026 (07/11/2023))"

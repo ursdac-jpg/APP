@@ -4,7 +4,7 @@
    Décision de Denis (2026-10-31, idée n° 2 de l'amélioration de l'outil de veille) : ces dates ne doivent plus vivre seulement dans le navigateur.
    Un seul fichier, outils/passages.json, suivi par Git : il survit au vidage du navigateur, au changement de poste et à la passation entre comptes.
    Rien d'autre n'est écrit. Une date ne recule jamais (la plus récente gagne). Aucune écriture si le fichier existant est illisible (on ne l'écrase pas).
-   Clés : « veille », « mois », « reseau », « chiffres », « lexique », « manuel » et « rayon:<rayon> ». Dates : AAAA-MM-JJ.
+   Clés : « veille », « mois », « reseau », « chiffres », « lexique », « manuel », « portrait », « ue » et « rayon:<rayon> ». Dates : AAAA-MM-JJ.
    ============================================================ */
 'use strict';
 const fs = require('fs');

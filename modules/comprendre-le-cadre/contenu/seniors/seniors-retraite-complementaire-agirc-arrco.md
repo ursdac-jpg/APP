@@ -22,6 +22,11 @@ sources:
 ce_qui_change_souvent:
   - "La valeur de service du point"
   - "Les règles de majoration et de rachat de points"
+chiffres:
+  - "Valeur de service du point | 1,4587 € | montant"
+  - "Revalorisation des pensions | 1,4 % au 1er novembre 2026 (décidée le 14 octobre 2026) | pourcent"
+  - "Valeur d'achat du point pour 2027 | pas encore fixée : négociation des partenaires sociaux pour 2027-2030 | date"
+  - "Demande de retraite complémentaire | 6 mois avant la date de départ souhaitée | duree"
 revisions:
   - "2026-11-03 : relu sur Service Public : retraite complémentaire Agirc-Arrco (vérifiée le 01/11/2026) et actualité du 15/10/2026 sur la revalorisation de 1,4 % au 1er novembre 2026 ; la phrase rédigée à la première personne dans la version d'origine a été remplacée"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-agirc-arrco (01/11/2026), service-public-revalorisation-agirc-arrco (15/10/2026))"

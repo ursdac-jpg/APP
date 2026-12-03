@@ -787,8 +787,8 @@ function _comprendreLeCadreChargerStructuresRayon(id, onCharge, onErreur) {
 
 // Mois (format "AAAA-MM") candidats, du plus récent (le mois en cours) au plus ancien, sur n mois. Avant le 09/11/2026 la fonction ne
 // donnait que les fins de trimestre (juin, septembre...) : les fichiers mensuels du balayage (2026-10.md, 2026-11.md...) n'étaient
-// jamais lus et les derniers changements officiels n'apparaissaient pas. Le nom de fichier EST l'information (pas de manifeste) ;
-// un mois sans fichier donne un 404 sans conséquence.
+// jamais lus et les derniers changements officiels n'apparaissaient pas. Ce ne sont que des CANDIDATS : _comprendreLeCadreChargerDigests ne
+// demande que ceux de la liste des mois publiés (digests.json, scripts/genererManifesteDigests.js), donc aucune erreur 404.
 function _comprendreLeCadreMoisRecents(n) {
   var out = [];
   var d = new Date();
@@ -855,11 +855,15 @@ function _comprendreLeCadreParserSourcesDigest(entete) {
 function _comprendreLeCadreChargerDigests(dossier, onCharge, onErreur, nbMois) {
   var moisCandidats = _comprendreLeCadreMoisRecents(nbMois || COMPRENDRE_LE_CADRE_NB_TRIMESTRES_ARCHIVE * 3);
   var base = COMPRENDRE_LE_CADRE_BASE_CONTENU + dossier + '/';
-  Promise.all(moisCandidats.map(function (mois) {
-    return fetch(base + mois + '.md').then(function (reponse) {
-      return reponse.ok ? reponse.text() : null;
-    }).catch(function () { return null; });
-  })).then(function (textes) {
+  // Seuls les mois réellement publiés sont demandés (liste digests.json, modules/digests-publies/logique.js) : aucune erreur 404.
+  var moisPublies = typeof digestsPubliesLireMois === 'function' ? digestsPubliesLireMois(base, moisCandidats) : Promise.resolve(moisCandidats);
+  moisPublies.then(function (mois) {
+    return Promise.all(mois.map(function (m) {
+      return fetch(base + m + '.md').then(function (reponse) {
+        return reponse.ok ? reponse.text() : null;
+      }).catch(function () { return null; });
+    }));
+  }).then(function (textes) {
     var digests = [];
     textes.forEach(function (texte) {
       if (!texte) { return; }

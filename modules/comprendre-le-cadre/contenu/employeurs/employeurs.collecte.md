@@ -139,7 +139,7 @@ d'œuvre et le maître d'ouvrage ? »). L'entreprise titulaire d'un marché publ
 s'engage à réserver un volume d'heures à des personnes éloignées de l'emploi. Le maître d'ouvrage
 fixe la clause et peut en demander le suivi (réunions périodiques avec le facilitateur) ; absence
 injustifiée après mise en demeure = pénalité fixée par les documents du marché, pas de barème
-national. Clause obligatoire depuis le 22 août 2026 pour les marchés en procédure formalisée (loi
+national. Clause obligatoire depuis août 2026 pour les marchés en procédure formalisée (loi
 Climat et résilience). Sources déjà vérifiées et datées pour la fiche bénéficiaire
 (`accompagnement-clause-sociale-plie`), réutilisées à l'identique - rien de nouveau à vérifier.
 

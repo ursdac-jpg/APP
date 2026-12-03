@@ -24,9 +24,13 @@ sources:
 ce_qui_change_souvent:
   - "La durée du contrat d'appui au projet d'entreprise"
   - "Le taux de la contribution versée à la coopérative"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Durée maximale du CAPE | jusqu'à 36 mois | duree"
 revisions:
   - "2026-11-04 : la page Service Public (F37875) indique une contribution de 10 % en moyenne du chiffre d'affaires (et non 8 à 15 %), et un contrat Cape de 12 mois renouvelable 2 fois"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (entreprendre-tester-activite-cae (13/08/2026), les-cae-coop (non ouverte : site bloqué))"
+  - "2026-12 : durée maximale précisée en mois (36 mois, soit trois ans) d'après la fiche Service Public relue le 02/12/2026, pour que le texte de la fiche et le mot « CAPE » du Lexique disent la même chose"
 phrase_generale: "La coopérative d'activité et d'emploi permet de tester son activité en devenant entrepreneur salarié au sein d'une coopérative, avec un accompagnement et une protection sociale. Les étapes, les durées et les conditions changent selon les coopératives : contactez-en une ou consultez les sources officielles indiquées plus bas."
 collecte: creer.collecte.md
 ---
@@ -35,7 +39,7 @@ La coopérative d'activité et d'emploi est une autre façon de se mettre à son
 
 Cela se fait en deux temps.
 
-D'abord une phase de test, avec un contrat d'appui au projet d'entreprise. Vous n'avez pas d'entreprise à créer : vous facturez vos clients avec le numéro de la coopérative, et vous êtes accompagné. Cette phase peut durer jusqu'à trois ans. Pendant ce temps, vous pouvez garder vos allocations, chômage ou RSA.
+D'abord une phase de test, avec un contrat d'appui au projet d'entreprise. Vous n'avez pas d'entreprise à créer : vous facturez vos clients avec le numéro de la coopérative, et vous êtes accompagné. Cette phase peut durer jusqu'à trois ans (36 mois). Pendant ce temps, vous pouvez garder vos allocations, chômage ou RSA.
 
 Ensuite, quand votre activité est suffisante, vous signez un contrat à durée indéterminée avec la coopérative. Vous vous versez un salaire à partir de votre chiffre d'affaires, et vous avez tous les droits d'un salarié : congés payés, assurance chômage, retraite, maladie. Vous devenez ensuite associé de la coopérative.
 

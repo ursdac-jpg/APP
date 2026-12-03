@@ -22,6 +22,9 @@ ce_qui_change_souvent:
   - "Le niveau de la rémunération minimale"
   - "Le calendrier d'ouverture des droits sociaux"
   - "L'offre de formation professionnelle par région"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Mise en place du contrat d'emploi pénitentiaire | depuis le 1er mai 2022 | date | stable"
 revisions:
   - "2022-05 : le contrat d'emploi pénitentiaire remplace l'acte d'engagement"
   - "2026-11-04 : la page du ministère de la Justice date les droits du 1er mai 2022 ; les accidents du travail et le congé maternité n'y figurent pas (retirés)"

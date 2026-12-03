@@ -24,10 +24,11 @@ const BASES = {
   'annuaire-officiel': 'Adresse et numéro recopiés de l’annuaire officiel de l’administration (Service-Public) ; type et description proposés par l’assistant',
   'fiche-employeur': 'Page de recrutement déjà vérifiée par Denis dans la fiche de l’employeur, rangée ici avec la fiche',
   'page-lue': 'Page de recrutement trouvée sur le site de l’employeur ou de la structure, ouverte et lue par l’assistant (titre gardé en preuve)',
+  'page-mairie': 'Coordonnées recopiées de la page ou de l’annuaire officiel de la mairie, lus par l’assistant (la page est citée en source)',
   'numero-lu': 'Numéro lu sur la page indiquée en source : page ouverte par l’assistant, le numéro y figure pour cette structure'
 };
 // Le niveau d'une base : « main » = vérifié par Denis lui-même (texte copié, site ouvert, appel) ; « assistant » = contrôlé par l'assistant sans que Denis ait ouvert la page (page lue et adresse testée, ou adresse retrouvée ouverte dans le répertoire officiel des entreprises, sans numéro).
-const NIVEAUX = { 'texte-denis': 'main', 'denis-main': 'main', 'appel-denis': 'main', 'test-et-assistant': 'assistant', 'repertoire-officiel': 'assistant', 'annuaire-officiel': 'assistant', 'fiche-employeur': 'main', 'page-lue': 'assistant', 'numero-lu': 'assistant' };
+const NIVEAUX = { 'texte-denis': 'main', 'denis-main': 'main', 'appel-denis': 'main', 'test-et-assistant': 'assistant', 'repertoire-officiel': 'assistant', 'annuaire-officiel': 'assistant', 'fiche-employeur': 'main', 'page-lue': 'assistant', 'numero-lu': 'assistant', 'page-mairie': 'assistant' };
 // Une fiche déposée par la prospection (marque « Via prospection ; ») dont les coordonnées ont été vérifiées à la main par Denis, avec la date écrite par la prospection : « vérifiées à la main le JJ/MM/AAAA ».
 const RE_VERIFIEE_PROSPECTION = /^Via prospection ;.*vérifiées? à la main le \d{2}\/\d{2}\/\d{4}/;
 function baseDepuisSource(valeurs) { return RE_VERIFIEE_PROSPECTION.test(String((valeurs && valeurs.source) || '').trim()) ? 'denis-main' : ''; }

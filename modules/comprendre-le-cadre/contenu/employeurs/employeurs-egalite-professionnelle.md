@@ -17,6 +17,10 @@ sources:
   - travail-emploi-index-egalite-professionnelle
 ce_qui_change_souvent:
   - "Le détail du calcul de chaque indicateur"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Note maximale | 100 points | seuil"
+  - "Effectif des entreprises concernées | au moins 50 salariés | seuil"
 revisions:
   - "2026-11-04 : la page du ministère du Travail (mise à jour le 30 juin 2026) confirme le seuil de 50 salariés, la note sur 100 points, quatre ou cinq indicateurs selon que l'entreprise a moins ou plus de 250 salariés, la publication au plus tard le 1er mars et, sous 75 points, la publication des mesures de correction et de rattrapage ; l'écart de rémunération « qui pèse le plus », le délai de trois ans, la communication au comité social et économique et à l'inspection du travail et le projet de loi de 2026 n'y figurent pas (retirés) ; la liste détaillée des indicateurs n'a pas été recopiée (conservée en attente)"
   - "2026-11-04 : la page du ministère du Travail (index de l'égalité professionnelle) confirme les cinq indicateurs : écart de rémunération, répartition des augmentations individuelles, répartition des promotions (entreprises de plus de 250 salariés), salariées augmentées au retour de congé de maternité, parité parmi les dix plus hautes rémunérations"

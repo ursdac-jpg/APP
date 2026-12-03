@@ -61,7 +61,7 @@ function valeurLisible(champ, mot) {
   if (champ === 'details') {
     const d = mot.details;
     if (!d || d.illisible) { return ''; }
-    return 'vérifié le ' + (d.verifieLe || '(jamais)') + ' ; source : ' + ((d.source && d.source.nom) || '') + ' ; ' + (d.lignes || []).map(function (l) { return l.libelle + ' : ' + l.valeur + (l.peutChanger ? '' : ' (fait passé)'); }).join(' ; ') + (d.phraseGenerale ? ' ; phrase générale : ' + d.phraseGenerale : '');
+    return 'vérifié le ' + (d.verifieLe || '(jamais)') + ' ; source : ' + ((d.source && d.source.nom) || '') + ((d.source && d.source.url) ? ' (' + d.source.url + ')' : '') + ' ; ' + (d.lignes || []).map(function (l) { return l.libelle + ' : ' + l.valeur + (l.peutChanger ? '' : ' (fait passé)'); }).join(' ; ') + (d.phraseGenerale ? ' ; phrase générale : ' + d.phraseGenerale : '');
   }
   if (champ === 'registres') { return (mot.registres || []).join(', '); }
   if (champ === 'variantes') { return (mot.variantes || []).join(' ; '); }

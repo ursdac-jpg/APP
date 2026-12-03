@@ -24,6 +24,9 @@ ce_qui_change_souvent:
   - "L'aide au permis B de France Travail (supprimée au 1er avril 2026)"
   - "Le plafond du compte personnel de formation pour le permis"
   - "Les aides de la région, du département et des communes"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des personnes concernées | de 15 à 25 ans à la signature du contrat de formation | seuil"
 revisions:
   - "2026 : fin de l'aide au permis B de France Travail au 1er avril 2026 (délibération France Travail du 27 novembre 2025) et fin de l'aide de 500 euros aux apprentis en février 2026 (loi de finances 2026) ; confirmé le 2026-09-05"
   - "2026-11-04 : la fiche Dora d'une auto-école associative (publiée le 18 mars 2022) confirme le public (tous publics, personnes en difficulté d'insertion ou en situation de handicap), l'accompagnement individualisé avec suivi social et professionnel et l'orientation par les travailleurs sociaux, la Mission locale et France Travail ; le rythme et le tarif adaptés n'y figurent pas (retirés)"

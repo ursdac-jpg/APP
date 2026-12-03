@@ -12,7 +12,7 @@ const CLES_PDF_RELEVEES = ('echelle regSobreActif regCreatifActif regFormatCV re
   'regBandeauCompetencesCles regCoinsArrondis ordrePersonnalise creatifVariante sobreVariante echellesRubriques enteteBoost policesRubriques stylesPuceRubriques positionsEntete hauteurEntete ' +
   'stylesTexteEntete rubriquesForceesColonne textesEdites modePresentation experiencesTout experiencesChoisies missionsParExperience missionsChoisies missionsGlobal afficherLieuExp afficherDuree ' +
   'lieuDansMarge nomEmpattement traitVertical coinCouleur formesDeco composition compositionTrait croisement decor enteteMin qualitesMetierActives afficherCompPro afficherCompComp styleLieuExp ' +
-  'positionDatesExp positionDatesChoisie datesAlignees positionDatesFormations positionDatesPerso afficherMissionsFormation espacementFormations competencesProMax competencesComportementalesMax ' +
+  'positionDatesExp positionDatesChoisie datesAlignees positionDatesFormations positionDatesPerso afficherMissionsFormation espacementFormations barresFines competencesProMax competencesComportementalesMax ' +
   'competencesEnHaut colonnesAvantModele competencesRetirees rubriquesRetirees missionsRetirees historiqueRetraits ordreExperiencesMien ordreFormationsMien ordreFormations ordreExpPersoMien ' +
   'ordreExpPerso certifsRubrique ordreMissions reglagesRubriquesMq enteteLibreMq enteteDecaleeAuto enteteParModele cleModeleEntete avantA5 formatPrecedent textesEditesMq choixMq formationsAvantExp ' +
   'titresAgrandis organisationPerso ordrePersoRubriques experiencePersoTout experiencePersoChoisies missionsParExpPerso missionsChoisiesExpPerso texteParExpPerso expPersoModeAffichage formationsTout ' +

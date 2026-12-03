@@ -27,6 +27,9 @@ ce_qui_change_souvent:
   - "Le contenu et les règles de l'examen civique"
   - "Le montant du timbre fiscal et les délais de décision"
   - "Les justificatifs acceptés pour le niveau d'études"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Obligation de l'examen civique | depuis le 1er janvier 2026 | date"
 revisions:
   - "2026-10 : précision sur les dispenses (réfugiés ou apatrides de plus de 70 ans résidant depuis au moins 15 ans, pour le niveau de français ; handicap ou état de santé, sur certificat médical) ; une dispense pour toutes les personnes réfugiées n'existe pas ; vérifié sur service-public.fr et Légifrance (décret du 15 juillet 2025, arrêté du 30 décembre 2025) le 2026-10-05"
   - "2026-01 : le niveau de français exigé passe à B2 (oral et écrit) et l'examen civique (40 questions, 32 bonnes réponses exigées) devient obligatoire ; confirmé sur service-public.fr le 2026-09-05"

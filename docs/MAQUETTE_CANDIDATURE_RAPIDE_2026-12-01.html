@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  Maquette (01/12/2026, consigne 658) : « Directement aux modèles de CV » devient une candidature rapide.
+  Statut : PROPOSITION, rien n'est codé. Les textes sont des brouillons à valider mot pour mot. Les données sont INVENTÉES.
+  Ce que la maquette montre (trois vues, boutons en haut) :
+   1. « Importer (CV) » : le panneau « Importer une autre réponse de l'assistant » avec DEUX choix (importer tout de suite, coché d'office, ou être guidé pas à pas) ;
+      le pas à pas n'a plus que TROIS étapes (l'ancienne étape 3 est fondue dans la nouvelle étape 3).
+   2. « Importer (lettre) » : le même panneau pour « Importer une autre lettre ».
+   3. « Nom et présentation » : la tuile de l'accueil, le titre et la page de présentation adaptés (CV + lettre), sans la section « Mes Repères ».
+  Les contrôles sont câblés : les deux choix, « Coller à la main » (s'ouvre et se ferme), copie de la phrase, onglets, les deux noms possibles, mode sombre.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_CANDIDATURE_RAPIDE_2026-12-01.html (ou double-clic).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Candidature rapide</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--bg-page, #f0f4fa); }
+  [hidden] { display: none !important; }
+  .mq-barre { position: sticky; top: 0; z-index: 30; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .mq-titre { font-weight: 700; margin-right: auto; }
+  .mq-barre .btn.actif { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; }
+  .mq-page { max-width: 900px; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  .mq-avertissement { border: 2px dashed var(--border-strong); border-radius: .8rem; padding: .7rem .9rem; margin: .8rem 0 1.2rem; background: var(--bg-card); font-size: .9rem; }
+  .mq-carte { border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .mq-carte h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .mq-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px); background: var(--text-strong); color: var(--bg-card); padding: .6rem 1rem; border-radius: 10px; }
+  .mq-q { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.4rem; }
+  .mq-q li { margin-bottom: .6rem; }
+  .mq-etiquette { display: inline-block; font-size: .8rem; font-weight: 700; padding: .05rem .6rem; border-radius: 99px; background: var(--accent-bg-subtle); color: var(--accent); border: 1px solid var(--accent); }
+  /* Les deux choix du panneau d'import */
+  .mq-choix { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .4rem 0 1rem; }
+  @media (max-width: 640px) { .mq-choix { grid-template-columns: 1fr; } }
+  .mq-choix label { display: block; cursor: pointer; border: 2px solid var(--border-strong); border-radius: 12px; padding: .8rem 1rem; background: var(--bg-card); min-height: 44px; }
+  .mq-choix label:hover { border-color: var(--accent); }
+  .mq-choix label.coche { border-color: var(--accent); background: var(--accent-bg-subtle); }
+  .mq-choix input { margin-right: .5rem; }
+  .mq-choix .mq-sous { display: block; font-size: .9rem; margin-top: .25rem; color: var(--text-muted, inherit); font-weight: 400; }
+  .mq-tuile { display: flex; gap: .9rem; align-items: flex-start; }
+  .mq-tuile i { font-size: 2rem; color: var(--accent); }
+  .mq-retire { border: 2px dashed var(--danger); border-radius: 10px; padding: .5rem .8rem; color: var(--danger); font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre">
+  <span class="mq-titre"><i class="bi bi-lightning-charge"></i> Maquette : candidature rapide</span>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-vue="cv">1. Importer (CV)</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-vue="lettre">2. Importer (lettre)</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-vue="nom">3. Nom et présentation</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="mqTheme"><i class="bi bi-moon-stars"></i> Mode sombre</button>
+</div>
+
+<div class="mq-page cma-parcours">
+  <div class="mq-avertissement"><strong>PROPOSITION, rien n'est codé.</strong> Utilisez les boutons de la barre du haut pour passer d'une vue à l'autre. Les textes sont des brouillons à corriger ensemble. Les noms et les données sont inventés.</div>
+  <div id="contenu"></div>
+</div>
+<div class="mq-toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var etat = { vue: 'cv', choix: 'direct', nom: 'Candidature rapide', main: false };
+  function q(id) { return document.getElementById(id); }
+  var tt; function toast(t) { var x = q('toast'); x.textContent = t; x.hidden = false; clearTimeout(tt); tt = setTimeout(function () { x.hidden = true; }, 3200); }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var PHRASE_CV = `Voici ce que je voudrais changer ou ajouter dans mon CV : [écrivez ici ce que vous voulez changer ou ajouter dans votre CV].\nRedonne-moi le bloc de code complet de mon CV, au format de l’application, avec ces changements.`;
+  var PHRASE_LETTRE = `Je voudrais changer seulement ma lettre de motivation : [écrivez ici ce que vous voulez changer ou ajouter dans votre lettre].\nRedonne-moi uniquement un bloc de code avec la propriété « lettre » (« objet » et « texte »), sans le CV, et sans dépasser 1 500 caractères, espaces compris.`;
+
+  function onglets(doc) {
+    var on = function (d, i, t) { return '<button type="button" class="cma-onglet" role="tab" aria-selected="' + (doc === d) + '" data-vue="' + d + '"><i class="bi ' + i + '" aria-hidden="true"></i> ' + t + '</button>'; };
+    return '<div class="cma-onglets" role="tablist" aria-label="Vos documents">' + on('cv', 'bi-file-earmark-person', 'Voir mon CV') + on('lettre', 'bi-envelope-paper', 'Voir ma lettre') + '</div>';
+  }
+
+  /* ---- Le panneau d'import, avec ses deux choix ---- */
+  function panneau(doc) {
+    var cv = doc === 'cv';
+    var titre = cv ? 'Importer une autre réponse de l’assistant' : 'Importer une autre lettre';
+    var boutonLib = cv ? 'Importer la nouvelle réponse' : 'Importer la nouvelle lettre';
+    var phrase = cv ? PHRASE_CV : PHRASE_LETTRE;
+    var pourquoi = cv ? 'il garde ainsi en mémoire tout ce que vous lui avez déjà donné.' : 'il garde ainsi en mémoire votre CV, votre lettre et l’offre.';
+    var direct = etat.choix === 'direct';
+    var ligneImport =
+      '<div class="cma-ligne-import mt-2"><button type="button" class="btn btn-primary btn-lg" id="mqImporter"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> ' + boutonLib + '</button>' +
+      '<div class="cma-colonne-main"><button type="button" class="btn btn-outline-secondary btn-sm cma-btn-coller-main" id="mqMain" aria-expanded="' + etat.main + '"><i class="bi bi-clipboard-plus" aria-hidden="true"></i> <span>' + (etat.main ? 'Fermer le collage à la main' : 'Coller à la main') + '</span></button>' +
+      '<p class="small text-muted mt-1 mb-0">Si « ' + boutonLib + ' » n’a pas fonctionné, vous pouvez coller la réponse à la main.</p></div></div>' +
+      '<p class="small mt-2 mb-2" id="mqMessage" role="status" aria-live="polite" hidden></p>' +
+      '<div class="mt-2" id="mqBlocMain"' + (etat.main ? '' : ' hidden') + '><textarea class="form-control" rows="3" id="mqZone" aria-label="Réponse de l’assistant à coller" placeholder="Collez ici la réponse de votre assistant : le bouton « Lire cette réponse » apparaît dès que du texte est collé"></textarea>' +
+      '<div class="mt-2"><button type="button" class="btn btn-primary btn-sm" id="mqLire" hidden>Lire cette réponse</button></div></div>';
+    var corpsDirect =
+      '<p class="mb-1">Vous avez déjà la réponse de votre assistant ? <strong>Copiez-la (le bloc de code), puis cliquez sur le bouton ci-dessous :</strong> il la lit et la met en place, d’un seul clic.</p>' +
+      '<p class="small text-muted mb-2">Vous ne savez plus quoi lui demander ? Choisissez « Me guider pas à pas ».</p>' + ligneImport;
+    var corpsPas =
+      '<ol class="cma-etapes-import">' +
+      '<li><strong>Retournez dans la même conversation avec ChatGPT</strong>, celle où vous lui avez donné vos documents : ' + pourquoi + ' Cette conversation est restée ouverte dans un autre onglet de votre navigateur. Si vous l’avez fermée, ouvrez ChatGPT et cherchez-la dans la liste de vos conversations. <strong>N’en commencez pas une nouvelle</strong> : il ne connaîtrait plus vos documents.</li>' +
+      '<li>Envoyez-lui cette phrase. <strong>Vous pouvez la modifier directement dans le cadre ci-dessous</strong>, en l’écrivant ou en la dictant : remplacez ce qui est entre crochets par ce que vous voulez, ou inspirez-vous-en pour écrire votre propre message.' +
+      '<textarea class="form-control cma-phrase-envoyer" rows="6" id="mqPhrase" aria-label="Phrase à envoyer à votre assistant (vous pouvez la modifier)">' + esc(phrase) + '</textarea>' +
+      '<div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mt-2"><button type="button" class="btn btn-outline-secondary btn-sm" id="mqRemettre"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Remettre la phrase d’origine</button><button type="button" class="btn btn-outline-secondary btn-sm" id="mqCopier"><i class="bi bi-clipboard" aria-hidden="true"></i> Copier cette phrase</button></div>' +
+      '<div class="cma-dictee"><p class="mb-1"><i class="bi bi-mic" aria-hidden="true"></i> <strong>Vous pouvez aussi dicter votre demande</strong> au lieu de l’écrire : cliquez dans le cadre, activez la dictée de votre appareil, puis parlez. Le passage en bleu (entre crochets) est remplacé dès que vous commencez à dicter.</p>' +
+      '<p class="small text-muted mb-0">(Dans l’application : le bloc « Comment activer la dictée sur mon appareil ? » et la phrase « Vous n’êtes pas obligé de garder cette phrase », déjà en place, ne changent pas.)</p></div></li>' +
+      '<li><strong>Quand il a répondu, copiez sa réponse (le bloc de code), puis cliquez sur le bouton ci-dessous :</strong> il lit la réponse et la met en place, d’un seul clic.' + ligneImport + '</li></ol>';
+    return '<details class="bloc-depli" open id="mqPanneau"><summary><i class="bi bi-lightning-charge" aria-hidden="true"></i>&nbsp;<span class="preparer-titre">' + titre + '</span><span class="pilule-etat pe-info">À votre convenance</span></summary>' +
+      '<div class="bloc-depli-corps">' +
+      '<p class="mb-1"><strong>Comment voulez-vous faire ?</strong></p>' +
+      '<div class="mq-choix" role="radiogroup" aria-label="Comment voulez-vous importer ?">' +
+      '<label class="' + (direct ? 'coche' : '') + '"><input type="radio" name="mqChoix" value="direct"' + (direct ? ' checked' : '') + '><strong>Importer tout de suite</strong><span class="mq-sous">Je sais quoi demander à mon assistant : je colle simplement sa réponse.</span></label>' +
+      '<label class="' + (!direct ? 'coche' : '') + '"><input type="radio" name="mqChoix" value="pas"' + (!direct ? ' checked' : '') + '><strong>Me guider pas à pas</strong><span class="mq-sous">Je veux savoir comment faire : trois étapes expliquées, avec la phrase à envoyer.</span></label></div>' +
+      (direct ? corpsDirect : corpsPas) +
+      '</div></details>';
+  }
+
+  /* ---- Vues 1 et 2 : la page « Vos documents » ---- */
+  function vueDocuments(doc) {
+    var h = '<div class="text-center"><h1><i class="bi bi-lightning-charge"></i> ' + etat.nom + '</h1></div>' +
+      '<div class="cv-section">' + onglets(doc) +
+      '<p class="cma-onglets-renvoi"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> ' + (doc === 'cv' ? 'Vous êtes sur votre <strong>CV</strong>. Pour voir et récupérer votre lettre de motivation, cliquez sur l’onglet <strong>« Voir ma lettre »</strong>.' : 'Vous êtes sur votre <strong>lettre</strong>. Pour revenir au CV, cliquez sur l’onglet <strong>« Voir mon CV »</strong>.') + '</p></div>';
+    if (doc === 'cv') {
+      h += '<div class="mq-carte"><p class="mb-2"><strong>Ce module travaille la forme, pas le fond.</strong> Pour une correction plus profonde (des compétences, du contenu, un manque à combler), retournez voir votre assistant : dites-lui clairement ce que vous voulez qu’il vous apporte de plus, demandez-lui la réponse complète au format de l’application, puis importez-la ici. Pour une petite correction (une coquille, un chiffre), utilisez « Corriger à la main ».</p>' +
+        panneau('cv') +
+        '<div class="cma-corriger-main mt-3"><button type="button" class="btn cma-btn-corriger"><i class="bi bi-pencil-square" aria-hidden="true"></i> Corriger à la main</button></div></div>';
+    } else {
+      h += '<div class="mq-carte"><h3>&#9998;&#65039; Changer ma lettre</h3>' +
+        '<p class="mb-2"><strong>Une petite correction ?</strong> Modifiez le texte directement dans la case plus bas : le compteur de caractères suit.</p>' +
+        '<p class="mb-2"><strong>Une tournure qui ne vous plaît pas ?</strong> Retournez voir votre assistant et demandez-lui <strong>seulement la lettre de motivation</strong>, puis importez-la ici. Votre CV ne bouge pas.</p>' +
+        panneau('lettre') + '</div>' +
+        '<div class="mq-carte"><h3>&#128203; Votre lettre de motivation : texte à coller dans le formulaire</h3><p class="mb-0 text-muted">(La suite de la page ne change pas : maximum de caractères, texte, compteur, copie.)</p></div>';
+    }
+    h += '<div class="mq-q"><strong>Ce que la maquette propose</strong><ol class="mb-0 mt-2">' +
+      '<li><strong>Trois étapes au lieu de quatre</strong> (choisissez « Me guider pas à pas ») : l’ancienne étape 3 (« copiez sa réponse ») est fondue dans la nouvelle étape 3, qui dit aussi de cliquer sur le bouton.</li>' +
+      '<li><strong>Deux choix à l’ouverture du panneau</strong>, le premier coché d’office : « Importer tout de suite » mène directement au bouton, sans lire les explications. Même panneau pour le CV et pour la lettre.</li>' +
+      '<li><strong>Le choix est gardé pendant la séance</strong> (une personne qui choisit « Me guider pas à pas » le retrouve la fois suivante, CV comme lettre). Rien n’est enregistré sur l’appareil.</li>' +
+      '<li><strong>Importer tout de suite</strong> : la phrase à envoyer n’est pas montrée (la personne avertie sait quoi demander). Elle reste à un clic, dans « Me guider pas à pas ».</li></ol></div>';
+    return h;
+  }
+
+  /* ---- Vue 3 : nom et présentation ---- */
+  function vueNom() {
+    var n = etat.nom;
+    var bascule = '<div class="mq-carte"><strong>Quel nom ?</strong> <button type="button" class="btn btn-sm ' + (n === 'Candidature rapide' ? 'btn-primary' : 'btn-outline-secondary') + '" data-nom="Candidature rapide">Candidature rapide</button> <button type="button" class="btn btn-sm ' + (n === 'Candidature express' ? 'btn-primary' : 'btn-outline-secondary') + '" data-nom="Candidature express">Candidature express</button>' +
+      '<p class="small mb-0 mt-2"><strong>À savoir :</strong> la tuile voisine s’appelle déjà « Lettre et entretien en version <em>rapide</em> ». Avec « Candidature rapide », deux tuiles côte à côte portent le mot « rapide » : risque de confusion. « Candidature express » les distingue.</p></div>';
+    var tuile = '<div class="mq-carte"><p class="small text-muted mb-2">La tuile, dans « Mes documents » (l’icône éclair est conservée) :</p><div class="mq-tuile"><i class="bi bi-lightning-charge" aria-hidden="true"></i><div><strong style="font-size:1.1rem;">' + n + '</strong><br>Avec votre propre assistant : vous décidez du contenu, l’application met en page votre CV et prépare votre lettre de motivation.</div></div>' +
+      '<div class="mq-tuile mt-3"><i class="bi bi-file-earmark-check" aria-hidden="true"></i><div><strong style="font-size:1.1rem;">Lettre et entretien en version rapide</strong><br><span class="text-muted">(la tuile voisine, inchangée, pour comparer)</span></div></div></div>';
+    var intro = '<div class="mq-carte"><p class="small text-muted mb-2">La page de présentation du module (brouillon, à corriger ensemble) :</p>' +
+      '<div class="text-center"><h1><i class="bi bi-lightning-charge"></i> ' + n + '</h1><p class="sousTitre">Votre CV mis en page et, si vous le voulez, votre lettre de motivation prête à coller : le chemin le plus court pour candidater.</p></div>' +
+      '<p><strong>Vous avez déjà un assistant en ligne et vous savez ce que vous voulez lui demander ? Ce chemin vous mène directement à votre CV mis en page et à votre lettre.</strong> Il demande de l’autonomie.</p>' +
+      '<h3>&#127919; À quoi ça sert</h3><p class="mb-2">Obtenir très vite un CV dans un modèle et, si vous le souhaitez, une lettre de motivation qui tient dans le nombre de caractères du formulaire où vous postulez.</p>' +
+      '<p class="mb-3 p-2" style="border-left:4px solid var(--warning-strong);background:var(--warning-bg-subtle);">&#9888;&#65039; <strong>Le fond, c’est vous et votre assistant. L’application ne travaille que la forme :</strong> elle range et met en page ce que vous lui donnez, sans rien ajouter. Pour changer le contenu (un manque, une compétence, une tournure), vous retournez voir votre assistant, puis vous importez sa nouvelle réponse.</p>' +
+      '<h3>&#128203; Comment ça se passe</h3><ul><li><strong>Vous donnez vos documents.</strong> Votre CV (un ou plusieurs), vos lettres si elles peuvent aider, et l’offre d’emploi visée. Vous pouvez demander une lettre de motivation avec un maximum de caractères.</li>' +
+      '<li><strong>L’assistant vous répond, vous collez sa réponse.</strong> Tout se passe sur la même page.</li>' +
+      '<li><strong>Vous arrivez sur « Vos documents ».</strong> Deux onglets : « Voir mon CV » (les modèles) et « Voir ma lettre » (le texte à coller, avec son compteur).</li>' +
+      '<li><strong>Pour changer quelque chose</strong>, vous importez une autre réponse de votre assistant, tout de suite si vous savez quoi demander, ou pas à pas.</li></ul>' +
+      '<h3>&#128172; Ce qui reste à vous</h3><ul><li><strong>Vos demandes</strong> : par exemple « mets en avant plus de compétences ».</li><li><strong>L’offre d’emploi</strong> : l’assistant met en avant ce qui lui correspond, sans rien retirer ni inventer.</li><li><strong>Le nombre de caractères</strong> de la lettre : celui que demande le formulaire.</li></ul>' +
+      '<h3>&#128683; Pour qui, et pour qui ce n’est pas</h3><ul><li>Pour une personne autonome, qui sait quoi demander à un assistant en ligne.</li><li>Si vous préférez être guidé pas à pas, choisissez plutôt « Reprendre mon CV » ou « Créer un nouveau CV ».</li></ul>' +
+      '<div class="mq-retire"><strong>Retirée :</strong> la section « Mes Repères » (« À tout moment, une réflexion utile sur votre parcours peut être mise de côté dans Mes Repères… »). Il n’y a pas de repères dans ce module.</div></div>';
+    var qs = '<div class="mq-q"><strong>Points à trancher avec Denis</strong><ol class="mb-0 mt-2">' +
+      '<li><strong>Le nom</strong> : « Candidature rapide » ou « Candidature express » (voir l’avertissement ci-dessus). Recommandation : « Candidature express ».</li>' +
+      '<li><strong>« Le fond »</strong> : votre message disait « il faudra dire clairement qu’on travaille le fond ». J’ai compris : <em>le fond se travaille avec votre assistant, l’application ne travaille que la forme</em> (c’est la règle actuelle du module, et le cadre jaune ci-dessus le dit). À confirmer.</li>' +
+      '<li><strong>Où le nom change</strong> : tuile de l’accueil, titre des deux pages, recherche de l’accueil et Lexique (l’ancien nom reste reconnu comme mot de recherche), bulles d’aide. Les adresses internes ne changent pas.</li></ol></div>';
+    return bascule + tuile + intro + qs;
+  }
+
+  function rendre() {
+    var c = q('contenu');
+    c.innerHTML = etat.vue === 'nom' ? vueNom() : vueDocuments(etat.vue);
+    Array.prototype.forEach.call(document.querySelectorAll('.mq-barre [data-vue]'), function (b) { b.classList.toggle('actif', b.getAttribute('data-vue') === etat.vue); });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-vue]'), function (b) { b.addEventListener('click', function () { etat.vue = b.getAttribute('data-vue'); etat.main = false; rendre(); window.scrollTo(0, 0); }); });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-nom]'), function (b) { b.addEventListener('click', function () { etat.nom = b.getAttribute('data-nom'); rendre(); }); });
+    Array.prototype.forEach.call(c.querySelectorAll('input[name="mqChoix"]'), function (r) { r.addEventListener('change', function () { etat.choix = r.value; etat.main = false; rendre(); }); });
+    var m = q('mqMain'); if (m) { m.addEventListener('click', function () { etat.main = !etat.main; rendre(); if (etat.main) { q('mqZone').focus(); } }); }
+    var z = q('mqZone'), l = q('mqLire'); if (z && l) { z.addEventListener('input', function () { l.hidden = !z.value.trim(); }); l.addEventListener('click', function () { toast('Simulation : la réponse serait lue et mise en place.'); }); }
+    var imp = q('mqImporter'); if (imp) { imp.addEventListener('click', function () { toast('Simulation : l’application lit la réponse copiée et la met en place, d’un seul clic.'); }); }
+    var p = q('mqPhrase'); if (p) {
+      var origine = p.value;
+      p.addEventListener('focus', function () { if (p.value === origine && !p.dataset.vu) { p.dataset.vu = '1'; var a = p.value.indexOf('['), b = p.value.indexOf(']'); if (a > -1 && b > a) { p.setSelectionRange(a, b + 1); } } });
+      q('mqRemettre').addEventListener('click', function () { p.value = origine; toast('Phrase d’origine remise.'); });
+      q('mqCopier').addEventListener('click', function () { if (navigator.clipboard) { navigator.clipboard.writeText(p.value).then(function () { toast('Phrase copiée.'); }, function () { toast('Copie impossible ici (maquette).'); }); } else { toast('Copie impossible ici (maquette).'); } });
+    }
+  }
+  document.querySelectorAll('.mq-barre [data-vue]').forEach(function (b) { b.addEventListener('click', function () { etat.vue = b.getAttribute('data-vue'); etat.main = false; rendre(); window.scrollTo(0, 0); }); });
+  q('mqTheme').addEventListener('click', function () { var s = document.documentElement.getAttribute('data-theme') === 'sombre'; if (s) { document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme', 'sombre'); } });
+  rendre();
+})();
+</script>
+</body>
+</html>

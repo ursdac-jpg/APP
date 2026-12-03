@@ -19,6 +19,13 @@ sources:
 ce_qui_change_souvent:
   - "Le plafond de ressources (revalorisé chaque année)"
   - "Les âges d'ouverture du droit"
+chiffres:
+  - "Âge (cas général) | dès 65 ans | seuil"
+  - "Âge (carrière longue ou handicap) | dès 62 ans | seuil"
+  - "Âge (ancien combattant, déporté, mère de famille ouvrière...) | avant 65 ans, selon l'année de naissance | seuil"
+  - "Séjour en France | plus de 9 mois dans l'année de versement | duree"
+  - "Plafond de ressources du couple | 1 620,18 € brut par mois depuis le 1er janvier 2026 | montant"
+  - "Revenus pris en compte | 3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé | duree"
 revisions:
   - "2026-11-03 : relu sur Service Public : Aspa (vérifiée le 23/06/2026) : plafond de 1 620,18 euros brut par mois pour un couple depuis le 1er janvier 2026 (le plafond d'une personne seule n'est pas repris), âges d'ouverture, séjour de plus de 9 mois, demande à la caisse de retraite ou, sans retraite, à la mairie"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aspa (23/06/2026))"

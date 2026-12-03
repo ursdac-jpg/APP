@@ -27,6 +27,9 @@ ce_qui_change_souvent:
   - "Les plafonds de ressources de la C2S"
   - "Les situations qui ouvrent l'accès facilité à la C2S payante"
   - "Le plafond annuel des franchises médicales et des participations forfaitaires"
+chiffres:
+  - "Enfant | moins de 16 ans : un des parents choisit le médecin traitant | seuil"
+  - "Psychiatre sans passer par le médecin traitant | pour les moins de 26 ans | seuil"
 revisions:
   - "2026-11-03 : relu sur Service Public : la CMU existe-t-elle toujours ? (vérifiée le 31/08/2026, adresse F13239 redirigée vers F34306), complémentaire santé solidaire (vérifiée le 01/07/2026) et médecin traitant (vérifiée le 21/08/2026)"
   - "2026-11 : 2026-11-09 : plafond annuel des franchises médicales et des participations forfaitaires relevé au 1er octobre 2026, d'après la page « Ce qui change en octobre 2026 » (info.gouv.fr, modifiée le 21 octobre 2026), ouverte et relue le 2026-11-09"

@@ -17,3 +17,6 @@ outils/prospection_structures/
 
 # Captures refaites à chaque essai de glisser les rectangles
 scripts/rendu/sorties_rectangles/
+
+# Relevés écrits à chaque essai des parcours (npm run parcours, telephone:parcours), relus dans la demi-heure : jamais des références
+scripts/parcours/protocole/sorties/

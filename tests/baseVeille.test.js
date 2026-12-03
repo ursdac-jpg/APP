@@ -37,3 +37,16 @@ test('la base de l\'outil de veille est à jour avec les fiches', () => {
     assert.equal(base.fiches[i].texte, f.texte, 'la fiche ' + f.fichier + ' a changé : relancer node scripts/genererBaseVeille.js');
   });
 });
+
+// Les adresses du registre sont copiées dans la base (consigne 699) : l'outil s'en sert pour reconnaître qu'un signal de la veille cite la même page qu'une fiche.
+test('la base de l\'outil de veille porte les adresses du registre, à jour', () => {
+  const brut = fs.readFileSync(path.join(RACINE, 'outils', 'base_fiches.js'), 'utf8');
+  const base = JSON.parse(brut.slice(brut.indexOf('window.BASE_VEILLE = ') + 'window.BASE_VEILLE = '.length).replace(/;\s*$/, ''));
+  const attendu = {};
+  fs.readFileSync(path.join(RACINE, 'modules', 'comprendre-le-cadre', 'liens-verifies.txt'), 'utf8').split(/\r?\n/).forEach((l) => {
+    const p = l.split('|').map((x) => x.trim());
+    if (p.length >= 2 && /^[a-z0-9][a-z0-9-]*$/.test(p[0]) && /^https:\/\/\S+$/.test(p[1])) { attendu[p[0]] = p[1]; }
+  });
+  assert.ok(Object.keys(attendu).length > 100);
+  assert.deepEqual(base.adresses, attendu, 'le registre a changé : relancer node scripts/genererBaseVeille.js');
+});

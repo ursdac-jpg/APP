@@ -308,7 +308,7 @@
     {
       "id": "chomage-localise-t3",
       "titre": "Taux de chômage localisés du 3e trimestre 2026",
-      "date": "2026-12-10",
+      "date": "2026-12-18",
       "estimee": true,
       "pourquoi": "On a le chiffre de la France (8,2 %), pas encore celui des régions, des départements et des territoires. L'Insee les publie en décembre (le 2e trimestre est paru le 18/09/2026). Le jour exact reste à confirmer sur le calendrier de l'Insee.",
       "quoi": "Taux de chômage du 3e trimestre 2026 : Dordogne, Haute-Vienne, Nouvelle-Aquitaine, France métropolitaine, avec le 2e trimestre et le 3e trimestre 2025 pour comparer. Zones d'emploi si elles sont publiées.",
@@ -337,7 +337,7 @@
     {
       "id": "offres-emploi-salarie-t3",
       "titre": "Offres d'emploi et emploi salarié du 3e trimestre",
-      "date": "2026-12-15",
+      "date": "2026-12-18",
       "estimee": true,
       "pourquoi": "Ces deux séries du 3e trimestre ne sont pas encore publiées. Les dates exactes ne sont pas confirmées.",
       "quoi": "Offres d'emploi (Data Emploi) pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France ; emploi salarié (Insee) du 3e trimestre 2026.",
@@ -495,7 +495,7 @@
     {
       "id": "zones-emploi-t3-2026",
       "titre": "Chômage par zone d'emploi : 3e trimestre 2026",
-      "date": "2026-12-10",
+      "date": "2026-12-18",
       "estimee": true,
       "pourquoi": "La rubrique des zones d'emploi affiche le 2e trimestre 2026. Les taux par zone d'emploi sortent avec les taux de chômage localisés du trimestre (tâche voisine du même jour). Le jour exact reste à confirmer sur le calendrier de l'Insee.",
       "quoi": "Taux de chômage du 3e trimestre 2026 pour les zones d'emploi de Bergerac, Périgueux, Sarlat-la-Canéda, Limoges et Saint-Junien, avec le 2e trimestre 2026 pour comparer.",
@@ -514,37 +514,6 @@
           "Rubrique des zones d'emploi (zones-emploi.md) : taux, période en toutes lettres, date de relevé",
           "Retirer toute note qui signale le 2e trimestre",
           "Se faire en même temps que la tâche « Taux de chômage localisés du 3e trimestre 2026 »"
-        ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
-    },
-    {
-      "id": "etablissements-secteur-2025",
-      "titre": "Établissements par secteur d'activité : fin 2025",
-      "date": "2026-12-15",
-      "estimee": true,
-      "pourquoi": "Le fichier affiche les établissements actifs au 31/12/2024. Le chiffre de fin 2025 n'était pas encore trouvé le 10/11/2026 ; il paraît d'ordinaire à la fin de l'année suivante. Date estimée : regarder d'abord s'il est déjà paru.",
-      "quoi": "Établissements actifs par secteur d'activité pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France, au 31/12/2025, avec la date de parution. Dire clairement si rien n'est encore publié.",
-      "fichiers": [
-        "modules/comprendre-les-chiffres/contenu/secteurs-insee.md"
-      ],
-      "sources": [
-        {
-          "nom": "Insee, établissements selon le secteur d'activité",
-          "url": "https://www.insee.fr/fr/statistiques/2012712"
-        },
-        {
-          "nom": "Insee, base du comparateur de territoires",
-          "url": "https://www.insee.fr/fr/statistiques/2521169"
-        }
-      ],
-      "miseAJour": {
-        "module": "Comprendre les chiffres",
-        "rubriques": [
-          "Cartes « Secteurs d'activité » (secteurs-insee.md) : valeurs, année et sources",
-          "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
       },
@@ -836,6 +805,59 @@
         "module": "Comprendre le cadre",
         "rubriques": [
           "Fiche « etranger-regularisation-par-le-travail » : voie des métiers en tension"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
+      }
+    },
+    {
+      "id": "recette-mensuelle-robustesse",
+      "titre": "Recette mensuelle de robustesse (parcours réels, navigateurs, téléphone simulé, accessibilité technique, Umami)",
+      "date": "2026-12-31",
+      "estimee": false,
+      "pourquoi": "Garder l'application robuste dans le temps : décision de Denis du 30/11/2026 (consigne 643), à refaire chaque mois.",
+      "quoi": "Lancer les commandes du tableau de `docs/PROTOCOLE_ROBUSTESSE_DANS_LE_TEMPS.md` (recette:complete, recette:moteurs, recette:telephone, recette:accessibilite, recette:securite, recette:erreurs), lire les rapports, corriger les écarts, demander à Denis la lecture d'Umami (sept événements d'erreur, 30 jours), puis reprogrammer la tâche un mois plus tard (changer la date, ne pas supprimer).",
+      "fichiers": [
+        "docs/PROTOCOLE_ROBUSTESSE_DANS_LE_TEMPS.md",
+        "scripts/recette/"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-11-30",
+      "reprise": "Reprends la recette mensuelle de robustesse : lis docs/PROTOCOLE_ROBUSTESSE_DANS_LE_TEMPS.md, lance les commandes de la section 1 (une par une, en arrière-plan), puis résume-moi les écarts et ce que tu proposes.",
+      "miseAJour": {
+        "module": "Toute l'application",
+        "rubriques": [
+          "Aucune rubrique de contenu : vérification technique seulement"
+        ],
+        "nouveaute": "Aucune ligne dans les Nouveautés, sauf correction visible (alors une ligne dans les problèmes corrigés)"
+      }
+    },
+    {
+      "id": "cpf-participation-forfaitaire-plf-2027",
+      "titre": "CPF : participation forfaitaire après la loi de finances 2027",
+      "date": "2027-01-08",
+      "estimee": true,
+      "pourquoi": "Service-public (CPF, vérifié le 27/06/2026) annonce que le projet de loi de finances pour 2027 prévoit une hausse de la participation forfaitaire obligatoire (demandes de 2027 et demandes validées à partir du 2 octobre 2026). Notre fiche de second niveau donne 150 € (décret du 30 mars 2026). Décision de Denis du 01/12/2026.",
+      "quoi": "La loi de finances pour 2027 est-elle publiée, et change-t-elle la participation forfaitaire du CPF (montant, date, exemptions) ? Si oui, corriger la fiche « Les changements récents du CPF » avec le recoupement habituel (page officielle précise, deux assistants ou lecture directe), puis dater les chiffres. Si la loi n'est pas encore publiée, le dire et reprogrammer.",
+      "fichiers": [
+        "data/lexique.js (fiche second-niveau-cpf-changements-recents, fiche cpf)"
+      ],
+      "sources": [
+        {
+          "nom": "Service-public, CPF d'un salarié du secteur privé",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10705"
+        },
+        {
+          "nom": "Service-public, actualité sur la participation forfaitaire du CPF",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A17364"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-01",
+      "miseAJour": {
+        "module": "Lexique",
+        "rubriques": [
+          "Fiche « Les changements récents du CPF » : montant de la participation obligatoire"
         ],
         "nouveaute": "Non : mise à jour d'une fiche"
       }

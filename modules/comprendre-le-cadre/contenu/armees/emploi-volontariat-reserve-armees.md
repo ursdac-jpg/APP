@@ -23,6 +23,10 @@ sources:
 ce_qui_change_souvent:
   - "Les limites d'âge et les conditions de chaque armée"
   - "Les dispositifs pour les moins de 25 ans (service militaire volontaire)"
+chiffres:
+  - "Durée du contrat | de 1 à 5 ans, renouvelable | duree"
+  - "Âge | au moins 17 ans ; limite d'âge de 72 ans | seuil"
+  - "Exemple d'âge cible | moins de 45 ans pour le premier niveau de la réserve de la gendarmerie | seuil"
 revisions:
   - "2026-11-03 : fiches Service Public relues : volontariat dans les armées et réserve opérationnelle (toutes deux vérifiées le 18/08/2026) ; les démarches d'inscription ont été précisées armée par armée"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-volontariat-armees (18/08/2026), service-public-reserve-operationnelle (05/11/2026))"

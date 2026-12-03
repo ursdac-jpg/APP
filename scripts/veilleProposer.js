@@ -23,7 +23,7 @@ const GABARIT = [
   }], null, 2),
   '',
   '=== fiches-hebdo.md, fiches-mois-<n>.md (n = numéro du message du scan du mois) ou fiches-rayon-<rayon>.md : des blocs [FICHE] (mise à jour ou nouvelle) et [RETRAIT] ===',
-  '[FICHE]', 'id: identifiant-de-la-fiche', 'titre: ...', 'pour_qui: ...', 'tags: [mot, mot]', 'sources:', '  - Nom de la source', 'lexique:', '  - terme = définition', 'ce_qui_change_souvent:', '  - ...', 'texte:', '...', '[/FICHE]',
+  '[FICHE]', 'id: identifiant-de-la-fiche', 'titre: ...', 'pour_qui: ...', 'tags: [mot, mot]', 'sources:', '  - Nom de la source', 'lexique:', '  - terme = définition', 'ce_qui_change_souvent:', '  - ...', 'chiffres:', '  - libellé | valeur | catégorie (date, montant, duree, pourcent, ref ou seuil ; seulement si la fiche cite un chiffre ; à recopier telle quelle depuis la fiche existante, en ne changeant que ce qui est périmé)', 'texte:', '...', '[/FICHE]',
   '',
   '[RETRAIT]', 'fiche: identifiant-de-la-fiche', 'raison: ...', 'remplace_par: ...', '[/RETRAIT]',
   '',

@@ -284,7 +284,7 @@ function _atsRendrePreparer() {
   // module utilisait un <h1> sans <div class="text-center">, seule
   // divergence trouvee (la taille, elle, etait deja la bonne : 2.8rem
   // global, aucun style inline ici contrairement a d'autres modules).
-  return _atsTitre('Préparer', 'On rassemble ici ce dont la comparaison a besoin. La relecture de votre CV, où vous masquez votre nom et vos coordonnées, se fait au moment du dépôt (partie 1).') +
+  return _atsTitre('Préparer', 'On rassemble ici ce dont la comparaison a besoin. La relecture de votre CV, où vous masquez votre nom et vos coordonnées, se fait au moment du dépôt (point 1).') +
 
     // -- Bloc 1 : votre CV (depot + relecture EN PAGE, brique partagee htmlDepotCVEnPage : aucune fenetre, consigne 28)
     _atsDetails('atsDep1', '1', 'Votre CV', 'déposer, puis relire et masquer', cvOk ? 'Fait' : '', true,
@@ -509,6 +509,7 @@ function _atsBrancherColler() {
   brancherCollageUniquePage({
     suffixe: 'Ats', idAncre: 'fcRacineAts', rerendre: ouvrirAts, evenementBloque: 'ats_popup_bloque',
     module: {
+      videoCollage: 'coller-reponse',
       libelleSuite: 'Voir le résultat',
       quoi: 'L’assistant vient de comparer le vocabulaire de votre CV avec celui de la référence : mots déjà présents, mots à faire ressortir.',
       pourquoi: 'Beaucoup d’employeurs cherchent des mots précis dans les CV : savoir lesquels manquent aide à être lu.',

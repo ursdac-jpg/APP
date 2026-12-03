@@ -366,9 +366,9 @@ function ouvrirRegardRecruteur() {
   function texteBlocageAssistant() {
     if (prepImagePrete()) { return ''; }
     if (!_rrModeChoisi()) { return 'Choisissez d’abord comment faire lire votre CV (les deux cartes en haut de page).'; }
-    if (etat.modeTexte) { return 'Déposez et relisez le texte de votre CV (partie 1) pour continuer.'; }
-    if (!etat.images.length) { return 'Ajoutez une image de votre CV (partie 1), ou passez en Mode texte, pour continuer.'; }
-    return 'Masquez toutes vos images (partie 2) pour continuer.';
+    if (etat.modeTexte) { return 'Déposez et relisez le texte de votre CV (point 1) pour continuer.'; }
+    if (!etat.images.length) { return 'Ajoutez une image de votre CV (point 1), ou passez en Mode texte, pour continuer.'; }
+    return 'Masquez toutes vos images (point 2) pour continuer.';
   }
   function passerModeTexte() {
     etat.modeTexte = true;
@@ -627,7 +627,7 @@ function ouvrirRegardRecruteur() {
         ? '<div class="rr-boutons">' +
           '<button type="button" class="btn btn-primary' + (pulseMasquerActif ? ' rr-btn-masquer-attention' : ' btn-sm') + '" id="rrBtnMasquerImages" data-rr-aller="masquer">' + (toutesMasq ? 'Revoir le masquage' : 'Masquer mes images') + '</button>' +
           '</div>'
-        : '<p class="rr-detail">Ajoutez d’abord une image à la partie 1.</p>') +
+        : '<p class="rr-detail">Ajoutez d’abord une image (point 1).</p>') +
       '<label class="rr-case"><input type="checkbox" data-rr-images-masquees-manuel' + (toutesMasq ? ' checked' : '') + (img.length ? '' : ' disabled') + '> ' +
       'Je les ai déjà masquées moi-même (Paint, Photos, Aperçu...).</label>' +
       '</div></details>';
@@ -686,9 +686,9 @@ function ouvrirRegardRecruteur() {
     if (typeof appliquerVerrouBlocs === 'function') {
       appliquerVerrouBlocs([
         { id: 'rrBloc1', actif: _rrModeChoisi(), message: 'Choisissez d’abord l’une des deux cartes ci-dessus : ce point s’active ensuite.' },
-        { id: 'rrBloc2', actif: etat.images.length > 0, message: 'Ajoutez d’abord une image de votre CV (partie 1) : ce point s’active ensuite.' },
+        { id: 'rrBloc2', actif: etat.images.length > 0, message: 'Ajoutez d’abord une image de votre CV (point 1) : ce point s’active ensuite.' },
         { id: 'rrBloc3', actif: prepImagePrete(), message: etat.modeTexte
-          ? 'Déposez, relisez et enregistrez d’abord le texte de votre CV (partie 1) : ce point s’active ensuite.'
+          ? 'Déposez, relisez et enregistrez d’abord le texte de votre CV (point 1) : ce point s’active ensuite.'
           : 'Ajoutez d’abord votre CV en image et masquez ce qui est personnel (parties 1 et 2) : ce point s’active ensuite.' }
       ]);
     }
@@ -990,6 +990,7 @@ function ouvrirRegardRecruteur() {
       suffixe: 'RegardRecruteur', idAncre: 'rrContenu', rerendre: function () { afficherVue('coller'); }, evenementBloque: 'regard_recruteur_popup_bloque',
       echecInitial: etat.vue === 'erreur-lecture',
       module: {
+        videoCollage: 'coller-reponse',
         libelleSuite: 'Voir mon regard',
         quoi: 'L’assistant vient de lire votre CV comme le ferait un recruteur : première impression, contenu, lisibilité.',
         pourquoi: 'Vous savez ce qu’un recruteur retient en quelques secondes et ce que vous pouvez améliorer.',
@@ -1146,7 +1147,7 @@ function ouvrirRegardRecruteur() {
     var decoder = '<details class="rr-bloc rr-decoder">' +
       '<summary><span class="rr-num-emoji">&#128173;</span> Décoder les questions d’un recruteur <span class="rr-pilule bleu">si vous préparez l’entretien</span></summary>' +
       '<div class="rr-bloc-corps">' +
-      '<p class="rr-detail">Ce bloc n’est pas une des parties ci-dessus : c’est une aide pour préparer l’entretien. Ouvrez-le seulement si ça vous intéresse. Une question posée cache souvent une autre attente.</p>' +
+      '<p class="rr-detail">Ce bloc n’est pas un des points ci-dessus : c’est une aide pour préparer l’entretien. Ouvrez-le seulement si ça vous intéresse. Une question posée cache souvent une autre attente.</p>' +
       '<div class="rr-encart"><span>&#128173;</span><span>Au-delà de la réponse, un recruteur observe si vous vous êtes <strong>approprié votre CV</strong> : pouvez-vous parler de votre parcours en le regardant, plutôt qu’en lisant une feuille&nbsp;? Préparer vos réponses à l’avance, c’est ce qui vous permet d’en parler librement le jour J.</span></div>' +
       '<div class="rr-carte-plat"><p><strong>1. Questions générales</strong> <span class="rr-detail">· toujours présentes</span></p>' + qGen + '</div>' +
       qCv +

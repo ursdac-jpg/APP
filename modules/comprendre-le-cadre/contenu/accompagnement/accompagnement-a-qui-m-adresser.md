@@ -21,6 +21,9 @@ sources:
 ce_qui_change_souvent:
   - "Les règles d'orientation depuis la loi pour le plein emploi"
   - "Le partage des publics entre France Travail et le département"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des jeunes suivis par la Mission Locale | de 16 à 25 ans | seuil"
 revisions:
   - "2026-11-04 : la page du ministère du Travail sur la loi pour le plein emploi ne mentionne aucun délai d'orientation de six semaines ; le délai est retiré du texte"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-loi-plein-emploi (05/02/2025, lue au navigateur), travail-emploi-accompagnement-renove-rsa (27/03/2025, lue au navigateur))"

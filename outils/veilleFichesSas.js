@@ -22,9 +22,9 @@ const RE_ID = /^[a-z0-9][a-z0-9-]{2,100}$/;
 const TERRITOIRES = ['national', 'region', '24', '87'];
 const EN_TETE = ['# Sas des fiches du cadre : propositions de l\'assistant (mise a jour, nouvelle fiche, retrait), PAS ENCORE verifiees. L\'application NE LIT PAS ce fichier.',
   '# Une proposition par ligne (JSON). Elle sort d\'ici quand elle est validee (outil de veille, « Mise a jour », « A valider », bouton « C\'est bon »).', ''].join('\n');
-const LIBELLES = { titre: 'Titre', pour_qui: 'Utile si', tags: 'Mots de recherche', territoire: 'Territoire', lexique: 'Mots expliqués', sources: 'Sources', ce_qui_change_souvent: 'Ce qui change souvent', phrase_generale: 'Phrase générale (affichée après six mois)', maj_resume: 'Ce qui change (affiché dans Nouveautés)' };
+const LIBELLES = { titre: 'Titre', pour_qui: 'Utile si', tags: 'Mots de recherche', territoire: 'Territoire', lexique: 'Mots expliqués', sources: 'Sources', ce_qui_change_souvent: 'Ce qui change souvent', phrase_generale: 'Phrase générale (affichée après six mois)', maj_resume: 'Ce qui change (affiché dans Nouveautés)', chiffres: 'Chiffres de la fiche (repris par le Lexique)' };
 const CLES_LISTES = ['tags', 'sources', 'ce_qui_change_souvent'];
-const CLES_BLOC = ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'tags', 'lexique', 'sources', 'ce_qui_change_souvent', 'revisions', 'texte', 'resume', 'fiche', 'structures', 'voir_aussi_lexique', 'phrase_generale', 'maj_resume'];
+const CLES_BLOC = ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'tags', 'lexique', 'sources', 'ce_qui_change_souvent', 'revisions', 'texte', 'resume', 'fiche', 'structures', 'voir_aussi_lexique', 'phrase_generale', 'maj_resume', 'chiffres'];
 
 function finDeLigne(t) { return String(t).indexOf('\r\n') !== -1 ? '\r\n' : '\n'; }
 function nettoyer(s) { return String(s === undefined || s === null ? '' : s).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -72,7 +72,7 @@ function ecrireSas(recs, fin) {
 // ---------- lire ce que l'assistant a repondu ----------
 // Un bloc [FICHE] comme celui du prompt de redaction (cles « id: », « titre: »..., listes a tirets, « texte: » suivi de la prose).
 function lireBloc(bloc) {
-  const out = { id: '', rayon: '', titre: '', pour_qui: '', territoire: '', verifie_le: '', tags: [], lexique: [], sources: [], ce_qui_change_souvent: [], revisions: [], texte: '', phrase_generale: '', maj_resume: '', presents: {} };
+  const out = { id: '', rayon: '', titre: '', pour_qui: '', territoire: '', verifie_le: '', tags: [], lexique: [], sources: [], ce_qui_change_souvent: [], revisions: [], chiffres: [], texte: '', phrase_generale: '', maj_resume: '', presents: {} };
   const lignes = String(bloc || '').replace(/\r\n/g, '\n').split('\n'), prose = [];
   let cur = null;
   for (const ln of lignes) {
@@ -89,7 +89,7 @@ function lireBloc(bloc) {
       }
       if (cle === 'phrase_generale') { out.phrase_generale = retirerGuillemets(val); out.presents.phrase_generale = true; cur = 'phrase_generale'; continue; }
       if (cle === 'maj_resume') { out.maj_resume = retirerGuillemets(val); out.presents.maj_resume = true; cur = 'maj_resume'; continue; }
-      if (CLES_LISTES.indexOf(cle) !== -1 || cle === 'lexique' || cle === 'revisions') { out.presents[cle] = true; cur = cle; continue; }
+      if (CLES_LISTES.indexOf(cle) !== -1 || cle === 'lexique' || cle === 'revisions' || cle === 'chiffres') { out.presents[cle] = true; cur = cle; continue; }
       cur = null; continue;   // une cle inconnue (collecte:, structures:...) coupe la liste en cours
     }
     if (cle) { cur = 'texte'; out.presents.texte = true; if (mk[2].trim()) { prose.push(mk[2].trim()); } continue; }
@@ -99,7 +99,7 @@ function lireBloc(bloc) {
     if (cur === 'phrase_generale') { out.phrase_generale = (out.phrase_generale + ' ' + retirerGuillemets(item)).trim(); }
     else if (cur === 'maj_resume') { out.maj_resume = (out.maj_resume + ' ' + retirerGuillemets(item)).trim(); }
     else if (cur === 'tags') { out.tags.push(retirerGuillemets(item)); }
-    else if (cur === 'sources' || cur === 'ce_qui_change_souvent' || cur === 'revisions') { out[cur].push(retirerGuillemets(item)); }
+    else if (cur === 'sources' || cur === 'ce_qui_change_souvent' || cur === 'revisions' || cur === 'chiffres') { out[cur].push(retirerGuillemets(item)); }
     else if (cur === 'lexique') {
       const m = /^(?:terme\s*:\s*)?["«]?(.+?)["»]?\s*(?:=|\||:)\s*["«]?(.+?)["»]?$/.exec(item);
       if (m) { out.lexique.push({ terme: retirerGuillemets(m[1]), definition: retirerGuillemets(m[2]) }); }
@@ -136,7 +136,7 @@ function lireReponse(texte, ctx) {
     const rayonBloc = b.rayon && (cx.rayons || []).indexOf(b.rayon) !== -1 ? b.rayon : '';
     if (!id) { id = slug((rayonBloc || cx.rayon || '') + '-' + titre).slice(0, 100); }
     const existante = id ? (cx.trouverFiche ? cx.trouverFiche(id) : null) : null;
-    const champs = { titre: titre, pour_qui: b.pour_qui, tags: b.tags, territoire: b.territoire, lexique: b.lexique, sources: b.sources, ce_qui_change_souvent: b.ce_qui_change_souvent, texte: b.texte, revisions: b.revisions, phrase_generale: b.phrase_generale, maj_resume: b.maj_resume };
+    const champs = { titre: titre, pour_qui: b.pour_qui, tags: b.tags, territoire: b.territoire, lexique: b.lexique, sources: b.sources, ce_qui_change_souvent: b.ce_qui_change_souvent, texte: b.texte, revisions: b.revisions, chiffres: b.chiffres, phrase_generale: b.phrase_generale, maj_resume: b.maj_resume };
     let revision = '';
     if (existante) {
       const actuel = ficheChamps.lire(existante.texte), anciennes = actuel.ok ? (ficheChamps.champs(actuel).revisions || []) : [];
@@ -191,6 +191,7 @@ function construireFicheNouvelle(rec, aujourdhui) {
     ficheChamps.ecrireBloc('lexique', c.lexique || []), ficheChamps.ecrireBloc('voir_aussi_lexique', []), ficheChamps.ecrireBloc('sources', c.sources || []),
     ficheChamps.ecrireBloc('ce_qui_change_souvent', c.ce_qui_change_souvent || []), ficheChamps.ecrireBloc('revisions', c.revisions || [])
   ];
+  if ((c.chiffres || []).length) { blocs.splice(blocs.length - 1, 0, ficheChamps.ecrireBloc('chiffres', c.chiffres)); }   // avant « revisions », comme dans les fiches migrées (consigne 682)
   if (String(c.phrase_generale || '').trim()) { blocs.push(ficheChamps.ecrireBloc('phrase_generale', String(c.phrase_generale).trim())); }
   blocs.push('collecte: ' + rayon + '.collecte.md');
   return '---\n' + blocs.join('\n') + '\n---\n\n' + String(c.texte || '').replace(/\r\n/g, '\n').replace(/^\n+/, '').replace(/\s+$/, '') + '\n';
@@ -225,6 +226,15 @@ function problemesDePhrase(phrase, exigee, pb) {
   if (phrase.length > 500) { pb.push('La phrase générale est trop longue : ' + phrase.length + ' caractères (500 au plus).'); }
   if (/[<>&]/.test(phrase)) { pb.push('La phrase générale ne peut pas contenir « < », « > » ni « & ».'); }
 }
+// Source unique des chiffres (consigne 682) : ce que la fiche, une fois publiée, change AUSSI dans le Lexique (les mots qui lisent leurs chiffres dans cette fiche), et les erreurs
+// qui empêcheraient la publication (un chiffre de l'en-tête absent du texte, une fiche liée qui n'aurait plus aucun chiffre). cx.chiffresLexique(ficheId, texteFiche) -> { erreurs, mots } ou absent.
+function effetSurLexique(ficheId, texteFiche, cx, sortie) {
+  if (typeof cx.chiffresLexique !== 'function') { return; }
+  const ef = cx.chiffresLexique(ficheId, texteFiche);
+  if (!ef) { return; }
+  (ef.erreurs || []).forEach(function (e) { if (sortie.problemes.indexOf(e) === -1) { sortie.problemes.push(e); } });
+  sortie.effetLexique = ef.mots || [];
+}
 const MESSAGE_RIEN_A_CHANGER = 'Cette proposition ne change rien à la fiche actuelle.';
 // GARDE ANTI-DOUBLON (Denis, 09/11/2026 : 5 fiches déjà écrites avaient été versées dans le sas, « ne change rien à la fiche actuelle ») : une proposition qui n'apporte rien n'entre JAMAIS dans le sas.
 // Rend la raison (texte simple) si la proposition est déjà prise en compte, sinon ''. Sans contexte de lecture des fiches, on ne devine rien : ''.
@@ -239,7 +249,7 @@ function dejaPriseEnCompte(rec, cx) {
 }
 function evaluer(rec, ctx) {
   const cx = ctx || {}, pb = [], c = rec.champs || {};
-  const sortie = { problemes: pb, exigeRevision: false, demande: null, champsChanges: [], corps: null, sources: [], sourcesAAjouter: [], ressemble: [] };
+  const sortie = { problemes: pb, exigeRevision: false, demande: null, champsChanges: [], corps: null, sources: [], sourcesAAjouter: [], ressemble: [], effetLexique: [] };
   if (rec.genre === 'brut') { return sortie; }
   if (!RE_ID.test(String(rec.fiche || ''))) { pb.push('L\'identifiant de la fiche est illisible (lettres minuscules, chiffres et tirets, 3 caractères au moins).'); return sortie; }
   if (TIRET_LONG.test(chaines(c, []).join(' '))) { pb.push('Un tiret long ou demi-long s\'est glissé dans le texte (interdit dans l\'application).'); }
@@ -297,6 +307,7 @@ function evaluer(rec, ctx) {
   ['titre', 'pour_qui', 'territoire'].forEach(function (k) { if (String(c[k] || '').trim()) { ch[k] = String(c[k]).trim(); } });
   if (ch.territoire && TERRITOIRES.indexOf(ch.territoire) === -1) { pb.push('Territoire inconnu (« ' + ch.territoire + ' ») : ignoré.'); delete ch.territoire; }
   ['tags', 'sources', 'ce_qui_change_souvent'].forEach(function (k) { if ((c[k] || []).length) { ch[k] = c[k]; } });
+  if ((c.chiffres || []).length) { ch.chiffres = c.chiffres; }
   if ((c.lexique || []).length) { ch.lexique = c.lexique; }
   if (String(c.phrase_generale || '').trim()) { ch.phrase_generale = String(c.phrase_generale).trim(); }
   if (String(c.maj_resume || '').trim()) { ch.maj_resume = String(c.maj_resume).trim().replace(/^\d{4}-\d{2}-\d{2}\s*:\s*/, ''); }
@@ -325,6 +336,8 @@ function evaluer(rec, ctx) {
     if (!revRelue || dejaNotee) { pb.push(MESSAGE_RIEN_A_CHANGER); return sortie; }
     sortie.relue = true;
     sortie.demande = { type: 'fiche-champs', rayon: existante.rayon, nom: rec.fiche + '.md', changements: {}, revision: revRelue, formeSeule: false, datation: 'redater' };
+    const rr = ficheChamps.appliquerModification(existante.texte, { changements: {}, revision: revRelue, formeSeule: false, datation: 'redater' }, { aujourdhui: cx.aujourdhui, sourcesConnues: null, lexiqueIds: null });
+    if (rr.ok) { effetSurLexique(rec.fiche, rr.texte, cx, sortie); }   // la fiche relue avance sa date : les mots qui en dépendent la suivent
     return sortie;
   }
   const clM = sourcesAClasser((ch.sources || []).filter(function (s) { return (actuels.sources || []).indexOf(s) === -1; }), rec, cx);
@@ -334,7 +347,10 @@ function evaluer(rec, ctx) {
   const r = ficheChamps.appliquerModification(existante.texte, { changements: ch, revision: String(rec.revision || '').trim() || 'a preciser', formeSeule: false, datation: 'garder' },
     { aujourdhui: cx.aujourdhui, sourcesConnues: connuesM, lexiqueIds: cx.lexiqueIds });
   if (!r.ok) { pb.push(String(r.erreur)); }
-  else { sortie.demande = { type: 'fiche-champs', rayon: existante.rayon, nom: rec.fiche + '.md', changements: ch, revision: String(rec.revision || '').trim(), formeSeule: false, datation: 'garder' }; }
+  else {
+    sortie.demande = { type: 'fiche-champs', rayon: existante.rayon, nom: rec.fiche + '.md', changements: ch, revision: String(rec.revision || '').trim(), formeSeule: false, datation: 'garder' };
+    effetSurLexique(rec.fiche, r.texte, cx, sortie);
+  }
   return sortie;
 }
 
@@ -440,7 +456,7 @@ function appliquer(texteSas, actions, ctx) {
 function lister(texteSas, ctx) {
   const lignes = parserSas(texteSas).map(function (r) {
     const ev = evaluer(r, ctx);
-    return { id: r.id, genre: r.genre, rayon: r.rayon, fiche: r.fiche, titre: r.titre, creeLe: r.cree_le, depuisChangement: r.depuis_changement || null, origine: r.origine, prev: (ctx && ctx.prevDe) ? ctx.prevDe(r) : '', revision: r.revision || '', problemes: ev.problemes, sourcesAAjouter: ev.sourcesAAjouter, phrase: ev.phrase || null, exigeRevision: ev.exigeRevision, relue: !!ev.relue, demande: ev.demande, ressemble: ev.ressemble || [], champsChanges: ev.champsChanges, corps: ev.corps, sources: ev.sources.map(function (nom) {
+    return { id: r.id, genre: r.genre, rayon: r.rayon, fiche: r.fiche, titre: r.titre, creeLe: r.cree_le, depuisChangement: r.depuis_changement || null, origine: r.origine, prev: (ctx && ctx.prevDe) ? ctx.prevDe(r) : '', revision: r.revision || '', problemes: ev.problemes, sourcesAAjouter: ev.sourcesAAjouter, phrase: ev.phrase || null, exigeRevision: ev.exigeRevision, relue: !!ev.relue, demande: ev.demande, ressemble: ev.ressemble || [], champsChanges: ev.champsChanges, effetLexique: ev.effetLexique || [], corps: ev.corps, sources: ev.sources.map(function (nom) {
       const d = (r.sources_detail || []).filter(function (x) { return x.nom === nom; })[0] || {}, reg = (ctx && ctx.adresseDe) ? ctx.adresseDe(nom) : '';
       // adresse : celle du registre quand la source y est ; adressePropose : celle donnée par la collecte, à ajouter au registre après vérification
       return { nom: nom, adresse: reg || d.url || '', auRegistre: !!reg, titre: d.titre || '', adressePropose: reg ? '' : (d.url || ''), aAjouter: ev.sourcesAAjouter.some(function (x) { return x.nom === nom; }) };
@@ -456,6 +472,7 @@ function construirePrompt(rec, ctx, socle) {
   const bloc = ['[FICHE]', 'id: ' + rec.fiche, 'titre: ' + (c.titre || ''), 'pour_qui: ' + (c.pour_qui || ''), 'tags: [' + (c.tags || []).join(', ') + ']', 'sources:'].concat((c.sources || []).map(function (s) { return '  - ' + s; }))
     .concat(['lexique:']).concat((c.lexique || []).map(function (x) { return '  - ' + x.terme + ' = ' + x.definition; }))
     .concat(['ce_qui_change_souvent:']).concat((c.ce_qui_change_souvent || []).map(function (s) { return '  - ' + s; }))
+    .concat((c.chiffres || []).length ? ['chiffres:'].concat(c.chiffres.map(function (s) { return '  - ' + s; })) : [])   // les chiffres que le Lexique reprend (consigne 682)
     .concat(['phrase_generale: ' + (c.phrase_generale || '')]).concat(rec.genre === 'maj' ? ['maj_resume: ' + (c.maj_resume || '')] : []).concat(['texte:', c.texte || '', '[/FICHE]']).join('\n');
   const adr = (c.sources || []).map(function (s) { const a = cx.adresseDe ? cx.adresseDe(s) : ''; return '- ' + s + (a ? ' : ' + a : ''); }).join('\n') || '(aucune source indiquée)';
   const quoi = rec.genre === 'nouv' ? 'une NOUVELLE fiche' : (rec.genre === 'ret' ? 'le RETRAIT d\'une fiche' : 'une MISE À JOUR de fiche');
@@ -473,7 +490,8 @@ function construirePrompt(rec, ctx, socle) {
     '5. Si une correction est nécessaire, termine par la fiche COMPLÈTE corrigée, dans un seul bloc [FICHE] ... [/FICHE] au même format que ci-dessus, sans rien d\'autre dans ce bloc.',
     '6. Si la fiche corrigée cite une source qui ne figure pas dans la liste « Adresses des sources citées » ci-dessus, donne-la APRÈS le bloc [FICHE], dans un bloc [SOURCES] ... [/SOURCES], une ligne par source nouvelle : nom-court | titre complet de la page | https://adresse exacte de la page que tu as ouverte. Le nom-court est celui écrit dans le champ « sources » de la fiche (lettres minuscules sans accent, chiffres et tirets). Toute adresse commence par https://.',
     '7. Dans le bloc [FICHE], garde la ligne « phrase_generale: » : une ou deux phrases SANS AUCUN chiffre (ni en chiffres, ni en lettres devant une unité comme « deux ans » ou « trente jours »), 500 caractères au plus, qui résument la règle et disent où trouver les montants et les dates. Elle remplace le texte de la fiche quand celle-ci a six mois ou plus. Elle est obligatoire si le texte de la fiche cite un chiffre, une date ou une durée.'
-  ].concat(rec.genre === 'maj' ? ['8. Pour cette mise à jour, garde aussi la ligne « maj_resume: » : une ou deux phrases simples, comme on le dirait à voix haute, qui disent ce qui est nouveau dans la fiche pour la personne qui la lit (sans date, 450 caractères au plus, jamais le mot « IA » ni le nom d\'un assistant en ligne).'] : []).join('\n');
+  ].concat(rec.genre === 'maj' ? ['8. Pour cette mise à jour, garde aussi la ligne « maj_resume: » : une ou deux phrases simples, comme on le dirait à voix haute, qui disent ce qui est nouveau dans la fiche pour la personne qui la lit (sans date, 450 caractères au plus, jamais le mot « IA » ni le nom d\'un assistant en ligne).'] : [])
+    .concat((c.chiffres || []).length ? [(rec.genre === 'maj' ? '9' : '8') + '. Garde aussi la liste « chiffres: » (une ligne « libellé | valeur | catégorie » par montant, date ou durée) : le Lexique la reprend telle quelle. Si tu corriges un chiffre dans le texte, corrige la ligne correspondante, et chaque valeur de la liste doit figurer telle quelle dans le texte.'] : []).join('\n');
 }
 
 // Empreinte d'une proposition : le repere « pre-verifie » (garde sur le poste, hors Git) ne vaut que pour CETTE version de la proposition.

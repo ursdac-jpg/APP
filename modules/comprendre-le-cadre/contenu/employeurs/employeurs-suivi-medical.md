@@ -22,6 +22,11 @@ sources:
   - service-public-dispense-visite-reprise
 ce_qui_change_souvent:
   - "La périodicité exacte de renouvellement selon le poste et les risques identifiés"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Délai après la prise de poste | dans les trois mois | duree"
+  - "Renouvellement de la visite d’information et de prévention | au plus tous les cinq ans | duree"
+  - "Visite intermédiaire (suivi individuel renforcé seulement) | au plus tard deux ans après la visite avec le médecin du travail | duree"
 revisions:
   - "2026-10 : pour les arrêts de travail délivrés à partir du 15 juin 2026 (décret du 12 juin 2026), la visite de reprise n'est plus obligatoire si une visite de pré-reprise a eu lieu dans les 30 jours avant le retour et si le médecin du travail a conclu qu'aucun aménagement n'était nécessaire ; l'employeur est informé de la visite de pré-reprise sauf opposition du salarié ; vérifié sur service-public.fr le 2026-10-05"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-vip (lue au navigateur), travail-emploi-visite-reprise (lue au navigateur), service-public-dispense-visite-reprise (18/06/2026))"

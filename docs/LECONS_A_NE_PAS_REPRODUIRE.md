@@ -1873,3 +1873,101 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 - **Numéro « tiré du nom » proposé pour des restaurants (28/11/2026)**. Symptôme : « 116 » et « 165 » proposés comme numéros en « Prête : un clic » pour deux restaurants de Limoges qui portent ces noms (leur adresse). Cause : la règle « Le 115 » (le nom est le numéro court) s'appliquait aussi aux employeurs. Règle : un numéro court tiré du nom ne vaut que pour une structure (`veilleSansNumero.js`), jamais pour un employeur.
 - **Vérification de numéros : la recherche web de Claude rendait des résumés inutilisables (29/11/2026)**. Symptôme : sur les 107 numéros « pas encore cherchés » (consigne 633), l'outil de recherche web de Claude renvoyait des résumés en anglais, souvent sans numéro, et s'épuisait vite (107 fiches laissées la veille faute de quota). Cause : cet outil résume les résultats au lieu de montrer les extraits des pages. Règle : pour vérifier des numéros, chercher dans le navigateur intégré avec la version simple de DuckDuckGo (html.duckduckgo.com/html/?q=...) et lire les extraits, puis ouvrir la page officielle ou publique (site de l'organisme, page de la commune, Onisep, réseau de l'enseigne) et en relever les numéros avant de conclure. Les pages de communes qui listent leurs commerces et artisans (Coulounieix-Chamiers, Bergerac, Rilhac-Rancon, Bonnac-la-Côte) sont une bonne source, comme les listes d'associations des mairies (consigne 637).
 - **Sas des téléphones : trois enseignes à plusieurs établissements déposées avec le numéro d'un seul site (29/11/2026).** Symptôme : à la relecture des 71 numéros du sas, Groupe Parot, Camille Albane et Groupe Faurie Renault portaient le numéro d'une seule concession ou d'un seul salon. Cause : le premier dépôt de la journée n'avait pas comparé le type et le nombre d'adresses de la fiche. Règle : avant de déposer un numéro, lire la fiche du registre ; type « enseigne » ou plusieurs adresses = jamais dans le sas, sauf numéro du siège clairement indiqué, et dans ce cas jamais en « Prête : un clic ». Aussi : un numéro peut être dans un bloc replié de la page, lire le texte complet (textContent) avant de conclure qu'il manque.
+
+## 9.237 Un renommage de mots visibles casse les scénarios de test des parcours (2026-11-30)
+
+**Symptôme** : la première recette complète des parcours (axe 2, consigne 638) a donné 78 écarts, dont 76 étaient de fausses alertes : les scénarios cherchaient « PARCOURS 1 » et « VOIE 1 » alors que l'application dit « Chemin » depuis le 23/11/2026 (commit `1dbad8e2`). Le scénario ne trouvait plus le bouton, plantait ensuite en cascade (« PAS DE ZONE DE COLLAGE ») et le rapport accusait l'application. Même cause pour le mot « IA » du module « Bien utiliser l'IA », dérogation décidée par Denis que le contrôle ne connaissait pas.
+**Règle** : quand un mot visible est renommé (boutons, titres), `grep` ce mot dans `scripts/parcours/` (protocole et `parcours_smoke.js`) et corriger les scénarios dans le même commit ; lancer `node scripts/recette/lancerRecette.js --parcours <les parcours du module>` avant de conclure. Un écart en cascade (plusieurs ECART après un premier « ABSENT ») est d'abord un scénario périmé, à vérifier avant d'accuser l'application.
+
+## 9.238 Un fichier importé se vérifie AVANT de remplacer l'état de l'application (2026-11-30)
+
+**Symptôme** : l'import d'une disquette modifiée à la main (dossier devenu du texte, historique devenu du texte, page nommée `__proto__`) remplaçait la session en cours puis plantait en silence (`historiquePages.push is not a function`, `routes[route] is not a function`). Trouvé par l'essai de sécurité de la recette finale (axe 5, consigne 638).
+**Règle** : tout fichier ou texte venu de l'extérieur (disquette, réponse collée, stockage du navigateur) a sa forme vérifiée avant d'être mis à la place de l'état courant, avec un message simple en cas de refus. Une valeur qui sert de clé (`routes[x]`) se contrôle avec `hasOwnProperty` (`routeExiste`), jamais avec `routes[x]` seul. Le prochain import de ce genre se rejoue avec `node scripts/recette/essaiSecurite.js`.
+
+## 9.239 Un composant partagé peut être câblé à deux endroits : tester CHAQUE page qui l’affiche (2026-11-30)
+
+**Symptôme** : la question « Où sera lue votre lettre ? » s’affichait sur la page « Préparer » de la lettre avec l’assistant, mais les boutons ne répondaient pas. Trouvé seulement par l’essai réel du deuxième chemin (consigne 641), pas par le premier.
+**Cause** : le composant de style est rendu par `contenuRectangleStyleCV` et câblé par `wireRectangleStyleCV`, SAUF sur cette page qui recopie son propre câblage (`data/metiers.js`, bloc 4 de `_coLettreRendreDepot`).
+**Règle** : avant de dire qu’un réglage ajouté à un composant partagé fonctionne, `grep` toutes les pages qui le rendent ET leur câblage (chercher aussi les `querySelectorAll` sur ses attributs `data-...`), puis l’essayer à la main sur chacune. Le câblage nouveau se met dans une fonction unique appelée des deux côtés (`cablerQuestionPlafondLettre`).
+
+## 9.240 Un contrôle automatique qui signale beaucoup d'écarts identiques : vérifier le contrôle avant de croire l'application (2026-11-30)
+
+**Symptôme** : la simulation du clavier ouvert sur tous les écrans a annoncé 25 écarts (« champ couvert par la barre du bas ») et je les ai présentés à Denis comme un vrai défaut à trancher. 23 étaient faux, les 2 autres aussi.
+**Cause** : le contrôle (`controleClavier`, `scripts/rendu/mesureTelephone.js`) comptait comme visibles des champs placés dans un bloc replié (`<details>` fermé, que le navigateur ne dessine pas et vers lequel il ne défile pas) et des champs de la page situés derrière une fenêtre ouverte (couverts par conception).
+**Règle** : devant une série d'écarts tous du même type, en ouvrir UN à la main (capture d'écran, mesures du champ et de ce qui le couvre) AVANT de les annoncer comme défaut. Un contrôle qui compte un champ « visible » doit utiliser `checkVisibility()` et ignorer ce qui est derrière une fenêtre modale.
+
+## 9.241 Un module qui cherche à l’aveugle des fichiers possibles remplit la console d’erreurs 404 (2026-11-30)
+
+**Symptôme** : à chaque démarrage, 9 erreurs « 404 File not found » dans la console, puis 4 de plus à l’ouverture de « Comprendre les chiffres ». Denis a vu les erreurs alors qu’il avait mis les contenus à jour.
+**Cause** : « Comprendre le cadre » et « Comprendre les chiffres » demandaient chaque mois ou chaque année possible (24 mois, 8 trimestres, 5 années) et gardaient ceux qui répondaient. Un choix de conception ancien (« le nom du fichier fait foi, un 404 est sans conséquence »), noté comme attendu dans les documents. Sans effet visible pour les personnes, mais bruit permanent qui masque les vraies erreurs.
+**Règle** : ne jamais chercher des fichiers en essayant des noms. Lire une liste des fichiers qui existent (`digests.json`, générée par `scripts/genererManifesteDigests.js`, vérifiée par `tests/manifesteDigests.test.js`) puis ne demander que ceux-là. Une liste à maintenir à la main finit périmée : elle est générée, régénérée par l’outil de veille, et un test échoue si un fichier est ajouté sans elle.
+
+## 9.242 Dire « aucun bug ouvert » sur une simple recherche de texte (2026-12-01)
+
+**Symptôme** : le rapport de recette du 30/11/2026 affirmait « aucun statut autre que corrigé » dans le registre des bugs, alors que trois entrées étaient non résolues ou partielles (CV sur 2 pages à l'impression, métiers peu pertinents, double collage).
+**Cause** : recherche de mots (« OUVERT ») dans un registre où les statuts sont écrits en toutes lettres et de façon variée (« NON corrigé », « PARTIELLEMENT CORRIGÉ », « RESTE »).
+**Règle** : pour dire qu'un registre est vide de points ouverts, le lire en entier (au moins les titres et les statuts de chaque entrée), jamais conclure d'une recherche de texte ; le rapport écrit « relu en entier le » avec la date, ou « non vérifié ».
+
+## 9.243 Un module défini par sa SIMPLICITÉ reconstruit à partir des composants du module voisin (2026-12-01)
+
+**Symptôme** : « Directement aux modèles de CV » devait être le chemin le plus court (CV ou JSON en entrée, mise en page en sortie). Il est devenu une copie de « Reprendre mon CV » : cinq parties à remplir, page « Vos informations » avec chaque rubrique, questions à préciser, lignes orange, offre d'emploi, choix du nombre de CV. Denis : « le concept était trop simpliste et on a cherché trop à le compliquer ».
+**Cause** : à chaque étape on a réutilisé le composant du module voisin (bonne règle « une source de vérité ») sans se redemander si l'écran servait la promesse du module. La maquette validée contenait déjà ces écrans : valider une maquette ne prouve pas qu'elle respecte l'idée de départ.
+**Règle** : pour un module qui se définit par ce qu'il fait de MOINS qu'un autre, écrire d'abord en une phrase la liste de ce qu'il ne fait PAS, et retirer de la maquette tout écran qui n'y est pas justifié par la promesse du module (entrée, sortie, rien entre les deux). Réutiliser un composant, oui ; réutiliser une étape du parcours voisin, non. Une fonctionnalité qui ajoute du code pour un cas rare (contradictions entre CV) se règle d'abord par la consigne donnée à l'assistant, pas par de l'interface.
+
+## 9.244 Se fier à une phrase du registre vieille de trois semaines sans la remesurer (2026-12-01)
+
+**Symptôme** : le registre des bugs disait que rien n'avertissait la personne à l'ouverture d'un CV très rempli en « Rectangles arrondis » ; la piste de travail en découlait (ajouter un avertissement). La mesure du jour a montré que le message jaune de la consigne 265 s'affichait déjà dès le choix du modèle : la vraie question était le débordement lui-même.
+**Cause** : la phrase datait d'avant la fin de la consigne 265 et n'avait pas été corrigée ensuite.
+**Règle** : avant de planifier à partir d'une ligne du registre, la remesurer sur l'application réelle ; corriger la ligne dans le même passage quand elle est périmée.
+
+## 9.245 Dire « je ne peux pas tourner une vidéo » alors que la chaîne existe déjà dans le dépôt (2026-12-01)
+
+**Symptôme** : à propos d'une vidéo sur la dictée, j'ai dit que je ne pouvais pas la tourner et que Denis devrait l'enregistrer. Faux : toutes les vidéos de l'application ont été faites par Claude, avec une chaîne décrite dans `docs/INVENTAIRE_VIDEOS_2026-11-07.md` (scénario écrit, navigateur piloté avec curseur dessiné et vrais clics, voix synthétique, sous-titres `.vtt`, assemblage).
+**Cause** : réponse donnée de mémoire, sans relire l'inventaire des vidéos ni le plan des vidéos.
+**Règle** : avant de dire qu'on ne sait pas ou ne peut pas faire quelque chose, chercher dans `docs/` (grep « vidéo », « outil », « chaîne ») si une décision ou une chaîne existe déjà. Ce que Claude ne peut vraiment pas filmer : les sites d'autres services sans accord de Denis, et l'interface du système d'exploitation (la barre de dictée de Windows, du Mac ou du téléphone), qui n'est pas dans le navigateur piloté.
+
+## 9.245 Une tolérance de mesure plus large que la limite réelle de l’impression (2026-12-01)
+
+**Symptôme** : « Bandeau diagonal » s’imprimait sur 2 pages alors que l’aperçu et le resserrage le jugeaient « tenant sur une page ».
+**Cause** : le resserrage accepte 2 px de trop, l’impression n’en accepte aucun : ces 2 px, pris dans le blanc du bas, ouvraient une 2e page vide.
+**Règle** : une mesure d’aperçu avec tolérance ne prouve pas l’impression (voir le registre, 07/10/2026) ; tout seuil « tient sur une page » se vérifie par l’impression réelle (`scripts/rendu/imprimerReel.js`, tous les modèles), et on simule la bande limite (feuille de 1 à 2 px de trop) avant de dire qu’une famille de modèles est sûre.
+
+## 9.246 `git commit -- <chemins>` prend l’état du disque, pas la suppression préparée (2026-12-01)
+
+**Symptôme** : voulant retirer 45 fichiers du suivi (`git rm --cached`), le commit avec les chemins a enregistré leurs modifications au lieu de leur retrait ; les fichiers restaient suivis.
+**Cause** : `git commit -- <chemins>` valide le contenu actuel de ces chemins sur le disque et ignore ce qui est préparé dans l’index.
+**Règle** : pour retirer des fichiers du suivi, `git rm -r --cached`, contrôler `git diff --cached --name-only` (rien d’autre de préparé par une autre session), puis `git commit` SANS chemins ; vérifier ensuite `git ls-files <dossier>`.
+
+## 9.247 La voix lit en anglais un mot qu'elle prend pour de l'anglais (2026-12-02)
+
+**Symptôme** : au début du film de Candidature express, la voix disait « Candidature anne express » avec un accent anglais (Denis l'a entendu, aucun test ne pouvait le voir).
+**Cause** : le moteur de voix (Kokoro, phonémisation espeak) bascule en anglais sur les mots qu'il croit anglais (« express », « web », « rythme », « d'aujourd'hui »), même au milieu d'une phrase française. Le texte écrit et les sous-titres étaient corrects.
+**Règle** : dans `docs/video_presentation/court/voix_court.py`, ces mots sont réécrits « comme ça se dit » (liste `PRON`) et le script affiche « ATTENTION : un mot est lu en anglais » si les phonèmes contiennent `(en)`. À chaque nouveau scénario, lire cette alerte ; ajouter le mot à `PRON` plutôt que de réécrire la phrase affichée.
+
+## 9.248 Les films effacent les fonds très clairs (plage de couleurs de la vidéo mal déclarée) (2026-12-02)
+
+**Symptôme** : dans le film, les puces des tuiles de l'accueil n'avaient plus leur fond bleu grisâtre (tous les fonds très clairs devenaient blancs, les bleus vifs devenaient plus crus), alors que l'application les montre. Plusieurs séances l'avaient cherché du côté des animations, sans résultat.
+**Cause** : les images de tournage sont des JPEG en plage complète (0 à 255) ; le film était écrit en « yuvj420p » (plage complète) alors que les navigateurs lisent une vidéo avec la plage de télévision (16 à 235) : tout ce qui dépasse 235 devient blanc pur. Mesuré dans le navigateur : puce #edf4ff lue (255, 255, 255) dans l'ancien film, (237, 243, 253) dans le film corrigé. Les 3 films de Candidature express et tous les films d'avant sont concernés.
+**Règle** : tout film est écrit en plage de télévision, étiquetée (`yuv420p`, `color_range tv`, matrice bt709), ce que fait maintenant `docs/video_presentation/court/fabriquer.js` pour les images filmées. Après un rendu, mesurer UN pixel clair connu dans un navigateur (dessiner l'image de la vidéo dans un canvas et lire la couleur d'une puce) : il doit valoir (237, 243, 253) et non du blanc. Ne jamais chercher une différence d'affichage dans le code de l'application avant d'avoir comparé la couleur réelle d'un pixel du film.
+
+## 9.249 Une date écrite de tête au lieu de la date système (2026-12-02)
+
+**Symptôme** : plusieurs documents du chantier vidéos (consignes, état, journal, règles de langage visuel, commentaire de test) portaient « 03/12/2026 » alors que la date réelle de la machine et des commits était le 02/12/2026.
+**Cause** : la date a été déduite de la suite des séances au lieu d'être lue sur la machine.
+**Règle** : avant d'écrire une date dans un document, lancer `date +%Y-%m-%d` et recopier le résultat ; après une longue séance, relire les dates écrites dans la journée. Corrigé le 02/12/2026 dans les six fichiers touchés.
+
+## 9.250 Une tâche de veille marquée « faite » toute seule dès la première réponse collée (2026-12-02)
+
+**Symptôme** : la veille de la semaine est passée « à jour » (et a disparu de « À faire maintenant ») alors que Denis n'avait collé que la réponse de ChatGPT, pas celle de Perplexity, et n'avait pas ouvert les sites non lus. La date `veille` de `outils/passages.json` est passée de 2026-11-23 à 2026-12-02 sans qu'il l'ait demandé.
+**Cause** : `sauver()` appelait `noterPassageDe()` à chaque réponse enregistrée ; il suffisait d'une seule réponse utilisable et non coupée pour écrire la date du jour.
+**Règle** : jamais d'état « fait » déduit d'un événement intermédiaire (un collage, un enregistrement). Un passage est fait quand la personne le dit (bouton « Terminé »). Tant que ce n'est pas dit, la tâche reste visible, en « en cours », avec ce qui manque. Corrigé le 02/12/2026 dans `outils/veille.html` (bouton « Terminé », état « en cours »).
+
+### 9.251 Un test qui lit la vraie date du jour casse au changement de jour (03/12/2026)
+**Symptôme** : `npm test` rouge le lendemain sans aucun changement de code : le test « une fiche relue sans changement fait avancer la date des mots » attendait 2026-12-02 et recevait 2026-12-03.
+**Cause** : le test injectait l'heure par l'option `maintenant`, mais le dépôt de l'outil lit la date par l'option `aujourdhui` ; la date réelle du jour passait donc au travers.
+**Règle** : tout test qui vérifie une date injecte la date par l'option que le code lit réellement (`aujourdhui`), jamais par une autre qui n'a pas d'effet. Corrigé dans `tests/chiffresLexiqueSas.test.js`.
+
+### 9.252 Des accents graves dans une commande entre guillemets sont exécutés par le shell (03/12/2026)
+**Symptôme** : en écrivant un texte de document avec des noms de fichiers entre accents graves dans une commande `node -e "..."` entre guillemets doubles, le shell a tenté d'exécuter ces noms comme des commandes (un fichier du dépôt a même été lu comme un script) et le texte écrit est parti sans ces noms (« Détail dans  (699...) »). Aucun dégât cette fois, mais le texte du document était faux.
+**Cause** : dans des guillemets doubles, les accents graves déclenchent une substitution de commande.
+**Règle** : jamais de texte contenant des accents graves, des `$` ou des barres obliques inverses dans une commande `node -e "..."` : écrire un petit fichier script (outil d'écriture, dans le dossier de travail temporaire) puis l'exécuter ; relire le texte écrit avant de commiter.

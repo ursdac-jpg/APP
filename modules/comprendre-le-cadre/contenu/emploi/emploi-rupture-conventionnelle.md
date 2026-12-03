@@ -26,6 +26,9 @@ ce_qui_change_souvent:
   - "La durée maximale d'indemnisation chômage après une rupture conventionnelle"
   - "Le montant de l'indemnité minimale (indexé sur l'indemnité légale de licenciement)"
   - "Les délais de rétractation et d'homologation"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Délai de réponse de l'administration | 15 jours ouvrables | duree"
 revisions:
   - "2026-09 : à compter du 1er septembre 2026, durée maximale d'indemnisation chômage raccourcie pour les ruptures conventionnelles individuelles (15 mois avant 55 ans au lieu de 18, 20,5 mois à partir de 55 ans) ; confirmé sur unedic.org et code.travail.gouv.fr le 2026-09-05 ; la rupture conventionnelle collective n'est pas concernée"
   - "2026-11-04 : la page de l'Unédic confirme le droit à l'allocation, les durées maximales de 15 mois et de 20,5 mois pour les fins de contrat à partir du 1er septembre 2026 et le fait que seule la date de fin de contrat compte ; la comparaison avec dix-huit mois n'y figure pas (retirée) ; les délais de rétractation et d'homologation n'étaient pas sur cette page (à confirmer sur Service Public)"

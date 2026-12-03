@@ -26,18 +26,23 @@ sources:
 ce_qui_change_souvent:
   - "Les places disponibles et les délais d'attente"
   - "Les conditions d'âge et de ressources"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Durée habituelle du séjour | souvent de quelques mois à deux ans | duree"
+  - "Âge des jeunes accueillis | de 16 à 25 ans en priorité, jusqu'à 30 ans | seuil"
 revisions:
   - "2026-11-04 : la page Service Public (F2018) confirme le foyer de jeunes travailleurs (16 à 25 ans, parfois jusqu'à 30 ans, logement meublé ou non, APL ou ALS si conventionné, contact direct du foyer) ; les résidences sociales, pensions de famille, maisons relais, l'intermédiation locative et l'orientation par le SIAO n'y figurent pas (orientation assouplie ; le reste à confirmer sur des pages dédiées)"
   - "2026-11-04 : les documents du ministère du Logement confirment la définition, le public, la durée et le loyer des résidences sociales et des pensions de famille, et l'orientation par le SIAO pour les pensions de famille ; l'intermédiation locative n'a pas pu être confirmée (paragraphe conservé en attente) ; la « maison relais » n'y figure pas (retirée)"
   - "2026-11-04 : la page de Service Public (F34825) et la fiche pratique du ministère du Logement confirment la définition de l'intermédiation locative, le public visé et la durée maximale de 18 mois de la convention d'occupation ; la garantie à la place du locataire, le loyer adapté aux ressources et le suivi n'y figurent pas (retirés)"
   - "2026-11 : 2026-11-27 : la convention type des résidences sociales sur Légifrance (en vigueur depuis le 01/08/2026, décret n° 2026-117) confirme le contrat d'un mois renouvelable par tacite reconduction à la seule volonté du résident, avec un préavis d'un mois ramené à huit jours en cas d'emploi, de mutation, de perte d'emploi ou d'offre de logement (ajouté) ; la durée « d'un mois à deux ans au maximum » n'y figure pas (retirée) ; source ajoutée"
+  - "2026-12 : durée habituelle du séjour ajoutée, repris du mot « foyer de jeunes travailleurs » du Lexique (vérifié le 02/12/2026 sur service-public.gouv.fr), pour que le texte de la fiche et le mot du Lexique disent la même chose"
 phrase_generale: "Entre l'hébergement d'urgence et un logement classique, il existe des solutions à loyer modéré, souvent meublées, et parfois avec un accompagnement, comme les résidences sociales et les foyers de jeunes travailleurs. Les conditions d'accès, les âges concernés et les loyers changent selon les structures : contactez-les directement ou consultez les sources officielles indiquées plus bas."
 collecte: logement.collecte.md
 ---
 
 Entre l'hébergement d'urgence et un logement classique, il existe des solutions à loyer modéré, souvent meublées, et parfois avec un accompagnement.
 
-Le foyer de jeunes travailleurs, aussi appelé Habitat Jeunes, accueille les jeunes actifs de seize à vingt-cinq ans, parfois jusqu'à trente ans : un logement meublé à petit prix, plus une équipe qui aide à devenir autonome. Il peut ouvrir droit à l'aide au logement (APL ou ALS) s'il est conventionné.
+Le foyer de jeunes travailleurs, aussi appelé Habitat Jeunes, accueille les jeunes actifs de seize à vingt-cinq ans, parfois jusqu'à trente ans : un logement meublé à petit prix, plus une équipe qui aide à devenir autonome. Il peut ouvrir droit à l'aide au logement (APL ou ALS) s'il est conventionné. Le séjour dure souvent de quelques mois à deux ans.
 
 La résidence sociale est une forme de logement-foyer qui associe, sur un même site, des espaces privatifs et des espaces collectifs, pour les personnes ou familles qui ne peuvent pas accéder à un logement ordinaire en raison de difficultés économiques ou sociales. L'occupation y est temporaire. Le contrat est conclu pour un mois et se renouvelle automatiquement, tant que le résident le souhaite. Pour partir, le préavis est d'un mois ; il est ramené à huit jours, sur justificatif, en cas d'emploi trouvé, de mutation, de perte d'emploi ou d'offre de logement.
 

@@ -127,7 +127,6 @@ function _buiaHtmlIntention(c) {
     '<h3>' + _buiaEsc(c.titre) + '</h3>' +
     '<p class="buia-quand"><strong>Choisissez ce chemin si</strong>' + _buiaEsc(c.quand) + '</p>' +
     '<p>' + _buiaEsc(c.texte) + '</p>' +
-    (typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-' + c.id) : '') +
     '<p class="buia-detail">' + _buiaEsc(c.detail) + '</p>' +
     '<button type="button" class="btn btn-primary" data-buia-act="chemin" data-v="' + c.id + '">' + _buiaEsc(c.bouton) + '</button></div>';
 }

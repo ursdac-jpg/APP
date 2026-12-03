@@ -22,6 +22,11 @@ ce_qui_change_souvent:
   - "Le montant maximum de l'aide"
   - "Les bornes d'âge"
   - "La liste des structures qui peuvent accompagner le montage du dossier"
+chiffres_verifie_le: 2026-12-02
+chiffres:
+  - "Âge des personnes aidées | de 18 à 62 ans | seuil"
+  - "Plafond pour une formation qualifiante | jusqu'à 5 000 euros | montant"
+  - "Plafond pour une création ou reprise d'entreprise | jusqu'à 8 000 euros | montant"
 revisions:
   - "2026-11-04 : les pages de la Fondation confirment les plafonds, les moyennes (relevées en 2019) et l'âge ; elles ne mentionnent ni parrainage par un bénévole, ni délai, ni aide de dernier recours, ni limite à la France métropolitaine (phrases retirées)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (fondation-deuxieme-chance, fondation-deuxieme-chance-etre-aide)"

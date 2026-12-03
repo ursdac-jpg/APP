@@ -22,6 +22,14 @@ sources:
 ce_qui_change_souvent:
   - "Les âges et les nombres de trimestres exigés (réforme suspendue jusqu'en 2028)"
   - "Les trimestres assimilés"
+chiffres:
+  - "Âge minimum de départ | entre 62 et 64 ans selon l'année de naissance | seuil"
+  - "Début d'activité | avant 16, 18, 20 ou 21 ans | seuil"
+  - "Trimestres en tout début d'activité | 5 trimestres, ou 4 si l'on est né entre le 1er octobre et le 31 décembre | duree"
+  - "Pension d'invalidité retenue | 2 trimestres au plus | duree"
+  - "Autres périodes retenues | 4 trimestres au plus pour chaque type de période | duree"
+  - "Suspension de la réforme | la réforme de 2023, jusqu'en 2028 (loi de financement de la Sécurité sociale pour 2026) | date"
+  - "Décret du 7 mai 2026 | personnes nées entre 1964 et 1970 dont la retraite prend effet à partir du 1er septembre 2026 : l'âge de départ peut être avancé de quelques mois | ref"
 revisions:
   - "2026-11-03 : relu sur Service Public : retraite anticipée pour carrière longue du salarié (vérifiée le 01/09/2026) et actualité du 15/07/2026 (mise à jour le 17/07/2026) sur la suspension de la réforme pour les carrières longues ; la mention d'une majoration pour enfant dans les trimestres cotisés, absente de la page, a été retirée"
   - "2026-11-03 : phrase sur les trimestres de majoration liés aux enfants ajoutée d'après la page du ministère du Travail « Retraite et parentalité » (publiée le 19/10/2026, ouverte le 03/11/2026), qui cite le décret n° 2026-700 du 29 juillet 2026 ; elle remplace la mention retirée plus tôt faute de source"
