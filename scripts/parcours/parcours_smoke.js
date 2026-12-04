@@ -5863,7 +5863,7 @@
         bs = tiroir().querySelectorAll('.vign-sens');
         if (!bs[i].querySelector('svg') || bs[i].textContent.trim() !== '' || !bs[i].getAttribute('aria-label')) { sansImage++; }
         await cliquer(bs[i]);
-        var v = doc().getElementById('regColonneSens').value; vus[clip()] = true;
+        var v = doc().getElementById('regColonneSens').value; vus[clip() + '|' + w().getComputedStyle(cv(), '::after').backgroundImage] = true;   // le sens « entailles teintées » a le même contour que le sens 2 : il se distingue par ses bandes (::after)
         if (v !== String(i)) { ko.push(f + ' sens ' + i + ' : réglage ' + v); }
         if (tiroir().querySelectorAll('.vign-sens')[i].getAttribute('aria-checked') !== 'true') { ko.push(f + ' sens ' + i + ' : bouton non coché'); }
       }
