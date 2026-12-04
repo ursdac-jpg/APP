@@ -57,6 +57,28 @@ async function accueil(b) {
   await ctx.close();
 }
 
+// Le curseur dessiné par lib.js n'a pas sa place dans une capture fixe.
+async function cacherCurseur(p) { await p.evaluate(() => { const c = document.getElementById('__curseur'); if (c) { c.style.visibility = 'hidden'; } }).catch(() => {}); }
+
+async function employeurs(b) {
+  const ctx = await b.newContext({ viewport: { width: 1000, height: 720 } });
+  await ctx.addInitScript(CURSEUR);
+  const p = await ctx.newPage();
+  const o = creer(p, {}); o.top(); o.ctx = ctx;
+  await C.preparer(o);
+  await o.cliquer(p.locator('[data-carte-accueil="preparer"]'), 800); await dormir(0.4);
+  await o.cliquer(p.locator('#btnCarteAccueilEmployeurs'), 650); await dormir(1.5);
+  await o.cliquer(p.locator('#btnEmployeursCommencer'), 700); await dormir(1.2);
+  await o.cliquer(p.locator('[data-mt-choisir-departement]'), 700); await dormir(1.2);
+  await o.cliquer(p.locator('[data-choix-departement="87"]'), 700); await dormir(1.5);
+  await o.cliquer(p.locator('[data-mt-secteur="proprete"]'), 700); await dormir(1.5);
+  await o.cliquer(p.locator('[data-mt-commune="secteur"][data-mt-commune-v="Limoges"]'), 700); await dormir(1.8);
+  await p.mouse.move(2, 710); await dormir(0.5);
+  await cacherCurseur(p); await p.screenshot({ path: OUT + 'i_employeurs_2_liste.png' });
+  console.log('capturé i_employeurs_2_liste');
+  await ctx.close();
+}
+
 async function parcours(b) {
   const ctx = await b.newContext({ viewport: { width: 1000, height: 720 } });
   await ctx.addInitScript(CURSEUR);
@@ -64,24 +86,34 @@ async function parcours(b) {
   const o = creer(p, {}); o.top(); o.ctx = ctx;
   await C.preparer(o);
   await C.ouvrirTuile(o, 'btnCarteAccueilCvNouveau', 0);
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.move(2, 710); await dormir(0.6);
+  await cacherCurseur(p); await p.screenshot({ path: OUT + 'i_cv_1_haut.png' });
+  await p.evaluate(() => { const h = Array.from(document.querySelectorAll('h2, h3, h4')).find(e => /Trois chemins/.test(e.textContent)); if (h) { window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 70); } }); await dormir(0.6);
+  await cacherCurseur(p); await p.screenshot({ path: OUT + 'i_cv_1_choix.png' });
   await o.cliquer(p.locator('#btnCreerCvSansAssistant'), 400); await dormir(1.0);
   await p.evaluate(() => _creerCvVoirPresentation('objectif')); await dormir(1.5);
   await o.cliquer(p.getByRole('button', { name: /Revenir au module/ }).last(), 500); await dormir(1.5);
   await C.objectifOffre(o);
+  await p.mouse.move(2, 710); await dormir(0.4);
+  await cacherCurseur(p); await p.screenshot({ path: OUT + 'i_cv_2_objectif.png' });
   await o.cliquer(p.locator('#btnSuivantNavigation'), 500); await dormir(2.0);
   await C.panneauExperienceDebut(o);
   await C.panneauExperienceFin(o);
   await C.identite(o);
   await o.cliquer(p.locator('#btnSuivantNavigation'), 500); await dormir(2.5);
   await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.move(2, 710); await dormir(0.6);
-  await p.screenshot({ path: OUT + 'i_cv_3_parcours.png' });
+  await cacherCurseur(p); await p.screenshot({ path: OUT + 'i_cv_3_parcours.png' });
   console.log('capturé i_cv_3_parcours');
+  await o.cliquer(p.locator('#btnSuivantNavigation'), 500); await dormir(2.5);
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.move(2, 710); await dormir(0.6);
+  await cacherCurseur(p); await p.screenshot({ path: OUT + 'i_cv_4_profil.png' });
+  console.log('capturé i_cv_4_profil');
   await ctx.close();
 }
 
 (async () => {
   const b = await chromium.launch();
   const quoi = process.argv[2] || 'modules';
-  try { if (quoi === 'modules') { await modules(b); } else if (quoi === 'accueil') { await accueil(b); } else { await parcours(b); } } catch (e) { console.log('ERREUR', String(e).slice(0, 400)); }
+  try { if (quoi === 'modules') { await modules(b); } else if (quoi === 'accueil') { await accueil(b); } else if (quoi === 'employeurs') { await employeurs(b); } else { await parcours(b); } } catch (e) { console.log('ERREUR', String(e).slice(0, 400)); }
   await b.close();
 })();

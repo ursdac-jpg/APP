@@ -5,7 +5,8 @@ const fs = require('fs'), cp = require('child_process'), path = require('path');
 const VT = process.env.VIDEO_TRAVAIL || 'C:/Users/Denis/video_travail';
 const FF = fs.readFileSync(VT + '/ffmpeg_path.txt', 'utf8').trim();
 const FP = FF.replace(/ffmpeg\.exe$/, 'ffprobe.exe');
-const PY = 'C:/Users/Denis/piper_venv/Scripts/python.exe';
+// Voix : Piper « Tom » par défaut ; VOIX_MOTEUR=kokoro pour la voix Kokoro (consigne 679), qui a son propre environnement Python (comme fabriquer.js).
+const PY = process.env.VOIX_MOTEUR === 'kokoro' ? 'C:/Users/Denis/essai_voix/venv/Scripts/python.exe' : 'C:/Users/Denis/piper_venv/Scripts/python.exe';
 const id = process.argv[2], etape = process.argv[3] || 'tout';
 const sc = require('./scenarios/' + id + '.js');
 const D = VT + '/' + id; fs.mkdirSync(D + '/blocs', { recursive: true });
@@ -45,7 +46,7 @@ function assembler() {
       const ox = Math.round((1280 - 800 * ech) / 2), [x, y, w, h] = s.rect;
       ch += ',drawbox=x=' + Math.round(ox + x * ech - 5) + ':y=' + Math.round(y * ech - 5) + ':w=' + Math.round(w * ech + 10) + ':h=' + Math.round(h * ech + 10) + ':color=0xE8590C:t=5:enable=gte(t\\,0.5)';
     }
-    ch += ',pad=1280:' + H + ':0:0:black,setsar=1,format=yuv420p[s' + i + ']';
+    ch += ',pad=1280:' + H + ':0:0:black,setsar=1,scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p[s' + i + ']';
     filtres.push(ch); labels.push('[s' + i + ']');
   });
   filtres.push(labels.join('') + 'concat=n=' + segs.length + ':v=1:a=0,ass=sous.ass[v]');
@@ -53,7 +54,7 @@ function assembler() {
   blocs.forEach((b, i) => { entrees.push('-i', D + '/blocs/' + b.id + '.wav'); const ms = Math.round(cues[i].debut * 1000 + 100); filtres.push('[' + (n0 + i) + ':a]aresample=44100,adelay=' + ms + '|' + ms + '[a' + i + ']'); alabels.push('[a' + i + ']'); });
   filtres.push(alabels.join('') + 'amix=inputs=' + blocs.length + ':normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11[voix]');
   const sortie = D + '/' + id + '.mp4';
-  const args = ['-hide_banner', '-y'].concat(entrees, ['-filter_complex', filtres.join(';'), '-map', '[v]', '-map', '[voix]', '-t', f3(duree), '-c:v', 'libx264', '-crf', '22', '-preset', 'medium', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', sortie]);
+  const args = ['-hide_banner', '-y'].concat(entrees, ['-filter_complex', filtres.join(';'), '-map', '[v]', '-map', '[voix]', '-t', f3(duree), '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', sortie]);
   const r = cp.spawnSync(FF, args, { cwd: D, encoding: 'utf8', maxBuffer: 1e8 });
   console.log(sortie, r.status, r.status ? r.stderr.slice(-1500) : 'durée ' + duree.toFixed(1) + ' s');
 }

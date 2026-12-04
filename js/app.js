@@ -1307,7 +1307,17 @@ function rendreResultatsRechercheERIP(texte) {
   // rendu des 3 etats possibles) plutot que duplique/redetecte cote
   // ecouteur d'input -- le debounce de suivi (brancherEvenementsCV(),
   // plus bas) se contente de lire ce marqueur apres la frappe.
-  if (!texte || normaliserTexte(texte).trim().length < 2) { zone.innerHTML = ''; delete zone.dataset.rechercheVide; activerOverlay(false); return; }
+  if (!texte || normaliserTexte(texte).trim().length < 2) {
+    delete zone.dataset.rechercheVide;
+    // Champ vide ET touché : le film « chercher depuis l'accueil » est la suggestion (décision de Denis, 03/12/2026). Aucune vidéo sur l'accueil tant que la barre n'est pas touchée.
+    var champSuggestion = document.getElementById('rechercheERIPInput');
+    if (!texte && champSuggestion && document.activeElement === champSuggestion && typeof htmlVideoGeste === 'function') {
+      if (!zone.querySelector('[data-video-presentation="chercher-accueil"]')) { zone.innerHTML = '<div class="recherche-suggestion-video"><small>Suggestion</small>' + htmlVideoGeste('chercher-accueil') + '</div>'; }
+      activerOverlay(true);
+      return;
+    }
+    zone.innerHTML = ''; activerOverlay(false); return;
+  }
   if (!groupes.length) {
     // TACHE (echange Denis 2026-08-29) : quand l'accueil ne trouve rien, on
     // ne laisse pas la personne dans le vide -- on propose d'aller voir
@@ -5394,8 +5404,6 @@ function pageChoixCV() {
       'placeholder="Rechercher un métier, un domaine d’activité, une compétence...">' +
       '<div id="resultatsRechercheERIP" class="resultats-erip-dropdown"></div>' +
     '</div>' +
-    // Geste « chercher depuis l'accueil » (consigne 701) : une seule ligne de film, sous la barre de recherche.
-    (typeof htmlVideoGeste === 'function' ? '<div class="accueil-geste-recherche">' + htmlVideoGeste('chercher-accueil') + '</div>' : '') +
     '<div id="overlayRechercheERIP" class="overlay-recherche-erip"></div>' +
     '<div class="accueil-ressort accueil-ressort-recherche" aria-hidden="true"></div>' +
     // TACHE (chantier "Reorganisation de la page d'accueil", Bloc 2,
@@ -5523,6 +5531,11 @@ function pageChoixCV() {
       }, 600);
     });
 
+    // Barre touchée sans rien écrire : la suggestion (le film) s'affiche ; Échap ou un clic à côté la referme.
+    inputRechercheERIP.addEventListener('focus', function () { if (!this.value) { rendreResultatsRechercheERIP(''); } });
+    inputRechercheERIP.addEventListener('click', function () { if (!this.value) { rendreResultatsRechercheERIP(''); } });
+    inputRechercheERIP.addEventListener('keydown', function (e) { if (e.key === 'Escape') { this.value = ''; this.blur(); rendreResultatsRechercheERIP(''); } });
+
     // TACHE (chantier accueil, Bloc 3) : exemple de recherche qui change dans
     // le champ vide, comme la maquette validee -- suggere ce qu'on peut
     // chercher (metier, domaine, competence, mot du Lexique, actualite). On
@@ -5565,7 +5578,7 @@ function pageChoixCV() {
   var overlayRechercheERIP = document.getElementById('overlayRechercheERIP');
   if (overlayRechercheERIP) {
     overlayRechercheERIP.addEventListener('click', function () {
-      if (inputRechercheERIP) { inputRechercheERIP.value = ''; }
+      if (inputRechercheERIP) { inputRechercheERIP.value = ''; inputRechercheERIP.blur(); }
       rendreResultatsRechercheERIP('');
     });
   }
@@ -20570,12 +20583,12 @@ var _MEP_SENS = {
     creneaux: { vb: '0 0 100 30', sens: [['Dents vers le bas', 'M0 0H100V18H92V26H83V18H75V26H66V18H58V26H50V18H42V26H33V18H25V26H16V18H8V26H0Z'], ['Dents vers le haut', 'M0 0H100V26H92V18H83V26H75V18H66V26H58V18H50V26H42V18H33V26H25V18H16V26H8V18H0Z'], ['Bord du haut en créneaux', 'M0 7H8V3H16V7H25V3H33V7H42V3H50V7H58V3H66V7H75V3H83V7H92V3H100V26H0Z']] }
   },
   colonne: {
-    vallonne: { vb: '0 0 26 100', sens: [['Bord intérieur ondulé', 'M0 0H20Q24 14 20 28T20 56T20 84L20 98H0Z'], ['Bord extérieur ondulé, tout près de la page', 'M1.3 0H22V98H1.3Q-1.2 91 1.3 84T1.3 70T1.3 56T1.3 42T1.3 28T1.3 14T1.3 0Z'], ['Les deux bords ondulés', 'M1.3 0H20Q24 14 20 28T20 56T20 84V98H1.3Q-1.2 91 1.3 84T1.3 70T1.3 56T1.3 42T1.3 28T1.3 14T1.3 0Z']] },
+    // Colonne vallonnée : un seul sens (bord intérieur ondulé). Les anciens sens « bord extérieur ondulé » et « les deux bords » laissaient une ligne blanche le long de la page (retiré le 03/12/2026, consigne 710) : la couleur va toujours jusqu'au bord de la page.
     arche: { vb: '0 0 26 100', sens: [['Arche en haut', 'M0 98V12A11 11 0 0 1 22 12V98Z'], ['Arche en bas', 'M0 0H22V86A11 11 0 0 1 0 86Z']] },
     pointeBas: { vb: '0 0 26 100', sens: [['Pointe vers le bas', 'M0 0H22V86L11 98L0 86Z'], ['Pointe vers le haut', 'M0 12L11 0L22 12V98H0Z']] },
     diagonale: { vb: '0 0 26 100', sens: [['Plus étroite en bas', 'M0 0H24L16 98H0Z'], ['Plus étroite en haut', 'M0 0H16L24 98H0Z']] },
     coin: { vb: '0 0 26 100', sens: [['Coin du bas', 'M0 0H22V80L8 98H0Z'], ['Coin du haut', 'M0 18L8 0H22V98H0Z']] },
-    creneaux: { vb: '0 0 26 100', sens: [['Créneaux sur le bord intérieur', 'M0 0H22V9H18V18H22V27H18V36H22V45H18V54H22V63H18V72H22V81H18V90H22V98H0Z'], ['Créneaux tout près de la page', 'M2.6 0H22V98H2.6V90H0V81H2.6V72H0V63H2.6V54H0V45H2.6V36H0V27H2.6V18H0V9H2.6Z']] }
+    creneaux: { vb: '0 0 26 100', sens: [['Créneaux sur le bord intérieur', 'M0 0H22V9H18V18H22V27H18V36H22V45H18V54H22V63H18V72H22V81H18V90H22V98H0Z'], ['Créneaux tout près de la page', 'M2.6 0H22V98H2.6V90H0V81H2.6V72H0V63H2.6V54H0V45H2.6V36H0V27H2.6V18H0V9H2.6Z'], ['Petits créneaux réguliers, tout près de la page', 'M0 0H22V98H0V92H3V86H0V79H3V73H0V66H3V60H0V53H3V47H0V40H3V34H0V27H3V21H0V14H3V8H0Z'], ['Bord de timbre-poste, tout près de la page', 'M0 0H22V98H0V90.5A3.5 3.5 0 0 0 0 83.5V75.5A3.5 3.5 0 0 0 0 68.5V60.5A3.5 3.5 0 0 0 0 53.5V45.5A3.5 3.5 0 0 0 0 38.5V30.5A3.5 3.5 0 0 0 0 23.5V15.5A3.5 3.5 0 0 0 0 8.5Z'], ['Grandes entailles de teinte claire, tout près de la page', 'M4 0H22V98H4Z', 'M0 0.00H4V8.33H0ZM0 16.67H4V25.00H0ZM0 33.33H4V41.66H0ZM0 50.00H4V58.33H0ZM0 66.67H4V75.00H0ZM0 83.33H4V91.66H0Z']] }
   }
 };
 // La rangée d'images « Sens » d'un panneau (Bandeau ou Colonne), seulement quand la forme choisie a plusieurs sens.
@@ -20587,7 +20600,7 @@ function _mepAjouterRangeeSens(t, kind, forme, courant) {
   def.sens.forEach(function (sv, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'vign-forme vign-sens'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === (courant || 0) ? 'true' : 'false');
     b.setAttribute('aria-label', sv[0]); b.title = sv[0]; b.setAttribute('data-mep-sens', String(i));
-    b.innerHTML = '<svg viewBox="' + def.vb + '" aria-hidden="true" style="width:' + (def.vb === '0 0 100 30' ? '56px' : '14px') + ';height:' + (def.vb === '0 0 100 30' ? '17px' : '50px') + '"><path d="' + sv[1] + '" fill="currentColor"/></svg>';
+    b.innerHTML = '<svg viewBox="' + def.vb + '" aria-hidden="true" style="width:' + (def.vb === '0 0 100 30' ? '56px' : '14px') + ';height:' + (def.vb === '0 0 100 30' ? '17px' : '50px') + '"><path d="' + sv[1] + '" fill="currentColor"/>' + (sv[2] ? '<path d="' + sv[2] + '" fill="currentColor" fill-opacity=".35"/>' : '') + '</svg>';
     b.addEventListener('click', function () { if (_mepFormeAppliquer.sens) { _mepFormeAppliquer.sens(kind, i); } });
     c.appendChild(b);
   });
@@ -42834,7 +42847,7 @@ var AIDE_PAGES = {
     // quel metier ils visent") : precision ajoutee sur le public concerne,
     // en plus du fonctionnement deja explique.
     { selecteur: '#rechercheERIPInput', icone: '<i class="bi bi-search"></i>', titre: 'Rechercher',
-      texte: 'Tapez un métier, un domaine d’activité ou une compétence pour accéder directement à sa fiche. Idéal si vous savez déjà quel métier vous visez : vous construisez directement ce dont vous avez besoin, sans passer par les questions de découverte.' },
+      texte: 'Tapez un métier, un domaine d’activité ou une compétence pour accéder directement à sa fiche. Idéal si vous savez déjà quel métier vous visez : vous construisez directement ce dont vous avez besoin, sans passer par les questions de découverte. Si vous touchez la barre sans rien écrire, un petit film vous montre comment chercher.' },
     // TACHE (chantier "Reorganisation de la page d'accueil", Bloc 2,
     // 2026-08-31) : l'accueil passe a 6 cartes ([data-carte-accueil]), chacune
     // ouvrant un panneau (ou naviguant directement pour "Se tenir informe" et

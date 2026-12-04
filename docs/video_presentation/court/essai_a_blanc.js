@@ -14,7 +14,7 @@ for (const f of fs.readdirSync(sortie)) fs.unlinkSync(sortie + '/' + f);
 const sc = require(/[\/]/.test(id0) ? id0 : './scenarios/' + id + '.js');
 (async () => {
   const b = await chromium.launch(sc.navigateur || {});
-  const ctx = await b.newContext(Object.assign({ viewport: { width: 1280, height: 720 }, acceptDownloads: true }, sc.contexte || {}));
+  const ctx = await b.newContext(Object.assign({ viewport: (process.env.ESSAI_VP ? { width: Number(process.env.ESSAI_VP.split('x')[0]), height: Number(process.env.ESSAI_VP.split('x')[1]) } : { width: 1280, height: 720 }), acceptDownloads: true }, sc.contexte || {}));
   await ctx.addInitScript(CURSEUR);
   // Contrôle (consigne 700) : signale tout passage de l'ancienne barre à 8 repères (Expérience, Environnement...), qui ne doit jamais apparaître dans un film. Sans effet sur l'application actuelle (la barre n'existe plus).
   await ctx.addInitScript(() => { const vu = () => { if (document.querySelector('.progression-etapes, .progression .etape')) { console.log('ANCIENNE_BARRE_VUE ' + location.hash); return true; } return false; }; new MutationObserver(() => { if (vu()) { window.__barreVue = true; } }).observe(document, { childList: true, subtree: true }); });
@@ -24,7 +24,10 @@ const sc = require(/[\/]/.test(id0) ? id0 : './scenarios/' + id + '.js');
   o.commencer = () => { o.finVoix = o.maint(); };
   let n = 0, courant = ''; const blocOrig = o.bloc;
   o.bloc = async bid => { await blocOrig(bid); n++; courant = String(n).padStart(2, '0') + '_' + bid; };
-  o.finDeVoix = async () => { await dormir(0.5); await p.screenshot({ path: sortie + '/' + courant + '.png' }).catch(() => {}); };
+  const curseur = v => p.evaluate(x => { const c = document.getElementById('__curseur'); if (c) c.style.visibility = x; }, v).catch(() => {});
+  o.finDeVoix = async () => { await dormir(0.5); if (process.env.ESSAI_TOP) { await curseur('hidden'); } await p.screenshot({ path: sortie + '/' + courant + '.png' }).catch(() => {});
+    // ESSAI_TOP=1 : une deuxième image, page remontée tout en haut (pour les captures de l'Introduction), puis la page revient où elle était.
+    if (process.env.ESSAI_TOP) { const y = await p.evaluate(() => window.scrollY).catch(() => 0); await p.evaluate(() => window.scrollTo(0, 0)).catch(() => {}); await dormir(0.4); await p.screenshot({ path: sortie + '/' + courant + '_haut.png' }).catch(() => {}); await p.evaluate(yy => window.scrollTo(0, yy), y).catch(() => {}); await curseur('visible'); await dormir(0.2); } };
   try { await sc.jouer(o); await p.screenshot({ path: sortie + '/99_fin.png' }); }
   catch (e) { console.log('ERREUR scénario :', String(e).slice(0, 500)); await p.screenshot({ path: sortie + '/erreur.png' }).catch(() => {}); }
   console.log('erreurs de page :', erreurs);

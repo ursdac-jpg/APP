@@ -72,7 +72,7 @@ test('le bouton est rectangulaire, a un état sombre, et la barre du haut lui la
   assert.ok(m, 'règle du bouton');
   assert.ok(/border-radius: 8px/.test(m[0]) && !/border-radius: 50%/.test(m[0]), 'rectangulaire, jamais rond');
   assert.ok(/\[data-theme="sombre"\] #btnIntroduction/.test(css), 'mode sombre');
-  assert.ok(/min-width: 769px\) \{ \.progression \{ padding-right: 200px/.test(css), 'place réservée dans la barre des étapes');
+  assert.ok(!/\.progression\s*[{,.]/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'plus aucune règle pour l’ancienne barre .progression (retirée le 03/12/2026)');
 });
 
 test('règles de texte : pas de tiret long, pas de mot « IA », pas de « facultatif », accents des mots courants', () => {

@@ -440,44 +440,6 @@ body {
   background: var(--bg-card);
 }
 
-/* ===== BARRE DE PROGRESSION CLIQUABLE ===== */
-/* TACHE (retour utilisateur : "je veux voir en même temps la barre de
-   navigation en haut et le bouton Continuer en bas") : fixee en haut de
-   l'ecran, meme principe que .barre-navigation-fixe en bas (deja en place) --
-   toujours visible, jamais affectee par le defilement. z-index inferieur
-   aux 3 boutons ronds fixes (disquette/oeil/ampoule, tous a 2700) pour
-   qu'ils restent visibles par-dessus, jamais recouverts. padding-left
-   reserve la place de ces 3 boutons (colonne fixe a gauche, jusqu'a
-   ~74px) -- voir #app plus bas pour la compensation de hauteur cote
-   contenu (padding-top, pour ne rien recouvrir en dessous). */
-.progression {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 1.1rem;
-  background: var(--bg-card);
-  /* Padding gauche = degage les 3 icones de la ligne du haut (roue 20,
-     ampoule 74, disquette 128, chacune 44px -> la disquette finit a 172px).
-     Padding droit historiquement calcule pour "Réinitialiser" ; ce bouton
-     est retire par le chantier "bouton presentation" mais le padding reste
-     une marge d'air a droite. La barre garde 0.75rem de haut (la vraie
-     cause d'un ancien bug de debordement au survol etait la hauteur
-     inconstante des pastilles, voir .etape). */
-  padding: 0.75rem 100px 0.75rem 238px;   /* 4e icone « Nouveautés » a 182, finit a 226 (26/10/2026) */
-  box-shadow: 0 4px 12px rgba(11,26,51,0.08);
-}
-/* Les etapes (pastilles Vous/Objectif/...) vivent dans ce conteneur INTERNE
-   a .progression. (Historiquement, .progression portait aussi
-   .actions-session = Reinitialiser/Restaurer, retire par le chantier
-   "bouton presentation" 2026-09-01.) */
-/* TACHE (retour utilisateur : "la barre reste sur une seule ligne, jamais
-   sur deux") : flex-wrap:nowrap desormais (plus de retour a la ligne),
-   overflow-x:auto en filet de securite si le contenu venait malgre tout a
-   depasser sur un tres petit ecran (jamais un depassement invisible/coupe). */
-.progression-etapes { display: flex; flex-wrap: nowrap; gap: 12px; justify-content: safe center; flex: 1 1 auto; overflow-x: auto; }
-
 /* TACHE (retour utilisateur : "un petit sélecteur, à gauche, en haut, un
    peu plus bas de la barre de navigation... l'icone doit être présente
    tout le long, sur toutes les pages") : position fixe (jamais affectee
@@ -847,81 +809,6 @@ button.aide-acc-lien:focus-visible { outline: 2px solid var(--accent); outline-o
 .modal-actions { display: flex; justify-content: flex-end; gap: 0.8rem; flex-wrap: wrap; }
 .import-option { display: block; margin: 0.5rem 0; cursor: pointer; font-weight: 600; color: var(--text-strong); }
 .import-option input { margin-right: 0.5rem; }
-
-/* TACHE (retour utilisateur : "la barre reste sur une seule ligne") : sans
-   ceci, le texte de chaque pastille (ex. "Ce que vous faisiez") se
-   repliait sur 2 lignes DANS la pastille des que flex-wrap:nowrap
-   (.progression-etapes) manquait de place -- gonflant la hauteur de toute
-   la barre malgre le nowrap (qui n'empeche que le retour a la ligne des
-   pastilles ENTRE elles, jamais le texte a l'INTERIEUR d'une pastille).
-   flex-shrink:0 empeche aussi une pastille de se retrouver ecrasee/
-   illisible -- l'ensemble deborde alors horizontalement plutot que de
-   grandir en hauteur (voir overflow-x:auto sur .progression-etapes). */
-/* TACHE (retour utilisateur : "la pastille active est un peu plus grande
-   que les autres, pas hyper esthetique") : hauteur fixee explicitement
-   (height + inline-flex/align-items:center) plutot que laissee au
-   line-height naturel du texte -- certains emojis (ex. l'etoile de "Ce que
-   vous faisiez") ont des metriques de police (ascenseur/descendeur)
-   legerement differentes des autres selon le navigateur, ce qui gonflait
-   la hauteur de CETTE seule pastille sans qu'aucune regle CSS ne le
-   force -- desormais toutes les pastilles ont exactement la meme hauteur,
-   quel que soit l'emoji qu'elles contiennent. */
-/* TACHE (correction bug : "barre de redaction/curseur de texte qui
-   apparait" sur les pastilles de la barre de progression) : .active et
-   .future sont de simples <span> sans lien ni bouton -- sans cursor
-   explicite, le navigateur affiche par defaut le curseur de saisie de
-   texte (I-beam) au survol d'un texte selectionnable, ce qui ressemble a
-   une barre verticale parasite. cursor:default + user-select:none
-   (aucune des 2 n'est cliquable ni destinee a etre selectionnee -- .visited
-   reste cliquable, garde son cursor:pointer existant plus bas, non touche). */
-.progression .etape {
-  white-space: nowrap; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 42px; box-sizing: border-box;
-  cursor: default; user-select: none;
-}
-/* etape en cours */
-.progression .etape.active {
-  padding: 0 24px;
-  border-radius: 40px;
-  background: var(--accent-solide);
-  color: white;
-  font-weight: 700;
-  border: 2px solid var(--accent-solide);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-solide) 35%, transparent);
-}
-
-/* etape deja visitee : cliquable, couleur douce */
-.progression .etape.visited {
-  padding: 0 24px;
-  border-radius: 40px;
-  background: var(--accent-bg-subtle);
-  color: var(--accent-texte);
-  border: 2px solid var(--accent);
-  cursor: pointer;
-  text-decoration: none;
-  transition: 0.15s;
-}
-/* TACHE (retour utilisateur : "au survol d'une pastille deja vue, elle
-   sort du cadre visible en haut de l'ecran") : lift reduit (-1px au lieu
-   de -2px) -- .progression est fixee tout en haut (top:0), la pastille n'a
-   donc que le padding-vertical de la barre comme marge au-dessus d'elle ;
-   combine au padding de barre/pastille reduit ci-dessus, la pastille
-   survolee reste entierement visible. */
-.progression .etape.visited:hover {
-  background: var(--bg-hover);
-  transform: translateY(-1px);
-}
-
-/* etape pas encore accessible : grisee, non cliquable */
-.progression .etape.future {
-  padding: 0 24px;
-  border-radius: 40px;
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  border: 2px solid transparent;
-  cursor: not-allowed;
-}
 
 /* ===== TITRES ===== */
 h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
@@ -4151,12 +4038,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
   #app > .accueil-page > .text-center > .sousTitre { padding-left: 3.25rem; padding-right: 3.25rem; }
   h1 { font-size: 2rem; }
   .carte { min-width: 140px; flex: 1 0 140px; }
-  /* TACHE (complement fixation .progression) : sur mobile, les 3 boutons
-     ronds (disquette/oeil/ampoule) sont plus rapproches et plus a gauche
-     (voir #btnSessionTransfert etc. plus haut, left:8/52/96, jusqu'a
-     134px) -- 90px de reserve (valeur desktop) ne suffit plus ici. */
-  .progression { gap: 8px; font-size: 0.85rem; padding-left: 140px; }
-  .progression .etape.active, .progression .etape.visited, .progression .etape.future { padding: 7px 14px; }
 }
 
 /* TACHE (adaptation ecran portable) : entre un ordinateur portable (souvent
@@ -5359,7 +5240,6 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 [data-theme="sombre"] #btnNouveautes .pastille-nouveau, [data-theme="sombre"] .fleche-pastille { background: #fb923c; color: #1b212c; }
 @media (max-width: 768px) {
   #btnNouveautes { top: var(--hauteur-progression, 5rem); left: 158px; width: 38px; height: 38px; font-size: 1.1rem; }
-  .progression { padding-left: 202px; }
 }
 /* Titres de rubriques (« À venir », un mois) : un bandeau net qui sépare les groupes, sans prendre le pas sur les cartes. « À venir » a sa propre couleur. */
 .nv-mois { margin: 1.8rem 0 .7rem; font-size: 1.05rem; font-weight: 800; color: var(--text-strong); text-transform: capitalize; background: var(--accent-bg-subtle); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: .35rem .8rem; }
@@ -5828,7 +5708,6 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
   font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 #btnIntroduction[hidden] { display: none; }
-@media (min-width: 769px) { .progression { padding-right: 200px; } }   /* laisse la place au bouton, tout à droite de la même ligne */
 #btnIntroduction:hover { background: var(--accent-bg-subtle); }
 #btnIntroduction i { font-size: 1.15rem; }
 [data-theme="sombre"] #btnIntroduction { box-shadow: none; }
@@ -6547,13 +6426,13 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
   /* Cadre invisible CENTRÉ sur la cible, jamais plus petit que 44 px (la bordure ou le mode sombre ne changent donc pas la mesure). Boutons ronds fixes du haut, Introduction, Carnet,
      pastilles d'étapes, étapes de la barre du haut : 6 px d'écart entre deux boutons du haut, leurs zones se touchent sans se recouvrir. */
   #btnPreferencesAffichage::after, #btnAide::after, #btnSessionTransfert::after, #btnNouveautes::after, #btnIntroduction::after, #btnCarnet::after,
-  .pastille-etape-action::after, .progression .etape::after {
+  .pastille-etape-action::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%);
   }
   /* Flèches collées au bord de l'écran : hauteur 44 px, largeur 24 px (la largeur est limitée par le bord de l'écran et le bouton voisin). */
   .fleche-bouton::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 100%; min-width: 24px; min-height: 44px; transform: translateY(-50%); }
   .fleche-bouton--droite::after { left: auto; right: 0; }
-  .pastille-etape-action, .progression .etape { position: relative; }
+  .pastille-etape-action { position: relative; }
   /* Bouton « Accueil » de la barre du bas (icône seule sur téléphone). */
   .barre-navigation-fixe .barre-navigation .btn-accueil { min-width: 44px; }
   /* Titres repliables sans classe (« En savoir plus sur... ») et « petits » titres repliables : 22 px dessinés. Marge intérieure de 11 px en haut et en bas, compensée par une marge extérieure négative :
@@ -7250,5 +7129,6 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 .carte-version-lettre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* Accueil : la ligne de film « chercher depuis l'accueil » (consigne 701), centrée sous la barre de recherche, à la largeur de la barre. */
-.accueil-geste-recherche { max-width: 46rem; margin: .4rem auto 0; }
+/* Suggestion de la barre de recherche de l'accueil (le film « chercher depuis l'accueil »), affichée quand la barre est touchée sans texte. */
+.recherche-suggestion-video small { display: block; color: var(--text-muted); margin: 0 0 .4rem .2rem; }
 .nv-geste-video { max-width: 46rem; margin: .4rem auto .8rem; }

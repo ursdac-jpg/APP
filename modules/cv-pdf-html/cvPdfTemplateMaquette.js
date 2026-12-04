@@ -1288,7 +1288,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   if (colVague) { classes.push('bord-choix'); }
   // ARCHE (2026-10-20, Denis, exemple 2) : le haut de la colonne coloree est une arche (demi-cercle) et l'en-tete du nom (photo, coordonnees) se range dedans. Impossible quand l'en-tete est un bandeau colore
   // (il cache le haut de la colonne) : le bandeau gagne, la colonne garde son bord. Le panneau ne propose pas l'arche dans ces cas.
-  var colSens = Math.max(0, Math.min(2, parseInt(opts.colonneSens, 10) || 0));   // sens de la forme de la colonne (maquette docs/MAQUETTE_SENS_DES_FORMES_2026-10-20.html) : 0 = d'origine
+  var colSens = Math.max(0, Math.min(4, parseInt(opts.colonneSens, 10) || 0));   // sens de la forme de la colonne (maquette docs/MAQUETTE_SENS_DES_FORMES_2026-10-20.html) : 0 = d'origine
   var archeColonne = !!opts.colonneArche && colVague && !enteteFond;
   if (archeColonne) {
     classes.push('col-arche'); if (colSens === 1) { classes.push('col-arche-bas'); }
@@ -1313,12 +1313,13 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   var colFormeSens = '';
   if (colVague && !archeColonne && colSens >= 1) {
     if (colForme === 'pointeBas') { colFormeSens = 'pointeHaut'; } else if (colForme === 'diagonale') { colFormeSens = 'diagonaleHaut'; } else if (colForme === 'coin') { colFormeSens = 'coinHaut'; }
-    else if (colForme === 'creneaux') { colFormeSens = 'creneauxExt'; }
-    else if (!colForme && !opts.colonneBordDroit) { colFormeSens = (colSens === 1) ? 'vallonneExt' : 'vallonneDeux'; }
+    else if (colForme === 'creneaux') { colFormeSens = (colSens === 2) ? 'creneauxPetits' : ((colSens === 3) ? 'creneauxTimbre' : 'creneauxExt'); }   // sens 1 : grandes entailles ; 2 : petits creneaux reguliers ; 3 : bord de timbre-poste ; 4 : memes grandes entailles que le sens 1, remplies d'une teinte claire (bandes `::after` de la page, voir plus bas) (planche docs/MAQUETTE_BORD_CRENEAUX_2026-12-03.html, choix de Denis 03/12/2026)
+    // Colonne vallonnée simple : plus de sens 1 ni 2 (le bord extérieur ondulé laissait une ligne blanche le long de la page, 03/12/2026) ; un ancien réglage enregistré retombe sur le bord d'origine.
   }
   var cf = colFormeSens || colForme;
   var colFormeActive = !!cf && colVague && !archeColonne;
   var colPad = 0, colAvant = '', colVide = false;
+  var colTeinte = (colForme === 'creneaux' && colSens === 4 && !!colFormeSens);   // sens 4 de « Créneaux » : le dessin du sens 1 + des bandes de teinte claire dans les entailles
   if (colFormeActive) {
     classes.push('col-forme');
     var xg = function (frac, mm) { return 'calc(' + r2(frac * 100) + '% ' + (mm < 0 ? '- ' : '+ ') + r2(Math.abs(mm)) + 'mm)'; };       // colonne a gauche : x mesure depuis le bord de page
@@ -1348,11 +1349,18 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
     else if (cf === 'pointeHaut') { pts = [[0, 0, '12mm'], [0.5, 0, '0'], [1, 0, '12mm'], [1, 0, '100%'], [0, 0, '100%']]; }
     else if (cf === 'diagonaleHaut') { colPad = 8; pts = [[0, 0, '0'], [1, -8, '0'], [1, 0, '100%'], [0, 0, '100%']]; }
     else if (cf === 'coinHaut') { pts = [[0, 0, '0'], [1, -16, '0'], [1, 0, '12mm'], [1, 0, '100%'], [0, 0, '100%']]; }
-    else if (cf === 'vallonneExt' || cf === 'vallonneDeux') {
-      pts = [];
-      if (cf === 'vallonneDeux') { for (var ivi = 0; ivi <= 60; ivi++) { pts.push([1, -r2(1.5 - 1.5 * Math.sin(ivi / 60 * Math.PI * 6)), r2(ivi / 60 * 100) + '%']); } }
-      else { pts.push([1, 0, '0']); pts.push([1, 0, '100%']); }
-      for (var ivo = 60; ivo >= 0; ivo--) { pts.push([0, r2(2.6 + 2.3 * Math.sin(ivo / 60 * Math.PI * 6)), r2(ivo / 60 * 100) + '%']); }
+    else if (cf === 'creneauxPetits') {   // 25 entailles carrees de 2 mm sur 5 mm, une tous les 11 mm de la page (297 mm), jamais dans les coins ; positions en % de la hauteur
+      pts = [[1, 0, '0'], [1, 0, '100%'], [0, 0, '100%']];
+      for (var icp = 24; icp >= 0; icp--) { var ycb = r2((14 + icp * 11 + 5) / 2.97), ych = r2((14 + icp * 11) / 2.97); pts.push([0, 0, ycb + '%']); pts.push([0, 2, ycb + '%']); pts.push([0, 2, ych + '%']); pts.push([0, 0, ych + '%']); }
+      pts.push([0, 0, '0']);
+    }
+    else if (cf === 'creneauxTimbre') {   // bord de timbre-poste : 35 demi-ronds de 1,8 mm de rayon, un tous les 8 mm de la page, jamais dans les coins (le plus profond reste a 1,8 mm du bord de la page, loin des 10 mm du texte)
+      pts = [[1, 0, '0'], [1, 0, '100%'], [0, 0, '100%']];
+      for (var itb = 34; itb >= 0; itb--) {
+        var yct = (14 + itb * 8) / 2.97;
+        for (var iat = 0; iat <= 8; iat++) { var pht = Math.PI / 2 - iat * Math.PI / 8, dyt = r2(1.8 * Math.sin(pht)); pts.push([0, r2(1.8 * Math.cos(pht)), 'calc(' + r2(yct) + '% ' + (dyt < 0 ? '- ' : '+ ') + r2(Math.abs(dyt)) + 'mm)']); }
+      }
+      pts.push([0, 0, '0']);
     }
     else if (cf === 'creneauxExt') {
       pts = [[1, 0, '0'], [1, 0, '100%']];
@@ -2497,10 +2505,11 @@ cssPuces +
     (colonneClipTexte ? '  .cv { --clip-colonne: ' + colonneClipTexte + '; --hors: ' + couleurHors + '; --hors-actif-col: 1; }' : '') +
     '  .cv .tete-hors { background: none !important; box-shadow: none !important; pointer-events: none; user-select: none; z-index: 4; }  .cv .tete-hors::before { display: none !important; }' +
     '  .cv .tete-hors, .cv .tete-hors * { color: var(--hors) !important; pointer-events: none !important; }  .cv .tete-hors .coord div::before { background: var(--hors) !important; }  .cv .tete-hors .accroche { border-left-color: var(--hors) !important; }' +
+    // le titre du metier est repris des deux cotes (colonnes inversees : un titre a cheval sur le bord de la colonne restait blanc sur le papier, 04/12/2026)
     // dans le cas de la COLONNE, seuls les textes blancs (nom et coordonnees a gauche, accroche a droite) sont dans la colonne : tout le reste de l'en-tete reste invisible dans la copie
     (enteteEmpile ? '  .cv .tete-hors-colonne[data-disp="5"] * { visibility: visible !important; }' : '') +
-    '  .cv .tete-hors-colonne * { visibility: hidden; }  .cv.col-vague-g .tete-hors-colonne .nom, .cv.col-vague-g .tete-hors-colonne .coord, .cv.col-vague-g .tete-hors-colonne .coord *, .cv.col-vague-d .tete-hors-colonne .accroche, .cv.col-vague-d .tete-hors-colonne .accroche * { visibility: visible; }' +
-    '  .cv.col-vague-g .tete-hors-colonne .blc[data-bl-h="nom"] *, .cv.col-vague-g .tete-hors-colonne .blc[data-bl-h="coord"] *, .cv.col-vague-d .tete-hors-colonne .blc[data-bl-h="accroche"] * { visibility: visible; }' +
+    '  .cv .tete-hors-colonne * { visibility: hidden; }  .cv.col-vague-g .tete-hors-colonne .nom, .cv.col-vague-g .tete-hors-colonne .coord, .cv.col-vague-g .tete-hors-colonne .coord *, .cv.col-vague-d .tete-hors-colonne .accroche, .cv.col-vague-d .tete-hors-colonne .accroche *, .cv .tete-hors-colonne .metier, .cv .tete-hors-colonne .metier * { visibility: visible; }' +
+    '  .cv.col-vague-g .tete-hors-colonne .blc[data-bl-h="nom"] *, .cv.col-vague-g .tete-hors-colonne .blc[data-bl-h="coord"] *, .cv.col-vague-d .tete-hors-colonne .blc[data-bl-h="accroche"] *, .cv .tete-hors-colonne .blc[data-bl-h="metier"] * { visibility: visible; }' +
     '  @media print { .cv .tete-hors { display: block; } }') : '') +
 (bandeauVide ? '  .cv .tete-vide, .cv .tete-vide .nom, .cv .tete-vide .metier { color: #1f2933; }  .cv .tete-vide .coord div::before { background: #1f2933; }  .cv .tete-vide .accroche { border-left-color: var(--cv); }' : '') +
 '  .cv.col-vague-g, .cv.col-vague-d { isolation: isolate; }' +
@@ -2508,6 +2517,15 @@ cssPuces +
 '  .cv.degr.col-vague-g::before, .cv.degr.col-vague-d::before { background: linear-gradient(' + (degradeInverse ? '0deg' : '180deg') + ', var(--cv), var(--cv2)); }' +
 '  .cv.col-vague-g::before { left: 0; clip-path: ' + polyColG + '; }' +
 '  .cv.col-vague-d::before { right: 0; clip-path: ' + polyColD + '; }' +
+(colTeinte ? (function () {
+  // Les entailles du bord (sens 4) : six bandes de 2,6 mm, une sur deux, dans une teinte claire de la couleur de la colonne. Dessinees par le ::after de la page (derriere le texte, loin des 10 mm du texte) ;
+  // pas de fond en image sur le ::before : le controle de lisibilite du texte (cvPdfLisibilite.js) ne comprend pas ce cas et laisserait un texte sombre sur la colonne.
+  var cote = colVagueDroite ? 'right' : 'left';
+  var bandes = function (couleur) { return 'repeating-linear-gradient(180deg, ' + couleur + ' 0, ' + couleur + ' 8.3333%, transparent 8.3333%, transparent 16.6667%)'; };
+  var teinte = function (c) { return 'color-mix(in srgb, ' + c + ' 40%, white)'; };
+  return '  .cv.col-vague-g::after, .cv.col-vague-d::after { content: ""; position: absolute; top: 0; bottom: 0; ' + cote + ': 0; width: 2.6mm; z-index: -1; pointer-events: none; background: ' + bandes('#c5cbd8') + '; background: ' + bandes(teinte('var(--col, var(--cv))')) + '; }' +
+    '  .cv.degr.col-vague-g::after, .cv.degr.col-vague-d::after { background: ' + bandes('#c5cbd8') + '; background: ' + bandes(teinte('var(--cv)')) + '; }';
+})() : '') +
 (colFormeActive ? '  .cv.col-forme.col-vague-g::before { clip-path: ' + polyColG + '; }  .cv.col-forme.col-vague-d::before { clip-path: ' + polyColD + '; }' +
   (colAvant ? '  .cv.col-forme.col-vague-g::before { ' + ((colForme === 'filets') ? '' : 'left: 6mm; width: ' + r2(colVagueMm - colFondRentre - 6) + 'mm; ') + colAvant.replace('%COTE%', 'right') + ' }' +
     '  .cv.col-forme.col-vague-d::before { ' + ((colForme === 'filets') ? '' : 'right: 6mm; width: ' + r2(colVagueMm - colFondRentre - 6) + 'mm; ') + colAvant.replace('%COTE%', 'left') + ' }' : '') +

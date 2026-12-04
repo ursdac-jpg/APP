@@ -55,12 +55,12 @@ test('une reprise collée à la suite couvre le domaine : le meilleur statut dé
   assert.ok(reprise.includes('Accompagnement des jeunes'));
 });
 
-test('le calcul de couverture donne une ligne par domaine attendu, utilisée par l’écran du balayage', () => {
+test('le calcul de couverture donne une ligne par domaine attendu, utilisée par la carte du balayage', () => {
   const c = R.balCalculerCouverture(R.balParserDomaines(REPONSE), R.balLireCouverture(REPONSE), ATTENDUS);
   assert.strictEqual(c.lignes.length, ATTENDUS.length);
   assert.ok(c.lignes.every((l) => l.nom && l.icone && l.txt));
-  assert.ok(html.includes('var calc = balCalculerCouverture(domaines, couv, balNomsDomaines())'), 'l’écran du balayage utilise le même calcul');
-  assert.ok(html.includes('function balMessageReprise(domaines)') && html.includes('balMessageReprise(dr).texte'), 'un seul constructeur du message de reprise, pour l’écran et pour la carte');
+  assert.ok(html.includes('var calc = balCalculerCouverture(domaines, couv, (x && x.noms) || balNomsDomaines())'), 'la carte du balayage utilise le même calcul');
+  assert.ok(html.includes('function balMessageReprise(domaines)') && html.includes('balMessageReprise(dr).texte'), 'un seul constructeur du message de reprise');
 });
 
 test('le prompt du scan interdit « non essayé » et la page d’accueil comme preuve ; la carte propose la reprise ; aucun tiret long', () => {

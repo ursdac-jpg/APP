@@ -75,7 +75,7 @@ test('collecte : le bloc « sources » et le bloc « structures » d\'une repons
 test('outil : un seul bouton de lecture par zone « Coller ici », et chaque zone annonce son bloc [MARQUE] (necessaire a la lecture automatique)', () => {
   assert.ok(HTML.indexOf('si déjà collé') === -1, 'plus de deuxieme bouton « Lire (si déjà collé) »');
   const boutons = HTML.match(/collerDans\('(\w+)', this, '\w+'\)/g) || [];
-  assert.ok(boutons.length >= 12, 'les zones de lecture existent : ' + boutons.length);   // 13 avant le chantier du Lexique (2026-10-20) : ses 2 zones de l'ancien bloc sont remplacees par 1 seule (porte C de la fenetre « Le Lexique »)
+  assert.ok(boutons.length >= 11, 'les zones de lecture existent : ' + boutons.length);   // 11 apres le retrait des ecrans du balayage et du triage (03/12/2026, consigne 699) ; 13 avant le chantier du Lexique (2026-10-20) : ses 2 zones de l'ancien bloc sont remplacees par 1 seule (porte C de la fenetre « Le Lexique »)
   boutons.forEach((b) => {
     const id = /collerDans\('(\w+)'/.exec(b)[1];
     const etiquette = new RegExp('<label for="' + id + '"[^>]*>([^<]*)</label>').exec(HTML);
@@ -84,10 +84,16 @@ test('outil : un seul bouton de lecture par zone « Coller ici », et chaque zon
   });
 });
 
-test('outil : « Ma base » dit clairement qu\'il n\'y a rien a faire, et le bouton inutile du parcours guide est cache', () => {
+test("outil : « Ma base » dit clairement qu'il n'y a rien a faire ; le contrôle d'un rayon et la veille de la semaine n'ont plus d'ancien écran", () => {
   assert.ok(HTML.indexOf('Rien à faire ici : vos ') !== -1);
-  assert.ok(/<div class="btn-rangee bloc-select-classique"><button class="btn primaire" onclick="assemblerControle\(\)">/.test(HTML));
-  assert.ok(/body\.focus-guide \.bloc-cycle, body\.focus-guide \.bloc-select-classique \{ display:none; \}/.test(HTML));
+  // Anciens écrans à une case retirés (consigne 699, 03/12/2026) : plus de zone de collage ni de bouton « Coller ici et lire » pour eux.
+  ['reponseCtrl', 'reponseVeilleHebdo', 'id="detControle"', 'detVeilleHebdo', 'cycleListe', 'grilleRayonsControle'].forEach((id) => assert.ok(HTML.indexOf(id) === -1, 'plus de trace de ' + id));
+  assert.ok(HTML.indexOf("'lireControle')") === -1 && HTML.indexOf("'lireVeilleRapide')") === -1, 'aucun bouton ne lit plus ces zones');
+  // Les entrées de menu mènent à la carte de l'onglet « Travailler avec Claude ».
+  assert.ok(HTML.indexOf("function entrerFocusVeilleHebdo() { window.tcOuvrirCarte('veille'); }") !== -1);
+  assert.ok(HTML.indexOf("function entrerFocusControleRayon(rayon) { window.tcOuvrirCarte('rayon', rayon); }") !== -1);
+  // La lecture de l'onglet reste la seule : mêmes fonctions de lecture.
+  assert.ok(HTML.indexOf('function lireVeilleRapide(o) {') !== -1 && HTML.indexOf('function lireControle(o) {') !== -1);
 });
 
 test('outil : le cadre de la reponse se replie apres une lecture reussie (il reapparait tout seul s\'il est vide) et la lecture automatique se regle dans « Réglages et gestion »', () => {
@@ -209,4 +215,45 @@ test('controle : le prompt demande les sujets qui manquent, et l\'ecran propose 
   ['Retirer cette fiche', 'Préparer la mise à jour de cette fiche', 'Préparer cette fiche', 'Nouveaux sujets possibles', 'Fiches qui ne sont plus d'].forEach((t) => {
     assert.ok(HTML.indexOf(t) !== -1, 'texte absent : ' + t);
   });
+});
+
+test('balayage : l\'onglet Travailler avec Claude peut verser les changements lus dans le sas, sans passer par Claude', () => {
+  assert.ok(HTML.indexOf('window.balVerserDansSas = function (domaines, periode, moisFin, retour)') !== -1, 'fonction de versement partagee absente');
+  assert.ok(HTML.indexOf('data-tc="verser-sas"') !== -1, 'bouton de la carte absent');
+  assert.ok(HTML.indexOf("act === 'verser-sas'") !== -1, 'gestionnaire du bouton absent');
+  assert.ok(HTML.indexOf("origine: 'balayage'") !== -1 && HTML.indexOf("op: 'importer'") !== -1, 'le versement doit garder l\'origine balayage et l\'import dans le sas');
+});
+
+test('balayage : l\'ancien ecran et le triage du digest sont retires, la periode se regle dans l\'onglet, les menus menent a la carte', () => {
+  ['reponseBal', 'reponseTriage', 'id="detBalayage"', 'id="detTriage"', 'function lireBalayage', 'function lireTriage', 'function construireBalayageMd', 'function assemblerTriage', 'telechargerBalayage', 'entrerFocusTriage'].forEach((x) => assert.ok(HTML.indexOf(x) === -1, 'plus de trace de ' + x));
+  assert.ok(HTML.indexOf('id="tcPeriodeBal"') !== -1 && HTML.indexOf('id="balMode"') !== -1 && HTML.indexOf('id="balMois"') !== -1 && HTML.indexOf('id="balPeriode"') !== -1, 'les reglages de periode sont dans l\'onglet');
+  assert.ok(HTML.indexOf("function entrerFocusBalayage() { _dernierSousMenu = 'cadre'; window.tcOuvrirCarte('mois'); }") !== -1);
+});
+
+test('accueil : la liste « En attente de traitement » et la colonne « Controle » de Ma base sont retirees, le sas les remplace', () => {
+  ['fichesEnAttente', 'estTraite', 'marquerTraite', 'veille_traite', 'ctlCell', '<th>Contrôle</th>', 'Sujet proposé'].forEach((x) => assert.ok(HTML.indexOf(x) === -1, 'plus de trace de ' + x));
+  assert.ok(HTML.indexOf('function htmlSasGuide()') !== -1 && HTML.indexOf('htmlSasGuide() + htmlRayonsGuide()') !== -1, 'le compte du sas est en tete de la liste des rayons');
+  assert.ok(HTML.indexOf('(window._sasNb || 0) + Object.keys(RAYONS)') !== -1, 'le compte des taches de l\'accueil vient du sas');
+  assert.ok(HTML.indexOf('window._sasNb = nb;') !== -1, 'le sas previent l\'accueil quand son compte change');
+  // L'état par fiche reste, mais seulement comme mémoire de la lecture de l'onglet (boutons « Préparer la mise à jour », rapport incomplet).
+  assert.ok(HTML.indexOf('function traiter(id)') !== -1 && HTML.indexOf("act === 'reprise-rayon'") !== -1);
+});
+
+test('veille de la semaine : une reponse ecrite sur UNE seule ligne donne autant de signaux que de champs « signal: » (cas reel du 23/11/2026)', () => {
+  const code = ['deMd', 'veilleHebdoItemVide', 'veilleHebdoRemettreEnLignes', 'veilleHebdoEntreesDe'].map(extraireFonction).join('\n');
+  const lire = vm.runInNewContext('var VH_CLES = ["signal", "rayon", "ce_qui_change", "date_effet", "source", "preuve"];\n' + code + '\n(function (t) { return JSON.parse(JSON.stringify(veilleHebdoEntreesDe(t))); })', { Array, String, RegExp, JSON });
+  const enLigne = '[VEILLE-HEBDO] signal: Premier changement. rayon: jeunes ce_qui_change: Un texte. date_effet: 01/12/2026 source: Service Public - https://exemple.fr/a preuve: https://exemple.fr/a | 20/11/2026 | un passage signal: Deuxieme changement. rayon: etranger ce_qui_change: Un autre texte. preuve: https://exemple.fr/b | 21/11/2026 | autre passage [/VEILLE-HEBDO]';
+  const r = lire(enLigne);
+  assert.strictEqual(r.length, 2, 'deux signaux, pas un seul');
+  assert.strictEqual(r[0].signal, 'Premier changement.');
+  assert.strictEqual(r[0].rayon, 'jeunes');
+  assert.ok(r[0].preuve.indexOf('https://exemple.fr/a') === 0, 'la preuve du premier est lue');
+  assert.strictEqual(r[1].rayon, 'etranger');
+  assert.ok(r[1].preuve.indexOf('https://exemple.fr/b') === 0);
+  // Le format sur plusieurs lignes ne change pas.
+  const enLignes = '[VEILLE-HEBDO]\nsignal: Un.\nrayon: jeunes\npreuve: https://exemple.fr/a | 20/11/2026 | p\n\nsignal: Deux.\nrayon: emploi\n[/VEILLE-HEBDO]';
+  const r2 = lire(enLignes);
+  assert.strictEqual(r2.length, 2); assert.strictEqual(r2[0].rayon, 'jeunes'); assert.strictEqual(r2[1].rayon, 'emploi');
+  // Une phrase qui contient un seul de ces mots n'est pas coupee.
+  assert.strictEqual(lire('[VEILLE-HEBDO]\nsignal: Une source: officielle annonce un changement.\n[/VEILLE-HEBDO]')[0].signal, 'Une source: officielle annonce un changement.');
 });

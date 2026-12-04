@@ -104,7 +104,7 @@ test('sites que personne n’a pu lire : un site lu par un assistant disparaît,
 test('les boutons déjà utilisés passent au vert, et le bouton « Pas utile cette semaine » n’existe plus (décision de Denis, 08/11/2026)', () => {
   assert.ok(/\.btn\.fait-ok\s*\{[^}]*var\(--ok\)/.test(html), 'style du bouton utilisé');
   assert.ok(html.includes('✔ Texte collé : le voir'), 'le bouton collé devient vert et permet de voir le texte');
-  assert.ok(html.includes("'✔ ' + plur(nb, 'réponse', 'réponses') + ' de '"), 'les boutons ChatGPT et Perplexity passent au vert une fois la réponse ajoutée');
+  assert.ok(html.includes("'✔ ' + plur(nb, 'réponse', 'réponses') + (primaire ? ' de ' : ' d’')"), 'les boutons ChatGPT, Perplexity et « autre assistant » passent au vert une fois la réponse ajoutée');
   assert.ok(!/Pas utile cette semaine|semEcartes|data-sem-site="ecarter"/.test(html), 'plus de bouton « écarter » ni de mémoire des sites écartés');
 });
 

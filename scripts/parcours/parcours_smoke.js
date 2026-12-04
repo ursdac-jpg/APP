@@ -5853,7 +5853,7 @@
     document.querySelector('#mepOngletsApercu [data-mep-onglet="colonne"]').click(); await attente(1200);
     var cv = function () { return doc().querySelector('#conteneurPage .cv'); };
     var clip = function () { return w().getComputedStyle(cv(), '::before').clipPath; };
-    var attendu = { droit: 0, vallonne: 3, arche: 2, pointeBas: 2, diagonale: 2, coin: 2, creneaux: 2, demiovale: 0, vague2: 0, carte: 0, pilule: 0 }, ko = [];
+    var attendu = { droit: 0, vallonne: 0, arche: 2, pointeBas: 2, diagonale: 2, coin: 2, creneaux: 5, demiovale: 0, vague2: 0, carte: 0, pilule: 0 }, ko = [];
     for (var f in attendu) {
       await cliquer(tiroir().querySelector('[data-mep-forme="' + f + '"]'));
       var bs = tiroir().querySelectorAll('.vign-sens');
@@ -5871,11 +5871,11 @@
       if (bs.length && Object.keys(vus).length !== bs.length) { ko.push(f + ' : les sens ne dessinent pas des formes différentes (' + Object.keys(vus).length + ')'); }
     }
     cas('sens de la colonne : chaque forme a ses sens en images, chacun dessine une forme différente, aucune rangée pour les formes sans sens', ko.length === 0, ko.join(' | '));
-    await cliquer(tiroir().querySelector('[data-mep-forme="vallonne"]'));
+    await cliquer(tiroir().querySelector('[data-mep-forme="creneaux"]'));
     await cliquer(tiroir().querySelectorAll('.vign-sens')[1]);
     var pt = clip();
     var pxExt = (pt.match(/calc\(0% \+ ([0-9.]+)px\)/g) || []).map(function (x) { return parseFloat(x.match(/\+ ([0-9.]+)/)[1]); });
-    cas('sens de la colonne : le relief du bord EXTÉRIEUR se dessine tout près du bord de la page (entre 0 et 9 mm), jamais dans la zone du texte (10 mm)', /^polygon\(/.test(pt) && pxExt.length > 20 && Math.max.apply(null, pxExt) <= 9 * 3.7795 + 0.5, pxExt.length + ' points, max ' + Math.max.apply(null, pxExt) + ' px');
+    cas('sens de la colonne : le relief du bord EXTÉRIEUR se dessine tout près du bord de la page (entre 0 et 9 mm), jamais dans la zone du texte (10 mm)', /^polygon\(/.test(pt) && pxExt.length > 8 && Math.max.apply(null, pxExt) <= 9 * 3.7795 + 0.5, pxExt.length + ' points, max ' + Math.max.apply(null, pxExt) + ' px');
     await cliquer(tiroir().querySelector('[data-mep-forme="pointeBas"]'));
     cas('sens de la colonne : choisir une autre forme repart du premier sens', doc().getElementById('regColonneSens').value === '0', doc().getElementById('regColonneSens').value);
     await cliquer(tiroir().querySelector('[data-mep-forme="arche"]')); await cliquer(tiroir().querySelectorAll('.vign-sens')[1]);

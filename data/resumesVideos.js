@@ -1326,7 +1326,7 @@
     },
     "introduction": {
       "essentiel": "Une application pour avancer dans votre recherche d’emploi à votre rythme : vous choisissez ce qui vous est utile, deux repères vous aident à choisir, et vous gardez toujours la main.",
-      "duree": 274.3,
+      "duree": 274.5,
       "points": [
         {
           "t": 0.4,
@@ -1347,13 +1347,13 @@
           "synthese": "Voici l’accueil. Six grandes cartes : Mes documents, Me préparer à candidater, la Boîte à outils, les Outils d’analyse, Se tenir informé, et Vous hésitez encore. Vous choisissez celle par laquelle commencer. Les autres restent là, pour plus tard."
         },
         {
-          "t": 46,
+          "t": 45.9,
           "cle": "La recherche",
           "ligne": "La barre de recherche : l’application, les métiers, les mots du Lexique.",
           "synthese": "En haut de l’accueil, une barre de recherche. Tapez quelques lettres, par exemple « lettre » : la liste apparaît pendant que vous écrivez, avec les parties de l’application, les métiers, et les mots du Lexique."
         },
         {
-          "t": 58.8,
+          "t": 58.7,
           "cle": "Les boutons du haut",
           "ligne": "Les boutons du haut : affichage, aide, disquette, nouveautés, Introduction.",
           "synthese": "En haut de l’écran, sur toutes les pages, quelques boutons ronds. Les réglages d’affichage, pour agrandir le texte. L’aide de la page. La disquette, pour enregistrer votre travail. Les nouveautés. Et à droite, le bouton Introduction, qui vous ramène à cette présentation."
@@ -1371,7 +1371,7 @@
           "synthese": "Un clic sur un repère descend directement à son explication, en bas de la page : ce que veut dire chaque niveau. Vous pouvez ainsi choisir sans mauvaise surprise."
         },
         {
-          "t": 111.1,
+          "t": 111.2,
           "cle": "Votre CV, masqué",
           "ligne": "Un exemple avec Camille : elle dépose son CV et masque ce qui est personnel.",
           "synthese": "Prenons un exemple, avec Camille, un personnage inventé. Elle écrit sa lettre de motivation. Elle dépose son CV, puis elle masque ce qui est personnel : son nom, son adresse, son téléphone. Rien de cela n’est envoyé à l’assistant."
@@ -1383,13 +1383,13 @@
           "synthese": "Elle dit à qui elle écrit. L’application prépare une demande toute prête, et la copie. Elle choisit l’assistant en ligne qu’elle préfère, puis elle colle la demande dans sa conversation. L’application n’envoie rien : c’est elle qui garde la main."
         },
         {
-          "t": 158,
+          "t": 158.1,
           "cle": "Coller la réponse",
           "ligne": "Camille revient, colle la réponse. L’application la vérifie.",
           "synthese": "Quand l’assistant a répondu, Camille copie toute sa réponse et revient dans l’application. Elle clique sur « Je suis de retour », puis sur « Coller la réponse ». L’application vérifie que tout est lisible, et la lettre apparaît."
         },
         {
-          "t": 170.5,
+          "t": 170.6,
           "cle": "Relire, modifier",
           "ligne": "La lettre est mise en page. Elle relit, modifie, télécharge.",
           "synthese": "La lettre est mise en page, et elle est à Camille : elle relit, elle modifie ce qu’elle veut, elle choisit le format, puis elle la télécharge. L’assistant propose, elle décide."
@@ -1413,7 +1413,7 @@
           "synthese": "Les Outils d’analyse regardent votre candidature avant que vous postuliez. Si vous hésitez sur la direction, vous pouvez comparer vos pistes et explorer des métiers. Et Se tenir informé vous donne des repères sur les règles, les chiffres et les adresses utiles près de chez vous."
         },
         {
-          "t": 258.1,
+          "t": 258.3,
           "cle": "À votre rythme",
           "ligne": "Aucun outil n’est obligatoire. Vous avancez à votre rythme.",
           "synthese": "Aucun outil n’est obligatoire. S’il y en a trop pour vous, laissez de côté ceux qui ne vous servent pas. Vous avancez à votre rythme, et vous revenez quand vous voulez. Pour revoir cette présentation, le bouton Introduction est toujours en haut, à droite."

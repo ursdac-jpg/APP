@@ -927,7 +927,6 @@
         <div class="carte-tache" onclick="majMontrer('rayon')"><div><div class="titre-tache">Contrôle d'un rayon</div><div class="sous-tache">Vérifier qu'une fiche est toujours exacte : choisissez le rayon</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majVers(entrerFocusVeilleHebdo)"><div><div class="titre-tache">Veille rapide</div><div class="sous-tache">Un passage court chaque semaine</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majVers(entrerFocusCarte1)"><div><div class="titre-tache">Collecte et rédaction d'une fiche</div><div class="sous-tache">Rassembler la matière, puis écrire les fiches</div></div><span class="fleche">&#8250;</span></div>
-        <div class="carte-tache" onclick="majVers(entrerFocusTriage)"><div><div class="titre-tache">Triage du digest</div><div class="sous-tache">Relier les changements aux fiches</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majVers(entrerFocusControleSource)"><div><div class="titre-tache">Lien source cassé</div><div class="sous-tache">Retrouver une adresse déplacée</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majVers(entrerFocusConfronter)"><div><div class="titre-tache">À confronter</div><div class="sous-tache">Comparer le non officiel à l'officiel</div></div><span class="fleche">&#8250;</span></div>
         <div class="carte-tache" onclick="majVers(entrerFocusChiffres)"><div><div class="titre-tache">Chiffres clés, portrait, Union européenne</div><div class="sous-tache">Mettre à jour les indicateurs</div></div><span class="fleche">&#8250;</span></div>
@@ -985,10 +984,6 @@
       <div class="carte-tache" onclick="entrerFocusBalayage()">
         <div><div class="titre-tache">Balayage : ce qui a changé</div><div class="sous-tache">Trimestriel : les changements officiels des 3 derniers mois</div></div>
         <span class="etat-tache" id="etatBalayageGuide"></span>
-      </div>
-      <div class="carte-tache" onclick="entrerFocusTriage()">
-        <div><div class="titre-tache">Triage du digest</div><div class="sous-tache">Juste après le Balayage : quelle fiche mettre à jour ou créer</div></div>
-        <span class="fleche">&#8250;</span>
       </div>
       <div class="carte-tache" onclick="entrerFocusBalayageManuel()">
         <div><div class="titre-tache">Complément manuel du Balayage</div><div class="sous-tache">Trimestriel : les sites qui bloquent la lecture automatique, à parcourir à la main</div></div>
@@ -1122,11 +1117,11 @@
       <p>Le panneau « Ce trimestre », en haut de « Entretenir la base », coche « Chiffres clés du trimestre » quand c'est fait. Les deux digests annuels ne sont pas dans ce panneau : ils se relancent une fois par an, à vue.</p>
 
       <h3>Repérer les nouveautés et décider quoi en faire</h3>
-      <p>Le <strong>Balayage trimestriel</strong> liste les changements officiels du trimestre (une nouvelle loi, un montant révisé, un dispositif créé ou supprimé). Mais il ne dit pas, pour chacun, s'il faut <strong>créer une fiche</strong>, <strong>en corriger une</strong>, ou simplement le <strong>laisser dans le digest</strong> (une actualité datée n'a pas vocation à devenir une fiche permanente). Ce tri se fait après.</p>
+      <p>La carte <strong>« Ce qui a changé ce mois-ci »</strong> de l'onglet « Travailler avec Claude » liste les changements officiels de la période (une nouvelle loi, un montant révisé, un dispositif créé ou supprimé). Elle ne dit pas, pour chacun, s'il faut <strong>créer une fiche</strong>, <strong>en corriger une</strong>, ou simplement le <strong>laisser parmi les changements du balayage</strong> (une actualité datée n'a pas vocation à devenir une fiche permanente). Ce tri se fait après.</p>
       <ol>
-        <li>Une fois le Balayage déposé, ouvrez le bloc <strong>« Triage du digest »</strong> ci-dessous (section « Chaque trimestre »), bouton <strong>« Préparer le prompt »</strong> puis « Copier le prompt et ouvrir Perplexity ». Si vos fiches sont déjà chargées dans <strong>« Ma base »</strong> (même chargement que pour le contrôle mensuel), le digest et la liste des fiches sont repris automatiquement dans le prompt ; sinon, une zone à remplacer à la main reste en place. Collez le tout chez un assistant en ligne : il répond, pour chaque changement, quelle fiche est concernée (ou « sujet nouveau »), et l'action conseillée.</li>
-        <li>Recopiez chaque changement retenu dans le fichier <strong><code>docs/NOUVEAUTES_A_STATUER.md</code></strong> : un tableau, une ligne par nouveauté, avec une colonne « Décision ». Rien de repéré ne se perd. On tranche ligne par ligne, tout de suite ou plus tard.</li>
-        <li>Selon la décision : <strong>MISE À JOUR</strong> &rarr; bouton « Traiter » du contrôle mensuel ; <strong>NOUVELLE FICHE</strong> &rarr; « Créer une fiche » ; <strong>ÉCARTÉ</strong> &rarr; ça reste dans le digest, rien à faire.</li>
+        <li>Dans l'onglet, collez la réponse des assistants sur chaque carte du balayage. La « Lecture par l'outil » montre les changements lus, la couverture domaine par domaine et les passages retrouvés sur les pages citées.</li>
+        <li>Le bouton <strong>« Verser les changements dans le sas »</strong> de la carte verse chaque changement lu dans le sas des changements : rien n'est public, vous les vérifiez un par un dans « Sas à valider ».</li>
+        <li>Pour faire trier les changements contre vos fiches publiées, donnez les réponses à Claude (bouton « Copier le message pour Claude »). Il dépose dans le sas les mises à jour, les retraits et les fiches nouvelles, avec leurs preuves. Vous validez ensuite une proposition à la fois.</li>
       </ol>
       <p><strong>Un lien « source officielle » qui ne répond plus</strong> ne veut pas dire que l'information est périmée : le plus souvent, la page a seulement changé d'adresse (les sites en .gouv.fr se réorganisent souvent). Le bloc <strong>« Un lien source ne répond plus »</strong> ci-dessous (section « Chaque trimestre ») fait la différence : <em>relogé</em> (on corrige l'adresse dans <code>liens-verifies.txt</code>), <em>modifié</em> (on met la fiche à jour), ou <em>supprimé</em> (on retire la fiche ou on la remplace).</p>
 
@@ -1470,186 +1465,18 @@
       </div>
 
       <div style="overflow-x:auto"><table class="registre" id="tableBase"><thead><tr>
-        <th>Rayon</th><th>Titre</th><th>Vérifié</th><th>Âge</th><th>Dernière mise à jour</th><th>Contrôle</th>
+        <th>Rayon</th><th>Titre</th><th>Vérifié</th><th>Âge</th><th>Dernière mise à jour</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
   </details>
 
-  <details class="avance" id="detControle" data-mode="entretenir">
-    <summary>Contrôle mensuel des rayons (prompt 3)</summary>
-    <div class="corps">
-      <p class="sous-titre" style="margin-top:.4rem">Le prompt ne réécrit rien : il rend un rapport « à jour / changement / incertain » que vous recollez. Les fiches signalées apparaissent dans « Ma base » avec une pastille et un bouton « Traiter ». Vos fiches sont chargées automatiquement (voir « Ma base »).</p>
 
-      <div class="bloc-cycle">
-      <h3 style="margin-top:.7rem">Cycle : plusieurs rayons à la suite</h3>
-      <p class="sous-titre" style="margin-top:0">Cochez les rayons du jour, cliquez « Démarrer ». L'outil prépare le prompt du 1er ; dès que vous collez son rapport, il enchaîne sur le suivant, jusqu'au bout.</p>
-      <div id="cycleListe"></div>
-      <div class="btn-rangee">
-        <button class="btn primaire" onclick="demarrerCycle()">Démarrer le cycle</button>
-        <button class="btn" onclick="cocherRayonsDus()">Cocher ceux qui sont dus</button>
-        <button class="btn" onclick="arreterCycle()">Arrêter le cycle</button>
-      </div>
-      <div id="cycleProgres"></div>
-      </div>
-
-      <h3 style="margin-top:1.1rem" class="titre-rayon-isole">Ou un rayon isolé</h3>
-      <!-- Grille avec date de dernière vérification, code couleur (demande Denis 2026-09-22) :
-           construite par JS (rendreGrilleControle(), depuis RAYONS + chargerControle()), reste
-           synchronisée avec le <select> ci-dessous (source de vérité pour assemblerControle()). -->
-      <div class="choix-rayon-guide" id="grilleRayonsControle" style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0"></div>
-      <div class="rangee bloc-select-classique">
-        <div>
-          <label for="ctrlRayon">Rayon à contrôler</label>
-          <select id="ctrlRayon"></select>
-        </div>
-      </div>
-      <div class="btn-rangee bloc-select-classique"><button class="btn primaire" onclick="assemblerControle()">Générer le prompt de contrôle</button></div>
-      <div id="msgCtrl"></div>
-      <div class="code" id="prompt3" onclick="selectionner(this)" style="display:none"></div>
-      <div class="btn-rangee" id="ctrlBoutons" style="display:none">
-        <button class="btn btn-verif" onclick="copierEtOuvrir('prompt3', this, 'https://www.perplexity.ai/')">Copier le prompt et ouvrir Perplexity</button>
-        <button class="btn btn-verif" onclick="copierEtOuvrir('prompt3', this, 'https://chatgpt.com/')">Copier et ouvrir ChatGPT</button>
-      </div>
-      <div class="bloc-destinataire">
-        <span>&#128226;</span>
-        <span><strong>Où aller :</strong> ChatGPT <strong>et</strong> Perplexity : lancez le prompt sur les deux et collez les deux réponses ci-dessous, elles se confirment et se complètent (un seul suffit si vous êtes pressé). Collez, validez,
-          attendez la réponse en entier, puis revenez ici la coller ci-dessous.</span>
-      </div>
-      <label for="reponseCtrl" style="margin-top:.8rem">Le rapport de contrôle (bloc [CONTROLE])</label>
-      <textarea id="reponseCtrl" oninput="memoire()" style="min-height:120px" placeholder="Collez ici tout le rapport."></textarea>
-      <div class="btn-rangee">
-        <button class="btn primaire" onclick="collerDans('reponseCtrl', this, 'lireControle')">Coller ici et lire</button>
-      </div>
-      <div id="msgCtrl2"></div>
-    </div>
-  </details>
-
-  </div>
-
-  <h2 class="section-veille" data-mode="entretenir">Chaque semaine : la veille rapide des dispositifs</h2>
-
-  <div class="groupe-module cadre">
-  <div class="groupe-module-titre"><span>&#128240;</span><span>Nourrit : Comprendre le cadre</span></div>
-
-  <details class="avance" data-mode="entretenir" id="detVeilleHebdo">
-    <summary>Veille rapide des dispositifs (nouveau, chantier 2026-09-22)</summary>
-    <div class="corps">
-      <p class="sous-titre" style="margin-top:.4rem">Une fois par semaine, en plus du Contrôle mensuel -
-        jamais à sa place. Volontairement courte et ciblée : seulement Légifrance et service-public.fr,
-        seulement les 7 derniers jours, seulement les dispositifs (aides, minima sociaux, droits) - pas
-        une revérification complète de chaque fiche. Ne produit pas de fichier : chaque signal trouvé
-        propose directement de créer ou compléter la fiche concernée.</p>
-      <div class="btn-rangee"><button class="btn" onclick="assemblerVeilleRapide()">Préparer le prompt</button></div>
-      <div class="code" id="promptVeilleHebdo" onclick="selectionner(this)" style="display:none"></div>
-      <div class="btn-rangee" id="veilleHebdoBoutons" style="display:none">
-        <button class="btn primaire" onclick="copierEtOuvrir('promptVeilleHebdo', this, 'https://www.perplexity.ai/')">Copier le prompt et ouvrir Perplexity</button>
-        <button class="btn" onclick="copierEtOuvrir('promptVeilleHebdo', this, 'https://chatgpt.com/')">Copier et ouvrir ChatGPT</button>
-      </div>
-      <div class="bloc-destinataire">
-        <span>&#128226;</span>
-        <span><strong>Où aller :</strong> ChatGPT <strong>et</strong> Perplexity : lancez le prompt sur les deux et collez les deux réponses ci-dessous, elles se confirment et se complètent (un seul suffit si vous êtes pressé). Collez, validez,
-          attendez la réponse en entier, puis revenez ici la coller ci-dessous.</span>
-      </div>
-      <label for="reponseVeilleHebdo" style="margin-top:.8rem">La réponse de ChatGPT ou Perplexity (bloc [VEILLE-HEBDO])</label>
-      <textarea id="reponseVeilleHebdo" oninput="memoire()" style="min-height:120px" placeholder="Collez ici la réponse de ChatGPT ou Perplexity."></textarea>
-      <div class="btn-rangee">
-        <button class="btn primaire" onclick="collerDans('reponseVeilleHebdo', this, 'lireVeilleRapide')">Coller ici et lire</button>
-      </div>
-      <div id="msgVeilleHebdo2"></div>
-      <div id="veilleHebdoResultat" style="margin-top:.6rem"></div>
-    </div>
-  </details>
   </div>
 
   <h2 class="section-veille" data-mode="entretenir">Chaque trimestre : les digests et le complément manuel</h2>
 
   <div class="groupe-module cadre">
   <div class="groupe-module-titre"><span>&#128240;</span><span>Nourrit : Comprendre le cadre</span></div>
-
-  <details class="avance" data-mode="entretenir" id="detBalayage">
-    <summary>Balayage trimestriel (le digest « ce qui a changé »)</summary>
-    <div class="corps">
-      <p class="sous-titre" style="margin-top:.4rem">Une fois par mois (ou par trimestre). Repère les changements officiels de la période pour des professionnels de l'insertion, avec <strong>un message par groupe de domaines</strong> (pour que l'assistant fouille vraiment chaque domaine), une déclaration de couverture (ce qui a été cherché, ce qui ne l'a pas été) et la liste des sites qu'il n'a pas pu ouvrir. Ne produit pas de fiches : les changements vont dans le sas, à vérifier un par un.</p>
-      <div class="rangee">
-        <div>
-          <label for="balMode">Durée à couvrir</label>
-          <select id="balMode" onchange="assemblerBalayage()"><option value="mois">Un mois</option><option value="trimestre">Un trimestre</option></select>
-          <label for="balMois" id="balMoisLabel" style="margin-top:.5rem">Mois à couvrir <span class="sous-titre" style="font-weight:400">(vide = le dernier mois complet)</span></label>
-          <input type="month" id="balMois" onchange="assemblerBalayage()">
-          <p class="sous-titre" id="balMoisHint" style="margin:.2rem 0 0"></p>
-        </div>
-        <div>
-          <label for="balPeriode">Comment l'appeler <span class="sous-titre" style="font-weight:400">(calculé, modifiable)</span></label>
-          <input type="text" id="balPeriode" oninput="assemblerBalayage()" placeholder="avril à juin 2026">
-        </div>
-      </div>
-      <p class="sous-titre" style="margin:.2rem 0 0">Le fichier sera <span class="mono" id="balNomFichier">contenu/balayage/&lt;fin&gt;.md</span>, nommé par le mois couvert (ou par le dernier mois du trimestre).</p>
-      <div class="btn-rangee"><button class="btn" onclick="assemblerBalayage()">Régénérer les messages</button></div>
-      <div id="balAncien" style="display:none">
-        <div id="msgBal"></div>
-        <div class="btn-rangee" id="balMessages"></div>
-        <div class="code" id="promptBal" style="display:none"></div>
-        <div class="btn-rangee" id="balBoutons" style="display:none"></div>
-      </div>
-      <p class="sous-titre" style="margin:.6rem 0 .2rem"><strong>Comment faire :</strong> sur chaque ligne, copiez le message, donnez-le à l'assistant (ChatGPT ou Perplexity, l'un des deux suffit), puis collez sa réponse sur la même ligne. Si l'assistant demande « Voulez-vous la suite ? », répondez oui et collez la suite sur la même ligne. L'ordre n'a pas d'importance, et vous pouvez vous arrêter et reprendre plus tard.</p>
-      <div class="btn-rangee">
-        <button class="btn petit" type="button" onclick="window.open('https://chatgpt.com/','_blank','noopener')">Ouvrir ChatGPT</button>
-        <button class="btn petit" type="button" onclick="window.open('https://www.perplexity.ai/','_blank','noopener')">Ouvrir Perplexity</button>
-      </div>
-      <div id="balCarnet"></div>
-      <label for="reponseBal" style="margin-top:.8rem">Les réponses collées (vous pouvez aussi coller ici avec Ctrl+V)</label>
-      <textarea id="reponseBal" oninput="memoire();balRendreCarnet()" style="min-height:140px" placeholder="Les réponses collées s'affichent ici, l'une après l'autre."></textarea>
-      <div class="btn-rangee">
-        <button class="btn" onclick="lireBalayage();balRendreCarnet()">Lire les réponses collées</button>
-      </div>
-      <div id="msgBal2"></div>
-      <div id="balCouverture"></div>
-      <h3 id="balSortieTitre" style="display:none">contenu/balayage/&lt;mois&gt;.md</h3>
-      <div class="code" id="sortieBal" onclick="selectionner(this)" style="display:none"></div>
-      <div class="btn-rangee" id="balTelecharger" style="display:none">
-        <button class="btn" onclick="copier('sortieBal', this)">Copier</button>
-        <button class="btn primaire" onclick="telechargerBalayage(this)">Télécharger le digest</button>
-      </div>
-      <div class="apercu" id="apercuBal" style="display:none"></div>
-      <div class="btn-rangee" style="margin-top:.8rem">
-        <button class="btn" onclick="entrerFocusTriage()">Trier les changements du digest &#8594;</button>
-      </div>
-    </div>
-  </details>
-
-  <details class="avance" data-mode="entretenir" id="detTriage">
-    <summary>Triage du digest (du Balayage à la liste de travail)</summary>
-    <div class="corps">
-      <p class="sous-titre" style="margin-top:.4rem">À faire juste après le Balayage. Ce prompt dit, pour chaque changement du digest : quelle fiche est concernée (ou « sujet nouveau »), et l'action (mettre à jour / créer une fiche / laisser dans le digest). Sa sortie se recopie dans <span class="mono">docs/NOUVEAUTES_A_STATUER.md</span>, où l'on tranche ensuite ligne par ligne. Pas besoin de recherche web : l'assistant travaille sur le digest que vous lui donnez.</p>
-      <p class="sous-titre" style="margin:.2rem 0 .5rem">Le bouton reprend tout seul le digest juste au-dessus (une fois « lu ») et la liste des fiches depuis <strong>« Ma base »</strong> plus bas sur cette page (mêmes fiches que pour le contrôle mensuel - chargez-les une fois, ça sert aux deux). Rien de chargé ? Le prompt garde alors un texte à remplacer à la main.</p>
-      <div class="btn-rangee"><button class="btn" onclick="assemblerTriage()">Préparer le prompt</button></div>
-      <div id="msgTriage"></div>
-      <div class="code" id="promptTriage" onclick="selectionner(this)" style="display:none"></div>
-      <div class="btn-rangee" id="triageBoutons" style="display:none">
-        <button class="btn primaire" onclick="copierEtOuvrir('promptTriage', this, 'https://www.perplexity.ai/')">Copier le prompt et ouvrir Perplexity</button>
-        <button class="btn" onclick="copierEtOuvrir('promptTriage', this, 'https://chatgpt.com/')">Copier et ouvrir ChatGPT</button>
-      </div>
-      <div class="bloc-destinataire">
-        <span>&#128226;</span>
-        <span><strong>Où aller :</strong> ChatGPT ou Perplexity.</span>
-      </div>
-      <div class="btn-rangee" style="margin-top:.6rem">
-        <button class="btn" onclick="entrerFocusBalayage()">&#8592; Revoir le digest du Balayage</button>
-      </div>
-
-      <label for="reponseTriage" style="margin-top:.9rem">La réponse au prompt de triage (avec le bloc [TRIAGE])</label>
-      <textarea id="reponseTriage" oninput="memoire()" style="min-height:110px" placeholder="Collez ici la réponse au prompt de triage."></textarea>
-      <div class="btn-rangee">
-        <button class="btn primaire" onclick="collerDans('reponseTriage', this, 'lireTriage')">Coller ici et lire</button>
-      </div>
-      <div id="msgTriage2"></div>
-      <div id="resultatTriage"></div>
-      <div class="btn-rangee" id="triageRegistreBoutons" style="display:none;margin-top:.4rem">
-        <button class="btn" onclick="copier('promptRegistreTriage', this)">Copier les lignes pour le registre (docs/NOUVEAUTES_A_STATUER.md)</button>
-      </div>
-      <div class="code" id="promptRegistreTriage" onclick="selectionner(this)" style="display:none"></div>
-    </div>
-  </details>
 
   <details class="avance" data-mode="entretenir" id="detControleSource">
     <summary>Un lien source ne répond plus (relogé, modifié, ou supprimé ?)</summary>
@@ -2020,7 +1847,7 @@
       <p class="sous-titre" style="margin-top:.6rem"><strong>Comprendre le cadre / Comprendre les chiffres</strong> - on dépose directement dans le dossier de l'application :</p>
       <ol style="font-size:.86rem;line-height:1.6;padding-left:1.1rem;margin:.3rem 0">
         <li>Télécharger les fichiers (boutons de l'étape finale de chaque parcours).</li>
-        <li>Les déplacer depuis le dossier des téléchargements vers <code>modules/comprendre-le-cadre/contenu/&lt;rayon&gt;/</code> pour les fiches, <code>modules/comprendre-le-cadre/contenu/balayage/</code> pour le Balayage, <code>modules/comprendre-les-chiffres/contenu/</code> pour les trois digests de « Comprendre les chiffres ».</li>
+        <li>Les déplacer depuis le dossier des téléchargements vers <code>modules/comprendre-le-cadre/contenu/&lt;rayon&gt;/</code> pour les fiches, et <code>modules/comprendre-les-chiffres/contenu/</code> pour les trois digests de « Comprendre les chiffres ».</li>
         <li><strong>Sujet nouveau (pas une mise à jour) : ajouter la ligne au README.md du rayon</strong> (l'étape « Les deux fichiers » l'affiche automatiquement, prête à copier, quand c'est nécessaire). Sans cette ligne, l'application ne sait pas que la fiche existe, même déposée au bon endroit. Comprendre les chiffres n'a pas ce piège : rien à ajouter nulle part, l'application cherche ses fichiers par une date ou un nom prévisible.</li>
         <li>Reporter les nouvelles adresses dans <code>modules/comprendre-le-cadre/liens-verifies.txt</code> (bouton « Copier <code>liens-verifies.txt</code> » du registre).</li>
         <li><strong>Dater les nouvelles adresses</strong> : voir l'encadré ci-dessous. Sans ça, la source apparaît en bas de la fiche mais n'est <em>pas cliquable</em>.</li>
@@ -2062,9 +1889,9 @@
 
 <section id="travClaude" aria-label="Travailler avec Claude">
   <h1>Travailler avec Claude</h1>
-  <p class="sous-titre">Le chemin rapide : vous faites chercher les informations sur Internet par ChatGPT ou Perplexity, vous collez chaque réponse ici, puis vous donnez un seul message à Claude, qui compare avec vos fiches et fait le nécessaire. Claude ne cherche rien sur Internet : cela lui épargne la partie la plus coûteuse.</p>
+  <p class="sous-titre">Le chemin rapide : vous faites chercher les informations sur Internet par ChatGPT et par Perplexity (les deux : leurs réponses se recoupent, et Claude relève ce qui diffère), vous collez chaque réponse ici, puis vous donnez un seul message à Claude, qui compare avec vos fiches et fait le nécessaire. Claude ne cherche rien sur Internet : cela lui épargne la partie la plus coûteuse.</p>
   <ol class="sous-titre" style="margin:.3rem 0 .6rem 1.2rem">
-    <li>Pour chaque prompt : « Copier et ouvrir » ChatGPT ou Perplexity, attendez la réponse, copiez-la.</li>
+    <li>Pour chaque prompt : « Copier et ouvrir » ChatGPT, puis Perplexity (un autre assistant peut s’ajouter), attendez la réponse, copiez-la.</li>
     <li>Revenez ici et cliquez sur « Coller la réponse » (ou Ctrl+V dans la case). Elle est enregistrée toute seule.</li>
     <li>Quand vous avez ramassé les informations d'une carte, le bouton rose « Envoyer à Claude » de la carte copie un message pour cette seule carte. Quand vous en avez ramassé plusieurs, le bouton « Copier le message pour Claude » en bas donne tout à Claude d'un coup : il se fait un plan, traite un bloc après l'autre dans l'ordre de la page, et enchaîne tout seul.</li>
   </ol>
@@ -2074,6 +1901,25 @@
   <div id="tcPropOrphelines"></div>
   <p><strong id="tcCompteur"></strong></p>
   <div id="tcGarde"></div>
+  <details class="avance" id="tcPeriodeBal" style="margin:.5rem 0 .8rem">
+    <summary>Changer la période de « Ce qui a changé ce mois-ci » (par défaut : le dernier mois complet)</summary>
+    <div class="corps">
+      <p class="sous-titre" style="margin-top:.4rem">Les messages pour les assistants sont recalculés pour la période choisie. Les réponses déjà enregistrées ne bougent pas.</p>
+      <div class="rangee">
+        <div>
+          <label for="balMode">Durée à couvrir</label>
+          <select id="balMode" onchange="balChangerPeriode()"><option value="mois">Un mois</option><option value="trimestre">Un trimestre</option></select>
+          <label for="balMois" id="balMoisLabel" style="margin-top:.5rem">Mois à couvrir <span class="sous-titre" style="font-weight:400">(vide = le dernier mois complet)</span></label>
+          <input type="month" id="balMois" onchange="balChangerPeriode()">
+          <p class="sous-titre" id="balMoisHint" style="margin:.2rem 0 0"></p>
+        </div>
+        <div>
+          <label for="balPeriode">Comment l'appeler <span class="sous-titre" style="font-weight:400">(calculé, modifiable)</span></label>
+          <input type="text" id="balPeriode" onchange="balChangerPeriode()" placeholder="avril à juin 2026">
+        </div>
+      </div>
+    </div>
+  </details>
   <div id="tcListe"></div>
   <h2 style="margin-top:1.6rem">Donner la suite à Claude</h2>
   <p class="sous-titre">Ce message dit à Claude où sont les réponses et ce qu'il doit en faire. Il est prêt dès qu'une réponse est enregistrée. Tout ce que vous avez apporté est gardé dans un fichier du jour : vous pouvez fermer l'outil sans rien perdre. Claude écrit un plan, puis traite un bloc après l'autre, dans l'ordre de la page, sans rien sauter, et enchaîne sans attendre.</p>
@@ -2124,7 +1970,7 @@
     var options = Object.keys(RAYONS).map(function (k) {
       return '<option value="' + k + '">' + echap(RAYONS[k]) + '</option>';
     }).join('');
-    ['ctrlRayon', 'fRayon'].forEach(function (id) {
+    ['fRayon'].forEach(function (id) {
       var sel = $(id); if (sel) sel.innerHTML = options;
     });
   }
@@ -2234,7 +2080,7 @@
     var box = $('panneauTrim'); if (!box) return;
     var cible = trimestreDefaut(), fin = cible.moisFin, f = chargerTrimFaits();
     var lignes = [
-      { q: 'balayage', det: 'detBalayage', nom: 'Balayage &mdash; ce qui a changé' },
+      { q: 'balayage', action: 'entrerFocusBalayage()', nom: 'Balayage &mdash; ce qui a changé' },
       { q: 'balayage-manuel', det: 'detBalayageManuel', nom: 'Complément manuel du Balayage' },
       { q: 'chiffres', det: 'detChiffres', nom: 'Chiffres clés du trimestre' },
       { q: 'lexique', action: 'entrerFocusLexique()', nom: 'Nourrir le Lexique' },
@@ -3213,20 +3059,19 @@
         if ((REPONSES_CUMULEES.indexOf(id) !== -1 || repEstZone(id)) && !window.confirm('Cela efface TOUTES les réponses déjà collées dans cette case (ChatGPT et Perplexity), pas seulement la dernière. Continuer ?')) { return; }
         ta.value = ''; ta.classList.remove('reponse-repliee', 'reponse-ouverte'); repMajEtat(id);
         if (msg) { msg.innerHTML = ''; }
-        if (id === 'reponseBal') { balRendreCarnet(); }
         if (s.parentNode) { s.parentNode.removeChild(s); }
         memoire(); ta.focus();
       }
     });
   }
   // Cases où l'on colle PLUSIEURS réponses (un message par groupe de domaines) : « Coller ici et lire » ajoute à la suite au lieu de remplacer.
-  var REPONSES_CUMULEES = ['reponseBal'];
+  var REPONSES_CUMULEES = [];
   // Un seul bouton : il lit la reponse copiee ; si rien d'utilisable n'est copie mais que la case contient deja une reponse, il lit celle-ci.
   /* ---------- Deux assistants, une même zone (demande de Denis, 15/11/2026) ----------
      Dans chaque zone où l'on colle la réponse de ChatGPT ou de Perplexity, on peut coller LES DEUX : chaque réponse s'ajoute à la suite, sous une ligne
      « === Réponse de ChatGPT (collée à 21:27) === » (même format que l'onglet des retours). Rien n'est remplacé. Les lecteurs de chaque écran reçoivent
      le texte FUSIONNÉ (repTexte) : les blocs de même nom ([VEILLE-HEBDO], [CONFRONTER]...) sont réunis en un seul, donc ils lisent les deux réponses. */
-  var ZONES_DEUX_ASSISTANTS = ['reponse1', 'reponseCtrl', 'reponseVeilleHebdo', 'reponseTriage', 'reponseConf', 'reponseChi', 'reponseLexiqueVerif', 'reponseLexiqueMots'];
+  var ZONES_DEUX_ASSISTANTS = ['reponse1', 'reponseConf', 'reponseChi', 'reponseLexiqueVerif', 'reponseLexiqueMots'];
   function repEstZone(id) { return ZONES_DEUX_ASSISTANTS.indexOf(id) !== -1; }
   function repHeure() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getHours()) + ':' + p(d.getMinutes()); }
   function repSections(texte) {
@@ -3526,41 +3371,7 @@
     }
     return _controle;
   }
-  // Fiches "traitées" (accueil guidé, demande Denis 2026-09-22) : une fiche signalée CHANGEMENT ou
-  // PRINCIPE_OBSOLETE par le Contrôle reste dans "En attente de traitement" tant qu'elle n'a pas été
-  // marquée ici -- quel que soit le rayon contrôlé depuis (rien ne se perd en changeant de rayon).
-  // Un nouveau Contrôle du même rayon écrase _controle.rayons[rayon] de toute façon (voir lireControle),
-  // donc une fiche redevenue "changement" après un nouveau passage redevient naturellement visible même
-  // si son ancien signalement avait été marqué traité.
-  var _traite = null;
-  function chargerTraite() {
-    if (_traite === null) {
-      try { _traite = JSON.parse(localStorage.getItem('veille_traite') || '{}'); } catch (e) { _traite = {}; }
-    }
-    return _traite;
-  }
-  function estTraite(rayon, id) { return !!chargerTraite()[rayon + '|' + id]; }
-  function marquerTraite(rayon, id) {
-    chargerTraite()[rayon + '|' + id] = new Date().toISOString().slice(0, 10);
-    try { localStorage.setItem('veille_traite', JSON.stringify(_traite)); } catch (e) {}
-  }
-  // Toutes les fiches actuellement signalées, tous rayons confondus, pas encore traitées (alimente le
-  // bloc "En attente de traitement" de l'accueil guidé).
-  function fichesEnAttente() {
-    var c = chargerControle(), out = [];
-    Object.keys(c.rayons || {}).forEach(function (rayon) {
-      var rc = c.rayons[rayon];
-      Object.keys(rc.parId || {}).forEach(function (id) {
-        var info = rc.parId[id];
-        if (info.etat !== 'CHANGEMENT' && info.etat !== 'PRINCIPE_OBSOLETE') { return; }
-        if (estTraite(rayon, id)) { return; }
-        var fiche = _base.filter(function (x) { return x.id === id; })[0];
-        if (fiche && fiche.statut === 'retire') { return; }
-        out.push({ rayon: rayon, id: id, titre: fiche ? fiche.titre : id, resume: info.resume || '', date: rc.date });
-      });
-    });
-    return out;
-  }
+  // Plus de liste « En attente de traitement » ni de suivi des fiches « traitées » (consigne 699, 03/12/2026) : ce qui attend une décision de Denis se compte dans le sas (window._sasNb, tenu par l'onglet « Travailler avec Claude »).
   // Le message de contrôle d'un rayon (l : les fiches à contrôler). Le même texte sert au rayon entier et à la reprise des fiches manquantes.
   function texteControle(rayon, l) {
     var c = ctx();
@@ -3599,17 +3410,6 @@
       + "sources:\n- une adresse officielle par ligne, celles où tu as vu l'information\n\n"
       + blocSitesNonOuvertsTexte("Pour finir, à la fin de CHAQUE réponse, les sites que tu n'as pas pu ouvrir (pour que je les ouvre moi-même)") + "\n";
     return t;
-  }
-  function assemblerControle() {
-    var rayon = $('ctrlRayon').value, msg = $('msgCtrl');
-    if (!_base.length) { msg.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Chargez d\'abord vos fiches dans « Ma base » ci-dessus.</span></div>'; $('prompt3').style.display = 'none'; $('ctrlBoutons').style.display = 'none'; return; }
-    var l = fichesDuRayon(rayon);
-    if (!l.length) { msg.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Aucune fiche active pour ce rayon dans « Ma base ».</span></div>'; $('prompt3').style.display = 'none'; $('ctrlBoutons').style.display = 'none'; return; }
-    var t = texteControle(rayon, l);
-    $('prompt3').textContent = t;
-    $('prompt3').style.display = 'block';
-    $('ctrlBoutons').style.display = 'flex';
-    msg.innerHTML = '<div class="note ok"><span>&#9989;</span><span>' + l.length + ' fiche(s) dans le prompt. Copiez-le, lancez-le en recherche web, recollez le rapport ci-dessous.</span></div>';
   }
   // Sujets nouveaux proposes par le controle : bloc [NOUVEAUX-SUJETS] place apres [/CONTROLE]. Rend au plus 5 sujets.
   function nouveauxSujetsDeLaReponse(t) {
@@ -3650,7 +3450,6 @@
     if (!window.confirm('Retirer la fiche « ' + e.titre + ' » ?\n\nElle ne sera plus affichée dans l\'application. Elle reste dans l\'historique : on peut la remettre.')) { return; }
     var md = fabriquerFicheRetiree(brute.texte, info.resume, '', moisCourant(), moisFr(moisCourant()));
     if (!md) { window.alert('La fiche n\'a pas pu être lue (en-tête introuvable).'); return; }
-    marquerTraite(e.rayon, id);
     envoyerFicheRetiree(md, id + '.md', e.rayon);
     var serveur = !!document.querySelector('meta[name="veille-jeton"]');
     if (btn && btn.parentNode) {
@@ -3691,14 +3490,6 @@
     _entrerFocus('carte1');
   }
   // Reprise d'un contrôle incomplet : le même message, pour les seules fiches qui manquent au rapport.
-  window.preparerRepriseControle = function (rayon) {
-    var rc = (chargerControle().rayons || {})[rayon], parId = (rc && rc.parId) || {};
-    var l = fichesDuRayon(rayon).filter(function (x) { return !parId[x.id]; });
-    if (!l.length) { return; }
-    $('prompt3').textContent = texteControle(rayon, l); $('prompt3').style.display = 'block'; $('ctrlBoutons').style.display = 'flex';
-    $('msgCtrl').innerHTML = '<div class="note ok"><span>&#9989;</span><span>Message prêt pour les ' + l.length + ' fiche(s) qui manquaient. Copiez-le, lancez-le en recherche web, puis collez la réponse À LA SUITE du rapport, dans la même case.</span></div>';
-    $('prompt3').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
   // Les verdicts de lecture des pages citées (phase 2 de la preuve), gardés le temps de la page : { 'message|entrée': { adresse, passage, verdict, detail } }.
   var _verifPreuves = window._verifPreuves = window._verifPreuves || {};
   // ---- La preuve par ligne : pièces communes aux messages qui rapportent des faits (contrôle d'un rayon, veille rapide, balayage, confronter) ----
@@ -3745,16 +3536,15 @@
     }
     return h;
   }
-  // `o` (facultatif) : la même lecture, appelée par l'onglet « Travailler avec Claude » sur le texte enregistré d'une carte ({ tab: true, brut, msg, rayon, cle, relire }). Dans ce cas elle n'écrit AUCUNE date de passage
-  // (seul « Terminé » le fait, consigne 699), ne fusionne pas avec une lecture précédente et n'affiche pas la suite « Et maintenant ? » de l'ancien écran.
+  // Lecture du rapport de contrôle d'un rayon, appelée par l'onglet « Travailler avec Claude » sur le texte enregistré de la carte ({ brut, msg, rayon, cle, relire }).
+  // L'ancien écran à une case est retiré (consigne 699, 03/12/2026). Cette lecture n'écrit AUCUNE date de passage (seul « Terminé » le fait) et ne fusionne pas avec une lecture précédente.
   function lireControle(o) {
-    o = o && o.tab ? o : null;
-    var t = o ? repFusionner(o.brut) : repTexte('reponseCtrl'), msg = o ? o.msg : $('msgCtrl2');
+    var t = repFusionner(o.brut), msg = o.msg;
     var blocs = [], reB = /\[CONTROLE[^\]]*\]([\s\S]*?)\[\/CONTROLE\]/gi, mB;
     while ((mB = reB.exec(t))) { blocs.push(mB[1]); }   // une réponse coupée donne plusieurs blocs, collés à la suite
     var bloc = blocs.length ? blocs.join('\n') : t;
     var rayonM = t.match(/\[CONTROLE\s*rayon\s*:\s*([a-z-]+)/i);
-    var rayon = o ? o.rayon : (rayonM ? rayonM[1].trim() : $('ctrlRayon').value), cleV = o ? o.cle : rayon;
+    var rayon = o.rayon, cleV = o.cle;
     var parId = {}, n = 0;
     bloc.split(/\n(?=fiche\s*:)/i).forEach(function (e) {
       var idM = e.match(/fiche\s*:\s*(.+)/i); if (!idM) return;
@@ -3789,9 +3579,6 @@
     if (!n) { msg.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Aucune entrée « fiche: » trouvée dans le rapport.</span></div>'; return; }
     chargerControle();
     var ancien = (_controle.rayons || {})[rayon];
-    // Une reprise (la suite d'un rapport incomplet du même jour) s'ajoute à ce qui était déjà lu ; sinon le nouveau rapport remplace l'ancien.
-    var repriseDe = !o && ancien && ancien.incomplet && ancien.parId && ancien.date_lecture === new Date().toISOString().slice(0, 10);
-    if (repriseDe) { parId = Object.assign({}, ancien.parId, parId); n = Object.keys(parId).length; }
     var attendues = fichesDuRayon(rayon).map(function (x) { return x.id; });
     var manquantes = attendues.filter(function (k) { return !parId[k]; });
     var sites = balLireSites(t), suiteDemandee = /SUITE\s+DISPONIBLE/i.test(t.slice(t.lastIndexOf('[/CONTROLE]')));
@@ -3801,10 +3588,8 @@
     // partout ou elle est deja utilisee (rayonDu, rayonFaitCeMois, panneauMois...).
     var nouveaux = nouveauxSujetsDeLaReponse(t);
     // Un rapport incomplet ne marque pas le rayon « contrôlé » : sa date reste celle d'avant (ou vide) tant qu'il manque des fiches.
-    var sigAvant = JSON.stringify((ancien && ancien.parId) || {});
-    _controle.rayons[rayon] = { date: (o || manquantes.length) ? ((ancien && ancien.date) || '') : new Date().toISOString().slice(0, 10), parId: parId, nouveaux: nouveaux, incomplet: manquantes.length > 0, date_lecture: new Date().toISOString().slice(0, 10) };
+    _controle.rayons[rayon] = { date: (ancien && ancien.date) || '', parId: parId, nouveaux: nouveaux, incomplet: manquantes.length > 0, date_lecture: new Date().toISOString().slice(0, 10) };
     try { localStorage.setItem('veille_controle', JSON.stringify(_controle)); } catch (e) {}
-    if (!o && _controle.rayons[rayon] && _controle.rayons[rayon].date && !manquantes.length) { noterPassage('rayon:' + rayon, _controle.rayons[rayon].date); }
     var chg = Object.keys(parId).filter(function (k) { return parId[k].etat === 'CHANGEMENT'; }).length;
     var inc = Object.keys(parId).filter(function (k) { return parId[k].etat === 'INCERTAIN'; }).length;
     var obs = Object.keys(parId).filter(function (k) { return parId[k].etat === 'PRINCIPE_OBSOLETE'; }).length;
@@ -3820,12 +3605,12 @@
     var h = '<div class="note ok"><span>&#10003;</span><span><strong>Rapport lu pour « ' + echap(RAYONS[rayon] || rayon) + ' » :</strong> ' + n + ' fiche' + (n > 1 ? 's' : '') + ', ' + aJour + ' à jour, '
       + chg + ' à mettre à jour, ' + inc + ' incertaine' + (inc > 1 ? 's' : '') + (obs ? ', ' + obs + ' à retirer' : '') + ', ' + nouveaux.length + ' nouveau' + (nouveaux.length > 1 ? 'x' : '') + ' sujet' + (nouveaux.length > 1 ? 's' : '') + ' proposé' + (nouveaux.length > 1 ? 's' : '') + '.</span></div>';
     var aVerifier = typeof VeillePreuve !== 'undefined' ? VeillePreuve.lignesAVerifier(parId) : [];
-    h += preuveBlocLot(cleV, aVerifier, o ? o.relire : lireControle, 0);
+    h += preuveBlocLot(cleV, aVerifier, o.relire, 0);
     if (sansPreuve) {
       h += '<div class="note warn"><span>&#9888;&#65039;</span><span><strong>' + sansPreuve + ' fiche' + (sansPreuve > 1 ? 's' : '') + ' sans preuve utilisable.</strong> ' + (declasses ? declasses + ' que l\'assistant disait « à jour » ' + (declasses > 1 ? 'sont comptées' : 'est comptée') + ' « à vérifier à la main » : sans page lue, rien ne permet de les croire.' : 'Ouvrez les sources vous-même avant de vous fier à ces fiches.') + '</span></div>';
     }
     if (manquantes.length) {
-      h += '<div class="note warn"><span>&#9888;&#65039;</span><span><strong>Rapport incomplet : ' + manquantes.length + ' fiche' + (manquantes.length > 1 ? 's' : '') + ' du rayon ne figure' + (manquantes.length > 1 ? 'nt' : '') + ' pas dans ce que vous avez collé.</strong> ' + titresManq.slice(0, 8).map(echap).join(' ; ') + (titresManq.length > 8 ? ' ; ...' : '') + '<br>' + (suiteDemandee ? 'L\'assistant a coupé sa réponse (« SUITE DISPONIBLE »). Répondez-lui « oui », puis collez sa réponse À LA SUITE de la précédente, dans la même case, et relisez.' : 'Collez la suite à la suite de la précédente dans la même case, ou préparez un message pour ces seules fiches.') + (o ? ' Ce rapport ne couvre pas tout le rayon : ne cliquez sur « Terminé » qu’une fois les fiches manquantes reçues, ou en sachant qu’elles ne seront pas contrôlées ce mois-ci.' : ' Le rayon ne sera marqué « contrôlé » que lorsque toutes ses fiches seront dans le rapport.') + '<br>' + (o ? '<button type="button" class="btn primaire" data-tc="reprise-rayon" data-id="rayon-' + rayon + '">Copier le message pour les ' + manquantes.length + ' fiche' + (manquantes.length > 1 ? 's' : '') + ' manquante' + (manquantes.length > 1 ? 's' : '') + '</button>' : '<button type="button" class="btn primaire" onclick="preparerRepriseControle(\'' + rayon + '\')">Préparer un message pour les ' + manquantes.length + ' fiche' + (manquantes.length > 1 ? 's' : '') + ' manquante' + (manquantes.length > 1 ? 's' : '') + '</button>') + '</span></div>';
+      h += '<div class="note warn"><span>&#9888;&#65039;</span><span><strong>Rapport incomplet : ' + manquantes.length + ' fiche' + (manquantes.length > 1 ? 's' : '') + ' du rayon ne figure' + (manquantes.length > 1 ? 'nt' : '') + ' pas dans ce que vous avez collé.</strong> ' + titresManq.slice(0, 8).map(echap).join(' ; ') + (titresManq.length > 8 ? ' ; ...' : '') + '<br>' + (suiteDemandee ? 'L\'assistant a coupé sa réponse (« SUITE DISPONIBLE »). Répondez-lui « oui », puis collez sa réponse À LA SUITE de la précédente, dans la même case, et relisez.' : 'Collez la suite à la suite de la précédente dans la même case, ou préparez un message pour ces seules fiches.') + ' Ce rapport ne couvre pas tout le rayon : ne cliquez sur « Terminé » qu’une fois les fiches manquantes reçues, ou en sachant qu’elles ne seront pas contrôlées ce mois-ci.' + '<br>' + '<button type="button" class="btn primaire" data-tc="reprise-rayon" data-id="rayon-' + rayon + '">Copier le message pour les ' + manquantes.length + ' fiche' + (manquantes.length > 1 ? 's' : '') + ' manquante' + (manquantes.length > 1 ? 's' : '') + '</button>' + '</span></div>';
     }
     if (aRetirer.length) {
       h += '<h3 style="margin:.8rem 0 .3rem">Fiches qui ne sont plus d\'actualité (' + aRetirer.length + ')</h3>';
@@ -3850,96 +3635,13 @@
       }).join('');
     }
     if (!aRetirer.length && !aRegarder.length && !nouveaux.length && !manquantes.length) { h += '<div class="note ok"><span>&#10003;</span><span>Rien à modifier ni à ajouter pour ce rayon.</span></div>'; }
-    if (o) { msg.innerHTML = h; rendreGrilleControle(); if (JSON.stringify(parId) !== sigAvant) { rendreBase(); } return; }
-    h += htmlSitesNonOuverts(sites, 'À ouvrir par vous : une fiche dont la source n\'a pas pu être lue reste « à vérifier à la main ».');
-    var suivant = Object.keys(RAYONS).filter(function (r) { return r !== rayon && fichesDuRayon(r).length && rayonDu(r) && !rayonFaitCeMois(r); })[0];
-    h += '<h3 style="margin:.8rem 0 .3rem">Et maintenant ?</h3><div class="btn-rangee">';
-    if (suivant) { h += '<button type="button" class="btn primaire" onclick="entrerFocusControleRayon(\'' + suivant + '\')">Contrôler le rayon suivant : ' + echap(RAYONS[suivant]) + '</button>'; }
-    h += '<button type="button" class="btn" onclick="fermerFocusGuide()">Terminé, retour à « Comprendre le cadre »</button></div>';
-    if (!suivant) { h += '<p class="sous-titre">Tous les rayons à contrôler ce mois-ci sont faits.</p>'; }
     msg.innerHTML = h;
-    if ($('detBase') && !document.body.classList.contains('focus-guide')) { $('detBase').open = true; }
-    rendreGrilleControle();
-    rendreBase();
-    if (_cycle.rayons.length && _cycle.rayons[_cycle.pos] === rayon) { _cycle.pos++; cycleEtape(); }
-    else rendreCycle();
-    memoire();
   }
 
-  /* ---------- Cycle de contrôle : plusieurs rayons à la suite ---------- */
-  var _cycle = { rayons: [], pos: 0 };
-  function rayonFaitCeMois(r) {
-    var rc = (chargerControle().rayons || {})[r];
-    return rc && moisEcoules(rc.date) === 0;
-  }
-  function rendreCycle() {
-    var box = $('cycleListe'); if (!box) return;
-    var rayons = Object.keys(RAYONS).filter(function (r) { return fichesDuRayon(r).length; });
-    if (!rayons.length) { box.innerHTML = '<p class="sous-titre" style="margin:.3rem 0">Chargez vos fiches dans « Ma base » pour composer un cycle.</p>'; return; }
-    box.innerHTML = rayons.map(function (r) {
-      var fait = rayonFaitCeMois(r);
-      var enCours = _cycle.rayons.length && _cycle.rayons[_cycle.pos] === r;
-      var etat = enCours ? '<span style="color:var(--accent)">&#128260; en cours</span>'
-        : fait ? '<span style="color:var(--ok)">&#9989; contrôlé ce mois-ci</span>'
-        : rayonDu(r) ? '<span style="color:var(--warn)">&#9744; à faire</span>'
-        : '<span style="color:var(--text-muted)">&middot; pas dû (' + echap(chargerCadence()[r] || 'trimestriel') + ')</span>';
-      return '<label style="display:flex;gap:.5rem;align-items:center;margin:.25rem 0;font-size:.86rem">'
-        + '<input type="checkbox" class="cycle-chk" value="' + r + '" style="width:auto"' + ((rayonDu(r) && !fait) ? ' checked' : '') + (fait ? ' disabled' : '') + '>'
-        + '<span style="flex:1">' + echap(RAYONS[r]) + ' <span style="color:var(--text-muted)">(' + fichesDuRayon(r).length + ')</span></span>' + etat + '</label>';
-    }).join('');
-  }
-  function cocherRayonsDus() {
-    document.querySelectorAll('.cycle-chk').forEach(function (c) {
-      if (c.disabled) return;
-      c.checked = rayonDu(c.value) && !rayonFaitCeMois(c.value);
-    });
-  }
-  function demarrerCycle() {
-    var choisis = Array.prototype.map.call(document.querySelectorAll('.cycle-chk:checked'), function (c) { return c.value; });
-    if (!choisis.length) { $('cycleProgres').innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Cochez au moins un rayon.</span></div>'; return; }
-    _cycle = { rayons: choisis, pos: 0 };
-    cycleEtape();
-  }
-  function arreterCycle() {
-    _cycle = { rayons: [], pos: 0 };
-    $('cycleProgres').innerHTML = '';
-    rendreCycle(); memoire();
-  }
-  function cycleEtape() {
-    if (!_cycle.rayons.length) { rendreCycle(); return; }
-    if (_cycle.pos >= _cycle.rayons.length) {
-      var n = _cycle.rayons.length;
-      _cycle = { rayons: [], pos: 0 };
-      $('cycleProgres').innerHTML = '<div class="note ok"><span>&#127937;</span><span><strong>Cycle terminé</strong> : ' + n + ' rayon(s) contrôlé(s) ce mois-ci.</span></div>';
-      rendreCycle(); memoire();
-      return;
-    }
-    var r = _cycle.rayons[_cycle.pos];
-    if (Array.prototype.some.call($('ctrlRayon').options, function (o) { return o.value === r; })) $('ctrlRayon').value = r;
-    $('reponseCtrl').value = '';
-    assemblerControle();
-    var enteteCycle = '<strong>Cycle ' + (_cycle.pos + 1) + ' / ' + _cycle.rayons.length + ' : ' + echap(RAYONS[r] || r) + '.</strong> ';
-    $('cycleProgres').innerHTML = '<div class="note"><span>&#128260;</span><span>' + enteteCycle + 'Préparation du prompt...</span></div>';
-    var pos0 = _cycle.pos;
-    copierTexteSur($('prompt3').textContent).then(function (ok) {
-      if (_cycle.pos !== pos0 || !_cycle.rayons.length) { return; }   // la personne a deja avance ou arrete
-      var suite = lectureAutoActive() ? 'Quand la réponse est prête, copiez-la et revenez ici : elle sera lue automatiquement, puis l\'outil passera au rayon suivant.'
-        : 'Quand la réponse est prête, copiez-la, revenez ici et cliquez « Coller ici et lire » : l\'outil passera au rayon suivant.';
-      $('cycleProgres').innerHTML = '<div class="note"><span>&#128260;</span><span>' + enteteCycle
-        + (ok ? 'Le prompt est <strong>déjà copié</strong> : ouvrez le site, collez-le (Ctrl+V) et lancez-le. ' : 'Cliquez ci-dessous pour copier le prompt et ouvrir le site. ')
-        + suite + '</span></div>'
-        + '<div class="btn-rangee"><button class="btn primaire" type="button" onclick="copierEtOuvrir(\'prompt3\', this, \'https://www.perplexity.ai/\')">' + (ok ? 'Ouvrir Perplexity (prompt déjà copié)' : 'Copier le prompt et ouvrir Perplexity') + '</button>'
-        + '<button class="btn" type="button" onclick="copierEtOuvrir(\'prompt3\', this, \'https://chatgpt.com/\')">Copier et ouvrir ChatGPT</button></div>';
-    });
-    rendreCycle();
-    if ($('detControle')) { $('detControle').open = true; $('detControle').scrollIntoView({ block: 'start' }); }
-    memoire();
-  }
   function traiter(id) {
     var e = _base.filter(function (x) { return x.id === id; })[0]; if (!e) return;
     var rc = (chargerControle().rayons || {})[e.rayon];
     var info = rc && rc.parId[id] ? rc.parId[id] : {};
-    marquerTraite(e.rayon, id);
     setMode('creer');
     $('selPrompt').value = 'fiche-ciblee';
     if (Array.prototype.some.call($('fRayon').options, function (o) { return o.value === e.rayon; })) $('fRayon').value = e.rayon;
@@ -3955,7 +3657,6 @@
   }
 
   /* ---------- Balayage trimestriel (le digest « ce qui a changé ») ---------- */
-  var _balayage = { periode: '', moisFin: '', domaines: [] };
   var MOIS_NOMS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   // le trimestre CIVIL qui contient le mois ym
   function trimestreInfo(ym) {
@@ -4043,19 +3744,23 @@
       + "[VEILLE-HEBDO]\nsignal: ...\nrayon: ...\nce_qui_change: ...\ndate_effet: ...\nsource: ...\npreuve: ...\n\n"
       + "(une entrée par changement)\n[/VEILLE-HEBDO]\n\n"
       + blocSitesNonOuvertsTexte("Ensuite, les sites que vous n'avez pas pu ouvrir (pour que je les ouvre moi-même)");
-    $('promptVeilleHebdo').textContent = t;
-    $('promptVeilleHebdo').style.display = 'block';
-    $('veilleHebdoBoutons').style.display = 'flex';
-    memoire();
+    return t;
   }
   var VH_CLES = ['signal', 'rayon', 'ce_qui_change', 'date_effet', 'source', 'preuve'];
-  var _veilleHebdo = [];
   function veilleHebdoItemVide() { return { signal: '', rayon: '', ce_qui_change: '', date_effet: '', source: '', preuve: '' }; }
+  // Un assistant écrit parfois tout sur UNE ligne (« signal: ... rayon: ... ce_qui_change: ... signal: ... ») : sans cette remise en ligne, la ligne n'était lue que jusqu'à son premier champ et plusieurs signaux n'en faisaient qu'un (constaté sur la vraie réponse du 23/11/2026).
+  // On ne coupe qu'une ligne qui porte au moins deux champs connus dont un champ propre au format (rayon, ce_qui_change, date_effet, preuve), et seulement devant un champ connu suivi de deux-points.
+  function veilleHebdoRemettreEnLignes(ln) {
+    var re = /(^|\s)(signal|rayon|ce_qui_change|date_effet|source|preuve)\s*:/gi, vus = {}, m, n = 0;
+    while ((m = re.exec(ln))) { var k = m[2].toLowerCase(); if (!vus[k]) { vus[k] = 1; n++; } }
+    if (n < 2 || !/(?:^|\s)(?:rayon|ce_qui_change|date_effet|preuve)\s*:/i.test(ln)) { return ln; }   // « signal » et « source » seuls peuvent se trouver dans une phrase : il faut un champ propre au format
+    return ln.replace(/\s+(signal|rayon|ce_qui_change|date_effet|source|preuve)\s*:/gi, function (x, k) { return String.fromCharCode(10) + k + ':'; });
+  }
   // Les entrées d'UNE réponse (le bloc [VEILLE-HEBDO], ou le texte entier s'il n'y a pas de bloc).
   function veilleHebdoEntreesDe(texte) {
     var t = deMd(texte), m = t.match(/\[VEILLE-HEBDO[^\]]*\]([\s\S]*?)\[\/VEILLE-HEBDO\]/i);
     var bloc = m ? m[1] : t, entrees = [], cur = null;
-    bloc.split('\n').forEach(function (ln) {
+    bloc.split('\n').map(veilleHebdoRemettreEnLignes).join('\n').split('\n').forEach(function (ln) {
       var km = ln.match(/^\s*[-*]?\s*([a-zA-Zéèêà_]+)\s*:\s*(.*)$/);
       if (!km) return;
       var cle = km[1].toLowerCase().normalize('NFD').replace(new RegExp('[\\u0300-\\u036f]', 'g'), '');
@@ -4091,12 +3796,11 @@
     });
     return res;
   }
-  // `o` (facultatif) : la même lecture, appelée par l'onglet « Travailler avec Claude » sur le texte enregistré d'une carte ({ tab: true, brut, msg, box, cle, relire }) ; sans `o`, l'ancien écran à une case.
-  // Une seule lecture pour les deux : jamais deux versions de la même règle (consigne 699, audit zéro régression du 03/12/2026).
+  // Lecture de la veille de la semaine, appelée par l'onglet « Travailler avec Claude » sur le texte enregistré de la carte ({ brut, msg, box, cle, relire }).
+  // L'ancien écran à une case est retiré (consigne 699, audit zéro régression du 03/12/2026) : cette lecture est la seule.
   function lireVeilleRapide(o) {
-    o = o && o.tab ? o : null;
-    var brut = o ? o.brut : $('reponseVeilleHebdo').value, t = o ? repFusionner(brut) : repTexte('reponseVeilleHebdo'), msg = o ? o.msg : $('msgVeilleHebdo2');
-    var cleP = o ? o.cle : 'hebdo', relireP = o ? o.relire : lireVeilleRapide;
+    var brut = o.brut, t = repFusionner(brut), msg = o.msg;
+    var cleP = o.cle, relireP = o.relire;
     var sectionsVH = repSections(brut), entrees = [];
     sectionsVH.forEach(function (s) { veilleHebdoEntreesDe(s.texte).forEach(function (e) { e.par = [s.auteur]; entrees.push(e); }); });
     var plusieurs = sectionsVH.length > 1;
@@ -4105,7 +3809,7 @@
     entrees = entrees.filter(function (e) { return e.signal && !/^rien\b/i.test(e.signal) && !/^non\s+v[ée]rifi/i.test(e.signal); });
     var avantRapprochement = entrees.length;
     entrees = veilleHebdoRapprocher(entrees);
-    var sitesVH = balLireSites(t), lotsH = [], sansH = 0;
+    var lotsH = [], sansH = 0;
     entrees.forEach(function (e, i) { var l = preuveAttacher(e, cleP, 'h' + (i + 1), e.preuve); if (l) { lotsH.push(l); } else { sansH++; } });
     if (nonVerifie && !entrees.length) {
       msg.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>L\'assistant dit n\'avoir pas pu vérifier cette semaine : ce n\'est pas « rien à signaler ». Ouvrez les sites listés ci-dessous, ou relancez le message.</span></div>';
@@ -4116,14 +3820,9 @@
       msg.innerHTML = '<div class="note ok"><span>&#9989;</span><span>' + entrees.length + ' signal(aux) cette semaine'
         + (plusieurs ? ' (sur ' + sectionsVH.length + ' réponses, ' + avantRapprochement + ' entrées) : ' + nbDeux + ' confirmé' + (nbDeux > 1 ? 's' : '') + ' par les deux assistants, ' + (entrees.length - nbDeux) + ' vu' + (entrees.length - nbDeux > 1 ? 's' : '') + ' par un seul, à confirmer.' : '.') + '</span></div>';
     }
-    if (!o) { _veilleHebdo = entrees; }
     if (entrees.length) { msg.innerHTML += preuveBlocLot(cleP, lotsH, relireP, sansH); }
-    if (!o && /\[SITES-NON-OUVERTS\]/i.test(t)) { msg.innerHTML += htmlSitesNonOuverts(sitesVH, 'À ouvrir par vous : un changement trouvé là se colle avec « Coller un texte trouvé à la main ».'); }
     // Plus de date de passage écrite ici (consigne 699) : voir le bouton « Terminé » de l'onglet « Travailler avec Claude ».
-    if (o) { rendreVeilleHebdoResultat(entrees, o.box); return; }
-    rendreVeilleHebdoResultat();
-    rendreMenuCadreGuide();
-    memoire();
+    rendreVeilleHebdoResultat(entrees, o.box);
   }
   // Pour chaque signal : les fiches publiées qui en parlent peut-être déjà (consigne 699, amélioration 1). L'outil PROPOSE, il ne tranche pas et ne cache aucun signal :
   // il ne voit que les mots identiques, une même information reformulée peut lui échapper.
@@ -4139,9 +3838,8 @@
         + (x.communs.length ? ' : mots en commun, ' + echap(x.communs.join(', ')) : '') + '</li>';
     }).join('') + '</ul><div class="mini">Si une de ces fiches dit déjà la même chose, rien à faire. Si elle est en retard sur ce signal, c\'est une mise à jour. Sinon, c\'est une fiche nouvelle.</div></div>';
   }
-  function rendreVeilleHebdoResultat(liste, zone) {
-    var box = zone || $('veilleHebdoResultat'); if (!box) return;
-    box.innerHTML = (liste || _veilleHebdo).map(function (e) {
+  function rendreVeilleHebdoResultat(liste, box) {
+    box.innerHTML = liste.map(function (e) {
       var esc = function (s) { return String(s).replace(/'/g, '\\\''); };
       return '<div class="carte-tache" style="cursor:default;align-items:flex-start">'
         + '<div><div class="titre-tache">&#9888; ' + echap(e.signal) + '</div>'
@@ -4337,7 +4035,7 @@
       + blocSitesNonOuvertsTexte("Bloc 3, les sites que tu n'as pas pu ouvrir (pour que je les ouvre moi-même)"));
     return p.join("\n\n");
   }
-  var _balMsgs = [], _balMsgCourant = 0;
+  var _balMsgs = [];
   function balMode() { var e = $('balMode'); return e && e.value === 'trimestre' ? 'trimestre' : 'mois'; }
   function balConstruireMessages() {
     var periode = balInfoCourant().periode, n = BAL_GROUPES.length;
@@ -4346,193 +4044,18 @@
         texte: balMessage(balNomsGroupe(g), balOuGroupe(g), periode, (i + 1) + " sur " + n + ", " + g.titre) };
     });
   }
-  function balAfficherMessage() {
-    var m = _balMsgs[_balMsgCourant]; if (!m) { return; }
-    $('balMessages').innerHTML = _balMsgs.map(function (x, i) {
-      return '<button class="btn petit' + (i === _balMsgCourant ? ' primaire' : '') + '" type="button" title="' + echap(x.titre) + '" onclick="choisirMessageBal(' + i + ')">' + echap(x.court) + '</button>';
-    }).join(' ');
-    $('promptBal').textContent = m.texte;
-    balRendreCarnet();
-  }
-  // Le carnet : une ligne par message. Une ligne est « faite » quand la réponse collée déclare tous ses domaines (lus dans la case des réponses : rien à stocker de plus).
-  function balDomainesLus(t) {
-    var couv = balLireCouverture(t), doms = [];
-    String(t || '').replace(/^\s*(?:#+\s*)?domaine\s*:\s*(.+?)\s*$/gim, function (_, d) { doms.push(d.trim()); return ''; });
-    return function (nom) { return couv.some(function (x) { return balMemeDomaine(x.nom, nom); }) || doms.some(function (d) { return balMemeDomaine(d, nom); }); };
-  }
-  function balRendreCarnet() {
-    var zone = $('balCarnet'); if (!zone) { return; }
-    var lu = balDomainesLus($('reponseBal') ? $('reponseBal').value : ''), faits = 0, courant = -1, nbRegulieres = 0, h = '';
-    var etats = _balMsgs.map(function (m, i) {
-      if (m.court === 'Reprise') { return { reprise: true }; }
-      nbRegulieres++;
-      var ok = m.noms.filter(lu).length, tous = ok === m.noms.length;
-      if (tous) { faits++; } else if (courant < 0) { courant = i; }
-      return { ok: ok, tous: tous, total: m.noms.length };
-    });
-    _balMsgs.forEach(function (m, i) {
-      var e = etats[i], cls = e.reprise ? '' : (e.tous ? ' fait' : (e.ok ? ' partiel' : '')) + (i === courant ? ' courant' : '');
-      var rond = e.tous ? '&#10003;' : (e.reprise ? '&#8635;' : (i + 1));
-      var etat = e.reprise ? 'Les domaines qui n\u2019ont pas été couverts la première fois.'
-        : e.tous ? 'Réponse collée.'
-        : e.ok ? 'Réponse incomplète : ' + e.ok + ' domaine(s) sur ' + e.total + '. Répondez « oui » à l\u2019assistant, puis collez la suite.'
-        : '';
-      h += '<div class="bal-ligne' + cls + '"><span class="bal-rond" aria-hidden="true">' + rond + '</span>'
-        + '<span class="bal-titre"><strong>' + echap(m.court === 'Reprise' ? m.titre : 'Message ' + (i + 1)) + '</strong>' + (m.court === 'Reprise' ? '' : ' : ' + echap(m.titre.replace(/^Message \d+ sur \d+ : /, ''))) + (etat ? '<br><span class="bal-etat">' + echap(etat) + '</span>' : '') + '</span>'
-        + '<button class="btn" type="button" onclick="balCopierMessage(' + i + ', this)">Copier le message</button>'
-        + '<button class="btn' + (i === courant ? ' primaire' : '') + '" type="button" onclick="collerDans(\'reponseBal\', this, \'apresCollageBal\')">' + (e.tous ? 'Coller une autre réponse' : 'Coller la réponse') + '</button></div>';
-    });
-    zone.innerHTML = '<div style="display:flex;align-items:center;gap:.7rem;margin:.6rem 0 .2rem"><strong>' + faits + ' réponse' + (faits > 1 ? 's' : '') + ' sur ' + nbRegulieres + '</strong><div class="bal-barre" style="flex:1"><div style="width:' + Math.round(100 * faits / Math.max(1, nbRegulieres)) + '%"></div></div></div>' + h;
-  }
-  window.balCopierMessage = function (i, btn) {
-    var m = _balMsgs[i]; if (!m) { return; }
-    _balMsgCourant = i;
-    copierTexteSur(m.texte).then(function (ok) { flash(btn, ok ? 'Copié' : 'Copie refusée : ouvrez l\u2019outil dans Chrome'); });
-  };
-  window.apresCollageBal = function () {
-    lireBalayage(); balRendreCarnet();
-    if ($('msgBal2').querySelector('.note.warn')) { montrerResultatForce('reponseBal'); }
-  };
-  window.choisirMessageBal = function (i) { _balMsgCourant = i; balAfficherMessage(); };
   function assemblerBalayage() {
     var b = balInfoCourant(), mois = balMode() === 'mois';
-    $('balPeriode').placeholder = libellePeriode(b.info);
-    $('balMoisLabel').innerHTML = (mois ? 'Mois à couvrir' : 'Trimestre à couvrir') + ' <span class="sous-titre" style="font-weight:400">(' + (mois ? 'vide = le dernier mois complet' : 'un mois du trimestre ; vide = le dernier complet') + ')</span>';
-    if ($('balMoisHint')) $('balMoisHint').textContent = $('balMois').value
+    if ($('balPeriode')) { $('balPeriode').placeholder = libellePeriode(b.info); }
+    if ($('balMoisLabel')) { $('balMoisLabel').innerHTML = (mois ? 'Mois à couvrir' : 'Trimestre à couvrir') + ' <span class="sous-titre" style="font-weight:400">(' + (mois ? 'vide = le dernier mois complet' : 'un mois du trimestre ; vide = le dernier complet') + ')</span>'; }
+    if ($('balMoisHint') && $('balMois')) { $('balMoisHint').textContent = $('balMois').value
       ? ((mois ? 'Mois ' : 'Trimestre ') + libellePeriode(b.info) + '.')
-      : ('Vide : ' + (mois ? 'le dernier mois complet (' : 'le dernier trimestre complet (') + libellePeriode(b.info) + ').');
-    if ($('balNomFichier')) $('balNomFichier').textContent = 'contenu/balayage/' + b.moisFin + '.md';
-    _balMsgs = balConstruireMessages(); _balMsgCourant = 0;
-    balAfficherMessage();
+      : ('Vide : ' + (mois ? 'le dernier mois complet (' : 'le dernier trimestre complet (') + libellePeriode(b.info) + ').'); }
+    _balMsgs = balConstruireMessages();
     memoire();
   }
-  function fichesTriageListe() {
-    // Réutilise « Ma base » (déjà chargée pour le contrôle mensuel) au lieu de
-    // faire recopier à la main les tableaux « Les N fiches » des README : même
-    // source, même format id/titre/rayon, jamais désynchronisée d'elle-même.
-    return _base.filter(function (f) { return f.statut !== 'retire'; })
-      .slice().sort(function (a, b) { return (a.rayon + a.id).localeCompare(b.rayon + b.id); })
-      .map(function (f) { return f.id + ' | ' + f.titre + ' | ' + f.rayon; }).join('\n');
-  }
-  function assemblerTriage() {
-    var listeFiches = fichesTriageListe();
-    var digest = ($('sortieBal') && $('sortieBal').style.display !== 'none') ? $('sortieBal').textContent.trim() : '';
-    var t = "Voici un digest trimestriel de veille (les changements officiels d'un trimestre) et la "
-      + "liste des fiches actuelles du module « Comprendre le cadre ». Pour CHAQUE changement du "
-      + "digest, dis-moi :\n"
-      + "- fiche(s) concernée(s) : le ou les identifiants exacts de la liste ci-dessous que ce "
-      + "changement oblige à revoir, ou « aucune (sujet nouveau) » ;\n"
-      + "- action : MISE A JOUR (une fiche existe et une phrase est à revoir) / NOUVELLE FICHE (sujet "
-      + "durable sans fiche) / DIGEST SEULEMENT (actualité ponctuelle : un montant, une date, une "
-      + "campagne ; ça reste dans le digest, pas de fiche) ;\n"
-      + "- en une ligne : ce qu'il faudrait changer ou créer.\n"
-      + "Ne réécris aucune fiche. Ne cherche rien sur le web. Si tu hésites entre MISE A JOUR et "
-      + "NOUVELLE FICHE, dis-le.\n\n"
-      + "DIGEST :\n" + (digest || "[coller ici le contenu de contenu/balayage/<mois>.md]") + "\n\n"
-      + "FICHES ACTUELLES (identifiant | titre | rayon) :\n"
-      + (listeFiches || "[coller ici la liste, depuis les tableaux « Les N fiches » des README de chaque rayon]") + "\n\n"
-      + "Termine par un bloc entre [TRIAGE] et [/TRIAGE], une ligne par changement :\n"
-      + "[TRIAGE]\n"
-      + "- changement: <intitulé court> | fiche: <identifiant ou « aucune »> | action: <MISE A JOUR | "
-      + "NOUVELLE FICHE | DIGEST SEULEMENT> | quoi: <une ligne>\n"
-      + "[/TRIAGE]";
-    $('promptTriage').textContent = t;
-    $('promptTriage').style.display = 'block';
-    $('triageBoutons').style.display = 'flex';
-    if ($('msgTriage')) {
-      $('msgTriage').innerHTML = listeFiches
-        ? '<div class="note ok"><span>&#9989;</span><span>' + _base.filter(function (f) { return f.statut !== 'retire'; }).length + ' fiche(s) reprises depuis « Ma base »' + (digest ? ', digest repris depuis le Balayage ci-dessus.' : ' (chargez le digest ci-dessus, ou collez-le à la main).') + '</span></div>'
-        : '<div class="note warn"><span>&#9888;&#65039;</span><span>« Ma base » est vide : chargez vos fiches (section « Ma base » plus bas) pour que la liste se remplisse toute seule, ou collez-la à la main.</span></div>';
-    }
-  }
-
-  // Lien manquant trouve le 2026-09-26 (Denis : jamais atteint le prompt de redaction en partant
-  // du Balayage) : jusqu'ici, [TRIAGE] n'etait jamais relu par l'outil. Recopier a la main dans
-  // NOUVEAUTES_A_STATUER.md puis redemarrer "Creer une fiche" de zero etait le seul chemin. Ce
-  // lecteur ajoute, pour chaque ligne retenue, un bouton direct vers l'etape 1 pre-remplie -- meme
-  // principe que traiter() (Controle mensuel) et demarrerFicheDepuisSignal() (veille hebdo).
-  var _triage = [];
-  function lireTriage() {
-    var t = repTexte('reponseTriage');
-    var m = t.match(/\[TRIAGE\]([\s\S]*?)\[\/TRIAGE\]/i);
-    var bloc = m ? m[1] : t;
-    _triage = bloc.split('\n').map(function (l) { return l.replace(/^\s*[-*]\s*/, '').trim(); }).filter(Boolean)
-      .map(function (l) {
-        var champs = {};
-        l.split('|').forEach(function (part) {
-          var i = part.indexOf(':'); if (i === -1) return;
-          champs[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).trim();
-        });
-        return { changement: champs['changement'] || '', fiche: champs['fiche'] || '', action: (champs['action'] || '').toUpperCase(), quoi: champs['quoi'] || '' };
-      }).filter(function (e) { return e.changement; });
-    var msg = $('msgTriage2');
-    if (!_triage.length) {
-      msg.innerHTML = '<div class="note alert"><span>&#9888;&#65039;</span><span>Rien lu. Vérifie que la réponse contient bien le bloc [TRIAGE].</span></div>';
-      $('resultatTriage').innerHTML = ''; $('triageRegistreBoutons').style.display = 'none';
-      return;
-    }
-    msg.innerHTML = '<div class="note ok"><span>&#9989;</span><span>' + _triage.length + ' changement(s) trié(s). Un bouton par ligne mène direct à l\'étape suivante.</span></div>';
-    rendreResultatTriage();
-    assemblerRegistreTriage();
-    memoire();
-  }
-  function rendreResultatTriage() {
-    var box = $('resultatTriage'); if (!box) return;
-    box.innerHTML = _triage.map(function (e) {
-      var esc = function (s) { return String(s).replace(/'/g, '\\\''); };
-      var ficheId = (e.fiche && !/^aucune/i.test(e.fiche)) ? e.fiche.trim() : '';
-      var trouve = ficheId ? _base.filter(function (x) { return x.id === ficheId; })[0] : null;
-      var action;
-      if (e.action.indexOf('DIGEST') !== -1) {
-        action = '<span class="etat-tache a-venir">Digest seulement, pas de fiche</span>';
-      } else if (ficheId && !trouve) {
-        action = '<div class="date-verif perime">Identifiant « ' + echap(ficheId) + ' » introuvable dans « Ma base » (chargez-la, ou l\'identifiant a peut-être changé). Vous pouvez quand même créer une nouvelle fiche.</div>'
-          + '<button class="btn primaire" style="margin-top:.4rem" onclick="demarrerFicheDepuisTriage(\'\',\'' + esc(e.changement) + '\',\'' + esc(e.quoi) + '\')">Créer une fiche</button>';
-      } else {
-        var libelle = trouve ? 'Mettre à jour « ' + echap(trouve.titre) + ' »' : 'Créer cette fiche';
-        action = '<button class="btn primaire" style="margin-top:.4rem" onclick="demarrerFicheDepuisTriage(\'' + esc(ficheId) + '\',\'' + esc(e.changement) + '\',\'' + esc(e.quoi) + '\')">' + libelle + '</button>';
-      }
-      return '<div class="carte-tache" style="cursor:default;align-items:flex-start">'
-        + '<div><div class="titre-tache">&#9888; ' + echap(e.changement) + '</div>'
-        + '<div class="sous-tache">' + echap(e.quoi) + '</div>' + action + '</div></div>';
-    }).join('');
-  }
-  // Genere les lignes prêtes à coller dans le tableau "dispositifs / mesures / lois" de
-  // docs/NOUVEAUTES_A_STATUER.md (garde le registre à jour sans retyper à la main).
-  function assemblerRegistreTriage() {
-    if (!_triage.length) { $('triageRegistreBoutons').style.display = 'none'; return; }
-    var aujourdhui = new Date().toISOString().slice(0, 10);
-    var lignes = _triage.map(function (e) {
-      var fiche = (e.fiche && !/^aucune/i.test(e.fiche)) ? '`' + e.fiche.trim() + '`' : 'sujet nouveau';
-      return '| ' + aujourdhui + ' | Triage du Balayage | ' + e.changement + ' | ' + fiche + ' | À STATUER | ' + e.quoi + ' |';
-    });
-    $('promptRegistreTriage').textContent = lignes.join('\n');
-    $('promptRegistreTriage').style.display = 'block';
-    $('triageRegistreBoutons').style.display = 'flex';
-  }
-  // Depuis une ligne de triage retenue : ouvre "Créer ou compléter une fiche" pré-rempli, sur le
-  // même principe que traiter() (fiche existante) et demarrerFicheDepuisSignal() (sujet nouveau).
-  function demarrerFicheDepuisTriage(ficheId, intitule, quoi) {
-    _dernierSousMenu = 'cadre';
-    setMode('creer');
-    var e = ficheId ? _base.filter(function (x) { return x.id === ficheId; })[0] : null;
-    var contexte = (intitule ? intitule + ' : ' : '') + (quoi || '');
-    if (e) {
-      $('selPrompt').value = 'fiche-ciblee';
-      if (Array.prototype.some.call($('fRayon').options, function (o) { return o.value === e.rayon; })) $('fRayon').value = e.rayon;
-      assembler1();
-      $('sousTheme').value = e.titre;
-      $('ctxCible').value = contexte;
-      assembler1();
-      $('fId').value = ficheId; if ($('fIdFige')) $('fIdFige').checked = true;
-    } else {
-      assembler1();
-      $('sousTheme').value = contexte;
-      assembler1();
-    }
-    $('msg1').innerHTML = '<div class="note"><span>&#8635;</span><span>Prompt de collecte préparé depuis le triage du Balayage. Choisissez le rayon si besoin, copiez le prompt, lancez-le en recherche web, revenez coller la réponse à l\'étape 2.</span></div>';
-    _entrerFocus('carte1');
-  }
+  // Un réglage de période a changé : on recalcule les messages et, si l'onglet « Travailler avec Claude » est ouvert, on refait sa liste.
+  window.balChangerPeriode = function () { assemblerBalayage(); if (document.body.classList.contains('vue-claude') && window.tcActualiser) { window.tcActualiser(); } };
 
   function assemblerControleSource() {
     var titre = ($('csTitre').value || '').trim() || '[TITRE DE LA FICHE]';
@@ -4683,18 +4206,6 @@
     }
     return res;
   }
-  var _balReprise = [];
-  function balRendreCouverture(domaines, couv, sites) {
-    var calc = balCalculerCouverture(domaines, couv, balNomsDomaines()), reprise = calc.reprise;
-    var lignes = calc.lignes.map(function (l) { return '<div style="margin:.15rem 0">' + l.icone + ' <strong>' + echap(l.nom) + '</strong> : ' + l.txt + '</div>'; });
-    _balReprise = reprise;
-    var h = '<div class="note"><span>&#128269;</span><span><strong>Couverture du balayage</strong> (ce que l’assistant dit avoir cherché)</span></div>' + lignes.join('');
-    if (reprise.length) {
-      h += '<div class="btn-rangee" style="margin-top:.5rem"><button class="btn primaire" type="button" onclick="preparerRepriseBal()">Préparer un message pour les ' + reprise.length + ' domaine(s) à reprendre</button></div>';
-    }
-    h += htmlSitesNonOuverts(sites, '', true);
-    $('balCouverture').innerHTML = h;
-  }
   // Un message pour les seuls domaines à reprendre : les sources des groupes concernés, sans doublon.
   // Le message de reprise pour une liste de domaines (écran du balayage ET boutons de l'onglet « Travailler avec Claude » : une seule fabrication).
   function balMessageReprise(domaines) {
@@ -4706,13 +4217,6 @@
     return { titre: 'Reprise : ' + domaines.length + ' domaine(s) non couvert(s)', court: 'Reprise', noms: domaines, ou: ou,
       texte: balMessage(domaines, ou, b.periode, 'reprise, ' + domaines.length + ' domaine(s) non couvert(s) la première fois') };
   }
-  window.preparerRepriseBal = function () {
-    if (!_balReprise.length) { return; }
-    var msg = balMessageReprise(_balReprise);
-    _balMsgs = _balMsgs.filter(function (x) { return x.court !== 'Reprise'; }); _balMsgs.push(msg); _balMsgCourant = _balMsgs.length - 1;
-    balAfficherMessage();
-    try { $('balCarnet').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* tant pis */ }
-  };
   // Le texte d'un ou plusieurs blocs [BALAYAGE] -> les domaines et leurs changements. Lecture ligne à ligne : tolère « champ: » avec ou sans « - » devant, et les lignes vides entre les champs.
   // Fonction pure, utilisée par l'écran du balayage ET par l'onglet « Travailler avec Claude » (une seule lecture).
   function balParserDomaines(bloc) {
@@ -4773,102 +4277,6 @@
   function balDomainesAReprendre(t, attendus) {
     return balCalculerCouverture(balParserDomaines(balBlocsDe(t)), balLireCouverture(t), attendus).reprise;
   }
-  function lireBalayage() {
-    var t = $('reponseBal').value, msg = $('msgBal2');
-    var blocs = [], reBloc = /\[BALAYAGE[^\]]*\]([\s\S]*?)\[\/BALAYAGE\]/gi, mb;
-    while ((mb = reBloc.exec(t))) { blocs.push(mb[1]); }
-    var m = blocs.length > 0;
-    var bloc = m ? blocs.join('\n\n') : t;
-    var perM = t.match(/\[BALAYAGE\s*periode\s*:\s*([^\]]+)\]/i);
-    var b = balInfoCourant();
-    var periode = perM ? perM[1].trim() : b.periode;
-    var domaines = balParserDomaines(bloc);
-    var lotsB = [], sansB = 0, nbB = 0;
-    domaines.forEach(function (d) { d.items.forEach(function (it) { if (balEstVide(it)) { return; } nbB++; var l = preuveAttacher(it, 'bal', 'b' + nbB, it.preuve); if (l) { lotsB.push(l); } else { sansB++; } }); });
-    var couv = balLireCouverture(t), sites = balLireSites(t);
-    if (!domaines.length && couv.length) {
-      _balayage = { periode: periode, moisFin: b.moisFin, domaines: [] };
-      msg.innerHTML = '<div class="note"><span>&#8505;&#65039;</span><span>Aucun changement lu dans cette réponse. Voyez la couverture ci-dessous : elle dit ce qui a été cherché.</span></div>';
-      balRendreCouverture(domaines, couv, sites);
-      memoire(); return;
-    }
-    if (!domaines.length) {
-      msg.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Rien de lisible. Il faut un bloc entre <span class="mono">[BALAYAGE periode: ...]</span> et <span class="mono">[/BALAYAGE]</span>, avec des lignes <span class="mono">domaine:</span> et <span class="mono">intitule:</span>.</span></div>';
-      return;
-    }
-    _balayage = { periode: periode, moisFin: b.moisFin, domaines: domaines };
-    construireBalayageMd();
-    var nItems = 0, nVides = 0;
-    domaines.forEach(function (d) { d.items.forEach(function (it) { if (balEstVide(it)) nVides++; else nItems++; }); });
-    msg.innerHTML = '<div class="note ok"><span>&#9989;</span><span>' + domaines.length + ' domaine(s), ' + nItems + ' changement(s)'
-      + (nVides ? ' (' + nVides + ' domaine(s) « rien de neuf »)' : '') + '. Relisez le digest ci-dessous.</span></div>'
-      + coherenceHtml(coherenceBalayage(), 'bal')
-      + preuveBlocLot('bal', lotsB, lireBalayage, sansB);
-    balRendreCouverture(domaines, couv, sites);
-    // Plus de date de passage écrite ici (02/12/2026, consigne 699) : le passage est noté par le bouton « Terminé » de l'onglet « Travailler avec Claude ».
-    memoire();
-  }
-  function construireBalayageMd() {
-    var fin = _balayage.moisFin || balInfoCourant().moisFin;
-    var srcs = [];
-    _balayage.domaines.forEach(function (d) { d.items.forEach(function (it) { if (it.source && !balEstVide(it) && srcs.indexOf(it.source) === -1) srcs.push(it.source); }); });
-    var md = '---\n';
-    md += 'type: balayage\n';
-    md += 'periode: "' + _balayage.periode.replace(/"/g, '\\"') + '"\n';
-    md += 'publie_le: ' + moisCourant() + '\n';
-    md += 'territoire: national\n';
-    md += 'sources:' + yamlListe(srcs.map(function (s) { return '"' + s.replace(/"/g, '\\"') + '"'; }), '  ') + '\n';
-    md += '---\n\n';
-    md += '# Ce qui a changé, ' + _balayage.periode + '\n\n';
-    _balayage.domaines.forEach(function (d) {
-      md += '## ' + d.nom + '\n\n';
-      d.items.forEach(function (it) {
-        if (balEstVide(it)) { md += '_Rien de nouveau retenu ce trimestre._\n\n'; return; }
-        md += '### ' + it.intitule + '\n';
-        var l1 = [];
-        if (it.type) l1.push('Type : ' + it.type);
-        if (it.publie_le) l1.push('publié le ' + it.publie_le);
-        if (it.en_vigueur) l1.push(/venir|prévu|attendu/i.test(it.en_vigueur) ? ('entrée en vigueur ' + it.en_vigueur) : ('en vigueur le ' + it.en_vigueur));
-        if (l1.length) md += l1.join(', ') + '.\n';
-        if (it.concerne) md += 'Concerne : ' + it.concerne + '\n';
-        if (it.ce_qui_change) md += 'Ce qui change : ' + it.ce_qui_change + '\n';
-        if (it.source) { var sp = it.source.split('|').map(function (x) { return x.trim(); }); md += 'Source : ' + (sp[1] || sp[0]) + '\n'; }
-        md += '\n';
-      });
-    });
-    $('sortieBal').textContent = md;
-    $('sortieBal').style.display = 'block';
-    $('balSortieTitre').textContent = 'contenu/balayage/' + fin + '.md';
-    $('balSortieTitre').style.display = 'block';
-    $('balTelecharger').style.display = 'flex';
-    apercuBalayage();
-  }
-  function apercuBalayage() {
-    var h = '<div class="barre">Aperçu du digest &mdash; ' + echap(_balayage.periode) + '</div><div class="corps">';
-    _balayage.domaines.forEach(function (d) {
-      h += '<h3 style="margin-top:.6rem">' + echap(d.nom) + '</h3>';
-      d.items.forEach(function (it) {
-        if (balEstVide(it)) { h += '<p style="color:var(--text-muted);font-style:italic;margin:.2rem 0">Rien de nouveau retenu ce trimestre.</p>'; return; }
-        h += '<div style="border-left:2px solid var(--border-strong);padding-left:.7rem;margin:.4rem 0">'
-          + '<strong>' + echap(it.intitule) + '</strong>';
-        var meta = [it.type, it.publie_le && ('publié ' + it.publie_le), it.en_vigueur && ((/venir|prévu|attendu/i.test(it.en_vigueur) ? '' : 'en vigueur ') + it.en_vigueur)].filter(Boolean).join(' &middot; ');
-        if (meta) h += '<br><span style="color:var(--text-muted);font-size:.82rem">' + echap(meta) + '</span>';
-        if (it.ce_qui_change) h += '<br>' + echap(it.ce_qui_change);
-        if (it.source) h += '<br><span style="font-size:.8rem">Source : ' + sourceLien(it.source) + '</span>';
-        if (it.pv) h += preuveHtml(it.pv);
-        h += '</div>';
-      });
-    });
-    $('apercuBal').innerHTML = h + '</div>';
-    $('apercuBal').style.display = 'block';
-  }
-  function telechargerBalayage(btn) {
-    var fin = _balayage.moisFin || balInfoCourant().moisFin;
-    fichierBrut($('sortieBal').textContent, fin + '.md');
-    if (btn) flash(btn, 'Digest téléchargé (' + fin + '.md)');
-  }
-
-  /* ---------- Digest « chiffres clés » du trimestre ---------- */
   var _chiffres = { periode: '', moisFin: '', entrees: [] };
   // Ce qu'une réponse complète des chiffres clés doit contenir (présence seulement).
   var ATTENDUS_CHIFFRES = [
@@ -5664,7 +5072,7 @@
   function coherenceBalayage(doms) {
     var pbs = [], urls = {};
     var connus = BAL_DOMAINES.reduce(function (o, d) { o[d.toLowerCase()] = 1; return o; }, {});
-    (doms || _balayage.domaines).forEach(function (d) {
+    (doms || []).forEach(function (d) {
       var dn = String(d.nom || '').toLowerCase();
       if (!connus[dn] && !/annonc|propre à|région|départ|local/i.test(dn)) pbs.push({ txt: 'Domaine « ' + d.nom +' » : pas dans la liste attendue, à vérifier.' });
       d.items.forEach(function (it) {
@@ -6071,7 +5479,6 @@
 
   function rendreBase() {
     rendrePanneauMois();
-    rendreCycle();
     if (!_base.length) { $('baseNudge').innerHTML = ''; $('baseTableauBord').innerHTML = ''; document.querySelector('#tableBase tbody').innerHTML = ''; return; }
     var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(new RegExp('[\\u0300-\\u036f]', 'g'), ''); };
     var q = norm($('baseRecherche').value || '');
@@ -6139,13 +5546,6 @@
       var maj = x.revisions.length
         ? '<span style="color:var(--accent)">' + echap(revisionFr(x.derniereRevision)) + '</span>'
         : '<span style="color:var(--text-muted)">jamais</span>';
-      var rc = rayonsCtrl[x.rayon], ctl = rc && rc.parId[x.id], ctlCell;
-      if (ctl && ctl.etat === 'A_JOUR') ctlCell = '<span style="color:var(--ok)" title="Contrôlé, rien de neuf">&#9679; à jour</span>';
-      else if (ctl && ctl.etat === 'PRINCIPE_OBSOLETE') ctlCell = '<span style="color:var(--warn)" title="' + echap(ctl.resume) + '">&#9679; principe obsolète</span> <span class="sous-titre">&rarr; « Retirer une fiche »</span>';
-      else if (ctl && ctl.etat === 'CHANGEMENT') ctlCell = '<span style="color:var(--warn)" title="' + echap(ctl.resume) + '">&#9679; changement</span> <button class="btn" style="padding:.08rem .4rem;font-size:.72rem" onclick="traiter(\'' + echap(x.id) + '\')">Traiter</button>';
-      else if (ctl) ctlCell = '<span style="color:var(--accent)" title="' + echap(ctl.resume) + '">&#9679; incertain</span>';
-      else if (rc) ctlCell = '<span style="color:var(--text-muted)">non listée</span>';
-      else ctlCell = '<span style="color:var(--text-muted)">&mdash;</span>';
       var ouverte = !!_baseOuvertes[x.id];
       var ligne = '<tr><td>' + echap(x.rayon) + '</td><td>' + echap(x.titre)
         + (x.statut === 'retire' ? ' <span style="color:var(--warn)">(retirée)</span>' : '')
@@ -6154,9 +5554,9 @@
           : '<button class="btn" style="padding:.08rem .4rem;font-size:.72rem" data-base-retirer="' + echap(x.id) + '">Retirer</button>') + '</span>'
         + ' <button class="btn" style="padding:.08rem .4rem;font-size:.72rem" data-base-lire="' + echap(x.id) + '">' + (ouverte ? 'Fermer le texte' : 'Lire le texte') + '</button>'
         + '</td><td>' + echap(dateFr(x.verifie_le)) + '</td><td style="' + ageStyle + '">' + echap(ageTxt)
-        + (age !== null && age > 6 && x.statut !== 'retire' ? ' &mdash; à revérifier' : '') + '</td><td>' + maj + '</td><td>' + ctlCell + '</td></tr>';
+        + (age !== null && age > 6 && x.statut !== 'retire' ? ' &mdash; à revérifier' : '') + '</td><td>' + maj + '</td></tr>';
       if (ouverte) {
-        ligne += '<tr><td colspan="6" style="background:var(--bg-subtle);white-space:normal">'
+        ligne += '<tr><td colspan="5" style="background:var(--bg-subtle);white-space:normal">'
           + String(x.corps || '(texte non disponible)').split(/\n\s*\n/).map(function (par) { return '<p style="margin:.4rem 0">' + echap(par.trim()) + '</p>'; }).join('')
           + '</td></tr>';
       }
@@ -6177,9 +5577,9 @@
   });
 
   /* ---------- Mémoire ---------- */
-  var CHAMPS = ['selPrompt', 'selDept', 'dateVerif', 'sousTheme', 'ctxCible', 'reponse1', 'reponse2', 'fRayon', 'fVerifie', 'fTitre', 'fProse', 'fId', 'fTerritoire', 'fFrein', 'fPourQui', 'fTags', 'fLexique', 'fSources', 'fChange', 'fRevisions', 'ctrlRayon', 'reponseCtrl', 'balMode', 'balMois', 'balPeriode', 'reponseBal', 'chiMois', 'chiPeriode', 'reponseChi', 'reponseLectureChi', 'reponseVerifChi', 'porAnneeInput', 'reponsePor', 'reponseVerifPor', 'ueAnneeInput', 'reponseUe', 'reponseVerifUe', 'confMois', 'confPeriode', 'reponseConf', 'reponseVeilleHebdo', 'reponseTriage', 'impTexte', 'impContexte', 'impUrl', 'impCible', 'csTitre', 'csUrl', 'csProse', 'csDate'];
+  var CHAMPS = ['selPrompt', 'selDept', 'dateVerif', 'sousTheme', 'ctxCible', 'reponse1', 'reponse2', 'fRayon', 'fVerifie', 'fTitre', 'fProse', 'fId', 'fTerritoire', 'fFrein', 'fPourQui', 'fTags', 'fLexique', 'fSources', 'fChange', 'fRevisions', 'balMode', 'balMois', 'balPeriode', 'chiMois', 'chiPeriode', 'reponseChi', 'reponseLectureChi', 'reponseVerifChi', 'porAnneeInput', 'reponsePor', 'reponseVerifPor', 'ueAnneeInput', 'reponseUe', 'reponseVerifUe', 'confMois', 'confPeriode', 'reponseConf', 'impTexte', 'impContexte', 'impUrl', 'impCible', 'csTitre', 'csUrl', 'csProse', 'csDate'];
   function memoire() {
-    var o = { dark: document.body.classList.contains('dark'), col: _collecte, bal: _balayage, chi: _chiffres, conf: _confronter, cycle: _cycle, vh: _veilleHebdo, tri: _triage, fIdFige: $('fIdFige') ? $('fIdFige').checked : false };
+    var o = { dark: document.body.classList.contains('dark'), col: _collecte, chi: _chiffres, conf: _confronter, fIdFige: $('fIdFige') ? $('fIdFige').checked : false };
     CHAMPS.forEach(function (c) { var e = $(c); if (e) o[c] = e.value; });
     try { localStorage.setItem('veille_brouillon', JSON.stringify(o)); } catch (e) {}
   }
@@ -6187,12 +5587,8 @@
     var o; try { o = JSON.parse(localStorage.getItem('veille_brouillon') || '{}'); } catch (e) { o = {}; }
     if (o.dark) document.body.classList.add('dark');
     if (o.col && o.col.texte) _collecte = o.col;
-    if (o.bal && o.bal.domaines && o.bal.domaines.length) _balayage = o.bal;
     if (o.chi && o.chi.entrees && o.chi.entrees.length) _chiffres = o.chi;
     if (o.conf && o.conf.entrees && o.conf.entrees.length) _confronter = o.conf;
-    if (o.cycle && o.cycle.rayons && o.cycle.rayons.length && o.cycle.pos < o.cycle.rayons.length) _cycle = o.cycle;
-    if (o.vh && o.vh.length) _veilleHebdo = o.vh;
-    if (o.tri && o.tri.length) _triage = o.tri;
     CHAMPS.forEach(function (c) { var e = $(c); if (e && typeof o[c] === 'string') e.value = o[c]; });
     if ($('fIdFige') && o.fIdFige) $('fIdFige').checked = true;
     repMajToutes();
@@ -6204,12 +5600,8 @@
     // faisait revenir, le texte collé étant déjà gardé, mais ce clic en plus n'avait pas lieu
     // d'être). Un passage complet, les 8 digests/résultats concernés, pas seulement Triage/hebdo.
     if (_collecte.texte) rendreSourcesCollecte();
-    if (_balayage.domaines && _balayage.domaines.length) construireBalayageMd();
     if (_chiffres.entrees && _chiffres.entrees.length) construireChiffresMd();
     if (_confronter.entrees && _confronter.entrees.length) construireConfronterMd();
-    if (_cycle.rayons && _cycle.rayons.length) rendreCycle();
-    if (_veilleHebdo.length) rendreVeilleHebdoResultat();
-    if (_triage.length) { rendreResultatTriage(); assemblerRegistreTriage(); }
   }
 
   /* ===================================================================
@@ -6267,7 +5659,9 @@
   }
   // Ouvre un écran existant en gardant « Mise à jour » comme point de retour.
   function majVers(fn) { fn(); _dernierSousMenu = 'maj'; _majLibelleRetourFocus(); }
-  function majVersBalayage(duree) { majVers(function () { entrerFocusBalayage(); if ($('balMode')) { $('balMode').value = duree === 'trimestre' ? 'trimestre' : 'mois'; assemblerBalayage(); } }); }
+  // Ouvre la carte « Ce qui a changé » de l'onglet « Travailler avec Claude » pour un mois ou pour un trimestre (le réglage de période est dans l'onglet).
+  function ouvrirBalayage(duree) { if ($('balMode')) { $('balMode').value = duree === 'trimestre' ? 'trimestre' : 'mois'; } assemblerBalayage(); if (document.body.classList.contains('vue-claude') && window.tcActualiser) { window.tcActualiser(); } entrerFocusBalayage(); }
+  function majVersBalayage(duree) { majVers(function () { ouvrirBalayage(duree); }); }
   function majOuvrirAValider() { $('chgOuvrir').click(); }
   /* ---------- Le test des adresses du mois : les trois registres de « Qui fait quoi », un seul bouton, un bilan. Ne modifie rien. ---------- */
   var _majTest = { minuteur: null, ouverte: '', msg: '', msgOk: false, etats: null, nouveaux: [], marques: [], occupe: false };
@@ -6571,7 +5965,7 @@
       if (!r.ok) { zone.innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap(r.erreur || 'Texte illisible.') + '</span></div>'; _majFc.lecture = null; return; }
       _majFc.lecture = r;
       var h = '';
-      if (r.controle) { h += '<div class="note"><span>&#128269;</span><span>Ce texte contient un rapport de contrôle. <button class="btn petit" type="button" id="majFcVersControle">L\'ouvrir dans le contrôle du rayon</button></span></div>'; }
+      if (r.controle) { h += '<div class="note"><span>&#128269;</span><span>Ce texte contient un rapport de contrôle. <button class="btn petit" type="button" id="majFcVersControle">L\'ajouter à la carte du rayon</button></span></div>'; }
       if (r.items.length) {
         h += '<div class="note ok"><span><strong>' + r.items.length + ' chose' + (r.items.length > 1 ? 's' : '') + ' reconnue' + (r.items.length > 1 ? 's' : '') + ' :</strong></span></div><ul class="fc-lecture">'
           + r.items.map(function (x) { var p = x.proposition; return '<li><strong>' + echap(MAJ_FC_GENRES[p.genre] || p.genre) + '</strong> : ' + echap(p.titre || p.fiche || 'sans titre') + (x.problemes && x.problemes.length ? '<br><small class="doux">&#9888;&#65039; ' + x.problemes.map(echap).join(' ; ') + ' (vous pourrez le voir dans « À valider »)</small>' : '') + (x.ressemble && x.ressemble.length && p.genre === 'nouv' ? '<br><small class="doux">&#8776; Ressemble à une fiche déjà publiée : « ' + echap(x.ressemble[0].titre) + ' » (rayon ' + echap(x.ressemble[0].rayon) + (x.ressemble[0].niveau === 'probable' ? ', très probable doublon' : '') + ')</small>' : '') + '</li>'; }).join('') + '</ul>';
@@ -6596,7 +5990,7 @@
     if (t.id === 'majFcLire') { majLireCollage($('majFcCollage').value, _majFc.rayon, $('majFcLecture')); return; }
     if (t.id === 'majFcEnvoyer') { majEnvoyerLecture($('majFcLecture')); return; }
     if (t.id === 'majFcRien') { _majFc.lecture = null; $('majFcLecture').innerHTML = ''; return; }
-    if (t.id === 'majFcVersControle') { var tx = $('majFcCollage').value; majVers(function () { entrerFocusControleRayon(_majFc.rayon); $('reponseCtrl').value = tx; lireControle(); }); return; }
+    if (t.id === 'majFcVersControle') { var tx = $('majFcCollage').value; majVers(function () { window.tcOuvrirCarte('rayon', _majFc.rayon, tx); }); return; }
     if ((a = t.getAttribute('data-maj-fc-maj'))) { majVers(function () { traiter(a); }); return; }
     if ((a = t.getAttribute('data-maj-fc-ret'))) {
       var zone = document.querySelector('[data-maj-fc-zone="' + a.replace(/"/g, '') + '"]'); if (!zone) { return; }
@@ -7201,9 +6595,9 @@
   }
   function entrerFocusCarte1() { _dernierSousMenu = 'cadre'; setMode('creer'); _entrerFocus('carte1'); }
   function entrerFocusConfronter() { _dernierSousMenu = 'cadre'; setMode('entretenir'); _entrerFocus('detConfronter'); }
-  function entrerFocusBalayage() { _dernierSousMenu = 'cadre'; setMode('entretenir'); assemblerBalayage(); _entrerFocus('detBalayage'); }
-  function entrerFocusTriage() { _dernierSousMenu = 'cadre'; setMode('entretenir'); assemblerTriage(); _entrerFocus('detTriage'); }
-  function entrerFocusVeilleHebdo() { _dernierSousMenu = 'cadre'; setMode('entretenir'); _entrerFocus('detVeilleHebdo'); }
+  function entrerFocusBalayage() { _dernierSousMenu = 'cadre'; window.tcOuvrirCarte('mois'); }
+  // L'ancien écran à une case est retiré (consigne 699, 03/12/2026) : la veille de la semaine se travaille dans la carte de l'onglet « Travailler avec Claude ».
+  function entrerFocusVeilleHebdo() { window.tcOuvrirCarte('veille'); }
   // Le Lexique a sa propre fenetre (« Le Lexique », section 9 de la page d'edition) : plus de bloc a isoler. source : 'revient' | 'umami' | 'assistant' | 'saisie' (la porte d'entree a montrer).
   function entrerFocusLexique(source) {
     _dernierSousMenu = 'lexique';
@@ -7259,37 +6653,8 @@
   // Depuis "En attente de traitement", revérifier un rayon périmé : renvoie vers le Contrôle mensuel,
   // ce rayon déjà choisi (question de Denis 2026-09-22 : un signal trop vieux mérite d'être revu,
   // pas seulement traité tel quel).
-  function entrerFocusControleRayon(rayon) {
-    _dernierSousMenu = 'cadre';
-    setMode('entretenir');
-    if (Array.prototype.some.call($('ctrlRayon').options, function (o) { return o.value === rayon; })) $('ctrlRayon').value = rayon;
-    rendreGrilleControle();
-    $('reponseCtrl').value = ''; $('msgCtrl2').innerHTML = '';
-    assemblerControle();
-    _entrerFocus('detControle');
-  }
-
-  // Grille de rayons datée pour le Contrôle mensuel (demande Denis 2026-09-22) : construite depuis
-  // RAYONS (source unique) + chargerControle() (date réelle de dernier contrôle par rayon, jamais des
-  // exemples écrits en dur). Cliquer une case fixe #ctrlRayon (source de vérité pour
-  // assemblerControle(), reste le <select> d'origine, juste caché en mode guidé) et régénère aussitôt.
-  function rendreGrilleControle() {
-    var box = $('grilleRayonsControle'); if (!box) return;
-    box.innerHTML = Object.keys(RAYONS).map(function (r) {
-      var fr = classerFraicheur(dateControleRayon(r));
-      var texte = fr.classe === 'jamais' ? 'Jamais vérifié' : 'Vérifié ' + fr.texte;
-      var actif = $('ctrlRayon').value === r ? ' selectionne' : '';
-      return '<button type="button" class="' + actif.trim() + '" onclick="choisirRayonControle(\'' + r + '\', this)">'
-        + echap(RAYONS[r]) + '<span class="date-verif ' + fr.classe + '">' + texte + '</span></button>';
-    }).join('');
-  }
-  function choisirRayonControle(r, btn) {
-    $('ctrlRayon').value = r;
-    document.querySelectorAll('#grilleRayonsControle button').forEach(function (b) { b.classList.remove('selectionne'); });
-    btn.classList.add('selectionne');
-    $('reponseCtrl').value = ''; $('msgCtrl2').innerHTML = '';
-    assemblerControle();
-  }
+  // L'ancien écran de contrôle d'un rayon est retiré (consigne 699, 03/12/2026) : le rayon se contrôle dans sa carte de l'onglet « Travailler avec Claude », même s'il n'est pas dû ce mois-ci.
+  function entrerFocusControleRayon(rayon) { window.tcOuvrirCarte('rayon', rayon); }
 
   // Historique par rayon (Bloc 3, demande de Denis 2026-09-26 : "quels dispositifs sont les plus
   // touchés, quelle régularité"). Construit UNIQUEMENT à partir de ce qui existe déjà et est
@@ -7322,9 +6687,8 @@
   // rayon d'abord, et de là je vais jusqu'au bout"). Remplace l'ancien groupement par fréquence
   // pour les rayons : chaque ligne montre déjà tout ce qui concerne CE rayon (signal en attente
   // du Contrôle, nombre de fiches, dernière vérification) avec ses actions directement dessus,
-  // jamais un écran intermédiaire de plus. La liste "En attente de traitement" globale a disparu
-  // en tant que telle : chaque signal apparaît maintenant dans la ligne de SON rayon (une seule
-  // source de vérité, LECONS règle 13) au lieu d'être dupliqué à deux endroits.
+  // jamais un écran intermédiaire de plus. La liste "En attente de traitement" a disparu (03/12/2026) :
+  // ce qui attend une décision se compte dans le sas, en tête de la liste (htmlSasGuide).
   // Geste « Contrôler mes fiches » : ouvre le contrôle du premier rayon à contrôler (sinon du premier rayon de la liste).
   function entrerFocusControleMois() {
     var dus = _base.length ? Object.keys(RAYONS).filter(rayonDu) : [];
@@ -7336,12 +6700,14 @@
     var dus = Object.keys(RAYONS).filter(rayonDu);
     el.textContent = dus.length ? dus.length + ' rayon' + (dus.length > 1 ? 's' : '') + ' à contrôler : ' + dus.slice(0, 3).map(function (r) { return RAYONS[r]; }).join(', ') + (dus.length > 3 ? '…' : '') : 'Tous les rayons sont à jour pour ce mois.';
   }
+  // Ce qui attend une décision : les propositions du sas (nombre tenu par l'onglet « Travailler avec Claude », window._sasNb).
+  function htmlSasGuide() {
+    var n = window._sasNb || 0; if (!n) { return ''; }
+    return '<div class="note warn" style="margin-bottom:.4rem"><span>&#128229;</span><span><strong>' + n + ' proposition' + (n > 1 ? 's attendent' : ' attend') + ' votre validation dans le sas.</strong> Rien n\'est public tant que vous ne les avez pas validées une par une.</span></div>'
+      + '<div class="btn-rangee" style="margin-bottom:.8rem"><button class="btn primaire" type="button" onclick="tcOuvrirSas()">Ouvrir le sas</button></div>';
+  }
   function htmlRayonsGuide(avecFiches) {
-    var attentePar = {};
-    fichesEnAttente().forEach(function (f) { (attentePar[f.rayon] = attentePar[f.rayon] || []).push(f); });
     return Object.keys(RAYONS).map(function (r) {
-        var esc = function (s) { return String(s).replace(/'/g, '\\\''); };
-        var rc = (chargerControle().rayons || {})[r];
         var frC = classerFraicheur(dateControleRayon(r));
         var fichesR = fichesDuRayon(r);
         var n = fichesR.length;
@@ -7351,25 +6717,9 @@
         var sousTexte = !_base.length ? 'Chargez « Ma base » pour voir le détail de ce rayon'
           : (n + ' fiche' + (n === 1 ? '' : 's') + (nRev ? ' dont ' + nRev + ' révisée' + (nRev === 1 ? '' : 's') : '')
             + ' &middot; contrôle ' + (frC.classe === 'jamais' ? 'jamais fait' : 'fait ' + frC.texte));
-        var attenteHtml = (attentePar[r] || []).map(function (f) {
-          var frS = classerFraicheur(f.date);
-          var action = frS.classe === 'perime'
-            ? '<button class="btn primaire" style="margin-top:.4rem" onclick="entrerFocusControleRayon(\'' + r + '\')">Revérifier ce rayon</button>'
-              + '<button class="btn" style="margin-top:.4rem;margin-left:.4rem" onclick="traiter(\'' + esc(f.id) + '\')">Traiter quand même</button>'
-            : '<button class="btn primaire" style="margin-top:.4rem" onclick="traiter(\'' + esc(f.id) + '\')">Traiter : ' + echap(f.titre) + '</button>';
-          return '<div class="date-verif ' + frS.classe + '" style="margin-top:.5rem">&#9888; Signalé ' + frS.texte
-            + (f.resume ? ' &mdash; ' + echap(f.resume) : '') + '</div>' + action;
-        }).join('');
-        var nouveauxHtml = ((rc && rc.nouveaux) || []).map(function (x, i) {
-          if (x.fait) { return ''; }
-          return '<div class="date-verif" style="margin-top:.5rem">&#10133; Sujet proposé : ' + echap(x.sujet) + '</div>'
-            + '<button class="btn" style="margin-top:.3rem" onclick="preparerNouvelleFiche(\'' + r + '\', ' + i + ')">Préparer cette fiche</button>';
-        }).join('');
         return '<div class="carte-tache" style="align-items:flex-start;cursor:default">'
           + '<div style="flex:1"><div class="titre-tache">' + echap(RAYONS[r]) + pill + '</div>'
           + '<div class="sous-tache">' + sousTexte + '</div>'
-          + attenteHtml
-          + nouveauxHtml
           + '<div class="btn-rangee" style="margin-top:.5rem"><button class="btn primaire" onclick="entrerFocusControleRayon(\'' + r + '\')">Contrôler ce rayon</button>' + (avecFiches ? ' <button class="btn" onclick="majRayonFiches(\'' + r + '\')">Les fiches de ce rayon</button>' : '') + '</div>'
           + '</div></div>';
     }).join('');
@@ -7377,7 +6727,7 @@
   function rendreMenuCadreGuide() {
     majAccueilCadreSimple();
     var box = $('listeRayonsCadre');
-    if (box) { box.innerHTML = htmlRayonsGuide(); }
+    if (box) { box.innerHTML = htmlSasGuide() + htmlRayonsGuide(); }
     var sousMaBase = $('sousTacheMaBaseGuide');
     if (sousMaBase) {
       sousMaBase.textContent = _base.length
@@ -7661,12 +7011,12 @@
     return pire;
   }
   var AFM_DEFS = [
-    { id: 'veille', icone: '&#128270;', titre: 'La veille de la semaine', sous: 'Ce qui est paru dans les 7 derniers jours (décrets, actualités)', duree: '10 min', rythme: 7, groupe: 'Chaque semaine', guide: 'detVeilleHebdo', preparer: function () { assemblerVeilleRapide(); }, ouvrir: function () { entrerFocusVeilleHebdo(); } },
+    { id: 'veille', icone: '&#128270;', titre: 'La veille de la semaine', sous: 'Ce qui est paru dans les 7 derniers jours (décrets, actualités)', duree: '10 min', rythme: 7, groupe: 'Chaque semaine', guide: '', preparer: function () { assemblerVeilleRapide(); }, ouvrir: function () { entrerFocusVeilleHebdo(); } },
     { id: 'adresses', icone: '&#128279;', titre: 'Le test des adresses', sous: 'Les sites de vos structures, employeurs et pages d\'offres répondent-ils encore ?', duree: '5 min', rythme: 30, groupe: 'Chaque mois', menu: true, ouvrir: function () { ouvrirMenuMajGuide(); majMontrer('mois'); } },
     { id: 'adressesapp', icone: '&#128279;', titre: 'Les adresses de l\'application', sous: 'Les pages citées par les fiches, le Lexique et les chiffres répondent-elles encore ?', duree: '10 min', rythme: 30, groupe: 'Chaque mois', menu: true, ouvrir: function () { ouvrirAdressesGuide(); } },
-    { id: 'mois', icone: '&#128197;', titre: 'Ce qui a changé ce mois-ci', sous: 'Sept messages, un par groupe de domaines', duree: '25 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { entrerFocusBalayage(); if ($('balMode')) { $('balMode').value = 'mois'; assemblerBalayage(); } } },
+    { id: 'mois', icone: '&#128197;', titre: 'Ce qui a changé ce mois-ci', sous: 'Sept messages, un par groupe de domaines', duree: '25 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { ouvrirBalayage('mois'); } },
     { id: 'prospection', icone: '&#128269;', titre: 'La prospection des structures', sous: 'Nouvelles structures à regarder et fiches déjà publiées à revoir (data.inclusion et FINESS)', duree: '20 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { ouvrirProspectionGuide(); } },
-    { id: 'rayon', icone: '&#128450;', titre: 'Contrôler un rayon', sous: '', duree: '20 min', rythme: 30, groupe: 'Chaque mois', rythmeFixe: true, guide: 'detControle', cacher: ['.bloc-cycle', '.titre-rayon-isole'], ouvrir: function (t) { if (t.arg) { entrerFocusControleRayon(t.arg); } else { entrerFocusMaBase(); } } },
+    { id: 'rayon', icone: '&#128450;', titre: 'Contrôler un rayon', sous: '', duree: '20 min', rythme: 30, groupe: 'Chaque mois', rythmeFixe: true, guide: '', cacher: ['.bloc-cycle', '.titre-rayon-isole'], ouvrir: function (t) { if (t.arg) { entrerFocusControleRayon(t.arg); } else { entrerFocusMaBase(); } } },
     { id: 'chiffres', icone: '&#128202;', titre: 'Les chiffres clés du trimestre', sous: 'Les 5 chiffres et la lecture du territoire', duree: '20 min', rythme: 91, groupe: 'Chaque trimestre', guide: 'detChiffres', ouvrir: function () { entrerFocusChiffres(); } },
     { id: 'reseau', icone: '&#128478;', titre: 'Ce qui circule dans le réseau', sous: 'Le non officiel, comparé aux sources officielles', duree: '15 min', rythme: 91, groupe: 'Chaque trimestre', guide: 'detConfronter', ouvrir: function () { entrerFocusConfronter(); } },
     { id: 'lexique', icone: '&#128213;', titre: 'Les mots du Lexique', sous: 'Mots nouveaux ou changés', duree: '15 min', rythme: 91, groupe: 'Chaque trimestre', ouvrir: function () { entrerFocusLexique(); } },
@@ -7993,7 +7343,7 @@
     afmRendre();
     var badgeCadre = $('badgeAccueilCadre');
     if (badgeCadre) {
-      var n = fichesEnAttente().length + Object.keys(RAYONS).filter(function (r) { return fichesDuRayon(r).length && rayonDu(r); }).length;
+      var n = (window._sasNb || 0) + Object.keys(RAYONS).filter(function (r) { return fichesDuRayon(r).length && rayonDu(r); }).length;
       var frVhBadge = classerFraicheur(veilleHebdoDerniereDate()).classe;
       if (frVhBadge === 'perime' || frVhBadge === 'jamais') { n++; }
       if (n) { badgeCadre.className = 'badge-accueil a-faire'; badgeCadre.innerHTML = '&#9888; ' + n + ' tâche(s) à faire'; }
@@ -8033,14 +7383,11 @@
   assemblerImport();
   if (_collecte.texte) { assembler2(); rendreSourcesCollecte(); }
   construireMd();
-  if (_balayage.domaines.length) construireBalayageMd();
   if (_chiffres.entrees.length) construireChiffresMd();
   if (_confronter.entrees.length) construireConfronterMd();
   if (_base.length) rendreBase();
   chargerTrimFaits();
   rendrePanneauTrim();
-  rendreCycle();
-  if (_cycle.rayons.length && _cycle.pos < _cycle.rayons.length) cycleEtape();
   var modeInit = 'entretenir', modeStocke = null;
   try { modeStocke = localStorage.getItem('veille_mode'); } catch (e) {}
   if (modeStocke) modeInit = modeStocke;
@@ -8691,7 +8038,6 @@
     };
   }
   Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="telecharger"]'), function (b) {
-    if ((b.getAttribute('onclick') || '').indexOf('telechargerBalayage') !== -1) { b.textContent = 'Verser les changements dans le sas (à vérifier un par un)'; return; }   // le balayage ne publie plus tout d'un coup
     var t = b.textContent.trim();
     if (t === 'Télécharger') { b.textContent = 'Ajouter au Dépôt'; }
     else if (/^Télécharger /.test(t)) { b.textContent = 'Ajouter ' + t.slice('Télécharger '.length) + ' au Dépôt'; }
@@ -11858,6 +11204,67 @@
   function fcNbValidees() { return Object.keys(fc.attente).filter(function (k) { return fc.attente[k] === 'valider'; }).length; }
   function fcLotCandidates() { return fcFiltrees().filter(function (x) { return x.genre === 'maj' && fcPrev(x) && !fcBloquages(x).length && !fc.attente[x.id]; }); }
   function fcLotTexte() { var place = Math.max(0, FC_LOT - fcNbValidees()), n = Math.min(place, fcLotCandidates().length); return { n: n, texte: n ? 'Valider un lot de ' + n + ' mise' + (n > 1 ? 's' : '') + ' à jour' : (place ? 'Aucune mise à jour à valider par lot' : 'Lot plein (' + FC_LOT + ') : cliquez sur « Enregistrer »') }; }
+  // Valider tout ce qui est affiché (consigne 707, Denis, 03/12/2026) : quand le travail a été vérifié par deux assistants, par Claude et par vous, un seul geste confirme les sources de TOUT ce que l'écran montre et le range en « à publier ».
+  // Les mêmes garde-fous que pour une fiche seule (problème à corriger, phrase de révision manquante, information brute, doublon possible d'une nouvelle fiche) laissent la fiche de côté : elle reste à regarder une par une. Rien n'est public avant « Enregistrer ».
+  var blocOuvert = false;
+  function blocSansSource(p) { return p.filter(function (x) { return !/^Cochez/.test(x); }); }
+  function blocCalcul() {
+    var place = Math.max(0, FC_LOT - fcNbValidees()), r = { maj: 0, nouv: 0, ret: 0, chg: 0, nvSources: 0, fc: [], chg_: [], reste: [], debord: 0, total: 0 };
+    chgFiltrees().forEach(function (l) {
+      if (chg.attente[l.id]) { return; }
+      var p = blocSansSource(chgBloquages(l));
+      if (p.length) { r.reste.push({ titre: chgValeur(l, 'intitule') || l.id, raison: p[0] }); return; }
+      r.chg_.push(l.id); r.chg++;
+    });
+    // Deux propositions du sas pour la même fiche (une mise à jour ET un retrait, par exemple) ne se valident jamais ensemble : une nouvelle proposition de même genre remplace déjà l'ancienne, mais pas un autre genre.
+    var parFiche = {}; fc.lignes.forEach(function (x) { if (x.genre !== 'brut' && x.fiche) { parFiche[x.fiche] = (parFiche[x.fiche] || 0) + 1; } });
+    fcFiltrees().forEach(function (l) {
+      if (l.genre === 'brut' || fc.attente[l.id]) { return; }
+      var p = blocSansSource(fcBloquages(l));
+      if (!p.length && l.fiche && parFiche[l.fiche] > 1) { p.push('Deux propositions du sas touchent la même fiche (mise à jour et retrait, par exemple) : à regarder'); }
+      if (!p.length && l.genre === 'nouv' && (l.ressemble || []).some(function (r) { return r.niveau === 'repete'; })) { p.push('Répète des passages d’une fiche déjà publiée : à comparer'); }
+      if (p.length) { r.reste.push({ titre: l.titre || l.fiche || l.id, raison: p[0] }); return; }
+      if (r.fc.length >= place) { r.debord++; return; }
+      r.fc.push(l.id); r[l.genre] = (r[l.genre] || 0) + 1; r.nvSources += (l.sourcesAAjouter || []).length;
+    });
+    r.total = r.chg + r.fc.length;
+    return r;
+  }
+  function blocPanneauHtml(c) {
+    var plur = function (n, un, pl) { return n + ' ' + (n > 1 ? pl : un); }, morceaux = [];
+    if (c.maj) { morceaux.push(plur(c.maj, 'mise à jour de fiche', 'mises à jour de fiches')); }
+    if (c.nouv) { morceaux.push(plur(c.nouv, 'nouvelle fiche', 'nouvelles fiches')); }
+    if (c.ret) { morceaux.push(plur(c.ret, 'retrait', 'retraits')); }
+    if (c.chg) { morceaux.push(plur(c.chg, 'changement du balayage', 'changements du balayage')); }
+    var h = '<div class="note warn" id="blocPanneau"><span><strong>Valider tout ce qui est affiché : ' + c.total + ' proposition' + (c.total > 1 ? 's' : '') + '</strong> (' + esc(morceaux.join(', ')) + ').<br>' +
+      'En cliquant sur « Oui », vous confirmez que les sources de chacune ont été vérifiées : par les assistants, par Claude et par vous. Elles passent en « à publier ». <strong>Rien n\'est public avant « Enregistrer »</strong>, et « Changer d\'avis » reste possible sur chaque carte.';
+    if (c.nvSources) { h += '<br>' + plur(c.nvSources, 'nouvelle source sera ajoutée', 'nouvelles sources seront ajoutées') + ' au registre des adresses avec ces fiches.'; }
+    if (c.debord) { h += '<br>' + plur(c.debord, 'fiche attend', 'fiches attendent') + ' le prochain enregistrement (limite de ' + FC_LOT + ' fiches à la fois).'; }
+    if (c.reste.length) {
+      h += '<br><strong>' + plur(c.reste.length, 'proposition reste', 'propositions restent') + ' pour vous</strong> (elles ne sont pas touchées) :<ul style="margin:.3rem 0 .3rem 1.2rem">' + c.reste.slice(0, 8).map(function (x) { return '<li>' + esc(String(x.titre).slice(0, 80)) + ' : ' + esc(String(x.raison).slice(0, 140)) + '</li>'; }).join('') + (c.reste.length > 8 ? '<li>et ' + (c.reste.length - 8) + ' autre' + (c.reste.length - 8 > 1 ? 's' : '') + '</li>' : '') + '</ul>';
+    }
+    return h + '</span></div><div class="btn-rangee"><button class="btn primaire" type="button" id="blocOk"' + (c.total ? '' : ' disabled') + '>Oui, valider ces ' + c.total + '</button> <button class="btn" type="button" id="blocAnnuler">Non, annuler</button></div>';
+  }
+  function blocAppliquer() {
+    var c = blocCalcul(), n = 0;
+    c.chg_.forEach(function (id) { chgV(id).sourceOk = true; chg.attente[id] = 'valider'; n++; });
+    c.fc.forEach(function (id) {
+      var l = fcLigne(id); if (!l) { return; }
+      fc.src[id] = true; fc.attente[id] = 'valider'; n++;
+      if (l.genre === 'maj' && !l.relue) { fc.redater[id] = true; }
+      appeler('/api/fichessas/prev', { id: id, prev: true }).then(function (r) { if (r && r.ok) { l.prev = r.prev; } });
+    });
+    blocOuvert = false;
+    $d('chgResultat').innerHTML = note('ok', '<strong>' + n + ' proposition' + (n > 1 ? 's' : '') + ' rangée' + (n > 1 ? 's' : '') + ' en « à publier ».</strong> ' + (c.reste.length ? c.reste.length + ' reste' + (c.reste.length > 1 ? 'nt' : '') + ' à regarder une par une. ' : '') + 'Relisez au besoin, puis cliquez sur « Enregistrer » en bas de la fenêtre.');
+    chgRendre();
+  }
+  // Écarter plusieurs propositions avec UNE seule raison (consigne 707) : Denis clique « Écarter » sur chaque carte, puis donne la raison d'un coup à toutes celles qui n'en ont pas encore.
+  function ecartSansRaison() {
+    var r = [];
+    Object.keys(chg.attente).forEach(function (id) { if (chg.attente[id] === 'ecarter' && !(chg.ecart[id] || {}).m) { r.push(['c', id]); } });
+    Object.keys(fc.attente).forEach(function (id) { var l = fcLigne(id); if (fc.attente[id] === 'ecarter' && l && l.genre !== 'brut' && !(fc.ecart[id] || {}).m) { r.push(['f', id]); } });
+    return r;
+  }
   function fcRevision(l) { return String(fc.rev[l.id] !== undefined ? fc.rev[l.id] : (l.revision || '')).trim(); }
   function fcBloquages(l) {
     if (l.genre === 'brut') { return ['Une information brute ne se publie pas : préparez-en une fiche, ou écartez-la']; }
@@ -12386,7 +11793,7 @@
     var prevAff = liste.filter(function (l) { return chgPrev(l) && !chgBloquages(l).length && !chg.attente[l.id]; });
     var prevFc = lf.filter(function (l) { return l.genre !== 'brut' && fcPrev(l) && !fcBloquages(l).length && !fc.attente[l.id]; });
     var nbPrevAff = prevAff.length + prevFc.length;
-    if (!ec) { h += '<div class="btn-rangee"><button class="btn petit" type="button" id="chgPrevTous"' + (nbPrevAff ? '' : ' disabled') + '>C\'est bon pour les ' + nbPrevAff + ' pré-vérifié' + (nbPrevAff > 1 ? 's' : '') + ' affiché' + (nbPrevAff > 1 ? 's' : '') + '</button>' + (function () { var lt = fcLotTexte(); return lf.some(function (x) { return x.genre === 'maj'; }) ? ' <button class="btn primaire petit" type="button" id="fcLotMaj"' + (lt.n ? '' : ' disabled') + '>' + esc(lt.texte) + '</button>' : ''; })() + ' <span class="mini">Rien n\'est public avant « Enregistrer ». Les mises à jour se valident par lots de ' + FC_LOT + ' au plus (redatées : la fiche a été relue en entier) ; les nouvelles fiches, une par une.</span></div>'; }
+    if (!ec) { h += '<div class="btn-rangee"><button class="btn petit" type="button" id="chgPrevTous"' + (nbPrevAff ? '' : ' disabled') + '>C\'est bon pour les ' + nbPrevAff + ' pré-vérifié' + (nbPrevAff > 1 ? 's' : '') + ' affiché' + (nbPrevAff > 1 ? 's' : '') + '</button>' + (function () { var lt = fcLotTexte(); return lf.some(function (x) { return x.genre === 'maj'; }) ? ' <button class="btn primaire petit" type="button" id="fcLotMaj"' + (lt.n ? '' : ' disabled') + '>' + esc(lt.texte) + '</button>' : ''; })() + ' <span class="mini">Rien n\'est public avant « Enregistrer ». Les mises à jour se valident par lots de ' + FC_LOT + ' au plus (redatées : la fiche a été relue en entier).</span></div>' + (function () { var bc = blocCalcul(), sr = ecartSansRaison(); return '<div class="btn-rangee"><button class="btn primaire petit" type="button" id="blocOuvrir"' + (bc.total ? '' : ' disabled') + '>Tout valider d\'un coup : ' + bc.total + ' proposition' + (bc.total > 1 ? 's' : '') + ' affichée' + (bc.total > 1 ? 's' : '') + '</button> <span class="mini">Quand tout a été vérifié par les assistants, par Claude et par vous : un clic confirme les sources de ce que l\'écran montre (suivez le filtre « Ce que je veux voir »). Les propositions douteuses restent pour vous.</span></div>' + (blocOuvert ? blocPanneauHtml(bc) : '') + (sr.length > 1 ? '<div class="zone-ecart"><strong>' + sr.length + ' propositions écartées sans raison : même raison pour toutes ?</strong><div class="btn-rangee">' + ECART_MOTIFS.filter(function (m) { return m[0] !== 'autre'; }).map(function (m) { return '<button class="btn petit" type="button" data-ecart-tous="' + m[0] + '">' + m[1] + '</button>'; }).join(' ') + '</div></div>' : ''); })(); }
     h += '</div>' + (ec ? '' : legendeH);
     if (ec) { h += ecarteesHtml(); }
     else {
@@ -12867,15 +12274,22 @@
     var pg = t.getAttribute('data-chg-page'); if (pg !== null) { chg.page += +pg; chgRendre(); $d('chgFenetre').scrollTop = 0; return; }
     if (t.id === 'fcLotMaj') { var placeL = FC_LOT - fcNbValidees(); fcLotCandidates().slice(0, Math.max(0, placeL)).forEach(function (l) { fc.attente[l.id] = 'valider'; fc.redater[l.id] = true; }); chgRendre(); return; }
     if (t.id === 'chgPrevTous') { chgFiltrees().forEach(function (l) { if (chgPrev(l) && !chgBloquages(l).length && !chg.attente[l.id]) { chg.attente[l.id] = 'valider'; } }); var placeP = FC_LOT - fcNbValidees(); fcFiltrees().forEach(function (l) { if (placeP > 0 && l.genre !== 'brut' && fcPrev(l) && !fcBloquages(l).length && !fc.attente[l.id]) { fc.attente[l.id] = 'valider'; placeP--; } }); chgRendre(); return; }
+    if (t.id === 'blocOuvrir') { blocOuvert = true; chgRendre(); var pz = $d('blocPanneau'); if (pz && pz.scrollIntoView) { pz.scrollIntoView({ block: 'center' }); } return; }
+    if (t.id === 'blocAnnuler') { blocOuvert = false; chgRendre(); return; }
+    if (t.id === 'blocOk') { blocAppliquer(); return; }
+    var eTous = t.getAttribute('data-ecart-tous');
+    if (eTous) { ecartSansRaison().forEach(function (q) { (q[0] === 'c' ? chg.ecart : fc.ecart)[q[1]] = { m: eTous, p: '' }; }); $d('chgResultat').innerHTML = ''; chgRendre(); return; }
     if (t.id === 'chgToutAfficher') { chg.filtre = ''; chg.dom = ''; chg.q = ''; chg.page = 0; chgRendre(); return; }
     if (t.id === 'chgEnregistrer') { chgEnregistrer(); return; }
     if (t.id === 'chgToutAnnuler') { chg.attente = {}; fc.attente = {}; chg.ecart = {}; fc.ecart = {}; $d('chgResultat').innerHTML = ''; chgRendre(); return; }
     if (t.id === 'chgAnnulerPub') { appeler('/api/annuler', {}).then(function (r) { $d('chgResultat').innerHTML = r.ok ? note('ok', 'Dernière publication annulée (enregistrement ' + esc(r.commit) + ').') : note('warn', esc(r.erreur || 'Annulation impossible.')); chgCharger(); }); }
   });
-  // Le balayage ne publie plus tout le fichier d'un coup : « Verser les changements dans le sas » (ex-« Télécharger le digest ») verse chaque changement dans le sas, a verifier un par un.
-  window.telechargerBalayage = function (btn) {
-    var b = _balayage, mois = b.moisFin || balInfoCourant().moisFin, lignes = [];
-    b.domaines.forEach(function (d) {
+  // Le balayage ne publie pas tout d'un coup : « Verser les changements dans le sas » verse chaque changement lu dans le sas des changements, à vérifier un par un (rien n'est public).
+  // Une seule fonction, appelée par les cartes de balayage de l'onglet « Travailler avec Claude » (consigne 699, reprise de l'ancien bouton de l'écran du balayage).
+  // retour(texte, ok) reçoit le compte rendu en français ; la fonction ne fait aucune alerte.
+  window.balVerserDansSas = function (domaines, periode, moisFin, retour) {
+    var lignes = [];
+    domaines.forEach(function (d) {
       d.items.forEach(function (it) {
         if (balEstVide(it)) { return; }
         var ev = String(it.en_vigueur || '').trim(), nature = String(it.type || '').trim() + (/\d{4}-\d{2}-\d{2}/.test(it.publie_le || '') ? (it.type ? ', ' : '') + 'publié le ' + it.publie_le : '');
@@ -12883,15 +12297,16 @@
         else if (/^(venir|prévu|attendu)/i.test(ev) && /\d{4}-\d{2}-\d{2}/.test(ev)) { ev = 'prévu ' + /\d{4}-\d{2}-\d{2}/.exec(ev)[0]; }
         else if (!/^\d{4}-\d{2}-\d{2}$/.test(ev)) { if (ev) { nature += ', en vigueur : ' + ev; } ev = ''; }
         var sp = String(it.source || '').split('|').map(function (x) { return x.trim(); });
-        lignes.push({ mois: mois, periode: b.periode, domaine: d.nom, intitule: it.intitule, nature: nature, en_vigueur: ev, concerne: it.concerne || '', ce_qui_change: it.ce_qui_change || '', source_titre: sp[1] || sp[0] || '', source_url: (typeof sourceUrl === 'function' ? sourceUrl(it.source) : '') || '', origine: 'balayage' });
+        lignes.push({ mois: moisFin, periode: periode, domaine: d.nom, intitule: it.intitule, nature: nature, en_vigueur: ev, concerne: it.concerne || '', ce_qui_change: it.ce_qui_change || '', source_titre: sp[1] || sp[0] || '', source_url: (typeof sourceUrl === 'function' ? sourceUrl(it.source) : '') || '', origine: 'balayage' });
       });
     });
-    if (!lignes.length) { window.alert('Rien à verser dans le sas : lisez d\'abord la réponse du balayage.'); return; }
-    if (btn) { btn.disabled = true; }
+    if (!lignes.length) { retour('Rien à verser dans le sas : cette réponse ne contient aucun changement lu.', false); return; }
     appeler('/api/publier', { fichiers: [{ type: 'changements', actions: [{ op: 'importer', lignes: lignes }] }] }).then(function (r) {
-      if (btn) { btn.disabled = false; }
-      if (r.ok) { var rc = r.resumeChangements || {}; window.alert((rc.importes || 0) + ' changement(s) versé(s) dans le sas (' + (rc.ignores || 0) + ' déjà présent(s)). Rien n\'est public : ouvrez « 6. Les changements du trimestre » dans le Dépôt pour les vérifier un par un.' + ((rc.ecartes || []).length ? '\n\nIgnoré parce que vous l\'aviez déjà écarté (voir « Écartées ») :\n- ' + rc.ecartes.map(function (x) { return x.titre + ' (écarté le ' + dateFr(x.ecarte_le) + ')'; }).join('\n- ') : '')); chgCharger(); setTimeout(majRendreBadge, 600); }
-      else { window.alert('Impossible de verser dans le sas : ' + (r.erreur || 'erreur inconnue')); }
+      if (r && r.ok) {
+        var rc = r.resumeChangements || {};
+        chgCharger(); setTimeout(majRendreBadge, 600);
+        retour((rc.importes || 0) + ' changement(s) versé(s) dans le sas (' + (rc.ignores || 0) + ' déjà présent(s)). Rien n\'est public : ouvrez « 6. Les changements du trimestre » dans le Dépôt pour les vérifier un par un.' + ((rc.ecartes || []).length ? ' Ignoré parce que vous l\'aviez déjà écarté (voir « Écartées ») : ' + rc.ecartes.map(function (x) { return x.titre + ' (écarté le ' + dateFr(x.ecarte_le) + ')'; }).join(' ; ') + '.' : ''), true);
+      } else { retour('Impossible de verser dans le sas : ' + ((r && r.erreur) || 'erreur inconnue'), false); }
     });
   };
   /* ---------- 9. Le Lexique : la liste des mots lue dans le depot, modifier un mot (avant et apres), « Ma liste » des mots a proposer ---------- */
@@ -14087,7 +13502,7 @@
   var JETON = meta ? meta.getAttribute('content') : '';
   var AVEC_SERVEUR = !!meta && /^https?:$/.test(location.protocol);
   var CLE = 'veille_travailler_claude';
-  var _tc = { liste: [], rep: {}, etat: {}, dossier: '', prop: {}, propDossier: '', meta: {}, reportees: 0 };
+  var _tc = { liste: [], rep: {}, etat: {}, dossier: '', prop: {}, propDossier: '', meta: {}, reportees: 0, rayonsDemandes: {} };
 
   function jourLocal() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function appelerTc(chemin, corps) {
@@ -14178,9 +13593,9 @@
   function semFormatLibre(id) { return id === 'hebdo' || /^balayage-/.test(id); }
   function semSquelette(card) {
     card = card || 'hebdo'; var suf = semSuf(card);
-    var bt = function (auteur, primaire) { return '<button class="btn' + (primaire ? ' primaire' : '') + '" type="button" data-sem="ajouter" data-card="' + card + '" data-auteur="' + auteur + '">' + (primaire ? 'Ajouter la réponse de ' + auteur : 'Ajouter un autre texte') + '</button>'; };
+    var bt = function (auteur, primaire) { return '<button class="btn' + (primaire ? ' primaire' : '') + '" type="button" data-sem="ajouter" data-card="' + card + '" data-auteur="' + auteur + '">' + (primaire ? 'Ajouter la réponse de ' + auteur : 'Ajouter la réponse d’un autre assistant') + '</button>'; };
     return '<div class="tc-sem-bloc"><strong>Réponses reçues (<span id="sem_nb' + suf + '">0</span>)</strong>'
-      + '<p class="sous-titre" style="margin:.2rem 0 .4rem">Ajoutez autant de réponses que vous voulez, de ChatGPT comme de Perplexity, plusieurs de chaque si besoin : chacune est gardée telle quelle, l’une à côté de l’autre. Si l’assistant demande « Voulez-vous la suite ? », répondez oui, puis ajoutez sa suite avec le même bouton. Rien n’est remplacé.' + (semFormatLibre(card) ? ' Rien n’est refusé parce que le format n’est pas le bon.' : ' Une réponse qui ne contient pas le bloc demandé est signalée : un message de relance est alors proposé.') + '</p>'
+      + '<p class="sous-titre" style="margin:.2rem 0 .4rem">Ajoutez autant de réponses que vous voulez, de ChatGPT, de Perplexity et, si vous l’utilisez, d’un autre assistant (Gemini, Mistral, Copilot...) : chacune est gardée telle quelle, l’une à côté de l’autre, et Claude les compare. Si l’assistant demande « Voulez-vous la suite ? », répondez oui, puis ajoutez sa suite avec le même bouton. Rien n’est remplacé.' + (semFormatLibre(card) ? ' Rien n’est refusé parce que le format n’est pas le bon.' : ' Une réponse qui ne contient pas le bloc demandé est signalée : un message de relance est alors proposé.') + '</p>'
       + '<div id="sem_liste' + suf + '"></div>'
       + '<div class="btn-rangee">' + bt('ChatGPT', true) + bt('Perplexity', true) + bt('un autre assistant', false) + '</div>'
       + '<div id="sem_zone' + suf + '" style="display:none"><div class="sous-titre" id="sem_zone_titre' + suf + '"></div><textarea id="sem_zone_texte' + suf + '" placeholder="Collez ici la réponse, telle quelle (Ctrl+V)."></textarea>'
@@ -14202,9 +13617,9 @@
     $t('sem_nb' + suf).textContent = sections.length;
     // Les boutons « Ajouter la réponse de ... » passent au vert une fois la réponse ajoutée (et restent utilisables : une suite, une autre réponse).
     Array.prototype.forEach.call(document.querySelectorAll('[data-sem="ajouter"][data-auteur][data-card="' + card + '"]'), function (bt) {
-      var qui = bt.getAttribute('data-auteur'), primaire = qui === 'ChatGPT' || qui === 'Perplexity', nb = sections.filter(function (s) { return s.auteur === qui; }).length, deja = nb > 0;
-      var lib = !primaire ? 'Ajouter un autre texte' : deja ? '✔ ' + plur(nb, 'réponse', 'réponses') + ' de ' + qui + ' (en ajouter une autre ou la suite)' : 'Ajouter la réponse de ' + qui;
-      bt.setAttribute('data-l', lib); bt.textContent = lib; bt.classList.toggle('fait-ok', primaire && deja);
+      var qui = bt.getAttribute('data-auteur'), primaire = qui === 'ChatGPT' || qui === 'Perplexity', nb = sections.filter(function (s) { return s.auteur === qui; }).length, deja = nb > 0, nomLong = primaire ? qui : 'un autre assistant';
+      var lib = deja ? '✔ ' + plur(nb, 'réponse', 'réponses') + (primaire ? ' de ' : ' d’') + nomLong + ' (en ajouter une autre ou la suite)' : 'Ajouter la réponse ' + (primaire ? 'de ' : 'd’') + nomLong;
+      bt.setAttribute('data-l', lib); bt.textContent = lib; bt.classList.toggle('fait-ok', deja);
     });
     zone.innerHTML = sections.map(function (s, i) {
       var estMain = semEstMain(s.auteur), l = semLire(s.texte);
@@ -14305,9 +13720,9 @@
   // La liste : toujours construite par les mêmes fonctions que les cartes de l'outil (une seule source pour chaque prompt).
   function construireListe() {
     var l = [], i;
-    assemblerVeilleRapide();
+    var texteHebdo = assemblerVeilleRapide();
     l.push({ id: 'hebdo', categorie: 'Chaque semaine', rubrique: 'Fiches de tous les rayons (veille rapide)', titre: 'La veille de la semaine',
-      fait: 'Cherche sur Légifrance et service-public.fr ce qui est paru ' + phraseDepuisJours(7) + ' (minima sociaux, aides à l\'emploi et à la formation, chômage).', texte: $t('promptVeilleHebdo').textContent });
+      fait: 'Cherche sur Légifrance et service-public.fr ce qui est paru ' + phraseDepuisJours(7) + ' (minima sociaux, aides à l\'emploi et à la formation, chômage).', texte: texteHebdo });
     assemblerBalayage();
     var periode = balInfoCourant().periode;
     _balMsgs.forEach(function (m, k) {
@@ -14321,7 +13736,7 @@
       try { if (idPrompt) { assembler(); def.texte = $t(idPrompt).textContent; } else { def.texte = assembler(); } } catch (e) { def.texte = ''; }
       if (def.texte) { l.push(def); }
     };
-    var rayons = Object.keys(RAYONS).filter(function (r) { return _base.length && fichesDuRayon(r).length && rayonDu(r); })
+    var rayons = Object.keys(RAYONS).filter(function (r) { return _base.length && fichesDuRayon(r).length && (rayonDu(r) || _tc.rayonsDemandes[r]); })
       .sort(function (a, b) { return (dateControleRayon(a) || '') < (dateControleRayon(b) || '') ? -1 : 1; });
     rayons.forEach(function (r) {
       var f = fichesDuRayon(r), d = dateControleRayon(r);
@@ -14664,7 +14079,21 @@
       + '</span></div>'
       + (tm ? '' : '<div class="btn-rangee"><button class="btn primaire" type="button" data-tc="termine" data-id="' + id + '">Terminé : j’ai fini ' + lib + '</button></div>');
   }
-  function majTermine(id) { var z = $t('tt_' + id); if (z) { z.innerHTML = htmlTermine(id); } }
+  // Le mois en un seul geste (consigne 708, Denis, 03/12/2026) : dix messages = dix boutons « Terminé », et un seul message resté sans réponse empêchait le mois d'être marqué fait.
+  // « Terminé : j'ai fini le mois » termine d'un coup tous les messages qui ont une réponse utilisable et marque le mois fait ; les messages sans réponse sont simplement nommés. Une réponse coupée ou inutilisable bloque, avec le numéro du message.
+  function moisCartes() { return _tc.liste.filter(function (y) { return /^balayage-/.test(y.id); }); }
+  function moisAvecReponse() { return moisCartes().filter(function (y) { return (_tc.rep[y.id] || '').trim(); }); }
+  function moisNumero(y) { return y.id.replace('balayage-', ''); }
+  function htmlTermineMois() {
+    var avec = moisAvecReponse(), sans = moisCartes().filter(function (y) { return avec.indexOf(y) < 0; }), fini = avec.length && avec.every(function (y) { return estTermine(y.id); });
+    var nomSans = sans.length ? ' Sans réponse : message' + (sans.length > 1 ? 's ' : ' ') + sans.map(moisNumero).join(', ') + ' (ils restent comme ils sont : rien n’est perdu).' : '';
+    if (!avec.length) { return '<div class="note"><span>&#128204;</span><span>Aucune réponse du mois pour le moment. Quand vous avez ajouté les réponses des messages que vous vouliez traiter, un seul bouton termine le mois.</span></div>'; }
+    if (fini) { return '<div class="note ok"><span>&#9989;</span><span><strong>Le mois est terminé.</strong> ' + avec.length + ' message' + (avec.length > 1 ? 's' : '') + ' avec réponse.' + echap(nomSans) + ' Ajouter ou effacer une réponse rouvre le message concerné.</span></div>'; }
+    return '<div class="note"><span>&#128204;</span><span><strong>Pas encore terminé.</strong> ' + avec.length + ' message' + (avec.length > 1 ? 's ont' : ' a') + ' une réponse sur ' + moisCartes().length + '.' + echap(nomSans) + ' Quand vous avez fini avec les assistants et donné la suite à Claude, un clic termine tout le mois d’un coup.</span></div>'
+      + '<div class="btn-rangee"><button class="btn primaire" type="button" data-tc="termine-mois" data-id="' + moisCartes()[0].id + '">Terminé : j’ai fini le mois</button></div>';
+  }
+  function majTermineMois() { var z = $t('tt_mois'); if (z) { z.innerHTML = htmlTermineMois(); } }
+  function majTermine(id) { var z = $t('tt_' + id); if (z) { z.innerHTML = htmlTermine(id); } if (/^balayage-/.test(id)) { majTermineMois(); } }
   // ---------- Lecture par l'outil de la réponse enregistrée d'une carte (consigne 699, audit zéro régression du 03/12/2026) ----------
   // Ce que faisaient les anciens écrans « Coller ici et lire », avec le MÊME code (lireVeilleRapide, lireControle, balCalculerCouverture, coherenceBalayage, preuveBlocLot) : une seule règle, jamais deux versions.
   // Elle ne fait que LIRE : aucune date de passage n'est écrite ici (seul « Terminé » le fait), rien n'est publié.
@@ -14679,7 +14108,8 @@
     var h = !domaines.length
       ? '<div class="note"><span>&#8505;&#65039;</span><span>Aucun changement lu dans cette réponse. La couverture ci-dessous dit ce qui a été cherché.</span></div>'
       : '<div class="note ok"><span>&#9989;</span><span>' + domaines.length + ' domaine(s), ' + nItems + ' changement(s)' + (nVides ? ' (' + nVides + ' domaine(s) « rien de neuf »)' : '') + '.</span></div>'
-        + coherenceHtml(coherenceBalayage(domaines), 'bal') + preuveBlocLot('tc-' + id, lots, relire, sans);
+        + coherenceHtml(coherenceBalayage(domaines), 'bal') + preuveBlocLot('tc-' + id, lots, relire, sans)
+        + (nItems ? '<div class="btn-rangee"><button class="btn primaire" type="button" data-tc="verser-sas" data-id="' + id + '">Verser les changements dans le sas (à vérifier un par un)</button></div><div class="tl-verse"></div>' : '');
     h += '<div class="note"><span>&#128269;</span><span><strong>Couverture du balayage</strong> (ce que l’assistant dit avoir cherché)</span></div>'
       + calc.lignes.map(function (l) { return '<div style="margin:.15rem 0">' + l.icone + ' <strong>' + echap(l.nom) + '</strong> : ' + l.txt + '</div>'; }).join('');
     msg.innerHTML = h;
@@ -14799,11 +14229,12 @@
         + (x.id === 'hebdo' ? semSquelettesSites() : '');
       if (x.id === dernierBal) {
         h += '<div class="tc-carte" id="tc_prop-balayage"><div class="tc-tete"><strong>Ce qui a changé ce mois-ci : le tri de Claude</strong></div>'
-          + '<p class="sous-titre" style="margin:.3rem 0">Claude lit les réponses des ' + _tc.liste.filter(function (y) { return /^balayage-/.test(y.id); }).length + ' messages (ChatGPT et Perplexity côte à côte), les compare à nos fiches publiées, et dépose ici les changements officiels datés. Les fiches à mettre à jour, à retirer ou à créer apparaissent sous la carte de chaque message. Vous versez dans le sas, puis vous validez une par une.</p><div class="tc-prop" id="tp_balayage"></div></div>';
+          + '<p class="sous-titre" style="margin:.3rem 0">Claude lit les réponses des ' + _tc.liste.filter(function (y) { return /^balayage-/.test(y.id); }).length + ' messages (ChatGPT et Perplexity côte à côte), les compare à nos fiches publiées, et dépose ici les changements officiels datés. Les fiches à mettre à jour, à retirer ou à créer apparaissent sous la carte de chaque message. Vous versez dans le sas, puis vous validez une par une.</p><div class="tc-prop" id="tp_balayage"></div><div class="tc-termine" id="tt_mois"></div></div>';
       }
     });
     $t('tcListe').innerHTML = h;
     _tc.liste.forEach(function (x) { majCarte(x.id); });
+    majTermineMois();
     rendrePropositions();
     scrollerVersCarte();
     rafraichirAFaire();
@@ -14857,7 +14288,7 @@
       + (n + 1) + ". Tri : pour chaque sujet, tranche et dis-moi en une ligne par sujet : DÉJÀ COUVERTE (rien à faire) ; MISE À JOUR (information changée ou plus récente, précision manquante, source supplémentaire ou meilleure : dépose seulement ce qui change, avec la preuve) ; COMPLÉMENT (un fait qui manque à une fiche existante : ajoute-le à cette fiche, jamais dans une nouvelle) ; RETRAIT ou correction (fiche obsolète, plus à jour ou devenue fausse) ; NOUVELLE (aucune fiche publiée ne couvre le sujet : range-la dans le rayon du sujet). Jamais deux fiches qui disent la même chose : si une nouvelle fiche reprend des passages d'une fiche existante, retire-les d'un des deux côtés et renvoie vers l'autre. Ne dégrade jamais une fiche publiée plus précise ou plus récente que la réponse.\n"
       + (n + 2) + ". Qualité rédactionnelle, que je veux certaine : français impeccable avec accents, ton simple et rassurant pour des personnes peu à l'aise avec l'informatique, jamais de tiret cadratin, jamais le mot « IA », jamais de diagnostic sur la personne. Pour chaque fiche, une preuve (adresse, date, passage recopié). Une information qui n'a qu'une seule source reste « à vérifier ».\n"
       + (n + 3) + ". Sources et liens, OBLIGATOIRE : chaque fiche, mise à jour ou retrait que tu déposes donne l'adresse (https) de CHAQUE page qui la justifie, avec la date de la page et un passage recopié. Une page que j'ai ouverte et copiée moi-même (section « texte copié à la main sur <site> », ou capture d'écran) compte comme lue : cite son adresse et la date de la page. Une page que tu n'as pas pu ouvrir toi-même mais qu'un assistant ou moi avons lue reste citée avec son adresse, en disant qui l'a lue. Toute source nouvelle va dans le bloc [SOURCES] (identifiant | titre | adresse). Jamais une information sans lien.\n"
-      + (n + 4) + ". Vérifications bornées : tu as le droit d'ouvrir toi-même des pages, SEULEMENT dans ces cas : une information vue par un seul assistant ; une preuve faible (page d'accueil ou de liste au lieu de l'article) ; deux réponses qui se contredisent ; une date ou un montant « à vérifier » ; un site que personne n'a pu lire. Ouvre alors seulement la page concernée (celle qui est citée, ou la page officielle du sujet), cite l'adresse réellement lue et le passage recopié ; si tu n'y arrives pas, dis-le et laisse l'information « à vérifier ». Hors de ces cas, aucune recherche : tu ne fais pas de recherche large.\n"
+      + (n + 4) + ". Vérifications bornées : tu as le droit d'ouvrir toi-même des pages, SEULEMENT dans ces cas : une information vue par un seul assistant ; une preuve faible (page d'accueil ou de liste au lieu de l'article) ; deux réponses qui ne disent pas la même chose (date, montant, existence d'un dispositif, source) ; une date ou un montant « à vérifier » ; un site que personne n'a pu lire. Ouvre alors seulement la page concernée (celle qui est citée, ou la page officielle du sujet), cite l'adresse réellement lue et le passage recopié ; si tu n'y arrives pas, dis-le et laisse l'information « à vérifier ». Hors de ces cas, aucune recherche : tu ne fais pas de recherche large. Écarts entre assistants : quand ChatGPT, Perplexity ou un autre assistant ne disent pas la même chose sur un point notable, ne choisis pas au hasard et ne dépose pas le point comme sûr : ouvre la page officielle, puis donne-moi dans ta réponse finale, pour chaque écart, ce que dit chaque assistant, ce que dit la page lue (adresse et passage recopié) et laquelle est la plus juste ; sans page lue, laisse « à vérifier ».\n"
       + (n + 5) + ". Pistes de sites : si un site qui n'est pas dans nos sources touche nos sujets (aides, emploi, formation, droits, logement, santé, justice) et pourrait compléter une fiche ou en justifier une nouvelle, donne-moi dans ta réponse finale une liste « À aller chercher par vous » : l'adresse, ce qu'il faut y copier, la fiche concernée ou à créer, et pourquoi. Je l'ouvrirai et je te donnerai le texte copié.\n";
   }
   // Ce que Claude doit savoir des textes copiés à la main et des sites que personne n'a lus, pour une carte.
@@ -14977,12 +14408,19 @@
   function scrollerVersCarte() {
     var a = _tc.aOuvrir; if (!a) { return; }
     var id = carteDeTache(a.tache, a.arg), el = id ? $t('tc_' + id) : null;
-    if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); _tc.aOuvrir = null; }
+    if (el && el.scrollIntoView) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' }); _tc.aOuvrir = null;
+      // Un texte à ajouter à la carte (par exemple une vérification collée dans « Faire vérifier un changement ») : il rejoint les réponses de la carte, comme s'il avait été collé ici.
+      if (a.texte && (_tc.rep[id] || '').indexOf(a.texte.trim()) === -1) { _tc.rep[id] = (_tc.rep[id] || '').trim() ? _tc.rep[id].trim() + String.fromCharCode(10, 10) + a.texte.trim() : a.texte.trim(); sauver(id); }
+    }
   }
   window.tcPeutOuvrir = function (tache, arg) { return !!CARTE_DE_TACHE[tache] || tache === 'mois' || (tache === 'rayon' && !!arg); };
-  window.tcOuvrirCarte = function (tache, arg) {
-    _tc.aOuvrir = { tache: tache, arg: arg || '' };
-    if (!document.body.classList.contains('vue-claude')) { window.tcBasculer(); }
+  window.tcOuvrirCarte = function (tache, arg, texte) {
+    _tc.aOuvrir = { tache: tache, arg: arg || '', texte: texte || '' };
+    var dejaOuvert = document.body.classList.contains('vue-claude');
+    // Un rayon qui n'est pas dû ce mois-ci n'a pas de carte : on lui en donne une pour cette fois (l'ancien écran permettait de revérifier n'importe quel rayon).
+    if (tache === 'rayon' && arg && !_tc.rayonsDemandes[arg] && !rayonDu(arg)) { _tc.rayonsDemandes[arg] = true; if (dejaOuvert) { charger(); } }
+    if (!dejaOuvert) { window.tcBasculer(); }
     setTimeout(scrollerVersCarte, 150); setTimeout(scrollerVersCarte, 900);
   };
   // Les petites pastilles d'étape de l'accueil : ce qui est reçu, ce qui manque, ce que Claude a déposé. Lit les réponses gardées par le navigateur (même si l'onglet n'est pas encore ouvert) et les propositions déjà chargées.
@@ -15034,6 +14472,8 @@
     b.innerHTML = 'Sas à valider' + (actif ? '<span class="notif-nb" aria-hidden="true">' + _sas.n + '</span>' : '');
     b.title = actif ? _sas.n + ' proposition' + (_sas.n > 1 ? 's attendent' : ' attend') + ' votre validation (' + _sas.nf + ' fiche' + (_sas.nf > 1 ? 's' : '') + ', ' + _sas.nc + ' changement' + (_sas.nc > 1 ? 's' : '') + ')' : (_sas.connu ? 'Le sas est vide : rien n’attend votre validation' : '');
     b.setAttribute('aria-label', actif ? 'Sas à valider : ' + _sas.n + ' en attente' : 'Sas à valider');
+    var nb = _sas.connu ? _sas.n : 0;
+    if (nb !== window._sasNb) { window._sasNb = nb; if (typeof rendreAccueilGuideBadges === 'function') { rendreAccueilGuideBadges(); } if (typeof rendreMenuCadreGuide === 'function') { rendreMenuCadreGuide(); } }
   }
   function compterSas(sansRendu) {
     if (!AVEC_SERVEUR) { majBoutonSas(); return Promise.resolve(); }
@@ -15245,6 +14685,16 @@
       var dr = x.noms ? balDomainesAReprendre(_tc.rep[id] || '', x.noms) : [];
       if (!dr.length) { flash(b, 'Tous les domaines sont couverts'); return; }
       copierTexteSur(balMessageReprise(dr).texte).then(function (ok) { flash(b, ok ? 'Copié : collez-le dans une nouvelle conversation' : 'Copie refusée'); });
+    } else if (act === 'verser-sas') {
+      // Même versement que l'ancien bouton de l'écran du balayage (fonction partagée) : chaque changement lu va dans le sas des changements, rien n'est public.
+      var tv = repFusionner(_tc.rep[id] || ''), domV = balParserDomaines(balBlocsDe(tv)), perV = /\[BALAYAGE\s*periode\s*:\s*([^\]]+)\]/i.exec(tv), infV = balInfoCourant();
+      var zV = b.parentNode.parentNode.querySelector('.tl-verse');
+      if (!AVEC_SERVEUR) { flash(b, 'Lancez l’outil avec le lanceur'); return; }
+      b.disabled = true;
+      window.balVerserDansSas(domV, perV ? perV[1].trim() : infV.periode, infV.moisFin, function (texte, ok) {
+        b.disabled = false;
+        if (zV) { zV.innerHTML = '<div class="note' + (ok ? ' ok' : ' warn') + '"><span>' + (ok ? '&#9989;' : '&#9888;&#65039;') + '</span><span>' + echap(texte) + '</span></div>'; }
+      });
     } else if (act === 'reprise-rayon') {
       var rr = id.slice(6), parIdR = ((chargerControle().rayons || {})[rr] || {}).parId || {}, manq = fichesDuRayon(rr).filter(function (q) { return !parIdR[q.id]; });
       if (!manq.length) { flash(b, 'Toutes les fiches sont dans le rapport'); return; }
@@ -15258,6 +14708,14 @@
     } else if (act === 'effacer') {
       if (!(_tc.rep[id] || '').trim() || !window.confirm('Effacer la réponse de « ' + x.titre + ' » ?')) { return; }
       _tc.rep[id] = ''; sauver(id);
+    } else if (act === 'termine-mois') {
+      var avM = moisAvecReponse();
+      if (!avM.length) { flash(b, 'Ajoutez d’abord une réponse'); return; }
+      var malM = avM.filter(function (y) { return !reponseTerminee(y.id); })[0];
+      if (malM) { flash(b, 'Message ' + moisNumero(malM) + ' : réponse coupée ou inutilisable, ajoutez la suite ou relancez'); return; }
+      var tmM = lireTermine(); avM.forEach(function (y) { tmM[y.id] = jourLocal(); }); ecrireTermine(tmM);
+      marquerTrimFait('balayage', balInfoCourant().moisFin);
+      avM.forEach(function (y) { majCarte(y.id); }); majTermineMois(); rafraichirAFaire();
     } else if (act === 'termine') {
       if (estTermine(id)) { return; }
       if (!reponseTerminee(id)) {

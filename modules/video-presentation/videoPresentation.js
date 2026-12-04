@@ -70,9 +70,9 @@
     'aide': { fichier: 'videos/gestes/aide.mp4', libelle: 'Voir comment fonctionne l’aide', duree: '18 s' },
     'deuxieme-regard': { fichier: 'videos/gestes/deuxieme-regard.mp4', libelle: 'Voir comment demander un deuxième regard', duree: '22 s' },
     'lexique-recherche': { fichier: 'videos/gestes/lexique.mp4', libelle: 'Voir comment chercher un mot', duree: '21 s' },
-    'chatgpt-demande': { fichier: 'videos/gestes/chatgpt-demande.mp4', libelle: 'Voir comment faire sur ChatGPT', duree: '33 s' },
-    'chatgpt-recherche-web': { fichier: 'videos/gestes/chatgpt-recherche-web.mp4', libelle: 'Voir comment activer la recherche web sur ChatGPT', duree: '25 s' },
-    'perplexity-demande': { fichier: 'videos/gestes/perplexity-demande.mp4', libelle: 'Voir comment faire sur Perplexity', duree: '31 s' },
+    'chatgpt-demande': { fichier: 'videos/gestes/chatgpt-demande.mp4', libelle: 'Voir comment faire sur ChatGPT', duree: '27 s' },
+    'chatgpt-recherche-web': { fichier: 'videos/gestes/chatgpt-recherche-web.mp4', libelle: 'Voir comment activer la recherche web sur ChatGPT', duree: '23 s' },
+    'perplexity-demande': { fichier: 'videos/gestes/perplexity-demande.mp4', libelle: 'Voir comment faire sur Perplexity', duree: '26 s' },
     'modele': { fichier: 'videos/gestes/modele.mp4', libelle: 'Voir comment choisir un modèle', duree: '24 s' },
     'mise-en-page': { fichier: 'videos/gestes/mise-en-page.mp4', libelle: 'Voir comment régler la mise en page', duree: '28 s' },
     'rubriques': { fichier: 'videos/gestes/rubriques.mp4', libelle: 'Voir comment choisir ses rubriques', duree: '25 s' },
@@ -80,7 +80,8 @@
     'projet': { fichier: 'videos/gestes/projet.mp4', libelle: 'Voir comment remplir cette page', duree: '28 s' },
     'chercher-accueil': { fichier: 'videos/gestes/chercher-accueil.mp4', libelle: 'Voir comment chercher depuis l’accueil', duree: '25 s' },
     'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'Voir comment fonctionnent les nouveautés et leurs filtres', duree: '44 s' },
-    'main-ctrl': { fichier: 'videos/gestes/main-ctrl.mp4', libelle: 'Voir comment copier et coller à la main', duree: '29 s' }
+    'main-ctrl': { fichier: 'videos/gestes/main-ctrl.mp4', libelle: 'Voir comment copier et coller à la main', duree: '29 s' },
+    'richesse-modeles': { fichier: 'videos/gestes/richesse-modeles.mp4', libelle: 'Voir la richesse des modèles de CV', duree: '64 s' }
   };
   var LIBELLE_PAR_DEFAUT = 'Voir la présentation en vidéo';
   var SOUS_PAR_DEFAUT = 'En images, avec des sous-titres.';

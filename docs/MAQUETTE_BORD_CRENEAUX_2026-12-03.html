@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche d'essai : bord en créneaux de la colonne</title>
+<style>
+  :root { --fond: #eef0f3; --texte: #1d2433; --carte: #fff; --filet: #cfd5de; --accent: #1f2b47; }
+  [data-theme="sombre"] { --fond: #14181f; --texte: #e7ebf2; --carte: #1d232d; --filet: #3a4352; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--fond); color: var(--texte); line-height: 1.45; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .intro { max-width: 820px; margin-bottom: 22px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; align-items: start; }
+  .carte { background: var(--carte); border: 1px solid var(--filet); border-radius: 10px; padding: 14px; }
+  .carte .reco-place { height: 30px; } .carte .reco { display: inline-block; font-size: 13px; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #1f6f43; color: #fff; margin-bottom: 6px; }
+  .papier { background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.28); line-height: 0; }
+  .papier svg { width: 100%; height: auto; display: block; }
+  .zoom { margin-top: 10px; border: 1px solid var(--filet); background: #fff; line-height: 0; overflow: hidden; border-radius: 4px; }
+  .zoom svg { width: 100%; height: auto; display: block; }
+  .legende { font-size: 14px; margin-top: 8px; }
+  .legende strong { display: block; }
+  .pour, .contre { font-size: 13px; margin: 4px 0 0; }
+  .note { margin-top: 24px; font-size: 14px; max-width: 820px; }
+  .rangee-outil { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 6px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Planche d'essai : le bord en créneaux de la colonne</h1>
+  <p class="intro">Même page, quatre versions du bord collé à la page. La page est dessinée à l'échelle (21 cm sur 29,7 cm) ; sous chaque page, un agrandissement du coin en haut à gauche. Le blanc que vous voyez dans les entailles est le blanc du papier. Cette planche est un dessin : rien n'est changé dans l'application.</p>
+  <div class="rangee-outil">
+    <span>Fond de la planche :</span>
+    <button type="button" id="btnClair" aria-pressed="true">Clair</button>
+    <button type="button" id="btnSombre" aria-pressed="false">Sombre</button>
+  </div>
+  <div class="grille" id="grille"></div>
+  <p class="note"><strong>Comment choisir.</strong> Regardez la page entière à distance, comme si elle était posée sur une table. Une version réussie se lit tout de suite comme un motif voulu, pas comme un bord abîmé. Dites-moi la lettre retenue (A, B1, B2 ou C) ; je ne touche à l'application qu'après votre choix.</p>
+</main>
+<script>
+(function () {
+  var L = 210, H = 297, COL = 80, CV = '#1f2b47';
+  function r(n) { return Math.round(n * 100) / 100; }
+  // Lignes de texte grises pour que la page ressemble à un CV (aucun vrai texte).
+  function texte() {
+    var s = '', i, y;
+    s += '<rect x="' + (COL + 12) + '" y="22" width="86" height="7" fill="#1f2b47"/>';
+    s += '<rect x="' + (COL + 12) + '" y="33" width="70" height="2.4" fill="#9aa3b4"/>';
+    s += '<rect x="' + (COL + 12) + '" y="38" width="60" height="2.4" fill="#9aa3b4"/>';
+    for (i = 0; i < 3; i++) {
+      y = 62 + i * 52;
+      s += '<rect x="' + (COL + 12) + '" y="' + y + '" width="40" height="2.6" fill="#1f2b47"/>';
+      s += '<rect x="' + (COL + 12) + '" y="' + (y + 6) + '" width="108" height="1.8" fill="#b9c0cd"/>';
+      s += '<rect x="' + (COL + 12) + '" y="' + (y + 10.5) + '" width="100" height="1.8" fill="#b9c0cd"/>';
+      s += '<rect x="' + (COL + 12) + '" y="' + (y + 15) + '" width="104" height="1.8" fill="#b9c0cd"/>';
+      s += '<rect x="' + (COL + 12) + '" y="' + (y + 19.5) + '" width="90" height="1.8" fill="#b9c0cd"/>';
+    }
+    // texte clair dans la colonne
+    s += '<circle cx="' + (COL / 2) + '" cy="44" r="14" fill="#dde2ec"/>';
+    s += '<rect x="14" y="68" width="52" height="3" fill="#fff"/>';
+    for (i = 0; i < 9; i++) { s += '<rect x="14" y="' + (84 + i * 8) + '" width="' + (40 + (i * 7) % 20) + '" height="2" fill="#9ca8c2"/>'; }
+    return s;
+  }
+  // Colonne : chemin plein de la couleur, le bord gauche étant dessiné par la variante.
+  function colonne(variante) {
+    var fond = '', i, y0, y1, p;
+    if (variante === 'A') {
+      // actuel : 12 bandes de 24,75 mm, la première est une entaille de 2,6 mm
+      p = [];
+      for (i = 0; i < 12; i++) { var nv = (i % 2) ? 0 : 2.6; y0 = i * H / 12; y1 = (i + 1) * H / 12; p.push(r(nv) + ' ' + r(y0)); p.push(r(nv) + ' ' + r(y1)); }
+      fond = '<polygon points="' + p.join(' ') + ' ' + COL + ' ' + H + ' ' + COL + ' 0" fill="' + CV + '"/>';
+    } else if (variante === 'B1') {
+      // petites entailles carrées, régulières, jamais dans les coins : 2 mm de large, 5 mm de haut tous les 11 mm
+      fond = '<rect x="0" y="0" width="' + COL + '" height="' + H + '" fill="' + CV + '"/>';
+      for (y0 = 14; y0 + 5 < H - 12; y0 += 11) { fond += '<rect x="0" y="' + y0 + '" width="2" height="5" fill="#fff"/>'; }
+    } else if (variante === 'B2') {
+      // demi-ronds façon bord de timbre-poste : rayon 1,8 mm, tous les 8 mm, jamais dans les coins
+      fond = '<rect x="0" y="0" width="' + COL + '" height="' + H + '" fill="' + CV + '"/>';
+      for (y0 = 14; y0 < H - 10; y0 += 8) { fond += '<circle cx="0" cy="' + y0 + '" r="1.8" fill="#fff"/>'; }
+    } else {
+      // C : même motif que A (12 bandes), les entailles sont remplies d'une teinte claire de la couleur du CV
+      fond = '<rect x="0" y="0" width="' + COL + '" height="' + H + '" fill="' + CV + '"/>';
+      for (i = 0; i < 12; i += 2) { fond += '<rect x="0" y="' + r(i * H / 12) + '" width="2.6" height="' + r(H / 12) + '" fill="#aeb8d0"/>'; }
+    }
+    return fond;
+  }
+  function page(variante, zoom) {
+    var vb = zoom ? '0 0 34 44' : ('0 0 ' + L + ' ' + H);
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" role="img" aria-label="Page avec la version ' + variante + '">';
+    s += '<rect width="' + L + '" height="' + H + '" fill="#fff"/>';
+    s += colonne(variante) + texte();
+    return s + '</svg>';
+  }
+  var versions = [
+    { id: 'A', titre: 'A. Comme aujourd’hui', reco: '', legende: '12 grandes entailles de 2,6 mm, la première dans le coin en haut à gauche.', pour: 'Pour : aucun changement, aucun CV touché.', contre: 'Contre : peut passer pour un bord abîmé, surtout avec l’entaille du coin.' },
+    { id: 'B1', titre: 'B1. Petits créneaux réguliers', reco: '', legende: 'Entailles carrées de 2 mm sur 5 mm, tous les 11 mm, coins en couleur.', pour: 'Pour : motif régulier, plus net.', contre: 'Contre : un peu « tableau Excel » de près ; moins doux que le rond.' },
+    { id: 'B2', titre: 'B2. Bord de timbre-poste', reco: 'Ma recommandation', legende: 'Demi-ronds de 3,6 mm tous les 8 mm, coins en couleur.', pour: 'Pour : se lit tout de suite comme une perforation voulue.', contre: 'Contre : change l’allure (plus « carte postale » que « château »).' },
+    { id: 'C', titre: 'C. Entailles colorées', reco: '', legende: 'Même dessin que A, entailles remplies d’une teinte claire de la couleur.', pour: 'Pour : plus aucun blanc au bord de la page.', contre: 'Contre : autre dessin, et la teinte claire dépend de la couleur choisie.' }
+  ];
+  var g = document.getElementById('grille');
+  versions.forEach(function (v) {
+    var d = document.createElement('div'); d.className = 'carte';
+    d.innerHTML = '<div class="reco-place">' + (v.reco ? '<span class="reco">' + v.reco + '</span>' : '') + '</div>' + '<h2>' + v.titre + '</h2>' +
+      '<div class="papier">' + page(v.id, false) + '</div>' +
+      '<div class="zoom">' + page(v.id, true) + '</div>' +
+      '<div class="legende"><strong>' + v.legende + '</strong><p class="pour">' + v.pour + '</p><p class="contre">' + v.contre + '</p></div>';
+    g.appendChild(d);
+  });
+  function theme(sombre) {
+    document.documentElement.setAttribute('data-theme', sombre ? 'sombre' : 'clair');
+    document.getElementById('btnClair').setAttribute('aria-pressed', sombre ? 'false' : 'true');
+    document.getElementById('btnSombre').setAttribute('aria-pressed', sombre ? 'true' : 'false');
+  }
+  document.getElementById('btnClair').addEventListener('click', function () { theme(false); });
+  document.getElementById('btnSombre').addEventListener('click', function () { theme(true); });
+})();
+</script>
+</body>
+</html>
