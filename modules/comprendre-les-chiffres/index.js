@@ -1170,6 +1170,13 @@ function _comprendreLesChiffresRubriqueSalaires(D, etat) {
   var med = _comprendreLesChiffresFicheFrance(S, 'salaire_mediane');
   if (!moyFr || !med) { return ''; }
   var niveau = _comprendreLesChiffresNiveauCourant(), art = _comprendreLesChiffresLibelleNiveau(), terr = null;
+  // Sans territoire à comparer (France, Europe), les derniers chiffres nationaux ; sinon une seule année pour toute la rubrique (consigne 726).
+  if (niveau !== 'dep' && niveau !== 'na') {
+    S = _comprendreLesChiffresSalairesNationaux(S);
+    moyFr = _comprendreLesChiffresFicheFrance(S, 'salaire_net_mensuel');
+    med = _comprendreLesChiffresFicheFrance(S, 'salaire_mediane');
+    if (!moyFr || !med) { return ''; }
+  }
   if (niveau === 'dep') {
     terr = _comprendreLesChiffresFicheValeur(S, 'departements', COMPRENDRE_LES_CHIFFRES_DEP_NOMS[_comprendreLesChiffresTerritoireDuNiveau()] || '', 'salaire_net_mensuel');
   } else if (niveau === 'na') {
@@ -4203,6 +4210,7 @@ var COMPRENDRE_LES_CHIFFRES_SALAIRES_BLOC = {
 };
 var COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS = {
   salaires: 'salaires-insee.md',
+  salairesFrance: 'salaires-france-insee.md',
   niveauVie: 'niveau-de-vie-insee.md',
   europe: 'europe-eurostat.md',
   smicDares: 'smic-dares.md',
@@ -4354,7 +4362,7 @@ function _comprendreLesChiffresChargerFiches(cle) {
 }
 function _comprendreLesChiffresChargerFichesDuNiveau() {
   // « salaires » aussi à ce niveau : la rubrique « Salaire moyen et salaire médian » du bloc du Smic lit les chiffres nationaux.
-  var cles = (_comprendreLesChiffresNiveauCourant() === 'ue' ? ['europe', 'europeEconomie', 'salaires'] : ['salaires', 'niveauVie', 'portraitChiffres', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee', 'medecinsInsee', 'demandeursDares']).concat(['smicDares', 'pouvoirAchat']);
+  var cles = (_comprendreLesChiffresNiveauCourant() === 'ue' ? ['europe', 'europeEconomie', 'salaires', 'salairesFrance'] : ['salaires', 'salairesFrance', 'niveauVie', 'portraitChiffres', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee', 'medecinsInsee', 'demandeursDares']).concat(['smicDares', 'pouvoirAchat']);
   cles.forEach(_comprendreLesChiffresChargerFiches);
 }
 
@@ -4453,6 +4461,24 @@ var COMPRENDRE_LES_CHIFFRES_CSP = [
   { champ: 'salaire_cadres', nom: 'Cadres' }, { champ: 'salaire_intermediaires', nom: 'Professions intermédiaires' },
   { champ: 'salaire_employes', nom: 'Employés' }, { champ: 'salaire_ouvriers', nom: 'Ouvriers' }
 ];
+
+// ---------- La France seule peut être en avance sur les territoires (consigne 726, 06/12/2026) ----------
+// L'Insee publie la France en octobre, les départements et les régions plus tard. salaires-france-insee.md porte la dernière année nationale ;
+// salaires-insee.md garde l'année des territoires, avec SA ligne « France » : un territoire n'est jamais comparé à une France d'une autre année.
+function _comprendreLesChiffresSalairesAnnee(doc) {
+  var v = _comprendreLesChiffresFicheFrance(doc, 'salaire_net_mensuel');
+  var p = v && v.src && doc.periodes && doc.periodes[v.src.cle];
+  return p ? p.fin.an : 0;
+}
+// Le fichier à lire pour les chiffres de la France seule : le national s'il est plus récent, sinon celui des territoires.
+function _comprendreLesChiffresSalairesNationaux(S) {
+  var N = _comprendreLesChiffresFicheDoc('salairesFrance');
+  return (N && _comprendreLesChiffresSalairesAnnee(N) > _comprendreLesChiffresSalairesAnnee(S)) ? N : S;
+}
+function _comprendreLesChiffresSalairesEnAnnee(doc) {
+  var an = _comprendreLesChiffresSalairesAnnee(doc);
+  return an ? ' en ' + an : '';
+}
 
 // Le territoire lu face au plus haut, au plus bas et à la France : 4 lignes au plus.
 // o : { doc, groupe, champ, nom (territoire lu), libelleHaut, libelleBas, france (ligne), fmt }
@@ -4589,7 +4615,7 @@ function _comprendreLesChiffresSalaireCarteSexes(S, niveau, nom, art) {
 }
 
 // France : les salaires moyens par département (cinq plus hauts, cinq plus bas) et la liste complète.
-function _comprendreLesChiffresSalaireCarteExtremes(S) {
+function _comprendreLesChiffresSalaireCarteExtremes(S, anneeFranceSeule) {
   var cl = _comprendreLesChiffresFicheClassement(S, 'departements', 'salaire_net_mensuel'), france = _comprendreLesChiffresFicheFrance(S, 'salaire_net_mensuel');
   if (cl.length < 11 || !france) { return ''; }
   var fe = _comprendreLesChiffresFicheEuros, lf = _comprendreLesChiffresFicheLigne('France entière', france, fe, true);
@@ -4601,13 +4627,19 @@ function _comprendreLesChiffresSalaireCarteExtremes(S) {
     _comprendreLesChiffresVuesAssembler('sal-tous-departements', '', [{ lignes: tous }], null));
   return _comprendreLesChiffresFicheCarte({
     id: 'sal-extremes-fr', q: 'Où les salaires sont-ils les plus hauts et les plus bas ?',
-    grand: { texte: fe(france.n), src: france.src ? france.src.titre + ' : France' : '', unite: 'net par mois, moyenne de la France' },
+    grand: { texte: fe(france.n), src: france.src ? france.src.titre + ' : France' : '', unite: 'net par mois, moyenne de la France' + _comprendreLesChiffresSalairesEnAnnee(S) },
     groupes: [
       { titre: 'Les cinq départements les mieux payés', lignes: cl.slice(0, 5).map(ligne).concat([lf]).sort(function (a, b) { return b.n - a.n; }) },
       { titre: 'Les cinq départements les moins bien payés', lignes: cl.slice(-5).map(ligne).concat([lf]).sort(function (a, b) { return b.n - a.n; }) }
     ],
-    extra: extra, sources: [france.src]
+    extra: _comprendreLesChiffresSalaireNoteAnnees(S, anneeFranceSeule) + extra, sources: [france.src]
   });
+}
+// La phrase qui explique deux années différentes sur la même page ; rien quand tout est de la même année.
+function _comprendreLesChiffresSalaireNoteAnnees(S, anneeFranceSeule) {
+  var an = _comprendreLesChiffresSalairesAnnee(S);
+  if (!an || !anneeFranceSeule || anneeFranceSeule <= an) { return ''; }
+  return _comprendreLesChiffresFicheEncart('L’Insee n’a pas encore publié les chiffres ' + anneeFranceSeule + ' par département : cette carte compare donc l’année ' + an + ', France comprise.');
 }
 
 // Nouvelle-Aquitaine : les douze départements côte à côte, et la région face aux autres.
@@ -4643,7 +4675,7 @@ function _comprendreLesChiffresSalaireCarteSexesFrance(S) {
   var ecart = Math.round((h.n - f.n) / h.n * 100);
   return _comprendreLesChiffresFicheCarte({
     id: 'sal-sexes-fr', q: 'Hommes et femmes : quel écart de salaire en France ?',
-    grand: { texte: ecart + ' %', src: h.src ? h.src.titre + ' : France' : '', unite: 'd’écart entre le salaire moyen des femmes et celui des hommes' },
+    grand: { texte: ecart + ' %', src: h.src ? h.src.titre + ' : France' : '', unite: 'd’écart entre le salaire moyen des femmes et celui des hommes' + _comprendreLesChiffresSalairesEnAnnee(S) },
     groupes: [{ lignes: [_comprendreLesChiffresFicheLigne('Hommes', h, fe), _comprendreLesChiffresFicheLigne('Femmes', f, fe)].sort(function (a, b) { return b.n - a.n; }) }],
     extra: _comprendreLesChiffresFicheEncart('Ce sont des moyennes, tous métiers confondus, ramenées à un temps plein. Elles ne disent pas ce que gagnent une femme et un homme à poste égal, ni ce que vous pouvez espérer.'),
     sources: [h.src]
@@ -4667,7 +4699,7 @@ function _comprendreLesChiffresSalaireCarteEmploisFrance(S) {
   if (!groupes.length || !maxi) { return ''; }
   return _comprendreLesChiffresFicheCarte({
     id: 'sal-emplois-fr', q: 'Quels emplois sont mieux payés ?',
-    grand: { texte: fe(maxi.n), src: maxi.v.src ? maxi.v.src.titre + ' : France' : '', unite: 'net par mois, ' + maxi.nom.toLowerCase() },
+    grand: { texte: fe(maxi.n), src: maxi.v.src ? maxi.v.src.titre + ' : France' : '', unite: 'net par mois' + _comprendreLesChiffresSalairesEnAnnee(S) + ', ' + maxi.nom.toLowerCase() },
     tendance: '&#8599; ' + _comprendreLesChiffresEchappe(maxi.nom.toLowerCase()) + ' : le groupe le mieux payé',
     groupes: groupes, sources: srcs
   });
@@ -4687,7 +4719,7 @@ function _comprendreLesChiffresSalaireCarteMediane(S) {
   if (lignes.length < 2) { return ''; }
   return _comprendreLesChiffresFicheCarte({
     id: 'sal-mediane-fr', q: 'Combien gagne un salarié du privé en France ?',
-    grand: { texte: fe(med.n), src: med.src ? med.src.titre + ' : médiane' : '', unite: 'net par mois, la médiane' },
+    grand: { texte: fe(med.n), src: med.src ? med.src.titre + ' : médiane' : '', unite: 'net par mois' + _comprendreLesChiffresSalairesEnAnnee(S) + ', la médiane' },
     groupes: [{ lignes: lignes }],
     // La définition de la médiane vit dans le Lexique (une seule source) : la carte ne garde que ce qui lui est propre. Aucun renvoi ici : le bouton « Mots de cette page », tout en bas, les donne (consigne 240).
     extra: _comprendreLesChiffresFicheEncart('Montants nets par mois, comme si chaque personne avait travaillé à temps plein toute l’année.'),
@@ -5070,7 +5102,7 @@ function _comprendreLesChiffresRenduSalaires() {
   } else {
     var S = _comprendreLesChiffresFicheDoc('salaires'), N = _comprendreLesChiffresFicheDoc('niveauVie');
     var code = _comprendreLesChiffresTerritoireDuNiveau(), nomDep = COMPRENDRE_LES_CHIFFRES_DEP_NOMS[code] || '', art = _comprendreLesChiffresLibelleNiveau();
-    var c = [];
+    var c = [], Sn = (S && niveau === 'fr') ? _comprendreLesChiffresSalairesNationaux(S) : S;
     if (S) {
       if (niveau === 'dep') {
         c.push(_comprendreLesChiffresSalaireCarteMoyen(S, 'dep', nomDep, art), _comprendreLesChiffresSalaireCarteMetiers(S, 'dep', nomDep, art), _comprendreLesChiffresSalaireCarteSexes(S, 'dep', nomDep, art));
@@ -5078,7 +5110,7 @@ function _comprendreLesChiffresRenduSalaires() {
         c.push(_comprendreLesChiffresSalaireCarteRegions(S),
           _comprendreLesChiffresSalaireCarteDepartementsRegion(S, COMPRENDRE_LES_CHIFFRES_DEP_NOMS[_comprendreLesChiffresDepartementCourant()] || ''), _comprendreLesChiffresSalaireCarteMetiers(S, 'na', 'Nouvelle-Aquitaine', art), _comprendreLesChiffresSalaireCarteSexes(S, 'na', 'Nouvelle-Aquitaine', art));
       } else {
-        c.push(_comprendreLesChiffresSalaireCarteExtremes(S), _comprendreLesChiffresSalaireCarteEmploisFrance(S), _comprendreLesChiffresSalaireCarteSexesFrance(S));
+        c.push(_comprendreLesChiffresSalaireCarteExtremes(S, _comprendreLesChiffresSalairesAnnee(Sn)), _comprendreLesChiffresSalaireCarteEmploisFrance(Sn), _comprendreLesChiffresSalaireCarteSexesFrance(Sn));
       }
     }
     if (N) {
@@ -5088,9 +5120,10 @@ function _comprendreLesChiffresRenduSalaires() {
           _comprendreLesChiffresNiveauVieCarteDepartementsRegion(N, COMPRENDRE_LES_CHIFFRES_DEP_NOMS[_comprendreLesChiffresDepartementCourant()] || ''));
       } else { c.push(_comprendreLesChiffresNiveauVieCarteFrance(N), _comprendreLesChiffresPauvreteCarteFrance(N)); }
     }
-    if (S) { c.push(_comprendreLesChiffresSalaireCarteMediane(S)); }
+    if (S) { c.push(_comprendreLesChiffresSalaireCarteMediane(Sn)); }
     cartes = c.join('');
     if (S) { docs.push(['Salaires', S]); }
+    if (Sn !== S) { docs.push(['Salaires de la France', Sn]); }
     if (N) { docs.push(['Niveau de vie', N]); }
     titre = COMPRENDRE_LES_CHIFFRES_SALAIRES_BLOC.t;
     desc = 'Ce que gagnent les salariés du privé, le niveau de vie des habitants, et comment ' + art + ' se situe : sans classement, avec des repères.';
@@ -5920,24 +5953,47 @@ function _clnEmploiSalarie(dg, code, L) {
 
 // Fiches qui s'adaptent au territoire choisi.
 var COMPRENDRE_LES_CHIFFRES_FICHES_TERR = [
-  { id: 'chomage', titre: 'Le taux de chômage : les derniers chiffres', sujet: 'emploi', fabrique: _clnChomage, ancre: 'carte-chomage',
+  { id: 'chomage', titre: 'Le taux de chômage : les derniers chiffres', sujet: 'emploi', fabrique: _clnChomage, ancre: 'comprendre-les-chiffres-carte-chomage',
     quiSert: 'Utile si vous voulez savoir si le chômage monte ou baisse près de chez vous.', vers: { libelle: 'le chômage', aide: 'L’évolution sur plusieurs années, la comparaison avec le niveau national et la façon de lire un taux.' },
     note: 'Le taux de chômage de l’Insee compte les personnes sans emploi qui en cherchent un. Ce n’est pas le nombre de personnes inscrites à France Travail : les deux chiffres ne se comparent pas. Les chiffres des départements et de la région paraissent un trimestre plus tard que ceux de la France.' },
-  { id: 'inscrits', titre: 'Les personnes inscrites à France Travail, sans aucune activité', sujet: 'emploi', fabrique: _clnInscrits, ancre: 'carte-demandeurs',
+  { id: 'inscrits', titre: 'Les personnes inscrites à France Travail, sans aucune activité', sujet: 'emploi', fabrique: _clnInscrits, ancre: 'comprendre-les-chiffres-carte-demandeurs',
     quiSert: 'Utile si vous voulez savoir combien de personnes cherchent un emploi près de chez vous.', vers: { libelle: 'les inscrits à France Travail', aide: 'Les catégories, la durée d’inscription et la façon de lire ces chiffres.' },
     note: 'Une personne inscrite à France Travail n’est pas forcément au chômage au sens de l’Insee, et inversement : les deux chiffres ne se comparent pas.' },
-  { id: 'offres', titre: 'Les offres d’emploi diffusées sur douze mois', sujet: 'emploi', fabrique: _clnOffres, ancre: 'carte-offres',
+  { id: 'offres', titre: 'Les offres d’emploi diffusées sur douze mois', sujet: 'emploi', fabrique: _clnOffres, ancre: 'comprendre-les-chiffres-carte-offres',
     quiSert: 'Utile si vous voulez savoir si les employeurs recrutent près de chez vous.', vers: { libelle: 'les offres d’emploi', aide: 'Ce que mesure ce chiffre et comment le lire avec celui des inscrits.' },
     note: 'Beaucoup d’offres sont des contrats très courts : la part des embauches qui durent plus d’un mois est donnée dans le tableau.' },
-  { id: 'emploi-salarie', titre: 'L’emploi salarié : l’évolution sur le trimestre', sujet: 'emploi', fabrique: _clnEmploiSalarie, ancre: 'carte-emploi-salarie',
+  { id: 'emploi-salarie', titre: 'L’emploi salarié : l’évolution sur le trimestre', sujet: 'emploi', fabrique: _clnEmploiSalarie, ancre: 'comprendre-les-chiffres-carte-emploi-salarie',
     quiSert: 'Utile si vous voulez savoir si le nombre d’emplois monte ou baisse près de chez vous.', vers: { libelle: 'l’emploi salarié', aide: 'L’évolution sur plusieurs trimestres et la façon de lire ces pourcentages.' },
     note: 'Ce sont des pourcentages d’évolution sur un trimestre, pas un nombre d’emplois.' }
 ];
 
-// Construit la liste des fiches « Chiffres ». `sources` = { digest, smic, bmo } (chacun peut manquer : la fiche correspondante n'est alors pas dessinée), `aujIso` = « AAAA-MM-JJ ».
+// La fiche des salaires nationaux, lue dans salaires-france-insee.md ; rien si l'année, la date de vérification ou la moyenne manquent.
+var COMPRENDRE_LES_CHIFFRES_AJOUTEE_SALAIRES = '2026-12-06';
+function _clnSalaires(doc) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  var an = _comprendreLesChiffresSalairesAnnee(doc), v = function (c) { return _comprendreLesChiffresFicheFrance(doc, c); };
+  var moy = v('salaire_net_mensuel'), med = v('salaire_mediane');
+  if (!an || !moy) { return null; }
+  var fe = _comprendreLesChiffresFicheEuros, rows = [];
+  [['salaire_net_mensuel', 'Salaire moyen'], ['salaire_mediane', 'Salaire médian (la moitié gagne moins)'], ['salaire_femmes', 'Femmes, en moyenne'], ['salaire_hommes', 'Hommes, en moyenne'],
+   ['salaire_cadres', 'Cadres'], ['salaire_intermediaires', 'Professions intermédiaires'], ['salaire_employes', 'Employés'], ['salaire_ouvriers', 'Ouvriers']].forEach(function (c) {
+    var x = v(c[0]);
+    if (x) { rows.push([c[1], fe(x.n)]); }
+  });
+  var phrase = 'En ' + an + ', les salariés du privé ont gagné en moyenne ' + fe(moy.n) + ' net par mois, comme à temps plein.' +
+    (med ? ' La moitié d’entre eux ont gagné moins de ' + fe(med.n) + '.' : '');
+  var g = _clnGenreEtDate(COMPRENDRE_LES_CHIFFRES_AJOUTEE_SALAIRES, doc.verifie_le);
+  return { id: 'salaires-france', titre: 'Les salaires en France en ' + an + ' : ' + fe(moy.n) + ' net par mois en moyenne', cadre: 'salaires', genre: g.genre, date: g.date,
+    quiSert: 'Utile si vous voulez un repère sur ce que gagnent les salariés en France.',
+    note: 'Ce sont des chiffres pour toute la France. Les chiffres par département paraissent plus tard.',
+    vers: { libelle: 'les salaires', aide: 'La moyenne, la médiane et ce que veut dire la différence entre les deux.' }, ancre: 'comprendre-les-chiffres-carte-smic-salaires', territoires: [],
+    par: { tous: { bref: phrase, change: phrase, rows: rows, sources: moy.src ? [{ texte: 'Source : ' + moy.src.titre + '.', url: moy.src.url }] : [] } } };
+}
+
+// Construit la liste des fiches « Chiffres ». `sources` = { digest, smic, bmo, salaires } (chacun peut manquer : la fiche correspondante n'est alors pas dessinée), `aujIso` = « AAAA-MM-JJ ».
 // Chaque élément : { type: 'chiffres', id, titre, date, genre: 'nouvelle' | 'maj' | 'avenir', cadre (sujet), titre du sujet, quiSert, note, vers, territoires: [clés], par: { clé: { bref, change, rows, sources } } }.
 function comprendreLesChiffresConstruireFiches(sources, aujIso) {
-  var out = [], ajoutee = COMPRENDRE_LES_CHIFFRES_AJOUTEE_FICHES, dg = sources && sources.digest, sm = sources && sources.smic, bmo = sources && sources.bmo;
+  var out = [], ajoutee = COMPRENDRE_LES_CHIFFRES_AJOUTEE_FICHES, dg = sources && sources.digest, sm = sources && sources.smic, bmo = sources && sources.bmo, sal = sources && sources.salaires;
   var base = function (o) {
     o.type = 'chiffres'; o.sujetLib = COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES[o.cadre] || o.cadre;
     out.push(o); return o;
@@ -6004,6 +6060,9 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
         change: SP.horaire_brut ? 'Le Smic horaire brut est passé de ' + _comprendreLesChiffresFormatEuros(SP.horaire_brut) + ' à ' + _comprendreLesChiffresFormatEuros(S.horaire_brut) + ' le ' + eff + '.' : 'Le Smic horaire brut est de ' + _comprendreLesChiffresFormatEuros(S.horaire_brut) + ' depuis le ' + eff + '.',
         rows: rs, sources: ((sm.smic.sources) || []).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
   }
+  // --- Salaires en France (Insee, une fois par an : consigne 726) ---
+  var fs = _clnSalaires(sal);
+  if (fs) { base(fs); }
   // --- Métiers qui recrutent le plus (enquête BMO : Dordogne et Haute-Vienne seulement, publiée chaque printemps) ---
   if (bmo && bmo.departements && _comprendreLesChiffresBmoEtat(bmo, aujIso).aJour) {
     var pb = {}, tb = [], gb = _clnGenreEtDate(ajoutee, bmo.publie_le);
@@ -6036,17 +6095,20 @@ function comprendreLesChiffresLireFiches(suite) {
   Promise.all([
     _comprendreLesChiffresMoisPublies().then(function (mois) { return Promise.all(mois.map(function (m) { return lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + m + '.md', true); })); }),
     lire(COMPRENDRE_LES_CHIFFRES_SMIC_URL, false),
-    lire(COMPRENDRE_LES_CHIFFRES_BMO_URL, false)
+    lire(COMPRENDRE_LES_CHIFFRES_BMO_URL, false),
+    lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS.salairesFrance, true)
   ]).then(function (r) {
     var digest = null;
     r[0].forEach(function (t) { if (t && !digest) { digest = _comprendreLesChiffresParserDigest(t); } });
-    if (!digest && !r[1] && !r[2]) { suite(null); return; }
-    _comprendreLesChiffresFichesCache = { digest: digest, smic: r[1], bmo: r[2] };
+    var salaires = r[3] ? _comprendreLesChiffresParserFiches(r[3]) : null;
+    if (!digest && !r[1] && !r[2] && !salaires) { suite(null); return; }
+    _comprendreLesChiffresFichesCache = { digest: digest, smic: r[1], bmo: r[2], salaires: salaires };
     suite(comprendreLesChiffresConstruireFiches(_comprendreLesChiffresFichesCache, _comprendreLesChiffresAujourdhuiIso()));
   }).catch(function () { suite(null); });
 }
 // Ouvre « Comprendre les chiffres » sur la carte voulue (bouton « Voir ... dans Comprendre les chiffres » d'une fiche).
 function comprendreLesChiffresOuvrirCarte(ancre) {
+  if (ancre === 'comprendre-les-chiffres-carte-smic-salaires') { _comprendreLesChiffresEtat.niveau = 'fr'; }
   if (typeof naviguerVers === 'function') { naviguerVers('comprendre-les-chiffres'); }
   if (!ancre) { return; }
   var essais = 0, cherche = function () {
@@ -6070,6 +6132,7 @@ if (typeof module !== 'undefined') {
     _comprendreLesChiffresParserZonesEmploi: _comprendreLesChiffresParserZonesEmploi,
     _comprendreLesChiffresParserDigest: _comprendreLesChiffresParserDigest,
     comprendreLesChiffresConstruireFiches: comprendreLesChiffresConstruireFiches,
+    _comprendreLesChiffresSalairesAnnee: _comprendreLesChiffresSalairesAnnee,
     COMPRENDRE_LES_CHIFFRES_FICHES_TERR: COMPRENDRE_LES_CHIFFRES_FICHES_TERR,
     COMPRENDRE_LES_CHIFFRES_TERR_FICHES: COMPRENDRE_LES_CHIFFRES_TERR_FICHES,
     _comprendreLesChiffresParserDocAnnuel: _comprendreLesChiffresParserDocAnnuel,

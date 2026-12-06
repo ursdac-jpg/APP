@@ -55,6 +55,17 @@ function ucpmAllerPage(n) {
   ucpmRendrePage();
 }
 
+// Barre d'étapes cliquable (consigne 725) : revenir ne supprime rien ; repartir plus loin (page déjà vue) demande que la page affichée soit complète.
+function ucpmRouteEtape(i) {
+  var etat = ouvrirUnCvPlusieursMetiers();
+  var page = i + 1;
+  if (page > etat.page) {
+    var def = _ucpmPages[etat.page];
+    if (page > (etat.pageMax || 1) || (def && typeof def.peutContinuer === 'function' && !def.peutContinuer(etat))) { return null; }
+  }
+  return 'js:ucpmAllerPage(' + page + ')';
+}
+
 // « Retour » de la barre du bas : revient à la page d'avant sans rien supprimer ; depuis la page 1, à la présentation (mode normal,
 // dont le propre « Retour » ramène à la carte d'accueil). Règle des pages devenues périmées : voir le lot « cohérence de parcours ».
 function ucpmBarreRetour() {
@@ -183,7 +194,7 @@ function ucpmRendrePage() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu un-cv-plusieurs-metiers-parcours">' +
-    barreEtapesModule(UCPM_NAV_ETAPES, n - 1) +
+    barreEtapesModule(UCPM_NAV_ETAPES, n - 1, { routeParIndex: ucpmRouteEtape }) +
     htmlBandeRepriseModule(boutonRevoir, encart) +
     htmlTitreEtapeModule('bi-files', 'Un CV, plusieurs métiers', titre) +
     '<div id="contenuPageUcpm">' + corps + '</div>' +

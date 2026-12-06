@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-06', origine: 'nous', titre: 'Nouveautés, Chiffres : quatre boutons « Voir » n’amenaient pas sur le bon endroit',
+    signale: 'Dans les fiches sur le chômage, les inscrits à France Travail, les offres d’emploi et l’emploi salarié, le bouton « Voir » ouvrait « Comprendre les chiffres » sans descendre jusqu’au bon chiffre.',
+    corrige: 'Chaque bouton amène maintenant directement sur la carte annoncée.' },
   { date: '2026-12-01', origine: 'nous', titre: 'Lexique : quatre chiffres ou délais corrigés après une relecture sur les pages officielles',
     signale: 'Le mot « ACRE » annonçait un délai de 45 jours pour la demande, la « visite d’information et de prévention » un rythme de quatre ans, le « taux d’emploi » ne parlait que des 20-64 ans, et le mot « Prime » était coupé au milieu d’une phrase avec un montant qui ne venait d’aucune page officielle.',
     corrige: 'ACRE : 60 jours à partir du début de l’activité. Visite d’information et de prévention : au plus tous les cinq ans, ou tous les trois ans dans certains cas. Taux d’emploi : 15-64 ans, avec le repère européen des 20-64 ans. « Prime » : phrase rétablie, montant retiré. Le congé supplémentaire de naissance indique aussi le nouveau formulaire en ligne obligatoire depuis le 1er novembre 2026.' },

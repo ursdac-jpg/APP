@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-06 | Comprendre les chiffres, Nouveautés | Salaires 2025 pour la France (les départements et la région restent en 2024), nouvelle fiche « Chiffres » sur les salaires, et quatre boutons « Voir » réparés | fait le 2026-12-06
 2026-12-05 | Explorer les métiers, Un CV plusieurs métiers (offres d’emploi) | Le même texte clair (« cette application ne publie pas d’offres et ne les repère pas, pensez à activer la recherche web ») se retrouve maintenant aussi sur la page de présentation de « Chercher un métier » et, sous chaque colonne, dans « Un CV, plusieurs métiers ».
 2026-12-05 | Explorer les métiers (offres d'emploi) | Avant la demande d'offres (fiche d'un métier et chemin « Les emplois en demande »), un texte dit clairement que l'application ne publie pas d'offres et ne les repère pas elle-même : elle prépare seulement la demande pour l'assistant de votre choix, qui regarde les offres publiées en ce moment ; il rappelle aussi d'activer la recherche web chez l'assistant. Une seule fonction pour les deux endroits (la même phrase n'est plus écrite deux fois).
 2026-12-05 | Explorer les métiers (offres d'emploi) | Un nouveau petit film de 29 secondes, « Voir comment préparer ma demande d'offres », explique ce que fait l'application (elle ne publie ni ne cherche d'offres : elle prépare une demande pour l'assistant de votre choix), les étapes jusqu'à « Copier et ouvrir », l'avertissement à lire et le rappel d'activer la recherche web. Il est posé sur la fiche d'un métier et sur le chemin « Les emplois en demande ».
@@ -709,3 +710,4 @@
 - 2026-12-06 : Créer un nouveau CV, les trois chemins apparaissent tout de suite sous le film ; les explications se lisent à la demande dans des fiches repliées.
 - 2026-12-06 : les films du grand aperçu et des réglages du CV ont une version pour téléphone (image en hauteur, texte lisible), choisie automatiquement sur un petit écran.
 - 2026-12-06 : films refaits pour suivre les écrans d'aujourd'hui : Créer un nouveau CV (chemins d'abord, fiches), les cinq films de Nouveautés (nouveau titre de partie), Mon Carnet, Mes Repères et Comparer mes pistes (ligne de film dans le panneau). Les 83 films ont été contrôlés sur un écran de téléphone : chacun se charge et tient dans la largeur.
+- 2026-12-06 : barre des étapes cliquable (on revient à une étape sans rien perdre) dans Les mots de votre CV, Un regard sur mon CV, Découvrir mes compétences et Un CV, plusieurs métiers.

@@ -1,5 +1,8 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 06/12/2026 : quatre boutons « Voir … dans Comprendre les chiffres » (Nouveautés) sans effet de défilement
+Symptôme : chômage, inscrits, offres et emploi salarié ouvraient le module sans aller à la carte. Cause : repère `carte-…` alors que ces cartes s'appellent `comprendre-les-chiffres-carte-…`. Corrigé, test ajouté dans `tests/comprendreLesChiffresBlocSmic.test.js`.
+
 Créé le 2026-08-28, à la demande de Denis, pour répertorier au même endroit toutes les erreurs remontées par le tracker Umami (événement `erreur_js`) et les bugs identifiés, avec leur statut.
 
 ## Comment marche le tracker (à savoir avant de lire ce registre)

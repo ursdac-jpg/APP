@@ -3,6 +3,9 @@ verifie_le: 2026-11-06
 sources:
   - "insee-salaires-2024 | Insee, Salaire net mensuel moyen en équivalent temps plein par sexe et catégorie socioprofessionnelle dans le secteur privé en 2024, comparaisons départementales et régionales (paru le 4 décembre 2025) | https://www.insee.fr/fr/statistiques/2012733 | 2026-11-06"
   - "insee-premiere-2079 | Insee Première n° 2079, Les salaires dans le secteur privé en 2024, publié le 23 octobre 2025 | https://www.insee.fr/fr/statistiques/8657156 | 2026-11-06"
+periodes:
+  - "insee-salaires-2024 | 2024"
+  - "insee-premiere-2079 | 2024"
 ---
 
 # departements

@@ -39,7 +39,7 @@ const motsVerifies = require('./veilleMotsVerifies.js');
 const chiffresFiches = require('./veilleChiffresFiches.js');   // Une seule source pour les chiffres (consigne 682) : la fiche écrit, le mot est recopié
 const motsFiches = require('./veilleMotsFiches.js');   // Lexique et fiches liés (consigne 660) : compare, ne réécrit rien
 const logiqueTerritoire = require('../modules/mon-territoire/logique.js');
-const RE_TERRITOIRE_CHIFFRES = /^(departements-region|regions-france|zones-emploi|entreprises-departements|salaires-insee|niveau-de-vie-insee|age-insee|formation-insee|secteurs-insee|temps-partiel-insee|generalistes-insee|demandeurs-dares|portrait-chiffres|europe-eurostat|europe-economie-eurostat|smic-dares|pouvoir-achat-insee|(medecins|dentistes|pharmaciens|specialistes)-(departements-region|regions-france))\.md$/;
+const RE_TERRITOIRE_CHIFFRES = /^(departements-region|regions-france|zones-emploi|entreprises-departements|salaires-insee|salaires-france-insee|niveau-de-vie-insee|age-insee|formation-insee|secteurs-insee|temps-partiel-insee|generalistes-insee|demandeurs-dares|portrait-chiffres|europe-eurostat|europe-economie-eurostat|smic-dares|pouvoir-achat-insee|(medecins|dentistes|pharmaciens|specialistes)-(departements-region|regions-france))\.md$/;
 
 // Les fichiers de chiffres que l'outil sait modifier : digest trimestriel, fiches de territoire, documents annuels (portrait, Europe) et fiches methode
 // (celles de « Comprendre les chiffres » : « methode/<id>.md » ; celles de « Comprendre le cadre » : « cadre-methode/<id>.md »). Rend { forme, chemin: [...] } ou null.

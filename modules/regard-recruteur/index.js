@@ -273,6 +273,7 @@ function regardRecruteurConfirmerRecommencer() {
 
 // Detruit la session (seul endroit qui remet l'etat a null).
 function regardRecruteurReinitialiser() {
+  if (typeof _barreEtapesMaxAtteint !== 'undefined') { _barreEtapesMaxAtteint.delete(RR_ETAPES); }
   if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage('regard-recruteur'); }
   _regardRecruteurSessionHistorique++;
   _regardRecruteurEtat = null;
@@ -1413,7 +1414,7 @@ function ouvrirRegardRecruteur() {
     // du meme module garde le titre normal.
     app.innerHTML =
       '<div class="page-catalogue-contenu regard-recruteur-parcours">' +
-      (typeof barreEtapesModule === 'function' ? barreEtapesModule(RR_ETAPES, idxEtape) : '') +
+      (typeof barreEtapesModule === 'function' ? barreEtapesModule(RR_ETAPES, idxEtape, { routeParIndex: _rrRouteEtape }) : '') +
       (typeof htmlBandeRepriseModule === 'function' ? htmlBandeRepriseModule(bouton, encart) : bouton + encart) +
       htmlTitreEtapeModule('bi-image', 'Un regard sur mon CV', RR_TITRES[vue] || '') +
       '<div id="rrContenu">' + contenuVue(vue) + '</div>' +
@@ -1441,6 +1442,18 @@ function ouvrirRegardRecruteur() {
 
   _regardRecruteurRenduVue = afficherVue;
   afficherVue(etat.vue);
+
+  // Barre d'etapes cliquable (consigne 725) : revenir ne vide rien ; une etape plus loin n'est ouverte que si son travail existe.
+  function _rrRouteEtape(i) {
+    var vue = i === 0 ? 'preparer'
+      : (i === 1 && prepImagePrete()) ? 'choix-assistant'
+        : (i === 2 && etat.rapport) ? 'regard'
+          : (i === 3 && etat.rapport && !etat.rapport.analyseImpossible) ? 'fiche' : null;
+    return vue ? "js:regardRecruteurAllerVue('" + vue + "')" : null;
+  }
+}
+function regardRecruteurAllerVue(vue) {
+  if (typeof _regardRecruteurRenduVue === 'function') { _regardRecruteurRenduVue(vue); }
 }
 
 // « Un regard sur mon CV : ... » sans balises pour les libelles de Repère /
@@ -1455,6 +1468,7 @@ if (typeof window !== 'undefined') {
   window.ouvrirRegardRecruteur = ouvrirRegardRecruteur;
   window.regardRecruteurRetourVersPresentation = regardRecruteurRetourVersPresentation;
   window.regardRecruteurRetour = regardRecruteurRetour;
+  window.regardRecruteurAllerVue = regardRecruteurAllerVue;
   window.regardRecruteurRevenirDeLaPresentation = regardRecruteurRevenirDeLaPresentation;
   window.regardRecruteurRepriseContinuer = regardRecruteurRepriseContinuer;
   window.regardRecruteurTravailEnCours = regardRecruteurTravailEnCours;

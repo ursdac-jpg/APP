@@ -2012,3 +2012,9 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 
 ### 9.253 Un titre prévu « téléphone seulement » disparaît sur ordinateur sans que personne ne l'ait décidé
 - Symptôme : sur ordinateur, la partie choisie dans Nouveautés ne s'écrivait nulle part ; seul le bouton, de couleur voisine des trois autres, la signalait. Cause : le titre de la partie était réservé au téléphone (consigne 418) et je l'ai gardé ainsi en refondant la page. Règle : une page qui change de contenu quand on choisit une partie affiche toujours le nom de cette partie, sur tous les formats (décision de Denis, 06/12/2026).
+
+### 9.254 Annoncer « pas fait » d’après un titre de chantier jamais mis à jour (2026-12-06)
+- Symptôme : deux travaux déjà codés (rappels vidéo par carte, film des propositions du Bilan) annoncés à Denis comme restant à faire. Cause : ligne ancienne de `ETAT_DES_CHANTIERS.md` reprise sans ouvrir le code ; des titres « EN COURS » ou « RIEN CODÉ » restaient après la fin du travail. Règle : vérifier dans le code avant de dire qu’une chose n’est pas faite (voir 9.23), et changer le titre du bloc dans le commit qui termine le travail.
+
+### 9.261 Créer une fonction sous un nom qui existait déjà (2026-12-06)
+- Symptôme : sur « Vos informations » de « Un CV, plusieurs métiers », le clic sur une étape ramenait à la page 3 au lieu de la page choisie. Cause : la nouvelle fonction portait le nom d’une fonction écrite plus bas dans le même fichier, qui la remplaçait sans erreur ; aucun test ne charge cet écran. Règle : chercher le nom dans tout le dépôt avant de créer une fonction, puis cliquer réellement chaque nouveau bouton dans le navigateur et contrôler la page d’arrivée.

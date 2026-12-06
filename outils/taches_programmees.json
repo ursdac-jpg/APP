@@ -463,9 +463,9 @@
     {
       "id": "salaires-departements-2025",
       "titre": "Salaires par département : chiffres de 2025",
-      "date": "2026-12-04",
+      "date": "2026-12-18",
       "estimee": true,
-      "pourquoi": "Le fichier affiche les salaires de 2024 (comparaisons départementales parues le 04/12/2025). D'après une recherche du 10/11/2026, l'Insee Première sur les salaires de 2025 est paru le 22/10/2026 (niveau national) ; les comparaisons par département sortent d'ordinaire début décembre. Date estimée : à confirmer.",
+      "pourquoi": "La France seule est à jour (2025, Insee Première n° 2132 paru le 22/10/2026, fichier salaires-france-insee.md, fait le 06/12/2026). Les départements et les régions affichent encore 2024 : au 06/12/2026 la page des comparaisons (parue le 04/12/2025) n'a pas changé, le jeu de données détaillé de l'Insee s'arrête à 2024 et le calendrier du 04/12/2026 n'annonce rien entre le 7 et le 18 décembre. Nouvelle date estimée : à confirmer.",
       "quoi": "Salaire net mensuel moyen en équivalent temps plein (secteur privé) pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France, par sexe et catégorie socioprofessionnelle, pour 2025, avec la date de parution.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/salaires-insee.md"
@@ -477,7 +477,7 @@
         },
         {
           "nom": "Insee, salaires dans le secteur privé (Insee Première)",
-          "url": "https://www.insee.fr/fr/statistiques/8657156"
+          "url": "https://www.insee.fr/fr/statistiques/9087193"
         }
       ],
       "miseAJour": {

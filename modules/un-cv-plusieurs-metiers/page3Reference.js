@@ -187,7 +187,13 @@ function ucpmOuvrirInfos() {
 }
 
 // Barre d'étapes et barre du bas de « Vos informations » quand la page est ouverte depuis le module (appelées par pageProjet, js/app.js).
-function ucpmBarreEtapesInfos() { return barreEtapesModule(UCPM_NAV_ETAPES, 2); }
+function ucpmBarreEtapesInfos() { return barreEtapesModule(UCPM_NAV_ETAPES, 2, { routeParIndex: function (i) { return i < 2 ? 'js:ucpmEtapeDepuisInfos(' + (i + 1) + ')' : null; } }); }
+// La page « Vos informations » a sa propre route : revenir par la barre passe par la route du module.
+function ucpmEtapeDepuisInfos(page) {
+  var etat = ouvrirUnCvPlusieursMetiers();
+  etat.page = ucpmBornerPage(page);
+  naviguerVers('un-cv-plusieurs-metiers');
+}
 function ucpmBarreDepuisInfos() {
   return barreNavigation('un-cv-plusieurs-metiers', 'un-cv-plusieurs-metiers', 'Continuer &#8594;', {
     onclickPrecedent: 'ucpmRetourDepuisInfos()',

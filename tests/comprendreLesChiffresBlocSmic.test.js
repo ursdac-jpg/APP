@@ -221,3 +221,51 @@ test('Hommes et femmes : texte « Ce que cela veut dire » calculé, chaque chif
   const css = lire('comprendre-les-chiffres.css');
   assert.ok(/:is\(#comprendre-les-chiffres-carte-sal-sexes-dep, #comprendre-les-chiffres-carte-sal-sexes-na\)[^{]*\{ grid-row: 2 \/ span 9; align-self: stretch;/.test(css));
 });
+
+// ---------- Consigne 726 : la France seule peut être en avance d'une année sur les territoires ----------
+const NATIONAL = M._comprendreLesChiffresParserFiches(lire('contenu/salaires-france-insee.md'));
+
+test('Salaires nationaux 2025 : seulement sans territoire à comparer ; les départements et la région restent comparés à la France de leur année', () => {
+  M._comprendreLesChiffresFiches.salairesFrance = NATIONAL;
+  M._comprendreLesChiffresFichesEtat.salairesFrance = 'ok';
+  try {
+    const fr = rubrique('fr', '24');
+    assert.ok(fr.includes('2 797 €') && fr.includes('2 238 €') && !fr.includes('2 733 €'), 'France : 2025');
+    assert.ok(/les salaires sont ceux de 2025/.test(fr));
+    const dep = rubrique('dep', '24');
+    assert.ok(dep.includes('2 733 €') && dep.includes('2 194 €') && !dep.includes('2 797 €'), 'Dordogne : 2024 des deux côtés');
+    const na = rubrique('na', '24');
+    assert.ok(na.includes('2 733 €') && !na.includes('2 797 €'));
+  } finally {
+    delete M._comprendreLesChiffresFiches.salairesFrance;
+    delete M._comprendreLesChiffresFichesEtat.salairesFrance;
+  }
+});
+
+test('Salaires nationaux 2025 : la carte des départements dit son année et pourquoi ; rien à expliquer quand les années se rejoignent', () => {
+  assert.equal(M._comprendreLesChiffresSalairesAnnee(SALAIRES), 2024);
+  assert.equal(M._comprendreLesChiffresSalairesAnnee(NATIONAL), 2025);
+  const h = M._comprendreLesChiffresSalaireCarteExtremes(SALAIRES, 2025).replace(/[\u00a0\u202f]/g, ' ');
+  assert.ok(h.includes('moyenne de la France en 2024'));
+  assert.ok(h.includes('pas encore publié les chiffres 2025 par département'));
+  assert.ok(!M._comprendreLesChiffresSalaireCarteExtremes(SALAIRES, 2024).includes('pas encore publié'));
+  assert.ok(M._comprendreLesChiffresSalaireCarteMediane(NATIONAL).includes('net par mois en 2025, la médiane'));
+});
+
+test('Fiche des Nouveautés « salaires » : lue dans le fichier national, absente sans lui', () => {
+  const f = M.comprendreLesChiffresConstruireFiches({ salaires: NATIONAL }, '2026-12-06').filter((x) => x.id === 'salaires-france')[0];
+  assert.ok(f && f.date === '2026-12-06' && f.genre === 'nouvelle' && f.cadre === 'salaires');
+  assert.ok(f.titre.replace(/[\u00a0\u202f]/g, ' ').includes('en 2025 : 2 797 €'));
+  assert.equal(f.par.tous.rows.length, 8);
+  assert.ok(f.par.tous.sources[0].url.endsWith('/9087193'));
+  assert.ok(!/[—–]/.test(JSON.stringify(f)) && !/\bIA\b/.test(JSON.stringify(f)));
+  assert.equal(M.comprendreLesChiffresConstruireFiches({}, '2026-12-06').filter((x) => x.id === 'salaires-france').length, 0);
+});
+
+test('Fiches des Nouveautés : le bouton « Voir … » vise un repère que la page dessine vraiment', () => {
+  const src = lire('index.js');
+  M.COMPRENDRE_LES_CHIFFRES_FICHES_TERR.forEach((d) => {
+    assert.match(d.ancre, /^comprendre-les-chiffres-carte-/, d.id);
+    assert.ok(src.includes("slug: '" + d.ancre.replace('comprendre-les-chiffres-carte-', '') + "'"), d.id + ' : aucune carte ne porte ce nom');
+  });
+});

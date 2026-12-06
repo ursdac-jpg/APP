@@ -56,6 +56,17 @@ test("chiffres : salaires-insee et niveau-de-vie-insee se lisent, se réécriven
   });
 });
 
+test("chiffres : salaires-france-insee (France seule, année plus récente) se lit, se réécrit à l'identique et porte les treize chiffres nationaux", () => {
+  const t = fs.readFileSync(path.join(DOSSIER, 'salaires-france-insee.md'), 'utf8').replace(/\r\n/g, '\n');
+  const l = C.lireTerritoire(t);
+  assert.ok(l.ok, l.erreur);
+  assert.strictEqual(C.territoireEnTexte(l, { toutCanonique: true }), t);
+  assert.strictEqual(l.blocs.length, 1);
+  const champs = l.blocs[0].champs.filter((x) => x.cle !== 'sources');
+  assert.strictEqual(champs.length, 13);
+  champs.forEach((x) => assert.ok(C.RE_FORME.eur.test(x.valeur), x.cle + ' ' + x.valeur));
+});
+
 test("chiffres : un salaire du fichier se modifie avec la confirmation de la source, par groupe (« Guadeloupe » est à la fois un département et une région)", () => {
   const t = fs.readFileSync(path.join(DOSSIER, 'salaires-insee.md'), 'utf8').replace(/\r\n/g, '\n');
   const sans = C.modifierTerritoire(t, { lieu: 'Dordogne', champs: { salaire_net_mensuel: '2 200 €' } }, AUJ);

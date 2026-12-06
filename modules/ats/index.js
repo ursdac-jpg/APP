@@ -117,6 +117,7 @@ function atsRepriseContinuer() {
 // « Recommencer » : detruit la comparaison (seul endroit qui remet a null).
 function atsReinitialiser() {
   _atsEtat = null;
+  if (typeof _barreEtapesMaxAtteint !== 'undefined') { _barreEtapesMaxAtteint.delete(ATS_ETAPES); }
   if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage('ats'); }
   _atsDetourPresentation = false;
 }
@@ -173,7 +174,7 @@ function ouvrirAts() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu ats-module">' +
-    barreEtapesModule(ATS_ETAPES, ATS_ECRAN_VERS_ETAPE[ecran]) +
+    barreEtapesModule(ATS_ETAPES, ATS_ECRAN_VERS_ETAPE[ecran], { routeParIndex: _atsRouteEtape }) +
     _atsBandeReprise() +
     '<div class="ats-ecran" data-ats-ecran="' + ecran + '">' + rendu() + '</div>' +
     '</div>' +
@@ -215,6 +216,25 @@ function _atsCibleRetour(ecran) {
     emporter: "atsAllerA('resultat')"
   };
   return map[ecran] || "naviguerVers('ats-intro')";
+}
+
+// Barre d'etapes cliquable (consigne 725) : revenir ne vide rien ; une etape plus loin n'est ouverte que si son travail existe.
+function _atsRouteEtape(i) {
+  var e = _atsEtat;
+  if (!e) { return null; }
+  var ecran = i === 0 ? 'preparer'
+    : (i === 1 && _atsPretPourAssistant(e)) ? 'choix-assistant'
+      : (i === 2 && e.resultat) ? 'resultat'
+        : (i === 3 && e.resultat) ? 'emporter' : null;
+  return ecran ? "js:atsAllerA('" + ecran + "')" : null;
+}
+function _atsReferencePrete(e) {
+  return e.modeReference === 'offre'
+    ? !!(e.ciblage && (e.ciblage.saisieLibre || '').trim())
+    : !!(e.metier && e.metier.nom);
+}
+function _atsPretPourAssistant(e) {
+  return !!((e.cvTexte || '').trim() && e.cvRelu && _atsReferencePrete(e));
 }
 
 // Change d'ecran dans la session et redessine.
@@ -274,10 +294,8 @@ function _atsRendrePreparer() {
   // globaux (offre collee => mode offre, sinon metier choisi => mode metier).
   _atsSynchroniserReference();
   if (typeof amorcerPanneauCandidaturePartage === 'function') { amorcerPanneauCandidaturePartage(e); }
-  var refOk = e.modeReference === 'offre'
-    ? !!(e.ciblage && (e.ciblage.saisieLibre || '').trim())
-    : !!(e.metier && e.metier.nom);
-  var actif = cvOk && refOk && e.cvRelu;
+  var refOk = _atsReferencePrete(e);
+  var actif = _atsPretPourAssistant(e);
 
   // TACHE (retour utilisateur 2026-09-17, coherence inter-modules) : titre
   // centre comme partout ailleurs (co-lettre, prepa-entretien...) -- ce

@@ -27152,6 +27152,11 @@ function bilanBarreEtapes(diagnostic) {
 // definissent pas restent purement informatifs, seule leur coloration
 // "deja fait" est desormais plus fidele.
 var _barreEtapesMaxAtteint = new WeakMap();
+// Saut par la barre (consigne 725) : le compte à rebours vers l'assistant est coupé, aucun onglet ne s'ouvre après coup.
+function _barreEtapesCouperDecompte() {
+  if (typeof _intervalleDecompteIA !== 'undefined' && _intervalleDecompteIA) { clearInterval(_intervalleDecompteIA); _intervalleDecompteIA = null; }
+  if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
+}
 // Fil « Vous etes ici » des ecrans de NAVIGATION (consigne 68, maquette docs/MAQUETTE_BARRES_NAVIGATION_2026-10-30.html, variante A choisie par Denis le 30/10/2026) :
 // Comprendre le cadre, Comprendre les chiffres, Qui fait quoi. Ces ecrans ne sont pas des etapes a suivre dans l'ordre : pas de pastille, de chevron, de vert ni de jaune.
 // Du texte simple : les reperes deja traverses en gris, l'endroit ou l'on est en gras. Memes tableaux `etapes` que barreEtapesModule (seul `label` est lu).
@@ -27231,7 +27236,7 @@ function barreEtapesModule(etapes, indexCourant, options) {
         var captureOrigine = estJs ? '' : ("_capturerOrigineAvantSautBarre('" + routeRetour + "'); ");
         return chevronHTML +
           '<a href="#" class="pastille-etape-action' + classe + '" style="cursor:pointer;text-decoration:none;"' +
-          ' onclick="' + captureOrigine + onclickEtape + '; return false;">' + contenu + '</a>';
+          ' onclick="_barreEtapesCouperDecompte(); ' + captureOrigine + onclickEtape + '; return false;">' + contenu + '</a>';
       }
       return chevronHTML +
         '<span class="pastille-etape-action' + classe + '" style="cursor:default;' + (pastilleAVenir ? 'opacity:0.4;' : '') + '">' +

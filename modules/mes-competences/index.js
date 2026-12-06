@@ -54,6 +54,19 @@ function mesCompAllerEcran(ecran) {
   etat.ecran = MESCOMP_ECRANS.indexOf(ecran) >= 0 ? ecran : 'documents';
   mesCompRendrePage();
 }
+// Barre d'etapes cliquable (consigne 725) : une etape n'est ouverte que si toutes celles d'avant sont remplies.
+function _mesCompRouteEtape(j) {
+  var etat = mesCompOuvrir();
+  for (var k = 0; k < j; k++) {
+    var def = _mesCompPages[MESCOMP_ECRANS[k]];
+    if (def && typeof def.peutContinuer === 'function' && !def.peutContinuer(etat)) { return null; }
+  }
+  return MESCOMP_ECRANS[j] ? "js:mesCompAllerEtape('" + MESCOMP_ECRANS[j] + "')" : null;
+}
+function mesCompAllerEtape(ecran) {
+  _mesCompSecondEnCours = false;
+  mesCompAllerEcran(ecran);
+}
 function mesCompBarreRetour() {
   var etat = mesCompOuvrir();
   var def = _mesCompPages[etat.ecran];
@@ -174,7 +187,7 @@ function mesCompRendrePage() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu un-cv-plusieurs-metiers-parcours mes-competences-parcours">' +
-    barreEtapesModule(MESCOMP_NAV_ETAPES, i) +
+    barreEtapesModule(MESCOMP_NAV_ETAPES, i, { routeParIndex: _mesCompRouteEtape }) +
     htmlBandeRepriseModule(boutonRevoir, encart) +
     htmlTitreEtapeModule('bi-compass', 'Découvrir mes compétences', titre) +
     '<div id="contenuPageMesComp">' + corps + '</div>' +
