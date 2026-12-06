@@ -739,7 +739,7 @@ function creerDepot(racine, options) {
             if (!rE.ok) { return { ok: false, code: 'ecartes', erreur: rE.erreur }; }
             prevus[ecartes.CHEMIN] = Buffer.from(rE.texte, 'utf8');
             const e = rE.remis[0];
-            if (e.sorte === 'employeur') {
+            if (e.sorte === 'employeur' || e.sorte === 'structure') {
               // Une fiche ecartee depuis le sas retourne dans son sas, a l'identique ; une note faite a la main (sans fiche) sort seulement de l'historique.
               if (e.original && e.original.ligne && sas.CHEMINS[e.original.fichier]) {
                 const cheminSE = sas.CHEMINS[e.original.fichier];
@@ -761,7 +761,7 @@ function creerDepot(racine, options) {
             // « Noter un employeur disparu » : sans carte du sas (un employeur dont on ne veut plus entendre parler, ou deja effacé).
             const nomN = String(a.nom || '').replace(/\s+/g, ' ').trim(), dep = String(a.dep || '').trim(), listeCommunes = String(a.communes || '').split(/[;,]/).map(function (x) { return x.trim(); }).filter(Boolean);
             if (!nomN) { return { ok: false, code: 'ecartes', erreur: 'Écrivez le nom de l\'employeur.' }; }
-            if (ecartes.MOTIFS_EMPLOYEUR.indexOf(a.motif) === -1) { return { ok: false, code: 'ecartes', erreur: 'Dites pourquoi : fermeture confirmée, absent du territoire, site disparu ou autre raison.' }; }
+            if (ecartes.MOTIFS_EMPLOYEUR.indexOf(a.motif) === -1) { return { ok: false, code: 'ecartes', erreur: 'Dites pourquoi : fermeture d’établissement, absent du territoire, site disparu ou autre raison.' }; }
             if (a.motif === 'autre' && !String(a.precision || '').trim()) { return { ok: false, code: 'ecartes', erreur: 'Écrivez votre raison.' }; }
             if (!dep && !listeCommunes.length) { return { ok: false, code: 'ecartes', erreur: 'Dites dans quel territoire : le département (24 ou 87) ou la commune.' }; }
             const infoN = sas.infoEmployeur({ nom: nomN, etablissements: listeCommunes.join(' ; '), portee: dep, site: a.site || '' }, territoire.contexteDepuis(racine, aujourdhui()));
@@ -805,6 +805,15 @@ function creerDepot(racine, options) {
         if (!r.ok) { return { ok: false, code: 'territoire', erreur: r.erreur }; }
         if (r.texte === courantT) { return { ok: false, code: 'territoire-rien', erreur: 'Rien à enregistrer : ces fiches sont déjà à jour (déjà vérifiées aujourd\'hui, ou aucun changement fait). Ce n\'est pas une erreur.' }; }
         prevus[v.chemin] = Buffer.from(r.texte, 'utf8'); resumeTerritoire = r.resume;
+        // Fiche retirée AVEC sa raison (consigne 727) : gardée dans l'historique (nom, date, raison, ligne d'origine pour la remettre), dans la même publication.
+        for (const a of v.actions) {
+          if (!a || a.op !== 'supprimer' || !a.motif || !avantT[a.id]) { continue; }
+          if (ecartes.MOTIFS_EMPLOYEUR.indexOf(a.motif) === -1) { return { ok: false, code: 'territoire', erreur: 'Raison du retrait inconnue.' }; }
+          if (a.motif === 'autre' && !String(a.precision || '').trim()) { return { ok: false, code: 'territoire', erreur: 'Écrivez la raison du retrait.' }; }
+          const infoR = sas.infoEmployeur(avantT[a.id], territoire.contexteDepuis(racine, aujourdhui()));
+          noterEcarts({ touches: [], sortis: [{ entree: ecartes.creerEmployeur({ fichier: v.fichier, original: avantT[a.id], nom: avantT[a.id].nom, info: infoR, lieu: sas.lieuEmployeur(infoR), motif: a.motif, precision: a.precision, date: aujourdhui(), sorte: v.fichier === 'lieux' ? 'structure' : 'employeur', retiree: true }) }] });
+          journalAjouts.push(maintenant() + ' | ' + v.fichier + ' | ' + a.id + ' | retirée (' + ecartes.LIBELLES_MOTIFS[a.motif] + ')');
+        }
         fichesTouchees(v.fichier, courantT, r.texte).forEach(function (x) { journalAjouts.push(maintenant() + ' | ' + v.fichier + ' | ' + x.id + ' | ' + (x.nouvelle ? 'ajoutée' : 'modifiée')); });
         continue;
       }
@@ -898,7 +907,8 @@ function creerDepot(racine, options) {
     if (tests.code !== 0) {
       restaurer();
       const echecs = tests.sortie.split('\n').filter(function (l) { return /^\s*(not ok|✖)/.test(l); }).slice(0, 8).map(function (l) { return l.trim(); });
-      return { ok: false, code: 'tests', erreur: 'Les verifications automatiques ont echoue : rien n\'est publie, tout est remis comme avant.', echecs: echecs, details: tests.sortie.split('\n').slice(-25).join('\n') };
+      const autres = lignesModifiees(git(['status', '--porcelain'])).map(function (l) { return l.slice(3).trim(); }).filter(function (c) { return cibles.indexOf(c) === -1 && !/^docs\//.test(c); });
+      return { ok: false, code: 'tests', erreur: 'Les verifications automatiques ont echoue : rien n\'est publie, tout est remis comme avant.' + (autres.length ? ' Un autre travail est en cours dans le projet (' + autres.length + ' fichier' + (autres.length > 1 ? 's' : '') + ' pas encore rangé' + (autres.length > 1 ? 's' : '') + ') : c\'est probablement la cause. Reessayez quand il est termine.' : ''), echecs: echecs, autresEnCours: autres, details: tests.sortie.split('\n').slice(-25).join('\n') };
     }
 
     // Enregistrement Git local, uniquement sur les chemins de cette publication.
@@ -1417,8 +1427,9 @@ function creerDepot(racine, options) {
     const t = lireOuNull(path.resolve(racine, ecartes.CHEMIN));
     const liste = ecartes.parser(t ? t.toString('utf8') : '').map(function (e) {
       return { id: e.id, sorte: e.sorte, titre: e.titre, ecarteLe: e.ecarte_le, motif: e.motif, motifLibelle: ecartes.LIBELLES_MOTIFS[e.motif] || ecartes.LIBELLES_MOTIFS.inconnu, precision: e.precision || '',
-        reproposee: e.reproposee || { nb: 0, derniere: '' }, lieu: e.lieu || '', peutRemettre: e.sorte !== 'employeur' || !!(e.original && e.original.ligne),
-        source: e.sorte === 'changement' ? String((e.original && e.original.source_url) || '') : (e.sorte === 'employeur' ? String((e.original && e.original.ligne && (e.original.ligne.site || e.original.ligne.page)) || '') : '') };
+        reproposee: e.reproposee || { nb: 0, derniere: '' }, lieu: e.lieu || '', peutRemettre: (e.sorte !== 'employeur' && e.sorte !== 'structure') || !!(e.original && e.original.ligne),
+        retiree: !!e.retiree, fichier: (e.original && e.original.fichier) || '', ficheId: (e.original && e.original.ligne && e.original.ligne.id) || '',
+        source: e.sorte === 'changement' ? String((e.original && e.original.source_url) || '') : ((e.sorte === 'employeur' || e.sorte === 'structure') ? String((e.original && e.original.ligne && (e.original.ligne.site || e.original.ligne.page)) || '') : '') };
     }).sort(function (a, b) { return String(b.ecarteLe).localeCompare(String(a.ecarteLe)); });
     return { ok: true, lignes: liste, total: liste.length, motifs: ecartes.LIBELLES_MOTIFS };
   }

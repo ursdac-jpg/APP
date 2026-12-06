@@ -4,6 +4,10 @@ description: Veille légale : lit les réponses des assistants enregistrées par
 
 Reprise de la **veille légale** par le chemin rapide de l'outil de veille (onglet « Travailler avec Claude »). Denis a fait chercher les informations sur Internet par ChatGPT ou Perplexity, a collé chaque réponse dans l'outil, qui les a écrites en fichiers. Ton rôle : trier, comparer aux fiches, et **déposer des propositions** que Denis versera dans les sas puis validera une par une. **Pas de recherche large sur Internet** (décision de Denis, 02/12/2026, consigne 699) : tu ne peux ouvrir toi-même des pages que pour les vérifications bornées de l'étape 7 bis. Tu ne modifies pas toi-même les fiches publiées ni les fichiers `outils/sas/` : tout passe par les sas, avec les contrôles de l'outil.
 
+**Quand Denis te demande de chercher toi-même** (consigne 731, 07/12/2026), cela prime sur « Pas de recherche large » : cherche, puis **recoupe avec ChatGPT utilisé sans compte** (`chatgpt.com` dans le navigateur de l'application : aucun compte n'est nécessaire ; refuse les cookies non indispensables ; jamais de nom ni de donnée personnelle dans la demande). Au moins deux sources avant de déposer, et dis à Denis les écarts. Perplexity reste à Denis : si une troisième source manque, dis-le-lui. Si ChatGPT refuse ou coupe pour de bon, dis ce qui s'est passé au lieu de le supposer.
+
+**Le lundi matin** (consigne 732, 07/12/2026) : quand Denis colle la veille hebdomadaire de Perplexity, ne te contente pas de la trier : fais aussi la veille de la semaine toi-même et recoupe avec ChatGPT sans compte, puis réunis les trois avant de déposer. Les autres tâches en retard passent après, si le temps le permet.
+
 Fais, dans l'ordre :
 
 1. Lis `CLAUDE.md`, `docs/ETAT_DES_CHANTIERS.md` (partie 0), puis `git log -5` et `git status`. Ne fais jamais `git add -A`, aucun `push`, jamais `git stash`.

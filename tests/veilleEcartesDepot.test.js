@@ -100,3 +100,26 @@ test('compléter la raison d\'une écartée ; l\'historique est du texte que l\'
     const l = depot.listerEcartes().lignes[0]; assert.strictEqual(l.motif, 'autre'); assert.strictEqual(l.precision, 'trop local');
   } finally { nettoyer(d); }
 });
+
+test('fiche publiée retirée avec sa raison : historique « retirée », ligne d\'origine gardée, « remettre » la rend au sas (consigne 727)', () => {
+  const T = require('../outils/veilleTerritoire.js');
+  const d = depotJetable();
+  try {
+    const fiche = { id: 'pij-essai-24', type: 'formation-jeunes', nom: 'Point information jeunesse - Essai', description: 'Accueil des jeunes.', commune: 'Périgueux', zone: '', telephone: '05 53 00 00 00', site: 'https://exemple.fr/', portee: '24', rayons: 'jeunes', source: 'Essai', date: '2026-11-04', mail: '', adresse: '' };
+    ecrire(d, T.FICHIERS.lieux.chemin, T.formater(T.FICHIERS.lieux.colonnes, fiche) + '\n');
+    git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'fiche');
+    const depot = creerDepot(d, { aujourdhui: () => '2026-12-07' });
+    const sans = depot.publier([{ type: 'territoire', fichier: 'lieux', actions: [{ op: 'supprimer', id: fiche.id, motif: 'autre' }] }]);
+    assert.strictEqual(sans.ok, false, '« autre » sans précision : refusé, rien n\'est écrit');
+    const r = depot.publier([{ type: 'territoire', fichier: 'lieux', actions: [{ op: 'supprimer', id: fiche.id, motif: 'ferme' }] }]);
+    assert.ok(r.ok, JSON.stringify(r));
+    const h = depot.listerEcartes().lignes;
+    assert.strictEqual(h.length, 1);
+    assert.deepStrictEqual({ sorte: h[0].sorte, retiree: h[0].retiree, fichier: h[0].fichier, ficheId: h[0].ficheId, motif: h[0].motifLibelle, le: h[0].ecarteLe },
+      { sorte: 'structure', retiree: true, fichier: 'lieux', ficheId: fiche.id, motif: 'Fermeture d’établissement', le: '2026-12-07' });
+    const m = depot.publier([{ type: 'ecartes', actions: [{ op: 'remettre', id: h[0].id }] }]);
+    assert.ok(m.ok, JSON.stringify(m));
+    assert.strictEqual(depot.listerEcartes().total, 0);
+    assert.ok(fs.readFileSync(path.join(d, 'outils/sas/lieux.sas.txt'), 'utf8').includes(fiche.id), 'de retour dans le sas des structures');
+  } finally { nettoyer(d); }
+});

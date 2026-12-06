@@ -27155,7 +27155,8 @@ var _barreEtapesMaxAtteint = new WeakMap();
 // Saut par la barre (consigne 725) : le compte à rebours vers l'assistant est coupé, aucun onglet ne s'ouvre après coup.
 function _barreEtapesCouperDecompte() {
   if (typeof _intervalleDecompteIA !== 'undefined' && _intervalleDecompteIA) { clearInterval(_intervalleDecompteIA); _intervalleDecompteIA = null; }
-  if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
+  // Un assistant déjà ouvert reste en mémoire (sa réponse reste à coller) ; seul un compte à rebours pas encore terminé est abandonné.
+  if (typeof _etatTransitionIA !== 'undefined' && _etatTransitionIA && _etatTransitionIA.phase === 'decompte') { _etatTransitionIA = null; }
 }
 // Fil « Vous etes ici » des ecrans de NAVIGATION (consigne 68, maquette docs/MAQUETTE_BARRES_NAVIGATION_2026-10-30.html, variante A choisie par Denis le 30/10/2026) :
 // Comprendre le cadre, Comprendre les chiffres, Qui fait quoi. Ces ecrans ne sont pas des etapes a suivre dans l'ordre : pas de pastille, de chevron, de vert ni de jaune.
@@ -27214,8 +27215,12 @@ function barreEtapesModule(etapes, indexCourant, options) {
           (chevronAVenir ? ' style="opacity:0.4;"' : '') + ' aria-hidden="true"><i class="bi bi-chevron-double-right"></i></span>';
       }
       var routeRetour = (estFait && routeParIndex) ? routeParIndex(i) : null;
+      // options.aRevoir(i) (consigne 728) : marque « ! » sur une étape dont le contenu date d'avant une modification.
+      var aRevoir = !!(options && typeof options.aRevoir === 'function' && options.aRevoir(i));
+      if (aRevoir) { classe += ' pastille-etape-a-revoir'; }
       var contenu = '<span class="pastille-etape-action-icone">' + etape.icone + '</span>' +
-        '<span class="pastille-etape-action-label">' + etape.label + '</span>';
+        '<span class="pastille-etape-action-label">' + etape.label + '</span>' +
+        (aRevoir ? '<span class="marque-a-revoir" role="img" aria-label="à revoir" title="À revoir : vos informations ont changé depuis">!</span>' : '');
       if (routeRetour) {
         // TACHE (retour Denis 2026-09-02) : cliquable mais JAMAIS souligne --
         // c'est un repere de parcours, pas un lien de texte.
@@ -34409,10 +34414,10 @@ function barreHautVosDocuments(f) {
       if (typeof UCPM_NAV_ETAPES !== 'undefined') { return barreEtapesModule(UCPM_NAV_ETAPES, f.indexBarre) + bande; }
       break;
     case 'PREPA_ENTRETIEN':   // sortie de « M'entrainer a un entretien » : etape « Termine » (docs/CHANTIER_ATS_ET_ENTRETIEN_AMELIORATIONS_2026-10-19.md, D2)
-      if (typeof PREPA_ENTRETIEN_NAV_ETAPES !== 'undefined') { return barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, f.indexBarre) + bande; }
+      if (typeof PREPA_ENTRETIEN_NAV_ETAPES !== 'undefined') { return barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, f.indexBarre, { routeParIndex: _prepaEntretienRouteEtape }) + bande; }
       break;
     case 'REFORMULER':   // 28/10/2026 : la barre reste celle de Reformuler, dernier repere allume (jamais « Corriger mon CV » coche a tort)
-      if (typeof REFORMULER_CV_NAV_ETAPES !== 'undefined') { return barreEtapesModule(REFORMULER_CV_NAV_ETAPES, f.indexBarre) + bande; }
+      if (typeof REFORMULER_CV_NAV_ETAPES !== 'undefined') { return barreEtapesModule(REFORMULER_CV_NAV_ETAPES, f.indexBarre, { routeParIndex: _reformulerCvRouteEtape }) + bande; }
       break;
     case 'MAJ_CV':
     case 'PREPARER_LETTRE_ENTRETIEN':
@@ -34421,7 +34426,7 @@ function barreHautVosDocuments(f) {
     case 'CREER_CV_SANS':
       return _barreCreerCv(f.indexBarre) + bande;
     case 'CO_LETTRE':   // « Ecrire ma lettre » (retour utilisateur 2026-09-17) : etape « Termine »
-      if (typeof CO_LETTRE_NAV_ETAPES !== 'undefined') { return barreEtapesModule(CO_LETTRE_NAV_ETAPES, f.indexBarre) + bande; }
+      if (typeof CO_LETTRE_NAV_ETAPES !== 'undefined') { return barreEtapesModule(CO_LETTRE_NAV_ETAPES, f.indexBarre, { routeParIndex: _coLettreRouteEtape }) + bande; }
       break;
   }
   return bande;

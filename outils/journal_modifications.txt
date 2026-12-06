@@ -5798,3 +5798,23 @@
 2026-12-02 01:54 | mots-verifies | commandement-de-payer | revérifié
 2026-12-02 01:54 | mots-verifies | permis-a-1-euro-par-jour | revérifié
 2026-12-02 01:54 | mots-verifies | taux-d-emploi | revérifié
+2026-12-07 00:10 | lieux | point-information-jeunesse-belves-24 | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | lieux | point-information-jeunesse-buisson-de-cadouin-24 | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | lieux | point-information-jeunesse-les-portes-ferrees-87 | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | lieux | point-information-jeunesse-panazol-87 | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | lieux | point-information-jeunesse-saint-leonard-de-naublat-87 | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | lieux | point-information-jeunesse-saint-sulpice-les-feuilles-87 | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | employeurs | paraganba-limoges | retirée (Fermeture d’établissement)
+2026-12-07 00:10 | employeurs | protection-securite-privee | modifiée
+2026-12-07 00:10 | employeurs | dpd-france-limoges | modifiée
+2026-12-07 00:10 | employeurs | elringklinger-meillor | modifiée
+2026-12-07 00:10 | employeurs | internatel | modifiée
+2026-12-07 00:10 | employeurs | vival | modifiée
+2026-12-07 00:10 | offres | cerfrance-dordogne-recrutement | modifiée
+2026-12-07 00:10 | offres | le-populaire-du-centre-recrutement | modifiée
+2026-12-07 00:10 | offres | musee-national-de-prehistoire-recrutement | modifiée
+2026-12-07 00:26 | liens | legifrance-loi-2026-1104-tzcld | ajoutée
+2026-12-07 00:26 | liens | vie-publique-loi-tzcld-2026 | ajoutée
+2026-12-07 00:26 | liens | travail-emploi-guide-adaptation-examens-titres-pro-2027 | ajoutée
+2026-12-07 00:26 | cadre | emploi-territoires-zero-chomeur-longue-duree | ajoutée | nouvelle fiche
+2026-12-07 00:26 | cadre | handicap-adaptation-examens-titres-professionnels | ajoutée | nouvelle fiche

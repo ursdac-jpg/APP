@@ -4485,7 +4485,7 @@ function htmlAideModeVocalAssistant() {
   return '<p class="text-muted small mb-3">&#127908; Vous préférez parler plutôt qu’écrire ? Si votre assistant a une fonction vocale, collez d’abord le message par écrit, puis lancez la voix depuis la même conversation.</p>';
 }
 function _prepaEntretienRendreChoixAssistant() {
-  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 1) + _prepaEntretienBandePresentation() +
+  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 1, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Choisir l’assistant', 'Le clic prépare et copie automatiquement votre demande, puis ouvre l’assistant choisi.') +
     '<div class="cv-section prepa-entretien-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
@@ -4879,6 +4879,25 @@ function _coLettreRetourChoixAssistant() {
   _coLettreEcran = 'choix-assistant';
   if (typeof naviguerVers === 'function') { naviguerVers('co-lettre'); }
 }
+// Barre d'etapes cliquable (consigne 725) : revenir demande que le CV depose soit encore la ; « Terminé » demande une lettre.
+function _coLettreRouteEtape(i) {
+  var lettre = (dossier.ia && dossier.ia.lettre) || {};
+  var lettreFaite = !!(lettre.texte || (lettre.versions && lettre.versions.length));
+  if (i === 3) { return lettreFaite ? 'js:_coLettreVoirLettreDansVosDocuments()' : null; }
+  if (!_coLettreDocument) { return null; }
+  if (i === 0) { return 'js:_coLettreRetourDepot()'; }
+  if (!_coLettreCvRelu || _coLettreEtatCta().bloque) { return null; }
+  if (i === 1) { return 'js:_coLettreRetourChoixAssistant()'; }
+  return (_etatTransitionIA || lettreFaite) ? 'js:_coLettreAllerReponse()' : null;
+}
+function _coLettreAllerReponse() {
+  _coLettreEcran = 'reponse';
+  naviguerVers('co-lettre');
+}
+function _coLettreVoirLettreDansVosDocuments() {
+  dossier.dernierDocumentPrepare = 'lettre';
+  naviguerVers('resultats');
+}
 // Relance complete du parcours (bouton "Recommencer" de l'intro) : efface
 // le CV depose, repart de zero. La lettre deja ecrite (dossier.ia.lettre)
 // n'est PAS effacee ici -- meme regle que partout ailleurs, rien n'est
@@ -5156,7 +5175,7 @@ function _coLettreRendreDepot() {
   // renseigner). Idempotente (ne remplit que les valeurs encore nulles) :
   // sans effet une fois la personne deja passee par le bloc 4.
   if (typeof appliquerDefautsStyleCV === 'function') { appliquerDefautsStyleCV('lettre'); }
-  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0) + _coLettreBandePresentation() +
+  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise à qui la lettre s’adresse.') +
     '<details class="bloc-depli' + (cvPresent ? ' bd-ok' : '') + '" id="coLettreBlocCv"' + (ouvertBlocDepliManuel(_coLettreEtatDepot, 'blocCv', !cvPresent) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span>' +
@@ -6774,6 +6793,20 @@ function _reformulerCvRetourEchange() {
   if (typeof naviguerVers === 'function') { naviguerVers('reformuler-cv'); }
 }
 
+// Barre d'etapes cliquable (consigne 725) : revenir demande que le CV relu soit encore la ; plus loin, que la reponse existe.
+function _reformulerCvRouteEtape(i) {
+  if (!(_prepLEEtat && _prepLEEtat.cvTexte && _prepLEEtat.relectureFaite)) { return null; }
+  var reponse = !!_prepLEEtat.reponseAssistant;
+  if (i === 0) { return 'js:_reformulerCvRetourDepot()'; }
+  if (i === 1 || i === 2) { return (reponse || _etatTransitionIA || _prepLEEcran !== 'depot') ? 'js:_reformulerCvRetourEchange()' : null; }
+  if (i === 3) { return reponse ? 'js:_reformulerCvRevenirVerifierDepuisSorties()' : null; }
+  return (reponse && _prepLEEtat.propositionChoisieStruct) ? 'js:_reformulerCvAllerSorties()' : null;
+}
+function _reformulerCvAllerSorties() {
+  _prepLEEcran = 'sorties';
+  naviguerVers('reformuler-cv');
+}
+
 // Le bloc de contexte ajoute au prompt reformuler-cv.md : poste/domaine
 // vise (bloc 3 de "Preparer", NECESSAIRE), offre eventuelle (bloc 4), et
 // le texte du CV deja relu/masque (_prepLEEtat.cvTexte).
@@ -6901,7 +6934,7 @@ function _reformulerCvRendreEchange() {
       '<div class="bloc-depli-corps"><p class="preparer-detail">Ce point se débloque dès que vous avez choisi un assistant ci-dessus.</p></div></details>';
 
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, etapeBarre) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, etapeBarre, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
     htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Préparer', assistantChoisi ? SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI : 'Votre CV part chez l’assistant de votre choix, puis vous revenez coller sa réponse ici. Tout se passe sur cette page.') +
     blocA + blocB +
     '</div>' +
@@ -7481,7 +7514,7 @@ function _reformulerCvRendreVerifier() {
   // Cas "ce n'est pas un CV" : message clair, aucun CV fabrique.
   if (parse.pasUnCv) {
     app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3) +
+      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, { routeParIndex: _reformulerCvRouteEtape }) +
       htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Vérifier la réponse de l’assistant') +
       '<div class="reformuler-encart reformuler-encart-alerte">' +
       '<strong>L’assistant n’a pas reconnu un CV.</strong> Ce qu’il a lu ressemble plutôt à : ' +
@@ -7534,7 +7567,7 @@ function _reformulerCvRendreVerifier() {
       : '';
 
     app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
       htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Choisir une version', 'Le fond est le même dans les deux : mêmes expériences, mêmes dates, mêmes diplômes. ' +
       'Seules la formulation et la mise en ordre changent.') +
       (typeof htmlBlocPassagesDePage === 'function' ? htmlBlocPassagesDePage('reformuler') : '') +
@@ -7584,7 +7617,7 @@ function _reformulerCvRendreVerifier() {
   };
 
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
     htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Vérifier la version reformulée', 'Vous avez choisi « ' + (choix === 0 ? 'la plus proche de votre CV' : 'notre version recommandée') + ' ». ' +
     'Le fond n’a pas changé. Vous pouvez tout modifier ici.') +
     (typeof htmlBlocPassagesDePage === 'function' ? htmlBlocPassagesDePage('reformuler') : '') +
@@ -7991,7 +8024,7 @@ function _reformulerCvVersModele(struct) {
 function _reformulerCvRendreSorties() {
   var texte = (_prepLEEtat && _prepLEEtat.cvReformuleFinal) || '';
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 4) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 4, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
     htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Récupérer mon CV', 'Votre CV reformulé est prêt.') +
     '<div class="reformuler-cartes-choix reformuler-cartes-sorties">' +
     // ----- Sortie B (en premier : c'est la suite du parcours) : un de nos modeles, avec le choix du modele comme a la creation du CV -----
@@ -8907,7 +8940,7 @@ function htmlPreparerLettreEntretienDepliante() {
   // meme rendu que le Bilan / Coherence / Comparer (barre d'etapes puis
   // bande-reprise-module, en tete du contenu du module), pour ne jamais
   // confondre avec les boutons d'application en haut de la page.
-  var barreHaut = barreEtapesModule(navEtapes, 0);
+  var barreHaut = barreEtapesModule(navEtapes, 0, estReformuler ? { routeParIndex: _reformulerCvRouteEtape } : null);
   var boutonPres = '<div><button type="button" id="btnPrepLERevoirPres" class="btn-revoir-module">' +
     '<i class="bi ' + logoModule + '"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
@@ -9225,7 +9258,7 @@ function _prepLERendreEchange() {
   var titrePage = estMajEchange ? 'Préparer la mise à jour' : (titreParcoursRapide(dossier.pretChoixPremier) || 'Lettre et entretien en version rapide');
   var logoPage = estMajEchange ? 'bi-pencil-square' : 'bi-file-earmark-check';
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(navEtapesEchange, etapeBarre) + _prepLEBandeRevoirSurEcran(estMajEchange ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien') +
+    barreEtapesModule(navEtapesEchange, etapeBarre, { routeParIndex: function (i) { return i === 0 ? 'js:_prepLERetourDepot()' : null; } }) + _prepLEBandeRevoirSurEcran(estMajEchange ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien') +
     '<div class="text-center"><h1><i class="bi ' + logoPage + '"></i> ' + titrePage + '</h1>' +
     '<p class="sousTitre">' + (assistantChoisi ? SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI : 'Votre CV part chez l’assistant de votre choix, puis vous revenez coller sa réponse ici. Tout se passe sur cette page.') + '</p></div>' +
     // Le film du chemin choisi (« version rapide » : lettre ou fiche d'entretien), seulement ici, après le choix du chemin (consigne 691).
@@ -10313,7 +10346,7 @@ function brancherSyntheseAvantAssistant(cfg) {
 }
 
 function _coLettreRendreSynthese() {
-  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0) + _coLettreBandePresentation() +
+  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
     htmlSyntheseAvantAssistant({ type: 'lettre', document: _coLettreDocument });
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' + html + '</div>' +
@@ -10327,7 +10360,7 @@ function _coLettreRendreSynthese() {
 
 function _prepaEntretienRendreSynthese() {
   var lettreAReleire = !!(_prepaEntretienDocumentLettre && _prepaEntretienDocumentLettre !== 'skip' && !_prepaEntretienLettreRelue);   // même règle que « Préparer »
-  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0) + _prepaEntretienBandePresentation() +
+  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
     htmlSyntheseAvantAssistant({ type: 'entretien', document: _prepaEntretienDocumentCv, lettre: _prepaEntretienDocumentLettre, lettreRelue: _prepaEntretienLettreRelue, htmlLettre: _prepaEntretienHtmlLettre() });
   app.innerHTML = '<div class="page-catalogue-contenu prepa-entretien-parcours">' + html + '</div>' +
@@ -10364,7 +10397,7 @@ var _CO_LETTRE_ETAPES_DETAIL = [
 ];
 
 function _coLettreRendreChoixAssistant() {
-  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 1) + _coLettreBandePresentation() +
+  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 1, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Choisir l’assistant', 'Une lettre de motivation écrite avec l’assistant de votre choix.') +
     '<div class="cv-section co-lettre-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
@@ -10525,7 +10558,7 @@ function _coLettreRendreReponse() {
       '<button type="button" id="btnCoLettreRecollerReponse" class="btn btn-outline-secondary">Coller une nouvelle réponse</button>' +
       '</div></div>';
     app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
-      barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2) + _coLettreBandePresentation() +
+      barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
       htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Votre lettre') +
       contenuDejaImporteHTML +
       '</div>' +
@@ -10563,7 +10596,7 @@ function _coLettreRendreReponse() {
     htmlCollageUniquePage('LettreV1');
 
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
-    barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2) + _coLettreBandePresentation() +
+    barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'En attente de votre lettre') +
     '<div class="cv-section">' + contenuHTML + '</div>' +
     '</div>' +
@@ -10699,7 +10732,7 @@ function _prepaEntretienRendreReponse() {
     htmlCollageUniquePage('Entretien');
 
   app.innerHTML = '<div class="page-catalogue-contenu">' +
-    barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2) + _prepaEntretienBandePresentation() +
+    barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'En attente de votre préparation') +
     '<div class="cv-section">' + contenuHTML + '</div>' +
     '</div>' +
@@ -11002,7 +11035,7 @@ function _prepaEntretienRendrePreparer() {
     (prefsEntretienCourantes.ton && prefsEntretienCourantes.ton !== STYLE_CV_DEFAUTS.ton) ||
     (prefsEntretienCourantes.longueur && prefsEntretienCourantes.longueur !== STYLE_CV_DEFAUTS.longueur));
 
-  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0) + _prepaEntretienBandePresentation() +
+  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
     // Retour de Denis, 25/10/2026 : la bulle « Astuce » (voix de ChatGPT) est retirée, la page de présentation le dit déjà.
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise le poste et l’entreprise.') +
     '<details class="bloc-depli' + (bloc1Termine ? ' bd-ok' : '') + '" id="prepaEntretienBlocCv"' + (ouvertBlocDepliManuel(_prepaEntretienEtatPreparer, 'blocCv', !bloc1Termine) ? ' open' : '') + '>' +
@@ -11340,6 +11373,25 @@ function _prepaEntretienRetourPreparer() {
 function _prepaEntretienRetourChoixAssistant() {
   _prepaEntretienEcran = 'choix-assistant';
   if (typeof naviguerVers === 'function') { naviguerVers('prepa-entretien'); }
+}
+
+// Barre d'etapes cliquable (consigne 725) : meme regle que la lettre.
+function _prepaEntretienRouteEtape(i) {
+  var ficheFaite = !!(dossier.ia && dossier.ia.entretien && dossier.ia.entretien.presentation);
+  if (i === 3) { return ficheFaite ? 'js:_prepaEntretienVoirFicheDansVosDocuments()' : null; }
+  if (!_prepaEntretienDocumentCv) { return null; }
+  if (i === 0) { return 'js:_prepaEntretienRetourPreparer()'; }
+  if (_prepaEntretienRaisonsCta().length) { return null; }
+  if (i === 1) { return 'js:_prepaEntretienRetourChoixAssistant()'; }
+  return _etatTransitionIA ? 'js:_prepaEntretienAllerReponse()' : null;
+}
+function _prepaEntretienAllerReponse() {
+  _prepaEntretienEcran = 'reponse';
+  naviguerVers('prepa-entretien');
+}
+function _prepaEntretienVoirFicheDansVosDocuments() {
+  dossier.dernierDocumentPrepare = 'entretien';
+  naviguerVers('resultats');
 }
 
 // Bande "Revoir la présentation" partagée par les 5 écrans de travail.

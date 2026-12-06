@@ -86,7 +86,12 @@ function atsEtatNeuf() {
     reponseCollee: '',       // texte brut colle par la personne
     resultat: null,          // sortie de parserResultatAts
     detectionLocale: null,   // sortie de detecterTexteCache (au collage)
-    fiche: {}                // cases cochees de "Ma fiche"
+    fiche: {},               // cases cochees de "Ma fiche"
+    envoi: null,             // { empreinte, mode } de la derniere demande envoyee (consigne 728)
+    empreinteReponse: '',    // empreinte de la demande qui a donne la reponse affichee
+    nouvelleDemande: false,  // la personne a demande a recommencer alors qu'une reponse existe
+    attente: null,           // nouvelle reponse arrivee alors que des mots etaient coches
+    echecNouvelle: false     // la nouvelle reponse n'a rien donne : l'ancienne est gardee
   };
 }
 
@@ -164,6 +169,10 @@ function ouvrirAts() {
   var ecran = _atsEtat.ecran || 'preparer';
   // L'ancien ecran « Chez l'assistant » n'existe plus (decompte et fenetre du retour sont sur « Coller la reponse ») : une session reprise sur cet ecran y va.
   if (ecran === 'chez') { ecran = (typeof _etatTransitionIA !== 'undefined' && _etatTransitionIA) ? 'coller' : 'choix-assistant'; _atsEtat.ecran = ecran; }
+  // La reference peut avoir change depuis « Preparer » : on la relit avant de dessiner (« Preparer » le fait lui-meme).
+  if (ecran !== 'preparer') { _atsSynchroniserReference(); }
+  // Consigne 728 : une reponse deja obtenue reste atteignable depuis la page des assistants, par un « Continuer » jamais bloque.
+  var suite = ecran === 'choix-assistant' && _atsAReponse(_atsEtat);
   var rendu = ({
     preparer: _atsRendrePreparer,
     'choix-assistant': _atsRendreChoixAssistant,
@@ -174,12 +183,12 @@ function ouvrirAts() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu ats-module">' +
-    barreEtapesModule(ATS_ETAPES, ATS_ECRAN_VERS_ETAPE[ecran], { routeParIndex: _atsRouteEtape }) +
+    barreEtapesModule(ATS_ETAPES, ATS_ECRAN_VERS_ETAPE[ecran], { routeParIndex: _atsRouteEtape, aRevoir: _atsEtapeARevoir }) +
     _atsBandeReprise() +
     '<div class="ats-ecran" data-ats-ecran="' + ecran + '">' + rendu() + '</div>' +
     '</div>' +
     '<div class="barre-navigation-fixe">' +
-    barreNavigation('cv', null, null, { onclickPrecedent: _atsCibleRetour(ecran), terminerParcours: ecran === 'emporter', onclickTerminer: 'terminerParcoursSansFenetre()' }) +
+    barreNavigation('cv', suite ? 'ats-suite' : null, suite ? 'Continuer &#8594;' : null, { onclickPrecedent: _atsCibleRetour(ecran), onclickSuivant: suite ? "atsAllerA('resultat')" : undefined, terminerParcours: ecran === 'emporter', onclickTerminer: 'terminerParcoursSansFenetre()' }) +
     '</div>';
 
   _atsBrancherCommun();
@@ -212,7 +221,8 @@ function _atsCibleRetour(ecran) {
     preparer: "naviguerVers('ats-intro')",
     'choix-assistant': "atsAllerA('preparer')",
     coller: "atsAllerA('choix-assistant')",
-    resultat: "atsAllerA('coller')",
+    // Une reponse utilisable est la : « Retour » ramene aux assistants, pas a une fenetre de collage vide (consigne 728).
+    resultat: _atsAReponse(_atsEtat) ? "atsAllerA('choix-assistant')" : "atsAllerA('coller')",
     emporter: "atsAllerA('resultat')"
   };
   return map[ecran] || "naviguerVers('ats-intro')";
@@ -237,10 +247,27 @@ function _atsPretPourAssistant(e) {
   return !!((e.cvTexte || '').trim() && e.cvRelu && _atsReferencePrete(e));
 }
 
+// ------------------------------------------------------------
+//  Revenir apres une reponse (consigne 728, brique modules/retour-reponse/).
+// ------------------------------------------------------------
+function _atsResultatUtilisable(r) { return !!(r && r.lisible && !r.analyseImpossible); }
+function _atsAReponse(e) { return !!e && _atsResultatUtilisable(e.resultat); }
+// Ce qui sert a demander la comparaison : le CV et la reference.
+function _atsEmpreinte(e) {
+  var c = e.ciblage || {};
+  var metier = e.modeReference === 'metier' ? (e.metier && e.metier.nom) : c.metierCible;
+  return retourReponseEmpreinte([e.cvTexte, e.modeReference, metier, c.saisieLibre, c.entreprise, c.site, c.typeStructure]);
+}
+function _atsSituation(e) { return retourReponseSituation(_atsAReponse(e), e.empreinteReponse, _atsEmpreinte(e)); }
+// Marque « ! » sur « Resultat » et « Termine » quand les informations ont change depuis la reponse.
+function _atsEtapeARevoir(i) { return i >= 2 && !!_atsEtat && _atsSituation(_atsEtat) === 'perimee'; }
+function _atsNombreCoches(e) { return Object.keys(e.fiche || {}).filter(function (k) { return e.fiche[k]; }).length; }
+
 // Change d'ecran dans la session et redessine.
 function atsAllerA(ecran) {
   if (!_atsEtat) { _atsEtat = atsEtatNeuf(); }
   _atsEtat.ecran = ecran;
+  if (ecran !== 'resultat') { _atsEtat.echecNouvelle = false; }
   ouvrirAts();
 }
 
@@ -411,7 +438,11 @@ function _atsBrancherPreparer() {
 function _atsRendreChoixAssistant() {
   var e = _atsEtat;
   var metierLibelle = e.modeReference === 'metier' && e.metier ? e.metier.nom : (e.ciblage && e.ciblage.metierCible) || 'le métier visé';
-  return _atsTitre('Choisir l’assistant') +
+  var retour = { situation: _atsSituation(e), nouvelleDemande: e.nouvelleDemande, quoi: 'votre CV ou la référence' };
+  var tete = _atsTitre('Choisir l’assistant') + htmlRetourReponseDemande(retour);
+  // Rien a refaire : les assistants ne sont montres qu'a la demande.
+  if (retourReponseMasqueLesAssistants(retour)) { return tete; }
+  return tete +
     '<div class="cv-section">' +
     '<p class="mb-1"><strong>&#128203; Ce qui va être envoyé</strong></p>' +
     '<ul class="mb-1" style="padding-left:1.25rem;">' +
@@ -438,6 +469,10 @@ function _atsRendreChoixAssistant() {
 function _atsBrancherChoixAssistant() {
   // Revenir sur le choix de l'assistant annule une transition en cours.
   if (typeof _etatTransitionIA !== 'undefined' && _etatTransitionIA) { _etatTransitionIA = null; }
+  brancherRetourReponse({
+    nouvelle: function () { _atsEtat.nouvelleDemande = true; ouvrirAts(); },
+    garder: function () { _atsEtat.nouvelleDemande = false; ouvrirAts(); }
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-assistant-ats]'), function (el) {
     el.addEventListener('click', function () {
       var id = el.getAttribute('data-assistant-ats');
@@ -502,6 +537,7 @@ function _atsPreparerEtEnvoyer(assistantId) {
         construireTexteACopier: function () { return texte; },
         onApresValidation: function (urlAssistant, nomAssistant) {
           _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
+          _atsEtat.envoi = { empreinte: _atsEmpreinte(_atsEtat), mode: _atsEtat.modeReference };
           _atsTrack('ats_prompt_envoye');
           atsAllerA('coller');
         }
@@ -520,10 +556,20 @@ function _atsPreparerEtEnvoyer(assistantId) {
 
 // « Coller la reponse » lit et verifie (parseur pur) sans rien garder ; « Continuer » (barre du bas) lance la lecture et ouvre le resultat.
 function _atsRendreColler() {
-  return _atsTitre('Coller la réponse') + htmlCollageUniquePage('Ats');
+  // Une reponse existe deja : elle reste gardee, la personne peut y revenir sans rien coller.
+  var garde = _atsAReponse(_atsEtat) ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '';
+  return _atsTitre('Coller la réponse') + garde + htmlCollageUniquePage('Ats');
 }
 
 function _atsBrancherColler() {
+  brancherRetourReponse({
+    garder: function () {
+      if (typeof _intervalleDecompteIA !== 'undefined' && _intervalleDecompteIA) { clearInterval(_intervalleDecompteIA); }
+      _etatTransitionIA = null;
+      _atsEtat.nouvelleDemande = false;
+      atsAllerA('resultat');
+    }
+  });
   brancherCollageUniquePage({
     suffixe: 'Ats', idAncre: 'fcRacineAts', rerendre: ouvrirAts, evenementBloque: 'ats_popup_bloque',
     module: {
@@ -535,7 +581,7 @@ function _atsBrancherColler() {
     },
     verifier: function (texte) {
       var deps = (typeof extraireBlocJSONDepuisTexte === 'function') ? { extraireJSON: extraireBlocJSONDepuisTexte } : {};
-      var lu = (typeof parserResultatAts === 'function') ? parserResultatAts(texte, _atsEtat.cvTexte || '', deps, _atsEtat.modeReference) : null;
+      var lu = (typeof parserResultatAts === 'function') ? parserResultatAts(texte, _atsEtat.cvTexte || '', deps, (_atsEtat.envoi && _atsEtat.envoi.mode) || _atsEtat.modeReference) : null;
       return { ok: !!(lu && lu.lisible) };
     },
     onChangerAssistant: function () {
@@ -544,27 +590,50 @@ function _atsBrancherColler() {
       atsAllerA('choix-assistant');
     },
     onContinuer: function (texte) {
-      _atsEtat.reponseCollee = texte;
-      _atsImporterReponse();
+      _atsImporterReponse(texte);
     }
   });
 }
 
 // Lit la reponse collee -> parseur + detection locale -> ecran resultat.
-function _atsImporterReponse() {
+function _atsImporterReponse(texte) {
   var e = _atsEtat;
+  var envoi = e.envoi || {};
   var deps = (typeof extraireBlocJSONDepuisTexte === 'function') ? { extraireJSON: extraireBlocJSONDepuisTexte } : {};
-  e.resultat = (typeof parserResultatAts === 'function')
-    ? parserResultatAts(e.reponseCollee || '', e.cvTexte || '', deps, e.modeReference)
+  var lu = (typeof parserResultatAts === 'function')
+    ? parserResultatAts(texte || '', e.cvTexte || '', deps, envoi.mode || e.modeReference)
     : null;
-  e.detectionLocale = (typeof detecterTexteCache === 'function')
-    ? detecterTexteCache(e.cvTexte || '')
-    : { suspect: false, extraits: [] };
+  var arrivee = {
+    texte: texte || '',
+    resultat: lu,
+    empreinte: envoi.empreinte || _atsEmpreinte(e),
+    detectionLocale: (typeof detecterTexteCache === 'function') ? detecterTexteCache(e.cvTexte || '') : { suspect: false, extraits: [] }
+  };
   _atsTrack('ats_resultat_importe', {
-    lisible: !!(e.resultat && e.resultat.lisible),
-    triche: !!((e.resultat && e.resultat.texteCache && e.resultat.texteCache.suspect) || (e.detectionLocale && e.detectionLocale.suspect))
+    lisible: !!(lu && lu.lisible),
+    triche: !!((lu && lu.texteCache && lu.texteCache.suspect) || (arrivee.detectionLocale && arrivee.detectionLocale.suspect))
   });
+  e.nouvelleDemande = false;
+  e.attente = null;
+  e.echecNouvelle = false;
+  // Consigne 728 : une reponse deja la n'est jamais perdue sans que la personne le sache.
+  if (_atsAReponse(e) && arrivee.texte !== e.reponseCollee) {
+    if (!_atsResultatUtilisable(lu)) { e.echecNouvelle = true; atsAllerA('resultat'); return; }
+    if (_atsNombreCoches(e)) { e.attente = arrivee; atsAllerA('resultat'); return; }
+  }
+  _atsGarderReponse(arrivee);
   atsAllerA('resultat');
+}
+
+// La reponse arrivee devient la reponse affichee ; les coches ne tombent que si la reponse est differente.
+function _atsGarderReponse(arrivee) {
+  var e = _atsEtat;
+  if (arrivee.texte !== e.reponseCollee) { e.fiche = {}; }
+  e.reponseCollee = arrivee.texte;
+  e.resultat = arrivee.resultat;
+  e.empreinteReponse = arrivee.empreinte;
+  e.detectionLocale = arrivee.detectionLocale;
+  e.attente = null;
 }
 
 // ============================================================
@@ -597,7 +666,12 @@ function _atsRendreResultat() {
     ? r.texteCache.extraits
     : ((e.detectionLocale && e.detectionLocale.extraits) || []);
 
-  return _atsTitre('Le résultat') +
+  // En tete : le choix a faire si une nouvelle reponse attend, sinon ce qu'il faut savoir sur celle qui est affichee.
+  var retour = e.attente
+    ? htmlRetourReponseArrivee({ nombre: _atsNombreCoches(e), unite: ['mot', 'mots'], lieu: 'Ma fiche' })
+    : (e.echecNouvelle ? htmlRetourReponseEchec() : '') + htmlRetourReponseResultat(_atsSituation(e));
+
+  return _atsTitre('Le résultat') + retour +
     _atsEncart('&#9878;&#65039;', '<strong>Ni un test ni une note.</strong> Ce module n’est pas un logiciel de tri : il en imite la vérification pour vous montrer, en clair, quels mots attendus sont présents dans votre CV et lesquels faire ressortir. Ce sont des pistes, si vous le souhaitez.', 'ok') +
     (texteCacheSuspect ? _atsEncartTriche(extraitsTriche, r.texteCache && r.texteCache.explication) : '') +
     (r.sansOffre ? _atsBlocSansOffre(r.sansOffre) : _atsBlocMotsReference(r)) +
@@ -748,6 +822,11 @@ function _atsBonASavoir(r) {
 }
 
 function _atsBrancherResultat() {
+  brancherRetourReponse({
+    nouvelle: function () { _atsEtat.nouvelleDemande = true; atsAllerA('choix-assistant'); },
+    prendre: function () { if (_atsEtat.attente) { _atsGarderReponse(_atsEtat.attente); } ouvrirAts(); },
+    ancienne: function () { _atsEtat.attente = null; ouvrirAts(); }
+  });
   var re = document.getElementById('btnAtsRecoller');
   if (re) { re.addEventListener('click', function () { atsAllerA('coller'); }); }
   var f = document.getElementById('btnAtsVersFiche');

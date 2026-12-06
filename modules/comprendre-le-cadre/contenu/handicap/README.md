@@ -24,7 +24,7 @@ consignée dans `handicap.collecte.md`.
    le 2026-09-11 et datées dans `liens-verifies.txt` : `ameli-demander-pension-invalidite`,
    `ameli-entree-invalidite`, `pour-les-personnes-agees-conge-proche-aidant`, `pour-les-personnes-agees-ajpa`.
 
-## Les 16 fiches
+## Les 17 fiches
 
 | id | titre |
 |---|---|
@@ -44,6 +44,7 @@ consignée dans `handicap.collecte.md`.
 | `handicap-le-complement-de-ressources-de-l-aah-existe-t-il-encore` | Le complément de ressources de l'AAH existe-t-il encore ? |
 | `handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah` | Qui peut recevoir l'allocation aux adultes handicapés (AAH) ? |
 | `handicap-comment-demander-l-aah-et-que-faire-en-cas-de-refus-ou-de-renouvellement` | Comment demander l'AAH, et que faire en cas de refus ou de renouvellement ? |
+| `handicap-adaptation-examens-titres-professionnels` | Passer un titre professionnel avec un handicap : un nouveau guide pour adapter l'examen à partir de 2027 |
 
 ## Recoupements
 

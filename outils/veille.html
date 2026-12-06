@@ -533,6 +533,13 @@
   .btn.mt-cote-plein { background:var(--contenu); border-color:var(--contenu); color:var(--contenu-texte); }
   .mt-barre-marques { position:sticky; top:0; z-index:5; display:flex; gap:.8rem; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:.5rem 0; padding:.6rem .8rem; border-radius:var(--radius); background:var(--contenu-bg); border:2px solid var(--contenu); }
   .mt-occupe { margin-top:.5rem; }
+  .mt-onglets { display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; }
+  .mt-choix { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.45rem; }
+  .mt-decider { padding-top:.45rem; border-top:1px dashed var(--border-strong); }
+  .mt-choix input { flex:1; min-width:220px; } .mt-choix select { width:auto; }
+  .btn.mt-pris { background:var(--accent); border-color:var(--accent); color:#fff; }
+  body.dark .btn.mt-pris { color:#04202e; }
+  .mt-barre-marques.mt-bas { top:auto; bottom:3.8rem; }
   .mt-actions.mt-deux { grid-template-columns:1fr 1fr; } .mt-actions.mt-quatre { grid-template-columns:1fr 1fr; }
   .mt-fiche { border:1px solid var(--border); border-left-width:6px; border-radius:var(--radius); background:var(--bg-card); padding:.6rem .8rem; margin:.45rem 0; }
   .mt-fiche.rouge { border-left-color:var(--alert); } .mt-fiche.ambre { border-left-color:var(--warn); } .mt-fiche.vert { border-left-color:var(--ok); padding:.4rem .8rem; }
@@ -5664,7 +5671,7 @@
   function majVersBalayage(duree) { majVers(function () { ouvrirBalayage(duree); }); }
   function majOuvrirAValider() { $('chgOuvrir').click(); }
   /* ---------- Le test des adresses du mois : les trois registres de « Qui fait quoi », un seul bouton, un bilan. Ne modifie rien. ---------- */
-  var _majTest = { minuteur: null, ouverte: '', msg: '', msgOk: false, etats: null, nouveaux: [], marques: [], occupe: false };
+  var _majTest = { minuteur: null, ouverte: '', msg: '', msgOk: false, etats: null, nouveaux: [], choix: {}, donnees: null, retirees: [], onglet: 'test', occupe: false };
   // Un enregistrement dure environ une minute (l'outil vérifie que tout fonctionne avant de ranger) : pendant ce temps, tous les boutons de l'écran sont bloqués et un bandeau le dit.
   // Deux enregistrements en même temps se bloqueraient l'un l'autre (« enregistrement précédent interrompu »).
   function majTestEnregistrer(promesse) {
@@ -5672,79 +5679,74 @@
     var fin = function () { _majTest.occupe = false; };
     return promesse.then(function (r) { fin(); return r; }, function (e) { fin(); throw e; });
   }
-  function majTestEstMarquee(f, id) { return _majTest.marques.some(function (m) { return m.registre === f && m.id === id; }); }
   // L’écran se remet à jour tout seul dès qu’on y revient (fenêtre ou onglet retrouvé) et dès qu’une fiche vient d’être enregistrée ailleurs dans l’outil.
   window.majTestRafraichir = function () { if (document.getElementById('majTestAdresses')) { majTestRendre(); } };
   window.addEventListener('focus', window.majTestRafraichir);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { window.majTestRafraichir(); } });
   var MAJ_TEST_LIBELLES = { lieux: 'Structures', employeurs: 'Employeurs', offres: 'Pages d\'offres' };
   var MAJ_TEST_MOTIFS = { introuvable: 'ne répond plus', ailleurs: 'mène vers un autre site', 'ferme-repertoire': 'fermé d’après le répertoire officiel' };
-  // ---- Les lignes du test, en trois groupes (maquette docs/maquettes/maquette-test-adresses-du-mois.html) : ne répondent plus (rouge), ont déménagé (orange), déjà traitées (vert). ----
-  function majTestBtnFiche(fichier, p, classe, texte) { return '<button class="btn ' + classe + '" type="button" data-maj-fiche="' + echap(fichier) + '" data-maj-id="' + echap(p.id || '') + '" data-maj-nom="' + echap(p.nom) + '">' + texte + '</button>'; }
+  // ---- Les lignes du test (consigne 727) : ouvrir le site, chercher, DÉCIDER sur chaque ligne, puis UN SEUL « Enregistrer » pour toutes les décisions. ----
+  // Groupes : ne répondent plus (rouge), ont déménagé (orange), mises de côté (violet), traitées (vert). Les fiches retirées ont leur onglet, avec la raison.
+  var MAJ_TEST_MAX = 40;
+  var MAJ_RAISONS = [['ferme', 'Fermeture d’établissement'], ['absent', 'Absent du territoire'], ['introuvable', 'Site disparu, entreprise introuvable'], ['autre', 'Autre raison']];
+  function mtAttr(s) { return echap(s == null ? '' : s).replace(/"/g, '&quot;'); }
+  function majTestBtnFiche(fichier, p, classe, texte) { return '<button class="btn ' + classe + '" type="button" data-maj-fiche="' + mtAttr(fichier) + '" data-maj-id="' + mtAttr(p.id || '') + '" data-maj-nom="' + mtAttr(p.nom) + '">' + texte + '</button>'; }
   function majTestLigne(etiquette, valeur, suite) { return '<div class="mt-ligne"><span class="mt-etiq">' + etiquette + '</span><span class="mono">' + echap(valeur) + '</span>' + (suite || '') + '</div>'; }
-  function majTestFicheAilleurs(a) {
-    var p = a.p, f = a.fichier, cle = f + ':' + p.id, https = /^https:\/\//.test(p.finale || '');
-    var ids = ' data-maj-id="' + echap(p.id) + '" data-maj-nom="' + echap(p.nom) + '"';
-    var voir = /^https?:\/\//.test(p.finale || '') ? ' <a class="btn petit neutre" href="' + echap(p.finale) + '" target="_blank" rel="noopener noreferrer">Voir cette page ↗</a>' : '';
-    var h = '<div class="mt-fiche ambre"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache du">Le site a déménagé</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
-      + majTestLigne('Adresse enregistrée', p.url) + majTestLigne('Arrive maintenant sur', p.finale, voir);
-    if (_majTest.ouverte === cle) {
-      return h + '<div class="mt-confirmer"><strong>Remplacer l’adresse de cette fiche ?</strong><br><span class="mini">Ancienne : </span><span class="mono">' + echap(p.url) + '</span><br><span class="mini">Nouvelle : </span><span class="mono">' + echap(p.finale) + '</span>'
-        + '<br><span class="mini">À faire seulement si vous avez ouvert la nouvelle page et que c’est bien la bonne. La fiche sera datée d’aujourd’hui. Vous pourrez annuler juste après.</span>'
-        + '<div class="mt-rangee"><button class="btn primaire" type="button" data-maj-confirmer="' + echap(f) + '"' + ids + '>Oui, je l’ai ouverte, remplacer</button> <button class="btn" type="button" data-maj-annuler-choix="1">Non, retour</button></div></div></div>';
+  function majTestLien(url, texte, classe) { return /^https?:\/\//.test(url || '') ? '<a class="btn petit ' + (classe || 'neutre') + '" href="' + mtAttr(url) + '" target="_blank" rel="noopener noreferrer">' + texte + ' ↗</a>' : ''; }
+  function majTestChercher(p) { return majTestLien(window.veilleUrlRecherche('site', p.nom, p.lieu ? { commune: p.lieu, adresse: '' } : null, '', ''), 'Chercher sur le web'); }
+  function majTestPrecisions(cle) {
+    var c = _majTest.choix[cle]; if (!c) { return ''; }
+    var k = ' data-mt-cle="' + mtAttr(cle) + '"';
+    if (c.type === 'retirer') {
+      return '<div class="mt-choix"><span class="mt-etiq">Raison du retrait</span><select data-mt-champ="motif"' + k + ' aria-label="Raison du retrait">' + MAJ_RAISONS.map(function (m) { return '<option value="' + m[0] + '"' + (c.motif === m[0] ? ' selected' : '') + '>' + m[1] + '</option>'; }).join('') + '</select>'
+        + (c.motif === 'autre' ? '<input type="text" data-mt-champ="precision"' + k + ' value="' + mtAttr(c.precision) + '" placeholder="Votre raison, en quelques mots" aria-label="Votre raison">' : '') + '</div>';
     }
-    var prendre = https
-      ? '<div class="mt-action"><button class="btn primaire" type="button" data-maj-prendre="' + echap(f) + '"' + ids + '>Prendre la nouvelle adresse</button><span class="mini">Le site a vraiment changé de nom. La fiche prend l’adresse d’arrivée.</span></div>'
-      : '<div class="mt-action"><button class="btn" type="button" disabled>Prendre la nouvelle adresse</button><span class="mini"><strong>Indisponible :</strong> l’arrivée n’est pas sécurisée (http). Gardez la fiche telle quelle, ou ouvrez-la pour corriger à la main.</span></div>';
-    return h + '<div class="mt-actions">' + prendre
-      + '<div class="mt-action"><button class="btn mt-garder" type="button" data-maj-garder="' + echap(f) + '"' + ids + '>Garder telle quelle</button><span class="mini">Le site s’ouvre bien, c’est une simple redirection. On n’en reparle plus.</span></div>'
-      + '<div class="mt-action">' + majTestBtnFiche(f, p, 'neutre', 'Ouvrir la fiche') + '<span class="mini">Pour la modifier à la main (autre adresse, texte).</span></div></div></div>';
+    if (c.type === 'adresse') { return '<div class="mt-choix"><span class="mt-etiq">Nouvelle adresse</span><input type="url" class="mt-saisie" data-mt-champ="adresse"' + k + ' value="' + mtAttr(c.adresse) + '" placeholder="https://..." aria-label="Nouvelle adresse du site"></div>'; }
+    return '';
+  }
+  // liste : [type, libellé, raison d'indisponibilité]. Recliquer sur le choix pris l'annule.
+  function majTestDecisions(cle, liste) {
+    var c = _majTest.choix[cle];
+    return '<div class="mt-choix mt-decider"><span class="mt-etiq">Que faire ?</span>' + liste.map(function (x) {
+      var pris = !!c && c.type === x[0];
+      return '<button class="btn petit' + (pris ? ' mt-pris' : '') + '" type="button" aria-pressed="' + pris + '" data-mt-choix="' + x[0] + '" data-mt-cle="' + mtAttr(cle) + '"' + (x[2] ? ' disabled title="' + mtAttr(x[2]) + '"' : '') + '>' + (pris ? '✓ ' : '') + x[1] + '</button>';
+    }).join('') + '</div>' + majTestPrecisions(cle);
+  }
+  function majTestEntete(p, f, classe, etiquette, couleur) { return '<div class="mt-fiche ' + couleur + '"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache ' + classe + '">' + etiquette + '</span>' + (p.lieu ? '<span class="mini">' + echap(p.lieu) + '</span>' : '') + '<span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'; }
+  function majTestFicheAilleurs(a) {
+    var p = a.p, f = a.fichier, https = /^https:\/\//.test(p.finale || '');
+    return majTestEntete(p, f, 'du', 'Le site a déménagé', 'ambre') + majTestLigne('Adresse enregistrée', p.url) + majTestLigne('Arrive maintenant sur', p.finale)
+      + '<div class="mt-choix">' + majTestLien(p.finale, 'Ouvrir la nouvelle page', 'primaire') + majTestLien(p.url, 'Ouvrir l’ancienne') + majTestChercher(p) + majTestBtnFiche(f, p, 'petit neutre', 'Ouvrir la fiche') + '</div>'
+      + majTestDecisions(f + ':' + p.id, [['prendre', 'Prendre la nouvelle adresse', https ? '' : 'L’arrivée n’est pas sécurisée (http)'], ['adresse', 'Autre adresse'], ['garder', 'Garder telle quelle'], ['retirer', 'Fermé : retirer']]) + '</div>';
   }
   function majTestFicheMorte(a) {
-    var p = a.p, f = a.fichier, ids = ' data-maj-id="' + echap(p.id) + '" data-maj-nom="' + echap(p.nom) + '"';
-    if (majTestEstMarquee(f, p.id)) {
-      return '<div class="mt-fiche violet"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache mt-violet">Marquée : lien à masquer</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
-        + majTestLigne('Adresse enregistrée', p.url)
-        + '<div class="mt-rangee"><span class="mini" style="align-self:center"><strong>Pas encore enregistré.</strong> Le bouton violet « Enregistrer » en haut de la liste valide toutes les fiches marquées d’un coup.</span><button class="btn petit" type="button" data-maj-demarquer="' + echap(f) + '"' + ids + '>Annuler le marquage</button></div></div>';
-    }
-    // Petit employeur local (brique B.82) : pas de site ; le répertoire officiel des entreprises le dit fermé. On vérifie sur la page publique, puis on ouvre la fiche pour la retirer.
-    if (p.motif === 'ferme-repertoire') {
-      var voirRep = /^https:\/\//.test(p.repertoire || '') ? '<a class="btn primaire" href="' + echap(p.repertoire) + '" target="_blank" rel="noopener noreferrer">Voir dans le répertoire officiel ↗</a>' : '';
-      return '<div class="mt-fiche rouge"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache mt-rouge">Fermé d’après le répertoire officiel</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
-        + '<div class="mt-actions mt-deux"><div class="mt-action">' + voirRep + '<span class="mini">Petit employeur local, sans site : vérifiez d’abord sur la page officielle de l’établissement.</span></div>'
-        + '<div class="mt-action">' + majTestBtnFiche(f, p, 'neutre', 'Ouvrir la fiche') + '<span class="mini">Fermeture confirmée : retirez la fiche ; la ligne passe en « traitée ».</span></div></div></div>';
-    }
-    var h = '<div class="mt-fiche rouge"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache mt-rouge">Ne répond plus</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
-      + majTestLigne('Adresse enregistrée', p.url);
-    return h + '<div class="mt-actions mt-deux"><div class="mt-action">' + majTestBtnFiche(f, p, 'primaire', 'Ouvrir la fiche pour la corriger') + '<span class="mini">Vous avez trouvé la nouvelle adresse du site : corrigez-la, la fiche passe en « traitée ».</span></div>'
-      + '<div class="mt-action"><button class="btn mt-cote" type="button" data-maj-cote="' + echap(f) + '"' + ids + '>Masquer le lien pour l’instant</button><span class="mini">L’organisme existe mais son site est fermé. La fiche est marquée (violet) ; vous enregistrez ensuite toutes les fiches marquées d’un coup.</span></div></div></div>';
+    var p = a.p, f = a.fichier, ferme = p.motif === 'ferme-repertoire';
+    // Petit employeur local (brique B.82) : pas de site ; le répertoire officiel des entreprises le dit fermé.
+    var ouvrir = ferme ? majTestLien(p.repertoire, 'Voir dans le répertoire officiel', 'primaire') : majTestLien(p.url, 'Ouvrir le site', 'primaire');
+    return majTestEntete(p, f, 'mt-rouge', ferme ? 'Fermé d’après le répertoire officiel' : 'Ne répond plus', 'rouge') + (ferme ? '' : majTestLigne('Adresse enregistrée', p.url))
+      + '<div class="mt-choix">' + ouvrir + majTestChercher(p) + majTestBtnFiche(f, p, 'petit neutre', 'Ouvrir la fiche') + '</div>'
+      + majTestDecisions(f + ':' + p.id, ferme ? [['retirer', 'Fermé : retirer'], ['adresse', 'Nouvelle adresse']] : [['retirer', 'Fermé : retirer'], ['adresse', 'Nouvelle adresse'], ['masquer', 'Masquer le lien pour l’instant']]) + '</div>';
   }
-  // Une fiche mise de côté : le lien est masqué au public (fichier en-attente.txt), la fiche reste. Ce que dit le dernier test du site, et trois gestes pour la suite.
+  // Une fiche mise de côté : le lien est masqué au public (fichier en-attente.txt), la fiche reste. Ce que dit le dernier test du site, et les gestes pour la suite.
   var MAJ_TEST_COTE = { ferme: 'Le site ne répond toujours pas.', revenu: 'Le site répond de nouveau.', ailleurs: 'Le site mène maintenant vers une autre adresse.', incertain: 'Le test n’a pas pu confirmer le site (il refuse peut-être les robots) : ouvrez-le vous-même.', 'pas-teste': 'Pas encore retestée depuis la mise de côté.' };
   function majTestFicheCote(a) {
-    var m = a.p, f = a.fichier, cle = 'retablir|' + f + ':' + m.id, ids = ' data-maj-id="' + echap(m.id) + '" data-maj-nom="' + echap(m.nom) + '"', revenu = m.test === 'revenu';
-    var voir = /^https?:\/\//.test(m.url || '') ? ' <a class="btn petit neutre" href="' + echap(m.url) + '" target="_blank" rel="noopener noreferrer">Voir cette page ↗</a>' : '';
+    var m = a.p, f = a.fichier, cle = 'retablir|' + f + ':' + m.id, ids = ' data-maj-id="' + mtAttr(m.id) + '" data-maj-nom="' + mtAttr(m.nom) + '"', revenu = m.test === 'revenu';
+    var voir = majTestLien(m.url, 'Ouvrir le site');
     var h = '<div class="mt-fiche violet"><div class="mt-ligne"><strong>' + echap(m.nom) + '</strong> <span class="etat-tache mt-violet">Mise de côté</span>' + (revenu ? ' <span class="etat-tache fait">Le site répond de nouveau</span>' : '') + '<span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[f] || f) + '</span></div>'
       + majTestLigne('Mise de côté depuis', dateFr(String(m.constat || '').slice(0, 10)) + (m.jours > 0 ? ' (' + m.jours + ' jour' + (m.jours > 1 ? 's' : '') + ')' : ' (aujourd’hui)'), '')
-      + majTestLigne('Dernier test' + (m.testeLe ? ' du ' + dateFr(String(m.testeLe).slice(0, 10)) : ''), MAJ_TEST_COTE[m.test] || '', voir);
+      + majTestLigne('Dernier test' + (m.testeLe ? ' du ' + dateFr(String(m.testeLe).slice(0, 10)) : ''), MAJ_TEST_COTE[m.test] || '', ' ' + voir + ' ' + majTestChercher(m));
     if (m.adresseChangee) { h += '<div class="mini">L’adresse de la fiche a changé depuis le test : refaites le test pour voir si le nouveau site répond.</div>'; }
     if (m.arevoir) { h += '<div class="mini"><strong>Plus de 90 jours sans nouvel avis :</strong> gardez la fiche de côté, ou retirez-la du registre.</div>'; }
-    if (_majTest.ouverte === 'retirer|' + f + ':' + m.id) {
-      return h + '<div class="mt-confirmer"><strong>Retirer cette fiche du registre ?</strong><br><span class="mini">À faire seulement si l’organisme n’a plus d’activité. La fiche disparaît de l’application. Vous pourrez défaire juste après avec « Défaire la dernière publication ».</span>'
-        + '<div class="mt-rangee"><button class="btn mt-cote-plein" type="button" data-maj-retirer-ok="' + echap(f) + '"' + ids + '>Oui, retirer la fiche</button> <button class="btn" type="button" data-maj-annuler-choix="1">Non, retour</button></div></div></div>';
-    }
     if (_majTest.ouverte === cle) {
       return h + '<div class="mt-confirmer"><strong>Remettre le lien de cette fiche ?</strong><br><span class="mini">Le public verra de nouveau l’adresse du site : </span><span class="mono">' + echap(m.urlActuelle || m.url) + '</span><br><span class="mini">À faire seulement si vous avez ouvert le site et qu’il s’affiche bien. Vous pourrez annuler juste après.</span>'
-        + '<div class="mt-rangee"><button class="btn primaire" type="button" data-maj-retablir-ok="' + echap(f) + '"' + ids + '>Oui, remettre le lien</button> <button class="btn" type="button" data-maj-annuler-choix="1">Non, retour</button></div></div></div>';
+        + '<div class="mt-rangee"><button class="btn primaire" type="button" data-maj-retablir-ok="' + mtAttr(f) + '"' + ids + '>Oui, remettre le lien</button> <button class="btn" type="button" data-maj-annuler-choix="1">Non, retour</button></div></div></div>';
     }
-    return h + '<div class="mt-actions mt-quatre"><div class="mt-action"><button class="btn ' + (revenu ? 'primaire' : 'mt-cote') + '" type="button" data-maj-retablir="' + echap(f) + '"' + ids + '>Remettre le lien</button><span class="mini">Le site fonctionne : le public le revoit. Nouvelle adresse du site ? Corrigez-la dans la fiche, le lien revient tout seul.</span></div>'
-      + '<div class="mt-action"><button class="btn" type="button" data-maj-garder-cote="' + echap(f) + '"' + ids + '>Garder de côté</button><span class="mini">Toujours fermé : on laisse le message, et le rappel des 90 jours repart.</span></div>'
-      + '<div class="mt-action">' + majTestBtnFiche(f, { id: m.id, nom: m.nom }, 'neutre', 'Ouvrir la fiche') + '<span class="mini">Pour saisir la nouvelle adresse du site.</span></div>'
-      + '<div class="mt-action"><button class="btn" type="button" data-maj-retirer="' + echap(f) + '"' + ids + '>Retirer la fiche</button><span class="mini">Plus d’activité : la fiche disparaît du registre (annulation possible).</span></div></div></div>';
+    return h + '<div class="mt-choix"><button class="btn petit ' + (revenu ? 'primaire' : 'mt-cote') + '" type="button" data-maj-retablir="' + mtAttr(f) + '"' + ids + '>Remettre le lien</button><button class="btn petit" type="button" data-maj-garder-cote="' + mtAttr(f) + '"' + ids + '>Garder de côté</button>' + majTestBtnFiche(f, { id: m.id, nom: m.nom }, 'petit neutre', 'Ouvrir la fiche') + '</div>'
+      + majTestDecisions(f + ':' + m.id, [['retirer', 'Fermé : retirer'], ['adresse', 'Nouvelle adresse']]) + '</div>';
   }
-  // Le quatrième groupe, toujours visible : combien de sites fermés par registre, ce que le dernier test en dit, et un retest réduit à ces seules fiches.
+  // Le groupe des mises de côté : combien de sites fermés par registre, ce que le dernier test en dit, et un retest réduit à ces seules fiches.
   function majTestBlocCote(cote) {
-    var MAX = 40, par = { lieux: 0, employeurs: 0, offres: 0 }, revenus = 0;
+    var par = { lieux: 0, employeurs: 0, offres: 0 }, revenus = 0;
     cote.forEach(function (c) { par[c.fichier] = (par[c.fichier] || 0) + 1; if (c.p.test === 'revenu') { revenus++; } });
     var tri = cote.slice().sort(function (a, b) { return (b.p.test === 'revenu') - (a.p.test === 'revenu') || (b.p.jours || 0) - (a.p.jours || 0); });
     var h = '<div class="mt-bloc-cote"><h3 class="mt-titre">Sites fermés, mis de côté <span class="etat-tache mt-violet">' + cote.length + '</span></h3>'
@@ -5753,33 +5755,59 @@
     if (!cote.length) { return h + '<div class="mini">Aucune fiche mise de côté.</div></div>'; }
     h += '<div class="mt-rangee"><button class="btn mt-cote" type="button" data-maj-retester-cote="1">Retester seulement ces ' + cote.length + ' site' + (cote.length > 1 ? 's' : '') + '</button><span class="mini" style="align-self:center">Quelques instants : seuls les sites fermés sont revérifiés.</span></div>';
     if (revenus) { h += '<div class="note ok" style="margin-top:.4rem"><span>&#9989;</span><span><strong>' + revenus + ' site' + (revenus > 1 ? 's répondent' : ' répond') + ' de nouveau</strong> au dernier test : ' + (revenus > 1 ? 'ils sont' : 'il est') + ' en tête de liste.</span></div>'; }
-    return h + tri.slice(0, MAX).map(majTestFicheCote).join('') + (tri.length > MAX ? '<div class="mini">... et ' + (tri.length - MAX) + ' autre' + (tri.length - MAX > 1 ? 's' : '') + ' dans le registre.</div>' : '') + '</div>';
+    return h + tri.slice(0, MAJ_TEST_MAX).map(majTestFicheCote).join('') + (tri.length > MAJ_TEST_MAX ? '<div class="mini">... et ' + (tri.length - MAJ_TEST_MAX) + ' autre' + (tri.length - MAJ_TEST_MAX > 1 ? 's' : '') + ' dans le registre.</div>' : '') + '</div>';
   }
   function majTestFicheTraitee(a) {
-    var p = a.p, f = a.fichier, ids = ' data-maj-id="' + echap(p.id) + '" data-maj-nom="' + echap(p.nom) + '"', texte, bouton = '';
+    var p = a.p, f = a.fichier, ids = ' data-maj-id="' + mtAttr(p.id) + '" data-maj-nom="' + mtAttr(p.nom) + '"', texte, bouton = '';
     if (p.etat === 'gardee') {
       texte = 'Gardée telle quelle' + (p.gardeeLe ? ' le ' + echap(dateFr(p.gardeeLe.slice(0, 10))) : '') + '. Elle ne reviendra que si une des deux adresses change.';
-      bouton = '<button class="btn petit" type="button" data-maj-ne-plus-garder="' + echap(f) + '"' + ids + '>Ne plus garder</button>';
+      bouton = '<button class="btn petit" type="button" data-maj-ne-plus-garder="' + mtAttr(f) + '"' + ids + '>Ne plus garder</button>';
     } else if (p.etat === 'corrigee') {
       texte = (p.urlActuelle ? 'Adresse corrigée : ' + echap(p.urlActuelle) : 'Adresse retirée de la fiche') + '. À reconfirmer au prochain test.';
       bouton = majTestBtnFiche(f, p, 'petit', 'Ouvrir la fiche');
     } else { texte = 'Cette fiche n’existe plus dans le registre : plus rien à corriger.'; }
     return '<div class="mt-fiche vert"><div class="mt-ligne"><strong>' + echap(p.nom) + '</strong> <span class="etat-tache fait">Traitée</span>' + (_majTest.nouveaux.some(function (n) { return n.cle === f + ':' + p.id; }) ? ' <span class="etat-tache fait">Nouveau</span>' : '') + '<span class="mini">' + texte + '</span><span class="mt-fin">' + bouton + '</span></div></div>';
   }
-  function majTestGroupe(titre, classe, liste, rendu, vide) {
-    var MAX = 40;
-    return '<h3 class="mt-titre">' + titre + ' <span class="etat-tache ' + classe + '">' + liste.length + '</span></h3>'
-      + (liste.length ? liste.slice(0, MAX).map(rendu).join('') + (liste.length > MAX ? '<div class="mini">... et ' + (liste.length - MAX) + ' autre' + (liste.length - MAX > 1 ? 's' : '') + ' dans le registre.</div>' : '') : '<div class="mini">' + vide + '</div>');
+  function majTestGroupe(titre, classe, liste, rendu, vide, gestes) {
+    return '<h3 class="mt-titre">' + titre + ' <span class="etat-tache ' + classe + '">' + liste.length + '</span></h3>' + (liste.length > 1 && gestes ? gestes : '')
+      + (liste.length ? liste.slice(0, MAJ_TEST_MAX).map(rendu).join('') + (liste.length > MAJ_TEST_MAX ? '<div class="mini">... et ' + (liste.length - MAJ_TEST_MAX) + ' autre' + (liste.length - MAJ_TEST_MAX > 1 ? 's' : '') + ' : ils apparaîtront après l’enregistrement de ceux-ci.</div>' : '') : '<div class="mini">' + vide + '</div>');
   }
-  function majTestCorps(r) {
+  // Un seul geste pour les lignes AFFICHÉES d'un groupe (jamais pour des lignes que la personne n'a pas sous les yeux).
+  function majTestGestes(groupe, boutons) { return '<div class="mt-choix"><span class="mt-etiq">Pour toutes les lignes affichées</span>' + boutons.map(function (b) { return '<button class="btn petit" type="button" data-mt-tous="' + b[0] + '" data-mt-groupe="' + groupe + '">' + b[1] + '</button>'; }).join('') + '</div>'; }
+  function majTestBarre() {
+    var cles = Object.keys(_majTest.choix); if (!cles.length) { return ''; }
+    var n = {}; cles.forEach(function (c) { var t = _majTest.choix[c].type; n[t] = (n[t] || 0) + 1; });
+    var detail = [['retirer', 'à retirer'], ['prendre', 'nouvelle adresse du test'], ['adresse', 'adresse saisie'], ['masquer', 'lien à masquer'], ['garder', 'à garder telle quelle']].filter(function (x) { return n[x[0]]; }).map(function (x) { return n[x[0]] + ' ' + x[1]; }).join(', ');
+    return '<div class="mt-barre-marques mt-bas"><div><strong>' + cles.length + ' décision' + (cles.length > 1 ? 's prêtes' : ' prête') + '</strong> : ' + detail + '<br><span class="mini">Rien n’est encore enregistré. Un seul enregistrement pour tout (environ une minute).</span>'
+      + (_majTest.msg && !_majTest.msgOk ? '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap(_majTest.msg) + '</span></div>' : '') + '</div>'
+      + '<div class="mt-rangee" style="margin:0"><button class="btn mt-cote-plein" type="button" data-mt-enregistrer="1">Enregistrer tout</button><button class="btn" type="button" data-mt-tout-annuler="1">Tout annuler</button></div></div>';
+  }
+  function majTestOngletRetirees() {
+    var liste = _majTest.retirees;
+    var h = '<div class="mini" style="margin-top:.6rem">Les fiches retirées de l’application, avec la raison et la date. « Remettre dans le sas » la rend à valider, comme une nouvelle proposition.</div>';
+    if (_majTest.msg) { h += '<div class="note ' + (_majTest.msgOk ? 'ok' : 'warn') + '" style="margin-top:.5rem"><span>' + (_majTest.msgOk ? '&#9989;' : '&#9888;&#65039;') + '</span><span>' + echap(_majTest.msg) + '</span></div>'; }
+    if (!liste.length) { return h + '<div class="mini" style="margin-top:.5rem">Aucune fiche retirée.</div>'; }
+    return h + liste.map(function (e) {
+      return '<div class="mt-fiche rouge"><div class="mt-ligne"><strong>' + echap(e.titre) + '</strong> <span class="etat-tache mt-rouge">' + echap(e.motifLibelle) + '</span><span class="mt-registre">' + echap(MAJ_TEST_LIBELLES[e.fichier] || e.fichier) + '</span></div>'
+        + '<div class="mini">Retirée le ' + echap(dateFr(e.ecarteLe)) + (e.lieu ? ' · ' + echap(e.lieu) : '') + (e.precision ? ' · ' + echap(e.precision) : '') + '</div>'
+        + '<div class="mt-choix">' + majTestLien(e.source, 'Ouvrir l’ancien site') + '<button class="btn petit" type="button" data-mt-remettre="' + mtAttr(e.id) + '">Remettre dans le sas</button></div></div>';
+    }).join('');
+  }
+  function majTestListes(r) {
     var tous = [], cote = [];
     r.registres.forEach(function (x) { (x.problemes || []).forEach(function (p) { tous.push({ p: p, fichier: x.fichier }); }); (x.misesDeCote || []).forEach(function (p) { cote.push({ p: p, fichier: x.fichier }); }); });
+    // Une fiche retirée avec sa raison a son onglet : elle ne revient pas dans « traitées ».
+    var retirees = {}; _majTest.retirees.forEach(function (e) { retirees[e.fichier + ':' + e.ficheId] = true; });
+    tous = tous.filter(function (a) { return !(a.p.etat === 'supprimee' && retirees[a.fichier + ':' + a.p.id]); });
     var aCorriger = tous.filter(function (a) { return a.p.etat === 'a-corriger'; });
-    var mort = aCorriger.filter(function (a) { return a.p.motif !== 'ailleurs'; }), ail = aCorriger.filter(function (a) { return a.p.motif === 'ailleurs'; });
-    var tra = tous.filter(function (a) { return a.p.etat !== 'a-corriger'; });
-    // Une fiche marquée qui n'est plus rouge (corrigée entre-temps) perd son marquage.
-    _majTest.marques = _majTest.marques.filter(function (m) { return mort.some(function (a) { return a.fichier === m.registre && a.p.id === m.id; }); });
-    // Une fiche qui vient de quitter « à traiter » (modifiée, supprimée ou gardée) : une notification, gardée jusqu’au prochain clic, et une marque « Nouveau » dans le vert.
+    return { tous: tous, cote: cote, mort: aCorriger.filter(function (a) { return a.p.motif !== 'ailleurs'; }), ail: aCorriger.filter(function (a) { return a.p.motif === 'ailleurs'; }), tra: tous.filter(function (a) { return a.p.etat !== 'a-corriger'; }) };
+  }
+  function majTestCorps(r) {
+    var l = majTestListes(r), tous = l.tous, cote = l.cote, mort = l.mort, ail = l.ail, tra = l.tra;
+    // Une décision dont la ligne n'attend plus rien (corrigée ou retirée entre-temps) tombe.
+    var vivantes = {}; mort.concat(ail).forEach(function (a) { vivantes[a.fichier + ':' + a.p.id] = true; }); cote.forEach(function (a) { vivantes[a.fichier + ':' + a.p.id] = true; });
+    Object.keys(_majTest.choix).forEach(function (c) { if (!vivantes[c]) { delete _majTest.choix[c]; } });
+    // Une fiche qui vient de quitter « à traiter » : une notification, gardée jusqu’au prochain clic, et une marque « Nouveau » dans le vert.
     var avant = _majTest.etats, apres = {};
     tous.forEach(function (a) { apres[a.fichier + ':' + a.p.id] = a.p.etat; });
     if (avant) { tous.forEach(function (a) { var c = a.fichier + ':' + a.p.id; if (avant[c] === 'a-corriger' && a.p.etat !== 'a-corriger' && !_majTest.nouveaux.some(function (n) { return n.cle === c; })) { _majTest.nouveaux.push({ cle: c, nom: a.p.nom, etat: a.p.etat }); } }); }
@@ -5794,49 +5822,51 @@
         + ' <button class="btn petit" type="button" data-maj-masquer-nouveaux="1">Compris</button></span></div>';
     }
     if (!tous.length && !cote.length) { return h + '<div class="mini" style="margin-top:.5rem">Aucune adresse à regarder.</div>'; }
-    h += '<div class="mt-compteurs"><div class="mt-compteur rouge"><b>' + mort.length + '</b>ne répondent plus<br><span class="mini">à corriger</span></div>'
-      + '<div class="mt-compteur ambre"><b>' + ail.length + '</b>ont déménagé<br><span class="mini">à regarder une par une</span></div>'
+    h += '<div class="mt-compteurs"><div class="mt-compteur rouge"><b>' + mort.length + '</b>ne répondent plus<br><span class="mini">à décider</span></div>'
+      + '<div class="mt-compteur ambre"><b>' + ail.length + '</b>ont déménagé<br><span class="mini">à décider</span></div>'
       + '<div class="mt-compteur violet"><b>' + cote.length + '</b>sites fermés, mis de côté<br><span class="mini">lien masqué en attendant</span></div>'
       + '<div class="mt-compteur vert"><b>' + tra.length + '</b>déjà traitées<br><span class="mini">rien à faire</span></div></div>'
       + '<div class="mt-barre" aria-hidden="true"><i style="width:' + (tous.length ? Math.round(100 * tra.length / tous.length) : 100) + '%"></i></div><div class="mini">' + tra.length + ' sur ' + tous.length + ' traitées' + (cote.length ? ' (sans compter les ' + cote.length + ' mise' + (cote.length > 1 ? 's' : '') + ' de côté)' : '') + '</div>'
-      + '<div class="mt-legende"><span class="r">Rouge : le site n’existe plus, à corriger</span><span class="a">Orange : le site existe mais ailleurs, à décider</span><span class="c">Violet : mise de côté, le lien est masqué en attendant</span><span class="v">Vert : réglé</span></div>';
-    _majTest.rouges = mort.map(function (a) { return { registre: a.fichier, id: a.p.id }; });
-    var tousMasquer = '', nm = _majTest.marques.length, aMarquer = mort.filter(function (a) { return !majTestEstMarquee(a.fichier, a.p.id); });
-    if (nm) {
-      tousMasquer += '<div class="mt-barre-marques"><div><strong>' + nm + ' fiche' + (nm > 1 ? 's' : '') + ' marquée' + (nm > 1 ? 's' : '') + ' : le lien ' + (nm > 1 ? 'sera masqué' : 'sera masqué') + ' pour l’instant.</strong><br><span class="mini">Rien n’est encore enregistré. Marquez-en d’autres si vous voulez, puis enregistrez d’un seul coup.</span></div>'
-        + '<div class="mt-rangee" style="margin:0"><button class="btn mt-cote-plein" type="button" data-maj-enregistrer-marques="1">Enregistrer ' + (nm > 1 ? 'les ' + nm + ' masquages' : 'le masquage') + '</button><button class="btn" type="button" data-maj-annuler-marques="1">Tout annuler</button></div></div>';
-    }
-    if (aMarquer.length > 1) { tousMasquer += '<div class="mt-rangee"><button class="btn mt-cote" type="button" data-maj-cote-tous="1">Marquer les ' + aMarquer.length + ' fiches rouges</button><span class="mini" style="align-self:center">Un seul geste pour marquer toute la liste rouge ; rien n’est enregistré avant le bouton violet.</span></div>'; }
-    return h + majTestGroupe('Ne répondent plus', 'mt-rouge', mort, majTestFicheMorte, 'Rien ici.').replace('</h3>', '</h3>' + tousMasquer)
-      + majTestGroupe('Ont déménagé', 'du', ail, majTestFicheAilleurs, 'Rien ici.')
+      + '<div class="mini" style="margin-top:.4rem"><strong>Pour chaque ligne :</strong> ouvrez le site (ou cherchez sur le web), choisissez quoi faire, puis « Enregistrer tout » en bas, une seule fois.</div>';
+    return h + majTestGroupe('Ne répondent plus', 'mt-rouge', mort, majTestFicheMorte, 'Rien ici.', majTestGestes('mort', [['retirer', 'Toutes fermées : retirer'], ['masquer', 'Masquer tous les liens']]))
+      + majTestGroupe('Ont déménagé', 'du', ail, majTestFicheAilleurs, 'Rien ici.', majTestGestes('ail', [['prendre', 'Prendre toutes les nouvelles adresses'], ['garder', 'Tout garder tel quel']]))
       + majTestBlocCote(cote)
       + majTestGroupe('Déjà traitées', 'fait', tra, majTestFicheTraitee, 'Rien ici.');
+  }
+  // Dessine l'écran avec les dernières données lues : un choix sur une ligne ne relit rien.
+  function majTestDessiner() {
+    var zone = $('majTestAdresses'), r = _majTest.donnees; if (!zone || !r) { return; }
+    var h = '<div class="carte-tache" style="cursor:default;align-items:flex-start"><div style="flex:1;min-width:0"><div class="titre-tache">Le test des adresses du mois</div>'
+      + (_majTest.occupe ? '<div class="note warn mt-occupe"><span>&#9203;</span><span><strong>Enregistrement en cours.</strong> Cela prend environ une minute : l’outil vérifie que tout fonctionne avant de ranger. Ne fermez ni cette page ni la fenêtre noire. Les boutons sont bloqués jusqu’au message « Enregistré ».</span></div>' : '')
+      + '<div class="mt-onglets" role="tablist">' + [['test', 'Le test'], ['retirees', 'Fiches retirées (' + _majTest.retirees.length + ')']].map(function (o) { var on = _majTest.onglet === o[0]; return '<button class="btn petit' + (on ? ' primaire' : '') + '" type="button" role="tab" aria-selected="' + on + '" data-mt-onglet="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    if (_majTest.onglet === 'retirees') { h += majTestOngletRetirees(); }
+    else {
+      h += '<div class="sous-tache">' + (r.derniere ? 'Dernier test complet : le ' + echap(dateFr(r.derniere.slice(0, 10))) + (r.jours > 0 ? ' (il y a ' + r.jours + ' jour' + (r.jours > 1 ? 's' : '') + ')' : ' (aujourd\'hui)') : 'Aucun test complet encore : les trois registres ne sont pas tous contrôlés.')
+        + (r.aFaire ? ' <span class="etat-tache du">À refaire</span>' : '') + '<br>Ouvre chaque site de vos structures, employeurs et pages d\'offres, et dit lesquels ne répondent plus. Une quinzaine de minutes. Rien n\'est modifié.</div>';
+      if (r.erreur) { h += '<div class="note warn" style="margin-top:.4rem"><span>&#9888;&#65039;</span><span>' + echap(r.erreur) + '</span></div>'; }
+      h += '<div class="btn-rangee" style="margin-top:.5rem"><button class="btn primaire" type="button" data-maj-test="lancer">' + (r.derniere ? 'Refaire le test' : 'Lancer le test') + '</button></div>';
+      if (r.registres.some(function (x) { return x.controlees > 0; })) { h += majTestCorps(r); }
+      else { var coteSeul = majTestListes(r).cote; if (coteSeul.length) { h += majTestBlocCote(coteSeul); } }
+      h += majTestBarre();
+    }
+    zone.innerHTML = h + '</div></div>';
+    if (_majTest.occupe) { Array.prototype.forEach.call(zone.querySelectorAll('button, select, input'), function (b) { b.disabled = true; }); }
   }
   function majTestRendre() {
     var zone = $('majTestAdresses'); if (!zone) { return; }
     if (typeof window.majTestAPI !== 'object') { zone.innerHTML = ''; return; }
-    window.majTestAPI.etat().then(function (r) {
+    Promise.all([window.majTestAPI.etat(), window.majTestAPI.retirees()]).then(function (rs) {
+      var r = rs[0];
       if (!r || !r.ok) { zone.innerHTML = ''; return; }
-      var h = '<div class="carte-tache" style="cursor:default;align-items:flex-start"><div style="flex:1"><div class="titre-tache">Le test des adresses du mois</div>'
-        + (_majTest.occupe ? '<div class="note warn mt-occupe"><span>&#9203;</span><span><strong>Enregistrement en cours.</strong> Cela prend environ une minute : l’outil vérifie que tout fonctionne avant de ranger. Ne fermez ni cette page ni la fenêtre noire. Les boutons sont bloqués jusqu’au message « Enregistré ».</span></div>' : '');
+      _majTest.donnees = r;
+      _majTest.retirees = ((rs[1] && rs[1].lignes) || []).filter(function (e) { return e.retiree; });
       if (r.enCours) {
-        h += '<div class="sous-tache">Test en cours : ' + echap(MAJ_TEST_LIBELLES[r.registreEnCours] || '') + ' (' + r.fait + ' sur ' + r.total + '). Vous pouvez rester sur cette page ; ne fermez pas la fenêtre noire.</div></div></div>';
-        zone.innerHTML = h; if (!_majTest.minuteur) { _majTest.minuteur = setInterval(function () { if (_majPanneau !== 'mois') { clearInterval(_majTest.minuteur); _majTest.minuteur = null; return; } majTestRendre(); }, 3000); }
+        zone.innerHTML = '<div class="carte-tache" style="cursor:default;align-items:flex-start"><div style="flex:1"><div class="titre-tache">Le test des adresses du mois</div><div class="sous-tache">Test en cours : ' + echap(MAJ_TEST_LIBELLES[r.registreEnCours] || '') + ' (' + r.fait + ' sur ' + r.total + '). Vous pouvez rester sur cette page ; ne fermez pas la fenêtre noire.</div></div></div>';
+        if (!_majTest.minuteur) { _majTest.minuteur = setInterval(function () { if (_majPanneau !== 'mois') { clearInterval(_majTest.minuteur); _majTest.minuteur = null; return; } majTestRendre(); }, 3000); }
         return;
       }
       if (_majTest.minuteur) { clearInterval(_majTest.minuteur); _majTest.minuteur = null; majRendreBadge(); }
-      h += '<div class="sous-tache">' + (r.derniere ? 'Dernier test complet : le ' + echap(dateFr(r.derniere.slice(0, 10))) + (r.jours > 0 ? ' (il y a ' + r.jours + ' jour' + (r.jours > 1 ? 's' : '') + ')' : ' (aujourd\'hui)') : 'Aucun test complet encore : les trois registres ne sont pas tous contrôlés.')
-        + (r.aFaire ? ' <span class="etat-tache du">À refaire</span>' : '') + '<br>Ouvre chaque site de vos structures, employeurs et pages d\'offres, et dit lesquels ne répondent plus. Quelques minutes. Rien n\'est modifié.</div>';
-      if (r.erreur) { h += '<div class="note warn" style="margin-top:.4rem"><span>&#9888;&#65039;</span><span>' + echap(r.erreur) + '</span></div>'; }
-      h += '<div class="btn-rangee" style="margin-top:.5rem"><button class="btn primaire" type="button" data-maj-test="lancer">' + (r.derniere ? 'Refaire le test' : 'Lancer le test') + '</button></div>';
-      var avecResultat = r.registres.some(function (x) { return x.controlees > 0; });
-      if (avecResultat) { h += majTestCorps(r); }
-      else {
-        var coteSeul = []; r.registres.forEach(function (x) { (x.misesDeCote || []).forEach(function (p) { coteSeul.push({ p: p, fichier: x.fichier }); }); });
-        if (coteSeul.length) { h += majTestBlocCote(coteSeul); }
-      }
-      zone.innerHTML = h + '</div></div>';
-      if (_majTest.occupe) { Array.prototype.forEach.call(zone.querySelectorAll('button'), function (b) { b.disabled = true; }); }
+      majTestDessiner();
     }).catch(function () { zone.innerHTML = ''; });
   }
   // « Ouvrir cette fiche » : le registre s'ouvre filtré sur l'identifiant de la fiche, qui est unique (le nom, lui, se retrouve dans d'autres fiches : « Service Public » ramenait six fiches). La recherche est relue au chargement des fiches.
@@ -5846,85 +5876,119 @@
     s.value = f.getAttribute('data-maj-fiche'); s.dispatchEvent(new Event('change')); $('terrOuvrir').click();
     $('terrFiltre').value = 'tout'; $('terrRecherche').value = f.getAttribute('data-maj-id') || f.getAttribute('data-maj-nom') || '';
   });
-  // « Prendre la nouvelle adresse » en deux temps, dans la page : le bouton ouvre le panneau de confirmation, « Oui, je l’ai ouverte » écrit par le circuit du Dépôt (essais, annulation possible).
   // Chaque appel a son filet : sans réponse de l’outil (page ouverte sans le lanceur, ou lanceur pas relancé), le message le dit et le bouton se débloque.
   function majTestMessage(texte, ok) { _majTest.msg = texte; _majTest.msgOk = !!ok; majTestRendre(); }
-  function majTestSansReponse() { majTestMessage('L’outil n’a pas répondu. Fermez la fenêtre noire, relancez « Lancer l’outil de veille », puis recommencez.', false); }
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('button[data-maj-masquer-nouveaux]')) { _majTest.nouveaux = []; majTestRendre(); return; }
-    var t = e.target.closest ? e.target.closest('button[data-maj-prendre],button[data-maj-annuler-choix],button[data-maj-confirmer]') : null; if (!t) { return; }
-    var id = t.getAttribute('data-maj-id'), nom = t.getAttribute('data-maj-nom') || '';
-    if (t.hasAttribute('data-maj-prendre')) { _majTest.ouverte = t.getAttribute('data-maj-prendre') + ':' + id; _majTest.msg = ''; majTestRendre(); return; }
-    if (t.hasAttribute('data-maj-annuler-choix')) { _majTest.ouverte = ''; majTestRendre(); return; }
-    var fichier = t.getAttribute('data-maj-confirmer');
-    t.disabled = true;
-    window.majTestAPI.nouvelleAdresse({ fichier: fichier, id: id }).then(function (r) {
-      if (!r || !r.ok) { _majTest.ouverte = ''; majTestMessage((r && r.erreur) || 'Impossible pour le moment.', false); return; }
-      var valeurs = {}; valeurs[r.champ] = r.adresse;
-      return majTestEnregistrer(window.majTestAPI.remplacer(fichier, id, valeurs)).then(function (p) {
-        if (!p || !p.ok) { majTestMessage('Rien n’a été enregistré. ' + ((p && p.erreur) || ''), false); return; }
-        ['terrAnnulerPub', 'depotAnnuler'].forEach(function (i) { var el = document.getElementById(i); if (el) { el.style.display = 'inline-block'; } });
-        _majTest.ouverte = '';
-        majTestMessage('Enregistré : l’adresse de « ' + nom + ' » est maintenant ' + r.adresse + '. Le bouton « Défaire la dernière publication » (dans « Ouvrir ce registre ») permet de revenir en arrière.', true);
-      });
+  function majTestSansReponse() { _majTest.occupe = false; majTestMessage('L’outil n’a pas répondu. Fermez la fenêtre noire, relancez « Lancer l’outil de veille », puis recommencez.', false); }
+  function majTestMontrerAnnuler() { ['terrAnnulerPub', 'depotAnnuler'].forEach(function (i) { var el = document.getElementById(i); if (el) { el.style.display = 'inline-block'; } }); }
+  function majTestDecisionNeuve(type, cle) {
+    var i = cle.indexOf(':'), f = cle.slice(0, i), id = cle.slice(i + 1), nom = id;
+    ((_majTest.donnees && _majTest.donnees.registres) || []).forEach(function (x) { if (x.fichier !== f) { return; } (x.problemes || []).concat(x.misesDeCote || []).forEach(function (p) { if (p.id === id) { nom = p.nom; } }); });
+    return { type: type, nom: nom, motif: 'ferme', precision: '', adresse: '' };
+  }
+  // Toutes les décisions partent en UNE publication (essais automatiques, annulation possible). Les adresses « du test » sont rendues par le serveur, jamais par la fenêtre.
+  function majTestEnregistrerChoix() {
+    var parFichier = {}, attente = [], garder = [], prendre = [], erreur = '', cles = Object.keys(_majTest.choix);
+    var ajouter = function (f, action) { (parFichier[f] = parFichier[f] || []).push(action); };
+    cles.forEach(function (cle) {
+      var c = _majTest.choix[cle], i = cle.indexOf(':'), f = cle.slice(0, i), id = cle.slice(i + 1);
+      if (c.type === 'retirer') {
+        if (c.motif === 'autre' && !c.precision.trim()) { erreur = 'Écrivez la raison du retrait de « ' + c.nom + ' ».'; }
+        ajouter(f, { op: 'supprimer', id: id, motif: c.motif, precision: c.precision });
+      } else if (c.type === 'adresse') {
+        var u = c.adresse.trim(), valeurs = {};
+        if (!/^https:\/\/\S+$/.test(u)) { erreur = 'La nouvelle adresse de « ' + c.nom + ' » doit commencer par https://'; }
+        valeurs[f === 'offres' ? 'page' : 'site'] = u; ajouter(f, { op: 'modifier', id: id, valeurs: valeurs, dater: true });
+      } else if (c.type === 'prendre') { prendre.push({ fichier: f, id: id, nom: c.nom }); }
+      else if (c.type === 'masquer') { attente.push({ op: 'mettre', registre: f, id: id, motif: 'autre' }); }
+      else if (c.type === 'garder') { garder.push({ fichier: f, id: id }); }
+    });
+    if (erreur) { majTestMessage(erreur, false); return; }
+    _majTest.msg = '';
+    var chaine = Promise.all(prendre.map(function (x) { return window.majTestAPI.nouvelleAdresse({ fichier: x.fichier, id: x.id }).then(function (r) { return { x: x, r: r }; }); })).then(function (rs) {
+      var ko = rs.filter(function (y) { return !y.r || !y.r.ok; })[0];
+      if (ko) { return { ok: false, erreur: '« ' + ko.x.nom + ' » : ' + ((ko.r && ko.r.erreur) || 'adresse impossible à reprendre.') }; }
+      rs.forEach(function (y) { var valeurs = {}; valeurs[y.r.champ] = y.r.adresse; ajouter(y.x.fichier, { op: 'modifier', id: y.x.id, valeurs: valeurs, dater: true }); });
+      var fichiers = Object.keys(parFichier).map(function (f) { return { type: 'territoire', fichier: f, actions: parFichier[f] }; });
+      if (attente.length) { fichiers.push({ type: 'attente', actions: attente }); }
+      return fichiers.length ? window.majTestAPI.publier(fichiers) : { ok: true, rien: true };
+    }).then(function (p) {
+      if (!p || !p.ok) { return p; }
+      return Promise.all(garder.map(function (g) { return window.majTestAPI.garder(g); })).then(function () { return p; });
+    });
+    majTestEnregistrer(chaine).then(function (p) {
+      if (!p || !p.ok) { majTestMessage('Rien n’a été enregistré. ' + ((p && p.erreur) || '') + (p && p.echecs && p.echecs.length ? ' Contrôle en échec : ' + p.echecs.slice(0, 3).join(' ; ') : '') + ' Vos choix restent à l’écran.', false); return; }
+      _majTest.choix = {};
+      if (!p.rien) { majTestMontrerAnnuler(); }
+      majTestMessage('Enregistré : ' + cles.length + ' décision' + (cles.length > 1 ? 's' : '') + '.' + (p.rien ? '' : ' Le bouton « Défaire la dernière publication » (dans « Ouvrir ce registre ») permet de revenir en arrière.'), true);
+      var z = $('majTestAdresses'); if (z) { z.scrollIntoView(); }
     }).catch(majTestSansReponse);
-  });
-  // « Masquer le lien pour l’instant » / « Remettre le lien » / « Garder de côté » : le fichier des fiches mises de côté (en-attente.txt), par le circuit du Dépôt (essais, annulation possible).
+  }
+  // Le fichier des fiches mises de côté (en-attente.txt) : « Remettre le lien » / « Garder de côté », par le circuit du Dépôt.
   function majTestAttente(actions, texte) {
     return majTestEnregistrer(window.majTestAPI.attente(actions)).then(function (p) {
       _majTest.ouverte = '';
-      if (!p || !p.ok) { majTestMessage('Rien n’a été enregistré. ' + ((p && p.erreur) || '') + ' Vos marquages restent à l’écran : vous pouvez réessayer.', false); return; }
-      if (actions.some(function (x) { return x.op === 'mettre'; })) { _majTest.marques = []; }
-      ['terrAnnulerPub', 'depotAnnuler'].forEach(function (i) { var el = document.getElementById(i); if (el) { el.style.display = 'inline-block'; } });
+      if (!p || !p.ok) { majTestMessage('Rien n’a été enregistré. ' + ((p && p.erreur) || ''), false); return; }
+      majTestMontrerAnnuler();
       majTestMessage(texte + ' Le bouton « Défaire la dernière publication » permet de revenir en arrière.', true);
     }).catch(majTestSansReponse);
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('button[data-maj-cote],button[data-maj-cote-tous],button[data-maj-retablir],button[data-maj-retablir-ok],button[data-maj-garder-cote],button[data-maj-retirer],button[data-maj-retirer-ok],button[data-maj-retester-cote],button[data-maj-demarquer],button[data-maj-enregistrer-marques],button[data-maj-annuler-marques]') : null; if (!t) { return; }
-    if (_majTest.occupe) { return; }
-    var id = t.getAttribute('data-maj-id') || '', nom = t.getAttribute('data-maj-nom') || '', a = function (n) { return t.getAttribute(n); };
-    if (t.hasAttribute('data-maj-cote')) { if (!majTestEstMarquee(a('data-maj-cote'), id)) { _majTest.marques.push({ registre: a('data-maj-cote'), id: id, nom: nom }); } _majTest.msg = ''; majTestRendre(); return; }
-    if (t.hasAttribute('data-maj-demarquer')) { _majTest.marques = _majTest.marques.filter(function (m) { return !(m.registre === a('data-maj-demarquer') && m.id === id); }); majTestRendre(); return; }
-    if (t.hasAttribute('data-maj-annuler-marques')) { _majTest.marques = []; majTestRendre(); return; }
-    if (t.hasAttribute('data-maj-cote-tous')) { (_majTest.rouges || []).forEach(function (x) { if (!majTestEstMarquee(x.registre, x.id)) { _majTest.marques.push({ registre: x.registre, id: x.id, nom: '' }); } }); _majTest.msg = ''; majTestRendre(); return; }
-    if (t.hasAttribute('data-maj-enregistrer-marques')) {
-      var lm = _majTest.marques.slice(); if (!lm.length) { return; }
-      _majTest.msg = '';
-      majTestAttente(lm.map(function (x) { return { op: 'mettre', registre: x.registre, id: x.id, motif: 'autre' }; }), lm.length > 1 ? 'Enregistré : les liens de ' + lm.length + ' fiches sont masqués. Le public lit « Ce site est momentanément fermé. », adresses et téléphones restent visibles.' : 'Enregistré : le lien est masqué. Le public lit « Ce site est momentanément fermé. », adresse et téléphone restent visibles.'); return;
+    var t = e.target.closest ? e.target.closest('button[data-mt-choix],button[data-mt-tous],button[data-mt-enregistrer],button[data-mt-tout-annuler],button[data-mt-onglet],button[data-mt-remettre],button[data-maj-masquer-nouveaux],button[data-maj-annuler-choix],button[data-maj-retablir],button[data-maj-retablir-ok],button[data-maj-garder-cote],button[data-maj-retester-cote],button[data-maj-ne-plus-garder]') : null;
+    if (!t || _majTest.occupe) { return; }
+    var a = function (n) { return t.getAttribute(n); }, id = a('data-maj-id') || '', nom = a('data-maj-nom') || '';
+    if (t.hasAttribute('data-mt-choix')) {
+      var cle = a('data-mt-cle'), type = a('data-mt-choix');
+      if (_majTest.choix[cle] && _majTest.choix[cle].type === type) { delete _majTest.choix[cle]; } else { _majTest.choix[cle] = majTestDecisionNeuve(type, cle); }
+      _majTest.msg = ''; majTestDessiner(); return;
+    }
+    if (t.hasAttribute('data-mt-tous')) {
+      var quoi = a('data-mt-tous');
+      majTestListes(_majTest.donnees)[a('data-mt-groupe')].slice(0, MAJ_TEST_MAX).forEach(function (x) {
+        if (quoi === 'prendre' && !/^https:\/\//.test(x.p.finale || '')) { return; }
+        if (quoi === 'masquer' && x.p.motif === 'ferme-repertoire') { return; }
+        _majTest.choix[x.fichier + ':' + x.p.id] = majTestDecisionNeuve(quoi, x.fichier + ':' + x.p.id);
+      });
+      _majTest.msg = ''; majTestDessiner(); return;
+    }
+    if (t.hasAttribute('data-mt-enregistrer')) { majTestEnregistrerChoix(); return; }
+    if (t.hasAttribute('data-mt-tout-annuler')) { _majTest.choix = {}; _majTest.msg = ''; majTestDessiner(); return; }
+    if (t.hasAttribute('data-mt-onglet')) { _majTest.onglet = a('data-mt-onglet'); _majTest.msg = ''; majTestDessiner(); return; }
+    if (t.hasAttribute('data-maj-masquer-nouveaux')) { _majTest.nouveaux = []; majTestDessiner(); return; }
+    if (t.hasAttribute('data-maj-annuler-choix')) { _majTest.ouverte = ''; majTestDessiner(); return; }
+    if (t.hasAttribute('data-maj-retablir')) { _majTest.ouverte = 'retablir|' + a('data-maj-retablir') + ':' + id; _majTest.msg = ''; majTestDessiner(); return; }
+    t.disabled = true;
+    if (t.hasAttribute('data-mt-remettre')) {
+      majTestEnregistrer(window.majTestAPI.remettre(a('data-mt-remettre'))).then(function (p) {
+        if (!p || !p.ok) { majTestMessage('Impossible de la remettre : ' + ((p && p.erreur) || 'erreur inconnue'), false); return; }
+        majTestMessage('La fiche est de retour dans le sas : validez-la pour qu’elle revienne dans l’application.', true);
+      }).catch(majTestSansReponse); return;
     }
     if (t.hasAttribute('data-maj-retester-cote')) {
-      _majTest.msg = ''; _majTest.ouverte = ''; t.disabled = true;
+      _majTest.msg = ''; _majTest.ouverte = '';
       window.majTestAPI.retesterCote().then(function (r) { if (!r || !r.ok) { majTestMessage((r && r.erreur) || 'Test impossible.', false); return; } majTestRendre(); }).catch(majTestSansReponse); return;
     }
-    if (t.hasAttribute('data-maj-retirer')) { _majTest.ouverte = 'retirer|' + a('data-maj-retirer') + ':' + id; _majTest.msg = ''; majTestRendre(); return; }
-    if (t.hasAttribute('data-maj-retablir')) { _majTest.ouverte = 'retablir|' + a('data-maj-retablir') + ':' + id; _majTest.msg = ''; majTestRendre(); return; }
-    t.disabled = true;
-    if (t.hasAttribute('data-maj-retirer-ok')) {
-      var fr = a('data-maj-retirer-ok');
-      majTestEnregistrer(window.majTestAPI.retirer(fr, id)).then(function (p) {
-        _majTest.ouverte = '';
-        if (!p || !p.ok) { majTestMessage('Rien n’a été enregistré. ' + ((p && p.erreur) || ''), false); return; }
-        ['terrAnnulerPub', 'depotAnnuler'].forEach(function (i) { var el = document.getElementById(i); if (el) { el.style.display = 'inline-block'; } });
-        majTestMessage('La fiche « ' + nom + ' » est retirée du registre. Le bouton « Défaire la dernière publication » permet de revenir en arrière.', true);
+    if (t.hasAttribute('data-maj-ne-plus-garder')) {
+      window.majTestAPI.nePlusGarder({ fichier: a('data-maj-ne-plus-garder'), id: id }).then(function (r) {
+        if (!r || !r.ok) { majTestMessage((r && r.erreur) || 'Impossible pour le moment.', false); return; }
+        majTestMessage('« ' + nom + ' » revient dans la liste à traiter.', true);
       }).catch(majTestSansReponse); return;
     }
     if (t.hasAttribute('data-maj-retablir-ok')) { majTestAttente([{ op: 'retirer', registre: a('data-maj-retablir-ok'), id: id }], 'Le lien de « ' + nom + ' » est de nouveau montré au public.'); return; }
     if (t.hasAttribute('data-maj-garder-cote')) { majTestAttente([{ op: 'garder', registre: a('data-maj-garder-cote'), id: id }], '« ' + nom + ' » reste de côté : le rappel des 90 jours repart.'); }
   });
-  // « Garder telle quelle » / « Ne plus garder » : le choix est retenu sur ce poste, rien n’est modifié dans les fiches.
-  document.addEventListener('click', function (e) {
-    var g = e.target.closest ? e.target.closest('button[data-maj-garder],button[data-maj-ne-plus-garder]') : null; if (!g) { return; }
-    var garder = g.hasAttribute('data-maj-garder'), api = garder ? window.majTestAPI.garder : window.majTestAPI.nePlusGarder, nom = g.getAttribute('data-maj-nom') || '';
-    g.disabled = true;
-    api({ fichier: g.getAttribute(garder ? 'data-maj-garder' : 'data-maj-ne-plus-garder'), id: g.getAttribute('data-maj-id') }).then(function (r) {
-      if (!r || !r.ok) { majTestMessage((r && r.erreur) || 'Impossible pour le moment.', false); return; }
-      majTestMessage(garder ? '« ' + nom + ' » est gardée telle quelle. Elle ne reviendra que si une des deux adresses change.' : '« ' + nom + ' » revient dans la liste à traiter.', true);
-    }).catch(majTestSansReponse);
-  });
+  // La raison d'un retrait et l'adresse saisie sont retenues à la frappe : un retour sur la page (après avoir ouvert un site) ne les efface pas.
+  function majTestSaisie(e) {
+    var c = e.target.getAttribute ? e.target.getAttribute('data-mt-champ') : null; if (!c) { return; }
+    var d = _majTest.choix[e.target.getAttribute('data-mt-cle')]; if (!d) { return; }
+    d[c] = e.target.value;
+    if (c === 'motif' && e.type === 'change') { majTestDessiner(); }
+  }
+  document.addEventListener('input', majTestSaisie);
+  document.addEventListener('change', majTestSaisie);
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('button[data-maj-test]') : null; if (!t) { return; }
     var a = t.getAttribute('data-maj-test');
-    if (a === 'lancer') { _majTest.msg = ''; _majTest.ouverte = ''; _majTest.etats = null; _majTest.nouveaux = []; t.disabled = true; window.majTestAPI.lancer().then(function (r) { if (!r || !r.ok) { t.disabled = false; var z = $('majTestAdresses'); if (z) { z.insertAdjacentHTML('beforeend', '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap((r && r.erreur) || 'Test impossible.') + '</span></div>'); } return; } majTestRendre(); }); return; }
+    if (a === 'lancer') { _majTest.msg = ''; _majTest.ouverte = ''; _majTest.etats = null; _majTest.nouveaux = []; _majTest.choix = {}; t.disabled = true; window.majTestAPI.lancer().then(function (r) { if (!r || !r.ok) { t.disabled = false; var z = $('majTestAdresses'); if (z) { z.insertAdjacentHTML('beforeend', '<div class="note warn"><span>&#9888;&#65039;</span><span>' + echap((r && r.erreur) || 'Test impossible.') + '</span></div>'); } return; } majTestRendre(); }); return; }
     var s = $('terrFichier'); if (s) { s.value = a; s.dispatchEvent(new Event('change')); $('terrOuvrir').click(); }
   });
 
@@ -7014,7 +7078,7 @@
     { id: 'veille', icone: '&#128270;', titre: 'La veille de la semaine', sous: 'Ce qui est paru dans les 7 derniers jours (décrets, actualités)', duree: '10 min', rythme: 7, groupe: 'Chaque semaine', guide: '', preparer: function () { assemblerVeilleRapide(); }, ouvrir: function () { entrerFocusVeilleHebdo(); } },
     { id: 'adresses', icone: '&#128279;', titre: 'Le test des adresses', sous: 'Les sites de vos structures, employeurs et pages d\'offres répondent-ils encore ?', duree: '5 min', rythme: 30, groupe: 'Chaque mois', menu: true, ouvrir: function () { ouvrirMenuMajGuide(); majMontrer('mois'); } },
     { id: 'adressesapp', icone: '&#128279;', titre: 'Les adresses de l\'application', sous: 'Les pages citées par les fiches, le Lexique et les chiffres répondent-elles encore ?', duree: '10 min', rythme: 30, groupe: 'Chaque mois', menu: true, ouvrir: function () { ouvrirAdressesGuide(); } },
-    { id: 'mois', icone: '&#128197;', titre: 'Ce qui a changé ce mois-ci', sous: 'Sept messages, un par groupe de domaines', duree: '25 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { ouvrirBalayage('mois'); } },
+    { id: 'mois', icone: '&#128197;', titre: 'Ce qui a changé ce mois-ci', sous: 'Dix messages, un par groupe de domaines', duree: '25 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { ouvrirBalayage('mois'); } },
     { id: 'prospection', icone: '&#128269;', titre: 'La prospection des structures', sous: 'Nouvelles structures à regarder et fiches déjà publiées à revoir (data.inclusion et FINESS)', duree: '20 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { ouvrirProspectionGuide(); } },
     { id: 'rayon', icone: '&#128450;', titre: 'Contrôler un rayon', sous: '', duree: '20 min', rythme: 30, groupe: 'Chaque mois', rythmeFixe: true, guide: '', cacher: ['.bloc-cycle', '.titre-rayon-isole'], ouvrir: function (t) { if (t.arg) { entrerFocusControleRayon(t.arg); } else { entrerFocusMaBase(); } } },
     { id: 'chiffres', icone: '&#128202;', titre: 'Les chiffres clés du trimestre', sous: 'Les 5 chiffres et la lecture du territoire', duree: '20 min', rythme: 91, groupe: 'Chaque trimestre', guide: 'detChiffres', ouvrir: function () { entrerFocusChiffres(); } },
@@ -8444,6 +8508,7 @@
     else { q = nom + ' ' + lieu + (tel ? ' ' + tel : ''); }
     return 'https://duckduckgo.com/?q=' + encodeURIComponent(q.trim());
   }
+  window.veilleUrlRecherche = urlRechercheWeb;   // le test des adresses (premier script) cherche de la même façon
   // Un bloc de boutons. quels : liste de 'site' | 'recrutement' | 'telephone' | 'carte'. champTel : « id|telephone » pour lire le numéro saisi à l'écran au moment du clic.
   function boutonsWeb(v, quels, champTel) {
     var etabs = etablissementsRecherche(v), libelles = { site: 'Chercher le site sur le web', recrutement: 'Chercher la page de recrutement', telephone: 'Vérifier le numéro sur le web', carte: 'Voir sur la carte' };
@@ -9445,7 +9510,7 @@
     }).join('') + '</div>';
   }
   // Pourquoi on écarte un employeur (consigne du 09/11/2026) : gardé dans l'historique pour ne plus le reproposer. Un simple doublon n'est PAS un employeur disparu : rien n'est noté.
-  var ECART_MOTIFS_EMP = [['ferme', 'Fermeture confirmée'], ['absent', 'Absent du territoire'], ['introuvable', 'Site disparu, entreprise introuvable'], ['autre', 'Autre raison'], ['rien', 'Simple doublon : ne rien noter']];
+  var ECART_MOTIFS_EMP = [['ferme', 'Fermeture d’établissement'], ['absent', 'Absent du territoire'], ['introuvable', 'Site disparu, entreprise introuvable'], ['autre', 'Autre raison'], ['rien', 'Simple doublon : ne rien noter']];
   var ECART_EXPL_EMP = { ferme: 'Notez ce qui le prouve (adresse, date) : c’est ce qui permettra de le confirmer plus tard.', absent: 'Non démontré : l’employeur n’a pas été trouvé ici. Il ne sera plus proposé pour ce territoire.',
     introuvable: 'Le site ne répond plus et l’entreprise reste introuvable. Un site mort seul ne prouve pas une fermeture : cherchez d’abord son vrai site.', autre: 'Écrivez votre raison.', rien: 'Rien n’est gardé : la fiche est simplement retirée du sas (une fiche en double, par exemple).' };
   function sasEcartAvec(d, l) { return (d.fichier === 'employeurs' || d.fichier === 'offres') && !l.generee; }
@@ -11707,7 +11772,8 @@
     Object.keys(fc.attente).forEach(function (id) { var l = fcLigne(id); if (fc.attente[id] === 'ecarter' && l && l.genre !== 'brut') { var e = fc.ecart[id] || {}; if (!e.m || (e.m === 'autre' && !String(e.p || '').trim())) { m.push(id); } } });
     return m;
   }
-  function ecartSorteLibelle(sorte) { return sorte === 'fiche' ? 'Fiche du cadre' : (sorte === 'employeur' ? 'Employeur' : 'Changement'); }
+  function ecartSorteLibelle(sorte) { return sorte === 'fiche' ? 'Fiche du cadre' : (sorte === 'employeur' ? 'Employeur' : (sorte === 'structure' ? 'Structure' : 'Changement')); }
+  function ecartEstLieu(e) { return e.sorte === 'employeur' || e.sorte === 'structure'; }
   function ecartNoteHtml() {
     var n = chg.ecNote; if (!n) { return ''; }
     var h = '<div class="zone-ecart"><strong>Noter un employeur disparu</strong>'
@@ -11724,13 +11790,13 @@
     return h;
   }
   function ecarteesHtml() {
-    var tous = chg.ecartees || [], nbEmp = tous.filter(function (e) { return e.sorte === 'employeur'; }).length;
+    var tous = chg.ecartees || [], nbEmp = tous.filter(ecartEstLieu).length;
     var mot = String(chg.q || '').trim().toLowerCase();
-    var l = tous.filter(function (e) { return (!chg.ecFiltre || (chg.ecFiltre === 'employeur' ? e.sorte === 'employeur' : e.sorte !== 'employeur')) && (!mot || [e.titre, e.motifLibelle, e.precision, e.lieu].join(' ').toLowerCase().indexOf(mot) !== -1); });
+    var l = tous.filter(function (e) { return (!chg.ecFiltre || (chg.ecFiltre === 'employeur' ? ecartEstLieu(e) : !ecartEstLieu(e))) && (!mot || [e.titre, e.motifLibelle, e.precision, e.lieu].join(' ').toLowerCase().indexOf(mot) !== -1); });
     var h = '<h3 class="fc-titre" id="chgEcartees">Fiches écartées (' + (mot || chg.ecFiltre ? l.length + ' sur ' + tous.length : tous.length) + ')</h3>';
     h += '<p class="mini">Ce que vous avez écarté, avec la raison et la date. Une information ou un employeur identique n’est plus proposé par les versements dans les sas ; ce qui est ignoré est compté ici. « Remettre dans le sas » le rend au sas, à valider comme les autres.</p>';
     h += '<div class="btn-rangee">';
-    [['', 'Tout (' + tous.length + ')'], ['info', 'Informations et fiches (' + (tous.length - nbEmp) + ')'], ['employeur', 'Employeurs (' + nbEmp + ')']].forEach(function (f) { h += '<button class="btn petit' + (chg.ecFiltre === f[0] ? ' choisi' : '') + '" type="button" data-ecart-filtre="' + f[0] + '">' + f[1] + '</button> '; });
+    [['', 'Tout (' + tous.length + ')'], ['info', 'Informations et fiches (' + (tous.length - nbEmp) + ')'], ['employeur', 'Employeurs et structures (' + nbEmp + ')']].forEach(function (f) { h += '<button class="btn petit' + (chg.ecFiltre === f[0] ? ' choisi' : '') + '" type="button" data-ecart-filtre="' + f[0] + '">' + f[1] + '</button> '; });
     h += '<button class="btn petit" type="button" data-ecnote-ouvrir="1">Noter un employeur disparu</button></div>';
     h += ecartNoteHtml();
     if (!l.length) { return h + '<div class="note"><span>' + (tous.length ? 'Aucune fiche écartée ne correspond à ce que vous cherchez.' : 'Rien d’écarté ici pour l’instant.') + '</span></div>'; }
@@ -11756,7 +11822,7 @@
   // « Dire pourquoi » sur une écartée retrouvée dans l’historique (raison non précisée) : on choisit une raison, comme à l’écart, sans fenêtre.
   function ecartCompleter(id) {
     var z = document.querySelector('[data-ecart-msg="' + String(id).replace(/"/g, '') + '"]'); if (!z) { return; }
-    var e = (chg.ecartees || []).filter(function (x) { return x.id === id; })[0], liste = (e && e.sorte === 'employeur') ? ECART_MOTIFS_EMP.filter(function (m) { return m[0] !== 'rien'; }) : ECART_MOTIFS;
+    var e = (chg.ecartees || []).filter(function (x) { return x.id === id; })[0], liste = (e && ecartEstLieu(e)) ? ECART_MOTIFS_EMP.filter(function (m) { return m[0] !== 'rien'; }) : ECART_MOTIFS;
     var h = ''; liste.forEach(function (m) { h += '<button class="btn petit" type="button" data-ecart-choix="' + esc(id) + '|' + m[0] + '">' + m[1] + '</button> '; });
     z.innerHTML = h + '<span data-ecart-pre="1"></span>';
     var enregistrer = function (motif, precision) {
@@ -12064,12 +12130,13 @@
   window.majTestAPI = {
     etat: function () { return appeler('/api/registre/controle/mensuel/etat', {}); },
     lancer: function () { return appeler('/api/registre/controle/mensuel/demarrer', {}); },
-    remplacer: function (fichier, id, valeurs) { return appeler('/api/publier', { fichiers: [{ type: 'territoire', fichier: fichier, actions: [{ op: 'modifier', id: id, valeurs: valeurs, dater: true }] }] }); },
     nouvelleAdresse: function (d) { return appeler('/api/registre/controle/mensuel/nouvelle-adresse', d || {}); },
     garder: function (d) { return appeler('/api/registre/controle/mensuel/garder', d || {}); },
     nePlusGarder: function (d) { return appeler('/api/registre/controle/mensuel/ne-plus-garder', d || {}); },
     attente: function (actions) { return appeler('/api/publier', { fichiers: [{ type: 'attente', actions: actions }] }); },
-    retirer: function (fichier, id) { return appeler('/api/publier', { fichiers: [{ type: 'territoire', fichier: fichier, actions: [{ op: 'supprimer', id: id }] }] }); },
+    publier: function (fichiers) { return appeler('/api/publier', { fichiers: fichiers }); },
+    retirees: function () { return appeler('/api/ecartes/lister', {}); },
+    remettre: function (id) { return appeler('/api/publier', { fichiers: [{ type: 'ecartes', actions: [{ op: 'remettre', id: id }] }] }); },
     retesterCote: function () { return appeler('/api/registre/controle/mensuel/mises-de-cote', {}); }
   };
   // Le lot du jour (écran « À faire maintenant ») : les fiches des trois registres que le test des adresses n'a pas pu confirmer, sans rien refaire.
@@ -12306,7 +12373,8 @@
         var rc = r.resumeChangements || {};
         chgCharger(); setTimeout(majRendreBadge, 600);
         retour((rc.importes || 0) + ' changement(s) versé(s) dans le sas (' + (rc.ignores || 0) + ' déjà présent(s)). Rien n\'est public : ouvrez « 6. Les changements du trimestre » dans le Dépôt pour les vérifier un par un.' + ((rc.ecartes || []).length ? ' Ignoré parce que vous l\'aviez déjà écarté (voir « Écartées ») : ' + rc.ecartes.map(function (x) { return x.titre + ' (écarté le ' + dateFr(x.ecarte_le) + ')'; }).join(' ; ') + '.' : ''), true);
-      } else { retour('Impossible de verser dans le sas : ' + ((r && r.erreur) || 'erreur inconnue'), false); }
+      } else if (r && r.code === 'changements-rien') { retour('Rien à verser : ces changements sont déjà dans le sas. Ouvrez « 6. Les changements du trimestre » dans le Dépôt pour les vérifier.', true); }
+      else { retour('Impossible de verser dans le sas : ' + ((r && r.erreur) || 'erreur inconnue'), false); }
     });
   };
   /* ---------- 9. Le Lexique : la liste des mots lue dans le depot, modifier un mot (avant et apres), « Ma liste » des mots a proposer ---------- */
@@ -14008,7 +14076,7 @@
       + '<details><summary>Voir ce que Claude a préparé (' + e.items.length + ')</summary>' + e.items.map(function (x, i) { return htmlItemProp(e, i); }).join('') + '</details>';
     (e.notes || []).forEach(function (t) { h += '<div class="note"><span>&#8505;&#65039;</span><span>' + echap(t) + '</span></div>'; });
     if (vers !== undefined) {
-      h += '<div class="note ok"><span>&#10003;</span><span>' + vers + ' proposition' + (vers > 1 ? 's' : '') + ' versée' + (vers > 1 ? 's' : '') + ' dans ' + dest + '. <button class="btn" type="button" data-tp-sas="1">Ouvrir l\u2019écran de validation</button></span></div>';
+      h += '<div class="note ok"><span>&#10003;</span><span>' + (e.etaitDeja ? '<strong>Rien à verser : c’était déjà fait.</strong> ' : '') + vers + ' proposition' + (vers > 1 ? 's' : '') + (e.etaitDeja ? (vers > 1 ? ' sont déjà' : ' est déjà') : ' versée' + (vers > 1 ? 's' : '')) + ' dans ' + dest + '. <button class="btn" type="button" data-tp-sas="1">Ouvrir l\u2019écran de validation</button></span></div>';
     } else {
       h += '<div class="btn-rangee"><button class="btn primaire" type="button" data-tp-verser="' + pid + '"' + (n ? '' : ' disabled') + '>Verser ' + n + ' proposition' + (n > 1 ? 's' : '') + ' dans ' + dest + '</button></div>';
       if (e.erreurVersement) { h += '<div class="note warn" role="alert"><span>&#9888;&#65039;</span><span>Impossible de verser dans le sas : ' + echap(e.erreurVersement) + '</span></div>'; }
@@ -14043,8 +14111,8 @@
     btn.disabled = true; btn.textContent = 'Versement en cours (une vingtaine de secondes)...';
     var fini = function (r, n) {
       // Essai de Denis, 27/11/2026 : deux propositions déjà au sas, « Verser » ne faisait « rien » (le refus s'affichait en haut de la page, loin du bouton, et la carte restait « à verser »).
-      if (r && r.ok) { e.erreurVersement = ''; noterVersee(pid, n); rendrePropositions(); compterSas(false); return; }
-      if (r && (r.code === 'fiches-sas-rien' || r.code === 'fiches-sas-deja')) { e.erreurVersement = ''; noterVersee(pid, n); compterSas(false).then(function () { rendrePropositions(); }); return; }
+      if (r && r.ok) { e.erreurVersement = ''; e.etaitDeja = false; noterVersee(pid, n); rendrePropositions(); compterSas(false); return; }
+      if (r && (r.code === 'fiches-sas-rien' || r.code === 'fiches-sas-deja' || r.code === 'changements-rien')) { e.erreurVersement = ''; e.etaitDeja = true; noterVersee(pid, n); compterSas(false).then(function () { rendrePropositions(); }); return; }
       e.erreurVersement = (r && r.erreur) || 'erreur inconnue';
       rendrePropositions();
       $t('tcNote').innerHTML = '<div class="note warn"><span>&#9888;&#65039;</span><span>Impossible de verser dans le sas : ' + echap((r && r.erreur) || 'erreur inconnue') + '</span></div>';
@@ -14087,7 +14155,7 @@
   function htmlTermineMois() {
     var avec = moisAvecReponse(), sans = moisCartes().filter(function (y) { return avec.indexOf(y) < 0; }), fini = avec.length && avec.every(function (y) { return estTermine(y.id); });
     var nomSans = sans.length ? ' Sans réponse : message' + (sans.length > 1 ? 's ' : ' ') + sans.map(moisNumero).join(', ') + ' (ils restent comme ils sont : rien n’est perdu).' : '';
-    if (!avec.length) { return '<div class="note"><span>&#128204;</span><span>Aucune réponse du mois pour le moment. Quand vous avez ajouté les réponses des messages que vous vouliez traiter, un seul bouton termine le mois.</span></div>'; }
+    if (!avec.length) { return '<div class="note"><span>&#128204;</span><span>Aucune réponse du mois pour le moment. Quand vous avez ajouté les réponses des messages que vous vouliez traiter, un seul bouton termine le mois. Si Claude a fait les recherches à votre place, il n’y a rien à terminer ici : validez seulement dans le sas.</span></div>'; }
     if (fini) { return '<div class="note ok"><span>&#9989;</span><span><strong>Le mois est terminé.</strong> ' + avec.length + ' message' + (avec.length > 1 ? 's' : '') + ' avec réponse.' + echap(nomSans) + ' Ajouter ou effacer une réponse rouvre le message concerné.</span></div>'; }
     return '<div class="note"><span>&#128204;</span><span><strong>Pas encore terminé.</strong> ' + avec.length + ' message' + (avec.length > 1 ? 's ont' : ' a') + ' une réponse sur ' + moisCartes().length + '.' + echap(nomSans) + ' Quand vous avez fini avec les assistants et donné la suite à Claude, un clic termine tout le mois d’un coup.</span></div>'
       + '<div class="btn-rangee"><button class="btn primaire" type="button" data-tc="termine-mois" data-id="' + moisCartes()[0].id + '">Terminé : j’ai fini le mois</button></div>';

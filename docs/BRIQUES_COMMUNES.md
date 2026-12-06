@@ -1201,3 +1201,8 @@ UNE source du format de `contenu/en-attente.txt` (logique.js) : l'application et
 
 - B.63 (complément 03/12/2026, suite) : l'accueil ne porte aucune vidéo ; le film `chercher-accueil` est proposé par `rendreResultatsRechercheERIP` (js/app.js) quand la barre est touchée sans texte. Contrôle de péremption des films : `scripts/controlerFilms.js` + `docs/video_presentation/films_sources.json` (écrans suivis par film).
 - B.63 (complément 03/12/2026) : la page `introduction-video` de l'Introduction utilise `htmlVideoPresentation('introduction')`, plus de lecteur ni de fichier de sous-titres à part ; `introTexteDepuisVtt` supprimée.
+
+### B.83 - Revenir après une réponse de l’assistant (`modules/retour-reponse/logique.js`) (2026-12-07, consigne 728)
+- **Source unique** : l’empreinte de ce qui a servi à la demande (`retourReponseEmpreinte`), la situation (`retourReponseSituation` : rien, réponse là, informations changées), les blocs et leurs textes (`htmlRetourReponseDemande`, `...Resultat`, `...Arrivee`, `...Echec`), le branchement des boutons (`brancherRetourReponse`). Marque « ! » sur les étapes : option `aRevoir(i)` de `barreEtapesModule`.
+- **Utilisé par** : `modules/ats/index.js` (premier parcours). Chaque parcours fournit seulement ce qui compte pour sa réponse et ce qu’il garde coché.
+- **Dette** : les autres parcours avec assistant n’appliquent pas encore la règle ; « Créer un nouveau CV » a sa propre version (consigne 324, `_assistantModeApresImport`), à rapprocher quand son tour viendra.

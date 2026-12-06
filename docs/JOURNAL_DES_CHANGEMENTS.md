@@ -711,3 +711,6 @@
 - 2026-12-06 : les films du grand aperçu et des réglages du CV ont une version pour téléphone (image en hauteur, texte lisible), choisie automatiquement sur un petit écran.
 - 2026-12-06 : films refaits pour suivre les écrans d'aujourd'hui : Créer un nouveau CV (chemins d'abord, fiches), les cinq films de Nouveautés (nouveau titre de partie), Mon Carnet, Mes Repères et Comparer mes pistes (ligne de film dans le panneau). Les 83 films ont été contrôlés sur un écran de téléphone : chacun se charge et tient dans la largeur.
 - 2026-12-06 : barre des étapes cliquable (on revient à une étape sans rien perdre) dans Les mots de votre CV, Un regard sur mon CV, Découvrir mes compétences et Un CV, plusieurs métiers.
+- 2026-12-07 : barre des étapes cliquable aussi dans la lettre, l'entretien, Reformuler et Corriger mon CV ; revenir à une étape ne fait plus oublier l'assistant déjà ouvert.
+- 2026-12-07 : Autour de moi, six points information jeunesse et un employeur fermés sont retirés ; huit adresses de sites qui avaient déménagé sont à jour.
+- 2026-12-07 : Les mots de votre CV, revenir en arrière après une réponse de l’assistant ne fait plus repartir de zéro : « Continuer » reste ouvert, un avis s’affiche si le CV ou l’offre ont changé, et une nouvelle réponse n’efface pas sans accord les mots cochés.

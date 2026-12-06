@@ -14,7 +14,8 @@ const path = require('path');
 const controle = require('./veilleControle.js');
 
 const DOSSIER = ['outils', 'controles'];
-const MAX_CARTES = 1000;
+const MAX_CARTES = 1000;   // contrôle d'un sas : par paquets
+const MAX_CARTES_REGISTRE = 20000;   // registres publiés : TOUTES les fiches (le test du mois s'arrêtait à 1 000 par registre, défaut trouvé le 06/12/2026)
 const PARALLELE = 6;
 const RE_ID = /^[a-z0-9][a-z0-9-]{0,120}$/;
 // Ce qui peut être contrôlé : { genre : [fichiers] } (les compléments de numéros, vides aujourd'hui, ne sont pas pris en charge).
@@ -166,7 +167,7 @@ function creerControleSas(racine, depot, options) {
       const voulus = {}; d.ids.forEach(function (i) { voulus[i] = true; });
       lignes = lignes.filter(function (l) { return voulus[l.id]; });
     }
-    lignes = lignes.slice(0, MAX_CARTES);
+    lignes = lignes.slice(0, genre === 'registre' ? MAX_CARTES_REGISTRE : MAX_CARTES);
     if (!lignes.length) { return { ok: false, erreur: 'Aucune carte ne correspond.' }; }
     const cartes = lignes.map(function (l) { return tachesDeCarte(l, fichier); }), esp = espace(genre, fichier);
     travail = { enCours: true, cle: cleDe(genre, fichier), fait: 0, total: cartes.length, debut: new Date().toISOString().slice(0, 16).replace('T', ' '), erreur: '' };
@@ -315,7 +316,8 @@ function creerControleSas(racine, depot, options) {
           const corrigee = testee !== actuelle, finaleTestee = (x.site && x.site.finale) || '', gd = gardees[fichier + ':' + l.id];
           const gardee = !corrigee && x.motif === 'ailleurs' && gd && gd.url === testee && gd.finale === finaleTestee;
           if (gardee) { r.gardees++; }
-          r.problemes.push({ id: l.id, nom: (l.valeurs && l.valeurs.nom) || l.nom || l.id, motif: x.motif, url: testee, finale: finaleTestee, etat: corrigee ? 'corrigee' : (gardee ? 'gardee' : 'a-corriger'), urlActuelle: corrigee ? actuelle : '', gardeeLe: gardee ? gd.date || '' : '', repertoire: (x.repertoire && x.repertoire.url) || '' });
+          const vl = l.valeurs || {}, lieu = vl.commune || String(vl.etablissements || '').split(';')[0].split(':')[0].trim() || ({ '24': 'Dordogne', '87': 'Haute-Vienne' })[vl.territoire] || '';
+          r.problemes.push({ lieu: lieu, id: l.id, nom: (l.valeurs && l.valeurs.nom) || l.nom || l.id, motif: x.motif, url: testee, finale: finaleTestee, etat: corrigee ? 'corrigee' : (gardee ? 'gardee' : 'a-corriger'), urlActuelle: corrigee ? actuelle : '', gardeeLe: gardee ? gd.date || '' : '', repertoire: (x.repertoire && x.repertoire.url) || '' });
         }
       });
       // Les fiches supprimées depuis le test : on ne les voit plus dans le registre, mais le résultat du test (du même passage) les garde.

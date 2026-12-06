@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-07', origine: 'nous', titre: 'Autour de moi : des structures fermées et d’anciennes adresses de sites',
+    signale: 'Six points information jeunesse et un employeur apparaissaient encore alors qu’ils ont fermé, et huit liens menaient à une ancienne adresse.',
+    corrige: 'Les fiches fermées sont retirées et les huit liens mènent à la nouvelle adresse.' },
   { date: '2026-12-06', origine: 'nous', titre: 'Nouveautés, Chiffres : quatre boutons « Voir » n’amenaient pas sur le bon endroit',
     signale: 'Dans les fiches sur le chômage, les inscrits à France Travail, les offres d’emploi et l’emploi salarié, le bouton « Voir » ouvrait « Comprendre les chiffres » sans descendre jusqu’au bon chiffre.',
     corrige: 'Chaque bouton amène maintenant directement sur la carte annoncée.' },

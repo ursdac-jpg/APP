@@ -493,3 +493,14 @@ test('lireRepertoire : ouvert, fermé, introuvable, sans réponse', async () => 
   assert.equal((await SasPetit.lireRepertoire('12345678900011', () => Promise.reject(new Error('réseau')))).etat, 'sans-reponse');
   assert.match((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('A', '12345678900011'))).url, /^https:\/\/annuaire-entreprises\.data\.gouv\.fr\/etablissement\/12345678900011$/);
 });
+
+test('test du mois : un registre publié est contrôlé en ENTIER, au-delà de 1 000 fiches (défaut trouvé le 06/12/2026)', async () => {
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'ctl-plafond-'));
+  try {
+    const lignes = Array.from({ length: 1205 }, (_, i) => ({ id: 'fiche-' + i, valeurs: { id: 'fiche-' + i, nom: 'Fiche ' + i, site: '', commune: '' } }));
+    const liste = () => ({ ok: true, lignes });
+    const c = creerControleSas(dossier, { listerTerritoire: liste, listerSas: liste }, {});
+    assert.strictEqual(c.demarrer({ genre: 'registre', fichier: 'lieux', tout: true }).total, 1205); await c.attendre();
+    assert.strictEqual(c.demarrer({ genre: 'sas', fichier: 'lieux', tout: true }).total, 1000, 'le sas reste contrôlé par paquets'); await c.attendre();
+  } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
+});

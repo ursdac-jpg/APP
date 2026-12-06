@@ -21,7 +21,7 @@ const CHEMIN = 'outils/sas/ecartes.sas.txt';
 const MOTIFS_INFO = ['public', 'couvert', 'faux', 'autre'];                     // changements du balayage et fiches du cadre
 const MOTIFS_EMPLOYEUR = ['ferme', 'absent', 'introuvable', 'autre'];            // employeurs et pages de recrutement (consigne du 09/11/2026)
 const MOTIFS = ['public', 'couvert', 'faux', 'autre', 'ferme', 'absent', 'introuvable', 'inconnu'];
-const LIBELLES_MOTIFS = { ferme: 'Fermeture confirmée', absent: 'Absent du territoire (non démontré)', introuvable: 'Site disparu, entreprise introuvable', public: 'Ne concerne pas mon public', couvert: 'Déjà couvert par une fiche', faux: 'Information fausse ou périmée', autre: 'Autre raison', inconnu: 'Raison non précisée' };
+const LIBELLES_MOTIFS = { ferme: 'Fermeture d’établissement', absent: 'Absent du territoire (non démontré)', introuvable: 'Site disparu, entreprise introuvable', public: 'Ne concerne pas mon public', couvert: 'Déjà couvert par une fiche', faux: 'Information fausse ou périmée', autre: 'Autre raison', inconnu: 'Raison non précisée' };
 const EN_TETE = ['# Historique de ce que Denis a ECARTE (changements du balayage, propositions de fiches) : nom, date, raison, et la proposition d\'origine pour la remettre. L\'application NE LIT PAS ce fichier.',
   '# Une entree par ligne (JSON). Ce qui est ecarte n\'est plus propose par le versement dans les sas ; « Remettre » (outil de veille, « Sas a valider », « Ecartees ») la rend au sas.', ''].join('\n');
 const MOTS_VIDES = ['dans', 'pour', 'des', 'les', 'aux', 'avec', 'sur', 'une', 'qui', 'que', 'relatif', 'relative', 'relatifs', 'relatives', 'decret', 'arrete', 'avis', 'loi', 'modifiant', 'portant', 'article', 'application'];
@@ -151,12 +151,13 @@ function creerEntree(sorte, original, motif, precision, date) {
 }
 
 // Entree d'un employeur ecarte. p = { fichier ('employeurs' | 'offres'), original (valeurs de la ligne du sas, avec id) ou null, nom, info (voir clesEmployeur), lieu, motif, precision, date }.
+// Fiche PUBLIEE retiree d'un registre (consigne 727) : p.retiree = true ; pour une structure (registre « lieux »), p.sorte = 'structure' (jamais confondue avec un employeur au versement dans les sas).
 function creerEmployeur(p) {
   const m = MOTIFS_EMPLOYEUR.indexOf(p.motif) !== -1 ? p.motif : 'inconnu', info = Object.assign({}, p.info || {}, { nom: p.nom });
   const id = p.original && p.original.id ? 'emp-' + (p.fichier || 'employeurs') + '-' + p.original.id
     : 'emp-note-' + empreinte([normaliser(p.nom), (info.deps || []).join(','), (info.communes || []).join(',')].join('|'));
-  return { id: id, sorte: 'employeur', ecarte_le: p.date, titre: String(p.nom || '').replace(/\s+/g, ' ').trim(), lieu: String(p.lieu || ''), motif: m, precision: String(p.precision || '').replace(/\s+/g, ' ').trim(),
-    cles: clesEmployeur(info), original: p.original ? { fichier: p.fichier || 'employeurs', ligne: p.original } : null, reproposee: { nb: 0, derniere: '' } };
+  return Object.assign({ id: id, sorte: p.sorte === 'structure' ? 'structure' : 'employeur', ecarte_le: p.date, titre: String(p.nom || '').replace(/\s+/g, ' ').trim(), lieu: String(p.lieu || ''), motif: m, precision: String(p.precision || '').replace(/\s+/g, ' ').trim(),
+    cles: clesEmployeur(info), original: p.original ? { fichier: p.fichier || 'employeurs', ligne: p.original } : null, reproposee: { nb: 0, derniere: '' } }, p.retiree ? { retiree: true } : {});
 }
 
 // Actions : { op:'ajouter', entree } | { op:'toucher', id, date } (une proposition identique a ete ignoree) | { op:'precision', id, motif, precision }

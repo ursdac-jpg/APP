@@ -61,6 +61,7 @@
   --alert: #a3372b;
   --alert-bg: #fbe6e3;
   --warning: #b45309;
+  --marque-a-revoir: #e0a100;   --marque-a-revoir-texte: #1b1200;
   --warning-strong: #92400e;
   --warning-bg-subtle: #fdf1d9;
   --warning-border: #f0c675;
@@ -120,6 +121,7 @@
   --alert: #eda69c;
   --alert-bg: #3a1f1b;
   --warning: #f5a742;
+  --marque-a-revoir: #e0a100;   --marque-a-revoir-texte: #1b1200;
   --warning-strong: #ffc46b;
   --warning-bg-subtle: #3a2c14;
   --warning-border: #6b4e1e;
@@ -2123,6 +2125,15 @@ html, :root { scroll-behavior: auto; }
   transition: transform .15s;
 }
 .pastille-etape-action:hover { transform: translateY(-1px); }
+/* Revenir après une réponse de l'assistant (consigne 728) : blocs dans la page, et marque « ! » sur les étapes à revoir. */
+.cv-section.retour-reponse { border-left: 6px solid var(--accent); }
+.cv-section.retour-reponse-attention { border-left-color: var(--marque-a-revoir); }
+.pastille-etape-a-revoir { position: relative; }
+.marque-a-revoir {
+  position: absolute; top: -8px; right: -4px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--marque-a-revoir); color: var(--marque-a-revoir-texte);
+  font-size: 0.75rem; font-weight: 800; line-height: 18px; text-align: center;
+}
 .pastille-etape-action-icone { font-size: 1.1rem; line-height: 1; }
 /* TACHE (retour utilisateur : "voir visuellement ou on est, pas juste lire
    le titre") : halo bleu neutre (var(--accent), jamais confondu avec le

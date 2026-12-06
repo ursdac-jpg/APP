@@ -42,7 +42,7 @@ test('aucun tiret long dans ce qui a été ajouté', () => {
 });
 
 test('employeurs : la raison est demandée à l\'écart, « Simple doublon » ne note rien, le bloc « Écartées » filtre et note à la main', () => {
-  ['Fermeture confirmée', 'Absent du territoire', 'Site disparu, entreprise introuvable', 'Simple doublon : ne rien noter', 'Noter un employeur disparu', 'Retirer de l’historique'].forEach((m) => assert.ok(html.includes(m), m));
+  ['Fermeture d’établissement', 'Absent du territoire', 'Site disparu, entreprise introuvable', 'Simple doublon : ne rien noter', 'Noter un employeur disparu', 'Retirer de l’historique'].forEach((m) => assert.ok(html.includes(m), m));
   assert.ok(/data-sas-ecart=/.test(html) && /function sasEcartZoneHtml\(/.test(html));
   assert.ok(/op: 'ecarter', id: id, motif: ee\.m/.test(html), 'le sas envoie la raison');
   assert.ok(/op: 'noter'/.test(html) && /data-ecart-filtre/.test(html));

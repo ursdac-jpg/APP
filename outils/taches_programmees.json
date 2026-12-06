@@ -861,6 +861,40 @@
         ],
         "nouveaute": "Non : mise à jour d'une fiche"
       }
+    },
+    {
+      "id": "fiches-qui-finissent-le-31-decembre-2026",
+      "titre": "Fiches qui s’arrêtent le 31/12/2026 : à mettre à jour ou à retirer",
+      "date": "2027-01-05",
+      "estimee": false,
+      "pourquoi": "Quatre fiches annoncent une aide ou une règle qui prend fin le 31 décembre 2026 : sans relecture, elles continueraient de la présenter comme ouverte.",
+      "quoi": "Pour chaque fiche, ouvrir la page officielle : prolongée, remplacée ou terminée ? Puis déposer au sas la mise à jour ou le retrait.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/mobilite/mobilite-aide-carburant-grands-rouleurs-2026.md",
+        "modules/comprendre-le-cadre/contenu/mobilite/mobilite-prime-carburant-employeur-plafond-releve-2026.md",
+        "modules/comprendre-le-cadre/contenu/handicap/handicap-fin-du-cumul-ass-aah-au-31-decembre-2026.md",
+        "modules/comprendre-le-cadre/contenu/employeurs/employeurs-aides-a-embauche.md"
+      ],
+      "sources": [
+        {
+          "nom": "Entreprendre.Service-Public, actualités",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites"
+        }
+      ],
+      "reprise": {
+        "phrase": "Revoir les fiches qui s’arrêtaient le 31/12/2026",
+        "contexte": "Les quatre fiches sont listées dans la tâche. Vérifier chacune sur une page officielle, puis passer par le sas. Ne rien retirer sans la page qui le justifie."
+      },
+      "faite": null,
+      "creee_le": "2026-12-07",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Les quatre fiches listées",
+          "Le Lexique si l’une d’elles y reporte un montant ou une date"
+        ],
+        "nouveaute": "Une aide qui s’arrête ou se prolonge : ajouter une ligne"
+      }
     }
   ]
 }

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+  Maquette : revenir en arrière après une réponse de l'assistant (consigne 728, Denis, 07/12/2026), sur « Les mots de votre CV ».
+  La vraie application tourne dans le cadre ; ce fichier ajoute seulement, par-dessus, ce qui est proposé. Rien n'est codé dans l'application.
+  Les réponses d'assistant sont des exemples écrits ici ; cliquer sur un assistant les fait « arriver » tout de suite, sans ouvrir de site.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_RETOUR_APRES_REPONSE_2026-12-07.html
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Revenir en arrière après une réponse</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { font-family: system-ui, sans-serif; display: flex; flex-direction: column; background: #dfe4ee; color: #0b1a33; }
+  details { background: #fff8e1; border-bottom: 3px solid #b8860b; padding: .5rem .8rem; flex: none; }
+  summary { font-weight: 800; cursor: pointer; }
+  .rang { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .45rem; }
+  button { font: inherit; font-size: .9rem; border: 2px solid #8a6d1d; background: #fff; border-radius: 8px; padding: .3rem .7rem; cursor: pointer; color: #0b1a33; }
+  button[aria-pressed="true"] { background: #0b1a33; border-color: #0b1a33; color: #fff; }
+  .aide { font-size: .9rem; margin: .45rem 0 0; }
+  main { flex: 1; display: flex; justify-content: center; min-height: 0; padding: .5rem; }
+  iframe { width: 100%; height: 100%; border: 2px solid #0b1a33; border-radius: 10px; background: #fff; }
+  iframe.tel { width: 390px; }
+</style>
+</head>
+<body>
+<details open>
+  <summary>Réglages de la maquette (cliquer pour replier)</summary>
+  <div class="rang">
+    <strong>Situation :</strong>
+    <button type="button" data-situation="1">1. Elle revient sans rien changer</button>
+    <button type="button" data-situation="2">2. Elle a changé son CV depuis</button>
+    <button type="button" data-situation="3">3. Elle avait coché des mots, puis redemande</button>
+  </div>
+  <div class="rang">
+    <strong>Écran :</strong>
+    <button type="button" data-ecran="ordi" aria-pressed="true">Ordinateur</button>
+    <button type="button" data-ecran="tel">Téléphone</button>
+    <strong style="margin-left:.8rem;">Fond :</strong>
+    <button type="button" data-fond="clair" aria-pressed="true">Clair</button>
+    <button type="button" data-fond="sombre">Sombre</button>
+  </div>
+  <p class="aide" id="aide">Chargement de l’application…</p>
+</details>
+<main><iframe id="cadre" src="../index.html" title="Application"></iframe></main>
+
+<script>
+(function () {
+  var cadre = document.getElementById('cadre');
+  var aide = document.getElementById('aide');
+  var W, D, ouvrirOrigine;
+  var M = { demandeOuverte: false, aChoisir: null, situation: 1 };
+  var fond = 'clair';
+
+  var CV = 'Employé polyvalent en restauration. Préparation des légumes et des entrées. Nettoyage du poste et de la plonge. Accueil des clients au comptoir.';
+  var CV_MODIFIE = CV + ' Réception et rangement des livraisons.';
+  var REPONSE_1 = JSON.stringify({
+    dejaExprime: [{ terme: 'Préparation des entrées', origine: 'fiche-metier' }, { terme: 'Nettoyage du poste', origine: 'fiche-metier' }],
+    peutEtreFormuleAutrement: [{ terme: 'Règles d’hygiène', origine: 'fiche-metier', extraitCV: 'Nettoyage du poste et de la plonge', piste: 'Dire que vous appliquez les règles d’hygiène.' }],
+    pasRetrouve: [{ terme: 'Gestion des stocks', origine: 'fiche-metier' }, { terme: 'Cuisson', origine: 'fiche-metier' }]
+  });
+  var REPONSE_2 = JSON.stringify({
+    dejaExprime: [{ terme: 'Préparation des entrées', origine: 'fiche-metier' }, { terme: 'Réception des livraisons', origine: 'fiche-metier' }],
+    peutEtreFormuleAutrement: [{ terme: 'Gestion des stocks', origine: 'fiche-metier', extraitCV: 'Réception et rangement des livraisons', piste: 'Nommer la gestion des stocks.' }],
+    pasRetrouve: [{ terme: 'Cuisson', origine: 'fiche-metier' }]
+  });
+
+  function empreinte(e) { return [e.cvTexte || '', (e.metier && e.metier.nom) || '', (e.ciblage && e.ciblage.saisieLibre) || ''].join('|'); }
+  function change() { var e = W._atsEtat; return !!(e && e.mqEmpreinte && e.mqEmpreinte !== empreinte(e)); }
+  function lire(texte, e) { return W.parserResultatAts(texte, e.cvTexte, { extraireJSON: W.extraireBlocJSONDepuisTexte }, e.modeReference); }
+  function nbCoches() { var f = (W._atsEtat && W._atsEtat.fiche) || {}; return Object.keys(f).filter(function (k) { return f[k]; }).length; }
+
+  function installer(situation) {
+    M = { demandeOuverte: false, aChoisir: null, situation: situation };
+    W.atsReinitialiser();
+    W.dossier.metierCible = 'Cuisinier';
+    var e = W.atsEtatNeuf();
+    Object.assign(e, { cvTexte: CV, cvNom: 'mon CV', cvRelu: true });
+    W._atsEtat = e;
+    W._atsSynchroniserReference(e);
+    e.reponseCollee = REPONSE_1;
+    e.resultat = lire(REPONSE_1, e);
+    e.detectionLocale = { suspect: false, extraits: [] };
+    e.mqEmpreinte = empreinte(e);
+    W.location.hash = 'ats';
+    // La personne était allée jusqu'au bout : toutes les étapes ont été atteintes.
+    W.atsAllerA('emporter');
+    if (situation === 2) { e.cvTexte = CV_MODIFIE; }
+    if (situation === 3) {
+      var cases = D.querySelectorAll('[data-ats-fiche-mot]');
+      Array.prototype.slice.call(cases, 0, 2).forEach(function (c) { c.click(); });
+      if (!nbCoches()) { e.fiche = { 'Gestion des stocks': true, 'Cuisson': true }; }
+      M.demandeOuverte = true;
+    }
+    W.atsAllerA('choix-assistant');
+    aide.innerHTML = {
+      1: 'Elle avait fini, elle revient sur « Assistant ». <strong>À essayer</strong> : « Continuer » en bas, les étapes en haut, « Faire une nouvelle demande ».',
+      2: 'Elle a ajouté une ligne à son CV après la réponse. <strong>À essayer</strong> : « Continuer », puis regarder le résultat et les étapes marquées d’un « ! » orange.',
+      3: 'Elle avait coché des mots dans sa fiche. <strong>À essayer</strong> : cliquer sur un assistant (la réponse « arrive » tout de suite) puis choisir.'
+    }[situation];
+  }
+
+  function bloc(couleur, titre, texte, boutons) {
+    var d = D.createElement('div');
+    d.className = 'cv-section mq-bloc';
+    d.style.setProperty('border-left', '8px solid ' + couleur, 'important');
+    d.innerHTML = '<p class="mb-1" style="font-size:1.15rem;"><strong>' + titre + '</strong></p><p class="mb-2">' + texte + '</p>' +
+      '<div class="d-flex gap-2 flex-wrap">' + boutons.map(function (b) {
+        return '<button type="button" class="btn ' + (b.principal ? 'btn-primary' : 'btn-outline-secondary') + '" data-mq="' + b.id + '">' + b.nom + '</button>';
+      }).join('') + '</div>';
+    return d;
+  }
+
+  function marquerARevoir() {
+    var pastilles = D.querySelectorAll('.barre-etapes-bilan .pastille-etape-action');
+    [2, 3].forEach(function (i) {
+      if (!pastilles[i] || pastilles[i].querySelector('.mq-revoir')) { return; }
+      var s = D.createElement('span');
+      s.className = 'mq-revoir';
+      s.setAttribute('title', 'À revoir : vos informations ont changé depuis');
+      s.setAttribute('aria-label', 'à revoir');
+      s.style.cssText = 'position:absolute;top:-8px;right:-4px;width:18px;height:18px;border-radius:50%;background:#e0a100;color:#1b1200;font-weight:800;font-size:13px;line-height:18px;text-align:center;';
+      s.textContent = '!';
+      pastilles[i].style.position = 'relative';
+      pastilles[i].appendChild(s);
+    });
+  }
+
+  function decorer() {
+    var e = W._atsEtat;
+    if (!e) { return; }
+    var zone = D.querySelector('.ats-ecran');
+    if (!zone) { return; }
+    var ecran = zone.getAttribute('data-ats-ecran');
+    var modifie = change();
+    if (modifie) { marquerARevoir(); }
+    if (!e.resultat) { return; }
+    var apresTitre = function (n) {
+      var premier = zone.querySelector('.cv-section');
+      if (premier) { zone.insertBefore(n, premier); } else { zone.appendChild(n); }
+    };
+
+    if (ecran === 'choix-assistant') {
+      var sections = zone.querySelectorAll('.cv-section');
+      var cacher = false;
+      if (M.demandeOuverte) {
+        apresTitre(bloc('#0d6efd', 'Nouvelle demande', 'Votre réponse actuelle est gardée tant que la nouvelle n’est pas arrivée.',
+          [{ id: 'garder', nom: 'Garder ma réponse actuelle' }]));
+      } else if (modifie) {
+        apresTitre(bloc('#e0a100', 'Vos informations ont changé', 'Vous avez modifié votre CV ou la référence depuis la réponse de l’assistant. Demandez-lui une nouvelle réponse ci-dessous pour qu’elle en tienne compte, ou continuez avec celle que vous avez.', []));
+      } else {
+        cacher = true;
+        apresTitre(bloc('#0d6efd', 'Votre réponse est déjà là', 'L’assistant a déjà répondu. Il n’y a rien à refaire : vous pouvez continuer.',
+          [{ id: 'demande', nom: 'Faire une nouvelle demande' }]));
+      }
+      if (cacher) { Array.prototype.forEach.call(sections, function (s) { s.style.display = 'none'; }); }
+      var barre = D.querySelector('.barre-navigation-fixe');
+      if (barre) {
+        barre.innerHTML = W.barreNavigation('cv', 'ats-suite', 'Continuer &#8594;', { onclickPrecedent: "atsAllerA('preparer')", onclickSuivant: "atsAllerA('resultat')" });
+      }
+    }
+
+    if (ecran === 'resultat') {
+      if (M.aChoisir) {
+        apresTitre(bloc('#e0a100', 'Une nouvelle réponse est arrivée', 'Vous aviez coché ' + nbCoches() + ' mot' + (nbCoches() > 1 ? 's' : '') + ' dans « Ma fiche » avec l’ancienne réponse. La nouvelle réponse remplace la liste : vos coches seront à refaire.',
+          [{ id: 'prendre', nom: 'Prendre la nouvelle réponse', principal: true }, { id: 'ancienne', nom: 'Garder l’ancienne' }]));
+      } else if (modifie) {
+        apresTitre(bloc('#e0a100', 'Cette réponse date d’avant votre dernière modification', 'Elle reste lisible. Pour qu’elle tienne compte de vos changements, demandez-en une nouvelle.',
+          [{ id: 'demande-depuis-resultat', nom: 'Faire une nouvelle demande' }]));
+      }
+    }
+  }
+
+  function prendreNouvelle() {
+    var e = W._atsEtat;
+    e.reponseCollee = REPONSE_2;
+    e.resultat = lire(REPONSE_2, e);
+    e.fiche = {};
+    e.mqEmpreinte = empreinte(e);
+    M.aChoisir = null;
+    M.demandeOuverte = false;
+    W.atsAllerA('resultat');
+  }
+
+  function brancher() {
+    D.addEventListener('click', function (ev) {
+      var assistant = ev.target.closest('[data-assistant-ats]');
+      if (assistant) {
+        // Maquette : aucun site n'est ouvert, la réponse « arrive » tout de suite.
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        if (W._atsEtat.resultat && nbCoches()) { M.aChoisir = true; M.demandeOuverte = false; W.atsAllerA('resultat'); return; }
+        prendreNouvelle();
+        return;
+      }
+      var b = ev.target.closest('[data-mq]');
+      if (!b) { return; }
+      var a = b.getAttribute('data-mq');
+      if (a === 'demande') { M.demandeOuverte = true; W.ouvrirAts(); }
+      if (a === 'demande-depuis-resultat') { M.demandeOuverte = true; W.atsAllerA('choix-assistant'); }
+      if (a === 'garder') { M.demandeOuverte = false; W.ouvrirAts(); }
+      if (a === 'prendre') { prendreNouvelle(); }
+      if (a === 'ancienne') { M.aChoisir = null; W.ouvrirAts(); }
+    }, true);
+  }
+
+  function appliquerFond() {
+    if (!D) { return; }
+    if (fond === 'sombre') { D.documentElement.setAttribute('data-theme', 'sombre'); } else { D.documentElement.removeAttribute('data-theme'); }
+  }
+
+  function presser(attr, bouton) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + attr + ']'), function (x) { x.setAttribute('aria-pressed', x === bouton ? 'true' : 'false'); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-situation]'), function (b) {
+    b.addEventListener('click', function () { if (!ouvrirOrigine) { return; } presser('data-situation', b); installer(Number(b.getAttribute('data-situation'))); appliquerFond(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ecran]'), function (b) {
+    b.addEventListener('click', function () { presser('data-ecran', b); cadre.className = b.getAttribute('data-ecran') === 'tel' ? 'tel' : ''; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fond]'), function (b) {
+    b.addEventListener('click', function () { presser('data-fond', b); fond = b.getAttribute('data-fond'); appliquerFond(); });
+  });
+
+  (function attendre() {
+    var w = cadre.contentWindow;
+    if (!w || !w.document || w.document.readyState !== 'complete' || typeof w.ouvrirAts !== 'function' || typeof w.barreNavigation !== 'function') {
+      setTimeout(attendre, 300);
+      return;
+    }
+    W = w; D = w.document;
+    ouvrirOrigine = W.ouvrirAts;
+    W.ouvrirAts = function () { ouvrirOrigine.apply(W, arguments); decorer(); };
+    brancher();
+    var premier = document.querySelector('[data-situation="1"]');
+    premier.click();
+  }());
+}());
+</script>
+</body>
+</html>

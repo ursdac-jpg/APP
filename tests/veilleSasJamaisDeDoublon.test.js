@@ -97,3 +97,9 @@ test('le câblage : le dépôt donne au sas des fiches de quoi juger, et la page
     assert.ok(!/[\u2013\u2014]/.test(t.slice(t.indexOf('GARDE ANTI-DOUBLON') >= 0 ? t.indexOf('GARDE ANTI-DOUBLON') : 0, (t.indexOf('GARDE ANTI-DOUBLON') >= 0 ? t.indexOf('GARDE ANTI-DOUBLON') : 0) + 1200)), f + ' : tiret long dans la garde');
   });
 });
+
+test('reverser des changements déjà au sas se dit « déjà fait », pas « impossible » (essai de Denis, 07/12/2026)', () => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'outils', 'veille.html'), 'utf8');
+  assert.ok(/r\.code === 'fiches-sas-deja' \|\| r\.code === 'changements-rien'\)/.test(html), 'la carte de Claude traite ce refus comme déjà versé');
+  assert.ok(html.includes('Rien à verser : c\u2019était déjà fait.'));
+});

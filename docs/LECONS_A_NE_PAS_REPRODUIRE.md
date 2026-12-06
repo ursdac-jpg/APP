@@ -2018,3 +2018,18 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 
 ### 9.261 Créer une fonction sous un nom qui existait déjà (2026-12-06)
 - Symptôme : sur « Vos informations » de « Un CV, plusieurs métiers », le clic sur une étape ramenait à la page 3 au lieu de la page choisie. Cause : la nouvelle fonction portait le nom d’une fonction écrite plus bas dans le même fichier, qui la remplaçait sans erreur ; aucun test ne charge cet écran. Règle : chercher le nom dans tout le dépôt avant de créer une fonction, puis cliquer réellement chaque nouveau bouton dans le navigateur et contrôler la page d’arrivée.
+
+### 9.262 Un écran de décisions en série qui enregistre ligne par ligne (2026-12-07)
+- **Symptôme** : Denis devait traiter le test des adresses site par site, avec un enregistrement (une à deux minutes de vérifications) à chaque fois, et a renoncé.
+- **Cause** : l’écran avait été pensé pour une fiche, pas pour un lot ; ni lien direct vers le site ni recherche sur la ligne.
+- **Règle** : une liste de cas à trancher se décide sur la ligne (ouvrir, chercher, choisir), avec un raccourci pour le groupe et un seul enregistrement à la fin. Se demander combien de lignes arrivent chaque mois avant de dessiner.
+
+### 9.263 Faire soi-même une étape que l’écran propose encore à Denis, sans le lui dire (2026-12-07)
+- **Symptôme** : Denis clique sur « Verser 5 propositions » et reçoit « Impossible de verser dans le sas ».
+- **Cause** : Claude avait déjà versé au sas, mais le fichier de propositions restait affiché avec son bouton, et le refus « rien ne change » s’affichait comme une panne.
+- **Règle** : quand Claude fait à la place de Denis une étape de l’outil, il dit quel bouton ne sert plus, et vérifie ce que l’écran affichera ensuite. Un refus « déjà fait » se dit comme tel, jamais comme un échec.
+
+### 9.264 Écarter un outil sans l’avoir essayé (2026-12-07)
+- **Symptôme** : Claude annonce avoir fait la veille seul « ChatGPT n’étant pas connecté » ; le résultat n’a qu’une source.
+- **Cause** : le bouton « Se connecter » a été pris pour un blocage, aucune question n’a été envoyée. ChatGPT répond sans compte.
+- **Règle** : un service n’est dit indisponible qu’après un essai réel qui a échoué. Recherches de Claude : deux sources au moins (consigne 731).
