@@ -328,6 +328,12 @@
 .mep-mq .plein-zone { overflow: auto; padding: 0.875rem; display: flex; justify-content: flex-start; background: var(--bg-page); }
 /* Le CV (cadre de 830 px, REDUIT par _mqAjusterEchelle quand la zone est plus etroite, jamais coupe) est centre par des marges automatiques dans son conteneur #mqEchelle. Avec justify-content: center, un cadre plus large que la zone etait coupe des DEUX cotes, sans moyen de defiler vers la gauche (retour Denis, 2026-10-20 : nom, « C » de Competences, « L » de Langues coupes). */
 .mep-mq .plein-zone > #mqEchelle { flex: none; margin: 0 auto; }
+/* Film « Voir comment utiliser le grand aperçu » (consigne 709) : la ligne est tout en haut de la colonne d'outils ; une fois ouverte, le film s'étale sur la zone du CV (la colonne ne fait que 300 px : le texte du film y serait illisible). On la referme avec la même ligne (« Fermer la vidéo »). Sur téléphone (une seule colonne), il reste sous la ligne, sur toute la largeur (voir plus bas, 05/12/2026). */
+.mep-mq .plein-corps { position: relative; }
+.mep-mq .plein-outils .vm { margin: 0 0 0.3rem; }
+@media (min-width: 769px) {
+  .mep-mq .plein-outils .vm .vp-lecteur { position: absolute; left: 316px; right: 0.8rem; top: 0.6rem; z-index: 6; margin: 0; padding: 0.7rem; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); max-height: calc(100% - 1.2rem); overflow: auto; }
+}
 .mep-mq .plein-tete { display: flex; gap: 0.525rem; align-items: center; padding: 0.525rem 0.875rem; border-bottom: 1px solid var(--border); background: var(--bg-card); }
 .mep-mq .plein-tete .hint { color: var(--text-muted); font-size: 0.875rem; }
 .mep-mq #mqZoneDisp { border: 1px solid var(--border); border-radius: 10px; padding: 0.4375rem 0.525rem; background: var(--bg-subtle); font-size: 0.875rem; }
@@ -382,6 +388,12 @@
   .mep-mq .plein-outils { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.5rem; max-height: 34vh; align-content: start; }
   .mep-mq .plein-outils .t { padding: 0.25rem 0.45rem; font-size: 0.8rem; line-height: 1.2; }
   .mep-mq .plein-outils > .seg, .mep-mq .plein-outils > #mqZoneDisp, .mep-mq .plein-outils > #mqTRaz { grid-column: 1 / -1; }
+  /* Film « Voir comment utiliser le grand aperçu » sur téléphone (constat du 05/12/2026, maquette docs/MAQUETTE_FILM_GRAND_APERCU_TELEPHONE_2026-12-05.html, option 1 choisie par Denis) :
+     il occupait UNE case de la grille d'outils (environ 200 px de large, case de droite vide, hauteur bornée à 34vh) : l'image et les sous-titres étaient illisibles.
+     Maintenant la ligne du film prend les deux colonnes ; tant que le film est ouvert, la colonne d'outils grandit (plus de hauteur maximale) et le CV passe dessous, on défile pour le voir. Refermé, rien ne change. */
+  .mep-mq .plein-outils > .vm { grid-column: 1 / -1; }
+  .mep-mq .plein-corps:has(.plein-outils .vm.ouvert) { overflow-y: auto; grid-template-rows: auto auto; }
+  .mep-mq .plein-corps:has(.plein-outils .vm.ouvert) .plein-outils { max-height: none; overflow: visible; }
   /* Éléments supplémentaires : les deux rubriques de compétences s'empilent (une colonne), plus aucune case coupée. */
   .mep-mq .grille-el { grid-template-columns: 1fr; }
   .mep-mq .ck-marque { min-width: 0; overflow-wrap: anywhere; }

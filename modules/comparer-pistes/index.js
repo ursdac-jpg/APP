@@ -451,6 +451,7 @@ function _comparerRenduPanneauPanier() {
     '</div>' +
     '<button type="button" class="cp-panneau-panier-fermer" aria-label="Fermer" data-cp-panneau-fermer>&#10005;</button>' +
     '</div>' +
+    (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('pistes-icone') : '') +
     '<p class="cp-panneau-panier-intro">Ce que vous avez mis de côté pour comparer vos pistes.</p>' +
     listeHTML +
     boutonHistorique +

@@ -1,4 +1,4 @@
-/* Pilote 2 : la disquette (exporter sa session, la rouvrir plus tard). 30 s au plus. Écrans : accueil, panneau de la disquette, fenêtre de confirmation. */
+/* Pilote 2 : la disquette (exporter sa session, la rouvrir plus tard). 30 s environ. Écrans : accueil, panneau de la disquette, fenêtre de confirmation, fenêtre de l'aide (« Où j'en suis », ajouté le 05/12/2026). */
 const { dormir } = require('../lib');
 const FICHIER = 'C:/Users/Denis/video_travail/disquette/session_camille.json';
 const URL = 'http://localhost:8123/index.html';
@@ -7,7 +7,8 @@ module.exports = {
     { id: 'd1', voix: 'Cette application ne garde rien toute seule. Pour retrouver votre travail, utilisez la disquette.', sous_titre: 'L’application ne garde rien toute seule. Pour retrouver votre travail, utilisez la disquette.' },
     { id: 'd2', voix: 'Cliquez sur Exporter ma session : un fichier est enregistré sur votre appareil.', sous_titre: 'Exporter ma session : un fichier est enregistré sur votre appareil.' },
     { id: 'd3', voix: 'Plus tard, rouvrez la disquette et choisissez Importer une session.', sous_titre: 'Plus tard, rouvrez la disquette : Importer une session.' },
-    { id: 'd4', voix: 'Choisissez votre fichier et confirmez : votre travail est de retour.', sous_titre: 'Choisissez votre fichier et confirmez : votre travail est de retour.' }
+    { id: 'd4', voix: 'Choisissez votre fichier et confirmez : votre travail est de retour.', sous_titre: 'Choisissez votre fichier et confirmez : votre travail est de retour.' },
+    { id: 'd5', voix: 'L’ampoule d’aide peut alors vous montrer les modules déjà faits, avec leurs dates : c’est « Où j’en suis ».', sous_titre: 'L’aide peut alors montrer les modules déjà faits, avec leurs dates : « Où j’en suis ».' }
   ],
   async jouer(o) {
     const p = o.p;
@@ -49,6 +50,12 @@ module.exports = {
     await ch.setFiles(FICHIER); await dormir(0.9);
     const conf = p.locator('.modal.show .btn-primary, #fenetreERIP .btn-primary, [role=dialog] .btn-primary').filter({ hasText: 'Importer' }).first();
     await o.cliquer(conf, 700); await dormir(1.2);
+    await o.finDeVoix(0.4);
+    // Ajout du 05/12/2026 (consigne 719 a) : la disquette importée fait apparaître « Où j'en suis » dans la fenêtre de l'aide.
+    await o.bloc('d5');
+    await o.cliquer(p.locator('#btnAide'), 800); await dormir(1.0);
+    await o.survol(p.locator('[data-af-vue="avance"]'), 900); await dormir(0.4);
+    await o.cliquer(p.locator('[data-af-vue="avance"]'), 600); await dormir(1.4);
     await o.finDeVoix(1.0);
   }
 };

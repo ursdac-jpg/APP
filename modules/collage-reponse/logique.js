@@ -224,6 +224,10 @@ function modeleFenetreCollage(entree) {
   if (mode === 'reponse' && etat === 'pret' && m.videoCollage) { modele.videoAssistant = String(m.videoCollage); }
   // Geste « faire à la main » (Ctrl + A, Ctrl + C, Ctrl + V), consigne 701 : seulement quand la personne a choisi de coller elle-même (état « main »), pour tous les modules.
   if (mode === 'reponse' && etat === 'main') { modele.videoAssistant = 'main-ctrl'; }
+  // Geste « récupérer le complément du CV » (05/12/2026) : posé sous les étapes de l'écran du complément (voir fenetre.js).
+  if (mode === 'complement' && etat === 'pret') { modele.videoAssistant = 'complement-cv'; }
+  // Geste « récupérer la suite d'une réponse coupée » (05/12/2026) : posé sous les étapes de « Il manque la fin de la réponse ».
+  if (mode === 'reponse' && etat === 'coupe') { modele.videoAssistant = 'coller-suite'; }
   modele.conseil = mode === 'reponse' ? [m.conseil, e.conseilAssistant].filter(Boolean).join(' ') : '';
 
   // zone du gros bouton : avant la réponse, et quand il manque la fin (le gros bouton devient « Coller la suite »)

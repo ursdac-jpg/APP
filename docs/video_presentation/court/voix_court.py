@@ -1,12 +1,12 @@
 import json, sys, wave, re, os
-# Moteur de voix : Piper « Tom » (par défaut) ou Kokoro « ff_siwis » (VOIX_MOTEUR=kokoro, choix de Denis le 02/12/2026, consigne 679).
+# Moteur de voix : Kokoro « ff_siwis » PAR DÉFAUT, seule voix de l'application (consignes 679 et 709 suite 10) ; Piper « Tom » seulement avec VOIX_MOTEUR=piper.
 vt, vid = sys.argv[1:3]
-moteur = os.environ.get('VOIX_MOTEUR', 'piper')
+moteur = os.environ.get('VOIX_MOTEUR', 'kokoro')
 blocs = json.load(open(f'{vt}/{vid}/blocs.json', encoding='utf-8'))
 # Prononciations : une seule liste pour les deux moteurs (écriture « comme ça se dit »).
 PRON = [(r'\bAPP\b', 'A P P'), (r'\bCV\b', 'cé vé'), (r'\bPDF\b', 'pé dé éf'), (r'\bWord\b', 'Ouorde'), (r'\bChatGPT\b', 'tchatte gé pé té'), (r'\bPerplexity\b', 'Perplexité'), (r'\bIA\b', 'i a'),
         # Mots que le moteur prend pour de l'anglais (accent anglais au milieu d'une phrase française) : on les écrit « comme ça se dit » (02/12/2026, retour de Denis sur « Candidature express »).
-        (r'\b[Ee]xpress\b', 'expresse'), (r'\b[Rr]ythme', lambda m: m.group(0).replace('ythme', 'itme')), (r'\b[Ww]eb\b', 'ouèbe'), (r'\b[Ss]can\b', 'skanne'),(r"\b[Dd]['’]aujourd['’]hui", 'de aujourd’hui')]
+        (r'\b[Ee]xpress\b', 'expresse'), (r'\b[Rr]ythme', lambda m: m.group(0).replace('ythme', 'itme')), (r'\b[Ww]eb\b', 'ouèbe'), (r'\b[Ss]can\b', 'skanne'), (r'\bInsee\b', 'Insé'),(r"\b[Dd]['’]aujourd['’]hui", 'de aujourd’hui')]
 os.makedirs(f'{vt}/{vid}/blocs', exist_ok=True)
 if moteur == 'kokoro':
     import soundfile as sf

@@ -53,16 +53,17 @@ function htmlFenetreCollage(m, suffixe, options) {
     }
     h += '</div>';
   }
-  if (m.videoAssistant && !options.apercuHtml && typeof htmlVideoGeste === 'function') { h += htmlVideoGeste(m.videoAssistant); }
+  var videoDansComplement = !!((m.complement.visible || m.coupe.visible) && m.videoAssistant);
+  if (m.videoAssistant && !videoDansComplement && !options.apercuHtml && typeof htmlVideoGeste === 'function') { h += htmlVideoGeste(m.videoAssistant); }
   if (m.conseil) { h += '<p class="fc-conseil"><strong>Bon à savoir.</strong> ' + m.conseil + '</p>'; }
 
   if (m.complement.visible) {
     h += '<div class="fc-bande"><p>&#10133; ' + m.complement.intro + '</p><div class="fc-boutons">' + _fcBouton('voir', '&#128269; ' + m.complement.voir, 'btn btn-sm btn-outline-primary') + '</div></div>' +
       '<div class="fc-exemples fc-cache" data-fc="exemples"><ul>' + m.complement.exemples.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
-      _fcListeEtapes(m.complement.etapes) + (m.complement.sans ? '<p class="fc-sans">' + m.complement.sans + '</p>' : '');
+      _fcListeEtapes(m.complement.etapes) + (videoDansComplement && !options.apercuHtml && typeof htmlVideoGeste === 'function' ? htmlVideoGeste(m.videoAssistant) : '') + (m.complement.sans ? '<p class="fc-sans">' + m.complement.sans + '</p>' : '');
   }
   if (m.coupe.visible) {
-    h += '<div class="fc-etat fc-coupe" role="status"><div class="fc-grand">' + m.coupe.titre + '</div><p>' + m.coupe.texte + '</p>' + _fcListeEtapes(m.coupe.etapes) + '</div>';
+    h += '<div class="fc-etat fc-coupe" role="status"><div class="fc-grand">' + m.coupe.titre + '</div><p>' + m.coupe.texte + '</p>' + _fcListeEtapes(m.coupe.etapes) + (videoDansComplement && !options.apercuHtml && typeof htmlVideoGeste === 'function' ? htmlVideoGeste(m.videoAssistant) : '') + '</div>';
   }
   if (m.echec.visible) {
     h += '<div class="fc-etat fc-echec" role="alert"><div class="fc-grand">' + m.echec.titre + '</div><p>' + m.echec.texte + '</p>' +

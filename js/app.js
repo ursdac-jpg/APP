@@ -1106,6 +1106,8 @@ function ouvrirCibleRechercheApp(cible) {
     if (val === 'carnet' && typeof carnetDemarrer === 'function') { carnetDemarrer(); return; }
     if (val === 'reperes' && typeof reperesDemarrer === 'function') { reperesDemarrer(); return; }
     if (val === 'lexique' && typeof lexiqueDemarrer === 'function') { lexiqueDemarrer(); return; }
+    // « Aide sur cette page » : la même fenêtre que l'ampoule. La barre perd le focus d'abord : sinon sa suggestion (le film « chercher depuis l'accueil ») resterait affichée par-dessus la fenêtre.
+    if (val === 'aide' && typeof afOuvrirAide === 'function') { var champAide = document.getElementById('rechercheERIPInput'); if (champAide) { champAide.blur(); } if (typeof rendreResultatsRechercheERIP === 'function') { rendreResultatsRechercheERIP(''); } afOuvrirAide(); return; }
     if (val.indexOf('nouveautes-') === 0 && typeof nvOuvrirEntree === 'function') { nvOuvrirEntree(val.slice('nouveautes-'.length)); return; }   // 'fn:nouveautes-appli' | '-regles' | '-corriges' (page Nouveautés, consigne 201)
     if (val === 'bilan' && typeof demarrerBilanCandidature === 'function') { demarrerBilanCandidature(); return; }
     if (val === 'coherence' && typeof ctDemarrer === 'function') { ctDemarrer(); return; }
@@ -4042,6 +4044,7 @@ var routes = {
 function routeExiste(r) { return typeof r === 'string' && Object.prototype.hasOwnProperty.call(routes, r) && typeof routes[r] === 'function'; }
 
 function naviguerVers(route, sansHistorique) {
+  majDatesModules();   // date du dernier travail gardé, module par module (modules/session-dates) : vue au moment où l'on quitte une page
   if (route === 'cv' || route === 'accueil') { _objectifDeCandidater = null; }   // l'objectif choisi sur Candidater ne survit pas à un retour à l'accueil
   // Retour à l'accueil : un bloc « Quelques passages à préciser » resté posé ne doit jamais réapparaître dans un autre parcours.
   if ((route === 'cv' || route === 'accueil') && typeof passagesRetirerDePage === 'function') { passagesRetirerDePage(); }
@@ -4347,6 +4350,11 @@ function peutExporterSession() {
   // Un module qui garde son etat hors de `dossier` (Un CV plusieurs metiers, Decouvrir mes competences, Comparer mes pistes...) compte aussi :
   // avant le 29/10/2026 la disquette ne pulsait jamais pour eux et « Exporter » restait grise.
   if (_modulesOntUnTravail()) { return true; }
+  return _dossierAUnTravail();
+}
+
+// Le dossier lui-meme (CV, lettre, entretien) contient-il deja un vrai travail ? Partie « dossier » de peutExporterSession(), aussi lue par majDatesModules() (date de « Vos documents »).
+function _dossierAUnTravail() {
   // TACHE (retour utilisateur : "Créer un nouveau CV" n'a qu'un seul
   // passage par l’assistant, tout à la fin -- attendre ce passage pour proposer
   // Exporter laisserait presque tout le parcours sans option de
@@ -18871,7 +18879,7 @@ function htmlGabaritCouleurLettre() {
       'style="border:2px solid ' + (actif ? 'var(--accent)' : 'var(--border)') + ';background:' + (actif ? 'var(--accent-bg-subtle)' : 'var(--bg-card)') + ';border-radius:10px;padding:0.3rem;text-align:center;font-size:0.875rem;font-weight:600;cursor:pointer;width:112px;">' +
       _miniatureGabaritLettre(g.id, couleurLettreEffectiveCo(g.id, ld.couleur, cvCouleur)) + '<div>' + g.nom + '</div></button>';
   }).join('');
-  var COULEURS = [['Bleu', '1F5FBF'], ['Marine', '0B3D6E'], ['Vert', '2E7D4F'], ['Bordeaux', '8E2A3A'], ['Orange', 'C8641A'], ['Gris', '4A5565']];
+  var COULEURS = (typeof COULEURS_LETTRE_CO !== 'undefined') ? COULEURS_LETTRE_CO : [['Bleu', '1F5FBF'], ['Marine', '0B3D6E'], ['Vert', '2E7D4F'], ['Bordeaux', '8E2A3A'], ['Orange', 'C8641A'], ['Gris', '4A5565']];
   var pastilles = COULEURS.map(function (c) {
     var actif = hexSansDieseLettreCo(ld.couleur) === c[1];
     return '<button type="button" data-couleur-lettre="' + c[1] + '" title="' + c[0] + '" aria-label="' + c[0] + '" aria-pressed="' + (actif ? 'true' : 'false') + '" style="width:30px;height:30px;border-radius:50%;background:#' + c[1] + ';border:3px solid var(--bg-card);box-shadow:0 0 0 ' + (actif ? '3px var(--text-strong)' : '1px var(--border-strong)') + ';cursor:pointer;"></button>';
@@ -23321,7 +23329,7 @@ function construireMiseEnPageCV(docActif) {
     '</style>' +
     '<div class="mep-2col mep-mq">' +
     htmlEnteteMepPdf +
-    (estPdfMep && typeof htmlVideoGeste === 'function' ? htmlVideoGeste('mise-en-page') : '') +
+    (estPdfMep && typeof htmlVideoGeste === 'function' ? htmlVideoGeste('reglages-cv') : '') +
     '<div class="mep-2col-grille">' +
     // TACHE (retour utilisateur 2026-09-14, bug reel trouve en testant) :
     // le contenu reste TOUJOURS rendu (jamais vide en ''), meme tiroir
@@ -26683,6 +26691,8 @@ function pageResultats() {
     ? '<span class="mep-mq"><span class="rond"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></span>'
     : '&#128208;';
   var rectMiseEnPage = rectDoc('mise-en-page', icoMiseEnPage, 'La mise en page', '',
+    // Film « Voir les réglages de la lettre » (consigne 709) : tout en haut de la carte, lettre seulement ; ni le CV (son propre film) ni l'entretien.
+    (docActif === 'lettre' && typeof htmlVideoGeste === 'function' ? htmlVideoGeste('reglages-lettre') : '') +
     ((mepPdfCadre || !introMiseEnPage) ? '' : '<p class="assistant-aide">' + introMiseEnPage + '</p>') +
         // TACHE (chantier "La mise en page du CV", sous-etape 4a) : CV =
         // carte "niveau Simple" au-dessus du panneau existant ; lettre /
@@ -29902,7 +29912,7 @@ function htmlBilanRapport(diagnostic) {
   // choix Denis -- fidele a la maquette). Les 3 sous-cartes : fonds en
   // jetons de couleur (--accent/--success/--warning-bg-subtle, bordure
   // neutre --border, comme la maquette), icones sans visage : 📷 Premiere
-  // impression (etait 👁), 👍 Ce qui donne envie (etait le rond vert 🟢),
+  // impression (etait un oeil), 👍 Ce qui donne envie (etait le rond vert 🟢),
   // 🚧 Ce qui peut freiner (etait le triangle d'alerte ⚠️, qui se
   // confondait avec les alertes du haut).
   var htmlPremiereLecture = '<details class="bloc-depli a-resume">' +
@@ -30359,7 +30369,8 @@ function htmlBilanAgirChoixContenu() {
       '</div>';
   }).join('');
 
-  return blocStructuration + '<div class="cartes-choix">' + cartes + '</div>';
+  // Film de 31 s (05/12/2026, consigne 715 b) : montre la carte « Aidez-moi à trouver les bons mots » jusqu'aux propositions avec « Copier le texte ».
+  return blocStructuration + (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('bilan-propositions') : '') + '<div class="cartes-choix">' + cartes + '</div>';
 }
 
 function brancherEvenementsAgirChoix() {
@@ -42002,6 +42013,34 @@ function restaurerEtatsModules(modulesEtat) {
   _territoireRestaurerDepuisSauvegarde(modulesEtat.territoire);
 }
 
+// Dates par module (chantier « Où j'en suis » de l'ampoule d'aide, 04/12/2026) : la logique vit dans modules/session-dates/datesModules.js (testée).
+// Ici seulement le branchement : l'état des dates est tenu à part (jamais dans modulesEtat, pour ne pas changer l'empreinte de la session), puis part dans la disquette sous « datesModules ».
+var _datesModulesEtat = { dates: {}, empreintes: {} };
+// Vrai dès qu'une disquette a été importée et reconnue : c'est ce qui fait apparaître la porte « Où j'en suis » dans la fenêtre de l'aide (modules/aide-fenetre).
+var _sessionImporteeReconnue = false;
+
+// Compare l'état gardé par chaque module avec celui du passage d'avant et note la date du jour pour ceux qui ont changé ; renvoie { cleModule: 'AAAA-MM-JJ' }.
+// Les états gardés par les modules, plus « vosDocuments » : le dossier lui-même, seulement s'il contient déjà un vrai travail (même règle que la disquette, _dossierAUnTravail).
+function _etatsPourDates() {
+  var etats = collecterEtatsModulesPourSauvegarde();
+  etats.vosDocuments = _dossierAUnTravail() ? ((typeof ucpmDossierVrai === 'function' && ucpmDossierVrai()) || dossier) : null;
+  return etats;
+}
+
+function majDatesModules() {
+  try {
+    _datesModulesEtat = dmCalculer(_etatsPourDates(), _datesModulesEtat, dmDateDuJour());
+  } catch (err) { /* une date manquante ne doit jamais bloquer la navigation ni la sauvegarde */ }
+  return JSON.parse(JSON.stringify(_datesModulesEtat.dates));
+}
+
+// À appeler APRÈS restaurerEtatsModules() : remet les dates du fichier (revérifiées) sans que la restauration elle-même ne change aucune date.
+function restaurerDatesModulesDepuisSauvegarde(datesFichier) {
+  try {
+    _datesModulesEtat = dmRestaurer(datesFichier, _etatsPourDates());
+  } catch (err) { _datesModulesEtat = { dates: {}, empreintes: {} }; }
+}
+
 // Copie complete et independante de la session : tout le dossier, l'etape en
 // cours et les etapes deja visitees, pour retrouver exactement l'etat precedent.
 function sauvegarderSession() {
@@ -42010,6 +42049,7 @@ function sauvegarderSession() {
     historique: historiquePages.slice(),
     page: pageActuelle,
     modulesEtat: JSON.parse(JSON.stringify(collecterEtatsModulesPourSauvegarde())),
+    datesModules: majDatesModules(),   // date du dernier travail gardé par module (absente des anciennes disquettes : « date non connue »)
     // Progression dans les etapes de « Vos documents » (retour Denis 2026-09-30 : apres un import de la disquette, le CV n'etait plus
     // atteignable car la progression repartait de la 1re etape).
     accordeons: JSON.parse(JSON.stringify({ parType: etatAccordeonParType, valideParType: etatAccordeonValideParType, relectureValidee: _relectureIAValideeParType }))
@@ -42060,6 +42100,7 @@ function restaurerSession() {
       // de faire echouer une ecriture ulterieure (voir creerDossierIAVide()).
       if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
       restaurerEtatsModules(s.modulesEtat);
+      restaurerDatesModulesDepuisSauvegarde(s.datesModules);
       historiquePages = (s.historique || ['cv']).slice();
       pileNavigation = [];
       restaurerAccordeonsDepuisSauvegarde(s.accordeons);
@@ -42182,8 +42223,8 @@ function proposerDestinationApresImportSession(page, pageAvantImport) {
     // fonction qui met a jour pageActuelle (js/app.js ~L2807) -- en la
     // contournant, pageActuelle restait bloque sur sa valeur d'avant
     // l'import (l'accueil, 'cv', dans le cas signale), et
-    // AIDE_PAGES[pageActuelle] (afficherRecapAidePage()/
-    // demarrerVisiteGuideePage()) affichait donc l'aide de l'accueil au
+    // AIDE_PAGES[pageActuelle] (demarrerVisiteGuideePage()/
+    // la fenetre de l'aide) affichait donc l'aide de l'accueil au
     // lieu de celle de la page Action. Corrige au plus pres (une seule
     // affectation, jamais le naviguerVers() complet) pour ne toucher a
     // rien d'autre de ce parcours deja regle avec soin (historique
@@ -42238,6 +42279,8 @@ function importerSessionFichierSelectionne(input) {
         migrerIdsChoixParcours();
         if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
         restaurerEtatsModules(donnees.modulesEtat);
+        restaurerDatesModulesDepuisSauvegarde(donnees.datesModules);
+        _sessionImporteeReconnue = true;
         historiquePages = (donnees.historique || ['cv']).slice();
         pileNavigation = [];
         restaurerAccordeonsDepuisSauvegarde(donnees.accordeons);
@@ -42665,8 +42708,13 @@ var CLE_PREFERENCES_AFFICHAGE = 'erip_preferences_affichage';
 // validation du reglage lu ET pour appliquerPreferencesAffichage().
 var ACCENTS_ALTERNATIFS = ['orange', 'vert', 'violet', 'turquoise', 'framboise'];
 
+// Réglages d'origine : source unique, lue aussi par « Tout remettre comme au départ » (modules/panneau-affichage/panneauAffichage.js).
+function preferencesAffichageParDefaut() {
+  return { theme: 'clair', accent: 'bleu', daltonien: '0', taille: 'normal', police: 'defaut', confortLecture: '0', grandsBoutons: '0', cartesAccueil: 'normal', interligne: 'normal', animations: 'normales' };
+}
+
 function preferencesAffichageActuelles() {
-  var defaut = { theme: 'clair', accent: 'bleu', daltonien: '0', taille: 'normal', police: 'defaut', confortLecture: '0', grandsBoutons: '0', cartesAccueil: 'normal' };
+  var defaut = preferencesAffichageParDefaut();
   try {
     var brut = localStorage.getItem(CLE_PREFERENCES_AFFICHAGE);
     if (!brut) { return defaut; }
@@ -42689,7 +42737,10 @@ function preferencesAffichageActuelles() {
       confortLecture: (lu.confortLecture === '1') ? '1' : '0',
       grandsBoutons: (lu.grandsBoutons === '1') ? '1' : '0',
       // Cartes de l'accueil (consignes 336 a 338) : normales (defaut), compactes ou tres compactes ; toute valeur inconnue retombe sur « normal ».
-      cartesAccueil: (lu.cartesAccueil === 'compact' || lu.cartesAccueil === 'tres-compact') ? lu.cartesAccueil : 'normal'
+      cartesAccueil: (lu.cartesAccueil === 'compact' || lu.cartesAccueil === 'tres-compact') ? lu.cartesAccueil : 'normal',
+      // Espace entre les lignes et mouvements à l'écran (04/12/2026) : même validation stricte, toute valeur inconnue retombe sur le réglage d'origine.
+      interligne: (lu.interligne === 'aere' || lu.interligne === 'tres-aere') ? lu.interligne : 'normal',
+      animations: (lu.animations === 'reduites') ? 'reduites' : 'normales'
     };
   } catch (e) { return defaut; }
 }
@@ -42710,6 +42761,8 @@ function appliquerPreferencesAffichage(prefs) {
   if (prefs.confortLecture === '1') { racine.setAttribute('data-confort-lecture', '1'); } else { racine.removeAttribute('data-confort-lecture'); }
   // Grands boutons (2026-10-03) : attribut sur la racine, lu par css/mise-en-page-maquette.css (ecran « La mise en page »). Depuis le 13/11/2026 (consigne 272), le SEUL bouton qui le règle est « Boutons plus grands » de cet écran : plus de ligne dans le panneau d'affichage (un réglage permanent qui n'agissait que sur une page). Le jour où il agira partout (chantier Accessibilité), il reviendra dans le panneau.
   if (prefs.cartesAccueil === 'compact' || prefs.cartesAccueil === 'tres-compact') { racine.setAttribute('data-cartes-accueil', prefs.cartesAccueil); } else { racine.removeAttribute('data-cartes-accueil'); }
+  if (prefs.interligne === 'aere' || prefs.interligne === 'tres-aere') { racine.setAttribute('data-interligne', prefs.interligne); } else { racine.removeAttribute('data-interligne'); }
+  if (prefs.animations === 'reduites') { racine.setAttribute('data-animations', 'reduites'); } else { racine.removeAttribute('data-animations'); }
   if (prefs.grandsBoutons === '1') { racine.setAttribute('data-grands-boutons', '1'); } else { racine.removeAttribute('data-grands-boutons'); }
   var zoneCoul = document.getElementById('zoneCouleurs'); if (zoneCoul) { zoneCoul.open = (prefs.grandsBoutons !== '1'); }
   document.querySelectorAll('[data-mep-grands-boutons]').forEach(function (bt) { bt.setAttribute('aria-pressed', prefs.grandsBoutons === '1' ? 'true' : 'false'); bt.classList.toggle('on', prefs.grandsBoutons === '1'); });
@@ -42722,6 +42775,8 @@ function appliquerPreferencesAffichage(prefs) {
   panneau.querySelectorAll('[data-pref-taille]').forEach(function (b) { b.classList.toggle('actif', b.dataset.prefTaille === prefs.taille); });
   panneau.querySelectorAll('[data-pref-confort]').forEach(function (b) { b.classList.toggle('actif', b.dataset.prefConfort === prefs.confortLecture); });
   panneau.querySelectorAll('[data-pref-cartes]').forEach(function (b) { b.classList.toggle('actif', b.dataset.prefCartes === (prefs.cartesAccueil || 'normal')); });
+  panneau.querySelectorAll('[data-pref-interligne]').forEach(function (b) { b.classList.toggle('actif', b.dataset.prefInterligne === (prefs.interligne || 'normal')); });
+  panneau.querySelectorAll('[data-pref-animations]').forEach(function (b) { b.classList.toggle('actif', b.dataset.prefAnimations === (prefs.animations || 'normales')); });
   // TACHE (retour utilisateur : "griser Police pendant que Confort de
   // lecture est actif -- jamais une illusion de choix") : Confort de
   // lecture impose deja Verdana (voir css/style.css) -- choisir Arial/
@@ -42731,11 +42786,12 @@ function appliquerPreferencesAffichage(prefs) {
   panneau.querySelectorAll('[data-pref-police]').forEach(function (b) {
     b.classList.toggle('actif', !confortActif && b.dataset.prefPolice === prefs.police);
     b.disabled = confortActif;
-    b.title = confortActif ? 'Confort de lecture est actif et impose déjà Verdana -- désactivez-le d’abord pour choisir une police.' : '';
+    b.title = '';   // l'explication est écrite en clair sous le titre « Police » (panneau « Mon affichage »), jamais seulement dans une info-bulle
   });
+  if (typeof afficherNotePoliceAffichage === 'function') { afficherNotePoliceAffichage(prefs); }
   // Accessibilité de la roue (30/11/2026, consigne 638) : l'état choisi n'était montré que par la couleur ;
   // un lecteur d'écran l'annonce maintenant (« activé » / « non activé ») à partir de la même classe « actif ».
-  panneau.querySelectorAll('[data-pref-theme], [data-pref-accent], [data-pref-daltonien], [data-pref-taille], [data-pref-police], [data-pref-confort], [data-pref-cartes]').forEach(function (b) {
+  panneau.querySelectorAll('[data-pref-theme], [data-pref-accent], [data-pref-daltonien], [data-pref-taille], [data-pref-police], [data-pref-confort], [data-pref-cartes], [data-pref-interligne], [data-pref-animations]').forEach(function (b) {
     b.setAttribute('aria-pressed', b.classList.contains('actif') ? 'true' : 'false');
   });
 }
@@ -42743,7 +42799,7 @@ function appliquerPreferencesAffichage(prefs) {
 // Un seul panneau flottant de la ligne du haut ouvert à la fois (retour Denis, 21/11/2026) :
 // à appeler à l'ouverture d'un panneau, il ferme les deux autres.
 function fermerAutresPanneauxHaut(idAGarder) {
-  ['panneauPreferencesAffichage', 'panneauSessionTransfert', 'panneauAide', 'panneauCarnet', 'panneauJournalParcours'].forEach(function (id) {
+  ['panneauPreferencesAffichage', 'panneauSessionTransfert', 'panneauCarnet', 'panneauJournalParcours'].forEach(function (id) {
     if (id === idAGarder) { return; }
     var p = document.getElementById(id);
     if (p) { p.hidden = true; }
@@ -42763,7 +42819,7 @@ function initPreferencesAffichage() {
   // panneau du haut ou le clic ailleurs), et la touche Échap le ferme en rendant le focus à la roue.
   bouton.setAttribute('aria-controls', 'panneauPreferencesAffichage');
   panneau.setAttribute('role', 'dialog');
-  panneau.setAttribute('aria-label', 'Préférences d’affichage');
+  panneau.setAttribute('aria-label', 'Mes réglages');
   var _synchroniserRoueOuverte = function () { bouton.setAttribute('aria-expanded', panneau.hidden ? 'false' : 'true'); };
   _synchroniserRoueOuverte();
   new MutationObserver(_synchroniserRoueOuverte).observe(panneau, { attributes: true, attributeFilter: ['hidden'] });
@@ -42822,6 +42878,20 @@ function initPreferencesAffichage() {
       var p = preferencesAffichageActuelles(); p.cartesAccueil = this.dataset.prefCartes; appliquerPreferencesAffichage(p);
     });
   });
+  panneau.querySelectorAll('[data-pref-interligne]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = preferencesAffichageActuelles(); p.interligne = this.dataset.prefInterligne; appliquerPreferencesAffichage(p);
+    });
+  });
+  panneau.querySelectorAll('[data-pref-animations]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = preferencesAffichageActuelles(); p.animations = this.dataset.prefAnimations; appliquerPreferencesAffichage(p);
+    });
+  });
+  // Panneau « Mon affichage » (04/12/2026) : « Tout remettre comme au départ », Terminé / Fermer, retour en haut (modules/panneau-affichage/panneauAffichage.js).
+  if (typeof brancherPanneauAffichage === 'function') {
+    brancherPanneauAffichage({ panneau: panneau, bouton: bouton, preferencesActuelles: preferencesAffichageActuelles, preferencesParDefaut: preferencesAffichageParDefaut, appliquer: appliquerPreferencesAffichage });
+  }
 }
 
 // ============================================================
@@ -42854,17 +42924,17 @@ var AIDE_PAGES = {
     // "Vous hesitez encore ?"). Une entree d'aide guidee par carte (LECONS
     // regle 3), au lieu des anciennes .carte[data-value] et #btnPreparationAccueil.
     { selecteur: '[data-carte-accueil="mesdocuments"]', icone: '<i class="bi bi-folder2-open"></i>', titre: 'Mes documents',
-      texte: 'Le point de départ de votre dossier de candidature. Derrière cette carte, trois chemins : <strong>créer un nouveau CV</strong> (l’assistant le construit avec vous, même si vous n’en avez jamais eu), <strong>déposer un CV déjà complet</strong>, ou <strong>mettre à jour</strong> le contenu ou la présentation d’un CV existant. Une fois le CV prêt, il sert de base à la lettre de motivation et à la préparation d’entretien.' },
+      texte: function () { return _aideTexteCarteAccueil('mesdocuments'); } },
     { selecteur: '[data-carte-accueil="preparer"]', icone: '<i class="bi bi-person"></i>', titre: 'Me préparer à candidater',
-      texte: function () { var qfq = (typeof mtOuvert === 'function' && mtOuvert()); return 'Tout ce qui prépare la rencontre avec le recruteur : <strong>écrire une lettre de motivation avec l’assistant</strong> (au clavier ou à la voix, sans CV obligatoire)' + (qfq ? ',' : ' et') + ' <strong>vous entraîner aux questions d’un entretien d’embauche</strong>' + (qfq ? ', et <strong>Employeurs près de chez moi</strong> pour trouver des employeurs de votre département, par secteur, et leur envoyer une candidature spontanée' : '') + '.'; } },
+      texte: function () { return _aideTexteCarteAccueil('preparer'); } },
     { selecteur: '[data-carte-accueil="boiteaoutils"]', icone: '<i class="bi bi-briefcase"></i>', titre: 'Boîte à outils',
-      texte: function () { var mc = (typeof MESCOMP_OUVERT !== 'undefined' && MESCOMP_OUVERT); return 'Des outils pour mieux vous connaître et comprendre le monde professionnel, utilisables à tout moment : <strong>Mes Repères</strong> (garder les réflexions utiles de votre parcours), <strong>Mon Carnet</strong> (noter librement, jamais lu ni analysé), <strong>Lexique</strong> (les mots de l’emploi expliqués simplement)' + (mc ? ' et <strong>Découvrir mes compétences</strong> (repérer ce que vos documents montrent déjà que vous savez faire).' : '.'); } },
+      texte: function () { return _aideTexteCarteAccueil('boiteaoutils'); } },
     { selecteur: '[data-carte-accueil="analyse"]', icone: '<i class="bi bi-graph-up-arrow"></i>', titre: 'Outils d’analyse',
-      texte: 'Vérifier la solidité de votre candidature avant de postuler : <strong>Analyser ma candidature</strong> (un assistant repère ce qui mérite d’être renforcé dans votre CV face au métier visé), <strong>Un regard sur mon CV</strong> (anticiper ce qu’un recruteur pourrait y remarquer), <strong>Cohérence de mon dossier</strong> (vérifier que CV, lettre et entretien racontent la même histoire), et <strong>Les mots de votre CV (ATS)</strong> (le vocabulaire de votre CV face à un premier tri automatisé : pas un logiciel de tri, mais la même vérification, en clair). Ces outils demandent un CV déjà créé.' },
+      texte: function () { return _aideTexteCarteAccueil('analyse'); } },
     { selecteur: '[data-carte-accueil="informe"]', icone: '<i class="bi bi-newspaper"></i>', titre: 'Se tenir informé',
-      texte: function () { var qfq = (typeof mtOuvert === 'function' && mtOuvert()); return (qfq ? 'Trois outils' : 'Deux outils') + ' dans le même esprit, un point de repère et jamais un fil d’actualités : <strong>Comprendre le cadre</strong> (des fiches organisées par rayon, emploi, logement, mobilité, droits..., avec la source officielle à jour et une recherche à affiner quand on ne sait pas par où commencer) et <strong>Comprendre les chiffres</strong> (le chômage, l’emploi et les métiers qui recrutent près de chez vous, des chiffres officiels expliqués simplement et datés)' + (qfq ? ' et <strong>Qui fait quoi</strong> (à qui vous adresser dans votre département : des structures et des employeurs, avec leurs coordonnées et la date de vérification)' : '') + '.'; } },
+      texte: function () { return _aideTexteCarteAccueil('informe'); } },
     { selecteur: '[data-carte-accueil="orientation"]', icone: '<i class="bi bi-signpost-split"></i>', titre: 'Vous hésitez encore ?',
-      texte: function () { var uc = (typeof UCPM_OUVERT !== 'undefined' && UCPM_OUVERT); return 'Pour quand le projet n’est pas encore clair : <strong>Comparer mes pistes</strong> (mettre deux ou trois pistes, ou deux situations, côte à côte pour choisir en connaissance de cause)' + (uc ? ' et <strong>Un CV, plusieurs métiers</strong> (quand plusieurs métiers vous intéressent : un seul CV de départ, puis un CV et une lettre pour chacun).' : '.') + ((typeof cmvOuvert === 'function' && cmvOuvert()) ? ' <strong>Explorer les métiers</strong> vous aide à découvrir des métiers : en cherchant par leur nom, en partant de vos envies, en répondant à un questionnaire de préférences, ou en voyant ce que les employeurs de votre département veulent embaucher.' : '') + ' Pour des liens vers d’autres sites (immersions, formations, autres métiers), voyez « Liens utiles » en bas de page.'; } },
+      texte: function () { return _aideTexteCarteAccueil('orientation'); } },
     { selecteur: '#btnLiensUtiles', icone: '<i class="bi bi-link-45deg"></i>', titre: 'Liens utiles',
       texte: 'Quelques sites extérieurs qui peuvent compléter votre démarche : trouver une immersion en entreprise, une formation, explorer d’autres métiers, ou un service d’accompagnement près de chez vous. L’application propose aussi des liens propres à deux départements, la Haute-Vienne (87, Limoges) et la Dordogne (24, Périgueux).' },
     { selecteur: '#btnRetourExperience', icone: '<i class="bi bi-chat-square-text"></i>', titre: 'Partager une information',
@@ -42893,7 +42963,14 @@ var AIDE_PAGES = {
     // premier chargement : sa presence dans la visite guidee de la toute
     // premiere page a donc du sens des le depart.
     { selecteur: '#btnCarnet', icone: '<i class="bi bi-journal-text"></i>', titre: 'Mon Carnet',
-      texte: 'Un espace personnel toujours accessible, pour noter en un instant ce qui vous passe par la tête - une idée, un numéro à rappeler, une offre repérée - sans avoir à décider tout de suite quoi en faire. Cliquez pour ouvrir un petit panneau de capture rapide, sans quitter la page où vous êtes ; « Voir tout mon Carnet » ouvre l’espace complet, où vous pouvez aussi transformer une note en Repère quand vous le décidez. Ce carnet n’est jamais lu ni analysé automatiquement.' }
+      texte: 'Un espace personnel toujours accessible, pour noter en un instant ce qui vous passe par la tête - une idée, un numéro à rappeler, une offre repérée - sans avoir à décider tout de suite quoi en faire. Cliquez pour ouvrir un petit panneau de capture rapide, sans quitter la page où vous êtes ; « Voir tout mon Carnet » ouvre l’espace complet, où vous pouvez aussi transformer une note en Repère quand vous le décidez. Ce carnet n’est jamais lu ni analysé automatiquement.' },
+    // Aide à jour (04/12/2026) : les trois boutons ronds qui manquaient à la visite de l'accueil.
+    { selecteur: '#btnNouveautes', icone: '<i class="bi bi-megaphone"></i>', titre: 'Nouveautés',
+      texte: 'Ce bouton ouvre la page des nouveautés : ce qui a été ajouté ou amélioré dans l’application, ce qui vient de changer dans les règles, les chiffres du moment et les problèmes corrigés. Une pastille indique ce que vous n’avez pas encore vu.' },
+    { selecteur: '#btnAide', icone: '<i class="bi bi-lightbulb"></i>', titre: 'L’aide (l’ampoule)',
+      texte: 'Ce bouton, présent sur toutes les pages, vous explique la page où vous êtes. Vous pouvez le toucher à tout moment, sans rien perdre de ce que vous faisiez.' },
+    { selecteur: '#btnIntroduction', icone: '<i class="bi bi-compass"></i>', titre: 'Introduction',
+      texte: 'Une présentation de l’application en quelques mots et en images. Vous pouvez la revoir quand vous voulez.' }
   ],
   // TACHE (etape 8, refonte parcours guide) : ecran Objectif restructure --
   // cartes compactes .grille-objectif/.carte-objectif ; apres un choix, deux
@@ -42975,6 +43052,15 @@ var AIDE_PAGES = {
       texte: 'Un clic compose pour vous un style complet au hasard : couleurs, titres, coins, icônes. Votre texte ne change jamais. Le style ne vous plaît pas ? Cliquez sur la flèche ↺ juste à côté pour revenir au tirage précédent.' },
     { selecteur: '#btnMepMiseEnPage', icone: '<i class="bi bi-magic"></i>', titre: 'Mise en page',
       texte: 'Un clic ajuste la taille du texte et les espaces pour que le CV tienne sur une page, ou remplisse la page s’il reste de la place. Aucune information n’est retirée ni ajoutée. La flèche ↺ revient à avant.' },
+    // Aide à jour (04/12/2026) : les panneaux Bandeau, Colonne et Formes, et la rangée « Sens » (ajoutés après la dernière relecture de l'aide). Ils n'existent que lorsqu'ils sont ouverts : la visite ne les montre alors que dans ce cas.
+    { selecteur: '[data-mep-tiroir="bandeau"]', icone: '<i class="bi bi-layout-text-window-reverse"></i>', titre: 'La forme du bandeau',
+      texte: 'Les formes du bandeau coloré de l’en-tête, dessinées en images : cliquez sur l’une d’elles et le CV change tout de suite. Votre texte ne bouge pas. « Fermer » range ce panneau.' },
+    { selecteur: '[data-mep-tiroir="colonne"]', icone: '<i class="bi bi-layout-sidebar"></i>', titre: 'La forme de la colonne',
+      texte: 'Les formes du bord de la colonne colorée (droit, vallonné, arche, créneaux, timbre-poste...), dessinées en images : cliquez sur l’une d’elles et le CV change tout de suite. Votre texte ne bouge pas.' },
+    { selecteur: '[data-mep-sens-rang]', icone: '<i class="bi bi-arrow-left-right"></i>', titre: 'Le sens de la forme',
+      texte: 'Quand la forme choisie existe en plusieurs sens (arrondi en haut ou en bas, pointe vers le haut ou vers le bas, bord incliné d’un côté ou de l’autre...), cette rangée dessine chaque sens. Cliquez sur celui que vous préférez : le premier est la forme d’origine.' },
+    { selecteur: '[data-mep-tiroir="formes"]', icone: '<i class="bi bi-hexagon"></i>', titre: 'Les formes décoratives',
+      texte: 'Des formes à poser pour décorer le CV. La case « Garder mes formes si je change de modèle » les conserve quand vous changez de modèle.' },
     { selecteur: '#zoneAmbiances', icone: '<i class="bi bi-palette"></i>', titre: 'Choisir une ambiance',
       texte: 'Un clic règle d’un coup la couleur, les titres, les compétences, les coins et les icônes. Votre texte ne change jamais. « Annuler l’ambiance » remet comme avant.' },
     { selecteur: '#btnMepRevenirDefaut', icone: '<i class="bi bi-skip-backward"></i>', titre: 'Revenir au modèle de départ',
@@ -43099,8 +43185,13 @@ var AIDE_PAGES = {
   ],
   // Page Nouveautés (modules/nouveautes/index.js) : ce qui a été ajouté, du plus récent au plus ancien (aide ajoutée le 2026-10-28, le parcours « aide » la réclamait).
   nouveautes: [
-    { selecteur: '.nv-page', icone: '&#128226;', titre: 'Ce qui a été ajouté',
-      texte: 'Trois entrées en haut de la page, chacune avec son nombre : les nouveautés de l’application (du plus récent au plus ancien ; ce que vous n’avez pas encore vu porte la mention « Nouveau », et les ajouts des 7 derniers jours ont un bouton pour les essayer), ce qui vient de changer dans les droits et les règles, et les problèmes corrigés après les signalements.' },
+    // Le halo se pose sur la rangée des entrées (avant : sur toute la page, donc aucun repère visible) ; le nombre d'entrées est lu dans NV_ENTREES (modules/nouveautes/logique.js), jamais écrit à la main.
+    { selecteur: '.nv-entrees', icone: '&#128226;', titre: 'Ce qui a été ajouté',
+      texte: function () {
+        var mots = ['Aucune', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
+        var n = (typeof NV_ENTREES !== 'undefined') ? NV_ENTREES.length : 4;
+        return (mots[n] || n) + ' entrées en haut de la page, chacune avec son nombre : les nouveautés de l’application (du plus récent au plus ancien ; ce que vous n’avez pas encore vu porte la mention « Nouveau », et les ajouts des 7 derniers jours ont un bouton pour les essayer), ce qui vient de changer dans les droits et les règles, les chiffres clés du moment, et les problèmes corrigés après les signalements.';
+      } },
     { selecteur: '.nv-filtres', icone: '&#128269;', titre: 'Filtrer et chercher',
       texte: 'Tout est affiché : le filtre sert à ne garder que ce qui vous intéresse (ce que vous n’avez pas encore vu, une période, une carte ou un cadre). Dans « Droits et règles », vous pouvez aussi chercher un mot. « Replier » range le filtre, « Tout réinitialiser » efface vos choix et redonne tout. L’application se souvient de ce que vous avez déjà vu sur cet appareil ; « Tout remettre à neuf », sur la page d’arrivée des Nouveautés, repart de zéro.' }
   ],
@@ -43614,6 +43705,10 @@ AIDE_PAGES['comprendre-les-chiffres'] = [
 AIDE_PAGES['mon-territoire'] = [
   { selecteur: '#btnMonTerritoireCommencer', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Qui fait quoi',
     texte: 'Ce module vous montre à qui vous adresser dans votre département : des structures pour vous aider et des employeurs. Cliquez sur « Je commence » quand vous êtes prêt(e). Rien n’est enregistré ailleurs que sur votre appareil.' },
+  { selecteur: '[data-mt-choisir-departement]', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Choisir mon département',
+    texte: 'Pour vous montrer les bonnes adresses, indiquez dans quel département vous cherchez. Vous pourrez en changer plus tard : rien n’est enregistré ailleurs que sur votre appareil.' },
+  { selecteur: '[data-mt-autre-departement]', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Choisir un autre département',
+    texte: 'Ce bouton vous laisse indiquer un autre département. Ce n’est ni une erreur ni un oubli de votre part : certains départements ne sont pas encore couverts.' },
   { selecteur: '#mtSaisieCommune', icone: '<i class="bi bi-pin-map"></i>', titre: 'Votre commune',
     texte: 'Vous pouvez indiquer votre commune : les structures qui vous concernent passent alors en premier. Ce n’est pas obligatoire, et vous pouvez la changer ou l’effacer quand vous voulez.' },
   { selecteur: '[data-mt-changer-commune]', icone: '<i class="bi bi-pin-map"></i>', titre: 'Changer de commune',
@@ -43652,6 +43747,30 @@ AIDE_PAGES['employeurs-intro'] = [
 // couvrir TOUTES les fenetres de l'application par la suite -- jamais
 // invente en avance ici, uniquement ce qui existe reellement aujourd'hui.
 var AIDE_FENETRES = {
+  // Le grand aperçu du CV (modules/cv-pdf-html/cvPdfPleinEcranMaquette.js) n'avait aucune aide : l'ampoule parlait de la page cachée derrière (aide à jour, 04/12/2026).
+  // Les boutons sont ceux de l'écran ; certains sont grisés avec leur raison quand le modèle ne s'y prête pas (la raison est dite sur le bouton lui-même).
+  'cv-grand-apercu': [
+    { selecteur: '#mqRetour', icone: '&#8592;', titre: 'Revenir aux réglages',
+      texte: 'Ce bouton ferme le grand aperçu et vous ramène aux réglages. Tout ce que vous avez fait ici est gardé.' },
+    { selecteur: '#mqAgrandir', icone: '<i class="bi bi-search"></i>', titre: 'Agrandir le CV',
+      texte: 'Pour voir le CV plus grand, ou revenir à la taille qui tient dans l’écran. Votre CV ne change pas.' },
+    { selecteur: '#mqOutilsBtn', icone: '<i class="bi bi-tools"></i>', titre: 'Les outils',
+      texte: 'Ce bouton range ou sort la colonne d’outils, pour laisser plus de place au CV. Les outils sont toujours là, vous pouvez les rouvrir.' },
+    { selecteur: '#mqTTexte', icone: '<i class="bi bi-pencil"></i>', titre: 'Modifier le texte',
+      texte: 'Cliquez dans le CV, sur le texte à corriger, puis écrivez.' },
+    { selecteur: '#mqTEntete', icone: '<i class="bi bi-arrows-move"></i>', titre: 'Régler l’en-tête',
+      texte: 'Glissez un bloc de l’en-tête (nom, coordonnées, métier, accroche) pour le déplacer, tirez sa poignée pour l’élargir, cliquez dessus pour ses réglages. « Remettre l’en-tête à sa place » revient au départ. Si le bouton est grisé, la raison est écrite dessus.' },
+    { selecteur: '#mqTCouleurs', icone: '<i class="bi bi-palette"></i>', titre: 'Modifier les couleurs',
+      texte: 'Les zones colorées du CV sont entourées : cliquez sur celle dont vous voulez changer la couleur. « Remettre » revient à la couleur du départ.' },
+    { selecteur: '#mqTDeplacer', icone: '<i class="bi bi-arrow-down-up"></i>', titre: 'Déplacer expériences, formations et missions',
+      texte: 'Prenez une expérience, une formation ou une mission par sa poignée et déposez-la ailleurs : une ligne bleue montre où elle ira. Rien n’est supprimé.' },
+    { selecteur: '#mqTRubriques', icone: '<i class="bi bi-layout-text-window"></i>', titre: 'Régler le corps du CV',
+      texte: 'Prenez une rubrique par sa poignée et déposez-la sur une ligne bleue ou à côté d’une autre, même sur une même ligne ; cliquez sur son titre pour sa taille, son interligne et son espace. « Annuler le dernier réglage » revient en arrière.' },
+    { selecteur: '#mqTEspacer', icone: '<i class="bi bi-distribute-vertical"></i>', titre: 'Espacer les rubriques',
+      texte: 'Pour mettre plus ou moins d’espace entre les rubriques, dans une colonne ou dans les deux. « Remettre les espaces » revient au départ.' },
+    { selecteur: '#mqTRetirer', icone: '<i class="bi bi-x-circle"></i>', titre: 'Retirer des missions et des compétences',
+      texte: 'Pour alléger le CV : cliquez sur la croix rouge d’une compétence pour la retirer de ce CV. « Annuler le dernier retrait » et « Tout remettre » vous laissent revenir.' }
+  ],
   'choix-assistant-ia': [
     { selecteur: '#listeEtapesAssistantIA, #listeEtapesAssistantIADecouverte', icone: '&#128203;', titre: 'Comment ça marche',
       texte: 'Ces étapes résument tout : votre texte est copié automatiquement, l’assistant s’ouvre dans un nouvel onglet, vous n’avez plus qu’à coller (Ctrl+V) sa demande, puis coller sa réponse ici à votre retour.' },
@@ -43687,6 +43806,15 @@ var AIDE_FENETRES = {
   'session-importee': [
     { selecteur: '.fenetre-erip-corps', icone: '<i class="bi bi-floppy"></i>', titre: 'Que faire de cette session ?',
       texte: 'Cette session contenait déjà des propositions de l’assistant. Choisissez comment vous souhaitez continuer parmi les options proposées.' }
+  ],
+  // Toute fenêtre sans aide dédiée (la plupart) : la visite explique la fenêtre elle-même, jamais la page cachée derrière (aide guidée partout, consigne 713, 05/12/2026). Textes relus et validés par Denis le 05/12/2026.
+  'fenetre-generique': [
+    { selecteur: '#fenetreERIP .fenetre-erip-titre', icone: '<i class="bi bi-card-heading"></i>', titre: 'De quoi parle cette fenêtre',
+      texte: 'Le titre, en haut, vous dit de quoi il s’agit.' },
+    { selecteur: '#fenetreERIP .fenetre-erip-corps', icone: '<i class="bi bi-pencil-square"></i>', titre: 'Ce qui vous est proposé',
+      texte: 'Lisez ce qui est écrit ici, puis complétez ou choisissez ce qui vous est demandé. Prenez le temps qu’il vous faut.' },
+    { selecteur: '#fenetreERIP .fenetre-erip-fermer', icone: '<i class="bi bi-x-circle"></i>', titre: 'Fermer la fenêtre',
+      texte: 'La croix, en haut à droite, ferme la fenêtre. La touche Échap fait la même chose.' }
   ],
   'confirmation-action': [
     { selecteur: '.modal-actions', icone: '&#10067;', titre: 'Deux choix possibles',
@@ -43790,6 +43918,8 @@ var AIDE_FENETRES = {
 function detecterFenetreAideActive() {
   var fenetreERIP = document.getElementById('fenetreERIP');
   if (fenetreERIP && fenetreERIP.dataset.aideContexte) { return fenetreERIP.dataset.aideContexte; }
+  // Le grand aperçu du CV est posé par-dessus la page des réglages : c'est lui qu'il faut expliquer, pas la page cachée derrière.
+  if (document.getElementById('mqPleinRacine')) { return 'cv-grand-apercu'; }
   // TACHE (chantier "aide contextuelle sur toutes les fenetres", 2026-08-03) :
   // Decouverte n'utilise jamais ouvrirFenetreERIP() (fenetre modale a etapes
   // qui se re-rend entierement, voir decouverteParcours.js/afficherEtape())
@@ -43806,6 +43936,8 @@ function detecterFenetreAideActive() {
   if (document.getElementById('decouverteRecitTexte')) { return 'decouverte-recit'; }
   if (document.getElementById('decouverteNom')) { return 'decouverte-identite'; }
   if (document.querySelector('[data-recherche]')) { return 'decouverte-accueil'; }
+  // Toute autre fenêtre ouverte (hors la fenêtre de l'aide elle-même) : l'aide générique de fenêtre, pour que l'ampoule guide partout.
+  if (document.getElementById('fenetreERIP') && !document.getElementById('afFenetre')) { return 'fenetre-generique'; }
   return null;
 }
 
@@ -43909,13 +44041,8 @@ function aideAccueilAller(cible) {
     }
   }, 260);
 }
-function afficherRecapAccueil() {
-  var overlay = ouvrirFenetreERIP({
-    titre: '<i class="bi bi-lightbulb titre-icone-accent"></i> À quoi sert cette page ?',
-    taille: 'tresLarge',
-    contenuHTML: htmlAideAccueil()
-  });
-  if (!overlay) { return; }
+// Câblage des liens de l'explication de l'accueil (outils, plan des quatre blocs, visite, Fermer) : le même pour l'ancienne fenêtre et pour la vue « Lire l'essentiel » de la fenêtre unique (modules/aide-fenetre).
+function brancherRecapAccueil(overlay) {
   Array.prototype.forEach.call(overlay.querySelectorAll('[data-aide-cible]'), function (b) { b.addEventListener('click', function () { aideAccueilAller(b.getAttribute('data-aide-cible')); }); });
   Array.prototype.forEach.call(overlay.querySelectorAll('[data-aide-bloc]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); var c = overlay.querySelector('#' + a.getAttribute('data-aide-bloc')); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
@@ -43925,19 +44052,6 @@ function afficherRecapAccueil() {
   var fermer = overlay.querySelector('#btnAideAccFermer');
   if (fermer) { fermer.addEventListener('click', fermerFenetreERIP); }
 }
-
-function afficherRecapAidePage() {
-  // L'accueil (seul endroit ou l'ampoule propose l'explication rapide) a sa fenetre dediee a blocs delimites ; toute autre page garde la liste simple.
-  if (pageActuelle === 'cv' && typeof itemsInfoCarteAccueil === 'function') { afficherRecapAccueil(); return; }
-  var etapes = AIDE_PAGES[pageActuelle] || [];
-  ouvrirFenetreERIP({
-    titre: '<i class="bi bi-lightbulb titre-icone-accent"></i> À quoi sert cette page ?',
-    contenuHTML: etapes.length
-      ? '<div class="aide-liste">' + etapes.map(contenuAideItem).join('') + '</div>'
-      : '<p class="small text-muted mb-0">Aucune explication disponible pour cette page pour le moment.</p>'
-  });
-}
-
 // Visite guidee : halo pose sur l'element REEL de la page (ou de la fenetre
 // ouverte, voir detecterFenetreAideActive()) -- jamais une recopie -- avec
 // une bulle d'explication a cote. Seules les etapes dont le selecteur
@@ -43949,8 +44063,21 @@ function afficherRecapAidePage() {
 // evidence fonctionne, contrairement a ceux de la page de fond qu'elle
 // recouvre.
 var _visiteGuideeEtapes = [];
+var _visiteGuideeIndex = 0;          // étape affichée (pour les flèches du clavier)
+var _visiteGuideeFocusAvant = null;  // ce qui avait le focus avant la visite (l'ampoule) : il y revient à la fin
+var _visiteGuideeAuRetour = null;    // visite d'un seul élément lancée depuis la fenêtre d'aide : « Revenir à l'aide » rouvre cette fenêtre (modules/aide-fenetre)
 // Le texte d'une étape d'aide est soit une chaîne, soit une fonction qui la calcule au moment de l'afficher (ex. : mention du module « Qui fait quoi » seulement quand il est ouvert).
 function aideTexte(e) { return typeof e.texte === 'function' ? e.texte() : e.texte; }
+
+// Visite de l'accueil : le texte de chaque carte est LU dans data/metiers.js (INFOS_CARTE_ACCUEIL + itemsInfoCarteAccueil, la même source que l'infobulle « i » et l'Explication rapide).
+// Avant (aide à jour, 04/12/2026), ces textes étaient recopiés ici et étaient périmés (« Mes documents » parlait de trois chemins alors que la carte en a quatre ; la Boîte à outils oubliait deux outils).
+function _aideTexteCarteAccueil(id) {
+  var info = (typeof INFOS_CARTE_ACCUEIL !== 'undefined') ? INFOS_CARTE_ACCUEIL[id] : null;
+  var noms = (typeof itemsInfoCarteAccueil === 'function') ? itemsInfoCarteAccueil(id).map(function (it) { return '<strong>' + it[0] + '</strong>'; }) : [];
+  if (!info) { return ''; }
+  var liste = noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms.join('');
+  return info.intro + (liste ? ' Derrière cette carte : ' + liste + '.' : '');
+}
 
 function demarrerVisiteGuideePage() {
   // Boutons repliables (consigne 332) : la visite doit pouvoir montrer les boutons du haut ; ils sortent le temps de la visite, puis le choix de la personne est remis.
@@ -43971,7 +44098,7 @@ function demarrerVisiteGuideePage() {
     // regarder. Uniquement affiche quand on guide la page de fond (aucune
     // fenetre ouverte) : rien a y detruire dans ce cas.
     if (!contexteFenetre) {
-      ouvrirFenetreERIP({ titre: '<i class="bi bi-map titre-icone-accent"></i> Visite guidée', contenuHTML: '<p class="small text-muted mb-0">Aucune visite guidée disponible pour cette page pour le moment.</p>' });
+      ouvrirFenetreERIP({ titre: '<i class="bi bi-map titre-icone-accent"></i> Visite guidée', contenuHTML: '<p class="mb-2">Cette page n’a pas de visite pas à pas pour le moment.</p><p class="small text-muted mb-0">Rien n’est perdu : « Retour » vous ramène à l’écran d’avant, et « Accueil » à la page de départ.</p>' });
     }
     return;
   }
@@ -43996,16 +44123,36 @@ function construireOverlayVisiteGuidee() {
   spot.className = 'visite-guidee-spot';
   document.body.appendChild(spot);
 
+  // Clavier et lecteur d'écran (aide à jour, 04/12/2026) : la bulle est une petite fenêtre annoncée (role, aria-live), le focus y est placé à chaque étape,
+  // Tab reste dans la bulle (avant, il partait sur la page cachée derrière le fond), flèches gauche et droite pour changer d'étape, Échap pour arrêter.
   var tooltip = document.createElement('div');
   tooltip.id = 'visiteGuideeTooltip';
   tooltip.className = 'visite-guidee-tooltip';
+  tooltip.setAttribute('role', 'dialog');
+  tooltip.setAttribute('aria-modal', 'true');
+  tooltip.setAttribute('aria-live', 'polite');
+  tooltip.setAttribute('aria-labelledby', 'visiteGuideeTitre');
   document.body.appendChild(tooltip);
+  // Posée sur le grand aperçu du CV (plus haut que le reste) : les trois couches montent au-dessus de lui.
+  if (document.getElementById('mqPleinRacine')) { [backdrop, spot, tooltip].forEach(function (el) { el.classList.add('visite-guidee-haut'); }); }
 
+  _visiteGuideeFocusAvant = document.activeElement;
   document.addEventListener('keydown', surToucheVisiteGuidee);
 }
 
 function surToucheVisiteGuidee(e) {
-  if (e.key === 'Escape') { terminerVisiteGuidee(); }
+  if (e.key === 'Escape') { terminerVisiteGuidee(); return; }
+  var total = _visiteGuideeEtapes.length;
+  if (e.key === 'ArrowRight' && _visiteGuideeIndex < total - 1) { e.preventDefault(); afficherEtapeVisiteGuidee(_visiteGuideeIndex + 1); return; }
+  if (e.key === 'ArrowLeft' && _visiteGuideeIndex > 0) { e.preventDefault(); afficherEtapeVisiteGuidee(_visiteGuideeIndex - 1); return; }
+  if (e.key === 'Tab') {
+    var tooltip = document.getElementById('visiteGuideeTooltip');
+    var boutons = tooltip ? Array.prototype.slice.call(tooltip.querySelectorAll('button')) : [];
+    if (!boutons.length) { return; }
+    e.preventDefault();
+    var i = boutons.indexOf(document.activeElement);
+    boutons[(i + (e.shiftKey ? -1 : 1) + boutons.length) % boutons.length].focus({ preventScroll: true });
+  }
 }
 
 function afficherEtapeVisiteGuidee(index) {
@@ -44059,16 +44206,22 @@ function positionnerVisiteGuidee(cible, etape, index) {
   spot.style.width = Math.max(0, spotRight - spotLeft) + 'px';
   spot.style.height = Math.max(0, spotBottom - spotTop) + 'px';
 
-  var dernier = (index === _visiteGuideeEtapes.length - 1);
+  var total = _visiteGuideeEtapes.length;
+  var dernier = (index === total - 1);
+  _visiteGuideeIndex = index;
+  // Une seule étape : pas de « Étape 1 sur 1 » et un seul bouton. Dernière étape : « Terminer » seul (le bouton « Arrêter » faisait la même chose).
   tooltip.innerHTML =
-    '<div class="visite-guidee-compteur">Étape ' + (index + 1) + ' / ' + _visiteGuideeEtapes.length + '</div>' +
-    '<h6>' + etape.icone + ' ' + etape.titre + '</h6>' +
+    (total > 1 ? '<div class="visite-guidee-compteur">Étape ' + (index + 1) + ' sur ' + total + '</div>' : '') +
+    '<h6 id="visiteGuideeTitre">' + etape.icone + ' ' + etape.titre + '</h6>' +
     '<p class="small mb-3">' + aideTexte(etape) + '</p>' +
     '<div class="visite-guidee-actions">' +
     (index > 0 ? '<button type="button" class="btn btn-sm btn-outline-secondary" id="visiteGuideePrecedent">&#8592; Précédent</button>' : '<span></span>') +
-    '<button type="button" class="btn btn-sm btn-outline-secondary" id="visiteGuideeFermer">Fermer</button>' +
-    '<button type="button" class="btn btn-sm btn-primary" id="visiteGuideeSuivant">' + (dernier ? 'Terminer' : 'Suivant &#8594;') + '</button>' +
-    '</div>';
+    (total === 1 ? (_visiteGuideeAuRetour ? '<button type="button" class="btn btn-sm btn-outline-secondary" id="visiteGuideeRetourAide">Revenir à l’aide</button>' : '<span></span>') + '<button type="button" class="btn btn-sm btn-primary" id="visiteGuideeSuivant">Fermer</button>'
+      : (dernier ? '<button type="button" class="btn btn-sm btn-primary" id="visiteGuideeSuivant">Terminer</button>'
+        : '<button type="button" class="btn btn-sm btn-outline-secondary" id="visiteGuideeFermer">Arrêter</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" id="visiteGuideeSuivant">Suivant &#8594;</button>')) +
+    '</div>' +
+    (total > 1 ? '<p class="small text-muted mb-0 mt-2">Au clavier : flèches gauche et droite, Échap pour arrêter.</p>' : '<p class="small text-muted mb-0 mt-2">Échap pour fermer.</p>');
 
   // Sous la cible si la place le permet, sinon au-dessus -- jamais coupee
   // par le bord de l'ecran. TACHE (meme correctif que ci-dessus) : le
@@ -44094,65 +44247,53 @@ function positionnerVisiteGuidee(cible, etape, index) {
 
   var btnPrecedent = document.getElementById('visiteGuideePrecedent');
   if (btnPrecedent) { btnPrecedent.addEventListener('click', function () { afficherEtapeVisiteGuidee(index - 1); }); }
-  document.getElementById('visiteGuideeFermer').addEventListener('click', terminerVisiteGuidee);
-  document.getElementById('visiteGuideeSuivant').addEventListener('click', function () {
+  var btnFermer = document.getElementById('visiteGuideeFermer');
+  if (btnFermer) { btnFermer.addEventListener('click', terminerVisiteGuidee); }
+  var btnRetourAide = document.getElementById('visiteGuideeRetourAide');
+  if (btnRetourAide) { btnRetourAide.addEventListener('click', function () { var retour = _visiteGuideeAuRetour; terminerVisiteGuidee(); if (retour) { retour(); } }); }
+  var btnSuivant = document.getElementById('visiteGuideeSuivant');
+  btnSuivant.addEventListener('click', function () {
     if (dernier) { terminerVisiteGuidee(); } else { afficherEtapeVisiteGuidee(index + 1); }
   });
+  btnSuivant.focus({ preventScroll: true });   // le focus suit la bulle : lecteur d'écran et clavier restent dans la visite
 }
 
 function terminerVisiteGuidee() {
+  _visiteGuideeAuRetour = null;
   document.removeEventListener('keydown', surToucheVisiteGuidee);
   ['visiteGuideeBackdrop', 'visiteGuideeSpot', 'visiteGuideeTooltip'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.remove(); }
   });
   _visiteGuideeEtapes = [];
+  _visiteGuideeIndex = 0;
   if (typeof boutonsRepliablesRestaurerApresVisite === 'function') { boutonsRepliablesRestaurerApresVisite(); }
+  // Le focus revient là où il était (l'ampoule), jamais perdu dans la page.
+  var retour = _visiteGuideeFocusAvant; _visiteGuideeFocusAvant = null;
+  if (retour && typeof retour.focus === 'function' && document.body.contains(retour)) { try { retour.focus({ preventScroll: true }); } catch (err) { /* focus impossible */ } }
 }
 
-// TACHE (retour utilisateur : bouton d'aide toujours visible, meme
-// mecanisme EXACT que initPreferencesAffichage()/initBoutonSessionTransfert()) :
-// panneau flottant hors de #app, ouverture/fermeture au clic, fermeture au
-// clic exterieur -- jamais une 3e logique de panneau flottant ecrite ailleurs.
+// Bouton d'aide (l'ampoule) : toujours visible. Il ouvre la fenetre unique de l'aide (modules/aide-fenetre/aideFenetre.js, 04/12/2026), ou lance la visite d'une fenetre deja ouverte.
+// L'ancien petit panneau « Besoin d'aide ? » (Explication rapide / Visite guidee) est supprime (05/12/2026) : tout vit derriere l'ampoule.
 function initBoutonAide() {
   var bouton = document.getElementById('btnAide');
-  var panneau = document.getElementById('panneauAide');
-  if (!bouton || !panneau) { return; }
+  if (!bouton) { return; }
 
-  // TACHE (retour utilisateur : "dès que la personne s'engage déjà dans un
-  // parcours, l'explication rapide n'a pas lieu d'être... on va avoir
-  // directement la visite guidée") : le choix entre les 2 formats ne reste
-  // pertinent QUE sur l'accueil (pageActuelle === 'cv') SANS fenetre
-  // ouverte -- partout ailleurs (autre page, OU une fenetre par-dessus
-  // l'accueil -- ex. Decouverte, qui ne change pas pageActuelle), le clic
-  // saute directement à la visite guidée, sans jamais ouvrir ce panneau
-  // intermédiaire. detecterFenetreAideActive() est verifie EN PREMIER : une
-  // fenetre ouverte doit toujours l'emporter sur pageActuelle.
+  // Une fenetre ouverte (Decouverte, grand apercu du CV, ou toute fenetre ERIP) l'emporte toujours sur la page de fond :
+  // detecterFenetreAideActive() est donc verifie EN PREMIER, et la visite de cette fenetre est lancee sans jamais la fermer.
   bouton.addEventListener('click', function (e) {
     e.stopPropagation();
     // TACHE (pulse d'attention) : un clic volontaire sur le bouton
     // signifie que la personne l'a deja remarque -- plus besoin d'attirer
     // son regard.
     _pulsePersistantLiberer('btnAide');
-    // TACHE (retour utilisateur : "le Bilan a l'impression d'etre sur la
-    // page d'accueil, je ne veux que la visite guidee comme pour les
-    // autres parcours") : le choix Explication rapide/Visite guidee
-    // redevient reserve a l'accueil (pageActuelle === 'cv') UNIQUEMENT --
-    // 'bilan' en beneficiait depuis son integration (decision explicite a
-    // l'epoque), revenue sur demande : direct a la visite guidee, comme
-    // Decouverte/Preparer un entretien/Co-construire ma lettre.
-    if (detecterFenetreAideActive() || pageActuelle !== 'cv') { demarrerVisiteGuideePage(); return; }
-    panneau.hidden = !panneau.hidden;
-    if (!panneau.hidden) { fermerAutresPanneauxHaut('panneauAide'); }
+    // Toute fenêtre déjà ouverte (sauf celle de l'aide elle-même) garde sa visite, avec une aide générique si elle n'a pas d'aide dédiée (detecterFenetreAideActive) : la fenêtre unique de l'aide en ouvrirait une autre à sa place et ferait perdre ce que la personne y a saisi (correctif du 05/12/2026).
+    // Exception (consigne 717) : la fenêtre d'une CARTE de l'accueil n'a que des tuiles à choisir, sans travail de la personne à protéger : l'aide s'y adapte (seulement les modules de la carte).
+    if (typeof afCarteOuverte === 'function' && afCarteOuverte() && typeof afOuvrirAide === 'function') { afOuvrirAide(); return; }
+    if (detecterFenetreAideActive()) { demarrerVisiteGuideePage(); return; }
+    // Sans la fenetre de l'aide (script absent), la visite de la page reste disponible.
+    if (typeof afOuvrirAide === 'function') { afOuvrirAide(); } else { demarrerVisiteGuideePage(); }
   });
-  document.addEventListener('click', function (e) {
-    if (!panneau.hidden && !panneau.contains(e.target) && e.target !== bouton) { panneau.hidden = true; }
-  });
-
-  var btnRecap = document.getElementById('btnAideExplicationRapide');
-  if (btnRecap) { btnRecap.addEventListener('click', function () { panneau.hidden = true; afficherRecapAidePage(); }); }
-  var btnVisite = document.getElementById('btnAideVisiteGuidee');
-  if (btnVisite) { btnVisite.addEventListener('click', function () { panneau.hidden = true; demarrerVisiteGuideePage(); }); }
 }
 
 // TACHE (retour utilisateur : bouton Exporter/Importer toujours visible,

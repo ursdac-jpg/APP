@@ -1,0 +1,36 @@
+Votre bilan est prêt.
+
+```json
+{
+  "metaDiagnostic": { "niveauAnalyse": 2, "dimensionsNonEvaluables": [] },
+  "alertesPrioritaires": [],
+  "syntheseGenerale": {
+    "statutPreparation": "a_ajuster",
+    "resumeNarratif": "Votre CV est clair et sans zone d'ombre : deux expériences, un parcours qui se suit. L'expérience d'agent d'entretien correspond bien à l'offre. Les missions restent décrites en peu de mots : les chiffres et les tâches précises manquent pour convaincre. Préciser ce que vous faisiez chaque jour ferait le plus progresser cette candidature. Rien ici ne remet en cause votre sérieux."
+  },
+  "premiereImpression": { "texte": "Un CV court et lisible, avec un poste récent d'agent d'entretien qui répond directement à l'offre." },
+  "ceQuiDonneEnvie": { "texte": "Une expérience récente et proche du poste, un volume de travail annoncé (12 locaux par jour) et des qualités utiles comme la ponctualité." },
+  "ceQuiPeutFreiner": { "texte": "Des missions décrites trop brièvement : on ne voit pas les tâches précises ni les produits utilisés." },
+  "axes": [
+    {
+      "id": "adequation",
+      "restitutionQualitative": "convaincant",
+      "observationsArgumentees": [
+        { "texte": "Le poste d'agent d'entretien correspond directement à l'offre.", "observationsFactuellesLiees": [] },
+        { "texte": "Le respect des consignes d'hygiène est cité, ce que l'offre attend.", "observationsFactuellesLiees": [] }
+      ],
+      "pointsForts": ["Expérience récente dans le même métier", "Hygiène citée dans les compétences"],
+      "pointsFaibles": ["Les produits et le matériel utilisés ne sont pas nommés"],
+      "incoherences": [],
+      "risques": [],
+      "attentes": [
+        { "contenu": "Une expérience du nettoyage de bureaux", "observationsLiees": ["Le poste d'agent d'entretien correspond directement à l'offre."] }
+      ]
+    },
+    {
+      "id": "impact",
+      "restitutionQualitative": "a_renforcer",
+      "observationsArgumentees": [
+        { "texte": "Un seul chiffre est donné (12 locaux par jour), sans résultat ni précision.", "observationsFactuellesLiees": [] }
+      ],
+      "pointsForts": ["Un volume de travail annoncé"],

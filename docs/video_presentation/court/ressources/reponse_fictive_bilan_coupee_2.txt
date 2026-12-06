@@ -1,0 +1,42 @@
+      "pointsFaibles": ["Pas de résultat ni de retour de l'employeur"],
+      "incoherences": [],
+      "risques": []
+    },
+    {
+      "id": "lisibilite",
+      "restitutionQualitative": "tres_convaincant",
+      "observationsArgumentees": [
+        { "texte": "Les rubriques sont claires et dans l'ordre habituel.", "observationsFactuellesLiees": [] }
+      ],
+      "pointsForts": ["Rubriques claires", "CV tenant sur une page"],
+      "pointsFaibles": [],
+      "incoherences": [],
+      "risques": []
+    }
+  ],
+  "recommandations": [
+    {
+      "id": "reco-1",
+      "contenu": "Détailler les tâches de votre poste d'agent d'entretien : types de locaux, produits, rythme.",
+      "dimensionsLiees": ["impact"],
+      "priorite": "haute",
+      "extraitConcerne": "Nettoyage de bureaux, 12 locaux par jour, gestion des produits.",
+      "phraseAChiffrer": "Sur ce poste, j'entretenais ___ locaux par jour, dont ___, avec ___ produits différents.",
+      "questionApprofondir": null,
+      "observationsLiees": ["Un seul chiffre est donné (12 locaux par jour), sans résultat ni précision."]
+    },
+    {
+      "id": "reco-2",
+      "contenu": "Nommer le matériel et les produits que vous savez utiliser.",
+      "dimensionsLiees": ["adequation"],
+      "priorite": "moyenne",
+      "extraitConcerne": "Nettoyage de bureaux, 12 locaux par jour, gestion des produits.",
+      "phraseAChiffrer": null,
+      "questionApprofondir": null,
+      "observationsLiees": ["Le poste d'agent d'entretien correspond directement à l'offre."]
+    }
+  ],
+  "planAction": ["reco-1", "reco-2"],
+  "syntheseProjectionRecruteur": { "texte": "Un recruteur verrait une personne sérieuse, déjà dans le métier, dont il aimerait connaître le détail des missions." }
+}
+```

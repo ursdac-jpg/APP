@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+  Maquette (concept cliquable) : Nouveautés, un film par partie (consigne 723, Denis, 06/12/2026). Rien n'est codé dans l'application.
+  Ce qui existe déjà est repris tel quel (quatre parties, filtres, cartes, bouton Essayer, mention « Idée d'un utilisateur »). Ce qui est NOUVEAU est cerné en bleu.
+  Les textes sont des PROPOSITIONS à relire par Denis. Les sites cités comme sources sont ceux que les fiches de l'application citent déjà : la liste exacte et les rythmes de l'outil de veille sont [à confirmer par Denis].
+  Ouverture : http://localhost:8123/docs/MAQUETTE_NOUVEAUTES_UN_FILM_PAR_PARTIE_2026-12-06.html
+-->
+<html data-mqtitre="noir" lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Nouveautés : un film par partie</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/video-presentation/videoPresentation.css">
+<link rel="stylesheet" href="../modules/comprendre-le-cadre/comprendre-le-cadre.css">
+<style>
+  .mq-bandeau { position: sticky; top: 0; z-index: 3000; background: #1b212c; color: #f3f5f8; padding: .55rem .8rem; font-size: .85rem; display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; }
+  .mq-bandeau .grp { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+  .mq-bandeau button { font-size: .82rem; border-radius: 6px; border: 1px solid #8a93a3; background: #2a3242; color: #f3f5f8; padding: .25rem .6rem; }
+  .mq-bandeau button.actif { background: #0d6efd; border-color: #0d6efd; }
+  .mq-cadre { margin: 1rem auto; max-width: 820px; padding: 0 .6rem; position: relative; }
+  .mq-cadre.mq-tel { max-width: 375px; border: 2px solid var(--border-strong); border-radius: 18px; padding: .3rem .5rem 1rem; }
+  .mq-ecran { background: #0b0f17; color: #cfd6e4; border-radius: 8px; aspect-ratio: 1600 / 1020; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-size: .85rem; }
+  .mq-tel .mq-ecran { aspect-ratio: 780 / 1472; max-height: 60vh; margin: 0 auto; }
+  /* Variantes de couleur des titres de partie (question 7) */
+  html[data-mqtitre="noir"] .nv-titre-entree, html[data-mqtitre="noir"] .nv-mois, html[data-mqtitre="noir"] .nv-mois--avenir { color: var(--text-strong); }
+  html[data-mqtitre="noir"] .nv-titre-entree .bi { color: var(--accent-texte); }
+  html[data-mqtitre="bleu"] .nv-titre-entree, html[data-mqtitre="bleu"] .nv-mois, html[data-mqtitre="bleu"] .nv-mois--avenir { color: var(--accent-texte); }
+  .mq-barre-tel { display: none; height: 92px; margin: 0 -.5rem .6rem; background: var(--bg-card); border-bottom: 1px solid var(--border-strong); border-radius: 16px 16px 0 0; align-items: flex-start; gap: .4rem; padding: .5rem .6rem; font-size: .7rem; color: var(--text-muted); flex-wrap: wrap; }
+  .mq-tel .mq-barre-tel { display: flex; }
+  .mq-barre-tel span { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-strong); align-items: center; justify-content: center; }
+  .mq-bas-ecran { display: none; position: absolute; left: -2px; right: -2px; height: 0; border-top: 3px dashed #d9381e; z-index: 50; pointer-events: none; }
+  .mq-tel .mq-bas-ecran { display: block; top: 700px; }
+  .mq-bas-ecran b { position: absolute; right: 6px; top: 2px; background: #d9381e; color: #fff; font-size: .68rem; padding: .05rem .4rem; border-radius: 6px; }
+  .mq-note { border: 2px dashed var(--warning-border); background: var(--warning-bg-subtle); color: var(--text-strong); border-radius: 10px; padding: .55rem .8rem; font-size: .88rem; margin: .8rem 0; }
+  .mq-n { outline: 3px solid #0d6efd; outline-offset: 3px; border-radius: 10px; position: relative; }
+  .mq-n::before { content: "NOUVEAU"; position: absolute; top: -.85rem; right: .6rem; background: #0d6efd; color: #fff; font-size: .7rem; font-weight: 800; padding: .05rem .5rem; border-radius: 8px; z-index: 2; }
+  .mq-boite { border: 2px solid var(--accent); border-radius: 12px; padding: .7rem .9rem; background: var(--bg-card); margin: .9rem 0; }
+  .mq-boite h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 .35rem; }
+  .mq-boite p { margin: 0 0 .5rem; }
+  .mq-carte { border: 2px solid var(--border-strong); border-radius: 12px; padding: .6rem .8rem; margin: .6rem 0; background: var(--bg-card); }
+  .mq-carte .t { font-weight: 800; }
+  .mq-carte .d { font-size: .85rem; color: var(--text-muted); }
+  .mq-etiq { display: inline-block; font-size: .72rem; font-weight: 800; border-radius: 8px; padding: .05rem .5rem; margin-right: .3rem; background: var(--accent-bg-subtle); color: var(--accent-texte); border: 1px solid var(--accent); }
+  .mq-pastille { display: inline-flex; min-width: 1.6rem; height: 1.6rem; align-items: center; justify-content: center; border-radius: 1rem; background: #d9381e; color: #fff; font-weight: 800; font-size: .8rem; padding: 0 .4rem; }
+  /* Les quatre boutons : EXACTEMENT ceux de l'application (classes .nv-entree, une couleur chacun, css/style.css). Sur ordinateur ils portent leur nom ; sur téléphone (règles de @media (max-width: 600px), recopiées ici sous .mq-tel car la fenêtre de la maquette est large) : un rond avec l'icône et le nombre, le nom s'écrit au-dessus de la liste. */
+  .mq-tel .nv-entrees { flex-wrap: nowrap; gap: 1.1rem; justify-content: center; }
+  .mq-tel .nv-entree { width: 68px; height: 68px; min-height: 68px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+  .mq-tel .nv-entree .nv-entree-lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mq-tel .nv-entree .bi { font-size: 1.7rem; margin: 0; }
+  .mq-tel .nv-entree .nv-compte { position: absolute; top: -6px; right: -6px; }
+  .mq-tel .nv-titre-entree { display: block; }
+  /* La ligne de film : même emplacement qu'aujourd'hui (sous le titre), même aspect que les autres films de l'application */
+  .mq-q { border: 3px solid #0d6efd; border-radius: 12px; padding: .8rem 1rem; margin: 2rem 0 1rem; background: var(--bg-card); }
+  .mq-q h2 { font-size: 1.15rem; font-weight: 800; }
+  .mq-q li { margin-bottom: .8rem; }
+  .mq-q .reco { color: var(--accent-texte); font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="mq-bandeau">
+  <strong>Maquette : Nouveautés, un film par partie</strong>
+  <div class="grp"><span>Écran :</span><button type="button" data-ecran="ordi" class="actif">Ordinateur</button><button type="button" data-ecran="tel">Téléphone</button></div>
+  <div class="grp"><span>Partie :</span>
+    <button type="button" data-partie="choix" class="actif">Présentation</button>
+    <button type="button" data-partie="appli">Application</button>
+    <button type="button" data-partie="regles">Droits et règles</button>
+    <button type="button" data-partie="chiffres">Chiffres</button>
+    <button type="button" data-partie="corriges">Problèmes corrigés</button></div>
+  <div class="grp"><span>Titres :</span><button type="button" data-titre="couleur">Couleur de la partie (actuel)</button><button type="button" data-titre="noir" class="actif">Noirs, icône bleue</button><button type="button" data-titre="bleu">Bleus</button></div>
+  <div class="grp"><span>Daltonien :</span><button type="button" data-dalt="0" class="actif">Non</button><button type="button" data-dalt="1">Oui</button></div>
+  <div class="grp"><span>Fond :</span><button type="button" data-fond="clair" class="actif">Clair</button><button type="button" data-fond="sombre">Sombre</button></div>
+</div>
+
+<div class="mq-cadre" style="max-width:820px">
+<div class="mq-note"><strong>Ce que montre cette maquette.</strong> Le cadre bleu « NOUVEAU » marque ce qui change ; tout le reste existe déjà. Chaque partie s'ouvre sur <strong>ses filtres et ses fiches</strong>. Les explications (d'où viennent les informations, comment lire une fiche, pourquoi tout est publié) ne sont plus sur la page : elles sont dans <strong>le film de la partie</strong>, sous « Cliquez ici pour lire l'essentiel ». Sur téléphone, la ligne rouge pointillée montre le bas du premier écran. Cliquez sur la ligne de film pour l'ouvrir. La ligne de film, le bloc de filtres et le bouton de signalement sont les composants réels de l'application. Les durées affichées sont des exemples : les vraies seront celles des films tournés.</div>
+</div>
+
+<div class="mq-cadre" id="mqCadre">
+  <div class="mq-bas-ecran"><b>Bas du premier écran d'un téléphone</b></div>
+  <div class="mq-barre-tel" aria-hidden="true"><span>&#9881;</span><span>&#128161;</span><span>&#128190;</span><span>&#128227;</span><em style="align-self:center">boutons fixes de l'application</em></div>
+
+
+  <h1 class="h3 text-center"><i class="bi bi-megaphone" aria-hidden="true"></i> Nouveautés</h1>
+
+  <div class="vm mq-n" id="mqFilm"></div>
+
+  <div class="nv-entrees" role="tablist" aria-label="Que voulez-vous voir ?" id="mqEntrees">
+    <button type="button" class="nv-entree nv-entree--bleu" role="tab" data-partie="appli"><i class="bi bi-stars" aria-hidden="true"></i> <span class="nv-entree-lib">Nouveautés de l’application</span> <span class="nv-compte nv-compte--bleu">3</span></button>
+    <button type="button" class="nv-entree nv-entree--jaune" role="tab" data-partie="regles"><i class="bi bi-journal-text" aria-hidden="true"></i> <span class="nv-entree-lib">Droits et règles : ce qui change</span> <span class="nv-compte nv-compte--jaune">2</span></button>
+    <button type="button" class="nv-entree nv-entree--turquoise" role="tab" data-partie="chiffres"><i class="bi bi-bar-chart" aria-hidden="true"></i> <span class="nv-entree-lib">Chiffres : ce qui bouge</span> <span class="nv-compte nv-compte--turquoise" hidden></span></button>
+    <button type="button" class="nv-entree nv-entree--vert" role="tab" data-partie="corriges"><i class="bi bi-check2-circle" aria-hidden="true"></i> <span class="nv-entree-lib">Problèmes corrigés</span> <span class="nv-compte nv-compte--vert" hidden></span></button>
+  </div>
+  <h2 class="nv-titre-entree" id="mqTitreEntree" hidden></h2>
+
+  <div id="mqPartie"></div>
+
+  <div class="mq-q">
+    <h2><i class="bi bi-check2-square" aria-hidden="true"></i> Décisions retenues (06/12/2026, « je suis tes recommandations »)</h2>
+    <ol>
+      <li><strong>Page de présentation</strong> : le bloc « Comment lire cette page » passe dans le film général ; il ne reste qu'une ligne.</li>
+      <li><strong>Problèmes corrigés</strong> : une seule ligne de remerciement au-dessus de la liste, le détail dans le film.</li>
+      <li><strong>Signalement</strong> : le bouton orange de l'application, sans la phrase grise, libellé inchangé « Signaler une erreur ou un changement » (même bouton que dans Comprendre le cadre). Il reste dans Nouveautés ; son extension à d'autres pages viendra plus tard, car elle demande de refaire les questionnaires.</li>
+      <li><strong>Sources</strong> : les sites officiels balayés par l'outil de veille sont nommés dans les films (liste à confirmer au moment d'écrire les textes).</li>
+      <li><strong>Ligne de film</strong> : sous le titre « Nouveautés », elle change de contenu selon la partie.</li>
+      <li><strong>Titres des films</strong> : courts (deux lignes au plus), tous différents, avec leur durée réelle une fois les films tournés.</li>
+      <li><strong>Frise et points</strong> : comme tous les films de l'application, chaque point renvoie au passage et porte son information clé.</li>
+      <li><strong>Deux portes d'entrée</strong> : on garde les boutons du haut ET les présentations dessous.</li>
+      <li><strong>Titres de partie</strong> : noirs, icône bleue ; fond coloré de chaque bouton conservé (bleu, orange crépuscule, turquoise, vert).</li>
+      <li><strong>Nouveau (déjà codé)</strong> : à côté de « Voir les 20 suivants » (et « Voir les 5 suivants » dans Problèmes corrigés), un bouton « Tout voir » affiche toute la liste d'un coup. Les fiches restent à vie dans Nouveautés (c'est une trace), les filtres servent à les retrouver.</li>
+      <li><strong>Nouveau, à valider : « Nouveautés de l'application » et « Problèmes corrigés » en fiches dépliables</strong>, comme « Droits et règles » et « Chiffres » : pastilles, titre, « Lire ». Le texte, le bouton « Essayer » et la mention « où le trouver » sont dans la fiche ouverte (la première est ouverte dans la maquette).</li>
+      <li><strong>Nouveau, à valider : un bouton vers la fonction elle-même</strong>, pas seulement vers un module : « Essayer : Mes réglages » ouvre la roue, « Essayer : l'aide » ouvre l'ampoule. Après 7 jours, la fiche dit où la retrouver, comme aujourd'hui.</li>
+    </ol>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  var etat = { ecran: 'ordi', partie: 'choix', filmOuvert: false };
+  var cadre = document.getElementById('mqCadre');
+
+  // Contenu des films : titre du bouton, phrase d'essentiel, points (titre + texte). Les textes sont des propositions.
+
+  // Titres COURTS (deux lignes au plus sur téléphone) et DIFFÉRENTS d'un film à l'autre ; durées : exemples.
+  var TITRES = {
+    choix: ['La page Nouveautés : mode d’emploi', '1 min 20 s'],
+    appli: ['Les ajouts de l’application', '50 s'],
+    regles: ['Lire une fiche de droits', '1 min 30 s'],
+    chiffres: ['Lire un chiffre', '1 min 10 s'],
+    corriges: ['Pourquoi tout est publié', '55 s']
+  };
+  var FILMS = {
+    choix: {
+      lib: 'Voir comment fonctionnent les nouveautés',
+      sous: 'La ligne Nouveautés, ses quatre parties, vos signalements',
+      ess: 'Le porte-voix ouvre les nouveautés, rangées en quatre parties ; chaque partie a son propre film. Vous pouvez signaler un problème, une information oubliée ou une idée : tout est lu.',
+      pts: [
+        ['Le porte-voix et la pastille', 'La pastille rouge compte ce que vous n’avez pas encore regardé, toutes parties réunies. Quand vous ouvrez une partie, ses éléments passent à « vu » et le nombre baisse. « Tout remettre à neuf » redonne les « Nouveau » comme à la première visite.'],
+        ['Quatre parties, un film chacune', 'L’application, les droits et règles, les chiffres, les problèmes corrigés. Chaque partie a son film juste sous la ligne Nouveautés : il explique d’où viennent les informations et comment les lire.'],
+        ['Les filtres', 'Ce que vous n’avez pas encore vu, une période, la carte où se trouve le module ; pour les droits et règles, le type, la date et le cadre, ou un mot. « Tout réinitialiser » remet les filtres à zéro. Vos choix ne sont pas gardés d’une visite à l’autre.'],
+        ['Signaler : un bug, une information, une idée', 'Un problème, une incohérence, une information sur un dispositif ou sur l’emploi que nos balayages n’auraient pas retenue, ou une idée pour l’application : écrivez-le. C’est lu, étudié, et une idée cohérente avec l’ensemble du projet est mise en avant. Vous n’avez pas besoin de laisser votre nom.'],
+        ['Une application vérifiée, mais pas parfaite', 'L’application est vérifiée, actualisée et testée régulièrement. Il y a beaucoup de choses à écrire, à filtrer, à comprendre : des incohérences peuvent exister, nous en repérons seuls et d’autres avec votre aide. C’est pourquoi les problèmes corrigés sont montrés.']
+      ]
+    },
+    appli: {
+      lib: 'Voir comment lire les nouveautés de l’application',
+      sous: 'Nouveau, déjà vu, essayer, et d’où viennent les ajouts',
+      ess: 'Ici, ce qui a été ajouté ou amélioré dans l’application, du plus récent au plus ancien. Une partie vient d’idées de personnes qui l’utilisent.',
+      pts: [
+        ['Nouveau, Déjà vu, Essayer', 'Ce que vous n’avez pas encore vu porte « Nouveau », le reste « Déjà vu ». Les ajouts des 7 derniers jours ont un bouton « Essayer » qui ouvre directement le module.'],
+        ['D’où viennent ces nouveautés', 'Un nouveau module ou une amélioration. Une partie vient d’idées et de remarques de personnes qui utilisent l’application : elles sont lues, et celles qui aident vraiment sont reprises. La ligne porte alors la mention « Idée d’un utilisateur ».'],
+        ['Les filtres', 'Ne garder que ce que vous n’avez pas encore vu, choisir une période, ou la carte de l’accueil où se trouve le module.'],
+        ['Signaler', 'Un problème avec une nouveauté, ou une idée : le bouton « Signaler » est sous le titre de cette partie.']
+      ]
+    },
+    regles: {
+      lib: 'Voir comment lire les droits et règles',
+      sous: 'D’où viennent les informations et comment lire une fiche',
+      ess: 'Les fiches sont lues sur des sites officiels, vérifiées chaque semaine, et chaque fiche donne ses sources. Une fiche est une information générale, pas un avis sur votre situation.',
+      pts: [
+        ['D’où viennent ces informations', 'Elles sont lues sur des sites officiels : [à confirmer : service-public.fr, Légifrance, travail-emploi.gouv.fr, France Travail, Unédic, la CAF, Ameli]. Une vérification est faite chaque semaine pour repérer ce qui a changé. Chaque fiche donne ses sources, avec un bouton pour ouvrir la page d’origine.'],
+        ['Comment lire une fiche', 'Chaque fiche dit ce qui change, à partir de quand et pour qui. « Lire la fiche en entier » ouvre le détail ; plus bas, les sources renvoient au texte d’origine. Une fiche n’est pas un avis sur votre situation : pour votre cas précis, une personne qui vous accompagne peut vous aider à le vérifier.'],
+        ['Les filtres', 'Par type, par date et par cadre, ou en cherchant un mot. Ce qui est à venir est toujours en tête. Rien ne disparaît avec le temps : « Plus anciens » les garde tous.'],
+        ['Nous pouvons nous tromper', 'Nous essayons de réunir le plus d’informations possible, mais nous pouvons nous tromper ou en oublier. Ouvrez les sources, et allez voir d’autres sites si cela vous donne une vision plus juste.'],
+        ['Une information qui manque ?', 'Si un changement qui vous concerne n’apparaît pas, signalez-le : cela peut être une information que nos balayages n’ont pas retenue.']
+      ]
+    },
+    chiffres: {
+      lib: 'Voir comment lire les chiffres',
+      sous: 'D’où viennent les chiffres et à quoi ils servent',
+      ess: 'Les chiffres viennent d’organismes publics et servent à regarder un territoire. Un chiffre est une photo à une date : vérifiez la date et la source.',
+      pts: [
+        ['D’où viennent ces chiffres', 'D’organismes publics (statistiques, emploi, prix) : [à confirmer : Insee, Banque de France, France Travail]. Chaque fiche nomme sa source et donne un bouton pour l’ouvrir.'],
+        ['À quoi ils servent', 'À regarder un territoire (votre département, la région, la France), à comprendre comment évoluent les prix, les salaires, le chômage et l’emploi, et à mieux situer ce que vous voyez autour de vous. Ils ne disent rien de vous.'],
+        ['Une photo à une date', 'Vérifiez toujours la date et la source. Nous pouvons nous tromper ou en oublier : allez voir d’autres sites si cela vous donne une vision plus juste.'],
+        ['Comment lire une fiche', 'Chaque fiche donne ses chiffres avec leur source, et renvoie vers « Comprendre les chiffres » pour les comparer.'],
+        ['Un chiffre qui semble faux ?', 'Signalez-le : c’est lu et corrigé.']
+      ]
+    },
+    corriges: {
+      lib: 'Voir pourquoi tout est publié ici',
+      sous: 'Les problèmes trouvés, signalés par vous ou par nous',
+      ess: 'Tous les problèmes trouvés sont écrits ici, en toute transparence, avec ce qui n’allait pas et ce qui a été corrigé.',
+      pts: [
+        ['Pourquoi tout est publié', 'Un défaut du logiciel, une information qui avait changé, un chiffre mal lu : tout est écrit ici. Ce que vous nous signalez y figure aussi, pour montrer que chaque signalement est pris en compte.'],
+        ['Merci', 'Chaque signalement est lu, et c’est grâce à vous que nous trouvons beaucoup de problèmes. Vous n’avez pas besoin de laisser votre nom : il sera pris en compte quand même.'],
+        ['Une application testée, pas parfaite', 'Elle est vérifiée, actualisée et testée régulièrement. Il y a beaucoup de choses à écrire et à filtrer : des incohérences peuvent apparaître, nous en trouvons seuls et d’autres avec votre aide. Les montrer, c’est dire que cela peut arriver.'],
+        ['Comment signaler', 'Le bouton « Signaler » est sous le titre de cette partie : un bug, une information oubliée, une idée.']
+      ]
+    }
+  };
+
+  var SIGNALER = '<div class="comprendre-le-cadre-signaler comprendre-le-cadre-signaler--haut mq-n"><button type="button" class="btn btn-sm comprendre-le-cadre-signaler-btn"><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button></div>';
+
+  var REPERE = '<span class="comprendre-le-cadre-chg-fleche" aria-hidden="true"><span class="cc-repere-lire">Lire</span><span class="cc-repere-fermer">Fermer</span><i class="bi bi-chevron-down"></i></span>';
+  function pastille(txt, cls) { return '<span class="comprendre-le-cadre-pastille' + (cls ? ' comprendre-le-cadre-pastille--' + cls : '') + '">' + txt + '</span>'; }
+  var NEUF = '<span class="nv-nouveau">Nouveau</span>', VU = '<span class="nv-vu-badge"><i class="bi bi-check2" aria-hidden="true"></i> Déjà vu</span>';
+  // Une fiche « application » : repliée = pastilles (nouveau / date / carte où la trouver) + titre + « Lire » ; ouverte = texte, puis le bouton qui mène à la fonction (ou l'endroit où la trouver).
+  function ficheAppli(pastilles, titre, texte, pied, ouvert) {
+    return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche"' + (ouvert ? ' open' : '') + '><summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span><span class="comprendre-le-cadre-chg-titre">' + titre + '</span>' + REPERE + '</summary>' +
+      '<div class="comprendre-le-cadre-chg-corps"><p class="mb-2">' + texte + '</p>' + pied + '</div></details>';
+  }
+  var cartesAppli = '<h2 class="nv-mois">Décembre 2026</h2>' +
+    ficheAppli(NEUF + pastille('6 décembre 2026') + pastille('Boîte à outils'), 'Un seul réglage du son pour tous les films, dans « Mes réglages »', 'En haut de « Mes réglages », « Le son des films » coupe ou remet le son de tous les films d’un seul geste, et règle le volume.',
+      '<button type="button" class="btn btn-sm btn-outline-primary"><i class="bi bi-gear" aria-hidden="true"></i> Essayer : Mes réglages</button><span class="mq-etiq" style="margin-left:.5rem">NOUVEAU : ce bouton ouvre « Mes réglages »</span>', true) +
+    ficheAppli(NEUF + pastille('6 décembre 2026') + pastille('Toutes les pages'), 'L’aide de l’ampoule : un seul guide, qui suit l’endroit où vous êtes', 'Un seul guide, « Me guider » : vous lancez la visite dans l’ordre, ou vous choisissez un point dans la liste.',
+      '<button type="button" class="btn btn-sm btn-outline-primary"><i class="bi bi-lightbulb" aria-hidden="true"></i> Essayer : l’aide</button>', false) +
+    ficheAppli(VU + pastille('28 novembre 2026') + pastille('Mes documents'), 'Plus simple à utiliser sur un téléphone', 'Boutons, cases et flèches plus grands, textes qui ne sont plus coupés.',
+      '<p class="nv-ou mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> Vous trouverez ce module dans la carte « Mes documents » de l’accueil.</p>', false);
+  var cartesRegles = '<h2 class="nv-mois nv-mois--avenir"><i class="bi bi-hourglass-split" aria-hidden="true"></i> À venir</h2><div class="mq-carte"><div><span class="mq-etiq">Nouveau</span><span class="mq-etiq">Emploi</span><span class="d">à partir du 1er janvier 2027</span></div><div class="t">Exemple de fiche : un changement annoncé</div><div class="d">Ce qui change, à partir de quand, pour qui. <u>Lire la fiche en entier</u></div></div>' +
+    '<h2 class="nv-mois">Décembre 2026</h2><div class="mq-carte"><div><span class="mq-etiq">Aides</span><span class="d">2 décembre 2026</span></div><div class="t">Exemple de fiche : une aide mise à jour</div><div class="d">Ce qui change, à partir de quand, pour qui. <u>Lire la fiche en entier</u></div></div>';
+  var cartesChiffres = '<div class="mq-carte"><div><span class="mq-etiq">Nouveau</span><span class="mq-etiq">Emploi</span><span class="d">novembre 2026</span></div><div class="t">Exemple de fiche : un chiffre de l’emploi</div><div class="d">Le chiffre, sa source, sa date. <u>Comprendre les chiffres</u></div></div>' +
+    '<div class="mq-carte"><div><span class="mq-etiq">Prix</span><span class="d">octobre 2026</span></div><div class="t">Exemple de fiche : un chiffre des prix</div><div class="d">Le chiffre, sa source, sa date.</div></div>';
+  function ficheCorrigee(pastilles, titre) {
+    return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche"><summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span><span class="comprendre-le-cadre-chg-titre">' + titre + '</span>' + REPERE + '</summary>' +
+      '<div class="comprendre-le-cadre-chg-corps"><div class="nv-lib">Ce qui avait été signalé</div><p>Texte d’exemple : le bouton ne répondait pas sur un téléphone.</p><div class="nv-lib nv-lib--ok">Ce qui a été corrigé</div><p>Texte d’exemple : le bouton répond maintenant d’un seul toucher.</p></div></details>';
+  }
+  var BADGE = '<span class="nv-badge-corrige"><i class="bi bi-check2" aria-hidden="true"></i> Corrigé</span>';
+  var cartesCorriges = '<h2 class="nv-mois">Décembre 2026</h2>' +
+    ficheCorrigee(BADGE + NEUF + pastille('4 décembre 2026') + pastille('Signalé par une personne'), 'Un bouton qui ne répondait pas sur téléphone') +
+    ficheCorrigee(BADGE + pastille('2 décembre 2026') + pastille('Repéré par nous'), 'Un montant qui n’avait pas été mis à jour') +
+    ficheCorrigee(BADGE + pastille('29 novembre 2026') + pastille('Signalé par une personne'), 'Un texte coupé sur un petit écran') +
+    '<div class="text-center my-3"><button type="button" class="btn btn-outline-primary btn-sm">Voir les 5 suivants</button> <button type="button" class="btn btn-outline-primary btn-sm">Tout voir</button></div>';
+
+  function bloc(titre, resume, mot) { return '<div class="nv-filtres nv-plie"><div class="d-flex align-items-center justify-content-between"><div class="nv-filtres-titre"><i class="bi bi-funnel" aria-hidden="true"></i> ' + titre + '</div><button type="button" class="btn btn-sm btn-outline-primary">Déplier</button></div><div class="small text-muted mt-1">' + resume + '</div>' + (mot ? '<div class="mt-2"><div class="form-control rounded-pill"><i class="bi bi-search" aria-hidden="true"></i> Chercher un mot (Smic, APL, CPF…)</div></div>' : '') + '</div>'; }
+  var filtresAppli = bloc('Filtrer les nouveautés', 'Tout · Toute la période · Toutes les cartes', false);
+  var filtresRegles = bloc('Filtrer les droits et les règles', 'Tout l’historique · Tout · Toute la période · Tous les cadres', true);
+  var filtresChiffres = bloc('Filtrer les chiffres', 'Tout · Toute la période', true);
+  var PARTIES = {
+    choix: function () {
+      var cartes = [['appli', 'Nouveautés de l’application', 'Ce qui a été ajouté ou amélioré.'], ['regles', 'Droits et règles', 'Ce qui vient de changer dans les règles qui peuvent vous concerner.'], ['chiffres', 'Chiffres', 'Les chiffres clés du moment, avec leur source.'], ['corriges', 'Problèmes corrigés', 'Ce qui n’allait pas, et ce qui a été corrigé.']];
+      return '<h2 class="h4">Que voulez-vous regarder ?</h2><p>Cette page a quatre parties. Choisissez celle qui vous intéresse avec l’un des quatre boutons ci-dessus, ou en touchant sa présentation ci-dessous. <strong>Chaque partie a son film</strong>, juste sous la ligne « Nouveautés ».</p>' +
+        cartes.map(function (c) { return '<button type="button" class="mq-carte w-100 text-start" data-partie="' + c[0] + '"><div class="t">' + c[1] + '</div><div class="d">' + c[2] + '</div></button>'; }).join('') +
+        '<div class="mq-carte mq-n"><div class="t"><i class="bi bi-bell" aria-hidden="true"></i> Comment lire cette page : voir le film (question 1)</div></div>';
+    },
+    appli: function () { return filtresAppli + SIGNALER + cartesAppli; },
+    regles: function () { return filtresRegles + SIGNALER + cartesRegles + '<div class="mq-carte"><em>Plus bas, comme aujourd’hui : l’encart « ceci n’est pas une source de droit » et l’invitation à ouvrir « Comprendre le cadre ».</em></div>'; },
+    chiffres: function () { return filtresChiffres + SIGNALER + cartesChiffres + '<div class="mq-carte"><em>Plus bas, comme aujourd’hui : l’invitation à comparer avec « Comprendre les chiffres ».</em></div>'; },
+    corriges: function () { return '<p class="mb-2"><strong>Merci aux personnes qui nous signalent des problèmes.</strong></p>' + SIGNALER + cartesCorriges; }
+  };
+
+  function dessinerFilm() {
+    var f = FILMS[etat.partie], t = TITRES[etat.partie];
+    var pts = f.pts.map(function (p, i) { return '<li><button type="button" class="vr-point"><span class="vr-num" aria-hidden="true">' + (i + 1) + '</span><span class="vr-txt"><strong>' + p[0] + '</strong><span>' + p[1] + '</span></span><span class="vr-voir" aria-hidden="true">&#9654; Voir</span></button></li>'; }).join('');
+    var frise = f.pts.map(function (p, i) { return '<button type="button" class="vf-repere" style="left:' + Math.round(i * 100 / f.pts.length + 4) + '%"><span aria-hidden="true">' + (i + 1) + '</span></button>'; }).join('');
+    var z = document.getElementById('mqFilm');
+    z.className = 'vm mq-n' + (etat.filmOuvert ? ' ouvert' : '');
+    z.innerHTML = '<button type="button" class="vm-bouton" id="mqFilmBtn" aria-expanded="' + etat.filmOuvert + '"><span class="vm-icone" aria-hidden="true">&#9654;</span><span class="vm-texte"><strong>' + (etat.filmOuvert ? 'Fermer la vidéo' : t[0]) + '</strong></span>' + (etat.filmOuvert ? '' : '<span class="vm-duree">' + t[1] + '</span>') + '<span class="vm-chevron" aria-hidden="true">&#9662;</span></button>' +
+      (etat.filmOuvert ? '<div class="vp-lecteur"><div class="mq-ecran">Le film s’afficherait ici, avec ses sous-titres.<br>' + f.sous + '</div><div class="vf" role="group" aria-label="Les passages de la vidéo"><div class="vf-ligne"><span class="vf-avance"></span>' + frise + '</div></div>' +
+        '<details class="vp-resume" open><summary><span>Cliquez ici pour lire l’essentiel de cette vidéo</span> <span class="vp-resume-etat"><span class="vr-lire">Lire</span><span class="vr-reduire">Réduire</span><span class="vp-resume-fleche" aria-hidden="true"></span></span></summary><div class="vp-resume-corps"><div class="vr-essentiel"><small>L’essentiel en une phrase</small><p>' + f.ess + '</p></div><h3 class="vr-titre">' + f.pts.length + ' points à retenir</h3><ol class="vr-liste">' + pts + '</ol><p class="vr-aide">Touchez un point : la vidéo démarre à ce passage et son texte s’écrit juste sous la vidéo.</p></div></details></div>' : '');
+    document.getElementById('mqFilmBtn').onclick = function () { etat.filmOuvert = !etat.filmOuvert; dessinerFilm(); };
+  }
+  function dessiner() {
+    document.getElementById('mqPartie').innerHTML = PARTIES[etat.partie]();
+    var T = { appli: ['bi-stars', 'Nouveautés de l’application', 'bleu'], regles: ['bi-journal-text', 'Droits et règles : ce qui change', 'jaune'], chiffres: ['bi-bar-chart', 'Chiffres : ce qui bouge', 'turquoise'], corriges: ['bi-check2-circle', 'Problèmes corrigés', 'vert'] };
+    document.querySelectorAll('#mqEntrees [data-partie]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-partie') === etat.partie)); });
+    var th = document.getElementById('mqTitreEntree'), t = T[etat.partie];
+    th.hidden = !t; if (t) { th.className = 'nv-titre-entree nv-entree--' + t[2]; th.innerHTML = '<i class="bi ' + t[0] + '" aria-hidden="true"></i>' + t[1]; }
+    document.querySelectorAll('.mq-bandeau [data-partie]').forEach(function (b) { b.classList.toggle('actif', b.getAttribute('data-partie') === etat.partie); });
+    cadre.querySelectorAll('[data-partie]').forEach(function (b) { b.onclick = function () { etat.partie = b.getAttribute('data-partie'); etat.filmOuvert = false; dessiner(); }; });
+    dessinerFilm();
+  }
+  document.querySelectorAll('.mq-bandeau [data-partie]').forEach(function (b) { b.onclick = function () { etat.partie = b.getAttribute('data-partie'); etat.filmOuvert = false; dessiner(); }; });
+  document.querySelectorAll('[data-ecran]').forEach(function (b) {
+    b.onclick = function () { etat.ecran = b.getAttribute('data-ecran'); cadre.classList.toggle('mq-tel', etat.ecran === 'tel'); document.querySelectorAll('[data-ecran]').forEach(function (x) { x.classList.toggle('actif', x === b); }); };
+  });
+  document.querySelectorAll('[data-fond]').forEach(function (b) {
+    b.onclick = function () { document.documentElement.setAttribute('data-theme', b.getAttribute('data-fond') === 'sombre' ? 'sombre' : 'clair'); document.querySelectorAll('[data-fond]').forEach(function (x) { x.classList.toggle('actif', x === b); }); };
+  });
+  document.querySelectorAll('[data-titre]').forEach(function (b) {
+    b.onclick = function () { var v = b.getAttribute('data-titre'); if (v === 'couleur') { document.documentElement.removeAttribute('data-mqtitre'); } else { document.documentElement.setAttribute('data-mqtitre', v); } document.querySelectorAll('[data-titre]').forEach(function (x) { x.classList.toggle('actif', x === b); }); };
+  });
+  document.querySelectorAll('[data-dalt]').forEach(function (b) {
+    b.onclick = function () { if (b.getAttribute('data-dalt') === '1') { document.documentElement.setAttribute('data-daltonien', '1'); } else { document.documentElement.removeAttribute('data-daltonien'); } document.querySelectorAll('[data-dalt]').forEach(function (x) { x.classList.toggle('actif', x === b); }); };
+  });
+  dessiner();
+})();
+</script>
+</body>
+</html>

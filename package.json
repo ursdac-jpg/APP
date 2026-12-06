@@ -6,6 +6,7 @@
     "telephone": "node scripts/rendu/balayageTelephone.js",
     "telephone:parcours": "node scripts/rendu/balayageTelephoneParcours.js",
     "telephone:modules": "node scripts/rendu/balayageTelephoneModules.js",
+    "telephone:affichage": "node scripts/rendu/balayageTelephoneAffichage.js",
     "recette:rapide": "node scripts/recette/lancerRecette.js --rapide",
     "recette:complete": "node scripts/recette/lancerRecette.js",
     "recette:moteurs": "node scripts/recette/lancerRecette.js --rapide --moteur firefox && node scripts/recette/lancerRecette.js --rapide --moteur webkit",

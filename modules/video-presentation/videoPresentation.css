@@ -60,6 +60,8 @@
 .vm-chevron { flex: 0 0 auto; transition: transform 0.2s; color: var(--accent-texte, var(--accent)); }
 .vm.ouvert .vm-chevron { transform: rotate(180deg); }
 .vm .vp-lecteur video { max-width: 100%; }
+/* Film en hauteur (version téléphone d'un film, clé « -tel ») : l'image est plus haute que large, elle garde ses proportions et ne dépasse pas l'écran. */
+.vp-lecteur--tel video, .vm .vp-lecteur--tel video { aspect-ratio: 780 / 1656; width: auto; max-width: 100%; height: auto; max-height: 82vh; max-height: 82dvh; min-height: 0; margin: 0 auto; display: block; }
 @media (prefers-reduced-motion: reduce) { .vm-bouton, .vm-chevron { transition: none; } }
 
 /* Écran tactile (25/11/2026, audit téléphone) : la ligne de vidéo se touche sur 44 px au moins. */
@@ -102,11 +104,10 @@
 .vf-ligne::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--border); }
 .vf-avance { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--accent); width: 0; pointer-events: none; }
 .vf-repere { position: absolute; top: 50%; width: 2.2rem; height: 2.2rem; margin: -1.1rem 0 0 -1.1rem; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer; font: inherit; font-weight: 800; font-size: .92rem; color: var(--accent-texte, var(--accent)); background: var(--bg-card); border: 2px solid var(--accent); transition: transform .12s, background .15s; }
-.vf-deux { height: 4.6rem; }
-.vf-deux::before, .vf-deux .vf-avance { top: 1.3rem; margin-top: -3px; }
-.vf-deux .vf-repere { top: 1.3rem; }
-.vf-deux .vf-repere.vf-bas { top: 3.4rem; }
-.vf-repere:hover { transform: scale(1.12); background: var(--accent-bg-subtle); }
+/* Survol (souris) ou doigt posé dessus (classe .vf-survol, voir le JS) : le numéro grandit nettement, passe par-dessus ses voisins et prend la couleur pleine. Décision Denis 04/12/2026. */
+.vf-repere:hover, .vf-repere.vf-survol { transform: scale(1.45); z-index: 5; background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+.vf-repere.en-cours:hover, .vf-repere.en-cours.vf-survol { box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 6px var(--accent), 0 4px 12px rgba(0, 0, 0, .35); }
+.vf-ligne { touch-action: none; }   /* le doigt qui glisse d'un numéro à l'autre ne fait pas défiler la page */
 .vf-repere:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .vf-repere.en-cours { background: var(--accent); color: #fff; }
 /* Ce passage, en clair : juste sous la frise, le texte que dit la voix, pour qui ne peut pas mettre le son. */
@@ -118,5 +119,22 @@
 .vr-passage-x { position: absolute; top: .35rem; right: .45rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text-strong); cursor: pointer; font: inherit; }
 .vr-passage-x:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .vr-aide { font-size: .82rem; color: var(--text-muted); margin: .6rem 0 0; }
-@media (max-width: 480px) { .vr-voir { display: none; } .vf { padding: 0 1.1rem; } .vf-repere { width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; } }
+@media (max-width: 480px) { .vr-voir { display: none; } .vf { padding: 0 1.1rem; } }
+/* Téléphone : les numéros restent alignés sur la ligne, un peu plus petits ; serrés, ils se chevauchent, et celui que le doigt touche passe devant et grandit (glissé d'un numéro à l'autre). */
+@media (max-width: 480px) { .vf-repere { width: 1.9rem; height: 1.9rem; margin: -.95rem 0 0 -.95rem; font-size: .8rem; } }
 @media (prefers-reduced-motion: reduce) { .vp-resume-fleche, .vr-point, .vf-repere { transition: none; } }
+
+/* Extrait d'un film : barre de lecture qui ne parle que de CE passage (« 8 s sur 15 s »), jamais de la durée du film entier (remarque de Denis, 05/12/2026). */
+.vx .vp-lecteur video { cursor: pointer; }
+.vx-barre { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.45rem; text-align: left; }
+.vx-lecture { flex: 0 0 auto; min-height: 44px; min-width: 7.2rem; padding: 0.35rem 0.9rem; font: inherit; font-weight: 700; color: #fff; background: var(--accent-solide, var(--accent)); border: 2px solid var(--accent-solide, var(--accent)); border-radius: 10px; cursor: pointer; }
+.vx-lecture:hover { filter: brightness(1.08); }
+.vx-lecture:focus-visible, .vx-progres:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vx-progres { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; cursor: pointer; accent-color: var(--accent-solide, var(--accent)); background: transparent; }
+.vx-temps { flex: 0 0 auto; font-size: 0.9rem; font-weight: 600; color: var(--text-strong); white-space: nowrap; }
+@media (max-width: 480px) { .vx-barre { flex-wrap: wrap; } .vx-progres { order: 3; flex: 1 1 100%; } .vx-temps { margin-left: auto; } }
+
+/* Rappel « Le son est coupé » dans chaque film (consigne 718, 06/12/2026) : visible seulement quand le son des films est coupé (attribut data-son-coupe sur la page). */
+.rappel-son { display: none; align-items: center; gap: .6rem; flex-wrap: wrap; border: 2px solid var(--warning-border); background: var(--warning-bg-subtle); color: var(--text-strong); border-radius: 10px; padding: .4rem .7rem; margin: 0 0 .5rem; font-weight: 700; }
+html[data-son-coupe="1"] .rappel-son { display: flex; }
+.rappel-son-bouton { min-height: 44px; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: 10px; padding: .2rem .8rem; font-weight: 800; cursor: pointer; }

@@ -71,10 +71,10 @@ test('petits passages : chaque vidéo de la table est posée quelque part dans l
   Object.keys(VIDEOS_GESTES).forEach((id) => assert.ok(sources.indexOf("'" + id + "'") !== -1, 'vidéo jamais posée : ' + id));
 });
 
-test('index.html : les zones des deux panneaux existent (affichage, aide)', () => {
+test('index.html : la zone du panneau d’affichage existe (le panneau d’aide a été supprimé, 05/12/2026)', () => {
   const html = fs.readFileSync(path.join(RACINE, 'index.html'), 'utf8');
   assert.match(html, /id="zoneVideoAffichage"/);
-  assert.match(html, /id="zoneVideoAide"/);
+  assert.ok(!/id="panneauAide"/.test(html), 'l’ancien panneau d’aide ne doit plus exister');
 });
 
 test('fenêtre de collage : la vidéo de l’assistant ne s’affiche que pour ChatGPT ou Perplexity, quand l’assistant est ouvert', () => {
@@ -84,4 +84,40 @@ test('fenêtre de collage : la vidéo de l’assistant ne s’affiche que pour C
   assert.equal(modeleFenetreCollage({ etat: 'ouvert', nomAssistant: 'Gemini' }).videoAssistant, '');
   assert.equal(modeleFenetreCollage({ etat: 'pret', nomAssistant: 'ChatGPT' }).videoAssistant, '');
   assert.ok(VIDEOS_GESTES['chatgpt-demande'] && VIDEOS_GESTES['perplexity-demande']);
+});
+
+test("un extrait de film n'utilise pas les commandes du navigateur (elles montreraient la durée du film entier) : barre propre « x s sur N s »", () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'modules', 'video-presentation', 'videoPresentation.js'), 'utf8');
+  const debut = src.indexOf('function basculerExtraitVideo'), fin = src.indexOf('function brancherVideoGestePanneau');
+  assert.ok(debut > 0 && fin > debut);
+  const corps = src.slice(debut, fin);
+  assert.ok(!/setAttribute\('controls'/.test(corps), "l'extrait ne doit pas afficher les commandes du navigateur");
+  assert.ok(corps.includes("vx-barre") && corps.includes("' s sur '"), 'la barre propre à la partie est absente');
+});
+
+test("rappels vidéo par carte des réglages du CV : chaque carte posée renvoie à son passage du film « Voir les réglages du CV »", () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'modules', 'cv-pdf-html', 'cvPdfCartesMaquette.js'), 'utf8');
+  const { bornesExtrait } = require('../modules/video-presentation/videoPresentation.js');
+  const m = /var _MEP_RAPPEL_FILM = \{([^}]*)\}/.exec(src);
+  assert.ok(m, 'table des rappels introuvable');
+  const paires = [...m[1].matchAll(/(c\w+): '([^']+)'/g)];
+  assert.equal(paires.length, 9);
+  paires.forEach(([, id, cle]) => {
+    assert.ok(bornesExtrait('reglages-cv', cle), 'passage inconnu dans le film : ' + cle);
+    assert.ok(src.includes("_mepRappelFilmMq('" + id + "')"), 'la carte ' + id + " n'affiche pas son rappel");
+  });
+});
+
+test('la durée affichée d’un film de module est sa durée réelle, jamais « 1 min » pour tous (consigne 717 a)', () => {
+  const V = require('../modules/video-presentation/videoPresentation.js');
+  assert.strictEqual(V.dureeEnTexte(0), '1 min', 'durée inconnue : comme avant');
+  assert.strictEqual(V.dureeEnTexte(undefined), '1 min');
+  assert.strictEqual(V.dureeEnTexte(24.4), '24 s');
+  assert.strictEqual(V.dureeEnTexte(58.6), '59 s');
+  assert.strictEqual(V.dureeEnTexte(60), '1 min');
+  assert.strictEqual(V.dureeEnTexte(72), '1 min 12 s');
+  assert.strictEqual(V.dureeEnTexte(276.5), '4 min 37 s');
+  const R = require('../data/resumesVideos.js').RESUMES_VIDEOS;
+  assert.ok(/4 min 37 s/.test(V.htmlVideoPresentation('introduction')), 'la vidéo de l’application dit sa vraie durée');
+  assert.strictEqual(V.dureeDuFilm('introduction'), V.dureeEnTexte(R.introduction.duree));
 });

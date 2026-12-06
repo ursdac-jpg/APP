@@ -31,8 +31,10 @@
   <link rel="stylesheet" href="modules/carnet/carnet.css">
   <link rel="stylesheet" href="modules/astuce-dictee/astuceDictee.css">
   <link rel="stylesheet" href="modules/message-affichage/messageAffichage.css">
+  <link rel="stylesheet" href="modules/panneau-affichage/panneauAffichage.css">
   <!-- Vidéos de présentation des modules (lot E, consigne 178) : un seul bouton-ligne avec vignette, le lecteur se déplie au clic. -->
   <link rel="stylesheet" href="modules/video-presentation/videoPresentation.css">
+  <link rel="stylesheet" href="modules/aide-fenetre/aideFenetre.css">
   <link rel="stylesheet" href="modules/bien-utiliser-ia/bienUtiliserIa.css">
   <!-- Module « Lexique » — voir modules/lexique/ARCHITECTURE_TECHNIQUE.md. Cible ses
        écrans via [id^="lexique"], jamais les classes Bootstrap génériques globalement. -->
@@ -64,76 +66,124 @@
        (jamais régénéré par le rendu JS des pages), pour rester visible
        quel que soit l'écran affiché. Câblé une seule fois au chargement
        (voir app.js, initPreferencesAffichage()). -->
-  <button type="button" id="btnPreferencesAffichage" aria-label="Préférences d'affichage" title="Préférences d'affichage"><i class="bi bi-gear" aria-hidden="true"></i></button>
+  <button type="button" id="btnPreferencesAffichage" aria-label="Mes réglages" title="Mes réglages"><i class="bi bi-gear" aria-hidden="true"></i></button>
   <div id="panneauPreferencesAffichage" hidden>
-    <h6><i class="bi bi-gear"></i> Affichage</h6>
-    <div id="zoneVideoAffichage"></div>
-    <!-- TACHE (retour utilisateur : "Thème/Mode daltonien/Confort de
-         lecture toujours visibles, les 3 autres moins importantes dans un
-         accordéon chacune, pour ne pas noyer les 3 premières") : ces 3
-         restent des <div> simples (toujours visibles), regroupees en
-         premier -- Couleur d'accent/Taille du texte/Police suivent, dans
-         leur propre <details> repliable (voir plus bas). -->
-    <div class="pref-affichage-groupe">
-      <span class="pref-affichage-label">Thème</span>
-      <button type="button" data-pref-theme="clair">Clair</button>
-      <button type="button" data-pref-theme="sombre">Sombre</button>
+    <!-- Panneau « Mon affichage » (04/12/2026, variante A choisie par Denis, maquette docs/MAQUETTE_PANNEAU_AFFICHAGE_2026-12-04.html) :
+         tous les réglages sont visibles, dans l'ordre voulu par Denis, chacun avec son explication et son illustration. Les attributs data-pref-*
+         sont les mêmes qu'avant : appliquerPreferencesAffichage() (js/app.js) reste la source unique. Style : modules/panneau-affichage/panneauAffichage.css. -->
+    <div class="aff-tete">
+      <h6><i class="bi bi-gear" aria-hidden="true"></i> Mes réglages</h6>
+      <button type="button" class="aff-fermer" id="affFermer"><i class="bi bi-x-lg" aria-hidden="true"></i> Fermer</button>
     </div>
-    <div class="pref-affichage-groupe">
-      <span class="pref-affichage-label">Mode daltonien</span>
-      <button type="button" data-pref-daltonien="0">Désactivé</button>
-      <button type="button" data-pref-daltonien="1">Activé</button>
+    <div class="aff-corps" id="affCorps">
+      <!-- « Le son des films » (consigne 718, 06/12/2026) : en haut, d'un autre dessin que les tuiles ; un seul réglage pour tous les films (modules/video-presentation/sonFilms.js). -->
+      <div class="son-bloc" id="sonBloc">
+        <h3><i class="bi bi-volume-up-fill" id="sonIcone" aria-hidden="true"></i> Le son des films</h3>
+        <p class="aff-aide">Ce réglage s’applique à <strong>tous les films</strong> de l’application. Si vous coupez le son ici, il est coupé partout.</p>
+        <div class="son-rang">
+          <button type="button" class="son-btn" id="sonBtn" aria-pressed="false"><i class="bi bi-volume-mute-fill" aria-hidden="true"></i> <span id="sonBtnTxt">Couper le son</span></button>
+          <label class="son-volume" id="sonVolume"><span>Volume</span><input type="range" min="5" max="100" step="5" value="100" id="sonRange" aria-label="Volume des films"></label>
+        </div>
+        <div class="son-etat" id="sonEtat" role="status">Le son est activé (volume 100 sur 100).</div>
+        <p class="son-iphone" id="sonIphone" hidden>Sur cet appareil, le volume se règle avec les boutons du téléphone. Ici, vous pouvez seulement couper ou remettre le son.</p>
+      </div>
+      <h2 class="aff-titre-partie"><i class="bi bi-brightness-high" aria-hidden="true"></i> Mon affichage</h2>
+      <div id="zoneVideoAffichage"></div>
+      <div class="aff-apercu" aria-hidden="true">
+        <span class="aff-apercu-etiquette">Exemple : il change quand vous choisissez un réglage</span>
+        <div class="aff-apercu-carte">
+          <i class="bi bi-folder2-open aff-apercu-icone" aria-hidden="true"></i>
+          <span class="aff-apercu-contenu"><strong class="aff-apercu-titre">Mes documents</strong><span class="aff-apercu-texte">Le point de départ pour votre CV et votre lettre.</span></span>
+        </div>
+      </div>
+      <section class="aff-section" aria-labelledby="affT1">
+      <h3 id="affT1">Fond de l’écran</h3>
+      <p class="aff-aide">Clair ou sombre. Le sombre est plus doux pour les yeux le soir.</p>
+      <div class="aff-tuiles aff-tuiles-2" role="group" aria-labelledby="affT1">
+        <button type="button" class="aff-tuile" data-pref-theme="clair"><span class="aff-image" aria-hidden="true"><span class="aff-mini aff-mini-clair"><i></i><i></i></span></span><span class="aff-nom">Clair</span></button>
+        <button type="button" class="aff-tuile" data-pref-theme="sombre"><span class="aff-image" aria-hidden="true"><span class="aff-mini aff-mini-sombre"><i></i><i></i></span></span><span class="aff-nom">Sombre</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT2">
+      <h3 id="affT2">Confort de lecture</h3>
+      <p class="aff-aide">Lettres plus larges et plus espacées, pour fatiguer moins les yeux. Ce réglage remplace la police choisie plus bas.</p>
+      <div class="aff-tuiles aff-tuiles-2" role="group" aria-labelledby="affT2">
+        <button type="button" class="aff-tuile" data-pref-confort="0"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-size:1.3rem">Aa</span></span><span class="aff-nom">Désactivé</span></button>
+        <button type="button" class="aff-tuile" data-pref-confort="1"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-family:Verdana,Geneva,sans-serif;letter-spacing:.12em;font-size:1.3rem">A a</span></span><span class="aff-nom">Activé</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT3">
+      <h3 id="affT3">Mode daltonien</h3>
+      <p class="aff-aide">Adapte les couleurs pour qu’elles restent faciles à distinguer les unes des autres.</p>
+      <div class="aff-tuiles aff-tuiles-2" role="group" aria-labelledby="affT3">
+        <button type="button" class="aff-tuile" data-pref-daltonien="0"><span class="aff-image" aria-hidden="true"><span class="aff-pastille" style="background:#15803d"></span></span><span class="aff-nom">Désactivé</span></button>
+        <button type="button" class="aff-tuile" data-pref-daltonien="1"><span class="aff-image" aria-hidden="true"><span class="aff-pastille" style="background:#0072b2"></span></span><span class="aff-nom">Activé</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT4">
+      <h3 id="affT4">Taille du texte</h3>
+      <p class="aff-aide">Pour lire sans plisser les yeux. Tout le texte de l’application grandit.</p>
+      <div class="aff-tuiles" role="group" aria-labelledby="affT4">
+        <button type="button" class="aff-tuile" data-pref-taille="normal"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-size:1rem">Aa</span></span><span class="aff-nom">Normal</span></button>
+        <button type="button" class="aff-tuile" data-pref-taille="grand"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-size:1.3rem">Aa</span></span><span class="aff-nom">Grand</span></button>
+        <button type="button" class="aff-tuile" data-pref-taille="tres-grand"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-size:1.65rem">Aa</span></span><span class="aff-nom">Très grand</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT8">
+      <h3 id="affT8">Espace entre les lignes</h3>
+      <p class="aff-aide">Pour aérer les paragraphes : plus d’espace entre deux lignes de texte.</p>
+      <div class="aff-tuiles" role="group" aria-labelledby="affT8">
+        <button type="button" class="aff-tuile" data-pref-interligne="normal"><span class="aff-image" aria-hidden="true"><span class="aff-lignes aff-lignes-n"><i></i><i></i><i></i></span></span><span class="aff-nom">Normal</span></button>
+        <button type="button" class="aff-tuile" data-pref-interligne="aere"><span class="aff-image" aria-hidden="true"><span class="aff-lignes aff-lignes-a"><i></i><i></i><i></i></span></span><span class="aff-nom">Aéré</span></button>
+        <button type="button" class="aff-tuile" data-pref-interligne="tres-aere"><span class="aff-image" aria-hidden="true"><span class="aff-lignes aff-lignes-t"><i></i><i></i><i></i></span></span><span class="aff-nom">Très aéré</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT5">
+      <h3 id="affT5">Couleur des boutons</h3>
+      <p class="aff-aide">La couleur des boutons et des titres. Choisissez celle qui vous plaît.</p>
+      <div class="aff-tuiles" role="group" aria-labelledby="affT5">
+        <button type="button" class="aff-tuile" data-pref-accent="bleu"><span class="aff-image" aria-hidden="true"><span class="aff-pastille aff-pastille-accent"></span></span><span class="aff-nom">Bleu</span></button>
+        <button type="button" class="aff-tuile" data-pref-accent="orange"><span class="aff-image" aria-hidden="true"><span class="aff-pastille aff-pastille-accent"></span></span><span class="aff-nom">Orange</span></button>
+        <button type="button" class="aff-tuile" data-pref-accent="vert"><span class="aff-image" aria-hidden="true"><span class="aff-pastille aff-pastille-accent"></span></span><span class="aff-nom">Vert</span></button>
+        <button type="button" class="aff-tuile" data-pref-accent="violet"><span class="aff-image" aria-hidden="true"><span class="aff-pastille aff-pastille-accent"></span></span><span class="aff-nom">Violet</span></button>
+        <button type="button" class="aff-tuile" data-pref-accent="turquoise"><span class="aff-image" aria-hidden="true"><span class="aff-pastille aff-pastille-accent"></span></span><span class="aff-nom">Turquoise</span></button>
+        <button type="button" class="aff-tuile" data-pref-accent="framboise"><span class="aff-image" aria-hidden="true"><span class="aff-pastille aff-pastille-accent"></span></span><span class="aff-nom">Framboise</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT6">
+      <h3 id="affT6">Police (forme des lettres)</h3>
+      <p class="aff-aide">Choisissez la forme de lettres que vous lisez le plus facilement.</p>
+      <p class="aff-note" id="affPoliceNote" hidden>Le confort de lecture est activé : il impose déjà sa police. Désactivez-le pour choisir une police ici.</p>
+      <div class="aff-tuiles" role="group" aria-labelledby="affT6">
+        <button type="button" class="aff-tuile" data-pref-police="defaut"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-family:'Segoe UI',Roboto,system-ui,sans-serif;font-size:1.3rem">Aa</span></span><span class="aff-nom">Standard</span></button>
+        <button type="button" class="aff-tuile" data-pref-police="arial"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-family:Arial,Helvetica,sans-serif;font-size:1.3rem">Aa</span></span><span class="aff-nom">Arial</span></button>
+        <button type="button" class="aff-tuile" data-pref-police="times"><span class="aff-image" aria-hidden="true"><span class="aff-aa" style="font-family:'Times New Roman',Times,serif;font-size:1.3rem">Aa</span></span><span class="aff-nom">Times</span></button>
+      </div>
+      </section>
+      <section class="aff-section" aria-labelledby="affT9">
+      <h3 id="affT9">Mouvements à l’écran</h3>
+      <p class="aff-aide">Les petits mouvements (halos qui pulsent, défilement doux) s’arrêtent. Utile si cela vous gêne ou vous fatigue.</p>
+      <div class="aff-tuiles aff-tuiles-2" role="group" aria-labelledby="affT9">
+        <button type="button" class="aff-tuile" data-pref-animations="normales"><span class="aff-image" aria-hidden="true"><span class="aff-mouv aff-mouv-n"><i></i></span></span><span class="aff-nom">Normaux</span></button>
+        <button type="button" class="aff-tuile" data-pref-animations="reduites"><span class="aff-image" aria-hidden="true"><span class="aff-mouv aff-mouv-r"><i></i></span></span><span class="aff-nom">Réduits</span></button>
+      </div>
+      </section>
+      <section class="aff-section aff-cartes" aria-labelledby="affT7">
+      <h3 id="affT7">Cartes de l’accueil</h3>
+      <p class="aff-aide">Les grands rectangles de l’accueil : grands, plus courts, ou réduits au titre (la description s’ouvre alors avec le petit « i »).</p>
+      <div class="aff-tuiles" role="group" aria-labelledby="affT7">
+        <button type="button" class="aff-tuile" data-pref-cartes="normal"><span class="aff-image" aria-hidden="true"><span class="aff-schema aff-schema-n"><i></i><i></i><i></i><i></i></span></span><span class="aff-nom">Grandes</span></button>
+        <button type="button" class="aff-tuile" data-pref-cartes="compact"><span class="aff-image" aria-hidden="true"><span class="aff-schema aff-schema-c"><i></i><i></i><i></i><i></i></span></span><span class="aff-nom">Courtes</span></button>
+        <button type="button" class="aff-tuile" data-pref-cartes="tres-compact"><span class="aff-image" aria-hidden="true"><span class="aff-schema aff-schema-t"><i></i><i></i><i></i><i></i></span></span><span class="aff-nom">Titres seuls</span></button>
+      </div>
+      </section>
+      <div class="aff-signaler"><button type="button" data-signaler-probleme="1" class="w-100"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Signaler un problème</button></div>
     </div>
-    <!-- Cartes de l'accueil (consignes 336 a 338) : reglage facultatif pour les ecrans de moins de 1700 px de large. Defaut = normales. -->
-    <!-- Confort de lecture AVANT les cartes de l'accueil (retour Denis, 21/11/2026). -->
-    <div class="pref-affichage-groupe">
-      <span class="pref-affichage-label">Confort de lecture</span>
-      <button type="button" data-pref-confort="0">Désactivé</button>
-      <button type="button" data-pref-confort="1">Activé</button>
+    <div class="aff-pied">
+      <p class="aff-raz-message" id="affRazMessage" role="status" hidden><span>Réglages remis comme au départ.</span> <button type="button" class="aff-fermer" id="affRazAnnuler">Annuler</button></p>
+      <button type="button" class="aff-termine" id="affTermine">Terminé</button>
+      <button type="button" class="aff-raz" id="affRaz">Tout remettre comme au départ</button>
     </div>
-    <details class="pref-affichage-groupe pref-cartes-accueil">
-      <summary class="pref-affichage-label">Cartes de l’accueil</summary>
-      <div class="pref-affichage-details-corps">
-        <button type="button" data-pref-cartes="normal">Normales</button>
-        <button type="button" data-pref-cartes="compact">Compactes</button>
-        <button type="button" data-pref-cartes="tres-compact">Très compactes</button>
-        <small class="d-block text-muted mt-1">Utile sur les écrans moyens et petits.</small>
-      </div>
-    </details>
-    <!-- TACHE (retour utilisateur, meme demande que ci-dessus) : <details>/
-         <summary> natifs (deja utilises ailleurs dans l'appli pour ce
-         meme besoin, voir js/app.js panneau Projet XXL) -- repliees par
-         defaut (pas d'attribut "open"), aucun JS supplementaire requis
-         pour deplier/replier. -->
-    <details class="pref-affichage-groupe">
-      <summary class="pref-affichage-label">Couleur d'accent</summary>
-      <div class="pref-affichage-details-corps">
-        <button type="button" data-pref-accent="bleu">Bleu</button>
-        <button type="button" data-pref-accent="orange">Orange</button>
-        <button type="button" data-pref-accent="vert">Vert</button>
-        <button type="button" data-pref-accent="violet">Violet</button>
-        <button type="button" data-pref-accent="turquoise">Turquoise</button>
-        <button type="button" data-pref-accent="framboise">Framboise</button>
-      </div>
-    </details>
-    <details class="pref-affichage-groupe">
-      <summary class="pref-affichage-label">Taille du texte</summary>
-      <div class="pref-affichage-details-corps">
-        <button type="button" data-pref-taille="normal">Normal</button>
-        <button type="button" data-pref-taille="grand">Grand</button>
-        <button type="button" data-pref-taille="tres-grand">Très grand</button>
-      </div>
-    </details>
-    <details class="pref-affichage-groupe">
-      <summary class="pref-affichage-label">Police</summary>
-      <div class="pref-affichage-details-corps">
-        <button type="button" data-pref-police="defaut">Défaut</button>
-        <button type="button" data-pref-police="arial">Arial</button>
-        <button type="button" data-pref-police="times">Times New Roman</button>
-      </div>
-    </details>
-    <!-- Signalement d'un problème (26/10/2026) : accessible depuis toutes les pages, par ce panneau de la roue. -->
-    <div class="pref-affichage-groupe"><button type="button" data-signaler-probleme="1" class="w-100"><i class="bi bi-exclamation-triangle"></i> Signaler un problème</button></div>
   </div>
 
   <!-- TACHE (retour utilisateur : "je veux ce bouton toujours visible peu
@@ -209,14 +259,6 @@
   <!-- Introduction (02/11/2026, modules/introduction) : bouton rectangulaire tout à droite de la ligne du haut, visible sur toutes les pages une fois le module ouvert (caché sinon). -->
   <button type="button" id="btnIntroduction" hidden aria-label="Introduction : présentation de l’application" title="Introduction"><i class="bi bi-compass" aria-hidden="true"></i> Introduction</button>
   <button type="button" id="flecheIntroduction" class="fleche-bouton fleche-bouton--droite" aria-label="Cacher Introduction" title="Cacher Introduction" aria-expanded="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-  <div id="panneauAide" hidden>
-    <h6><i class="bi bi-lightbulb"></i> Besoin d'aide ?</h6>
-    <p class="small text-muted mb-2">Comprendre à quoi sert chaque outil de cette page.</p>
-    <div id="zoneVideoAide"></div>
-    <button type="button" id="btnAideExplicationRapide" class="btn btn-sm btn-outline-secondary w-100 mb-2"><i class="bi bi-card-text"></i> Explication rapide</button>
-    <button type="button" id="btnAideVisiteGuidee" class="btn btn-sm btn-outline-secondary w-100"><i class="bi bi-map"></i> Visite guidée</button>
-  </div>
-
   <!-- Module « Repères » — voir docs/CHANTIER_JOURNAL_DE_PARCOURS.md.
        Coquille vide et masquée, sur le même principe que #app : un
        simple point d'ancrage, jamais de contenu ni de comportement
@@ -658,6 +700,7 @@
   <script src="modules/ce-qui-compte/ecrans.js" charset="UTF-8"></script>
   <script src="modules/ce-qui-compte/papierEcrans.js" charset="UTF-8"></script>
   <!-- « Mon plan » (consignes 608 à 619) : page partagée, ouverte depuis « Ce qui compte pour moi » et « Ma synthèse ». Ouverte au public le 26/11/2026 (MPL_OUVERT). -->
+  <script src="modules/session-dates/datesModules.js" charset="UTF-8"></script>
   <script src="modules/mon-plan/logique.js" charset="UTF-8"></script>
   <script src="modules/mon-plan/document.js" charset="UTF-8"></script>
   <script src="modules/mon-plan/index.js" charset="UTF-8"></script>
@@ -720,9 +763,19 @@
   <!-- Astuce de dictée selon l'appareil (brique commune, consigne 85) ; avant js/app.js et les modules. -->
   <script src="modules/astuce-dictee/astuceDictee.js" charset="UTF-8"></script>
   <script src="modules/message-affichage/messageAffichage.js" charset="UTF-8"></script>
+  <!-- Panneau « Mon affichage » (04/12/2026) : « Tout remettre comme au départ », Terminé, flèche de retour en haut ; avant js/app.js (initPreferencesAffichage). -->
+  <!-- Focus gardé dans une fenêtre (brique commune, 05/12/2026) : focusGarderDans(), appelée par le panneau « Mon affichage » ; avant lui. -->
+  <script src="modules/focus-garde/index.js" charset="UTF-8"></script>
+  <script src="modules/panneau-affichage/panneauAffichage.js" charset="UTF-8"></script>
   <!-- Vidéos de présentation (brique commune, lot E) : htmlVideoPresentation(), appelée par les pages de présentation ; avant js/app.js. -->
   <script src="data/resumesVideos.js" charset="UTF-8"></script>
+  <script src="modules/video-presentation/sonFilms.js" charset="UTF-8"></script>
   <script src="modules/video-presentation/videoPresentation.js" charset="UTF-8"></script>
+  <!-- Table « page vers film » de l'ampoule d'aide (lot 2a du chantier de la fenêtre unique de l'aide) : filmDeLaPage(route), htmlFilmDeLaPage(route). -->
+  <script src="modules/video-presentation/filmsParPage.js" charset="UTF-8"></script>
+  <!-- Fenêtre unique de l'aide (ampoule), lot 2b : afOuvrirAide(). Avant js/app.js (qui l'appelle au clic sur l'ampoule). -->
+  <script src="modules/aide-fenetre/avancement.js" charset="UTF-8"></script>
+  <script src="modules/aide-fenetre/aideFenetre.js" charset="UTF-8"></script>
   <!-- Repère de temps à trois niveaux (consignes 605 à 607) : niveaux + htmlRepereTempsModule / htmlRepereTempsChemin ; avant js/app.js et les modules. -->
   <script src="data/tempsModules.js" charset="UTF-8"></script>
   <!-- Nouveautés : données, logique pure, interface ; avant js/app.js (route 'nouveautes'). -->

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : l'aide derrière l'ampoule, une seule fenêtre</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/video-presentation/videoPresentation.css">
+<style>
+  /* MAQUETTE du 04/12/2026 (version 2, après les retours de Denis) : le bouton Aide (ampoule) devient une fenêtre unique.
+     Ordre : le film à part, puis un court texte, puis trois portes. La porte « mot » ouvre directement le Lexique.
+     Elle reprend les feuilles de style réelles de l'application (clair et sombre, couleur d'accent, bouton de film .vp-bouton, flèche .fleche-remonter).
+     Seules les règles .a3-* sont nouvelles. Rien de permanent à l'écran : tout s'ouvre au clic sur l'ampoule. */
+  body { background: var(--bg-page); color: var(--text-strong); font-family: var(--police-app); margin: 0; padding: 1rem; }
+  .a3-barre { max-width: 980px; margin: 0 auto .8rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .a3-barre .a3-groupe { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
+  .a3-barre .a3-etiq { font-size: .85rem; color: var(--text-muted); margin-right: .15rem; }
+  .a3-barre button, .a3-notes-ouvrir { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .35rem .8rem; font-size: .9rem; }
+  .a3-barre button[aria-pressed="true"] { background: var(--accent-solide); color: #fff; border-color: var(--accent-solide); }
+  .a3-barre button:focus-visible, .a3-notes-ouvrir:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Notes de la maquette (refermables) */
+  .a3-notes { max-width: 980px; margin: 0 auto .8rem; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 1rem; padding: .9rem 1.1rem; font-size: .9rem; position: relative; }
+  .a3-notes[hidden] { display: none; }
+  .a3-notes h2 { font-size: 1rem; margin: 0 2.4rem .5rem 0; }
+  .a3-notes table { width: 100%; border-collapse: collapse; }
+  .a3-notes th, .a3-notes td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-top: 1px solid var(--border); }
+  .a3-notes th { font-size: .8rem; color: var(--text-muted); border-top: 0; }
+  .a3-etat { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+  .a3-etat.existe { background: var(--accent-bg-subtle); color: var(--accent-texte, var(--accent)); }
+  .a3-etat.simple { background: var(--bg-subtle); color: var(--text-strong); border: 1px solid var(--border-strong); }
+  .a3-etat.reserve { background: var(--warning-bg-subtle); color: var(--warning-strong); }
+  .a3-notes-croix { position: absolute; top: .6rem; right: .7rem; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 50%; width: 2.1rem; height: 2.1rem; }
+  .a3-notes-ouvrir { display: block; margin: 0 auto .8rem; }
+  .a3-notes-ouvrir[hidden] { display: none; }
+
+  /* L'écran simulé : l'application derrière la fenêtre */
+  .a3-fond { display: flex; justify-content: center; padding-bottom: 2rem; }
+  .a3-ecran { position: relative; width: 100%; max-width: 980px; height: 680px; border: 1px solid var(--border-strong); border-radius: 1rem; overflow: hidden; background: var(--bg-page); }
+  .a3-fond.tel .a3-ecran { max-width: 375px; height: 720px; }
+  .a3-haut { display: flex; align-items: center; gap: .4rem; padding: .6rem .7rem; }
+  .a3-rond { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; padding: 0; }
+  button.a3-rond { cursor: pointer; }
+  button.a3-rond:hover { background: var(--bg-hover); }
+  button.a3-rond:focus-visible, .a3-intro-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .a3-intro-btn { margin-left: auto; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte, var(--accent)); border-radius: .6rem; padding: .35rem .8rem; font-weight: 700; font-size: .9rem; }
+  .a3-fond.tel .a3-intro-btn span { display: none; }
+  .a3-page { padding: .5rem 1.2rem 1rem; overflow: hidden; height: calc(100% - 4rem); }
+  .a3-page h1 { font-size: 1.5rem; font-weight: 800; margin: .3rem 0 .2rem; text-align: center; }
+  .a3-page .a3-sous { text-align: center; color: var(--text-muted); margin: 0 0 .8rem; }
+  .a3-bloc { border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: .9rem; padding: .7rem .9rem; margin-bottom: .7rem; }
+  .a3-bloc h3 { font-size: 1rem; margin: 0 0 .3rem; font-weight: 800; }
+  .a3-bloc p { margin: 0; color: var(--text-muted); font-size: .92rem; }
+  .a3-bouton { display: inline-block; border: 1px solid var(--accent-solide); background: var(--accent-solide); color: #fff; border-radius: .6rem; padding: .4rem .9rem; font-size: .9rem; }
+  .a3-bouton.clair { background: var(--bg-card); color: var(--text-strong); border-color: var(--border-strong); }
+  .a3-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .a3-fond.tel .a3-grille { grid-template-columns: 1fr 1fr; }
+  .a3-barre-bas { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: .6rem; padding: .6rem; background: var(--bg-card); border-top: 1px solid var(--border); }
+  .a3-cv { display: flex; gap: .7rem; }
+  .a3-cv-feuille { flex: 1.3; height: 230px; border: 1px solid var(--border-strong); background: #fff; border-radius: .4rem; display: flex; overflow: hidden; }
+  .a3-cv-col { width: 34%; background: var(--accent-solide); }
+  .a3-cv-lignes { flex: 1; padding: .6rem; }
+  .a3-cv-lignes i { display: block; height: 8px; background: #d9dee8; border-radius: 4px; margin-bottom: 8px; }
+  .a3-cv-reglages { flex: 1; display: flex; flex-direction: column; gap: .5rem; }
+  .a3-fond.tel .a3-cv { flex-direction: column; }
+  .a3-fond.tel .a3-cv-feuille { height: 130px; flex: none; }
+
+  /* Le Lexique simulé (la porte « mot » l'ouvre directement) */
+  .a3-lexique { position: absolute; inset: 0; z-index: 15; background: var(--bg-page); display: none; flex-direction: column; }
+  .a3-lexique.ouvert { display: flex; }
+  .a3-lexique .a3-page { height: auto; flex: 1; overflow-y: auto; }
+
+  /* La fenêtre d'aide */
+  .a3-couche { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: .8rem; background: rgba(11,26,51,.55); }
+  .a3-couche.ouverte { display: flex; }
+  .a3-boite { position: relative; width: 100%; max-width: 760px; max-height: 100%; display: flex; }
+  .a3-fenetre { background: var(--bg-card); border-radius: 1.4rem; width: 100%; max-height: 100%; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.3); display: flex; flex-direction: column; }
+  [data-theme="sombre"] .a3-fenetre { color-scheme: dark; }
+  .a3-entete { position: sticky; top: 0; z-index: 3; background: var(--bg-card); padding: 1.1rem 1.3rem .7rem; border-bottom: 1px solid var(--border); }
+  .a3-titre-ligne { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+  .a3-titre { font-size: 1.25rem; font-weight: 800; margin: 0; }
+  .a3-titre i { color: var(--accent); }
+  .a3-ou { margin: .25rem 0 0; color: var(--text-muted); font-size: .95rem; }
+  .a3-ou strong { color: var(--text-strong); }
+  .a3-croix { border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 50%; width: 2.2rem; height: 2.2rem; color: var(--text-strong); flex: 0 0 auto; }
+  .a3-croix:focus-visible, .a3-porte:focus-visible, .a3-retour:focus-visible, .a3-pied button:focus-visible, .a3-grand:focus-visible, .a3-montrer:focus-visible, .a3-film-choix button:focus-visible, .a3-lien:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .a3-corps { padding: 1rem 1.3rem 1.1rem; }
+  .a3-boite .fleche-remonter { position: absolute; right: 1rem; bottom: 4.6rem; z-index: 5; width: 46px; height: 46px; font-size: 1.3rem; }
+
+  /* 1. Le film, à part, tout en haut (même bouton que dans les modules) */
+  .a3-corps .vp { margin: 0 0 .9rem; }
+  .a3-corps .vp-lecteur video { min-height: 0; max-height: 280px; aspect-ratio: 16 / 9; width: 100%; }
+  .a3-film-choix { display: flex; flex-wrap: wrap; gap: .45rem; margin: .6rem 0 0; justify-content: center; }
+  .a3-film-choix button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 999px; padding: .3rem .8rem; font-size: .9rem; }
+  .a3-film-choix button[aria-pressed="true"] { background: var(--accent-solide); color: #fff; border-color: var(--accent-solide); }
+  .a3-vignette-video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+  /* 2. Le court texte */
+  .a3-resume { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 .8rem .8rem 0; padding: .7rem 1rem; margin-bottom: 1rem; }
+  .a3-resume h3 { margin: 0 0 .2rem; font-size: 1rem; font-weight: 800; }
+  .a3-resume p { margin: 0; color: var(--text-strong); font-size: .97rem; }
+  .a3-resume p + p { margin-top: .3rem; color: var(--text-muted); font-size: .9rem; }
+
+  /* 3. Les trois portes */
+  .a3-portes-titre { margin: 0 0 .5rem; font-size: .92rem; color: var(--text-muted); }
+  .a3-portes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+  .a3-fond.tel .a3-portes { grid-template-columns: 1fr; }
+  .a3-porte { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 1rem; padding: .85rem .9rem; cursor: pointer; font: inherit; }
+  .a3-fond.tel .a3-porte { flex-direction: row; align-items: center; gap: .8rem; }
+  .a3-porte:hover { border-color: var(--accent); background: var(--bg-hover); }
+  .a3-porte .a3-pastille { width: 2.7rem; height: 2.7rem; font-size: 1.35rem; }
+  .a3-porte strong { display: block; font-size: 1rem; }
+  .a3-porte .a3-det { display: block; font-size: .87rem; color: var(--text-muted); }
+  .a3-porte .a3-ext { margin-top: auto; font-size: .8rem; font-weight: 600; color: var(--accent-texte, var(--accent)); }
+  .a3-pastille { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--accent-bg-subtle); display: flex; align-items: center; justify-content: center; }
+  .a3-pastille i { color: var(--accent); }
+
+  /* Vue d'une porte */
+  .a3-retour { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .3rem .8rem; font-size: .9rem; margin-bottom: .8rem; }
+  .a3-vue-titre { font-size: 1.1rem; font-weight: 800; margin: 0 0 .7rem; display: flex; align-items: center; gap: .6rem; }
+
+  /* « Me montrer, pas à pas » : deux choix nettement séparés */
+  .a3-choix2 { display: grid; grid-template-columns: 1fr 1.35fr; gap: .9rem; align-items: start; }
+  .a3-fond.tel .a3-choix2 { grid-template-columns: 1fr; }
+  .a3-opt { border: 2px solid var(--border-strong); border-radius: 1rem; overflow: hidden; background: var(--bg-card); }
+  .a3-opt-tete { padding: .6rem .9rem; border-bottom: 2px solid var(--border-strong); }
+  .a3-opt-tete small { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; opacity: .85; }
+  .a3-opt-tete strong { display: block; font-size: 1.02rem; }
+  .a3-opt.tout { border-color: var(--accent-solide); }
+  .a3-opt.tout .a3-opt-tete { background: var(--accent-solide); color: #fff; border-bottom-color: var(--accent-solide); }
+  .a3-opt.un .a3-opt-tete { background: var(--accent-bg-subtle); }
+  .a3-opt-corps { padding: .8rem .9rem .9rem; }
+  .a3-opt-corps > p { margin: 0 0 .6rem; font-size: .93rem; color: var(--text-muted); }
+  .a3-etapes { list-style: none; margin: 0 0 .8rem; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+  .a3-etapes li { display: flex; align-items: center; gap: .55rem; font-size: .92rem; }
+  .a3-num { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent-solide); color: #fff; font-weight: 700; font-size: .85rem; flex: 0 0 auto; }
+  .a3-grand { width: 100%; text-align: center; border: 0; background: var(--accent-solide); color: #fff; border-radius: .8rem; padding: .65rem 1rem; font-weight: 700; font-size: 1rem; }
+  .a3-ligne { display: flex; align-items: center; gap: .7rem; padding: .6rem 0; border-top: 1px solid var(--border); }
+  .a3-ligne:first-of-type { border-top: 0; padding-top: 0; }
+  .a3-ligne .a3-txt { flex: 1 1 auto; }
+  .a3-ligne strong { display: block; font-size: .97rem; }
+  .a3-ligne p { margin: .1rem 0 0; font-size: .86rem; color: var(--text-muted); }
+  .a3-ligne .a3-pastille { width: 2.2rem; height: 2.2rem; }
+  .a3-montrer { flex: 0 0 auto; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte, var(--accent)); border-radius: .6rem; padding: .3rem .7rem; font-size: .88rem; font-weight: 600; }
+  .a3-montrer:hover { background: var(--accent-solide); color: #fff; }
+  .a3-fond.tel .a3-ligne { flex-wrap: wrap; }
+
+  /* Lire l'essentiel */
+  .a3-essentiel h4 { font-size: 1rem; font-weight: 800; margin: .9rem 0 .25rem; }
+  .a3-essentiel h4:first-child { margin-top: 0; }
+  .a3-essentiel p, .a3-essentiel li { color: var(--text-muted); font-size: .95rem; }
+  .a3-essentiel ul { padding-left: 1.2rem; margin: 0; }
+  .a3-calme { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 .7rem .7rem 0; padding: .6rem .9rem; margin-top: .9rem; }
+  .a3-calme p { margin: 0; color: var(--text-strong); }
+  .a3-plan-acc { display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 .7rem; }
+  .a3-plan-acc button { display: inline-flex; align-items: center; gap: .4rem; border: 2px solid var(--accent); background: var(--bg-card); border-radius: 999px; padding: .3rem .8rem .3rem .35rem; font-weight: 600; color: var(--text-strong); }
+  /* Où j'en suis (visible seulement si un profil a été importé et reconnu) */
+  .a3-porte-large { width: 100%; flex-direction: row; align-items: center; gap: .8rem; margin-bottom: .9rem; border-color: var(--accent-solide); background: var(--accent-bg-subtle); }
+  .a3-porte-large .a3-ext { margin: 0 0 0 auto; white-space: nowrap; }
+  .a3-fond.tel .a3-porte-large { flex-wrap: wrap; }
+  .a3-fond.tel .a3-porte-large .a3-ext { margin-left: 3.5rem; }
+  .a3-av-intro { margin: 0 0 .7rem; color: var(--text-muted); font-size: .95rem; }
+  .a3-av-total { display: flex; align-items: center; gap: .7rem; border: 2px solid var(--accent-solide); border-radius: 1rem; padding: .7rem .9rem; margin-bottom: .8rem; background: var(--bg-card); }
+  .a3-av-total strong { font-size: 1.05rem; }
+  .a3-av-total small { display: block; color: var(--text-muted); font-size: .85rem; }
+  .a3-av-liste { display: flex; flex-direction: column; gap: .6rem; }
+  .a3-av-mod { border: 2px solid var(--border-strong); border-radius: 1rem; background: var(--bg-card); padding: .7rem .9rem; display: flex; align-items: center; gap: .8rem; }
+  .a3-av-mod .a3-pastille { width: 2.4rem; height: 2.4rem; }
+  .a3-av-corps { flex: 1 1 auto; min-width: 0; }
+  .a3-av-corps strong { display: block; font-size: 1rem; }
+  .a3-av-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-top: .2rem; font-size: .86rem; color: var(--text-muted); }
+  .a3-av-etat { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; color: var(--text-strong); }
+  .a3-av-etat i { color: var(--accent); }
+  .a3-av-pas { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .a3-av-pas i { width: 1.1rem; height: .5rem; border-radius: 3px; border: 1px solid var(--accent-solide); background: transparent; display: block; }
+  .a3-av-pas i.f { background: var(--accent-solide); }
+  .a3-av-aller { flex: 0 0 auto; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte, var(--accent)); border-radius: .6rem; padding: .3rem .7rem; font-size: .88rem; font-weight: 600; }
+  .a3-av-aller:hover { background: var(--accent-solide); color: #fff; }
+  .a3-av-aller:focus-visible, .a3-av-autres:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .a3-fond.tel .a3-av-mod { flex-wrap: wrap; }
+  .a3-av-autres { margin: .8rem 0 0; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .8rem; padding: .5rem .9rem; font-weight: 600; width: 100%; }
+  .a3-av-autres:hover { border-color: var(--accent); }
+  .a3-av-vide { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--text-muted); font-size: .92rem; }
+  .a3-lien { display: flex; width: 100%; align-items: center; gap: .8rem; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); color: inherit; font: inherit; padding: .65rem .9rem; cursor: pointer; }
+  .a3-lien:hover { background: var(--bg-hover); }
+  .a3-lien strong { display: block; }
+  .a3-lien small { color: var(--text-muted); }
+
+  /* Pied : toujours le même */
+  .a3-pied { margin-top: auto; border-top: 1px solid var(--border); padding: .7rem 1.3rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; background: var(--bg-card); position: sticky; bottom: 0; }
+  .a3-pied button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .35rem .8rem; font-size: .9rem; }
+  .a3-pied button i { color: var(--accent); margin-right: .3rem; }
+  .a3-pied .a3-fermer { margin-left: auto; }
+
+  /* Visite guidée : halo, bulle */
+  .a3-voile { position: absolute; inset: 0; z-index: 30; display: none; }
+  .a3-voile.ouvert { display: block; }
+  .a3-spot { position: absolute; border: 3px solid var(--accent); border-radius: .8rem; box-shadow: 0 0 0 9999px rgba(11,26,51,.55); pointer-events: none; transition: all .25s; }
+  .a3-bulle { position: absolute; width: min(330px, calc(100% - 24px)); background: var(--bg-card); border-radius: 1rem; box-shadow: 0 10px 40px rgba(0,0,0,.35); padding: .9rem 1rem; }
+  .a3-bulle .a3-compteur { font-size: .8rem; font-weight: 700; color: var(--text-muted); }
+  .a3-bulle h6 { margin: .2rem 0 .3rem; font-size: 1rem; font-weight: 800; }
+  .a3-bulle p { font-size: .92rem; margin: 0 0 .7rem; color: var(--text-strong); }
+  .a3-bulle .a3-actions { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
+  .a3-bulle button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .3rem .8rem; font-size: .9rem; }
+  .a3-bulle button.primaire { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; }
+  .a3-bulle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .a3-bulle .a3-touches { font-size: .78rem; color: var(--text-muted); margin: .5rem 0 0; }
+
+  .a3-toast { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 40; background: var(--text-strong); color: var(--bg-card); padding: .5rem .9rem; border-radius: .7rem; font-size: .9rem; max-width: 90%; display: none; text-align: center; }
+  .a3-toast.visible { display: block; }
+  .a3-invite { text-align: center; color: var(--text-muted); margin: 1rem 0 0; font-size: .95rem; }
+  .a3-invite i { color: var(--accent); }
+  .a3-champ { width: 100%; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .8rem; padding: .6rem .9rem; font: inherit; }
+  .a3-champ:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="a3-barre" role="toolbar" aria-label="Réglages de la maquette">
+  <div class="a3-groupe"><span class="a3-etiq">Page d'exemple :</span>
+    <button type="button" data-page="accueil" aria-pressed="true">Accueil</button>
+    <button type="button" data-page="qfq" aria-pressed="false">Qui fait quoi</button>
+    <button type="button" data-page="docs" aria-pressed="false">Vos documents</button>
+    <button type="button" data-page="plan" aria-pressed="false">Une page sans film</button>
+  </div>
+  <div class="a3-groupe"><span class="a3-etiq">Profil importé :</span>
+    <button type="button" data-profil="oui" aria-pressed="true">Oui, reconnu</button>
+    <button type="button" data-profil="non" aria-pressed="false">Non (première visite)</button>
+  </div>
+  <div class="a3-groupe"><span class="a3-etiq">Thème :</span>
+    <button type="button" data-theme-choix="clair" aria-pressed="true">Clair</button>
+    <button type="button" data-theme-choix="sombre" aria-pressed="false">Sombre</button>
+  </div>
+  <div class="a3-groupe"><span class="a3-etiq">Écran :</span>
+    <button type="button" data-appareil="ordi" aria-pressed="true">Ordinateur</button>
+    <button type="button" data-appareil="tel" aria-pressed="false">Téléphone</button>
+  </div>
+</div>
+
+<section class="a3-notes" id="a3Notes" aria-labelledby="a3NotesTitre">
+  <button type="button" class="a3-notes-croix" id="a3NotesCroix" aria-label="Fermer ces notes"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  <h2 id="a3NotesTitre">Comment lire cette maquette</h2>
+  <p class="mb-2">Cliquez sur l'<strong>ampoule</strong> (deuxième rond en haut à gauche de l'écran simulé). Rien d'autre n'est affiché en permanence : tout l'aide vit derrière ce bouton. Les boutons de la fenêtre sont tous actifs ; ceux qui ouvriraient une autre page de l'application affichent un petit message.</p>
+  <table>
+    <tr><th>Ce que vous voyez</th><th>Dans le code aujourd'hui</th><th>Verdict</th></tr>
+    <tr><td>Une seule fenêtre derrière l'ampoule, à la place du petit panneau à deux boutons</td><td>La fenêtre ERIP existe déjà (même mécanisme que la fenêtre de l'accueil)</td><td><span class="a3-etat existe">À reprendre</span></td></tr>
+    <tr><td>Le film en haut, à part, avec le bouton à vignette des modules</td><td>Bouton, lecteur et 46 films existent ; une table « page vers film » est à écrire (une ligne par page). Les petits films sans vignette prendraient leur première image</td><td><span class="a3-etat reserve">Avec réserve</span></td></tr>
+    <tr><td>Le court texte « À quoi sert cette page »</td><td>Une phrase par page, tirée des textes d'aide existants ; à relire page par page</td><td><span class="a3-etat simple">Simple</span></td></tr>
+    <tr><td>« Me montrer, pas à pas » : deux choix nettement séparés (visite complète, ou un seul élément)</td><td>La visite existe (à réparer : clavier, étape unique, étapes manquantes) ; « Me le montrer » réutilise le halo avec une seule étape</td><td><span class="a3-etat simple">Simple</span></td></tr>
+    <tr><td>« Lire l'essentiel » : ce qu'on peut faire ici, et « Si vous êtes bloqué(e) »</td><td>Textes existants ; le bloc rassurant est un court texte commun</td><td><span class="a3-etat simple">Simple</span></td></tr>
+    <tr><td>« Un mot que je ne comprends pas » ouvre directement le Lexique (deuxième entrée dans le Lexique)</td><td>L'ouverture existe (<code>lexiqueOuvrirRecherche</code>). Point à régler : aujourd'hui « Retour » dans le Lexique ramène à l'accueil, pas à la page d'où l'on vient ; la maquette montre le retour à la bonne page</td><td><span class="a3-etat reserve">Avec réserve</span></td></tr>
+    <tr><td>La flèche ronde pour remonter dans la fenêtre</td><td>La flèche « Remonter » commune existe mais ne remonte que la page, pas une fenêtre : à étendre (brique partagée, vérifier tout le dépôt)</td><td><span class="a3-etat reserve">Avec réserve</span></td></tr>
+    <tr><td>« Où j'en suis » : une porte de plus, qui n'apparaît que si un profil a été importé et reconnu ; elle liste les modules commencés, l'étape (« 3 sur 5 ») et la date (réglage « Profil importé » dans la barre du haut pour voir avec ou sans)</td><td>Le fichier de session garde déjà l'état de 14 modules et de « Vos documents » : savoir « commencé » ou « gardé » est faisable. Mais <strong>aucune date n'est enregistrée aujourd'hui</strong>, et l'étape « x sur y » n'est gardée que pour « Vos documents » : à ajouter module par module. Une ancienne disquette afficherait « date non connue »</td><td><span class="a3-etat reserve">Avec réserve</span></td></tr>
+    <tr><td>Pied : Signaler un problème, Revoir l'introduction</td><td>Boutons existants, rappelés ici</td><td><span class="a3-etat existe">À reprendre</span></td></tr>
+  </table>
+  <p class="mt-2 mb-0">La couleur d'accent suit le choix de la personne (bleu par défaut). Aucun fond vert imposé, aucun panneau qui reste ouvert.</p>
+</section>
+<button type="button" class="a3-notes-ouvrir" id="a3NotesOuvrir" hidden><i class="bi bi-info-circle" aria-hidden="true"></i> Rouvrir les notes</button>
+
+<div class="a3-fond" id="a3Fond">
+  <div class="a3-ecran" id="a3Ecran">
+    <div class="a3-haut">
+      <button type="button" class="a3-rond" title="Préférences d'affichage" aria-label="Préférences d'affichage" data-inerte="Dans l'application : ouvre les préférences d'affichage."><i class="bi bi-gear" aria-hidden="true"></i></button>
+      <button type="button" class="a3-rond" id="a3Ampoule" title="Aide sur cette page" aria-label="Aide sur cette page" aria-haspopup="dialog" aria-expanded="false"><i class="bi bi-lightbulb" aria-hidden="true"></i></button>
+      <button type="button" class="a3-rond" title="Sauvegarder ma session" aria-label="Sauvegarder ma session" data-inerte="Dans l'application : ouvre la sauvegarde de la session."><i class="bi bi-floppy" aria-hidden="true"></i></button>
+      <button type="button" class="a3-rond" title="Nouveautés" aria-label="Nouveautés" data-inerte="Dans l'application : ouvre les Nouveautés."><i class="bi bi-megaphone" aria-hidden="true"></i></button>
+      <button type="button" class="a3-intro-btn" id="a3IntroBtn" data-inerte="Dans l'application : ouvre l'Introduction."><i class="bi bi-compass" aria-hidden="true"></i> <span>Introduction</span></button>
+    </div>
+    <div class="a3-page" id="a3Page"></div>
+
+    <div class="a3-lexique" id="a3Lexique">
+      <div class="a3-haut"><button type="button" class="a3-rond" data-inerte="Dans l'application : ouvre les préférences d'affichage."><i class="bi bi-gear" aria-hidden="true"></i></button></div>
+      <div class="a3-page">
+        <h1>Lexique</h1><p class="a3-sous">Les mots de l'emploi, expliqués simplement.</p>
+        <label for="a3LexChamp" class="visually-hidden">Chercher un mot</label>
+        <input type="search" id="a3LexChamp" class="a3-champ" placeholder="Chercher un mot, par exemple « CCAS »" autocomplete="off">
+        <div class="a3-bloc mt-3" id="a3LexRes" aria-live="polite" style="padding:0"></div>
+      </div>
+      <div class="a3-barre-bas" style="position:static"><button type="button" class="a3-bouton clair" id="a3LexRetour"></button><span class="a3-bouton clair" data-inerte-s>Accueil</span></div>
+    </div>
+
+    <div class="a3-couche" id="a3Couche">
+      <div class="a3-boite">
+        <div class="a3-fenetre" id="a3Fenetre" role="dialog" aria-modal="true" aria-labelledby="a3FenTitre"></div>
+        <button type="button" class="fleche-remonter" id="a3Remonter" hidden aria-label="Remonter en haut de l’aide" title="Remonter en haut de l’aide"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="a3-voile" id="a3Voile"><div class="a3-spot" id="a3Spot"></div><div class="a3-bulle" id="a3Bulle" role="dialog" aria-live="polite" aria-labelledby="a3BulleTitre"></div></div>
+    <div class="a3-toast" id="a3Toast" role="status"></div>
+  </div>
+</div>
+<p class="a3-invite"><i class="bi bi-lightbulb" aria-hidden="true"></i> Cliquez sur l'ampoule pour ouvrir l'aide.</p>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var etat = { page: 'accueil', vue: 'choix', film: 0, filmOuvert: false, ouverte: false, profil: true, autres: false };
+
+  // Exemple de ce que la porte « Où j'en suis » montrerait pour une personne qui a importé sa disquette.
+  // etat : 'fini' | 'cours' | 'garde' | 'non'. pas : [fait, total] ou null. date : jj/mm/aaaa ou null (ancienne disquette).
+  var AVANCEMENT = [
+    { nom: 'Vos documents (CV)', icone: 'bi-file-earmark-text', etat: 'cours', detail: 'Mise en page à régler, puis fichier à récupérer', pas: [5, 6], date: '03/12/2026' },
+    { nom: 'Mon plan', icone: 'bi-signpost-split', etat: 'fini', detail: 'Plan d’action écrit', pas: [4, 4], date: '02/12/2026' },
+    { nom: 'Mes compétences', icone: 'bi-tools', etat: 'cours', detail: 'Missions choisies, compétences à relire', pas: [2, 4], date: '01/12/2026' },
+    { nom: 'Explorer les métiers', icone: 'bi-binoculars', etat: 'garde', detail: '2 métiers gardés', pas: null, date: '30/11/2026' },
+    { nom: 'Ce qui compte pour moi', icone: 'bi-compass', etat: 'garde', detail: '3 cartes gardées', pas: null, date: '28/11/2026' },
+    { nom: 'Candidature express', icone: 'bi-lightning-charge', etat: 'cours', detail: 'Offre déposée, lettre à faire', pas: [2, 3], date: null },
+    { nom: 'Un CV, plusieurs métiers', icone: 'bi-files', etat: 'non' },
+    { nom: 'Comparer mes pistes', icone: 'bi-layout-split', etat: 'non' },
+    { nom: 'Analyser ma candidature', icone: 'bi-clipboard-check', etat: 'non' },
+    { nom: 'Regard extérieur', icone: 'bi-eye', etat: 'non' },
+    { nom: 'Cohérence de mes documents', icone: 'bi-link-45deg', etat: 'non' },
+    { nom: 'Modèles de CV gardés', icone: 'bi-bookmark', etat: 'non' }
+  ];
+  var LIBELLE_ETAT = { fini: ['bi-check-circle', 'Terminé'], cours: ['bi-hourglass-split', 'En cours'], garde: ['bi-bookmark-check', 'Gardé'] };
+
+  // Mots du Lexique pour la recherche simulée (dans l'application : le vrai Lexique, avec ses fiches).
+  var LEXIQUE = ['Département', 'Commune', 'Structure d’accompagnement', 'CCAS', 'Employeur', 'Candidature spontanée', 'Modèle de CV', 'Mise en page', 'Colonne', 'Format du CV', 'Plan d’action', 'Étape suivante', 'ATS', 'BMO'];
+
+  var PAGES = {
+    accueil: {
+      nom: 'La page d’accueil',
+      ecran: '<h1>Par où voulez-vous commencer ?</h1><p class="a3-sous">Choisissez votre point de départ.</p>' +
+        '<div class="a3-bloc" id="e-recherche"><h3><i class="bi bi-search"></i> Rechercher</h3><p>Un métier, un domaine, une compétence...</p></div>' +
+        '<div class="a3-grille" id="e-cartes"><div class="a3-bloc"><h3>Mes documents</h3></div><div class="a3-bloc"><h3>Me préparer</h3></div><div class="a3-bloc"><h3>Boîte à outils</h3></div></div>',
+      elements: [
+        { id: 'e-recherche', icone: 'bi-search', titre: 'La recherche', texte: 'Tapez un métier, un domaine ou une compétence : vous arrivez à la fiche.' },
+        { id: 'e-cartes', icone: 'bi-grid', titre: 'Les six cartes', texte: 'Chaque carte ouvre ses outils. Vous choisissez l’ordre.' },
+        { id: 'a3Ampoule', icone: 'bi-lightbulb', titre: 'L’aide (l’ampoule)', texte: 'Ce bouton, sur toutes les pages : il ouvre cette fenêtre.' },
+        { id: 'a3IntroBtn', icone: 'bi-compass', titre: 'Introduction', texte: 'Une présentation de l’application en quelques mots et en images.' }
+      ],
+      films: [{ titre: 'Voir la vidéo de présentation', sous: 'En images, avec des sous-titres.', duree: '1 min', fichier: '../videos/modules/introduction.mp4', vignette: '../videos/modules/vignettes/introduction.jpg' }],
+      resume: 'C’est votre page de départ : vous choisissez par où commencer, avec une recherche et six cartes. Il n’y a pas d’ordre à suivre.',
+      faire: ['Chercher un métier directement', 'Ouvrir une carte et choisir un outil', 'Régler l’affichage ou reprendre plus tard avec la disquette'],
+      blocs: ['Les boutons du haut', 'La recherche', 'Les six cartes', 'Le bas de la page']
+    },
+    qfq: {
+      nom: 'Qui fait quoi',
+      ecran: '<h1>Qui fait quoi</h1><p class="a3-sous">Pour vous montrer les bonnes adresses, indiquez dans quel département vous cherchez.</p>' +
+        '<div class="a3-bloc" style="text-align:center"><span class="a3-bouton" id="e-dep">Choisir mon département</span></div>' +
+        '<div style="text-align:center"><span class="a3-bouton clair" id="e-revoir">Revoir la présentation</span></div>' +
+        '<div class="a3-barre-bas" id="e-bas"><span class="a3-bouton clair">← Retour</span><span class="a3-bouton clair">Accueil</span></div>',
+      elements: [
+        { id: 'e-revoir', icone: 'bi-play-circle', titre: 'Revoir la présentation', texte: 'Ramène à la page qui explique à quoi sert Qui fait quoi.' },
+        { id: 'e-dep', icone: 'bi-geo-alt', titre: 'Choisir mon département', texte: 'Votre choix permet de montrer les adresses de chez vous. Vous pourrez en changer.' },
+        { id: 'e-bas', icone: 'bi-arrow-return-left', titre: 'Retour et Accueil', texte: '« Retour » revient à l’écran d’avant, « Accueil » à la page de départ. Rien n’est perdu.' }
+      ],
+      films: [{ titre: 'Voir la vidéo de ce module', sous: 'En images, avec des sous-titres.', duree: '1 min', fichier: '../videos/modules/quifaitquoi.mp4', vignette: '../videos/modules/vignettes/quifaitquoi.jpg' }],
+      resume: 'Qui fait quoi vous aide à savoir à qui vous adresser près de chez vous : des structures et des employeurs, avec leurs coordonnées et la date de vérification.',
+      faire: ['Choisir votre département', 'Chercher par domaine ou par commune', 'Ouvrir la fiche d’une structure']
+    },
+    docs: {
+      nom: 'Vos documents (mise en page du CV)',
+      ecran: '<h1>Vos documents</h1><p class="a3-sous">Réglez la présentation, puis récupérez votre fichier.</p>' +
+        '<div class="a3-cv"><div class="a3-cv-feuille"><div class="a3-cv-col"></div><div class="a3-cv-lignes"><i></i><i></i><i></i><i style="width:60%"></i><i></i><i></i></div></div>' +
+        '<div class="a3-cv-reglages"><span class="a3-bouton clair" id="e-style"><i class="bi bi-dice-5"></i> Style rapide</span><span class="a3-bouton clair" id="e-miseenpage"><i class="bi bi-magic"></i> Mise en page</span><span class="a3-bouton clair" id="e-bords"><i class="bi bi-layout-sidebar"></i> Sens et bord de la colonne</span><span class="a3-bouton" id="e-valider"><i class="bi bi-check-circle"></i> Valider le CV</span></div></div>',
+      elements: [
+        { id: 'e-style', icone: 'bi-dice-5', titre: 'Style rapide', texte: 'Un clic compose un style complet : couleurs, titres, coins, icônes. Votre texte ne change jamais. La flèche ↺ revient au tirage précédent.' },
+        { id: 'e-miseenpage', icone: 'bi-magic', titre: 'Mise en page', texte: 'Ajuste la taille du texte et les espaces pour que le CV tienne sur une page. Rien n’est retiré.' },
+        { id: 'e-bords', icone: 'bi-layout-sidebar', titre: 'Sens et bord de la colonne', texte: 'Pour les modèles à colonne : le côté où elle se place et la forme de son bord (droit, créneaux, timbre-poste...). Votre texte ne bouge pas.' },
+        { id: 'e-valider', icone: 'bi-check-circle', titre: 'Valider le CV', texte: 'Quand le CV vous convient, ce bouton ouvre l’encadré « Exporter » pour récupérer votre fichier.' }
+      ],
+      films: [
+        { titre: 'Voir comment choisir un modèle', sous: '', duree: '24 s', fichier: '../videos/gestes/modele.mp4', vignette: null },
+        { titre: 'Voir comment régler la mise en page', sous: '', duree: '28 s', fichier: '../videos/gestes/mise-en-page.mp4', vignette: null }
+      ],
+      resume: 'Cette page sert à régler la présentation de votre CV, puis à récupérer le fichier. Chaque réglage se voit tout de suite dans l’aperçu, et votre texte ne change jamais.',
+      faire: ['Essayer un style rapide', 'Choisir un modèle, une couleur, le bord de la colonne', 'Valider, puis récupérer le fichier']
+    },
+    plan: {
+      nom: 'Mon plan',
+      ecran: '<h1>Mon plan</h1><p class="a3-sous">Un petit plan d’action, pas à pas.</p>' +
+        '<div class="a3-bloc" id="e-situation"><h3>Votre situation</h3><p>Écrivez en quelques mots où vous en êtes.</p></div>' +
+        '<div style="text-align:center"><span class="a3-bouton" id="e-continuer">Continuer</span></div>',
+      elements: [
+        { id: 'e-situation', icone: 'bi-pencil', titre: 'Votre situation', texte: 'Quelques mots suffisent. Rien n’est envoyé sans votre choix.' },
+        { id: 'e-continuer', icone: 'bi-arrow-right-circle', titre: 'Continuer', texte: 'Passe à l’étape suivante. Vous pouvez revenir en arrière sans rien perdre.' }
+      ],
+      films: [],
+      resume: 'Mon plan vous aide à transformer votre situation en quelques petits pas concrets, à votre rythme.',
+      faire: ['Décrire votre situation', 'Lire les pistes proposées', 'Garder ce qui vous convient']
+    }
+  };
+
+  function P() { return PAGES[etat.page]; }
+  function echap(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toast(m) { var t = $('#a3Toast'); t.textContent = m; t.classList.add('visible'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('visible'); }, 2800); }
+  function rendreEcran() { $('#a3Page').innerHTML = P().ecran; }
+
+  // ---------- Fenêtre ----------
+  function pastille(ic) { return '<span class="a3-pastille"><i class="bi ' + ic + '" aria-hidden="true"></i></span>'; }
+  function entete() {
+    return '<div class="a3-entete"><div class="a3-titre-ligne"><h2 class="a3-titre" id="a3FenTitre"><i class="bi bi-lightbulb" aria-hidden="true"></i> Aide pour cette page</h2>' +
+      '<button type="button" class="a3-croix" data-act="fermer" aria-label="Fermer l’aide"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>' +
+      '<p class="a3-ou">Vous êtes sur : <strong>' + echap(P().nom) + '</strong></p></div>';
+  }
+  function pied() {
+    return '<div class="a3-pied"><button type="button" data-act="signaler"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>Signaler un problème</button>' +
+      '<button type="button" data-act="intro"><i class="bi bi-compass" aria-hidden="true"></i>Revoir l’introduction</button>' +
+      '<button type="button" class="a3-fermer" data-act="fermer">Fermer</button></div>';
+  }
+
+  // 1. Le film, à part : même bouton que dans les modules (vignette, titre, durée, flèche) ; un clic ouvre le lecteur dessous et lance la lecture.
+  function htmlFilm() {
+    var p = P(); if (!p.films.length) { return ''; }
+    var f = p.films[etat.film] || p.films[0];
+    var vign = f.vignette ? '<img src="' + f.vignette + '" alt="">' : '<video class="a3-vignette-video" src="' + f.fichier + '#t=1" preload="metadata" muted tabindex="-1" aria-hidden="true"></video>';
+    var h = '<div class="vp' + (etat.filmOuvert ? ' ouvert' : '') + '" id="a3Vp"><button type="button" class="vp-bouton" data-act="film" aria-expanded="' + etat.filmOuvert + '">' +
+      '<span class="vp-vignette">' + vign + '<span class="vp-icone" aria-hidden="true">&#9654;</span></span>' +
+      '<span class="vp-texte"><strong>' + echap(etat.filmOuvert ? 'Fermer le film' : f.titre) + '</strong>' + (f.sous && !etat.filmOuvert ? '<span>' + echap(f.sous) + '</span>' : '') + '</span>' +
+      (etat.filmOuvert ? '' : '<span class="vp-duree">' + echap(f.duree) + '</span>') + '<span class="vp-chevron" aria-hidden="true">&#9662;</span></button>';
+    if (etat.filmOuvert) {
+      h += '<div class="vp-lecteur"><video controls playsinline preload="metadata" src="' + f.fichier + '" aria-label="' + echap(f.titre) + '"></video>';
+      if (p.films.length > 1) {
+        h += '<div class="a3-film-choix" role="group" aria-label="Choisir un film">' + p.films.map(function (x, i) { return '<button type="button" data-film="' + i + '" aria-pressed="' + (i === etat.film) + '">' + echap(x.titre.replace('Voir comment ', '')) + ' (' + x.duree + ')</button>'; }).join('') + '</div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function vueChoix() {
+    var p = P(), h = htmlFilm();
+    h += '<div class="a3-resume"><h3>À quoi sert cette page</h3><p>' + echap(p.resume) + '</p><p>Rien n’est obligatoire : prenez le temps qu’il vous faut.</p></div>';
+    if (etat.profil) {
+      var n = AVANCEMENT.filter(function (m) { return m.etat !== 'non'; }).length;
+      h += '<p class="a3-portes-titre">Votre profil a été reconnu :</p>' +
+        '<button type="button" class="a3-porte a3-porte-large" data-vue="avance">' + pastille('bi-clipboard-check') +
+        '<span><strong>Où j’en suis</strong><span class="a3-det">Ce que vous avez déjà fait : ' + n + ' modules sur ' + AVANCEMENT.length + ', avec les étapes et les dates.</span></span>' +
+        '<span class="a3-ext">Voir mon avancement</span></button>';
+    }
+    h += '<p class="a3-portes-titre">Pour aller plus loin, choisissez :</p><div class="a3-portes">';
+    h += '<button type="button" class="a3-porte" data-vue="montrer">' + pastille('bi-map') + '<span><strong>Me montrer, pas à pas</strong><span class="a3-det">Sur la vraie page, tout voir ou un seul élément.</span></span></button>';
+    h += '<button type="button" class="a3-porte" data-vue="essentiel">' + pastille('bi-card-text') + '<span><strong>Lire l’essentiel</strong><span class="a3-det">Ce que vous pouvez faire ici.</span></span></button>';
+    h += '<button type="button" class="a3-porte" data-act="lexique">' + pastille('bi-book') + '<span><strong>Un mot que je ne comprends pas</strong><span class="a3-det">Chercher son sens dans le Lexique.</span><span class="a3-ext">Ouvre le Lexique</span></span></button>';
+    return h + '</div>';
+  }
+  function retour(titre, ic) { return '<button type="button" class="a3-retour" data-vue="choix"><i class="bi bi-arrow-left" aria-hidden="true"></i> Revenir aux choix</button><h3 class="a3-vue-titre">' + pastille(ic) + titre + '</h3>'; }
+
+  function vueMontrer() {
+    var p = P(), n = p.elements.length;
+    var h = retour('Me montrer, pas à pas', 'bi-map') + '<div class="a3-choix2">';
+    h += '<section class="a3-opt tout" aria-labelledby="a3OptT"><div class="a3-opt-tete"><small>Choix 1</small><strong id="a3OptT">Tout voir, dans l’ordre</strong></div><div class="a3-opt-corps">' +
+      '<p>Je vous guide du début à la fin, une étape après l’autre. Vous pouvez arrêter quand vous voulez.</p>' +
+      '<ol class="a3-etapes">' + p.elements.map(function (e, i) { return '<li><span class="a3-num">' + (i + 1) + '</span>' + echap(e.titre) + '</li>'; }).join('') + '</ol>' +
+      '<button type="button" class="a3-grand" data-act="visite"><i class="bi bi-play-fill" aria-hidden="true"></i> Commencer la visite (' + n + ' étapes)</button></div></section>';
+    h += '<section class="a3-opt un" aria-labelledby="a3OptU"><div class="a3-opt-tete"><small>Choix 2</small><strong id="a3OptU">Voir un seul élément</strong></div><div class="a3-opt-corps">' +
+      '<p>Choisissez ce qui vous intéresse : la page se met en lumière, puis vous revenez ici.</p>';
+    p.elements.forEach(function (e, i) {
+      h += '<div class="a3-ligne">' + pastille(e.icone) + '<div class="a3-txt"><strong>' + echap(e.titre) + '</strong><p>' + echap(e.texte) + '</p></div>' +
+        '<button type="button" class="a3-montrer" data-montre="' + i + '"><i class="bi bi-eye" aria-hidden="true"></i> Me le montrer</button></div>';
+    });
+    return h + '</div></section></div>';
+  }
+  function ligneModule(m) {
+    var e = LIBELLE_ETAT[m.etat], h = '<div class="a3-av-mod">' + pastille(m.icone) + '<div class="a3-av-corps"><strong>' + echap(m.nom) + '</strong>' +
+      '<div class="a3-av-ligne"><span class="a3-av-etat"><i class="bi ' + e[0] + '" aria-hidden="true"></i>' + e[1] + '</span>';
+    if (m.pas) {
+      var pips = ''; for (var i = 0; i < m.pas[1]; i++) { pips += '<i class="' + (i < m.pas[0] ? 'f' : '') + '"></i>'; }
+      h += '<span>Étape ' + m.pas[0] + ' sur ' + m.pas[1] + ' <span class="a3-av-pas" aria-hidden="true">' + pips + '</span></span>';
+    }
+    h += '<span>' + echap(m.detail) + '</span><span>' + (m.date ? 'Enregistré le ' + m.date : 'Date non connue (ancienne disquette)') + '</span></div></div>' +
+      '<button type="button" class="a3-av-aller" data-aller="' + echap(m.nom) + '"><i class="bi bi-arrow-right-circle" aria-hidden="true"></i> ' + (m.etat === 'cours' ? 'Reprendre' : 'Rouvrir') + '</button></div>';
+    return h;
+  }
+  function vueAvance() {
+    var faits = AVANCEMENT.filter(function (m) { return m.etat !== 'non'; });
+    var autres = AVANCEMENT.filter(function (m) { return m.etat === 'non'; });
+    var h = retour('Où j’en suis', 'bi-clipboard-check');
+    h += '<p class="a3-av-intro">Votre profil a été reconnu. Voici ce qui est déjà gardé. Rien n’est modifié ici : c’est seulement pour vous repérer.</p>';
+    h += '<div class="a3-av-total">' + pastille('bi-list-check') + '<div><strong>' + faits.length + ' modules sur ' + AVANCEMENT.length + ' ont du travail gardé</strong><small>Les plus récents sont en haut.</small></div></div>';
+    h += '<div class="a3-av-liste">' + faits.map(ligneModule).join('') + '</div>';
+    h += '<button type="button" class="a3-av-autres" data-act="autres" aria-expanded="' + etat.autres + '">' + (etat.autres ? 'Cacher les modules pas encore commencés' : 'Voir les ' + autres.length + ' modules pas encore commencés') + '</button>';
+    if (etat.autres) {
+      h += '<ul class="a3-av-vide">' + autres.map(function (m) { return '<li>' + echap(m.nom) + '</li>'; }).join('') + '</ul>';
+    }
+    h += '<div class="a3-calme"><p>Cette liste vient du fichier de votre session, sur cet appareil. Rien n’est envoyé ailleurs. Pensez à sauvegarder votre session pour la retrouver plus tard.</p></div>';
+    return h;
+  }
+  function vueEssentiel() {
+    var p = P(), h = retour('L’essentiel', 'bi-card-text') + '<div class="a3-essentiel">';
+    h += '<h4>Ce que vous pouvez faire ici</h4><ul>' + p.faire.map(function (x) { return '<li>' + echap(x) + '</li>'; }).join('') + '</ul>';
+    if (p.blocs) {
+      h += '<h4>Les quatre blocs de la page</h4><div class="a3-plan-acc">' + p.blocs.map(function (b, i) { return '<button type="button" data-bloc="' + i + '"><span class="a3-num">' + (i + 1) + '</span>' + echap(b) + '</button>'; }).join('') + '</div>' +
+        '<p>Dans l’application, chaque bloc se déplie ici avec ses outils, et un clic sur un outil ouvre le vrai bouton (fenêtre « Explication rapide » validée le 29/10/2026, reprise telle quelle).</p>';
+    }
+    h += '<div class="a3-calme"><p><strong>Si vous êtes bloqué(e) :</strong> rien n’est perdu, vous pouvez revenir en arrière à tout moment. Essayez « Me montrer, pas à pas », ou dites-nous ce qui ne va pas avec « Signaler un problème ».</p></div></div>';
+    return h;
+  }
+
+  function rendreFenetre(garderDefilement) {
+    var c = etat.vue === 'montrer' ? vueMontrer() : (etat.vue === 'essentiel' ? vueEssentiel() : (etat.vue === 'avance' ? vueAvance() : vueChoix()));
+    var f = $('#a3Fenetre'), haut = f.scrollTop;
+    f.innerHTML = entete() + '<div class="a3-corps">' + c + '</div>' + pied();
+    f.scrollTop = garderDefilement ? haut : 0;
+    majRemonter();
+  }
+  function majRemonter() { var f = $('#a3Fenetre'); $('#a3Remonter').hidden = !(f.scrollTop > 140); }
+  function focusVue() {
+    var f = $('#a3Fenetre'), cible = $('.a3-retour', f) || $('.vp-bouton', f) || $('.a3-porte', f) || $('.a3-croix', f);
+    if (cible) { cible.focus({ preventScroll: true }); }
+  }
+  function ouvrir() {
+    arreterVisite(true);
+    etat.vue = 'choix'; etat.film = 0; etat.filmOuvert = false; etat.ouverte = true;
+    rendreFenetre();
+    $('#a3Couche').classList.add('ouverte'); $('#a3Ampoule').setAttribute('aria-expanded', 'true');
+    focusVue();
+  }
+  function fermer(rendreFocus) {
+    etat.ouverte = false; $('#a3Couche').classList.remove('ouverte'); $('#a3Ampoule').setAttribute('aria-expanded', 'false');
+    var v = $('#a3Fenetre video'); if (v) { v.pause(); }
+    etat.filmOuvert = false;
+    if (rendreFocus !== false) { $('#a3Ampoule').focus(); }
+  }
+  function allerVue(v) { etat.vue = v; rendreFenetre(); focusVue(); }
+
+  // ---------- Lexique (simulé) ----------
+  function majLexique(t) {
+    var r = $('#a3LexRes'); t = (t || '').trim().toLowerCase();
+    var liste = LEXIQUE.filter(function (m) { return !t || m.toLowerCase().indexOf(t) !== -1; });
+    r.innerHTML = liste.length ? liste.map(function (m) { return '<button type="button" class="a3-lien" data-fiche="' + echap(m) + '"><span><strong>' + echap(m) + '</strong><small>Voir la fiche</small></span></button>'; }).join('') : '<p class="p-3 mb-0 text-muted">Aucun mot trouvé. Essayez avec moins de lettres.</p>';
+  }
+  function ouvrirLexique() {
+    fermer(false);
+    $('#a3LexRetour').innerHTML = '← Retour à « ' + echap(P().nom) + ' »';
+    $('#a3Lexique').classList.add('ouvert'); $('#a3LexChamp').value = ''; majLexique(''); $('#a3LexChamp').focus({ preventScroll: true });
+  }
+  function fermerLexique() { $('#a3Lexique').classList.remove('ouvert'); $('#a3Ampoule').focus(); }
+
+  // ---------- Visite guidée (bulle) ----------
+  var visite = { liste: [], i: 0, seul: false };
+  function arreterVisite(sansFocus) { $('#a3Voile').classList.remove('ouvert'); visite = { liste: [], i: 0, seul: false }; if (!sansFocus) { $('#a3Ampoule').focus(); } }
+  function lancerVisite(liste, seul) { visite = { liste: liste, i: 0, seul: !!seul }; fermer(false); $('#a3Voile').classList.add('ouvert'); montrerEtape(); }
+  function montrerEtape() {
+    var e = visite.liste[visite.i], ecran = $('#a3Ecran'), cible = document.getElementById(e.id);
+    var rE = ecran.getBoundingClientRect(), r = cible.getBoundingClientRect(), m = 8;
+    var spot = $('#a3Spot');
+    spot.style.top = (r.top - rE.top - m) + 'px'; spot.style.left = (r.left - rE.left - m) + 'px';
+    spot.style.width = (r.width + 2 * m) + 'px'; spot.style.height = (r.height + 2 * m) + 'px';
+    var n = visite.liste.length, dernier = visite.i === n - 1, b = $('#a3Bulle');
+    var h = (n > 1 ? '<div class="a3-compteur">Étape ' + (visite.i + 1) + ' sur ' + n + '</div>' : '') + '<h6 id="a3BulleTitre"><i class="bi ' + e.icone + '" aria-hidden="true"></i> ' + echap(e.titre) + '</h6><p>' + echap(e.texte) + '</p><div class="a3-actions">';
+    if (visite.seul) { h += '<button type="button" data-v="aide">Revenir à l’aide</button><button type="button" class="primaire" data-v="fin">Fermer</button>'; }
+    else {
+      if (visite.i > 0) { h += '<button type="button" data-v="prec">← Précédent</button>'; }
+      h += dernier ? '<button type="button" class="primaire" data-v="fin">Terminer</button>' : '<button type="button" data-v="fin">Arrêter</button><button type="button" class="primaire" data-v="suiv">Suivant →</button>';
+    }
+    h += '</div>' + (n > 1 ? '<p class="a3-touches">Au clavier : flèches gauche et droite, Échap pour arrêter.</p>' : '<p class="a3-touches">Échap pour fermer.</p>');
+    b.innerHTML = h;
+    var hb = b.offsetHeight, hE = rE.height, dessous = r.bottom - rE.top + 16, hautDessus = r.top - rE.top - 16 - hb;
+    var top = (dessous + hb < hE) ? dessous : Math.max(12, hautDessus);
+    b.style.top = Math.min(top, hE - hb - 12) + 'px';
+    b.style.left = Math.max(12, Math.min(r.left - rE.left, rE.width - b.offsetWidth - 12)) + 'px';
+    var f = $('[data-v="suiv"]', b) || $('.primaire', b); if (f) { f.focus(); }
+  }
+
+  // ---------- Événements ----------
+  $('#a3Ampoule').addEventListener('click', function () { if (etat.ouverte) { fermer(); } else { ouvrir(); } });
+  $$('[data-inerte]').forEach(function (b) { b.addEventListener('click', function () { toast(b.getAttribute('data-inerte')); }); });
+  $('#a3Fenetre').addEventListener('scroll', majRemonter, { passive: true });
+  $('#a3Remonter').addEventListener('click', function () {
+    var f = $('#a3Fenetre'), reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    f.scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' });
+    var t = $('#a3FenTitre'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  });
+  $('#a3Fenetre').addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) { return; }
+    if (t.dataset.vue) { allerVue(t.dataset.vue); return; }
+    var a = t.dataset.act;
+    if (a === 'fermer') { fermer(); return; }
+    if (a === 'visite') { lancerVisite(P().elements.slice(), false); return; }
+    if (a === 'lexique') { ouvrirLexique(); return; }
+    if (a === 'autres') { etat.autres = !etat.autres; rendreFenetre(true); var ba = $('#a3Fenetre .a3-av-autres'); if (ba) { ba.focus({ preventScroll: true }); } return; }
+    if (t.dataset.aller) { toast('Dans l’application : ouvre « ' + t.dataset.aller + ' » à l’étape où vous en étiez.'); return; }
+    if (a === 'signaler') { toast('Dans l’application : ouvre le formulaire « Signaler un problème ».'); return; }
+    if (a === 'intro') { toast('Dans l’application : ouvre l’Introduction.'); return; }
+    if (a === 'film') { etat.filmOuvert = !etat.filmOuvert; rendreFenetre(true); var v = $('#a3Fenetre .vp-lecteur video'); if (v) { v.play().catch(function () {}); v.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else { var b = $('#a3Fenetre .vp-bouton'); if (b) { b.focus({ preventScroll: true }); } } return; }
+    if (t.dataset.montre !== undefined) { lancerVisite([P().elements[+t.dataset.montre]], true); return; }
+    if (t.dataset.film !== undefined) { etat.film = +t.dataset.film; rendreFenetre(true); var w = $('#a3Fenetre .vp-lecteur video'); if (w) { w.play().catch(function () {}); } var c = $('.a3-film-choix button[aria-pressed="true"]'); if (c) { c.focus({ preventScroll: true }); } return; }
+    if (t.dataset.bloc !== undefined) { toast('Dans l’application : la page descend jusqu’au bloc « ' + P().blocs[+t.dataset.bloc] + ' ».'); return; }
+  });
+  $('#a3Lexique').addEventListener('click', function (ev) {
+    var t = ev.target.closest('button, [data-inerte-s]'); if (!t) { return; }
+    if (t.id === 'a3LexRetour') { fermerLexique(); return; }
+    if (t.hasAttribute('data-inerte-s')) { toast('Dans l’application : ramène à la page d’accueil.'); return; }
+    if (t.dataset.fiche) { toast('Dans l’application : ouvre la fiche « ' + t.dataset.fiche + ' » du Lexique.'); }
+  });
+  $('#a3LexChamp').addEventListener('input', function (ev) { majLexique(ev.target.value); });
+  $('#a3Bulle').addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) { return; }
+    var v = t.dataset.v;
+    if (v === 'suiv') { visite.i++; montrerEtape(); }
+    else if (v === 'prec') { visite.i--; montrerEtape(); }
+    else if (v === 'fin') { arreterVisite(); }
+    else if (v === 'aide') { arreterVisite(true); ouvrir(); allerVue('montrer'); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if ($('#a3Voile').classList.contains('ouvert')) {
+      if (ev.key === 'Escape') { arreterVisite(); }
+      else if (ev.key === 'ArrowRight' && !visite.seul && visite.i < visite.liste.length - 1) { visite.i++; montrerEtape(); }
+      else if (ev.key === 'ArrowLeft' && !visite.seul && visite.i > 0) { visite.i--; montrerEtape(); }
+      else if (ev.key === 'Tab') { // Tab reste dans la bulle (aujourd'hui : il part sur la page cachée)
+        var bt = $$('button', $('#a3Bulle')); if (!bt.length) { return; }
+        var i = bt.indexOf(document.activeElement); ev.preventDefault();
+        bt[(i + (ev.shiftKey ? -1 : 1) + bt.length) % bt.length].focus();
+      }
+      return;
+    }
+    if ($('#a3Lexique').classList.contains('ouvert') && ev.key === 'Escape') { fermerLexique(); return; }
+    if (!etat.ouverte) { return; }
+    if (ev.key === 'Escape') { fermer(); }
+    else if (ev.key === 'Tab') { // Tab reste dans la fenêtre
+      var els = $$('button, input, video', $('.a3-boite')).filter(function (e) { return !e.disabled && e.offsetParent !== null && e.tabIndex >= 0; });
+      if (!els.length) { return; }
+      var k = els.indexOf(document.activeElement);
+      if (ev.shiftKey && k <= 0) { ev.preventDefault(); els[els.length - 1].focus(); }
+      else if (!ev.shiftKey && k === els.length - 1) { ev.preventDefault(); els[0].focus(); }
+    }
+  });
+
+  // ---------- Barre de la maquette ----------
+  function basculer(sel, attr, valeur, fn) {
+    $$(sel).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === valeur)); });
+    fn(valeur);
+  }
+  $$('[data-page]').forEach(function (b) { b.addEventListener('click', function () {
+    arreterVisite(true); fermer(false); $('#a3Lexique').classList.remove('ouvert');
+    basculer('[data-page]', 'data-page', b.dataset.page, function (v) { etat.page = v; rendreEcran(); });
+  }); });
+  $$('[data-profil]').forEach(function (b) { b.addEventListener('click', function () {
+    basculer('[data-profil]', 'data-profil', b.dataset.profil, function (v) { etat.profil = (v === 'oui'); });
+    if (etat.ouverte) { if (etat.vue === 'avance' && !etat.profil) { etat.vue = 'choix'; } rendreFenetre(true); }
+  }); });
+  $$('[data-theme-choix]').forEach(function (b) { b.addEventListener('click', function () {
+    basculer('[data-theme-choix]', 'data-theme-choix', b.dataset.themeChoix, function (v) { if (v === 'sombre') { document.documentElement.setAttribute('data-theme', 'sombre'); } else { document.documentElement.removeAttribute('data-theme'); } });
+  }); });
+  $$('[data-appareil]').forEach(function (b) { b.addEventListener('click', function () {
+    basculer('[data-appareil]', 'data-appareil', b.dataset.appareil, function (v) { $('#a3Fond').classList.toggle('tel', v === 'tel'); });
+    if (etat.ouverte) { rendreFenetre(true); }
+    if ($('#a3Voile').classList.contains('ouvert')) { montrerEtape(); }
+  }); });
+  $('#a3NotesCroix').addEventListener('click', function () { $('#a3Notes').hidden = true; $('#a3NotesOuvrir').hidden = false; });
+  $('#a3NotesOuvrir').addEventListener('click', function () { $('#a3Notes').hidden = false; $('#a3NotesOuvrir').hidden = true; });
+
+  rendreEcran();
+})();
+</script>
+</body>
+</html>

@@ -21,8 +21,28 @@ const CURSEUR = () => {
   }, true);
 };
 
-function creer(p, duree) {
-  const o = { p, T0: 0, depart: {}, finVoix: 0, mx: 640, my: 600 };
+// Pointeur des films de téléphone : un rond translucide (le bout du doigt) à la place de la flèche de souris ; l'onde bleue au toucher est la même.
+const DOIGT = () => {
+  let el;
+  const fait = () => {
+    if (el && el.isConnected) return el;
+    el = document.createElement('div'); el.id = '__curseur';
+    el.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;';
+    el.innerHTML = '<div style="position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:rgba(11,94,215,.28);border:3px solid rgba(11,94,215,.85);box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>';
+    document.documentElement.appendChild(el); return el;
+  };
+  document.addEventListener('mousemove', e => { fait().style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; }, true);
+  document.addEventListener('mousedown', e => {
+    const o = document.createElement('div');
+    o.style.cssText = 'position:fixed;z-index:2147483646;pointer-events:none;border:4px solid rgba(11,94,215,.85);border-radius:50%;width:12px;height:12px;left:' + (e.clientX - 6) + 'px;top:' + (e.clientY - 6) + 'px;transition:all .5s ease-out;opacity:1;';
+    document.documentElement.appendChild(o);
+    requestAnimationFrame(() => { o.style.width = '56px'; o.style.height = '56px'; o.style.left = (e.clientX - 28) + 'px'; o.style.top = (e.clientY - 28) + 'px'; o.style.opacity = '0'; });
+    setTimeout(() => o.remove(), 700);
+  }, true);
+};
+
+function creer(p, duree, zone) {
+  const o = { p, T0: 0, depart: {}, finVoix: 0, mx: 640, my: 600, zone: zone || { haut: 100, bas: 600 } };
   o.maint = () => (Date.now() - o.T0) / 1000;
   o.top = () => { o.T0 = Date.now(); };
   o.jusqua = async t => { if (t > o.maint()) await dormir(t - o.maint()); };
@@ -42,7 +62,12 @@ function creer(p, duree) {
     o.mx = x; o.my = y;
   };
   o.centre = async loc => {
-    await loc.evaluate(e => { const r = e.getBoundingClientRect(); if (r.top < 100 || r.bottom > 600) e.scrollIntoView({ block: 'center', behavior: 'instant' }); }).catch(() => {});
+    // Hors de la zone sûre, OU caché sous un autre élément (un bouton rangé dans un volet qui défile, coupé par le bord du volet) : on le ramène au centre de son volet.
+    await loc.evaluate((e, z) => {
+      const r = e.getBoundingClientRect();
+      const coupe = () => { const q = e.getBoundingClientRect(); const h = e.ownerDocument.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!h && !(e === h || e.contains(h) || h.contains(e)); };
+      if (r.top < z.haut || r.bottom > z.bas || coupe()) e.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }, o.zone).catch(() => {});
     await dormir(0.35);
     const bb = await loc.boundingBox(); if (!bb) throw new Error('élément sans boîte');
     return [bb.x + bb.width / 2, bb.y + bb.height / 2];
@@ -77,4 +102,4 @@ function creer(p, duree) {
   };
   return o;
 }
-module.exports = { dormir, CURSEUR, creer };
+module.exports = { dormir, CURSEUR, DOIGT, creer };

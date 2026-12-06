@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+  Maquette (concept cliquable) : l'aide de l'ampoule, un seul choix « guide » et une fenêtre qui s'adapte à l'endroit (consigne 717, Denis, 05/12/2026). Rien n'est codé dans l'application.
+  Les textes des points sont les VRAIS textes d'aide de l'accueil et de « Comprendre le cadre » (AIDE_PAGES, js/app.js) ; les durées sont les vraies (data/resumesVideos.js).
+  Elle réutilise le style de la fenêtre d'aide (modules/aide-fenetre/aideFenetre.css). Le cadre bleu « NOUVEAU » marque ce qui change ; le reste existe déjà.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_AIDE_AMPOULE_CONTEXTE_2026-12-06.html
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Aide : un seul guide, adaptée à l'endroit</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/aide-fenetre/aideFenetre.css">
+<link rel="stylesheet" href="../modules/video-presentation/videoPresentation.css">
+<style>
+  .mq-bandeau { position: sticky; top: 0; z-index: 3000; background: #1b212c; color: #f3f5f8; padding: .55rem .8rem; font-size: .85rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+  .mq-bandeau button { font-size: .85rem; border-radius: 6px; border: 1px solid #8a93a3; background: #2a3242; color: #f3f5f8; padding: .25rem .7rem; }
+  .mq-bandeau button.actif { background: #0d6efd; border-color: #0d6efd; }
+  .mq-page { max-width: 1000px; margin: 1rem auto; padding: 0 .8rem; display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 1.2rem; align-items: start; }
+  .mq-page.mq-tel { grid-template-columns: 1fr; max-width: 375px; }
+  .mq-note { border: 2px dashed var(--warning-border); background: var(--warning-bg-subtle); color: var(--text-strong); border-radius: 10px; padding: .55rem .8rem; font-size: .88rem; margin: .8rem 0; }
+  .mq-nouveau { outline: 3px solid #0d6efd; outline-offset: 3px; border-radius: 10px; position: relative; }
+  .mq-nouveau::before { content: "NOUVEAU"; position: absolute; top: -.85rem; right: .6rem; background: #0d6efd; color: #fff; font-size: .7rem; font-weight: 800; padding: .05rem .5rem; border-radius: 8px; z-index: 2; }
+  .mq-fenetre { border: 2px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); }
+  .mq-fenetre-tete { display: flex; align-items: center; justify-content: space-between; padding: .6rem .9rem; border-bottom: 2px solid var(--border-strong); font-weight: 800; }
+  .mq-fenetre .afw { padding: .8rem .9rem 1rem; }
+  /* NOUVEAU : le guide (visite dans l'ordre + points numérotés repliés) */
+  .afg { border: 2px solid var(--accent); border-radius: 12px; padding: .7rem .8rem .8rem; background: var(--accent-bg-subtle); margin: .9rem 0; }
+  .afg h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 .2rem; display: flex; align-items: center; gap: .45rem; }
+  .afg p { margin: 0 0 .55rem; }
+  .afg-lancer { width: 100%; min-height: 48px; border: 2px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px; font-weight: 800; padding: .3rem .8rem; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+  .afg-points { margin-top: .7rem; }
+  .afg-points > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font-weight: 800; color: var(--accent-texte); }
+  .afg-liste { list-style: none; margin: .4rem 0 0; padding: 0; }
+  .afg-liste li { margin: .3rem 0; }
+  .afg-point { width: 100%; min-height: 44px; display: flex; align-items: center; gap: .6rem; text-align: left; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 10px; padding: .3rem .6rem; font-weight: 700; }
+  .afg-point[aria-expanded="true"] { border-color: var(--accent); background: var(--bg-card); }
+  .afg-num { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; }
+  .afg-corps { border: 2px solid var(--accent); border-top: 0; border-radius: 0 0 10px 10px; padding: .6rem .7rem .7rem; background: var(--bg-card); margin-top: -.3rem; }
+  .afg-corps p { margin: 0 0 .5rem; }
+  .afg-montrer { min-height: 44px; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: 10px; padding: .2rem .8rem; font-weight: 800; display: inline-flex; align-items: center; gap: .4rem; }
+  /* lignes de film (comme les films en ligne existants) */
+  .mq-film { display: flex; align-items: center; gap: .6rem; border: 2px solid var(--border-strong); border-radius: 10px; padding: .45rem .7rem; margin: .6rem 0; background: var(--bg-card); min-height: 52px; }
+  .mq-film i { font-size: 1.5rem; color: var(--accent); }
+  .mq-film .t { flex: 1; font-weight: 700; }
+  .mq-film .d { font-weight: 800; white-space: nowrap; }
+  .mq-film.petit { min-height: 44px; padding: .25rem .6rem; margin: .3rem 0; }
+  .mq-film.petit i { font-size: 1.2rem; }
+  .mq-modules .mq-mod { width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left; border: 2px solid var(--accent); background: var(--bg-card); color: var(--text-strong); border-radius: 12px; padding: .6rem .8rem; margin: .5rem 0; min-height: 64px; }
+  .mq-mod strong { display: block; }
+  .mq-mod small { color: var(--text-muted); }
+  .mq-toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: #1b212c; color: #fff; padding: .6rem 1rem; border-radius: 10px; z-index: 4000; max-width: 90vw; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="mq-bandeau">
+  <strong>Maquette : l'aide de l'ampoule</strong>
+  <span>Je suis sur :</span>
+  <button type="button" data-ctx="accueil" class="actif">L'accueil</button>
+  <button type="button" data-ctx="carte">Une carte (Se tenir informé)</button>
+  <button type="button" data-ctx="module">Un module (Comprendre le cadre)</button>
+  <span>Écran :</span>
+  <button type="button" id="mqOrdi" class="actif">Ordinateur</button>
+  <button type="button" id="mqTel">Téléphone</button>
+</div>
+
+<div class="mq-page" id="mqPage">
+  <div>
+    <div class="mq-fenetre" id="mqFenetre" role="dialog" aria-label="Aide pour cette page">
+      <div class="mq-fenetre-tete"><span><i class="bi bi-lightbulb"></i> Aide pour cette page</span><span class="small">Fermer ✕</span></div>
+      <div class="afw" id="mqContenu"></div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="h5">Ce que montre cette maquette</h2>
+    <div class="mq-note"><strong>Trois situations, une seule fenêtre.</strong> Les trois boutons « Je suis sur » en haut changent l'aide, comme le ferait l'ampoule selon l'endroit. Cliquez dans la fenêtre : elle est vivante (points qui s'ouvrent, carte vers module, retour). Le cadre bleu « NOUVEAU » marque ce qui change.</div>
+    <div class="mq-note"><strong>1. Un seul guide au lieu de deux choix.</strong> « Me montrer, pas à pas » et « Lire l'essentiel » deviennent un seul bloc : la visite dans l'ordre, ou un point à choisir dans la liste numérotée (repliée). Chaque point s'ouvre avec son texte complet et « Me le montrer ».</div>
+    <div class="mq-note"><strong>2. Des films avec leur vraie durée.</strong> La vidéo de l'application s'appelle ainsi et dit 4 min 35 s (le bouton disait « 1 min » : corrigé aujourd'hui dans l'application). Chaque passage dit ses secondes réelles.</div>
+    <div class="mq-note"><strong>3. L'aide suit l'endroit.</strong> Accueil : toute l'information, comme aujourd'hui. Carte : seulement ses modules, à choisir. Module : sa vidéo, ses passages, et le guide centré sur lui.</div>
+    <div class="mq-note"><strong>Constat de l'audit.</strong> Dans l'application, une seule carte a sa propre page : « Se tenir informé ». Pour les cinq autres, la personne est sur l'accueil quand elle touche l'ampoule : elle y voit l'aide de l'accueil.</div>
+  </div>
+</div>
+<div class="mq-toast" id="mqToast" hidden></div>
+
+<script>
+(function () {
+  var CV = [
+    ["Rechercher", "Tapez un métier, un domaine d’activité ou une compétence pour accéder directement à sa fiche. Idéal si vous savez déjà quel métier vous visez : vous construisez directement ce dont vous avez besoin, sans passer par les questions de découverte. Si vous touchez la barre sans rien écrire, un petit film vous montre comment chercher."],
+    ["Mes documents", "Des points de départ différents, selon l’état de votre CV et ce que vous voulez en faire. Derrière cette carte : Créer un nouveau CV, Reprendre mon CV, Candidature express et Lettre et entretien en version rapide."],
+    ["Me préparer à candidater", "De quoi arriver plus tranquille le jour de la rencontre. La lettre et l’entretien partent de votre CV, tel que vous l’avez : un fichier, une photo ou un texte collé. Derrière cette carte : Écrire ma lettre avec l’assistant, M’entraîner à un entretien et Employeurs près de chez moi."],
+    ["Boîte à outils", "Des outils que vous ouvrez quand vous en avez besoin, sans ordre imposé et sans que rien ne soit noté. Derrière cette carte : Mes Repères, Mon Carnet, Lexique, Découvrir mes compétences, Ce qui compte pour moi et Bien utiliser l’IA."],
+    ["Outils d’analyse", "Un avis extérieur sur votre candidature avant de l’envoyer. Ces outils demandent un CV déjà prêt ; « Cohérence de mon dossier » demande aussi une lettre de motivation. Derrière cette carte : Analyser ma candidature, Un regard sur mon CV, Les mots de votre CV (ATS) et Cohérence de mon dossier."],
+    ["Se tenir informé", "Un aperçu de ce qui bouge dans l’emploi et la formation, sans le stress d’un fil d’actualités. Derrière cette carte : Comprendre le cadre, Comprendre les chiffres et Qui fait quoi."],
+    ["Vous hésitez encore ?", "Pour quand le projet n’est pas encore clair : de quoi poser les choses et décider à son rythme. Derrière cette carte : Comparer mes pistes, Explorer les métiers et Un CV, plusieurs métiers."],
+    ["Liens utiles", "Quelques sites extérieurs qui peuvent compléter votre démarche : trouver une immersion en entreprise, une formation, explorer d’autres métiers, ou un service d’accompagnement près de chez vous. L’application propose aussi des liens propres à deux départements, la Haute-Vienne (87, Limoges) et la Dordogne (24, Périgueux)."],
+    ["Partager une information", "Un petit formulaire pour nous faire connaître une information utile (un dispositif, une aide, un changement de règle, une association, une structure, une adresse) ou proposer une idée. Nous la vérifions avant de l’ajouter. Pour un problème de fonctionnement, utilisez « Signaler un problème »."],
+    ["Affichage", "Ce bouton ajuste le confort visuel de toute l’application, à tout moment : thème clair ou sombre, mode daltonien, confort de lecture, couleur d’accent, taille du texte, police et cartes de l’accueil. Ces réglages sont pensés pour rendre l’application accessible au plus grand nombre."],
+    ["Sauvegarder ma session", "Cette application ne conserve rien sur un serveur : vos informations restent uniquement dans ce navigateur. Exportez un fichier pour reprendre votre parcours plus tard, sur cette machine ou une autre, sans jamais avoir à tout ressaisir depuis le début."],
+    ["Mon Carnet", "Un espace personnel toujours accessible, pour noter en un instant ce qui vous passe par la tête, sans avoir à décider tout de suite quoi en faire. Ce carnet n’est jamais lu ni analysé automatiquement."],
+    ["Nouveautés", "Ce bouton ouvre la page des nouveautés : ce qui a été ajouté ou amélioré dans l’application, ce qui vient de changer dans les règles, les chiffres du moment et les problèmes corrigés. Une pastille indique ce que vous n’avez pas encore vu."],
+    ["L’aide (l’ampoule)", "Ce bouton, présent sur toutes les pages, vous explique la page où vous êtes. Vous pouvez le toucher à tout moment, sans rien perdre de ce que vous faisiez."],
+    ["Introduction", "Une présentation de l’application en quelques mots et en images. Vous pouvez la revoir quand vous voulez."]
+  ];
+  var CADRE = [
+    ["Votre département", "Les fiches sont nationales, mais certaines aides et structures dépendent de votre département. « Changer » permet d’ajuster ce réglage à tout moment, pour votre consultation uniquement : rien n’est enregistré côté application."],
+    ["Les rayons", "Chaque rayon regroupe des fiches courtes sur un même sujet (l’emploi, la formation, le logement, la mobilité...). Si vous ne savez pas quel rayon vous concerne, « Affiner ma recherche » vous aide : des phrases à cocher, ou un champ où décrire votre situation avec vos mots."],
+    ["Près de chez moi", "Les structures à qui s’adresser pour ce rayon dans votre département. Une adresse n’apparaît en lien cliquable qu’une fois vérifiée à la main : en attendant, le nom et la description restent une information utile."],
+    ["Pour ne rien rater", "Deux pages courtes. « Délais à ne pas rater » liste les démarches à faire avant une date limite. « Alertes arnaques » décrit les arnaques du moment, comment les reconnaître et où les signaler. Chaque page est datée."],
+    ["Ce qui a changé récemment", "La grande carte en haut ouvre les derniers changements officiels repérés dans tous les rayons, datés et sourcés. Touchez un changement pour le lire, et « Ouvrir la source officielle » pour lire le texte d’origine."]
+  ];
+  var PASSAGES_CADRE = [["Le module", 8], ["Deux repères", 6], ["Département et rubriques", 18], ["Sources et dates", 13], ["Pas un avis juridique", 7], ["Pour la suite", 7]];
+  var ctx = 'accueil', depuis = null;
+
+  function toast(t) { var e = document.getElementById('mqToast'); e.textContent = t; e.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { e.hidden = true; }, 2600); }
+  function film(titre, duree, petit) { return '<div class="mq-film' + (petit ? ' petit' : '') + '"><i class="bi bi-play-circle-fill"></i><span class="t">' + titre + '</span><span class="d">' + duree + '</span></div>'; }
+  function nouveau(html) { return '<div class="mq-nouveau" style="margin-top:1.1rem">' + html + '</div>'; }
+  function guide(nom, points, intitule) {
+    var h = '<div class="afg"><h3><i class="bi bi-map"></i> ' + intitule + '</h3>' +
+      '<p>Deux façons : je vous guide dans l’ordre, du début à la fin, ou vous choisissez un point précis. Vous pouvez arrêter quand vous voulez.</p>' +
+      '<button type="button" class="afg-lancer" data-lancer="1"><i class="bi bi-play-fill"></i> Lancer la visite dans l’ordre (' + points.length + ' points)</button>' +
+      '<details class="afg-points"><summary><i class="bi bi-list-ol"></i> Voir les ' + points.length + ' points et en choisir un</summary><ol class="afg-liste">';
+    points.forEach(function (p, i) {
+      h += '<li><button type="button" class="afg-point" aria-expanded="false" data-pt="' + i + '"><span class="afg-num">' + (i + 1) + '</span><span>' + p[0] + '</span></button>' +
+        '<div class="afg-corps" hidden id="pt' + i + '"><p>' + p[1] + '</p><button type="button" class="afg-montrer" data-montrer="' + i + '"><i class="bi bi-eye"></i> Me le montrer</button></div></li>';
+    });
+    return nouveau(h + '</ol></details></div>');
+  }
+  function mot() { return '<div class="afw-portes"><button type="button" class="afw-porte" data-mot="1"><span class="afw-pastille"><i class="bi bi-book"></i></span><span><strong>Un mot que je ne comprends pas</strong><span class="afw-det">Chercher son sens dans le Lexique.</span><span class="afw-ext">Ouvre le Lexique</span></span></button></div>'; }
+  function pied() { return '<div class="afw-pied"><button type="button"><i class="bi bi-exclamation-triangle"></i> Signaler un problème</button><button type="button"><i class="bi bi-compass"></i> Revoir l’introduction</button><button type="button" class="afw-fermer">Fermer</button></div>'; }
+
+  function vueAccueil() {
+    return '<p class="afw-ou">Vous êtes sur : <strong>L’accueil</strong></p>' +
+      nouveau(film('Voir la vidéo de l’application', '4 min 35 s')) +
+      '<div class="afw-resume"><h3>À quoi sert cette page</h3><p>C’est votre page de départ : vous choisissez par où commencer, avec une recherche et six cartes. Vous pouvez commencer par ce qui vous parle le plus.</p><p>Prenez le temps qu’il vous faut.</p></div>' +
+      guide('accueil', CV, 'Me guider sur cette page') + mot() +
+      nouveau(film('Voir comment utiliser cette aide', '1 min')) + pied();
+  }
+  function vueCarte() {
+    var h = '<p class="afw-ou">Vous êtes sur : <strong>Se tenir informé</strong></p>' +
+      '<div class="afw-resume"><h3>Cette carte regroupe trois modules</h3><p>Lequel voulez-vous voir ? Chacun a sa propre aide.</p></div>' +
+      nouveau('<div class="mq-modules">' +
+        '<button type="button" class="mq-mod" data-mod="cadre"><span class="afw-pastille"><i class="bi bi-journal-text"></i></span><span><strong>Comprendre le cadre</strong><small>Organisé par rayon (emploi, logement, mobilité, droits...), avec une recherche à affiner. Vidéo 59 s.</small></span></button>' +
+        '<button type="button" class="mq-mod" data-mod="chiffres"><span class="afw-pastille"><i class="bi bi-bar-chart"></i></span><span><strong>Comprendre les chiffres</strong><small>Les chiffres clés, expliqués avec leur source. Même mise en page que le premier.</small></span></button>' +
+        '<button type="button" class="mq-mod" data-mod="qui"><span class="afw-pastille"><i class="bi bi-geo-alt"></i></span><span><strong>Qui fait quoi</strong><small>À qui vous adresser près de chez vous. Même mise en page que le premier.</small></span></button></div>');
+    return h + mot() + pied();
+  }
+  function vueModule() {
+    var retour = depuis === 'carte' ? '<button type="button" class="afw-retour" data-ctx-retour="carte"><i class="bi bi-arrow-left"></i> Revenir aux trois modules</button>' : '';
+    var h = retour + '<p class="afw-ou">Vous êtes sur : <strong>Comprendre le cadre</strong></p>' +
+      nouveau(film('Voir la vidéo de ce module', '59 s')) +
+      '<div class="afw-resume"><h3>À quoi sert ce module</h3><p>Organisé par rayon (emploi, logement, mobilité, droits...), avec une recherche à affiner si vous ne savez pas par où commencer.</p></div>' +
+      nouveau('<p class="afw-portes-titre" style="margin-top:0">Les passages de la vidéo, un par un :</p>' + PASSAGES_CADRE.map(function (p) { return film(p[0], p[1] + ' s', true); }).join('')) +
+      guide('cadre', CADRE, 'Me guider dans ce module') + mot() + pied();
+    return h;
+  }
+  function dessiner() {
+    document.getElementById('mqContenu').innerHTML = ctx === 'accueil' ? vueAccueil() : (ctx === 'carte' ? vueCarte() : vueModule());
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) { return; }
+    if (t.hasAttribute('data-ctx')) { ctx = t.getAttribute('data-ctx'); depuis = null; document.querySelectorAll('[data-ctx]').forEach(function (b) { b.classList.toggle('actif', b === t); }); dessiner(); return; }
+    if (t.hasAttribute('data-mod')) { ctx = 'module'; depuis = 'carte'; dessiner(); return; }
+    if (t.hasAttribute('data-ctx-retour')) { ctx = 'carte'; dessiner(); return; }
+    if (t.hasAttribute('data-pt')) {
+      var ouvert = t.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.afg-point').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      document.querySelectorAll('.afg-corps').forEach(function (c) { c.hidden = true; });
+      if (!ouvert) { t.setAttribute('aria-expanded', 'true'); document.getElementById('pt' + t.getAttribute('data-pt')).hidden = false; }
+      return;
+    }
+    if (t.hasAttribute('data-montrer')) { toast('La fenêtre se ferme et la page met ce point en lumière (comme « Me le montrer » aujourd’hui). Un bouton vous ramène ici.'); return; }
+    if (t.hasAttribute('data-lancer')) { toast('La visite complète démarre, point après point, comme aujourd’hui.'); return; }
+    if (t.hasAttribute('data-mot')) { toast('Le Lexique s’ouvre sur la recherche d’un mot.'); return; }
+  });
+  function ecran(tel) { document.getElementById('mqPage').classList.toggle('mq-tel', tel); document.getElementById('mqTel').classList.toggle('actif', tel); document.getElementById('mqOrdi').classList.toggle('actif', !tel); }
+  document.getElementById('mqOrdi').onclick = function () { ecran(false); };
+  document.getElementById('mqTel').onclick = function () { ecran(true); };
+  dessiner();
+})();
+</script>
+</body>
+</html>

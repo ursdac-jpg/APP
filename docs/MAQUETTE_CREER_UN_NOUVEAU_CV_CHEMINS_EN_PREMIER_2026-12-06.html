@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Maquette (concept) : page « Créer un nouveau CV », les trois chemins avant les explications (consigne 723, point 7, Denis, 06/12/2026).
+  Rien n'est codé dans l'application. Les hauteurs de la colonne « Aujourd'hui » sont MESURÉES sur la vraie page, à 390 px de large.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_CREER_UN_NOUVEAU_CV_CHEMINS_EN_PREMIER_2026-12-06.html
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Créer un nouveau CV : les chemins en premier</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<style>
+  body { font-family: system-ui, sans-serif; background: #f3f5f9; color: #0b1a33; margin: 0; padding: 1rem; }
+  h1 { font-size: 1.4rem; font-weight: 800; }
+  .cols { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 330px; }
+  .col h2 { font-size: 1rem; font-weight: 800; margin: 0 0 .4rem; }
+  .tel { border: 3px solid #0b1a33; border-radius: 22px; background: #fff; padding: .6rem; position: relative; }
+  .b { border: 2px solid #c5cddd; border-radius: 10px; padding: .45rem .6rem; margin: 0 0 .45rem; background: #fff; font-size: .85rem; }
+  .b b { display: block; }
+  .b small { color: #55627d; }
+  .titre { text-align: center; font-weight: 800; font-size: 1.15rem; margin-bottom: .4rem; }
+  .film { background: #e8f0ff; border: 2px solid #0d6efd; }
+  .voie { border: 3px solid #0d6efd; background: #f1f6ff; }
+  .voie .bt { display: block; margin-top: .3rem; border: 2px solid #0d6efd; border-radius: 8px; padding: .25rem .5rem; text-align: center; font-weight: 800; color: #0d6efd; }
+  .long { background: repeating-linear-gradient(135deg, #fbeceb, #fbeceb 8px, #fff 8px, #fff 16px); border-color: #d9381e; }
+  .fiche { border-radius: 10px; border: 2px solid #c5cddd; background: #fff; padding: .4rem .6rem; margin: 0 0 .35rem; font-size: .85rem; font-weight: 700; display: flex; justify-content: space-between; }
+  .fiche span { color: #0d6efd; font-weight: 800; }
+  .ligne { position: absolute; left: -3px; right: -3px; border-top: 3px dashed #d9381e; }
+  .ligne i { position: absolute; right: 6px; top: 2px; background: #d9381e; color: #fff; font-size: .68rem; padding: .05rem .4rem; border-radius: 6px; font-style: normal; }
+  .note { border: 2px dashed #b8860b; background: #fff8e1; border-radius: 10px; padding: .6rem .8rem; margin: 1rem 0; font-size: .9rem; max-width: 760px; }
+  .q { border: 3px solid #0d6efd; border-radius: 12px; padding: .8rem 1rem; background: #fff; max-width: 760px; }
+  .q li { margin-bottom: .7rem; }
+  .reco { color: #0b5ed7; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Créer un nouveau CV : les trois chemins avant les explications</h1>
+<p>Ce que j'ai constaté sur la vraie page, à la largeur d'un téléphone : <b>le premier bouton de chemin se trouve à 1 833 px du haut</b> (l'écran en montre environ 700). Avant lui, trois blocs d'explication toujours ouverts : « Rien n'est jamais envoyé » (152 px), « À quoi ça sert » (689 px), « Ce qui va se passer » (335 px). Les trois chemins sont la seule vraie décision de la page, et ils sont sous trois écrans de lecture.</p>
+
+<div class="cols">
+  <div class="col">
+    <h2>Aujourd'hui (hauteurs mesurées)</h2>
+    <div class="tel">
+      <div class="ligne" style="top:700px"><i>bas de l'écran</i></div>
+      <div class="titre">✨ Créer un nouveau CV</div>
+      <div class="b"><b>Temps à prévoir / Autonomie</b><small>93 px</small></div>
+      <div class="b film"><b>▶ Voir la présentation en vidéo</b><small>78 px</small></div>
+      <div class="b long" style="height:90px"><b>« Rien n'est jamais envoyé sans votre accord »</b><small>152 px</small></div>
+      <div class="b long" style="height:150px"><b>🎯 À quoi ça sert</b><small>689 px, dont un encart sur les modèles de mise en page</small></div>
+      <div class="b long" style="height:110px"><b>📋 Ce qui va se passer</b><small>335 px</small></div>
+      <div class="b voie"><b>🧭 Trois chemins… (1 833 px du haut)</b><small>le premier bouton de départ apparaît ici, trois écrans plus bas</small></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>Proposition A : les chemins d'abord, explications repliées</h2>
+    <div class="tel">
+      <div class="ligne" style="top:700px"><i>bas de l'écran</i></div>
+      <div class="titre">✨ Créer un nouveau CV</div>
+      <div class="b"><b>Temps à prévoir / Autonomie</b><small>inchangé</small></div>
+      <div class="b film"><b>▶ Voir la présentation en vidéo</b><small>inchangé</small></div>
+      <div class="b"><b>« Rien n'est jamais envoyé sans votre accord »</b><small>gardé : c'est la phrase qui rassure</small></div>
+      <div class="b voie"><b>1 · Avec l'assistant en ligne</b><small>résumé court</small><span class="bt">Commencer</span></div>
+      <div class="b voie"><b>2 · À partir de mon récit</b><small>résumé court</small><span class="bt">Commencer</span></div>
+      <div class="b voie"><b>3 · À la main, sans assistant</b><small>résumé court</small><span class="bt">Commencer</span></div>
+      <div class="b" style="text-align:center"><b>Voir nos modèles de CV</b></div>
+      <div class="fiche">🎯 À quoi ça sert <span>Lire ⌄</span></div>
+      <div class="fiche">📋 Ce qui va se passer <span>Lire ⌄</span></div>
+      <div class="fiche">🚫 Ce que ce module ne fait pas <span>Lire ⌄</span></div>
+      <div class="fiche">✏️ Ce que vous pourrez faire ensuite <span>Lire ⌄</span></div>
+      <div class="fiche">🔖 Mes Repères <span>Lire ⌄</span></div>
+      <div class="fiche">Comment lire ces deux repères <span>Lire ⌄</span></div>
+    </div>
+    <p class="small mt-2">Les fiches sont les mêmes que dans Nouveautés et Comprendre le cadre (bouton « Lire », une seule ouverte à la fois). Le contenu des fiches est <b>exactement le texte d'aujourd'hui</b>, rien n'est réécrit.</p>
+  </div>
+
+  <div class="col">
+    <h2>Proposition B : A, plus les deux premiers blocs transformés en film</h2>
+    <div class="tel">
+      <div class="ligne" style="top:700px"><i>bas de l'écran</i></div>
+      <div class="titre">✨ Créer un nouveau CV</div>
+      <div class="b"><b>Temps à prévoir / Autonomie</b><small>inchangé</small></div>
+      <div class="b film"><b>▶ Un film : à quoi ça sert et comment ça se passe</b><small>remplace « À quoi ça sert » et « Ce qui va se passer »</small></div>
+      <div class="b"><b>« Rien n'est jamais envoyé sans votre accord »</b></div>
+      <div class="b voie"><b>1 · Avec l'assistant en ligne</b><span class="bt">Commencer</span></div>
+      <div class="b voie"><b>2 · À partir de mon récit</b><span class="bt">Commencer</span></div>
+      <div class="b voie"><b>3 · À la main, sans assistant</b><span class="bt">Commencer</span></div>
+      <div class="b" style="text-align:center"><b>Voir nos modèles de CV</b></div>
+      <div class="fiche">🚫 Ce que ce module ne fait pas <span>Lire ⌄</span></div>
+      <div class="fiche">✏️ Ce que vous pourrez faire ensuite <span>Lire ⌄</span></div>
+      <div class="fiche">🔖 Mes Repères <span>Lire ⌄</span></div>
+    </div>
+    <p class="small mt-2">Même résultat à l'écran, mais deux blocs de texte disparaissent au profit d'un film à fabriquer (texte à valider, voix, essais).</p>
+  </div>
+</div>
+
+<div class="note"><b>Ce que l'inventaire a vraiment trouvé.</b> Sur les 7 pages repérées par la mesure, <b>une seule</b> a le défaut décrit (celle-ci). Les autres, regardées de près : « Ce qui compte pour moi », « Bien utiliser l'IA » (entrée) et « Explorer les métiers » montrent leurs choix dès le haut de la page ; « Écrire » et « Modèles » (Bien utiliser l'IA) et « Vos informations » (Projet) sont des écrans de travail où le texte est le contenu, pas une explication ; les pages de présentation des modules (une quarantaine) ont leur bouton « Commencer » dans la barre du bas, toujours visible. Donc rien à changer sur ces pages, sauf si vous le souhaitez.</div>
+
+<div class="q">
+  <h2 style="font-size:1.15rem;font-weight:800">Questions pour vous</h2>
+  <ol>
+    <li><b>Quelle proposition ?</b>
+      <br><span class="reco">A (Recommandée)</span> : les trois chemins montent juste sous le film, les explications se replient en fiches. <i>Apport</i> : le choix est visible tout de suite, rien n'est réécrit, risque faible, une seule page touchée. <i>Risque</i> : la page reste riche, les fiches fermées sont à ouvrir pour lire.
+      <br><b>B</b> : A, plus un film qui remplace deux blocs. <i>Apport</i> : moins de texte. <i>Risque</i> : un film de plus à fabriquer, des textes à valider, et ce que dit le film doit rester juste si la page change.
+      <br><b>C</b> : seulement remonter les chemins et laisser tous les blocs ouverts en dessous. <i>Apport</i> : le plus simple. <i>Risque</i> : la page reste très longue sous les chemins.</li>
+    <li><b>Les blocs d'explication de cette page se replient-ils, même si les blocs numérotés des écrans de travail restent toujours ouverts ?</b> J'ai compris votre règle « toujours ouverts » comme valable pour les écrans de travail, pas pour une page de présentation. À confirmer.</li>
+    <li><b>La phrase « Rien n'est jamais envoyé sans votre accord » reste-t-elle visible au-dessus des chemins ?</b> Je la garde (elle rassure) ; elle ne prend que 152 px.</li>
+  </ol>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Voici le complément de votre CV, comme convenu.
+
+```json
+{
+  "formationsAvecMissions": [
+    { "intitule": "Agent polyvalent de restauration", "missions": ["Préparation et service de repas en équipe", "Application des règles d'hygiène en cuisine"], "justification": "Cette formation montre votre sens du service et du travail en équipe." }
+  ],
+  "competencesAttenduesMetier": [
+    { "competence": "Respect des consignes d'hygiène", "justification": "Demandé dans l'offre d'agent d'entretien." },
+    { "competence": "Autonomie", "justification": "Vous organisez seule votre tournée de locaux." }
+  ]
+}
+```

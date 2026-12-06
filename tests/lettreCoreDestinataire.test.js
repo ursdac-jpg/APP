@@ -121,6 +121,15 @@ test('mise en page de la lettre : essais du plus aéré au plus serré, empreint
   assert.equal(typeof D.signatureMiseEnPageLettreCo(undefined), 'string');
 });
 
+test('couleurs de la lettre : douze, d’origine conservées, toutes assez foncées pour du texte blanc', () => {
+  assert.equal(D.COULEURS_LETTRE_CO.length, 12);
+  assert.deepEqual(D.COULEURS_LETTRE_CO.slice(0, 6).map((c) => c[1]), ['1F5FBF', '0B3D6E', '2E7D4F', '8E2A3A', 'C8641A', '4A5565']);
+  assert.equal(new Set(D.COULEURS_LETTRE_CO.map((c) => c[1])).size, 12);
+  assert.equal(new Set(D.COULEURS_LETTRE_CO.map((c) => c[0])).size, 12);
+  const lum = (h) => { const c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  D.COULEURS_LETTRE_CO.slice(6).forEach((c) => assert.ok(1.05 / (lum(c[1]) + 0.05) >= 4.5, c[0] + ' : texte blanc illisible'));
+});
+
 test('gabarits de la lettre : cinq, Sobre par défaut ; couleur choisie, sinon celle du CV (hors Sobre), sinon celle du gabarit', () => {
   assert.equal(D.GABARITS_LETTRE_CO.length, 5);
   assert.equal(D.gabaritLettreCo('inconnu').id, 'g0');

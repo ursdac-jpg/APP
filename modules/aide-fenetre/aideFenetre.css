@@ -1,0 +1,115 @@
+/* La fenêtre unique de l'aide (modules/aide-fenetre/aideFenetre.js). Mise en forme reprise de la maquette validée le 04/12/2026.
+   Toutes les couleurs viennent des variables de l'application : le mode sombre et la couleur d'accent choisie par la personne suivent tout seuls. */
+.afw-overlay .fenetre-erip-boite { position: relative; overflow-x: hidden; }
+/* La flèche « Remonter » (brique commune) : une ancre collante au bas de la boîte qui défile, sans hauteur ; la flèche s'y pose à droite. */
+.afw-remonter-ancre { position: sticky; bottom: 0; height: 0; z-index: 4; }
+.afw-remonter-ancre .fleche-remonter { position: absolute; right: .1rem; bottom: .6rem; width: 46px; height: 46px; font-size: 1.3rem; }
+.afw .afw-ou { margin: 0 0 .8rem; color: var(--text-muted); font-size: .95rem; }
+.afw .afw-ou strong { color: var(--text-strong); }
+
+/* Le film : même bouton que dans les modules, le lecteur reste à une hauteur raisonnable dans la fenêtre */
+.afw .vp { margin: 0 0 .9rem; }
+.afw .vp-lecteur video { min-height: 0; max-height: 280px; aspect-ratio: 16 / 9; width: 100%; }
+
+/* Le court texte */
+.afw .afw-resume { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 .8rem .8rem 0; padding: .7rem 1rem; margin-bottom: 1rem; }
+.afw .afw-resume h3 { margin: 0 0 .2rem; font-size: 1rem; font-weight: 800; }
+.afw .afw-resume p { margin: 0; color: var(--text-strong); font-size: .97rem; }
+.afw .afw-resume p + p { margin-top: .3rem; color: var(--text-muted); font-size: .9rem; }
+
+/* Les portes */
+.afw .afw-portes-titre { margin: 0 0 .5rem; font-size: .92rem; color: var(--text-muted); }
+.afw .afw-portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem; }
+.afw .afw-porte { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 1rem; padding: .85rem .9rem; cursor: pointer; font: inherit; }
+.afw .afw-porte:hover { border-color: var(--accent); background: var(--bg-hover); }
+.afw .afw-porte:focus-visible, .afw .afw-retour:focus-visible, .afw .afw-pied button:focus-visible, .afw .afw-grand:focus-visible, .afw .afw-montrer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.afw .afw-porte .afw-pastille { width: 2.7rem; height: 2.7rem; font-size: 1.35rem; }
+.afw .afw-porte strong { display: block; font-size: 1rem; }
+.afw .afw-porte .afw-det { display: block; font-size: .87rem; color: var(--text-muted); }
+.afw .afw-porte .afw-ext { display: block; margin-top: .3rem; font-size: .8rem; font-weight: 600; color: var(--accent-texte, var(--accent)); }
+.afw .afw-pastille { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--accent-bg-subtle); display: inline-flex; align-items: center; justify-content: center; }
+.afw .afw-pastille i { color: var(--accent); }
+
+/* Vue d'une porte */
+.afw .afw-retour { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .3rem .8rem; font-size: .9rem; margin-bottom: .8rem; }
+.afw .afw-vue-titre { font-size: 1.1rem; font-weight: 800; margin: 0 0 .7rem; display: flex; align-items: center; gap: .6rem; }
+
+/* Le guide unique (consigne 717) : la visite dans l'ordre, ou un point à choisir dans la liste numérotée, repliée */
+.afw .afw-grand { width: 100%; min-height: 48px; text-align: center; border: 0; background: var(--accent-solide); color: #fff; border-radius: .8rem; padding: .65rem 1rem; font-weight: 700; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.afw .afw-montrer { flex: 0 0 auto; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte, var(--accent)); border-radius: .6rem; padding: .3rem .7rem; font-size: .88rem; font-weight: 600; }
+.afw .afw-montrer:hover { background: var(--accent-solide); color: #fff; }
+.afw .afg { border: 2px solid var(--accent); border-radius: 1rem; padding: .8rem .9rem .9rem; background: var(--accent-bg-subtle); margin: .9rem 0; }
+.afw .afg h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 .25rem; display: flex; align-items: center; gap: .45rem; }
+.afw .afg > p { margin: 0 0 .6rem; }
+.afw .afg-resume { margin-top: .6rem; }
+.afw .afg-points { margin-top: .7rem; }
+.afw .afg-points > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font-weight: 800; color: var(--accent-texte, var(--accent)); }
+.afw .afg-liste { list-style: none; margin: .4rem 0 0; padding: 0; }
+.afw .afg-liste li { margin: .3rem 0; }
+.afw .afg-point { width: 100%; min-height: 44px; display: flex; align-items: center; gap: .6rem; text-align: left; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .7rem; padding: .3rem .6rem; font-weight: 700; font: inherit; font-weight: 700; }
+.afw .afg-point[aria-expanded="true"] { border-color: var(--accent); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.afw .afg-point .afg-nom { flex: 1 1 auto; min-width: 0; }
+.afw .afg-point .afg-chev { flex: 0 0 auto; color: var(--accent); transition: transform .15s; }
+.afw .afg-point[aria-expanded="true"] .afg-chev { transform: rotate(180deg); }
+.afw .afg-num { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent-solide); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; }
+.afw .afg-corps { border: 2px solid var(--accent); border-top: 0; border-radius: 0 0 .7rem .7rem; padding: .6rem .7rem .7rem; background: var(--bg-card); }
+.afw .afg-corps p { margin: 0 0 .6rem; }
+.afw .afg-point:focus-visible, .afw .afg-points > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Les passages du film d'un module, un par un (consigne 717) */
+.afw .afw-passages { margin: .9rem 0; }
+.afw .afw-passages .vm { margin: .3rem 0; }
+/* Vue « module » ouverte depuis une carte */
+.afw .afw-ouvrir { margin: .9rem 0 .4rem; }
+.afw .afw-aide-suite { margin: 0 0 .5rem; font-size: .9rem; color: var(--text-muted); }
+@media (max-width: 768px) { .afw .afg-lancer, .afw .afw-ouvrir { min-height: 48px; } }
+
+/* Lire l'essentiel */
+.afw .afw-essentiel h4 { font-size: 1rem; font-weight: 800; margin: .9rem 0 .25rem; }
+.afw .afw-essentiel h4:first-child { margin-top: 0; }
+.afw .afw-essentiel .aide-acc-pied { display: none; }   /* la visite et « Fermer » sont déjà dans la fenêtre : pas de second pied */
+.afw .afw-calme { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 .7rem .7rem 0; padding: .6rem .9rem; margin-top: .9rem; }
+.afw .afw-calme p { margin: 0; color: var(--text-strong); }
+
+/* Pied : toujours le même */
+.afw .afw-pied { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: .7rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.afw .afw-pied button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .35rem .8rem; font-size: .9rem; }
+.afw .afw-pied button i { color: var(--accent); margin-right: .3rem; }
+.afw .afw-pied .afw-fermer { margin-left: auto; }
+/* Téléphone : cibles à toucher d'au moins 44 px (constat du 05/12/2026 : ils faisaient 36 px). */
+/* Constat du 05/12/2026 (balayage des vues de l'aide) : « Revenir aux choix » 34 px, « Me le montrer » 33 px, « Rouvrir » 33 px, liens du plan de l'accueil 43,6 px. */
+@media (max-width: 768px) {
+  .afw .afw-pied button, .afw .afw-retour, .afw .afw-montrer, .afw .afw-av-aller { min-height: 44px; }
+  .afw .aide-acc-plan a { min-height: 44px; display: flex; align-items: center; }
+}
+/* Le plan des quatre blocs de l'accueil (Lire l'essentiel) : la fenêtre est moins large que l'ancienne, les quatre repères passent à la ligne au lieu de déborder. */
+.afw .aide-acc-plan { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+.afw .aide-acc-plan a { white-space: normal; }
+
+/* Où j'en suis (visible seulement si une disquette a été importée et reconnue) */
+.afw .afw-porte-large { width: 100%; flex-direction: row; align-items: center; gap: .8rem; margin-bottom: .9rem; border-color: var(--accent-solide); background: var(--accent-bg-subtle); }
+.afw .afw-porte-large .afw-ext { margin: 0 0 0 auto; white-space: nowrap; }
+@media (max-width: 720px) { .afw .afw-porte-large { flex-wrap: wrap; } .afw .afw-porte-large .afw-ext { margin-left: 3.5rem; } }
+.afw .afw-av-intro { margin: 0 0 .7rem; color: var(--text-muted); font-size: .95rem; }
+.afw .afw-av-total { display: flex; align-items: center; gap: .7rem; border: 2px solid var(--accent-solide); border-radius: 1rem; padding: .7rem .9rem; margin-bottom: .8rem; background: var(--bg-card); }
+.afw .afw-av-total strong { font-size: 1.05rem; }
+.afw .afw-av-total small { display: block; color: var(--text-muted); font-size: .85rem; }
+.afw .afw-av-liste { display: flex; flex-direction: column; gap: .6rem; }
+.afw .afw-av-mod { border: 2px solid var(--border-strong); border-radius: 1rem; background: var(--bg-card); padding: .7rem .9rem; display: flex; align-items: center; gap: .8rem; }
+.afw .afw-av-corps { flex: 1 1 auto; min-width: 0; }
+.afw .afw-av-corps strong { display: block; font-size: 1rem; }
+.afw .afw-av-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-top: .2rem; font-size: .86rem; color: var(--text-muted); }
+.afw .afw-av-etat { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; color: var(--text-strong); }
+.afw .afw-av-etat i { color: var(--accent); }
+.afw .afw-av-aller { flex: 0 0 auto; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte, var(--accent)); border-radius: .6rem; padding: .3rem .7rem; font-size: .88rem; font-weight: 600; }
+.afw .afw-av-aller:hover { background: var(--accent-solide); color: #fff; }
+.afw .afw-av-aller:focus-visible, .afw .afw-av-autres:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 720px) { .afw .afw-av-mod { flex-wrap: wrap; } }
+.afw .afw-av-autres { margin: .8rem 0 0; border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .8rem; padding: .5rem .9rem; font-weight: 600; width: 100%; }
+.afw .afw-av-autres:hover { border-color: var(--accent); }
+.afw .afw-av-vide { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--text-muted); font-size: .92rem; }
+/* « Vous vous étiez arrêté(e) à l'étape x sur y » : pastilles pleines jusqu'à l'écran atteint (couleurs de l'application, mode sombre compris) */
+.afw .afw-av-etape { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: .35rem; font-size: .88rem; color: var(--text-strong); }
+.afw .afw-av-pas { display: inline-flex; gap: 3px; }
+.afw .afw-av-pas i { width: 14px; height: 7px; border-radius: 4px; background: var(--border-strong); display: block; }
+.afw .afw-av-pas i.f { background: var(--accent-solide); }
+.afw .afw-av-detail { font-weight: 600; color: var(--text-strong); }

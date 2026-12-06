@@ -230,9 +230,16 @@ function _pmfAppellations(r) {
   var f = (typeof window !== 'undefined' && window.FICHES_ROME && r && window.FICHES_ROME[r.code]) ? window.FICHES_ROME[r.code] : null;
   return pmcNomsEmploi((f && f.n) || [], r && r[0]).slice(0, 5);
 }
+// Ce que fait l'application pour les offres d'emploi (texte validé par Denis le 05/12/2026) : elle ne publie ni ne repère d'offres, elle prépare la demande ; la recherche web est à activer chez l'assistant.
+// Une seule fonction, pour la fiche d'un métier et pour le chemin « Les emplois en demande ».
+function pmfLegendeOffres() {
+  return '<p class="legende"><strong>Cette application ne publie pas d’offres et ne les repère pas elle-même.</strong> Elle prépare seulement votre demande. Vous la collez ensuite dans l’assistant en ligne de votre choix : c’est lui qui regarde les offres publiées en ce moment pour les métiers choisis. <strong>Pensez à activer la recherche web</strong> chez l’assistant : sans elle, il ne voit pas les offres du moment. Ce qu’il vous répond reste chez lui : cette application ne reprend rien.</p>';
+}
+// Le petit film « préparer ma demande d'offres » (05/12/2026) : une seule fonction, pour la fiche d'un métier et pour le chemin « Les emplois en demande ».
+function pmfFilmOffres() { return (typeof htmlVideoGeste === 'function') ? htmlVideoGeste('offres-demande') : ''; }
 function _pmfBlocCandidater(D, idx) {
   var h = '<div id="pmfCandidater"><h4 class="ft" style="margin-top:.2rem">Chercher des offres en ce moment</h4>' +
-    '<p class="legende">Votre demande est préparée ici. Vous la collez ensuite dans l’assistant en ligne de votre choix. Ce qu’il vous répond reste chez lui : cette application ne reprend rien.</p>';
+    pmfLegendeOffres() + pmfFilmOffres();
   h += _pmfFormulaireOffres({ metier: D.m[idx][0], appellations: _pmfAppellations(D.m[idx]) }, true);
   h += '<h4 class="ft mt-4">Préparer ma candidature</h4><p class="legende">Le CV et la lettre se préparent dans le module Candidater. Le métier y est repris.</p>' +
     '<button type="button" class="btn btn-outline-primary" data-pmf="cand"><i class="bi bi-send" aria-hidden="true"></i> Préparer ma candidature pour ce métier</button>';
@@ -281,7 +288,7 @@ function _pmfRecruteChoixHTML() {
 }
 var _pmfNiveauOffres = '';   // niveau d'études de la personne, rappelé dans la demande (« Ma lecture », tâche A13) ; vide ailleurs
 function _pmfBlocOffresRecrute() {
-  return '<div id="pmfCandidater" data-ctx="recrute"><p class="legende">Votre demande est préparée ici. Vous la collez ensuite dans l’assistant en ligne de votre choix. Ce qu’il vous répond reste chez lui : cette application ne reprend rien.</p>' +
+  return '<div id="pmfCandidater" data-ctx="recrute">' + pmfLegendeOffres() +
     _pmfRecruteChoixHTML() + '<div class="pmf-rubrique"><h3 class="pmf-rub-titre"><i class="bi bi-geo-alt" aria-hidden="true"></i> Où chercher, puis préparer la demande</h3>' +
     _pmfFormulaireOffres({ metiers: _pmfRecruteChoisis(), niveau: _pmfNiveauOffres }, false) + '</div></div>';
 }

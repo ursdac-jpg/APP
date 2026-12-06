@@ -47,6 +47,7 @@ test('les données : chaque ligne a une date, un titre, un texte, un lien connu 
     assert.ok(n.titre && n.texte, n.date);
     assert.ok(!n.route || app.indexOf("'" + n.route + "':") !== -1, 'route inconnue : ' + n.route);
     assert.ok(!n.route || /^bi-[a-z0-9-]+$/.test(n.icone || ''), 'icône manquante : ' + n.titre);
+    assert.ok(!n.bouton || (!n.route && /^bi-[a-z0-9-]+$/.test(n.icone || '') && new RegExp('id="' + n.bouton + '"').test(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'))), 'bouton du haut inconnu, icône manquante ou route en double : ' + n.titre);
     const t = n.titre + ' ' + n.texte + ' ' + (n.module || '');
     // Seule exception au mot « IA » : le nom du module « Bien utiliser l’IA » (dérogation de Denis du 22/11/2026), cité tel quel.
     const sansNomModule = t.split('Bien utiliser l’IA').join('');
@@ -71,6 +72,12 @@ test('les quatre entrées : entrée connue sinon « appli », origine par défau
   assert.strictEqual(L.nvLibelleOrigine({ origine: 'personne' }), 'Signalé par un utilisateur');
   assert.strictEqual(L.nvLibelleOrigine({ origine: 'nous' }), '', 'rien d affiché pour un défaut repéré par nous');
   assert.strictEqual(L.nvLibelleOrigine({}), '');
+  assert.strictEqual(L.nvLibelleIdee({ origine: 'personne' }), 'Idée d’un utilisateur', 'une nouveauté née d une idée de personne le dit');
+  assert.strictEqual(L.nvLibelleIdee({}), '', 'rien d affiché sans origine');
+  assert.deepStrictEqual(L.nvTranche([1, 2, 3, 4, 5, 6, 7], 5), [1, 2, 3, 4, 5], 'les 5 premiers');
+  assert.deepStrictEqual(L.nvTranche([1, 2], 5), [1, 2], 'moins que la limite : tout');
+  assert.deepStrictEqual(L.nvTranche([1, 2, 3], 0), [1, 2, 3], 'limite nulle : toute la liste');
+  assert.deepStrictEqual(L.nvTranche(null, 5), [], 'liste absente : vide');
   assert.strictEqual(L.nvLibelleAvant({ origine: 'personne' }), 'Ce qui avait été signalé');
   assert.strictEqual(L.nvLibelleAvant({ origine: 'nous' }), 'Ce qui avait été constaté');
   assert.strictEqual(L.nvTotalPastille(2, 3, 4), 9);
@@ -225,7 +232,7 @@ assert.deepStrictEqual(titres({ periode: '60' }), ['Prime de Noël', 'Découvert
 test('entrée « Droits et règles » (lot 3) : barre repliable, recherche, lecture 20 par 20, mois anciens, un seul rendu des cartes', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
   const bloc = src.slice(src.indexOf('// Entrée 2'), src.indexOf('// Entrée 3'));
-  ['id="nvQ"', 'id="nvPlier"', 'id="nvReinit"', 'id="nvPlus"', 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
+  ['id="nvQ"', 'id="nvPlier"', 'id="nvReinit"', 'id="nvPlus"', 'id="nvToutVoir"', 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
   assert.ok(!/localStorage/.test(bloc), 'les filtres ne sont jamais mémorisés');
   assert.ok(!/[–—]/.test(bloc), 'aucun tiret long dans les textes');
   assert.ok(src.indexOf('_nvMarquerRegles') === -1, 'plus de marquage séparé : il se fait avant l’affichage');
@@ -235,13 +242,13 @@ test('entrée « Droits et règles » (lot 3) : barre repliable, recherche, lect
   assert.ok(css.indexOf('.nv-f-recherche ') !== -1 && css.indexOf('.nv-f-effacer ') !== -1);
 });
 
-test('téléphone (consigne 418, lot 4) : trois pastilles seules, nom lu par les lecteurs d écran, nom de l entrée écrit au-dessus', () => {
+test('téléphone (consigne 418, lot 4) : trois pastilles seules, nom lu par les lecteurs d écran, nom de l entrée en grand titre de la page, rappel Nouveautés en petit', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'style.css'), 'utf8');
   assert.ok(src.indexOf('<span class="nv-entree-lib">') !== -1, 'le nom reste dans la page (caché à l écran sur téléphone, lu par les lecteurs d écran)');
-  assert.ok(src.indexOf('id="nvTitreEntree"') !== -1 && src.indexOf('function _nvMajTitreEntree') !== -1);
+  assert.ok(src.indexOf('id="nvTitrePage"') !== -1 && src.indexOf('id="nvRappel"') !== -1 && src.indexOf('function _nvMajTitreEntree') !== -1);
   const media = css.slice(css.indexOf('Téléphone (consigne 418, lot 4'));
-  ['width: 68px', 'height: 68px', 'border-radius: 50%', '.nv-entree .nv-entree-lib', '.nv-entree .nv-compte', '.nv-titre-entree { display: block; }', '@media (max-width: 600px)'].forEach((t) => assert.ok(media.indexOf(t) !== -1, t));
+  ['width: 68px', 'height: 68px', 'border-radius: 50%', '.nv-entree .nv-entree-lib', '.nv-entree .nv-compte', '@media (max-width: 600px)'].forEach((t) => assert.ok(media.indexOf(t) !== -1, t));
 });
 
 test('« Droits et règles » : la recherche garde sa place au milieu, bouton « Tout réinitialiser » présent ou non (consigne de Denis, 16/11/2026)', () => {
@@ -373,7 +380,8 @@ test('consigne 424 : on reste où l’on est, filtres repliés à l’arrivée, 
   assert.ok(/function pageNouveautes\(\) \{\n  _nvReplierFiltres\(\);/.test(nv), 'la page replie les deux filtres à chaque affichage (consigne 431)');
   assert.ok(/function nvOuvrirEntree\(cle\) \{\n  _nvReplierFiltres\(\);/.test(nv), 'plus d’exception à l’arrivée');
   assert.strictEqual((nv.match(/data-signaler-probleme/g) || []).length, 1, 'un seul bouton Signaler, celui qui reprend la forme des fiches');
-  assert.strictEqual((nv.match(/_nvSignaler\('/g) || []).length, 5, 'un bouton en haut de chacune des quatre entrées, plus celui du pied d’une fiche Chiffres');
+  assert.strictEqual((nv.match(/_nvSignaler\('/g) || []).length, 3, 'un bouton en haut de « application » et de « problèmes corrigés », plus celui du pied d’une fiche Chiffres');
+  assert.ok(nv.indexOf("_nvSignaler(ent === 'chiffres'") !== -1, 'un bouton en haut de « droits et règles » et de « chiffres » (même liste, sous les filtres)');
   assert.ok(cc.indexOf('function comprendreLeCadreRenduBoutonSignaler') !== -1 && cc.indexOf('comprendre-le-cadre-signaler--haut') !== -1);
   assert.ok(fs.readFileSync(path.join(__dirname, '..', 'modules', 'remonter', 'index.js'), 'utf8').indexOf('window.scrollTo({ top: 0') !== -1, 'la flèche existe aussi sans filtres (composant commun)');
   assert.ok(cc.indexOf('comprendre-le-cadre-pastille comprendre-le-cadre-pastille--v"><i class="bi bi-patch-check-fill"></i> Vérifié') === -1, 'la pastille Vérifié n’est plus verte');

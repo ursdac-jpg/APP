@@ -1904,12 +1904,23 @@ var _lexiqueIntroDetour = false;
 // l'autre, plus aucun moyen de reculer jusqu'a l'accueil. Meme distinction
 // que regardRecruteurRetour() / regardRecruteurRetourVersPresentation().
 function lexiqueRetour() {
+  // Ouvert depuis la porte « Un mot que je ne comprends pas » de l'ampoule d'aide : « Retour » ramène à la page d'où l'on vient, pas à la présentation ni à l'accueil.
+  if (_lexiqueOrigineAide) { var origine = _lexiqueOrigineAide; _lexiqueOrigineAide = null; naviguerVers(origine); return; }
   _lexiqueEcranIntro = true;
   _lexiqueIntroDetour = false;
   naviguerVers('lexique');
 }
+// Porte « Un mot que je ne comprends pas » de l'ampoule d'aide (fenêtre unique, 04/12/2026) : ouvre la recherche du Lexique et retient la page d'origine.
+// Si la personne était déjà dans le Lexique, rien à retenir : « Retour » garde son comportement d'origine.
+var _lexiqueOrigineAide = null;
+function lexiqueOuvrirDepuisAide(route) {
+  var ouvert = lexiqueOuvrirRecherche('');
+  _lexiqueOrigineAide = (route && route !== 'lexique') ? route : null;
+  return ouvert;
+}
 // Reserve au SEUL bouton "Revoir la presentation" (detour de consultation).
 function lexiqueRevoirPresentation() {
+  _lexiqueOrigineAide = null;
   _lexiqueEcranIntro = true;
   _lexiqueIntroDetour = true;
   naviguerVers('lexique');
@@ -1922,6 +1933,7 @@ function lexiqueRevenirDeLaPresentation() {
 
 // Appelee par la tuile Boite a outils (data/metiers.js).
 function lexiqueDemarrer() {
+  _lexiqueOrigineAide = null;
   _lexiqueEcranIntro = true;
   _lexiqueIntroDetour = false;
   naviguerVers('lexique');
@@ -1958,6 +1970,7 @@ function lexiqueFicheParId(id) {
 // arguments) gardent exactement le comportement d'avant.
 function lexiqueOuvrirFiche(id, retour, provenanceLabel, provenanceRoute, provenanceRetour) {
   if (!_lexiqueTrouverFiche(id)) { return false; }
+  _lexiqueOrigineAide = null;   // une autre entrée que la porte de l'ampoule : « Retour » garde son comportement d'origine
   // Lien profond : la personne cherche un mot precis, on ne l'arrete pas
   // sur la page de presentation.
   _lexiqueEcranIntro = false;
@@ -2131,6 +2144,7 @@ if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' &
 // Ouvre l'ecran de recherche du Lexique, pre-remplit le champ et affiche
 // les resultats correspondants. Toujours vrai (aucune precondition).
 function lexiqueOuvrirRecherche(texte) {
+  _lexiqueOrigineAide = null;   // la porte de l'ampoule (lexiqueOuvrirDepuisAide) retient son origine APRÈS cet appel
   _lexiqueEcranIntro = false;
   _lexiqueIntroDetour = false;
   naviguerVers('lexique');

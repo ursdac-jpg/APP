@@ -470,7 +470,7 @@ function _ucpmP2HtmlRubriqueOffres(etat, cote) {
     '<i class="bi bi-search"></i> ' + libelle + (n ? ' (' + n + ' coché' + (n > 1 ? 's' : '') + ')' : '') + '</button>';
   return '<div class="cv-section mt-3" id="ucpmRubriqueOffres_' + cote + '" style="border:2px dashed var(--accent);">' +
     '<h4>&#128269; Chercher des offres d’emploi</h4>' +
-    '<p class="mb-2">Si vous le souhaitez, vous pouvez aller voir s’il existe des offres d’emploi pour les métiers que vous avez cochés dans cette colonne. L’application vous prépare la demande et ouvre l’assistant en ligne de votre choix. Elle ne reprend rien de ce qu’il vous répond : c’est un repère, vous restez libre d’en faire ce que vous voulez.</p>' +
+    '<p class="mb-1">Si vous le souhaitez, vous pouvez aller voir s’il existe des offres d’emploi pour les métiers que vous avez cochés dans cette colonne.</p>' + ((typeof pmfLegendeOffres === 'function') ? pmfLegendeOffres() : '<p class="legende">L’application vous prépare la demande et ouvre l’assistant en ligne de votre choix. Elle ne reprend rien de ce qu’il vous répond.</p>') + '<p class="mb-2">C’est un repère : vous restez libre d’en faire ce que vous voulez.</p>' +
     '<div class="d-flex flex-wrap gap-2">' + bouton + '</div>' +
     (_ucpmUi2.offres ? _ucpmP2PanneauOffresColonne(etat, cote) : '') +
     '</div>';

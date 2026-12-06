@@ -1641,7 +1641,7 @@ function _comprendreLeCadreChargerPourNeRienRaterAccueil() {
 // `enHaut` (page Nouveautés, consigne 424) : le même bouton, en tête de page ou de rubrique, sans trait au-dessus ; la même forme partout.
 function _comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut) {
   return '<div class="comprendre-le-cadre-signaler' + (enHaut ? ' comprendre-le-cadre-signaler--haut' : ' mt-4') + '">' +
-    '<p class="small mb-2">' + phrase + '</p>' +
+    (phrase ? '<p class="small mb-2">' + phrase + '</p>' : '') +
     '<button type="button" class="btn btn-sm comprendre-le-cadre-signaler-btn" data-signaler-probleme="1" data-signaler-page="' +
       _comprendreLeCadreEchapper(nomPage).replace(/"/g, '&quot;') + '"><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button>' +
   '</div>';

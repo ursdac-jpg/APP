@@ -60,6 +60,10 @@ function nvEntreeValide(cle) { return NV_ENTREES.indexOf(cle) !== -1 ? cle : 'ap
 function nvOrigine(p) { return p && p.origine === 'personne' ? 'personne' : 'nous'; }
 // Seulement « Signalé par un utilisateur » ; un défaut repéré par nous n'affiche rien (décision de Denis, 10/11/2026 : pas prétentieux).
 function nvLibelleOrigine(p) { return nvOrigine(p) === 'personne' ? 'Signalé par un utilisateur' : ''; }
+// Origine d'une nouveauté de l'application : « Idée d'un utilisateur » seulement quand la ligne de data/nouveautes.js porte origine: 'personne' (consigne 719 b, 06/12/2026). Rien n'est affiché sinon.
+function nvLibelleIdee(n) { return n && n.origine === 'personne' ? 'Idée d’un utilisateur' : ''; }
+// Les `limite` premiers éléments d'une liste (« Voir les suivants » de « Problèmes corrigés »). Une limite invalide ou nulle donne toute la liste.
+function nvTranche(liste, limite) { var l = Array.isArray(liste) ? liste : []; var n = Math.floor(Number(limite)); return n > 0 ? l.slice(0, n) : l.slice(); }
 function nvLibelleAvant(p) { return nvOrigine(p) === 'personne' ? 'Ce qui avait été signalé' : 'Ce qui avait été constaté'; }
 
 // Nombre affiché sur la pastille du bouton : les nombres des quatre entrées additionnés (un nombre inconnu ou négatif compte zéro ; nChiffres est facultatif).
@@ -226,6 +230,6 @@ function nvReglesFiltrer(liste, f, ctx, sauf) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { nvMemoireNeuve: nvMemoireNeuve, nvLireMemoire: nvLireMemoire, nvEcrireMemoire: nvEcrireMemoire, nvCleElement: nvCleElement, nvEstVu: nvEstVu, nvNonVus: nvNonVus, nvMarquerVus: nvMarquerVus, nvNettoyer: nvNettoyer, nvIsoMoinsJours: nvIsoMoinsJours, NV_CLE_STOCKAGE: NV_CLE_STOCKAGE, NV_JOURS_NOUVEAU: NV_JOURS_NOUVEAU, nvAgeJours: nvAgeJours, nvEstNouveau: nvEstNouveau, nvCompterNouveaux: nvCompterNouveaux, nvDateFr: nvDateFr, nvMoisFr: nvMoisFr, nvGrouperParMois: nvGrouperParMois,
-    NV_ENTREES: NV_ENTREES, nvEntreeValide: nvEntreeValide, nvOrigine: nvOrigine, nvLibelleOrigine: nvLibelleOrigine, nvLibelleAvant: nvLibelleAvant, nvTotalPastille: nvTotalPastille,
+    NV_ENTREES: NV_ENTREES, nvEntreeValide: nvEntreeValide, nvOrigine: nvOrigine, nvLibelleOrigine: nvLibelleOrigine, nvLibelleIdee: nvLibelleIdee, nvTranche: nvTranche, nvLibelleAvant: nvLibelleAvant, nvTotalPastille: nvTotalPastille,
     NV_DOMAINE_CADRE: NV_DOMAINE_CADRE, NV_CADRES_A_PART: NV_CADRES_A_PART, nvCadreDuDomaine: nvCadreDuDomaine, nvDomaineConnu: nvDomaineConnu, nvSansAccents: nvSansAccents, nvReglesFiltrer: nvReglesFiltrer, nvReglesDansPeriode: nvReglesDansPeriode, nvReglesAvenir: nvReglesAvenir, nvJoursEntreIso: nvJoursEntreIso };
 }

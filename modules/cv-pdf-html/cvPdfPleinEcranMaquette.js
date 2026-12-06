@@ -1450,8 +1450,12 @@ function ouvrirPleinEcranMaquette(cible) {
     '<div class="plein-tete"><button type="button" class="mep-btn" id="mqRetour">&larr; Revenir aux r&eacute;glages</button>' +
     '<span class="hint" id="mqHint">Vous agissez directement sur le CV.</span><span class="hint" id="mqPage" style="margin-left:auto"></span>' +
     '<button type="button" class="mep-btn mq-agrandir" id="mqAgrandir" aria-pressed="false">&#128269; Agrandir le CV</button>' +
+    // L'ampoule de l'application est cachée sous le grand aperçu : ce bouton lance la même visite guidée (contexte « cv-grand-apercu », js/app.js).
+    '<button type="button" class="mep-btn" id="mqAide" aria-label="Aide sur cette page" title="Aide sur cette page">&#128161; Aide</button>' +
     '<button type="button" class="mep-btn mq-outils-btn" id="mqOutilsBtn" aria-expanded="true">Outils &#9662;</button></div>' +
     '<div class="plein-corps"><div class="plein-outils">' +
+    // Film du grand aperçu, tout en haut de la colonne d'outils (consigne 709) ; chaîne vide si le module des films n'est pas chargé.
+    (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('grand-apercu') : '') +
     '<button type="button" class="t" id="mqTTexte">&#9997;&#65039; Modifier le texte</button>' +
     '<button type="button" class="t" id="mqTEntete">&#10530; R&eacute;gler l&rsquo;en-t&ecirc;te</button>' +
     '<button type="button" class="t" id="mqTCouleurs">&#127912; Modifier les couleurs</button>' +
@@ -1523,6 +1527,7 @@ function ouvrirPleinEcranMaquette(cible) {
     _mqEl('mqHint').textContent = _mqTexteAide();
     _mqRendu();
   };
+  _mqEl('mqAide').onclick = function () { if (typeof demarrerVisiteGuideePage === 'function') { demarrerVisiteGuideePage(); } };
   _mqEl('mqOutilsBtn').onclick = function () { _mqPlein.outilsPlies = !_mqPlein.outilsPlies; _mqMajOutilsPlies(); _mqAjusterEchelle(); };
   _mqEl('mqTTexte').onclick = function () { _mqBasculer('texte'); };
   _mqEl('mqTEntete').onclick = function () { _mqBasculer('entete'); };

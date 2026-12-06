@@ -164,7 +164,7 @@ function _idpConstruireDiapos() {
     html: '<h2><i class="bi bi-shield-lock" aria-hidden="true"></i>Vos informations</h2><ul class="idp-liste">' +
       _idpLigne('bi-laptop', 'Elles restent <strong>sur votre appareil</strong>, tant que la page est ouverte') +
       _idpLigne('bi-floppy', 'La <strong>disquette</strong> les enregistre dans un fichier, chez vous') +
-      _idpLigne('bi-eye-slash', 'Vous pouvez <strong>masquer</strong> votre nom, votre téléphone et votre e-mail avant d’écrire à l’assistant') + '</ul>' });
+      _idpLigne('bi-shield-lock', 'Vous pouvez <strong>masquer</strong> votre nom, votre téléphone et votre e-mail avant d’écrire à l’assistant') + '</ul>' });
 
   d.push({ notes: 'Pour un public de conseillers uniquement. À passer si la salle est composée de personnes accompagnées.',
     html: '<h2><i class="bi bi-people" aria-hidden="true"></i>Pour les professionnels de l’accompagnement</h2><ul class="idp-liste">' +

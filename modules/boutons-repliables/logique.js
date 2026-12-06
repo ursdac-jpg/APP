@@ -6,7 +6,7 @@
    ============================================================ */
 
 var BR_GROUPES = {
-  gauche: { boutons: ['btnPreferencesAffichage', 'btnAide', 'btnSessionTransfert', 'btnNouveautes'], panneaux: ['panneauPreferencesAffichage', 'panneauAide', 'panneauSessionTransfert'],
+  gauche: { boutons: ['btnPreferencesAffichage', 'btnAide', 'btnSessionTransfert', 'btnNouveautes'], panneaux: ['panneauPreferencesAffichage', 'panneauSessionTransfert'],
     fleche: 'flecheBoutonsGauche', classe: 'repli-gauche', libelle: 'les boutons du haut' },
   intro: { boutons: ['btnIntroduction'], panneaux: [], fleche: 'flecheIntroduction', classe: 'repli-intro', libelle: 'Introduction' },
   droite: { boutons: ['btnCarnet', 'btnJournalParcours', 'btnComparerPanier'], panneaux: ['panneauCarnet', 'panneauJournalParcours', 'panneauComparerPanier'],

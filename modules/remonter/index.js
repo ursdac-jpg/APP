@@ -59,6 +59,26 @@ function remonterInstaller() {
   window.addEventListener('resize', remonterMettreAJour);
 }
 
+// La MÊME flèche (même bouton, même dessin, même seuil) posée dans un conteneur qui défile lui-même, par exemple le panneau « Mon affichage » (04/12/2026).
+// parent = l'élément qui porte la flèche (position fixe ou relative) ; selecteurFocus = ce qui reçoit le focus après le retour en haut.
+function remonterBrancherConteneur(conteneur, parent, selecteurFocus) {
+  if (typeof document === 'undefined' || !conteneur || !parent || parent.querySelector('.fleche-remonter')) { return null; }
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'fleche-remonter'; b.hidden = true;
+  b.setAttribute('aria-label', 'Remonter en haut'); b.title = 'Remonter en haut';
+  b.innerHTML = '<i class="bi bi-arrow-up" aria-hidden="true"></i>';
+  var maj = function () { b.hidden = !remonterDoitEtreVisible(conteneur.scrollTop || 0, conteneur.clientHeight || 0, null, ''); };
+  conteneur.addEventListener('scroll', maj, { passive: true });
+  b.addEventListener('click', function () {
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    conteneur.scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' });
+    var f = selecteurFocus ? parent.querySelector(selecteurFocus) : null;
+    if (f) { f.focus({ preventScroll: true }); }
+  });
+  parent.appendChild(b);
+  return b;
+}
+
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', remonterInstaller); } else { remonterInstaller(); }
 }

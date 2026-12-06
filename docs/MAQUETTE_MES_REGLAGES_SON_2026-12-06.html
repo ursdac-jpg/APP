@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  Maquette (concept cliquable) : « Mes réglages » = « Mon affichage » + « Le son » (consigne 718, Denis, 05/12/2026). Rien n'est codé dans l'application.
+  Elle réutilise le vrai style du panneau (css/style.css, modules/panneau-affichage/panneauAffichage.css) et les vrais libellés de « Mon affichage » ; seul le bloc « Le son » et les rappels sont nouveaux (cadre bleu « NOUVEAU »).
+  Ouverture : http://localhost:8123/docs/MAQUETTE_MES_REGLAGES_SON_2026-12-06.html
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Mes réglages : le son et l'affichage</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/panneau-affichage/panneauAffichage.css">
+<link rel="stylesheet" href="../modules/video-presentation/videoPresentation.css">
+<style>
+  .mq-bandeau { position: sticky; top: 0; z-index: 3000; background: #1b212c; color: #f3f5f8; padding: .55rem .8rem; font-size: .85rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+  .mq-bandeau button { font-size: .85rem; border-radius: 6px; border: 1px solid #8a93a3; background: #2a3242; color: #f3f5f8; padding: .25rem .7rem; }
+  .mq-bandeau button.actif { background: #0d6efd; border-color: #0d6efd; }
+  .mq-page { max-width: 1000px; margin: 1rem auto; padding: 0 .8rem; display: grid; grid-template-columns: 400px 1fr; gap: 1.2rem; align-items: start; }
+  .mq-page.mq-tel { grid-template-columns: 1fr; max-width: 375px; }
+  .mq-note { border: 2px dashed var(--warning-border); background: var(--warning-bg-subtle); color: var(--text-strong); border-radius: 10px; padding: .55rem .8rem; font-size: .88rem; margin: .8rem 0; }
+  .mq-nouveau { outline: 3px solid #0d6efd; outline-offset: 3px; border-radius: 10px; position: relative; }
+  .mq-nouveau::before { content: "NOUVEAU"; position: absolute; top: -.85rem; right: .6rem; background: #0d6efd; color: #fff; font-size: .7rem; font-weight: 800; padding: .05rem .5rem; border-radius: 8px; z-index: 2; }
+  /* Le panneau est posé dans la page (dans l'application il est fixe, à gauche) */
+  .mq-panneau { position: static !important; width: 100% !important; max-height: none !important; border: 2px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); overflow: hidden; }
+  .mq-tel .mq-panneau { max-width: 375px; }
+  /* Bloc « Le son » : en haut, d'un autre dessin que les tuiles de réglage */
+  .son-bloc { margin: .8rem .9rem .5rem; padding: .7rem .8rem .8rem; border: 2px solid var(--accent); border-radius: 12px; background: var(--accent-bg-subtle); color: var(--text-strong); }
+  .son-bloc h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 .15rem; display: flex; align-items: center; gap: .45rem; }
+  .son-bloc .aff-aide { margin: 0 0 .55rem; }
+  .son-rang { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+  .son-btn { min-height: 44px; border: 2px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px; padding: .3rem .9rem; font-weight: 800; display: inline-flex; align-items: center; gap: .45rem; }
+  .son-btn.coupe { background: var(--bg-card); color: var(--accent-texte); }
+  .son-volume { flex: 1 1 140px; display: flex; align-items: center; gap: .5rem; min-width: 140px; }
+  .son-volume input { flex: 1; min-height: 44px; }
+  .son-etat { font-weight: 800; margin-top: .45rem; }
+  .son-iphone { font-size: .85rem; color: var(--text-muted); margin-top: .4rem; }
+  .aff-titre-partie { margin: 1rem .9rem .1rem; font-size: 1rem; font-weight: 800; color: var(--text-strong); display: flex; align-items: center; gap: .4rem; border-top: 2px solid var(--border-strong); padding-top: .8rem; }
+  /* Rappel « Son coupé » */
+  .rappel-son { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; border: 2px solid var(--warning-border); background: var(--warning-bg-subtle); color: var(--text-strong); border-radius: 10px; padding: .4rem .7rem; margin: .5rem 0; font-weight: 700; }
+  .rappel-son button { min-height: 44px; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: 10px; padding: .2rem .8rem; font-weight: 800; }
+  .mq-barre { display: flex; gap: .5rem; padding: .5rem; background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; margin-bottom: .8rem; align-items: center; }
+  .mq-barre .rond { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; color: var(--accent); background: var(--bg-card); font-size: 1.15rem; }
+  .mq-barre .rond .pt { position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; border-radius: 50%; background: #d9381e; color: #fff; font-size: .7rem; display: none; align-items: center; justify-content: center; }
+  .mq-sourd .mq-barre .rond.reglages .pt { display: flex; }
+  .mq-film { border: 2px solid var(--border-strong); border-radius: 12px; padding: .6rem .8rem; background: var(--bg-card); margin-bottom: .8rem; }
+  .mq-film .ecran { background: #222; color: #fff; border-radius: 8px; height: 110px; display: flex; align-items: center; justify-content: center; margin-top: .4rem; }
+  .mq-variantes label { display: block; margin: .25rem 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="mq-bandeau">
+  <strong>Maquette : Mes réglages (le son et l'affichage)</strong>
+  <span>Écran :</span>
+  <button type="button" id="mqOrdi" class="actif">Ordinateur</button>
+  <button type="button" id="mqTel">Téléphone</button>
+  <span>Appareil :</span>
+  <button type="button" id="mqVolOui" class="actif">Volume réglable</button>
+  <button type="button" id="mqVolNon">iPhone (coupure seulement)</button>
+</div>
+
+<div class="mq-page" id="mqPage">
+  <div>
+    <div class="mq-note"><strong>Ce que montre cette maquette.</strong> À gauche, le panneau de la roue dentée, renommé <strong>« Mes réglages »</strong>. Le bloc <strong>« Le son »</strong> est tout en haut, d'un dessin différent des tuiles. Dessous, « Mon affichage » est inchangé (mêmes tuiles, mêmes boutons). À droite : comment le son coupé est rappelé, et un film pour essayer.</div>
+
+    <div class="mq-panneau" id="mqPanneau" role="dialog" aria-label="Mes réglages">
+      <div class="aff-tete">
+        <h6><i class="bi bi-gear" aria-hidden="true"></i> Mes réglages</h6>
+        <button type="button" class="aff-fermer"><i class="bi bi-x-lg" aria-hidden="true"></i> Fermer</button>
+      </div>
+      <div class="aff-corps">
+        <div class="son-bloc mq-nouveau" id="sonBloc">
+          <h3><i class="bi bi-volume-up-fill" id="sonIcone" aria-hidden="true"></i> Le son des films</h3>
+          <p class="aff-aide">Ce réglage s'applique à <strong>tous les films</strong> de l'application. Si vous coupez le son ici, il est coupé partout.</p>
+          <div class="son-rang">
+            <button type="button" class="son-btn" id="sonBtn"><i class="bi bi-volume-mute-fill" aria-hidden="true"></i> <span id="sonBtnTxt">Couper le son</span></button>
+            <label class="son-volume" id="sonVolume"><span>Volume</span><input type="range" min="0" max="100" value="70" id="sonRange" aria-label="Volume des films"></label>
+          </div>
+          <div class="son-etat" id="sonEtat" role="status">Le son est activé.</div>
+          <p class="son-iphone" id="sonIphone" hidden>Sur cet appareil, le volume se règle avec les boutons du téléphone. Ici, vous pouvez seulement couper ou remettre le son.</p>
+        </div>
+
+        <h2 class="aff-titre-partie"><i class="bi bi-brightness-high" aria-hidden="true"></i> Mon affichage</h2>
+        <section class="aff-section">
+          <h3>Fond de l’écran</h3>
+          <p class="aff-aide">Clair ou sombre. Le sombre est plus doux pour les yeux le soir.</p>
+          <div class="aff-tuiles aff-tuiles-2">
+            <button type="button" class="aff-tuile actif" aria-pressed="true"><span class="aff-image" aria-hidden="true"><span class="aff-mini aff-mini-clair"><i></i><i></i></span></span><span class="aff-nom">Clair</span></button>
+            <button type="button" class="aff-tuile" aria-pressed="false"><span class="aff-image" aria-hidden="true"><span class="aff-mini aff-mini-sombre"><i></i><i></i></span></span><span class="aff-nom">Sombre</span></button>
+          </div>
+        </section>
+        <section class="aff-section">
+          <h3>Confort de lecture</h3>
+          <p class="aff-aide">Lettres plus larges et plus espacées, pour fatiguer moins les yeux. (…suite inchangée : mode daltonien, taille du texte, couleur des boutons, police, cartes de l'accueil)</p>
+        </section>
+      </div>
+      <div class="aff-pied" style="display:flex;gap:.5rem;padding:.7rem .9rem;border-top:2px solid var(--border-strong)">
+        <button type="button" class="btn btn-primary">Terminé</button>
+        <button type="button" class="btn btn-outline-secondary">Tout remettre comme au départ</button>
+      </div>
+    </div>
+    <div class="mq-note mt-3"><strong>« Tout remettre comme au départ »</strong> : remet aussi le son (activé, volume d'origine), avec le même message « Annuler » que pour l'affichage.</div>
+  </div>
+
+  <div id="mqDroite">
+    <h2 class="h5">Le rappel « son coupé »</h2>
+    <div class="mq-variantes mq-note">
+      <strong>Choisissez où rappeler que le son est coupé :</strong>
+      <label><input type="radio" name="mqRappel" value="a" checked> <strong>A (recommandé).</strong> Dans chaque film, au-dessus de la lecture, avec le bouton « Remettre le son » + un point rouge sur la roue dentée.</label>
+      <label><input type="radio" name="mqRappel" value="b"> <strong>B.</strong> Seulement le point rouge sur la roue dentée (discret, sans texte).</label>
+      <label><input type="radio" name="mqRappel" value="c"> <strong>C.</strong> Seulement dans chaque film (rien près de la roue).</label>
+    </div>
+
+    <div class="mq-barre" aria-label="Boutons du haut (extrait)">
+      <span class="rond reglages"><i class="bi bi-gear"></i><span class="pt mq-nouveau" style="outline:none"><i class="bi bi-volume-mute-fill" style="font-size:.65rem"></i></span></span>
+      <span class="rond"><i class="bi bi-lightbulb"></i></span>
+      <span class="rond"><i class="bi bi-floppy"></i></span>
+      <span class="rond"><i class="bi bi-megaphone"></i></span>
+      <small class="text-muted">Le bouton de la roue s'appelle « Mes réglages ».</small>
+    </div>
+
+    <div class="mq-film">
+      <strong>Un film de l'application (exemple)</strong>
+      <div class="rappel-son mq-nouveau" id="rappel" hidden>
+        <span><i class="bi bi-volume-mute-fill" aria-hidden="true"></i> Le son est coupé.</span>
+        <button type="button" id="rappelBtn"><i class="bi bi-volume-up-fill" aria-hidden="true"></i> Remettre le son</button>
+      </div>
+      <div class="ecran"><span><i class="bi bi-play-circle-fill" style="font-size:2.2rem"></i></span></div>
+    </div>
+
+    <div class="mq-note"><strong>Idée de Denis, retenue :</strong> si la personne règle le volume ou la coupure directement sur un film, ce réglage est retenu et appliqué à tous les films, et il se voit ici. Il reste sur l'appareil (comme « Mon affichage »), jamais dans la disquette.</div>
+    <div class="mq-note"><strong>Sur iPhone</strong> (bouton « iPhone » en haut) : le téléphone ignore le volume réglé par un site ; seul « Couper le son » agit. Le curseur disparaît et une phrase l'explique.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var page = document.getElementById('mqPage'), coupe = false, vol = 70, rappel = 'a';
+  function maj() {
+    document.getElementById('sonBtnTxt').textContent = coupe ? 'Remettre le son' : 'Couper le son';
+    document.getElementById('sonBtn').classList.toggle('coupe', !coupe ? false : true);
+    document.getElementById('sonBtn').querySelector('i').className = 'bi ' + (coupe ? 'bi-volume-up-fill' : 'bi-volume-mute-fill');
+    document.getElementById('sonIcone').className = 'bi ' + (coupe ? 'bi-volume-mute-fill' : 'bi-volume-up-fill');
+    document.getElementById('sonEtat').textContent = coupe ? 'Le son est coupé : aucun film ne fait de bruit.' : 'Le son est activé (volume ' + vol + ' sur 100).';
+    document.getElementById('sonRange').disabled = coupe;
+    document.getElementById('rappel').hidden = !(coupe && (rappel === 'a' || rappel === 'c'));
+    document.body.classList.toggle('mq-sourd', coupe && (rappel === 'a' || rappel === 'b'));
+  }
+  document.getElementById('sonBtn').onclick = function () { coupe = !coupe; maj(); };
+  document.getElementById('rappelBtn').onclick = function () { coupe = false; maj(); };
+  document.getElementById('sonRange').oninput = function () { vol = this.value; maj(); };
+  document.querySelectorAll('[name=mqRappel]').forEach(function (r) { r.onchange = function () { rappel = r.value; maj(); }; });
+  function ecran(tel) { page.classList.toggle('mq-tel', tel); document.getElementById('mqTel').classList.toggle('actif', tel); document.getElementById('mqOrdi').classList.toggle('actif', !tel); }
+  document.getElementById('mqOrdi').onclick = function () { ecran(false); };
+  document.getElementById('mqTel').onclick = function () { ecran(true); };
+  function appareil(volume) { document.getElementById('sonVolume').hidden = !volume; document.getElementById('sonIphone').hidden = volume; document.getElementById('mqVolOui').classList.toggle('actif', volume); document.getElementById('mqVolNon').classList.toggle('actif', !volume); }
+  document.getElementById('mqVolOui').onclick = function () { appareil(true); };
+  document.getElementById('mqVolNon').onclick = function () { appareil(false); };
+  maj();
+})();
+</script>
+</body>
+</html>

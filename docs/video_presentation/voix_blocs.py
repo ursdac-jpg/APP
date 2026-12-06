@@ -1,4 +1,8 @@
-import json, sys, wave, re
+import json, sys, wave, re, os
+# ANCIENNE CHAÎNE, voix Piper « Tom » seulement (film du 25/11/2026, remplacé le 03/12/2026). Denis, 05/12/2026 : la voix de TOUTES les vidéos est Kokoro « ff_siwis ».
+# Les films se fabriquent avec docs/video_presentation/court/fabriquer.js (Kokoro par défaut). Ce script refuse de tourner, sauf essai volontaire avec VOIX_MOTEUR=piper, jamais pour un film posé.
+if os.environ.get('VOIX_MOTEUR') != 'piper':
+    sys.exit('Voix Piper abandonnée : utiliser court/fabriquer.js (voix Kokoro). Ce script ne sert plus.')
 from piper import PiperVoice
 from piper.config import SynthesisConfig
 sp, = sys.argv[1:2]

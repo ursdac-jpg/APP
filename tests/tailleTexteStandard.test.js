@@ -52,13 +52,13 @@ test('message d\'options d\'affichage : branché dans index.html et appelé AVAN
   assert.ok(appel !== -1 && caleIcones > appel, 'le message doit être posé avant carnetApresNavigation');
 });
 
-test('pages de présentation des modules : une seule colonne comme dans les vidéos (grille 2 sur 2 retirée, consigne 190), Nouveautés une par ligne conservées', () => {
+test('pages de présentation des modules : une seule colonne comme dans les vidéos (grille 2 sur 2 retirée, consigne 190), Nouveautés en fiches dépliables (plus de cartes en trois colonnes, consigne 723)', () => {
   assert.doesNotMatch(css, /\.intro-colonnes|\.intro-seule/, 'plus aucune règle de grille pour les pages de présentation');
   // Consigne 330 (15/11/2026) : plus de plafond de 1440 px, la colonne suit l'écran avec des marges de 20 px (sauf la page d'accueil, qui n'utilise pas ce cadre).
   assert.match(css, /\.page-catalogue-contenu \{ margin-left: auto; margin-right: auto; \}/);
   assert.doesNotMatch(css, /\.page-catalogue-contenu \{[^}]*max-width: 1440px/);
   assert.match(css, /@media \(min-width: 769px\) \{ #app:has\(\.page-catalogue-contenu\) \{ padding-left: 20px; padding-right: 20px; \} \}/);
-  assert.match(css, /\.nv-page \.nv-carte \{ display: grid; grid-template-columns: 10\.5rem minmax\(0, 1fr\) 17rem;/);
+  assert.doesNotMatch(css, /\.nv-page \.nv-carte \{/, 'les cartes en trois colonnes sont remplacées par des fiches dépliables');
   const app = fs.readFileSync(path.join(RACINE, 'js', 'app.js'), 'utf8');
   const metiers = fs.readFileSync(path.join(RACINE, 'data', 'metiers.js'), 'utf8');
   assert.doesNotMatch(app, /equilibrerGrilleIntro|intro-colonnes/);

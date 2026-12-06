@@ -58,6 +58,13 @@ function _mepEnteteCarteMq(cleIcone, titre, sous, sousSousLeTitre, ouverte) {
     '</div><span class="chev">' + (ouverte ? '&#8963;' : '&#8964;') + '</span></summary>';
 }
 
+// Rappel vidéo d'une carte (idée de Denis, 04/12/2026, consigne 709 suite 8) : une ligne « Voir cette partie en vidéo » qui joue SEULEMENT le passage de la rubrique dans le film « Voir les réglages du CV » (htmlExtraitVideo, repères de data/resumesVideos.js).
+var _MEP_RAPPEL_FILM = { cOrg: 'Organisation du CV', cEntete: 'En-tête de CV', cComp: 'Compétences', cExp: 'Expériences', cForm: 'Formations', cSupp: 'Autres rubriques', cTexte: 'Mise en page et texte', cFormat: 'Format', cAvance: 'Réglages avancés' };
+function _mepRappelFilmMq(idCarte) {
+  var cle = _MEP_RAPPEL_FILM[idCarte];
+  return (cle && typeof htmlExtraitVideo === 'function') ? htmlExtraitVideo('reglages-cv', cle, 'Voir cette partie en vidéo') : '';
+}
+
 // « Sac » des choix de la maquette sans variable dédiée (voir _pdfMqChoix, cvPdfPanneauReglages.js). Même règle
 // de lecture que _mepEtatExperiences : dossier.pdfReglages d'abord (écrit de façon synchrone), l'iframe en repli.
 function _mepEtatChoixMq() {
@@ -783,7 +790,7 @@ function _htmlSecOrganisationMiseEnPage() {
   }
   return '<details class="mep-carte" id="cOrg"' + (_mepCarteOuverte('cOrg', true) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('organisation', 'Organisation du CV', 'Choisissez l\'organisation g&eacute;n&eacute;rale de votre CV.', true, _mepCarteOuverte('cOrg', true)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cOrg') +
     '<div class="org-tete">' +
     '<div class="radio-gros"><button type="button" class="' + (etat.perso ? '' : 'on') + '" data-mep-org-standard>&#9673; Standard (recommand&eacute;)</button>' +
     '<button type="button" class="' + (etat.perso ? 'on' : '') + '" data-mep-org-perso>Personnaliser</button></div>' +
@@ -922,7 +929,7 @@ function _htmlSecEnteteMiseEnPage() {
   // Denis, 2026-09-29 : à l'arrivée, seule « Organisation du CV » est ouverte ; la personne ouvre les autres cartes une à une.
   return '<details class="mep-carte" id="cEntete"' + (_mepCarteOuverte('cEntete', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('entete', 'En-tête de CV', 'Titre affiché sous votre nom, phrase d’accroche', true, _mepCarteOuverte('cEntete', false)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cEntete') +
     '<div class="champ"><label>Titre du CV</label>' + htmlTitreChamp + '</div>' +
     // Sans accroche : tout le rectangle de la phrase devient translucide (elle n'apparaitra pas sur le CV).
     '<div class="champ"><div class="bloc-accroche' + (sansAccroche ? ' inactif' : '') + '"><label>Phrase d’accroche</label>' + htmlAccrocheChamp + '</div>' +
@@ -1097,7 +1104,7 @@ function _htmlSecExperiencesMiseEnPage() {
   var absentes = _mepExperiencesAbsentesDuCV();
   return '<details class="mep-carte" id="cExp"' + (_mepCarteOuverte('cExp', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('experiences', _mepTitreCarte(_PDF_INTITULES.experience, 'Exp&eacute;riences professionnelles'), 'Choisissez la fa&ccedil;on de pr&eacute;senter vos exp&eacute;riences.', true, _mepCarteOuverte('cExp', false)) +
-    '<div class="carte-corps">' + _mepHtmlIntituleMq(_PDF_INTITULES.experience) +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cExp') + _mepHtmlIntituleMq(_PDF_INTITULES.experience) +
     '<div class="quatre">' +
     '<div class="boite"><h4>Mode de pr&eacute;sentation</h4>' +
     radio('mepModePresentation', 'data-mep-mode-presentation', 'A', etat.mode, 'Chronologique', 'Pr&eacute;sentation classique.') +
@@ -1319,7 +1326,7 @@ function _htmlSecFormationsMiseEnPage() {
   ) : '';
   return '<details class="mep-carte" id="cForm"' + (_mepCarteOuverte('cForm', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('formations', _mepTitreCarte(_PDF_INTITULES.formations, 'Formations'), 'Choisissez quelles formations afficher.', false, _mepCarteOuverte('cForm', false)) +
-    '<div class="carte-corps">' + _mepHtmlIntituleMq(_PDF_INTITULES.formations) + '<div class="quatre">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cForm') + _mepHtmlIntituleMq(_PDF_INTITULES.formations) + '<div class="quatre">' +
     '<div class="boite"><h4>Quelles formations montrer</h4>' +
     '<label class="rad"><input type="radio" name="mepFormSel" data-mep-formations="complet"' + (formations === 'complet' ? ' checked' : '') + '> <span class="mot-final">Complet  ' + _mepAideBtn('Tout votre parcours.') + '</span></label>' +
     '<label class="rad"><input type="radio" name="mepFormSel" data-mep-formations="optimise"' + (formations === 'optimise' ? ' checked' : '') + '> <span class="mot-final">Optimis&eacute;  ' + _mepAideBtn('Le dipl&ocirc;me le plus &eacute;lev&eacute; et les formations les plus utiles.') + '</span></label>' +
@@ -1772,7 +1779,7 @@ function _htmlSecCompetencesMiseEnPage() {
   }
   return '<details class="mep-carte" id="cComp"' + (_mepCarteOuverte('cComp', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('competences', _mepTitreCarte(_PDF_INTITULES.competences, 'Comp&eacute;tences'), 'Professionnelles et comportementales : lesquelles montrer, et dans quel ordre.', false, _mepCarteOuverte('cComp', false)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cComp') +
     // Titres modifiables EN HAUT (retour Denis 2026-10-03) : seulement ceux qui sont réellement sur le CV (selon le mode et le modèle).
     '<div class="autres-titres" hidden>' + _mepHtmlIntituleMq(_PDF_INTITULES.competences, true, 'titre g&eacute;n&eacute;ral, aussi celui du bandeau &laquo;&nbsp;Comp&eacute;tences&nbsp;&raquo; du mod&egrave;le Rectangles arrondis') +
     _mepHtmlIntituleMq(_PDF_INTITULES.savoirs, true, 'bo&icirc;te du mod&egrave;le Rectangles arrondis') + '</div>' +
@@ -1795,7 +1802,7 @@ function _htmlSecSupplementairesMiseEnPage() {
   var choix = _mepEtatChoixMq();
   return '<details class="mep-carte" id="cSupp"' + (_mepCarteOuverte('cSupp', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('supplementaires', 'Autres rubriques', 'Certifications, logiciels, langues, centres d&rsquo;int&eacute;r&ecirc;t, informations compl&eacute;mentaires.', false, _mepCarteOuverte('cSupp', false)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cSupp') +
     '<div class="grille-el">' + _htmlZoneCertificationsMq() + _htmlBoiteInfosCompMq() + '</div>' + (_mepNbCertifications() ? _mepHtmlDatesRubrique('cert', true) : '') +
     '<h4 class="mini-titre">Rubriques &agrave; afficher</h4>' +
     '<div class="checks auto">' +
@@ -2229,7 +2236,7 @@ function _htmlSecTexteSimplifieeMiseEnPage() {
   var interligne = ['serre', 'normal', 'aere'].indexOf(c.interligne) !== -1 ? c.interligne : 'normal';
   return '<details class="mep-carte" id="cTexte"' + (_mepCarteOuverte('cTexte', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('texte', 'Mise en page et texte', 'Taille de la police, espacements, colonnes, ic&ocirc;nes...', false, _mepCarteOuverte('cTexte', false)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cTexte') +
     '<div class="grille-el">' +
     '<div class="champ"><label for="mepSelPolice">Police</label>' + htmlPolice + '</div>' +
     '<div class="champ"><label>Taille de</label><div class="seg seg-mini" style="margin-bottom:.3rem">' +
@@ -2258,7 +2265,7 @@ function _htmlSecAvanceMiseEnPage() {
   var choix = _mepEtatChoixMq();
   return '<details class="mep-carte" id="cAvance"' + (_mepCarteOuverte('cAvance', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('avance', 'R&eacute;glages avanc&eacute;s', 'Pour aller plus loin : vous pouvez ne rien changer', false, _mepCarteOuverte('cAvance', false)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cAvance') +
     _mepCkMq('data-mep-justif-simple', 'Texte justifi&eacute; ' + _mepAideBtn('Les bords droits des lignes sont align&eacute;s.'), c.alignement === 'justifie', 'case') +
     _mepCkMq('data-mep-sepcol-simple', 'Trait entre les deux colonnes', !!c.separateurColonnes, 'case') +
     _mepCkMq('data-mep-coin-couleur', 'Coin color&eacute; en haut &agrave; gauche ' + _mepAideBtn('Un coin de couleur en haut &agrave; gauche de la page, derri&egrave;re le texte. Sans effet quand l&rsquo;en-t&ecirc;te est d&eacute;j&agrave; un bandeau color&eacute; ou quand une colonne fonc&eacute;e occupe ce coin.'), _mepEtatCoinCouleur(), 'case') +
@@ -2286,7 +2293,7 @@ function _htmlSecFormatMiseEnPage() {
   }).join('');
   return '<details class="mep-carte" id="cFormat"' + (_mepCarteOuverte('cFormat', false) ? ' open' : '') + '>' +
     _mepEnteteCarteMq('format', 'Format', 'Une page, plusieurs pages, ou un Mini CV A5', false, _mepCarteOuverte('cFormat', false)) +
-    '<div class="carte-corps">' +
+    '<div class="carte-corps">' + _mepRappelFilmMq('cFormat') +
     '<div class="fmt-tuiles">' + tuiles + '</div>' +
     (/^a5-/.test(fmt) ? '<h4 class="mini-titre">R&eacute;glages du Mini CV A5</h4>' + _htmlReglagesA5MiseEnPage(c) : '') +
     '</div></details>';

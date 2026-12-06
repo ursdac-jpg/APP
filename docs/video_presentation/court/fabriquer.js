@@ -4,12 +4,13 @@
    Image de l'application en haut (1280 x 720), bande noire AJOUTÉE dessous (96 px) pour les sous-titres en blanc : la bande ne coupe jamais l'image. */
 const fs = require('fs'), cp = require('child_process'), path = require('path');
 const { chromium } = require('playwright');
-const { CURSEUR, creer, dormir } = require('./lib');
+const { CURSEUR, DOIGT, creer, dormir } = require('./lib');
+const { formatDe } = require('./format');
 const VT = process.env.VIDEO_TRAVAIL || 'C:/Users/Denis/video_travail';
 const FF = fs.readFileSync(VT + '/ffmpeg_path.txt', 'utf8').trim();
 const FP = FF.replace(/ffmpeg\.exe$/, 'ffprobe.exe');
-// Voix : Piper « Tom » par défaut ; VOIX_MOTEUR=kokoro pour la voix Kokoro (consigne 679), qui a son propre environnement Python.
-const PY = process.env.VOIX_MOTEUR === 'kokoro' ? 'C:/Users/Denis/essai_voix/venv/Scripts/python.exe' : 'C:/Users/Denis/piper_venv/Scripts/python.exe';
+// Voix : Kokoro « ff_siwis » PAR DÉFAUT, la seule voix de l'application (consignes 679 et 709 suite 10, 05/12/2026). VOIX_MOTEUR=piper seulement pour un essai jamais posé.
+const PY = process.env.VOIX_MOTEUR === 'piper' ? 'C:/Users/Denis/piper_venv/Scripts/python.exe' : 'C:/Users/Denis/essai_voix/venv/Scripts/python.exe';
 const id = process.argv[2], etape = process.argv[3] || 'tout';
 const sc = require('./scenarios/' + id + '.js');
 const D = VT + '/' + id; fs.mkdirSync(D + '/blocs', { recursive: true }); fs.mkdirSync(D + '/brut', { recursive: true });
@@ -30,15 +31,16 @@ async function enregistrer() {
   for (const f of fs.readdirSync(D + '/brut')) fs.unlinkSync(D + '/brut/' + f);
   // Netteté (02/12/2026) : l'enregistreur vidéo de Playwright plafonne à environ 0,5 Mbit/s, d'où des textes pâteux. On capte donc l'écran image par image (JPEG),
   // en DOUBLE définition (le navigateur travaille à l'échelle 2 : 2560 x 1440 pour un écran de 1280 x 720), puis l'assemblage réduit à 1600 de large avec un débit généreux.
-  const argsNav = ['--force-device-scale-factor=' + (2560 / (/^(\d+)x/.exec(process.env.VIDEO_VP || '') ? +/^(\d+)x/.exec(process.env.VIDEO_VP)[1] : 1280))].concat((sc.navigateur && sc.navigateur.args) || []);
+  const fmt = formatDe(sc);
+  const argsNav = ['--force-device-scale-factor=' + fmt.echelle].concat((sc.navigateur && sc.navigateur.args) || []);
   const b = await chromium.launch(Object.assign({}, sc.navigateur || {}, { args: argsNav }));
   // Taille de la fenêtre simulée : 1280 x 720 par défaut ; VIDEO_VP=1024x576 donne un texte plus gros dans le film (même image finale, page plus étroite).
-  const vp = /^(\d+)x(\d+)$/.exec(process.env.VIDEO_VP || ''); const fenetre = vp ? { width: +vp[1], height: +vp[2] } : { width: 1280, height: 720 };
-  const ctx = await b.newContext(Object.assign({ viewport: fenetre, deviceScaleFactor: 2560 / fenetre.width, acceptDownloads: true }, sc.contexte || {}));
-  await ctx.addInitScript(CURSEUR);
+  const fenetre = fmt.fenetre;
+  const ctx = await b.newContext(Object.assign({ viewport: fenetre, deviceScaleFactor: fmt.echelle, acceptDownloads: true }, fmt.contexte, sc.contexte || {}));
+  await ctx.addInitScript(fmt.tel ? DOIGT : CURSEUR);
   const p = await ctx.newPage(); p.errs = []; global.PG = p;
   p.on('pageerror', e => p.errs.push((e.stack || String(e)).slice(0, 700)));
-  const o = creer(p, duree); o.top();
+  const o = creer(p, duree, sc.zone || fmt.zone); o.tel = fmt.tel; o.top();
   o.ctx = ctx; o.D = D; o.VT = VT;
   // Capture : chaque image reçoit l'instant où elle a été vue, sur la même horloge que la voix (o.maint, en secondes depuis o.top).
   const cdp = await ctx.newCDPSession(p); const images = []; const ecritures = [];
@@ -48,7 +50,7 @@ async function enregistrer() {
     ecritures.push(fs.promises.writeFile(D + '/brut/' + nom, Buffer.from(f.data, 'base64')));
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 85, maxWidth: 2560, maxHeight: 1440, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 85, maxWidth: fmt.capture.maxWidth, maxHeight: fmt.capture.maxHeight, everyNthFrame: 1 });
   const tRes = { debut: 0 };
   o.commencer = () => { tRes.debut = o.maint(); o.finVoix = o.maint(); console.log('début du film à', tRes.debut.toFixed(2)); };
   await sc.jouer(o);
@@ -73,19 +75,19 @@ async function enregistrer() {
 
 function assembler() {
   const tl = JSON.parse(fs.readFileSync(D + '/timeline.json', 'utf8')); const blocs = JSON.parse(fs.readFileSync(D + '/blocs.json', 'utf8'));
-  const t0 = tl.tDebut, duree = tl.fin - t0; const BANDE = 96, H = 720 + BANDE;   // coordonnées des sous-titres : 1280 x 816 (le film final est à l'échelle 1,25 : 1600 x 1020)
+  const fmt = formatDe(sc); const t0 = tl.tDebut, duree = tl.fin - t0; const A = fmt.ass, H = A.Y;   // coordonnées des sous-titres : 1280 x 816 (le film final est à l'échelle 1,25 : 1600 x 1020)
   const cues = blocs.map(b => ({ d: tl.depart[b.id] - t0, f: tl.depart[b.id] - t0 + b.duree + 0.25, t: b.sous_titre }));
   // Le sous-titre reste affiché jusqu'au suivant (la voix se tait pendant les gestes, le texte aide à suivre).
   cues.forEach((c, i) => { if (cues[i + 1]) c.f = cues[i + 1].d - 0.05; else c.f = duree - 0.05; });
   // Sous-titres en blanc sur la bande noire, sous l'image (ASS : taille exacte, pas de mise à l'échelle surprise).
   const ass = t => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60; return h + ':' + String(m).padStart(2, '0') + ':' + x.toFixed(2).padStart(5, '0'); };
-  fs.writeFileSync(D + '/sous.ass', '[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: ' + H + '\nWrapStyle: 0\n\n[V4+ Styles]\n' +
+  fs.writeFileSync(D + '/sous.ass', '[Script Info]\nScriptType: v4.00+\nPlayResX: ' + A.X + '\nPlayResY: ' + H + '\nWrapStyle: 0\n\n[V4+ Styles]\n' +
     'Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n' +
-    'Style: Defaut,Arial,28,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,50,50,16,1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n' +
+    'Style: Defaut,Arial,' + A.police + ',&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,' + A.marge + ',' + A.marge + ',' + A.margeV + ',1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n' +
     cues.map(c => 'Dialogue: 0,' + ass(c.d) + ',' + ass(c.f) + ',Defaut,,0,0,0,,' + c.t).join('\n') + '\n', 'utf8');
   fs.writeFileSync(D + '/sous.srt', cues.map((c, i) => (i + 1) + '\n' + hms(c.d, ',') + ' --> ' + hms(c.f, ',') + '\n' + c.t).join('\n\n') + '\n', 'utf8');
   const entrees = tl.images ? ['-f', 'concat', '-safe', '0', '-i', tl.images] : ['-i', tl.fichier]; const filtres = [];
-  const L = tl.images ? 1600 : 1280, HI = tl.images ? 900 : 720, HF = tl.images ? 1020 : H;   // images en double définition : réduites à 1600 de large (bien plus net que l'ancien 1280)
+  const L = tl.images ? fmt.sortie.L : 1280, HI = tl.images ? fmt.sortie.HI : 720, HF = tl.images ? fmt.sortie.HF : H;   // images en double définition : réduites à 1600 de large (bien plus net que l'ancien 1280)
   filtres.push('[0:v]fps=25,trim=start=' + f3(t0) + ':end=' + f3(tl.fin) + ',setpts=PTS-STARTPTS' + (tl.images ? ',scale=' + L + ':' + HI + ':flags=lanczos+accurate_rnd+full_chroma_int:in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709' : '') + ',pad=' + L + ':' + HF + ':0:0:black,' +
     'ass=sous.ass,format=yuv420p[v]');
   const labels = [];

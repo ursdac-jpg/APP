@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Maquette de placement : films des réglages du CV, du grand aperçu et de la lettre</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="modules/video-presentation/videoPresentation.css">
+<style>
+  body { background: var(--bg-page, #f0f4fa); color: var(--text-strong, #0b1a33); font-family: var(--police-app, "Segoe UI", Roboto, system-ui, sans-serif); line-height: 1.5; margin: 0; }
+  main.mq { max-width: 1180px; margin: 0 auto; padding: 1.2rem 1rem 3rem; --lc: #1e3a5f; }
+  .mq h1 { font-size: 1.5rem; margin: 0 0 0.3rem; }
+  .mq h2 { font-size: 1.15rem; margin: 2rem 0 0.3rem; }
+  .mq p { margin: 0 0 0.6rem; }
+  .mq-doux { color: var(--text-soft, #3a4a5e); font-size: 0.92rem; }
+  .mq-outils { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.8rem 0 0.4rem; }
+  .mq-btn { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent); cursor: pointer; }
+  .mq-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .mq-legende { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-size: 0.9rem; margin: 0.4rem 0 0; }
+  .mq-pastille { display: inline-block; width: 1.3rem; height: 0.8rem; vertical-align: -1px; margin-right: 0.35rem; border-radius: 3px; }
+  .mq-pastille.nouveau { border: 2px dashed var(--warning-border, #d97706); background: var(--warning-bg-subtle, #fff4e0); }
+  .mq-pastille.change { border: 2px dotted var(--success-strong, #1f6f43); background: var(--success-bg-subtle, #e6f4ea); }
+  .mq-pastille.idee { border: 2px dashed var(--accent); background: var(--accent-bg-subtle); }
+  .mq-decisions { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); padding: 0.6rem 0.9rem; border-radius: 0 10px 10px 0; margin: 0.9rem 0 0; font-size: 0.92rem; }
+  .mq-decisions ul { margin: 0.3rem 0 0 1.1rem; padding: 0; }
+
+  .mq-ecran { max-width: 100%; margin: 0 auto; background: var(--bg-page, #f0f4fa); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 0.9rem; transition: max-width 0.2s; }
+  body.mq-tel .mq-ecran { max-width: 375px; }
+  .mq-carte { background: var(--bg-card); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.7rem 0.8rem; margin-bottom: 0.7rem; }
+  .mq-titre { font-weight: 700; font-size: 0.92rem; margin: 0 0 0.4rem; }
+  .mq-bloc { background: color-mix(in srgb, var(--text-soft, #3a4a5e) 14%, var(--bg-card)); border-radius: 5px; height: 0.6rem; margin: 0.3rem 0; }
+  .mq-bloc.l2 { width: 70%; } .mq-bloc.l3 { width: 45%; }
+  .mq-rangee { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .mq-fauxbtn { display: inline-block; font: inherit; font-size: 0.88rem; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 8px; border: 1px solid var(--border-strong, #d5dbe4); background: var(--bg-card); color: var(--text-strong); cursor: default; }
+  button.mq-fauxbtn { cursor: pointer; }
+  .mq-fauxbtn.plein { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mq-fauxbtn.on { border: 2px solid var(--accent); background: var(--accent-bg-subtle); }
+  .mq-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  body.mq-tel .mq-deux { grid-template-columns: 1fr; }
+  .mq-cartes-titres { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem; margin-bottom: 0.7rem; }
+  .mq-cartes-titres div { background: var(--bg-card); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.5rem 0.7rem; font-size: 0.88rem; }
+  .mq-cartes-titres b { display: block; }
+  .mq-cartes-titres span { color: var(--text-soft, #3a4a5e); font-size: 0.82rem; }
+
+  .mq-vignettes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+  .mq-vign { width: 54px; height: 73px; background: #fff; border: 2px solid #d1d5db; border-radius: 4px; position: relative; overflow: hidden; padding: 0; cursor: pointer; }
+  .mq-vign[aria-pressed="true"] { border-color: var(--accent); }
+  .mq-vign i { position: absolute; display: block; background: #9ca3af; height: 2px; left: 6px; right: 6px; }
+  .mq-vign i:nth-child(1) { top: 28px; } .mq-vign i:nth-child(2) { top: 34px; } .mq-vign i:nth-child(3) { top: 40px; right: 18px; } .mq-vign i:nth-child(4) { top: 46px; }
+  .mq-vign b { position: absolute; display: block; background: var(--lc); }
+  .mq-vign.colonne b { left: 0; top: 0; bottom: 0; width: 16px; }
+  .mq-vign.bandeau b { left: 0; right: 0; top: 0; height: 16px; }
+  .mq-vign.titre b { left: 6px; top: 6px; width: 26px; height: 5px; }
+  .mq-vign.filet b { left: 6px; top: 6px; width: 24px; height: 4px; box-shadow: 0 10px 0 -1px var(--lc); }
+  .mq-gab { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .mq-gab > div { text-align: center; font-size: 0.78rem; font-weight: 600; width: 92px; }
+
+  .mq-nouveau { outline: 3px dashed var(--warning-border, #d97706); outline-offset: 3px; border-radius: 12px; position: relative; margin: 1.1rem 0 0.9rem; }
+  .mq-nouveau::before { content: attr(data-etiquette); position: absolute; top: -0.95rem; right: 0.6rem; background: var(--warning-bg-subtle, #fff4e0); color: var(--warning-strong, #92400e); border: 1px solid var(--warning-border, #d97706); font-size: 0.74rem; font-weight: 700; padding: 0 0.45rem; border-radius: 999px; z-index: 2; }
+  .mq-change { outline: 3px dotted var(--success-strong, #1f6f43); outline-offset: 3px; border-radius: 12px; position: relative; }
+  .mq-change::before { content: attr(data-etiquette); position: absolute; top: -0.95rem; right: 0.6rem; background: var(--success-bg-subtle, #e6f4ea); color: var(--success-strong, #1f6f43); border: 1px solid var(--success-strong, #1f6f43); font-size: 0.74rem; font-weight: 700; padding: 0 0.45rem; border-radius: 999px; z-index: 2; }
+  .mq-idee { outline: 3px dashed var(--accent); outline-offset: 4px; border-radius: 12px; position: relative; margin: 1.1rem 0.3rem 0.9rem; padding: 0.1rem; }
+  .mq-idee::before { content: attr(data-etiquette); position: absolute; top: -1.05rem; right: 0.6rem; background: var(--accent-bg-subtle); color: var(--accent-texte, var(--accent)); border: 1px solid var(--accent); font-size: 0.74rem; font-weight: 700; padding: 0 0.45rem; border-radius: 999px; z-index: 2; }
+  .mq-nouveau .vm, .mq-change .vm { margin: 0; }
+  .mq-note { font-size: 0.88rem; border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); padding: 0.5rem 0.7rem; border-radius: 0 8px 8px 0; margin-top: 0.7rem; }
+  .mq-a-tourner { margin-top: 0.6rem; }
+  .mq-image-film { background: #0e1420; color: #cfd8e6; border-radius: 10px; aspect-ratio: 16 / 7; max-width: 960px; margin: 0 auto; display: grid; place-items: center; text-align: center; font-size: 0.9rem; padding: 0.6rem; }
+  .mq-fiche { margin: 0.6rem auto 0; max-width: 960px; border: 1px dashed var(--warning-border, #d97706); background: var(--warning-bg-subtle, #fff4e0); color: var(--text-strong); border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.88rem; }
+  .mq-fiche ol { margin: 0.3rem 0 0.2rem 1.1rem; padding: 0; }
+
+  .mq-grand { display: flex; flex-direction: column; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; overflow: hidden; background: var(--bg-card); min-height: 440px; }
+  .mq-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border, #e2e8f0); background: var(--bg-card); }
+  .mq-grand-corps { display: grid; grid-template-columns: 300px 1fr; flex: 1; }
+  body.mq-tel .mq-grand-corps { grid-template-columns: 1fr; }
+  .mq-outil { border: 1px solid var(--border-strong, #d5dbe4); border-radius: 8px; padding: 0.4rem 0.6rem; margin-bottom: 0.4rem; font-size: 0.85rem; font-weight: 600; background: var(--bg-card); }
+  .mq-petit { border: 1px solid var(--border-strong, #d5dbe4); border-radius: 8px; padding: 0.3rem 0.5rem; font-size: 0.8rem; background: var(--bg-card); }
+  .mq-grand .mq-rangee { margin-bottom: 0.4rem; gap: 0.3rem; }
+  .mq-grand-col { padding: 0.8rem; border-right: 1px solid var(--border, #e2e8f0); background: var(--bg-card); }
+  body.mq-tel .mq-grand-col { border-right: none; border-bottom: 1px solid var(--border, #e2e8f0); }
+  .mq-revenir { position: absolute; top: 12px; left: 12px; z-index: 5; font-size: 0.88rem; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent); }
+  .mq-grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0.9rem 0 0.7rem; }
+  .mq-grille2 .mq-fauxbtn { text-align: left; font-size: 0.85rem; padding: 0.5rem 0.6rem; }
+  .mq-repli { border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.55rem 0.7rem; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.85rem; }
+  .mq-repli.accent { border-color: var(--accent); background: var(--accent-bg-subtle); }
+  .mq-grand-cv { background: color-mix(in srgb, var(--text-soft, #3a4a5e) 10%, var(--bg-page, #f0f4fa)); display: grid; place-items: center; padding: 1rem; }
+  .mq-page { width: 210px; height: 297px; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.28); position: relative; overflow: hidden; }
+  .mq-page .col { position: absolute; left: 0; top: 0; bottom: 0; width: 70px; background: #7a6a3a; }
+  .mq-page i { position: absolute; display: block; background: #9ca3af; height: 4px; left: 84px; right: 14px; }
+
+  /* Lettre : pastilles de couleur et choix de police. */
+  .mq-couleurs { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .mq-couleur { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--bg-card); box-shadow: 0 0 0 1px var(--border-strong, #d5dbe4); cursor: pointer; padding: 0; }
+  .mq-couleur[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
+  .mq-polices-titre { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: var(--text-soft, #3a4a5e); margin: 0.5rem 0 0.25rem; }
+  .mq-lettre-essai { margin-top: 0.7rem; background: #fff; color: #1a1a1a; border: 1px solid #d1d5db; border-radius: 6px; padding: 0.8rem 1rem; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  .mq-lettre-essai b { color: var(--lc); display: block; margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+<main class="mq">
+  <h1>Placement des films : réglages du CV, grand aperçu, réglages de la lettre</h1>
+  <p class="mq-doux">Maquette du 04/12/2026, deuxième version (consignes 708, 709). Rien n'est posé dans l'application. Les écrans sont des schémas fidèles à l'emplacement réel ; les films n'existent pas encore, chaque ligne ouvre donc un encadré qui montre ce que le film contiendra. Dans le film des réglages, la frise numérotée est la vraie (celle de l'application) : cliquez un numéro, le passage s'écrit en clair.</p>
+
+  <div class="mq-decisions"><strong>Ce que Denis a décidé le 04/12/2026</strong>
+    <ul>
+      <li>Réglages du CV : une seule ligne en haut du panneau, « Voir les réglages du CV ». Le film explique la plupart des réglages (en-tête, choix, allures, options) et porte une frise pour aller droit au passage voulu.</li>
+      <li>Plus de film « richesse des modèles » : les allures sobre, standard, créatif et toutes les options sont montrées dans le film des réglages.</li>
+      <li>Grand aperçu : validé, avec le film tout en haut de la colonne, avant les boutons : la même place dans les trois écrans (film d'abord, réglages ensuite).</li>
+      <li>Lettre : la ligne passe tout en haut, avant les formats et les réglages, comme pour le CV. Nom proposé : « Voir les réglages de la lettre ».</li>
+    </ul>
+  </div>
+
+  <div class="mq-outils" role="group" aria-label="Réglages de la maquette">
+    <button type="button" class="mq-btn" id="mqSombre" aria-pressed="false">Mode sombre</button>
+    <button type="button" class="mq-btn" id="mqTel" aria-pressed="false">Largeur de téléphone</button>
+  </div>
+  <div class="mq-legende">
+    <span><span class="mq-pastille nouveau"></span>Nouvelle ligne de film</span>
+    <span><span class="mq-pastille change"></span>Nom qui change</span>
+    <span><span class="mq-pastille idee"></span>Idée proposée par Claude, à valider</span>
+  </div>
+
+  <!-- ===================== ÉCRAN 1 ===================== -->
+  <h2>1. Le panneau de création du CV</h2>
+  <p class="mq-doux">Une seule ligne de film, tout en haut, à la place de l'ancien « Voir comment régler la mise en page ». Les autres lignes (« choisir un modèle », « choisir ses rubriques ») restent où elles sont.</p>
+  <div class="mq-ecran">
+    <div class="mq-nouveau" data-etiquette="Nouvelle ligne">
+      <div data-film-a-tourner="reglages-cv" data-libelle="Voir les réglages du CV" data-duree="4 min"></div>
+    </div>
+    <div class="mq-cartes-titres" aria-label="Les cartes du panneau, telles qu'elles sont aujourd'hui">
+      <div><b>Style rapide, Mise en page, ambiance</b><span>Un style complet en un clic</span></div>
+      <div><b>Allure générale</b><span>Sobre, standard, créatif et les modèles</span></div>
+      <div><b>Organisation du CV</b><span>Options rapides</span></div>
+      <div><b>En-tête de CV</b><span>Titre, accroche, coordonnées, photo</span></div>
+      <div><b>Compétences</b><span>Professionnelles et comportementales</span></div>
+      <div><b>Expériences professionnelles</b><span>Mode, détail, dates, ordre</span></div>
+      <div><b>Formations, expérience personnelle, autres rubriques</b><span>Ce qui s'affiche</span></div>
+      <div><b>Mise en page et texte</b><span>Police, taille, espacements, icônes</span></div>
+      <div><b>Format</b><span>Une page, plusieurs pages, mini CV A5</span></div>
+      <div><b>Réglages avancés et supplémentaires</b><span>Pour aller plus loin</span></div>
+    </div>
+    <div class="mq-note">Les repères de la frise suivent les cartes réelles du panneau, pour que la personne retrouve à l'écran ce que le film vient de montrer. Le film dure plus longtemps qu'un petit geste (de l'ordre de trois minutes, comme une présentation de module, consigne 693) : c'est la frise qui évite de tout regarder. Durée affichée sur la ligne : estimation, à mettre à jour après le tournage.</div>
+    <div class="mq-note">Le film « richesse des modèles » (64 s, déjà tourné) n'est pas posé : ses images servent de matière au film des réglages.</div>
+  </div>
+
+  <!-- ===================== ÉCRAN 2 ===================== -->
+  <h2>2. Le grand aperçu (bouton « Aperçu en plein écran », ou clic sur le petit CV)</h2>
+  <p class="mq-doux">Corrigé le 04/12/2026 : la première version de cette maquette dessinait l'ANCIEN grand aperçu (celui des modèles « héritage »). Celui qu'on voit aujourd'hui, avec les modèles de la galerie, a une barre du haut (« Revenir aux réglages », estimation de pages, « Agrandir le CV » et « Outils » sur téléphone) et une colonne d'outils à gauche. Même place que pour le CV et la lettre : le film est tout en haut de la colonne d'outils, avant les boutons.</p>
+  <div class="mq-ecran">
+    <div class="mq-grand">
+      <div class="mq-barre"><span class="mq-revenir" style="position:static">&#8592; Revenir aux réglages</span><span class="mq-doux">Vous agissez directement sur le CV.</span><span class="mq-doux" style="margin-left:auto">Estimation : le CV tient sur 1 page</span></div>
+      <div class="mq-grand-corps">
+        <div class="mq-grand-col">
+          <div class="mq-nouveau" data-etiquette="Nouvelle ligne">
+            <div data-film-a-tourner="grand-apercu" data-libelle="Voir comment utiliser le grand aperçu" data-duree="2 min"></div>
+          </div>
+          <div class="mq-outil">&#9997;&#65039; Modifier le texte</div>
+          <div class="mq-outil">&#10530; Régler l'en-tête</div>
+          <div class="mq-outil">&#127912; Modifier les couleurs</div>
+          <div class="mq-outil">&#8597; Déplacer expériences, formations et missions</div>
+          <div class="mq-outil">&#10021; Régler le corps du CV</div>
+          <div class="mq-rangee"><span class="mq-petit">&#8617; Annuler le dernier réglage</span><span class="mq-petit">&#8634; Disposition automatique</span></div>
+          <div class="mq-outil">&#8597; Espacer les rubriques</div>
+          <div class="mq-outil">&#10005; Retirer des missions et des compétences</div>
+          <div class="mq-outil">&#10005; Retirer une rubrique ou une mission</div>
+          <div class="mq-rangee"><span class="mq-petit">&#8617; Annuler le dernier retrait</span><span class="mq-petit">&#8646; Tout remettre</span></div>
+        </div>
+        <div class="mq-grand-cv"><div class="mq-page"><div class="col"></div><i style="top:30px"></i><i style="top:42px"></i><i style="top:54px;right:70px"></i><i style="top:90px"></i><i style="top:102px"></i><i style="top:114px"></i><i style="top:126px;right:60px"></i><i style="top:162px"></i><i style="top:174px"></i><i style="top:186px;right:80px"></i></div></div>
+      </div>
+    </div>
+    <div class="mq-note">Le film « Voir comment enregistrer en PDF » n'est pas dans ce grand aperçu : il n'y a donc rien à déplacer. Le « Style rapide » et la « Mise en page » ne sont plus dans le grand aperçu (ils restent dans les réglages) : le film n'en parle que pour renvoyer aux réglages.</div>
+  </div>
+
+  <!-- ===================== ÉCRAN 3 ===================== -->
+  <h2>3. La lettre de motivation</h2>
+  <p class="mq-doux">La ligne est tout en haut, avant les formats et les réglages, comme pour le CV. Tout se règle au même endroit, partagé par tous les parcours de la lettre : une seule pose suffit. Deux idées de variété (couleurs et polices) sont proposées plus bas, dans des cadres bleus, et sont à valider.</p>
+  <div class="mq-ecran" id="mqLettre">
+    <div class="mq-nouveau" data-etiquette="Nouvelle ligne">
+      <div data-film-a-tourner="reglages-lettre" data-libelle="Voir les réglages de la lettre" data-duree="2 min"></div>
+    </div>
+    <div class="mq-carte">
+      <div class="mq-rangee"><span class="mq-fauxbtn on">Feuille A4</span><span class="mq-fauxbtn">Message par mail</span></div>
+      <div style="margin-top:0.7rem"><span class="mq-fauxbtn plein">&#128207; Mise en page</span> <span class="mq-doux">Fait tenir la lettre sur une page, ni trop petite ni trop serrée.</span></div>
+    </div>
+    <div class="mq-carte">
+      <p class="mq-titre">&#127912; Gabarit</p>
+      <div class="mq-gab" id="mqGab">
+        <div><button type="button" class="mq-vign" aria-pressed="true" aria-label="Sobre"><i></i><i></i><i></i><i></i></button>Sobre</div>
+        <div><button type="button" class="mq-vign filet" aria-pressed="false" aria-label="En-tête et filet"><b></b><i></i><i></i><i></i><i></i></button>En-tête et filet</div>
+        <div><button type="button" class="mq-vign colonne" aria-pressed="false" aria-label="Colonne colorée"><b></b><i></i><i></i><i></i><i></i></button>Colonne colorée</div>
+        <div><button type="button" class="mq-vign bandeau" aria-pressed="false" aria-label="Bandeau coloré"><b></b><i></i><i></i><i></i><i></i></button>Bandeau coloré</div>
+        <div><button type="button" class="mq-vign titre" aria-pressed="false" aria-label="Titre et informations"><b></b><i></i><i></i><i></i><i></i></button>Titre et informations</div>
+      </div>
+    </div>
+
+    <div class="mq-idee" data-etiquette="Idée : les couleurs du CV">
+      <div class="mq-carte" style="margin:0">
+        <p class="mq-titre">&#127752; Couleur</p>
+        <div class="mq-couleurs" id="mqCouleurs"></div>
+        <div style="margin-top:0.6rem"><span class="mq-fauxbtn">&#127912; Reprendre la couleur de mon CV</span> <span class="mq-fauxbtn">Par défaut</span></div>
+        <p class="mq-doux" style="margin:0.5rem 0 0">Aujourd'hui : six couleurs, qui ne sont pas celles du CV. Idée : proposer les douze couleurs de base du CV, pour qu'une lettre puisse reprendre exactement la teinte du CV.</p>
+      </div>
+    </div>
+
+    <div class="mq-idee" data-etiquette="Idée : les polices du CV">
+      <div class="mq-carte" style="margin:0">
+        <p class="mq-titre">&#128289; Police d'écriture</p>
+        <p class="mq-polices-titre">Classiques</p>
+        <div class="mq-rangee" id="mqPolicesClassiques"></div>
+        <p class="mq-polices-titre">Modernes</p>
+        <div class="mq-rangee" id="mqPolicesModernes"></div>
+        <div class="mq-lettre-essai" id="mqEssai"><b>Camille Martin</b>Madame, Monsieur, je vous écris au sujet de l'annonce parue pour le poste d'agent d'accueil. Mon expérience auprès du public me permet de répondre à vos attentes.</div>
+        <p class="mq-doux" style="margin:0.5rem 0 0">Aujourd'hui : trois polices (Georgia, Arial, Times New Roman). Idée : les dix polices du CV, rangées en deux groupes simples. Dans l'application, c'est la lettre elle-même qui change, pas ce petit essai. Ici, les polices s'affichent selon celles de cet ordinateur.</p>
+      </div>
+    </div>
+
+    <div class="mq-carte"><p class="mq-titre">&#128100; Vos coordonnées (en haut à gauche)</p><div class="mq-bloc l2"></div></div>
+    <div class="mq-note">Pas de nouveau gabarit proposé : chaque gabarit existe en deux versions (l'écran et le PDF d'un côté, le Word de l'autre) et le Word peut déjà s'écarter du PDF pour la colonne colorée. Les cinq actuels suffisent à montrer l'éventail. Le film du module Lettre (feuille A4 ou message court) n'est pas refait : ce film des réglages le complète sans le toucher.</div>
+  </div>
+
+  <h2>Ce qui reste sans film</h2>
+  <p>Le film des réglages du CV couvre l'en-tête (« Le haut de la page ») et les choix d'affichage. Les compétences (savoir-faire, savoir-être, possédées, attendues) n'ont pas de film : le film « choisir ses rubriques » est déjà là, et on n'en tourne un que si vos essais montrent une confusion précise.</p>
+</main>
+
+<script src="data/resumesVideos.js" charset="UTF-8"></script>
+<script src="modules/video-presentation/videoPresentation.js" charset="UTF-8"></script>
+<script>
+(function () {
+  // ---- Les films à tourner : même ligne que l'application ; l'encadré dit ce que le film montrera.
+  var FILMS = {
+    'reglages-cv': {
+      duree: 180,
+      essentiel: 'Tous les réglages du CV, dans l’ordre où ils apparaissent à l’écran : aller vite, choisir un modèle, régler le contenu, régler la présentation. Votre texte ne change jamais.',
+      points: [
+        ['Style rapide', 'Un clic, un style complet.', 'Pas d’idée ? Le style rapide compose pour vous un style complet. Un clic, un autre style. Votre texte ne change jamais, et chaque réglage s’annule.'],
+        ['Mise en page', 'Tient sur une page.', 'Le bouton « Mise en page » fait tenir le CV sur une page, ou remplit l’espace. L’écran vous dit ce qu’il a fait, et propose des suggestions.'],
+        ['Choisir une ambiance', 'Sérieux, chaleureux, moderne...', 'Une ambiance règle d’un clic la couleur, les titres, les compétences, les coins, les traits et les icônes : sérieux, chaleureux, moderne, discret, nature, affirmé. Vous pouvez l’annuler.'],
+        ['Allure générale', 'Sobre, standard ou créatif.', 'Trois allures : sobre, standard ou créatif. Le standard est la base libre ; le sobre et le créatif proposent des modèles prêts.'],
+        ['Les modèles', 'Familles, colonnes, bandeaux, formes.', 'Les modèles créatifs sont rangés en familles : colonnes, bandeaux, cadres, formes. Des formes décoratives se posent en transparence. Un modèle vous plaît ? Gardez-le.'],
+        ['Organisation du CV', 'Options rapides.', 'L’organisation du CV : des options rapides, une ou deux colonnes, les espaces, les icônes, les compétences en pastilles, les couleurs liées.'],
+        ['En-tête de CV', 'Titre, accroche, photo.', 'L’en-tête : le titre sous votre nom, la phrase d’accroche, les coordonnées, la photo. Vous réglez aussi la taille, le gras et l’italique.'],
+        ['Compétences', 'Lesquelles montrer.', 'Les compétences professionnelles et comportementales : lesquelles montrer, leur disposition, leur style, et les qualités attendues pour le poste.'],
+        ['Expériences', 'Mode, détail, dates.', 'Les expériences : chronologique, par compétences ou mixte ; toutes ou les plus pertinentes ; le niveau de détail ; la place des dates.'],
+        ['Formations et autres rubriques', 'Ce qui s’affiche.', 'Les formations à montrer, puis les autres rubriques : logiciels, centres d’intérêt, langues, certifications, informations complémentaires.'],
+        ['Mise en page et texte', 'Police, taille, marges.', 'La police, la taille du texte, les espacements, les marges, la forme des compétences, les titres et le fond de la colonne.'],
+        ['Format', 'A4, essentiel, mini CV.', 'Le format : une page A4, un A4 complet sur plusieurs pages, un A4 essentiel, ou un mini CV A5, en portrait ou en paysage.'],
+        ['Réglages avancés', 'Pour aller plus loin.', 'Les réglages avancés et supplémentaires : texte justifié, trait entre les colonnes, coin coloré. Vous pouvez ne rien changer, ou revenir au modèle de départ.']
+      ]
+    },
+    'reglages-lettre': {
+      duree: 120,
+      essentiel: 'Les réglages de la lettre : le format, « Mise en page », les gabarits, la couleur, la police. Votre texte ne change jamais.',
+      points: [
+        ['Le format', 'Feuille A4 ou message pour un courriel.', 'Le format : une feuille A4, ou un message plus court à copier dans un courriel.'],
+        ['« Mise en page »', 'Tient sur une page.', 'Le bouton « Mise en page » fait tenir la lettre sur une page, ni trop petite ni trop serrée.'],
+        ['Les gabarits', 'Cinq présentations.', 'Cinq gabarits : sobre, en-tête et filet, colonne colorée, bandeau coloré, titre et informations. Un clic, la lettre change tout de suite.'],
+        ['La couleur', 'Une pastille, ou celle du CV.', 'La couleur : une pastille au choix, ou la couleur de votre CV pour que vos documents se ressemblent.'],
+        ['Les options du gabarit', 'Icônes, coordonnées.', 'Avec le gabarit « En-tête et filet » : avec ou sans icônes, coordonnées en colonne ou en ligne.'],
+        ['La police', 'Classique ou moderne.', 'La police d’écriture : une police classique ou une police moderne, au choix.'],
+        ['Vos coordonnées', 'Ce qui est imprimé en haut.', 'Vos coordonnées, en haut à gauche, et à qui s’adresse la lettre.'],
+        ['Word ou PDF', 'Ce qui peut différer.', 'Avec la colonne colorée, le Word peut s’écarter du PDF : l’enregistrement en PDF est alors recommandé.']
+      ]
+    },
+    'grand-apercu': {
+      duree: 120,
+      essentiel: 'Le CV en grand : vous le retouchez directement dessus, avec vos outils à gauche. Votre texte ne change jamais.',
+      points: [
+        ['Le CV en grand', 'Outils à gauche, CV entier à droite.', 'Le CV s\u2019affiche en grand, avec vos outils à gauche. Vous agissez directement sur le CV. Pour revenir, un bouton en haut.'],
+        ['Modifier le texte', 'Cliquer et écrire.', 'Avec « Modifier le texte », vous cliquez dans le CV et vous écrivez.'],
+        ['Régler l\u2019en-tête', 'Blocs, poignées, disposition.', 'Le nom, le métier, l\u2019accroche : vous glissez un bloc, vous tirez ses poignées, ou vous choisissez une disposition de départ.'],
+        ['Modifier les couleurs', 'Un clic sur un fond coloré.', 'Un clic sur un fond coloré du CV, et vous changez sa couleur.'],
+        ['Déplacer expériences et formations', 'On les glisse.', 'Avec « Déplacer », vous glissez une expérience, une formation ou une mission à la place voulue.'],
+        ['Régler le corps du CV', 'Une rubrique à la fois.', 'Un clic sur le titre d\u2019une rubrique ouvre ses réglages. Vous pouvez annuler le dernier réglage, ou revenir à la disposition automatique.'],
+        ['Espacer les rubriques', 'Une colonne ou les deux.', 'Pour aérer, espacez les rubriques : les deux colonnes, celle de gauche ou celle de droite. Vous pouvez remettre les espaces.'],
+        ['Retirer', 'Missions, compétences, rubriques.', 'Pour alléger, retirez des missions, des compétences, une rubrique. Vous pouvez annuler le dernier retrait, ou tout remettre.']
+      ]
+    }
+  };
+  // Les résumés de ces films de maquette (même forme que data/resumesVideos.js), pour que la frise soit la vraie.
+  Object.keys(FILMS).forEach(function (id) {
+    var f = FILMS[id];
+    if (!f.points || !window.RESUMES_VIDEOS) { return; }
+    var n = f.points.length;
+    window.RESUMES_VIDEOS[id] = { essentiel: f.essentiel, duree: f.duree, points: f.points.map(function (p, i) {
+      return { t: Math.round(i * f.duree / n * 10) / 10, cle: p[0], ligne: p[1], synthese: p[2] };
+    }) };
+  });
+
+  document.querySelectorAll('[data-film-a-tourner]').forEach(function (z) {
+    var id = z.getAttribute('data-film-a-tourner'), lib = z.getAttribute('data-libelle'), duree = z.getAttribute('data-duree');
+    z.innerHTML = '<div class="vm" data-mq-film="' + id + '"><button type="button" class="vm-bouton" aria-expanded="false"><span class="vm-icone" aria-hidden="true">&#9654;</span><span class="vm-texte"><strong>' + lib + '</strong></span><span class="vm-duree">' + duree + '</span><span class="vm-chevron" aria-hidden="true">&#9662;</span></button></div>';
+    var zone = z.firstChild, bouton = zone.querySelector('button');
+    bouton.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var ouvert = zone.classList.toggle('ouvert');
+      bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      var ancien = zone.querySelector('.mq-a-tourner'); if (ancien) { ancien.remove(); }
+      if (!ouvert) { return; }
+      var f = FILMS[id], html = '<div class="mq-a-tourner vp-lecteur"><div class="mq-image-film">Image du film (à tourner)</div>';
+      if (f.points) {
+        html += (window.htmlFriseVideo ? window.htmlFriseVideo(id) : '') + (window.htmlPassageVideo ? window.htmlPassageVideo(id) : '') +
+          '<div class="mq-fiche"><strong>Film à tourner (la vidéo n’existe pas encore).</strong> Cliquez un numéro de la frise : le passage s’écrit en clair, comme dans l’application.</div>' +
+          (window.htmlResumeVideo ? window.htmlResumeVideo(id) : '');
+      } else {
+        html += '<div class="mq-fiche"><strong>Film à tourner (la vidéo n’existe pas encore).</strong> Il montrera :<ol>' + f.simple.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol></div>';
+      }
+      zone.insertAdjacentHTML('beforeend', html + '</div>');
+    });
+    // Un numéro de la frise ou un point du résumé : dans la maquette, on montre le passage en clair (dans l'application, la vidéo se place et se lance).
+    zone.addEventListener('click', function (e) {
+      var croix = e.target.closest ? e.target.closest('.vr-passage-x') : null;
+      var point = e.target.closest ? e.target.closest('.vr-point, .vf-repere') : null;
+      var lecteur = zone.querySelector('.mq-a-tourner');
+      if (!lecteur) { return; }
+      if (croix) { e.stopPropagation(); lecteur.querySelector('.vr-passage').hidden = true; return; }
+      if (!point) { return; }
+      e.stopPropagation();
+      var t = point.getAttribute('data-vr-t'), r = window.RESUMES_VIDEOS[id], p = null;
+      r.points.forEach(function (q) { if (String(q.t) === t) { p = q; } });
+      lecteur.querySelectorAll('.vf-repere, .vr-point').forEach(function (b) { b.classList.toggle('en-cours', b.getAttribute('data-vr-t') === t); });
+      var pas = lecteur.querySelector('.vr-passage');
+      if (p && pas) { pas.hidden = false; pas.querySelector('[data-vr-passage-cle]').textContent = p.cle; pas.querySelector('[data-vr-passage-texte]').textContent = p.synthese; }
+      var av = lecteur.querySelector('.vf-avance'); if (av) { av.style.width = (parseFloat(t) / r.duree * 100) + '%'; }
+    });
+  });
+
+  // ---- Lettre : couleurs, polices, gabarits (contrôles câblés, pour juger l'effet).
+  var COULEURS = [['Bleu', '#2f6690'], ['Vert', '#2f6b4f'], ['Bordeaux', '#7a2e3b'], ['Violet', '#4b3f72'], ['Anthracite', '#33383d'], ['Terre cuite', '#b5553a'], ['Ocre', '#8a6a1e'], ['Sarcelle', '#1f7a72'], ['Marine', '#1e3a5f'], ['Framboise', '#8f3a5c'], ['Olive', '#4f5b23'], ['Prune', '#5c2a5e']];
+  var main = document.querySelector('main.mq');
+  var zoneCoul = document.getElementById('mqCouleurs');
+  COULEURS.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mq-couleur'; b.style.background = c[1]; b.title = c[0]; b.setAttribute('aria-label', c[0]); b.setAttribute('aria-pressed', c[1] === '#1e3a5f' ? 'true' : 'false');
+    b.addEventListener('click', function () { zoneCoul.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); main.style.setProperty('--lc', c[1]); });
+    zoneCoul.appendChild(b);
+  });
+  var CLASSIQUES = [['Georgia', 'Georgia, serif'], ['Garamond', 'Garamond, "EB Garamond", serif'], ['Times New Roman', '"Times New Roman", Times, serif'], ['Book Antiqua', '"Book Antiqua", Palatino, "Palatino Linotype", serif']];
+  var MODERNES = [['Segoe UI', '"Segoe UI", system-ui, sans-serif'], ['Arial', 'Arial, Helvetica, sans-serif'], ['Calibri', 'Calibri, Carlito, sans-serif'], ['Verdana', 'Verdana, Geneva, sans-serif'], ['Tahoma', 'Tahoma, Geneva, sans-serif'], ['Trebuchet MS', '"Trebuchet MS", Helvetica, sans-serif']];
+  var essai = document.getElementById('mqEssai');
+  function boutonsPolice(liste, zoneId) {
+    var zone = document.getElementById(zoneId);
+    liste.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mq-fauxbtn' + (p[0] === 'Georgia' ? ' on' : ''); b.textContent = p[0]; b.style.fontFamily = p[1]; b.setAttribute('aria-pressed', p[0] === 'Georgia' ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#mqPolicesClassiques button, #mqPolicesModernes button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); essai.style.fontFamily = p[1];
+      });
+      zone.appendChild(b);
+    });
+  }
+  boutonsPolice(CLASSIQUES, 'mqPolicesClassiques'); boutonsPolice(MODERNES, 'mqPolicesModernes');
+  essai.style.fontFamily = CLASSIQUES[0][1];
+  document.querySelectorAll('#mqGab button').forEach(function (b) {
+    b.addEventListener('click', function () { document.querySelectorAll('#mqGab button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); });
+  });
+
+  // ---- Mode sombre et largeur de téléphone.
+  function bascule(idBtn, appliquer) {
+    var b = document.getElementById(idBtn);
+    b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); appliquer(on); });
+  }
+  bascule('mqSombre', function (on) { if (on) { document.documentElement.setAttribute('data-theme', 'sombre'); } else { document.documentElement.removeAttribute('data-theme'); } });
+  bascule('mqTel', function (on) { document.body.classList.toggle('mq-tel', on); });
+})();
+</script>
+</body>
+</html>

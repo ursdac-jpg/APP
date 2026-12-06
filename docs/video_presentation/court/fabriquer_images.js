@@ -5,8 +5,8 @@ const fs = require('fs'), cp = require('child_process'), path = require('path');
 const VT = process.env.VIDEO_TRAVAIL || 'C:/Users/Denis/video_travail';
 const FF = fs.readFileSync(VT + '/ffmpeg_path.txt', 'utf8').trim();
 const FP = FF.replace(/ffmpeg\.exe$/, 'ffprobe.exe');
-// Voix : Piper « Tom » par défaut ; VOIX_MOTEUR=kokoro pour la voix Kokoro (consigne 679), qui a son propre environnement Python (comme fabriquer.js).
-const PY = process.env.VOIX_MOTEUR === 'kokoro' ? 'C:/Users/Denis/essai_voix/venv/Scripts/python.exe' : 'C:/Users/Denis/piper_venv/Scripts/python.exe';
+// Voix : Kokoro « ff_siwis » PAR DÉFAUT, la seule voix de l'application (consignes 679 et 709 suite 10, 05/12/2026). VOIX_MOTEUR=piper seulement pour un essai jamais posé.
+const PY = process.env.VOIX_MOTEUR === 'piper' ? 'C:/Users/Denis/piper_venv/Scripts/python.exe' : 'C:/Users/Denis/essai_voix/venv/Scripts/python.exe';
 const id = process.argv[2], etape = process.argv[3] || 'tout';
 const sc = require('./scenarios/' + id + '.js');
 const D = VT + '/' + id; fs.mkdirSync(D + '/blocs', { recursive: true });

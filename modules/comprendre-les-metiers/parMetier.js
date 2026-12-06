@@ -315,7 +315,7 @@ function cmvCorpsPresentationMetier() {
     _introBlocSection('&#128506;&#65039; Voyager de métier en métier',
       '<p class="mb-0">Sur une fiche, cliquez sur une compétence ou un secteur pour voir d’autres métiers qui la demandent ou qui s’y trouvent. Un fil en haut de page garde votre parcours : vous pouvez revenir en arrière, ou à votre point de départ.</p>') +
     _introBlocSection('&#128188; Chercher des offres et candidater',
-      '<p class="mb-0">Depuis la fiche, vous préparez une demande pour trouver les offres du moment près de chez vous, et vous la copiez dans l’assistant en ligne de votre choix. Ce qu’il répond reste chez lui : cette application ne reprend rien. Le bouton « Préparer ma candidature » vous mène ensuite au module Candidater.</p>') +
+      '<p class="mb-1">Depuis la fiche, vous préparez une demande pour trouver les offres du moment près de chez vous.</p>' + ((typeof pmfLegendeOffres === 'function') ? pmfLegendeOffres() : '') + '<p class="mb-0">Le bouton « Préparer ma candidature » vous mène ensuite au module Candidater.</p>') +
     _introBlocSection('&#9999;&#65039; Et ensuite',
       '<p class="mb-0">Garder la fiche comme Repère, la comparer avec une autre piste, l’ouvrir sur le site de France Travail, ou comprendre pourquoi certains métiers recrutent souvent dans votre département.</p>') +
     _introBlocEncart('&#8505;&#65039;', 'Un métier qui recrute beaucoup n’est pas forcément un métier fait pour vous. La fiche est là pour vous aider à y voir clair, sans rien décider à votre place.');

@@ -325,3 +325,19 @@ test('geste « faire à la main » (consigne 701) : seulement quand la personne 
   assert.strictEqual(f({ mode: 'reponse', etat: 'main', nomAssistant: 'Claude', module: {} }).videoAssistant, 'main-ctrl', 'pour tous les modules');
   assert.strictEqual(f({ mode: 'complement', etat: 'main', nomAssistant: 'Claude', module: {} }).videoAssistant, '', 'jamais pour un complément');
 });
+
+test('geste « récupérer la suite » (05/12/2026) : posé sur l’écran du complément du CV, sous les étapes, et nulle part ailleurs', () => {
+  const f = C.modeleFenetreCollage;
+  assert.strictEqual(f({ mode: 'complement', etat: 'pret', nomAssistant: 'Claude', module: {} }).videoAssistant, 'complement-cv');
+  assert.strictEqual(f({ mode: 'reponse', etat: 'pret', nomAssistant: 'Claude', module: {} }).videoAssistant, '', 'pas sur une réponse ordinaire');
+  const V = require('../modules/video-presentation/videoPresentation.js');
+  assert.ok(V.VIDEOS_GESTES['complement-cv'] && require('fs').existsSync(require('path').join(__dirname, '..', V.VIDEOS_GESTES['complement-cv'].fichier)), 'le film existe');
+});
+
+test('geste « récupérer la suite » d’une réponse coupée (05/12/2026) : posé sous les étapes de « Il manque la fin de la réponse », nulle part ailleurs', () => {
+  const f = C.modeleFenetreCollage;
+  assert.strictEqual(f({ mode: 'reponse', etat: 'coupe', nomAssistant: 'Claude', module: {}, pieces: 1 }).videoAssistant, 'coller-suite');
+  assert.strictEqual(f({ mode: 'reponse', etat: 'recu', nomAssistant: 'Claude', module: {} }).videoAssistant, '', 'rien après une bonne réponse');
+  const V = require('../modules/video-presentation/videoPresentation.js');
+  assert.ok(V.VIDEOS_GESTES['coller-suite'] && require('fs').existsSync(require('path').join(__dirname, '..', V.VIDEOS_GESTES['coller-suite'].fichier)), 'le film existe');
+});

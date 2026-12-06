@@ -149,6 +149,8 @@ function mgHtmlBlocIntro(sortie) {
   return '<div class="cv-section text-center" id="blocMgVoirModeles" style="margin-top:1rem;">' +
     '<h2 style="font-size:1.1rem;"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Voir nos modèles de CV</h2>' +
     '<p class="small mb-2" style="color:var(--text-muted);">Regardez ce que donnera votre CV, avant de remplir quoi que ce soit. <strong>Gardez jusqu’à ' + MG_MAX + ' modèles</strong> : vous les retrouverez, avec votre texte, au moment de choisir la mise en page.</p>' +
+    // Petit film « Voir quelques modèles de CV » (05/12/2026, consigne 720) : ce qui existe, avant de cliquer sur « Regarder nos modèles » (le film « Voir comment choisir un modèle » reste dans l'essai).
+    (typeof htmlVideoGeste === 'function' ? '<div style="max-width:720px;margin:.6rem auto;text-align:left;">' + htmlVideoGeste('richesse-modeles') + '</div>' : '') +
     garde +
     '<p class="small mt-3 mb-1" style="color:var(--text-muted);">Aucun modèle ne vous plaît ? Vous pouvez faire votre CV ailleurs, puis venir ici pour votre lettre de motivation et la préparation de l’entretien.</p>' +
     '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnMgAilleurs">' + (_mgAilleursOuvert ? 'Fermer' : 'Comment faire ?') + '</button>' +

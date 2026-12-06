@@ -194,7 +194,7 @@ function _cmrBlocOffres(dep) {
   var c = _cmrChiffres(dep);
   var corps = (typeof pmfBlocOffresRecrute === 'function') ? pmfBlocOffresRecrute(_cmrGroupesOffres(c)) : '';
   return _cmrRubrique('cmr-offres', 'bi-search', 'Chercher les offres du moment', 'Une demande prête à copier dans l’assistant en ligne',
-    '<p>Vous choisissez ici jusqu’à cinq métiers, puis votre territoire. La demande ci-dessous demande à l’assistant en ligne de chercher des offres publiées en ce moment, d’abord dans votre territoire, puis dans les départements proches.</p>' +
+    '<p>Vous choisissez ici jusqu’à cinq métiers, puis votre territoire. La demande ci-dessous demande à l’assistant en ligne de chercher des offres publiées en ce moment, d’abord dans votre territoire, puis dans les départements proches.</p>' + ((typeof pmfFilmOffres === 'function') ? pmfFilmOffres() : '') +
     (corps || '<p class="cml-note" role="status">Chargement…</p>'));
 }
 

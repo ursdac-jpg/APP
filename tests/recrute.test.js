@@ -87,6 +87,21 @@ test('la demande d’offres est la même fonction que celle de la fiche (une seu
   assert.ok(calcul.includes('dans les métiers suivants'));
 });
 
+test('le texte sur les offres (05/12/2026) : une seule fonction, dite aux deux endroits, sans la phrase d’avant écrite en double', () => {
+  const fiche = lire('modules/comprendre-les-metiers/parMetierFiche.js');
+  assert.ok(fiche.includes('function pmfLegendeOffres(') && (fiche.match(/pmfLegendeOffres[(][)]/g) || []).length >= 2);
+  assert.ok(fiche.includes('ne publie pas d’offres et ne les repère pas elle-même') && fiche.includes('Pensez à activer la recherche web'));
+  assert.strictEqual((fiche.match(/Votre demande est préparée ici/g) || []).length, 0, 'l’ancienne phrase n’existe plus en double');
+});
+
+test('le film « préparer ma demande d’offres » (05/12/2026) : une seule fonction, posée sur la fiche d’un métier et sur le chemin, le film existe', () => {
+  const fiche = lire('modules/comprendre-les-metiers/parMetierFiche.js');
+  assert.ok(fiche.includes('function pmfFilmOffres(') && fiche.includes("htmlVideoGeste('offres-demande')"));
+  assert.ok((fiche.match(/pmfFilmOffres\(\)/g) || []).length >= 1 && recrute.includes('pmfFilmOffres()'));
+  const V = require('../modules/video-presentation/videoPresentation.js');
+  assert.ok(V.VIDEOS_GESTES['offres-demande'] && fs.existsSync(path.join(racine, V.VIDEOS_GESTES['offres-demande'].fichier)), 'le film existe');
+});
+
 test('la pastille « surtout saisonnier » n’apparaît que sur les métiers surtout saisonniers (jamais « pas surtout saisonnier »)', () => {
   const ch = lire('modules/comprendre-les-chiffres/index.js');
   assert.ok(!ch.includes('pas surtout saisonnier'));

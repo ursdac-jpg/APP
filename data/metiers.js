@@ -4696,6 +4696,12 @@ function _introBlocReprise(texteHTML, idContinuer, idRecommencer, libelleContinu
 function _introBlocSection(titre, corpsHTML) {
   return '<div class="cv-section" style="margin-bottom:0.9rem;"><h4>' + titre + '</h4>' + corpsHTML + '</div>';
 }
+// Même bloc que _introBlocSection, mais en fiche dépliable fermée (même composant que Nouveautés et Comprendre le cadre) : pour une page où le CHOIX doit rester en haut et l'explication se lire à la demande (consigne 723, point 7).
+function _introBlocFiche(titre, corpsHTML) {
+  return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche intro-fiche"><summary class="comprendre-le-cadre-chg-resume">' +
+    '<span class="comprendre-le-cadre-chg-titre">' + titre + '</span>' + (typeof comprendreLeCadreRepereOuvrir === 'function' ? comprendreLeCadreRepereOuvrir() : '') + '</summary>' +
+    '<div class="comprendre-le-cadre-chg-corps">' + corpsHTML + '</div></details>';
+}
 function _introBlocAccroche(texteHTML) {
   return '<div class="cv-section" style="margin-bottom:0.9rem;background:var(--accent-bg-subtle);text-align:center;"><p class="mb-0">' + texteHTML + '</p></div>';
 }
@@ -5904,8 +5910,12 @@ function _htmlVoiePresentation(o) {
     (o.temps && typeof htmlRepereTempsChemin === 'function' ? htmlRepereTempsChemin(o.temps[0], o.temps[1]) : '') +
     '<div class="voie-presentation-tete"><span class="carte-voie-num">' + o.pastille + '</span><i class="bi ' + o.icone + '" aria-hidden="true"></i><strong>' + o.titre + '</strong></div>' +
     '<p class="voie-presentation-phrase"><strong>' + o.mode + '</strong> ' + o.phrase + ' <span class="small" style="color:var(--text-muted);">' + o.situation + '</span></p>' +
-    '<ul class="mb-0" style="padding-left:1.25rem;">' + o.listeHtml + '</ul>' +
-    (o.departHTML ? '<div class="mt-3">' + o.departHTML + '</div>' : '') + '</div>';
+    // o.listeEnFiche (page « Créer un nouveau CV », consigne 723 point 7) : le bouton de départ monte sous la phrase, le détail du chemin se lit à la demande dans une fiche repliée.
+    (o.listeEnFiche
+      ? (o.departHTML ? '<div class="mt-2 mb-2">' + o.departHTML + '</div>' : '') +
+        _introBlocFiche('Ce que fait ce chemin', '<ul class="mb-0" style="padding-left:1.25rem;">' + o.listeHtml + '</ul>')
+      : '<ul class="mb-0" style="padding-left:1.25rem;">' + o.listeHtml + '</ul>' +
+        (o.departHTML ? '<div class="mt-3">' + o.departHTML + '</div>' : '')) + '</div>';
 }
 var REPRENDRE_CV_VOIES = [
   { id: 'maj', num: 1, icone: 'bi-pencil-square', titre: 'Le garder et le compléter', mode: 'Avec l’assistant.', phrase: 'Il lit mon CV, puis je le mets à jour : j’ajoute, je corrige, je complète.' },
@@ -8374,7 +8384,7 @@ function _creerCvVoiePresentation(id, depart) {
     ? '<button type="button" class="btn btn-primary" id="' + v.departId + '">' + v.departLibelle + '</button>'
     : '<p class="small mb-0" style="color:var(--text-muted);">' + depart + '</p>';
   return _htmlVoiePresentation({ id: id, pastille: 'Chemin ' + v.num, icone: v.icone, titre: v.titre, mode: v.mode, phrase: v.phrase, situation: v.situation,
-    listeHtml: v.liste, departHTML: departHTML, temps: ['creer', id] });
+    listeHtml: v.liste, departHTML: departHTML, temps: ['creer', id], listeEnFiche: true });
 }
 // La section des trois voies. `voieEngagee` : l'id de la voie du CV commencé ou terminé (null au premier choix) ; `fait` : ce CV est terminé.
 function _creerCvSectionVoies(voieEngagee, fait) {
@@ -8413,39 +8423,40 @@ function _creerCvDemarrerRecit(pageBlanche, apres) {
 }
 
 // Deux blocs communs à la présentation du module « Créer un nouveau CV » et à celle de chacun de ses parcours (une seule source, jamais recopiés).
-function _creerCvBlocEnsuite() {
-  return _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
+function _creerCvBlocEnsuite(fiche) {
+  return (fiche ? _introBlocFiche : _introBlocSection)('&#9999;&#65039; Ce que vous pourrez faire ensuite',
     '<ul class="mb-0" style="padding-left:1.25rem;">' +
     '<li>Mettre votre CV en forme : plusieurs modèles, en PDF ou en Word.</li>' +
     '<li>Préparer votre lettre de motivation.</li>' +
     '<li>Vous entraîner aux questions d’un entretien d’embauche.</li>' +
     '</ul>');
 }
-function _creerCvBlocReperes() {
-  return _introBlocSection('<i class="bi bi-bookmark-star"></i> Mes Repères',
+function _creerCvBlocReperes(fiche) {
+  return (fiche ? _introBlocFiche : _introBlocSection)('<i class="bi bi-bookmark-star"></i> Mes Repères',
     '<p class="mb-0">À tout moment, vous pouvez mettre de côté une réflexion utile sur votre parcours (un doute, une idée, une chose à en dire) dans Mes Repères, pour vous ou votre conseiller.</p>');
 }
 // La présentation du MODULE « Créer un nouveau CV », avant le choix d'une des trois façons de faire (consigne 170, 08/11/2026) : de quoi il s'agit, à quoi ça sert, ce qu'il ne fait pas.
 function _creerCvPresentationModuleHaut() {
-  return _introBlocAccroche('<strong>Rien n’est jamais envoyé sans votre accord.</strong> Vous verrez chaque étape avant qu’elle se produise, et vous pourrez tout modifier.') +
-    _introBlocSection('&#127919; À quoi ça sert',
+  return _introBlocAccroche('<strong>Rien n’est jamais envoyé sans votre accord.</strong> Vous verrez chaque étape avant qu’elle se produise, et vous pourrez tout modifier.');
+}
+// Les explications du module, repliées sous les trois chemins : le choix reste en haut de la page, la lecture se fait à la demande (consigne 723, point 7, décision de Denis 06/12/2026).
+function _creerCvPresentationModuleBas() {
+  return _introBlocFiche('&#127919; À quoi ça sert',
       '<p class="mb-2">Construire un CV complet à partir d’une page blanche : vos expériences, vos compétences, votre projet. À la fin, vous obtenez un CV prêt à enregistrer en PDF ou en Word.</p>' +
       '<p class="mb-2">Vous choisissez ensuite <strong>votre chemin</strong> : être aidé par un assistant en ligne, raconter votre parcours si vous n’avez jamais eu de CV, ou tout écrire vous-même.</p>' +
       _introBlocEncart('&#128196;', 'Les modèles de mise en page sont les nôtres (PDF et Word). Si vous en gardez un avant de commencer, il sera <strong>utilisé tel quel pour fabriquer votre CV</strong>, avec votre texte : vous pourrez ensuite le modifier si vous le voulez. S’ils ne correspondent pas à ce que vous cherchez, vous pouvez à tout moment <strong>copier le texte de votre CV</strong> et le mettre en forme sur une autre plateforme de création de CV. Vous n’êtes jamais bloqué.')) +
-    _introBlocSection('&#128203; Ce qui va se passer',
+    _introBlocFiche('&#128203; Ce qui va se passer',
       '<ul class="mb-0" style="padding-left:1.25rem;">' +
-      '<li>Vous choisissez votre chemin ci-dessous : chaque bouton vous mène directement dedans.</li>' +
+      '<li>Vous choisissez votre chemin plus haut : chaque bouton vous mène directement dedans.</li>' +
       '<li>Quel que soit le chemin, vous indiquez votre objectif, vous dites votre parcours et vous précisez votre projet.</li>' +
       '<li>Vous choisissez un modèle de mise en forme et vous exportez votre CV (PDF ou Word). Le détail propre à chaque chemin est sur sa page.</li>' +
-      '</ul>');
-}
-function _creerCvPresentationModuleBas() {
-  return _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      '</ul>') +
+    _introBlocFiche('&#128683; Ce que ce module ne fait pas',
     '<ul class="mb-0" style="padding-left:1.25rem;">' +
     '<li>Il ne part pas d’un CV que vous avez déjà : pour cela, il y a « Reprendre mon CV ».</li>' +
     '<li>Il ne porte pas de regard critique sur un CV existant : pour cela, il y a « Un regard sur mon CV » et « Analyser ma candidature ».</li>' +
     '<li>Il ne rédige pas votre lettre à votre place, phrase par phrase.</li>' +
-    '</ul>') + _creerCvBlocEnsuite() + _creerCvBlocReperes();
+    '</ul>') + _creerCvBlocEnsuite(true) + _creerCvBlocReperes(true);
 }
 
 // Les blocs d'explication d'un parcours classique (le contenu d'origine de la page de présentation de « Créer un nouveau CV », par parcours).
@@ -9461,7 +9472,7 @@ var INFOS_CARTE_ACCUEIL = {
     get items() { return mesDocumentsParcoursOuverts().map(function (p) { return [p.titre, p.icone, p.infobulle]; }); }
   },
   preparer: {
-    intro: 'De quoi arriver plus tranquille le jour de la rencontre. Les deux outils partent de votre CV, tel que vous l’avez : un fichier, une photo ou un texte collé.',
+    intro: 'De quoi arriver plus tranquille le jour de la rencontre. La lettre et l’entretien partent de votre CV, tel que vous l’avez : un fichier, une photo ou un texte collé.',
     items: [
       // TACHE (retour Denis 2026-09-28, point H1 : "je ne savais pas que ce raccourci existait ailleurs
       // qu'a la fin du CV") : precise desormais "en profondeur, plusieurs echanges" pour contraster
@@ -9741,7 +9752,7 @@ function ouvrirCarteAccueil(id) {
   });
 
   brancher('btnRetourCarteAccueil', function () { fermerFenetreERIP(); });
-  if (overlay) { brancherInfoCarteAccueil(overlay); }
+  if (overlay) { overlay.dataset.carteAccueil = id; brancherInfoCarteAccueil(overlay); }   // l'aide (ampoule) reconnaît ainsi la carte ouverte (consigne 717)
 
   if (id === 'informe') {
     brancher('btnCarteAccueilActualites', function () {

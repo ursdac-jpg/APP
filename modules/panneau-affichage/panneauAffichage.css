@@ -1,0 +1,111 @@
+/* Panneau « Mon affichage » (04/12/2026, variante A de la maquette docs/MAQUETTE_PANNEAU_AFFICHAGE_2026-12-04.html, choisie par Denis).
+   Tous les réglages sont visibles, dans l'ordre : fond, confort de lecture, daltonien, taille, couleur, police, cartes. Chaque réglage a son explication et son illustration.
+   Couleurs : uniquement des variables de l'application, donc le mode sombre est déjà couvert (seules les deux vignettes « Clair » et « Sombre » gardent leurs couleurs d'origine : ce sont des illustrations).
+   Placé APRÈS css/style.css : à poids égal la dernière règle gagne. Les boutons gardent les attributs data-pref-* : le câblage est celui de js/app.js (initPreferencesAffichage). */
+
+#panneauPreferencesAffichage { display: flex; flex-direction: column; width: 380px; padding: 0; overflow: hidden; max-height: calc(100vh - 82px); max-height: calc(100dvh - 82px); }
+#panneauPreferencesAffichage[hidden] { display: none; }
+
+.aff-tete { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-strong); flex: none; }
+.aff-tete h6 { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--text-strong); }
+.aff-fermer, .aff-raz { border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 0.5rem; padding: 0.45rem 0.8rem; font: inherit; font-size: 0.9rem; min-height: 44px; cursor: pointer; }
+.aff-fermer:hover, .aff-raz:hover { background: var(--bg-hover); }
+.aff-termine { border: 2px solid var(--accent-solide); background: var(--accent-solide); color: #fff; border-radius: 0.5rem; padding: 0.45rem 1rem; font: inherit; font-size: 0.95rem; font-weight: 700; min-height: 44px; cursor: pointer; }
+.aff-termine:hover { filter: brightness(1.1); }
+
+.aff-corps { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0.9rem 1rem 1rem; }
+/* max-width : laisse libre la place de la flèche « Remonter » (coin bas droit du panneau), qui ne doit jamais recouvrir « Annuler ». */
+.aff-raz-message { flex: 1 1 100%; max-width: calc(100% - 4rem); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text-strong); background: var(--accent-bg-subtle); border-radius: 0.5rem; padding: 0.3rem 0.3rem 0.3rem 0.7rem; }
+.aff-raz-message[hidden] { display: none; }
+.aff-pied { flex: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.7rem 1rem; border-top: 1px solid var(--border-strong); background: var(--bg-card); }
+
+/* Exemple : il reprend les vraies couleurs et la vraie taille de texte de l'application, il change donc à chaque réglage.
+   Il n'existe que sur petit écran (le panneau y cache la page) ; sur ordinateur et tablette, la page reste visible à côté du panneau et montre déjà l'effet (choix de Denis, 04/12/2026). */
+.aff-apercu { display: flex; flex-direction: column; gap: 0.3rem; border: 2px dashed var(--accent); border-radius: 0.7rem; padding: 0.45rem 0.6rem 0.55rem; background: var(--bg-card); margin-bottom: 0.9rem; }
+.aff-apercu-etiquette { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+.aff-apercu-carte { display: flex; align-items: center; gap: 0.7rem; border: 2px solid var(--border-strong); border-radius: 0.8rem; background: var(--bg-card); padding: 0.45rem 0.7rem; }
+.aff-apercu-icone { color: var(--accent-texte); font-size: 1.6rem; line-height: 1; flex: none; }
+.aff-apercu-contenu { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.aff-apercu-titre { color: var(--text-strong); font-size: 1rem; }
+.aff-apercu-texte { color: var(--text-muted); font-size: 0.85rem; }
+@media (min-width: 769px) { .aff-apercu { display: none; } }
+
+.aff-section { margin-bottom: 1.1rem; }
+.aff-section h3 { font-size: 1rem; font-weight: 800; margin: 0 0 0.15rem; color: var(--text-strong); }
+.aff-aide { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 0.5rem; }
+.aff-note { font-size: 0.85rem; font-weight: 700; color: var(--text-strong); background: var(--accent-bg-subtle); border-radius: 0.5rem; padding: 0.4rem 0.6rem; margin: 0 0 0.5rem; }
+.aff-note[hidden] { display: none; }
+
+.aff-tuiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+.aff-tuiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.aff-tuile { border: 2px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 0.6rem; padding: 0.5rem 0.3rem; font: inherit; font-size: 0.85rem; min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; cursor: pointer; text-align: center; }
+.aff-tuile:hover { background: var(--bg-hover); }
+/* Réglage choisi : bord épais et bandeau plein « ✓ Choisi » en bas de la tuile, dans la couleur choisie (maquette docs/MAQUETTE_PANNEAU_AFFICHAGE_CHOIX_ACTIF_ET_APERCU_2026-12-04.html, proposition 3).
+   On lit le mot « Choisi », pas seulement une couleur : visible de loin, y compris en mode daltonien. */
+.aff-tuile { position: relative; overflow: hidden; }
+.aff-tuile.actif { border: 3px solid var(--accent-solide); padding: calc(0.5rem - 1px) calc(0.3rem - 1px) 1.9rem; font-weight: 700; }
+.aff-tuile.actif::after { content: "✓ Choisi"; position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent-solide); color: #fff; font-size: 0.8rem; padding: 0.15rem 0; }
+.aff-tuile:disabled { opacity: 0.45; cursor: not-allowed; }
+.aff-tuile:disabled:hover { background: var(--bg-card); }
+.aff-image { display: flex; align-items: center; justify-content: center; min-height: 34px; }
+.aff-aa { line-height: 1; }
+.aff-pastille { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
+.aff-pastille-accent { background: var(--swatch-accent, var(--accent)); }
+
+/* Illustrations des fonds : deux petits écrans, gardent leurs couleurs d'origine dans les deux thèmes. */
+.aff-mini { width: 46px; height: 34px; border-radius: 4px; border: 1px solid; padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.aff-mini i { display: block; flex: 1; border-radius: 2px; background: #0d6efd; }
+.aff-mini-clair { background: #f6f8fb; border-color: #b6c3d8; }
+.aff-mini-sombre { background: #10151f; border-color: #4a5876; }
+/* Illustrations de l'espace entre les lignes : trois traits, de plus en plus écartés. */
+.aff-lignes { width: 46px; height: 34px; display: flex; flex-direction: column; justify-content: center; }
+.aff-lignes i { display: block; height: 3px; border-radius: 2px; background: var(--text-muted); }
+.aff-lignes-n { gap: 3px; }
+.aff-lignes-a { gap: 6px; }
+.aff-lignes-t { gap: 9px; }
+/* Illustrations des mouvements : un point entouré de deux cercles (qui bouge), ou un point seul (qui reste fixe). Dessins fixes, jamais animés. */
+.aff-mouv { position: relative; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.aff-mouv i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.aff-mouv-n i { box-shadow: 0 0 0 5px var(--accent-bg-subtle), 0 0 0 7px var(--accent); }
+/* Illustrations des cartes : un rectangle par carte, de plus en plus fin. */
+.aff-schema { width: 46px; height: 34px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--bg-subtle); padding: 3px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.aff-schema i { display: block; background: var(--accent); border-radius: 2px; opacity: 0.85; }
+.aff-schema-n i { height: 100%; }
+.aff-schema-n i:nth-child(n+2) { display: none; }
+.aff-schema-c i { height: 6px; }
+.aff-schema-c i:nth-child(4) { display: none; }
+.aff-schema-t i { height: 3px; }
+
+.aff-signaler { margin-top: 0.4rem; }
+.aff-signaler button { border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-strong); border-radius: 0.4rem; padding: 0.4rem 0.6rem; font: inherit; font-size: 0.9rem; min-height: 44px; cursor: pointer; }
+
+/* Flèche « Remonter » commune (modules/remonter/index.js), posée dans le panneau : même flèche que partout ailleurs. */
+#panneauPreferencesAffichage .fleche-remonter { position: absolute; right: 1rem; bottom: 5rem; z-index: 3; }
+
+/* Le réglage des cartes n'agit pas au-delà de 1700 px : il n'est pas proposé (comme avant). */
+@media (min-width: 1700px) { .aff-cartes { display: none; } }
+
+/* Petit écran : le panneau prend tout l'écran (feuille), ce qui laisse la place aux illustrations. */
+@media (max-width: 768px) {
+  #panneauPreferencesAffichage { top: 0; left: 0; right: 0; bottom: 0; width: auto; max-height: none; height: 100vh; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; }
+  .aff-tete { padding: 0.75rem 0.9rem; }
+  #panneauPreferencesAffichage .fleche-remonter { bottom: 5.2rem; }
+}
+
+/* Texte très grand : trois illustrations par ligne deviendraient trop étroites, on passe à deux. */
+html[data-taille="tres-grand"] .aff-tuiles:not(.aff-tuiles-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* « Le son des films » (consigne 718, 06/12/2026, maquette docs/MAQUETTE_MES_REGLAGES_SON_2026-12-06.html) : en haut du panneau, d'un autre dessin que les tuiles de réglage. */
+.son-bloc { margin: 0 0 .5rem; padding: .7rem .8rem .8rem; border: 2px solid var(--accent); border-radius: 12px; background: var(--accent-bg-subtle); color: var(--text-strong); }
+.son-bloc h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 .15rem; display: flex; align-items: center; gap: .45rem; }
+.son-bloc .aff-aide { margin: 0 0 .55rem; }
+.son-rang { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.son-btn { min-height: 44px; border: 2px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px; padding: .3rem .9rem; font-weight: 800; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; }
+.son-btn.coupe { background: var(--bg-card); color: var(--accent-texte); }
+.son-volume { flex: 1 1 140px; display: flex; align-items: center; gap: .5rem; min-width: 140px; margin: 0; }
+.son-volume input { flex: 1; min-height: 44px; }
+.son-etat { font-weight: 800; margin-top: .45rem; }
+.son-iphone { font-size: .85rem; color: var(--text-muted); margin: .4rem 0 0; }
+.aff-titre-partie { margin: 1rem 0 .1rem; font-size: 1rem; font-weight: 800; color: var(--text-strong); display: flex; align-items: center; gap: .4rem; border-top: 2px solid var(--border-strong); padding-top: .8rem; }
+/* Point rouge sur la roue quand le son des films est coupé (le texte est dans chaque film et dans le panneau). */
+html[data-son-coupe="1"] #btnPreferencesAffichage::after { content: ""; position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--danger); border: 2px solid var(--bg-card); }

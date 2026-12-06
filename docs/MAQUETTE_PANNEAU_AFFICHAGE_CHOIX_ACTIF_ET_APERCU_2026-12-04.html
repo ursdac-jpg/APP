@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : réglage choisi plus visible et aperçu (04/12/2026)</title>
+<style>
+/* Maquette seule, rien n'est branché sur l'application. Les variables reprennent celles de l'application, avec leur valeur en mode sombre. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #eef1f5; color: #14213d; padding: 20px; line-height: 1.45; }
+.page { max-width: 1040px; margin: 0 auto; }
+h1 { font-size: 1.35rem; margin-bottom: .3rem; }
+h2 { font-size: 1.1rem; margin: 1.4rem 0 .3rem; }
+p.lead { color: #3b4a63; font-size: .95rem; margin-bottom: .4rem; }
+.barre { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .8rem 0; padding: .6rem .8rem; background: #fff; border: 1px solid #b6c3d8; border-radius: .6rem; }
+.barre b { font-size: .9rem; }
+.barre button { border: 2px solid #9db0cc; background: #fff; color: #14213d; border-radius: .5rem; padding: .35rem .7rem; font-size: .9rem; cursor: pointer; }
+.barre button.on { border-color: #0d6efd; background: #e7f0ff; font-weight: 700; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.zone { --bg-page: #f6f8fb; --bg-card: #fff; --bg-sub: #eef2f8; --text: #14213d; --muted: #52607a; --border: #b6c3d8; --accent: #0d6efd; --accent-solide: #0d6efd; --accent-fond: #e7f0ff; background: var(--bg-page); color: var(--text); border: 2px solid #1d2433; border-radius: .8rem; padding: 14px; }
+.zone[data-theme="sombre"] { --bg-page: #10151f; --bg-card: #1a2230; --bg-sub: #232d40; --text: #eef2fa; --muted: #aab6cc; --border: #4a5876; --accent-fond: #1f2f4d; --accent-solide: #1d4ed8; }
+.zone[data-accent="orange"] { --accent: #e6720d; --accent-solide: #b45309; --accent-fond: #fdeedd; }
+.zone[data-accent="vert"] { --accent: #15803d; --accent-solide: #15803d; --accent-fond: #e1f4e8; }
+.zone[data-accent="violet"] { --accent: #7c3aed; --accent-solide: #7c3aed; --accent-fond: #efe7fd; }
+.zone[data-accent="framboise"] { --accent: #be185d; --accent-solide: #be185d; --accent-fond: #fbe3ee; }
+.zone[data-theme="sombre"][data-accent="orange"] { --accent-solide: #c2410c; --accent-fond: #4a2c10; }
+.zone[data-theme="sombre"][data-accent="vert"] { --accent-fond: #123a22; }
+.zone[data-theme="sombre"][data-accent="violet"] { --accent-fond: #34225c; }
+.zone[data-theme="sombre"][data-accent="framboise"] { --accent-fond: #4a1530; }
+.zone h3 { font-size: .95rem; margin-bottom: .1rem; }
+.zone .nom { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+.aide { font-size: .85rem; color: var(--muted); margin-bottom: .45rem; }
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-bottom: .8rem; }
+.t { position: relative; overflow: hidden; border: 2px solid var(--border); background: var(--bg-card); color: var(--text); border-radius: .6rem; padding: .5rem .3rem; font: inherit; font-size: .85rem; min-height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; text-align: center; cursor: pointer; }
+.t .aa { line-height: 1; }
+.pastille { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.25); }
+.t.choisi::after { content: "✓ Choisi"; font-size: .75rem; color: var(--accent); }
+
+/* Aujourd'hui */
+.v0 .t.choisi { border-color: var(--accent); background: var(--accent-fond); font-weight: 700; box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Proposition 1 : tuile pleine de la couleur choisie, texte blanc */
+.v1 .t.choisi { border-color: var(--accent-solide); background: var(--accent-solide); color: #fff; font-weight: 700; }
+.v1 .t.choisi::after { color: #fff; }
+.v1 .t.choisi .pastille { border-color: #fff; border-width: 2px; }
+.v1 .t.choisi .aa { color: #fff; }
+
+/* Proposition 2 : bord épais + rond de coche dans l'angle */
+.v2 .t.choisi { border: 4px solid var(--accent); background: var(--accent-fond); font-weight: 700; padding: calc(.5rem - 2px) calc(.3rem - 2px); }
+.v2 .t.choisi::after { content: "✓"; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-solide); color: #fff; font-size: .8rem; display: grid; place-items: center; }
+
+/* Proposition 3 : bandeau plein en bas de la tuile */
+.v3 .t.choisi { border: 3px solid var(--accent-solide); font-weight: 700; padding-bottom: 1.7rem; }
+.v3 .t.choisi::after { content: "✓ Choisi"; position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent-solide); color: #fff; font-size: .8rem; padding: .15rem 0; }
+
+/* Aperçu */
+.apercu { border: 2px dashed var(--accent); border-radius: .7rem; padding: .65rem .8rem; background: var(--bg-card); margin-bottom: .8rem; display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+.apercu .etiq { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.apercu .faux { margin-top: .3rem; background: var(--accent-solide); color: #fff; border-radius: .5rem; padding: .35rem .9rem; font-weight: 700; font-size: .9rem; }
+.carte { width: 100%; border: 2px solid var(--border); border-radius: .8rem; background: var(--bg-card); padding: .6rem .7rem; margin-top: .3rem; text-align: center; }
+.carte .ic { color: var(--accent); font-size: 1.4rem; }
+.carte strong { display: block; }
+.carte span.tx { display: block; font-size: .85rem; color: var(--muted); }
+.carte .puces { display: flex; gap: .3rem; justify-content: center; flex-wrap: wrap; margin-top: .4rem; }
+.carte .puce { background: var(--accent-fond); color: var(--text); border-radius: 999px; padding: .15rem .6rem; font-size: .8rem; }
+.carte .puce.lien { color: var(--accent); font-weight: 700; }
+.note { font-size: .8rem; color: var(--muted); margin-top: .35rem; }
+.avis { background: #fff; border: 1px solid #b6c3d8; border-radius: .6rem; padding: .6rem .8rem; font-size: .9rem; margin: .5rem 0 1rem; }
+.avis .reco { color: #14683a; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Panneau « Mon affichage » : réglage choisi plus visible, et aperçu</h1>
+  <p class="lead">Maquette, rien n'est branché sur l'application. Changez le fond et la couleur ci-dessous pour voir chaque proposition dans tous les cas.</p>
+  <div class="barre" role="group" aria-label="Fond">
+    <b>Fond :</b>
+    <button type="button" data-theme="clair" class="on">Clair</button>
+    <button type="button" data-theme="sombre">Sombre</button>
+    <b style="margin-left:1rem">Couleur :</b>
+    <button type="button" data-accent="bleu" class="on">Bleu</button>
+    <button type="button" data-accent="orange">Orange</button>
+    <button type="button" data-accent="vert">Vert</button>
+    <button type="button" data-accent="violet">Violet</button>
+    <button type="button" data-accent="framboise">Framboise</button>
+  </div>
+
+  <h2>1. Le réglage choisi : quatre façons de le montrer</h2>
+  <p class="lead">Ici, « Grand » (taille) et « Orange » (couleur) sont choisis dans chaque proposition.</p>
+  <div class="grille" id="grille1"></div>
+  <div class="avis">
+    <p><span class="reco">Recommandée : proposition 3 (bandeau plein « ✓ Choisi » en bas de la tuile).</span> Le bandeau est de la couleur choisie et se voit même de loin ou avec une vue fatiguée, sans dépendre d'un fond clair presque invisible. Il marche aussi pour le mode daltonien : on lit le mot « Choisi », pas seulement une couleur.</p>
+    <p style="margin-top:.4rem"><b>Proposition 1 (tuile pleine)</b> : la plus forte, mais l'illustration des pastilles perd en lisibilité sur certaines couleurs. <b>Proposition 2 (rond de coche)</b> : élégante, mais la coche est petite pour un doigt ou une vue fatiguée. <b>Aujourd'hui</b> : fond légèrement coloré, qui se voit mal.</p>
+  </div>
+
+  <h2>2. L'encadré « Aperçu » en haut du panneau</h2>
+  <p class="lead">Son but : montrer, sans fermer le panneau, l'effet des réglages sur un exemple (taille et forme des lettres, couleur, fond). Aujourd'hui il porte un faux bouton « Un bouton », ce qui prête à confusion : on croit pouvoir cliquer.</p>
+  <div class="grille" id="grille2"></div>
+  <div class="avis">
+    <p><span class="reco">Recommandée : proposition B (exemple de carte de l'accueil, sans faux bouton).</span> Elle ressemble à ce que la personne voit vraiment sur l'accueil (titre, phrase, pastilles) et dit clairement « ceci est un exemple ». Aucun faux bouton.</p>
+    <p style="margin-top:.4rem"><b>A (aujourd'hui)</b> : le faux bouton se confond avec un vrai. <b>C (retirer l'aperçu)</b> : panneau plus court, mais sur téléphone, où le panneau cache la page, la personne ne voit l'effet qu'en fermant.</p>
+  </div>
+</div>
+
+<script>
+var zones = [];
+function tuiles(classeV, nomV) {
+  var z = document.createElement('div'); z.className = 'zone ' + classeV; z.setAttribute('data-theme', 'clair'); z.setAttribute('data-accent', 'bleu');
+  z.innerHTML = '<h3>' + nomV + '</h3><div class="nom">Même réglage, présenté autrement</div>' +
+    '<div class="aide">Taille du texte</div><div class="tuiles">' +
+    '<button type="button" class="t"><span class="aa" style="font-size:1rem">Aa</span>Normal</button>' +
+    '<button type="button" class="t choisi"><span class="aa" style="font-size:1.3rem">Aa</span>Grand</button>' +
+    '<button type="button" class="t"><span class="aa" style="font-size:1.65rem">Aa</span>Très grand</button></div>' +
+    '<div class="aide">Couleur des boutons</div><div class="tuiles">' +
+    '<button type="button" class="t"><span class="pastille" style="background:#0d6efd"></span>Bleu</button>' +
+    '<button type="button" class="t choisi"><span class="pastille" style="background:#e6720d"></span>Orange</button>' +
+    '<button type="button" class="t"><span class="pastille" style="background:#15803d"></span>Vert</button></div>';
+  zones.push(z); return z;
+}
+var g1 = document.getElementById('grille1');
+[['v0', 'Aujourd’hui'], ['v1', 'Proposition 1 : tuile pleine'], ['v2', 'Proposition 2 : rond de coche'], ['v3', 'Proposition 3 : bandeau plein (recommandée)']].forEach(function (a) { g1.appendChild(tuiles(a[0], a[1])); });
+
+function zoneApercu(titre, corps) {
+  var z = document.createElement('div'); z.className = 'zone'; z.setAttribute('data-theme', 'clair'); z.setAttribute('data-accent', 'bleu');
+  z.innerHTML = '<h3>' + titre + '</h3><div class="nom">Haut du panneau</div>' + corps; zones.push(z); return z;
+}
+var g2 = document.getElementById('grille2');
+g2.appendChild(zoneApercu('A : aujourd’hui', '<div class="apercu"><span class="etiq">Aperçu : voici votre écran</span><strong>Écrire ma lettre avec l’assistant</strong><span>Un texte comme celui-ci, avec vos réglages.</span><span class="faux">Un bouton</span></div>'));
+g2.appendChild(zoneApercu('B : exemple de carte (recommandée)', '<div class="apercu"><span class="etiq">Exemple : voici votre écran</span><div class="carte"><div class="ic">▣</div><strong>Mes documents</strong><span class="tx">Le point de départ pour votre CV et votre lettre.</span><div class="puces"><span class="puce">Créer un nouveau CV</span><span class="puce">Reprendre mon CV</span></div></div><span class="note">Cet encadré est un exemple : il change quand vous choisissez un réglage.</span></div>'));
+g2.appendChild(zoneApercu('C : pas d’aperçu', '<p class="aide">Le panneau commence directement par « Fond de l’écran ».</p>'));
+
+document.querySelectorAll('[data-theme]').forEach(function (b) { if (b.tagName === 'BUTTON') b.addEventListener('click', function () {
+  zones.forEach(function (z) { z.setAttribute('data-theme', b.dataset.theme); });
+  document.querySelectorAll('button[data-theme]').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+document.querySelectorAll('button[data-accent]').forEach(function (b) { b.addEventListener('click', function () {
+  zones.forEach(function (z) { z.setAttribute('data-accent', b.dataset.accent); });
+  document.querySelectorAll('button[data-accent]').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+</script>
+</body>
+</html>

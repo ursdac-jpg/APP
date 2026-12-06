@@ -138,6 +138,13 @@ function pilote(p, j) {
       if (larg <= 480) {
         const m = await p.evaluate(telephone.mesurer, { seuil: telephone.SEUIL_CIBLE });
         telephone.anomalies(m, larg).forEach((a) => an.push('téléphone : ' + a));
+        // Boutons qui se chevauchent (consigne 722) : l'écran est regardé de haut en bas, par tranches, puis remis en haut.
+        const vus = new Set(); const hauteur = await p.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0, k = 0; y < hauteur && k < 6; y += 650, k++) {
+          await p.evaluate((v) => window.scrollTo(0, v), y); await p.waitForTimeout(100);
+          (await p.evaluate(telephone.chevauchements)).forEach((c) => { const cle = c.a + ' / ' + c.b; if (!vus.has(cle)) { vus.add(cle); an.push('téléphone : boutons qui se chevauchent (' + (c.fixe ? 'fixes' : 'dans la page') + ') : ' + cle); } });
+        }
+        await p.evaluate(() => window.scrollTo(0, 0));
         // CLAVIER_PARTOUT=1 (recette finale, axe 3) : sur chaque écran qui a un champ de texte, simule aussi le clavier ouvert (écran de 420 px de haut).
         if (process.env.CLAVIER_PARTOUT === '1' && !process.env.PAYSAGE) {
           const haut = await p.evaluate(() => window.innerHeight);

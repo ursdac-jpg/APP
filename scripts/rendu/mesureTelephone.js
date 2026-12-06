@@ -147,4 +147,114 @@ function controleClavier() {
   return defauts;
 }
 const estToleree = (t) => TOLEREES.some((x) => t.indexOf(x + ' ') === 0 || t.indexOf(x + '[') === 0);
-module.exports = { estToleree, mesurer, anomalies, remplirChamps, controleClavier, optionsTelephone, SEUIL_CIBLE, TOLEREES };
+
+/* ---- Mesure d'une SURFACE ouverte (fenêtre d'aide, panneau « Mon affichage », lecteur de film), avec les réglages de « Mon affichage » (05/12/2026, consigne 716) ----
+   Utilisée par scripts/rendu/balayageTelephoneAffichage.js (npm run telephone:affichage). `mesurerSurface` s'exécute DANS la page, limitée à la surface (sélecteur) : elle ne regarde
+   donc pas la page cachée derrière. `resumerSurface` met les défauts en phrases. Les réglages sont posés comme le fait `appliquerPreferencesAffichage` (js/app.js) : attributs data-* de <html>. */
+const ETATS_AFFICHAGE = {
+  'normal': {},
+  'sombre': { 'data-theme': 'sombre' },
+  'texte très grand': { 'data-taille': 'tres-grand' },
+  'police serif': { 'data-police': 'times' },
+  'interligne très aéré': { 'data-interligne': 'tres-aere' },
+  'daltonien': { 'data-daltonien': '1' },
+  'confort de lecture': { 'data-confort-lecture': '1' },
+  'cartes très compactes': { 'data-cartes-accueil': 'tres-compact' },
+  'mouvements réduits': { 'data-animations': 'reduites' },
+  'PIRE CAS (sombre, très grand, serif, très aéré)': { 'data-theme': 'sombre', 'data-taille': 'tres-grand', 'data-police': 'times', 'data-interligne': 'tres-aere' }
+};
+const ETATS_RAPIDES = ['normal', 'sombre', 'PIRE CAS (sombre, très grand, serif, très aéré)'];
+const ATTRIBUTS_AFFICHAGE = ['data-theme', 'data-taille', 'data-police', 'data-interligne', 'data-daltonien', 'data-confort-lecture', 'data-cartes-accueil', 'data-animations', 'data-accent'];
+// Défauts connus et voulus, dits clairement (chaque entrée est un morceau du texte du défaut) :
+const TOLEREES_SURFACE = [
+  'button.vf-repere',          // numéros de la frise des films : serrés sur une seule ligne, doigt glissé de l'un à l'autre (décision de Denis, consigne 709 suite 7) ; à revoir après son essai sur un vrai téléphone
+  '#mqEchelle texte coupe'     // le CV du grand aperçu est une page A4 réduite à l'échelle dans un cadre : le « texte coupé » est le cadre lui-même
+];
+// Exécutée dans la page : ne dépend d'aucune variable de ce fichier.
+function mesurerSurface(sel) {
+  const racine = document.querySelector(sel);
+  if (!racine) { return { absent: true }; }
+  const W = innerWidth, H = innerHeight;
+  const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
+  const nom = (e) => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : ''));
+  const res = { sortants: [], petites: [], coupes: [], largeurPage: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), fermer: null, defilable: null, video: null };
+  [racine].concat([].slice.call(racine.querySelectorAll('*'))).forEach((e) => {
+    if (!vis(e)) { return; }
+    const r = e.getBoundingClientRect();
+    if (e !== racine && (r.right > W + 1 || r.left < -1)) {
+      let p = e.parentElement, defile = false;
+      while (p && p !== document.body) { const o = getComputedStyle(p).overflowX; if ((o === 'auto' || o === 'scroll' || o === 'hidden') && p.getBoundingClientRect().right <= W + 1) { defile = true; break; } p = p.parentElement; }
+      if (!defile) { res.sortants.push(nom(e) + ' bord droit ' + Math.round(r.right)); }
+    }
+    if (e.matches('button, a[href], [role=button], input:not([type=hidden]):not([type=file]), select, textarea, summary') && r.height >= 10 && r.width >= 10) {
+      if (r.height < 44 || r.width < (e.classList.contains('fleche-bouton') ? 24 : 44)) { res.petites.push(nom(e) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+    }
+    if (getComputedStyle(e).overflowX === 'hidden' && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0) { res.coupes.push(nom(e) + ' texte coupe (' + e.scrollWidth + ' > ' + e.clientWidth + ')'); }
+  });
+  // Bouton pour fermer : visible, dans l'écran et non recouvert (cas du 05/12/2026 : la croix de l'aide était recouverte par les boutons fixes du haut).
+  const f = [].slice.call(racine.querySelectorAll('button, [role=button], a')).filter((e) => /fermer|croix|×|✕/i.test((e.getAttribute('aria-label') || '') + (e.title || '') + e.textContent))[0];
+  if (f && vis(f)) {
+    const r = f.getBoundingClientRect(), dessus = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), W - 1), Math.min(Math.max(r.top + r.height / 2, 0), H - 1));
+    res.fermer = { dansEcran: r.top >= 0 && r.bottom <= H && r.left >= 0 && r.right <= W, atteignable: !!dessus && (f === dessus || f.contains(dessus)), nom: nom(f) };
+  }
+  const defilantes = [racine].concat([].slice.call(racine.querySelectorAll('*'))).filter((e) => { const o = getComputedStyle(e).overflowY; return (o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2; });
+  res.defilable = { surfaceHaute: racine.getBoundingClientRect().height > H + 2, zonesDefilantes: defilantes.length };
+  const v = racine.querySelector('video');
+  if (v) { const r = v.getBoundingClientRect(); res.video = { largeur: Math.round(r.width), hauteur: Math.round(r.height), dansEcran: r.right <= W + 1 && r.left >= -1 }; }
+  return res;
+}
+// Défauts d'une mesure de surface, en phrases (liste vide = rien à signaler). `larg` : largeur de l'écran mesuré.
+function resumerSurface(m, larg) {
+  const l = [];
+  if (m.absent) { return ['surface absente (rien ne s\'est ouvert)']; }
+  const garde = (t) => !TOLEREES_SURFACE.some((x) => t.indexOf(x) !== -1);
+  if (m.largeurPage > (larg || 375)) { l.push('la page fait ' + m.largeurPage + ' px de large pour un écran de ' + (larg || 375) + ' px'); }
+  if (m.sortants.length) { l.push(m.sortants.length + ' élément(s) sortent de l\'écran (' + m.sortants.slice(0, 3).join(' ; ') + ')'); }
+  const coupes = m.coupes.filter(garde);
+  if (coupes.length) { l.push(coupes.length + ' texte(s) coupé(s) (' + coupes.slice(0, 2).join(' ; ') + ')'); }
+  const petites = m.petites.filter(garde);
+  if (petites.length) { const g = {}; petites.forEach((t) => { g[t] = (g[t] || 0) + 1; }); l.push(petites.length + ' cible(s) de moins de ' + SEUIL_CIBLE + ' px : ' + Object.keys(g).slice(0, 3).map((k) => g[k] + ' x ' + k).join(' ; ')); }
+  if (m.fermer && (!m.fermer.dansEcran || !m.fermer.atteignable)) { l.push('bouton fermer ' + m.fermer.nom + (m.fermer.dansEcran ? '' : ' hors de l\'écran') + (m.fermer.atteignable ? '' : ' recouvert par un autre bouton')); }
+  if (m.defilable && m.defilable.surfaceHaute && m.defilable.zonesDefilantes === 0) { l.push('surface plus haute que l\'écran et sans zone qui défile'); }
+  if (m.video && !m.video.dansEcran) { l.push('vidéo hors de l\'écran'); }
+  return l;
+}
+// Boutons, liens et champs dont les cadres se recouvrent réellement à l'écran (consigne 722, 05/12/2026). Exécutée dans la page : ne dépend d'aucune variable de ce fichier.
+// Deux éléments FIXES, ou deux éléments de la page ; jamais un bouton fixe qui passe devant du contenu qui défile, ni un élément caché sous une fenêtre.
+function chevauchements() {
+  const W = innerWidth, H = innerHeight;
+  const sel = 'button, a[href], summary, input:not([type=hidden]), select, textarea, [role=button], [tabindex]:not([tabindex="-1"])';
+  // Le contenu d'un bloc repliable fermé n'est pas dessiné (seul son titre l'est), même si le navigateur lui garde un cadre.
+  const dansFerme = (e) => { for (let x = e.parentElement; x; x = x.parentElement) { if (x.tagName === 'DETAILS' && !x.open) { const s = x.querySelector(':scope > summary'); if (!(s && (s === e || s.contains(e)))) { return true; } } } return false; };
+  const visible = (e) => { if (dansFerme(e)) { return false; } const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 2 && r.height > 2 && cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0.05 && r.right > 0 && r.bottom > 0 && r.left < W && r.top < H; };
+  const fixe = (e) => { for (let x = e; x && x !== document.documentElement; x = x.parentElement) { if (getComputedStyle(x).position === 'fixed') { return true; } } return false; };
+  const nom = (e) => { const t = (e.getAttribute('aria-label') || e.textContent || e.value || '').replace(/\s+/g, ' ').trim().slice(0, 28); return (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : '')) + (t ? ' « ' + t + ' »' : '') + ((e.tagName === 'SUMMARY' && e.parentElement.className) ? ' (dans details.' + String(e.parentElement.className).trim().split(/\s+/)[0] + ')' : ''); };
+  // Un élément caché sous une fenêtre ou une autre couche n'est pas « vu » : au moins un de cinq points de son cadre doit lui appartenir.
+  const vu = (e) => { const r = e.getBoundingClientRect(); return [[.5, .5], [.2, .5], [.8, .5], [.5, .2], [.5, .8]].some(([px, py]) => { const x = Math.min(Math.max(r.left + r.width * px, 0), W - 1), y = Math.min(Math.max(r.top + r.height * py, 0), H - 1), d = document.elementFromPoint(x, y); return d && (e === d || e.contains(d) || d.contains(e)); }); };
+  // Zone qui défile à l'intérieur de la page (liste d'une fenêtre) : un bouton fixe qui passe devant son contenu est un défilement normal, pas un chevauchement.
+  const defile = (e) => { for (let x = e.parentElement; x && x !== document.documentElement && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowY; if ((o === 'auto' || o === 'scroll') && x.scrollHeight > x.clientHeight + 4) { return x; } } return null; };
+  // Un titre repliable transparent est agrandi à 44 px par une marge intérieure compensée par une marge extérieure négative (règle tactile de css/style.css) : sa zone à toucher déborde sur ses voisins, mais rien ne se voit. On ne compare alors que la partie visible (sans cette marge intérieure).
+  // La partie réellement dessinée : coupée par les cadres à débordement masqué ou défilant qui contiennent l'élément.
+  const coupe = (e) => { const r = e.getBoundingClientRect(); let g = r.left, d = r.right, h = r.top, b = r.bottom; for (let x = e.parentElement; x && x !== document.documentElement; x = x.parentElement) { const cs = getComputedStyle(x); if ((cs.overflowX !== 'visible' || cs.overflowY !== 'visible') && cs.position !== 'fixed') { const q = x.getBoundingClientRect(); g = Math.max(g, q.left); d = Math.min(d, q.right); h = Math.max(h, q.top); b = Math.min(b, q.bottom); } } return { left: g, right: Math.max(g, d), top: h, bottom: Math.max(h, b), width: Math.max(0, d - g), height: Math.max(0, b - h) }; };
+  const zoneVue = (e) => { const r = coupe(e); if (e.tagName !== 'SUMMARY') { return r; } const cs = getComputedStyle(e), fond = cs.backgroundColor, visible = !/^rgba(0, 0, 0, 0)$|^transparent$/.test(fond) || parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0; if (visible) { return r; } const hp = parseFloat(cs.paddingTop) || 0, bp = parseFloat(cs.paddingBottom) || 0; return { left: r.left, right: r.right, top: r.top + hp, bottom: r.bottom - bp, width: r.width, height: r.height - hp - bp }; };
+  const l = [...document.querySelectorAll(sel)].filter(visible).filter(vu).map((e) => ({ e, r: zoneVue(e), f: fixe(e), z: defile(e) }));
+  const sortie = [];
+  for (let i = 0; i < l.length; i++) {
+    for (let j = i + 1; j < l.length; j++) {
+      const a = l[i], b = l[j];
+      if (a.f !== b.f) { continue; }
+      if (a.z !== b.z) { continue; }
+      if (a.e.contains(b.e) || b.e.contains(a.e)) { continue; }
+      const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (w < 6 || h < 6) { continue; }
+      // Recouvrement réel : l'élément du dessus, au centre de la zone commune, est l'un des deux (sinon un troisième élément, comme une fenêtre, les masque tous les deux).
+      const cx = Math.min(Math.max((Math.max(a.r.left, b.r.left) + Math.min(a.r.right, b.r.right)) / 2, 0), W - 1), cy = Math.min(Math.max((Math.max(a.r.top, b.r.top) + Math.min(a.r.bottom, b.r.bottom)) / 2, 0), H - 1);
+      const dessus = document.elementFromPoint(cx, cy);
+      if (!dessus || !(a.e === dessus || a.e.contains(dessus) || b.e === dessus || b.e.contains(dessus))) { continue; }
+      sortie.push({ a: nom(a.e), b: nom(b.e), fixe: a.f, w: Math.round(w), h: Math.round(h) });
+    }
+  }
+  return sortie;
+}
+
+module.exports = { chevauchements, estToleree, mesurer, anomalies, remplirChamps, controleClavier, optionsTelephone, SEUIL_CIBLE, TOLEREES, mesurerSurface, resumerSurface, ETATS_AFFICHAGE, ETATS_RAPIDES, ATTRIBUTS_AFFICHAGE, TOLEREES_SURFACE };

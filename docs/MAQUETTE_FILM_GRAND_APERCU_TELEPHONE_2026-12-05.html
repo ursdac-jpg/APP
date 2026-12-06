@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : le film du grand aperçu sur téléphone</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/mise-en-page-maquette.css">
+<link rel="stylesheet" href="../modules/video-presentation/videoPresentation.css">
+<style>
+  /* MAQUETTE du 05/12/2026 (constat téléphone, consigne 716). Le film « Voir comment utiliser le grand aperçu » s'ouvrait, sur téléphone, dans UNE case de la grille
+     d'outils (deux colonnes), large d'environ 200 px : l'image et les sous-titres y étaient trop petits.
+     Cette page affiche trois téléphones de 375 px (des cadres de la même page, pour que les règles « petit écran » s'appliquent vraiment) :
+     « Aujourd'hui » reprend les feuilles de style réelles de l'application sans rien changer ; « Option 1 » et « Option 2 » ajoutent seulement les règles .o1-* et .o2-*.
+     La vidéo est le vrai film (videos/gestes/grand-apercu.mp4). Couleurs : variables de l'application seulement (clair, sombre). */
+  body { background: var(--bg-page); color: var(--text-strong); font-family: var(--police-app); margin: 0; }
+  .ext { padding: 1rem; max-width: 1280px; margin: 0 auto; }
+  .ext h1 { font-size: 1.5rem; margin: 0 0 .4rem; }
+  .ext .barre { display: flex; gap: .5rem; flex-wrap: wrap; margin: .8rem 0; align-items: center; }
+  .ext .barre button { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: .6rem; padding: .4rem .9rem; font-size: .95rem; min-height: 44px; }
+  .ext .barre button[aria-pressed="true"] { background: var(--accent-solide); color: #fff; border-color: var(--accent-solide); }
+  .ext .trois { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: flex-start; }
+  .ext figure { margin: 0; width: 375px; max-width: 100%; }
+  .ext figcaption { margin-bottom: .5rem; }
+  .ext figcaption b { display: block; font-size: 1.1rem; }
+  .ext iframe { width: 375px; max-width: 100%; height: 740px; border: 3px solid var(--border-strong); border-radius: 22px; background: var(--bg-page); }
+  .ext .astuce { background: var(--accent-bg-subtle); border-radius: .6rem; padding: .5rem .8rem; margin: .4rem 0 .8rem; }
+  .ext .trois { justify-content: center; }
+  .ext .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .ext .opt { text-align: left; border: 1px solid var(--border-strong); border-radius: 1rem; padding: .9rem 1.1rem; background: var(--bg-card); }
+  .ext .opt h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+  .ext .opt ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .ext .reco { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 .7rem .7rem 0; padding: .7rem 1rem; margin-top: 1rem; }
+
+  /* ---- Intérieur d'un téléphone (page appelée avec ?v=...) ---- */
+  .cv-factice { width: 100%; max-width: 330px; margin: 0 auto; background: #fff; color: #1b2430; border-radius: 4px; padding: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,.2); min-height: 420px; font-size: .8rem; }
+  .cv-factice b { font-size: 1.05rem; color: #2f6690; }
+  .cv-factice .ligne { height: 8px; background: #d7dde5; border-radius: 4px; margin: .5rem 0; }
+  .cv-factice .ligne.c { width: 60%; }
+
+  /* Option 1 : le film prend toute la largeur de la colonne d'outils ; la colonne grandit tant que le film est ouvert, le CV passe dessous. */
+  @media (max-width: 560px) {
+    .o1 .plein-corps { overflow-y: auto; grid-template-rows: auto auto; }
+    .o1 .plein-outils > .vm { grid-column: 1 / -1; }
+    .o1 .plein-outils { max-height: none; overflow: visible; }
+  }
+  /* Option 2 : le film s'ouvre PAR-DESSUS le CV, pleine largeur, comme sur ordinateur ; la ligne « Fermer la vidéo » reste visible au-dessus. */
+  @media (max-width: 560px) {
+    .o2 .plein-corps { position: relative; }
+    .o2 .plein-outils > .vm { grid-column: 1 / -1; }
+    .o2 .plein-outils .vm .vp-lecteur { position: absolute; left: .5rem; right: .5rem; top: 3.6rem; z-index: 6; margin: 0; padding: .6rem; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: calc(100% - 4.2rem); overflow: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="racine"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), v = q.get('v'), t = q.get('t');
+  if (t === 'sombre') { document.documentElement.setAttribute('data-theme', 'sombre'); }
+  var racine = document.getElementById('racine');
+  var pts = [[0.4,'Le CV en grand'],[12.7,'Modifier le texte'],[19.6,'Régler l’en-tête'],[32.3,'Modifier les couleurs'],[39.5,'Déplacer expériences et formations'],[48.8,'Régler le corps du CV'],[64,'Espacer les rubriques'],[74.1,'Retirer']];
+  if (!v) {
+    // ---------- Page d'ensemble ----------
+    var sombre = (t === 'sombre'); var m = q.get('m') || 'o1';
+    function cadre(code, titre, sous) { return '<figure><figcaption><b>' + titre + '</b>' + sous + '</figcaption><iframe title="' + titre + '" src="?v=' + code + (sombre ? '&t=sombre' : '') + '"></iframe></figure>'; }
+    racine.innerHTML = '<div class="ext"><h1>Le film du grand aperçu sur téléphone</h1>' +
+      '<p>Constat du 05/12/2026 : sur téléphone, le film s’ouvre dans une seule case de la colonne d’outils (environ 200 px de large). Voici ce qu’on voit aujourd’hui et deux façons de le corriger. Chaque téléphone est un vrai écran de 375 px, avec le vrai film : appuyez sur la flèche de lecture pour le voir.</p>' +
+      '<div class="barre"><span>Choisir :</span>' + ['actuel|Aujourd’hui', 'o1|Option 1', 'o2|Option 2', 'tous|Les trois côte à côte'].map(function (x) { var s = x.split('|'); return '<button type="button" aria-pressed="' + (m === s[0]) + '" data-m="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="barre"><span>Affichage :</span><button type="button" aria-pressed="' + (!sombre) + '" data-t="">Clair</button><button type="button" aria-pressed="' + sombre + '" data-t="sombre">Sombre</button></div>' +
+      '<p class="astuce">Dans le téléphone : touchez « Fermer la vidéo » ou « Voir la vidéo » pour fermer ou rouvrir le film, et la flèche de lecture pour le lancer.</p>' +
+      '<div class="trois">' + (m === 'tous' ? cadre('actuel', 'Aujourd’hui', 'Film étroit, case de droite vide.') + cadre('o1', 'Option 1 (recommandée)', 'Film pleine largeur, outils dessous, CV plus bas.') + cadre('o2', 'Option 2', 'Film par-dessus le CV, outils cachés derrière.') : m === 'o1' ? cadre('o1', 'Option 1 (recommandée)', 'Film pleine largeur, outils dessous, CV plus bas.') : m === 'o2' ? cadre('o2', 'Option 2', 'Film par-dessus le CV, outils cachés derrière.') : cadre('actuel', 'Aujourd’hui', 'Film étroit, case de droite vide.')) + '</div>' +
+      '<div class="options">' +
+      '<div class="opt"><h2>Option 1 : pleine largeur dans la colonne d’outils (recommandée)</h2><p>Le film prend toute la largeur (environ 343 px), la colonne d’outils grandit tant que le film est ouvert, et le CV passe dessous. On le referme avec la même ligne « Fermer la vidéo ».</p><ul><li><b>Bénéfice :</b> deux règles de style seulement, aucun changement de fonction ; le film passe d’environ 200 px à environ 345 px de large.</li><li><b>Risque :</b> faible. Pendant le film, le CV est plus bas : il faut défiler pour le voir (sans importance, on regarde le film).</li></ul></div>' +
+      '<div class="opt"><h2>Option 2 : par-dessus le CV</h2><p>Même principe que sur ordinateur : le film s’ouvre en fenêtre sur la zone du CV, la ligne « Fermer la vidéo » reste au-dessus.</p><ul><li><b>Bénéfice :</b> même geste partout, les outils ne bougent pas.</li><li><b>Risque :</b> moyen. Une couche de plus sur un écran déjà dense ; le film cache les outils qu’il commente, ce qui est gênant pour suivre en même temps.</li></ul></div>' +
+      '<div class="opt"><h2>Option 3 : ne rien changer maintenant</h2><p>Garder le film tel quel et attendre les versions téléphone des films 1 et 2 (plan serré, texte plus gros), déjà prévues.</p><ul><li><b>Bénéfice :</b> rien à coder maintenant.</li><li><b>Risque :</b> le film reste illisible sur téléphone tant que ces versions ne sont pas tournées.</li></ul></div>' +
+      '</div>' +
+      '<div class="reco"><b>Ma recommandation : l’option 1.</b> Elle règle le défaut tout de suite, sans nouvelle couche. Même avec la largeur complète, le texte du film (tourné pour un écran d’ordinateur) restera petit : les versions téléphone des films 1 et 2 gardent leur intérêt, mais ne sont plus urgentes.</div>' +
+      '</div>';
+    racine.querySelectorAll('.barre button').forEach(function (b) { b.addEventListener('click', function () { var nm = b.hasAttribute('data-m') ? b.getAttribute('data-m') : m; var nt = b.hasAttribute('data-t') ? b.getAttribute('data-t') : (sombre ? 'sombre' : ''); location.search = '?m=' + nm + (nt ? '&t=' + nt : ''); }); });
+    return;
+  }
+  // ---------- Intérieur d'un téléphone ----------
+  var cls = v === 'o1' ? 'o1' : v === 'o2' ? 'o2' : 'actuel';
+  var frise = pts.map(function (p, i) { return '<button type="button" class="vf-repere" style="left:' + (p[0] / 94.5 * 100).toFixed(2) + '%" aria-label="Passage ' + (i + 1) + ' : ' + p[1] + '" title="' + (i + 1) + '. ' + p[1] + '"><span aria-hidden="true">' + (i + 1) + '</span></button>'; }).join('');
+  var outils = ['&#9997;&#65039; Modifier le texte', '&#10530; Régler l’en-tête', '&#127912; Modifier les couleurs', '&#8597; Déplacer expériences, formations et missions', '&#10021; Régler le corps du CV', '&#8597; Espacer les rubriques', '&#10005; Retirer des missions et des compétences', '&#10005; Retirer une rubrique ou une mission'].map(function (x) { return '<button type="button" class="t">' + x + '</button>'; }).join('');
+  racine.innerHTML = '<div class="mep-mq ' + cls + '"><div class="plein ouvert" role="dialog" aria-label="Aperçu en plein écran">' +
+    '<div class="plein-tete"><button type="button" class="mep-btn" id="mqRetour">&larr; Revenir aux réglages</button><span class="hint" id="mqHint">Vous agissez directement sur le CV.</span><span class="hint" id="mqPage" style="margin-left:auto">Estimation : le CV tient sur 1 page</span><button type="button" class="mep-btn" id="mqAide">&#128161; Aide</button></div>' +
+    '<div class="plein-corps"><div class="plein-outils">' +
+    '<div class="vm ouvert" data-video-presentation="grand-apercu"><button type="button" class="vm-bouton" aria-expanded="true"><span class="vm-icone" aria-hidden="true">&#9654;</span><span class="vm-texte"><strong>Fermer la vidéo</strong></span><span class="vm-chevron" aria-hidden="true">&#9652;</span></button>' +
+    '<div class="vp-lecteur"><video controls playsinline preload="metadata" src="../videos/gestes/grand-apercu.mp4#t=20"></video><div class="vf" role="group" aria-label="Les passages de la vidéo"><div class="vf-ligne"><span class="vf-avance"></span>' + frise + '</div></div><p class="vp-note">Les sous-titres sont dans l’image. Pour agrandir la vidéo, touchez le bouton plein écran de son lecteur. Le son est celui de la voix.</p></div></div>' +
+    outils + '</div>' +
+    '<div class="plein-zone"><div class="cv-factice"><b>Camille MARTIN</b><div class="ligne"></div><div class="ligne c"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne c"></div><div class="ligne"></div></div></div>' +
+    '</div></div></div>';
+  // Le bouton du film ferme et rouvre le lecteur (comme dans l'application), pour voir ce qu'il y a derrière.
+  var zone = racine.querySelector('.vm'), bt = zone.querySelector('.vm-bouton'), lect = zone.querySelector('.vp-lecteur');
+  bt.addEventListener('click', function () {
+    var ouvert = bt.getAttribute('aria-expanded') === 'true';
+    bt.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+    lect.style.display = ouvert ? 'none' : '';
+    bt.querySelector('strong').textContent = ouvert ? 'Voir la vidéo' : 'Fermer la vidéo';
+    bt.querySelector('.vm-chevron').innerHTML = ouvert ? '&#9662;' : '&#9652;';
+    if (ouvert) { var vd = lect.querySelector('video'); try { vd.pause(); } catch (e) { /* rien */ } }
+  });
+})();
+</script>
+</body>
+</html>

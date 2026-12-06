@@ -1597,6 +1597,7 @@ function _reperesRenduPanneauJournal() {
       // lui-meme. Meme glyphe (&#10005;) pour rester coherent.
       '<button type="button" class="reperes-journal-fermer" data-repere-fermer-panneau aria-label="Fermer" title="Fermer">&#10005;</button>' +
     '</div>' +
+    (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('reperes-icone') : '') +
     '<button type="button" class="btn btn-primary btn-sm w-100" data-repere-trigger="reperesPickerJournal" ' +
       'aria-expanded="false" aria-controls="reperesPickerJournal">+ <i class="bi bi-bookmark-star"></i> Garder une réflexion</button>' +
     _reperesRenduPicker('reperesPickerJournal') +

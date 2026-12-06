@@ -30,7 +30,7 @@
     'ce-qui-compte-aimerais': { titre: 'Ce qui compte pour moi : ce que j’aimerais', libelle: 'Voir cette partie en vidéo' },
     'ce-qui-compte-compte': { titre: 'Ce qui compte pour moi : ce qui compte', libelle: 'Voir cette partie en vidéo' },
     'ce-qui-compte-vecu': { titre: 'Ce qui compte pour moi : ce que j’ai vécu', libelle: 'Voir cette partie en vidéo' },
-    introduction:         { titre: 'Introduction de l’application', libelle: 'Voir la vidéo de présentation' },
+    introduction:         { titre: 'Introduction de l’application', libelle: 'Voir la vidéo de l’application' },
     'bien-utiliser-ia':   { titre: 'Bien utiliser l’IA' },
     'bien-utiliser-ia-comprendre': { titre: 'Bien utiliser l’IA : je veux comprendre', libelle: 'Voir ce chemin en vidéo', temps: ['buia', 'comprendre'] },
     'bien-utiliser-ia-fonctionne': { titre: 'Bien utiliser l’IA : comment il fonctionne', libelle: 'Voir ce chemin en vidéo', temps: ['buia', 'fonctionne'] },
@@ -66,23 +66,46 @@
     'cv-pdf': { fichier: 'videos/gestes/cv-pdf.mp4', libelle: 'Voir comment enregistrer en PDF', duree: '24 s' },
     'cv-word': { fichier: 'videos/gestes/cv-word.mp4', libelle: 'Voir comment télécharger en Word', duree: '22 s' },
     'importer-cv': { fichier: 'videos/gestes/importer-cv.mp4', libelle: 'Voir comment importer son CV', duree: '22 s' },
-    'affichage': { fichier: 'videos/gestes/affichage.mp4', libelle: 'Voir comment régler l’affichage', duree: '20 s' },
-    'aide': { fichier: 'videos/gestes/aide.mp4', libelle: 'Voir comment fonctionne l’aide', duree: '18 s' },
+    'affichage': { fichier: 'videos/gestes/affichage.mp4', libelle: 'Voir comment régler l’affichage', duree: '30 s' },
+    'aide': { fichier: 'videos/gestes/aide.mp4', libelle: 'Voir comment utiliser cette aide', duree: '1 min 12 s' },
     'deuxieme-regard': { fichier: 'videos/gestes/deuxieme-regard.mp4', libelle: 'Voir comment demander un deuxième regard', duree: '22 s' },
     'lexique-recherche': { fichier: 'videos/gestes/lexique.mp4', libelle: 'Voir comment chercher un mot', duree: '21 s' },
     'chatgpt-demande': { fichier: 'videos/gestes/chatgpt-demande.mp4', libelle: 'Voir comment faire sur ChatGPT', duree: '27 s' },
     'chatgpt-recherche-web': { fichier: 'videos/gestes/chatgpt-recherche-web.mp4', libelle: 'Voir comment activer la recherche web sur ChatGPT', duree: '23 s' },
     'perplexity-demande': { fichier: 'videos/gestes/perplexity-demande.mp4', libelle: 'Voir comment faire sur Perplexity', duree: '26 s' },
     'modele': { fichier: 'videos/gestes/modele.mp4', libelle: 'Voir comment choisir un modèle', duree: '24 s' },
-    'mise-en-page': { fichier: 'videos/gestes/mise-en-page.mp4', libelle: 'Voir comment régler la mise en page', duree: '28 s' },
+    'reglages-cv': { fichier: 'videos/gestes/reglages-cv.mp4', libelle: 'Voir les réglages du CV', duree: '3 min 40 s' },
+    'reglages-cv-tel': { fichier: 'videos/gestes/reglages-cv-tel.mp4', libelle: 'Voir les réglages du CV', duree: '3 min 34 s' },
+    'grand-apercu': { fichier: 'videos/gestes/grand-apercu.mp4', libelle: 'Voir comment utiliser le grand aperçu', duree: '1 min 35 s' },
+    'grand-apercu-tel': { fichier: 'videos/gestes/grand-apercu-tel.mp4', libelle: 'Voir comment utiliser le grand aperçu', duree: '1 min 47 s' },
+    'reglages-lettre': { fichier: 'videos/gestes/reglages-lettre.mp4', libelle: 'Voir les réglages de la lettre', duree: '1 min 40 s' },
     'rubriques': { fichier: 'videos/gestes/rubriques.mp4', libelle: 'Voir comment choisir ses rubriques', duree: '25 s' },
-    'disquette': { fichier: 'videos/pilotes/disquette.mp4', libelle: 'Voir à quoi sert la disquette', duree: '23 s' },
+    'disquette': { fichier: 'videos/pilotes/disquette.mp4', libelle: 'Voir à quoi sert la disquette', duree: '33 s' },
     'projet': { fichier: 'videos/gestes/projet.mp4', libelle: 'Voir comment remplir cette page', duree: '28 s' },
     'chercher-accueil': { fichier: 'videos/gestes/chercher-accueil.mp4', libelle: 'Voir comment chercher depuis l’accueil', duree: '25 s' },
-    'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'Voir comment fonctionnent les nouveautés et leurs filtres', duree: '44 s' },
+    // Nouveautés : un film pour la page, puis UN FILM PAR PARTIE sous la ligne « Nouveautés » (consigne 723, 06/12/2026). Titres courts et différents (deux lignes au plus sur téléphone), durées reprises du film tourné.
+    'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'La page Nouveautés : mode d’emploi', duree: '1 min 1 s' },
+    'nouveautes-appli': { fichier: 'videos/gestes/nouveautes-appli.mp4', libelle: 'Les ajouts de l’application', duree: '52 s' },
+    'nouveautes-regles': { fichier: 'videos/gestes/nouveautes-regles.mp4', libelle: 'Lire une fiche de droits', duree: '1 min 8 s' },
+    'nouveautes-chiffres': { fichier: 'videos/gestes/nouveautes-chiffres.mp4', libelle: 'Lire un chiffre', duree: '50 s' },
+    'nouveautes-corriges': { fichier: 'videos/gestes/nouveautes-corriges.mp4', libelle: 'Pourquoi tout est publié', duree: '41 s' },
     'main-ctrl': { fichier: 'videos/gestes/main-ctrl.mp4', libelle: 'Voir comment copier et coller à la main', duree: '29 s' },
-    'richesse-modeles': { fichier: 'videos/gestes/richesse-modeles.mp4', libelle: 'Voir la richesse des modèles de CV', duree: '64 s' }
+    'complement-cv': { fichier: 'videos/gestes/complement-cv.mp4', libelle: 'Voir comment récupérer le complément', duree: '23 s' },
+    'richesse-modeles': { fichier: 'videos/gestes/richesse-modeles.mp4', libelle: 'Voir quelques modèles de CV', duree: '1 min 4 s' },
+    'coller-suite': { fichier: 'videos/gestes/coller-suite.mp4', libelle: 'Voir comment récupérer la suite', duree: '22 s' },
+    'offres-demande': { fichier: 'videos/gestes/offres-demande.mp4', libelle: 'Voir comment préparer ma demande d’offres', duree: '29 s' },
+    // Les trois icônes fixes du coin (consigne 719 c, 05/12/2026) : le film du module, en une ligne dans le panneau de l'icône.
+    'carnet-icone': { fichier: 'videos/modules/carnet.mp4', libelle: 'Voir à quoi sert le Carnet', duree: '58 s' },
+    'reperes-icone': { fichier: 'videos/modules/reperes.mp4', libelle: 'Voir à quoi servent les Repères', duree: '1 min 6 s' },
+    'pistes-icone': { fichier: 'videos/modules/pistes.mp4', libelle: 'Voir à quoi sert « Comparer mes pistes »', duree: '59 s' },
+    'bilan-propositions': { fichier: 'videos/gestes/bilan-propositions.mp4', libelle: 'Voir comment obtenir des propositions de rédaction', duree: '31 s' }
   };
+  // Films en deux versions (décision de Denis, 04/12/2026, option B) : la version « téléphone » (image en hauteur, texte lisible sur un petit écran, même frise, mêmes noms de passage) est servie sur un petit écran, la version d'ordinateur partout ailleurs.
+  // La clé de la version téléphone est la clé du film suivie de « -tel » ; elle a sa propre entrée dans VIDEOS_GESTES et dans data/resumesVideos.js (les instants du film en hauteur ne sont pas ceux du film d'ordinateur).
+  var FILMS_EN_DEUX_VERSIONS = { 'reglages-cv': 'reglages-cv-tel', 'grand-apercu': 'grand-apercu-tel' };
+  function surTelephone() { return typeof matchMedia === 'function' && matchMedia('(max-width: 768px)').matches; }
+  function filmPourAppareil(id) { return (FILMS_EN_DEUX_VERSIONS[id] && surTelephone()) ? FILMS_EN_DEUX_VERSIONS[id] : id; }
+  function estFilmEnHauteur(fichier) { return /-tel\.mp4$/.test(String(fichier || '')); }
   var LIBELLE_PAR_DEFAUT = 'Voir la présentation en vidéo';
   var SOUS_PAR_DEFAUT = 'En images, avec des sous-titres.';
   var LIBELLE_OUVERT = 'Fermer la vidéo';
@@ -104,22 +127,28 @@
     if (typeof require === 'function') { try { return require('../../data/resumesVideos.js').RESUMES_VIDEOS; } catch (e) { /* pas de fichier : aucun résumé */ } }
     return {};
   }
+  // La durée RÉELLE d'un film de module, écrite pour la personne : « 59 s », « 1 min 12 s », « 4 min 35 s » (consigne 717 a : le bouton affichait toujours « 1 min », même pour un film de 4 min 35 s). Sans durée connue : « 1 min » comme avant.
+  function dureeEnTexte(secondes) {
+    var n = Math.round(Number(secondes));
+    if (!isFinite(n) || n <= 0) { return '1 min'; }
+    if (n < 60) { return n + ' s'; }
+    var m = Math.floor(n / 60), reste = n % 60;
+    return m + ' min' + (reste ? ' ' + reste + ' s' : '');
+  }
+  function dureeDuFilm(id) { var r = tableResumes()[id]; return dureeEnTexte(r && r.duree); }
   function resumeDe(id) { var r = tableResumes()[id]; return (r && r.points && r.points.length) ? r : null; }
   // La frise : une ligne sous la vidéo, un repère numéroté par passage. La barre de lecture du navigateur ne peut pas recevoir de repères : cette frise la double, à la même échelle.
   function htmlFriseVideo(id) {
     var r = resumeDe(id);
     if (!r) { return ''; }
     var duree = r.duree || (r.points[r.points.length - 1].t + 10);
-    // Quand deux repères seraient trop serrés (vidéo longue avec beaucoup de passages), le second passe sur une deuxième rangée : ils restent tous touchables (consigne 693).
-    var dernier = [-100, -100], deuxRangees = false;
+    // Tous les repères restent sur UNE seule ligne, alignés (décision de Denis, 04/12/2026) ; quand ils sont serrés ils se chevauchent, et celui qu'on survole ou qu'on touche passe devant et grandit (voir le CSS et le glissé au doigt plus bas).
     var reperes = r.points.map(function (p, i) {
-      var gauche = Math.min(100, p.t / duree * 100), rang = (gauche - dernier[0] >= 4.6) ? 0 : ((gauche - dernier[1] >= 4.6) ? 1 : 0);
-      if (rang === 1) { deuxRangees = true; }
-      dernier[rang] = gauche;
-      return '<button type="button" class="vf-repere' + (rang ? ' vf-bas' : '') + '" data-vr-t="' + p.t + '" style="left:' + gauche.toFixed(2) + '%" ' +
+      var gauche = Math.min(100, p.t / duree * 100);
+      return '<button type="button" class="vf-repere" data-vr-t="' + p.t + '" style="left:' + gauche.toFixed(2) + '%" ' +
         'aria-label="Passage ' + (i + 1) + ' : ' + echapper(p.cle) + '" title="' + (i + 1) + '. ' + echapper(p.cle) + '"><span aria-hidden="true">' + (i + 1) + '</span></button>';
     }).join('');
-    return '<div class="vf" role="group" aria-label="Les passages de la vidéo"><div class="vf-ligne' + (deuxRangees ? ' vf-deux' : '') + '"><span class="vf-avance"></span>' + reperes + '</div></div>';
+    return '<div class="vf" role="group" aria-label="Les passages de la vidéo"><div class="vf-ligne"><span class="vf-avance"></span>' + reperes + '</div></div>';
   }
   // Le passage en clair : caché tant que la personne n'a pas choisi un passage ; il suit ensuite la vidéo.
   function htmlPassageVideo(id) {
@@ -198,10 +227,11 @@
   }
 
   // Le bouton FERMÉ (le lecteur se déplie au clic, voir l'écouteur plus bas). Chaîne vide si la clé est inconnue : aucun lien mort.
-  function htmlVideoPresentation(id) {
+  // `libelleVoulu` (facultatif) remplace le texte du bouton fermé : l'aide dit « Voir la vidéo de ce module » (consigne 717).
+  function htmlVideoPresentation(id, libelleVoulu) {
     var v = VIDEOS_PRESENTATION[id];
     if (!v) { return ''; }
-    var libelle = v.libelle || LIBELLE_PAR_DEFAUT;
+    var libelle = libelleVoulu || v.libelle || LIBELLE_PAR_DEFAUT;
     var sous = v.sous || SOUS_PAR_DEFAUT;
     return '<div class="vp" data-video-presentation="' + echapper(id) + '" data-vp-fichier="' + fichierVideo(id) + '">' +
       '<button type="button" class="vp-bouton" data-vp-bouton aria-expanded="false" ' +
@@ -209,13 +239,14 @@
         '<span class="vp-vignette"><img src="' + fichierVignette(id) + '" alt="" loading="lazy" decoding="async">' +
         '<span class="vp-icone" aria-hidden="true">&#9654;</span></span>' +
         '<span class="vp-texte"><strong data-vp-titre>' + echapper(libelle) + '</strong><span data-vp-soustexte>' + echapper(sous) + '</span>' + htmlReperesChemin(id) + '</span>' +
-        '<span class="vp-duree" data-vp-duree>1 min</span>' +
+        '<span class="vp-duree" data-vp-duree>' + dureeDuFilm(id) + '</span>' +
         '<span class="vp-chevron" aria-hidden="true">&#9662;</span>' +
       '</button></div>';
   }
 
   // Le petit passage d'un module : la ligne à filet, sans vignette. Chaîne vide si la clé est inconnue. `libelle` (facultatif) remplace le texte du bouton.
   function htmlVideoGeste(id, libelle) {
+    id = filmPourAppareil(id);
     var v = VIDEOS_GESTES[id];
     if (!v) { return ''; }
     var texte = libelle || v.libelle;
@@ -252,18 +283,20 @@
     }
     // Ouverture : le lecteur apparaît sous le bouton ET la lecture démarre (décision de Denis, 02/12/2026, consigne 692) : le clic sur la vignette est le geste de la personne. Pas d'attribut autoplay, pas de « muted ».
     var bloc = document.createElement('div');
-    bloc.className = 'vp-lecteur';
+    bloc.className = 'vp-lecteur' + (estFilmEnHauteur(fichier) ? ' vp-lecteur--tel' : '');
     var video = document.createElement('video');
     video.setAttribute('controls', '');
     video.setAttribute('playsinline', '');
     video.setAttribute('preload', 'metadata');
     video.setAttribute('src', fichier);
+    if (typeof sonFilmsAppliquer === 'function') { sonFilmsAppliquer(video); }   // le réglage du son commun à tous les films (consigne 718)
     var note = document.createElement('p');
     note.className = 'vp-note';
     note.textContent = 'Les sous-titres sont dans l’image. Pour agrandir la vidéo, touchez le bouton plein écran de son lecteur. Le son est celui de la voix.';
     video.addEventListener('error', function () {
       note.textContent = 'Cette vidéo n’a pas pu être chargée. Vous pouvez continuer sans elle : tout ce qu’elle montre est expliqué sur cette page.';
     });
+    if (typeof sonFilmsHtmlRappel === 'function') { bloc.insertAdjacentHTML('afterbegin', sonFilmsHtmlRappel()); }   // bande « Le son est coupé · Remettre le son » (cachée tant que le son est activé)
     bloc.appendChild(video);
     // Sous la vidéo, dans cet ordre : la frise des passages, le passage en clair (caché), la note, puis le résumé (fermé au départ). Rien de tout cela si la vidéo n'a pas de résumé.
     var idVideo = zone.getAttribute('data-video-presentation');
@@ -280,6 +313,109 @@
     try { var lancee = video.play(); if (lancee && lancee.catch) { lancee.catch(function () { /* le navigateur refuse : la personne touche la flèche de lecture */ }); } } catch (e) { /* idem */ }
   }
 
+  // Un EXTRAIT d'un film de geste (renvoi par porte de l'aide, consigne 709 suite 13) : un bouton qui joue seulement le passage `cle` du film `id`,
+  // de son repère au repère suivant (data/resumesVideos.js), sans refilmer. La personne reste là où elle est : le lecteur s'ouvre sous le bouton, s'arrête à la fin du passage.
+  function bornesExtrait(id, cle) {
+    var r = resumeDe(id);
+    if (!r) { return null; }
+    for (var i = 0; i < r.points.length; i++) {
+      if (r.points[i].cle === cle) {
+        var debut = r.points[i].t, fin = (i + 1 < r.points.length) ? r.points[i + 1].t : (r.duree || debut + 10);
+        return { debut: debut, fin: fin, duree: Math.max(1, Math.round(fin - debut)) };
+      }
+    }
+    return null;
+  }
+  // Le film d'un extrait : un petit passage de module (VIDEOS_GESTES) OU un film de module (VIDEOS_PRESENTATION, consigne 717 : l'aide propose les passages du film du module).
+  function fichierDuFilm(id) {
+    if (VIDEOS_GESTES[id]) { return VIDEOS_GESTES[id].fichier; }
+    if (VIDEOS_PRESENTATION[id]) { return fichierVideo(id); }
+    return '';
+  }
+  function htmlExtraitVideo(id, cle, libelle) {
+    id = filmPourAppareil(id);
+    var fichier = fichierDuFilm(id), b = bornesExtrait(id, cle);
+    if (!fichier || !b) { return ''; }
+    var texte = libelle || 'Voir cette partie en vidéo';
+    return '<div class="vm vx" data-vx-fichier="' + echapper(fichier) + '" data-vx-debut="' + b.debut + '" data-vx-fin="' + b.fin + '">' +
+      '<button type="button" class="vm-bouton" data-vx-bouton aria-expanded="false" data-vx-libelle="' + echapper(texte) + '">' +
+        '<span class="vm-icone" aria-hidden="true">&#9654;</span>' +
+        '<span class="vm-texte"><strong data-vx-titre>' + echapper(texte) + '</strong></span>' +
+        '<span class="vm-duree" data-vx-duree>' + b.duree + ' s</span>' +
+        '<span class="vm-chevron" aria-hidden="true">&#9662;</span>' +
+      '</button></div>';
+  }
+  function basculerExtraitVideo(zone) {
+    if (!zone || typeof document === 'undefined') { return; }
+    var bouton = zone.querySelector('[data-vx-bouton]'), titre = zone.querySelector('[data-vx-titre]'), duree = zone.querySelector('[data-vx-duree]');
+    var lecteur = zone.querySelector('.vp-lecteur');
+    if (lecteur) {
+      var ancienne = lecteur.querySelector('video');
+      if (ancienne) { try { ancienne.pause(); ancienne.removeAttribute('src'); ancienne.load(); } catch (e) { /* rien à faire */ } }
+      lecteur.parentNode.removeChild(lecteur);
+      zone.classList.remove('ouvert');
+      bouton.setAttribute('aria-expanded', 'false');
+      if (titre) { titre.textContent = bouton.getAttribute('data-vx-libelle'); }
+      if (duree) { duree.style.display = ''; }
+      return;
+    }
+    var debut = parseFloat(zone.getAttribute('data-vx-debut')) || 0, fin = parseFloat(zone.getAttribute('data-vx-fin')) || 0;
+    var bloc = document.createElement('div');
+    bloc.className = 'vp-lecteur' + (estFilmEnHauteur(zone.getAttribute('data-vx-fichier')) ? ' vp-lecteur--tel' : '');
+    var video = document.createElement('video');
+    // Pas de commandes du navigateur : elles montreraient la durée du film ENTIER (2 min) alors que la partie ne dure que quelques secondes, et la personne croirait que la vidéo n'a pas fini de charger (remarque de Denis, 05/12/2026).
+    // La barre ci-dessous ne parle que de CETTE partie : lecture/pause, avancement sur la durée du passage, « 8 s sur 15 s ».
+    video.setAttribute('playsinline', ''); video.setAttribute('preload', 'metadata');
+    video.setAttribute('src', zone.getAttribute('data-vx-fichier') + '#t=' + debut);
+    if (typeof sonFilmsAppliquer === 'function') { sonFilmsAppliquer(video); }   // le réglage du son commun à tous les films (consigne 718)
+    var total = Math.max(1, Math.round(fin - debut));
+    var barre = document.createElement('div');
+    barre.className = 'vx-barre';
+    var bLecture = document.createElement('button');
+    bLecture.type = 'button'; bLecture.className = 'vx-lecture';
+    var progres = document.createElement('input');
+    progres.type = 'range'; progres.className = 'vx-progres'; progres.min = '0'; progres.max = String(total); progres.step = '0.1'; progres.value = '0';
+    progres.setAttribute('aria-label', 'Avancement de cette partie');
+    var temps = document.createElement('span');
+    temps.className = 'vx-temps';
+    barre.appendChild(bLecture); barre.appendChild(progres); barre.appendChild(temps);
+    var relatif = function () { return Math.min(total, Math.max(0, (video.currentTime || 0) - debut)); };
+    var majBarre = function () {
+      var r = relatif(), fini = video.paused && r >= total - 0.3;
+      progres.value = String(r);
+      progres.style.setProperty('--vx-part', Math.round(100 * r / total) + '%');
+      progres.setAttribute('aria-valuetext', Math.round(r) + ' secondes sur ' + total);
+      temps.textContent = Math.round(r) + ' s sur ' + total + ' s';
+      bLecture.textContent = video.paused ? (fini ? '↻ Revoir' : '▶ Lecture') : '❚❚ Pause';
+      bLecture.setAttribute('aria-label', video.paused ? (fini ? 'Revoir cette partie' : 'Lire cette partie') : 'Mettre en pause');
+    };
+    var basculerLecture = function () {
+      if (!video.paused) { video.pause(); return; }
+      var l = video.play(); if (l && l.catch) { l.catch(function () { /* refusé par le navigateur : la personne retouche le bouton */ }); }
+    };
+    bLecture.addEventListener('click', basculerLecture);
+    video.addEventListener('click', basculerLecture);
+    progres.addEventListener('input', function () { try { video.currentTime = debut + parseFloat(progres.value); } catch (e) { /* pas encore prête */ } majBarre(); });
+    ['play', 'pause', 'timeupdate', 'seeked', 'loadedmetadata', 'ended'].forEach(function (n) { video.addEventListener(n, majBarre); });
+    majBarre();
+    var note = document.createElement('p');
+    note.className = 'vp-note';
+    note.textContent = 'Cette partie du film s’arrête toute seule. Les sous-titres sont dans l’image. Le son est celui de la voix.';
+    video.addEventListener('error', function () { note.textContent = 'Cette vidéo n’a pas pu être chargée. Vous pouvez continuer sans elle.'; });
+    video.addEventListener('loadedmetadata', function () { try { if (video.currentTime < debut - 0.2) { video.currentTime = debut; } } catch (e) { /* idem */ } });
+    video.addEventListener('timeupdate', function () { if (fin && video.currentTime >= fin) { video.pause(); } });
+    // Relancer après la fin : on repart du début du passage.
+    video.addEventListener('play', function () { if (fin && video.currentTime >= fin - 0.1) { try { video.currentTime = debut; } catch (e) { /* idem */ } } });
+    if (typeof sonFilmsHtmlRappel === 'function') { bloc.insertAdjacentHTML('afterbegin', sonFilmsHtmlRappel()); }   // bande « Le son est coupé · Remettre le son » (cachée tant que le son est activé)
+    bloc.appendChild(video); bloc.appendChild(barre); bloc.appendChild(note);
+    zone.appendChild(bloc);
+    zone.classList.add('ouvert');
+    bouton.setAttribute('aria-expanded', 'true');
+    if (titre) { titre.textContent = LIBELLE_OUVERT; }
+    if (duree) { duree.style.display = 'none'; }
+    try { var lancee = video.play(); if (lancee && lancee.catch) { lancee.catch(function () { /* la personne touche la flèche de lecture */ }); } } catch (e) { /* idem */ }
+  }
+
   // Les deux panneaux flottants écrits dans index.html (Affichage, Besoin d'aide) : la ligne est (re)posée à chaque ouverture ou fermeture du panneau,
   // donc elle est toujours fermée à l'arrivée et la vidéo s'arrête quand le panneau se ferme (l'élément <video> est détruit).
   function brancherVideoGestePanneau(idPanneau, idZone, cle) {
@@ -292,10 +428,21 @@
       new MutationObserver(poser).observe(panneau, { attributes: true, attributeFilter: ['hidden'] });
     }
   }
+  // Les panneaux des icônes fixes du coin (Carnet, Repères, Pistes de côté) : quand le panneau se ferme, le film qui y jouait est arrêté et retiré (sinon la voix continuerait derrière un panneau caché).
+  function brancherFilmsDesPanneauxIcones() {
+    ['panneauCarnet', 'panneauJournalParcours', 'panneauComparerPanier'].forEach(function (id) {
+      var panneau = document.getElementById(id);
+      if (!panneau || typeof MutationObserver === 'undefined') { return; }
+      new MutationObserver(function () {
+        if (!panneau.hidden) { return; }
+        [].slice.call(panneau.querySelectorAll('.vm.ouvert')).forEach(function (z) { basculerVideoPresentation(z); });
+      }).observe(panneau, { attributes: true, attributeFilter: ['hidden'] });
+    });
+  }
   function brancherPanneaux() {
     brancherVideoGestePanneau('panneauPreferencesAffichage', 'zoneVideoAffichage', 'affichage');
-    brancherVideoGestePanneau('panneauAide', 'zoneVideoAide', 'aide');
     brancherVideoGestePanneau('panneauSessionTransfert', 'zoneVideoSession', 'disquette');
+    brancherFilmsDesPanneauxIcones();
   }
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', brancherPanneaux); } else { brancherPanneaux(); }
@@ -307,6 +454,15 @@
       var bouton = e.target && e.target.closest ? e.target.closest('[data-vp-bouton]') : null;
       if (!bouton) { return; }
       basculerVideoPresentation(bouton.closest('[data-video-presentation]'));
+    });
+  }
+
+  // Un seul écouteur pour les extraits (renvois par porte) : fonctionne quel que soit l'écran qui a rendu le bouton.
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-vx-bouton]') : null;
+      if (!b) { return; }
+      basculerExtraitVideo(b.closest('.vx'));
     });
   }
 
@@ -338,16 +494,67 @@
     document.addEventListener('loadedmetadata', function (e) { allumerPointResume(e.target); }, true);
   }
 
+  // Au doigt (ou au stylet) : poser le doigt sur un numéro de la frise le met en relief ; en le glissant sur le numéro voisin, c'est celui-ci qui grandit ;
+  // en relevant le doigt, le numéro choisi est ouvert. Décision Denis, 04/12/2026. À la souris, le survol (CSS) suffit.
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    var ignorerClic = null;   // le numéro de départ, dont un éventuel clic tardif ne doit pas ouvrir deux passages
+    var doigt = null;   // { depart, courant } : le numéro touché au départ et celui qui est sous le doigt
+    // Le numéro sous le doigt : le plus proche à l'horizontale sur la ligne de départ (et non celui que le doigt « touche » : le numéro en relief, agrandi, en recouvre ses voisins et empêcherait d'atteindre le suivant).
+    var reperesSousDoigt = function (e) {
+      if (!doigt) { return null; }
+      var ligne = doigt.depart.parentNode, rl = ligne.getBoundingClientRect();
+      if (e.clientY < rl.top - 40 || e.clientY > rl.bottom + 40) { return null; }
+      var meilleur = null, ecart = 1e9, liste = ligne.querySelectorAll('.vf-repere');
+      for (var i = 0; i < liste.length; i++) { var r = liste[i].getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)); if (d < ecart) { ecart = d; meilleur = liste[i]; } }
+      return meilleur;
+    };
+    var mettreEnRelief = function (repere) {
+      if (!doigt) { return; }
+      if (doigt.courant && doigt.courant !== repere) { doigt.courant.classList.remove('vf-survol'); }
+      doigt.courant = repere;
+      if (repere) { repere.classList.add('vf-survol'); }
+    };
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') { return; }
+      var depart = e.target && e.target.closest ? e.target.closest('.vf-repere') : null;
+      if (!depart) { return; }
+      doigt = { depart: depart, courant: null };
+      try { depart.releasePointerCapture(e.pointerId); } catch (x) { /* pas de capture à relâcher */ }
+      mettreEnRelief(depart);
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!doigt) { return; }
+      mettreEnRelief(reperesSousDoigt(e));
+    });
+    var finDoigt = function (e, annule) {
+      if (!doigt) { return; }
+      var etat = doigt, final = annule ? null : reperesSousDoigt(e);
+      if (etat.courant) { etat.courant.classList.remove('vf-survol'); }
+      doigt = null;
+      // Le doigt s'est relevé sur un autre numéro que celui touché au départ : le navigateur ne fera pas de clic dessus, on l'ouvre ici.
+      if (final && final !== etat.depart) { ignorerClic = etat.depart; setTimeout(function () { ignorerClic = null; }, 500); final.click(); }
+    };
+    document.addEventListener('click', function (e) {
+      var c = e.target && e.target.closest ? e.target.closest('.vf-repere') : null;
+      if (ignorerClic && c === ignorerClic && e.isTrusted) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+    document.addEventListener('pointerup', function (e) { finDoigt(e, false); });
+    document.addEventListener('pointercancel', function (e) { finDoigt(e, true); });
+  }
+
   racine.VIDEOS_PRESENTATION = VIDEOS_PRESENTATION;
   racine.VIDEOS_GESTES = VIDEOS_GESTES;
   racine.htmlVideoPresentation = htmlVideoPresentation;
   racine.htmlVideoGeste = htmlVideoGeste;
+  racine.htmlExtraitVideo = htmlExtraitVideo;
+  racine.bornesExtrait = bornesExtrait;
+  racine.resumeDe = resumeDe;
   racine.htmlReperesChemin = htmlReperesChemin;
   racine.htmlResumeVideo = htmlResumeVideo;
   racine.htmlFriseVideo = htmlFriseVideo;
   racine.htmlPassageVideo = htmlPassageVideo;
   racine.basculerVideoPresentation = basculerVideoPresentation;
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { VIDEOS_PRESENTATION: VIDEOS_PRESENTATION, VIDEOS_GESTES: VIDEOS_GESTES, htmlVideoPresentation: htmlVideoPresentation, htmlVideoGeste: htmlVideoGeste, htmlResumeVideo: htmlResumeVideo, htmlReperesChemin: htmlReperesChemin, htmlFriseVideo: htmlFriseVideo, htmlPassageVideo: htmlPassageVideo, fichierVideo: fichierVideo, fichierVignette: fichierVignette };
+    module.exports = { VIDEOS_PRESENTATION: VIDEOS_PRESENTATION, VIDEOS_GESTES: VIDEOS_GESTES, htmlVideoPresentation: htmlVideoPresentation, htmlVideoGeste: htmlVideoGeste, htmlExtraitVideo: htmlExtraitVideo, bornesExtrait: bornesExtrait, resumeDe: resumeDe, htmlResumeVideo: htmlResumeVideo, dureeEnTexte: dureeEnTexte, dureeDuFilm: dureeDuFilm, htmlReperesChemin: htmlReperesChemin, htmlFriseVideo: htmlFriseVideo, htmlPassageVideo: htmlPassageVideo, fichierVideo: fichierVideo, fichierVignette: fichierVignette };
   }
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

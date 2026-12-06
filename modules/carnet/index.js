@@ -584,6 +584,7 @@ function _carnetRenduPanneau() {
       // (&#10005;, ouvrirFenetreERIP()), pour rester cohérent.
       '<button type="button" class="carnet-panneau-fermer" data-carnet-fermer-panneau aria-label="Fermer" title="Fermer">&#10005;</button>' +
     '</div>' +
+    (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('carnet-icone') : '') +
     _carnetRenduAstuceDictee() +
     _carnetRenduCapture('carnetTexteNouveauPanneau', 'btnCarnetGarderPanneau') +
     (tous.length

@@ -8117,7 +8117,7 @@
     // « Explication rapide » de l'accueil (29/10/2026) : chaque outil cliquable mene a un vrai bouton ou a une vraie tuile de carte.
     naviguerVers('cv'); await attente(500);
     document.querySelectorAll('.fenetre-erip-overlay').forEach(function (o) { o.remove(); });
-    afficherRecapAidePage(); await attente(500);
+    afOuvrirAide(); await attente(400); afAllerVue('essentiel'); await attente(500);   // la fenetre unique de l'aide, vue « Lire l'essentiel » (l'ancien panneau est supprime)
     var cibles = [].slice.call(document.querySelectorAll('#fenetreERIP [data-aide-cible]')).map(function (b) { return b.getAttribute('data-aide-cible'); });
     cas('aide accueil : les quatre blocs et les six cartes sont affichés', document.querySelectorAll('#fenetreERIP .aide-acc-section').length === 4 && document.querySelectorAll('#fenetreERIP .aide-acc-carte').length === 6);
     var sansBouton = cibles.filter(function (c) { var p = c.split(':'); return p[0] === 'bouton' && !document.getElementById(p[1]); });

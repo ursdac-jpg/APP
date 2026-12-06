@@ -1,5 +1,7 @@
 # Fabrication de la vidéo de présentation (02/11/2026)
 
+> **Chaîne abandonnée (05/12/2026)** : cette chaîne en voix Piper « Tom » ne sert plus (son film du 25/11/2026 a été remplacé le 03/12/2026 par `videos/modules/introduction.mp4`). Tous les films se fabriquent avec `court/fabriquer.js`, voix Kokoro « ff_siwis » par défaut (consigne 709 suite 10). `voix_blocs.py` refuse de tourner sans `VOIX_MOTEUR=piper`.
+
 Ces scripts refont la vidéo de présentation de l'application, sans rien enregistrer à la main : l'écran est joué par un navigateur de test, la voix est une voix d'homme de synthèse (Piper, modèle `fr_FR-tom-medium`), les sous-titres viennent du scénario. À relancer quand un écran montré change.
 
 Scénario et texte de la voix : `docs/SCENARIO_VIDEO_PRESENTATION_2026-11-02.md` (section « Texte à lire et sous-titres »).

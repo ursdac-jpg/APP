@@ -314,7 +314,7 @@ function _cmaBlocChoix(etat) {
     '</span><button type="button" class="btn btn-outline-secondary btn-sm" data-cml="aller" data-vue="actions4" aria-label="Modifier mes conditions">Modifier</button></div>';
   var masquer = (cs.length || fs.length)
     ? '<p class="cml-note mb-2 mt-2">Elles pèsent peu dans le pourcentage : une nuance, jamais un barrage. Chaque métier vous dit aussi s’il peut les demander.</p>' +
-      '<button type="button" class="btn ' + (etat.masquerConditions ? 'btn-primary' : 'btn-outline-primary') + ' btn-sm" data-cml="masquer" aria-pressed="' + !!etat.masquerConditions + '"><i class="bi bi-eye-slash" aria-hidden="true"></i> ' + (etat.masquerConditions ? 'Métiers masqués : cliquez pour les montrer' : 'Masquer les métiers qui peuvent demander ce qui est difficile pour vous') + '</button>'
+      '<button type="button" class="btn ' + (etat.masquerConditions ? 'btn-primary' : 'btn-outline-primary') + ' btn-sm" data-cml="masquer" aria-pressed="' + !!etat.masquerConditions + '"><i class="bi bi-funnel" aria-hidden="true"></i> ' + (etat.masquerConditions ? 'Métiers masqués : cliquez pour les montrer' : 'Masquer les métiers qui peuvent demander ce qui est difficile pour vous') + '</button>'
     : '';
   return '<div class="cml-bloc"><h3>Vos choix</h3>' + ['actions1', 'actions2', 'actions3'].map(ligne).join('') + ligneEviter + ligneConditions + masquer + '</div>';
 }
@@ -384,7 +384,7 @@ function _cmaBlocEvites(etat, tous) {
     ? cmvPluriel(nb, 'métier') + ' de votre liste de ' + cmvNombre(tous.length) + ' ' + (nb > 1 ? 'demandent' : 'demande') + ' au moins un choix à éviter : leur pourcentage est divisé par deux par choix évité retrouvé, et chacun vous le dit. Aucun n’est retiré.'
     : 'Aucun métier de votre liste ne demande ce que vous voulez éviter.'));
   if (nb) {
-    h += '<div class="mb-2"><button type="button" class="btn ' + (etat.masquerEvites ? 'btn-primary' : 'btn-outline-primary') + ' btn-sm" data-cml="masquer-evites" aria-pressed="' + !!etat.masquerEvites + '"><i class="bi bi-eye-slash" aria-hidden="true"></i> ' +
+    h += '<div class="mb-2"><button type="button" class="btn ' + (etat.masquerEvites ? 'btn-primary' : 'btn-outline-primary') + ' btn-sm" data-cml="masquer-evites" aria-pressed="' + !!etat.masquerEvites + '"><i class="bi bi-funnel" aria-hidden="true"></i> ' +
       (etat.masquerEvites ? 'Métiers masqués : cliquez pour les montrer' : 'Masquer les métiers qui demandent ce que je veux éviter') + '</button></div>';
   }
   return h;

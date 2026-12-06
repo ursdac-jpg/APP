@@ -42,6 +42,10 @@ var CHOIX_DESTINATAIRE_LETTRE_CO = [
 
 // Polices proposees pour la lettre (demande de Denis, 24/10/2026) : deux ou trois parmi les plus courantes ; Georgia (celle d'origine) par defaut.
 var POLICES_LETTRE_CO = ['Georgia', 'Arial', 'Times New Roman'];
+// Couleurs proposées pour la lettre (décision de Denis, 05/12/2026) : douze, une seule liste pour l'application, le PDF et le Word (le code couleur est le même partout). Les six premières sont celles d'origine (une lettre déjà réglée garde sa pastille) ;
+// les six suivantes sont des teintes foncées de la palette du CV (_MEP_PALETTE_BASES), toutes assez foncées pour un texte blanc dessus (contraste d'au moins 5 contre 4,5 demandé).
+var COULEURS_LETTRE_CO = [['Bleu', '1F5FBF'], ['Marine', '0B3D6E'], ['Vert', '2E7D4F'], ['Bordeaux', '8E2A3A'], ['Orange', 'C8641A'], ['Gris', '4A5565'],
+  ['Violet', '4B3F72'], ['Turquoise', '1F7A72'], ['Ocre', '8A6A1E'], ['Prune', '5C2A5E'], ['Brun', '7A3B1E'], ['Olive', '4F5B23']];
 function policeLettreCo(nom) { return POLICES_LETTRE_CO.indexOf(nom) !== -1 ? nom : POLICES_LETTRE_CO[0]; }
 
 // Gabarits de la lettre (lot D, maquette du 24/10/2026) : le Sobre d'aujourd'hui (g0) et quatre autres ; couleur par defaut propre a chaque gabarit
@@ -190,6 +194,7 @@ if (typeof module !== 'undefined') {
     blocDestinataireLettreCo: blocDestinataireLettreCo,
     destinataireCoteLettreCo: destinataireCoteLettreCo,
     POLICES_LETTRE_CO: POLICES_LETTRE_CO,
+    COULEURS_LETTRE_CO: COULEURS_LETTRE_CO,
     GABARITS_LETTRE_CO: GABARITS_LETTRE_CO,
     gabaritLettreCo: gabaritLettreCo,
     hexSansDieseLettreCo: hexSansDieseLettreCo,

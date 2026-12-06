@@ -388,6 +388,11 @@ html { font-size: calc(100% * var(--palier-taille) * var(--reglage-taille)); }
    point de gêner une lecture normale) + texte jamais justifié (aucun
    bloc de cette appli ne l'est aujourd'hui -- filet de sécurité pour
    l'avenir, sans effet actuellement mesurable). */
+/* Espace entre les lignes (panneau « Mon affichage », 04/12/2026) : lu par le corps de page (body). L'aperçu du CV en page garde son interligne d'origine : un réglage de confort ne doit jamais changer la mise en page d'un document. */
+[data-interligne="aere"] { --interligne-texte: 1.85; }
+[data-interligne="tres-aere"] { --interligne-texte: 2.1; }
+.apercu-docx-rendu, .apercu-docx-rendu-wrapper, .mep-onglets-apercu { line-height: 1.55; }
+
 [data-confort-lecture="1"] {
   --police-app: Verdana, Geneva, sans-serif;
   --letter-spacing-app: 0.04em;
@@ -412,7 +417,7 @@ body {
      modales, paragraphes d'accordéon), pas partout ailleurs -- fixé ici
      au niveau global pour que ce confort de lecture s'applique
      uniformément, notamment utile pour le public visé par ERIP. */
-  line-height: 1.55;
+  line-height: var(--interligne-texte, 1.55);
   /* TACHE (retour utilisateur : "Confort de lecture") : normal tant que
      ce reglage n'est pas actif (aucun effet), voir --letter-spacing-app
      plus haut. */
@@ -489,24 +494,6 @@ body {
   padding: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.18);
 }
 #panneauPreferencesAffichage h6 { margin-bottom: 0.8rem; color: var(--text-strong); }
-.pref-affichage-groupe { margin-bottom: 0.9rem; }
-.pref-affichage-groupe:last-child { margin-bottom: 0; }
-.pref-affichage-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; }
-/* TACHE (retour utilisateur : "Couleur d'accent/Taille du texte/Police
-   dans un accordeon repliable, pour ne pas noyer Theme/Mode daltonien/
-   Confort de lecture") : <summary> natif (voir index.html) reprend la
-   classe .pref-affichage-label -- seul le curseur change, pour signaler
-   que c'est cliquable, sans dupliquer le style du label. */
-summary.pref-affichage-label { cursor: pointer; }
-summary.pref-affichage-label::marker { color: var(--text-muted); }
-.pref-affichage-groupe[open] { margin-bottom: 0.9rem; }
-.pref-affichage-details-corps { margin-top: 0.5rem; }
-.pref-affichage-groupe button {
-  border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-strong);
-  border-radius: 0.4rem; padding: 0.3rem 0.6rem; font-size: 0.85rem; margin-right: 0.4rem; cursor: pointer;
-}
-.pref-affichage-groupe button.actif { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; }
-
 /* TACHE (retour Denis) : chaque choix de couleur d'accent montre SA propre
    couleur (une pastille), pour qu'on voie la teinte reelle avant de
    choisir -- la couleur c'est une chose, la nuance en est une autre. */
@@ -516,23 +503,6 @@ summary.pref-affichage-label::marker { color: var(--text-muted); }
 [data-pref-accent="violet"] { --swatch-accent: #7c3aed; }
 [data-pref-accent="turquoise"] { --swatch-accent: #0d9488; }
 [data-pref-accent="framboise"] { --swatch-accent: #be185d; }
-[data-pref-accent]::before {
-  content: "";
-  display: inline-block;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 50%;
-  background: var(--swatch-accent, var(--accent));
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  margin-right: 0.4rem;
-  vertical-align: -2px;
-}
-/* TACHE (retour utilisateur : "griser Police pendant que Confort de
-   lecture est actif") : filet de securite visuel explicite -- sans
-   cette regle, l'attribut disabled seul n'ecraserait pas forcement le
-   fond/la couleur personnalises ci-dessus dans tous les navigateurs. */
-.pref-affichage-groupe button:disabled { opacity: 0.45; cursor: not-allowed; }
-
 /* TACHE (retour utilisateur : adaptation aux écrans plus petits) : sur un
    écran étroit, le bouton fixe et son panneau remontent et se resserrent
    pour ne jamais chevaucher le contenu de la page (progression, titre) --
@@ -546,7 +516,6 @@ summary.pref-affichage-label::marker { color: var(--text-muted); }
      inchangee -- pas assez de largeur sur un petit ecran pour les repartir
      (roue a gauche, ampoule, disquette), au niveau de la barre. */
   #btnPreferencesAffichage { top: var(--hauteur-progression, 5rem); left: 26px; width: 38px; height: 38px; font-size: 1.1rem; }
-  #panneauPreferencesAffichage { top: calc(var(--hauteur-progression, 5rem) + 44px); left: 8px; width: 200px; padding: 0.8rem; }
 }
 
 /* Disquette : 3e et derniere des 3 icones de la ligne du haut (position
@@ -619,25 +588,18 @@ summary.pref-affichage-label::marker { color: var(--text-muted); }
 #btnAide:hover { background: var(--bg-hover); }
 [data-theme="sombre"] #btnAide { border: 2px solid var(--border-strong); box-shadow: none; }
 /* Les trois panneaux de la ligne du haut ne dépassent jamais de l'écran : hauteur limitée et défilement (retour Denis, 21/11/2026). */
-#panneauPreferencesAffichage, #panneauSessionTransfert, #panneauAide {
+#panneauPreferencesAffichage, #panneauSessionTransfert {
   max-height: calc(100vh - 82px); max-height: calc(100dvh - 82px);
   overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
 }
 @media (max-width: 768px) {
-  #panneauPreferencesAffichage, #panneauSessionTransfert, #panneauAide {
+  #panneauPreferencesAffichage, #panneauSessionTransfert {
     max-height: calc(100vh - var(--hauteur-progression, 5rem) - 56px);
     max-height: calc(100dvh - var(--hauteur-progression, 5rem) - 56px);
   }
 }
-#panneauAide {
-  position: fixed; top: 70px; left: 20px; z-index: 2701; width: 260px;
-  background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 0.6rem;
-  padding: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-}
-#panneauAide h6 { margin-bottom: 0.6rem; color: var(--text-strong); }
 @media (max-width: 768px) {
   #btnAide { top: var(--hauteur-progression, 5rem); left: 70px; width: 38px; height: 38px; font-size: 1.1rem; }
-  #panneauAide { top: calc(var(--hauteur-progression, 5rem) + 44px); left: 8px; width: 200px; padding: 0.8rem; }
 }
 
 /* DEMO A MONTRER A DENIS (2026-09-12, corrige suite a son retour : "colle
@@ -658,7 +620,7 @@ summary.pref-affichage-label::marker { color: var(--text-muted); }
 [data-theme="sombre"] #btnRetourModuleExterne { border: 2px solid var(--border-strong); box-shadow: none; }
 @media (max-width: 768px) {
   #btnRetourModuleExterne {
-    top: calc(var(--hauteur-progression, 5rem) + 208px); right: 8px; height: 38px; padding: 0 0.6rem; font-size: 0.8rem;
+    top: calc(var(--haut-rang) + 208px); right: 8px; height: 38px; padding: 0 0.6rem; font-size: 0.8rem;
   }
   #btnRetourModuleExterne .bi { font-size: 1.1rem; }
 }
@@ -713,7 +675,7 @@ summary.pref-affichage-label::marker { color: var(--text-muted); }
 .aide-acc-corps { padding: .4rem 1rem .9rem; }
 .aide-acc-ligne { display: flex; align-items: flex-start; gap: .8rem; padding: .7rem 0; border-top: 1px solid var(--border); }
 .aide-acc-ligne:first-child { border-top: 0; }
-.aide-acc-ligne > div { flex: 1 1 auto; }
+.aide-acc-ligne > div { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .aide-acc-ligne strong { display: block; color: var(--text-strong); }
 .aide-acc-ligne p { margin: .1rem 0 0; font-size: .93rem; color: var(--text-muted); }
 .aide-acc-pastille { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-card); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
@@ -752,13 +714,6 @@ button.aide-acc-lien:focus-visible { outline: 2px solid var(--accent); outline-o
 /* Ecran peu haut : le plan et le pied defilent avec le reste, pour ne pas manger la moitie de la place. */
 @media (max-height: 760px), (max-width: 640px) { .aide-acc-plan-zone, .aide-acc-pied { position: static; } }   /* sur telephone aussi : ils prendraient la moitie de l'ecran */
 
-/* Les 2 boutons du panneau Aide : picto en accent au repos (comme les
-   autres boutons a contour de l'appli) ; blanc quand le bouton se
-   remplit au survol. */
-#panneauAide button .bi { color: var(--accent-texte); }
-#panneauAide button:hover .bi,
-#panneauAide button:focus-visible .bi { color: #fff; }
-
 /* Visite guidee : halo (spotlight) autour de l'element courant + bulle
    d'explication -- le fond assombri EST le halo lui-meme (box-shadow tres
    etendu), pas un 2e element : plus simple, et se redimensionne avec lui a
@@ -778,6 +733,10 @@ button.aide-acc-lien:focus-visible { outline: 2px solid var(--accent); outline-o
   background: var(--bg-card); color: var(--text-strong); border-radius: 0.8rem;
   padding: 1rem 1.1rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
 }
+/* Visite posée sur le grand aperçu du CV (z-index 3100, barres 3200, messages 3300) : elle passe au-dessus pour pouvoir l'expliquer. Hors de ce cas, les couches ci-dessus ne changent pas (l'ampoule reste cliquable). */
+.visite-guidee-backdrop.visite-guidee-haut { z-index: 3400; }
+.visite-guidee-spot.visite-guidee-haut { z-index: 3401; }
+.visite-guidee-tooltip.visite-guidee-haut { z-index: 3402; }
 .visite-guidee-tooltip h6 { margin-bottom: 0.4rem; }
 .visite-guidee-compteur { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; }
 .visite-guidee-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
@@ -2374,6 +2333,8 @@ html, :root { scroll-behavior: auto; }
 .synthese-lettre #btnPrepaEntretienCollerLettre, .synthese-lettre #btnPrepaEntretienRelectureLettre { background: var(--accent-solide); color: #fff; border-color: var(--accent-solide); }
 .synthese-choix { border: 1px dashed var(--border-strong); border-radius: 10px; padding: 0.7rem 0.8rem; background: var(--bg-subtle); }
 .synthese-confid { margin-top: 0.7rem; padding: 0.6rem 0.8rem; background: var(--success-bg-subtle); border-radius: 10px; font-size: 0.9rem; }
+/* Les trois voies de « Reprendre mon CV » : sur téléphone, une seule colonne (constat du 05/12/2026 : deux colonnes plus larges que l'écran, la deuxième voie coupée à droite, déjà là le 25/10/2026). */
+@media (max-width: 640px) { .grille-objectif:has(> [data-reprendre-voie]) { grid-template-columns: minmax(0, 1fr); } }
 .grille-objectif--deux { grid-template-columns: repeat(2, minmax(0, 20rem)); justify-content: center; }
 @media (max-width: 640px) { .grille-objectif--deux { grid-template-columns: minmax(0, 20rem); } }
 /* « Directement aux modèles de CV » (consigne 650, retour de Denis du 01/12/2026) : deux cartes sur toute la largeur avec leurs explications, boutons pleins et bien visibles, cibles tactiles confortables.
@@ -4026,7 +3987,7 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
      pas. Le calc() se compose avec la valeur reelle de --hauteur-progression
      (barre d'etapes eventuelle incluse), donc corrige aussi les pages
      guidees, qui avaient le meme defaut sur mobile. */
-  #app { padding: 1rem; padding-top: calc(var(--hauteur-progression, 5rem) + 3rem); }
+  #app { padding: 1rem; padding-top: calc(var(--haut-rang) + 3rem); }
   /* Meme cause a droite : #btnCarnet / #btnJournalParcours flottent en haut
      a droite, juste sous le titre -- donc a la hauteur du SOUS-TITRE. On
      resserre uniquement le sous-titre centre (jamais le <h1>, qui est plus
@@ -4063,6 +4024,8 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
   .barre-navigation-fixe .barre-navigation .btn-lg { font-size: 0.9rem !important; padding: 0.45rem 0.7rem !important; }
   .barre-navigation-fixe .barre-navigation .btn-accueil { font-size: 0 !important; padding: 0.45rem 0.65rem; }
   .barre-navigation-fixe .barre-navigation .btn-accueil i { font-size: 1.15rem; }
+  /* Un libellé long (« Continuer sans le complément ») passe sur deux lignes au lieu de déborder sur « Retour » (balayage du 05/12/2026, consigne 722). */
+  .barre-navigation-fixe .barre-navigation.d-flex > .btn-lg { min-width: 0; white-space: normal; line-height: 1.2; }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
   #app { padding: 1.5rem 1.75rem; padding-top: var(--hauteur-progression, 6.5rem); }
@@ -4168,6 +4131,15 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 /* Variantes de taille (les 3 seules autorisees par la specification) */
 .fenetre-erip-boite-large { max-width: 700px; }
 .fenetre-erip-boite-tres-large { max-width: 900px; }
+/* Téléphone (constat du 05/12/2026, scripts de mesure à 375 px) : les boutons fixes du haut (roue, ampoule, disquette, Introduction : z-index 2700, volontairement AU-DESSUS
+   de toutes les fenêtres, voir plus haut) couvraient la croix de fermeture des fenêtres hautes. La fenêtre commence donc sous leur rangée, qui est la même que celle
+   de #btnIntroduction (top: var(--hauteur-progression), hauteur 38 px) : une seule mesure, pas de chiffre en dur de plus. Plus basse de 120 px environ, elle défile davantage. */
+@media (max-width: 768px) {
+  .fenetre-erip-overlay { padding-top: calc(var(--haut-rang) + 38px + .6rem); }
+  .fenetre-erip-boite { max-height: calc(100vh - var(--haut-rang) - 38px - 1.6rem); max-height: calc(100dvh - var(--haut-rang) - 38px - 1.6rem); }
+  /* La colonne de droite (Carnet, Journal, Pistes de côté) passe SOUS la fenêtre tant qu'une fenêtre est ouverte : sinon elle couvrait la croix, en haut à droite. La roue, l'ampoule, la disquette, les Nouveautés et l'Introduction restent au-dessus (l'ampoule doit rester atteignable), la fenêtre commençant sous leur rangée. */
+  body:has(.fenetre-erip-overlay) :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier, #flecheBoutonsDroite) { z-index: 1999; }
+}
 
 /* TACHE (retour utilisateur, 2026-08-24) : ouvrirFenetreERIP() (js/app.js)
    place le focus clavier sur le premier element interactif du contenu a
@@ -4627,6 +4599,13 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
     scroll-behavior: auto !important;
   }
 }
+/* Même règle, à la demande de la personne (« Mouvements à l'écran : Réduits », panneau « Mon affichage », 04/12/2026) ; le défilement doux écrit en JavaScript est couvert par modules/panneau-affichage/panneauAffichage.js. */
+[data-animations="reduites"] *, [data-animations="reduites"] *::before, [data-animations="reduites"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
 
 /* (Ancien bandeau ".bilan-bandeau-detour" retire le 2026-09-01 : le Bilan
    utilise desormais le bloc de reprise de la presentation, comme
@@ -4926,7 +4905,7 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
 #btnComparerPanier:hover { background: var(--bg-hover); }
 [data-theme="sombre"] #btnComparerPanier { border: 2px solid var(--border-strong); box-shadow: none; }
 @media (max-width: 768px) {
-  #btnComparerPanier { top: calc(var(--hauteur-progression, 5rem) + 158px); right: 26px; width: 42px; height: 42px; font-size: 1.1rem; }
+  #btnComparerPanier { top: calc(var(--haut-rang) + 158px); right: 26px; width: 42px; height: 42px; font-size: 1.1rem; }
 }
 
 /* Panneau ouvert depuis #btnComparerPanier -- meme gabarit que
@@ -5000,7 +4979,7 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
 .cp-panneau-panier-ajout { display: flex; gap: 0.4rem; margin-bottom: 0.7rem; }
 .cp-panneau-panier-ajout input { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 768px) {
-  #panneauComparerPanier { top: calc(var(--hauteur-progression, 5rem) + 208px); right: 8px; width: calc(100vw - 16px); max-width: 320px; }
+  #panneauComparerPanier { top: calc(var(--haut-rang) + 208px); right: 8px; width: calc(100vw - 16px); max-width: 320px; }
 }
 
 /* Message ephemere generique (afficherToast(), js/app.js) : centre en bas,
@@ -5243,9 +5222,8 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 }
 /* Titres de rubriques (« À venir », un mois) : un bandeau net qui sépare les groupes, sans prendre le pas sur les cartes. « À venir » a sa propre couleur. */
 .nv-mois { margin: 1.8rem 0 .7rem; font-size: 1.05rem; font-weight: 800; color: var(--text-strong); text-transform: capitalize; background: var(--accent-bg-subtle); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: .35rem .8rem; }
-.nv-mois--avenir { text-transform: none; background: var(--warning-bg-subtle); border-left-color: var(--warning-border); color: var(--warning-strong); }
+.nv-mois--avenir { text-transform: none; background: var(--warning-bg-subtle); border-left-color: var(--warning-border); color: var(--text-strong); }
 .nv-mois .bi { margin-right: .4rem; }
-.nv-carte { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-card); padding: .8rem 1rem; margin: .7rem 0; }
 .nv-tete { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin-bottom: .3rem; }
 .nv-date { font-size: .82rem; color: var(--text-muted); }
 .nv-titre { font-weight: 700; font-size: 1.02rem; }
@@ -5316,11 +5294,10 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-explic-ouvrir { margin-left: auto; flex-shrink: 0; font-size: .85rem; font-weight: 700; color: var(--nv-texte); border: 1px solid var(--nv-trait); border-radius: 999px; padding: .05rem .7rem; }
 .nv-explic-titre .bi { color: var(--nv-texte); }
 .nv-intro { text-align: center; color: var(--text-muted); max-width: 46rem; margin: 0 auto 1rem; }
+.nv-plus-rang { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .nv-btn-ovale { min-height: 44px; padding: .35rem 1.4rem; border: 2px solid var(--accent); border-radius: 999px; background: var(--bg-card); color: var(--accent-texte); font-weight: 700; cursor: pointer; }
 .nv-invitation { border: 1px dashed var(--accent); border-radius: 12px; padding: .8rem 1rem; text-align: center; background: var(--accent-bg-subtle); margin-top: 1rem; }
-.nv-merci { border: 2px solid var(--success-strong); background: var(--success-bg-subtle); color: var(--text-strong); border-radius: 14px; padding: 1rem 1.3rem; margin-bottom: 1.2rem; text-align: center; }
-.nv-merci strong { display: block; font-size: 1.25rem; color: var(--success-strong); margin-bottom: .3rem; }
-.nv-carte-corrige { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-card); padding: .8rem 1rem; margin: .7rem 0; }
+.nv-merci-ligne { text-align: center; margin: 0 0 .6rem; }
 .nv-badge-corrige { font-size: .78rem; font-weight: 700; padding: .05rem .65rem; border-radius: 999px; background: var(--success-bg-subtle); color: var(--success-strong); border: 1px solid var(--success-strong); }
 .nv-origine { font-size: .78rem; font-weight: 700; padding: .05rem .6rem; border-radius: 999px; background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-strong); }
 /* Barre de filtres de la page « Nouveautés » (consigne 418) : collée sous la barre du haut, repliable par un bouton en haut à droite (replié : titre, une ligne de résumé et le nombre d'éléments). Couleurs par variables : mode sombre déjà prévu. */
@@ -5361,37 +5338,37 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 }
 /* Droits et règles : recherche à hauteur du compte (consigne 418, lot 3) */
 /* Barre de recherche bien visible (consigne 510, R2) : bord épais de la couleur du site, fond teinté, loupe et texte plus grands. */
-.nv-f-recherche { display: inline-flex; align-items: center; gap: .6rem; flex: 1 1 14rem; max-width: 24rem; border: 3px solid var(--accent); border-radius: 999px; background: var(--accent-bg-subtle); box-shadow: 0 2px 8px rgba(0,0,0,.14); padding: 0 .5rem 0 1rem; min-height: 54px; }
+.nv-f-recherche { display: inline-flex; align-items: center; gap: .6rem; flex: 1 1 14rem; max-width: 24rem; border: 2px solid var(--border-strong); border-radius: 999px; background: var(--bg-card); box-shadow: 0 2px 8px rgba(0,0,0,.10); padding: 0 .5rem 0 1rem; min-height: 54px; }   /* au repos : contour gris net, loupe bleue ; actif : UN SEUL contour bleu, jamais de double contour (décision de Denis, 06/12/2026) */
 .nv-f-recherche > .bi-search { font-size: 1.3rem; color: var(--accent); }
-.nv-f-recherche:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 6px var(--accent); }
+.nv-f-recherche:focus-within { border-color: var(--accent); background: var(--accent-bg-subtle); box-shadow: inset 0 0 0 1px var(--accent), 0 2px 8px rgba(0,0,0,.10); }
 .nv-f-recherche input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-strong); font-size: 1.05rem; font-weight: 600; }
 .nv-f-recherche input::placeholder { color: var(--text-strong); opacity: .72; font-weight: 600; }
 .nv-f-effacer { border: 0; background: transparent; color: var(--text-muted); min-width: 32px; min-height: 32px; cursor: pointer; }
 .nv-vide { border: 1px dashed var(--accent); border-radius: 12px; background: var(--accent-bg-subtle); padding: 1rem; text-align: center; margin: 1rem 0; }
 .nv-neuf { border: 1px dashed var(--border-strong); border-radius: 12px; padding: .8rem 1rem; text-align: center; margin: 1.2rem auto 0; max-width: 46rem; color: var(--text-muted); }
 .nv-vu-badge { font-size: .72rem; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border-strong); border-radius: 999px; padding: .02rem .5rem; }
-.nv-carte--vue { opacity: .9; }
 @media (max-width: 600px) { .nv-f-lib { min-width: 100%; } }
 /* Les filtres restent FIGÉS en haut de la page (ils ne suivent plus le défilement : ils cachaient une partie de l'écran). Une flèche, en bas à droite, ramène d'un clic au filtre dès qu'on l'a dépassé (consigne 422). */
 .fleche-remonter { position: fixed; right: 1rem; bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); box-shadow: 0 4px 12px rgba(0,0,0,.25); font-size: 1.5rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .fleche-remonter[hidden] { display: none; }
 .fleche-remonter:hover, .fleche-remonter:focus-visible { background: var(--accent-bg-subtle); }
 @media print { .fleche-remonter { display: none; } }
-/* Téléphone (consigne 418, lot 4, maquette validée) : trois pastilles seules (icône + nombre), le nom de l'entrée choisie s'écrit au-dessus de la liste ; le nom reste lu par les lecteurs d'écran. */
-.nv-titre-entree { display: none; text-align: center; font-size: 1.15rem; font-weight: 800; margin: .2rem 0 .7rem; color: var(--nv-texte, var(--text-strong)); }
-.nv-titre-entree[hidden] { display: none !important; }
-.nv-titre-entree .bi { margin-right: .3rem; }
+/* Le grand titre de la page prend le nom de la partie choisie ; petit rappel « Nouveautés » au-dessus (décision de Denis, 06/12/2026). */
+.nv-titre-page .bi { color: var(--accent-texte); }
+.nv-rappel { margin: 0 0 .1rem; font-size: .9rem; font-weight: 700; color: var(--text-muted); text-align: left; }
+.nv-rappel[hidden] { display: none !important; }
+.nv-rappel .bi { color: var(--accent-texte); margin-right: .25rem; }
+/* Téléphone (consigne 418, lot 4) : trois pastilles seules (icône + nombre), le nom reste lu par les lecteurs d'écran. */
 @media (max-width: 600px) {
   .nv-entrees { flex-wrap: nowrap; gap: 1.1rem; justify-content: center; }
   .nv-entree { width: 68px; height: 68px; min-height: 68px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
   .nv-entree .nv-entree-lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .nv-entree .bi { font-size: 1.7rem; margin: 0; }
   .nv-entree .nv-compte { position: absolute; top: -6px; right: -6px; }
-  .nv-titre-entree { display: block; }
 }   /* téléphone : ouverte, la barre défile avec la page (elle est haute) ; repliée, elle reste en haut */
 .nv-lib { font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); margin: .5rem 0 .1rem; }
 .nv-lib--ok { color: var(--success-strong); }
-.nv-carte-corrige p { margin: 0; }
+.nv-fiche-corrigee .comprendre-le-cadre-chg-corps p { margin: 0 0 .4rem; }
 
 /* ============================================================
    Module « Découvrir mes compétences » (modules/mes-competences/) : relecture et document.
@@ -5540,15 +5517,6 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 @media (min-width: 769px) { #app:has(.page-catalogue-contenu) { padding-left: 20px; padding-right: 20px; } }
 /* « Vos informations » (consigne 326) : la colonne porte deja la reserve du bas, la grille des blocs ne la double pas. */
 .page-catalogue-contenu > .grille-mon-projet { padding-bottom: 0; }
-/* Page Nouveautes : UNE NOUVEAUTE PAR LIGNE (demande de Denis, 09/11/2026). Des 900 px, chaque ligne est rangee en trois colonnes : la date et la mention « Nouveau » a gauche, le titre et le texte au milieu,
-   le bouton « Essayer » (ou l'indication de la carte de l'accueil) a droite. Aucune zone vide a droite du texte, et l'oeil suit une seule ligne par nouveaute. Sous 900 px : empile, comme avant. */
-@media (min-width: 900px) {
-  .nv-page .nv-carte { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 17rem; column-gap: 1.4rem; align-items: start; padding: 1rem 1.2rem; }
-  .nv-page .nv-carte > .nv-tete { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; margin: 0; gap: .45rem; }
-  .nv-page .nv-titre, .nv-page .nv-carte > p:not(.nv-ou) { grid-column: 2; }
-  .nv-page .nv-carte > .nv-ou, .nv-page .nv-carte > button { grid-column: 3; grid-row: 1 / span 3; align-self: center; margin: 0; }
-  .nv-page .nv-carte > button { justify-self: end; }
-}
 @media print { :root { --palier-taille: 1; --reglage-taille: 1; } }
 /* Accueil (route « cv ») et pages d'introduction (« introduction » et toutes les « ...-intro ») : taille d'AVANT la consigne 144, au retour de Denis du 07/11/2026
    (« les cartes de l'accueil, les sous-cartes et les exemples des introductions sont beaucoup trop gros »). L'intérieur des modules garde les paliers.
@@ -5712,7 +5680,20 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
 #btnIntroduction i { font-size: 1.15rem; }
 [data-theme="sombre"] #btnIntroduction { box-shadow: none; }
 @media (max-width: 768px) {
-  #btnIntroduction { top: var(--hauteur-progression, 5rem); right: 30px; height: 38px; font-size: .95rem; padding: 0 .7rem; }
+  #btnIntroduction { top: var(--haut-rang); right: 30px; height: 38px; font-size: .95rem; padding: 0 .7rem; }
+}
+/* Rangée des boutons du haut sur téléphone (décision de Denis, 06/12/2026) : la roue, l'ampoule, la disquette, les Nouveautés et « Introduction » tiennent sur UNE ligne quand il y a la place ;
+   sinon « Introduction » passe sur une DEUXIÈME ligne (sans icône d'abord, puis sur deux lignes si cela ne suffit pas). --rang2 = la hauteur de cette deuxième ligne (0 quand tout tient) ;
+   --haut-rang = le haut de la rangée où se placent « Introduction » et tout ce qui est dessous (colonne de droite : Carnet, Journal, Pistes de côté ; contenu de la page ; fenêtres).
+   Seuils mesurés par scripts/rendu/balayageBoutonsHaut.js : normal jusqu'à 350 px, texte « grand » jusqu'à 365 px, texte « très grand » jusqu'à 385 px. */
+:root { --rang2: 0px; --haut-rang: calc(var(--hauteur-progression, 5rem) + var(--rang2)); }
+@media (max-width: 350px) { :root { --rang2: 44px; } }
+@media (max-width: 365px) { html[data-taille="grand"] { --rang2: 44px; } }
+@media (max-width: 385px) { html[data-taille="tres-grand"] { --rang2: 44px; } }
+/* Petit téléphone : le bouton « Introduction » perd son icône (le mot suffit) pour tenir à droite des quatre boutons ronds sans les recouvrir, même en « Texte très grand » (consigne 722, 05/12/2026). */
+@media (max-width: 480px) {
+  #btnIntroduction i { display: none; }
+  #btnIntroduction { padding: 0 .6rem; }
 }
 .ip-page { margin: 0 auto; } /* meme largeur que les autres pages (consigne 144) : plus de plafond de 860 px */
 .ip-accroche { background: var(--accent-bg-subtle); text-align: center; margin-bottom: 1rem; }
@@ -6438,7 +6419,8 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
   /* Titres repliables sans classe (« En savoir plus sur... ») et « petits » titres repliables : 22 px dessinés. Marge intérieure de 11 px en haut et en bas, compensée par une marge extérieure négative :
      la zone à toucher atteint 44 px et l'espacement à l'écran ne change pas. */
   .bloc-depli > summary { min-height: 44px; }   /* bloc repliable standard : 43 px dessinés, on garde son propre espacement */
-  details:not(.bloc-depli) > summary:not([class]), details:not(.bloc-depli) > summary.small { min-height: 44px; padding-top: 11px; padding-bottom: 11px; margin-top: -11px; margin-bottom: -11px; }
+  .cml-depli > summary, .mep-carte > summary, .vp-question > summary, .vp-fam > summary, .encart-multilingue > summary, .mc-sous > summary { min-height: 44px; }   /* a déjà sa marge intérieure : la règle ci-dessous (marges négatives) le faisait chevaucher ses voisins (balayage du 05/12/2026, consigne 722) */
+  details:not(.bloc-depli):not(.cml-depli):not(.mep-carte):not(.vp-question):not(.vp-fam):not(.encart-multilingue):not(.mc-sous) > summary:not([class]), details:not(.bloc-depli):not(.cml-depli):not(.mep-carte):not(.vp-question):not(.vp-fam):not(.encart-multilingue):not(.mc-sous) > summary.small { min-height: 44px; padding-top: 11px; padding-bottom: 11px; margin-top: -11px; margin-bottom: -11px; }
   /* Choix et cases à cocher entourés de leur texte (radio ou case dans un label) : la ligne entière se touche, elle compte 44 px au moins. */
   #app label:has(> input[type=radio]), #app label:has(> input[type=checkbox]) { min-height: 44px; }
   /* « Garder comme Repère » dans les cartes du rapport : la règle d'origine impose min-height 0 avec !important, on la bat ici sur téléphone seulement. */
@@ -6514,8 +6496,9 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
 /* Téléphone : même rangée que les boutons ronds (sous la barre des étapes), flèches un peu plus petites ; les boutons sont décalés de 18 px (voir plus haut) pour laisser la place aux flèches. */
 @media (max-width: 768px) {
   .fleche-bouton { width: 18px; height: 38px; }
-  .fleche-bouton--gauche, #flecheIntroduction { top: var(--hauteur-progression, 5rem); }
-  #flecheBoutonsDroite { top: calc(var(--hauteur-progression, 5rem) + 110px); }   /* centre de la carte du Journal (108 + 42 / 2) */
+  .fleche-bouton--gauche { top: var(--hauteur-progression, 5rem); }
+  #flecheIntroduction { top: var(--haut-rang); }
+  #flecheBoutonsDroite { top: calc(var(--haut-rang) + 110px); }   /* centre de la carte du Journal (108 + 42 / 2) */
   .fleche-pastille { top: -8px; }
 }
 
@@ -6540,8 +6523,7 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
   .accueil-page .cartes-accueil { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 1fr; max-width: 1900px; }
   .accueil-page .cartes-accueil .carte { min-width: 0; max-width: none; padding-top: 2.75rem; justify-content: flex-start; }
 }
-/* Le réglage n'agit que sous 1700 px : au-delà il serait sans effet, donc il n'est pas proposé (retour Denis, 21/11/2026). */
-@media (min-width: 1700px) { .pref-cartes-accueil { display: none; } }
+/* Le réglage n'agit que sous 1700 px : au-delà il n'est pas proposé (règle .aff-cartes, modules/panneau-affichage/panneauAffichage.css). */
 /* Réglage « Cartes de l'accueil » (options d'affichage), pour les écrans de moins de 1700 px de large. */
 @media (max-width: 1699.98px) {
   [data-cartes-accueil] .accueil-page .cartes-accueil .carte { min-height: 0; padding: 0.875rem 1rem 0.75rem; justify-content: center; }
@@ -6567,11 +6549,11 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
 }
 .accueil-page .carte { position: relative; }
 .carte-description-bulle p { font-size: 0.9rem; }
-@media (max-width: 639.98px) {   /* téléphone : les cartes défilent, une par ligne ; la description reste affichée (un petit « i » est trop contraignant au doigt) */
+@media (max-width: 639.98px) {   /* téléphone : les cartes défilent, une par ligne ; « Titres seuls » (choix de la personne, panneau « Mon affichage », 04/12/2026) cache la description, que le « i » ouvre (zone de 44 px au doigt) */
   [data-cartes-accueil="tres-compact"] .accueil-page .cartes-accueil { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  [data-cartes-accueil="tres-compact"] .accueil-page .carte-description { display: block; }
-  [data-cartes-accueil="tres-compact"] .accueil-page .carte-info-i { display: none; }
-  [data-cartes-accueil="tres-compact"] .accueil-page .carte-tete { padding: 0; }
+  [data-cartes-accueil="tres-compact"] .accueil-page .carte-description { display: none; }
+  [data-cartes-accueil="tres-compact"] .accueil-page .carte-info-i { top: 0.35rem; right: 0.35rem; width: 2.75rem; height: 2.75rem; font-size: 1.1rem; }
+  [data-cartes-accueil="tres-compact"] .accueil-page .carte-tete { padding: 0 3rem 0 0; }
 }
 
 
@@ -7030,15 +7012,12 @@ label.mpl-source { cursor: pointer; }
   #pmRacine .pill-btn, #pmRacine .cp, #pmRacine .fil button, #pmRacine .bloc h3 .pm-fermer,
   #pmRacine button[data-pm]:not(.fb), #pmRacine button[data-pmf]:not(.fb) { min-height: 44px; }
   .lien-utile-ressource { min-height: 44px; }
-  /* Panneau « Options d'affichage » : boutons de thème, de daltonisme et de lecture, titres repliables. */
-  .pref-affichage-groupe button { min-height: 44px; }
   /* Pastilles qui filtrent (Nouveautés, Comprendre le cadre) : zone à toucher agrandie vers le haut et le bas, sans rien déplacer. */
   .nv-pastille-filtre, .comprendre-le-cadre-pastille[role="button"] { position: relative; }
   .nv-pastille-filtre::after, .comprendre-le-cadre-pastille[role="button"]::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 44px; transform: translateY(-50%); }
   /* Petite croix « retirer » des puces de « Explorer les métiers » : le dessin reste de 32 px, la zone à toucher passe à 44 px par un cadre invisible centré. */
   #pmRacine .chip button[data-pm]:not(.fb) { min-height: 32px; position: relative; }
   #pmRacine .chip button[data-pm]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
-  summary.pref-affichage-label { padding-top: 13px; padding-bottom: 13px; margin-top: -13px; margin-bottom: calc(0.3rem - 13px); }
   /* Nouveautés, Comprendre le cadre, fiche du Lexique : boutons de filtre, « Déplier », recherche, lecture, favori (le préfixe body bat les règles d'origine, quel que soit l'ordre des feuilles). */
   body .nv-f-btn, body .nv-f-plier, body #nvPlier, body #nvQ, body .comprendre-le-cadre-lire-tout, body .comprendre-le-cadre-digest-liste-sources .comprendre-le-cadre-digest-btn-source,
   body .comprendre-le-cadre-digest-btn-source, body .lexique-fiche-action, body #lexiqueBoutonFavori { min-height: 44px; }
@@ -7089,14 +7068,17 @@ label.mpl-source { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .leg-bloc.leg-eclair { animation: none; box-shadow: 0 0 0 3px var(--accent-solide); } }
 /* Repère cliquable d'une page de présentation : un bouton qui garde l'aspect de la pastille (consigne 678). */
 button.repere-temps--clic { cursor: pointer; font-family: inherit; }
+/* Téléphone : les repères du haut de page sont cliquables (consigne 678), donc une cible d'au moins 44 px (constat du 05/12/2026 : 25 px). */
+@media (max-width: 768px) { button.repere-temps--clic { min-height: 44px; } }
 button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { border-color: var(--accent-solide); outline: 2px solid var(--accent-solide); outline-offset: 2px; }
 .leg-bloc h4 { font-size: 1.1rem; margin: 0 0 .6rem; }
 .leg-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .leg-col h5 { font-size: 1rem; margin: 0 0 .4rem; display: flex; align-items: center; gap: .4rem; }
 .leg-intro { margin: 0 0 .6rem; font-size: .93rem; }
-.leg-ligne { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .55rem; }
+/* Le texte passe sous le repère quand la place manque (constat du 05/12/2026 : en « Texte très grand » sur téléphone, le texte débordait de 65 px et élargissait toute la page, ce qui repoussait les flèches fixes hors de l'écran). Sans manque de place, rien ne change. */
+.leg-ligne { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: flex-start; margin-bottom: .55rem; }
 .leg-ligne .repere-temps { flex-shrink: 0; }
-.leg-ligne p { margin: 0; font-size: .93rem; }
+.leg-ligne p { margin: 0; font-size: .93rem; flex: 1 1 10rem; min-width: 0; }
 @media (max-width: 640px) { .leg-grille { grid-template-columns: 1fr; } }
 
 /* Repère d'autonomie (consigne 666) : mêmes points que le temps, posés sur la MÊME ligne, deux pastilles de la même taille (largeur minimale commune). Icônes : horloge (temps), boussole (autonomie). */
@@ -7124,7 +7106,7 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 @media (max-width: 480px) {
   .pastille-mini-texte { min-height: 44px; box-sizing: border-box; }
   .pastille-mini-croix { min-height: 44px; min-width: 44px; box-sizing: border-box; justify-content: center; }
-  .metier-resume-suppr { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -12px -14px -12px -10px; }
+  .metier-resume-suppr { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -12px -6px -12px -10px; }   /* marge droite -6 px (dans l'espace de 0,4 rem de la pastille) : la zone de toucher de 44 px ne recouvre plus le nom du métier (balayage du 05/12/2026, consigne 722) */
 }
 .carte-version-lettre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
