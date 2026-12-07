@@ -17,6 +17,13 @@ if (typeof require !== 'undefined') {
   var ctStoreDefinirEntretienAvance = _ctStore_MO.ctStoreDefinirEntretienAvance;
   var ctStoreObtenirEntretienAvance = _ctStore_MO.ctStoreObtenirEntretienAvance;
   var ctStoreReinitialiser = _ctStore_MO.ctStoreReinitialiser;
+  var ctStoreRetirerDossier = _ctStore_MO.ctStoreRetirerDossier;
+  var ctStoreMettreDeCote = _ctStore_MO.ctStoreMettreDeCote;
+  var ctStoreReprendrePrecedente = _ctStore_MO.ctStoreReprendrePrecedente;
+  var ctStoreOublierPrecedente = _ctStore_MO.ctStoreOublierPrecedente;
+  var ctStoreObtenirPrecedente = _ctStore_MO.ctStoreObtenirPrecedente;
+  var ctStoreObtenirEntretienPrecedent = _ctStore_MO.ctStoreObtenirEntretienPrecedent;
+  var ctStoreAbandonnerDemandeEntretien = _ctStore_MO.ctStoreAbandonnerDemandeEntretien;
   var ctStoreExporterEtat = _ctStore_MO.ctStoreExporterEtat;
   var ctStoreRestaurerEtat = _ctStore_MO.ctStoreRestaurerEtat;
   var _ctDTC_MO = require('../collecte/dossierTransversalCollector.js');
@@ -124,6 +131,7 @@ function ctSoumettreReponseDiagnostic(texteColle, dependances) {
     };
     var diagnosticComplet = ctMarquerDiagnosticComplet(diagnostic, resultat, texteColle);
     ctStoreDefinirDiagnostic(diagnosticComplet);
+    ctStoreOublierPrecedente();
     return { diagnostic: diagnosticComplet, anomalies: sortie.anomalies };
   } catch (erreur) {
     var diagnosticEchec = ctMarquerDiagnosticEchecParsing(diagnostic, texteColle);
@@ -210,6 +218,14 @@ function ctRestaurerEtatDepuisSauvegarde(etat) { ctStoreRestaurerEtat(etat); }
 
 // Lectures -- seul point d'acces au store depuis l'exterieur du module
 // (meme invariant que le Bilan).
+// Consigne 728 : retour en arriere sans rien perdre.
+function ctMettreDeCoteAnalyse(complements) { ctStoreMettreDeCote(complements); }
+function ctRetirerDossier() { ctStoreRetirerDossier(); }
+function ctReprendreAnalysePrecedente() { return ctStoreReprendrePrecedente(); }
+function ctObtenirAnalysePrecedente() { return ctStoreObtenirPrecedente(); }
+function ctObtenirEntretienPrecedent() { return ctStoreObtenirEntretienPrecedent(); }
+function ctAbandonnerDemandeEntretien() { ctStoreAbandonnerDemandeEntretien(); }
+
 function ctObtenirDossier() { return ctStoreObtenirDossier(); }
 function ctObtenirDiagnostic() { return ctStoreObtenirDiagnostic(); }
 function ctObtenirEntretienAvance() { return ctStoreObtenirEntretienAvance(); }
@@ -225,6 +241,12 @@ if (typeof module !== 'undefined') {
     ctDemarrerEntretienAvance: ctDemarrerEntretienAvance,
     ctSoumettreReponseEntretienAvance: ctSoumettreReponseEntretienAvance,
     ctAnnulerDiagnostic: ctAnnulerDiagnostic,
+    ctMettreDeCoteAnalyse: ctMettreDeCoteAnalyse,
+    ctRetirerDossier: ctRetirerDossier,
+    ctReprendreAnalysePrecedente: ctReprendreAnalysePrecedente,
+    ctObtenirAnalysePrecedente: ctObtenirAnalysePrecedente,
+    ctObtenirEntretienPrecedent: ctObtenirEntretienPrecedent,
+    ctAbandonnerDemandeEntretien: ctAbandonnerDemandeEntretien,
     ctExporterEtatPourSauvegarde: ctExporterEtatPourSauvegarde,
     ctRestaurerEtatDepuisSauvegarde: ctRestaurerEtatDepuisSauvegarde,
     ctObtenirDossier: ctObtenirDossier,

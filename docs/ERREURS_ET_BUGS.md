@@ -279,6 +279,20 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 ## Outil de veille : le test mensuel des adresses ne lisait que les 1 000 premières fiches de chaque registre (constaté et corrigé le 2026-12-07)
 **Symptôme** : 1 000 structures testées sur 1 229 et 1 000 employeurs sur 3 109 ; la date du « dernier test complet » restait vide. **Cause** : le plafond prévu pour un paquet du sas (1 000 cartes) s’appliquait aussi aux registres publiés. **Règle** : un contrôle qui se dit complet compare le nombre contrôlé au nombre total, et un plafond ne se partage pas entre deux usages. Corrigé dans `outils/veilleControleSas.js`, gardé par `tests/veilleControleSas.test.js`.
 
+## Un regard extérieur : revenir en arrière effaçait les réponses aux questions (constaté à la lecture du code et corrigé le 2026-12-07)
+
+- **Symptômes** : « Retour » puis « Oui, répondre à quelques questions » (ou « Continuer » après les catégories) vidait toutes les réponses déjà écrites. Quitter le déroulé perdait tout, y compris une réponse déjà collée et pas encore enregistrée.
+- **Cause** : la liste des réponses était remise à zéro à chaque passage sur ces boutons ; le déroulé était jeté en quittant.
+- **Correction** : plus de remise à zéro ; saisie gardée à la frappe ; brouillon repris au déroulé suivant, effacé dès que le rapport est enregistré ou que la session change.
+- **Règle** : un bouton qu’une personne peut revoir après un retour en arrière ne vide jamais ce qu’elle a saisi.
+
+## Cohérence de mon dossier : relancer l’analyse effaçait le rapport, et la relance n’envoyait pas la lettre corrigée (constaté à la lecture du code et corrigé le 2026-12-07)
+
+- **Symptômes** : « Relancer l’analyse » effaçait le rapport, le retour d’entretien et les réponses écrites avant la nouvelle réponse. La page annonçait une relance « avec la recommandation appliquée à votre lettre », mais c’est l’ancienne lettre qui partait. « Retour » effaçait les réponses aux questions ; une retouche dans l’aperçu de la lettre disparaissait à la fermeture ; les champs « Ce que vous visez » se vidaient quand la page se redessinait.
+- **Cause** : un nouveau dépôt remettait tout à zéro ; la correction était écrite dans la lettre de l’application, pas dans celle déposée pour l’analyse ; la saisie n’était lue qu’au moment du clic.
+- **Correction** : analyse mise de côté jusqu’à la suivante ; la lettre envoyée reçoit les recommandations appliquées (texte déposé, déjà masqué) ; saisie gardée à la frappe.
+- **Règle** : quand un écran annonce ce qui va être envoyé, vérifier dans le code que c’est bien ce texte-là qui part.
+
 ## Un CV, plusieurs métiers : « Refaire la demande » effaçait les métiers cochés, et les lettres pouvaient changer de métier (constaté à la lecture du code et corrigé le 2026-12-07)
 
 - **Symptômes** : à la page 1, « Refaire la demande » effaçait tout de suite les métiers reçus, les coches, les noms écrits et les objectifs, avant même la nouvelle réponse ; changer une ligne du CV faisait pareil. La nouvelle liste reprenait les mêmes numéros internes : une accroche, une lettre ou une préparation déjà reçue pouvait se retrouver sous un autre métier.

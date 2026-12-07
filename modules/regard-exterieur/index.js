@@ -1223,16 +1223,101 @@ var _regardExterieurParcours = null;
 
 var _REGARD_EXTERIEUR_CLE_QUESTIONS_DR = '_deuxieme-regard';
 
+// Consignes 725 et 728 (07/12/2026) : quitter un déroulé avant la fin ne fait rien perdre. Ce que la personne avait coché, écrit ou collé est gardé
+// ici (en mémoire seulement, jamais dans le fichier de sauvegarde) et repris au prochain déroulé du même genre ; effacé dès que le rapport est enregistré.
+var _regardExterieurBrouillons = {};
+var _REGARD_EXTERIEUR_CHAMPS_BROUILLON = ['decoches', 'categoriesCochees', 'categoriesDeveloppees', 'reponses', 'affiner', 'colle', 'empreinte', 'envoyes', 'tronque'];
+// Rapport d'où part « Aller plus loin » : un brouillon par rapport.
+var _regardExterieurSourceRapportId = '';
+
+function _regardExterieurBrouillonGarder(p) {
+  if (!p || p.rapportId || !p.cle) { return; }
+  var brouillon = {};
+  _REGARD_EXTERIEUR_CHAMPS_BROUILLON.forEach(function (champ) { brouillon[champ] = p[champ]; });
+  _regardExterieurBrouillons[p.cle] = brouillon;
+}
+
+function _regardExterieurBrouillonReprendre(p) {
+  var brouillon = _regardExterieurBrouillons[p.cle];
+  if (!brouillon) { return; }
+  _REGARD_EXTERIEUR_CHAMPS_BROUILLON.forEach(function (champ) { if (brouillon[champ] !== undefined) { p[champ] = brouillon[champ]; } });
+  // Une réponse collée qui parle d'un Repère supprimé (ou analysé depuis) n'est plus reprise.
+  var perimes = (p.envoyes || []).some(function (r) {
+    var actuel = (dossier.reperes || []).filter(function (x) { return x.id === r.id; })[0];
+    return !actuel || (p.type === '1ere' && actuel.analyse);
+  });
+  if (perimes) { p.colle = ''; p.empreinte = ''; p.envoyes = null; }
+}
+
+// Ce qui compte pour la réponse : les Repères choisis (titre et texte) et ce que la personne a répondu aux questions.
+function _regardExterieurEmpreinte(p) {
+  var parties = (_regardExterieurSelectionIds || []).slice().sort().map(function (id) {
+    var r = (dossier.reperes || []).filter(function (x) { return x.id === id; })[0];
+    return r ? [id, r.titre || '', r.texte || ''].join('|') : id;
+  });
+  if (p.type === '2e-regard') { parties.push(JSON.stringify(_regardExterieurDRContexte)); }
+  if (p.type === 'aller-plus-loin') { parties.push(JSON.stringify([p.categoriesChoisies, p.collecte])); }
+  return retourReponseEmpreinte(parties);
+}
+
+function _regardExterieurRetourReponse(p) {
+  var quoi = p.type === '1ere' ? 'les Repères choisis' : (p.type === '2e-regard' ? 'les Repères choisis ou vos réponses' : 'les catégories ou vos réponses');
+  return {
+    situation: p.colle ? retourReponseSituation(true, p.empreinte, _regardExterieurEmpreinte(p)) : '',
+    nouvelleDemande: p.nouvelleDemande,
+    quoi: quoi
+  };
+}
+
+// Barre d'étapes (consigne 725) : « Préparer » revient au début de la préparation, « Assistant » y retourne en tenant compte de ce qui est à l'écran.
+function regardExterieurParcoursAllerEtape(i) {
+  var p = _regardExterieurParcours;
+  if (!p || p.ecran === 'termine') { return; }
+  var courant = _regardExterieurParcoursIndexEtape(p.ecran);
+  if (i === 0 && courant === 1) {
+    _regardExterieurParcoursNettoyerTransition();
+    p.ecran = p.premierEcran;
+    p.pile = [];
+    p.position = 0;
+    if (typeof reperesRegardRafraichir === 'function') { reperesRegardRafraichir(true); }
+    return;
+  }
+  if (i === 1 && courant === 0 && _regardExterieurParcoursValiderPreparation(p)) { _regardExterieurParcoursAller('choix'); }
+}
+
+// Même effet que les boutons « Continuer » de la préparation ; faux quand rien n'est choisi (le bouton du bas l'explique déjà).
+function _regardExterieurParcoursValiderPreparation(p) {
+  if (p.ecran === 'selection') {
+    var bouton = document.getElementById('regardExterieurSelectionEnvoiContinuer');
+    if (!bouton || bouton.disabled) { return false; }
+    var ids = Array.prototype.map.call(document.querySelectorAll('.regard-exterieur-selection-checkbox:checked'), function (c) { return c.value; });
+    if (!ids.length) { return false; }
+    _regardExterieurSelectionIds = ids;
+  } else if (p.ecran === 'categories') {
+    if (!p.categoriesCochees.length) { return false; }
+    p.categoriesChoisies = p.categoriesCochees.slice();
+    p.questions = _regardExterieurConstruireQuestionsAPlat(p.categoriesChoisies);
+    p.position = 0;
+  } else if (p.ecran === 'questions') {
+    _regardExterieurQuestionSauvegarder();
+  }
+  if (p.type === '2e-regard') { _regardExterieurDRContexte = p.affiner ? _regardExterieurDRCollecter() : null; }
+  if (p.type === 'aller-plus-loin') { p.collecte = _regardExterieurCollecterReponsesQuestions(); }
+  return true;
+}
+
 function _regardExterieurParcoursDemarrer(type, ecran, origine, preparer) {
   regardExterieurParcoursAbandonner();
   var p = {
-    id: Date.now(), type: type, ecran: ecran, origine: origine, pile: [],
+    id: Date.now(), type: type, ecran: ecran, premierEcran: ecran, origine: origine, pile: [],
+    cle: type === 'aller-plus-loin' ? type + ':' + _regardExterieurSourceRapportId : type,
     // Un tableau neuf par déroulé : la barre d’étapes retient, par tableau, l’étape la plus loin atteinte.
     etapes: _REGARD_EXTERIEUR_PARCOURS_ETAPES.map(function (e) { return { label: e.label, icone: e.icone }; }),
     decoches: [], categoriesCochees: [], categoriesDeveloppees: [], categoriesChoisies: [],
     questions: [], position: 0, reponses: {}, collecte: null,
     assistant: null, rapportId: null, resultat: null
   };
+  _regardExterieurBrouillonReprendre(p);
   _regardExterieurParcours = p;
   if (typeof preparer === 'function') { preparer(p); }
   if (typeof reperesRegardOuvrir === 'function') { reperesRegardOuvrir(); }
@@ -1249,6 +1334,7 @@ function regardExterieurParcoursAbandonner() {
   var p = _regardExterieurParcours;
   if (!p) { return; }
   if (p.assistant) { _regardExterieurParcoursNettoyerTransition(); }
+  _regardExterieurBrouillonGarder(p);
   _regardExterieurParcours = null;
 }
 
@@ -1265,6 +1351,8 @@ function _regardExterieurParcoursAller(ecran) {
   if (!p) { return; }
   p.pile.push(p.ecran);
   p.ecran = ecran;
+  // Noté avant le dessin : la barre d'étapes peut alors marquer « à revoir ».
+  if (ecran === 'choix') { p.vuAssistant = true; }
   if (typeof reperesRegardRafraichir === 'function') { reperesRegardRafraichir(true); }
 }
 
@@ -1361,7 +1449,10 @@ function regardExterieurRenduParcours() {
     : '';
   return '<button type="button" class="btn btn-sm reperes-bouton-rapports mb-3" data-regard-parcours-quitter>&#8592; ' +
       (versRapports ? 'Retour à Mes rapports' : '<i class="bi bi-bookmark-star"></i> Retour à Mes Repères') + '</button>' +
-    (typeof barreEtapesModule === 'function' ? barreEtapesModule(p.etapes, _regardExterieurParcoursIndexEtape(p.ecran)) : '') +
+    (typeof barreEtapesModule === 'function' ? barreEtapesModule(p.etapes, _regardExterieurParcoursIndexEtape(p.ecran), {
+      routeParIndex: function (i) { return p.ecran === 'termine' ? null : 'js:regardExterieurParcoursAllerEtape(' + i + ')'; },
+      aRevoir: function (i) { return i === 1 && !!p.vuAssistant && p.ecran !== 'termine' && _regardExterieurRetourReponse(p).situation === 'perimee'; }
+    }) : '') +
     '<div class="text-center mt-3"><h2 class="regard-exterieur-parcours-titre"><span aria-hidden="true">&#128301;</span> Un regard extérieur</h2>' +
     '<p class="sousTitre mb-2"><strong>' + _regardExterieurParcoursSousTitre(p) + '</strong></p></div>' +
     introPreparer +
@@ -1374,7 +1465,7 @@ function _regardExterieurParcoursContenu(p) {
     case 'affiner': return _regardExterieurRenduAffiner();
     case 'categories': return _regardExterieurRenduCategories(p);
     case 'questions': return _regardExterieurRenduQuestionParcours(p);
-    case 'choix': return _regardExterieurRenduChoixParcours();
+    case 'choix': return _regardExterieurRenduChoixParcours(p);
     case 'coller':
       // #regardExterieurResultat : seulement pour un message d’erreur de lecture, si jamais le collage vérifié ne pouvait pas être enregistré.
       return '<div id="regardExterieurZoneCollage">' + htmlCollageUniquePage('RegardExterieur') + '</div><div id="regardExterieurResultat" class="mt-3"></div>';
@@ -1418,6 +1509,7 @@ function _regardExterieurBrancherAffiner(racine, p) {
   if (non) {
     non.addEventListener('click', function () {
       _regardExterieurDRContexte = null;
+      p.affiner = false;
       if (typeof trackEvenement === 'function') { trackEvenement('regard_exterieur_deuxieme_regard_contexte', { repondu: false, nbReponses: 0 }); }
       _regardExterieurParcoursAller('choix');
     });
@@ -1428,7 +1520,8 @@ function _regardExterieurBrancherAffiner(racine, p) {
         return { cle: _REGARD_EXTERIEUR_CLE_QUESTIONS_DR, index: i, q: q, idQuestion: 'dr-' + i };
       });
       p.position = 0;
-      p.reponses = {};
+      // Les réponses déjà écrites restent (consigne 728).
+      p.affiner = true;
       _regardExterieurParcoursAller('questions');
     });
   }
@@ -1490,7 +1583,6 @@ function _regardExterieurBrancherCategories(racine, p) {
       if (typeof trackEvenement === 'function') { trackEvenement('regard_exterieur_approfondir_categories_choisies', { nombreCategories: p.categoriesChoisies.length }); }
       p.questions = _regardExterieurConstruireQuestionsAPlat(p.categoriesChoisies);
       p.position = 0;
-      p.reponses = {};
       _regardExterieurParcoursAller('questions');
     });
   }
@@ -1578,13 +1670,16 @@ function _regardExterieurQuestionSauvegarder() {
 
 function _regardExterieurBrancherQuestionParcours(racine, p) {
   racine.querySelectorAll('[data-choix-index]').forEach(function (btn) {
-    btn.addEventListener('click', function () { btn.classList.toggle('is-selected'); });
+    btn.addEventListener('click', function () { btn.classList.toggle('is-selected'); _regardExterieurQuestionSauvegarder(); });
   });
+  // Gardé à la frappe : la flèche du navigateur ou un autre menu ne font rien perdre.
+  racine.querySelectorAll('textarea').forEach(function (champ) { champ.addEventListener('input', _regardExterieurQuestionSauvegarder); });
   // Repères centraux du Deuxième Regard : deux au plus.
   racine.querySelectorAll('[data-repere-central]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!btn.classList.contains('is-selected') && racine.querySelectorAll('[data-repere-central].is-selected').length >= 2) { return; }
       btn.classList.toggle('is-selected');
+      _regardExterieurQuestionSauvegarder();
     });
   });
   var suivante = racine.querySelector('#regardExterieurQuestionSuivante');
@@ -1613,8 +1708,10 @@ function _regardExterieurBrancherQuestionParcours(racine, p) {
 
 // ---- Étape Assistant : choix (brique commune d’aujourd’hui, comme le Bilan et Regard recruteur) ----
 
-function _regardExterieurRenduChoixParcours() {
-  return '<p class="text-muted small mb-1">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet : <strong>cette page reste ouverte</strong>, vous n’avez rien à taper.</p>' +
+function _regardExterieurRenduChoixParcours(p) {
+  var retour = _regardExterieurRetourReponse(p);
+  var assistants = retourReponseMasqueLesAssistants(retour) ? '' :
+    '<p class="text-muted small mb-1">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet : <strong>cette page reste ouverte</strong>, vous n’avez rien à taper.</p>' +
     htmlChoixAssistantBilanCorps({
       idErreur: 'regardExterieurErreurChoixIA',
       attrAssistant: 'data-assistant-regard-exterieur',
@@ -1622,9 +1719,25 @@ function _regardExterieurRenduChoixParcours() {
       etapes: _REGARD_EXTERIEUR_ETAPES_DETAIL,
       texteConfidentialite: 'Votre nom, adresse et coordonnées ne sont jamais transmis à l’assistant.'
     });
+  // Une réponse est déjà collée (pas encore enregistrée) : « Continuer » la retrouve.
+  var continuer = p.colle ? '<div class="text-center mt-3" data-barre-bas-zone><button type="button" class="btn btn-primary" id="regardExterieurContinuerReponse" data-barre-bas="1">Continuer &#8594;</button></div>' : '';
+  return htmlRetourReponseDemande(retour) + assistants + continuer;
 }
 
 function _regardExterieurBrancherChoixParcours(racine, p) {
+  brancherRetourReponse({
+    nouvelle: function () { p.nouvelleDemande = true; if (typeof reperesRegardRafraichir === 'function') { reperesRegardRafraichir(false); } },
+    garder: function () { p.nouvelleDemande = false; if (typeof reperesRegardRafraichir === 'function') { reperesRegardRafraichir(false); } }
+  });
+  var continuer = racine.querySelector('#regardExterieurContinuerReponse');
+  if (continuer) {
+    continuer.addEventListener('click', function () {
+      _regardExterieurParcoursNettoyerTransition();
+      p.nouvelleDemande = false;
+      p.restaurer = true;
+      _regardExterieurParcoursAller('coller');
+    });
+  }
   racine.querySelectorAll('[data-assistant-regard-exterieur]').forEach(function (bouton) {
     bouton.addEventListener('click', function () {
       var assistant = ASSISTANTS_IA.filter(function (a) { return a.id === bouton.dataset.assistantRegardExterieur; })[0];
@@ -1653,6 +1766,9 @@ function _regardExterieurParcoursChoisirAssistant(assistant) {
   }
   var texteACopier = _regardExterieurParcoursConfig(p).construireTexte();
   _dernierTexteCopieAssistantIA = texteACopier;
+  // Ce qui part avec cette demande : la réponse collée ensuite s'y rapporte (numéros R1, R2...).
+  p.demande = { empreinte: _regardExterieurEmpreinte(p), envoyes: _regardExterieurReperesEnvoyes.slice(), tronque: _regardExterieurDernierEnvoiTronque };
+  p.restaurer = false;
   function surCopieTerminee() {
     if (_regardExterieurParcours !== p || p.ecran !== 'choix') { return; }
     _etatTransitionIA = { urlAssistant: assistant.url, nomAssistant: assistant.nom, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
@@ -1679,7 +1795,8 @@ function _regardExterieurParcoursChoisirAssistant(assistant) {
 
 function _regardExterieurBrancherCollage(p) {
   var cfg = _regardExterieurParcoursConfig(p);
-  brancherCollageUniquePage({
+  var enReprise = false;
+  var fenetre = brancherCollageUniquePage({
     suffixe: 'RegardExterieur', idAncre: 'regardExterieurZoneCollage', evenementBloque: 'regard_exterieur_popup_bloque',
     rerendre: function () { if (typeof reperesRegardRafraichir === 'function') { reperesRegardRafraichir(false); } },
     module: {
@@ -1692,10 +1809,33 @@ function _regardExterieurBrancherCollage(p) {
         : 'Prendre du recul sur ce que vous avez écrit aide à mieux voir où vous en êtes.',
       verif: 'regardez que ses remarques correspondent bien à ce que vous avez écrit. C’est un éclairage, jamais un jugement sur vous : gardez ce qui vous parle.'
     },
-    verifier: function (texte) { return { ok: !!cfg.analyseur(texte) }; },
+    verifier: function (texte) {
+      var ok = !!cfg.analyseur(texte);
+      if (ok && !enReprise) {
+        var demande = (texte !== p.colle && p.demande) ? p.demande : p;
+        p.empreinte = demande.empreinte;
+        p.envoyes = demande.envoyes;
+        p.tronque = demande.tronque;
+        p.colle = texte;
+        p.restaurer = true;
+        p.nouvelleDemande = false;
+      }
+      return { ok: ok };
+    },
     onChangerAssistant: regardExterieurParcoursPrecedent,
-    onContinuer: function (texte) { cfg.traiter(texte, 'auto'); }
+    onContinuer: function (texte) {
+      if (p.envoyes) {
+        _regardExterieurReperesEnvoyes = p.envoyes;
+        _regardExterieurDernierEnvoiTronque = !!p.tronque;
+      }
+      cfg.traiter(texte, 'auto');
+    }
   });
+  if (fenetre && p.restaurer && p.colle) {
+    enReprise = true;
+    fenetre.coller(p.colle);
+    enReprise = false;
+  }
 }
 
 // ---- Étape Terminé ----
@@ -1714,6 +1854,7 @@ function _regardExterieurParcoursTerminer(rapport, nombreNettoyes, incertains) {
   if (!p) { return; }
   p.rapportId = rapport ? rapport.id : null;
   p.resultat = { nombreNettoyes: nombreNettoyes || 0, incertains: incertains || [] };
+  delete _regardExterieurBrouillons[p.cle];
   _regardExterieurParcoursNettoyerTransition();
   if (typeof reperesRegardRafraichir === 'function') { reperesRegardRafraichir(true); }
 }
@@ -2069,6 +2210,7 @@ function _regardExterieurBrancherSelectionParcours(racine, p) {
         _regardExterieurParcoursAller('choix');
       } else {
         _regardExterieurDRContexte = null;
+        p.affiner = false;
         _regardExterieurParcoursAller('affiner');
       }
     });
@@ -2733,6 +2875,9 @@ function regardExterieurExporterEtatPourSauvegarde() {
   return _regardExterieurRapports.length ? { rapports: _regardExterieurRapports } : null;
 }
 function regardExterieurRestaurerEtatDepuisSauvegarde(etat) {
+  // Une autre session : rien de la précédente ne doit rester en mémoire.
+  regardExterieurParcoursAbandonner();
+  _regardExterieurBrouillons = {};
   _regardExterieurRapports = (etat && etat.rapports) || [];
 }
 
@@ -3151,6 +3296,9 @@ function regardExterieurLancerApprofondirDepuisRapport(rapportId) {
   var rapport = _regardExterieurRapports.filter(function (r) { return r.id === rapportId; })[0];
   if (!rapport || rapport.type === 'aller-plus-loin') { return; }
   _regardExterieurDerniereAnalyse = rapport.contenu;
+  // Garde d'abord ce qui était en cours, avant de changer de rapport.
+  regardExterieurParcoursAbandonner();
+  _regardExterieurSourceRapportId = rapport.id;
   _regardExterieurSelectionIds = (rapport.reperesConcernes || []).map(function (rc) { return rc.repereId; });
   _regardExterieurLancerApprofondir();
 }
@@ -3231,6 +3379,7 @@ function regardExterieurReinitialiser() {
   _regardExterieurAnalyseDejaVue = false;
   _regardExterieurRapports = [];
   regardExterieurParcoursAbandonner();
+  _regardExterieurBrouillons = {};
 }
 
 function regardExterieurApresNavigation(route) {

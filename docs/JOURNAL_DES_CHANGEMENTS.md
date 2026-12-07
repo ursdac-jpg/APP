@@ -14,6 +14,9 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-07 | Mes Repères, Un regard extérieur | les étapes du haut sont cliquables, et revenir en arrière ou quitter ne fait plus rien perdre : réponses écrites, catégories cochées et réponse collée sont retrouvées | à condenser
+- 2026-12-07 : Accueil, ni le bouton « Aide » (l’ampoule) ni la roue dentée des réglages d’affichage ne clignotent plus à l’ouverture de l’application. | à condenser
+2026-12-07 | Cohérence de mon dossier | les étapes du haut sont cliquables et relancer l’analyse ne fait plus rien perdre : rapport, réponses écrites et lettre retouchée restent | à condenser
 2026-12-07 | Un CV, plusieurs métiers | redemander une réponse ne fait plus rien perdre : les métiers cochés, les phrases et les lettres retouchées restent | à condenser
 - 2026-12-07 : Qui fait quoi, les adresses internet de onze lieux et des magasins Spar sont remises à jour ; « Groupe FEL » à Limoges s’appelle désormais « Envergure Sud-Ouest », avec son numéro de téléphone. | à condenser
 2026-12-07 | Un regard sur mon CV | revenir en arrière après la lecture ne fait plus repartir de zéro : « Continuer » reste ouvert, un avis signale un changement, et les réponses écrites ne sont pas effacées sans accord | à condenser

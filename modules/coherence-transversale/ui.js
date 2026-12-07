@@ -133,7 +133,150 @@ function ctEtapeCourante() {
 // un effet de bord a corriger.
 function ctHtmlBarreEtapes() {
   var indexCourant = CT_ETAPES.map(function (e) { return e.id; }).indexOf(ctEtapeCourante());
-  return barreEtapesModule(CT_ETAPES, indexCourant) + ctHtmlBandeReprise();
+  return barreEtapesModule(CT_ETAPES, indexCourant, { routeParIndex: ctRouteEtape, aRevoir: ctEtapeARevoir }) + ctHtmlBandeReprise();
+}
+
+// ---------- Retour sans rien perdre (consignes 725 et 728, brique modules/retour-reponse/) ----------
+// L'analyse recue est gardee de cote (core/diagnosticStore.js) tant que la suivante n'est pas arrivee.
+var _ctNouvelleDemande = false;
+var CT_CHAMPS_DOCUMENTS = ['cv', 'lettre', 'preparationEntretien'];
+var CT_CHAMPS_MODIFIABLES = CT_CHAMPS_DOCUMENTS.concat(['offreEmploi', 'entrepriseCiblee', 'siteEntreprise', 'typeStructure', 'questionsPersonne']);
+
+function ctEmpreinte(d) {
+  d = d || {};
+  return retourReponseEmpreinte(CT_CHAMPS_MODIFIABLES.concat(['situationCandidature', 'cibleVisee']).map(function (k) {
+    return (d[k] && typeof d[k] === 'object') ? JSON.stringify(d[k]) : d[k];
+  }));
+}
+// '' | 'la' | 'perimee' : situation de l'analyse gardee face au dossier prepare pour la suivante.
+function ctSituationReponse() {
+  var gardee = ctObtenirAnalysePrecedente();
+  return retourReponseSituation(!!gardee, gardee ? ctEmpreinte(gardee.dossier) : '', ctEmpreinte(ctObtenirDossier()));
+}
+function ctEntretienAnterieur() {
+  var e = ctObtenirEntretienAvance(), d = ctObtenirDossier();
+  return !!(e && e.statut === 'complete' && d && e.dossierId !== d.id);
+}
+function ctEtapeARevoir(i) {
+  var diagnostic = ctObtenirDiagnostic();
+  if (i === 2) {
+    if (diagnostic && diagnostic.statut === 'complete') { return Object.keys(_ctModificationsEnAttente).length > 0; }
+    return ctSituationReponse() === 'perimee';
+  }
+  return i === 3 && ctEntretienAnterieur();
+}
+function ctRouteEtape(i) {
+  var d = ctObtenirDossier();
+  var diagnostic = ctObtenirDiagnostic();
+  if (diagnostic && diagnostic.statut === 'complete') {
+    if (i < 2) { return 'js:ctRevenirAvantAnalyse(' + i + ')'; }
+    if (i === 2) { return ctEnEntretienAvance() ? 'js:ctRetourAuRapportDepuisBarre()' : null; }
+    var e = ctObtenirEntretienAvance();
+    return (i === 3 && e && e.statut === 'complete') ? 'js:ctVoirEntretienAvance()' : null;
+  }
+  if (i === 0) { return (d || (_ctCollecteEtat && !_ctEnCollecte)) ? 'js:ctBarreVersPreparer()' : null; }
+  if (i === 1) { return (_ctEnCollecte && !d) ? 'js:ctBarreContinuerCollecte()' : null; }
+  return (i === 2 && ctObtenirAnalysePrecedente()) ? 'js:ctReprendreAnalyse()' : null;
+}
+
+function ctArreterTransition() {
+  _etatTransitionIA = null;
+  if (typeof _intervalleDecompteIA !== 'undefined' && _intervalleDecompteIA) { clearInterval(_intervalleDecompteIA); }
+}
+function ctComplements() {
+  return { appliquees: Object.assign({}, _ctRecommandationsLettreAppliquees), reponses: _ctReponsesEntretienAvance };
+}
+// Le texte de la lettre deposee ici, avec les recommandations que la personne a appliquees : c'est lui qui repart a l'analyse
+// (jamais la lettre de l'application, qui peut porter des coordonnees non masquees).
+function ctLettreAvecRecommandations(texte) {
+  var diagnostic = ctObtenirDiagnostic();
+  var recommandations = (diagnostic && diagnostic.resultat && diagnostic.resultat.recommandations) || [];
+  return recommandations.filter(function (r) { return !!_ctRecommandationsLettreAppliquees[r.id]; })
+    .reduce(ctTexteAvecCorrection, texte);
+}
+// Ouvre « Preparer » avec les documents deja deposes.
+function ctOuvrirCollecteAvec(doc) {
+  ctMemoriserCandidatureAppWide(doc || {});
+  _ctReinitialiserDepots();
+  _ctCollecteEtat = {
+    cv: doc.cv ? { texte: doc.cv, dejaRelu: true } : null,
+    lettre: doc.lettre ? { texte: doc.lettre, dejaRelu: true } : null,
+    entretien: { texte: doc.preparationEntretien || null, dejaRelu: !!doc.preparationEntretien },
+    questionsPersonne: doc.questionsPersonne || null
+  };
+  ctRetirerDossier();
+  ctArreterTransition();
+  _ctEnCollecte = true;
+  pageCoherenceTransversale();
+  window.scrollTo(0, 0);
+}
+// Depuis le rapport : revenir a « Preparer » (0) ou « Assistant » (1).
+function ctRevenirAvantAnalyse(etape) {
+  var base = ctObtenirDossier() || {};
+  var affiche = Object.assign({}, base, _ctModificationsEnAttente);
+  if (_ctModificationsEnAttente.lettre === undefined) { affiche.lettre = ctLettreAvecRecommandations(base.lettre); }
+  var modifie = affiche.lettre !== base.lettre || Object.keys(_ctModificationsEnAttente).length > 0;
+  ctMettreDeCoteAnalyse(ctComplements());
+  _ctRecommandationsLettreAppliquees = {};
+  _ctModificationsEnAttente = {};
+  _ctModifEnCours = null;
+  _ctEtapeEntretienAvance = null;
+  _ctNouvelleDemande = false;
+  if (etape === 0) { ctOuvrirCollecteAvec(affiche); return; }
+  if (!modifie) { pageCoherenceTransversale(); return; }
+  ctDeposerDossier(affiche, { collecte: { dejaRelu: { cv: true, lettre: true, preparationEntretien: true } } })
+    .then(pageCoherenceTransversale).catch(function () { ctReprendreAnalyse(); });
+}
+function ctBarreVersPreparer() {
+  var d = ctObtenirDossier();
+  if (d) { ctAnnulerDiagnostic(); ctOuvrirCollecteAvec(d); return; }
+  _ctEnCollecte = true;
+  pageCoherenceTransversale();
+}
+// Meme action que « Continuer » de « Preparer », avec ses memes conditions.
+function ctBarreContinuerCollecte() {
+  var bouton = document.getElementById('btnCtCollecteContinuer');
+  if (bouton && !bouton.disabled) { bouton.click(); }
+}
+// Remet l'analyse gardee. Ce qui a change entre-temps reste, en attente (« Modifie, pas encore relance »).
+function ctReprendreAnalyse() {
+  var gardee = ctObtenirAnalysePrecedente();
+  if (!gardee) { return; }
+  var courant = ctObtenirDossier();
+  var champs = CT_CHAMPS_MODIFIABLES;
+  if (!courant) {
+    var c = _ctCollecteEtat || {};
+    courant = { cv: c.cv && c.cv.texte, lettre: c.lettre && c.lettre.texte, preparationEntretien: c.entretien && c.entretien.texte, questionsPersonne: c.questionsPersonne };
+    champs = CT_CHAMPS_DOCUMENTS.concat(['questionsPersonne']);
+  }
+  var modifications = {};
+  champs.forEach(function (k) { if (courant[k] && courant[k] !== gardee.dossier[k]) { modifications[k] = courant[k]; } });
+  var complements = ctReprendreAnalysePrecedente() || {};
+  _ctRecommandationsLettreAppliquees = complements.appliquees || {};
+  _ctReponsesEntretienAvance = complements.reponses || null;
+  _ctModificationsEnAttente = modifications;
+  _ctEnCollecte = false;
+  _ctCollecteEtat = null;
+  _ctReinitialiserDepots();
+  _ctEtapeEntretienAvance = null;
+  _ctAfficherRapportPrincipal = true;
+  _ctNouvelleDemande = false;
+  ctArreterTransition();
+  pageCoherenceTransversale();
+}
+function ctRetourAuRapportDepuisBarre() {
+  ctAbandonnerDemandeEntretien();
+  ctArreterTransition();
+  _ctEtapeEntretienAvance = null;
+  ctRevenirAuRapportPrincipal();
+}
+// Le retour d'entretien avance deja recu (aussi « Garder ma reponse actuelle »).
+function ctVoirEntretienAvance() {
+  ctAbandonnerDemandeEntretien();
+  ctArreterTransition();
+  _ctEtapeEntretienAvance = null;
+  _ctAfficherRapportPrincipal = false;
+  pageCoherenceTransversale();
 }
 
 // TACHE (chantier "bouton presentation", 2026-09-01, description Denis) :
@@ -609,10 +752,16 @@ function pageCoherenceTransversale() {
 // [data-etape-choixia-coherence] correspondant est retire plus bas
 // (ctBrancherEvenements), plus aucun element ne le declenche.
 function ctHtmlEtapeChoixIA() {
+  var situation = ctSituationReponse();
+  var masque = retourReponseMasqueLesAssistants({ situation: situation, nouvelleDemande: _ctNouvelleDemande });
+  var barre = situation
+    ? barreNavigation('cv', 'cv', 'Continuer', { onclickPrecedent: 'ctRetour()', onclickSuivant: 'ctReprendreAnalyse()' })
+    : barreNavigation('cv', null, null, { onclickPrecedent: 'ctRetour()' });
   return '<div class="page-catalogue-contenu">' +
     ctHtmlBarreEtapes() +
     htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', 'Choisir l’assistant', 'Une analyse de l’ensemble de votre candidature par un assistant de votre choix.') +
-    '<div class="cv-section coherence-etape-choix-ia">' +
+    htmlRetourReponseDemande({ situation: situation, nouvelleDemande: _ctNouvelleDemande, quoi: 'vos documents ou ce que vous visez' }) +
+    (masque ? '' : '<div class="cv-section coherence-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
     '<p class="text-muted small mb-3">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis ouvre l’assistant.</p>' +
     htmlChoixAssistantBilanCorps({
@@ -621,8 +770,9 @@ function ctHtmlEtapeChoixIA() {
       etapes: ETAPES_DETAIL_CHOIX_IA,
       texteConfidentialite: 'Rien n’est envoyé avant que vous ayez relu et validé vos documents.'
     }) +
-    '</div></div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: 'ctRetour()' }) + '</div>';
+    '</div>') +
+    '</div>' +
+    '<div class="barre-navigation-fixe">' + barre + '</div>';
 }
 
 // ---------- Ecran "Coller la reponse" ----------
@@ -632,6 +782,7 @@ function ctHtmlEtapeImportIA(diagnostic) {
     ctHtmlBarreEtapes() +
     '<div id="ctEtapeImportIAAncre"></div>' +
     htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', 'Coller la réponse') +
+    (ctObtenirAnalysePrecedente() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section coherence-etape-import-ia">' +
     // Fenetre unique « Collez la reponse » (dette B.17, etape C, 2026-10-28) : voir htmlCollageUniquePage() (js/app.js).
     htmlCollageUniquePage('CoherenceTransversale') +
@@ -854,22 +1005,29 @@ function ctAppliquerCorrectionLettre(reco) {
     var dossierTransversal = typeof ctObtenirDossier === 'function' ? ctObtenirDossier() : null;
     texteActuel = (dossierTransversal && dossierTransversal.lettre) || '';
   }
-  var nouveauTexte;
-  if (reco.modeApplication === 'remplacement' && reco.texteAncre && texteActuel.indexOf(reco.texteAncre) !== -1) {
-    nouveauTexte = texteActuel.replace(reco.texteAncre, reco.textePropose);
-  } else {
-    // ajout, ou remplacement dont le passage exact n'est plus retrouve
-    // (texte deja modifie entre-temps) -- jamais une erreur bloquante,
-    // meme principe de repli que la resilience deja prevue pour les
-    // Constats (voir synthese du chantier).
-    nouveauTexte = texteActuel.replace(/\s+$/, '') + '\n\n' + reco.textePropose;
+  ctEcrireLettreApplication(ctTexteAvecCorrection(texteActuel, reco));
+  return true;
+}
+
+function ctTexteAvecCorrection(texte, reco) {
+  var actuel = String(texte || '');
+  if (reco.modeApplication === 'remplacement' && reco.texteAncre && actuel.indexOf(reco.texteAncre) !== -1) {
+    return actuel.replace(reco.texteAncre, reco.textePropose);
   }
+  // ajout, ou remplacement dont le passage exact n'est plus retrouve
+  // (texte deja modifie entre-temps) -- jamais une erreur bloquante,
+  // meme principe de repli que la resilience deja prevue pour les
+  // Constats (voir synthese du chantier).
+  return actuel.replace(/\s+$/, '') + '\n\n' + reco.textePropose;
+}
+
+function ctEcrireLettreApplication(nouveauTexte) {
+  if (typeof dossier === 'undefined' || !dossier.ia || !dossier.ia.lettre || !dossier.ia.lettre.lettre) { return; }
   dossier.ia.lettre.lettre.texte = nouveauTexte;
   if (dossier.ia.lettre.versions && dossier.ia.lettre.versions.length && typeof dossier.ia.lettre.versionActive === 'number') {
     var versionActive = dossier.ia.lettre.versions[dossier.ia.lettre.versionActive];
     if (versionActive) { versionActive.texte = nouveauTexte; }
   }
-  return true;
 }
 
 // Chapitres/sous-chapitres en accordeons, ouverture au clic, personne
@@ -933,6 +1091,7 @@ function ctHtmlRapport(diagnostic) {
   return '<div class="page-catalogue-contenu">' +
     ctHtmlBarreEtapes() +
     htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', 'Résultat') +
+    htmlRetourReponseResultat(Object.keys(_ctModificationsEnAttente).length ? 'perimee' : '', 'ctRelancerAnalyse()') +
     ctHtmlSynthese(resultat) +
     htmlConstats + htmlRecommandations +
     // Consigne 69 : les résultats d'abord ; le bloc qui permet de modifier ses documents et de relancer l'analyse vient après
@@ -1010,18 +1169,20 @@ function ctVerifierRecommandationsAvantEntretienAvance() {
 // vierge comme avant.
 function ctOuvrirEntretienAvance() {
   var entretienAvanceExistant = ctObtenirEntretienAvance();
-  if (entretienAvanceExistant && entretienAvanceExistant.statut === 'complete') {
+  var recu = entretienAvanceExistant && entretienAvanceExistant.statut === 'complete';
+  if (recu && !ctEntretienAnterieur()) {
+    var reponses = _ctReponsesEntretienAvance || entretienAvanceExistant.questionsReponses;
     confirmerAction(
       'Reprendre vos réponses précédentes ?',
       'Vous avez déjà répondu à ces questions lors d’un précédent passage. Voulez-vous les modifier, ou continuer directement avec les réponses données la dernière fois ?',
       'Modifier mes réponses', 'btn-primary',
-      function () { ctDemarrerCollecteEntretienAvance(entretienAvanceExistant.questionsReponses); },
-      'Continuer directement', function () { ctContinuerAvecReponsesPrecedentes(entretienAvanceExistant.questionsReponses); },
+      function () { ctDemarrerCollecteEntretienAvance(reponses); },
+      'Continuer directement', function () { ctContinuerAvecReponsesPrecedentes(reponses); },
       'btn-outline-secondary'
     );
     return;
   }
-  ctDemarrerCollecteEntretienAvance(null);
+  ctDemarrerCollecteEntretienAvance(_ctReponsesEntretienAvance || (recu ? entretienAvanceExistant.questionsReponses : null));
 }
 
 function ctDemarrerCollecteEntretienAvance(reponsesPrecedentes) {
@@ -1066,7 +1227,8 @@ function ctRevenirAuRapportPrincipal() {
 }
 
 function ctAnnulerEntretienAvance() {
-  _ctReponsesEntretienAvance = null;
+  // Les reponses ecrites restent en memoire ; une demande sans reponse est abandonnee.
+  ctAbandonnerDemandeEntretien();
   _ctEtapeEntretienAvance = null;
   pageCoherenceTransversale();
 }
@@ -1112,10 +1274,19 @@ function ctHtmlEntretienAvanceCollecte() {
 // TACHE (2026-08-25, DECISION DE DENIS) : rappel du micro meme sans
 // lecture a voix haute de l'assistant + mention de la conversation
 // vocale continue, aujourd'hui propre a ChatGPT.
+function ctRetourEntretienDejaRecu() {
+  var e = ctObtenirEntretienAvance();
+  return !!(ctObtenirEntretienPrecedent() || (e && e.statut === 'complete'));
+}
 function ctHtmlEtapeChoixIAEntretienAvance() {
+  var deja = ctRetourEntretienDejaRecu();
+  var barre = deja
+    ? barreNavigation('cv', 'cv', 'Continuer', { onclickPrecedent: 'ctRevenirALaCollecteEntretienAvance()', onclickSuivant: 'ctVoirEntretienAvance()' })
+    : barreNavigation('cv', null, null, { onclickPrecedent: 'ctRevenirALaCollecteEntretienAvance()' });
   return '<div class="page-catalogue-contenu">' +
     ctHtmlBarreEtapes() +
     htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', 'Aller plus loin : mon entretien', 'Choisissez l’assistant avec qui vous allez faire cet entretien.') +
+    (deja ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section coherence-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
     '<p class="text-muted small mb-3">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis ouvre l’assistant.</p>' +
@@ -1128,7 +1299,7 @@ function ctHtmlEtapeChoixIAEntretienAvance() {
     '&#127908; Même si l’assistant choisi n’a pas la capacité de lire les questions à <strong>voix haute</strong>, vous pouvez <strong>répondre par la voix</strong> en activant le micro présent dans sa zone de réponse. ChatGPT propose aujourd’hui une vraie conversation vocale continue (l’assistant pose les questions à voix haute, vous répondez de vive voix) ; les autres assistants pourront proposer cette fonction à l’avenir.' +
     '</div>' +
     '</div></div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: 'ctRevenirALaCollecteEntretienAvance()' }) + '</div>';
+    '<div class="barre-navigation-fixe">' + barre + '</div>';
 }
 
 function ctHtmlEtapeImportIAEntretienAvance(entretienAvance) {
@@ -1136,6 +1307,7 @@ function ctHtmlEtapeImportIAEntretienAvance(entretienAvance) {
     ctHtmlBarreEtapes() +
     '<div id="ctEtapeImportIAAncre"></div>' +
     htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', 'Aller plus loin : mon entretien') +
+    (ctObtenirEntretienPrecedent() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section coherence-etape-import-ia">' +
     // Fenetre unique « Collez la reponse » (dette B.17, etape C, 2026-10-28) : voir htmlCollageUniquePage() (js/app.js).
     htmlCollageUniquePage('CoherenceEntretienAvance') +
@@ -1275,6 +1447,7 @@ function ctHtmlRapportEntretienAvance(entretienAvance) {
     '<button type="button" id="ctBoutonApercuImpressionEntretienAvance" class="btn btn-outline-primary btn-sm' + classePulseApercu + '">&#128424; Aperçu avant impression</button>' +
     '</div>' +
     '</div>' +
+    htmlRetourReponseResultat(ctEntretienAnterieur() ? 'perimee' : '', 'ctVerifierRecommandationsAvantEntretienAvance()') +
     '<div class="cv-section" style="margin-bottom:1rem;"><details>' +
     ctHtmlEnTeteAccordeon('&#128269;', 'Synthèse', 'Un retour global sur la façon dont l’entretien s’est déroulé.') +
     '<p class="mb-0 mt-2">' + echapperAttribut(resultat.synthese) + '</p>' +
@@ -1437,6 +1610,8 @@ function ctRecommencerDepuisIntro() {
   _ctRetourAccueil = false;
   _ctEnCollecte = false;
   _ctCollecteEtat = null;
+  _ctNouvelleDemande = false;
+  if (typeof _barreEtapesMaxAtteint !== 'undefined') { _barreEtapesMaxAtteint.delete(CT_ETAPES); }
   pageCoherenceTransversale();
 }
 
@@ -1681,27 +1856,30 @@ function ctRelancerAnalyse() {
 
   var saisieLibre = {
     cv: _ctModificationsEnAttente.cv !== undefined ? _ctModificationsEnAttente.cv : dossierActuel.cv,
-    lettre: _ctModificationsEnAttente.lettre !== undefined ? _ctModificationsEnAttente.lettre : dossierActuel.lettre,
+    lettre: _ctModificationsEnAttente.lettre !== undefined ? _ctModificationsEnAttente.lettre : ctLettreAvecRecommandations(dossierActuel.lettre),
     preparationEntretien: _ctModificationsEnAttente.preparationEntretien !== undefined ? _ctModificationsEnAttente.preparationEntretien : dossierActuel.preparationEntretien,
     offreEmploi: champOffre,
     entrepriseCiblee: champEntreprise,
     siteEntreprise: champSite,
     typeStructure: champTypeStructure,
-    questionsPersonne: dossierActuel.questionsPersonne
+    questionsPersonne: _ctModificationsEnAttente.questionsPersonne || dossierActuel.questionsPersonne
   };
   // Un document modifie vient de la zone de depot en page : deja relu et masque par la personne, aucune relecture a rouvrir.
   var dejaRelu = { cv: true, lettre: true, preparationEntretien: true };
 
   if (typeof trackEvenement === 'function') { trackEvenement('coherence_transversale_relance'); }
 
+  ctMettreDeCoteAnalyse(ctComplements());   // le rapport reste tant que le nouveau n'est pas arrive
+  _ctNouvelleDemande = false;
+
   ctDeposerDossier(saisieLibre, { collecte: { dejaRelu: dejaRelu } }).then(function () {
     _ctModificationsEnAttente = {};
     _ctRecommandationsLettreAppliquees = {};
-    _ctReponsesEntretienAvance = null;
     _ctEtapeEntretienAvance = null;
     _ctAfficherRapportPrincipal = false;
     naviguerVers('coherence-transversale');
   }).catch(function (erreur) {
+    ctReprendreAnalysePrecedente();
     if (erreur && erreur.code === 'RelectureAnnulee') { return; }
     var zoneErreur = document.getElementById('ctErreurTableauDeBord');
     if (zoneErreur) {
@@ -1735,7 +1913,7 @@ function ctCandidatureModifiee(dossierActuel) {
 // s'il y en a plusieurs, jamais "vos documents" s'il n'y en a qu'un.
 function ctRaisonsRelance(dossierActuel) {
   var raisons = [];
-  var nbDocuments = Object.keys(_ctModificationsEnAttente).length;
+  var nbDocuments = CT_CHAMPS_DOCUMENTS.filter(function (k) { return _ctModificationsEnAttente[k] !== undefined; }).length;
   var nbRecommandations = Object.keys(_ctRecommandationsLettreAppliquees).length;
   if (nbDocuments === 1) { raisons.push('votre document modifié'); }
   else if (nbDocuments > 1) { raisons.push('vos documents modifiés'); }
@@ -1971,7 +2149,9 @@ function ctBrancherEditionCorpsLettre() {
   var corps = iframe && iframe.contentDocument && iframe.contentDocument.querySelector('.ct-lettre-corps');
   if (!corps) { return; }
   corps.addEventListener('input', function () {
-    if (_ctApercuLettreModeCourtActif) { _ctApercuLettreTexteCourt = corps.innerText; } else { _ctApercuLettreTexteActuel = corps.innerText; }
+    if (_ctApercuLettreModeCourtActif) { _ctApercuLettreTexteCourt = corps.innerText; return; }
+    _ctApercuLettreTexteActuel = corps.innerText;
+    ctEcrireLettreApplication(_ctApercuLettreTexteActuel);   // la retouche reste apres la fermeture de l'apercu
   });
 }
 
@@ -2136,10 +2316,19 @@ function ctBrancherTableauDeBord() {
   // ctActualiserBoutonRelancer comme gestionnaire d'evenement -- addEventListener
   // fournirait l'objet Event en 1er argument (toujours "truthy"), ce qui
   // declencherait le pulse a chaque frappe sans le vouloir.
-  var ctReagirSaisieCandidature = function () { ctActualiserBoutonRelancer(); };
-  ['ctChampOffreTdb', 'ctChampEntrepriseTdb', 'ctChampSiteTdb', 'ctChampTypeStructureTdb'].forEach(function (id) {
+  var champsVises = { ctChampOffreTdb: 'offreEmploi', ctChampEntrepriseTdb: 'entrepriseCiblee', ctChampSiteTdb: 'siteEntreprise', ctChampTypeStructureTdb: 'typeStructure' };
+  Object.keys(champsVises).forEach(function (id) {
     var champ = document.getElementById(id);
-    if (champ) { champ.addEventListener('input', ctReagirSaisieCandidature); champ.addEventListener('change', ctReagirSaisieCandidature); }
+    if (!champ) { return; }
+    // La saisie est gardee a la frappe : changer un document ou revenir plus tard ne l'efface pas.
+    var ctReagirSaisieCandidature = function () {
+      var cle = champsVises[id], base = (ctObtenirDossier() || {})[cle] || '';
+      if (champ.value.trim() === String(base).trim()) { delete _ctModificationsEnAttente[cle]; }
+      else { _ctModificationsEnAttente[cle] = champ.value; }
+      ctActualiserBoutonRelancer();
+    };
+    champ.addEventListener('input', ctReagirSaisieCandidature);
+    champ.addEventListener('change', ctReagirSaisieCandidature);
   });
 }
 
@@ -2150,6 +2339,10 @@ function ctBrancherEntretienAvanceCollecte() {
   if (btnAnnuler) { btnAnnuler.addEventListener('click', ctAnnulerEntretienAvance); }
   var btnValider = document.getElementById('btnValiderEntretienAvance');
   if (btnValider) { btnValider.addEventListener('click', ctValiderReponsesEntretienAvance); }
+  (_ctReponsesEntretienAvance || []).forEach(function (item, index) {
+    var champ = document.getElementById('ctReponseEntretien' + index);
+    if (champ) { champ.addEventListener('input', function () { item.reponse = champ.value; }); }
+  });
 }
 
 function ctBrancherEntretienAvanceChoixIA() {
@@ -2275,6 +2468,10 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
   }
 
   if (!diagnostic) {
+    brancherRetourReponse({
+      nouvelle: function () { _ctNouvelleDemande = true; pageCoherenceTransversale(); },
+      garder: function () { _ctNouvelleDemande = false; pageCoherenceTransversale(); }
+    });
     // TACHE (dette B.2, 2026-09-04) : le bloc "Ce qui va se passer" a clic
     // pour reveler a disparu avec htmlChoixAssistantBilanCorps()
     // (ctHtmlEtapeChoixIA ci-dessus) -- les 4 temps sont deja tous visibles
@@ -2316,8 +2513,8 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
     // (collecte/choix_ia/import/rapport de l'entretien avance) reste dans
     // cette meme branche "diagnostic.statut === 'complete'".
     if (_ctEtapeEntretienAvance === 'collecte') { ctBrancherEntretienAvanceCollecte(); return; }
-    if (_ctEtapeEntretienAvance === 'choix_ia') { ctBrancherEntretienAvanceChoixIA(); return; }
-    if (entretienAvance && entretienAvance.statut !== 'complete') { ctBrancherEntretienAvanceImportIA(); return; }
+    if (_ctEtapeEntretienAvance === 'choix_ia') { brancherRetourReponse({ garder: ctVoirEntretienAvance }); ctBrancherEntretienAvanceChoixIA(); return; }
+    if (entretienAvance && entretienAvance.statut !== 'complete') { brancherRetourReponse({ garder: ctVoirEntretienAvance }); ctBrancherEntretienAvanceImportIA(); return; }
     if (entretienAvance && entretienAvance.statut === 'complete' && !_ctAfficherRapportPrincipal) {
       var btnApercuImpression = document.getElementById('ctBoutonApercuImpressionEntretienAvance');
       if (btnApercuImpression) { btnApercuImpression.addEventListener('click', function () { ctOuvrirApercuImpressionEntretienAvance(entretienAvance); }); }
@@ -2335,6 +2532,7 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
   }
 
   // ---------- Ecran « Collez la reponse » (fenetre unique, dette B.17, etape C, 2026-10-28) ----------
+  brancherRetourReponse({ garder: function () { _ctNouvelleDemande = false; ctRevenirAuChoixIA(); } });
   // « Coller la reponse » lit et verifie (analyseur pur) sans rien enregistrer ; l'enregistrement a lieu au clic sur « Continuer » (barre du bas).
   var controleurCoherence = brancherCollageUniquePage({
     suffixe: 'CoherenceTransversale', idAncre: 'ctEtapeImportIAAncre', rerendre: pageCoherenceTransversale, evenementBloque: 'coherence_transversale_popup_bloque',
@@ -2363,6 +2561,8 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
       }
     },
     onEchecAction: function () {
+      // Une analyse est gardee de cote : elle reste, la personne reprend simplement ses documents.
+      if (ctObtenirAnalysePrecedente()) { var d = ctObtenirDossier(); ctAnnulerDiagnostic(); ctOuvrirCollecteAvec(d); return; }
       // Le dossier/diagnostic inexploitables sont effaces (comme avant), puis on atterrit directement sur l'ecran de collecte (page).
       if (typeof ctStoreReinitialiser === 'function') { ctStoreReinitialiser(); }
       _ctCollecteEtat = null;
@@ -2375,6 +2575,8 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
       try {
         ctSoumettreReponseDiagnostic(texte, {});
         _etatTransitionIA = null;
+        _ctAfficherRapportPrincipal = true;
+        _ctNouvelleDemande = false;
         if (typeof trackEvenement === 'function') { trackEvenement('coherence_transversale_diagnostic_complete'); }
         pageCoherenceTransversale();
       } catch (erreur) {

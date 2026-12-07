@@ -4183,15 +4183,10 @@ function naviguerVers(route, sansHistorique) {
   // _comparerPositionnerIconePanier(), modules/comparer-pistes/index.js),
   // qui doit donc deja etre a sa place reelle pour cette page.
   if (typeof comparerApresNavigation === 'function') { comparerApresNavigation(route); }
-  // TACHE (retour utilisateur : "les préférences d'affichage aussi, qu'on
-  // sache que ça existe même si on ne s'en sert pas -- vingt/trente
-  // secondes sur l'accueil, puis trois secondes seulement en changeant de
-  // page en page ensuite") : sur l'accueil, pulse longue (voir
-  // declencherPulsePreferencesAffichage()) ; sur toute autre page, pulse
-  // BREVE (3s) plutot qu'un retrait pur et simple -- rappel discret que
-  // l'oeil existe, sans jamais devenir agacant sur la duree.
+  // La roue dentée (préférences d'affichage) : rappel BREF (3s) sur les pages autres que l'accueil. Sur l'accueil elle ne clignote
+  // plus (consigne 738, Denis, 07/12/2026) ; un rappel commencé ailleurs s'arrête en y revenant.
   if (route === 'cv') {
-    declencherPulsePreferencesAffichage();
+    _pulsePersistantLiberer('btnPreferencesAffichage');
     // TACHE (retour utilisateur : "a chaque changement de page, si elle n'a
     // pas encore sauvegarde, la disquette doit pulser en vert") : le pulse
     // de decouverte (1re fois seulement, voir sa declaration plus haut)
@@ -4270,26 +4265,15 @@ function _pulsePersistantDemander(btnId, classe, dureeMs, priorite) {
   return true;
 }
 
-// L'ampoule pulse ~30s a chaque navigation (rappel "perdu ? regarde ici").
-// Decision Denis 2026-09-29 : sur la page d'accueil, l'ampoule ne clignote qu'a la TOUTE PREMIERE
-// arrivee (pas apres un clic sur « Accueil », ni a la fin d'un module).
-var _ampouleAccueilDejaMontree = false;
+// L'ampoule pulse ~30s à chaque navigation (rappel « perdu ? regarde ici »), SAUF sur la page d'accueil :
+// consigne 738 (Denis, 07/12/2026), les panneaux de l'accueil guident assez, elle n'y clignote plus du tout.
+// Un clignotement commencé sur une autre page s'arrête aussi en y revenant.
 function declencherPulseAide() {
-  if (pageActuelle === 'cv') {
-    if (_ampouleAccueilDejaMontree) { return; }
-    _ampouleAccueilDejaMontree = true;
-  }
+  if (pageActuelle === 'cv') { _pulsePersistantLiberer('btnAide'); return; }
   _pulsePersistantDemander('btnAide', 'aide-pulse-attention', 30000, 1);
 }
 
-// TACHE (retour utilisateur : "l'oeil aussi, qu'il pulse en couleur
-// d'accent en arrivant sur l'accueil") -- classe aide-pulse-accent, couleur
-// reglee cote CSS via var(--accent). Priorite la plus basse : cede a
-// l'ampoule et a la disquette.
-function declencherPulsePreferencesAffichage() {
-  _pulsePersistantDemander('btnPreferencesAffichage', 'aide-pulse-accent', 20000, 0);
-}
-// Rappel BREF (3s) sur les pages autres que l'accueil.
+// Rappel BREF (3s) de la roue dentée sur les pages autres que l'accueil. Priorité la plus basse : cède à l'ampoule et à la disquette.
 function declencherPulseBreveePreferencesAffichage() {
   _pulsePersistantDemander('btnPreferencesAffichage', 'aide-pulse-accent', 3000, 0);
 }
