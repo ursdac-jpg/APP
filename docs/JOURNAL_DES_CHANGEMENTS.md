@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-07 | Un CV, plusieurs métiers | redemander une réponse ne fait plus rien perdre : les métiers cochés, les phrases et les lettres retouchées restent | à condenser
 - 2026-12-07 : Qui fait quoi, les adresses internet de onze lieux et des magasins Spar sont remises à jour ; « Groupe FEL » à Limoges s’appelle désormais « Envergure Sud-Ouest », avec son numéro de téléphone. | à condenser
 2026-12-07 | Un regard sur mon CV | revenir en arrière après la lecture ne fait plus repartir de zéro : « Continuer » reste ouvert, un avis signale un changement, et les réponses écrites ne sont pas effacées sans accord | à condenser
 2026-12-07 | Reformuler, Mettre à jour mon CV, version rapide | revenir en arrière après la réponse de l’assistant ne fait plus repartir de zéro : « Continuer » reste ouvert, un avis signale un changement, et un texte réécrit à la main n’est pas remplacé sans accord | à condenser

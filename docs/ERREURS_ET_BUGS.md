@@ -279,6 +279,14 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 ## Outil de veille : le test mensuel des adresses ne lisait que les 1 000 premières fiches de chaque registre (constaté et corrigé le 2026-12-07)
 **Symptôme** : 1 000 structures testées sur 1 229 et 1 000 employeurs sur 3 109 ; la date du « dernier test complet » restait vide. **Cause** : le plafond prévu pour un paquet du sas (1 000 cartes) s’appliquait aussi aux registres publiés. **Règle** : un contrôle qui se dit complet compare le nombre contrôlé au nombre total, et un plafond ne se partage pas entre deux usages. Corrigé dans `outils/veilleControleSas.js`, gardé par `tests/veilleControleSas.test.js`.
 
+## Un CV, plusieurs métiers : « Refaire la demande » effaçait les métiers cochés, et les lettres pouvaient changer de métier (constaté à la lecture du code et corrigé le 2026-12-07)
+
+- **Symptômes** : à la page 1, « Refaire la demande » effaçait tout de suite les métiers reçus, les coches, les noms écrits et les objectifs, avant même la nouvelle réponse ; changer une ligne du CV faisait pareil. La nouvelle liste reprenait les mêmes numéros internes : une accroche, une lettre ou une préparation déjà reçue pouvait se retrouver sous un autre métier.
+- **Cause** : la liste était reconstruite de zéro, avec des identifiants repartant de 1, alors que les documents sont rangés sous ces identifiants.
+- **Correction** : `ucpmCompleterListes` garde ce que la personne a coché, écrit ou rempli et ne redonne jamais un identifiant.
+- **Règle** : un identifiant qui sert de rangement à des documents ne se recalcule jamais à partir de la position dans une liste.
+- **Reste à trancher avec Denis** : un CV changé à la page 1 après la page 3 n’est pas rangé à nouveau en rubriques (comportement antérieur, non modifié).
+
 ## Un regard sur mon CV : une nouvelle lecture reprenait les réponses écrites de l’ancienne (constaté à la lecture du code et corrigé le 2026-12-07)
 **Symptôme** : après une seconde lecture, la réponse écrite sous la première question tirée du CV s’affichait sous une autre question ; un collage illisible pouvait aussi effacer la lecture reçue. **Cause** : les réponses étaient rangées par numéro de question, et l’échec vidait la lecture. **Règle** : ce qui est rattaché à une réponse de l’assistant part avec elle, avec l’accord de la personne.
 

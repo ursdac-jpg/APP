@@ -306,3 +306,31 @@ test('objectifs par colonne : état de chaque colonne, colonne source unique, ob
   assert.equal(m.ucpmColonneSourceUnique(e3), 'droite');
   const r3 = m.ucpmResumeColonne(e3, 'droite'); assert.equal(r3.nb, 1); assert.ok(r3.total > 1);
 });
+
+test('nouvelle réponse : les choix restent, aucun identifiant n’est redonné à un autre métier (consigne 728)', () => {
+  const etat = etatTest();
+  const coche = etat.autres[0];
+  const ignore = etat.autres[1];
+  m.ucpmBasculerCoche(etat, coche.id, true);
+  const perso = m.ucpmAjouterIntitule(etat, 'Métier écrit à la main').entree;
+  etat.lettres = { [etat.intitules[0].id]: 'Ma lettre' };
+  const avecLettre = etat.intitules[0];
+  const nouveaux = [{ masculin: 'Facteur', feminin: 'Factrice', retrouveDansLeCV: [], aVerifier: '' },
+    { masculin: coche.masculin, feminin: coche.feminin, retrouveDansLeCV: ['nouveau repère'], aVerifier: 'à voir' }];
+  m.ucpmCompleterListes(etat, { intitulesMemeMetier: [], autresMetiers: nouveaux });
+  const noms = etat.autres.map((e) => e.masculin);
+  assert.deepEqual(noms, [coche.masculin, 'Facteur']);
+  assert.equal(etat.autres[0].id, coche.id);
+  assert.equal(etat.autres[0].coche, true);
+  assert.deepEqual(etat.autres[0].retrouveDansLeCV, ['nouveau repère']);
+  assert.ok(etat.intitules.some((e) => e.id === perso.id));
+  assert.ok(etat.intitules.some((e) => e.id === avecLettre.id));
+  assert.notEqual(etat.autres[1].id, ignore.id);
+  assert.equal(new Set(m.ucpmToutesEntrees(etat).map((e) => e.id)).size, m.ucpmToutesEntrees(etat).length);
+});
+
+test('nouvelle réponse avant la page 2 : rien à compléter', () => {
+  const etat = { intitules: null, autres: null };
+  m.ucpmCompleterListes(etat, reponse.valeurs);
+  assert.equal(etat.intitules, null);
+});

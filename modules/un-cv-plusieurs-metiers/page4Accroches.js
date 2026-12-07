@@ -19,6 +19,10 @@ function _ucpmP4Entrees(etat) { return ucpmEntreesPourAccroches(etat); }
 function _ucpmConfigPassageAccroches(etat) {
   var entrees = _ucpmP4Entrees(etat);
   return {
+    dejaRecu: etat.accroches ? {
+      suite: 'Vos phrases actuelles sont gardées tant que la nouvelle réponse n’est pas arrivée. Celles que vous avez choisies ou écrites sur vos CV restent.',
+      garder: function () { etat.p4Vue = 'recu'; ucpmRendrePage(); }
+    } : null,
     idSuffixe: 'UcpmAccroches',
     etapes: UCPM_ETAPES_CHOIX_ACCROCHES,
     texteConfidentialite: 'Seul le profil de votre CV de référence et la liste de vos métiers sont envoyés : votre nom, votre téléphone et votre adresse ne partent pas.',
@@ -46,9 +50,12 @@ function _ucpmConfigPassageAccroches(etat) {
     importer: function (texte) {
       var r = ucpmLireReponseAccroches(texte, entrees.map(function (e) { return e.id; }));
       if (r.succes) {
-        etat.accroches = r.accroches;
-        etat.accrochesManquantes = r.manquants;
-        etat.accrochesSig = ucpmSignaturesAccroches(etat, ucpmConstruireProfilValide(ucpmDossierVrai()));
+        etat.accroches = Object.assign({}, etat.accroches, r.accroches);   // un métier oublié par la nouvelle réponse garde ses phrases d'avant
+        etat.accrochesManquantes = r.manquants.filter(function (id) { return !etat.accroches[id]; });
+        var sigs = ucpmSignaturesAccroches(etat, ucpmConstruireProfilValide(ucpmDossierVrai()));
+        var gardees = etat.accrochesSig || {};
+        r.manquants.forEach(function (id) { if (gardees[id]) { sigs[id] = gardees[id]; } });
+        etat.accrochesSig = sigs;
         if (typeof trackEvenement === 'function') { trackEvenement('ucpm_accroches_lues', { metiers: Object.keys(r.accroches).length, manquants: r.manquants.length }); }
       }
       return r;
@@ -89,10 +96,7 @@ ucpmEnregistrerPage(4, {
       var refaire = document.getElementById('btnUcpmRefaireAccroches');
       if (refaire) {
         refaire.addEventListener('click', function () {
-          var faire = function () { etat.p4Vue = 'passage'; ucpmPassageReinitialiser(etat, 'accroches'); ucpmRendrePage(); };
-          if (typeof confirmerAction === 'function') {
-            confirmerAction('Refaire la demande ?', 'Les phrases déjà reçues seront remplacées par la nouvelle réponse de l’assistant. Les phrases que vous avez choisies ou écrites à la page suivante seront à vérifier.', 'Refaire la demande', 'btn-primary', faire);
-          } else { faire(); }
+          etat.p4Vue = 'passage'; ucpmPassageReinitialiser(etat, 'accroches'); ucpmRendrePage();   // rien n'est effacé : pas de fenêtre à confirmer
         });
       }
       return;
@@ -100,9 +104,9 @@ ucpmEnregistrerPage(4, {
     ucpmPassageCabler(etat, 'accroches', _ucpmConfigPassageAccroches(etat));
     ucpmCablerStyleEcriture('cv', ucpmRendrePage);
   },
-  peutContinuer: function (etat) { return !!etat.accroches && etat.p4Vue !== 'passage'; },
+  peutContinuer: function (etat) { return !!etat.accroches && (etat.p4Vue !== 'passage' || ucpmPassageVue(etat, 'accroches') === 'choix'); },
   raisonBlocage: function () { return 'Demandez les phrases d’accroche à l’assistant et collez sa réponse pour continuer.'; },
-  continuer: function () { ucpmAllerPage(5); },
+  continuer: function (etat) { etat.p4Vue = 'recu'; ucpmPassageReinitialiser(etat, 'accroches'); ucpmAllerPage(5); },
   // « Retour » : recule d'une vue du passage ; au début, revient à la page 3 (CV de référence, vue de l'éditeur).
   retour: function (etat) {
     if (etat.p4Vue === 'passage' && ucpmPassageRetour(etat, 'accroches')) { return true; }

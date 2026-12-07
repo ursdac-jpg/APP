@@ -1,5 +1,12 @@
 [
  {
+  "id": "budget-rsa-prime-activite-reprise-emploi",
+  "rayon": "budget",
+  "titre": "Je suis au RSA et je reprends un emploi : que se passe-t-il pour mes droits ?",
+  "date": "2026-12-07",
+  "ajoutee": ""
+ },
+ {
   "id": "emploi-territoires-zero-chomeur-longue-duree",
   "rayon": "emploi",
   "titre": "Territoires zéro chômeur de longue durée : un CDI près de chez vous quand la recherche d'emploi dure depuis longtemps",
@@ -12,6 +19,13 @@
   "titre": "Passer un titre professionnel avec un handicap : un nouveau guide pour adapter l'examen à partir de 2027",
   "date": "2026-12-07",
   "ajoutee": "2026-12-07"
+ },
+ {
+  "id": "logement-aides-au-logement-caf",
+  "rayon": "logement",
+  "titre": "Les aides au logement de la CAF (APL, ALF, ALS) : qui y a droit ?",
+  "date": "2026-12-07",
+  "ajoutee": ""
  },
  {
   "id": "former-passeport-de-prevention-formations-securite",
@@ -54,13 +68,6 @@
   "titre": "Une « aide exceptionnelle » vue sur les réseaux sociaux : comment savoir si elle existe vraiment",
   "date": "2026-11-27",
   "ajoutee": "2026-11-16"
- },
- {
-  "id": "budget-rsa-prime-activite-reprise-emploi",
-  "rayon": "budget",
-  "titre": "Je suis au RSA et je reprends un emploi : que se passe-t-il pour mes droits ?",
-  "date": "2026-11-27",
-  "ajoutee": ""
  },
  {
   "id": "creer-se-faire-accompagner",
@@ -402,13 +409,6 @@
   "id": "etranger-titre-de-sejour-et-travail",
   "rayon": "etranger",
   "titre": "Mon titre de séjour me permet-il de travailler ?",
-  "date": "2026-11-09",
-  "ajoutee": ""
- },
- {
-  "id": "logement-aides-au-logement-caf",
-  "rayon": "logement",
-  "titre": "Les aides au logement de la CAF (APL, ALF, ALS) : qui y a droit ?",
   "date": "2026-11-09",
   "ajoutee": ""
  },

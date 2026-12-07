@@ -66,6 +66,14 @@ function ucpmRouteEtape(i) {
   return 'js:ucpmAllerPage(' + page + ')';
 }
 
+// Marque « ! » de la barre d'étapes : une réponse de cette page date d'avant une modification (consigne 728). Les blocs de la page disent quoi.
+function ucpmEtapeARevoir(etat, page) {
+  if (page === 1) { return typeof ucpmP1Situation === 'function' && ucpmP1Situation(etat) === 'perimee'; }
+  if (page === 4 && etat.accroches) { return ucpmAccrochesPerimees(etat, ucpmConstruireProfilValide(ucpmDossierVrai())).perimees.length > 0; }
+  if (page === 6 && etat.lettres) { return _ucpmP6Perimees(etat).length > 0; }
+  return false;
+}
+
 // « Retour » de la barre du bas : revient à la page d'avant sans rien supprimer ; depuis la page 1, à la présentation (mode normal,
 // dont le propre « Retour » ramène à la carte d'accueil). Règle des pages devenues périmées : voir le lot « cohérence de parcours ».
 function ucpmBarreRetour() {
@@ -194,7 +202,7 @@ function ucpmRendrePage() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu un-cv-plusieurs-metiers-parcours">' +
-    barreEtapesModule(UCPM_NAV_ETAPES, n - 1, { routeParIndex: ucpmRouteEtape }) +
+    barreEtapesModule(UCPM_NAV_ETAPES, n - 1, { routeParIndex: ucpmRouteEtape, aRevoir: function (i) { return ucpmEtapeARevoir(etat, i + 1); } }) +
     htmlBandeRepriseModule(boutonRevoir, encart) +
     htmlTitreEtapeModule('bi-files', 'Un CV, plusieurs métiers', titre) +
     '<div id="contenuPageUcpm">' + corps + '</div>' +

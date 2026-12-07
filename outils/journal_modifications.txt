@@ -5836,3 +5836,8 @@
 2026-12-07 10:47 | lieux | agir-abcd-perigueux-24 | modifiée
 2026-12-07 10:47 | lieux | ecti-dordogne-perigueux-24 | modifiée
 2026-12-07 10:47 | employeurs | spar | modifiée
+2026-12-07 10:56 | liens | caf-impayes-de-loyer-2027 | ajoutée
+2026-12-07 10:56 | liens | legifrance-decret-2026-84-impayes-logement | ajoutée
+2026-12-07 10:56 | liens | legifrance-decret-2026-1129-rsa-mutuelle | ajoutée
+2026-12-07 10:56 | cadre | logement-aides-au-logement-caf | modifiée | Ajout des nouvelles règles en cas de loyer impayé, à partir du 1er janvier 2027.
+2026-12-07 10:56 | cadre | budget-rsa-prime-activite-reprise-emploi | modifiée | Ajout : à partir des revenus de janvier 2027, la part de l'employeur pour la mutuelle et la prévoyance compte dans les revenus.

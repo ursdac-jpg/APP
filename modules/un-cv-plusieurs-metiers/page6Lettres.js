@@ -95,6 +95,10 @@ function _ucpmP6SectionRecommandation() {
 function _ucpmConfigPassageLettres(etat) {
   var entrees = _ucpmP6Choisies(etat);
   return {
+    dejaRecu: etat.lettres ? {
+      suite: 'Vos lettres actuelles sont gardées tant que la nouvelle réponse n’est pas arrivée. Ensuite, « Revenir à la lettre d’avant » vous rend celle qui a été remplacée.',
+      garder: function () { etat.p6Vue = 'lecture'; ucpmRendrePage(); }
+    } : null,
     idSuffixe: 'UcpmLettres',
     etapes: UCPM_ETAPES_CHOIX_LETTRES,
     texteConfidentialite: 'Seul le profil de votre CV de référence et les informations de chaque CV choisi sont envoyés : votre nom, votre téléphone et votre adresse ne partent pas.',
@@ -118,6 +122,14 @@ function _ucpmConfigPassageLettres(etat) {
       var r = ucpmLireReponseLettres(texte, entrees.map(function (e) { return e.id; }));
       if (r.succes) {
         var pretes = ucpmPreparerLettresRecues(r.lettres, entrees, _ucpmP6NomSignature());
+        // La lettre remplacée reste disponible (« Revenir à la lettre d'avant ») ; une lettre non retouchée ne chasse jamais celle qui y est déjà.
+        etat.lettresAvant = etat.lettresAvant || {};
+        Object.keys(pretes).forEach(function (id) {
+          var actuelle = (etat.lettres && etat.lettres[id]) || '';
+          if (!pretes[id] || !String(actuelle).trim() || actuelle === pretes[id]) { return; }
+          if (actuelle === (etat.lettresOrigine && etat.lettresOrigine[id]) && etat.lettresAvant[id]) { return; }
+          etat.lettresAvant[id] = actuelle;
+        });
         etat.lettres = ucpmFusionnerLettres(etat.lettres, pretes);
         etat.lettresOrigine = ucpmFusionnerLettres(etat.lettresOrigine, pretes);
         etat.lettresManquantes = r.manquants;
@@ -408,19 +420,13 @@ function _ucpmP6CablerLecture(etat) {
   if (perimees) {
     perimees.addEventListener('click', function () {
       var ids = _ucpmP6Perimees(etat).map(function (e) { return e.id; });
-      var faire = function () { etat.lettresIds = ids.length === ucpmEntreesCochees(etat).length ? null : ids; etat.p6Vue = 'passage'; ucpmPassageReinitialiser(etat, 'lettres'); ucpmRendrePage(); };
-      if (typeof confirmerAction === 'function') {
-        confirmerAction('Refaire la demande ?', 'L’assistant réécrira ' + (ids.length > 1 ? 'ces lettres' : 'cette lettre') + ' avec ce que vous avez changé. Vos modifications ' + (ids.length > 1 ? 'de ces lettres' : 'de cette lettre') + ' seront remplacées au collage ; les autres lettres ne changent pas.', 'Refaire la demande', 'btn-primary', faire);
-      } else { faire(); }
+      etat.lettresIds = ids.length === ucpmEntreesCochees(etat).length ? null : ids; etat.p6Vue = 'passage'; ucpmPassageReinitialiser(etat, 'lettres'); ucpmRendrePage();   // rien n'est effacé
     });
   }
   var refaire = document.getElementById('btnUcpmRefaireLettres');
   if (refaire) {
     refaire.addEventListener('click', function () {
-      var faire = function () { etat.p6Vue = 'passage'; ucpmPassageReinitialiser(etat, 'lettres'); ucpmRendrePage(); };
-      if (typeof confirmerAction === 'function') {
-        confirmerAction('Refaire la demande ?', 'Au prochain collage, les lettres des CV choisis seront remplacées par celles de l’assistant, y compris vos modifications. Les lettres des CV que vous décochez ne changent pas.', 'Refaire la demande', 'btn-primary', faire);
-      } else { faire(); }
+      etat.p6Vue = 'passage'; ucpmPassageReinitialiser(etat, 'lettres'); ucpmRendrePage();   // rien n'est effacé : pas de fenêtre à confirmer
     });
   }
 }
@@ -569,18 +575,26 @@ ucpmEnregistrerPage(6, {
     if (ucpmPassageVue(etat, 'lettres') === 'choix') { _ucpmP6CablerChoixCv(etat); ucpmCablerStyleEcriture('lettre', ucpmRendrePage); if (typeof _coLettreBrancherAppuis === 'function') { _coLettreBrancherAppuis(ucpmRendrePage); } }
   },
   libelleContinuer: 'Terminer &#8594;',
-  peutContinuer: function (etat) { return !!etat.lettres && etat.p6Vue === 'lecture' && _ucpmP6LettresExistantes(etat).length > 0; },
+  // Lettres déjà reçues : « Terminer » reste ouvert aussi sur le choix de l'assistant d'une nouvelle demande (consigne 728).
+  peutContinuer: function (etat) {
+    if (!etat.lettres || !_ucpmP6LettresExistantes(etat).length) { return false; }
+    if (etat.p6Vue === 'lecture') { return true; }
+    return ucpmPassageVue(etat, etat.p6Vue === 'retravail' ? 'retravail' : 'lettres') === 'choix';
+  },
   raisonBlocage: function (etat) {
     if (_ucpmP6EnRetravail(etat)) { return 'Terminez ou quittez le passage « Retravailler » (bouton « Retour ») pour continuer.'; }
     if (etat.lettres && etat.p6Vue === 'lecture') { return 'Écrivez au moins une lettre, ou refaites la demande à l’assistant, pour continuer.'; }
     return 'Demandez vos lettres à l’assistant et collez sa réponse pour continuer.';
   },
-  continuer: function () { ucpmAllerPage(7); },
+  continuer: function (etat) {
+    if (etat.p6Vue !== 'lecture') { ucpmPassageReinitialiser(etat, etat.p6Vue === 'retravail' ? 'retravail' : 'lettres'); etat.p6Vue = 'lecture'; }
+    ucpmAllerPage(7);
+  },
   // « Retour » : recule d'une vue du passage ; depuis la lecture, ou au début du passage, revient à la page 5 sans rien supprimer.
   retour: function (etat) {
     if (_ucpmP6EnRetravail(etat)) {
       if (ucpmPassageRetour(etat, 'retravail')) { return true; }
-      etat.p6Vue = 'lecture'; etat.retravail = null; ucpmRendrePage(); return true;
+      etat.p6Vue = 'lecture'; ucpmRendrePage(); return true;   // les remarques écrites sont gardées pour la prochaine fois
     }
     if (etat.p6Vue === 'passage' && ucpmPassageRetour(etat, 'lettres')) { return true; }
     if (etat.p6Vue === 'passage' && etat.lettres) { etat.p6Vue = 'lecture'; ucpmRendrePage(); return true; }

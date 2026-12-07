@@ -42,6 +42,8 @@ function ucpmEtatInitial() {
     p1Vue: 'depot',      // page 1 : 'depot' (déposer, puis demander) ou 'passage' (choisir l'assistant, coller la réponse)
     passages: {},        // état des passages avec l'assistant, par clé (voir passageAssistant.js)
     reponseMetiers: null,// lecture de la réponse « métiers » (page 1)
+    metiersEmpreinteEnvoi: '',   // page 1 : empreinte du CV envoyé à l'assistant (consigne 728)
+    metiersEmpreinte: '',        // page 1 : empreinte du CV qui a donné la réponse gardée
     intitules: null,     // colonne de gauche de la page 2 (autres noms du même métier), construite à la première visite
     autres: null,        // colonne de droite de la page 2 (autres métiers)
     sexe: '',            // 'f', 'm' ou '' : connu seulement quand la personne a choisi son identité (page 3)

@@ -2311,7 +2311,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["prime pour l'activité", 'complément de salaire CAF', 'RSA activité'],
     corps: "La prime d'activité est un complément de revenu versé par la CAF ou la MSA aux personnes qui travaillent, salariées ou indépendantes, mais dont les revenus restent modestes. Elle vise à ce que reprendre ou garder un emploi peu rémunéré reste plus avantageux que de ne pas travailler. Son montant dépend des revenus d'activité et de la situation du foyer ; elle se demande puis se renouvelle en déclarant ses ressources à intervalle régulier. On peut estimer son droit avec le simulateur de la CAF ou en parler à un travailleur social.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-07',
       source: { nom: 'CAF', url: 'https://www.caf.fr' },
       lignes: [
         { libelle: 'Fréquence de la déclaration de ressources', valeur: 'tous les trois mois', categorie: 'duree', peutChanger: true }

@@ -117,6 +117,48 @@ function ucpmCreerListes(valeurs) {
   return { intitules: intitules, autres: autres };
 }
 
+// Une NOUVELLE réponse « métiers » complète les colonnes au lieu de les remplacer (consigne 728) : ce que la personne a coché, écrit, corrigé ou
+// rempli reste, avec son identifiant ; les propositions qu'elle n'avait pas touchées laissent la place aux nouvelles. Un identifiant déjà servi
+// n'est JAMAIS redonné : les phrases, lettres et préparations sont rangées sous lui et passeraient sinon à un autre métier.
+function ucpmCompleterListes(etat, valeurs) {
+  if (!etat || !etat.intitules || !etat.autres) { return; }   // la page 2 n'a pas encore été vue : elle sera construite à partir de la nouvelle réponse
+  var rangements = ['cvs', 'accroches', 'accrochesSig', 'lettres', 'lettresSig', 'lettresOrigine', 'lettresAvant', 'preparations', 'preparationsSig'];
+  var servis = {};
+  rangements.forEach(function (k) { Object.keys(etat[k] || {}).forEach(function (id) { servis[id] = true; }); });
+  var gardee = function (e) {
+    var o = e.objectif || {};
+    return e.coche || e.source !== 'assistant' || e.id === etat.refId || !!servis[e.id] ||
+      !!(o.employeur || o.nomRecruteur || o.posteOffre || o.texteOffre || o.metierVise);
+  };
+  var dernier = {};
+  ucpmToutesEntrees(etat).map(function (e) { return e.id; }).concat(Object.keys(servis), etat.refId || []).forEach(function (id) {
+    var n = parseInt(String(id).slice(1), 10), lettre = String(id).charAt(0);
+    if (n > (dernier[lettre] || 0)) { dernier[lettre] = n; }
+  });
+  var cle = function (t) { return _ucpmTexte(t).toLowerCase(); };
+  var memeNom = function (a, b) { return cle(a.masculin) === cle(b.masculin) || cle(a.feminin) === cle(b.feminin); };
+  var gauche = etat.intitules.filter(gardee), droite = etat.autres.filter(gardee);
+  var nouvelles = ucpmCreerListes(valeurs);
+  var ajouter = function (liste, colonne, lettre, portee) {
+    liste.forEach(function (x) {
+      var deja = gauche.concat(droite).filter(function (e) { return memeNom(e, x); })[0];
+      if (deja) {   // la description est rafraîchie, les choix de la personne ne bougent pas
+        if (deja.id.charAt(0) === lettre) { deja.retrouveDansLeCV = x.retrouveDansLeCV; if (lettre === 'd') { deja.aVerifier = x.aVerifier; } }
+        return;
+      }
+      dernier[lettre] = (dernier[lettre] || 0) + 1;
+      x.id = lettre + dernier[lettre];
+      var memo = (etat.objectifsPortee || {})[portee] || (etat.objectifsPortee || {}).tous;
+      if (memo) { x.objectif = ucpmNormaliserObjectif(memo); }
+      colonne.push(x);
+    });
+  };
+  ajouter(nouvelles.intitules, gauche, 'g', 'gauche');
+  ajouter(nouvelles.autres, droite, 'd', 'droite');
+  etat.intitules = gauche;
+  etat.autres = droite;
+}
+
 // Nom à afficher : la forme du sexe connu ; tant que l'identité est inconnue, les deux formes réunies (« Électricien / Électricienne d'entretien »).
 // sexe : 'f', 'm' ou '' (inconnu).
 function ucpmNomMetier(entree, sexe) {
@@ -351,7 +393,7 @@ if (typeof module !== 'undefined' && module.exports) {
     UCPM_OBJECTIF_POUR_OFFRES: UCPM_OBJECTIF_POUR_OFFRES,
     ucpmDemarche: ucpmDemarche, ucpmTitreDemarche: ucpmTitreDemarche, ucpmObjectifVide: ucpmObjectifVide, ucpmObjectifValide: ucpmObjectifValide,
     ucpmNormaliserObjectif: ucpmNormaliserObjectif, ucpmDetailsObjectif: ucpmDetailsObjectif, ucpmEtiquetteObjectif: ucpmEtiquetteObjectif,
-    ucpmCreerListes: ucpmCreerListes, ucpmNomMetier: ucpmNomMetier, ucpmToutesEntrees: ucpmToutesEntrees, ucpmEntreesCochees: ucpmEntreesCochees,
+    ucpmCreerListes: ucpmCreerListes, ucpmCompleterListes: ucpmCompleterListes, ucpmNomMetier: ucpmNomMetier, ucpmToutesEntrees: ucpmToutesEntrees, ucpmEntreesCochees: ucpmEntreesCochees,
     ucpmTrouverEntree: ucpmTrouverEntree, ucpmCompterCoches: ucpmCompterCoches, ucpmBasculerCoche: ucpmBasculerCoche,
     ucpmAjouterIntitule: ucpmAjouterIntitule, ucpmCorrigerIntitule: ucpmCorrigerIntitule, ucpmRetirerIntitule: ucpmRetirerIntitule,
     ucpmAppliquerObjectif: ucpmAppliquerObjectif, ucpmResumeColonne: ucpmResumeColonne, ucpmColonneSourceUnique: ucpmColonneSourceUnique, ucpmObjectifPrincipal: ucpmObjectifPrincipal, ucpmCochesSansObjectif: ucpmCochesSansObjectif, ucpmPeutCreerCV: ucpmPeutCreerCV,

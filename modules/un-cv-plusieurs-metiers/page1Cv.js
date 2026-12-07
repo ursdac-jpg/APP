@@ -34,9 +34,21 @@ function ucpmChargerPrompt(cle, fichier) {
   });
 }
 
+// Empreinte du CV envoyé : la réponse gardée date-t-elle d'avant un changement du CV ? (consigne 728)
+function _ucpmP1Empreinte(etat) {
+  return (typeof retourReponseEmpreinte === 'function') ? retourReponseEmpreinte([etat.texteCV]) : '';
+}
+function ucpmP1Situation(etat) {
+  return (typeof retourReponseSituation === 'function') ? retourReponseSituation(!!etat.reponseMetiers, etat.metiersEmpreinte, _ucpmP1Empreinte(etat)) : '';
+}
+
 // Configuration du premier passage (passageAssistant.js).
 function _ucpmConfigPassageMetiers(etat) {
   return {
+    dejaRecu: etat.reponseMetiers ? {
+      suite: 'Vos métiers actuels sont gardés. La nouvelle réponse ajoute ses propositions : ceux que vous avez cochés ou écrits restent.',
+      garder: function () { etat.p1Vue = 'depot'; ucpmRendrePage(); }
+    } : null,
     idSuffixe: 'UcpmMetiers',
     etapes: UCPM_ETAPES_CHOIX_METIERS,
     texteConfidentialite: 'Seul le texte de votre CV, une fois masqué, est envoyé : votre nom, votre téléphone et votre adresse ne partent pas.',
@@ -46,6 +58,7 @@ function _ucpmConfigPassageMetiers(etat) {
       '<ul class="mb-0" style="padding-left:1.25rem;"><li>Le texte de votre CV, <strong>relu et masqué</strong>.</li>' +
       '<li>La demande : résumer votre CV et proposer d’autres noms pour votre métier et d’autres métiers proches.</li></ul></div>',
     construireTexte: function () {
+      etat.metiersEmpreinteEnvoi = _ucpmP1Empreinte(etat);
       return ucpmChargerPrompt('ucpm-metiers', 'ucpm-metiers.md').then(function (modele) {
         return ucpmConstruirePromptMetiers(modele, { cv: etat.texteCV });
       });
@@ -56,9 +69,9 @@ function _ucpmConfigPassageMetiers(etat) {
     importer: function (texte) {
       var r = ucpmLireReponseMetiers(texte);
       if (r.succes) {
+        ucpmCompleterListes(etat, r.valeurs);   // les choix déjà faits à la page 2 restent
         etat.reponseMetiers = r.valeurs;
-        etat.intitules = null;   // les colonnes de la page 2 sont reconstruites à partir de cette nouvelle réponse
-        etat.autres = null;
+        etat.metiersEmpreinte = etat.metiersEmpreinteEnvoi || _ucpmP1Empreinte(etat);
         if (typeof trackEvenement === 'function') {
           trackEvenement('ucpm_metiers_lus', { intitules: r.valeurs.intitulesMemeMetier.length, metiers: r.valeurs.autresMetiers.length });
         }
@@ -85,23 +98,19 @@ function _ucpmDepotCfg(etat) {
     nomFait: etat.cvNom || '',
     texteFait: etat.texteCV || '',
     intro: etat.reponseMetiers
-      ? 'Si vous enregistrez un autre CV, les métiers proposés pour votre CV actuel seront effacés : vous les redemanderez pour le nouveau CV. Tant que vous n’enregistrez pas, votre CV actuel reste en place.'
+      ? 'Si vous enregistrez un autre CV, les métiers déjà reçus restent : vous pourrez en demander de nouveaux. Tant que vous n’enregistrez pas, votre CV actuel reste en place.'
       : '',
     rerender: ucpmRendrePage,
     onDocumentPrepare: function (res) {
       var valeur = res && (res.valeur != null ? res.valeur : res.texte);
       if (typeof valeur === 'string' && valeur.trim()) {
         var change = valeur !== etat.texteCV;
+        // La réponse déjà reçue reste ; elle sera seulement signalée comme datant d'avant ce changement.
+        if (change && etat.reponseMetiers && !etat.metiersEmpreinte) { etat.metiersEmpreinte = _ucpmP1Empreinte(etat); }
         etat.texteCV = valeur;
         etat.cvNom = (res && res.nomFichier) ? String(res.nomFichier) : '';
         etat.cvRelu = true;
-        // Un autre texte rend périmé ce qui venait de l'ancien : on repart du premier passage.
-        if (change) {
-          etat.reponseMetiers = null;
-          etat.intitules = null;
-          etat.autres = null;
-          ucpmPassageReinitialiser(etat, 'metiers');
-        }
+        if (change) { ucpmPassageReinitialiser(etat, 'metiers'); }
         if (typeof trackEvenement === 'function') { trackEvenement('ucpm_cv_depose'); }
       }
       ucpmRendrePage();
@@ -115,7 +124,8 @@ function _ucpmHtmlP1Depot(etat) {
   var pret = !!(etat.cvRelu && String(etat.texteCV || '').trim());
   var carte1 = (typeof htmlDepotCVEnPage === 'function') ? htmlDepotCVEnPage(_ucpmDepotCfg(etat)) : '';
   var recu = !!etat.reponseMetiers;
-  var carte2 =
+  var situation = ucpmP1Situation(etat);
+  var carte2 = (situation === 'perimee' ? htmlRetourReponseDemande({ situation: 'perimee', quoi: 'votre CV' }) : '') +
     '<p>L’assistant lit votre CV masqué. Il vous propose d’autres noms pour votre métier, et d’autres métiers qui utilisent les mêmes compétences. Vous choisirez ensuite : il ne décide rien à votre place.</p>' +
     (recu
       ? '<p class="mb-2"><strong>&#9989; Les métiers sont reçus.</strong> Cliquez sur « Continuer » en bas de page, ou refaites la demande.</p>' +
@@ -138,10 +148,7 @@ ucpmEnregistrerPage(1, {
     var refaire = document.getElementById('btnUcpmRefaireMetiers');
     if (refaire) {
       refaire.addEventListener('click', function () {
-        var faire = function () { etat.reponseMetiers = null; etat.intitules = null; etat.autres = null; etat.p1Vue = 'passage'; ucpmPassageReinitialiser(etat, 'metiers'); ucpmRendrePage(); };
-        if (typeof confirmerAction === 'function') {
-          confirmerAction('Refaire la demande ?', 'Les métiers déjà reçus seront remplacés par la nouvelle réponse de l’assistant. Vos choix des pages suivantes seront à vérifier.', 'Refaire la demande', 'btn-primary', faire);
-        } else { faire(); }
+        etat.p1Vue = 'passage'; ucpmPassageReinitialiser(etat, 'metiers'); ucpmRendrePage();   // rien n'est effacé : pas de fenêtre à confirmer
       });
     }
   },
@@ -154,13 +161,17 @@ ucpmEnregistrerPage(1, {
     return true;
   },
   // « Continuer » de la barre du bas : CV prêt et métiers pas encore reçus = envoyer le CV à l'assistant (ouvre le passage) ; métiers reçus = page 2. « Refaire la demande » reste dans la page.
-  peutContinuer: function (etat) { return etat.p1Vue === 'depot' && (!!etat.reponseMetiers || !!(etat.cvRelu && String(etat.texteCV || '').trim())); },
+  // Métiers déjà reçus : « Continuer » reste ouvert même pendant une nouvelle demande (consigne 728).
+  peutContinuer: function (etat) {
+    if (etat.p1Vue === 'passage') { return !!etat.reponseMetiers && ucpmPassageVue(etat, 'metiers') === 'choix'; }
+    return !!etat.reponseMetiers || !!(etat.cvRelu && String(etat.texteCV || '').trim());
+  },
   raisonBlocage: function (etat) {
     if (!(etat.cvRelu && String(etat.texteCV || '').trim())) { return 'Déposez votre CV pour continuer.'; }
     return 'Demandez les métiers à l’assistant et collez sa réponse pour continuer.';
   },
   continuer: function (etat) {
-    if (etat.reponseMetiers) { ucpmAllerPage(2); return; }
+    if (etat.reponseMetiers) { etat.p1Vue = 'depot'; ucpmPassageReinitialiser(etat, 'metiers'); ucpmAllerPage(2); return; }
     etat.p1Vue = 'passage'; ucpmPassageReinitialiser(etat, 'metiers'); ucpmRendrePage();
   }
 });

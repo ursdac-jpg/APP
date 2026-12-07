@@ -101,14 +101,23 @@ function ucpmPassageRetour(etat, cle, rerendre) {
   return false;
 }
 
+// Une réponse est déjà là et la personne en demande une autre (consigne 728) : config.dejaRecu = { suite : ce que fera la nouvelle réponse,
+// garder : function () revient à ce qui est reçu, sans rien changer }.
+function _ucpmPassageHtmlDejaRecu(config) {
+  if (!config.dejaRecu || typeof htmlRetourReponseDemande !== 'function') { return ''; }
+  return htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true, suite: config.dejaRecu.suite });
+}
+
 function ucpmPassageRendre(etat, cle, config) {
   var vue = ucpmPassageVue(etat, cle);
-  if (vue === 'coller') { return _ucpmPassageHtmlColler(config); }
-  return _ucpmPassageHtmlChoix(config);
+  return _ucpmPassageHtmlDejaRecu(config) + (vue === 'coller' ? _ucpmPassageHtmlColler(config) : _ucpmPassageHtmlChoix(config));
 }
 
 function ucpmPassageCabler(etat, cle, config) {
   var vue = ucpmPassageVue(etat, cle);
+  if (config.dejaRecu && typeof brancherRetourReponse === 'function') {
+    brancherRetourReponse({ garder: function () { ucpmPassageReinitialiser(etat, cle); config.dejaRecu.garder(); } });
+  }
   if (vue === 'coller') { _ucpmPassageCablerColler(etat, cle, config); return; }
   _ucpmPassageCablerChoix(etat, cle, config);
 }
