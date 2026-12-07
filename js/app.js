@@ -27124,22 +27124,137 @@ function bilanIndexEtapeCourante(diagnostic) {
 function bilanBarreEtapes(diagnostic) {
   if (!diagnostic && typeof bilanObtenirDiagnostic === 'function') { diagnostic = bilanObtenirDiagnostic(); }
   var idx = bilanIndexEtapeCourante(diagnostic);
-  return barreEtapesModule(BILAN_ETAPES_BARRE, idx, { routeParIndex: _bilanRouteEtape });
+  return barreEtapesModule(BILAN_ETAPES_BARRE, idx, { routeParIndex: _bilanRouteEtape, aRevoir: function (i) { return i === 2 && _bilanSituationReponse() === 'perimee'; } });
 }
 
 // Barre d'étapes cliquable (consigne 725) : seulement les retours qui ne peuvent rien effacer. Après une analyse, « Préparer » et « Assistant »
 // restent fermés : redemander une analyse efface aujourd'hui l'ancienne avant l'arrivée de la nouvelle (consigne 728, décision à prendre).
 function _bilanRouteEtape(i) {
   var diagnostic = bilanObtenirDiagnostic();
+  var gardee = bilanObtenirAnalysePrecedente();
   if (!diagnostic || diagnostic.statut !== 'complete') {
     if (!bilanObtenirCandidature()) { return null; }
     if (i === 0) { return 'js:_bilanBarreVersPreparer()'; }
+    if (i === 2 && gardee) { return 'js:_bilanReprendreAnalyse()'; }
     return (i === 1 && _etatBilan.preparer) ? 'js:_bilanBarreContinuer()' : null;
   }
+  // Une nouvelle analyse attend d'être choisie : pas de retour en arrière avant ce choix.
+  if (i < 2) { return gardee ? null : 'js:_bilanRevenirAvantAnalyse(' + i + ')'; }
   if (i === 2) { return (_etatBilan.correction || _etatBilan.assistance) ? 'js:bilanRetournerChoixMode()' : null; }
   var origine = _etatBilan.correction && _etatBilan.correction.mode === 'cloture' && _etatBilan.correction.modeOrigine;
   return (i === 3 && (origine === 'libre' || origine === 'copier')) ? 'js:_bilanBarreRouvrirCorrection()' : null;
 }
+
+// ---------- Retour après une analyse (consigne 728, brique modules/retour-reponse/) ----------
+// L'analyse reçue est gardée de côté (core/diagnosticStore.js) jusqu'à l'arrivée de la nouvelle.
+var _bilanNouvelleDemande = false;
+
+// Ce que la personne peut modifier avant de demander une analyse. Les valeurs déduites du dossier par l'application
+// (nombre d'expériences) n'y sont pas : elles changent sans qu'elle ait rien modifié.
+function _bilanEmpreinte(c) {
+  c = c || {};
+  return retourReponseEmpreinte([c.cv, c.metierVise, c.metierViseEstDomaine, c.offreEmploi, c.entrepriseCiblee, c.siteEntreprise,
+    c.typeStructure, c.typeStructureAutre, c.objectif, c.disponibilites, c.lettreMotivation, c.preparationEntretien, c.elementsCoherenceTransversale
+  ].map(function (v) { return (v && typeof v === 'object') ? JSON.stringify(v) : v; }));
+}
+
+// '' | 'la' | 'perimee' : voir retourReponseSituation().
+function _bilanSituationReponse() {
+  var diagnostic = bilanObtenirDiagnostic();
+  if (diagnostic && diagnostic.statut === 'complete') { return bilanObtenirSaisieNonAnalysee() ? 'perimee' : ''; }
+  var gardee = bilanObtenirAnalysePrecedente();
+  if (!gardee) { return ''; }
+  return retourReponseSituation(true, _bilanEmpreinte(gardee.candidature), _bilanEmpreinte(bilanObtenirCandidature()));
+}
+
+function _bilanCopie(objet) { return JSON.parse(JSON.stringify(objet || {})); }
+
+function _bilanFermerEcransDeTravail() {
+  _etatBilan.correction = null;
+  _etatBilan.assistance = null;
+  _etatBilan.organisation = null;
+  _etatBilan.titreAccroche = null;
+  _etatBilan.preparer = null;
+  _etatBilan.preparerRetour = null;
+  _bilanNouvelleDemande = false;
+}
+
+function _bilanMettreAnalyseDeCote() {
+  bilanMettreDeCoteAnalyse({
+    statuts: _bilanCopie(_bilanStatutsCorrection),
+    propositions: _bilanCopie(_bilanPropositionsParRecommandation),
+    avancement: _bilanCopie(dossier.bilanAvancementCorrection),
+    instantane: dossier.bilanInstantaneAvantCorrections || null,
+    ageDetecte: !!dossier.bilanAgeDetecteDansCV
+  });
+  _bilanStatutsCorrection = {};
+  _bilanPropositionsParRecommandation = {};
+  dossier.bilanAvancementCorrection = {};
+  _bilanFermerEcransDeTravail();
+}
+
+function _bilanRevenirAvantAnalyse(etape) {
+  _bilanMettreAnalyseDeCote();
+  if (etape === 0) { bilanRetour('choix-ia'); return; }
+  pageBilanCandidature();
+}
+
+// Remet l'analyse gardée, sans réafficher (aussi utilisée par le retour du navigateur).
+function _bilanRemettreAnalyseGardee() {
+  var gardee = bilanObtenirAnalysePrecedente();
+  if (!gardee) { return; }
+  var courante = bilanObtenirCandidature();
+  // Un CV redéposé et déjà relu sur « Préparer » n'est pas perdu, même sans avoir cliqué « Continuer ».
+  var preparer = _etatBilan.preparer;
+  if (courante && preparer && preparer.relectureFaite && preparer.cvTexte && preparer.cvTexte !== courante.cv) {
+    courante = Object.assign({}, courante, { cv: preparer.cvTexte });
+    bilanMettreAJourCvCandidature(preparer.cvTexte);
+  }
+  var c = bilanReprendreAnalysePrecedente(!!courante && _bilanEmpreinte(courante) !== _bilanEmpreinte(gardee.candidature)) || {};
+  _bilanStatutsCorrection = c.statuts || {};
+  _bilanPropositionsParRecommandation = c.propositions || {};
+  dossier.bilanAvancementCorrection = c.avancement || {};
+  if (c.instantane) { dossier.bilanInstantaneAvantCorrections = c.instantane; }
+  if (c.ageDetecte !== undefined) { dossier.bilanAgeDetecteDansCV = c.ageDetecte; }
+  if (_intervalleDecompteIA) { clearInterval(_intervalleDecompteIA); _intervalleDecompteIA = null; }
+  _etatTransitionIA = null;
+  _bilanFermerEcransDeTravail();
+}
+
+function _bilanReprendreAnalyse() {
+  _bilanRemettreAnalyseGardee();
+  pageBilanCandidature();
+}
+
+function _bilanNouvelleAnalyse() {
+  if (bilanObtenirDiagnostic()) { _bilanRevenirAvantAnalyse(1); }
+  _bilanNouvelleDemande = true;
+  pageBilanCandidature();
+}
+
+// Combien de points de cette analyse la personne avait traités.
+function _bilanPointsTraites(complements) {
+  var avancement = (complements && complements.avancement) || {};
+  return Object.keys(avancement).filter(function (id) {
+    return avancement[id] === 'corrigee' || avancement[id] === 'copiee';
+  }).length;
+}
+
+// Le bloc affiché en haut de la page, selon l'écran.
+function _bilanHtmlRetourReponse(diagnostic) {
+  var gardee = bilanObtenirAnalysePrecedente();
+  if (diagnostic && diagnostic.statut === 'complete') {
+    if (_etatBilan.correction || _etatBilan.assistance || _etatBilan.organisation || _etatBilan.titreAccroche) { return ''; }
+    if (gardee) { return htmlRetourReponseArrivee({ traites: _bilanPointsTraites(gardee.complements) }); }
+    return htmlRetourReponseResultat(_bilanSituationReponse());
+  }
+  if (!gardee) { return ''; }
+  if (!diagnostic && !_etatBilan.preparer) {
+    return htmlRetourReponseDemande({ situation: _bilanSituationReponse(), nouvelleDemande: _bilanNouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' });
+  }
+  return htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true });
+}
+
 function _bilanBarreVersPreparer() {
   // Aucune réponse encore : la demande en attente est simplement abandonnée.
   if (bilanObtenirDiagnostic()) { bilanAbandonnerDiagnostic(); }
@@ -27513,6 +27628,10 @@ function _bilanSynchroniserHistorique(diagnostic) {
 // pour les ecrans SANS reglage (presentation, « Choisir mon assistant », « Coller la reponse ») qui se deduisent d'elle. L'ecran « Preparer » reste valable apres
 // le depot du CV (comme le « Retour » de « Choisir mon assistant »).
 function _bilanRestaurerHistorique(instantane) {
+  if (instantane.statut === 'complete' && bilanObtenirAnalysePrecedente()) {
+    var courant = bilanObtenirDiagnostic();
+    if (!courant || courant.statut !== 'complete') { _bilanRemettreAnalyseGardee(); }
+  }
   var diagnostic = bilanObtenirDiagnostic();
   var statutActuel = diagnostic ? (diagnostic.statut || 'sans-statut') : 'sans-diagnostic';
   var candidatureActuelle = _bilanIdentiteDonnees(diagnostic).split('|')[1] === 'candidature';
@@ -27551,6 +27670,10 @@ function pageBilanCandidature() {
       if (id === '_texteAction') { return; }
       if (!(id in _bilanStatutsCorrection)) { _bilanStatutsCorrection[id] = dossier.bilanAvancementCorrection[id]; }
     });
+  }
+  // Ouvrir une correction sur la nouvelle analyse, c'est l'avoir choisie (consigne 728).
+  if (diagnostic && diagnostic.statut === 'complete' && (_etatBilan.correction || _etatBilan.assistance || _etatBilan.titreAccroche)) {
+    bilanOublierAnalysePrecedente();
   }
   // TACHE (chantier "continuite Diagnostic -> Correction", brique 3) :
   // le mode correction guidee n'est jamais une route a part (jamais dans
@@ -27611,7 +27734,7 @@ function pageBilanCandidature() {
   // masquait deja lui-meme sur l'intro (voir sa propre garde), seule la
   // barre d'etapes avait ete oubliee ici.
   html = html.replace(/<div class="page-catalogue-contenu[^"]*">/, function (m) {
-    return m + (estEcranIntro ? '' : bilanBarreEtapes(diagnostic)) + bilanBoutonRevoirPresentation(diagnostic);
+    return m + (estEcranIntro ? '' : bilanBarreEtapes(diagnostic)) + bilanBoutonRevoirPresentation(diagnostic) + (estEcranIntro ? '' : _bilanHtmlRetourReponse(diagnostic));
   });
   app.innerHTML = html;
   // La fleche « Precedent » du navigateur retrouve cet ecran (brique B.24, voir _bilanSynchroniserHistorique).
@@ -28100,10 +28223,12 @@ function wireChoixAssistantBilanEtapes(attrEtape, idDetail) {
 }
 
 function htmlBilanEtapeChoixIA() {
+  var gardee = bilanObtenirAnalysePrecedente();
+  var masques = !!gardee && retourReponseMasqueLesAssistants({ situation: _bilanSituationReponse(), nouvelleDemande: _bilanNouvelleDemande });
   return '<div class="page-catalogue-contenu">' +
     '<div class="text-center"><h1><i class="bi bi-graph-up"></i> Analyser ma candidature</h1>' +
     '<p class="sousTitre">Une analyse de votre candidature (CV et métier visé) par un assistant de votre choix.</p></div>' +
-    '<div class="cv-section bilan-etape-choix-ia">' +
+    (masques ? '' : '<div class="cv-section bilan-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
     '<p class="text-muted small mb-1">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet : <strong>cette page reste ouverte</strong>, vous n’avez rien à taper.</p>' +
     htmlChoixAssistantBilanCorps({
@@ -28112,8 +28237,10 @@ function htmlBilanEtapeChoixIA() {
       etapes: ETAPES_DETAIL_CHOIX_IA,
       texteConfidentialite: 'Rien n’est envoyé avant que vous ayez relu et validé votre CV.'
     }) +
-    '</div></div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: "bilanRetour('choix-ia')" }) + '</div>';
+    '</div>') + '</div>' +
+    // « Continuer » reste ouvert tant qu'une analyse est gardée.
+    '<div class="barre-navigation-fixe">' + barreNavigation('cv', gardee ? 'bilan' : null, gardee ? 'Continuer' : null,
+      { onclickPrecedent: "bilanRetour('choix-ia')", onclickSuivant: gardee ? '_bilanReprendreAnalyse()' : null }) + '</div>';
 }
 
 // TACHE (integration module Bilan de candidature) : banniere decompte/
@@ -30544,7 +30671,7 @@ function htmlBilanCorrectionCloture(diagnostic) {
     // (voir maquette, ecran de fin) -- dire clairement que l'analyse
     // repart du CV CORRIGE (pas l'original) et qu'elle sert aussi a
     // reperer les points qui restent ou les nouveaux points apparus.
-    message = 'Vous pouvez maintenant relancer une analyse complète sur votre CV corrigé (pas la version d’origine) : pour voir si les changements ont amélioré votre bilan, et repérer les points qui restent à travailler ou de nouveaux points apparus. Le rapport actuel sera remplacé par ce nouveau résultat.';
+    message = 'Vous pouvez maintenant relancer une analyse complète sur votre CV corrigé (pas la version d’origine) : pour voir si les changements ont amélioré votre bilan, et repérer les points qui restent à travailler ou de nouveaux points apparus. Votre rapport actuel est gardé tant que la nouvelle réponse n’est pas arrivée.';
     libelleCta = '&#128260; Analyser à nouveau mon CV';
   } else {
     titre = '&#128203; Vous avez récupéré ' + copiees + ' formulation(s).';
@@ -30558,7 +30685,7 @@ function htmlBilanCorrectionCloture(diagnostic) {
     // htmlBilanAgirChoixContenu()) -- message reformule sans y renvoyer,
     // meme avertissement de fond (l'application, pas le document personnel,
     // sert de base a une nouvelle analyse).
-    message = 'Ces formulations sont à recopier dans votre propre document. À noter : une nouvelle analyse repart du CV tel qu’il est <strong>ici, dans l’application</strong> - pensez d’abord à y mettre vos textes à jour pour qu’elle tienne compte de vos corrections. Le rapport actuel sera alors remplacé par le nouveau résultat.';
+    message = 'Ces formulations sont à recopier dans votre propre document. À noter : une nouvelle analyse repart du CV tel qu’il est <strong>ici, dans l’application</strong> - pensez d’abord à y mettre vos textes à jour pour qu’elle tienne compte de vos corrections. Votre rapport actuel est gardé tant que la nouvelle réponse n’est pas arrivée.';
     libelleCta = '&#128260; Analyser à nouveau mon CV';
   }
 
@@ -30767,7 +30894,7 @@ function brancherEvenementsCorrectionCloture(diagnostic) {
     btnCta.addEventListener('click', function () {
       confirmerAction(
         'Relancer une analyse ?',
-        'Votre CV, tel qu’il est actuellement dans l’application, sera envoyé à l’assistant pour un nouveau diagnostic complet, comme la première fois. Le rapport actuel sera remplacé par ce nouveau résultat.',
+        'Votre CV, tel qu’il est actuellement dans l’application, sera envoyé à l’assistant pour un nouveau diagnostic complet, comme la première fois. Votre rapport actuel est gardé tant que la nouvelle réponse n’est pas arrivée.',
         'Oui, analyser à nouveau', 'btn-primary',
         function () {
           // TACHE (chantier "ignorer un point du rapport", 2026-08-25,
@@ -30777,10 +30904,10 @@ function brancherEvenementsCorrectionCloture(diagnostic) {
           bilanOuvrirConfirmationPointsIgnores(diagnostic, function () {
             trackEvenement('bilan_relance_depuis_cloture');
             var pointsDejaConnus = bilanFormaterPointsDejaConnus(diagnostic);
+            _bilanMettreAnalyseDeCote();
             if (pointsDejaConnus) { bilanMettreAJourPointsDejaConnusCandidature(pointsDejaConnus); }
             bilanRecommencerDiagnostic();
-            _etatBilan.correction = null;
-            bilanViderCachesUI();
+            _bilanNouvelleDemande = true;
             pageBilanCandidature();
           });
         }
@@ -32801,6 +32928,12 @@ function bilanPreparerContinuer() {
 // dizaines d'ecouteurs specifiques CV/Lettre/Entretien cibleraient des
 // elements absents de ce DOM).
 function brancherEvenementsBilanCandidature(diagnostic) {
+  brancherRetourReponse({
+    nouvelle: _bilanNouvelleAnalyse,
+    garder: _bilanReprendreAnalyse,
+    ancienne: _bilanReprendreAnalyse,
+    prendre: function () { bilanOublierAnalysePrecedente(); pageBilanCandidature(); }
+  });
   // TACHE (D5c) : bouton permanent "Revoir la presentation" -- present sur
   // tous les ecrans de travail (helper bilanBoutonRevoirPresentation).
   // Cable AVANT le dispatch qui return : le bouton est absent des ecrans
@@ -32979,7 +33112,7 @@ function brancherEvenementsBilanCandidature(diagnostic) {
     },
     onContinuer: function (texte) { bilanImporterReponseDiagnostic(texte, controleurBilan); },
     onChangerAssistant: function () { bilanRetour('import-ia'); },
-    onEchecAction: function () { bilanEntrerPreparation(); }
+    onEchecAction: function () { _bilanBarreVersPreparer(); }
   });
 }
 
@@ -33033,6 +33166,10 @@ function bilanImporterReponseDiagnostic(texte, controleur) {
     _bilanPropositionsParRecommandation = {};
     if (typeof dossier !== 'undefined') { dossier.bilanAvancementCorrection = {}; }
     var sortieDiagnostic = bilanSoumettreReponseDiagnostic(texte);
+    // L'ancienne analyse n'est proposée à côté de la nouvelle que si des points y avaient été traités (consigne 728).
+    var analyseGardee = bilanObtenirAnalysePrecedente();
+    if (analyseGardee && !_bilanPointsTraites(analyseGardee.complements)) { bilanOublierAnalysePrecedente(); }
+    _bilanNouvelleDemande = false;
     // TACHE (chantier "revenir aux informations initiales", 2026-08-25,
     // DECISION DE DENIS -- comportement voulu pour les 2 populations,
     // CV importe ou construit entierement dans l'application) : photo

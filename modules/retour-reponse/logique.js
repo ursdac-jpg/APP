@@ -116,10 +116,16 @@ function htmlRetourReponseEchec() {
 
 // Une nouvelle réponse arrive alors que la personne avait travaillé sur l'ancienne : à elle de choisir.
 //  Cases cochées : o.nombre, o.unite : [singulier, pluriel], o.lieu. Document retouché : o.retouche (« votre lettre »).
+//  Analyse dont des points ont été traités : o.traites (nombre).
 function htmlRetourReponseArrivee(o) {
-  var explication = o.retouche
-    ? 'Vous aviez retouché ' + o.retouche + ' dans « Vos documents ». La nouvelle réponse la remplace : vos retouches seront perdues.'
-    : 'Vous aviez coché ' + o.nombre + ' ' + o.unite[o.nombre > 1 ? 1 : 0] + ' dans « ' + o.lieu + ' » avec l’ancienne réponse. La nouvelle réponse remplace la liste : vos coches seront à refaire.';
+  var explication;
+  if (o.traites) {
+    explication = 'Vous aviez déjà traité ' + o.traites + (o.traites > 1 ? ' points' : ' point') + ' de l’ancienne analyse. Avec la nouvelle, ce suivi repart de zéro. Les changements faits dans votre CV restent.';
+  } else if (o.retouche) {
+    explication = 'Vous aviez retouché ' + o.retouche + ' dans « Vos documents ». La nouvelle réponse la remplace : vos retouches seront perdues.';
+  } else {
+    explication = 'Vous aviez coché ' + o.nombre + ' ' + o.unite[o.nombre > 1 ? 1 : 0] + ' dans « ' + o.lieu + ' » avec l’ancienne réponse. La nouvelle réponse remplace la liste : vos coches seront à refaire.';
+  }
   return _retourReponseBloc(true, 'Une nouvelle réponse est arrivée', explication,
     _retourReponseBouton('prendre', 'Prendre la nouvelle réponse', true) + _retourReponseBouton('ancienne', 'Garder l’ancienne', false));
 }

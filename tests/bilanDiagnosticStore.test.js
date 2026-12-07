@@ -165,3 +165,52 @@ test('bilanStoreRestaurerEtat : etat null remet tout a zero, jamais une exceptio
   assert.doesNotThrow(() => bilanStoreRestaurerEtat(null));
   assert.equal(bilanStoreObtenirCandidature(), null);
 });
+
+// ---------- Analyse mise de côté (consigne 728) ----------
+const magasin = require('../modules/bilan-candidature/core/diagnosticStore.js');
+const poser = (id) => {
+  magasin.bilanStoreDefinirCandidature({ id, cv: 'cv ' + id });
+  magasin.bilanStoreDefinirDiagnostic({ id: 'd-' + id, candidatureId: id, statut: 'complete' });
+};
+
+test('mise de côté : l’analyse survit à un nouveau dépôt et à la sauvegarde, puis revient entière', () => {
+  magasin.bilanStoreReinitialiser();
+  poser('a');
+  magasin.bilanStoreMettreDeCote({ suivi: 2 });
+  assert.equal(magasin.bilanStoreObtenirDiagnostic(), null);
+  magasin.bilanStoreDefinirCandidature({ id: 'b', cv: 'cv b' });
+  magasin.bilanStoreRestaurerEtat(JSON.parse(JSON.stringify(magasin.bilanStoreExporterEtat())));
+  assert.equal(magasin.bilanStoreObtenirPrecedente().diagnostic.id, 'd-a');
+  assert.deepEqual(magasin.bilanStoreReprendrePrecedente(true), { suivi: 2 });
+  assert.equal(magasin.bilanStoreObtenirDiagnostic().id, 'd-a');
+  assert.equal(magasin.bilanStoreObtenirCandidature().id, 'a');
+  assert.equal(magasin.bilanStoreObtenirSaisie().id, 'b');
+  assert.equal(magasin.bilanStoreObtenirPrecedente(), null);
+});
+
+test('mise de côté : les informations pas encore analysées redeviennent la candidature à envoyer', () => {
+  magasin.bilanStoreReinitialiser();
+  poser('a');
+  magasin.bilanStoreMettreDeCote();
+  magasin.bilanStoreDefinirCandidature({ id: 'b', cv: 'cv b' });
+  magasin.bilanStoreReprendrePrecedente(true);
+  magasin.bilanStoreMettreDeCote();
+  assert.equal(magasin.bilanStoreObtenirCandidature().id, 'b');
+  assert.equal(magasin.bilanStoreObtenirSaisie(), null);
+});
+
+test('mise de côté : sans analyse rien ne bouge ; oublier ou recommencer efface l’ancienne', () => {
+  magasin.bilanStoreReinitialiser();
+  magasin.bilanStoreDefinirCandidature({ id: 'a', cv: 'cv' });
+  magasin.bilanStoreMettreDeCote();
+  assert.equal(magasin.bilanStoreObtenirPrecedente(), null);
+  assert.equal(magasin.bilanStoreReprendrePrecedente(false), null);
+  poser('a');
+  magasin.bilanStoreMettreDeCote();
+  magasin.bilanStoreOublierPrecedente();
+  assert.equal(magasin.bilanStoreObtenirPrecedente(), null);
+  poser('c');
+  magasin.bilanStoreMettreDeCote();
+  magasin.bilanStoreReinitialiser();
+  assert.equal(magasin.bilanStoreObtenirPrecedente(), null);
+});

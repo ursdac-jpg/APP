@@ -6,3 +6,7 @@
 .message-affichage .message-affichage-bouton { min-height: 44px; }
 .message-affichage .message-affichage-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 @media print { .message-affichage { display: none; } }
+/* Téléphone (07/12/2026) : les deux boutons restent sur la même ligne ; le premier prend la place restante et son texte passe à la ligne dedans si besoin. */
+@media (max-width: 480px) {
+  .message-affichage .message-affichage-actions > :first-child { flex: 1 1 0; min-width: 0; padding-left: .45rem; padding-right: .45rem; }
+}

@@ -39,9 +39,57 @@ var _bilanEtat = bilanEtatInitial();
 // Nouvelle candidature => plus aucun diagnostic/demande/proposition ne
 // peut lui correspondre : reinitialisation totale. Controle de
 // coherence d'etat, pas une decision sur le contenu de la candidature.
+// L'analyse mise de cote (consigne 728, voir plus bas) survit a ce depot.
 function bilanStoreDefinirCandidature(candidature) {
+  var precedente = _bilanEtat.precedente;
   _bilanEtat = bilanEtatInitial();
   _bilanEtat.candidature = candidature;
+  if (precedente) { _bilanEtat.precedente = precedente; }
+}
+
+// Consigne 728 (07/12/2026) : revenir avant une analyse deja recue ne l'efface pas. Elle est mise
+// de cote (`precedente`) jusqu'a l'arrivee de la nouvelle. `saisie` : informations modifiees depuis
+// l'analyse affichee et pas encore analysees. Les deux champs n'existent que lorsqu'ils servent.
+// `complements` : ce que l'appelant veut retrouver avec l'analyse (jamais lu ici).
+function bilanStoreMettreDeCote(complements) {
+  if (!_bilanEtat.diagnostic) { return; }
+  _bilanEtat.precedente = {
+    candidature: _bilanEtat.candidature,
+    diagnostic: _bilanEtat.diagnostic,
+    demandesAmelioration: _bilanEtat.demandesAmelioration,
+    propositionsAmelioration: _bilanEtat.propositionsAmelioration,
+    complements: complements || null
+  };
+  if (_bilanEtat.saisie) { _bilanEtat.candidature = _bilanEtat.saisie; }
+  delete _bilanEtat.saisie;
+  bilanStoreAbandonnerDiagnostic();
+}
+
+// Remet l'analyse mise de cote. `garderSaisie` : la candidature courante differe, la garder a part.
+function bilanStoreReprendrePrecedente(garderSaisie) {
+  var precedente = _bilanEtat.precedente;
+  if (!precedente) { return null; }
+  var candidature = _bilanEtat.candidature;
+  _bilanEtat = {
+    candidature: precedente.candidature,
+    diagnostic: precedente.diagnostic,
+    demandesAmelioration: precedente.demandesAmelioration,
+    propositionsAmelioration: precedente.propositionsAmelioration
+  };
+  if (garderSaisie && candidature) { _bilanEtat.saisie = candidature; }
+  return precedente.complements;
+}
+
+function bilanStoreOublierPrecedente() {
+  delete _bilanEtat.precedente;
+}
+
+function bilanStoreObtenirPrecedente() {
+  return _bilanEtat.precedente || null;
+}
+
+function bilanStoreObtenirSaisie() {
+  return _bilanEtat.saisie || null;
 }
 
 function bilanStoreObtenirCandidature() {
@@ -160,6 +208,11 @@ if (typeof module !== 'undefined') {
     bilanStoreDefinirDiagnostic: bilanStoreDefinirDiagnostic,
     bilanStoreObtenirDiagnostic: bilanStoreObtenirDiagnostic,
     bilanStoreAbandonnerDiagnostic: bilanStoreAbandonnerDiagnostic,
+    bilanStoreMettreDeCote: bilanStoreMettreDeCote,
+    bilanStoreReprendrePrecedente: bilanStoreReprendrePrecedente,
+    bilanStoreOublierPrecedente: bilanStoreOublierPrecedente,
+    bilanStoreObtenirPrecedente: bilanStoreObtenirPrecedente,
+    bilanStoreObtenirSaisie: bilanStoreObtenirSaisie,
     bilanStoreAjouterDemandeAmelioration: bilanStoreAjouterDemandeAmelioration,
     bilanStoreObtenirDemandeAmelioration: bilanStoreObtenirDemandeAmelioration,
     bilanStoreAjouterPropositionAmelioration: bilanStoreAjouterPropositionAmelioration,

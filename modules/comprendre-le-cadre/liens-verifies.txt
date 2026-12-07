@@ -78,7 +78,6 @@ service-public-protection-subsidiaire | https://www.service-public.gouv.fr/parti
 immigration-interieur-protection-internationale | https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/beneficiaires-de-protection-internationale | 2026-09-06 | national
 legifrance-ceseda-admission-exceptionnelle | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070158/LEGISCTA000042772028/ | 2026-10-05 | national
 interieur-metiers-en-tension | https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/liste-des-metiers-en-tension-pour-travailleurs-etrangers | 2026-09-06 | national
-prefecture-ardennes-tarifs-titres-sejour | https://www.ardennes.gouv.fr/Actions-de-l-Etat/Citoyennete-Elections/Demarches-pour-les-etrangers-dans-les-Ardennes-asile-sejour-naturalisation/Informations-pratiques-toutes-les-informations-utiles-pour-les-documents-de-sejour/A-partir-du-1er-mai-2026-nouvelle-tarification-des-titres-de-sejour | 2026-09-14 | national
 
 # Rayon « Étranger » : structures « à qui s'adresser » (à vérifier, adresses locales surtout)
 anef-etrangers | https://administration-etrangers-en-france.interieur.gouv.fr/ | 2026-09-06 | national
@@ -201,7 +200,7 @@ code-travail-numerique-cesu | https://code.travail.gouv.fr/fiche-ministere-trava
 
 # --- Rayon « Accompagnement et structures de l'insertion » (fiches rédigées le 2026-09-04) ---
 service-public-contrat-engagement | https://www.service-public.gouv.fr/particuliers/vosdroits/F14926 | 2026-09-05 | national
-francetravail-contrat-engagement | https://www.francetravail.fr/candidat/france-travail-et-vous/contrat-d-engagement.html | 2026-09-06 | national
+francetravail-contrat-engagement | https://www.francetravail.fr/candidat/francetravail-et-vous/contrat-d-engagement.html | 2026-12-07 | national
 travail-emploi-bareme-sanctions | https://travail-emploi.gouv.fr/nouveau-bareme-de-sanctions-en-cas-de-manquement-aux-obligations-du-contrat-dengagement-des-demandeurs-demploi | 2026-09-06 | national
 service-public-cej | https://www.service-public.gouv.fr/particuliers/vosdroits/F32700 | 2026-09-05 | national
 travail-emploi-accompagnement-renove-rsa | https://travail-emploi.gouv.fr/laccompagnement-renove-des-allocataires-du-rsa | 2026-09-06 | national
@@ -505,13 +504,13 @@ legifrance-decret-2026-1017-cumul-emploi-retraite | https://www.legifrance.gouv.
 caf-fausse-aide-1366-novembre-2026 | https://www.caf.fr/allocataires/actualites/actualites-nationales/attention-aucune-nouvelle-aide-de-1-366-euros-n-est-versee-par-la-caf-en-novembre-2026 | 2026-11-16 | national
 mesdroitssociaux-accueil | https://www.mesdroitssociaux.gouv.fr/accueil | 2026-11-16 | national
 unedic-etude-demission-reconversion | https://www.unedic.org/actualites/demission-reconversion-un-dispositif-qui-securise-efficacement-les-transitions-professionnelles | 2026-11-18 | national
-francetravail-eclairages-synthese-91 | https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-et-les-metiers-a-5-ans-la-vision-des-employeurs.html | 2026-11-18 | national
-francetravail-eclairages-synthese-90 | https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-dans-les-entreprises-et-les-metiers-recours-a-l-ia-competences-demandees-et-formation.html | 2026-11-18 | national
+francetravail-eclairages-synthese-91 | https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-et-les-metiers-a-5-ans-la-vision-des-employeurs.html?type=article | 2026-12-07 | national
+francetravail-eclairages-synthese-90 | https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-dans-les-entreprises-et-les-metiers-recours-a-l-ia-competences-demandees-et-formation.html?type=article | 2026-12-07 | national
 service-public-prime-transport-plafond-2026 | https://www.service-public.gouv.fr/particuliers/actualites/A18926 | 2026-11-18 | national
 service-public-credit-conso-reforme-2026 | https://www.service-public.gouv.fr/particuliers/actualites/A18451 | 2026-11-18 | national
 ameli-mon-journal-mental | https://www.ameli.fr/assure/actualites/mon-journal-mental-une-application-gratuite-pour-prendre-soin-de-sa-sante-mentale | 2026-11-18 | national
 service-public-aide-grands-rouleurs-2026 | https://www.service-public.gouv.fr/particuliers/actualites/A18903 | 2026-11-18 | national
-francetravail-communique-poei-handicap-2026 | https://www.francetravail.org/accueil/communiques/2026/handicap-des-formations-adaptees-qui-accelerent-le-retour-a-l-emploi.html | 2026-11-18 | national
+francetravail-communique-poei-handicap-2026 | https://www.francetravail.org/accueil/communiques/2026/handicap-des-formations-adaptees-qui-accelerent-le-retour-a-l-emploi.html?type=article | 2026-12-07 | national
 service-public-pvt-australie-regles-changent | https://www.service-public.gouv.fr/particuliers/actualites/A19145 | 2026-11-23 | national
 passeport-prevention-espace-travailleurs-demandeurs-emploi | https://passeport-prevention.travail-emploi.gouv.fr/actualites/mon-passeport-prevention-ouvre-son-espace-aux-travailleurs-et-aux-demandeurs-demploi | 2026-11-23 | national
 francetravail-art-d-acceder-a-l-emploi-culture | https://www.francetravail.org/accueil/acteurs-de-lemploi/AAE/l-art-d-acceder-a-l-emploi-la-culture-change-d-echelle.html?type=article | 2026-11-23 | national
@@ -549,3 +548,4 @@ fei-dilf | https://www.france-education-international.fr/diplome/dilf | 2026-12-
 legifrance-loi-2026-1104-tzcld | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055167888 | 2026-12-07 | national
 vie-publique-loi-tzcld-2026 | https://www.vie-publique.fr/loi/301807-emploi-territoires-zero-chomeur-longue-duree-loi-30-novembre-2026 | 2026-12-07 | national
 travail-emploi-guide-adaptation-examens-titres-pro-2027 | https://travail-emploi.gouv.fr/examens-des-titres-professionnels-un-nouveau-guide-pour-mieux-adapter-les-epreuves-aux-candidats-en-situation-de-handicap | 2026-12-07 | national
+service-public-taxes-titres-sejour-2026 | https://www.service-public.gouv.fr/particuliers/actualites/A18881 | 2026-12-07 | national

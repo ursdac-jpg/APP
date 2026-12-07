@@ -279,5 +279,8 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 ## Outil de veille : le test mensuel des adresses ne lisait que les 1 000 premières fiches de chaque registre (constaté et corrigé le 2026-12-07)
 **Symptôme** : 1 000 structures testées sur 1 229 et 1 000 employeurs sur 3 109 ; la date du « dernier test complet » restait vide. **Cause** : le plafond prévu pour un paquet du sas (1 000 cartes) s’appliquait aussi aux registres publiés. **Règle** : un contrôle qui se dit complet compare le nombre contrôlé au nombre total, et un plafond ne se partage pas entre deux usages. Corrigé dans `outils/veilleControleSas.js`, gardé par `tests/veilleControleSas.test.js`.
 
+## Analyser ma candidature : « Revenir au dépôt du CV » ne ramenait pas au dépôt (constaté à la lecture du code et corrigé le 2026-12-07)
+**Symptôme** : quand l’assistant répondait que le texte n’était pas un CV, le bouton réaffichait l’écran de collage. **Cause** : la demande en attente restait enregistrée, et l’écran « Préparer » ne s’affiche que sans demande. **Règle** : un bouton qui renvoie à une étape précédente se vérifie en cliquant dessus, pas seulement à son libellé.
+
 ## Outil de veille : « rien n’a été enregistré » pendant qu’une autre conversation travaille dans le projet (constaté le 2026-12-06)
 **Symptôme** : un enregistrement du test des adresses refusé, alors que les mêmes décisions passent sur une copie propre. **Cause la plus probable (non prouvée)** : l’outil lance tous les tests sur le dossier entier ; des fichiers à moitié modifiés par une autre session les font échouer. **Fait** : le message le dit désormais et garde les choix à l’écran.

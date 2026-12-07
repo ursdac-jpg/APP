@@ -45,6 +45,11 @@ if (typeof require !== 'undefined') {
   var bilanStoreDefinirDiagnostic = _bilanStore.bilanStoreDefinirDiagnostic;
   var bilanStoreObtenirDiagnostic = _bilanStore.bilanStoreObtenirDiagnostic;
   var bilanStoreAbandonnerDiagnostic = _bilanStore.bilanStoreAbandonnerDiagnostic;
+  var bilanStoreMettreDeCote = _bilanStore.bilanStoreMettreDeCote;
+  var bilanStoreReprendrePrecedente = _bilanStore.bilanStoreReprendrePrecedente;
+  var bilanStoreOublierPrecedente = _bilanStore.bilanStoreOublierPrecedente;
+  var bilanStoreObtenirPrecedente = _bilanStore.bilanStoreObtenirPrecedente;
+  var bilanStoreObtenirSaisie = _bilanStore.bilanStoreObtenirSaisie;
   var bilanStoreAjouterDemandeAmelioration = _bilanStore.bilanStoreAjouterDemandeAmelioration;
   var bilanStoreObtenirDemandeAmelioration = _bilanStore.bilanStoreObtenirDemandeAmelioration;
   var bilanStoreAjouterPropositionAmelioration = _bilanStore.bilanStoreAjouterPropositionAmelioration;
@@ -366,6 +371,12 @@ function bilanObtenirDiagnostic() { return bilanStoreObtenirDiagnostic(); }
 // attente, garde la candidature. Jamais un acces direct a diagnosticStore
 // depuis app.js (invariant 10, CONTRATS.md).
 function bilanAbandonnerDiagnostic() { return bilanStoreAbandonnerDiagnostic(); }
+// Consigne 728 : l'analyse recue est gardee de cote tant que la nouvelle n'est pas arrivee.
+function bilanMettreDeCoteAnalyse(complements) { return bilanStoreMettreDeCote(complements); }
+function bilanReprendreAnalysePrecedente(garderSaisie) { return bilanStoreReprendrePrecedente(garderSaisie); }
+function bilanOublierAnalysePrecedente() { return bilanStoreOublierPrecedente(); }
+function bilanObtenirAnalysePrecedente() { return bilanStoreObtenirPrecedente(); }
+function bilanObtenirSaisieNonAnalysee() { return bilanStoreObtenirSaisie(); }
 function bilanObtenirDemandeAmelioration(id) { return bilanStoreObtenirDemandeAmelioration(id); }
 function bilanObtenirPropositionAmelioration(idDemandeAmelioration) { return bilanStoreObtenirPropositionAmelioration(idDemandeAmelioration); }
 
@@ -426,6 +437,11 @@ if (typeof module !== 'undefined') {
     bilanMettreAJourPointsDejaConnusCandidature: bilanMettreAJourPointsDejaConnusCandidature,
     bilanObtenirDiagnostic: bilanObtenirDiagnostic,
     bilanAbandonnerDiagnostic: bilanAbandonnerDiagnostic,
+    bilanMettreDeCoteAnalyse: bilanMettreDeCoteAnalyse,
+    bilanReprendreAnalysePrecedente: bilanReprendreAnalysePrecedente,
+    bilanOublierAnalysePrecedente: bilanOublierAnalysePrecedente,
+    bilanObtenirAnalysePrecedente: bilanObtenirAnalysePrecedente,
+    bilanObtenirSaisieNonAnalysee: bilanObtenirSaisieNonAnalysee,
     bilanObtenirDemandeAmelioration: bilanObtenirDemandeAmelioration,
     bilanObtenirPropositionAmelioration: bilanObtenirPropositionAmelioration,
     bilanObtenirCatalogueAxes: bilanObtenirCatalogueAxes,

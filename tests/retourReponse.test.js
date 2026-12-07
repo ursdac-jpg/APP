@@ -68,6 +68,11 @@ test('nouvelle réponse avec des cases cochées : le nombre, et les deux choix',
   assert.match(r.htmlRetourReponseResultat('perimee', 'aller()'), /onclick="aller\(\)"/);
 });
 
+test('nouvelle analyse après des points traités : le nombre, et ce qui reste', () => {
+  assert.match(r.htmlRetourReponseArrivee({ traites: 1 }), /traité 1 point de/);
+  assert.match(r.htmlRetourReponseArrivee({ traites: 2 }), /traité 2 points de[\s\S]*dans votre CV restent[\s\S]*data-retour-reponse="ancienne"/);
+});
+
 test('textes : aucun tiret long ni le mot « IA »', () => {
   const fs = require('node:fs');
   const source = fs.readFileSync(require.resolve('../modules/retour-reponse/logique.js'), 'utf8');

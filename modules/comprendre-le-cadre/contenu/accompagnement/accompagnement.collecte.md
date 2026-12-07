@@ -4,7 +4,7 @@ rayon: accompagnement
 collecte_le: 2026-09
 sources:
   - "service-public-contrat-engagement | Chômage : contrat d'engagement du demandeur d'emploi inscrit à France Travail | https://www.service-public.gouv.fr/particuliers/vosdroits/F14926 | 2026-09-04"
-  - "francetravail-contrat-engagement | Contrat d'engagement France Travail | https://www.francetravail.fr/candidat/france-travail-et-vous/contrat-d-engagement.html | 2026-09-04"
+  - "francetravail-contrat-engagement | Contrat d'engagement France Travail | https://www.francetravail.fr/candidat/francetravail-et-vous/contrat-d-engagement.html | 2026-12-07"
   - "travail-emploi-bareme-sanctions | Nouveau barème de sanctions en cas de manquement aux obligations du contrat d'engagement | https://travail-emploi.gouv.fr/nouveau-bareme-de-sanctions-en-cas-de-manquement-aux-obligations-du-contrat-dengagement-des-demandeurs-demploi | 2026-09-04"
   - "service-public-cej | Contrat d'engagement jeune (CEJ) | https://www.service-public.gouv.fr/particuliers/vosdroits/F32700 | 2026-09-04"
   - "travail-emploi-accompagnement-renove-rsa | L'accompagnement rénové des allocataires du RSA | https://travail-emploi.gouv.fr/laccompagnement-renove-des-allocataires-du-rsa | 2026-09-04"

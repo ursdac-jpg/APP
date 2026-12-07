@@ -19,7 +19,7 @@ voir_aussi_lexique:
 sources:
   - legifrance-ceseda-admission-exceptionnelle
   - interieur-metiers-en-tension
-  - prefecture-ardennes-tarifs-titres-sejour
+  - service-public-taxes-titres-sejour-2026
   - service-public-regularisation-par-le-travail
 ce_qui_change_souvent:
   - "La liste des métiers et des zones en tension"

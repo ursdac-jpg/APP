@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-07 | Analyser ma candidature | revenir en arrière après une analyse ne l’efface plus : elle est gardée jusqu’à l’arrivée de la nouvelle, « Analyser à nouveau » compris ; les étapes « Préparer » et « Assistant » se cliquent, et « Revenir au dépôt du CV » y revient vraiment | à condenser
+2026-12-07 | Téléphone | des boutons d’un même choix ne passent plus l’un sous l’autre (message d’affichage, module sur les demandes à l’assistant) | interne
 2026-12-07 | Mes réglages | sur téléphone, le point du son coupé redevient petit et les deux boutons du bas restent sur la même ligne | interne
 2026-12-06 | Comprendre les chiffres, Nouveautés | Salaires 2025 pour la France (les départements et la région restent en 2024), nouvelle fiche « Chiffres » sur les salaires, et quatre boutons « Voir » réparés | fait le 2026-12-06
 2026-12-05 | Explorer les métiers, Un CV plusieurs métiers (offres d’emploi) | Le même texte clair (« cette application ne publie pas d’offres et ne les repère pas, pensez à activer la recherche web ») se retrouve maintenant aussi sur la page de présentation de « Chercher un métier » et, sous chaque colonne, dans « Un CV, plusieurs métiers ».
@@ -718,3 +720,4 @@
 - 2026-12-07 : lettre et entretien avec l’assistant, même règle : revenir en arrière ne fait plus repartir de zéro, un avis s’affiche si le CV ou la candidature ont changé, et une lettre ou une préparation retouchée à la main n’est pas remplacée sans accord.
 - 2026-12-07 : Analyser ma candidature, la barre des étapes permet de revenir là où rien ne peut être effacé (de l’assistant à « Préparer », des corrections au résultat) ; revenir sur « Préparer » ne fait plus oublier les points mis de côté.
 - 2026-12-07 : Comprendre les chiffres, la carte « Inflation » montre les prix de l’énergie et des aliments un par un, ce qui est annoncé pour le gaz, et un bouton vers la fiche « chèque énergie et factures impayées » ; la fiche « L’inflation » des Nouveautés reprend le même détail.
+- 2026-12-07 : Comprendre le cadre, cinq liens vers des pages disparues sont remplacés dans quatre fiches (contrat d’engagement, régularisation par le travail, métiers et intelligence artificielle, formation avant l’embauche).

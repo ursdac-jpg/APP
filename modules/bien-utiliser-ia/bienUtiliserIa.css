@@ -234,3 +234,10 @@
 .buia-panneau .buia-liste-icones .bi { color: var(--accent-texte, var(--accent)); margin-top: .15rem; flex: none; }
 .buia-intro-liste li { margin-bottom: .45rem; }
 .buia-intro-liste li:last-child { margin-bottom: 0; }
+
+/* Téléphone (07/12/2026) : les choix courts tiennent sur une ligne (« Détaillé » passait seul dessous) ; « Niveau de lecture » a sa ligne, ses deux boutons la suivante. */
+@media (max-width: 480px) {
+  .buia-seg { gap: .4rem; }
+  .buia-seg .buia-choix, .buia-niveaux .buia-choix { padding-left: .6rem; padding-right: .6rem; }
+  .buia-niveaux .buia-etiq { flex: 0 0 100%; text-align: center; }
+}
