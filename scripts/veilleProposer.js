@@ -23,7 +23,7 @@ const GABARIT = [
   }], null, 2),
   '',
   '=== fiches-hebdo.md, fiches-mois-<n>.md (n = numéro du message du scan du mois) ou fiches-rayon-<rayon>.md : des blocs [FICHE] (mise à jour ou nouvelle) et [RETRAIT] ===',
-  '[FICHE]', 'id: identifiant-de-la-fiche', 'titre: ...', 'pour_qui: ...', 'tags: [mot, mot]', 'sources:', '  - Nom de la source', 'lexique:', '  - terme = définition', 'ce_qui_change_souvent:', '  - ...', 'chiffres:', '  - libellé | valeur | catégorie (date, montant, duree, pourcent, ref ou seuil ; seulement si la fiche cite un chiffre ; à recopier telle quelle depuis la fiche existante, en ne changeant que ce qui est périmé)', 'texte:', '...', '[/FICHE]',
+  '[FICHE]', 'id: identifiant-de-la-fiche', 'titre: ...', 'pour_qui: ...', 'tags: [mot, mot]', 'sources:', '  - Nom de la source', 'lexique:', '  - terme = définition', 'ce_qui_change_souvent:', '  - ...', 'chiffres:', '  - libellé | valeur | catégorie (date, montant, duree, pourcent, ref ou seuil ; seulement si la fiche cite un chiffre ; à recopier telle quelle depuis la fiche existante, en ne changeant que ce qui est périmé)', 'revisions:', '  - (mise à jour : les lignes déjà dans la fiche, PUIS une nouvelle « AAAA-MM : ce que vous avez changé, en une phrase »)', 'maj_resume: (mise à jour, obligatoire) une ou deux phrases simples qui disent ce qui est nouveau pour la personne (affiché dans Nouveautés)', 'texte:', '...', '[/FICHE]',
   '',
   '[RETRAIT]', 'fiche: identifiant-de-la-fiche', 'raison: ...', 'remplace_par: ...', '[/RETRAIT]',
   '',
@@ -136,6 +136,11 @@ function controler(jour) {
       const q = x.proposition || {};
       console.log('    ' + (q.genre || '?') + ' ' + (q.fiche || q.titre || '') + (x.problemes && x.problemes.length ? ' : à corriger : ' + x.problemes.map(function (z) { return typeof z === 'string' ? z : (z.message || z.texte || JSON.stringify(z)); }).join(' ; ') : ' : ok' + (x.relue ? ' (relue sans écart)' : (q.genre === 'maj' ? ' (change : ' + ((x.champsChanges || []).map(function (c) { return c.libelle || c.cle; }).concat(x.corps ? ['texte'] : []).join(', ') || 'rien de visible') + ')' : ''))));
       if (x.problemes && x.problemes.length) { erreurs++; }
+      // Les phrases « ce qui a changé » sont toujours écrites d'avance (Denis, 07/12/2026) : il ne doit rien avoir à rédiger pour valider.
+      if (q.genre === 'maj' && !x.relue && x.exigeRevision) {
+        const manque = (String(q.revision || '').trim() ? [] : ['une nouvelle ligne « revisions »']).concat(String((q.champs || {}).maj_resume || '').trim() ? [] : ['la ligne « maj_resume »']);
+        if (manque.length) { console.log('      à ajouter : ' + manque.join(' et ') + '.'); erreurs++; }
+      }
       if (q.genre !== 'brut' && dejaEcarte('fiche', q)) { erreurs++; }
     });
     (l.notes || []).forEach(function (n) { console.log('    note : ' + n); });

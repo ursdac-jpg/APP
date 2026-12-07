@@ -279,6 +279,12 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 ## Outil de veille : le test mensuel des adresses ne lisait que les 1 000 premières fiches de chaque registre (constaté et corrigé le 2026-12-07)
 **Symptôme** : 1 000 structures testées sur 1 229 et 1 000 employeurs sur 3 109 ; la date du « dernier test complet » restait vide. **Cause** : le plafond prévu pour un paquet du sas (1 000 cartes) s’appliquait aussi aux registres publiés. **Règle** : un contrôle qui se dit complet compare le nombre contrôlé au nombre total, et un plafond ne se partage pas entre deux usages. Corrigé dans `outils/veilleControleSas.js`, gardé par `tests/veilleControleSas.test.js`.
 
+## Un regard sur mon CV : une nouvelle lecture reprenait les réponses écrites de l’ancienne (constaté à la lecture du code et corrigé le 2026-12-07)
+**Symptôme** : après une seconde lecture, la réponse écrite sous la première question tirée du CV s’affichait sous une autre question ; un collage illisible pouvait aussi effacer la lecture reçue. **Cause** : les réponses étaient rangées par numéro de question, et l’échec vidait la lecture. **Règle** : ce qui est rattaché à une réponse de l’assistant part avec elle, avec l’accord de la personne.
+
+## Reformuler : une nouvelle réponse gardait le texte retouché de l’ancienne (constaté à la lecture du code et corrigé le 2026-12-07)
+**Symptôme** : après avoir réécrit le texte puis collé une autre réponse, l’ancien texte réapparaissait à l’étape « Vérifier ». **Cause** : le collage remplaçait la réponse sans remettre à zéro le choix et le texte retouché. **Règle** : remplacer une réponse, c’est aussi décider du sort de tout ce qui en a été tiré.
+
 ## Analyser ma candidature : « Revenir au dépôt du CV » ne ramenait pas au dépôt (constaté à la lecture du code et corrigé le 2026-12-07)
 **Symptôme** : quand l’assistant répondait que le texte n’était pas un CV, le bouton réaffichait l’écran de collage. **Cause** : la demande en attente restait enregistrée, et l’écran « Préparer » ne s’affiche que sans demande. **Règle** : un bouton qui renvoie à une étape précédente se vérifie en cliquant dessus, pas seulement à son libellé.
 

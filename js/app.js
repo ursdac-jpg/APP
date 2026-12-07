@@ -3843,6 +3843,9 @@ function _barrePreparerParcours(index) {
   var routePreparerFamille = (dossier.modeCreation === 'maj') ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien';
   return barreEtapesModule(etapesBarre, index,
     { routeParIndex: function (i) {
+      // Une réponse déjà reçue (consigne 728) : « Préparer » et « Assistant » rouvrent leur écran, pas la présentation.
+      var l = (typeof _prepLEEtat !== 'undefined' && _prepLEEtat) ? _prepLEEtat.lectureCv : null;
+      if (i <= 2 && l && l.famille === (dossier.modeCreation === 'maj' ? 'maj' : 'pret')) { return "js:_prepLEBarreEcran('" + (i === 0 ? 'depot' : 'echange') + "')"; }
       if (i <= 2) { return routePreparerFamille; }
       if (i === 3) { return 'projet'; }
       if (i === 4) { return 'resultats'; }

@@ -73,6 +73,16 @@ test('nouvelle analyse après des points traités : le nombre, et ce qui reste',
   assert.match(r.htmlRetourReponseArrivee({ traites: 2 }), /traité 2 points de[\s\S]*dans votre CV restent[\s\S]*data-retour-reponse="ancienne"/);
 });
 
+test('parcours qui complète au lieu de remplacer, et texte retouché hors de « Vos documents »', () => {
+  assert.match(r.htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true, suite: 'La nouvelle réponse complètera.' }), /complètera/);
+  assert.match(r.htmlRetourReponseArrivee({ retouche: 'le texte de votre CV', ou: 'à l’étape « Vérifier »' }), /retouché le texte de votre CV à l’étape « Vérifier »[\s\S]*le remplace/);
+});
+
+test('nouvelle lecture après des réponses écrites : le nombre, et ce qui reste', () => {
+  assert.match(r.htmlRetourReponseArrivee({ reponses: 1 }), /écrit 1 réponse aux[\s\S]*cette réponse sera effacée/);
+  assert.match(r.htmlRetourReponseArrivee({ reponses: 3 }), /écrit 3 réponses[\s\S]*générales restent/);
+});
+
 test('textes : aucun tiret long ni le mot « IA »', () => {
   const fs = require('node:fs');
   const source = fs.readFileSync(require.resolve('../modules/retour-reponse/logique.js'), 'utf8');

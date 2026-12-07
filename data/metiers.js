@@ -6344,7 +6344,7 @@ function _reprendreCvRendreIntro() {
         if (_reprendreCvDepuis && via === 'reformuler') { _prepLEMode = 'reformuler'; _reprendreCvActif = false; _prepLEEcran = (typeof _reformulerEcranReprise !== 'undefined' && _reformulerEcranReprise) || 'depot'; naviguerVers('reformuler-cv'); return; }
         // Audit du 21/11/2026 : depuis le lot 4a l'objectif est choisi AVANT le premier passage chez l'assistant. Sans la réponse de l'assistant (lecture du CV), « Reprendre » ne saute pas
         // à l'étape finale : elle ramène à la voie 1 là où la personne l'avait laissée (la page « Préparer »).
-        if (_reprendreCvDepuis && via === 'maj' && dossier.objectif && _prepLEEtat && _prepLEEtat.reponseAssistant) { _reprendreCvActif = false; naviguerVers(_routeRepriseDuParcours('maj', 'resultats')); return; }
+        if (_reprendreCvDepuis && via === 'maj' && dossier.objectif && _prepLEEtat && _prepLEEtat.lectureCv) { _reprendreCvActif = false; naviguerVers(_routeRepriseDuParcours('maj', 'resultats')); return; }
         if (_reprendreCvDepuis && via === 'maj') { _reprendreCvChoisirVoie('maj'); return; }
         _prepLEEcran = 'depot';
         naviguerVers('reprendre-cv');
@@ -6862,6 +6862,56 @@ function _reformulerCvRetourEchange() {
   if (typeof naviguerVers === 'function') { naviguerVers('reformuler-cv'); }
 }
 
+// ---------- Retour après une réponse (consigne 728, brique modules/retour-reponse/) ----------
+// Ce que la personne choisit sur « Préparer ». Ses informations rangées dans l'application n'y sont pas : « Continuer vers un modèle »
+// les remplit à partir de la réponse, sans qu'elle ait rien modifié.
+function _reformulerCvEmpreinte() {
+  return retourReponseEmpreinte([_reformulerCvContexteTexte(true)]);
+}
+function _reformulerCvSituation() {
+  var e = _prepLEEtat;
+  return retourReponseSituation(!!(e && e.reponseAssistant), e && e.empreinteReponse, (e && e.reponseAssistant) ? _reformulerCvEmpreinte() : '');
+}
+function _reformulerCvOptionsBarre() {
+  return { routeParIndex: _reformulerCvRouteEtape, aRevoir: function (i) { return i >= 2 && _reformulerCvSituation() === 'perimee'; } };
+}
+function _reformulerCvNouvelle() {
+  _prepLEEtat.nouvelleDemande = true;
+  _etatTransitionIA = null;
+  _reformulerCvRetourEchange();
+}
+// La personne a-t-elle réécrit le texte d'une des deux versions ?
+function _reformulerCvTexteRetouche() {
+  var e = _prepLEEtat;
+  if (!e || !e.reponseAssistant) { return false; }
+  var textes = Object.assign({}, e.textesEdites);
+  if (typeof e.propositionChoisie === 'number') { textes[e.propositionChoisie] = e.texteFinalEdite; }
+  var props = _reformulerCvParserReponse(e.reponseAssistant).propositions || [];
+  return Object.keys(textes).some(function (i) {
+    return textes[i] != null && !!props[i] && textes[i] !== _reformulerCvTexteFinalProposition(props[i].struct);
+  });
+}
+// Une nouvelle réponse remplace l'ancienne : le choix et les retouches de l'ancienne n'ont plus de sens.
+function _reformulerCvPrendreReponse(texte) {
+  _prepLEEtat.reponseAssistant = texte;
+  _prepLEEtat.empreinteReponse = _prepLEEtat.empreinteEnvoi || _reformulerCvEmpreinte();
+  _prepLEEtat.attente = null;
+  _prepLEEtat.nouvelleDemande = false;
+  _prepLEEtat.propositionChoisie = null;
+  _prepLEEtat.texteFinalEdite = null;
+  _prepLEEtat.textesEdites = {};
+  _prepLEEtat.cvReformuleFinal = '';
+  _prepLEEtat.propositionChoisieStruct = null;
+  // TACHE (chantier OCR, etape 5) : une nouvelle reponse collee doit
+  // repasser par l'ecran de clarification si elle contient de nouveaux
+  // pointsAVerifier (voir _reformulerCvRendreVerifier()).
+  _prepLEEtat.clarificationOcrTraitee = false;
+  _precisionsPointsAVerifier = [];
+  if (typeof passagesRetirerDePage === 'function') { passagesRetirerDePage(); }
+  _prepLEEcran = 'verifier';
+  naviguerVers('reformuler-cv');
+}
+
 // Barre d'etapes cliquable (consigne 725) : revenir demande que le CV relu soit encore la ; plus loin, que la reponse existe.
 function _reformulerCvRouteEtape(i) {
   if (!(_prepLEEtat && _prepLEEtat.cvTexte && _prepLEEtat.relectureFaite)) { return null; }
@@ -6879,7 +6929,8 @@ function _reformulerCvAllerSorties() {
 // Le bloc de contexte ajoute au prompt reformuler-cv.md : poste/domaine
 // vise (bloc 3 de "Preparer", NECESSAIRE), offre eventuelle (bloc 4), et
 // le texte du CV deja relu/masque (_prepLEEtat.cvTexte).
-function _reformulerCvContexteTexte() {
+// sansSaisies : pour l'empreinte du retour (consigne 728), sans ce que l'application remplit elle-même (informations rangées, genre).
+function _reformulerCvContexteTexte(sansSaisies) {
   var rc = (typeof dossier !== 'undefined' && dossier.rechercheCandidature) || {};
   // TACHE (panneau Candidature partage, 2026-09-29) : metier ou domaine et
   // offre viennent des champs du panneau (dossier.metierCible / secteurCible /
@@ -6940,6 +6991,7 @@ function _reformulerCvContexteTexte() {
   // Genre du candidat (retour Denis 2026-10-01) : titre, accroche et intitules accordes a la personne (cv-core/genreCandidat.js).
   var genreCtx = '';
   try { genreCtx = (typeof consigneGenreCandidat === 'function') ? 'GENRE DU CANDIDAT :\n' + consigneGenreCandidat(dossier) + '\n\n' : ''; } catch (e) { genreCtx = ''; }
+  if (sansSaisies) { genreCtx = ''; saisies = ''; }
   return (situation ? 'SITUATION DE LA CANDIDATURE :\n' + situation + '\n\n' : '') + genreCtx + formationCtx + detailsCtx + 'POSTE OU DOMAINE VISÉ :\n' +
     'Poste : ' + (poste || 'non précisé') + '\n' +
     'Domaine ou secteur : ' + (secteur || 'non précisé') + '\n\n' +
@@ -6965,6 +7017,16 @@ function _reformulerCvRendreEchange() {
   if (typeof _intervalleDecompteIA !== 'undefined') { clearInterval(_intervalleDecompteIA); }
   var assistantChoisi = !!_etatTransitionIA;
   var etapeBarre = assistantChoisi ? 2 : 1;
+  var reponse = !!(_prepLEEtat && _prepLEEtat.reponseAssistant);
+  var attente = !!(_prepLEEtat && _prepLEEtat.attente);
+  var situationReponse = _reformulerCvSituation();
+  var blocRetour = attente ? htmlRetourReponseArrivee({ retouche: 'le texte de votre CV', ou: 'à l’étape « Vérifier »' })
+    : !reponse ? ''
+      : assistantChoisi ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true })
+        : htmlRetourReponseDemande({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' });
+  var masques = attente || (reponse && !assistantChoisi && retourReponseMasqueLesAssistants({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande }));
+  // « Continuer » reste ouvert tant qu'une réponse est gardée (quand un assistant est choisi, ce bouton sert au collage).
+  var suiteGardee = reponse && !assistantChoisi && !attente;
 
   // ----- Bloc A : choix de l'assistant -----
   var blocA = assistantChoisi
@@ -7003,11 +7065,26 @@ function _reformulerCvRendreEchange() {
       '<div class="bloc-depli-corps"><p class="preparer-detail">Ce point se débloque dès que vous avez choisi un assistant ci-dessus.</p></div></details>';
 
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, etapeBarre, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, etapeBarre, _reformulerCvOptionsBarre()) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
     htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Préparer', assistantChoisi ? SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI : 'Votre CV part chez l’assistant de votre choix, puis vous revenez coller sa réponse ici. Tout se passe sur cette page.') +
-    blocA + blocB +
+    blocRetour + (masques ? '' : blocA + blocB) +
     '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_reformulerCvRetourDepot()' }) + '</div>';
+    '<div class="barre-navigation-fixe">' + barreNavigation('cv', suiteGardee ? 'reformuler-cv' : null, suiteGardee ? 'Continuer' : null,
+      { onclickPrecedent: '_reformulerCvRetourDepot()', onclickSuivant: suiteGardee ? '_reformulerCvRevenirVerifierDepuisSorties()' : null }) + '</div>';
+  brancherRetourReponse({
+    nouvelle: function () { _prepLEEtat.nouvelleDemande = true; _reformulerCvRendreEchange(); },
+    garder: function () {
+      _prepLEEtat.nouvelleDemande = false;
+      _etatTransitionIA = null;
+      _reformulerCvRendreEchange();
+    },
+    prendre: function () { _reformulerCvPrendreReponse(_prepLEEtat.attente); },
+    ancienne: function () {
+      _prepLEEtat.attente = null;
+      _prepLEEtat.nouvelleDemande = false;
+      _reformulerCvRevenirVerifierDepuisSorties();
+    }
+  });
   if (typeof trackEvenement === 'function') { trackEvenement('reformuler_cv_echange_affiche', { assistantChoisi: assistantChoisi }); }
 
   // TACHE (Paquet B) : memorise tout clic manuel sur les 2 blocs ci-dessus.
@@ -7032,7 +7109,7 @@ function _reformulerCvRendreEchange() {
         nomAssistant: assistant.nom,
         idAssistant: assistant.id,
         urlAssistant: assistant.url,
-        construireTexteACopier: function () { return _reformulerCvComposerPrompt(); },
+        construireTexteACopier: function () { _prepLEEtat.empreinteEnvoi = _reformulerCvEmpreinte(); return _reformulerCvComposerPrompt(); },
         onApresValidation: function (urlAssistant, nomAssistant) {
           _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
           _reformulerCvRendreEchange();
@@ -7079,15 +7156,13 @@ function _reformulerCvRendreEchange() {
     },
     onContinuer: function (t) {
       _etatTransitionIA = null;
-      _prepLEEtat.reponseAssistant = t;
-      // TACHE (chantier OCR, etape 5) : une nouvelle reponse collee doit
-      // repasser par l'ecran de clarification si elle contient de nouveaux
-      // pointsAVerifier (voir _reformulerCvRendreVerifier()).
-      _prepLEEtat.clarificationOcrTraitee = false;
-      _precisionsPointsAVerifier = [];
-      if (typeof passagesRetirerDePage === 'function') { passagesRetirerDePage(); }
-      _prepLEEcran = 'verifier';
-      naviguerVers('reformuler-cv');
+      // Un texte réécrit à la main n'est jamais remplacé sans accord (consigne 728).
+      if (_reformulerCvTexteRetouche()) {
+        _prepLEEtat.attente = t;
+        _reformulerCvRendreEchange();
+        return;
+      }
+      _reformulerCvPrendreReponse(t);
     }
   });
 }
@@ -7583,7 +7658,7 @@ function _reformulerCvRendreVerifier() {
   // Cas "ce n'est pas un CV" : message clair, aucun CV fabrique.
   if (parse.pasUnCv) {
     app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, { routeParIndex: _reformulerCvRouteEtape }) +
+      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, _reformulerCvOptionsBarre()) +
       htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Vérifier la réponse de l’assistant') +
       '<div class="reformuler-encart reformuler-encart-alerte">' +
       '<strong>L’assistant n’a pas reconnu un CV.</strong> Ce qu’il a lu ressemble plutôt à : ' +
@@ -7636,7 +7711,8 @@ function _reformulerCvRendreVerifier() {
       : '';
 
     app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+      barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, _reformulerCvOptionsBarre()) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    htmlRetourReponseResultat(_reformulerCvSituation(), '_reformulerCvNouvelle()') +
       htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Choisir une version', 'Le fond est le même dans les deux : mêmes expériences, mêmes dates, mêmes diplômes. ' +
       'Seules la formulation et la mise en ordre changent.') +
       (typeof htmlBlocPassagesDePage === 'function' ? htmlBlocPassagesDePage('reformuler') : '') +
@@ -7686,7 +7762,8 @@ function _reformulerCvRendreVerifier() {
   };
 
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 3, _reformulerCvOptionsBarre()) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    htmlRetourReponseResultat(_reformulerCvSituation(), '_reformulerCvNouvelle()') +
     htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Vérifier la version reformulée', 'Vous avez choisi « ' + (choix === 0 ? 'la plus proche de votre CV' : 'notre version recommandée') + ' ». ' +
     'Le fond n’a pas changé. Vous pouvez tout modifier ici.') +
     (typeof htmlBlocPassagesDePage === 'function' ? htmlBlocPassagesDePage('reformuler') : '') +
@@ -7726,6 +7803,13 @@ function _reformulerCvRendreVerifier() {
       zoneEdition.hidden = !versEdition;
       zoneRendu.hidden = versEdition;
       btnModifier.innerHTML = versEdition ? '&#8592; Revenir à l’affichage normal' : '&#9998; Modifier le texte';
+    });
+  }
+  // Ce qui est tapé est gardé au fur et à mesure : un clic sur une étape ne le perd pas.
+  if (champEdition) {
+    champEdition.addEventListener('input', function () {
+      _prepLEEtat.texteFinalEdite = champEdition.value;
+      if (_prepLEEtat.propositionChoisieStruct) { _prepLEEtat.cvReformuleFinal = champEdition.value; }
     });
   }
   // Une reponse du bloc : relecture de la reponse de l'assistant, la version retenue et son resume suivent (un texte modifie a la main n'est jamais ecrase).
@@ -7770,14 +7854,19 @@ function _reformulerCvRendreVerifier() {
 function _reformulerCvChoisirProposition(i) {
   if (!_prepLEEtat) { return; }
   _prepLEEtat.propositionChoisie = i;
-  // texteFinalEdite (edition libre) est propre a une proposition : remis a
-  // zero a chaque (re)choix.
-  _prepLEEtat.texteFinalEdite = null;
+  // texteFinalEdite (edition libre) est propre a une proposition : chacune retrouve le sien (consigne 728, rien de saisi n'est perdu).
+  _prepLEEtat.texteFinalEdite = (_prepLEEtat.textesEdites && _prepLEEtat.textesEdites[i] != null) ? _prepLEEtat.textesEdites[i] : null;
+  // La version se valide à nouveau avant « Vos documents ».
+  _prepLEEtat.propositionChoisieStruct = null;
   if (typeof trackEvenement === 'function') { trackEvenement('reformuler_cv_proposition_choisie', { proposition: i }); }
   naviguerVers('reformuler-cv');
 }
 function _reformulerCvRevenirAuChoix() {
   if (!_prepLEEtat) { return; }
+  if (typeof _prepLEEtat.propositionChoisie === 'number') {
+    _prepLEEtat.textesEdites = _prepLEEtat.textesEdites || {};
+    _prepLEEtat.textesEdites[_prepLEEtat.propositionChoisie] = _prepLEEtat.texteFinalEdite;
+  }
   _prepLEEtat.propositionChoisie = null;
   _prepLEEtat.texteFinalEdite = null;
   naviguerVers('reformuler-cv');
@@ -8093,7 +8182,8 @@ function _reformulerCvVersModele(struct) {
 function _reformulerCvRendreSorties() {
   var texte = (_prepLEEtat && _prepLEEtat.cvReformuleFinal) || '';
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 4, { routeParIndex: _reformulerCvRouteEtape }) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    barreEtapesModule(REFORMULER_CV_NAV_ETAPES, 4, _reformulerCvOptionsBarre()) + _prepLEBandeRevoirSurEcran('reformuler-cv') +
+    htmlRetourReponseResultat(_reformulerCvSituation(), '_reformulerCvNouvelle()') +
     htmlTitreEtapeModule('bi-brush', 'Le reformuler et le présenter', 'Récupérer mon CV', 'Votre CV reformulé est prêt.') +
     '<div class="reformuler-cartes-choix reformuler-cartes-sorties">' +
     // ----- Sortie B (en premier : c'est la suite du parcours) : un de nos modeles, avec le choix du modele comme a la creation du CV -----
@@ -9009,7 +9099,7 @@ function htmlPreparerLettreEntretienDepliante() {
   // meme rendu que le Bilan / Coherence / Comparer (barre d'etapes puis
   // bande-reprise-module, en tete du contenu du module), pour ne jamais
   // confondre avec les boutons d'application en haut de la page.
-  var barreHaut = barreEtapesModule(navEtapes, 0, estReformuler ? { routeParIndex: _reformulerCvRouteEtape } : null);
+  var barreHaut = barreEtapesModule(navEtapes, 0, estReformuler ? _reformulerCvOptionsBarre() : (estReprendre ? null : { routeParIndex: _prepLERouteEtape }));
   var boutonPres = '<div><button type="button" id="btnPrepLERevoirPres" class="btn-revoir-module">' +
     '<i class="bi ' + logoModule + '"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
@@ -9271,6 +9361,33 @@ function _prepLERetourDepot() {
   if (typeof naviguerVers === 'function') { naviguerVers(_prepLEMode === 'maj' ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien'); }
 }
 
+// ---------- Retour après une réponse, « Mettre à jour » et version rapide (consigne 728) ----------
+// La réponse est rangée dans les informations dès son arrivée : seule sa trace est gardée (une empreinte du CV lu).
+function _prepLEEmpreinte() { return retourReponseEmpreinte([_prepLEEtat && _prepLEEtat.cvTexte]); }
+function _prepLELecture() {
+  var l = _prepLEEtat && _prepLEEtat.lectureCv;
+  return (l && l.famille === _prepLEMode) ? l : null;
+}
+function _prepLESituation() {
+  var l = _prepLELecture();
+  return retourReponseSituation(!!l, l && l.empreinte, l ? _prepLEEmpreinte() : '');
+}
+function _prepLERouteEtape(i) {
+  if (i === 0) { return 'js:_prepLERetourDepot()'; }
+  if (!(_prepLEEtat && _prepLEEtat.cvTexte && _prepLEEtat.relectureFaite) || !_prepLELecture()) { return null; }
+  if (i === 1 || i === 2) { return "js:_prepLEBarreEcran('echange')"; }
+  return i === 3 ? 'js:_prepLETerminerStructuration()' : null;
+}
+// « Préparer » ou « Assistant » cliqué depuis une page plus loin dans le parcours.
+function _prepLEBarreEcran(ecran) {
+  _prepLEMode = (dossier.modeCreation === 'maj') ? 'maj' : 'pret';
+  _prepLEDetour = false;
+  _etatTransitionIA = null;
+  if (ecran === 'depot') { _prepLERetourDepot(); return; }
+  _prepLEEcran = ecran;
+  naviguerVers(_prepLEMode === 'maj' ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien');
+}
+
 // ---------- Ecran UNIQUE "pret"/"maj" : choix assistant + collage -------
 // TACHE (retour utilisateur 2026-09-16, "pas de fenetre nulle part, integre
 // a la page") : meme patron EXACT que _reformulerCvRendreEchange() plus
@@ -9286,6 +9403,13 @@ function _prepLERendreEchange() {
   var navEtapesEchange = estMajEchange ? MAJ_CV_NAV_ETAPES : PREPARER_LETTRE_ENTRETIEN_NAV_ETAPES;
   var assistantChoisi = !!_etatTransitionIA;
   var etapeBarre = assistantChoisi ? 2 : 1;
+  var lecture = _prepLELecture();
+  var situationReponse = _prepLESituation();
+  var blocRetour = !lecture ? ''
+    : assistantChoisi ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true, suite: 'La nouvelle réponse complètera vos informations, sans effacer ce que vous avez écrit. Vérifiez ensuite qu’aucune ligne n’apparaît en double.' })
+      : htmlRetourReponseDemande({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande, quoi: 'votre CV', suite: 'La nouvelle réponse complètera vos informations, sans effacer ce que vous avez écrit. Vérifiez ensuite qu’aucune ligne n’apparaît en double.' });
+  var masques = !!lecture && !assistantChoisi && retourReponseMasqueLesAssistants({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande });
+  var suiteGardee = !!lecture && !assistantChoisi;
 
   // ----- Bloc A : choix de l'assistant -----
   var blocA = assistantChoisi
@@ -9327,14 +9451,23 @@ function _prepLERendreEchange() {
   var titrePage = estMajEchange ? 'Préparer la mise à jour' : (titreParcoursRapide(dossier.pretChoixPremier) || 'Lettre et entretien en version rapide');
   var logoPage = estMajEchange ? 'bi-pencil-square' : 'bi-file-earmark-check';
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer">' +
-    barreEtapesModule(navEtapesEchange, etapeBarre, { routeParIndex: function (i) { return i === 0 ? 'js:_prepLERetourDepot()' : null; } }) + _prepLEBandeRevoirSurEcran(estMajEchange ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien') +
+    barreEtapesModule(navEtapesEchange, etapeBarre, { routeParIndex: _prepLERouteEtape, aRevoir: function (i) { return i === 2 && _prepLESituation() === 'perimee'; } }) + _prepLEBandeRevoirSurEcran(estMajEchange ? 'mettre-a-jour-cv' : 'preparer-lettre-entretien') +
     '<div class="text-center"><h1><i class="bi ' + logoPage + '"></i> ' + titrePage + '</h1>' +
     '<p class="sousTitre">' + (assistantChoisi ? SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI : 'Votre CV part chez l’assistant de votre choix, puis vous revenez coller sa réponse ici. Tout se passe sur cette page.') + '</p></div>' +
     // Le film du chemin choisi (« version rapide » : lettre ou fiche d'entretien), seulement ici, après le choix du chemin (consigne 691).
     (!estMajEchange && dossier.pretChoixPremier && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('pret-' + dossier.pretChoixPremier) : '') +
-    blocA + blocB +
+    blocRetour + (masques ? '' : blocA + blocB) +
     '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_prepLERetourDepot()' }) + '</div>';
+    '<div class="barre-navigation-fixe">' + barreNavigation('cv', suiteGardee ? 'mettre-a-jour-cv' : null, suiteGardee ? 'Continuer' : null,
+      { onclickPrecedent: '_prepLERetourDepot()', onclickSuivant: suiteGardee ? '_prepLETerminerStructuration()' : null }) + '</div>';
+  brancherRetourReponse({
+    nouvelle: function () { _prepLEEtat.nouvelleDemande = true; _prepLERendreEchange(); },
+    garder: function () {
+      _prepLEEtat.nouvelleDemande = false;
+      _etatTransitionIA = null;
+      _prepLERendreEchange();
+    }
+  });
   if (typeof trackEvenement === 'function') { trackEvenement((estMajEchange ? 'mettre_a_jour_cv' : 'preparer_lettre_entretien') + '_echange_affiche', { assistantChoisi: assistantChoisi }); }
 
   // TACHE (Paquet B) : memorise tout clic manuel sur les 2 blocs ci-dessus.
@@ -9359,7 +9492,7 @@ function _prepLERendreEchange() {
         nomAssistant: assistant.nom,
         idAssistant: assistant.id,
         urlAssistant: assistant.url,
-        construireTexteACopier: function () { return promptCache('extraction-cv', (_prepLEEtat && _prepLEEtat.cvTexte) || ''); },
+        construireTexteACopier: function () { _prepLEEtat.empreinteEnvoi = _prepLEEmpreinte(); return promptCache('extraction-cv', (_prepLEEtat && _prepLEEtat.cvTexte) || ''); },
         onApresValidation: function (urlAssistant, nomAssistant) {
           _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
           _prepLERendreEchange();
@@ -9403,7 +9536,8 @@ function _prepLERendreEchange() {
     onContinuer: function (t) {
       var resultatImport = analyserReponseImport(t, SPECIFICATION_IMPORT);
       if (!resultatImport.succes) { return; }
-      _prepLEEtat.reponseAssistant = t;
+      _prepLEEtat.lectureCv = { famille: _prepLEMode, empreinte: _prepLEEtat.empreinteEnvoi || _prepLEEmpreinte() };
+      _prepLEEtat.nouvelleDemande = false;
       _etatTransitionIA = null;
       // TACHE (retour utilisateur 2026-09-16, "cet ecran de validation n'a
       // aucune plus-value... enleve-le completement") : plus d'ecran de

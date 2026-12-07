@@ -52,6 +52,17 @@ test('lireReponse : une fiche inconnue est nouvelle ; un retrait, un rapport de 
   assert.strictEqual(brut.items[0].genre, 'brut'); assert.strictEqual(S.lireReponse('   ', ctx()).ok, false);
 });
 
+// « Ce que j'ai changé » est toujours écrit d'avance (Denis, 07/12/2026).
+test('mise à jour sans phrase : elle est proposée d\'après « Ce qui change », sinon d\'après ce qui bouge', () => {
+  const rec = S.lireReponse(REPONSE_MAJ, ctx()).items[0];
+  assert.strictEqual(S.evaluer(rec, ctx()).revision, rec.revision, 'la phrase de la proposition est gardée telle quelle');
+  const avecResume = S.evaluer(Object.assign({}, rec, { revision: '', champs: Object.assign({}, rec.champs, { maj_resume: 'Vous pouvez être assisté.' }) }), ctx());
+  assert.strictEqual(avecResume.revision, 'Vous pouvez être assisté.');
+  assert.strictEqual(avecResume.demande.revision, 'Vous pouvez être assisté.');
+  const sansRien = S.evaluer(Object.assign({}, rec, { revision: '' }), ctx());
+  assert.match(sansRien.revision, /^Fiche mise à jour : texte/);
+});
+
 test('evaluer (mise à jour) : sur la vraie fiche, la demande part, la phrase est exigée, le diff est donné', () => {
   const rec = S.lireReponse(REPONSE_MAJ, ctx()).items[0];
   const ev = S.evaluer(rec, ctx());

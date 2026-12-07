@@ -171,7 +171,13 @@ function regardRecruteurEtatNeuf() {
     reponseBrut: '',
     rapport: null,           // RapportRegardRecruteur (rapportResponseParser.js)
     erreurLecture: '',
-    reponsesQuestions: {}     // { 'g0'..'g4', 'cv0'..'cvN' } : reponses ecrites facultatives
+    reponsesQuestions: {},    // { 'g0'..'g4', 'cv0'..'cvN' } : reponses ecrites facultatives
+    // Retour apres une lecture recue (consigne 728, brique modules/retour-reponse/).
+    empreinteEnvoi: '',       // ce qui a servi a la derniere demande
+    empreinteReponse: '',     // ce qui a servi a la lecture affichee
+    modeReponse: null,        // mode (texte ou image) de la lecture affichee
+    nouvelleDemande: false,
+    attente: ''               // lecture arrivee, en attente du choix de la personne
   };
 }
 
@@ -184,6 +190,16 @@ var _regardRecruteurDetourPresentation = false;
 // fige a la toute premiere apparition du bouton dans la session (des qu'une
 // image est ajoutee et pas encore masquee), jamais reinitialise ensuite.
 var _rrPulseMasquerJusquA = null;
+
+// Une lecture reussie est-elle la ?
+function _rrLectureGardee(etat) {
+  return !!(etat && etat.rapport && !etat.rapport.analyseImpossible);
+}
+// Reponses ecrites aux questions tirees du CV (les questions generales, elles, ne changent pas).
+function _rrReponsesLieesAuCv(etat) {
+  var r = (etat && etat.reponsesQuestions) || {};
+  return Object.keys(r).filter(function (cle) { return cle.indexOf('cv') === 0 && String(r[cle] || '').trim(); }).length;
+}
 
 // ---- Route + presentation ------------------------------------------------
 
@@ -244,6 +260,7 @@ function regardRecruteurRevenirDeLaPresentation() {
 function regardRecruteurRetour() {
   var vue = _regardRecruteurEtat && _regardRecruteurEtat.vue;
   var prec = vue ? RR_VUE_RETOUR[vue] : null;
+  if (vue === 'regard' && _rrLectureGardee(_regardRecruteurEtat)) { prec = 'choix-assistant'; }
   if (prec && typeof _regardRecruteurRenduVue === 'function') {
     _regardRecruteurRenduVue(prec);
     return;
@@ -505,9 +522,28 @@ function ouvrirRegardRecruteur() {
     return res.texte;
   }
 
+  // Ce qui a servi a demander la lecture. Une image est reconnue a sa taille et a sa fin : inutile de relire des megaoctets a chaque affichage.
+  function _rrEmpreinte() {
+    _rrLireCiblageGlobal();
+    var c = etat.ciblage || {};
+    return retourReponseEmpreinte([etat.modeTexte ? 'texte' : 'image', etat.modeTexte ? etat.cvTexte : '',
+      etat.modeTexte ? '' : etat.images.map(function (i) { var d = String(i.dataUrl || ''); return d.length + ':' + d.slice(-64); }).join('|'),
+      c.posteVise, c.entrepriseCiblee, c.siteEntreprise, c.offreEmploi, c.typeStructure]);
+  }
+  function _rrSituation() {
+    if (!_rrLectureGardee(etat)) { return ''; }
+    return retourReponseSituation(true, etat.empreinteReponse, etat.empreinteReponse ? _rrEmpreinte() : '');
+  }
+  function _rrNouvelleDemande() {
+    etat.nouvelleDemande = true;
+    if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
+    afficherVue('choix-assistant');
+  }
+
   // Interprete la reponse collee -> etat.rapport, ou bascule sur
   // 'erreur-lecture'.
-  function traiterReponseCollee(texte) {
+  // accord : la personne a choisi de prendre la nouvelle lecture.
+  function traiterReponseCollee(texte, accord) {
     etat.reponseBrut = texte || '';
     var contexte = {
       modeAnalyse: etat.modeTexte ? 'texte' : 'image',
@@ -516,9 +552,27 @@ function ouvrirRegardRecruteur() {
     var dep = {};
     if (typeof extraireBlocJSONDepuisTexte === 'function') { dep.extraireJSON = extraireBlocJSONDepuisTexte; }
     try {
-      etat.rapport = regardRecruteurParserRapport(texte, contexte, dep);
-      etat.erreurLecture = '';
+      var rapport = regardRecruteurParserRapport(texte, contexte, dep);
       if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
+      // Des reponses ecrites ne sont jamais effacees sans accord (consigne 728).
+      if (!accord && !rapport.analyseImpossible && _rrLectureGardee(etat) && _rrReponsesLieesAuCv(etat)) {
+        etat.attente = texte;
+        afficherVue('choix-assistant');
+        return;
+      }
+      // Une lecture « impossible » ne remplace pas une lecture reussie.
+      if (rapport.analyseImpossible && _rrLectureGardee(etat)) {
+        etat.erreurLecture = 'reponse_illisible';
+        afficherVue('erreur-lecture');
+        return;
+      }
+      Object.keys(etat.reponsesQuestions).forEach(function (cle) { if (cle.indexOf('cv') === 0) { delete etat.reponsesQuestions[cle]; } });
+      etat.rapport = rapport;
+      etat.erreurLecture = '';
+      etat.empreinteReponse = etat.empreinteEnvoi || _rrEmpreinte();
+      etat.modeReponse = !!etat.modeTexte;
+      etat.attente = '';
+      etat.nouvelleDemande = false;
       _rrTrack('regard_recruteur_rapport_lu', {
         mode: contexte.modeAnalyse,
         impossible: etat.rapport.analyseImpossible ? 1 : 0,
@@ -526,7 +580,8 @@ function ouvrirRegardRecruteur() {
       });
       afficherVue('regard');
     } catch (e) {
-      etat.rapport = null;
+      // La lecture deja recue reste la.
+      if (!_rrLectureGardee(etat)) { etat.rapport = null; }
       etat.erreurLecture = (e && e.code) || 'reponse_illisible';
       _rrTrack('regard_recruteur_reponse_illisible');
       afficherVue('erreur-lecture');
@@ -902,7 +957,11 @@ function ouvrirRegardRecruteur() {
   // ------------------------------------------------------------------
   function vueChoixAssistantHTML() {
     var etapes = (typeof ETAPES_DETAIL_CHOIX_IA !== 'undefined') ? ETAPES_DETAIL_CHOIX_IA : [];
-    return '<div class="regard-recruteur-choix">' +
+    if (etat.attente) { return htmlRetourReponseArrivee({ reponses: _rrReponsesLieesAuCv(etat) }); }
+    var situation = _rrSituation();
+    var retour = htmlRetourReponseDemande({ situation: situation, nouvelleDemande: etat.nouvelleDemande, quoi: (etat.modeTexte ? 'votre CV' : 'votre image') + ' ou les informations de votre candidature' });
+    if (retourReponseMasqueLesAssistants({ situation: situation, nouvelleDemande: etat.nouvelleDemande })) { return retour; }
+    return retour + '<div class="regard-recruteur-choix">' +
       '<p class="rr-accroche">Dernière étape avant l’envoi : avec quel assistant en ligne faire lire votre CV&nbsp;? <strong>Cliquer sur un assistant prépare et copie tout, puis l’ouvre</strong> : vous n’avez rien à taper.</p>' +
       // Les gestes a faire chez l'assistant se disent ICI, sur l'ecran d'avant, ou la personne lit tranquillement : l'ecran du retour reste libre (decision Denis 2026-10-28, consigne 35).
       (etat.modeTexte
@@ -950,6 +1009,7 @@ function ouvrirRegardRecruteur() {
           idAssistant: assistant.id,
           urlAssistant: assistant.url,
           construireTexteACopier: function () {
+            etat.empreinteEnvoi = _rrEmpreinte();
             var texte = construireTexteAssistant();
             etat.promptTexte = texte;
             etat.assistantChoisi = { id: assistant.id, nom: assistant.nom, url: assistant.url };
@@ -983,7 +1043,8 @@ function ouvrirRegardRecruteur() {
   }
 
   function vueCollerHTML() {
-    return '<div class="regard-recruteur-coller">' + htmlCollageUniquePage('RegardRecruteur') + '</div>';
+    var retour = _rrLectureGardee(etat) ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '';
+    return retour + '<div class="regard-recruteur-coller">' + htmlCollageUniquePage('RegardRecruteur') + '</div>';
   }
 
   function vueCollerBrancher() {
@@ -1095,6 +1156,7 @@ function ouvrirRegardRecruteur() {
 
   function vueRegardHTML() {
     var r = etat.rapport;
+    var lectureSurTexte = (etat.modeReponse === null || etat.modeReponse === undefined) ? etat.modeTexte : etat.modeReponse;
     if (!r) { return '<p>Aucune lecture disponible. <button type="button" class="btn btn-outline-secondary btn-sm" data-rr-aller="coller">Coller une réponse</button></p>'; }
 
     if (r.analyseImpossible) {
@@ -1120,7 +1182,7 @@ function ouvrirRegardRecruteur() {
         '</div>';
     }
 
-    var bandeauMode = etat.modeTexte
+    var bandeauMode = lectureSurTexte
       ? '<div class="rr-bandeau">Lecture sur le texte seul : <strong>4 parties</strong>. La présentation et les couleurs demandent une image.</div>'
       : '<div class="rr-bandeau">Vous avez envoyé une image de votre CV : les <strong>6 parties</strong> sont disponibles.</div>';
 
@@ -1155,7 +1217,7 @@ function ouvrirRegardRecruteur() {
       '<div class="rr-encart"><span>&#128172;</span><span>La bibliothèque complète des questions d’entretien vivra dans le module <strong>M’entraîner à un entretien</strong>. Ici : de quoi anticiper à partir de votre CV.</span></div>' +
       '</div></details>';
 
-    var imageAnalysee = etat.modeTexte ? '' :
+    var imageAnalysee = lectureSurTexte ? '' :
       '<details class="rr-bloc"><summary><span class="rr-num-emoji">&#128274;</span> L’image analysée</summary>' +
       '<div class="rr-bloc-corps"><p style="margin:0;">Vous avez masqué nom, photo et coordonnées avant l’envoi : <strong>c’est une bonne pratique, jamais un défaut</strong>, et la lecture n’en tient pas compte. Sur le CV que vous enverrez, pensez à remettre nom, prénom, code postal et ville, et vos moyens de contact (rappel dans votre fiche en fin de parcours).</p></div></details>';
 
@@ -1403,6 +1465,7 @@ function ouvrirRegardRecruteur() {
         '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '';
+    var suiteGardee = vue === 'choix-assistant' && _rrLectureGardee(etat) && !etat.attente;
     var bouton = '<div><button type="button" id="rrBtnRevoirPresentation" class="btn-revoir-module"><i class="bi bi-image"></i> Revoir la présentation</button></div>' + noteHtml;
     var encart = '';
 
@@ -1414,13 +1477,15 @@ function ouvrirRegardRecruteur() {
     // du meme module garde le titre normal.
     app.innerHTML =
       '<div class="page-catalogue-contenu regard-recruteur-parcours">' +
-      (typeof barreEtapesModule === 'function' ? barreEtapesModule(RR_ETAPES, idxEtape, { routeParIndex: _rrRouteEtape }) : '') +
+      (typeof barreEtapesModule === 'function' ? barreEtapesModule(RR_ETAPES, idxEtape, { routeParIndex: _rrRouteEtape, aRevoir: function (i) { return i === 2 && _rrSituation() === 'perimee'; } }) : '') +
       (typeof htmlBandeRepriseModule === 'function' ? htmlBandeRepriseModule(bouton, encart) : bouton + encart) +
       htmlTitreEtapeModule('bi-image', 'Un regard sur mon CV', RR_TITRES[vue] || '') +
+      ((vue === 'regard' || vue === 'fiche') ? htmlRetourReponseResultat(_rrSituation()) : '') +
       '<div id="rrContenu">' + contenuVue(vue) + '</div>' +
       '</div>' +
       '<div class="barre-navigation-fixe">' +
-      (typeof barreNavigation === 'function' ? barreNavigation('cv', null, null, { onclickPrecedent: 'regardRecruteurRetour()', terminerParcours: vue === 'fiche', onclickTerminer: 'terminerParcoursSansFenetre()' }) : '') +
+      // « Continuer » reste ouvert sur la page des assistants tant qu'une lecture est gardee.
+      (typeof barreNavigation === 'function' ? barreNavigation('cv', suiteGardee ? 'regard-recruteur' : null, suiteGardee ? 'Continuer' : null, { onclickPrecedent: 'regardRecruteurRetour()', onclickSuivant: suiteGardee ? "regardRecruteurAllerVue('regard')" : null, terminerParcours: vue === 'fiche', onclickTerminer: 'terminerParcoursSansFenetre()' }) : '') +
       '</div>';
 
     // La fleche « Precedent » du navigateur retrouve cette vue (brique B.24).
@@ -1433,6 +1498,17 @@ function ouvrirRegardRecruteur() {
     if (btnRevoir) { btnRevoir.addEventListener('click', regardRecruteurRetourVersPresentation); }
 
     brancherVue(vue);
+    brancherRetourReponse({
+      nouvelle: _rrNouvelleDemande,
+      garder: function () {
+        etat.nouvelleDemande = false;
+        if (typeof _intervalleDecompteIA !== 'undefined' && _intervalleDecompteIA) { clearInterval(_intervalleDecompteIA); }
+        if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
+        afficherVue('choix-assistant');
+      },
+      prendre: function () { traiterReponseCollee(etat.attente, true); },
+      ancienne: function () { etat.attente = ''; etat.nouvelleDemande = false; afficherVue('regard'); }
+    });
 
     if (typeof activerChampsStandardises === 'function') {
       var zc = document.getElementById('rrContenu');

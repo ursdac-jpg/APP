@@ -344,11 +344,15 @@ function evaluer(rec, ctx) {
   sortie.sourcesAAjouter = clM.aAjouter; problemesDeSources(clM, pb);
   // Le contrôle de la fiche connaît déjà ces sources (ajoutées au registre en même temps, ou signalées plus haut) : pas de second message.
   const connuesM = Array.isArray(cx.sourcesConnues) ? cx.sourcesConnues.concat(clM.aAjouter.map(function (x) { return x.nom; }), clM.sansAdresse, clM.enHttp) : cx.sourcesConnues;
-  const r = ficheChamps.appliquerModification(existante.texte, { changements: ch, revision: String(rec.revision || '').trim() || 'a preciser', formeSeule: false, datation: 'garder' },
+  // « Ce que j'ai changé » n'est jamais laissé vide (Denis, 07/12/2026) : la phrase de la proposition, sinon son « Ce qui change », sinon la liste de ce qui bouge.
+  // Elle reste modifiable à l'écran ; vidée à la main, elle est de nouveau demandée.
+  const bouge = (ch.corps !== undefined ? ['texte'] : []).concat(sortie.champsChanges.map(function (x) { return String(x.libelle).toLowerCase(); }));
+  sortie.revision = String(rec.revision || '').trim() || ch.maj_resume || ('Fiche mise à jour : ' + bouge.join(', ') + '.');
+  const r = ficheChamps.appliquerModification(existante.texte, { changements: ch, revision: sortie.revision, formeSeule: false, datation: 'garder' },
     { aujourdhui: cx.aujourdhui, sourcesConnues: connuesM, lexiqueIds: cx.lexiqueIds });
   if (!r.ok) { pb.push(String(r.erreur)); }
   else {
-    sortie.demande = { type: 'fiche-champs', rayon: existante.rayon, nom: rec.fiche + '.md', changements: ch, revision: String(rec.revision || '').trim(), formeSeule: false, datation: 'garder' };
+    sortie.demande = { type: 'fiche-champs', rayon: existante.rayon, nom: rec.fiche + '.md', changements: ch, revision: sortie.revision, formeSeule: false, datation: 'garder' };
     effetSurLexique(rec.fiche, r.texte, cx, sortie);
   }
   return sortie;
@@ -456,7 +460,7 @@ function appliquer(texteSas, actions, ctx) {
 function lister(texteSas, ctx) {
   const lignes = parserSas(texteSas).map(function (r) {
     const ev = evaluer(r, ctx);
-    return { id: r.id, genre: r.genre, rayon: r.rayon, fiche: r.fiche, titre: r.titre, creeLe: r.cree_le, depuisChangement: r.depuis_changement || null, origine: r.origine, prev: (ctx && ctx.prevDe) ? ctx.prevDe(r) : '', revision: r.revision || '', problemes: ev.problemes, sourcesAAjouter: ev.sourcesAAjouter, phrase: ev.phrase || null, exigeRevision: ev.exigeRevision, relue: !!ev.relue, demande: ev.demande, ressemble: ev.ressemble || [], champsChanges: ev.champsChanges, effetLexique: ev.effetLexique || [], corps: ev.corps, sources: ev.sources.map(function (nom) {
+    return { id: r.id, genre: r.genre, rayon: r.rayon, fiche: r.fiche, titre: r.titre, creeLe: r.cree_le, depuisChangement: r.depuis_changement || null, origine: r.origine, prev: (ctx && ctx.prevDe) ? ctx.prevDe(r) : '', revision: ev.revision || r.revision || '', problemes: ev.problemes, sourcesAAjouter: ev.sourcesAAjouter, phrase: ev.phrase || null, exigeRevision: ev.exigeRevision, relue: !!ev.relue, demande: ev.demande, ressemble: ev.ressemble || [], champsChanges: ev.champsChanges, effetLexique: ev.effetLexique || [], corps: ev.corps, sources: ev.sources.map(function (nom) {
       const d = (r.sources_detail || []).filter(function (x) { return x.nom === nom; })[0] || {}, reg = (ctx && ctx.adresseDe) ? ctx.adresseDe(nom) : '';
       // adresse : celle du registre quand la source y est ; adressePropose : celle donnée par la collecte, à ajouter au registre après vérification
       return { nom: nom, adresse: reg || d.url || '', auRegistre: !!reg, titre: d.titre || '', adressePropose: reg ? '' : (d.url || ''), aAjouter: ev.sourcesAAjouter.some(function (x) { return x.nom === nom; }) };

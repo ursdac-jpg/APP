@@ -82,7 +82,8 @@ function htmlRetourReponseDemande(o) {
   }
   if (o.situation !== 'la') { return ''; }
   if (o.nouvelleDemande) {
-    return _retourReponseBloc(false, 'Nouvelle demande', 'Votre réponse actuelle est gardée tant que la nouvelle n’est pas arrivée.',
+    // o.suite : ce que la nouvelle réponse fera, quand le parcours ne remplace pas l'ancienne.
+    return _retourReponseBloc(false, 'Nouvelle demande', o.suite || 'Votre réponse actuelle est gardée tant que la nouvelle n’est pas arrivée.',
       _retourReponseBouton('garder', 'Garder ma réponse actuelle', false));
   }
   return _retourReponseBloc(false, 'Votre réponse est déjà là', 'L’assistant a déjà répondu. Il n’y a rien à refaire : vous pouvez continuer.',
@@ -116,11 +117,16 @@ function htmlRetourReponseEchec() {
 
 // Une nouvelle réponse arrive alors que la personne avait travaillé sur l'ancienne : à elle de choisir.
 //  Cases cochées : o.nombre, o.unite : [singulier, pluriel], o.lieu. Document retouché : o.retouche (« votre lettre »).
-//  Analyse dont des points ont été traités : o.traites (nombre).
+//  Texte retouché ailleurs que dans « Vos documents » : o.retouche et o.ou. Analyse dont des points ont été traités : o.traites (nombre).
 function htmlRetourReponseArrivee(o) {
   var explication;
-  if (o.traites) {
+  if (o.reponses) {
+    explication = 'Vous aviez écrit ' + o.reponses + (o.reponses > 1 ? ' réponses' : ' réponse') + ' aux questions de l’ancienne lecture. La nouvelle pose d’autres questions : ' +
+      (o.reponses > 1 ? 'ces réponses seront effacées' : 'cette réponse sera effacée') + '. Vos réponses aux questions générales restent.';
+  } else if (o.traites) {
     explication = 'Vous aviez déjà traité ' + o.traites + (o.traites > 1 ? ' points' : ' point') + ' de l’ancienne analyse. Avec la nouvelle, ce suivi repart de zéro. Les changements faits dans votre CV restent.';
+  } else if (o.retouche && o.ou) {
+    explication = 'Vous aviez retouché ' + o.retouche + ' ' + o.ou + '. La nouvelle réponse le remplace : vos retouches seront perdues.';
   } else if (o.retouche) {
     explication = 'Vous aviez retouché ' + o.retouche + ' dans « Vos documents ». La nouvelle réponse la remplace : vos retouches seront perdues.';
   } else {

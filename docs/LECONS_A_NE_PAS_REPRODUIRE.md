@@ -2049,3 +2049,8 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 - **Symptôme** : depuis le détail des prix, la fiche « chèque énergie » s'ouvrait, mais « Revenir à Comprendre les chiffres » disparaissait sans changer de page. Trouvé à l'essai, avant livraison ; la maquette avait le même défaut.
 - **Cause** : `comprendreLeCadreOuvrirFiche` appelé sans son cinquième argument, la fonction de retour ; le libellé et la route suffisent à afficher le bouton, pas à le faire marcher.
 - **Règle** : pour envoyer vers une fiche, passer la fonction de retour (avec `memoriserPositionPourRetour`), et cliquer le bouton de retour pendant l'essai, pas seulement le bouton d'aller. Une maquette « boutons câblés » se vérifie aller ET retour.
+
+### 9.268 Déposer une mise à jour de fiche sans la phrase « Ce que j’ai changé » (2026-12-07)
+- **Symptôme** : au moment de valider, l’outil de veille demandait à Denis d’écrire lui-même ce qui avait changé dans deux fiches préparées par Claude.
+- **Cause** : le dépôt portait `maj_resume` mais pas de nouvelle ligne `revisions` ; le gabarit ne montrait aucune des deux et le contrôle ne les exigeait pas.
+- **Règle** : toute mise à jour porte les deux phrases. Le gabarit les montre, le contrôle les exige, et l’outil en propose une si une réponse l’oublie.
