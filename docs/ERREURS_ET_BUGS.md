@@ -1,5 +1,8 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 07/12/2026 : sur téléphone, point rouge « son coupé » géant et pied de « Mes réglages » sur deux lignes (corrigé)
+Symptôme (Denis) : le point faisait 44 px sur une roue de 38 px ; « Terminé » et « Tout remettre » l’un sous l’autre à 360 px et moins. Cause : le point utilisait `::after`, déjà pris par la zone à toucher de 44 px (`css/style.css`) ; les deux boutons demandaient 334 px pour 328 disponibles (mesure faite à 375 px seulement). Correction : point sur `::before` ; le second bouton prend la place restante.
+
 ## 06/12/2026 : quatre boutons « Voir … dans Comprendre les chiffres » (Nouveautés) sans effet de défilement
 Symptôme : chômage, inscrits, offres et emploi salarié ouvraient le module sans aller à la carte. Cause : repère `carte-…` alors que ces cartes s'appellent `comprendre-les-chiffres-carte-…`. Corrigé, test ajouté dans `tests/comprendreLesChiffresBlocSmic.test.js`.
 

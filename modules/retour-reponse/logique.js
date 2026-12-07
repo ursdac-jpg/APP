@@ -11,10 +11,44 @@
 // ============================================================
 
 // Empreinte de ce qui a servi à demander la réponse. Les espaces et retours à la ligne en trop ne comptent pas.
+// Condensé court, jamais le texte lui-même : ni le CV ni une lettre de recommandation ne sont recopiés dans la sauvegarde.
 function retourReponseEmpreinte(parties) {
-  return JSON.stringify((parties || []).map(function (p) {
+  var texte = JSON.stringify((parties || []).map(function (p) {
     return String(p === null || p === undefined ? '' : p).replace(/\s+/g, ' ').trim();
   }));
+  var a = 2166136261;
+  var b = 5381;
+  for (var i = 0; i < texte.length; i++) {
+    var c = texte.charCodeAt(i);
+    a = Math.imul(a ^ c, 16777619);
+    b = Math.imul(b, 33) ^ c;
+  }
+  return texte.length + '-' + (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
+}
+
+// ---------- Réponses qui deviennent un document (lettre, préparation d'entretien) ----------
+// Mémorise, à côté du document, ce qui l'a demandé (vide s'il vient d'un autre parcours) et ce qu'il contenait en arrivant.
+function retourReponseNoter(doc, empreinteDemande, signature) {
+  doc.retour = { empreinte: empreinteDemande || '', recu: signature };
+}
+// La personne a-t-elle retouché le document depuis son arrivée ?
+function retourReponseRetouchee(doc, signature) {
+  return !!(doc && doc.retour && doc.retour.recu !== signature);
+}
+// Passer d'une version de lettre à l'autre n'est pas une retouche.
+function retourReponseSignatureLettre(l) {
+  l = l || {};
+  var versions = l.versions || [];
+  var active = versions[l.versionActive || 0] || {};
+  var courante = (l.lettre && l.lettre.texte) || '';
+  var parties = [];
+  versions.forEach(function (v) { parties.push(v.objet, v.texte); });
+  parties.push(courante !== (active.texte || '') ? courante : '');
+  return retourReponseEmpreinte(parties);
+}
+function retourReponseSignatureEntretien(f) {
+  f = f || {};
+  return retourReponseEmpreinte([f.presentation, JSON.stringify(f.pointsAPreparer || []), JSON.stringify(f.questionsAnticipees || []), JSON.stringify(f.questionsDuCandidat || [])]);
 }
 
 // '' : pas de réponse ; 'la' : réponse là, rien de changé ; 'perimee' : les informations ont changé depuis.
@@ -33,8 +67,10 @@ function _retourReponseBloc(attention, titre, texte, boutons) {
     '</div>';
 }
 
-function _retourReponseBouton(action, libelle, principal) {
-  return '<button type="button" class="btn ' + (principal ? 'btn-primary' : 'btn-outline-secondary') + ' btn-sm" data-retour-reponse="' + action + '">' + libelle + '</button>';
+// onclick : pour une page qui ne passe pas par brancherRetourReponse (« Vos documents »).
+function _retourReponseBouton(action, libelle, principal, onclick) {
+  return '<button type="button" class="btn ' + (principal ? 'btn-primary' : 'btn-outline-secondary') + ' btn-sm" data-retour-reponse="' + action + '"' +
+    (onclick ? ' onclick="' + onclick + '"' : '') + '>' + libelle + '</button>';
 }
 
 // Bloc en haut de la page des assistants (et de la page « Coller la réponse »).
@@ -59,11 +95,18 @@ function retourReponseMasqueLesAssistants(o) {
 }
 
 // En haut du résultat, quand les informations ont changé depuis.
-function htmlRetourReponseResultat(situation) {
+function htmlRetourReponseResultat(situation, onclick) {
   if (situation !== 'perimee') { return ''; }
   return _retourReponseBloc(true, 'Cette réponse date d’avant votre dernière modification',
     'Elle reste lisible. Pour qu’elle tienne compte de vos changements, demandez-en une nouvelle.',
-    _retourReponseBouton('nouvelle', 'Faire une nouvelle demande', false));
+    _retourReponseBouton('nouvelle', 'Faire une nouvelle demande', false, onclick));
+}
+
+// Écran « Réponse » quand le document est déjà arrivé : le voir, ou coller une autre réponse.
+//  o.titre, o.voir : libellés propres au parcours.
+function htmlRetourReponseImportee(o) {
+  return _retourReponseBloc(false, o.titre, 'Vous pouvez la voir, ou coller une autre réponse de l’assistant.',
+    _retourReponseBouton('voir', o.voir, true) + _retourReponseBouton('recoller', 'Coller une nouvelle réponse', false));
 }
 
 // La nouvelle réponse n'a rien donné : celle d'avant reste affichée, et c'est dit.
@@ -71,12 +114,13 @@ function htmlRetourReponseEchec() {
   return _retourReponseBloc(true, 'La nouvelle réponse n’a pas pu être utilisée', 'Votre réponse précédente est gardée, la voici.', '');
 }
 
-// Une nouvelle réponse arrive alors que la personne avait coché des éléments : à elle de choisir.
-//  o.nombre : cases cochées ; o.unite : [singulier, pluriel] ; o.lieu : nom de l'endroit où elle a coché.
+// Une nouvelle réponse arrive alors que la personne avait travaillé sur l'ancienne : à elle de choisir.
+//  Cases cochées : o.nombre, o.unite : [singulier, pluriel], o.lieu. Document retouché : o.retouche (« votre lettre »).
 function htmlRetourReponseArrivee(o) {
-  var unite = o.unite[o.nombre > 1 ? 1 : 0];
-  return _retourReponseBloc(true, 'Une nouvelle réponse est arrivée',
-    'Vous aviez coché ' + o.nombre + ' ' + unite + ' dans « ' + o.lieu + ' » avec l’ancienne réponse. La nouvelle réponse remplace la liste : vos coches seront à refaire.',
+  var explication = o.retouche
+    ? 'Vous aviez retouché ' + o.retouche + ' dans « Vos documents ». La nouvelle réponse la remplace : vos retouches seront perdues.'
+    : 'Vous aviez coché ' + o.nombre + ' ' + o.unite[o.nombre > 1 ? 1 : 0] + ' dans « ' + o.lieu + ' » avec l’ancienne réponse. La nouvelle réponse remplace la liste : vos coches seront à refaire.';
+  return _retourReponseBloc(true, 'Une nouvelle réponse est arrivée', explication,
     _retourReponseBouton('prendre', 'Prendre la nouvelle réponse', true) + _retourReponseBouton('ancienne', 'Garder l’ancienne', false));
 }
 
@@ -97,6 +141,11 @@ if (typeof module !== 'undefined' && module.exports) {
     htmlRetourReponseDemande: htmlRetourReponseDemande,
     htmlRetourReponseResultat: htmlRetourReponseResultat,
     htmlRetourReponseEchec: htmlRetourReponseEchec,
+    htmlRetourReponseImportee: htmlRetourReponseImportee,
+    retourReponseNoter: retourReponseNoter,
+    retourReponseRetouchee: retourReponseRetouchee,
+    retourReponseSignatureLettre: retourReponseSignatureLettre,
+    retourReponseSignatureEntretien: retourReponseSignatureEntretien,
     htmlRetourReponseArrivee: htmlRetourReponseArrivee
   };
 }

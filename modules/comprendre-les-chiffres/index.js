@@ -1103,6 +1103,57 @@ function _comprendreLesChiffresInflationLecture(I) {
     lignes.join('') + (items ? '<ul class="comprendre-les-chiffres-lecture-liste">' + items + '</ul>' : '') + '</div>';
 }
 
+// « Dans le détail » (consigne 733, maquette validée par Denis le 07/12/2026) : les prix un par un, énergie puis aliments, et ce qui est annoncé.
+// Tout vient de donnees/smic-inflation.json (inflation.detail et inflation.annonces). L'Insee ne publie ce détail qu'avec les résultats définitifs :
+// il porte donc son propre mois, qui peut avoir un mois de retard sur le chiffre du haut. Une ligne absente un mois n'est simplement pas écrite.
+// Seules les lignes que l'Insee cite chaque mois sont suivies (les fruits et légumes cités un par un changent d'un mois à l'autre).
+function _comprendreLesChiffresInflationDetail(I, aujourdhui) {
+  var d = I && I.detail;
+  if (!d || !d.mois) { return ''; }
+  var nomMois = _comprendreLesChiffresInflationNomMois, enClair = _comprendreLesChiffresSmicMoisEnClair, ech = _comprendreLesChiffresEchappe;
+  var valides = function (liste) { return (liste || []).filter(function (x) { return x && x.nom && typeof x.sur_un_an === 'number' && isFinite(x.sur_un_an); }); };
+  var pct = function (v) { return (v > 0 ? '+' : '') + _comprendreLesChiffresFormatPourcent(v, 1); };
+  var source = function (x) { return 'Insee, « ' + x.nom + ' » sur un an, ' + nomMois(d.mois); };
+  var groupe = function (id, titre, lignes) {
+    if (!lignes.length) { return ''; }
+    var corps = lignes.map(function (x) {
+      var sens = x.sur_un_an > 0 ? 'hausse' : (x.sur_un_an < 0 ? 'baisse' : 'stable');
+      var mot = x.sur_un_an > 0 ? 'plus cher' : (x.sur_un_an < 0 ? 'moins cher' : 'même prix');
+      return '<tr><td class="nom">' + ech(x.nom) + '</td>' +
+        '<td data-label="Sur un an"><span class="comprendre-les-chiffres-sens--' + sens + '">' + _comprendreLesChiffresSmicChiffre(pct(x.sur_un_an), source(x)) + ' ' + mot + '</span></td>' +
+        '<td data-label="100 € il y a un an">' + _comprendreLesChiffresSmicChiffre(_comprendreLesChiffresFormatEuros(100 + x.sur_un_an), 'Calcul : 100 € avec le chiffre de l’Insee, ' + nomMois(d.mois)) + '</td></tr>';
+    }).join('');
+    var tableau = '<div class="comprendre-les-chiffres-tableau-postes-zone"><table class="comprendre-les-chiffres-tableau-postes"><thead><tr>' +
+      '<th scope="col">Produit</th><th scope="col">Sur un an</th><th scope="col">100 € il y a un an font aujourd’hui</th></tr></thead><tbody>' + corps + '</tbody></table></div>';
+    var barres = lignes.map(function (x) { return { nom: x.nom, texte: pct(x.sur_un_an), n: x.sur_un_an, source: source(x) }; });
+    return '<p class="comprendre-les-chiffres-vues-titre mt-3">' + titre + '</p>' +
+      _comprendreLesChiffresVuesAssembler(id, tableau, [{ titre: titre + ' : sur un an', lignes: barres, signe: true }], null, { sansLignes: true });
+  };
+  var energie = valides(d.energie), aliments = valides(d.alimentation);
+  if (!energie.length && !aliments.length) { return ''; }
+  var avant = String(d.mois).replace(/^(\d{4})/, function (an) { return String(parseInt(an, 10) - 1); });
+  var h = '<div class="comprendre-les-chiffres-inflation-detail" id="inflation-detail">' +
+    '<p class="comprendre-les-chiffres-indic-q">Dans le détail : qu’est-ce qui coûte plus cher ?</p>' +
+    '<p class="comprendre-les-chiffres-note">Chiffres définitifs ' + _clnDeMois(nomMois(d.mois)).replace(nomMois(d.mois), '<b>' + ech(nomMois(d.mois)) + '</b>') + ', comparés à ' + ech(nomMois(avant)) +
+    '. L’Insee publie ce détail au milieu du mois suivant : il peut avoir un mois de retard sur le chiffre du haut.</p>';
+  if (energie.length) {
+    h += groupe('inflation-detail-energie', 'L’énergie', energie) +
+      '<p class="mt-2"><button type="button" class="btn btn-outline-primary" data-comprendre-les-chiffres-aide-energie><i class="bi bi-lightning-charge" aria-hidden="true"></i> Une aide pour payer l’énergie</button></p>';
+  }
+  h += groupe('inflation-detail-aliments', 'Les aliments', aliments);
+  var annonces = (I.annonces || []).filter(function (a) { return a && a.quoi && a.texte && (!a.jusqu_au || aujourdhui <= a.jusqu_au); });
+  if (annonces.length) {
+    h += '<div class="comprendre-les-chiffres-inflation-lecture mt-3"><p class="comprendre-les-chiffres-lecture-titre">Ce qui est annoncé</p><ul class="comprendre-les-chiffres-lecture-liste">' +
+      annonces.map(function (a) {
+        return '<li><b>' + ech(a.quoi) + ' :</b> ' + ech(a.texte) + (a.source && a.source.url
+          ? ' <a class="comprendre-les-chiffres-pastille" href="' + ech(a.source.url) + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la page</a>' : '') + '</li>';
+      }).join('') + '</ul>' +
+      '<p class="comprendre-les-chiffres-note">Ici ne figurent que les changements de prix annoncés officiellement.</p>' +
+      '<p class="mb-0"><button type="button" class="btn btn-outline-primary" data-comprendre-les-chiffres-ce-qui-change><i class="bi bi-calendar-event" aria-hidden="true"></i> Voir ce qui change</button></p></div>';
+  }
+  return h + _comprendreLesChiffresSmicSourceLigne('D’après l’Insee, détail ' + _clnDeMois(nomMois(d.mois)), d.source, d.publie_le ? 'publié le ' + enClair(d.publie_le) : '') + '</div>';
+}
+
 function _comprendreLesChiffresRenduCarteInflation(D, etat) {
   var I = D.inflation, L = I.dernier, Pr = I.precedent, An = I.il_y_a_un_an;
   var enClair = _comprendreLesChiffresSmicMoisEnClair;
@@ -1141,6 +1192,7 @@ function _comprendreLesChiffresRenduCarteInflation(D, etat) {
     }
   });
   corps += _comprendreLesChiffresVuesAssembler('inflation-postes', _comprendreLesChiffresInflationTableau(I), [{ titre: 'Hausse des prix sur un an, par poste', lignes: lignesPostes, signe: true }], null, { sansLignes: true });
+  corps += _comprendreLesChiffresInflationDetail(I, _comprendreLesChiffresAujourdhuiIso());
   corps += _comprendreLesChiffresInflationTemps(I);
   if (L.provisoire) {
     corps += '<div class="comprendre-les-chiffres-encart small"><i class="bi bi-info-circle"></i> Estimation provisoire. Résultats définitifs prévus le ' + enClair(I.resultats_definitifs_prevus) + '.</div>';
@@ -5438,6 +5490,25 @@ function _comprendreLesChiffresBrancherAccueil() {
   _comprendreLesChiffresBrancherMaFiche();
   _comprendreLesChiffresBrancherBmo();
   _comprendreLesChiffresBrancherVues();
+  // Les deux boutons du détail des prix (carte « Inflation »). Au retour, la personne retrouve sa place dans la page (consigne 146).
+  var retourAuxPrix = function () {
+    var revenirALaPlace = typeof memoriserPositionPourRetour === 'function' ? memoriserPositionPourRetour() : null;
+    return function () { naviguerVers('comprendre-les-chiffres'); if (revenirALaPlace) { revenirALaPlace(); } };
+  };
+  document.querySelectorAll('[data-comprendre-les-chiffres-aide-energie]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (typeof comprendreLeCadreOuvrirFiche === 'function') { comprendreLeCadreOuvrirFiche('logement', 'logement-cheque-energie-et-factures-impayees', 'Comprendre les chiffres', 'comprendre-les-chiffres', retourAuxPrix()); }
+    });
+  });
+  document.querySelectorAll('[data-comprendre-les-chiffres-ce-qui-change]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (typeof naviguerVers !== 'function') { return; }
+      var retour = retourAuxPrix();
+      // Directement sur « Droits et règles : ce qui change », là où sont publiés les changements annoncés.
+      if (typeof nvOuvrirEntree === 'function') { nvOuvrirEntree('regles'); } else { naviguerVers('nouveautes'); }
+      if (typeof definirRetourModuleExterne === 'function') { definirRetourModuleExterne('Comprendre les chiffres', retour, 'comprendre-les-chiffres', 'nouveautes'); }
+    });
+  });
   var btnDep = document.querySelector('[data-comprendre-les-chiffres-changer-departement]');
   if (btnDep) {
     btnDep.addEventListener('click', function () {
@@ -6023,6 +6094,14 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
      ['produits_manufactures', 'Produits manufacturés (vêtements, appareils), sur un an'], ['tabac', 'Tabac, sur un an']].forEach(function (c) {
       if (typeof D[c[0]] === 'number') { rows.push([c[1], _clnSigne(D[c[0]], 1)]); }
     });
+    // Le détail des prix (consigne 733), avec son propre mois : les mêmes chiffres que la carte, jamais recopiés.
+    var det = I.detail;
+    if (det && det.mois) {
+      var moisDet = _comprendreLesChiffresDateEnClair(det.mois) || det.mois;
+      (det.energie || []).concat(det.alimentation || []).forEach(function (x) {
+        if (x && x.nom && typeof x.sur_un_an === 'number') { rows.push([x.nom + ', sur un an (' + moisDet + ')', _clnSigne(x.sur_un_an, 1)]); }
+      });
+    }
     var provisoire = D.provisoire ? ' Ce chiffre est provisoire.' : '';
     var panier = '100 € de courses d’il y a un an coûtent en moyenne ' + _comprendreLesChiffresFormatDecimal(100 + D.sur_un_an, 2) + ' € aujourd’hui.';
     var change = P.mois ? 'L’inflation est passée de ' + pc(P.sur_un_an) + ' en ' + moisPrec + ' à ' + pc(D.sur_un_an) + ' en ' + moisTxt + '.' : 'L’inflation est de ' + pc(D.sur_un_an) + ' sur un an en ' + moisTxt + '.';
@@ -6032,7 +6111,7 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
       territoires: [], par: { tous: {
         bref: 'Les prix ont augmenté de ' + pc(D.sur_un_an) + ' en un an (' + moisTxt + '). ' + panier + (typeof D.energie === 'number' ? ' L’énergie pèse le plus : ' + _clnSigne(D.energie, 1) + ' sur un an.' : '') + provisoire,
         change: change + (typeof D.energie === 'number' ? ' L’énergie pèse le plus : ' + _clnSigne(D.energie, 1) + ' sur un an.' : '') + provisoire,
-        rows: rows, sources: (I.sources || []).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
+        rows: rows, sources: (I.sources || []).concat(det && det.source ? [det.source] : []).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
     // À venir : la prochaine publication de l'Insee (date connue).
     if (I.prochaine_publication && I.prochaine_publication > aujIso) {
       var suivant = '', mm = String(D.mois).match(/^(\d{4})-(\d{2})$/);
@@ -6142,6 +6221,7 @@ if (typeof module !== 'undefined') {
     _comprendreLesChiffresAnPrecedentDepuisSerie: _comprendreLesChiffresAnPrecedentDepuisSerie,
     _comprendreLesChiffresInflationSens: _comprendreLesChiffresInflationSens,
     _comprendreLesChiffresInflationPhrase: _comprendreLesChiffresInflationPhrase,
+    _comprendreLesChiffresInflationDetail: _comprendreLesChiffresInflationDetail,
     _comprendreLesChiffresInflationLecture: _comprendreLesChiffresInflationLecture,
     _comprendreLesChiffresMatriceTrimestresHTML: _comprendreLesChiffresMatriceTrimestresHTML,
     _comprendreLesChiffresNationalPlusRecent: _comprendreLesChiffresNationalPlusRecent,

@@ -217,7 +217,7 @@
       "date": "2026-12-11",
       "estimee": false,
       "pourquoi": "Le bloc « Le Smic et l'inflation » affiche l'estimation provisoire de novembre (2,9 % sur un an, publiée le 27/11/2026). Le chiffre définitif paraît le 11/12/2026 (date annoncée par l'Insee sur la publication du 27/11).",
-      "quoi": "Inflation sur un an (ensemble des prix), puis énergie, alimentation, services, et variation sur un mois, pour novembre 2026, version définitive. Puis l'estimation de décembre paraît le 05/01/2027.",
+      "quoi": "Inflation sur un an (ensemble des prix), puis énergie, alimentation, services, et variation sur un mois, pour novembre 2026, version définitive. Avec elle, le détail des prix de l'énergie et des aliments (inflation.detail) passe à novembre, et les annonces de prix sont revues (voir docs/VERIFICATIONS_A_DATE_FIXE.md). Puis l'estimation de décembre paraît le 05/01/2027.",
       "fichiers": [
         "modules/comprendre-les-chiffres/donnees/smic-inflation.json"
       ],
@@ -233,6 +233,7 @@
         "module": "Comprendre les chiffres",
         "rubriques": [
           "Carte « Inflation » : chiffre définitif de novembre, le mois d'avant, il y a un an, la série du graphique (smic-inflation.json)",
+          "Carte « Inflation » : le détail des prix de l'énergie et des aliments, et « Ce qui est annoncé » (inflation.detail, inflation.annonces)",
           "Ligne « détails à jour » du mot « Inflation » du Lexique"
         ],
         "nouveaute": "Inutile pour une mise à jour mensuelle courante : aucune ligne, sauf si une rubrique nouvelle est créée (alors ajouter une ligne)"

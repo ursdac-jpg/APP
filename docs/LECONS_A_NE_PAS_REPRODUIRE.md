@@ -2033,3 +2033,19 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 - **Symptôme** : Claude annonce avoir fait la veille seul « ChatGPT n’étant pas connecté » ; le résultat n’a qu’une source.
 - **Cause** : le bouton « Se connecter » a été pris pour un blocage, aucune question n’a été envoyée. ChatGPT répond sans compte.
 - **Règle** : un service n’est dit indisponible qu’après un essai réel qui a échoué. Recherches de Claude : deux sources au moins (consigne 731).
+- **Récidive le même jour** : info.gouv.fr dit « inaccessible » après le seul refus de la lecture automatique, et Denis envoyé le copier ; la page s’ouvre dans le navigateur de l’application. Avant de demander à Denis d’aller chercher une page, l’essayer dans ce navigateur.
+
+### 9.265 Prendre le message de lancement d'un travail long pour son message de fin (2026-12-07)
+- **Symptôme** : Claude annonce « le premier contrôle d'adresses est terminé, le second tourne » alors que le premier en était aux deux tiers.
+- **Cause** : la seule ligne affichée (« ok, 3 registres ») était écrite au démarrage ; elle a été lue comme un résultat, sans regarder les fichiers.
+- **Règle** : un travail n'est dit terminé qu'avec son bilan final ou l'arrêt du programme ; sinon dire « en cours ».
+
+### 9.266 Un repère dessiné sur un `::after` déjà pris, et un téléphone essayé à une seule largeur (2026-12-07)
+- **Symptôme** : le point rouge « son coupé » couvrait la roue sur téléphone ; deux boutons passaient l’un sous l’autre à 360 px alors qu’ils tenaient à 375 px.
+- **Cause** : `::after` des boutons ronds sert de zone à toucher de 44 px sur téléphone (`min-width` hérité) ; les mesures ne portaient que sur 375 px et jamais avec le son coupé.
+- **Règle** : avant de dessiner avec `::after` ou `::before`, `grep` du sélecteur dans tout le CSS ; un état (son coupé, badge) se regarde à l’écran sur téléphone ; un écran de téléphone se vérifie à 360 et 320 px, pas seulement à 375.
+
+### 9.267 Un bouton « Revenir à ... » qui s'affiche mais ne ramène nulle part (2026-12-07)
+- **Symptôme** : depuis le détail des prix, la fiche « chèque énergie » s'ouvrait, mais « Revenir à Comprendre les chiffres » disparaissait sans changer de page. Trouvé à l'essai, avant livraison ; la maquette avait le même défaut.
+- **Cause** : `comprendreLeCadreOuvrirFiche` appelé sans son cinquième argument, la fonction de retour ; le libellé et la route suffisent à afficher le bouton, pas à le faire marcher.
+- **Règle** : pour envoyer vers une fiche, passer la fonction de retour (avec `memoriserPositionPourRetour`), et cliquer le bouton de retour pendant l'essai, pas seulement le bouton d'aller. Une maquette « boutons câblés » se vérifie aller ET retour.

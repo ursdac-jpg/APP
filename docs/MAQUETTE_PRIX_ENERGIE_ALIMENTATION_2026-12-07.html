@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+  Maquette : le détail des prix de l'énergie et de l'alimentation dans la carte « Inflation » (consigne 733, Denis, 07/12/2026).
+  La vraie application tourne dans le cadre ; ce fichier ajoute seulement, par-dessus, ce qui est proposé. Rien n'est codé dans l'application.
+  Chiffres : Insee, résultats définitifs d'octobre 2026 (https://www.insee.fr/fr/statistiques/9131332), relevés le 07/12/2026.
+  Annonce du gaz : Commission de régulation de l'énergie, communiqué du 09/11/2026.
+  Ouverture : http://localhost:8123/docs/MAQUETTE_PRIX_ENERGIE_ALIMENTATION_2026-12-07.html
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette - Le détail des prix</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { font-family: system-ui, sans-serif; display: flex; flex-direction: column; background: #dfe4ee; color: #0b1a33; }
+  details { background: #fff8e1; border-bottom: 3px solid #b8860b; padding: .5rem .8rem; flex: none; }
+  summary { font-weight: 800; cursor: pointer; }
+  .rang { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .45rem; }
+  button { font: inherit; font-size: .9rem; border: 2px solid #8a6d1d; background: #fff; border-radius: 8px; padding: .3rem .7rem; cursor: pointer; color: #0b1a33; }
+  button[aria-pressed="true"] { background: #0b1a33; border-color: #0b1a33; color: #fff; }
+  .aide { font-size: .9rem; margin: .45rem 0 0; }
+  main { flex: 1; display: flex; justify-content: center; min-height: 0; padding: .5rem; }
+  iframe { width: 100%; height: 100%; border: 2px solid #0b1a33; border-radius: 10px; background: #fff; }
+  iframe.tel { width: 390px; }
+</style>
+</head>
+<body>
+<details open>
+  <summary>Réglages de la maquette (cliquer pour replier)</summary>
+  <div class="rang">
+    <strong>Alimentation :</strong>
+    <button type="button" data-reglage="aliments" data-valeur="oui" aria-pressed="true">Affichée</button>
+    <button type="button" data-reglage="aliments" data-valeur="non" aria-pressed="false">Masquée</button>
+    <strong style="margin-left:.8rem;">« Ce qui est annoncé » :</strong>
+    <button type="button" data-reglage="annonce" data-valeur="oui" aria-pressed="true">Affiché</button>
+    <button type="button" data-reglage="annonce" data-valeur="non" aria-pressed="false">Masqué</button>
+  </div>
+  <div class="rang">
+    <strong>Écran :</strong>
+    <button type="button" data-reglage="ecran" data-valeur="ordi" aria-pressed="true">Ordinateur</button>
+    <button type="button" data-reglage="ecran" data-valeur="tel" aria-pressed="false">Téléphone</button>
+    <strong style="margin-left:.8rem;">Fond :</strong>
+    <button type="button" data-reglage="fond" data-valeur="clair" aria-pressed="true">Clair</button>
+    <button type="button" data-reglage="fond" data-valeur="sombre" aria-pressed="false">Sombre</button>
+    <button type="button" id="revenir" style="margin-left:.8rem;">Revenir au détail des prix</button>
+  </div>
+  <p class="aide" id="aide">Chargement de l’application…</p>
+</details>
+<main><iframe id="cadre" src="../index.html" title="Application"></iframe></main>
+
+<script>
+(function () {
+  var cadre = document.getElementById('cadre');
+  var aide = document.getElementById('aide');
+  var reglages = { aliments: 'oui', annonce: 'oui', ecran: 'ordi', fond: 'clair' };
+  var INSEE = 'https://www.insee.fr/fr/statistiques/9131332';
+
+  var ENERGIE = [
+    { nom: 'Fioul pour se chauffer', n: 69.9 },
+    { nom: 'Gazole', n: 46.7 },
+    { nom: 'Essence', n: 27.3 },
+    { nom: 'Gaz', n: 27.1 },
+    { nom: 'Électricité', n: 2.7 }
+  ];
+  var ALIMENTS = [
+    { nom: 'Tomates, courgettes', n: 24.9 },
+    { nom: 'Salades, endives', n: 15.6 },
+    { nom: 'Melons, pastèques', n: 9.9 },
+    { nom: 'Carottes, oignons, poireaux', n: 8.3 },
+    { nom: 'Pommes, poires, pêches', n: 2.7 },
+    { nom: 'Viande', n: 1.7 },
+    { nom: 'Sucre, chocolat, confiture', n: 1.0 },
+    { nom: 'Boissons sans alcool', n: 0.6 },
+    { nom: 'Lait, produits laitiers, œufs', n: 0.1 },
+    { nom: 'Pain et céréales', n: -0.3 },
+    { nom: 'Huiles et graisses', n: -1.2 }
+  ];
+
+  function fenetre() { return cadre.contentWindow; }
+  function doc() { return cadre.contentDocument; }
+
+  function pourcent(n) { return (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.abs(n).toFixed(1).replace('.', ',') + ' %'; }
+  function euros(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+
+  function tableau(lignes) {
+    var corps = lignes.map(function (l) {
+      var sens = l.n > 0 ? 'hausse' : 'baisse';
+      return '<tr><td class="nom">' + l.nom + '</td>' +
+        '<td data-label="Sur un an"><span class="comprendre-les-chiffres-sens--' + sens + '">' + pourcent(l.n) + (l.n > 0 ? ' plus cher' : ' moins cher') + '</span></td>' +
+        '<td data-label="100 € il y a un an">' + euros(100 + l.n) + '</td></tr>';
+    }).join('');
+    return '<div class="comprendre-les-chiffres-tableau-postes-zone"><table class="comprendre-les-chiffres-tableau-postes"><thead><tr>' +
+      '<th scope="col">Produit</th><th scope="col">Sur un an</th><th scope="col">100 € il y a un an font aujourd’hui</th></tr></thead><tbody>' + corps + '</tbody></table></div>';
+  }
+
+  function groupe(id, titre, lignes) {
+    var barres = lignes.map(function (l) { return { nom: l.nom, texte: pourcent(l.n), n: l.n, source: 'Insee, ' + l.nom.toLowerCase() + ' sur un an, octobre 2026' }; });
+    return '<h4 class="comprendre-les-chiffres-vues-titre" style="margin-top:1rem;">' + titre + '</h4>' +
+      fenetre()._comprendreLesChiffresVuesAssembler(id, tableau(lignes), [{ titre: titre + ' : hausse sur un an', lignes: barres, signe: true }], null, { sansLignes: true });
+  }
+
+  function bloc() {
+    var h = '<div id="maquette-detail" style="margin:1.2rem 0;">' +
+      '<p class="comprendre-les-chiffres-indic-q">Dans le détail : qu’est-ce qui coûte plus cher ?</p>' +
+      '<p class="comprendre-les-chiffres-note">Chiffres définitifs d’<b>octobre 2026</b>, comparés à octobre 2025. L’Insee publie ce détail au milieu du mois suivant : il peut avoir un mois de retard sur le chiffre du haut.</p>' +
+      groupe('maquette-energie', 'L’énergie', ENERGIE) +
+      '<p class="mt-2"><button type="button" class="btn btn-outline-primary" data-maquette="aide-energie"><i class="bi bi-lightning-charge"></i> Une aide pour payer l’énergie</button></p>';
+    if (reglages.aliments === 'oui') { h += groupe('maquette-aliments', 'Les aliments', ALIMENTS); }
+    if (reglages.annonce === 'oui') {
+      h += '<div class="comprendre-les-chiffres-inflation-lecture" style="margin-top:1rem;"><p class="comprendre-les-chiffres-lecture-titre">Ce qui est annoncé</p>' +
+        '<ul class="comprendre-les-chiffres-lecture-liste"><li><b>Gaz :</b> le prix repère augmente de 5,8 % au 1er décembre 2026, pour les contrats qui le suivent. Les contrats à prix fixe ne changent pas.</li></ul>' +
+        '<p class="comprendre-les-chiffres-note">Pour les aliments, il n’existe pas d’annonce officielle des prix à venir.</p>' +
+        '<p class="mb-0"><button type="button" class="btn btn-outline-primary" data-maquette="ce-qui-change"><i class="bi bi-calendar-event"></i> Voir ce qui change</button></p></div>';
+    }
+    h += '<p class="comprendre-les-chiffres-source">D’après l’Insee, <a href="' + INSEE + '" target="_blank" rel="noopener">prix à la consommation, octobre 2026</a>, publié le 13/11/2026.</p></div>';
+    return h;
+  }
+
+  function poser(forcer) {
+    var D = doc(); if (!D) { return false; }
+    var carte = D.getElementById('carte-inflation'); if (!carte) { return false; }
+    var ancien = D.getElementById('maquette-detail');
+    if (ancien && !forcer) { return true; }
+    if (ancien) { ancien.remove(); }
+    var avant = carte.querySelector('.comprendre-les-chiffres-inflation-temps');
+    var boite = D.createElement('div'); boite.innerHTML = bloc();
+    carte.insertBefore(boite.firstChild, avant);
+    fenetre()._comprendreLesChiffresBrancherVues();   // les boutons « Chiffres / Barres » de l'application
+    D.querySelector('[data-maquette="aide-energie"]').addEventListener('click', function () {
+      fenetre().comprendreLeCadreOuvrirFiche('logement', 'logement-cheque-energie-et-factures-impayees', 'Comprendre les chiffres', 'comprendre-les-chiffres');
+    });
+    var b = D.querySelector('[data-maquette="ce-qui-change"]');
+    if (b) { b.addEventListener('click', function () { fenetre().naviguerVers('nouveautes'); }); }
+    return true;
+  }
+
+  function theme() {
+    var D = doc(); if (!D) { return; }
+    if (reglages.fond === 'sombre') { D.documentElement.setAttribute('data-theme', 'sombre'); } else { D.documentElement.removeAttribute('data-theme'); }
+  }
+
+  function montrer() { var el = doc().getElementById('maquette-detail'); if (el) { el.scrollIntoView({ block: 'start' }); } }
+
+  // Ouvre « Comprendre les chiffres » avec la Haute-Vienne, comme le ferait la personne, puis pose le détail dans la carte.
+  function ouvrir(essais) {
+    var W = fenetre(), D = doc();
+    if (!W || !W.naviguerVers || !D.getElementById('app')) { return setTimeout(function () { ouvrir(essais + 1); }, 300); }
+    if (!D.getElementById('carte-inflation')) {
+      var dep = D.querySelector('[data-choix-departement="87"]'), choisir = D.querySelector('[data-comprendre-les-chiffres-choisir-territoire]');
+      if (dep) { dep.click(); }
+      else if (choisir && W.location.hash === '#comprendre-les-chiffres') { choisir.click(); }
+      else { W.naviguerVers('comprendre-les-chiffres'); }
+      if (essais < 60) { return setTimeout(function () { ouvrir(essais + 1); }, 500); }
+      aide.textContent = 'La page ne s’est pas ouverte : rechargez la maquette.'; return;
+    }
+    theme(); poser(true); montrer();
+    aide.textContent = 'Le détail est ajouté sous le tableau « Poste par poste » de la carte « Inflation ». Les boutons fonctionnent.';
+  }
+
+  // La page se redessine parfois (retour, choix d'un autre territoire) : le détail est remis.
+  setInterval(function () { if (doc() && doc().getElementById('carte-inflation')) { poser(false); theme(); } }, 800);
+
+  document.querySelectorAll('[data-reglage]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nom = btn.getAttribute('data-reglage');
+      reglages[nom] = btn.getAttribute('data-valeur');
+      document.querySelectorAll('[data-reglage="' + nom + '"]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      if (nom === 'ecran') { cadre.className = reglages.ecran === 'tel' ? 'tel' : ''; }
+      theme(); poser(nom === 'aliments' || nom === 'annonce');
+    });
+  });
+  document.getElementById('revenir').addEventListener('click', function () { ouvrir(0); });
+  cadre.addEventListener('load', function () { ouvrir(0); });
+})();
+</script>
+</body>
+</html>

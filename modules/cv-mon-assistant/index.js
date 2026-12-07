@@ -596,6 +596,7 @@ function _cmaRangerLettre(lettre) {
   var v = { angle: '', objet: lettre.objet || '', texte: lettre.texte, texteCourt: '' };
   dossier.ia.lettre.versions = [v]; dossier.ia.lettre.versionActive = 0;
   dossier.ia.lettre.lettre = { objet: v.objet, texte: v.texte, texteCourt: '' };
+  if (typeof retourReponseNoter === 'function') { retourReponseNoter(dossier.ia.lettre, '', retourReponseSignatureLettre(dossier.ia.lettre)); }   // consigne 728
   dossier._cmaLettreRecue = true;
 }
 /* ---------- La page de la lettre, propre au module (consigne 652) : texte à coller seulement ---------- */

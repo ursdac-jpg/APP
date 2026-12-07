@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-07', origine: 'nous', titre: 'Mes réglages sur téléphone : le point rouge du son et les deux boutons du bas',
+    signale: 'Sur téléphone, le point rouge qui rappelle que le son est coupé était presque aussi gros que le bouton « Mes réglages » et le cachait. Sur certains écrans, « Terminé » et « Tout remettre comme au départ » se mettaient l’un sous l’autre et prenaient trop de place.',
+    corrige: 'Le point rouge est redevenu petit, dans le coin du bouton, et les deux boutons restent sur la même ligne.' },
   { date: '2026-12-07', origine: 'nous', titre: 'Autour de moi : des structures fermées et d’anciennes adresses de sites',
     signale: 'Six points information jeunesse et un employeur apparaissaient encore alors qu’ils ont fermé, et huit liens menaient à une ancienne adresse.',
     corrige: 'Les fiches fermées sont retirées et les huit liens mènent à la nouvelle adresse.' },

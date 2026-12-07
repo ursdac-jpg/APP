@@ -60,7 +60,8 @@ test('phrase sous le chiffre : le rythme comparé au mois d\'avant et à l\'an d
 test('carte : tous les postes, flèches rouge et verte avec leur mot, sous-postes de l\'alimentation, chaque chiffre sourcé', () => {
   const h = M._comprendreLesChiffresRenduCarteInflation(D, ETAT);
   ['Ensemble des prix', 'Énergie', 'Alimentation', 'dont produits frais', 'dont autre alimentation', 'Services', 'Produits manufacturés', 'Tabac'].forEach((nom) => assert.ok(h.indexOf(nom) !== -1, nom));
-  assert.equal((h.match(/<tr( class="sous")?><td class="nom">/g) || []).length, 8, 'huit lignes');
+  // Les lignes du tableau « poste par poste », sans celles du détail des prix qui suit.
+  assert.equal((h.split('id="inflation-detail"')[0].match(/<tr( class="sous")?><td class="nom">/g) || []).length, 8, 'huit lignes');
   assert.equal((h.match(/<tr class="sous">/g) || []).length, 2, 'deux sous-postes');
   assert.ok(h.includes('comprendre-les-chiffres-sens-fl--hausse') && h.includes('comprendre-les-chiffres-sens-fl--baisse') && h.includes('comprendre-les-chiffres-sens-fl--stable'));
   assert.ok(h.includes('comprendre-les-chiffres-sens--baisse'), 'pastille du chiffre principal : le rythme ralentit (2,9 % après 3,4 %)');
@@ -99,4 +100,33 @@ test('carte : sans « il y a un an » ni mois d\'avant par poste, la carte reste
   const x = clone(D); delete x.inflation.il_y_a_un_an;
   const h = M._comprendreLesChiffresRenduCarteInflation(x, ETAT);
   assert.ok(h.includes('Ensemble des prix') && !h.includes('Il y a un an (novembre'));
+});
+
+// Le détail des prix (consigne 733) : énergie et aliments, avec son propre mois, et ce qui est annoncé.
+test('le détail des prix est cohérent et sourcé', () => {
+  const d = D.inflation.detail;
+  assert.match(d.mois, /^\d{4}-\d{2}$/);
+  assert.ok(d.mois <= D.inflation.dernier.mois, 'le détail ne dépasse pas le dernier mois');
+  assert.match(d.source.url, /^https:\/\/www\.insee\.fr\//);
+  for (const x of d.energie.concat(d.alimentation)) {
+    assert.ok(x.nom && typeof x.sur_un_an === 'number', x.nom);
+  }
+  for (const a of D.inflation.annonces) {
+    assert.match(a.jusqu_au, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(a.source.url, /^https:\/\//);
+  }
+});
+
+test('la carte Inflation montre le détail, et une annonce passée disparaît', () => {
+  const h = M._comprendreLesChiffresInflationDetail(D.inflation, '2026-12-07');
+  assert.match(h, /qu’est-ce qui coûte plus cher/);
+  assert.match(h, /Gazole/);
+  assert.match(h, /Pain et céréales/);
+  assert.match(h, /moins cher/);
+  assert.match(h, /Ce qui est annoncé/);
+  assert.match(h, /data-comprendre-les-chiffres-aide-energie/);
+  const apres = M._comprendreLesChiffresInflationDetail(D.inflation, '2027-01-02');
+  assert.doesNotMatch(apres, /Ce qui est annoncé/);
+  assert.match(apres, /Gazole/);
+  assert.strictEqual(M._comprendreLesChiffresInflationDetail({}, '2026-12-07'), '');
 });

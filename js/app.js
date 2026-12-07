@@ -14549,6 +14549,7 @@ var _bilanAlerteCoordonneesOuvert = false;
 // la session" via recommencer, "Recommencer un nouveau bilan" via metiers.js).
 function bilanReinitialiserEtatBilan() {
   if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage('bilan'); }
+  if (typeof _barreEtapesMaxAtteint !== 'undefined' && typeof BILAN_ETAPES_BARRE !== 'undefined') { _barreEtapesMaxAtteint.delete(BILAN_ETAPES_BARRE); }
   _etatBilan.correction = null;
   _etatBilan.assistance = null;
   _etatBilan.preparer = null;
@@ -16025,6 +16026,7 @@ function wireImportIA(docActif, rerender, idEtapeApres, options) {
         dossier.ia.lettre.versionActive = 0;
         dossier.ia.lettre.lettre = { objet: resultatLettre.valeurs.versions[0].objet, texte: resultatLettre.valeurs.versions[0].texte, texteCourt: resultatLettre.valeurs.versions[0].texteCourt || '' };
         dossier.ia.lettre.signatureProfilAssistant = signatureProfilAssistant(dossier);   // page « L'assistant en ligne » (consigne 324)
+        if (typeof retourReponseNoter === 'function') { retourReponseNoter(dossier.ia.lettre, '', retourReponseSignatureLettre(dossier.ia.lettre)); }   // consigne 728 : une retouche se reconnaîtra
         messageImportIA.style.color = 'inherit';
         messageImportIA.innerHTML = genererResumeGeneriqueImportIA(
           { accroche: resultatLettre.valeurs.accroche, arguments: resultatLettre.valeurs.arguments, texteLettre: dossier.ia.lettre.lettre.texte },
@@ -16041,6 +16043,7 @@ function wireImportIA(docActif, rerender, idEtapeApres, options) {
         dossier.ia.entretien.questionsAnticipees = resultatEntretien.valeurs.questionsAnticipees;
         dossier.ia.entretien.questionsDuCandidat = resultatEntretien.valeurs.questionsDuCandidat;
         dossier.ia.entretien.signatureProfilAssistant = signatureProfilAssistant(dossier);   // page « L'assistant en ligne » (consigne 324)
+        if (typeof retourReponseNoter === 'function') { retourReponseNoter(dossier.ia.entretien, '', retourReponseSignatureEntretien(dossier.ia.entretien)); }
         messageImportIA.style.color = 'inherit';
         messageImportIA.innerHTML = genererResumeGeneriqueImportIA(resultatEntretien.valeurs, SPEC_AFFICHAGE_ENTRETIEN);
         trackEvenement('entretien_genere');
@@ -27103,6 +27106,8 @@ function bilanIndexEtapeCourante(diagnostic) {
   if (_etatBilan.correction && _etatBilan.correction.mode === 'cloture') { return 4; }
   if (_etatBilan.correction || _etatBilan.assistance) { return 3; }
   if (diagnostic && diagnostic.statut === 'complete') { return 2; }
+  // Revenu sur « Préparer » alors qu'une candidature existe : la barre dit bien « Préparer » (même condition que pageBilanCandidature).
+  if (_etatBilan.preparer && !diagnostic && _etatBilan.preparerRetour) { return 0; }
   if (diagnostic || (typeof bilanObtenirCandidature === 'function' && bilanObtenirCandidature())) { return 1; }
   // Ecran "Preparer" (bloc 3.3) : etape 1 en cours, avant tout depot.
   if (_etatBilan.preparer) { return 0; }
@@ -27119,7 +27124,35 @@ function bilanIndexEtapeCourante(diagnostic) {
 function bilanBarreEtapes(diagnostic) {
   if (!diagnostic && typeof bilanObtenirDiagnostic === 'function') { diagnostic = bilanObtenirDiagnostic(); }
   var idx = bilanIndexEtapeCourante(diagnostic);
-  return barreEtapesModule(BILAN_ETAPES_BARRE, idx);
+  return barreEtapesModule(BILAN_ETAPES_BARRE, idx, { routeParIndex: _bilanRouteEtape });
+}
+
+// Barre d'étapes cliquable (consigne 725) : seulement les retours qui ne peuvent rien effacer. Après une analyse, « Préparer » et « Assistant »
+// restent fermés : redemander une analyse efface aujourd'hui l'ancienne avant l'arrivée de la nouvelle (consigne 728, décision à prendre).
+function _bilanRouteEtape(i) {
+  var diagnostic = bilanObtenirDiagnostic();
+  if (!diagnostic || diagnostic.statut !== 'complete') {
+    if (!bilanObtenirCandidature()) { return null; }
+    if (i === 0) { return 'js:_bilanBarreVersPreparer()'; }
+    return (i === 1 && _etatBilan.preparer) ? 'js:_bilanBarreContinuer()' : null;
+  }
+  if (i === 2) { return (_etatBilan.correction || _etatBilan.assistance) ? 'js:bilanRetournerChoixMode()' : null; }
+  var origine = _etatBilan.correction && _etatBilan.correction.mode === 'cloture' && _etatBilan.correction.modeOrigine;
+  return (i === 3 && (origine === 'libre' || origine === 'copier')) ? 'js:_bilanBarreRouvrirCorrection()' : null;
+}
+function _bilanBarreVersPreparer() {
+  // Aucune réponse encore : la demande en attente est simplement abandonnée.
+  if (bilanObtenirDiagnostic()) { bilanAbandonnerDiagnostic(); }
+  bilanRetour('choix-ia');
+}
+// Même action que le bouton « Continuer » de « Préparer », avec ses mêmes conditions.
+function _bilanBarreContinuer() {
+  var bouton = document.getElementById('btnSuivantNavigation');
+  if (bouton && !bouton.disabled) { bouton.click(); }
+}
+function _bilanBarreRouvrirCorrection() {
+  _etatBilan.correction.mode = _etatBilan.correction.modeOrigine;
+  pageBilanCandidature();
 }
 
 // TACHE (retour Denis, 2026-08-31) : barre d'etapes GENERIQUE pour les
@@ -32716,6 +32749,11 @@ function bilanPreparerContinuer() {
     saisie.elementsCoherenceTransversale = _ctElementsPourBilan;
     _ctElementsPourBilan = null;
   }
+  // Revenir sur « Préparer » ne fait rien perdre de ce que la candidature portait déjà (éléments de « Cohérence », points mis de côté).
+  var precedente = (_etatBilan.preparerRetour && typeof bilanObtenirCandidature === 'function') ? bilanObtenirCandidature() : null;
+  if (precedente && precedente.elementsCoherenceTransversale && !saisie.elementsCoherenceTransversale) {
+    saisie.elementsCoherenceTransversale = precedente.elementsCoherenceTransversale;
+  }
   var texteCv = etat.cvTexte;
   var relu = etat.relectureFaite;
   var situationTouchee = etat.situationTouchee;
@@ -32741,6 +32779,7 @@ function bilanPreparerContinuer() {
   _etatBilan.preparer = null;
   _etatBilan.preparerRetour = null;
   bilanDeposerCandidature(saisie, deps).then(function () {
+    if (precedente && precedente.pointsDejaConnus) { bilanMettreAJourPointsDejaConnusCandidature(precedente.pointsDejaConnus); }
     if (typeof trackEvenement === 'function') { trackEvenement('bilan_preparer_valide'); }
     pageBilanCandidature();
   }).catch(function (erreur) {
@@ -34414,7 +34453,7 @@ function barreHautVosDocuments(f) {
       if (typeof UCPM_NAV_ETAPES !== 'undefined') { return barreEtapesModule(UCPM_NAV_ETAPES, f.indexBarre) + bande; }
       break;
     case 'PREPA_ENTRETIEN':   // sortie de « M'entrainer a un entretien » : etape « Termine » (docs/CHANTIER_ATS_ET_ENTRETIEN_AMELIORATIONS_2026-10-19.md, D2)
-      if (typeof PREPA_ENTRETIEN_NAV_ETAPES !== 'undefined') { return barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, f.indexBarre, { routeParIndex: _prepaEntretienRouteEtape }) + bande; }
+      if (typeof PREPA_ENTRETIEN_NAV_ETAPES !== 'undefined') { return barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, f.indexBarre, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + bande + htmlRetourReponseResultat(_prepaEntretienSituation(), '_prepaEntretienNouvelle()'); }
       break;
     case 'REFORMULER':   // 28/10/2026 : la barre reste celle de Reformuler, dernier repere allume (jamais « Corriger mon CV » coche a tort)
       if (typeof REFORMULER_CV_NAV_ETAPES !== 'undefined') { return barreEtapesModule(REFORMULER_CV_NAV_ETAPES, f.indexBarre, { routeParIndex: _reformulerCvRouteEtape }) + bande; }
@@ -34426,7 +34465,7 @@ function barreHautVosDocuments(f) {
     case 'CREER_CV_SANS':
       return _barreCreerCv(f.indexBarre) + bande;
     case 'CO_LETTRE':   // « Ecrire ma lettre » (retour utilisateur 2026-09-17) : etape « Termine »
-      if (typeof CO_LETTRE_NAV_ETAPES !== 'undefined') { return barreEtapesModule(CO_LETTRE_NAV_ETAPES, f.indexBarre, { routeParIndex: _coLettreRouteEtape }) + bande; }
+      if (typeof CO_LETTRE_NAV_ETAPES !== 'undefined') { return barreEtapesModule(CO_LETTRE_NAV_ETAPES, f.indexBarre, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + bande + htmlRetourReponseResultat(_coLettreSituation(), '_coLettreNouvelle()'); }
       break;
   }
   return bande;

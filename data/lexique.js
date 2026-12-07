@@ -218,7 +218,7 @@ var LEXIQUE_FICHES = [
   {
     id: 'inflation', titre: 'Inflation', titreDeTri: 'Inflation', type: 'terme',
     univers: 'bulletin-salaire', registres: ['langage-administratif'],
-    variantesRecherche: ['hausse des prix', 'vie chère', 'coût de la vie'],
+    variantesRecherche: ['hausse des prix', 'vie chère', 'coût de la vie', 'prix des courses'],
     corps: "L'inflation est la hausse générale des prix des biens et des services : avec la même somme d'argent, on peut acheter un peu moins de choses qu'avant. En France, l'Insee la mesure chaque mois avec l'indice des prix à la consommation : il suit un grand panier de produits et de services, relevés mois après mois, chacun compté selon son poids dans les dépenses des ménages, et compare avec un an plus tôt. Elle monte, par exemple, quand le prix du pétrole ou celui de produits alimentaires frais augmente (à cause du climat ou de tensions dans le monde), ou quand une taxe est relevée. Elle ralentit quand les cours internationaux des matières premières baissent. Elle sert de repère pour revaloriser certains montants, comme le Smic, certaines pensions ou les loyers.",
     detailsAJour: {
       verifieLe: '2026-11-27',

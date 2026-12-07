@@ -4485,8 +4485,11 @@ function htmlAideModeVocalAssistant() {
   return '<p class="text-muted small mb-3">&#127908; Vous préférez parler plutôt qu’écrire ? Si votre assistant a une fonction vocale, collez d’abord le message par écrit, puis lancez la voix depuis la même conversation.</p>';
 }
 function _prepaEntretienRendreChoixAssistant() {
-  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 1, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
+  var retour = { situation: _prepaEntretienSituation(), nouvelleDemande: _prepaEntretienNouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' };
+  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 1, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Choisir l’assistant', 'Le clic prépare et copie automatiquement votre demande, puis ouvre l’assistant choisi.') +
+    htmlRetourReponseDemande(retour);
+  if (!retourReponseMasqueLesAssistants(retour)) { html +=
     '<div class="cv-section prepa-entretien-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
     '<p class="text-muted small mb-2">Vous n’aurez qu’à faire Ctrl+V, puis glisser le fichier téléchargé à l’étape précédente dans la conversation.</p>' +
@@ -4497,9 +4500,15 @@ function _prepaEntretienRendreChoixAssistant() {
       texteConfidentialite: 'Vos documents ont déjà été relus et masqués au moment du dépôt.'
     }) +
     '</div>';
+  }
+  var suite = !!retour.situation;
   app.innerHTML = '<div class="page-catalogue-contenu">' + html + '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_prepaEntretienRetourSynthese()' }) + '</div>';
+    '<div class="barre-navigation-fixe">' + barreNavigation('cv', suite ? 'resultats' : null, suite ? 'Continuer &#8594;' : null, { onclickPrecedent: '_prepaEntretienRetourSynthese()', onclickSuivant: suite ? '_prepaEntretienVoirFicheDansVosDocuments()' : undefined }) + '</div>';
   _prepaEntretienBrancherBandePresentation();
+  brancherRetourReponse({
+    nouvelle: function () { _prepaEntretienNouvelleDemande = true; _prepaEntretienRendreChoixAssistant(); },
+    garder: function () { _prepaEntretienNouvelleDemande = false; _prepaEntretienRendreChoixAssistant(); }
+  });
 
   document.querySelectorAll('[data-assistant-prepa-entretien]').forEach(function (bouton) {
     bouton.addEventListener('click', function () {
@@ -4879,6 +4888,65 @@ function _coLettreRetourChoixAssistant() {
   _coLettreEcran = 'choix-assistant';
   if (typeof naviguerVers === 'function') { naviguerVers('co-lettre'); }
 }
+// Profil servant à comparer « avant » et « après » une réponse (consigne 728). Un choix d'écriture non touché vaut sa valeur par défaut :
+// « Vos documents » l'inscrit après coup, ce n'est pas une modification de la personne.
+function _retourProfilCompare(type) {
+  var table = dossier.preferencesIAParType || {};
+  var avant = table[type];
+  var complet = Object.assign({}, avant);
+  Object.keys(STYLE_CV_DEFAUTS).forEach(function (k) { if (complet[k] === null || complet[k] === undefined) { complet[k] = STYLE_CV_DEFAUTS[k]; } });
+  table[type] = complet;
+  try { return texteProfilEffectif(type); } finally { table[type] = avant; }
+}
+
+// ---------- Revenir après une réponse (consigne 728, brique modules/retour-reponse/) : lettre ----------
+var _coLettreEnvoi = '';                 // empreinte de la dernière demande envoyée
+var _coLettreNouvelleDemande = false;    // la personne a demandé à recommencer alors qu'une lettre est là
+var _coLettreAttente = null;             // nouvelle réponse arrivée alors que la lettre avait été retouchée
+// Lettre obtenue par CE parcours (une lettre de la version rapide ne compte pas : ici, la personne vient la construire).
+function _coLettreAReponse() {
+  var l = dossier.ia && dossier.ia.lettre;
+  return !!(l && l.retour && l.retour.empreinte && l.versions && l.versions.length);
+}
+// Ce qui part chez l'assistant, consignes mises à part : profil, CV relu, appuis joints.
+function _coLettreEmpreinte() {
+  var profil = '';
+  _profilCiviliteSeule = true;
+  try { profil = _retourProfilCompare('lettre'); } finally { _profilCiviliteSeule = false; }
+  return retourReponseEmpreinte([profil, _coLettreCvTexte(), _coLettreSectionsJointes()]);
+}
+function _coLettreSituation() {
+  if (!_coLettreAReponse()) { return ''; }
+  var gardee = dossier.ia.lettre.retour.empreinte;
+  // Sans le CV en mémoire (sauvegarde rouverte), rien ne permet de comparer : la lettre est considérée à jour.
+  return retourReponseSituation(true, gardee, (_coLettreDocument && _coLettreCvRelu) ? _coLettreEmpreinte() : gardee);
+}
+function _coLettreEtapeARevoir(i) { return i >= 2 && _coLettreSituation() === 'perimee'; }
+function _coLettreNouvelle() { _coLettreNouvelleDemande = true; _coLettreRetourChoixAssistant(); }
+// La réponse arrivée devient la lettre du dossier, puis « Vos documents ».
+function _coLettreGarderReponse(arrivee) {
+  var valeurs = arrivee.valeurs;
+  if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
+  if (!dossier.ia.lettre) { dossier.ia.lettre = {}; }
+  dossier.ia.lettre.accroche = valeurs.accroche;
+  dossier.ia.lettre.arguments = valeurs.arguments;
+  var versionsRecues = valeurs.versions || [];
+  var v0 = versionsRecues[0] || { objet: '', texte: '', texteCourt: '' };
+  dossier.ia.lettre.versions = versionsRecues;
+  dossier.ia.lettre.versionActive = 0;
+  dossier.ia.lettre.lettre = { objet: v0.objet, texte: v0.texte, texteCourt: v0.texteCourt || '' };
+  retourReponseNoter(dossier.ia.lettre, arrivee.empreinte, retourReponseSignatureLettre(dossier.ia.lettre));
+  _coLettreAttente = null;
+  _coLettreNouvelleDemande = false;
+  _coLettreReponseForcerCollage = false;
+  dossier.dernierDocumentPrepare = 'lettre';
+  // TACHE (retour utilisateur 2026-09-17, point 8) : signale à pageResultats() que ce document vient de co-lettre (barre du module),
+  // jamais du pipeline 'pret'/'maj'/'nouveau'. Lu par afficherProgression() et pageResultats() (js/app.js).
+  dossier._origineCoLettre = true;
+  if (typeof trackEvenement === 'function') { trackEvenement('lettre_generee'); }
+  naviguerVers('resultats');
+}
+
 // Barre d'etapes cliquable (consigne 725) : revenir demande que le CV depose soit encore la ; « Terminé » demande une lettre.
 function _coLettreRouteEtape(i) {
   var lettre = (dossier.ia && dossier.ia.lettre) || {};
@@ -4916,6 +4984,7 @@ function _coLettreRecommencer() {
   _coLettreAppuiTexte = '';
   _coLettreAppuiTexteValide = ''; _coLettreAppuiMotsOuvert = null; _coLettreAppuiMesCompDepose = null; _coLettreMesCompDepotOuvert = false;
   _coLettreCvRelu = false;
+  _coLettreEnvoi = ''; _coLettreNouvelleDemande = false; _coLettreAttente = null;
   _coLettreEtatDepot = { blocsOuverts: {} };
   _coLettreEcran = 'depot';
   _coLettreEcranRepris = null;
@@ -5175,7 +5244,7 @@ function _coLettreRendreDepot() {
   // renseigner). Idempotente (ne remplit que les valeurs encore nulles) :
   // sans effet une fois la personne deja passee par le bloc 4.
   if (typeof appliquerDefautsStyleCV === 'function') { appliquerDefautsStyleCV('lettre'); }
-  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
+  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise à qui la lettre s’adresse.') +
     '<details class="bloc-depli' + (cvPresent ? ' bd-ok' : '') + '" id="coLettreBlocCv"' + (ouvertBlocDepliManuel(_coLettreEtatDepot, 'blocCv', !cvPresent) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span>' +
@@ -10346,7 +10415,7 @@ function brancherSyntheseAvantAssistant(cfg) {
 }
 
 function _coLettreRendreSynthese() {
-  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
+  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
     htmlSyntheseAvantAssistant({ type: 'lettre', document: _coLettreDocument });
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' + html + '</div>' +
@@ -10360,7 +10429,7 @@ function _coLettreRendreSynthese() {
 
 function _prepaEntretienRendreSynthese() {
   var lettreAReleire = !!(_prepaEntretienDocumentLettre && _prepaEntretienDocumentLettre !== 'skip' && !_prepaEntretienLettreRelue);   // même règle que « Préparer »
-  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
+  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
     htmlSyntheseAvantAssistant({ type: 'entretien', document: _prepaEntretienDocumentCv, lettre: _prepaEntretienDocumentLettre, lettreRelue: _prepaEntretienLettreRelue, htmlLettre: _prepaEntretienHtmlLettre() });
   app.innerHTML = '<div class="page-catalogue-contenu prepa-entretien-parcours">' + html + '</div>' +
@@ -10397,8 +10466,12 @@ var _CO_LETTRE_ETAPES_DETAIL = [
 ];
 
 function _coLettreRendreChoixAssistant() {
-  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 1, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
+  var retour = { situation: _coLettreSituation(), nouvelleDemande: _coLettreNouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' };
+  var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 1, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Choisir l’assistant', 'Une lettre de motivation écrite avec l’assistant de votre choix.') +
+    htmlRetourReponseDemande(retour);
+  // Rien à refaire : les assistants ne sont montrés qu'à la demande.
+  if (!retourReponseMasqueLesAssistants(retour)) { html +=
     '<div class="cv-section co-lettre-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
     '<p class="text-muted small mb-2">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis ouvre l’assistant.</p>' +
@@ -10410,8 +10483,14 @@ function _coLettreRendreChoixAssistant() {
       texteConfidentialite: 'Votre CV a déjà été relu et masqué au moment du dépôt. Rien d’autre n’est transmis avant que vous choisissiez un assistant.'
     }) +
     '</div>';
+  }
+  var suite = !!retour.situation;   // « Continuer », jamais bloqué, quand la lettre est déjà là (consigne 728)
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' + html + '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_coLettreRetourSynthese()' }) + '</div>';
+    '<div class="barre-navigation-fixe">' + barreNavigation('cv', suite ? 'resultats' : null, suite ? 'Continuer &#8594;' : null, { onclickPrecedent: '_coLettreRetourSynthese()', onclickSuivant: suite ? '_coLettreVoirLettreDansVosDocuments()' : undefined }) + '</div>';
+  brancherRetourReponse({
+    nouvelle: function () { _coLettreNouvelleDemande = true; _coLettreRendreChoixAssistant(); },
+    garder: function () { _coLettreNouvelleDemande = false; _coLettreRendreChoixAssistant(); }
+  });
   _coLettreBrancherChoixAssistant();
   if (typeof trackEvenement === 'function') { trackEvenement('co_lettre_choix_assistant_affiche'); }
 }
@@ -10446,10 +10525,13 @@ function _coLettreConstruireMessage() {
       ? promptCache('lettre-co', texteProfilEffectif('lettre'))
       : ((typeof promptsExternesCharges !== 'undefined' && promptsExternesCharges['lettre-co']) || '');
   } finally { _profilCiviliteSeule = false; }
-  var cvTexte = (_coLettreDocument && _coLettreDocument.type === 'texte') ? _coLettreDocument.valeur : '';
+  return construireMessageLettreCo(base, _coLettreCvTexte(), _coLettreSectionsJointes());
+}
+function _coLettreCvTexte() { return (_coLettreDocument && _coLettreDocument.type === 'texte') ? _coLettreDocument.valeur : ''; }
+function _coLettreSectionsJointes() {
   var envoyee = (_coLettreRecoReponse === 'non') ? null : recommandationEnvoyeeLettreCo(_coLettreRecos, _coLettreRecoChoisie);
   var autres = (typeof sectionAutresAppuisPourMessage === 'function') ? sectionAutresAppuisPourMessage() : '';
-  return construireMessageLettreCo(base, cvTexte, [sectionRecommandationLettreCo(envoyee), autres].filter(Boolean).join('\n\n'));
+  return [sectionRecommandationLettreCo(envoyee), autres].filter(Boolean).join('\n\n');
 }
 
 function _coLettreBrancherChoixAssistant() {
@@ -10486,6 +10568,8 @@ function _coLettreBrancherChoixAssistant() {
           // decide seule du moment ou l'ouverture reelle se declenche.
           _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
           _coLettreReponseForcerCollage = false;
+          _coLettreEnvoi = _coLettreEmpreinte();
+          _coLettreAttente = null;
           _coLettreEcran = 'reponse';
           naviguerVers('co-lettre');
         }
@@ -10548,30 +10632,36 @@ function _coLettreRendreReponse() {
   // deja visibles/modifiables) plutot que de refaire croire qu'il faut
   // tout recoller. "Coller une nouvelle reponse" (_coLettreReponseForcerCollage)
   // permet de revenir volontairement a l'ecran de collage normal.
-  var lettreDejaImportee = !_etatTransitionIA && !_coLettreReponseForcerCollage && !!(dossier.ia && dossier.ia.lettre &&
-    (dossier.ia.lettre.texte || (dossier.ia.lettre.versions && dossier.ia.lettre.versions.length)));
-  if (lettreDejaImportee) {
-    var contenuDejaImporteHTML = '<div class="cv-section" style="margin-bottom:1rem;background:var(--success-bg-subtle);border-left:4px solid var(--success);border-radius:12px;padding:1.1rem 1.3rem;">' +
-      '<p class="mb-2" style="font-size:1.05rem;"><strong>&#9989; Votre lettre a déjà été importée.</strong></p>' +
-      '<div class="d-flex gap-2 flex-wrap">' +
-      '<button type="button" id="btnCoLettreVoirLettreImportee" class="btn btn-primary">Voir ma lettre dans « Vos documents » &#8594;</button>' +
-      '<button type="button" id="btnCoLettreRecollerReponse" class="btn btn-outline-secondary">Coller une nouvelle réponse</button>' +
-      '</div></div>';
+  if (_coLettreAttente) {   // la lettre avait été retouchée : à la personne de choisir (consigne 728)
     app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
-      barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
+      barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
       htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Votre lettre') +
-      contenuDejaImporteHTML +
+      htmlRetourReponseArrivee({ retouche: 'votre lettre' }) +
       '</div>' +
       '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_coLettreRetourChoixAssistant()' }) + '</div>';
     _coLettreBrancherBandePresentation();
-    var btnVoirLettreImportee = document.getElementById('btnCoLettreVoirLettreImportee');
-    if (btnVoirLettreImportee) {
-      btnVoirLettreImportee.addEventListener('click', function () { dossier.dernierDocumentPrepare = 'lettre'; naviguerVers('resultats'); });
-    }
-    var btnRecollerReponse = document.getElementById('btnCoLettreRecollerReponse');
-    if (btnRecollerReponse) {
-      btnRecollerReponse.addEventListener('click', function () { _coLettreReponseForcerCollage = true; _coLettreRendreReponse(); });
-    }
+    brancherRetourReponse({
+      prendre: function () { _coLettreGarderReponse(_coLettreAttente); },
+      ancienne: function () { _coLettreAttente = null; _coLettreReponseForcerCollage = false; _coLettreVoirLettreDansVosDocuments(); }
+    });
+    return;
+  }
+  var lettreDejaImportee = !_etatTransitionIA && !_coLettreReponseForcerCollage && !!(dossier.ia && dossier.ia.lettre &&
+    (dossier.ia.lettre.texte || (dossier.ia.lettre.versions && dossier.ia.lettre.versions.length)));
+  if (lettreDejaImportee) {
+    app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
+      barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
+      htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Votre lettre') +
+      htmlRetourReponseResultat(_coLettreSituation()) +
+      htmlRetourReponseImportee({ titre: 'Votre lettre est déjà là', voir: 'Voir ma lettre dans « Vos documents » &#8594;' }) +
+      '</div>' +
+      '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_coLettreRetourChoixAssistant()' }) + '</div>';
+    _coLettreBrancherBandePresentation();
+    brancherRetourReponse({
+      voir: _coLettreVoirLettreDansVosDocuments,
+      recoller: function () { _coLettreReponseForcerCollage = true; _coLettreRendreReponse(); },
+      nouvelle: _coLettreNouvelle
+    });
     if (typeof trackEvenement === 'function') { trackEvenement('co_lettre_reponse_deja_importee_affichee'); }
     return;
   }
@@ -10596,8 +10686,9 @@ function _coLettreRendreReponse() {
     htmlCollageUniquePage('LettreV1');
 
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
-    barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape }) + _coLettreBandePresentation() +
+    barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
     htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'En attente de votre lettre') +
+    (_coLettreAReponse() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section">' + contenuHTML + '</div>' +
     '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_coLettreRetourChoixAssistant()' }) + '</div>';
@@ -10609,6 +10700,16 @@ function _coLettreRendreReponse() {
   // commit precedent) disparait avec les 3 boutons DOCX/Apercu/version
   // courte -- l'import (« Continuer » de la fenetre unique, plus bas) navigue desormais
   // lui-meme directement vers "Vos documents" des qu'il reussit.
+
+  brancherRetourReponse({
+    garder: function () {
+      clearInterval(_intervalleDecompteIA);
+      _etatTransitionIA = null;
+      _coLettreNouvelleDemande = false;
+      _coLettreReponseForcerCollage = false;
+      _coLettreVoirLettreDansVosDocuments();
+    }
+  });
 
   var btnRecopierMessage = document.getElementById('btnRecopierMessageLettreV1');
   if (btnRecopierMessage) {
@@ -10666,26 +10767,15 @@ function _coLettreRendreReponse() {
       // en attente n'a plus lieu d'etre (meme reinitialisation que dans les
       // 3 autres parcours).
       _etatTransitionIA = null;
-      if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
-      if (!dossier.ia.lettre) { dossier.ia.lettre = {}; }
-      dossier.ia.lettre.accroche = resultat.valeurs.accroche;
-      dossier.ia.lettre.arguments = resultat.valeurs.arguments;
-      var versionsRecues = resultat.valeurs.versions || [];
-      var v0 = versionsRecues[0] || { objet: '', texte: '', texteCourt: '' };
-      dossier.ia.lettre.versions = versionsRecues;
-      dossier.ia.lettre.versionActive = 0;
-      dossier.ia.lettre.lettre = { objet: v0.objet, texte: v0.texte, texteCourt: v0.texteCourt || '' };
-      dossier.dernierDocumentPrepare = 'lettre';
-      // TACHE (retour utilisateur 2026-09-17, point 8 : "Vos documents" apres
-      // "Co-construire ma lettre" affichait l'ancienne barre a 9 reperes --
-      // afficherProgression()/js/app.js ne reconnaissait que dossier.modeCreation
-      // 'pret'/'maj', jamais mis a jour par ce parcours) : meme patron que
-      // dossier._origineReformuler (reformuler-cv) -- signale a pageResultats()
-      // que ce document vient de co-lettre, jamais du pipeline 'pret'/'maj'/
-      // 'nouveau'. Lu par afficherProgression() et pageResultats() (js/app.js).
-      dossier._origineCoLettre = true;
-      if (typeof trackEvenement === 'function') { trackEvenement('lettre_generee'); }
-      naviguerVers('resultats');
+      var arrivee = { valeurs: resultat.valeurs, empreinte: _coLettreEnvoi || _coLettreEmpreinte() };
+      var actuelle = dossier.ia && dossier.ia.lettre;
+      // Une lettre retouchée n'est jamais remplacée sans accord (consigne 728).
+      if (actuelle && retourReponseRetouchee(actuelle, retourReponseSignatureLettre(actuelle))) {
+        _coLettreAttente = arrivee;
+        _coLettreRendreReponse();
+        return;
+      }
+      _coLettreGarderReponse(arrivee);
     }
   });
 }
@@ -10727,19 +10817,49 @@ function _prepaEntretienRendreReponse() {
   // fonction se rappelle elle-meme a chaque changement de phase (voir plus
   // bas), meme precaution que les 3 autres parcours.
   clearInterval(_intervalleDecompteIA);
+  // Consigne 728 : nouvelle réponse en attente d'un choix, ou préparation déjà là.
+  var dejaLa = !_prepaEntretienAttente && !_etatTransitionIA && !_prepaEntretienForcerCollage && _prepaEntretienAReponse();
+  if (_prepaEntretienAttente || dejaLa) {
+    app.innerHTML = '<div class="page-catalogue-contenu">' +
+      barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
+      htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Votre préparation') +
+      (dejaLa
+        ? htmlRetourReponseResultat(_prepaEntretienSituation()) + htmlRetourReponseImportee({ titre: 'Votre préparation est déjà là', voir: 'Voir ma préparation dans « Vos documents » &#8594;' })
+        : htmlRetourReponseArrivee({ retouche: 'votre préparation' })) +
+      '</div>' +
+      '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_prepaEntretienRetourChoixAssistant()' }) + '</div>';
+    _prepaEntretienBrancherBandePresentation();
+    brancherRetourReponse({
+      voir: _prepaEntretienVoirFicheDansVosDocuments,
+      recoller: function () { _prepaEntretienForcerCollage = true; _prepaEntretienRendreReponse(); },
+      nouvelle: _prepaEntretienNouvelle,
+      prendre: function () { _prepaEntretienGarderReponse(_prepaEntretienAttente); },
+      ancienne: function () { _prepaEntretienAttente = null; _prepaEntretienVoirFicheDansVosDocuments(); }
+    });
+    return;
+  }
   var contenuHTML =
     // Fenetre unique « Collez la reponse » (dette B.17, etape C, 2026-10-28) : voir htmlCollageUniquePage() (js/app.js).
     htmlCollageUniquePage('Entretien');
 
   app.innerHTML = '<div class="page-catalogue-contenu">' +
-    barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
+    barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'En attente de votre préparation') +
+    (_prepaEntretienAReponse() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section">' + contenuHTML + '</div>' +
     '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_prepaEntretienRetourChoixAssistant()' }) + '</div>';
   _prepaEntretienBrancherBandePresentation();
   if (typeof trackEvenement === 'function') { trackEvenement('prepa_entretien_reponse_affichee'); }
-
+  brancherRetourReponse({
+    garder: function () {
+      clearInterval(_intervalleDecompteIA);
+      _etatTransitionIA = null;
+      _prepaEntretienNouvelleDemande = false;
+      _prepaEntretienForcerCollage = false;
+      _prepaEntretienVoirFicheDansVosDocuments();
+    }
+  });
 
   // Fenetre unique « Collez la reponse » (dette B.17, etape C, 2026-10-28) : « Coller la reponse » lit et verifie (analyseur pur) sans rien enregistrer ;
   // l'import (ecriture dans le dossier, puis « Vos documents ») a lieu au clic sur « Continuer » (barre du bas).
@@ -10767,16 +10887,14 @@ function _prepaEntretienRendreReponse() {
       // en attente n'a plus lieu d'etre (meme reinitialisation que dans les
       // 3 autres parcours).
       _etatTransitionIA = null;
-      if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
-      if (!dossier.ia.entretien) { dossier.ia.entretien = {}; }
-      dossier.ia.entretien.presentation = resultat.valeurs.presentation;
-      dossier.ia.entretien.pointsAPreparer = resultat.valeurs.pointsAPreparer;
-      dossier.ia.entretien.questionsAnticipees = resultat.valeurs.questionsAnticipees;
-      dossier.ia.entretien.questionsDuCandidat = resultat.valeurs.questionsDuCandidat;
-      dossier.dernierDocumentPrepare = 'entretien';
-      _prepaEntretienEcran = 'intro';
-      if (typeof trackEvenement === 'function') { trackEvenement('entretien_genere'); }
-      naviguerVers('resultats');
+      var arrivee = { valeurs: resultat.valeurs, empreinte: _prepaEntretienEnvoi || _prepaEntretienEmpreinte() };
+      var actuelle = dossier.ia && dossier.ia.entretien;
+      if (actuelle && retourReponseRetouchee(actuelle, retourReponseSignatureEntretien(actuelle))) {
+        _prepaEntretienAttente = arrivee;
+        _prepaEntretienRendreReponse();
+        return;
+      }
+      _prepaEntretienGarderReponse(arrivee);
     }
   });
 }
@@ -10835,6 +10953,9 @@ function demarrerEnvoiIAEntretien(assistant) {
     },
     onApresValidation: function (urlAssistant, nomAssistant) {
       _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
+      _prepaEntretienEnvoi = _prepaEntretienEmpreinte();
+      _prepaEntretienAttente = null;
+      _prepaEntretienForcerCollage = false;
       _prepaEntretienEcran = 'reponse';
       naviguerVers('prepa-entretien');
     }
@@ -11035,7 +11156,7 @@ function _prepaEntretienRendrePreparer() {
     (prefsEntretienCourantes.ton && prefsEntretienCourantes.ton !== STYLE_CV_DEFAUTS.ton) ||
     (prefsEntretienCourantes.longueur && prefsEntretienCourantes.longueur !== STYLE_CV_DEFAUTS.longueur));
 
-  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape }) + _prepaEntretienBandePresentation() +
+  var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
     // Retour de Denis, 25/10/2026 : la bulle « Astuce » (voix de ChatGPT) est retirée, la page de présentation le dit déjà.
     htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise le poste et l’entreprise.') +
     '<details class="bloc-depli' + (bloc1Termine ? ' bd-ok' : '') + '" id="prepaEntretienBlocCv"' + (ouvertBlocDepliManuel(_prepaEntretienEtatPreparer, 'blocCv', !bloc1Termine) ? ' open' : '') + '>' +
@@ -11296,6 +11417,7 @@ function _prepaEntretienRecommencerTravail() {
   _prepaEntretienDocumentLettre = null;
   _prepaEntretienLettreOui = false;
   _prepaEntretienLettreRelue = false;
+  _prepaEntretienEnvoi = ''; _prepaEntretienNouvelleDemande = false; _prepaEntretienAttente = null; _prepaEntretienForcerCollage = false;
   _prepaEntretienEtatPreparer = { blocsOuverts: {} };
   _prepaEntretienEcran = 'preparer';
   _prepaEntretienEcranRepris = null;
@@ -11375,6 +11497,50 @@ function _prepaEntretienRetourChoixAssistant() {
   if (typeof naviguerVers === 'function') { naviguerVers('prepa-entretien'); }
 }
 
+// ---------- Revenir après une réponse (consigne 728) : entretien, même règle que la lettre ----------
+var _prepaEntretienEnvoi = '';
+var _prepaEntretienNouvelleDemande = false;
+var _prepaEntretienAttente = null;
+var _prepaEntretienForcerCollage = false;
+function _prepaEntretienAReponse() {
+  var f = dossier.ia && dossier.ia.entretien;
+  return !!(f && f.retour && f.retour.empreinte && f.presentation);
+}
+// Ce qui sert à l'entraînement, hors consignes et hors fiche déjà établie : profil, CV, lettre jointe, appuis.
+function _prepaEntretienEmpreinte() {
+  var lettre = _prepaEntretienDocumentLettre;
+  return retourReponseEmpreinte([
+    _retourProfilCompare('entretien'),
+    _prepaEntretienDocumentCv && _prepaEntretienDocumentCv.valeur,
+    (lettre && lettre !== 'skip') ? lettre.valeur : '',
+    (typeof sectionAppuisPourMessage === 'function') ? sectionAppuisPourMessage() : ''
+  ]);
+}
+function _prepaEntretienSituation() {
+  if (!_prepaEntretienAReponse()) { return ''; }
+  var gardee = dossier.ia.entretien.retour.empreinte;
+  return retourReponseSituation(true, gardee, _prepaEntretienDocumentCv ? _prepaEntretienEmpreinte() : gardee);
+}
+function _prepaEntretienEtapeARevoir(i) { return i >= 2 && _prepaEntretienSituation() === 'perimee'; }
+function _prepaEntretienNouvelle() { _prepaEntretienNouvelleDemande = true; _prepaEntretienRetourChoixAssistant(); }
+function _prepaEntretienGarderReponse(arrivee) {
+  var valeurs = arrivee.valeurs;
+  if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
+  if (!dossier.ia.entretien) { dossier.ia.entretien = {}; }
+  dossier.ia.entretien.presentation = valeurs.presentation;
+  dossier.ia.entretien.pointsAPreparer = valeurs.pointsAPreparer;
+  dossier.ia.entretien.questionsAnticipees = valeurs.questionsAnticipees;
+  dossier.ia.entretien.questionsDuCandidat = valeurs.questionsDuCandidat;
+  retourReponseNoter(dossier.ia.entretien, arrivee.empreinte, retourReponseSignatureEntretien(dossier.ia.entretien));
+  _prepaEntretienAttente = null;
+  _prepaEntretienNouvelleDemande = false;
+  _prepaEntretienForcerCollage = false;
+  dossier.dernierDocumentPrepare = 'entretien';
+  _prepaEntretienEcran = 'intro';
+  if (typeof trackEvenement === 'function') { trackEvenement('entretien_genere'); }
+  naviguerVers('resultats');
+}
+
 // Barre d'etapes cliquable (consigne 725) : meme regle que la lettre.
 function _prepaEntretienRouteEtape(i) {
   var ficheFaite = !!(dossier.ia && dossier.ia.entretien && dossier.ia.entretien.presentation);
@@ -11383,7 +11549,7 @@ function _prepaEntretienRouteEtape(i) {
   if (i === 0) { return 'js:_prepaEntretienRetourPreparer()'; }
   if (_prepaEntretienRaisonsCta().length) { return null; }
   if (i === 1) { return 'js:_prepaEntretienRetourChoixAssistant()'; }
-  return _etatTransitionIA ? 'js:_prepaEntretienAllerReponse()' : null;
+  return (_etatTransitionIA || _prepaEntretienAReponse()) ? 'js:_prepaEntretienAllerReponse()' : null;
 }
 function _prepaEntretienAllerReponse() {
   _prepaEntretienEcran = 'reponse';

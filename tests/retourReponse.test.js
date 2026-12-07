@@ -8,6 +8,29 @@ test('empreinte : les espaces en trop ne comptent pas, un vrai changement compte
   assert.notStrictEqual(a, r.retourReponseEmpreinte(['Vendeur en caisse', 'offre', '']));
 });
 
+test('empreinte : un condensé court, le texte n’y est pas recopié', () => {
+  const e = r.retourReponseEmpreinte(['Mon CV avec des informations personnelles '.repeat(50)]);
+  assert.ok(e.length < 30);
+  assert.doesNotMatch(e, /informations/);
+});
+
+test('lettre : changer de version n’est pas une retouche, modifier le texte en est une', () => {
+  const lettre = { versions: [{ objet: 'a', texte: 'Un' }, { objet: 'b', texte: 'Deux' }], versionActive: 0, lettre: { texte: 'Un' } };
+  r.retourReponseNoter(lettre, '', r.retourReponseSignatureLettre(lettre));
+  lettre.versionActive = 1; lettre.lettre = { texte: 'Deux' };
+  assert.strictEqual(r.retourReponseRetouchee(lettre, r.retourReponseSignatureLettre(lettre)), false);
+  lettre.lettre.texte = 'Deux, retouché';
+  assert.strictEqual(r.retourReponseRetouchee(lettre, r.retourReponseSignatureLettre(lettre)), true);
+});
+
+test('préparation d’entretien : retouche reconnue ; sans mémoire, jamais « retouchée »', () => {
+  const f = { presentation: 'Bonjour', pointsAPreparer: ['a'] };
+  assert.strictEqual(r.retourReponseRetouchee(f, r.retourReponseSignatureEntretien(f)), false);
+  r.retourReponseNoter(f, 'x', r.retourReponseSignatureEntretien(f));
+  f.pointsAPreparer = ['a', 'b'];
+  assert.strictEqual(r.retourReponseRetouchee(f, r.retourReponseSignatureEntretien(f)), true);
+});
+
 test('situation : rien sans réponse, à jour sans empreinte gardée, périmée si les informations changent', () => {
   assert.strictEqual(r.retourReponseSituation(false, 'a', 'b'), '');
   assert.strictEqual(r.retourReponseSituation(true, '', 'b'), 'la');
@@ -40,6 +63,9 @@ test('nouvelle réponse avec des cases cochées : le nombre, et les deux choix',
   const trois = r.htmlRetourReponseArrivee({ nombre: 3, unite: ['mot', 'mots'], lieu: 'Ma fiche' });
   assert.match(trois, /coché 3 mots/);
   assert.match(trois, /data-retour-reponse="prendre"[\s\S]*data-retour-reponse="ancienne"/);
+  assert.match(r.htmlRetourReponseArrivee({ retouche: 'votre lettre' }), /retouché votre lettre dans « Vos documents »/);
+  assert.match(r.htmlRetourReponseImportee({ titre: 'T', voir: 'Voir' }), /data-retour-reponse="voir"[\s\S]*data-retour-reponse="recoller"/);
+  assert.match(r.htmlRetourReponseResultat('perimee', 'aller()'), /onclick="aller\(\)"/);
 });
 
 test('textes : aucun tiret long ni le mot « IA »', () => {

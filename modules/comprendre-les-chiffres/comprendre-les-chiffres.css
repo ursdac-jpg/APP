@@ -265,7 +265,8 @@
 @media (max-width: 520px) {
   .comprendre-les-chiffres-tableau-postes thead { position: absolute; left: -9999px; }
   .comprendre-les-chiffres-tableau-postes tr { display: block; padding: .3rem 0; border-bottom: 1px solid var(--border); }
-  .comprendre-les-chiffres-tableau-postes td { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; border: none; padding: .15rem .25rem; }
+  /* .45rem à droite : le soulignement des chiffres cliquables dépasse un peu et faisait glisser le tableau de côté. */
+  .comprendre-les-chiffres-tableau-postes td { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; border: none; padding: .15rem .45rem .15rem .25rem; }
   .comprendre-les-chiffres-tableau-postes td.nom { display: block; padding-top: .3rem; font-size: .95rem; }
   .comprendre-les-chiffres-tableau-postes tr.sous td.nom { padding-left: 1.2rem; }
   .comprendre-les-chiffres-tableau-postes td[data-label]::before { content: attr(data-label); color: var(--text-muted); font-size: .8rem; font-weight: 600; }

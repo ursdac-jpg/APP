@@ -55,7 +55,9 @@ test('le panneau « Mes réglages » a son bloc « Le son », son script avant l
   assert.ok(index.indexOf('modules/video-presentation/sonFilms.js') !== -1 && index.indexOf('modules/video-presentation/sonFilms.js') < index.indexOf('modules/video-presentation/videoPresentation.js'));
   const css = lire('modules/video-presentation/videoPresentation.css') + lire('modules/panneau-affichage/panneauAffichage.css');
   assert.ok(/html\[data-son-coupe="1"\] \.rappel-son \{ display: flex; \}/.test(css));
-  assert.ok(/html\[data-son-coupe="1"\] #btnPreferencesAffichage::after/.test(css));
+  // Le point rouge est sur ::before : ::after est la zone à toucher de 44 px sur téléphone (css/style.css), le point prenait sa taille (07/12/2026).
+  assert.ok(/html\[data-son-coupe="1"\] #btnPreferencesAffichage::before/.test(css));
+  assert.ok(!/html\[data-son-coupe="1"\] #btnPreferencesAffichage::after/.test(css));
 });
 
 test('« Tout remettre » remet aussi le son, et « Annuler » le rend', () => {
