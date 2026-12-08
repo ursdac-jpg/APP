@@ -6333,7 +6333,9 @@ function pageObjectif() {
     typeof historiquePages !== 'undefined' && historiquePages.indexOf('creer-cv') !== -1)
     ? 'creer-cv' : 'cv';
   // F11 : « Retour » ne saute jamais la présentation : dans « Créer un nouveau CV », il ramène à la présentation du parcours (à la main ou avec l'assistant).
-  var retourPresentationCv = (precedentObjectif === 'creer-cv' && typeof _creerCvAllerPresentation === 'function') ? '_creerCvAllerPresentation()' : null;
+  // Ouvert par la barre d'etapes, « Retour » ramene d'abord la d'ou l'on vient, comme les autres etapes de ce parcours (consigne 740 b, choix de Denis, 08/12/2026).
+  var ouvertParLaBarre = _routeCibleSautBarre === 'objectif' && !!_pageOrigineAvantSautBarre;
+  var retourPresentationCv = (!ouvertParLaBarre && precedentObjectif === 'creer-cv' && typeof _creerCvAllerPresentation === 'function') ? '_creerCvAllerPresentation()' : null;
   html += '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation(precedentObjectif, routeSuivante, 'Continuer &#8594;',
       { suivantDesactive: suivantDesactive, suivantDesactiveMessage: suivantMessage,

@@ -494,6 +494,18 @@ test('lireRepertoire : ouvert, fermé, introuvable, sans réponse', async () => 
   assert.match((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('A', '12345678900011'))).url, /^https:\/\/annuaire-entreprises\.data\.gouv\.fr\/etablissement\/12345678900011$/);
 });
 
+test('lireRepertoire : une demande refusée pour cause de rythme (429) est reposée (défaut trouvé le 08/12/2026)', async () => {
+  const bon = repertoireFaux('A', '12345678900011');
+  let appels = 0;
+  const refuseDeuxFois = (u, o) => (++appels <= 2 ? Promise.resolve({ ok: false, status: 429 }) : bon(u, o));
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', refuseDeuxFois, { attentes: [1, 1, 1] })).etat, 'ouvert');
+  assert.equal(appels, 3);
+  appels = 0;
+  const refuseToujours = () => { appels++; return Promise.resolve({ ok: false, status: 429 }); };
+  assert.equal((await SasPetit.lireRepertoire('12345678900011', refuseToujours, { attentes: [1, 1] })).etat, 'sans-reponse');
+  assert.equal(appels, 3);
+});
+
 test('test du mois : un registre publié est contrôlé en ENTIER, au-delà de 1 000 fiches (défaut trouvé le 06/12/2026)', async () => {
   const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'ctl-plafond-'));
   try {

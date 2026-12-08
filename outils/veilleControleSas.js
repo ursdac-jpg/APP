@@ -32,10 +32,29 @@ const URL_REPERTOIRE = 'https://recherche-entreprises.api.gouv.fr/search?per_pag
 function petitEmployeur(v) { return RE_PETIT_EMPLOYEUR.test(String((v && v.source) || '').trim()); }
 function siretDe(v) { const m = String((v && v.source) || '').match(RE_SIRET); return m ? m[1] : ''; }
 // Rend { etat: 'ouvert' | 'ferme' | 'introuvable' | 'sans-reponse', url } (url : la page publique de l'établissement, à ouvrir à la main).
-async function lireRepertoire(siret, appeler) {
+// Le répertoire officiel refuse (erreur 429) quand les demandes arrivent trop vite : elles partent donc espacées, et une demande refusée est reposée après une attente.
+const ECART_REPERTOIRE = 200;                           // millisecondes entre deux départs
+const ATTENTES_REPERTOIRE = [1000, 2000, 4000, 8000];   // après un refus, puis on abandonne
+let departRepertoire = 0;
+function patienter(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+async function attendreSonTour(ecart) {
+  const maintenant = Date.now(), depart = Math.max(maintenant, departRepertoire);
+  departRepertoire = depart + ecart;
+  if (depart > maintenant) { await patienter(depart - maintenant); }
+}
+async function lireRepertoire(siret, appeler, reglages) {
   const url = 'https://annuaire-entreprises.data.gouv.fr/etablissement/' + siret;
+  const rg = reglages || {};
+  const ecart = rg.ecart === undefined ? (appeler ? 0 : ECART_REPERTOIRE) : rg.ecart;
+  const attentes = rg.attentes || ATTENTES_REPERTOIRE;
   try {
-    const r = await (appeler || fetch)(URL_REPERTOIRE + siret, { signal: AbortSignal.timeout(20000) });
+    let r;
+    for (let essai = 0; ; essai++) {
+      await attendreSonTour(ecart);
+      r = await (appeler || fetch)(URL_REPERTOIRE + siret, { signal: AbortSignal.timeout(20000) });
+      if (r.status !== 429 || essai >= attentes.length) { break; }
+      await patienter(attentes[essai]);
+    }
     if (!r.ok) { return { etat: 'sans-reponse', url: url }; }
     const j = await r.json();
     let trouve = null;

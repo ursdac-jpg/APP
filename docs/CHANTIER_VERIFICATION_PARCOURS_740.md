@@ -12,11 +12,11 @@ Vérification très précise et très rigoureuse de tous les parcours : incohér
 - Vidéo de présentation : aucune réponse à coller, rien à vérifier.
 - Plus tôt le même jour : « Affiner ma recherche » et les deux « autres questions » des chiffres ne se vident plus au retour.
 
-## Point 1 : corrigé le 08/12/2026
+## Point 1 : corrigé et en ligne le 08/12/2026 (envoi GitHub a831c174)
 Le « Retour » de « Créer un nouveau CV », plus grave que noté (boucle sans fin entre « Vos informations » et « Vos documents »). Règle dans `js/app.js` : un saut par la barre est un aller-retour (une fois), et un « Retour » ou la flèche du navigateur n’écrivent jamais « d’où l’on vient » (`_capturerOrigineAvantSautBarre`, `retourVers`, `naviguerVers`). « Le complément de votre CV » suit le « Retour » de « Vos documents ».
 
 ## Reste à faire, dans cet ordre
-2. **Choix à présenter à Denis** (recommandation, bénéfices et risques de chaque option) : après un saut par la barre, « Retour » ramène tantôt là d’où l’on vient (pastilles qui sont des pages : Créer un nouveau CV), tantôt à l’étape d’avant celle où l’on a sauté (Les mots de votre CV, Cohérence, etc.). Même famille : dans « Créer un nouveau CV », « Votre objectif » ramène toujours à la présentation, même atteint par la barre.
+2. **Fait le 08/12/2026** (choix de Denis, option 1) : on garde les deux règles de « Retour » après un clic dans la barre (« Créer un nouveau CV » : là d’où l’on vient ; ailleurs : l’étape d’avant). Seul « Votre objectif » est aligné. Ne pas reproposer.
 3. **Essai à l’écran** de « Ce qui compte pour moi » : refaire le papier doit afficher « Nouvelle demande » (code posé, pas encore vu avec un vrai papier). Voir aussi les trois autres blocs « Nouvelle demande » à l’écran.
 4. **Rejouer** la recette (clair et sombre) et le balayage après les corrections.
 5. **À regarder, mineur** : le balayage signale des pastilles « Préparer » / « Déposer » sans suite dans « Reprendre mon CV » (voies 1 à 3) et un retour à « Vos expériences » dans la découverte par le récit (identique avant la correction du point 1) ; version rapide et « Reformuler », cliquer « Réponse » affiche la page avec « Assistant » allumé ; « Orientation : comparer », « Reprendre : récit », « Boîte à outils » n’ont eu aucune étape balayée ; Bien utiliser l’IA, CV sans assistant hors « Reprendre », Candidature express et Candidater n’ont pas de parcours de protocole : à essayer à la main.

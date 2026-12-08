@@ -1,5 +1,8 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 08/12/2026 : test du mois, 2 017 petits employeurs sur 2 128 jamais contrôlés (corrigé, outil de veille)
+Symptôme : motif « répertoire incertain » sur presque tous les petits employeurs locaux. Cause : le répertoire officiel des entreprises refuse (erreur 429) les demandes trop rapprochées ; l’outil en lançait six à la fois sans pause et notait « sans réponse ». Corrigé dans `outils/veilleControleSas.js` : départs espacés de 200 ms, demande refusée reposée après 1, 2, 4 puis 8 s ; test ajouté. Vérifié en vrai sur les 2 128 fiches : 2 125 ouvertes, 3 fermées.
+
 ## 08/12/2026 : « Retour » de « Créer un nouveau CV » tournait en boucle après un clic dans la barre (corrigé)
 Symptôme : depuis « Vos documents », pastille « Vos informations » puis « Retour » plusieurs fois : aller-retour sans fin entre les deux écrans ; avec d’autres pastilles, « Votre profil » et « Vos missions et compétences » étaient sautés ; « Le complément de votre CV » pouvait ramener à « Votre objectif ». Cause : un « Retour » et un saut par la barre réécrivaient « d’où l’on vient » (`naviguerVers`, `js/app.js`). Corrigé (saut = un seul aller-retour, un « Retour » n’écrit rien) ; vérifié au navigateur (sonde, balayage, parcours du protocole), pas encore la recette complète. Consigne 740.
 

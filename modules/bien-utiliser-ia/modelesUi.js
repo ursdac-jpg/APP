@@ -400,7 +400,12 @@ function buiaC2Precedent() { if (_buiaC2().etape <= 0) { naviguerVers(BUIA_ROUTE
 function buiaC2Suivant() {
   var c = _buiaC2();
   if (c.etape >= BUIA_C2_ETAPES.length - 1) { naviguerVers(BUIA_ROUTE); return; }
-  if (c.etape === 0 && !c.modele) { _buiaC2Message('buiaMsgChoix', BUIA_C2_E1.liste.choisirD); return; }
+  if (c.etape === 0 && !c.modele) {
+    _buiaC2Message('buiaMsgChoix', BUIA_C2_E1.liste.choisirD);
+    // Le message est sous la liste des modèles, souvent hors de l'écran : sans défilement, « Continuer » semble ne rien faire.
+    var m = _buiaById('buiaMsgChoix'); if (m && m.scrollIntoView) { m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return;
+  }
   buiaC2Aller(c.etape + 1);
 }
 

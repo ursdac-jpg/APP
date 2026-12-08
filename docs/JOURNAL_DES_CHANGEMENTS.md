@@ -14,6 +14,11 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-08 | Employeurs près de chez moi | Montpon et alentours : 51 employeurs ajoutés et 20 fiches mises à jour (calendrier des pompiers, vérifié au répertoire officiel) | fait le 2026-12-08
+2026-12-08 | Nouveautés | Les quatre films de la page montrent le nouvel affichage : « Tout », « Nouveau », « À venir » et les listes courtes | fait le 2026-12-08
+2026-12-08 | Bien utiliser l’IA | « Continuer » sans modèle choisi : l’écran défile jusqu’au message qui dit quoi faire | à condenser
+2026-12-08 | Reprendre mon CV et version rapide | Quand la réponse est gardée, la barre du haut allume « Réponse » et non plus « Assistant » | à condenser
+2026-12-08 | Créer un nouveau CV | « Votre objectif » ouvert par la barre : « Retour » ramène à l’étape que l’on quittait | à condenser
 2026-12-08 | Créer un nouveau CV | « Retour » ne tourne plus en rond et ne saute plus d’étapes après un clic dans la barre du haut | à condenser
 2026-12-08 | Nouveautés | « Tout » choisi a un fond ; les boutons réagissent au survol (ceux du haut aussi) ; « Signaler une erreur » a un fond gris ardoise | fait le 2026-12-08
 2026-12-08 | Nouveautés | « Tout », « Nouveau » et « À venir » ont chacun un contour et une ombre : on voit que ce sont des boutons | fait le 2026-12-08

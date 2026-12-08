@@ -1,6 +1,6 @@
 /* Film « Lire un chiffre » (clé de geste : nouveautes-chiffres), consigne 723 (06/12/2026) : la partie « Chiffres » de la page Nouveautés.
    Départ (hors film) : la partie ouverte (les fiches sont lues sur place). Textes validés par Denis (docs/FILMS_NOUVEAUTES_TEXTES_A_VALIDER_2026-12-06.md).
-   Jamais de chiffre qui change, jamais de durée annoncée, jamais le mot « IA », pas de « on », voix Kokoro. */
+   Jamais de chiffre qui change, jamais de durée annoncée, jamais le mot « IA », pas de « on », voix Kokoro. Phrases mises à jour et validées par Denis le 08/12/2026 (docs/FILMS_NOUVEAUTES_TEXTES_A_VALIDER_2026-12-08.md). */
 const { arriver, amener, dormir } = require('./nouveautes-commun');
 module.exports = {
   cleApp: 'nouveautes-chiffres',
@@ -8,6 +8,7 @@ module.exports = {
   blocs: [
     { id: 'b1', cle: 'D’où viennent les chiffres', voix: 'Ces chiffres viennent d’organismes publics : les statistiques de l’Insee, celles de France Travail, la Banque de France. Chaque fiche nomme sa source et donne un bouton pour l’ouvrir.', sous_titre: 'D’organismes publics : Insee, France Travail, Banque de France. Chaque fiche nomme sa source.' },
     { id: 'b2', cle: 'Choisir son territoire', voix: 'Vous pouvez regarder les chiffres de votre département, de la région ou de la France. Un clic sur un territoire change les chiffres de toutes les fiches.', sous_titre: 'Votre département, la région ou la France : un clic change toutes les fiches.' },
+    { id: 'b2b', cle: 'Les trois boutons', voix: 'Là aussi, choisissez : Tout, Nouveau ou À venir. À venir montre les prochains chiffres déjà annoncés.', sous_titre: '« Tout », « Nouveau » ou « À venir » : les prochains chiffres annoncés.' },
     { id: 'b3', cle: 'À quoi ils servent', voix: 'Ils servent à comprendre comment évoluent les prix, les salaires, le chômage et l’emploi, et à mieux situer ce que vous voyez autour de vous.', sous_titre: 'Comprendre l’évolution des prix, des salaires, du chômage, de l’emploi.' },
     { id: 'b4', cle: 'Ils ne disent rien de vous', voix: 'Un chiffre décrit un territoire, jamais une personne. Il ne dit rien de vous.', sous_titre: 'Un chiffre décrit un territoire. Il ne dit rien de vous.' },
     { id: 'b5', cle: 'Une photo à une date', voix: 'Un chiffre est une photo à une date. Vérifiez la date et la source. Nous pouvons nous tromper ou en oublier : si cela vous donne une vision plus juste, allez voir d’autres sites.', sous_titre: 'Un chiffre est une photo à une date. Vérifiez la date et la source.' },
@@ -32,6 +33,12 @@ module.exports = {
     const terr = premiere.locator('[data-nv-terr]:visible');
     const n = await terr.count();
     if (n > 1) { await amener(o, '#nvReglesCorps details:has(.nv-chf-terr) .nv-chf-terr', 250); await o.cliquer(terr.nth(1), 700); await dormir(1.0); await o.cliquer(terr.nth(0), 700); await dormir(0.8); }
+    await o.finDeVoix(0.3);
+    await o.bloc('b2b');
+    await amener(o, '.nv-question', 170);
+    await o.cliquer(p.locator('[data-nv-onglet="nouveau"]'), 800); await dormir(1.0);
+    await o.cliquer(p.locator('[data-nv-onglet="avenir"]'), 800); await dormir(1.8);
+    await o.cliquer(p.locator('[data-nv-onglet="tout"]'), 700); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('b3');
     await p.evaluate(() => window.scrollTo(0, 0)); await dormir(0.4);

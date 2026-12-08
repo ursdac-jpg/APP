@@ -9,6 +9,15 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-08', origine: 'nous', titre: 'Mes modèles à compléter : « Continuer » semblait ne rien faire',
+    signale: 'Sans modèle choisi, un message disait quoi faire, mais plus bas, hors de l’écran.',
+    corrige: 'L’écran descend jusqu’à ce message.' },
+  { date: '2026-12-08', origine: 'nous', titre: 'Reprendre mon CV et version rapide : la mauvaise étape était allumée',
+    signale: 'En revenant sur une réponse déjà reçue, la barre du haut indiquait « Assistant » au lieu de « Réponse ».',
+    corrige: 'La barre indique l’étape que vous voyez à l’écran.' },
+  { date: '2026-12-08', origine: 'nous', titre: 'Créer un nouveau CV : « Retour » depuis « Votre objectif »',
+    signale: 'Après un clic sur « Votre objectif » en haut de l’écran, « Retour » ramenait à la présentation au lieu de l’étape que vous quittiez.',
+    corrige: '« Retour » vous ramène là d’où vous venez, comme pour les autres étapes.' },
   { date: '2026-12-08', origine: 'nous', titre: 'Créer un nouveau CV : le bouton « Retour » tournait en rond',
     signale: 'Après un clic sur une étape en haut de l’écran, « Retour » pouvait aller et venir sans fin entre deux écrans, ou sauter des étapes.',
     corrige: '« Retour » vous ramène d’abord là d’où vous venez, puis remonte les étapes une par une.' },

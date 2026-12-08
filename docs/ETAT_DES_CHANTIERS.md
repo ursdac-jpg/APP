@@ -21,6 +21,10 @@ Détail : `docs/CHANTIER_NOUVEAUTES_2026-10-26.md`. En ligne (envoi GitHub e97ac
 En ligne en entier (envoi GitHub 5ef49f39). **Ne pas rouvrir de soi-même** : Denis signalera les incohérences qu’il rencontre, à corriger à sa demande. La règle reste pour tout nouveau bouton, bandeau, vidéo ou titre : une ligne sur téléphone (brique B.84).
 Rien ne reste à faire (précision de Denis, 08/12/2026) : les textes de présentation sont très bien et ne sont pas à raccourcir (seules les petites fins de phrase inutiles étaient visées) ; les boutons ronds du haut passent sur le texte, c’est voulu (la petite flèche les cache). Détail : `docs/TELEPHONE_TEXTES_RACCOURCIS_2026-12-08.md`.
 
+### [POINT, 08/12/2026 au soir] Veille et employeurs de Montpon-Ménestérol
+
+Fait (consigne 746) : 20 fiches complétées et 51 créées d’après le calendrier des pompiers ; 8 attendent Denis dans le sas des employeurs. Contrôle des petits employeurs réparé (commit 0e7748f0) : 2 125 ouverts, 3 fermés non retirés (`alarme-automatisme-du-perigord-perigueux`, `les-oiseaux-livres-saint-yrieix-la-perche`, `ac2610-marsac-sur-l-isle`), à retirer seulement avec l’accord de Denis. Restent à valider aussi 4 numéros dans le sas des compléments. Manques repérés, à traiter par lots : 141 employeurs (hors petits) sans téléphone, 116 structures locales sans téléphone, pages de recrutement repérées par le test du mois à vérifier puis déposer au sas des pages d’offres. La reprise du 07/12 ci-dessous est dépassée pour ses sas (validés le 07/12).
+
 ### [REPRISE, 07/12/2026 au matin] À lire en premier
 En ligne : GitHub `c0adf73e` (même contenu que `master` `893b76e0`) ; les enregistrements suivants restent sur le poste.
 Veille de la semaine faite (Perplexity, Claude, ChatGPT). Attend Denis dans les sas : quatre changements (vélos dans les trains **avant le 13/12/2026**, prix du gaz, loyers impayés, RSA et mutuelle) et deux fiches (aides au logement, RSA et reprise d'emploi).

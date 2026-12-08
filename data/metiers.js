@@ -7017,7 +7017,6 @@ function _reformulerCvComposerPrompt() {
 function _reformulerCvRendreEchange() {
   if (typeof _intervalleDecompteIA !== 'undefined') { clearInterval(_intervalleDecompteIA); }
   var assistantChoisi = !!_etatTransitionIA;
-  var etapeBarre = assistantChoisi ? 2 : 1;
   var reponse = !!(_prepLEEtat && _prepLEEtat.reponseAssistant);
   var attente = !!(_prepLEEtat && _prepLEEtat.attente);
   var situationReponse = _reformulerCvSituation();
@@ -7026,6 +7025,8 @@ function _reformulerCvRendreEchange() {
       : assistantChoisi ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true })
         : htmlRetourReponseDemande({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' });
   var masques = attente || (reponse && !assistantChoisi && retourReponseMasqueLesAssistants({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande }));
+  // La barre du haut suit ce que la page montre : sans assistants à l'écran, c'est l'étape « Réponse ».
+  var etapeBarre = (assistantChoisi || masques) ? 2 : 1;
   // « Continuer » reste ouvert tant qu'une réponse est gardée (quand un assistant est choisi, ce bouton sert au collage).
   var suiteGardee = reponse && !assistantChoisi && !attente;
 
@@ -9404,7 +9405,6 @@ function _prepLERendreEchange() {
   var estMajEchange = (_prepLEMode === 'maj');
   var navEtapesEchange = estMajEchange ? MAJ_CV_NAV_ETAPES : PREPARER_LETTRE_ENTRETIEN_NAV_ETAPES;
   var assistantChoisi = !!_etatTransitionIA;
-  var etapeBarre = assistantChoisi ? 2 : 1;
   var lecture = _prepLELecture();
   var situationReponse = _prepLESituation();
   var blocRetour = !lecture ? ''
@@ -9412,6 +9412,7 @@ function _prepLERendreEchange() {
       : htmlRetourReponseDemande({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande, quoi: 'votre CV', suite: 'La nouvelle réponse complètera vos informations, sans effacer ce que vous avez écrit. Vérifiez ensuite qu’aucune ligne n’apparaît en double.' });
   var masques = !!lecture && !assistantChoisi && retourReponseMasqueLesAssistants({ situation: situationReponse, nouvelleDemande: _prepLEEtat.nouvelleDemande });
   var suiteGardee = !!lecture && !assistantChoisi;
+  var etapeBarre = (assistantChoisi || masques) ? 2 : 1;   // même règle que « Reformuler »
 
   // ----- Bloc A : choix de l'assistant -----
   var blocA = assistantChoisi
