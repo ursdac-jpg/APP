@@ -5277,6 +5277,13 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-entree:hover, .nv-entree:focus-visible, .nv-entree:active, .nv-entree[aria-selected="true"] { background: color-mix(in srgb, var(--nv-fond) 65%, var(--nv-trait) 35%); }
 .nv-entree:active { background: color-mix(in srgb, var(--nv-fond) 45%, var(--nv-trait) 55%); }
 .nv-entree[aria-selected="true"] { box-shadow: 0 0 0 2px var(--nv-trait); }
+/* Survol (consigne 745) : le bouton se soulève et fonce, choisi ou non. Le jaune de « Droits et règles » est trop pâle pour se foncer lui-même : il passe à un jaune franc. */
+.nv-entree { --nv-survol: var(--nv-trait); transition: transform .12s ease, box-shadow .12s ease; }
+.nv-entree--jaune { --nv-survol: #f59e0b; }
+@media (hover: hover) {
+  .nv-entree:hover, .nv-pulse .nv-entree:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--nv-fond) 55%, var(--nv-survol) 45%) !important; box-shadow: 0 6px 14px rgba(0,0,0,.24); }
+  .nv-entree[aria-selected="true"]:hover { box-shadow: 0 0 0 2px var(--nv-trait), 0 6px 14px rgba(0,0,0,.24); }
+}
 .nv-entree .bi { font-size: 1.2rem; color: var(--nv-texte); }
 /* Page d'arrivée : le fond des quatre boutons pulse à tour de rôle (bleu, jaune, turquoise, vert) jusqu'au premier clic. Une seule durée de 4,8 s : chaque bouton ne bouge que pendant son quart (1,2 s), décalé de 1,2 s sur le précédent. */
 @keyframes nvPulseFond {
@@ -5367,14 +5374,27 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-question > :not(h2) { margin: 0 0 0 auto; flex: 0 0 auto; }
 .nv-question button { min-height: 38px; white-space: nowrap; }
 .nv-onglets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .35rem; padding: .35rem; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 16px; }
-.nv-onglet { min-height: 52px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--text-strong); font-weight: 800; white-space: nowrap; cursor: pointer; }
+/* Chaque onglet a son contour et une ombre, choisi ou non : on voit que ce sont des boutons, sans leur donner la forme arrondie des quatre parties du haut (choix de Denis, 08/12/2026, consigne 744). */
+.nv-onglet { min-height: 52px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg-card); box-shadow: 0 2px 6px rgba(0,0,0,.12); color: var(--text-strong); font-weight: 800; white-space: nowrap; cursor: pointer; }
+[data-theme="sombre"] .nv-onglet:not([aria-pressed="true"]):not(:hover):not(:focus-visible) { border-color: color-mix(in srgb, var(--text-muted) 60%, var(--bg-card)); }   /* sur fond sombre, ni l'ombre ni le contour courant ne se voient assez */
 .nv-onglet .bi { margin-right: .35rem; }
 .nv-onglet-n { display: inline-block; min-width: 1.5rem; margin-left: .35rem; padding: 0 .35rem; border-radius: 999px; background: var(--bg-card); font-size: .85rem; line-height: 1.5rem; }
-.nv-onglet[aria-pressed="true"] { background: var(--bg-card); border-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+/* Chaque bouton a sa couleur : celle du site pour « Tout », vert pour « Nouveau », jaune pour « À venir ». Choisi : fond de sa couleur. Survol ou clavier : il se soulève et prend sa couleur, choisi ou non (consigne 745). */
+.nv-onglet { --onglet-fond: var(--accent-bg-subtle); --onglet-trait: var(--accent); --onglet-survol: var(--accent); transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease; }
+.nv-onglet[data-nv-onglet="nouveau"] { --onglet-fond: var(--success-bg-subtle); --onglet-trait: var(--success); --onglet-survol: var(--success); }
+.nv-onglet[data-nv-onglet="avenir"] { --onglet-fond: var(--warning-bg-subtle); --onglet-trait: var(--warning-border); --onglet-survol: #f59e0b; }
+.nv-onglet[aria-pressed="true"] { background: var(--onglet-fond); border-color: var(--onglet-trait); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
 .nv-onglet[data-nv-onglet="nouveau"] .bi { color: var(--success); }
 .nv-onglet[data-nv-onglet="avenir"] .bi { color: var(--warning); }
-.nv-onglet[data-nv-onglet="nouveau"][aria-pressed="true"] { background: var(--success-bg-subtle); border-color: var(--success); }
-.nv-onglet[data-nv-onglet="avenir"][aria-pressed="true"] { background: var(--warning-bg-subtle); border-color: var(--warning-border); }
+.nv-onglet:focus-visible { background: color-mix(in srgb, var(--onglet-fond) 80%, var(--onglet-survol) 20%); border-color: var(--onglet-trait); }
+@media (hover: hover) {
+  .nv-onglet:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--onglet-fond) 80%, var(--onglet-survol) 20%); border-color: var(--onglet-trait); box-shadow: 0 6px 14px rgba(0,0,0,.22); }
+}
+/* « Signaler » (consigne 745) : gris ardoise avec un vrai fond. Il se voit sans attirer l'œil plus que les boutons importants, et ne reprend aucune couleur qui dit déjà autre chose ici (bleu, vert, jaune, turquoise, violet). Jamais de rouge (Denis). */
+.nv-page { --signal-fond: #dde3ec; --signal-trait: #64748b; --signal-texte: #1e293b; }
+[data-theme="sombre"] .nv-page { --signal-fond: #3a4456; --signal-trait: #94a3b8; --signal-texte: #f1f5f9; }
+.nv-page .comprendre-le-cadre-signaler-btn { background: var(--signal-fond); border: 2px solid var(--signal-trait); color: var(--signal-texte); font-weight: 700; transition: transform .12s ease, box-shadow .12s ease; }
+.nv-page .comprendre-le-cadre-signaler-btn:hover, .nv-page .comprendre-le-cadre-signaler-btn:focus-visible { background: color-mix(in srgb, var(--signal-fond) 80%, var(--signal-trait) 20%); border-color: var(--signal-trait); color: var(--signal-texte); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.22); }
 .nv-phrase { margin: .55rem .2rem .7rem; color: var(--text-muted); }
 .nv-rien { text-align: center; color: var(--text-muted); margin: 1.5rem 0; }
 /* Filtre replié : une seule ligne, la recherche puis « Filtres » (plein, pour ne pas le confondre avec « Lire »). Déplié : le panneau complet, comme avant. */

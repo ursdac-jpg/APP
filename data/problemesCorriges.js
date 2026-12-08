@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-08', origine: 'nous', titre: 'Créer un nouveau CV : le bouton « Retour » tournait en rond',
+    signale: 'Après un clic sur une étape en haut de l’écran, « Retour » pouvait aller et venir sans fin entre deux écrans, ou sauter des étapes.',
+    corrige: '« Retour » vous ramène d’abord là d’où vous venez, puis remonte les étapes une par une.' },
   { date: '2026-12-08', origine: 'nous', titre: 'Nouveautés : deux croix dans la recherche',
     signale: 'En tapant un mot dans la recherche des Nouveautés, deux croix apparaissaient côte à côte pour effacer.',
     corrige: 'Il n’y en a plus qu’une.' },

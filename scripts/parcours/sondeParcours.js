@@ -15,7 +15,8 @@ const { Journal, ouvrirPage, pilote } = require(R + 'outils.js');
     const barre = [...document.querySelectorAll('.barre-etapes-bilan .pastille-etape-action')].map((x) => (x.classList.contains('pastille-etape-action-courante') ? '[' + lib(x) + ']' : (x.tagName === 'A' ? lib(x) + '*' : lib(x)))).join(' ');
     const h = [...document.querySelectorAll('#app h1, #app h2')].filter(vis)[0];
     const btn = [...document.querySelectorAll('#app button, .barre-navigation-fixe button, #app summary')].filter(vis).map((x) => lib(x).slice(0, 38) + (x.disabled ? ' (grisé)' : '')).filter(Boolean);
-    return t + '\n   ' + location.hash + ' « ' + (h ? lib(h) : '') + ' »\n   barre : ' + barre + '\n   boutons : ' + [...new Set(btn)].slice(0, 18).join(' ; ') + '\n   texte : ' + lib(document.getElementById('app')).slice(0, 260);
+    const ret = window.__P.boutonRetour();
+    return t + '\n   ' + location.hash + ' « ' + (h ? lib(h) : '') + ' »\n   retour fait : ' + (ret ? ret.getAttribute('onclick') : 'aucun') + '\n   barre : ' + barre +'\n   boutons : ' + [...new Set(btn)].slice(0, 18).join(' ; ') + '\n   texte : ' + lib(document.getElementById('app')).slice(0, 260);
   }, titre);
   a.verifier = async (attendu) => {
     const e = await verifier(attendu);

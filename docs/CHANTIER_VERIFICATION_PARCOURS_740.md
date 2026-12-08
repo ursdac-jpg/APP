@@ -12,12 +12,14 @@ Vérification très précise et très rigoureuse de tous les parcours : incohér
 - Vidéo de présentation : aucune réponse à coller, rien à vérifier.
 - Plus tôt le même jour : « Affiner ma recherche » et les deux « autres questions » des chiffres ne se vident plus au retour.
 
+## Point 1 : corrigé le 08/12/2026
+Le « Retour » de « Créer un nouveau CV », plus grave que noté (boucle sans fin entre « Vos informations » et « Vos documents »). Règle dans `js/app.js` : un saut par la barre est un aller-retour (une fois), et un « Retour » ou la flèche du navigateur n’écrivent jamais « d’où l’on vient » (`_capturerOrigineAvantSautBarre`, `retourVers`, `naviguerVers`). « Le complément de votre CV » suit le « Retour » de « Vos documents ».
+
 ## Reste à faire, dans cet ordre
-1. **Défaut constaté, à corriger** : dans « Créer un nouveau CV » (sans assistant), depuis « Vos documents », cliquer la pastille « Votre parcours » puis « Retour » ramène bien à « Vos documents » ; mais les « Retour » suivants repassent par « Votre parcours » et sautent « Votre profil » et « Missions et compétences ». Sans saut, la chaîne est correcte. Piste : `_pageOrigineAvantResultats`, `_capturerOrigineAvantSautBarre()` et `barreNavigation()` dans `js/app.js`. Vérifier aussi « avec assistant » (balayage : « Retour puis Continuer » arrivait sur « Vos informations » au lieu de « Vos documents »).
-2. **Choix à présenter à Denis** (recommandation, bénéfices et risques de chaque option) : après un saut par la barre, « Retour » ramène tantôt là d’où l’on vient (pastilles qui sont des pages : Créer un nouveau CV), tantôt à l’étape d’avant celle où l’on a sauté (Les mots de votre CV, Cohérence, etc.).
+2. **Choix à présenter à Denis** (recommandation, bénéfices et risques de chaque option) : après un saut par la barre, « Retour » ramène tantôt là d’où l’on vient (pastilles qui sont des pages : Créer un nouveau CV), tantôt à l’étape d’avant celle où l’on a sauté (Les mots de votre CV, Cohérence, etc.). Même famille : dans « Créer un nouveau CV », « Votre objectif » ramène toujours à la présentation, même atteint par la barre.
 3. **Essai à l’écran** de « Ce qui compte pour moi » : refaire le papier doit afficher « Nouvelle demande » (code posé, pas encore vu avec un vrai papier). Voir aussi les trois autres blocs « Nouvelle demande » à l’écran.
 4. **Rejouer** la recette (clair et sombre) et le balayage après les corrections.
-5. **À regarder, mineur** : version rapide et « Reformuler », cliquer « Réponse » affiche la page avec « Assistant » allumé ; « Orientation : comparer », « Reprendre : récit », « Boîte à outils » n’ont eu aucune étape balayée ; Bien utiliser l’IA, CV sans assistant hors « Reprendre », Candidature express et Candidater n’ont pas de parcours de protocole : à essayer à la main.
+5. **À regarder, mineur** : le balayage signale des pastilles « Préparer » / « Déposer » sans suite dans « Reprendre mon CV » (voies 1 à 3) et un retour à « Vos expériences » dans la découverte par le récit (identique avant la correction du point 1) ; version rapide et « Reformuler », cliquer « Réponse » affiche la page avec « Assistant » allumé ; « Orientation : comparer », « Reprendre : récit », « Boîte à outils » n’ont eu aucune étape balayée ; Bien utiliser l’IA, CV sans assistant hors « Reprendre », Candidature express et Candidater n’ont pas de parcours de protocole : à essayer à la main.
 6. Jamais joués ce jour : les 226 essais de `scripts/parcours/lancerParLots.js` (3 travailleurs, délai 2400).
 
 ## Comment garder la même rigueur

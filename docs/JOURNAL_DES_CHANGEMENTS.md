@@ -14,6 +14,10 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-08 | Créer un nouveau CV | « Retour » ne tourne plus en rond et ne saute plus d’étapes après un clic dans la barre du haut | à condenser
+2026-12-08 | Nouveautés | « Tout » choisi a un fond ; les boutons réagissent au survol (ceux du haut aussi) ; « Signaler une erreur » a un fond gris ardoise | fait le 2026-12-08
+2026-12-08 | Nouveautés | « Tout », « Nouveau » et « À venir » ont chacun un contour et une ombre : on voit que ce sont des boutons | fait le 2026-12-08
+2026-12-08 | Nouveautés | « Nouveautés de l’application » : 3 fiches nouvelles et 5 anciennes à l’arrivée, puis « 10 suivantes » et « Tout voir » ; ce qui a été déplié le reste | fait le 2026-12-08
 2026-12-08 | Comprendre le cadre | « Ce qui a changé récemment » : « Nouveau » suit la règle de la page Nouveautés (arrivé depuis moins de 7 jours), fiches comprises ; plus aucune carte ouverte d’office | fait le 2026-12-08
 2026-12-08 | Nouveautés | page refaite : onglets « Tout », « Nouveau », « À venir » ; « Nouveau » = arrivé depuis moins de 7 jours ; cartes avec l’icône du thème ; bouton « Filtres » ; « Signaler » en gris | fait le 2026-12-08
 2026-12-08 | Mon plan, Explorer les métiers, Cohérence, version rapide, téléphone | refaire une demande ne fait plus perdre les actions cochées et le dit ; plus de « ! » à tort ; « Vos documents » cliquable ; un bouton plus facile à toucher | à condenser

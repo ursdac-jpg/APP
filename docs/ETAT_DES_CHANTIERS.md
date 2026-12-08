@@ -14,8 +14,8 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
-### [FAIT le 08/12/2026 au soir, sur le poste, à valider par Denis] Page « Nouveautés » refaite (consigne 741)
-Détail : `docs/CHANTIER_NOUVEAUTES_2026-10-26.md`. Pas envoyée sur GitHub. Restent l'essai de Denis et les films de la page à refaire.
+### [FAIT le 08/12/2026 au soir, en ligne, à valider par Denis] Page « Nouveautés » refaite (consigne 741)
+Détail : `docs/CHANTIER_NOUVEAUTES_2026-10-26.md`. En ligne (envoi GitHub e97acaf8, même contenu que `master` 5ace9e6e), avec les premières corrections de la consigne 740. Restent l'essai de Denis et les films de la page à refaire.
 
 ### [CLOS le 08/12/2026, décision de Denis] Lisibilité sur téléphone (consignes 737, 739 et 742)
 En ligne en entier (envoi GitHub 5ef49f39). **Ne pas rouvrir de soi-même** : Denis signalera les incohérences qu’il rencontre, à corriger à sa demande. La règle reste pour tout nouveau bouton, bandeau, vidéo ou titre : une ligne sur téléphone (brique B.84).

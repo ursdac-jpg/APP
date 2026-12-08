@@ -61,6 +61,7 @@ Consigne 201 de `docs/CONSIGNES_DE_DENIS_A_SUIVRE.md`. Après les pages d'introd
 
 ## [À FAIRE - 2026-12-08] `[effort : moyen]` Films de la page Nouveautés à refaire après la consigne 741
 La page a changé (onglets, « Nouveau » = moins de 7 jours, plus de « Déjà vu »). À reprendre dans `docs/video_presentation/court/scenarios/` : `nouveautes.js` (passage « Nouveau et vu »), `nouveautes-appli.js` (passage « Retrouver ce qui manque », et le sélecteur `.nv-vu-badge` qui n’existe plus : le film ne peut pas être rejoué tel quel), puis regarder `nouveautes-regles.js` et `nouveautes-chiffres.js`. Les textes de `data/resumesVideos.js` suivent. L’aide écrite de l’application est déjà à jour.
+Recensement du 08/12/2026 au soir (consignes 743 et 744) : **quatre films à refaire** : `nouveautes` (mode d’emploi), `nouveautes-appli` (son étape cherche `.nv-vu-badge`, qui n’existe plus ; dire aussi « 10 suivantes » et « Tout voir »), `nouveautes-regles` et `nouveautes-chiffres` (présenter « Tout », « Nouveau », « À venir »). `nouveautes-corriges` et le film d’introduction (qui ne cite que le bouton « Les nouveautés ») restent bons. **Ordre** : choisir d’abord l’aspect des trois boutons et la recherche, puis tourner (voix Kokoro).
 
 ## [EN COURS - 2026-10-21] Des chiffres à jour dans le Lexique, revérifiés tous les 6 mois
 Cahier : `docs/CHANTIER_LEXIQUE_CHIFFRES_A_JOUR_2026-10-20.md`. **Tout le code est fait (M1 à M6, B1) et 69 propositions de migration sont prêtes (7 lots).** Reste, par Denis :

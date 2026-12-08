@@ -1,5 +1,8 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 08/12/2026 : « Retour » de « Créer un nouveau CV » tournait en boucle après un clic dans la barre (corrigé)
+Symptôme : depuis « Vos documents », pastille « Vos informations » puis « Retour » plusieurs fois : aller-retour sans fin entre les deux écrans ; avec d’autres pastilles, « Votre profil » et « Vos missions et compétences » étaient sautés ; « Le complément de votre CV » pouvait ramener à « Votre objectif ». Cause : un « Retour » et un saut par la barre réécrivaient « d’où l’on vient » (`naviguerVers`, `js/app.js`). Corrigé (saut = un seul aller-retour, un « Retour » n’écrit rien) ; vérifié au navigateur (sonde, balayage, parcours du protocole), pas encore la recette complète. Consigne 740.
+
 ## 07/12/2026 : sur téléphone, point rouge « son coupé » géant et pied de « Mes réglages » sur deux lignes (corrigé)
 Symptôme (Denis) : le point faisait 44 px sur une roue de 38 px ; « Terminé » et « Tout remettre » l’un sous l’autre à 360 px et moins. Cause : le point utilisait `::after`, déjà pris par la zone à toucher de 44 px (`css/style.css`) ; les deux boutons demandaient 334 px pour 328 disponibles (mesure faite à 375 px seulement). Correction : point sur `::before` ; le second bouton prend la place restante.
 
@@ -352,3 +355,6 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 
 ## Nouveautés : deux croix dans la barre de recherche (constaté à l’écran et corrigé le 2026-12-08)
 **Symptôme** : après un mot tapé, deux croix côte à côte. **Cause** : un champ `type="search"` affiche la croix du navigateur, et la page ajoute son propre bouton d’effacement. **Règle** : un champ de recherche qui a son bouton « effacer » masque celui du navigateur.
+
+## Nouveautés : les fiches dépliées se repliaient en demandant la suite (constaté à l’essai et corrigé le 2026-12-08)
+**Symptôme** : après « Voir les N autres », un clic sur « Voir les suivants » repliait la zone « Nouveau » ou « À venir ». **Cause** : la liste est redessinée sans retenir ce qui était déplié. **Règle** : avant de redessiner une liste, retenir ce que la personne a ouvert et le rouvrir.

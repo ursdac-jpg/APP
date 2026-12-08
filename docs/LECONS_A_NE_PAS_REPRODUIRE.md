@@ -2081,3 +2081,6 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 
 ### 9.275 Le commit d’une conversation a emporté le travail non enregistré de l’autre (2026-12-08)
 **Symptôme** : le style de la nouvelle page Nouveautés s’est retrouvé dans le commit « Vérification des parcours » (37917d96), sans son code. **Cause** : deux conversations écrivaient dans le même dossier ; un fichier ajouté en entier (`css/style.css`) prend aussi les lignes de l’autre. **Règle** : quand deux conversations partagent le dossier, regarder `git diff` du fichier avant de l’ajouter ; à la reprise, vérifier `git log -- <fichier>` avant de croire la passation.
+
+### 9.276 Une couleur de bouton choisie sans relever celles de la page ni son importance (2026-12-08)
+**Symptôme** : « Signaler » proposé en violet, déjà pris par la pastille « Fiche mise à jour », puis en framboise, qui attire plus l’œil que tout le reste. **Cause** : seules les quatre parties et les onglets avaient été regardés, pas les pastilles des fiches ; « plus visible » compris comme « le plus voyant ». **Règle** : avant de proposer une couleur, relever toutes celles de la page (pastilles comprises) ; un bouton secondaire se voit sans dominer : ni rouge ni teinte vive.

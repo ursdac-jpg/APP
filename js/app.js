@@ -625,12 +625,18 @@ var _pageOrigineAvantProjet = null;
 // (naviguerVers(), meme moment que les 2 variables ci-dessus).
 var _pageOrigineAvantSautBarre = null;
 var _routeCibleSautBarre = null;
+// Un saut par la barre est un simple aller-retour, y compris vers 'projet' et 'resultats' (consigne 740 b, 08/12/2026) : il n'ecrit jamais
+// _pageOrigineAvantProjet/_pageOrigineAvantResultats (voir naviguerVers). Sans cela, « Retour » tournait en boucle entre « Vos informations »
+// et « Vos documents », ou sautait « Votre profil » et « Vos missions et competences ».
 function _capturerOrigineAvantSautBarre(routeCible) {
-  // 'resultats'/'projet' gardent leur propre mecanisme deja fiable, jamais
-  // double ici.
-  if (routeCible === 'resultats' || routeCible === 'projet') { return; }
   _pageOrigineAvantSautBarre = pageActuelle;
   _routeCibleSautBarre = routeCible;
+}
+// « Retour » de la barre du bas vers 'projet' ou 'resultats' : revenir en arriere n'ecrit pas non plus « d'ou l'on vient ».
+var _retourBarreBas = false;
+function retourVers(route) {
+  _retourBarreBas = true;
+  naviguerVers(route);
 }
 
 // TACHE (Vague 2, clarification demandee et validee par Denis) : cas
@@ -3860,7 +3866,8 @@ function _barreCreerCv(index) {
       // L'etape « Vos documents » (derniere) doit rester cliquable une fois atteinte (retour utilisateur 2026-09-15) : "js:" appelle _assistantRetourDocPrecedent(),
       // qui rouvre « Vos documents » sur le document d'ou la personne vient reellement, pas sur celui tout juste choisi dans l'assistant.
       // Les index 0 a 4 viennent de _creerCvRouteParIndex() (data/metiers.js, source unique partagee avec « Continuer » de pageCreerCv()).
-      if (i === _creerCvEtapes().length - 1) { return 'js:_assistantRetourDocPrecedent()'; }
+      // C'est un saut par la barre comme les autres : « Retour » revient une fois d'ou l'on vient, le chemin normal reste (consigne 740 b).
+      if (i === _creerCvEtapes().length - 1) { return "js:_capturerOrigineAvantSautBarre('resultats'); _assistantRetourDocPrecedent()"; }
       return (typeof _creerCvRouteParIndex === 'function') ? _creerCvRouteParIndex(i) : null;
     } });
 }
@@ -4048,6 +4055,8 @@ function routeExiste(r) { return typeof r === 'string' && Object.prototype.hasOw
 
 function naviguerVers(route, sansHistorique) {
   majDatesModules();   // date du dernier travail gardé, module par module (modules/session-dates) : vue au moment où l'on quitte une page
+  var enArriere = _retourBarreBas || _historiqueRestauration;   // « Retour » du bas, ou fleche du navigateur
+  _retourBarreBas = false;
   if (route === 'cv' || route === 'accueil') { _objectifDeCandidater = null; }   // l'objectif choisi sur Candidater ne survit pas à un retour à l'accueil
   // Retour à l'accueil : un bloc « Quelques passages à préciser » resté posé ne doit jamais réapparaître dans un autre parcours.
   if ((route === 'cv' || route === 'accueil') && typeof passagesRetirerDePage === 'function') { passagesRetirerDePage(); }
@@ -4093,7 +4102,9 @@ function naviguerVers(route, sansHistorique) {
   // capture jamais 'resultats' comme origine de lui-meme (cette page se
   // re-rend seule sans jamais rappeler naviguerVers, mais le garde-fou
   // reste correct si ca changeait un jour).
-  if (route === 'resultats' && pageActuelle !== 'resultats') { _pageOrigineAvantResultats = pageActuelle; }
+  // Ni un « Retour » ni un saut par la barre ne changent le chemin normal (voir _capturerOrigineAvantSautBarre).
+  var retientOrigine = !enArriere && !(_routeCibleSautBarre === route && _pageOrigineAvantSautBarre === pageActuelle);
+  if (retientOrigine && route === 'resultats' && pageActuelle !== 'resultats') { _pageOrigineAvantResultats = pageActuelle; }
   // TACHE (Vague 2, "Mon projet") : meme garde-fou, meme raisonnement.
   // TACHE (retour utilisateur 2026-09-16, bug reel confirme : "le bouton
   // retour tourne en boucle entre Votre profil et Vos informations") :
@@ -4107,7 +4118,7 @@ function naviguerVers(route, sansHistorique) {
   // aller-retour infini des le 2e passage.
   // Meme garde-fou pour « Votre parcours » (boucle reelle trouvee le 2026-09-30 : Objectif -> Vos informations -> Votre parcours, puis « Retour »
   // deux fois tournait indefiniment entre les deux, car reculer depuis « Votre parcours » ecrasait la vraie origine de « Vos informations »).
-  if (route === 'projet' && pageActuelle !== 'projet' && pageActuelle !== 'revelation' && pageActuelle !== 'votre-parcours') { _pageOrigineAvantProjet = pageActuelle; }
+  if (retientOrigine && route === 'projet' && pageActuelle !== 'projet' && pageActuelle !== 'revelation' && pageActuelle !== 'votre-parcours') { _pageOrigineAvantProjet = pageActuelle; }
   // TACHE (retour utilisateur 2026-09-16, meme mecanisme generalise) :
   // consomme des qu'on quitte REELLEMENT la route pour laquelle ce point de
   // depart a ete capture -- jamais avant (une page qui se re-rend seule,
@@ -4869,7 +4880,8 @@ function barreNavigation(precedent, suivant, labelSuivant, options) {
     : precedent;
   // Renvoi par defaut vers l'Accueil : on prefere la page d'ou la personne vient, quand elle existe (pile de navigation).
   var retourPile = (!options.onclickPrecedent && precedentReel === 'cv' && pagePrecedenteDansPile()) ? 'retourPagePrecedente()' : null;
-  var onclickRetour = options.onclickPrecedent || retourPile || (precedentReel ? "naviguerVers('" + precedentReel + "')" : null);
+  var allerRetour = (precedentReel === 'projet' || precedentReel === 'resultats') ? 'retourVers' : 'naviguerVers';
+  var onclickRetour = options.onclickPrecedent || retourPile || (precedentReel ? allerRetour + "('" + precedentReel + "')" : null);
   html += onclickRetour
     ? '<button class="btn btn-nav-erip btn-lg" onclick="' + onclickRetour + '">' + (options.libellePrecedent || '&#8592; Retour') + '</button>'
     : '<span></span>';
@@ -15678,10 +15690,13 @@ function pageComplementCV(depuisLeCV) {
   // Protocole de test du 11/11/2026 (constat D7) : l'écran du complément reste dans « Vos documents », il porte donc la même barre d'étapes (registre des familles, comme pageInvitationCvDeveloppe).
   var barreHaut = (typeof barreHautVosDocuments === 'function' && typeof familleVosDocuments === 'function')
     ? barreHautVosDocuments(familleVosDocuments(Object.assign(signauxVosDocuments(docActifActuel(), false), { decouverteVersResultats: false }))) : '';
+  // « Retour » : cet ecran fait partie de « Vos documents », il revient donc au meme endroit qu'elle (consigne 740 b). Avant, il prenait la derniere
+  // page memorisee, par exemple « Votre objectif » apres des allers-retours par la barre.
+  var retour = depuisLeCV ? { cible: 'cv', onclickPrecedent: 'pageResultats()' } : resultatsCibleRetour(false);
   app.innerHTML = barreHaut + '<div class="page-catalogue-contenu complement-cv-ecran">' +
     htmlEcranComplementCV() +
     '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, depuisLeCV ? { onclickPrecedent: 'pageResultats()' } : null) + '</div>';
+    '<div class="barre-navigation-fixe">' + barreNavigation(retour.cible, null, null, { onclickPrecedent: retour.onclickPrecedent }) + '</div>';
   wireComplementCV(pageResultats, { dansBarre: true, onPasser: complementCVPasser });
 }
 // (Consigne 202, 10/11/2026 : l'ancienne fenêtre « Ajouter le complément du CV » est remplacée par l'écran en page pageComplementCV() : seule la fenêtre de départ vers l'assistant est tolérée.)

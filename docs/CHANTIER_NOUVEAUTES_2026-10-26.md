@@ -2,11 +2,13 @@
 
 Statut : **CODÉ ET VÉRIFIÉ le 26/10/2026** (maquette validée par Denis : `docs/MAQUETTE_NOUVEAUTES_2026-10-26.html`). Bouton `#btnNouveautes` (4e icône de la ligne du haut), page `nouveautes`, données `data/nouveautes.js` (7 premières lignes tirées de la liste partenaires), recherche de l'accueil, brique B.54. Pour ajouter une nouveauté : une ligne dans `data/nouveautes.js`. Reste : essai réel de Denis, et l'envoi sur GitHub pour que les partenaires la voient.
 
-## Consigne 741 (08/12/2026) : page refaite, FAITE, vérifiée et enregistrée sur le poste (pas envoyée sur GitHub)
+## Consigne 741 (08/12/2026) : page refaite, FAITE, vérifiée et en ligne (envoi GitHub e97acaf8)
 
 Cible : `docs/MAQUETTE_NOUVEAUTES_CLAIRE_2026-12-08.html` (« Fond pâle », icônes fixes, seul « Lire » réagit au survol, pastilles « Fiche mise à jour » et « Nouvelle fiche » gardées). Vérifiée sur ordinateur, à 375 px, à 320 px en très gros caractères, en mode sombre, en couleurs verte et orange. Le style de la page (`css/style.css`) est parti dans le commit 37917d96 de l'autre conversation ; ses retouches et le reste sont dans le commit suivant de la page.
 
 **Reste** : essai et validation de Denis ; films de la page à refaire (`docs/TACHES_VALIDEES.md`). Points signalés à Denis : « Prochaines dates » des Chiffres ne montre que les vraies données (pas la ligne du 28/01/2027 écrite à la main dans la maquette). La vue « Récemment » de Comprendre le cadre a été alignée sur la même règle le 08/12 (demande de Denis).
+
+**Consigne 743 (08/12/2026), sur le poste, pas envoyée** : « Nouveautés de l’application » montre 3 fiches nouvelles et 5 anciennes, puis « 10 suivantes » et « Tout voir ». Reste à trancher par Denis : une recherche pour cette partie.
 
 ## Décisions
 1. **Un bouton « Nouveautés » accessible et visible à tout moment** (pas seulement à la première visite, pas seulement pour les partenaires). Il reste affiché en continu.

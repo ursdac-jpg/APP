@@ -232,7 +232,7 @@ assert.deepStrictEqual(titres({ periode: '60' }), ['Prime de Noël', 'Découvert
 test('entrée « Droits et règles » (lot 3) : barre repliable, recherche, lecture 20 par 20, mois anciens, un seul rendu des cartes', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
   const bloc = src.slice(src.indexOf('// Entrée 2'), src.indexOf('// Entrée 3'));
-  ['id="nvQ"', 'id="nvPlier"', 'id="nvReinit"', 'id="nvPlus"', 'id="nvToutVoir"', 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
+  ['id="nvQ"', 'id="nvPlier"', 'id="nvReinit"', "_nvSuiteHtml('nvPlus', 'nvToutVoir'", 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
   assert.ok(!/localStorage/.test(bloc), 'les filtres ne sont jamais mémorisés');
   assert.ok(!/[–—]/.test(bloc), 'aucun tiret long dans les textes');
   assert.ok(src.indexOf('_nvMarquerRegles') === -1, 'plus de marquage séparé : il se fait avant l’affichage');
@@ -375,7 +375,7 @@ test('consigne 424 : on reste où l’on est, filtres repliés à l’arrivée, 
   const cc = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
   assert.ok((nv.match(/window\.scrollTo\(0, y\)/g) || []).length >= 3, 'chaque redessin garde la position de défilement');
   assert.ok(nv.indexOf('focus()') === -1 || nv.split('focus()').length === 1, 'aucun focus() qui fait défiler vers le haut');
-  assert.ok(nv.indexOf('plie: true } };') !== -1 && nv.indexOf('_nvReplierFiltres();') !== -1, 'filtres repliés à l’arrivée');
+  assert.ok(nv.indexOf('var _nvFiltres = { appli: _nvFiltresAppliNeufs(true) };') !== -1 && nv.indexOf('_nvReplierFiltres();') !== -1, 'filtres repliés à l’arrivée');
   assert.ok(nv.indexOf("nvOuvrirEntree('regles')") !== -1 && nv.indexOf("nvOuvrirEntree('regles', true)") === -1, 'le retour depuis une fiche replie aussi les filtres (consigne 431)');
   assert.ok(/function pageNouveautes\(\) \{\n  _nvReplierFiltres\(\);/.test(nv), 'la page replie les deux filtres à chaque affichage (consigne 431)');
   assert.ok(/function nvOuvrirEntree\(cle\) \{\n  _nvReplierFiltres\(\);/.test(nv), 'plus d’exception à l’arrivée');
@@ -508,4 +508,17 @@ test('consigne 741 : zones « Nouveau » et « À venir », puis le reste mois p
   assert.deepStrictEqual(t(r.avenir), ['A', 'B'], 'l’onglet « À venir » garde aussi les nouveaux');
   assert.deepStrictEqual(t(r.attente), ['B'], 'dans « Tout », un nouveau n’est montré qu’une fois');
   assert.deepStrictEqual(t(r.reste), ['D']);
+});
+
+test('« Nouveautés de l’application » : 3 fiches nouvelles, 5 anciennes, puis « 10 suivantes » et « Tout voir » (consigne 743)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
+  assert.ok(src.indexOf('var _NV_APPLI_NEUFS = 3, _NV_APPLI_PREMIERS = 5, _NV_APPLI_PAS = 10;') !== -1);
+  assert.ok(src.indexOf("_nvSuiteHtml('nvPlusAppli', 'nvToutVoirAppli', _NV_APPLI_PAS") !== -1, 'les deux boutons sous la liste');
+  const bloc = src.slice(src.indexOf('function _nvSuiteHtml'), src.indexOf('function _nvBrancherSuite'));
+  const suite = new Function(bloc + 'return _nvSuiteHtml;')();
+  const lu = (h) => h.replace(/<[^>]+>/g, '');
+  const html = lu(suite('a', 'b', 10, 31, 36, true));
+  assert.ok(html.indexOf('Voir les 10 suivantes (31 restantes)') !== -1 && html.indexOf('Tout voir (36 au total)') !== -1);
+  assert.ok(lu(suite('a', 'b', 10, 1, 6, true)).indexOf('Voir la suivante (1 restante)') !== -1, 'jamais « les 1 suivantes »');
+  assert.ok(lu(suite('a', 'b', 20, 45, 65)).indexOf('Voir les 20 suivants (45 restants)') !== -1, '« Droits et règles » garde ses textes');
 });
