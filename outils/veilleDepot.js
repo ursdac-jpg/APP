@@ -843,8 +843,20 @@ function creerDepot(racine, options) {
         if (rAtt.ok && rAtt.texte !== textePrevu) { prevus[cheminAtt] = Buffer.from(rAtt.texte, 'utf8'); }
       }
     }
+    // Une page d'offres enregistrée remplace l'ancienne adresse de recrutement des fiches concernées, dans la même publication (sinon les contrôles refusent tout).
+    const cheminOffres = territoire.FICHIERS.offres.chemin;
+    if (prevus[cheminOffres]) {
+      const cheminEmp = territoire.FICHIERS.employeurs.chemin, courantEmp = courantDe(cheminEmp);
+      if (courantEmp) {
+        const rPages = territoire.retirerPagesRemplacees((lireOuNull(path.resolve(racine, cheminOffres)) || Buffer.from('')).toString('utf8'), prevus[cheminOffres].toString('utf8'), courantEmp.toString('utf8'));
+        if (rPages.retirees.length) {
+          prevus[cheminEmp] = Buffer.from(rPages.texte, 'utf8');
+          rPages.retirees.forEach(function (id) { journalAjouts.push(maintenant() + ' | employeurs | ' + id + ' | modifiée (ancienne page de recrutement remplacée par la page d’offres)'); });
+        }
+      }
+    }
     if (journalAjouts.length) {
-      const ancien = (lireOuNull(path.resolve(racine, JOURNAL)) || Buffer.from('# Journal des modifications des registres Qui fait quoi : date, heure | registre | fiche | action. L’application NE LIT PAS ce fichier.\n')).toString('utf8');
+      const ancien =(lireOuNull(path.resolve(racine, JOURNAL)) || Buffer.from('# Journal des modifications des registres Qui fait quoi : date, heure | registre | fiche | action. L’application NE LIT PAS ce fichier.\n')).toString('utf8');
       prevus[JOURNAL] = Buffer.from(ancien.replace(/\s*$/, '\n') + journalAjouts.join('\n') + '\n', 'utf8');
     }
     for (const v of nouvelles) {

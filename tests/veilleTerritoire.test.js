@@ -186,6 +186,22 @@ test('offres : ajouter exige la date, refuse un intermédiaire et une fiche d\'e
   assert.ok(!ctl.ok); assert.match(ctl.erreur, /non modifiable/);
 });
 
+test('une page d\'offres enregistrée retire l\'ancienne adresse de la fiche employeur, sans toucher à sa date ni aux autres fiches', () => {
+  const emp = '# registre\n'
+    + 'a-btp | local | A | btp | Bergerac:1 rue A | 05 53 00 00 00 | https://a.example/ | https://a.example/carrieres | non-indique | Essai | 2026-10-01\n'
+    + 'b-btp | local | B | btp | Bergerac:2 rue B | | https://b.example/ | https://b.example/jobs | non-indique | Essai | 2026-10-01\n';
+  const ligne = (id, page, fiche) => id + ' | employeur | ' + id + ' | btp | national | ' + page + ' | ' + fiche + ' | Essai | 2026-10-20 | |';
+  const avant = ligne('b', 'https://b.example/offres', 'b-btp') + '\n';
+  const r = T.retirerPagesRemplacees(avant, avant + ligne('a', 'https://a.example/offres', 'a-btp') + '\n', emp);
+  assert.deepStrictEqual(r.retirees, ['a-btp'], 'seule la fiche de la page ajoutée est touchée');
+  const par = {}; T.analyser(r.texte, T.FICHIERS.employeurs.colonnes).lignes.forEach((l) => { if (l.id) { par[l.id] = l.valeurs; } });
+  assert.strictEqual(par['a-btp'].recrutement, '');
+  assert.strictEqual(par['a-btp'].date, '2026-10-01');
+  assert.strictEqual(par['a-btp'].telephone, '05 53 00 00 00');
+  assert.strictEqual(par['b-btp'].recrutement, 'https://b.example/jobs');
+  assert.deepStrictEqual(T.retirerPagesRemplacees(avant, avant, emp), { texte: emp, retirees: [] }, 'rien ne change : rien n\'est touché');
+});
+
 test('contrôle automatique : cinq catégories, une réponse refusée aux robots n\'est jamais déclarée bonne', async () => {
   assert.strictEqual(classer('https://a.fr/o', { statut: 200, finale: 'https://www.a.fr/o' }, null).etat, 'repond');
   assert.strictEqual(classer('https://a.fr/o', { statut: 200, finale: 'https://autre.com/x' }, null).etat, 'ailleurs');

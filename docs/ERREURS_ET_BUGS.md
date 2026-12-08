@@ -364,3 +364,6 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 
 ## Nouveautés : les fiches dépliées se repliaient en demandant la suite (constaté à l’essai et corrigé le 2026-12-08)
 **Symptôme** : après « Voir les N autres », un clic sur « Voir les suivants » repliait la zone « Nouveau » ou « À venir ». **Cause** : la liste est redessinée sans retenir ce qui était déplié. **Règle** : avant de redessiner une liste, retenir ce que la personne a ouvert et le rouvrir.
+
+## Outil de veille : valider des pages d’offres refusait tout l’enregistrement (signalé par Denis et corrigé le 2026-12-09)
+**Symptôme** : « Rien n’a été enregistré », test « une seule source » rouge (Eiffage). **Cause** : une page d’offres ajoutée à une fiche d’employeur qui gardait une autre adresse de recrutement ; 9 des 27 pages déposées étaient dans ce cas, et l’assistant ne l’avait pas contrôlé avant le dépôt. **Règle** : l’enregistrement d’une page d’offres vide l’ancienne adresse de la fiche (`retirerPagesRemplacees`) ; avant tout dépôt dans un sas, simuler sa validation complète.

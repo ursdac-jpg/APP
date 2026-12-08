@@ -244,4 +244,23 @@ function magasinsReleves(valeurs, generes) {
   return sortie;
 }
 
-module.exports = { magasinsReleves: magasinsReleves, FICHIERS: FICHIERS, contexteDepuis: contexteDepuis, analyser: analyser, formater: formater, lister: lister, appliquer: appliquer, problemeDeValeur: problemeDeValeur };
+// Une page d'offres ajoutée ou changée REMPLACE l'adresse de recrutement notée sur la fiche des employeurs qu'elle concerne (une seule source de vérité) :
+// la colonne de la fiche est vidée, sans toucher à sa date de vérification (rien d'autre n'a été revérifié). Sans cela, deux adresses différentes font refuser tout l'enregistrement.
+// Rend { texte: le registre des employeurs, retirees: [identifiants des fiches touchées] }.
+function retirerPagesRemplacees(offresAvant, offresApres, texteEmployeurs) {
+  const avant = {};
+  analyser(offresAvant, FICHIERS.offres.colonnes).lignes.forEach(function (l) { if (l.id) { avant[l.id] = l.valeurs.page + '|' + l.valeurs.employeur; } });
+  const concernes = {};
+  analyser(offresApres, FICHIERS.offres.colonnes).lignes.forEach(function (l) {
+    if (l.id && avant[l.id] !== l.valeurs.page + '|' + l.valeurs.employeur) { L.mtEmployeursDeLOffre(l.valeurs).forEach(function (id) { concernes[id] = true; }); }
+  });
+  const a = analyser(texteEmployeurs, FICHIERS.employeurs.colonnes), retirees = [];
+  const lignes = a.lignes.map(function (l) {
+    if (!l.id || !concernes[l.id] || !String(l.valeurs.recrutement || '').trim()) { return l.brut; }
+    retirees.push(l.id);
+    return formater(FICHIERS.employeurs.colonnes, Object.assign({}, l.valeurs, { recrutement: '' }));
+  });
+  return { texte: retirees.length ? lignes.join(a.fin) : texteEmployeurs, retirees: retirees };
+}
+
+module.exports = { retirerPagesRemplacees: retirerPagesRemplacees, magasinsReleves: magasinsReleves,FICHIERS: FICHIERS, contexteDepuis: contexteDepuis, analyser: analyser, formater: formater, lister: lister, appliquer: appliquer, problemeDeValeur: problemeDeValeur };

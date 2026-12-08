@@ -8,7 +8,7 @@ Cible : `docs/MAQUETTE_NOUVEAUTES_CLAIRE_2026-12-08.html` (« Fond pâle », ic�
 
 **Reste** : essai et validation de Denis ; films de la page à refaire (`docs/TACHES_VALIDEES.md`). Points signalés à Denis : « Prochaines dates » des Chiffres ne montre que les vraies données (pas la ligne du 28/01/2027 écrite à la main dans la maquette). La vue « Récemment » de Comprendre le cadre a été alignée sur la même règle le 08/12 (demande de Denis).
 
-**Consignes 743 à 745 (08/12/2026), en ligne, films compris (envois a831c174 puis 36d4a773 = master be8af91d)** : « Nouveautés de l’application » montre 3 fiches nouvelles et 5 anciennes, puis « 10 suivantes » et « Tout voir ». Recherche d’un mot ajoutée le 08/12/2026 (champ commun `_nvChampRecherche`, titre + texte + module + carte).
+**Consignes 743 à 745 (08/12/2026), en ligne, films compris (envois a831c174 puis 36d4a773 = master be8af91d)** : « Nouveautés de l’application » montre 3 fiches nouvelles et 5 anciennes, puis « 10 suivantes » et « Tout voir ». Recherche d’un mot ajoutée le 08/12/2026 (champ commun `_nvChampRecherche`, titre + texte + module + carte), en ligne (envoi 251d817b = master 5a89b8e3).
 
 ## Décisions
 1. **Un bouton « Nouveautés » accessible et visible à tout moment** (pas seulement à la première visite, pas seulement pour les partenaires). Il reste affiché en continu.
