@@ -4,3 +4,48 @@ perigord-habitat-24 | lieux | 05 53 02 15 00 | https://www.perigordhabitat.fr/de
 unisylva | employeurs | 05 55 77 00 81 | https://unisylva.fr/
 credit-agricole-centre-ouest | employeurs | 05 55 05 75 50 | https://www.credit-agricole.fr/ca-centreouest/particulier/informations/mentions-legales.html
 campanile-dordogne | employeurs | 05 53 09 00 37 | https://www.dordogne-perigord-tourisme.fr/offres/brit-hotel-ampaline-boulazac-boulazac-isle-manoire-fr-2939521/
+caf-dordogne | lieux | 3230 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/27a9a2a8-540c-4d42-b3a0-d34f3f05c461
+caf-dordogne-logement | lieux | 3230 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/27a9a2a8-540c-4d42-b3a0-d34f3f05c461
+conseil-departemental-dordogne-fsl | lieux | 05 53 02 20 20 | https://www.dordogne.fr/informations-pratiques/mentions-legales
+conseil-departemental-dordogne-mobilite | lieux | 05 53 02 20 20 | https://www.dordogne.fr/informations-pratiques/mentions-legales
+conseil-departemental-haute-vienne-employeurs-87 | lieux | 05 55 45 10 10 | https://www.haute-vienne.fr/accueil
+aec-bergerac-24 | lieux | 05 53 73 85 34 | https://www.cri-aquitaine.org/lieux-de-formation/fiche-repertoire/aec/
+anefa-dordogne-24 | lieux | 05 53 35 88 52 | https://www.anefa.org/dordogne/contact/
+agence-limoges-leclerc | lieux | 3949 | https://www.francetravail.fr/annuaire/votre-agence-francetravail/limoges-leclerc-87000
+france-travail-jeunes-dordogne | lieux | 3949 | https://www.francetravail.fr/annuaire/votre-agence-francetravail/limoges-leclerc-87000
+france-travail-justice-dordogne | lieux | 3949 | https://www.francetravail.fr/annuaire/votre-agence-francetravail/limoges-leclerc-87000
+caf-dordogne-24 | lieux | 3230 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/27a9a2a8-540c-4d42-b3a0-d34f3f05c461
+cpam-dordogne | lieux | 3646 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/09004eeb-7c3b-4b18-accc-d85333057b39
+cpam-haute-vienne | lieux | 3646 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/haute-vienne/eaa13fbf-e4ee-4892-b518-88b303954f85
+carsat-centre-ouest-87 | lieux | 3960 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/haute-vienne/4a92e58a-4d18-4ed8-85c3-3c01c26c3eae
+prefecture-dordogne-dalo | lieux | 05 53 02 24 24 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/770ad5fe-b798-4bac-9df2-1f0ecd3d6e57
+prefecture-dordogne-etrangers | lieux | 05 53 02 24 24 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/770ad5fe-b798-4bac-9df2-1f0ecd3d6e57
+ddetspp-haute-vienne | lieux | 05 19 76 12 00 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/haute-vienne/67874676-50e7-43fe-95e8-d6280ddee1a7
+dreets-unite-departementale-haute-vienne | lieux | 05 19 76 12 00 | https://nouvelle-aquitaine.dreets.gouv.fr/Vos-interlocuteurs-en-Haute-Vienne
+dreets-unite-departementale-dordogne | lieux | 05 53 02 88 00 | https://nouvelle-aquitaine.dreets.gouv.fr/Vos-principaux-contacts-en-Dordogne
+cio-de-haute-vienne-les-quatre | lieux | 05 87 50 46 00 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/haute-vienne/b6509d4d-2135-4571-b4a4-5c5f4357d1bf
+points-justice-haute-vienne-87 | lieux | 05 55 11 81 96 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/haute-vienne/db184d95-b102-4dc2-a922-e5bebda0d328
+cdad-dordogne-points-justice | lieux | 05 53 06 39 33 | https://www.cdad-dordogne.fr/le-c-d-a-d/lieux-d-acces-au-droit.html
+bureau-aide-juridictionnelle-perigueux | lieux | 05 53 02 77 00 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/ab61f552-a18f-4696-be04-619337e983f3
+conseil-departemental-dordogne-insertion | lieux | 05 53 02 20 20 | https://www.dordogne.fr/informations-pratiques/mentions-legales
+cd24-service-social | lieux | 05 53 02 20 20 | https://www.dordogne.fr/informations-pratiques/mentions-legales
+pmi-haute-vienne-87 | lieux | 05 55 45 10 10 | https://www.haute-vienne.fr/accueil
+pmi-de-la-haute-vienne | lieux | 05 55 45 10 10 | https://www.haute-vienne.fr/accueil
+fsl-de-la-haute-vienne | lieux | 05 55 45 10 10 | https://www.haute-vienne.fr/accueil
+fonds-solidarite-logement-haute-vienne-region | lieux | 05 55 45 10 10 | https://www.haute-vienne.fr/accueil
+service-social-departemental-haute-vienne-87 | lieux | 05 55 45 10 10 | https://www.haute-vienne.fr/accueil
+perigord-developpement-24 | lieux | 05 53 35 80 24 | https://www.perigord-developpement.com/mentions-legales/
+france-terre-d-asile-bergerac-24 | lieux | 05 53 08 50 22 | https://www.france-terre-asile.org/etablissement/cada-de-perigueux
+reliance-limoges-87 | lieux | 05 55 10 34 00 | https://www.reliance87.fr/
+petits-freres-des-pauvres-limoges-87 | lieux | 05 55 79 90 59 | https://www.petitsfreresdespauvres.fr/
+siao-dordogne | lieux | 05 53 06 82 18 | https://www.asd24.org/service/siao
+cada-association-soutien-dordogne-24 | lieux | 05 53 06 82 10 | https://www.asd24.org/
+bibliotheque-francophone-multimedia-pages-et-partage-limoges-87 | lieux | 05 55 45 96 00 | https://bfm.limoges.fr/contacter
+cnam-nouvelle-aquitaine-limoges-87 | lieux | 05 57 59 23 00 | https://www.cnam-nouvelle-aquitaine.fr/contact
+centre-communal-d-action-sociale-la-chapelle-gonaguet-24 | lieux | 05 53 03 52 80 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/e38fe5d2-d527-474c-8565-7a64181ef486
+centre-communal-d-action-sociale-ccas-saint-leonard-de-noblat-87 | lieux | 05 55 56 00 13 | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/haute-vienne/4bc054c8-34b4-4192-b022-34e4520aa25c
+france-services-val-d-oire-et-gartempe-87 | lieux | 05 55 60 07 52 | https://www.haute-vienne.gouv.fr/Demarches/France-services/France-services
+hunyvers-limoges-feytiat | employeurs | 05 87 07 00 86 | https://www.hunyvers.com/mentions-legales
+service-du-pneu-soubzmaigne | employeurs | 05 53 80 37 21 | https://www.points.fr/centre/soubzmaigne-et-fils-service-du-pneu-montpon-menesterol/
+agon-electronics-fedd-val-de-louyre | employeurs | 05 53 22 74 68 | https://www.fedd.fr/contact
+auchan | employeurs | 05 53 82 81 00 | https://www.auchan.fr/magasins/supermarche/auchan-supermarche-montpon-menesterol/s-844

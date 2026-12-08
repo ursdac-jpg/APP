@@ -494,6 +494,14 @@ test('lireRepertoire : ouvert, fermé, introuvable, sans réponse', async () => 
   assert.match((await SasPetit.lireRepertoire('12345678900011', repertoireFaux('A', '12345678900011'))).url, /^https:\/\/annuaire-entreprises\.data\.gouv\.fr\/etablissement\/12345678900011$/);
 });
 
+test('lireRepertoire : un établissement fermé d’une entreprise ouverte ailleurs est un déménagement (défaut trouvé le 08/12/2026)', async () => {
+  const reponse = (entreprise) => () => Promise.resolve({ ok: true, json: () => Promise.resolve({ results: [Object.assign({ matching_etablissements: [{ siret: '12345678900011', etat_administratif: 'F' }] }, entreprise)] }) });
+  const parti = await SasPetit.lireRepertoire('12345678900011', reponse({ etat_administratif: 'A', siege: { siret: '12345678900029', etat_administratif: 'A', adresse: '2 RUE NEUVE 24000 PERIGUEUX' } }));
+  assert.deepEqual([parti.etat, parti.demenage], ['ferme', '2 RUE NEUVE 24000 PERIGUEUX']);
+  const cesse = await SasPetit.lireRepertoire('12345678900011', reponse({ etat_administratif: 'C', siege: { siret: '12345678900011', etat_administratif: 'F', adresse: '1 RUE VIEILLE' } }));
+  assert.deepEqual([cesse.etat, cesse.demenage], ['ferme', undefined]);
+});
+
 test('lireRepertoire : une demande refusée pour cause de rythme (429) est reposée (défaut trouvé le 08/12/2026)', async () => {
   const bon = repertoireFaux('A', '12345678900011');
   let appels = 0;

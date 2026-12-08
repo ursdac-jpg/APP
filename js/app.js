@@ -43385,7 +43385,7 @@ var AIDE_PAGES = {
     { selecteur: '.nv-onglets', icone: '&#128209;', titre: 'Choisir ce que vous voulez voir',
       texte: '« Tout » montre toute la liste. « Nouveau » garde ce qui est arrivé dans l’application depuis moins de 7 jours. « À venir », dans les droits et les chiffres, garde ce qui est déjà décidé ou annoncé, mais pas encore là.' },
     { selecteur: '.nv-filtres', icone: '&#128269;', titre: 'Filtrer et chercher',
-      texte: 'Tout est affiché : le bouton « Filtres » sert à ne garder que ce qui vous intéresse (ce que vous n’avez pas encore vu, une période, une carte ou un cadre). Dans « Droits et règles » et « Chiffres », vous pouvez aussi chercher un mot. « Replier » range le filtre, « Tout réinitialiser » efface vos choix et redonne tout. L’application se souvient de ce que vous avez déjà vu sur cet appareil ; « Tout remettre à neuf », sur la page d’arrivée des Nouveautés, repart de zéro.' }
+      texte: 'Tout est affiché : le bouton « Filtres » sert à ne garder que ce qui vous intéresse (ce que vous n’avez pas encore vu, une période, une carte ou un cadre). Dans les nouveautés de l’application, les droits et les chiffres, vous pouvez aussi chercher un mot. « Replier » range le filtre, « Tout réinitialiser » efface vos choix et redonne tout. L’application se souvient de ce que vous avez déjà vu sur cet appareil ; « Tout remettre à neuf », sur la page d’arrivée des Nouveautés, repart de zéro.' }
   ],
   lexique: [
     { selecteur: '#lexiqueRechercheInput', icone: '&#128269;', titre: 'Rechercher un mot',

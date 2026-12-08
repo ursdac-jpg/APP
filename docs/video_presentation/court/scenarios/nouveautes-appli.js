@@ -49,6 +49,7 @@ module.exports = {
     await o.finDeVoix(0.3);
     await o.bloc('b4');
     await p.evaluate(() => window.scrollTo(0, 0)); await dormir(0.5);
+    await o.survol(p.locator('.nv-f-recherche'), 800); await dormir(0.8);   // la recherche d'un mot, à côté des filtres
     await o.cliquer(p.locator('#nvPlier'), 700); await dormir(1.0);
     await o.cliquer(p.locator('[data-nv-g="periode"][data-nv-v="30"]'), 700); await dormir(1.0);
     await o.cliquer(p.locator('[data-nv-g="carte"]:not([data-nv-v="*"]):not([disabled])').first(), 700); await dormir(1.0);

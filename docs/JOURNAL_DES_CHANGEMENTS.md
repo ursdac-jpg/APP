@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-08 | Nouveautés | « Nouveautés de l’application » : on peut chercher un mot, comme dans les droits et les chiffres | fait le 2026-12-08
 2026-12-08 | Employeurs près de chez moi | Montpon et alentours : 51 employeurs ajoutés et 20 fiches mises à jour (calendrier des pompiers, vérifié au répertoire officiel) | fait le 2026-12-08
 2026-12-08 | Nouveautés | Les quatre films de la page montrent le nouvel affichage : « Tout », « Nouveau », « À venir » et les listes courtes | fait le 2026-12-08
 2026-12-08 | Bien utiliser l’IA | « Continuer » sans modèle choisi : l’écran défile jusqu’au message qui dit quoi faire | à condenser

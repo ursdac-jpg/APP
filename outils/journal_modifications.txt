@@ -5912,3 +5912,7 @@
 2026-12-08 22:10 | employeurs | gaec-des-oliviers-saint-sauveur-lalande | ajoutée
 2026-12-08 22:10 | employeurs | sgp-goudronnage-et-travaux-du-batiment-moulin-neuf | ajoutée
 2026-12-08 22:10 | employeurs | coiffure-masculin-plus-montpon-menesterol | ajoutée
+2026-12-08 22:25 | employeurs | les-oiseaux-livres-saint-yrieix-la-perche | retirée (Fermeture d’établissement)
+2026-12-08 22:25 | employeurs | ac2610-marsac-sur-l-isle | retirée (Fermeture d’établissement)
+2026-12-08 22:25 | employeurs | alarme-automatisme-du-perigord-perigueux | modifiée
+2026-12-08 23:04 | offres | ville-limoges-87-ter | modifiée

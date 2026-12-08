@@ -128,7 +128,7 @@ function _nvEntreesHtml() {
 
 // Page d'arrivée : à quoi correspond chacune des quatre parties, en deux phrases. Aucune n'est choisie d'avance (consigne 201).
 var _NV_EXPLICATIONS = {
-  appli: 'Ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante. Les ajouts des 7 derniers jours sont réunis sous « Nouveau », avec un bouton pour les essayer. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
+  appli: 'Ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante. Les ajouts des 7 derniers jours sont réunis sous « Nouveau », avec un bouton pour les essayer. Vous pouvez filtrer, ou chercher un mot. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
   regles: 'Ce qui vient de changer dans les règles qui peuvent vous concerner : emploi, formation, aides, logement, santé. Chaque changement donne sa date et renvoie au texte officiel quand il existe. Vous pouvez filtrer par type, par date et par cadre, ou chercher un mot.',
   chiffres: 'Les chiffres clés du moment : les prix, les salaires et l’emploi, chez vous (Dordogne, Haute-Vienne), en Nouvelle-Aquitaine et en France. Chaque fiche donne ses chiffres avec leur source, et renvoie vers « Comprendre les chiffres » pour les comparer.',
   corriges: 'Tous les problèmes trouvés, signalés par des personnes ou repérés par nous, et maintenant corrigés, publiés en toute transparence. Pour chacun : ce qui n’allait pas, et ce qui a été corrigé.'
@@ -167,7 +167,7 @@ var _NV_AUTRE_CARTE = 'Ailleurs dans l’application';
 var _NV_LIB_PERIODE = { '7': '7 derniers jours', '30': '30 derniers jours', '90': '3 derniers mois', 'tout': 'Toute la période' };
 // Quantités propres à cette partie (consigne 743) : 3 fiches dans la zone « Nouveau », 5 dans ce qui n'est plus nouveau, puis 10 de plus à chaque clic, ou tout d'un coup.
 var _NV_APPLI_NEUFS = 3, _NV_APPLI_PREMIERS = 5, _NV_APPLI_PAS = 10;
-function _nvFiltresAppliNeufs(plie) { return { montrer: 'tout', periode: 'tout', carte: '*', onglet: 'tout', limite: _NV_APPLI_PREMIERS, plie: plie }; }
+function _nvFiltresAppliNeufs(plie) { return { montrer: 'tout', periode: 'tout', carte: '*', q: '', onglet: 'tout', limite: _NV_APPLI_PREMIERS, plie: plie }; }
 var _nvFiltres = { appli: _nvFiltresAppliNeufs(true) };   // repliés à l'arrivée, sur tous les écrans : seule la personne les déplie (consigne 424)
 
 function _nvCarteDe(n) { return n.carte || _NV_AUTRE_CARTE; }
@@ -284,9 +284,22 @@ function _nvBoutonFiltre(groupe, valeur, texte, actif, nombre) {
     _nvEchap(texte) + (nombre !== undefined && nombre !== null ? '<span class="nv-f-n">' + nombre + '</span>' : '') + '</button>';
 }
 
+// Le champ de recherche, le même dans les trois parties qui en ont un. Sur téléphone, l'exemple est raccourci pour rester lisible.
+function _nvChampRecherche(q, exemple, aria) {
+  var court = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+  return '<span class="nv-f-recherche"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="nvQ" value="' + _nvEchap(q) + '" placeholder="' + _nvEchap(court ? 'Chercher' : exemple) + '" aria-label="' + _nvEchap(aria) + '" autocomplete="off">' +
+    (q ? '<button type="button" class="nv-f-effacer" id="nvQEffacer" aria-label="Effacer la recherche"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' : '') + '</span>';
+}
+// f = les filtres de la partie ; `depart` = le nombre de fiches montrées au départ ; redessiner() garde le curseur dans le champ.
+function _nvBrancherRecherche(zone, f, depart, redessiner) {
+  var q = zone.querySelector('#nvQ'), ef = zone.querySelector('#nvQEffacer');
+  if (q) { q.addEventListener('input', function () { f.q = q.value; f.limite = depart; redessiner(); }); }
+  if (ef) { ef.addEventListener('click', function () { f.q = ''; f.limite = depart; redessiner(); }); }
+}
+
 // Une ligne qui dit ce que le filtre applique : visible quand la barre est repliée.
 function _nvResumeFiltres(f) {
-  return [f.montrer === 'nonvus' ? 'Pas encore vu' : 'Tout l’historique', _NV_LIB_PERIODE[f.periode] || _NV_LIB_PERIODE.tout, f.carte === '*' ? 'Toutes les cartes' : f.carte].join(' · ');
+  return [f.montrer === 'nonvus' ? 'Pas encore vu' : 'Tout l’historique', _NV_LIB_PERIODE[f.periode] || _NV_LIB_PERIODE.tout, f.carte === '*' ? 'Toutes les cartes' : f.carte].concat(f.q ? ['« ' + f.q + ' »'] : []).join(' · ');
 }
 
 // Une nouveauté de l'application, en fiche dépliable comme « Droits et règles » et « Chiffres » (consigne 723, validée le 06/12/2026) : fermée = pastilles (date, carte de l'accueil) + titre + icône + « Lire » ;
@@ -309,13 +322,13 @@ function _nvFicheAppli(n, recent) {
 
 function _nvPanneauAppli() {
   var auj = new Date(), f = _nvFiltres.appli, toutes = _nvListeEntree('appli');
-  var base = toutes.filter(function (n) { return (f.montrer === 'tout' || _nvEstNeuf(n)) && _nvPeriodeOk(n, f.periode, auj); });
+  var base = toutes.filter(function (n) { return (f.montrer === 'tout' || _nvEstNeuf(n)) && _nvPeriodeOk(n, f.periode, auj) && nvAppliTexteOk(n, f.q); });
   var cartes = {};
   base.forEach(function (n) { var k = _nvCarteDe(n); cartes[k] = (cartes[k] || 0) + 1; });
   var liste = base.filter(function (n) { return f.carte === '*' || _nvCarteDe(n) === f.carte; });
   var nbNeufs = toutes.filter(_nvEstNeuf).length;
-  var parDefaut = f.montrer === 'tout' && f.periode === 'tout' && f.carte === '*';
-  var tousVus = f.montrer === 'nonvus' && f.periode === 'tout' && f.carte === '*';
+  var parDefaut = f.montrer === 'tout' && f.periode === 'tout' && f.carte === '*' && !f.q;
+  var tousVus = f.montrer === 'nonvus' && f.periode === 'tout' && f.carte === '*' && !f.q;
   var corpsFiltres =
     '<div class="nv-f-rang"><span class="nv-f-lib">Afficher</span>' + _nvBoutonFiltre('montrer', 'tout', 'Tout l’historique', f.montrer === 'tout', toutes.length) + _nvBoutonFiltre('montrer', 'nonvus', 'Ce que je n’ai pas encore vu', f.montrer === 'nonvus', nbNeufs) + '</div>' +
     '<div class="nv-f-rang"><span class="nv-f-lib">Période</span>' + ['30', '90', 'tout'].map(function (p) { return _nvBoutonFiltre('periode', p, _NV_LIB_PERIODE[p], f.periode === p); }).join('') + '</div>' +
@@ -326,15 +339,16 @@ function _nvPanneauAppli() {
       '<button type="button" class="nv-f-plier" id="nvPlier" aria-expanded="' + !f.plie + '" aria-controls="nvFCorps"><i class="bi ' + (f.plie ? 'bi-funnel-fill' : 'bi-chevron-up') + '" aria-hidden="true"></i> ' + (f.plie ? 'Filtres' : 'Replier') + '</button></div>' +
     (f.plie && !parDefaut ? '<p class="nv-f-resume">' + _nvEchap(_nvResumeFiltres(f)) + '</p>' : '') +
     '<div class="nv-f-corps" id="nvFCorps"' + (f.plie ? ' hidden' : '') + '>' + corpsFiltres + '</div>' +
-    '<div class="nv-f-resultat"><span aria-live="polite"><strong>' + liste.length + '</strong> nouveauté' + (liste.length > 1 ? 's' : '') + ' trouvée' + (liste.length > 1 ? 's' : '') + ' sur ' + toutes.length + '</span>' +
+    '<div class="nv-f-resultat nv-f-resultat--3"><span aria-live="polite"><strong>' + liste.length + '</strong> nouveauté' + (liste.length > 1 ? 's' : '') + ' trouvée' + (liste.length > 1 ? 's' : '') + ' sur ' + toutes.length + '</span>' +
+    _nvChampRecherche(f.q, 'Chercher un mot (CV, lettre, vidéo…)', 'Chercher dans les nouveautés de l’application') +
     '<button type="button" class="nv-f-reinit" id="nvReinit"' + (parDefaut ? ' hidden' : '') + '><i class="bi bi-x-circle" aria-hidden="true"></i> Tout réinitialiser</button></div></div>';
   var aujIso = _nvAujIso(), onglet = f.onglet === 'nouveau' ? 'nouveau' : 'tout';
   var triee = [].concat.apply([], nvGrouperParMois(liste, auj).map(function (g) { return g.items; }));   // du plus récent au plus ancien
   var vue = _nvListeOnglet('appli', onglet, triee, aujIso, function (n) { return _nvFicheAppli(n, nvEstNouveau(n, auj)); }, f.limite, !parDefaut), corps = vue.html;   // moins de 7 jours : le bouton « Essayer » est proposé
   if (vue.reste.length > f.limite) { corps += _nvSuiteHtml('nvPlusAppli', 'nvToutVoirAppli', _NV_APPLI_PAS, vue.reste.length - f.limite, vue.reste.length, true); }
   if (!liste.length) {
-    corps = '<div class="nv-vide"><p class="mb-2"><i class="bi bi-' + (tousVus ? 'check-circle' : 'funnel') + '" aria-hidden="true"></i> <strong>' +
-      (tousVus ? 'Vous avez tout vu : rien de nouveau depuis votre dernière visite.' : 'Aucune nouveauté ne correspond à ce filtre.') + '</strong></p>' +
+    corps = '<div class="nv-vide"><p class="mb-2"><i class="bi bi-' + (f.q ? 'search' : (tousVus ? 'check-circle' : 'funnel')) + '" aria-hidden="true"></i> <strong>' +
+      (f.q ? 'Rien trouvé pour « ' + _nvEchap(f.q) + ' » avec ces filtres.' : (tousVus ? 'Vous avez tout vu : rien de nouveau depuis votre dernière visite.' : 'Aucune nouveauté ne correspond à ce filtre.')) + '</strong></p>' +
       '<button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>';
   }
   return _nvTeteHtml('appli', onglet, nvRepartir('appli', triee, aujIso).neufs.length, null, _nvSignaler('Nouveautés de l’application (nouveautes)', '', true)) + barre + corps;
@@ -360,12 +374,13 @@ function _nvRemettreANeuf() {
 }
 
 // Redessine seulement la liste de l'entrée « application » (la page ne bouge pas) et rend le focus au bouton qui vient d'être pressé.
-function _nvRedessinerAppli(groupe, valeur) {
+function _nvRedessinerAppli(groupe, valeur, champ) {
   var zone = document.getElementById('nvPanneau');
   if (!zone || _nvEntree !== 'appli') { return; }
-  var y = window.pageYOffset;   // on reste où l'on est : jamais renvoyé en haut de la page (consigne 424)
+  var y = window.pageYOffset, q0 = document.getElementById('nvQ'), pos = champ && q0 ? q0.selectionStart : null;   // on reste où l'on est : jamais renvoyé en haut de la page (consigne 424)
   zone.innerHTML = _nvPanneauAppli();
   _nvBrancherPanneau(zone);
+  if (champ) { var q = document.getElementById('nvQ'); if (q) { q.focus({ preventScroll: true }); if (pos !== null) { q.setSelectionRange(pos, pos); } } window.scrollTo(0, y); return; }
   var b = groupe ? zone.querySelector('[data-nv-g="' + groupe + '"][data-nv-v="' + valeur + '"]') : zone.querySelector('#nvPlier');
   if (b && !b.disabled) { b.focus({ preventScroll: true }); }
   window.scrollTo(0, y);
@@ -414,6 +429,7 @@ function _nvBrancherPanneau(zone) {
     re.addEventListener('click', function () { var a = _nvFiltres.appli; _nvFiltres.appli = _nvFiltresAppliNeufs(a.plie); _nvFiltres.appli.onglet = a.onglet; _nvRedessinerAppli(null); });
   });
   _nvBrancherOnglets(zone, _nvFiltres.appli, function () { _nvRedessinerAppli(null); }, _NV_APPLI_PREMIERS);
+  _nvBrancherRecherche(zone, _nvFiltres.appli, _NV_APPLI_PREMIERS, function () { _nvRedessinerAppli(null, null, true); });
   _nvBrancherSuite(zone, 'nvPlusAppli', 'nvToutVoirAppli', function () { _nvFiltres.appli.limite += _NV_APPLI_PAS; _nvRedessinerAppli(null); }, function () { _nvFiltres.appli.limite = 1000000; _nvRedessinerAppli(null); });
 }
 
@@ -512,8 +528,7 @@ function _nvCorpsRegles() {
         (ordre.length > _NV_NB_CADRES_VISIBLES ? '<button type="button" class="nv-f-btn" id="nvTousCadres">' + (f.tousCadres ? 'Moins de cadres' : 'Voir les ' + (ordre.length - _NV_NB_CADRES_VISIBLES) + ' autres cadres') + '</button>' : '') + '</div>' +
     '</div>' +
     '<div class="nv-f-resultat nv-f-resultat--3"><span aria-live="polite"><strong>' + liste.length + '</strong> élément' + (liste.length > 1 ? 's' : '') + ' trouvé' + (liste.length > 1 ? 's' : '') + '</span>' +
-      '<span class="nv-f-recherche"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="nvQ" value="' + _nvEchap(f.q) + '" placeholder="' + _nvEchap(window.matchMedia && window.matchMedia('(max-width: 600px)').matches ? 'Chercher' : cfg.recherche) + '" aria-label="' + _nvEchap(cfg.ariaRecherche) + '" autocomplete="off">' +
-        (f.q ? '<button type="button" class="nv-f-effacer" id="nvQEffacer" aria-label="Effacer la recherche"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' : '') + '</span>' +
+      _nvChampRecherche(f.q, cfg.recherche, cfg.ariaRecherche) +
       '<button type="button" class="nv-f-reinit" id="nvReinit"' + (parDefaut ? ' hidden' : '') + '><i class="bi bi-x-circle" aria-hidden="true"></i> Tout réinitialiser</button></div></div>' +
     (ent === 'chiffres' || _nvRegles.complet ? '' : '<p class="small text-muted mb-2" id="nvChargeAnciens"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Lecture des mois plus anciens en cours…</p>');
   var onglet = f.onglet || 'tout', rep = nvRepartir(ent, liste, aujIso);
@@ -746,10 +761,7 @@ function _nvBrancherCorpsRegles(zone) {
   zone.querySelectorAll('#nvReinit, [data-nv-reinit]').forEach(function (re) {
     re.addEventListener('click', function () { _nvFiltres[_nvEntree] = _nvFiltresReglesNeufs(f.plie); _nvFiltres[_nvEntree].onglet = f.onglet; _nvRedessinerRegles(null); });
   });
-  var q = zone.querySelector('#nvQ');
-  if (q) { q.addEventListener('input', function () { f.q = q.value; f.limite = _NV_PAS_REGLES; _nvRedessinerRegles(null, null, true); }); }
-  var ef = zone.querySelector('#nvQEffacer');
-  if (ef) { ef.addEventListener('click', function () { f.q = ''; f.limite = _NV_PAS_REGLES; _nvRedessinerRegles(null, null, true); }); }
+  _nvBrancherRecherche(zone, f, _NV_PAS_REGLES, function () { _nvRedessinerRegles(null, null, true); });
   var tc = zone.querySelector('#nvTousCadres');
   if (tc) { tc.addEventListener('click', function () { f.tousCadres = !f.tousCadres; _nvRedessinerRegles(null); var b2 = document.getElementById('nvTousCadres'); if (b2) { b2.focus({ preventScroll: true }); } }); }
   // « Tout voir » : toute la liste d'un coup (consigne de Denis, 06/12/2026) ; les filtres restent appliqués

@@ -1,5 +1,8 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 08/12/2026 : test du mois, une entreprise déménagée annoncée « fermée » (corrigé, outil de veille)
+Symptôme : 3 petits employeurs « fermés d’après le répertoire officiel », dont un qui avait seulement changé d’adresse (Alarme & Automatisme du Périgord). Cause : l’outil ne regardait que l’établissement (SIRET), pas l’entreprise. Corrigé : le test annonce « A déménagé » avec la nouvelle adresse, et le retrait en bloc ne la prend pas ; test ajouté. Règle : avant de retirer une fiche « fermée », regarder si l’entreprise est ouverte ailleurs.
+
 ## 08/12/2026 : test du mois, 2 017 petits employeurs sur 2 128 jamais contrôlés (corrigé, outil de veille)
 Symptôme : motif « répertoire incertain » sur presque tous les petits employeurs locaux. Cause : le répertoire officiel des entreprises refuse (erreur 429) les demandes trop rapprochées ; l’outil en lançait six à la fois sans pause et notait « sans réponse ». Corrigé dans `outils/veilleControleSas.js` : départs espacés de 200 ms, demande refusée reposée après 1, 2, 4 puis 8 s ; test ajouté. Vérifié en vrai sur les 2 128 fiches : 2 125 ouvertes, 3 fermées.
 

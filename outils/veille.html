@@ -5722,6 +5722,12 @@
   function majTestFicheMorte(a) {
     var p = a.p, f = a.fichier, ferme = p.motif === 'ferme-repertoire';
     // Petit employeur local (brique B.82) : pas de site ; le répertoire officiel des entreprises le dit fermé.
+    // Établissement fermé mais entreprise ouverte ailleurs : la fiche est à corriger, pas à retirer.
+    if (ferme && p.demenage) {
+      return majTestEntete(p, f, 'du', 'A déménagé d’après le répertoire officiel', 'ambre') + majTestLigne('Nouvelle adresse de l’entreprise', p.demenage, '')
+        + '<div class="mt-choix">' + majTestLien(p.repertoire, 'Voir dans le répertoire officiel', 'primaire') + majTestChercher(p) + majTestBtnFiche(f, p, 'petit neutre', 'Ouvrir la fiche') + '</div>'
+        + majTestDecisions(f + ':' + p.id, [['adresse', 'Nouvelle adresse'], ['retirer', 'Fermé : retirer']]) + '</div>';
+    }
     var ouvrir = ferme ? majTestLien(p.repertoire, 'Voir dans le répertoire officiel', 'primaire') : majTestLien(p.url, 'Ouvrir le site', 'primaire');
     return majTestEntete(p, f, 'mt-rouge', ferme ? 'Fermé d’après le répertoire officiel' : 'Ne répond plus', 'rouge') + (ferme ? '' : majTestLigne('Adresse enregistrée', p.url))
       + '<div class="mt-choix">' + ouvrir + majTestChercher(p) + majTestBtnFiche(f, p, 'petit neutre', 'Ouvrir la fiche') + '</div>'
@@ -5946,6 +5952,7 @@
       majTestListes(_majTest.donnees)[a('data-mt-groupe')].slice(0, MAJ_TEST_MAX).forEach(function (x) {
         if (quoi === 'prendre' && !/^https:\/\//.test(x.p.finale || '')) { return; }
         if (quoi === 'masquer' && x.p.motif === 'ferme-repertoire') { return; }
+        if (quoi === 'retirer' && x.p.demenage) { return; }   // une entreprise qui a déménagé ne se retire jamais en bloc
         _majTest.choix[x.fichier + ':' + x.p.id] = majTestDecisionNeuve(quoi, x.fichier + ':' + x.p.id);
       });
       _majTest.msg = ''; majTestDessiner(); return;

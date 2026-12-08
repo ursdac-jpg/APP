@@ -233,11 +233,17 @@ function nvReglesDansPeriode(el, p, aujIso) {
   if (p === 'anciens') { return j >= 60; }
   return j >= 0 && j < Number(p);   // « 7 derniers jours » = aujourd'hui et les 6 jours d'avant, comme l'étiquette « Nouveau »
 }
+// Tous les mots cherchés doivent se trouver dans le texte, sans accents ni majuscules. Règle commune aux recherches de la page.
+function nvTexteContient(texte, q) {
+  if (!q) { return true; }
+  var base = nvSansAccents(texte);
+  return nvSansAccents(q).split(' ').every(function (mot) { return base.indexOf(mot) !== -1; });
+}
+// Nouveautés de l'application : le titre, le texte, le module et la carte de l'accueil.
+function nvAppliTexteOk(n, q) { return nvTexteContient([n.titre, n.texte, n.module, n.carte].filter(Boolean).join(' '), q); }
 // Texte cherché : titre + nom du cadre + genre, sans accents ni majuscules.
 function nvReglesTexteOk(el, q, libelles) {
-  if (!q) { return true; }
-  var base = nvSansAccents(el.titre + ' ' + (libelles.cadre[el.cadre] || '') + ' ' + (libelles.genre[el.genre] || ''));
-  return nvSansAccents(q).split(' ').every(function (mot) { return base.indexOf(mot) !== -1; });
+  return nvTexteContient(el.titre + ' ' + (libelles.cadre[el.cadre] || '') + ' ' + (libelles.genre[el.genre] || ''), q);
 }
 /* Filtre la liste de « Droits et règles ». f = { montrer: 'tout' | 'nonvus', genre: '*' | 'nouvelle' | 'maj' | 'officiel', periode, date: '' | 'AAAA-MM-JJ' (un jour précis, prioritaire sur la période), cadre: '*' | clé, q }.
    ctx = { aujIso, estNeuf(el), libelles: { cadre: {clé: nom}, genre: {clé: nom} } }. `sauf` = 'genre' | 'cadre' | 'periode' : ne pas appliquer ce filtre-là (pour compter ses boutons).
@@ -264,7 +270,7 @@ function nvReglesFiltrer(liste, f, ctx, sauf) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { nvMemoireNeuve: nvMemoireNeuve, nvLireMemoire: nvLireMemoire, nvEcrireMemoire: nvEcrireMemoire, nvCleElement: nvCleElement, nvEstVu: nvEstVu, nvNonVus: nvNonVus, nvMarquerVus: nvMarquerVus, nvNettoyer: nvNettoyer, nvIsoMoinsJours: nvIsoMoinsJours, NV_CLE_STOCKAGE: NV_CLE_STOCKAGE, NV_JOURS_NOUVEAU: NV_JOURS_NOUVEAU, nvAgeJours: nvAgeJours, nvEstNouveau: nvEstNouveau, nvCompterNouveaux: nvCompterNouveaux, nvDateFr: nvDateFr, nvMoisFr: nvMoisFr, nvGrouperParMois: nvGrouperParMois,
+  module.exports = { nvTexteContient: nvTexteContient, nvAppliTexteOk: nvAppliTexteOk, nvMemoireNeuve: nvMemoireNeuve, nvLireMemoire: nvLireMemoire, nvEcrireMemoire: nvEcrireMemoire, nvCleElement: nvCleElement, nvEstVu: nvEstVu, nvNonVus: nvNonVus, nvMarquerVus: nvMarquerVus, nvNettoyer: nvNettoyer, nvIsoMoinsJours: nvIsoMoinsJours, NV_CLE_STOCKAGE: NV_CLE_STOCKAGE, NV_JOURS_NOUVEAU: NV_JOURS_NOUVEAU, nvAgeJours: nvAgeJours, nvEstNouveau: nvEstNouveau, nvCompterNouveaux: nvCompterNouveaux, nvDateFr: nvDateFr, nvMoisFr: nvMoisFr, nvGrouperParMois: nvGrouperParMois,
     NV_ENTREES: NV_ENTREES, nvEntreeValide: nvEntreeValide, nvOrigine: nvOrigine, nvLibelleOrigine: nvLibelleOrigine, nvLibelleIdee: nvLibelleIdee, nvTranche: nvTranche, nvLibelleAvant: nvLibelleAvant, nvTotalPastille: nvTotalPastille,
     NV_DOMAINE_CADRE: NV_DOMAINE_CADRE, NV_CADRES_A_PART: NV_CADRES_A_PART, nvCadreDuDomaine: nvCadreDuDomaine, nvDomaineConnu: nvDomaineConnu, nvSansAccents: nvSansAccents, nvReglesFiltrer: nvReglesFiltrer, nvReglesDansPeriode: nvReglesDansPeriode, nvReglesAvenir: nvReglesAvenir, nvJoursEntreIso: nvJoursEntreIso,
     nvDateArrivee: nvDateArrivee, nvEstRecent: nvEstRecent, nvACompter: nvACompter, nvRepartir: nvRepartir };

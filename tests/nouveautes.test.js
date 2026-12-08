@@ -232,7 +232,7 @@ assert.deepStrictEqual(titres({ periode: '60' }), ['Prime de Noël', 'Découvert
 test('entrée « Droits et règles » (lot 3) : barre repliable, recherche, lecture 20 par 20, mois anciens, un seul rendu des cartes', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
   const bloc = src.slice(src.indexOf('// Entrée 2'), src.indexOf('// Entrée 3'));
-  ['id="nvQ"', 'id="nvPlier"', 'id="nvReinit"', "_nvSuiteHtml('nvPlus', 'nvToutVoir'", 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
+  ['_nvChampRecherche(f.q, cfg.recherche', 'id="nvPlier"', 'id="nvReinit"', "_nvSuiteHtml('nvPlus', 'nvToutVoir'", 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
   assert.ok(!/localStorage/.test(bloc), 'les filtres ne sont jamais mémorisés');
   assert.ok(!/[–—]/.test(bloc), 'aucun tiret long dans les textes');
   assert.ok(src.indexOf('_nvMarquerRegles') === -1, 'plus de marquage séparé : il se fait avant l’affichage');
@@ -521,4 +521,17 @@ test('« Nouveautés de l’application » : 3 fiches nouvelles, 5 anciennes, pu
   assert.ok(html.indexOf('Voir les 10 suivantes (31 restantes)') !== -1 && html.indexOf('Tout voir (36 au total)') !== -1);
   assert.ok(lu(suite('a', 'b', 10, 1, 6, true)).indexOf('Voir la suivante (1 restante)') !== -1, 'jamais « les 1 suivantes »');
   assert.ok(lu(suite('a', 'b', 20, 45, 65)).indexOf('Voir les 20 suivants (45 restants)') !== -1, '« Droits et règles » garde ses textes');
+});
+
+// Recherche dans « Nouveautés de l’application » (demande de Denis, 08/12/2026) : le même champ que « Droits et règles », sur le titre, le texte, le module et la carte.
+test('Nouveautés de l’application : recherche d’un mot, sans accents, avec le champ commun aux autres parties', () => {
+  const L = require('../modules/nouveautes/logique.js');
+  const n = { titre: 'Des vidéos refaites', texte: 'La lettre de motivation a son film.', module: 'Lettre', carte: 'Mes documents' };
+  assert.ok(L.nvAppliTexteOk(n, '') && L.nvAppliTexteOk(n, 'VIDEOS') && L.nvAppliTexteOk(n, 'motivation film') && L.nvAppliTexteOk(n, 'documents'));
+  assert.ok(!L.nvAppliTexteOk(n, 'logement') && !L.nvAppliTexteOk(n, 'film logement'), 'tous les mots sont exigés');
+  const fs = require('node:fs'), path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
+  assert.strictEqual(src.split('id="nvQ"').length, 2, 'un seul champ de recherche dans le code, réutilisé partout');
+  assert.ok(src.indexOf('nvAppliTexteOk(n, f.q)') !== -1 && src.indexOf('_nvBrancherRecherche(zone, _nvFiltres.appli, _NV_APPLI_PREMIERS') !== -1);
+  assert.ok(src.indexOf("q: '', onglet: 'tout', limite: _NV_APPLI_PREMIERS") !== -1, '« Tout réinitialiser » efface aussi la recherche');
 });

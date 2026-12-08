@@ -1710,7 +1710,7 @@
     },
     "nouveautes": {
       "essentiel": "Quatre parties, chacune avec son film ; rien ne disparaît d’ici, et vous pouvez signaler tout ce qui ne va pas.",
-      "duree": 76.3,
+      "duree": 76.7,
       "points": [
         {
           "t": 0.4,
@@ -1731,25 +1731,25 @@
           "synthese": "Dans une liste, la page demande : que voulez-vous voir ? Tout montre la liste entière. Nouveau réunit ce qui est arrivé depuis moins de 7 jours. Pour les droits et les chiffres, À venir montre ce qui est déjà annoncé."
         },
         {
-          "t": 36,
+          "t": 36.4,
           "cle": "Le nombre du porte-voix",
           "ligne": "Ouvrir une partie fait baisser le nombre. « Tout remettre à neuf » le redonne.",
           "synthese": "Quand vous ouvrez une partie, le nombre du porte-voix baisse. Le bouton Tout remettre à neuf vous redonne ces nombres, comme à votre première visite."
         },
         {
-          "t": 44.7,
+          "t": 45.1,
           "cle": "Rien ne disparaît",
           "ligne": "Rien ne disparaît : c’est une trace. Les filtres aident à retrouver.",
           "synthese": "Rien ne disparaît d’ici : une fiche créée ou mise à jour reste toujours dans la page. C’est une trace. Les filtres servent à retrouver ce que vous cherchez."
         },
         {
-          "t": 55.4,
+          "t": 55.8,
           "cle": "Vérifié, mais pas parfait",
           "ligne": "Vérifié et testé régulièrement, mais pas parfait : une erreur peut rester.",
           "synthese": "Ces informations sont vérifiées, mises à jour et testées régulièrement. Mais l’application n’est pas parfaite : une erreur ou une incohérence peut rester."
         },
         {
-          "t": 64.2,
+          "t": 64.7,
           "cle": "Signaler",
           "ligne": "Une erreur, une incohérence, un oubli, une idée : « Signaler une erreur ». Votre nom n’est pas demandé.",
           "synthese": "Si vous voyez une erreur, une incohérence, une information qui manque, ou si vous avez une idée, utilisez le bouton Signaler une erreur. Vous n’avez pas besoin de donner votre nom."
@@ -1758,7 +1758,7 @@
     },
     "nouveautes-appli": {
       "essentiel": "Ici, tout ce qui a été ajouté ou amélioré dans l’application, avec un bouton pour l’essayer pendant 7 jours, puis l’endroit où le retrouver.",
-      "duree": 64.3,
+      "duree": 65.6,
       "points": [
         {
           "t": 0.4,
@@ -1773,25 +1773,25 @@
           "synthese": "Les plus récentes sont réunies en haut, sous Nouveau. Les autres sont rangées mois par mois. Quelques fiches s’affichent d’abord : les boutons Voir les suivantes et Tout voir montrent le reste."
         },
         {
-          "t": 19.6,
+          "t": 20,
           "cle": "Ouvrir une fiche",
           "ligne": "Une fiche : date, carte de l’accueil, titre. « Lire » ouvre le texte.",
           "synthese": "Chaque nouveauté est une fiche. Vous voyez la date, la carte de l’accueil où se trouve la fonction, et le titre. Le bouton Lire ouvre le texte."
         },
         {
-          "t": 28.8,
+          "t": 29,
           "cle": "Essayer tout de suite",
           "ligne": "Pendant 7 jours : « Essayer ». Ensuite, la fiche dit où retrouver la fonction.",
           "synthese": "Pendant 7 jours, un bouton Essayer vous emmène directement à la fonction, ou ouvre le réglage concerné. Ensuite, la fiche vous dit où la retrouver."
         },
         {
-          "t": 40.2,
+          "t": 40,
           "cle": "Retrouver ce qui manque",
           "ligne": "Filtres : pas encore vu, période, carte.",
           "synthese": "Les filtres vous aident à retrouver : ce que vous n’avez pas encore vu, une période, ou la carte où se trouve la fonction."
         },
         {
-          "t": 53.4,
+          "t": 54.7,
           "cle": "D’où viennent les idées",
           "ligne": "Une partie vient d’idées de personnes qui utilisent l’application. Merci à elles.",
           "synthese": "Une partie de ces ajouts vient d’idées et de remarques de personnes qui utilisent l’application. Elles sont lues, et celles qui aident vraiment sont reprises. Merci à elles."

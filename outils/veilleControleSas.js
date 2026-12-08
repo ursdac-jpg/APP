@@ -32,6 +32,7 @@ const URL_REPERTOIRE = 'https://recherche-entreprises.api.gouv.fr/search?per_pag
 function petitEmployeur(v) { return RE_PETIT_EMPLOYEUR.test(String((v && v.source) || '').trim()); }
 function siretDe(v) { const m = String((v && v.source) || '').match(RE_SIRET); return m ? m[1] : ''; }
 // Rend { etat: 'ouvert' | 'ferme' | 'introuvable' | 'sans-reponse', url } (url : la page publique de l'établissement, à ouvrir à la main).
+// « ferme » avec « demenage » : cet établissement est fermé, mais l'entreprise reste ouverte à l'adresse donnée (à corriger, pas à retirer).
 // Le répertoire officiel refuse (erreur 429) quand les demandes arrivent trop vite : elles partent donc espacées, et une demande refusée est reposée après une attente.
 const ECART_REPERTOIRE = 200;                           // millisecondes entre deux départs
 const ATTENTES_REPERTOIRE = [1000, 2000, 4000, 8000];   // après un refus, puis on abandonne
@@ -57,10 +58,13 @@ async function lireRepertoire(siret, appeler, reglages) {
     }
     if (!r.ok) { return { etat: 'sans-reponse', url: url }; }
     const j = await r.json();
-    let trouve = null;
-    (j.results || []).forEach(function (u) { (u.matching_etablissements || []).forEach(function (e) { if (e.siret === siret) { trouve = e; } }); });
+    let trouve = null, entreprise = null;
+    (j.results || []).forEach(function (u) { (u.matching_etablissements || []).forEach(function (e) { if (e.siret === siret) { trouve = e; entreprise = u; } }); });
     if (!trouve) { return { etat: 'introuvable', url: url }; }
-    return { etat: trouve.etat_administratif === 'A' ? 'ouvert' : 'ferme', url: url };
+    if (trouve.etat_administratif === 'A') { return { etat: 'ouvert', url: url }; }
+    const siege = entreprise.siege || {};
+    const demenage = entreprise.etat_administratif === 'A' && siege.etat_administratif === 'A' && siege.siret !== siret ? String(siege.adresse || '').trim() : '';
+    return demenage ? { etat: 'ferme', url: url, demenage: demenage } : { etat: 'ferme', url: url };
   } catch (e) { return { etat: 'sans-reponse', url: url }; }
 }
 
@@ -336,7 +340,7 @@ function creerControleSas(racine, depot, options) {
           const gardee = !corrigee && x.motif === 'ailleurs' && gd && gd.url === testee && gd.finale === finaleTestee;
           if (gardee) { r.gardees++; }
           const vl = l.valeurs || {}, lieu = vl.commune || String(vl.etablissements || '').split(';')[0].split(':')[0].trim() || ({ '24': 'Dordogne', '87': 'Haute-Vienne' })[vl.territoire] || '';
-          r.problemes.push({ lieu: lieu, id: l.id, nom: (l.valeurs && l.valeurs.nom) || l.nom || l.id, motif: x.motif, url: testee, finale: finaleTestee, etat: corrigee ? 'corrigee' : (gardee ? 'gardee' : 'a-corriger'), urlActuelle: corrigee ? actuelle : '', gardeeLe: gardee ? gd.date || '' : '', repertoire: (x.repertoire && x.repertoire.url) || '' });
+          r.problemes.push({ lieu: lieu, id: l.id, nom: (l.valeurs && l.valeurs.nom) || l.nom || l.id, motif: x.motif, url: testee, finale: finaleTestee, etat: corrigee ? 'corrigee' : (gardee ? 'gardee' : 'a-corriger'), urlActuelle: corrigee ? actuelle : '', gardeeLe: gardee ? gd.date || '' : '', repertoire: (x.repertoire && x.repertoire.url) || '', demenage: (x.repertoire && x.repertoire.demenage) || '' });
         }
       });
       // Les fiches supprimées depuis le test : on ne les voit plus dans le registre, mais le résultat du test (du même passage) les garde.

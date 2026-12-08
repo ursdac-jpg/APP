@@ -84,8 +84,8 @@
     'projet': { fichier: 'videos/gestes/projet.mp4', libelle: 'Voir comment remplir cette page', duree: '28 s' },
     'chercher-accueil': { fichier: 'videos/gestes/chercher-accueil.mp4', libelle: 'Voir comment chercher depuis l’accueil', duree: '25 s' },
     // Nouveautés : un film pour la page, puis UN FILM PAR PARTIE sous la ligne « Nouveautés » (consigne 723, 06/12/2026). Titres courts et différents (deux lignes au plus sur téléphone), durées reprises du film tourné.
-    'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'La page Nouveautés : mode d’emploi', duree: '1 min 16 s' },
-    'nouveautes-appli': { fichier: 'videos/gestes/nouveautes-appli.mp4', libelle: 'Les ajouts de l’application', duree: '1 min 4 s' },
+    'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'La page Nouveautés : mode d’emploi', duree: '1 min 17 s' },
+    'nouveautes-appli': { fichier: 'videos/gestes/nouveautes-appli.mp4', libelle: 'Les ajouts de l’application', duree: '1 min 6 s' },
     'nouveautes-regles': { fichier: 'videos/gestes/nouveautes-regles.mp4', libelle: 'Lire une fiche de droits', duree: '1 min 16 s' },
     'nouveautes-chiffres': { fichier: 'videos/gestes/nouveautes-chiffres.mp4', libelle: 'Lire un chiffre', duree: '1 min 1 s' },
     'nouveautes-corriges': { fichier: 'videos/gestes/nouveautes-corriges.mp4', libelle: 'Pourquoi tout est publié', duree: '41 s' },
