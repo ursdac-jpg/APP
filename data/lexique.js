@@ -6714,6 +6714,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-iae',
     titre: "Comprendre l'insertion par l'activité économique",
+    titreTel: "L'insertion par l'activité",
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: ['iae', 'siae', 'aci', 'ei', 'ai', 'etti', 'geiq',
@@ -6723,6 +6724,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-zonage-territoire',
     titre: 'Comprendre les zonages du territoire',
+    titreTel: 'Les zonages du territoire',
     icone: '🗺️',
     mode: 'collection',
     fichesOrdonnees: ['bassin-emploi', 'zone-d-emploi', 'qpv', 'frr', 'emploi-franc',
@@ -6755,6 +6757,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-acteurs-insertion',
     titre: "Les acteurs de l'insertion professionnelle",
+    titreTel: 'Les acteurs de l’insertion',
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: ['france-travail', 'mission-locale', 'cap-emploi', 'caf', 'francetravail-missionlocale-capemploi', 'cip', 'reseau-pour-emploi',
@@ -6764,6 +6767,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-contrat-travail',
     titre: 'Comprendre un contrat de travail',
+    titreTel: 'Le contrat de travail',
     icone: '🖊️',
     mode: 'parcours',
     accroche: "Comprendre les différentes formes de contrat de travail et ce qui les distingue vraiment.",
@@ -6775,6 +6779,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-accompagnement',
     titre: 'Comprendre les mots de mon accompagnement',
+    titreTel: 'Mots de l’accompagnement',
     icone: '🧩',
     mode: 'parcours',
     accroche: "Comprendre le vocabulaire que mon conseiller utilise pendant mon accompagnement.",
@@ -6797,6 +6802,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-demarches-france-travail',
     titre: 'Mes démarches avec France Travail',
+    titreTel: 'Avec France Travail',
     icone: '🗂️',
     mode: 'parcours',
     accroche: "Comprendre mes démarches et mes droits pendant que je suis suivi par France Travail.",
@@ -6805,6 +6811,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-dispositifs-accompagnement',
     titre: "Comprendre les dispositifs d'accompagnement",
+    titreTel: 'Les dispositifs d’aide',
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: ['pmsmp', 'bilan-competences', 'cep', 'pacea', 'cej', 'poei', 'plie', 'csp',
@@ -6814,6 +6821,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-formation-professionnelle',
     titre: 'Comprendre la formation professionnelle',
+    titreTel: 'La formation',
     icone: '🎓',
     mode: 'parcours',
     accroche: "Comprendre comment financer et valider une formation, au-delà du seul intitulé d'un diplôme.",
@@ -6829,6 +6837,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-methodes-accompagnement',
     titre: "Comprendre les méthodes d'accompagnement",
+    titreTel: 'Méthodes d’accompagnement',
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: [
@@ -6839,6 +6848,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-fin-contrat',
     titre: "Comprendre la fin d'un contrat de travail",
+    titreTel: 'La fin du contrat',
     icone: '🚪',
     mode: 'parcours',
     accroche: "Comprendre ce qui se passe quand un contrat de travail se termine, quel qu'en soit le motif.",
@@ -6852,6 +6862,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-monde-entreprise',
     titre: "Comprendre le monde de l'entreprise",
+    titreTel: 'Le monde de l’entreprise',
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: ['culture-entreprise', 'marque-employeur', 'entretien-annuel', 'cooptation', 'bassin-emploi', 'polyvalence', 'sens-organisation', 'dialogue-social', 'cse', 'discrimination-embauche', 'obligations-employeur-embauche', 'periode-essai-cote-employeur', 'licenciement-procedure-employeur',
@@ -6861,6 +6872,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-travail-independant',
     titre: 'Comprendre le travail indépendant',
+    titreTel: 'Le travail indépendant',
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: ['auto-entrepreneur', 'acre', 'portage-salarial', 'profession-liberale', 'auto-entrepreneur-portage-liberale']
@@ -6868,6 +6880,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-projet-professionnel',
     titre: 'Construire mon projet professionnel',
+    titreTel: 'Construire mon projet',
     icone: '🎯',
     mode: 'parcours',
     accroche: "Comprendre comment mon parcours professionnel peut évoluer, se réorienter ou se transformer.",
@@ -6880,6 +6893,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-vie-parcours',
     titre: 'Quand la vie pèse sur le parcours',
+    titreTel: 'Quand la vie pèse',
     icone: '⛰️',
     mode: 'collection',
     fichesOrdonnees: [
@@ -6892,6 +6906,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-se-faire-aider',
     titre: 'Se faire aider : accompagnements et mises en relation',
+    titreTel: 'Se faire aider',
     icone: '🤝',
     mode: 'collection',
     fichesOrdonnees: [
@@ -6903,6 +6918,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-conditions-travail',
     titre: 'Comprendre les conditions de travail',
+    titreTel: 'Les conditions de travail',
     icone: '🦺',
     mode: 'parcours',
     accroche: "Ce qui fait qu'un poste convient ou non, au-delà du seul salaire.",
@@ -6955,6 +6971,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-budget-dettes',
     titre: 'Budget, dettes et surendettement',
+    titreTel: 'Budget et dettes',
     icone: '🧮',
     mode: 'collection',
     fichesOrdonnees: [
@@ -6969,6 +6986,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-handicap-emploi',
     titre: "Comprendre le handicap et l'emploi",
+    titreTel: 'Handicap et emploi',
     icone: '♿',
     mode: 'collection',
     fichesOrdonnees: [
@@ -6995,6 +7013,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-lire-les-chiffres-entreprises',
     titre: "Comment lire les chiffres de créations, de radiations et de défaillances d'entreprises",
+    titreTel: "Les chiffres des entreprises",
     icone: '🏪',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7032,6 +7051,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-venir-de-l-etranger',
     titre: "Travailler en venant de l'étranger",
+    titreTel: 'Venir de l’étranger',
     icone: '🌍',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7056,6 +7076,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-preparer-retraite',
     titre: 'Travailler après 50 ans, préparer sa retraite',
+    titreTel: 'Après 50 ans, retraite',
     icone: '⏳',
     mode: 'parcours',
     accroche: "Voir venir la fin de carrière et ses choix, sans attendre le dernier moment.",
@@ -7080,6 +7101,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-garde-enfant',
     titre: "Faire garder son enfant pour travailler",
+    titreTel: 'Faire garder son enfant',
     icone: '🧸',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7101,6 +7123,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-savoirs-de-base',
     titre: 'Le français et les savoirs de base',
+    titreTel: 'Français et savoirs de base',
     icone: '📖',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7114,6 +7137,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-accompagnement-plein-emploi',
     titre: "L'accompagnement depuis la loi pour le plein emploi",
+    titreTel: 'La loi plein emploi',
     icone: '🤝',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7126,6 +7150,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-relation-accompagnement',
     titre: "La relation d'accompagnement",
+    titreTel: 'La relation d’aide',
     icone: '🤝',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7138,6 +7163,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-commande-publique-insertion',
     titre: "Comprendre l'insertion par la commande publique",
+    titreTel: "La commande publique",
     icone: '📚',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7151,6 +7177,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-sante-couverture',
     titre: "Être couvert pour ses frais de santé",
+    titreTel: 'Les frais de santé',
     icone: '🩺',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7163,6 +7190,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-famille-parentalite',
     titre: "Élever un enfant et travailler : aides et droits des parents",
+    titreTel: 'Droits des parents',
     icone: '🍼',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7174,6 +7202,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-retraite-prestations-age',
     titre: "Retraite complémentaire, minimum vieillesse et autonomie",
+    titreTel: 'Retraite et autonomie',
     icone: '🏡',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7184,6 +7213,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-fonction-publique-armees',
     titre: "Travailler dans la fonction publique ou les armées",
+    titreTel: 'Fonction publique, armées',
     icone: '🏛️',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7194,6 +7224,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-agriculture-monde-rural',
     titre: "S'installer et travailler dans l'agriculture",
+    titreTel: 'Travailler en agriculture',
     icone: '🌾',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7204,6 +7235,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-energie-factures',
     titre: "Payer ses factures d'énergie, d'eau, de téléphone",
+    titreTel: "Payer ses factures",
     icone: '💡',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7213,6 +7245,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-procedures-justice',
     titre: "Comprendre une procédure de justice",
+    titreTel: 'Une procédure de justice',
     icone: '⚖️',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7224,6 +7257,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'collection-droits-collectifs-entreprise',
     titre: "Dans l'entreprise : représentants du personnel et égalité",
+    titreTel: 'Représentants et égalité',
     icone: '🤝',
     mode: 'collection',
     fichesOrdonnees: [
@@ -7245,6 +7279,7 @@ var LEXIQUE_COLLECTIONS = [
   {
     id: 'parcours-assistants-en-ligne',
     titre: "Comprendre et bien utiliser un assistant en ligne",
+    titreTel: 'L’assistant en ligne',
     icone: '💬',
     mode: 'parcours',
     accroche: "Comprendre ce qu'est un assistant en ligne, comment lui demander clairement et comment vérifier ce qu'il répond.",

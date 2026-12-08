@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : Nouveautés, zones de couleur et thèmes (consigne 741)</title>
+<!--
+  Maquette n° 3 de la consigne 741 (08/12/2026). RIEN n'est changé dans l'application : cette page l'affiche dans un cadre
+  (vraies cartes, vraies dates, vrais boutons) et redessine seulement la page « Nouveautés ». À ouvrir par le serveur de développement.
+  Principe : le FOND dit « nouveau » (vert) ou « à venir » (jaune) ; le BORD et l'ICÔNE disent le thème.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: #d9dee7; color: #14213d; }
+  header { background: #14213d; color: #fff; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  header button, #rouvrir { font: inherit; font-size: .9rem; padding: .35rem .8rem; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer; }
+  header button[aria-pressed="true"] { background: #fff; color: #14213d; font-weight: 700; }
+  header .fermer { margin-left: auto; }
+  #rouvrir { position: fixed; right: .5rem; bottom: .5rem; background: #14213d; z-index: 5; display: none; }
+  main { display: flex; justify-content: center; padding: .6rem; }
+  iframe { border: 1px solid #8a93a6; background: #fff; width: 100%; height: calc(100vh - 4.6rem); border-radius: 8px; }
+  main.tel iframe { width: 375px; height: 780px; border: 10px solid #14213d; border-radius: 28px; }
+  body.plein header { display: none; }
+  body.plein #rouvrir { display: block; }
+  body.plein iframe { height: calc(100vh - 1.2rem); }
+</style>
+</head>
+<body>
+<header>
+  <strong>Maquette</strong>
+  <button type="button" data-partie="regles" aria-pressed="true">Droits et règles</button>
+  <button type="button" data-partie="chiffres" aria-pressed="false">Chiffres</button>
+  <button type="button" data-partie="appli" aria-pressed="false">Application</button>
+  <button type="button" data-partie="corriges" aria-pressed="false">Problèmes corrigés</button>
+  <button type="button" id="tel" aria-pressed="false">Téléphone</button>
+  <button type="button" id="sombre" aria-pressed="false">Mode sombre</button>
+  <button type="button" class="fermer" id="fermer">✕ Fermer</button>
+</header>
+<button type="button" id="rouvrir">Réglages de la maquette</button>
+<main id="zone"><iframe id="app" src="../index.html?maquette=741c" title="Application avec la proposition"></iframe></main>
+
+<script>
+(function () {
+  'use strict';
+  var cadre = document.getElementById('app');
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var sombre = false, prevu = null, observateur = null;
+  var choix = { regles: 'tout', chiffres: 'tout', appli: 'tout' };
+
+  // Sept familles de couleur (jamais de vert ni de jaune : ils sont réservés à « nouveau » et « à venir »). Chaque thème garde SA propre icône.
+  var FAMILLE = {
+    emploi: 'bleu', employeurs: 'bleu', creer: 'bleu', 'fonction-publique': 'bleu', agriculture: 'bleu', armees: 'bleu',
+    former: 'violet', francais: 'violet', jeunes: 'violet',
+    budget: 'brique', seniors: 'brique',
+    logement: 'cyan', mobilite: 'cyan',
+    sante: 'rose', handicap: 'rose', garde: 'rose',
+    juridique: 'ardoise', justice: 'ardoise', etranger: 'ardoise',
+    accompagnement: 'brun', region: 'brun', autres: 'brun',
+    prix: 'brique', salaires: 'violet',
+    'Mes documents': 'bleu', 'Me préparer à candidater': 'violet', 'Boîte à outils': 'cyan', 'Se tenir informé': 'rose',
+    'Vous hésitez encore ?': 'brun', 'Outils d’analyse': 'ardoise'
+  };
+  var NOM_COURT = { accompagnement: 'Accompagnement et insertion', former: 'Se former', seniors: 'Après 50 ans et retraite', region: 'Près de chez vous', budget: 'Budget et droits', justice: 'Sortie de détention', employeurs: 'Employeurs' };
+  var ICONE_A_PART = { region: 'bi-geo-alt', prix: 'bi-cart3', salaires: 'bi-cash-stack' };
+
+  var STYLE = ':root{--th-bleu:#1d4ed8;--th-violet:#6d28d9;--th-brique:#b91c1c;--th-cyan:#0e7490;--th-rose:#be185d;--th-ardoise:#475569;--th-brun:#7c4a2d}' +
+    '[data-theme="sombre"]{--th-bleu:#8ab4ff;--th-violet:#c4a8ff;--th-brique:#ff9d9d;--th-cyan:#6bd5ee;--th-rose:#ff9ecb;--th-ardoise:#b6c2d4;--th-brun:#e0b293}' +
+    /* En-tête de la liste : la question, Signaler, les onglets, la phrase */
+    '.maq-question{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.4rem 0 .5rem}' +
+    '.maq-question h2{margin:0;font-size:1.2rem;font-weight:800;color:var(--text-strong)}' +
+    '.maq-question .maq-signaler,.maq-question .maq-signaler > *{margin:0!important;padding:0!important;float:none!important}' +
+    '.maq-question .maq-signaler button{min-height:38px;padding:.2rem .8rem;white-space:nowrap}' +
+    '.maq-court{display:none}' +
+    '@media (max-width:600px){.maq-long{display:none}.maq-court{display:inline}.maq-question h2{font-size:1.05rem}}' +
+    '.maq-onglets{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.35rem;padding:.35rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:16px}' +
+    '.maq-onglets button{min-height:52px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--text-strong);font-weight:800;white-space:nowrap;font-size:1rem}' +
+    '.maq-onglets .n{display:inline-block;min-width:1.5rem;margin-left:.35rem;padding:0 .35rem;border-radius:999px;background:var(--bg-card);font-size:.85rem;line-height:1.5rem}' +
+    '.maq-onglets button[aria-selected="true"]{background:var(--bg-card);border-color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.14)}' +
+    '.maq-onglets button[data-o="nouveau"] .bi{color:var(--success)}' +
+    '.maq-onglets button[data-o="nouveau"][aria-selected="true"]{background:var(--success-bg-subtle);border-color:var(--success)}' +
+    '.maq-onglets button[data-o="avenir"][aria-selected="true"]{background:var(--warning-bg-subtle);border-color:var(--warning-border)}' +
+    '.maq-onglets .bi{margin-right:.35rem}' +
+    '@media (max-width:600px){.maq-onglets button{font-size:.88rem}.maq-onglets .bi{display:none}}' +
+    '.maq-phrase{margin:.55rem .2rem .7rem;color:var(--text-muted);font-size:.98rem}' +
+    /* Filtre replié : une seule ligne (chercher + Filtres) */
+    '.nv-filtres.nv-plie.maq-simple{display:flex;align-items:center;gap:.5rem;border:0;background:transparent;box-shadow:none;padding:0;margin:0 0 1rem}' +
+    '.maq-simple .nv-filtres-titre,.maq-simple .nv-f-resume,.maq-simple .nv-f-resultat > span:first-child{display:none}' +
+    '.maq-simple .nv-f-tete{order:2;margin:0;border:0;padding:0}' +
+    '.maq-simple .nv-f-resultat{order:1;flex:1;display:flex;margin:0;border:0;padding:0}' +
+    '.maq-simple .nv-f-recherche{flex:1;max-width:none;margin:0}' +
+    '.maq-simple .nv-f-resultat,.maq-simple .nv-f-recherche,.maq-simple .nv-f-recherche input{min-width:0}.maq-simple .nv-f-tete{flex:0 0 auto}' +
+    /* Les zones : le fond dit nouveau ou à venir */
+    '.maq-zone{border-radius:20px;padding:.9rem .8rem .3rem;margin:0 0 1.4rem}' +
+    '.maq-zone--nouveau{background:var(--success-bg-subtle);border:2px solid var(--success)}' +
+    '.maq-zone--avenir{background:var(--warning-bg-subtle);border:2px solid var(--warning-border)}' +
+    '.maq-zone > h3{display:flex;align-items:center;gap:.5rem;margin:0 .2rem .1rem;font-size:1.3rem;font-weight:800;color:var(--text-strong)}' +
+    '.maq-zone > p{margin:0 .2rem .8rem;color:var(--text-strong);opacity:.8;font-size:.92rem}' +
+    '.maq-mois{display:flex;align-items:center;gap:.7rem;margin:1.5rem 0 .7rem;font-size:1.05rem;font-weight:800;color:var(--text-strong);text-transform:capitalize}' +
+    '.maq-mois::after{content:"";flex:1;height:2px;background:var(--border)}' +
+    /* Les cartes */
+    '.maq-liste details.maq-carte{border:1px solid var(--border);border-left:7px solid var(--th);border-radius:14px;background:var(--bg-card);margin:0 0 .6rem}' +
+    '.maq-zone--nouveau details.maq-carte{background:color-mix(in srgb,var(--success-bg-subtle) 28%,var(--bg-card))}' +
+    '.maq-zone--avenir details.maq-carte{background:color-mix(in srgb,var(--warning-bg-subtle) 32%,var(--bg-card))}' +
+    '.maq-carte .comprendre-le-cadre-chg-resume{padding:.75rem 10.4rem .75rem .9rem}' +
+    '.maq-carte .comprendre-le-cadre-chg-titre{font-size:1.1rem;line-height:1.35;margin-top:.35rem}' +
+    '.maq-carte .maq-theme{border:0!important;background:transparent!important;padding:0!important;color:var(--th)!important;font-weight:800;font-size:.9rem}' +
+    '.maq-droite{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.7rem}' +
+    '.maq-droite .comprendre-le-cadre-chg-fleche{position:static;transform:none}' +
+    '.maq-icone{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--th) 14%,var(--bg-card));color:var(--th);font-size:1.45rem}' +
+    '.maq-mini{display:none}' +
+    '@media (max-width:600px){.maq-carte .comprendre-le-cadre-chg-resume{padding:.65rem .7rem}.maq-droite{top:.55rem;transform:none;right:.55rem}.maq-droite .maq-icone{display:none}.maq-mini{display:inline;margin-right:.35rem;font-size:1.15rem;vertical-align:-.15rem}.maq-carte .comprendre-le-cadre-chg-pastilles{padding-right:5.6rem;min-height:2.6rem;align-content:center}.maq-liste details.maq-carte{border-left-width:5px}.maq-zone{padding:.65rem .3rem .1rem;margin-left:-.3rem;margin-right:-.3rem}}' +
+    '.maq-pub{list-style:none;margin:0 0 .6rem;padding:0;border-radius:14px;overflow:hidden;background:var(--bg-card);border:1px solid var(--border)}' +
+    '.maq-pub li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center;padding:.7rem .9rem;border-top:1px solid var(--border)}' +
+    '.maq-pub li:first-child{border-top:0}.maq-pub b{min-width:9.5rem;color:var(--text-strong)}' +
+    '[data-nv-g="periode"][data-nv-v="avenir"],[data-nv-g="periode"][data-nv-v="7"]{display:none!important}';
+
+  var PHRASES = {
+    regles: { tout: 'Les nouveautés d’abord, puis ce qui va changer, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Déjà décidé, pas encore appliqué. Le plus proche en premier.' },
+    chiffres: { tout: 'Les nouveaux chiffres d’abord, puis les prochaines dates, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Les dates déjà annoncées pour les prochains chiffres.' },
+    appli: { tout: 'Les nouveautés d’abord, puis le reste mois par mois.', nouveau: 'Ajouté à l’application depuis moins de 7 jours.' }
+  };
+
+  function el(doc, balise, classe, html) { var e = doc.createElement(balise); if (classe) { e.className = classe; } if (html) { e.innerHTML = html; } return e; }
+  function age(iso, auj) { return Math.round((Date.parse(auj) - Date.parse(iso)) / 86400000); }
+  function dateFr(iso) { var p = iso.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MOIS[+p[1] - 1]; }
+  function isoDepuisTexte(t) {
+    var m = String(t).match(/(1er|\d{1,2}) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})/);
+    return m ? m[3] + '-' + ('0' + (MOIS.indexOf(m[2]) + 1)).slice(-2) + '-' + ('0' + parseInt(m[1], 10)).slice(-2) : '';
+  }
+
+  // Une carte : le thème (couleur du bord, nom, icône à droite) ; une seule date ; jamais de « Déjà vu » ; jamais ouverte d'office.
+  function habiller(doc, carte, theme, nom, icone, neuf) {
+    carte.classList.add('maq-carte');
+    carte.classList.remove('comprendre-le-cadre-chg--nouveau');
+    carte.style.setProperty('--th', 'var(--th-' + (FAMILLE[theme] || 'ardoise') + ')');
+    carte.open = false;
+    var resume = carte.querySelector('summary');
+    resume.querySelectorAll('.comprendre-le-cadre-chg-nouveau, .nv-nouveau, .nv-vu-badge, [data-pastille="genre"]').forEach(function (e) { e.remove(); });
+    var pastilles = resume.querySelector('.comprendre-le-cadre-chg-pastilles');
+    var t = pastilles.querySelector('[data-pastille="rayon"]') || (carte.classList.contains('nv-fiche-appli') ? pastilles.querySelectorAll('.comprendre-le-cadre-pastille')[1] : null);
+    if (!t && nom) { t = el(doc, 'span', 'comprendre-le-cadre-pastille'); pastilles.appendChild(t); }
+    if (t) {
+      t.classList.add('maq-theme'); if (nom) { t.textContent = nom; }
+      var mini = el(doc, 'i', 'bi ' + icone + ' maq-mini'); mini.setAttribute('aria-hidden', 'true'); t.insertBefore(mini, t.firstChild);
+    }
+    // Sur une carte « changement officiel », le thème n'a pas toujours d'attribut : on remplace le long nom du domaine.
+    pastilles.querySelectorAll('.comprendre-le-cadre-pastille').forEach(function (p) {
+      if (p !== t && !p.classList.contains('maq-theme') && !p.classList.contains('maq-neuf') && !/(\d{4})/.test(p.textContent) && !p.classList.contains('nv-origine')) { p.remove(); }
+    });
+    var droite = el(doc, 'span', 'maq-droite');
+    droite.appendChild(el(doc, 'span', 'maq-icone', '<i class="bi ' + icone + '" aria-hidden="true"></i>'));
+    var fleche = resume.querySelector('.comprendre-le-cadre-chg-fleche');
+    if (fleche) { droite.appendChild(fleche); }
+    resume.appendChild(droite);
+    return { neuf: neuf, noeud: carte };
+  }
+
+  // Dans la zone jaune, une carte arrivée récemment garde un petit repère vert « Nouveau ».
+  function repereNeuf(doc, e, voulu) {
+    var p = e.noeud.querySelector('.comprendre-le-cadre-chg-pastilles'), r = p.querySelector('.maq-neuf');
+    if (r) { r.remove(); }
+    if (voulu) { p.insertBefore(el(doc, 'span', 'comprendre-le-cadre-chg-nouveau maq-neuf', '<i class="bi bi-stars" aria-hidden="true"></i> Nouveau'), p.firstChild); }
+  }
+
+  function boutonPlus(doc, texte, action) {
+    var b = el(doc, 'button', 'nv-btn-ovale', '<i class="bi bi-plus-circle" aria-hidden="true"></i> ' + texte);
+    b.type = 'button'; b.addEventListener('click', action);
+    var rang = el(doc, 'div', 'text-center mb-2'); rang.appendChild(b); return rang;
+  }
+
+  // La question, Signaler, les onglets, la phrase. `signaler` : le vrai bouton de la page, déplacé ici.
+  function entete(doc, partie, nbNeufs, nbAvenir, signaler, surChoix) {
+    var tete = el(doc, 'div', 'maq-tete');
+    var q = el(doc, 'div', 'maq-question', '<h2>Que voulez-vous voir ?</h2>');
+    if (signaler) {
+      var s = el(doc, 'div', 'maq-signaler'); s.appendChild(signaler);
+      var b = signaler.matches('button') ? signaler : signaler.querySelector('button, a');
+      if (b) { b.innerHTML = '<i class="bi bi-flag" aria-hidden="true"></i> <span class="maq-long">Signaler une erreur</span><span class="maq-court">Signaler</span>'; }
+      q.appendChild(s);
+    }
+    tete.appendChild(q);
+    var onglets = [['tout', 'bi-list-ul', 'Tout', null], ['nouveau', 'bi-stars', 'Nouveau', nbNeufs]];
+    if (nbAvenir !== null) { onglets.push(['avenir', 'bi-hourglass-split', 'À venir', nbAvenir]); }
+    var barre = el(doc, 'div', 'maq-onglets'); barre.setAttribute('role', 'tablist');
+    var phrase = el(doc, 'p', 'maq-phrase');
+    onglets.forEach(function (o) {
+      var b = el(doc, 'button', '', '<i class="bi ' + o[1] + '" aria-hidden="true"></i>' + o[2] + (o[3] === null ? '' : '<span class="n">' + o[3] + '</span>'));
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-o', o[0]);
+      b.addEventListener('click', function () { choix[partie] = o[0]; surChoix(); marquer(); });
+      barre.appendChild(b);
+    });
+    function marquer() {
+      barre.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-o') === choix[partie])); });
+      phrase.textContent = PHRASES[partie][choix[partie]];
+    }
+    tete.appendChild(barre); tete.appendChild(phrase);
+    marquer();
+    return tete;
+  }
+
+  // La liste selon l'onglet. `publications` (Chiffres) remplace les cartes « à venir ».
+  function liste(doc, partie, elements, publications) {
+    var boite = el(doc, 'div', 'maq-liste');
+    var neufs = elements.filter(function (e) { return e.neuf; });
+    var avenir = elements.filter(function (e) { return e.avenir; });
+
+    function zone(type, titre, icone, sous, items, premiers) {
+      var z = el(doc, 'section', 'maq-zone maq-zone--' + type);
+      z.appendChild(el(doc, 'h3', '', '<i class="bi ' + icone + '" aria-hidden="true"></i>' + titre));
+      if (sous) { z.appendChild(el(doc, 'p', '', sous)); }
+      var corps = el(doc, 'div'); z.appendChild(corps);
+      items.forEach(function (e, i) { repereNeuf(doc, e, type === 'avenir' && e.neuf); if (i < premiers) { corps.appendChild(e.noeud); } });
+      if (items.length > premiers) {
+        var rang = boutonPlus(doc, 'Voir les ' + (items.length - premiers) + ' autres', function () { items.slice(premiers).forEach(function (e) { corps.appendChild(e.noeud); }); rang.remove(); });
+        z.appendChild(rang);
+      }
+      boite.appendChild(z);
+    }
+    function zonePublications() {
+      var z = el(doc, 'section', 'maq-zone maq-zone--avenir');
+      z.appendChild(el(doc, 'h3', '', '<i class="bi bi-calendar-event" aria-hidden="true"></i>Prochaines dates'));
+      z.appendChild(el(doc, 'ul', 'maq-pub', publications.map(function (l) {
+        return '<li><span class="maq-icone" style="--th:var(--th-' + FAMILLE[l[2]] + ')"><i class="bi ' + (ICONE_A_PART[l[2]] || 'bi-briefcase') + '" aria-hidden="true"></i></span><b>' + dateFr(l[0]) + ' ' + l[0].slice(0, 4) + '</b><span>' + l[1] + '</span></li>';
+      }).join('')));
+      boite.appendChild(z);
+    }
+    function parMois(items, premiers) {
+      var courant = '', montres = 0, rang = null;
+      function ajouter(n) {
+        items.slice(montres, montres + n).forEach(function (e) {
+          var cle = e.date.slice(0, 7);
+          if (cle !== courant) { courant = cle; boite.appendChild(el(doc, 'h3', 'maq-mois', MOIS[+cle.slice(5) - 1] + ' ' + cle.slice(0, 4))); }
+          repereNeuf(doc, e, false);
+          boite.appendChild(e.noeud);
+        });
+        montres += Math.min(n, items.length - montres);
+        if (rang) { rang.remove(); rang = null; }
+        if (items.length > montres) { rang = boutonPlus(doc, 'Voir la suite (' + (items.length - montres) + ')', function () { ajouter(20); }); boite.appendChild(rang); }
+      }
+      ajouter(premiers);
+    }
+
+    var o = choix[partie];
+    if (o === 'nouveau') {
+      if (neufs.length) { zone('nouveau', 'Nouveau', 'bi-stars', '', neufs, 999); }
+      else { boite.appendChild(el(doc, 'p', 'text-center text-muted my-4', 'Rien de nouveau ces 7 derniers jours.')); }
+    } else if (o === 'avenir') {
+      if (publications) { zonePublications(); }
+      else if (avenir.length) { zone('avenir', 'À venir', 'bi-hourglass-split', '', avenir, 999); }
+      else { boite.appendChild(el(doc, 'p', 'text-center text-muted my-4', 'Rien d’annoncé pour l’instant.')); }
+    } else {
+      if (neufs.length) { zone('nouveau', 'Nouveau', 'bi-stars', '', neufs, 4); }
+      if (publications) { zonePublications(); }
+      else if (avenir.filter(function (e) { return !e.neuf; }).length) { zone('avenir', 'À venir', 'bi-hourglass-split', '', avenir.filter(function (e) { return !e.neuf; }), 3); }
+      parMois(elements.filter(function (e) { return !e.neuf && !e.avenir; }), 10);
+    }
+    return boite;
+  }
+
+  function poser(doc, hote, partie, elements, publications, signaler, filtres) {
+    var boite = el(doc, 'div');
+    var nbAvenir = partie === 'appli' ? null : (publications ? publications.length : elements.filter(function (e) { return e.avenir; }).length);
+    var tete = entete(doc, partie, elements.filter(function (e) { return e.neuf; }).length, nbAvenir, signaler, function () {
+      boite.innerHTML = ''; boite.appendChild(liste(doc, partie, elements, publications));
+    });
+    hote.insertBefore(tete, hote.firstChild);
+    if (filtres) {
+      tete.parentNode.insertBefore(filtres, tete.nextSibling);
+      if (filtres.classList.contains('nv-plie')) {
+        filtres.classList.add('maq-simple');
+        var plier = filtres.querySelector('.nv-f-plier');
+        if (plier) { plier.innerHTML = '<i class="bi bi-funnel" aria-hidden="true"></i> Filtres'; }
+      }
+    }
+    boite.appendChild(liste(doc, partie, elements, publications));
+    hote.appendChild(boite);
+  }
+
+  function listes(win, doc, partie) {
+    var zone = doc.getElementById('nvReglesCorps');
+    if (!zone || zone.querySelector('.maq-fait') || !zone.querySelector('details.comprendre-le-cadre-chg')) { return; }
+    var f = win._nvFiltres[partie];
+    var parDefaut = f.montrer === 'tout' && f.genre === '*' && f.periode === 'tout' && !f.date && f.cadre === '*' && !f.q;
+    if (parDefaut) { var toutVoir = zone.querySelector('#nvToutVoir'); if (toutVoir) { toutVoir.click(); return; } }
+    var cartes = [].slice.call(zone.querySelectorAll(':scope > details.comprendre-le-cadre-chg'));
+    var auj = win.comprendreLeCadreAujourdhui();
+    var donnees = partie === 'chiffres' ? win._nvChiffres.elements : win._nvRegles.elements;
+    var ordre = win.nvReglesFiltrer(donnees, f, { aujIso: auj, estNeuf: win._nvEstNeufRegles, libelles: { cadre: {}, genre: {} } }).slice(0, cartes.length);
+    var elements = ordre.map(function (e, i) {
+      var arrivee = partie === 'chiffres' ? (e.genre === 'avenir' ? '' : e.date) : (e.type === 'fiche' ? e.date : ((e.ref && e.ref.verifie) || ''));
+      var neuf = !!arrivee && age(arrivee, auj) >= 0 && age(arrivee, auj) < 7;
+      var nom = partie === 'chiffres' ? e.sujetLib : (NOM_COURT[e.cadre] || win._nvNomCadre(e.cadre));
+      var icone = ICONE_A_PART[e.cadre] || (partie === 'chiffres' ? 'bi-briefcase' : win._nvIconeCadre(e.cadre));
+      var x = habiller(doc, cartes[i], e.cadre, nom, icone, neuf);
+      x.date = e.date; x.avenir = e.date > auj;
+      return x;
+    });
+    var filtres = zone.querySelector('.nv-filtres');
+    var bouton = zone.querySelector('[data-signaler-probleme]');
+    var signaler = bouton && !bouton.closest('details') ? (bouton.parentElement !== zone ? bouton.parentElement : bouton) : null;
+    zone.querySelectorAll(':scope > h2.nv-mois, :scope > .nv-plus-rang').forEach(function (e) { e.remove(); });
+    cartes.forEach(function (c) { c.remove(); });
+    var publications = null;
+    if (partie === 'chiffres' && parDefaut) {
+      publications = elements.filter(function (e) { return e.avenir; }).map(function (e) { return [e.date, 'Les prix : l’inflation de décembre (Insee)', 'prix']; })
+        .concat([['2027-01-28', 'Les personnes inscrites à France Travail', 'emploi']]);
+      elements = elements.filter(function (e) { return !e.avenir; });
+    }
+    if (parDefaut) { poser(doc, zone, partie, elements, publications, signaler, filtres); }
+    else {
+      var boite = el(doc, 'div', 'maq-liste');
+      elements.forEach(function (e) { repereNeuf(doc, e, e.neuf); boite.appendChild(e.noeud); });
+      zone.appendChild(boite);
+    }
+    zone.appendChild(el(doc, 'span', 'maq-fait'));
+  }
+
+  function parDates(win, doc, partie) {
+    var zone = doc.getElementById('nvPanneau');
+    if (!zone || zone.querySelector('.maq-fait')) { return; }
+    var auj = win.comprendreLeCadreAujourdhui();
+    if (partie === 'corriges') {
+      if (!zone.querySelector('details.nv-fiche-corrigee')) { return; }
+      zone.querySelectorAll('details.nv-fiche-corrigee .nv-nouveau').forEach(function (e) { e.remove(); });
+      zone.appendChild(el(doc, 'span', 'maq-fait'));
+      return;
+    }
+    var cartes = [].slice.call(zone.querySelectorAll('details.nv-fiche-appli'));
+    if (!cartes.length) { return; }
+    var toutes = win._nvListeEntree('appli');
+    var elements = cartes.map(function (c) {
+      var titre = c.querySelector('.comprendre-le-cadre-chg-titre').textContent;
+      var n = toutes.filter(function (x) { return x.titre === titre; })[0] || {};
+      var d = n.date || isoDepuisTexte(c.querySelector('summary').textContent);
+      var x = habiller(doc, c, n.carte, n.carte || 'Application', n.icone || 'bi-stars', age(d, auj) >= 0 && age(d, auj) < 7);
+      x.date = d; x.avenir = false;
+      return x;
+    });
+    var f = win._nvFiltres.appli;
+    var filtres = zone.querySelector('.nv-filtres');
+    var bouton = zone.querySelector('[data-signaler-probleme]');
+    if (f.montrer === 'tout' && f.periode === 'tout' && f.carte === '*') {
+      var hote = el(doc, 'div');
+      zone.insertBefore(hote, filtres || zone.firstChild);
+      var signaler = bouton && !bouton.closest('details') ? (bouton.parentElement !== zone ? bouton.parentElement : bouton) : null;
+      cartes.forEach(function (c) { c.remove(); });
+      zone.querySelectorAll('h2.nv-mois').forEach(function (e) { e.remove(); });
+      poser(doc, hote, 'appli', elements, null, signaler, filtres);
+    }
+    zone.appendChild(el(doc, 'span', 'maq-fait'));
+  }
+
+  function appliquer() {
+    var win = cadre.contentWindow, doc = cadre.contentDocument;
+    if (!win || !doc || !win.nvReglesFiltrer || win.pageActuelle !== 'nouveautes') { return; }
+    var partie = win._nvEntree;
+    if (partie === 'regles' || partie === 'chiffres') { listes(win, doc, partie); }
+    if (partie === 'appli' || partie === 'corriges') { parDates(win, doc, partie); }
+    document.querySelectorAll('[data-partie]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-partie') === partie)); });
+  }
+  function plusTard() { clearTimeout(prevu); prevu = setTimeout(appliquer, 60); }
+  function theme() { var r = cadre.contentDocument.documentElement; if (sombre) { r.setAttribute('data-theme', 'sombre'); } else { r.removeAttribute('data-theme'); } }
+
+  cadre.addEventListener('load', function () {
+    var essais = 0;
+    (function attendre() {
+      var win = cadre.contentWindow, doc = cadre.contentDocument;
+      if (!win.nvOuvrirEntree || !doc.getElementById('app') || !doc.getElementById('app').children.length) { if (essais++ < 100) { setTimeout(attendre, 100); } return; }
+      var s = doc.createElement('style'); s.textContent = STYLE; doc.head.appendChild(s);
+      if (observateur) { observateur.disconnect(); }
+      observateur = new win.MutationObserver(plusTard);
+      observateur.observe(doc.body, { childList: true, subtree: true });
+      theme();
+      win.nvOuvrirEntree('regles');
+    })();
+  });
+
+  document.querySelectorAll('[data-partie]').forEach(function (b) { b.addEventListener('click', function () { cadre.contentWindow.nvOuvrirEntree(b.getAttribute('data-partie')); }); });
+  document.getElementById('tel').addEventListener('click', function () { this.setAttribute('aria-pressed', String(document.getElementById('zone').classList.toggle('tel'))); });
+  document.getElementById('sombre').addEventListener('click', function () { sombre = !sombre; this.setAttribute('aria-pressed', String(sombre)); theme(); });
+  document.getElementById('fermer').addEventListener('click', function () { document.body.classList.add('plein'); });
+  document.getElementById('rouvrir').addEventListener('click', function () { document.body.classList.remove('plein'); });
+})();
+</script>
+</body>
+</html>

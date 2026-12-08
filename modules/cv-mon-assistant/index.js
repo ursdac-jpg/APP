@@ -34,6 +34,7 @@ function cmaDesengager() {
 }
 function cmaReinitialiser() {
   _cmaEtat = null; _cmaSession++; _cmaDepotVu = null;
+  if (typeof _barreEtapesMaxAtteint !== 'undefined') { _barreEtapesMaxAtteint.delete(CMA_NAV_ETAPES); }
   if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage('cma*'); }
 }
 
@@ -80,6 +81,20 @@ function cmaVersLesModeles() {
   window._cmaVersResultats = true;
   if (typeof trackEvenement === 'function') { trackEvenement('reprendre_mon_assistant_vers_documents'); }
   naviguerVers('resultats');
+}
+
+/* ---------- Étapes cliquables et retour après la réponse (consignes 725 et 728) ---------- */
+function cmaRouteEtape(i) {
+  if (i === 0) { return 'cv-mon-assistant'; }
+  return cmaVoieEngagee() ? 'js:cmaVersLesModeles()' : null;
+}
+function _cmaEmpreinteDemande(e) {
+  var docs = e.docs.map(function (d) { return cmaTypeDoc(d) + ':' + (d.texte || ''); }).filter(function (t) { return !/:$/.test(t); }).sort();
+  return retourReponseEmpreinte([docs.join('|'), e.offre, e.lettre.veut ? 'lettre:' + _cmaPlafondActuel() : '']);
+}
+function _cmaSituation(e) {
+  var s = retourReponseSituation(cmaVoieEngagee(), e.empreinteRecue, _cmaEmpreinteDemande(e));
+  return (s === 'perimee' && e.facon === 'json') ? 'la' : s;   // « json » : rien ne part de l'application
 }
 
 /* ---------- Page de présentation du chemin ---------- */
@@ -236,7 +251,7 @@ function pageCvMonAssistant() {
   // Un reste d'un autre module (assistant choisi ailleurs) ne doit pas faire croire que l'assistant est choisi ici.
   if (typeof _etatTransitionIA !== 'undefined' && _etatTransitionIA && !_cmaEtat.assistantId && _cmaEtat.facon !== 'json') { _etatTransitionIA = null; }
   // « Je fais la demande moi-même » : pas d'assistant à choisir, la zone de collage doit toujours être là. En revenant des modèles, l'état de transition a été effacé : on le repose (sinon la page montrait « Choisissez d'abord un assistant » sans aucune zone de collage).
-  if (_cmaEtat.facon === 'json' && typeof _etatTransitionIA !== 'undefined' && !_etatTransitionIA) {
+  if (_cmaEtat.facon === 'json' && typeof _etatTransitionIA !== 'undefined' && !_etatTransitionIA && (!cmaVoieEngagee() || _cmaEtat.nouvelleDemande)) {
     _etatTransitionIA = { urlAssistant: '', nomAssistant: 'votre assistant', phase: 'revenu' };
   }
   _cmaRendre();
@@ -380,7 +395,9 @@ function _cmaRendre() {
   if (typeof _intervalleDecompteIA !== 'undefined') { clearInterval(_intervalleDecompteIA); }
   var e = _cmaEtat;
   var json = e.facon === 'json';
-  var assistantChoisi = !!_etatTransitionIA;
+  var situation = _cmaSituation(e);
+  var dejaLa = retourReponseMasqueLesAssistants({ situation: situation, nouvelleDemande: e.nouvelleDemande });
+  var assistantChoisi = !!_etatTransitionIA && !dejaLa;
   var faconFaite = cmaPartie1Prete(e);
   var facons = CMA_FACONS.map(function (f) {
     return '<button type="button" class="carte-objectif' + (e.facon === f.id ? ' carte-objectif--actif' : '') + '" data-cma-facon="' + f.id + '" aria-pressed="' + (e.facon === f.id ? 'true' : 'false') + '">' +
@@ -412,18 +429,29 @@ function _cmaRendre() {
     : '<details class="bloc-depli" open id="cmaBloc3"><summary><span class="preparer-num">' + numCollage + '</span><span class="preparer-titre">Collez la réponse de l’assistant</span><span class="pilule-etat pe-attente">Choisissez d’abord un assistant</span></summary>' +
       '<div class="bloc-depli-corps"><p class="preparer-detail">Collez ici la réponse de l’assistant : vous arrivez directement sur vos modèles de CV.</p></div></details>';
 
-  app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer cma-parcours">' + barreEtapesModule(CMA_NAV_ETAPES, 0) +
+  var enCours = assistantChoisi && !!situation;   // la fenêtre de collage est ouverte : « Garder ma réponse actuelle » reste à portée
+  var blocRetour = htmlRetourReponseDemande({ situation: enCours ? 'la' : situation, nouvelleDemande: enCours || e.nouvelleDemande, quoi: 'vos documents, l’offre ou votre choix de lettre', suite: 'Votre CV actuel est gardé tant que la nouvelle réponse n’est pas arrivée.' });
+  if (dejaLa) { bloc2 = ''; bloc3 = ''; }
+  app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer cma-parcours">' + barreEtapesModule(CMA_NAV_ETAPES, 0, { routeParIndex: cmaRouteEtape }) +
     _htmlBandeRevoirModule('bi-lightning-charge', 'cmaVoirPresentation()') +
     '<div class="text-center"><h1><i class="bi bi-lightning-charge"></i> Candidature express</h1>' +
     '<p class="sousTitre">' + (assistantChoisi ? (json ? 'Collez ici la réponse de votre assistant. Tout se passe sur cette page.' : SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI) : 'Tout se passe sur cette page : vous donnez vos documents à votre assistant, vous collez sa réponse ici, puis vous choisissez votre modèle.') + '</p></div>' +
-    bloc1 + blocLettre + bloc2 + bloc3 + '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: 'cmaRetourMesDocuments()' }) + '</div>';
+    bloc1 + blocLettre + blocRetour + bloc2 + bloc3 + '</div>' +
+    '<div class="barre-navigation-fixe">' + ((situation && !assistantChoisi)
+      ? barreNavigation('cv', 'resultats', 'Voir les modèles de CV &#8594;', { libelleExact: true, onclickPrecedent: 'cmaRetourMesDocuments()', onclickSuivant: 'cmaVersLesModeles()' })
+      : barreNavigation('cv', null, null, { onclickPrecedent: 'cmaRetourMesDocuments()' })) + '</div>';
   if (typeof trackEvenement === 'function') { trackEvenement('reprendre_mon_assistant_affichee', { facon: e.facon || 'aucune', assistantChoisi: assistantChoisi }); }
   _cmaAppliquerVerrous(e);
   _cmaBrancherPage(e, assistantChoisi);
 }
 
 function _cmaBrancherPage(e, assistantChoisi) {
+  var repartir = function (nouvelle) {
+    e.nouvelleDemande = nouvelle; _etatTransitionIA = null; e.assistantId = ''; e.assistantUrl = '';
+    if (nouvelle && e.facon === 'json') { _etatTransitionIA = { urlAssistant: '', nomAssistant: 'votre assistant', phase: 'revenu' }; }
+    _cmaRendre();
+  };
+  brancherRetourReponse({ nouvelle: function () { repartir(true); }, garder: function () { repartir(false); } });
   // Façon de donner son CV. « J'ai déjà mon JSON » ouvre directement le collage, sans choisir d'assistant.
   Array.prototype.forEach.call(document.querySelectorAll('[data-cma-facon]'), function (b) {
     b.addEventListener('click', function () {
@@ -494,6 +522,7 @@ function _cmaBrancherPage(e, assistantChoisi) {
   if (btnConsigne) {
     btnConsigne.addEventListener('click', function () {
       if (typeof copierTexteVersPressePapier === 'function') { copierTexteVersPressePapier(_cmaPromptComplet(''), btnConsigne); }
+      e.empreinteEnvoi = _cmaEmpreinteDemande(e);
       var m = document.getElementById('cmaMessageConsigne');
       if (m) { var phrase = 'Consigne copiée. Collez-la dans la conversation avec l’assistant (Ctrl + V), ajoutez à la suite vos CV, vos lettres et l’offre d’emploi, envoyez, puis revenez coller sa réponse dans le point 2.'; if (typeof htmlPastillesPoints === 'function') { m.innerHTML = htmlPastillesPoints(phrase); } else { m.textContent = phrase; } }
       if (typeof trackEvenement === 'function') { trackEvenement('reprendre_mon_assistant_consigne_copiee'); }
@@ -519,7 +548,7 @@ function _cmaBrancherPage(e, assistantChoisi) {
         nomAssistant: assistant.nom,
         idAssistant: assistant.id,
         urlAssistant: assistant.url,
-        construireTexteACopier: function () { return _cmaPromptComplet(cmaTexteApresConsigne(e)); },
+        construireTexteACopier: function () { e.empreinteEnvoi = _cmaEmpreinteDemande(e); return _cmaPromptComplet(cmaTexteApresConsigne(e)); },
         onApresValidation: function (urlAssistant, nomAssistant) {
           e.assistantId = assistant.id; e.assistantNom = nomAssistant; e.assistantUrl = urlAssistant;
           _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
@@ -565,6 +594,7 @@ function _cmaBrancherPage(e, assistantChoisi) {
       var contenu = (dossier.experiences || []).length || (dossier.formations || []).length;
       var appliquer = function () {
         e.reponse = t; _etatTransitionIA = null;
+        e.empreinteRecue = e.empreinteEnvoi || _cmaEmpreinteDemande(e); e.empreinteEnvoi = ''; e.nouvelleDemande = false;
         _cmaAppliquer(r.valeurs);
         if (typeof trackEvenement === 'function') { trackEvenement('reprendre_mon_assistant_import_applique', { facon: e.facon }); }
         cmaVersLesModeles();
@@ -582,6 +612,7 @@ function _cmaBrancherPage(e, assistantChoisi) {
 /* ---------- Ranger la réponse dans le dossier (même moteur que le chemin 1) ---------- */
 // La nouvelle version prend toujours la place de tout (décision Denis, consigne 657 : plus de choix « Ajouter », qui ne servait presque jamais après la phrase demandant le CV complet).
 function _cmaAppliquer(valeurs) {
+  delete dossier.csaRepere;
   cmaViderContenuImporte(dossier);
   var comparaison = comparerDonnees(dossier, valeurs, SPECIFICATION_IMPORT);
   var decisions = _decisionsAccepterTout(comparaison, SPECIFICATION_IMPORT);
@@ -622,6 +653,7 @@ function cmaHtmlLettreNonDemandee() {
 function _cmaRecommencerAvecLettre() {
   var e = _cmaAssurerEtat();
   e.lettre.veut = null; e.assistantId = ''; e.assistantNom = ''; e.assistantUrl = ''; e.reponse = ''; e.ouvert = null;
+  e.nouvelleDemande = true;
   _etatTransitionIA = null;
   if (typeof trackEvenement === 'function') { trackEvenement('reprendre_mon_assistant_recommencer_avec_lettre'); }
   naviguerVers('cv-mon-assistant');

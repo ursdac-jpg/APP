@@ -526,6 +526,52 @@ function csaCompter(F) {
   return n;
 }
 
+/* ---------- Revenir au classement sans perdre ce qui a été corrigé (consigne 728) ----------
+   base : les fiches telles qu'elles avaient été construites ; fiches : les mêmes après les corrections de la personne ; neuves : reconstruites depuis le classement. */
+var CSA_LISTES_FICHES = ['competences', 'qualites', 'logiciels', 'certifications', 'langues', 'loisirs', 'engagements', 'autres'];
+function _csaSansRepere(x) {
+  var c = {};
+  Object.keys(x).forEach(function (k) { if (k !== '_src' && k !== 'devine') { c[k] = x[k]; } });
+  return JSON.stringify(c);
+}
+// Chaque expérience et formation garde le repère de ce qu'elle était à la construction.
+function csaPoserReperes(F) {
+  ['experience', 'formation'].forEach(function (r) { F[r].forEach(function (x) { x._src = _csaSansRepere(x); }); });
+  return F;
+}
+function csaReprendreCorrections(base, fiches, neuves) {
+  var R = JSON.parse(JSON.stringify(neuves));
+  Object.keys(R.identite).forEach(function (k) { if (fiches.identite[k] !== base.identite[k]) { R.identite[k] = fiches.identite[k]; delete R.devine['identite.' + k]; } });
+  ['titre', 'accroche'].forEach(function (k) { if (fiches[k] !== base[k]) { R[k] = fiches[k]; delete R.devine[k]; } });
+  CSA_LISTES_FICHES.forEach(function (r) {
+    // Ce qui venait du classement et n'y est plus s'en va ; ce que la personne a écrit, déplacé ou retiré reste comme elle l'a laissé.
+    var garde = fiches[r].filter(function (x) { return base[r].indexOf(x) === -1 || neuves[r].indexOf(x) !== -1; });
+    R[r] = garde.concat(neuves[r].filter(function (x) { return base[r].indexOf(x) === -1 && garde.indexOf(x) === -1; }));
+  });
+  ['experience', 'formation'].forEach(function (r) {
+    var connues = base[r].map(function (x) { return x._src; }), restantes = fiches[r].slice(), liste = [], arrivees = [];
+    R[r].forEach(function (n) {
+      for (var i = 0; i < restantes.length; i++) { if (restantes[i]._src === n._src) { liste.push(restantes.splice(i, 1)[0]); return; } }
+      if (connues.indexOf(n._src) === -1) { liste.push(n); arrivees.push(n); }   // déjà connue et absente : la personne l'avait retirée
+    });
+    restantes.forEach(function (f) {
+      if (!f._src) { liste.push(f); return; }                    // ajoutée par la personne
+      if (_csaSansRepere(f) === f._src) { return; }              // jamais retouchée, et le classement l'a changée
+      var avant = JSON.parse(f._src), cles = r === 'experience' ? ['poste', 'entreprise'] : ['intitule'];
+      var jumelle = arrivees.filter(function (n) { return cles.some(function (k) { return avant[k] && n[k] === avant[k]; }); })[0];
+      if (!jumelle) { liste.push(f); return; }
+      Object.keys(avant).forEach(function (k) { if (JSON.stringify(f[k]) !== JSON.stringify(avant[k])) { jumelle[k] = f[k]; if (jumelle.devine) { delete jumelle.devine[k]; } } });
+    });
+    R[r] = liste;
+  });
+  return R;
+}
+// Que faire en repassant vers « Vos documents » ? repere : { fiches, dossier } noté à la dernière écriture.
+function csaDecisionEcriture(repere, empreinteFiches, empreinteDossier) {
+  if (!repere || repere.dossier === empreinteDossier) { return 'ecrire'; }
+  return repere.fiches === empreinteFiches ? 'garder' : 'demander';
+}
+
 /* ---------- Vers la fiche du CV : décisions au format de fusionnerDonnees(dossier, decisions, SPECIFICATION_IMPORT) (js/app.js) ---------- */
 function csaDecoupeLangue(texte) {
   var t = String(texte).trim(), m = t.match(/^(.+?)\s*(?::|\s-\s|\u2013|\()\s*(.+?)\)?$/);
@@ -592,6 +638,7 @@ if (typeof module !== 'undefined' && module.exports) {
     CSA_OUVERT: CSA_OUVERT, csaTexteAplati: csaTexteAplati, csaIntitulesDOrigine: csaIntitulesDOrigine, CSA_NOM_ORIGINE_RUBRIQUE: CSA_NOM_ORIGINE_RUBRIQUE, CSA_RUBRIQUES: CSA_RUBRIQUES, CSA_ORDRE: CSA_ORDRE, csaTypeTitre: csaTypeTitre, csaClasserLigne: csaClasserLigne, csaDecouper: csaDecouper, csaAnalyserBloc: csaAnalyserBloc,
     csaChoisirRubrique: csaChoisirRubrique, csaFusionnerAvecLeDessus: csaFusionnerAvecLeDessus, csaCouperApres: csaCouperApres, csaPlageSeule: csaPlageSeule,
     csaParserExperience: csaParserExperience, csaConstruireFiches: csaConstruireFiches, csaCompter: csaCompter, csaVersDecisions: csaVersDecisions, csaRestituerMissions: csaRestituerMissions,
+    csaPoserReperes: csaPoserReperes, csaReprendreCorrections: csaReprendreCorrections, csaDecisionEcriture: csaDecisionEcriture,
     csaFicheVide: csaFicheVide, csaExperienceVide: csaExperienceVide, csaFormationVide: csaFormationVide, csaSeparerNomPrenom: csaSeparerNomPrenom, csaIndexNom: csaIndexNom, csaScinderExperiences: csaScinderExperiences, csaScinderFormations: csaScinderFormations, csaDecoupeLangue: csaDecoupeLangue, csaCapsTitre: csaCapsTitre
   };
 }

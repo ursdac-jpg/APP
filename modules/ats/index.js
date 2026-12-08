@@ -817,7 +817,7 @@ function _atsBonASavoir(r) {
     (r.cvPeuFourni ? '<p style="color:var(--text-muted);">Votre CV contient peu de texte : voyez ces mots comme des pistes pour décrire ce que vous avez fait.</p>' : '') +
     '<div class="d-flex gap-2 flex-wrap">' +
     '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsFenetreForme">&#128196; Mise en forme et logiciels de tri</button>' +
-    '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsFenetreFaq">&#8505;&#65039; Comprendre les logiciels de tri (ATS)</button>' +
+    '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsFenetreFaq">&#8505;&#65039; <span class="nom-tel">Les logiciels de tri (ATS)</span><span class="nom-large">Comprendre les logiciels de tri (ATS)</span></button>' +
     '</div></div></details>';
 }
 

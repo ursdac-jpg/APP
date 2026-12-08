@@ -58,7 +58,7 @@ function _buiaC3Ecran1() {
     return tete + '<div class="buia-encart' + (erreur ? ' rappel' : '') + '" role="status">' + _buiaEsc(erreur ? t.indisponible : t.chargement) + '</div>' +
       (erreur ? '<div class="buia-actions"><button type="button" class="btn btn-primary" data-buia-act="l-reessayer">' + _buiaEsc(t.reessayer) + '</button></div>' : '') + '</div>';
   }
-  var gauche = '<div class="buia-actions mt-0"><button type="button" class="btn btn-outline-primary" data-buia-act="l-exemple">' + _buiaEsc(t.exemple.bouton) + '</button></div>' +
+  var gauche = '<div class="buia-actions mt-0"><button type="button" class="btn btn-outline-primary" data-buia-act="l-exemple"><span class="nom-tel">' + _buiaEsc(t.exemple.boutonTel) + '</span><span class="nom-large">' + _buiaEsc(t.exemple.bouton) + '</span></button></div>' +
     _buiaC3HtmlChamp('but') + _buiaC3HtmlChamp('situation') + _buiaC3HtmlChamp('texte') + _buiaC3HtmlReglages() + (plus ? _buiaC3HtmlChamp('exemple') : '') +
     '<div class="buia-encart ok"><strong>' + _buiaEsc(t.date.titre) + '</strong> ' + _buiaEsc(t.date.texte) + '</div>' +
     (plus ? '<details class="bloc-depli" open><summary>' + _buiaEsc(t.conversations.titre) + _buiaC3Pastille() + '</summary><div class="bloc-depli-corps">' + _buiaEsc(t.conversations.texte) + '</div></details>' : '');
@@ -172,7 +172,7 @@ function buiaRendreLibre() {
     (c.etape === 0 && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['buia', 'ecrire']) : '') +
     // Le film du chemin, sur sa première page de travail : il n'apparaît qu'après le choix du chemin (consigne 691).
     (c.etape === 0 && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-ecrire') : '') +
-    (typeof barreEtapesModule === 'function' ? barreEtapesModule(BUIA_C3_ETAPES, c.etape) : '') +
+    (typeof barreEtapesModule === 'function' ? barreEtapesModule(BUIA_C3_ETAPES, c.etape, { routeParIndex: function (i) { return 'js:buiaC3Aller(' + i + ')'; } }) : '') +
     '<div id="buiaC3Niveaux">' + _buiaC3HtmlNiveaux() + '</div><div id="buiaC3Corps">' + _buiaC3HtmlEcran() + '</div>' +
     (c.etape === 0 && typeof htmlLegendePage === 'function' ? htmlLegendePage(['buia', 'ecrire']) : '') + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation(BUIA_ROUTE, dernier ? BUIA_ROUTE : 'x', dernier ? 'Choisir un chemin' : undefined,

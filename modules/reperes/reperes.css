@@ -1040,3 +1040,9 @@
   color: #fff;
 }
 .reperes-annuler-suppression-btn:hover .bi { color: #fff; }
+
+/* Téléphone (consigne 737, 07/12/2026) : les trois onglets tiennent sur une ligne chacun. */
+@media (max-width: 480px) {
+  /* Consigne 739 : chaque onglet prend la largeur de son nom (« Deuxième Regard » passait sur deux lignes avec trois parts égales). */
+  .reperes-filtre button { flex: 1 1 auto; white-space: nowrap; padding-left: .3rem; padding-right: .3rem; font-size: .85rem; }
+}

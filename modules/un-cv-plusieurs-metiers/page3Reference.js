@@ -300,7 +300,7 @@ function ucpmOuvrirEditeur() {
 // Barre du bas de l'éditeur : « Retour » ramène à cette page, « Ce CV me convient » passe à la page 4.
 function ucpmBarreDepuisEditeur() {
   if (window._modeAspectUcpm && typeof ucpmBarreAspect === 'function') { return ucpmBarreAspect(); }
-  return barreNavigation('un-cv-plusieurs-metiers', 'un-cv-plusieurs-metiers', 'Ce CV me convient : créer les autres &#8594;', {
+  return barreNavigation('un-cv-plusieurs-metiers', 'un-cv-plusieurs-metiers', '<span class="nom-large">Ce CV me convient : créer les autres</span><span class="nom-tel">Créer les autres</span> &#8594;', {
     onclickPrecedent: 'ucpmRetourDepuisEditeur()',
     onclickSuivant: 'ucpmContinuerDepuisEditeur()'
   });

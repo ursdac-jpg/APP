@@ -14,9 +14,18 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-08 | Téléphone | barre du bas et autres bandeaux plus fins, aucun bouton de la barre sur deux lignes, titres des vidéos et des thèmes du Lexique sur une ligne | interne
+2026-12-08 | Comprendre le cadre, Comprendre les chiffres | revenir en arrière ne vide plus ce qui a été écrit, coché ou collé dans les recherches avec l’assistant en ligne (toujours rien d’enregistré) | à condenser
+2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
+2026-12-08 | Téléphone | derniers boutons sur une ligne, et messages raccourcis quand la fin n’apportait rien (téléphone seulement) | interne
+2026-12-08 | À partir de mon récit | les étapes du haut sont cliquables ; revenir en arrière ne bloque plus et ne fait plus rien perdre, et ce que vous corrigez après coup est bien reporté dans votre CV | à condenser
+- 2026-12-08 : Comprendre le cadre et Nouveautés, le premier jour du mois s’écrit « 1er » dans les dates (« 1er janv. 2027 »).
+2026-12-08 | Découvrir mes compétences | revenir en arrière ne fait plus rien perdre : la réponse reste là, et une nouvelle réponse n’efface plus vos choix sans vous le demander | à condenser
+2026-12-08 | Comparer mes pistes | les étapes du haut sont cliquables ; revenir en arrière ou redemander une réponse ne fait plus rien perdre, et une piste ajoutée après coup est bien prise en compte | à condenser
 2026-12-07 | Mes Repères, Un regard extérieur | les étapes du haut sont cliquables, et revenir en arrière ou quitter ne fait plus rien perdre : réponses écrites, catégories cochées et réponse collée sont retrouvées | à condenser
 - 2026-12-07 : Accueil, ni le bouton « Aide » (l’ampoule) ni la roue dentée des réglages d’affichage ne clignotent plus à l’ouverture de l’application. | à condenser
 2026-12-07 | Cohérence de mon dossier | les étapes du haut sont cliquables et relancer l’analyse ne fait plus rien perdre : rapport, réponses écrites et lettre retouchée restent | à condenser
+2026-12-07 | Téléphone | boutons sur une ligne (deux au plus) dans toute l’application, barre du bas élargie, noms raccourcis sur téléphone seulement | interne
 2026-12-07 | Un CV, plusieurs métiers | redemander une réponse ne fait plus rien perdre : les métiers cochés, les phrases et les lettres retouchées restent | à condenser
 - 2026-12-07 : Qui fait quoi, les adresses internet de onze lieux et des magasins Spar sont remises à jour ; « Groupe FEL » à Limoges s’appelle désormais « Envergure Sud-Ouest », avec son numéro de téléphone. | à condenser
 2026-12-07 | Un regard sur mon CV | revenir en arrière après la lecture ne fait plus repartir de zéro : « Continuer » reste ouvert, un avis signale un changement, et les réponses écrites ne sont pas effacées sans accord | à condenser

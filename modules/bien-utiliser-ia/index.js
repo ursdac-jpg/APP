@@ -128,7 +128,7 @@ function _buiaHtmlIntention(c) {
     '<p class="buia-quand"><strong>Choisissez ce chemin si</strong>' + _buiaEsc(c.quand) + '</p>' +
     '<p>' + _buiaEsc(c.texte) + '</p>' +
     '<p class="buia-detail">' + _buiaEsc(c.detail) + '</p>' +
-    '<button type="button" class="btn btn-primary" data-buia-act="chemin" data-v="' + c.id + '">' + _buiaEsc(c.bouton) + '</button></div>';
+    '<button type="button" class="btn btn-primary" data-buia-act="chemin" data-v="' + c.id + '">' + (c.boutonTel ? '<span class="nom-tel">' + _buiaEsc(c.boutonTel) + '</span><span class="nom-large">' + _buiaEsc(c.bouton) + '</span>' : _buiaEsc(c.bouton)) + '</button></div>';
 }
 
 function _buiaHtmlEntree() {

@@ -396,6 +396,148 @@ function appliquerMisesAJourDossier(dossierCible, misesAJour) {
 // decouverteClassification.js et decouverteRaffinement.js) : a fournir
 // par le test via `global` avant le require, meme principe que
 // decouverteLogique.test.js.
+// ============================================================
+//  Revenir en arrière après coup (consigne 728, 08/12/2026)
+//
+//  Une personne peut revenir sur ses expériences après qu'elles ont été rangées dans son dossier : le dossier suit, sans écraser ce qu'elle
+//  a retouché depuis et sans toucher à ce qui était là avant ce parcours.
+//  apport = { voulu: ce que le parcours veut mettre dans le dossier, ajoute: ce qu'il a réellement ajouté }
+//  voulu  = { experiences: [{ cle, exp, idRecit? }], loisirs, engagements, savoirFaire, savoirEtre, competencesPersonnelles, formations, informations }
+// ============================================================
+var DECOUVERTE_LISTES_APPORT = ['loisirs', 'engagements', 'savoirFaire', 'savoirEtre', 'competencesPersonnelles', 'formations', 'informations'];
+
+function _decouverteCopie(x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
+function _decouverteMemes(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+function _decouverteListeDossier(d, nom) {
+  if (nom === 'savoirFaire' || nom === 'savoirEtre') {
+    d.competences = d.competences || { savoirFaire: [], savoirEtre: [], savoirs: [] };
+    return d.competences[nom] || [];
+  }
+  var champ = nom === 'competencesPersonnelles' ? 'competencesPersonnellesDecouverte' : (nom === 'informations' ? 'informationsNonClassees' : nom);
+  return d[champ] || [];
+}
+function _decouvertePoserListeDossier(d, nom, liste) {
+  if (nom === 'savoirFaire' || nom === 'savoirEtre') { d.competences[nom] = liste; return; }
+  var champ = nom === 'competencesPersonnelles' ? 'competencesPersonnellesDecouverte' : (nom === 'informations' ? 'informationsNonClassees' : nom);
+  d[champ] = liste;
+}
+
+// Les listes du dossier à un instant donné, pour savoir ensuite ce que le parcours y a ajouté.
+function decouverteInstantaneDossier(d) {
+  var photo = {};
+  DECOUVERTE_LISTES_APPORT.forEach(function (nom) { photo[nom] = _decouverteCopie(_decouverteListeDossier(d, nom)); });
+  return photo;
+}
+function decouverteAjouts(avant, apres) {
+  var ajoute = {};
+  DECOUVERTE_LISTES_APPORT.forEach(function (nom) {
+    var deja = (avant[nom] || []).map(function (x) { return JSON.stringify(x); });
+    ajoute[nom] = (apres[nom] || []).filter(function (x) { return deja.indexOf(JSON.stringify(x)) === -1; });
+  });
+  return ajoute;
+}
+
+function _decouverteCleElement(nom, x) {
+  if (nom === 'engagements') { return x && x.texte; }
+  if (nom === 'formations') { return x && (x.intitule + '|' + x.annee); }
+  if (nom === 'competencesPersonnelles') { return x && x.competence; }
+  return x;
+}
+
+// Une expérience du parcours est-elle restée telle qu'elle avait été posée ?
+function _decouverteExperienceIntacte(actuelle, posee) {
+  return Object.keys(posee).every(function (k) { return k === 'idRecit' || _decouverteMemes(actuelle[k], posee[k]); });
+}
+// Reporte la nouvelle version champ par champ : un champ retouché par la personne reste le sien.
+function _decouverteReporterExperience(cible, avant, apres) {
+  Object.keys(Object.assign({}, avant, apres)).forEach(function (k) {
+    if (k !== 'idRecit' && _decouverteMemes(cible[k], avant[k])) { cible[k] = _decouverteCopie(apres[k]); }
+  });
+}
+
+// Remplace dans le dossier l'apport précédent par `voulu`. `memoire` = les expériences retrouvées dans le récit ([{ id, exp }]), qu'une
+// personne peut décocher puis recocher à « Vos expériences ». Renvoie { apport, memoire } ; modifie le dossier.
+function decouverteRemplacerApport(d, apport, voulu, memoire) {
+  var avant = apport.voulu;
+  var neuf = _decouverteCopie(voulu);
+  var mem = (memoire || []).slice();
+  d.experiences = d.experiences || [];
+  var rang = mem.reduce(function (m, x) { return Math.max(m, parseInt(String(x.id).slice(1), 10) || 0); }, 0);
+  var prises = [];
+  neuf.experiences.forEach(function (n) {
+    var i = avant.experiences.findIndex(function (a, k) { return a.cle === n.cle && prises.indexOf(k) === -1; });
+    if (i === -1) {
+      var exp = _decouverteCopie(n.exp);
+      n.idRecit = exp.idRecit = 'r' + (++rang);
+      d.experiences.push(exp);
+      mem.push({ id: n.idRecit, exp: _decouverteCopie(exp) });
+      return;
+    }
+    prises.push(i);
+    var a = avant.experiences[i];
+    n.idRecit = a.idRecit;
+    if (!a.idRecit || _decouverteMemes(a.exp, n.exp)) { return; }
+    d.experiences.forEach(function (e) { if (e && e.idRecit === a.idRecit) { _decouverteReporterExperience(e, a.exp, n.exp); } });
+    mem.forEach(function (m) { if (m.id === a.idRecit) { _decouverteReporterExperience(m.exp, a.exp, n.exp); } });
+  });
+  avant.experiences.forEach(function (a, k) {
+    if (prises.indexOf(k) !== -1 || !a.idRecit) { return; }
+    var actuelle = d.experiences.filter(function (e) { return e && e.idRecit === a.idRecit; })[0];
+    if (actuelle && !_decouverteExperienceIntacte(actuelle, a.exp)) { return; }   // complétée par la personne : elle reste
+    d.experiences = d.experiences.filter(function (e) { return e !== actuelle; });
+    mem = mem.filter(function (m) { return m.id !== a.idRecit; });
+  });
+
+  var ajoute = {};
+  DECOUVERTE_LISTES_APPORT.forEach(function (nom) {
+    var voulus = (neuf[nom] || []).map(function (x) { return JSON.stringify(x); });
+    var anciens = (avant[nom] || []).map(function (x) { return JSON.stringify(x); });
+    var poses = (apport.ajoute[nom] || []).map(function (x) { return JSON.stringify(x); });
+    var liste = _decouverteListeDossier(d, nom).filter(function (x) {
+      var s = JSON.stringify(x);
+      return !(poses.indexOf(s) !== -1 && voulus.indexOf(s) === -1);
+    });
+    ajoute[nom] = (apport.ajoute[nom] || []).filter(function (x) { return voulus.indexOf(JSON.stringify(x)) !== -1; });
+    (neuf[nom] || []).forEach(function (x) {
+      // Déjà voulu la fois d'avant : si la personne l'a retiré ou retouché depuis, on ne le remet pas.
+      if (anciens.indexOf(JSON.stringify(x)) !== -1) { return; }
+      if (liste.some(function (y) { return _decouverteCleElement(nom, y) === _decouverteCleElement(nom, x); })) { return; }
+      liste.push(_decouverteCopie(x));
+      ajoute[nom].push(x);
+    });
+    _decouvertePoserListeDossier(d, nom, nom === 'loisirs' ? _decouverteDedupliquerSousEnsembles(liste) : liste);
+  });
+  return { apport: { voulu: neuf, ajoute: ajoute }, memoire: mem };
+}
+
+// Nouvelle lecture du récit alors que la personne avait déjà validé des expériences ou répondu à des questions.
+// Une expérience validée qui revient avec les mêmes mots reste validée ; une réponse suit la même question.
+// ancien / neuf = { fragments, questions, reponses, choix }. Renvoie { fragments, reponses, choix, repris, perdus }.
+function decouverteReprendreTravail(ancien, neuf) {
+  var norm = function (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, ' ').trim(); };
+  var fragments = _decouverteCopie(neuf.fragments) || [];
+  var reponses = [], choix = {}, repris = 0, perdus = 0, pris = [];
+  (ancien.fragments || []).forEach(function (a) {
+    if (a.etat !== 'valide') { return; }
+    var i = fragments.findIndex(function (f, k) { return pris.indexOf(k) === -1 && norm(f.texteOriginal) === norm(a.texteOriginal); });
+    if (i === -1) { perdus++; return; }
+    pris.push(i);
+    fragments[i] = Object.assign(_decouverteCopie(a), { fragmentId: fragments[i].fragmentId, indexOriginal: fragments[i].indexOriginal });
+    repris++;
+  });
+  (ancien.questions || []).forEach(function (q, i) {
+    var r = (ancien.reponses || [])[i];
+    var remplie = typeof r === 'string' ? !!r.trim() : !!r && Object.keys(r).some(function (k) { return String(r[k] || '').trim(); });
+    if (!remplie) { return; }
+    var j = (neuf.questions || []).findIndex(function (n) { return norm(n.texte) === norm(q.texte) && n.type === q.type; });
+    if (j === -1) { perdus++; return; }
+    reponses[j] = _decouverteCopie(r);
+    if (ancien.choix && ancien.choix[i] && _decouverteMemes(q.reponses, neuf.questions[j].reponses)) { choix[j] = _decouverteCopie(ancien.choix[i]); }
+    repris++;
+  });
+  return { fragments: fragments, reponses: reponses, choix: choix, repris: repris, perdus: perdus };
+}
+
 if (typeof module !== 'undefined') {
   module.exports = {
     mapperFragmentsVersDossier: mapperFragmentsVersDossier,
@@ -403,6 +545,10 @@ if (typeof module !== 'undefined') {
     _decouverteRessembleADisposition: _decouverteRessembleADisposition,
     _decouvertePreuvesProches: _decouvertePreuvesProches,
     _decouverteConcatenerPreuve: _decouverteConcatenerPreuve,
-    _decouverteDedupliquerSousEnsembles: _decouverteDedupliquerSousEnsembles
+    _decouverteDedupliquerSousEnsembles: _decouverteDedupliquerSousEnsembles,
+    decouverteInstantaneDossier: decouverteInstantaneDossier,
+    decouverteAjouts: decouverteAjouts,
+    decouverteRemplacerApport: decouverteRemplacerApport,
+    decouverteReprendreTravail: decouverteReprendreTravail
   };
 }

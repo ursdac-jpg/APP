@@ -191,7 +191,7 @@ function buiaRendreComprendre() {
     (c.etape === 0 && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['buia', 'comprendre']) : '') +
     // Le film du chemin, sur sa première page de travail : il n'apparaît qu'après le choix du chemin (consigne 691).
     (c.etape === 0 && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-comprendre') : '') +
-    (typeof barreEtapesModule === 'function' ? barreEtapesModule(buiaC1Etapes(), c.etape) : '') +
+    (typeof barreEtapesModule === 'function' ? barreEtapesModule(buiaC1Etapes(), c.etape, { routeParIndex: function (i) { return 'js:buiaC1Aller(' + i + ')'; } }) : '') +
     '<div id="buiaC1Niveaux">' + _buiaC1HtmlNiveaux() + '</div>' +
     '<div id="buiaC1Corps">' + _buiaC1HtmlEcran() + '</div>' +
     (c.etape === 0 && typeof htmlLegendePage === 'function' ? htmlLegendePage(['buia', 'comprendre']) : '') + '</div>' +

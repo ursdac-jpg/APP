@@ -109,6 +109,39 @@
   var LIBELLE_PAR_DEFAUT = 'Voir la présentation en vidéo';
   var SOUS_PAR_DEFAUT = 'En images, avec des sous-titres.';
   var LIBELLE_OUVERT = 'Fermer la vidéo';
+  // Téléphone (consigne 742) : un titre de vidéo tient sur une ligne. La flèche de lecture dit déjà « voir » : le nom court dit seulement de quoi il s’agit. UNE SEULE source.
+  var LIBELLES_TEL = {
+    'Voir la présentation en vidéo': 'Présentation en vidéo',
+    'Voir la vidéo de l’application': 'L’application en vidéo',
+    'Voir la vidéo de ce module': 'La vidéo du module',
+    'Voir ce chemin en vidéo': 'Ce chemin en vidéo',
+    'Voir cette partie en vidéo': 'Cette partie en vidéo',
+    'Voir « Ma synthèse » en vidéo': 'Ma synthèse en vidéo',
+    'Voir comment obtenir des propositions de rédaction': 'Obtenir des propositions',
+    'Voir comment activer la recherche web sur ChatGPT': 'Activer la recherche web',
+    'Voir comment préparer ma demande d’offres': 'Préparer ma demande',
+    'Voir comment demander un deuxième regard': 'Un deuxième regard',
+    'Voir à quoi sert « Comparer mes pistes »': 'Comparer mes pistes',
+    'Voir comment copier et coller à la main': 'Copier-coller à la main',
+    'Voir comment chercher depuis l’accueil': 'Chercher dans l’accueil',
+    'Voir comment utiliser le grand aperçu': 'Le grand aperçu',
+    'La page Nouveautés : mode d’emploi': 'La page Nouveautés',
+    'Voir comment faire sur Perplexity': 'Sur Perplexity',
+    'Voir comment faire sur ChatGPT': 'Sur ChatGPT',
+    'Voir à quoi servent les Repères': 'Les Repères',
+    'Voir à quoi sert la disquette': 'La disquette',
+    'Voir à quoi sert le Carnet': 'Le Carnet',
+    'Voir quelques modèles de CV': 'Des modèles de CV'
+  };
+  function libelleTelephone(texte) {
+    if (LIBELLES_TEL[texte]) { return LIBELLES_TEL[texte]; }
+    var court = String(texte).replace(/^Voir comment /, '').replace(/^Voir /, '');
+    return court.charAt(0).toUpperCase() + court.slice(1);
+  }
+  function htmlLibelleVideo(texte) {
+    var court = libelleTelephone(texte);
+    return court === texte ? echapper(texte) : '<span class="nom-large">' + echapper(texte) + '</span><span class="nom-tel">' + echapper(court) + '</span>';
+  }
 
   function echapper(t) {
     return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -238,7 +271,7 @@
         'data-vp-libelle="' + echapper(libelle) + '" data-vp-sous="' + echapper(sous) + '" aria-label="' + echapper(libelle + ' : ' + v.titre) + '">' +
         '<span class="vp-vignette"><img src="' + fichierVignette(id) + '" alt="" loading="lazy" decoding="async">' +
         '<span class="vp-icone" aria-hidden="true">&#9654;</span></span>' +
-        '<span class="vp-texte"><strong data-vp-titre>' + echapper(libelle) + '</strong><span data-vp-soustexte>' + echapper(sous) + '</span>' + htmlReperesChemin(id) + '</span>' +
+        '<span class="vp-texte"><strong data-vp-titre>' + htmlLibelleVideo(libelle) + '</strong><span data-vp-soustexte>' + echapper(sous) + '</span>' + htmlReperesChemin(id) + '</span>' +
         '<span class="vp-duree" data-vp-duree>' + dureeDuFilm(id) + '</span>' +
         '<span class="vp-chevron" aria-hidden="true">&#9662;</span>' +
       '</button></div>';
@@ -253,7 +286,7 @@
     return '<div class="vm" data-video-presentation="' + echapper(id) + '" data-vp-fichier="' + echapper(v.fichier) + '">' +
       '<button type="button" class="vm-bouton" data-vp-bouton aria-expanded="false" data-vp-libelle="' + echapper(texte) + '">' +
         '<span class="vm-icone" aria-hidden="true">&#9654;</span>' +
-        '<span class="vm-texte"><strong data-vp-titre>' + echapper(texte) + '</strong></span>' +
+        '<span class="vm-texte"><strong data-vp-titre>' + htmlLibelleVideo(texte) + '</strong></span>' +
         '<span class="vm-duree" data-vp-duree>' + echapper(v.duree) + '</span>' +
         '<span class="vm-chevron" aria-hidden="true">&#9662;</span>' +
       '</button></div>';
@@ -276,7 +309,7 @@
       lecteur.parentNode.removeChild(lecteur);
       zone.classList.remove('ouvert');
       bouton.setAttribute('aria-expanded', 'false');
-      if (titre) { titre.textContent = bouton.getAttribute('data-vp-libelle'); }
+      if (titre) { titre.innerHTML = htmlLibelleVideo(bouton.getAttribute('data-vp-libelle')); }
       if (sous) { sous.textContent = bouton.getAttribute('data-vp-sous'); sous.style.display = ''; }
       if (duree) { duree.style.display = ''; }
       return;
@@ -340,7 +373,7 @@
     return '<div class="vm vx" data-vx-fichier="' + echapper(fichier) + '" data-vx-debut="' + b.debut + '" data-vx-fin="' + b.fin + '">' +
       '<button type="button" class="vm-bouton" data-vx-bouton aria-expanded="false" data-vx-libelle="' + echapper(texte) + '">' +
         '<span class="vm-icone" aria-hidden="true">&#9654;</span>' +
-        '<span class="vm-texte"><strong data-vx-titre>' + echapper(texte) + '</strong></span>' +
+        '<span class="vm-texte"><strong data-vx-titre>' + htmlLibelleVideo(texte) + '</strong></span>' +
         '<span class="vm-duree" data-vx-duree>' + b.duree + ' s</span>' +
         '<span class="vm-chevron" aria-hidden="true">&#9662;</span>' +
       '</button></div>';
@@ -355,7 +388,7 @@
       lecteur.parentNode.removeChild(lecteur);
       zone.classList.remove('ouvert');
       bouton.setAttribute('aria-expanded', 'false');
-      if (titre) { titre.textContent = bouton.getAttribute('data-vx-libelle'); }
+      if (titre) { titre.innerHTML = htmlLibelleVideo(bouton.getAttribute('data-vx-libelle')); }
       if (duree) { duree.style.display = ''; }
       return;
     }

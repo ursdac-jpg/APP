@@ -276,6 +276,10 @@ function fermerDecouverteCompetences() {
   _decouverteCascadeParcoursFaite = false;
   _decouverteDetourPresentation = false;
   window._decouverteVersResultats = false;
+  // Barre d'étapes (consignes 725 et 728) : plus d'étape à rouvrir.
+  window._decouverteAllerEtape = null;
+  window._decouverteOptionsBarre = null;
+  if (typeof _barreEtapesMaxAtteint !== 'undefined' && _barreEtapesMaxAtteint) { _barreEtapesMaxAtteint.delete(DECOUVERTE_NAV_ETAPES); }
   // TACHE (retour Denis, 2026-08-31, Chantier 2+3) : "recommencer" Decouverte
   // efface aussi le fait persistant -- le nouveau parcours n'est plus "termine"
   // tant qu'il n'a pas re-abouti.
@@ -550,7 +554,81 @@ function ouvrirDecouverteCompetences() {
     choixQuestionsCiblees: {},
     questionsCiblees: [],
     strategie: null,
-    typeCVChoisi: null
+    typeCVChoisi: null,
+    // Revenir en arrière sans rien perdre (consigne 728).
+    attendReponse: false,       // une demande est partie, sa réponse n'est pas encore là
+    nouvelleDemande: false,     // la personne a demandé à refaire la demande du récit
+    nouvelleDemandeCV: false,   // idem pour la rédaction du CV
+    arrivee: null,              // nouvelle lecture du récit en attente de son accord
+    colle: '',                  // réponse collée et lisible, pas encore validée
+    empreinteEnvoi: '',
+    empreinteRecue: '',
+    cvRecu: false,              // la rédaction du CV a été reçue dans ce parcours
+    apport: null,               // ce que ce parcours a mis dans le dossier (voir decouverteRemplacerApport)
+    precisions: {}              // « précisez-moi » : texte écrit, par expérience
+  };
+
+  function aUneReponse() { return etat.etatsFragments.length > 0; }
+  function toutEstValide() { return aUneReponse() && etat.etatsFragments.every(fragmentEstValide); }
+  // Ce qui a servi à demander la lecture du récit : le récit et ce que la personne vise.
+  function empreinteDemande() {
+    return retourReponseEmpreinte([etat.recit, dossier.metierCible, dossier.secteurCible,
+      (typeof lienOffreCibleActuel === 'function') ? lienOffreCibleActuel() : '',
+      (typeof texteDisponibilitesPourAnalyse === 'function') ? texteDisponibilitesPourAnalyse() : '']);
+  }
+  function situationRecit() { return retourReponseSituation(aUneReponse(), etat.empreinteRecue, empreinteDemande()); }
+  var SUITE_RECIT = 'Vos choix actuels sont gardés tant que la nouvelle réponse n’est pas arrivée.';
+  function retourRecit() { return { situation: situationRecit(), nouvelleDemande: etat.nouvelleDemande, quoi: 'votre récit ou ce que vous visez', suite: SUITE_RECIT }; }
+  function situationCV() {
+    if (!etat.cvRecu || !reponseIAImportee('cv')) { return ''; }
+    return _assistantModeApresImport('cv') === 'perimee' ? 'perimee' : 'la';
+  }
+  function garderMaReponse() {
+    etat.nouvelleDemande = false; etat.attendReponse = false; etat.colle = ''; _etatTransitionIA = null;
+    clearInterval(_intervalleDecompteIA);
+  }
+  function travailRecit() { return { fragments: etat.etatsFragments, questions: etat.questionsCiblees, reponses: etat.reponsesQuestionsCiblees, choix: etat.choixQuestionsCiblees }; }
+  // La nouvelle lecture remplace l'ancienne ; ce qui revient à l'identique garde le travail de la personne.
+  function accepterLecture(neuf) {
+    var bilan = decouverteReprendreTravail(travailRecit(), neuf);
+    etat.etatsFragments = bilan.fragments;
+    etat.questionsCiblees = neuf.questions;
+    etat.reponsesQuestionsCiblees = bilan.reponses;
+    etat.choixQuestionsCiblees = bilan.choix;
+    etat.reciteNettoye = neuf.reciteNettoye;
+    etat.empreinteRecue = neuf.empreinte;
+    etat.ongletFragmentActif = null; etat.modeRecap = null; etat.fragmentEnRaffinement = null;
+    etat.precisions = {}; etat.arrivee = null; etat.nouvelleDemande = false; etat.attendReponse = false; etat.colle = '';
+  }
+  function etapeArriveeLecture() {
+    var bilan = decouverteReprendreTravail(travailRecit(), etat.arrivee);
+    return {
+      titre: '📥 Une nouvelle réponse',
+      contenuHTML: htmlRetourReponseArrivee({ perdus: bilan.perdus, repris: bilan.repris, unite: ['élément', 'éléments'], detail: 'une expérience validée ou une réponse à une question' }),
+      masquerContinuer: true,
+      onAfficher: function () {
+        brancherRetourReponse({
+          prendre: function () { accepterLecture(etat.arrivee); afficherEtape(6); },
+          ancienne: function () { etat.arrivee = null; garderMaReponse(); afficherEtape(6); }
+        });
+      }
+    };
+  }
+
+  // Barre d'étapes cliquable (consigne 725) : une étape n'est ouverte que si ce qu'il lui faut est là.
+  function routeEtape(i) {
+    var ouverte = [true, !!etat.recit.trim(), aUneReponse() || etat.attendReponse, aUneReponse(), toutEstValide(),
+      toutEstValide() && !!dossier.identiteEnregistree, toutEstValide() && !!dossier.decouverteTerminee][i];
+    return ouverte ? 'js:_decouverteAllerEtape(' + i + ')' : null;
+  }
+  function etapeARevoir(i) { return (i === 1 && situationRecit() === 'perimee') || (i === 5 && situationCV() === 'perimee'); }
+  window._decouverteOptionsBarre = { routeParIndex: routeEtape, aRevoir: etapeARevoir };
+  window._decouverteAllerEtape = function (i) {
+    if (i === 6) { terminerParcoursDecouverte(); return; }
+    var numero = [1, 4, 5, 6, 8, 9][i];
+    if (location.hash === '#decouverte') { afficherEtape(numero); return; }
+    _decouverteNumeroCourant = numero;
+    naviguerVers('decouverte');
   };
 
   // TACHE (retour Denis, 2026-08-31) : plus de fenetre modale. afficherEtape()
@@ -582,6 +660,8 @@ function ouvrirDecouverteCompetences() {
     // onAfficher) si les conditions sont toujours reunies apres ce rendu.
     clearInterval(_intervalleDecompteIA);
     etat.etapeCourante = numero;
+    // Revenu sur ses expériences après coup, par la barre ou la flèche du navigateur : le dossier suit avant de dessiner la suite.
+    if (numero >= 8 && etat.decouverteDejaAppliquee && toutEstValide()) { finaliserMappingDossier(); }
     var etape = obtenirDefinitionEtape(numero);
 
     // TACHE (retour utilisateur : "à chaque fois que je valide quelque
@@ -629,7 +709,7 @@ function ouvrirDecouverteCompetences() {
       // que dans les autres modules routes. Meme bug, meme correctif que
       // "Un regard sur mon CV" le 2026-09-17 (docs/AUDIT_REGARD_RECRUTEUR_2026-09-17.md).
       (typeof barreEtapesModule === 'function'
-        ? barreEtapesModule(DECOUVERTE_NAV_ETAPES, _decouverteNavIndex(numero))
+        ? barreEtapesModule(DECOUVERTE_NAV_ETAPES, _decouverteNavIndex(numero), window._decouverteOptionsBarre)
         : '') +
       htmlBandeRepriseModule(_decBouton, _decEncart) +
       '<div class="text-center"><h1>' + etape.titre + '</h1></div>' +
@@ -1033,9 +1113,15 @@ function ouvrirDecouverteCompetences() {
   // au lieu de data-assistant, fonctions de rendu differentes). Voir
   // docs/CHANTIER_DECOUVERTE_ALIGNEMENT_IA.md, section 1.
   function etapeChoixAssistant() {
+    if (etat.arrivee) { return etapeArriveeLecture(); }
+    // Réponse déjà là : « Continuer » reste ouvert, les assistants ne reviennent que sur demande ou si le récit a changé.
+    var recue = aUneReponse();
+    var masque = recue && retourReponseMasqueLesAssistants(retourRecit());
     return {
       titre: '💬 Choisissez votre assistant',
-      contenuHTML:
+      continuerDansBarre: recue,
+      onContinuer: function () { afficherEtape(6); },
+      contenuHTML: (recue ? htmlRetourReponseDemande(retourRecit()) : '') + (masque ? '' :
         _decouverteBandeau('<strong>Votre récit est prêt à être analysé.</strong> Choisissez un assistant en ligne : l’application lui transmet votre texte à votre place, sans votre nom ni vos coordonnées.') +
         '<p class="text-muted small mb-3">Cliquez sur un assistant ci-dessous. L’application prépare et copie tout pour vous, puis l’ouvre : vous n’avez rien à taper.</p>' +
         _decouverteEncart('&#127793;', 'Les assistants <strong>« Sans compte à créer »</strong> s’utilisent tout de suite, sans inscription. C’est le choix le plus simple si vous découvrez.', 'ok') +
@@ -1056,9 +1142,14 @@ function ouvrirDecouverteCompetences() {
           '<span style="font-size:1.05rem;">&#128273;</span> <strong>Si vous utilisez votre propre compte.</strong> ' +
           'Connecté à votre compte, l’assistant peut se contenter de commenter votre demande au lieu de la faire. ' +
           'Si sa réponse ne contient pas ce qui est attendu, collez cette phrase dans la conversation, puis renvoyez :',
-          DECOUVERTE_PHRASE_RELANCE),
+          DECOUVERTE_PHRASE_RELANCE)),
       masquerContinuer: true,
       onAfficher: function () {
+        brancherRetourReponse({
+          nouvelle: function () { etat.nouvelleDemande = true; afficherEtape(4); },
+          garder: function () { garderMaReponse(); afficherEtape(4); }
+        });
+        if (masque) { return; }
         _decouverteBrancherCopiePhrase('btnCopiePhraseRelanceChoix', DECOUVERTE_PHRASE_RELANCE);
         document.querySelectorAll('[data-assistant-decouverte]').forEach(function (bouton) {
           bouton.addEventListener('click', function () {
@@ -1084,6 +1175,8 @@ function ouvrirDecouverteCompetences() {
               idAssistant: assistant.id,
               urlAssistant: assistant.url,
               construireTexteACopier: function () {
+                etat.empreinteEnvoi = empreinteDemande();   // notée au moment de la demande
+                etat.colle = '';
                 var instructions = (typeof promptsExternesCharges !== 'undefined' && promptsExternesCharges.decouverte) ||
                   (typeof promptParDefaut === 'function' ? promptParDefaut('decouverte') : '');
                 // TACHE (retour utilisateur : "évidemment, si c'est possible,
@@ -1122,6 +1215,7 @@ function ouvrirDecouverteCompetences() {
               // direct) change.
               onApresValidation: function (urlAssistant, nomAssistant) {
                 _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistant, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
+                etat.attendReponse = true;
                 afficherEtape(5);
               }
             });
@@ -1139,13 +1233,32 @@ function ouvrirDecouverteCompetences() {
   // garder) ; c'est « Continuer » (barre du bas) qui range les fragments. Les aides propres à Découverte à l'échec (les deux phrases à renvoyer,
   // « Revenir à mon récit ») restent sous la fenêtre.
   function etapeCollerReponse() {
+    if (etat.arrivee) { return etapeArriveeLecture(); }
+    // Revenu ici sans demande en cours : la réponse est là, comme à l'étape « Réponse » de la lettre.
+    if (aUneReponse() && !etat.attendReponse) {
+      return {
+        titre: '📥 La réponse de l’assistant',
+        contenuHTML: htmlRetourReponseResultat(situationRecit()) + htmlRetourReponseImportee({ titre: 'Vos expériences sont déjà là', texte: 'Vous pouvez les voir, ou coller une autre réponse de l’assistant.', voir: 'Voir mes expériences &#8594;' }),
+        masquerContinuer: true,
+        onAfficher: function () {
+          brancherRetourReponse({
+            voir: function () { afficherEtape(6); },
+            recoller: function () { etat.attendReponse = true; afficherEtape(5); },
+            nouvelle: function () { etat.nouvelleDemande = true; afficherEtape(4); }
+          });
+        }
+      };
+    }
     return {
       titre: '📥 Collez la réponse de l’assistant',
       contenuHTML:
+        (aUneReponse() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true, suite: SUITE_RECIT }) : '') +
         htmlCollageUniquePage('Decouverte') +
         '<div id="messageImportDecouverte" class="mt-2 small"></div>',
       masquerContinuer: true,
       onAfficher: function () {
+        brancherRetourReponse({ garder: function () { garderMaReponse(); afficherEtape(6); } });
+        var garde = etat.colle;   // réponse collée avant d'avoir quitté la page
         // Dernière lecture : « Continuer » ne relit pas la réponse si c'est le même texte.
         var derniere = { texte: null, resultat: null, frais: false };
         function lire(texte) {
@@ -1175,7 +1288,7 @@ function ouvrirDecouverteCompetences() {
           msg.innerHTML = _decouverteBlocEchecImport(echapperAttribut(resultat.erreur));
           _decouverteBrancherBlocEchecImport();
         }
-        brancherCollageUniquePage({
+        var fenetreRecit = brancherCollageUniquePage({
           suffixe: 'Decouverte', idAncre: 'fcRacineDecouverte', rerendre: function () { afficherEtape(5); }, evenementBloque: 'decouverte_popup_bloque',
           module: {
             libelleSuite: 'Voir mes expériences',
@@ -1186,13 +1299,15 @@ function ouvrirDecouverteCompetences() {
           verifier: function (texte) {
             var r = lire(texte);
             derniere.frais = true;
-            if (r.succes) { return { ok: true }; }
+            if (r.succes) { etat.colle = texte; return { ok: true }; }
             return { ok: false, personnalise: { texte: r.analyseImpossible ? 'Ce texte ne permet pas encore de repérer une activité. Ce n’est pas grave : l’aide est juste en dessous.' : 'La réponse n’a pas pu être lue. L’aide est juste en dessous.' } };
           },
           onEtat: montrerAides,
           onChangerAssistant: function () {
             clearInterval(_intervalleDecompteIA);
             _etatTransitionIA = null;
+            if (aUneReponse()) { etat.nouvelleDemande = true; }
+            etat.attendReponse = false;
             afficherEtape(4);
           },
           onContinuer: function (texte) {
@@ -1218,13 +1333,13 @@ function ouvrirDecouverteCompetences() {
             // donc etre appele ici explicitement pour signaler tout de suite
             // que sauvegarder est desormais possible.
             if (typeof declencherPulseDisquetteNavigation === 'function') { declencherPulseDisquetteNavigation(); }
-            etat.etatsFragments = resultat.valeurs.fragments.map(initialiserEtatFragment);
+            var neuf = { fragments: resultat.valeurs.fragments.map(initialiserEtatFragment), empreinte: etat.empreinteEnvoi || empreinteDemande() };
             // TACHE (retour utilisateur : "ce message ne passe pas sur tous
             // les IA") : conserve la version nettoyée du récit (sans
             // contexte personnel sensible, decouverte-competences.md),
             // utilisée plus tard À LA PLACE du récit brut original -- voir
             // finaliserMappingDossier() plus bas.
-            etat.reciteNettoye = resultat.valeurs.reciteNettoye || '';
+            neuf.reciteNettoye = resultat.valeurs.reciteNettoye || '';
             // TACHE (chantier "exp perso", Phase 1 : relier chaque question
             // ciblée à un fragment précis) : questionsCiblees passe d'une
             // simple liste de chaînes à des objets {texte, fragmentIndex,
@@ -1233,9 +1348,8 @@ function ouvrirDecouverteCompetences() {
             // encore l'ancien format (chaîne brute) le temps que l’assistant suive
             // pleinement la nouvelle consigne, jamais un plantage si elle
             // ne renvoie pas exactement la forme attendue.
-            // Nouvelles questions = nouvelles réponses : les anciennes (et leurs choix cochés) ne se rapportent plus aux mêmes questions.
-            etat.reponsesQuestionsCiblees = []; etat.choixQuestionsCiblees = {};
-            etat.questionsCiblees = (resultat.valeurs.questionsCiblees || []).map(function (q) {
+            // Une réponse ne suit que la même question (decouverteReprendreTravail).
+            neuf.questions = (resultat.valeurs.questionsCiblees || []).map(function (q) {
               if (typeof q === 'string') { return { texte: q, fragmentIndex: null, type: 'texte' }; }
               var questionNormalisee = {
                 texte: q.texte || '',
@@ -1249,9 +1363,14 @@ function ouvrirDecouverteCompetences() {
               }
               return questionNormalisee;
             });
+            etat.colle = '';
+            // Jamais remplacer sans accord ce que la personne avait fait : on demande seulement si quelque chose serait perdu.
+            if (decouverteReprendreTravail(travailRecit(), neuf).perdus) { etat.arrivee = neuf; afficherEtape(5); return; }
+            accepterLecture(neuf);
             afficherEtape(6);
           }
         });
+        if (fenetreRecit && garde) { fenetreRecit.coller(garde); }
       }
     };
   }
@@ -1285,6 +1404,8 @@ function ouvrirDecouverteCompetences() {
       // portent déjà cette information tant qu'ils n'ont pas été remplacés.
       var texteDejaRetenu = estValide ? etatFragment.texteRetenu : null;
       var competencesDejaRetenues = estValide ? etatFragment.competencesValidees.map(function (c) { return c.texte; }) : [];
+      // Cases cochées mais pas encore validées : retrouvées en revenant (consigne 728).
+      if (etatFragment.brouillon) { texteDejaRetenu = etatFragment.brouillon.texte; competencesDejaRetenues = etatFragment.brouillon.competences; }
 
       html += '<p class="small fw-semibold mb-2">Étape 1 - Choisissez la formulation qui vous correspond :</p>' +
         etatFragment.propositionsActuelles.map(function (prop, i) {
@@ -1337,14 +1458,14 @@ function ouvrirDecouverteCompetences() {
         (doitPulserAuDepart
           ? 'background:var(--accent);color:#FFFFFF;box-shadow:0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);'
           : 'background:var(--bg-hover);color:var(--text-muted);') +
-        '">' + (estValide ? '✅ Choix déjà validés' : '✅ Je valide cette expérience') + '</button>' +
+        '">' + (estValide ? '✅ Choix déjà validés' : '✅ Je valide<span class="nom-large"> cette expérience</span>') + '</button>' +
         (!estValide && raffinementEncorePossible(etatFragment)
-          ? '<button type="button" class="btn btn-outline-secondary btn-sm" data-raffiner-fragment="' + etatFragment.fragmentId + '">Aucune ne correspond, précisez-moi</button>'
+          ? '<button type="button" class="btn btn-outline-secondary btn-sm" data-raffiner-fragment="' + etatFragment.fragmentId + '">Aucune ne correspond<span class="nom-large">, précisez-moi</span></button>'
           : (!estValide ? '<button type="button" class="btn btn-outline-secondary btn-sm" data-repli-fragment="' + etatFragment.fragmentId + '">Garder mes mots tels quels</button>' : '')) +
         '</div>';
     } else {
       html += '<p class="small fw-semibold mb-2">' + DECOUVERTE_QUESTION_RAFFINEMENT_TYPE + '</p>' +
-        '<textarea class="form-control form-control-sm mb-2" id="precisionRaffinement_' + etatFragment.fragmentId + '" rows="2" placeholder="Votre précision..."></textarea>' +
+        '<textarea class="form-control form-control-sm mb-2" id="precisionRaffinement_' + etatFragment.fragmentId + '" data-precision="' + etatFragment.fragmentId + '" rows="2" placeholder="Votre précision...">' + echapperAttribut(etat.precisions[etatFragment.fragmentId] || '') + '</textarea>' +
         '<button type="button" class="btn btn-outline-primary btn-sm mb-2" data-copier-precision="' + etatFragment.fragmentId + '">Copier pour l’assistant</button>' +
         '<div id="collageRaffinement_' + etatFragment.fragmentId + '"></div>';
     }
@@ -1497,7 +1618,7 @@ function ouvrirDecouverteCompetences() {
       }
 
       var doitPulser = satisfait && !rienNaChange;
-      btn.textContent = (estValide && rienNaChange) ? '✅ Choix déjà validés' : '✅ Je valide cette expérience';
+      btn.innerHTML = (estValide && rienNaChange) ? '✅ Choix déjà validés' : '✅ Je valide<span class="nom-large"> cette expérience</span>';
       if (doitPulser) {
         btn.style.background = 'var(--accent)'; btn.style.color = '#FFFFFF'; btn.style.boxShadow = '0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent)';
         btn.classList.add('btn-valider-fragment-actif');
@@ -1523,7 +1644,23 @@ function ouvrirDecouverteCompetences() {
         cases.forEach(function (c) { c.disabled = !c.checked && nbCoches >= plafond; });
         recalculerBoutonValider(fragmentId);
       }
-      cases.forEach(function (c) { c.addEventListener('change', appliquerPlafond); });
+      cases.forEach(function (c) { c.addEventListener('change', function () { noterBrouillon(fragmentId); appliquerPlafond(); }); });
+      var efZone = etat.etatsFragments.filter(function (x) { return x.fragmentId === fragmentId; })[0];
+      if (efZone && efZone.brouillon) { appliquerPlafond(); }
+    });
+    function noterBrouillon(fragmentId) {
+      var ef = etat.etatsFragments.filter(function (x) { return x.fragmentId === fragmentId; })[0];
+      if (!ef) { return; }
+      var choisi = document.querySelector('input[name="propositions_' + fragmentId + '"]:checked');
+      var zone = document.querySelector('[data-zone-competences="' + fragmentId + '"]');
+      ef.brouillon = {
+        texte: choisi ? ef.propositionsActuelles[parseInt(choisi.id.split('_').pop(), 10)] : null,
+        competences: zone ? Array.prototype.slice.call(zone.querySelectorAll('input[type="checkbox"]:checked'))
+          .map(function (c) { return ef.competencesActuelles[parseInt(c.dataset.competenceIndex, 10)].texte; }) : []
+      };
+    }
+    document.querySelectorAll('[data-precision]').forEach(function (zoneTexte) {
+      zoneTexte.addEventListener('input', function () { etat.precisions[this.dataset.precision] = this.value; });
     });
     // TACHE : la formulation choisie (Étape 1) fait elle aussi partie de
     // ce qui peut avoir changé depuis la dernière validation -- écouteur
@@ -1532,6 +1669,7 @@ function ouvrirDecouverteCompetences() {
     document.querySelectorAll('input[name^="propositions_"]').forEach(function (radio) {
       radio.addEventListener('change', function () {
         var fragmentId = this.name.replace('propositions_', '');
+        noterBrouillon(fragmentId);
         recalculerBoutonValider(fragmentId);
       });
     });
@@ -1566,6 +1704,7 @@ function ouvrirDecouverteCompetences() {
           texteChoisi: ef.propositionsActuelles[index],
           competencesRetenues: competencesCochees.length ? competencesCochees : ef.competencesActuelles
         });
+        delete ef.brouillon;
         // TACHE (retour utilisateur : "je me retrouve sur la même fenêtre
         // avec 'choix déjà validés', comme si j'avais déjà eu le
         // récapitulatif" -- bug réel) : modeRecap utilisait "null" comme
@@ -1615,6 +1754,7 @@ function ouvrirDecouverteCompetences() {
         var ef = etat.etatsFragments.filter(function (x) { return x.fragmentId === id; })[0];
         declencherRepli(ef);
         executerValidationFragment(ef, {});
+        delete ef.brouillon;
         if (etat.etatsFragments.every(fragmentEstValide)) {
           etat.modeRecap = true;
         } else if (etat.ongletFragmentActif !== 'tout') {
@@ -1671,6 +1811,8 @@ function ouvrirDecouverteCompetences() {
             var resultat = executerRaffinement(ef, texteColle);
             if (!resultat.succes) { var fenetre = document.getElementById('fcRacineRaffinement' + id); if (fenetre && fenetre.__collage) { fenetre.__collage.aller('echec'); } return; }
             etat.fragmentEnRaffinement = null;
+            delete ef.brouillon;
+            delete etat.precisions[id];
             afficherEtape(6);
           }
         });
@@ -2334,15 +2476,26 @@ function ouvrirDecouverteCompetences() {
   function etapeChoisirAssistantCV() {
     etatAccordeon = accordeonPourType('cv');
     etatAccordeonValide = accordeonValidePourType('cv');
+    var situation = situationCV();
+    var retour = { situation: situation, nouvelleDemande: etat.nouvelleDemandeCV, quoi: 'vos informations, vos expériences ou vos compétences',
+      suite: 'Votre CV actuel est gardé tant que la nouvelle réponse n’est pas arrivée.' };
+    var masque = !!situation && retourReponseMasqueLesAssistants(retour);
     return {
       titre: '💬 Choisissez votre assistant',
-      contenuHTML:
+      continuerDansBarre: !!situation,
+      onContinuer: function () { if (complementCVEnAttente()) { afficherEtape(14); } else { terminerParcoursDecouverte(); } },
+      contenuHTML: (situation ? htmlRetourReponseDemande(retour) : '') + (masque ? '' :
         _decouverteBandeau('<strong>Vos expériences et vos compétences sont prêtes.</strong> Voici le 2ᵉ et dernier échange avec un assistant en ligne : il va rédiger votre accroche et reformuler vos expériences pour votre CV.') +
-        contenuRectangleChoixIA('cv'),
+        contenuRectangleChoixIA('cv')),
       masquerContinuer: true,
       onAfficher: function () {
         etatAccordeon = accordeonPourType('cv');
         etatAccordeonValide = accordeonValidePourType('cv');
+        brancherRetourReponse({
+          nouvelle: function () { etat.nouvelleDemandeCV = true; etatAccordeon['choix-ia'] = true; etatAccordeon['import-ia'] = false; afficherEtape(11); },
+          garder: function () { etat.nouvelleDemandeCV = false; _etatTransitionIA = null; afficherEtape(11); }
+        });
+        if (masque) { return; }
         // TACHE : la cle de prompt 'decouverteRedaction' (prompts/decouverte-redaction.md)
         // remplace 'cv' (prompts/cv.md) -- seules les INSTRUCTIONS envoyees
         // changent, le PROFIL (texteProfilEffectif('cv')) reste construit
@@ -2396,6 +2549,7 @@ function ouvrirDecouverteCompetences() {
         var compteVu = _compteRelecturesAutoAppliquees, terminaisonPlanifiee = false;
         wireImportIA('cv', function () {
           if (_compteRelecturesAutoAppliquees !== compteVu) {
+            etat.cvRecu = true; etat.nouvelleDemandeCV = false;
             // Réponse importée et appliquée : on reste sur cette étape, qui propose maintenant le complément de CV et « Continuer vers mon CV ».
             if (!terminaisonPlanifiee) {
               terminaisonPlanifiee = true;
@@ -2495,6 +2649,7 @@ function ouvrirDecouverteCompetences() {
         var onValiderDejaPose = _onValiderRelectureIACV;
         _onValiderRelectureIACV = function (brouillonValide) {
           if (typeof onValiderDejaPose === 'function') { onValiderDejaPose(brouillonValide); }
+          etat.cvRecu = true; etat.nouvelleDemandeCV = false;
           terminerParcoursDecouverte();
         };
         // TACHE (bug trouve pendant le test navigateur de cette meme
@@ -2570,7 +2725,6 @@ function ouvrirDecouverteCompetences() {
     // savoir-faire), elles, restent volontairement REJOUABLES a chaque
     // "Continuer" (voir plus bas, hors de ce bloc) : ajouter une 2e
     // formation apres un "Retour" doit rester possible.
-    if (!etat.decouverteDejaAppliquee) {
     var fragmentsValides = etat.etatsFragments.filter(fragmentEstValide);
 
     // TACHE (chantier "exp perso", Phase 3 : construire réellement
@@ -2613,7 +2767,37 @@ function ouvrirDecouverteCompetences() {
       }
       return false;
     }
-    var resultatApplication = executerApplicationDossier(dossier, resultatMapping.valeurs.misesAJour);
+    var misesAJour = resultatMapping.valeurs.misesAJour;
+    var questions = apportDesQuestions();
+    // Tout ce que ce parcours veut mettre dans le dossier, pour pouvoir le remplacer proprement si la personne revient dessus.
+    var experiencesVoulues = [];
+    fragmentsValides.forEach(function (ef) {
+      var seul = executerMapping([ef], infosComplementairesParFragment);
+      var exp = seul.succes && seul.valeurs.misesAJour.experiences[0];
+      if (exp) { experiencesVoulues.push({ cle: ef.texteOriginal, exp: JSON.parse(JSON.stringify(exp)) }); }
+    });
+    var voulu = JSON.parse(JSON.stringify({
+      experiences: experiencesVoulues, loisirs: misesAJour.loisirs, engagements: misesAJour.engagements.concat(questions.engagements),
+      savoirFaire: misesAJour.competences.savoirFaire, savoirEtre: misesAJour.competences.savoirEtre,
+      competencesPersonnelles: misesAJour.competencesPersonnelles, formations: questions.formations, informations: questions.informations
+    }));
+    dossier.identite = dossier.identite || {};
+    if (etat.identite.civilite) { dossier.identite.civilite = etat.identite.civilite; }
+
+    if (etat.decouverteDejaAppliquee) {
+      var sansRepere = function (v) { return JSON.stringify(v, function (cle, valeur) { return cle === 'idRecit' ? undefined : valeur; }); };
+      if (sansRepere(voulu) !== sansRepere(etat.apport.voulu)) {
+        var remplace = decouverteRemplacerApport(dossier, etat.apport, voulu, etat.experiencesRecit);
+        etat.apport = remplace.apport;
+        etat.experiencesRecit = remplace.memoire;
+        etat.strategie = null;
+        calculerStrategieSiBesoin();
+        dossier.typeCVRecommandeDecouverte = etat.typeCVChoisi;
+      }
+      return true;
+    }
+    var avant = decouverteInstantaneDossier(dossier);
+    var resultatApplication = executerApplicationDossier(dossier, misesAJour);
     if (!resultatApplication.succes) {
       if (zoneErreurMapping) {
         zoneErreurMapping.innerHTML = '<span style="color:var(--danger);">⚠️ ' + resultatApplication.erreur + '</span>';
@@ -2622,24 +2806,44 @@ function ouvrirDecouverteCompetences() {
     }
     // Consigne 396 (Denis, 15/11/2026) : on garde une copie de ce que l'assistant a retrouvé dans le récit, pour que la personne puisse retirer une expérience
     // à l'étape « Vos expériences » puis la remettre. Chaque expérience portera un repère (idRecit), qui survit aux modifications faites dans le formulaire.
-    etat.experiencesRecit = (resultatMapping.valeurs.misesAJour.experiences || [])
-      .filter(function (x) { return (dossier.experiences || []).indexOf(x) !== -1; })
-      .map(function (x, k) { x.idRecit = 'r' + (k + 1); return { id: x.idRecit, exp: JSON.parse(JSON.stringify(x)) }; });
+    etat.experiencesRecit = (misesAJour.experiences || [])
+      .map(function (x, rang) { return { x: x, rang: rang }; })
+      .filter(function (o) { return (dossier.experiences || []).indexOf(o.x) !== -1; })
+      .map(function (o, k) {
+        o.x.idRecit = 'r' + (k + 1);
+        if (voulu.experiences[o.rang]) { voulu.experiences[o.rang].idRecit = o.x.idRecit; }
+        return { id: o.x.idRecit, exp: JSON.parse(JSON.stringify(o.x)) };
+      });
     // TACHE (retour Denis, 2026-09-19, point 6) : seule la civilite reste
     // saisie a "Preparer" (etat.identite) -- nom/prenom/telephone/email/
     // ville/codePostal se renseignent desormais sur "Vos informations"
     // (CONFIG_BLOC_VOUS, ecrit directement dans dossier.identite a chaque
     // interaction, jamais via etat.identite) -- plus rien d'autre a copier
     // ici.
-    dossier.identite = dossier.identite || {};
-    if (etat.identite.civilite) { dossier.identite.civilite = etat.identite.civilite; }
+    ['formations', 'engagements'].forEach(function (champ) {
+      if (questions[champ].length) { dossier[champ] = (dossier[champ] || []).concat(JSON.parse(JSON.stringify(questions[champ]))); }
+    });
+    dossier.informationsNonClassees = (dossier.informationsNonClassees || []).concat(questions.informations);
+    etat.apport = { voulu: voulu, ajoute: decouverteAjouts(avant, decouverteInstantaneDossier(dossier)) };
+    dossier.typeCVRecommandeDecouverte = etat.typeCVChoisi;
+    // TACHE (retour utilisateur : "le parcours Decouverte n'a aucun suivi
+    // Umami") : a l'interieur de ce meme garde-fou (jamais 2 fois) --
+    // ne compte donc qu'une VRAIE finalisation, jamais un retour ulterieur
+    // sur cet ecran (deja filtre par etat.decouverteDejaAppliquee).
+    if (typeof trackEvenement === 'function') { trackEvenement('decouverte_terminee'); }
+    etat.decouverteDejaAppliquee = true;
+    return true;
+  }
+
+  // Ce que les réponses aux « Quelques précisions » (et le récit nettoyé) apportent au dossier.
+  function apportDesQuestions() {
+    var apport = { formations: [], engagements: [], informations: [] };
     // TACHE (retour utilisateur : "les réponses à ces questions vont
     // dans l’assistant par la suite ?") : jusqu'ici perdues silencieusement
     // une fois l'étape passée -- transmises désormais via
     // dossier.informationsNonClassees, déjà lu par texteProfil() et
     // donc déjà transmis à l’assistant pour le CV/la lettre/l'entretien,
     // sans avoir besoin d'un nouveau mécanisme.
-    dossier.informationsNonClassees = dossier.informationsNonClassees || [];
     // TACHE (chantier "exp perso", Phase 1) : question est désormais un
     // objet {texte, fragmentIndex, type} -- question.texte remplace la
     // concaténation directe (qui aurait produit "[object Object]").
@@ -2684,7 +2888,6 @@ function ouvrirDecouverteCompetences() {
         var anneeFormation = reponseBrute.dateDebut
           ? (reponseBrute.dateDebut + (reponseBrute.dateFin ? ' - ' + reponseBrute.dateFin : ''))
           : (reponseBrute.dateFin || '');
-        dossier.formations = dossier.formations || [];
         // TACHE (retour utilisateur : "aucune trace dans le CV" -- bug
         // réel trouvé : normaliserDonneesCV.js filtre TOUTE la ligne
         // Formation dès que niveau === "Sans diplôme", même quand
@@ -2698,14 +2901,13 @@ function ouvrirDecouverteCompetences() {
         // cette question précise (repli sur chaîne vide) -- l'intitulé
         // survit toujours, quel que soit le niveau choisi ou non choisi.
         var niveauFormationQ = (reponseBrute.niveau && reponseBrute.niveau !== 'Sans diplôme') ? reponseBrute.niveau : '';
-        dossier.formations.push({ niveau: niveauFormationQ, intitule: texteFormation, annee: anneeFormation, missions: '' });
+        apport.formations.push({ niveau: niveauFormationQ, intitule: texteFormation, annee: anneeFormation, missions: '' });
         return;
       }
       if (question.type === 'engagement') {
         var texteEngagementQ = ((reponseBrute && reponseBrute.texte) || '').trim();
         if (!texteEngagementQ) { return; }
-        dossier.engagements = dossier.engagements || [];
-        dossier.engagements.push({
+        apport.engagements.push({
           texte: texteEngagementQ,
           dateDebut: (reponseBrute && reponseBrute.dateDebut) || '',
           dateFin: (reponseBrute && reponseBrute.dateFin) || '',
@@ -2715,7 +2917,7 @@ function ouvrirDecouverteCompetences() {
       }
       var reponse = (typeof reponseBrute === 'string' ? reponseBrute : '').trim();
       if (!reponse) { return; }
-      dossier.informationsNonClassees.push(question.texte + ' - Réponse : ' + reponse);
+      apport.informations.push(question.texte + ' - Réponse : ' + reponse);
     });
     // TACHE (retour utilisateur : "je suis sûr qu'il y a plus de
     // contenu et des informations utiles que notre JSON... si on
@@ -2742,17 +2944,9 @@ function ouvrirDecouverteCompetences() {
     // texte brut non filtré : mieux vaut perdre la nuance que risquer de
     // relaisser passer un contexte personnel sensible.
     if (etat.reciteNettoye && etat.reciteNettoye.trim()) {
-      dossier.informationsNonClassees.push('Récit complet raconté par la personne, pour context et nuances au-delà des éléments déjà extraits ci-dessus : ' + etat.reciteNettoye.trim());
+      apport.informations.push('Récit complet raconté par la personne, pour contexte et nuances au-delà des éléments déjà extraits ci-dessus : ' + etat.reciteNettoye.trim());
     }
-    dossier.typeCVRecommandeDecouverte = etat.typeCVChoisi;
-    // TACHE (retour utilisateur : "le parcours Decouverte n'a aucun suivi
-    // Umami") : a l'interieur de ce meme garde-fou (jamais 2 fois) --
-    // ne compte donc qu'une VRAIE finalisation, jamais un retour ulterieur
-    // sur cet ecran (deja filtre par etat.decouverteDejaAppliquee).
-    if (typeof trackEvenement === 'function') { trackEvenement('decouverte_terminee'); }
-    etat.decouverteDejaAppliquee = true;
-    } // fin du if (!etat.decouverteDejaAppliquee)
-    return true;
+    return apport;
   }
 
   // TACHE (chantier "2e passage IA obligatoire pour Decouvrir mes

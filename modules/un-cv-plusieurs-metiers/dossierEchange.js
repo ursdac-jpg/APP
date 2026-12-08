@@ -220,7 +220,7 @@ function ucpmFinAspect(valider) {
 
 // Barre du bas de l'éditeur d'aspect (appelée par pageResultats via ucpmBarreDepuisEditeur, page3Reference.js).
 function ucpmBarreAspect() {
-  return barreNavigation('un-cv-plusieurs-metiers', 'un-cv-plusieurs-metiers', 'Valider cet aspect &#8594;', {
+  return barreNavigation('un-cv-plusieurs-metiers', 'un-cv-plusieurs-metiers', 'Valider<span class="nom-large"> cet aspect</span> &#8594;', {
     onclickPrecedent: 'ucpmFinAspect(false)',
     onclickSuivant: 'ucpmFinAspect(true)'
   });

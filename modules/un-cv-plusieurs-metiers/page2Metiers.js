@@ -465,7 +465,7 @@ function _ucpmP2HtmlColonne(etat, cote) {
 function _ucpmP2HtmlRubriqueOffres(etat, cote) {
   var n = _ucpmP2CocheesColonne(etat, cote).length;
   var actif = _ucpmUi2.offres && _ucpmUi2.offres.cote === cote;
-  var libelle = cote === 'gauche' ? 'Offres pour mon métier, appelé autrement' : 'Offres pour d’autres métiers';
+  var libelle = cote === 'gauche' ? '<span class="nom-tel">Offres sous un autre nom</span><span class="nom-large">Offres pour mon métier, appelé autrement</span>' : 'Offres pour d’autres métiers';
   var bouton = '<button type="button" class="btn ' + (actif ? 'btn-primary' : 'btn-outline-primary') + '" data-ucpm-offres="' + cote + '"' + (n ? '' : ' disabled title="Cochez au moins un métier dans cette colonne."') + '>' +
     '<i class="bi bi-search"></i> ' + libelle + (n ? ' (' + n + ' coché' + (n > 1 ? 's' : '') + ')' : '') + '</button>';
   return '<div class="cv-section mt-3" id="ucpmRubriqueOffres_' + cote + '" style="border:2px dashed var(--accent);">' +

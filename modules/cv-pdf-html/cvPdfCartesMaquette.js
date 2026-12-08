@@ -792,7 +792,7 @@ function _htmlSecOrganisationMiseEnPage() {
     _mepEnteteCarteMq('organisation', 'Organisation du CV', 'Choisissez l\'organisation g&eacute;n&eacute;rale de votre CV.', true, _mepCarteOuverte('cOrg', true)) +
     '<div class="carte-corps">' + _mepRappelFilmMq('cOrg') +
     '<div class="org-tete">' +
-    '<div class="radio-gros"><button type="button" class="' + (etat.perso ? '' : 'on') + '" data-mep-org-standard>&#9673; Standard (recommand&eacute;)</button>' +
+    '<div class="radio-gros"><button type="button" class="' + (etat.perso ? '' : 'on') + '" data-mep-org-standard>&#9673; Standard<span class="nom-large"> (recommand&eacute;)</span></button>' +
     '<button type="button" class="' + (etat.perso ? 'on' : '') + '" data-mep-org-perso>Personnaliser</button></div>' +
     '<div class="cote-inline' + (deuxColonnes ? ' sans-objet' : '') + '"><b>Blocs courts</b>' +
     (deuxColonnes ? _mepSegMq('mep-cote', [['cote', 'C&ocirc;te &agrave; c&ocirc;te'], ['dessous', 'L\'un sous l\'autre']], cote).replace(/<button type="button"/g, '<button type="button" disabled') + _mepAideBtn('Indisponible ici : avec deux colonnes, les blocs courts sont rang&eacute;s dans leur colonne. Repassez &agrave; une colonne pour les placer c&ocirc;te &agrave; c&ocirc;te ou l&rsquo;un sous l&rsquo;autre.')
@@ -1890,7 +1890,7 @@ function _htmlBoiteInfosCompMq() {
       return _mepCkMq('data-mep-info-comp="' + i + '"', echapperAttribut(t), cochees.indexOf(t) !== -1);
     }).join('') + '</div>' : '<p style="font-size:0.875rem;color:var(--text-muted);margin:.2rem 0">Aucune information &agrave; compl&eacute;ter pour le moment. Vous pouvez y mettre votre disponibilit&eacute; (imm&eacute;diate), vos horaires (d&eacute;cal&eacute;s, tous types d&rsquo;horaires : c&rsquo;est une force), votre mobilit&eacute;&hellip; Rien ne s&rsquo;affiche sans que vous le cochiez.</p>') +
     '<div class="champ" style="margin-top:.4rem"><label for="mepInfoNouvelle">Ajouter une information</label>' +
-    '<div style="display:flex;gap:.4rem;flex-wrap:wrap"><input type="text" id="mepInfoNouvelle" maxlength="120" placeholder="Ex. : Disponible imm&eacute;diatement" style="flex:1 1 9rem;min-width:0">' +
+    '<div style="display:flex;gap:.4rem;flex-wrap:wrap"><input type="text" id="mepInfoNouvelle" maxlength="120" placeholder="Ex. : Disponible imm&eacute;diatement" style="flex:1 1 7rem;min-width:0">' +
     '<button type="button" class="mep-btn principal" style="white-space:nowrap;flex:0 0 auto" data-mep-info-ajouter>+ Ajouter</button>' +
     '<button type="button" class="mep-btn" style="white-space:nowrap;flex:0 0 auto" data-mep-info-sugg-ouvrir aria-expanded="' + (_mepSuggInfosOuvert ? 'true' : 'false') + '">Suggestions' + _mepRondBtn(_mepSuggInfosOuvert) + '</button></div>' +
     (_mepSuggInfosOuvert ? _htmlSuggestionsInfosCompMq(infos) : '') + '</div>';

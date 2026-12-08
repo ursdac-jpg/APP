@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : Nouveautés avec onglets (consigne 741)</title>
+<!--
+  Maquette de la consigne 741 (08/12/2026), proposition de Denis : onglets, marque « Nouveau » pendant 7 jours. RIEN n'est changé dans l'application : cette page l'affiche dans un cadre
+  (vraies cartes, vraies dates, vrais boutons) et réorganise seulement la page « Nouveautés ». À ouvrir par le serveur de développement.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: #d9dee7; color: #14213d; }
+  header { background: #14213d; color: #fff; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+  header strong { margin-right: .4rem; }
+  header button, #rouvrir { font: inherit; font-size: .9rem; padding: .35rem .8rem; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer; }
+  header button[aria-pressed="true"] { background: #fff; color: #14213d; font-weight: 700; }
+  header .fermer { margin-left: auto; }
+  header p { margin: 0; flex-basis: 100%; font-size: .82rem; opacity: .85; }
+  #rouvrir { position: fixed; right: .5rem; bottom: .5rem; background: #14213d; z-index: 5; display: none; }
+  main { display: flex; justify-content: center; padding: .6rem; }
+  iframe { border: 1px solid #8a93a6; background: #fff; width: 100%; height: calc(100vh - 7.2rem); border-radius: 8px; }
+  main.tel iframe { width: 375px; height: 780px; border: 10px solid #14213d; border-radius: 28px; }
+  body.plein header { display: none; }
+  body.plein #rouvrir { display: block; }
+  body.plein iframe { height: calc(100vh - 1.2rem); }
+</style>
+</head>
+<body>
+<header id="barre">
+  <strong>Maquette</strong>
+  <button type="button" data-partie="regles" aria-pressed="true">Droits et règles</button>
+  <button type="button" data-partie="chiffres" aria-pressed="false">Chiffres</button>
+  <button type="button" data-partie="appli" aria-pressed="false">Application</button>
+  <button type="button" data-partie="corriges" aria-pressed="false">Problèmes corrigés</button>
+  <button type="button" id="tel" aria-pressed="false">Téléphone</button>
+  <button type="button" id="sombre" aria-pressed="false">Mode sombre</button>
+  <button type="button" class="fermer" id="fermer" aria-label="Fermer ce panneau">✕ Fermer</button>
+  <p>« Nouveau » : ajouté ou mis à jour ici depuis moins de 7 jours. Problèmes corrigés : comme avant, sans marque. La date du 28 janvier sera vérifiée à la source avant tout code.</p>
+</header>
+<button type="button" id="rouvrir">Réglages de la maquette</button>
+<main id="zone"><iframe id="app" src="../index.html?maquette=741b" title="Application avec la proposition"></iframe></main>
+
+<script>
+(function () {
+  'use strict';
+  var cadre = document.getElementById('app');
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var sombre = false, prevu = null, observateur = null;
+
+  function dateFr(iso) { var p = iso.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MOIS[+p[1] - 1]; }
+  function lundiDe(iso) {
+    var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return d.toISOString().slice(0, 10);
+  }
+  function isoDepuisTexte(t) {
+    var m = String(t).match(/(1er|\d{1,2}) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})/);
+    if (!m) { return ''; }
+    return m[3] + '-' + ('0' + (MOIS.indexOf(m[2]) + 1)).slice(-2) + '-' + ('0' + parseInt(m[1], 10)).slice(-2);
+  }
+
+  var STYLE = '.maq-onglets{display:flex;gap:.5rem;margin:0 0 .9rem}' +
+    '.maq-onglets button{flex:1 1 0;min-height:48px;padding:.3rem .4rem;border-radius:14px;border:2px solid var(--accent);background:var(--bg-card);color:var(--text-strong);font-weight:800;white-space:nowrap;font-size:.98rem}' +
+    '.maq-onglets button[data-o="nouveau"]{border-color:var(--success)}' +
+    '.maq-onglets button[data-o="avenir"]{border-color:var(--warning-border)}' +
+    '.maq-onglets button[aria-selected="true"]{background:var(--accent-bg-subtle);box-shadow:inset 0 0 0 2px var(--accent)}' +
+    '.maq-onglets button[data-o="nouveau"][aria-selected="true"]{background:var(--success-bg-subtle);box-shadow:inset 0 0 0 2px var(--success)}' +
+    '.maq-onglets button[data-o="avenir"][aria-selected="true"]{background:var(--warning-bg-subtle);box-shadow:inset 0 0 0 2px var(--warning-border)}' +
+    '.maq-onglets .n{font-weight:600;opacity:.75;margin-left:.3rem}' +
+    '.maq-liste .nv-mois--nouveau{text-transform:none;background:var(--success-bg-subtle);border-left-color:var(--success)}' +
+    '.maq-liste h2.nv-mois:first-child{margin-top:.8rem}' +
+    '.maq-pub{list-style:none;margin:0 0 .5rem;padding:0;border:2px solid var(--warning-border);border-radius:12px;overflow:hidden;background:var(--bg-card)}' +
+    '.maq-pub li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;padding:.6rem .8rem;border-top:1px solid var(--warning-border)}' +
+    '.maq-pub li:first-child{border-top:0}.maq-pub b{min-width:9.5rem;color:var(--text-strong)}' +
+    '[data-nv-g="periode"][data-nv-v="avenir"],[data-nv-g="periode"][data-nv-v="7"]{display:none!important}';
+
+  var choix = { regles: 'tout', chiffres: 'tout', appli: 'tout' };
+
+  function el(doc, balise, classe, html) { var e = doc.createElement(balise); if (classe) { e.className = classe; } if (html) { e.innerHTML = html; } return e; }
+  function age(iso, auj) { return Math.round((Date.parse(auj) - Date.parse(iso)) / 86400000); }
+
+  // La règle unique : « Nouveau » (en vert) pendant 7 jours après l'ajout ou la mise à jour ; ensuite la carte devient comme les autres.
+  // Plus de « Déjà vu », plus de « Nouveau cette semaine », plus de carte ouverte d'office.
+  function marquer(doc, carte, neuf) {
+    carte.querySelectorAll('summary .comprendre-le-cadre-chg-nouveau, summary .nv-nouveau, summary .nv-vu-badge').forEach(function (e) { e.remove(); });
+    carte.classList.toggle('comprendre-le-cadre-chg--nouveau', neuf);
+    carte.open = false;
+    if (neuf) {
+      var p = carte.querySelector('summary .comprendre-le-cadre-chg-pastilles') || carte.querySelector('summary');
+      p.insertBefore(el(doc, 'span', 'comprendre-le-cadre-chg-nouveau', '<i class="bi bi-stars" aria-hidden="true"></i> Nouveau'), p.firstChild);
+    }
+  }
+
+  // Les onglets et la liste. elements = [{ date, arrivee, neuf, avenir, noeud }] dans l'ordre de l'application.
+  function monter(doc, hote, avant, partie, elements, publications) {
+    var neufs = elements.filter(function (e) { return e.neuf; });
+    var avenir = elements.filter(function (e) { return e.avenir; });
+    var nbAvenir = publications ? publications.length : avenir.length;
+    var onglets = [['tout', 'Tout', ''], ['nouveau', 'Nouveau', neufs.length]];
+    if (partie !== 'appli') { onglets.push(['avenir', 'À venir', nbAvenir]); }
+    var barre = el(doc, 'div', 'maq-onglets'), liste = el(doc, 'div', 'maq-liste'), pied = el(doc, 'div', 'text-center my-3 nv-plus-rang');
+    barre.setAttribute('role', 'tablist');
+    onglets.forEach(function (o) {
+      var b = el(doc, 'button', '', o[1] + (o[2] === '' ? '' : '<span class="n">' + o[2] + '</span>'));
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-o', o[0]);
+      b.addEventListener('click', function () { choix[partie] = o[0]; dessiner(20); });
+      barre.appendChild(b);
+    });
+    function titre(classe, html) { liste.appendChild(el(doc, 'h2', 'nv-mois ' + classe, html)); }
+    function blocPublications() {
+      liste.appendChild(el(doc, 'ul', 'maq-pub', publications.map(function (l) { return '<li><b>' + dateFr(l[0]) + ' ' + l[0].slice(0, 4) + '</b><span>' + l[1] + '</span></li>'; }).join('')));
+    }
+    function dessiner(limite) {
+      var o = choix[partie];
+      barre.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-o') === o)); });
+      liste.innerHTML = ''; pied.innerHTML = '';
+      var suite = [];
+      if (o === 'nouveau') { suite = neufs.map(function (e) { return ['', e]; }); }
+      else if (o === 'avenir') { suite = (publications ? [] : avenir).map(function (e) { return ['', e]; }); if (publications) { titre('nv-mois--avenir', '<i class="bi bi-calendar-event" aria-hidden="true"></i>Prochaines publications'); blocPublications(); } }
+      else {
+        suite = neufs.map(function (e) { return ['nouveau', e]; })
+          .concat(publications ? [] : avenir.filter(function (e) { return !e.neuf; }).map(function (e) { return ['avenir', e]; }))
+          .concat(elements.filter(function (e) { return !e.neuf && !e.avenir; }).map(function (e) { return [e.date.slice(0, 7), e]; }));
+      }
+      var courant = '', pubFaites = false;
+      suite.slice(0, limite).forEach(function (paire) {
+        var g = paire[0];
+        if (g && g !== courant) {
+          if (publications && !pubFaites && g !== 'nouveau') { titre('nv-mois--avenir', '<i class="bi bi-calendar-event" aria-hidden="true"></i>Prochaines publications'); blocPublications(); pubFaites = true; }
+          courant = g;
+          if (g === 'nouveau') { titre('nv-mois--nouveau', '<i class="bi bi-stars" aria-hidden="true"></i>Nouveau'); }
+          else if (g === 'avenir') { titre('nv-mois--avenir', '<i class="bi bi-hourglass-split" aria-hidden="true"></i>À venir'); }
+          else { titre('', MOIS[+g.slice(5) - 1] + ' ' + g.slice(0, 4)); }
+        }
+        liste.appendChild(paire[1].noeud);
+      });
+      if (!suite.length && !(o === 'avenir' && publications)) { liste.appendChild(el(doc, 'p', 'text-center text-muted mt-3', o === 'nouveau' ? 'Rien de nouveau ces 7 derniers jours.' : 'Rien d’annoncé pour l’instant.')); }
+      var reste = suite.length - limite;
+      if (reste > 0) {
+        var plus = el(doc, 'button', 'nv-btn-ovale', '<i class="bi bi-plus-circle" aria-hidden="true"></i> Voir les ' + Math.min(20, reste) + ' suivants (' + reste + ' restants)');
+        plus.type = 'button'; plus.addEventListener('click', function () { dessiner(limite + 20); }); pied.appendChild(plus);
+        var tout = el(doc, 'button', 'nv-btn-ovale', '<i class="bi bi-list-ul" aria-hidden="true"></i> Tout voir (' + suite.length + ' au total)');
+        tout.type = 'button'; tout.addEventListener('click', function () { dessiner(suite.length); }); pied.appendChild(tout);
+      }
+    }
+    hote.insertBefore(barre, avant);
+    hote.appendChild(liste); hote.appendChild(pied);
+    dessiner(20);
+  }
+
+  // Droits et règles, Chiffres : la liste vient de l'application elle-même, carte par carte, dans le même ordre.
+  function listes(win, doc, partie) {
+    var zone = doc.getElementById('nvReglesCorps');
+    if (!zone || zone.querySelector('.maq-fait') || !zone.querySelector('details.comprendre-le-cadre-chg')) { return; }
+    var f = win._nvFiltres[partie];
+    var parDefaut = f.montrer === 'tout' && f.genre === '*' && f.periode === 'tout' && !f.date && f.cadre === '*' && !f.q;
+    if (parDefaut) { var toutVoir = zone.querySelector('#nvToutVoir'); if (toutVoir) { toutVoir.click(); return; } }
+    var cartes = [].slice.call(zone.querySelectorAll(':scope > details.comprendre-le-cadre-chg'));
+    var auj = win.comprendreLeCadreAujourdhui();
+    var donnees = partie === 'chiffres' ? win._nvChiffres.elements : win._nvRegles.elements;
+    var ordre = win.nvReglesFiltrer(donnees, f, { aujIso: auj, estNeuf: win._nvEstNeufRegles, libelles: { cadre: {}, genre: {} } }).slice(0, cartes.length);
+    var elements = ordre.map(function (e, i) {
+      var arrivee = partie === 'chiffres' ? (e.genre === 'avenir' ? '' : e.date) : (e.type === 'fiche' ? e.date : ((e.ref && e.ref.verifie) || ''));
+      var neuf = !!arrivee && age(arrivee, auj) >= 0 && age(arrivee, auj) < 7;
+      marquer(doc, cartes[i], neuf);
+      return { date: e.date, arrivee: arrivee, neuf: neuf, avenir: e.date > auj, noeud: cartes[i] };
+    });
+    if (!parDefaut) { zone.appendChild(el(doc, 'span', 'maq-fait')); return; }
+    zone.querySelectorAll(':scope > h2.nv-mois, :scope > .nv-plus-rang').forEach(function (e) { e.remove(); });
+    cartes.forEach(function (c) { c.remove(); });
+    var publications = null;
+    if (partie === 'chiffres') {
+      publications = elements.filter(function (e) { return e.avenir; }).map(function (e) { return [e.date, 'Les prix : l’inflation de décembre (Insee)']; }).concat([['2027-01-28', 'Les personnes inscrites à France Travail (France Travail et Dares)']]);
+      elements = elements.filter(function (e) { return !e.avenir; });
+    }
+    monter(doc, zone, zone.firstChild, partie, elements, publications);
+    zone.appendChild(el(doc, 'span', 'maq-fait'));
+  }
+
+  // Application : mêmes onglets, sans « À venir » (rien n'est annoncé avant d'être ouvert). Problèmes corrigés : comme avant, sans aucune marque.
+  function parDates(win, doc, partie) {
+    var zone = doc.getElementById('nvPanneau');
+    if (!zone || zone.querySelector('.maq-fait')) { return; }
+    if (partie === 'corriges') {
+      if (!zone.querySelector('details.nv-fiche-corrigee')) { return; }
+      zone.querySelectorAll('details.nv-fiche-corrigee .nv-nouveau').forEach(function (e) { e.remove(); });
+      zone.appendChild(el(doc, 'span', 'maq-fait'));
+      return;
+    }
+    var cartes = [].slice.call(zone.querySelectorAll('details.nv-fiche-appli'));
+    if (!cartes.length) { return; }
+    var auj = win.comprendreLeCadreAujourdhui();
+    var elements = cartes.map(function (c) {
+      var d = isoDepuisTexte(c.querySelector('summary').textContent), neuf = age(d, auj) >= 0 && age(d, auj) < 7;
+      marquer(doc, c, neuf);
+      return { date: d, arrivee: d, neuf: neuf, avenir: false, noeud: c };
+    });
+    var f = win._nvFiltres.appli;
+    if (f.montrer === 'tout' && f.periode === 'tout' && f.carte === '*') {
+      var hote = el(doc, 'div');
+      var premier = cartes[0].previousElementSibling && cartes[0].previousElementSibling.matches('h2.nv-mois') ? cartes[0].previousElementSibling : cartes[0];
+      premier.parentNode.insertBefore(hote, premier);
+      cartes.forEach(function (c) { c.remove(); });
+      zone.querySelectorAll('h2.nv-mois').forEach(function (e) { e.remove(); });
+      monter(doc, hote, null, 'appli', elements, null);
+    }
+    zone.appendChild(el(doc, 'span', 'maq-fait'));
+  }
+
+  function appliquer() {
+    var win = cadre.contentWindow, doc = cadre.contentDocument;
+    if (!win || !doc || !win.nvReglesFiltrer) { return; }
+    var partie = win._nvEntree;
+    if (win.pageActuelle !== 'nouveautes') { return; }
+    if (partie === 'regles' || partie === 'chiffres') { listes(win, doc, partie); }
+    if (partie === 'appli' || partie === 'corriges') { parDates(win, doc, partie); }
+    document.querySelectorAll('[data-partie]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-partie') === partie)); });
+  }
+  function plusTard() { clearTimeout(prevu); prevu = setTimeout(appliquer, 60); }
+  function theme() { var r = cadre.contentDocument.documentElement; if (sombre) { r.setAttribute('data-theme', 'sombre'); } else { r.removeAttribute('data-theme'); } }
+
+  cadre.addEventListener('load', function () {
+    var essais = 0;
+    (function attendre() {
+      var win = cadre.contentWindow, doc = cadre.contentDocument;
+      if (!win.nvOuvrirEntree || !doc.getElementById('app') || !doc.getElementById('app').children.length) { if (essais++ < 100) { setTimeout(attendre, 100); } return; }
+      var s = doc.createElement('style'); s.textContent = STYLE; doc.head.appendChild(s);
+      if (observateur) { observateur.disconnect(); }
+      observateur = new win.MutationObserver(plusTard);
+      observateur.observe(doc.body, { childList: true, subtree: true });
+      theme();
+      win.nvOuvrirEntree('regles');
+    })();
+  });
+
+  document.querySelectorAll('[data-partie]').forEach(function (b) { b.addEventListener('click', function () { cadre.contentWindow.nvOuvrirEntree(b.getAttribute('data-partie')); }); });
+  document.getElementById('tel').addEventListener('click', function () { this.setAttribute('aria-pressed', String(document.getElementById('zone').classList.toggle('tel'))); });
+  document.getElementById('sombre').addEventListener('click', function () { sombre = !sombre; this.setAttribute('aria-pressed', String(sombre)); theme(); });
+  document.getElementById('fermer').addEventListener('click', function () { document.body.classList.add('plein'); });
+  document.getElementById('rouvrir').addEventListener('click', function () { document.body.classList.remove('plein'); });
+})();
+</script>
+</body>
+</html>

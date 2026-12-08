@@ -247,3 +247,57 @@ test('rien n’est gardé : le document est vide et n’est pas rendu', () => {
   assert.equal(L.mesCompDocumentFinal(e).vide, true);
   assert.equal(L.mesCompObtenirDocument(e), null);
 });
+
+// ---------- Une nouvelle réponse après un travail (consigne 728) ----------
+test('nouvelle réponse : les lignes qui reviennent gardent le travail de la personne, les autres sont comptées', () => {
+  const docs = [{ id: 1, type: 'cv', texte: 'Je prépare les commandes. Je conduis un chariot.' }];
+  const preuve = (extrait) => [{ typeDocument: 'cv', numeroDocument: 1, extrait }];
+  const ancien = Object.assign(L.mesCompEtatInitial(), {
+    documents: docs, empreinte: 'avant',
+    lignes: [
+      { id: 'c1', famille: 'savoirFaire', libelle: 'Préparer des commandes', preuves: preuve('Je prépare les commandes'), confirmation: 'relevee', geste: 'part', texteCorrige: 'Mes mots' },
+      { id: 'c2', famille: 'savoirFaire', libelle: 'Conduire un chariot', preuves: preuve('Je conduis un chariot'), confirmation: 'relevee', geste: 'ok' },
+      { id: 'c3', famille: 'savoirFaire', libelle: 'Ranger', preuves: [], confirmation: 'relevee', geste: 'non' }
+    ]
+  });
+  const neuf = Object.assign(L.mesCompEtatInitial(), {
+    empreinte: 'apres',
+    lignes: [{ id: 'c1', famille: 'savoirFaire', libelle: 'préparer des commandes', pourLeCV: 'Autre phrase', preuves: preuve('Je prépare les commandes'), confirmation: 'relevee' }]
+  });
+  const r = L.mesCompReprendreChoix(ancien, neuf);
+  assert.equal(r.repris, 1);
+  assert.equal(r.perdus, 1, 'la ligne gardée qui ne revient pas ; la ligne retirée ne compte pas');
+  assert.equal(r.etat.lignes[0].geste, 'part');
+  assert.equal(r.etat.lignes[0].texteCorrige, 'Mes mots');
+  assert.equal(r.etat.empreinte, 'apres');
+  assert.deepEqual(r.etat.documents, docs);
+});
+
+test('nouvelle réponse : une ligne gardée dont la phrase n’est plus dans les documents n’est pas reprise ; une réponse écrite suit la même question', () => {
+  const ancien = Object.assign(L.mesCompEtatInitial(), {
+    documents: [{ id: 2, type: 'cv', texte: 'Un autre CV.' }],
+    lignes: [
+      { id: 'c1', libelle: 'Préparer des commandes', preuves: [{ typeDocument: 'cv', numeroDocument: 1, extrait: 'Je prépare les commandes' }], confirmation: 'relevee', geste: 'ok' },
+      { id: 'c2', libelle: 'Encaisser', preuves: [], confirmation: 'aPreciser', question: 'Quelle caisse ?' }
+    ],
+    reponses: { c2: 'Une caisse tactile' }
+  });
+  const neuf = Object.assign(L.mesCompEtatInitial(), {
+    lignes: [
+      { id: 'c1', libelle: 'Encaisser', preuves: [], confirmation: 'aPreciser', question: 'Quelle caisse ?' },
+      { id: 'c2', libelle: 'Préparer des commandes', preuves: [], confirmation: 'relevee' }
+    ]
+  });
+  const r = L.mesCompReprendreChoix(ancien, neuf);
+  assert.equal(r.perdus, 1);
+  assert.equal(r.repris, 1);
+  assert.equal(r.etat.reponses.c1, 'Une caisse tactile');
+  assert.equal(r.etat.lignes[1].geste, '');
+});
+
+test('nouvelle réponse sans travail préalable : rien à demander ; l’empreinte survit à la sauvegarde', () => {
+  const neuf = Object.assign(L.mesCompEtatInitial(), { empreinte: 'x', empreinteEnvoi: 'x', lignes: [{ id: 'c1', libelle: 'Lire', confirmation: 'relevee' }] });
+  assert.equal(L.mesCompReprendreChoix(L.mesCompEtatInitial(), neuf).perdus, 0);
+  assert.equal(L.mesCompNormaliserEtat(neuf).empreinte, 'x');
+  assert.equal(L.mesCompNormaliserEtat(neuf).empreinteEnvoi, 'x');
+});

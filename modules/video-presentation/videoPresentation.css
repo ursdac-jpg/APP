@@ -138,3 +138,24 @@
 .rappel-son { display: none; align-items: center; gap: .6rem; flex-wrap: wrap; border: 2px solid var(--warning-border); background: var(--warning-bg-subtle); color: var(--text-strong); border-radius: 10px; padding: .4rem .7rem; margin: 0 0 .5rem; font-weight: 700; }
 html[data-son-coupe="1"] .rappel-son { display: flex; }
 .rappel-son-bouton { min-height: 44px; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: 10px; padding: .2rem .8rem; font-weight: 800; cursor: pointer; }
+
+/* Téléphone (consigne 742) : une ligne de vidéo prend le moins de place possible. Petite vignette à côté du titre (jamais en pleine largeur au-dessus), titre sur une ligne, sans la phrase d’accompagnement. */
+@media (max-width: 480px) {
+  .vp { margin: 0.45rem auto 0.6rem; }
+  .vp-bouton { flex-wrap: nowrap; gap: 0.5rem; padding: 0.3rem 0.5rem 0.3rem 0.3rem; }
+  .vp-vignette { flex: 0 0 4.2rem; width: 4.2rem; }
+  .vp-icone { width: 1.5rem; height: 1.5rem; font-size: 0.7rem; }
+  .vp-texte { flex: 1 1 0; }
+  .vp-texte strong { font-size: 0.9rem; }
+  .vp-texte > span[data-vp-soustexte] { display: none; }
+  .vm-bouton { gap: 0.45rem; padding: 0.3rem 0.55rem; }
+  .vm-texte strong { font-size: 0.9rem; }
+  .vm-duree { display: none; }
+}
+/* Le rappel du temps et de l'autonomie d'un chemin reste, sur une seule ligne : l'icône et le mot, sans les trois points. */
+@media (max-width: 480px) {
+  .vp-texte .repere-temps-ligne { display: flex; flex-wrap: nowrap; gap: 0.25rem; margin-top: 0.15rem; }
+  .vp-texte .repere-temps-ligne .repere-temps { flex: 0 1 auto; flex-wrap: nowrap; gap: 0.2rem; padding: 0 0.3rem; white-space: nowrap; font-size: 0.72rem; }
+  .vp-texte .repere-temps-ligne .repere-temps-mot { font-size: 0.72rem; }
+  .vp-texte .repere-temps-ligne .repere-temps-pts, .vp-texte .repere-temps-ligne .repere-temps-pre { display: none; }
+}

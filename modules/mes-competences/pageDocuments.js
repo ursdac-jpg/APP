@@ -58,7 +58,7 @@ function _mesCompHtmlSectionDocuments(etat, type, icone, numero, titre) {
       '<button type="button" class="btn btn-sm btn-outline-secondary" data-mc-retirer="' + d.id + '">Retirer</button></div>';
   }).join('');
   var plein = !mesCompPlaceDisponible(etat.documents, type);
-  var libelle = type === 'cv' ? 'Déposer un CV' : (type === 'lettreMotivation' ? 'Déposer une lettre de motivation' : 'Déposer une lettre de recommandation');
+  var libelle = type === 'cv' ? 'Déposer un CV' : (type === 'lettreMotivation' ? 'Déposer une lettre de motivation' : 'Déposer une <span class="nom-large">lettre de </span>recommandation');
   return '<div class="cv-section"><h4>' + icone + ' ' + numero + '. ' + titre + ' <span class="small text-muted">(' + info.max + ' au plus)</span></h4>' +
     '<div id="mcListe_' + type + '">' + lignes + '</div>' +
     (_mesCompDepotOuvert === type && !plein

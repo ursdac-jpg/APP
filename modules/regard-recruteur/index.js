@@ -1231,7 +1231,7 @@ function ouvrirRegardRecruteur() {
       '<div class="rr-carte rr-fin-lecture"><h3 style="margin-top:.2rem;">Cette lecture est terminée.</h3>' +
       '<p style="margin:.3rem 0 0;">Elle vous montre des points à vérifier et à préparer, jamais une note sur vous.</p></div>' +
       '<div class="rr-pied-actions" data-barre-bas-zone><span></span>' +
-      '<button type="button" class="btn btn-primary" data-barre-bas="1" data-rr-aller="fiche">Préparer ma fiche à garder &#8594;</button>' +
+      '<button type="button" class="btn btn-primary" data-barre-bas="1" data-rr-aller="fiche">Préparer ma fiche<span class="nom-large"> à garder</span> &#8594;</button>' +
       '</div>' +
       '</div>';
   }

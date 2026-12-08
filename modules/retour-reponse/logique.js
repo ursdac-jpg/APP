@@ -106,7 +106,7 @@ function htmlRetourReponseResultat(situation, onclick) {
 // Écran « Réponse » quand le document est déjà arrivé : le voir, ou coller une autre réponse.
 //  o.titre, o.voir : libellés propres au parcours.
 function htmlRetourReponseImportee(o) {
-  return _retourReponseBloc(false, o.titre, 'Vous pouvez la voir, ou coller une autre réponse de l’assistant.',
+  return _retourReponseBloc(false, o.titre, o.texte || 'Vous pouvez la voir, ou coller une autre réponse de l’assistant.',
     _retourReponseBouton('voir', o.voir, true) + _retourReponseBouton('recoller', 'Coller une nouvelle réponse', false));
 }
 
@@ -118,9 +118,15 @@ function htmlRetourReponseEchec() {
 // Une nouvelle réponse arrive alors que la personne avait travaillé sur l'ancienne : à elle de choisir.
 //  Cases cochées : o.nombre, o.unite : [singulier, pluriel], o.lieu. Document retouché : o.retouche (« votre lettre »).
 //  Texte retouché ailleurs que dans « Vos documents » : o.retouche et o.ou. Analyse dont des points ont été traités : o.traites (nombre).
+//  Liste relue ligne par ligne : o.perdus (lignes dont le travail ne peut pas être repris), o.repris (lignes qui le gardent).
+//  Autre chose que des lignes : o.unite : [singulier, pluriel] et o.detail (ce que « votre travail » recouvre).
 function htmlRetourReponseArrivee(o) {
   var explication;
-  if (o.reponses) {
+  if (o.perdus) {
+    var u = o.unite || ['ligne', 'lignes'];
+    explication = 'La nouvelle réponse ne reprend pas tout à l’identique : votre travail sur ' + o.perdus + ' ' + u[o.perdus > 1 ? 1 : 0] + ' serait perdu' +
+      ' (' + (o.detail || 'votre choix, vos mots ou votre réponse') + ').' + (o.repris ? ' Sur ' + o.repris + (o.repris > 1 ? ' autres ' : ' autre ') + u[o.repris > 1 ? 1 : 0] + ', il est repris.' : '');
+  } else if (o.reponses) {
     explication = 'Vous aviez écrit ' + o.reponses + (o.reponses > 1 ? ' réponses' : ' réponse') + ' aux questions de l’ancienne lecture. La nouvelle pose d’autres questions : ' +
       (o.reponses > 1 ? 'ces réponses seront effacées' : 'cette réponse sera effacée') + '. Vos réponses aux questions générales restent.';
   } else if (o.traites) {

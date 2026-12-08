@@ -20,7 +20,7 @@ var BUIA_C3_E1 = {
   titre: 'Écrire la mienne',
   rappel: { titre: 'Avant de coller un texte :', texte: 'masquez vous-même votre nom, votre adresse et vos numéros. Rien de ce que vous écrivez ici ne quitte cette page ni n’est enregistré. Les raisons sont expliquées dans le chemin « Comprendre », écran « Se protéger ».' },
   libre: { titre: 'Un sujet libre.', texte: 'Vous pouvez écrire sur n’importe quel sujet : une lettre à une ambassade, un rendez-vous à l’hôpital, un voyage. L’application ne peut pas tester le résultat d’un sujet qu’elle ne connaît pas : relisez toujours la réponse.' },
-  exemple: { bouton: 'Voir un exemple rempli : un mot à l’école', but: 'écrire un mot pour prévenir l’école que mon fils sera absent jeudi', situation: 'mon fils a un rendez-vous chez le médecin jeudi après-midi et je veux prévenir poliment' },
+  exemple: { bouton: 'Voir un exemple rempli : un mot à l’école', boutonTel: 'Exemple : un mot à l’école', but: 'écrire un mot pour prévenir l’école que mon fils sera absent jeudi', situation: 'mon fils a un rendez-vous chez le médecin jeudi après-midi et je veux prévenir poliment' },
   champs: {
     but: { lib: '1. Mon but', aide: 'Ce que l’assistant doit faire.', exemple: 'Ex. : écrire un mot pour prévenir l’école d’une absence', lignes: 2 },
     situation: { lib: '2. Ma situation, en une phrase', aide: 'Vous pouvez écrire comme vous parlez, ou dicter : les fautes ne gênent pas.', exemple: 'Ex. : mon fils a un rendez-vous chez le médecin jeudi après-midi', lignes: 2 },

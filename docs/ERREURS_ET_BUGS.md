@@ -279,6 +279,40 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 ## Outil de veille : le test mensuel des adresses ne lisait que les 1 000 premières fiches de chaque registre (constaté et corrigé le 2026-12-07)
 **Symptôme** : 1 000 structures testées sur 1 229 et 1 000 employeurs sur 3 109 ; la date du « dernier test complet » restait vide. **Cause** : le plafond prévu pour un paquet du sas (1 000 cartes) s’appliquait aussi aux registres publiés. **Règle** : un contrôle qui se dit complet compare le nombre contrôlé au nombre total, et un plafond ne se partage pas entre deux usages. Corrigé dans `outils/veilleControleSas.js`, gardé par `tests/veilleControleSas.test.js`.
 
+## Comprendre le cadre et les chiffres : « Retour » vidait toute la recherche (constaté à l’écran et corrigé le 2026-12-08)
+
+- **Symptômes** : dans « Affiner ma recherche », chaque « Retour » vidait le texte, les réponses collées, les sujets cochés et les précisions ; même chose pour les deux « autres questions » des chiffres.
+- **Cause** : les écrans étaient redessinés vides, et « Préparer ma recherche » repartait d’une recherche neuve.
+- **Correction** : tout est gardé en mémoire de page (jamais enregistré) et remis à l’écran ; « Votre réponse est déjà là » permet de continuer ; seul « Nouvelle recherche » efface.
+
+## CV sans assistant et Candidature express : corrections effacées, ou plus de « Continuer » (constaté à la lecture du code et corrigé le 2026-12-08)
+
+- **Symptômes** : dans le CV sans assistant, revenir changer le classement effaçait sans un mot tout ce qui avait été corrigé dans les fiches ; repasser vers « Vos documents » effaçait les corrections faites là-bas. Dans Candidature express, revenir après la réponse ne proposait plus aucun « Continuer ».
+- **Cause** : les fiches et le CV étaient reconstruits à zéro à chaque passage ; la page ne regardait pas si une réponse était déjà là.
+- **Correction** : les corrections sont reportées sur les nouvelles fiches ; le CV n’est réécrit que s’il n’a pas été corrigé, sinon la personne choisit ; Candidature express dit que la réponse est là.
+- **Règle** : reconstruire un écran à partir de sa source ne doit jamais écraser ce que la personne a tapé ensuite.
+
+## À partir de mon récit : bloqué à « Assistant », et des changements ignorés sans le dire (constaté à la lecture du code et corrigé le 2026-12-08)
+
+- **Symptômes** : revenue à l’étape « Assistant » après la réponse, la personne n’avait aucun « Continuer ». Une nouvelle réponse effaçait les expériences validées et les réponses aux questions. Après l’étape « Compétences », une formulation ou une réponse changée en revenant en arrière n’était jamais reportée dans le CV, sans aucun message.
+- **Cause** : la page ne regardait pas si une réponse était déjà là ; le report dans le dossier ne se faisait qu’une seule fois, pour éviter les doublons.
+- **Correction** : la page dit que la réponse est là et propose « Continuer » ; ce qui serait perdu est demandé avant ; le dossier suit les changements sans doublon, en gardant ce que la personne a saisi elle-même.
+- **Règle** : un garde-fou contre les doublons ne doit jamais ignorer en silence ce que la personne corrige.
+
+## Découvrir mes compétences : une nouvelle réponse effaçait la relecture (constaté à la lecture du code et corrigé le 2026-12-08)
+
+- **Symptômes** : une personne qui revenait à l’étape « Assistant » retrouvait la page des assistants comme si rien n’avait été fait. Si elle recollait une réponse, ses lignes gardées ou retirées, ses phrases écrites avec ses mots et ses réponses aux questions étaient effacées sans un mot. Une réponse collée mais pas encore validée disparaissait en changeant d’étape.
+- **Cause** : la nouvelle réponse remplaçait toute la liste, et la page ne regardait pas si une réponse était déjà là.
+- **Correction** : la page dit que la réponse est là ; les lignes qui reviennent avec le même nom gardent le travail fait ; si quelque chose serait perdu, la personne choisit ; la réponse collée est remise dans la fenêtre.
+- **Règle** : jamais remplacer sans accord ce que la personne a fait.
+
+## Comparer mes pistes : des pistes et des réponses disparaissaient ou restaient ignorées (constaté à la lecture du code et corrigé le 2026-12-08)
+
+- **Symptômes** : « Coller une autre réponse » effaçait l’ancienne avant l’arrivée de la nouvelle. La lecture du récit par l’assistant effaçait les pistes mises de côté depuis les fiches métiers. Une piste nommée après être revenu au premier écran n’était pas prise en compte. « + Ajouter une piste » avec trois pistes en créait une quatrième invisible. Après une nouvelle recherche, les chiffres de l’ancienne restaient placés sur les échelles.
+- **Cause** : la liste des pistes était construite une seule fois, en remplaçant ce qui était là ; la réponse était vidée au moment de redemander.
+- **Correction** : la liste est complétée, jamais remplacée ; au-delà de trois, les pistes sont mises de côté (cases à cocher au premier écran) ; l’ancienne réponse reste jusqu’à la suivante ; les chiffres dérivés sont retirés quand la recherche change.
+- **Règle** : ce qu’une personne a ajouté à une liste ne disparaît que si elle le retire elle-même.
+
 ## Un regard extérieur : revenir en arrière effaçait les réponses aux questions (constaté à la lecture du code et corrigé le 2026-12-07)
 
 - **Symptômes** : « Retour » puis « Oui, répondre à quelques questions » (ou « Continuer » après les catégories) vidait toutes les réponses déjà écrites. Quitter le déroulé perdait tout, y compris une réponse déjà collée et pas encore enregistrée.
@@ -312,3 +346,6 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 
 ## Outil de veille : « rien n’a été enregistré » pendant qu’une autre conversation travaille dans le projet (constaté le 2026-12-06)
 **Symptôme** : un enregistrement du test des adresses refusé, alors que les mêmes décisions passent sur une copie propre. **Cause la plus probable (non prouvée)** : l’outil lance tous les tests sur le dossier entier ; des fichiers à moitié modifiés par une autre session les font échouer. **Fait** : le message le dit désormais et garde les choix à l’écran.
+
+## Comprendre le cadre et Nouveautés : « 1 janv. 2027 » au lieu de « 1er janv. 2027 » (constaté à l’écran et corrigé le 2026-12-08)
+**Symptôme** : le premier jour du mois s’affichait « 1 » sur les cartes de changements et de fiches. **Cause** : une fonction de date à part, sans la règle du « 1er » déjà appliquée ailleurs. **Règle** : toute mise en forme d’une date écrit « 1er » pour le premier du mois, avec un essai sur ce jour-là.

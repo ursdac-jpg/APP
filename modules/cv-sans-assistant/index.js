@@ -22,12 +22,14 @@ var _csaEtat = null;
 var _csaSession = 1;
 
 function csaVoieEngagee() { return !!(_csaEtat && _csaEtat.engage); }
-function csaDesengager() {
+function csaDesengager(autreVoie) {
   if (_csaEtat) { _csaEtat.engage = false; }
+  if (autreVoie && typeof dossier !== 'undefined' && dossier) { delete dossier.csaRepere; }   // une autre voie écrit son propre CV
   if (typeof dossier !== 'undefined' && dossier) { dossier.modeFidele = false; }   // le mode fidele n'appartient qu'a cette voie
 }
 function csaReinitialiser() {
   _csaEtat = null; _csaSession++;
+  _csaOublierEtapes();
   if (typeof dossier !== 'undefined' && dossier) { dossier.modeFidele = false; }
 }
 
@@ -56,6 +58,25 @@ function _csaSignature() {
 }
 
 /* ---------- Navigation ---------- */
+function _csaOublierEtapes() { if (typeof _barreEtapesMaxAtteint !== 'undefined') { _barreEtapesMaxAtteint.delete(CSA_NAV_ETAPES); } }
+// Étapes cliquables (consigne 725) : rien n'est effacé en passant de l'une à l'autre.
+function csaRouteEtape(i) {
+  if (!_csaEtat || !_csaEtat.blocs) { return null; }
+  if (i <= 1) { return 'js:csaRetourMaVoie()'; }
+  if (i === 2) { return "js:csaAllerEcran('classer')"; }
+  if (i === 3) { return "js:csaAllerEcran('verifier')"; }
+  return (typeof dossier !== 'undefined' && dossier && dossier.csaRepere) ? 'js:csaAllerDocuments()' : null;
+}
+function csaAllerEcran(ecran) {
+  if (!_csaEtat) { return; }
+  _csaEtat.ecran = ecran;
+  if (pageActuelle === 'cv-sans-assistant') { _csaRendre(); window.scrollTo(0, 0); } else { naviguerVers('cv-sans-assistant'); }
+}
+function csaAllerDocuments() {
+  if (!_csaEtat || !_csaEtat.blocs) { return; }
+  _csaConstruireFiches();
+  csaVersDocuments();
+}
 function csaRetourMaVoie() {
   csaDesengager();
   _prepLEMode = 'maj'; _reprendreCvActif = true; _prepLEEcran = 'depot'; _prepLEDetour = false;
@@ -190,6 +211,7 @@ function pageCvSansAssistant() {
     _csaRendre();
     return;
   }
+  _csaOublierEtapes();   // un autre CV : les étapes repartent
   app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 2) +
     '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1><p class="sousTitre"><strong>Lecture de votre CV</strong><br>Un instant, nous lisons les lignes de votre CV sur votre appareil.</p></div></div>';
   _csaPreparerTexte().then(function (r) {
@@ -208,7 +230,7 @@ function _csaRendre() {
   var alerte = _csaEtat.perdu
     ? '<div class="csa-alerte"><strong>Les lignes de votre CV n’ont pas pu être relues.</strong> Le texte arrive sur peu de lignes, ce qui rend le classement moins sûr. Pour de meilleurs résultats, retournez à « Ma voie » puis utilisez « Changer de CV » pour redéposer le fichier.</div>'
     : '';
-  app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 2) +
+  app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 2, { routeParIndex: csaRouteEtape }) +
     _htmlBandeRevoirModule('bi-pencil-square', 'csaVoirPresentation()') +
     '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1>' +
     '<p class="sousTitre"><strong>Classer les informations</strong><br>Nous avons découpé votre CV en blocs. Ce qui est sûr est déjà classé. Pour le reste, <strong>c’est vous qui choisissez</strong> : touchez la pastille d’un bloc pour changer sa rubrique. ' +
@@ -348,7 +370,10 @@ function _csaConstruireFiches() {
   if (e.fiches && e.fichesSig === sig) { return; }
   var F = csaConstruireFiches(e.blocs);
   _csaPreremplirIdentite(F);
-  e.fiches = F; e.fichesSig = sig;
+  csaPoserReperes(F);
+  // Le classement a changé : ce que la personne avait corrigé dans ses fiches reste (consigne 728).
+  e.fiches = e.fiches ? csaReprendreCorrections(e.fichesBase, e.fiches, F) : JSON.parse(JSON.stringify(F));
+  e.fichesBase = F; e.fichesSig = sig;
 }
 // Le texte relu n'a plus les coordonnées (la personne les a masquées pour l'assistant) : l'identité vient de ce que le dépôt a capté AVANT le masquage (_identiteCaptee).
 function _csaPreremplirIdentite(F) {
@@ -434,7 +459,7 @@ function _csaRendreFichesZone() {
 }
 function _csaRendreVerifier() {
   _csaConstruireFiches();
-  app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 3) +
+  app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 3, { routeParIndex: csaRouteEtape }) +
     _htmlBandeRevoirModule('bi-pencil-square', 'csaVoirPresentation()') +
     '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1>' +
     '<p class="sousTitre"><strong>Vérifier mes fiches</strong><br>Les mots sont les vôtres, rien n’est reformulé. Les cases marquées <span class="csa-devine">à vérifier</span> ont été lues d’après leur place dans votre CV : corrigez-les si besoin.</p></div>' +
@@ -512,7 +537,32 @@ function cvReglagesToutApparait(reglagesAvant, dossierSource) {
 }
 
 /* ---------- Vers « Vos documents » : écriture dans la fiche du CV (même moteur que l'import), puis la page habituelle, sans assistant ---------- */
+function _csaEmpreinteContenu() {
+  var d = dossier;
+  return retourReponseEmpreinte([d.identite, d.experiences, d.formations, d.competences, d.certifications, d.langues, d.loisirs, d.engagements, d.logiciels, d.informationsNonClassees, d.permis, d.ia]
+    .map(function (x) { return JSON.stringify(x === undefined ? null : x); }));
+}
+function _csaMontrerDocuments() {
+  dossier.modeCreation = 'maj'; dossier.dernierDocumentPrepare = 'cv'; dossier.modeFidele = true;
+  naviguerVers('resultats');
+}
+// Repasser vers « Vos documents » n'efface jamais une correction faite là-bas sans le demander (consigne 728).
 function csaVersDocuments() {
+  var e = _csaEtat;
+  if (!e || !e.fiches) { return; }
+  var quoi = csaDecisionEcriture(dossier.csaRepere, retourReponseEmpreinte([JSON.stringify(e.fiches)]), _csaEmpreinteContenu());
+  if (quoi === 'garder') { _csaMontrerDocuments(); return; }
+  if (quoi === 'demander' && typeof confirmerAction === 'function') {
+    confirmerAction('Garder vos corrections ?', 'Vous avez corrigé votre CV sur « Vos documents », puis modifié vos fiches. Que voulez-vous garder ?',
+      'Reprendre mes fiches', 'btn-outline-secondary', _csaEcrireFiches, 'Garder mes corrections', function () {
+        dossier.csaRepere.fiches = retourReponseEmpreinte([JSON.stringify(e.fiches)]);   // réponse donnée : pas de nouvelle question tant que rien ne change
+        _csaMontrerDocuments();
+      }, 'btn-primary');
+    return;
+  }
+  _csaEcrireFiches();
+}
+function _csaEcrireFiches() {
   var e = _csaEtat;
   if (!e || !e.fiches) { return; }
   var erreur = document.getElementById('csaErreur');
@@ -540,4 +590,6 @@ function csaVersDocuments() {
   }
   if (typeof trackEvenement === 'function') { trackEvenement('csa_vers_documents'); }
   naviguerVers('resultats');
+  // Noté après l'affichage : ce que la page ajoute d'elle-même ne compte pas comme une correction.
+  dossier.csaRepere = { fiches: retourReponseEmpreinte([JSON.stringify(e.fiches)]), dossier: _csaEmpreinteContenu() };
 }

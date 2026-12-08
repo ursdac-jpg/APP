@@ -536,7 +536,7 @@ function _lexiqueRenduAccueilThemeCartes() {
     return '<button type="button" class="lexique-accueil-carte" data-lexique-collection="' + echapperAttribut(c.id) + '">' +
       '<span class="lexique-accueil-carte-ico" aria-hidden="true">' + c.icone + '</span>' +
       '<span class="lexique-accueil-carte-txt">' +
-        '<span class="lexique-accueil-carte-nom">' + echapperAttribut(c.titre) + '</span>' +
+        '<span class="lexique-accueil-carte-nom">' + (c.titreTel ? '<span class="nom-tel">' + echapperAttribut(c.titreTel) + '</span><span class="nom-large">' + echapperAttribut(c.titre) + '</span>' : echapperAttribut(c.titre)) + '</span>' +
         '<span class="lexique-accueil-carte-nb">' + (c.fichesOrdonnees || []).length + ' fiches</span>' +
       '</span></button>';
   }).join('');

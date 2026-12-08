@@ -3235,7 +3235,8 @@ function appliquerVerrouBlocs(regles) {
     if (!r.actif && corps) {
       var p = document.createElement('p');
       p.className = 'bloc-verrou-message';
-      p.innerHTML = '\uD83D\uDD12 ' + htmlPastillesPoints(r.message || 'Déposez et validez d’abord votre CV (point 1).');
+      // Téléphone (consigne 739) : « ce point s'active ensuite » n'apporte rien de plus que le cadenas et la demande.
+      p.innerHTML = '\uD83D\uDD12 ' + htmlPastillesPoints(r.message || 'Déposez et validez d’abord votre CV (point 1).').replace(/( : ce point s’active ensuite)\./, '<span class="nom-large">$1</span>.').replace(/\.( Ce point s’active ensuite\.)/, '.<span class="nom-large">$1</span>');
       bloc.insertBefore(p, corps);
     }
   });
@@ -5542,7 +5543,7 @@ function _appuisMotsOuvert() {
 function _appuisLibelleBoutonMots(etats) {
   var ouvert = _appuisMotsOuvert();
   if (etats.valide) { return '&#10003; Texte bien validé (cliquez pour ' + (ouvert ? 'fermer' : 'le relire') + ')'; }
-  return ouvert ? '&#10006; Fermer ce texte' : '&#9998; Écrire ou dicter mon texte';
+  return ouvert ? '&#10006; Fermer ce texte' : '&#9998; Écrire ou dicter<span class="nom-large"> mon texte</span>';
 }
 
 function _coLettreHtmlAppuis(options) {
@@ -6309,7 +6310,7 @@ function _reprendreCvRecommencer() {
 function _reprendreCvChoisirVoie(voie) {
   _reprendreCvActif = false;
   _reprendreCvDepuis = true;
-  if (voie !== 'sans' && typeof csaDesengager === 'function') { csaDesengager(); }   // une autre voie : « Continuer » ne rouvre pas la voie 3
+  if (voie !== 'sans' && typeof csaDesengager === 'function') { csaDesengager(true); }   // une autre voie : « Continuer » ne rouvre pas la voie 3
   if (typeof cmaDesengager === 'function') { cmaDesengager(); }   // idem pour « Directement aux modèles de CV » (modules/cv-mon-assistant)
   if (voie === 'maj') {
     _prepLEMode = 'maj'; _prepLEEcran = 'depot';   // Lot 4a : les cartes d'objectif d'abord, le premier passage chez l'assistant ensuite
@@ -10569,7 +10570,7 @@ function _prepaEntretienRendreSynthese() {
   app.innerHTML = '<div class="page-catalogue-contenu prepa-entretien-parcours">' + html + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', 'prepa-entretien-choix-assistant', 'Continuer &#8594;', {
       onclickPrecedent: '_prepaEntretienRetourDepuisSynthese()', onclickSuivant: '_prepaEntretienEntrerChoixAssistant()', idSuivant: 'btnPrepaSyntheseVersAssistant',
-      suivantDesactive: lettreAReleire, suivantDesactiveMessage: 'Relisez d’abord votre lettre de motivation (bouton « Ouvrir la relecture »).'
+      suivantDesactive: lettreAReleire, suivantDesactiveMessage: 'Relisez d’abord votre lettre<span class="nom-large"> de motivation (bouton « Ouvrir la relecture »)</span>.'
     }) + '</div>';
   _prepaEntretienBrancherBandePresentation();
   _prepaEntretienBrancherLettre(_prepaEntretienRendreSynthese);
@@ -12016,7 +12017,7 @@ function pageIntroAts() {
         '<li>Il ne vous aide pas à tromper un logiciel de tri : s’il repère du texte caché, il vous le déconseille et vous explique pourquoi.</li>' +
         '<li>Il ne vous reproche jamais d’avoir masqué vos coordonnées : l’analyse se fait sur un CV anonymisé, c’est normal.</li>' +
         '</ul>' +
-        '<p class="mb-0" style="margin-top:.5rem;"><button type="button" class="btn btn-outline-secondary btn-sm" onclick="if(typeof _atsOuvrirFenetreFaq===\'function\'){_atsOuvrirFenetreFaq();}">&#8505;&#65039; Comprendre les logiciels de tri (ATS)</button></p>') +
+        '<p class="mb-0" style="margin-top:.5rem;"><button type="button" class="btn btn-outline-secondary btn-sm" onclick="if(typeof _atsOuvrirFenetreFaq===\'function\'){_atsOuvrirFenetreFaq();}">&#8505;&#65039; <span class="nom-tel">Les logiciels de tri (ATS)</span><span class="nom-large">Comprendre les logiciels de tri (ATS)</span></button></p>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Repérer les mots-clés à ajouter ou à reformuler dans votre CV, en partant de ce que vous savez déjà faire.</li>' +

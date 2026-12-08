@@ -20,9 +20,9 @@ var AUTONOMIE_MOTS_LUS = { 1: 'pas à pas', 2: 'des choix à faire', 3: 'vous me
 // Légende des repères (consigne 678, textes de la maquette docs/MAQUETTE_LEGENDE_REPERES_2026-12-01.html, à valider par Denis) : UNE SEULE source, lue par l'Introduction et par la légende de bas de page.
 var LEGENDE_REPERES = {
   titre: 'Comment lire ces deux repères',
-  tempsIntro: 'Une idée de la durée, sans aucune minute annoncée : vous avancez à votre façon, et vous pouvez vous arrêter et reprendre.',
-  temps: { 1: 'Une séance courte suffit pour aller au bout.', 2: 'Prévoyez une séance plus longue, ou deux courtes.', 3: 'Prenez le temps qu’il faut, en plusieurs fois si vous voulez : rien n’est chronométré.' },
-  autonomieIntro: 'Ce que ce chemin vous demande, jamais ce que vous valez : aucun niveau n’est meilleur qu’un autre.',
+  tempsIntro: '<span class="nom-large">Une idée de la durée, sans aucune minute annoncée : vous avancez à votre façon, et vous</span><span class="nom-tel">Vous</span> pouvez vous arrêter et reprendre.',
+  temps: { 1: 'Une séance courte suffit pour aller au bout.', 2: 'Prévoyez une séance plus longue, ou deux courtes.', 3: 'Prenez le temps qu’il faut, en plusieurs fois si vous voulez<span class="nom-large"> : rien n’est chronométré</span>.' },
+  autonomieIntro: '<span class="nom-large">Ce que ce chemin vous demande, jamais ce que vous valez : a</span><span class="nom-tel">A</span>ucun niveau n’est meilleur qu’un autre.',
   autonomie: { 1: 'L’application vous guide d’écran en écran : vous suivez.', 2: 'Vous choisissez, et vous écrivez quelques lignes sur vous.', 3: 'Vous formulez vous-même, ou vous utilisez votre assistant en ligne sans que l’application vous guide.' }
 };
 

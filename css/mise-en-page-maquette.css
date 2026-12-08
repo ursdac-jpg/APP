@@ -1376,3 +1376,11 @@
 .mep-mq .champ-comp-plus { grid-column: 1 / -1; margin-top: .35rem; }
 .mep-mq .champ-comp-plus .miss-liste { margin-left: 0; }
 .mep-mq .conseil-missions.ok { color: var(--text-strong); }
+
+/* Téléphone (consignes 737 et 739) : le nom de l'allure seul, sur une ligne (la mention en dessous n'apporte rien d'indispensable) ; « Standard » et « Personnaliser » restent côte à côte. */
+@media (max-width: 480px) {
+  .mep-mq .seg-allure button { padding-left: .25rem; padding-right: .25rem; }
+  .mep-mq .seg-allure button small { display: none; }
+  .mep-mq .radio-gros > button { flex: 1 1 0; min-width: 0; padding-left: .4rem; padding-right: .4rem; }
+  .mep-mq #btnMepDe small, .mep-mq #btnMepDe > span:not(.emo):not(.m-ico) > span:not(.nom-large) { display: none; }
+}

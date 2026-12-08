@@ -59,7 +59,9 @@ function _mesCompRouteEtape(j) {
   var etat = mesCompOuvrir();
   for (var k = 0; k < j; k++) {
     var def = _mesCompPages[MESCOMP_ECRANS[k]];
-    if (def && typeof def.peutContinuer === 'function' && !def.peutContinuer(etat)) { return null; }
+    // `franchie` : l'étape est remplie, même si une nouvelle demande est en cours dessus (consigne 728).
+    var remplie = def && (def.franchie || def.peutContinuer);
+    if (typeof remplie === 'function' && !remplie(etat)) { return null; }
   }
   return MESCOMP_ECRANS[j] ? "js:mesCompAllerEtape('" + MESCOMP_ECRANS[j] + "')" : null;
 }
@@ -121,6 +123,7 @@ function mesCompReinitialiser() {
   _mesCompSecondEnCours = false;
   _mesCompNoteRetour = '';
   _mesCompSousOuverts = {};
+  if (typeof _mesCompOublierRetour === 'function') { _mesCompOublierRetour(); }
   if (typeof clearInterval === 'function' && typeof _intervalleDecompteIA !== 'undefined') { clearInterval(_intervalleDecompteIA); }
   if (typeof _barreEtapesMaxAtteint !== 'undefined' && _barreEtapesMaxAtteint && typeof _barreEtapesMaxAtteint.delete === 'function') {
     _barreEtapesMaxAtteint.delete(MESCOMP_NAV_ETAPES);
@@ -140,6 +143,7 @@ function mesCompRestaurerEtatDepuisSauvegarde(brut) {
   _mesCompSessionHistorique++;
   _mesCompDetourPresentation = false;
   _mesCompSecondEnCours = false;
+  if (typeof _mesCompOublierRetour === 'function') { _mesCompOublierRetour(); }
   if (!brut) { _mesCompEtat = null; return; }
   _mesCompEtat = mesCompNormaliserEtat(brut);
 }
@@ -187,7 +191,8 @@ function mesCompRendrePage() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu un-cv-plusieurs-metiers-parcours mes-competences-parcours">' +
-    barreEtapesModule(MESCOMP_NAV_ETAPES, i, { routeParIndex: _mesCompRouteEtape }) +
+    barreEtapesModule(MESCOMP_NAV_ETAPES, i, { routeParIndex: _mesCompRouteEtape,
+      aRevoir: function (j) { return j === 1 && typeof _mesCompSituation === 'function' && _mesCompSituation(etat) === 'perimee'; } }) +
     htmlBandeRepriseModule(boutonRevoir, encart) +
     htmlTitreEtapeModule('bi-compass', 'Découvrir mes compétences', titre) +
     '<div id="contenuPageMesComp">' + corps + '</div>' +

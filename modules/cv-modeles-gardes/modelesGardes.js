@@ -413,7 +413,7 @@ function _mgHtmlActionsChoix(active) {
   return '<div class="mg-actions" style="margin-top:.7rem;"><p class="mb-2"><strong>Modèle ' + n + ' : ' + _mgEsc(_mgLibelle(active)) + '</strong> <span class="small" style="color:var(--text-muted);">(votre texte, tel qu’il sera enregistré)</span></p>' +
     '<div class="d-flex flex-wrap gap-2 mb-2">' +
     '<button type="button" class="btn btn-outline-primary" id="btnMgRemodeler"><i class="bi bi-sliders" aria-hidden="true"></i> Remodeler ce modèle</button>' +
-    '<button type="button" class="btn btn-primary" id="btnMgExporter" data-barre-bas="1" data-barre-bas-libelle="Garder celui-ci et exporter &#8594;"' + (_mgRenduEnCours ? ' disabled data-barre-bas-message="Un instant : vos modèles se préparent."' : '') + '>Garder celui-ci et exporter &#8594;</button></div>' +
+    '<button type="button" class="btn btn-primary" id="btnMgExporter" data-barre-bas="1" data-barre-bas-libelle="<span class=&quot;nom-large&quot;>Garder celui-ci et exporter</span><span class=&quot;nom-tel&quot;>Exporter celui-ci</span> &#8594;"' + (_mgRenduEnCours ? ' disabled data-barre-bas-message="Un instant : vos modèles se préparent."' : '') + '><span class="nom-large">Garder celui-ci et exporter</span><span class="nom-tel">Exporter celui-ci</span> &#8594;</button></div>' +
     '<p class="small mb-0" style="color:var(--text-muted);">Cliquez sur le CV pour le voir très grand (sans pouvoir le modifier). Pour le modifier : « Remodeler ce modèle ».</p></div>';
 }
 

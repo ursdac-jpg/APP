@@ -9,6 +9,15 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-08', origine: 'nous', titre: 'Sur téléphone : le bas de l’écran et les vidéos prenaient trop de place',
+    signale: 'Sur téléphone, la barre du bas laissait un large fond autour de ses boutons, et chaque vidéo occupait un grand bloc.',
+    corrige: 'La barre est plus fine, les vidéos tiennent en une petite ligne et les noms des thèmes du Lexique aussi. Sur ordinateur, rien ne change.' },
+  { date: '2026-12-08', origine: 'nous', titre: 'Sur téléphone : des messages plus longs que nécessaire',
+    signale: 'Sur téléphone, des phrases se terminaient par un complément qui n’apportait rien, et quelques boutons restaient sur deux lignes.',
+    corrige: 'Ces messages sont raccourcis et ces boutons tiennent sur une ligne. Sur ordinateur, rien ne change.' },
+  { date: '2026-12-07', origine: 'nous', titre: 'Sur téléphone : des boutons trop épais prenaient la place de la lecture',
+    signale: 'Sur téléphone, de nombreux noms de boutons passaient sur deux ou trois lignes, en particulier dans la barre du bas qui reste toujours à l’écran.',
+    corrige: 'La barre du bas utilise toute la largeur, les noms longs sont raccourcis sur téléphone et les boutons tiennent sur une ligne, deux au plus pour quelques textes longs. Sur ordinateur, rien ne change.' },
   { date: '2026-12-07', origine: 'nous', titre: 'Sur téléphone : des boutons passaient l’un sous l’autre',
     signale: 'Sur certains téléphones, dans le message « Envie de lire plus confortablement ? » et dans le module qui apprend à écrire ses demandes à l’assistant, un bouton se retrouvait seul sur la ligne du dessous.',
     corrige: 'Les boutons d’un même choix restent maintenant côte à côte.' },

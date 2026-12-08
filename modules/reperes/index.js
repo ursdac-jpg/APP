@@ -1266,9 +1266,9 @@ function _reperesRenduFiltre() {
       '</div>'
     : '';
   return _reperesRenduEnteteRapports() + barreRecherche + '<div class="reperes-filtre">' +
-    '<button type="button" class="' + (_reperesFiltreActuel === 'non-analyses' ? 'is-active' : '') + '" data-repere-filtre="non-analyses">⏳ Non analysés</button>' +
-    '<button type="button" class="' + (_reperesFiltreActuel === 'analyses' ? 'is-active' : '') + '" data-repere-filtre="analyses">🔭 Déjà analysés</button>' +
-    '<button type="button" class="' + (_reperesFiltreActuel === 'deuxieme-regard' ? 'is-active' : '') + '" data-repere-filtre="deuxieme-regard">🔬 Deuxième Regard</button>' +
+    '<button type="button" class="' + (_reperesFiltreActuel === 'non-analyses' ? 'is-active' : '') + '" data-repere-filtre="non-analyses"><span class="nom-large">⏳ </span>Non analysés</button>' +
+    '<button type="button" class="' + (_reperesFiltreActuel === 'analyses' ? 'is-active' : '') + '" data-repere-filtre="analyses"><span class="nom-large">🔭 </span>Déjà analysés</button>' +
+    '<button type="button" class="' + (_reperesFiltreActuel === 'deuxieme-regard' ? 'is-active' : '') + '" data-repere-filtre="deuxieme-regard"><span class="nom-large">🔬 </span>Deuxième Regard</button>' +
     '</div>' +
     (explication ? '<p class="reperes-filtre-explication">' + explication + '</p>' : '') +
     (_reperesFiltreActuel === 'deuxieme-regard' && typeof htmlVideoGeste === 'function' ? htmlVideoGeste('deuxieme-regard') : '') +

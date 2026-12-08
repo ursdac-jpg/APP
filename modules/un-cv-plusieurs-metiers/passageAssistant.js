@@ -118,8 +118,9 @@ function ucpmPassageCabler(etat, cle, config) {
   if (config.dejaRecu && typeof brancherRetourReponse === 'function') {
     brancherRetourReponse({ garder: function () { ucpmPassageReinitialiser(etat, cle); config.dejaRecu.garder(); } });
   }
-  if (vue === 'coller') { _ucpmPassageCablerColler(etat, cle, config); return; }
+  if (vue === 'coller') { return _ucpmPassageCablerColler(etat, cle, config); }   // la fenêtre de collage, pour y remettre une réponse gardée
   _ucpmPassageCablerChoix(etat, cle, config);
+  return null;
 }
 
 // ---------- Vue 'choix' ----------

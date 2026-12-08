@@ -119,7 +119,7 @@ function buiaRendreFonctionne() {
     (c.etape === 0 && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['buia', 'fonctionne']) : '') +
     // Le film du chemin, sur sa première page de travail : il n'apparaît qu'après le choix du chemin (consigne 691).
     (c.etape === 0 && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-fonctionne') : '') +
-    (typeof barreEtapesModule === 'function' ? barreEtapesModule(buiaC4Etapes(), c.etape) : '') +
+    (typeof barreEtapesModule === 'function' ? barreEtapesModule(buiaC4Etapes(), c.etape, { routeParIndex: function (i) { return 'js:buiaC4Aller(' + i + ')'; } }) : '') +
     '<div id="buiaC4Niveaux">' + _buiaC4HtmlNiveaux() + '</div>' +
     '<div id="buiaC4Corps">' + _buiaC4HtmlEcran() + '</div>' +
     (c.etape === 0 && typeof htmlLegendePage === 'function' ? htmlLegendePage(['buia', 'fonctionne']) : '') + '</div>' +

@@ -89,6 +89,9 @@ function comparerDateCourte(iso) {
 function comparerFabriquerPiste(nom, opts) {
   opts = opts || {};
   _comparerPisteSeq += 1;
+  // Jamais un identifiant déjà porté par une piste (session reprise, listes réunies).
+  var pris = comparerSacPistes().map(function (x) { return x.id; });
+  while (pris.indexOf('p' + _comparerPisteSeq) !== -1) { _comparerPisteSeq += 1; }
   return {
     id: 'p' + _comparerPisteSeq,
     nom: String(nom || '').trim(),
@@ -724,7 +727,11 @@ var _dernierEcranComparerRendu = null;   // pour ouvrir un nouvel ecran en haut 
 // le "Retour" revenait a l'ecran de travail -> les deux se pointaient l'un
 // l'autre, plus aucun moyen de reculer jusqu'a l'accueil.
 // Actions de la barre du bas commune, posees a chaque rendu d'ecran par ouvrirComparerPistes() (elles connaissent l'etat de la session).
-var _comparerActionsBarre = { retour: null, continuer: null };
+var _comparerActionsBarre = { retour: null, continuer: null, etape: null };
+// Clic sur une étape de la barre du haut (consigne 725).
+function comparerAllerEtape(i) {
+  if (typeof _comparerActionsBarre.etape === 'function') { _comparerActionsBarre.etape(i); }
+}
 function comparerBarreRetour() {
   if (typeof _comparerActionsBarre.retour === 'function') { _comparerActionsBarre.retour(); } else { comparerRetour(); }
 }
@@ -807,6 +814,9 @@ function comparerPistesRestaurerEtatDepuisSauvegarde(snap) {
     _comparerEtat = snap;
     _comparerEtat.pistes = _comparerEtat.pistes || [];
     _comparerEtat.pistesReserve = _comparerEtat.pistesReserve || [];
+    if (_comparerEtat._pistesConstruites && !_comparerEtat.nommeesVues) {
+      _comparerEtat.nommeesVues = (_comparerEtat.pistesNommees || []).map(function (n) { return { nom: String(n.nom || '').trim(), attrait: n.attrait || '' }; });
+    }
     _comparerRenduEcran = null; // le rendu en cours (s'il existe) est perime
   } else {
     _comparerEtat = null;
@@ -1181,34 +1191,30 @@ function ouvrirComparerPistes() {
   // UNE fois (etat._pistesConstruites) ; ensuite la personne edite
   // directement etat.pistes (renomme, re-etiquette, ajoute, retire), on ne
   // reconstruit plus. Passer force=true apres une nouvelle detection.
+  // Consigne 728 : les pistes deja la (panier, corrections de la personne) restent ; seules les pistes manquantes s'ajoutent.
   function ecran0bisConstruirePistes(force) {
     if (etat._pistesConstruites && !force) { return; }
     etat._pistesConstruites = true;
     var norm = (typeof normaliserTexte === 'function')
       ? normaliserTexte
       : function (s) { return String(s).toLowerCase().trim(); };
-    var ancien = {};
-    etat.pistes.forEach(function (p) { ancien[norm(p.nom)] = p; });
-
-    var sortie = [];
+    var sortie = etat.pistes.filter(function (p) { return (p.nom || '').trim(); });
     var vus = {};
+    sortie.forEach(function (p) { vus[norm(p.nom)] = p; });
+    (etat.pistesReserve || []).forEach(function (p) { vus[norm(p.nom)] = p; });
     function ajouter(nom, source, etiquette, extrait) {
       nom = String(nom || '').trim();
       if (!nom) { return; }
       var cle = norm(nom);
-      if (vus[cle]) { return; }
-      vus[cle] = true;
-      var precedent = ancien[cle];
-      sortie.push({
-        id: (precedent && precedent.id) || ('p' + (sortie.length + 1)),
-        nom: nom,
-        source: source,
-        etiquette: (precedent && precedent.etiquette) || etiquette || null,
-        extrait: (precedent && precedent.extrait) || extrait || '',
-        couleur: (precedent && precedent.couleur) || COMPARER_PALETTE[sortie.length % COMPARER_PALETTE.length],
-        ajoutLe: (precedent && precedent.ajoutLe) || comparerAujourdhui(),
-        etudieLe: (precedent && precedent.etudieLe) || null
-      });
+      var presente = vus[cle];
+      if (presente) {
+        if (!presente.etiquette && etiquette) { presente.etiquette = etiquette; }
+        if (!presente.extrait && extrait) { presente.extrait = extrait; presente.source = source; }
+        return;
+      }
+      var piste = comparerFabriquerPiste(nom, { source: source, etiquette: etiquette, extrait: extrait, couleur: COMPARER_PALETTE[sortie.length % COMPARER_PALETTE.length] });
+      vus[cle] = piste;
+      sortie.push(piste);
     }
 
     etat.pistesNommees.forEach(function (p) {
@@ -1218,6 +1224,45 @@ function ouvrirComparerPistes() {
       etat._detectionPistes.forEach(function (p) { ajouter(p.nom, 'recit', p.etiquette, p.extrait); });
     }
     etat.pistes = sortie;
+    ecran0RangerEnTrop();
+    ecran0NoterNommees();
+  }
+
+  // Trois pistes regardées ensemble : les autres restent « de côté », à cocher au premier écran (jamais effacées, jamais cachées).
+  function ecran0RangerEnTrop() {
+    if (etat.pistes.length <= _COMPARER_ANALYSE_MAX) { return; }
+    etat.pistesReserve = etat.pistes.slice(_COMPARER_ANALYSE_MAX).concat(etat.pistesReserve || []);
+    etat.pistes = etat.pistes.slice(0, _COMPARER_ANALYSE_MAX);
+  }
+
+  function ecran0NoterNommees() {
+    etat.nommeesVues = etat.pistesNommees.map(function (n) { return { nom: String(n.nom || '').trim(), attrait: n.attrait || '' }; });
+  }
+
+  // La personne est revenue sur « Je nomme mes pistes » : ce qu'elle a ajouté, renommé ou effacé est reporté sur les pistes.
+  function ecran0ReporterNommees() {
+    if (!etat._pistesConstruites) { return; }
+    var vues = etat.nommeesVues || [];
+    etat.pistesNommees.forEach(function (n, i) {
+      var avant = vues[i] || { nom: '', attrait: '' };
+      var nom = String(n.nom || '').trim();
+      var cible = avant.nom ? etat.pistes.filter(function (p) { return _comparerNormNom(p.nom) === _comparerNormNom(avant.nom); })[0] : null;
+      if (nom !== avant.nom) {
+        if (cible && (!nom || (comparerPanierContient(nom) && _comparerNormNom(nom) !== _comparerNormNom(avant.nom)))) {
+          etat.pistes = etat.pistes.filter(function (p) { return p !== cible; });
+        } else if (cible) {
+          cible.nom = nom;
+          cible.extrait = n.attrait || cible.extrait;
+        } else if (nom && !comparerPanierContient(nom)) {
+          etat.pistes.push(comparerFabriquerPiste(nom, { source: 'nommee', extrait: n.attrait || '', couleur: COMPARER_PALETTE[etat.pistes.length % COMPARER_PALETTE.length] }));
+        }
+      } else if (cible && (n.attrait || '') !== avant.attrait) {
+        cible.extrait = n.attrait || '';
+        cible.source = 'nommee';
+      }
+    });
+    ecran0RangerEnTrop();
+    ecran0NoterNommees();
   }
 
   function ecran0bisPistesAffichees() {
@@ -1317,6 +1362,10 @@ function ouvrirComparerPistes() {
         '</div>';
     }
 
+    if (envoiIANouvelle('detection')) {
+      return '<div class="bilan-preparer">' + envoiIAHTMLNouvelle('detection') + '</div>';
+    }
+
     // Etape "etiquettes" : la liste des pistes comprises.
     ecran0bisConstruirePistes();
     var pistes = ecran0bisPistesAffichees();
@@ -1345,10 +1394,12 @@ function ouvrirComparerPistes() {
         '</div>';
     }).join('');
 
+    var situationDetection = envoiIASituation('detection');
     return '<div class="bilan-preparer">' +
+      htmlRetourReponseResultat(situationDetection) +
       '<p class="text-muted small" style="margin-bottom:1rem;">Un assistant a lu ce que vous avez dit et propose des pistes, chacune avec une <strong>étiquette</strong>. Corrigez d’un clic si c’est faux, changez un nom, choisissez une couleur.</p>' +
       listeHTML +
-      (etat.pistes.length < 4
+      (etat.pistes.length < _COMPARER_ANALYSE_MAX
         ? '<button type="button" class="btn btn-outline-secondary btn-sm" data-cp-ajouter-piste>+ Ajouter une piste</button>'
         : '') +
       '<div class="cp-piste">' +
@@ -1361,6 +1412,7 @@ function ouvrirComparerPistes() {
         : '') +
       ecran0bisBoiteCommentOnRegarde() +
       ecran0bisBlocBHTML() +
+      (situationDetection === 'la' ? htmlBoutonNouvelleDemande() : '') +
       '<details class="bloc-depli mt-2"><summary><span class="preparer-titre">&#128161; Et si je n’avais aucune piste précise ?</span></summary>' +
       '<div class="bloc-depli-corps"><p style="margin:0;font-size:.87rem;">Si vous aviez surtout dit « j’ai envie de changer mais je ne sais pas vers quoi », sans piste concrète, la comparaison ne se lancerait pas. Un <strong>bilan</strong> ou un <strong>conseil en évolution professionnelle</strong> (CEP, gratuit) serait proposé d’abord, pour faire apparaître des pistes. La comparaison viendrait ensuite.</p></div></details>' +
       '</div>';
@@ -1422,6 +1474,7 @@ function ouvrirComparerPistes() {
     if (res.ceQuiNeRentrePas && !etat.ceQuiNeRentrePas) { etat.ceQuiNeRentrePas = res.ceQuiNeRentrePas; }
     etat.detectionErreur = '';
     etat.detectionFaite = true;
+    envoiIANoterRecue('detection');
     etat._pistesConstruites = false;
     ecran0bisConstruirePistes(true);
     afficherEcran(1);
@@ -1602,7 +1655,15 @@ function ouvrirComparerPistes() {
     var brut = (typeof promptsExternesCharges !== 'undefined' && promptsExternesCharges)
       ? promptsExternesCharges['comparer-collecte'] : null;
     if (!brut) { return null; }
-    var valeurs = {
+    var valeurs = ecran2Valeurs();
+    if (typeof bilanResoudrePlaceholders === 'function') {
+      return bilanResoudrePlaceholders(brut, valeurs).texte;
+    }
+    return brut.replace(/\{([A-Z_]+)\}/g, function (m, k) { return valeurs[k] != null ? valeurs[k] : m; });
+  }
+
+  function ecran2Valeurs() {
+    return {
       TERRITOIRE: ecran2TerritoireTexte(),
       PISTES: ecran2PistesTexte(),
       SITUATION: (function () {
@@ -1614,10 +1675,6 @@ function ouvrirComparerPistes() {
       HANDICAP: ecran2HandicapTexte(),
       DOCUMENTS: ecran2DocumentsTexte()
     };
-    if (typeof bilanResoudrePlaceholders === 'function') {
-      return bilanResoudrePlaceholders(brut, valeurs).texte;
-    }
-    return brut.replace(/\{([A-Z_]+)\}/g, function (m, k) { return valeurs[k] != null ? valeurs[k] : m; });
   }
 
   function ecran2PeutContinuer() {
@@ -1637,7 +1694,9 @@ function ouvrirComparerPistes() {
       blocReponse = '<div class="cp-info-encart"><strong>&#9432; Sans recherche web.</strong> Les informations stables (les fiches) et les questions à préparer sont gardées. Les informations qui changent (rémunération, financement, tension) resteront « à vérifier avec un conseiller ».</div>' +
         '<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-cp-collecte-reprendre>Finalement, coller une réponse d’assistant</button>';
     } else if (dossiers) {
+      var situationCollecte = envoiIASituation('collecte');
       blocReponse =
+        htmlRetourReponseResultat(situationCollecte) +
         '<div class="cp-info-encart' + (etat.collecteAlertes.length ? ' cp-info-alerte' : '') + '">' +
         (etat.collecteAlertes.length
           ? '<strong>&#9888;&#65039; Cette réponse n’a pas l’air fiable.</strong><ul style="margin:.3rem 0 0;">' +
@@ -1646,7 +1705,7 @@ function ouvrirComparerPistes() {
             (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('chatgpt-recherche-web') : '')
           : '<strong>&#9989; Réponse reçue</strong> pour ' + dossiers.pistes.length + ' piste(s). Vous pouvez continuer.') +
         '</div>' +
-        '<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-cp-collecte-recommencer>Coller une autre réponse</button>';
+        (situationCollecte === 'la' ? htmlBoutonNouvelleDemande() : '');
     } else {
       blocReponse = '';
     }
@@ -1656,7 +1715,7 @@ function ouvrirComparerPistes() {
     var attente = !etat.collecteSansAssistant && !dossiers;
     var intro = '<p class="text-muted small" style="margin-bottom:1rem;">L’application ne va pas chercher elle-même. Elle prépare le texte et l’envoie pour vous chez l’assistant en ligne de votre choix, qui cherche sur le web ; vous rapportez ensuite sa réponse ici.</p>';
     var confid = '<div class="cp-confid"><span>&#128274;</span><span><strong>Avant d’envoyer ce texte :</strong> il part chez l’assistant en ligne que vous choisissez, en dehors de l’application. Il ne contient pas votre nom. Restez général sur votre santé (« une contrainte physique » plutôt que le détail). Ne collez pas de documents avec des données très personnelles (numéro de sécurité sociale, avis d’imposition). Si vous joignez une photo (une offre, un programme, une fiche), vérifiez qu’elle ne montre pas votre nom, votre adresse ou votre téléphone ; sinon, masquez-les d’abord (un rectangle plein par-dessus, avec Paint ou l’application Photos).</span></div>';
-    var contenu = attente ? envoiIAHTML('collecte') : blocReponse;
+    var contenu = envoiIANouvelle('collecte') ? envoiIAHTMLNouvelle('collecte') : (attente ? envoiIAHTML('collecte') : blocReponse);
     return '<div class="bilan-preparer">' + intro + confid + contenu + '</div>';
   }
 
@@ -1671,12 +1730,54 @@ function ouvrirComparerPistes() {
   // Une session reprise avec l'ancienne phase « chez » (disquette) est reprise sur « coller ».
   function envoiIAPhase(id) { var p = (etat.envoi && etat.envoi[id]) || 'choix'; return p === 'chez' ? 'coller' : p; }
   function envoiIADefinirPhase(id, phase) { etat.envoi = etat.envoi || {}; etat.envoi[id] = phase; }
+  // ---------- Revenir après une réponse (consigne 728, brique modules/retour-reponse) ----------
+  // Une nouvelle demande garde l'ancienne réponse tant que la nouvelle n'est pas arrivée.
+  function envoiIANouvelle(id) { return !!(etat.nouvelle && etat.nouvelle[id]); }
+  function envoiIASituation(id) {
+    var cfg = envoiIAConfig(id);
+    if (!cfg.recue || !cfg.recue()) { return ''; }
+    return retourReponseSituation(true, (etat.empreintes || {})[id], cfg.empreinte());
+  }
+  function envoiIANoterRecue(id) {
+    var cfg = envoiIAConfig(id);
+    etat.empreintes = etat.empreintes || {};
+    etat.empreintes[id] = (etat.empreintesDemande && etat.empreintesDemande[id]) || cfg.empreinte();
+    if (etat.nouvelle) { delete etat.nouvelle[id]; }
+  }
+  function envoiIAQuitterNouvelle() {
+    var ids = Object.keys(etat.nouvelle || {});
+    if (!ids.length) { return; }
+    clearInterval(_intervalleDecompteIA);
+    if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
+    ids.forEach(function (id) { envoiIADefinirPhase(id, 'choix'); envoiIAConfig(id).effacerErreur(); });
+    etat.nouvelle = {};
+  }
+  function htmlBoutonNouvelleDemande() {
+    return '<p class="mt-2 mb-2"><button type="button" class="btn btn-outline-secondary btn-sm" data-retour-reponse="nouvelle">Faire une nouvelle demande</button></p>';
+  }
+  function envoiIAHTMLNouvelle(id) {
+    var cfg = envoiIAConfig(id);
+    return htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true, suite: cfg.suiteNouvelle }) + envoiIAHTML(id);
+  }
+  // Pendant le collage d'une nouvelle réponse, « Continuer » est celui de la fenêtre de collage.
+  function envoiIAAttendNouvelle(ecran) {
+    var id = ENVOI_IA_ECRANS[ecran];
+    return !!id && envoiIANouvelle(id) && envoiIAPhase(id) === 'coller';
+  }
+  // Marque « ! » sur une étape dont la réponse date d'avant une modification.
+  function envoiIAEtapeARevoir(i) {
+    var id = { 0: 'detection', 1: 'collecte', 3: 'frise', 4: 'apl' }[i];
+    return !!id && envoiIASituation(id) === 'perimee';
+  }
+
   function envoiIAConfig(id) {
     var confidPistes = 'Le texte reprend les informations déjà rassemblées sur vos pistes, sans votre nom. Rien n’est envoyé avant votre clic sur un assistant.';
     var configs = {
       collecte: {
         ecran: 2, suffixe: 'CompCollecte', web: true, track: 'collecte',
         texte: ecran2ConstruireTexte, traiter: ecran2TraiterCollage,
+        recue: function () { return !!etat.dossiersCollecte && !etat.collecteSansAssistant; },
+        empreinte: function () { var v = ecran2Valeurs(); return retourReponseEmpreinte(Object.keys(v).map(function (k) { return v[k]; })); },
         verifier: function (t) { return !comparerParserCollecte(t).erreur; },
         module: {
           libelleSuite: 'Voir mes fiches',
@@ -1689,6 +1790,7 @@ function ouvrirComparerPistes() {
         attente: function () { return !etat.collecteSansAssistant && !etat.dossiersCollecte; },
         confidentialite: 'Le texte ne contient pas votre nom. Rien n’est envoyé avant votre clic sur un assistant.',
         extraChoix: function () {
+          if (etat.dossiersCollecte) { return ''; }
           return (
           '<details class="bloc-depli" open><summary><span class="preparer-titre">Je n’ai pas d’assistant en ligne</span></summary>' +
         '<div class="bloc-depli-corps">' +
@@ -1700,6 +1802,9 @@ function ouvrirComparerPistes() {
       detection: {
         ecran: 1, suffixe: 'CompDetection', web: false, track: 'detection', video: null,
         texte: ecran0bisTextePromptDetection, traiter: ecran0bisTraiterDetection,
+        recue: function () { return !!(etat.detectionFaite && etat.detectionBrut); },
+        empreinte: function () { return retourReponseEmpreinte([etat.recit, etat.documentsTexte]); },
+        suiteNouvelle: 'La nouvelle réponse ajoutera les pistes qui manquent. Vos pistes actuelles et vos corrections restent.',
         verifier: function (t) { return !comparerParserDetection(t).erreur; },
         module: {
           libelleSuite: 'Voir mes pistes',
@@ -1730,6 +1835,8 @@ function ouvrirComparerPistes() {
       frise: {
         ecran: 6, suffixe: 'CompFrise', web: false, track: 'frise', video: null,
         texte: ecran6TextePromptFrise, traiter: ecran6TraiterCollage,
+        recue: function () { return !!etat.frise; },
+        empreinte: function () { var v = ecran6Valeurs(); return retourReponseEmpreinte(Object.keys(v).map(function (k) { return v[k]; })); },
         verifier: function (t) { return !comparerParserFrise(t).erreur; },
         module: {
           libelleSuite: 'Voir la frise',
@@ -1744,6 +1851,9 @@ function ouvrirComparerPistes() {
       apl: {
         ecran: 7, suffixe: 'CompApl', web: false, track: 'aller-plus-loin', video: null,
         texte: ecran7TextePrompt, traiter: ecran7TraiterCollage,
+        recue: function () { return !!etat.pistesReflexion; },
+        // « COMPARAISON » dit seulement quelles vues ont été ouvertes : ce n'est pas un choix de la personne.
+        empreinte: function () { var v = ecran7Valeurs(); return retourReponseEmpreinte(Object.keys(v).filter(function (k) { return k !== 'COMPARAISON'; }).map(function (k) { return v[k]; })); },
         verifier: function (t) { return !comparerParserAllerPlusLoin(t).erreur; },
         continuerVisible: true,   // etape facultative, voir « superpo »
         module: {
@@ -1806,6 +1916,8 @@ function ouvrirComparerPistes() {
       onApresValidation: function (urlAssistant, nomAssistantValide) {
         _etatTransitionIA = { urlAssistant: urlAssistant, nomAssistant: nomAssistantValide, phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
         envoiIADefinirPhase(id, 'coller'); cfg.effacerErreur();
+        // Ce qui part avec cette demande : la réponse collée ensuite s'y rapporte.
+        if (cfg.empreinte) { etat.empreintesDemande = etat.empreintesDemande || {}; etat.empreintesDemande[id] = cfg.empreinte(); }
         _comparerTrack('comparer_prompt_copie', { type: cfg.track });
         afficherEcran(cfg.ecran);
       }
@@ -1818,6 +1930,14 @@ function ouvrirComparerPistes() {
     var cfg = envoiIAConfig(id);
     racine.querySelectorAll('[data-cp-assistant]').forEach(function (el) {
       el.addEventListener('click', function () { envoiIAPreparerEtEnvoyer(id, this.getAttribute('data-cp-assistant')); });
+    });
+    brancherRetourReponse({
+      nouvelle: function () {
+        etat.nouvelle = etat.nouvelle || {}; etat.nouvelle[id] = true;
+        envoiIADefinirPhase(id, 'choix'); cfg.effacerErreur();
+        afficherEcran(cfg.ecran);
+      },
+      garder: function () { envoiIAQuitterNouvelle(); afficherEcran(cfg.ecran); }
     });
     if (racine.querySelector('#fcRacine' + cfg.suffixe)) {
       // « Coller la reponse » lit et verifie (analyseur pur) sans rien garder ; « Continuer » (barre du bas) applique le traitement d'origine.
@@ -1841,7 +1961,9 @@ function ouvrirComparerPistes() {
     if (!id) { return false; }
     var cfg = envoiIAConfig(id);
     var phase = envoiIAPhase(id);
-    if (!cfg.attente() || phase !== 'coller') { return false; }
+    // Nouvelle demande au choix de l'assistant : « Retour » revient à la réponse gardée.
+    if (envoiIANouvelle(id) && phase !== 'coller') { envoiIAQuitterNouvelle(); afficherEcran(cfg.ecran); return true; }
+    if (!(cfg.attente() || envoiIANouvelle(id)) || phase !== 'coller') { return false; }
     clearInterval(_intervalleDecompteIA);
     if (typeof _etatTransitionIA !== 'undefined') { _etatTransitionIA = null; }
     envoiIADefinirPhase(id, 'choix');
@@ -1857,6 +1979,13 @@ function ouvrirComparerPistes() {
       return;
     }
     _comparerTrack('comparer_reponse_collee', { type: 'collecte' });
+    // Nouvelles informations : les chiffres tirés des anciennes ne s'appliquent plus.
+    if (etat.superpositionAffinee && texte !== etat.collecteBrut) {
+      etat.superpositionAffinee = null;
+      etat.superpoEtape = 'comparaison';
+      envoiIADefinirPhase('superpo', 'choix');
+    }
+    envoiIANoterRecue('collecte');
     etat.collecteBrut = texte;
     etat.dossiersCollecte = res;
     etat.collecteErreur = '';
@@ -1894,13 +2023,6 @@ function ouvrirComparerPistes() {
 
     // Choix de l'assistant, etape « Chez l'assistant », puis collage de la reponse (brique commune).
     envoiIABrancher('collecte');
-    var btnRecommencer = racine.querySelector('[data-cp-collecte-recommencer]');
-    if (btnRecommencer) {
-      btnRecommencer.addEventListener('click', function () {
-        etat.dossiersCollecte = null; etat.collecteAlertes = []; etat.collecteErreur = ''; envoiIADefinirPhase('collecte', 'choix');
-        afficherEcran(2);
-      });
-    }
     var btnSans = racine.querySelector('[data-cp-sans-assistant]');
     if (btnSans) {
       btnSans.addEventListener('click', function () { etat.collecteSansAssistant = true; afficherEcran(2); });
@@ -2386,6 +2508,13 @@ function ouvrirComparerPistes() {
     var brut = (typeof promptsExternesCharges !== 'undefined' && promptsExternesCharges)
       ? promptsExternesCharges['comparer-situations'] : null;
     if (!brut) { return null; }
+    var valeurs = ecran6Valeurs();
+    return (typeof bilanResoudrePlaceholders === 'function')
+      ? bilanResoudrePlaceholders(brut, valeurs).texte
+      : brut.replace(/\{([A-Z_]+)\}/g, function (m, k) { return valeurs[k] != null ? valeurs[k] : m; });
+  }
+
+  function ecran6Valeurs() {
     var cols = ecran6Colonnes();
     var colonnesTxt = cols.map(function (c) {
       return '- ' + c.piste.nom + ' (' + (c.role === 'repere' ? 'repère' : 'départ') + ')';
@@ -2395,22 +2524,20 @@ function ouvrirComparerPistes() {
       var d = appariement[c.piste.id];
       return { nom: c.piste.nom, a_verifier: (d && d.a_verifier) || [] };
     });
-    var valeurs = {
+    return {
       COLONNES: colonnesTxt,
       DOSSIERS: JSON.stringify(dossiersLegers, null, 1),
       PRECISIONS: ecran2PrecisionsTexte(),
       ECHEANCE: 'aucune échéance précisée',
       HANDICAP: ecran2HandicapTexte()
     };
-    return (typeof bilanResoudrePlaceholders === 'function')
-      ? bilanResoudrePlaceholders(brut, valeurs).texte
-      : brut.replace(/\{([A-Z_]+)\}/g, function (m, k) { return valeurs[k] != null ? valeurs[k] : m; });
   }
 
   function ecran6TraiterCollage(texte) {
     var res = comparerParserFrise(texte);
     if (res.erreur) { etat.friseErreur = res.erreur; afficherEcran(6); return; }
     _comparerTrack('comparer_reponse_collee', { type: 'frise' });
+    envoiIANoterRecue('frise');
     etat.friseBrut = texte;
     etat.frise = res;
     etat.friseErreur = '';
@@ -2468,9 +2595,12 @@ function ouvrirComparerPistes() {
       }).join('') + '</div>';
 
     var corps;
-    if (etat.frise) {
-      corps = ecran6FriseHTML() +
-        '<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-cp-frise-recommencer>Coller une autre réponse</button>';
+    if (envoiIANouvelle('frise')) {
+      corps = envoiIAHTMLNouvelle('frise');
+    } else if (etat.frise) {
+      var situationFrise = envoiIASituation('frise');
+      corps = htmlRetourReponseResultat(situationFrise) + ecran6FriseHTML() +
+        (situationFrise === 'la' ? htmlBoutonNouvelleDemande() : '');
     } else if (etat.friseSansAssistant) {
       corps = '<div class="cp-info-encart">Sans assistant : voici les colonnes, à remplir avec votre conseiller.</div>' +
         '<div class="cp-frise"><div class="cp-frise-rang"><div class="cp-frise-moment">Aujourd’hui / Pendant / Après</div>' +
@@ -2507,8 +2637,6 @@ function ouvrirComparerPistes() {
       el.addEventListener('click', function () { afficherEcran(parseInt(this.dataset.cpAngleVers, 10)); });
     });
     envoiIABrancher('frise');
-    var r = racine.querySelector('[data-cp-frise-recommencer]');
-    if (r) { r.addEventListener('click', function () { etat.frise = null; etat.friseErreur = ''; envoiIADefinirPhase('frise', 'choix'); afficherEcran(6); }); }
     var s = racine.querySelector('[data-cp-frise-sans-assistant]');
     if (s) { s.addEventListener('click', function () { etat.friseSansAssistant = true; afficherEcran(6); }); }
     var rep = racine.querySelector('[data-cp-frise-reprendre]');
@@ -2522,6 +2650,13 @@ function ouvrirComparerPistes() {
     var brut = (typeof promptsExternesCharges !== 'undefined' && promptsExternesCharges)
       ? promptsExternesCharges['comparer-aller-plus-loin'] : null;
     if (!brut) { return null; }
+    var valeurs = ecran7Valeurs();
+    return (typeof bilanResoudrePlaceholders === 'function')
+      ? bilanResoudrePlaceholders(brut, valeurs).texte
+      : brut.replace(/\{([A-Z_]+)\}/g, function (m, k) { return valeurs[k] != null ? valeurs[k] : m; });
+  }
+
+  function ecran7Valeurs() {
     var pistes = ecran2PistesReelles();
     var appariement = comparerApparierDossiers(pistes, etat.dossiersCollecte && etat.dossiersCollecte.pistes);
     var dossiersLegers = pistes.map(function (p) {
@@ -2532,22 +2667,20 @@ function ouvrirComparerPistes() {
     var comparaison = [];
     if (etat.anglesVus.indexOf('superposition') >= 0) { comparaison.push('Superposition faite.'); }
     if (etat.frise) { comparaison.push('Frise dans le temps faite.'); }
-    var valeurs = {
+    return {
       DOSSIERS: JSON.stringify(dossiersLegers, null, 1),
       COMPARAISON: comparaison.join(' ') || 'Pas encore de vue comparée.',
       CE_QUI_COMPTE: (rc.criteres || []).join(', ') || 'non précisé',
       CONTRAINTES: [rc.contrainte, ecran2PrecisionsTexte()].filter(Boolean).join(' ; '),
       HANDICAP: ecran2HandicapTexte()
     };
-    return (typeof bilanResoudrePlaceholders === 'function')
-      ? bilanResoudrePlaceholders(brut, valeurs).texte
-      : brut.replace(/\{([A-Z_]+)\}/g, function (m, k) { return valeurs[k] != null ? valeurs[k] : m; });
   }
 
   function ecran7TraiterCollage(texte) {
     var res = comparerParserAllerPlusLoin(texte);
     if (res.erreur) { etat.pistesReflexionErreur = res.erreur; afficherEcran(7); return; }
     _comparerTrack('comparer_reponse_collee', { type: 'aller-plus-loin' });
+    envoiIANoterRecue('apl');
     etat.pistesReflexionBrut = texte;
     etat.pistesReflexion = res.questions;
     etat.pistesReflexionErreur = '';
@@ -2556,11 +2689,14 @@ function ouvrirComparerPistes() {
 
   function ecran7HTML() {
     var corps;
-    if (etat.pistesReflexion) {
-      corps = '<div class="cp-section"><h3>&#128161; Pistes de réflexion</h3><ul>' +
+    if (envoiIANouvelle('apl')) {
+      corps = envoiIAHTMLNouvelle('apl');
+    } else if (etat.pistesReflexion) {
+      var situationApl = envoiIASituation('apl');
+      corps = htmlRetourReponseResultat(situationApl) + '<div class="cp-section"><h3>&#128161; Pistes de réflexion</h3><ul>' +
         etat.pistesReflexion.map(function (q) { return '<li>' + echapperTexte(q) + '</li>'; }).join('') +
         '</ul><p class="preparer-detail">Affiché à part, jamais mélangé aux fiches. Aucune n’est un résultat : ce sont des angles à travailler avec un conseiller.</p></div>' +
-        '<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-cp-apl-recommencer>Coller une autre réponse</button>';
+        (situationApl === 'la' ? htmlBoutonNouvelleDemande() : '');
     } else {
       corps = envoiIAHTML('apl');
     }
@@ -2575,8 +2711,6 @@ function ouvrirComparerPistes() {
     var racine = document.getElementById('contenuEcranComparer');
     if (!racine) { return; }
     envoiIABrancher('apl');
-    var rr = racine.querySelector('[data-cp-apl-recommencer]');
-    if (rr) { rr.addEventListener('click', function () { etat.pistesReflexion = null; etat.pistesReflexionErreur = ''; envoiIADefinirPhase('apl', 'choix'); afficherEcran(7); }); }
     var pp = racine.querySelector('[data-cp-apl-passer]');
     if (pp) { pp.addEventListener('click', function () { etat.pistesReflexionSautee = true; afficherEcran(8); }); }
   }
@@ -2788,7 +2922,7 @@ function ouvrirComparerPistes() {
   function _majBoutonContinuer() {
     var btn = document.getElementById('btnSuivantNavigation');
     if (!btn) { return; }
-    var ok = ecranPeutContinuer(etat.ecran);
+    var ok = ecranPeutContinuer(etat.ecran) && !envoiIAAttendNouvelle(etat.ecran);
     btn.disabled = !ok;
     var raison = ok ? '' : ecranRaisonBlocage(etat.ecran);
     if (raison) { btn.setAttribute('title', raison); } else { btn.removeAttribute('title'); }
@@ -2796,6 +2930,8 @@ function ouvrirComparerPistes() {
 
   function afficherEcran(ecran) {
     if (typeof ecran !== 'number' || ecran < 0 || ecran > 8) { ecran = etat.ecran || 0; }
+    // En changeant d'écran, la personne garde la réponse qu'elle avait.
+    if (ecran !== etat.ecran) { envoiIAQuitterNouvelle(); }
     // On arrive sur la comparaison par l'avant : on repart de la comparaison (A). Depuis l'ecran suivant (retour), on retrouve l'etape ou on l'avait quittee.
     if (ecran === 5 && etat.ecran < 5) { etat.superpoEtape = 'comparaison'; }
     etat.ecran = ecran;
@@ -2819,7 +2955,7 @@ function ouvrirComparerPistes() {
     _dernierEcranComparerRendu = ecran;
     var titre = COMPARER_TITRES_ECRANS[ecran] || '';
     // Collecte : deux sous-étapes (choisir, coller) ne portent plus le même sous-titre.
-    if (ecran === 2 && !etat.collecteSansAssistant && !etat.dossiersCollecte) {
+    if (ecran === 2 && ((!etat.collecteSansAssistant && !etat.dossiersCollecte) || envoiIANouvelle('collecte'))) {
       titre += ' : ' + ({ coller: 'coller la réponse' }[envoiIAPhase('collecte')] || 'choisir l’assistant');
     }
     if (ecran === 5) {
@@ -2838,6 +2974,11 @@ function ouvrirComparerPistes() {
       '<i class="bi bi-signpost-split"></i> Revoir la présentation</button></div>' + _cpNoteHtml;
     var _cpEncart = '';
 
+    // L'étape la plus loin atteinte vient de la comparaison elle-même : juste après une reprise comme après « Recommencer ».
+    if (navIndex >= 0 && typeof _barreEtapesMaxAtteint !== 'undefined') {
+      _barreEtapesMaxAtteint.set(COMPARER_NAV_ETAPES, Math.max(navIndex, _comparerNavIndex(etat._ecranMax || 0)));
+    }
+
     app.innerHTML =
       '<div class="page-catalogue-contenu comparer-pistes-parcours">' +
       // TACHE (retour utilisateur 2026-09-17, coherence inter-modules) :
@@ -2855,7 +2996,10 @@ function ouvrirComparerPistes() {
       // Ordre correct, identique a ATS/Cohérence transversale : barre
       // d'abord, bande ensuite.
       (typeof barreEtapesModule === 'function'
-        ? barreEtapesModule(COMPARER_NAV_ETAPES, navIndex)
+        ? barreEtapesModule(COMPARER_NAV_ETAPES, navIndex, {
+          routeParIndex: function (i) { return 'js:comparerAllerEtape(' + i + ')'; },
+          aRevoir: envoiIAEtapeARevoir
+        })
         : '') +
       htmlBandeRepriseModule(_cpBouton, _cpEncart) +
       htmlTitreEtapeModule('bi-signpost-split', 'Comparer mes pistes', titre) +
@@ -2872,8 +3016,8 @@ function ouvrirComparerPistes() {
             onclickPrecedent: 'comparerBarreRetour()',
             onclickSuivant: 'comparerBarreContinuer()',
             terminerParcours: ecran >= 8, onclickTerminer: 'terminerParcoursSansFenetre()',
-            suivantDesactive: !ecranPeutContinuer(ecran),
-            suivantDesactiveMessage: ecranRaisonBlocage(ecran) || 'Complétez cet écran pour continuer.'
+            suivantDesactive: !ecranPeutContinuer(ecran) || envoiIAAttendNouvelle(ecran),
+            suivantDesactiveMessage: envoiIAAttendNouvelle(ecran) ? 'Collez la nouvelle réponse, ou gardez votre réponse actuelle.' : (ecranRaisonBlocage(ecran) || 'Complétez cet écran pour continuer.')
           })
         : '') +
       '</div>';
@@ -2918,6 +3062,7 @@ function ouvrirComparerPistes() {
             afficherEcran(5); return;
           }
         }
+        if (etat.ecran === 0) { ecran0ReporterNommees(); }
         // En quittant l'ecran 0 bis : on fige la forme de comparaison
         // (routage deterministe, corrigeable en revenant).
         if (etat.ecran === 1) {
@@ -2933,6 +3078,24 @@ function ouvrirComparerPistes() {
         afficherEcran(_ecranSuivant(etat.ecran));
       };
     }
+
+    // Barre d'étapes : revenir en arrière est toujours possible ; avancer s'arrête au premier écran à compléter.
+    _comparerActionsBarre.etape = function (i) {
+      var vise = function () {
+        var f = etat.formeComparaison;
+        return [0, 2, 3, f === 'mixte' ? 4 : (f === 'frise' ? 6 : 5), 7, 8][i];
+      };
+      if (i < _comparerNavIndex(etat.ecran)) { afficherEcran(vise()); return; }
+      if (!ecran0PeutContinuer()) { afficherEcran(0); return; }
+      if (etat.ecran === 0) { ecran0ReporterNommees(); }
+      if (ecran0bisBesoinDetection()) { afficherEcran(1); return; }
+      ecran0bisConstruirePistes();
+      if (!ecran0bisPeutContinuer()) { afficherEcran(1); return; }
+      etat.formeComparaison = ecran0bisFormeCourante();
+      if (vise() >= 3 && !ecran2PeutContinuer()) { afficherEcran(2); return; }
+      if (vise() >= 7 && etat.formeComparaison === 'frise' && !ecran6PeutContinuer()) { afficherEcran(6); return; }
+      afficherEcran(vise());
+    };
 
     brancherEcran(ecran);
     _majBoutonContinuer();

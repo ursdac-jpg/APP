@@ -30,7 +30,7 @@ test('le panneau reste actif là où il l’était (Vos informations, nouveau CV
 });
 
 test('l’assistant a retrouvé : copie gardée après le mapping, repère posé, retrait et remise sans doublon ni perte des modifications', () => {
-  assert.ok(parcours.includes('etat.experiencesRecit = (resultatMapping.valeurs.misesAJour.experiences'));
+  assert.ok(parcours.includes('var misesAJour = resultatMapping.valeurs.misesAJour;') && parcours.includes('etat.experiencesRecit = (misesAJour.experiences'));
   assert.ok(parcours.includes("x.idRecit = 'r' + (k + 1)"));
   assert.ok(parcours.includes('_decouverteHtmlExperiencesRecit()') && parcours.includes('_decouverteBrancherExperiencesRecit();'));
   assert.ok(parcours.includes('data-decouv-recit'));

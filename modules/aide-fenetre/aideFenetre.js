@@ -261,7 +261,7 @@ function afGuide() {
   _afPointsOuverts = false;
   var h = '<section class="afg" aria-labelledby="afGuideT"><h3 id="afGuideT"><i class="bi bi-map" aria-hidden="true"></i> ' + titre + '</h3>' +
     '<p>Deux façons : je vous guide dans l’ordre, du début à la fin, ou vous choisissez un point précis. Vous pouvez arrêter quand vous voulez.</p>' +
-    '<button type="button" class="afw-grand afg-lancer" data-af-act="visite"><i class="bi bi-play-fill" aria-hidden="true"></i> Lancer la visite dans l’ordre (' + n + (n > 1 ? ' points' : ' point') + ')</button>';
+    '<button type="button" class="afw-grand afg-lancer" data-af-act="visite"><i class="bi bi-play-fill" aria-hidden="true"></i> <span class="nom-tel">Visite guidée</span><span class="nom-large">Lancer la visite dans l’ordre</span> (' + n + (n > 1 ? ' points' : ' point') + ')</button>';
   if (pageActuelle === 'cv') {
     h += '<button type="button" class="afw-montrer afg-resume" data-af-vue="essentiel"><i class="bi bi-card-text" aria-hidden="true"></i> Lire le résumé de l’accueil</button>';
   }

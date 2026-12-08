@@ -5601,6 +5601,17 @@ function _comprendreLesChiffresEncartPrive() {
   return '<div class="comprendre-les-chiffres-encart"><i class="bi bi-lock"></i> N’écrivez pas votre nom ni d’information personnelle. Décrivez seulement le chiffre ou le sujet que vous cherchez. <b>Rien n’est enregistré</b> : ces réponses sont traitées en direct.</div>';
 }
 
+// Ce que la personne a tapé et collé dans les deux « autres questions » : gardé en mémoire de page seulement
+// (jamais enregistré), pour que revenir en arrière n'efface rien (consigne 728).
+var _comprendreLesChiffresSaisie = { A: {}, B: {} };
+
+// Remet un champ tel que la personne l'avait laissé, puis suit ce qu'elle y tape.
+function _comprendreLesChiffresGarderChamp(champ, memoire, cle) {
+  if (!champ) { return; }
+  champ.value = memoire[cle] || '';
+  champ.addEventListener('input', function () { memoire[cle] = champ.value; });
+}
+
 // ---- Porte A : une question chiffrée précise (un temps) ----
 
 function _comprendreLesChiffresRenduPorteA() {
@@ -5679,12 +5690,17 @@ function _comprendreLesChiffresBrancherPorteA() {
   var q = document.getElementById('comprendreLesChiffresPorteAQuestion');
   var btnPrep = document.getElementById('comprendreLesChiffresPorteAPreparer');
   var etape2 = document.getElementById('comprendreLesChiffresPorteAEtape2');
+  var m = _comprendreLesChiffresSaisie.A;
+  var avant = { prete: m.prete, affichee: m.affichee };
+  _comprendreLesChiffresGarderChamp(q, m, 'question');
+  _comprendreLesChiffresGarderChamp(document.getElementById('comprendreLesChiffresPorteAReponse'), m, 'reponse');
   if (btnPrep && q && etape2) {
     var maj = function () { btnPrep.disabled = q.value.trim().length < 8; };
     q.addEventListener('input', maj); maj();
     btnPrep.addEventListener('click', function () {
       document.getElementById('comprendreLesChiffresPorteAPrompt').textContent = _comprendreLesChiffresPromptPorteA(q.value.trim());
       etape2.hidden = false;
+      m.prete = true;
     });
   }
   _comprendreLesChiffresBrancherCopie('comprendreLesChiffresPorteACopier', 'comprendreLesChiffresPorteAPrompt');
@@ -5699,8 +5715,11 @@ function _comprendreLesChiffresBrancherPorteA() {
       if (err) { err.hidden = true; }
       res.innerHTML = _comprendreLesChiffresRenduResultatPorteA(brut);
       res.hidden = false;
+      m.affichee = true;
     });
   }
+  if (avant.prete && btnPrep) { btnPrep.click(); }
+  if (avant.affichee && btnAff) { btnAff.click(); }
 }
 
 // ---- Porte B : comprendre mon territoire (deux temps) ----
@@ -5761,12 +5780,17 @@ function _comprendreLesChiffresBrancherPorteB() {
   var t = document.getElementById('comprendreLesChiffresPorteBTexte');
   var btnPrep = document.getElementById('comprendreLesChiffresPorteBPreparer');
   var etape2 = document.getElementById('comprendreLesChiffresPorteBEtape2');
+  var mem = _comprendreLesChiffresSaisie.B;
+  var avant = { prete: mem.prete, sujets: mem.sujets, decoches: (mem.decoches || []).slice(), prete2: mem.prete2 };
+  _comprendreLesChiffresGarderChamp(t, mem, 'texte');
+  _comprendreLesChiffresGarderChamp(document.getElementById('comprendreLesChiffresPorteBReponse1'), mem, 'reponse');
   if (btnPrep && t && etape2) {
     var maj = function () { btnPrep.disabled = t.value.trim().length < 10; };
     t.addEventListener('input', maj); maj();
     btnPrep.addEventListener('click', function () {
       document.getElementById('comprendreLesChiffresPorteBPrompt1').textContent = _comprendreLesChiffresPromptPorteB1(t.value.trim());
       etape2.hidden = false;
+      mem.prete = true;
     });
   }
   _comprendreLesChiffresBrancherCopie('comprendreLesChiffresPorteBCopier1', 'comprendreLesChiffresPorteBPrompt1');
@@ -5787,6 +5811,13 @@ function _comprendreLesChiffresBrancherPorteB() {
         return '<label class="comprendre-les-chiffres-sujet"><input type="checkbox" value="' + _comprendreLesChiffresEchappe(l) + '" checked> ' + _comprendreLesChiffresEchappe(l) + '</label>';
       }).join('');
       etape3.hidden = false;
+      mem.sujets = true;
+      mem.decoches = [];
+      boiteSujets.querySelectorAll('input').forEach(function (c) {
+        c.addEventListener('change', function () {
+          mem.decoches = Array.prototype.slice.call(boiteSujets.querySelectorAll('input:not(:checked)')).map(function (i) { return i.value; });
+        });
+      });
     });
   }
   var btnPrep2 = document.getElementById('comprendreLesChiffresPorteBPreparer2');
@@ -5798,9 +5829,18 @@ function _comprendreLesChiffresBrancherPorteB() {
       document.getElementById('comprendreLesChiffresPorteBPrompt2').textContent =
         _comprendreLesChiffresPromptPorteB2((t ? t.value.trim() : ''), choisis);
       etape4.hidden = false;
+      mem.prete2 = true;
     });
   }
   _comprendreLesChiffresBrancherCopie('comprendreLesChiffresPorteBCopier2', 'comprendreLesChiffresPorteBPrompt2');
+  // La page reprend là où la personne l'avait laissée.
+  if (avant.prete && btnPrep) { btnPrep.click(); }
+  if (avant.sujets && btnSujets && boiteSujets) {
+    btnSujets.click();
+    mem.decoches = avant.decoches;
+    boiteSujets.querySelectorAll('input').forEach(function (c) { if (avant.decoches.indexOf(c.value) !== -1) { c.checked = false; } });
+    if (avant.prete2 && btnPrep2) { btnPrep2.click(); }
+  }
 }
 
 // Bouton « Copier le texte » : copie le textContent d'un élément, retour

@@ -95,7 +95,7 @@ var COLLAGE_TEXTES = {
   gros: { reponse: 'Coller la réponse', suite: 'Coller la suite', complement: 'Coller le complément' },
   automatique: '(opération automatique)',
   // Selon le navigateur, la première lecture du presse-papiers déclenche une question d'autorisation (retour de Denis, 28/10/2026) : la personne est prévenue avant.
-  autorisation: 'Votre navigateur <strong>peut demander l’autorisation</strong> de lire ce que vous avez copié : cliquez sur ' + _collageGuillemets('Autoriser') + ' (ou ' + _collageGuillemets('Accepter') + '). Si vous refusez, il faudra coller à la main.',
+  autorisation: 'Votre navigateur <strong>peut demander l’autorisation</strong> <span class="nom-large">de lire ce que vous avez copié</span> : cliquez sur ' + _collageGuillemets('Autoriser') + '<span class="nom-large"> (ou ' + _collageGuillemets('Accepter') + '). Si vous refusez, il faudra coller à la main</span>.',
   sousGros: {
     ouvert: 'Ce bouton s’active à votre retour.',
     pret: 'Un seul clic : la réponse est collée et lue.',
@@ -121,7 +121,7 @@ var COLLAGE_TEXTES = {
   },
   recu: {
     titre: '✓ Réponse bien reçue',
-    complete: 'La réponse est complète : elle se termine comme prévu, et toutes les rubriques attendues sont là.',
+    complete: 'La réponse est complète<span class="nom-large"> : elle se termine comme prévu, et toutes les rubriques attendues sont là</span>.',
     verifierDefaut: 'en lisant le résultat, regardez qu’il correspond bien à ce que vous avez donné.',
     morceaux: function (n) { return 'Les <strong>' + n + ' morceaux</strong> collés ont été assemblés.'; }
   },
@@ -162,7 +162,7 @@ var COLLAGE_TEXTES = {
       '<strong>Ce que vous avez appris</strong> pendant vos formations et vos certifications.'
     ],
     etapes: [
-      'Retournez dans <strong>la même fenêtre de discussion, avec le même assistant</strong> : celui qui vient de vous répondre.',
+      'Retournez dans <strong>la même fenêtre de discussion, avec le même assistant</strong><span class="nom-large"> : celui qui vient de vous répondre</span>.',
       'Répondez <strong>« oui »</strong> à la question qu’il vous a posée : « Voulez-vous aussi le complément de CV ? »',
       'Copiez sa nouvelle réponse, revenez ici et cliquez sur <strong>' + _collageGuillemets('Coller le complément') + '</strong>.'
     ],
@@ -260,7 +260,7 @@ function modeleFenetreCollage(entree) {
   // le bouton « Continuer » de la barre du bas : un seul geste, dit l'action
   // « Continuer sans le complément » est discret (fond blanc, comme Retour et Accueil) : on n'encourage pas à s'en passer (retour de Denis, 28/10/2026).
   if (etat === 'recu') { modele.continuer = { libelle: (mode === 'complement' && e.avertissement) ? T.complement.continuerVide : libelleSuite, actif: true }; }
-  else if (mode === 'complement' && (etat === 'pret' || etat === 'main')) { modele.continuer = { libelle: T.complement.continuerSans, actif: true, discret: true }; }
+  else if (mode === 'complement' && (etat === 'pret' || etat === 'main')) { modele.continuer = { libelle: T.complement.continuerSans, court: 'Sans le complément', actif: true, discret: true }; }
   else {
     // Raison affichée sous le bouton grisé de la barre du bas (jamais le texte générique) : dit ce qu'il reste à faire selon l'état.
     var raisonSuite = etat === 'coupe' ? 'La réponse de l’assistant en ligne est coupée : il reste à coller la suite.'

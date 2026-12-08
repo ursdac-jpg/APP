@@ -95,7 +95,8 @@ function pageChoixMissions() {
   var verrou = _cmDejaPose(_cmVoie);
   var choix = verrou ? dossier.missionsChoisiesPar : _cmChoix;
   var reprise = (_cmVoie === 'maj'), recit = (_cmVoie === 'recit');
-  var html = (reprise ? barreEtapesModule(MAJ_CV_NAV_ETAPES, 0) : (recit ? '' : afficherProgression('objectif'))) +
+  // Étapes cliquables (consigne 725) seulement une fois la question déjà tranchée : jamais pour la sauter.
+  var html = (reprise ? barreEtapesModule(MAJ_CV_NAV_ETAPES, 0, (verrou && typeof _prepLERouteEtape === 'function') ? { routeParIndex: _prepLERouteEtape } : undefined) : (recit ? '' : afficherProgression('objectif'))) +
     '<div class="page-catalogue-contenu">' +
     '<div class="text-center"><h1>Avant de commencer</h1><p class="sousTitre">Une seule question, importante pour la suite de ce CV.</p></div>' +
     (typeof htmlFilmPremierePage === 'function' ? htmlFilmPremierePage() : '') +   // le film du chemin choisi (consigne 698)

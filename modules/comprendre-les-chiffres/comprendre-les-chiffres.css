@@ -1342,3 +1342,8 @@
   .comprendre-les-chiffres-bascule-lecture button,
   .comprendre-les-chiffres-vues-ordre button { min-height: 44px; }
 }
+
+/* Téléphone (consigne 737, 07/12/2026) : « Chiffres », « Barres » et « Camembert » restent sur la même ligne. */
+@media (max-width: 480px) {
+  .comprendre-les-chiffres-bascule-lecture button { padding-left: .5rem; padding-right: .5rem; }
+}

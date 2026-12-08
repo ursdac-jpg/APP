@@ -122,7 +122,8 @@ function mesCompEtatInitial() {
   return {
     version: 1, ecran: 'documents', documents: [], niveau: 'auto', lignes: [], envies: [],
     niveauPropose: null, niveauIndices: '', nbEcartees: 0, reponses: {}, prochainId: 1,
-    options: { preuves: true, oral: true, nom: false, nomTexte: '' }, passages: {}, termine: false
+    options: { preuves: true, oral: true, nom: false, nomTexte: '' }, passages: {}, termine: false,
+    empreinte: '', empreinteEnvoi: ''
   };
 }
 function _mesCompListeObjets(v) { return (Array.isArray(v) ? v : []).filter(function (x) { return x && typeof x === 'object'; }); }
@@ -149,6 +150,8 @@ function mesCompNormaliserEtat(brut) {
   }
   e.passages = (brut.passages && typeof brut.passages === 'object') ? JSON.parse(JSON.stringify(brut.passages)) : {};
   e.termine = !!brut.termine;
+  e.empreinte = _mesCompTexte(brut.empreinte);
+  e.empreinteEnvoi = _mesCompTexte(brut.empreinteEnvoi);
   return e;
 }
 function _mesCompNormaliserLigne(c) {
@@ -241,6 +244,58 @@ function mesCompIntegrerSecondPassage(etat, filtre) {
     e.lignes = e.lignes.filter(function (x) { if (x.confirmation === 'aPreciser' && norm(x.libelle) === norm(l)) { delete e.reponses[x.id]; return false; } return true; });
   });
   return e;
+}
+
+// ---------- Une nouvelle réponse quand la personne avait déjà travaillé (consigne 728) ----------
+
+// `neuf` = état construit à partir de la nouvelle réponse. Renvoie { etat, repris, perdus } : l'état actuel, avec les lignes de la nouvelle réponse
+// et, sur celles qui reviennent avec le même nom, le travail de la personne. `perdus` = lignes dont le travail ne peut pas être repris : le module demande alors avant de remplacer.
+// Une ligne gardée est reprise telle que la personne l'a vue, seulement si ses phrases de preuve sont encore dans ses documents.
+function mesCompReprendreChoix(ancien, neuf) {
+  var norm = _mesCompFilet.normaliser;
+  var avant = mesCompNormaliserEtat(ancien);
+  var e = mesCompNormaliserEtat(ancien);
+  var n = mesCompNormaliserEtat(neuf);
+  ['lignes', 'envies', 'prochainId', 'niveauPropose', 'niveauIndices', 'nbEcartees', 'empreinte'].forEach(function (k) { e[k] = n[k]; });
+  e.reponses = {};
+  e.termine = false;
+  e.ecran = 'relecture';
+  var corpus = mesCompDocumentsPourEnvoi(avant.documents).map(function (d) { return norm(d.texte); }).join(' | ');
+  var prouvee = function (preuves) {
+    return (preuves || []).every(function (p) { return p.typeDocument === 'reponse' || corpus.indexOf(norm(p.extrait)) >= 0; });
+  };
+  var pris = {};
+  var chercher = function (liste, libelle) {
+    for (var i = 0; i < liste.length; i++) {
+      if (!pris[liste[i].id] && norm(liste[i].libelle) === norm(libelle)) { pris[liste[i].id] = true; return i; }
+    }
+    return -1;
+  };
+  var repris = 0, perdus = 0;
+  avant.lignes.forEach(function (a) {
+    var reponse = _mesCompTexte(avant.reponses[a.id]).trim();
+    var precisee = a.preuves.some(function (p) { return p.typeDocument === 'reponse'; });
+    if (!a.geste && !reponse && !precisee && !a.passee) { return; }
+    var i = chercher(e.lignes, a.libelle);
+    var b = i >= 0 ? e.lignes[i] : null;
+    if (a.geste || precisee) {
+      if (b && (a.geste === 'non' || prouvee(a.preuves))) { e.lignes[i] = Object.assign({}, a, { id: b.id }); repris++; }
+      else if (a.geste !== 'non') { perdus++; }   // une ligne retirée qui ne revient pas : rien n'est perdu
+      return;
+    }
+    if (b && b.confirmation === 'aPreciser') {
+      if (a.passee) { b.passee = true; }
+      if (reponse && norm(b.question) === norm(a.question)) { e.reponses[b.id] = reponse; repris++; return; }
+    }
+    if (reponse) { perdus++; }
+  });
+  avant.envies.forEach(function (a) {
+    if (!a.geste) { return; }
+    var i = chercher(e.envies, a.libelle);
+    if (i >= 0 && (a.geste === 'non' || prouvee([{ typeDocument: a.typeDocument, extrait: a.extrait }]))) { e.envies[i] = Object.assign({}, a, { id: e.envies[i].id }); repris++; }
+    else if (a.geste !== 'non') { perdus++; }
+  });
+  return { etat: e, repris: repris, perdus: perdus };
 }
 
 // ---------- Relecture : les trois gestes ----------
@@ -386,6 +441,7 @@ if (typeof module !== 'undefined' && module.exports) {
     mesCompDocumentsRetirer: mesCompDocumentsRetirer, mesCompDocumentsPourEnvoi: mesCompDocumentsPourEnvoi, mesCompRaisonBlocageDocuments: mesCompRaisonBlocageDocuments,
     mesCompNettoyerPrompt: mesCompNettoyerPrompt, mesCompConstruireMessage: mesCompConstruireMessage, mesCompLigneVersSchema: mesCompLigneVersSchema,
     mesCompFormaterReponses: mesCompFormaterReponses, mesCompConstruireMessageSecondPassage: mesCompConstruireMessageSecondPassage, mesCompMessageTropLong: mesCompMessageTropLong,
+    mesCompReprendreChoix: mesCompReprendreChoix,
     mesCompEtatInitial: mesCompEtatInitial, mesCompNormaliserEtat: mesCompNormaliserEtat, mesCompIntegrerPremierPassage: mesCompIntegrerPremierPassage,
     mesCompLignesAPreciser: mesCompLignesAPreciser, mesCompPoserReponse: mesCompPoserReponse, mesCompPasserLigne: mesCompPasserLigne, mesCompReprendreLigne: mesCompReprendreLigne,
     mesCompPreparerSecondPassage: mesCompPreparerSecondPassage, mesCompIntegrerSecondPassage: mesCompIntegrerSecondPassage,

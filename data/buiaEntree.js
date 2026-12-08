@@ -26,7 +26,7 @@ var BUIA_CHEMINS = [
     quand: 'vous vous demandez comment un assistant fonctionne et d’où vient ce qu’il sait.',
     texte: 'Ce qu’est un assistant, comment il écrit, d’où vient ce qu’il sait, la recherche web, ce qui distingue les différents assistants, les projets et la mémoire, et les cas où s’en passer.',
     detail: 'Rien à écrire. Huit étapes à lire.',
-    bouton: 'Découvrir comment il fonctionne'
+    bouton: 'Découvrir comment il fonctionne', boutonTel: 'Comment il fonctionne'
   },
   {
     id: 'modeles', icone: 'bi-envelope-paper', titre: 'J’ai un papier ou une situation',

@@ -375,7 +375,7 @@ function buiaRendreModeles() {
     (c.etape === 0 && typeof htmlRepereTempsConfig === 'function' ? htmlRepereTempsConfig(['buia', 'modeles']) : '') +
     // Le film du chemin, sur sa première page de travail : il n'apparaît qu'après le choix du chemin (consigne 691).
     (c.etape === 0 && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('bien-utiliser-ia-modeles') : '') +
-    (typeof barreEtapesModule === 'function' ? barreEtapesModule(BUIA_C2_ETAPES, c.etape) : '') +
+    (typeof barreEtapesModule === 'function' ? barreEtapesModule(BUIA_C2_ETAPES, c.etape, { routeParIndex: function (i) { return (i > 0 && !c.modele) ? null : 'js:buiaC2Aller(' + i + ')'; } }) : '') +
     '<div id="buiaC2Corps">' + _buiaC2HtmlEcran() + '</div>' +
     (c.etape === 0 && typeof htmlLegendePage === 'function' ? htmlLegendePage(['buia', 'modeles']) : '') + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation(BUIA_ROUTE, dernier ? BUIA_ROUTE : 'x', dernier ? 'Choisir un chemin' : (c.etape === 1 ? 'J’ai la réponse &#8594;' : undefined),

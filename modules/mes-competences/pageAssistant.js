@@ -24,11 +24,38 @@ function _mesCompRecapEnvoi(etat) {
 
 function _mesCompDocumentsDEnvoi(etat) { return mesCompDocumentsPourEnvoi(etat.documents); }
 
+// ---------- Revenir après une réponse (consigne 728, brique modules/retour-reponse/) ----------
+
+var _mesCompNouvelleDemande = false;          // la personne a demandé à refaire une demande alors que sa réponse est là
+var _mesCompArrivee = null;                   // nouvelle réponse en attente de son accord (état construit à partir d'elle)
+var _mesCompColle = { premier: '', second: '' };   // réponse collée et lisible, pas encore validée : remise si la page est quittée
+
+function _mesCompOublierRetour() {
+  _mesCompNouvelleDemande = false;
+  _mesCompArrivee = null;
+  _mesCompColle = { premier: '', second: '' };
+}
+// Ce qui a servi à demander : les documents envoyés et le niveau choisi.
+function _mesCompEmpreinte(etat) { return retourReponseEmpreinte([JSON.stringify(_mesCompDocumentsDEnvoi(etat)), etat.niveau]); }
+function _mesCompSituation(etat) { return retourReponseSituation(etat.lignes.length > 0, etat.empreinte, _mesCompEmpreinte(etat)); }
+function _mesCompRetour(etat) {
+  return { situation: _mesCompSituation(etat), nouvelleDemande: _mesCompNouvelleDemande, quoi: 'vos documents ou le niveau du poste',
+    suite: 'Vos choix actuels sont gardés tant que la nouvelle réponse n’est pas arrivée.' };
+}
+function _mesCompAccepter(neuf) {
+  _mesCompEtat = mesCompReprendreChoix(mesCompOuvrir(), neuf).etat;
+  _mesCompNouvelleDemande = false;
+  _mesCompArrivee = null;
+  _mesCompSousOuverts = {};
+}
+
 // Le prompt chargé (voix humaine déjà insérée par l'application) devient le message à copier.
 function _mesCompConstruireTexte() {
   var etat = mesCompOuvrir();
   var prompt = (typeof promptsExternesCharges !== 'undefined' && promptsExternesCharges && promptsExternesCharges.mesCompetences) || '';
   if (!prompt) { return Promise.reject(new Error('prompt absent')); }
+  etat.empreinteEnvoi = _mesCompEmpreinte(etat);   // notée au moment de la demande
+  _mesCompColle.premier = '';
   return Promise.resolve(mesCompConstruireMessage(mesCompNettoyerPrompt(prompt), _mesCompDocumentsDEnvoi(etat), etat.niveau));
 }
 
@@ -41,9 +68,11 @@ function _mesCompImporter(texte) {
   }
   if (f.vide) { return { succes: false, erreur: 'Ces documents ne permettent pas encore de relever une compétence. Essayez avec un autre document, ou « À partir de mon récit ».' }; }
   if (!f.competences.length) { return { succes: false, erreur: 'Aucune ligne n’a pu être gardée avec certitude.' }; }
-  var suivant = mesCompIntegrerPremierPassage(etat, f);
-  suivant.passages = {};
-  _mesCompEtat = suivant;
+  var neuf = mesCompIntegrerPremierPassage(etat, f);
+  neuf.empreinte = etat.empreinteEnvoi || _mesCompEmpreinte(etat);
+  _mesCompColle.premier = '';
+  // Jamais remplacer sans accord ce que la personne avait fait : on demande seulement si quelque chose serait perdu.
+  if (mesCompReprendreChoix(etat, neuf).perdus) { _mesCompArrivee = neuf; } else { _mesCompAccepter(neuf); }
   return { succes: true };
 }
 
@@ -69,18 +98,48 @@ function _mesCompConfigPassage() {
       pourquoi: 'Vous découvrez ce que vos documents montrent déjà de vous.', verif: 'regardez que chaque compétence correspond bien à ce que vous savez faire. À l’étape suivante, vous garderez ou retirerez chaque ligne.' },
     verifier: function (texte) {
       var f = MesCompFilet.filtrerReponse(texte, _mesCompDocumentsDEnvoi(etat));
-      return !!(f.ok && !f.vide && f.competences && f.competences.length);
+      var lisible = !!(f.ok && !f.vide && f.competences && f.competences.length);
+      if (lisible) { _mesCompColle.premier = texte; }
+      return lisible;
     },
     importer: _mesCompImporter,
-    apresSucces: function () { mesCompAllerEcran('relecture'); }
+    apresSucces: function () { if (_mesCompArrivee) { mesCompRendrePage(); } else { mesCompAllerEcran('relecture'); } }
   };
 }
 
+// Vrai quand les choix d'assistant ne sont pas montrés : réponse déjà là, ou nouvelle réponse à accepter.
+function _mesCompSansPassage(etat) { return !!_mesCompArrivee || retourReponseMasqueLesAssistants(_mesCompRetour(etat)); }
+
 mesCompEnregistrerPage('assistant', {
-  rendre: function (etat) { return ucpmPassageRendre(etat, 'premier', _mesCompConfigPassage()); },
-  cabler: function (etat) { ucpmPassageCabler(etat, 'premier', _mesCompConfigPassage()); },
-  retour: function (etat) { return ucpmPassageRetour(etat, 'premier', mesCompRendrePage); },
-  peutContinuer: function (etat) { return etat.lignes.length > 0; },
-  raisonBlocage: function () { return 'Collez la réponse de l’assistant pour continuer.'; },
+  rendre: function (etat) {
+    if (_mesCompArrivee) {
+      var bilan = mesCompReprendreChoix(etat, _mesCompArrivee);
+      return htmlRetourReponseArrivee({ perdus: bilan.perdus, repris: bilan.repris });
+    }
+    var bloc = htmlRetourReponseDemande(_mesCompRetour(etat));
+    return _mesCompSansPassage(etat) ? bloc : bloc + ucpmPassageRendre(etat, 'premier', _mesCompConfigPassage());
+  },
+  cabler: function (etat) {
+    brancherRetourReponse({
+      nouvelle: function () { _mesCompNouvelleDemande = true; ucpmPassageReinitialiser(etat, 'premier'); mesCompRendrePage(); },
+      garder: function () { _mesCompNouvelleDemande = false; _mesCompColle.premier = ''; ucpmPassageReinitialiser(etat, 'premier'); mesCompRendrePage(); },
+      prendre: function () { _mesCompAccepter(_mesCompArrivee); mesCompAllerEcran('relecture'); },
+      ancienne: function () { _mesCompArrivee = null; _mesCompNouvelleDemande = false; mesCompAllerEcran('relecture'); }
+    });
+    if (_mesCompSansPassage(etat)) { return; }
+    var garde = _mesCompColle.premier;
+    var fenetre = ucpmPassageCabler(etat, 'premier', _mesCompConfigPassage());
+    if (fenetre && garde) { fenetre.coller(garde); }
+  },
+  retour: function (etat) { return !_mesCompSansPassage(etat) && ucpmPassageRetour(etat, 'premier', mesCompRendrePage); },
+  // Réponse déjà reçue : « Continuer » reste ouvert, sauf pendant le collage d'une nouvelle (son bouton prend alors la barre).
+  peutContinuer: function (etat) {
+    if (_mesCompArrivee || !etat.lignes.length) { return false; }
+    return _mesCompSansPassage(etat) || ucpmPassageVue(etat, 'premier') === 'choix';
+  },
+  franchie: function (etat) { return etat.lignes.length > 0; },
+  raisonBlocage: function () {
+    return _mesCompArrivee ? 'Choisissez d’abord : prendre la nouvelle réponse, ou garder l’ancienne.' : 'Collez la réponse de l’assistant pour continuer.';
+  },
   libelleContinuer: 'Continuer &#8594;'
 });

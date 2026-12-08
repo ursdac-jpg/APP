@@ -11,12 +11,20 @@
 // verifier peut renvoyer { ok: false, personnalise: { texte, bouton: { libelle } } } pour expliquer l'échec ; son bouton appelle onEchecAction ; echecParDefaut (même forme) sert pour toute réponse inutilisable quand verifier n'en dit pas plus (bouton.sansFleche : pas de flèche de retour devant le libellé, pour une action qui ne ramène nulle part).
 // « Coller la réponse » lit et vérifie, sans rien ajouter ; c'est « Continuer » (barre du bas, brique data-barre-bas) qui applique.
 
+/* Nom du bouton de suite : sur téléphone, le nom court quand le modèle en donne un (css/style.css, classes nom-tel et nom-large). */
+function _fcNomContinuer(c) {
+  if (!c.court) { return _fcEchapper(c.libelle); }
+  return '<span class="nom-tel">' + _fcEchapper(c.court) + '</span><span class="nom-large">' + _fcEchapper(c.libelle) + '</span>';
+}
+
 function _fcEchapper(t) {
   return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function _fcBouton(id, libelle, classes) {
-  return '<button type="button" class="' + classes + '" data-fc="' + id + '">' + libelle + '</button>';
+  // Sur téléphone, la précision entre parenthèses à la fin du nom disparaît : le bouton tient sur une ligne (classe nom-large, css/style.css).
+  var nom = String(libelle).replace(/( \([^()<]*\))$/, '<span class="nom-large">$1</span>');
+  return '<button type="button" class="' + classes + '" data-fc="' + id + '">' + nom + '</button>';
 }
 
 // Question en gras suivie d'une petite pastille « i » : l'explication n'apparaît qu'au clic (sur téléphone, trop de texte à lire concurrence le geste principal ; retour de Denis, 28/10/2026).
@@ -80,7 +88,7 @@ function htmlFenetreCollage(m, suffixe, options) {
   if (m.zoneAction.visible) {
     if (options.apercuHtml) { h += '<div class="fc-apercu-legende"><span aria-hidden="true">&#128247;</span> Voici la fenêtre que vous retrouverez à votre retour</div>'; }
     h += '<div class="fc-action"><button type="button" class="fc-gros' + (m.zoneAction.desactive ? '' : ' bouton-incitation-action') + '" data-fc="coller"' + (m.zoneAction.desactive ? ' disabled' : '') + '>' +
-      '&#128203; ' + m.zoneAction.libelle + ' <span class="fc-auto">' + m.zoneAction.automatique + '</span></button>' +
+      '&#128203; ' + m.zoneAction.libelle + ' <span class="fc-auto nom-large">' + m.zoneAction.automatique + '</span></button>' +
       '<div class="fc-sous">' + m.zoneAction.sousTexte + '</div><div class="fc-message" data-fc="message" role="status"></div>' +
       '<p class="fc-autorisation"><span aria-hidden="true">&#8505;&#65039;</span> ' + m.zoneAction.autorisation + '</p>';
     if (quoiSousAction) { h += quoiHtml; }
@@ -122,12 +130,12 @@ function htmlFenetreCollage(m, suffixe, options) {
   if (options.continuerAbsentSiInactif && !m.continuer.actif) { return h + '</div>'; }
   if (options.continuerVisible) {
     return h + '<div class="fc-continuer"><button type="button" class="btn ' + (m.continuer.discret ? 'btn-outline-secondary' : 'btn-primary') + '" id="btnContinuer' + _fcEchapper(suffixe) + '" data-fc="continuer"' + (m.continuer.actif ? '' : ' disabled') + '>' +
-      _fcEchapper(m.continuer.libelle) + ' &#8594;</button></div></div>';
+      _fcNomContinuer(m.continuer) + ' &#8594;</button></div></div>';
   }
   // « Continuer » : le bouton d'origine reste caché dans la page, la brique de la barre du bas le recopie et c'est lui qui reçoit le clic (voir _barreBasAppliquer).
   // data-barre-bas-discret : la barre le dessine sur fond blanc (comme Retour et Accueil) quand on ne veut pas encourager à continuer ainsi.
   h += '<div data-barre-bas-zone style="display:none;"><button type="button" class="btn btn-primary" id="btnContinuer' + _fcEchapper(suffixe) + '" data-fc="continuer" data-barre-bas="1" data-barre-bas-masque="1" data-barre-bas-remplace="1"' + (m.continuer.discret ? ' data-barre-bas-discret="1"' : '') + ' ' +
-    'data-barre-bas-libelle="' + _fcEchapper(m.continuer.libelle) + ' &#8594;"' + (m.continuer.actif ? '' : ' disabled' + (m.continuer.raison ? ' data-barre-bas-message="' + _fcEchapper(m.continuer.raison) + '"' : '')) + '>' + _fcEchapper(m.continuer.libelle) + ' &#8594;</button></div>';
+    'data-barre-bas-libelle="' + _fcEchapper(_fcNomContinuer(m.continuer)) + ' &#8594;"' + (m.continuer.actif ? '' : ' disabled' + (m.continuer.raison ? ' data-barre-bas-message="' + _fcEchapper(m.continuer.raison) + '"' : '')) + '>' + _fcNomContinuer(m.continuer) + ' &#8594;</button></div>';
   return h + '</div>';
 }
 

@@ -473,3 +473,11 @@
   .chapitre-lexique { min-height: 44px; }
   [id^="lexique"] .lexique-fiche-retour, [id^="lexique"] .lexique-fiche-plus-toggle, [id^="lexique"] .lexique-fiche-lien { min-height: 44px; }
 }
+
+/* Téléphone (consigne 737, 07/12/2026) : le nombre de fiches suit le titre, la carte tient sur deux lignes au plus (elle en prenait trois). */
+@media (max-width: 480px) {
+  [id^="lexique"] .lexique-accueil-carte { gap: 0.5rem; padding: 0.6rem; align-items: center; }
+  [id^="lexique"] .lexique-accueil-carte-ico { width: 1.8rem; height: 1.8rem; font-size: 1.1rem; }
+  [id^="lexique"] .lexique-accueil-carte-nom { display: inline; font-size: 0.95rem; }
+  [id^="lexique"] .lexique-accueil-carte-nb { display: none; }   /* consigne 742 : le nom du thème seul, sur une ligne */
+}

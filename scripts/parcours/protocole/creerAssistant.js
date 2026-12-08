@@ -76,7 +76,7 @@ async function parcoursComplet(a, j) {
     j.info('Votre profil : le message « entreprise non indiquée » est affiché dès l’arrivée : ' + encart);
     if (!encart) { j.ko('Votre profil : aucun message n’explique que le nom de l’entreprise manque'); }
     else {
-      if (!/Continuer sans entreprise/.test(e.avant || '')) { j.ko('Votre profil : le bouton de droite devrait s’appeler « Continuer sans entreprise » (il s’appelle « ' + e.avant + ' »)'); }
+      if (!/(Continuer sans|^Sans) entreprise/.test(e.avant || '')) { j.ko('Votre profil : le bouton de droite devrait s’appeler « Continuer sans entreprise » (il s’appelle « ' + e.avant + ' »)'); }
       j.info('« Continuer sans entreprise » (barre du bas) : ' + await a.suiv()); await a.attendre(900);
     }
   }

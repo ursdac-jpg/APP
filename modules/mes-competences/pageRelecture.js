@@ -117,7 +117,7 @@ function _mesCompHtmlNiveau(etat) {
   return '<div class="cv-section" style="margin-bottom:1rem;background:var(--accent-bg-subtle);"><p class="mb-0"><strong>Niveau ' + (choisi ? 'choisi' : 'proposé') + ' : ' + _mcE(lib.libelle.toLowerCase()) + '.</strong>' +
     (!choisi && etat.niveauIndices ? ' ' + _mcE(etat.niveauIndices) : '') +
     ' <button type="button" class="btn btn-sm btn-outline-primary ms-1" id="btnMcChangerNiveau">Changer</button></p>' +
-    '<p class="small mt-1 mb-0">Changer le niveau se fait à l’étape « Documents », puis l’assistant relit vos documents. Vos gestes actuels sont gardés tant que vous ne collez pas une nouvelle réponse.</p></div>';
+    '<p class="small mt-1 mb-0">Changer le niveau se fait à l’étape « Documents », puis l’assistant relit vos documents. Vos choix actuels sont gardés tant que vous ne prenez pas une nouvelle réponse.</p></div>';
 }
 
 function _mesCompHtmlReponsesPretes(etat) {
@@ -143,7 +143,7 @@ function _mesCompHtmlRelecture(etat) {
     : '';
   var note = _mesCompNoteRetour ? '<div class="cv-section" style="margin-bottom:1rem;background:var(--success-bg-subtle);"><p class="mb-0">' + _mcE(_mesCompNoteRetour) + '</p></div>' : '';
   _mesCompNoteRetour = '';
-  return '<div class="text-center"><p class="sousTitre">Voici ce que vos documents montrent. Pour chaque ligne, c’est vous qui décidez.</p></div>' + note +
+  return '<div class="text-center"><p class="sousTitre">Voici ce que vos documents montrent. Pour chaque ligne, c’est vous qui décidez.</p></div>' + htmlRetourReponseResultat(_mesCompSituation(etat)) + note +
     _mesCompHtmlNiveau(etat) +
     (etat.nbEcartees ? '<p class="small text-center text-muted">' + etat.nbEcartees + ' ligne' + (etat.nbEcartees > 1 ? 's ont' : ' a') + ' été mise' + (etat.nbEcartees > 1 ? 's' : '') + ' de côté, faute de phrase de vos documents qui la prouve.</p>' : '') +
     (familles || envies ? '' : '<div class="cv-section"><p class="mb-0">Aucune ligne à relire. Revenez à l’étape « Assistant » pour refaire un passage.</p></div>') +
@@ -176,13 +176,15 @@ function _mesCompConfigSecond() {
       var m = message();
       return (m && mesCompMessageTropLong(m)) ? 'Vos documents sont trop longs pour un seul envoi. Retirez un document (revenez à « Mes documents ») puis réessayez.' : '';
     },
-    construireTexte: function () { var m = message(); return m ? Promise.resolve(m) : Promise.reject(new Error('message absent')); },
+    construireTexte: function () { _mesCompColle.second = ''; var m = message(); return m ? Promise.resolve(m) : Promise.reject(new Error('message absent')); },
     module: { libelleSuite: 'Voir les précisions', quoi: 'L’assistant vient de relire vos réponses pour préciser vos compétences.',
       pourquoi: 'Des compétences bien précisées se retrouvent ensuite dans votre CV et vos lettres.', verif: 'regardez que ses précisions correspondent bien à ce que vous avez dit.' },
     verifier: function (texte) {
       var prep = mesCompPreparerSecondPassage(etat);
       if (!prep) { return false; }
-      return !!MesCompFilet.filtrerReponse(texte, _mesCompDocumentsDEnvoi(etat), { secondPassage: true, reponsesPersonne: prep.reponsesTexte, questionsPosees: prep.libelles }).ok;
+      var lisible = !!MesCompFilet.filtrerReponse(texte, _mesCompDocumentsDEnvoi(etat), { secondPassage: true, reponsesPersonne: prep.reponsesTexte, questionsPosees: prep.libelles }).ok;
+      if (lisible) { _mesCompColle.second = texte; }
+      return lisible;
     },
     importer: _mesCompImporterSecond,
     apresSucces: function () { _mesCompSecondEnCours = false; mesCompRendrePage(); }
@@ -199,6 +201,7 @@ function _mesCompImporterSecond(texte) {
   }
   var avant = mesCompLignesAPreciser(etat).length;
   var suivant = mesCompIntegrerSecondPassage(etat, f);
+  _mesCompColle.second = '';
   suivant.passages = {};
   suivant.ecran = 'relecture';
   var apres = mesCompLignesAPreciser(suivant).length;
@@ -219,7 +222,13 @@ function _mesCompMajPhrase() {
 }
 
 function _mesCompCablerRelecture(etat) {
-  if (_mesCompSecondEnCours) { ucpmPassageCabler(etat, 'second', _mesCompConfigSecond()); return; }
+  if (_mesCompSecondEnCours) {
+    var garde = _mesCompColle.second;
+    var fenetre = ucpmPassageCabler(etat, 'second', _mesCompConfigSecond());
+    if (fenetre && garde) { fenetre.coller(garde); }
+    return;
+  }
+  brancherRetourReponse({ nouvelle: function () { mesCompAllerEcran('assistant'); } });
   Array.prototype.forEach.call(document.querySelectorAll('[data-mc-geste]'), function (b) {
     b.addEventListener('click', function () {
       _mesCompEtat = mesCompBasculerGeste(mesCompOuvrir(), b.getAttribute('data-mc-id'), b.getAttribute('data-mc-geste'));
@@ -282,6 +291,7 @@ mesCompEnregistrerPage('relecture', {
     return true;
   },
   peutContinuer: function (etat) { return !_mesCompSecondEnCours && mesCompPeutContinuerRelecture(etat); },
+  franchie: function (etat) { return mesCompPeutContinuerRelecture(etat); },
   raisonBlocage: function (etat) { return _mesCompSecondEnCours ? 'Collez la réponse de l’assistant pour continuer, ou revenez en arrière.' : mesCompPhraseRelecture(etat); },
   libelleContinuer: 'Continuer &#8594;'
 });

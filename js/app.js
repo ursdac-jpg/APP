@@ -1897,7 +1897,7 @@ function pageCandidaterNouvelle() {
 
   app.innerHTML =
     '<div class="page-catalogue-contenu bilan-preparer candidater-page">' +
-    barreEtapesModule((!p || e.estCv) ? CANDIDATER_ETAPES_AVEC_CV : CANDIDATER_ETAPES_SANS_CV, 1) +
+    barreEtapesModule((!p || e.estCv) ? CANDIDATER_ETAPES_AVEC_CV : CANDIDATER_ETAPES_SANS_CV, 1, { routeParIndex: function (i) { return i === 0 ? 'js:retourPagePrecedente()' : null; } }) +
     '<h1 class="cand-titre"><i class="bi bi-send" aria-hidden="true"></i> ' + (estSecteur ? 'Candidater dans un secteur' : 'Candidater') + '</h1>' +
     // Consigne 275 (piste 1 de la maquette docs/maquettes/maquette-entete-candidater-2026-11-13.html) : une seule carte « Votre métier » (nom, secteur, les deux actions, une phrase d'aide).
     '<div class="cand-carte-metier"><div class="cand-carte-etiquette">' + (estSecteur ? 'Votre secteur' : 'Votre métier') + '</div>' +
@@ -5887,7 +5887,7 @@ function htmlChoixTypeStage() {
         return '<div class="jetons-ligne" id="zoneTypeStage">' +
           '<div class="jetons-lib">De quel type de stage s’agit-il ?</div>' +
           '<button type="button" class="jeton jeton--radio' + (stageActif ? ' is-actif' : '') + '" data-type-stage="stage" aria-pressed="' + (stageActif ? 'true' : 'false') + '">Un stage de formation</button>' +
-          '<button type="button" class="jeton jeton--radio' + (immersionActive ? ' is-actif' : '') + '" data-type-stage="pmsmp" aria-pressed="' + (immersionActive ? 'true' : 'false') + '">Un stage d’immersion (PMSMP)</button>' +
+          '<button type="button" class="jeton jeton--radio' + (immersionActive ? ' is-actif' : '') + '" data-type-stage="pmsmp" aria-pressed="' + (immersionActive ? 'true' : 'false') + '"><span class="nom-tel">Stage d’immersion</span><span class="nom-large">Un stage d’immersion (PMSMP)</span></button>' +
           '</div>' +
           '<p class="text-muted small mb-3">Un stage de formation se fait dans le cadre d’une formation que vous suivez. Un stage d’immersion (PMSMP) permet de découvrir un métier en entreprise.</p>';
       })()
@@ -6815,8 +6815,8 @@ function pageVotreParcours() {
     // la question 3 ne doit pas avoir a se souvenir d'une phrase lue plus
     // haut. Toujours visible (pas seulement quand vide) : rassure aussi une
     // fois un 1er choix fait, qu'il n'y a rien d'autre a faire ici.
-    var consigneRegle = '<p class="vp-consigne vp-regle">&#128073; Une seule case suffit pour valider cette question : ' +
-      'inutile de cocher dans chaque famille ci-dessous, une seule famille peut suffire.</p>' +
+    var consigneRegle = '<p class="vp-consigne vp-regle">&#128073; Une seule case suffit<span class="nom-large"> pour valider cette question : ' +
+      'inutile de cocher dans chaque famille ci-dessous, une seule famille peut suffire</span>.</p>' +
       // Consigne 261 : le nombre maximum de choix est dit a la personne (avant, elle ne voyait que le nombre deja choisi) ; au plafond, un clic sur une autre carte explique pourquoi rien ne se passe.
       '<p class="vp-consigne vp-plafond" role="status">' + (_vpMessagePlafond === q.champ
         ? '<strong>Maximum atteint : ' + q.limite + ' choix.</strong> Décochez une carte pour en choisir une autre.'
@@ -7091,7 +7091,7 @@ function contenuModeRecherche(depuisBilan, options) {
 
   function htmlChoixSpontaneeUnifiee() {
     var h = '<hr class="my-3"><p class="mb-2">&#128221; Comment présentez-vous votre candidature ?</p>' +
-      ligneTypeRecherche('Je me présente de façon générale, sans viser une entreprise', 'Je m’adresse à une entreprise précise');
+      ligneTypeRecherche('<span class="nom-tel">Sans entreprise précise</span><span class="nom-large">Je me présente de façon générale, sans viser une entreprise</span>', '<span class="nom-tel">Une entreprise précise</span><span class="nom-large">Je m’adresse à une entreprise précise</span>');
     if (type === 'offre') {
       h += contenuCoordonneesEntrepriseBilanInline(jetons, true, { modeUnifie: true, sansOffre: true });
     } else if (type === 'simple') {
@@ -7135,9 +7135,9 @@ function contenuModeRecherche(depuisBilan, options) {
         '" data-forme="' + valeurForme + '" aria-pressed="' + (actif ? 'true' : 'false') + '">' + label + '</button>';
     }
     var h = '<hr class="my-3"><p class="mb-2">&#128221; Comment présentez-vous votre candidature ?</p><div class="jetons-ligne">' +
-      (mode === 'metier' ? jetonForme('offre', 'offre', 'Je réponds à une offre d’emploi') : '') +
-      jetonForme('entreprise', 'offre', 'Je m’adresse à une entreprise précise, sans offre') +
-      jetonForme('generale', 'simple', 'Je me présente de façon générale, sans viser une entreprise') +
+      (mode === 'metier' ? jetonForme('offre', 'offre', 'Je réponds à une offre<span class="nom-large"> d’emploi</span>') : '') +
+      jetonForme('entreprise', 'offre', '<span class="nom-tel">Une entreprise, sans offre</span><span class="nom-large">Je m’adresse à une entreprise précise, sans offre</span>') +
+      jetonForme('generale', 'simple', '<span class="nom-tel">Sans entreprise précise</span><span class="nom-large">Je me présente de façon générale, sans viser une entreprise</span>') +
       '</div>';
     if (forme === 'offre') {
       h += contenuCoordonneesEntrepriseBilanInline(jetons, false, { modeUnifie: true });
@@ -7162,7 +7162,7 @@ function contenuModeRecherche(depuisBilan, options) {
     html = '<div class="jetons-ligne">' +
       '<div class="jetons-lib">Votre recherche porte sur :</div>' +
       jetonRadioMode('data-mode-recherche', 'metier', mode, 'Un métier précis') +
-      jetonRadioMode('data-mode-recherche', 'domaine', mode, 'Plusieurs métiers d’un même domaine') +
+      jetonRadioMode('data-mode-recherche', 'domaine', mode, 'Plusieurs métiers<span class="nom-large"> d’un même domaine</span>') +
       '</div>' +
       '<p class="text-muted small mb-2">Un métier précis : boulanger, secrétaire, plombier… ' +
       '&nbsp;·&nbsp; Un domaine : commerce, bâtiment, logistique…</p>' +
@@ -7180,7 +7180,7 @@ function contenuModeRecherche(depuisBilan, options) {
       champCibleCandidature('metier') +
       '</div>' +
       '<div class="pastille-mode-recherche-colonne">' +
-      '<span class="pastille' + (mode === 'domaine' ? ' actif' : '') + '" data-mode-recherche="domaine">Plusieurs métiers d’un même domaine</span>' +
+      '<span class="pastille' + (mode === 'domaine' ? ' actif' : '') + '" data-mode-recherche="domaine">Plusieurs métiers<span class="nom-large"> d’un même domaine</span></span>' +
       '<p class="text-muted small mb-0 mt-2">Exemple : commerce, bâtiment, logistique...</p>' +
       champCibleCandidature('domaine') +
       '</div>' +
@@ -8030,13 +8030,13 @@ function contenuCandidature(sansPreselectionCivilite) {
     // d'immersion (PMSMP). Le second garde l'identifiant interne 'pmsmp' (memes champs qu'avant), rien d'autre ne change.
     var htmlTypeStage = htmlChoixTypeStage();
     return '<div id="zoneCandidatureChamps">' + htmlTypeStage + boutonImport +
-      '<p class="mb-2">Si vous connaissez déjà ces informations, renseignez-les : elles seront transmises à l’assistant.</p>' +
+      '<p class="mb-2">Si vous connaissez déjà ces informations, renseignez-les<span class="nom-large"> : elles seront transmises à l’assistant</span>.</p>' +
       (estFormationCand
         ? '<div class="mb-3"><label class="form-label">Formation visée (à compléter)</label>' +
           '<input type="text" class="form-control champ-grand" id="immPoste" placeholder="Ex : Titre professionnel plaquiste" value="' + echapperAttribut(im.poste || '') + '"></div>'
         : '') +
       (_panneauAvecMetierVise && !estFormationCand
-        ? '<div class="mb-3"><label class="form-label">Métier ou domaine visé (à compléter, c’est utile : un stage en association et un stage en industrie ne se présentent pas pareil)</label>' +
+        ? '<div class="mb-3"><label class="form-label">Métier ou domaine visé (à compléter<span class="nom-large">, c’est utile : un stage en association et un stage en industrie ne se présentent pas pareil</span>)</label>' +
           '<input type="text" class="form-control champ-grand" id="immPoste" placeholder="Ex : Aide-soignant, magasinier, secrétaire…" value="' + echapperAttribut(im.poste || '') + '"></div>'
         : '') +
       '<div class="mb-3"><label class="form-label">' + (estFormationCand ? 'Adresse internet de la formation (à compléter)' : 'Adresse internet (à compléter)') + '</label>' +
@@ -10161,7 +10161,7 @@ function htmlBlocEntrepriseProfil() {
 // Libellé du bouton de droite : suit le nom en direct, sans re-rendre la page.
 function majBoutonSuiteEntrepriseProfil() {
   var b = document.getElementById('btnSuivantNavigation');
-  if (b) { b.innerHTML = entrepriseManquantePourLaSuite() ? 'Continuer sans entreprise' : 'Continuer &#8594;'; }
+  if (b) { b.innerHTML = entrepriseManquantePourLaSuite() ? '<span class="nom-tel">Sans entreprise</span><span class="nom-large">Continuer sans entreprise</span>' : 'Continuer &#8594;'; }
 }
 function brancherBlocEntrepriseProfil(rerender, routeCible) {
   var indiquer = document.getElementById('btnEncartEntrepriseIndiquer') || document.getElementById('btnModifierEntrepriseProfil');
@@ -12490,7 +12490,7 @@ function revelationCarteMetierVise() {
   var lienFiche = reconnu
     ? lienFicheROME(fiche)
     : 'https://candidat.francetravail.fr/metierscope/recherche?motscles=' + encodeURIComponent(cible);
-  var libelleBouton = reconnu ? 'Consulter la fiche du métier (France Travail)' : 'Chercher ce métier sur France Travail';
+  var libelleBouton = reconnu ? '<span class="nom-tel">Fiche métier France Travail</span><span class="nom-large">Consulter la fiche du métier (France Travail)</span>' : '<span class="nom-tel">Chercher sur France Travail</span><span class="nom-large">Chercher ce métier sur France Travail</span>';
   var txt = reconnu
     ? 'En cliquant, vous ouvrez sa fiche complète sur France Travail. Pour choisir un autre métier, ' + TEXTE_POUR_RECOMMENCER + '.'
     : 'Saisi tel quel (l\'assistant le remettra en forme). Il n\'est pas dans notre répertoire : pour en savoir plus, cherchez-le dans le répertoire des métiers de France Travail. Pour choisir un autre métier, ' + TEXTE_POUR_RECOMMENCER + '.';
@@ -12667,7 +12667,7 @@ function pageRevelation(conserverTirage) {
       var routeAvant = (dossier.modeCreation === 'nouveau' && !dossier.cvAnalyse) ? _creerCvRouteAvantProfil() : 'projet';
       var optionsSuite = { onclickSuivant: 'verifierAvantPasserAction(\'' + routeApres + '\')' };
       if (entrepriseConcernee) { optionsSuite.onclickSuivant = 'continuerSansEntreprise(\'' + routeApres + '\')'; optionsSuite.libelleExact = true; }
-      return '<div class="barre-navigation-fixe">' + barreNavigation(routeAvant, routeApres, entrepriseConcernee ? (entrepriseManquePourSuite ? 'Continuer sans entreprise' : 'Continuer &#8594;') : (_creerCvSansAssistant() ? 'Voir mon CV &#8594;' : '&#128640; Passer à l’action'), optionsSuite) + '</div>';
+      return '<div class="barre-navigation-fixe">' + barreNavigation(routeAvant, routeApres, entrepriseConcernee ? (entrepriseManquePourSuite ? '<span class="nom-tel">Sans entreprise</span><span class="nom-large">Continuer sans entreprise</span>' : 'Continuer &#8594;') : (_creerCvSansAssistant() ? 'Voir mon CV &#8594;' : '&#128640; Passer à l’action'), optionsSuite) + '</div>';
     })();
   app.innerHTML = html;
 
@@ -12905,7 +12905,7 @@ function htmlQuestionPlafondLettre(prefs) {
     '<p class="assistant-groupe-titre"><span aria-hidden="true">&#128203;</span>Où sera lue votre lettre ?</p>' +
     '<p class="assistant-groupe-aide">Si un site vous demande de coller le texte dans une case limitée, choisissez la deuxième réponse : l’assistant écrira directement à la bonne longueur.</p>' +
     '<div class="assistant-jetons">' +
-    jeton('data-plafond-mode', 'libre', 'Sur une feuille ou dans un courriel', max === 0) +
+    jeton('data-plafond-mode', 'libre', '<span class="nom-tel">Feuille ou courriel</span><span class="nom-large">Sur une feuille ou dans un courriel</span>', max === 0) +
     jeton('data-plafond-mode', 'plafond', 'Collée dans un formulaire en ligne, avec un maximum de caractères', max > 0) +
     '</div>' + jetonsPaliers + '</div>';
 }
@@ -12918,7 +12918,7 @@ function contenuRectangleStyleCV(docActif, masquerBoutonValider, situationObliga
     var aide = g.aide;
     var gris = '';
     if (g.champ === 'niveauPoste' && !prefs.niveauPoste) {
-      aide = 'À choisir : c\'est le réglage qui pèse le plus sur le résultat.';
+      aide = 'À choisir : <span class="nom-large">c\'est le réglage qui pèse le plus sur le résultat</span><span class="nom-tel">le réglage le plus important</span>.';
     }
     if (g.champ === 'longueur' && plafondActif) {
       aide = 'Remplacée par le maximum de caractères choisi ci-dessus.';
@@ -12958,8 +12958,8 @@ function contenuRectangleStyleCV(docActif, masquerBoutonValider, situationObliga
     ? '<div class="mb-2"><button type="button" class="btn btn-outline-primary btn-sm" id="btnReprendreStyleLettrePourEntretien">' +
       '&#8635; Reprendre les réglages utilisés pour votre lettre</button></div>'
     : '';
-  return '<p class="assistant-aide">Ces choix orientent seulement l\'assistant : ils n\'apparaissent jamais sur votre CV. ' +
-    'Les réglages ci-dessous conviennent à la plupart des situations : gardez-les tels quels, ou ajustez-les.</p>' +
+  return '<p class="assistant-aide">Ces choix <span class="nom-large">orientent seulement l\'assistant : ils </span>n\'apparaissent jamais sur votre CV.<span class="nom-large"> ' +
+    'Les réglages ci-dessous conviennent à la plupart des situations : gardez-les tels quels, ou ajustez-les.</span></p>' +
     boutonReprendreStyleCv + groupes + groupeSituation +
     (masquerBoutonValider ? '' : '<div class="assistant-actions-fin">' +
       '<button type="button" class="assistant-btn plein sm" id="btnStyleCvOk">Continuer &#8594;</button>' +
@@ -13252,7 +13252,7 @@ function pageAssistant() {
     barreNavigation(docActif === 'cv' ? 'revelation' : 'resultats', 'resultats', 'Continuer &#8594;', {
       onclickPrecedent: docActif === 'cv' ? undefined : '_assistantRetourDocPrecedent()',
       suivantDesactive: !_relectureIAValideeParType[docActif],
-      suivantDesactiveMessage: 'Importez d\'abord la réponse de l\'assistant : ses propositions s\'appliquent alors toutes seules.'
+      suivantDesactiveMessage: 'Importez d\'abord la réponse de l\'assistant<span class="nom-large"> : ses propositions s\'appliquent alors toutes seules</span>.'
     }) +
     '</div>';
 
@@ -14961,7 +14961,7 @@ function contenuRectangleChoixIA(docActif, options) {
       etapes: ETAPES_DETAIL_CHOIX_IA,
       texteConfidentialite: 'Votre nom, votre adresse et vos coordonnées ne sont jamais transmis à l’assistant.'
     }) +
-    '<div><button type="button" class="assistant-btn-texte-discret" id="btnVoirTexteTransmisAssistant" aria-expanded="false" aria-controls="panneauTexteTransmis">&#128269; Voir ou modifier le texte transmis à l\'assistant' +
+    '<div><button type="button" class="assistant-btn-texte-discret" id="btnVoirTexteTransmisAssistant" aria-expanded="false" aria-controls="panneauTexteTransmis">&#128269; <span class="nom-tel">Voir le texte envoyé</span><span class="nom-large">Voir ou modifier le texte transmis à l\'assistant</span>' +
     ' <span class="assistant-badge-fac" id="badgeTexteTransmis"' + (texteModifie ? '' : ' hidden') + '>version personnalisée</span>' +
     '</button></div>' +
     // Point 15, etape 7 (01/11/2026) : plus de fenetre « Verifier les informations » ici, le texte s'ouvre sous le bouton (champ rempli a l'ouverture, avec le texte du moment).
@@ -15637,7 +15637,7 @@ function complementCVAjoutable() {
 }
 // Libellé du bouton « Continuer » : tant que le complément proposé n'est pas ajouté, il le dit clairement (décision de Denis, 2026-10-10).
 function libelleContinuerComplementCV(libelleHabituel) {
-  return complementCVEnAttente() ? 'Continuer sans le complément &#8594;' : libelleHabituel;
+  return complementCVEnAttente() ? '<span class="nom-tel">Sans le complément</span><span class="nom-large">Continuer sans le complément</span> &#8594;' : libelleHabituel;
 }
 function htmlBanniereComplementCV() {
   if (!complementCVEnAttente()) { return ''; }
@@ -17446,7 +17446,7 @@ var CONFIG_BLOC_PARCOURS = {
 // sous-section de « Formations et diplomes »). Meme contenu, meme panneau.
 var CONFIG_BLOC_CERTIFICATIONS = {
   id: 'certifications', icone: '&#128220;', titre: 'Certifications', accordNiveau: 'es',
-  introBloc: 'Permis, CACES, habilitations, secourisme : tout ce qui se prouve par un document.',
+  introBloc: 'Permis, CACES, habilitations, secourisme<span class="nom-large"> : tout ce qui se prouve par un document</span>.',
   niveau: 'recommande',
   masquerReset: true, sansResumeBloc: true, blocMultiOuvert: true, sousSectionsPlates: true,
   resume: resumeCertifications,
@@ -17483,7 +17483,7 @@ var CONFIG_BLOC_CERTIFICATIONS = {
 // juste sorti dans son propre bloc du tableau de bord.
 var CONFIG_BLOC_EXPERIENCES_PERSO = {
   id: 'experiences-perso', icone: '&#127793;', titre: 'Ce que vous avez appris ailleurs qu’au travail',
-  introBloc: 'Ce que la vie vous a appris en dehors d’un emploi : s’occuper d’un proche, tenir un foyer, rendre service autour de vous.',
+  introBloc: '<span class="nom-large">Ce que la vie vous a appris en dehors d’un emploi : s</span><span class="nom-tel">S</span>’occuper d’un proche, tenir un foyer, rendre service<span class="nom-large"> autour de vous</span>.',
   niveau: 'facultatif', // TACHE 3.12 : voir CONFIG_BLOC_VOUS
   masquerReset: true, sansResumeBloc: true, blocMultiOuvert: true, sousSectionsPlates: true, // TACHE 5bis : voir CONFIG_BLOC_VOUS
   resume: resumeExperiencesPerso,
@@ -17802,7 +17802,7 @@ function _expInlineBrancherListe(bloc, rerender) {
 }
 var CONFIG_BLOC_EXPERIENCES_PRO = {
   id: 'experiences-pro', icone: '&#128188;', titre: 'Expériences professionnelles', accordNiveau: 'es',
-  introBloc: 'Emploi, intérim, stage, apprentissage, job d’été : tout ce que vous avez fait pour un employeur, même court, même ancien.',
+  introBloc: 'Emploi, intérim, stage, apprentissage, job d’été<span class="nom-large"> : tout ce que vous avez fait pour un employeur</span>, même court, même ancien.',
   niveau: 'recommande', // TACHE 3.12 : voir CONFIG_BLOC_VOUS
   masquerReset: true, sansResumeBloc: true, blocMultiOuvert: true, sousSectionsPlates: true, // TACHE 5bis : voir CONFIG_BLOC_VOUS
   // TACHE (retour utilisateur 2026-09-14) : "complet" ici veut seulement
@@ -18213,7 +18213,7 @@ function resumeOnEditerLoisirs(idx) {
 }
 var CONFIG_BLOC_ENGAGEMENTS = {
   id: 'engagements', icone: '&#129309;', titre: 'Engagements',
-  introBloc: 'Association, bénévolat, rôle de représentant : ce que vous faites pour les autres.',
+  introBloc: 'Association, bénévolat, rôle de représentant<span class="nom-large"> : ce que vous faites pour les autres</span>.',
   niveau: 'facultatif',
   masquerReset: true, sansResumeBloc: true, blocMultiOuvert: true, sousSectionsPlates: true,
   resume: resumeEngagements,
@@ -18737,7 +18737,7 @@ function champsPrenomNomHTML(idPrenom, idNom, prenom, nom) {
       '<input type="text" class="form-control form-control-sm champ-a-completer" id="' + idNom + '" value="' + echapperAttribut(nom || '') + '"></div>';
 }
 function notePrenomNomHTML() {
-  return '<p class="small text-muted mt-1 mb-0">Le nom s’écrit en MAJUSCULES, le prénom avec une majuscule. S’ils sont à l’envers, cliquez sur « Inverser » : ils s’échangent et s’écrivent comme il faut.</p>';
+  return '<p class="small text-muted mt-1 mb-0">Le nom s’écrit en MAJUSCULES, le prénom avec une majuscule. S’ils sont à l’envers, cliquez sur « Inverser »<span class="nom-large"> : ils s’échangent et s’écrivent comme il faut</span>.</p>';
 }
 // Ecouteurs communs (une seule fois) : la fleche d'inversion, et le telephone qui se met en « 06.12.34.56.78 » en quittant le champ, partout.
 var _identiteFormatEcoute = false;
@@ -20218,7 +20218,7 @@ function _mepLibelleDe() {
   // porte le libelle de la maquette (« Style rapide (aléatoire) »). Word garde
   // « Style au hasard » (hors perimetre de ce chantier).
   if (allure === 'defaut' && _cvEcranUniqueMiseEnPage()) {
-    return { titre: 'Style rapide (aléatoire)', sous: 'Un style complet en un clic.' };
+    return { titre: 'Style rapide<span class="nom-large"> (aléatoire)</span>', sous: 'Un style complet en un clic.' };
   }
   if (allure === 'defaut' || !_cvEcranUniqueMiseEnPage()) {
     return { titre: 'Style au hasard', sous: 'Une mise en page complète, palette sûre.' };
@@ -26963,8 +26963,8 @@ function pageResultats() {
             ? (essaiModeles || (typeof mgMasquerExporterVerrouille === 'function' && mgMasquerExporterVerrouille(docActif)) ? rectMiseEnPage : (docActif === 'lettre' && bandeauCoordonneesManquantes) ? '' : (docActif === 'cv' || docActif === 'lettre' || docActif === 'entretien') ? ((!exportVerrouille && _rectDocOuvert === 'exporter') ? rectExporter : rectMiseEnPage) : rectMiseEnPage + rectExporter)
             : '<p class="assistant-aide text-center" style="margin-top:1rem;">' +
               (estDocCv
-                ? 'Importez d’abord la réponse de l’assistant ci-dessus : ses propositions s’appliquent alors toutes seules et la mise en forme devient accessible.'
-                : 'Importez d’abord la réponse de l’assistant ci-dessus : la mise en forme sera alors accessible.') +
+                ? 'Importez d’abord la réponse de l’assistant<span class="nom-large"> ci-dessus : ses propositions s’appliquent alors toutes seules et la mise en forme devient accessible</span>.'
+                : 'Importez d’abord la réponse de l’assistant<span class="nom-large"> ci-dessus : la mise en forme sera alors accessible</span>.') +
               '</p>') +
           (essaiModeles ? '' : _htmlEncartVersApprofondi(docActif, coLettreEnCoursLettreCo(dossier, docActif), venantDeEntretien) + suggestionSuivante)
         )
@@ -28046,7 +28046,7 @@ function htmlBilanPreparer() {
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', 'bilan', 'Continuer', {
       onclickPrecedent: 'bilanRetour()', onclickSuivant: 'bilanPreparerContinuer()',
       suivantDesactive: !(cvPresent && relu),
-      suivantDesactiveMessage: 'Déposez d’abord votre CV, puis relisez-le et masquez ce que vous ne voulez pas transmettre (point 1).'
+      suivantDesactiveMessage: '<span class="nom-large">Déposez d’abord votre CV, puis relisez-le et masquez ce que vous ne voulez pas transmettre</span><span class="nom-tel">Déposez et relisez votre CV</span> (point 1).'
     }) + '</div>';
 }
 
@@ -30708,7 +30708,7 @@ function htmlBilanCorrectionCloture(diagnostic) {
       '<button type="button" class="btn btn-primary" style="font-size:1.05rem;padding:0.75rem 1.5rem;font-weight:700;" id="btnClotureCta">' + libelleCta + '</button>' +
       '</div>' : '') +
     '</div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('bilan', 'bilan', 'Revenir au rapport actuel',
+    '<div class="barre-navigation-fixe">' + barreNavigation('bilan', 'bilan', 'Revenir au rapport<span class="nom-large"> actuel</span>',
       { onclickPrecedent: 'bilanRetournerChoixMode()', onclickSuivant: 'bilanRetournerChoixMode()' }) + '</div>';
 }
 
@@ -32020,7 +32020,7 @@ function htmlBilanAssistanceRelecture() {
     cartes +
     '<p class="small text-muted mb-0" style="border-top:1px solid var(--border);padding-top:0.8rem;">' + compte.selectionnes + ' modification(s) sélectionnée(s) sur ' + compte.total + '</p>' +
     htmlBilanAssistanceRecommandationsNonAutomatisables() + '</div></div>' +
-    '<div class="barre-navigation-fixe">' + barreNavigation('bilan', 'bilan', 'Appliquer les modifications sélectionnées',
+    '<div class="barre-navigation-fixe">' + barreNavigation('bilan', 'bilan', 'Appliquer<span class="nom-large"> les modifications sélectionnées</span>',
       { onclickPrecedent: 'bilanRetournerChoixMode()', onclickSuivant: 'bilanAppliquerRelectureAssistance()' }) + '</div>';
 }
 function brancherEvenementsAssistanceRelecture() {
@@ -34563,18 +34563,18 @@ function barreHautVosDocuments(f) {
       return mgHtmlBandeauEssai();
     case 'CSA':   // voie 3 : meme barre et meme bande que ses autres ecrans
       if (typeof CSA_NAV_ETAPES !== 'undefined') {
-        return barreEtapesModule(CSA_NAV_ETAPES, f.indexBarre) + (typeof _htmlBandeRevoirModule === 'function' ? _htmlBandeRevoirModule('bi-pencil-square', 'csaVoirPresentation()') : '');
+        return barreEtapesModule(CSA_NAV_ETAPES, f.indexBarre, { routeParIndex: csaRouteEtape }) + (typeof _htmlBandeRevoirModule === 'function' ? _htmlBandeRevoirModule('bi-pencil-square', 'csaVoirPresentation()') : '');
       }
       break;
     case 'CMA':   // voie 4 : meme barre et meme bande que ses autres ecrans
       if (typeof CMA_NAV_ETAPES !== 'undefined') {
-        return barreEtapesModule(CMA_NAV_ETAPES, f.indexBarre) + (typeof _htmlBandeRevoirModule === 'function' ? _htmlBandeRevoirModule('bi-lightning-charge', 'cmaVoirPresentation()') : '');
+        return barreEtapesModule(CMA_NAV_ETAPES, f.indexBarre, { routeParIndex: cmaRouteEtape }) + (typeof _htmlBandeRevoirModule === 'function' ? _htmlBandeRevoirModule('bi-lightning-charge', 'cmaVoirPresentation()') : '');
       }
       break;
     case 'DECOUVERTE':   // « A partir de mon recit » (retour Denis 2026-08-31, point 6) : barre du module, « Mon CV » courant tant que le CV n'est pas termine, puis tout vert
-      return barreEtapesModule(DECOUVERTE_NAV_ETAPES, f.indexBarre);
+      return barreEtapesModule(DECOUVERTE_NAV_ETAPES, f.indexBarre, window._decouverteOptionsBarre || undefined);   // étapes cliquables tant que le parcours vit (consigne 725)
     case 'UCPM':   // « Un CV, plusieurs metiers » : page 3 « Reference » (page 5 pour un aspect)
-      if (typeof UCPM_NAV_ETAPES !== 'undefined') { return barreEtapesModule(UCPM_NAV_ETAPES, f.indexBarre) + bande; }
+      if (typeof UCPM_NAV_ETAPES !== 'undefined') { return barreEtapesModule(UCPM_NAV_ETAPES, f.indexBarre, { routeParIndex: function (i) { return ucpmRouteEtape(i) ? 'js:ucpmEtapeDepuisInfos(' + (i + 1) + ')' : null; } }) + bande; }
       break;
     case 'PREPA_ENTRETIEN':   // sortie de « M'entrainer a un entretien » : etape « Termine » (docs/CHANTIER_ATS_ET_ENTRETIEN_AMELIORATIONS_2026-10-19.md, D2)
       if (typeof PREPA_ENTRETIEN_NAV_ETAPES !== 'undefined') { return barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, f.indexBarre, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + bande + htmlRetourReponseResultat(_prepaEntretienSituation(), '_prepaEntretienNouvelle()'); }
@@ -37973,7 +37973,7 @@ function majComptesValidationImport() {
     if (e) { e.textContent = (n === 0) ? (rub.classList.contains('est-vide') ? '' : 'rien à ajouter') : (n === 1 ? '1 élément à ajouter' : n + ' éléments à ajouter'); }
   });
   var b = document.getElementById('btnValiderImport');
-  if (b) { b.textContent = (total === 0) ? 'Valider (aucun ajout)' : 'Valider (' + total + (total > 1 ? ' éléments)' : ' élément)'); }
+  if (b) { b.innerHTML = (total === 0) ? 'Valider (aucun ajout)' : 'Valider (' + total + '<span class="nom-large">' + (total > 1 ? ' éléments' : ' élément') + '</span>)'; }
   return total;
 }
 

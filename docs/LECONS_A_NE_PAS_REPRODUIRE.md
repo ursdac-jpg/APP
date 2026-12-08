@@ -2054,3 +2054,18 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 - **Symptôme** : au moment de valider, l’outil de veille demandait à Denis d’écrire lui-même ce qui avait changé dans deux fiches préparées par Claude.
 - **Cause** : le dépôt portait `maj_resume` mais pas de nouvelle ligne `revisions` ; le gabarit ne montrait aucune des deux et le contrôle ne les exigeait pas.
 - **Règle** : toute mise à jour porte les deux phrases. Le gabarit les montre, le contrôle les exige, et l’outil en propose une si une réponse l’oublie.
+
+### 9.270 Un essai complet qui ne dit rien avant la fin a été pris pour un essai bloqué (2026-12-08)
+- **Symptôme** : `lancerEssais.js` coupé deux fois (le 07/12 et le 08/12) sans aucun résultat.
+- **Cause** : 226 essais à la file, plus d’une heure, et rien n’est écrit avant la dernière ligne.
+- **Règle** : lancer les essais un par un avec une limite de temps, en quatre morceaux en parallèle, avec une ligne écrite après chaque essai.
+
+### 9.271 Une règle sur les réponses collées vérifiée seulement là où il y a une barre d’étapes (2026-12-08)
+- **Symptôme** : la règle « revenir en arrière ne fait rien perdre » était annoncée partout, alors que « Affiner ma recherche » (Comprendre le cadre) et les chiffres vidaient tout.
+- **Cause** : l’inventaire des parcours était parti des barres d’étapes.
+- **Règle** : pour une règle qui porte sur ce que la personne saisit ou colle, inventorier par les zones de saisie et de collage des écrans atteignables.
+
+### 9.269 Les contrôles téléphone ne regardaient ni la hauteur des boutons ni la marge de la barre du bas (2026-12-07)
+- **Symptôme** : Denis voit « Voir mon résultat » sur deux lignes et des dizaines de boutons épais, alors que les balayages téléphone étaient verts.
+- **Cause** : la mesure ne cherchait que les débordements et les cibles trop petites ; on avait même autorisé le passage à la ligne pour supprimer un débordement. La barre gardait les 3rem de marge de l’ordinateur.
+- **Règle** : sur téléphone, un nom de bouton tient sur une ligne (deux au plus) ; avant d’autoriser un retour à la ligne, chercher d’abord la place perdue autour (marges), puis raccourcir le nom (B.84). Tout nouveau bouton se vérifie à 360 px.

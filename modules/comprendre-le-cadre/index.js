@@ -334,8 +334,8 @@ var COMPRENDRE_LE_CADRE_TON_RECHERCHE =
 // `_comprendreLeCadreEtat` et NON persisté : décision Denis 2026-09-06,
 // rien n'est gardé (on ignore le temps écoulé entre deux ouvertures et ce
 // qui aura changé dans la loi ; une réponse ancienne serait un risque).
-// Vit en mémoire de page uniquement ; remis à zéro à chaque nouvelle
-// recherche et à chaque sortie du module.
+// Vit en mémoire de page uniquement ; remis à zéro seulement par
+// « Nouvelle recherche » : revenir en arrière n'efface rien (consigne 728).
 var _comprendreLeCadreRecherche = null;
 function _comprendreLeCadreRechercheNeuve() {
   _comprendreLeCadreRecherche = {
@@ -344,6 +344,10 @@ function _comprendreLeCadreRechercheNeuve() {
     sujetsChoisis: [], reponsesQuestions: {}, contexteLibre: '',
     brutReponse1: '', brutReponse2: ''
   };
+}
+function _comprendreLeCadreRechercheCourante() {
+  if (!_comprendreLeCadreRecherche) { _comprendreLeCadreRechercheNeuve(); }
+  return _comprendreLeCadreRecherche;
 }
 
 // Icône (Bootstrap Icons, cohérent avec le reste d'ERIP - jamais un
@@ -518,7 +522,7 @@ function _comprendreLeCadreDateFr(s) {
   var mAM = d.match(/^(\d{4})-(\d{2})$/);
   if (mAM) { return (COMPRENDRE_LE_CADRE_MOIS_FR[parseInt(mAM[2], 10) - 1] || mAM[2]) + ' ' + mAM[1]; }
   var mC = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (mC) { return parseInt(mC[3], 10) + ' ' + (COMPRENDRE_LE_CADRE_MOIS_FR[parseInt(mC[2], 10) - 1] || mC[2]) + ' ' + mC[1]; }
+  if (mC) { return (parseInt(mC[3], 10) === 1 ? '1er' : parseInt(mC[3], 10)) + ' ' + (COMPRENDRE_LE_CADRE_MOIS_FR[parseInt(mC[2], 10) - 1] || mC[2]) + ' ' + mC[1]; }
   return d;
 }
 
@@ -2065,7 +2069,8 @@ function _comprendreLeCadreRenduOrienteur() {
     '</div>' +
     '<textarea id="comprendreLeCadreRechercheTexte" class="comprendre-le-cadre-textarea" rows="4" ' +
       'placeholder="Par exemple : je viens de trouver un emploi à trente kilomètres, je n\'ai pas le permis, ' +
-      'j\'ai encore des dettes d\'un ancien loyer et je ne sais pas si je peux être aidé pour la voiture..."></textarea>' +
+      'j\'ai encore des dettes d\'un ancien loyer et je ne sais pas si je peux être aidé pour la voiture...">' +
+      _comprendreLeCadreEchapper((_comprendreLeCadreRecherche || {}).texteLibre || '') + '</textarea>' +
     '<p class="small text-muted mt-1 mb-2">L\'application prépare un texte de recherche. Vous le collez chez un assistant en ligne, ' +
       'qui vous renvoie les sujets que votre message touche (pas un avis sur vous), et vous pose au besoin quelques questions.</p>' +
     '<button type="button" class="btn btn-primary" id="comprendreLeCadreRecherchePreparer" disabled>' +
@@ -2131,10 +2136,16 @@ function _comprendreLeCadreRenduCollageRecherche(cfg) {
         return '<a class="comprendre-le-cadre-assistant" href="' + a.url + '" target="_blank" rel="noopener">' + a.nom + '</a>';
       }).join('') + '</div>';
   }
-  return '' +
-    _comprendreLeCadreRenduBoutonRetour(cfg.retourLabel) +
-    '<h1><i class="bi bi-search"></i> ' + cfg.titre + '</h1>' +
+  // Revenir sur cet écran avec une réponse déjà collée : on le dit, et on continue sans rien refaire.
+  var retour = _comprendreLeCadreRetourReponse(cfg);
+  var suivant = '<button type="button" class="btn btn-primary" id="' + cfg.btnSuivantId + '">' +
+    cfg.btnSuivantLabel + ' <i class="bi bi-arrow-right"></i></button>';
+  var tete = _comprendreLeCadreRenduBoutonRetour(cfg.retourLabel) +
+    '<h1><i class="bi bi-search"></i> ' + cfg.titre + '</h1>';
+  if (retour.masque) { return tete + retour.bloc + suivant; }
+  return tete +
     '<p class="fs-6">' + cfg.sousTitre + '</p>' +
+    retour.bloc +
     '<div class="comprendre-le-cadre-prompt">' + _comprendreLeCadreEchapper(cfg.promptTexte) + '</div>' +
     '<button type="button" class="btn btn-primary mt-2 mb-3" id="' + cfg.btnCopierId + '">' +
       '<i class="bi bi-clipboard"></i> Copier le texte</button>' +
@@ -2144,10 +2155,21 @@ function _comprendreLeCadreRenduCollageRecherche(cfg) {
     (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('chatgpt-recherche-web') : '') +
     '<p class="small text-muted mb-1 mt-2"><strong>2.</strong> Copiez sa réponse et collez-la ici :</p>' +
     '<textarea id="' + cfg.reponseId + '" class="comprendre-le-cadre-textarea" rows="5" ' +
-      'placeholder="Collez ici la réponse de l\'assistant..."></textarea>' +
+      'placeholder="Collez ici la réponse de l\'assistant...">' + (cfg.nouvelle ? '' : _comprendreLeCadreEchapper(cfg.brut || '')) + '</textarea>' +
     '<p class="small text-danger mt-1 mb-2" id="' + cfg.errId + '" hidden></p>' +
-    '<button type="button" class="btn btn-primary" id="' + cfg.btnSuivantId + '">' +
-      cfg.btnSuivantLabel + ' <i class="bi bi-arrow-right"></i></button>';
+    '<div id="comprendreLeCadreRechercheArrivee"></div>' +
+    suivant;
+}
+
+// La situation de l'écran « copier / coller » (brique commune « retour après une réponse »).
+function _comprendreLeCadreRetourReponse(cfg) {
+  if (typeof retourReponseSituation !== 'function') { return { bloc: '', masque: false }; }
+  var o = {
+    situation: retourReponseSituation(!!cfg.brut, cfg.empreinte, retourReponseEmpreinte([cfg.promptTexte])),
+    nouvelleDemande: !!cfg.nouvelle,
+    quoi: cfg.quoi
+  };
+  return { bloc: htmlRetourReponseDemande(o), masque: retourReponseMasqueLesAssistants(o) };
 }
 
 function _comprendreLeCadreRenduRecherchePrompt1() {
@@ -2156,6 +2178,10 @@ function _comprendreLeCadreRenduRecherchePrompt1() {
     titre: 'Le texte de recherche',
     sousTitre: 'L\'application a préparé ce texte à partir de ce que vous avez écrit. Vous n\'avez rien à rédiger.',
     promptTexte: _comprendreLeCadreRecherchePrompt1(),
+    brut: (_comprendreLeCadreRecherche || {}).brutReponse1,
+    empreinte: (_comprendreLeCadreRecherche || {}).empreinte1,
+    nouvelle: (_comprendreLeCadreRecherche || {}).nouvelle1,
+    quoi: 'votre texte ou votre territoire',
     btnCopierId: 'comprendreLeCadreRechercheCopier1',
     reponseId: 'comprendreLeCadreRechercheReponse1',
     errId: 'comprendreLeCadreRechercheErr1',
@@ -2170,6 +2196,10 @@ function _comprendreLeCadreRenduRecherchePrompt2() {
     titre: 'Le texte de recherche approfondie',
     sousTitre: 'Préparé à partir des sujets choisis et de vos réponses.',
     promptTexte: _comprendreLeCadreRecherchePrompt2(),
+    brut: (_comprendreLeCadreRecherche || {}).brutReponse2,
+    empreinte: (_comprendreLeCadreRecherche || {}).empreinte2,
+    nouvelle: (_comprendreLeCadreRecherche || {}).nouvelle2,
+    quoi: 'vos sujets ou vos précisions',
     btnCopierId: 'comprendreLeCadreRechercheCopier2',
     reponseId: 'comprendreLeCadreRechercheReponse2',
     errId: 'comprendreLeCadreRechercheErr2',
@@ -2210,7 +2240,7 @@ function _comprendreLeCadreRenduRechercheSujets() {
     ? r.sujets.map(function (s, i) {
         var estRayon = !!RAYON_LABEL[s.domaine];
         return '<label class="comprendre-le-cadre-sujet" for="comprendreLeCadreSujet' + i + '">' +
-          '<input type="checkbox" class="comprendre-le-cadre-sujet-case" id="comprendreLeCadreSujet' + i + '" data-comprendre-le-cadre-sujet-index="' + i + '">' +
+          '<input type="checkbox" class="comprendre-le-cadre-sujet-case" id="comprendreLeCadreSujet' + i + '" data-comprendre-le-cadre-sujet-index="' + i + '"' + ((r.sujetsChoisis || []).indexOf(i) !== -1 ? ' checked' : '') + '>' +
           '<span class="comprendre-le-cadre-sujet-corps">' +
             '<span class="comprendre-le-cadre-sujet-titre">' + _comprendreLeCadreEchapper(s.titre) +
               (s.domaine ? ' <span class="comprendre-le-cadre-badge">' + _comprendreLeCadreEchapper(domaineLabel(s.domaine)) + '</span>' : '') +
@@ -2292,7 +2322,8 @@ function _comprendreLeCadreRenduRechercheQuestions() {
 function _comprendreLeCadreRecherchePrompt2() {
   var r = _comprendreLeCadreRecherche || {};
   var sujets = r.sujetsChoisis.map(function (i) { return (r.sujets[i] || {}).titre; }).filter(Boolean);
-  var precisions = Object.keys(r.reponsesQuestions).map(function (q) {
+  // Seulement les questions posées à l'écran : une réponse gardée pour un sujet décoché ne part pas.
+  var precisions = (r.questionsPosees || Object.keys(r.reponsesQuestions)).map(function (q) {
     var a = (r.reponsesQuestions[q] || '').trim();
     return a ? '- ' + q + ' ' + a : '';
   }).filter(Boolean).join("\n");
@@ -2385,7 +2416,6 @@ function _comprendreLeCadreBrancherRechercheResultat() {
   var btnFin = document.getElementById('comprendreLeCadreRechercheFin');
   if (btnFin) {
     btnFin.addEventListener('click', function () {
-      _comprendreLeCadreRecherche = null;
       _comprendreLeCadreEtat.ecran = 'accueil';
       pageComprendreLeCadre();
     });
@@ -3035,15 +3065,25 @@ function _comprendreLeCadreBrancherRetour(onRetour) {
 // l'état des autres cases déjà cochées) - même principe que
 // orienteurMaj() dans la maquette.
 function _comprendreLeCadreBrancherOrienteur() {
-  document.querySelectorAll('#comprendreLeCadreOrienteurCases [data-comprendre-le-cadre-case]').forEach(function (btn) {
+  var cases = document.querySelectorAll('#comprendreLeCadreOrienteurCases [data-comprendre-le-cadre-case]');
+  var cocher = function (btn, actif) {
+    btn.classList.toggle('active', actif);
+    btn.setAttribute('aria-pressed', actif ? 'true' : 'false');
+    var icone = btn.querySelector('i.bi');
+    if (icone) { icone.className = actif ? 'bi bi-check-square-fill' : 'bi bi-square'; }
+  };
+  var gardees = (_comprendreLeCadreRecherche || {}).casesCochees || [];
+  cases.forEach(function (btn, i) {
+    if (gardees.indexOf(i) !== -1) { cocher(btn, true); }
     btn.addEventListener('click', function () {
-      var actif = this.classList.toggle('active');
-      this.setAttribute('aria-pressed', actif ? 'true' : 'false');
-      var icone = this.querySelector('i.bi');
-      if (icone) { icone.className = actif ? 'bi bi-check-square-fill' : 'bi bi-square'; }
+      cocher(this, !this.classList.contains('active'));
+      var r = _comprendreLeCadreRechercheCourante();
+      r.casesCochees = [];
+      cases.forEach(function (b, j) { if (b.classList.contains('active')) { r.casesCochees.push(j); } });
       _comprendreLeCadreOrienteurMettreAJour();
     });
   });
+  if (gardees.length) { _comprendreLeCadreOrienteurMettreAJour(true); }
 
   // Partie 2 : le champ libre. Le bouton « Préparer ma recherche » ne
   // s'active qu'avec au moins quelques mots (garde-fou contre le clic à
@@ -3052,11 +3092,10 @@ function _comprendreLeCadreBrancherOrienteur() {
   var btnPreparer = document.getElementById('comprendreLeCadreRecherchePreparer');
   if (champ && btnPreparer) {
     var maj = function () { btnPreparer.disabled = champ.value.trim().length < 10; };
-    champ.addEventListener('input', maj);
+    champ.addEventListener('input', function () { _comprendreLeCadreRechercheCourante().texteLibre = champ.value; maj(); });
     maj();
     btnPreparer.addEventListener('click', function () {
-      _comprendreLeCadreRechercheNeuve();
-      _comprendreLeCadreRecherche.texteLibre = champ.value.trim();
+      _comprendreLeCadreRechercheCourante().texteLibre = champ.value.trim();
       _comprendreLeCadreEtat.ecran = 'recherche-prompt1';
       pageComprendreLeCadre();
       if (typeof trackEvenement === 'function') { trackEvenement('comprendre_le_cadre_recherche_libre_demarree'); }
@@ -3084,9 +3123,10 @@ function _comprendreLeCadreBrancherCollageRecherche(cfg) {
   var btnSuivant = document.getElementById(cfg.btnSuivantId);
   var champ = document.getElementById(cfg.reponseId);
   var err = document.getElementById(cfg.errId);
-  if (btnSuivant && champ) {
+  if (btnSuivant) {
     btnSuivant.addEventListener('click', function () {
-      var brut = champ.value.trim();
+      var brut = champ ? champ.value.trim() : (cfg.brutGarde || '');
+      if (cfg.brutGarde && brut === cfg.brutGarde) { cfg.onContinuer(); return; }
       if (brut.length < 20) {
         if (err) { err.hidden = false; err.textContent = 'Collez d\'abord la réponse de l\'assistant.'; }
         return;
@@ -3094,6 +3134,17 @@ function _comprendreLeCadreBrancherCollageRecherche(cfg) {
       cfg.onSuivant(brut);
     });
   }
+  if (typeof brancherRetourReponse === 'function') {
+    brancherRetourReponse({
+      nouvelle: function () { _comprendreLeCadreRecherche[cfg.drapeauNouvelle] = true; pageComprendreLeCadre(); },
+      garder: function () { _comprendreLeCadreRecherche[cfg.drapeauNouvelle] = false; pageComprendreLeCadre(); }
+    });
+  }
+}
+
+function _comprendreLeCadreAllerRecherche(ecran) {
+  _comprendreLeCadreEtat.ecran = ecran;
+  pageComprendreLeCadre();
 }
 
 function _comprendreLeCadreBrancherRecherchePrompt1() {
@@ -3103,19 +3154,36 @@ function _comprendreLeCadreBrancherRecherchePrompt1() {
     reponseId: 'comprendreLeCadreRechercheReponse1',
     errId: 'comprendreLeCadreRechercheErr1',
     btnSuivantId: 'comprendreLeCadreRechercheVoirSujets',
+    brutGarde: (_comprendreLeCadreRecherche || {}).brutReponse1,
+    drapeauNouvelle: 'nouvelle1',
+    onContinuer: function () { _comprendreLeCadreAllerRecherche('recherche-sujets'); },
     onSuivant: function (brut) {
-      var parse = _comprendreLeCadreParserReponse1(brut);
       var r = _comprendreLeCadreRecherche;
-      r.brutReponse1 = brut;
-      r.reformulation = parse ? parse.reformulation : '';
-      r.sujets = parse ? parse.sujets : [];
-      r.questionsAssistant = parse ? parse.questions : [];
-      r.sujetsChoisis = [];
-      _comprendreLeCadreEtat.ecran = 'recherche-sujets';
-      pageComprendreLeCadre();
-      if (typeof trackEvenement === 'function') {
-        trackEvenement('comprendre_le_cadre_recherche_sujets_extraits', { sujets: r.sujets.length, questions: r.questionsAssistant.length });
+      var prendre = function () {
+        var parse = _comprendreLeCadreParserReponse1(brut);
+        r.empreinte1 = typeof retourReponseEmpreinte === 'function' ? retourReponseEmpreinte([_comprendreLeCadreRecherchePrompt1()]) : '';
+        r.nouvelle1 = false;
+        r.brutReponse1 = brut;
+        r.reformulation = parse ? parse.reformulation : '';
+        r.sujets = parse ? parse.sujets : [];
+        r.questionsAssistant = parse ? parse.questions : [];
+        r.sujetsChoisis = [];
+        _comprendreLeCadreAllerRecherche('recherche-sujets');
+        if (typeof trackEvenement === 'function') {
+          trackEvenement('comprendre_le_cadre_recherche_sujets_extraits', { sujets: r.sujets.length, questions: r.questionsAssistant.length });
+        }
+      };
+      // Des sujets étaient cochés : la nouvelle réponse ne les remplace qu'avec l'accord de la personne.
+      var zone = document.getElementById('comprendreLeCadreRechercheArrivee');
+      if (zone && r.sujetsChoisis.length && typeof htmlRetourReponseArrivee === 'function') {
+        zone.innerHTML = htmlRetourReponseArrivee({ nombre: r.sujetsChoisis.length, unite: ['sujet', 'sujets'], lieu: 'Les sujets' });
+        brancherRetourReponse({
+          prendre: prendre,
+          ancienne: function () { r.nouvelle1 = false; _comprendreLeCadreAllerRecherche('recherche-sujets'); }
+        });
+        return;
       }
+      prendre();
     }
   });
 }
@@ -3127,10 +3195,15 @@ function _comprendreLeCadreBrancherRecherchePrompt2() {
     reponseId: 'comprendreLeCadreRechercheReponse2',
     errId: 'comprendreLeCadreRechercheErr2',
     btnSuivantId: 'comprendreLeCadreRechercheVoirResultat',
+    brutGarde: (_comprendreLeCadreRecherche || {}).brutReponse2,
+    drapeauNouvelle: 'nouvelle2',
+    onContinuer: function () { _comprendreLeCadreAllerRecherche('recherche-resultat'); },
     onSuivant: function (brut) {
-      _comprendreLeCadreRecherche.brutReponse2 = brut;
-      _comprendreLeCadreEtat.ecran = 'recherche-resultat';
-      pageComprendreLeCadre();
+      var r = _comprendreLeCadreRecherche;
+      r.brutReponse2 = brut;
+      r.empreinte2 = typeof retourReponseEmpreinte === 'function' ? retourReponseEmpreinte([_comprendreLeCadreRecherchePrompt2()]) : '';
+      r.nouvelle2 = false;
+      _comprendreLeCadreAllerRecherche('recherche-resultat');
     }
   });
 }
@@ -3171,16 +3244,20 @@ function _comprendreLeCadreBrancherRechercheSujets() {
 // au 2e texte de recherche. Rien n'est enregistré (option A).
 function _comprendreLeCadreBrancherRechercheQuestions() {
   var r = _comprendreLeCadreRecherche || {};
-  r.reponsesQuestions = {};
+  r.reponsesQuestions = r.reponsesQuestions || {};
+  r.questionsPosees = [];
   document.querySelectorAll('[data-comprendre-le-cadre-question]').forEach(function (input) {
     var label = document.querySelector('label[for="' + input.id + '"]');
     var question = label ? label.textContent.trim() : input.id;
+    r.questionsPosees.push(question);
+    input.value = r.reponsesQuestions[question] || '';
     input.addEventListener('input', function () {
       r.reponsesQuestions[question] = this.value;
     });
   });
   var contexte = document.getElementById('comprendreLeCadreRechercheContexte');
   if (contexte) {
+    contexte.value = r.contexteLibre || '';
     contexte.addEventListener('input', function () { r.contexteLibre = this.value; });
   }
   var btn = document.getElementById('comprendreLeCadreRechercheVersPrompt2');
@@ -3192,7 +3269,7 @@ function _comprendreLeCadreBrancherRechercheQuestions() {
   }
 }
 
-function _comprendreLeCadreOrienteurMettreAJour() {
+function _comprendreLeCadreOrienteurMettreAJour(sansMesure) {
   var actifs = Array.prototype.map.call(
     document.querySelectorAll('#comprendreLeCadreOrienteurCases .active'),
     function (b) { return b.dataset.comprendreLeCadreCase; }
@@ -3215,7 +3292,7 @@ function _comprendreLeCadreOrienteurMettreAJour() {
       _comprendreLeCadreOuvrirRayon(this.dataset.comprendreLeCadreSuggestion);
     });
   });
-  if (typeof trackEvenement === 'function') { trackEvenement('comprendre_le_cadre_orienteur_case_cochee', { nb: actifs.length }); }
+  if (!sansMesure && typeof trackEvenement === 'function') { trackEvenement('comprendre_le_cadre_orienteur_case_cochee', { nb: actifs.length }); }
 }
 
 function _comprendreLeCadreBrancherListeFiches() {
@@ -3444,6 +3521,8 @@ function pageComprendreLeCadre() {
   // avait un, est terminé.
   _comprendreLeCadreDetourPresentation = false;
   _comprendreLeCadreInscrireHistorique();
+  // Une recherche effacée (« Nouvelle recherche ») puis la flèche « Précédent » : on repart de la page de recherche.
+  if (!_comprendreLeCadreRecherche && String(_comprendreLeCadreEtat.ecran).indexOf('recherche-') === 0) { _comprendreLeCadreEtat.ecran = 'orienteur'; }
   var corpsHTML, brancherCorps, evenement, evenementDonnees;
   var outilCourant = COMPRENDRE_LE_CADRE_OUTILS.filter(function (o) { return o.dossier === _comprendreLeCadreEtat.ecran; })[0];
 

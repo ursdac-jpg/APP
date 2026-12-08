@@ -31,6 +31,7 @@ test('_comprendreLeCadreDateFr : "annee-mois-jour" devient "jour mois annee"', (
   assert.equal(_comprendreLeCadreDateFr('2026-09-05'), '5 sept. 2026');
   assert.equal(_comprendreLeCadreDateFr('2026-10-13'), '13 oct. 2026');
   assert.equal(_comprendreLeCadreDateFr('2026-12-25'), '25 déc. 2026');
+  assert.equal(_comprendreLeCadreDateFr('2027-01-01'), '1er janv. 2027');   // le premier du mois s’écrit « 1er »
 });
 
 test('_comprendreLeCadreDateFr : toute autre forme rendue telle quelle', () => {

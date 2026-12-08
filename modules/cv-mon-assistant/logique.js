@@ -291,7 +291,7 @@ function cmaExporterEtat(etat, versResultats) {
   var repondu = cmaLettreRepondue(e);
   if (!docs.length && !_cmaPropre(offre) && !repondu && !versResultats) { return null; }
   var l = e.lettre || {};
-  return {
+  var sortie = {
     facon: (e.facon === 'depot' || e.facon === 'json') ? e.facon : null,
     docs: docs,
     offre: offre,
@@ -300,6 +300,8 @@ function cmaExporterEtat(etat, versResultats) {
     nomDest: typeof e.nomDest === 'string' ? e.nomDest : '',
     versResultats: !!versResultats
   };
+  if (e.empreinteRecue) { sortie.empreinteRecue = String(e.empreinteRecue); }
+  return sortie;
 }
 // L'état de travail à partir de ce qu'un fichier contient (n'importe quoi, jamais de plantage) : { etat, versResultats }. Le premier document est toujours un CV.
 function cmaNormaliserEtat(brut) {
@@ -320,7 +322,8 @@ function cmaNormaliserEtat(brut) {
       offre: typeof b.offre === 'string' ? b.offre : '',
       assistantId: '', assistantNom: '', assistantUrl: '', reponse: '', nouvelle: null, reimportFait: '', guidage: 'direct',
       choixDest: CMA_CHOIX_DESTINATAIRE.some(function (c) { return c.id === b.choixDest; }) ? b.choixDest : '',
-      nomDest: typeof b.nomDest === 'string' ? b.nomDest : ''
+      nomDest: typeof b.nomDest === 'string' ? b.nomDest : '',
+      empreinteRecue: typeof b.empreinteRecue === 'string' ? b.empreinteRecue : ''
     },
     versResultats: b.versResultats === true
   };

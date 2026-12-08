@@ -55,7 +55,7 @@ async function jouer(a, j) {
   const encart = await a.ev(() => !!document.getElementById('encartEntrepriseManquante'));
   j.info('Votre profil : message « entreprise non indiquée » affiché dès l’arrivée : ' + encart + ', bouton de droite « ' + e.avant + ' »');
   if (encart) {
-    if (!/Continuer sans entreprise/.test(e.avant || '')) { j.ko('Votre profil : le bouton de droite devrait s’appeler « Continuer sans entreprise » (il s’appelle « ' + e.avant + ' »)'); }
+    if (!/(Continuer sans|^Sans) entreprise/.test(e.avant || '')) { j.ko('Votre profil : le bouton de droite devrait s’appeler « Continuer sans entreprise » (il s’appelle « ' + e.avant + ' »)'); }
     j.info('« Continuer sans entreprise » (barre du bas) : ' + await a.suiv()); await a.attendre(900);
   }
   e = await a.ecran();

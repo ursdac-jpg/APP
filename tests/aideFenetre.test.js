@@ -180,7 +180,7 @@ test("le guide est UN seul bloc (« Me guider ») : visite dans l'ordre + liste 
   assert.ok(!/afVueMontrer|data-af-vue="montrer"|afw-choix2|afw-opt/.test(mod), 'reste de l’ancienne vue « Me montrer, pas à pas »');
   assert.ok(!/Lire l’essentiel['"]\s*,\s*['"]Ce que vous pouvez faire ici/.test(mod), 'reste de la porte « Lire l’essentiel »');
   assert.match(mod, /function afGuide\(\)/);
-  assert.match(mod, /Lancer la visite dans l’ordre \(/);
+  assert.match(mod, /Lancer la visite dans l’ordre<\/span> \(/);   // nom complet sur ordinateur, « Visite guidée » sur téléphone (consigne 737)
   assert.match(mod, /data-af-act="visite"/);
   assert.match(mod, /<details class="afg-points"/);
   assert.match(mod, /data-af-pt="/);

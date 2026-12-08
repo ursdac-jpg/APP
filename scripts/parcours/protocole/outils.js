@@ -59,10 +59,12 @@ window.__P = (function () {
     b.click(); await attente(1300); return 'ok:' + l;
   };
   P.retour = async function () { var b = P.boutonRetour(); if (!b) { return 'PAS DE RETOUR'; } b.click(); await attente(1000); return 'ok'; };
+  // Sur un écran étroit un bouton peut montrer un nom court (classes nom-tel / nom-large) : à défaut du nom vu, on cherche dans le nom complet.
+  var nomme = function (liste, re) { if (!re) { return liste[0] || null; } var r = new RegExp(re); return liste.filter(function (x) { return r.test(x.innerText); })[0] || liste.filter(function (x) { return r.test(x.textContent); })[0] || null; };
   P.clic = async function (sel, re) {
     var e = null;
-    if (typeof sel === 'string' && sel) { e = [].slice.call(document.querySelectorAll(sel)).filter(visible).filter(function (x) { return !re || new RegExp(re).test(x.innerText); })[0] || null; }
-    else if (re) { e = [].slice.call(document.querySelectorAll('#app button, #app a, #app [role=button], #app summary')).filter(visible).filter(function (x) { return new RegExp(re).test(x.innerText); })[0] || null; }
+    if (typeof sel === 'string' && sel) { e = [].slice.call(document.querySelectorAll(sel)).filter(visible); e = nomme(e, re); }
+    else if (re) { e = [].slice.call(document.querySelectorAll('#app button, #app a, #app [role=button], #app summary')).filter(visible); e = nomme(e, re); }
     if (!e) { return 'ABSENT ' + (sel || '') + ' ' + (re || ''); }
     e.click(); await attente(800); return 'ok';
   };
