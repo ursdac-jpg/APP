@@ -9377,7 +9377,8 @@ function _prepLERouteEtape(i) {
   if (i === 0) { return 'js:_prepLERetourDepot()'; }
   if (!(_prepLEEtat && _prepLEEtat.cvTexte && _prepLEEtat.relectureFaite) || !_prepLELecture()) { return null; }
   if (i === 1 || i === 2) { return "js:_prepLEBarreEcran('echange')"; }
-  return i === 3 ? 'js:_prepLETerminerStructuration()' : null;
+  if (i === 3) { return 'js:_prepLETerminerStructuration()'; }
+  return i === 4 ? 'resultats' : null;   // « Vos documents » reste cliquable une fois atteint, comme depuis « Vos informations »
 }
 // « Préparer » ou « Assistant » cliqué depuis une page plus loin dans le parcours.
 function _prepLEBarreEcran(ecran) {

@@ -213,6 +213,10 @@ function _mplConfigPassage(etat) {
     attrAssistant: 'data-assistant-monplan',
     idErreur: 'mplErreurChoixIA',
     nomSuivi: 'mon_plan',
+    dejaRecu: mplPlan(etat) ? {
+      suite: 'Votre plan actuel est gardé tant que la nouvelle réponse n’est pas arrivée. Dans le nouveau, seules les actions reprises mot pour mot restent cochées.',
+      garder: function () { mplAllerVue('plan'); }
+    } : null,
     recapHtml: _mplRecap(etat, sources),
     etapes: MPL_ETAPES,
     texteConfidentialite: 'Seuls ce que vous avez coché et vos trois réponses partent chez l’assistant, avec vos mots : ni votre nom, ni votre adresse, ni votre téléphone.',

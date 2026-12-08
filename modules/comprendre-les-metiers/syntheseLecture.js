@@ -200,6 +200,10 @@ function _synConfigPassage(etat) {
       return '';
     },
     construireTexte: function () { var d = synDemandeComplete(etat); return d ? d.texte : ''; },
+    dejaRecu: synEtat().lecture ? {
+      suite: 'Votre lecture actuelle est gardée tant que la nouvelle réponse n’est pas arrivée.',
+      garder: function () { cmvAller('lecture'); }
+    } : null,
     module: { libelleSuite: 'Voir ma lecture', recuTexte: 'La réponse est bien reçue : elle se termine comme prévu. La page « Ma lecture » vous dira si une deuxième partie est attendue.', quoi: 'L’assistant vient de lire vos résultats.', pourquoi: 'Vous découvrez des pistes de réflexion à partir de ce que vous avez fait.',
       verif: 'lisez chaque piste avec attention : ce sont des idées à confirmer ou à changer, jamais une décision.' },
     verifier: function (texte) {

@@ -43139,7 +43139,7 @@ var AIDE_PAGES = {
       texte: 'Un espace personnel toujours accessible, pour noter en un instant ce qui vous passe par la tête - une idée, un numéro à rappeler, une offre repérée - sans avoir à décider tout de suite quoi en faire. Cliquez pour ouvrir un petit panneau de capture rapide, sans quitter la page où vous êtes ; « Voir tout mon Carnet » ouvre l’espace complet, où vous pouvez aussi transformer une note en Repère quand vous le décidez. Ce carnet n’est jamais lu ni analysé automatiquement.' },
     // Aide à jour (04/12/2026) : les trois boutons ronds qui manquaient à la visite de l'accueil.
     { selecteur: '#btnNouveautes', icone: '<i class="bi bi-megaphone"></i>', titre: 'Nouveautés',
-      texte: 'Ce bouton ouvre la page des nouveautés : ce qui a été ajouté ou amélioré dans l’application, ce qui vient de changer dans les règles, les chiffres du moment et les problèmes corrigés. Une pastille indique ce que vous n’avez pas encore vu.' },
+      texte: 'Ce bouton ouvre la page des nouveautés : ce qui a été ajouté ou amélioré dans l’application, ce qui vient de changer dans les règles, les chiffres du moment et les problèmes corrigés. Une pastille indique combien d’éléments arrivés depuis moins de 7 jours vous n’avez pas encore regardés.' },
     { selecteur: '#btnAide', icone: '<i class="bi bi-lightbulb"></i>', titre: 'L’aide (l’ampoule)',
       texte: 'Ce bouton, présent sur toutes les pages, vous explique la page où vous êtes. Vous pouvez le toucher à tout moment, sans rien perdre de ce que vous faisiez.' },
     { selecteur: '#btnIntroduction', icone: '<i class="bi bi-compass"></i>', titre: 'Introduction',
@@ -43363,10 +43363,12 @@ var AIDE_PAGES = {
       texte: function () {
         var mots = ['Aucune', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
         var n = (typeof NV_ENTREES !== 'undefined') ? NV_ENTREES.length : 4;
-        return (mots[n] || n) + ' entrées en haut de la page, chacune avec son nombre : les nouveautés de l’application (du plus récent au plus ancien ; ce que vous n’avez pas encore vu porte la mention « Nouveau », et les ajouts des 7 derniers jours ont un bouton pour les essayer), ce qui vient de changer dans les droits et les règles, les chiffres clés du moment, et les problèmes corrigés après les signalements.';
+        return (mots[n] || n) + ' entrées en haut de la page, chacune avec son nombre : les nouveautés de l’application (les ajouts des 7 derniers jours sont réunis en premier sous « Nouveau », avec un bouton pour les essayer), ce qui vient de changer dans les droits et les règles, les chiffres clés du moment, et les problèmes corrigés après les signalements.';
       } },
+    { selecteur: '.nv-onglets', icone: '&#128209;', titre: 'Choisir ce que vous voulez voir',
+      texte: '« Tout » montre toute la liste. « Nouveau » garde ce qui est arrivé dans l’application depuis moins de 7 jours. « À venir », dans les droits et les chiffres, garde ce qui est déjà décidé ou annoncé, mais pas encore là.' },
     { selecteur: '.nv-filtres', icone: '&#128269;', titre: 'Filtrer et chercher',
-      texte: 'Tout est affiché : le filtre sert à ne garder que ce qui vous intéresse (ce que vous n’avez pas encore vu, une période, une carte ou un cadre). Dans « Droits et règles », vous pouvez aussi chercher un mot. « Replier » range le filtre, « Tout réinitialiser » efface vos choix et redonne tout. L’application se souvient de ce que vous avez déjà vu sur cet appareil ; « Tout remettre à neuf », sur la page d’arrivée des Nouveautés, repart de zéro.' }
+      texte: 'Tout est affiché : le bouton « Filtres » sert à ne garder que ce qui vous intéresse (ce que vous n’avez pas encore vu, une période, une carte ou un cadre). Dans « Droits et règles » et « Chiffres », vous pouvez aussi chercher un mot. « Replier » range le filtre, « Tout réinitialiser » efface vos choix et redonne tout. L’application se souvient de ce que vous avez déjà vu sur cet appareil ; « Tout remettre à neuf », sur la page d’arrivée des Nouveautés, repart de zéro.' }
   ],
   lexique: [
     { selecteur: '#lexiqueRechercheInput', icone: '&#128269;', titre: 'Rechercher un mot',

@@ -90,6 +90,10 @@ function cqcpmConfigPapier(etat) {
     recapHtml: _cqcpmRecapPapier(etat),
     etapes: CQCPM_PAPIER_ETAPES,
     texteConfidentialite: 'Seules les cartes que vous avez cochées partent chez l’assistant, avec vos mots : ni votre nom, ni votre adresse, ni votre téléphone.',
+    dejaRecu: cqcpmPapier(etat) ? {
+      suite: 'Votre papier actuel est gardé tant que la nouvelle réponse n’est pas arrivée.',
+      garder: function () { cqcpmAllerVue('papier'); }
+    } : null,
     avantEnvoi: function () {
       var dem = cqcpmDemandePourPapier(etat);
       if (!dem) { return _cqcpmModelePapier() ? 'Il faut au moins deux cartes cochées pour préparer votre papier.' : 'Les consignes ne sont pas chargées pour le moment. Vérifiez votre connexion, rechargez la page puis réessayez.'; }

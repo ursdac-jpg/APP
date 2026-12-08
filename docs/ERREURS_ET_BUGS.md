@@ -349,3 +349,6 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 
 ## Comprendre le cadre et Nouveautés : « 1 janv. 2027 » au lieu de « 1er janv. 2027 » (constaté à l’écran et corrigé le 2026-12-08)
 **Symptôme** : le premier jour du mois s’affichait « 1 » sur les cartes de changements et de fiches. **Cause** : une fonction de date à part, sans la règle du « 1er » déjà appliquée ailleurs. **Règle** : toute mise en forme d’une date écrit « 1er » pour le premier du mois, avec un essai sur ce jour-là.
+
+## Nouveautés : deux croix dans la barre de recherche (constaté à l’écran et corrigé le 2026-12-08)
+**Symptôme** : après un mot tapé, deux croix côte à côte. **Cause** : un champ `type="search"` affiche la croix du navigateur, et la page ajoute son propre bouton d’effacement. **Règle** : un champ de recherche qui a son bouton « effacer » masque celui du navigateur.

@@ -232,6 +232,10 @@ function _intConfig(cle, etat) {
       return '';
     },
     construireTexte: function () { var d = intDemande(cle, etat); return d ? d.texte : ''; },
+    dejaRecu: intInterpretation(cle) ? {
+      suite: 'Votre interprétation actuelle est gardée tant que la nouvelle réponse n’est pas arrivée.',
+      garder: function () { cmvAller(_intVueLecture(cle)); }
+    } : null,
     module: { libelleSuite: 'Voir mon interprétation', quoi: def.quoi, pourquoi: def.pourquoi,
       verif: 'lisez chaque piste avec attention : ce sont des idées à confirmer ou à changer, jamais une décision.' },
     verifier: function (texte) { return intAnalyser(texte).ok; },

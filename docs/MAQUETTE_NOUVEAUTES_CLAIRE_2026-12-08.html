@@ -38,10 +38,6 @@
   <button type="button" id="sombre" aria-pressed="false">Mode sombre</button>
   <button type="button" class="fermer" id="fermer">✕ Fermer</button>
   <div class="groupe">
-    <span>Présentation :</span>
-    <button type="button" data-maq-style="trait" aria-pressed="true">Bord de couleur (conseillé)</button>
-    <button type="button" data-maq-style="pale" aria-pressed="false">Fond pâle</button>
-    <button type="button" data-maq-style="fond" aria-pressed="false">Fond marqué</button>
     <label for="accent">Couleur du site :</label>
     <select id="accent"><option value="">La vôtre</option><option value="bleu">Bleu</option><option value="violet">Violet</option><option value="framboise">Framboise</option><option value="turquoise">Turquoise</option><option value="vert">Vert</option><option value="orange">Orange</option></select>
   </div>
@@ -54,7 +50,7 @@
   'use strict';
   var cadre = document.getElementById('app');
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-  var sombre = false, prevu = null, observateur = null, presentation = 'trait', accentInitial = null;
+  var sombre = false, observateur = null, presentation = 'pale', accentInitial = null;
   var choix = { regles: 'tout', chiffres: 'tout', appli: 'tout' };
 
   var NOM_COURT = { accompagnement: 'Accompagnement et insertion', former: 'Se former', seniors: 'Après 50 ans et retraite', region: 'Près de chez vous', budget: 'Budget et droits', justice: 'Sortie de détention', employeurs: 'Employeurs' };
@@ -66,13 +62,14 @@
     '.maq-question h2{margin:0;font-size:1.2rem;font-weight:800;color:var(--text-strong)}' +
     '.maq-question .maq-signaler,.maq-question .maq-signaler > *{margin:0!important;padding:0!important;float:none!important}' +
     '.maq-question .maq-signaler button{min-height:38px;padding:.2rem .8rem;white-space:nowrap}' +
+    '.maq-question .maq-signaler button{background:var(--bg-card)!important;border:2px solid color-mix(in srgb,var(--text-muted) 55%,var(--bg-card))!important;color:var(--text-strong)!important;box-shadow:none}' +
     '.maq-court{display:none}' +
     '@media (max-width:600px){.maq-long{display:none}.maq-court{display:inline}.maq-question h2{font-size:1.05rem}}' +
     '.maq-onglets{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.35rem;padding:.35rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:16px}' +
     '.maq-onglets button{min-height:52px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--text-strong);font-weight:800;white-space:nowrap;font-size:1rem}' +
     '.maq-onglets .n{display:inline-block;min-width:1.5rem;margin-left:.35rem;padding:0 .35rem;border-radius:999px;background:var(--bg-card);font-size:.85rem;line-height:1.5rem}' +
     '.maq-onglets button[aria-selected="true"]{background:var(--bg-card);border-color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.14)}' +
-    '.maq-onglets button[data-o="nouveau"] .bi{color:var(--success)}' +
+    '.maq-onglets button[data-o="nouveau"] .bi{color:var(--success)}.maq-onglets button[data-o="avenir"] .bi{color:var(--warning)}' +
     '.maq-onglets button[data-o="nouveau"][aria-selected="true"]{background:var(--success-bg-subtle);border-color:var(--success)}' +
     '.maq-onglets button[data-o="avenir"][aria-selected="true"]{background:var(--warning-bg-subtle);border-color:var(--warning-border)}' +
     '.maq-onglets .bi{margin-right:.35rem}' +
@@ -81,21 +78,23 @@
     /* Filtre replié : une seule ligne (chercher + Filtres) */
     '.nv-filtres.nv-plie.maq-simple{display:flex;align-items:center;gap:.5rem;border:0;background:transparent;box-shadow:none;padding:0;margin:0 0 1rem}' +
     '.maq-simple .nv-filtres-titre,.maq-simple .nv-f-resume,.maq-simple .nv-f-resultat > span:first-child{display:none}' +
-    '.maq-simple .nv-f-tete{order:2;margin:0;border:0;padding:0}' +
+    '.maq-simple .nv-f-tete{order:2;margin:0 0 0 auto;border:0;padding:0}' +
     '.maq-simple .nv-f-resultat{order:1;flex:1;display:flex;margin:0;border:0;padding:0}' +
     '.maq-simple .nv-f-recherche{flex:1;max-width:none;margin:0}' +
     '.maq-simple .nv-f-resultat,.maq-simple .nv-f-recherche,.maq-simple .nv-f-recherche input{min-width:0}.maq-simple .nv-f-tete{flex:0 0 auto}' +
+    '.maq-simple .nv-f-plier{background:var(--accent-solide)!important;border:2px solid var(--accent-solide)!important;color:#fff!important;min-height:50px;min-width:13rem;border-radius:12px!important;font-size:1.1rem;font-weight:800;justify-content:center;margin:0}' +
+    '.maq-simple .nv-f-plier .bi{color:#fff!important}' +
+    '@media (max-width:600px){.maq-simple .nv-f-plier{min-width:7.8rem;min-height:46px;font-size:1rem}}' +
+    '.maq-liste ~ p,.maq-tete ~ p.text-muted{margin-top:1rem}' +
     /* Les zones : un titre coloré ; le fond dépend de la présentation choisie */
     '.maq-zone{margin:0 0 1.4rem}' +
     '.maq-zone > h3{display:flex;align-items:center;gap:.5rem;width:fit-content;margin:0 0 .7rem;padding:.35rem 1.1rem;border-radius:999px;font-size:1.2rem;font-weight:800;color:var(--text-strong)}' +
     '.maq-zone--nouveau > h3{background:var(--success-bg-subtle)}.maq-zone--nouveau > h3 .bi{color:var(--success)}' +
     '.maq-zone--avenir > h3{background:var(--warning-bg-subtle)}.maq-zone--avenir > h3 .bi{color:var(--warning)}' +
-    '[data-maq="pale"] .maq-zone,[data-maq="fond"] .maq-zone{border-radius:20px;padding:.8rem .8rem .3rem}' +
-    '[data-maq="pale"] .maq-zone > h3,[data-maq="fond"] .maq-zone > h3{background:transparent;padding:0 .2rem}' +
+    '[data-maq="pale"] .maq-zone{border-radius:20px;padding:.8rem .8rem .3rem}' +
+    '[data-maq="pale"] .maq-zone > h3{background:transparent;padding:0 .2rem}' +
     '[data-maq="pale"] .maq-zone--nouveau{background:color-mix(in srgb,var(--success-bg-subtle) 45%,transparent)}' +
     '[data-maq="pale"] .maq-zone--avenir{background:color-mix(in srgb,var(--warning-bg-subtle) 55%,transparent)}' +
-    '[data-maq="fond"] .maq-zone--nouveau{background:var(--success-bg-subtle);border:2px solid var(--success)}' +
-    '[data-maq="fond"] .maq-zone--avenir{background:var(--warning-bg-subtle);border:2px solid var(--warning-border)}' +
     '.maq-mois{display:flex;align-items:center;gap:.7rem;margin:1.5rem 0 .7rem;font-size:1.05rem;font-weight:800;color:var(--text-strong);text-transform:capitalize}' +
     '.maq-mois::after{content:"";flex:1;height:2px;background:var(--border)}' +
     /* Les cartes : bord à la couleur du site ; vert si nouveau, jaune si à venir */
@@ -110,8 +109,11 @@
     '.maq-droite{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.7rem}' +
     '.maq-droite .comprendre-le-cadre-chg-fleche{position:static;transform:none}' +
     '.maq-icone{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--accent-bg-subtle);color:var(--accent-texte,var(--accent));font-size:1.45rem}' +
+    /* L'icône reste fixe : seul « Lire » réagit à la souris ; une seule couleur, Chiffres compris */
+    '.maq-liste .maq-carte .comprendre-le-cadre-chg-fleche{border-color:var(--accent);color:var(--accent-texte,var(--accent))}' +
+    '.maq-liste .maq-carte .comprendre-le-cadre-chg-resume:hover .comprendre-le-cadre-chg-fleche{background:var(--accent);color:var(--bg-card)}' +
     '.maq-mini{display:none}' +
-    '@media (max-width:600px){.maq-carte .comprendre-le-cadre-chg-resume{padding:.65rem .7rem}.maq-droite{top:.55rem;transform:none;right:.55rem}.maq-droite .maq-icone{display:none}.maq-mini{display:inline;margin-right:.35rem;font-size:1.15rem;vertical-align:-.15rem}.maq-carte .comprendre-le-cadre-chg-pastilles{padding-right:5.6rem;min-height:2.6rem;align-content:center}.maq-liste details.maq-carte{border-left-width:5px}[data-maq="pale"] .maq-zone,[data-maq="fond"] .maq-zone{padding:.65rem .3rem .1rem;margin-left:-.3rem;margin-right:-.3rem}}' +
+    '@media (max-width:600px){.maq-carte .comprendre-le-cadre-chg-resume{padding:.65rem .7rem}.maq-droite{top:.55rem;transform:none;right:.55rem}.maq-droite .maq-icone{display:none}.maq-mini{display:inline;margin-right:.35rem;font-size:1.15rem;vertical-align:-.15rem}.maq-carte .comprendre-le-cadre-chg-pastilles{padding-right:5.6rem;min-height:2.6rem;align-content:center}.maq-liste details.maq-carte{border-left-width:5px}[data-maq="pale"] .maq-zone{padding:.65rem .3rem .1rem;margin-left:-.3rem;margin-right:-.3rem}}' +
     '.maq-pub{list-style:none;margin:0 0 .6rem;padding:0;border-radius:14px;overflow:hidden;background:var(--bg-card);border:1px solid var(--border)}' +
     '.maq-pub li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center;padding:.7rem .9rem;border-top:1px solid var(--border)}' +
     '.maq-pub li:first-child{border-top:0}.maq-pub b{min-width:9.5rem;color:var(--text-strong)}' +
@@ -137,7 +139,7 @@
     carte.classList.remove('comprendre-le-cadre-chg--nouveau');
     carte.open = false;
     var resume = carte.querySelector('summary');
-    resume.querySelectorAll('.comprendre-le-cadre-chg-nouveau, .nv-nouveau, .nv-vu-badge, [data-pastille="genre"]').forEach(function (e) { e.remove(); });
+    resume.querySelectorAll('.comprendre-le-cadre-chg-nouveau, .nv-nouveau, .nv-vu-badge').forEach(function (e) { e.remove(); });
     var pastilles = resume.querySelector('.comprendre-le-cadre-chg-pastilles');
     var t = pastilles.querySelector('[data-pastille="rayon"]') || (carte.classList.contains('nv-fiche-appli') ? pastilles.querySelectorAll('.comprendre-le-cadre-pastille')[1] : null);
     if (!t && nom) { t = el(doc, 'span', 'comprendre-le-cadre-pastille'); pastilles.appendChild(t); }
@@ -147,7 +149,7 @@
     }
     // Sur une carte « changement officiel », le thème n'a pas toujours d'attribut : on remplace le long nom du domaine.
     pastilles.querySelectorAll('.comprendre-le-cadre-pastille').forEach(function (p) {
-      if (p !== t && !p.classList.contains('maq-theme') && !p.classList.contains('maq-neuf') && !/(\d{4})/.test(p.textContent) && !p.classList.contains('nv-origine')) { p.remove(); }
+      if (p !== t && p.getAttribute('data-pastille') !== 'genre' && !p.classList.contains('maq-theme') && !p.classList.contains('maq-neuf') && !/(\d{4})/.test(p.textContent) && !p.classList.contains('nv-origine')) { p.remove(); }
     });
     var droite = el(doc, 'span', 'maq-droite');
     droite.appendChild(el(doc, 'span', 'maq-icone', '<i class="bi ' + icone + '" aria-hidden="true"></i>'));
@@ -271,19 +273,21 @@
       if (filtres.classList.contains('nv-plie')) {
         filtres.classList.add('maq-simple');
         var plier = filtres.querySelector('.nv-f-plier');
-        if (plier) { plier.innerHTML = '<i class="bi bi-funnel" aria-hidden="true"></i> Filtres'; }
+        if (plier) { plier.innerHTML = '<i class="bi bi-funnel-fill" aria-hidden="true"></i> Filtres'; }
       }
     }
+    var champ = doc.getElementById('nvQ');
+    if (champ && cadre.contentWindow.innerWidth <= 600) { champ.placeholder = 'Chercher'; }
     boite.appendChild(liste(doc, partie, elements, publications));
     hote.appendChild(boite);
   }
 
   function listes(win, doc, partie) {
     var zone = doc.getElementById('nvReglesCorps');
-    if (!zone || zone.querySelector('.maq-fait') || !zone.querySelector('details.comprendre-le-cadre-chg')) { return; }
+    if (!zone || zone.querySelector('.maq-fait') || !zone.querySelector('.nv-filtres')) { return; }
     var f = win._nvFiltres[partie];
     var parDefaut = f.montrer === 'tout' && f.genre === '*' && f.periode === 'tout' && !f.date && f.cadre === '*' && !f.q;
-    if (parDefaut) { var toutVoir = zone.querySelector('#nvToutVoir'); if (toutVoir) { toutVoir.click(); return; } }
+    var toutVoir = zone.querySelector('#nvToutVoir'); if (toutVoir) { toutVoir.click(); return; }
     var cartes = [].slice.call(zone.querySelectorAll(':scope > details.comprendre-le-cadre-chg'));
     var auj = win.comprendreLeCadreAujourdhui();
     var donnees = partie === 'chiffres' ? win._nvChiffres.elements : win._nvRegles.elements;
@@ -308,12 +312,7 @@
         .concat([['2027-01-28', 'Les personnes inscrites à France Travail', 'emploi']]);
       elements = elements.filter(function (e) { return !e.avenir; });
     }
-    if (parDefaut) { poser(doc, zone, partie, elements, publications, signaler, filtres); }
-    else {
-      var boite = el(doc, 'div', 'maq-liste');
-      elements.forEach(function (e) { repereNeuf(doc, e, e.neuf); boite.appendChild(e.noeud); });
-      zone.appendChild(boite);
-    }
+    poser(doc, zone, partie, elements, publications, signaler, filtres);
     zone.appendChild(el(doc, 'span', 'maq-fait'));
   }
 
@@ -328,7 +327,7 @@
       return;
     }
     var cartes = [].slice.call(zone.querySelectorAll('details.nv-fiche-appli'));
-    if (!cartes.length) { return; }
+    if (!cartes.length && !zone.querySelector('.nv-filtres')) { return; }
     var toutes = win._nvListeEntree('appli');
     var elements = cartes.map(function (c) {
       var titre = c.querySelector('.comprendre-le-cadre-chg-titre').textContent;
@@ -338,10 +337,9 @@
       x.date = d; x.avenir = false;
       return x;
     });
-    var f = win._nvFiltres.appli;
     var filtres = zone.querySelector('.nv-filtres');
     var bouton = zone.querySelector('[data-signaler-probleme]');
-    if (f.montrer === 'tout' && f.periode === 'tout' && f.carte === '*') {
+    {
       var hote = el(doc, 'div');
       zone.insertBefore(hote, filtres || zone.firstChild);
       var signaler = bouton && !bouton.closest('details') ? (bouton.parentElement !== zone ? bouton.parentElement : bouton) : null;
@@ -360,7 +358,12 @@
     if (partie === 'appli' || partie === 'corriges') { parDates(win, doc, partie); }
     document.querySelectorAll('[data-partie]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-partie') === partie)); });
   }
-  function plusTard() { clearTimeout(prevu); prevu = setTimeout(appliquer, 60); }
+  function aussitot() {
+    var doc = cadre.contentDocument, actif = doc.activeElement, curseur = actif && actif.id === 'nvQ' ? actif.selectionStart : null;
+    for (var i = 0; i < 3; i++) { appliquer(); }
+    observateur.takeRecords();
+    if (curseur !== null && doc.activeElement !== actif && actif.isConnected) { actif.focus({ preventScroll: true }); actif.setSelectionRange(curseur, curseur); }
+  }
   function theme() { var r = cadre.contentDocument.documentElement; if (sombre) { r.setAttribute('data-theme', 'sombre'); } else { r.removeAttribute('data-theme'); } }
 
   function reglages() {
@@ -377,7 +380,7 @@
       if (!win.nvOuvrirEntree || !doc.getElementById('app') || !doc.getElementById('app').children.length) { if (essais++ < 100) { setTimeout(attendre, 100); } return; }
       var s = doc.createElement('style'); s.textContent = STYLE; doc.head.appendChild(s);
       if (observateur) { observateur.disconnect(); }
-      observateur = new win.MutationObserver(plusTard);
+      observateur = new win.MutationObserver(aussitot);
       observateur.observe(doc.body, { childList: true, subtree: true });
       theme();
       accentInitial = doc.documentElement.getAttribute('data-accent');
@@ -386,13 +389,6 @@
     })();
   });
 
-  document.querySelectorAll('[data-maq-style]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      presentation = b.getAttribute('data-maq-style');
-      document.querySelectorAll('[data-maq-style]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      reglages();
-    });
-  });
   document.getElementById('accent').addEventListener('change', reglages);
   document.querySelectorAll('[data-partie]').forEach(function (b) { b.addEventListener('click', function () { cadre.contentWindow.nvOuvrirEntree(b.getAttribute('data-partie')); }); });
   document.getElementById('tel').addEventListener('click', function () { this.setAttribute('aria-pressed', String(document.getElementById('zone').classList.toggle('tel'))); });

@@ -5234,15 +5234,12 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
   #btnNouveautes { top: var(--hauteur-progression, 5rem); left: 158px; width: 38px; height: 38px; font-size: 1.1rem; }
 }
 /* Titres de rubriques (« À venir », un mois) : un bandeau net qui sépare les groupes, sans prendre le pas sur les cartes. « À venir » a sa propre couleur. */
-.nv-mois { margin: 1.8rem 0 .7rem; font-size: 1.05rem; font-weight: 800; color: var(--text-strong); text-transform: capitalize; background: var(--accent-bg-subtle); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: .35rem .8rem; }
-.nv-mois--avenir { text-transform: none; background: var(--warning-bg-subtle); border-left-color: var(--warning-border); color: var(--text-strong); }
-.nv-mois .bi { margin-right: .4rem; }
+.nv-mois { display: flex; align-items: center; gap: .7rem; margin: 1.5rem 0 .7rem; font-size: 1.05rem; font-weight: 800; color: var(--text-strong); text-transform: capitalize; }
+.nv-mois::after { content: ""; flex: 1; height: 2px; background: var(--border); }
 .nv-tete { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin-bottom: .3rem; }
 .nv-date { font-size: .82rem; color: var(--text-muted); }
 .nv-titre { font-weight: 700; font-size: 1.02rem; }
-.nv-nouveau { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #1b212c; background: #f59e0b; border-radius: 999px; padding: .05rem .55rem; }
 .nv-ou { font-size: .9rem; color: var(--accent-texte); }
-[data-theme="sombre"] .nv-nouveau { background: #fb923c; color: #1b212c; }
 /* Page « Nouveautés » à trois entrées (consigne 201) : boutons ovales avec un nombre de couleur propre à chaque entrée (orange, bleu, vert) ; couleurs par variables, donc mode sombre déjà prévu. */
 .nv-entrees { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 1rem 0 1.2rem; }
 @media (min-width: 900px) { .nv-entrees { flex-wrap: nowrap; } .nv-entree { padding-left: 1rem; padding-right: 1rem; } }   /* les trois sur une seule ligne quand l'écran le permet */
@@ -5356,11 +5353,79 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-f-recherche:focus-within { border-color: var(--accent); background: var(--accent-bg-subtle); box-shadow: inset 0 0 0 1px var(--accent), 0 2px 8px rgba(0,0,0,.10); }
 .nv-f-recherche input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-strong); font-size: 1.05rem; font-weight: 600; }
 .nv-f-recherche input::placeholder { color: var(--text-strong); opacity: .72; font-weight: 600; }
+.nv-f-recherche input::-webkit-search-cancel-button { display: none; }   /* une seule croix : la nôtre (nvQEffacer) */
 .nv-f-effacer { border: 0; background: transparent; color: var(--text-muted); min-width: 32px; min-height: 32px; cursor: pointer; }
 .nv-vide { border: 1px dashed var(--accent); border-radius: 12px; background: var(--accent-bg-subtle); padding: 1rem; text-align: center; margin: 1rem 0; }
 .nv-neuf { border: 1px dashed var(--border-strong); border-radius: 12px; padding: .8rem 1rem; text-align: center; margin: 1.2rem auto 0; max-width: 46rem; color: var(--text-muted); }
-.nv-vu-badge { font-size: .72rem; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border-strong); border-radius: 999px; padding: .02rem .5rem; }
 @media (max-width: 600px) { .nv-f-lib { min-width: 100%; } }
+/* ---- Nouveautés : onglets, zones et cartes (consigne 741, 08/12/2026 ; maquette docs/MAQUETTE_NOUVEAUTES_CLAIRE_2026-12-08.html). Une seule couleur : celle du site choisie par la personne ;
+   le bord de la carte dit « nouveau » (vert) ou « à venir » (jaune), l'icône dit le thème. ---- */
+:root { --nv-ambre: #e0a526; }
+[data-theme="sombre"] { --nv-ambre: #e8b04a; }
+.nv-question { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .4rem 0 .5rem; }   /* en très gros caractères, « Signaler » passe dessous : la question reste sur une ligne */
+.nv-question h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--text-strong); }
+.nv-question > :not(h2) { margin: 0 0 0 auto; flex: 0 0 auto; }
+.nv-question button { min-height: 38px; white-space: nowrap; }
+.nv-onglets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .35rem; padding: .35rem; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 16px; }
+.nv-onglet { min-height: 52px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--text-strong); font-weight: 800; white-space: nowrap; cursor: pointer; }
+.nv-onglet .bi { margin-right: .35rem; }
+.nv-onglet-n { display: inline-block; min-width: 1.5rem; margin-left: .35rem; padding: 0 .35rem; border-radius: 999px; background: var(--bg-card); font-size: .85rem; line-height: 1.5rem; }
+.nv-onglet[aria-pressed="true"] { background: var(--bg-card); border-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+.nv-onglet[data-nv-onglet="nouveau"] .bi { color: var(--success); }
+.nv-onglet[data-nv-onglet="avenir"] .bi { color: var(--warning); }
+.nv-onglet[data-nv-onglet="nouveau"][aria-pressed="true"] { background: var(--success-bg-subtle); border-color: var(--success); }
+.nv-onglet[data-nv-onglet="avenir"][aria-pressed="true"] { background: var(--warning-bg-subtle); border-color: var(--warning-border); }
+.nv-phrase { margin: .55rem .2rem .7rem; color: var(--text-muted); }
+.nv-rien { text-align: center; color: var(--text-muted); margin: 1.5rem 0; }
+/* Filtre replié : une seule ligne, la recherche puis « Filtres » (plein, pour ne pas le confondre avec « Lire »). Déplié : le panneau complet, comme avant. */
+.nv-filtres.nv-plie { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; background: transparent; border: 0; box-shadow: none; padding: 0; }
+.nv-filtres.nv-plie .nv-filtres-titre { display: none; }
+.nv-filtres.nv-plie .nv-f-tete { order: 2; margin-left: auto; padding: 0; }
+/* La recherche, « Filtres » et « Tout réinitialiser » sont voisins directs : faute de place, c'est un bouton qui passe à la ligne, jamais le champ qui s'écrase (il tombait à zéro sur téléphone). */
+.nv-filtres.nv-plie .nv-f-resultat { display: contents; }
+.nv-filtres.nv-plie .nv-f-resultat > span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nv-filtres.nv-plie .nv-f-recherche { order: 1; flex: 1 1 9rem; min-width: 0; max-width: none; }
+.nv-filtres.nv-plie .nv-f-reinit { order: 3; }
+.nv-filtres.nv-plie .nv-f-reinit[hidden] { display: none; }
+.nv-filtres.nv-plie .nv-f-resume { order: 4; flex: 1 0 100%; max-width: none; margin: 0; }
+.nv-filtres.nv-plie .nv-f-plier { min-height: 50px; min-width: 13rem; border: 2px solid var(--accent-solide); border-radius: 12px; background: var(--accent-solide); color: #fff; font-size: 1.1rem; font-weight: 800; }
+/* Les zones : fond pâle */
+.nv-zone { border-radius: 20px; padding: .8rem .8rem .2rem; margin: 0 0 1.4rem; }
+.nv-zone--nouveau { background: color-mix(in srgb, var(--success-bg-subtle) 45%, transparent); }
+.nv-zone--avenir { background: color-mix(in srgb, var(--warning-bg-subtle) 55%, transparent); }
+.nv-zone-titre { display: flex; align-items: center; gap: .5rem; margin: 0 .2rem .7rem; font-size: 1.2rem; font-weight: 800; color: var(--text-strong); }
+.nv-zone--nouveau .nv-zone-titre .bi { color: var(--success); }
+.nv-zone--avenir .nv-zone-titre .bi { color: var(--warning); }
+/* Les cartes */
+.nv-page .comprendre-le-cadre-chg.nv-carte { border: 1px solid var(--border); border-left: 7px solid var(--accent); border-radius: 14px; background: var(--bg-card); margin: 0 0 .6rem; }
+[data-accent="vert"] .nv-page .comprendre-le-cadre-chg.nv-carte, [data-accent="orange"] .nv-page .comprendre-le-cadre-chg.nv-carte, [data-accent="turquoise"] .nv-page .comprendre-le-cadre-chg.nv-carte { border-left-color: color-mix(in srgb, var(--text-muted) 40%, var(--bg-card)); }
+:root .nv-page .nv-zone--nouveau .comprendre-le-cadre-chg.nv-carte { border-left-color: var(--success); }
+:root .nv-page .nv-zone--avenir .comprendre-le-cadre-chg.nv-carte { border-left-color: var(--nv-ambre); }
+.nv-page .nv-carte .comprendre-le-cadre-chg-resume { padding: .75rem 10.4rem .75rem .9rem; }
+.nv-page .nv-carte .comprendre-le-cadre-chg-titre { font-size: 1.1rem; line-height: 1.35; margin-top: .35rem; }
+.nv-page .nv-carte .comprendre-le-cadre-pastille.nv-theme { border: 0; background: transparent; padding: 0; box-shadow: none; color: var(--accent-texte, var(--accent)); font-weight: 800; font-size: .9rem; }
+.nv-page .nv-carte .comprendre-le-cadre-pastille.nv-theme.nv-pastille-filtre:hover, .nv-page .nv-carte .comprendre-le-cadre-pastille.nv-theme.nv-pastille-filtre:focus-visible { text-decoration: underline; }
+.nv-droite { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: .7rem; }
+.nv-page .nv-carte .nv-droite .comprendre-le-cadre-chg-fleche { position: static; transform: none; border-color: var(--accent); color: var(--accent-texte, var(--accent)); }
+.nv-page .nv-carte .comprendre-le-cadre-chg-resume:hover .nv-droite .comprendre-le-cadre-chg-fleche { background: var(--accent); color: var(--bg-card); }
+.nv-icone { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: var(--accent-bg-subtle); color: var(--accent-texte, var(--accent)); font-size: 1.45rem; }
+.nv-mini { display: none; margin-right: .35rem; font-size: 1.15rem; vertical-align: -.15rem; }
+@media (max-width: 600px) {
+  .nv-question h2 { font-size: 1.05rem; }
+  .nv-onglets { gap: .25rem; padding: .25rem; }
+  .nv-onglet { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; column-gap: .35rem; padding: .2rem 0; font-size: .88rem; }   /* faute de place, le nombre passe sous le mot */
+  .nv-onglet .bi { display: none; }
+  .nv-onglet-n { margin-left: 0; }
+  .nv-filtres.nv-plie .nv-f-plier { min-width: 7.8rem; min-height: 46px; font-size: 1rem; }
+  .nv-zone { padding: .65rem .3rem .1rem; margin-left: -.3rem; margin-right: -.3rem; }
+  /* « Lire » monte à côté de la date et le titre prend toute la largeur ; la petite icône passe devant le nom du thème. */
+  .nv-page .nv-carte .comprendre-le-cadre-chg-resume { padding: .65rem .7rem; }
+  .nv-page .comprendre-le-cadre-chg.nv-carte { border-left-width: 5px; }
+  .nv-page .nv-carte .comprendre-le-cadre-chg-pastilles { padding-right: 5.6rem; min-height: 2.6rem; align-content: center; }
+  .nv-droite { top: .55rem; right: .55rem; transform: none; }
+  .nv-droite .nv-icone { display: none; }
+  .nv-mini { display: inline; }
+}
 /* Les filtres restent FIGÉS en haut de la page (ils ne suivent plus le défilement : ils cachaient une partie de l'écran). Une flèche, en bas à droite, ramène d'un clic au filtre dès qu'on l'a dépassé (consigne 422). */
 .fleche-remonter { position: fixed; right: 1rem; bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); box-shadow: 0 4px 12px rgba(0,0,0,.25); font-size: 1.5rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .fleche-remonter[hidden] { display: none; }
@@ -7137,6 +7202,7 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 @media (max-width: 480px) {
   .nom-tel { display: inline; }
   .nom-large { display: none !important; }
+  .assistant-btn-texte-discret { min-height: 44px; }   /* nom court sur une ligne : le bouton garde la hauteur d'un doigt */
   .jetons-ligne > .jeton { padding-left: .5rem; padding-right: .5rem; }
   #panneauSessionTransfert { width: min(272px, calc(100vw - 16px)); }
   .cqcpm-rep:not(.colonne) { gap: .35rem; }

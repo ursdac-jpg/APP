@@ -1,6 +1,6 @@
 /* ============================================================
    Module « Nouveautés » : interface (pas de test Node : test navigateur obligatoire).
-   Le bouton en haut à gauche (#btnNouveautes, index.html) est visible sur toutes les pages ; la pastille dit combien de nouveautés datent de moins de 7 jours.
+   Le bouton en haut à gauche (#btnNouveautes, index.html) est visible sur toutes les pages ; la pastille dit combien de « Nouveau » (ajoutés depuis moins de 7 jours) la personne n'a pas encore regardés.
    La page (route 'nouveautes') a quatre entrées (consignes 201 et 440) : les nouveautés de l'application (data/nouveautes.js), les changements récents des règles (lus dans le module
    « Comprendre le cadre », jamais copiés), les chiffres clés qui bougent (lus dans « Comprendre les chiffres », jamais copiés) et les problèmes corrigés (data/problemesCorriges.js).
    Chaque entrée a sa couleur (bleu, jaune, turquoise, vert) et son nombre ; la pastille additionne les quatre. Logique pure : logique.js.
@@ -27,8 +27,8 @@ var _nvPulseFini = false;
 // Elle REMPLACE l'ancienne mémoire par rubrique entière, qui ne durait que la session (consigne 332 ter). Si le stockage de l'appareil est refusé, elle vaut jusqu'à l'actualisation.
 var _nvMemoire = (function () { var t = null; try { t = localStorage.getItem(NV_CLE_STOCKAGE); } catch (e) { t = null; } return nvLireMemoire(t, new Date()); })();
 function _nvSauverMemoire() { try { localStorage.setItem(NV_CLE_STOCKAGE, nvEcrireMemoire(_nvMemoire)); } catch (e) { /* pas grave : valable jusqu'à l'actualisation */ } }
-// Les éléments pas encore vus au moment où la personne a OUVERT l'entrée pour la première fois (pendant cette session) : ce sont eux qui portent « Nouveau » pendant toute la visite,
-// même une fois marqués vus dans la mémoire (sinon le « Nouveau » disparaîtrait au moment de le lire).
+// Les éléments pas encore vus au moment où la personne a OUVERT l'entrée pour la première fois (pendant cette session) : ce sont ceux du filtre « Ce que je n'ai pas encore vu » pendant toute la visite,
+// même une fois marqués vus dans la mémoire. La marque « Nouveau » n'en dépend plus (consigne 741 : voir logique.js).
 var _nvInstantane = {};
 // Les éléments visibles d'une liste de données (date lisible, pas dans le futur), comme la page les affiche.
 function _nvVisibles(liste) { var auj = new Date(); return (liste || []).filter(function (n) { var a = nvAgeJours(n && n.date, auj); return a !== null && a >= 0; }); }
@@ -52,24 +52,24 @@ function _nvMarquerEntree(cle, liste) {
   if (c) { c.outerHTML = _nvCompteHtml(cle, 0); }
 }
 
-function _nvNbAppli() { return nvNonVus(_nvMemoire, 'appli', _nvListeEntree('appli')).length; }
-function _nvNbCorriges() { return nvNonVus(_nvMemoire, 'corriges', _nvListeEntree('corriges')).length; }
+function _nvAujIso() { return typeof comprendreLeCadreAujourdhui === 'function' ? comprendreLeCadreAujourdhui() : nvIsoDe(new Date()); }
+function _nvNbAppli() { return nvACompter(_nvMemoire, 'appli', _nvListeEntree('appli'), _nvAujIso()).length; }
 
-// Pastille du bouton : les quatre nombres additionnés (application, règles, chiffres, problèmes corrigés), cachée à zéro.
+// Pastille du bouton : les nombres additionnés de l'application, des règles et des chiffres (les problèmes corrigés n'en ont pas, consigne 741), cachée à zéro.
 function nvMajPastille() {
   var p = document.getElementById('nvPastille'), b = document.getElementById('btnNouveautes');
   if (!p || !b) { return; }
-  var n = nvTotalPastille(_nvNbAppli(), _nvNbRegles, _nvNbCorriges(), _nvNbChiffres);
+  var n = nvTotalPastille(_nvNbAppli(), _nvNbRegles, 0, _nvNbChiffres);
   p.textContent = n ? String(n) : '';
   p.hidden = !n;
   b.setAttribute('aria-label', n ? 'Nouveautés : ' + n + ' élément' + (n > 1 ? 's' : '') + ' récent' + (n > 1 ? 's' : '') : 'Nouveautés : voir ce qui a été ajouté');
 }
 
-// Lit une fois par session les changements et les fiches de « Droits et règles » (module « Comprendre le cadre », par sa façade) pour en connaître le nombre non vu ; met à jour la pastille et l'entrée.
+// Lit une fois par session les changements et les fiches de « Droits et règles » (module « Comprendre le cadre », par sa façade) pour en connaître le nombre de « Nouveau » pas encore regardés ; met à jour la pastille et l'entrée.
 function _nvLireNombreRegles() {
   if (typeof comprendreLeCadreLireElements !== 'function') { return; }
   comprendreLeCadreLireElements(function (liste) {
-    _nvNbRegles = liste ? nvNonVus(_nvMemoire, 'regles', liste).length : null;
+    _nvNbRegles = liste ? nvACompter(_nvMemoire, 'regles', liste, _nvAujIso()).length : null;
     nvMajPastille();
     var c = document.querySelector('[data-nv-compte="regles"]');
     if (c) { c.outerHTML = _nvCompteHtml('regles', _nvNbRegles); }
@@ -79,7 +79,7 @@ function _nvLireNombreRegles() {
 function _nvLireNombreChiffres() {
   if (typeof comprendreLesChiffresLireFiches !== 'function') { return; }
   comprendreLesChiffresLireFiches(function (liste) {
-    _nvNbChiffres = liste ? nvNonVus(_nvMemoire, 'chiffres', liste).length : null;
+    _nvNbChiffres = liste ? nvACompter(_nvMemoire, 'chiffres', liste, _nvAujIso()).length : null;
     nvMajPastille();
     var c = document.querySelector('[data-nv-compte="chiffres"]');
     if (c) { c.outerHTML = _nvCompteHtml('chiffres', _nvNbChiffres); }
@@ -118,7 +118,7 @@ function _nvCompteHtml(cle, n) {
 }
 
 function _nvEntreesHtml() {
-  var nb = { appli: _nvNbAppli(), regles: _nvNbRegles, chiffres: _nvNbChiffres, corriges: _nvNbCorriges() };
+  var nb = { appli: _nvNbAppli(), regles: _nvNbRegles, chiffres: _nvNbChiffres, corriges: 0 };
   return '<div class="nv-entrees' + (_nvEntree === 'choix' && !_nvPulseFini ? ' nv-pulse' : '') + '" role="tablist" aria-label="Que voulez-vous voir ?">' + NV_ENTREES.map(function (cle) {
     var e = _NV_ENTREES_AFFICHAGE[cle];
     return '<button type="button" class="nv-entree nv-entree--' + e.couleur + '" role="tab" id="nvEntree-' + cle + '" aria-selected="' + (cle === _nvEntree) + '" data-nv-entree="' + cle + '">' +
@@ -128,7 +128,7 @@ function _nvEntreesHtml() {
 
 // Page d'arrivée : à quoi correspond chacune des quatre parties, en deux phrases. Aucune n'est choisie d'avance (consigne 201).
 var _NV_EXPLICATIONS = {
-  appli: 'Ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante. Ce que vous n’avez pas encore vu est repéré, et les ajouts des 7 derniers jours ont un bouton pour les essayer. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
+  appli: 'Ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante. Les ajouts des 7 derniers jours sont réunis sous « Nouveau », avec un bouton pour les essayer. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
   regles: 'Ce qui vient de changer dans les règles qui peuvent vous concerner : emploi, formation, aides, logement, santé. Chaque changement donne sa date et renvoie au texte officiel quand il existe. Vous pouvez filtrer par type, par date et par cadre, ou chercher un mot.',
   chiffres: 'Les chiffres clés du moment : les prix, les salaires et l’emploi, chez vous (Dordogne, Haute-Vienne), en Nouvelle-Aquitaine et en France. Chaque fiche donne ses chiffres avec leur source, et renvoie vers « Comprendre les chiffres » pour les comparer.',
   corriges: 'Tous les problèmes trouvés, signalés par des personnes ou repérés par nous, et maintenant corrigés, publiés en toute transparence. Pour chacun : ce qui n’allait pas, et ce qui a été corrigé.'
@@ -157,7 +157,7 @@ function _nvPanneauChoix() {
       // Chaque présentation est un bouton : un clic ouvre la partie, exactement comme le bouton du haut (décision de Denis du 29/11/2026).
       return '<button type="button" class="nv-explic nv-entree--' + e.couleur + '" data-nv-explic="' + cle + '"><span class="nv-explic-titre"><i class="bi ' + e.icone + '" aria-hidden="true"></i> ' + e.titre + '<span class="nv-explic-ouvrir">Ouvrir <i class="bi bi-chevron-right" aria-hidden="true"></i></span></span><span class="nv-explic-texte">' + _NV_EXPLICATIONS[cle] + '</span></button>';
     }).join('') +
-    '<div class="nv-neuf" id="nvNeuf"><p class="mb-2">Vous voulez retrouver les « Nouveau » comme à votre première visite ?</p>' +
+    '<div class="nv-neuf" id="nvNeuf"><p class="mb-2">Vous voulez retrouver les nombres du porte-voix comme à votre première visite ?</p>' +
     '<button type="button" class="nv-btn-ovale" id="nvRemettreNeuf"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Tout remettre à neuf</button></div>';
 }
 
@@ -165,9 +165,85 @@ function _nvPanneauChoix() {
 // Les filtres ne durent que pendant la visite (jamais mémorisés) ; la barre démarre repliée sur téléphone. Un élément « déjà vu » est masqué par défaut mais se retrouve avec « Tout l'historique ».
 var _NV_AUTRE_CARTE = 'Ailleurs dans l’application';
 var _NV_LIB_PERIODE = { '7': '7 derniers jours', '30': '30 derniers jours', '90': '3 derniers mois', 'tout': 'Toute la période' };
-var _nvFiltres = { appli: { montrer: 'tout', periode: 'tout', carte: '*', plie: true } };   // repliés à l'arrivée, sur tous les écrans : seule la personne les déplie (consigne 424)
+var _nvFiltres = { appli: { montrer: 'tout', periode: 'tout', carte: '*', onglet: 'tout', plie: true } };   // repliés à l'arrivée, sur tous les écrans : seule la personne les déplie (consigne 424)
 
 function _nvCarteDe(n) { return n.carte || _NV_AUTRE_CARTE; }
+// ---- Présentation commune aux trois parties à onglets (consigne 741, 08/12/2026 ; maquette docs/MAQUETTE_NOUVEAUTES_CLAIRE_2026-12-08.html) ----
+// Une seule couleur, celle que la personne a choisie pour le site : le thème se lit à son icône. Noms courts pour les thèmes les plus longs.
+var _NV_NOMS_COURTS = { accompagnement: 'Accompagnement et insertion', former: 'Se former', seniors: 'Après 50 ans et retraite', region: 'Près de chez vous', budget: 'Budget et droits', justice: 'Sortie de détention', employeurs: 'Employeurs' };
+var _NV_ICONES_CHIFFRES = { prix: 'bi-cart3', salaires: 'bi-cash-stack', emploi: 'bi-briefcase' };
+var _NV_PHRASES = {
+  regles: { tout: 'Les nouveautés d’abord, puis ce qui va changer, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Déjà décidé, pas encore appliqué. Le plus proche en premier.' },
+  chiffres: { tout: 'Les nouveaux chiffres d’abord, puis ce qui est annoncé, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Les prochains chiffres déjà annoncés.' },
+  appli: { tout: 'Les nouveautés d’abord, puis le reste mois par mois.', nouveau: 'Ajouté à l’application depuis moins de 7 jours.' }
+};
+var _NV_ZONE_PREMIERS = { nouveau: 4, avenir: 3 };
+// L'habillage d'une carte : le thème (avec sa petite icône, montrée sur téléphone), la grande icône à côté de « Lire », et le repère « Nouveau » dans l'onglet « À venir ».
+function _nvHabillage(nom, icone, marquer) {
+  return {
+    theme: '<i class="bi ' + _nvEchap(icone) + ' nv-mini" aria-hidden="true"></i>' + _nvEchap(nom),
+    icone: '<span class="nv-icone"><i class="bi ' + _nvEchap(icone) + '" aria-hidden="true"></i></span>',
+    devant: marquer ? '<span class="comprendre-le-cadre-chg-nouveau" data-pastille="nouveau" data-valeur="1"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>' : ''
+  };
+}
+// « Que voulez-vous voir ? » avec « Signaler », les onglets et la phrase de l'onglet choisi. nbAvenir = null : pas d'onglet « À venir ».
+function _nvTeteHtml(ent, onglet, nbNeufs, nbAvenir, signaler) {
+  var onglets = [['tout', 'bi-list-ul', 'Tout', null], ['nouveau', 'bi-stars', 'Nouveau', nbNeufs]];
+  if (nbAvenir !== null) { onglets.push(['avenir', 'bi-hourglass-split', 'À venir', nbAvenir]); }
+  return '<div class="nv-question"><h2>Que voulez-vous voir ?</h2>' + signaler + '</div>' +
+    '<div class="nv-onglets" role="group" aria-label="Choisir ce que vous voulez voir">' + onglets.map(function (o) {
+      return '<button type="button" class="nv-onglet" data-nv-onglet="' + o[0] + '" aria-pressed="' + (o[0] === onglet) + '"><i class="bi ' + o[1] + '" aria-hidden="true"></i>' + o[2] + (o[3] === null ? '' : '<span class="nv-onglet-n">' + o[3] + '</span>') + '</button>';
+    }).join('') + '</div>' +
+    '<p class="nv-phrase">' + _NV_PHRASES[ent][onglet] + '</p>';
+}
+// Une zone (verte : nouveau ; jaune : à venir). Au-delà de `premiers`, le reste attend derrière un bouton ; jamais un bouton pour une seule carte.
+function _nvZoneHtml(type, items, rendre, premiers) {
+  if (!items.length) { return ''; }
+  var n = items.length <= premiers + 1 ? items.length : premiers, autres = items.slice(n);
+  return '<section class="nv-zone nv-zone--' + type + '"><h2 class="nv-zone-titre">' + (type === 'nouveau' ? '<i class="bi bi-stars" aria-hidden="true"></i> Nouveau' : '<i class="bi bi-hourglass-split" aria-hidden="true"></i> À venir') + '</h2>' +
+    items.slice(0, n).map(rendre).join('') +
+    (autres.length ? '<div data-nv-autres hidden>' + autres.map(rendre).join('') + '</div><div class="nv-plus-rang pb-2"><button type="button" class="nv-btn-ovale" data-nv-voir-autres="1"><i class="bi bi-plus-circle" aria-hidden="true"></i> Voir les ' + autres.length + ' autres</button></div>' : '') +
+    '</section>';
+}
+// La liste selon l'onglet. rendre(element, marquer) dessine une carte ; `limite` borne la partie « mois par mois » ; `filtre` = une recherche ou un filtre est en cours. Renvoie { html, reste } (reste = ce qui se lit mois par mois).
+function _nvListeOnglet(ent, onglet, liste, aujIso, rendre, limite, filtre) {
+  // Onglet vide : avec un filtre, on ne dit jamais « rien de nouveau » (ce serait faux), on propose de le retirer.
+  var rien = function (sansFiltre, avecFiltre) {
+    return filtre ? '<div class="nv-rien"><p class="mb-2">' + avecFiltre + '</p><button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>' : '<p class="nv-rien">' + sansFiltre + '</p>';
+  };
+  var r = nvRepartir(ent, liste, aujIso);
+  var simple = function (e) { return rendre(e, false); };
+  var avecRepere = function (e) { return rendre(e, nvEstRecent(ent, e, aujIso)); };
+  if (onglet === 'nouveau') { return { html: _nvZoneHtml('nouveau', r.neufs, simple, r.neufs.length) || rien('Rien de nouveau ces 7 derniers jours.', 'Rien de nouveau ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
+  if (onglet === 'avenir') { return { html: _nvZoneHtml('avenir', r.avenir, avecRepere, r.avenir.length) || rien('Rien d’annoncé pour l’instant.', 'Rien d’annoncé ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
+  var cle = '', mois = '';
+  r.reste.slice(0, limite).forEach(function (e) {
+    if (e.date.slice(0, 7) !== cle) { cle = e.date.slice(0, 7); mois += '<h2 class="nv-mois">' + _nvEchap(nvMoisFr(e.date)) + '</h2>'; }
+    mois += rendre(e, false);
+  });
+  return { html: _nvZoneHtml('nouveau', r.neufs, simple, _NV_ZONE_PREMIERS.nouveau) + _nvZoneHtml('avenir', r.attente, simple, _NV_ZONE_PREMIERS.avenir) + mois, reste: r.reste };
+}
+// Les onglets et les boutons « Voir les N autres » des zones. f = les filtres de la partie ; redessiner() = redessine la partie sans bouger l'écran.
+function _nvBrancherOnglets(zone, f, redessiner) {
+  zone.querySelectorAll('[data-nv-onglet]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-nv-onglet');
+      if (v === f.onglet) { return; }
+      f.onglet = v; f.limite = _NV_PAS_REGLES; redessiner();
+      var n = document.querySelector('[data-nv-onglet="' + v + '"]');
+      if (n) { n.focus({ preventScroll: true }); }
+    });
+  });
+  zone.querySelectorAll('[data-nv-voir-autres]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var bloc = b.closest('.nv-zone').querySelector('[data-nv-autres]');
+      bloc.removeAttribute('hidden'); b.parentNode.remove();
+      var premier = bloc.querySelector('summary');
+      if (premier) { premier.focus({ preventScroll: true }); }
+    });
+  });
+}
+
 // Pas encore vu avant cette visite (instantané pris à l'ouverture de l'entrée).
 function _nvEstNeuf(n) { return !!(_nvInstantane.appli && _nvInstantane.appli[nvCleElement('appli', n)]); }
 function _nvPeriodeOk(n, periode, auj) { if (periode === 'tout') { return true; } var a = nvAgeJours(n.date, auj); return a !== null && a < Number(periode); }
@@ -182,12 +258,12 @@ function _nvResumeFiltres(f) {
   return [f.montrer === 'nonvus' ? 'Pas encore vu' : 'Tout l’historique', _NV_LIB_PERIODE[f.periode] || _NV_LIB_PERIODE.tout, f.carte === '*' ? 'Toutes les cartes' : f.carte].join(' · ');
 }
 
-// Une nouveauté de l'application, en fiche dépliable comme « Droits et règles » et « Chiffres » (consigne 723, validée le 06/12/2026) : fermée = pastilles (Nouveau ou Déjà vu, date, carte de l'accueil) + titre + « Lire » ;
+// Une nouveauté de l'application, en fiche dépliable comme « Droits et règles » et « Chiffres » (consigne 723, validée le 06/12/2026) : fermée = pastilles (date, carte de l'accueil) + titre + icône + « Lire » ;
 // ouverte = le texte, puis le bouton « Essayer » (7 jours) qui mène au module (`route`) ou à la fonction elle-même (`bouton` = l'identifiant d'un bouton du haut : roue, ampoule...), sinon où la retrouver.
-function _nvFicheAppli(n, recent, neuf) {
-  var pastilles = (neuf ? '<span class="nv-nouveau">Nouveau</span>' : '<span class="nv-vu-badge"><i class="bi bi-check2" aria-hidden="true"></i> Déjà vu</span>') +
-    '<span class="comprendre-le-cadre-pastille">' + _nvEchap(nvDateFr(n.date)) + '</span>' +
-    (n.carte ? '<span class="comprendre-le-cadre-pastille">' + _nvEchap(n.carte) + '</span>' : '') +
+function _nvFicheAppli(n, recent) {
+  var hab = _nvHabillage(n.carte || 'Application', n.icone || 'bi-stars', false);
+  var pastilles = '<span class="comprendre-le-cadre-pastille">' + _nvEchap(nvDateFr(n.date)) + '</span>' +
+    '<span class="comprendre-le-cadre-pastille nv-theme">' + hab.theme + '</span>' +
     (nvLibelleIdee(n) ? '<span class="nv-origine">' + _nvEchap(nvLibelleIdee(n)) + '</span>' : '');
   var icone = n.icone ? '<i class="bi ' + _nvEchap(n.icone) + '" aria-hidden="true"></i> ' : '';
   var pied = '';
@@ -195,8 +271,8 @@ function _nvFicheAppli(n, recent, neuf) {
   else if (recent && n.route) { pied = '<button type="button" class="btn btn-sm btn-outline-primary" data-nv-route="' + _nvEchap(n.route) + '">' + icone + 'Essayer : ' + _nvEchap(n.module || 'ouvrir') + '</button>'; }
   else if (n.carte) { pied = '<p class="nv-ou mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> Vous trouverez ce module dans la carte « ' + _nvEchap(n.carte) + ' » de l’accueil.</p>'; }
   else if (n.lieu) { pied = '<p class="nv-ou mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> Vous le trouverez ' + _nvEchap(n.lieu) + '.</p>'; }
-  return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche nv-fiche-appli"><summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span>' +
-    '<span class="comprendre-le-cadre-chg-titre">' + _nvEchap(n.titre) + '</span>' + comprendreLeCadreRepereOuvrir() + '</summary>' +
+  return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche nv-carte nv-fiche-appli"><summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span>' +
+    '<span class="comprendre-le-cadre-chg-titre">' + _nvEchap(n.titre) + '</span><span class="nv-droite">' + hab.icone + comprendreLeCadreRepereOuvrir() + '</span></summary>' +
     '<div class="comprendre-le-cadre-chg-corps"><p class="mb-2">' + _nvEchap(n.texte) + '</p>' + pied + '</div></details>';
 }
 
@@ -211,48 +287,44 @@ function _nvPanneauAppli() {
   var tousVus = f.montrer === 'nonvus' && f.periode === 'tout' && f.carte === '*';
   var corpsFiltres =
     '<div class="nv-f-rang"><span class="nv-f-lib">Afficher</span>' + _nvBoutonFiltre('montrer', 'tout', 'Tout l’historique', f.montrer === 'tout', toutes.length) + _nvBoutonFiltre('montrer', 'nonvus', 'Ce que je n’ai pas encore vu', f.montrer === 'nonvus', nbNeufs) + '</div>' +
-    '<div class="nv-f-rang"><span class="nv-f-lib">Période</span>' + ['7', '30', '90', 'tout'].map(function (p) { return _nvBoutonFiltre('periode', p, _NV_LIB_PERIODE[p], f.periode === p); }).join('') + '</div>' +
+    '<div class="nv-f-rang"><span class="nv-f-lib">Période</span>' + ['30', '90', 'tout'].map(function (p) { return _nvBoutonFiltre('periode', p, _NV_LIB_PERIODE[p], f.periode === p); }).join('') + '</div>' +
     '<div class="nv-f-rang"><span class="nv-f-lib">Où le trouver</span>' + _nvBoutonFiltre('carte', '*', 'Toutes les cartes', f.carte === '*', base.length) +
       Object.keys(cartes).sort(function (a, b) { return cartes[b] - cartes[a]; }).concat(f.carte !== '*' && !cartes[f.carte] ? [f.carte] : []).map(function (k) { return _nvBoutonFiltre('carte', k, k, f.carte === k, cartes[k] || 0); }).join('') + '</div>';
   var barre = '<div class="nv-filtres' + (f.plie ? ' nv-plie' : '') + '" role="group" aria-label="Filtrer les nouveautés">' +
     '<div class="nv-f-tete"><div class="nv-filtres-titre"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrer les nouveautés</div>' +
-      '<button type="button" class="nv-f-plier" id="nvPlier" aria-expanded="' + !f.plie + '" aria-controls="nvFCorps"><i class="bi ' + (f.plie ? 'bi-chevron-down' : 'bi-chevron-up') + '" aria-hidden="true"></i> ' + (f.plie ? 'Déplier' : 'Replier') + '</button></div>' +
-    (f.plie ? '<p class="nv-f-resume">' + _nvEchap(_nvResumeFiltres(f)) + '</p>' : '') +
+      '<button type="button" class="nv-f-plier" id="nvPlier" aria-expanded="' + !f.plie + '" aria-controls="nvFCorps"><i class="bi ' + (f.plie ? 'bi-funnel-fill' : 'bi-chevron-up') + '" aria-hidden="true"></i> ' + (f.plie ? 'Filtres' : 'Replier') + '</button></div>' +
+    (f.plie && !parDefaut ? '<p class="nv-f-resume">' + _nvEchap(_nvResumeFiltres(f)) + '</p>' : '') +
     '<div class="nv-f-corps" id="nvFCorps"' + (f.plie ? ' hidden' : '') + '>' + corpsFiltres + '</div>' +
     '<div class="nv-f-resultat"><span aria-live="polite"><strong>' + liste.length + '</strong> nouveauté' + (liste.length > 1 ? 's' : '') + ' affichée' + (liste.length > 1 ? 's' : '') + ' sur ' + toutes.length + '</span>' +
     '<button type="button" class="nv-f-reinit" id="nvReinit"' + (parDefaut ? ' hidden' : '') + '><i class="bi bi-x-circle" aria-hidden="true"></i> Tout réinitialiser</button></div></div>';
-  var corps = nvGrouperParMois(liste, auj).map(function (g) {
-    return '<h2 class="nv-mois">' + _nvEchap(g.mois) + '</h2>' + g.items.map(function (n) {
-      var recent = nvEstNouveau(n, auj);   // moins de 7 jours : le bouton « Essayer » reste proposé
-      var neuf = _nvEstNeuf(n);            // pas encore vu avant cette visite : « Nouveau »
-      return _nvFicheAppli(n, recent, neuf);
-    }).join('');
-  }).join('');
+  var aujIso = _nvAujIso(), onglet = f.onglet === 'nouveau' ? 'nouveau' : 'tout';
+  var triee = [].concat.apply([], nvGrouperParMois(liste, auj).map(function (g) { return g.items; }));   // du plus récent au plus ancien
+  var corps = _nvListeOnglet('appli', onglet, triee, aujIso, function (n) { return _nvFicheAppli(n, nvEstNouveau(n, auj)); }, triee.length, !parDefaut).html;   // moins de 7 jours : le bouton « Essayer » est proposé
   if (!liste.length) {
     corps = '<div class="nv-vide"><p class="mb-2"><i class="bi bi-' + (tousVus ? 'check-circle' : 'funnel') + '" aria-hidden="true"></i> <strong>' +
       (tousVus ? 'Vous avez tout vu : rien de nouveau depuis votre dernière visite.' : 'Aucune nouveauté ne correspond à ce filtre.') + '</strong></p>' +
       '<button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>';
   }
-  return barre + _nvSignaler('Nouveautés de l’application (nouveautes)') + corps;
+  return _nvTeteHtml('appli', onglet, nvRepartir('appli', triee, aujIso).neufs.length, null, _nvSignaler('Nouveautés de l’application (nouveautes)', '', true)) + barre + corps;
 }
 
-// « Tout remettre à neuf » : la mémoire du vu repart de zéro (comme à la première visite : seuls les 7 derniers jours redeviennent « Nouveau »), les filtres aussi. Aucune fenêtre : la phrase se change sur place.
+// « Tout remettre à neuf » : la mémoire du vu repart de zéro (le porte-voix recompte comme à la première visite), les filtres aussi. Aucune fenêtre : la phrase se change sur place.
 function _nvRemettreANeuf() {
   _nvMemoire = nvMemoireNeuve(new Date());
   _nvInstantane = {};
   _nvSauverMemoire();
-  _nvFiltres.appli = { montrer: 'tout', periode: 'tout', carte: '*', plie: _nvFiltres.appli.plie };
+  _nvFiltres.appli = { montrer: 'tout', periode: 'tout', carte: '*', onglet: 'tout', plie: _nvFiltres.appli.plie };
   _nvFiltres.regles = _nvFiltresReglesNeufs(_nvFiltres.regles.plie);
   _nvFiltres.chiffres = _nvFiltresReglesNeufs(_nvFiltres.chiffres.plie);
   _nvNbRegles = null;
   _nvNbChiffres = null;
   nvMajPastille();
-  var nb = { appli: _nvNbAppli(), corriges: _nvNbCorriges() };
-  ['appli', 'corriges'].forEach(function (cle) { var c = document.querySelector('[data-nv-compte="' + cle + '"]'); if (c) { c.outerHTML = _nvCompteHtml(cle, nb[cle]); } });
+  var c = document.querySelector('[data-nv-compte="appli"]');
+  if (c) { c.outerHTML = _nvCompteHtml('appli', _nvNbAppli()); }
   _nvLireNombreRegles();   // le nombre des règles et la pastille se mettent à jour dès que la lecture est faite
   _nvLireNombreChiffres();
   var z = document.getElementById('nvNeuf');
-  if (z) { z.innerHTML = '<p class="mb-0" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i> <strong>C’est fait.</strong> Les nouveautés des 7 derniers jours sont de nouveau signalées « Nouveau ».</p>'; }
+  if (z) { z.innerHTML = '<p class="mb-0" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i> <strong>C’est fait.</strong> Le porte-voix compte de nouveau ce qui date de moins de 7 jours.</p>'; }
 }
 
 // Redessine seulement la liste de l'entrée « application » (la page ne bouge pas) et rend le focus au bouton qui vient d'être pressé.
@@ -307,8 +379,9 @@ function _nvBrancherPanneau(zone) {
   if (pl) { pl.addEventListener('click', function () { _nvFiltres.appli.plie = !_nvFiltres.appli.plie; _nvRedessinerAppli(null); }); }
   _nvRectangleFiltre(zone, function () { _nvFiltres.appli.plie = !_nvFiltres.appli.plie; _nvRedessinerAppli(null); });
   zone.querySelectorAll('#nvReinit, [data-nv-reinit]').forEach(function (re) {
-    re.addEventListener('click', function () { var plie = _nvFiltres.appli.plie; _nvFiltres.appli = { montrer: 'tout', periode: 'tout', carte: '*', plie: plie }; _nvRedessinerAppli(null); });
+    re.addEventListener('click', function () { var a = _nvFiltres.appli; _nvFiltres.appli = { montrer: 'tout', periode: 'tout', carte: '*', onglet: a.onglet, plie: a.plie }; _nvRedessinerAppli(null); });
   });
+  _nvBrancherOnglets(zone, _nvFiltres.appli, function () { _nvRedessinerAppli(null); });
 }
 
 // Entrée 2 : « Droits et règles », les fiches nouvelles ou mises à jour et les changements officiels, lus dans « Comprendre le cadre » (mêmes cartes, jamais copiées) avec sa barre de filtres
@@ -319,10 +392,10 @@ var _NV_LIB_GENRE = { '*': 'Tout', nouvelle: 'Nouvelles fiches', maj: 'Fiches mi
 var _NV_LIB_GENRE_PASTILLE = { nouvelle: 'Nouvelle fiche', maj: 'Fiche mise à jour', officiel: 'Changement officiel' };
 var _NV_NB_CADRES_VISIBLES = 8;
 var _NV_PAS_REGLES = 20;
-function _nvFiltresReglesNeufs(plie) { return { montrer: 'tout', genre: '*', periode: 'tout', date: '', dateLib: '', cadre: '*', tousCadres: false, q: '', limite: _NV_PAS_REGLES, plie: plie }; }
+function _nvFiltresReglesNeufs(plie) { return { montrer: 'tout', genre: '*', periode: 'tout', date: '', dateLib: '', cadre: '*', tousCadres: false, q: '', onglet: 'tout', limite: _NV_PAS_REGLES, plie: plie }; }
 _nvFiltres.regles = _nvFiltresReglesNeufs(true);
 _nvFiltres.chiffres = _nvFiltresReglesNeufs(true);
-// Les deux entrées « liste filtrable » (règles, chiffres) partagent UNE SEULE mécanique (barre de filtres, pastilles, « Déjà vu », « Voir les suivants ») : seuls ces textes et le dessin d'une carte diffèrent.
+// Les deux entrées « liste filtrable » (règles, chiffres) partagent UNE SEULE mécanique (onglets, barre de filtres, pastilles, « Voir les suivants ») : seuls ces textes et le dessin d'une carte diffèrent.
 var _NV_LISTES = {
   regles: { filtre: 'les droits et les règles', libCadre: 'Cadre', toutCadre: 'Tous les cadres', genres: ['nouvelle', 'maj', 'officiel'], recherche: 'Chercher un mot (Smic, APL, CPF…)', ariaRecherche: 'Chercher dans les droits et les règles',
     vusTout: 'Vous avez tout vu : aucune fiche ni aucun changement nouveau depuis votre dernière visite.', nomCadre: function (c) { return _nvNomCadre(c); } },
@@ -361,17 +434,14 @@ function _nvResumeFiltresRegles(f) {
   return m.join(' · ');
 }
 
-// Le bouton « Signaler une erreur ou un changement » est celui des fiches de « Comprendre le cadre » (drapeau, ambre, à droite) : jamais une autre forme (consigne 424).
-function _nvSignaler(page, phrase) {
-  if (typeof comprendreLeCadreRenduBoutonSignaler === 'function') { return comprendreLeCadreRenduBoutonSignaler(page, phrase || '', true); }
+// Le bouton « Signaler » est celui des fiches de « Comprendre le cadre » (drapeau, à droite) : jamais une autre forme (consigne 424). `court` : dans l'en-tête d'une partie à onglets, le nom tient à côté de la question.
+function _nvSignaler(page, phrase, court) {
+  var libelle = court ? '<span class="nom-large">Signaler une erreur</span><span class="nom-tel">Signaler</span>' : '';
+  if (typeof comprendreLeCadreRenduBoutonSignaler === 'function') { return comprendreLeCadreRenduBoutonSignaler(page, phrase || '', true, libelle); }
   return '<p class="text-end"><button type="button" class="btn btn-sm" data-signaler-probleme="1" data-signaler-page="' + _nvEchap(page) + '"><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button></p>';
 }
 
-function _nvPastilleVu(neuf) {
-  return neuf ? '<span class="nv-nouveau" data-pastille="nouveau" data-valeur="1">Nouveau</span>' : '<span class="nv-vu-badge"><i class="bi bi-check2" aria-hidden="true"></i> Déjà vu</span>';
-}
-
-// Le corps de l'entrée : barre de filtres, compte, recherche, liste du plus proche à venir au plus ancien. Appelé à chaque changement de filtre (la page ne bouge pas).
+// Le corps de l'entrée : onglets, recherche et filtres, zones « Nouveau » et « À venir », puis le reste mois par mois. Appelé à chaque changement de filtre (la page ne bouge pas).
 function _nvCorpsRegles() {
   var ent = _nvEntree, cfg = _NV_LISTES[ent] || _NV_LISTES.regles, f = _nvFiltres[ent], toutes = (ent === 'chiffres' ? _nvChiffres.elements : _nvRegles.elements) || [], aujIso = comprendreLeCadreAujourdhui();
   var libelles = { cadre: {}, genre: _NV_LIB_GENRE_PASTILLE };
@@ -396,42 +466,39 @@ function _nvCorpsRegles() {
   var nbNeufs = toutes.filter(_nvEstNeufRegles).length;
   var filtres = '<div class="nv-filtres' + (f.plie ? ' nv-plie' : '') + '" role="group" aria-label="Filtrer ' + cfg.filtre + '">' +
     '<div class="nv-f-tete"><div class="nv-filtres-titre"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrer ' + cfg.filtre + '</div>' +
-      '<button type="button" class="nv-f-plier" id="nvPlier" aria-expanded="' + !f.plie + '" aria-controls="nvFCorps"><i class="bi ' + (f.plie ? 'bi-chevron-down' : 'bi-chevron-up') + '" aria-hidden="true"></i> ' + (f.plie ? 'Déplier' : 'Replier') + '</button></div>' +
-    (f.plie ? '<p class="nv-f-resume">' + _nvEchap(_nvResumeFiltresRegles(f)) + '</p>' : '') +
+      '<button type="button" class="nv-f-plier" id="nvPlier" aria-expanded="' + !f.plie + '" aria-controls="nvFCorps"><i class="bi ' + (f.plie ? 'bi-funnel-fill' : 'bi-chevron-up') + '" aria-hidden="true"></i> ' + (f.plie ? 'Filtres' : 'Replier') + '</button></div>' +
+    (f.plie && !parDefaut ? '<p class="nv-f-resume">' + _nvEchap(_nvResumeFiltresRegles(f)) + '</p>' : '') +
     '<div class="nv-f-corps" id="nvFCorps"' + (f.plie ? ' hidden' : '') + '>' +
       '<div class="nv-f-rang"><span class="nv-f-lib">Afficher</span>' + _nvBoutonFiltre('montrer', 'tout', 'Tout l’historique', f.montrer === 'tout', toutes.length) + _nvBoutonFiltre('montrer', 'nonvus', 'Ce que je n’ai pas encore vu', f.montrer === 'nonvus', nbNeufs) + '</div>' +
       '<div class="nv-f-rang"><span class="nv-f-lib">Quoi</span>' + _nvBoutonFiltre('genre', '*', 'Tout', f.genre === '*', avantGenre.length) +
         cfg.genres.map(function (g) { return _nvBoutonFiltre('genre', g, _NV_LIB_GENRE[g], f.genre === g, nbGenre[g]); }).join('') + '</div>' +
       '<div class="nv-f-rang"><span class="nv-f-lib">Date</span>' + (f.date ? '<button type="button" class="nv-f-btn nv-f-btn--jour" aria-pressed="true" data-nv-g="date" data-nv-v="" title="Retirer ce jour">Le ' + _nvEchap(f.dateLib) + ' <i class="bi bi-x-lg" aria-hidden="true"></i></button>' : '') +
-        ['avenir', '7', '30', '60', 'anciens', 'tout'].map(function (p) { return _nvBoutonFiltre('periode', p, _NV_LIB_PERIODE_REGLES[p], f.periode === p && !f.date, nbPeriode(p)); }).join('') + '</div>' +
+        ['30', '60', 'anciens', 'tout'].map(function (p) { return _nvBoutonFiltre('periode', p, _NV_LIB_PERIODE_REGLES[p], f.periode === p && !f.date, nbPeriode(p)); }).join('') + '</div>' +
       '<div class="nv-f-rang"><span class="nv-f-lib">' + cfg.libCadre + '</span>' + _nvBoutonFiltre('cadre', '*', cfg.toutCadre, f.cadre === '*', avantCadre.length) +
         visibles.map(function (k) { return _nvBoutonFiltre('cadre', k, cfg.nomCadre(k), f.cadre === k, nbCadre[k] || 0); }).join('') +
         (ordre.length > _NV_NB_CADRES_VISIBLES ? '<button type="button" class="nv-f-btn" id="nvTousCadres">' + (f.tousCadres ? 'Moins de cadres' : 'Voir les ' + (ordre.length - _NV_NB_CADRES_VISIBLES) + ' autres cadres') + '</button>' : '') + '</div>' +
     '</div>' +
     '<div class="nv-f-resultat nv-f-resultat--3"><span aria-live="polite"><strong>' + liste.length + '</strong> élément' + (liste.length > 1 ? 's' : '') + ' affiché' + (liste.length > 1 ? 's' : '') + '</span>' +
-      '<span class="nv-f-recherche"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="nvQ" value="' + _nvEchap(f.q) + '" placeholder="' + _nvEchap(cfg.recherche) + '" aria-label="' + _nvEchap(cfg.ariaRecherche) + '" autocomplete="off">' +
+      '<span class="nv-f-recherche"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="nvQ" value="' + _nvEchap(f.q) + '" placeholder="' + _nvEchap(window.matchMedia && window.matchMedia('(max-width: 600px)').matches ? 'Chercher' : cfg.recherche) + '" aria-label="' + _nvEchap(cfg.ariaRecherche) + '" autocomplete="off">' +
         (f.q ? '<button type="button" class="nv-f-effacer" id="nvQEffacer" aria-label="Effacer la recherche"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' : '') + '</span>' +
       '<button type="button" class="nv-f-reinit" id="nvReinit"' + (parDefaut ? ' hidden' : '') + '><i class="bi bi-x-circle" aria-hidden="true"></i> Tout réinitialiser</button></div></div>' +
     (ent === 'chiffres' || _nvRegles.complet ? '' : '<p class="small text-muted mb-2" id="nvChargeAnciens"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Lecture des mois plus anciens en cours…</p>');
-  var montres = liste.slice(0, f.limite), cleCourante = '', corps = '';
-  montres.forEach(function (e) {
-    var av = nvReglesAvenir(e, aujIso), cle = av ? 'avenir' : e.date.slice(0, 7);
-    if (cle !== cleCourante) {
-      cleCourante = cle;
-      corps += '<h2 class="nv-mois' + (av ? ' nv-mois--avenir' : '') + '">' + (av ? '<i class="bi bi-hourglass-split" aria-hidden="true"></i>À venir' : _nvEchap(nvMoisFr(e.date))) + '</h2>';
-    }
-    corps += ent === 'chiffres' ? _nvRenduFicheChiffres(e, _nvPastilleVu(_nvEstNeufRegles(e))) : comprendreLeCadreRenduElement(e, aujIso, _nvPastilleVu(_nvEstNeufRegles(e)));
-  });
-  if (liste.length > f.limite) {
-    corps += '<div class="text-center my-3 nv-plus-rang"><button type="button" class="nv-btn-ovale" id="nvPlus"><i class="bi bi-plus-circle" aria-hidden="true"></i> Voir les ' + Math.min(_NV_PAS_REGLES, liste.length - f.limite) + ' suivants (' + (liste.length - f.limite) + ' restants)</button>' +
-      '<button type="button" class="nv-btn-ovale" id="nvToutVoir"><i class="bi bi-list-ul" aria-hidden="true"></i> Tout voir (' + liste.length + ' au total)</button></div>';
+  var onglet = f.onglet || 'tout', rep = nvRepartir(ent, liste, aujIso);
+  var rendre = function (e, marquer) {
+    if (ent === 'chiffres') { return _nvRenduFicheChiffres(e, _nvHabillage(e.sujetLib, _NV_ICONES_CHIFFRES[e.cadre] || 'bi-bar-chart', marquer)); }
+    return comprendreLeCadreRenduElement(e, aujIso, '', _nvHabillage(_NV_NOMS_COURTS[e.cadre] || cfg.nomCadre(e.cadre), e.cadre === 'region' ? 'bi-geo-alt' : _nvIconeCadre(e.cadre), marquer));
+  };
+  var vue = _nvListeOnglet(ent, onglet, liste, aujIso, rendre, f.limite, !parDefaut), corps = vue.html;
+  if (vue.reste.length > f.limite) {
+    corps += '<div class="text-center my-3 nv-plus-rang"><button type="button" class="nv-btn-ovale" id="nvPlus"><i class="bi bi-plus-circle" aria-hidden="true"></i> Voir les ' + Math.min(_NV_PAS_REGLES, vue.reste.length - f.limite) + ' suivants (' + (vue.reste.length - f.limite) + ' restants)</button>' +
+      '<button type="button" class="nv-btn-ovale" id="nvToutVoir"><i class="bi bi-list-ul" aria-hidden="true"></i> Tout voir (' + vue.reste.length + ' au total)</button></div>';
   }
   if (!liste.length) {
     corps = '<div class="nv-vide"><p class="mb-2"><i class="bi bi-' + (f.q ? 'search' : (tousVus ? 'check-circle' : 'funnel')) + '" aria-hidden="true"></i> <strong>' +
       (f.q ? 'Rien trouvé pour « ' + _nvEchap(f.q) + ' » avec ces filtres.' : (tousVus ? cfg.vusTout : 'Rien ne correspond à ce filtre.')) + '</strong></p>' +
       '<button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>';
   }
-  return filtres + _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)') + corps;
+  return _nvTeteHtml(ent, onglet, rep.neufs.length, rep.avenir.length, _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)', '', true)) + filtres + corps;
 }
 
 function _nvPanneauRegles() {
@@ -475,13 +542,13 @@ function _nvEntiereChiffres(e, p) {
     '<button type="button" class="nv-chf-vers" data-nv-chf-vers="' + _nvEchap(e.ancre || '') + '"><i class="bi bi-bar-chart" aria-hidden="true"></i> Voir ' + _nvEchap(e.vers.libelle) + ' dans « Comprendre les chiffres »</button></div>' +
     _nvSignaler('Chiffres « ' + String(e.titre).slice(0, 80) + ' » (nouveautés)', 'Un chiffre qui semble faux, une source qui ne s’ouvre pas ? Dites-le nous : cela aide les autres.') + replier;
 }
-// Une fiche « Chiffres » : la carte de « Droits et règles » (mêmes classes, mêmes pastilles, même bouton « Lire la fiche en entier »), au fond turquoise.
-function _nvRenduFicheChiffres(e, vuHtml) {
+// Une fiche « Chiffres » : la carte de « Droits et règles » (mêmes classes, mêmes pastilles, même bouton « Lire la fiche en entier »). hab = _nvHabillage().
+function _nvRenduFicheChiffres(e, hab) {
   var dateLib = nvDateFr(e.date), avenir = e.genre === 'avenir', coul = e.genre === 'nouvelle' ? 'v' : (e.genre === 'maj' ? 'm' : 'a');
   var datePast = '<span class="comprendre-le-cadre-pastille' + (avenir ? ' comprendre-le-cadre-pastille--a' : '') + '" data-pastille="date" data-valeur="' + _nvEchap(e.date) + '" data-libelle="' + _nvEchap(dateLib) + '">' +
     (avenir ? 'À partir du ' : (e.genre === 'nouvelle' ? 'Ajoutée le ' : 'Mise à jour le ')) + _nvEchap(dateLib) + '</span>';
-  var pastilles = (avenir ? '' : '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + coul + '" data-pastille="genre" data-valeur="' + e.genre + '">' + _NV_LIB_GENRE_PASTILLE[e.genre] + '</span>') + datePast +
-    '<span class="comprendre-le-cadre-pastille" data-pastille="rayon" data-valeur="' + _nvEchap(e.cadre) + '">' + _nvEchap(e.sujetLib) + '</span>' + (vuHtml || '');
+  var pastilles = hab.devant + (avenir ? '' : '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + coul + '" data-pastille="genre" data-valeur="' + e.genre + '">' + _NV_LIB_GENRE_PASTILLE[e.genre] + '</span>') + datePast +
+    '<span class="comprendre-le-cadre-pastille nv-theme" data-pastille="rayon" data-valeur="' + _nvEchap(e.cadre) + '">' + hab.theme + '</span>';
   var choisi = _nvTerritoirePour(e), terr = e.territoires || [], barre = '';
   if (terr.length > 1) {
     var lib = {}; (typeof COMPRENDRE_LES_CHIFFRES_TERR_FICHES !== 'undefined' ? COMPRENDRE_LES_CHIFFRES_TERR_FICHES : []).forEach(function (t) { lib[t.cle] = t.libelle; });
@@ -498,8 +565,8 @@ function _nvRenduFicheChiffres(e, vuHtml) {
       ((avenir && !(p.plus && p.plus.length)) ? _nvEntiereChiffres(e, p) : '<button type="button" class="comprendre-le-cadre-lire-tout" data-nv-chf-lire="1" aria-expanded="false"' + (avenir ? ' data-nv-lib-ferme="Lire plus d’informations" data-nv-lib-ouvert="Replier le texte"' : '') + '><span>' + (avenir ? 'Lire plus d’informations' : 'Lire la fiche en entier') + '</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
         '<div data-nv-chf-entiere hidden>' + _nvEntiereChiffres(e, p) + '</div>') + '</div>';
   }).join('');
-  return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche comprendre-le-cadre-chg--chiffres' + (avenir ? ' comprendre-le-cadre-chg--avenir' : '') + '" data-nv-chf="' + _nvEchap(e.id) + '">' +
-    '<summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span><span class="comprendre-le-cadre-chg-titre">' + _nvEchap(e.titre) + '</span>' + comprendreLeCadreRepereOuvrir() + '</summary>' +
+  return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche nv-carte comprendre-le-cadre-chg--chiffres' + (avenir ? ' comprendre-le-cadre-chg--avenir' : '') + '" data-nv-chf="' + _nvEchap(e.id) + '">' +
+    '<summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span><span class="comprendre-le-cadre-chg-titre">' + _nvEchap(e.titre) + '</span><span class="nv-droite">' + hab.icone + comprendreLeCadreRepereOuvrir() + '</span></summary>' +
     '<div class="comprendre-le-cadre-chg-corps">' + barre + blocs + '</div></details>';
 }
 // Branche les fiches « Chiffres » : « Lire la fiche en entier », « Replier », les pastilles de territoire (un clic change les chiffres de TOUTES les fiches de la page) et le lien vers le module.
@@ -569,7 +636,7 @@ function _nvCibleFiltre(type, valeur) {
   if (type === 'genre') { return { champ: 'genre', valeur: valeur, neutre: '*' }; }
   if (type === 'rayon') { return { champ: 'cadre', valeur: valeur, neutre: '*' }; }
   if (type === 'domaine') { return { champ: 'cadre', valeur: nvCadreDuDomaine(valeur), neutre: '*' }; }
-  if (type === 'nouveau') { return { champ: 'montrer', valeur: 'nonvus', neutre: 'tout' }; }
+  if (type === 'nouveau') { return { champ: 'onglet', valeur: 'nouveau', neutre: 'tout' }; }
   return null;
 }
 function _nvBrancherPastilles(zone) {
@@ -647,7 +714,7 @@ function _nvBrancherCorpsRegles(zone) {
   if (pl) { pl.addEventListener('click', function () { f.plie = !f.plie; _nvRedessinerRegles(null); }); }
   _nvRectangleFiltre(zone, function () { f.plie = !f.plie; _nvRedessinerRegles(null); });
   zone.querySelectorAll('#nvReinit, [data-nv-reinit]').forEach(function (re) {
-    re.addEventListener('click', function () { _nvFiltres[_nvEntree] = _nvFiltresReglesNeufs(f.plie); _nvRedessinerRegles(null); });
+    re.addEventListener('click', function () { _nvFiltres[_nvEntree] = _nvFiltresReglesNeufs(f.plie); _nvFiltres[_nvEntree].onglet = f.onglet; _nvRedessinerRegles(null); });
   });
   var q = zone.querySelector('#nvQ');
   if (q) { q.addEventListener('input', function () { f.q = q.value; f.limite = _NV_PAS_REGLES; _nvRedessinerRegles(null, null, true); }); }
@@ -660,6 +727,7 @@ function _nvBrancherCorpsRegles(zone) {
   var toutVoir = zone.querySelector('#nvToutVoir');   // « Tout voir » : toute la liste d'un coup (consigne de Denis, 06/12/2026) ; les filtres restent appliqués
   if (toutVoir) { toutVoir.addEventListener('click', function () { f.limite = 1000000; _nvRedessinerRegles(null); }); }
   _nvBrancherPastilles(zone);
+  _nvBrancherOnglets(zone, f, function () { _nvRedessinerRegles(undefined); });
   _nvBrancherOuvertureCartes(zone);
   // Une fiche s'ouvre SUR PLACE (son contenu complet, comme dans le module) ; seuls deux boutons, choisis par la personne, mènent ensuite au module, avec « Revenir aux Nouveautés » (consigne 422).
   if (_nvEntree === 'chiffres') { _nvBrancherFichesChiffres(zone); return; }
@@ -714,8 +782,7 @@ function _nvPanneauCorriges() {
   var groupes = nvGrouperParMois(montres, auj);
   var corps = groupes.map(function (g) {
     return '<h2 class="nv-mois">' + _nvEchap(g.mois) + '</h2>' + g.items.map(function (p) {
-      var neuf = !!(_nvInstantane.corriges && _nvInstantane.corriges[nvCleElement('corriges', p)]);
-      var pastilles = '<span class="nv-badge-corrige"><i class="bi bi-check2" aria-hidden="true"></i> Corrigé</span>' + (neuf ? '<span class="nv-nouveau">Nouveau</span>' : '') +
+      var pastilles = '<span class="nv-badge-corrige"><i class="bi bi-check2" aria-hidden="true"></i> Corrigé</span>' +
         '<span class="comprendre-le-cadre-pastille">' + _nvEchap(nvDateFr(p.date)) + '</span>' + (nvLibelleOrigine(p) ? '<span class="nv-origine">' + _nvEchap(nvLibelleOrigine(p)) + '</span>' : '');
       return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche nv-fiche-corrigee"><summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span>' +
         '<span class="comprendre-le-cadre-chg-titre">' + _nvEchap(p.titre) + '</span>' + comprendreLeCadreRepereOuvrir() + '</summary>' +

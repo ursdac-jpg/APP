@@ -14,8 +14,11 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
+### [FAIT le 08/12/2026 au soir, sur le poste, à valider par Denis] Page « Nouveautés » refaite (consigne 741)
+Détail : `docs/CHANTIER_NOUVEAUTES_2026-10-26.md`. Pas envoyée sur GitHub. Restent l'essai de Denis et les films de la page à refaire.
+
 ### [CLOS le 08/12/2026, décision de Denis] Lisibilité sur téléphone (consignes 737, 739 et 742)
-En ligne (envoi GitHub 517f35d2), sauf un dernier réglage enregistré après (barre du bas sur écran de 320 px avec les caractères « grands »), qui partira avec le prochain envoi. **Ne pas rouvrir de soi-même** : Denis signalera les incohérences qu’il rencontre, à corriger à sa demande. La règle reste pour tout nouveau bouton, bandeau, vidéo ou titre : une ligne sur téléphone (brique B.84).
+En ligne en entier (envoi GitHub 5ef49f39). **Ne pas rouvrir de soi-même** : Denis signalera les incohérences qu’il rencontre, à corriger à sa demande. La règle reste pour tout nouveau bouton, bandeau, vidéo ou titre : une ligne sur téléphone (brique B.84).
 Rien ne reste à faire (précision de Denis, 08/12/2026) : les textes de présentation sont très bien et ne sont pas à raccourcir (seules les petites fins de phrase inutiles étaient visées) ; les boutons ronds du haut passent sur le texte, c’est voulu (la petite flèche les cache). Détail : `docs/TELEPHONE_TEXTES_RACCOURCIS_2026-12-08.md`.
 
 ### [REPRISE, 07/12/2026 au matin] À lire en premier

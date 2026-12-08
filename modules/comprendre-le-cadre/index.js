@@ -1049,7 +1049,7 @@ function _comprendreLeCadreAplatirChangements(digests) {
         vus[cle] = true;
         var v = _comprendreLeCadreChampBloc(it, 'Vérifié le').match(/\d{4}-\d{2}-\d{2}/);
         liste.push({ domaine: dom.nom || 'Autres changements', titre: it.titre, blocs: it.blocs, date: _comprendreLeCadreDateChangement(it, repli), verifie: v ? v[0] : '',
-          dates: _comprendreLeCadreDatesDuTexte(_comprendreLeCadreChampBloc(it, 'Type')), ficheLiee: _comprendreLeCadreFicheLiee(_comprendreLeCadreChampBloc(it, 'Fiche liée')), detail: _comprendreLeCadreDetailsDuChangement(it) });
+          ficheLiee: _comprendreLeCadreFicheLiee(_comprendreLeCadreChampBloc(it, 'Fiche liée')), detail: _comprendreLeCadreDetailsDuChangement(it) });
       });
     });
   });
@@ -1063,33 +1063,15 @@ function _comprendreLeCadreJoursEntre(debut, fin) {
   return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000);
 }
 
-// Toutes les dates d'une phrase, en 'AAAA-MM-JJ' : « 2026-10-08 », « 09/11/2026 » et « 26 octobre 2026 ». Les mentions « mise à jour le... » et « modifiée le... »
-// sont ignorées : ce ne sont pas des décisions.
-function _comprendreLeCadreDatesDuTexte(texte) {
-  var t = String(texte || '').replace(/(?:mise?\s+à\s+jour|modifi[ée]e?)\s+le\s+[^,;)]*/gi, ' ');
-  var dates = [], m, re;
-  var deux = function (n) { return ('0' + n).slice(-2); };
-  re = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
-  while ((m = re.exec(t)) !== null) { dates.push(m[0]); }
-  re = /\b(\d{1,2})\/(\d{2})\/(\d{4})\b/g;
-  while ((m = re.exec(t)) !== null) { dates.push(m[3] + '-' + m[2] + '-' + deux(m[1])); }
-  re = new RegExp('\\b(1er|\\d{1,2})\\s+(' + COMPRENDRE_LE_CADRE_MOIS_LONGS.join('|') + ')\\s+(\\d{4})\\b', 'gi');
-  while ((m = re.exec(t)) !== null) {
-    var mois = COMPRENDRE_LE_CADRE_MOIS_LONGS.indexOf(m[2].toLowerCase()) + 1;
-    dates.push(m[3] + '-' + deux(mois) + '-' + deux(parseInt(m[1], 10)));
-  }
-  return dates;
+// « Nouveau » (consigne 741, décision de Denis du 08/12/2026, qui remplace celle du 09/11) : la MÊME règle que la page « Nouveautés » (nvEstRecent, modules/nouveautes/logique.js) :
+// arrivé dans l'application depuis moins de 7 jours. Pour un changement, c'est le jour où il a été vérifié ici. Sans date de vérification : pas de marque.
+function _comprendreLeCadreArriveRecemment(dateIso, aujourdhui) {
+  if (!dateIso) { return false; }
+  var j = _comprendreLeCadreJoursEntre(dateIso, aujourdhui);
+  return j >= 0 && j < COMPRENDRE_LE_CADRE_JOURS_NOUVEAU;   // 7 jours : du jour même au 6e jour ; le 7e, la marque a disparu
 }
-
-// « Nouveau cette semaine » (décision de Denis, 09/11/2026) : uniquement une information qui VIENT DE SORTIR, jamais parce que nous venons de la repérer.
-// Un changement est nouveau quand une des dates de sa ligne « Type » (décision, publication, entrée en vigueur) tombe dans les 7 derniers jours.
-// Une date à venir (entrée en vigueur prévue) ne compte pas. La marque disparaît seule au bout d'une semaine.
-function _comprendreLeCadreEstNouveau(c, aujourdhui) {
-  return (c.dates || []).some(function (d) {
-    var j = _comprendreLeCadreJoursEntre(d, aujourdhui);
-    return j >= 0 && j < COMPRENDRE_LE_CADRE_JOURS_NOUVEAU;   // 7 jours : du jour même au 6e jour ; le 7e, la marque a disparu
-  });
-}
+function _comprendreLeCadreEstNouveau(c, aujourdhui) { return _comprendreLeCadreArriveRecemment(c.verifie, aujourdhui); }
+var _comprendreLeCadreMarqueNouveau = '<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>';
 
 // Vue « Récemment » : ce qui est à venir (date après aujourd'hui, le plus proche d'abord) et ce qui s'applique depuis 60 jours ou moins, rangé par mois.
 function _comprendreLeCadreVueRecente(liste, aujourdhui) {
@@ -1252,9 +1234,7 @@ function _comprendreLeCadrePastilleDate(c, aujourdhui) {
 }
 
 function _comprendreLeCadrePastilleNouveau(c, aujourdhui) {
-  return _comprendreLeCadreEstNouveau(c, aujourdhui)
-    ? '<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars"></i> Nouveau cette semaine</span>'
-    : '';
+  return _comprendreLeCadreEstNouveau(c, aujourdhui) ? _comprendreLeCadreMarqueNouveau : '';
 }
 
 // Pied d'un texte lu sur place (consigne 438, 17/11/2026) : « Replier » en bas, pour ne pas remonter en tête du texte, et « Signaler » quand il n'y est pas déjà.
@@ -1279,17 +1259,20 @@ function _comprendreLeCadreBrancherReplier(conteneur, boutonOuvrir) {
 // Le repère qui dit qu'une carte s'ouvre (consigne 510) : un mot dans une pastille, « Lire » puis « Fermer » une fois ouverte. Un seul composant pour les cartes de changement, de fiche et de chiffres (page « Nouveautés » et vue « Récemment »). Décoratif : le résumé natif de la carte porte déjà le sens pour les lecteurs d'écran.
 function _comprendreLeCadreRepereOuvrir() { return '<span class="comprendre-le-cadre-chg-fleche" aria-hidden="true"><span class="cc-repere-lire">Lire</span><span class="cc-repere-fermer">Fermer</span><i class="bi bi-chevron-down"></i></span>'; }
 function comprendreLeCadreRepereOuvrir() { return _comprendreLeCadreRepereOuvrir(); }
+// Page « Nouveautés » : l'icône du thème et « Lire » forment la colonne de droite de la carte.
+function _comprendreLeCadreRepereCarte(nv) { return nv ? '<span class="nv-droite">' + nv.icone + _comprendreLeCadreRepereOuvrir() + '</span>' : _comprendreLeCadreRepereOuvrir(); }
 // Carte d'un changement dans la vue « Récemment ».
-// `extra` (facultatif) : pastilles ajoutées par la page « Nouveautés » (« Nouveau » / « Déjà vu »), jamais écrites ici.
+// `extra` (facultatif) : pastilles ajoutées par l'appelant, jamais écrites ici.
+// `nv` (facultatif, page « Nouveautés », consigne 741) : { theme, icone, devant } en HTML. La carte prend alors le thème court et son icône, sans la pastille « Nouveau » (la page a sa propre zone). Aucune carte ne s'ouvre d'office, ici comme là-bas.
 // `avecFiche` (page « Nouveautés ») : si le changement a une fiche liée, un second niveau de lecture la propose en entier, lue sur place.
-function _comprendreLeCadreRenduCarteChangement(c, aujourdhui, extra, avecFiche) {
-  var nouveau = _comprendreLeCadreEstNouveau(c, aujourdhui), futur = c.date > aujourdhui;
-  return '<details class="comprendre-le-cadre-chg' + (nouveau ? ' comprendre-le-cadre-chg--nouveau' : '') + (futur ? ' comprendre-le-cadre-chg--avenir' : '') + '"' + (nouveau ? ' open' : '') + '>' +
+function _comprendreLeCadreRenduCarteChangement(c, aujourdhui, extra, avecFiche, nv) {
+  var nouveau = !nv && _comprendreLeCadreEstNouveau(c, aujourdhui), futur = c.date > aujourdhui;
+  return '<details class="comprendre-le-cadre-chg' + (nv ? ' nv-carte' : '') + (nouveau ? ' comprendre-le-cadre-chg--nouveau' : '') + (futur ? ' comprendre-le-cadre-chg--avenir' : '') + '">' +
     '<summary class="comprendre-le-cadre-chg-resume">' +
-      '<span class="comprendre-le-cadre-chg-pastilles">' + _comprendreLeCadrePastilleNouveau(c, aujourdhui) + _comprendreLeCadrePastilleDate(c, aujourdhui) +
-        '<span class="comprendre-le-cadre-pastille" data-pastille="domaine" data-valeur="' + _comprendreLeCadreEchapper(c.domaine) + '">' + c.domaine + '</span>' + (extra || '') + '</span>' +
+      '<span class="comprendre-le-cadre-chg-pastilles">' + (nv ? nv.devant : _comprendreLeCadrePastilleNouveau(c, aujourdhui)) + _comprendreLeCadrePastilleDate(c, aujourdhui) +
+        '<span class="comprendre-le-cadre-pastille' + (nv ? ' nv-theme' : '') + '" data-pastille="domaine" data-valeur="' + _comprendreLeCadreEchapper(c.domaine) + '">' + (nv ? nv.theme : c.domaine) + '</span>' + (extra || '') + '</span>' +
       '<span class="comprendre-le-cadre-chg-titre">' + _comprendreLeCadreDigestGras(c.titre) + '</span>' +
-      _comprendreLeCadreRepereOuvrir() +
+      _comprendreLeCadreRepereCarte(nv) +
     '</summary>' +
     '<div class="comprendre-le-cadre-chg-corps">' + _comprendreLeCadreDigestRenduBlocs(c.blocs) +
       (avecFiche && c.ficheLiee
@@ -1497,7 +1480,7 @@ function _comprendreLeCadreRenduCarteDigest() {
     '<span class="comprendre-le-cadre-une-texte">' +
       '<strong>' + o.titre +
         (nb ? ' <span class="comprendre-le-cadre-une-nombre">' + nb + (nb > 1 ? ' changements' : ' changement') + '</span>' : '') +
-        (nbNouveaux ? ' <span class="comprendre-le-cadre-une-nouveau"><i class="bi bi-stars"></i> ' + nbNouveaux + (nbNouveaux > 1 ? ' nouveaux' : ' nouveau') + ' cette semaine</span>' : '') +
+        (nbNouveaux ? ' <span class="comprendre-le-cadre-une-nouveau"><i class="bi bi-stars"></i> ' + nbNouveaux + (nbNouveaux > 1 ? ' nouveaux' : ' nouveau') + '</span>' : '') +
       '</strong>' +
       '<span>' + o.quoi + (maj ? ' Mis à jour le ' + _comprendreLeCadreDateFr(maj) + '.' : '') + '</span>' +
     '</span>' +
@@ -1643,11 +1626,11 @@ function _comprendreLeCadreChargerPourNeRienRaterAccueil() {
 // ---- Bouton « Signaler une erreur ou un changement » : le formulaire de signalement existant (js/app.js), page préremplie ----
 
 // `enHaut` (page Nouveautés, consigne 424) : le même bouton, en tête de page ou de rubrique, sans trait au-dessus ; la même forme partout.
-function _comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut) {
+function _comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut, libelle) {
   return '<div class="comprendre-le-cadre-signaler' + (enHaut ? ' comprendre-le-cadre-signaler--haut' : ' mt-4') + '">' +
     (phrase ? '<p class="small mb-2">' + phrase + '</p>' : '') +
     '<button type="button" class="btn btn-sm comprendre-le-cadre-signaler-btn" data-signaler-probleme="1" data-signaler-page="' +
-      _comprendreLeCadreEchapper(nomPage).replace(/"/g, '&quot;') + '"><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button>' +
+      _comprendreLeCadreEchapper(nomPage).replace(/"/g, '&quot;') + '"><i class="bi bi-flag"></i> ' + (libelle || 'Signaler une erreur ou un changement') + '</button>' +
   '</div>';
 }
 
@@ -2656,29 +2639,29 @@ function _comprendreLeCadreBoutonToutDeplier() {
 }
 
 // Bloc « Dans les fiches » de la vue « Récemment » : une carte par fiche ajoutée ou mise à jour, avec un bouton pour l'ouvrir. Rien si aucune fiche.
-// La marque verte « Nouveau cette semaine » reste réservée aux changements officiels qui viennent de sortir : ici, « Nouvelle fiche » ou « Fiche mise à jour » avec la date.
-function _comprendreLeCadreRenduFichesRecentes(fiches, depuis) {
+// La marque verte « Nouveau » suit la même règle que pour les changements officiels (moins de 7 jours) ; « Nouvelle fiche » ou « Fiche mise à jour » dit de quoi il s'agit.
+function _comprendreLeCadreRenduFichesRecentes(fiches, depuis, aujourdhui) {
   if (!fiches.length) { return ''; }
   var nb = fiches.length;
   return '<h2 class="comprendre-le-cadre-chg-groupe">Dans les fiches <span class="comprendre-le-cadre-chg-groupe-nb">(' + nb + ')</span></h2>' +
     '<p class="small text-muted mb-2">Les fiches des rayons ajoutées ou mises à jour récemment. Le détail se lit dans la fiche.</p>' +
-    fiches.map(function (f) { return _comprendreLeCadreRenduCarteFiche(f); }).join('');
+    fiches.map(function (f) { return _comprendreLeCadreRenduCarteFiche(f, '', false, null, aujourdhui || _comprendreLeCadreAujourdhui()); }).join('');
 }
 
 // Une carte de fiche récente (une seule source : le module et la page « Nouveautés » l'utilisent). f = { id, rayon, titre, date, nouvelle } ; `extra` = pastilles de la page « Nouveautés ».
 // `surPlace` : une carte repliable comme celle d'un changement ; le contenu de la fiche se charge à la première ouverture (voir comprendreLeCadreBrancherElements). Sinon : un bouton vers la fiche dans le module.
-function _comprendreLeCadreRenduCarteFiche(f, extra, surPlace) {
+function _comprendreLeCadreRenduCarteFiche(f, extra, surPlace, nv, aujourdhui) {
   var rayon = (RAYON_LABEL[f.rayon] || {}).titre || f.rayon;
-  var pastilles = '<span class="comprendre-le-cadre-chg-pastilles">' +
+  var pastilles = '<span class="comprendre-le-cadre-chg-pastilles">' + (nv ? nv.devant : (aujourdhui && _comprendreLeCadreArriveRecemment(f.date, aujourdhui) ? _comprendreLeCadreMarqueNouveau : '')) +
       '<span class="comprendre-le-cadre-pastille ' + (f.nouvelle ? 'comprendre-le-cadre-pastille--v' : 'comprendre-le-cadre-pastille--m') + '" data-pastille="genre" data-valeur="' + (f.nouvelle ? 'nouvelle' : 'maj') + '">' + (f.nouvelle ? 'Nouvelle fiche' : 'Fiche mise à jour') + '</span>' +
       '<span class="comprendre-le-cadre-pastille" data-pastille="date" data-valeur="' + f.date + '" data-libelle="' + _comprendreLeCadreDateFr(f.date) + '">' + (f.nouvelle ? 'Ajoutée le ' : 'Mise à jour le ') + _comprendreLeCadreDateFr(f.date) + '</span>' +
-      '<span class="comprendre-le-cadre-pastille" data-pastille="rayon" data-valeur="' + f.rayon + '">' + rayon + '</span>' + (extra || '') +
+      '<span class="comprendre-le-cadre-pastille' + (nv ? ' nv-theme' : '') + '" data-pastille="rayon" data-valeur="' + f.rayon + '">' + (nv ? nv.theme : rayon) + '</span>' + (extra || '') +
     '</span>';
   if (surPlace) {
-    return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche" data-cc-fiche="' + f.id + '" data-cc-rayon="' + f.rayon + '" data-cc-date="' + f.date + '" data-cc-nouvelle="' + (f.nouvelle ? '1' : '0') + '">' +
+    return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche' + (nv ? ' nv-carte' : '') + '" data-cc-fiche="' + f.id + '" data-cc-rayon="' + f.rayon + '" data-cc-date="' + f.date + '" data-cc-nouvelle="' + (f.nouvelle ? '1' : '0') + '">' +
       '<summary class="comprendre-le-cadre-chg-resume">' + pastilles +
         '<span class="comprendre-le-cadre-chg-titre">' + f.titre + '</span>' +
-        _comprendreLeCadreRepereOuvrir() +
+        _comprendreLeCadreRepereCarte(nv) +
       '</summary>' +
       '<div class="comprendre-le-cadre-chg-corps" data-cc-fiche-corps><p class="text-muted mb-0">Chargement…</p></div>' +
     '</details>';
@@ -2718,7 +2701,7 @@ function _comprendreLeCadreRenduSuiteFiche(rayon) {
   '</div>';
 }
 
-// Vue « Récemment » : résumé (nombre, nouveautés de la semaine, date de mise à jour calculée), puis « À venir », puis les mois, du plus récent au plus ancien.
+// Vue « Récemment » : résumé (nombre, nouveaux, date de mise à jour calculée), puis « À venir », puis les mois, du plus récent au plus ancien.
 // `sansTrimestre` (page « Nouveautés ») : pas d'invitation à passer à la vue « Par trimestre », qui n'existe que dans le module.
 function _comprendreLeCadreRenduVueRecente(liste, aujourdhui, sansTrimestre) {
   var v = _comprendreLeCadreVueRecente(liste, aujourdhui);
@@ -2728,7 +2711,7 @@ function _comprendreLeCadreRenduVueRecente(liste, aujourdhui, sansTrimestre) {
     '<p class="mb-1">' + (v.nb
       ? '<strong>' + nbPluriel(v.nb, 'changement', 'changements') + '</strong> à connaître' + (v.avenir.length ? ', dont ' + v.avenir.length + ' à venir' : '') + '.'
       : 'Aucun changement officiel repéré pour l’instant.') + '</p>' +
-    (v.nbNouveaux ? '<p class="mb-1"><span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars"></i> ' + nbPluriel(v.nbNouveaux, 'nouveau', 'nouveaux') + ' cette semaine</span></p>' : '') +
+    (v.nbNouveaux ? '<p class="mb-1"><span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars"></i> ' + nbPluriel(v.nbNouveaux, 'nouveau', 'nouveaux') + '</span></p>' : '') +
     (maj ? '<p class="comprendre-le-cadre-maj mb-1"><i class="bi bi-clock-history"></i> <strong>Dernière vérification des textes officiels : ' + _comprendreLeCadreDateLongue(maj) + '</strong></p>' +
       '<p class="small text-muted mb-2">Ce qui date de plus longtemps se retrouve dans les rayons, ou trimestre par trimestre.</p>' : '') +
     (v.nb > 1 ? _comprendreLeCadreBoutonToutDeplier() : '') +
@@ -2742,7 +2725,7 @@ function _comprendreLeCadreRenduVueRecente(liste, aujourdhui, sansTrimestre) {
     html += '<h2 class="comprendre-le-cadre-chg-groupe">' + nom.charAt(0).toUpperCase() + nom.slice(1) + ' ' + m.cle.slice(0, 4) + ' <span class="comprendre-le-cadre-chg-groupe-nb">(' + m.items.length + ')</span></h2>' +
       m.items.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui); }).join('');
   });
-  html += _comprendreLeCadreRenduFichesRecentes(_comprendreLeCadreFichesRecentesVue(_comprendreLeCadreFichesRecentes, aujourdhui), v.depuis);
+  html += _comprendreLeCadreRenduFichesRecentes(_comprendreLeCadreFichesRecentesVue(_comprendreLeCadreFichesRecentes, aujourdhui), v.depuis, aujourdhui);
   if (!sansTrimestre) {
     html += '<p class="mt-4"><button type="button" class="btn btn-outline-primary" data-comprendre-le-cadre-digest-vue="trimestre"><i class="bi bi-calendar3"></i> Voir les changements trimestre par trimestre</button></p>';
   }
@@ -2812,7 +2795,7 @@ function _comprendreLeCadreInfosRecent(digests) {
   return { liste: liste, aujourdhui: aujourdhui, nb: v.nb, nbNouveaux: v.nbNouveaux };
 }
 
-// suite(infos) avec infos = { liste, aujourdhui, nb, nbNouveaux } (nbNouveaux = les changements de la semaine) ; suite(null) si rien n'est publié ou si la lecture échoue.
+// suite(infos) avec infos = { liste, aujourdhui, nb, nbNouveaux } (nbNouveaux = les changements arrivés depuis moins de 7 jours) ; suite(null) si rien n'est publié ou si la lecture échoue.
 function comprendreLeCadreLireRecent(suite) {
   if (_comprendreLeCadreRecentNv.etat === 'ok') { suite(_comprendreLeCadreRecentNv.infos); return; }
   if (_comprendreLeCadreDigestAccueilEtat === 'ok' && _comprendreLeCadreDigestAccueil) {
@@ -2878,12 +2861,12 @@ function comprendreLeCadreInfosRayon(id) { var r = RAYON_LABEL[id]; return r ? {
 function comprendreLeCadreIdsRayons() { return Object.keys(RAYON_LABEL); }
 
 // HTML d'UN élément de « Droits et règles » (changement officiel ou fiche), avec des pastilles ajoutées (`extra`). Brancher ensuite avec comprendreLeCadreBrancherRecent().
-function comprendreLeCadreRenduElement(el, aujourdhui, extra) {
-  if (el.type === 'fiche') { return _comprendreLeCadreRenduCarteFiche({ id: el.id, rayon: el.rayon, titre: el.titre, date: el.date, nouvelle: el.genre === 'nouvelle' }, extra, true); }
-  return _comprendreLeCadreRenduCarteChangement(el.ref, aujourdhui, extra, true);
+function comprendreLeCadreRenduElement(el, aujourdhui, extra, nv) {
+  if (el.type === 'fiche') { return _comprendreLeCadreRenduCarteFiche({ id: el.id, rayon: el.rayon, titre: el.titre, date: el.date, nouvelle: el.genre === 'nouvelle' }, extra, true, nv); }
+  return _comprendreLeCadreRenduCarteChangement(el.ref, aujourdhui, extra, true, nv);
 }
 // Le bouton « Signaler une erreur ou un changement » (le même que celui des fiches) pour la page Nouveautés.
-function comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut) { return _comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut); }
+function comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut, libelle) { return _comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut, libelle); }
 function comprendreLeCadreAujourdhui() { return _comprendreLeCadreAujourdhui(); }
 // Le bouton « Replier » du pied d'un texte lu sur place et son branchement : un seul composant, aussi utilisé par les fiches « Chiffres » de la page Nouveautés (consigne 440).
 function comprendreLeCadreBoutonReplierHtml(libelle) { return _comprendreLeCadreBoutonReplierHtml(libelle); }
@@ -3762,7 +3745,6 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreFichesRecentesVue: _comprendreLeCadreFichesRecentesVue,
     _comprendreLeCadreDateMoinsJours: _comprendreLeCadreDateMoinsJours,
     _comprendreLeCadreEstNouveau: _comprendreLeCadreEstNouveau,
-    _comprendreLeCadreDatesDuTexte: _comprendreLeCadreDatesDuTexte,
     _comprendreLeCadreVueRecente: _comprendreLeCadreVueRecente,
     _comprendreLeCadreTrimestres: _comprendreLeCadreTrimestres,
     _comprendreLeCadreMoisRecents: _comprendreLeCadreMoisRecents,

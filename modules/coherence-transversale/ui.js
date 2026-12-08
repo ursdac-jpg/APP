@@ -151,7 +151,18 @@ function ctEmpreinte(d) {
 // '' | 'la' | 'perimee' : situation de l'analyse gardee face au dossier prepare pour la suivante.
 function ctSituationReponse() {
   var gardee = ctObtenirAnalysePrecedente();
-  return retourReponseSituation(!!gardee, gardee ? ctEmpreinte(gardee.dossier) : '', ctEmpreinte(ctObtenirDossier()));
+  var courant = ctObtenirDossier();
+  // « Préparer » rouvert : le dossier se recompose à la validation. En attendant, ce sont les documents qui se comparent.
+  if (gardee && !courant) { return Object.keys(ctChangementsDansPreparer(gardee.dossier)).length ? 'perimee' : 'la'; }
+  return retourReponseSituation(!!gardee, gardee ? ctEmpreinte(gardee.dossier) : '', ctEmpreinte(courant));
+}
+// Ce qui diffère, sur « Préparer », du dossier de l'analyse gardée.
+function ctChangementsDansPreparer(ancien) {
+  var c = _ctCollecteEtat || {};
+  var courant = { cv: c.cv && c.cv.texte, lettre: c.lettre && c.lettre.texte, preparationEntretien: c.entretien && c.entretien.texte, questionsPersonne: c.questionsPersonne };
+  var changements = {};
+  CT_CHAMPS_DOCUMENTS.concat(['questionsPersonne']).forEach(function (k) { if (courant[k] && courant[k] !== ancien[k]) { changements[k] = courant[k]; } });
+  return changements;
 }
 function ctEntretienAnterieur() {
   var e = ctObtenirEntretienAvance(), d = ctObtenirDossier();
@@ -243,14 +254,9 @@ function ctReprendreAnalyse() {
   var gardee = ctObtenirAnalysePrecedente();
   if (!gardee) { return; }
   var courant = ctObtenirDossier();
-  var champs = CT_CHAMPS_MODIFIABLES;
-  if (!courant) {
-    var c = _ctCollecteEtat || {};
-    courant = { cv: c.cv && c.cv.texte, lettre: c.lettre && c.lettre.texte, preparationEntretien: c.entretien && c.entretien.texte, questionsPersonne: c.questionsPersonne };
-    champs = CT_CHAMPS_DOCUMENTS.concat(['questionsPersonne']);
-  }
   var modifications = {};
-  champs.forEach(function (k) { if (courant[k] && courant[k] !== gardee.dossier[k]) { modifications[k] = courant[k]; } });
+  if (courant) { CT_CHAMPS_MODIFIABLES.forEach(function (k) { if (courant[k] && courant[k] !== gardee.dossier[k]) { modifications[k] = courant[k]; } }); }
+  else { modifications = ctChangementsDansPreparer(gardee.dossier); }
   var complements = ctReprendreAnalysePrecedente() || {};
   _ctRecommandationsLettreAppliquees = complements.appliquees || {};
   _ctReponsesEntretienAvance = complements.reponses || null;

@@ -65,23 +65,19 @@ test('« Récemment » : à venir d\'abord, puis les 60 derniers jours rangés p
   assert.strictEqual(v2.nb, 1);
 });
 
-test('les dates d\'une phrase : AAAA-MM-JJ, JJ/MM/AAAA et « 26 octobre 2026 », sans les mises à jour', () => {
-  const d = M._comprendreLeCadreDatesDuTexte('décret du 26 octobre 2026, publié le 2026-10-27, annoncé le 09/11/2026, 1er décembre 2026, actualité mise à jour le 30/09/2026, modifiée le 21/10/2026');
-  assert.deepStrictEqual(d.sort(), ['2026-10-26', '2026-10-27', '2026-11-09', '2026-12-01']);
-  assert.deepStrictEqual(M._comprendreLeCadreDatesDuTexte(''), []);
-});
-
-test('« Nouveau cette semaine » : uniquement une information qui vient de sortir (décision, publication ou entrée en vigueur dans les 7 jours), jamais parce que nous venons de la repérer', () => {
-  const nouveau = (type, verifie) => M._comprendreLeCadreEstNouveau(
-    M._comprendreLeCadreAplatirChangements([digest('## D\n\n' + item('X', type, verifie))])[0], '2026-11-09');
-  assert.strictEqual(nouveau('décret, publié le 2026-11-05, en vigueur le 2026-11-06.'), true);
-  assert.strictEqual(nouveau('annonce du Premier ministre du 09/11/2026, entrée en vigueur prévue le 2026-12-01.'), true, 'décidé cette semaine, applicable plus tard');
-  assert.strictEqual(nouveau('décret du 3 novembre 2026, en vigueur le 2026-12-01.'), true, '6 jours écoulés : encore nouveau');
-  assert.strictEqual(nouveau('décret du 2 novembre 2026, en vigueur le 2026-12-01.'), false, '7 jours écoulés : une semaine, la marque a disparu (comme la mention « Nouveau » de la page Nouveautés)');
-  assert.strictEqual(nouveau('décret du 1er novembre 2026, en vigueur le 2026-12-01.'), false);
-  assert.strictEqual(nouveau('décret, en vigueur le 2026-10-01.', '2026-11-09'), false, 'repéré aujourd\'hui mais sorti il y a plus d\'un mois : pas nouveau');
-  assert.strictEqual(nouveau('annonce, en vigueur le 2026-12-01.'), false, 'une date à venir seule n\'est pas « nouvelle »');
-  assert.strictEqual(nouveau('', '2026-11-09'), false, 'sans date de sortie, jamais nouveau');
+test('« Nouveau » : la même règle que la page Nouveautés, arrivé dans l’application depuis moins de 7 jours (consigne 741, 08/12/2026)', () => {
+  const L = require('../modules/nouveautes/logique.js');
+  const change = (type, verifie) => M._comprendreLeCadreAplatirChangements([digest('## D\n\n' + item('X', type, verifie))])[0];
+  const nouveau = (type, verifie) => {
+    const c = change(type, verifie);
+    const dici = M._comprendreLeCadreEstNouveau(c, '2026-11-09');
+    assert.strictEqual(L.nvEstRecent('regles', { type: 'changement', titre: c.titre, date: c.date, ref: c }, '2026-11-09'), dici, 'les deux écrans disent la même chose');
+    return dici;
+  };
+  assert.strictEqual(nouveau('décret, en vigueur le 2026-10-01.', '2026-11-09'), true, 'ajouté ici aujourd’hui, même si la règle est ancienne');
+  assert.strictEqual(nouveau('annonce, en vigueur le 2026-12-01.', '2026-11-03'), true, '6 jours : encore nouveau');
+  assert.strictEqual(nouveau('annonce, en vigueur le 2026-12-01.', '2026-11-02'), false, '7 jours : la marque a disparu');
+  assert.strictEqual(nouveau('décret, publié le 2026-11-08.', '2026-10-01'), false, 'sorti cette semaine mais ajouté ici il y a plus d’un mois : pas nouveau');
 });
 
 test('« Par trimestre » : la même liste rangée par trimestre, le trimestre en cours toujours présent, les plus récents d\'abord', () => {
@@ -121,7 +117,8 @@ test('les vrais fichiers de balayage : chaque changement affiché a une date lis
 
 test('le rendu : deux onglets, aucun titre « publié en… » figé, aucun tiret long', () => {
   const src = fs.readFileSync(path.join(RACINE, 'modules/comprendre-le-cadre/index.js'), 'utf8');
-  assert.ok(/data-comprendre-le-cadre-digest-vue/.test(src) && /Par trimestre/.test(src) && /Nouveau cette semaine/.test(src));
+  assert.ok(/data-comprendre-le-cadre-digest-vue/.test(src) && /Par trimestre/.test(src) && !/> Nouveau cette semaine</.test(src));
+  assert.ok(!/\(nouveau \? ' open'/.test(src), 'aucune carte ouverte d’office');
   assert.ok(!/Publié en/.test(src.slice(src.indexOf('function _comprendreLeCadreRenduVueRecente'), src.indexOf('function _comprendreLeCadreRenduDigest('))));
   const bloc = src.slice(src.indexOf('« Ce qui a changé récemment » : UNE SEULE LISTE'), src.indexOf('function _comprendreLeCadreRenduDigest('));
   assert.ok(bloc.length > 3000 && !/—|–/.test(bloc));

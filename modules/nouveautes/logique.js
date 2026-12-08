@@ -116,8 +116,11 @@ function nvCleElement(entree, e) {
   if (entree === 'regles' && e && e.type === 'fiche') { return 'f|' + _nvNormaliser(e.id) + '|' + date; }
   return (entree === 'regles' ? 'c|' : '') + _nvNormaliser(e && e.titre) + '|' + date;
 }
+// La date qui compte pour la mémoire : celle de l'arrivée dans l'application quand elle est connue, sinon la date de l'élément.
+function _nvDateMemoire(entree, e) { return nvDateArrivee(entree, e) || (e && e.date) || ''; }
 function nvEstVu(m, entree, e) {
-  if (e && e.date && e.date <= m.depart) { return true; }   // règle du premier passage
+  var d = _nvDateMemoire(entree, e);
+  if (d && d <= m.depart) { return true; }   // règle du premier passage
   return !!(m.vus[entree] && m.vus[entree][nvCleElement(entree, e)]);
 }
 // Les éléments de la liste que la personne n'a pas encore vus (les dates futures comptent : une nouveauté annoncée est à signaler).
@@ -125,7 +128,7 @@ function nvNonVus(m, entree, liste) { return (liste || []).filter(function (e) {
 // Nouvelle mémoire où tous les éléments de la liste sont vus (la mémoire donnée n'est pas modifiée). Les éléments d'avant le départ n'ont pas besoin d'être gardés.
 function nvMarquerVus(m, entree, liste) {
   var copie = nvLireMemoire(nvEcrireMemoire(m), new Date());
-  (liste || []).forEach(function (e) { if (e && e.date && e.date > copie.depart) { copie.vus[entree][nvCleElement(entree, e)] = 1; } });
+  (liste || []).forEach(function (e) { if (e && e.date && _nvDateMemoire(entree, e) > copie.depart) { copie.vus[entree][nvCleElement(entree, e)] = 1; } });
   return copie;
 }
 // Retire de la mémoire les clés des éléments qui n'existent plus ; à n'appeler qu'avec la liste COMPLÈTE de l'entrée.
@@ -134,6 +137,38 @@ function nvNettoyer(m, entree, liste) {
   (liste || []).forEach(function (e) { vivantes[nvCleElement(entree, e)] = 1; });
   Object.keys(copie.vus[entree]).forEach(function (k) { if (!vivantes[k]) { delete copie.vus[entree][k]; } });
   return copie;
+}
+
+/* ------------------------------------------------------------
+   « Nouveau » (consigne 741, décision de Denis, 08/12/2026) : ce qui a été AJOUTÉ OU MIS À JOUR DANS L'APPLICATION depuis moins de 7 jours, dans les trois parties qui ont des onglets.
+   Cette marque ne dépend plus de ce que la personne a déjà vu ; la mémoire du « déjà vu » sert seulement au filtre « Ce que je n'ai pas encore vu » et au nombre du porte-voix.
+   « Problèmes corrigés » n'a pas de marque.
+   ------------------------------------------------------------ */
+// Date d'arrivée dans l'application ('' si aucune) : changement officiel = le jour où il a été vérifié ici ; fiche, chiffre ou nouveauté = sa date ; annonce de chiffres à venir et problème corrigé = aucune.
+function nvDateArrivee(entree, e) {
+  if (!e || entree === 'corriges') { return ''; }
+  if (entree === 'regles' && e.type === 'changement') { return (e.ref && e.ref.verifie) || ''; }
+  if (entree === 'chiffres' && e.genre === 'avenir') { return ''; }
+  return e.date || '';
+}
+function nvEstRecent(entree, e, aujIso) {
+  var d = nvDateArrivee(entree, e);
+  if (!d) { return false; }
+  var j = nvJoursEntreIso(d, aujIso);
+  return j >= 0 && j < NV_JOURS_NOUVEAU;
+}
+// Ce qui compte sur le porte-voix : les « Nouveau » pas encore regardés.
+function nvACompter(m, entree, liste, aujIso) { return nvNonVus(m, entree, (liste || []).filter(function (e) { return nvEstRecent(entree, e, aujIso); })); }
+// Répartit une liste déjà filtrée et triée : `neufs` (zone verte), `avenir` (date après aujourd'hui, nouveaux compris), `attente` (à venir pas nouveaux : zone jaune de « Tout »), `reste` (mois par mois).
+function nvRepartir(entree, liste, aujIso) {
+  var r = { neufs: [], avenir: [], attente: [], reste: [] };
+  (liste || []).forEach(function (e) {
+    var neuf = nvEstRecent(entree, e, aujIso), av = nvReglesAvenir(e, aujIso);
+    if (neuf) { r.neufs.push(e); }
+    if (av) { r.avenir.push(e); }
+    if (!neuf) { (av ? r.attente : r.reste).push(e); }
+  });
+  return r;
 }
 
 /* ------------------------------------------------------------
@@ -231,5 +266,6 @@ function nvReglesFiltrer(liste, f, ctx, sauf) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { nvMemoireNeuve: nvMemoireNeuve, nvLireMemoire: nvLireMemoire, nvEcrireMemoire: nvEcrireMemoire, nvCleElement: nvCleElement, nvEstVu: nvEstVu, nvNonVus: nvNonVus, nvMarquerVus: nvMarquerVus, nvNettoyer: nvNettoyer, nvIsoMoinsJours: nvIsoMoinsJours, NV_CLE_STOCKAGE: NV_CLE_STOCKAGE, NV_JOURS_NOUVEAU: NV_JOURS_NOUVEAU, nvAgeJours: nvAgeJours, nvEstNouveau: nvEstNouveau, nvCompterNouveaux: nvCompterNouveaux, nvDateFr: nvDateFr, nvMoisFr: nvMoisFr, nvGrouperParMois: nvGrouperParMois,
     NV_ENTREES: NV_ENTREES, nvEntreeValide: nvEntreeValide, nvOrigine: nvOrigine, nvLibelleOrigine: nvLibelleOrigine, nvLibelleIdee: nvLibelleIdee, nvTranche: nvTranche, nvLibelleAvant: nvLibelleAvant, nvTotalPastille: nvTotalPastille,
-    NV_DOMAINE_CADRE: NV_DOMAINE_CADRE, NV_CADRES_A_PART: NV_CADRES_A_PART, nvCadreDuDomaine: nvCadreDuDomaine, nvDomaineConnu: nvDomaineConnu, nvSansAccents: nvSansAccents, nvReglesFiltrer: nvReglesFiltrer, nvReglesDansPeriode: nvReglesDansPeriode, nvReglesAvenir: nvReglesAvenir, nvJoursEntreIso: nvJoursEntreIso };
+    NV_DOMAINE_CADRE: NV_DOMAINE_CADRE, NV_CADRES_A_PART: NV_CADRES_A_PART, nvCadreDuDomaine: nvCadreDuDomaine, nvDomaineConnu: nvDomaineConnu, nvSansAccents: nvSansAccents, nvReglesFiltrer: nvReglesFiltrer, nvReglesDansPeriode: nvReglesDansPeriode, nvReglesAvenir: nvReglesAvenir, nvJoursEntreIso: nvJoursEntreIso,
+    nvDateArrivee: nvDateArrivee, nvEstRecent: nvEstRecent, nvACompter: nvACompter, nvRepartir: nvRepartir };
 }

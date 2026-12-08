@@ -169,7 +169,7 @@ test('filtres de l entrée application (consigne 418, lot 2) : barre repliable, 
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'style.css'), 'utf8');
   ["_nvBoutonFiltre('montrer'", "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('carte'", 'id="nvPlier"', 'aria-expanded', 'id="nvReinit"', 'Tout l’historique', 'Ce que je n’ai pas encore vu'].forEach((t) => assert.ok(src.indexOf(t) !== -1, t));
   assert.ok(!/localStorage\.setItem\([^)]*_nvFiltres/.test(src) && src.indexOf('_nvFiltres') !== -1, 'les filtres ne durent que pendant la visite');
-  ['.nv-filtres', '.nv-f-btn', '.nv-f-plier', '.nv-vu-badge', '.nv-vide'].forEach((c) => assert.ok(css.indexOf(c + ' ') !== -1 || css.indexOf(c + '[') !== -1 || css.indexOf(c + '.') !== -1, c));
+  ['.nv-filtres', '.nv-f-btn', '.nv-f-plier', '.nv-onglet', '.nv-zone', '.nv-vide'].forEach((c) => assert.ok(css.indexOf(c + ' ') !== -1 || css.indexOf(c + '[') !== -1 || css.indexOf(c + '.') !== -1, c));
   assert.ok(!/[–—]/.test(src.slice(src.indexOf('// Entrée 1'), src.indexOf('// Entrée 2'))), 'aucun tiret long dans les textes de l entrée');
 });
 
@@ -324,12 +324,12 @@ test('fiche lue sur place en deux temps (consigne 422, précision de Denis) : r�
   assert.ok(src.indexOf("(!enLigne && f.pour_qui") !== -1, 'pas de doublon du « Utile si » dans le texte entier');
 });
 
-test('boutons de fin de fiche bien distincts (consigne 422) : signaler à droite et ambre, boutons vers le module pleins', () => {
+test('boutons de fin de fiche bien distincts (consigne 422) : signaler à droite, en gris (consigne 741 : le jaune est réservé à « à venir »), boutons vers le module pleins', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'comprendre-le-cadre.css'), 'utf8');
   assert.ok(src.indexOf('btn btn-sm comprendre-le-cadre-signaler-btn') !== -1);
   assert.ok(src.indexOf('btn btn-primary btn-sm me-2 mb-2" data-cc-vers-fiche') !== -1 && src.indexOf('btn btn-primary btn-sm mb-2" data-cc-vers-rayon') !== -1);
-  assert.ok(css.indexOf('.comprendre-le-cadre-signaler-btn { margin-left: auto;') !== -1 && css.indexOf('var(--warning-bg-subtle)') !== -1);
+  assert.ok(/\.comprendre-le-cadre-signaler-btn \{ margin-left: auto; background: var\(--bg-card\);/.test(css) && !/signaler-btn[^\n]*--warning/.test(css));
 });
 
 test('fiche mise à jour : « Ce qui change » (champ maj_resume), fiche nouvelle : « En bref » (consigne 422, précisions de Denis)', () => {
@@ -469,4 +469,43 @@ test('consigne 438 : Signaler et Replier au pied de chaque texte lu sur place (�
   assert.strictEqual((cc.match(/_comprendreLeCadreBrancherReplier\(/g) || []).length, 5, 'défini une fois, branché trois fois, plus la façade publique des fiches Chiffres');
   assert.ok(css.indexOf('.comprendre-le-cadre-replier-rangee') !== -1);
   assert.ok(!/replace\(\/\*\*\//.test(cc), 'jamais « /**/ » : c’est un commentaire, pas une expression');
+});
+
+// ---- Consigne 741 (08/12/2026) : « Nouveau » = arrivé dans l’application depuis moins de 7 jours ----
+test('consigne 741 : « Nouveau » vient de la date d’arrivée, jamais de ce que la personne a vu ; rien pour les problèmes corrigés', () => {
+  const auj = '2026-12-08';
+  const chg = { type: 'changement', titre: 'T', date: '2027-01-01', ref: { verifie: '2026-12-07' } };
+  assert.strictEqual(L.nvDateArrivee('regles', chg), '2026-12-07', 'changement officiel : le jour de sa vérification ici');
+  assert.strictEqual(L.nvEstRecent('regles', chg, auj), true);
+  assert.strictEqual(L.nvEstRecent('regles', { type: 'changement', date: '2026-12-07', ref: { verifie: '' } }, auj), false, 'sans date de vérification : pas de marque');
+  assert.strictEqual(L.nvEstRecent('regles', { type: 'fiche', date: '2026-12-02' }, auj), true, '6 jours');
+  assert.strictEqual(L.nvEstRecent('regles', { type: 'fiche', date: '2026-12-01' }, auj), false, '7 jours : la marque a disparu');
+  assert.strictEqual(L.nvEstRecent('chiffres', { genre: 'avenir', date: '2027-01-05' }, auj), false);
+  assert.strictEqual(L.nvEstRecent('chiffres', { genre: 'maj', date: '2026-12-06' }, auj), true);
+  assert.strictEqual(L.nvEstRecent('appli', { date: '2026-12-08' }, auj), true);
+  assert.strictEqual(L.nvEstRecent('corriges', { date: '2026-12-08' }, auj), false);
+});
+test('consigne 741 : le porte-voix compte les « Nouveau » pas encore regardés, même quand la règle s’applique depuis longtemps', () => {
+  const auj = '2026-12-08';
+  let m = L.nvMemoireNeuve(new Date(2026, 11, 8));
+  const liste = [
+    { type: 'changement', titre: 'Ancienne règle ajoutée hier', date: '2026-06-01', ref: { verifie: '2026-12-07' } },
+    { type: 'changement', titre: 'À venir, ajoutée il y a un mois', date: '2027-01-01', ref: { verifie: '2026-11-05' } }
+  ];
+  assert.deepStrictEqual(L.nvACompter(m, 'regles', liste, auj).map((e) => e.titre), ['Ancienne règle ajoutée hier']);
+  m = L.nvMarquerVus(m, 'regles', liste);
+  assert.strictEqual(L.nvACompter(m, 'regles', liste, auj).length, 0, 'une fois la partie ouverte, le nombre part');
+});
+test('consigne 741 : zones « Nouveau » et « À venir », puis le reste mois par mois', () => {
+  const r = L.nvRepartir('regles', [
+    { type: 'changement', titre: 'A', date: '2027-01-01', ref: { verifie: '2026-12-07' } },
+    { type: 'changement', titre: 'B', date: '2027-02-01', ref: { verifie: '2026-11-01' } },
+    { type: 'fiche', titre: 'C', date: '2026-12-05' },
+    { type: 'fiche', titre: 'D', date: '2026-10-05' }
+  ], '2026-12-08');
+  const t = (l) => l.map((e) => e.titre);
+  assert.deepStrictEqual(t(r.neufs), ['A', 'C']);
+  assert.deepStrictEqual(t(r.avenir), ['A', 'B'], 'l’onglet « À venir » garde aussi les nouveaux');
+  assert.deepStrictEqual(t(r.attente), ['B'], 'dans « Tout », un nouveau n’est montré qu’une fois');
+  assert.deepStrictEqual(t(r.reste), ['D']);
 });

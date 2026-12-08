@@ -261,6 +261,11 @@ function mplPoserPlan(etat, parties, sources, dateIso) {
   (parties.parler || []).forEach(function (t) {
     if (parler.length < MPL_MAX_PARLER && !parler.some(function (p) { return _mplCle(p.texte) === _mplCle(t); })) { parler.push({ texte: t, origine: '' }); }
   });
+  // Plan refait (consigne 728) : ce que la personne avait coché reste coché quand la même action revient.
+  var ancien = mplPlan(etat), dejaFaites = {};
+  if (ancien) { ancien.semaines.forEach(function (s, i) { s.actions.forEach(function (a, j) { if (mplEstFait(etat, i, j)) { dejaFaites[_mplCle(a.texte)] = true; } }); }); }
+  var faits = {};
+  semaines.forEach(function (s, i) { s.actions.forEach(function (a, j) { if (dejaFaites[_mplCle(a.texte)]) { faits[_mplCleFait(i, j)] = true; } }); });
   etat.plan = {
     date: typeof dateIso === 'string' ? dateIso : '',
     temps: q.temps,
@@ -271,7 +276,7 @@ function mplPoserPlan(etat, parties, sources, dateIso) {
     semaines: semaines,
     obstacles: (parties.obstacles || []).map(function (o) { return { si: o.si, alors: o.alors, frein: o.frein || '' }; }),
     parler: parler,
-    faits: {},
+    faits: faits,
     joint: false
   };
   return true;

@@ -14,6 +14,10 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-08 | Comprendre le cadre | « Ce qui a changé récemment » : « Nouveau » suit la règle de la page Nouveautés (arrivé depuis moins de 7 jours), fiches comprises ; plus aucune carte ouverte d’office | fait le 2026-12-08
+2026-12-08 | Nouveautés | page refaite : onglets « Tout », « Nouveau », « À venir » ; « Nouveau » = arrivé depuis moins de 7 jours ; cartes avec l’icône du thème ; bouton « Filtres » ; « Signaler » en gris | fait le 2026-12-08
+2026-12-08 | Mon plan, Explorer les métiers, Cohérence, version rapide, téléphone | refaire une demande ne fait plus perdre les actions cochées et le dit ; plus de « ! » à tort ; « Vos documents » cliquable ; un bouton plus facile à toucher | à condenser
+2026-12-08 | Nouveautés | la recherche n’affiche plus qu’une croix pour effacer | à condenser
 2026-12-08 | Téléphone | très petit écran avec les gros caractères : la barre du bas garde ses boutons sur une ligne ; chantier téléphone clos | interne
 2026-12-08 | Téléphone | barre du bas et autres bandeaux plus fins, aucun bouton de la barre sur deux lignes, titres des vidéos et des thèmes du Lexique sur une ligne | interne
 2026-12-08 | Comprendre le cadre, Comprendre les chiffres | revenir en arrière ne vide plus ce qui a été écrit, coché ou collé dans les recherches avec l’assistant en ligne (toujours rien d’enregistré) | à condenser

@@ -2069,3 +2069,15 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 - **Symptôme** : Denis voit « Voir mon résultat » sur deux lignes et des dizaines de boutons épais, alors que les balayages téléphone étaient verts.
 - **Cause** : la mesure ne cherchait que les débordements et les cibles trop petites ; on avait même autorisé le passage à la ligne pour supprimer un débordement. La barre gardait les 3rem de marge de l’ordinateur.
 - **Règle** : sur téléphone, un nom de bouton tient sur une ligne (deux au plus) ; avant d’autoriser un retour à la ligne, chercher d’abord la place perdue autour (marges), puis raccourcir le nom (B.84). Tout nouveau bouton se vérifie à 360 px.
+
+### 9.272 Une maquette posée sur l’application montrait un instant l’ancien écran, et une couleur d’état oubliée sur une icône (2026-12-08)
+**Symptôme** : Denis voit l’ancien filtre clignoter et se demande si l’application fera pareil ; la clepsydre « À venir » reste noire alors que l’étoile « Nouveau » est verte. **Cause** : la maquette redessinait avec un délai ; la couleur n’avait été donnée qu’à un seul des deux états. **Règle** : une maquette qui réécrit un écran le fait avant l’affichage (aucun délai), et on dit ce qui vient de la maquette ; une couleur d’état se contrôle sur tous les états et partout où leur icône apparaît.
+
+### 9.273 Une maquette a retiré les étiquettes « Fiche mise à jour » et « Nouvelle fiche » sans le dire (2026-12-08)
+**Symptôme** : au moment de coder, Denis constate que la couleur de mise à jour a disparu. **Cause** : en allégeant les cartes, la maquette a ôté des étiquettes existantes sans les citer dans la liste des changements. **Règle** : avant de montrer une maquette d’écran existant, faire l’inventaire de ce qui s’y affiche aujourd’hui et dire en toutes lettres ce qui disparaît.
+
+### 9.274 Une barre de recherche vérifiée au repos seulement tombait à zéro de large sur téléphone (2026-12-08)
+**Symptôme** : page Nouveautés, dès qu’on tapait un mot sur téléphone, le champ disparaissait sous « Tout réinitialiser » ; l’onglet « Nouveau » disait « Rien de nouveau » alors que c’était la recherche qui ne donnait rien. **Cause** : écran essayé sans recherche ni filtre. **Règle** : un écran à filtres se vérifie aussi avec une recherche tapée, un filtre actif et un onglet vide, à 375 px puis à 320 px en très gros caractères.
+
+### 9.275 Le commit d’une conversation a emporté le travail non enregistré de l’autre (2026-12-08)
+**Symptôme** : le style de la nouvelle page Nouveautés s’est retrouvé dans le commit « Vérification des parcours » (37917d96), sans son code. **Cause** : deux conversations écrivaient dans le même dossier ; un fichier ajouté en entier (`css/style.css`) prend aussi les lignes de l’autre. **Règle** : quand deux conversations partagent le dossier, regarder `git diff` du fichier avant de l’ajouter ; à la reprise, vérifier `git log -- <fichier>` avant de croire la passation.
