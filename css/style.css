@@ -7181,3 +7181,9 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
   .repere-temps-ligne--page .repere-temps-pre, .repere-temps-ligne--page .repere-temps-pts { display: none; }
   #app:has(.repere-temps-ligne--page) .vp-texte .repere-temps-ligne { display: none; }
 }
+/* Très petit écran (320 px) avec les caractères « grands » (consigne 742) : les boutons de la barre se serrent pour que leur nom reste sur une ligne. */
+@media (max-width: 340px) {
+  html[data-taille="grand"] .barre-navigation-fixe { padding-left: 0.3rem; padding-right: 0.3rem; }
+  html[data-taille="grand"] .barre-navigation-fixe .barre-navigation.d-flex { gap: 0.2rem; }
+  html[data-taille="grand"] .barre-navigation-fixe .barre-navigation .btn-lg { padding-left: 0.3rem !important; padding-right: 0.3rem !important; font-size: 0.85rem !important; }
+}

@@ -1,5 +1,7 @@
 # Téléphone : messages raccourcis et ce qui reste à choisir (consigne 739, 08/12/2026)
 
+**Chantier clos le 08/12/2026 (décision de Denis).** Les incohérences seront corrigées quand Denis les signalera.
+
 Sur ordinateur, rien ne change. Chaque raccourci se défait en une minute : dis-moi lequel.
 
 ## Raccourcis faits

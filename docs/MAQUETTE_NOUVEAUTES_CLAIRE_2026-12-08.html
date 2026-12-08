@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquette : Nouveautés, zones de couleur et thèmes (consigne 741)</title>
+<title>Maquette : Nouveautés, une seule couleur (consigne 741)</title>
 <!--
   Maquette n° 3 de la consigne 741 (08/12/2026). RIEN n'est changé dans l'application : cette page l'affiche dans un cadre
   (vraies cartes, vraies dates, vrais boutons) et redessine seulement la page « Nouveautés ». À ouvrir par le serveur de développement.
-  Principe : le FOND dit « nouveau » (vert) ou « à venir » (jaune) ; le BORD et l'ICÔNE disent le thème.
+  Principe : le bord de la carte dit « nouveau » (vert) ou « à venir » (jaune) ; l'icône dit le thème, dans la couleur de site choisie par la personne.
 -->
 <style>
   * { box-sizing: border-box; }
@@ -16,9 +16,11 @@
   header button, #rouvrir { font: inherit; font-size: .9rem; padding: .35rem .8rem; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer; }
   header button[aria-pressed="true"] { background: #fff; color: #14213d; font-weight: 700; }
   header .fermer { margin-left: auto; }
+  header .groupe { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; width: 100%; font-size: .9rem; }
+  header select { font: inherit; font-size: .9rem; padding: .3rem .6rem; border-radius: 999px; }
   #rouvrir { position: fixed; right: .5rem; bottom: .5rem; background: #14213d; z-index: 5; display: none; }
   main { display: flex; justify-content: center; padding: .6rem; }
-  iframe { border: 1px solid #8a93a6; background: #fff; width: 100%; height: calc(100vh - 4.6rem); border-radius: 8px; }
+  iframe { border: 1px solid #8a93a6; background: #fff; width: 100%; height: calc(100vh - 7.4rem); border-radius: 8px; }
   main.tel iframe { width: 375px; height: 780px; border: 10px solid #14213d; border-radius: 28px; }
   body.plein header { display: none; }
   body.plein #rouvrir { display: block; }
@@ -35,6 +37,14 @@
   <button type="button" id="tel" aria-pressed="false">Téléphone</button>
   <button type="button" id="sombre" aria-pressed="false">Mode sombre</button>
   <button type="button" class="fermer" id="fermer">✕ Fermer</button>
+  <div class="groupe">
+    <span>Présentation :</span>
+    <button type="button" data-maq-style="trait" aria-pressed="true">Bord de couleur (conseillé)</button>
+    <button type="button" data-maq-style="pale" aria-pressed="false">Fond pâle</button>
+    <button type="button" data-maq-style="fond" aria-pressed="false">Fond marqué</button>
+    <label for="accent">Couleur du site :</label>
+    <select id="accent"><option value="">La vôtre</option><option value="bleu">Bleu</option><option value="violet">Violet</option><option value="framboise">Framboise</option><option value="turquoise">Turquoise</option><option value="vert">Vert</option><option value="orange">Orange</option></select>
+  </div>
 </header>
 <button type="button" id="rouvrir">Réglages de la maquette</button>
 <main id="zone"><iframe id="app" src="../index.html?maquette=741c" title="Application avec la proposition"></iframe></main>
@@ -44,27 +54,13 @@
   'use strict';
   var cadre = document.getElementById('app');
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-  var sombre = false, prevu = null, observateur = null;
+  var sombre = false, prevu = null, observateur = null, presentation = 'trait', accentInitial = null;
   var choix = { regles: 'tout', chiffres: 'tout', appli: 'tout' };
 
-  // Sept familles de couleur (jamais de vert ni de jaune : ils sont réservés à « nouveau » et « à venir »). Chaque thème garde SA propre icône.
-  var FAMILLE = {
-    emploi: 'bleu', employeurs: 'bleu', creer: 'bleu', 'fonction-publique': 'bleu', agriculture: 'bleu', armees: 'bleu',
-    former: 'violet', francais: 'violet', jeunes: 'violet',
-    budget: 'brique', seniors: 'brique',
-    logement: 'cyan', mobilite: 'cyan',
-    sante: 'rose', handicap: 'rose', garde: 'rose',
-    juridique: 'ardoise', justice: 'ardoise', etranger: 'ardoise',
-    accompagnement: 'brun', region: 'brun', autres: 'brun',
-    prix: 'brique', salaires: 'violet',
-    'Mes documents': 'bleu', 'Me préparer à candidater': 'violet', 'Boîte à outils': 'cyan', 'Se tenir informé': 'rose',
-    'Vous hésitez encore ?': 'brun', 'Outils d’analyse': 'ardoise'
-  };
   var NOM_COURT = { accompagnement: 'Accompagnement et insertion', former: 'Se former', seniors: 'Après 50 ans et retraite', region: 'Près de chez vous', budget: 'Budget et droits', justice: 'Sortie de détention', employeurs: 'Employeurs' };
   var ICONE_A_PART = { region: 'bi-geo-alt', prix: 'bi-cart3', salaires: 'bi-cash-stack' };
 
-  var STYLE = ':root{--th-bleu:#1d4ed8;--th-violet:#6d28d9;--th-brique:#b91c1c;--th-cyan:#0e7490;--th-rose:#be185d;--th-ardoise:#475569;--th-brun:#7c4a2d}' +
-    '[data-theme="sombre"]{--th-bleu:#8ab4ff;--th-violet:#c4a8ff;--th-brique:#ff9d9d;--th-cyan:#6bd5ee;--th-rose:#ff9ecb;--th-ardoise:#b6c2d4;--th-brun:#e0b293}' +
+  var STYLE = ':root{--maq-ambre:#e0a526}[data-theme="sombre"]{--maq-ambre:#e8b04a}' +
     /* En-tête de la liste : la question, Signaler, les onglets, la phrase */
     '.maq-question{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.4rem 0 .5rem}' +
     '.maq-question h2{margin:0;font-size:1.2rem;font-weight:800;color:var(--text-strong)}' +
@@ -89,26 +85,33 @@
     '.maq-simple .nv-f-resultat{order:1;flex:1;display:flex;margin:0;border:0;padding:0}' +
     '.maq-simple .nv-f-recherche{flex:1;max-width:none;margin:0}' +
     '.maq-simple .nv-f-resultat,.maq-simple .nv-f-recherche,.maq-simple .nv-f-recherche input{min-width:0}.maq-simple .nv-f-tete{flex:0 0 auto}' +
-    /* Les zones : le fond dit nouveau ou à venir */
-    '.maq-zone{border-radius:20px;padding:.9rem .8rem .3rem;margin:0 0 1.4rem}' +
-    '.maq-zone--nouveau{background:var(--success-bg-subtle);border:2px solid var(--success)}' +
-    '.maq-zone--avenir{background:var(--warning-bg-subtle);border:2px solid var(--warning-border)}' +
-    '.maq-zone > h3{display:flex;align-items:center;gap:.5rem;margin:0 .2rem .1rem;font-size:1.3rem;font-weight:800;color:var(--text-strong)}' +
-    '.maq-zone > p{margin:0 .2rem .8rem;color:var(--text-strong);opacity:.8;font-size:.92rem}' +
+    /* Les zones : un titre coloré ; le fond dépend de la présentation choisie */
+    '.maq-zone{margin:0 0 1.4rem}' +
+    '.maq-zone > h3{display:flex;align-items:center;gap:.5rem;width:fit-content;margin:0 0 .7rem;padding:.35rem 1.1rem;border-radius:999px;font-size:1.2rem;font-weight:800;color:var(--text-strong)}' +
+    '.maq-zone--nouveau > h3{background:var(--success-bg-subtle)}.maq-zone--nouveau > h3 .bi{color:var(--success)}' +
+    '.maq-zone--avenir > h3{background:var(--warning-bg-subtle)}.maq-zone--avenir > h3 .bi{color:var(--warning)}' +
+    '[data-maq="pale"] .maq-zone,[data-maq="fond"] .maq-zone{border-radius:20px;padding:.8rem .8rem .3rem}' +
+    '[data-maq="pale"] .maq-zone > h3,[data-maq="fond"] .maq-zone > h3{background:transparent;padding:0 .2rem}' +
+    '[data-maq="pale"] .maq-zone--nouveau{background:color-mix(in srgb,var(--success-bg-subtle) 45%,transparent)}' +
+    '[data-maq="pale"] .maq-zone--avenir{background:color-mix(in srgb,var(--warning-bg-subtle) 55%,transparent)}' +
+    '[data-maq="fond"] .maq-zone--nouveau{background:var(--success-bg-subtle);border:2px solid var(--success)}' +
+    '[data-maq="fond"] .maq-zone--avenir{background:var(--warning-bg-subtle);border:2px solid var(--warning-border)}' +
     '.maq-mois{display:flex;align-items:center;gap:.7rem;margin:1.5rem 0 .7rem;font-size:1.05rem;font-weight:800;color:var(--text-strong);text-transform:capitalize}' +
     '.maq-mois::after{content:"";flex:1;height:2px;background:var(--border)}' +
-    /* Les cartes */
-    '.maq-liste details.maq-carte{border:1px solid var(--border);border-left:7px solid var(--th);border-radius:14px;background:var(--bg-card);margin:0 0 .6rem}' +
-    '.maq-zone--nouveau details.maq-carte{background:color-mix(in srgb,var(--success-bg-subtle) 28%,var(--bg-card))}' +
-    '.maq-zone--avenir details.maq-carte{background:color-mix(in srgb,var(--warning-bg-subtle) 32%,var(--bg-card))}' +
+    /* Les cartes : bord à la couleur du site ; vert si nouveau, jaune si à venir */
+    '.maq-liste details.maq-carte{border:1px solid var(--border);border-left:7px solid var(--accent);border-radius:14px;background:var(--bg-card);margin:0 0 .6rem}' +
+    '[data-accent="vert"] .maq-liste details.maq-carte,[data-accent="orange"] .maq-liste details.maq-carte,[data-accent="turquoise"] .maq-liste details.maq-carte{border-left-color:color-mix(in srgb,var(--text-muted) 40%,var(--bg-card))}' +
+    ':root .maq-liste .maq-zone--nouveau details.maq-carte{border-left-color:var(--success)}' +
+    ':root .maq-liste .maq-zone--avenir details.maq-carte{border-left-color:var(--maq-ambre)}' +
+    '.maq-zone--avenir .maq-pub{border-left:7px solid var(--maq-ambre)}' +
     '.maq-carte .comprendre-le-cadre-chg-resume{padding:.75rem 10.4rem .75rem .9rem}' +
     '.maq-carte .comprendre-le-cadre-chg-titre{font-size:1.1rem;line-height:1.35;margin-top:.35rem}' +
-    '.maq-carte .maq-theme{border:0!important;background:transparent!important;padding:0!important;color:var(--th)!important;font-weight:800;font-size:.9rem}' +
+    '.maq-carte .maq-theme{border:0!important;background:transparent!important;padding:0!important;color:var(--accent-texte,var(--accent))!important;font-weight:800;font-size:.9rem}' +
     '.maq-droite{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.7rem}' +
     '.maq-droite .comprendre-le-cadre-chg-fleche{position:static;transform:none}' +
-    '.maq-icone{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--th) 14%,var(--bg-card));color:var(--th);font-size:1.45rem}' +
+    '.maq-icone{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--accent-bg-subtle);color:var(--accent-texte,var(--accent));font-size:1.45rem}' +
     '.maq-mini{display:none}' +
-    '@media (max-width:600px){.maq-carte .comprendre-le-cadre-chg-resume{padding:.65rem .7rem}.maq-droite{top:.55rem;transform:none;right:.55rem}.maq-droite .maq-icone{display:none}.maq-mini{display:inline;margin-right:.35rem;font-size:1.15rem;vertical-align:-.15rem}.maq-carte .comprendre-le-cadre-chg-pastilles{padding-right:5.6rem;min-height:2.6rem;align-content:center}.maq-liste details.maq-carte{border-left-width:5px}.maq-zone{padding:.65rem .3rem .1rem;margin-left:-.3rem;margin-right:-.3rem}}' +
+    '@media (max-width:600px){.maq-carte .comprendre-le-cadre-chg-resume{padding:.65rem .7rem}.maq-droite{top:.55rem;transform:none;right:.55rem}.maq-droite .maq-icone{display:none}.maq-mini{display:inline;margin-right:.35rem;font-size:1.15rem;vertical-align:-.15rem}.maq-carte .comprendre-le-cadre-chg-pastilles{padding-right:5.6rem;min-height:2.6rem;align-content:center}.maq-liste details.maq-carte{border-left-width:5px}[data-maq="pale"] .maq-zone,[data-maq="fond"] .maq-zone{padding:.65rem .3rem .1rem;margin-left:-.3rem;margin-right:-.3rem}}' +
     '.maq-pub{list-style:none;margin:0 0 .6rem;padding:0;border-radius:14px;overflow:hidden;background:var(--bg-card);border:1px solid var(--border)}' +
     '.maq-pub li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center;padding:.7rem .9rem;border-top:1px solid var(--border)}' +
     '.maq-pub li:first-child{border-top:0}.maq-pub b{min-width:9.5rem;color:var(--text-strong)}' +
@@ -132,7 +135,6 @@
   function habiller(doc, carte, theme, nom, icone, neuf) {
     carte.classList.add('maq-carte');
     carte.classList.remove('comprendre-le-cadre-chg--nouveau');
-    carte.style.setProperty('--th', 'var(--th-' + (FAMILLE[theme] || 'ardoise') + ')');
     carte.open = false;
     var resume = carte.querySelector('summary');
     resume.querySelectorAll('.comprendre-le-cadre-chg-nouveau, .nv-nouveau, .nv-vu-badge, [data-pastille="genre"]').forEach(function (e) { e.remove(); });
@@ -220,7 +222,7 @@
       var z = el(doc, 'section', 'maq-zone maq-zone--avenir');
       z.appendChild(el(doc, 'h3', '', '<i class="bi bi-calendar-event" aria-hidden="true"></i>Prochaines dates'));
       z.appendChild(el(doc, 'ul', 'maq-pub', publications.map(function (l) {
-        return '<li><span class="maq-icone" style="--th:var(--th-' + FAMILLE[l[2]] + ')"><i class="bi ' + (ICONE_A_PART[l[2]] || 'bi-briefcase') + '" aria-hidden="true"></i></span><b>' + dateFr(l[0]) + ' ' + l[0].slice(0, 4) + '</b><span>' + l[1] + '</span></li>';
+        return '<li><span class="maq-icone"><i class="bi ' + (ICONE_A_PART[l[2]] || 'bi-briefcase') + '" aria-hidden="true"></i></span><b>' + dateFr(l[0]) + ' ' + l[0].slice(0, 4) + '</b><span>' + l[1] + '</span></li>';
       }).join('')));
       boite.appendChild(z);
     }
@@ -361,6 +363,13 @@
   function plusTard() { clearTimeout(prevu); prevu = setTimeout(appliquer, 60); }
   function theme() { var r = cadre.contentDocument.documentElement; if (sombre) { r.setAttribute('data-theme', 'sombre'); } else { r.removeAttribute('data-theme'); } }
 
+  function reglages() {
+    var r = cadre.contentDocument.documentElement, v = document.getElementById('accent').value;
+    r.setAttribute('data-maq', presentation);
+    var a = v === '' ? accentInitial : (v === 'bleu' ? null : v);
+    if (a) { r.setAttribute('data-accent', a); } else { r.removeAttribute('data-accent'); }
+  }
+
   cadre.addEventListener('load', function () {
     var essais = 0;
     (function attendre() {
@@ -371,10 +380,20 @@
       observateur = new win.MutationObserver(plusTard);
       observateur.observe(doc.body, { childList: true, subtree: true });
       theme();
+      accentInitial = doc.documentElement.getAttribute('data-accent');
+      reglages();
       win.nvOuvrirEntree('regles');
     })();
   });
 
+  document.querySelectorAll('[data-maq-style]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      presentation = b.getAttribute('data-maq-style');
+      document.querySelectorAll('[data-maq-style]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      reglages();
+    });
+  });
+  document.getElementById('accent').addEventListener('change', reglages);
   document.querySelectorAll('[data-partie]').forEach(function (b) { b.addEventListener('click', function () { cadre.contentWindow.nvOuvrirEntree(b.getAttribute('data-partie')); }); });
   document.getElementById('tel').addEventListener('click', function () { this.setAttribute('aria-pressed', String(document.getElementById('zone').classList.toggle('tel'))); });
   document.getElementById('sombre').addEventListener('click', function () { sombre = !sombre; this.setAttribute('aria-pressed', String(sombre)); theme(); });

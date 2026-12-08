@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-08 | Téléphone | très petit écran avec les gros caractères : la barre du bas garde ses boutons sur une ligne ; chantier téléphone clos | interne
 2026-12-08 | Téléphone | barre du bas et autres bandeaux plus fins, aucun bouton de la barre sur deux lignes, titres des vidéos et des thèmes du Lexique sur une ligne | interne
 2026-12-08 | Comprendre le cadre, Comprendre les chiffres | revenir en arrière ne vide plus ce qui a été écrit, coché ou collé dans les recherches avec l’assistant en ligne (toujours rien d’enregistré) | à condenser
 2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
