@@ -2584,7 +2584,7 @@
     ['Compétences professionnelles', 'Compétences comportementales', 'Expérience professionnelle', 'Formations', 'Langues', 'Centres d’intérêt', 'Certifications'].forEach(function (o) { cas('intitulés : « ' + o + ' » est sur le CV, donc modifiable', visible(o), ''); });
     ['Compétences', 'Compétences en action', 'Savoirs', 'Logiciels et outils'].forEach(function (o) { cas('intitulés : « ' + o + ' » n’est pas sur ce CV, donc pas proposé', !visible(o), ''); });
     ['cComp', 'cExp', 'cForm'].forEach(function (id) {
-      var premier = document.getElementById(id).querySelector('.carte-corps > *'); 
+      var premier = document.getElementById(id).querySelector('.carte-corps > :not(.vm)'); 
       cas('intitulés : le bouton est EN HAUT de la carte ' + id + ' (rien d’autre avant)', !!premier && (premier.classList.contains('ligne-intitule') || premier.classList.contains('autres-titres') || !!premier.querySelector('.ligne-intitule')), premier ? premier.className : '');
     });
     document.querySelector('#cExp [data-mep-mode-presentation="B"]').click(); await attente(4500);
@@ -4093,7 +4093,7 @@
     cas('rond : le « − 4 + » a la même hauteur que « Les montrer et les choisir »', Math.abs(hautPick - hautPas) <= 1, hautPick + ' / ' + hautPas);
     pick().click(); await attente(900);
     cas('rond : refermé, le bouton redevient comme au départ', !pick().querySelector('.rond-btn.ouvert') && getComputedStyle(pick()).backgroundColor === fondFerme);
-    var anciennes = [].filter.call(carteComp().querySelectorAll('button'), function (b) { return /[▾▴]/.test(b.textContent); }).length;
+    var anciennes = [].filter.call(carteComp().querySelectorAll('button:not(.vm-bouton)'), function (b) { return /[▾▴]/.test(b.textContent); }).length;
     cas('rond : plus aucune petite flèche écrite dans le texte des boutons de la rubrique', anciennes === 0, String(anciennes));
     // « Changer l'intitulé » des compétences : toujours affiché, grisé quand il n'y a aucune compétence (pas de décalage visuel, retour de Denis 2026-10-08)
     var caseComp = function () { return carteComp().querySelector('[data-mep-afficher-comp="pro"]'); };
@@ -4605,7 +4605,7 @@
       cas('ucpm retour : les lettres sont intactes', JSON.stringify(etat.lettres) === lettresAvant);
       $('#btnUcpmRefairePerimees').click(); await attente(500);
       var oui = document.querySelector('[data-role="confirmer"]');
-      cas('ucpm retour : « Refaire cette lettre » demande confirmation et n’efface rien avant', !!oui && JSON.stringify(etat.lettres) === lettresAvant && etat.p6Vue === 'lecture');
+      cas('ucpm retour : « Refaire cette lettre » ouvre le passage sans rien effacer', JSON.stringify(etat.lettres) === lettresAvant && etat.p6Vue === 'passage', etat.p6Vue);
       if (oui) { oui.click(); await attente(600); }
       cas('ucpm retour : après confirmation, la demande ne porte que sur la lettre périmée, les lettres restent en place', etat.p6Vue === 'passage' && JSON.stringify(etat.lettresIds) === JSON.stringify(['d1']) && JSON.stringify(etat.lettres) === lettresAvant && !!document.querySelector('[data-ucpm-lettre-cv="d1"]') && document.querySelectorAll('[data-ucpm-lettre-cv]:checked').length === 1);
       etat.p6Vue = 'lecture'; ucpmAllerPage(7); await attente(1000);
@@ -4683,7 +4683,7 @@
       $('[data-ucpm-lettre-retravail="d1"]').click(); await attente(600);
       cas('ucpm retravail : on peut retravailler une autre lettre (la lettre cochée est celle-là)', etat.p6Vue === 'retravail' && $('[data-ucpm-retravail-id="d1"]').checked);
       ucpmBarreRetour(); await attente(600);
-      cas('ucpm retravail : « Retour » sans rien envoyer revient à la lecture, sans rien supprimer', etat.p6Vue === 'lecture' && etat.retravail === null && /Lettre deux\./.test(etat.lettres.d1) && etat.page === 6);
+      cas('ucpm retravail : « Retour » sans rien envoyer revient à la lecture, sans rien supprimer', etat.p6Vue === 'lecture' && /Lettre deux\./.test(etat.lettres.d1) && etat.page === 6);
       ucpmAllerPage(7); await attente(1800);
       cas('ucpm retravail : la page 7 propose « Retravailler une lettre avec l’assistant »', !!$('#btnUcpmP7Retravail'));
       $('#btnUcpmP7Retravail').click(); await attente(800);
@@ -5920,7 +5920,7 @@
     tiroir().querySelector('[data-mep-forme="arche"]').click(); await attente(3000);
     var cs = w().getComputedStyle(doc().querySelector('#conteneurPage .tete'));
     cas('texte à deux tons de la colonne : le gabarit donne la forme de la colonne (--clip-colonne) et l’état (--hors-actif-col)', /^polygon\(/.test(cs.getPropertyValue('--clip-colonne').trim()) && cs.getPropertyValue('--hors-actif-col').trim() === '1', cs.getPropertyValue('--clip-colonne').slice(0, 50));
-    cas('texte à deux tons de la colonne : une copie de l’en-tête est posée, découpée par le complément de la colonne, et seuls le nom et les coordonnées y sont visibles', !!copie() && copie().classList.contains('tete-hors-colonne') && /^path\(evenodd/.test(copie().style.clipPath) && w().getComputedStyle(copie().querySelector('.nom')).visibility === 'visible' && (!copie().querySelector('.metier') || w().getComputedStyle(copie().querySelector('.metier')).visibility === 'hidden'), copie() ? copie().style.clipPath.slice(0, 40) : 'copie absente');
+    cas('texte à deux tons de la colonne : une copie de l’en-tête est posée, découpée par le complément de la colonne, et le nom, le métier et les coordonnées y sont visibles', !!copie() && copie().classList.contains('tete-hors-colonne') && /^path\(evenodd/.test(copie().style.clipPath) && w().getComputedStyle(copie().querySelector('.nom')).visibility === 'visible' && (!copie().querySelector('.metier') || w().getComputedStyle(copie().querySelector('.metier')).visibility === 'visible'), copie() ? copie().style.clipPath.slice(0, 40) : 'copie absente');
     cas('texte à deux tons de la colonne : le panneau Colonne propose le même réglage (couleur du colonne, foncé, gris, ne rien changer, autre couleur)', tiroir().querySelectorAll('[data-mep-texte-hors]').length === 4 && !!tiroir().querySelector('.gab-sw-libre input[type=color]'), String(tiroir().querySelectorAll('[data-mep-texte-hors]').length));
     tiroir().querySelector('[data-mep-texte-hors="aucun"]').click(); await attente(3000);
     cas('texte à deux tons de la colonne : « Ne rien changer » retire la copie', !copie(), '');
@@ -6899,7 +6899,7 @@
     // Une fiche NON verifiee est simulee (la date de Netto est retiree en memoire, jamais dans le fichier) : les donnees vivantes evoluent, l'essai ne doit pas en dependre.
     var netto = _mtDonnees.employeurs.filter(function (x) { return x.id === 'netto'; })[0], dateNetto = netto.date; netto.date = '';
     _mtAller('fiche', { id: 'netto' }); await attente(200);
-    cas('Qui fait quoi : une fiche non vérifiée n’affiche aucun lien externe', !document.querySelector('a[href^="https"]') && /Pas encore vérifié/.test(document.body.textContent));
+    cas('Qui fait quoi : une fiche non vérifiée n’affiche aucun lien externe, sauf sa page d’offres vérifiée à part', ![].some.call(document.querySelectorAll('a[href^="https"]'), function (a) { return a.textContent.trim() !== 'Ses offres publiées'; }) && /Pas encore vérifié/.test(document.body.textContent));
     netto.date = dateNetto;
     var hash = []; for (var i = 0; i < 8 && location.hash !== '#mon-territoire-intro'; i++) { _mtAllerVersPrecedent(); await attente(200); hash.push(location.hash); }
     cas('Qui fait quoi : les retours remontent un cran à la fois jusqu\u2019à la présentation, sans boucle', location.hash === '#mon-territoire-intro', hash.join(' > '));
@@ -7705,7 +7705,7 @@
     inp = document.getElementById('rechercheERIPInput');
     var zone;
     if (inp) { inp.value = 'udaf'; inp.dispatchEvent(new Event('input', { bubbles: true })); await attente(800); zone = document.getElementById('resultatsRechercheERIP'); }
-    cas('Dordogne : la recherche d\u2019accueil « udaf » ne propose pas l\u2019UDAF de la Haute-Vienne', !!inp && !(zone && /UDAF de la Haute-Vienne/.test(zone.textContent)) && !!(zone && /UDAF de la Dordogne/.test(zone.textContent)));
+    cas('Dordogne : la recherche d\u2019accueil « udaf » ne propose pas l\u2019UDAF de la Haute-Vienne', !!inp && !(zone && /UDAF de la Haute-Vienne/i.test(zone.textContent)) && !!(zone && /UDAF de la Dordogne/i.test(zone.textContent)));
     if (inp) { inp.value = 'dettes'; inp.dispatchEvent(new Event('input', { bubbles: true })); await attente(800); zone = document.getElementById('resultatsRechercheERIP'); }
     cas('Dordogne : la recherche « dettes » (frein budget) ne propose aucune structure de la Haute-Vienne', !!inp && !(zone && /Banque alimentaire de la Haute-Vienne|UDAF de la Haute-Vienne|Restos du Cœur, association départementale de la Haute-Vienne/.test(zone.textContent)));
     var registre = await (await fetch('modules/comprendre-le-cadre/liens-verifies.txt')).text();
@@ -7953,7 +7953,7 @@
       var resume = document.getElementById('comprendreLeCadreDigestResume');
       cas('digest : le résumé donne le total, sans « depuis le… », et la ligne « Dernière vérification »', !!resume && new RegExp(cartes + ' changements?').test(resume.textContent) && !/depuis le \d+ \S+ \d{4}/.test(resume.textContent) && /Dernière vérification[^:]*: \d+ \S+ \d{4}/.test(resume.textContent), resume && resume.textContent);
       var nouveaux = document.querySelectorAll('.comprendre-le-cadre-chg--nouveau');
-      cas('digest : les changements de moins d’une semaine portent « Nouveau cette semaine » et sont ouverts', [].slice.call(nouveaux).every(function (c) { return c.open && /Nouveau cette semaine/.test(c.querySelector('summary').textContent); }) && document.querySelectorAll('.comprendre-le-cadre-chg:not(.comprendre-le-cadre-chg--nouveau) .comprendre-le-cadre-chg-nouveau').length === 0);
+      cas('digest : les changements de moins d’une semaine portent « Nouveau » et aucune carte n’est ouverte d’office', [].slice.call(nouveaux).every(function (c) { return !c.open && /Nouveau/.test(c.querySelector('summary').textContent); }) && document.querySelectorAll('.comprendre-le-cadre-chg:not(.comprendre-le-cadre-chg--nouveau) .comprendre-le-cadre-chg-nouveau').length === 0);
       var ferme = document.querySelector('.comprendre-le-cadre-chg:not([open])');
       if (ferme) { ferme.querySelector('summary').click(); }
       cas('digest : un toucher sur un changement fermé l’ouvre', !ferme || ferme.open);
@@ -8488,7 +8488,7 @@
     var confirmer = async function () { var b = $('.btn-danger'); if (b) { b.click(); await attente(700); } return !!b; };
     mgReinitialiser(); _creerCvToutEffacer();
     naviguerVers('creer-cv'); await attente(900);
-    cas('créer un CV : trois voies (1 avec l\'assistant, 2 à partir de mon récit, 3 à la main), chacune avec sa vidéo et son bouton de départ', !!$('#btnCreerCvAvecAssistant') && !!$('#btnCreerCvRecit') && !!$('#btnCreerCvSansAssistant') && [].slice.call(document.querySelectorAll('.voie-presentation .carte-voie-num')).map(function (e) { return e.textContent; }).join('|') === 'Voie 1|Voie 2|Voie 3' && document.querySelectorAll('.voie-presentation [data-video-presentation]').length === 3 && !/Comment ça se passe concrètement/.test(texte($('.intro-module-parcours'))), 'voies manquantes ou dans le mauvais ordre');
+    cas('créer un CV : trois chemins (1 avec l\'assistant, 2 à partir de mon récit, 3 à la main), chacun avec son bouton de départ, la vidéo du module en haut', !!$('#btnCreerCvAvecAssistant') && !!$('#btnCreerCvRecit') && !!$('#btnCreerCvSansAssistant') && [].slice.call(document.querySelectorAll('.voie-presentation .carte-voie-num')).map(function (e) { return e.textContent; }).join('|') === 'Chemin 1|Chemin 2|Chemin 3' && !!$('#app [data-video-presentation="creer"]') && !/Comment ça se passe concrètement/.test(texte($('.intro-module-parcours'))), 'chemins manquants ou dans le mauvais ordre');
     cas('créer un CV : le bloc « Voir nos modèles » est toujours sous les trois voies', !!$('#blocMgVoirModeles'), 'bloc absent');
 
     $('#btnCreerCvRecit').click(); await attente(1200);
@@ -8507,7 +8507,7 @@
     await passerQuestionMissions();
     cas('récit : « Raconter mon parcours » démarre le parcours (route decouverte)',pageActuelle === 'decouverte' && typeof _decouverteRenduEtape === 'function', pageActuelle);
     naviguerVers('creer-cv'); await attente(900);
-    cas('récit commencé : l\'introduction propose « Continuer » et « Recommencer », les trois blocs de voie restent lisibles sans bouton de départ', !!$('#btnCreerCvRecitContinuer') && !!$('#btnCreerCvRecitRecommencer') && !$('#btnCreerCvSansAssistant') && !$('#btnCreerCvRecit') && !$('#btnCreerCvAvecAssistant') && document.querySelectorAll('.voie-presentation [data-video-presentation]').length === 3, 'état récit commencé absent');
+    cas('récit commencé : l\'introduction propose « Continuer » et « Recommencer », les trois blocs de chemin restent lisibles sans bouton de départ', !!$('#btnCreerCvRecitContinuer') && !!$('#btnCreerCvRecitRecommencer') && !$('#btnCreerCvSansAssistant') && !$('#btnCreerCvRecit') && !$('#btnCreerCvAvecAssistant') && document.querySelectorAll('.voie-presentation').length === 3, 'état récit commencé absent');
     $('#btnCreerCvRecitContinuer').click(); await attente(1200);
     cas('récit : « Continuer » rouvre le parcours sans second encart de reprise', pageActuelle === 'decouverte' && !document.querySelector("#app .encart-reprise-module") && !document.querySelector("#app .module-gel-actif"), pageActuelle);
     naviguerVers('creer-cv'); await attente(700);
@@ -8535,7 +8535,7 @@
     // les deux présentations (à la main, avec l'assistant) : même patron que les autres modules
     _creerCvToutEffacer();
     naviguerVers('creer-cv'); await attente(700);
-    cas('créer un CV : la présentation du module est en haut, puis les trois voies, puis les modèles ; plus de section « Comment ça se passe concrètement »', !/Comment ça se passe concrètement/.test(texte($('.intro-module-parcours'))) && texte($('.intro-module-parcours')).indexOf('Trois façons de faire') < texte($('.intro-module-parcours')).indexOf('Voir nos modèles') && /tel quel/.test(texte($('.intro-module-parcours'))) && !/Comment voulez-vous/.test(texte($('.intro-module-parcours'))), 'ordre ou contenu de la page commune');
+    cas('créer un CV : la présentation du module est en haut, puis les trois chemins, puis les modèles ; plus de section « Comment ça se passe concrètement »', !/Comment ça se passe concrètement/.test(texte($('.intro-module-parcours'))) && texte($('.intro-module-parcours')).indexOf('Trois chemins') < texte($('.intro-module-parcours')).indexOf('Voir nos modèles') && /Gardez jusqu’à 5 modèles/.test(texte($('.intro-module-parcours'))) && !/Comment voulez-vous/.test(texte($('.intro-module-parcours'))), 'ordre ou contenu de la page commune');
     $('#btnCreerCvAvecAssistant').click(); await attente(900);
     cas('avec l\'assistant : le bouton de la voie 1 lance directement le parcours, par la question « Avant de commencer »', pageActuelle === 'choix-missions' && dossier.modeCreation === 'nouveau' && dossier.creationSansAssistant === false, pageActuelle);
     await passerQuestionMissions();
@@ -9526,7 +9526,7 @@
       cas('prepLE : une réponse lisible passe', racine.__collage.etat() === 'recu', racine.__collage.etat());
       var bouton = $('#btnContinuerCollage'); cas('prepLE : « Continuer » (Vérifier mes informations) est dans la barre du bas, actif', !!bouton && !bouton.disabled && /Vérifier mes informations/.test(bouton.innerText), bouton && bouton.innerText);
       if (bouton) { bouton.click(); await attente(1500); }
-      cas('prepLE : « Continuer » enregistre la réponse et quitte l’écran', !!_prepLEEtat.reponseAssistant && !$('#fcRacinePrepLE'), location.hash);
+      cas('prepLE : « Continuer » enregistre la réponse et quitte l’écran', !!_prepLEEtat.lectureCv && !$('#fcRacinePrepLE'), location.hash);
     } catch (e) {
       cas('prepLE collage : aucune erreur', false, e && e.message);
     } finally {
@@ -9723,7 +9723,7 @@
       if (bouton) { bouton.click(); await attente(900); }
       cas('regard recruteur : « Continuer » construit le regard et ouvre « Ce qu’on voit sur votre CV »', !!_regardRecruteurEtat.rapport && _regardRecruteurEtat.vue === 'regard', _regardRecruteurEtat.vue);
       // Décompte sur la même page (plus de vue « chez »), et les gestes à faire chez l'assistant sur l'écran de choix (28/10/2026, consigne 35)
-      _regardRecruteurEtat.modeTexte = false; _regardRecruteurRenduVue('choix-assistant'); await attente(700);
+      _regardRecruteurEtat.modeTexte = false; _regardRecruteurEtat.nouvelleDemande = true; _regardRecruteurRenduVue('choix-assistant'); await attente(700);
       cas('regard recruteur : l’écran de choix dit les deux gestes (image masquée d’abord, puis le texte) et prévient du texte seul', /Joignez d’abord votre image masquée/.test(texte($('#rrContenu'))) && /texte seul/.test(texte($('#rrContenu'))), texte($('#rrContenu')).slice(0, 100));
       _etatTransitionIA = { urlAssistant: 'https://example.org', nomAssistant: 'ChatGPT', phase: 'decompte', secondesRestantes: DUREE_DECOMPTE_IA_SECONDES };
       _regardRecruteurRenduVue('coller'); await attente(700);

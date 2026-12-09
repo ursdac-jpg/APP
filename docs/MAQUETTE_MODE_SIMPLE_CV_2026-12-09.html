@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : choisir un modèle de CV en mode simple (09/12/2026)</title>
+<style>
+/* Maquette seule (concept grossier, étape 1), rien n'est branché sur l'application. Chaque couleur a sa valeur en mode sombre. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #eef1f5; color: #14213d; padding: 20px; line-height: 1.45; }
+h1 { font-size: 1.35rem; margin-bottom: .3rem; }
+.intro { max-width: 1100px; margin: 0 auto 1rem; }
+.intro p { font-size: .95rem; color: #3b4a63; margin-bottom: .4rem; }
+.scene { max-width: 1100px; margin: 1rem auto; display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.colframe { flex: 0 0 auto; }
+.notes { flex: 1 1 300px; max-width: 460px; font-size: .92rem; }
+.notes h2 { font-size: 1rem; margin: .2rem 0 .4rem; }
+.notes ul, .notes ol { padding-left: 1.1rem; margin-bottom: .8rem; }
+.notes li { margin-bottom: .35rem; }
+.notes .reco { background: #e7f6ec; border: 1px solid #8fcea4; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.notes .risque { background: #fff4e0; border: 1px solid #f0c27a; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.notes .trancher { background: #e7f0ff; border: 1px solid #9db0cc; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+
+/* Panneau de réglages de la maquette (refermable) */
+.regl { background: #fff; border: 2px solid #9db0cc; border-radius: .6rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.regl .tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+.regl .tete b { font-size: .95rem; }
+.regl .x { border: 1px solid #9db0cc; background: #fff; border-radius: 50%; width: 1.8rem; height: 1.8rem; cursor: pointer; font-size: 1rem; line-height: 1; }
+.regl .rangee { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.regl button.b { border: 2px solid #0d6efd; background: #fff; color: #0d6efd; border-radius: .5rem; padding: .35rem .7rem; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.regl button.b.on { background: #0d6efd; color: #fff; }
+.rouvrir { border: 2px solid #9db0cc; background: #fff; border-radius: .5rem; padding: .35rem .7rem; font: inherit; font-size: .88rem; cursor: pointer; margin-bottom: .8rem; display: none; }
+.histo { display: flex; gap: 6px; margin-top: .3rem; flex-wrap: wrap; }
+.histo .mini { width: 52px; }
+.histo small { display: block; font-size: .68rem; text-align: center; color: #52607a; }
+
+/* L'appareil */
+.frame { width: 360px; height: 720px; border: 10px solid #1d2433; border-radius: 34px; overflow: hidden; position: relative; background: var(--bg-page); color: var(--text); font-size: 15px; }
+.frame.large { max-width: 100%; width: 780px; height: 680px; border-radius: 16px; border-width: 8px; }
+.frame { --bg-page: #f6f8fb; --bg-card: #fff; --bg-sub: #eef2f8; --text: #14213d; --muted: #52607a; --border: #b6c3d8; --accent: #0d6efd; --accent-fond: #e7f0ff; }
+.frame[data-theme="sombre"] { --bg-page: #10151f; --bg-card: #1a2230; --bg-sub: #232d40; --text: #eef2fa; --muted: #aab6cc; --border: #4a5876; --accent: #6ea8fe; --accent-fond: #1f2f4d; }
+.ecran { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; padding: 14px 14px 20px; }
+.entete { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+.entete .rond { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); color: var(--accent); display: grid; place-items: center; flex: 0 0 auto; font-size: 1.05rem; }
+.entete h3 { font-size: 1.1em; }
+.entete p { font-size: .82em; color: var(--muted); line-height: 1.25; }
+.bt { min-height: 46px; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent); border-radius: .5rem; padding: .5rem .8rem; font: inherit; font-weight: 700; cursor: pointer; font-size: .92em; }
+.bt.plein { background: var(--accent); color: #fff; }
+.bt.gris { border-color: var(--border); color: var(--text); font-weight: 600; }
+.bt.large { width: 100%; }
+.bt:focus-visible, .sw:focus-visible, .vig:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.message { border: 2px solid var(--accent); background: var(--accent-fond); border-radius: .7rem; padding: .6rem .8rem; margin-bottom: 10px; font-size: .9em; }
+.message p { margin-bottom: .45rem; }
+.alerte { border: 2px solid #c98a1a; background: #fff4e0; color: #3d2c06; border-radius: .7rem; padding: .55rem .8rem; margin: 8px 0; font-size: .88em; }
+.frame[data-theme="sombre"] .alerte { background: #3a2c0c; color: #fbe6b8; border-color: #b8801c; }
+.zone { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "d" "e"; }
+.frame.large .zone { grid-template-columns: minmax(0, 1fr) 250px; grid-template-areas: "a b" "c b" "d b" "e b"; column-gap: 18px; }
+.zone > div { min-width: 0; }
+.za { grid-area: a; } .zb { grid-area: b; } .zc { grid-area: c; } .zd { grid-area: d; } .ze { grid-area: e; }
+.frame.large .zb { align-self: start; position: sticky; top: 0; }
+.carte { min-width: 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr 2.6rem; gap: 6px; margin-bottom: 10px; } /* toujours sur UNE ligne (demande de Denis, 09/12/2026), téléphone compris */
+.macro { display: flex; align-items: stretch; min-width: 0; }
+.macro .grosbt { min-height: 54px; flex: 1; min-width: 0; border: 2px solid var(--accent); background: var(--accent-fond); color: var(--text); border-radius: .6rem; padding: .45rem .4rem; font: inherit; cursor: pointer; text-align: left; display: flex; gap: .4rem; align-items: center; }
+.macro .grosbt { justify-content: center; }
+.macro .grosbt .emo { font-size: 1.9em; line-height: 1; flex: 0 0 auto; }
+.entete { position: relative; }
+.duo .macro-retour { margin-left: 10px; }
+.aide-rond { margin-left: auto; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent-fond); color: var(--accent); display: grid; place-items: center; font-size: .95em; line-height: 1; cursor: pointer; padding: 0; }
+.aide-rond:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bulle { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 6; background: var(--bg-card); border: 2px solid var(--accent); border-radius: .7rem; padding: .55rem .7rem; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.legende { list-style: none; margin: 0; padding: 0; font-size: .85em; color: var(--text); }
+.legende li { display: flex; align-items: center; gap: .5rem; margin-bottom: 2px; line-height: 1.25; }
+.legende .lg { flex: 0 0 26px; text-align: center; font-size: 1.3em; display: inline-flex; justify-content: center; }
+.duo { margin-bottom: 6px; }
+.macro .petit { flex: 1; width: 100%; min-height: 54px; font-size: 1.25em; line-height: 1; border: 2px solid var(--border); background: var(--bg-card); color: var(--accent); border-radius: .5rem; font-size: 1.05em; cursor: pointer; }
+.macro .petit:disabled { opacity: .4; cursor: default; }
+.macro .grosbt:focus-visible, .macro .petit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.famille { font-size: .8em; margin-top: 6px; color: var(--muted); }
+.famille b { color: var(--text); display: block; margin-top: 4px; }
+.retour { border: 2px solid var(--accent); background: var(--accent-fond); border-radius: .7rem; padding: .5rem .7rem; margin: 6px 0; font-size: .85em; }
+.serre .it { margin-bottom: 1cqw; } .serre .ln { margin-top: .5cqw; } .serre h5 { margin: 1.6cqw 0 .8cqw; }
+.aere .it { margin-bottom: 3cqw; } .aere h5 { margin: 3.6cqw 0 1.4cqw; } .aere .ln { margin-top: 1.1cqw; }
+.carte { border: 2px solid var(--border); background: var(--bg-card); border-radius: .9rem; padding: .7rem .8rem; margin-bottom: 10px; }
+.carte h4 { font-size: .98em; margin-bottom: .2rem; }
+.carte .aide { font-size: .82em; color: var(--muted); margin-bottom: .5rem; }
+.apercu { position: relative; margin-bottom: 8px; }
+.apercu .pages { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.apercu .pages .page { max-width: 260px; }
+.frame:not(.large) .apercu .pages .page { max-width: 190px; }
+.frame.large .apercu .pages .page { max-width: 230px; }
+.info-pages { text-align: center; font-size: .85em; color: var(--muted); margin: 4px 0 8px; }
+.rangee { display: flex; gap: .5rem; flex-wrap: wrap; }
+.rangee .bt { flex: 1 1 auto; }
+.defile { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x proximity; }
+.vig { flex: 0 0 92px; border: 3px solid var(--border); border-radius: .5rem; background: var(--bg-card); padding: 4px; cursor: pointer; text-align: center; scroll-snap-align: start; font: inherit; color: var(--text); }
+.vig.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-fond); }
+.vig span { display: block; font-size: .7em; margin-top: 3px; line-height: 1.15; min-height: 2.3em; }
+.vig .coche { display: none; }
+.vig.on .coche { display: inline; color: var(--accent); font-weight: 700; }
+.pastilles { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sw { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--bg-card); outline: 1px solid var(--border); cursor: pointer; }
+.sw.on { outline: 3px solid var(--accent); }
+.autre { display: inline-flex; align-items: center; gap: .4rem; font-size: .85em; border: 2px solid var(--border); border-radius: .5rem; padding: .2rem .5rem; background: var(--bg-card); }
+.autre input { width: 36px; height: 36px; border: 0; padding: 0; background: none; cursor: pointer; }
+details.cartedep { border: 2px solid var(--border); background: var(--bg-card); border-radius: .8rem; margin-bottom: 8px; }
+details.cartedep summary { padding: .6rem .8rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: .5rem; list-style: none; }
+details.cartedep summary::-webkit-details-marker { display: none; }
+details.cartedep summary::after { content: "⌄"; margin-left: auto; color: var(--accent); }
+details.cartedep[open] { border-left: 4px solid var(--accent); }
+details.cartedep .corps { padding: 0 .8rem .7rem; font-size: .85em; color: var(--muted); }
+.etiq { font-size: .68em; border-radius: 999px; padding: .1rem .5rem; background: var(--bg-sub); color: var(--muted); font-weight: 600; white-space: nowrap; }
+.etiq.nv { background: var(--accent-fond); color: var(--accent); }
+.titre-groupe { font-size: .78em; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 12px 0 6px; font-weight: 700; }
+.grand { position: absolute; inset: 0; background: rgba(10,14,22,.8); z-index: 10; display: none; flex-direction: column; align-items: center; padding: 14px; gap: 10px; overflow-y: auto; }
+.grand.ouvert { display: flex; }
+.grand .page { width: min(100%, 330px); flex: 0 0 auto; }
+.toast { position: absolute; left: 14px; right: 14px; bottom: 14px; background: #14213d; color: #fff; border-radius: .6rem; padding: .6rem .8rem; font-size: .88em; display: none; z-index: 12; }
+.toast.on { display: block; }
+
+/* Le CV dessiné (tout en cqw : suit la largeur de la page) */
+.page { container-type: inline-size; position: relative; background: #fff; color: #1b2430; aspect-ratio: 210 / 297; overflow: hidden; width: 100%; box-shadow: 0 1px 4px rgba(0,0,0,.3); border-radius: 2px; }
+.pg { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: 2.3cqw; line-height: 1.3; --t: color-mix(in srgb, var(--cv) 13%, #fff); }
+.pg .hd { padding: 5cqw 6cqw 3cqw; }
+.pg .nom { font-size: 5.4cqw; font-weight: 800; line-height: 1.1; }
+.pg .tit { font-size: 3cqw; margin-top: .8cqw; }
+.pg .co { font-size: 2.1cqw; margin-top: 1cqw; opacity: .85; }
+.pg .bd { padding: 0 6cqw; flex: 1; overflow: hidden; }
+.pg h5 { margin: 2.4cqw 0 1.1cqw; font-size: 2.5cqw; text-transform: uppercase; letter-spacing: .08em; color: var(--cv); border-bottom: .3cqw solid var(--cv); padding-bottom: .5cqw; }
+.pg .chips { display: flex; flex-wrap: wrap; gap: 1cqw; }
+.pg .chips i { font-style: normal; background: var(--t); border-radius: 3cqw; padding: .5cqw 1.8cqw; font-size: 2cqw; }
+.pg .it { margin-bottom: 1.8cqw; }
+.pg .it-t { display: flex; justify-content: space-between; gap: 2cqw; font-size: 2.4cqw; }
+.pg .it-t span { color: #556; font-size: 2cqw; white-space: nowrap; }
+.pg .it-e { font-size: 2.1cqw; color: #556; }
+.pg .ln { height: .9cqw; background: #d5dae2; border-radius: 1cqw; margin-top: .8cqw; }
+.m-standard h5 { color: #1b2430; border-color: #b8c0cc; }
+.m-bandeau .hd { background: var(--cv); color: #fff; }
+.m-diagonale .hd { background: var(--cv); color: #fff; padding-bottom: 10cqw; clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%); margin-bottom: -5cqw; }
+.m-diagonale .bd { padding-top: 5cqw; }
+.m-cadre .pg { inset: 2.5cqw; border: 1.4cqw solid var(--cv); }
+.m-cadre .hd { text-align: center; }
+.m-picto h5 { border: 0; display: flex; align-items: center; gap: 1.2cqw; }
+.m-picto h5::before { content: ""; width: 3cqw; height: 3cqw; border-radius: 50%; background: var(--cv); flex: 0 0 auto; }
+.m-sbandeau .hd { background: var(--t); border-bottom: .6cqw solid var(--cv); }
+.m-sfond .pg { background: var(--t); }
+.m-sfond .chips i { background: #fff; }
+.m-epure .hd { border-bottom: .3cqw solid var(--cv); margin: 0 6cqw; padding-left: 0; padding-right: 0; }
+.pg.deux { flex-direction: row; }
+.pg .cg { width: 36%; padding: 6cqw 3.5cqw; }
+.pg .cd { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pg .cd .hd { padding-left: 4.5cqw; }
+.pg .cd .bd { padding: 0 6cqw 0 4.5cqw; }
+.m-colonne .cg { background: var(--cv); color: #fff; }
+.m-colonne .cg h5 { color: #fff; border-color: rgba(255,255,255,.6); }
+.m-colonne .cg .chips i { background: rgba(255,255,255,.22); }
+.m-frise .cg { background: var(--t); }
+.m-frise .frs { border-left: .6cqw solid var(--cv); padding-left: 3cqw; margin-left: .8cqw; }
+.m-frise .frs .it { position: relative; }
+.m-frise .frs .it::before { content: ""; position: absolute; left: -4.2cqw; top: .6cqw; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--cv); }
+.p2 .cg { min-height: 100%; }
+.suite { font-size: 2cqw; color: #778; text-align: right; padding: 3cqw 6cqw 0; }
+.mini .pg { font-size: 2.3cqw; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Maquette (concept grossier), version 2 : choisir un modèle de CV en « mode simple »</h1>
+  <p><b>Objectif n° 1</b> : simplifier le choix du modèle pour tout le monde. <b>Objectif n° 2</b> : que ce soit facile à faire sur téléphone (le cadre s'ouvre en téléphone ; « Vue ordinateur » montre l'écran large).</p>
+  <p>Corrections du 09/12/2026 : options à gauche et CV à droite sur grand écran, comme l'écran actuel ; le bouton « un autre modèle au hasard » est remplacé par « Style rapide » (le dé) ; « Mise en page » ajouté à côté, sans le choix des façons de placer les rubriques ; explications dans une infobulle ; compte rendu de « Mise en page » replié en bas.</p>
+  <p>Tout est cliquable. Le panneau « Réglages de la maquette » se referme avec la croix.</p>
+</div>
+
+<div class="scene">
+  <div class="colframe">
+    <div class="frame" id="frame" data-theme="clair">
+      <div class="ecran" id="ecran"></div>
+      <div class="grand" id="grand">
+        <div id="grandPages" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"></div>
+        <button type="button" class="bt plein" id="btFermerGrand">Fermer le grand aperçu</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <button type="button" class="rouvrir" id="btRouvrir">Réglages de la maquette</button>
+    <div class="regl" id="regl">
+      <div class="tete"><b>Réglages de la maquette</b><button type="button" class="x" id="btFermerRegl" aria-label="Fermer ce panneau">×</button></div>
+      <div class="rangee">
+        <button type="button" class="b" id="btSimuler">Simuler la première ouverture</button>
+      </div>
+      <div class="rangee">
+        <button type="button" class="b" id="btDense">Beaucoup d'informations</button>
+        <button type="button" class="b" id="btLarge">Vue ordinateur</button>
+        <button type="button" class="b" id="btSombre">Mode sombre</button>
+      </div>
+      <div style="font-size:.8rem;color:#52607a">Les cinq dernières premières ouvertures (la plus récente à gauche) :</div>
+      <div class="histo" id="histo"></div>
+    </div>
+
+    <div class="reco"><b>Verdict préliminaire : GO AVEC RÉSERVES.</b> Le tirage existe déjà (« Style rapide ») et la galerie de modèles aussi : le mode simple n'est qu'une première couche posée sur l'existant, sans rien dupliquer ni retirer.</div>
+
+    <h2>Ce que montre l'écran</h2>
+    <ul>
+      <li><b>Sur la même ligne : trois boutons à icône seule</b> (téléphone comme ordinateur) : le dé (style rapide au hasard), l'équerre (mise en page : tenir sur une page ou remplir l'espace) et, un peu à l'écart, la flèche « Revenir en arrière ». Pas de texte dans les boutons : rien ne déborde ni ne grossit.</li>
+      <li><b>L'ampoule</b> est petite, à la hauteur du titre, aux couleurs de l'accent du site. Elle ouvre une infobulle qui explique chaque icône (elle se referme en touchant ailleurs, ou avec Échap) et ne prend aucune place sur l'écran.</li>
+      <li><b>Après « Mise en page »</b> : une rubrique repliée « Ce que « Mise en page » a fait » apparaît juste sous le CV, avant « Voir en grand ». Elle ne se déplie que si la personne le demande. Aucun choix de placement des rubriques : il reste dans « Plus d'options ».</li>
+      <li><b>Ensuite</b> : le défilé de modèles, les couleurs, puis « Plus d'options » et « Valider le CV ».</li>
+      <li><b>Disposition</b> : grand écran = options à gauche, CV à droite (comme aujourd'hui, et le regard va d'abord à gauche). Téléphone = tout en colonne : les deux boutons, le CV, puis les choix. Le CV reste ainsi visible juste sous les boutons quand on change de modèle.</li>
+      <li><b>Pour le téléphone</b> : zones à toucher d'au moins 42 px, défilé de modèles qui se fait glisser du doigt, une seule colonne, aucun réglage détaillé sur cet écran.</li>
+    </ul>
+
+    <div class="reco"><b>Décisions de Denis (09/12/2026)</b>
+      <ol style="margin:.3rem 0 0">
+        <li><b>Modèles</b> : tous les modèles partout (défilé, dé, premier CV tiré au hasard), sans exclusion. Les 9 de la maquette ne sont qu'un exemple ; l'application montre la quarantaine, rangée par familles. Raison : le dé change de modèle d'un seul toucher, et la personne peut aussi choisir elle-même.</li>
+        <li><b>CV long</b> : « Mise en page » vise 1 page, texte réduit.</li>
+        <li><b>Mode simple</b> ouvert par défaut pour tout le monde, avec « Plus d'options ».</li>
+        <li><b>Téléphone</b> : les deux boutons, le CV, puis les choix.</li>
+      </ol>
+    </div>
+
+    <div class="risque"><b>Réserves restantes</b>
+      <ul style="margin:.3rem 0 0">
+        <li><b>Le dé actuel</b> change le style (bandeau, colonne, décor, couleurs) et, d'après les notes du code, fait avancer le modèle dans l'ordre en Sobre et Créatif. À confirmer à l'écran avant de coder : s'il change le modèle lui-même ou seulement son style. Dans la maquette, il tire un modèle et une couleur.</li>
+        <li><b>Mémoire du mode</b> : le panneau se reconstruit à chaque changement, le choix simple ou options doit être retenu.</li>
+        <li><b>Word</b> : non vérifié ici. Le PDF reste la référence.</li>
+        <li><b>Films et captures</b> du premier écran du CV à refaire en fin de chantier.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var COULEURS = ['#2f6690', '#2e7d5b', '#b23a3a', '#6b3fa0', '#1e3a5f', '#1f7a72', '#b5553a', '#8f3a5c'];
+  var MODELES = [
+    { id: 'standard', nom: 'Standard', classe: 'm-standard', pool: false },
+    { id: 'bandeau', nom: 'Bandeau entier', classe: 'm-bandeau', pool: true },
+    { id: 'diagonale', nom: 'Bandeau diagonal', classe: 'm-diagonale', pool: true },
+    { id: 'colonne', nom: 'Colonne colorée', classe: 'm-colonne', deux: true, pool: true },
+    { id: 'cadre', nom: 'Cadre de page', classe: 'm-cadre', pool: true },
+    { id: 'picto', nom: 'Titres à pictogrammes', classe: 'm-picto', pool: true },
+    { id: 'frise', nom: 'Colonne et frise', classe: 'm-frise', deux: true, pool: true },
+    { id: 'sbandeau', nom: 'Bandeau pâle', classe: 'm-sbandeau', pool: true },
+    { id: 'sfond', nom: 'Fond pâle', classe: 'm-sfond', pool: true },
+    { id: 'epure', nom: 'Épuré', classe: 'm-epure', pool: true }
+  ];
+  var POOL = MODELES.filter(function (m) { return m.pool; });
+  var S = { vue: 'simple', modele: 'bandeau', couleur: COULEURS[0], dense: false, large: false, sombre: false, premier: false, histo: [], mep: null, msg: '', tous: false, pile: [], info: false, bilanOuvert: false };
+  var $ = function (id) { return document.getElementById(id); };
+  function modele(id) { return MODELES.filter(function (m) { return m.id === id; })[0]; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  /* ---------- Le CV dessiné ---------- */
+  var EXPS = [
+    ['Équipière polyvalente', 'Restaurant Le Relais, Limoges', '2022 à 2025', 2],
+    ['Agent d\'accueil', 'Mairie de Feytiat', '2020 à 2022', 2],
+    ['Employée de libre-service', 'Supermarché Marché Plus', '2018 à 2020', 2],
+    ['Aide à domicile', 'Association Aide 87', '2016 à 2018', 2],
+    ['Stage en cuisine collective', 'Lycée Gay-Lussac', '2015', 1],
+    ['Vendeuse saisonnière', 'Boulangerie Dupuy', 'Été 2014', 1]
+  ];
+  var FORMS = [['CAP Employé polyvalent de restauration', 'Lycée hôtelier, Limoges', '2015', 1], ['Certificat HACCP', 'Centre de formation', '2021', 1]];
+  function bars(n) { var h = ''; var larg = [100, 86, 94, 70]; for (var i = 0; i < n + 1; i++) { h += '<div class="ln" style="width:' + larg[i % 4] + '%"></div>'; } return h; }
+  function items(liste, serre) { return liste.map(function (e) { return '<div class="it"><div class="it-t"><b>' + esc(e[0]) + '</b><span>' + esc(e[2]) + '</span></div><div class="it-e">' + esc(e[1]) + '</div>' + bars(serre ? 0 : e[3]) + '</div>'; }).join(''); }
+  function chips(l) { return '<div class="chips">' + l.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + '</div>'; }
+  var COMP = ['Accueil client', 'Service en salle', 'Hygiène et sécurité', 'Travail en équipe'];
+  var AUTRES = ['Word', 'Caisse', 'Randonnée', 'Bénévolat'];
+  function entete() { return '<div class="hd"><div class="nom">Sophie Durand</div><div class="tit">Employée polyvalente de restauration</div><div class="co">06 12 34 56 78 · Limoges</div></div>'; }
+  function page(id, dense, no, mode) {
+    var tient = mode === 'tient', aere = mode === 'aere';
+    var m = modele(id), e1 = tient ? EXPS.slice(0, 5) : (dense ? EXPS.slice(0, 4) : EXPS.slice(0, 3)), e2 = EXPS.slice(4);
+    var suiteExp = no === 2 ? e2 : e1;
+    var blocComp = no === 1 ? '<h5>Compétences</h5>' + chips(COMP) : '';
+    var blocAutres = no === 1 ? '<h5>Logiciels et centres d\'intérêt</h5>' + chips(AUTRES) : '';
+    var blocExp = '<h5>Expériences professionnelles</h5>' + (m.id === 'frise' ? '<div class="frs">' + items(suiteExp, tient) + '</div>' : items(suiteExp, tient));
+    var blocForm = (!dense || no === 2 || tient) ? '<h5>Formations</h5>' + items(FORMS, tient) : '';
+    var corps;
+    if (m.deux) {
+      var gauche = no === 1 ? blocComp + blocAutres : '';
+      corps = '<div class="pg deux"><div class="cg">' + gauche + '</div><div class="cd">' + (no === 1 ? entete() : '') + '<div class="bd">' + blocExp + blocForm + '</div>' + (dense && !tient && no === 1 ? '<div class="suite">Suite page 2</div>' : '') + '</div></div>';
+    } else {
+      corps = '<div class="pg">' + (no === 1 ? entete() : '') + '<div class="bd">' + blocComp + blocExp + blocForm + (no === 1 ? '' : '') + '</div>' + (dense && !tient && no === 1 ? '<div class="suite">Suite page 2</div>' : '') + '</div>';
+    }
+    return '<div class="page ' + m.classe + (no === 2 ? ' p2' : '') + (tient ? ' serre' : '') + (aere ? ' aere' : '') + '" style="--cv:' + S.couleur + '">' + corps + '</div>';
+  }
+  function deuxPages() { return S.dense && S.mep !== 'tient'; }
+  function pagesHtml() { return page(S.modele, S.dense, 1, S.mep) + (deuxPages() ? page(S.modele, S.dense, 2, S.mep) : ''); }
+  function miniHtml(id, couleur) { var avant = S.couleur; S.couleur = couleur; var h = page(id, false, 1); S.couleur = avant; return h; }
+
+  /* ---------- Les écrans ---------- */
+  var FAMILLES = [
+    ['Colonnes', 'Colonne colorée, Colonne et frise, Colonne foncée et frise, Colonne à vague, Colonne foncée, Colonne claire, Colonne et bandeau, Colonne foncée et rubans, Colonne foncée chronologique, Bandeau vertical'],
+    ['Bandeaux et en-têtes', 'Bandeau entier, Bandeau diagonal, Duo ovale, Ruban diagonal, Bandeaux noirs, Vague marine, Médaillon'],
+    ['Cadres et blocs', 'Cadre de page, Cadre et barre, Rectangles arrondis'],
+    ['Formes et pictogrammes', 'Titres à pictogrammes, Pastille, Triangle du savoir, Diagonales contrastées, Losange vert'],
+    ['Sobres', 'Bandeau pâle, Fond pâle, Épuré, Frise sobre, Chronologique, Éditorial, Éditorial large, Cartes, Grille, Technique, Cartes colorées']
+  ];
+  function vueSimple() {
+    var m = modele(S.modele), rang = POOL.indexOf(m) + 1;
+    var h = '<div class="entete"><span class="rond" aria-hidden="true">▤</span><div><h3>La mise en page</h3><p>Toutes vos informations sont déjà sur le CV. Il ne reste qu&#39;à choisir un modèle.</p></div>' +
+      '<button type="button" class="aide-rond" data-act="info" title="Que font ces boutons ?" aria-label="Que font ces boutons ?" aria-expanded="' + S.info + '" aria-controls="bulle"><span aria-hidden="true">&#128161;</span></button>' +
+      (S.info ? '<div class="bulle" id="bulle" role="region" aria-label="Que font ces boutons ?"><ul class="legende"><li><span class="lg" aria-hidden="true">&#127922;</span> Style rapide : un style complet au hasard.</li>' +
+        '<li><span class="lg" aria-hidden="true">&#128208;</span> Mise en page : fait tenir le CV sur une page, ou remplit l&#39;espace.</li>' +
+        '<li><span class="lg" aria-hidden="true">&#8617;&#65039;</span> Retour : revient en arrière.</li></ul></div>' : '') + '</div>';
+    if (S.premier) { h += '<div class="message"><p><b>Voici un premier modèle, choisi pour vous.</b> Vous pouvez en prendre un autre quand vous voulez.</p><button type="button" class="bt" data-act="fermerMessage">D\'accord</button></div>'; }
+    var a = '<div class="za"><div class="duo">' +
+      '<div class="macro"><button type="button" class="grosbt" data-act="de" title="Style rapide : un style complet au hasard" aria-label="Style rapide : un style complet au hasard"><span class="emo" aria-hidden="true">&#127922;</span></button></div>' +
+      '<div class="macro"><button type="button" class="grosbt" data-act="mep" title="Mise en page : fait tenir le CV sur une page, ou remplit l&#39;espace" aria-label="Mise en page : fait tenir le CV sur une page, ou remplit l&#39;espace"><span class="emo" aria-hidden="true">&#128208;</span></button></div>' +
+      '<div class="macro macro-retour"><button type="button" class="petit" data-act="undo" title="Revenir en arrière" aria-label="Revenir en arrière"' + (S.pile.length ? '' : ' disabled') + '><span aria-hidden="true">&#8617;&#65039;</span></button></div>' +
+      '</div></div>';
+    var lignes = S.mep === 'tient' ? ['Taille du texte : un peu réduite (de 100 % à 88 %).', 'Espaces entre les rubriques : resserrés.', 'Missions : une seule ligne pour les expériences les plus anciennes.', 'Résultat : 1 page au lieu de 2.'] : (S.mep === 'aere' ? ['Espaces entre les expériences : élargis.', 'Taille du texte : inchangée.', 'Résultat : la page est mieux remplie.'] : []);
+    var bilan = S.mep ? '<details class="cartedep" style="margin-top:8px" id="bilanMep"' + (S.bilanOuvert ? ' open' : '') + '><summary>Ce que « Mise en page » a fait</summary><div class="corps"><ul style="padding-left:1.1rem;margin:0">' + lignes.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul><div style="margin-top:.4rem"><i>Exemple de la maquette : l&#39;application affiche le compte rendu réel de ce qui a été changé.</i></div></div></details>' : '';
+    var alerte = (S.dense && S.mep !== 'tient') ? '<div class="alerte"><b>Beaucoup d\'informations.</b> Touchez « Mise en page » pour faire tenir le CV sur une page.</div>' : '';
+    var b = '<div class="zb"><div class="apercu"><div class="pages">' + pagesHtml() + '</div></div>' +
+      '<div class="info-pages">' + (deuxPages() ? 'Votre CV fait 2 pages' : 'Votre CV tient sur 1 page') + '</div>' + alerte + bilan +
+      '<div class="rangee" style="margin-bottom:10px"><button type="button" class="bt gris" data-act="grand">Voir en grand</button></div></div>';
+    var c = '<div class="zc"><div class="carte"><h4>Votre modèle : ' + esc(m.nom) + '</h4><div class="aide">' + (m.pool ? 'Modèle ' + rang + ' sur ' + POOL.length + ' de cet exemple. Faites glisser pour voir les autres.' : 'Page simple, sans décor. Faites glisser pour voir les autres.') + '</div>' +
+      '<div class="defile" role="listbox" aria-label="Modèles de CV">' + MODELES.map(function (x) {
+        return '<button type="button" class="vig' + (x.id === S.modele ? ' on' : '') + '" role="option" aria-selected="' + (x.id === S.modele) + '" data-modele="' + x.id + '"><div class="mini" aria-hidden="true">' + miniHtml(x.id, S.couleur) + '</div><span><i class="coche">✓ </i>' + esc(x.nom) + '</span></button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="bt gris large" data-act="tous" aria-expanded="' + S.tous + '">' + (S.tous ? 'Masquer les autres modèles' : 'Voir tous les modèles') + '</button>' +
+      (S.tous ? '<div class="famille"><i>Dans l\'application, ici : une quarantaine de modèles à toucher, rangés par familles (aperçu de la liste).</i>' + FAMILLES.map(function (f) { return '<b>' + esc(f[0]) + '</b>' + esc(f[1]); }).join('') + '</div>' : '') +
+      '</div></div>';
+    var d = '<div class="zd"><div class="carte"><h4>Couleur</h4><div class="pastilles">' + COULEURS.map(function (c) {
+      return '<button type="button" class="sw' + (c === S.couleur ? ' on' : '') + '" style="background:' + c + '" data-couleur="' + c + '" aria-label="Couleur ' + c + '" aria-pressed="' + (c === S.couleur) + '"></button>';
+    }).join('') + '<label class="autre">Autre couleur <input type="color" id="autreCouleur" value="' + S.couleur + '"></label></div></div></div>';
+    var e = '<div class="ze"><div class="rangee"><button type="button" class="bt" data-act="options">Plus d\'options</button><button type="button" class="bt plein" data-act="valider">Valider le CV</button></div></div>';
+    return h + '<div class="zone">' + a + b + c + d + e + '</div>';
+  }
+  var CARTES = [
+    ['Modèle et couleurs', 'Le même choix que sur l\'écran simple, avec « Voir tous les modèles » (une quarantaine) et le style rapide.', false],
+    ['Mise en page', 'Fait tenir sur une page, ou remplit l\'espace. Taille du texte, marges, niveau de détail.', false],
+    ['Allure : Standard, Sobre, Créatif', 'Les trois allures et leurs réglages d\'en-tête, de colonnes, de titres.', false],
+    ['Rubriques à afficher ou masquer', 'Choisir quelles rubriques figurent sur le CV et dans quel ordre.', false],
+    ['Vos expériences et leurs missions', 'Nombre de missions affichées, format des expériences.', false],
+    ['Formations', 'Complètes ou optimisées, avec ou sans missions.', false],
+    ['Régler le style du texte du CV', 'Polices, soulignements, italiques, puces.', false],
+    ['Retirer ou corriger des éléments', 'Enlever une ligne, reformuler un intitulé.', false],
+    ['Ajouter les compétences attendues', 'Compléter avec les compétences demandées par l\'offre.', false],
+    ['Ajouter des missions complémentaires', 'Ajouter des missions à une expérience.', false]
+  ];
+  function vueOptions() {
+    var h = '<div class="entete"><button type="button" class="rond" data-act="simple" aria-label="Revenir au choix simple" style="cursor:pointer">‹</button><div><h3>Plus d\'options</h3><p>Toutes les cartes actuelles de « La mise en page », inchangées.</p></div></div>';
+    h += '<button type="button" class="bt large" data-act="simple" style="margin-bottom:10px">Revenir au choix simple des modèles</button>';
+    h += '<div class="titre-groupe">Mise en page</div>';
+    CARTES.slice(0, 7).forEach(function (c) { h += '<details class="cartedep"><summary>' + esc(c[0]) + ' <span class="etiq">existe déjà</span></summary><div class="corps">' + esc(c[1]) + ' <i>(contenu actuel de la carte, non redessiné ici)</i></div></details>'; });
+    h += '<div class="titre-groupe">Contenu du CV</div>';
+    CARTES.slice(7).forEach(function (c) { h += '<details class="cartedep"><summary>' + esc(c[0]) + ' <span class="etiq">existe déjà</span></summary><div class="corps">' + esc(c[1]) + ' <i>(contenu actuel, non redessiné ici)</i></div></details>'; });
+    h += '<div class="rangee" style="margin-top:10px"><button type="button" class="bt plein" data-act="valider">Valider le CV</button></div>';
+    return h;
+  }
+  function rendre() {
+    var e = $('ecran'), haut = e.scrollTop;
+    e.innerHTML = S.vue === 'simple' ? vueSimple() : vueOptions();
+    e.scrollTop = haut;
+    $('frame').classList.toggle('large', S.large);
+    $('frame').setAttribute('data-theme', S.sombre ? 'sombre' : 'clair');
+    $('btDense').classList.toggle('on', S.dense); $('btLarge').classList.toggle('on', S.large); $('btSombre').classList.toggle('on', S.sombre);
+    $('histo').innerHTML = S.histo.length ? S.histo.map(function (x) { return '<div class="mini" aria-hidden="true"><span style="display:block">' + miniHtml(x[0], x[1]) + '</span><small>' + esc(modele(x[0]).nom) + '</small></div>'; }).join('') : '<small style="color:#52607a">Aucune pour l\'instant</small>';
+  }
+  function tirer(sansRepeter) {
+    var autres = POOL.filter(function (m) { return m.id !== S.modele; });
+    var m = autres[Math.floor(Math.random() * autres.length)];
+    var cs = COULEURS.filter(function (c) { return c !== S.couleur; });
+    S.modele = m.id; S.couleur = cs[Math.floor(Math.random() * cs.length)];
+  }
+  function toast(t) { var x = $('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { x.classList.remove('on'); }, 3200); }
+
+  /* ---------- Les clics ---------- */
+  $('ecran').addEventListener('click', function (ev) {
+    if (S.info && !ev.target.closest('.bulle') && !ev.target.closest('[data-act="info"]')) { S.info = false; rendre(); }
+    var b = ev.target.closest('button'); if (!b) { return; }
+    if (b.getAttribute('data-modele')) { S.modele = b.getAttribute('data-modele'); S.premier = false; S.mep = null; S.msg = ''; rendre(); return; }
+    if (b.getAttribute('data-couleur')) { S.couleur = b.getAttribute('data-couleur'); rendre(); return; }
+    var a = b.getAttribute('data-act');
+    if (a === 'de') { S.pile.push({ modele: S.modele, couleur: S.couleur, mep: S.mep, msg: S.msg }); tirer(); S.mep = null; S.msg = ''; S.premier = false; rendre(); }
+    else if (a === 'mep') {
+      S.pile.push({ modele: S.modele, couleur: S.couleur, mep: S.mep, msg: S.msg });
+      if (S.dense) { S.mep = 'tient'; S.msg = 'le texte est un peu plus petit et les espaces resserrés : tout tient sur 1 page.'; }
+      else { S.mep = 'aere'; S.msg = 'les espaces sont un peu élargis pour mieux remplir la page.'; }
+      S.bilanOuvert = false; rendre();
+    }
+    else if (a === 'undo') { var x = S.pile.pop(); if (x) { S.modele = x.modele; S.couleur = x.couleur; S.mep = x.mep; S.msg = x.msg; } rendre(); }
+    else if (a === 'info') { S.info = !S.info; rendre(); }
+    else if (a === 'tous') { S.tous = !S.tous; rendre(); }
+    else if (a === 'options') { S.vue = 'options'; $('ecran').scrollTop = 0; rendre(); }
+    else if (a === 'simple') { S.vue = 'simple'; $('ecran').scrollTop = 0; rendre(); }
+    else if (a === 'fermerMessage') { S.premier = false; rendre(); }
+    else if (a === 'grand') { $('grandPages').innerHTML = pagesHtml(); $('grand').classList.add('ouvert'); }
+    else if (a === 'valider') { toast('Dans l\'application, le CV serait validé ici et les boutons d\'export s\'ouvriraient.'); }
+  });
+  $('ecran').addEventListener('input', function (ev) { if (ev.target.id === 'autreCouleur') { S.couleur = ev.target.value; var e = $('ecran'), h = e.scrollTop; rendre(); e.scrollTop = h; } });
+  $('ecran').addEventListener('toggle', function (ev) { if (ev.target.id === 'bilanMep') { S.bilanOuvert = ev.target.open; } }, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.info) { S.info = false; rendre(); } });
+  $('btFermerGrand').addEventListener('click', function () { $('grand').classList.remove('ouvert'); });
+  $('btSimuler').addEventListener('click', function () { S.vue = 'simple'; tirer(); S.mep = null; S.msg = ''; S.premier = true; S.histo.unshift([S.modele, S.couleur]); S.histo = S.histo.slice(0, 5); $('ecran').scrollTop = 0; rendre(); });
+  $('btDense').addEventListener('click', function () { S.dense = !S.dense; S.mep = null; S.msg = ''; rendre(); });
+  $('btLarge').addEventListener('click', function () { S.large = !S.large; rendre(); });
+  $('btSombre').addEventListener('click', function () { S.sombre = !S.sombre; rendre(); });
+  $('btFermerRegl').addEventListener('click', function () { $('regl').style.display = 'none'; $('btRouvrir').style.display = 'inline-block'; });
+  $('btRouvrir').addEventListener('click', function () { $('regl').style.display = 'block'; $('btRouvrir').style.display = 'none'; });
+  rendre();
+})();
+</script>
+</body>
+</html>

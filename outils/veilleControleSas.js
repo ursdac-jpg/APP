@@ -12,6 +12,9 @@
 const fs = require('fs');
 const path = require('path');
 const controle = require('./veilleControle.js');
+const annuaire = require('./veilleAnnuaire.js');
+const territoire = require('./veilleTerritoire.js');
+const logique = require('../modules/mon-territoire/logique.js');
 
 const DOSSIER = ['outils', 'controles'];
 const MAX_CARTES = 1000;   // contrôle d'un sas : par paquets
@@ -68,17 +71,25 @@ async function lireRepertoire(siret, appeler, reglages) {
   } catch (e) { return { etat: 'sans-reponse', url: url }; }
 }
 
+// Les adresses https écrites dans la colonne « source » d'une fiche (au plus 3) : pages où le numéro a été relevé. Ni l'annuaire officiel (interrogé à part), ni les répertoires de données.
+const RE_SOURCE_INUTILE = /service-public\.gouv\.fr|api-lannuaire|data\.gouv\.fr|annuaire-entreprises|recherche-entreprises|pagesjaunes|google\.|facebook\./i;
+function sourcesDe(v) {
+  const brut = String((v && v.source) || '').match(/https:\/\/[^\s;,)"'«»]+/g) || [];
+  return brut.filter(function (u, i) { return brut.indexOf(u) === i && !RE_SOURCE_INUTILE.test(u); }).slice(0, 3);
+}
+function avecSources(tache, v) { const s = sourcesDe(v); if (s.length) { tache.sources = s; } return tache; }
+
 function adresseHttps(v) { const s = String(v || '').trim(); return /^https:\/\/\S+$/.test(s) ? s : ''; }
 
 // Les adresses et les numéros à vérifier d'une carte (ligne rendue par depot.listerSas(fichier) ou depot.listerTerritoire(fichier)).
 function tachesDeCarte(l, fichier) {
   const v = l.valeurs || {}, f = fichier || 'employeurs';
   if (f === 'offres') { return { id: l.id, nom: v.employeur || v.nom || l.nom || '', commune: '', site: adresseHttps(v.page), recrutement: '', numeros: [] }; }
-  if (f === 'lieux') { return { id: l.id, nom: v.nom || l.nom || '', commune: v.commune || '', site: adresseHttps(v.site), recrutement: '', numeros: String(v.telephone || '').trim() ? [String(v.telephone).trim()] : [] }; }
+  if (f === 'lieux') { return avecSources({ id: l.id, nom: v.nom || l.nom || '', commune: v.commune || '', site: adresseHttps(v.site), recrutement: '', numeros: String(v.telephone || '').trim() ? [String(v.telephone).trim()] : [] }, v); }
   const etabs = l.etabs || [], numeros = [];
   if (String(v.telephone || '').trim()) { numeros.push(String(v.telephone).trim()); }
   etabs.forEach(function (e) { if (e.telephone && numeros.indexOf(e.telephone) === -1) { numeros.push(e.telephone); } });
-  return { id: l.id, nom: v.nom || l.nom || '', commune: etabs.length ? etabs[0].commune : '', site: adresseHttps(v.site), recrutement: adresseHttps(v.recrutement), numeros: numeros, siret: petitEmployeur(v) ? siretDe(v) : '' };
+  return avecSources({ id: l.id, nom: v.nom || l.nom || '', commune: etabs.length ? etabs[0].commune : '', site: adresseHttps(v.site), recrutement: adresseHttps(v.recrutement), numeros: numeros, siret: petitEmployeur(v) ? siretDe(v) : '' }, v);
 }
 
 // Le verdict d'une carte, avec son motif. Jamais une décision : un indice pour trier.
@@ -140,13 +151,22 @@ function creerControleSas(racine, depot, options) {
     return cache.get(url);
   }
 
-  async function controlerCartes(cartes, esp) {
+  // Codes INSEE des communes (fichiers communes-24.txt, communes-87.txt...) : pour interroger l'annuaire officiel. Vide si les fichiers manquent : le contrôle se passe alors de l'annuaire.
+  function codesCommunes() {
+    try { return territoire.contexteDepuis(racine, String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 10)).communesCodes || {}; } catch (e) { return {}; }
+  }
+
+  async function controlerCartes(cartes, esp, fichier) {
+    // Structures seulement (l'annuaire officiel de l'administration ne connaît pas les employeurs) : un numéro non retrouvé sur les pages est cherché dans l'annuaire de la commune.
+    const codes = fichier === 'lieux' ? codesCommunes() : {}, cacheAnnuaire = new Map();
+    const cachePlus = new Map();
     const cache = new Map(), date = String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 16).replace('T', ' ');
     let suivant = 0;
     async function travailleur() {
       while (suivant < cartes.length) {
         const c = cartes[suivant++];
         const sortie = { date: date, nom: c.nom || '' };
+        let siteLu = null;
         const numerosTrouves = {};
         c.numeros.forEach(function (n) { numerosTrouves[n] = false; });
         if (c.siret) {
@@ -156,6 +176,7 @@ function creerControleSas(racine, depot, options) {
         else if (!c.site) { sortie.site = { url: '', etat: 'absente', detail: 'La carte n\'a pas de site : cherchez-le avec « Chercher le site sur le web ».' }; }
         else {
           const s = await lireUneFois(c.site, cache), p = controle.preuvesDePage(s.page, c);
+          siteLu = s;
           sortie.site = { url: c.site, etat: s.etat, detail: s.detail, finale: s.finale || '', pagesContact: s.pagesContact || [], recrutementTrouve: s.recrutementTrouve || [] };
           if (p) { Object.assign(sortie.site, { titre: p.titre, nomTitre: p.nomTitre, nomPage: p.nomPage, communeTrouvee: p.communeTrouvee }); p.numeros.forEach(function (x) { if (x.trouve) { numerosTrouves[x.numero] = true; } }); }
         }
@@ -164,7 +185,35 @@ function creerControleSas(racine, depot, options) {
           sortie.recrutement = { url: c.recrutement, etat: s.etat, detail: s.detail, finale: s.finale || '' };
           if (p) { Object.assign(sortie.recrutement, { titre: p.titre, nomTitre: p.nomTitre, nomPage: p.nomPage }); p.numeros.forEach(function (x) { if (x.trouve) { numerosTrouves[x.numero] = true; } }); }
         }
-        sortie.numeros = c.numeros.map(function (n) { return { numero: n, trouve: !!numerosTrouves[n] }; });
+        const annuaires = {};
+        const codeInsee = c.commune ? codes[logique.mtNormaliser(c.commune)] : '';
+        const manquants = c.numeros.filter(function (n) { return !numerosTrouves[n]; });
+        if (codeInsee && manquants.length) {
+          if (!cacheAnnuaire.has(codeInsee)) { cacheAnnuaire.set(codeInsee, annuaire.lireCommune(codeInsee, { fetch: opt.fetch })); }
+          const fiches = await cacheAnnuaire.get(codeInsee);
+          if (fiches) { annuaire.preuveAnnuaire({ nom: c.nom, commune: c.commune }, manquants, fiches).forEach(function (p, i) { if (p) { annuaires[manquants[i]] = p; if (p.force === 'nom') { numerosTrouves[manquants[i]] = true; } } }); }
+        }
+        // Relecture élargie (consigne 749) : pour un numéro encore non retrouvé, les adresses écrites dans la source de la fiche (la page doit porter le nom de la fiche),
+        // puis quatre autres pages au plus du même site (agences, magasins, mentions légales...). Une page de plus n'est lue qu'une fois, même pour plusieurs fiches.
+        const pagesDePlus = {};
+        async function pageDePlus(u) {
+          if (!cachePlus.has(u)) { cachePlus.set(u, controle.lireUnePageDePlus(u, { fetch: opt.fetch, resoudre: opt.resoudre })); }
+          return cachePlus.get(u);
+        }
+        function aCompleter() { return c.numeros.some(function (n) { return !numerosTrouves[n]; }); }
+        if (aCompleter()) {
+          for (const u of (c.sources || [])) {
+            if (!aCompleter()) { break; }
+            const q = await pageDePlus(u), p = q && controle.preuvesDePage(q.page, c);
+            if (p && (p.nomTitre || p.nomPage)) { p.numeros.forEach(function (x) { if (x.trouve && !numerosTrouves[x.numero]) { numerosTrouves[x.numero] = true; pagesDePlus[x.numero] = { url: q.url, genre: 'source' }; } }); }
+          }
+          for (const u of ((siteLu && siteLu.etat === 'repond' && siteLu.complement) || [])) {
+            if (!aCompleter()) { break; }
+            const q = await pageDePlus(u), p = q && controle.preuvesDePage(q.page, c);
+            if (p) { p.numeros.forEach(function (x) { if (x.trouve && !numerosTrouves[x.numero]) { numerosTrouves[x.numero] = true; pagesDePlus[x.numero] = { url: q.url, genre: 'site' }; } }); }
+          }
+        }
+        sortie.numeros = c.numeros.map(function (n) { const x = { numero: n, trouve: !!numerosTrouves[n] }; if (annuaires[n]) { x.annuaire = annuaires[n]; } if (pagesDePlus[n]) { x.pageDePlus = pagesDePlus[n]; } return x; });
         const vd = verdictDe(sortie); sortie.verdict = vd.verdict; sortie.motif = vd.motif;
         const avant = resume(esp.resultats[c.id]); if (avant) { sortie.avant = avant; }
         esp.resultats[c.id] = sortie;
@@ -194,7 +243,7 @@ function creerControleSas(racine, depot, options) {
     if (!lignes.length) { return { ok: false, erreur: 'Aucune carte ne correspond.' }; }
     const cartes = lignes.map(function (l) { return tachesDeCarte(l, fichier); }), esp = espace(genre, fichier);
     travail = { enCours: true, cle: cleDe(genre, fichier), fait: 0, total: cartes.length, debut: new Date().toISOString().slice(0, 16).replace('T', ' '), erreur: '' };
-    controlerCartes(cartes, esp).then(function () { travail.enCours = false; ecrireFichier(esp); suiteMensuelle(); }, function (e) { travail.enCours = false; travail.erreur = 'Le contrôle s\'est arrêté : ' + (e && e.message); ecrireFichier(esp); mensuel.enCours = false; mensuel.erreur = travail.erreur; });
+    controlerCartes(cartes, esp, fichier).then(function () { travail.enCours = false; ecrireFichier(esp); suiteMensuelle(); }, function (e) { travail.enCours = false; travail.erreur = 'Le contrôle s\'est arrêté : ' + (e && e.message); ecrireFichier(esp); mensuel.enCours = false; mensuel.erreur = travail.erreur; });
     return { ok: true, total: cartes.length };
   }
 

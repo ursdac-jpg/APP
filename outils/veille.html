@@ -7845,6 +7845,8 @@
       <option value="sansdate">Jamais vérifiées</option>
       <option value="releves" id="terrOptionReleves" style="display:none">Magasins relevés à valider</option>
       <option value="ctlnon" id="terrOptionCtl" style="display:none">Contrôle : pas tout retrouvé</option>
+      <option value="numprouves" id="terrOptionNumP" style="display:none">Numéros : tous prouvés par le contrôle</option>
+      <option value="nummain" id="terrOptionNumM" style="display:none">Numéros : à regarder à la main</option>
       <option value="lot" id="terrOptionLot" style="display:none">Le lot du jour</option>
       <option value="inacc">Inaccessibles pour l'instant</option>
       <option value="aujourdhui">Vérifiées aujourd’hui</option>
@@ -8681,6 +8683,8 @@
       if (filtre === 'inacc') { return !!l.attente; }
       if (filtre === 'lot') { return !!(terr.lot && terr.lot[terr.fichier] && terr.lot[terr.fichier][l.id]); }
       if (filtre === 'ctlnon') { var gv = regCtlVerdictDe(l); return gv === 'partiel' || gv === 'chercher' || gv === 'ouvrir'; }
+      if (filtre === 'numprouves') { var np = regCtlNumeros(l); return !!np && np.amain === 0; }
+      if (filtre === 'nummain') { var nm = regCtlNumeros(l); return !!nm && nm.amain > 0; }
       if (filtre === 'attente') { return !!terr.enAttente[l.id]; }
       if (filtre === 'derniers') { return !!l.modifieLe; }
       if (filtre === 'petites') { return sasPetite(l.valeurs); }
@@ -8775,6 +8779,9 @@
     var bvr = $d('terrVoirReleves'); if (bvr) { bvr.onclick = function () { $d('terrFiltre').value = 'releves'; $d('terrRecherche').value = ''; terrRendre(); }; }
     $d('terrOptionLot').style.display = terr.lot ? '' : 'none'; if (!terr.lot && $d('terrFiltre').value === 'lot') { $d('terrFiltre').value = 'tout'; }
     var oc = $d('terrOptionCtl'); oc.style.display = d.controleRegistre ? '' : 'none'; oc.disabled = !d.controleRegistre; if (!d.controleRegistre && $d('terrFiltre').value === 'ctlnon') { $d('terrFiltre').value = 'tout'; }
+    // Les deux piles de numéros (consigne 749) : seulement avec un contrôle de registre ET un registre qui a des numéros (jamais les pages d'offres).
+    var aNum = !!d.controleRegistre && terr.fichier !== 'offres';
+    ['terrOptionNumP', 'terrOptionNumM'].forEach(function (id) { var o = $d(id); o.style.display = aNum ? '' : 'none'; o.disabled = !aNum; if (!aNum && $d('terrFiltre').value === o.value) { $d('terrFiltre').value = 'tout'; } });
     $d('terrImporter').style.display = offres ? 'none' : ''; $d('terrSasOuvrir').style.display = offres ? 'none' : '';
   }
   function terrCharger() {
@@ -9154,19 +9161,39 @@
     } finally { ctlCtx = null; }
   }
   function regCtlVerdictDe(l) { ctlCtx = { res: regCtl.res }; try { return sasCtlVerdict(l); } finally { ctlCtx = null; } }
+  // Les numéros d'une fiche au dernier contrôle : { prouves, amain, raison }. « Prouvé » = écrit sur une page, dans l'annuaire officiel ou vérifié à la main par vous ;
+  // « à la main » = pas retrouvé ; raison : fermé (le site refuse les robots ou ne répond pas), sanssite (pas de site, ou site disparu), absent (le site a été lu, le numéro n'y est pas).
+  function regCtlNumeros(l) {
+    ctlCtx = { res: regCtl.res };
+    try {
+      var r = sasCtlDe(l); if (!r || r.perime || !r.numeros || !r.numeros.length) { return null; }
+      var p = 0; r.numeros.forEach(function (n) { if (n.trouve) { p++; } });
+      var raison = (r.motif === 'refuse' || r.motif === 'sans-reponse') ? 'ferme' : ((r.motif === 'sans-site' || r.motif === 'introuvable') ? 'sanssite' : 'absent');
+      return { prouves: p, amain: r.numeros.length - p, raison: raison };
+    } finally { ctlCtx = null; }
+  }
+  // La phrase des deux piles, pour le registre affiché (vide sans numéro contrôlé).
+  function regCtlNumerosTexte() {
+    var d = terr.donnees, pr = 0, am = 0, fiches = 0, g = { ferme: 0, sanssite: 0, absent: 0 };
+    if (!d || terr.fichier === 'offres') { return ''; }
+    d.lignes.forEach(function (l) { var n = regCtlNumeros(l); if (!n) { return; } pr += n.prouves; am += n.amain; if (n.amain) { fiches++; g[n.raison] += n.amain; } });
+    if (!pr && !am) { return ''; }
+    return 'Numéros : ' + pr + ' prouvé' + (pr > 1 ? 's' : '') + ' par le contrôle (écrits sur une page, dans l’annuaire officiel ou vérifiés par vous), ' + am + ' à regarder à la main sur ' + fiches + ' fiche' + (fiches > 1 ? 's' : '')
+      + (am ? ' (' + g.ferme + ' : le site refuse les robots ou ne répond pas ; ' + g.sanssite + ' : pas de site ; ' + g.absent + ' : site lu, numéro absent)' : '') + '. Les filtres « Numéros » séparent les deux piles. Le contrôle ne prouve ni que le numéro sonne, ni que c’est le bon établissement : le « C’est bon » reste le vôtre.';
+  }
   function regCtlAppliquer(r) { regCtl.res = r.resultats || {}; regCtl.enCours = !!r.enCours; regCtl.fait = r.fait || 0; regCtl.total = r.total || 0; regCtl.erreur = r.erreur || ''; }
   function regCtlTexte() {
     var n = Object.keys(regCtl.res).length;
     if (regCtl.enCours) { return 'Contrôle en cours : ' + regCtl.fait + ' fiche' + (regCtl.fait > 1 ? 's' : '') + ' sur ' + regCtl.total + '. Vous pouvez continuer à travailler : le résultat s’affiche à la fin.'; }
     if (regCtl.erreur) { return regCtl.erreur; }
-    return n ? n + ' fiche' + (n > 1 ? 's' : '') + ' déjà contrôlée' + (n > 1 ? 's' : '') + ' (le dernier contrôle est gardé sur ce poste ; le prochain montrera ce qui a changé).' : '';
+    return n ? n + ' fiche' + (n > 1 ? 's' : '') + ' déjà contrôlée' + (n > 1 ? 's' : '') + ' (le dernier contrôle est gardé sur ce poste ; le prochain montrera ce qui a changé).' + (regCtlNumerosTexte() ? ' ' + regCtlNumerosTexte() : '') : '';
   }
   function regCtlResume() {
     var d = terr.donnees, g = { complet: 0, partiel: 0, chercher: 0, ouvrir: 0 }, pire = 0;
     d.lignes.forEach(function (l) { var r = regCtl.res[l.id]; if (!r) { return; } var v = regCtlVerdictDe(l); if (g[v] !== undefined) { g[v]++; } if (r.avant && r.avant.verdict === 'complet' && r.verdict !== 'complet') { pire++; } });
     var total = g.complet + g.partiel + g.chercher + g.ouvrir;
     if (!total) { return ''; }
-    return '<strong>Dernier contrôle :</strong> ' + total + ' fiche' + (total > 1 ? 's' : '') + ' : ' + g.complet + ' tout retrouvée' + (g.complet > 1 ? 's' : '') + ', ' + g.partiel + ' à compléter, ' + g.chercher + ' à chercher, ' + g.ouvrir + ' à ouvrir à la main' + (pire ? ' ; <strong>' + pire + ' fiche' + (pire > 1 ? 's' : '') + ' qui étai' + (pire > 1 ? 'ent' : 't') + ' tout retrouvée' + (pire > 1 ? 's' : '') + ' ne le sont plus</strong> (filtre « Contrôle : pas tout retrouvé »)' : '') + '. Le contrôle ne valide rien : « Valider » reste votre geste.';
+    return '<strong>Dernier contrôle :</strong> ' + total + ' fiche' + (total > 1 ? 's' : '') + ' : ' + g.complet + ' tout retrouvée' + (g.complet > 1 ? 's' : '') + ', ' + g.partiel + ' à compléter, ' + g.chercher + ' à chercher, ' + g.ouvrir + ' à ouvrir à la main' + (pire ? ' ; <strong>' + pire + ' fiche' + (pire > 1 ? 's' : '') + ' qui étai' + (pire > 1 ? 'ent' : 't') + ' tout retrouvée' + (pire > 1 ? 's' : '') + ' ne le sont plus</strong> (filtre « Contrôle : pas tout retrouvé »)' : '') + '. Le contrôle ne valide rien : « Valider » reste votre geste.' + (regCtlNumerosTexte() ? '<br>' + esc(regCtlNumerosTexte()) : '');
   }
   function regCtlSuivre() {
     if (regCtl.minuteur) { return; }
@@ -9296,9 +9323,17 @@
     }
     return h + (quoi === 'site' ? '<div class="mini" style="color:var(--text-muted)">Contrôlé le ' + esc(dateFr(r.date)) + '. Ce contrôle ne valide rien : le « C\'est bon » reste le vôtre.</div>' : '');
   }
+  // Le lien vers la fiche de l'annuaire officiel (adresse déjà contrôlée par le serveur : https, lannuaire.service-public.gouv.fr).
+  function sasCtlLienAnnuaire(a) {
+    return a && /^https:\/\/lannuaire\.service-public\.gouv\.fr\//.test(a.url || '') ? ' (<a href="' + escAttrWeb(a.url) + '" target="_blank" rel="noopener noreferrer">ouvrir la fiche</a>)' : '';
+  }
+  // Le lien vers la page où le numéro a été lu (adresse https écrite par le serveur après lecture, jamais saisie dans la fenêtre).
+  function sasCtlLienPage(u) {
+    return /^https:\/\/\S+$/.test(u || '') ? ' (<a href="' + escAttrWeb(u) + '" target="_blank" rel="noopener noreferrer">ouvrir la page</a>)' : '';
+  }
   function sasCtlPreuvesTel(l) {
     var r = sasCtlDe(l); if (!r || r.perime || !r.numeros || !r.numeros.length) { return ''; }
-    return r.numeros.map(function (n) { return n.verifieMain ? '<div class="mini bon">&#10003; Le numéro ' + esc(n.numero) + ' a été vérifié à la main' + (n.verifieMain ? ' le ' + esc(dateFr(String(n.verifieMain).slice(0, 10))) : '') + '.</div>' : n.trouve ? '<div class="mini bon">&#10003; Le numéro ' + esc(n.numero) + ' est écrit sur la page du site, de contact ou de recrutement.</div>' : '<div class="mini vieux">&#9888; Le numéro ' + esc(n.numero) + ' n’est pas retrouvé sur les pages lues : à vérifier à la main (le contrôle n’a donc PAS confirmé ce numéro).</div>'; }).join('');
+    return r.numeros.map(function (n) { return n.verifieMain ? '<div class="mini bon">&#10003; Le numéro ' + esc(n.numero) + ' a été vérifié à la main' + (n.verifieMain ? ' le ' + esc(dateFr(String(n.verifieMain).slice(0, 10))) : '') + '.</div>' : n.trouve ? (n.annuaire ? '<div class="mini bon">&#10003; Le numéro ' + esc(n.numero) + ' est dans l’annuaire officiel de l’administration, sous le nom « ' + esc(n.annuaire.nom) + ' »' + sasCtlLienAnnuaire(n.annuaire) + '.</div>' : (n.pageDePlus ? '<div class="mini bon">&#10003; Le numéro ' + esc(n.numero) + ' est écrit sur ' + (n.pageDePlus.genre === 'source' ? 'la page citée comme source de la fiche' : 'une autre page du site') + sasCtlLienPage(n.pageDePlus.url) + '.</div>' : '<div class="mini bon">&#10003; Le numéro ' + esc(n.numero) + ' est écrit sur la page du site, de contact ou de recrutement.</div>')) : '<div class="mini vieux">&#9888; Le numéro ' + esc(n.numero) + ' n’est pas retrouvé sur les pages lues : à vérifier à la main (le contrôle n’a donc PAS confirmé ce numéro).' + (n.annuaire ? ' Le même numéro est dans l’annuaire officiel sous un autre nom (« ' + esc(n.annuaire.nom) + ' »)' + sasCtlLienAnnuaire(n.annuaire) + ' : à confirmer.' : '') + '</div>'; }).join('');
   }
   // Sites partagés : une adresse utilisée par plusieurs cartes n'est ouverte qu'une fois par le contrôle ; ici on le dit et on propose de voir ou de noter les autres cartes.
   function sasSitesPartages() {

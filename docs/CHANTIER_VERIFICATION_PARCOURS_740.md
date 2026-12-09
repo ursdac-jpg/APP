@@ -15,11 +15,17 @@ Vérification très précise et très rigoureuse de tous les parcours : incohér
 ## Point 1 : corrigé et en ligne le 08/12/2026 (envoi GitHub a831c174)
 Le « Retour » de « Créer un nouveau CV », plus grave que noté (boucle sans fin entre « Vos informations » et « Vos documents »). Règle dans `js/app.js` : un saut par la barre est un aller-retour (une fois), et un « Retour » ou la flèche du navigateur n’écrivent jamais « d’où l’on vient » (`_capturerOrigineAvantSautBarre`, `retourVers`, `naviguerVers`). « Le complément de votre CV » suit le « Retour » de « Vos documents ».
 
+## Pause du 09/12/2026 : où reprendre (effort bas)
+- Points 1 à 5 faits. Recette rejouée sur le code final : 88/88, 0 écart (rapport non enregistré, c’est voulu).
+- Point 6 joué : 214 réussis, 11 avec un contrôle en échec, 1 trop long (`enteteDecale`, plus de 2 400 s). Les 11 échouent pareil sur la version d’avant (b1ce36a7) : contrôles en retard sur des changements voulus, aucun défaut de l’application.
+- Les 11 contrôles sont mis à jour dans `scripts/parcours/parcours_smoke.js`, **pas encore rejoués ni enregistrés**. Reste : `node scripts/parcours/lancerParLots.js <sortie.json> creerRecit,hauteVienne,monTerritoire,texteDeuxTonsColonne,unCvMetiersRetour,unCvMetiersRetravail,prepLECollage,regardRecruteurCollage,intitules,rondBoutons,digestChangements 3 400 1280`, puis `enteteDecale` seul (1 travailleur, délai 3600), `npm test`, enregistrer.
+- Ensuite : noter une leçon (contrôle non mis à jour dans le même passage que l’écran modifié), puis envoyer sur GitHub (les corrections de l’application sont déjà en ligne, envoi 251d817b).
+
 ## Reste à faire, dans cet ordre
 2. **Fait le 08/12/2026** (choix de Denis, option 1) : on garde les deux règles de « Retour » après un clic dans la barre (« Créer un nouveau CV » : là d’où l’on vient ; ailleurs : l’étape d’avant). Seul « Votre objectif » est aligné. Ne pas reproposer.
-3. **Essai à l’écran** de « Ce qui compte pour moi » : refaire le papier doit afficher « Nouvelle demande » (code posé, pas encore vu avec un vrai papier). Voir aussi les trois autres blocs « Nouvelle demande » à l’écran.
+3. **Fait le 08/12/2026** : les quatre blocs « Nouvelle demande » (papier de « Ce qui compte pour moi », « Mon plan », lecture et interprétation d’« Explorer les métiers ») vus à 1280 et 375 px avec des réponses simulées ; « Garder ma réponse actuelle » revient au résultat. Rien à corriger.
 4. **Rejouer** la recette (clair et sombre) et le balayage après les corrections.
-5. **À regarder, mineur** : le balayage signale des pastilles « Préparer » / « Déposer » sans suite dans « Reprendre mon CV » (voies 1 à 3) et un retour à « Vos expériences » dans la découverte par le récit (identique avant la correction du point 1) ; version rapide et « Reformuler », cliquer « Réponse » affiche la page avec « Assistant » allumé ; « Orientation : comparer », « Reprendre : récit », « Boîte à outils » n’ont eu aucune étape balayée ; Bien utiliser l’IA, CV sans assistant hors « Reprendre », Candidature express et Candidater n’ont pas de parcours de protocole : à essayer à la main.
+5. **Fait le 08/12/2026.** Corrigés : « Réponse » allumée quand la réponse est gardée (reprise, version rapide) ; « Mes modèles à compléter », « Continuer » sans modèle choisi fait défiler jusqu’au message. Sans défaut : pastilles « Préparer » / « Déposer » de la reprise (la page « Reprendre votre CV » propose les trois chemins) ; « Rédiger mon CV » du récit mène au premier écran de son étape ; comparer, récit et boîte à outils se jouent avec 0 écart ; Bien utiliser l’IA, Candidater et Candidature express parcourus à l’aller et au retour sans boucle ni erreur (Candidater : seulement jusqu’au premier choix). CV à la main : couvert par le parcours « creerAlaMain ».
 6. Jamais joués ce jour : les 226 essais de `scripts/parcours/lancerParLots.js` (3 travailleurs, délai 2400).
 
 ## Comment garder la même rigueur

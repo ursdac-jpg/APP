@@ -130,6 +130,29 @@ function liensContact(html, base) {
   return sortie;
 }
 
+// Pages d'un même site qui publient souvent un numéro sans s'appeler « contact » (agences, magasins, mentions légales, adresses et contacts...). Au plus 4, même nom d'hôte, https seulement.
+// Elles ne sont lues que pour un numéro NON retrouvé sur les autres pages (consigne 749) : jamais pour toutes les cartes.
+const RE_PAGE_COORDONNEES = /contact|agence|magasin|point de vente|implantation|nous trouver|mentions legales|mentions l|a propos|qui sommes|nous joindre|horaires|accueil du public|trouver un|nos adresses|annuaire|equipe/;
+function liensComplementaires(html, base, dejaLus) {
+  const sortie = [], re = /<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi, lus = dejaLus || [];
+  let hoteBase = '';
+  try { hoteBase = new URL(base).hostname.replace(/^www\./i, '').toLowerCase(); } catch (e) { return []; }
+  let m;
+  while ((m = re.exec(String(html || ''))) && sortie.length < 4) {
+    const href = m[1].trim(), texte = normaliser(decoderEntites(m[2].replace(/<[^>]+>/g, ' ')));
+    if (/^(mailto|tel|javascript):/i.test(href)) { continue; }
+    if (!RE_PAGE_COORDONNEES.test(normaliser(href.replace(/[\/_.-]/g, ' ')) + ' ' + texte)) { continue; }
+    try {
+      const u = new URL(href, base);
+      if (u.protocol !== 'https:' || u.hostname.replace(/^www\./i, '').toLowerCase() !== hoteBase) { continue; }
+      if (/\.(pdf|jpe?g|png|gif|zip|docx?|xlsx?|mp4)$/i.test(u.pathname)) { continue; }
+      u.hash = '';
+      if (u.href !== base && lus.indexOf(u.href) === -1 && sortie.indexOf(u.href) === -1) { sortie.push(u.href); }
+    } catch (e) { /* adresse illisible : ignorée */ }
+  }
+  return sortie;
+}
+
 // Les pages de recrutement citées par une page d'accueil (au plus 4 candidats, les plus probables d'abord) : même site, ou un sous-domaine du même domaine (careers.exemple.com), https seulement.
 function liensRecrutement(html, base) {
   const re = /<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi, candidats = [];
@@ -239,6 +262,8 @@ async function lireEtClasser(url, opt) {
         } catch (e) { /* page contact illisible : sans importance */ }
       }
     }
+    // Autres pages du même site où un numéro peut figurer : seulement leurs adresses (lues plus tard, si un numéro manque).
+    sortie.complement = liensComplementaires(lue.html, lue.finale || url, (sortie.pagesContact || []).concat([url]));
     // Pages de recrutement TROUVÉES sur le site (jamais écrites dans une carte : proposées, Denis décide) : seules celles qui répondent sont gardées.
     sortie.recrutementTrouve = [];
     for (const c of liensRecrutement(lue.html, lue.finale || url)) {
@@ -250,6 +275,15 @@ async function lireEtClasser(url, opt) {
     }
   }
   return sortie;
+}
+
+// Lit une page de plus (mêmes garde-fous que lirePage) et rend { url, page } ou null si elle ne répond pas ou n'est pas lisible.
+async function lireUnePageDePlus(url, opt) {
+  try {
+    const lue = await lirePage(url, opt);
+    if (lue && !lue.etat && lue.statut >= 200 && lue.statut < 300 && lue.html) { return { url: lue.finale || url, page: analyserHtml(lue.html) }; }
+  } catch (e) { /* page illisible : sans importance */ }
+  return null;
 }
 
 // Les preuves d'une carte à partir de la page lue : le nom de l'employeur, sa commune, des numéros.
@@ -268,5 +302,5 @@ function preuvesDePage(page, carte) {
   };
 }
 
-module.exports = { controler: controler, classer: classer, hote: hote, MAX_ADRESSES: MAX_ADRESSES, lirePage: lirePage, lireEtClasser: lireEtClasser, liensContact: liensContact, liensRecrutement: liensRecrutement, analyserHtml: analyserHtml, preuvesDePage: preuvesDePage, numeroNational: numeroNational, ipPrivee: ipPrivee, normaliser: normaliser, decoderEntites: decoderEntites, TAILLE_MAX_LECTURE: TAILLE_MAX_LECTURE };
+module.exports = { controler: controler, classer: classer, hote: hote, MAX_ADRESSES: MAX_ADRESSES, lirePage: lirePage, lireEtClasser: lireEtClasser, liensContact: liensContact, liensComplementaires: liensComplementaires, lireUnePageDePlus: lireUnePageDePlus, liensRecrutement: liensRecrutement, analyserHtml: analyserHtml, preuvesDePage: preuvesDePage, numeroNational: numeroNational, ipPrivee: ipPrivee, normaliser: normaliser, decoderEntites: decoderEntites, TAILLE_MAX_LECTURE: TAILLE_MAX_LECTURE };
 
