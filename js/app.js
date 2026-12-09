@@ -21511,6 +21511,27 @@ function _mepSyncColonnesDepuisMoteur() {
     });
   } catch (e) { /* iframe pas prete */ }
 }
+// TIRAGE D'UN MODELE PARMI TOUS (decision de Denis, 09/12/2026, consignes 753 et 755) : le de du « mode simple » et le premier CV d'un dossier neuf.
+// Les regles du tirage sont dans cvTirageModeles.js (pur, teste en Node). Ici : la liste des modeles proposables (photo seulement s'il y a une photo, jamais le Standard),
+// le « sac » du tour en cours, et le clic sur le bouton cache de l'iframe qui active l'allure ET le modele (_pdfChoisirModeleCreatif / _pdfChoisirVarianteSobre :
+// l'allure precedente est desactivee d'abord). Ne choisit QUE le modele : il arrive avec ses couleurs d'origine. Renvoie la cle tiree ('creatif:id' / 'sobre:id') ou null.
+var _mepSacTirageTous = [];
+function _mepCleModeleActuel() {
+  var allure = _mepAllureActuelle();
+  if (allure === 'creatif') { var c = _mepModeleCreatifActuel(); return c ? 'creatif:' + c : null; }
+  if (allure === 'sobre') { var s = _mepVarianteSobreActuelle(); return s ? 'sobre:' + s : null; }
+  return null;
+}
+function _mepTirerModeleTous() {
+  if (typeof _tirageModeleTous !== 'function') { return null; }
+  var candidats = _tirageCandidats(_MEP_GALERIE_CREATIF, _MEP_GALERIE_SOBRE, _mepModeleVisible);
+  var r = _tirageModeleTous(candidats, _mepCleModeleActuel(), _mepSacTirageTous, Math.random);
+  if (!r) { return null; }
+  _mepSacTirageTous = r.sac;
+  var p = r.cle.split(':');
+  if (!_mepClicMoteur(null, (p[0] === 'creatif' ? 'pdfChoisirCreatif_' : 'pdfChoisirSobre_') + p[1])) { return null; }
+  return r.cle;
+}
 function _mepClicMoteur(idParent, idIframe) {
   var b = idParent && document.getElementById(idParent);
   if (b) { b.click(); return true; }

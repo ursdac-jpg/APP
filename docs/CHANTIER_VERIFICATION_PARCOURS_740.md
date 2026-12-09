@@ -15,11 +15,11 @@ Vérification très précise et très rigoureuse de tous les parcours : incohér
 ## Point 1 : corrigé et en ligne le 08/12/2026 (envoi GitHub a831c174)
 Le « Retour » de « Créer un nouveau CV », plus grave que noté (boucle sans fin entre « Vos informations » et « Vos documents »). Règle dans `js/app.js` : un saut par la barre est un aller-retour (une fois), et un « Retour » ou la flèche du navigateur n’écrivent jamais « d’où l’on vient » (`_capturerOrigineAvantSautBarre`, `retourVers`, `naviguerVers`). « Le complément de votre CV » suit le « Retour » de « Vos documents ».
 
-## Pause du 09/12/2026 : où reprendre (effort bas)
-- Points 1 à 5 faits. Recette rejouée sur le code final : 88/88, 0 écart (rapport non enregistré, c’est voulu).
-- Point 6 joué : 214 réussis, 11 avec un contrôle en échec, 1 trop long (`enteteDecale`, plus de 2 400 s). Les 11 échouent pareil sur la version d’avant (b1ce36a7) : contrôles en retard sur des changements voulus, aucun défaut de l’application.
-- Les 11 contrôles sont mis à jour dans `scripts/parcours/parcours_smoke.js`, **pas encore rejoués ni enregistrés**. Reste : `node scripts/parcours/lancerParLots.js <sortie.json> creerRecit,hauteVienne,monTerritoire,texteDeuxTonsColonne,unCvMetiersRetour,unCvMetiersRetravail,prepLECollage,regardRecruteurCollage,intitules,rondBoutons,digestChangements 3 400 1280`, puis `enteteDecale` seul (1 travailleur, délai 3600), `npm test`, enregistrer.
-- Ensuite : noter une leçon (contrôle non mis à jour dans le même passage que l’écran modifié), puis envoyer sur GitHub (les corrections de l’application sont déjà en ligne, envoi 251d817b).
+## Fin de la vérification : 09/12/2026 (consigne 740 b)
+- Points 1 à 5 faits. Recette rejouée sur le code final, clair et sombre, 375 et 1280 px : 88/88, 0 écart (le rapport reste hors dépôt, voulu).
+- Point 6 : 226 essais joués. 214 réussis, 11 en échec, 1 trop long. Les 11 échouaient pareil sur la version d’avant (b1ce36a7) : contrôles en retard sur des changements voulus, aucun défaut de l’application. Ils sont remis à jour (leçon 9.277) et rejoués : 11 sur 11.
+- `enteteDecale` (en-têtes de CV décalés, deux passes sur une quarantaine de modèles) dépasse 3 600 s même seul : non rejoué en entier, comme déjà noté dans `ETAT_DES_CHANTIERS.md` (à jouer en deux moitiés). Il ne touche rien de ce qui a changé ici (navigation, barre du haut, « Bien utiliser l’IA »).
+- Corrections de l’application faites pendant cette vérification : « Retour » de « Créer un nouveau CV » (boucle, « Votre objectif »), barre « Réponse » allumée (reprise, version rapide), « Continuer » de « Mes modèles à compléter » qui montre son message.
 
 ## Reste à faire, dans cet ordre
 2. **Fait le 08/12/2026** (choix de Denis, option 1) : on garde les deux règles de « Retour » après un clic dans la barre (« Créer un nouveau CV » : là d’où l’on vient ; ailleurs : l’étape d’avant). Seul « Votre objectif » est aligné. Ne pas reproposer.
