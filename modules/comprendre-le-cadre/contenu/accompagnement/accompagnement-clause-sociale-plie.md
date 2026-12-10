@@ -7,7 +7,7 @@ tags: [clause sociale, marchés publics, heures d'insertion, facilitateur, PLIE,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-11
 lexique:
   - terme: "clause sociale d'insertion"
     definition: "Disposition d'un marché public qui oblige l'entreprise retenue à réserver un volume d'heures de travail à des personnes éloignées de l'emploi."
@@ -35,7 +35,9 @@ revisions:
   - "2026-11-04 : l'article L. 2112-2-1 du Code de la commande publique (Légifrance, version affichée « à venir » du 22 août 2026) confirme l'obligation pour les marchés au-dessus des seuils européens, les quatre exceptions, l'entrée en vigueur par décret au plus tard cinq ans après la loi du 22 août 2021 et l'application aux consultations lancées après cette entrée en vigueur ; l'article L. 2112-2 (« peuvent ») ne suffisait pas à en juger"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : l'échéance de la loi Climat et résilience est passée ; la page de la Direction des affaires juridiques (écrite le 23/07/2026), ajoutée aux sources, confirme l'entrée en vigueur de l'article 35 le 22 août 2026 ; la phrase est mise à jour"
   - "2026-12-02 : relue le 02/12/2026 : Légifrance affiche l'article L. 2112-2-1 en vigueur depuis le 22 août 2026 (plafond de cinq ans après la loi du 22 août 2021) mais service-public.gouv.fr écrit à partir du 21 août ; le jour exact n'est pas tranché, la phrase dit donc en août 2026"
+  - "2026-12 : paragraphe sur la règle de droit remplacé par un renvoi vers la fiche destinée aux entreprises, pour que les deux fiches ne disent pas deux fois la même chose (recherche de doublons du 2026-12-10)"
 phrase_generale: "Certains marchés publics réservent des heures de travail à des personnes en insertion, et le plan local pour l'insertion et l'emploi accompagne ces personnes. Le nombre d'heures, les publics concernés et les contacts changent selon les territoires : le plus sûr est de demander à votre conseiller ou de consulter les sources officielles indiquées plus bas."
+maj_resume: "2026-12-11 : La règle de droit est maintenant expliquée sur la fiche destinée aux entreprises, avec un renvoi."
 collecte: accompagnement.collecte.md
 ---
 
@@ -43,7 +45,7 @@ Quand une collectivité passe un marché public (un chantier, l'entretien d'espa
 
 Concrètement, cela crée des postes, souvent en lien avec une structure d'insertion ou une agence d'intérim d'insertion, sur la durée du chantier.
 
-L'article L. 2112-2-1 du Code de la commande publique, issu de la loi Climat et résilience, prévoit que l'acheteur public inclut des conditions d'exécution qui prennent en compte le domaine social ou l'emploi, notamment en faveur des personnes défavorisées, dans les marchés dont la valeur estimée atteint les seuils européens. L'acheteur peut y renoncer dans quelques cas, par exemple si la prise en compte n'a pas de lien suffisant avec l'objet du marché, si elle restreint la concurrence ou, pour un marché de travaux, s'il dure moins de six mois. Cette règle est entrée en vigueur en août 2026 : elle s'applique aux marchés lancés depuis cette date. Pour un marché précis, renseignez-vous auprès de la collectivité.
+Depuis août 2026, la loi demande aux acheteurs publics de prévoir ce type de conditions dans les marchés les plus importants. Pour la règle détaillée et les engagements de l'entreprise, voyez la fiche « Gagner un marché public avec une clause sociale ».
 
 Une personne du service public de l'emploi local, le facilitateur de la clause sociale, aide la collectivité à écrire la clause et met en relation les entreprises avec les candidats.
 

@@ -593,7 +593,7 @@ test('chiffres : le portrait (age-insee) se lit avec ses périodes, et une péri
     assert.ok(l.fichiers.some((f) => f.fichier === 'age-insee.md' && f.forme === 'territoire'), 'le fichier est proposé dans la liste');
     const g = depot.lireChiffres('age-insee.md');
     assert.ok(g.ok && g.forme === 'territoire');
-    assert.deepStrictEqual(g.periodes, [{ id: 'insee-estimation-population-2023', valeur: '2023' }]);
+    assert.deepStrictEqual(g.periodes, [{ id: 'insee-estimation-population-2023', valeur: '2026' }]);
     const lieu = g.lieux[0];
     const r = depot.publier([{ type: 'chiffres-champs', nom: 'age-insee.md', phrase: 'période et part des 65 ans', demande: { lieu: lieu.lieu, groupe: lieu.groupe, champs: { part_65_plus: '20,1 %' }, periodes: { 'insee-estimation-population-2023': '2024' }, confirmeSource: true } }]);
     assert.ok(r.ok, JSON.stringify(r));

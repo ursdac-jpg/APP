@@ -52,7 +52,7 @@ test('appuis annuels : la Dordogne qui passe au-dessus de la moyenne nationale (
 });
 
 test('appuis annuels : un chiffre qui n\'est pas en gras (la moyenne nationale d\'âge) est suivi par son texte repère', () => {
-  const faux = remplacer(PORTRAIT, 'moyenne française (environ 21 % de 65 ans', 'moyenne française (environ 28 % de 65 ans');
+  const faux = remplacer(PORTRAIT, 'moyenne française (environ 22 % de 65 ans', 'moyenne française (environ 28 % de 65 ans');
   const a = alertesDe(controler(faux, A_PORTRAIT), 'Part des 65 ans et plus');
   assert.ok(a.some((x) => x.niveau === 'forte' && /Le sens change/.test(x.message) && /Haute-Vienne|Part des 65 ans/.test(x.message)), JSON.stringify(a));
 });

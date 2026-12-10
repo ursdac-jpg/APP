@@ -526,7 +526,7 @@
       "titre": "Population par âge : estimation au 1er janvier 2027",
       "date": "2027-01-14",
       "estimee": true,
-      "pourquoi": "Le fichier d'âge utilise l'estimation au 1er janvier 2023. L'Insee a publié le 13/01/2026 l'estimation au 1er janvier 2026 (provisoire : le découpage par département des années 2024 à 2026 est calculé au prorata de 2023). Celle du 1er janvier 2027 sort mi-janvier : date estimée. À la mise à jour, dire à Denis s'il vaut mieux garder 2023 (données plus solides) ou passer à l'estimation la plus récente.",
+      "pourquoi": "Le fichier d'âge et le portrait utilisent depuis le 10/12/2026 l'estimation au 1er janvier 2026 (provisoire, https://www.insee.fr/fr/statistiques/2012692). Celle du 1er janvier 2027 sort mi-janvier : date estimée.",
       "quoi": "Population par tranche d'âge pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France : année la plus récente disponible, son caractère provisoire ou définitif, et la date de parution.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/age-insee.md",
@@ -538,8 +538,8 @@
           "url": "https://www.insee.fr/fr/statistiques/8721456"
         },
         {
-          "nom": "Insee, estimation de population au 1er janvier 2023",
-          "url": "https://www.insee.fr/fr/statistiques/1893198"
+          "nom": "Insee, estimations par département, sexe et âge au 1er janvier 2026",
+          "url": "https://www.insee.fr/fr/statistiques/2012692"
         }
       ],
       "miseAJour": {

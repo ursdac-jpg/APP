@@ -110,7 +110,7 @@ test('les vrais fichiers de balayage : chaque changement affiché a une date lis
   const l = M._comprendreLeCadreAplatirChangements(digests);
   assert.ok(l.length >= 10);
   l.forEach((c) => assert.match(c.date, /^\d{4}-\d{2}-\d{2}$/, c.titre + ' : date illisible'));
-  assert.ok(l.some((c) => /Smic de 1,6/.test(c.titre)), 'le fichier de novembre est lu');
+  assert.ok(l.some((c) => /Smic : 12,51 euros/.test(c.titre)), 'le fichier de novembre est lu');
   assert.ok(l.some((c) => /mandat électif/.test(c.titre)), 'le fichier d\'octobre est lu');
   assert.ok(M._comprendreLeCadreDerniereMiseAJour(l) >= '2026-11-09', 'la date de mise à jour vient du contenu');
 });

@@ -24,7 +24,7 @@ texte: Synthèse courte | Nouvelle-Aquitaine
 
 texte: Synthèse courte | France entière
   evolution: Taux de chômage localisé | France entière (hors Mayotte) | hausse
-  valeur: Emploi salarié | France entière (hors Mayotte) | valeur | -0,1 %
+  valeur: Emploi salarié | France entière (hors Mayotte) | valeur | 0,0 %
 
 texte: Lecture du territoire | Dordogne
   sens: Taux de chômage localisé | Dordogne (24) | moins que | Taux de chômage localisé | France entière (hors Mayotte)
@@ -60,4 +60,4 @@ texte: Lecture du territoire | France entière
   valeur: Taux de chômage localisé | France entière (hors Mayotte) | il y a un an | 7,8 %
   valeur: Offres d'emploi collectées | France entière (hors Mayotte) | valeur | 8 983 000
   valeur: Chômage de longue durée | France entière (hors Mayotte) | valeur | 46,8 %
-  valeur: Emploi salarié | France entière (hors Mayotte) | valeur | -0,1 %
+  valeur: Emploi salarié | France entière (hors Mayotte) | valeur | 0,0 %

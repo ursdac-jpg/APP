@@ -42,9 +42,9 @@ texte: Population et densité | Naissances et décès
   sens: Population et densité | Naissances et décès#2.1 | moins que | Population et densité | Naissances et décès#2.2
 
 texte: L'âge de la population | Part des 65 ans et plus
-  valeur: L'âge de la population | Part des 65 ans et plus#1 | valeur | 31
-  valeur: L'âge de la population | Part des 65 ans et plus#2 | valeur | 26
-  valeur: L'âge de la population | Part des 65 ans et plus#>moyenne française (environ | valeur | 21
+  valeur: L'âge de la population | Part des 65 ans et plus#1 | valeur | 32
+  valeur: L'âge de la population | Part des 65 ans et plus#2 | valeur | 27
+  valeur: L'âge de la population | Part des 65 ans et plus#>moyenne française (environ | valeur | 22
   sens: L'âge de la population | Part des 65 ans et plus#2 | plus que | L'âge de la population | Part des 65 ans et plus#>moyenne française (environ
 
 texte: Comment on est embauché ici | Temps partiel

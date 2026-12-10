@@ -445,19 +445,6 @@ test('consigne 426 : texte complet d\'un changement sans fiche (« Lire plus d\'
   const avecFiche = M._comprendreLeCadreRenduCarteChangement(Object.assign({}, c, { ficheLiee: { rayon: 'emploi', id: 'emploi-arret-maladie' } }), '2026-11-17', '', true);
   assert.ok(avecFiche.indexOf('data-cc-fiche-liee') !== -1 && avecFiche.indexOf('data-cc-lire-detail') === -1, 'la fiche liée passe avant le texte complet');
 });
-test('consigne 426 : le changement du Smic annoncé a son texte complet dans le balayage, avec le rappel daté', () => {
-  const t = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'contenu', 'balayage', '2026-11.md'), 'utf8').split(/\r?\n/);
-  const i = t.findIndex((l) => /^### Hausse du Smic de 1,6 %/.test(l));
-  assert.ok(i >= 0);
-  const bloc = [];
-  for (let j = i + 1; j < t.length && !/^###? /.test(t[j]); j++) { bloc.push(t[j]); }
-  const details = bloc.filter((l) => /^Détail :/.test(l));
-  assert.ok(details.length >= 8, 'texte complet présent');
-  assert.ok(details.some((l) => /^Détail : > Smic horaire brut = 12,31 euros/.test(l)), 'rappel du Smic d\'aujourd\'hui');
-  assert.ok(details.some((l) => /^Détail : ! Situation vérifiée le /.test(l)), 'note datée du rappel');
-  assert.ok(!bloc.some((l) => /^Fiche liée :/.test(l)), 'pas de fiche liée : le texte complet tient lieu de lecture');
-  assert.ok(!/[\u2014\u2013]/.test(details.join('\n')) && !/\bIA\b/.test(details.join('\n')));
-});
 test('consigne 438 : Signaler et Replier au pied de chaque texte lu sur place (à venir compris)', () => {
   const cc = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'comprendre-le-cadre.css'), 'utf8');

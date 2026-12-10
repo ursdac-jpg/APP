@@ -420,7 +420,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // 100% de la largeur (flex-grow:1 deja sur cette classe, voir plus haut),
 // jamais besoin d'une classe/regle CSS separee pour ca.
 '<div class="rangee-cartes-pdf">' +
-'<button type="button" class="carte-outil-pdf" id="btnMiseEnPage" title="Ajuste automatiquement la mise en page pour tenir sur 1 page en gardant un maximum d’informations lisibles."><span class="icone-outil">🪄</span><span id="libelleMiseEnPage">Mise en page (1 page)</span></button>' +
+'<button type="button" class="carte-outil-pdf" id="btnMiseEnPage" title="Ajuste automatiquement la mise en page pour tenir sur 1 page en gardant un maximum d’informations lisibles."><span class="icone-outil">📰</span><span id="libelleMiseEnPage">Mise en page (1 page)</span></button>' +
 '</div>' +
 '<p id="messageMiseEnPage" class="message-mise-en-page"></p>' +
 
@@ -630,7 +630,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // ecretee a 13 par le navigateur, desynchronisant l'etiquette affichee
 // du message ("taille 14px" vs curseur bloque a "13").
 '<div class="champ-reglage"><label>Taille du texte (<span id="valeurEchelleA5">11</span>)</label><input type="range" id="regEchelleA5" min="9" max="14" step="0.5" value="11" style="width:100%;"></div>' +
-'<button type="button" class="carte-outil-pdf" id="btnMiseEnPageA5" style="width:100%;margin-top:6px;" title="Ajuste automatiquement la taille du texte pour bien remplir le Mini CV A5, sans déborder."><span class="icone-outil">🪄</span><span>Mise en page (A5)</span></button>' +
+'<button type="button" class="carte-outil-pdf" id="btnMiseEnPageA5" style="width:100%;margin-top:6px;" title="Ajuste automatiquement la taille du texte pour bien remplir le Mini CV A5, sans déborder."><span class="icone-outil">📰</span><span>Mise en page (A5)</span></button>' +
 '<div id="messageMiseEnPageA5" style="font-size:0.8rem;margin-top:4px;"></div>' +
 '</div>' +
 '</div>' +
@@ -3569,7 +3569,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 'function _pdfAfficherMessageMiseEnPage(texte) {' +
 '  var el = document.getElementById("messageMiseEnPage");' +
 '  if (!texte) { el.classList.remove("visible"); el.innerHTML = ""; return; }' +
-'  el.innerHTML = "🪄 <strong>Mise en page :</strong> " + texte;' +
+'  el.innerHTML = "📰 <strong>Mise en page :</strong> " + texte;' +
 '  if (texte.indexOf("Calcul en cours") === -1 && window.parent && typeof window.parent._mepMessageMEPRecu === "function") { window.parent._mepMessageMEPRecu(texte); }' +
 '  el.classList.add("visible");' +
 '}' +

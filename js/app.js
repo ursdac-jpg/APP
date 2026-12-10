@@ -18993,7 +18993,7 @@ function htmlCoordonneesDestinataireLettre() {
   // changement de gabarit (Denis, 24/10/2026) : le gabarit change le texte disponible, donc l'ajustement peut redevenir utile. Arrete des qu'on clique dessus.
   var etatMepBouton = etatApercuInline.lettre;
   var pulseMep = etatMepBouton.miseEnPageAPulser === true || (etatMepBouton.miseEnPageAPulser === undefined && !etatMepBouton.miseEnPageOptimisee);
-  var html = '<div style="margin-top:0.9rem;"><button type="button" class="btn btn-primary' + (pulseMep ? ' bouton-incitation-action' : '') + '" id="btnMiseEnPageLettre" style="font-weight:600;padding:0.5rem 1.2rem;">&#128207; Mise en page</button>' +
+  var html = '<div style="margin-top:0.9rem;"><button type="button" class="btn btn-primary' + (pulseMep ? ' bouton-incitation-action' : '') + '" id="btnMiseEnPageLettre" style="font-weight:600;padding:0.5rem 1.2rem;">&#128240; Mise en page</button>' +
     '<span class="small text-muted ms-2">Fait tenir la lettre sur une page, ni trop petite ni trop serrée.</span>' +
     '<p class="small mt-1 mb-0" id="msgMiseEnPageLettre" style="color:var(--success-strong);"></p></div>' +
     htmlGabaritCouleurLettre() +
@@ -22113,7 +22113,7 @@ function _htmlBarreHautMiseEnPage() {
     '<button type="button" class="mini-action" id="btnMepRevenirDefaut" title="Revenir au mod&egrave;le de d&eacute;part">&#9198;</button>' +
     '</div>' +
     '<div class="ligne-action">' +
-    '<button type="button" class="carte-action retreci' + (_mepPulseActif() ? ' pulse-mep' : '') + '" id="btnMepMiseEnPage" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '"><span class="emo">&#129668;</span>' +
+    '<button type="button" class="carte-action retreci' + (_mepPulseActif() ? ' pulse-mep' : '') + '" id="btnMepMiseEnPage" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '"><span class="emo">&#128240;</span>' +
     '<span><b>Mise en page</b><small>Fait tenir sur une page, ou remplit l\'espace.</small></span></button>' +
     '<button type="button" class="mini-action" id="btnMepAnnulerOptim" title="Revenir &agrave; avant la derni&egrave;re mise en page"' + (peutAnnuler ? '' : ' disabled') + '>&#8634;</button>' +
     '</div>' +
@@ -22192,7 +22192,7 @@ function _htmlSecAllureMiseEnPage() {
     // Colonne de gauche (sous « Style rapide ») : les couleurs, puis l'allure generale. Colonne de droite (sous « Mise en page ») : ce que ce bouton a fait.
     // Retour Denis 2026-10-03 : en mode « Grands boutons », TOUTES les options de couleur (pastilles, couleurs de l'entreprise, personnalisée, dégradé) sont rangées derrière UN SEUL bouton « Choisir mes couleurs » (zone dépliante, pastille de la couleur actuelle). Sans ce mode, rien ne change : la zone reste ouverte et son bouton est masqué (CSS). Mêmes attributs data-mep-*, mêmes gestionnaires.
     '<div>' + _htmlCarteLooks(allure) + '</div>' +
-    '<div class="zone-mep" id="mepZoneMEP"><div class="titre-mini">&#129668; Ce que &laquo;&nbsp;Mise en page&nbsp;&raquo; a fait</div>' +
+    '<div class="zone-mep" id="mepZoneMEP"><div class="titre-mini">&#128240; Ce que &laquo;&nbsp;Mise en page&nbsp;&raquo; a fait</div>' +
     (_mepDernierMessageMEP ? '<div class="resultat-mep">' + echapperAttribut(_mepDernierMessageMEP) + '</div>'
       : '<p class="sous" style="margin:0">Cliquez sur &laquo;&nbsp;Mise en page&nbsp;&raquo; : ce qui a &eacute;t&eacute; ajust&eacute; s&rsquo;affichera ici. Le bouton n&rsquo;ajoute et ne retire jamais d&rsquo;information.</p>') +
     _htmlZoneSuggestionsMep() +
@@ -23521,7 +23521,7 @@ function _htmlSecReprendreMiseEnPage() {
     '<div class="mep-simple-macros">' +
     '<button type="button" class="mep-simple-macro" id="btnMepDe"><span class="m-ico">&#127922;</span>' +
     '<span><b>' + libelleDe.titre + '</b><span>' + libelleDe.sous + '</span></span></button>' +
-    '<button type="button" class="mep-simple-macro' + (_mepPulseActif() ? ' pulse-mep' : '') + '" id="btnMepMiseEnPage" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '"><span class="m-ico">&#129668;</span>' +
+    '<button type="button" class="mep-simple-macro' + (_mepPulseActif() ? ' pulse-mep' : '') + '" id="btnMepMiseEnPage" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '"><span class="m-ico">&#128240;</span>' +
     '<span><b>Mise en page</b><span>R&eacute;organise le CV pour tenir sur une page.</span></span></button>' +
     '</div>' +
     _htmlAnnulerRefaireMiseEnPage() +
@@ -23563,7 +23563,7 @@ function _htmlSimpleHaut() {
     '<button type="button" class="ms-aide-rond" id="msAide" title="Que font ces boutons ?" aria-label="Que font ces boutons ?" aria-expanded="false" aria-controls="msBulle"><span aria-hidden="true">&#128161;</span></button>' +
     '<div class="ms-bulle" id="msBulle" role="region" aria-label="Que font ces boutons ?" hidden><ul>' +
     '<li><span aria-hidden="true">&#127922;</span> Style rapide : un style complet au hasard.</li>' +
-    '<li><span aria-hidden="true">&#128208;</span> Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace.</li>' +
+    '<li><span aria-hidden="true">&#128240;</span> Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace.</li>' +
     '<li><span aria-hidden="true">&#8617;&#65039;</span> Retour : revient en arri&egrave;re.</li>' +
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.aucune + '</span> Aucune forme : le CV reste sans forme g&eacute;om&eacute;trique.</li>' +
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.figures + '</span> Figures : de 2 &agrave; 4 figures au hasard (rond, losange, &eacute;toile...).</li>' +
@@ -23574,7 +23574,7 @@ function _htmlSimpleHaut() {
     '<details class="ms-info ms-intro" id="msIntro"' + (_msIntroOuvert ? ' open' : '') + '><summary><span aria-hidden="true">&#127922;</span> Comment &ccedil;a marche ?</summary><p>Toutes vos informations sont d&eacute;j&agrave; sur le CV. Choisissez un mod&egrave;le, ou touchez le d&eacute; pour en essayer un au hasard.</p></details>' +
     '<div class="ms-duo">' +
     '<button type="button" class="ms-gros" id="msDe" title="Style rapide : un style complet au hasard" aria-label="Style rapide : un style complet au hasard"><span aria-hidden="true">&#127922;</span></button>' +
-    '<button type="button" class="ms-gros" id="msMep" title="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace" aria-label="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace"><span aria-hidden="true">&#128208;</span></button>' +
+    '<button type="button" class="ms-gros" id="msMep" title="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace" aria-label="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace"><span aria-hidden="true">&#128240;</span></button>' +
     '<button type="button" class="ms-petit" id="msRetour" title="Revenir en arri&egrave;re" aria-label="Revenir en arri&egrave;re"' + (peutAnnuler ? '' : ' disabled') + '><span aria-hidden="true">&#8617;&#65039;</span></button>' +
     '</div>' +
     // Deuxieme rangee : Aucune forme, Figures, Composition (+ les deux des), remplie apres la construction du panneau (consigne 772)
@@ -23631,7 +23631,7 @@ function _htmlSimplePresentation() {
 }
 function _htmlSimpleSousCv() {
   return '<div class="ms-sous-cv">' + _htmlSimplePresentation() +
-    (_mepDernierMessageMEP ? '<details class="ms-info ms-bilan" id="msBilan"' + (_msBilanOuvert ? ' open' : '') + '><summary><span aria-hidden="true">&#128208;</span> Ce que &laquo;&nbsp;Mise en page&nbsp;&raquo; a fait</summary><div class="resultat-mep">' + echapperAttribut(_mepDernierMessageMEP) + '</div></details>' : '') +
+    (_mepDernierMessageMEP ? '<details class="ms-info ms-bilan" id="msBilan"' + (_msBilanOuvert ? ' open' : '') + '><summary><span aria-hidden="true">&#128240;</span> Ce que &laquo;&nbsp;Mise en page&nbsp;&raquo; a fait</summary><div class="resultat-mep">' + echapperAttribut(_mepDernierMessageMEP) + '</div></details>' : '') +
     _htmlAlerteRubriquesMasquees(true) +
     '</div>';
 }
@@ -27319,7 +27319,7 @@ function pageResultats() {
   var mepPdfCadre = (docActif === 'cv' && _cvEcranUniqueMiseEnPage());
   var icoMiseEnPage = mepPdfCadre
     ? '<span class="mep-mq"><span class="rond"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></span>'
-    : '&#128208;';
+    : '&#128240;';
   var rectMiseEnPage = rectDoc('mise-en-page', icoMiseEnPage, 'La mise en page', '',
     // Film « Voir les réglages de la lettre » (consigne 709) : tout en haut de la carte, lettre seulement ; ni le CV (son propre film) ni l'entretien.
     (docActif === 'lettre' && typeof htmlVideoGeste === 'function' ? htmlVideoGeste('reglages-lettre') : '') +
@@ -41525,7 +41525,7 @@ function ouvrirGrandApercuPdf(dossierSource) {
       // les 5 boutons un par un (moitie moins de hauteur).
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0.9rem;">' +
       '<button type="button" id="btnMepGrandDe" style="' + _mepGrandBtn + '">&#127922; Style au hasard</button>' +
-      '<button type="button" id="btnMepGrandMep" style="' + _mepGrandBtn + '" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '">&#129668; Mise en page</button>' +
+      '<button type="button" id="btnMepGrandMep" style="' + _mepGrandBtn + '" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '">&#128240; Mise en page</button>' +
       '<button type="button" id="btnMepGrandEdit" style="' + _mepGrandBtn + '">&#9997;&#65039; Modifier le texte</button>' +
       '<button type="button" id="btnMepGrandPipette" style="' + _mepGrandBtn + '">&#128167; Pipette</button>' +
       '</div>' +
@@ -43894,7 +43894,7 @@ var AIDE_PAGES = {
     // Mode simple du CV (10/12/2026) : ses propres boutons ; la visite ne montre que ceux qui sont à l'écran (mode simple ou panneau complet).
     { selecteur: '.mep-simple #msDe', icone: '<i class="bi bi-dice-5"></i>', titre: 'Le dé',
       texte: 'Un clic change tout au hasard : un autre modèle, d’autres couleurs, et des formes si vous en avez choisi. Votre texte ne change jamais. La flèche juste à côté revient en arrière.' },
-    { selecteur: '.mep-simple #msMep', icone: '<i class="bi bi-magic"></i>', titre: 'Mise en page',
+    { selecteur: '.mep-simple #msMep', icone: '<i class="bi bi-newspaper"></i>', titre: 'Mise en page',
       texte: 'Un clic fait tenir le CV sur une page, ou remplit l’espace libre. Aucune information n’est retirée ni ajoutée.' },
     { selecteur: '.mep-simple #msFormesRang', icone: '<i class="bi bi-hexagon"></i>', titre: 'Aucune forme, figures, composition',
       texte: 'Ces boutons décorent le CV de formes, ou les retirent. Les deux dés proposent d’autres formes sans changer votre modèle.' },
@@ -43914,7 +43914,7 @@ var AIDE_PAGES = {
     // Mise en page, ambiances, retour au modele, Valider). Textes relus contre l'ecran et les infobulles reelles.
     { selecteur: '.mep-mq:not(.mep-simple) #btnMepDe', icone: '<i class="bi bi-dice-5"></i>', titre: 'Style rapide',
       texte: 'Un clic compose pour vous un style complet au hasard : couleurs, titres, coins, icônes. Votre texte ne change jamais. Le style ne vous plaît pas ? Cliquez sur la flèche ↺ juste à côté pour revenir au tirage précédent.' },
-    { selecteur: '.mep-mq:not(.mep-simple) #btnMepMiseEnPage', icone: '<i class="bi bi-magic"></i>', titre: 'Mise en page',
+    { selecteur: '.mep-mq:not(.mep-simple) #btnMepMiseEnPage', icone: '<i class="bi bi-newspaper"></i>', titre: 'Mise en page',
       texte: 'Un clic ajuste la taille du texte et les espaces pour que le CV tienne sur une page, ou remplisse la page s’il reste de la place. Aucune information n’est retirée ni ajoutée. La flèche ↺ revient à avant.' },
     // Aide à jour (04/12/2026) : les panneaux Bandeau, Colonne et Formes, et la rangée « Sens » (ajoutés après la dernière relecture de l'aide). Ils n'existent que lorsqu'ils sont ouverts : la visite ne les montre alors que dans ce cas.
     { selecteur: '[data-mep-tiroir="bandeau"]', icone: '<i class="bi bi-layout-text-window-reverse"></i>', titre: 'La forme du bandeau',

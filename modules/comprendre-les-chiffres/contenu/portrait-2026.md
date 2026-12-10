@@ -53,7 +53,7 @@ personne.
 
 ## L'âge de la population
 
-- Part des 65 ans et plus : environ **31 %** en Dordogne, environ **26 %** en Haute-Vienne ; part des moins de 25 ans : environ **22 %** en Dordogne, environ **27 %** en Haute-Vienne (2023). Les deux départements sont plus âgés que la moyenne française (environ 21 % de 65 ans et plus) : c'est une des raisons pour lesquelles la santé et l'aide à domicile pèsent autant dans l'emploi local. Source : INSEE, comparateur de territoire | https://www.insee.fr/fr/statistiques/1405599
+- Part des 65 ans et plus : environ **32 %** en Dordogne, environ **27 %** en Haute-Vienne ; part des moins de 25 ans : environ **22 %** en Dordogne, environ **26 %** en Haute-Vienne (au 1er janvier 2026, chiffres provisoires). Les deux départements sont plus âgés que la moyenne française (environ 22 % de 65 ans et plus) : c'est une des raisons pour lesquelles la santé et l'aide à domicile pèsent autant dans l'emploi local. Source : INSEE, estimations de population au 1er janvier 2026 | https://www.insee.fr/fr/statistiques/2012692
 
 ## De quoi vit le territoire
 

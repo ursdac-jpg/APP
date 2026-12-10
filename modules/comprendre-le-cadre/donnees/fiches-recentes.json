@@ -1,5 +1,12 @@
 [
  {
+  "id": "accompagnement-clause-sociale-plie",
+  "rayon": "accompagnement",
+  "titre": "La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi",
+  "date": "2026-12-11",
+  "ajoutee": ""
+ },
+ {
   "id": "creer-regime-micro-au-quotidien",
   "rayon": "creer",
   "titre": "Le régime micro-entrepreneur au quotidien : chiffre d'affaires, cotisations, plafonds",
@@ -89,13 +96,6 @@
   "titre": "Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail",
   "date": "2026-11-30",
   "ajoutee": "2026-11-23"
- },
- {
-  "id": "accompagnement-clause-sociale-plie",
-  "rayon": "accompagnement",
-  "titre": "La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi",
-  "date": "2026-11-27",
-  "ajoutee": ""
  },
  {
   "id": "accompagnement-geiq",

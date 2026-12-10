@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-10 | Comprendre les chiffres | âge des habitants au 1er janvier 2026, emploi salarié en France au 3e trimestre 2026, hausse des prix en Europe d'octobre 2026. | à condenser
+2026-12-11 | La mise en page du CV et des documents | le bouton « Mise en page » porte partout un journal 📰, à la place de l'équerre et de la baguette | à condenser
 2026-12-10 | La mise en page du CV, « Plus d'options » | l'onglet « Composition » s'appelle désormais « En-tête » (« Composition » ne désigne plus que les dessins géométriques) | à condenser
 2026-12-10 | Droits et règles | Les sources des fiches ont leur vrai titre (64 sources n’en avaient pas) | fait le 2026-12-10
 2026-12-10 | La mise en page du CV, mode simple | choisir un modèle garde les formes déjà posées sur le CV | à condenser
