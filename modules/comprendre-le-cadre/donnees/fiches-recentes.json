@@ -21,6 +21,27 @@
   "ajoutee": ""
  },
  {
+  "id": "former-compte-personnel-de-formation",
+  "rayon": "former",
+  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
+  "date": "2026-12-10",
+  "ajoutee": ""
+ },
+ {
+  "id": "jeunes-aides-financieres",
+  "rayon": "jeunes",
+  "titre": "Les aides financières quand on est jeune",
+  "date": "2026-12-10",
+  "ajoutee": ""
+ },
+ {
+  "id": "sante-remboursements-en-baisse-2027",
+  "rayon": "sante",
+  "titre": "Soins : ce que l'Assurance maladie rembourse moins à partir de 2027",
+  "date": "2026-12-10",
+  "ajoutee": "2026-12-10"
+ },
+ {
   "id": "budget-rsa-prime-activite-reprise-emploi",
   "rayon": "budget",
   "titre": "Je suis au RSA et je reprends un emploi : que se passe-t-il pour mes droits ?",
@@ -171,13 +192,6 @@
   "id": "etranger-regularisation-par-le-travail",
   "rayon": "etranger",
   "titre": "Se faire régulariser par le travail : ce qui est possible, ce qui ne l'est pas",
-  "date": "2026-11-27",
-  "ajoutee": ""
- },
- {
-  "id": "former-compte-personnel-de-formation",
-  "rayon": "former",
-  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
   "date": "2026-11-27",
   "ajoutee": ""
  },

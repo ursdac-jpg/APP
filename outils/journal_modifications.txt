@@ -5922,3 +5922,11 @@
 2026-12-10 12:44 | cadre | etranger-cout-titre-de-sejour-et-nationalite | ajoutée | nouvelle fiche
 2026-12-10 12:44 | cadre | etranger-examen-civique | ajoutée | nouvelle fiche
 2026-12-10 12:44 | cadre | etranger-naturalisation-grandes-etapes | modifiée | montant du timbre, cas sans durée de résidence, place du travail et délais de réponse ajoutés d'après service-public.gouv.fr F2213 (vérifiée le 16 juillet 2026), lue le 2026-12-10 ; hausse votée au Sénat signalée comme non adoptée
+2026-12-10 12:59 | liens | moncompteformation-evolution-octobre-2026 | ajoutée
+2026-12-10 12:59 | liens | legifrance-decret-2026-809-ticket-moderateur-dentaire | ajoutée
+2026-12-10 12:59 | liens | caducee-deremboursements-2027 | ajoutée
+2026-12-10 12:59 | liens | alptis-remboursements-2027 | ajoutée
+2026-12-10 12:59 | liens | etudiant-gouv-repas-1-euro | ajoutée
+2026-12-10 12:59 | cadre | former-compte-personnel-de-formation | modifiée | effet du projet de budget 2027 sur les demandeurs d'emploi ajouté, d'après la page Mon Compte Formation publiée le 02/10/2026, lue le 2026-12-10
+2026-12-10 12:59 | cadre | sante-remboursements-en-baisse-2027 | ajoutée | nouvelle fiche
+2026-12-10 12:59 | cadre | jeunes-aides-financieres | modifiée | repas à 1 euro au Crous ajouté, d'après etudiant.gouv.fr (article publié le 16/04/2026), lu le 2026-12-10

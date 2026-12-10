@@ -16,7 +16,7 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
    coordonnées territoriales) de Dordogne ou de Haute-Vienne ont un site stable dans le temps, pour les
    citer nommément plutôt qu'un renvoi générique à santé.fr - pas fait dans cette première passe.
 
-## Les 4 fiches
+## Les 5 fiches
 
 | id | titre |
 |---|---|
@@ -24,6 +24,7 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
 | `sante-puma-c2s-et-medecin-traitant` | Être couvert pour ses frais de santé : la Puma, la C2S et le médecin traitant |
 | `sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah` | Complémentaire santé solidaire : ce qui peut m'être proposé si je touche l'ASS ou l'AAH |
 | `sante-mon-soutien-psy-seances-psychologue` | Voir un psychologue avec l'Assurance maladie : le dispositif « Mon soutien psy » |
+| `sante-remboursements-en-baisse-2027` | Soins : ce que l'Assurance maladie rembourse moins à partir de 2027 |
 
 ## Section « à qui s'adresser »
 

@@ -692,10 +692,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['compte personnel de formation', 'financer ma formation'],
     corps: "Le CPF (compte personnel de formation) permet de financer une formation à partir d'un compte associé à chaque personne active, alimenté au fil de sa vie professionnelle. Seule une formation reconnue par l'État peut être financée par ce moyen : inscrite au RNCP ou au RS (répertoire spécifique), ou un autre dispositif éligible comme la VAE, un bilan de compétences ou certains permis de conduire. Un plafond différent s'applique aussi selon ce qui est financé.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-10',
       source: { nom: 'Service-public.gouv.fr (fiche F10705)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
       lignes: [
-        { libelle: 'Mise en place des plafonds selon ce qui est financé', valeur: 'depuis le 26 février 2026', categorie: 'date', peutChanger: false }
+        { libelle: 'Mise en place des plafonds selon ce qui est financé', valeur: 'depuis le 26 février 2026', categorie: 'date', peutChanger: false },
+        { libelle: 'Participation forfaitaire par formation', valeur: '150 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Complément envisagé pour 2027', valeur: '200 euros', categorie: 'montant', peutChanger: true }
       ]
     },
     relations: [
@@ -4575,10 +4577,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['FAJ', 'aide urgente jeune 18-25 ans', 'aide ponctuelle jeune insertion'],
     corps: "Le fonds d'aide aux jeunes est une aide financière ponctuelle du conseil départemental, versée via la Mission locale, pour répondre à un besoin urgent d'un jeune en difficulté d'insertion (transport, alimentation, logement...). Le montant et les conditions varient d'un département à l'autre.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-10',
       source: { nom: 'Service-public.gouv.fr, fiche « Quelles aides pour financer le permis de conduire ? » (F13609), rubrique sur le Fonds d’aide aux jeunes', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F13609' },
       lignes: [
-        { libelle: 'Âge des jeunes concernés', valeur: 'de 18 à 25 ans', categorie: 'seuil', peutChanger: true }
+        { libelle: 'Âge des jeunes concernés', valeur: 'de 18 à 25 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Repas au Crous pour les étudiants', valeur: '1 euro', categorie: 'montant', peutChanger: true },
+        { libelle: 'Début du repas à 1 euro', valeur: 'depuis le 4 mai 2026', categorie: 'date', peutChanger: true }
       ]
     },
     relations: [

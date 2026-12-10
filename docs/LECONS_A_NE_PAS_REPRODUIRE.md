@@ -2113,3 +2113,6 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 
 ### 9.284 - Un chiffre annoncé à partir d'un essai simplifié (2026-12-10)
 **Symptôme** : « 25 titres sur une ligne à 24 px » annoncé à Denis, 17 en réalité. **Cause** : pour simuler, le contenu du titre avait été remplacé par son seul texte, sans les petits dessins qui prennent de la place. **Règle** : mesurer sur la page telle qu'elle est (ne changer que le réglage essayé), jamais sur un contenu reconstitué ; sinon le dire comme une estimation.
+
+### 9.285 - Deux sessions préparent un envoi en ligne à la même seconde (2026-12-10)
+**Symptôme** : le numéro envoyé sur GitHub n'était pas celui qui venait d'être préparé : l'autre session avait réécrit la branche `envoi-github` entre la préparation et l'envoi (sans dégât ici : même contenu, contrôlé après coup). **Cause** : la branche d'envoi est partagée par toutes les sessions. **Règle** : envoyer le numéro exact préparé (`git push origin <numero>:main`), jamais le nom de la branche ; relire le numéro affiché après l'envoi ; ne demander l'envoi qu'à une session à la fois.
