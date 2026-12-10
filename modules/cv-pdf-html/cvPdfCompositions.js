@@ -316,10 +316,10 @@ function _compoMesurer(pageEl) {
   if (met.length) { m.droite = Math.round(minL(met)); m.droiteMetier = Math.round(maxR(met)); m.metierHaut = Math.round(met.reduce(function (a, q) { return Math.min(a, q.y); }, 1e9)); m.metierBas = Math.round(met.reduce(function (a, q) { return Math.max(a, q.b); }, 0)); }
   // le corps du CV : tout ce qui suit l'en-tete (sans le calque des formes, ni nos zones)
   var suivant = tete.nextElementSibling;
-  while (suivant && suivant.matches && suivant.matches('.formes-deco, .compo-z, .marque-page, .tete-hors')) { suivant = suivant.nextElementSibling; }
+  while (suivant && suivant.matches && suivant.matches('.formes-deco, .compo-z, .marque-page, .tete-hors, .tete-hors-env')) { suivant = suivant.nextElementSibling; }
   if (suivant) { m.topCorps = Math.round((suivant.getBoundingClientRect().top - pr.top) / k); }
   var corps = [];
-  Array.prototype.forEach.call(pageEl.children, function (e) { if (e === tete || (e.matches && e.matches('.formes-deco, .compo-z, .marque-page, .tete-hors, .forme-deco-edition, .poignees-cv, script, style'))) { return; } corps = corps.concat(rects(e)); });
+  Array.prototype.forEach.call(pageEl.children, function (e) { if (e === tete || (e.matches && e.matches('.formes-deco, .compo-z, .marque-page, .tete-hors, .tete-hors-env, .forme-deco-edition, .poignees-cv, script, style'))) { return; } corps = corps.concat(rects(e)); });
   corps = corps.filter(function (q) { return q.y < m.pageH; });
   // CV a deux colonnes : la colonne est la plus etroite des deux colonnes du corps ; elle doit etre a GAUCHE (une colonne a droite n'a pas de composition pour l'instant).
   var cols = pageEl.querySelector('.corps.deux');
@@ -356,7 +356,7 @@ function _compoColorier(pageEl, zones, etendu) {
   var marcheur = doc.createTreeWalker(racineTexte, 4, null, false), n, vus = [];
   while ((n = marcheur.nextNode())) {
     if (!/\S/.test(n.nodeValue)) { continue; }
-    var p = n.parentElement; if (!p || p.closest('.compo-z, .croi-z, .formes-deco, .forme-deco-edition, .marque-page, .poignees-cv, .poi-l, .poi-h, .tete-hors, script, style')) { continue; }
+    var p = n.parentElement; if (!p || p.closest('.compo-z, .croi-z, .formes-deco, .forme-deco-edition, .marque-page, .poignees-cv, .poi-l, .poi-h, .tete-hors, .tete-hors-env, script, style')) { continue; }
     var dansTete = tete.contains(p);
     var rg = doc.createRange(); rg.selectNodeContents(n); var q = rg.getBoundingClientRect(); if (q.width < 1) { continue; }
     var x = ((q.left + q.right) / 2 - pr.left) / k, y = ((q.top + q.bottom) / 2 - pr.top) / k;
@@ -510,7 +510,7 @@ function _croisementMesurer(pageEl) {
     m.mainLeft = Math.round((large.left - pr.left) / k);
   }
   var suivant = tete.nextElementSibling;
-  while (suivant && suivant.matches && suivant.matches('.formes-deco, .compo-z, .croi-z, .marque-page, .tete-hors, .trait')) { suivant = suivant.nextElementSibling; }
+  while (suivant && suivant.matches && suivant.matches('.formes-deco, .compo-z, .croi-z, .marque-page, .tete-hors, .tete-hors-env, .trait')) { suivant = suivant.nextElementSibling; }
   if (suivant) { m.topCorps = Math.round((suivant.getBoundingClientRect().top - pr.top) / k); }
   m.coinPossible = _croisementRayon(m) >= 8;   // un angle arrondi visible demande de la place : sinon le choix est masque
   return m;
@@ -610,7 +610,7 @@ function _decorTextesTete(pageEl, tete) {
   var marcheur = doc.createTreeWalker(tete, 4, null, false), n;
   while ((n = marcheur.nextNode())) {
     if (!/\S/.test(n.nodeValue)) { continue; }
-    var p = n.parentElement; if (!p || p.closest('.poi-l, .poi-h, .tete-hors, script, style')) { continue; }
+    var p = n.parentElement; if (!p || p.closest('.poi-l, .poi-h, .tete-hors, .tete-hors-env, script, style')) { continue; }
     var rg = doc.createRange(); rg.selectNodeContents(n);
     Array.prototype.forEach.call(rg.getClientRects(), function (q) { if (q.width >= 1 && q.height >= 1) { res.push({ l: (q.left - pr.left) / k, t: (q.top - pr.top) / k, r: (q.right - pr.left) / k, b: (q.bottom - pr.top) / k }); } });
   }
@@ -642,7 +642,7 @@ function _decorPoser(pageEl, opts) {
     var marcheur = doc.createTreeWalker(tete, 4, null, false), n;
     while ((n = marcheur.nextNode())) {
       if (!/\S/.test(n.nodeValue)) { continue; }
-      var p = n.parentElement; if (!p || p.closest('.poi-l, .poi-h, .tete-hors, script, style')) { continue; }
+      var p = n.parentElement; if (!p || p.closest('.poi-l, .poi-h, .tete-hors, .tete-hors-env, script, style')) { continue; }
       var rg = doc.createRange(); rg.selectNodeContents(n); var q = rg.getBoundingClientRect(); if (q.width < 1) { continue; }
       var x = ((q.left + q.right) / 2 - pr.left) / k, y = ((q.top + q.bottom) / 2 - pr.top) / k;
       if (x >= pl.x && x <= pl.x + pl.w && y >= pl.y && y <= pl.y + pl.h) { p.style.setProperty('color', _COMPOSITIONS.SOMBRE, 'important'); p.setAttribute('data-deco-c', '1'); }

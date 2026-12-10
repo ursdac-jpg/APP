@@ -269,6 +269,7 @@ function pageIntroUnCvPlusieursMetiers() {
       _introBlocAccroche('<strong>Ces propositions ne rajoutent aucune expérience à votre CV.</strong> Vos expériences, vos formations et vos compétences restent exactement les mêmes : seuls le titre, la phrase d’accroche et la lettre changent d’un métier à l’autre.') +
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-0">Quand plusieurs métiers vous intéressent, un seul CV ne montre pas toujours le meilleur de ce que vous savez faire pour chacun. Ce module vous aide à préparer un CV par métier (dix au plus), tous construits sur votre vrai parcours, avec pour chacun un titre, une phrase d’accroche et une lettre de motivation adaptée à ce que vous cherchez.</p>') +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous déposez votre CV et vous masquez ce qui est personnel (nom, adresse, téléphone…) avant tout envoi à l’assistant en ligne.</li>' +

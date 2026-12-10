@@ -67,6 +67,8 @@ test('Missions de certification : jamais affichées d’office, un message sous 
   assert.ok(gabarit.includes('affichees: !!opts.afficherMissionsFormation'));
   assert.ok(cartes.includes('function _mepMajAvisMissionsFormation() {'));
   assert.ok(cartes.includes("if (dispo.affichees || (!dispo.certifs && !dispo.formations))"));
+  // Mode simple : le message n'y est jamais posé (décision de Denis, 09/12/2026).
+  assert.ok(cartes.includes("_mepModeSimple === 'function' && _mepModeSimple()"));
   assert.ok(cartes.includes("_mepAppelerIframePdf('_pdfBasculerAfficherMissionsFormation');"));
   // Rien dans le panneau ne coche l'option automatiquement.
   assert.ok(panneau.includes("var _cvPdfAfficherMissionsFormation = null;"));

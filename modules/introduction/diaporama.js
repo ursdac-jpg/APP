@@ -105,7 +105,7 @@ function _idpConstruireDiapos() {
 
   d.push({ notes: 'Dire le chiffre, il est lu dans l’application et suit chaque modèle ajouté. Le texte ne change jamais, seule la présentation change.',
     html: '<h2><i class="bi bi-palette" aria-hidden="true"></i>Un CV qui vous ressemble</h2><div class="idp-colonnes"><div><p class="idp-grand">' + _introPhraseModeles() + '.</p>' +
-      '<p style="margin-top:1.2cqw">Vous choisissez couleurs, formes et mise en page. Votre texte ne change jamais.</p></div>' +
+      '<p style="margin-top:1.2cqw">Trois choix : un modèle, une couleur, des formes. Le dé peut aussi choisir pour vous. Votre texte ne change jamais.</p></div>' +
       '<div class="idp-images idp-n2">' + _idpFig('modeles_creatifs', 'Modèles de CV créatifs', '') + _idpFig('modele_grand', 'Un modèle de CV en grand', '') + '</div></div>' });
 
   d.push({ notes: 'La lettre se construit avec l’assistant, phrase par phrase. Rappeler que les réponses montrées sont des exemples.',

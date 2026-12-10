@@ -19,8 +19,8 @@
     ats:                  { titre: 'Les mots de votre CV' },
     bilan:                { titre: 'Analyser ma candidature' },
     coherence:            { titre: 'Cohérence de mon dossier' },
-    lettre:               { titre: 'Écrire ma lettre avec l’assistant' },
-    entretien:            { titre: 'M’entraîner à un entretien' },
+    lettre:               { titre: 'Ma lettre de motivation' },
+    entretien:            { titre: 'M’entraîner à l’entretien' },
     employeurs:           { titre: 'Employeurs près de chez moi' },
     cadre:                { titre: 'Comprendre le cadre' },
     chiffres:             { titre: 'Comprendre les chiffres' },
@@ -74,6 +74,8 @@
     'chatgpt-recherche-web': { fichier: 'videos/gestes/chatgpt-recherche-web.mp4', libelle: 'Voir comment activer la recherche web sur ChatGPT', duree: '23 s' },
     'perplexity-demande': { fichier: 'videos/gestes/perplexity-demande.mp4', libelle: 'Voir comment faire sur Perplexity', duree: '26 s' },
     'modele': { fichier: 'videos/gestes/modele.mp4', libelle: 'Voir comment choisir un modèle', duree: '24 s' },
+    'choix-simple-cv': { fichier: 'videos/gestes/choix-simple-cv.mp4', libelle: 'Modèle, couleur, formes', duree: '2 min 30 s' },
+    'choix-simple-cv-tel': { fichier: 'videos/gestes/choix-simple-cv-tel.mp4', libelle: 'Modèle, couleur, formes', duree: '2 min 28 s' },
     'reglages-cv': { fichier: 'videos/gestes/reglages-cv.mp4', libelle: 'Voir les réglages du CV', duree: '3 min 40 s' },
     'reglages-cv-tel': { fichier: 'videos/gestes/reglages-cv-tel.mp4', libelle: 'Voir les réglages du CV', duree: '3 min 34 s' },
     'grand-apercu': { fichier: 'videos/gestes/grand-apercu.mp4', libelle: 'Voir comment utiliser le grand aperçu', duree: '1 min 35 s' },
@@ -86,7 +88,7 @@
     // Nouveautés : un film pour la page, puis UN FILM PAR PARTIE sous la ligne « Nouveautés » (consigne 723, 06/12/2026). Titres courts et différents (deux lignes au plus sur téléphone), durées reprises du film tourné.
     'nouveautes': { fichier: 'videos/gestes/nouveautes.mp4', libelle: 'La page Nouveautés : mode d’emploi', duree: '1 min 17 s' },
     'nouveautes-appli': { fichier: 'videos/gestes/nouveautes-appli.mp4', libelle: 'Les ajouts de l’application', duree: '1 min 6 s' },
-    'nouveautes-regles': { fichier: 'videos/gestes/nouveautes-regles.mp4', libelle: 'Lire une fiche de droits', duree: '1 min 16 s' },
+    'nouveautes-regles': { fichier: 'videos/gestes/nouveautes-regles.mp4', libelle: 'Lire une fiche de droits', duree: '1 min 46 s' },
     'nouveautes-chiffres': { fichier: 'videos/gestes/nouveautes-chiffres.mp4', libelle: 'Lire un chiffre', duree: '1 min 1 s' },
     'nouveautes-corriges': { fichier: 'videos/gestes/nouveautes-corriges.mp4', libelle: 'Pourquoi tout est publié', duree: '41 s' },
     'main-ctrl': { fichier: 'videos/gestes/main-ctrl.mp4', libelle: 'Voir comment copier et coller à la main', duree: '29 s' },
@@ -102,7 +104,7 @@
   };
   // Films en deux versions (décision de Denis, 04/12/2026, option B) : la version « téléphone » (image en hauteur, texte lisible sur un petit écran, même frise, mêmes noms de passage) est servie sur un petit écran, la version d'ordinateur partout ailleurs.
   // La clé de la version téléphone est la clé du film suivie de « -tel » ; elle a sa propre entrée dans VIDEOS_GESTES et dans data/resumesVideos.js (les instants du film en hauteur ne sont pas ceux du film d'ordinateur).
-  var FILMS_EN_DEUX_VERSIONS = { 'reglages-cv': 'reglages-cv-tel', 'grand-apercu': 'grand-apercu-tel' };
+  var FILMS_EN_DEUX_VERSIONS = { 'choix-simple-cv': 'choix-simple-cv-tel', 'reglages-cv': 'reglages-cv-tel', 'grand-apercu': 'grand-apercu-tel' };
   function surTelephone() { return typeof matchMedia === 'function' && matchMedia('(max-width: 768px)').matches; }
   function filmPourAppareil(id) { return (FILMS_EN_DEUX_VERSIONS[id] && surTelephone()) ? FILMS_EN_DEUX_VERSIONS[id] : id; }
   function estFilmEnHauteur(fichier) { return /-tel\.mp4$/.test(String(fichier || '')); }

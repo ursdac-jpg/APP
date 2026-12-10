@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : la carte « Formes géométriques » sous le dé (09/12/2026)</title>
+<style>
+/* Maquette seule (concept, étape 1) : rien n'est branché sur l'application. Chaque couleur a sa valeur en mode sombre. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #eef1f5; color: #14213d; padding: 20px; line-height: 1.45; }
+h1 { font-size: 1.3rem; margin-bottom: .3rem; }
+h2 { font-size: 1.02rem; margin-bottom: .4rem; }
+.intro { max-width: 1100px; margin: 0 auto 1rem; font-size: .95rem; color: #3b4a63; }
+.scene { max-width: 1100px; margin: 1rem auto; display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.col-notes { flex: 1 1 320px; max-width: 540px; font-size: .92rem; }
+.col-notes ul { padding-left: 1.1rem; margin-bottom: .8rem; }
+.col-notes li { margin-bottom: .35rem; }
+.reco { background: #e7f6ec; border: 1px solid #8fcea4; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.risque { background: #fff4e0; border: 1px solid #f0c27a; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.question { background: #e7f0ff; border: 1px solid #9db0cc; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.regl { background: #fff; border: 2px solid #9db0cc; border-radius: .6rem; padding: .6rem .8rem; margin-bottom: .8rem; max-width: 380px; }
+.regl .tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+.regl .x { border: 1px solid #9db0cc; background: #fff; border-radius: 50%; width: 1.8rem; height: 1.8rem; cursor: pointer; }
+.regl .rangee { display: flex; gap: .4rem; flex-wrap: wrap; margin: .3rem 0; }
+.regl button.b { border: 2px solid #0d6efd; background: #fff; color: #0d6efd; border-radius: .5rem; padding: .3rem .7rem; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.regl button.b.on { background: #0d6efd; color: #fff; }
+.rouvrir { display: none; border: 2px solid #9db0cc; background: #fff; border-radius: .5rem; padding: .35rem .7rem; font: inherit; cursor: pointer; margin-bottom: .8rem; }
+
+.frame { width: 360px; height: 780px; border: 10px solid #1d2433; border-radius: 34px; overflow: hidden; position: relative; background: var(--bg-page); color: var(--text); font-size: 15px; }
+.frame { --bg-page: #f6f8fb; --bg-card: #fff; --bg-sub: #eef2f8; --text: #14213d; --muted: #52607a; --border: #b6c3d8; --accent: #0d6efd; --accent-fond: #e7f0ff; --info-fond: #fff7e6; --info-bord: #e0a43b; }
+.frame[data-theme="sombre"] { --bg-page: #10151f; --bg-card: #1a2230; --bg-sub: #232d40; --text: #eef2fa; --muted: #aab6cc; --border: #4a5876; --accent: #6ea8fe; --accent-fond: #1f2f4d; --info-fond: #3a2f17; --info-bord: #ffc66b; }
+.ecran { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 12px 12px 18px; }
+.titre { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.titre h3 { font-size: 1.05rem; flex: 1; }
+.rond { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent); font-weight: 800; font-size: 1rem; cursor: pointer; display: grid; place-items: center; padding: 0; font-family: Georgia, serif; font-style: italic; }
+.duo { display: flex; gap: 8px; margin-bottom: 8px; }
+.gros { flex: 1; height: 48px; border: 1px solid var(--accent); background: var(--bg-card); border-radius: .5rem; font-size: 1.4rem; cursor: pointer; }
+.petit { width: 48px; height: 48px; border: 1px solid var(--border); background: var(--bg-card); border-radius: .5rem; font-size: 1.1rem; cursor: pointer; }
+.gros:focus-visible, .petit:focus-visible, .rond:focus-visible, .mode:focus-visible, .bt:focus-visible, .sw:focus-visible, .coin:focus-visible, .vig:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.carte { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: .5rem .6rem; margin-bottom: 8px; }
+.carte-tete { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.carte-tete h4 { font-size: .95rem; flex: 1; }
+.carte-tete .rond { width: 34px; height: 34px; font-size: .9rem; }
+.modes { display: flex; gap: 6px; }
+.mode { flex: 1; min-width: 0; padding: 0 2px; height: 42px; border: 1px solid var(--border); background: var(--bg-card); color: var(--accent); border-radius: .5rem; font: inherit; font-weight: 700; font-size: .84rem; cursor: pointer; }
+.mode.on { border: 2px solid var(--accent); background: var(--accent-fond); }
+.bulle { background: var(--info-fond); border: 1px solid var(--info-bord); border-radius: .5rem; padding: .5rem .6rem; font-size: .84rem; margin-bottom: 6px; }
+.bulle[hidden] { display: none; }
+.bulle b { display: block; margin-bottom: 2px; }
+.expl { display: flex; gap: 6px; align-items: center; margin: 4px 0 8px; }
+.expl svg { width: 34px; height: 34px; color: #2f6690; flex: 0 0 auto; }
+.expl .mini { width: 44px; flex: 0 0 auto; aspect-ratio: 794/1123; background: #fff; border: 1px solid var(--border); position: relative; overflow: hidden; color: #2f6690; }
+.expl .mini svg { position: absolute; width: 42px; height: 42px; right: -8px; bottom: -8px; }
+.detail { border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 8px; }
+.detail h5 { font-size: .86rem; margin: 8px 0 4px; }
+.bt { width: 100%; min-height: 40px; border: 1px solid var(--border); background: var(--bg-card); color: var(--accent); border-radius: .5rem; font: inherit; font-weight: 700; font-size: .86rem; cursor: pointer; margin-bottom: 6px; }
+.defile { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+.vig { flex: 0 0 62px; border: 2px solid var(--border); background: var(--bg-sub); border-radius: 8px; padding: 3px; cursor: pointer; font: inherit; color: var(--text); font-size: .62rem; font-weight: 600; }
+.vig.on { border-color: var(--accent); background: var(--accent-fond); }
+.vig .m { width: 100%; aspect-ratio: 794/1123; background: #fff; position: relative; overflow: hidden; color: #2f6690; display: block; border: 1px solid var(--border); }
+.vig .m svg { position: absolute; right: -6px; bottom: -6px; width: 34px; height: 34px; }
+.place { display: flex; gap: 10px; align-items: center; }
+.papier { position: relative; width: 70px; padding: 14px; box-sizing: content-box; flex: 0 0 auto; }
+.papier .f { aspect-ratio: 794/1123; background: #fff; border: 1px solid var(--border); position: relative; overflow: hidden; color: #2f6690; }
+.papier .f svg { position: absolute; right: -6px; bottom: -6px; width: 34px; height: 34px; }
+.coin { position: absolute; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent); cursor: pointer; font-size: .7rem; font-weight: 700; padding: 0; display: grid; place-items: center; }
+.coin.on { background: var(--accent); color: #fff; }
+.coin.hg { left: 0; top: 0; } .coin.hd { right: 0; top: 0; } .coin.bg { left: 0; bottom: 0; } .coin.bd { right: 0; bottom: 0; }
+.coin.occupe { border-style: dashed; border-color: #b26a00; color: #b26a00; }
+.frame[data-theme="sombre"] .coin.occupe { border-color: #ffc66b; color: #ffc66b; }
+.pastilles { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; padding: 0; }
+.sw.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cvcadre { width: 100%; display: flex; justify-content: center; margin-bottom: 8px; }
+.cv { position: relative; width: 190px; aspect-ratio: 794/1123; background: #fff; border: 1px solid var(--border); overflow: hidden; color: #2f6690; }
+.cv .nom { position: absolute; left: 14px; top: 12px; font-weight: 800; font-size: 11px; line-height: 1.05; }
+.cv .t { position: absolute; left: 14px; right: 14px; height: 3px; background: #7a8497; opacity: .6; border-radius: 2px; }
+.cv svg.f { position: absolute; mix-blend-mode: multiply; opacity: .35; }
+.cv svg.f.contour * { fill: none !important; stroke: currentColor; stroke-width: 2; }
+.etat { font-size: .8rem; color: var(--muted); min-height: 2.6em; margin-bottom: 6px; }
+.tuiles { display: flex; gap: 6px; }
+.tuile { flex: 0 0 70px; height: 90px; background: var(--bg-sub); border: 2px solid var(--border); border-radius: 8px; display: grid; place-items: end center; font-size: .65rem; padding-bottom: 4px; }
+.cote { display: flex; gap: 10px; margin: .4rem 0; }
+.cote .barre { background: #fff; border: 1px solid #b6c3d8; border-radius: .4rem; padding: .3rem .5rem; font-size: .82rem; flex: 1; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Maquette : la carte « Formes géométriques » placée juste sous le dé</h1>
+  <p>Votre idée : la personne dit <b>d'abord</b> si elle veut des formes (Aucune / Figures / Composition), <b>puis</b> elle touche le dé : le dé respecte son choix et ne la surprend jamais. Tout est cliquable : essayez les trois choix, la bulle « i », le dé (il annonce ce qu'il vient de faire), le défilé et les coins.</p>
+</div>
+
+<div class="scene">
+  <div>
+    <div class="rouvrir" id="rouvrir">Rouvrir les réglages de la maquette</div>
+    <div class="regl" id="regl">
+      <div class="tete"><b>Réglages de la maquette</b><button class="x" id="fermerRegl" aria-label="Fermer ces réglages" type="button">×</button></div>
+      <div class="rangee"><button class="b on" data-theme-bt="clair" type="button">Mode clair</button><button class="b" data-theme-bt="sombre" type="button">Mode sombre</button></div>
+      <p style="font-size:.8rem;color:#52607a">Au démarrage, le choix est « Aucune » : le dé ne pose aucune forme.</p>
+    </div>
+
+    <div class="frame" id="frame" data-theme="clair">
+      <div class="ecran">
+        <div class="titre"><h3>Choisissez un modèle</h3><button class="rond" type="button" title="Que font ces boutons ?" aria-label="Que font ces boutons ?" style="font-family:inherit;font-style:normal">💡</button></div>
+        <div class="duo"><button class="gros" type="button" id="de" title="Style rapide : un style complet au hasard" aria-label="Style rapide : un style complet au hasard">🎲</button><button class="gros" type="button" title="Mise en page" aria-label="Mise en page">📐</button><button class="petit" type="button" title="Revenir en arrière" aria-label="Revenir en arrière">↩️</button></div>
+
+        <div class="carte" id="carte">
+          <div class="carte-tete"><h4>Formes géométriques</h4><button class="rond" id="btI" type="button" aria-expanded="false" aria-controls="bulle" title="C'est quoi, une figure ? une composition ?" aria-label="C'est quoi, une figure ? une composition ?">i</button></div>
+          <div class="bulle" id="bulle" role="region" aria-label="Figures et compositions" hidden>
+            <b>Une figure</b> : une forme simple posée sur le CV.
+            <div class="expl" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor" opacity=".55"/></svg>
+              <svg viewBox="0 0 100 100"><polygon points="50,4 96,50 50,96 4,50" fill="currentColor" opacity=".55"/></svg>
+              <svg viewBox="0 0 100 100"><polygon points="25,4 75,4 98,50 75,96 25,96 2,50" fill="currentColor" opacity=".55"/></svg>
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14" opacity=".55"/></svg>
+            </div>
+            <b>Une composition</b> : un petit groupe de figures, déjà dessiné, que vous posez dans le coin de votre choix. Vous pouvez ensuite le déplacer partout comme une seule forme.
+            <div class="expl" aria-hidden="true"><span class="mini"><svg viewBox="0 0 100 100"><circle cx="70" cy="70" r="34" fill="currentColor" opacity=".3"/><circle cx="62" cy="62" r="22" fill="currentColor" opacity=".3"/><circle cx="55" cy="55" r="12" fill="currentColor" opacity=".5"/></svg></span><span style="font-size:.78rem">Exemple : « Trois cercles », dans le coin en bas à droite.</span></div>
+          </div>
+          <div class="modes" role="group" aria-label="Formes géométriques">
+            <button class="mode on" type="button" data-mode="aucune" aria-pressed="true">Aucune</button>
+            <button class="mode" type="button" data-mode="figures" aria-pressed="false">Figures</button>
+            <button class="mode" type="button" data-mode="compo" aria-pressed="false">Composition</button>
+          </div>
+          <div class="detail" id="detail" hidden></div>
+        </div>
+
+        <div class="etat" id="etat" aria-live="polite"></div>
+        <div class="cvcadre"><div class="cv" id="cv"><div class="nom">Camille<br>MARTIN</div></div></div>
+        <div class="carte"><h4 style="font-size:.95rem;margin-bottom:6px">Les modèles (38)</h4><div class="tuiles"><div class="tuile">Standard</div><div class="tuile">Sobre 1</div><div class="tuile">Sobre 2</div><div class="tuile">Créatif</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-notes">
+    <h2>Ce que montre la maquette</h2>
+    <ul>
+      <li><b>Où</b> : juste sous les trois boutons du haut (dé, mise en page, retour), <b>avant</b> le CV et les modèles. La personne répond à « des formes ? » avant de toucher le dé.</li>
+      <li><b>Fermée, la carte tient en deux lignes</b> : le titre avec son « i », puis les trois choix. C'est tout ce qui s'ajoute au-dessus du CV tant que le choix est « Aucune » (environ 90 px).</li>
+      <li><b>Le « i »</b> ouvre une bulle (comme celle des expériences) : une phrase et quelques figures dessinées pour « figure », une phrase et un exemple dessiné pour « composition ».</li>
+      <li><b>Le dé obéit</b> : Aucune = aucune forme, Figures = 2 à 4 figures au hasard, Composition = une composition au hasard dans un coin libre. Le message sous la carte dit ce que le dé vient de faire.</li>
+      <li><b>Les réglages ne s'ouvrent que si besoin</b> : en « Figures » ou « Composition », une zone se déplie sous les trois choix (autre tirage, défilé, coin, couleur, remplissage). En « Aucune », rien.</li>
+      <li>Les boutons dé et équerre ne changent pas (même famille d'icônes).</li>
+    </ul>
+    <div class="reco"><b>Recommandé.</b> Choix par défaut « Aucune » sur un CV neuf, carte juste sous le dé (la personne la voit et répond avant de le toucher), réglages repliés tant qu'on ne choisit pas autre chose. Le premier modèle tiré au hasard n'a alors jamais de forme : aucune surprise.</div>
+    <div class="risque"><b>Simple / risqué (audit du code réel).</b>
+      <ul style="margin-top:.4rem">
+        <li><b>Simple</b> : la carte existe déjà (une seule fonction, posée à deux endroits). Il s'agit de la déplacer sous le dé, d'ajouter le « i » (même mécanique que celui des expériences) et de faire obéir le dé au choix.</li>
+        <li><b>Risqué</b> : le tirage du premier modèle et du dé appellent aujourd'hui un tirage de formes au hasard : à brancher sur « le choix courant » (Aucune, Figures, Composition) en trois endroits de <code>js/app.js</code>, avec leurs tests.</li>
+        <li><b>Contrainte</b> : la carte pousse le CV d'environ 90 px vers le bas (« Aucune ») et jusqu'à 400 px quand les réglages sont ouverts ; en « Plus d'options », la même carte reste en tête de la rubrique des formes.</li>
+        <li>Aucun point bloquant.</li>
+      </ul>
+    </div>
+    <div class="question"><b>À trancher</b>
+      <ul style="margin-top:.4rem">
+        <li>Les réglages (coin, couleur, remplissage) restent-ils dans cette carte, sous les trois choix, ou dans une zone « Plus d'options » ? Recommandé : ici, repliés tant qu'on est en « Aucune ».</li>
+        <li>Le texte de la bulle « i » et les exemples vous conviennent-ils ?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var etat = { mode: 'aucune', compo: 'cercles', coin: 'bd', couleur: 'cv', teinte: '#9db8d9', style: 'plein', tous: false };
+  var TEINTES = ['#9db8d9', '#a8d5ba', '#f3d58a', '#f0b4a8', '#d3b5e5', '#b5e0e0', '#f5c6d6'];
+  var COMPOS = [['cercles', 'Trois cercles', '<circle cx="70" cy="70" r="34"/><circle cx="62" cy="62" r="22"/><circle cx="55" cy="55" r="12"/>'], ['anneaux', 'Anneaux', '<circle cx="70" cy="70" r="34" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="70" cy="70" r="18" fill="none" stroke="currentColor" stroke-width="9"/>'], ['losanges', 'Losanges', '<polygon points="70,44 96,70 70,96 44,70"/><polygon points="40,60 56,76 40,92 24,76"/>'], ['hexagones', 'Hexagones', '<polygon points="60,40 80,40 90,60 80,80 60,80 50,60"/><polygon points="36,64 52,64 60,80 52,96 36,96 28,80"/>'], ['pilules', 'Pilules', '<rect x="30" y="56" width="66" height="16" rx="8"/><rect x="40" y="78" width="56" height="16" rx="8"/>'], ['bulles', 'Bulles', '<circle cx="74" cy="74" r="20"/><circle cx="44" cy="84" r="12"/><circle cx="84" cy="42" r="8"/>']];
+  var FIG = ['<circle cx="50" cy="50" r="46"/>', '<polygon points="50,4 96,50 50,96 4,50"/>', '<polygon points="25,4 75,4 98,50 75,96 25,96 2,50"/>', '<circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14"/>', '<polygon points="4,4 96,4 4,96"/>', '<rect x="6" y="22" width="88" height="56" rx="12"/>'];
+  var $ = function (id) { return document.getElementById(id); };
+  function couleurCss() { return etat.couleur === 'claire' ? etat.teinte : (etat.couleur === 'gris' ? '#8a8f98' : '#2f6690'); }
+  function dessinCompo(id) { var c = COMPOS.filter(function (x) { return x[0] === id; })[0]; return c[2]; }
+  function texteCv() {
+    var h = '<div class="nom">Camille<br>MARTIN</div>';
+    for (var i = 0; i < 9; i++) { h += '<div class="t" style="top:' + (62 + i * 9) + 'px;' + (i % 3 === 2 ? 'right:70px;' : '') + '"></div>'; }
+    return h;
+  }
+  var figures = [];
+  function tirerFigures() {
+    figures = []; var n = 2 + Math.floor(Math.random() * 3), places = [[120, 90, 40], [20, 150, 36], [120, 190, 44], [70, 220, 30]];
+    for (var i = 0; i < n; i++) { figures.push({ svg: FIG[Math.floor(Math.random() * FIG.length)], x: places[i][0] + Math.random() * 8, y: places[i][1], s: places[i][2] }); }
+  }
+  function dessinerCv() {
+    var h = texteCv(), col = couleurCss(), ctr = etat.style === 'contour' ? ' contour' : '';
+    if (etat.mode === 'figures') {
+      figures.forEach(function (f) { h += '<svg class="f' + ctr + '" viewBox="0 0 100 100" style="left:' + f.x + 'px;top:' + f.y + 'px;width:' + f.s + 'px;height:' + f.s + 'px;color:' + col + '"><g fill="currentColor">' + f.svg + '</g></svg>'; });
+    } else if (etat.mode === 'compo') {
+      var tr = { bd: '', bg: 'scaleX(-1)', hd: 'scale(-1,-1)', hg: 'scaleY(-1)' }[etat.coin], pos = { bd: 'right:-4px;bottom:-4px;', bg: 'left:-4px;bottom:-4px;', hd: 'right:-4px;top:-4px;', hg: 'left:-4px;top:-4px;' }[etat.coin];
+      h += '<svg class="f' + ctr + '" viewBox="0 0 100 100" style="' + pos + 'width:100px;height:100px;color:' + col + ';transform:' + tr + '"><g fill="currentColor">' + dessinCompo(etat.compo) + '</g></svg>';
+    }
+    $('cv').innerHTML = h;
+  }
+  function miniPapier(coin, compo) {
+    var tr = { bd: '', bg: 'scaleX(-1)', hd: 'scale(-1,-1)', hg: 'scaleY(-1)' }[coin], pos = { bd: 'right:-6px;bottom:-6px;', bg: 'left:-6px;bottom:-6px;', hd: 'right:-6px;top:-6px;', hg: 'left:-6px;top:-6px;' }[coin];
+    return '<svg viewBox="0 0 100 100" style="' + pos + 'transform:' + tr + '"><g fill="currentColor" opacity=".5">' + dessinCompo(compo) + '</g></svg>';
+  }
+  function detail() {
+    var d = $('detail');
+    if (etat.mode === 'aucune') { d.hidden = true; d.innerHTML = ''; return; }
+    d.hidden = false;
+    var h = '';
+    if (etat.mode === 'figures') { h += '<button class="bt" type="button" id="btAutres">Tirer d’autres figures</button>'; }
+    else {
+      h += '<button class="bt" type="button" id="btAutre">Une autre composition</button><div class="defile">';
+      COMPOS.forEach(function (c) { h += '<button class="vig' + (c[0] === etat.compo ? ' on' : '') + '" type="button" data-c="' + c[0] + '"><span class="m">' + miniPapier('bd', c[0]) + '</span>' + c[1] + '</button>'; });
+      h += '</div><button class="bt" type="button" id="btTous">Voir toutes les compositions (60)</button>';
+      h += '<h5>Dans quel coin ?</h5><div class="place"><div class="papier"><div class="f">' + miniPapier(etat.coin, etat.compo) + '</div>';
+      [['hg', 1], ['hd', 1], ['bg', 0], ['bd', 0]].forEach(function (k) { h += '<button class="coin ' + k[0] + (k[1] ? ' occupe' : '') + (etat.coin === k[0] ? ' on' : '') + '" type="button" data-coin="' + k[0] + '" aria-label="Coin ' + k[0] + '">' + (etat.coin === k[0] ? '✓' : (k[1] ? '!' : '')) + '</button>'; });
+      h += '</div><p style="font-size:.78rem;color:var(--muted)">Les coins marqués « ! » ont du texte dessous : possible, mais pas recommandé.</p></div>';
+    }
+    h += '<h5>Couleur</h5><div class="pastilles">';
+    h += '<button class="sw' + (etat.couleur === 'cv' ? ' on' : '') + '" type="button" data-col="cv" style="background:#2f6690" aria-label="Couleur du CV"></button><button class="sw' + (etat.couleur === 'gris' ? ' on' : '') + '" type="button" data-col="gris" style="background:#8a8f98" aria-label="Gris"></button>';
+    TEINTES.forEach(function (t) { h += '<button class="sw' + (etat.couleur === 'claire' && etat.teinte === t ? ' on' : '') + '" type="button" data-col="claire" data-t="' + t + '" style="background:' + t + '" aria-label="Teinte claire"></button>'; });
+    h += '</div><h5>Remplissage</h5><div class="deux"><button class="mode' + (etat.style === 'plein' ? ' on' : '') + '" type="button" data-st="plein">Plein</button><button class="mode' + (etat.style === 'contour' ? ' on' : '') + '" type="button" data-st="contour">Contour</button></div>';
+    d.innerHTML = h;
+    var q = function (s, f) { var e = d.querySelector(s); if (e) { e.addEventListener('click', f); } };
+    q('#btAutres', function () { tirerFigures(); etat.msg = 'Autres figures tirées (2 à 4).'; maj(); });
+    q('#btAutre', function () { var c = COMPOS[Math.floor(Math.random() * COMPOS.length)][0]; etat.compo = c; etat.msg = 'Autre composition.'; maj(); });
+    q('#btTous', function () { etat.msg = 'Dans l’application : la grille de toutes les compositions s’ouvre ici (voir la maquette 2).'; maj(); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-c]'), function (b) { b.addEventListener('click', function () { etat.compo = b.getAttribute('data-c'); maj(); }); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-coin]'), function (b) { b.addEventListener('click', function () { etat.coin = b.getAttribute('data-coin'); maj(); }); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-col]'), function (b) { b.addEventListener('click', function () { etat.couleur = b.getAttribute('data-col'); if (b.getAttribute('data-t')) { etat.teinte = b.getAttribute('data-t'); } maj(); }); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-st]'), function (b) { b.addEventListener('click', function () { etat.style = b.getAttribute('data-st'); maj(); }); });
+  }
+  function maj() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) { var on = b.getAttribute('data-mode') === etat.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    $('etat').textContent = etat.msg || '';
+    dessinerCv(); detail();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+    b.addEventListener('click', function () {
+      etat.mode = b.getAttribute('data-mode');
+      if (etat.mode === 'figures') { tirerFigures(); etat.msg = 'Figures : 2 à 4 posées un peu partout. Touchez-en une sur le CV pour la déplacer, l’agrandir, l’étirer, la tourner, la foncer ou l’effacer.'; }
+      else if (etat.mode === 'compo') { etat.msg = 'Composition « ' + COMPOS.filter(function (c) { return c[0] === etat.compo; })[0][1] + ' » : touchez-la sur le CV pour la déplacer partout.'; }
+      else { etat.msg = 'Aucune forme sur le CV.'; }
+      maj();
+    });
+  });
+  $('de').addEventListener('click', function () {
+    var m = { aucune: 'Un autre modèle, sans aucune forme (vous avez choisi « Aucune »).', figures: 'Un autre modèle, avec de nouvelles figures (2 à 4).', compo: 'Un autre modèle, avec une autre composition.' };
+    if (etat.mode === 'figures') { tirerFigures(); } else if (etat.mode === 'compo') { etat.compo = COMPOS[Math.floor(Math.random() * COMPOS.length)][0]; }
+    etat.msg = m[etat.mode]; maj();
+  });
+  $('btI').addEventListener('click', function () { var b = $('bulle'), ouvrir = b.hidden; b.hidden = !ouvrir; $('btI').setAttribute('aria-expanded', ouvrir ? 'true' : 'false'); });
+  $('fermerRegl').addEventListener('click', function () { $('regl').style.display = 'none'; $('rouvrir').style.display = 'block'; });
+  $('rouvrir').addEventListener('click', function () { $('regl').style.display = 'block'; this.style.display = 'none'; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-bt]'), function (b) {
+    b.addEventListener('click', function () {
+      $('frame').setAttribute('data-theme', b.getAttribute('data-theme-bt'));
+      Array.prototype.forEach.call(document.querySelectorAll('[data-theme-bt]'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+  etat.msg = 'Aucune forme sur le CV : le dé ne posera aucune forme.';
+  maj();
+})();
+</script>
+</body>
+</html>

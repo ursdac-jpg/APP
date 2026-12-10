@@ -22,6 +22,7 @@ sources:
   - "region-na-bourses-sanitaires-sociales | Bourse régionale des formations sanitaires et sociales (Nouvelle-Aquitaine) | https://jeunes.nouvelle-aquitaine.fr/formation/etudier/formations-sociales-paramedicales-et-sante-une-bourse-regionale | 2026-09-08"
   - "institut-engagement | Institut de l'Engagement | https://www.engagement.fr/ | 2026-09-08"
   - "agefiph-aides-financieres | Les aides financières de l'AGEFIPH | https://www.agefiph.fr/aides-financieres | 2026-09-05"
+  - "moncompteformation-evolution-octobre-2026 | Mon Compte Formation : évolution des règles d'utilisation du CPF à compter du 2 octobre 2026 | https://www.moncompteformation.gouv.fr/espace-public/evolution-des-regles-dutilisation-du-cpf-compter-du-2-octobre-2026 | 2026-12-10"
 structures:
   - "apec | APEC : conseil en évolution professionnelle pour les cadres et les jeunes diplômés du supérieur | https://www.apec.fr/ | 2026-09-04"
   - "asso-mission-locale-du-bergeracois-24 | Mission locale du Bergeracois : conseil en évolution professionnelle pour les 16-25 ans, et Espace régional d'information de proximité (ERIP) ouvert à tout public (métiers, formation, reconversion, création d'activité), sur le Sud Dordogne (24) | https://www.missionlocaledubergeracois.com/ | 2026-09-07"

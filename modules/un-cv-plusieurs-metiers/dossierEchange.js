@@ -77,7 +77,7 @@ function ucpmDossierPourCv(etat, id) {
 // (moins de UCPM_MARGE_SECURITE_PX) peut déborder sur une deuxième page à l'impression, alors qu'il tient sur une page à l'écran (ucpmCvTresRempli, logiqueDocuments.js).
 function ucpmEspaceLibreDocument(doc) {
   try {
-    var pagesEls = doc.querySelectorAll('.page-a4');
+    var pagesEls = (typeof _cvPagesA4 === 'function') ? _cvPagesA4(doc) : doc.querySelectorAll('.page-a4');
     var derniere = pagesEls.length ? pagesEls[pagesEls.length - 1] : null;
     if (!derniere) { return null; }
     var basPage = derniere.getBoundingClientRect().bottom;
@@ -150,7 +150,7 @@ function ucpmRendreCopie(copie, idCache) {
         var styles = ucpmStylesDuCv(doc);
         var clone = conteneur.cloneNode(true);
         Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'), function (el) { el.removeAttribute('contenteditable'); });
-        var pages = doc.querySelectorAll('.page-a4').length || 1;
+        var pages = ((typeof _cvPagesA4 === 'function') ? _cvPagesA4(doc) : doc.querySelectorAll('.page-a4')).length || 1;
         var libre = ucpmEspaceLibreDocument(doc);
         var police = (doc.defaultView && doc.defaultView.getComputedStyle) ? doc.defaultView.getComputedStyle(cv).fontFamily : '';
         var resultat = { html: clone.innerHTML, css: styles, nbPages: pages, hauteurPage: Math.round(hauteur), police: police, libre: libre };

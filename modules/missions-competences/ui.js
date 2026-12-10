@@ -759,7 +759,7 @@ function mcMessageCVChemin(profilTexte) {
     mcSectionChoixPersonne(dossier.etapeMC, dossier.experiences || []));
 }
 
-/* ---------- Lot 6 (consigne 312) : voie 3, « Le refaire moi-même dans un modèle » (modules/cv-sans-assistant/) ----------
+/* ---------- Lot 6 (consigne 312) : voie 3, « Le refaire moi-même » (modules/cv-sans-assistant/) ----------
    Même bouton et même panneau que la voie 1 (_mcRepHtmlPanneau), sur chaque carte d'expérience de la page « Vérifier mes fiches ».
    Ici les missions sont une LISTE DE TEXTES (fiche.experience[n].missions) et les compétences vont dans les rubriques de la fiche (competences, qualites) :
    la conversion avec le texte à lignes du dossier se fait déjà, en un seul endroit, à la fin du parcours (csaRestituerMissions). Rien n'est reformulé :

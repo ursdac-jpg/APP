@@ -19,6 +19,7 @@ Le « Retour » de « Créer un nouveau CV », plus grave que noté (boucle sans
 - Points 1 à 5 faits. Recette rejouée sur le code final, clair et sombre, 375 et 1280 px : 88/88, 0 écart (le rapport reste hors dépôt, voulu).
 - Point 6 : 226 essais joués. 214 réussis, 11 en échec, 1 trop long. Les 11 échouaient pareil sur la version d’avant (b1ce36a7) : contrôles en retard sur des changements voulus, aucun défaut de l’application. Ils sont remis à jour (leçon 9.277) et rejoués : 11 sur 11.
 - `enteteDecale` (en-têtes de CV décalés, deux passes sur une quarantaine de modèles) dépasse 3 600 s même seul : non rejoué en entier, comme déjà noté dans `ETAT_DES_CHANTIERS.md` (à jouer en deux moitiés). Il ne touche rien de ce qui a changé ici (navigation, barre du haut, « Bien utiliser l’IA »).
+- Envoi GitHub 0d649eb8 le 09/12/2026 (arbre = master 9ee38f95).
 - Corrections de l’application faites pendant cette vérification : « Retour » de « Créer un nouveau CV » (boucle, « Votre objectif »), barre « Réponse » allumée (reprise, version rapide), « Continuer » de « Mes modèles à compléter » qui montre son message.
 
 ## Reste à faire, dans cet ordre

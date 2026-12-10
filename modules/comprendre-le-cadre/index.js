@@ -586,6 +586,13 @@ function _comprendreLeCadreParserSourcesCollecte(texteCollecte) {
   return table;
 }
 
+// Le titre affiché d'une source : celui de la collecte ; à défaut le nom du site, jamais son nom de code (constaté le 10/12/2026 : 64 sources s'affichaient en code).
+function _comprendreLeCadreTitreSource(nom, titre, adresse) {
+  if (titre) { return titre; }
+  var site = /^https?:\/\/(?:www\.)?([^\/?#]+)/.exec(String(adresse || ''));
+  return site ? 'Page du site ' + site[1] : 'Autre source';
+}
+
 // Pour chaque fiche de `fiches` (du rayon `id`) : le nom lisible de ses sources (collecte du rayon) et l'adresse, seulement si elle est vérifiée (LECONS 9.16). Renvoie une promesse.
 // Une seule source : le chargement d'un rayon entier ET celui d'une seule fiche (page « Nouveautés ») passent par ici.
 function _comprendreLeCadreResoudreSources(fiches, id) {
@@ -601,7 +608,7 @@ function _comprendreLeCadreResoudreSources(fiches, id) {
         var l = liens[nom];
         var verifie = !!(l && l.dateVerification);
         return {
-          nom: nom, titre: titres[nom] || nom,
+          nom: nom, titre: _comprendreLeCadreTitreSource(nom, titres[nom], l && l.url),
           url: verifie ? l.url : '', date: verifie ? l.dateVerification : '', verifie: verifie
         };
       });
@@ -981,11 +988,80 @@ function _comprendreLeCadreChampBloc(item, champ) {
   return v;
 }
 
-// Date d'un changement ('AAAA-MM-JJ') : la plus tardive des dates « en vigueur » et « publié » de sa ligne Type ; sinon la première date de cette ligne ;
+// Les dates écrites en toutes lettres (« 1er juin 2026 ») sont lues comme les autres : sans cela, la carte prenait le mois de publication du fichier (SMIC du 1er juin affiché « Depuis le 1er septembre », corrigé le 10/12/2026).
+var _COMPRENDRE_LE_CADRE_MOIS_ECRITS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function _comprendreLeCadreDatesEnChiffres(texte) {
+  return String(texte || '').replace(/(^|[^0-9])(1er|[0-9]{1,2}) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) ([0-9]{4})/gi, function (tout, avant, jour, mois, an) {
+    return avant + an + '-' + ('0' + (_COMPRENDRE_LE_CADRE_MOIS_ECRITS.indexOf(mois.toLowerCase()) + 1)).slice(-2) + '-' + ('0' + parseInt(jour, 10)).slice(-2);
+  });
+}
+
+// Les dates AFFICHÉES d'un changement, lues dans sa ligne « Type » (décisions de Denis, 10/12/2026) : `vigueur` (en vigueur, applicable), `publie` (le texte est dit publié) et, à défaut,
+// `presente` (présenté, expliqué ou annoncé ; une actualité qui parle du texte n'est pas sa publication). `nature` = le reste de la ligne, rien n'est perdu. Une date absente n'est jamais inventée.
+// Le rangement par mois n'utilise pas ceci : il garde _comprendreLeCadreDateChangement().
+function _comprendreLeCadreDatesDuType(valeur) {
+  var enIso = function (t) { return _comprendreLeCadreDatesEnChiffres(t).replace(/(^|[^0-9])([0-9]{2})\/([0-9]{2})\/([0-9]{4})/g, '$1$4-$3-$2'); };
+  var derniere = function (re, texte) { var m, d = ''; while ((m = re.exec(texte)) !== null) { d = m[1]; } return d; };
+  var vigueur = '', publie = '', presente = '', nature = [];
+  var JOUR = '\\d{4}-\\d{2}-\\d{2}';
+  var pures = [
+    new RegExp('^publi(é|ée|és|ées|cation)( au (journal|bulletin) officiel[^0-9]*?)?( le| du)? ' + JOUR + '$', 'i'),
+    new RegExp('^(entrée )?en vigueur( prévue)? le ' + JOUR + '$', 'i'),
+    new RegExp('^application (au|le) ' + JOUR + '$', 'i'),
+    new RegExp('^applicables? à compter du ' + JOUR + '$', 'i'),
+    new RegExp('^(présentée?|expliquée?) par .+ le ' + JOUR + '$', 'i'),
+    new RegExp('^annoncée? le ' + JOUR + '$', 'i')
+  ];
+  String(valeur || '').replace(/\.\s*$/, '').split(/[,;]\s*(?![^()]*\))/).forEach(function (segment) {
+    var s = segment.trim(), t = enIso(s);
+    if (!s) { return; }
+    vigueur = derniere(/(?:en vigueur|applicables?|application (?:au|le|à compter))[^,;]*?(\d{4}-\d{2}-\d{2})/gi, t) || vigueur;
+    var pub = derniere(/publi(?:é|ée|és|ées|cation)[^,;]*?(\d{4}-\d{2}-\d{2})/gi, t);
+    if (pub) { if (/actualité/i.test(s)) { presente = presente || pub; } else { publie = publie || pub; } }
+    presente = presente || derniere(/(?:présentée?s?|expliquée?s?|annoncée?s?)[^,;]*?(\d{4}-\d{2}-\d{2})/gi, t);
+    if (!pures.some(function (re) { return re.test(t); })) { nature.push(s); }
+  });
+  var texte = nature.join(', ').replace(/\d{4}-\d{2}-\d{2}/g, function (d) { return _comprendreLeCadreDateFr(d); });
+  return { vigueur: vigueur, publie: publie, presente: publie ? '' : presente, nature: texte.charAt(0).toUpperCase() + texte.slice(1) };
+}
+
+// Les pastilles de dates, colorées (légende : _comprendreLeCadreRenduLegende). `entete` = dans le bandeau d'une carte : date courte, cliquable comme filtre sur « Nouveautés », masquée quand la carte est ouverte.
+function _comprendreLeCadrePastillesDates(d, aujourdhui, entete) {
+  var pastille = function (classe, icone, avant, jour) {
+    var lib = _comprendreLeCadreDateFr(jour);
+    return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + classe + (entete ? ' cc-date-entete" data-pastille="date" data-valeur="' + jour + '" data-libelle="' + lib : '') + '">' +
+      '<i class="bi ' + icone + '" aria-hidden="true"></i>' + avant + (entete ? lib : _comprendreLeCadreDateLongue(jour)) + '</span>';
+  };
+  return (d.vigueur ? (d.vigueur > aujourdhui ? pastille('a', 'bi-hourglass-split', 'À partir du ', d.vigueur) : pastille('vig', 'bi-check-circle-fill', 'En vigueur depuis le ', d.vigueur)) : '') +
+    (d.publie ? pastille('pub', 'bi-file-earmark-text', 'Texte publié le ', d.publie) : (d.presente ? pastille('pub', 'bi-file-earmark-text', 'Présenté le ', d.presente) : ''));
+}
+
+// La légende « Comprendre les cartes », rangée derrière un bouton fermé au départ (Denis, 10/12/2026), au-dessus des listes (« Nouveautés » et « Ce qui a changé récemment »).
+// `avecCartes` : les listes en cartes, qui ont aussi des fiches et des bords de couleur (pas la vue « Par trimestre »). `avecDessin` : les cartes qui montrent le dessin de leur thème (« Nouveautés »).
+function _comprendreLeCadreRenduLegende(avecCartes, avecDessin) {
+  var ligne = function (repere, texte) { return '<li>' + repere + '<span>' + texte + '</span></li>'; };
+  var p = function (classe, icone, mot) { return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + classe + '">' + (icone ? '<i class="bi ' + icone + '" aria-hidden="true"></i>' : '') + mot + '</span>'; };
+  var bord = function (sorte) { return '<span class="cc-bord cc-bord--' + sorte + '" aria-hidden="true"></span>'; };
+  var partie = function (titre, lignes) { return '<p class="cc-legende-titre">' + titre + '</p><ul>' + lignes + '</ul>'; };
+  var dates = ligne(p('vig', 'bi-check-circle-fill', 'En vigueur depuis'), 'S’applique déjà.') +
+    ligne(p('a', 'bi-hourglass-split', 'À partir du'), 'Pour plus tard.') +
+    ligne(p('pub', 'bi-file-earmark-text', 'Texte publié le'), 'Sortie du texte.') +
+    (avecCartes ? ligne(p('v', '', 'Nouvelle fiche'), 'Fiche toute neuve.') + ligne(p('m', '', 'Fiche mise à jour'), 'Fiche modifiée.')
+      : ligne('<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>', 'Moins de 7 jours.'));   // sans bords, la pastille dit le « Nouveau »
+  var bords = !avecCartes ? '' : partie('Le bord des cartes',
+    ligne(bord('nouveau'), 'Nouveau : moins de 7 jours.') +
+    ligne(bord('avenir'), 'À venir.') +
+    ligne(bord('autre'), 'Les autres, rangées par mois.')) +
+    (avecDessin ? partie('Le dessin du thème', ligne('<span class="nv-icone" aria-hidden="true"><i class="bi bi-briefcase"></i></span>', 'Le thème de la carte.')) : '');
+  return '<details class="cc-legende' + (avecCartes ? ' cc-legende--cartes' : '') + '"><summary><i class="bi bi-info-circle" aria-hidden="true"></i> Comprendre les cartes<i class="bi bi-chevron-down cc-legende-fleche" aria-hidden="true"></i></summary>' +
+    '<div class="cc-legende-boite"><div>' + partie(avecCartes ? 'Les dates et les fiches' : 'Les dates', dates) + '</div>' + (bords ? '<div>' + bords + '</div>' : '') + '</div></details>';
+}
+
+// Date d'un changement ('AAAA-MM-JJ') : la plus tardive des dates « en vigueur » (ou « applicable », « application au ») et « publié » de sa ligne Type ; sinon la première date de cette ligne ;
 // sinon sa date de vérification ; sinon `repli`.
 function _comprendreLeCadreDateChangement(item, repli) {
-  var type = _comprendreLeCadreChampBloc(item, 'Type'), dates = [], m;
-  var re = /(?:en vigueur|publi[ée]e?s?)[^,;]*?(\d{4}-\d{2}-\d{2})/gi;
+  var type = _comprendreLeCadreDatesEnChiffres(_comprendreLeCadreChampBloc(item, 'Type')), dates = [], m;
+  var re = /(?:en vigueur|publi(?:é|ée|és|ées|cation)|applicables?|application (?:au|le|à compter))[^,;]*?(\d{4}-\d{2}-\d{2})/gi;
   while ((m = re.exec(type)) !== null) { dates.push(m[1]); }
   if (!dates.length) { m = type.match(/\d{4}-\d{2}-\d{2}/); if (m) { dates.push(m[0]); } }
   if (!dates.length) { m = _comprendreLeCadreChampBloc(item, 'Vérifié le').match(/\d{4}-\d{2}-\d{2}/); if (m) { dates.push(m[0]); } }
@@ -1152,30 +1228,12 @@ function _comprendreLeCadreDerniereMiseAJour(liste) {
   return d;
 }
 
-// Ligne « Type : décret, publié le 2026-06-12, en vigueur le 2026-09-01. »
-// en pastilles lisibles, sans réécrire le texte : on découpe aux virgules
-// hors parenthèses. « en vigueur le <date> » en vert, « en vigueur à
-// vérifier » en orangé, le reste en gris. Toute date AAAA-MM-JJ est mise
-// en forme française (_comprendreLeCadreDateFr), sinon laissée telle quelle.
-function _comprendreLeCadreDigestPastillesType(valeur) {
-  var echappe = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-  var dateFr = function (s) { return s.replace(/\d{4}-\d{2}-\d{2}/g, function (d) { return _comprendreLeCadreDateFr(d); }); };
-  return valeur.replace(/\.\s*$/, '').split(/,\s*(?![^()]*\))/).map(function (p) {
-    var t = p.trim();
-    if (!t) { return ''; }
-    var vigueur = /^en vigueur\b/i.test(t);
-    var aVerifier = /vérifier|verifier/i.test(t);
-    var cls = vigueur ? (aVerifier ? 'a' : 'v') : 't';
-    var libelle = dateFr(t);
-    libelle = libelle.charAt(0).toUpperCase() + libelle.slice(1);
-    return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + cls + '">' + echappe(libelle) + '</span>';
-  }).join('');
-}
-
 // Rendu des blocs d'un changement (ou des notes d'un domaine).
-function _comprendreLeCadreDigestRenduBlocs(blocs) {
+function _comprendreLeCadreDigestRenduBlocs(blocs, aujourdhui) {
   var gras = _comprendreLeCadreDigestGras;
   var html = '', dansUneListe = false;
+  var aDesDates = blocs.some(function (b) { return b.type === 'paragraphe' && /^type\s*:/i.test(b.texte); });
+  var source = _comprendreLeCadreChampBloc({ blocs: blocs }, 'Source').match(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/);   // montrée avec la nature du texte ; le bouton reste à sa place
   blocs.forEach(function (b) {
     if (b.type === 'liste') {
       if (!dansUneListe) { html += '<ul>'; dansUneListe = true; }
@@ -1200,7 +1258,11 @@ function _comprendreLeCadreDigestRenduBlocs(blocs) {
     } else if (/^ce qui change$/i.test(label)) {
       html += '<p class="comprendre-le-cadre-digest-cle mb-2"><strong>Ce qui change.</strong> ' + gras(brut) + '</p>';
     } else if (/^type$/i.test(label)) {
-      html += '<p class="comprendre-le-cadre-digest-pastilles mb-1">' + _comprendreLeCadreDigestPastillesType(brut) + '</p>';
+      var d = _comprendreLeCadreDatesDuType(brut);
+      var pastilles = _comprendreLeCadrePastillesDates(d, aujourdhui || _comprendreLeCadreAujourdhui(), false);
+      html += (pastilles ? '<div class="cc-dates">' + pastilles + '</div>' : '') +
+        '<div class="cc-infos">' + (d.nature ? '<p><span>Nature du texte :</span> ' + d.nature.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>' : '') +
+        (source ? '<p><span>Source :</span> ' + source[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>' : '') + '</div>';
     } else if (/^concerne$/i.test(label)) {
       html += '<p class="comprendre-le-cadre-digest-concerne small mb-1"><strong>Concerne :</strong> ' + gras(brut) + '</p>';
     } else if (/^vérifié le$/i.test(label)) {
@@ -1212,7 +1274,7 @@ function _comprendreLeCadreDigestRenduBlocs(blocs) {
       html += ms
         ? '<p class="comprendre-le-cadre-digest-source mb-0">' +
             '<a class="comprendre-le-cadre-digest-btn-source" href="' + ms[2].replace(/"/g, '%22') + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la source officielle</a>' +
-            '<span class="small text-muted d-block mt-1">Source : ' + ms[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '. Ce lien ouvre un autre site.</span></p>'
+            '<span class="small text-muted d-block mt-1">' + (aDesDates ? '' : 'Source : ' + ms[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '. ') + 'Ce lien ouvre un autre site.</span></p>'
         : '<p class="comprendre-le-cadre-digest-source small text-muted mb-0"><strong>Source :</strong> ' + gras(brut) + '</p>';
     } else {
       html += '<p class="small text-muted mb-1"><strong>' + label + ' :</strong> ' + gras(brut) + '</p>';
@@ -1228,9 +1290,7 @@ function _comprendreLeCadreDigestRenduBlocs(blocs) {
 // vérifier » n'est jamais affiché (retiré par le découpage), et « Rien de nouveau retenu » n'est plus affiché nulle part.
 
 function _comprendreLeCadrePastilleDate(c, aujourdhui) {
-  var futur = c.date > aujourdhui;
-  return '<span class="comprendre-le-cadre-pastille' + (futur ? ' comprendre-le-cadre-pastille--a' : '') + '" data-pastille="date" data-valeur="' + c.date + '" data-libelle="' + _comprendreLeCadreDateFr(c.date) + '">' +
-    (futur ? 'À partir du ' : 'Depuis le ') + _comprendreLeCadreDateFr(c.date) + '</span>';
+  return _comprendreLeCadrePastillesDates(_comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')), aujourdhui, true);
 }
 
 function _comprendreLeCadrePastilleNouveau(c, aujourdhui) {
@@ -1274,7 +1334,7 @@ function _comprendreLeCadreRenduCarteChangement(c, aujourdhui, extra, avecFiche,
       '<span class="comprendre-le-cadre-chg-titre">' + _comprendreLeCadreDigestGras(c.titre) + '</span>' +
       _comprendreLeCadreRepereCarte(nv) +
     '</summary>' +
-    '<div class="comprendre-le-cadre-chg-corps">' + _comprendreLeCadreDigestRenduBlocs(c.blocs) +
+    '<div class="comprendre-le-cadre-chg-corps">' + _comprendreLeCadreDigestRenduBlocs(c.blocs, aujourdhui) +
       (avecFiche && c.ficheLiee
         ? '<div class="mt-2" data-cc-fiche-liee="' + c.ficheLiee.rayon + '/' + c.ficheLiee.id + '">' +
             '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-fiche-liee="1" aria-expanded="false"><span>Lire la fiche en entier</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
@@ -1307,9 +1367,9 @@ function _comprendreLeCadreRenduChangementsParDomaine(items, aujourdhui) {
       '</summary>' +
       l.map(function (c) {
         return '<div class="comprendre-le-cadre-digest-item">' +
-          '<p class="comprendre-le-cadre-chg-pastilles mb-2">' + _comprendreLeCadrePastilleNouveau(c, aujourdhui) + _comprendreLeCadrePastilleDate(c, aujourdhui) + '</p>' +
+          '<p class="comprendre-le-cadre-chg-pastilles mb-2">' + _comprendreLeCadrePastilleNouveau(c, aujourdhui) + '</p>' +
           '<p class="comprendre-le-cadre-digest-item-titre fw-semibold mb-2">' + _comprendreLeCadreDigestGras(c.titre) + '</p>' +
-          _comprendreLeCadreDigestRenduBlocs(c.blocs) +
+          _comprendreLeCadreDigestRenduBlocs(c.blocs, aujourdhui) +
         '</div>';
       }).join('') +
     '</details>';
@@ -2771,6 +2831,7 @@ function _comprendreLeCadreRenduDigest(outil, digests, vue, trimestre) {
     '<h1><i class="bi ' + outil.icone + '"></i> ' + outil.titre + '</h1>' +
     '<p class="text-muted">' + outil.accroche + '</p>' +
     '<div class="comprendre-le-cadre-chg-onglets" role="tablist">' + onglet('recent', 'bi-lightning-charge', 'Récemment') + onglet('trimestre', 'bi-calendar3', 'Par trimestre') + '</div>' +
+    _comprendreLeCadreRenduLegende(!enTrimestre) +
     (enTrimestre ? _comprendreLeCadreRenduVueTrimestre(liste, aujourdhui, trimestre) : _comprendreLeCadreRenduVueRecente(liste, aujourdhui)) +
     _comprendreLeCadreRenduSourcesDigest(_comprendreLeCadreSourcesDesDigests(digests)) +
     _comprendreLeCadreEncartPasUneSourceDeDroit();
@@ -2828,7 +2889,7 @@ function comprendreLeCadreLireElements(suite, tout) {
     if (!infos) { suite(null); return; }
     _comprendreLeCadreChargerFichesRecentes(function () {
       var liste = [];
-      (infos.liste || []).forEach(function (c) { if (c.date) { liste.push({ type: 'changement', genre: 'officiel', titre: c.titre, date: c.date, domaine: c.domaine, ref: c }); } });
+      (infos.liste || []).forEach(function (c) { if (c.date) { var d = _comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')); liste.push({ type: 'changement', genre: 'officiel', titre: c.titre, date: c.date, dates: [d.vigueur, d.publie, d.presente].filter(Boolean), domaine: c.domaine, ref: c }); } });
       (_comprendreLeCadreFichesRecentes || []).forEach(function (f) {
         if (f && f.date) { liste.push({ type: 'fiche', genre: f.ajoutee ? 'nouvelle' : 'maj', id: f.id, titre: f.titre, date: f.ajoutee ? f.ajoutee : f.date, rayon: f.rayon, ref: f }); }
       });
@@ -3718,6 +3779,7 @@ window.comprendreLeCadreLireElements = comprendreLeCadreLireElements;
 window.comprendreLeCadreInfosRayon = comprendreLeCadreInfosRayon;
 window.comprendreLeCadreIdsRayons = comprendreLeCadreIdsRayons;
 window.comprendreLeCadreRenduElement = comprendreLeCadreRenduElement;
+window.comprendreLeCadreRenduLegende = _comprendreLeCadreRenduLegende;
 window.comprendreLeCadreAujourdhui = comprendreLeCadreAujourdhui;
 window.comprendreLeCadreBoutonReplierHtml = comprendreLeCadreBoutonReplierHtml;
 window.comprendreLeCadreBrancherReplier = comprendreLeCadreBrancherReplier;
@@ -3737,6 +3799,10 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreParserFiche: _comprendreLeCadreParserFiche,
     _comprendreLeCadreParserDigest: _comprendreLeCadreParserDigest,
     _comprendreLeCadreDateChangement: _comprendreLeCadreDateChangement,
+    _comprendreLeCadreDatesEnChiffres: _comprendreLeCadreDatesEnChiffres,
+    _comprendreLeCadreDatesDuType: _comprendreLeCadreDatesDuType,
+    _comprendreLeCadreRenduLegende: _comprendreLeCadreRenduLegende,
+    _comprendreLeCadreTitreSource: _comprendreLeCadreTitreSource,
     _comprendreLeCadreAplatirChangements: _comprendreLeCadreAplatirChangements,
     _comprendreLeCadreFicheLiee: _comprendreLeCadreFicheLiee,
     _comprendreLeCadreDetailsDuChangement: _comprendreLeCadreDetailsDuChangement,

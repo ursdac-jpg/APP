@@ -20,7 +20,7 @@ consignées dans `etranger.collecte.md`. Relu et validé par Denis le 2026-09-06
      12 juin 2026) peut avoir modifié ce point, à revérifier ;
    - comparabilité de diplôme : coût ~120 €, plus acceptée pour la naturalisation depuis 2026.
 
-## Les 7 fiches
+## Les 9 fiches
 
 | id | titre |
 |---|---|
@@ -31,6 +31,8 @@ consignées dans `etranger.collecte.md`. Relu et validé par Denis le 2026-09-06
 | `etranger-contrat-integration-republicaine` | Le contrat d'intégration républicaine et l'OFII : à quoi ça sert ? |
 | `etranger-demandeur-asile-et-emploi` | Demandeur d'asile ou protection internationale : ce que je peux faire pour l'emploi |
 | `etranger-regularisation-par-le-travail` | Se faire régulariser par le travail : ce qui est possible, ce qui ne l'est pas (ajoutée le 2026-09-06) |
+| `etranger-cout-titre-de-sejour-et-nationalite` | Titre de séjour et nationalité : combien ça coûte ? |
+| `etranger-examen-civique` | L'examen civique : qui doit le passer, et comment s'y préparer ? |
 
 La 7e entrée de l'écran (« Comment savoir quelle règle s'applique à ma situation ? ») est une
 **fiche méthode**, déjà écrite : `../methode/comment-savoir-quelle-regle-s-applique-a-ma-situation.md`.

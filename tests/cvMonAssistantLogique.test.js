@@ -112,7 +112,7 @@ test('la présentation dit d\'emblée : forme et non fond, autonomie, CV et lett
   assert.ok(!src.includes('Mes Repères'));
   // consigne 661 : « pour qui » insiste sur l'autonomie et ne parle plus de « guidé pas à pas » ; « comment ça se passe » parle aussi de la lettre
   assert.ok(src.includes('quoi lui demander') && src.includes('comment le lui demander') && !src.includes('guidé pas à pas'));
-  assert.ok(src.includes('Reprendre mon CV') && src.includes('Créer un nouveau CV') && src.includes('Écrire ma lettre avec l’assistant') && src.includes('Vous choisissez si vous voulez aussi une lettre de motivation'));
+  assert.ok(src.includes('Reprendre mon CV') && src.includes('Créer un nouveau CV') && src.includes('Ma lettre de motivation') && src.includes('Vous choisissez si vous voulez aussi une lettre de motivation'));
 });
 
 test('le bloc d\'import : deux choix (tout de suite coché d\'office, pas à pas) et trois étapes seulement (consigne 658)', () => {

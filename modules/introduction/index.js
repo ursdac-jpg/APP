@@ -161,7 +161,7 @@ function pageIntroduction() {
       '</div></div>' +
 
     '<div class="cv-section"><h4>&#127912; Un CV qui vous ressemble</h4>' +
-      '<p>Votre CV existe en ' + _introPhraseModeles() + '. Vous choisissez les couleurs, les formes et la mise en page. Votre texte, lui, ne change jamais. Vous le téléchargez en PDF ou en Word.</p>' +
+      '<p>Votre CV existe en ' + _introPhraseModeles() + '. Pour le présenter, trois choix : un modèle, une couleur, des formes. Un bouton en forme de dé peut aussi choisir pour vous. Votre texte, lui, ne change jamais. Vous le téléchargez en PDF ou en Word.</p>' +
       '<div class="ip-modeles">' +
         _introFigure('modeles_creatifs', 'Huit modèles de CV créatifs', 'Quelques modèles créatifs.') +
         _introFigure('modele_grand', 'Un modèle de CV en grand : colonne foncée', 'Un modèle en grand. Le CV d’exemple est inventé.') +
@@ -171,9 +171,9 @@ function pageIntroduction() {
 
     '<div class="cv-section"><h4>&#9993;&#65039; Votre lettre et votre entretien</h4>' +
       '<p>Avec le même personnage inventé, voici deux autres documents que l’application vous aide à préparer. Les réponses de l’assistant en ligne sont des exemples. Cliquez sur une image pour l’agrandir.</p>' +
-      _introOutil('Écrire ma lettre de motivation', 'Vous écrivez la lettre avec un assistant, phrase par phrase, en prenant le temps. Puis vous choisissez la mise en page.',
+      _introOutil('Ma lettre de motivation', 'Vous écrivez la lettre avec un assistant, phrase par phrase, en prenant le temps. Puis vous choisissez la mise en page.',
         [['i_lettre_1_preparer', 'Vous déposez votre CV et dites à qui vous écrivez.'], ['i_lettre_2_mise_en_page', 'La lettre mise en page : modèle, couleur, police, aperçu.']]) +
-      _introOutil('M’entraîner à un entretien', 'Une séance d’entraînement : vous répondez à des questions d’entretien, à l’écrit ou à voix haute, et l’assistant réagit à vos réponses.',
+      _introOutil('M’entraîner à l’entretien', 'Une séance d’entraînement : vous répondez à des questions d’entretien, à l’écrit ou à voix haute, et l’assistant réagit à vos réponses.',
         [['i_entretien_1_resultat', 'Votre préparation est enregistrée et mise en page.']]) +
     '</div>' +
 

@@ -27,7 +27,7 @@ function messageAffichageMarquerVu() {
 function htmlMessageAffichage() {
   return '<div class="message-affichage" id="messageAffichage" role="region" aria-label="Options d’affichage">' +
     '<p class="message-affichage-titre"><strong>Envie de lire plus confortablement ?</strong></p>' +
-    '<p class="message-affichage-texte">Vous pouvez agrandir le texte ou changer la police, avec la roue dentée en haut de la page.</p>' +
+    '<p class="message-affichage-texte">Agrandissez le texte ou changez la police avec la roue dentée, en haut de la page.</p>' +
     '<div class="message-affichage-actions">' +
     '<button type="button" class="btn btn-outline-primary message-affichage-bouton" id="messageAffichageOuvrir"><i class="bi bi-gear" aria-hidden="true"></i> <span class="nom-tel">Mes réglages</span><span class="nom-large">Options d’affichage</span></button>' +
     '<button type="button" class="btn btn-outline-secondary message-affichage-bouton" id="messageAffichageFermer">Fermer</button>' +

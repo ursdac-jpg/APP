@@ -24,6 +24,9 @@ sources:
   - "legifrance-decret-2026-308-inscription-etrangers | Légifrance : décret n° 2026-308, inscription des étrangers à France Travail | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053957149 | 2026-10-05"
   - "service-public-actualite-a19128 | Service Public : actualité du 6 novembre 2026, nouvelles règles pour les personnes étrangères qui travaillent | https://www.service-public.gouv.fr/particuliers/actualites/A19128 | 2026-11-08"
   - "legifrance-decret-2026-1001-etrangers-travailleurs | Légifrance : décret n° 2026-1001 du 26 octobre 2026 relatif aux droits des ressortissants étrangers autorisés à travailler | https://www.legifrance.gouv.fr/eli/decret/2026/10/26/INTV2619006D/jo/texte | 2026-11-08"
+  - "senat-plf2027-amendement-i-332 | Sénat, projet de loi de finances pour 2027, amendement n° I-332 rect. ter (taxes des titres de séjour et timbre de nationalité) | https://www.senat.fr/enseance/2026-2027/155/Amdt_I-332.html | 2026-12-10"
+  - "service-public-examen-civique-f39530 | Examen civique pour une carte de séjour pluriannuelle ou une carte de résident (Service-Public) | https://www.service-public.gouv.fr/particuliers/vosdroits/F39530 | 2026-12-10"
+  - "formation-civique-examen-civique | Informations générales sur l'examen civique (ministère de l'Intérieur) | https://formation-civique.interieur.gouv.fr/examen-civique/informations-g%C3%A9n%C3%A9rales-sur-lexamen-civique/ | 2026-12-10"
 structures:
   - "anef-etrangers | Administration numérique pour les étrangers en France (ANEF) : dépôt et suivi en ligne des demandes de titre de séjour et de naturalisation | https://administration-etrangers-en-france.interieur.gouv.fr/ | 2026-09-04"
   - "ants-permis | Agence nationale des titres sécurisés (ANTS) : demande d'échange d'un permis de conduire étranger | https://ants.gouv.fr/ | 2026-09-04"

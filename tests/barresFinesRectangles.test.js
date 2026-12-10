@@ -30,7 +30,9 @@ test('barres plus fines : levier réservé à Rectangles arrondis, dernier du re
 });
 
 test('barres plus fines : chaque changement de modèle repart des barres normales, le resserrage les affine seulement si le CV déborde', () => {
-  assert.ok(panneau.includes("'function _pdfResserrerSiDepasse() {' +\n'  _cvPdfBarresFines = false;' +") || panneau.includes("'function _pdfResserrerSiDepasse() {' +\r\n'  _cvPdfBarresFines = false;' +"));
+  // Le reset reste au tout debut de la fonction ; depuis le 10/12/2026 il garde l'ancienne valeur (le CV n'est redessine que si les barres fines etaient actives ou si l'appelant n'a pas deja redessine).
+  assert.ok(panneau.includes("'function _pdfResserrerSiDepasse(dejaRendu) {' +") && panneau.includes("'  var etaientFines = _cvPdfBarresFines; _cvPdfBarresFines = false;' +"));
+  assert.ok(panneau.includes('(dejaRendu && !etaientFines) ? _pdfMesurerHauteurPage() : _pdfRafraichirEtMesurer()'));
 });
 
 test('barres plus fines : éteint, le style des barres est exactement celui d\'avant ; allumé, jamais plus grand que le style normal', () => {

@@ -2,7 +2,7 @@
    modules/lettre-core/construireMessageLettreCo.js
    ------------------------------------------------------------
    construireMessageLettreCo(promptEtProfil, cvTexte) : assemble le
-   message copie par « Écrire ma lettre avec l'assistant » : le prompt et
+   message copie par « Ma lettre de motivation » : le prompt et
    le profil (deja assembles par promptCache(), js/app.js), puis la
    section « CV DE LA PERSONNE » que prompts/lettre-co.md annonce.
 

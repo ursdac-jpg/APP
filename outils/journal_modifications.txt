@@ -5916,3 +5916,9 @@
 2026-12-08 22:25 | employeurs | ac2610-marsac-sur-l-isle | retirée (Fermeture d’établissement)
 2026-12-08 22:25 | employeurs | alarme-automatisme-du-perigord-perigueux | modifiée
 2026-12-08 23:04 | offres | ville-limoges-87-ter | modifiée
+2026-12-10 12:44 | liens | senat-plf2027-amendement-i-332 | ajoutée
+2026-12-10 12:44 | liens | service-public-examen-civique-f39530 | ajoutée
+2026-12-10 12:44 | liens | formation-civique-examen-civique | ajoutée
+2026-12-10 12:44 | cadre | etranger-cout-titre-de-sejour-et-nationalite | ajoutée | nouvelle fiche
+2026-12-10 12:44 | cadre | etranger-examen-civique | ajoutée | nouvelle fiche
+2026-12-10 12:44 | cadre | etranger-naturalisation-grandes-etapes | modifiée | montant du timbre, cas sans durée de résidence, place du travail et délais de réponse ajoutés d'après service-public.gouv.fr F2213 (vérifiée le 16 juillet 2026), lue le 2026-12-10 ; hausse votée au Sénat signalée comme non adoptée

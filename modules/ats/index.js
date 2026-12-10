@@ -877,7 +877,7 @@ function _atsRendreEmporter() {
     '<p>La phrase d’accroche (le titre ou le court résumé en haut du CV) est l’endroit idéal pour montrer que vous avez compris l’offre : reprenez-y les mots forts de l’annonce, quand ils décrivent vraiment ce que vous savez faire. Votre lettre de motivation gagne à aller dans le même sens.</p>' +
     '<div class="d-flex gap-2 flex-wrap">' +
     '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsEditeurCV">Ouvrir l’éditeur de mon CV</button>' +
-    '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsLettre">Ouvrir « Écrire ma lettre avec l’assistant »</button>' +
+    '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsLettre">Ouvrir « Ma lettre de motivation »</button>' +
     '</div>' +
     '<p style="color:var(--text-muted);font-size:.85rem;margin-top:.4rem;">L’application ne réécrit pas votre accroche à votre place : vous gardez la main sur chaque mot. Votre comparaison reste, vous pourrez y revenir.</p>' +
     '</div>' +

@@ -1003,13 +1003,13 @@ function ouvrirDecouverteCompetences() {
       titre: '🪪 Civilité',
       contenuHTML:
         '<label class="form-label small fw-semibold mb-1">Civilité</label>' +
-        '<div class="d-flex flex-wrap gap-2 mb-2">' +
+        '<div class="d-flex flex-wrap gap-2 mb-2 civilite-ligne">' +
         // TACHE (6conv-5, suite) : jetons de la brique commune (choixRadioVosInfos,
         // js/app.js) -- _renduInfosUnifie est vrai pendant tout le parcours
         // Decouverte (obtenirDefinitionEtape). Cablage [data-civilite] inchange.
         choixRadioVosInfos('data-civilite', 'Madame', civiliteVal === 'Madame', 'Madame') +
         choixRadioVosInfos('data-civilite', 'Monsieur', civiliteVal === 'Monsieur', 'Monsieur') +
-        choixRadioVosInfos('data-civilite', '', !civiliteVal, 'Ne pas préciser') +
+        choixRadioVosInfos('data-civilite', '', !civiliteVal, '<span class="lib-long">Ne pas préciser</span><span class="lib-court">Non précisé</span>') +
         '</div>',
       // TACHE (point 6) : jamais bloquant -- "Ne pas préciser" est deja un
       // choix complet en lui-meme (comportement inchange).

@@ -1,7 +1,7 @@
 /* ============================================================
    modules/synthese-assistant/logique.js
    ------------------------------------------------------------
-   Page « Synthèse » qui précède « Choisir mon assistant » dans « Écrire ma lettre avec l'assistant » et « M'entraîner à un entretien » (maquette validée par Denis le
+   Page « Synthèse » qui précède « Choisir mon assistant » dans « Ma lettre de motivation » et « M'entraîner à l'entretien » (maquette validée par Denis le
    25/10/2026 : docs/MAQUETTE_SYNTHESE_AVANT_ASSISTANT_2026-10-25.html). Fonctions pures : elles transforment les données du dossier en lignes lisibles ; l'affichage est
    dans data/metiers.js (htmlSyntheseAvantAssistant). Testées en Node (tests/syntheseAssistant.test.js).
    ============================================================ */

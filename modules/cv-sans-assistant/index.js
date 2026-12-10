@@ -1,5 +1,5 @@
 /* ============================================================
-   Voie 3 de « Reprendre mon CV » : « Le refaire moi-même dans un modèle » (Lot 7). INTERFACE (pas de test Node : test navigateur obligatoire).
+   Voie 3 de « Reprendre mon CV » : « Le refaire moi-même » (Lot 7). INTERFACE (pas de test Node : test navigateur obligatoire).
    Sous-lot 7a : l'écran « Classer ». Sous-lot 7b : l'écran « Vérifier », l'écriture dans la fiche du CV et l'arrivée sur « Vos documents » (mode fidèle).
    Cahier : docs/CHANTIER_CV_SANS_ASSISTANT_2026-10-22.md (section 6quinquies) ; maquette : docs/MAQUETTE_REPRENDRE_VOIE3_2026-10-26.html.
 
@@ -120,7 +120,7 @@ function pageCvSansAssistantIntro() {
     onRevenir: _prepLERevenirModule,
     onRevenirExpr: '_prepLERevenirModule()',
     temps: ['reprendre', 'sans'],   // repères de temps et d'autonomie du chemin (consigne 677)
-    titre: '<i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle',
+    titre: '<i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même',
     sousTitre: 'Votre CV est déjà complet : vous en refaites seulement la mise en page, sans assistant en ligne.',
     etapes: CSA_NAV_ETAPES,
     video: 'reprendre-sans',
@@ -140,10 +140,11 @@ function pageCvSansAssistantIntro() {
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-2">Refaire la mise en page de votre CV dans l’un de nos modèles, sans rien changer à vos mots. L’application reprend les informations de votre CV déposé ; vous les classez et vous les vérifiez vous-même, puis vous choisissez un modèle et vous exportez.</p>' +
         _introBlocEncart('&#128196;', '<strong>La mise en page de votre CV d’origine n’est pas conservée.</strong> L’application en récupère les <strong>informations</strong>, puis vous les propose dans l’un de nos modèles (PDF ou Word). Si aucun ne vous convient, vous pouvez copier le texte et le mettre en forme sur une autre plateforme. Vous n’êtes jamais bloqué.')) +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous déposez votre CV une seule fois, dans « Reprendre mon CV » (fichier, copier-coller, photo ou scan), puis vous le relisez et vous masquez ce que vous ne voulez pas garder.</li>' +
-        '<li>Vous choisissez cette voie : « Le refaire moi-même dans un modèle ».</li>' +
+        '<li>Vous choisissez cette voie : « Le refaire moi-même ».</li>' +
         '<li><strong>Classer</strong> : votre CV est découpé en blocs. Ce qui est sûr est déjà classé ; pour le reste, c’est vous qui choisissez la rubrique de chaque bloc.</li>' +
         '<li><strong>Vérifier</strong> : une fiche par rubrique, déjà remplie. Les cases marquées « à vérifier » ont été lues d’après leur place dans votre CV : vous les corrigez si besoin.</li>' +
         '<li>Vous choisissez l’un de nos modèles et vous exportez votre CV (PDF ou Word).</li>' +
@@ -213,7 +214,7 @@ function pageCvSansAssistant() {
   }
   _csaOublierEtapes();   // un autre CV : les étapes repartent
   app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 2) +
-    '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1><p class="sousTitre"><strong>Lecture de votre CV</strong><br>Un instant, nous lisons les lignes de votre CV sur votre appareil.</p></div></div>';
+    '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même</h1><p class="sousTitre"><strong>Lecture de votre CV</strong><br>Un instant, nous lisons les lignes de votre CV sur votre appareil.</p></div></div>';
   _csaPreparerTexte().then(function (r) {
     if (pageActuelle !== 'cv-sans-assistant') { return; }
     _csaEtat = { signature: sig, texte: r.texte, perdu: r.perdu, blocs: csaDecouper(r.texte), ecran: 'classer', engage: true, ouvertId: null };
@@ -232,7 +233,7 @@ function _csaRendre() {
     : '';
   app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 2, { routeParIndex: csaRouteEtape }) +
     _htmlBandeRevoirModule('bi-pencil-square', 'csaVoirPresentation()') +
-    '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1>' +
+    '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même</h1>' +
     '<p class="sousTitre"><strong>Classer les informations</strong><br>Nous avons découpé votre CV en blocs. Ce qui est sûr est déjà classé. Pour le reste, <strong>c’est vous qui choisissez</strong> : touchez la pastille d’un bloc pour changer sa rubrique. ' +
     'Les ciseaux, à droite d’une ligne, coupent le bloc après cette ligne. Quand nous avons une idée pour un bloc encore incertain, elle est proposée sous la forme « Peut-être : ... ? » : un toucher pour l’accepter.</p></div>' +
     (typeof htmlFilmPremierePage === 'function' ? htmlFilmPremierePage() : '') +   // le film du chemin choisi (consigne 698)
@@ -461,7 +462,7 @@ function _csaRendreVerifier() {
   _csaConstruireFiches();
   app.innerHTML = '<div class="page-catalogue-contenu csa-parcours">' + barreEtapesModule(CSA_NAV_ETAPES, 3, { routeParIndex: csaRouteEtape }) +
     _htmlBandeRevoirModule('bi-pencil-square', 'csaVoirPresentation()') +
-    '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même dans un modèle</h1>' +
+    '<div class="text-center"><h1><i class="bi bi-grid-3x3-gap"></i> Le refaire moi-même</h1>' +
     '<p class="sousTitre"><strong>Vérifier mes fiches</strong><br>Les mots sont les vôtres, rien n’est reformulé. Les cases marquées <span class="csa-devine">à vérifier</span> ont été lues d’après leur place dans votre CV : corrigez-les si besoin.</p></div>' +
     '<div class="csa-resume" id="csaCompteur"></div><div id="csaFiches"></div>' +
     '<div class="csa-alerte" id="csaErreur" hidden></div></div>' +

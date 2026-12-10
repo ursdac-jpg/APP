@@ -48,6 +48,8 @@
   /* Violet doux, fixe (ne suit pas la couleur d'accent choisie) : « Fiche mise à jour » (décision de Denis, 12/11/2026 : un fond légèrement violet, pour la distinguer de la nouvelle fiche, verte) */
   --maj-strong: #5b3a9e;
   --maj-bg-subtle: #ece4fa;
+  --vigueur-fond: #1e3a5f; --vigueur-texte: #ffffff;                                  /* « En vigueur depuis » (Denis, 10/12/2026) */
+  --publie-fond: #d5f3f6; --publie-bord: #0e7490; --publie-texte: #0b5566;            /* « Texte publié » */
   --chf: #0e7490;   /* turquoise des fiches « Chiffres » de la page Nouveautés (consigne 440) */
   --chf-fond: #e3f4f8;
   --chf-bord: #67b8cc;
@@ -103,6 +105,8 @@
   --success-bg-subtle: #17301f;
   --maj-strong: #cdb9f7;
   --maj-bg-subtle: #2b2248;
+  --vigueur-fond: #c7dbf5; --vigueur-texte: #10223a;
+  --publie-fond: #0f3238; --publie-bord: #3aa8bd; --publie-texte: #a5e6f0;
   --chf: #4fc3dc;
   --chf-fond: #10303a;
   --chf-bord: #2a6f82;
@@ -2709,7 +2713,7 @@ html, :root { scroll-behavior: auto; }
   border-radius: 11px;
 }
 .assistant-rect.ouvert .assistant-rect-tete { border-radius: 11px 11px 0 0; }
-.assistant-rect-tete:hover { background: var(--bg-subtle); }
+button.assistant-rect-tete:hover { background: var(--bg-subtle); }
 .assistant-rect-ico { font-size: 1.05rem; flex: 0 0 auto; }
 .assistant-rect-titre { flex: 1 1 auto; font-weight: 700; font-size: 0.98rem; color: var(--text-strong); }
 .assistant-rect-sous { display: block; font-weight: 400; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
@@ -5017,7 +5021,6 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
 @media (max-width: 768px) {
   #toastEphemere { bottom: 0.6rem; font-size: 0.84rem; }
 }
-
 /* Recap des pistes deja ajoutees, en tete de l'ecran 0 (arrivee depuis une
    fiche metier / la recherche, ou reprise de session). */
 .comparer-pistes-parcours .cp-pistes-recap { list-style: none; margin: 0.4rem 0 0; padding: 0; }
@@ -5652,12 +5655,24 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
   .barre-etapes-bilan .pastille-etape-action:not(.pastille-etape-action-courante) { padding: 0.25rem 0.3rem; }
   .barre-etapes-bilan .pastille-etape-action { gap: 0; }
   .barre-etapes-bilan .pastille-etape-action-icone { font-size: 1rem; }
-  .barre-etapes-bilan { padding: 0.3rem 0.1rem; }
+  /* Téléphone (Denis, 10/12/2026, consigne 784) : chaque étape garde la largeur d'un doigt (44 px), donc jamais deux boutons l'un sur l'autre. Quand elles ne rentrent plus (huit étapes et plus), la rangée se fait glisser, comme la bande des modèles de CV ; sinon elle reste centrée. */
+  .barre-etapes-bilan { padding: 0.3rem 0.3rem; justify-content: flex-start !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  body:not(.repli-droite) .barre-etapes-bilan { margin-right: 3.4rem; }   /* le bouton du Carnet flotte à droite à cette hauteur : jamais une étape sous lui ; boutons repliés, la rangée reprend toute la largeur */
+  .barre-etapes-bilan::-webkit-scrollbar { display: none; }
+  .barre-etapes-bilan > :first-child { margin-left: auto !important; }
+  .barre-etapes-bilan > :last-child { margin-right: auto !important; }
+  .barre-etapes-bilan .pastille-etape-action { min-width: 44px; flex-shrink: 0; justify-content: center; -webkit-user-drag: none; }
   .barre-etapes-tel { display: block; }
 }
 @container (max-width: 18rem) {
   .barre-etapes-bilan .pastille-etape-action, .barre-etapes-bilan .pastille-etape-action:not(.pastille-etape-action-courante), .barre-etapes-bilan .pastille-etape-action-courante { padding: 0.2rem 0.1rem; margin: 0; }
 }
+/* Barre des étapes qui glisse : le bord s'estompe du côté où il reste des étapes (classes posées par _barreEtapesBords, js/app.js) ; à la souris, on la tire. */
+.barre-etapes-bilan.barre-reste-droite { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), rgba(0,0,0,.15)); mask-image: linear-gradient(to right, #000 calc(100% - 28px), rgba(0,0,0,.15)); }
+.barre-etapes-bilan.barre-reste-gauche { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), rgba(0,0,0,.15)); mask-image: linear-gradient(to left, #000 calc(100% - 28px), rgba(0,0,0,.15)); }
+.barre-etapes-bilan.barre-reste-gauche.barre-reste-droite { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.15), #000 28px, #000 calc(100% - 28px), rgba(0,0,0,.15)); mask-image: linear-gradient(to right, rgba(0,0,0,.15), #000 28px, #000 calc(100% - 28px), rgba(0,0,0,.15)); }
+.barre-etapes-bilan.ms-glisse { cursor: grabbing; user-select: none; }
+.barre-etapes-bilan.ms-glisse * { pointer-events: none; }
 .bilan-preparer .preparer-detail { font-size: 0.875rem; }
 .barre-navigation .btn-lg { font-size: 1rem !important; }
 /* Boutons : 44 px de haut au minimum ; zone cliquable des « i » elargie sans grossir le dessin. */
@@ -5691,7 +5706,7 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
   .barre-navigation.d-flex > button.btn-primary, .barre-navigation.d-flex > button.btn-success { justify-self: stretch; white-space: normal; line-height: 1.2; min-width: 0; }
   .barre-navigation-fixe .barre-navigation .btn-lg { font-size: 0.95rem !important; }
   .barre-navigation .barre-raison-suivant { position: static; grid-row: 1; grid-column: 1 / -1; max-width: none; text-align: center; background: none; border: 0; box-shadow: none; padding: 0 0 0.1rem; color: var(--text-muted); }
-  .bilan-preparer h1 { font-size: 1.9rem; }
+  .bilan-preparer h1 { font-size: 1.5rem; }
   .bilan-preparer .preparer-titre { font-size: 1.1rem; }
   .fc-bas-col { flex-basis: 100%; }
   .fc-bas-col .btn { width: 100%; }
@@ -5740,15 +5755,19 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
 @media (max-width: 480px) {
   .zone-recherche-erip-large input { padding-left: 3rem; text-align: left; }
 }
-/* Telephone : le bouton flottant de droite ne recouvre plus la fin du grand titre (marge symetrique, le titre reste centre). */
+/* Telephone : le bouton flottant de droite ne recouvre plus la fin du grand titre (marge symetrique, le titre reste centre). Taille 24 px (Denis, 10/12/2026, consigne 791) : le titre tient plus souvent sur une ou deux lignes. */
 @media (max-width: 480px) {
-  #app h1 { padding-left: 2.75rem; padding-right: 2.75rem; font-size: 1.9rem; }
+  #app h1 { padding-left: 2.75rem; padding-right: 2.75rem; font-size: 1.5rem; }
+}
+/* Telephone : un grand titre court avec son icone tient sur UNE ligne (« Vos documents », retour de Denis, 09/12/2026) : taille qui suit la largeur de l'ecran, jamais de retour a la ligne. */
+@media (max-width: 480px) {
+  #app h1.titre-une-ligne { white-space: nowrap; font-size: clamp(1.2rem, 6.2vw, 1.5rem); padding-left: 2.2rem; padding-right: 2.2rem; }
 }
 /* Texte de la couleur d'accent (31/10/2026, controle B) : version un peu plus foncee pour le texte pose sur fond clair ou bleu clair (contraste d'au moins 4,5 sur 1 ; l'accent d'origine donnait 4,0). Les bordures, icones pleines et fonds gardent l'accent d'origine. Themes sombres : l'accent clair est deja assez contraste. */
 :root { --accent-texte: color-mix(in srgb, var(--accent) 85%, #000); }
 /* Echelle de tailles de texte (01/11/2026, controle A bis, docs/LANGAGE_VISUEL_COMMUN.md section 3 bis) : cinq valeurs en rem, qui suivent l'agrandissement automatique du portable. REGLE POUR TOUT NOUVEAU CODE ; les regles existantes ne sont pas reecrites d'un coup (risque de deplacer des mises en page), elles s'alignent au fil des refontes de module. */
 :root { --t-petit: 0.875rem; --t-moyen: 1rem; --t-grand: 1.25rem; --t-tres-grand: 1.5rem; --t-titre-page: 2.8rem; }
-@media (max-width: 480px) { :root { --t-titre-page: 1.9rem; } }
+@media (max-width: 480px) { :root { --t-titre-page: 1.5rem; } }
 [data-accent="orange"] { --accent-texte: color-mix(in srgb, var(--accent) 70%, #000); }
 [data-theme="sombre"], [data-theme="sombre"][data-accent="orange"], [data-theme="sombre"][data-accent="vert"] { --accent-texte: var(--accent); }
 /* Bloc replie (« La mise en page », « Votre assistant »...) : meme regle que les cartes du panneau (29/09/2026) : ferme = fond teinte, pour voir d'un coup d'oeil qu'il s'ouvre. Boutons Bootstrap a contour : texte aussi contraste que le reste. */
@@ -6571,6 +6590,9 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
 /* Chiffre des Nouveautés recopié sur la flèche de gauche (même aspect que la pastille du bouton, voir plus haut), seulement quand les boutons sont rangés. */
 .fleche-pastille { top: -9px; right: auto; left: 2px; pointer-events: none; }
 .fleche-pastille[hidden], body:not(.repli-gauche) .fleche-pastille { display: none; }
+/* Groupe de boutons RANGE : sa flèche devient pleine (couleur d'accent du site, flèche blanche) pour qu'on voie qu'il y a quelque chose derrière ; boutons visibles : la flèche reste discrète (Denis, 09/12/2026). */
+body.repli-gauche #flecheBoutonsGauche, body.repli-intro #flecheIntroduction, body.repli-droite #flecheBoutonsDroite { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; }
+body.repli-gauche #flecheBoutonsGauche:hover, body.repli-intro #flecheIntroduction:hover, body.repli-droite #flecheBoutonsDroite:hover { background: var(--accent-solide-hover); border-color: var(--accent-solide-hover); }
 /* La flèche tourne quand le groupe est rangé. */
 body.repli-gauche #flecheBoutonsGauche i, body.repli-intro #flecheIntroduction i, body.repli-droite #flecheBoutonsDroite i { transform: rotate(180deg); }
 /* Un bouton rangé qui clignote fait clignoter sa flèche (même animation, même rythme). */
@@ -6590,6 +6612,11 @@ body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier) {
 body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, #btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier), body.repli-sans-transition .fleche-bouton i { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   #btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, #btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier, .fleche-bouton i { transition: none; }
+}
+/* Tous les groupes de boutons sont rangés et aucune barre fixe en haut : plus de rangée à réserver, le contenu monte. Téléphone (Denis, 09/12/2026) et TABLETTE (10/12/2026) : tout écran qu'on touche,
+   quelle que soit sa largeur. Un ordinateur avec souris reste comme avant. La classe haut-libre est posée par initHauteurProgressionFixe (js/app.js). */
+@media (max-width: 768px), (pointer: coarse) {
+  body.haut-libre.repli-gauche.repli-intro.repli-droite #app { padding-top: 0.6rem; }
 }
 /* Téléphone : même rangée que les boutons ronds (sous la barre des étapes), flèches un peu plus petites ; les boutons sont décalés de 18 px (voir plus haut) pour laisser la place aux flèches. */
 @media (max-width: 768px) {
@@ -7272,4 +7299,21 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
   html[data-taille="grand"] .barre-navigation-fixe { padding-left: 0.3rem; padding-right: 0.3rem; }
   html[data-taille="grand"] .barre-navigation-fixe .barre-navigation.d-flex { gap: 0.2rem; }
   html[data-taille="grand"] .barre-navigation-fixe .barre-navigation .btn-lg { padding-left: 0.3rem !important; padding-right: 0.3rem !important; font-size: 0.85rem !important; }
+}
+
+/* Formulaire d'identite sur telephone (retour de Denis, 09/12/2026) : Madame, Monsieur et le choix « sans precision » sur UNE ligne ; Prenom et Nom sur une ligne, avec le bouton d'inversion reduit a sa fleche. Ordinateur : inchange. */
+@media (max-width: 575px) {
+  .civilite-ligne { flex-wrap: nowrap !important; gap: 0.3rem !important; }
+  .civilite-ligne .jeton { flex: 1 1 auto; min-width: 0; justify-content: center; padding-left: 0.4rem; padding-right: 0.4rem; font-size: 0.8rem; white-space: nowrap; }
+  .ligne-prenom-nom { flex-wrap: nowrap; }
+  .ligne-prenom-nom > .col-5 { flex: 1 1 0; width: auto; max-width: none; min-width: 0; }
+  .ligne-prenom-nom > .col-auto { flex: 0 0 auto; width: auto; }
+  .ligne-prenom-nom .inv-texte { display: none; }
+  .ligne-prenom-nom [data-inverser-nom-prenom] { padding-left: 0.55rem; padding-right: 0.55rem; }
+}
+
+.lib-court { display: none; }
+@media (max-width: 575px) {
+  .civilite-ligne .lib-long { display: none; }
+  .civilite-ligne .lib-court { display: inline; }
 }

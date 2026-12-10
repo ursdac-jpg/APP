@@ -254,7 +254,7 @@ function nvReglesFiltrer(liste, f, ctx, sauf) {
     if (!nvReglesTexteOk(el, f.q, ctx.libelles)) { return false; }
     // Un jour précis (clic sur la date d'une carte, consigne 422) remplace la période : c'est l'un ou l'autre.
     if (sauf !== 'periode') {
-      if (f.date) { if (el.date !== f.date) { return false; } }
+      if (f.date) { if (el.date !== f.date && (el.dates || []).indexOf(f.date) === -1) { return false; } }
       else if (!nvReglesDansPeriode(el, f.periode, ctx.aujIso)) { return false; }
     }
     if (sauf !== 'genre' && f.genre && f.genre !== '*' && el.genre !== f.genre) { return false; }

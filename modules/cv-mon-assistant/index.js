@@ -133,6 +133,7 @@ function pageCvMonAssistantIntro() {
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-2">Obtenir très vite un CV dans un modèle et, si vous le souhaitez, une lettre de motivation qui tient dans le nombre de caractères du formulaire où vous postulez.</p>' +
         _introBlocEncart('&#9888;&#65039;', '<strong>Ici, on ne travaille pas le fond, seulement la forme.</strong> L’application adapte au plus vite vos documents à la candidature visée : elle range et met en page ce que vous lui donnez, sans rien ajouter. Pour changer le contenu (un manque, une compétence, une tournure), vous retournez voir votre assistant, puis vous importez sa nouvelle réponse.')) +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Comment ça se passe',
         ul +
         '<li><strong>Vous donnez vos documents.</strong> Votre CV (un ou plusieurs) et l’offre d’emploi que vous visez sont indispensables ; vos lettres de recommandation ou de motivation sont un plus, si vous en avez : elles complètent votre CV, sans s’y ajouter telles quelles. L’application vous aide à masquer vos coordonnées (si votre texte est déjà nettoyé, il suffit d’accepter). Avec plusieurs CV, l’assistant les réunit en une seule version et vous dit ce qui ne concordait pas.</li>' +
@@ -156,8 +157,8 @@ function pageCvMonAssistantIntro() {
         '<p class="mb-1 mt-3"><strong>Pas pour vous, si :</strong></p>' +
         ul +
         '<li><strong>Pour le CV :</strong> vous voulez l’étoffer ou l’enrichir, ou être accompagné pour le retravailler : choisissez plutôt « Reprendre mon CV ». Vous n’avez pas encore de CV, ou vous préférez le construire en choisissant vos compétences : choisissez plutôt « Créer un nouveau CV ».</li>' +
-        '<li><strong>Vous n’avez pas d’offre d’emploi en vue</strong> (candidature spontanée) : ici, l’offre est indispensable pour adapter vos documents à un poste précis. Choisissez plutôt « Reprendre mon CV » ou « Écrire ma lettre avec l’assistant ».</li>' +
-        '<li><strong>Pour la lettre de motivation :</strong> vous voulez être accompagné pour l’écrire ou la travailler en profondeur : choisissez plutôt « Écrire ma lettre avec l’assistant », dans « Me préparer à candidater ».</li>' +
+        '<li><strong>Vous n’avez pas d’offre d’emploi en vue</strong> (candidature spontanée) : ici, l’offre est indispensable pour adapter vos documents à un poste précis. Choisissez plutôt « Reprendre mon CV » ou « Ma lettre de motivation ».</li>' +
+        '<li><strong>Pour la lettre de motivation :</strong> vous voulez être accompagné pour l’écrire ou la travailler en profondeur : choisissez plutôt « Ma lettre de motivation », dans « Me préparer à candidater ».</li>' +
         '</ul>')
   };
   app.innerHTML = htmlPageIntroModuleParcours(config);

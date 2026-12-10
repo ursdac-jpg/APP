@@ -3,6 +3,7 @@ id: agriculture.collecte
 rayon: agriculture
 collecte_le: 2026-11-03
 sources:
+  - "impots-gouv-aide-gnr-agricole | Impôts : aide aux entreprises de travaux agricoles et forestiers touchées par la hausse du gazole non routier | https://www.impots.gouv.fr/aide-pour-les-entreprises-realisant-des-travaux-agricoles-et-forestiers-touchees-par-la-hausse-du | 2026-11-09"
   - "chambres-agriculture-sinstaller | Je suis futur agriculteur (Chambres d'agriculture France) | https://chambres-agriculture.fr/je-suis-futur-agriculteur/ | 2026-09-08"
   - "chambre-agriculture-dordogne | Chambre d'agriculture de la Dordogne | https://dordogne.chambres-agriculture.fr/ | 2026-09-08"
   - "onisep-bprea | BP responsable d'entreprise agricole (Onisep) | https://www.onisep.fr/ressources/univers-formation/formations/lycees/bp-responsable-d-entreprise-agricole | 2026-09-08"

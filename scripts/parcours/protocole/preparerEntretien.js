@@ -1,4 +1,4 @@
-/* Protocole : carte « Me préparer à candidater », tuile « M'entraîner à un entretien » (route prepa-entretien). Réponses de l'assistant SIMULÉES (format de prompts/entretien.md). */
+/* Protocole : carte « Me préparer à candidater », tuile « M'entraîner à l'entretien » (route prepa-entretien). Réponses de l'assistant SIMULÉES (format de prompts/entretien.md). */
 const R = require('./reprendreCv.js');
 const REPONSE_ENTRETIEN = {
   presentation: 'Je suis agent d’accueil depuis cinq ans à la mairie de Bergerac, à l’aise avec le public.',
@@ -10,7 +10,7 @@ module.exports = {
   nom: 'preparerEntretien',
   REPONSE_ENTRETIEN,
   jouer: async (a, j) => {
-    await R.deposerCv(a, j, 'prepa-entretien', '#btnPrepaEntretienCommencer', 'M’entraîner à un entretien d’embauche');
+    await R.deposerCv(a, j, 'prepa-entretien', '#btnPrepaEntretienCommencer', 'M’entraîner à l’entretien');
     let e = await a.ecran();
     if (!/grisé/.test(e.avant || '') || !e.raison) { j.ko('entretien : « Continuer » devrait être grisé avec une raison avant toute réponse (' + e.avant + ' / ' + e.raison + ')'); } else { j.ok('entretien : « Continuer » grisé avec la raison « ' + e.raison + ' »'); }
     const texteBloc2 = await a.ev(() => { const d = document.getElementById('prepaEntretienBlocCible'); return d ? d.innerText.replace(/\s+/g, ' ') : ''; });

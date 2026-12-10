@@ -3,6 +3,7 @@ id: employeurs.collecte
 rayon: employeurs
 collecte_le: 2026-09
 sources:
+  - "economie-daj-loi-climat-commande-publique-2026 | Ministère de l’Économie : les clauses sociales et environnementales dans les marchés publics, fiches pratiques | https://www.economie.gouv.fr/daj/considerations-environnementales-et-sociales-dans-les-marches-publics-publication-de-fiches-pratiques-pour-repondre-aux-nouvelles-exigences-de-la | 2026-11-27"
   - "travail-emploi-obligations-embauche | Les obligations de l'employeur lors de l'embauche | https://code.travail.gouv.fr/fiche-ministere-travail/les-obligations-de-lemployeur-lors-de-lembauche | 2026-09-12"
   - "travail-emploi-periode-essai | La période d'essai | https://code.travail.gouv.fr/fiche-ministere-travail/la-periode-dessai | 2026-09-12"
   - "code-travail-periode-essai-salarie | Période d'essai pour un salarié | https://code.travail.gouv.fr/fiche-service-public/periode-dessai-pour-un-salarie | 2026-09-12"

@@ -1,5 +1,9 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 10/12/2026 : changements officiels datés par le nom du fichier (« Depuis le 1er septembre » pour le Smic du 1er juin) (corrigé)
+**Symptôme** : 16 changements du balayage 2026-06 affichaient « Depuis le 1er septembre 2026 ». Repéré en répondant à Denis sur les fiches encore « Nouveau ».
+**Cause** : `_comprendreLeCadreDateChangement` ne lisait que les dates AAAA-MM-JJ ; une ligne Type en toutes lettres retombait sur `publie_le` du fichier. **Correction** : `_comprendreLeCadreDatesEnChiffres` + mots « applicable » et « application au » ; essai sur le contenu réel (un changement dont le Type porte une date n’est jamais daté autrement).
+
 ## 08/12/2026 : test du mois, une entreprise déménagée annoncée « fermée » (corrigé, outil de veille)
 Symptôme : 3 petits employeurs « fermés d’après le répertoire officiel », dont un qui avait seulement changé d’adresse (Alarme & Automatisme du Périgord). Cause : l’outil ne regardait que l’établissement (SIRET), pas l’entreprise. Corrigé : le test annonce « A déménagé » avec la nouvelle adresse, et le retrait en bloc ne la prend pas ; test ajouté. Règle : avant de retirer une fiche « fermée », regarder si l’entreprise est ouverte ailleurs.
 
@@ -367,3 +371,12 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 
 ## Outil de veille : valider des pages d’offres refusait tout l’enregistrement (signalé par Denis et corrigé le 2026-12-09)
 **Symptôme** : « Rien n’a été enregistré », test « une seule source » rouge (Eiffage). **Cause** : une page d’offres ajoutée à une fiche d’employeur qui gardait une autre adresse de recrutement ; 9 des 27 pages déposées étaient dans ce cas, et l’assistant ne l’avait pas contrôlé avant le dépôt. **Règle** : l’enregistrement d’une page d’offres vide l’ancienne adresse de la fiche (`retirerPagesRemplacees`) ; avant tout dépôt dans un sas, simuler sa validation complète.
+
+## 2026-12-09 : « le CV occupe environ 3 pages » et « votre CV dépasse la page » sur un CV presque vide
+**Symptôme** : après un tirage au hasard qui pose une forme géométrique « vide » ou « contour », le panneau annonçait 2 à 4 pages et proposait de resserrer un CV d'une demi-page (12 tirages sur 30 dans l'essai). **Cause** : ces formes portent des copies de la page (`.vide-copie`) qui ont aussi la classe `.page-a4` ; le panneau comptait toutes les `.page-a4`. Défaut ancien, rendu visible par le dé du mode simple. **Correction** : `_cvPagesA4(doc)` (`cvPdfFormesDeco.js`) ne garde que les vraies pages ; utilisée par le panneau, l'ajustement de l'aperçu, « Un CV, plusieurs métiers ». **Règle** : compter les pages par `_cvPagesA4`, jamais par `querySelectorAll('.page-a4')`.
+
+## 2026-12-09 : « Compétences comportementales » mélangées au nom et à la ville sur le CV Frise (Sobre)
+**Symptôme** : sur le modèle Sobre « Frise » avec un en-tête libre dont le bandeau est haut (nom sur deux lignes, coordonnées dessous), le haut de la colonne grise passait sous le bandeau et se mélangeait au nom et à « Limoges ». Vu sur téléphone, mais défaut du CV lui-même (la feuille est calculée à largeur fixe), donc présent sur tous les formats. **Cause** : le haut de la colonne était figé à 138 px alors que le bandeau, recalculé après le rendu, pouvait atteindre 226 px. **Correction** : `_pdfMqColonneSousEntete` (cvPdfTemplateMaquette.js) place la colonne sous le bandeau, au minimum 138 px. Contrôle de 38 modèles : seul cet endroit chevauchait.
+
+## 2026-12-09 : titre du CV de la couleur du fond de la colonne, et texte illisible à la jonction bandeau / colonne
+**Symptôme** : modèles à colonne colorée à droite, le titre (couleur du CV) se lisait bleu sur la colonne bleue. Modèles à bandeau coloré et colonne foncée : la partie du texte (nom, ville) qui sortait du bandeau tout en restant dans la colonne passait en couleur du CV, donc invisible sur la colonne. **Cause** : le titre n'avait pas de règle pour passer en blanc dans une colonne à droite ; la copie à deux tons du texte (cvPdfTexteHors.js) n'excluait que la forme du bandeau, jamais la colonne. **Correction** : titre blanc ou à deux tons selon sa position (cvPdfTemplateMaquette.js, `metierDansColonne`) ; seconde découpe sur une enveloppe `.tete-hors-env` qui retire la colonne de la copie (variable `--clip-colonne-sous`). **Règle** : tout texte coloré qui change de couleur selon le fond doit être contrôlé sur les trois fonds : bandeau, colonne, papier.

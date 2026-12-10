@@ -4488,7 +4488,7 @@ function htmlAideModeVocalAssistant() {
 function _prepaEntretienRendreChoixAssistant() {
   var retour = { situation: _prepaEntretienSituation(), nouvelleDemande: _prepaEntretienNouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' };
   var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 1, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
-    htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Choisir l’assistant', 'Le clic prépare et copie automatiquement votre demande, puis ouvre l’assistant choisi.') +
+    htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'Choisir l’assistant', 'Le clic prépare et copie automatiquement votre demande, puis ouvre l’assistant choisi.') +
     htmlRetourReponseDemande(retour);
   if (!retourReponseMasqueLesAssistants(retour)) { html +=
     '<div class="cv-section prepa-entretien-etape-choix-ia">' +
@@ -4721,6 +4721,11 @@ function _introBlocEncart(icone, texteHTML, variante) {
   return '<div class="cv-section" style="margin-bottom:0.5rem;background:' + fond + ';border-left:3px solid ' + filet + ';"><p class="mb-0 small">' + icone + ' ' + texteHTML + '</p></div>';
 }
 
+// La présentation du CV en trois choix (Denis, 10/12/2026) : le même mot sur toutes les pages de présentation où l'on fait un CV (le panneau « La mise en page » est commun). Une seule phrase, ici.
+function _introBlocChoixCV() {
+  return _introBlocEncart('&#127912;', '<strong>Modèle, couleur, formes</strong> : trois choix suffisent pour présenter votre CV, et le dé &#127922; peut choisir pour vous.');
+}
+
 // TACHE (dette B.1, chantier "elimination des fenetres de depot CV",
 // docs/CHANTIER_ELIMINATION_FENETRES_DEPOT_CV.md, module 1 sur 3,
 // 2026-09-04) : le depot du CV, le choix de l'assistant et la recuperation
@@ -4754,7 +4759,7 @@ var _coLettreEcranRepris = null;
 // (variable intermediaire, ex-mecanisme de "validation" manuelle) est donc
 // retiree : plus necessaire.
 var _coLettreDetour = false;  // "Revoir la presentation" en detour depuis un ecran de travail
-// 25/10/2026 (retour Denis, point 12) : la page « Synthèse » n'existe que pour le passage de la version rapide à l'approfondie (encart). Arrivée directe dans « Écrire ma lettre avec l'assistant » ou « M'entraîner à un entretien » :
+// 25/10/2026 (retour Denis, point 12) : la page « Synthèse » n'existe que pour le passage de la version rapide à l'approfondie (encart). Arrivée directe dans « Ma lettre de motivation » ou « M'entraîner à l'entretien » :
 // pas de synthèse, « Choisir mon assistant » dans « Préparer », et « Retour » du choix de l'assistant ramène à « Préparer ». Commun aux deux modules ; remis à faux par leurs entrées directes.
 var _approfondiViaEncart = false;
 // Document de la version rapide d'où l'on vient ('lettre' ou 'entretien') : « Retour » depuis les premiers écrans des modules approfondis y ramène (point 7).
@@ -4764,8 +4769,8 @@ function _retourVosDocumentsRapide() {
   _approfondiViaEncart = false;
   naviguerVers('resultats');
 }
-// Ouverture du module « Écrire ma lettre avec l'assistant » : UNE seule fonction, appelée par la tuile de l'accueil (btnCarteAccueilLettre) et par la carte de
-// sortie de « M'entraîner à un entretien » (js/app.js, suggestionSuivante). Force l'écran à 'intro' en gardant celui quitté pour « Continuer ».
+// Ouverture du module « Ma lettre de motivation » : UNE seule fonction, appelée par la tuile de l'accueil (btnCarteAccueilLettre) et par la carte de
+// sortie de « M'entraîner à l'entretien » (js/app.js, suggestionSuivante). Force l'écran à 'intro' en gardant celui quitté pour « Continuer ».
 function ouvrirModuleCoLettre() {
   _approfondiViaEncart = false;
   if (_coLettreEcran !== 'intro') { _coLettreEcranRepris = _coLettreEcran; }
@@ -5055,7 +5060,7 @@ function _coLettreRendreIntro() {
     detourCtaId: 'btnCoLettreRevenirModuleBas',
     onRevenir: _coLettreRevenirModule,
     onRevenirExpr: '_coLettreRevenirModule()',
-    titre: '<i class="bi bi-pen"></i> Écrire ma lettre de motivation avec l’assistant',
+    titre: '<i class="bi bi-pen"></i> Ma lettre de motivation',
     sousTitre: 'Vous n’écrivez pas seul : un assistant en ligne propose, vous gardez la main sur chaque phrase.',
     etapes: CO_LETTRE_NAV_ETAPES,
     video: 'lettre',
@@ -5246,7 +5251,7 @@ function _coLettreRendreDepot() {
   // sans effet une fois la personne deja passee par le bloc 4.
   if (typeof appliquerDefautsStyleCV === 'function') { appliquerDefautsStyleCV('lettre'); }
   var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-    htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise à qui la lettre s’adresse.') +
+    htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise à qui la lettre s’adresse.') +
     '<details class="bloc-depli' + (cvPresent ? ' bd-ok' : '') + '" id="coLettreBlocCv"' + (ouvertBlocDepliManuel(_coLettreEtatDepot, 'blocCv', !cvPresent) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span>' +
     '<span class="pilule-etat ' + (cvPresent ? 'pe-ok">Déposé &middot; vous pouvez le changer' : 'pe-attente">À déposer') + '</span></summary>' +
@@ -6009,7 +6014,7 @@ function _htmlVoiePresentation(o) {
 var REPRENDRE_CV_VOIES = [
   { id: 'maj', num: 1, icone: 'bi-pencil-square', titre: 'Le garder et le compléter', mode: 'Avec l’assistant.', phrase: 'Il lit mon CV, puis je le mets à jour : j’ajoute, je corrige, je complète.' },
   { id: 'reformuler', num: 2, icone: 'bi-brush', titre: 'Le reformuler et le présenter', mode: 'Avec l’assistant.', phrase: 'Je reformule mes phrases et j’améliore la présentation de mon CV, sans rien y ajouter.' },
-  { id: 'sans', num: 3, icone: 'bi-grid-3x3-gap', titre: 'Le refaire moi-même dans un modèle', mode: 'Sans assistant.', phrase: 'Je reprends mes informations et je les remets en page moi-même, dans le modèle de mon choix.' }
+  { id: 'sans', num: 3, icone: 'bi-grid-3x3-gap', titre: 'Le refaire moi-même', mode: 'Sans assistant.', phrase: 'Je reprends mes informations et je les remets en page moi-même, dans le modèle de mon choix.' }
 ];
 function _reprendreCvVoie(id) { return REPRENDRE_CV_VOIES.filter(function (v) { return v.id === id; })[0]; }
 // Une voie dans la page de présentation : même pastille, même titre et même phrase que sa carte de la page de dépôt (lus dans REPRENDRE_CV_VOIES).
@@ -6400,10 +6405,11 @@ function _reprendreCvRendreIntro() {
         _reprendreCvPresVoie('sans', '« je refais la mise en page moi-même »',
           '<li><strong>Ce que ça fait :</strong> vos informations sont reprises de votre CV déposé, sans assistant en ligne. Vous les classez et les vérifiez vous-même, puis vous choisissez l’un de nos modèles et vous exportez. Rien n’est reformulé : vos mots restent les vôtres.</li>' +
           '<li><strong>Pour qui :</strong> un CV dont le contenu vous convient et qui n’a besoin que d’une autre allure.</li>')) +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous déposez votre CV (fichier, copier-coller, photo ou scan), puis vous le relisez et masquez ce que vous ne voulez pas transmettre.</li>' +
-        '<li>Vous choisissez votre chemin (voir plus haut) : <strong>le garder et le compléter</strong>, <strong>le reformuler et le présenter</strong>, ou <strong>le refaire moi-même dans un modèle, sans assistant</strong>.</li>' +
+        '<li>Vous choisissez votre chemin (voir plus haut) : <strong>le garder et le compléter</strong>, <strong>le reformuler et le présenter</strong>, ou <strong>le refaire moi-même, sans assistant</strong>.</li>' +
         '<li>Vous continuez ensuite avec les étapes du chemin choisi. Vous ne redéposez jamais votre CV.</li>' +
         '</ul>') +
       _introBlocSection('&#128683; Ce que ce module ne fait pas',
@@ -6581,17 +6587,17 @@ function _prepLERendreIntro() {
       _introBlocAccroche('<strong>Rien n’est jamais envoyé sans votre accord.</strong> Vous verrez chaque étape avant qu’elle se produise, et vous pourrez tout modifier.') +
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-2">À partir de votre CV existant, l’application prépare <strong>deux lettres de motivation</strong> entre lesquelles vous choisissez, puis une <strong>fiche de préparation à l’entretien</strong> (votre présentation, les questions probables, les questions à poser). Votre CV n’est pas modifié : il sert de base.</p>' +
-        _introBlocEncart('&#9993;&#65039;', 'C’est le chemin <strong>rapide</strong> : l’application part du contenu de votre CV seul et va à l’essentiel, en une seule réponse de l’assistant. Si le résultat ne vous satisfait pas, vous pourrez ensuite passer à la version <strong>approfondie</strong> (« Écrire ma lettre avec l’assistant », « M’entraîner à un entretien »), par un échange avec l’assistant, dans « Me préparer à candidater ».')) +
+        _introBlocEncart('&#9993;&#65039;', 'C’est le chemin <strong>rapide</strong> : l’application part du contenu de votre CV seul et va à l’essentiel, en une seule réponse de l’assistant. Si le résultat ne vous satisfait pas, vous pourrez ensuite passer à la version <strong>approfondie</strong> (« Ma lettre de motivation », « M’entraîner à l’entretien »), par un échange avec l’assistant, dans « Me préparer à candidater ».')) +
       _introBlocSection('&#129517; Deux chemins, chacun avec son but',
         '<p class="mb-2">Vous déposez votre CV <strong>une seule fois</strong>, puis vous faites l’un des deux chemins, ou les deux. Ils sont indépendants.</p>' +
         _htmlParcoursRapidePresentation('lettre', '« je veux le papier tout de suite »',
           '<li><strong>Le but :</strong> avoir une lettre prête, vite, à partir de votre CV.</li>' +
           '<li><strong>Pour qui :</strong> une candidature à envoyer sans attendre.</li>' +
-          '<li><strong>Ce que ça ne fait pas :</strong> elle ne s’appuie pas sur une lettre de recommandation et ne s’ancre pas dans votre terrain. Pour une lettre plus poussée, choisissez « Écrire ma lettre avec l’assistant », dans « Me préparer à candidater ».</li>') +
+          '<li><strong>Ce que ça ne fait pas :</strong> elle ne s’appuie pas sur une lettre de recommandation et ne s’ancre pas dans votre terrain. Pour une lettre plus poussée, choisissez « Ma lettre de motivation », dans « Me préparer à candidater ».</li>') +
         _htmlParcoursRapidePresentation('entretien', '« je peux déjà m’imaginer l’entretien et me répondre à quelques questions »',
           '<li><strong>Le but :</strong> se faire une première idée de l’entretien, en une seule réponse de l’assistant.</li>' +
           '<li><strong>Pour qui :</strong> un entretien proche, pour se préparer rapidement.</li>' +
-          '<li><strong>Ce que ça ne fait pas :</strong> pas d’échange, pas de retour sur vos réponses. Pour vous entraîner, choisissez « M’entraîner à un entretien », dans « Me préparer à candidater ».</li>')) +
+          '<li><strong>Ce que ça ne fait pas :</strong> pas d’échange, pas de retour sur vos réponses. Pour vous entraîner, choisissez « M’entraîner à l’entretien », dans « Me préparer à candidater ».</li>')) +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous déposez votre CV (fichier ou copier-coller) puis vous relisez, corrigez si besoin, et masquez ce que vous ne voulez pas transmettre.</li>' +
@@ -6787,6 +6793,7 @@ function _majCvRendreIntro() {
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-2">Reprendre un CV existant pour le remettre à jour : ajouter une expérience, corriger une date, retravailler une formulation. La mise en forme, vous la choisissez ensuite.</p>' +
         _introBlocEncart('&#128196;', '<strong>La mise en page de votre CV d’origine n’est pas conservée.</strong> L’application en récupère les <strong>informations</strong>, les met à jour et les complète, puis vous les propose dans l’un de nos modèles (PDF ou Word), que vous choisissez. Si aucun ne vous convient, vous pouvez copier le texte et le mettre en forme sur une autre plateforme. Vous n’êtes jamais bloqué.')) +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous déposez votre CV une seule fois, dans « Reprendre mon CV » (fichier, copier-coller, photo ou scan), puis vous relisez, corrigez si besoin, et masquez ce que vous ne voulez pas transmettre.</li>' +
@@ -8375,6 +8382,7 @@ function _reformulerCvRendreIntro() {
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-2">Vous avez un CV complet et à jour, mais sa présentation ne vous satisfait pas. Un assistant en ligne le <strong>reformule de façon professionnelle</strong> : verbes d’action, phrases claires, rubriques bien rangées, vocabulaire rapproché du poste que vous visez. Vous récupérez ensuite votre CV dans l’un de nos modèles, ou son texte pour le mettre en forme ailleurs.</p>' +
         _introBlocEncart('&#128204;', 'La différence avec un assistant en ligne où vous écririez librement : ici, la consigne est <strong>cadrée</strong>. L’assistant n’a pas le droit d’inventer une expérience, un diplôme ou un chiffre. Il reformule ce que vous avez écrit, il ne le remplace pas.')) +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous déposez votre CV une seule fois, dans « Reprendre mon CV » (fichier, copier-coller, photo ou scan), puis vous relisez et masquez ce que vous ne voulez pas transmettre.</li>' +
@@ -8639,6 +8647,7 @@ function _creerCvPresentationModuleBas() {
       '<p class="mb-2">Construire un CV complet à partir d’une page blanche : vos expériences, vos compétences, votre projet. À la fin, vous obtenez un CV prêt à enregistrer en PDF ou en Word.</p>' +
       '<p class="mb-2">Vous choisissez ensuite <strong>votre chemin</strong> : être aidé par un assistant en ligne, raconter votre parcours si vous n’avez jamais eu de CV, ou tout écrire vous-même.</p>' +
       _introBlocEncart('&#128196;', 'Les modèles de mise en page sont les nôtres (PDF et Word). Si vous en gardez un avant de commencer, il sera <strong>utilisé tel quel pour fabriquer votre CV</strong>, avec votre texte : vous pourrez ensuite le modifier si vous le voulez. S’ils ne correspondent pas à ce que vous cherchez, vous pouvez à tout moment <strong>copier le texte de votre CV</strong> et le mettre en forme sur une autre plateforme de création de CV. Vous n’êtes jamais bloqué.')) +
+    _introBlocChoixCV() +
     _introBlocFiche('&#128203; Ce qui va se passer',
       '<ul class="mb-0" style="padding-left:1.25rem;">' +
       '<li>Vous choisissez votre chemin plus haut : chaque bouton vous mène directement dedans.</li>' +
@@ -8659,6 +8668,7 @@ function _creerCvBlocsPresentation(sans) {
     _introBlocSection('&#127919; À quoi ça sert',
       '<p class="mb-2">Construire un CV complet à partir de zéro : vos expériences, vos compétences, votre projet. À la fin, vous obtenez un CV prêt à mettre en forme, puis vous pourrez préparer votre lettre de motivation et votre entretien.</p>' +
       _introBlocEncart('&#128196;', 'Les modèles de mise en page sont les nôtres (PDF et Word). S’ils ne correspondent pas à ce que vous cherchez, vous pouvez à tout moment <strong>copier le texte de votre CV</strong> et le mettre en forme sur une autre plateforme de création de CV. Vous n’êtes jamais bloqué.')) +
+    _introBlocChoixCV() +
     _introBlocSection('&#128203; Ce qui va se passer',
       '<ul class="mb-0" style="padding-left:1.25rem;">' +
       '<li>Vous indiquez votre objectif : le poste ou le type de poste que vous visez.</li>' +
@@ -9717,8 +9727,8 @@ var INFOS_CARTE_ACCUEIL = {
       // qu'a la fin du CV") : precise desormais "en profondeur, plusieurs echanges" pour contraster
       // clairement avec "Preparer ma lettre et mon entretien" (MES_DOCUMENTS_PARCOURS plus haut, deja
       // clair sur sa rapidite) -- les 2 parlent de "lettre", rien avant ne distinguait leur profondeur.
-      ['Écrire ma lettre avec l’assistant', 'bi-pen', 'En profondeur, avec plusieurs échanges : vous n’êtes jamais seul devant la page, l’assistant propose, vous décidez.'],
-      ['M’entraîner à un entretien', 'bi-mic', 'Vous vous exercez à voix haute ou au clavier, autant de fois que vous voulez.']
+      ['Ma lettre de motivation', 'bi-pen', 'En profondeur, avec plusieurs échanges : vous n’êtes jamais seul devant la page, l’assistant propose, vous décidez.'],
+      ['M’entraîner à l’entretien', 'bi-mic', 'Vous vous exercez à voix haute ou au clavier, autant de fois que vous voulez.']
     ]
   },
   boiteaoutils: {
@@ -9911,9 +9921,9 @@ function ouvrirCarteAccueil(id) {
     mesdocuments: { titre: '<i class="bi bi-folder2-open titre-icone-accent"></i> Mes documents',
       tuiles: mesDocumentsParcoursOuverts().map(function (p) { return tuile(p.btnId, p.icone, p.titre, p.description); }) },
     preparer: { titre: '<i class="bi bi-person titre-icone-accent"></i> Me préparer à candidater', tuiles: [
-      tuile('btnCarteAccueilLettre', 'bi-pen', 'Écrire ma lettre avec l’assistant',
+      tuile('btnCarteAccueilLettre', 'bi-pen', 'Ma lettre de motivation',
         'Vous écrivez la lettre avec un assistant, phrase par phrase, en prenant le temps.'),
-      tuile('btnCarteAccueilEntretien', 'bi-mic', 'M’entraîner à un entretien',
+      tuile('btnCarteAccueilEntretien', 'bi-mic', 'M’entraîner à l’entretien',
         'Une séance d’entraînement : vous répondez à des questions d’entretien, à l’écrit ou à voix haute, et l’assistant réagit à vos réponses.')
     ].concat((typeof mtOuvert === 'function' && mtOuvert()) ? [
       // Raccourci vers le module « Qui fait quoi », directement sur les employeurs par secteur (candidatures spontanées) : seulement quand le module est ouvert (MT_OUVERT) ou en aperçu.
@@ -10472,7 +10482,7 @@ function demarrerBilanCandidatureAvecDepot(options) {
 // elements sur cette largeur legerement reduite) NON suppose ici -- fait
 // partie du protocole de validation comportementale fourni a part.
 // ---------- Page « Synthèse » (25/10/2026, maquette validée par Denis : docs/MAQUETTE_SYNTHESE_AVANT_ASSISTANT_2026-10-25.html) ----------
-// Une seule brique pour « Écrire ma lettre avec l'assistant » (cfg.type = 'lettre') et « M'entraîner à un entretien » (cfg.type = 'entretien') : ce que l'assistant va recevoir,
+// Une seule brique pour « Ma lettre de motivation » (cfg.type = 'lettre') et « M'entraîner à l'entretien » (cfg.type = 'entretien') : ce que l'assistant va recevoir,
 // avant le choix de l'assistant. Le CV et la candidature sont en lecture seule (on les modifie dans « Préparer », par « Retour ») ; on peut ajouter la lettre de motivation
 // (entretien) et la lettre de recommandation si elles manquent ; « Vos choix » se modifie. Les fonctions pures sont dans modules/synthese-assistant/logique.js.
 function _syntheseLigne(ok, titre, corpsHtml) {
@@ -10553,7 +10563,7 @@ function brancherSyntheseAvantAssistant(cfg) {
 
 function _coLettreRendreSynthese() {
   var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-    htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
+    htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
     htmlSyntheseAvantAssistant({ type: 'lettre', document: _coLettreDocument });
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' + html + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', 'co-lettre-choix-assistant', 'Continuer &#8594;', {
@@ -10567,7 +10577,7 @@ function _coLettreRendreSynthese() {
 function _prepaEntretienRendreSynthese() {
   var lettreAReleire = !!(_prepaEntretienDocumentLettre && _prepaEntretienDocumentLettre !== 'skip' && !_prepaEntretienLettreRelue);   // même règle que « Préparer »
   var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
-    htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
+    htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'Préparer', 'Vérifiez que tout est bien reçu avant de choisir l’assistant.') +
     htmlSyntheseAvantAssistant({ type: 'entretien', document: _prepaEntretienDocumentCv, lettre: _prepaEntretienDocumentLettre, lettreRelue: _prepaEntretienLettreRelue, htmlLettre: _prepaEntretienHtmlLettre() });
   app.innerHTML = '<div class="page-catalogue-contenu prepa-entretien-parcours">' + html + '</div>' +
     '<div class="barre-navigation-fixe">' + barreNavigation('cv', 'prepa-entretien-choix-assistant', 'Continuer &#8594;', {
@@ -10605,7 +10615,7 @@ var _CO_LETTRE_ETAPES_DETAIL = [
 function _coLettreRendreChoixAssistant() {
   var retour = { situation: _coLettreSituation(), nouvelleDemande: _coLettreNouvelleDemande, quoi: 'votre CV ou les informations de votre candidature' };
   var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 1, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-    htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Choisir l’assistant', 'Une lettre de motivation écrite avec l’assistant de votre choix.') +
+    htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Choisir l’assistant', 'Une lettre de motivation écrite avec l’assistant de votre choix.') +
     htmlRetourReponseDemande(retour);
   // Rien à refaire : les assistants ne sont montrés qu'à la demande.
   if (!retourReponseMasqueLesAssistants(retour)) { html +=
@@ -10772,7 +10782,7 @@ function _coLettreRendreReponse() {
   if (_coLettreAttente) {   // la lettre avait été retouchée : à la personne de choisir (consigne 728)
     app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
       barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-      htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Votre lettre') +
+      htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Votre lettre') +
       htmlRetourReponseArrivee({ retouche: 'votre lettre' }) +
       '</div>' +
       '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: '_coLettreRetourChoixAssistant()' }) + '</div>';
@@ -10788,7 +10798,7 @@ function _coLettreRendreReponse() {
   if (lettreDejaImportee) {
     app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
       barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-      htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'Votre lettre') +
+      htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Votre lettre') +
       htmlRetourReponseResultat(_coLettreSituation()) +
       htmlRetourReponseImportee({ titre: 'Votre lettre est déjà là', voir: 'Voir ma lettre dans « Vos documents » &#8594;' }) +
       '</div>' +
@@ -10824,7 +10834,7 @@ function _coLettreRendreReponse() {
 
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
     barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-    htmlTitreEtapeModule('bi-pen', 'Écrire ma lettre de motivation avec l’assistant', 'En attente de votre lettre') +
+    htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'En attente de votre lettre') +
     (_coLettreAReponse() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section">' + contenuHTML + '</div>' +
     '</div>' +
@@ -10959,7 +10969,7 @@ function _prepaEntretienRendreReponse() {
   if (_prepaEntretienAttente || dejaLa) {
     app.innerHTML = '<div class="page-catalogue-contenu">' +
       barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
-      htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Votre préparation') +
+      htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'Votre préparation') +
       (dejaLa
         ? htmlRetourReponseResultat(_prepaEntretienSituation()) + htmlRetourReponseImportee({ titre: 'Votre préparation est déjà là', voir: 'Voir ma préparation dans « Vos documents » &#8594;' })
         : htmlRetourReponseArrivee({ retouche: 'votre préparation' })) +
@@ -10981,7 +10991,7 @@ function _prepaEntretienRendreReponse() {
 
   app.innerHTML = '<div class="page-catalogue-contenu">' +
     barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 2, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
-    htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'En attente de votre préparation') +
+    htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'En attente de votre préparation') +
     (_prepaEntretienAReponse() ? htmlRetourReponseDemande({ situation: 'la', nouvelleDemande: true }) : '') +
     '<div class="cv-section">' + contenuHTML + '</div>' +
     '</div>' +
@@ -11295,7 +11305,7 @@ function _prepaEntretienRendrePreparer() {
 
   var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
     // Retour de Denis, 25/10/2026 : la bulle « Astuce » (voix de ChatGPT) est retirée, la page de présentation le dit déjà.
-    htmlTitreEtapeModule('bi-mic', 'M’entraîner à un entretien d’embauche', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise le poste et l’entreprise.') +
+    htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise le poste et l’entreprise.') +
     '<details class="bloc-depli' + (bloc1Termine ? ' bd-ok' : '') + '" id="prepaEntretienBlocCv"' + (ouvertBlocDepliManuel(_prepaEntretienEtatPreparer, 'blocCv', !bloc1Termine) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span>' +
     '<span class="preparer-oblig">obligatoire</span>' +
@@ -11347,7 +11357,7 @@ function _prepaEntretienRendrePreparer() {
           // (texteProfil('entretien') les envoie deja a l'assistant).
           var htmlCandidature = estStageAlternancePmsmp ? contenuCandidatureAvecMetierStage(true) : contenuModeRecherche(false, { modeUnifie: true, formeCandidature: formeCandidatureActuelle() });
           dossier.dernierDocumentPrepare = docPrepareAvant;
-          // 25/10/2026 : l'arrivée directe n'a plus de page « Synthèse » : la lettre de recommandation se dépose ici, comme dans « Écrire ma lettre avec l'assistant ».
+          // 25/10/2026 : l'arrivée directe n'a plus de page « Synthèse » : la lettre de recommandation se dépose ici, comme dans « Ma lettre de motivation ».
           return htmlCandidature + _coLettreHtmlAppuis({ pourEntretien: true });
         })() + '</div>'
       : '') +
@@ -11781,7 +11791,7 @@ function _prepaEntretienRendreIntro() {
     detourCtaId: 'btnPrepaEntretienRevenirModuleBas',
     onRevenir: _prepaEntretienRevenirModule,
     onRevenirExpr: '_prepaEntretienRevenirModule()',
-    titre: '<i class="bi bi-mic"></i> M’entraîner à un entretien d’embauche',
+    titre: '<i class="bi bi-mic"></i> M’entraîner à l’entretien',
     sousTitre: 'Réfléchir à l’avance à ce que vous direz, pour arriver plus tranquille.',
     etapes: PREPA_ENTRETIEN_NAV_ETAPES,
     video: 'entretien',
@@ -11903,6 +11913,7 @@ function pageDecouverteIntro() {
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-1">Construire un CV en partant de votre récit, pas d’un formulaire. Vous racontez ce que vous avez fait, avec vos mots ; un assistant en ligne en tire des expériences et des compétences concrètes ; vous choisissez, pour chacune, la formulation qui vous ressemble.</p>' +
         '<p class="mb-0">C’est l’outil pour qui repart de loin : personne longtemps sans emploi, sans diplôme reconnu, avec un parcours difficile à faire tenir dans les cases habituelles.</p>') +
+      _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous racontez votre parcours dans une zone de texte, <strong>au clavier ou à la voix</strong>. Aucune forme imposée.</li>' +

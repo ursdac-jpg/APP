@@ -1,5 +1,26 @@
 [
  {
+  "id": "etranger-cout-titre-de-sejour-et-nationalite",
+  "rayon": "etranger",
+  "titre": "Titre de séjour et nationalité : combien ça coûte ?",
+  "date": "2026-12-10",
+  "ajoutee": "2026-12-10"
+ },
+ {
+  "id": "etranger-examen-civique",
+  "rayon": "etranger",
+  "titre": "L'examen civique : qui doit le passer, et comment s'y préparer ?",
+  "date": "2026-12-10",
+  "ajoutee": "2026-12-10"
+ },
+ {
+  "id": "etranger-naturalisation-grandes-etapes",
+  "rayon": "etranger",
+  "titre": "Demande de naturalisation : les grandes étapes",
+  "date": "2026-12-10",
+  "ajoutee": ""
+ },
+ {
   "id": "budget-rsa-prime-activite-reprise-emploi",
   "rayon": "budget",
   "titre": "Je suis au RSA et je reprends un emploi : que se passe-t-il pour mes droits ?",

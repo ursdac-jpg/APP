@@ -57,7 +57,7 @@ function _pdfInlineAjusterEchelle(iframe, scaleWrap, conteneurVisible) {
   var pageHTotal = zoneApercu ? zoneApercu.scrollHeight : pageH;
   // Un CV court : la zone remplit toute la hauteur provisoire de l'iframe (4000 px) ; on ne garde que la hauteur reellement occupee
   // (bas de la derniere page + la marge de 24 px), sinon le CV d'une page serait reduit comme s'il en faisait quatre.
-  var pagesCV = iframe.contentDocument.querySelectorAll('.page-a4');
+  var pagesCV = (typeof _cvPagesA4 === 'function') ? _cvPagesA4(iframe.contentDocument) : iframe.contentDocument.querySelectorAll('.page-a4');
   if (pagesCV.length) {
     var dernierePage = pagesCV[pagesCV.length - 1];
     var basUtile = dernierePage.getBoundingClientRect().bottom + (iframe.contentWindow.pageYOffset || 0) + 6;

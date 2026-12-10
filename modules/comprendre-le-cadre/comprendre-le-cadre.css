@@ -568,6 +568,36 @@
 .comprendre-le-cadre-pastille--v { background: var(--success-bg-subtle); border-color: var(--success); color: var(--success-strong); }
 .comprendre-le-cadre-pastille--m { background: var(--maj-bg-subtle); border-color: var(--maj-border); color: var(--maj-strong); }   /* fiche mise à jour : violet doux (Denis, 12/11/2026), comme le vert marque la nouvelle fiche */
 .comprendre-le-cadre-pastille--a { background: var(--warning-bg-subtle); border-color: var(--warning-border); color: var(--warning-strong); }
+/* Dates d'un changement (Denis, 10/12/2026) : « En vigueur depuis » en bleu foncé (la date qui compte le plus), « Texte publié » en turquoise ; « À partir du » garde l'orange ci-dessus. */
+.comprendre-le-cadre-pastille--vig { background: var(--vigueur-fond); border-color: var(--vigueur-fond); color: var(--vigueur-texte); }
+.comprendre-le-cadre-pastille--pub { background: var(--publie-fond); border-color: var(--publie-bord); color: var(--publie-texte); }
+.comprendre-le-cadre-pastille > .bi { margin-right: .3rem; }
+.cc-dates { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin-bottom: .75rem; }
+.cc-infos { margin-bottom: .75rem; font-size: .92rem; }
+.cc-infos p { margin: 0 0 .2rem; color: var(--text-strong); }
+.cc-infos span { color: var(--text-muted); }
+/* Carte ouverte : les dates sont dans le texte, elles ne sont pas répétées dans le bandeau. */
+details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none; }
+@media (max-width: 420px) { summary .cc-date-entete { font-size: .76rem; padding-left: .45rem; padding-right: .45rem; } summary .cc-date-entete > .bi { display: none; } }   /* chaque date tient sur une ligne */
+.cc-legende { margin: 0 0 1rem; }
+.cc-legende > summary { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .35rem .9rem; border: 2px solid var(--accent); border-radius: 999px; background: var(--accent-bg-subtle); color: var(--text-strong); font-weight: 700; font-size: .92rem; cursor: pointer; list-style: none; }   /* contour et fond pâle : repérable sans crier (Denis, 10/12/2026) */
+.cc-legende > summary::-webkit-details-marker { display: none; }
+.cc-legende > summary > .bi:first-child { color: var(--accent-texte, var(--accent)); font-size: 1.05rem; }
+.cc-legende > summary:hover, .cc-legende > summary:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.cc-legende > summary .cc-legende-fleche { transition: transform .15s ease; }
+.cc-legende[open] > summary .cc-legende-fleche { transform: rotate(180deg); }
+.cc-legende-boite { margin-top: .5rem; padding: .7rem .8rem; border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--bg-card)); border-radius: 14px; background: var(--bg-card); display: grid; grid-template-columns: 1fr; gap: .8rem 1.2rem; }
+.cc-legende--cartes .cc-legende-boite { grid-template-columns: 1fr 1fr; }
+.cc-legende-titre { margin: 0 0 .4rem; font-size: .92rem; font-weight: 800; color: var(--text-strong); }
+.cc-legende ul + .cc-legende-titre { margin-top: .8rem; }
+.cc-legende ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.cc-legende li { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem; align-items: center; color: var(--text-strong); font-size: .92rem; }
+.cc-legende li > :first-child { justify-self: start; }
+.cc-bord { display: inline-block; width: 2.4rem; height: 1.5rem; border: 1px solid var(--border-strong); border-left: 7px solid var(--accent); border-radius: 6px; background: var(--bg-card); }
+.cc-bord--nouveau { border-left-color: var(--success); }
+.cc-bord--avenir { border-left-color: var(--nv-ambre); }
+@media (max-width: 700px) { .cc-legende--cartes .cc-legende-boite { grid-template-columns: 1fr; } .cc-legende li { grid-template-columns: 10rem 1fr; } }
+
 
 /* Source : un vrai bouton, jamais un lien-texte. */
 .comprendre-le-cadre-digest-btn-source {
@@ -650,6 +680,8 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 }
 .comprendre-le-cadre-chg--avenir { border-left-color: var(--warning-border); }
 .comprendre-le-cadre-chg--nouveau { border-color: var(--success); border-left-color: var(--success); }
+/* Vert = nouveau, orange = à venir : quand la couleur choisie pour le site est le vert, l'orange ou le turquoise, les autres cartes passent en gris (comme sur « Nouveautés »), sinon elles se confondraient. */
+:is([data-accent="vert"], [data-accent="orange"], [data-accent="turquoise"]) :is(.comprendre-le-cadre-chg:not(.nv-carte):not(.comprendre-le-cadre-chg--nouveau):not(.comprendre-le-cadre-chg--avenir):not(.comprendre-le-cadre-chg--chiffres), .cc-bord--autre) { border-left-color: color-mix(in srgb, var(--text-muted) 40%, var(--bg-card)); }
 .comprendre-le-cadre-chg-resume {
   display: block;
   position: relative;

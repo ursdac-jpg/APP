@@ -896,6 +896,67 @@
         ],
         "nouveaute": "Une aide qui s’arrête ou se prolonge : ajouter une ligne"
       }
+    },
+    {
+      "id": "lot-validation-fiches-2027",
+      "titre": "Fiches : renouveler les dates en lot avant la règle des 6 mois (mars 2027)",
+      "date": "2027-03-15",
+      "estimee": true,
+      "pourquoi": "Les premières fiches datent d'octobre 2026 : à six mois (avril 2027), elles perdent leur pastille verte. Le test du mois prouve automatiquement la plupart des fiches ; un bouton de validation en lot, limité aux fiches dont tout est retrouvé (site, nom, page de recrutement, tous les numéros), renouvellerait leurs dates en un geste, avec la liste sous les yeux de Denis. Étude et mesures : docs/CHANTIER_VERIFICATION_NUMEROS.md (consigne 749).",
+      "quoi": "Préparer et proposer à Denis le bouton « Valider les fiches dont tout est retrouvé » dans le panneau des fiches de l'outil de veille (opération « valider » existante, 2 500 fiches au plus par enregistrement). Jamais pour une fiche où seul le numéro est prouvé. Lancer d'abord un test complet du mois.",
+      "fichiers": [
+        "outils/veille.html",
+        "outils/veilleControleSas.js",
+        "docs/CHANTIER_VERIFICATION_NUMEROS.md"
+      ],
+      "sources": [],
+      "reprise": {
+        "phrase": "Préparer la validation en lot des fiches prouvées",
+        "contexte": "Lire docs/CHANTIER_VERIFICATION_NUMEROS.md (audit du 09/12/2026). Mode B, effort moyen. Maquette et questions à Denis avant le code (interface de l'outil de veille)."
+      },
+      "faite": null,
+      "creee_le": "2026-12-09",
+      "miseAJour": {
+        "module": "Outil de veille (Qui fait quoi et Employeurs près de chez moi)",
+        "rubriques": [
+          "Panneau des fiches : bouton « Valider les fiches dont tout est retrouvé », avec la liste à relire",
+          "Dates de vérification des fiches (registres employeurs.txt et lieux.txt)"
+        ],
+        "nouveaute": "Aucune ligne : outil interne. Si le contenu des fiches s'enrichit, une ligne générale sans commune (consigne 750)."
+      }
+    },
+    {
+      "id": "budget-2027-adopte",
+      "titre": "Budget 2027 : ce qui est vraiment adopté (titres de séjour, aides, sécurité sociale)",
+      "date": "2026-12-21",
+      "estimee": true,
+      "pourquoi": "Au 10/12/2026, le budget 2027 passe au 49.3 et rien n'est définitif : doublement des prix des titres de séjour et de la nationalité voté au Sénat, gel de la prime d'activité et des aides au logement, délai d'un an avant certaines aides de la Caf pour les étrangers. Lecture définitive visée les 18 et 19 décembre, puis Conseil constitutionnel (consigne 793).",
+      "quoi": "Lire les lois de finances et de financement de la Sécurité sociale pour 2027 (adoptées, puis publiées au Journal officiel) : pour chaque mesure annoncée, adoptée, modifiée ou retirée, et à partir de quand. Mettre à jour les fiches et les changements annoncés ; si rien n'est publié, le dire et reporter à début janvier. Vérifier aussi : la participation au compte formation pour les demandeurs d'emploi (fiche former-compte-personnel-de-formation) et les taux de remboursement santé du 1er janvier 2027, publiés ou non (fiche sante-remboursements-en-baisse-2027).",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/etranger/etranger-cout-titre-de-sejour-et-nationalite.md",
+        "modules/comprendre-le-cadre/contenu/etranger/etranger-naturalisation-grandes-etapes.md",
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service-Public, hausse des taxes demandées aux étrangers (A18881)",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18881"
+        },
+        {
+          "nom": "Sénat, amendement n° I-332 rect. ter",
+          "url": "https://www.senat.fr/enseance/2026-2027/155/Amdt_I-332.html"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-10",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Fiches du rayon « Venir de l'étranger » : prix des titres et de la nationalité",
+          "Fiches budget et logement : prime d'activité, aides au logement"
+        ],
+        "nouveaute": "Oui si un montant ou une règle change pour les personnes"
+      }
     }
   ]
 }

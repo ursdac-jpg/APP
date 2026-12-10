@@ -839,6 +839,162 @@
         }
       ]
     },
+    "choix-simple-cv": {
+      "essentiel": "Le modèle, la couleur et les formes de votre CV en quelques gestes. Vos informations sont déjà sur le CV et votre texte ne change jamais.",
+      "duree": 149.8,
+      "points": [
+        {
+          "t": 0.4,
+          "cle": "Votre CV est déjà rempli",
+          "ligne": "Vos informations sont déjà sur le CV : vous ne choisissez que la présentation.",
+          "synthese": "Toutes vos informations sont déjà sur le CV. Ici, vous ne choisissez que la présentation : un modèle, une couleur, des formes. Votre texte ne change jamais."
+        },
+        {
+          "t": 10.5,
+          "cle": "Le dé : tout change au hasard",
+          "ligne": "Le dé : tout change au hasard. La flèche revient en arrière.",
+          "synthese": "Le dé change tout d’un seul coup : un autre modèle, d’autres couleurs, et des formes si vous en avez choisi. Relancez-le : voici une autre présentation. Et la flèche permet de revenir en arrière."
+        },
+        {
+          "t": 22.2,
+          "cle": "Mise en page",
+          "ligne": "Mise en page : le CV tient sur une page.",
+          "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre."
+        },
+        {
+          "t": 27.6,
+          "cle": "Les quatre boutons de formes",
+          "ligne": "Formes du dé : aucune, figures, composition. Les deux dés : seulement les formes.",
+          "synthese": "Juste en dessous, quatre boutons règlent les formes géométriques du dé : aucune forme, des figures, une composition, ou les deux dés. Ce dernier ne relance que les formes, et garde votre modèle."
+        },
+        {
+          "t": 43.5,
+          "cle": "Voir en grand",
+          "ligne": "Voir en grand : le CV sur toute la page, pour le retoucher.",
+          "synthese": "Voir en grand ouvre le CV sur toute la page, pour le lire en détail et le retoucher. Les outils de cet écran ont leur propre film."
+        },
+        {
+          "t": 52.6,
+          "cle": "Présentation des expériences",
+          "ligne": "Expériences : chronologique, par compétences, ou mixte.",
+          "synthese": "Voir vos expériences : dans l’ordre du temps, par compétences, ou un mélange des deux. Le CV se met à jour tout de suite."
+        },
+        {
+          "t": 63.2,
+          "cle": "Les modèles",
+          "ligne": "Les modèles : faites glisser, puis choisissez.",
+          "synthese": "Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et vous pouvez toujours revenir en arrière."
+        },
+        {
+          "t": 88.3,
+          "cle": "La couleur",
+          "ligne": "La couleur : une pastille, ou une autre couleur.",
+          "synthese": "La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre."
+        },
+        {
+          "t": 102.3,
+          "cle": "Les formes géométriques",
+          "ligne": "Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.",
+          "synthese": "Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page."
+        },
+        {
+          "t": 125,
+          "cle": "Le résumé du CV",
+          "ligne": "Résumé : ce qui est affiché, et le nombre de pages.",
+          "synthese": "Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu."
+        },
+        {
+          "t": 134,
+          "cle": "Plus d’options",
+          "ligne": "Plus d’options : tous les réglages détaillés.",
+          "synthese": "Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau."
+        },
+        {
+          "t": 144.2,
+          "cle": "Valider le CV",
+          "ligne": "Quand votre CV vous plaît : Valider le CV.",
+          "synthese": "Quand votre CV vous plaît, validez-le avec le bouton du bas de l’écran."
+        }
+      ]
+    },
+    "choix-simple-cv-tel": {
+      "essentiel": "Le modèle, la couleur et les formes de votre CV en quelques gestes. Vos informations sont déjà sur le CV et votre texte ne change jamais.",
+      "duree": 148.2,
+      "points": [
+        {
+          "t": 0.4,
+          "cle": "Votre CV est déjà rempli",
+          "ligne": "Vos informations sont déjà sur le CV : vous ne choisissez que la présentation.",
+          "synthese": "Toutes vos informations sont déjà sur le CV. Ici, vous ne choisissez que la présentation : un modèle, une couleur, des formes. Votre texte ne change jamais."
+        },
+        {
+          "t": 10.5,
+          "cle": "Le dé : tout change au hasard",
+          "ligne": "Le dé : tout change au hasard. La flèche revient en arrière.",
+          "synthese": "Le dé change tout d’un seul coup : un autre modèle, d’autres couleurs, et des formes si vous en avez choisi. Relancez-le : voici une autre présentation. Et la flèche permet de revenir en arrière."
+        },
+        {
+          "t": 22.2,
+          "cle": "Mise en page",
+          "ligne": "Mise en page : le CV tient sur une page.",
+          "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre."
+        },
+        {
+          "t": 27.6,
+          "cle": "Les quatre boutons de formes",
+          "ligne": "Formes du dé : aucune, figures, composition. Les deux dés : seulement les formes.",
+          "synthese": "Juste en dessous, quatre boutons règlent les formes géométriques du dé : aucune forme, des figures, une composition, ou les deux dés. Ce dernier ne relance que les formes, et garde votre modèle."
+        },
+        {
+          "t": 43.7,
+          "cle": "Voir en grand",
+          "ligne": "Voir en grand : le CV sur toute la page, pour le retoucher.",
+          "synthese": "Voir en grand ouvre le CV sur toute la page, pour le lire en détail et le retoucher. Les outils de cet écran ont leur propre film."
+        },
+        {
+          "t": 53,
+          "cle": "Présentation des expériences",
+          "ligne": "Expériences : chronologique, par compétences, ou mixte.",
+          "synthese": "Voir vos expériences : dans l’ordre du temps, par compétences, ou un mélange des deux. Le CV se met à jour tout de suite."
+        },
+        {
+          "t": 64,
+          "cle": "Les modèles",
+          "ligne": "Les modèles : faites glisser, puis choisissez.",
+          "synthese": "Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et vous pouvez toujours revenir en arrière."
+        },
+        {
+          "t": 88,
+          "cle": "La couleur",
+          "ligne": "La couleur : une pastille, ou une autre couleur.",
+          "synthese": "La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre."
+        },
+        {
+          "t": 101.5,
+          "cle": "Les formes géométriques",
+          "ligne": "Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.",
+          "synthese": "Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page."
+        },
+        {
+          "t": 123.4,
+          "cle": "Le résumé du CV",
+          "ligne": "Résumé : ce qui est affiché, et le nombre de pages.",
+          "synthese": "Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu."
+        },
+        {
+          "t": 132.3,
+          "cle": "Plus d’options",
+          "ligne": "Plus d’options : tous les réglages détaillés.",
+          "synthese": "Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau."
+        },
+        {
+          "t": 142.6,
+          "cle": "Valider le CV",
+          "ligne": "Quand votre CV vous plaît : Valider le CV.",
+          "synthese": "Quand votre CV vous plaît, validez-le avec le bouton du bas de l’écran."
+        }
+      ]
+    },
     "cma": {
       "essentiel": "Avec votre propre assistant, vous obtenez vite votre CV mis en page et, si vous le voulez, votre lettre.",
       "duree": 54.3,
@@ -1884,7 +2040,7 @@
     },
     "nouveautes-regles": {
       "essentiel": "Une fiche dit ce qui change, à partir de quand et pour qui, avec ses sources officielles ; ce n’est pas un avis sur votre situation, alors vérifiez toujours.",
-      "duree": 75.7,
+      "duree": 105.7,
       "points": [
         {
           "t": 0.4,
@@ -1905,31 +2061,43 @@
           "synthese": "Choisissez ce que vous voulez voir : Tout, Nouveau ou À venir. Dans Tout, les nouveautés viennent d’abord, puis ce qui va changer, puis le reste mois par mois."
         },
         {
-          "t": 30.7,
+          "t": 30.3,
+          "cle": "Comprendre les cartes",
+          "ligne": "Bleu foncé : déjà appliqué. Orange : plus tard. Turquoise : sortie du texte. Bord vert : nouveau ; orange : à venir.",
+          "synthese": "Le bouton Comprendre les cartes explique les couleurs. Bleu foncé : la règle s’applique déjà. Orange : ce sera pour plus tard. Turquoise : la sortie du texte. Et sur le bord des cartes, vert pour le nouveau, orange pour ce qui arrive."
+        },
+        {
+          "t": 49,
+          "cle": "Une carte ouverte",
+          "ligne": "Carte ouverte : les dates en entier, la nature du texte et la source.",
+          "synthese": "Ouvrez une carte : les dates sont écrites en entier, avec la nature du texte et sa source."
+        },
+        {
+          "t": 60.2,
           "cle": "Lire une fiche",
           "ligne": "Ce qui change, à partir de quand, pour qui. « Lire la fiche en entier » ouvre le détail.",
           "synthese": "Chaque fiche dit ce qui change, à partir de quand et pour qui. Le bouton Lire la fiche en entier ouvre le détail."
         },
         {
-          "t": 37.6,
+          "t": 67.4,
           "cle": "Les sources",
           "ligne": "En bas de la fiche : les sources, avec un bouton pour ouvrir la page.",
           "synthese": "Plus bas, les sources renvoient au texte d’origine. Un bouton ouvre la page officielle."
         },
         {
-          "t": 43,
+          "t": 72.7,
           "cle": "Retrouver une fiche",
           "ligne": "Les étiquettes servent de filtres. Vous pouvez aussi chercher un mot.",
           "synthese": "Les petites étiquettes d’une fiche, la date, le cadre, le type, servent de filtres. Vous pouvez aussi chercher un mot."
         },
         {
-          "t": 52.6,
+          "t": 82.6,
           "cle": "Pas un avis sur votre situation",
           "ligne": "Une information générale, pas un avis sur votre cas. Une personne qui vous accompagne peut vous aider.",
           "synthese": "Une fiche n’est pas un avis sur votre situation : c’est une information générale. Pour votre cas précis, une personne qui vous accompagne peut vous aider à la vérifier."
         },
         {
-          "t": 62.4,
+          "t": 92.4,
           "cle": "Vérifiez",
           "ligne": "Nous pouvons nous tromper ou en oublier. Ouvrez les sources, allez voir ailleurs.",
           "synthese": "Nous essayons de réunir le plus d’informations possible, mais nous pouvons nous tromper ou en oublier. Ouvrez les sources, et si cela vous donne une vision plus juste, allez voir d’autres sites. Il y en a toujours."

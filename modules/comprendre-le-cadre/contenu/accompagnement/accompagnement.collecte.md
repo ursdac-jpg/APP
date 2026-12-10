@@ -3,6 +3,9 @@ id: accompagnement.collecte
 rayon: accompagnement
 collecte_le: 2026-09
 sources:
+  - "francetravail-art-d-acceder-a-l-emploi-culture | France Travail : l’art d’accéder à l’emploi, la culture change d’échelle | https://www.francetravail.org/accueil/acteurs-de-lemploi/AAE/l-art-d-acceder-a-l-emploi-la-culture-change-d-echelle.html?type=article | 2026-11-23"
+  - "economie-daj-loi-climat-commande-publique-2026 | Ministère de l’Économie : les clauses sociales et environnementales dans les marchés publics, fiches pratiques | https://www.economie.gouv.fr/daj/considerations-environnementales-et-sociales-dans-les-marches-publics-publication-de-fiches-pratiques-pour-repondre-aux-nouvelles-exigences-de-la | 2026-11-27"
+  - "lesgeiq-brochure-entreprises | Les GEIQ : brochure pour les entreprises | https://www.lesgeiq.fr/system/files/2023-09/2023%20-%20Brochure%20entreprises%20-%20Engagement.pdf | 2026-11-27"
   - "service-public-contrat-engagement | Chômage : contrat d'engagement du demandeur d'emploi inscrit à France Travail | https://www.service-public.gouv.fr/particuliers/vosdroits/F14926 | 2026-09-04"
   - "francetravail-contrat-engagement | Contrat d'engagement France Travail | https://www.francetravail.fr/candidat/francetravail-et-vous/contrat-d-engagement.html | 2026-12-07"
   - "travail-emploi-bareme-sanctions | Nouveau barème de sanctions en cas de manquement aux obligations du contrat d'engagement | https://travail-emploi.gouv.fr/nouveau-bareme-de-sanctions-en-cas-de-manquement-aux-obligations-du-contrat-dengagement-des-demandeurs-demploi | 2026-09-04"

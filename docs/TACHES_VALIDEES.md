@@ -16,7 +16,7 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
-## [EN COURS - 2026-12-09, maquette validée, audit fait (étape 4), rien codé ; attend les 7 décisions de l'audit] `[effort : haut]` CV : premier jet aléatoire et « mode simple » de la mise en page (consigne 751)
+## [CODÉ le 2026-12-09, vérifié au navigateur (ordinateur 850 px, téléphone 375 px, mode sombre) et par l'essai `modeSimple` (22 contrôles) ; reste l'essai réel de Denis] `[effort : haut]` CV : premier jet aléatoire et « mode simple » de la mise en page (consigne 751)
 
 Maquette : `docs/MAQUETTE_MODE_SIMPLE_CV_2026-12-09.html`. Verdict préliminaire (étape 2) : GO AVEC RÉSERVES. Audit léger du code (09/12/2026) : le premier affichage est « Standard » (`_MEP_DEFAUTS_PDF_MAQUETTE`, `js/app.js`) ; le tirage existe déjà (« Style rapide », galeries `_MEP_GALERIE_CREATIF` 26 modèles et `_MEP_GALERIE_SOBRE` 13) ; le panneau est dans `js/app.js` (`_mep...`) et `modules/cv-pdf-html/cvPdfPanneauReglages.js`.
 
@@ -27,9 +27,13 @@ Maquette : `docs/MAQUETTE_MODE_SIMPLE_CV_2026-12-09.html`. Verdict préliminaire
 - [ ] « Mise en page » simplifiée : même calcul que l'existant, sans l'envoi des suggestions de placement (`_pdfCalculerSuggestions` / `_mepSuggestionsRecues`).
 - [ ] Téléphone : « Style rapide » et « Mise en page » sur UNE seule ligne (mesure à 375 px), zones à toucher d'au moins 42 px.
 - [ ] Vérifier le rendu Word de chaque modèle de la liste courte (non vérifié ; le PDF reste la référence).
-- [ ] Denis valide ou corrige les 7 décisions de la fin de l'audit (« oui aux défauts » suffit), dont « Revenir au modèle de départ » absent de la maquette et la phrase « Toutes vos informations sont déjà sur le CV » à corriger.
-- [ ] Code : tirage à la première ouverture (une fois par dossier, jamais deux fois le même modèle de suite), mode simple (mémorisé, le panneau se reconstruit à chaque changement), mesure à 375 px.
-- [ ] Fin de chantier : ligne `data/nouveautes.js`, ligne du journal des changements, films et captures du premier écran du CV à refaire.
+- [x] Denis a validé les 7 décisions de l'audit avec les défauts proposés (09/12/2026, « Oui aux défauts »). Code : sous-étape 1 faite (fonction pure `modules/cv-pdf-html/cvTirageModeles.js` + `tests/tirageModeles.test.js`, commit `94a3e2a7`) ; sous-étape 2 faite et vérifiée au navigateur (premier CV tiré parmi tous les modèles, panneau et moteur d'accord) ; restent la couche mode simple, le défilé, la rubrique repliée, l'infobulle, la vérification 375 px et sombre.
+- [ ] Consigne 756 : la flèche « Remonter » commune existe déjà sur la page du CV (vérifié : elle apparaît dès les trois quarts du premier écran) ; à revérifier sur téléphone quand le mode simple sera codé (qu'elle ne masque pas « Valider le CV »).
+- [x] Code fait le 09/12/2026 : tirage du premier CV (`_pdfRemplissageInitial`), mode simple (couche d'affichage, défilé de 38 modèles, couleurs, « Plus d'options », compte rendu replié, infobulle), commits `94a3e2a7`, `f897f718`, `a05c86f9` et suivant ; essai rejouable `modeSimple` dans `scripts/parcours/parcours_smoke.js`.
+- [ ] Denis essaie à la main : premier CV au hasard, dé, équerre, retour, défilé, « Voir tous les modèles », couleurs, « Plus d'options » et retour au choix simple, sur ordinateur et sur téléphone. Réserve : les couleurs du mode simple sont les pastilles du panneau complet (le tirage ne change que le modèle).
+- [ ] Rendu Word des modèles tirés : non vérifié (le PDF reste la référence ; l'avertissement « Word ne reproduit pas tout » existe déjà avant l'export).
+- [x] Ligne `data/nouveautes.js` et ligne du journal des changements ajoutées le 09/12/2026.
+- [ ] Films et captures du premier écran du CV à refaire (film `reglages-cv`, fenêtre d'aide du panneau, introduction) : à planifier avec Denis.
 
 ## [EN COURS - lot 4a codé le 2026-12-01 ; entrée à part de « Mes documents » faite le 2026-12-01 (consignes 645 et 646) ; refonte MINIMALE codée le 2026-12-01 (consigne 650), reste à essayer par Denis avec ses deux CV ; restent la vidéo et le lot 4c] Chemin « mon JSON » et fusion de plusieurs CV (consigne 639)
 Demande de Denis après un essai réel avec ses deux CV : la fusion en un seul JSON a été faite à la main par Claude, collée dans « Reprendre mon CV » (chemin 1), et l'arrivée sur « Vos documents » a fonctionné.

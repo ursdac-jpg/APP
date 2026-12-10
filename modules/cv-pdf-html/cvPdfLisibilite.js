@@ -68,7 +68,7 @@ function _lisibiliteDegradeA(img, t) {
 // ------------------------------------------------------------------------------------------------------------------------------
 // Partie navigateur : aucune ligne n'est testee sous Node (js/app.js et les modules d'affichage ne sont pas charges par les tests).
 // ------------------------------------------------------------------------------------------------------------------------------
-var _LISIB_HORS = '.tete-hors, .tete-hors-colonne, .compo-z, .croi-z, .formes-deco, .forme-deco-edition, .marque-page, .poignees-cv, .poi-l, .poi-h, script, style';
+var _LISIB_HORS = '.tete-hors, .tete-hors-env, .tete-hors-colonne, .compo-z, .croi-z, .formes-deco, .forme-deco-edition, .marque-page, .poignees-cv, .poi-l, .poi-h, script, style';
 
 function _lisibiliteGarder(pageEl) {
   try { _lisibiliteGarderCorps(pageEl); } catch (e) { /* un plus : jamais bloquer l'affichage du CV */ }

@@ -1436,20 +1436,39 @@ function fermerPleinEcranMaquette() {
   // en-tete...) : avant le 2026-09-26, la fonction appelee (`rerendre`) n'existait pas hors de la page, donc les cartes de gauche restaient
   // sur leur ancien etat (ex. « Ordre » affichait encore « Du plus recent » alors que le CV suivait « Mon ordre »).
   try { if (typeof _mepRerendre === 'function') { _mepRerendre(); } else if (typeof pageResultats === 'function') { pageResultats(); } } catch (e) { /* page deja quittee */ }
+  _mqVeillerRetourApercu(0);
+}
+// Filet de securite (retour de Denis, 09/12/2026 : « apres Voir en grand puis Revenir, le CV n'est parfois pas la du tout, sur certains modeles ») : le cas n'a pas pu etre reproduit en 60 essais,
+// mais si, un instant apres le retour, le petit apercu n'a toujours aucun CV dessine, la page est refaite (au plus deux fois), au lieu de laisser un trou.
+function _mqVeillerRetourApercu(essai) {
+  setTimeout(function () {
+    if (_mqEl('mqPleinRacine')) { return; }   // le grand apercu a ete rouvert entre-temps
+    var present = false;
+    try {
+      var f = document.querySelector('#zonePdfInlineCV iframe');
+      present = !!(f && f.contentDocument && f.contentDocument.querySelector('#conteneurPage .cv') && f.getBoundingClientRect().width > 0);
+    } catch (e) { present = false; }
+    if (present || essai >= 2) { return; }
+    try { if (typeof _mepRerendre === 'function') { _mepRerendre(); } } catch (e2) { /* page quittee */ }
+    _mqVeillerRetourApercu(essai + 1);
+  }, essai === 0 ? 2500 : 3000);
 }
 
 // cible (optionnel) : { bloc: 'nom' | 'coord' | 'metier' | 'accroche' } ou { rubrique: 'Formations' } - un clic sur le petit CV
 // ouvre directement le plein ecran sur l'element touche (comme la maquette).
-function ouvrirPleinEcranMaquette(cible) {
+function ouvrirPleinEcranMaquette(cible, options) {
   if (_mqEl('mqPleinRacine') || !_mqPanneau()) { return; }
   _mqPlein.contrasteDepart = {};
   var racine = document.createElement('div');
-  racine.id = 'mqPleinRacine'; racine.className = 'mep-mq';
+  racine.id = 'mqPleinRacine'; racine.className = 'mep-mq' + (options && options.lecture ? ' mq-lecture' : '');
+  var libelleRetour = (options && options.lecture) ? '&larr; Fermer' : '&larr; Revenir aux r&eacute;glages';
   racine.innerHTML =
     '<div class="plein ouvert" role="dialog" aria-label="Aperçu en plein écran">' +
-    '<div class="plein-tete"><button type="button" class="mep-btn" id="mqRetour">&larr; Revenir aux r&eacute;glages</button>' +
+    '<div class="plein-tete"><button type="button" class="mep-btn" id="mqRetour">' + libelleRetour + '</button>' +
     '<span class="hint" id="mqHint">Vous agissez directement sur le CV.</span><span class="hint" id="mqPage" style="margin-left:auto"></span>' +
     '<button type="button" class="mep-btn mq-agrandir" id="mqAgrandir" aria-pressed="false">&#128269; Agrandir le CV</button>' +
+    // Mode lecture (mode simple) : seul bouton qui mene aux outils de retouche.
+    '<button type="button" class="ms-bascule" id="mqPlusOptions" style="margin-left:auto">Plus d&rsquo;options<svg class="ic" viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>' +
     // L'ampoule de l'application est cachée sous le grand aperçu : ce bouton lance la même visite guidée (contexte « cv-grand-apercu », js/app.js).
     '<button type="button" class="mep-btn" id="mqAide" aria-label="Aide sur cette page" title="Aide sur cette page">&#128161; Aide</button>' +
     '<button type="button" class="mep-btn mq-outils-btn" id="mqOutilsBtn" aria-expanded="true">Outils &#9662;</button></div>' +
@@ -1517,6 +1536,7 @@ function ouvrirPleinEcranMaquette(cible) {
   document.body.appendChild(racine);
 
   _mqEl('mqRetour').onclick = fermerPleinEcranMaquette;
+  _mqEl('mqPlusOptions').onclick = function () { racine.classList.remove('mq-lecture'); _mqEl('mqRetour').innerHTML = '&larr; Revenir aux r&eacute;glages'; _mqEl('mqHint').textContent = _mqTexteAide(); _mqAjusterEchelle(); };
   // Téléphone seulement (le bouton est masqué ailleurs par la feuille de style) : bascule entre la page entière et la page agrandie à 150 %.
   _mqEl('mqAgrandir').onclick = function () {
     _mqPlein.agrandi = !_mqPlein.agrandi;

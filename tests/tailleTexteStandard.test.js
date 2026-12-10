@@ -37,7 +37,7 @@ test('message d\'options d\'affichage : texte simple, deux vrais boutons, ni tir
   const html = htmlMessageAffichage();
   assert.match(html, /<button type="button"[^>]*id="messageAffichageOuvrir"/);
   assert.match(html, /<button type="button"[^>]*id="messageAffichageFermer"/);
-  assert.match(html, /agrandir le texte ou changer la police/);
+  assert.match(html, /Agrandissez le texte ou changez la police/);
   assert.doesNotMatch(html, new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']'));
   assert.doesNotMatch(html, /\bIA\b/);
 });

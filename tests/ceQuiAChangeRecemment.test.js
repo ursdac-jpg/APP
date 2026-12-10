@@ -123,3 +123,61 @@ test('le rendu : deux onglets, aucun titre « publié en… » figé, aucun tire
   const bloc = src.slice(src.indexOf('« Ce qui a changé récemment » : UNE SEULE LISTE'), src.indexOf('function _comprendreLeCadreRenduDigest('));
   assert.ok(bloc.length > 3000 && !/—|–/.test(bloc));
 });
+
+test('les dates écrites en toutes lettres sont lues (SMIC du 1er juin affiché au 1er septembre, corrigé le 10/12/2026)', () => {
+  const d = {};
+  M._comprendreLeCadreAplatirChangements([digest('## D\n\n' +
+    item('Smic', 'mécanisme légal, publié le 18 mai 2026, en vigueur le 1er juin 2026.') +
+    item('Contrat', 'décret du 28 mars 2026, applicable aux fins de contrat à compter du 1er avril 2026.') +
+    item('Titres', 'article 128 de la loi n° 2026-103 de finances pour 2026, application au 1er mai 2026.') +
+    item('Retraite', 'décret, publié le 7 mai 2026, pris en application de la loi (loi du 30 décembre 2025) ; applicable aux pensions à compter du 1er septembre 2026.'))]).forEach((c) => { d[c.titre] = c.date; });
+  assert.deepStrictEqual(d, { Smic: '2026-06-01', Contrat: '2026-04-01', Titres: '2026-05-01', Retraite: '2026-09-01' });
+});
+
+test('contenu réel : un changement dont la ligne Type porte une date n’est jamais daté par le nom du fichier', () => {
+  const dossier = path.join(RACINE, 'modules', 'comprendre-le-cadre', 'contenu', 'balayage');
+  const digests = fs.readdirSync(dossier).filter((f) => /^20.*\.md$/.test(f)).map((f) => {
+    const t = fs.readFileSync(path.join(dossier, f), 'utf8').replace(/\r/g, '');
+    return digest(t.replace(/^---[\s\S]*?\n---\n/, ''), (t.match(/publie_le: (\d{4}-\d{2})/) || [])[1]);
+  });
+  const faux = M._comprendreLeCadreAplatirChangements(digests).filter((c) => {
+    const type = M._comprendreLeCadreDatesEnChiffres(((c.blocs.find((b) => /^Type\s*:/.test(b.texte || '')) || {}).texte) || '');
+    const dates = type.match(/\d{4}-\d{2}-\d{2}/g);
+    return dates && dates.indexOf(c.date) === -1;
+  });
+  assert.deepStrictEqual(faux.map((c) => c.titre + ' => ' + c.date), []);
+});
+
+test('les dates affichées : en vigueur, texte publié ou présenté, jamais inventées, et rien de la ligne « Type » n’est perdu (10/12/2026)', () => {
+  const d = (t) => M._comprendreLeCadreDatesDuType(t);
+  assert.deepStrictEqual(d('décret, publié le 2026-06-12, en vigueur le 2026-09-01.'), { vigueur: '2026-09-01', publie: '2026-06-12', presente: '', nature: 'Décret' });
+  assert.strictEqual(d('arrêtés du 2026-07-31, publiés au Journal officiel le 2026-09-02, en vigueur le 2026-06-01.').vigueur, '2026-06-01', 'règle rétroactive : la date d’application, pas la publication');
+  const presente = d('nouvelle règle de la SNCF, présentée par Service-Public le 2026-10-28, en vigueur le 2026-12-13.');
+  assert.deepStrictEqual([presente.publie, presente.presente], ['', '2026-10-28'], '« présenté » n’est pas « publié »');
+  assert.strictEqual(d('arrêté du 2026-09-28, actualité Service-Public publiée le 11/09/2026, en vigueur le 2026-10-01.').publie, '', 'la date d’une actualité n’est pas celle du texte');
+  const sans = d('information Cap Métiers du 2026-09-08 présentant un programme.');
+  assert.deepStrictEqual([sans.vigueur, sans.publie, sans.presente], ['', '', '']);
+  assert.ok(/pensions prenant effet/.test(d('décret, applicable aux pensions prenant effet à compter du 2026-09-01.').nature), 'une précision reste dans la nature du texte');
+});
+
+test('les cartes : une couleur par date, le bandeau garde les dates cliquables, la légende est repliée au départ', () => {
+  const c = M._comprendreLeCadreAplatirChangements([digest('## D\n\n' + item('X', 'décret, publié le 2026-06-12, en vigueur le 2026-09-01.'))])[0];
+  const h = M._comprendreLeCadreRenduCarteChangement(c, '2026-11-09');
+  assert.ok(h.includes('pastille--vig cc-date-entete') && h.includes('En vigueur depuis le 1er sept. 2026'));
+  assert.ok(h.includes('pastille--pub cc-date-entete') && h.includes('Texte publié le 12 juin 2026'));
+  assert.ok(h.includes('Nature du texte :') && h.includes('Source :'));
+  assert.ok(M._comprendreLeCadreRenduCarteChangement(c, '2026-08-01').includes('À partir du 1er sept. 2026'));
+  const legende = M._comprendreLeCadreRenduLegende(true, true);
+  assert.ok(legende.includes('Comprendre les cartes') && legende.includes('Le bord des cartes') && legende.includes('Le dessin du thème'));
+  assert.ok(!M._comprendreLeCadreRenduLegende(true).includes('Le dessin du thème'), 'sans dessin sur les cartes, pas de ligne sur le dessin');
+  assert.ok(/^<details class="cc-legende/.test(legende) && !/<details[^>]* open/.test(legende));
+  const trimestre = M._comprendreLeCadreRenduLegende(false);
+  assert.ok(!trimestre.includes('Nouvelle fiche') && !trimestre.includes('Le bord des cartes') && trimestre.includes('Moins de 7 jours.'));
+});
+
+test('une source sans titre dans la collecte montre le nom du site, jamais son nom de code (10/12/2026)', () => {
+  const t = M._comprendreLeCadreTitreSource;
+  assert.strictEqual(t('caf-prime-de-noel', 'La prime de Noël', 'https://www.caf.fr/x'), 'La prime de Noël');
+  assert.strictEqual(t('caf-prime-de-noel', undefined, 'https://www.caf.fr/allocataires?x=1'), 'Page du site caf.fr');
+  assert.strictEqual(t('caf-prime-de-noel', undefined, ''), 'Autre source');
+});

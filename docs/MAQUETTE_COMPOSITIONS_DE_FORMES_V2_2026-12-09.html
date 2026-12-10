@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette 2 : compositions de formes, soixante dessins, un seul objet (09/12/2026)</title>
+<style>
+/* Maquette seule (concept, étape 1), rien n'est branché sur l'application. Chaque couleur a sa valeur en mode sombre.
+   Les formes sont celles du catalogue réel (cvPdfFormesDeco.js) : même dessin, même transparence, même mélange « multiplier ». */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #eef1f5; color: #14213d; padding: 20px; line-height: 1.45; }
+h1 { font-size: 1.35rem; margin-bottom: .3rem; }
+h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.intro { max-width: 1180px; margin: 0 auto 1rem; }
+.intro p { font-size: .95rem; color: #3b4a63; margin-bottom: .4rem; }
+.scene { max-width: 1180px; margin: 1rem auto; display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.notes { flex: 1 1 320px; max-width: 540px; font-size: .92rem; }
+.notes ul, .notes ol { padding-left: 1.1rem; margin-bottom: .8rem; }
+.notes li { margin-bottom: .35rem; }
+.notes .reco { background: #e7f6ec; border: 1px solid #8fcea4; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.notes .risque { background: #fff4e0; border: 1px solid #f0c27a; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.notes .trancher { background: #e7f0ff; border: 1px solid #9db0cc; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.sombre-bascule { margin: 0 auto 1rem; max-width: 1180px; }
+.sombre-bascule button { border: 2px solid #0d6efd; background: #fff; color: #0d6efd; border-radius: .5rem; padding: .35rem .8rem; font: inherit; font-weight: 700; cursor: pointer; }
+
+.galerie { max-width: 1180px; margin: 1rem auto; background: #fff; border: 2px solid #9db0cc; border-radius: .7rem; padding: .8rem 1rem 1rem; }
+.galerie .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: .6rem; }
+.galerie figure { margin: 0; text-align: center; }
+.galerie figcaption { font-size: .8rem; font-weight: 700; margin-top: .25rem; }
+.galerie .case { border: 2px solid #b6c3d8; border-radius: .5rem; padding: 5px; background: #f6f8fb; cursor: pointer; display: block; width: 100%; font: inherit; }
+.galerie .case:hover, .galerie .case.on { border-color: #0d6efd; background: #e7f0ff; }
+
+/* Le CV d'exemple (feuille A4 en pixels de l'application : 794 x 1123) */
+.feuille-cadre { position: relative; overflow: hidden; background: #fff; border: 1px solid #b6c3d8; box-shadow: 0 1px 5px rgba(20,33,61,.18); }
+.feuille { position: absolute; left: 0; top: 0; width: 794px; height: 1123px; transform-origin: 0 0; background: #fff; color: #1b1b1b; --cv: #2f6690; overflow: hidden; }
+.feuille .nom { position: absolute; left: 56px; top: 50px; font-size: 44px; font-weight: 800; color: var(--cv); line-height: 1.05; }
+.feuille .bloc { position: absolute; }
+.feuille .t { height: 9px; background: #5b6679; border-radius: 3px; margin-bottom: 11px; opacity: .72; }
+.feuille .t.court { width: 62%; }
+.feuille .tit { height: 16px; width: 46%; background: var(--cv); border-radius: 3px; margin-bottom: 14px; }
+.feuille .objet { position: absolute; z-index: 5; mix-blend-mode: multiply; }
+.feuille .objet .f { position: absolute; }
+.feuille .objet .f.contour svg * { fill: none !important; stroke: currentColor; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.feuille .objet .f.contour { background: none !important; }
+.feuille .objet .f.contour.pilule { border: 4px solid currentColor; }
+.feuille .selection { position: absolute; z-index: 9; border: 3px dashed #1e4f8a; pointer-events: none; }
+.feuille .selection > span { position: absolute; pointer-events: auto; cursor: pointer; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.4); display: grid; place-items: center; background: #1e4f8a; color: #fff; touch-action: none; }
+.feuille .selection > span svg { width: 70%; height: 70%; }
+.feuille .selection .poub { background: #a4262c; }
+
+.regl { background: #fff; border: 2px solid #9db0cc; border-radius: .6rem; padding: .6rem .8rem; margin-bottom: .8rem; }
+.regl .tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+.regl .x { border: 1px solid #9db0cc; background: #fff; border-radius: 50%; width: 1.8rem; height: 1.8rem; cursor: pointer; font-size: 1rem; line-height: 1; }
+.regl .rangee { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.regl button.b { border: 2px solid #0d6efd; background: #fff; color: #0d6efd; border-radius: .5rem; padding: .35rem .7rem; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.regl button.b.on { background: #0d6efd; color: #fff; }
+.rouvrir { border: 2px solid #9db0cc; background: #fff; border-radius: .5rem; padding: .35rem .7rem; font: inherit; font-size: .88rem; cursor: pointer; margin-bottom: .8rem; display: none; }
+
+.frame { width: 360px; height: 780px; border: 10px solid #1d2433; border-radius: 34px; overflow: hidden; position: relative; background: var(--bg-page); color: var(--text); font-size: 15px; }
+.frame { --bg-page: #f6f8fb; --bg-card: #fff; --bg-sub: #eef2f8; --text: #14213d; --muted: #52607a; --border: #b6c3d8; --accent: #0d6efd; --accent-fond: #e7f0ff; --danger: #a4262c; }
+.frame[data-theme="sombre"] { --bg-page: #10151f; --bg-card: #1a2230; --bg-sub: #232d40; --text: #eef2fa; --muted: #aab6cc; --border: #4a5876; --accent: #6ea8fe; --accent-fond: #1f2f4d; --danger: #ff9a9f; }
+.ecran { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; padding: 14px 14px 20px; }
+.bt { min-height: 44px; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent); border-radius: .5rem; padding: .45rem .6rem; font: inherit; font-weight: 700; cursor: pointer; font-size: .88em; }
+.bt.plein { background: var(--accent); color: #fff; }
+.bt.gris { border-color: var(--border); color: var(--text); font-weight: 600; }
+.bt.danger { border-color: var(--danger); color: var(--danger); background: var(--bg-card); }
+.bt.large { width: 100%; }
+.bt[disabled] { opacity: .45; cursor: not-allowed; }
+.bt:focus-visible, .sw:focus-visible, .vig:focus-visible, .coin:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.carte { background: var(--bg-card); border: 1px solid var(--border); border-radius: .7rem; padding: .6rem .7rem; margin-bottom: 10px; }
+.carte h3 { font-size: .98em; margin-bottom: .4rem; }
+.carte h4 { font-size: .9em; margin: 10px 0 5px; }
+.carte p.aide { font-size: .82em; color: var(--muted); margin: 4px 0 0; }
+.entete-pan { font-size: .8em; color: var(--muted); margin-bottom: 8px; }
+.cadre-cv { width: 100%; display: flex; justify-content: center; margin-bottom: 6px; }
+.legende { font-size: .76em; color: var(--muted); margin-bottom: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.legende b { color: var(--text); }
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.defile { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.defile .vig { flex: 0 0 92px; scroll-snap-align: start; }
+.grille3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.vig { border: 2px solid var(--border); background: var(--bg-sub); border-radius: .5rem; padding: 4px; cursor: pointer; font: inherit; color: var(--text); }
+.vig.on { border-color: var(--accent); background: var(--accent-fond); }
+.vig small { display: block; font-size: .68rem; line-height: 1.15; margin-top: 2px; font-weight: 600; }
+.placement { display: flex; gap: 12px; align-items: center; }
+.papier { position: relative; flex: 0 0 auto; padding: 18px; }
+.papier .feuille-cadre { border-width: 2px; }
+.coin { position: absolute; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent); cursor: pointer; display: grid; place-items: center; font: inherit; font-size: .7rem; font-weight: 700; padding: 0; }
+.coin.on { background: var(--accent); color: #fff; }
+.coin.occupe { border-style: dashed; border-color: #b26a00; color: #b26a00; }
+.coin.occupe.on { background: #b26a00; color: #fff; }
+.frame[data-theme="sombre"] .coin.occupe { border-color: #ffc66b; color: #ffc66b; }
+.frame[data-theme="sombre"] .coin.occupe.on { background: #ffc66b; color: #14213d; }
+.placement .texte b { display: inline-grid; place-items: center; width: 1.2em; height: 1.2em; border-radius: 50%; background: #b26a00; color: #fff; font-size: .9em; }
+.coin.hg { left: 0; top: 0; } .coin.hd { right: 0; top: 0; } .coin.bg { left: 0; bottom: 0; } .coin.bd { right: 0; bottom: 0; }
+.placement .texte { font-size: .82em; color: var(--muted); }
+.pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; padding: 0; }
+.sw.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sw.gris { background: #8a8f98; }
+.sw.cv { background: #2f6690; }
+.etat { font-size: .84em; color: var(--muted); margin: 2px 0 8px; min-height: 2.4em; }
+.info { border-left: 4px solid var(--accent); background: var(--accent-fond); border-radius: .4rem; padding: .5rem .7rem; margin-bottom: 10px; font-size: .86em; }
+.plusopt { border: 2px dashed var(--border); border-radius: .6rem; padding: .5rem .7rem; font-size: .84em; color: var(--muted); margin-bottom: 10px; }
+.barre-ligne { display: flex; flex-wrap: wrap; gap: 14px; }
+.barre-cas { flex: 1 1 240px; background: #f6f8fb; border: 1px solid #b6c3d8; border-radius: .5rem; padding: .6rem .7rem; }
+.barre-tit { font-weight: 700; font-size: .85rem; margin-bottom: .4rem; }
+.barre-cas p { font-size: .82rem; color: #3b4a63; margin-top: .4rem; }
+.barre { display: flex; gap: 8px; align-items: center; }
+.ms-b { display: inline-grid; place-items: center; border: 2px solid #0d6efd; border-radius: .6rem; background: #fff; color: #0d6efd; }
+.ms-b.gros { width: 56px; height: 56px; font-size: 1.6rem; }
+.ms-b.petit { width: 44px; height: 44px; font-size: 1.1rem; border-color: #b6c3d8; }
+.ms-b svg { width: 34px; height: 34px; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Maquette 2 : soixante compositions, un seul objet à déplacer</h1>
+  <p><b>Ce qui change depuis la première maquette</b> (vos retours) : <b>60 compositions</b> au lieu de 8 ; un choix à trois positions <b>Aucune / Figures (2 à 4) / Composition</b> ; <b>une seule rubrique</b> avec une petite feuille et un bouton dans chacun des 4 coins, puis la couleur et le remplissage ; la même carte dans le <b>mode simple</b> et dans <b>« Plus d'options »</b> ; une composition est <b>un seul objet</b> : on la déplace partout, on l'agrandit, on la tourne, on la fonce, et la poubelle l'efface en entier.</p>
+  <p>Tout est cliquable. Touchez une forme ou une composition sur le CV : <b>quatre outils aux quatre coins</b> (Foncer en haut à gauche, Poubelle en haut à droite, Étirer en bas à gauche, Agrandir en bas à droite) et Tourner au-dessus. Glissez le corps de l'objet pour le déplacer.</p>
+</div>
+
+<div class="sombre-bascule"><button type="button" id="btSombre">Voir en mode sombre</button></div>
+
+<div class="galerie" aria-label="Les soixante compositions">
+  <h2>Les soixante compositions (en bas à droite, sur le même CV)</h2>
+  <p style="font-size:.9rem;color:#3b4a63">Touchez-en une : elle passe dans le téléphone ci-dessous. Chaque dessin se retourne dans les 4 coins.</p>
+  <div class="grille" id="galerie"></div>
+</div>
+
+<div class="galerie" id="barreHaut" aria-label="La barre du haut et l'icône Mise en page">
+  <h2>Votre question : l'icône « Mise en page » (équerre) se confond avec les figures</h2>
+  <p style="font-size:.92rem;color:#3b4a63;margin-bottom:.6rem">L'équerre ressemble à un triangle de la famille des figures géométriques. Voici ce que je propose, avec deux emplacements possibles pour le bouton des figures.</p>
+  <div class="barre-ligne">
+    <div class="barre-cas"><div class="barre-tit">Aujourd'hui</div>
+      <div class="barre"><span class="ms-b gros" title="Style rapide">🎲</span><span class="ms-b gros" title="Mise en page">📐</span><span class="ms-b petit" title="Retour">↩️</span></div>
+      <p>L'équerre 📐 est un triangle : on la prend pour une figure.</p></div>
+    <div class="barre-cas"><div class="barre-tit">Icône de remplacement (recommandée)</div>
+      <div class="barre"><span class="ms-b gros">🎲</span><span class="ms-b gros" id="icoMep"></span><span class="ms-b petit">↩️</span></div>
+      <p><b>Une feuille avec un bandeau et deux colonnes</b> : un objet concret, c'est la page. Impossible à confondre avec une figure.</p></div>
+    <div class="barre-cas"><div class="barre-tit">Autre idée</div>
+      <div class="barre"><span class="ms-b gros">🎲</span><span class="ms-b gros" id="icoMepB"></span><span class="ms-b petit">↩️</span></div>
+      <p>Une feuille avec deux flèches haut et bas : « ajuste la hauteur de la page ». Plus parlante pour « fait tenir sur une page », moins pour « mise en page » en général.</p></div>
+  </div>
+  <div class="barre-ligne" style="margin-top:.9rem">
+    <div class="barre-cas"><div class="barre-tit">Emplacement 1 des figures (recommandé)</div>
+      <div class="barre"><span class="ms-b gros">🎲</span><span class="ms-b gros" id="icoMepC"></span><span class="ms-b petit">↩️</span></div>
+      <p>La barre du haut reste à trois boutons. Les figures ont leur <b>carte « Formes géométriques »</b> sous les couleurs (celle du téléphone ci-dessous), avec Aucune / Figures / Composition et son dé.</p></div>
+    <div class="barre-cas"><div class="barre-tit">Emplacement 2 : un quatrième bouton en haut</div>
+      <div class="barre"><span class="ms-b gros">🎲</span><span class="ms-b gros" id="icoMepD"></span><span class="ms-b gros" id="icoFormes"></span><span class="ms-b petit">↩️</span></div>
+      <p>Icône des figures : un rond, un carré et un triangle réunis. Il ouvrirait la même carte, mais prend de la place sur téléphone et alourdit la barre.</p></div>
+  </div>
+</div>
+
+<div class="scene">
+  <div>
+    <div class="rouvrir" id="rouvrir">Rouvrir les réglages de la maquette</div>
+    <div class="regl" id="regl">
+      <div class="tete"><b>Réglages de la maquette</b><button class="x" id="fermerRegl" aria-label="Fermer ces réglages">×</button></div>
+      <p style="font-size:.82rem;color:#52607a;margin-bottom:.4rem">Longueur du CV d'exemple (le code ne pose une composition que sur du blanc) :</p>
+      <div class="rangee">
+        <button class="b on" data-long="court" type="button">CV court</button>
+        <button class="b" data-long="moyen" type="button">CV moyen</button>
+        <button class="b" data-long="plein" type="button">CV plein</button>
+      </div>
+      <p style="font-size:.82rem;color:#52607a;margin:.2rem 0 .4rem">Où se trouve la carte :</p>
+      <div class="rangee">
+        <button class="b on" data-pan="simple" type="button">Mode simple</button>
+        <button class="b" data-pan="plus" type="button">Plus d'options</button>
+      </div>
+    </div>
+    <div class="frame" id="frame" data-theme="clair">
+      <div class="ecran" id="ecran">
+        <div class="entete-pan" id="entetePan"></div>
+        <div class="cadre-cv"><div class="feuille-cadre" id="cadreGrand"><div class="feuille" id="feuilleGrande"></div></div></div>
+        <div class="legende"><span><b>◐</b> Foncer (haut gauche)</span><span><b>🗑</b> Effacer (haut droite)</span><span><b>↔</b> Étirer (bas gauche)</span><span><b>●</b> Agrandir (bas droite)</span><span style="grid-column:1/3"><b>↻</b> Tourner (au-dessus) : absent sur un rond parfait</span></div>
+        <div class="etat" id="etat" aria-live="polite"></div>
+
+        <div class="carte">
+          <h3>Formes géométriques</h3>
+          <div class="trois" id="modes">
+            <button class="bt" data-mode="aucune" type="button">Aucune</button>
+            <button class="bt" data-mode="hasard" type="button">Figures</button>
+            <button class="bt" data-mode="compo" type="button">Composition</button>
+          </div>
+          <p class="aide" id="aideMode"></p>
+          <button class="bt gris large" id="btRetirer" type="button" style="margin-top:8px;display:none"></button>
+        </div>
+
+        <div class="carte" id="carteGalerie">
+          <h3>Les compositions (60)</h3>
+          <div class="defile" id="defile"></div>
+          <button class="bt gris large" id="btTous" type="button">Voir toutes les compositions</button>
+        </div>
+
+        <div class="carte" id="cartePlacement">
+          <h3 id="titrePlacement">Coin, couleur et remplissage</h3>
+          <div id="blocCoin">
+            <h4>Dans quel coin ?</h4>
+            <div class="placement"><div class="papier" id="papier"></div><div class="texte" id="texteCoin"></div></div>
+          </div>
+          <h4>Couleur</h4>
+          <div class="pastilles" id="couleurs"></div>
+          <h4>Remplissage</h4>
+          <div class="trois" style="grid-template-columns:1fr 1fr">
+            <button class="bt" data-style="plein" type="button">Plein</button>
+            <button class="bt gris" data-style="contour" type="button">Contour</button>
+          </div>
+        </div>
+
+        <div class="plusopt" id="plusopt" style="display:none">Dans « Plus d'options », les réglages détaillés d'une forme (zone, taille, transparence, retourner) restent dessous, inchangés. La carte ci-dessus s'y ajoute en tête de la rubrique « Formes géométriques ».</div>
+        <div class="info">Chaque forme seule s'efface seule. Une composition s'efface en entier. « Annuler » existe dans l'application.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Ce que fait cette maquette</h2>
+    <ul>
+      <li><b>60 compositions</b> sobres, de 2 à 5 formes (30 de plus depuis votre premier retour). Ce sont <b>des propositions de départ</b> : on peut en retirer, en ajouter, en changer le dessin. Au-delà, le défilé devient long à parcourir : la grille « Voir toutes » reste lisible jusqu'à une soixantaine, au-delà je proposerais des familles.</li>
+      <li><b>Un seul objet</b> : en coulisses, une composition devient une grande « forme » du catalogue (un dessin à plusieurs morceaux). Elle se déplace, s'agrandit, tourne, fonce et s'efface comme n'importe quelle forme : aucun comportement nouveau à apprendre.</li>
+      <li><b>Coin occupé par du texte</b> (votre retour) : jamais interdit. Le coin est repéré par un « ! » orange et une phrase « pas recommandé », mais la composition se pose quand même, transparente, et se déplace ou s'éclaircit. Seul le tirage au sort (dé, « Une autre composition ») continue d'éviter le texte, pour que le premier résultat soit propre.</li>
+      <li><b>Les 3 positions</b> : « Aucune » efface les formes, « Figures » pose de 2 à 4 figures libres, « Composition » pose le dessin choisi dans le coin choisi.</li>
+      <li><b>Vos deux retours du 09/12</b> : les icônes (poubelle comprise) restent <b>toujours debout</b>, quelle que soit la rotation ; <b>Étirer</b> (bas gauche) déforme : un rond devient un ovale, et seulement alors <b>Tourner</b> apparaît (sur un rond ou un anneau parfait, tourner ne change rien : le bouton n'existe pas). <b>Agrandir</b> (bas droite) garde toujours les proportions. Sur une composition : Agrandir garde le dessin, Étirer le déforme.</li>
+      <li>Les outils sont aux quatre coins du cadre, jamais superposés (sauf sur une toute petite forme, où les cercles se touchent : le cadre est trop petit pour les séparer).</li>
+    </ul>
+
+    <div class="reco"><b>Recommandé.</b>
+      <ul style="margin-top:.4rem">
+        <li>Composition et figures : <b>Agrandir</b> garde les proportions (un cercle reste rond) ; <b>Étirer</b> déforme à volonté.</li>
+        <li>Remplissage d'une composition : <b>Plein et Contour</b>. « Vide » découpe le CV : je ne le propose pas sur un groupe.</li>
+        <li>Le dé du mode simple tire selon la position choisie : Figures tire 2 à 4 figures ; Composition tire un dessin, un coin libre et une couleur.</li>
+      </ul>
+    </div>
+
+    <div class="reco"><b>Barre du haut (votre dernière question).</b> Je recommande : <b>garder trois boutons</b>, <b>remplacer l'équerre par la feuille à deux colonnes</b> (partout où elle apparaît : barre du haut, aide, résumé « Ce que Mise en page a fait », en-têtes des autres documents) et <b>mettre les figures dans leur carte</b> sous les couleurs. Le dé de la barre du haut tire alors un style complet <b>en respectant le choix de la carte</b> : Aucune = pas de figure, Figures = 2 à 4 figures, Composition = une composition.</div>
+
+    <div class="trancher"><b>Ce que je dois savoir de vous</b>
+      <ol style="margin-top:.4rem">
+        <li>Les soixante dessins : lesquels retirer ou refaire ? Y a-t-il un style qui manque (plus fin, plus massif, plus géométrique) ?</li>
+        <li>Au démarrage d'un CV neuf, quelle position est choisie : « Figures » (comme aujourd'hui, mais 2 à 4 figures) ou « Composition » ?</li>
+        <li>La petite feuille avec les quatre boutons de coin vous convient-elle (maquette ci-contre) ?</li>
+        <li>Icône de la mise en page : la feuille à deux colonnes (recommandée) ou la feuille à flèches ? Figures : carte sous les couleurs (recommandé) ou quatrième bouton en haut ?</li>
+      </ol>
+    </div>
+
+    <div class="risque"><b>Simple, risqué, bloquant (audit du code réel).</b>
+      <ul style="margin-top:.4rem">
+        <li><b>Simple</b> : une composition = une entrée de plus du catalogue (<code>_FORMES_DECO.FORMES</code>), donc déplacement, taille, rotation, effacement existent déjà. Les quatre outils sont déjà sur le cadre (Foncer et Poubelle ajoutés aujourd'hui).</li>
+        <li><b>Risqué</b> : le tirage « au hasard » passe de 1 ou 2 figures à 2 à 4 (la règle du 24/10/2026 change, ses tests aussi) ; la carte est à brancher à deux endroits (mode simple et « Plus d'options ») sans dupliquer le code ; le contour d'une composition demande un dessin dédié.</li>
+        <li><b>Limites</b> : le Word ne reproduit pas les formes (déjà dit à la personne) ; 60 miniatures dans un défilé doivent rester légères (dessins calculés, pas d'images). Aucun point bloquant.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PAGE_L = 794, PAGE_H = 1123;
+  // Dessins réels du catalogue (cvPdfFormesDeco.js), seulement ceux utilisés ici
+  var F = {
+    rond: { ratio: 1, vb: '0 0 100 100', svg: '<circle cx="50" cy="50" r="50" fill="currentColor"/>', prop: true },
+    anneau: { ratio: 1, vb: '0 0 100 100', svg: '<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="14"/>', prop: true },
+    demi: { ratio: 0.5, vb: '0 0 100 50', svg: '<path d="M0 50A50 50 0 0 1 100 50Z" fill="currentColor"/>', prop: true },
+    triangle: { ratio: 1, vb: '0 0 100 100', svg: '<polygon points="0,0 100,0 0,100" fill="currentColor"/>', prop: true },
+    lame: { ratio: 0.1, vb: '0 0 100 100', svg: '<polygon points="0,0 100,0 0,100" fill="currentColor"/>', lame: true, prop: true },
+    bande: { ratio: 0.3, vb: '0 0 100 100', svg: '<polygon points="20,0 100,0 80,100 0,100" fill="currentColor"/>', prop: true },
+    ovale: { ratio: 0.45, vb: '0 0 100 100', svg: '<ellipse cx="50" cy="50" rx="50" ry="50" fill="currentColor"/>' },
+    pilule: { ratio: 0.3, css: 'background:currentColor;border-radius:9999px;' },
+    rectarrondi: { ratio: 0.6, css: 'background:currentColor;border-radius:14%;' },
+    losange: { ratio: 1, vb: '0 0 100 100', svg: '<polygon points="50,0 100,50 50,100 0,50" fill="currentColor"/>' },
+    hexagone: { ratio: 0.87, vb: '0 0 100 100', svg: '<polygon points="25,0 75,0 100,50 75,100 25,100 0,50" fill="currentColor"/>' },
+    points: { ratio: 0.7, css: 'background-image:radial-gradient(circle,currentColor 2.4px,transparent 2.8px);background-size:15px 15px;' },
+    hachures: { ratio: 0.7, css: 'background-image:repeating-linear-gradient(135deg,currentColor 0,currentColor 3px,transparent 3px,transparent 13px);' }
+  };
+  var OP = { leger: 0.28, moyen: 0.46 };
+  var FOND = { leger: 1, moyen: 1.65 };
+  var TEINTES = ['#9db8d9', '#a8d5ba', '#f3d58a', '#f0b4a8', '#d3b5e5', '#b5e0e0', '#f5c6d6'];
+  var POUBELLE = '<svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.7 7l.9 12.2h8.8l.9-12.2M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var FONCER = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="#fff"/></svg>';
+  var ETIRER = '<svg viewBox="0 0 24 24"><path d="M4 12h16M7.5 8.5L4 12l3.5 3.5M16.5 8.5L20 12l-3.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var TOURNER = '<svg viewBox="0 0 24 24"><path d="M18 12a6 6 0 1 1-2-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M18.6 4.6v4.4h-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // Les 60 compositions, dessinées pour le coin BAS DROITE. cx, cy : centre de la forme en fraction de la page ; fw : largeur en fraction de la largeur de page.
+  function S(forme, cx, cy, fw, transp, extra) { var o = { forme: forme, cx: cx, cy: cy, fw: fw, transp: transp }; if (extra) { for (var k in extra) { o[k] = extra[k]; } } return o; }
+  var COMPOS = [
+    { id: 'cercles', nom: 'Trois cercles', f: [S('rond', .99, .985, .40, 'leger'), S('rond', .965, .955, .27, 'leger'), S('rond', .945, .93, .15, 'moyen')] },
+    { id: 'anneaux', nom: 'Anneaux emboîtés', f: [S('anneau', .99, .98, .46, 'leger'), S('anneau', .99, .98, .32, 'leger'), S('anneau', .99, .98, .18, 'moyen')] },
+    { id: 'lames', nom: 'Lames parallèles', f: [S('lame', .80, .945, .40, 'moyen', { flip: true }), S('lame', .835, .963, .33, 'leger', { flip: true }), S('lame', .87, .981, .26, 'leger', { flip: true })] },
+    { id: 'bande', nom: 'Bande et rond', f: [S('bande', .84, .962, .40, 'leger'), S('rond', .95, .925, .16, 'moyen')] },
+    { id: 'points', nom: 'Points et rond', f: [S('rond', .985, .985, .30, 'leger'), S('points', .835, .955, .26, 'moyen')] },
+    { id: 'losanges', nom: 'Losanges en escalier', f: [S('losange', .935, .945, .20, 'moyen'), S('losange', .86, .96, .14, 'leger'), S('losange', .80, .975, .09, 'leger')] },
+    { id: 'demipilule', nom: 'Demi-rond et pilule', f: [S('demi', .84, .94, .34, 'leger'), S('pilule', .95, .89, .30, 'moyen', { rot: -35 })] },
+    { id: 'hexagones', nom: 'Hexagones groupés', f: [S('hexagone', .93, .925, .17, 'leger'), S('hexagone', .803, .977, .17, 'leger'), S('hexagone', .803, .873, .17, 'moyen')] },
+    { id: 'arc', nom: 'Cercles en arc', f: [S('rond', .93, .93, .22, 'moyen'), S('rond', .80, .955, .17, 'leger'), S('rond', .70, .972, .12, 'leger'), S('rond', .63, .985, .08, 'leger')] },
+    { id: 'cible', nom: 'Cible', f: [S('rond', .95, .945, .12, 'moyen'), S('anneau', .95, .945, .26, 'leger'), S('anneau', .95, .945, .40, 'leger')] },
+    { id: 'triemb', nom: 'Triangles emboîtés', f: [S('triangle', .79, .852, .42, 'leger', { rot: 180 }), S('triangle', .85, .894, .30, 'leger', { rot: 180 }), S('triangle', .91, .936, .18, 'moyen', { rot: 180 })] },
+    { id: 'triond', nom: 'Triangle et rond', f: [S('triangle', .82, .87, .36, 'leger', { rot: 180 }), S('rond', .90, .93, .14, 'moyen')] },
+    { id: 'eventail', nom: 'Éventail de bandes', f: [S('bande', .90, .955, .34, 'leger', { rot: -20 }), S('bande', .90, .955, .34, 'leger'), S('bande', .90, .955, .34, 'leger', { rot: 20 })] },
+    { id: 'pilules', nom: 'Pilules empilées', f: [S('pilule', .80, .93, .38, 'moyen'), S('pilule', .84, .955, .30, 'leger'), S('pilule', .88, .978, .22, 'leger')] },
+    { id: 'ovales', nom: 'Ovales croisés', f: [S('ovale', .90, .94, .36, 'leger', { rot: 30 }), S('ovale', .90, .94, .36, 'leger', { rot: -30 })] },
+    { id: 'escalier', nom: 'Rectangles en escalier', f: [S('rectarrondi', .93, .97, .14, 'moyen'), S('rectarrondi', .84, .945, .14, 'leger'), S('rectarrondi', .75, .92, .14, 'leger')] },
+    { id: 'pointscoin', nom: 'Points en coin', f: [S('points', .86, .94, .28, 'moyen'), S('points', .94, .90, .20, 'leger'), S('rond', .78, .985, .08, 'moyen')] },
+    { id: 'hachanneau', nom: 'Hachures et anneau', f: [S('hachures', .86, .95, .30, 'leger'), S('anneau', .93, .93, .22, 'moyen')] },
+    { id: 'demis', nom: 'Demi-cercles au bord', f: [S('demi', .90, .93, .40, 'leger', { rot: -90 }), S('demi', .935, .93, .26, 'leger', { rot: -90 }), S('demi', .965, .93, .14, 'moyen', { rot: -90 })] },
+    { id: 'hexlames', nom: 'Hexagone et lames', f: [S('hexagone', .92, .93, .20, 'moyen'), S('lame', .80, .975, .40, 'leger', { flip: true })] },
+    { id: 'cascade', nom: 'Cascade de ronds', f: [S('rond', .955, .975, .09, 'moyen'), S('rond', .885, .95, .075, 'leger'), S('rond', .825, .928, .06, 'leger'), S('rond', .775, .908, .045, 'leger'), S('rond', .735, .89, .03, 'leger')] },
+    { id: 'vague', nom: 'Vague de demi-ronds', f: [S('demi', .72, .965, .20, 'leger'), S('demi', .84, .965, .20, 'leger'), S('demi', .96, .965, .20, 'moyen')] },
+    { id: 'losanglames', nom: 'Losange et lames', f: [S('losange', .92, .92, .24, 'moyen'), S('lame', .80, .968, .36, 'leger', { flip: true }), S('lame', .82, .985, .30, 'leger', { flip: true })] },
+    { id: 'grandrond', nom: 'Grand rond et pilule', f: [S('rond', 1.0, 1.0, .50, 'leger'), S('pilule', .88, .90, .26, 'moyen', { rot: -45 })] },
+    { id: 'damier', nom: 'Petit damier', f: [S('rectarrondi', .93, .975, .08, 'moyen'), S('rectarrondi', .83, .975, .08, 'leger'), S('rectarrondi', .93, .94, .08, 'leger'), S('rectarrondi', .83, .94, .08, 'moyen')] },
+    { id: 'trpoints', nom: 'Triangle et points', f: [S('triangle', .85, .89, .30, 'leger', { rot: 180 }), S('points', .93, .95, .22, 'moyen')] },
+    { id: 'entrelaces', nom: 'Anneaux entrelacés', f: [S('anneau', .90, .945, .30, 'moyen'), S('anneau', .80, .945, .30, 'moyen')] },
+    { id: 'bandelos', nom: 'Bande, losange, rond', f: [S('bande', .84, .968, .36, 'leger'), S('losange', .93, .935, .16, 'moyen'), S('rond', .78, .93, .08, 'leger')] },
+    { id: 'hexligne', nom: 'Hexagones en ligne', f: [S('hexagone', .72, .975, .12, 'leger'), S('hexagone', .835, .975, .12, 'moyen'), S('hexagone', .95, .975, .12, 'leger')] },
+    { id: 'ronancpts', nom: 'Rond, anneau et points', f: [S('rond', .93, .935, .20, 'moyen'), S('anneau', .93, .935, .34, 'leger'), S('points', .78, .97, .20, 'leger')] },
+    { id: 'bulles', nom: 'Bulles', f: [S('rond', .93, .93, .20, 'moyen'), S('rond', .80, .965, .12, 'leger'), S('rond', .73, .92, .07, 'leger'), S('rond', .975, .83, .05, 'leger')] },
+    { id: 'tripilules', nom: 'Pilules en diagonale', f: [S('pilule', .92, .93, .30, 'moyen', { rot: -45 }), S('pilule', .84, .955, .26, 'leger', { rot: -45 }), S('pilule', .76, .975, .22, 'leger', { rot: -45 })] },
+    { id: 'anneauxdec', nom: 'Anneaux décalés', f: [S('anneau', .93, .93, .30, 'leger'), S('anneau', .83, .97, .20, 'moyen'), S('rond', .96, .84, .08, 'moyen')] },
+    { id: 'trioppose', nom: 'Triangles opposés', f: [S('triangle', .88, .90, .30, 'leger', { rot: 180 }), S('triangle', .78, .97, .18, 'moyen', { rot: 90 })] },
+    { id: 'demiconc', nom: 'Demi-cercles concentriques', f: [S('demi', .90, .965, .36, 'leger'), S('demi', .90, .965, .22, 'moyen'), S('rond', .90, .885, .06, 'leger')] },
+    { id: 'mosaique', nom: 'Mosaïque', f: [S('rectarrondi', .95, .97, .10, 'leger'), S('rectarrondi', .85, .97, .16, 'moyen'), S('rectarrondi', .93, .92, .07, 'moyen'), S('rectarrondi', .78, .915, .10, 'leger')] },
+    { id: 'ovalesemp', nom: 'Ovales empilés', f: [S('ovale', .88, .95, .40, 'leger'), S('ovale', .90, .93, .30, 'moyen'), S('ovale', .92, .91, .20, 'leger')] },
+    { id: 'hexanneau', nom: 'Hexagone et anneau', f: [S('hexagone', .92, .93, .24, 'leger'), S('anneau', .92, .93, .14, 'moyen')] },
+    { id: 'hachpoints', nom: 'Hachures, points et rond', f: [S('hachures', .84, .945, .28, 'leger'), S('points', .93, .90, .20, 'moyen'), S('rond', .78, .87, .06, 'moyen')] },
+    { id: 'croix', nom: 'Bandes croisées', f: [S('bande', .90, .94, .34, 'leger', { rot: 45 }), S('bande', .90, .94, .34, 'leger', { rot: -45 }), S('rond', .90, .94, .10, 'moyen')] },
+    { id: 'grandanneau', nom: 'Grand anneau', f: [S('anneau', .98, .98, .52, 'leger'), S('rond', .88, .90, .10, 'moyen')] },
+    { id: 'pilulesetag', nom: 'Pilules étagées', f: [S('pilule', .80, .90, .26, 'moyen'), S('pilule', .86, .935, .34, 'leger'), S('pilule', .92, .97, .42, 'leger')] },
+    { id: 'losanneau', nom: 'Losange et anneau', f: [S('losange', .92, .92, .26, 'leger'), S('anneau', .92, .92, .40, 'leger')] },
+    { id: 'frise', nom: 'Petite frise', f: [S('rond', .95, .955, .10, 'moyen'), S('losange', .86, .96, .12, 'leger'), S('hexagone', .78, .93, .12, 'leger'), S('triangle', .70, .975, .08, 'moyen', { rot: 180 })] },
+    { id: 'quarts', nom: 'Quarts de cercle', f: [S('rond', 1.0, 1.0, .56, 'leger'), S('rond', 1.0, 1.0, .36, 'moyen')] },
+    { id: 'duodemis', nom: 'Deux demi-cercles', f: [S('demi', .82, .93, .28, 'leger'), S('demi', .90, .965, .28, 'moyen', { rot: 180 })] },
+    { id: 'chainelos', nom: 'Chaîne de losanges', f: [S('losange', .90, .95, .14, 'moyen'), S('losange', .81, .95, .14, 'leger'), S('losange', .72, .95, .14, 'moyen')] },
+    { id: 'rondsligne', nom: 'Ronds décroissants', f: [S('rond', .95, .975, .12, 'moyen'), S('rond', .84, .975, .09, 'leger'), S('rond', .76, .975, .06, 'leger'), S('rond', .70, .975, .04, 'leger')] },
+    { id: 'tridos', nom: 'Triangles en coin', f: [S('triangle', .90, .93, .26, 'leger', { rot: 180 }), S('triangle', .78, .965, .14, 'moyen', { rot: 180 })] },
+    { id: 'hexpoints', nom: 'Hexagone et points', f: [S('hexagone', .90, .93, .30, 'leger'), S('points', .90, .93, .18, 'moyen')] },
+    { id: 'ruban', nom: 'Deux rubans', f: [S('bande', .84, .95, .30, 'leger'), S('bande', .93, .93, .30, 'moyen')] },
+    { id: 'rondscroises', nom: 'Ronds qui se croisent', f: [S('rond', .88, .93, .26, 'leger'), S('rond', .94, .95, .26, 'leger'), S('rond', .80, .97, .10, 'moyen')] },
+    { id: 'pilovale', nom: 'Pilule et ovale', f: [S('pilule', .86, .95, .40, 'leger', { rot: -20 }), S('ovale', .93, .90, .16, 'moyen')] },
+    { id: 'anneaulames', nom: 'Anneau et lame', f: [S('anneau', .93, .92, .26, 'leger'), S('lame', .80, .965, .36, 'leger', { flip: true })] },
+    { id: 'troislos', nom: 'Trois losanges', f: [S('losange', .94, .94, .20, 'moyen'), S('losange', .84, .97, .12, 'leger'), S('losange', .95, .84, .10, 'leger')] },
+    { id: 'demipoints', nom: 'Demi-rond et points', f: [S('demi', .88, .96, .40, 'leger'), S('points', .80, .88, .18, 'moyen')] },
+    { id: 'rectcroises', nom: 'Rectangles croisés', f: [S('rectarrondi', .90, .94, .30, 'leger', { rot: 20 }), S('rectarrondi', .90, .94, .30, 'moyen', { rot: -20 })] },
+    { id: 'troisanneaux', nom: 'Trois anneaux en ligne', f: [S('anneau', .70, .97, .12, 'leger'), S('anneau', .82, .97, .12, 'moyen'), S('anneau', .94, .97, .12, 'leger')] },
+    { id: 'grandhexa', nom: 'Grand hexagone', f: [S('hexagone', .97, .97, .40, 'leger'), S('hexagone', .88, .88, .16, 'moyen')] },
+    { id: 'constellation', nom: 'Constellation', f: [S('rond', .92, .93, .10, 'moyen'), S('rond', .84, .90, .06, 'leger'), S('rond', .78, .96, .05, 'leger'), S('rond', .96, .84, .04, 'leger'), S('rond', .86, .985, .04, 'leger')] }
+  ];
+  var COINS = [['hg', 'haut gauche'], ['hd', 'haut droite'], ['bg', 'bas gauche'], ['bd', 'bas droite']];
+  var FIGURES = ['rond', 'anneau', 'demi', 'triangle', 'bande', 'ovale', 'pilule', 'rectarrondi', 'losange', 'hexagone', 'points', 'hachures'];
+
+  var LONG = { court: 520, moyen: 800, plein: 1060 };
+  function rectsTexte(longueur) {
+    var bas = LONG[longueur];
+    return [{ x: 50, y: 44, w: 520, h: 150 }, { x: 50, y: 230, w: 230, h: Math.max(60, bas - 230) }, { x: 310, y: 230, w: 440, h: Math.max(60, bas - 230) }];
+  }
+  var etat = { mode: 'compo', pan: 'simple', long: 'court', compo: 'cercles', coin: 'bd', couleur: 'cv', teinte: '#9db8d9', style: 'plein', objets: [], sel: -1, tous: false };
+
+  // ---------- géométrie ----------
+  function geoForme(s) {
+    var Fo = F[s.forme], w = Math.round(s.fw * PAGE_L);
+    var h = Fo.lame ? Math.round(w * 0.028) + 8 : Math.round(w * (s.fr || Fo.ratio));
+    var r = (s.rot || 0) * Math.PI / 180;
+    var bw = Math.abs(w * Math.cos(r)) + Math.abs(h * Math.sin(r)), bh = Math.abs(w * Math.sin(r)) + Math.abs(h * Math.cos(r));
+    return { w: w, h: h, cx: s.cx * PAGE_L, cy: s.cy * PAGE_H, bx: s.cx * PAGE_L - bw / 2, by: s.cy * PAGE_H - bh / 2, bw: bw, bh: bh };
+  }
+  // Retourne les formes du dessin pour un coin (miroir du dessin « bas droite »)
+  function formesDuCoin(def, coin) {
+    var mx = (coin === 'bg' || coin === 'hg'), my = (coin === 'hd' || coin === 'hg');
+    return def.f.map(function (s) {
+      var o = { forme: s.forme, cx: s.cx, cy: s.cy, fw: s.fw, fr: s.fr, transp: s.transp, rot: s.rot || 0, flip: !!s.flip };
+      if (mx) { o.cx = 1 - o.cx; o.rot = -o.rot; o.flip = !o.flip; }
+      if (my) { o.cy = 1 - o.cy; o.rot = o.rot + 180; }
+      return o;
+    });
+  }
+  // Une composition devient UN objet : boîte englobante, formes en coordonnées relatives
+  function objetCompo(def, coin) {
+    var fs = formesDuCoin(def, coin), gs = fs.map(geoForme);
+    var x0 = Math.min.apply(null, gs.map(function (g) { return g.bx; })), y0 = Math.min.apply(null, gs.map(function (g) { return g.by; }));
+    var x1 = Math.max.apply(null, gs.map(function (g) { return g.bx + g.bw; })), y1 = Math.max.apply(null, gs.map(function (g) { return g.by + g.bh; }));
+    var W = x1 - x0, H = y1 - y0;
+    return {
+      type: 'compo', compoId: def.id, coin: coin, W: W, H: H, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, rot: 0, kx: 1, ky: 1, transp: 'leger', prop: true,
+      formes: fs.map(function (s, i) { var g = gs[i]; return { forme: s.forme, left: g.cx - g.w / 2 - x0, top: g.cy - g.h / 2 - y0, w: g.w, h: g.h, rot: s.rot, flip: s.flip, op: OP[s.transp] }; }),
+      couleur: etat.couleur, teinte: etat.teinte, style: etat.style
+    };
+  }
+  function objetFigure(forme, fw, cx, cy, rot, transp) {
+    var Fo = F[forme], w = Math.round(fw * PAGE_L), h = Math.round(w * Fo.ratio);
+    return { type: 'figure', W: w, H: h, cx: cx, cy: cy, rot: rot, kx: 1, ky: 1, transp: transp, prop: !!Fo.prop, formes: [{ forme: forme, left: 0, top: 0, w: w, h: h, rot: 0, flip: false, op: 0.28 }], couleur: etat.couleur, teinte: etat.teinte, style: etat.style };
+  }
+  function boiteObjet(o) {
+    var w = o.W * o.kx, h = o.H * o.ky, r = o.rot * Math.PI / 180;
+    var bw = Math.abs(w * Math.cos(r)) + Math.abs(h * Math.sin(r)), bh = Math.abs(w * Math.sin(r)) + Math.abs(h * Math.cos(r));
+    return { x: o.cx - bw / 2, y: o.cy - bh / 2, w: bw, h: bh };
+  }
+  function libreAvec(boite, rects, marge) {
+    for (var j = 0; j < rects.length; j++) { var r = rects[j]; if (boite.x < r.x + r.w + marge && boite.x + boite.w + marge > r.x && boite.y < r.y + r.h + marge && boite.y + boite.h + marge > r.y) { return false; } }
+    return true;
+  }
+  function coinLibre(def, coin, longueur) { return libreAvec(boiteObjet(objetCompo(def, coin)), rectsTexte(longueur), 6); }
+  function couleurCss(o) { return o.couleur === 'claire' ? o.teinte : (o.couleur === 'gris' ? '#8a8f98' : 'var(--cv)'); }
+
+  // ---------- rendu ----------
+  function texteDuCv(longueur) {
+    var bas = LONG[longueur], h = '<div class="nom">Camille<br>MARTIN</div>';
+    function bloc(x, y, w, nbTit, nbLignes) {
+      var s = '<div class="bloc" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px">';
+      for (var t = 0; t < nbTit; t++) { s += '<div class="tit"></div>'; for (var l = 0; l < nbLignes; l++) { s += '<div class="t' + (l % 3 === 2 ? ' court' : '') + '"></div>'; } s += '<div style="height:22px"></div>'; }
+      return s + '</div>';
+    }
+    h += bloc(50, 232, 230, Math.max(1, Math.floor((bas - 230) / 190)), 6) + bloc(310, 232, 440, Math.max(1, Math.floor((bas - 230) / 150)), 6);
+    return h;
+  }
+  function htmlObjet(o, i) {
+    var contour = o.style === 'contour', fac = FOND[o.transp];
+    var s = '<div class="objet" data-i="' + i + '" style="left:' + Math.round(o.cx - o.W / 2) + 'px;top:' + Math.round(o.cy - o.H / 2) + 'px;width:' + Math.round(o.W) + 'px;height:' + Math.round(o.H) + 'px;color:' + couleurCss(o) + ';transform:rotate(' + o.rot + 'deg) scale(' + o.kx + ',' + o.ky + ');">';
+    o.formes.forEach(function (f) {
+      var Fo = F[f.forme], tr = '';
+      if (f.rot) { tr += 'rotate(' + f.rot + 'deg)'; }
+      if (f.flip) { tr += (tr ? ' ' : '') + 'scaleX(-1)'; }
+      var cont = contour && f.forme !== 'points' && f.forme !== 'hachures';
+      s += '<div class="f' + (cont ? ' contour' : '') + (f.forme === 'pilule' ? ' pilule' : '') + '" style="left:' + Math.round(f.left) + 'px;top:' + Math.round(f.top) + 'px;width:' + Math.round(f.w) + 'px;height:' + Math.round(f.h) + 'px;opacity:' + Math.min(1, (cont ? 0.9 : f.op * fac)) + ';' + (tr ? 'transform:' + tr + ';' : '') + (Fo.css || '') + '">' +
+        (Fo.svg ? '<svg viewBox="' + Fo.vb + '" width="100%" height="100%" preserveAspectRatio="none" style="overflow:visible">' + Fo.svg + '</svg>' : '') + '</div>';
+    });
+    return s + '</div>';
+  }
+  var K_ECRAN = 1;   // échelle de la feuille interactive (pour la taille des poignées)
+  function rondParfait(o) { return o.type === 'figure' && (o.formes[0].forme === 'rond' || o.formes[0].forme === 'anneau') && Math.abs(o.kx - o.ky) < 0.02; }
+  function htmlSelection(o) {
+    var w = Math.round(o.W * o.kx), h = Math.round(o.H * o.ky), g = Math.round(30 / K_ECRAN), m = Math.round(-g / 2), di = 'width:' + g + 'px;height:' + g + 'px;transform:rotate(' + (-o.rot) + 'deg);';
+    // les icônes restent DEBOUT quelle que soit la rotation de l'objet ; « Tourner » disparaît sur un rond parfait (tourner n'y change rien)
+    return '<div class="selection" id="selection" style="left:' + Math.round(o.cx - w / 2) + 'px;top:' + Math.round(o.cy - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px;transform:rotate(' + o.rot + 'deg);">' +
+      '<span class="foncer" title="Foncer ou éclaircir" style="left:' + m + 'px;top:' + m + 'px;' + di + '">' + FONCER + '</span>' +
+      '<span class="poub" title="Effacer" style="right:' + m + 'px;top:' + m + 'px;' + di + '">' + POUBELLE + '</span>' +
+      '<span class="taille" title="Agrandir ou rétrécir (mêmes proportions)" style="right:' + m + 'px;bottom:' + m + 'px;' + di + '"></span>' +
+      '<span class="etirer" title="Étirer : un rond devient un ovale" style="left:' + m + 'px;bottom:' + m + 'px;' + di + '">' + ETIRER + '</span>' +
+      (rondParfait(o) ? '' : '<span class="pivot" title="Tourner" style="left:calc(50% - ' + Math.round(g / 2) + 'px);top:' + Math.round(-g * 1.9) + 'px;' + di + '">' + TOURNER + '</span>') + '</div>';
+  }
+  function dessinerFeuille(el, objets, longueur, sel, largeurPx, interactive) {
+    var k = largeurPx / PAGE_L; if (interactive) { K_ECRAN = k; }
+    var h = texteDuCv(longueur);
+    objets.forEach(function (o, i) { h += htmlObjet(o, i); });
+    if (interactive && sel >= 0 && objets[sel]) { h += htmlSelection(objets[sel]); }
+    el.innerHTML = h;
+    el.style.transform = 'scale(' + k + ')';
+    el.parentNode.style.width = largeurPx + 'px'; el.parentNode.style.height = Math.round(PAGE_H * k) + 'px';
+    if (interactive) { brancherGestes(el, k); }
+  }
+
+  // ---------- gestes (déplacer, taille, tourner, foncer, effacer) ----------
+  function brancherGestes(el, k) {
+    function ptPage(ev) { var r = el.getBoundingClientRect(); return { x: (ev.clientX - r.left) / k, y: (ev.clientY - r.top) / k }; }
+    function geste(onMove, onFin) {
+      function mv(ev) { onMove(ptPage(ev)); }
+      function fin() { document.removeEventListener('pointermove', mv, true); document.removeEventListener('pointerup', fin, true); if (onFin) { onFin(); } }
+      document.addEventListener('pointermove', mv, true); document.addEventListener('pointerup', fin, true);
+    }
+    Array.prototype.forEach.call(el.querySelectorAll('.objet'), function (d) {
+      d.style.pointerEvents = 'auto'; d.style.cursor = 'move'; d.style.touchAction = 'none';
+      d.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault();
+        var i = parseInt(d.getAttribute('data-i'), 10), o = etat.objets[i], p0 = ptPage(ev), c0 = { x: o.cx, y: o.cy }, bouge = false;
+        if (etat.sel !== i) { etat.sel = i; maj(); o = etat.objets[i]; }
+        geste(function (p) {
+          bouge = true; o.cx = Math.max(0, Math.min(PAGE_L, c0.x + p.x - p0.x)); o.cy = Math.max(0, Math.min(PAGE_H, c0.y + p.y - p0.y)); majLeger();
+        }, function () { if (bouge) { maj(); } });
+      });
+    });
+    var sel = el.querySelector('#selection'); if (!sel) { return; }
+    var o = etat.objets[etat.sel];
+    sel.querySelector('.foncer').addEventListener('click', function () { o.transp = o.transp === 'moyen' ? 'leger' : 'moyen'; etat.msg = 'Forme foncée ou éclaircie.'; maj(); });
+    sel.querySelector('.poub').addEventListener('click', function () {
+      var nom = o.type === 'compo' ? 'La composition entière est effacée.' : 'La forme est effacée.';
+      etat.objets.splice(etat.sel, 1); etat.sel = -1; etat.msg = nom; maj();
+    });
+    sel.querySelector('.taille').addEventListener('pointerdown', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      geste(function (p) {
+        var r = -o.rot * Math.PI / 180, dx = p.x - o.cx, dy = p.y - o.cy, lx = dx * Math.cos(r) - dy * Math.sin(r), ly = dx * Math.sin(r) + dy * Math.cos(r);
+        var kx = Math.max(0.15, lx / (o.W / 2)), ky = Math.max(0.15, ly / (o.H / 2));
+        var q = Math.max(0.15, (kx + ky) / 2) / ((o.kx + o.ky) / 2); o.kx *= q; o.ky *= q; majLeger();
+      }, function () { maj(); });
+    });
+    sel.querySelector('.etirer').addEventListener('pointerdown', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      geste(function (p) {
+        var r = -o.rot * Math.PI / 180, dx = p.x - o.cx, dy = p.y - o.cy, lx = dx * Math.cos(r) - dy * Math.sin(r), ly = dx * Math.sin(r) + dy * Math.cos(r);
+        o.kx = Math.max(0.15, -lx / (o.W / 2)); o.ky = Math.max(0.15, ly / (o.H / 2)); majLeger();
+      }, function () { maj(); });
+    });
+    var pv = sel.querySelector('.pivot'); if (pv) { pv.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault(); ev.stopPropagation(); var bouge = false;
+      geste(function (p) {
+        bouge = true; var a = Math.round(Math.atan2(p.y - o.cy, p.x - o.cx) * 180 / Math.PI + 90), a45 = Math.round(a / 45) * 45;
+        o.rot = Math.abs(a - a45) <= 5 ? a45 : a; majLeger();
+      }, function () { if (!bouge) { o.rot = (o.rot || 0) + 45; } maj(); });
+    }); }
+  }
+  function majLeger() { var el = document.getElementById('feuilleGrande'); dessinerFeuille(el, etat.objets, etat.long, etat.sel, 300, true); }
+
+  // ---------- actions ----------
+  function defCompo(id) { return COMPOS.filter(function (c) { return c.id === id; })[0]; }
+  function poserCompo(id, coin, annonce) {
+    var def = defCompo(id);
+    // Le coin choisi est toujours respecté, même s'il y a du texte dessous (avertissement, jamais interdiction).
+    etat.compo = id; etat.coin = coin; etat.sel = -1; etat.objets = [objetCompo(def, coin)];
+    if (annonce) { etat.msg = 'Composition « ' + def.nom + ' », ' + COINS.filter(function (k) { return k[0] === coin; })[0][1] + '. ' + (coinLibre(def, coin, etat.long) ? '' : 'Il y a déjà du texte dans ce coin : la composition passe dessus, ce n\'est pas recommandé. Déplacez-la ou rendez-la plus claire avec « Foncer ». ') + 'Touchez-la pour la déplacer partout, l\'agrandir, la tourner, la foncer ou l\'effacer.'; }
+    maj();
+  }
+  function tirerFigures() {
+    var rects = rectsTexte(etat.long), n = 2 + Math.floor(Math.random() * 3), pris = [], res = [], essai;
+    for (var i = 0; i < n; i++) {
+      for (essai = 0; essai < 80; essai++) {
+        var f = FIGURES[Math.floor(Math.random() * FIGURES.length)], fw = 0.10 + Math.random() * 0.15, rot = [0, 0, 0, 45, 90, -45][Math.floor(Math.random() * 6)];
+        var o = objetFigure(f, fw, 0, 0, rot, Math.random() < .7 ? 'leger' : 'moyen'), b0 = boiteObjet(o);
+        o.cx = b0.w / 2 + 6 + Math.random() * (PAGE_L - b0.w - 12); o.cy = b0.h / 2 + 6 + Math.random() * (PAGE_H - b0.h - 12);
+        var b = boiteObjet(o), ok = libreAvec(b, rects, 6);
+        for (var j = 0; j < pris.length && ok; j++) { if (!libreAvec(b, [pris[j]], 14)) { ok = false; } }
+        if (ok) { pris.push(b); res.push(o); break; }
+      }
+    }
+    etat.objets = res; etat.sel = -1; etat.msg = res.length + ' figures au hasard. Touchez-en une pour la modifier ou l\'effacer.';
+  }
+  function changerMode(m) {
+    etat.mode = m; etat.sel = -1;
+    if (m === 'aucune') { etat.objets = []; etat.msg = 'Aucune forme sur le CV.'; maj(); }
+    else if (m === 'hasard') { tirerFigures(); maj(); }
+    else { poserCompo(etat.compo, etat.coin, true); }
+  }
+  function appliquerCouleurStyle() { etat.objets.forEach(function (o) { o.couleur = etat.couleur; o.teinte = etat.teinte; o.style = etat.style; }); maj(); }
+
+  // ---------- panneau ----------
+  function maj() {
+    dessinerFeuille(document.getElementById('feuilleGrande'), etat.objets, etat.long, etat.sel, 300, true);
+    document.getElementById('etat').textContent = etat.msg || '';
+    document.getElementById('entetePan').textContent = etat.pan === 'plus' ? 'Plus d\'options  >  Formes géométriques' : 'Mode simple';
+    document.getElementById('plusopt').style.display = etat.pan === 'plus' ? 'block' : 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.className = 'bt' + (b.getAttribute('data-mode') === etat.mode ? ' plein' : ' gris'); });
+    var aide = { aucune: 'Le CV reste sans forme géométrique. Pas de dé ici : rien à tirer.', hasard: 'De 2 à 4 figures posées librement un peu partout. Le dé en tire d\'autres.', compo: 'Un dessin de plusieurs formes, posé dans le coin de votre choix. Vous pouvez ensuite le déplacer partout.' };
+    document.getElementById('aideMode').textContent = aide[etat.mode];
+    var br = document.getElementById('btRetirer');
+    br.style.display = etat.mode === 'aucune' ? 'none' : 'block';
+    br.textContent = etat.mode === 'hasard' ? '🎲 Tirer d\'autres figures' : '🎲 Une autre composition';
+    document.getElementById('carteGalerie').style.display = etat.mode === 'compo' ? 'block' : 'none';
+    document.getElementById('cartePlacement').style.display = etat.mode === 'aucune' ? 'none' : 'block';
+    document.getElementById('blocCoin').style.display = etat.mode === 'compo' ? 'block' : 'none';
+    document.getElementById('titrePlacement').textContent = etat.mode === 'compo' ? 'Coin, couleur et remplissage' : 'Couleur et remplissage';
+    // défilé et grille
+    var df = document.getElementById('defile'); df.innerHTML = ''; df.className = etat.tous ? 'grille3' : 'defile';
+    COMPOS.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'vig' + (c.id === etat.compo ? ' on' : '');
+      var cadre = document.createElement('div'); cadre.className = 'feuille-cadre'; var f = document.createElement('div'); f.className = 'feuille'; cadre.appendChild(f); b.appendChild(cadre);
+      b.insertAdjacentHTML('beforeend', '<small>' + c.nom + '</small>'); df.appendChild(b);
+      dessinerFeuille(f, [objetCompo(c, 'bd')], etat.long, -1, etat.tous ? 88 : 76, false);
+      b.addEventListener('click', function () { poserCompo(c.id, etat.coin, true); });
+    });
+    document.getElementById('btTous').textContent = etat.tous ? 'Revenir au défilé' : 'Voir toutes les compositions';
+    // la petite feuille avec les quatre coins
+    var pa = document.getElementById('papier'); pa.innerHTML = '';
+    var cadre = document.createElement('div'); cadre.className = 'feuille-cadre'; var fe = document.createElement('div'); fe.className = 'feuille'; cadre.appendChild(fe); pa.appendChild(cadre);
+    var def = defCompo(etat.compo), occ = 0;
+    dessinerFeuille(fe, etat.mode === 'compo' ? [objetCompo(def, etat.coin)] : [], etat.long, -1, 100, false);
+    COINS.forEach(function (k) {
+      var libre = coinLibre(def, k[0], etat.long); if (!libre) { occ++; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'coin ' + k[0] + (k[0] === etat.coin ? ' on' : ''); b.className += libre ? '' : ' occupe';
+      b.setAttribute('aria-label', 'Coin ' + k[1]); b.title = libre ? 'Coin ' + k[1] : 'Coin ' + k[1] + ' : il y a déjà du texte (pas recommandé)'; b.textContent = k[0] === etat.coin ? '✓' : (libre ? '' : '!');
+      b.addEventListener('click', function () { poserCompo(etat.compo, k[0], true); });
+      pa.appendChild(b);
+    });
+    document.getElementById('texteCoin').innerHTML = occ ? '<b>!</b> ' + occ + ' coin' + (occ > 1 ? 's' : '') + ' avec du texte dessous : vous pouvez les choisir, mais ce n\'est pas recommandé.' : 'Les quatre coins sont libres sur ce CV.';
+    // couleurs
+    var co = document.getElementById('couleurs'); co.innerHTML = '';
+    function pastille(cl, teinte, titre, extraClass) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sw ' + (extraClass || '') + ((etat.couleur === cl && (cl !== 'claire' || etat.teinte === teinte)) ? ' on' : ''); b.title = titre;
+      if (teinte) { b.style.background = teinte; }
+      b.addEventListener('click', function () { etat.couleur = cl; if (teinte) { etat.teinte = teinte; } appliquerCouleurStyle(); }); co.appendChild(b);
+    }
+    pastille('cv', null, 'Couleur du CV', 'cv'); pastille('gris', null, 'Gris', 'gris'); TEINTES.forEach(function (t) { pastille('claire', t, 'Teinte claire'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-style]'), function (b) { b.className = 'bt' + (b.getAttribute('data-style') === etat.style ? ' plein' : ' gris'); });
+    majGalerie();
+  }
+  function majGalerie() {
+    var g = document.getElementById('galerie'); if (g.getAttribute('data-fait') === '1' && g.getAttribute('data-sig') === etat.couleur + etat.teinte + etat.style + etat.compo) { return; }
+    g.setAttribute('data-fait', '1'); g.setAttribute('data-sig', etat.couleur + etat.teinte + etat.style + etat.compo); g.innerHTML = '';
+    COMPOS.forEach(function (c) {
+      var fig = document.createElement('figure'), b = document.createElement('button'); b.type = 'button'; b.className = 'case' + (c.id === etat.compo ? ' on' : '');
+      var cadre = document.createElement('div'); cadre.className = 'feuille-cadre'; var f = document.createElement('div'); f.className = 'feuille'; cadre.appendChild(f); b.appendChild(cadre);
+      fig.appendChild(b); fig.insertAdjacentHTML('beforeend', '<figcaption>' + c.nom + '</figcaption>'); g.appendChild(fig);
+      dessinerFeuille(f, [objetCompo(c, 'bd')], 'court', -1, 140, false);
+      b.addEventListener('click', function () { etat.mode = 'compo'; poserCompo(c.id, etat.coin, true); window.scrollTo({ top: document.querySelector('.scene').offsetTop - 10, behavior: 'smooth' }); });
+    });
+  }
+
+  // ---------- branchements ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.addEventListener('click', function () { changerMode(b.getAttribute('data-mode')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-style]'), function (b) { b.addEventListener('click', function () { etat.style = b.getAttribute('data-style'); appliquerCouleurStyle(); }); });
+  document.getElementById('btRetirer').addEventListener('click', function () {
+    if (etat.mode === 'hasard') { tirerFigures(); maj(); return; }
+    var paires = [];
+    COMPOS.forEach(function (c) { COINS.forEach(function (k) { if (coinLibre(c, k[0], etat.long) && !(c.id === etat.compo && k[0] === etat.coin)) { paires.push([c.id, k[0]]); } }); });
+    if (!paires.length) { etat.msg = 'Aucun coin libre sur ce CV : rien de nouveau n\'est posé.'; maj(); return; }
+    var p = paires[Math.floor(Math.random() * paires.length)], r = Math.random();
+    if (r < 0.4) { etat.couleur = 'cv'; } else if (r < 0.55) { etat.couleur = 'gris'; } else { etat.couleur = 'claire'; etat.teinte = TEINTES[Math.floor(Math.random() * TEINTES.length)]; }
+    poserCompo(p[0], p[1], true);
+  });
+  document.getElementById('btTous').addEventListener('click', function () { etat.tous = !etat.tous; maj(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-long]'), function (b) {
+    b.addEventListener('click', function () {
+      etat.long = b.getAttribute('data-long');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-long]'), function (x) { x.classList.toggle('on', x === b); });
+      changerMode(etat.mode);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pan]'), function (b) {
+    b.addEventListener('click', function () {
+      etat.pan = b.getAttribute('data-pan');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pan]'), function (x) { x.classList.toggle('on', x === b); });
+      maj();
+    });
+  });
+  document.getElementById('fermerRegl').addEventListener('click', function () { document.getElementById('regl').style.display = 'none'; document.getElementById('rouvrir').style.display = 'block'; });
+  document.getElementById('rouvrir').addEventListener('click', function () { document.getElementById('regl').style.display = 'block'; this.style.display = 'none'; });
+  document.getElementById('btSombre').addEventListener('click', function () {
+    var f = document.getElementById('frame'), s = f.getAttribute('data-theme') === 'sombre';
+    f.setAttribute('data-theme', s ? 'clair' : 'sombre'); this.textContent = s ? 'Voir en mode sombre' : 'Voir en mode clair';
+  });
+  // Icônes dessinées (objets concrets) pour la question de la barre du haut
+  var SVG_FEUILLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M7 6.5h10"/><rect x="7" y="10" width="4" height="8" rx=".6"/><rect x="13" y="10" width="4" height="8" rx=".6"/></svg>';
+  var SVG_FLECHES = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="14" rx="1.6"/><path d="M9 10h6M9 14h4"/><path d="M12 1.5v1.2M10.4 3L12 1.4 13.6 3"/><path d="M12 22.5v-1.2M10.4 21L12 22.6 13.6 21"/></svg>';
+  var SVG_FORMES = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="8" cy="8" r="4.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M17 11l4.2 9.5H12.8z"/></svg>';
+  ['icoMep', 'icoMepC', 'icoMepD'].forEach(function (id) { document.getElementById(id).innerHTML = SVG_FEUILLE; });
+  document.getElementById('icoMepB').innerHTML = SVG_FLECHES;
+  document.getElementById('icoFormes').innerHTML = SVG_FORMES;
+  changerMode('compo');
+})();
+</script>
+</body>
+</html>

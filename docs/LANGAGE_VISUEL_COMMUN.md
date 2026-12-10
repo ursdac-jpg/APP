@@ -46,7 +46,7 @@ avec avertissement « règle responsive à ajouter ». Un toolkit réutilisable 
 
 ## 3 bis. Tailles de texte (décision A bis, 01/11/2026)
 
-- **Cinq tailles seulement**, jetons définis dans `css/style.css` (près de `--accent-texte`) : `--t-petit` (0,875 rem : aides, étiquettes, puces), `--t-moyen` (1 rem : corps, boutons), `--t-grand` (1,25 rem : titre de bloc ou de carte), `--t-tres-grand` (1,5 rem : sous-titre de page), `--t-titre-page` (2,8 rem, 1,9 rem sur téléphone).
+- **Cinq tailles seulement**, jetons définis dans `css/style.css` (près de `--accent-texte`) : `--t-petit` (0,875 rem : aides, étiquettes, puces), `--t-moyen` (1 rem : corps, boutons), `--t-grand` (1,25 rem : titre de bloc ou de carte), `--t-tres-grand` (1,5 rem : sous-titre de page), `--t-titre-page` (2,8 rem, 1,5 rem sur téléphone, soit 24 px, décision de Denis du 10/12/2026).
 - **Règle pour tout nouveau code** : `font-size: var(--t-…)`, jamais une taille en px ni une valeur intermédiaire isolée. Jamais sous `--t-petit` (14 px minimum, décision lisibilité du 31/10/2026).
 - Les règles existantes ne sont PAS réécrites d'un coup (risque de déplacer des mises en page) : elles s'alignent sur l'échelle quand un module est refondu, avec capture avant et après.
 - Police : une seule (Segoe UI), rien à harmoniser.
@@ -152,3 +152,15 @@ La taille de base suit l'écran par paliers (`--palier-taille`, `css/style.css`)
 
 **Barre du bas : noms des boutons (décisions de Denis, 11/11/2026).** Le bouton de gauche s'appelle toujours « Retour » (jamais « Modifier le CV » ou autre) ; seul le bouton de droite change de nom ou de couleur selon le contexte. Sur une page d'introduction de module déjà commencé, le choix est « Reprendre » (barre du bas ou encart) ou « Recommencer », jamais « Continuer ».
 
+## Règles communes nées du mode simple du CV (décision de Denis du 10/12/2026)
+
+Elles valent pour tout nouvel écran, et pour les écrans existants au fur et à mesure (jamais une copie : le même mécanisme, réutilisé).
+
+1. **Titre de page sur une ligne sur téléphone**, deux au maximum.
+2. **Mots du quotidien** : dire ce que la chose est (« modèle, couleur, formes »), pas « style ».
+3. **Explications rangées** derrière un « i » ou « Comment ça marche ? » repliable, fermé au départ.
+4. **Longs choix repliés** (comme « Les modèles » et « Couleur ») ; sur un nouvel écran, maquette d’abord.
+5. **Boutons de même famille** regroupés sur une ou deux lignes, sans devenir trop petits.
+6. **Un petit changement ne recharge pas tout l’écran** : rien ne disparaît, les réglages sont posés en une fois.
+
+Ce qui reste propre au CV : les formes, le dé, la tenue sur une page.

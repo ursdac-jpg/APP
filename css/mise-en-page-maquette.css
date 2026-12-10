@@ -1384,3 +1384,205 @@
   .mep-mq .radio-gros > button { flex: 1 1 0; min-width: 0; padding-left: .4rem; padding-right: .4rem; }
   .mep-mq #btnMepDe small, .mep-mq #btnMepDe > span:not(.emo):not(.m-ico) > span:not(.nom-large) { display: none; }
 }
+
+/* ============================================================
+   MODE SIMPLE de « La mise en page » (09/12/2026, consignes 751 a 756 ; audit docs/AUDIT_MODE_SIMPLE_CV_2026-12-09.md).
+   Une couche posee sur le panneau complet : le panneau reste dans la page, seulement cache. Variables du site uniquement (le mode sombre suit tout seul).
+   ============================================================ */
+/* Les blocs du mode simple n'existent qu'en mode simple ; la barre « Revenir au choix simple » qu'en panneau complet. */
+.mep-mq .ms-haut, .mep-mq .ms-choix, .mep-mq .ms-couleur, .mep-mq .ms-presentation, .mep-mq .ms-bas, .mep-mq .ms-sous-cv, .mep-mq .ms-sur-cv { display: none; }
+.mep-mq.mep-simple .ms-haut, .mep-mq.mep-simple .ms-choix, .mep-mq.mep-simple .ms-couleur, .mep-mq.mep-simple .ms-presentation, .mep-mq.mep-simple .ms-bas, .mep-mq.mep-simple .ms-sous-cv, .mep-mq.mep-simple .ms-sur-cv { display: block; }
+/* Ce que le mode simple cache (tout reste dans la page, et donc cable) : les boutons du haut, les cartes, les onglets de forme du CV, le « ? » du panneau (l'ampoule le remplace). */
+.mep-mq.mep-simple .mep-2col-reglages > .rangee-modes,
+.mep-mq.mep-simple .mep-2col-reglages > .cartes-haut,
+.mep-mq.mep-simple .mep-2col-reglages > .mep-carte,
+.mep-mq.mep-simple .mep-2col-reglages > .corrections-cv,
+.mep-mq.mep-simple .mep-2col-apercu > .mep-onglets-apercu,
+.mep-mq.mep-simple #btnMepAide { display: none !important; }
+.mep-mq .ms-bascule { display: inline-flex; align-items: center; gap: 0.4rem; border: 2px solid var(--accent-hover); background: var(--accent); color: #fff; border-radius: 10px; padding: 0.45rem 0.9rem; min-height: 2.6rem; font-weight: 700; cursor: pointer; }
+.mep-mq .ms-bascule:hover { background: var(--accent-hover); }
+.mep-mq .ms-bascule:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-haut { position: relative; margin-bottom: 0.6rem; }
+.mep-mq .ms-titre { position: relative; display: flex; align-items: center; gap: 0.5rem; }
+.mep-mq .ms-titre h3 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-strong); }
+.mep-mq .ms-intro { margin: 0.25rem 0 0.6rem; }
+.mep-mq .ms-aide-rond { margin-left: auto; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent-texte); display: grid; place-items: center; font-size: 0.95em; line-height: 1; cursor: pointer; padding: 0; }
+.mep-mq .ms-aide-rond:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-bulle { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 6; background: var(--bg-card); border: 2px solid var(--accent); border-radius: 0.7rem; padding: 0.55rem 0.7rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); color: var(--text-strong); }
+.mep-mq .ms-bulle[hidden] { display: none; }
+.mep-mq .ms-bulle ul { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.35rem; font-size: 0.9rem; }
+.mep-mq .ms-lien { border: 0; background: none; padding: 0; color: var(--accent-texte); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.mep-mq .ms-message { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.6rem; padding: 0.5rem 0.7rem; border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; color: var(--text-strong); }
+.mep-mq .ms-message p { margin: 0; flex: 1 1 14rem; }
+/* Les trois boutons sur UNE ligne, telephone compris, icone seule : de et equerre se partagent la place, le retour est plus petit et un peu a l'ecart. */
+.mep-mq .ms-duo { display: grid; grid-template-columns: 1fr 1fr 3.6rem; gap: 6px; align-items: stretch; }
+.mep-mq .ms-gros, .mep-mq .ms-petit { min-width: 0; min-height: 3rem; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: var(--radius); display: grid; place-items: center; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0; }
+.mep-mq .ms-petit { margin-left: 10px; font-size: 1.15rem; border-color: var(--border-strong); }
+.mep-mq .ms-gros:hover { background: var(--accent-bg-subtle); }
+.mep-mq .ms-petit:disabled { opacity: 0.45; cursor: default; }
+.mep-mq .ms-formes-rang { grid-template-columns: repeat(4, 1fr); margin-top: 6px; }
+.mep-mq .ms-fbtn:disabled { opacity: 0.4; cursor: default; }
+.mep-mq .ms-fbtn.on { background: var(--accent-bg-subtle); box-shadow: inset 0 0 0 2px var(--accent); }
+.mep-mq .ms-fde { font-size: 1.05rem; letter-spacing: -2px; }
+/* Les panneaux repliables du mode simple (Modeles, Couleur, Formes) : un gros bouton qui attire l'oeil, le contenu se deplie dessous (retour de Denis, 09/12/2026) */
+.mep-mq details.ms-repli > summary.ms-repli-bt { list-style: none; display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; margin-bottom: 0.7rem; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--accent-bg-subtle); color: var(--accent-texte); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+.mep-mq details.ms-repli > summary.ms-repli-bt::-webkit-details-marker { display: none; }
+.mep-mq details.ms-repli > summary.ms-repli-bt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq details.ms-repli > summary .ms-couleur-pastille { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border-strong); }
+.mep-mq details.ms-repli > summary .ms-repli-fleche { transition: transform .15s; }
+.mep-mq details.ms-repli[open] > summary .ms-repli-fleche { transform: rotate(180deg); }
+.mep-mq details.ms-repli:not([open]) > summary.ms-repli-bt { margin-bottom: 0.7rem; }
+.mep-mq .ms-gros:focus-visible, .mep-mq .ms-petit:focus-visible, .mep-mq .ms-bt:focus-visible, .mep-mq .ms-vig:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-bt { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent-texte); border-radius: var(--radius); padding: 0.5rem 0.9rem; min-height: 2.6rem; font-weight: 600; cursor: pointer; }
+.mep-mq .ms-bt:hover { background: var(--accent-bg-subtle); }
+.mep-mq .ms-large { width: 100%; margin-top: 0.6rem; }
+.mep-mq .ms-carte { border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 12px; padding: 0.7rem 0.8rem; margin-bottom: 0.7rem; }
+.mep-mq .ms-carte h4 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 700; color: var(--text-strong); }
+.mep-mq .ms-aide { margin: 0 0 0.4rem; font-size: 0.85rem; }
+/* Le defile : une rangee de modeles qui glisse ; « Voir tous » les range en grille, par familles. */
+.mep-mq .ms-defile { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.mep-mq .ms-defile .ms-vig { flex: 0 0 78px; scroll-snap-align: center; }
+/* Barre de defilement visible (a la souris, c'est elle et le glissement qui font defiler) ; pendant un glissement a la souris, plus d'accroche ni de selection. */
+.mep-mq .ms-defile { scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg-subtle); cursor: grab; }
+.mep-mq .ms-defile.ms-glisse { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.mep-mq .ms-defile.ms-glisse * { pointer-events: none; }
+.mep-mq .ms-grille { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.4rem; }
+.mep-mq .ms-carte-tete.ms-tete-droite { justify-content: flex-end; }
+/* Les compositions ouvertes : trois par ligne (retour de Denis, 10/12/2026), la bande blanche a droite n'est plus perdue */
+.mep-mq .ms-formes .ms-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mep-mq .ms-formes .ms-grille .vign { width: auto; min-width: 0; height: auto; min-height: 0; }
+.mep-mq .ms-formes .ms-grille .ms-mini-feuille { width: 100%; }
+.mep-mq .ms-famille { margin: 0.6rem 0 0.3rem; font-size: 0.9rem; font-weight: 700; color: var(--text-strong); }
+.mep-mq .ms-mini-standard { background: linear-gradient(180deg, var(--bg-subtle) 0 18%, var(--bg-card) 18% 100%); border: 1px solid var(--border-strong); }
+.mep-mq .ms-pastilles { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.mep-mq .ms-pastilles .sw { width: 2.2rem; height: 2.2rem; }
+.mep-mq .ms-autre { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--accent-texte); margin-left: auto; }   /* au bout de la derniere rangee, dans la place qui reste */
+.mep-mq .ms-carte-tete { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+.mep-mq .ms-carte-tete h4 { margin: 0; }
+.mep-mq .ms-petit-haut { min-height: 2.2rem; padding: 0.3rem 0.8rem; }
+.mep-mq .ms-bas { margin: 0.2rem 0 0.7rem; }
+.mep-mq .ms-sous-cv { margin-top: 0.6rem; display: grid; gap: 0.5rem; }
+/* Bloc d'INFORMATION repliable (pas un bouton d'action) : barre bleue a gauche et fond bleute, sans cadre complet ; les boutons d'action gardent leur cadre ou leur fond plein. */
+.mep-mq .ms-info { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 8px 8px 0; padding: 0.45rem 0.7rem; }
+.mep-mq .ms-info > summary { cursor: pointer; font-weight: 600; color: var(--text-strong); }
+.mep-mq .ms-info > p { margin: 0.4rem 0 0; font-size: 0.9rem; }
+.mep-mq .ms-bilan .resultat-mep { margin-top: 0.4rem; }
+/* Sur grand ecran : options a gauche, CV a droite (comme le panneau complet). Sur telephone : les boutons, puis le CV, puis les choix. */
+.mep-mq.mep-simple .mep-2col-apercu { display: flex; flex-direction: column; }
+.mep-mq.mep-simple .mep-2col-apercu > .ms-sur-cv { order: 0; margin-bottom: 0.5rem; }
+.mep-mq.mep-simple .mep-2col-apercu > #zonePdfInlineCV { order: 1; }
+.mep-mq.mep-simple .mep-2col-apercu > .ms-sous-cv { order: 2; }
+.mep-mq.mep-simple .mep-2col-apercu > * { order: 3; }
+@media (max-width: 699px) {
+  .mep-mq.mep-simple .mep-2col-reglages { display: contents; }
+  .mep-mq.mep-simple .mep-2col-reglages > .ms-haut { order: 1; }
+  .mep-mq.mep-simple .mep-2col-apercu { order: 2; }
+  .mep-mq.mep-simple .mep-2col-reglages > .ms-choix, .mep-mq.mep-simple .mep-2col-reglages > .ms-couleur, .mep-mq.mep-simple .mep-2col-reglages > .ms-presentation, .mep-mq.mep-simple .mep-2col-reglages > .ms-bas, .mep-mq.mep-simple .mep-2col-reglages > .ms-formes-simple, .mep-mq.mep-simple .mep-2col-reglages > .bloc-valider-mep { order: 3; }
+}
+.mep-mq .ms-vig .vign-nom { font-size: 0.78rem; overflow-wrap: anywhere; hyphens: auto; }
+
+.mep-mq .ms-note-formes { margin: 0.5rem 0; padding: 0.5rem 0.7rem; border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; font-size: 0.9rem; color: var(--text); }
+
+.mep-mq .ms-presentation { margin-top: 0.7rem; }
+.mep-mq .ms-modes, .mep-mq .ms-fmodes { display: flex; gap: 0.35rem; }
+.mep-mq .ms-mode, .mep-mq .ms-fmode { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent-texte); font-weight: 700; font-size: 0.85rem; line-height: 1.2; border-radius: var(--radius); padding: 0.4rem 0.35rem; min-height: 2.6rem; cursor: pointer; }
+.mep-mq .ms-mode:hover, .mep-mq .ms-fmode:hover { background: var(--accent-bg-subtle); }
+.mep-mq .ms-mode.on, .mep-mq .ms-fmode.on { border: 2px solid var(--accent); background: var(--accent-bg-subtle); padding: calc(0.4rem - 1px) calc(0.35rem - 1px); }
+.mep-mq .ms-mode:focus-visible, .mep-mq .ms-fmode:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-i { margin-left: 0; font-weight: 700; font-family: Georgia, serif; font-style: italic; }
+.mep-mq .ms-bulle-pres { position: static; box-shadow: none; margin: 0 0 0.5rem; }
+.mep-mq .ms-bulle-pres ul { margin: 0; }
+.mep-mq .ms-resume > summary { cursor: pointer; font-weight: 700; color: var(--text-strong); padding: 0.3rem 0; }
+/* Telephone : « Resume de votre CV » a gauche et « Plus d'options » a droite, sur la MEME ligne (retour de Denis, 09/12/2026) ; le resume ouvert s'etale dessous, sur toute la largeur. */
+.mep-mq .ms-ligne-bas { position: relative; flex: 0 0 auto; }
+.mep-mq .ms-ligne-bas > .ms-bascule { display: none; }
+@media (max-width: 575px) {
+  .mep-mq.mep-simple .ms-ligne-bas > .ms-bascule { display: inline-flex; position: absolute; right: 0; top: 0; box-sizing: border-box; height: 44px; min-height: 0; padding: 0.2rem 0.7rem; font-size: 0.9rem; }
+  .mep-mq.mep-simple .ms-ligne-bas > .ms-resume > summary { margin: 0 !important; min-height: 48px; display: flex; align-items: center; padding-right: 8.8rem; font-size: 0.92rem; }
+  .mep-mq.mep-simple .ms-ligne-bas > .ms-resume > summary::before { content: "▸"; margin-right: 0.45rem; }
+  .mep-mq.mep-simple .ms-ligne-bas > .ms-resume[open] > summary::before { content: "▾"; }
+  .mep-mq.mep-simple .ms-bas { display: none; }
+}
+
+.mep-mq .ms-grand { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 2.8rem; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: var(--radius); padding: 0.45rem 1rem; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow); }
+.mep-mq .ms-grand:hover { background: var(--accent-bg-subtle); }
+.mep-mq .ms-grand:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Grand apercu en LECTURE (mode simple, retour de Denis 09/12/2026) : on voit seulement le CV en grand ; « Plus d'options » ouvre les outils. */
+.mep-mq.mq-lecture .plein-outils, .mep-mq.mq-lecture #mqOutilsBtn, .mep-mq.mq-lecture #mqAide, .mep-mq.mq-lecture #mqHint, .mep-mq.mq-lecture #mqAgrandir, .mep-mq.mq-lecture #mqPage { display: none !important; }
+.mep-mq.mq-lecture .plein-corps { grid-template-columns: 1fr; }
+.mep-mq.mq-lecture #mqEchelle iframe { pointer-events: none; }
+.mep-mq #mqPlusOptions { display: none; }
+.mep-mq.mq-lecture #mqPlusOptions { display: inline-flex; }
+.mep-mq .ms-presentation .ms-carte-tete { flex-wrap: nowrap; }
+@media (max-width: 560px) {
+  /* Grand apercu en lecture sur telephone : « Revenir aux reglages » puis « Plus d'options » sur la premiere ligne, « Agrandir le CV » et l'estimation dessous. */
+  .mep-mq.mq-lecture .plein-tete #mqPlusOptions { order: 2; margin-left: auto; }
+  .mep-mq.mq-lecture .plein-tete #mqAgrandir { order: 3; }
+}
+
+/* Rond sur telephone : le bouton d'au moins 44 px de haut rendait l'ampoule et le « i » ovales ; ils sont maintenant carres de 44 px, donc ronds (retour de Denis, 09/12/2026). */
+@media (pointer: coarse), (max-width: 768px) {
+  .mep-mq .ms-aide-rond { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .mep-mq .ms-pastilles .sw { min-height: 0; min-width: 0; }
+}
+/* Couleurs sur telephone : deux rangees regulieres de 7 pastilles rondes, « Autre couleur » en 14e (cercle arc-en-ciel). Ordinateur : inchange. */
+.mep-mq .ms-autre-txt { }
+@media (max-width: 575px) {
+  .mep-mq .ms-pastilles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.55rem 0.4rem; justify-items: center; }
+  .mep-mq .ms-pastilles .sw { width: 100%; max-width: 2.6rem; height: auto; aspect-ratio: 1 / 1; }
+  .mep-mq .ms-pastilles .ms-autre { margin: 0; position: relative; display: block; width: 100%; max-width: 2.6rem; aspect-ratio: 1 / 1; border-radius: 50%; border: 3px solid transparent; outline: 1px solid var(--border-strong); background: conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935); cursor: pointer; }
+  .mep-mq .ms-pastilles .ms-autre::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.3rem; line-height: 1; text-shadow: 0 0 3px rgba(0, 0, 0, 0.7); pointer-events: none; }
+  .mep-mq .ms-pastilles .ms-autre.on { background: var(--c); border-color: var(--bg-card); outline: 2px solid var(--accent); }
+  .mep-mq .ms-pastilles .ms-autre-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mep-mq .ms-pastilles .ms-autre input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+}
+/* Espacements resserres sur telephone (retour de Denis, 09/12/2026) : les cartes du mode simple etaient separees par 24 a 48 px (marge des cartes + ecart de la grille + marge du resume). Ordinateur : inchange. */
+@media (max-width: 699px) {
+  .mep-mq.mep-simple .mep-2col-grille { row-gap: 0.25rem; }
+  .mep-mq.mep-simple .ms-carte { margin-bottom: 0.4rem; }
+  .mep-mq.mep-simple .ms-bas { margin: 0 0 0.2rem; }
+  .mep-mq.mep-simple .bloc-valider-mep { margin-top: 0; }
+}
+@media (max-width: 575px) { .mep-mq .ms-pastilles .ms-autre.on::after { content: none; } }
+
+/* ---- Carte « Formes geometriques » : Aucune / Figures / Composition (Denis, 09/12/2026, consignes 765 a 770) ---- */
+.mep-mq .ms-formes .ms-sous-titre { margin: 0.7rem 0 0.3rem; font-size: 0.92rem; }
+.mep-mq .ms-formes .ms-aide { margin: 0.4rem 0 0; }
+.mep-mq .ms-formes .ms-fmodes { margin-bottom: 0.2rem; }
+/* Defile d'images (comme les modeles) : la feuille miniature remplace le « mini » des modeles. */
+.mep-mq .ms-formes .ms-carte-tete { position: relative; }
+.mep-mq .ms-formes .ms-vig .ms-mini-feuille { margin-bottom: 0.2188rem; }
+.mep-mq .ms-mini-zoom { position: relative; display: block; width: 100%; aspect-ratio: 794 / 1123; overflow: hidden; background: #fff; border: 1px solid var(--border-strong); border-radius: 3px; margin-bottom: 0.2188rem; }
+.mep-mq .ms-mini-zoom .ms-mini-feuille { position: absolute; right: 0; bottom: 0; width: 190%; border: 0; border-radius: 0; }
+.mep-mq .ms-formes .ms-vig { min-height: 0; height: auto; }
+.mep-mq .ms-fvigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0.2rem 0 0.4rem; }
+.mep-mq .ms-fvigs .vign { width: auto; min-width: 0; min-height: 0; height: auto; }
+.mep-mq .ms-fvigs .ms-mini-feuille { aspect-ratio: 4 / 3; }
+.mep-mq .ms-fvigs .ms-mini-zoom { aspect-ratio: 4 / 3; }
+.mep-mq .ms-fvigs .ms-mini-zoom .ms-mini-feuille { aspect-ratio: 794 / 1123; width: 170%; }
+.mep-mq .ms-exemples { display: flex; gap: 6px; margin: 0.3rem 0 0.5rem; align-items: center; }
+.mep-mq .ms-exemples svg { width: 34px; height: 34px; color: #2f6690; flex: 0 0 auto; }
+.mep-mq .ms-reglages-formes.ms-sans-filet { border-top: 0; margin-top: 0; padding-top: 0; }
+.mep-mq .ms-reglages-formes { border-top: 1px dashed var(--border-strong); margin-top: 0.6rem; padding-top: 0.4rem; }
+.mep-mq .ms-coins4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.mep-mq .ms-coin4 { border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 9px; padding: 0.3rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; font: inherit; font-size: 0.7rem; color: var(--text); min-height: 4.4rem; }
+.mep-mq .ms-coin4.on { border: 2px solid var(--accent); background: var(--accent-bg-subtle); color: var(--accent-texte); font-weight: 700; padding: calc(0.3rem - 1px); }
+.mep-mq .ms-coin4:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-coin4 .pg { width: 26px; height: 36px; background: #fff; border: 1px solid #b6c3d8; position: relative; flex: 0 0 auto; }
+.mep-mq .ms-coin4 .pg i { position: absolute; width: 11px; height: 11px; background: var(--accent); border-radius: 50%; opacity: 0.75; }
+.mep-mq .ms-coin4 .pg i.hg { left: -1px; top: -1px; } .mep-mq .ms-coin4 .pg i.hd { right: -1px; top: -1px; } .mep-mq .ms-coin4 .pg i.bg { left: -1px; bottom: -1px; } .mep-mq .ms-coin4 .pg i.bd { right: -1px; bottom: -1px; }
+.mep-mq .ms-coin4 .att { color: #b26a00; font-weight: 800; }
+[data-theme="sombre"] .mep-mq .ms-coin4 .att { color: #ffc66b; }
+.mep-mq .ms-mini-feuille { position: relative; display: block; width: 100%; aspect-ratio: 794 / 1123; overflow: hidden; background: #fff; border: 1px solid var(--border-strong); border-radius: 3px; color: #2f6690; }
+.mep-mq .ms-mini-feuille svg { position: absolute; overflow: visible; mix-blend-mode: multiply; }
+.mep-mq .ms-vig:focus-visible, .mep-mq .ms-formes-pastilles .sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-formes-pastilles { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.mep-mq .ms-formes-pastilles .sw { width: 2.2rem; height: 2.2rem; min-height: 0; min-width: 0; border-radius: 50%; border: 2px solid var(--border-strong); padding: 0; cursor: pointer; }
+.mep-mq .ms-formes-pastilles .sw.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-formes-pastilles .ms-sw-cv { background: var(--accent); }
+.mep-mq .ms-formes-pastilles .ms-sw-gris { background: #8a8f98; }
+@media (max-width: 575px) {
+  .mep-mq .ms-formes-pastilles { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.4rem 0.3rem; justify-items: center; }
+  .mep-mq .ms-formes-pastilles .sw { width: 100%; max-width: 2.2rem; height: auto; aspect-ratio: 1 / 1; }
+}

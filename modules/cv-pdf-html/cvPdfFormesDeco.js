@@ -19,8 +19,8 @@ var _FORMES_DECO = {
   FORMES: [
     { id: 'rond', nom: 'Rond', w: 1, ratio: 1, vb: '0 0 100 100', svg: '<circle cx="50" cy="50" r="50" fill="currentColor"/>', ico: '<circle cx="50" cy="30" r="28" fill="currentColor"/>' },
     { id: 'anneau', nom: 'Anneau', w: 1, ratio: 1, sansContour: true, vb: '0 0 100 100', svg: '<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="14"/>', ico: '<circle cx="50" cy="30" r="22" fill="none" stroke="currentColor" stroke-width="9"/>' },
-    { id: 'demi', nom: 'Demi-rond', w: 1, ratio: 0.5, vb: '0 0 100 50', svg: '<path d="M0 50A50 50 0 0 1 100 50Z" fill="currentColor"/>', ico: '<path d="M18 50A32 32 0 0 1 82 50Z" fill="currentColor"/>' },
-    { id: 'triangle', nom: 'Triangle', w: 1, ratio: 1, vb: '0 0 100 100', svg: '<polygon points="0,0 100,0 0,100" fill="currentColor"/>', ico: '<polygon points="28,4 80,4 28,56" fill="currentColor"/>', miroir: true },
+    { id: 'demi', nom: 'Demi-rond', w: 1, ratio: 0.5, etirable: true, vb: '0 0 100 50', svg: '<path d="M0 50A50 50 0 0 1 100 50Z" fill="currentColor"/>', ico: '<path d="M18 50A32 32 0 0 1 82 50Z" fill="currentColor"/>' },
+    { id: 'triangle', nom: 'Triangle', w: 1, ratio: 1, etirable: true, vb: '0 0 100 100', svg: '<polygon points="0,0 100,0 0,100" fill="currentColor"/>', ico: '<polygon points="28,4 80,4 28,56" fill="currentColor"/>', miroir: true },
     { id: 'lame', nom: 'Lame effilée', w: 2.6, ratio: 0.1, sansContour: true, vb: '0 0 100 100', svg: '<polygon points="0,0 100,0 0,100" fill="currentColor"/>', ico: '<polygon points="4,20 96,30 4,40" fill="currentColor"/>', miroir: true },
     { id: 'bande', nom: 'Bande oblique', w: 1.3, ratio: 0.3, vb: '0 0 100 100', svg: '<polygon points="20,0 100,0 80,100 0,100" fill="currentColor"/>', ico: '<polygon points="26,8 94,8 74,52 6,52" fill="currentColor"/>' },
     { id: 'ovale', nom: 'Ovale', w: 1.8, ratio: 0.45, etirable: true, vb: '0 0 100 100', svg: '<ellipse cx="50" cy="50" rx="50" ry="50" fill="currentColor"/>', ico: '<ellipse cx="50" cy="30" rx="46" ry="22" fill="currentColor"/>' },
@@ -31,7 +31,16 @@ var _FORMES_DECO = {
     { id: 'points', nom: 'Points', w: 1.4, ratio: 0.7, etirable: true, sansContour: true, css: 'background-image:radial-gradient(circle,currentColor 2.4px,transparent 2.8px);background-size:15px 15px;',
       ico: '<circle cx="14" cy="12" r="5" fill="currentColor"/><circle cx="50" cy="12" r="5" fill="currentColor"/><circle cx="86" cy="12" r="5" fill="currentColor"/><circle cx="14" cy="30" r="5" fill="currentColor"/><circle cx="50" cy="30" r="5" fill="currentColor"/><circle cx="86" cy="30" r="5" fill="currentColor"/><circle cx="14" cy="48" r="5" fill="currentColor"/><circle cx="50" cy="48" r="5" fill="currentColor"/><circle cx="86" cy="48" r="5" fill="currentColor"/>' },
     { id: 'hachures', nom: 'Hachures', w: 1.4, ratio: 0.7, etirable: true, sansContour: true, css: 'background-image:repeating-linear-gradient(135deg,currentColor 0,currentColor 3px,transparent 3px,transparent 13px);',
-      ico: '<line x1="8" y1="50" x2="30" y2="8" stroke="currentColor" stroke-width="6"/><line x1="32" y1="50" x2="54" y2="8" stroke="currentColor" stroke-width="6"/><line x1="56" y1="50" x2="78" y2="8" stroke="currentColor" stroke-width="6"/><line x1="80" y1="50" x2="102" y2="8" stroke="currentColor" stroke-width="6"/>' }
+      ico: '<line x1="8" y1="50" x2="30" y2="8" stroke="currentColor" stroke-width="6"/><line x1="32" y1="50" x2="54" y2="8" stroke="currentColor" stroke-width="6"/><line x1="56" y1="50" x2="78" y2="8" stroke="currentColor" stroke-width="6"/><line x1="80" y1="50" x2="102" y2="8" stroke="currentColor" stroke-width="6"/>' },
+    { id: 'etoile', nom: 'Étoile', w: 1, ratio: 1, etirable: true, vb: '0 0 100 100', svg: '<polygon points="50,0 61,39 100,50 61,61 50,100 39,61 0,50 39,39" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="50,0 61,39 100,50 61,61 50,100 39,61 0,50 39,39" fill="currentColor"/></g>' },
+    { id: 'croix', nom: 'Croix', w: 1, ratio: 1, etirable: true, vb: '0 0 100 100', svg: '<polygon points="35,0 65,0 65,35 100,35 100,65 65,65 65,100 35,100 35,65 0,65 0,35 35,35" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="35,0 65,0 65,35 100,35 100,65 65,65 65,100 35,100 35,65 0,65 0,35 35,35" fill="currentColor"/></g>' },
+    { id: 'trapeze', nom: 'Trapèze', w: 1.4, ratio: 0.6, etirable: true, vb: '0 0 100 100', svg: '<polygon points="20,0 80,0 100,100 0,100" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="20,0 80,0 100,100 0,100" fill="currentColor"/></g>' },
+    { id: 'pentagone', nom: 'Pentagone', w: 1, ratio: 0.95, etirable: true, vb: '0 0 100 100', svg: '<polygon points="50,0 100,38 81,100 19,100 0,38" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="50,0 100,38 81,100 19,100 0,38" fill="currentColor"/></g>' },
+    { id: 'octogone', nom: 'Octogone', w: 1, ratio: 1, etirable: true, vb: '0 0 100 100', svg: '<polygon points="30,0 70,0 100,30 100,70 70,100 30,100 0,70 0,30" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="30,0 70,0 100,30 100,70 70,100 30,100 0,70 0,30" fill="currentColor"/></g>' },
+    { id: 'chevron', nom: 'Chevron', w: 1.4, ratio: 0.6, etirable: true, vb: '0 0 100 100', svg: '<polygon points="0,0 60,0 100,50 60,100 0,100 40,50" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="0,0 60,0 100,50 60,100 0,100 40,50" fill="currentColor"/></g>' },
+    { id: 'amande', nom: 'Amande', w: 1.5, ratio: 0.6, etirable: true, vb: '0 0 100 100', svg: '<polygon points="0,50 5,42.2 10,34.5 15,27.3 20,20.6 25,14.6 30,9.5 35,5.4 40,2.4 45,0.6 50,0 55,0.6 60,2.4 65,5.4 70,9.5 75,14.6 80,20.6 85,27.3 90,34.5 95,42.2 100,50 95,57.8 90,65.5 85,72.7 80,79.4 75,85.4 70,90.5 65,94.6 60,97.6 55,99.4 50,100 45,99.4 40,97.6 35,94.6 30,90.5 25,85.4 20,79.4 15,72.7 10,65.5 5,57.8" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="0,50 5,42.2 10,34.5 15,27.3 20,20.6 25,14.6 30,9.5 35,5.4 40,2.4 45,0.6 50,0 55,0.6 60,2.4 65,5.4 70,9.5 75,14.6 80,20.6 85,27.3 90,34.5 95,42.2 100,50 95,57.8 90,65.5 85,72.7 80,79.4 75,85.4 70,90.5 65,94.6 60,97.6 55,99.4 50,100 45,99.4 40,97.6 35,94.6 30,90.5 25,85.4 20,79.4 15,72.7 10,65.5 5,57.8" fill="currentColor"/></g>' },
+    { id: 'goutte', nom: 'Goutte', w: 1, ratio: 1.47, etirable: true, vb: '0 0 100 100', svg: '<polygon points="50,0 92.9,48.5 96.7,53.8 99.1,59.5 100,65.4 99.4,71.3 97.3,77.1 93.7,82.5 88.9,87.4 82.8,91.7 75.8,95.1 67.9,97.7 59.5,99.4 50.9,100 42.2,99.6 33.7,98.1 25.8,95.7 18.5,92.4 12.3,88.3 7.1,83.5 3.3,78.2 0.9,72.5 0,66.6 0.6,60.7 2.7,54.9 6.3,49.5" fill="currentColor"/>', ico: '<g transform="translate(22 2) scale(.56)"><polygon points="50,0 92.9,48.5 96.7,53.8 99.1,59.5 100,65.4 99.4,71.3 97.3,77.1 93.7,82.5 88.9,87.4 82.8,91.7 75.8,95.1 67.9,97.7 59.5,99.4 50.9,100 42.2,99.6 33.7,98.1 25.8,95.7 18.5,92.4 12.3,88.3 7.1,83.5 3.3,78.2 0.9,72.5 0,66.6 0.6,60.7 2.7,54.9 6.3,49.5" fill="currentColor"/></g>' },
+    { id: 'demianneau', nom: 'Demi-anneau', w: 1.4, ratio: 0.5, etirable: true, vb: '0 0 100 50', svg: '<polygon points="0,50 0.8,41.3 3,32.9 6.7,25 11.7,17.9 17.9,11.7 25,6.7 32.9,3 41.3,0.8 50,0 58.7,0.8 67.1,3 75,6.7 82.1,11.7 88.3,17.9 93.3,25 97,32.9 99.2,41.3 100,50 80,50 79.5,44.8 78.2,39.7 76,35 73,30.7 69.3,27 65,24 60.3,21.8 55.2,20.5 50,20 44.8,20.5 39.7,21.8 35,24 30.7,27 27,30.7 24,35 21.8,39.7 20.5,44.8 20,50" fill="currentColor"/>', ico: '<g transform="translate(22 16) scale(.56)"><polygon points="0,50 0.8,41.3 3,32.9 6.7,25 11.7,17.9 17.9,11.7 25,6.7 32.9,3 41.3,0.8 50,0 58.7,0.8 67.1,3 75,6.7 82.1,11.7 88.3,17.9 93.3,25 97,32.9 99.2,41.3 100,50 80,50 79.5,44.8 78.2,39.7 76,35 73,30.7 69.3,27 65,24 60.3,21.8 55.2,20.5 50,20 44.8,20.5 39.7,21.8 35,24 30.7,27 27,30.7 24,35 21.8,39.7 20.5,44.8 20,50" fill="currentColor"/></g>' }
   ],
   ZONES: [
     { id: 'hg', nom: 'Coin en haut à gauche' }, { id: 'hd', nom: 'Coin en haut à droite' }, { id: 'nom', nom: 'Derrière le nom' }, { id: 'metier', nom: 'Autour du métier' },
@@ -55,10 +64,176 @@ var _FORMES_DECO = {
 
 function _formesDecoTrouver(liste, id) {
   for (var i = 0; i < liste.length; i++) { if (liste[i].id === id) { return liste[i]; } }
+  // Une composition est une forme comme les autres pour tout le reste du code : on la retrouve ici par son identifiant (elle n'est pas dans la liste des figures proposees une a une).
+  if (liste === _FORMES_DECO.FORMES) { var C = _FORMES_DECO.COMPOSITIONS || []; for (var j = 0; j < C.length; j++) { if (C[j].id === id) { return C[j]; } } }
   return liste[0];
 }
-function _formesDecoIdValide(liste, id) { for (var i = 0; i < liste.length; i++) { if (liste[i].id === id) { return true; } } return false; }
+function _formesDecoIdValide(liste, id) {
+  for (var i = 0; i < liste.length; i++) { if (liste[i].id === id) { return true; } }
+  if (liste === _FORMES_DECO.FORMES) { var C = _FORMES_DECO.COMPOSITIONS || []; for (var j = 0; j < C.length; j++) { if (C[j].id === id) { return true; } } }
+  return false;
+}
 function _formesDecoNombre(v, min, max, defaut) { var n = parseFloat(v); if (!isFinite(n)) { return defaut; } return Math.max(min, Math.min(max, n)); }
+
+// ---- COMPOSITIONS (Denis, 09/12/2026 ; maquette docs/MAQUETTE_COMPOSITIONS_DE_FORMES_V2_2026-12-09.html) ----
+// Une composition est un petit groupe de figures (2 a 5) dessine pour le coin BAS DROITE de la page. Pour tout le reste du code c'est UNE SEULE forme du catalogue : un dessin a plusieurs morceaux
+// (`svg`), qui se deplace, s'agrandit, s'etire, tourne, fonce et s'efface comme n'importe quelle figure ; l'effacer retire toute la composition. Les trois autres coins sont le meme dessin retourne
+// (miroir et demi-tour, voir _formesDecoCompoSurCoin). Chaque ligne : [identifiant, nom, [[figure, centre x, centre y (fractions de la page), largeur (fraction), niveau (0 leger, 1 moyen), rotation, retournee], ...]].
+// Une composition n'a pas de remplissage « vide » (elle decoupe le CV) : plein ou contour.
+var _FORMES_DECO_COMPOS_DONNEES = [
+    ['cercles', 'Trois cercles', [["rond",0.99,0.985,0.4,0,0,0],["rond",0.965,0.955,0.27,0,0,0],["rond",0.945,0.93,0.15,1,0,0]]],
+    ['anneaux', 'Anneaux emboîtés', [["anneau",0.99,0.98,0.46,0,0,0],["anneau",0.99,0.98,0.32,0,0,0],["anneau",0.99,0.98,0.18,1,0,0]]],
+    ['lames', 'Lames parallèles', [["lame",0.8,0.945,0.4,1,0,1],["lame",0.835,0.963,0.33,0,0,1],["lame",0.87,0.981,0.26,0,0,1]]],
+    ['bande', 'Bande et rond', [["bande",0.84,0.962,0.4,0,0,0],["rond",0.95,0.925,0.16,1,0,0]]],
+    ['points', 'Points et rond', [["rond",0.985,0.985,0.3,0,0,0],["points",0.835,0.955,0.26,1,0,0]]],
+    ['losanges', 'Losanges en escalier', [["losange",0.935,0.945,0.2,1,0,0],["losange",0.86,0.96,0.14,0,0,0],["losange",0.8,0.975,0.09,0,0,0]]],
+    ['demipilule', 'Demi-rond et pilule', [["demi",0.84,0.94,0.34,0,0,0],["pilule",0.95,0.89,0.3,1,-35,0]]],
+    ['hexagones', 'Hexagones groupés', [["hexagone",0.93,0.925,0.17,0,0,0],["hexagone",0.803,0.977,0.17,0,0,0],["hexagone",0.803,0.873,0.17,1,0,0]]],
+    ['arc', 'Cercles en arc', [["rond",0.93,0.93,0.22,1,0,0],["rond",0.8,0.955,0.17,0,0,0],["rond",0.7,0.972,0.12,0,0,0],["rond",0.63,0.985,0.08,0,0,0]]],
+    ['cible', 'Cible', [["rond",0.95,0.945,0.12,1,0,0],["anneau",0.95,0.945,0.26,0,0,0],["anneau",0.95,0.945,0.4,0,0,0]]],
+    ['triemb', 'Triangles emboîtés', [["triangle",0.79,0.852,0.42,0,180,0],["triangle",0.85,0.894,0.3,0,180,0],["triangle",0.91,0.936,0.18,1,180,0]]],
+    ['triond', 'Triangle et rond', [["triangle",0.82,0.87,0.36,0,180,0],["rond",0.9,0.93,0.14,1,0,0]]],
+    ['eventail', 'Éventail de bandes', [["bande",0.9,0.955,0.34,0,-20,0],["bande",0.9,0.955,0.34,0,0,0],["bande",0.9,0.955,0.34,0,20,0]]],
+    ['pilules', 'Pilules empilées', [["pilule",0.8,0.93,0.38,1,0,0],["pilule",0.84,0.955,0.3,0,0,0],["pilule",0.88,0.978,0.22,0,0,0]]],
+    ['ovales', 'Ovales croisés', [["ovale",0.9,0.94,0.36,0,30,0],["ovale",0.9,0.94,0.36,0,-30,0]]],
+    ['escalier', 'Rectangles en escalier', [["rectarrondi",0.93,0.97,0.14,1,0,0],["rectarrondi",0.84,0.945,0.14,0,0,0],["rectarrondi",0.75,0.92,0.14,0,0,0]]],
+    ['pointscoin', 'Points en coin', [["points",0.86,0.94,0.28,1,0,0],["points",0.94,0.9,0.2,0,0,0],["rond",0.78,0.985,0.08,1,0,0]]],
+    ['hachanneau', 'Hachures et anneau', [["hachures",0.86,0.95,0.3,0,0,0],["anneau",0.93,0.93,0.22,1,0,0]]],
+    ['demis', 'Demi-cercles au bord', [["demi",0.9,0.93,0.4,0,-90,0],["demi",0.935,0.93,0.26,0,-90,0],["demi",0.965,0.93,0.14,1,-90,0]]],
+    ['hexlames', 'Hexagone et lames', [["hexagone",0.92,0.93,0.2,1,0,0],["lame",0.8,0.975,0.4,0,0,1]]],
+    ['cascade', 'Cascade de ronds', [["rond",0.955,0.975,0.09,1,0,0],["rond",0.885,0.95,0.075,0,0,0],["rond",0.825,0.928,0.06,0,0,0],["rond",0.775,0.908,0.045,0,0,0],["rond",0.735,0.89,0.03,0,0,0]]],
+    ['vague', 'Vague de demi-ronds', [["demi",0.72,0.965,0.2,0,0,0],["demi",0.84,0.965,0.2,0,0,0],["demi",0.96,0.965,0.2,1,0,0]]],
+    ['losanglames', 'Losange et lames', [["losange",0.92,0.92,0.24,1,0,0],["lame",0.8,0.968,0.36,0,0,1],["lame",0.82,0.985,0.3,0,0,1]]],
+    ['grandrond', 'Grand rond et pilule', [["rond",1.0,1.0,0.5,0,0,0],["pilule",0.88,0.9,0.26,1,-45,0]]],
+    ['damier', 'Petit damier', [["rectarrondi",0.93,0.975,0.08,1,0,0],["rectarrondi",0.83,0.975,0.08,0,0,0],["rectarrondi",0.93,0.94,0.08,0,0,0],["rectarrondi",0.83,0.94,0.08,1,0,0]]],
+    ['trpoints', 'Triangle et points', [["triangle",0.85,0.89,0.3,0,180,0],["points",0.93,0.95,0.22,1,0,0]]],
+    ['entrelaces', 'Anneaux entrelacés', [["anneau",0.9,0.945,0.3,1,0,0],["anneau",0.8,0.945,0.3,1,0,0]]],
+    ['bandelos', 'Bande, losange, rond', [["bande",0.84,0.968,0.36,0,0,0],["losange",0.93,0.935,0.16,1,0,0],["rond",0.78,0.93,0.08,0,0,0]]],
+    ['hexligne', 'Hexagones en ligne', [["hexagone",0.72,0.975,0.12,0,0,0],["hexagone",0.835,0.975,0.12,1,0,0],["hexagone",0.95,0.975,0.12,0,0,0]]],
+    ['ronancpts', 'Rond, anneau et points', [["rond",0.93,0.935,0.2,1,0,0],["anneau",0.93,0.935,0.34,0,0,0],["points",0.78,0.97,0.2,0,0,0]]],
+    ['bulles', 'Bulles', [["rond",0.93,0.93,0.2,1,0,0],["rond",0.8,0.965,0.12,0,0,0],["rond",0.73,0.92,0.07,0,0,0],["rond",0.975,0.83,0.05,0,0,0]]],
+    ['tripilules', 'Pilules en diagonale', [["pilule",0.92,0.93,0.3,1,-45,0],["pilule",0.84,0.955,0.26,0,-45,0],["pilule",0.76,0.975,0.22,0,-45,0]]],
+    ['anneauxdec', 'Anneaux décalés', [["anneau",0.93,0.93,0.3,0,0,0],["anneau",0.83,0.97,0.2,1,0,0],["rond",0.96,0.84,0.08,1,0,0]]],
+    ['trioppose', 'Triangles opposés', [["triangle",0.88,0.9,0.3,0,180,0],["triangle",0.78,0.97,0.18,1,90,0]]],
+    ['demiconc', 'Demi-cercles concentriques', [["demi",0.9,0.965,0.36,0,0,0],["demi",0.9,0.965,0.22,1,0,0],["rond",0.9,0.885,0.06,0,0,0]]],
+    ['mosaique', 'Mosaïque', [["rectarrondi",0.95,0.97,0.1,0,0,0],["rectarrondi",0.85,0.97,0.16,1,0,0],["rectarrondi",0.93,0.92,0.07,1,0,0],["rectarrondi",0.78,0.915,0.1,0,0,0]]],
+    ['ovalesemp', 'Ovales empilés', [["ovale",0.88,0.95,0.4,0,0,0],["ovale",0.9,0.93,0.3,1,0,0],["ovale",0.92,0.91,0.2,0,0,0]]],
+    ['hexanneau', 'Hexagone et anneau', [["hexagone",0.92,0.93,0.24,0,0,0],["anneau",0.92,0.93,0.14,1,0,0]]],
+    ['hachpoints', 'Hachures, points et rond', [["hachures",0.84,0.945,0.28,0,0,0],["points",0.93,0.9,0.2,1,0,0],["rond",0.78,0.87,0.06,1,0,0]]],
+    ['croix', 'Bandes croisées', [["bande",0.9,0.94,0.34,0,45,0],["bande",0.9,0.94,0.34,0,-45,0],["rond",0.9,0.94,0.1,1,0,0]]],
+    ['grandanneau', 'Grand anneau', [["anneau",0.98,0.98,0.52,0,0,0],["rond",0.88,0.9,0.1,1,0,0]]],
+    ['pilulesetag', 'Pilules étagées', [["pilule",0.8,0.9,0.26,1,0,0],["pilule",0.86,0.935,0.34,0,0,0],["pilule",0.92,0.97,0.42,0,0,0]]],
+    ['losanneau', 'Losange et anneau', [["losange",0.92,0.92,0.26,0,0,0],["anneau",0.92,0.92,0.4,0,0,0]]],
+    ['frise', 'Petite frise', [["rond",0.95,0.955,0.1,1,0,0],["losange",0.86,0.96,0.12,0,0,0],["hexagone",0.78,0.93,0.12,0,0,0],["triangle",0.7,0.975,0.08,1,180,0]]],
+    ['quarts', 'Quarts de cercle', [["rond",1.0,1.0,0.56,0,0,0],["rond",1.0,1.0,0.36,1,0,0]]],
+    ['duodemis', 'Deux demi-cercles', [["demi",0.82,0.93,0.28,0,0,0],["demi",0.9,0.965,0.28,1,180,0]]],
+    ['chainelos', 'Chaîne de losanges', [["losange",0.9,0.95,0.14,1,0,0],["losange",0.81,0.95,0.14,0,0,0],["losange",0.72,0.95,0.14,1,0,0]]],
+    ['rondsligne', 'Ronds décroissants', [["rond",0.95,0.975,0.12,1,0,0],["rond",0.84,0.975,0.09,0,0,0],["rond",0.76,0.975,0.06,0,0,0],["rond",0.7,0.975,0.04,0,0,0]]],
+    ['tridos', 'Triangles en coin', [["triangle",0.9,0.93,0.26,0,180,0],["triangle",0.78,0.965,0.14,1,180,0]]],
+    ['hexpoints', 'Hexagone et points', [["hexagone",0.9,0.93,0.3,0,0,0],["points",0.9,0.93,0.18,1,0,0]]],
+    ['ruban', 'Deux rubans', [["bande",0.84,0.95,0.3,0,0,0],["bande",0.93,0.93,0.3,1,0,0]]],
+    ['rondscroises', 'Ronds qui se croisent', [["rond",0.88,0.93,0.26,0,0,0],["rond",0.94,0.95,0.26,0,0,0],["rond",0.8,0.97,0.1,1,0,0]]],
+    ['pilovale', 'Pilule et ovale', [["pilule",0.86,0.95,0.4,0,-20,0],["ovale",0.93,0.9,0.16,1,0,0]]],
+    ['anneaulames', 'Anneau et lame', [["anneau",0.93,0.92,0.26,0,0,0],["lame",0.8,0.965,0.36,0,0,1]]],
+    ['troislos', 'Trois losanges', [["losange",0.94,0.94,0.2,1,0,0],["losange",0.84,0.97,0.12,0,0,0],["losange",0.95,0.84,0.1,0,0,0]]],
+    ['demipoints', 'Demi-rond et points', [["demi",0.88,0.96,0.4,0,0,0],["points",0.8,0.88,0.18,1,0,0]]],
+    ['rectcroises', 'Rectangles croisés', [["rectarrondi",0.9,0.94,0.3,0,20,0],["rectarrondi",0.9,0.94,0.3,1,-20,0]]],
+    ['troisanneaux', 'Trois anneaux en ligne', [["anneau",0.7,0.97,0.12,0,0,0],["anneau",0.82,0.97,0.12,1,0,0],["anneau",0.94,0.97,0.12,0,0,0]]],
+    ['grandhexa', 'Grand hexagone', [["hexagone",0.97,0.97,0.4,0,0,0],["hexagone",0.88,0.88,0.16,1,0,0]]],
+    ['constellation', 'Constellation', [["rond",0.92,0.93,0.1,1,0,0],["rond",0.84,0.9,0.06,0,0,0],["rond",0.78,0.96,0.05,0,0,0],["rond",0.96,0.84,0.04,0,0,0],["rond",0.86,0.985,0.04,0,0,0]]]
+];
+function _formesDecoCorpsPiece(F, w, h, idPat) {
+  var r1 = function (v) { return Math.round(v * 100) / 100; };
+  if (F.svg && F.vb) { var vb = F.vb.split(' ').map(Number); return '<g transform="scale(' + r1(w / vb[2]) + ' ' + r1(h / vb[3]) + ')">' + F.svg + '</g>'; }
+  if (F.id === 'pilule') { return '<rect width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '" fill="currentColor"/>'; }
+  if (F.id === 'rectarrondi') { return '<rect width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(w * 0.14) + '" ry="' + r1(h * 0.14) + '" fill="currentColor"/>'; }
+  if (F.id === 'points') { return '<defs><pattern id="' + idPat + '" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="2.6" fill="currentColor"/></pattern></defs><rect width="' + r1(w) + '" height="' + r1(h) + '" fill="url(#' + idPat + ')"/>'; }
+  if (F.id === 'hachures') { return '<defs><pattern id="' + idPat + '" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="13" fill="currentColor"/></pattern></defs><rect width="' + r1(w) + '" height="' + r1(h) + '" fill="url(#' + idPat + ')"/>'; }
+  return '<rect width="' + r1(w) + '" height="' + r1(h) + '" fill="currentColor"/>';
+}
+function _formesDecoConstruireCompo(d) {
+  var L = _FORMES_DECO.PAGE_L, H = _FORMES_DECO.PAGE_H, r1 = function (v) { return Math.round(v * 100) / 100; }, r1000 = function (v) { return Math.round(v * 1000) / 1000; };
+  var morceaux = d[2].map(function (p, i) {
+    var F = _formesDecoTrouver(_FORMES_DECO.FORMES, p[0]), w = p[3] * L, h = _formesDecoHauteurDe(F, Math.round(w)), rot = p[5] || 0, rad = rot * Math.PI / 180;
+    var bw = Math.abs(w * Math.cos(rad)) + Math.abs(h * Math.sin(rad)), bh = Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad)), cx = p[1] * L, cy = p[2] * H;
+    return { F: F, w: w, h: h, rot: rot, flip: !!p[6], niv: p[4], cx: cx, cy: cy, x0: cx - bw / 2, y0: cy - bh / 2, x1: cx + bw / 2, y1: cy + bh / 2, idPat: 'cp' + d[0] + i };
+  });
+  var x0 = Math.min.apply(null, morceaux.map(function (m) { return m.x0; })), y0 = Math.min.apply(null, morceaux.map(function (m) { return m.y0; }));
+  var x1 = Math.max.apply(null, morceaux.map(function (m) { return m.x1; })), y1 = Math.max.apply(null, morceaux.map(function (m) { return m.y1; }));
+  var W = x1 - x0, Hb = y1 - y0;
+  var pieces = morceaux.map(function (m) {
+    return { niv: m.niv, tr: 'translate(' + r1(m.cx - x0) + ' ' + r1(m.cy - y0) + ') rotate(' + m.rot + ')' + (m.flip ? ' scale(-1 1)' : '') + ' translate(' + r1(-m.w / 2) + ' ' + r1(-m.h / 2) + ')', corps: _formesDecoCorpsPiece(m.F, m.w, m.h, m.idPat) };
+  });
+  return {
+    id: 'c_' + d[0], nom: d[1], compo: true, w: 1, ratio: Hb / W, etirable: true, sansVide: true, vb: '0 0 ' + r1(W) + ' ' + r1(Hb),
+    svg: pieces.map(function (q) { return '<g transform="' + q.tr + '">' + q.corps + '</g>'; }).join(''),   // dessin plein (contour, masques d'impression)
+    ico: '<g opacity="0.7" transform="translate(' + r1(50 - W * Math.min(96 / W, 56 / Hb) / 2) + ' ' + r1(30 - Hb * Math.min(96 / W, 56 / Hb) / 2) + ') scale(' + r1000(Math.min(96 / W, 56 / Hb)) + ')">' + pieces.map(function (q) { return '<g transform="' + q.tr + '">' + q.corps + '</g>'; }).join('') + '</g>',
+    pieces: pieces, fw0: W / L, mr: 1 - x1 / L, mb: 1 - y1 / H   // marges au bord droit et au bord bas de la page (peuvent etre negatives : la composition deborde)
+  };
+}
+// Le dessin d'une composition avec la transparence de la forme (`op` : 0,28 ou 0,46) ; les morceaux « moyens » sont plus fonces que les « legers ».
+function _formesDecoSvgCompo(F, op) {
+  return F.pieces.map(function (q) { return '<g opacity="' + Math.round(Math.min(1, op * (q.niv ? 1.65 : 1)) * 1000) / 1000 + '" transform="' + q.tr + '">' + q.corps + '</g>'; }).join('');
+}
+_FORMES_DECO.COMPOSITIONS = [];
+_FORMES_DECO_COMPOS_DONNEES.forEach(function (d) { _FORMES_DECO.COMPOSITIONS.push(_formesDecoConstruireCompo(d)); });
+// Une composition posee dans un coin (hg, hd, bg, bd) : bas droite = le dessin tel quel ; bas gauche = retourne ; haut droite = demi-tour retourne (miroir vertical) ; haut gauche = demi-tour.
+// Rend une forme « libre » de la liste (couleur du CV, plein, legere) ; `ctx` : { pageL, pageH }.
+function _formesDecoCompoSurCoin(id, coin, ctx) {
+  var C = _formesDecoTrouver(_FORMES_DECO.FORMES, id); if (!C || !C.compo) { return null; }
+  ctx = ctx || {};
+  var pageL = ctx.pageL || _FORMES_DECO.PAGE_L, pageH = ctx.pageH || _FORMES_DECO.PAGE_H, k = pageL / _FORMES_DECO.PAGE_L;
+  var fw = C.fw0, hF = fw * pageL * C.ratio / pageH, droite = (coin === 'hd' || coin === 'bd'), bas = (coin === 'bd' || coin === 'bg');
+  var f = { forme: C.id, zone: 'libre', taille: 'perso', fw: Math.round(fw * 1000) / 1000, transp: 'leger', couleur: 'cv', teinte: '#9db8d9', style: 'plein', flip: false, fx: 0, fy: 0 };
+  f.fx = Math.round((droite ? 1 - fw - C.mr : C.mr) * 1000) / 1000;
+  f.fy = Math.round((bas ? 1 - hF - C.mb : C.mb) * 1000) / 1000;
+  if (!bas) { f.rot = 180; }
+  if (coin === 'bg' || coin === 'hd') { f.flip = true; }
+  return f;
+}
+// La boite d'une composition posee (px de la page), pour savoir ce qu'elle recouvre. Une composition en demi-tour garde la meme boite.
+function _formesDecoBoiteCompo(f, ctx) {
+  var g = _formesDecoGeometrie(f, ctx || {}), pageL = (ctx && ctx.pageL) || _FORMES_DECO.PAGE_L, pageH = (ctx && ctx.pageH) || _FORMES_DECO.PAGE_H;
+  return { x: (f.fx || 0) * pageL, y: (f.fy || 0) * pageH, w: g.w, h: g.h };
+}
+// Les quatre coins : lesquels portent du texte (`interdits`, liste de { x, y, w, h })
+function _formesDecoCoinsLibres(id, ctx) {
+  var interdits = (ctx && Array.isArray(ctx.interdits)) ? ctx.interdits : [], sortie = {};
+  ['hg', 'hd', 'bg', 'bd'].forEach(function (coin) {
+    var f = _formesDecoCompoSurCoin(id, coin, ctx); if (!f) { sortie[coin] = false; return; }
+    var b = _formesDecoBoiteCompo(f, ctx), libre = true;
+    interdits.forEach(function (z) { if (z && z.w > 0 && z.h > 0 && b.x < z.x + z.w + 6 && b.x + b.w + 6 > z.x && b.y < z.y + z.h + 6 && b.y + b.h + 6 > z.y) { libre = false; } });
+    sortie[coin] = libre;
+  });
+  return sortie;
+}
+// Une composition au hasard, dans un coin qui ne couvre aucun texte (rien si aucun coin n'est libre). `rnd` remplacable par un essai.
+function _formesDecoCompositionAuHasard(ctx, rnd) {
+  rnd = rnd || Math.random;
+  var paires = [];
+  _FORMES_DECO.COMPOSITIONS.forEach(function (C) { var libres = _formesDecoCoinsLibres(C.id, ctx); ['hg', 'hd', 'bg', 'bd'].forEach(function (c) { if (libres[c]) { paires.push([C.id, c]); } }); });
+  if (!paires.length) { return []; }
+  var p = paires[Math.floor(rnd() * paires.length) % paires.length], f = _formesDecoCompoSurCoin(p[0], p[1], ctx), r = rnd();
+  if (r < 0.4) { f.couleur = 'cv'; } else if (r < 0.55) { f.couleur = 'gris'; } else { f.couleur = 'claire'; f.teinte = _FORMES_DECO.TEINTES[Math.floor(rnd() * _FORMES_DECO.TEINTES.length) % _FORMES_DECO.TEINTES.length]; }
+  if (rnd() < 0.15) { f.style = 'contour'; }
+  return _formesDecoNormaliser([f]);
+}
+// Le mode d'une liste de formes : 'aucune' (liste vide), 'compo' (une composition en fait partie), sinon 'figures'.
+function _formesDecoMode(liste) {
+  if (!Array.isArray(liste) || !liste.length) { return 'aucune'; }
+  for (var i = 0; i < liste.length; i++) { if (liste[i] && _formesDecoTrouver(_FORMES_DECO.FORMES, liste[i].forme).compo) { return 'compo'; } }
+  return 'figures';
+}
+// Le tirage du de « Style rapide » : parfois aucune forme, le plus souvent des figures (2 a 4), parfois une composition.
+function _formesDecoTirage(ctx, rnd) {
+  rnd = rnd || Math.random;
+  var r = rnd();
+  if (r < 0.10) { return []; }
+  if (r < 0.62) { return _formesDecoAuHasard(ctx, rnd); }
+  var c = _formesDecoCompositionAuHasard(ctx, rnd);
+  return c.length ? c : _formesDecoAuHasard(ctx, rnd);
+}
+
 
 // Une forme par defaut (la premiere que la personne ajoute).
 function _formesDecoParDefaut() { return { forme: 'rond', zone: 'hd', taille: 'M', transp: 'leger', couleur: 'cv', teinte: '#9db8d9', flip: false, style: 'plein' }; }
@@ -99,6 +274,7 @@ function _formesDecoNormaliser(liste) {
     if (isFinite(rot)) { rot = ((rot + 180) % 360 + 360) % 360 - 180; if (rot) { n.rot = rot; } }
     // Un motif (points, hachures) n'a pas de contour : il reste plein.
     if (n.style === 'contour' && _formesDecoTrouver(_FORMES_DECO.FORMES, forme).sansContour) { n.style = 'plein'; }
+    if (n.style === 'vide' && _formesDecoTrouver(_FORMES_DECO.FORMES, forme).sansVide) { n.style = 'plein'; }   // une composition ne se decoupe pas dans le CV : plein ou contour
     if (n.zone === 'libre') { n.fx = _formesDecoNombre(f.fx, -1, 1.2, 0.3); n.fy = _formesDecoNombre(f.fy, -1, 1.2, 0.2); }
     if (n.taille === 'perso' || n.zone === 'libre') { n.fw = _formesDecoNombre(f.fw, 0.05, 1.3, 0.3); }
     if (n.zone === 'libre' && n.taille !== 'perso') { n.taille = 'perso'; }
@@ -156,11 +332,11 @@ function _formesDecoAuHasard(ctx, rnd) {
   var interdits = (Array.isArray(ctx.interdits) ? ctx.interdits : []).filter(function (b) { return b && b.w > 0 && b.h > 0; });
   var tire = function (t) { return t[Math.floor(rnd() * t.length) % t.length]; };
   var inter = function (a, b, m) { return a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y; };
-  var nombre = 1 + Math.floor(rnd() * 2), pris = [], sortie = [], essai;
+  var nombre = 2 + Math.floor(rnd() * 3), pris = [], sortie = [], essai;   // 2 a 4 figures (Denis, 09/12/2026 : plus de variete)
   for (var i = 0; i < nombre; i++) {
-    for (essai = 0; essai < 60; essai++) {
+    for (essai = 0; essai < 90; essai++) {
       var F = tire(_FORMES_DECO.FORMES);
-      var fw = 0.11 + rnd() * 0.25;
+      var fw = 0.10 + rnd() * (nombre > 2 ? 0.20 : 0.26);
       var rot = tire([0, 0, 0, 45, 90, 135, -45, -90]);
       var f = { forme: F.id, zone: 'libre', taille: 'perso', fw: Math.round(fw * 1000) / 1000, rot: rot, fx: 0, fy: 0 };
       var g = _formesDecoGeometrie(f, { pageL: pageL, pageH: pageH });
@@ -193,6 +369,7 @@ function _formesDecoRendu(f, F, ctx) {
   if (f.style === 'vide') { return { couleur: 'transparent', opacite: 1, blend: '', svg: '', css: '' }; }
   // contour : la boite reste TRANSPARENTE (c'est elle qu'on touche) ; le trait est dessine par la fenetre masquee posee dessous (_formesDecoPoserContours).
   if (f.style === 'contour') { return { couleur: 'transparent', opacite: 1, blend: '', svg: '', css: '' }; }
+  if (F.compo) { return { couleur: _formesDecoCouleurCss(f), opacite: 1, blend: 'mix-blend-mode:multiply;', svg: _formesDecoSvgCompo(F, P.op), css: '' }; }   // chaque morceau a sa propre transparence
   return { couleur: _formesDecoCouleurCss(f), opacite: P.op, blend: 'mix-blend-mode:multiply;', svg: F.svg, css: F.css || '' };
 }
 function _formesDecoCouleurCss(f) {
@@ -300,6 +477,13 @@ function _formesDecoMasqueSvg(F, f, boite, pageL, pageH, miroir) {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + pageL + '" height="' + pageH + '" viewBox="0 0 ' + pageL + ' ' + pageH + '"><g transform="' + tr + '">' + corps + '</g></svg>';
 }
 // La copie du CV (sans le calque, le cadre de reglage et les reperes), une seule fois par page : identifiants et attributs data-* retires pour qu'aucune fonction du CV ne la prenne pour le vrai CV.
+// Les pages A4 REELLES d'un document de CV. Les formes « vides » et « contour » portent chacune des COPIES de la page (classe .vide-copie, voir plus bas), qui ont aussi la classe .page-a4 :
+// les compter donnait « le CV occupe environ 3 pages » et « votre CV depasse la page » sur un CV presque vide des qu'une forme vide etait posee (retour de Denis, 09/12/2026).
+// Toute lecture du nombre de pages passe par ici ; une seule definition.
+function _cvPagesA4(doc) {
+  var toutes = doc ? doc.querySelectorAll('.page-a4') : [];
+  return Array.prototype.filter.call(toutes, function (p) { return !(p.closest && p.closest('.vide-copie')); });
+}
 function _formesDecoCopieHtml(pageEl) {
   if (pageEl.__copieVide) { return pageEl.__copieVide; }
   var racine = pageEl.cloneNode(false);
@@ -502,14 +686,25 @@ function _formesDecoGeste(pageEl, i, rappels, mode, e) {
       var r = pageEl.getBoundingClientRect(), cx = dep.fx * c.pageL + dep.w / 2, cy = dep.fy * c.pageH + dep.h / 2;
       var a = Math.round(Math.atan2((ev.clientY - r.top) / k - cy, (ev.clientX - r.left) / k - cx) * 180 / Math.PI + 90), p45 = Math.round(a / 45) * 45;
       cur.rot = (Math.abs(a - p45) <= 5) ? p45 : a;
+    } else if (mode === 'etirer') {
+      // Etirer (poignee du bas a gauche) : le coin haut-DROIT reste en place ; le pointeur tire la largeur (vers la gauche) et la hauteur (vers le bas). Un rond devient un ovale au premier mouvement.
+      var th2 = dep.rot * Math.PI / 180, co2 = Math.cos(th2), si2 = Math.sin(th2);
+      var lx2 = dxp * co2 + dyp * si2, ly2 = -dxp * si2 + dyp * co2;
+      if (cur.forme === 'rond') { cur.forme = 'ovale'; cur.fr = 1; }
+      var w2 = Math.max(18, dep.w - lx2), h2 = Math.max(8, dep.h + ly2);
+      cur.fw = w2 / c.pageL; cur.fr = h2 / Math.max(1, w2);
+      var c0x2 = dep.fx * c.pageL + dep.w / 2, c0y2 = dep.fy * c.pageH + dep.h / 2;
+      var trx = c0x2 + (dep.w / 2) * co2 + (dep.h / 2) * si2, try2 = c0y2 + (dep.w / 2) * si2 - (dep.h / 2) * co2;
+      var c1x2 = trx - (w2 / 2) * co2 - (h2 / 2) * si2, c1y2 = try2 - (w2 / 2) * si2 + (h2 / 2) * co2;
+      cur.fx = (c1x2 - w2 / 2) / c.pageL; cur.fy = (c1y2 - h2 / 2) / c.pageH;
     } else {
       // Taille : le coin haut-gauche (tel qu'on le voit, meme si la forme est tournee) reste en place ; le pointeur est lu dans le repere de la forme.
       var th = dep.rot * Math.PI / 180, co = Math.cos(th), si = Math.sin(th);
       var lx = dxp * co + dyp * si, ly = -dxp * si + dyp * co;
       var F = _formesDecoTrouver(_FORMES_DECO.FORMES, cur.forme), w = Math.max(18, dep.w + lx);
-      // une forme etirable se deforme : le coin tire la largeur ET la hauteur ; les autres gardent leurs proportions
+      // Denis, 09/12/2026 : le coin du bas a droite AGRANDIT ou RETRECIT toujours en gardant les proportions ; deformer se fait avec la poignee du bas a gauche (« etirer »).
+      var ech = ((dep.w + lx) / Math.max(1, dep.w) + (dep.h + ly) / Math.max(1, dep.h)) / 2; w = Math.max(18, dep.w * Math.max(0.1, ech));
       cur.fw = w / c.pageL;
-      if (F.etirable) { cur.fr = Math.max(8, dep.h + ly) / Math.max(1, w); }
       var h = _formesDecoHauteurDe(F, Math.round(w), F.etirable ? cur.fr : undefined);
       var c0x = dep.fx * c.pageL + dep.w / 2, c0y = dep.fy * c.pageH + dep.h / 2;
       var tlx = c0x - (dep.w / 2) * co + (dep.h / 2) * si, tly = c0y - (dep.w / 2) * si - (dep.h / 2) * co;
@@ -549,9 +744,13 @@ function _formesDecoPoserCadre(pageEl, liste, i, rappels) {
     }
     cadre = doc.createElement('div'); cadre.className = 'forme-deco-edition'; cadre.tabIndex = 0; cadre.setAttribute('role', 'group');
     cadre.setAttribute('aria-label', 'Forme sélectionnée : flèches pour la déplacer, plus et moins pour la grandir ou la réduire, Échap pour la désélectionner');
-    cadre.innerHTML = '<span class="poignee-forme" aria-hidden="true"></span><span class="pivot-forme" aria-hidden="true" title="Faire pivoter la forme"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block"><path d="M18 12a6 6 0 1 1-2-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M18.6 4.6v4.4h-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    cadre.innerHTML = '<span class="poignee-forme" aria-hidden="true"></span><span class="pivot-forme" aria-hidden="true" title="Faire pivoter la forme"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block"><path d="M18 12a6 6 0 1 1-2-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M18.6 4.6v4.4h-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="etirer-forme" role="button" aria-label="Étirer la forme" title="Étirer la forme"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block"><path d="M4 12h16M7.5 8.5L4 12l3.5 3.5M16.5 8.5L20 12l-3.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="foncer-forme" role="button" aria-label="Foncer ou éclaircir cette forme" title="Foncer ou éclaircir cette forme"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="#fff"/></svg></span><span class="poubelle-forme" role="button" aria-label="Effacer cette forme" title="Effacer cette forme"><svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.7 7l.9 12.2h8.8l.9-12.2M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="remplir-forme" role="button"></span>';
     cadre.style.cssText = 'position:absolute;z-index:9;cursor:move;touch-action:none;box-sizing:border-box;';
-    var poignee = cadre.firstChild, pivot = cadre.childNodes[1];
+    var poignee = cadre.firstChild, pivot = cadre.childNodes[1], poubelle = cadre.childNodes[4], foncer = cadre.childNodes[3], etirer = cadre.childNodes[2], remplir = cadre.childNodes[5];
+    remplir.style.cssText = 'position:absolute;background:#1e4f8a;border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.4);touch-action:none;box-sizing:border-box;padding:3px;';
+    etirer.style.cssText = 'position:absolute;background:#1e4f8a;border:2px solid #fff;border-radius:50%;cursor:ns-resize;box-shadow:0 1px 3px rgba(0,0,0,.4);touch-action:none;box-sizing:border-box;padding:3px;';
+    foncer.style.cssText = 'position:absolute;left:50%;background:#1e4f8a;border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.4);touch-action:none;box-sizing:border-box;padding:3px;';
+    poubelle.style.cssText = 'position:absolute;left:50%;background:#a4262c;border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.4);touch-action:none;box-sizing:border-box;padding:3px;';
     pivot.style.cssText = 'position:absolute;left:50%;background:#1e4f8a;border:2px solid #fff;border-radius:50%;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.4);touch-action:none;box-sizing:border-box;padding:3px;';
     poignee.style.cssText = 'position:absolute;background:#1e4f8a;border:2px solid #fff;border-radius:50%;cursor:nwse-resize;box-shadow:0 1px 3px rgba(0,0,0,.4);touch-action:none;';
     var appliquer = function (fn) {
@@ -561,18 +760,42 @@ function _formesDecoPoserCadre(pageEl, liste, i, rappels) {
       fn(cur, c); _formesDecoLimiter(cur, c);
       rappels.changer(l);
     };
+    // La poubelle (Denis, 09/12/2026) : efface la forme touchee, comme « Retirer cette forme » du panneau (une etape d'annulation, la selection se ferme).
+    var effacer = function () {
+      var idx = parseInt(cadre.getAttribute('data-idx'), 10), l = _formesDecoNormaliser(rappels.lire());
+      if (!l[idx]) { return; }
+      if (rappels.debutGeste) { rappels.debutGeste(); }
+      l.splice(idx, 1); rappels.changer(l);
+      if (rappels.deselectionner) { rappels.deselectionner(); }
+      if (rappels.valider) { rappels.valider(); }
+    };
+    // « Foncer » (Denis, 09/12/2026) : la forme passe de legere a moyenne, puis revient ; c'est ce qui donne l'effet de couches quand des formes se recouvrent.
+    foncer.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      appliquer(function (cur) { cur.transp = (cur.transp === 'moyen') ? 'leger' : 'moyen'; });
+      if (rappels.valider) { rappels.valider(); }
+    });
+    poubelle.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); effacer(); });
+    // « Plein / Contour » (Denis, 09/12/2026) : un reglage de CHAQUE forme, toujours sous la main quand on la touche ; la forme passe de pleine a contour, et reciproquement.
+    remplir.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      appliquer(function (cur) { cur.style = (cur.style === 'contour') ? 'plein' : 'contour'; });
+      if (rappels.valider) { rappels.valider(); }
+    });
     cadre.addEventListener('pointerdown', function (e) {
       e.preventDefault(); e.stopPropagation();
-      _formesDecoGeste(pageEl, parseInt(cadre.getAttribute('data-idx'), 10), rappels, (e.target === poignee) ? 'taille' : ((e.target === pivot || (pivot.contains && pivot.contains(e.target))) ? 'pivoter' : 'deplacer'), e);
+      if (e.target === poubelle || (poubelle.contains && poubelle.contains(e.target)) || e.target === foncer || (foncer.contains && foncer.contains(e.target)) || e.target === remplir || (remplir.contains && remplir.contains(e.target))) { return; }
+      _formesDecoGeste(pageEl, parseInt(cadre.getAttribute('data-idx'), 10), rappels, (e.target === poignee) ? 'taille' : ((e.target === etirer || (etirer.contains && etirer.contains(e.target))) ? 'etirer' : ((e.target === pivot || (pivot.contains && pivot.contains(e.target))) ? 'pivoter' : 'deplacer')), e);
     });
     cadre.addEventListener('keydown', function (e) {
       var pas = e.shiftKey ? 20 : 5, ok = true;
       if (e.key === 'Escape') { e.preventDefault(); if (rappels.deselectionner) { rappels.deselectionner(); } return; }
+      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); effacer(); return; }
       appliquer(function (cur, c) {
         if (e.key === 'ArrowLeft') { cur.fx -= pas / c.pageL; } else if (e.key === 'ArrowRight') { cur.fx += pas / c.pageL; }
         else if (e.key === 'ArrowUp') { cur.fy -= pas / c.pageH; } else if (e.key === 'ArrowDown') { cur.fy += pas / c.pageH; }
         else if (e.key === '+' || e.key === '=') { cur.fw += pas * 2 / c.pageL; } else if (e.key === '-') { cur.fw -= pas * 2 / c.pageL; }
-        else if (e.key === 'r' || e.key === 'R') { cur.rot = (cur.rot || 0) + (e.shiftKey ? -15 : 15); }
+        else if ((e.key === 'r' || e.key === 'R') && cur.forme !== 'rond' && cur.forme !== 'anneau') { cur.rot = (cur.rot || 0) + (e.shiftKey ? -15 : 15); }
         else { ok = false; }
       });
       if (ok) { e.preventDefault(); if (rappels.valider) { rappels.valider(); } }
@@ -583,11 +806,39 @@ function _formesDecoPoserCadre(pageEl, liste, i, rappels) {
   cadre.style.border = trait + 'px solid #1e4f8a';
   var pg = cadre.querySelector('.poignee-forme');
   var pv = cadre.querySelector('.pivot-forme');
+  var rotInv = f.rot ? 'rotate(' + (-f.rot) + 'deg)' : '';   // les icones restent DEBOUT quand la forme tourne (Denis, 09/12/2026)
+  var et = cadre.querySelector('.etirer-forme');
+  et.style.width = gros + 'px'; et.style.height = gros + 'px'; et.style.left = Math.round(-gros / 2 - trait) + 'px'; et.style.bottom = Math.round(-gros / 2 - trait) + 'px'; et.style.transform = rotInv;
+  et.style.display = (f.forme === 'rond' || _formesDecoTrouver(_FORMES_DECO.FORMES, f.forme).etirable) ? '' : 'none';
+  var fo = cadre.querySelector('.foncer-forme');
+  fo.style.transform = rotInv; cadre.querySelector('.poubelle-forme').style.transform = rotInv; cadre.querySelector('.poignee-forme').style.transform = rotInv;
+  fo.style.width = gros + 'px'; fo.style.height = gros + 'px'; fo.style.left = Math.round(-gros / 2 - trait) + 'px'; fo.style.marginLeft = '0'; fo.style.top = Math.round(-gros / 2 - trait) + 'px'; fo.style.display = (f.style === 'plein') ? '' : 'none';
+  var re = cadre.querySelector('.remplir-forme'), Fr = _formesDecoTrouver(_FORMES_DECO.FORMES, f.forme), enContour = f.style === 'contour';
+  // l'icone montre ce que le bouton va FAIRE : forme pleine -> carre vide (passer en contour) ; forme en contour -> carre plein (la remplir)
+  re.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block">' + (enContour ? '<rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="#fff"/>' : '<rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/>') + '</svg>';
+  re.setAttribute('aria-label', enContour ? 'Remplir cette forme' : 'Passer cette forme en contour'); re.title = enContour ? 'Remplir cette forme' : 'Passer cette forme en contour';
+  re.style.transform = rotInv; re.style.width = gros + 'px'; re.style.height = gros + 'px'; re.style.display = Fr.sansContour ? 'none' : '';
+  var pb = cadre.querySelector('.poubelle-forme');
+  pb.style.width = gros + 'px'; pb.style.height = gros + 'px'; pb.style.left = 'auto'; pb.style.right = Math.round(-gros / 2 - trait) + 'px'; pb.style.marginLeft = '0'; pb.style.top = Math.round(-gros / 2 - trait) + 'px';
+  pv.style.display = (f.forme === 'rond' || f.forme === 'anneau') ? 'none' : ''; pv.style.transform = rotInv;
   pv.style.width = gros + 'px'; pv.style.height = gros + 'px'; pv.style.marginLeft = Math.round(-gros / 2) + 'px'; pv.style.top = Math.round(-gros * 1.8 - trait) + 'px';
   cadre.style.transform = g.rot ? 'rotate(' + g.rot + 'deg)' : '';
   pg.style.width = gros + 'px'; pg.style.height = gros + 'px'; pg.style.right = Math.round(-gros / 2 - trait) + 'px'; pg.style.bottom = Math.round(-gros / 2 - trait) + 'px';
   cadre.style.left = Math.round((f.fx || 0) * ctx.pageL) + 'px'; cadre.style.top = Math.round((f.fy || 0) * ctx.pageH) + 'px';
   cadre.style.width = Math.max(18, g.w) + 'px'; cadre.style.height = Math.max(18, g.h) + 'px';
+  // Une forme ou une composition collee au bord de la page : les outils des coins sortiraient de la page (donc coupes, impossibles a toucher). On les ramene A L'INTERIEUR de la page, en gardant
+  // leur coin d'origine autant que possible (calcul dans le repere de la page, la forme etant tournee). Denis, 09/12/2026.
+  var fw2 = Math.max(18, g.w), fh2 = Math.max(18, g.h), cx2 = (f.fx || 0) * ctx.pageL + fw2 / 2, cy2 = (f.fy || 0) * ctx.pageH + fh2 / 2;
+  var ra = (g.rot || 0) * Math.PI / 180, cosr = Math.cos(ra), sinr = Math.sin(ra), rayon = gros / 2 + trait + 2;
+  var ramener = function (el, lx, ly) {
+    if (!el || el.style.display === 'none') { return; }
+    var vx = lx - fw2 / 2, vy = ly - fh2 / 2, px = cx2 + vx * cosr - vy * sinr, py = cy2 + vx * sinr + vy * cosr, dx = 0, dy = 0;
+    if (px < rayon) { dx = rayon - px; } else if (px > ctx.pageL - rayon) { dx = ctx.pageL - rayon - px; }
+    if (py < rayon) { dy = rayon - py; } else if (py > ctx.pageH - rayon) { dy = ctx.pageH - rayon - py; }
+    el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.marginLeft = '0';
+    el.style.left = Math.round(lx + (dx * cosr + dy * sinr) - gros / 2 - trait) + 'px'; el.style.top = Math.round(ly + (-dx * sinr + dy * cosr) - gros / 2 - trait) + 'px';
+  };
+  ramener(fo, 0, 0); ramener(pb, fw2, 0); ramener(et, 0, fh2); ramener(re, 0, fh2 / 2); ramener(pg, fw2, fh2); ramener(pv, fw2 / 2, -gros * 1.8 + gros / 2);
 }
 // Rend les formes du CV du panneau TOUCHABLES (uniquement ici : ni la miniature, ni le grand apercu, ni l'impression ne les rendent interactives, pour ne jamais gener la modification du texte ou le
 // deplacement des rubriques) : toucher une forme la selectionne (elle passe en placement libre sans bouger) et la deplace ; toucher le CV ailleurs la deselectionne, sans bloquer ce que le clic fait deja.
@@ -615,7 +866,8 @@ function _formesDecoActiver(pageEl, rappels) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    _FORMES_DECO: _FORMES_DECO, _formesDecoParDefaut: _formesDecoParDefaut, _formesDecoSuivante: _formesDecoSuivante, _formesDecoAuHasard: _formesDecoAuHasard, _formesDecoNormaliser: _formesDecoNormaliser,
+    _cvPagesA4: _cvPagesA4, _FORMES_DECO: _FORMES_DECO, _formesDecoParDefaut: _formesDecoParDefaut, _formesDecoSuivante: _formesDecoSuivante, _formesDecoAuHasard: _formesDecoAuHasard, _formesDecoNormaliser: _formesDecoNormaliser,
+    _formesDecoCompoSurCoin: _formesDecoCompoSurCoin, _formesDecoBoiteCompo: _formesDecoBoiteCompo, _formesDecoCoinsLibres: _formesDecoCoinsLibres, _formesDecoCompositionAuHasard: _formesDecoCompositionAuHasard, _formesDecoMode: _formesDecoMode, _formesDecoTirage: _formesDecoTirage, _formesDecoTrouver: _formesDecoTrouver,
     _formesDecoAnneauxLocaux: _formesDecoAnneauxLocaux, _formesDecoAnneauxPage: _formesDecoAnneauxPage, _formesDecoCheminAnneaux: _formesDecoCheminAnneaux,
     _formesDecoGeometrie: _formesDecoGeometrie, _formesDecoHtml: _formesDecoHtml, _formesDecoCouleurCss: _formesDecoCouleurCss, _formesDecoLimiter: _formesDecoLimiter, _formesDecoRendu: _formesDecoRendu, _formesDecoMasqueSvg: _formesDecoMasqueSvg, _formesDecoMasqueContour: _formesDecoMasqueContour
   };

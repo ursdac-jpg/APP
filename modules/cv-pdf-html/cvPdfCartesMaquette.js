@@ -2144,6 +2144,8 @@ function _mepMajAvisMissionsFormation() {
   var dispo = window._mepMissionsFormationDispo || { certifs: 0, formations: 0, affichees: true };
   var zone = document.getElementById('mepAvisMissionsFormation');
   if (dispo.affichees || (!dispo.certifs && !dispo.formations)) { if (zone) { zone.parentNode.removeChild(zone); } return; }
+  // Mode simple : ce message n'y a pas sa place (decision de Denis, 09/12/2026 : les missions des formations valent trop peu pour la majorite des personnes) ; la case reste dans « Plus d'options », carte Formations.
+  if (typeof _mepModeSimple === 'function' && _mepModeSimple()) { if (zone) { zone.parentNode.removeChild(zone); } return; }
   var quoi = (dispo.certifs && dispo.formations) ? 'de vos certifications et de vos formations' : (dispo.certifs ? 'de vos certifications' : 'de vos formations');
   if (!zone) {
     zone = document.createElement('div');

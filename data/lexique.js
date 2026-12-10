@@ -4880,10 +4880,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['examen civique naturalisation', 'questionnaire valeurs de la republique', 'test civique quarante questions'],
     corps: "L'examen civique est un questionnaire en français, obligatoire depuis une date récente, sur les valeurs, les institutions, l'histoire et le fonctionnement de la société françaises. Il est exigé pour la naturalisation par décret et pour certaines cartes de séjour de longue durée, avec des dispenses (personnes réfugiées, personnes âgées installées depuis longtemps, handicap empêchant l'évaluation).",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-10',
       source: { nom: 'Service-public.gouv.fr (fiche F39530)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39530' },
       lignes: [
-        { libelle: "Obligation de l'examen civique", valeur: 'depuis le 1er janvier 2026', categorie: 'date', peutChanger: true }
+        { libelle: "Obligation de l'examen civique", valeur: 'depuis le 1er janvier 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Timbre fiscal de la demande', valeur: '255 €', categorie: 'montant', peutChanger: true }
       ]
     },
     relations: [

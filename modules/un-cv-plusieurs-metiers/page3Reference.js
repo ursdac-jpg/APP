@@ -318,7 +318,7 @@ function ucpmRetourDepuisEditeur() {
 function _ucpmP3NombrePages() {
   try {
     var ifr = document.querySelector('#zonePdfInlineCV iframe');
-    return ifr && ifr.contentDocument ? ifr.contentDocument.querySelectorAll('.page-a4').length : 0;
+    return ifr && ifr.contentDocument ? ((typeof _cvPagesA4 === 'function') ? _cvPagesA4(ifr.contentDocument) : ifr.contentDocument.querySelectorAll('.page-a4')).length : 0;
   } catch (e) { return 0; }
 }
 

@@ -114,6 +114,7 @@ var _TEXTE_HORS_NETTOYER = '.poi-l, .poi-h, .poi-b, .x, .rc-poignee, .ctl-exp, .
 function _texteHorsPoser(pageEl) {
   if (!pageEl || !pageEl.querySelectorAll) { return; }
   try { _photoMedaillonAjuster(pageEl); } catch (e) { /* un plus */ }
+  Array.prototype.forEach.call(pageEl.querySelectorAll('.tete-hors-env'), function (x) { x.remove(); });
   Array.prototype.forEach.call(pageEl.querySelectorAll('.tete-hors'), function (x) { x.remove(); });
   var tete = pageEl.querySelector('.tete.tete-fond'), enColonne = false;
   var vue = pageEl.ownerDocument.defaultView; if (!vue) { return; }
@@ -133,6 +134,17 @@ function _texteHorsPoser(pageEl) {
     chemin = _texteHorsCheminComplement(cc, lc, hp, x0 - tete.offsetLeft, -tete.offsetTop);   // la forme de la colonne, dans le repere de l'en-tete
   }
   if (!chemin || w < 10 || h < 10) { return; }
+  // Bandeau colore ET colonne foncee : la partie du texte qui sort du bandeau mais reste DANS la colonne doit rester blanche (sinon couleur du CV sur couleur du CV, illisible, retour de Denis 09/12/2026).
+  // Une seconde decoupe, posee sur une enveloppe, retire la colonne de la copie : les deux decoupes se cumulent (le texte n'est colore que sur le papier).
+  var cheminColonne = '';
+  if (!enColonne) {
+    var ccs = String(cs.getPropertyValue('--clip-colonne-sous')).trim();
+    if (ccs) {
+      var fondC = vue.getComputedStyle(pageEl, '::before'), lcs = parseFloat(fondC.width) || 0, hps = pageEl.offsetHeight;
+      var xcs = pageEl.classList.contains('col-vague-d') ? (pageEl.offsetWidth - (parseFloat(fondC.right) || 0) - lcs) : (parseFloat(fondC.left) || 0);
+      if (lcs >= 10) { cheminColonne = _texteHorsCheminComplement(ccs, lcs, hps, xcs, 0); }
+    }
+  }
   var copie = tete.cloneNode(true);
   Array.prototype.forEach.call(copie.querySelectorAll(_TEXTE_HORS_NETTOYER), function (x) { x.remove(); });
   Array.prototype.forEach.call(copie.querySelectorAll('[contenteditable]'), function (x) { x.removeAttribute('contenteditable'); });
@@ -142,12 +154,22 @@ function _texteHorsPoser(pageEl) {
   copie.classList.add('tete-hors'); copie.setAttribute('aria-hidden', 'true'); if (enColonne) { copie.classList.add('tete-hors-colonne'); }
   copie.style.position = 'absolute'; copie.style.left = tete.offsetLeft + 'px'; copie.style.top = tete.offsetTop + 'px'; copie.style.width = w + 'px'; copie.style.height = h + 'px'; copie.style.margin = '0';
   copie.style.clipPath = 'path(evenodd, "' + chemin + '")';
+  if (cheminColonne) {
+    var env = pageEl.ownerDocument.createElement('div');
+    env.className = 'tete-hors-env'; env.setAttribute('aria-hidden', 'true');
+    env.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;margin:0;pointer-events:none;z-index:4;clip-path:path(evenodd, "' + cheminColonne + '");';
+    env.appendChild(copie);
+    tete.parentNode.insertBefore(env, tete.nextSibling);
+    return;
+  }
   tete.parentNode.insertBefore(copie, tete.nextSibling);
 }
 // Pendant un geste sur un bloc de l'en-tete (deplacer, elargir, agrandir), la copie suit EN DIRECT : memes positions, memes largeurs, meme hauteur.
 function _texteHorsSuivre(tete) {
-  if (!tete || !tete.nextElementSibling || !tete.nextElementSibling.classList.contains('tete-hors')) { return; }
-  var copie = tete.nextElementSibling;
+  var suite = tete && tete.nextElementSibling;
+  if (suite && suite.classList.contains('tete-hors-env')) { suite = suite.firstElementChild; }
+  if (!suite || !suite.classList.contains('tete-hors')) { return; }
+  var copie = suite;
   Array.prototype.forEach.call(tete.querySelectorAll('.blc[data-bl]'), function (b) {
     var c = copie.querySelector('[data-bl-h="' + b.getAttribute('data-bl') + '"]');
     if (c) { c.style.cssText = b.style.cssText; }

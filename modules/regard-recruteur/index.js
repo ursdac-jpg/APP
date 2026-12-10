@@ -1214,7 +1214,7 @@ function ouvrirRegardRecruteur() {
       '<div class="rr-encart"><span>&#128173;</span><span>Au-delà de la réponse, un recruteur observe si vous vous êtes <strong>approprié votre CV</strong> : pouvez-vous parler de votre parcours en le regardant, plutôt qu’en lisant une feuille&nbsp;? Préparer vos réponses à l’avance, c’est ce qui vous permet d’en parler librement le jour J.</span></div>' +
       '<div class="rr-carte-plat"><p><strong>1. Questions générales</strong> <span class="rr-detail">· toujours présentes</span></p>' + qGen + '</div>' +
       qCv +
-      '<div class="rr-encart"><span>&#128172;</span><span>La bibliothèque complète des questions d’entretien vivra dans le module <strong>M’entraîner à un entretien</strong>. Ici : de quoi anticiper à partir de votre CV.</span></div>' +
+      '<div class="rr-encart"><span>&#128172;</span><span>La bibliothèque complète des questions d’entretien vivra dans le module <strong>M’entraîner à l’entretien</strong>. Ici : de quoi anticiper à partir de votre CV.</span></div>' +
       '</div></details>';
 
     var imageAnalysee = lectureSurTexte ? '' :

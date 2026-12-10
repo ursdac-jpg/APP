@@ -49,7 +49,7 @@ test("le report chez l'assistant remplace seulement les missions de CETTE expér
   assert.equal(f({ poste: 'Absent', entreprise: '', missions: 'X' }), false, 'pas de réponse de l\'assistant pour cette expérience : rien à reporter');
 });
 
-// Lot 6 (consigne 312) : voie 3, « Le refaire moi-même dans un modèle ».
+// Lot 6 (consigne 312) : voie 3, « Le refaire moi-même ».
 const csa = fs.readFileSync(path.join(racine, 'modules', 'cv-sans-assistant', 'index.js'), 'utf8');
 
 test("voie 3 : la carte d'expérience porte le bouton et le clic passe par la brique", () => {

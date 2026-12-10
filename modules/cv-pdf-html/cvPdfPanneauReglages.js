@@ -2205,9 +2205,13 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _cvPdfComposition = (typeof window.parent._compoNormaliser === "function") ? window.parent._compoNormaliser(id) : "";' +
 '  _pdfRafraichir();' +
 '}' +
+// Les formes sont un calque posé PAR-DESSUS le CV : en changer ne modifie ni le texte ni la mise en page. On ne repose donc que le calque et on garde le choix (même chemin que les gestes à la main), sans reconstruire tout le CV :
+// avant, chaque tirage ou chaque clic sur Aucune relançait toute la fabrication du CV (plus d'une demi-seconde, en plusieurs étapes visibles). Retour de Denis, 09/12/2026.
 'function _pdfDefinirFormesDeco(liste) {' +
 '  _cvPdfFormesDeco = (typeof window.parent._formesDecoNormaliser === "function") ? window.parent._formesDecoNormaliser(liste) : [];' +
-'  _pdfRafraichir();' +
+'  if (_cvPdfEditionFormeDeco !== null && _cvPdfEditionFormeDeco >= _cvPdfFormesDeco.length) { _cvPdfEditionFormeDeco = null; }' +
+'  _pdfPoserFormesDeco();' +
+'  _pdfPersisterReglages();' +
 '}' +
 // « Automatique » (maquette) : seulement en A4 sur une page, mode chronologique, et tant que la personne n'a choisi ni « Complet »
 // (10) ni « Resume » (1). Le nombre de missions par defaut (ou choisi avec − / +) est un MAXIMUM.
@@ -2396,6 +2400,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  try { window.print(); } finally { if (pageHote) { try { pageHote.title = titreAvant; } catch (e2) { /* rien */ } } }' +
 '}' +
 'function _pdfRafraichir() {' +
+'  if (_cvPdfLot) { _cvPdfLotAttente = true; return; }' +
 // Nom propose a l'enregistrement en PDF = titre de la page : « NOM_poste » (retour Denis 2026-10-01), tenu a jour si l\'identite ou le metier change.
 '  try { if (window.parent && typeof window.parent.nomFichierCV === "function") { document.title = window.parent.nomFichierCV(window.__cvPdfDossierSource || window.parent.dossier); } } catch (e) { /* titre inchange */ }' +
 '  _pdfEchangerReglagesSiFormatChange();' +
@@ -3420,6 +3425,17 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // contenu, rendant la detection "page trop vide" structurellement
 // impossible. Neutralise temporairement ce min-height (style inline, restaure
 // juste apres la mesure) pour obtenir la VRAIE hauteur du contenu.
+// LOT DE REGLAGES (retour de Denis, 10/12/2026) : le de pose plusieurs reglages d'un coup (modele, largeur, bandeau, colonne, couleurs...) ; chacun redessinait tout le CV (environ 0,4 s chacun, plus de 4 s en tout).
+// Pendant un lot, les redessins sont seulement notes ; _pdfLotFin() en fait UN seul, puis refait les mesures (equilibrage des colonnes, tenir sur la page) une fois.
+'var _cvPdfLot = false, _cvPdfLotAttente = false, _cvPdfLotMesure = false;' +
+'function _pdfLotDebut() { _cvPdfLot = true; _cvPdfLotAttente = false; _cvPdfLotMesure = false; }' +
+'function _pdfLotFin() {' +
+'  if (!_cvPdfLot) { return; }' +
+'  _cvPdfLot = false;' +
+'  var rendre = _cvPdfLotAttente, mesurer = _cvPdfLotMesure; _cvPdfLotAttente = false; _cvPdfLotMesure = false;' +
+'  if (rendre) { _pdfRafraichir(); }' +
+'  if (mesurer || rendre) { _pdfEssayerRequilibrageColonnes(); _pdfResserrerSiDepasse(true); }' +
+'}' +
 'function _pdfMesurerHauteurPage() {' +
 '  var page = document.querySelector("#conteneurPage .page-a4");' +
 '  if (!page) { return 0; }' +
@@ -3597,6 +3613,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // jamais "experiences".
 'var _PDF_CANDIDATS_REEQUILIBRAGE_COLONNES = ["formations", "certifications", "engagements", "competencesComportementales", "langues", "loisirs", "competences"];' +
 'function _pdfEssayerRequilibrageColonnes() {' +
+'  if (_cvPdfLot) { _cvPdfLotMesure = true; return; }' +
 // Aucune repartition automatique a corriger si la personne a deja
 // glisse-depose ses rubriques a la main, ou si on est en 1 seule
 // colonne (rien a equilibrer) -- memes conditions que le tri initial
@@ -4547,12 +4564,15 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // SANS son message ni le recalcul des suggestions (la liste et la carte choisie ne bougent pas). Renvoie la hauteur finale. Format A4 seulement.
 // Retour Denis 2026-10-19 (option A) : apres un changement de modele, si le CV depasse la page il est resserre avec les leviers du bouton « Mise en page » ; jamais agrandi,
 // jamais touche quand tout tient (les reglages de la personne ne bougent pas). A4 seulement.
-'function _pdfResserrerSiDepasse() {' +
-'  _cvPdfBarresFines = false;' +
+// `dejaRendu` : l'appelant vient de redessiner le CV dans son etat final (rien n'a change depuis) : on mesure ce rendu au lieu d'en refaire un (un rendu complet de moins par changement de modele),
+// sauf si les barres fines etaient actives (elles viennent d'etre remises a zero : le CV doit alors etre redessine). Retour de Denis, 10/12/2026 (le de et le choix d'un modele etaient trop longs).
+'function _pdfResserrerSiDepasse(dejaRendu) {' +
+'  if (_cvPdfLot) { _cvPdfLotMesure = true; return; }' +
+'  var etaientFines = _cvPdfBarresFines; _cvPdfBarresFines = false;' +
 '  try {' +
 '    if (document.getElementById("regFormatCV").value.indexOf("A4") !== 0) { return; }' +
 '    var cible = HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable();' +
-'    var h = _pdfRafraichirEtMesurer();' +
+'    var h = (dejaRendu && !etaientFines) ? _pdfMesurerHauteurPage() : _pdfRafraichirEtMesurer();' +
 '    if (h > cible + 2) { _pdfReduirePourTenir(h, cible); _pdfCorrigerEnteteSiLigneGagnee(); _pdfRafraichir(); }' +
 '  } catch (e) { /* le CV garde son rendu */ }' +
 '}' +
@@ -5072,7 +5092,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _pdfAfficherMessageMiseEnPage("");' +
 '  _pdfRafraichir();' +
 '  _pdfEssayerRequilibrageColonnes();' +
-'  _pdfResserrerSiDepasse();' +
+'  _pdfResserrerSiDepasse(true);' +
 '}' +
 // TACHE (meme principe) : "colonne" n\'a de sens qu\'en 2 colonnes,
 // "aucune" (epure) qu\'en 1 colonne (meme contrainte reelle que
@@ -5088,7 +5108,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _pdfRazBordBandeauSimple();' +
 '  _pdfColonnesPourVarianteSobre(variante);' +
 '  _pdfRafraichir();' +
-'  _pdfResserrerSiDepasse();' +
+'  _pdfResserrerSiDepasse(true);' +
 '}' +
 // TACHE (phase 5.4, carte "Experiences professionnelles") : fonctions
 // appelees DIRECTEMENT depuis le panneau parent (js/app.js) via
@@ -6855,8 +6875,25 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  if (!bon) { _cvPdfEnteteLibreMq = avant; _pdfRafraichir(); return false; }' +
 '  return true;' +
 '}' +
+'var _pdfPremierModeleTireIci = false;' +
 'function _pdfRemplissageInitial() {' +
 '  if (!_pdfRemplissageInitialAFaire) { return; }' +
+// PREMIER CV TIRE AU HASARD (decision de Denis, 09/12/2026, consignes 751 et 755) : un dossier NEUF (aucun reglage enregistre, jamais « Revenir au modele de depart »)
+// ne s'ouvre plus toujours sur « Standard » : un modele est tire parmi TOUS les modeles Sobre et Creatif (le Standard n'est jamais tire), une seule fois par dossier
+// (outils de verification : window.__cvPdfSansPremierTirage garde le Standard de depart) (le premier rendu enregistre les reglages : au rechargement, le CV reste tel quel ; _prRempl et _flagRempl, lus avant ce premier rendu, disent « dossier neuf »). Le tirage precede le remplissage d'office, qui travaille alors sur ce modele. A4 seulement.
+'  try {' +
+'    var _srcTir = window.__cvPdfDossierSource, _parTir = window.parent;' +
+'    if (_srcTir && !_prRempl && _flagRempl === undefined && !_srcTir.premierModeleTire && !_parTir.__cvPdfSansRemplissageInitial && !_parTir.__cvPdfSansPremierTirage' +
+'        && document.getElementById("regFormatCV").value.indexOf("A4") === 0 && typeof _parTir._mepTirerCleModeleTous === "function") {' +
+'      var _cleTir = _parTir._mepTirerCleModeleTous();' +
+'      if (_cleTir) {' +
+'        var _pTir = _cleTir.split(":");' +
+'        if (_pTir[0] === "creatif") { _pdfChoisirModeleCreatif(_pTir[1]); } else { _pdfChoisirVarianteSobre(_pTir[1]); }' +
+'        _srcTir.premierModeleTire = true; if (_parTir.dossier) { _parTir.dossier.premierModeleTire = true; }' +
+'        _pdfPremierModeleTireIci = true;' +
+'      }' +
+'    }' +
+'  } catch (errTir) { /* sans effet : le CV reste en Standard */ }' +
 '  _pdfRemplissageInitialAFaire = false;' +
 '  var essais = 0;' +
 '  function finir(etat) {' +
@@ -6866,6 +6903,8 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '    try { if (window.parent && window.parent.dossier) { window.parent.dossier.miseEnPageAutoFaite = valeur; } } catch (e1) { /* sans effet */ }' +
 '    try { if (window.__cvPdfDossierSource) { window.__cvPdfDossierSource.miseEnPageAutoFaite = valeur; } } catch (e2) { /* sans effet */ }' +
 '    if (etat === "fait") { try { if (window.parent) { window.parent.dispatchEvent(new Event("resize")); } } catch (e3) { /* sans effet */ } }' +
+// Le panneau parent a ete construit AVANT ce tirage (il affichait « Standard ») : il se redessine pour montrer l'allure et le modele tires.
+'    if (_pdfPremierModeleTireIci) { try { if (window.parent && typeof window.parent._mepApresPremierModele === "function") { window.parent._mepApresPremierModele(); } } catch (e5) { /* sans effet */ } }' +
 '    window.__cvPdfRemplissagePret = true;' +
 '    try { document.documentElement.style.visibility = ""; } catch (e4) { /* sans effet */ }' +
 '  }' +

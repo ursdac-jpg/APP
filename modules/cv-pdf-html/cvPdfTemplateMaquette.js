@@ -458,6 +458,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   var stylesRub = opts.reglagesRubriques || {};
   var ent = opts.enteteLibre || {};
   var enteteLibre = !!(ent.libre || ent.modif);
+  var metierDansColonne = false;   // en-tete libre, colonne coloree a droite : le titre du CV est dans la colonne (voir plus bas)
   var enteteEmpile = enteteLibre && ent.disp === '5';   // disposition « empilee » : ses regles de style ne sont emises que dans ce cas (les autres CV restent strictement identiques)
   var textesEdites = opts.textesEdites || {};
   var pleineHauteur = !!opts.fondColonnePleineHauteur;
@@ -1461,7 +1462,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
     if (colVague && !colVagueDroite) { gaucheW4 = r1(Math.max(12, colVagueMm / 210 * 100 - xt - 1.5)); droiteX4 = r1(colVagueMm / 210 * 100 + 1.5); }
     // Modeles a colonne coloree a DROITE : le titre et l'accroche s'arretent AVANT la colonne (sinon le titre, de la couleur de la colonne, disparaissait dessus : « AGENTE ET DE SE... » ; defaut vu le 2026-10-22).
     var largeurD4 = r1(100 - mx - droiteX4);
-    if (colVague && colVagueDroite) { largeurD4 = r1(Math.max(12, (100 - colVagueMm / 210 * 100) - droiteX4 - 1.5)); }
+    if (colVague && colVagueDroite) { largeurD4 = r1(Math.max(16, (100 - colVagueMm / 210 * 100) - droiteX4 - 1.5)); }   // 16 % au moins : « AGENT DE » puis « SECURITE » sur deux lignes, jamais un mot par ligne (retour de Denis, 09/12/2026)
     var defs4 = { nom: { x: xt, y: mpx, w: gaucheW4 }, coord: { x: xt, y: mpx + 36, w: gaucheW4 }, metier: { x: droiteX4, y: mpx, w: largeurD4 }, accroche: { x: droiteX4, y: mpx + 60, w: largeurD4 } };
     var largPleine5 = r1(100 - 2 * mx);
     var defs5 = { nom: { x: mx, y: mpx, w: largPleine5 }, coord: { x: mx, y: mpx + 80, w: largPleine5 }, metier: { x: mx, y: mpx + 80, w: largPleine5 }, accroche: { x: mx, y: mpx + 130, w: largPleine5 } };
@@ -1472,6 +1473,20 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
       metier: d2 ? { x: 55, y: mpx, w: r1(Math.min(40, 100 - mx - 55)) } : { x: xm3, y: mpx + 6, w: r1(Math.min(25, 61.5 - xm3)) },
       accroche: d2 ? { x: 55, y: mpx + 52, w: r1(Math.min(40, 100 - mx - 55)) } : { x: 62, y: mpx, w: r1(Math.min(33, 100 - mx - 62)) }
     };
+    // Colonne coloree a DROITE, en-tete libre : le titre du CV (couleur du CV, faite pour le papier) ne doit jamais se lire bleu sur la colonne bleue (retour de Denis, 09/12/2026 :
+    // « sur le fond blanc le texte en bleu, sur le fond bleu le texte en blanc », « jamais la meme couleur que le fond de la colonne »).
+    //  - titre entierement dans la colonne : il passe en blanc (couleur du texte de la colonne) ;
+    //  - titre a cheval sur le bord de la colonne : texte a deux tons, blanc DANS la colonne et couleur du CV SUR le papier (meme mecanisme que le bandeau : cvPdfTexteHors.js) ;
+    //  - titre hors de la colonne : rien ne change.
+    var colDebutPct = (colVague && colVagueDroite) ? r1(100 - (colVagueMm - colFondRentre) / 210 * 100) : 0;
+    if (colDebutPct && !enteteFond) {
+      var mPos = posE.metier || defs.metier, mLarg = largE.metier || defs.metier.w;
+      if (mPos.x >= colDebutPct - 0.5) { metierDansColonne = true; }
+      else if (mPos.x + mLarg > colDebutPct) {
+        metierDansColonne = true;
+        if (!colonneClipTexte) { colonneClipTexte = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)'; }   // colonne rectangulaire : la forme de decoupe est la colonne entiere
+      }
+    }
     var blc = function (bl, inner) {
       var d = defs[bl], pp = posE[bl] || d, w = largE[bl] || d.w;
       // Coordonnees sur une ou deux lignes sans largeur reglee : le bloc prend la place disponible a droite de son bord gauche (la personne l'ajuste ensuite).
@@ -2444,7 +2459,7 @@ cssPuces +
 '  .cv .tete.libre > .blc { position: absolute; }' +
 '  .cv .blc .nom { font-size: calc(21px * var(--k, 1) * var(--kh, 1)); }' +
 '  .cv .blc .coord { margin-top: 0; font-size: calc(11.5px * var(--k, 1) * var(--kh, 1)); }' +
-'  .cv .blc .metier { font-size: calc(19px * var(--k, 1) * var(--kh, 1)); padding-top: 0; }' +
+'  .cv .blc .metier { font-size: calc(19px * var(--k, 1) * var(--kh, 1)); padding-top: 0; text-wrap: balance; }' +   // titre sur deux lignes de longueur proche (« AGENT DE » / « SECURITE »), jamais « AGENT » / « DE » / « SECURITE »
 '  .cv .blc .accroche { font-size: calc(11px * var(--k, 1) * var(--kh, 1)); }' +
 '  .cv .poi-l, .cv .poi-h { display: none; position: absolute; z-index: 6; touch-action: none; }' +
 '  .cv .poi-l { top: 0; right: -16px; bottom: 0; width: 32px; cursor: ew-resize; border-radius: 8px; }' +
@@ -2500,6 +2515,7 @@ cssPuces +
 // Bandeau PALE du Sobre : la forme choisie est dessinee dans la teinte pale (texte sombre, pas de texte a deux tons)
 '  .cv .tete-pale.tete-vague { background: none; position: relative; padding-bottom: 34px !important; border-bottom: 0; }  .cv .tete-pale.tete-vague::before { background: var(--pale) !important; }' +
 (clipTexte ? '  .cv { --clip-bandeau: ' + clipTexte + '; }' : '') +
+(enteteFond && colVague && !colVide && texteSurFond === '#ffffff' && /^polygon\(/.test(colVagueDroite ? polyColD : polyColG) ? '  .cv { --clip-colonne-sous: ' + (colVagueDroite ? polyColD : polyColG) + '; }' : '') +
 (texteHors !== 'aucun' && (clipTexte || colonneClipTexte) ? (
     (clipTexte ? '  .cv { --clip-bandeau: ' + clipTexte + '; --hors: ' + couleurHors + '; --hors-actif: 1; }' : '') +
     (colonneClipTexte ? '  .cv { --clip-colonne: ' + colonneClipTexte + '; --hors: ' + couleurHors + '; --hors-actif-col: 1; }' : '') +
@@ -2547,6 +2563,7 @@ cssPuces +
 '  .cv.col-vague-g .tete .coord div::before { background: ' + texteSurBandeau + '; }' +
 (archeColonne && colSens !== 1 ? '  .cv.col-arche .tete:not(.libre) > div:first-child { padding: 22mm 2mm 0 12mm; }' : '') +
 '  .cv.col-vague-d .tete .accroche { border-left-color: rgba(255,255,255,.5); }' +
+(metierDansColonne ? '  .cv.col-vague-d .blc[data-bl="metier"] .metier { color: ' + texteSurFond + '; }' : '') +
 // « Chronologique » : colonne pale (teinte du Sobre), dates dans la marge, duree en italique, photo ronde en haut de la colonne.
 (edito ? '  .cv.edito .tete-edito .nom { font-size: 46px; line-height: 1; font-weight: 700; color: var(--cv); letter-spacing: -.5px; overflow-wrap: anywhere; }' +
   '  .cv.edito.edito-serif .tete-edito .nom { font-family: Georgia, "Times New Roman", serif; }' +
@@ -2879,11 +2896,21 @@ function _pdfMqApresRenduEntete(feuille) {
     if (cooB5) { if (t.getAttribute('data-posc') !== '1') { cooB5.style.top = y5 + 'px'; } y5 = Math.max(y5, cooB5.offsetTop + cooB5.offsetHeight + 8); }
     if (accB5 && t.getAttribute('data-posa') !== '1') { accB5.style.top = y5 + 'px'; }
   }
-  if (t.getAttribute('data-hfixe') === '1') { return; }
+  if (t.getAttribute('data-hfixe') === '1') { _pdfMqColonneSousEntete(feuille, t); return; }
   var maxB = 0;
   Array.prototype.forEach.call(t.querySelectorAll('.blc'), function (b) { maxB = Math.max(maxB, b.offsetTop + b.offsetHeight); });
   var besoin = maxB + 12;
   if (t.classList.contains('tete-diag')) { besoin = Math.max(besoin, Math.ceil(maxB / 0.74) + 4); }
   if (t.classList.contains('tete-vague')) { besoin = Math.max(besoin, Math.ceil(maxB / (t.classList.contains('tete-zone76') ? 0.76 : 0.8)) + 4); }
   t.style.height = Math.max(parseInt(t.getAttribute('data-h0'), 10) || 172, besoin) + 'px';
+  _pdfMqColonneSousEntete(feuille, t);
+}
+// Frise sobre en en-tete libre : le bandeau court sur toute la largeur et recouvre le haut de la colonne grise. Le haut de la colonne etait fige a 138 px ; des que le bandeau
+// etait plus haut (nom sur deux lignes, coordonnees dessous, bandeau agrandi), « Competences comportementales » passait sous le bandeau, melangee au nom et a la ville
+// (retour de Denis, 09/12/2026, vu sur telephone mais present sur tous les formats). La colonne commence maintenant toujours sous le bandeau.
+function _pdfMqColonneSousEntete(feuille, t) {
+  if (!feuille || !t || !feuille.classList || !feuille.classList.contains('frise-libre')) { return; }
+  var lat = feuille.querySelector('.fr-lat');
+  if (!lat) { return; }
+  lat.style.paddingTop = Math.max(138, t.offsetHeight + 16) + 'px';
 }

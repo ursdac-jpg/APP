@@ -1,4 +1,4 @@
-/* Protocole : carte « Me préparer à candidater », tuile « Écrire ma lettre avec l'assistant » (route co-lettre). Réponses de l'assistant SIMULÉES (format de prompts/lettre-co.md). */
+/* Protocole : carte « Me préparer à candidater », tuile « Ma lettre de motivation » (route co-lettre). Réponses de l'assistant SIMULÉES (format de prompts/lettre-co.md). */
 const R = require('./reprendreCv.js');
 const REPONSE_LETTRE_CO = {
   accroche: 'Agent d’accueil attentive, à l’aise avec le public.', arguments: ['Cinq ans d’accueil du public', 'Gestion du standard'],
@@ -8,7 +8,7 @@ module.exports = {
   nom: 'preparerLettre',
   REPONSE_LETTRE_CO,
   jouer: async (a, j) => {
-    await R.deposerCv(a, j, 'co-lettre', '#btnCoLettreCommencer', 'Écrire ma lettre de motivation avec l’assistant');
+    await R.deposerCv(a, j, 'co-lettre', '#btnCoLettreCommencer', 'Ma lettre de motivation');
     let e = await a.ecran();
     // Page « Préparer » : « Continuer » grisé avec la raison tant que tout n'est pas dit.
     if (!/grisé/.test(e.avant || '') || !e.raison) { j.ko('lettre : « Continuer » devrait être grisé avec une raison avant toute réponse (' + e.avant + ' / ' + e.raison + ')'); } else { j.ok('lettre : « Continuer » grisé avec la raison « ' + e.raison + ' »'); }

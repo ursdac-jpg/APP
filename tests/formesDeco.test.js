@@ -99,7 +99,9 @@ test('le catalogue : chaque forme a un nom, une petite image et un dessin (svg o
     assert.ok(f.w > 0 && f.ratio > 0, f.id + ' : proportions invalides');
   });
   ['ovale', 'pilule', 'rectarrondi', 'losange', 'hexagone', 'points', 'hachures'].forEach((id) => assert.ok(D.FORMES.find((f) => f.id === id).etirable, id + ' doit être étirable'));
-  ['rond', 'anneau', 'demi', 'triangle', 'lame'].forEach((id) => assert.ok(!D.FORMES.find((f) => f.id === id).etirable, id + ' ne s\'étire pas'));
+  // Denis, 09/12/2026 : « Étirer » sur toutes les figures (le rond devient un ovale au premier geste) ; seuls l'anneau et la lame, des traits, restent fixes
+  ['demi', 'triangle', 'etoile', 'croix', 'pentagone', 'octogone', 'goutte'].forEach((id) => assert.ok(D.FORMES.find((f) => f.id === id).etirable, id + ' doit être étirable'));
+  ['rond', 'anneau', 'lame'].forEach((id) => assert.ok(!D.FORMES.find((f) => f.id === id).etirable, id + " ne s'étire pas"));
 });
 
 test('une forme étirable garde les proportions que la personne a réglées, les autres les ignorent', () => {
@@ -184,14 +186,14 @@ test('formes decoratives : l\u2019orientation (rotation 2D) est nettoyee, gardee
 });
 
 // ---- Style aléatoire des formes (Denis, 2026-10-20) : 100 tirages ----
-test('style aléatoire : 100 tirages, 1 à 2 formes, entières dans la page, sans se chevaucher ni se toucher, jamais sur la photo ni le nom', () => {
+test('style aléatoire : 100 tirages, 2 à 4 figures (consigne 769), entières dans la page, sans se chevaucher ni se toucher, jamais sur la photo ni le nom', () => {
   const m = require('../modules/cv-pdf-html/cvPdfFormesDeco.js');
   let graine = 7; const rnd = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
   const interdits = [{ x: 30, y: 30, w: 140, h: 160 }, { x: 200, y: 60, w: 300, h: 70 }];
   const vus = {};
   for (let t = 0; t < 100; t++) {
     const liste = m._formesDecoAuHasard({ pageL: 794, pageH: 1123, interdits }, rnd);
-    assert.ok(liste.length >= 1 && liste.length <= 2, 'nombre de formes : ' + liste.length);
+    assert.ok(liste.length >= 2 && liste.length <= 4, 'nombre de formes : ' + liste.length);
     vus[liste.length] = true;
     const boites = liste.map((f) => {
       assert.strictEqual(f.zone, 'libre');
@@ -206,7 +208,7 @@ test('style aléatoire : 100 tirages, 1 à 2 formes, entières dans la page, san
       boites.slice(i + 1).forEach((c) => assert.ok(!(b.x < c.x + c.w + 8 && b.x + b.w + 8 > c.x && b.y < c.y + c.h + 8 && b.y + b.h + 8 > c.y), 'deux formes se touchent'));
     });
   }
-  assert.deepStrictEqual(Object.keys(vus).sort(), ['1', '2'], 'les deux nombres de formes sortent');
+  assert.deepStrictEqual(Object.keys(vus).sort(), ['2', '3', '4'], 'les trois nombres de figures sortent');
 });
 
 // ---- Impression : le moteur d'impression de Chrome et d'Edge ignore les masques, les formes vide et contour sont redessinees en vectoriel (essai d'impression reel, 2026-10-21) ----
@@ -238,4 +240,81 @@ test('impression : le chemin est un contour ferme par anneau (evenodd), prêt po
   assert.strictEqual((chemin.match(/M/g) || []).length, 2);
   assert.strictEqual((chemin.match(/Z/g) || []).length, 2);
   assert.ok(/^M[\d. \-L]+Z/.test(chemin));
+});
+
+test('pages A4 : les copies de page portées par les formes « vides » et « contour » ne comptent jamais comme des pages (09/12/2026)', () => {
+  // Faux document : la vraie page, puis trois copies posées dans des .vide-copie (ce que fait une forme vide).
+  const copie = { closest: (sel) => (sel === '.vide-copie' ? {} : null) };
+  const vraie = { closest: () => null };
+  const doc = { querySelectorAll: () => [vraie, copie, copie, copie] };
+  assert.strictEqual(m._cvPagesA4(doc).length, 1);
+  assert.strictEqual(m._cvPagesA4(doc)[0], vraie);
+  assert.strictEqual(m._cvPagesA4(null).length, 0);
+  const deux = { querySelectorAll: () => [vraie, { closest: () => null }, copie] };
+  assert.strictEqual(m._cvPagesA4(deux).length, 2);   // un vrai CV de deux pages reste à deux pages
+});
+
+
+// ---- Compositions (Denis, 09/12/2026) : un groupe de figures = UNE forme du catalogue ----
+test('compositions : au moins soixante, identifiants uniques, chacune dessinée en un seul objet', () => {
+  const C = D.COMPOSITIONS;
+  assert.ok(C.length >= 60, 'soixante compositions attendues : ' + C.length);
+  assert.strictEqual(new Set(C.map((c) => c.id)).size, C.length, 'identifiants en double');
+  C.forEach((c) => {
+    assert.ok(c.compo && c.nom && c.svg && c.vb && c.pieces.length >= 2 && c.pieces.length <= 5, c.id + ' : définition incomplète');
+    assert.ok(c.ratio > 0 && c.fw0 > 0.03 && c.fw0 < 1.2, c.id + ' : proportions');
+    assert.ok(c.etirable && c.sansVide, c.id + ' : étirable, jamais « vide »');
+    assert.ok(!D.FORMES.some((f) => f.id === c.id), c.id + ' : ne doit pas se mêler aux figures une à une');
+  });
+});
+
+test('compositions : le normaliseur les reconnaît, garde la rotation et remplace « vide » par « plein »', () => {
+  const f = m._formesDecoCompoSurCoin('c_cercles', 'bd', {});
+  f.style = 'vide';
+  const n = m._formesDecoNormaliser([f])[0];
+  assert.strictEqual(n.forme, 'c_cercles');
+  assert.strictEqual(n.style, 'plein');
+  const h = m._formesDecoHtml([n], { pageL: 794, pageH: 1123 });
+  assert.ok(/<svg viewBox="0 0 [\d.]+ [\d.]+"/.test(h) && /opacity="0\.28"/.test(h), 'le dessin à plusieurs morceaux est rendu, chaque morceau avec sa transparence');
+  const fonce = m._formesDecoHtml([Object.assign({}, n, { transp: 'moyen' })], { pageL: 794, pageH: 1123 });
+  assert.ok(/opacity="0\.46"/.test(fonce) && /opacity="0\.759"/.test(fonce), 'Foncer assombrit tous les morceaux');
+  assert.strictEqual(m._formesDecoNormaliser([{ forme: 'compo_inconnue', zone: 'libre', fx: 0.5, fy: 0.5, fw: 0.2 }])[0].forme, 'rond', 'inconnue : rond');
+});
+
+test('compositions : chaque dessin se pose dans les 4 coins, boîte symétrique et jamais hors de la page de plus de la moitié', () => {
+  D.COMPOSITIONS.forEach((c) => {
+    const bd = m._formesDecoBoiteCompo(m._formesDecoCompoSurCoin(c.id, 'bd', {}), {}), bg = m._formesDecoBoiteCompo(m._formesDecoCompoSurCoin(c.id, 'bg', {}), {});
+    const hd = m._formesDecoBoiteCompo(m._formesDecoCompoSurCoin(c.id, 'hd', {}), {}), hg = m._formesDecoBoiteCompo(m._formesDecoCompoSurCoin(c.id, 'hg', {}), {});
+    assert.ok(Math.abs((bd.x + bd.w / 2) - (794 - (bg.x + bg.w / 2))) < 3, c.id + ' : bas gauche = miroir du bas droit');
+    assert.ok(Math.abs((bd.y + bd.h / 2) - (1123 - (hd.y + hd.h / 2))) < 3, c.id + ' : haut droit = miroir vertical');
+    assert.ok(Math.abs(hg.x - bg.x) < 3 && Math.abs(hg.y - hd.y) < 3, c.id + ' : haut gauche');
+    [bd, bg, hd, hg].forEach((b) => assert.ok(b.x > -b.w * 0.6 && b.y > -b.h * 0.6 && b.x + b.w < 794 + b.w * 0.6 && b.y + b.h < 1123 + b.h * 0.6, c.id + ' : trop loin de la page'));
+    assert.strictEqual(m._formesDecoCompoSurCoin(c.id, 'hg', {}).rot, 180, c.id + ' : haut gauche = demi-tour');
+  });
+  assert.strictEqual(m._formesDecoCompoSurCoin('rond', 'bd', {}), null, "une figure n'est pas une composition");
+});
+
+test('compositions : un coin couvert par du texte est signalé libre = faux, jamais interdit', () => {
+  const l = m._formesDecoCoinsLibres('c_cercles', { pageL: 794, pageH: 1123, interdits: [{ x: 560, y: 900, w: 230, h: 220 }] });
+  assert.strictEqual(l.bd, false); assert.strictEqual(l.hg, true);
+  const f = m._formesDecoCompoSurCoin('c_cercles', 'bd', { pageL: 794, pageH: 1123 });
+  assert.ok(m._formesDecoNormaliser([f]).length === 1, 'la pose dans un coin occupé reste possible');
+});
+
+test('compositions : le tirage évite le texte, le mode se déduit de la liste, le dé tire aucune / figures / composition', () => {
+  let graine = 11; const rnd = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
+  const ctx = { pageL: 794, pageH: 1123, interdits: [{ x: 40, y: 30, w: 520, h: 170 }, { x: 40, y: 230, w: 700, h: 560 }] };
+  const modes = {};
+  for (let i = 0; i < 200; i++) {
+    const liste = m._formesDecoTirage(ctx, rnd);
+    modes[m._formesDecoMode(liste)] = true;
+    liste.filter((f) => D.COMPOSITIONS.some((c) => c.id === f.forme)).forEach((f) => {
+      const b = m._formesDecoBoiteCompo(f, ctx);
+      ctx.interdits.forEach((z) => assert.ok(!(b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y), 'composition tirée sur du texte'));
+    });
+  }
+  assert.deepStrictEqual(Object.keys(modes).sort(), ['aucune', 'compo', 'figures']);
+  assert.strictEqual(m._formesDecoMode([]), 'aucune');
+  assert.strictEqual(m._formesDecoMode([{ forme: 'rond' }]), 'figures');
+  assert.strictEqual(m._formesDecoMode([{ forme: 'c_cercles' }]), 'compo');
 });

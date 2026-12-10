@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les dates des changements (choix A)</title>
+<link rel="stylesheet" href="../vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/mise-en-page-maquette.css">
+<link rel="stylesheet" href="../modules/comprendre-le-cadre/comprendre-le-cadre.css">
+<style>
+  body { padding-bottom: 3rem; }
+  .mq-page { max-width: 62rem; margin: 0 auto; padding: 1rem .8rem; }
+  /* Les ajouts proposés : trois codes couleur (en vigueur, à partir du, texte publié), la légende et le bloc des dates. Les couleurs « Nouvelle fiche », « Fiche mise à jour » et « À partir du » sont celles de l'application. */
+  .comprendre-le-cadre-pastille.mq-vig { background: #1e3a5f; border: 1px solid #1e3a5f; color: #fff; }
+  .comprendre-le-cadre-pastille.mq-pub { background: #d5f3f6; border: 1px solid #0e7490; color: #0b5566; }
+  :root[data-theme="sombre"] .comprendre-le-cadre-pastille.mq-vig { background: #c7dbf5; border-color: #c7dbf5; color: #10223a; }
+  :root[data-theme="sombre"] .comprendre-le-cadre-pastille.mq-pub { background: #0f3238; border-color: #3aa8bd; color: #a5e6f0; }
+  .comprendre-le-cadre-pastille .bi { margin-right: .3rem; }
+  /* Téléphone : sans la petite icône dans l'en-tête des cartes, chaque date tient sur une ligne. */
+  @media (max-width: 420px) { .mq-date .comprendre-le-cadre-pastille { font-size: .76rem; padding-left: .45rem; padding-right: .45rem; } .mq-date .comprendre-le-cadre-pastille .bi { display: none; } }
+  .mq-legende { margin: 0 0 1rem; }
+  .mq-legende > summary { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .35rem .9rem; border: 1.5px solid var(--border-strong); border-radius: 999px; background: var(--bg-card); color: var(--text-strong); font-weight: 700; font-size: .92rem; cursor: pointer; list-style: none; }
+  .mq-legende > summary::-webkit-details-marker { display: none; }
+  .mq-legende > summary .mq-legende-fleche { transition: transform .15s ease; }
+  .mq-legende[open] > summary .mq-legende-fleche { transform: rotate(180deg); }
+  .mq-boite { margin-top: .5rem; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.2rem; }
+  .mq-boite h3 { margin: 0 0 .4rem; font-size: .92rem; font-weight: 800; color: var(--text-strong); }
+  .mq-boite ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  .mq-boite li { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem; align-items: center; color: var(--text-strong); font-size: .92rem; }
+  .mq-boite li > :first-child { justify-self: start; }
+  .mq-bord { width: 2.4rem; height: 1.5rem; border: 1px solid var(--border-strong); border-left: 7px solid var(--accent); border-radius: 6px; background: var(--bg-card); }
+  .mq-bord--vert { border-left-color: var(--success); }
+  .mq-bord--orange { border-left-color: var(--nv-ambre, #c98a12); }
+  @media (max-width: 700px) { .mq-boite { grid-template-columns: 1fr; } .mq-boite li { grid-template-columns: 10rem 1fr; } }
+  .mq-dates { display: grid; gap: .45rem; justify-items: start; margin: 0 0 .8rem; }
+  .mq-infos { margin: 0 0 .8rem; font-size: .92rem; }
+  .mq-infos p { margin: 0 0 .2rem; color: var(--text-strong); }
+  .mq-infos span { color: var(--text-muted); }
+  /* Carte ouverte : les dates sont dans le bloc, elles ne sont donc pas répétées en haut. */
+  details[open] > summary .mq-date { display: none; }
+  @media (max-width: 700px) { .mq-legende ul { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } .mq-legende li { grid-template-columns: 10rem 1fr; } }
+  .mq-outils { position: fixed; right: .6rem; bottom: .6rem; z-index: 50; display: flex; gap: .4rem; padding: .4rem; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-card); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  .mq-outils button { min-height: 36px; border: 1.5px solid var(--border-strong); border-radius: 999px; background: var(--bg-card); color: var(--text-strong); font-weight: 700; padding: 0 .8rem; cursor: pointer; }
+  .mq-outils button[aria-pressed="true"] { background: var(--accent-bg-subtle); border-color: var(--accent); }
+  .mq-tel { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; }
+  .mq-tel[hidden] { display: none; }
+  .mq-tel iframe { width: 375px; height: min(780px, 88vh); border: 8px solid #111; border-radius: 28px; background: #fff; }
+  html.mq-dans-tel .mq-outils { display: none; }
+</style>
+</head>
+<body>
+<main class="mq-page page-catalogue-contenu nv-page" id="page"></main>
+
+<div class="mq-outils" id="outils">
+  <button type="button" id="bTel" aria-pressed="false">Téléphone</button>
+  <button type="button" id="bSombre" aria-pressed="false">Mode sombre</button>
+  <button type="button" id="bFermer" aria-label="Fermer ce panneau">×</button>
+</div>
+<div class="mq-tel" id="tel" hidden><iframe title="Vue téléphone" id="cadre"></iframe></div>
+
+<script>
+// De vraies cartes de l'application, avec leurs vraies dates.
+var CARTES = [
+  { zone: 'nouveau', fiche: 'nouvelle', theme: 'Emploi et contrats', icone: 'bi-briefcase', titre: 'Territoires zéro chômeur de longue durée : un CDI près de chez vous quand la recherche d’emploi dure depuis longtemps', jour: '7 déc. 2026' },
+  { zone: 'nouveau', fiche: 'maj', theme: 'Budget et droits', icone: 'bi-cash-coin', titre: 'Je suis au RSA et je reprends un emploi : que se passe-t-il pour mes droits ?', jour: '7 déc. 2026' },
+  { zone: 'nouveau', theme: 'Budget et droits', icone: 'bi-cash-coin', titre: 'Gaz : le prix repère augmente de 5,8 % au 1er décembre',
+    nature: 'Communiqué de la Commission de régulation de l’énergie', source: 'Commission de régulation de l’énergie (cre.fr)', publie: ['9 nov. 2026', '9 novembre 2026'], vigueur: ['1er déc. 2026', '1er décembre 2026'], verifie: '7 déc. 2026',
+    concerne: 'Les personnes dont le contrat de gaz suit le prix repère',
+    change: 'Le prix repère du gaz augmente en moyenne de 5,8 % toutes taxes comprises, soit environ 16 € de plus en moyenne sur la facture de décembre.' },
+  { zone: 'nouveau', avenir: true, theme: 'Mobilité', icone: 'bi-car-front', titre: 'Train : certains vélos ne sont plus acceptés dans les TGV et les Intercités', presente: true,
+    nature: 'Nouvelle règle de transport de la SNCF', source: 'Service-Public (service-public.gouv.fr)', publie: ['28 oct. 2026', '28 octobre 2026'], vigueur: ['13 déc. 2026', '13 décembre 2026'], verifie: '7 déc. 2026',
+    concerne: 'Les personnes qui prennent un TGV INOUI ou un train Intercités avec un vélo, un gyropode ou un hoverboard',
+    change: 'Les vélos à pneus très larges, à plus de deux roues ou plus grands qu’un vélo classique ne sont plus acceptés.' },
+  { zone: 'avenir', avenir: true, theme: 'Budget et droits', icone: 'bi-cash-coin', titre: 'Prime de Noël versée à partir du 15 décembre 2026',
+    nature: 'Information du Gouvernement', source: 'Info.gouv.fr (info.gouv.fr)', publie: null, vigueur: ['15 déc. 2026', '15 décembre 2026'], verifie: '7 déc. 2026',
+    concerne: 'Les personnes qui touchent certaines aides', change: 'La prime de Noël est versée à partir du 15 décembre 2026.' },
+  { mois: 'Novembre 2026', theme: 'Près de chez vous', icone: 'bi-folder', titre: 'Métallurgie : formations financées pour 500 salariés de la région', presente: true,
+    nature: 'Convention entre l’État et l’Opco 2i', source: 'Cap Métiers Nouvelle-Aquitaine (cap-metiers.fr)', publie: ['24 nov. 2026', '24 novembre 2026'], vigueur: null, verifie: '27 nov. 2026',
+    concerne: 'Salariés et entreprises de la métallurgie en Nouvelle-Aquitaine, surtout les petites entreprises',
+    change: 'Une convention 2026-2027 prévoit de former 500 salariés dans 100 entreprises de la métallurgie de la région.' },
+  { theme: 'Mobilité', icone: 'bi-car-front', titre: 'Aide au carburant de 100 euros : ouverte aux aides à domicile',
+    nature: 'Information du ministère du Travail et des Solidarités', source: 'Ministère des Solidarités (solidarites.gouv.fr)', publie: ['5 nov. 2026', '5 novembre 2026'], vigueur: ['1er oct. 2026', '1er octobre 2026'], verifie: '27 nov. 2026',
+    concerne: 'Aides à domicile qui roulent en moyenne plus de 30 kilomètres par jour avec leur véhicule personnel',
+    change: 'Pour la période du 1er octobre au 31 décembre 2026, les aides à domicile peuvent recevoir l’aide au carburant de 100 euros.' },
+  { mois: 'Juin 2026', theme: 'Emploi et contrats', icone: 'bi-briefcase', titre: 'Revalorisation du SMIC au 1er juin 2026',
+    nature: 'Mécanisme légal de revalorisation en cours d’année', source: 'Info.gouv.fr (info.gouv.fr)', publie: ['18 mai 2026', '18 mai 2026'], vigueur: ['1er juin 2026', '1er juin 2026'], verifie: '',
+    concerne: 'Les salariés rémunérés au SMIC, et les montants calculés à partir du SMIC',
+    change: 'Le SMIC augmente de 2,41 % au 1er juin 2026.' }
+];
+
+function pastille(texte, classe, icone) { return '<span class="comprendre-le-cadre-pastille' + (classe ? ' ' + classe : '') + '">' + (icone ? '<i class="bi ' + icone + '" aria-hidden="true"></i>' : '') + texte + '</span>'; }
+function vigueur(c, long) {
+  return c.avenir ? pastille('À partir du ' + c.vigueur[long], 'comprendre-le-cadre-pastille--a', 'bi-hourglass-split')
+    : pastille('En vigueur depuis le ' + c.vigueur[long], 'mq-vig', 'bi-check-circle-fill');
+}
+function publie(c, long) { return pastille((c.presente ? 'Présenté le ' : 'Texte publié le ') + c.publie[long], 'mq-pub', 'bi-file-earmark-text'); }
+function entete(c, pastilles, theme, ouvrable) {
+  return '<summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + theme + '</span><span class="comprendre-le-cadre-chg-titre">' + c.titre + '</span>' +
+    '<span class="nv-droite"><span class="nv-icone"><i class="bi ' + c.icone + '" aria-hidden="true"></i></span><span class="comprendre-le-cadre-chg-fleche" aria-hidden="true"><span class="cc-repere-lire">Lire</span><span class="cc-repere-fermer">Fermer</span><i class="bi bi-chevron-down"></i></span></span></summary>';
+}
+function carte(c) {
+  var theme = '<span class="comprendre-le-cadre-pastille nv-theme"><i class="bi ' + c.icone + ' nv-mini" aria-hidden="true"></i>' + c.theme + '</span>';
+  if (c.fiche) {
+    var neuve = c.fiche === 'nouvelle';
+    return '<details class="comprendre-le-cadre-chg nv-carte">' + entete(c, pastille(neuve ? 'Nouvelle fiche' : 'Fiche mise à jour', neuve ? 'comprendre-le-cadre-pastille--v' : 'comprendre-le-cadre-pastille--m') + pastille((neuve ? 'Ajoutée le ' : 'Mise à jour le ') + c.jour), theme) +
+      '<div class="comprendre-le-cadre-chg-corps"><p class="mb-0">Ici, la fiche en entier, comme aujourd’hui.</p></div></details>';
+  }
+  var dates = (c.vigueur ? '<span class="mq-date">' + vigueur(c, 0) + '</span>' : '') + (c.publie ? '<span class="mq-date">' + publie(c, 0) + '</span>' : '');
+  return '<details class="comprendre-le-cadre-chg nv-carte' + (c.avenir ? ' comprendre-le-cadre-chg--avenir' : '') + '">' + entete(c, dates, theme) +
+    '<div class="comprendre-le-cadre-chg-corps"><div class="mq-dates">' + (c.vigueur ? vigueur(c, 1) : '') + (c.publie ? publie(c, 1) : '') + '</div>' +
+    '<div class="mq-infos"><p><span>Nature du texte :</span> ' + c.nature + '</p><p><span>Source :</span> ' + c.source + '</p></div>' +
+    '<p class="comprendre-le-cadre-digest-concerne small mb-1"><strong>Concerne :</strong> ' + c.concerne + '</p>' +
+    '<p class="comprendre-le-cadre-digest-cle mb-2"><strong>Ce qui change.</strong> ' + c.change + '</p>' +
+    '<p class="comprendre-le-cadre-digest-source mb-0"><span class="comprendre-le-cadre-digest-btn-source"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Ouvrir la source officielle</span></p>' +
+    (c.verifie ? '<p class="comprendre-le-cadre-digest-verifie mb-0 mt-2">' + pastille('Vérifié le ' + c.verifie, '', 'bi-patch-check-fill') + '</p>' : '') +
+    '</div></details>';
+}
+
+function repere(marque, texte) { return '<li>' + marque + '<span>' + texte + '</span></li>'; }
+var bord = function (c) { return '<span class="mq-bord' + (c ? ' mq-bord--' + c : '') + '" aria-hidden="true"></span>'; };
+var legende = '<details class="mq-legende"><summary><i class="bi bi-info-circle" aria-hidden="true"></i> Comprendre les cartes<i class="bi bi-chevron-down mq-legende-fleche" aria-hidden="true"></i></summary><div class="mq-boite">' +
+  '<div><h3>Les dates et les fiches</h3><ul>' +
+  repere(pastille('En vigueur depuis', 'mq-vig', 'bi-check-circle-fill'), 'S’applique déjà.') +
+  repere(pastille('À partir du', 'comprendre-le-cadre-pastille--a', 'bi-hourglass-split'), 'Pour plus tard.') +
+  repere(pastille('Texte publié le', 'mq-pub', 'bi-file-earmark-text'), 'Sortie du texte.') +
+  repere(pastille('Nouvelle fiche', 'comprendre-le-cadre-pastille--v'), 'Fiche toute neuve.') +
+  repere(pastille('Fiche mise à jour', 'comprendre-le-cadre-pastille--m'), 'Fiche modifiée.') +
+  '</ul></div><div><h3>Le bord des cartes</h3><ul>' +
+  repere(bord('vert'), 'Nouveau : moins de 7 jours.') +
+  repere(bord('orange'), 'À venir.') +
+  repere(bord(''), 'Les autres, rangées par mois.') +
+  '</ul><h3 class="mt-3">Le dessin à droite</h3><ul>' +
+  repere('<span class="nv-icone"><i class="bi bi-briefcase" aria-hidden="true"></i></span>', 'Le thème de la carte.') +
+  '</ul></div></div></details>';
+var html = '<h1 class="h4">Droits et règles : ce qui change</h1>' + legende + '<section class="nv-zone nv-zone--nouveau"><h2 class="nv-zone-titre"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</h2>';
+var zoneOuverte = 'nouveau';
+CARTES.forEach(function (c) {
+  var z = c.zone || '';
+  if (z !== zoneOuverte) {
+    if (zoneOuverte) { html += '</section>'; }
+    if (z === 'avenir') { html += '<section class="nv-zone nv-zone--avenir"><h2 class="nv-zone-titre"><i class="bi bi-hourglass-split" aria-hidden="true"></i> À venir</h2>'; }
+    zoneOuverte = z;
+  }
+  if (c.mois) { html += '<h2 class="nv-mois">' + c.mois + '</h2>'; }
+  html += carte(c);
+});
+document.getElementById('page').innerHTML = html;
+
+var racine = document.documentElement, params = new URLSearchParams(location.search);
+function sombre(oui) {
+  if (oui) { racine.setAttribute('data-theme', 'sombre'); } else { racine.removeAttribute('data-theme'); }
+  document.getElementById('bSombre').setAttribute('aria-pressed', oui ? 'true' : 'false');
+}
+if (params.has('tel')) { racine.classList.add('mq-dans-tel'); }
+sombre(params.has('sombre'));
+function majTelephone() {
+  var ouvert = !document.getElementById('tel').hidden;
+  if (ouvert) { document.getElementById('cadre').src = location.pathname + '?tel=1' + (racine.getAttribute('data-theme') === 'sombre' ? '&sombre=1' : ''); }
+}
+document.getElementById('bSombre').addEventListener('click', function () { sombre(racine.getAttribute('data-theme') !== 'sombre'); majTelephone(); });
+document.getElementById('bTel').addEventListener('click', function () {
+  var t = document.getElementById('tel'); t.hidden = !t.hidden;
+  this.setAttribute('aria-pressed', t.hidden ? 'false' : 'true');
+  majTelephone();
+});
+document.getElementById('tel').addEventListener('click', function (e) { if (e.target === this) { this.hidden = true; document.getElementById('bTel').setAttribute('aria-pressed', 'false'); } });
+document.getElementById('bFermer').addEventListener('click', function () { document.getElementById('outils').hidden = true; document.getElementById('outils').style.display = 'none'; });
+</script>
+</body>
+</html>

@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-10', origine: 'nous', titre: 'Droits et règles : de mauvaises dates sur des changements plus anciens',
+    signale: 'Seize changements affichaient « Depuis le 1er septembre 2026 », même la hausse du Smic du 1er juin.',
+    corrige: 'Chaque changement reprend la date écrite dans son texte officiel.' },
   { date: '2026-12-08', origine: 'nous', titre: 'Mes modèles à compléter : « Continuer » semblait ne rien faire',
     signale: 'Sans modèle choisi, un message disait quoi faire, mais plus bas, hors de l’écran.',
     corrige: 'L’écran descend jusqu’à ce message.' },

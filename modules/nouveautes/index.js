@@ -543,7 +543,8 @@ function _nvCorpsRegles() {
       (f.q ? 'Rien trouvé pour « ' + _nvEchap(f.q) + ' » avec ces filtres.' : (tousVus ? cfg.vusTout : 'Rien ne correspond à ce filtre.')) + '</strong></p>' +
       '<button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>';
   }
-  return _nvTeteHtml(ent, onglet, rep.neufs.length, rep.avenir.length, _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)', '', true)) + filtres + corps;
+  return _nvTeteHtml(ent, onglet, rep.neufs.length, rep.avenir.length, _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)', '', true)) + filtres +
+    (ent === 'regles' && liste.length && typeof comprendreLeCadreRenduLegende === 'function' ? comprendreLeCadreRenduLegende(true, true) : '') + corps;
 }
 
 function _nvPanneauRegles() {
@@ -665,7 +666,9 @@ function _nvRedessinerRegles(groupe, valeur, champ) {
   if (!zone || !_nvEstListe()) { return; }
   var pos = null, q0 = document.getElementById('nvQ'), y = window.pageYOffset;   // on reste où l'on est : « Voir les 20 suivants » ne renvoie plus en haut (consigne 424)
   if (champ && q0) { pos = q0.selectionStart; }
+  var legende = zone.querySelector('.cc-legende'), legendeOuverte = !!(legende && legende.open);
   zone.innerHTML = _nvCorpsRegles();
+  if (legendeOuverte && (legende = zone.querySelector('.cc-legende'))) { legende.open = true; }
   _nvBrancherCorpsRegles(zone);
   if (champ) { var q = document.getElementById('nvQ'); if (q) { q.focus({ preventScroll: true }); if (pos !== null) { q.setSelectionRange(pos, pos); } } window.scrollTo(0, y); return; }
   var b = groupe ? zone.querySelector('[data-nv-g="' + groupe + '"][data-nv-v="' + valeur + '"]') : null;

@@ -14,6 +14,17 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-10 | Barre des étapes, sur téléphone | chaque étape a la largeur d'un doigt ; à partir de sept ou huit étapes la rangée glisse, avec l'étape en cours à l'écran | à condenser
+2026-12-10 | Droits et règles | Film « Lire une fiche de droits » refait avec les dates en couleur et la légende ; le bouton de la légende a un contour ; une source sans titre montre le nom du site | fait le 2026-12-10
+2026-12-10 | Noms de trois chemins | « Ma lettre de motivation », « M’entraîner à l’entretien » et « Le refaire moi-même », partout (titres, cartes, aide, recherche) ; ligne dans les Nouveautés | repris
+2026-12-10 | Titres des pages, sur téléphone | titres à 24 px au lieu de 30 : moins de titres sur deux ou trois lignes | à condenser
+2026-12-10 | La mise en page du CV | l'aide de l'ampoule explique les boutons du mode simple et suit le panneau affiché ; ligne dans les Nouveautés | repris
+2026-12-10 | Pages de présentation, CV | un mot « Modèle, couleur, formes » sur les neuf pages où l'on fait un CV, sur la page d'introduction et dans le diaporama | à condenser
+2026-12-10 | Droits et règles | Les dates en couleur (en vigueur, à partir du, texte publié), une légende repliable, la nature du texte et la source sur la carte ouverte | fait le 2026-12-10
+2026-12-10 | Mes documents, mise en page du CV | un film « Modèle, couleur, formes » montre le choix simple, en versions ordinateur et téléphone, avec ses repères | à condenser
+2026-12-10 | Affichage sur tablette | quand les boutons du haut sont rangés, la page remonte comme sur téléphone | à condenser
+2026-12-10 | Droits et règles | Les changements plus anciens affichent la date écrite dans leur texte (la hausse du Smic : 1er juin, et non 1er septembre) | fait le 2026-12-10
+2026-12-09 | Mes documents | Mise en page du CV : premier modèle tiré au hasard, mode simple (dé, équerre, retour, défilé de tous les modèles, couleurs) et « Plus d’options » pour le panneau complet | fait le 2026-12-09
 2026-12-08 | Nouveautés | « Nouveautés de l’application » : on peut chercher un mot, comme dans les droits et les chiffres | fait le 2026-12-08
 2026-12-08 | Employeurs près de chez moi | Montpon et alentours : 51 employeurs ajoutés et 20 fiches mises à jour (calendrier des pompiers, vérifié au répertoire officiel) | fait le 2026-12-08
 2026-12-08 | Nouveautés | Les quatre films de la page montrent le nouvel affichage : « Tout », « Nouveau », « À venir » et les listes courtes | fait le 2026-12-08
@@ -752,3 +763,14 @@
 - 2026-12-07 : Analyser ma candidature, la barre des étapes permet de revenir là où rien ne peut être effacé (de l’assistant à « Préparer », des corrections au résultat) ; revenir sur « Préparer » ne fait plus oublier les points mis de côté.
 - 2026-12-07 : Comprendre les chiffres, la carte « Inflation » montre les prix de l’énergie et des aliments un par un, ce qui est annoncé pour le gaz, et un bouton vers la fiche « chèque énergie et factures impayées » ; la fiche « L’inflation » des Nouveautés reprend le même détail.
 - 2026-12-07 : Comprendre le cadre, cinq liens vers des pages disparues sont remplacés dans quatre fiches (contrat d’engagement, régularisation par le travail, métiers et intelligence artificielle, formation avant l’embauche).
+- 2026-12-09 : CV, une forme touchée sur l’aperçu a une poubelle pour l’effacer ; mode simple, « Voir vos expériences » et, sur téléphone, « Résumé de votre CV » et « Plus d’options » sur la même ligne.
+- 2026-12-09 : CV, sur une forme touchée, les icônes restent debout quand elle tourne, nouveau bouton « Étirer » (un rond devient un ovale), « Tourner » absent sur un rond parfait.
+- 2026-12-09 : CV, nouvelle carte « Formes géométriques » (Aucune, Figures, Composition) dans la mise en page : 60 compositions à poser dans le coin de votre choix, 9 nouvelles figures, 2 à 4 figures au hasard, outils de la forme toujours visibles au bord de la page.
+- 2026-12-09 : sur téléphone, l’espace vide en haut des pages est récupéré, et les flèches des boutons rangés deviennent pleines, à la couleur d’accent choisie.
+- 2026-12-09 : CV, la carte « Formes géométriques » devient un défilé d’images (Aucune, Au hasard, compositions), sous « Couleur » ; les réglages ne s’ouvrent qu’une fois une forme choisie ; le dé respecte ce choix (Aucune : jamais de forme).
+- 2026-12-10 : accueil sur téléphone, le message « Envie de lire plus confortablement ? » tient sur deux lignes au lieu de trois (texte plus court : « Agrandissez le texte ou changez la police avec la roue dentée, en haut de la page. »).
+- 2026-12-10 : CV, le dé (et le choix d'un modèle) répond environ six fois plus vite : tous les réglages tirés sont posés d'un coup, le CV n'est redessiné qu'une fois.
+- 2026-12-10 : CV, le dé, le choix d'un modèle et le changement « Chronologique / Compétences / Mixte » ne refont plus toute la page (plus de CV qui disparaît, beaucoup plus rapide) ; les 60 compositions s'affichent par trois et se replient en haut comme en bas ; message des coordonnées sans répétition ; sur téléphone, « Résumé du CV » et « Plus d'options » mieux séparés.
+- 2026-12-09 : sur téléphone, le titre « Vos documents » tient sur une seule ligne (classe `titre-une-ligne`, réutilisable pour tout titre court).
+- 2026-12-09 : CV, les modèles, la couleur et les formes géométriques s'ouvrent chacun derrière un gros bouton (fermés au départ) ; poser ou effacer des formes est instantané (le CV n'est plus reconstruit en entier).
+- 2026-12-09 : CV, les formes se choisissent par une deuxième rangée de quatre boutons sous le dé (Aucune, Figures, Composition, deux dés pour en tirer d’autres), sans message ; palette « Couleur » repliée derrière un gros bouton ; Plein / Contour et Étirer sur chaque forme touchée ; le choix parmi les 60 compositions est dans « Plus d’options ».

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les formes en défilé, comme les modèles (09/12/2026)</title>
+<!-- Cette maquette charge les VRAIES feuilles de style de l'application : l'écran ci-dessous est celui du mode simple, à l'identique. Seule la carte « Formes géométriques » est nouvelle. Ouvrir à la largeur d'un téléphone (375 px). -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/mise-en-page-maquette.css">
+<style>
+body { max-width: 430px; margin: 0 auto; padding: 0 0 5.5rem; background: var(--bg-page, #f6f8fb); }
+.mq-bandeau { position: sticky; top: 0; z-index: 30; background: #1d2433; color: #fff; padding: .45rem .6rem; font-size: .8rem; display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.mq-bandeau b { flex: 1 1 100%; font-size: .78rem; font-weight: 600; }
+.mq-bandeau button { border: 1px solid #fff; background: transparent; color: #fff; border-radius: .4rem; padding: .25rem .55rem; font: inherit; font-size: .78rem; cursor: pointer; }
+.mq-bandeau button.on { background: #fff; color: #1d2433; font-weight: 700; }
+.ecran-app { padding: .6rem .7rem 1rem; }
+.mq-entete { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--accent); border-radius: .6rem; background: var(--bg-card); padding: .55rem .7rem; font-weight: 700; color: var(--text-strong); margin-bottom: .6rem; }
+.mq-entete .p { background: var(--accent); color: #fff; width: 1.9rem; height: 1.9rem; border-radius: .4rem; display: grid; place-items: center; font-size: .8rem; }
+.mq-entete .v { margin-left: auto; font-size: .7rem; }
+.mep-mq .ms-haut { margin-bottom: .6rem; }
+.mq-cv-cadre { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-subtle); padding: .5rem; margin-bottom: .7rem; }
+.cv { position: relative; width: 100%; aspect-ratio: 794 / 1123; background: #fff; overflow: hidden; color: #2f6690; border: 1px solid #d9dee6; }
+.cv .bloc { position: absolute; background: #2f6690; color: #fff; font-weight: 700; display: grid; place-items: center; text-align: center; font-size: .7rem; line-height: 1.1; }
+.cv .barre { position: absolute; left: 6%; right: 6%; height: 3.4%; background: #2f6690; border-radius: 4px; }
+.cv .l { position: absolute; left: 7%; height: 1px; background: #7a8497; opacity: .55; }
+.cv svg.f { position: absolute; mix-blend-mode: multiply; opacity: .32; pointer-events: none; }
+.cv svg.f.contour * { fill: none !important; stroke: currentColor; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.mep-mq .mini { position: relative; }
+.mep-mq .mini svg { position: absolute; width: 46px; height: 46px; color: #2f6690; }
+.mep-mq .vign.ms-vig .vign-nom { font-size: .72rem; }
+.ms-bulle.mq-bulle-formes { top: calc(100% + 4px); }
+.ms-carte-tete { position: relative; }
+.mq-exemples { display: flex; gap: 6px; margin: .3rem 0 .5rem; align-items: center; }
+.mq-exemples svg { width: 34px; height: 34px; color: #2f6690; flex: 0 0 auto; }
+.mq-reglages { border-top: 1px dashed var(--border-strong); margin-top: .5rem; padding-top: .5rem; }
+.mq-coins { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.mq-coin { border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 9px; padding: .3rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .7rem; color: var(--text); min-height: 4.2rem; }
+.mq-coin.on { border: 2px solid var(--accent); background: var(--accent-bg-subtle); color: var(--accent-texte); font-weight: 700; padding: calc(.3rem - 1px); }
+.mq-coin .pg { width: 26px; height: 36px; background: #fff; border: 1px solid #b6c3d8; position: relative; }
+.mq-coin .pg i { position: absolute; width: 11px; height: 11px; background: var(--accent); border-radius: 50%; opacity: .75; }
+.mq-coin .pg i.hg { left: -1px; top: -1px; } .mq-coin .pg i.hd { right: -1px; top: -1px; } .mq-coin .pg i.bg { left: -1px; bottom: -1px; } .mq-coin .pg i.bd { right: -1px; bottom: -1px; }
+.mq-coin .att { color: #b26a00; font-weight: 800; }
+[data-theme="sombre"] .mq-coin .att { color: #ffc66b; }
+.mq-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 4.4rem; width: min(400px, calc(100% - 1.2rem)); background: #1d2433; color: #fff; border-radius: .7rem; padding: .55rem .8rem; font-size: .85rem; z-index: 40; display: flex; gap: .6rem; align-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.mq-toast[hidden] { display: none; }
+.mq-toast button { border: 1px solid #fff; background: transparent; color: #fff; border-radius: .4rem; padding: .3rem .6rem; font: inherit; white-space: nowrap; }
+.mq-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(430px, 100%); background: var(--bg-card); border-top: 1px solid var(--border-strong); padding: .5rem .6rem; display: flex; gap: .5rem; z-index: 35; }
+.mq-nav .btn { min-height: 44px; }
+.mq-nav .btn-primary { flex: 1; }
+.notes { margin: 1rem .7rem; font-size: .9rem; }
+.notes h2 { font-size: 1.05rem; margin: .2rem 0 .4rem; }
+.notes table { width: 100%; border-collapse: collapse; font-size: .8rem; margin: .4rem 0 .8rem; }
+.notes th, .notes td { border: 1px solid var(--border-strong); padding: .3rem .4rem; vertical-align: top; text-align: left; }
+.notes .reco { background: #e7f6ec; border: 1px solid #8fcea4; border-radius: .5rem; padding: .55rem .7rem; margin-bottom: .7rem; color: #14301f; }
+.notes .risque { background: #fff4e0; border: 1px solid #f0c27a; border-radius: .5rem; padding: .55rem .7rem; margin-bottom: .7rem; color: #3b2a08; }
+.notes .question { background: #e7f0ff; border: 1px solid #9db0cc; border-radius: .5rem; padding: .55rem .7rem; color: #14213d; }
+.notes ul { padding-left: 1.1rem; margin: .3rem 0; }
+</style>
+</head>
+<body data-theme="clair">
+<div class="mq-bandeau" id="haut">
+  <b>Maquette : les formes en défilé (rien n'est branché sur l'application)</b>
+  <button type="button" data-th="clair" class="on">Clair</button>
+  <button type="button" data-th="sombre">Sombre</button>
+  <button type="button" id="allerFormes">Aller à la carte Formes ↓</button>
+  <button type="button" id="allerNotes">Notes ↓</button>
+</div>
+
+<div class="ecran-app mep-mq mep-simple">
+  <div class="mq-entete"><span class="p">▶</span> Les réglages du CV <span class="v">▾</span></div>
+
+  <div class="ms-haut" id="msHaut">
+    <div class="ms-titre"><h3>Choisissez un modèle</h3><button type="button" class="ms-aide-rond" id="msAide" title="Que font ces boutons ?" aria-label="Que font ces boutons ?" aria-expanded="false" aria-controls="msBulle"><span aria-hidden="true">💡</span></button>
+      <div class="ms-bulle" id="msBulle" role="region" aria-label="Que font ces boutons ?" hidden><ul><li><span aria-hidden="true">🎲</span> Style rapide : un style complet au hasard.</li><li><span aria-hidden="true">📐</span> Mise en page : fait tenir le CV sur une page, ou remplit l’espace.</li><li><span aria-hidden="true">↩️</span> Retour : revient en arrière.</li></ul></div></div>
+    <details class="ms-info ms-intro" id="msIntro"><summary><span aria-hidden="true">🎲</span> Comment ça marche ?</summary><p>Toutes vos informations sont déjà sur le CV. Choisissez un modèle, ou touchez le dé pour en essayer un au hasard.</p></details>
+    <div class="ms-duo"><button type="button" class="ms-gros" id="msDe" title="Style rapide : un style complet au hasard" aria-label="Style rapide : un style complet au hasard"><span aria-hidden="true">🎲</span></button><button type="button" class="ms-gros" id="msMep" title="Mise en page" aria-label="Mise en page"><span aria-hidden="true">📐</span></button><button type="button" class="ms-petit" id="msRetour" title="Revenir en arrière" aria-label="Revenir en arrière" disabled><span aria-hidden="true">↩️</span></button></div>
+  </div>
+
+  <div class="ms-sur-cv" style="margin-bottom:.5rem"><button type="button" class="ms-grand" id="msGrand" style="width:100%"><i class="bi bi-zoom-in" aria-hidden="true"></i> Voir en grand</button></div>
+  <div class="mq-cv-cadre" id="cvCadre"><div class="cv" id="cv"></div></div>
+
+  <div class="ms-presentation">
+    <div class="ms-carte"><div class="ms-carte-tete"><h4>Voir vos expériences :</h4><button type="button" class="ms-aide-rond ms-i" aria-label="Quelle différence entre les trois ?"><span aria-hidden="true">i</span></button></div>
+      <div class="ms-modes"><button type="button" class="ms-mode on">Chronologique</button><button type="button" class="ms-mode">Compétences</button><button type="button" class="ms-mode">Mixte</button></div></div>
+  </div>
+  <details class="ms-info ms-bilan" style="margin-bottom:.7rem"><summary><span aria-hidden="true">📐</span> Ce que «&nbsp;Mise en page&nbsp;» a fait</summary></details>
+
+  <!-- L'ANCIENNE carte « Formes géométriques » (Aucune / Figures / Composition) se trouvait ici : elle disparaît, remplacée par la carte placée plus bas. -->
+
+  <div class="ms-choix"><div class="ms-carte"><div class="ms-carte-tete"><h4>Les modèles (38)</h4></div><p class="ms-aide">Faites glisser pour voir les autres.</p>
+    <div class="ms-defile" id="defMod"></div>
+    <button type="button" class="ms-bt ms-large">Voir tous les modèles</button></div></div>
+
+  <div class="ms-couleur"><div class="ms-carte"><h4>Couleur</h4><div class="ms-pastilles" id="pastCV"></div></div></div>
+
+  <!-- ===== NOUVEAU : la carte Formes géométriques, en défilé, comme les modèles ===== -->
+  <div class="ms-formes-simple" id="blocFormes"><div class="ms-carte ms-formes">
+    <div class="ms-carte-tete"><h4>Formes géométriques</h4><button type="button" class="ms-aide-rond ms-i" id="btI" aria-expanded="false" aria-controls="bulleF" title="C’est quoi, une figure ? une composition ?" aria-label="C’est quoi, une figure ? une composition ?"><span aria-hidden="true">i</span></button>
+      <div class="ms-bulle mq-bulle-formes" id="bulleF" role="region" aria-label="Figures et compositions" hidden>
+        <ul><li><b>Une figure</b> : une forme simple (rond, losange, hexagone, anneau...).</li></ul>
+        <div class="mq-exemples" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="currentColor" opacity=".55"/></svg>
+          <svg viewBox="0 0 100 100"><polygon points="50,4 96,50 50,96 4,50" fill="currentColor" opacity=".55"/></svg>
+          <svg viewBox="0 0 100 100"><polygon points="25,4 75,4 98,50 75,96 25,96 2,50" fill="currentColor" opacity=".55"/></svg>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="14" opacity=".55"/></svg>
+        </div>
+        <ul><li><b>Une composition</b> : un petit groupe de figures, déjà dessiné, posé dans un coin (exemple : « Anneaux »). Vous pouvez ensuite le déplacer comme une seule forme.</li></ul>
+        <div class="mq-exemples" aria-hidden="true"><svg viewBox="0 0 100 100" style="width:44px;height:44px"><circle cx="62" cy="62" r="34" fill="none" stroke="currentColor" stroke-width="9" opacity=".55"/><circle cx="62" cy="62" r="18" fill="none" stroke="currentColor" stroke-width="9" opacity=".55"/></svg></div>
+      </div>
+    </div>
+    <p class="ms-aide">Faites glisser, touchez pour poser sur le CV.</p>
+    <div class="ms-defile" id="defFormes"></div>
+    <button type="button" class="ms-bt ms-large" id="btTous">Voir toutes les compositions (60)</button>
+    <p class="ms-aide" id="etatF" aria-live="polite" style="margin-top:.5rem"></p>
+    <div class="mq-reglages" id="reglF" hidden></div>
+  </div></div>
+
+  <div class="bloc-valider-mep"><div class="valider-infos"><div class="ms-ligne-bas"><details class="ms-resume"><summary>Résumé de votre CV</summary><div class="info-page"><span>1 expérience affichée sur 1</span></div></details><button type="button" class="ms-bascule">Plus d’options<svg class="ic" viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button></div></div></div>
+</div>
+
+<div class="mq-toast" id="toast" hidden><span id="toastTxt"></span><button type="button" id="toastCv">Voir le CV ↑</button></div>
+<div class="barre-navigation-fixe"><div class="d-flex justify-content-between align-items-center mt-4 barre-navigation"><button class="btn btn-nav-erip btn-lg" type="button">← Retour</button><button class="btn btn-nav-erip btn-accueil" type="button" aria-label="Accueil"><i class="bi bi-house-door" aria-hidden="true"></i> Accueil</button><button type="button" class="btn btn-primary btn-lg">Valider le CV →</button></div></div>
+
+<div class="notes" id="notes">
+  <h2>L'analyse : quelle est la meilleure façon, sur téléphone ?</h2>
+  <p>Je suis parti de ce que vous voyez dans l'application aujourd'hui et de ce que la personne sait déjà faire : <b>faire glisser une rangée de petites images et toucher celle qui lui plaît</b> (les modèles). C'est le geste le plus simple de l'écran. Les formes peuvent l'utiliser telles quelles.</p>
+  <table>
+    <tr><th>Piste</th><th>Clarté sur téléphone</th><th>Défaut</th></tr>
+    <tr><td><b>A.</b> Trois boutons de mots (état actuel : Aucune / Figures / Composition)</td><td>Moyenne : il faut comprendre trois mots avant de voir quoi que ce soit.</td><td>Choix abstrait, puis une deuxième série de réglages.</td></tr>
+    <tr><td><b>B.</b> Même carte sous les dés (ma maquette précédente)</td><td>Moins bonne, vous l'avez dit : un choix avant tout résultat.</td><td>Même défaut que A, en plus haut.</td></tr>
+    <tr><td><b>C.</b> Étape après la validation du modèle</td><td>Guidée, mais une étape de plus.</td><td>Allonge un parcours déjà long ; on ne revient pas facilement en arrière.</td></tr>
+    <tr><td><b>D.</b> Défilé d'images, comme les modèles (cette maquette)</td><td>La meilleure : on voit avant de choisir, un seul geste connu, aucun mot technique.</td><td>Les petites images doivent bien montrer une forme collée au coin (voir « risqué »).</td></tr>
+  </table>
+  <div class="reco"><b>Recommandé : la piste D.</b>
+    <ul>
+      <li>La première image est « Aucune » (déjà cochée) : aucune forme ne surgit sans que la personne l'ait choisie.</li>
+      <li>La deuxième est « Au hasard » (2 à 4 figures) ; les suivantes sont des compositions. Un « Voir toutes (60) » ouvre la grille, comme « Voir tous les modèles ».</li>
+      <li>Les réglages (coin, couleur, remplissage) ne s'ouvrent que lorsqu'une forme est choisie. Quatre images de coin, des pastilles, deux boutons : rien à lire.</li>
+      <li>La carte passe <b>sous « Couleur »</b> : on choisit le modèle, la couleur, puis la décoration. L'ancienne carte (3 boutons) disparaît de dessous le CV.</li>
+      <li><b>Le dé</b> respecte ce choix : sur « Aucune », il ne pose jamais de forme ; sur « Au hasard » ou une composition, il en tire une autre. Plus de surprise, et pas de question à poser.</li>
+      <li>Tout se garde : 60 compositions, 22 figures, coins, couleurs, plein / contour, outils sur la forme (déplacer, agrandir, étirer, tourner, foncer, effacer).</li>
+    </ul></div>
+  <div class="risque"><b>Simple / risqué (audit du code réel)</b>
+    <ul>
+      <li><b>Simple</b> : le défilé, les vignettes, « Voir tous » et les réglages existent déjà dans le code (carte actuelle et grille). Il s'agit de les assembler dans la même forme que les modèles.</li>
+      <li><b>Risqué</b> : une composition collée au coin se voit mal en petit (certaines sortent de la page). Il faut des images de 70 px bien contrastées, avec la couleur du CV. À valider à l'écran avant de coder ; si l'une est illisible, je la remplace par sa version réduite.</li>
+      <li><b>Risqué</b> : le dé et le premier tirage doivent lire le choix courant, à trois endroits de <code>js/app.js</code>, avec leurs tests.</li>
+      <li><b>Point d'usage</b> : la carte est loin sous le CV ; après un choix, un message propose « Voir le CV ↑ » (essayez-le). Bénéfice annexe : les modèles pourraient l'avoir aussi.</li>
+      <li>Aucun point bloquant. En « Plus d'options », la même carte reste en tête de la rubrique des formes.</li>
+    </ul></div>
+  <div class="question"><b>À trancher</b>
+    <ul>
+      <li>La carte sous « Couleur » vous convient-elle, ou la préférez-vous juste sous « Les modèles » ?</li>
+      <li>Le message « Voir le CV ↑ » après chaque choix : on le garde ?</li>
+    </ul></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var COMPOS = [
+    ['anneaux', 'Anneaux', '<circle cx="62" cy="62" r="34" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="62" cy="62" r="18" fill="none" stroke="currentColor" stroke-width="9"/>'],
+    ['cercles', 'Trois cercles', '<circle cx="70" cy="70" r="34"/><circle cx="62" cy="62" r="22"/><circle cx="55" cy="55" r="12"/>'],
+    ['losanges', 'Losanges', '<polygon points="70,40 98,68 70,96 42,68"/><polygon points="36,54 54,72 36,90 18,72"/>'],
+    ['hexagones', 'Hexagones', '<polygon points="62,34 84,34 96,56 84,78 62,78 50,56"/><polygon points="34,62 52,62 62,80 52,98 34,98 24,80"/>'],
+    ['pilules', 'Pilules', '<rect x="28" y="52" width="70" height="18" rx="9"/><rect x="40" y="76" width="58" height="18" rx="9"/>'],
+    ['bulles', 'Bulles', '<circle cx="74" cy="74" r="22"/><circle cx="42" cy="84" r="12"/><circle cx="86" cy="40" r="9"/>'],
+    ['arcs', 'Arcs', '<path d="M100 100 L100 40 A60 60 0 0 0 40 100 Z"/><path d="M100 100 L100 66 A34 34 0 0 0 66 100 Z" opacity=".6"/>'],
+    ['triangles', 'Triangles', '<polygon points="100,34 100,100 34,100"/><polygon points="100,62 100,100 62,100" opacity=".6"/>']
+  ];
+  var FIG = ['<circle cx="50" cy="50" r="46"/>', '<polygon points="50,4 96,50 50,96 4,50"/>', '<polygon points="25,4 75,4 98,50 75,96 25,96 2,50"/>', '<circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14"/>', '<polygon points="4,4 96,4 4,96"/>', '<rect x="6" y="22" width="88" height="56" rx="12"/>'];
+  var MODELES = ['Standard', 'Bandeau pâle', 'Fond pâle', 'Épuré', 'Frise sobre', 'Cadre et barre', 'Rectangles arrondis', 'Titres à pictogrammes'];
+  var TEINTES = ['#9db8d9', '#a8d5ba', '#f3d58a', '#f0b4a8', '#d3b5e5', '#b5e0e0'];
+  var COULEURS_CV = ['#2e7d5b', '#2f6690', '#7d8790', '#b23a3a', '#6b3fa0', '#1e3a5f', '#1f7a72'];
+  var etat = { modele: 6, couleurCv: '#2f6690', forme: 'aucune', compo: 'anneaux', coin: 'bd', couleur: 'cv', teinte: '#9db8d9', style: 'plein', figs: [] };
+  function coul() { return etat.couleur === 'gris' ? '#8a8f98' : (etat.couleur === 'claire' ? etat.teinte : etat.couleurCv); }
+  function compo(id) { return COMPOS.filter(function (c) { return c[0] === id; })[0]; }
+  var TR = { bd: '', bg: 'scaleX(-1)', hd: 'scale(-1,-1)', hg: 'scaleY(-1)' };
+  var POS = { bd: 'right:-4%;bottom:-3%;', bg: 'left:-4%;bottom:-3%;', hd: 'right:-4%;top:-3%;', hg: 'left:-4%;top:-3%;' };
+  function tirerFigs() { var n = 2 + Math.floor(Math.random() * 3), places = [[62, 8, 17], [4, 55, 15], [64, 46, 18], [30, 78, 14]], o = []; for (var i = 0; i < n; i++) { o.push({ s: FIG[Math.floor(Math.random() * FIG.length)], x: places[i][0], y: places[i][1], w: places[i][2] }); } etat.figs = o; }
+  function cvHtml() {
+    var h = '<div class="bloc" style="left:6%;top:5%;width:27%;height:9%">Camille<br>MARTIN</div><div class="bloc" style="left:56%;top:5%;width:38%;height:6%">Agent de sécurité</div>';
+    h += '<div class="barre" style="top:21%"></div><div class="barre" style="top:46%"></div><div class="barre" style="top:66%"></div>';
+    for (var i = 0; i < 6; i++) { h += '<div class="l" style="top:' + (26 + i * 3.2) + '%;width:' + (i % 3 === 2 ? 36 : 70) + '%"></div>'; }
+    for (var j = 0; j < 4; j++) { h += '<div class="l" style="top:' + (51 + j * 3.2) + '%;width:' + (j % 2 ? 46 : 78) + '%"></div>'; }
+    for (var k = 0; k < 3; k++) { h += '<div class="l" style="top:' + (71 + k * 3.2) + '%;width:' + (k % 2 ? 40 : 60) + '%"></div>'; }
+    var ctr = etat.style === 'contour' ? ' contour' : '', col = coul();
+    if (etat.forme === 'figures') { etat.figs.forEach(function (f) { h += '<svg class="f' + ctr + '" viewBox="0 0 100 100" style="left:' + f.x + '%;top:' + f.y + '%;width:' + f.w + '%;color:' + col + '"><g fill="currentColor">' + f.s + '</g></svg>'; }); }
+    else if (etat.forme === 'compo') { h += '<svg class="f' + ctr + '" viewBox="0 0 100 100" style="' + POS[etat.coin] + 'width:46%;color:' + col + ';transform:' + TR[etat.coin] + '"><g fill="currentColor">' + compo(etat.compo)[2] + '</g></svg>'; }
+    $('cv').innerHTML = h;
+  }
+  function miniPage(corps, style) { return '<div class="mini" aria-hidden="true">' + corps + '</div>'; }
+  function vigFormes() {
+    var h = '';
+    h += '<button type="button" class="vign ms-vig' + (etat.forme === 'aucune' ? ' on' : '') + '" data-f="aucune" aria-pressed="' + (etat.forme === 'aucune') + '">' + miniPage('<svg viewBox="0 0 100 100" style="left:50%;top:50%;margin:-20px 0 0 -20px;width:40px;height:40px;color:#8a8f98"><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="8"/><line x1="26" y1="74" x2="74" y2="26" stroke="currentColor" stroke-width="8"/></svg>') + '<span class="vign-nom">' + (etat.forme === 'aucune' ? '✓ ' : '') + 'Aucune</span></button>';
+    h += '<button type="button" class="vign ms-vig' + (etat.forme === 'figures' ? ' on' : '') + '" data-f="figures" aria-pressed="' + (etat.forme === 'figures') + '">' + miniPage('<svg viewBox="0 0 100 100" style="left:34px;top:4px;width:20px;height:20px;color:#2f6690"><circle cx="50" cy="50" r="46" fill="currentColor" opacity=".5"/></svg><svg viewBox="0 0 100 100" style="left:4px;top:26px;width:22px;height:22px;color:#2f6690"><polygon points="50,4 96,50 50,96 4,50" fill="currentColor" opacity=".5"/></svg><svg viewBox="0 0 100 100" style="left:38px;top:28px;width:26px;height:26px;color:#2f6690"><polygon points="25,4 75,4 98,50 75,96 25,96 2,50" fill="currentColor" opacity=".5"/></svg>') + '<span class="vign-nom">' + (etat.forme === 'figures' ? '✓ ' : '') + 'Au hasard</span></button>';
+    COMPOS.forEach(function (c) {
+      var on = etat.forme === 'compo' && etat.compo === c[0];
+      h += '<button type="button" class="vign ms-vig' + (on ? ' on' : '') + '" data-c="' + c[0] + '" aria-pressed="' + on + '">' + miniPage('<svg viewBox="0 0 100 100" style="right:-5px;bottom:-5px;"><g fill="currentColor" opacity=".5">' + c[2] + '</g></svg>') + '<span class="vign-nom">' + (on ? '✓ ' : '') + c[1] + '</span></button>';
+    });
+    $('defFormes').innerHTML = h;
+  }
+  function vigModeles() {
+    var h = '';
+    MODELES.forEach(function (n, i) { var on = i === etat.modele; h += '<button type="button" class="vign ms-vig' + (on ? ' on' : '') + '" data-m="' + i + '" aria-pressed="' + on + '"><div class="mini ms-mini-standard" aria-hidden="true"><div style="position:absolute;left:6px;right:6px;top:8px;height:3px;background:' + etat.couleurCv + ';opacity:.8"></div><div style="position:absolute;left:6px;right:14px;top:18px;height:2px;background:#9aa4b5"></div><div style="position:absolute;left:6px;right:20px;top:25px;height:2px;background:#9aa4b5"></div><div style="position:absolute;left:6px;right:8px;top:36px;height:3px;background:' + etat.couleurCv + ';opacity:.8"></div></div><span class="vign-nom">' + (on ? '✓ ' : '') + n + '</span></button>'; });
+    $('defMod').innerHTML = h;
+    var p = ''; COULEURS_CV.forEach(function (c) { p += '<button type="button" class="sw' + (c === etat.couleurCv ? ' on' : '') + '" data-cc="' + c + '" style="background:' + c + '" aria-label="Couleur"></button>'; });
+    $('pastCV').innerHTML = p;
+  }
+  function reglages() {
+    var r = $('reglF');
+    if (etat.forme === 'aucune') { r.hidden = true; r.innerHTML = ''; return; }
+    r.hidden = false;
+    var h = '';
+    if (etat.forme === 'compo') {
+      h += '<h5 class="ms-sous-titre" style="margin:.2rem 0 .4rem;font-size:.92rem">Dans quel coin ?</h5><div class="mq-coins">';
+      [['hg', 'Haut gauche', 1], ['hd', 'Haut droite', 1], ['bg', 'Bas gauche', 0], ['bd', 'Bas droite', 0]].forEach(function (k) { h += '<button type="button" class="mq-coin' + (etat.coin === k[0] ? ' on' : '') + '" data-co="' + k[0] + '" aria-pressed="' + (etat.coin === k[0]) + '"><span class="pg"><i class="' + k[0] + '"></i></span><span>' + k[1].replace(' ', '<br>') + '</span>' + (k[2] ? '<span class="att" title="Il y a du texte dans ce coin : possible, mais pas recommandé">!</span>' : '') + '</button>'; });
+      h += '</div><p class="ms-aide" style="margin-top:.3rem">Le « ! » signale du texte dans ce coin : possible, mais pas recommandé.</p>';
+    }
+    h += '<h5 class="ms-sous-titre" style="margin:.5rem 0 .3rem;font-size:.92rem">Couleur des formes</h5><div class="ms-formes-pastilles">';
+    h += '<button type="button" class="sw ms-sw-cv' + (etat.couleur === 'cv' ? ' on' : '') + '" data-col="cv" style="background:' + etat.couleurCv + '" aria-label="Comme le CV"></button><button type="button" class="sw ms-sw-gris' + (etat.couleur === 'gris' ? ' on' : '') + '" data-col="gris" aria-label="Gris"></button>';
+    TEINTES.forEach(function (t) { h += '<button type="button" class="sw' + (etat.couleur === 'claire' && etat.teinte === t ? ' on' : '') + '" data-col="claire" data-t="' + t + '" style="background:' + t + '" aria-label="Teinte claire"></button>'; });
+    h += '</div><h5 class="ms-sous-titre" style="margin:.5rem 0 .3rem;font-size:.92rem">Remplissage</h5><div class="ms-modes"><button type="button" class="ms-mode' + (etat.style === 'plein' ? ' on' : '') + '" data-st="plein" aria-pressed="' + (etat.style === 'plein') + '">Plein</button><button type="button" class="ms-mode' + (etat.style === 'contour' ? ' on' : '') + '" data-st="contour" aria-pressed="' + (etat.style === 'contour') + '">Contour</button></div>';
+    h += '<p class="ms-aide" style="margin-top:.4rem">Touchez une forme sur le CV pour la déplacer, l’agrandir, l’étirer, la tourner ou l’effacer.</p>';
+    r.innerHTML = h;
+  }
+  var tt;
+  function toast(t) { $('toastTxt').textContent = t; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(function () { $('toast').hidden = true; }, 4500); }
+  function etatTxt() {
+    $('etatF').textContent = etat.forme === 'aucune' ? 'Le CV reste sans forme géométrique.' : (etat.forme === 'figures' ? etat.figs.length + ' figures posées au hasard. Touchez « Au hasard » pour en tirer d’autres.' : 'Composition « ' + compo(etat.compo)[1] + ' » posée en ' + { bd: 'bas à droite', bg: 'bas à gauche', hd: 'haut à droite', hg: 'haut à gauche' }[etat.coin] + '.');
+  }
+  function maj(msg) { cvHtml(); vigFormes(); vigModeles(); reglages(); etatTxt(); lier(); if (msg) { toast(msg); } }
+  function lier() {
+    var q = function (s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), function (b) { b.onclick = function () { f(b); }; }); };
+    q('[data-f]', function (b) { var f = b.getAttribute('data-f'); etat.forme = f; if (f === 'figures') { tirerFigs(); } maj(f === 'aucune' ? 'Formes retirées du CV.' : 'Posé sur le CV.'); });
+    q('[data-c]', function (b) { etat.forme = 'compo'; etat.compo = b.getAttribute('data-c'); maj('Posé sur le CV.'); });
+    q('[data-co]', function (b) { etat.coin = b.getAttribute('data-co'); maj('Déplacé dans le coin.'); });
+    q('[data-col]', function (b) { etat.couleur = b.getAttribute('data-col'); if (b.getAttribute('data-t')) { etat.teinte = b.getAttribute('data-t'); } maj(); });
+    q('[data-st]', function (b) { etat.style = b.getAttribute('data-st'); maj(); });
+    q('[data-m]', function (b) { etat.modele = +b.getAttribute('data-m'); maj('Modèle changé.'); });
+    q('[data-cc]', function (b) { etat.couleurCv = b.getAttribute('data-cc'); maj(); });
+  }
+  $('msDe').onclick = function () {
+    etat.modele = Math.floor(Math.random() * MODELES.length);
+    var m = 'Un autre modèle, sans forme (vous avez choisi « Aucune »).';
+    if (etat.forme === 'figures') { tirerFigs(); m = 'Un autre modèle, avec d’autres figures.'; }
+    else if (etat.forme === 'compo') { etat.compo = COMPOS[Math.floor(Math.random() * COMPOS.length)][0]; m = 'Un autre modèle, avec une autre composition.'; }
+    maj(m);
+  };
+  $('btI').onclick = function () { var b = $('bulleF'), o = b.hidden; b.hidden = !o; $('btI').setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  $('msAide').onclick = function () { var b = $('msBulle'), o = b.hidden; b.hidden = !o; };
+  $('btTous').onclick = function () { toast('Dans l’application : la grille des 60 compositions s’ouvre ici, rangées par familles.'); };
+  $('toastCv').onclick = function () { $('cvCadre').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('toast').hidden = true; };
+  $('allerFormes').onclick = function () { window.scrollTo({ top: $('blocFormes').getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' }); };
+  $('allerNotes').onclick = function () { $('notes').scrollIntoView({ behavior: 'smooth' }); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-th]'), function (b) {
+    b.onclick = function () {
+      var t = b.getAttribute('data-th'); document.body.setAttribute('data-theme', t); document.documentElement.setAttribute('data-theme', t);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-th]'), function (x) { x.classList.toggle('on', x === b); });
+    };
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Message copie par « Écrire ma lettre avec l'assistant » : prompt + profil,
+// Message copie par « Ma lettre de motivation » : prompt + profil,
 // puis le CV relu et masqué (plus de second temps « Copier mon CV »).
 const { construireMessageLettreCo, TITRE_SECTION_CV_LETTRE_CO } = require('../modules/lettre-core/construireMessageLettreCo.js');
 
