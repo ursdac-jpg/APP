@@ -5930,3 +5930,7 @@
 2026-12-10 12:59 | cadre | former-compte-personnel-de-formation | modifiée | effet du projet de budget 2027 sur les demandeurs d'emploi ajouté, d'après la page Mon Compte Formation publiée le 02/10/2026, lue le 2026-12-10
 2026-12-10 12:59 | cadre | sante-remboursements-en-baisse-2027 | ajoutée | nouvelle fiche
 2026-12-10 12:59 | cadre | jeunes-aides-financieres | modifiée | repas à 1 euro au Crous ajouté, d'après etudiant.gouv.fr (article publié le 16/04/2026), lu le 2026-12-10
+2026-12-10 23:35 | liens | entreprendre-cotisations-plateformes-2027 | ajoutée
+2026-12-10 23:35 | liens | service-public-ij-accident-travail-2027 | ajoutée
+2026-12-10 23:35 | cadre | creer-regime-micro-au-quotidien | modifiée | prélèvement des cotisations par les plateformes à partir du 1er janvier 2027 ajouté, d'après entreprendre.service-public.gouv.fr, actualités A18550 (mise à jour le 15/09/2026) et A19137 (17/11/2026), lues le 2026-12-10
+2026-12-10 23:35 | cadre | emploi-arret-maladie | modifiée | durée maximale des indemnités après un accident du travail ou une maladie professionnelle ajoutée, d'après service-public.gouv.fr, actualité A18969 du 22/06/2026 (décret n° 2026-501 du 12 juin 2026), lue le 2026-12-10

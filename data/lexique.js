@@ -775,7 +775,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['IJ', 'arrêt maladie', 'qui me paie pendant un arrêt de travail', 'carence arrêt maladie'],
     corps: "Un arrêt de travail, prescrit par un médecin, suspend le contrat pendant une maladie ou un accident. Depuis une date récente, un décret plafonne sa durée : un plafond pour un arrêt initial, un plafond plus long pour chaque prolongation, sauf si le médecin justifie d'aller au-delà. Depuis une date récente aussi, pour certains arrêts très longs dont les soins ne sont pas pris en charge intégralement, les indemnités journalières ne sont plus versées au-delà d'une durée limitée, plus courte qu'auparavant ; les affections prises en charge intégralement gardent la durée la plus longue. Pendant cette période, la Sécurité sociale (CPAM ou MSA) verse des indemnités journalières (IJ), qui ne remplacent qu'une partie du salaire, après un délai de carence de quelques jours ; l'employeur peut compléter selon la convention collective ou l'ancienneté. Un arrêt qui se prolonge peut déboucher, selon la situation, sur une visite de reprise, un aménagement de poste, ou l'examen d'une pension d'invalidité si la capacité de travail reste durablement réduite.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-10',
       source: { nom: "Service-Public et Légifrance : durée maximale d'indemnisation des arrêts longs", url: 'https://www.service-public.gouv.fr/particuliers/actualites/A19066' },
       lignes: [
         { libelle: "Plafond de durée d'un arrêt initial", valeur: '31 jours', categorie: 'duree', peutChanger: true },
@@ -783,7 +783,8 @@ var LEXIQUE_FICHES = [
         { libelle: 'Date du plafonnement de la durée des arrêts', valeur: 'depuis le 1er septembre 2026', categorie: 'date', peutChanger: true },
         { libelle: 'Durée maximale des indemnités pour ces arrêts très longs (soins non pris en charge à 100 %)', valeur: 'un an (au lieu de trois ans)', categorie: 'duree', peutChanger: true },
         { libelle: 'Durée maximale des indemnités, affection de longue durée prise en charge à 100 %', valeur: 'trois ans', categorie: 'duree', peutChanger: true },
-        { libelle: 'Date de la limitation à un an', valeur: 'pour les arrêts prescrits à partir du 15 octobre 2026 (et les arrêts en cours qui atteignent six mois après cette date)', categorie: 'date', peutChanger: true }
+        { libelle: 'Date de la limitation à un an', valeur: 'pour les arrêts prescrits à partir du 15 octobre 2026 (et les arrêts en cours qui atteignent six mois après cette date)', categorie: 'date', peutChanger: true },
+        { libelle: 'Durée maximale des indemnités après un accident du travail (accidents à partir du 1er janvier 2027)', valeur: '4 ans', categorie: 'duree', peutChanger: true }
       ]
     },
     relations: [

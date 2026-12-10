@@ -560,3 +560,5 @@ legifrance-decret-2026-809-ticket-moderateur-dentaire | https://www.legifrance.g
 caducee-deremboursements-2027 | https://www.caducee.net/actualite-medicale/16954/deremboursements-en-2027-les-nouvelles-bornes-sont-fixees-les-taux-restent-a-decider.html | 2026-12-10 | national
 alptis-remboursements-2027 | https://www.alptis.org/actualites/sante-ce-qui-va-changer-dans-les-remboursements-en-2027/ | 2026-12-10 | national
 etudiant-gouv-repas-1-euro | https://www.etudiant.gouv.fr/fr/comment-beneficier-du-repas-crous-1-eu-3123 | 2026-12-10 | national
+entreprendre-cotisations-plateformes-2027 | https://entreprendre.service-public.gouv.fr/actualites/A18550 | 2026-12-10 | national
+service-public-ij-accident-travail-2027 | https://www.service-public.gouv.fr/particuliers/actualites/A18969 | 2026-12-10 | national

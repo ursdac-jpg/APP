@@ -7,7 +7,7 @@ tags: [micro-entrepreneur, chiffre d'affaires, cotisations sociales, franchise d
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-10
 lexique:
   - terme: "franchise de TVA"
     definition: "Dispense de facturer la TVA tant que le chiffre d'affaires reste sous certains seuils. Au-delà, la TVA doit être facturée et reversée."
@@ -21,13 +21,17 @@ sources:
   - urssaf-autoentrepreneur-essentiel
   - urssaf-seuils-2026
   - entreprendre-franchise-tva
+  - entreprendre-cotisations-plateformes-2027
 ce_qui_change_souvent:
   - "Les plafonds de chiffre d'affaires et les seuils de TVA"
   - "Les taux de cotisations sociales et l'exonération ACRE de la première année (réduite depuis juillet 2026)"
   - "Le plafond de revenu fiscal pour le versement libératoire"
+  - "Le prélèvement des cotisations par les plateformes"
 revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (urssaf-autoentrepreneur-essentiel, urssaf-seuils-2026, entreprendre-franchise-tva (01/01/2026))"
+  - "2026-12 : prélèvement des cotisations par les plateformes à partir du 1er janvier 2027 ajouté, d'après entreprendre.service-public.gouv.fr, actualités A18550 (mise à jour le 15/09/2026) et A19137 (17/11/2026), lues le 2026-12-10"
 phrase_generale: "Le régime micro-entrepreneur est simple mais il a ses règles : déclarations régulières du chiffre d'affaires, cotisations sociales calculées sur ce que vous gagnez, plafonds à ne pas dépasser. Les taux et les plafonds changent régulièrement : pour connaître ceux qui s'appliquent aujourd'hui, consultez l'Urssaf ou les sources officielles indiquées plus bas."
+maj_resume: "2026-12-10 : Si vous travaillez par une plateforme, elle prélèvera vos cotisations à partir du 1er janvier 2027."
 collecte: creer.collecte.md
 ---
 
@@ -36,6 +40,8 @@ Le régime micro-entrepreneur est simple, mais il a ses règles.
 Le chiffre d'affaires se déclare chaque mois ou chaque trimestre, même quand il est nul. Deux ans sans aucun chiffre d'affaires entraînent la fermeture automatique de l'activité.
 
 Les cotisations sociales sont un pourcentage de ce que vous encaissez, qui dépend de votre activité. Depuis le 1er juillet 2026, l'exonération de cotisations de la première année (l'ACRE) est plus faible : elle abaisse les cotisations d'un quart, au lieu de la moitié auparavant. Vérifiez le taux en cours sur le site de l'URSSAF.
+
+Vous travaillez par une plateforme numérique (livraison, services à la personne par exemple) ? À partir du 1er janvier 2027, la plateforme calcule et prélève elle-même vos cotisations sur ce que vous gagnez par elle, et le déclare à l'Urssaf. Ce que vous gagnez en dehors de la plateforme reste à déclarer par vous.
 
 La franchise de TVA vous dispense de facturer la TVA tant que vous restez sous des seuils de chiffre d'affaires. Au-delà, vous devez la facturer à vos clients et la reverser. Les seuils changent régulièrement : à vérifier avant de fixer vos prix.
 
