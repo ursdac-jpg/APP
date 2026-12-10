@@ -5712,7 +5712,7 @@
       return res;
     };
     await choisir('sobre', 'mq-epure');
-    cas('compositions : un CV à une colonne propose l’onglet « Composition »', onglets().indexOf('composition') !== -1, onglets().join(','));
+    cas('compositions : un CV à une colonne propose l’onglet « En-tête »', onglets().indexOf('composition') !== -1, onglets().join(','));
     await ouvrirPanneau();
     var ids = [].map.call(document.querySelectorAll('[data-mep-compo]'), function (b) { return b.getAttribute('data-mep-compo'); });
     cas('compositions : « Comme aujourd’hui » puis les huit compositions d’une colonne', ids.join(',') === ',equerre,plaque,diagonale,l,volets,etiquette,ruban,quart', ids.join(','));
@@ -5772,7 +5772,7 @@
     cas('compositions : dans le Word, le nom posé sur la plaque foncée reste blanc (lisible)', !!nomRun && nomRun.c === 'FFFFFF', nomRun ? nomRun.c : 'absent');
     // un CV à deux colonnes (colonne à gauche) propose les sept compositions à deux colonnes (la carte, pas le ruban ni les quarts de cercle) ; une colonne à droite n'en propose pas encore
     await choisir('creatif', 'colonneFoncee');
-    cas('compositions : un CV à deux colonnes propose l’onglet « Composition »', onglets().indexOf('composition') !== -1, onglets().join(','));
+    cas('compositions : un CV à deux colonnes propose l’onglet « En-tête »', onglets().indexOf('composition') !== -1, onglets().join(','));
     await ouvrirPanneau();
     var ids2 = [].map.call(document.querySelectorAll('[data-mep-compo]'), function (b) { return b.getAttribute('data-mep-compo'); });
     cas('compositions : à deux colonnes, « Comme aujourd’hui » puis sept compositions (la carte, sans ruban ni quarts de cercle)', ids2.join(',') === ',equerre,plaque,diagonale,l,volets,etiquette,carte', ids2.join(','));

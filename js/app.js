@@ -20450,7 +20450,7 @@ var _MEP_FORMES = {
     formes: [['aucun', 'Aucune', _MEP_FORMES_SVG.cAucun], ['droit', 'Droite', _MEP_FORMES_SVG.cDroit], ['vallonne', 'Vallonnée', _MEP_FORMES_SVG.cVallonne], ['arche', 'Arche', _MEP_FORMES_SVG.cArche], ['diagonale', 'Diagonale', _MEP_FORMES_SVG.cDiagonale], ['pointeBas', 'Pointe en bas', _MEP_FORMES_SVG.cPointeBas], ['coin', 'Coin coupé', _MEP_FORMES_SVG.cCoin], ['demiovale', 'Demi-ovale', _MEP_FORMES_SVG.cDemiovale], ['vague2', 'Double vague', _MEP_FORMES_SVG.cVague2], ['creneaux', 'Créneaux', _MEP_FORMES_SVG.cCreneaux], ['carte', 'Carte flottante', _MEP_FORMES_SVG.cCarte], ['pilule', 'Pilule', _MEP_FORMES_SVG.cPilule], ['contour', 'Contour rectangle', _MEP_FORMES_SVG.cContour], ['contourRond', 'Contour arrondi', _MEP_FORMES_SVG.cContourRond], ['filets', 'Double filet', _MEP_FORMES_SVG.cFilets]]
   },
   formes: { court: 'Formes', titre: 'Formes décoratives' },
-  composition: { court: 'Composition', titre: 'Composition de l’en-tête' }
+  composition: { court: 'En-tête', titre: 'Choix de l’en-tête' }
 };
 // L'etat REEL du CV affiche (lu dans l'iframe, d'apres les classes du gabarit) : { bandeau, colonne } ; une valeur null = ce modele n'a pas ce choix ; null entier = apercu pas pret.
 function _mepEtatFormesActuel() {
@@ -20918,7 +20918,7 @@ function _mepMajOngletsApercu(essai) {
   // La phrase d'invitation : la personne peut personnaliser visuellement son CV (formulation selon ce que le modele permet).
   var invite = document.createElement('p'); invite.className = 'mep-onglets-invite';
   // La phrase dit seulement ce que CE modèle propose (composition, forme du bandeau, forme de la colonne, formes décoratives).
-  var propose = []; if (kinds.indexOf('composition') !== -1) { propose.push('une composition de l’en-tête'); } if (kinds.indexOf('bandeau') !== -1) { propose.push('la forme du bandeau'); } if (kinds.indexOf('colonne') !== -1) { propose.push('la forme de la colonne'); }
+  var propose = []; if (kinds.indexOf('composition') !== -1) { propose.push('un en-tête'); } if (kinds.indexOf('bandeau') !== -1) { propose.push('la forme du bandeau'); } if (kinds.indexOf('colonne') !== -1) { propose.push('la forme de la colonne'); }
   invite.textContent = propose.length
     ? 'Vous pouvez personnaliser l’allure de ce modèle : choisissez ci-dessous ' + propose.join(', ') + ' ou des formes décoratives.'
     : 'Vous pouvez personnaliser l’allure de ce modèle : ajoutez des formes décoratives sur votre CV.';

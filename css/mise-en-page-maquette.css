@@ -1216,6 +1216,7 @@
 [data-grands-boutons="1"] .mep-onglets-invite { font-size: 1rem; }
 .mep-onglets-barre { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.5rem; }
 .mep-onglet-apercu svg { width: 15px; height: 20px; flex: none; }
+.mep-onglet-apercu span { white-space: nowrap; }   /* un nom d'onglet tient toujours sur une ligne (« En-tête » ne se coupe pas au trait d'union), retour de Denis 10/12/2026 */
 [data-grands-boutons="1"] .mep-onglet-apercu svg { width: 19px; height: 25px; }
 /* Invitation : les onglets pulsent l'un apres l'autre (meme animation que les trois cartes de suggestions) jusqu'au premier clic ; un onglet seul pulse doucement, plus souvent. */
 .mep-onglet-apercu.pulse-sugg { animation: pulseSugg 4.5s ease-in-out infinite; animation-delay: calc(var(--rang-pulse, 0) * 1.5s); }

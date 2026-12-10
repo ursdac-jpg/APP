@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-10 | La mise en page du CV, « Plus d'options » | l'onglet « Composition » s'appelle désormais « En-tête » (« Composition » ne désigne plus que les dessins géométriques) | à condenser
 2026-12-10 | Droits et règles | Les sources des fiches ont leur vrai titre (64 sources n’en avaient pas) | fait le 2026-12-10
 2026-12-10 | La mise en page du CV, mode simple | choisir un modèle garde les formes déjà posées sur le CV | à condenser
 2026-12-10 | Barre des étapes, sur téléphone | chaque étape a la largeur d'un doigt ; à partir de sept ou huit étapes la rangée glisse, avec l'étape en cours à l'écran | à condenser
