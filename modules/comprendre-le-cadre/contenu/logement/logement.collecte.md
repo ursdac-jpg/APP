@@ -3,6 +3,11 @@ id: logement.collecte
 rayon: logement
 collecte_le: 2026-09
 sources:
+  - "service-public-actu-apl-revalorisation-oct-2026 | Service Public : l’APL revalorisée au 1er octobre | https://www.service-public.gouv.fr/particuliers/actualites/A16807 | 2026-11-09"
+  - "caf-impayes-de-loyer-2027 | Caf : impayés de loyer, ce qui change pour les bailleurs au 1er janvier 2027 | https://www.caf.fr/professionnels/actualites/impayes-de-loyer-ce-qui-change-pour-les-bailleurs-au-1er-janvier-2027 | 2026-12-07"
+  - "legifrance-decret-2026-84-impayes-logement | Légifrance : décret n° 2026-84 du 12 février 2026 sur les impayés de logement | https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000053465747 | 2026-12-07"
+  - "legifrance-convention-residences-sociales | Légifrance : convention type des résidences sociales | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053561389 | 2026-11-27"
+  - "dihal-moderniser-le-115 | Info.gouv.fr : moderniser le 115 | https://www.info.gouv.fr/organisation/delegation-interministerielle-a-l-hebergement-et-a-l-acces-au-logement/moderniser-le-115 | 2026-11-27"
   - "service-public-domiciliation | Sans domicile : qu'est-ce que la domiciliation (élection de domicile) ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F17317 | 2026-09-04"
   - "solidarites-domiciliation | Domiciliation des personnes sans domicile stable | https://solidarites.gouv.fr/domiciliation-des-personnes-sans-domicile-stable | 2026-09-04"
   - "dihal-aller-vers-accueils-de-jour-maraudes | Aller-vers : les accueils de jour, les maraudes (Dihal) | https://www.info.gouv.fr/organisation/delegation-interministerielle-a-l-hebergement-et-a-l-acces-au-logement/aller-vers-les-accueils-de-jour-les-maraudes | 2026-09-04"

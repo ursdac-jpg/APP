@@ -3,6 +3,10 @@ id: etranger.collecte
 rayon: etranger
 collecte_le: 2026-09
 sources:
+  - "service-public-legalisation-acte-etranger | Service Public : légalisation d’un acte public établi par une autorité étrangère | https://www.service-public.gouv.fr/particuliers/vosdroits/F1402 | 2026-11-27"
+  - "service-public-actualite-a18887 | Service Public : échanger un permis de conduire étranger contre un permis français devient payant | https://www.service-public.gouv.fr/particuliers/actualites/A18887 | 2026-11-27"
+  - "service-public-regularisation-par-le-travail | Service Public : qu’est-ce que la régularisation d’un étranger par le travail ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F16053 | 2026-11-27"
+  - "service-public-carte-talent | Service Public : carte talent, carte de séjour pluriannuelle d’un étranger en France | https://www.service-public.gouv.fr/particuliers/vosdroits/F16922 | 2026-11-03"
   - "service-public-travail-salarie-etranger | Travail d'un étranger en France : carte de séjour salarié ou travailleur temporaire | https://www.service-public.gouv.fr/particuliers/vosdroits/F15898 | 2026-09-04"
   - "service-public-etudiant-etranger-travail | Autorisation de travail d'un salarié étranger en France (dont le travail des étudiants étrangers) | https://www.service-public.gouv.fr/particuliers/vosdroits/F2728 | 2026-09-06"
   - "service-public-reconnaissance-diplome-etranger | Faire reconnaître en France un diplôme obtenu à l'étranger | https://www.service-public.gouv.fr/particuliers/vosdroits/F463 | 2026-09-04"

@@ -3,6 +3,9 @@ id: handicap.collecte
 rayon: handicap
 collecte_le: 2026-09
 sources:
+  - "travail-emploi-guide-adaptation-examens-titres-pro-2027 | Ministère du Travail : examens des titres professionnels, un guide pour adapter les épreuves au handicap | https://travail-emploi.gouv.fr/examens-des-titres-professionnels-un-nouveau-guide-pour-mieux-adapter-les-epreuves-aux-candidats-en-situation-de-handicap | 2026-12-07"
+  - "service-public-dispense-visite-reprise | Service Public Entreprendre : dispense de visite de reprise | https://entreprendre.service-public.gouv.fr/actualites/A18964 | 2026-10-05"
+  - "caf-aah-esat-partenaires-2026 | Caf : AAH, revenus pris par trimestre pour les travailleurs en Esat (1er octobre 2026) | https://www.caf.fr/sites/default/files/medias/171/Documents/Esat%20Aah/20260925_Aah_ESAT_DTR_Partenaires.pdf | 2026-11-27"
   - "service-public-rqth | Reconnaissance de la qualité de travailleur handicapé (RQTH) | https://www.service-public.gouv.fr/particuliers/vosdroits/F1650 | 2026-09-04"
   - "travail-emploi-droits-travailleurs-handicapes | Droits des travailleurs en situation de handicap | https://travail-emploi.gouv.fr/emploi/handicap/droits-des-travailleurs-en-situation-de-handicap | 2026-09-04"
   - "travail-emploi-reclassement-inaptitude | Le reclassement pour inaptitude | https://travail-emploi.gouv.fr/quest-ce-quun-reclassement-et-quel-moment-suis-je-concerne | 2026-09-04"

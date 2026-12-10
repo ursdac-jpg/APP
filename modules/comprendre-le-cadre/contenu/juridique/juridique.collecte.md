@@ -3,6 +3,8 @@ id: juridique.collecte
 rayon: juridique
 collecte_le: 2026-09
 sources:
+  - "legifrance-decret-2026-1092-defenseur-droits | Journal officiel : décret n° 2026-1092 du 25 novembre 2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150314 | 2026-11-27"
+  - "service-public-saisir-prudhommes | Service Public : saisir le conseil de prud’hommes | https://www.service-public.gouv.fr/particuliers/vosdroits/F2360 | 2026-11-03"
   - "service-public-consulter-avocat-gratuit | Comment consulter gratuitement un avocat ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F20706 | 2026-09-04"
   - "service-public-aide-juridictionnelle | Aide juridictionnelle lors d'une procédure en France | https://www.service-public.gouv.fr/particuliers/vosdroits/F18074 | 2026-09-04"
   - "aidejuridictionnelle-simulateur | Simulateur d'aide juridictionnelle | https://www.aidejuridictionnelle.justice.fr/simulateur | 2026-09-04"

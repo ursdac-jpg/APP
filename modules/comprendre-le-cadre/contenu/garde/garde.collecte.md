@@ -3,6 +3,12 @@ id: garde.collecte
 rayon: garde
 collecte_le: 2026-09
 sources:
+  - "service-public-age | Service Public : aide à la garde d’enfants (AGE) pour le demandeur d’emploi | https://www.service-public.gouv.fr/particuliers/vosdroits/F1814 | 2026-11-27"
+  - "caf-conge-supplementaire-de-naissance | Caf : tout savoir sur le congé supplémentaire de naissance | https://www.caf.fr/allocataires/actualites/actualites-nationales/tout-savoir-sur-le-conge-supplementaire-de-naissance | 2026-11-15"
+  - "service-public-asf | Service Public : allocation de soutien familial (ASF) | https://www.service-public.gouv.fr/particuliers/vosdroits/F815 | 2026-11-03"
+  - "caf-reforme-cmg-2025 | Caf : réforme du CMG, une aide plus adaptée pour les familles | https://www.caf.fr/allocataires/actualites/actualites-nationales/reforme-du-cmg-une-aide-plus-adaptee-pour-les-familles | 2026-11-27"
+  - "service-public-rsa-parent-isole | Service Public : RSA parent isolé | https://www.service-public.gouv.fr/particuliers/vosdroits/F15553 | 2026-11-27"
+  - "caf-guide-fonds-publics-territoires-2023 | Caf : guide « Fonds publics et territoires », appel à projets 2023 | https://www.caf.fr/sites/default/files/medias/441/partenaires_locaux/enfance_jeunesse/guide_partenaire_fpt_2023.pdf | 2026-11-27"
   - "service-public-cmg | Complément de libre choix du mode de garde (CMG) | https://www.service-public.gouv.fr/particuliers/vosdroits/F345 | 2026-09-04"
   - "solidarites-cmg | Complément de libre choix du mode de garde | https://solidarites.gouv.fr/complement-de-libre-choix-du-mode-de-garde | 2026-09-04"
   - "legifrance-decret-2025-515-cmg | Décret n° 2025-515 du 30 mai 2025 relatif au complément de libre choix du mode de garde | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051714530 | 2026-09-04"

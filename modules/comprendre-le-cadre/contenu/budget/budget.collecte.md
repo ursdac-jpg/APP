@@ -3,6 +3,16 @@ id: budget.collecte
 rayon: budget
 collecte_le: 2026-09
 sources:
+  - "service-public-aides-permis-de-conduire | Quelles aides pour financer le permis de conduire ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F13609 | 2026-09-06"
+  - "service-public-credit-conso-reforme-2026 | Service Public : crédits à la consommation, les règles évoluent pour prévenir le surendettement | https://www.service-public.gouv.fr/particuliers/actualites/A18451 | 2026-11-18"
+  - "service-public-calendrier-caf | Service Public : Caf, le calendrier 2027 des versements de prestations est paru | https://www.service-public.gouv.fr/particuliers/actualites/A19160 | 2026-11-27"
+  - "service-public-decouvert-solvabilite | Service Public : découverts bancaires, la réglementation change le 20 novembre | https://www.service-public.gouv.fr/particuliers/actualites/A18569 | 2026-11-15"
+  - "caf-fausse-aide-1366-novembre-2026 | Caf : attention, aucune nouvelle aide de 1 366 euros n’est versée en novembre 2026 | https://www.caf.fr/allocataires/actualites/actualites-nationales/attention-aucune-nouvelle-aide-de-1-366-euros-n-est-versee-par-la-caf-en-novembre-2026 | 2026-11-16"
+  - "mesdroitssociaux-accueil | Mesdroitssociaux.gouv.fr : accueil | https://www.mesdroitssociaux.gouv.fr/accueil | 2026-11-16"
+  - "service-public-actualite-a19102 | Service Public : arnaque en ligne, la banque doit-elle vous rembourser ? | https://www.service-public.gouv.fr/particuliers/actualites/A19102 | 2026-11-27"
+  - "caf-prime-de-noel | Caf : prime de Noël 2026, tout savoir | https://www.caf.fr/allocataires/actualites/actualites-nationales/prime-de-noel | 2026-11-15"
+  - "legifrance-decret-2026-1090-demandeurs-emploi | Journal officiel : décret n° 2026-1090 du 24 novembre 2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150180 | 2026-11-27"
+  - "legifrance-decret-2026-1129-rsa-mutuelle | Journal officiel : décret n° 2026-1129 du 2 décembre 2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055194799 | 2026-12-07"
   - "service-public-surendettement | Surendettement des particuliers | https://www.service-public.gouv.fr/particuliers/vosdroits/N99 | 2026-09-04"
   - "banque-france-procedure-surendettement | Comprendre la procédure de surendettement | https://www.banque-france.fr/fr/a-votre-service/intervenants-sociaux/comprendre-procedure-surendettement | 2026-09-04"
   - "banque-france-detail-procedure-surendettement | Détail de la procédure de surendettement | https://www.banque-france.fr/fr/detail-de-la-procedure-de-surendettement | 2026-09-04"

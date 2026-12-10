@@ -3,6 +3,14 @@ id: former.collecte
 rayon: former
 collecte_le: 2026-09
 sources:
+  - "unedic-etude-demission-reconversion | Unédic : démission-reconversion, un dispositif qui sécurise les transitions professionnelles | https://www.unedic.org/actualites/demission-reconversion-un-dispositif-qui-securise-efficacement-les-transitions-professionnelles | 2026-11-18"
+  - "francetravail-eclairages-synthese-91 | France Travail : l’intelligence artificielle et les métiers à 5 ans, la vision des employeurs | https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-et-les-metiers-a-5-ans-la-vision-des-employeurs.html?type=article | 2026-12-07"
+  - "francetravail-eclairages-synthese-90 | France Travail : l’intelligence artificielle dans les entreprises et les métiers, compétences demandées et formation | https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-dans-les-entreprises-et-les-metiers-recours-a-l-ia-competences-demandees-et-formation.html?type=article | 2026-12-07"
+  - "francetravail-actualite-ia-metiers-5-ans | France Travail : comment vont évoluer les métiers d’ici 5 ans ? 16 000 employeurs répondent | https://www.francetravail.fr/actualites/le-dossier/les-metiers-de-demain/ia-evolution-metiers-5-ans.html | 2026-11-27"
+  - "passeport-prevention-espace-travailleurs-demandeurs-emploi | Passeport de prévention : un espace ouvert aux travailleurs et aux demandeurs d’emploi | https://passeport-prevention.travail-emploi.gouv.fr/actualites/mon-passeport-prevention-ouvre-son-espace-aux-travailleurs-et-aux-demandeurs-demploi | 2026-11-23"
+  - "passeport-prevention-deploiement-periode-transitoire | Passeport de prévention : les évolutions en 2026 | https://passeport-prevention.travail-emploi.gouv.fr/actualites/actualites-dans-le-deploiement-du-passeport-de-prevention | 2026-11-30"
+  - "legifrance-decret-2026-1027-ptp | Journal officiel : décret n° 2026-1027 du 4 novembre 2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055057737 | 2026-11-27"
+  - "francetravail-communique-poei-handicap-2026 | France Travail : handicap, des formations adaptées qui accélèrent le retour à l’emploi | https://www.francetravail.org/accueil/communiques/2026/handicap-des-formations-adaptees-qui-accelerent-le-retour-a-l-emploi.html?type=article | 2026-12-07"
   - "service-public-cpf | Compte personnel de formation (CPF) | https://www.service-public.gouv.fr/particuliers/vosdroits/F10705 | 2026-09-04"
   - "moncompteformation | Mon compte formation | https://www.moncompteformation.gouv.fr/ | 2026-09-04"
   - "francetravail-poei | La préparation opérationnelle à l'emploi individuelle (POEI) | https://www.francetravail.fr/employeur/aides-aux-recrutements/les-aides-a-la-formation/la-preparation-operationnelle-a.html | 2026-09-04"

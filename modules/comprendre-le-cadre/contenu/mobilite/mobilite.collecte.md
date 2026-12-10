@@ -3,6 +3,13 @@ id: mobilite.collecte
 rayon: mobilite
 collecte_le: 2026-09
 sources:
+  - "economie-prime-coup-de-pouce-vehicules-electriques | Ministère de l’Économie : la prime « coup de pouce » pour un véhicule électrique | https://www.economie.gouv.fr/particuliers/voyager-et-se-deplacer/achat-dun-vehicule-electrique-pouvez-vous-beneficier-de-la-prime-coup-de-pouce-vehicules-particuliers-electriques | 2026-11-27"
+  - "service-public-actualite-a19043 | Service Public : une nouvelle aide pour l’achat d’une voiture électrique d’occasion | https://www.service-public.gouv.fr/particuliers/actualites/A19043 | 2026-11-27"
+  - "service-public-aide-grands-rouleurs-2026 | Service Public : une aide de 100 euros pour les travailleurs « grands rouleurs » | https://www.service-public.gouv.fr/particuliers/actualites/A18903 | 2026-11-18"
+  - "solidarites-aide-carburant-aides-a-domicile | Solidarites.gouv.fr : aide à domicile, la nouvelle aide au carburant | https://solidarites.gouv.fr/vous-etes-aide-domicile-beneficiez-de-la-nouvelle-aide-au-carburant | 2026-11-27"
+  - "mes-aides-reparer-vehicule-nouvelle-aquitaine | Mes aides France Travail : les aides pour réparer votre véhicule en Nouvelle-Aquitaine | https://mes-aides.francetravail.fr/transport/reparer-votre-vehicule/nouvelle-aquitaine | 2026-11-27"
+  - "service-public-prime-transport-plafond-2026 | Service Public : prime de transport, le plafond d’exonération est revalorisé temporairement | https://www.service-public.gouv.fr/particuliers/actualites/A18926 | 2026-11-18"
+  - "urssaf-prime-carburant-2026 | Urssaf : frais de transport entre domicile et travail, les mesures 2026 | https://www.urssaf.fr/accueil/actualites/prime-carburant-2026.html | 2026-11-03"
   - "service-public-aides-permis-de-conduire | Quelles aides pour financer le permis de conduire ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F13609 | 2026-09-04"
   - "securite-routiere-permis-1-euro | Permis à 1 euro par jour | https://www.securite-routiere.gouv.fr/passer-son-permis-de-conduire/financement-du-permis-de-conduire/permis-1-eu-par-jour | 2026-09-04"
   - "service-public-fin-aide-permis-france-travail | Peut-on encore bénéficier de l'aide au permis de conduire de France Travail ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F1719 | 2026-09-04"

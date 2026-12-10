@@ -3,6 +3,8 @@ id: jeunes.collecte
 rayon: jeunes
 collecte_le: 2026-09
 sources:
+  - "onisep-ecoles-de-production | Onisep : décrochage, les établissements où reprendre des études | https://www.onisep.fr/orientation/decrochage-les-etablissements-ou-reprendre-des-etudes | 2026-11-27"
+  - "service-public-pvt-australie-regles-changent | Service Public : programme Vacances-Travail en Australie, les règles changent | https://www.service-public.gouv.fr/particuliers/actualites/A19145 | 2026-11-23"
   - "service-public-cej | Contrat d'engagement jeune (CEJ) | https://www.service-public.gouv.fr/particuliers/vosdroits/F32700 | 2026-09-04"
   - "francetravail-allocation-cej | L'allocation contrat d'engagement jeune | https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/aides-financieres-et-autres-allo/autres-allocations/lallocation-cej--les-reponses-a.html | 2026-09-04"
   - "service-public-e2c | École de la deuxième chance (E2C) | https://www.service-public.gouv.fr/particuliers/vosdroits/F2039 | 2026-09-04"

@@ -3,6 +3,9 @@ id: emploi.collecte
 rayon: emploi
 collecte_le: 2026-09
 sources:
+  - "service-public-abandon-de-poste | Service Public : qu’est-ce qu’un abandon de poste par un salarié dans le secteur privé ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F31209 | 2026-11-27"
+  - "legifrance-loi-2026-1104-tzcld | Journal officiel : loi n° 2026-1104 du 30 novembre 2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055167888 | 2026-12-07"
+  - "vie-publique-loi-tzcld-2026 | Vie publique : loi du 30 novembre 2026 sur les territoires zéro chômeur de longue durée | https://www.vie-publique.fr/loi/301807-emploi-territoires-zero-chomeur-longue-duree-loi-30-novembre-2026 | 2026-12-07"
   - "service-public-periode-essai | Période d'essai d'un salarié du secteur privé | https://www.service-public.gouv.fr/particuliers/vosdroits/F1643 | 2026-09-04"
   - "service-public-rupture-conventionnelle | Rupture conventionnelle d'un salarié du secteur privé | https://www.service-public.gouv.fr/particuliers/vosdroits/F19030 | 2026-09-04"
   - "travail-emploi-rupture-conventionnelle | La rupture conventionnelle du contrat de travail à durée indéterminée | https://travail-emploi.gouv.fr/la-rupture-conventionnelle-du-contrat-de-travail-duree-indeterminee | 2026-09-04"
@@ -37,6 +40,7 @@ sources:
   - "travail-emploi-visite-reprise | Ministère du Travail : la visite de pré-reprise et la visite de reprise | https://travail-emploi.gouv.fr/la-visite-de-pre-reprise-et-la-visite-de-reprise | 2026-09-12"
   - "unedic-csp-prolongation-2026 | Unédic : le contrat de sécurisation professionnelle prolongé jusqu'à fin 2026 | https://www.unedic.org/actualites/le-contrat-de-securisation-professionnelle-csp-prolonge-jusqua-fin-2026 | 2026-10-05"
   - "entreprendre-prolongation-csp-2026 | Service Public Entreprendre : prolongation du contrat de sécurisation professionnelle | https://entreprendre.service-public.gouv.fr/actualites/A16643 | 2026-11-03"
+  - "service-public-ij-accident-travail-2027 | Service-Public : accident du travail, de nouvelles règles pour les indemnités journalières | https://www.service-public.gouv.fr/particuliers/actualites/A18969 | 2026-12-10"
 structures:
   - "france-travail | France Travail : inscription, accompagnement, information sur les droits liés à un contrat et à sa fin | https://www.francetravail.fr/ | 2026-09-04"
   - "cdad-dordogne-points-justice | Points-justice et maisons de justice et du droit de la Dordogne : information juridique gratuite, dont le droit du travail | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/c75765f2-d8f8-4224-ba57-d8a92c30ce4b | 2026-11-03"

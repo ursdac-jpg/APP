@@ -3,6 +3,10 @@ id: sante.collecte
 rayon: sante
 collecte_le: 2026-09-13
 sources:
+  - "ameli-mon-soutien-psy | Ameli : remboursement des séances chez le psychologue (Mon soutien psy) | https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy | 2026-11-09"
+  - "info-gouv-ce-qui-change-octobre-2026 | Info.gouv.fr : ce qui change en octobre 2026 | https://www.info.gouv.fr/actualite/ce-qui-change-en-octobre-2026 | 2026-11-09"
+  - "ameli-mon-journal-mental | Ameli : Mon journal mental, une application gratuite pour prendre soin de sa santé mentale | https://www.ameli.fr/assure/actualites/mon-journal-mental-une-application-gratuite-pour-prendre-soin-de-sa-sante-mentale | 2026-11-18"
+  - "service-public-sante-mentale-etudiant-site | Service Public : santé mentale, un nouveau dispositif en ligne pour aider les jeunes | https://www.service-public.gouv.fr/particuliers/actualites/A19151 | 2026-11-23"
   - "santefr-annuaire-sante | Annuaire santé de l'Assurance maladie : trouver un professionnel de santé | https://annuairesante.ameli.fr/ | 2026-09-13"
   - "ameli-organisations-coordonnees | Difficile de trouver un médecin traitant ? Les organisations coordonnées territoriales peuvent aider | https://www.ameli.fr/assure/droits-demarches/difficultes-acces-droits-soins/organisations-coordonnees-territoriales | 2026-09-13"
   - "ameli-choisir-medecin-traitant | Choisir et déclarer votre médecin traitant | https://www.ameli.fr/assure/droits-demarches/principes/choisir-et-declarer-votre-medecin-traitant | 2026-09-13"

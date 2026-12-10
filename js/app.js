@@ -20877,7 +20877,8 @@ function _mepMajOngletsApercu(essai) {
     return;
   }
   if (!_decorActif(_mepDecor())) { _mepDecorRetraits = 0; }
-  if (_mepModeleVu && _mepModeleVu !== cle && !_mepGarderFormes() && _mepFormesDeco().length) {
+  // Mode simple (Denis, 10/12/2026) : choisir un modèle garde les formes déjà posées, sans case à cocher ; le panneau complet garde la case « Garder mes formes ».
+  if (_mepModeleVu && _mepModeleVu !== cle && !_mepGarderFormes() && !_mepModeSimple() && _mepFormesDeco().length) {
     _mepModeleVu = cle; _mepFormeDecoCourante = 0; _mepNoterGenreFormes(_mepFormesDeco());
     _mepAppelerIframePdf('_pdfDefinirFormesDeco', []);
     setTimeout(_mepRebatir, 30);
@@ -43902,7 +43903,7 @@ var AIDE_PAGES = {
     { selecteur: '.mep-simple [data-ms-mode]', icone: '<i class="bi bi-list-ul"></i>', titre: 'Voir vos expériences',
       texte: 'Dans l’ordre du temps, par compétences, ou un mélange des deux. Le CV change tout de suite.' },
     { selecteur: '.mep-simple #msModeles', icone: '<i class="bi bi-images"></i>', titre: 'Les modèles',
-      texte: 'Ouvrez, faites glisser pour les voir, puis choisissez : le CV change aussitôt.' },
+      texte: 'Ouvrez, faites glisser pour les voir, puis choisissez : le CV change aussitôt, et les formes déjà posées restent.' },
     { selecteur: '.mep-simple #msCouleur', icone: '<i class="bi bi-palette"></i>', titre: 'Couleur',
       texte: 'Une pastille pour choisir la couleur du CV, ou la dernière pour en prendre une autre.' },
     { selecteur: '.mep-simple #msFormesPanneau', icone: '<i class="bi bi-hexagon-half"></i>', titre: 'Formes géométriques',

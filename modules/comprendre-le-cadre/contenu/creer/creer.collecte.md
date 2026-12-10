@@ -3,6 +3,7 @@ id: creer.collecte
 rayon: creer
 collecte_le: 2026-09
 sources:
+  - "franceactive-garantie-bancaire | France Active : garantie bancaire, obtenez un prêt avec son aide | https://www.franceactive.org/solutions/garantie-bancaire-et-accompagnement-obtenez-un-pret-avec-laide-de-france-active/ | 2026-11-27"
   - "entreprendre-regime-micro-entreprise | Régime fiscal de la micro-entreprise | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 | 2026-09-04"
   - "urssaf-autoentrepreneur-essentiel | L'essentiel du statut de micro-entrepreneur | https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html | 2026-09-04"
   - "urssaf-seuils-2026 | 2026 : modification des seuils de chiffre d'affaires ou de recettes | https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/toutes-les-actualites/2026--modification-des-seuils-de.html | 2026-09-04"
@@ -14,6 +15,7 @@ sources:
   - "francetravail-creer-entreprise | ARE, ARCE, ACRE : créer son entreprise quand on est demandeur d'emploi | https://www.francetravail.fr/actualites/a-laffiche/2026/are-arce-acre-creer-son-entrepri.html | 2026-09-04"
   - "entreprendre-guichet-unique | Guichet des formalités des entreprises | https://entreprendre.service-public.gouv.fr/vosdroits/R61572 | 2026-09-04"
   - "bpifrance-creation | Bpifrance Création : informations et outils pour créer une entreprise | https://bpifrance-creation.fr/ | 2026-09-04"
+  - "entreprendre-cotisations-plateformes-2027 | Service-Public Entreprendre : plateformes, prélèvement des cotisations des micro-entrepreneurs au 1er janvier 2027 | https://entreprendre.service-public.gouv.fr/actualites/A18550 | 2026-12-10"
 structures:
   - "france-travail-createur-dordogne | France Travail de la Dordogne : information sur l'ACRE, l'ARE, l'ARCE, orientation vers l'accompagnement à la création | https://www.francetravail.fr/ | 2026-09-04"
 ---

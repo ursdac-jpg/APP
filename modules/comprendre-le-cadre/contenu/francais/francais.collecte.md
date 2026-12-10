@@ -3,6 +3,9 @@ id: francais.collecte
 rayon: francais
 collecte_le: 2026-09
 sources:
+  - "fei-tcf-tout-public | France Éducation international : le TCF tout public | https://www.france-education-international.fr/test/tcf-tout-public | 2026-11-27"
+  - "fei-dilf | France Éducation international : le DILF | https://www.france-education-international.fr/diplome/dilf | 2026-12-02"
+  - "service-public-cpf | Compte personnel de formation (CPF) | https://www.service-public.gouv.fr/particuliers/vosdroits/F10705 | 2026-09-05"
   - "service-public-francais-titre-sejour | Carte de résident et carte de séjour pluriannuelle : comment justifier de votre connaissance du français ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F34501 | 2026-09-05"
   - "service-public-contrat-integration-republicaine | Contrat d'intégration républicaine (CIR) | https://www.service-public.gouv.fr/particuliers/vosdroits/F17048 | 2026-09-06"
   - "ofii-accueil-integration | OFII : la procédure d'accueil et d'intégration (CIR, formation linguistique) | https://www.ofii.fr/procedure/accueil-integration/ | 2026-09-06"

@@ -3,6 +3,8 @@ id: seniors.collecte
 rayon: seniors
 collecte_le: 2026-09
 sources:
+  - "legifrance-decret-2026-1016-cumul-emploi-retraite | Journal officiel : décret n° 2026-1016 du 2 novembre 2026, cumul emploi et retraite | https://www.legifrance.gouv.fr/eli/decret/2026/11/2/TRSS2617556D/jo/texte | 2026-11-16"
+  - "legifrance-decret-2026-1017-cumul-emploi-retraite | Journal officiel : décret n° 2026-1017 du 2 novembre 2026, cumul emploi et retraite | https://www.legifrance.gouv.fr/eli/decret/2026/11/2/TRSS2628484D/jo/texte | 2026-11-16"
   - "travail-emploi-retraite-progressive | La retraite progressive | https://travail-emploi.gouv.fr/la-retraite-progressive | 2026-09-06"
   - "travail-emploi-cumul-emploi-retraite | Le cumul emploi-retraite | https://travail-emploi.gouv.fr/le-cumul-emploi-retraite | 2026-09-06"
   - "travail-emploi-depart-volontaire-retraite | Le départ volontaire à la retraite | https://travail-emploi.gouv.fr/le-depart-volontaire-la-retraite | 2026-09-06"
