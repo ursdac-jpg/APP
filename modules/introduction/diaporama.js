@@ -71,7 +71,7 @@ function _idpConstruireDiapos() {
     var _idpNiveaux = function (fabrique, phrases) {
       return '<ul class="idp-liste idp-reperes">' + [1, 2, 3].map(function (n) { return '<li>' + fabrique(n, false) + '<span>' + phrases[n] + '</span></li>'; }).join('') + '</ul>';
     };
-    d.push({ notes: 'Sous chaque titre de module et de chemin, deux repères. Le temps à prévoir : jamais de minutes annoncées, chacun avance à son rythme. L’autonomie : ce que le chemin demande, jamais ce que la personne vaut. Dire que chaque page de présentation les explique en bas.',
+    d.push({ notes: 'Sous chaque titre de partie et de chemin, deux repères. Le temps à prévoir : jamais de minutes annoncées, chacun avance à son rythme. L’autonomie : ce que le chemin demande, jamais ce que la personne vaut. Dire que chaque page de présentation les explique en bas.',
       html: '<h2><i class="bi bi-signpost-split" aria-hidden="true"></i>Deux repères pour choisir</h2><p class="idp-sous">Ce que le chemin demande, jamais ce que vous valez.</p>' +
         '<div class="idp-colonnes idp-egal"><div><p><strong><i class="bi bi-clock" aria-hidden="true"></i> Temps à prévoir</strong></p>' + _idpNiveaux(htmlRepereTemps, _idpCourtTemps) + '</div>' +
         '<div><p><strong><i class="bi bi-compass" aria-hidden="true"></i> Autonomie</strong></p>' + _idpNiveaux(htmlRepereAutonomie, _idpCourtAutonomie) + '</div></div>' });

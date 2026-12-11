@@ -115,8 +115,8 @@ function ucpmConfirmerRecommencer() {
   if (typeof confirmerAction === 'function') {
     confirmerAction(
       'Recommencer « Un CV, plusieurs métiers » ?',
-      'Votre travail dans ce module sera effacé : votre CV déposé, vos métiers, vos accroches et vos lettres. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.',
-      'Recommencer ce module', 'btn-danger', faire
+      'Votre travail dans cette partie sera effacé : votre CV déposé, vos métiers, vos accroches et vos lettres. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.',
+      'Recommencer cette partie', 'btn-danger', faire
     );
   } else { faire(); }
 }
@@ -187,7 +187,7 @@ function ucpmRendrePage() {
 
   var noteHtml = (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue())
     ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-      '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+      '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
       '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
     : '';
   var boutonRevoir = '<div><button type="button" id="btnUcpmRevoirPresentation" class="btn-revoir-module">' +
@@ -246,7 +246,7 @@ function pageIntroUnCvPlusieursMetiers() {
     temps: 'ucpm',   // repère de temps (data/tempsModules.js, consigne 606)
     carteRetour: 'orientation',
     detour: _ucpmDetourPresentation,
-    syntheseHTML: enCours ? _introBlocReprise('Vous avez un travail en cours dans ce module.', 'btnUcpmRepriseContinuer', 'btnUcpmRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: enCours ? _introBlocReprise('Vous avez un travail en cours dans cette partie.', 'btnUcpmRepriseContinuer', 'btnUcpmRepriseRecommencer', 'Reprendre') : '',
     actionsSynthese: enCours ? [{ id: 'btnUcpmRepriseContinuer', action: ucpmRepriseContinuer }, { id: 'btnUcpmRepriseRecommencer', action: ucpmConfirmerRecommencer }] : [],
     ctaMasque: enCours,
     detourLogo: 'bi-files',
@@ -268,7 +268,7 @@ function pageIntroUnCvPlusieursMetiers() {
     blocsHTML:
       _introBlocAccroche('<strong>Ces propositions ne rajoutent aucune expérience à votre CV.</strong> Vos expériences, vos formations et vos compétences restent exactement les mêmes : seuls le titre, la phrase d’accroche et la lettre changent d’un métier à l’autre.') +
       _introBlocSection('&#127919; À quoi ça sert',
-        '<p class="mb-0">Quand plusieurs métiers vous intéressent, un seul CV ne montre pas toujours le meilleur de ce que vous savez faire pour chacun. Ce module vous aide à préparer un CV par métier (dix au plus), tous construits sur votre vrai parcours, avec pour chacun un titre, une phrase d’accroche et une lettre de motivation adaptée à ce que vous cherchez.</p>') +
+        '<p class="mb-0">Quand plusieurs métiers vous intéressent, un seul CV ne montre pas toujours le meilleur de ce que vous savez faire pour chacun. Cette partie vous aide à préparer un CV par métier (dix au plus), tous construits sur votre vrai parcours, avec pour chacun un titre, une phrase d’accroche et une lettre de motivation adaptée à ce que vous cherchez.</p>') +
       _introBlocChoixCV() +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
@@ -281,12 +281,12 @@ function pageIntroUnCvPlusieursMetiers() {
         '<li>À la fin, vous enregistrez tous vos CV dans un seul PDF, toutes vos lettres dans un autre, ou un CV avec sa lettre.</li>' +
         '<li>Si vous le souhaitez, vous préparez aussi vos entretiens d’embauche : une feuille par métier avec les questions probables, ce que le recruteur cherche et des pistes pour répondre. Cette feuille est pour vous, vous ne l’envoyez pas.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Il ne choisit pas un métier à votre place : il n’y a ni note ni classement, vous décidez.</li>' +
-        '<li>Il n’invente rien : aucune expérience, aucune compétence, aucun diplôme qui ne soit pas dans votre CV.</li>' +
-        '<li>Il ne lit pas, ne garde pas et ne vérifie pas les offres d’emploi : si vous choisissez de chercher des offres, votre demande part vers l’assistant en ligne que vous aurez choisi, et sa réponse reste dans sa propre fenêtre.</li>' +
-        '<li>Il ne produit pas de fichier Word qui réunirait tous les CV : les CV sont réunis dans un seul PDF, un CV par métier.</li>' +
+        '<li>Elle ne choisit pas un métier à votre place : il n’y a ni note ni classement, vous décidez.</li>' +
+        '<li>Elle n’invente rien : aucune expérience, aucune compétence, aucun diplôme qui ne soit pas dans votre CV.</li>' +
+        '<li>Elle ne lit pas, ne garde pas et ne vérifie pas les offres d’emploi : si vous choisissez de chercher des offres, votre demande part vers l’assistant en ligne que vous aurez choisi, et sa réponse reste dans sa propre fenêtre.</li>' +
+        '<li>Elle ne produit pas de fichier Word qui réunirait tous les CV : les CV sont réunis dans un seul PDF, un CV par métier.</li>' +
         '</ul>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +

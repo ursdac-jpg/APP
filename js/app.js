@@ -4485,8 +4485,8 @@ document.addEventListener('click', function (e) {
 //   htmlLiaisonBlocs(texte) : le texte seul.
 //   htmlBlocsAvecLiaisons(blocs, textes) : assemble des blocs deja rendus ; textes[i] se place entre le i-eme bloc affiche et le suivant (un bloc vide est ignore).
 // ------------------------------------------------------------
-function htmlLiaisonBlocs(texte) {
-  return '<div class="liaison-blocs"><span class="liaison-blocs-fleche" aria-hidden="true">&#8595;</span><p><strong>Ce qui se passe ensuite.</strong> ' + texte + '</p></div>';
+function htmlLiaisonBlocs(texte, titre) {
+  return '<div class="liaison-blocs"><span class="liaison-blocs-fleche" aria-hidden="true">&#8595;</span><p><strong>' + (titre || 'Ce qui se passe ensuite.') + '</strong> ' + texte + '</p></div>';
 }
 
 function htmlBlocsAvecLiaisons(blocs, textes) {
@@ -11456,7 +11456,7 @@ function contenuMetiersQuiRecrutent() {
     '<li>Le travail est physique ou en horaires décalés : des salariés changent de poste, il faut les remplacer.</li>' +
     '<li>Certains métiers suivent les saisons : les besoins reviennent chaque année.</li>' +
     '<li>Dans plusieurs métiers, beaucoup de salariés partent bientôt à la retraite.</li></ul>' +
-    '<p class="small text-muted">Ce sont des explications générales, pas des chiffres.' + (_cmModuleOuvert() && CMV_PONT_CHIFFRES_OUVERT ? ' Les chiffres de votre territoire (besoins en main-d’œuvre, enquête de France Travail) sont dans le module « Explorer les métiers ».' : '') + '</p>' +
+    '<p class="small text-muted">Ce sont des explications générales, pas des chiffres.' + (_cmModuleOuvert() && CMV_PONT_CHIFFRES_OUVERT ? ' Les chiffres de votre territoire (besoins en main-d’œuvre, enquête de France Travail) sont dans la partie « Explorer les métiers ».' : '') + '</p>' +
     _cmBoutonModule('bmo', '', 'Comprendre pourquoi ils recrutent', 'bi-graph-up') + '</div>';
   if (!noms.length) { return intro + '<p class="text-muted small mb-0">Aucun métier disponible avec ces critères pour le moment.</p>' + pourquoi; }
   return intro + _cmLignesMetiersHTML(noms) + pourquoi;
@@ -28098,8 +28098,8 @@ function noteRevoirModuleDejaVue() {
 // vers l'endroit ou on en etait, pas vers la page d'explication).
 function htmlBoutonRevoirModule(id, logoModule, libelle, surPresentation) {
   var texteNote = surPresentation
-    ? 'Ce bouton vous ramène à l’endroit où vous en étiez dans le module. Vous ne perdez rien.'
-    : 'Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.';
+    ? 'Ce bouton vous ramène à l’endroit où vous en étiez dans cette partie. Vous ne perdez rien.'
+    : 'Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.';
   return '<div class="bloc-revoir-module">' +
     '<button type="button" id="' + id + '" class="btn-revoir-module" title="' + texteNote + '">' +
     '<i class="bi ' + logoModule + '"></i> ' + (libelle || 'Revoir la présentation') +
@@ -28239,7 +28239,7 @@ function bilanBoutonRevoirPresentation(diagnostic) {
     '<i class="bi bi-graph-up"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '');
   return htmlBandeRepriseModule(bouton, '');
@@ -28479,12 +28479,12 @@ function htmlBilanIntro() {
   return htmlPageIntroModule({
     temps: 'bilan',   // repère de temps (data/tempsModules.js, consigne 606)
     classeExtra: 'bilan-intro',
-    syntheseHTML: enCours ? _introBlocReprise('Vous avez une analyse en cours sur ce module.', 'btnBilanRepriseContinuer', 'btnBilanRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: enCours ? _introBlocReprise('Vous avez une analyse en cours dans cette partie.', 'btnBilanRepriseContinuer', 'btnBilanRepriseRecommencer', 'Reprendre') : '',
     // En detour : le bouton partage, meme place / forme / libelle que tous
     // les modules -- "Revenir au module", ramene exactement a l'ecran de
     // travail quitte. La note s'adapte (chantier "bouton presentation").
     boutonHautHTML: detour
-      ? htmlBoutonRevoirModule('btnBilanRevenirModuleHaut', 'bi-graph-up', 'Revenir au module', true)
+      ? htmlBoutonRevoirModule('btnBilanRevenirModuleHaut', 'bi-graph-up', 'Revenir à cette partie', true)
       : '',
     icone: 'bi-graph-up',
     video: 'bilan',
@@ -28510,10 +28510,10 @@ function htmlBilanIntro() {
         '<details style="margin-top:0.6rem;"><summary style="cursor:pointer;">En savoir plus sur les critères</summary>' +
         '<p class="text-muted small mt-2 mb-0">Adéquation au poste, crédibilité des éléments avancés, points forts, points qui peuvent freiner, cohérence du parcours, lisibilité et structure. Chaque point vient avec une piste concrète.</p></details>' },
       { corpsHTML:
-        '<h4>&#128683; Ce que ce module ne fait pas</h4>' +
+        '<h4>&#128683; Ce que cette partie ne fait pas</h4>' +
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Ce n’est pas une note ni un jugement sur vous.</li>' +
-        '<li>Il ne compare pas le vocabulaire de votre CV à celui d’une offre ou d’un métier : c’est le rôle d’un autre outil de l’application.</li>' +
+        '<li>Elle ne compare pas le vocabulaire de votre CV à celui d’une offre ou d’un métier : c’est le rôle d’un autre outil de l’application.</li>' +
         '<li>On regarde l’état de votre CV, pas ce que vous direz à l’oral.</li>' +
         '</ul>' },
       { corpsHTML:
@@ -28546,7 +28546,7 @@ function htmlBilanIntro() {
     // jamais "Analyser mon CV" qui relancerait un depot -- meme logique que
     // ctHtmlExplication() (Coherence).
     boutonBasHTML: detour
-      ? '<button type="button" id="btnBilanIntroRevenir" class="btn btn-primary btn-lg">Revenir au module &#8594;</button>'
+      ? '<button type="button" id="btnBilanIntroRevenir" class="btn btn-primary btn-lg">Revenir à cette partie &#8594;</button>'
       : (enCours ? '' : '<button type="button" id="btnBilanIntroCommencer" class="btn btn-primary btn-lg">Analyser mon CV &#8594;</button>'),
     // TACHE (retour Denis, 2026-08-31) : "Retour" de la presentation du
     // module ramene a sa carte de l'accueil (ici "Outils d'analyse"), jamais
@@ -33625,8 +33625,8 @@ function brancherEvenementsBilanCandidature(diagnostic) {
     btnReprR.addEventListener('click', function () {
       confirmerAction(
         'Recommencer « Analyser ma candidature » ?',
-        'Votre analyse en cours et le CV déposé pour cette analyse seront effacés. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.',
-        'Recommencer ce module', 'btn-danger', bilanRecommencerAnalyse
+        'Votre analyse en cours et le CV déposé pour cette analyse seront effacés. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.',
+        'Recommencer cette partie', 'btn-danger', bilanRecommencerAnalyse
       );
     });
   }
@@ -43983,7 +43983,7 @@ var AIDE_PAGES = {
     // TACHE (chantier aide a jour, 2026-10-15) : la page de presentation
     // (avant « Je commence ») n'avait aucune etape. Ajoutee, rien retire.
     { selecteur: '#ctBoutonJeCommence', icone: '<i class="bi bi-play-circle"></i>', titre: 'Cohérence de mon dossier',
-      texte: 'Ce module compare votre CV, votre lettre et votre préparation d’entretien pour voir s’ils racontent la même histoire. Il ne note rien et ne juge pas : il repère seulement ce qui mérite d’être ajusté. Votre CV et votre lettre sont nécessaires, le reste est à compléter. Cliquez sur « Je commence » quand vous êtes prêt(e).' },
+      texte: 'Cette partie compare votre CV, votre lettre et votre préparation d’entretien pour voir s’ils racontent la même histoire. Elle ne note rien et ne juge pas : elle repère seulement ce qui mérite d’être ajusté. Votre CV et votre lettre sont nécessaires, le reste est à compléter. Cliquez sur « Je commence » quand vous êtes prêt(e).' },
     // TACHE (audit de stabilisation, 2026-09-13, finding 4) : deplacees
     // depuis AIDE_FENETRES['coherence-transversale-collecte'], jamais
     // atteignables la-bas (l'ecran de collecte est une page routee, pas
@@ -44216,7 +44216,7 @@ var AIDE_PAGES = {
   ],
   ats: [
     { selecteur: 'h1', icone: '<i class="bi bi-card-text"></i>', titre: 'Les mots de votre CV (ATS)',
-      texte: 'Ce module compare le vocabulaire de votre CV avec celui attendu pour le poste ou le métier. Ce n’est pas un logiciel de tri et il ne donne aucune note : il vous montre quels mots vous pourriez faire ressortir.' },
+      texte: 'Cette partie compare le vocabulaire de votre CV avec celui attendu pour le poste ou le métier. Ce n’est pas un logiciel de tri et elle ne donne aucune note : elle vous montre quels mots vous pourriez faire ressortir.' },
     { selecteur: '.barre-etapes-bilan', icone: '&#129517;', titre: 'Où vous en êtes',
       texte: 'La barre en haut suit les quatre étapes : Préparer, Assistant, Résultat, Terminé. L’étape en cours est mise en avant.' },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
@@ -44224,7 +44224,7 @@ var AIDE_PAGES = {
   ],
   'regard-recruteur': [
     { selecteur: 'h1', icone: '<i class="bi bi-image"></i>', titre: 'Un regard sur mon CV',
-      texte: 'Ce module lit votre CV comme un recruteur pourrait le voir : ce qui ressort en premier, ce qui peut faire hésiter. Il ne modifie jamais votre CV et ne pose aucun verdict : chaque doute devient une question à vous poser.' },
+      texte: 'Cette partie lit votre CV comme un recruteur pourrait le voir : ce qui ressort en premier, ce qui peut faire hésiter. Elle ne modifie jamais votre CV et ne pose aucun verdict : chaque doute devient une question à vous poser.' },
     { selecteur: '.barre-etapes-bilan', icone: '&#129517;', titre: 'Où vous en êtes',
       texte: 'La barre en haut suit les quatre étapes : Préparer, Assistant, Résultat, Terminé. L’étape en cours est mise en avant.' },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
@@ -44232,7 +44232,7 @@ var AIDE_PAGES = {
   ],
   'comparer-pistes': [
     { selecteur: 'h1', icone: '<i class="bi bi-signpost-split"></i>', titre: 'Comparer mes pistes',
-      texte: 'Quand le projet n’est pas encore clair, ce module met deux ou trois pistes de métier côte à côte pour vous aider à choisir en connaissance de cause, à votre rythme. Rien n’est décidé à votre place.' },
+      texte: 'Quand le projet n’est pas encore clair, cette partie met deux ou trois pistes de métier côte à côte pour vous aider à choisir en connaissance de cause, à votre rythme. Rien n’est décidé à votre place.' },
     { selecteur: '.barre-etapes-bilan', icone: '&#129517;', titre: 'Où vous en êtes',
       texte: 'La barre en haut suit les six étapes : Mes pistes, Collecter, Fiches, Comparer, Aller plus loin, Ce que je retiens. L’étape en cours est mise en avant.' },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
@@ -44246,7 +44246,7 @@ var AIDE_PAGES = {
   ],
   'decouverte-intro': [
     { selecteur: 'h1', icone: '<i class="bi bi-stars"></i>', titre: 'À partir de mon récit',
-      texte: 'À partir de ce que vous racontez de votre parcours, ce module vous aide à en tirer un CV, même si vous n’avez jamais eu d’emploi déclaré. Il n’invente rien et ne porte aucun avis sur vous.' },
+      texte: 'À partir de ce que vous racontez de votre parcours, cette partie vous aide à en tirer un CV, même si vous n’avez jamais eu d’emploi déclaré. Elle n’invente rien et ne porte aucun avis sur vous.' },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
       texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ. Vos réponses ne sont pas perdues.' }
   ]
@@ -44313,7 +44313,7 @@ AIDE_PAGES['mes-competences'] = [
 ];
 AIDE_PAGES['un-cv-plusieurs-metiers'] = [
   { selecteur: 'h1', icone: '<i class="bi bi-files"></i>', titre: 'Un CV, plusieurs métiers',
-    texte: 'Quand plusieurs métiers vous intéressent, ce module vous aide à préparer un CV et une lettre pour chacun, à partir de votre seul vrai parcours. Rien n’est inventé et rien n’est décidé à votre place.' },
+    texte: 'Quand plusieurs métiers vous intéressent, cette partie vous aide à préparer un CV et une lettre pour chacun, à partir de votre seul vrai parcours. Rien n’est inventé et rien n’est décidé à votre place.' },
   { selecteur: '.barre-etapes-bilan', icone: '&#129517;', titre: 'Où vous en êtes',
     texte: 'La barre en haut montre les huit pages : Mon CV, Métiers, Référence, Accroches, Mes CV, Lettres, Mes documents, puis, si vous le souhaitez, Entretiens. Elle sert de repère, on avance avec « Continuer ».' },
   { selecteur: '#contenuPageUcpm', icone: '&#128221;', titre: 'Cette page',
@@ -44338,16 +44338,16 @@ AIDE_PAGES['un-cv-plusieurs-metiers-intro'] = AIDE_PAGES['un-cv-plusieurs-metier
 // Module « Explorer les métiers » (modules/comprendre-les-metiers/, ouvert seulement en local) : une aide pour la présentation, une pour les pages du module, qui change avec l'écran.
 AIDE_PAGES['comprendre-les-metiers-intro'] = [
   { selecteur: 'h1', icone: '<i class="bi bi-compass"></i>', titre: 'Explorer les métiers',
-    texte: 'Ce module vous aide à découvrir des métiers : en cherchant par leur nom, en choisissant ce que vous aimez faire, ou en répondant à un questionnaire de préférences. Un quatrième chemin montre ce qui recrute dans votre département. Il ne choisit rien à votre place et ne juge pas vos capacités.' },
+    texte: 'Cette partie vous aide à découvrir des métiers : en cherchant par leur nom, en choisissant ce que vous aimez faire, ou en répondant à un questionnaire de préférences. Un quatrième chemin montre ce qui recrute dans votre département. Elle ne choisit rien à votre place et ne juge pas vos capacités.' },
   { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
-    texte: '« Retour » revient à l’accueil de l’application. Le bouton en haut de la page vous mène aux quatre chemins du module.' }
+    texte: '« Retour » revient à l’accueil de l’application. Le bouton en haut de la page vous mène aux quatre chemins de cette partie.' }
 ];
 // Présentation d'un chemin : même aide pour les trois, avec le bon texte.
 function _aidePresentationChemin(titre, texte) {
   return [
     { selecteur: 'h1', icone: '<i class="bi bi-compass"></i>', titre: titre, texte: texte },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
-      texte: '« Commencer » ouvre ce chemin. « Retour » revient aux chemins du module. Quand vous arrivez ici depuis le chemin lui-même, « Revenir au module » vous ramène exactement où vous étiez.' }
+      texte: '« Commencer » ouvre ce chemin. « Retour » revient aux chemins de cette partie. Quand vous arrivez ici depuis le chemin lui-même, « Revenir à cette partie » vous ramène exactement où vous étiez.' }
   ];
 }
 AIDE_PAGES['comprendre-les-metiers-intro-metier'] = _aidePresentationChemin('Chercher un métier', 'Ce chemin vous mène à la fiche d’un métier : vous le cherchez par son nom, un autre nom, un sigle ou son secteur, ou vous partez de ce que vous savez faire.');
@@ -44385,7 +44385,7 @@ AIDE_PAGES['comprendre-les-metiers'] = [
       return (textes[v] || (/^q-/.test(v) ? 'Répondez en cliquant, sans réfléchir trop longtemps. Il n’y a pas de bonne ou de mauvaise réponse. « Continuer » est toujours possible : une ligne sans réponse compte pour zéro point, rien n’est retiré.' : textes.accueil)) + ((v === 'synthese' || v === 'lecture-demande') && typeof cqcpmOuvert === 'function' && cqcpmOuvert() ? ' Si vous avez préparé le papier « Ce qui revient dans mes cartes » dans « Ce qui compte pour moi », vous choisissez seul(e) de le joindre ou non : les cartes elles-mêmes restent chez vous.' : '');
     } },
   { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
-    texte: '« Retour » revient à l’écran précédent du module, « Accueil » ramène à l’écran de départ. Dans le questionnaire, la seule fenêtre qui s’ouvre vous prévient si vous quittez avant la fin.' }
+    texte: '« Retour » revient à l’écran précédent de cette partie, « Accueil » ramène à l’écran de départ. Dans le questionnaire, la seule fenêtre qui s’ouvre vous prévient si vous quittez avant la fin.' }
 ];
 // Espace « Ce qui compte pour moi » (modules/ce-qui-compte/, ouvert seulement en local) : une aide pour la présentation, une pour les pages de l'espace, qui change avec l'écran.
 AIDE_PAGES['ce-qui-compte-intro'] = [
@@ -44428,9 +44428,9 @@ AIDE_PAGES['mon-plan'] = [
 // Module « Bien utiliser l'IA » (modules/bien-utiliser-ia/, fermé au public) : une aide pour la présentation, une pour l'écran d'entrée.
 AIDE_PAGES['bien-utiliser-ia-intro'] = [
   { selecteur: 'h1', icone: '<i class="bi bi-chat-left-text"></i>', titre: 'Bien utiliser l’IA',
-    texte: 'Ce module vous apprend à écrire une demande claire à un assistant en ligne et à vérifier sa réponse. Ni test, ni note : quatre chemins, à choisir selon ce que vous avez devant vous.' },
+    texte: 'Cette partie vous apprend à écrire une demande claire à un assistant en ligne et à vérifier sa réponse. Ni test, ni note : quatre chemins, à choisir selon ce que vous avez devant vous.' },
   { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
-    texte: '« Retour » revient à la Boîte à outils. Le bouton de droite ouvre le module.' }
+    texte: '« Retour » revient à la Boîte à outils. Le bouton de droite ouvre cette partie.' }
 ];
 AIDE_PAGES['bien-utiliser-ia-comprendre'] = [
   { selecteur: '#buiaC1Corps', icone: '<i class="bi bi-chat-left-text"></i>', titre: 'Cette page',
@@ -44460,7 +44460,7 @@ AIDE_PAGES['bien-utiliser-ia'] = [
   { selecteur: '#buiaCorps', icone: '<i class="bi bi-chat-left-text"></i>', titre: 'Cette page',
     texte: 'Quatre chemins : comprendre, savoir comment un assistant fonctionne, trouver une demande déjà écrite pour un papier ou une situation, ou écrire la vôtre. Sous chaque titre, la phrase « Choisissez ce chemin si » vous aide à vous reconnaître. Aucun chemin n’est imposé : vous restez libre de choisir, et de changer à tout moment.' },
   { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
-    texte: '« Retour » revient à la présentation du module, « Accueil » ramène à l’écran de départ de l’application. Rien de ce que vous faites ici n’est enregistré sur l’appareil.' }
+    texte: '« Retour » revient à la présentation de cette partie, « Accueil » ramène à l’écran de départ de l’application. Rien de ce que vous faites ici n’est enregistré sur l’appareil.' }
 ];
 // Page « Le complément de votre CV » (route complement-cv) : une aide guidee, comme toutes les pages routees (essai « aide »).
 AIDE_PAGES['complement-cv'] = [
@@ -44570,7 +44570,7 @@ AIDE_PAGES['comprendre-les-chiffres-intro'] = [
   { selecteur: 'h1', icone: '<i class="bi bi-bar-chart"></i>', titre: 'Comprendre les chiffres',
     texte: 'Des chiffres officiels sur le chômage, l’emploi et les métiers qui recrutent, expliqués en langage simple et toujours datés. Utile pour vous situer, ou pour préparer un rendez-vous.' },
   { selecteur: '#btnComprendreLesChiffresCommencer', icone: '&#9193;', titre: 'Je commence',
-    texte: 'Ouvre le module. On vous demande d’abord votre département, parce que les chiffres changent d’un territoire à l’autre.' },
+    texte: 'Ouvre cette partie. On vous demande d’abord votre département, parce que les chiffres changent d’un territoire à l’autre.' },
   { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
     texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ.' }
 ];
@@ -44580,7 +44580,7 @@ AIDE_PAGES['comprendre-les-chiffres'] = [
   { selecteur: 'h2.comprendre-les-chiffres-section', icone: '&#128202;', titre: 'Les chiffres clés',
     texte: 'Chaque chiffre est expliqué avec des mots simples : ce qu’il mesure, d’où il vient et à quelle date. Aucun chiffre n’est présenté sans sa source.' },
   { selecteur: '#btnComprendreLesChiffresRevoirIntro', icone: '&#128214;', titre: 'Revoir la présentation',
-    texte: 'Ramène à la page qui explique ce module. Vous ne perdez rien.' },
+    texte: 'Ramène à la page qui explique cette partie. Vous ne perdez rien.' },
   { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
     texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ.' }
 ];
@@ -44588,7 +44588,7 @@ AIDE_PAGES['comprendre-les-chiffres'] = [
 // demarrerVisiteGuideePage() ne garde que les selecteurs presents dans l'ecran courant (accueil, liste ou fiche).
 AIDE_PAGES['mon-territoire'] = [
   { selecteur: '#btnMonTerritoireCommencer', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Qui fait quoi',
-    texte: 'Ce module vous montre à qui vous adresser dans votre département : des structures pour vous aider et des employeurs. Cliquez sur « Je commence » quand vous êtes prêt(e). Rien n’est enregistré ailleurs que sur votre appareil.' },
+    texte: 'Cette partie vous montre à qui vous adresser dans votre département : des structures pour vous aider et des employeurs. Cliquez sur « Je commence » quand vous êtes prêt(e). Rien n’est enregistré ailleurs que sur votre appareil.' },
   { selecteur: '[data-mt-choisir-departement]', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Choisir mon département',
     texte: 'Pour vous montrer les bonnes adresses, indiquez dans quel département vous cherchez. Vous pourrez en changer plus tard : rien n’est enregistré ailleurs que sur votre appareil.' },
   { selecteur: '[data-mt-autre-departement]', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Choisir un autre département',
@@ -44612,7 +44612,7 @@ AIDE_PAGES['mon-territoire'] = [
   { selecteur: '[data-mt-fiche]', icone: '<i class="bi bi-card-text"></i>', titre: 'Voir la fiche',
     texte: 'La fiche donne l’adresse, ce que fait la structure et la date de sa dernière vérification. Un lien cliquable n’apparaît qu’une fois la fiche vérifiée à la main.' },
   { selecteur: '[data-mt-vers-cadre]', icone: '<i class="bi bi-book"></i>', titre: 'Comprendre le sujet',
-    texte: 'Ce bouton ouvre les fiches du module « Comprendre le cadre » sur le même sujet, pour comprendre le dispositif avant d’appeler. Vous pouvez revenir ici ensuite.' }
+    texte: 'Ce bouton ouvre les fiches de la partie « Comprendre le cadre » sur le même sujet, pour comprendre le dispositif avant d’appeler. Vous pouvez revenir ici ensuite.' }
 ];
 AIDE_PAGES['mon-territoire-intro'] = AIDE_PAGES['mon-territoire'];
 // « Employeurs près de chez moi » : même module, sa propre présentation ; l'aide du module sert aux deux, avec le bouton de départ de cette porte en tête.

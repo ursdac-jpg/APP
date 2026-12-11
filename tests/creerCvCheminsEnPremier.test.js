@@ -8,7 +8,7 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'data', 'metiers.js'), 'u
 test('Créer un nouveau CV : explications en fiches repliées, chemins en tête, bouton de chemin sous la phrase', () => {
   assert.ok(src.indexOf('function _introBlocFiche(') !== -1, 'bloc fiche dépliable commun');
   const bas = src.slice(src.indexOf('function _creerCvPresentationModuleBas()'), src.indexOf('// Les blocs d\'explication d\'un parcours classique'));
-  ['À quoi ça sert', 'Ce qui va se passer', 'Ce que ce module ne fait pas'].forEach((t) => assert.ok(bas.indexOf('_introBlocFiche(\'' ) !== -1 && bas.indexOf(t) !== -1, t));
+  ['À quoi ça sert', 'Ce qui va se passer', 'Ce que cette partie ne fait pas'].forEach((t) => assert.ok(bas.indexOf('_introBlocFiche(\'' ) !== -1 && bas.indexOf(t) !== -1, t));
   assert.ok(bas.indexOf('_creerCvBlocEnsuite(true)') !== -1 && bas.indexOf('_creerCvBlocReperes(true)') !== -1);
   const haut = src.slice(src.indexOf('function _creerCvPresentationModuleHaut()'), src.indexOf('// Les explications du module, repliées'));
   assert.ok(haut.indexOf('Rien n’est jamais envoyé sans votre accord') !== -1 && haut.indexOf('_introBlocSection') === -1, 'seule la phrase qui rassure reste en haut');

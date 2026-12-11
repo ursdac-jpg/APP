@@ -3979,7 +3979,7 @@ function _comprendreLesChiffresRenduNiveaux() {
 
 function _comprendreLesChiffresRenduAVenir(quoi) {
   return '<div class="comprendre-les-chiffres-encart small mb-4">' +
-    '<i class="bi bi-hammer"></i> ' + quoi + ' : cette partie du module se branche dans un prochain temps du chantier.' +
+    '<i class="bi bi-hammer"></i> ' + quoi + ' : cette rubrique se branche dans un prochain temps du chantier.' +
     '</div>';
 }
 

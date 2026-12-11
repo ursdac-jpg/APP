@@ -107,8 +107,8 @@ function mesCompConfirmerRecommencer() {
   if (typeof confirmerAction === 'function') {
     confirmerAction(
       'Recommencer « Découvrir mes compétences » ?',
-      'Votre travail dans ce module sera effacé : vos documents déposés, les lignes relevées et vos choix. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.',
-      'Recommencer ce module', 'btn-danger', faire
+      'Votre travail dans cette partie sera effacé : vos documents déposés, les lignes relevées et vos choix. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.',
+      'Recommencer cette partie', 'btn-danger', faire
     );
   } else { faire(); }
 }
@@ -177,7 +177,7 @@ function mesCompRendrePage() {
 
   var noteHtml = (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue())
     ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-      '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+      '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
       '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
     : '';
   var boutonRevoir = '<div><button type="button" id="btnMesCompRevoirPresentation" class="btn-revoir-module">' +
@@ -233,7 +233,7 @@ function pageIntroMesCompetences() {
     temps: 'competences',   // repère de temps (data/tempsModules.js, consigne 606)
     carteRetour: 'boiteaoutils',
     detour: _mesCompDetourPresentation,
-    syntheseHTML: enCours ? _introBlocReprise('Vous avez un travail en cours dans ce module.', 'btnMesCompRepriseContinuer', 'btnMesCompRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: enCours ? _introBlocReprise('Vous avez un travail en cours dans cette partie.', 'btnMesCompRepriseContinuer', 'btnMesCompRepriseRecommencer', 'Reprendre') : '',
     actionsSynthese: enCours ? [{ id: 'btnMesCompRepriseContinuer', action: mesCompRepriseContinuer }, { id: 'btnMesCompRepriseRecommencer', action: mesCompConfirmerRecommencer }] : [],
     ctaMasque: enCours,
     detourLogo: 'bi-compass',

@@ -36,7 +36,7 @@ var BUIA_C4_DATE_LIBELLE = 'Cet écran est à jour au ';
 // Écran 1.
 var BUIA_C4_E1 = {
   titre: 'Un assistant, c’est une intelligence artificielle',
-  intro: 'Quand vous écrivez à un assistant en ligne, vous utilisez une intelligence artificielle, souvent écrite « IA ». Dans ce module, nous disons simplement « l’assistant » : c’est la même chose.',
+  intro: 'Quand vous écrivez à un assistant en ligne, vous utilisez une intelligence artificielle, souvent écrite « IA ». Dans cette partie, nous disons simplement « l’assistant » : c’est la même chose.',
   schemaLibelle: 'Schéma : vous écrivez, un programme lit, il écrit',
   schema: [
     { titre: 'Vous écrivez', texte: 'une demande, avec vos mots' },

@@ -45,9 +45,9 @@ var BUIA_CHEMINS = [
 ];
 
 var BUIA_REASSURANCE = [
-  { titre: 'Aucune note, aucun test', texte: 'Ce module est là pour vous aider, pas pour vous évaluer.' },
+  { titre: 'Aucune note, aucun test', texte: 'Cette partie est là pour vous aider, pas pour vous évaluer.' },
   { titre: 'Rien n’est envoyé d’ici', texte: 'Vos textes restent sur cet appareil. Vous copiez votre demande, puis vous la collez vous-même dans l’assistant de votre choix.' },
-  { titre: 'Vérifiez toujours la réponse', texte: 'Un assistant peut se tromper ou inventer. Le module vous montre comment relire.' }
+  { titre: 'Vérifiez toujours la réponse', texte: 'Un assistant peut se tromper ou inventer. Cette partie vous montre comment relire.' }
 ];
 
 // Nombre en lettres pour les phrases de la présentation (jamais un chiffre qui vieillit : le nombre vient du code, le mot est écrit ici).
@@ -65,7 +65,7 @@ var BUIA_PRESENTATION = {
     titre: 'À quoi ça sert',
     paragraphes: [
       'Un assistant en ligne ne devine rien : il répond à ce que vous écrivez. Une demande claire donne une réponse plus utile, et une réponse relue avec soin évite les erreurs.',
-      'Ce module vous montre comment écrire cette demande, pour une démarche, un courrier, une recherche d’emploi ou n’importe quel autre sujet, et comment vérifier ce que l’assistant répond.'
+      'Cette partie vous montre comment écrire cette demande, pour une démarche, un courrier, une recherche d’emploi ou n’importe quel autre sujet, et comment vérifier ce que l’assistant répond.'
     ]
   },
   chemins: {
@@ -92,7 +92,7 @@ var BUIA_PRESENTATION = {
     titre: 'Pour les professionnels',
     intro: 'Vous accompagnez des personnes ? Une famille de modèles est écrite pour vous : synthèse de notes d’entretien, compte rendu ou bilan, document passé en langage simple.',
     items: [
-      { titre: 'Des questions à poser à votre structure', texte: ' avant d’utiliser un assistant : lesquels sont autorisés, quelles informations ne jamais envoyer, qui vérifie, où garder les textes produits. Le module ne dicte aucune règle à votre place.' },
+      { titre: 'Des questions à poser à votre structure', texte: ' avant d’utiliser un assistant : lesquels sont autorisés, quelles informations ne jamais envoyer, qui vérifie, où garder les textes produits. Cette partie ne dicte aucune règle à votre place.' },
       { titre: 'Une grille pour tester vos demandes', texte: ' sur des cas fictifs, et les rejouer quand l’assistant change.' },
       { titre: 'Le partage entre collègues.', texte: ' Vous pouvez préparer quelques-unes de vos demandes dans un petit fichier, après les avoir relues, et en recevoir d’un collègue. Le contenu est montré avant tout ajout.' }
     ]
@@ -100,26 +100,26 @@ var BUIA_PRESENTATION = {
   sources: {
     titre: 'D’où viennent les informations',
     paragraphes: [
-      'Ce que le module dit des assistants (leurs réglages, leur mémoire, ce qu’ils gardent) a été relu sur les pages officielles de leurs éditeurs. Ces pages changent vite : la date de la dernière relecture est affichée dans le chemin « Je veux savoir comment il fonctionne », et le contenu est relu régulièrement.',
+      'Ce que cette partie dit des assistants (leurs réglages, leur mémoire, ce qu’ils gardent) a été relu sur les pages officielles de leurs éditeurs. Ces pages changent vite : la date de la dernière relecture est affichée dans le chemin « Je veux savoir comment il fonctionne », et le contenu est relu régulièrement.',
       'En cas de doute, la page officielle de l’assistant que vous utilisez fait foi.'
     ]
   },
   nePasFaire: {
-    titre: 'Ce que ce module ne fait pas',
+    titre: 'Ce que cette partie ne fait pas',
     items: [
-      'Il n’envoie rien : vous copiez votre demande et vous la collez vous-même dans l’assistant de votre choix.',
-      'Il ne garde rien sur cet appareil, sauf les demandes que vous ajoutez vous-même à votre disquette.',
-      'Il ne rédige pas de courrier pour contester une décision ou faire un recours : une personne qui vous accompagne peut vous aider.',
-      'Il ne remplace pas une personne, ni un professionnel.',
-      'Il ne classe pas les assistants et ne recommande aucun abonnement payant.',
-      'Il ne dit jamais si une réponse est juste : il vous apprend à la vérifier.'
+      'Elle n’envoie rien : vous copiez votre demande et vous la collez vous-même dans l’assistant de votre choix.',
+      'Elle ne garde rien sur cet appareil, sauf les demandes que vous ajoutez vous-même à votre disquette.',
+      'Elle ne rédige pas de courrier pour contester une décision ou faire un recours : une personne qui vous accompagne peut vous aider.',
+      'Elle ne remplace pas une personne, ni un professionnel.',
+      'Elle ne classe pas les assistants et ne recommande aucun abonnement payant.',
+      'Elle ne dit jamais si une réponse est juste : elle vous apprend à la vérifier.'
     ]
   },
-  cta: 'Ouvrir le module &#8594;'
+  cta: 'Ouvrir cette partie &#8594;'
 };
 
 // Message affiché tant qu'un chemin n'est pas construit (le module est fermé au public pendant ce temps : seul le poste de Denis le voit).
-var BUIA_EN_CONSTRUCTION = 'Ce chemin n’est pas encore construit. Il sera disponible avant l’ouverture du module au public.';
+var BUIA_EN_CONSTRUCTION = 'Ce chemin n’est pas encore construit. Il sera disponible avant l’ouverture de cette partie au public.';
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { BUIA_NOM: BUIA_NOM, BUIA_SOUS_TITRE: BUIA_SOUS_TITRE, BUIA_ICONE: BUIA_ICONE, BUIA_CHEMINS: BUIA_CHEMINS,

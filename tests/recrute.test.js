@@ -59,7 +59,7 @@ test('le chemin est branché : route, présentation, aide, accueil, page de char
 
 test('la présentation générale parle des quatre chemins, de ce que contient le module, de la façon dont les informations sont présentées et de leurs sources', () => {
   const index = lire('modules/comprendre-les-metiers/index.js');
-  ['Quatre chemins', 'Ce que vous trouvez dans ce module', 'Comment les informations sont présentées', 'D’où viennent les informations', 'CMV_NOM_RECRUTE'].forEach((m) => assert.ok(index.includes(m), m));
+  ['Quatre chemins', 'Ce que vous trouvez dans cette partie', 'Comment les informations sont présentées', 'D’où viennent les informations', 'CMV_NOM_RECRUTE'].forEach((m) => assert.ok(index.includes(m), m));
   assert.ok(index.includes('function cmvPlusDeMetiers()') && index.includes('baseMetiers.length'), 'le nombre de métiers est lu dans la base, jamais écrit en dur');
   assert.ok(!/Des fiches pour \d/.test(index));
   assert.ok(index.includes('ROME') && index.includes('Besoins en main-d’œuvre'));

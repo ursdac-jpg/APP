@@ -3779,17 +3779,32 @@ function _depotPageAmorcer(cfg, s) {
     s.identiteAvant = _identiteCaptee; s.phase = 'relecture';
   }
 }
+// Explication rangée (consignes 804, 809) : une phrase reste visible (à compléter), le détail s'ouvre d'une touche, fermé au départ. Une seule source pour tous les écrans.
+// Ce qui est ouvert le reste quand l'écran se redessine après un choix (rien ne se referme au toucher).
+var _explicationsCles = [], _explicationsOuvertes = {};
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('toggle', function (ev) {
+    var d = ev.target, n = d && d.getAttribute ? d.getAttribute('data-explication') : null;
+    if (n !== null) { _explicationsOuvertes[n] = d.open; }
+  }, true);
+}
+function htmlExplicationRepliee(titre, corpsHtml, visibleHtml) {
+  var cle = titre + '|' + corpsHtml, n = _explicationsCles.indexOf(cle);
+  if (n < 0) { n = _explicationsCles.push(cle) - 1; }
+  return (visibleHtml ? '<p class="depot-assurance">' + visibleHtml + '</p>' : '') +
+    '<details class="depot-comment" data-explication="' + n + '"' + (_explicationsOuvertes[n] ? ' open' : '') + '><summary>' + titre + '</summary>' + corpsHtml + '</details>';
+}
 // Explications du dépôt rangées (relevé des cinq règles, Denis, 11/12/2026) : une phrase rassurante reste visible, le reste est derrière « Comment ça marche ? », fermé au départ.
 // cfg.nomAffiche : nom à écrire si le titre du document ne se lit pas dans la phrase. cfg.attention : mise en garde qui reste visible. cfg.ensuite : l'étape d'après, propre à l'écran.
 function _depotPageExplications(cfg, nomDoc) {
   var f = /^(lettre|préparation)/.test(nomDoc);
   return '<p class="depot-assurance"><span aria-hidden="true">&#128274;</span> <strong>Votre ' + echapperAttribut(cfg.nomAffiche || nomDoc) + ' n’est envoyé' + (f ? 'e' : '') + ' nulle part.</strong></p>' +
     (cfg.attention ? '<p class="small">' + cfg.attention + '</p>' : '') +
-    '<details class="depot-comment"><summary>Comment ça marche ?</summary><ul>' +
+    htmlExplicationRepliee('Comment ça marche ?', '<ul>' +
     '<li>Déposez-' + (f ? 'la' : 'le') + ' sous la forme que vous avez : PDF, Word, texte, photo ou capture d’écran.</li>' +
     '<li>' + (f ? 'Elle est lue' : 'Il est lu') + ' directement dans votre navigateur.</li>' +
     '<li>Vous ' + (f ? 'la' : 'le') + ' relisez et <strong>masquez vous-même</strong> ce que vous voulez garder pour vous : rien n’est masqué à votre place.</li>' +
-    (cfg.ensuite ? '<li>' + cfg.ensuite + '</li>' : '') + '</ul></details>';
+    (cfg.ensuite ? '<li>' + cfg.ensuite + '</li>' : '') + '</ul>');
 }
 function htmlDepotCVEnPage(cfg) {
   var s = _depotPageEtat(cfg);
@@ -4601,7 +4616,7 @@ function htmlPageIntroModuleParcours(config) {
   return '<div class="page-catalogue-contenu intro-module-parcours' + (config.classeExtra ? ' ' + config.classeExtra : '') + '">' +
     (config.detour && typeof htmlBoutonRevoirModule === 'function'
       ? htmlBoutonRevoirModule(config.detourBoutonId || 'btnIntroParcoursRevenir',
-          config.detourLogo || 'bi-signpost-2', 'Revenir au module', true)
+          config.detourLogo || 'bi-signpost-2', 'Revenir à cette partie', true)
       : '') +
     // TACHE (retour Denis, 2026-09-04) : la barre d'etapes NE s'affiche
     // plus sur la page d'introduction (revient sur la decision du
@@ -4643,7 +4658,7 @@ function htmlPageIntroModuleParcours(config) {
         : (config.routeRetour ? "naviguerVers('" + config.routeRetour + "')" : "retourVersCarteAccueil('" + (config.carteRetour || 'boiteaoutils') + "')")) };
       var bouton = (config.ctaMasque && !config.detour) ? ''
         : (config.detour
-          ? '<button type="button" id="' + (config.detourCtaId || 'btnIntroParcoursRevenirBas') + '"' + (config.detourAttribut ? ' ' + config.detourAttribut : '') + '>Revenir au module &#8594;</button>'
+          ? '<button type="button" id="' + (config.detourCtaId || 'btnIntroParcoursRevenirBas') + '"' + (config.detourAttribut ? ' ' + config.detourAttribut : '') + '>Revenir à cette partie &#8594;</button>'
           : '<button type="button" id="' + config.ctaId + '"' + (config.ctaAttribut ? ' ' + config.ctaAttribut : '') + '>' + config.ctaLabel + '</button>');
       var opt = optionsBarreIntro(base, bouton, !config.detour && !!config.ctaDesactive, config.ctaNote ? String(config.ctaNote).replace(/<[^>]+>/g, '') : '');
       return barreNavigation('cv', opt.onclickSuivant ? 'cv' : null, opt.labelSuivant || null, opt);
@@ -5095,7 +5110,7 @@ function _coLettreRendreIntro() {
           '<li>L’assistant propose un plan et des phrases. Vous reprenez, modifiez, coupez, autant de fois qu’il le faut.</li>' +
           '<li>Quand la lettre vous convient, vous la rapportez ici.</li>' +
           '</ul>') +
-        _introBlocSection('&#128683; Ce que ce module ne fait pas',
+        _introBlocSection('&#128683; Ce que cette partie ne fait pas',
           '<ul class="mb-0" style="padding-left:1.25rem;">' +
           '<li>Ce n’est pas une lettre générée d’un clic qu’il n’y aurait plus qu’à envoyer.</li>' +
           '<li>Ce n’est pas une analyse de votre CV : ici, on rédige un document, on ne fait pas l’état des lieux de votre candidature.</li>' +
@@ -5135,7 +5150,7 @@ function _coLettreBandePresentation() {
     '<i class="bi bi-pen"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '');
   return (typeof htmlBandeRepriseModule === 'function') ? htmlBandeRepriseModule(bouton, '') : bouton;
@@ -6261,7 +6276,7 @@ function _htmlBandeRevoirModule(logo, appelJs) {
     '<i class="bi ' + logo + '"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '');
   return htmlBandeRepriseModule(bouton, '');
@@ -6424,11 +6439,11 @@ function _reprendreCvRendreIntro() {
         '<li>Vous choisissez votre chemin (voir plus haut) : <strong>le garder et le compléter</strong>, <strong>le reformuler et le présenter</strong>, ou <strong>le refaire moi-même, sans assistant</strong>.</li>' +
         '<li>Vous continuez ensuite avec les étapes du chemin choisi. Vous ne redéposez jamais votre CV.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Il ne crée pas de CV à partir de rien : pour cela, il y a « Créer un nouveau CV ».</li>' +
-        '<li>Il ne porte pas de regard critique sur votre CV : pour cela, il y a « Un regard sur mon CV » et « Analyser ma candidature ».</li>' +
-        '<li>Il ne garde pas la mise en page de votre CV d’origine : seules les informations sont reprises.</li>' +
+        '<li>Elle ne crée pas de CV à partir de rien : pour cela, il y a « Créer un nouveau CV ».</li>' +
+        '<li>Elle ne porte pas de regard critique sur votre CV : pour cela, il y a « Un regard sur mon CV » et « Analyser ma candidature ».</li>' +
+        '<li>Elle ne garde pas la mise en page de votre CV d’origine : seules les informations sont reprises.</li>' +
         '</ul>') +
       _creerCvBlocEnsuite() +
       _introBlocSection('<i class="bi bi-bookmark-star"></i> Mes Repères',
@@ -6619,11 +6634,11 @@ function _prepLERendreIntro() {
         '<li>Vous vérifiez ce qui a été compris, vous corrigez si besoin.</li>' +
         '<li>Vous réglez votre style d’écriture, puis l’assistant prépare votre lettre ou votre fiche.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Il ne réécrit pas votre CV et ne change pas sa mise en page.</li>' +
-        '<li>Il ne porte pas de regard critique sur votre CV.</li>' +
-        '<li>Il ne crée pas de CV à partir de rien.</li>' +
+        '<li>Elle ne réécrit pas votre CV et ne change pas sa mise en page.</li>' +
+        '<li>Elle ne porte pas de regard critique sur votre CV.</li>' +
+        '<li>Elle ne crée pas de CV à partir de rien.</li>' +
         '</ul>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
@@ -8666,11 +8681,11 @@ function _creerCvPresentationModuleBas() {
       '<li>Quel que soit le chemin, vous indiquez votre objectif, vous dites votre parcours et vous précisez votre projet.</li>' +
       '<li>Vous choisissez un modèle de mise en forme et vous exportez votre CV (PDF ou Word). Le détail propre à chaque chemin est sur sa page.</li>' +
       '</ul>') +
-    _introBlocFiche('&#128683; Ce que ce module ne fait pas',
+    _introBlocFiche('&#128683; Ce que cette partie ne fait pas',
     '<ul class="mb-0" style="padding-left:1.25rem;">' +
-    '<li>Il ne part pas d’un CV que vous avez déjà : pour cela, il y a « Reprendre mon CV ».</li>' +
-    '<li>Il ne porte pas de regard critique sur un CV existant : pour cela, il y a « Un regard sur mon CV » et « Analyser ma candidature ».</li>' +
-    '<li>Il ne rédige pas votre lettre à votre place, phrase par phrase.</li>' +
+    '<li>Elle ne part pas d’un CV que vous avez déjà : pour cela, il y a « Reprendre mon CV ».</li>' +
+    '<li>Elle ne porte pas de regard critique sur un CV existant : pour cela, il y a « Un regard sur mon CV » et « Analyser ma candidature ».</li>' +
+    '<li>Elle ne rédige pas votre lettre à votre place, phrase par phrase.</li>' +
     '</ul>') + _creerCvBlocEnsuite(true) + _creerCvBlocReperes(true);
 }
 
@@ -9129,7 +9144,7 @@ function htmlPreparerLettreEntretienDepliante() {
     '<i class="bi ' + logoModule + '"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '');
   var bandePres = (typeof htmlBandeRepriseModule === 'function') ? htmlBandeRepriseModule(boutonPres, '') : boutonPres;
@@ -11723,7 +11738,7 @@ function _prepaEntretienBandePresentation() {
     '<i class="bi bi-mic"></i> Revoir la présentation</button></div>' +
     (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue()
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '');
   return (typeof htmlBandeRepriseModule === 'function') ? htmlBandeRepriseModule(bouton, '') : bouton;
@@ -11823,12 +11838,12 @@ function _prepaEntretienRendreIntro() {
           '<li>Vous répondez à ses questions, au clavier ou à voix haute selon l’assistant, et il s’adapte à vos réponses.</li>' +
           '<li>Quand vous avez terminé, vous rapportez la préparation ici. Vous pouvez l’enregistrer en document pour la garder.</li>' +
           '</ul>') +
-        _introBlocSection('&#128683; Ce que ce module ne fait pas',
+        _introBlocSection('&#128683; Ce que cette partie ne fait pas',
           '<ul class="mb-0" style="padding-left:1.25rem;">' +
           '<li>Ce n’est pas un texte à réciter : le jour de l’entretien, vous parlez avec vos propres mots.</li>' +
           '<li>Ce n’est pas une simulation notée : personne ne joue un faux recruteur qui vous juge.</li>' +
-          '<li>Il ne vous met aucune note et ne porte aucun avis sur vous.</li>' +
-          '<li>Il ne corrige pas votre CV.</li>' +
+          '<li>Elle ne vous met aucune note et ne porte aucun avis sur vous.</li>' +
+          '<li>Elle ne corrige pas votre CV.</li>' +
           '</ul>') +
         _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
           '<ul class="mb-0" style="padding-left:1.25rem;">' +
@@ -11933,11 +11948,11 @@ function pageDecouverteIntro() {
         '<li>Quelques précisions peuvent vous être demandées (dates, niveau d’études, bénévolat…), puis vous complétez les dernières informations utiles (permis, formations).</li>' +
         '<li>Vous arrivez sur votre CV, prêt à mettre en forme et à télécharger.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Ce n’est pas un test de personnalité ni un bilan de compétences officiel. Il ne vous met aucune note et ne porte aucun avis sur vous.</li>' +
-        '<li>Il ne décide pas à votre place quel métier viser : il part de ce que vous racontez.</li>' +
-        '<li>Il n’invente rien. Une compétence n’apparaît que si elle vient de votre récit ou de vos réponses.</li>' +
+        '<li>Ce n’est pas un test de personnalité ni un bilan de compétences officiel. Elle ne vous met aucune note et ne porte aucun avis sur vous.</li>' +
+        '<li>Elle ne décide pas à votre place quel métier viser : elle part de ce que vous racontez.</li>' +
+        '<li>Elle n’invente rien. Une compétence n’apparaît que si elle vient de votre récit ou de vos réponses.</li>' +
         '<li>Ce n’est pas une analyse d’un CV existant : ici, on en fabrique un à partir de votre récit.</li>' +
         '</ul>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
@@ -11974,7 +11989,7 @@ function pageDecouverteIntro() {
 // la page d'accueil".
 // ============================================================
 var _NOTE_MODULE_EN_PREPARATION =
-  'Ce module est en cours de préparation. La page de présentation est prête ; l’outil arrivera dans une prochaine version.';
+  'Cette partie est en cours de préparation. La page de présentation est prête ; l’outil arrivera dans une prochaine version.';
 
 // TACHE (chantier "bouton presentation", 2026-09-01) : le bouton partage
 // "Revenir au module" / l'encart "Continuer / Recommencer" sont CABLES
@@ -11995,7 +12010,7 @@ function pageIntroAts() {
     temps: 'ats',   // repère de temps (data/tempsModules.js, consigne 606)
     carteRetour: 'analyse',
     detour: enDetour,
-    syntheseHTML: enCours ? _introBlocReprise('Vous avez une comparaison en cours sur ce module.', 'btnAtsRepriseContinuer', 'btnAtsRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: enCours ? _introBlocReprise('Vous avez une comparaison en cours dans cette partie.', 'btnAtsRepriseContinuer', 'btnAtsRepriseRecommencer', 'Reprendre') : '',
     actionsSynthese: enCours ? [{ id: 'btnAtsRepriseContinuer', action: atsRepriseContinuer }, { id: 'btnAtsRepriseRecommencer', action: atsConfirmerRecommencer }] : [],
     ctaMasque: enCours,
     detourLogo: 'bi-card-checklist',
@@ -12015,9 +12030,9 @@ function pageIntroAts() {
       if (typeof naviguerVers === 'function') { naviguerVers('ats'); }
     },
     blocsHTML:
-      _introBlocAccroche('<strong>Ce module n’est pas un logiciel de tri</strong> et n’a pas accès à celui d’un employeur. Il en reproduit la vérification principale : il regarde, comme le ferait un logiciel de tri (un « ATS »), si les mots attendus pour le poste sont présents dans votre CV, et vous dit lesquels vous pourriez faire ressortir. On compare des <strong>mots</strong>, pas le fond de votre CV, et jamais votre valeur.') +
+      _introBlocAccroche('<strong>Cette partie n’est pas un logiciel de tri</strong> et n’a pas accès à celui d’un employeur. Elle en reproduit la vérification principale : elle regarde, comme le ferait un logiciel de tri (un « ATS »), si les mots attendus pour le poste sont présents dans votre CV, et vous dit lesquels vous pourriez faire ressortir. On compare des <strong>mots</strong>, pas le fond de votre CV, et jamais votre valeur.') +
       _introBlocSection('&#9881;&#65039; Ce que fait un logiciel de tri',
-        '<p class="mb-0">Un logiciel de tri (ou « ATS ») ne rejette pas un CV de lui-même : il le classe selon les mots-clés qu’il détecte. Une candidature peut donc être moins visible sans être écartée. Ce module vous montre, en clair, ce que ce classement verrait dans votre CV.</p>') +
+        '<p class="mb-0">Un logiciel de tri (ou « ATS ») ne rejette pas un CV de lui-même : il le classe selon les mots-clés qu’il détecte. Une candidature peut donc être moins visible sans être écartée. Cette partie vous montre, en clair, ce que ce classement verrait dans votre CV.</p>') +
       _introBlocSection('&#8505;&#65039; Le vocabulaire, pas le fond',
         '<p class="mb-0">Ici, on regarde uniquement les <strong>mots</strong> de votre CV face au poste visé : pas si votre parcours est solide, pas ce qu’un recruteur en penserait.</p>') +
       _introBlocSection('&#127919; À quoi ça sert',
@@ -12029,16 +12044,16 @@ function pageIntroAts() {
         '<li>Vous relisez votre CV à l’écran et vous masquez ce que vous ne voulez pas transmettre (nom, adresse, téléphone).</li>' +
         '<li>Un assistant en ligne compare le vocabulaire de votre CV avec celui de la référence.</li>' +
         '<li>Vous recevez quatre listes de mots, de même importance, et des pistes de reformulation.</li>' +
-        '<li>Si votre CV contient du texte caché, le module le repère et vous en explique les risques, au lieu de s’en servir.</li>' +
+        '<li>Si votre CV contient du texte caché, cette partie le repère et vous en explique les risques, au lieu de s’en servir.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Ce n’est pas une note ni un score sur vous. Votre CV n’est pas vous.</li>' +
         '<li>Ce n’est pas un jugement sur votre parcours : on regarde des mots.</li>' +
         '<li>Ce n’est pas une garantie d’être retenu : ajouter un mot-clé rend un CV plus visible, cela ne décide pas à la place du recruteur.</li>' +
         '<li>Ce n’est pas une analyse de fond de votre CV : on regarde les mots, pas la solidité de votre parcours.</li>' +
-        '<li>Il ne vous aide pas à tromper un logiciel de tri : s’il repère du texte caché, il vous le déconseille et vous explique pourquoi.</li>' +
-        '<li>Il ne vous reproche jamais d’avoir masqué vos coordonnées : l’analyse se fait sur un CV anonymisé, c’est normal.</li>' +
+        '<li>Elle ne vous aide pas à tromper un logiciel de tri : si elle repère du texte caché, elle vous le déconseille et vous explique pourquoi.</li>' +
+        '<li>Elle ne vous reproche jamais d’avoir masqué vos coordonnées : l’analyse se fait sur un CV anonymisé, c’est normal.</li>' +
         '</ul>' +
         '<p class="mb-0" style="margin-top:.5rem;"><button type="button" class="btn btn-outline-secondary btn-sm" onclick="if(typeof _atsOuvrirFenetreFaq===\'function\'){_atsOuvrirFenetreFaq();}">&#8505;&#65039; <span class="nom-tel">Les logiciels de tri (ATS)</span><span class="nom-large">Comprendre les logiciels de tri (ATS)</span></button></p>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
@@ -12065,7 +12080,7 @@ function pageIntroRegardRecruteur() {
     temps: 'regard',   // repère de temps (data/tempsModules.js, consigne 606)
     carteRetour: 'preparer',
     detour: enDetour,
-    syntheseHTML: enCours ? _introBlocReprise('Vous avez une lecture en cours sur ce module.', 'rrBtnRepriseContinuer', 'rrBtnRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: enCours ? _introBlocReprise('Vous avez une lecture en cours dans cette partie.', 'rrBtnRepriseContinuer', 'rrBtnRepriseRecommencer', 'Reprendre') : '',
     actionsSynthese: enCours ? [{ id: 'rrBtnRepriseContinuer', action: regardRecruteurRepriseContinuer }, { id: 'rrBtnRepriseRecommencer', action: regardRecruteurConfirmerRecommencer }] : [],
     ctaMasque: enCours,
     detourLogo: 'bi-image',
@@ -12087,26 +12102,26 @@ function pageIntroRegardRecruteur() {
     blocsHTML:
       _introBlocAccroche('<strong>C’est une simulation, pas le verdict d’un vrai recruteur.</strong> Chaque doute est présenté comme une question à vérifier ou à préparer, jamais comme une vérité sur vous.') +
       _introBlocSection('&#127919; À quoi ça sert',
-        '<p class="mb-0">Voir votre candidature comme un recruteur peut la voir : la première impression, les points forts perçus, les inquiétudes possibles, les questions qu’il pourrait se poser. Un recruteur repère d’abord les informations qui lui permettent de vérifier rapidement l’adéquation avec le poste, et un CV mal structuré peut faire perdre ces informations même quand le contenu est solide. Ce module vous aide à repérer ça avant lui.</p>') +
+        '<p class="mb-0">Voir votre candidature comme un recruteur peut la voir : la première impression, les points forts perçus, les inquiétudes possibles, les questions qu’il pourrait se poser. Un recruteur repère d’abord les informations qui lui permettent de vérifier rapidement l’adéquation avec le poste, et un CV mal structuré peut faire perdre ces informations même quand le contenu est solide. Cette partie vous aide à repérer ça avant lui.</p>') +
       _introBlocSection('&#128203; Ce qui va se passer',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Vous préparez votre CV : de préférence en <strong>image</strong> (capture d’écran ou page exportée en image, nette et lisible), ou en <strong>texte seul</strong> collé si vous préférez. L’image permet la lecture complète (six parties) ; le texte seul en couvre quatre, celles qui ne dépendent pas de la mise en page.</li>' +
         '<li>Vous masquez ce que vous ne voulez pas transmettre (nom, photo, coordonnées) : avec des rectangles sur l’image, ou directement dans le texte.</li>' +
         '<li>Vous indiquez le poste visé, l’entreprise, et si vous l’avez l’offre d’emploi.</li>' +
         '<li>Un assistant en ligne regarde votre CV comme le ferait un recruteur : la mise en page, l’aération, la longueur, la hiérarchie des informations, autant que le contenu.</li>' +
-        '<li>Il repère aussi si votre CV reprend les couleurs ou les codes visuels de l’entreprise, et vous dit comment un recruteur pourrait le percevoir.</li>' +
+        '<li>Elle repère aussi si votre CV reprend les couleurs ou les codes visuels de l’entreprise, et vous dit comment un recruteur pourrait le percevoir.</li>' +
         '<li>Vous recevez une lecture structurée : points forts perçus, doutes possibles, questions probables, chacun formulé comme un point à vérifier.</li>' +
         '</ul>') +
       _introBlocSection('&#127912; Les couleurs de l’entreprise dans votre CV',
         '<p class="mb-2">Reprendre discrètement les couleurs ou les codes visuels de l’entreprise dans son CV est une technique courante. Certains recruteurs y sont sensibles : ils y voient un signe d’intérêt réel et d’effort pour se projeter dans la structure.</p>' +
-        '<p class="mb-0">À partir de l’image de votre CV et du nom de l’entreprise, le module vous dit si votre CV le fait déjà, et comment un recruteur pourrait le recevoir. Ce n’est jamais présenté comme une obligation : d’autres recruteurs y sont indifférents, et un CV doit rester lisible avant tout.</p>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+        '<p class="mb-0">À partir de l’image de votre CV et du nom de l’entreprise, cette partie vous dit si votre CV le fait déjà, et comment un recruteur pourrait le recevoir. Ce n’est jamais présenté comme une obligation : d’autres recruteurs y sont indifférents, et un CV doit rester lisible avant tout.</p>') +
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Ce n’est pas le verdict d’un vrai recruteur : c’est une simulation, pour vous préparer.</li>' +
         '<li>Ce n’est pas une note ni un classement de votre candidature.</li>' +
         '<li>Ce n’est pas un entretien en direct ni une conversation : vous recevez une lecture, pas un échange.</li>' +
         '<li>Ce ne sont pas plusieurs avis contradictoires : une seule lecture, structurée et bornée.</li>' +
-        '<li>Il ne réécrit pas votre CV et n’y touche jamais : il en donne une lecture, les corrections restent les vôtres.</li>' +
+        '<li>Elle ne réécrit pas votre CV et n’y touche jamais : elle en donne une lecture, les corrections restent les vôtres.</li>' +
         '</ul>') +
       _introBlocSection('&#9878;&#65039; Des questions, pas un jugement',
         '<p class="mb-0">Le résultat vous montre des points à vérifier et à préparer, jamais une évaluation de vous ou de votre valeur. Vous restez libre de tenir compte d’un point, de le nuancer, ou de le laisser de côté.</p>') +
@@ -12176,12 +12191,12 @@ function pageIntroSeTenirInforme() {
         '<li>Pour une information récente qui n’a pas encore de fiche (un montant, un financement, des métiers qui recrutent), l’application prépare un texte de recherche à copier chez un assistant en ligne ; vous rapportez sa réponse ici, encadrée d’un rappel de vérifier la source officielle.</li>' +
         '<li>Un tableau des sources officielles (Légifrance, le site du service public, l’INSEE, la DARES, France Travail…) vous dit à quoi sert chacune et où cliquer.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Ce n’est pas un fil d’actualités : pas de « à la une », pas de nouveautés qui défilent, pas de notification.</li>' +
-        '<li>Il ne cherche pas à vous faire revenir : vous venez quand vous en avez besoin.</li>' +
+        '<li>Elle ne cherche pas à vous faire revenir : vous venez quand vous en avez besoin.</li>' +
         '<li>Ce n’est pas une source de droit : les repères sont écrits à la main, à une date donnée. En cas de doute, c’est la page officielle qui fait foi.</li>' +
-        '<li>Il n’affiche pas de montant ni de barème figé : les chiffres et les règles changent, le module renvoie vers la page officielle à jour.</li>' +
+        '<li>Elle n’affiche pas de montant ni de barème figé : les chiffres et les règles changent, cette partie renvoie vers la page officielle à jour.</li>' +
         '</ul>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
@@ -12250,11 +12265,11 @@ function pageIntroComprendreLesChiffres() {
         '<li>En dépliant, vous accédez au <strong>portrait du territoire</strong> (entreprises, contrats, secteurs, freins à l’emploi…) et à <strong>ce que les employeurs prévoient d’embaucher</strong> cette année.</li>' +
         '<li>Pour une question chiffrée précise qui n’est pas là, l’application prépare un texte de recherche à copier chez un assistant en ligne ; vous rapportez sa réponse ici.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Ce n’est pas un tableau de bord en temps réel : chaque chiffre est une <strong>photo datée</strong>, le lien officiel donne la version à jour.</li>' +
-        '<li>Il ne pose <strong>aucun diagnostic sur vous</strong>. Un chiffre décrit un territoire, pas une personne.</li>' +
-        '<li>Il ne dit pas si vous allez trouver un emploi.</li>' +
+        '<li>Elle ne pose <strong>aucun diagnostic sur vous</strong>. Un chiffre décrit un territoire, pas une personne.</li>' +
+        '<li>Elle ne dit pas si vous allez trouver un emploi.</li>' +
         '</ul>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
@@ -12303,11 +12318,11 @@ function pageIntroMonTerritoire() {
         '<li>Vous voyez une liste, par ordre alphabétique, puis vous ouvrez une fiche.</li>' +
         '<li>Vous appelez, vous vous déplacez ou vous candidatez. Rien n’est enregistré ailleurs que sur votre appareil.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Il ne publie <strong>pas d’offres d’emploi</strong> : celles du moment se cherchent sur les sites officiels, un assistant en ligne peut vous y aider, en dehors de cette application.</li>' +
-        '<li>Il ne classe pas les employeurs, ne recommande personne et ne garantit pas qu’un employeur recrute.</li>' +
-        '<li>Il ne pose <strong>aucun diagnostic sur vous</strong>.</li>' +
+        '<li>Elle ne publie <strong>pas d’offres d’emploi</strong> : celles du moment se cherchent sur les sites officiels, un assistant en ligne peut vous y aider, en dehors de cette application.</li>' +
+        '<li>Elle ne classe pas les employeurs, ne recommande personne et ne garantit pas qu’un employeur recrute.</li>' +
+        '<li>Elle ne pose <strong>aucun diagnostic sur vous</strong>.</li>' +
         '</ul>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
@@ -12395,7 +12410,7 @@ function pageIntroAideDecision() {
     temps: 'pistes',   // repère de temps (data/tempsModules.js, consigne 606)
     carteRetour: 'orientation',
     detour: cpDetour,
-    syntheseHTML: cpEnCours ? _introBlocReprise('Vous avez une comparaison en cours sur ce module.', 'btnComparerRepriseContinuer', 'btnComparerRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: cpEnCours ? _introBlocReprise('Vous avez une comparaison en cours dans cette partie.', 'btnComparerRepriseContinuer', 'btnComparerRepriseRecommencer', 'Reprendre') : '',
     actionsSynthese: cpEnCours ? [{ id: 'btnComparerRepriseContinuer', action: comparerRepriseContinuer }, { id: 'btnComparerRepriseRecommencer', action: comparerConfirmerRecommencer }] : [],
     ctaMasque: cpEnCours,
     detourLogo: 'bi-signpost-split',
@@ -12428,12 +12443,12 @@ function pageIntroAideDecision() {
         '<li>Pour ces informations récentes, l’application prépare des textes que vous passez à un assistant en ligne (recherche web activée), puis vous rapportez ses réponses ici.</li>' +
         '<li>À la fin, une zone libre « Ce que vous retenez » et « Ce dont j’aimerais parler avec la personne qui m’accompagne ».</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Ce n’est pas un comparateur de métiers : il ne dit jamais lequel est le meilleur.</li>' +
+        '<li>Ce n’est pas un comparateur de métiers : elle ne dit jamais lequel est le meilleur.</li>' +
         '<li>Pas de note, pas de score, pas de classement, aucune ligne « total ».</li>' +
-        '<li>Il ne décide pas à votre place. Il n’enregistre jamais un « métier choisi », seulement, si vous le souhaitez, « une piste que je souhaite approfondir ».</li>' +
-        '<li>Il ne parle jamais de « métier d’avenir » ni de « métier qui disparaît » : seulement de tendances observées récemment, datées et sourcées.</li>' +
+        '<li>Elle ne décide pas à votre place. Elle n’enregistre jamais un « métier choisi », seulement, si vous le souhaitez, « une piste que je souhaite approfondir ».</li>' +
+        '<li>Elle ne parle jamais de « métier d’avenir » ni de « métier qui disparaît » : seulement de tendances observées récemment, datées et sourcées.</li>' +
         '</ul>') +
       _introBlocSection('&#128099; Des repères, pas une décision à votre place',
         '<p class="mb-0">Le résultat vous donne de quoi réfléchir et de quoi préparer un échange. La décision se construit avec votre conseiller, en tenant compte de votre situation, de vos contraintes et de vos priorités.</p>') +

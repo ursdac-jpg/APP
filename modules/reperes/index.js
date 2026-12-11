@@ -1502,7 +1502,7 @@ function _reperesRenduAccueil() {
       // (_reperesRenduPanneauJournal()) et que le bouton flottant
       // #btnJournalParcours -- jamais une icone differente pour le meme
       // concept (docs/LECONS_A_NE_PAS_REPRODUIRE.md, section 9.9).
-      '<p><strong>Le Journal de parcours.</strong> L\'icône que vous croiserez ailleurs dans l\'application est un raccourci direct vers vos Repères : c\'est ce même module. Depuis n\'importe quelle page, il vous permet de garder une réflexion et de revoir vos derniers Repères sans quitter la page où vous êtes.</p>' +
+      '<p><strong>Le Journal de parcours.</strong> L\'icône que vous croiserez ailleurs dans l\'application est un raccourci direct vers vos Repères : c\'est la même partie. Depuis n\'importe quelle page, il vous permet de garder une réflexion et de revoir vos derniers Repères sans quitter la page où vous êtes.</p>' +
       '<p><strong>&#128301; Regard Extérieur.</strong> Une fois que vous avez gardé quelques Repères, vous pouvez demander à un assistant de votre choix un avis complémentaire : vous choisissez les Repères à soumettre, puis l\'assistant vous propose un premier retour (une vue d\'ensemble, des questions à vous poser, parfois des pistes de ressources). Ce n\'est jamais une vérité ni un jugement, seulement un regard en plus du vôtre, que vous restez libre de suivre ou non.</p>' +
       '<p class="mb-0"><strong>&#10133; Aller plus loin.</strong> Après un premier Regard Extérieur, vous pouvez demander à approfondir seulement les points qui vous intéressent vraiment : pas besoin de tout refaire. L\'assistant complète alors son analyse sur ces sujets précis, sans effacer ce qu\'il avait déjà dit.</p>' +
     '</div>' +

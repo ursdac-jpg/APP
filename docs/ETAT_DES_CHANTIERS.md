@@ -14,6 +14,13 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
+### [REPRISE, 11/12/2026 au soir] Lecture sur téléphone et choix simple du CV : à lire en premier
+En ligne : GitHub `654e4066` (même contenu que `master` `41e5d7ba`) ; au moment de l’arrêt, GitHub fabriquait encore le site pour ce dernier envoi (à contrôler à la reprise).
+Fait le 11/12 : dépôt d’un document allégé, « Comprendre le cadre » en familles repliées sur téléphone, « Cohérence de mon dossier » allégé, bouton « Dégradé » dans le choix simple, établissement sous la barre quand le CV a de la place (consignes 800 à 807).
+Reste : (1) alléger « Candidature express », « Comparer mes pistes », « Les mots de votre CV » (maquette d’abord) ; (2) le mot « module », à trancher par Denis (recommandation : « cette partie ») ; (3) en dernier, le film « Voir les réglages du CV » et celui du mode simple (consigne 762), après validation du mode simple par Denis.
+À mesurer : le bouton « Mise en page » met environ 15 secondes dans le navigateur d’essai (déjà ainsi avant les changements du jour) ; Denis doit dire ce qu’il en est chez lui. Rien n’a été essayé sur un vrai téléphone.
+Détail : `docs/RELEVE_CINQ_REGLES_2026-12-11.md`.
+
 ### [CODÉ le 09/12/2026, vérifié, À ESSAYER PAR DENIS] CV : premier jet aléatoire et mode simple de la mise en page (consigne 751)
 Maquette version 2 `docs/MAQUETTE_MODE_SIMPLE_CV_2026-12-09.html` (consignes 751 à 753). Les quatre choix sont tranchés par Denis (tous les modèles sans exclusion, 1 page, mode simple par défaut, ordre téléphone). Audit complet fait le 09/12/2026 (`docs/AUDIT_MODE_SIMPLE_CV_2026-12-09.md`) : verdict GO, panneau actuel gardé caché sous une couche d'affichage simple. Les sept décisions sont validées (« Oui aux défauts ») et le code est fait le même jour : premier CV tiré parmi tous les modèles, mode simple par défaut avec « Plus d'options », ligne Nouveautés et journal ajoutées. Reste l'essai réel de Denis (ordinateur et téléphone), les films à refaire et le rendu Word à vérifier. Plan et cases dans `docs/TACHES_VALIDEES.md`.
 

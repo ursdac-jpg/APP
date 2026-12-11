@@ -784,7 +784,7 @@ function _lexiqueRenduIntro() {
     '</div>' +
 
     '<div class="cv-section" style="margin-bottom:1rem;">' +
-    '<h4>&#128683; Ce que ce module ne fait pas</h4>' +
+    '<h4>&#128683; Ce que cette partie ne fait pas</h4>' +
     '<ul class="mb-0" style="padding-left:1.25rem;">' +
     '<li>Ce n’est pas un cours à suivre du début à la fin, ni une liste à apprendre par cœur. Vous venez chercher un mot, vous repartez. Il n’y a rien à terminer.</li>' +
     '<li>Ce n’est pas un site d’actualité. Les fiches expliquent des notions qui durent, jamais un montant ou un délai qui change souvent.</li>' +
@@ -2010,7 +2010,7 @@ function lexiqueMotsPageSynchroniser() {
   })[0];
   if (!btn) { return; }
   // Bulle au survol (ordinateur) : l'ancienne note refermable, devenue une bulle ; sur téléphone elle n'apparaît pas, la personne ne perd rien.
-  if (!btn.getAttribute('title')) { btn.setAttribute('title', 'Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.'); }
+  if (!btn.getAttribute('title')) { btn.setAttribute('title', 'Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.'); }
   var texte = _lexiqueMotsPageTexte();
   var ancien = app.querySelector('.mots-page-zone');
   if (ancien && ancien.getAttribute('data-longueur') === String(texte.length)) { _lexiqueMotsPageEmplacer(ancien); return; }

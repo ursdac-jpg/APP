@@ -52,7 +52,7 @@ function buiaRestaurerEtatDepuisSauvegarde(brut) {
 // à la place d'une demande, jamais une demande à trous. Retour : une promesse qui donne toujours l'état (elle ne rejette jamais).
 var _buiaBlocs = { etat: 'attente', blocs: null, problemes: [] };
 var _buiaBlocsPromesse = null;
-var BUIA_MESSAGE_BLOCS_INDISPONIBLES = 'Les phrases de ce module ne sont pas disponibles pour le moment. Vérifiez votre connexion, puis réessayez. Rien n’est perdu.';
+var BUIA_MESSAGE_BLOCS_INDISPONIBLES = 'Les phrases de cette partie ne sont pas disponibles pour le moment. Vérifiez votre connexion, puis réessayez. Rien n’est perdu.';
 function buiaChargerBlocs(forcer) {
   if (_buiaBlocsPromesse && !forcer) { return _buiaBlocsPromesse; }
   _buiaBlocs = { etat: 'chargement', blocs: null, problemes: [] };
@@ -133,7 +133,7 @@ function _buiaHtmlIntention(c) {
 
 function _buiaHtmlEntree() {
   var h = '<div class="buia-panneau"><h2>Que voulez-vous faire aujourd’hui ?</h2>' +
-    '<p class="mb-0">Quatre chemins, un seul module. Vous pouvez changer de chemin à tout moment.</p>' +
+    '<p class="mb-0">Quatre chemins, une seule partie. Vous pouvez changer de chemin à tout moment.</p>' +
     '<div class="buia-intentions">' + buiaChemins().map(_buiaHtmlIntention).join('') + '</div>' +
     '<div class="buia-encart buia-construction" id="buiaConstruction" role="status"' + (_buiaUi.enConstruction ? '' : ' hidden') + '>' + _buiaEsc(typeof BUIA_EN_CONSTRUCTION !== 'undefined' ? BUIA_EN_CONSTRUCTION : '') + '</div></div>';
   h += '<div class="buia-panneau"><h2>Avant de commencer</h2><div class="buia-rassurance">' +

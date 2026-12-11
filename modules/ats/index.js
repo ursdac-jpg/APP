@@ -273,10 +273,10 @@ function atsAllerA(ecran) {
 
 // -- Bande sous la barre d'etapes : le bouton partage « Revoir la presentation » (ou « Revenir au module »).
 function _atsBandeReprise() {
-  var libelle = _atsDetourPresentation ? 'Revenir au module' : 'Revoir la présentation';
+  var libelle = _atsDetourPresentation ? 'Revenir à cette partie' : 'Revoir la présentation';
   var texteNote = _atsDetourPresentation
-    ? 'Ce bouton vous ramène à l’endroit où vous en étiez dans le module. Vous ne perdez rien.'
-    : 'Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.';
+    ? 'Ce bouton vous ramène à l’endroit où vous en étiez dans cette partie. Vous ne perdez rien.'
+    : 'Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.';
   var noteVue = (typeof noteRevoirModuleDejaVue === 'function') ? noteRevoirModuleDejaVue() : true;
   var bouton = '<div><button type="button" id="btnAtsRevoirPresentation" class="btn-revoir-module">' +
     '<i class="bi bi-card-checklist"></i> ' + libelle + '</button></div>' +
@@ -329,12 +329,12 @@ function _atsRendrePreparer() {
   // module utilisait un <h1> sans <div class="text-center">, seule
   // divergence trouvee (la taille, elle, etait deja la bonne : 2.8rem
   // global, aucun style inline ici contrairement a d'autres modules).
-  return _atsTitre('Préparer', 'On rassemble ici ce dont la comparaison a besoin. La relecture de votre CV, où vous masquez votre nom et vos coordonnées, se fait au moment du dépôt (point 1).') +
+  return _atsTitre('Préparer', 'Votre CV, puis ce à quoi le comparer.') +
 
     // -- Bloc 1 : votre CV (depot + relecture EN PAGE, brique partagee htmlDepotCVEnPage : aucune fenetre, consigne 28)
     _atsDetails('atsDep1', '1', 'Votre CV', 'déposer, puis relire et masquer', cvOk ? 'Fait' : '', true,
       (typeof htmlDepotCVEnPage === 'function' ? htmlDepotCVEnPage(_atsDepotCfg()) : '')) +
-    _atsLiaison('Quand votre CV est relu et enregistré, le point 2 s’ouvre : vous y dites à quoi comparer votre vocabulaire.') +
+    _atsLiaison('à quoi comparer votre CV.', 'Ensuite :') +
 
     // -- Bloc 2 : la reference (panneau Candidature partage, 2026-09-29,
     // DECISION DE DENIS : metier ou domaine, offre, entreprise, site, type de
@@ -350,7 +350,7 @@ function _atsRendrePreparer() {
         ? 'Les mots-clés seront extraits <strong>strictement</strong> du texte de l’offre. Le type de structure sert à l’assistant : une association et une entreprise privée n’emploient pas toujours les mêmes mots.'
         : 'Sans offre, l’objectif devient : employer le vocabulaire du métier, et clarifier votre projet. Ces termes proviennent d’une fiche générale et peuvent varier selon les employeurs.') +
       '</p>') +
-    _atsLiaison('Vous choisissez ensuite votre assistant en ligne : l’application prépare tout et l’ouvre dans un nouvel onglet, vous n’avez rien à taper.') +
+    _atsLiaison('vous choisissez votre assistant.', 'Ensuite :') +
 
     '<div class="text-center" style="margin-top:1.25rem;" data-barre-bas-zone>' +
     '<button type="button" id="btnAtsVersAssistant" class="btn btn-primary btn-lg" data-barre-bas="1" data-barre-bas-message="' + echapperAttribut(actif ? '' : 'Il reste à ' + [(!cvOk ? 'déposer votre CV' : (!e.cvRelu ? 'relire votre CV' : '')), (!refOk ? 'choisir la référence (une offre ou un métier)' : '')].filter(Boolean).join(' et à ') + '.') + '"' + (actif ? '' : ' disabled') + '>Continuer &#8594;</button>' +
@@ -400,7 +400,7 @@ function _atsDepotCfg() {
   };
 }
 // Texte entre deux points numerotes (brique htmlLiaisonBlocs, consigne 63).
-function _atsLiaison(texte) { return (typeof htmlLiaisonBlocs === 'function') ? htmlLiaisonBlocs(texte) : ''; }
+function _atsLiaison(texte, titre) { return (typeof htmlLiaisonBlocs === 'function') ? htmlLiaisonBlocs(texte, titre) : ''; }
 
 function _atsBrancherPreparer() {
   // Points suivants desactives tant que le CV n'est pas depose et valide
@@ -672,7 +672,7 @@ function _atsRendreResultat() {
     : (e.echecNouvelle ? htmlRetourReponseEchec() : '') + htmlRetourReponseResultat(_atsSituation(e));
 
   return _atsTitre('Le résultat') + retour +
-    _atsEncart('&#9878;&#65039;', '<strong>Ni un test ni une note.</strong> Ce module n’est pas un logiciel de tri : il en imite la vérification pour vous montrer, en clair, quels mots attendus sont présents dans votre CV et lesquels faire ressortir. Ce sont des pistes, si vous le souhaitez.', 'ok') +
+    _atsEncart('&#9878;&#65039;', '<strong>Ni un test ni une note.</strong> Cette partie n’est pas un logiciel de tri : elle en imite la vérification pour vous montrer, en clair, quels mots attendus sont présents dans votre CV et lesquels faire ressortir. Ce sont des pistes, si vous le souhaitez.', 'ok') +
     (texteCacheSuspect ? _atsEncartTriche(extraitsTriche, r.texteCache && r.texteCache.explication) : '') +
     (r.sansOffre ? _atsBlocSansOffre(r.sansOffre) : _atsBlocMotsReference(r)) +
     _atsBlocsResultat(r) +
@@ -1063,7 +1063,7 @@ function _atsFaqDefinition() {
 function _atsFaq() {
   return [
     { q: 'Qu’est-ce qu’un logiciel de tri ?', r: _atsFaqDefinition() },
-    { q: 'Ce module est-il un logiciel de tri ?', r: 'Non. Ce module n’est pas un logiciel de tri et n’a aucun accès à celui d’un employeur. Il en reproduit la vérification principale : il regarde, comme le ferait un logiciel de tri, si les mots attendus pour le poste sont présents dans votre CV, et vous montre en clair lesquels vous pourriez faire ressortir. Il ne classe rien, il ne note rien.' },
+    { q: 'Cette partie est-elle un logiciel de tri ?', r: 'Non. Cette partie n’est pas un logiciel de tri et n’a aucun accès à celui d’un employeur. Elle en reproduit la vérification principale : elle regarde, comme le ferait un logiciel de tri, si les mots attendus pour le poste sont présents dans votre CV, et vous montre en clair lesquels vous pourriez faire ressortir. Elle ne classe rien, elle ne note rien.' },
     { q: 'Est-ce qu’il rejette mon CV tout seul ?', r: 'Non. Il classe les candidatures pour que le recruteur regarde d’abord les plus proches du poste. C’est une personne qui décide. L’idée qu’un robot rejette 75 % des CV vient d’un argument commercial de 2012, jamais vérifié.' },
     { q: 'Comment savoir si l’entreprise en utilise un ?', r: 'On ne peut pas le savoir à coup sûr. Indice : si vous postulez en remplissant un formulaire en ligne, il y a plus de chances qu’un logiciel de tri soit derrière. Par courriel ou en main propre, c’est rare. Dans le doute, un CV clair avec les bons mots est utile de toute façon.' },
     { q: 'L’offre d’emploi est déjà pleine de mots-clés', r: 'Quand il y a une annonce, elle contient presque toujours les mots que le logiciel de tri va chercher : l’intitulé du poste, les compétences demandées, les outils, le vocabulaire du métier. Répondre à cette offre, c’est faire en sorte que votre CV parle la même langue, quand ces mots décrivent ce que vous avez réellement fait.' },
@@ -1071,7 +1071,7 @@ function _atsFaq() {
     { q: 'Les mots-clés, les « quotas »', r: 'Le logiciel compare les mots de l’offre avec ceux de votre CV et fait remonter les CV les plus proches. Ce n’est pas un quota à atteindre : c’est un classement. Un recruteur peut aussi chercher un mot précis ; si le mot n’est nulle part dans votre CV, votre CV ne ressort pas de cette recherche.' },
     { q: 'Les questions éliminatoires au moment de postuler', r: 'Beaucoup de formulaires posent des questions fermées : autorisation de travailler, permis obligatoire, années d’expérience, mobilité. Une réponse « non » à une question obligatoire peut écarter la candidature automatiquement. Ce n’est pas votre CV, c’est le formulaire. Répondez honnêtement ; notez toute condition floue, pour en parler avec la personne qui vous accompagne.' },
     { q: 'Et les techniques pour « tromper » le logiciel ?', r: 'Écrire des mots-clés en blanc, en tout petit, dans les marges, ou remplir le CV d’une liste de mots : ça se voit. Le logiciel lit le texte blanc comme le texte noir, et beaucoup d’outils montrent au recruteur le contenu extrait à côté du CV. Une candidature repérée ainsi est souvent écartée. La seule chose qui aide vraiment : décrire vos expériences réelles avec les bons mots.' },
-    { q: 'Pourquoi ce module ne donne pas de score', r: 'Les « scores de compatibilité » affichés par certains sites sont des estimations faites par ces sites. Ce n’est pas le classement du logiciel de l’employeur, que vous ne voyez pas. Un score rassure ou inquiète pour rien. Ici, on vous montre du vocabulaire à ajuster, pas une note.' }
+    { q: 'Pourquoi cette partie ne donne pas de score', r: 'Les « scores de compatibilité » affichés par certains sites sont des estimations faites par ces sites. Ce n’est pas le classement du logiciel de l’employeur, que vous ne voyez pas. Un score rassure ou inquiète pour rien. Ici, on vous montre du vocabulaire à ajuster, pas une note.' }
   ];
 }
 
@@ -1086,7 +1086,7 @@ function _atsOuvrirFenetreFaq() {
 }
 
 function _atsOuvrirFenetreForme() {
-  var corps = '<p>Le module ne voit que le <strong>texte</strong> de votre CV, pas sa mise en page. Voici des repères généraux, valables pour la plupart des logiciels de tri :</p>' +
+  var corps = '<p>Cette partie ne voit que le <strong>texte</strong> de votre CV, pas sa mise en page. Voici des repères généraux, valables pour la plupart des logiciels de tri :</p>' +
     '<ul style="padding-left:1.25rem;">' +
     '<li>Un texte sélectionnable (pas une image de CV).</li>' +
     '<li>Éviter les tableaux complexes et les colonnes multiples, qui cassent l’ordre de lecture.</li>' +

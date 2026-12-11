@@ -294,13 +294,13 @@ function ctVoirEntretienAvance() {
 function ctHtmlBandeReprise() {
   var analyseEngagee = !!ctObtenirDossier() || !!ctObtenirDiagnostic();
   if (!analyseEngagee) { return ''; }
-  var libelle = _ctVoirIntro ? 'Revenir au module' : 'Revoir la présentation';
+  var libelle = _ctVoirIntro ? 'Revenir à cette partie' : 'Revoir la présentation';
   // Le texte de la note s'adapte au sens du bouton : sur un ecran de
   // travail il annonce le retour vers la presentation, sur la presentation
   // il annonce le retour a l'endroit ou on en etait.
   var texteNote = _ctVoirIntro
-    ? 'Ce bouton vous ramène à l’endroit où vous en étiez dans le module. Vous ne perdez rien.'
-    : 'Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.';
+    ? 'Ce bouton vous ramène à l’endroit où vous en étiez dans cette partie. Vous ne perdez rien.'
+    : 'Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.';
   var bouton = '<div><button type="button" id="btnCoherenceRevoirPresentation" class="btn-revoir-module">' +
     '<i class="bi bi-check2-circle"></i> ' + libelle + '</button></div>' +
     ((typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue())
@@ -337,7 +337,7 @@ function ctHtmlExplication(detour) {
     temps: 'coherence',   // repère de temps (data/tempsModules.js, consigne 606)
     // Le bouton du haut n'existe que pour « Revenir au module » (detour) : sur la presentation normale il n'y a rien a « revoir ».
     boutonHautHTML: detour ? ctHtmlBandeReprise() : '',
-    syntheseHTML: enCours ? _introBlocReprise('Vous avez une analyse en cours sur ce module.', 'ctRepriseContinuer', 'ctRepriseRecommencer', 'Reprendre') : '',
+    syntheseHTML: enCours ? _introBlocReprise('Vous avez une analyse en cours dans cette partie.', 'ctRepriseContinuer', 'ctRepriseRecommencer', 'Reprendre') : '',
     icone: 'bi-check2-circle',
     video: 'coherence',
     titre: 'Cohérence de mon dossier',
@@ -347,7 +347,7 @@ function ctHtmlExplication(detour) {
         '<p class="mb-0"><strong>Vos documents ne sont pas mis en concurrence.</strong> Comparer votre CV, votre lettre et votre préparation d’entretien, ce n’est pas chercher une faute : c’est vérifier qu’ils se répondent, et ajuster ce qui mérite de l’être.</p>' },
       { corpsHTML:
         '<h4>&#127919; À quoi ça sert ?</h4>' +
-        '<p class="mb-0">Un recruteur lit votre CV, votre lettre, puis vous rencontre en entretien, dans cet ordre ou dans le désordre. Si ces documents se contredisent (un métier différent, une expérience oubliée, un ton qui change), ça peut semer le doute. Ce module compare vos documents entre eux, et avec l’offre visée si vous en avez une, pour repérer ce qui est cohérent et ce qui mérite d’être ajusté.</p>' },
+        '<p class="mb-0">Un recruteur lit votre CV, votre lettre, puis vous rencontre en entretien, dans cet ordre ou dans le désordre. Si ces documents se contredisent (un métier différent, une expérience oubliée, un ton qui change), ça peut semer le doute. Cette partie compare vos documents entre eux, et avec l’offre visée si vous en avez une, pour repérer ce qui est cohérent et ce qui mérite d’être ajusté.</p>' },
       { corpsHTML:
         '<h4>&#128203; Ce qu’on va vous demander</h4>' +
         '<p class="mb-0">Votre CV et votre lettre de motivation (obligatoires), votre préparation d’entretien d’embauche si vous en avez une (à compléter), et si vous le souhaitez : l’offre visée, l’entreprise, ou une question précise. Chaque document peut être déposé en fichier ou collé directement en texte.</p>' },
@@ -362,12 +362,12 @@ function ctHtmlExplication(detour) {
         '<details style="margin-top:0.6rem;"><summary style="cursor:pointer;">En savoir plus sur ce qui est comparé</summary>' +
         '<p class="text-muted small mt-2 mb-0">Le métier et le projet mis en avant, les expériences citées d’un document à l’autre, les dates et la chronologie, les compétences réellement présentes partout, et le ton employé. Un écart n’est pas une erreur : c’est un endroit où vos documents racontent l’histoire un peu différemment.</p></details>' },
       { corpsHTML:
-        '<h4>&#128683; Ce que ce module ne fait pas</h4>' +
+        '<h4>&#128683; Ce que cette partie ne fait pas</h4>' +
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
-        '<li>Il ne réécrit pas vos documents à votre place : il signale ce qui accroche, vous gardez la main sur chaque correction.</li>' +
+        '<li>Elle ne réécrit pas vos documents à votre place : elle signale ce qui accroche, vous gardez la main sur chaque correction.</li>' +
         '<li>Ce n’est pas une note ni un jugement sur votre dossier : on repère des écarts, pas des fautes.</li>' +
-        '<li>Il ne juge pas chaque document pris tout seul (l’orthographe de la lettre, la mise en page du CV) : il regarde ce qu’ils disent les uns par rapport aux autres.</li>' +
-        '<li>Quand deux documents divergent, il ne décide pas à votre place lequel a raison : c’est vous qui choisissez lequel ajuster.</li>' +
+        '<li>Elle ne juge pas chaque document pris tout seul (l’orthographe de la lettre, la mise en page du CV) : elle regarde ce qu’ils disent les uns par rapport aux autres.</li>' +
+        '<li>Quand deux documents divergent, elle ne décide pas à votre place lequel a raison : c’est vous qui choisissez lequel ajuster.</li>' +
         '</ul>' },
       { corpsHTML:
         '<h4>&#9999;&#65039; Ce que vous pourrez faire ensuite</h4>' +
@@ -389,7 +389,7 @@ function ctHtmlExplication(detour) {
     // haut et que "Retour").
     boutonBasClasse: 'text-center mt-3',
     boutonBasHTML: detour
-      ? '<button type="button" id="ctBoutonRevenirModule" class="btn btn-primary btn-lg">Revenir au module &#8594;</button>'
+      ? '<button type="button" id="ctBoutonRevenirModule" class="btn btn-primary btn-lg">Revenir à cette partie &#8594;</button>'
       : (enCours ? '' : '<button type="button" id="ctBoutonJeCommence" class="btn btn-primary btn-lg">Je commence &#8594;</button>'),
     // TACHE (retour Denis, 2026-08-31) : "Retour" de la presentation du
     // module ramene a sa carte de l'accueil ("Outils d'analyse"), jamais a
@@ -530,10 +530,10 @@ function ctHtmlCollecte() {
     '<summary><span class="preparer-num">4</span><span class="preparer-titre">Votre situation et l’offre visée</span>' +
     '<span class="pilule-etat pe-info">À compléter &middot; conseillé si vous l’avez</span></summary>' +
     '<div class="bloc-depli-corps">' +
-    '<details class="depot-comment"><summary>Pourquoi ces questions ?</summary><ul>' +
+    htmlExplicationRepliee('Pourquoi ces questions ?', '<ul>' +
     '<li>Elles permettent de juger vos documents par rapport à ce que vous visez : un changement de métier, par exemple, n’est pas une incohérence.</li>' +
     '<li>Si vous avez une offre, le métier peut rester vide : l’offre suffit. Sans réponse, l’analyse se fait sur vos seuls documents.</li>' +
-    '<li>Votre situation est réutilisée ailleurs dans l’application (elle a pu être renseignée pendant un autre parcours).</li></ul></details>' +
+    '<li>Votre situation est réutilisée ailleurs dans l’application (elle a pu être renseignée pendant un autre parcours).</li></ul>') +
     htmlCartesSituationPartagees('data-ct-situation') +
     '<div class="mt-3 pt-3" style="border-top:1px solid var(--border);">' +
     // Lot 4a (25/10/2026) : le composant « Votre candidature » de la lettre, tel quel (sans civilite ni couleur, que l'analyse ne lit pas).
@@ -2452,8 +2452,8 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
     btnRepriseRecommencer.addEventListener('click', function () {
       confirmerAction(
         'Recommencer « Cohérence de mon dossier » ?',
-        'Vous allez repartir du début sur ce module : l’analyse en cours et les documents déposés pour cette analyse seront effacés. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.',
-        'Recommencer ce module', 'btn-danger', ctRecommencerDepuisIntro
+        'Vous allez repartir du début dans cette partie : l’analyse en cours et les documents déposés pour cette analyse seront effacés. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.',
+        'Recommencer cette partie', 'btn-danger', ctRecommencerDepuisIntro
       );
     });
   }

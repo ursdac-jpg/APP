@@ -1017,7 +1017,7 @@ function _mtRenduCriteres() {
 
 function _mtRenduFiche() {
   var e = _mtTousLesEmployeurs().filter(function (x) { return x.id === _mtEtat.id; })[0];
-  if (!e) { return _mtEncart('bi-exclamation-circle', 'Cette fiche n’existe plus.') + '<div class="text-center"><button type="button" class="btn btn-outline-primary" data-mt-retour-accueil>Retour à l’accueil du module</button></div>'; }
+  if (!e) { return _mtEncart('bi-exclamation-circle', 'Cette fiche n’existe plus.') + '<div class="text-center"><button type="button" class="btn btn-outline-primary" data-mt-retour-accueil>Retour au début de cette partie</button></div>'; }
   var aujourdhui = _mtAujourdhui();
   var fraicheur = mtFraicheur(e.date, aujourdhui);
   var aff = mtContactAffichable(e, aujourdhui);

@@ -252,7 +252,7 @@ test('« Vos documents » reçoit le bloc du chemin, et les pages de l\'applicat
   assert.ok(app.includes('cmaBrancherVosDocuments()'));
   ['cmaTexteLigneAVerifier', 'cmaHtmlBlocReimport', 'cmaBrancherBlocReimport', 'ligne-a-verifier', 'formationAnnee'].forEach((mot) => assert.ok(!app.includes(mot), mot));
   const src = lire('modules', 'cv-mon-assistant', 'index.js');
-  assert.ok(src.includes('Ce module travaille la forme, pas le fond.'));
+  assert.ok(src.includes('Cette partie travaille la forme, pas le fond.'));
   assert.ok(src.includes('Corriger à la main'));
 });
 

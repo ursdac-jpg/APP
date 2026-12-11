@@ -6375,7 +6375,7 @@ var LEXIQUE_FICHES = [
     id: 'sigle-de-metier', titre: 'Sigle de métier', titreDeTri: 'Sigle de metier', type: 'terme',
     univers: 'accompagnement-insertion', registres: ['langage-cip'],
     variantesRecherche: ['AS', 'CIP', "abréviation d'un métier", 'que veut dire ce sigle'],
-    corps: "Beaucoup de métiers sont connus par un sigle, c'est-à-dire les initiales de leur nom : AS pour aide-soignant, AES pour accompagnant éducatif et social, VRP pour voyageur, représentant, placier. Un même sigle peut désigner deux métiers différents : CIP veut dire conseiller en insertion professionnelle, mais aussi, plus rarement, conseiller d'insertion et de probation. Dans le module « Explorer les métiers », taper un sigle montre tous les métiers qu'il désigne, chacun avec son nom complet. En cas de doute, le nom complet du métier, lu sur sa fiche, lève l'ambiguïté.",
+    corps: "Beaucoup de métiers sont connus par un sigle, c'est-à-dire les initiales de leur nom : AS pour aide-soignant, AES pour accompagnant éducatif et social, VRP pour voyageur, représentant, placier. Un même sigle peut désigner deux métiers différents : CIP veut dire conseiller en insertion professionnelle, mais aussi, plus rarement, conseiller d'insertion et de probation. Dans la partie « Explorer les métiers », taper un sigle montre tous les métiers qu'il désigne, chacun avec son nom complet. En cas de doute, le nom complet du métier, lu sur sa fiche, lève l'ambiguïté.",
     relations: [
       { ficheId: 'riasec', type: 'voir-aussi' }, { ficheId: 'projet-professionnel', type: 'voir-aussi' }
     ]

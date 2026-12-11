@@ -90,7 +90,7 @@ var CMA_INFO_OFFRE = [
   '<strong>Collez ici le texte de l’offre.</strong> Elle est indispensable : sans elle, l’assistant ne peut pas adapter vos documents à un poste précis.',
   'L’assistant relève dans l’offre les compétences que l’employeur attend. Quand elles figurent dans vos documents, il les <strong>met en avant en premier</strong> sur votre CV. Rien n’est inventé.'
 ];
-var CMA_PHRASE_FOND = 'Ce module travaille la forme : il range et met en page ce que vous lui donnez. Si vous avez le temps de peaufiner le contenu de vos documents, faites ensuite un autre parcours, qui travaille sur le fond.';
+var CMA_PHRASE_FOND = 'Cette partie travaille la forme : elle range et met en page ce que vous lui donnez. Si vous avez le temps de peaufiner le contenu de vos documents, faites ensuite un autre parcours, qui travaille sur le fond.';
 
 function cmaRectangle(type) {
   for (var i = 0; i < CMA_RECTANGLES.length; i++) { if (CMA_RECTANGLES[i].type === type) { return CMA_RECTANGLES[i]; } }

@@ -96,7 +96,7 @@ function _introBlocBoutonsHaut() {
 function _introBlocReperes() {
   if (typeof htmlLegendeReperes !== 'function') { return ''; }
   return '<div class="cv-section ip-reperes"><h4><i class="bi bi-signpost-split" aria-hidden="true"></i> Deux repères pour choisir</h4>' +
-    '<p>Sous le titre de chaque module et de chaque chemin, vous voyez deux repères : <strong>le temps à prévoir</strong> et <strong>l’autonomie demandée</strong>. Ils servent à choisir sans mauvaise surprise, jamais à vous juger.</p>' +
+    '<p>Sous le titre de chaque partie et de chaque chemin, vous voyez deux repères : <strong>le temps à prévoir</strong> et <strong>l’autonomie demandée</strong>. Ils servent à choisir sans mauvaise surprise, jamais à vous juger.</p>' +
     htmlLegendeReperes('legTitreIntro').replace(' id="legendeReperes" tabindex="-1"', '') +
     '<p class="mb-0 mt-2">Vous les retrouvez, expliqués, en bas de chaque page de présentation.</p></div>';
 }

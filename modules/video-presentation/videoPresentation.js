@@ -115,7 +115,7 @@
   var LIBELLES_TEL = {
     'Voir la présentation en vidéo': 'Présentation en vidéo',
     'Voir la vidéo de l’application': 'L’application en vidéo',
-    'Voir la vidéo de ce module': 'La vidéo du module',
+    'Voir la vidéo de cette partie': 'La vidéo de cette partie',
     'Voir ce chemin en vidéo': 'Ce chemin en vidéo',
     'Voir cette partie en vidéo': 'Cette partie en vidéo',
     'Voir « Ma synthèse » en vidéo': 'Ma synthèse en vidéo',

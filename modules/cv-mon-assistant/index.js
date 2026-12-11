@@ -368,7 +368,7 @@ function _cmaHtmlBlocLettre(e) {
   var pilule = !repondu ? 'À choisir' : (veut ? (plafond ? 'Oui : ' + formaterNombreLettre(plafond) + ' caractères' : 'Oui : feuille ou courriel') : 'Non, juste le CV');
   var jeton = function (v, libelle, actif) { return '<button type="button" class="jeton jeton--radio jeton--compact' + (actif ? ' is-actif' : '') + '" data-cma-lettre="' + v + '" aria-pressed="' + actif + '">' + libelle + '</button>'; };
   return '<details class="bloc-depli' + (repondu ? ' bd-ok' : '') + '" open id="cmaBlocLettre"><summary><span class="preparer-num">2</span><span class="preparer-titre">Voulez-vous aussi une lettre de motivation ?</span><span class="pilule-etat ' + (repondu ? 'pe-ok' : 'pe-info') + '" id="cmaPiluleLettre">' + pilule + '</span></summary>' +
-    '<div class="bloc-depli-corps"><p class="preparer-detail">L’assistant peut écrire en même temps, dans la même réponse, une <strong>lettre de motivation</strong> collée à l’offre d’emploi et cohérente avec votre CV. Une seule version. Vous la retrouverez sur la page « Vos documents ». <strong>Si vous ne la demandez pas maintenant, il faudra recommencer pour en avoir une.</strong></p>' +
+    '<div class="bloc-depli-corps">' + htmlExplicationRepliee('Pourquoi maintenant ?', '<p>L’assistant peut écrire en même temps, dans la même réponse, une <strong>lettre de motivation</strong> collée à l’offre d’emploi et cohérente avec votre CV. Une seule version. Vous la retrouverez sur la page « Vos documents ». <strong>Si vous ne la demandez pas maintenant, il faudra recommencer pour en avoir une.</strong></p>', 'C’est le moment de la demander.') +
     '<div class="assistant-jetons">' + jeton('non', 'Non, juste le CV', repondu && !veut) + jeton('oui', 'Oui, écrire aussi ma lettre', veut) + '</div>' +
     (veut && typeof htmlQuestionPlafondLettre === 'function' ? '<div class="mt-3">' + htmlQuestionPlafondLettre((dossier.preferencesIAParType && dossier.preferencesIAParType.lettre) || {}) + '</div>' : '') +
     '</div></details>';
@@ -402,13 +402,16 @@ function _cmaRendre() {
   var faconFaite = cmaPartie1Prete(e);
   var facons = CMA_FACONS.map(function (f) {
     return '<button type="button" class="carte-objectif' + (e.facon === f.id ? ' carte-objectif--actif' : '') + '" data-cma-facon="' + f.id + '" aria-pressed="' + (e.facon === f.id ? 'true' : 'false') + '">' +
-      '<i class="bi ' + f.icone + '" aria-hidden="true"></i>' + (typeof htmlRepereTempsChemin === 'function' ? htmlRepereTempsChemin('cma', f.id, true) : '') + '<span class="carte-objectif-titre">' + f.titre + '</span><span class="cma-carte-resume">' + f.phrase + '</span>' +
-      f.points.map(function (pt) { return '<span class="cma-carte-point">' + pt + '</span>'; }).join('') + '</button>';
+      '<i class="bi ' + f.icone + '" aria-hidden="true"></i>' + (typeof htmlRepereTempsChemin === 'function' ? htmlRepereTempsChemin('cma', f.id, true) : '') + '<span class="carte-objectif-titre">' + f.titre + '</span><span class="cma-carte-resume">' + f.phrase + '</span></button>';
   }).join('');
+  // Le détail des deux façons, hors des cartes (consigne 809).
+  var difference = htmlExplicationRepliee('Quelle différence ?', CMA_FACONS.map(function (f) {
+    return '<p><strong>' + f.titre + '</strong></p><ul>' + f.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul>';
+  }).join(''));
 
   var bloc1 = '<details class="bloc-depli' + (faconFaite ? ' bd-ok' : '') + '" open id="cmaBloc1"><summary><span class="preparer-num">1</span><span class="preparer-titre">Comment donner vos documents à l’assistant ?</span>' +
     '<span class="pilule-etat ' + (faconFaite ? 'pe-ok' : 'pe-info') + '" id="cmaPilule1">' + (faconFaite ? 'Fait' : 'À choisir') + '</span></summary>' +
-    '<div class="bloc-depli-corps"><div class="cma-grille">' + facons + '</div><div class="mt-3" id="cmaFaconDetail">' + _cmaHtmlFaconDetail(e) + '</div></div></details>';
+    '<div class="bloc-depli-corps"><div class="cma-grille">' + facons + '</div><div class="mt-2">' + difference + '</div><div class="mt-3" id="cmaFaconDetail">' + _cmaHtmlFaconDetail(e) + '</div></div></details>';
 
   // Partie 2 : l'assistant (pas pour « J'ai déjà mon JSON », qui passe directement au collage).
   var bloc2 = '';
@@ -418,7 +421,7 @@ function _cmaRendre() {
         '<div class="bloc-depli-corps"><p class="preparer-detail">La consigne a été préparée et copiée pour <strong>' + _cmaEchap(_etatTransitionIA.nomAssistant) + '</strong>. Dans sa conversation, faites <strong>Ctrl + V</strong>, puis envoyez.</p>' +
         '<button type="button" id="btnCmaChangerAssistant" class="btn btn-outline-secondary btn-sm">Choisir un autre assistant</button></div></details>'
       : '<details class="bloc-depli" open id="cmaBloc2"><summary><span class="preparer-num">3</span><span class="preparer-titre">Choisissez votre assistant</span><span class="pilule-etat pe-attente">À choisir</span></summary>' +
-        '<div class="bloc-depli-corps"><p class="text-muted small mb-3">Cliquez sur un assistant. L’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet. Il vous restera à faire <strong>Ctrl + V</strong> dans sa conversation, puis à envoyer. Vous verrez la consigne là-bas, pas ici.</p>' +
+        '<div class="bloc-depli-corps">' + htmlExplicationRepliee('Comment ça marche ?', '<p>Cliquez sur un assistant. L’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet. Il vous restera à faire <strong>Ctrl + V</strong> dans sa conversation, puis à envoyer. Vous verrez la consigne là-bas, pas ici.</p>', 'Après le clic : <strong>collez</strong>, puis envoyez.') +
         htmlChoixAssistantBilanCorps({ idErreur: 'cmaErreurChoixIA', attrAssistant: 'data-assistant-cma', etapes: ETAPES_DETAIL_CHOIX_IA, texteConfidentialite: _cmaPhraseDonnees(e) }) + '</div></details>';
   }
 
@@ -428,7 +431,7 @@ function _cmaRendre() {
     ? '<details class="bloc-depli" open id="cmaBloc3"><summary><span class="preparer-num">' + numCollage + '</span><span class="preparer-titre">Collez la réponse de l’assistant</span><span class="pilule-etat pe-info">À faire</span></summary>' +
       '<div class="bloc-depli-corps">' + htmlCollageUniquePage('Cma') + '</div></details>'
     : '<details class="bloc-depli" open id="cmaBloc3"><summary><span class="preparer-num">' + numCollage + '</span><span class="preparer-titre">Collez la réponse de l’assistant</span><span class="pilule-etat pe-attente">Choisissez d’abord un assistant</span></summary>' +
-      '<div class="bloc-depli-corps"><p class="preparer-detail">Collez ici la réponse de l’assistant : vous arrivez directement sur vos modèles de CV.</p></div></details>';
+      '<div class="bloc-depli-corps"><p class="preparer-detail">Vos modèles de CV arrivent ensuite.</p></div></details>';
 
   var enCours = assistantChoisi && !!situation;   // la fenêtre de collage est ouverte : « Garder ma réponse actuelle » reste à portée
   var blocRetour = htmlRetourReponseDemande({ situation: enCours ? 'la' : situation, nouvelleDemande: enCours || e.nouvelleDemande, quoi: 'vos documents, l’offre ou votre choix de lettre', suite: 'Votre CV actuel est gardé tant que la nouvelle réponse n’est pas arrivée.' });
@@ -436,7 +439,7 @@ function _cmaRendre() {
   app.innerHTML = '<div class="page-catalogue-contenu bilan-preparer cma-parcours">' + barreEtapesModule(CMA_NAV_ETAPES, 0, { routeParIndex: cmaRouteEtape }) +
     _htmlBandeRevoirModule('bi-lightning-charge', 'cmaVoirPresentation()') +
     '<div class="text-center"><h1><i class="bi bi-lightning-charge"></i> Candidature express</h1>' +
-    '<p class="sousTitre">' + (assistantChoisi ? (json ? 'Collez ici la réponse de votre assistant. Tout se passe sur cette page.' : SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI) : 'Tout se passe sur cette page : vous donnez vos documents à votre assistant, vous collez sa réponse ici, puis vous choisissez votre modèle.') + '</p></div>' +
+    '<p class="sousTitre">' + (assistantChoisi ? (json ? 'Collez ici la réponse de votre assistant. Tout se passe sur cette page.' : SOUS_TITRE_ECHANGE_ASSISTANT_CHOISI) : 'Tout se passe sur cette page.') + '</p></div>' +
     bloc1 + blocLettre + blocRetour + bloc2 + bloc3 + '</div>' +
     '<div class="barre-navigation-fixe">' + ((situation && !assistantChoisi)
       ? barreNavigation('cv', 'resultats', 'Voir les modèles de CV &#8594;', { libelleExact: true, onclickPrecedent: 'cmaRetourMesDocuments()', onclickSuivant: 'cmaVersLesModeles()' })
@@ -971,7 +974,7 @@ function cmaHtmlVosDocuments(docActif) {
   if (docActif === 'lettre') { return '<div class="cv-section" id="cmaVosDocuments">' + onglets + '</div>'; }
   var aideRemplacer = '<p class="small text-muted mt-1 mb-0">Votre CV prend exactement le contenu de la réponse. Si le résultat ne vous convient pas, un bouton « Revenir à la version d’avant » apparaît juste après.</p>';
   return '<div class="cv-section" id="cmaVosDocuments">' + onglets +
-    '<p class="mb-2"><strong>Ce module travaille la forme, pas le fond.</strong> Pour une correction plus profonde (des compétences, du contenu, un manque à combler), retournez voir votre assistant : dites-lui clairement ce que vous voulez qu’il vous apporte de plus, demandez-lui la réponse complète au format de l’application, puis importez-la ici. Pour une petite correction (une coquille, un chiffre), utilisez « Corriger à la main ».</p>' +
+    '<p class="mb-2"><strong>Cette partie travaille la forme, pas le fond.</strong> Pour une correction plus profonde (des compétences, du contenu, un manque à combler), retournez voir votre assistant : dites-lui clairement ce que vous voulez qu’il vous apporte de plus, demandez-lui la réponse complète au format de l’application, puis importez-la ici. Pour une petite correction (une coquille, un chiffre), utilisez « Corriger à la main ».</p>' +
     (cmaLettreRecue() ? '<p class="mb-2"><i class="bi bi-envelope-paper" aria-hidden="true"></i> <strong>Votre lettre vous plaît ?</strong> Demandez à votre assistant de la garder telle qu’elle a été écrite et de ne vous donner que les corrections du CV. Votre lettre ne sera pas touchée. La phrase proposée ci-dessous le dit déjà pour vous.</p>' : '') +
     '<details class="bloc-depli" id="cmaReimport"' + (e.cvPrecedent || fait ? ' open' : '') + '><summary><i class="bi bi-lightning-charge" aria-hidden="true"></i>&nbsp;<span class="preparer-titre">Importer une autre réponse de l’assistant</span>' +
     '<span class="pilule-etat ' + (fait ? 'pe-ok' : 'pe-info') + '" id="cmaPiluleReimport">' + (fait ? 'Nouvelle version appliquée' : 'À votre convenance') + '</span></summary>' +

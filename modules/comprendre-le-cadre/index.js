@@ -2436,7 +2436,7 @@ function _comprendreLeCadreRenduRechercheResultat() {
       '<button type="button" class="btn btn-outline-primary" id="comprendreLeCadreRechercheRecommencer">' +
         '<i class="bi bi-arrow-repeat"></i> Nouvelle recherche</button>' +
       '<button type="button" class="btn btn-outline-secondary" id="comprendreLeCadreRechercheFin">' +
-        'Revenir au module</button>' +
+        'Revenir à cette partie</button>' +
     '</div>';
 }
 

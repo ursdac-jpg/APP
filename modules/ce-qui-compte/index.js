@@ -101,7 +101,7 @@ function cqcpmRevenirDeLaPresentation() { _cqcpmUi.detour = false; if (typeof na
 function cqcpmConfirmerRecommencer() {
   var faire = function () { cqcpmReinitialiser(); _cqcpmUi = { vue: 'accueil', carte: null, ecran: 0, ouverts: {}, nbEntrees: {}, detour: false }; cqcpmRetourVersPresentation(false); };
   if (typeof confirmerAction === 'function') {
-    confirmerAction('Recommencer « ' + CQCPM_NOM + ' » ?', 'Vos réponses de cet espace seront effacées, y compris les résultats que vous aviez gardés. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.', 'Recommencer', 'btn-danger', faire, 'Garder mon travail');
+    confirmerAction('Recommencer « ' + CQCPM_NOM + ' » ?', 'Vos réponses de cet espace seront effacées, y compris les résultats que vous aviez gardés. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.', 'Recommencer', 'btn-danger', faire, 'Garder mon travail');
   } else { faire(); }
 }
 // Effacer UNE carte gardée : même confirmation que « Tout effacer » (audit du 22/11/2026, point 1 : un clic par erreur effaçait la carte sans rien demander).

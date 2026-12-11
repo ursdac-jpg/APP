@@ -346,7 +346,7 @@ function ucpmContinuerDepuisEditeur() {
   }
   if (pages > 1 && typeof confirmerAction === 'function') {
     // Information, jamais un blocage : le CV déborde sur la page suivante (modèle trop riche pour une page).
-    confirmerAction('Ce CV passe sur ' + pages + ' pages', 'Dans ce module, chaque CV est prévu sur une seule page. Vous pouvez revenir au réglage pour raccourcir un texte ou changer de modèle, ou continuer tel quel : le fichier final aura alors ' + pages + ' pages pour ce CV.',
+    confirmerAction('Ce CV passe sur ' + pages + ' pages', 'Dans cette partie, chaque CV est prévu sur une seule page. Vous pouvez revenir au réglage pour raccourcir un texte ou changer de modèle, ou continuer tel quel : le fichier final aura alors ' + pages + ' pages pour ce CV.',
       'Continuer tel quel', 'btn-primary', terminer, 'Revenir au réglage', null, 'btn-outline-secondary');
     return;
   }

@@ -101,7 +101,7 @@ test('dans un bouton, la ligne du repère est un span (HTML valide)', () => {
 });
 
 test('une ligne « Nouveautés » annonce le repère de temps', () => {
-  assert.ok(/titre: 'Un repère de temps dans chaque module'/.test(lire('data/nouveautes.js')));
+  assert.ok(/titre: 'Un repère de temps dans chaque partie'/.test(lire('data/nouveautes.js')));
 });
 
 // ---------- Autonomie (consigne 666) : même ligne que le temps ----------
@@ -179,7 +179,7 @@ test('Candidature express : le repère est sur sa page de présentation et sur s
 
 test('une ligne « Nouveautés » annonce l’autonomie et « Candidature express »', () => {
   const n = lire('data/nouveautes.js');
-  assert.ok(/titre: 'Un repère d’autonomie à côté du temps, dans chaque module'/.test(n));
+  assert.ok(/titre: 'Un repère d’autonomie à côté du temps, dans chaque partie'/.test(n));
   assert.ok(/titre: 'Candidature express/.test(n));
 });
 

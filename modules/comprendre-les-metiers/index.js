@@ -585,7 +585,7 @@ function pageIntroComprendreLesMetiers() {
       if (typeof naviguerVers === 'function') { naviguerVers(CMV_ROUTE); }
     },
     blocsHTML:
-      _introBlocAccroche('<strong>Ce module ne choisit rien à votre place.</strong> Il vous donne des pistes à explorer, à votre rythme.') +
+      _introBlocAccroche('<strong>Cette partie ne choisit rien à votre place.</strong> Elle vous donne des pistes à explorer, à votre rythme.') +
       _introBlocSection('&#127919; À quoi ça sert',
         '<p class="mb-0">Découvrir des métiers que vous ne connaissiez pas, ou comprendre ce que demande vraiment un métier que vous connaissez mal. Vous voyez des pistes : vous ne décidez rien ici.</p>') +
       _introBlocSection('&#128203; Ce qui va se passer',
@@ -609,7 +609,7 @@ function pageIntroComprendreLesMetiers() {
           'vous cherchez surtout un emploi. Aucune question, et ce ne sont pas vos envies qui guident : vous voyez les métiers que les employeurs de votre département disent vouloir pourvoir, les emplois saisonniers et les endroits où l’on recrute en continu, avec les fiches pour candidater.',
           'il va droit au concret. Pour l’instant, il ne couvre que la Dordogne et la Haute-Vienne.') : '') +
         '<p class="cml-note mb-0 mt-2">Chaque chemin a aussi sa propre page de présentation : vous la trouvez sur la carte du chemin.</p>') +
-      _introBlocSection('&#128218; Ce que vous trouvez dans ce module',
+      _introBlocSection('&#128218; Ce que vous trouvez dans cette partie',
         '<p>Des fiches pour ' + cmvPlusDeMetiers() + ' métiers. Une fiche dit ce que fait le métier, ce qu’il demande (savoir-faire, savoir-être, savoirs), le niveau pour y accéder, ses conditions de travail (horaires, effort, environnement, contact avec les autres) et des métiers proches.</p>' +
         '<p class="mb-0">Les mots techniques ont leur explication dans le Lexique de l’application.</p>') +
       _introBlocSection('&#129517; Ma synthèse',
@@ -630,8 +630,8 @@ function pageIntroComprendreLesMetiers() {
         '<li><b>Les nombres de projets de recrutement</b> viennent de l’enquête Besoins en main-d’œuvre de France Travail, par département.</li>' +
         '<li><b>Les employeurs et leurs adresses</b> viennent d’un repérage fait pour cette application. Il est encore en cours.</li>' +
         '</ul>') +
-      _introBlocSection('&#128683; Ce que ce module ne fait pas',
-        '<p class="mb-0">Il ne dit pas si vous êtes « fait pour » un métier, ne juge pas vos capacités et ne donne aucun verdict. Un conseiller peut compléter ce que vous découvrez ici.</p>') +
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
+        '<p class="mb-0">Elle ne dit pas si vous êtes « fait pour » un métier, ne juge pas vos capacités et ne donne aucun verdict. Un conseiller peut compléter ce que vous découvrez ici.</p>') +
       _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
         '<ul class="mb-0" style="padding-left:1.25rem;">' +
         '<li>Garder une fiche comme Repère.</li>' +

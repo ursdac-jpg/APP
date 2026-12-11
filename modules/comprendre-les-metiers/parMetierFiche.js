@@ -241,7 +241,7 @@ function _pmfBlocCandidater(D, idx) {
   var h = '<div id="pmfCandidater"><h4 class="ft" style="margin-top:.2rem">Chercher des offres en ce moment</h4>' +
     pmfLegendeOffres() + pmfFilmOffres();
   h += _pmfFormulaireOffres({ metier: D.m[idx][0], appellations: _pmfAppellations(D.m[idx]) }, true);
-  h += '<h4 class="ft mt-4">Préparer ma candidature</h4><p class="legende">Le CV et la lettre se préparent dans le module Candidater. Le métier y est repris.</p>' +
+  h += '<h4 class="ft mt-4">Préparer ma candidature</h4><p class="legende">Le CV et la lettre se préparent dans la partie Candidater. Le métier y est repris.</p>' +
     '<button type="button" class="btn btn-outline-primary" data-pmf="cand"><i class="bi bi-send" aria-hidden="true"></i> Préparer ma candidature pour ce métier</button>';
   return h + '</div>';
 }

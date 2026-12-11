@@ -50,7 +50,7 @@ test('présentation : les lignes ajoutées à « Ce que ce module ne fait pas »
   assert.equal(P.nePasFaire.items.length, 6);
   assert.ok(P.nePasFaire.items.some((t) => /ne classe pas les assistants et ne recommande aucun abonnement payant/.test(t)));
   assert.ok(P.nePasFaire.items.some((t) => /ne dit jamais si une réponse est juste/.test(t)));
-  assert.ok(P.nePasFaire.items[0].startsWith('Il n’envoie rien'));
+  assert.ok(P.nePasFaire.items[0].startsWith('Elle n’envoie rien'));
 });
 
 test('présentation : règles de texte (tiret long, « on », facultatif, prompt, robot, nom d\'outil, mot « IA », apostrophe droite, durée)', () => {

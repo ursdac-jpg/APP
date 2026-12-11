@@ -364,11 +364,11 @@ function _carnetRenduIntro() {
     '</div>' +
 
     '<div class="cv-section" style="margin-bottom:1rem;">' +
-    '<h4>&#128683; Ce que ce module ne fait pas</h4>' +
+    '<h4>&#128683; Ce que cette partie ne fait pas</h4>' +
     '<ul class="mb-0" style="padding-left:1.25rem;">' +
-    '<li>Il ne corrige pas l’orthographe et ne reformule rien.</li>' +
-    '<li>Il ne note pas, ne classe pas, ne juge pas ce que vous écrivez.</li>' +
-    '<li>Il ne lit jamais vos notes automatiquement : rien n’est analysé sans que vous le demandiez.</li>' +
+    '<li>Elle ne corrige pas l’orthographe et ne reformule rien.</li>' +
+    '<li>Elle ne note pas, ne classe pas, ne juge pas ce que vous écrivez.</li>' +
+    '<li>Elle ne lit jamais vos notes automatiquement : rien n’est analysé sans que vous le demandiez.</li>' +
     '</ul>' +
     '</div>' +
 

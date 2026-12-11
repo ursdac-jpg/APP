@@ -256,8 +256,8 @@ function decouverteConfirmerRecommencer() {
   if (typeof confirmerAction === 'function') {
     confirmerAction(
       'Recommencer « À partir de mon récit » ?',
-      'Votre récit et les compétences déjà retenues pour ce parcours seront effacés. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.',
-      'Recommencer ce module', 'btn-danger', faire
+      'Votre récit et les compétences déjà retenues pour ce parcours seront effacés. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.',
+      'Recommencer cette partie', 'btn-danger', faire
     );
   } else { faire(); }
 }
@@ -681,7 +681,7 @@ function ouvrirDecouverteCompetences() {
     // module), l'encart "Continuer / Recommencer" a droite + gel.
     var _decNoteHtml = (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue())
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '';
     var _decBouton = '<div><button type="button" id="btnDecouverteRevoirPresentation" class="btn-revoir-module">' +

@@ -256,7 +256,7 @@ function afPassages(route) {
 function afGuide() {
   var etapes = afEtapesPresentes(), n = etapes.length;
   if (!n) { return ''; }
-  var titre = afPageEstModule() ? 'Me guider dans ce module' : 'Me guider sur cette page';
+  var titre = afPageEstModule() ? 'Me guider dans cette partie' : 'Me guider sur cette page';
   var ouvert = _afPointsOuverts;
   _afPointsOuverts = false;
   var h = '<section class="afg" aria-labelledby="afGuideT"><h3 id="afGuideT"><i class="bi bi-map" aria-hidden="true"></i> ' + titre + '</h3>' +
@@ -292,10 +292,10 @@ function afPorteMot() {
 function afVueChoix() {
   var estModule = afPageEstModule();
   var h = afEntete();
-  h += (typeof htmlFilmDeLaPage === 'function') ? htmlFilmDeLaPage(pageActuelle, estModule ? 'Voir la vidéo de ce module' : undefined) : '';
+  h += (typeof htmlFilmDeLaPage === 'function') ? htmlFilmDeLaPage(pageActuelle, estModule ? 'Voir la vidéo de cette partie' : undefined) : '';
   var resume = afResumeDePage(pageActuelle);
   if (resume) {
-    h += '<div class="afw-resume"><h3>' + (estModule ? 'À quoi sert ce module' : 'À quoi sert cette page') + '</h3><p>' + resume + '</p><p>Prenez le temps qu’il vous faut.</p></div>';
+    h += '<div class="afw-resume"><h3>' + (estModule ? 'À quoi sert cette partie' : 'À quoi sert cette page') + '</h3><p>' + resume + '</p><p>Prenez le temps qu’il vous faut.</p></div>';
   }
   if (estModule) { h += afPassages(pageActuelle); }
   if (afPorteAvancementVisible()) {
@@ -329,7 +329,7 @@ function afVueCarte() {
   h += '<div class="afw-resume"><h3>Cette carte regroupe ' + n + (n > 1 ? ' modules' : ' module') + '</h3><p>Lequel voulez-vous voir ? Chacun a sa propre aide.</p></div>';
   h += '<div class="afw-portes">' + items.map(function (it, i) {
     var icone = String(it[1] || '').indexOf('bi-') === 0 ? '<i class="bi ' + it[1] + '"></i>' : (it[1] || '');
-    return afPorte('data-af-module="' + i + '"', icone, afEchapper(it[0]), it[2], 'Voir l’aide de ce module');
+    return afPorte('data-af-module="' + i + '"', icone, afEchapper(it[0]), it[2], 'Voir l’aide de cette partie');
   }).join('') + '</div>';
   return h + afPorteMot();
 }
@@ -339,13 +339,13 @@ function afVueModule() {
   var it = afModulesDeLaCarte()[_afModule];
   if (!it) { return afVueCarte(); }
   var route = Object.prototype.hasOwnProperty.call(AF_ROUTE_PAR_OUTIL, it[0]) ? AF_ROUTE_PAR_OUTIL[it[0]] : '';
-  var h = '<button type="button" class="afw-retour" data-af-vue="carte"><i class="bi bi-arrow-left" aria-hidden="true"></i> Revenir aux modules de la carte</button>';
+  var h = '<button type="button" class="afw-retour" data-af-vue="carte"><i class="bi bi-arrow-left" aria-hidden="true"></i> Revenir aux parties de la carte</button>';
   h += '<p class="afw-ou">Module : <strong>' + afEchapper(it[0]) + '</strong></p>';
-  if (route && typeof htmlFilmDeLaPage === 'function') { h += htmlFilmDeLaPage(route, 'Voir la vidéo de ce module'); }
-  h += '<div class="afw-resume"><h3>À quoi sert ce module</h3><p>' + ((route && afResumeDePage(route)) || it[2]) + '</p></div>';
+  if (route && typeof htmlFilmDeLaPage === 'function') { h += htmlFilmDeLaPage(route, 'Voir la vidéo de cette partie'); }
+  h += '<div class="afw-resume"><h3>À quoi sert cette partie</h3><p>' + ((route && afResumeDePage(route)) || it[2]) + '</p></div>';
   if (route) { h += afPassages(route); }
-  h += '<button type="button" class="afw-grand afw-ouvrir" data-af-ouvrir="' + _afModule + '"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Ouvrir ce module</button>';
-  h += '<p class="afw-aide-suite">Une fois dans le module, l’ampoule vous guide pas à pas sur sa page.</p>';
+  h += '<button type="button" class="afw-grand afw-ouvrir" data-af-ouvrir="' + _afModule + '"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Ouvrir cette partie</button>';
+  h += '<p class="afw-aide-suite">Une fois dans cette partie, l’ampoule vous guide pas à pas sur sa page.</p>';
   return h;
 }
 
@@ -391,7 +391,7 @@ function afVueAvance() {
   h += '<div class="afw-av-total">' + afPastille('<i class="bi bi-list-check"></i>') + '<div><strong>' + av.faits.length + (av.faits.length > 1 ? ' modules' : ' module') + ' sur ' + total + ' ont du travail gardé</strong><small>Les plus récents sont en haut.</small></div></div>';
   h += '<div class="afw-av-liste">' + av.faits.map(afLigneModule).join('') + '</div>';
   if (av.autres.length) {
-    h += '<button type="button" class="afw-av-autres" data-af-act="autres" aria-expanded="' + _afAutres + '">' + (_afAutres ? 'Cacher les modules pas encore commencés' : 'Voir les ' + av.autres.length + ' modules pas encore commencés') + '</button>';
+    h += '<button type="button" class="afw-av-autres" data-af-act="autres" aria-expanded="' + _afAutres + '">' + (_afAutres ? 'Cacher les parties pas encore commencées' : 'Voir les ' + av.autres.length + ' parties pas encore commencées') + '</button>';
     if (_afAutres) { h += '<ul class="afw-av-vide">' + av.autres.map(function (m) { return '<li>' + afEchapper(m.nom) + '</li>'; }).join('') + '</ul>'; }
   }
   h += '<div class="afw-calme"><p>Cette liste vient du fichier de votre session, sur cet appareil. Rien n’est envoyé ailleurs. Pensez à sauvegarder votre session pour la retrouver plus tard.</p></div>';

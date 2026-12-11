@@ -206,7 +206,7 @@ test("l'aide suit l'endroit (consigne 717) : la fenêtre d'une carte de l'accuei
   assert.match(mod, /function afVueCarte\(\)[\s\S]{0,400}Cette carte regroupe/);
   const carte = mod.slice(mod.indexOf('function afVueCarte()'), mod.indexOf('// Vue « module » depuis une carte'));
   assert.ok(!/afGuide\(\)|htmlAideAccueil|afResumeDePage/.test(carte), 'la vue d’une carte ne montre aucune information générale de l’accueil');
-  assert.match(mod, /function afVueModule\(\)[\s\S]{0,1200}Voir la vidéo de ce module[\s\S]{0,600}afPassages\(route\)[\s\S]{0,300}data-af-ouvrir=/);
+  assert.match(mod, /function afVueModule\(\)[\s\S]{0,1200}Voir la vidéo de cette partie[\s\S]{0,600}afPassages\(route\)[\s\S]{0,300}data-af-ouvrir=/);
   assert.match(mod, /aideAccueilAller\('carte:' \+ _afCarte \+ ':' \+ it\[0\]\)/, 'ouvrir un module passe par le vrai bouton (même voie que le résumé de l’accueil)');
 });
 
@@ -236,8 +236,8 @@ test("les films s'appellent par leur nom (consigne 717) : « la vidéo de l'appl
   assert.ok(!htmlApp.includes('>1 min<'));
   assert.ok(v.htmlVideoGeste('aide').includes('Voir comment utiliser cette aide'), 'libellé du film de l’aide');
   assert.ok(!/fonctionne l’aide/.test(lire('modules/video-presentation/videoPresentation.js')), 'ancien libellé du film de l’aide');
-  assert.ok(v.htmlVideoPresentation('cadre', 'Voir la vidéo de ce module').includes('Voir la vidéo de ce module'));
-  assert.ok(v.htmlVideoPresentation('cadre', 'Voir la vidéo de ce module').includes('59 s'));
+  assert.ok(v.htmlVideoPresentation('cadre', 'Voir la vidéo de cette partie').includes('Voir la vidéo de cette partie'));
+  assert.ok(v.htmlVideoPresentation('cadre', 'Voir la vidéo de cette partie').includes('59 s'));
   // un film de MODULE donne ses passages (extraits), un par repère du résumé, avec les secondes réelles
   const r = v.resumeDe('cadre');
   assert.ok(r && r.points.length >= 5);
@@ -245,6 +245,6 @@ test("les films s'appellent par leur nom (consigne 717) : « la vidéo de l'appl
     const b = v.bornesExtrait('cadre', p.cle), h = v.htmlExtraitVideo('cadre', p.cle, p.cle);
     assert.ok(b && h.includes('data-vx-fichier="videos/modules/cadre.mp4"') && h.includes('>' + b.duree + ' s<'), 'passage : ' + p.cle);
   });
-  assert.ok(mod.includes("'Voir la vidéo de ce module'"));
+  assert.ok(mod.includes("'Voir la vidéo de cette partie'"));
   assert.ok(!/[–—]/.test(mod), 'tiret long dans l’aide');
 });

@@ -128,7 +128,7 @@ function _nvEntreesHtml() {
 
 // Page d'arrivée : à quoi correspond chacune des quatre parties, en deux phrases. Aucune n'est choisie d'avance (consigne 201).
 var _NV_EXPLICATIONS = {
-  appli: 'Ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante. Les ajouts des 7 derniers jours sont réunis sous « Nouveau », avec un bouton pour les essayer. Vous pouvez filtrer, ou chercher un mot. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
+  appli: 'Ce qui a été ajouté ou amélioré dans l’application : une nouvelle partie, une nouvelle fonction, une amélioration importante. Les ajouts des 7 derniers jours sont réunis sous « Nouveau », avec un bouton pour les essayer. Vous pouvez filtrer, ou chercher un mot. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
   regles: 'Ce qui vient de changer dans les règles qui peuvent vous concerner : emploi, formation, aides, logement, santé. Chaque changement donne sa date et renvoie au texte officiel quand il existe. Vous pouvez filtrer par type, par date et par cadre, ou chercher un mot.',
   chiffres: 'Les chiffres clés du moment : les prix, les salaires et l’emploi, chez vous (Dordogne, Haute-Vienne), en Nouvelle-Aquitaine et en France. Chaque fiche donne ses chiffres avec leur source, et renvoie vers « Comprendre les chiffres » pour les comparer.',
   corriges: 'Tous les problèmes trouvés, signalés par des personnes ou repérés par nous, et maintenant corrigés, publiés en toute transparence. Pour chacun : ce qui n’allait pas, et ce qui a été corrigé.'
@@ -313,7 +313,7 @@ function _nvFicheAppli(n, recent) {
   var pied = '';
   if (recent && n.bouton) { pied = '<button type="button" class="btn btn-sm btn-outline-primary" data-nv-bouton="' + _nvEchap(n.bouton) + '">' + icone + 'Essayer : ' + _nvEchap(n.module || 'ouvrir') + '</button>'; }
   else if (recent && n.route) { pied = '<button type="button" class="btn btn-sm btn-outline-primary" data-nv-route="' + _nvEchap(n.route) + '">' + icone + 'Essayer : ' + _nvEchap(n.module || 'ouvrir') + '</button>'; }
-  else if (n.carte) { pied = '<p class="nv-ou mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> Vous trouverez ce module dans la carte « ' + _nvEchap(n.carte) + ' » de l’accueil.</p>'; }
+  else if (n.carte) { pied = '<p class="nv-ou mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> Vous trouverez cette partie dans la carte « ' + _nvEchap(n.carte) + ' » de l’accueil.</p>'; }
   else if (n.lieu) { pied = '<p class="nv-ou mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> Vous le trouverez ' + _nvEchap(n.lieu) + '.</p>'; }
   return '<details class="comprendre-le-cadre-chg comprendre-le-cadre-chg--fiche nv-carte nv-fiche-appli"><summary class="comprendre-le-cadre-chg-resume"><span class="comprendre-le-cadre-chg-pastilles">' + pastilles + '</span>' +
     '<span class="comprendre-le-cadre-chg-titre">' + _nvEchap(n.titre) + '</span><span class="nv-droite">' + hab.icone + comprendreLeCadreRepereOuvrir() + '</span></summary>' +

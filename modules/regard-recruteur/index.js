@@ -282,8 +282,8 @@ function regardRecruteurConfirmerRecommencer() {
   if (typeof confirmerAction === 'function') {
     confirmerAction(
       'Recommencer « Un regard sur mon CV »&nbsp;?',
-      'Votre image, la lecture reçue et vos réponses seront effacées. Vos autres modules et Mes Repères ne sont pas touchés.',
-      'Recommencer ce module', 'btn-danger', faire
+      'Votre image, la lecture reçue et vos réponses seront effacées. Le reste de votre travail et Mes Repères ne sont pas touchés.',
+      'Recommencer cette partie', 'btn-danger', faire
     );
   } else { faire(); }
 }
@@ -1214,7 +1214,7 @@ function ouvrirRegardRecruteur() {
       '<div class="rr-encart"><span>&#128173;</span><span>Au-delà de la réponse, un recruteur observe si vous vous êtes <strong>approprié votre CV</strong> : pouvez-vous parler de votre parcours en le regardant, plutôt qu’en lisant une feuille&nbsp;? Préparer vos réponses à l’avance, c’est ce qui vous permet d’en parler librement le jour J.</span></div>' +
       '<div class="rr-carte-plat"><p><strong>1. Questions générales</strong> <span class="rr-detail">· toujours présentes</span></p>' + qGen + '</div>' +
       qCv +
-      '<div class="rr-encart"><span>&#128172;</span><span>La bibliothèque complète des questions d’entretien vivra dans le module <strong>M’entraîner à l’entretien</strong>. Ici : de quoi anticiper à partir de votre CV.</span></div>' +
+      '<div class="rr-encart"><span>&#128172;</span><span>La bibliothèque complète des questions d’entretien vivra dans la partie <strong>M’entraîner à l’entretien</strong>. Ici : de quoi anticiper à partir de votre CV.</span></div>' +
       '</div></details>';
 
     var imageAnalysee = lectureSurTexte ? '' :
@@ -1462,7 +1462,7 @@ function ouvrirRegardRecruteur() {
 
     var noteHtml = (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue())
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '';
     var suiteGardee = vue === 'choix-assistant' && _rrLectureGardee(etat) && !etat.attente;

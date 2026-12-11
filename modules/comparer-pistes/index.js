@@ -231,7 +231,7 @@ function comparerToutEffacer() {
   if (typeof confirmerAction === 'function') {
     confirmerAction(
       'Tout effacer dans « Comparer mes pistes » ?',
-      'Vont partir : les pistes de « Ma comparaison », les comparaisons déjà faites, et la comparaison en cours s’il y en a une. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés. Il n’y a pas d’annulation.',
+      'Vont partir : les pistes de « Ma comparaison », les comparaisons déjà faites, et la comparaison en cours s’il y en a une. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés. Il n’y a pas d’annulation.',
       'Tout effacer', 'btn-danger', faire
     );
   } else {
@@ -282,7 +282,7 @@ function comparerInstallerHandlerPanier() {
       var nomAffiche = (typeof echapperTexte === 'function') ? echapperTexte(nom) : nom;
       afficherToast(
         '« ' + nomAffiche + ' » a été mis de côté pour comparer vos pistes. ' +
-        'Vous pouvez continuer votre travail ici. Quand vous serez prêt(e), ouvrez le module « Comparer mes pistes » : ' +
+        'Vous pouvez continuer votre travail ici. Quand vous serez prêt(e), ouvrez la partie « Comparer mes pistes » : ' +
         'vous y retrouverez tout ce que vous avez mis de côté.',
         12000
       );
@@ -780,8 +780,8 @@ function comparerConfirmerRecommencer() {
   if (typeof confirmerAction === 'function') {
     confirmerAction(
       'Recommencer « Comparer mes pistes » ?',
-      'Vos pistes et la comparaison en cours seront effacées. Vos autres modules, Mes Repères et Mon Carnet ne sont pas touchés.',
-      'Recommencer ce module', 'btn-danger', faire
+      'Vos pistes et la comparaison en cours seront effacées. Le reste de votre travail, Mes Repères et Mon Carnet ne sont pas touchés.',
+      'Recommencer cette partie', 'btn-danger', faire
     );
   } else { faire(); }
 }
@@ -961,7 +961,7 @@ function ouvrirComparerPistes() {
     }
 
     return '<div class="bilan-preparer">' +
-      '<p class="text-muted small" style="margin-bottom:1rem;">Choisissez la façon qui vous convient. Vous pouvez même en mélanger plusieurs (raconter pour une piste, coller un texte pour une autre). On en regarde 2 ou 3 ensemble.</p>' +
+      '<p class="text-muted small" style="margin-bottom:1rem;">Comparez 2 ou 3 pistes.</p>' +
       recapHTML +
 
       // --- Bloc 1 : comment nous en parler (obligatoire) ---
@@ -997,7 +997,7 @@ function ouvrirComparerPistes() {
       '</div></details>' +
 
       '</div></details>' +
-      (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('Une fois vos pistes décrites, il reste à dire où vous en êtes : cette partie est nécessaire. Les deux parties d’après sont à compléter si vous le souhaitez.') : '') +
+      (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('où vous en êtes.', 'Ensuite :') : '') +
 
       // --- Bloc 2 : ou en etes-vous (obligatoire) ---
       // TACHE (Paquet B, decision de Denis 2026-09-26) : "open" ne se
@@ -1007,7 +1007,7 @@ function ouvrirComparerPistes() {
       '<summary><span class="preparer-num">2</span><span class="preparer-titre">Où en êtes-vous en ce moment ?</span>' +
       '<span class="preparer-oblig">obligatoire</span>' + ecran0PiluleSituation() + '</summary>' +
       '<div class="bloc-depli-corps">' +
-      '<p class="preparer-detail" style="margin-top:0;">Sert à choisir les questions et les dispositifs qui vous concernent (par ex. ARE ou RSA, Mission Locale ou France Travail). Ne sert jamais à noter ni à classer.</p>' +
+      htmlExplicationRepliee('Pourquoi cette question ?', '<p>Sert à choisir les questions et les dispositifs qui vous concernent (par ex. ARE ou RSA, Mission Locale ou France Travail). Ne sert jamais à noter ni à classer.</p>') +
       '<div class="preparer-jetons">' +
       COMPARER_SITUATIONS.map(function (o) {
         return '<button type="button" class="preparer-jeton' + (etat.situation === o.id ? ' preparer-jeton-actif' : '') +
@@ -1022,27 +1022,27 @@ function ouvrirComparerPistes() {
       }).join('') +
       '</div>' +
       '</div></details>' +
-      (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('Une fois votre situation donnée, la suite est à compléter si vous le souhaitez : vous pouvez aussi passer directement à l’étape suivante.') : '') +
+      (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('à compléter, si vous le souhaitez.', 'Ensuite :') : '') +
 
       // --- Bloc 3 : ou etes-vous (facultatif) ---
       '<details class="bloc-depli' + (etat.territoire ? ' bd-ok' : '') + '" id="cpBlocTerritoire" open>' +
       '<summary><span class="preparer-num">3</span><span class="preparer-titre">Où êtes-vous ?</span>' +
       '<span class="preparer-oblig">à compléter</span>' + ecran0PiluleTerritoire() + '</summary>' +
       '<div class="bloc-depli-corps">' +
-      '<p class="preparer-detail" style="margin-top:0;">Précise les informations locales (formations près de chez vous, acteurs du département). Sans réponse, la recherche reste nationale.</p>' +
+      htmlExplicationRepliee('Pourquoi cette question ?', '<p>Précise les informations locales (formations près de chez vous, acteurs du département). Sans réponse, la recherche reste nationale.</p>') +
       (territoireLbl
         ? '<div class="carte-preparer-ok"><strong>&#128205; ' + echapperAttribut(territoireLbl) + '</strong>' +
           '<button type="button" class="btn btn-outline-secondary btn-sm ms-2" data-cp-changer-territoire>Changer</button></div>'
         : '<button type="button" class="btn btn-outline-secondary btn-sm" data-cp-indiquer-territoire>Indiquer mon département</button>') +
       '</div></details>' +
-      (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('Une dernière partie, à compléter elle aussi : elle sert à adapter les informations si elle vous concerne.') : '') +
+      (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('un dernier point, si vous êtes concerné(e).', 'Ensuite :') : '') +
 
       // --- Bloc 4 : handicap (facultatif) ---
       '<details class="bloc-depli' + (etat.handicap ? ' bd-ok' : '') + '" id="cpBlocHandicap" open>' +
       '<summary><span class="preparer-num">4</span><span class="preparer-titre">Une situation de handicap, une RQTH, un besoin d’aménagement ?</span>' +
       '<span class="preparer-oblig">à compléter</span>' + ecran0PiluleHandicap() + '</summary>' +
       '<div class="bloc-depli-corps">' +
-      '<p class="preparer-detail" style="margin-top:0;">Si vous l’indiquez, les informations et les acteurs cités seront adaptés (aménagements possibles, formations accessibles, Cap emploi, MDPH, AGEFIPH). Ce que vous cochez ici reste dans l’application : le texte préparé pour l’assistant ne dira que « la personne a, ou demande, une RQTH ».</p>' +
+      htmlExplicationRepliee('Pourquoi cette question ?', '<p>Si vous l’indiquez, les informations et les acteurs cités seront adaptés (aménagements possibles, formations accessibles, Cap emploi, MDPH, AGEFIPH). Ce que vous cochez ici reste dans l’application : le texte préparé pour l’assistant ne dira que « la personne a, ou demande, une RQTH ».</p>', '<span aria-hidden="true">&#128274;</span> Ce que vous cochez reste dans l’application.') +
       '<div class="preparer-jetons">' +
       '<button type="button" class="preparer-jeton' + (etat.handicap === 'rqth' ? ' preparer-jeton-actif' : '') + '" data-cp-handicap="rqth">J’ai une RQTH ou une demande en cours</button>' +
       '<button type="button" class="preparer-jeton' + (etat.handicap === 'besoin' ? ' preparer-jeton-actif' : '') + '" data-cp-handicap="besoin">Je pense en avoir besoin</button>' +
@@ -1052,7 +1052,6 @@ function ouvrirComparerPistes() {
       'placeholder="Un besoin d’aménagement à ne pas oublier ? (à compléter)">' + echapperTexte(etat.handicapNote || '') + '</textarea>' +
       '</div></details>' +
 
-      '<p class="preparer-detail" style="margin-top:1rem;">Vous n’avez rien d’autre à catégoriser. La façon de regarder vos pistes (côte à côte, ou dans le temps) est déterminée à l’étape suivante, à partir de vos pistes, et vous pourrez la corriger.</p>' +
       '</div>';
   }
 
@@ -2967,7 +2966,7 @@ function ouvrirComparerPistes() {
 
     var _cpNoteHtml = (typeof noteRevoirModuleDejaVue === 'function' && !noteRevoirModuleDejaVue())
       ? '<div class="note-revoir-module" id="noteRevoirModule" style="margin-left:0;">' +
-        '<span>Ce bouton vous ramène à la page qui explique ce module. Vous ne perdez rien.</span>' +
+        '<span>Ce bouton vous ramène à la page qui explique cette partie. Vous ne perdez rien.</span>' +
         '<button type="button" aria-label="J’ai compris" data-fermer-note-revoir>&#10005;</button></div>'
       : '';
     var _cpBouton = '<div><button type="button" id="btnComparerRevoirPresentation" class="btn-revoir-module">' +
