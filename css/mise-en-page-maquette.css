@@ -1587,3 +1587,8 @@
   .mep-mq .ms-formes-pastilles { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.4rem 0.3rem; justify-items: center; }
   .mep-mq .ms-formes-pastilles .sw { width: 100%; max-width: 2.2rem; height: auto; aspect-ratio: 1 / 1; }
 }
+
+/* Raccourci « Dégradé » du choix simple : sur sa propre ligne, sous les ronds de couleur. */
+.mep-mq .ms-degrade { margin-top: 0.7rem; }
+.mep-mq .ms-degrade[hidden] { display: none; }
+.mep-mq .ms-degrade .btn-degrade { display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; min-height: 44px; }

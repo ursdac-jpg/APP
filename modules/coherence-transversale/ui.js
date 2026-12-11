@@ -448,8 +448,7 @@ function _ctDepotCfg(champ) {
   var def = {
     cv: { cle: 'ctCv', suffixeId: '-cv', titreDocument: 'CV', avecIdentite: true, nomARelire: 'CV déjà dans l’application', raccourciLibelle: 'Utiliser mon CV déjà dans l’application' },
     lettre: { cle: 'ctLettre', suffixeId: '-lettre', titreDocument: 'Lettre de motivation', avecIdentite: false, ecrireCV: false, nomARelire: 'lettre déjà dans l’application', raccourciLibelle: 'Utiliser ma lettre déjà dans l’application' },
-    entretien: { cle: 'ctEntretien', suffixeId: '-entretien', titreDocument: 'Préparation d’entretien d’embauche', avecIdentite: false, ecrireCV: false, nomARelire: 'préparation déjà dans l’application', raccourciLibelle: 'Utiliser ma préparation d’entretien déjà dans l’application',
-      intro: 'Si vous avez déjà préparé un entretien (texte, ou photo d’une synthèse imprimée), déposez-le ici. Sinon, cliquez sur « Je n’en ai pas » : ce n’est pas obligatoire.' }
+    entretien: { cle: 'ctEntretien', suffixeId: '-entretien', titreDocument: 'Préparation d’entretien d’embauche', avecIdentite: false, ecrireCV: false, nomARelire: 'préparation déjà dans l’application', raccourciLibelle: 'Utiliser ma préparation d’entretien déjà dans l’application', nomAffiche: 'préparation d’entretien' }
   }[champ];
   var doc = etat[champ];
   var present = !!(doc && doc.texte);
@@ -513,9 +512,9 @@ function ctHtmlCollecte() {
     '<span class="preparer-oblig">à compléter</span>' +
     '<span class="pilule-etat ' + (entretienPresent ? 'pe-ok">Déposée' : entretienTraite ? 'pe-info">Non fournie' : 'pe-attente">À déposer') + '</span></summary>' +
     '<div class="bloc-depli-corps">' +
+    // « Je n'en ai pas » en haut du point (maquette validée par Denis, 11/12/2026). La personne garde la main pour changer d'avis : une fois choisi, ce bouton devient plein.
+    (entretienPresent ? '' : '<div class="mt-2 mb-2">Pas de préparation ? <button type="button" id="btnCtCollecteSansEntretien" class="btn btn-sm ' + (entretienTraite ? 'btn-primary' : 'btn-outline-secondary') + '">Je n’en ai pas</button></div>') +
     htmlDepotEntretien +
-    // La personne garde la main pour changer d'avis dans les deux sens : une fois « Je n'en ai pas » choisi, ce bouton devient l'option active (plein).
-    (entretienPresent ? '' : '<div class="mt-2"><button type="button" id="btnCtCollecteSansEntretien" class="btn btn-sm ' + (entretienTraite ? 'btn-primary' : 'btn-outline-secondary') + '">Je n’en ai pas</button></div>') +
     '</div></details>';
 
   // TACHE (panneau Candidature partage, 2026-09-29, DECISION DE DENIS) :
@@ -529,28 +528,26 @@ function ctHtmlCollecte() {
   var situationConnue = !!(typeof dossier !== 'undefined' && dossier.objectif);
   var bloc4 = '<details class="bloc-depli' + (situationConnue ? ' bd-ok' : '') + '" id="ctCollecteBlocOffre"' + (ouvertBlocDepliManuel(etat, 'blocOffre', true) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">4</span><span class="preparer-titre">Votre situation et l’offre visée</span>' +
-    '<span class="preparer-oblig">à compléter</span>' +
     '<span class="pilule-etat pe-info">À compléter &middot; conseillé si vous l’avez</span></summary>' +
     '<div class="bloc-depli-corps">' +
-    '<p>Cela permet de juger vos documents par rapport à ce que vous visez : un changement de métier, par exemple, n’est pas une incohérence. Si vous avez une offre, le métier peut rester vide : l’offre suffit. Sans réponse, l’analyse se fait sur vos seuls documents.</p>' +
+    '<details class="depot-comment"><summary>Pourquoi ces questions ?</summary><ul>' +
+    '<li>Elles permettent de juger vos documents par rapport à ce que vous visez : un changement de métier, par exemple, n’est pas une incohérence.</li>' +
+    '<li>Si vous avez une offre, le métier peut rester vide : l’offre suffit. Sans réponse, l’analyse se fait sur vos seuls documents.</li>' +
+    '<li>Votre situation est réutilisée ailleurs dans l’application (elle a pu être renseignée pendant un autre parcours).</li></ul></details>' +
     htmlCartesSituationPartagees('data-ct-situation') +
-    '<p class="preparer-detail">Cette information est réutilisée ailleurs dans l’application (elle a pu être renseignée pendant un autre parcours).</p>' +
     '<div class="mt-3 pt-3" style="border-top:1px solid var(--border);">' +
     // Lot 4a (25/10/2026) : le composant « Votre candidature » de la lettre, tel quel (sans civilite ni couleur, que l'analyse ne lit pas).
     (dossier.objectif && typeof htmlCandidatureComposant === 'function' ? '<div id="ctComposantCandidature">' + htmlCandidatureComposant({ sansCiviliteCouleur: true, avecMetierVise: (typeof metierStageRequis === 'function' && metierStageRequis()) }) + '</div>' : '') +
     '</div>' +
-    '<p class="small text-muted mb-3">&#128247; Vous avez seulement une photo de l’offre ? Envoyez-la directement à votre assistant habituel (il sait lire une image), demandez-lui de vous en recopier le texte, puis collez ce texte ici.</p>' +
+    '<p class="small text-muted mb-3">&#128247; Offre en photo ? Demandez à votre assistant d’en recopier le texte, puis collez-le ici.</p>' +
     '<h4 class="h6">&#128172; Une question ou une demande précise ? <span class="text-muted small">(à compléter)</span></h4>' +
-    '<p class="text-muted small mb-2">Par exemple : « Ai-je assez insisté sur mon autonomie ? », « J’aimerais plus d’ambition dans mes phrases », « Où pourrais-je mettre en avant mes résultats ? ».</p>' +
-    '<textarea id="ctChampQuestions" class="form-control mb-2" rows="3" placeholder="Vos questions ou demandes, une par ligne...">' + (etat.questionsPersonne ? echapperAttribut(etat.questionsPersonne) : '') + '</textarea>' +
+    '<textarea id="ctChampQuestions" class="form-control mb-2" rows="3" placeholder="Une par ligne. Par exemple : ai-je assez montré mon autonomie ?">' + (etat.questionsPersonne ? echapperAttribut(etat.questionsPersonne) : '') + '</textarea>' +
     htmlAstuceDictee('encart', '&#127908; <strong>Aide à la rédaction</strong> : vous pouvez dicter ce texte au lieu de le taper.') +
     '</div></details>';
 
-  var html = htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', 'Collecter les informations', 'CV et lettre de motivation sont obligatoires, le reste est à compléter.') +
+  var html = htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', '', 'Le CV et la lettre sont obligatoires.') +
     '<div id="ctErreurCollecte" class="small mb-3" style="display:none;color:var(--danger);"></div>' +
-    bloc1 + (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('L’analyse compare vos documents entre eux : ce que dit le CV doit se retrouver dans la lettre. Vous déposez donc maintenant la lettre.') : '') +
-    bloc2 + (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('Si vous avez déjà préparé votre entretien, l’analyse vérifie aussi que ce que vous comptez dire à l’oral va dans le même sens que vos documents.') : '') +
-    bloc3 + (typeof htmlLiaisonBlocs === 'function' ? htmlLiaisonBlocs('Il reste à dire ce que vous visez, puis vous pourrez lancer l’analyse.') : '') +
+    bloc1 + bloc2 + bloc3 +
     bloc4 +
     '<div class="text-center" style="margin-top:1.4rem;" data-barre-bas-zone>' +
     '<button type="button" id="btnCtCollecteContinuer" class="btn btn-primary btn-lg" data-barre-bas="1" data-barre-bas-message="Déposez d’abord votre CV et votre lettre pour lancer l’analyse."' + (peutContinuer ? '' : ' disabled') + '>Continuer &#8594;</button>' +

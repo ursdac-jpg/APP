@@ -5278,7 +5278,7 @@ function _coLettreRendreDepot() {
     '<p>Une lettre de motivation s’adresse à une entreprise précise. Plus vous en dites ici, plus elle sera ciblée.</p>' +
     (objectifDeCandidaterActif() ? htmlRappelObjectifCandidater() : (
     '<p class="mb-2">Quel type de candidature préparez-vous ?</p>' +
-    '<div class="grille-objectif">' +
+    '<div class="grille-objectif grille-situations">' +
     OBJECTIF_CHOIX_CANDIDATURE.map(function (o) {
       return '<button type="button" class="carte-objectif' + (carteObjectifActive(o.id) ? ' carte-objectif--actif' : '') + '" data-action="objectif" data-value="' + o.id + '">' +
         '<i class="bi ' + o.icon + '" aria-hidden="true"></i>' +
@@ -11344,7 +11344,7 @@ function _prepaEntretienRendrePreparer() {
     '<p>Un entretien se prépare pour un poste et une entreprise précis. Plus vous en dites ici, plus la préparation sera ciblée ; sans cela, elle reste plus générale. Ce qui est nécessaire pour continuer est dit sous le bouton « Continuer » ; tout le reste est à compléter, mais n’est pas bloquant.</p>' +
     (objectifDeCandidaterActif() ? htmlRappelObjectifCandidater() : (
     '<p class="mb-2">Quel type de candidature préparez-vous ?</p>' +
-    '<div class="grille-objectif">' +
+    '<div class="grille-objectif grille-situations">' +
     OBJECTIF_CHOIX_CANDIDATURE.map(function (o) {
       return '<button type="button" class="carte-objectif' + (carteObjectifActive(o.id) ? ' carte-objectif--actif' : '') + '" data-action="objectif" data-value="' + o.id + '">' +
         '<i class="bi ' + o.icon + '" aria-hidden="true"></i>' +

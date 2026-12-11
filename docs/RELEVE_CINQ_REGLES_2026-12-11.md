@@ -33,7 +33,7 @@ Consigne 800. Les règles : `docs/LANGAGE_VISUEL_COMMUN.md`, dernière section. 
 ### Explications (effort moyen, maquette d'abord)
 
 1. **(FAIT le 11/12/2026) Le dépôt du CV**, partagé par plusieurs écrans (Analyser ma candidature, Cohérence de mon dossier, Lettre, Entretien, Reprendre mon CV, Un CV plusieurs métiers) : six à sept lignes avant le bouton, puis « Ce qui se passe ensuite » qui redit une partie. Proposition : garder visible une seule phrase rassurante (« Votre CV n'est envoyé nulle part. ») et replier le reste derrière « Comment ça marche ? ». Textes : `data/metiers.js` (vers la ligne 3830) et `js/app.js` (`_candLiaison`).
-2. Écrans les plus chargés ensuite (nombre de caractères visibles dans les paragraphes longs) : Cohérence de mon dossier (1 700), Candidature express (1 600), Comparer mes pistes (1 100), Les mots de votre CV (1 000).
+2. (Cohérence de mon dossier : FAIT le 11/12/2026) Écrans les plus chargés ensuite (nombre de caractères visibles dans les paragraphes longs) : Cohérence de mon dossier (1 700), Candidature express (1 600), Comparer mes pistes (1 100), Les mots de votre CV (1 000).
 3. **Les pages de présentation** (une trentaine, jusqu'à 20 écrans pour l'Introduction) sont longues par nature : ce sont des explications, lues une fois. Recommandation : ne pas les toucher.
 
 ### Longs choix (effort moyen, maquette d'abord)

@@ -5946,7 +5946,7 @@ document.addEventListener('click', function (e) {
   naviguerVers(pageActuelle, true);
 }, true);   // phase de capture : certaines pages arrêtent la propagation des clics avant le document
 function htmlCartesSituationPartagees(attrCarte) {
-  return '<div class="grille-objectif">' +
+  return '<div class="grille-objectif grille-situations">' +
     OBJECTIF_CHOIX_CANDIDATURE.map(function (o) {
       return '<button type="button" class="carte-objectif' + (carteObjectifActive(o.id) ? ' carte-objectif--actif' : '') + '" ' + attrCarte + '="' + o.id + '">' +
         '<i class="bi ' + o.icon + '" aria-hidden="true"></i>' +
@@ -20851,6 +20851,7 @@ function _mepMajOngletsApercu(essai) {
     if ((essai || 0) < 12) { setTimeout(function () { _mepMajOngletsApercu((essai || 0) + 1); }, 350); }
     return;
   }
+  _mepMajBoutonDegradeSimple();   // le modèle affiché a pu changer : le raccourci « Dégradé » suit
   // Autre modele que le precedent : sans « Garder mes formes », ses formes decoratives sont retirees (aucune ne suit toute seule) ; la reconstruction qui suit redessine tout.
   if (_mepModeleVuDossier !== dossier) { _mepModeleVuDossier = dossier; _mepModeleVu = null; }
   // Une composition ne suit pas d'un modele a l'autre (comme le bandeau et la colonne) ni ne reste sur un CV qui ne la permet plus : elle est retiree, puis le CV est reconstruit. Garde-fou : trois essais au plus.
@@ -21253,6 +21254,7 @@ function _mepRafraichirSimpleLeger() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-ms-mode]'), function (b) { var on = b.getAttribute('data-ms-mode') === modeExp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var bilan = document.getElementById('msBilan'); if (bilan && !_mepDernierMessageMEP) { bilan.parentNode.removeChild(bilan); }
     _mepRafraichirPanneauxFormes();
+    _mepMajBoutonDegradeSimple();
     return true;
   } catch (e) { return false; }
 }
@@ -22146,7 +22148,7 @@ function _htmlSecAllureMiseEnPage() {
   // Le bouton « Degrade » dit ce que le CV MONTRE (colonne ou bandeau en degrade dans l'apercu) ; a defaut d'apercu, le reglage enregistre. Avant, il se fiait au seul reglage enregistre : sur un modele sans degrade
   // (Colonne foncee, Bandeau...), il paraissait enfonce alors que rien n'etait en degrade, et le premier clic semblait ne rien faire (defaut trouve pendant le chantier « autres couleurs », 2026-10-11).
   var _stDeg = _mepStructureCouleurs();
-  var degradeActif = _stDeg ? (_stDeg.degradeColonnes || _stDeg.degradeBandeau) : (c.degradeColonnes !== 'uni');
+  var degradeActif = _stDeg ? _mepDegradeMontre(_stDeg) : (c.degradeColonnes !== 'uni');
   // TACHE (Denis, 2026-09-25, cadre commun, « meme aspect que la maquette ») :
   // markup IDENTIQUE a la carte plate « Allure generale + Couleurs » de la
   // maquette (classes .style-grille / .titre-mini / .seg / .swatches / .sw /
@@ -23063,6 +23065,7 @@ function _mepStructureCouleurs() {
     return {
       colonne: /\bcol-vague-[gd]\b/.test(cv.className),
       bandeau: !!d.querySelector('#conteneurPage .tete-fond'),
+      coin: !!d.querySelector('#conteneurPage .fr-coin'),   // le coin colore du haut (modeles « frise »), seule surface qui y prend le degrade
       accent: cvCouleur,
       colonneModele: (colCouleur && colCouleur !== cvCouleur && !choix.couleurColonne) ? colCouleur : '',
       colonneChoisie: choix.couleurColonne || '',
@@ -23585,6 +23588,17 @@ function _htmlSimpleHaut() {
 function _htmlSimpleBoutonOptions(id) {
   return '<button type="button" class="ms-bascule" id="' + id + '">Plus d&rsquo;options<svg class="ic" viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>';
 }
+// Un dégradé ne se voit que sur une colonne ou un bandeau de couleur : le réglage seul ne suffit pas (le bouton paraissait enfoncé sur un CV sans aucun dégradé).
+function _mepDegradeMontre(s) { return !!(((s.colonne || s.coin) && s.degradeColonnes) || (s.bandeau && s.degradeBandeau)); }
+function _mepMajBoutonDegradeSimple() {
+  var zone = document.getElementById('msDegrade');
+  if (!zone) { return; }
+  var s = _mepStructureCouleurs();
+  var sobre = !!(dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV.allure === 'sobre');
+  zone.hidden = !s || sobre || (!s.colonne && !s.bandeau && !s.coin);
+  if (!zone.hidden) { zone.firstChild.setAttribute('aria-pressed', _mepDegradeMontre(s) ? 'true' : 'false'); }
+}
+
 var _msCouleurOuverte = false;   // la palette « Couleur » est repliee au depart (gros bouton) ; son etat survit aux redessins
 function _htmlSimpleChoix() {
   var actuelCle = _mepCleModeleActuel();
@@ -23606,7 +23620,10 @@ function _htmlSimpleChoix() {
     '<button type="button" class="ms-bt ms-large" id="msTous" aria-expanded="' + (_msVoirTous ? 'true' : 'false') + '">' + (_msVoirTous ? 'Revenir au d&eacute;fil&eacute;' : 'Voir tous les mod&egrave;les') + '</button></div></details>' +
     '<details class="ms-couleur ms-repli" id="msCouleur"' + (_msCouleurOuverte ? ' open' : '') + '><summary class="ms-repli-bt"><span class="ms-couleur-pastille" style="background:' + accent + '" aria-hidden="true"></span> Couleur <svg class="ms-repli-fleche" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ms-carte"><div class="ms-pastilles">' + pastilles +
     // Telephone : « Autre couleur » devient la 14e pastille (cercle arc-en-ciel, 2 rangees de 7) ; le texte reste lu par les lecteurs d'ecran. Elle montre la couleur choisie quand ce n'est pas l'une des pastilles.
-    '<label class="ms-autre' + (_MEP_COULEURS_SIMPLES.indexOf(accent) === -1 ? ' on' : '') + '" style="--c:' + accent + '" title="Autre couleur"><span class="ms-autre-txt">Autre couleur</span> <input type="color" data-mep-accent-auto value="' + accent + '" aria-label="Autre couleur"></label></div></div></details>' +
+    '<label class="ms-autre' + (_MEP_COULEURS_SIMPLES.indexOf(accent) === -1 ? ' on' : '') + '" style="--c:' + accent + '" title="Autre couleur"><span class="ms-autre-txt">Autre couleur</span> <input type="color" data-mep-accent-auto value="' + accent + '" aria-label="Autre couleur"></label></div>' +
+    // Raccourci « Dégradé » sous les ronds (maquette validée par Denis, 11/12/2026) : caché tant que le CV n'a ni colonne ni bandeau de couleur (voir _mepMajBoutonDegradeSimple).
+    '<div class="ms-degrade" id="msDegrade" hidden><button type="button" class="btn-miss btn-degrade" data-mep-degrade-simple aria-pressed="false"><span class="degrade-pastille" aria-hidden="true"></span>D&eacute;grad&eacute;</button></div>' +
+    '</div></details>' +
     // La carte « Formes geometriques » (defile d'images), SOUS « Couleur » : modele, couleur, puis decoration ; remplie apres la construction du panneau (consigne 772).
     '<div class="ms-formes-simple" id="msFormes"></div>' +
     '<div class="ms-bas">' + _htmlSimpleBoutonOptions('msOptions') + '</div>';
@@ -24711,6 +24728,7 @@ function _wireCarteSimpleMiseEnPage() {
   document.querySelectorAll('[data-mep-degrade-simple]').forEach(function (cb) {
     cb.addEventListener('click', function () {
       var actif = this.getAttribute('aria-pressed') !== 'true';
+      _mepPousserHistorique('degrade');   // « Retour » doit pouvoir l'annuler
       window._mepPoserDegradeGlobal(actif);
       poserDegradeBandeau(actif ? 'fonce-clair' : 'uni', true);   // le degrade du bandeau suit celui des colonnes : un seul bouton pour tout le CV
       if (_mepTexteAutoAjuster) { _mepTexteAutoAjuster(); }
@@ -43905,7 +43923,7 @@ var AIDE_PAGES = {
     { selecteur: '.mep-simple #msModeles', icone: '<i class="bi bi-images"></i>', titre: 'Les modèles',
       texte: 'Ouvrez, faites glisser pour les voir, puis choisissez : le CV change aussitôt, et les formes déjà posées restent.' },
     { selecteur: '.mep-simple #msCouleur', icone: '<i class="bi bi-palette"></i>', titre: 'Couleur',
-      texte: 'Une pastille pour choisir la couleur du CV, ou la dernière pour en prendre une autre.' },
+      texte: 'Une pastille pour choisir la couleur du CV, ou la dernière pour en prendre une autre. Quand le modèle a une colonne ou un bandeau de couleur, « Dégradé » fait passer la couleur en douceur du foncé au clair.' },
     { selecteur: '.mep-simple #msFormesPanneau', icone: '<i class="bi bi-hexagon-half"></i>', titre: 'Formes géométriques',
       texte: 'La couleur des formes et, pour une composition, son coin. Sur le CV, une forme se déplace, tourne, s’agrandit ou se retire.' },
     { selecteur: '.mep-simple #msOptions, .mep-simple #msOptionsLigne', icone: '<i class="bi bi-sliders"></i>', titre: 'Plus d’options',
@@ -43974,7 +43992,7 @@ var AIDE_PAGES = {
     // #ctChampLettre n'existe plus depuis le passage au depot par bouton
     // (chantier "elimination des fenetres de depot CV", 2026-09-04).
     { selecteur: '#ctCollecteBlocLettre', icone: '&#9997;', titre: 'Votre lettre de motivation',
-      texte: 'Le CV et la lettre sont les deux seuls éléments indispensables pour cette analyse - tout le reste est à compléter et vient enrichir le résultat.' },
+      texte: 'Le CV et la lettre sont les deux seuls éléments indispensables pour cette analyse - tout le reste est à compléter et vient enrichir le résultat. L’analyse compare vos documents entre eux : ce que dit le CV doit se retrouver dans la lettre. Si vous avez préparé votre entretien, elle vérifie aussi que ce que vous comptez dire à l’oral va dans le même sens.' },
     { selecteur: '#ctChampQuestions', icone: '&#128172;', titre: 'Une question précise ?',
       texte: 'Vous pouvez taper ou dicter (micro de votre clavier) une question ou une demande précise sur votre candidature - l’analyse y répondra explicitement.' },
     { selecteur: '.coherence-etape-choix-ia, .coherence-etape-import-ia', icone: '&#9989;', titre: 'Comment ça marche',

@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-11 | CV, choix simple des couleurs | bouton « Dégradé » sous les ronds, visible seulement quand il change quelque chose ; « Retour » annule le dégradé | à condenser
+2026-12-11 | Cohérence de mon dossier, et points verrouillés sur téléphone | textes entre les points retirés (repris dans l'aide), « Pourquoi ces questions ? » replié, « Je n'en ai pas » en haut du point 3 ; sur téléphone, points pas encore actifs fermés et six situations en titres seuls | à condenser
 2026-12-11 | Comprendre le cadre, sur téléphone | les sujets rangés en quatre familles repliées, un bouton par sujet ; la recherche ouvre les familles où elle trouve | à condenser
 2026-12-11 | Dépôt d'un document (lettre, entretien, bilan, cohérence, reprise du CV, un CV plusieurs métiers, ATS, Mes compétences) | une phrase rassurante visible, les explications repliées, les phrases redites retirées | à condenser
 2026-12-11 | CV, lettre, entretien, Lexique | des mots plus simples (« Au hasard », « fiche résumé », « les plus utiles ») et, sur téléphone, deux petits boutons par ligne | à condenser

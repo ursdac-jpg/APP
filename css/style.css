@@ -4360,6 +4360,12 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
    2026-09-29) : visible mais grise, rien n'est cliquable (le contenu est aussi
    « inert » cote JS, voir appliquerVerrouBlocs). */
 .bloc-verrouille > summary { opacity: 0.6; }
+/* Téléphone (maquette validée, 11/12/2026) : un point pas encore actif reste fermé, on ne voit que son titre et la raison. Tablette et ordinateur : inchangés. */
+@media (max-width: 700px) {
+  .bloc-verrouille > .bloc-depli-corps, .bloc-verrouille > .rr-bloc-corps, .ats-depli.bloc-verrouille > div:not(.bloc-verrou-message) { display: none; }
+  .bloc-verrouille > summary { cursor: default; }
+  .bloc-depli.bloc-verrouille > summary::before { visibility: hidden; }
+}
 /* Champ d'identite pre-rempli par le reperage automatique : a verifier (R2 + R15, 2026-09-29). */
 .identite-capte { background: var(--warning-bg-subtle) !important; border-color: var(--warning-border) !important; color: var(--text-strong) !important; }
 .bloc-verrouille > .bloc-depli-corps, .bloc-verrouille > .rr-bloc-corps { opacity: 0.55; user-select: none; }
@@ -7331,4 +7337,13 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 @media (max-width: 575px) {
   .civilite-ligne .lib-long { display: none; }
   .civilite-ligne .lib-court { display: inline; }
+}
+
+/* Les six situations (offre, candidature spontanée, changement de métier...) : sur téléphone, le titre seul (maquette validée, 11/12/2026). */
+@media (max-width: 700px) {
+  .grille-objectif.grille-situations { gap: 0.4rem; }
+  .grille-situations > .carte-objectif { min-height: 0; padding: 0.55rem 0.4rem; gap: 0.3rem; }
+  .grille-situations > .carte-objectif > .bi { width: 2rem; height: 2rem; font-size: 1rem; margin: 0; }
+  .grille-situations .carte-objectif-titre { font-size: 0.9rem; }
+  .grille-situations .carte-objectif-desc { display: none; }
 }

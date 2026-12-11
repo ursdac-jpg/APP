@@ -129,7 +129,7 @@ function _ucpmP2Champ(nom, libelle, valeur, aide, type) {
 function _ucpmP2HtmlCartes(u) {
   var b = u.brouillon;
   var actifId = b.demarche === 'pmsmp' ? 'stage' : b.demarche;
-  var cartes = '<div class="grille-objectif">' + OBJECTIF_CHOIX_CANDIDATURE.map(function (o) {
+  var cartes = '<div class="grille-objectif grille-situations">' + OBJECTIF_CHOIX_CANDIDATURE.map(function (o) {
     return '<button type="button" class="carte-objectif' + (o.id === actifId ? ' carte-objectif--actif' : '') + '" data-ucpm-carte="' + o.id + '" aria-pressed="' + (o.id === actifId ? 'true' : 'false') + '">' +
       '<i class="bi ' + o.icon + '" aria-hidden="true"></i><span class="carte-objectif-titre">' + o.title + '</span><span class="carte-objectif-desc">' + o.desc + '</span></button>';
   }).join('') + '</div>';
