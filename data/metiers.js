@@ -3779,6 +3779,18 @@ function _depotPageAmorcer(cfg, s) {
     s.identiteAvant = _identiteCaptee; s.phase = 'relecture';
   }
 }
+// Explications du dépôt rangées (relevé des cinq règles, Denis, 11/12/2026) : une phrase rassurante reste visible, le reste est derrière « Comment ça marche ? », fermé au départ.
+// cfg.nomAffiche : nom à écrire si le titre du document ne se lit pas dans la phrase. cfg.attention : mise en garde qui reste visible. cfg.ensuite : l'étape d'après, propre à l'écran.
+function _depotPageExplications(cfg, nomDoc) {
+  var f = /^(lettre|préparation)/.test(nomDoc);
+  return '<p class="depot-assurance"><span aria-hidden="true">&#128274;</span> <strong>Votre ' + echapperAttribut(cfg.nomAffiche || nomDoc) + ' n’est envoyé' + (f ? 'e' : '') + ' nulle part.</strong></p>' +
+    (cfg.attention ? '<p class="small">' + cfg.attention + '</p>' : '') +
+    '<details class="depot-comment"><summary>Comment ça marche ?</summary><ul>' +
+    '<li>Déposez-' + (f ? 'la' : 'le') + ' sous la forme que vous avez : PDF, Word, texte, photo ou capture d’écran.</li>' +
+    '<li>' + (f ? 'Elle est lue' : 'Il est lu') + ' directement dans votre navigateur.</li>' +
+    '<li>Vous ' + (f ? 'la' : 'le') + ' relisez et <strong>masquez vous-même</strong> ce que vous voulez garder pour vous : rien n’est masqué à votre place.</li>' +
+    (cfg.ensuite ? '<li>' + cfg.ensuite + '</li>' : '') + '</ul></details>';
+}
 function htmlDepotCVEnPage(cfg) {
   var s = _depotPageEtat(cfg);
   var sfx = cfg.suffixeId || '';
@@ -3827,7 +3839,7 @@ function htmlDepotCVEnPage(cfg) {
         '<div class="depot-texte-revu mt-2">' + echapperAttribut(cfg.texteFait) + '</div></details>' : '');
   }
   // phase 'depot' : deux cartes de meme poids (maquette validee par Denis, presentation A)
-  return '<p>' + (cfg.intro || ('Déposez votre ' + echapperAttribut(nomDoc) + ', sous la forme que vous avez : PDF, Word, texte, photo ou capture d’écran. Il est lu directement dans votre navigateur, <strong>il n’est envoyé nulle part</strong>. Vous le relisez ensuite et vous <strong>masquez vous-même</strong> ce que vous ne voulez pas transmettre : rien n’est masqué à votre place.')) + '</p>' +
+  return (cfg.intro ? '<p>' + cfg.intro + '</p>' : _depotPageExplications(cfg, nomDoc)) +
     (s.message ? '<div class="alert alert-warning small">' + echapperAttribut(s.message) + '</div>' : '') +
     // Petite vidéo « importer son CV » : seulement pour le CV (la page Cohérence a trois zones de dépôt, la même vidéo ne s'y répète pas).
     (titreDoc === 'CV' && typeof htmlVideoGeste === 'function' ? htmlVideoGeste('importer-cv') : '') +
@@ -5175,6 +5187,7 @@ function _coLettreDepotCfg() {
   var texteDoc = (doc && doc.type === 'texte' && typeof doc.valeur === 'string') ? doc.valeur : '';
   return {
     cle: 'coLettre',
+    ensuite: 'Vous dites ensuite à qui la lettre s’adresse.',
     titreDocument: 'CV',
     avecIdentite: true,
     fait: !!(doc && _coLettreCvRelu),
@@ -5251,14 +5264,13 @@ function _coLettreRendreDepot() {
   // sans effet une fois la personne deja passee par le bloc 4.
   if (typeof appliquerDefautsStyleCV === 'function') { appliquerDefautsStyleCV('lettre'); }
   var html = barreEtapesModule(CO_LETTRE_NAV_ETAPES, 0, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
-    htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise à qui la lettre s’adresse.') +
+    htmlTitreEtapeModule('bi-pen', 'Ma lettre de motivation', 'Préparer', '') +
     '<details class="bloc-depli' + (cvPresent ? ' bd-ok' : '') + '" id="coLettreBlocCv"' + (ouvertBlocDepliManuel(_coLettreEtatDepot, 'blocCv', !cvPresent) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span>' +
     '<span class="pilule-etat ' + (cvPresent ? 'pe-ok">Déposé &middot; vous pouvez le changer' : 'pe-attente">À déposer') + '</span></summary>' +
     '<div class="bloc-depli-corps">' +
     (typeof htmlDepotCVEnPage === 'function' ? htmlDepotCVEnPage(_coLettreDepotCfg()) : '') +
     '</div></details>' +
-    _liaisonBlocs('Une fois votre CV déposé, vous le relisez et vous pouvez masquer ce que vous ne souhaitez pas garder, comme votre téléphone ou votre adresse. Puis vous dites à qui la lettre s’adresse.') +
     '<details class="bloc-depli' + (candidatureRenseignee ? ' bd-ok' : '') + '" id="coLettreBlocCible"' + (ouvertBlocDepliManuel(_coLettreEtatDepot, 'blocCible', cvPresent && cvRelu && !etapeCleCandidatureFranchie) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">2</span><span class="preparer-titre">Votre candidature</span>' +
     '<span class="pilule-etat ' + (candidatureRenseignee ? 'pe-ok">Renseigné' : 'pe-attente">À renseigner') + '</span></summary>' +
@@ -5748,7 +5760,7 @@ function _coLettreRecoDepotCfg(rerender) {
   return {
     cle: 'coReco',
     titreDocument: 'Lettre de recommandation',
-    intro: 'Déposez la lettre de recommandation : PDF, Word, texte, photo ou capture d’écran. Elle est lue directement dans votre navigateur, <strong>elle n’est envoyée nulle part</strong>. <strong>Pensez à protéger la personne qui l’a écrite</strong> : à la relecture, son nom, son téléphone, son e-mail et son adresse sont repérés pour que vous les supprimiez.',
+    attention: '<strong>Pensez à protéger la personne qui l’a écrite</strong> : à la relecture, son nom, son téléphone, son e-mail et son adresse sont repérés pour que vous les supprimiez.',
     avecIdentite: false,
     ecrireCV: false,
     nomsInitiaux: nomsSignatureLettreCo,
@@ -5778,7 +5790,7 @@ function _coLettreMesCompDepotCfg(rerender) {
   return {
     cle: 'coMesComp',
     titreDocument: 'Mes compétences',
-    intro: 'Déposez votre document « Mes compétences » : PDF, Word, texte, photo ou capture d’écran. Il est lu directement dans votre navigateur, <strong>il n’est envoyé nulle part</strong>. Vous le relisez ensuite et vous <strong>masquez vous-même</strong> ce que vous ne voulez pas transmettre.',
+    nomAffiche: 'document « Mes compétences »',
     avecIdentite: false,
     ecrireCV: false,
     nomsInitiaux: function () { return []; },
@@ -8852,6 +8864,7 @@ function _prepLEDepotCfg() {
   }
   return {
     cle: 'prepLE',
+    ensuite: (_prepLEMode === 'maj' && _reprendreCvActif) ? 'Vous choisissez ensuite ce que vous voulez en faire.' : ((_prepLEMode !== 'maj' && _prepLEMode !== 'reformuler') ? 'Vous choisissez ensuite ce que vous voulez préparer en premier.' : 'Vous dites ensuite pourquoi vous faites ce CV.'),
     titreDocument: 'CV',
     avecIdentite: true,
     fait: !!(etat.cvTexte && etat.relectureFaite),
@@ -9124,7 +9137,7 @@ function htmlPreparerLettreEntretienDepliante() {
   return '<div class="page-catalogue-contenu bilan-preparer">' +
     barreHaut + bandePres +
     '<div class="text-center"><h1><i class="bi ' + logoModule + '"></i> ' + (estReprendre ? 'Reprendre votre CV' : (estReformuler ? 'Préparer votre CV' : (estMaj ? 'Préparer la mise à jour' : 'Lettre et entretien en version rapide'))) + '</h1>' +
-    '<p class="sousTitre">Tout se prépare ici, sur une seule page qui se déplie. Vous pourrez rouvrir une partie déjà faite à tout moment.</p></div>' +
+    '</div>' +
     htmlFilmPremierePage() +   // « Reprendre mon CV », voies 1 et 2 : le film du chemin choisi (consigne 698)
     htmlBlocsAvecLiaisonsPrepLE(blocs, estReprendre, estPret) +
     // Voir nos modèles (maquette 3 validée par Denis, 2026-10-27) : invitation libre, sous les deux points, jamais bloquée par le dépôt.
@@ -9149,10 +9162,7 @@ function htmlPreparerLettreEntretienDepliante() {
 
 // Textes entre les blocs de la page « Preparer » selon le mode (consigne 63).
 function htmlBlocsAvecLiaisonsPrepLE(blocs, estReprendre, estPret) {
-  var rel = 'Une fois votre CV déposé, vous le relisez et vous pouvez masquer ce que vous ne souhaitez pas garder, comme votre téléphone ou votre adresse. ';
-  var textes = estReprendre ? [rel + 'Puis vous choisissez ce que vous voulez en faire.']
-    : estPret ? [rel + 'Puis vous choisissez ce que vous voulez préparer en premier.', 'Votre objectif sert ensuite à cibler le document que vous venez de choisir.']
-    : [rel + 'Puis vous dites pourquoi vous faites ce CV.'];
+  var textes = estPret ? ['', 'Votre objectif sert ensuite à cibler le document que vous venez de choisir.'] : [];
   if (typeof htmlBlocsAvecLiaisons !== 'function') { return blocs.join(''); }
   return htmlBlocsAvecLiaisons(blocs, textes);
 }
@@ -11186,6 +11196,7 @@ function _prepaEntretienCvDepotCfg() {
   var texteDoc = (doc && doc.type === 'texte' && typeof doc.valeur === 'string') ? doc.valeur : '';
   return {
     cle: 'prepaCv',
+    ensuite: 'Vous précisez ensuite le poste et l’entreprise visés.',
     titreDocument: 'CV',
     avecIdentite: true,
     fait: !!(doc && _prepaEntretienCvRelu),
@@ -11305,7 +11316,7 @@ function _prepaEntretienRendrePreparer() {
 
   var html = barreEtapesModule(PREPA_ENTRETIEN_NAV_ETAPES, 0, { routeParIndex: _prepaEntretienRouteEtape, aRevoir: _prepaEntretienEtapeARevoir }) + _prepaEntretienBandePresentation() +
     // Retour de Denis, 25/10/2026 : la bulle « Astuce » (voix de ChatGPT) est retirée, la page de présentation le dit déjà.
-    htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'Préparer', 'Tout se prépare ici, sur une seule page qui se déplie. On part de votre CV, puis on précise le poste et l’entreprise.') +
+    htmlTitreEtapeModule('bi-mic', 'M’entraîner à l’entretien', 'Préparer', '') +
     '<details class="bloc-depli' + (bloc1Termine ? ' bd-ok' : '') + '" id="prepaEntretienBlocCv"' + (ouvertBlocDepliManuel(_prepaEntretienEtatPreparer, 'blocCv', !bloc1Termine) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">1</span><span class="preparer-titre">Votre CV</span>' +
     '<span class="preparer-oblig">obligatoire</span>' +
@@ -11325,7 +11336,6 @@ function _prepaEntretienRendrePreparer() {
         _prepaEntretienHtmlLettre()
       : '') +
     '</div></details>' +
-    _liaisonBlocs('Une fois votre CV déposé, vous le relisez et vous pouvez masquer ce que vous ne souhaitez pas garder, comme votre téléphone ou votre adresse. Puis vous précisez le poste et l’entreprise visés.') +
     '<details class="bloc-depli' + (candidatureRenseignee ? ' bd-ok' : '') + '" id="prepaEntretienBlocCible"' + (ouvertBlocDepliManuel(_prepaEntretienEtatPreparer, 'blocCible', cvPresent && cvRelu && !etapeCleCandidatureFranchie) ? ' open' : '') + '>' +
     '<summary><span class="preparer-num">2</span><span class="preparer-titre">Votre candidature</span>' +
     '<span class="preparer-oblig">à compléter</span>' +

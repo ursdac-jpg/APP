@@ -28556,6 +28556,7 @@ function htmlBilanIntro() {
 function _bilanDepotCfg(etat) {
   return {
     cle: 'bilan',
+    ensuite: 'Vous dites ensuite dans quelle situation vous êtes et quelle offre vous visez.',
     titreDocument: 'CV',
     avecIdentite: true,
     fait: !!(etat.cvTexte && etat.relectureFaite),
@@ -28706,9 +28707,8 @@ function htmlBilanPreparer() {
 
   return '<div class="page-catalogue-contenu bilan-preparer">' +
     '<div class="text-center"><h1><i class="bi bi-graph-up"></i> Analyser ma candidature</h1>' +
-    '<p class="sousTitre">On rassemble ici tout ce dont l’analyse a besoin, sur une seule page qui se déplie.</p></div>' +
-    '<p class="text-muted small text-center" style="margin-bottom:1rem;">Les parties s’ouvrent l’une après l’autre. Vous pouvez rouvrir une partie déjà faite à tout moment.</p>' +
-    htmlBlocsAvecLiaisons(blocs, ['Une fois votre CV déposé, vous le relisez et vous pouvez masquer ce que vous ne souhaitez pas garder, comme votre téléphone ou votre adresse. Puis vous dites dans quelle situation vous êtes et quelle offre vous visez.']) +
+    '</div>' +
+    htmlBlocsAvecLiaisons(blocs, []) +
     '</div>' +
     // TACHE (retour Denis 2026-09-19, point 14) : bouton "Choisir mon
     // assistant" deplace de la page vers la vraie barre fixe -- meme

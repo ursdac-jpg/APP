@@ -768,3 +768,14 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 /* « Replier » en bas d'un texte lu sur place (consigne 438) : même pastille que « Lire la fiche en entier », avec la flèche vers le haut. */
 .comprendre-le-cadre-replier-rangee { margin-top: .8rem; text-align: center; }
 .comprendre-le-cadre-replier .bi { transition: none; }
+
+/* Familles de sujets repliées, sur téléphone (classe posée par le code seulement à cette largeur) : un bouton par sujet, icône et titre. */
+.comprendre-le-cadre-famille > summary { min-height: 52px; flex-wrap: nowrap; }
+.comprendre-le-cadre-famille > summary h2 { font-size: 1rem; font-weight: 700; margin: 0; min-width: 0; }
+.comprendre-le-cadre-famille-nb { margin-left: auto; flex-shrink: 0; font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 0.1rem 0.6rem; background: var(--accent-bg-subtle); color: var(--accent-texte); }
+.comprendre-le-cadre-famille .grille-sous-cartes-accueil { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.4rem; margin: 0.6rem 0 0; }
+.comprendre-le-cadre-famille .sous-carte-accueil { display: flex; flex: 0 0 auto; align-items: center; gap: 0.7rem; width: 100%; max-width: none; min-height: 52px; padding: 0.55rem 0.7rem; text-align: left; border: 1px solid var(--border); border-radius: 10px; }
+.comprendre-le-cadre-famille .sous-carte-accueil[hidden] { display: none; }
+.comprendre-le-cadre-famille .sous-carte-accueil i { font-size: 1.2rem; width: 1.5rem; margin: 0; flex-shrink: 0; text-align: center; }
+.comprendre-le-cadre-famille .sous-carte-accueil strong { margin: 0; line-height: 1.25; }
+.comprendre-le-cadre-famille .sous-carte-accueil span { display: none; }

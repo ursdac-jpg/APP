@@ -4337,6 +4337,15 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
 .bloc-depli[open] > summary::before { transform: rotate(90deg); }
 .bloc-depli > summary .bloc-depli-etat { margin-left: auto; font-size: 0.8rem; font-weight: 700; }
 .bloc-depli-corps { padding: 0.2rem 1rem 1rem; border-top: 1px solid var(--border); }
+/* Dépôt d'un document : phrase rassurante visible, explications repliées (relevé des cinq règles, 11/12/2026). */
+.depot-assurance { margin-bottom: 0.5rem; }
+.depot-comment { border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); margin-bottom: 0.7rem; }
+.depot-comment > summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 0.6rem 0.8rem; font-weight: 600; color: var(--text-strong); min-height: 44px; }
+.depot-comment > summary::-webkit-details-marker { display: none; }
+.depot-comment > summary::before { content: "\25B8"; color: var(--accent-texte); font-size: 0.85em; transition: transform 0.15s; }
+.depot-comment[open] > summary::before { transform: rotate(90deg); }
+.depot-comment[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 0.5rem; }
+.depot-comment > ul { margin: 0; padding: 0 0.9rem 0.7rem 2rem; }
 /* Texte entre deux blocs numerotes (consigne 63, variante « note calme » choisie par Denis le 30/10/2026) : colle au bloc du dessus, grand espace avant le suivant. */
 .liaison-blocs { display: flex; gap: .7rem; align-items: flex-start; padding: .6rem .4rem 2rem 1rem; }
 .liaison-blocs-fleche { flex: 0 0 auto; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent-bg-subtle); color: var(--accent-texte); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .95rem; }

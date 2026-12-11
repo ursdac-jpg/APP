@@ -1502,14 +1502,26 @@ function _comprendreLeCadreRenduRayon(id) {
 // data-comprendre-le-cadre-famille sur chaque bloc : point d'ancrage de
 // la recherche (_comprendreLeCadreFiltrer(), plus bas), qui masque une
 // famille entière si aucun de ses rayons ne correspond au texte tapé.
+// Sur téléphone (jamais la tablette ni l'ordinateur), chaque famille est repliée, fermée au départ, avec un bouton par sujet (maquette validée par Denis,
+// 11/12/2026). Les familles ouvertes sont retenues : au retour d'un rayon, la personne retrouve la sienne ouverte.
+var _comprendreLeCadreFamillesOuvertes = {};
+function _comprendreLeCadreSurTelephone() {
+  return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+}
 function _comprendreLeCadreRenduFamilles() {
+  var telephone = _comprendreLeCadreSurTelephone();
   return '<div id="comprendreLeCadreRayons">' +
-    COMPRENDRE_LE_CADRE_FAMILLES.map(function (famille) {
-      return '' +
-        '<div data-comprendre-le-cadre-famille>' +
-        '<h2 class="h4 fw-bold text-uppercase text-muted mt-4 mb-2">' + famille.titre + '</h2>' +
-        '<div class="grille-sous-cartes-accueil">' + famille.rayons.map(_comprendreLeCadreRenduRayon).join('') + '</div>' +
-        '</div>';
+    COMPRENDRE_LE_CADRE_FAMILLES.map(function (famille, i) {
+      var grille = '<div class="grille-sous-cartes-accueil">' + famille.rayons.map(_comprendreLeCadreRenduRayon).join('') + '</div>';
+      if (!telephone) {
+        return '<div data-comprendre-le-cadre-famille>' +
+          '<h2 class="h4 fw-bold text-uppercase text-muted mt-4 mb-2">' + famille.titre + '</h2>' + grille + '</div>';
+      }
+      var n = famille.rayons.length;
+      return '<details class="bloc-depli comprendre-le-cadre-famille" data-comprendre-le-cadre-famille data-famille="' + i + '"' +
+        (_comprendreLeCadreFamillesOuvertes[i] ? ' open' : '') + '>' +
+        '<summary><h2>' + famille.titre + '</h2><span class="comprendre-le-cadre-famille-nb">' + n + ' sujet' + (n > 1 ? 's' : '') + '</span></summary>' +
+        '<div class="bloc-depli-corps">' + grille + '</div></details>';
     }).join('') +
   '</div>';
 }
@@ -3059,6 +3071,13 @@ function _comprendreLeCadreBrancherAccueil() {
   _comprendreLeCadreBrancherCarteDigest();
   _comprendreLeCadreBrancherPourNeRienRater();
 
+  document.querySelectorAll('details[data-famille] > summary').forEach(function (titre) {
+    titre.addEventListener('click', function () {
+      var famille = this.parentNode;
+      _comprendreLeCadreFamillesOuvertes[famille.getAttribute('data-famille')] = !famille.open;   // au clic, « open » donne encore l'état d'avant
+    });
+  });
+
   var champRecherche = document.getElementById('comprendreLeCadreRechercheInput');
   if (champRecherche) {
     champRecherche.addEventListener('input', function () { _comprendreLeCadreFiltrerAccueil(this.value); });
@@ -3089,6 +3108,8 @@ function _comprendreLeCadreFiltrerAccueil(texte) {
       if (correspond) { unVisible = true; }
     });
     bloc.hidden = !unVisible;
+    // Familles repliées (téléphone) : la recherche ouvre celles où elle trouve ; effacée, chacune revient comme la personne l'avait laissée.
+    if (bloc.tagName === 'DETAILS') { bloc.open = t ? unVisible : !!_comprendreLeCadreFamillesOuvertes[bloc.getAttribute('data-famille')]; }
     if (unVisible) { auMoinsUnResultat = true; }
   });
   var messageVide = document.getElementById('comprendreLeCadreRechercheVide');

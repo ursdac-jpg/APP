@@ -8,7 +8,7 @@
 var MESCOMP_DEPOTS = {
   cv: { intro: '', titreDocument: 'CV' },
   lettreMotivation: { intro: '', titreDocument: 'Lettre de motivation' },
-  recommandation: { intro: 'Déposez la lettre de recommandation : PDF, Word, texte, photo ou capture d’écran. Elle est lue directement dans votre navigateur, <strong>elle n’est envoyée nulle part</strong>. <strong>Pensez à protéger la personne qui l’a écrite</strong> : à la relecture, son nom et sa fonction sont à masquer. Ils ne partent jamais chez l’assistant.', titreDocument: 'Lettre de recommandation' }
+  recommandation: { intro: '', attention: '<strong>Pensez à protéger la personne qui l’a écrite</strong> : à la relecture, son nom et sa fonction sont à masquer. Ils ne partent jamais chez l’assistant.', titreDocument: 'Lettre de recommandation' }
 };
 var MESCOMP_NIVEAUX_CHOIX = [
   { id: 'execution', libelle: 'Ouvrier ou employé' },
@@ -25,6 +25,7 @@ function _mesCompDepotCfg(type) {
     cle: 'mescomp-' + type,
     titreDocument: info.titreDocument,
     intro: info.intro,
+    attention: info.attention,
     avecIdentite: type === 'cv',
     ecrireCV: false,
     nomsInitiaux: (type === 'recommandation' && typeof nomsSignatureLettreCo === 'function') ? nomsSignatureLettreCo : undefined,
