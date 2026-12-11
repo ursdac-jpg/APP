@@ -342,14 +342,17 @@ function _atsRendrePreparer() {
     // ne lit pas). Le mode « offre » ou « metier » se deduit tout seul :
     // une offre collee => on compare a l'offre, sinon a la fiche du metier.
     _atsDetails('atsDep2', '2', 'La référence', 'à quoi comparer votre vocabulaire', refOk ? 'Choisie' : 'À choisir', true,
-      '<p>Vos mots sont comparés à ceux d’une <strong>offre d’emploi</strong> si vous en avez une, sinon à ceux de la <strong>fiche officielle du métier</strong> visé. Il faut l’un ou l’autre : collez l’offre, ou choisissez un métier précis. Avec une offre, le métier peut rester vide.</p>' +
+      // Allégé (consigne 809, 2026-12-11) : une phrase visible, le reste replié.
+      (typeof htmlExplicationRepliee === 'function'
+        ? htmlExplicationRepliee('Pourquoi l’un ou l’autre ?',
+            '<p>Il faut l’un ou l’autre : collez l’offre, ou choisissez un métier précis. Avec une offre, le métier peut rester vide.</p>' +
+            '<p>' + (e.modeReference === 'offre'
+              ? 'Les mots-clés seront extraits <strong>strictement</strong> du texte de l’offre. Le type de structure sert à l’assistant : une association et une entreprise privée n’emploient pas toujours les mêmes mots.'
+              : 'Sans offre, l’objectif devient : employer le vocabulaire du métier, et clarifier votre projet. Ces termes proviennent d’une fiche générale et peuvent varier selon les employeurs.') + '</p>',
+            '<p>Vos mots sont comparés à ceux d’une <strong>offre d’emploi</strong>, sinon à ceux de la <strong>fiche du métier</strong> visé.</p>')
+        : '<p>Vos mots sont comparés à ceux d’une <strong>offre d’emploi</strong>, sinon à ceux de la <strong>fiche du métier</strong> visé.</p>') +
       '<div id="atsPanneau">' + (typeof htmlPanneauCandidaturePartage === 'function'
-        ? htmlPanneauCandidaturePartage({ projet: false, sansCiviliteCouleur: true, sansSituation: true }) : '') + '</div>' +
-      '<p style="color:var(--text-muted);font-size:.85rem;margin-top:.4rem;">' +
-      (e.modeReference === 'offre'
-        ? 'Les mots-clés seront extraits <strong>strictement</strong> du texte de l’offre. Le type de structure sert à l’assistant : une association et une entreprise privée n’emploient pas toujours les mêmes mots.'
-        : 'Sans offre, l’objectif devient : employer le vocabulaire du métier, et clarifier votre projet. Ces termes proviennent d’une fiche générale et peuvent varier selon les employeurs.') +
-      '</p>') +
+        ? htmlPanneauCandidaturePartage({ projet: false, sansCiviliteCouleur: true, sansSituation: true }) : '') + '</div>') +
     _atsLiaison('vous choisissez votre assistant.', 'Ensuite :') +
 
     '<div class="text-center" style="margin-top:1.25rem;" data-barre-bas-zone>' +

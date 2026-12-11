@@ -15,6 +15,7 @@
 
 ## Journal
 2026-12-11 | Candidature express, Comparer mes pistes, Les mots de votre CV | explications repliées, moins de texte à l’écran sur téléphone ; une explication ouverte le reste après un choix | à condenser
+2026-12-11 | Les mots de votre CV | le point 2 « La référence » garde une phrase visible, le reste passe sous « Pourquoi l’un ou l’autre ? » (tous les écrans, consigne 809) | à condenser
 2026-12-11 | Toute l’application | le mot « module » devient « partie » dans les textes (hors films et leurs résumés) | à condenser
 2026-12-11 | CV, modèles à barres | l’établissement des formations passe sous la barre quand le CV a de la place ; le choix fait à la main reste prioritaire | à condenser
 2026-12-11 | CV, choix simple des couleurs | bouton « Dégradé » sous les ronds, visible seulement quand il change quelque chose ; « Retour » annule le dégradé | à condenser
