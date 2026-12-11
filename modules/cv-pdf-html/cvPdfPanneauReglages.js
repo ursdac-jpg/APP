@@ -2399,6 +2399,26 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  } catch (e) { pageHote = null; }' +
 '  try { window.print(); } finally { if (pageHote) { try { pageHote.title = titreAvant; } catch (e2) { /* rien */ } } }' +
 '}' +
+// Établissement sous la barre quand le CV a de la place (demande de Denis, 11/12/2026) : modèles à barres, tant que la personne n\'a choisi ni « Sur une ligne » ni « En dessous ».
+// Un CV chargé (texte rétréci tout seul, ou page qui déborderait) reste comme avant. Le nom est déplacé sur le CV déjà dessiné : il reste modifiable, et le PDF imprime ce que l\'on voit.
+'function _pdfPlacerEtablissements() {' +
+'  try {' +
+'    if (_cvPdfChoixMq.formationsLigne || document.getElementById("regFormatCV").value.indexOf("A4") !== 0) { return; }' +
+'    if (_cvPdfEchelle < 1 && !_cvPdfEchelleManuelle) { return; }' +
+'    var defaire = [];' +
+'    Array.prototype.forEach.call(document.querySelectorAll("#conteneurPage .cv.pille .item > .ligne [data-ed^=\\"fr:\\"]"), function (lieu) {' +
+'      var ligne = lieu.closest(".ligne"), tiret = lieu.previousSibling, dessous = document.createElement("div");' +
+'      var r = { lieu: lieu, parent: lieu.parentNode, apres: lieu.nextSibling, tiret: tiret, texte: (tiret && tiret.nodeType === 3) ? tiret.nodeValue : null, dessous: dessous };' +
+'      dessous.className = "meta ecole-dessous";' +
+'      ligne.parentNode.insertBefore(dessous, ligne.nextSibling);' +
+'      if (r.texte !== null) { tiret.nodeValue = r.texte.replace(/\\s*-\\s*$/, ""); }' +
+'      dessous.appendChild(lieu);' +
+'      defaire.push(r);' +
+'    });' +
+'    if (!defaire.length || _pdfMesurerHauteurPage() <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2) { return; }' +
+'    defaire.forEach(function (r) { r.parent.insertBefore(r.lieu, r.apres); if (r.texte !== null) { r.tiret.nodeValue = r.texte; } r.dessous.remove(); });' +
+'  } catch (e) { /* le CV garde son rendu */ }' +
+'}' +
 'function _pdfRafraichir() {' +
 '  if (_cvPdfLot) { _cvPdfLotAttente = true; return; }' +
 // Nom propose a l'enregistrement en PDF = titre de la page : « NOM_poste » (retour Denis 2026-10-01), tenu a jour si l\'identite ou le metier change.
@@ -2436,6 +2456,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // de changer, pour mettre a jour « n experiences affichees / le CV tient sur 1 page » et le message de depassement.
 '  if (window.parent && typeof window.parent._pdfMqApresRendu === "function") { window.parent._pdfMqApresRendu(document.querySelector("#conteneurPage .cv")); }' +
 // Les formes « vide » et « contour » montrent une COPIE de la page : elle doit etre prise APRES les ajustements de la page (hauteur de l\'en-tete...), sinon elle est decalee (essai d\'impression reel, 2026-10-21).
+'  _pdfPlacerEtablissements();' +
 '  _pdfPoserComposition();' +
 '  _pdfPoserFormesDeco();' +
 '  setTimeout(function () { if (window.parent && typeof window.parent._mepMajInfoPage === "function") { window.parent._mepMajInfoPage(); } }, 0);' +
@@ -4114,7 +4135,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '    if (document.querySelectorAll(".page-a4 .rub-sec[data-rub]").length > 2 && !Object.keys(_cvPdfReglagesRubriquesMq || {}).some(function (k) { return _cvPdfReglagesRubriquesMq[k] && _cvPdfReglagesRubriquesMq[k].esp > 0; })) {' +
 '      l.push({ id: "espacer", titre: "Espacer les rubriques", detail: "Les rubriques s’écartent un peu les unes des autres pour mieux remplir la page, sans jamais la dépasser. À deux colonnes, la disposition actuelle est gardée. Le contenu ne change pas.", picto: "une", changes: [{ cle: "__espacer", valeur: "toutes" }] });' +
 '    }' +
-'    if (_cvPdfChoixMq.formationsLigne !== "dessous" && _pdfNbLignesRubrique("Formations") >= 2) {' +
+'    if (_cvPdfChoixMq.formationsLigne !== "dessous" && !document.querySelector("#conteneurPage .ecole-dessous") && _pdfNbLignesRubrique("Formations") >= 2) {' +
 '      l.push({ id: "formdessous", titre: "« " + _pdfNA("Formations") + " » sur deux lignes", detail: "Pour chaque formation, le diplôme est sur une ligne et le centre, le lieu et l’année en dessous : plus aéré.", picto: "une", changes: [{ cle: "formationsLigne", valeur: "dessous" }] });' +
 '    }' +
 // Retour Denis 2026-10-01 : le contraire des suggestions « gagner », avec les memes reglages deja existants.
