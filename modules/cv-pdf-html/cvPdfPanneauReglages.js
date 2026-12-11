@@ -368,7 +368,7 @@ function construirePageInteractivePdfA4(nomComplet, dossierSource) {
 // dossier.pdfReglages separe (contrairement a Sobre/Creatif) : ce n'est
 // pas une recette de style a synchroniser, juste un booleen lu depuis la
 // meme source partout.
-'<button type="button" class="carte-outil-pdf" id="btnCvOptimisePdf" title="Formations et certifications : basculez entre toutes les garder, ou ne garder que les plus pertinentes pour le poste visé."><span class="icone-outil">🎓</span><span id="libelleCvOptimisePdf">CV Complet</span></button>' +
+'<button type="button" class="carte-outil-pdf" id="btnCvOptimisePdf" title="Formations et certifications : basculez entre toutes les garder, ou ne garder que les plus utiles pour le poste visé."><span class="icone-outil">🎓</span><span id="libelleCvOptimisePdf">CV Complet</span></button>' +
 '</div>' +
 // TACHE (retour utilisateur : "l'ideal c'est de mettre CV Sobre et CV
 // Creatif sur la meme ligne, Mise en page seul en bas") : rangee dediee
@@ -487,7 +487,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // (juste masquee si inutilisable) : _pdfLireOptions() la lit
 // inconditionnellement, jamais un acces a un element absent.
 (regroupementUtilisable
-  ? '<div class="champ-reglage case" style="margin-top:8px;"><input type="checkbox" id="regRegroupementActif"><label for="regRegroupementActif">Mettre en avant l\'expérience la plus pertinente et regrouper les autres</label></div>' +
+  ? '<div class="champ-reglage case" style="margin-top:8px;"><input type="checkbox" id="regRegroupementActif"><label for="regRegroupementActif">Mettre en avant l\'expérience la plus utile et regrouper les autres</label></div>' +
     '<p class="texte-note-pdf">Propose une expérience en avant (5 missions) et condense les autres expériences par domaine de métier.</p>'
   : '<input type="checkbox" id="regRegroupementActif" style="display:none;">') +
 '</div>' +
@@ -4295,7 +4295,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '      }' +
 '      if (m < nPro) {' +
 '        l.push({ id: "eq-moins-pro", equilibre: true, libelle: "Équilibre : " + nPro + " compétences professionnelles deviennent " + m,' +
-'          titre: "Garder les " + m + " compétences professionnelles les plus pertinentes",' +
+'          titre: "Garder les " + m + " compétences professionnelles les plus utiles",' +
 '          detail: "Le bloc des compétences professionnelles passe de " + nPro + " à " + m + " compétences (les mieux classées restent). Les autres restent dans votre dossier et dans « " + _pdfNA("Compétences") + " > Les montrer et les choisir » : rien n’est supprimé.",' +
 '          picto: "deux", changes: [{ cle: "__comp", quoi: "pro", valeur: m }] });' +
 '      }' +
@@ -4334,7 +4334,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '      }' +
 '      if (mc < nComp) {' +
 '        l.push({ id: "eq-moins-comp", equilibre: true, libelle: "Équilibre : " + nComp + " compétences comportementales deviennent " + mc,' +
-'          titre: "Garder les " + mc + " compétences comportementales les plus pertinentes",' +
+'          titre: "Garder les " + mc + " compétences comportementales les plus utiles",' +
 '          detail: "Le bloc des compétences comportementales passe de " + nComp + " à " + mc + " compétences" + (sacrificesComp.length ? " (« Motivation »/« Apprentissage », ajoutées par défaut, partent en premier)" : "") + ". Les autres restent dans votre dossier et dans « " + _pdfNA("Compétences") + " > Les montrer et les choisir » : rien n’est supprimé.",' +
 '          picto: "deux", changes: [{ cle: "competencesCompChoisies", valeur: cibleOrdre.slice(0, mc) }] });' +
 '      }' +

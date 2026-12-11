@@ -227,7 +227,7 @@
           "url": "https://www.insee.fr/fr/statistiques/4268033"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-11",
       "creee_le": "2026-11-27",
       "miseAJour": {
         "module": "Comprendre les chiffres",
@@ -957,6 +957,35 @@
         ],
         "nouveaute": "Oui si un montant ou une règle change pour les personnes"
       }
+    },
+    {
+      "id": "recensement-2024-formation-temps-partiel",
+      "titre": "Niveau de diplôme et temps partiel : recensement 2024",
+      "date": "2027-07-01",
+      "estimee": true,
+      "pourquoi": "Les fichiers de formation et de temps partiel utilisent le recensement 2023 depuis le 11/12/2026. L'Insee diffuse le recensement suivant vers le début de l'été : date estimée.",
+      "quoi": "Niveau de diplôme (population non scolarisée de 15 ans ou plus) et part des actifs occupés à temps partiel, recensement 2024, par département : date de parution et valeurs.",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/formation-insee.md",
+        "modules/comprendre-les-chiffres/contenu/temps-partiel-insee.md"
+      ],
+      "sources": [
+        {
+          "nom": "Insee, Dossier complet",
+          "url": "https://www.insee.fr/fr/statistiques/2011101"
+        }
+      ],
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Cartes « Niveau de formation » (formation-insee.md) : valeurs et année du recensement",
+          "Carte « Temps partiel » (temps-partiel-insee.md) : valeurs et année du recensement",
+          "Portrait du territoire : les phrases qui citent ces chiffres"
+        ],
+        "nouveaute": "Inutile pour une mise à jour annuelle courante"
+      },
+      "faite": null,
+      "creee_le": "2026-12-11"
     }
   ]
 }

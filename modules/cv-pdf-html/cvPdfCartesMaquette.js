@@ -1115,7 +1115,7 @@ function _htmlSecExperiencesMiseEnPage() {
     '</div>' +
     '<div class="boite"><h4>Exp&eacute;riences &agrave; afficher</h4>' +
     radio('mepExpTout', 'data-mep-exp-tout', 'toutes', etat.tout, 'Toutes les exp&eacute;riences', 'Affiche l\'ensemble de votre parcours.') +
-    radio('mepExpTout', 'data-mep-exp-tout', 'pertinentes', etat.tout, 'Les plus pertinentes', 'Met en avant celles en lien avec votre projet.') +
+    radio('mepExpTout', 'data-mep-exp-tout', 'pertinentes', etat.tout, 'Les plus utiles', 'Met en avant celles en lien avec votre projet.') +
     '</div>' +
     '<div class="boite"><h4>Niveau de d&eacute;tail</h4>' +
     radio('mepNiveauDetail', 'data-mep-niveau-detail', 'auto', niveauDetail, 'Automatique', 'Complet, raccourci seulement si le CV d&eacute;borde.') +
@@ -1171,7 +1171,7 @@ function _htmlSecExperiencesMiseEnPage() {
     '<option value="recent"' + (ordreSelect === 'recent' ? ' selected' : '') + '>Du plus r&eacute;cent au plus ancien</option>' +
     '<option value="ancien"' + (ordreSelect === 'ancien' ? ' selected' : '') + '>Du plus ancien au plus r&eacute;cent</option>' +
     '<option value="mien"' + (ordreSelect === 'mien' ? ' selected' : '') + '>Mon ordre</option>' +
-    '<option value="pertinent"' + (ordreSelect === 'pertinent' ? ' selected' : '') + '>Du plus pertinent</option>' +
+    '<option value="pertinent"' + (ordreSelect === 'pertinent' ? ' selected' : '') + '>Le plus utile d’abord</option>' +
     (ordreSelect === 'autre' ? '<option value="autre" selected>Autre ordre (choix pr&eacute;c&eacute;dent)</option>' : '') +
     '</select>' + (ordreSelect === 'mien' ? _mepBoutonRangerGrandApercu() : '') + '</div>' +
     '<div class="inline"><label>Missions par exp&eacute;rience</label><div class="pas" data-mep-missions-max="' + maxMissionsExp + '" title="' + (niveauDetail === 'resume' ? 'Niveau &laquo; R&eacute;sum&eacute; &raquo; : une mission par exp&eacute;rience (le + permet d&rsquo;en afficher davantage)' :(niveauDetail === 'auto' ? 'Nombre maximum de missions : r&eacute;duit seulement si le CV d&eacute;borde' : 'Jusqu&rsquo;&agrave; ' + maxMissionsExp + ' (le maximum propos&eacute; par vos exp&eacute;riences)')) + '">' +
@@ -1282,7 +1282,7 @@ function _htmlSecFormationsMiseEnPage() {
   var blocFormationsAAfficher = formationsListe.length ? (
     '<div class="boite"><h4>Formations &agrave; afficher</h4>' +
     '<label class="rad"><input type="radio" name="mepFormationsTout" data-mep-formations-tout="toutes"' + (toutesForm ? ' checked' : '') + '> <span class="mot-final">Toutes  ' + _mepAideBtn('Affiche tout votre parcours de formation.') + '</span></label>' +
-    '<label class="rad"><input type="radio" name="mepFormationsTout" data-mep-formations-tout="pertinentes"' + (!toutesForm ? ' checked' : '') + '> <span class="mot-final">Les plus pertinentes  ' + _mepAideBtn('Met en avant celles en lien avec votre projet.') + '</span></label>' +
+    '<label class="rad"><input type="radio" name="mepFormationsTout" data-mep-formations-tout="pertinentes"' + (!toutesForm ? ' checked' : '') + '> <span class="mot-final">Les plus utiles  ' + _mepAideBtn('Met en avant celles en lien avec votre projet.') + '</span></label>' +
     '</div>'
   ) : '';
   var styleMissionsForm = (dossier.reglagesMiseEnPageCV || {}).styleFormations === 'condense' ? 'condense' : 'epure';
@@ -1320,7 +1320,7 @@ function _htmlSecFormationsMiseEnPage() {
     '<div class="ligne-plus"><div class="inline"><label for="mepSelOrdreForm">Ordre</label><select id="mepSelOrdreForm" data-mep-ordreform-select>' +
     '<option value="date-desc"' + (critereForm === 'date-desc' ? ' selected' : '') + '>Du plus r&eacute;cent au plus ancien</option>' +
     '<option value="date-asc"' + (critereForm === 'date-asc' ? ' selected' : '') + '>Du plus ancien au plus r&eacute;cent</option>' +
-    '<option value="pertinence"' + (critereForm === 'pertinence' ? ' selected' : '') + '>Du plus pertinent</option>' +
+    '<option value="pertinence"' + (critereForm === 'pertinence' ? ' selected' : '') + '>Le plus utile d’abord</option>' +
     '<option value="mien"' + (critereForm === 'mien' ? ' selected' : '') + '>Mon ordre (fait dans le grand aper&ccedil;u)</option>' +
     '</select>' + (critereForm === 'mien' ? _mepBoutonRangerGrandApercu() : '') + '</div></div>'
   ) : '';
@@ -1488,7 +1488,7 @@ function _htmlSecExperiencePersoMiseEnPage() {
     '<div class="quatre">' + htmlModeAffichage +
     '<div class="boite"><h4>Exp&eacute;riences &agrave; afficher</h4>' +
     '<label class="rad"><input type="radio" name="mepExpPersoTout" data-mep-expperso-tout="toutes"' + (toutes ? ' checked' : '') + '> <span class="mot-final">Toutes  ' + _mepAideBtn('Affiche tout votre savoir-faire personnel et vos engagements.') + '</span></label>' +
-    '<label class="rad"><input type="radio" name="mepExpPersoTout" data-mep-expperso-tout="pertinentes"' + (!toutes ? ' checked' : '') + '> <span class="mot-final">Les plus pertinentes  ' + _mepAideBtn('Met en avant celles en lien avec votre projet.') + '</span></label>' +
+    '<label class="rad"><input type="radio" name="mepExpPersoTout" data-mep-expperso-tout="pertinentes"' + (!toutes ? ' checked' : '') + '> <span class="mot-final">Les plus utiles  ' + _mepAideBtn('Met en avant celles en lien avec votre projet.') + '</span></label>' +
     '</div>' + rappelSources + '</div>' +
     _mepHtmlDatesRubrique('perso', !modeCiter) +
     detailPerso + boutonEditerPerso +
@@ -1501,7 +1501,7 @@ function _htmlSecExperiencePersoMiseEnPage() {
       ? '<div class="ligne-plus"><div class="inline"><label for="mepSelOrdrePerso">Ordre</label><select id="mepSelOrdrePerso" data-mep-ordreperso-select>' +
         '<option value="date-desc"' + (etat.ordre === 'date-desc' ? ' selected' : '') + '>Du plus r&eacute;cent au plus ancien</option>' +
         '<option value="date-asc"' + (etat.ordre === 'date-asc' ? ' selected' : '') + '>Du plus ancien au plus r&eacute;cent</option>' +
-        '<option value="pertinence"' + ((etat.ordre !== 'date-desc' && etat.ordre !== 'date-asc' && etat.ordre !== 'mien') ? ' selected' : '') + '>Du plus pertinent</option>' +
+        '<option value="pertinence"' + ((etat.ordre !== 'date-desc' && etat.ordre !== 'date-asc' && etat.ordre !== 'mien') ? ' selected' : '') + '>Le plus utile d’abord</option>' +
         '<option value="mien"' + (etat.ordre === 'mien' ? ' selected' : '') + '>Mon ordre (fait dans le grand aper&ccedil;u, en mode &laquo;&nbsp;D&eacute;velopper&nbsp;&raquo;)</option>' +
         '</select>' + (etat.ordre === 'mien' ? _mepBoutonRangerGrandApercu() : '') + '</div></div>'
       : '') +
@@ -2180,7 +2180,7 @@ function _mepMajInfoAutoMq(pages) {
   var texte = '';
   // Messages de la maquette (rendreUnique) : seulement des FAITS mesures (nombre de missions raccourcies, nombre de pages).
   if (niveau === 'auto' && raccourcies) {
-    if (pages < 2) { texte = 'Pour tout faire tenir sur une page, les missions des exp\u00e9riences les moins pertinentes ont \u00e9t\u00e9 raccourcies : aucune exp\u00e9rience n\u2019est retir\u00e9e.'; }
+    if (pages < 2) { texte = 'Pour tout faire tenir sur une page, les missions des exp\u00e9riences les moins utiles pour ce poste ont \u00e9t\u00e9 raccourcies : aucune exp\u00e9rience n\u2019est retir\u00e9e.'; }
     else if (nbFixes) { texte = 'Le CV d\u00e9passe une page : vous avez fix\u00e9 le nombre de missions de certaines exp\u00e9riences, elles ne sont pas raccourcies.'; }
     else if (complet) { texte = 'Votre CV est complet : format A4, sur plusieurs pages.'; }
     else { texte = 'M\u00eame avec une mission par exp\u00e9rience, le CV d\u00e9passe une page : choisissez 2 colonnes ou r\u00e9duisez le nombre d\u2019exp\u00e9riences.'; }

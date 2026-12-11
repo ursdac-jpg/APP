@@ -1007,7 +1007,7 @@ function ouvrirComparerPistes() {
       '<summary><span class="preparer-num">2</span><span class="preparer-titre">Où en êtes-vous en ce moment ?</span>' +
       '<span class="preparer-oblig">obligatoire</span>' + ecran0PiluleSituation() + '</summary>' +
       '<div class="bloc-depli-corps">' +
-      '<p class="preparer-detail" style="margin-top:0;">Sert à choisir les questions et les dispositifs pertinents (par ex. ARE ou RSA, Mission Locale ou France Travail). Ne sert jamais à noter ni à classer.</p>' +
+      '<p class="preparer-detail" style="margin-top:0;">Sert à choisir les questions et les dispositifs qui vous concernent (par ex. ARE ou RSA, Mission Locale ou France Travail). Ne sert jamais à noter ni à classer.</p>' +
       '<div class="preparer-jetons">' +
       COMPARER_SITUATIONS.map(function (o) {
         return '<button type="button" class="preparer-jeton' + (etat.situation === o.id ? ' preparer-jeton-actif' : '') +

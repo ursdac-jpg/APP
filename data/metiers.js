@@ -6029,7 +6029,7 @@ function _reprendreCvPastilleVoie(id) { return '<span class="carte-voie-num">Che
 // l'en-tête des pages de travail (maquette validée par Denis le 25/10/2026).
 var PARCOURS_RAPIDES = [
   { id: 'lettre', num: 1, icone: 'bi-envelope', titre: 'Ma lettre de motivation rapide', mode: 'Version rapide.', phrase: 'L’assistant vous propose deux lettres de motivation, vous choisissez : le papier tout de suite.' },
-  { id: 'entretien', num: 2, icone: 'bi-mic', titre: 'Ma fiche de préparation à l’entretien', mode: 'Version rapide.', phrase: 'Une fiche de synthèse : votre présentation, les questions probables, un cas pratique, les questions à poser.' }
+  { id: 'entretien', num: 2, icone: 'bi-mic', titre: 'Ma fiche de préparation à l’entretien', mode: 'Version rapide.', phrase: 'Une fiche résumé : votre présentation, les questions probables, un cas pratique, les questions à poser.' }
 ];
 function _parcoursRapideDef(id) { return PARCOURS_RAPIDES.filter(function (p) { return p.id === id; })[0]; }
 function _pastilleParcoursRapide(id) { return '<span class="carte-voie-num">Chemin ' + _parcoursRapideDef(id).num + '</span>'; }

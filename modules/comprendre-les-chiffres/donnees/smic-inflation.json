@@ -1,6 +1,6 @@
 {
-  "_lisez_moi": "SOURCE UNIQUE des valeurs du Smic et de l'inflation (consigne 117 de Denis, 05/11/2026). Aucun autre fichier ne doit recopier un montant du Smic sans qu'il figure ici (test tests/smicSource.test.js). Valeurs relevées sur des pages officielles ouvertes le 2026-11-05 (inflation) et le 2026-11-30 (Smic du 1er décembre 2026). À revérifier : le Smic à chaque revalorisation (1er janvier, ou en cours d'année quand les prix montent d'au moins 2 %), l'inflation à chaque publication mensuelle de l'INSEE. « premier_janvier » garde le Smic du 1er janvier de l'année : le cumul emploi-retraite et la RGDU s'y réfèrent même après une hausse en cours d'année (30/11/2026).",
-  "verifie_le": "2026-11-30",
+  "_lisez_moi": "SOURCE UNIQUE des valeurs du Smic et de l'inflation (consigne 117 de Denis, 05/11/2026). Aucun autre fichier ne doit recopier un montant du Smic sans qu'il figure ici (test tests/smicSource.test.js). Valeurs relevées sur des pages officielles ouvertes le 2026-11-05 (inflation) et le 2026-11-30 (Smic du 1er décembre 2026), Smic relu et inflation définitive de novembre relevée le 2026-12-11. À revérifier : le Smic à chaque revalorisation (1er janvier, ou en cours d'année quand les prix montent d'au moins 2 %), l'inflation à chaque publication mensuelle de l'INSEE. « premier_janvier » garde le Smic du 1er janvier de l'année : le cumul emploi-retraite et la RGDU s'y réfèrent même après une hausse en cours d'année (30/11/2026).",
+  "verifie_le": "2026-12-11",
   "smic": {
     "en_vigueur": {
       "effet": "2026-12-01",
@@ -45,18 +45,18 @@
     "indice": "Indice des prix à la consommation (IPC), ensemble des ménages, France",
     "dernier": {
       "mois": "2026-11",
-      "sur_un_an": 2.9,
+      "sur_un_an": 2.8,
       "sur_un_mois": -0.7,
-      "provisoire": true,
-      "publie_le": "2026-11-27",
-      "energie": 19.2,
+      "provisoire": false,
+      "publie_le": "2026-12-11",
+      "energie": 18.6,
       "alimentation": 1.3,
       "services": 2.3,
-      "produits_frais": 9.4,
+      "produits_frais": 9.5,
       "autre_alimentation": 0.2,
       "produits_manufactures": -0.2,
       "tabac": 3.2,
-      "harmonise_sur_un_an": 3.2
+      "harmonise_sur_un_an": 3.1
     },
     "precedent": {
       "mois": "2026-10",
@@ -83,56 +83,56 @@
       "tabac": 4.1
     },
     "serie_sur_un_an": {
-      "_note": "Hausse des prix sur un an de l'ensemble des prix, mois par mois, un chiffre par mois à partir de « debut ». Relevée le 2026-11-10 dans l'onglet Tableau de la page Insee Informations rapides n° 266, puis confirmée le 2026-11-17 par les résultats définitifs d'octobre (Informations rapides n° 271, publiée le 2026-11-13), puis complétée le 2026-11-27 par l'estimation provisoire de novembre (Informations rapides n° 295, publiée le 2026-11-27, page relue ce jour-là ; série identique à celle déjà relevée) : le dernier mois est provisoire (indice des prix à la consommation, ensemble des ménages, France). Chaque mois : ajouter le nouveau chiffre à la fin et mettre à jour « dernier » et « precedent ».",
+      "_note": "Hausse des prix sur un an de l'ensemble des prix, mois par mois, un chiffre par mois à partir de « debut ». Relevée le 2026-11-10 dans l'onglet Tableau de la page Insee Informations rapides n° 266, puis confirmée le 2026-11-17 par les résultats définitifs d'octobre (Informations rapides n° 271, publiée le 2026-11-13), puis complétée le 2026-11-27 par l'estimation provisoire de novembre (Informations rapides n° 295, publiée le 2026-11-27, page relue ce jour-là ; série identique à celle déjà relevée) : le dernier mois est celui de « dernier » (indice des prix à la consommation, ensemble des ménages, France). Le 2026-12-11, le chiffre de novembre est devenu définitif (2,8 % au lieu de 2,9 %, Informations rapides n° 297). Chaque mois : ajouter le nouveau chiffre à la fin et mettre à jour « dernier » et « precedent ».",
       "debut": "2017-01",
-      "valeurs": [1.3, 1.2, 1.1, 1.2, 0.8, 0.7, 0.7, 0.9, 1.0, 1.1, 1.2, 1.2, 1.3, 1.2, 1.6, 1.6, 2.0, 2.0, 2.3, 2.3, 2.2, 2.2, 1.9, 1.6, 1.2, 1.3, 1.1, 1.3, 0.9, 1.2, 1.1, 1.0, 0.9, 0.8, 1.0, 1.4, 1.5, 1.4, 0.7, 0.3, 0.4, 0.2, 0.8, 0.2, 0.0, 0.1, 0.2, 0.0, 0.6, 0.6, 1.1, 1.2, 1.4, 1.5, 1.1, 1.9, 2.2, 2.6, 2.8, 2.8, 2.9, 3.6, 4.5, 4.8, 5.2, 5.8, 6.1, 5.9, 5.5, 6.2, 6.1, 5.8, 6.0, 6.3, 5.7, 5.9, 5.1, 4.5, 4.3, 4.9, 4.9, 4.0, 3.5, 3.7, 3.1, 3.0, 2.3, 2.2, 2.3, 2.2, 2.3, 1.8, 1.1, 1.2, 1.3, 1.3, 1.6, 0.8, 0.8, 0.8, 0.7, 1.0, 1.0, 0.9, 1.2, 0.9, 0.9, 0.8, 0.3, 0.9, 1.7, 2.2, 2.4, 1.8, 2.1, 2.4, 3.1, 3.4, 2.9]
+      "valeurs": [1.3, 1.2, 1.1, 1.2, 0.8, 0.7, 0.7, 0.9, 1.0, 1.1, 1.2, 1.2, 1.3, 1.2, 1.6, 1.6, 2.0, 2.0, 2.3, 2.3, 2.2, 2.2, 1.9, 1.6, 1.2, 1.3, 1.1, 1.3, 0.9, 1.2, 1.1, 1.0, 0.9, 0.8, 1.0, 1.4, 1.5, 1.4, 0.7, 0.3, 0.4, 0.2, 0.8, 0.2, 0.0, 0.1, 0.2, 0.0, 0.6, 0.6, 1.1, 1.2, 1.4, 1.5, 1.1, 1.9, 2.2, 2.6, 2.8, 2.8, 2.9, 3.6, 4.5, 4.8, 5.2, 5.8, 6.1, 5.9, 5.5, 6.2, 6.1, 5.8, 6.0, 6.3, 5.7, 5.9, 5.1, 4.5, 4.3, 4.9, 4.9, 4.0, 3.5, 3.7, 3.1, 3.0, 2.3, 2.2, 2.3, 2.2, 2.3, 1.8, 1.1, 1.2, 1.3, 1.3, 1.6, 0.8, 0.8, 0.8, 0.7, 1.0, 1.0, 0.9, 1.2, 0.9, 0.9, 0.8, 0.3, 0.9, 1.7, 2.2, 2.4, 1.8, 2.1, 2.4, 3.1, 3.4, 2.8]
     },
     "detail": {
       "_note": "Détail des prix sur un an (consigne 733). Relevé dans le texte des résultats DÉFINITIFS de l'Insee, section « énergie » et « alimentation » ; ne suivre que les lignes citées chaque mois. « mois » est celui de la publication lue, qui peut avoir un mois de retard sur « dernier ».",
-      "mois": "2026-10",
-      "publie_le": "2026-11-13",
+      "mois": "2026-11",
+      "publie_le": "2026-12-11",
       "source": {
-        "nom": "Insee, Informations rapides n° 271 : prix à la consommation, octobre 2026 (résultats définitifs)",
-        "url": "https://www.insee.fr/fr/statistiques/9131332"
+        "nom": "Insee, Informations rapides n° 297 : prix à la consommation, novembre 2026 (résultats définitifs)",
+        "url": "https://www.insee.fr/fr/statistiques/9189458"
       },
       "energie": [
         {
           "nom": "Fioul pour se chauffer",
-          "sur_un_an": 69.9
-        },
-        {
-          "nom": "Gazole",
-          "sur_un_an": 46.7
-        },
-        {
-          "nom": "Essence",
-          "sur_un_an": 27.3
+          "sur_un_an": 52.6
         },
         {
           "nom": "Gaz",
-          "sur_un_an": 27.1
+          "sur_un_an": 31.4
+        },
+        {
+          "nom": "Gazole",
+          "sur_un_an": 28.3
+        },
+        {
+          "nom": "Essence",
+          "sur_un_an": 17.5
         },
         {
           "nom": "Électricité",
-          "sur_un_an": 2.7
+          "sur_un_an": 4.2
         }
       ],
       "alimentation": [
         {
           "nom": "Produits frais (fruits, légumes, poisson)",
-          "sur_un_an": 8.0
+          "sur_un_an": 9.5
         },
         {
           "nom": "Viande",
-          "sur_un_an": 1.7
+          "sur_un_an": 1.5
         },
         {
           "nom": "Sucre, chocolat, confiture",
-          "sur_un_an": 1.0
+          "sur_un_an": 0.8
         },
         {
           "nom": "Boissons sans alcool",
-          "sur_un_an": 0.6
+          "sur_un_an": 0.1
         },
         {
           "nom": "Lait, produits laitiers, œufs",
@@ -144,7 +144,7 @@
         },
         {
           "nom": "Huiles et graisses",
-          "sur_un_an": -1.2
+          "sur_un_an": -1.4
         }
       ]
     },
@@ -162,7 +162,7 @@
     "resultats_definitifs_prevus": "2026-12-11",
     "prochaine_publication": "2027-01-05",
     "sources": [
-      { "nom": "Insee, Informations rapides n° 295 : prix à la consommation, novembre 2026 (résultats provisoires publiés le 27 novembre 2026)", "url": "https://www.insee.fr/fr/statistiques/9161375" },
+      { "nom": "Insee, Informations rapides n° 297 : prix à la consommation, novembre 2026 (résultats définitifs publiés le 11 décembre 2026)", "url": "https://www.insee.fr/fr/statistiques/9189458" },
       { "nom": "Insee, « L'essentiel sur... l'inflation »", "url": "https://www.insee.fr/fr/statistiques/4268033" }
     ]
   }

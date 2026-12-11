@@ -128,13 +128,13 @@ test('trimestres par année : la carte longue durée garde la liste (téléphone
 test('inflation : le texte « Ce que cela veut dire » est calculé, sourcé chiffre par chiffre, et suit les données', () => {
   const h = M._comprendreLesChiffresInflationLecture(INFLATION);
   assert.ok(h.includes('Ce que cela veut dire, concrètement'));
-  assert.match(h, /102,90 €/);
-  assert.match(h, /Ce qui monte le plus vite :<\/b> l’énergie \(<span class="chiffre"[^>]*>19,2 %<\/span>\), les produits frais/);
+  assert.match(h, /102,80 €/);
+  assert.match(h, /Ce qui monte le plus vite :<\/b> l’énergie \(<span class="chiffre"[^>]*>18,6 %<\/span>\), les produits frais/);
   assert.match(h, /Ce qui monte le moins vite/);
   assert.match(h, /les produits manufacturés \(<span class="chiffre"[^>]*>-0,2 %<\/span>, les prix baissent\)/);
   assert.match(h, /Depuis octobre :<\/b> le rythme s’accélère pour l’alimentation \(dont les produits frais\) ; il ralentit pour l’énergie, les services et le tabac/);
   assert.match(h, /Sur un seul mois :<\/b> en novembre, les prix ont baissé de <span class="chiffre"[^>]*>0,7 %<\/span> \(octobre : <span class="chiffre"[^>]*>0,4 %/);
-  assert.match(h, /3,2 %/);
+  assert.match(h, /3,1 %/);
   assert.equal(sansSource(h), 0);
   assert.ok((h.match(/<span class="chiffre"/g) || []).length >= 9);
   assert.ok(!new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']').test(h));

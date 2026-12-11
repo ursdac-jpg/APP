@@ -1863,7 +1863,7 @@ function pageCandidaterNouvelle() {
   if (e.estLE) {
     corps1 += '<p class="mt-3 mb-2"><strong>' + (p === 'lettre' ? 'Comment voulez-vous écrire votre lettre ?' : 'Comment voulez-vous vous préparer ?') + '</strong></p>' +
       '<div class="grille-objectif grille-objectif--deux">' + _candCartesHtml('data-cand-maniere', [
-        ['rapide', 'bi-lightning-charge', 'Version rapide', p === 'lettre' ? 'Deux lettres proposées en une fois : le papier tout de suite.' : 'Une fiche de synthèse : votre présentation, les questions probables, les questions à poser.'],
+        ['rapide', 'bi-lightning-charge', 'Version rapide', p === 'lettre' ? 'Deux lettres proposées en une fois : le papier tout de suite.' : 'Une fiche résumé : votre présentation, les questions probables, les questions à poser.'],
         ['assistant', 'bi-chat-dots', 'Avec l’assistant', p === 'lettre' ? 'Vous échangez avec l’assistant : vous choisissez le ton et les points forts. Plus complet, plus long.' : 'Vous vous entraînez en échangeant : questions plus pointues, conseils pour vous présenter. Plus long.']
       ], rg.maniere) + '</div>';
   }
@@ -20238,7 +20238,7 @@ function _mepLibelleDe() {
   // porte le libelle de la maquette (« Style rapide (aléatoire) »). Word garde
   // « Style au hasard » (hors perimetre de ce chantier).
   if (allure === 'defaut' && _cvEcranUniqueMiseEnPage()) {
-    return { titre: 'Style rapide<span class="nom-large"> (aléatoire)</span>', sous: 'Un style complet en un clic.' };
+    return { titre: 'Au hasard', sous: 'Un CV complet en un clic.' };
   }
   if (allure === 'defaut' || !_cvEcranUniqueMiseEnPage()) {
     return { titre: 'Style au hasard', sous: 'Une mise en page complète, palette sûre.' };
@@ -21696,7 +21696,7 @@ function _htmlGalerieModelesMiseEnPage(allure, partie) {
   if (allure === 'defaut') {
     if (partie !== 'legende') { return ''; }   // pas de vignettes en Standard ; les formes se choisissent dans la barre d'onglets de l'apercu
     return partie === 'legende'
-      ? '<div class="desc-allure"><b>Standard</b> &middot; la base libre. Le bouton &laquo;&nbsp;Style rapide&nbsp;&raquo; compose pour vous une ambiance au hasard (couleurs, titres, comp&eacute;tences, coins, ic&ocirc;nes&hellip;) et respecte le nombre de colonnes que vous avez choisi. Votre contenu ne change jamais.</div>'
+      ? '<div class="desc-allure"><b>Standard</b> &middot; la base libre. Le bouton &laquo;&nbsp;Au hasard&nbsp;&raquo; compose pour vous une ambiance au hasard (couleurs, titres, comp&eacute;tences, coins, ic&ocirc;nes&hellip;) et respecte le nombre de colonnes que vous avez choisi. Votre contenu ne change jamais.</div>'
       : '';
   }
   _assurerReglagesMiseEnPageCV();
@@ -23509,7 +23509,7 @@ function _htmlSecRegSupplementairesMiseEnPage() {
     '<div><h3>R&eacute;glages suppl&eacute;mentaires <span class="sous" style="font-weight:400;margin-left:0.5rem">Autres options de mise en forme</span></h3></div><span class="chev">&#8964;</span></summary>' +
     '<div class="carte-corps">' +
     (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('rubriques') : '') +
-    '<p class="sous-aide" style="margin:0 0 0.5rem;">Ces r&eacute;glages n\'ont pas de place dans les cartes ci-dessus. Chaque partie porte le nom de sa carte ; &laquo;&nbsp;Style rapide&nbsp;&raquo; ne les touche jamais.</p>' +
+    '<p class="sous-aide" style="margin:0 0 0.5rem;">Ces r&eacute;glages n\'ont pas de place dans les cartes ci-dessus. Chaque partie porte le nom de sa carte ; &laquo;&nbsp;Au hasard&nbsp;&raquo; ne les touche jamais.</p>' +
     _htmlStyleSectionsMiseEnPage() + htmlSections +
     '</div></details>';
 }
@@ -23562,7 +23562,7 @@ function _htmlSimpleHaut() {
     '<div class="ms-titre"><h3>Choisissez un mod&egrave;le</h3>' +
     '<button type="button" class="ms-aide-rond" id="msAide" title="Que font ces boutons ?" aria-label="Que font ces boutons ?" aria-expanded="false" aria-controls="msBulle"><span aria-hidden="true">&#128161;</span></button>' +
     '<div class="ms-bulle" id="msBulle" role="region" aria-label="Que font ces boutons ?" hidden><ul>' +
-    '<li><span aria-hidden="true">&#127922;</span> Style rapide : un style complet au hasard.</li>' +
+    '<li><span aria-hidden="true">&#127922;</span> Au hasard : un modèle complet, choisi pour vous.</li>' +
     '<li><span aria-hidden="true">&#128240;</span> Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace.</li>' +
     '<li><span aria-hidden="true">&#8617;&#65039;</span> Retour : revient en arri&egrave;re.</li>' +
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.aucune + '</span> Aucune forme : le CV reste sans forme g&eacute;om&eacute;trique.</li>' +
@@ -23573,7 +23573,7 @@ function _htmlSimpleHaut() {
     // Mode d'emploi repliable (retour de Denis, 09/12/2026) : trois lignes de texte en moins sur telephone, lisible d'un toucher.
     '<details class="ms-info ms-intro" id="msIntro"' + (_msIntroOuvert ? ' open' : '') + '><summary><span aria-hidden="true">&#127922;</span> Comment &ccedil;a marche ?</summary><p>Toutes vos informations sont d&eacute;j&agrave; sur le CV. Choisissez un mod&egrave;le, ou touchez le d&eacute; pour en essayer un au hasard.</p></details>' +
     '<div class="ms-duo">' +
-    '<button type="button" class="ms-gros" id="msDe" title="Style rapide : un style complet au hasard" aria-label="Style rapide : un style complet au hasard"><span aria-hidden="true">&#127922;</span></button>' +
+    '<button type="button" class="ms-gros" id="msDe" title="Au hasard : un modèle complet, choisi pour vous" aria-label="Au hasard : un modèle complet, choisi pour vous"><span aria-hidden="true">&#127922;</span></button>' +
     '<button type="button" class="ms-gros" id="msMep" title="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace" aria-label="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace"><span aria-hidden="true">&#128240;</span></button>' +
     '<button type="button" class="ms-petit" id="msRetour" title="Revenir en arri&egrave;re" aria-label="Revenir en arri&egrave;re"' + (peutAnnuler ? '' : ' disabled') + '><span aria-hidden="true">&#8617;&#65039;</span></button>' +
     '</div>' +
@@ -23777,7 +23777,7 @@ function construireMiseEnPageCV(docActif) {
       '<div class="encart"><b>Pour changer l\'allure</b> : choisissez Sobre, Standard ou Cr&eacute;atif, puis un mod&egrave;le.</div>' +
       '<div class="encart"><b>Pour choisir ce qui appara&icirc;t</b> : &laquo; Exp&eacute;riences &raquo; (lesquelles, combien de missions, lesquelles des missions), &laquo; Comp&eacute;tences &raquo; (lesquelles montrer), &laquo; Autres rubriques &raquo; (certifications, langues, logiciels&hellip;).</div>' +
       '<div class="encart"><b>Pour corriger un d&eacute;tail</b> : &laquo; Aper&ccedil;u en plein &eacute;cran &raquo; permet de d&eacute;placer une exp&eacute;rience, retirer une comp&eacute;tence, changer la taille d\'une rubrique.</div>' +
-      '<div class="encart"><b>Pour aller vite</b> : &laquo; Style rapide &raquo;, &laquo; Mise en page &raquo; et &laquo; Choisir une ambiance &raquo; r&egrave;glent le CV en un clic, sans jamais changer votre texte. Chacun peut s&rsquo;annuler d&rsquo;un clic.</div>' +
+      '<div class="encart"><b>Pour aller vite</b> : &laquo; Au hasard &raquo;, &laquo; Mise en page &raquo; et &laquo; Choisir une ambiance &raquo; r&egrave;glent le CV en un clic, sans jamais changer votre texte. Chacun peut s&rsquo;annuler d&rsquo;un clic.</div>' +
       '<div class="encart"><b>Pour tout annuler</b> : &laquo; Revenir au mod&egrave;le de d&eacute;part &raquo;.</div>' +
       '</div></div>'
     : '';
@@ -24096,7 +24096,7 @@ function _wireCarteSimpleMiseEnPage() {
       }
       _assurerReglagesMiseEnPageCV();
       dossier.reglagesMiseEnPageCV.colonnes = val;
-      dossier.reglagesMiseEnPageCV._colonnesChoisies = true;   // choix explicite de la personne : le tirage « Style rapide » ne change plus ce nombre (2026-10-08)
+      dossier.reglagesMiseEnPageCV._colonnesChoisies = true;   // choix explicite de la personne : le tirage « Au hasard » ne change plus ce nombre (2026-10-08)
       setTimeout(rerendre, 30);
     });
   });
@@ -26387,7 +26387,7 @@ function _wireCarteSimpleMiseEnPage() {
       } catch (e) { /* iframe pas prete */ }
       _assurerReglagesMiseEnPageCV();
       dossier.reglagesMiseEnPageCV.colonnes = val;
-      dossier.reglagesMiseEnPageCV._colonnesChoisies = true;   // choix explicite de la personne : le tirage « Style rapide » ne change plus ce nombre (2026-10-08)
+      dossier.reglagesMiseEnPageCV._colonnesChoisies = true;   // choix explicite de la personne : le tirage « Au hasard » ne change plus ce nombre (2026-10-08)
       // TACHE (Denis, 2026-09-25, tranche 2) : la personne change le nombre de colonnes a la main.
       // Modele « 2 colonnes seulement » actif et retour a 1 colonne : on passe au premier modele qui
       // fonctionne en 1 colonne, et un message le dit (comportement de la maquette).
@@ -30553,7 +30553,7 @@ function bilanOuvrirApercuFicheSynthese(diagnostic) {
       '<button type="button" id="btnImprimerFicheSynthese" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;background:#0d6efd;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#128424; Imprimer</button>' +
       '<button type="button" id="btnFermerFicheSynthese" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;background:#374151;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#10005; Fermer</button>' +
       '</div>' +
-      '<iframe id="iframeFicheSynthese" title="Aperçu avant impression - synthèse du bilan" style="flex:1;width:100%;border:none;background:#FFFFFF;"></iframe>';
+      '<iframe id="iframeFicheSynthese" title="Aperçu avant impression - fiche résumé du bilan" style="flex:1;width:100%;border:none;background:#FFFFFF;"></iframe>';
     document.body.appendChild(panneau);
     document.getElementById('btnFermerFicheSynthese').addEventListener('click', function () { panneau.remove(); });
     document.getElementById('btnImprimerFicheSynthese').addEventListener('click', function () {
@@ -31042,7 +31042,7 @@ function htmlBilanRapport(diagnostic) {
   // visible). Contour bleu (btn-outline-primary), taille normale. Reste une
   // action secondaire, jamais la plus importante.
   var htmlFicheSynthese = '<div class="cv-section" style="margin-bottom:1rem;text-align:center;">' +
-    '<button type="button" class="btn btn-outline-primary" id="btnBilanFicheSynthese">&#128424;&#65039; Imprimer une fiche de synthèse</button>' +
+    '<button type="button" class="btn btn-outline-primary" id="btnBilanFicheSynthese">&#128424;&#65039; Imprimer une fiche résumé</button>' +
     '<p class="small text-muted mb-0 mt-1">Un document à relire au calme, ou à emmener à un rendez-vous d’accompagnement.</p>' +
     '</div>';
 
@@ -42619,7 +42619,7 @@ function _htmlEtMaintenantCV() {
     '<button type="button" id="btnSuggererLettre" class="btn btn-primary btn-sm">&#9993; Ma lettre de motivation rapide</button>' +
     '<button type="button" id="btnSuggererEntretien" class="btn btn-primary btn-sm">&#127908; Ma fiche de préparation à l’entretien</button>' +
     '</div>' +
-    '<p class="small mt-2 mb-0">La fiche d’entretien est une synthèse faite en une fois (présentation, questions probables, questions à poser). Pour vous entraîner en échangeant avec l’assistant, choisissez « M’entraîner à l’entretien », dans « Me préparer à candidater ».</p>' +
+    '<p class="small mt-2 mb-0">La fiche d’entretien est un résumé fait en une fois (présentation, questions probables, questions à poser). Pour vous entraîner en échangeant avec l’assistant, choisissez « M’entraîner à l’entretien », dans « Me préparer à candidater ».</p>' +
     '</div>';
 }
 // Parcours rapides (« Lettre et entretien en version rapide », « Reprendre mon CV ») : plus de renvoi entre la lettre et l'entretien (retour de Denis, 25/10/2026). « Créer un nouveau CV » les garde.
@@ -43912,7 +43912,7 @@ var AIDE_PAGES = {
       texte: 'Tous les réglages détaillés. « Revenir au choix simple » vous ramène ici.' },
     // TACHE (chantier aide a jour, 2026-10-15) : boutons de l'editeur de mise en page absents de l'aide (Style rapide,
     // Mise en page, ambiances, retour au modele, Valider). Textes relus contre l'ecran et les infobulles reelles.
-    { selecteur: '.mep-mq:not(.mep-simple) #btnMepDe', icone: '<i class="bi bi-dice-5"></i>', titre: 'Style rapide',
+    { selecteur: '.mep-mq:not(.mep-simple) #btnMepDe', icone: '<i class="bi bi-dice-5"></i>', titre: 'Au hasard',
       texte: 'Un clic compose pour vous un style complet au hasard : couleurs, titres, coins, icônes. Votre texte ne change jamais. Le style ne vous plaît pas ? Cliquez sur la flèche ↺ juste à côté pour revenir au tirage précédent.' },
     { selecteur: '.mep-mq:not(.mep-simple) #btnMepMiseEnPage', icone: '<i class="bi bi-newspaper"></i>', titre: 'Mise en page',
       texte: 'Un clic ajuste la taille du texte et les espaces pour que le CV tienne sur une page, ou remplisse la page s’il reste de la place. Aucune information n’est retirée ni ajoutée. La flèche ↺ revient à avant.' },

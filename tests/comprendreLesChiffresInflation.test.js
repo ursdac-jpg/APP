@@ -64,7 +64,7 @@ test('carte : tous les postes, flèches rouge et verte avec leur mot, sous-poste
   assert.equal((h.split('id="inflation-detail"')[0].match(/<tr( class="sous")?><td class="nom">/g) || []).length, 8, 'huit lignes');
   assert.equal((h.match(/<tr class="sous">/g) || []).length, 2, 'deux sous-postes');
   assert.ok(h.includes('comprendre-les-chiffres-sens-fl--hausse') && h.includes('comprendre-les-chiffres-sens-fl--baisse') && h.includes('comprendre-les-chiffres-sens-fl--stable'));
-  assert.ok(h.includes('comprendre-les-chiffres-sens--baisse'), 'pastille du chiffre principal : le rythme ralentit (2,9 % après 3,4 %)');
+  assert.ok(h.includes('comprendre-les-chiffres-sens--baisse'), 'pastille du chiffre principal : le rythme ralentit (2,8 % après 3,4 %)');
   // le mot accompagne toujours la flèche
   (h.match(/<span class="comprendre-les-chiffres-sens-fl[^>]*>[^<]*<\/span>/g) || []).forEach((t) => assert.match(t, /en hausse|en baisse|stable/));
   // chaque chiffre porte sa source ; aucun tiret long
@@ -73,7 +73,7 @@ test('carte : tous les postes, flèches rouge et verte avec leur mot, sous-poste
   assert.equal(chiffres.length, sources.length);
   assert.ok(!new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']').test(h));
   assert.ok(h.includes('Il y a un an (novembre 2025)'));
-  assert.ok(h.includes('9,4 %') && h.includes('-2,8 %'), 'produits frais : novembre 2026 et novembre 2025');
+  assert.ok(h.includes('9,5 %') && h.includes('-2,8 %'), 'produits frais : novembre 2026 et novembre 2025');
 });
 
 test('carte : le suivi dans le temps propose 12 mois, 5 ans et depuis janvier 2017, un graphique chacun', () => {
@@ -93,7 +93,7 @@ test('carte : une série qui ne finit pas au bon mois (ou trop courte) ne montre
   assert.ok(!M._comprendreLesChiffresRenduCarteInflation(court, ETAT).includes('inflation-graphe'));
   const sans = clone(D); delete sans.inflation.serie_sur_un_an;
   const h = M._comprendreLesChiffresRenduCarteInflation(sans, ETAT);
-  assert.ok(!h.includes('inflation-graphe') && h.includes('2,9 %'));
+  assert.ok(!h.includes('inflation-graphe') && h.includes('2,8 %'));
 });
 
 test('carte : sans « il y a un an » ni mois d\'avant par poste, la carte reste lisible', () => {
