@@ -27,7 +27,7 @@ var FM_TABLE_DIPLOMES = [
   [/boulang/i, ['D1102']],
   [/p[âa]tiss/i, ['D1104']],
   [/bouch|charcut/i, ['D1101', 'D1103']],
-  [/cuisin/i, ['G1602', 'G1606']],
+  [/cuisin/i, ['G1609', 'G1602', 'G1606']],
   [/restauration|service en salle|commercialisation et services/i, ['G1803', 'G1607', 'G1603']],
   [/coiffure/i, ['D1202']],
   [/esth[ée]tique|cosm[ée]tique/i, ['D1240', 'D1208']],

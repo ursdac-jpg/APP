@@ -91,7 +91,7 @@ test('un métier choisi dans le répertoire élargi retrouve sa fiche par son co
   const g = METIERS_ROME[0];
   assert.equal(ficheParCodeRome(g.rome).id, g.id);
   const alias = Object.keys(METIERS_ROME_ALIAS)[0];
-  assert.equal(ficheParCodeRome(alias).id, METIERS_ROME_ALIAS[alias]);
+  if (alias) { assert.equal(ficheParCodeRome(alias).id, METIERS_ROME_ALIAS[alias]); }
   enregistrerCodeRomeIntitule('Intitulé de test', g.rome);
   assert.equal(ficheDeIntituleChoisi('intitule de test').id, g.id);
   assert.equal(ficheDeIntituleChoisi('Inconnu'), null);

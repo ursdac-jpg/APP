@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : un métier écrit à sa façon</title>
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .mq-page { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  .mq-note { border: 2px dashed var(--border-strong); border-radius: 10px; padding: .6rem .8rem; color: var(--text-muted); font-size: .9rem; }
+  /* Proposé pour l'application : les noms proches, l'un sous l'autre, faciles à toucher sur téléphone. */
+  .cqm-noms { display: flex; flex-direction: column; align-items: stretch; gap: .4rem; margin-bottom: .5rem; }
+  .cqm-noms .btn { text-align: left; }
+</style>
+</head>
+<body>
+<div class="mq-page">
+  <h1 style="font-size:1.4rem;">Maquette : un métier écrit à sa façon</h1>
+  <p class="mq-note">Tout ce qui est en pointillés est seulement là pour la maquette. Le reste est ce qui serait dans l’application, avec les vrais métiers et les vraies tâches. Rien n’est encore changé dans l’application.</p>
+  <p class="mq-note">Le masculin, le féminin et les autres noms officiels de chaque métier sont reconnus (France Travail).</p>
+
+  <div class="mq-note mb-3">
+    <p class="mb-2"><strong>1. Sous le métier que vous visez.</strong> Écrivez un métier comme le ferait une personne, ou touchez un exemple.</p>
+    <div class="d-flex gap-2 mb-2"><input type="text" class="form-control" id="mqSaisie" aria-label="Un métier écrit librement" placeholder="Écrivez un métier"><button type="button" class="btn btn-primary" id="mqEssayer">Essayer</button></div>
+    <div class="d-flex flex-wrap gap-2" id="mqExemples"></div>
+  </div>
+  <div class="cv-section" id="mqUn"></div>
+
+  <div class="mq-note mb-3 mt-4"><strong>2. Dans « Un CV, plusieurs métiers ».</strong> La même rubrique sous chaque métier, fermée au départ pour que la page reste courte.</div>
+  <div id="mqColonnes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;align-items:start;"></div>
+
+  <p class="mq-note mt-4">La même rubrique serait posée aussi dans « Métiers recommandés pour vous », dans « Comparer mes pistes » et sous les champs où la personne écrit le métier visé (immersion, formation). Ce que la personne a écrit ne change jamais, et rien n’est ajouté au message envoyé à l’assistant.</p>
+</div>
+
+<script src="../data/metiersRome.js" charset="UTF-8"></script>
+<script src="../data/niveauxAccesVerifies.js" charset="UTF-8"></script>
+<script src="../data/conditionsRome.js" charset="UTF-8"></script>
+<script src="../data/descriptionsEcrites.js" charset="UTF-8"></script>
+<script src="../data/rapprochementCompetences.js" charset="UTF-8"></script>
+<script src="../data/metiers.js" charset="UTF-8"></script>
+<script src="../data/repertoireRome.js" charset="UTF-8"></script>
+<script src="../data/competencesRome.js" charset="UTF-8"></script>
+<script src="../modules/missions-competences/rechercheFiche.js" charset="UTF-8"></script>
+<!-- À ouvrir par le serveur local (les données sont trop lourdes pour tenir dans ce seul fichier). -->
+<script>var MQ_FEMININS = REPERTOIRE_ROME.metiers.filter(function (l) { return l[3]; }).map(function (l) { return [l[3], l[1]]; });</script>
+<script>
+(function () {
+  var NB_VISIBLES = 6, NB_TACHES = 10, NB_NOMS = 3, SEUIL = 0.6;
+  var choisis = {}, refuses = {}, ouverts = { un: true }, saisie = 'Hôtesse de caisse';
+  function e(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function taches(code) { return (COMPETENCES_ROME.parCode[code] || []).slice(0, NB_TACHES).map(function (i) { return COMPETENCES_ROME.phrases[i]; }); }
+
+  // Tous les noms officiels (masculin, féminin, autres appellations) et les noms de notre base.
+  var domaineDuCode = {};
+  REPERTOIRE_ROME.metiers.forEach(function (l) { domaineDuCode[l[1]] = l[2]; });
+  var TOUS = { domaines: REPERTOIRE_ROME.domaines, metiers: REPERTOIRE_ROME.metiers.concat(MQ_FEMININS.map(function (x) { return [x[0], x[1], domaineDuCode[x[1]]]; })) };
+  // Clé d'un nom : ses mots, accords mis à part (« Agente d’entretien » = « Agent d’entretien »).
+  function cle(nom) { return mcNormaliser(nom).split(' ').map(mcRacine).join(' '); }
+  var RECONNUS = {};
+  function ranger(nom, code) { var k = cle(nom); if (k && !RECONNUS[k] && taches(code).length) { RECONNUS[k] = code; } }
+  baseMetiers.forEach(function (m) { if (m.rome) { ranger(m.nom, m.rome); ranger(m.nom.split('/')[0].split('(')[0], m.rome); } });
+  TOUS.metiers.forEach(function (l) { ranger(l[0], l[1]); });
+  // Les noms à proposer : d'abord les métiers courants de notre base qui reprennent tous les mots, puis les noms officiels les plus proches.
+  // Mot très général : les métiers les plus courants, rangés à la main.
+  var COURANTS = { vendeur: ['D1106', 'D1214', 'D1212'] };
+  function proposer(nom) {
+    var mots = cle(nom).split(' ').filter(function (w) { return w.length > 2; }), vus = {}, r = [];
+    function ajouter(n, code) { if (r.length < NB_NOMS && !vus[code] && taches(code).length) { vus[code] = true; r.push({ nom: n, code: code }); } }
+    (COURANTS[cle(nom)] || []).forEach(function (code) { var m = baseMetiers.filter(function (x) { return x.rome === code; })[0]; if (m) { ajouter(m.nom, code); } });
+    if (mots.length) {
+      baseMetiers.filter(function (m) { var k = cle(m.nom).split(' '); return m.rome && mots.every(function (w) { return k.indexOf(w) !== -1; }); })
+        .sort(function (a, b) { return a.nom.length - b.nom.length; }).forEach(function (m) { ajouter(m.nom, m.rome); });
+    }
+    mcChercherFiche(nom, TOUS).fiches.filter(function (f) { return f.score >= SEUIL; }).forEach(function (f) { ajouter(f.nom, f.code); });
+    return r;
+  }
+
+  // La règle : nom reconnu = les tâches ; sinon des noms proches et la personne choisit ; rien de proche = rien.
+  function etatDe(nom) {
+    if (choisis[nom]) { return { type: 'choisi', code: choisis[nom].code, titre: choisis[nom].nom }; }
+    if (RECONNUS[cle(nom)]) { return { type: 'reconnu', code: RECONNUS[cle(nom)] }; }
+    var r = mcChercherFiche(nom, TOUS);   // formes dites (« femme de ménage », « nounou ») : intitulé identique
+    if (r.niveau === 'A' && r.fiches[0].score >= 0.999 && taches(r.fiches[0].code).length) { return { type: 'reconnu', code: r.fiches[0].code }; }
+    var noms = proposer(nom);
+    return noms.length ? { type: 'question', noms: noms } : { type: 'rien' };
+  }
+  function liste(code) {
+    var t = taches(code);
+    return '<p class="small text-muted mb-2">Des phrases simples pour trouver vos mots. Gardez seulement ce que vous avez vraiment fait.</p><ul>' +
+      t.map(function (x, i) { return '<li' + (i >= NB_VISIBLES ? ' class="cqm-suite" hidden' : '') + '>' + e(x) + '</li>'; }).join('') + '</ul>' +
+      (t.length > NB_VISIBLES ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-mq-autres="1" aria-expanded="false">Voir les autres tâches</button>' : '');
+  }
+  function rubrique(nom, cle) {
+    var s = etatDe(nom), corps;
+    if (s.type === 'rien') { return ''; }
+    if (s.type === 'question' && refuses[nom]) {
+      corps = '<p class="mb-2">D’accord. Aucune tâche n’est affichée. Votre métier reste écrit comme vous l’avez mis.</p>' +
+        '<button type="button" class="btn btn-sm btn-outline-secondary" data-mq-revoir="' + e(nom) + '">Revoir les noms proposés</button>';
+    } else if (s.type === 'question') {
+      corps = '<p class="mb-2"><strong>' + (s.noms.length > 1 ? 'Est-ce l’un de ces métiers ?' : 'Est-ce ce métier ?') + '</strong></p><div class="cqm-noms">' +
+        s.noms.map(function (m) { return '<button type="button" class="btn btn-outline-primary" data-mq-choisir="' + e(nom) + '" data-code="' + e(m.code) + '" data-nom="' + e(m.nom) + '">' + e(m.nom) + '</button>'; }).join('') +
+        '<button type="button" class="btn btn-outline-secondary" data-mq-aucun="' + e(nom) + '">' + (s.noms.length > 1 ? 'Aucun de ceux-là' : 'Non') + '</button></div>';
+    } else {
+      corps = (s.type === 'choisi' ? '<p class="small mb-2">Tâches du métier que vous avez choisi : <strong>' + e(s.titre) + '</strong> <button type="button" class="btn btn-sm btn-outline-secondary ms-1" data-mq-changer="' + e(nom) + '">Changer</button></p>' : '') + liste(s.code);
+    }
+    return '<details class="cqm-tache" data-cle="' + e(cle) + '"' + (ouverts[cle] ? ' open' : '') + '><summary class="btn btn-outline-primary cqm-titre"><span><i class="bi bi-hammer" aria-hidden="true"></i> Ce que fait ce métier</span>' +
+      '<i class="bi bi-chevron-down cqm-chevron" aria-hidden="true"></i></summary><div class="cqm-corps">' + corps + '</div></details>';
+  }
+
+  function dessinerUn() {
+    var s = etatDe(saisie);
+    document.getElementById('mqUn').innerHTML = '<p class="mb-1">Vous avez choisi de candidater pour le métier :</p><div class="metiers-chips"><span class="metier-resume-chip metier-resume-cible">' +
+      '<span class="metier-resume-suppr" aria-hidden="true">✕</span><span class="metier-resume-nom">&#127919; ' + e(saisie) + '</span></span></div>' + rubrique(saisie, 'un') +
+      (s.type === 'rien' ? '<p class="mq-note mt-2 mb-0">Pour la maquette : aucun nom assez proche, donc l’application n’affiche rien de plus.</p>' : '') +
+      (s.type === 'reconnu' ? '<p class="mq-note mt-2 mb-0">Pour la maquette : ce nom est reconnu, les tâches sont là sans rien demander.</p>' : '');
+  }
+  var COLONNES = [
+    { titre: '&#128221; Mon métier, appelé autrement', sous: 'Le même travail, avec un autre nom dans les annonces.', noms: ['Agent d’entretien', 'Agent polyvalent en entretien des locaux', 'Homme toutes mains'] },
+    { titre: '&#129517; D’autres métiers qui utilisent mes compétences', sous: 'Des métiers différents du vôtre, qui reprennent ce que vous savez déjà faire.', noms: ['Agent de service hospitalier', 'Employé polyvalent de restauration', 'Gouvernante d’hôtel'] }
+  ];
+  function dessinerColonnes() {
+    document.getElementById('mqColonnes').innerHTML = COLONNES.map(function (c, i) {
+      return '<div class="cv-section" style="margin:0;"><h4>' + c.titre + '</h4><p class="small" style="color:var(--text-muted);">' + c.sous + '</p>' + c.noms.map(function (nom, j) {
+        return '<div style="border:1px solid var(--border);border-radius:10px;padding:.55rem .7rem;margin-bottom:.5rem;"><label style="display:flex;gap:.55rem;align-items:flex-start;margin:0 0 .5rem;cursor:pointer;"><input type="checkbox" style="margin-top:.3rem;"> <span><strong>' + e(nom) + '</strong></span></label>' + rubrique(nom, 'c' + i + '-' + j) + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+  function dessiner() { dessinerUn(); dessinerColonnes(); }
+
+  document.addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.dataset && d.dataset.cle) { ouverts[d.dataset.cle] = d.open; } }, true);
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button') : null;
+    if (!b) { return; }
+    var d = b.dataset;
+    if (d.mqAutres) {
+      var ouvert = b.getAttribute('aria-expanded') !== 'true';
+      b.parentElement.querySelectorAll('li.cqm-suite').forEach(function (li) { li.hidden = !ouvert; });
+      b.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      b.textContent = ouvert ? 'Voir moins de tâches' : 'Voir les autres tâches';
+      return;
+    }
+    if (d.mqChoisir) { choisis[d.mqChoisir] = { code: d.code, nom: d.nom }; }
+    else if (d.mqAucun) { refuses[d.mqAucun] = true; }
+    else if (d.mqRevoir) { delete refuses[d.mqRevoir]; }
+    else if (d.mqChanger) { delete choisis[d.mqChanger]; }
+    else if (d.mqExemple) { saisie = d.mqExemple; document.getElementById('mqSaisie').value = saisie; }
+    else if (b.id === 'mqEssayer') { var v = document.getElementById('mqSaisie').value.trim(); if (!v) { return; } saisie = v; }
+    else { return; }
+    dessiner();
+  });
+  document.getElementById('mqSaisie').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { document.getElementById('mqEssayer').click(); } });
+  document.getElementById('mqSaisie').value = saisie;
+  document.getElementById('mqExemples').innerHTML = ['Hôtesse de caisse', 'Caissière', 'Préparateur de commandes cariste', 'Vendeuse', 'Coordinatrice de parcours'].map(function (x) {
+    return '<button type="button" class="btn btn-sm btn-outline-secondary" data-mq-exemple="' + e(x) + '">' + e(x) + '</button>';
+  }).join('');
+  dessiner();
+})();
+</script>
+</body>
+</html>

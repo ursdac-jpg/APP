@@ -11,8 +11,8 @@ const idxDe = (nom) => D.m.findIndex((r) => r[0] === nom);
 
 test('cinq métiers au plus, jamais deux fois le même, « Autre expérience » compte comme un métier', () => {
   const parcours = [];
-  assert.deepStrictEqual(P.synpAjouterMetier(parcours, codeDe('Cuisinier'), 'Cuisinier'), { ok: true });
-  assert.deepStrictEqual(P.synpAjouterMetier(parcours, codeDe('Cuisinier'), 'Cuisinier'), { ok: false, raison: 'deja' });
+  assert.deepStrictEqual(P.synpAjouterMetier(parcours, codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), { ok: true });
+  assert.deepStrictEqual(P.synpAjouterMetier(parcours, codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), { ok: false, raison: 'deja' });
   assert.deepStrictEqual(P.synpAjouterMetier(parcours, '', ''), { ok: true });                    // Autre expérience
   assert.deepStrictEqual(P.synpAjouterMetier(parcours, '', ''), { ok: false, raison: 'deja' });
   ['Animateur', 'Cariste', 'Magasinier'].forEach((n) => assert.ok(P.synpAjouterMetier(parcours, codeDe(n), n).ok));
@@ -31,7 +31,7 @@ test('une entrée sans nom ou un code mal formé n’est pas ajouté comme un m�
 });
 
 test('cocher, décocher, tout décocher, plafond de saisie', () => {
-  const e = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'), f = P.synpFiche(D, e);
+  const e = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), f = P.synpFiche(D, e);
   assert.ok(P.synpBasculer(e, 'sf', f.sf[0].l));
   assert.strictEqual(P.synpNbCoches(e), 1);
   assert.ok(P.synpBasculer(e, 'sf', f.sf[0].l));
@@ -63,7 +63,7 @@ test('la fiche d’un métier exercé : cœur du métier d’abord, diplômes mi
 });
 
 test('le bagage : numéros sans doublon, libellé inconnu ou diplôme ignorés', () => {
-  const a = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'), b = P.synpEntree(codeDe('Animateur'), 'Animateur');
+  const a = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), b = P.synpEntree(codeDe('Animateur'), 'Animateur');
   const fa = P.synpFiche(D, a);
   P.synpBasculer(a, 'sf', fa.sf[0].l); P.synpBasculer(b, 'sf', fa.sf[0].l);   // même libellé dans deux métiers
   P.synpBasculer(a, 'sf', 'Une compétence qui n’existe pas');
@@ -76,13 +76,13 @@ test('le bagage : numéros sans doublon, libellé inconnu ou diplôme ignorés',
 });
 
 test('la comparaison du parcours à chaque piste : transférables, transversales, à acquérir, sans diplômes', () => {
-  const cuisinier = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'), fc = P.synpFiche(D, cuisinier);
+  const cuisinier = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), fc = P.synpFiche(D, cuisinier);
   fc.sf.forEach((x) => P.synpBasculer(cuisinier, 'sf', x.l));
   fc.se.forEach((x) => P.synpBasculer(cuisinier, 'se', x.l));
   fc.sv.forEach((x) => P.synpBasculer(cuisinier, 'sv', x.l));
   const bagage = P.synpBagageIds(D, [cuisinier]);
   // le métier se compare à lui-même : tout est déjà là, rien à acquérir
-  const soi = L.synComparerPiste(bagage, P.synpFichePourComparaison(D, idxDe('Cuisinier')));
+  const soi = L.synComparerPiste(bagage, P.synpFichePourComparaison(D, idxDe('Cuisinier / Commis de cuisine')));
   assert.strictEqual(soi.deja, soi.total);
   assert.strictEqual(soi.aAcquerir.length, 0);
   // vers un autre métier
@@ -99,9 +99,9 @@ test('la comparaison du parcours à chaque piste : transférables, transversales
 
 test('la demande : une ligne par métier, cœur d’abord, plafonnée, « Autre expérience » nommée, rien si rien n’est coché', () => {
   assert.deepStrictEqual(P.synpLignesDemande(D, []), []);
-  const vide = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier');
+  const vide = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier');
   assert.deepStrictEqual(P.synpLignesDemande(D, [vide]), []);
-  const e = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'), f = P.synpFiche(D, e);
+  const e = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), f = P.synpFiche(D, e);
   f.sf.forEach((x) => P.synpBasculer(e, 'sf', x.l));
   f.se.forEach((x) => P.synpBasculer(e, 'se', x.l));
   f.sv.forEach((x) => P.synpBasculer(e, 'sv', x.l));
@@ -109,20 +109,20 @@ test('la demande : une ligne par métier, cœur d’abord, plafonnée, « Autre 
   P.synpBasculer(autre, 'sf', f.sf[0].l);
   const lignes = P.synpLignesDemande(D, [e, autre]);
   assert.strictEqual(lignes.length, 2);
-  assert.ok(lignes[0].startsWith('Cuisinier : savoir-faire : '));
+  assert.ok(lignes[0].startsWith('Cuisinier / Commis de cuisine : savoir-faire : '));
   assert.ok(lignes[0].includes(f.sf[0].l), 'le cœur du métier est cité en premier');
   assert.ok(/ \(et \d+ autres\)/.test(lignes[0]), 'au-delà du plafond, le nombre d’autres est dit');
   assert.strictEqual(lignes[0].split(' ; ').length, 3);
   assert.ok(lignes[1].startsWith(P.SYNP_AUTRE));
   // les compétences ajoutées à la main viennent après celles de la fiche
-  const x = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'); P.synpBasculer(x, 'sf', 'Compétence ajoutée à la main'); P.synpBasculer(x, 'sf', f.sf[0].l);
+  const x = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'); P.synpBasculer(x, 'sf', 'Compétence ajoutée à la main'); P.synpBasculer(x, 'sf', f.sf[0].l);
   const l2 = P.synpLignesDemande(D, [x])[0];
   assert.ok(l2.indexOf(f.sf[0].l) < l2.indexOf('Compétence ajoutée à la main'));
 });
 
 test('la ligne la plus longue possible reste raisonnable', () => {
   const parcours = [];
-  ['Cuisinier', 'Cariste', 'Animateur', 'Magasinier', 'Aide-soignant'].forEach((n) => {
+  ['Cuisinier / Commis de cuisine', 'Cariste', 'Animateur', 'Magasinier', 'Aide-soignant'].forEach((n) => {
     P.synpAjouterMetier(parcours, codeDe(n), n);
     const e = parcours[parcours.length - 1], f = P.synpFiche(D, e);
     f.sf.forEach((x) => P.synpBasculer(e, 'sf', x.l)); f.se.forEach((x) => P.synpBasculer(e, 'se', x.l)); f.sv.forEach((x) => P.synpBasculer(e, 'sv', x.l));
@@ -138,16 +138,16 @@ test('la demande entière contient le parcours, sinon dit « non donné »', () 
   const modele = require('fs').readFileSync(require('path').join(__dirname, '../prompts/ma-synthese.md'), 'utf8').replace('{{GARDE_FOU_REPONSE}}', GARDE);
   const sans = L.synConstruireDemande(modele, { parcours: [] });
   assert.ok(sans.texte.includes('PARCOURS PROFESSIONNEL : non donné'));
-  const e = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'), f = P.synpFiche(D, e); P.synpBasculer(e, 'sf', f.sf[0].l);
+  const e = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), f = P.synpFiche(D, e); P.synpBasculer(e, 'sf', f.sf[0].l);
   const avec = L.synConstruireDemande(modele, { parcours: P.synpLignesDemande(D, [e]) });
   assert.ok(avec.texte.includes('PARCOURS PROFESSIONNEL (métiers exercés'));
-  assert.ok(avec.texte.includes('\n- Cuisinier : savoir-faire : ' + f.sf[0].l));
+  assert.ok(avec.texte.includes('\n- Cuisinier / Commis de cuisine : savoir-faire : ' + f.sf[0].l));
   assert.ok(!avec.texte.includes('non donné. Ne devinez rien : dites que la lecture ne voit pas ce que l’expérience'));
   assert.ok(!/[—–]/.test(avec.texte.split('## 3.')[1] || ''), 'aucun tiret long dans les données');
 });
 
 test('la sauvegarde : seulement codes, noms et libellés, plafonnés ; relue avec méfiance', () => {
-  const e = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'); P.synpBasculer(e, 'sf', 'Préparer des plats'); e.dateDebut = '2020'; e.employeur = 'Chez Marcel';
+  const e = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'); P.synpBasculer(e, 'sf', 'Préparer des plats'); e.dateDebut = '2020'; e.employeur = 'Chez Marcel';
   const sortie = P.synpPourFichier([e, P.synpEntree('', '')]);
   assert.deepStrictEqual(Object.keys(sortie[0]).sort(), ['nom', 'rome', 'se', 'sf', 'sv']);
   assert.strictEqual(sortie[1].nom, P.SYNP_AUTRE);
@@ -171,7 +171,7 @@ test('la sauvegarde : seulement codes, noms et libellés, plafonnés ; relue ave
 });
 
 test('aller-retour dans la disquette : le parcours est gardé avec la synthèse, jamais sans', () => {
-  const e = P.synpEntree(codeDe('Cuisinier'), 'Cuisinier'); P.synpBasculer(e, 'sf', 'Préparer des plats'); P.synpBasculer(e, 'se', 'Avoir l’esprit d’équipe');
+  const e = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'); P.synpBasculer(e, 'sf', 'Préparer des plats'); P.synpBasculer(e, 'se', 'Avoir l’esprit d’équipe');
   const etat = { retenu1: null, retenu2: null, retenu3: null, niveau: null, suivi: [], complements: [], parcours: [e], libre: 'texte libre', lecture: { x: 1 }, gardee: true };
   const fichier = JSON.parse(JSON.stringify(S.synPourFichier(etat)));
   assert.strictEqual(fichier.parcours.length, 1);

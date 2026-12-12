@@ -1115,6 +1115,7 @@ function ouvrirCibleRechercheApp(cible) {
     // « Aide sur cette page » : la même fenêtre que l'ampoule. La barre perd le focus d'abord : sinon sa suggestion (le film « chercher depuis l'accueil ») resterait affichée par-dessus la fenêtre.
     if (val === 'aide' && typeof afOuvrirAide === 'function') { var champAide = document.getElementById('rechercheERIPInput'); if (champAide) { champAide.blur(); } if (typeof rendreResultatsRechercheERIP === 'function') { rendreResultatsRechercheERIP(''); } afOuvrirAide(); return; }
     if (val.indexOf('nouveautes-') === 0 && typeof nvOuvrirEntree === 'function') { nvOuvrirEntree(val.slice('nouveautes-'.length)); return; }   // 'fn:nouveautes-appli' | '-regles' | '-corriges' (page Nouveautés, consigne 201)
+    if (val.indexOf('buia-modele-') === 0 && typeof buiaOuvrirModeleDepuisRecherche === 'function') { buiaOuvrirModeleDepuisRecherche(Number(val.slice('buia-modele-'.length))); return; }
     if (val === 'bilan' && typeof demarrerBilanCandidature === 'function') { demarrerBilanCandidature(); return; }
     if (val === 'coherence' && typeof ctDemarrer === 'function') { ctDemarrer(); return; }
     if (val.indexOf('mon-territoire') === 0 && typeof monTerritoireOuvrirDepuisRecherche === 'function') { monTerritoireOuvrirDepuisRecherche(val.slice('mon-territoire'.length + 1)); return; }
@@ -5853,7 +5854,7 @@ function definirObjectifCandidature(valeur) {
 function rappelCibleRechercheHTML() {
   if (dossier.metierCible) {
     return '<div class="objectif-rappel-cible"><p class="mb-0">Vous candidatez pour ce métier : ' +
-      '<strong>' + echapperAttribut(dossier.metierCible) + '</strong>.</p></div>';
+      '<strong>' + echapperAttribut(dossier.metierCible) + '</strong>.</p>' + metierTachesHTML(dossier.metierCible, { code: codeRomeDuMetierCible() }) + '</div>';
   }
   if (dossier.secteurCible) {
     return '<div class="objectif-rappel-cible"><p class="mb-0">Vous candidatez pour le secteur ' +
@@ -7137,7 +7138,8 @@ function contenuModeRecherche(depuisBilan, options) {
       '<button type="button" class="jeton jeton--radio jeton--compact' + (libre ? ' is-actif' : '') + '" data-intitule-libre="1" aria-pressed="' + (libre ? 'true' : 'false') + '">&#9998;&#65039; Écrire mon intitulé</button></div>' +
       (libre ? '<div class="mt-2"><input type="text" class="form-control champ-grand" id="champIntituleDomaine" placeholder="Écrivez votre intitulé de poste" value="' + echapperAttribut(courant || '') + '"></div>' : '') +
       '<p class="mt-2 mb-0" id="intituleRetenuDomaine" style="font-weight:600;color:' + (courant ? 'var(--success-strong)' : 'var(--text-muted)') + ';">' +
-      (courant ? '&#10003; Intitulé retenu : ' + echapperAttribut(courant) : 'Aucun intitulé retenu pour le moment.') + '</p>';
+      (courant ? '&#10003; Intitulé retenu : ' + echapperAttribut(courant) : 'Aucun intitulé retenu pour le moment.') + '</p>' +
+      metierTachesHTML(courant, libre ? { champ: 'champIntituleDomaine' } : {});
   }
 
   function htmlChoixReconversionUnifiee() {
@@ -8051,7 +8053,7 @@ function contenuCandidature(sansPreselectionCivilite) {
         : '') +
       (_panneauAvecMetierVise && !estFormationCand
         ? '<div class="mb-3"><label class="form-label">Métier ou domaine visé (à compléter<span class="nom-large">, c’est utile : un stage en association et un stage en industrie ne se présentent pas pareil</span>)</label>' +
-          '<input type="text" class="form-control champ-grand" id="immPoste" placeholder="Ex : Aide-soignant, magasinier, secrétaire…" value="' + echapperAttribut(im.poste || '') + '"></div>'
+          '<input type="text" class="form-control champ-grand" id="immPoste" placeholder="Ex : Aide-soignant, magasinier, secrétaire…" value="' + echapperAttribut(im.poste || '') + '">' + metierTachesHTML(im.poste, { champ: 'immPoste' }) + '</div>'
         : '') +
       '<div class="mb-3"><label class="form-label">' + (estFormationCand ? 'Adresse internet de la formation (à compléter)' : 'Adresse internet (à compléter)') + '</label>' +
       '<input type="url" class="form-control champ-grand" id="immLien" placeholder="https://..." value="' + (im.lien || '') + '"></div>' +
@@ -9832,7 +9834,7 @@ function chargerRepertoireElargi(quandPret) {
     REPERTOIRE_ROME.metiers.forEach(function (l) {
       var norm = normaliserTexte(l[0]);
       if (dejaDansLaBase[norm] || dejaDansLaBase[norm.replace(/\s*\([^)]*\)\s*$/, '')]) { return; }   // déjà proposé avec sa fiche complète
-      _repertoireRomeIndex.push({ nom: l[0], norm: norm, rome: l[1], secteur: REPERTOIRE_ROME.domaines[l[2]] });
+      _repertoireRomeIndex.push({ nom: l[0], norm: norm, rome: l[1], secteur: REPERTOIRE_ROME.domaines[l[2]], nomF: l[3] || '', normF: l[3] ? normaliserTexte(l[3]) : '' });
     });
     _repertoireRomeEtat = 'pret';
   }
@@ -9855,16 +9857,22 @@ function rechercherDansRepertoireElargi(texte, nomsDejaProposes, limite) {
   var deja = {};
   (nomsDejaProposes || []).forEach(function (n) { deja[normaliserTexte(n)] = true; });
   var trouves = [];
-  _repertoireRomeIndex.forEach(function (m) {
-    if (deja[m.norm]) { return; }
+  function rangDans(norm) {
     var meilleur = 9;
     variantes.forEach(function (v) {
       var mots = v.split(/\s+/).filter(Boolean);
-      if (!mots.every(function (mot) { return m.norm.indexOf(mot) !== -1; })) { return; }
-      var rang = m.norm.indexOf(v) === 0 ? 0 : (m.norm.indexOf(' ' + v) !== -1 || m.norm.indexOf('-' + v) !== -1 ? 1 : (m.norm.indexOf(v) !== -1 ? 2 : 3));
+      if (!mots.every(function (mot) { return norm.indexOf(mot) !== -1; })) { return; }
+      var rang = norm.indexOf(v) === 0 ? 0 : (norm.indexOf(' ' + v) !== -1 || norm.indexOf('-' + v) !== -1 ? 1 : (norm.indexOf(v) !== -1 ? 2 : 3));
       if (rang < meilleur) { meilleur = rang; }
     });
-    if (meilleur < 9) { trouves.push({ m: m, rang: meilleur }); }
+    return meilleur;
+  }
+  _repertoireRomeIndex.forEach(function (m) {
+    if (deja[m.norm]) { return; }
+    var meilleur = rangDans(m.norm);
+    if (meilleur < 9) { trouves.push({ m: m, rang: meilleur }); return; }
+    // Le texte tapé ne correspond qu'à la forme féminine (« Hôtesse de caisse ») : c'est elle qui est proposée.
+    if (m.normF && !deja[m.normF] && rangDans(m.normF) < 9) { trouves.push({ m: { nom: m.nomF, rome: m.rome, secteur: m.secteur }, rang: rangDans(m.normF) }); }
   });
   trouves.sort(function (a, b) { return a.rang - b.rang || a.m.nom.length - b.m.nom.length || a.m.nom.localeCompare(b.m.nom, 'fr'); });
   return trouves.slice(0, limite || 8).map(function (t) {
@@ -10356,9 +10364,8 @@ var etatAfficherChoixModeRecherche = false;
 // referentiel (jamais affiche pour un metier saisi tel quel, hors
 // referentiel -- aucune fiche n'existe alors). Mecanisme de recherche
 // sous-jacent (ajout/remplacement/mono-selection) strictement inchange.
-// Bandeau « Ce que fait ce métier » sous le métier choisi (consigne 834) : replié au départ, 6 phrases puis « Voir les autres tâches ».
-// Affichage seulement : rien n'est ajouté au message envoyé à l'assistant.
-var CQM_NB_VISIBLES = 6;
+// Code du ROME du métier visé quand il est déjà connu (choix dans une liste). Sinon la rubrique « Ce que fait ce métier »
+// (modules/metier-taches) reconnaît le nom écrit, ou propose des noms : rien n'est deviné ici.
 function codeRomeDuMetierCible() {
   var nom = dossier.metierCible;
   if (!nom) { return ''; }
@@ -10366,42 +10373,10 @@ function codeRomeDuMetierCible() {
   var choix = _metiersRepertoireElargiChoisis[nom], saisi = dossier.secteurMetierSaisi;
   if (choix && choix.rome) { return choix.rome; }
   if (saisi && saisi.rome && saisi.metier === nom) { return saisi.rome; }
-  // Métier de la base. Un texte tapé librement ne reçoit jamais de bandeau (jamais de rapprochement approximatif).
   if (dossier.metiersCandidats.indexOf(nom) === -1 || typeof metierParNom !== 'function') { return ''; }
   var fiche = metierParNom(nom);
   return (fiche && fiche.rome) || '';
 }
-function _bandeauTachesContenu(code) {
-  var taches = cmlTachesDuMetier(code, COMPETENCES_ROME), e = echapperAttribut;
-  if (!taches.length) { return ''; }
-  var h = '<details class="cqm-tache"><summary class="btn btn-outline-primary cqm-titre"><span><i class="bi bi-hammer" aria-hidden="true"></i> Ce que fait ce métier</span>' +
-    '<i class="bi bi-chevron-down cqm-chevron" aria-hidden="true"></i></summary><div class="cqm-corps">' +
-    '<p class="small text-muted mb-2">Des phrases simples pour trouver vos mots. Gardez seulement ce que vous avez vraiment fait.</p>' +
-    '<ul>' + taches.map(function (t, i) { return '<li' + (i >= CQM_NB_VISIBLES ? ' class="cqm-suite" hidden' : '') + '>' + e(t) + '</li>'; }).join('') + '</ul>';
-  if (taches.length > CQM_NB_VISIBLES) { h += '<button type="button" class="btn btn-sm btn-outline-secondary" data-cqm-autres="1" aria-expanded="false">Voir les autres tâches</button>'; }
-  return h + '</div></details>';
-}
-function bandeauTachesMetierHTML(code) {
-  if (!code) { return ''; }
-  if (typeof COMPETENCES_ROME !== 'undefined') { return _bandeauTachesContenu(code); }
-  // Les phrases se chargent à la demande : la place est réservée, puis remplie sans redessiner la page (rien de saisi n'est perdu).
-  _chargerScriptUneFois('data/competencesRome.js', function (ok) {
-    if (!ok || typeof COMPETENCES_ROME === 'undefined') { return; }
-    document.querySelectorAll('[data-cqm-attente]').forEach(function (z) { z.outerHTML = _bandeauTachesContenu(z.getAttribute('data-cqm-attente')); });
-  });
-  return '<div data-cqm-attente="' + echapperAttribut(code) + '"></div>';
-}
-if (typeof document !== 'undefined' && document.addEventListener) {
-  document.addEventListener('click', function (ev) {
-    var bt = ev.target && ev.target.closest ? ev.target.closest('[data-cqm-autres]') : null;
-    if (!bt) { return; }
-    var ouvert = bt.getAttribute('aria-expanded') !== 'true';
-    bt.parentElement.querySelectorAll('li.cqm-suite').forEach(function (li) { li.hidden = !ouvert; });
-    bt.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
-    bt.textContent = ouvert ? 'Voir moins de tâches' : 'Voir les autres tâches';
-  });
-}
-
 function contenuRechercheMetierCorps() {
   var actif = !!(dossier.metierCible || dossier.secteurCible);
   if (actif) {
@@ -10432,7 +10407,7 @@ function contenuRechercheMetierCorps() {
       '</div>' +
       (estCliquable
         ? '<p class="small text-muted mt-1 mb-0">&#128279; En cliquant sur ce métier, vous ouvrez sa fiche officielle (France Travail) dans un nouvel onglet, en dehors de notre plateforme.</p>'
-        : '') + domaineMetierSaisiHTML() + bandeauTachesMetierHTML(codeRomeDuMetierCible());
+        : '') + domaineMetierSaisiHTML() + metierTachesHTML(dossier.metierCible, { code: codeRomeDuMetierCible() });
   }
   var zoneRecherche = '<div class="banniere-metier-cible-recherche">' +
     '<p class="mb-1 small fw-semibold">&#128269; ' +
@@ -30390,7 +30365,7 @@ function htmlBilanTitreAccrocheChoixIA() {
     '<p class="sousTitre">Générer un titre et une accroche, construits uniquement à partir du contenu réel de votre CV.</p></div>' +
     '<div class="cv-section bilan-etape-choix-ia">' +
     '<div class="mb-3"><label class="form-label small fw-bold" for="champMetierViseGeneration">Métier visé (à compléter)</label>' +
-    '<input type="text" class="form-control form-control-sm" id="champMetierViseGeneration" placeholder="Ex. Chargé de clientèle" value="' + echapperAttribut(metierConnu) + '"></div>' +
+    '<input type="text" class="form-control form-control-sm" id="champMetierViseGeneration" placeholder="Ex. Chargé de clientèle" value="' + echapperAttribut(metierConnu) + '">' + metierTachesHTML(metierConnu, { champ: 'champMetierViseGeneration' }) + '</div>' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
     htmlChoixAssistantBilanCorps({
       idErreur: 'bilanTitreAccrocheErreurChoixIA', attrAssistant: 'data-assistant-titre-accroche',

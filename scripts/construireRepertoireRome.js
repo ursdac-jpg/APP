@@ -172,6 +172,9 @@ const vus = {};
 appellations.slice().sort(function (x, y) { return (x.classification === 'PRINCIPALE' ? 0 : 1) - (y.classification === 'PRINCIPALE' ? 0 : 1); }).forEach(function (a) {
   if (a.peu_usite === 'O') { return; }
   const nom = nettoyer(formeMasculine(a.libelle_appellation_long.trim()));
+  // La forme féminine officielle (« Hôtesse de caisse »), gardée en 4e position quand elle diffère : les métiers sont reconnus aux deux genres.
+  const deuxFormes = a.libelle_appellation_long.trim().split(' / ');
+  const feminin = deuxFormes.length === 2 ? nettoyer(deuxFormes[1].trim()) : '';
   // Même intitulé à l'accent près (le ROME écrit parfois « d'eleves » et « d'élèves ») : on garde la version la mieux accentuée.
   const cle = nom.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const accents = (nom.match(/[^\x00-\x7F]/g) || []).length;
@@ -181,6 +184,7 @@ appellations.slice().sort(function (x, y) { return (x.classification === 'PRINCI
     return;
   }
   const ligne = [nom, a.code_rome, domaineDe(a.code_rome)];
+  if (feminin && feminin.toLowerCase() !== nom.toLowerCase()) { ligne.push(feminin); }
   vus[cle] = { ligne: ligne, accents: accents };
   lignes.push(ligne);
 });
@@ -188,7 +192,7 @@ lignes.sort(function (x, y) { return x[0].localeCompare(y[0], 'fr'); });
 
 const entete = '// Répertoire élargi des métiers (appellations du ROME 4.0, version ' + numeroVersion + ', publiée le ' + datePublication + ').\n' +
   '// Source : France Travail, « Répertoire Opérationnel des Métiers et des Emplois (ROME) », données ouvertes, Licence Ouverte (Etalab).\n' +
-  '// Fichier GÉNÉRÉ par scripts/construireRepertoireRome.js : ne pas modifier à la main. Chaque ligne : [intitulé, code ROME, indice du domaine].\n' +
+  '// Fichier GÉNÉRÉ par scripts/construireRepertoireRome.js : ne pas modifier à la main. Chaque ligne : [intitulé, code ROME, indice du domaine, forme féminine si elle diffère].\n' +
   '// Les indices renvoient à la liste « domaines » (les 21 domaines de l’application, identiques à data/competencesSecteurs.js).\n';
 const corps = 'var REPERTOIRE_ROME = {\n  version: ' + JSON.stringify('ROME 4.0 version ' + numeroVersion + ' du ' + datePublication) + ',\n  domaines: ' + JSON.stringify(DOMAINES) + ',\n  metiers: [\n' +
   lignes.map(function (l) { return '    ' + JSON.stringify(l); }).join(',\n') + '\n  ]\n};\n';

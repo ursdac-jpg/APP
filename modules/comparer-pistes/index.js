@@ -376,6 +376,7 @@ function _comparerRenduLignePiste(p) {
       };
       connuHTML = champ('Savoir-faire', metier.savoirFaire) + champ('Savoir-être', metier.savoirEtre) + champ('Savoirs', metier.savoirs);
     }
+    if (typeof metierTachesHTML === 'function') { connuHTML += metierTachesHTML(p.nom); }
     // TACHE (retour Denis 2026-09-20) : type de piste -- REUTILISE
     // COMPARER_ETIQUETTES (deja la table de reference plus bas dans ce
     // fichier, deja lue par le prompt de comparaison), jamais une 2e liste

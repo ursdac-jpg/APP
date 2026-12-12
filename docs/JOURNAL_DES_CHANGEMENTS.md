@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-12 | Métier visé, Un CV plusieurs métiers, Comparer mes pistes | « Ce que fait ce métier » reconnaît le masculin, le féminin et les autres noms ; sinon il propose des métiers proches ; la recherche de métier connaît les noms féminins (consigne 835) | fait le 2026-12-12
 2026-12-11 | Candidature express, Comparer mes pistes, Les mots de votre CV | explications repliées, moins de texte à l’écran sur téléphone ; une explication ouverte le reste après un choix | à condenser
 2026-12-11 | Les mots de votre CV | le point 2 « La référence » garde une phrase visible, le reste passe sous « Pourquoi l’un ou l’autre ? » (tous les écrans, consigne 809) | à condenser
 2026-12-11 | CV, choix simple des couleurs | « Dégradé » et ses deux sens sur une seule ligne (haut-bas ou bas-haut ; gauche-droite si le CV n’a qu’un bandeau), grisés tant que le dégradé est éteint ou que le modèle n’a ni bandeau ni colonne de couleur | à condenser
@@ -798,3 +799,5 @@
 - 2026-12-12 : Qui fait quoi, un numéro de téléphone présent reste affiché même après douze mois ; dans l'outil de veille, tri des numéros (tenus pour bons d'un clic, ou à vérifier).
 - 2026-12-12 : lettre, entretien et objectif, sous le métier choisi, un bandeau « Ce que fait ce métier » (replié, 6 tâches en phrases simples puis les autres).
 - 2026-12-12 : tâches d’un métier (bandeau « Ce que fait ce métier », « Vos pistes », cartes des métiers, fiche complète) rangées dans notre ordre, la plus importante d’abord, classé à la main pour 1 921 codes.
+- 2026-12-12 : recherche de l’accueil, les modules sortent par leur nom (et les demandes prêtes de « Bien utiliser l’IA ») ; la fiche ouverte est celle du métier choisi ; compétences de la fiche, la plus importante d’abord. Fait le 2026-12-12.
+- 2026-12-12 : neuf fiches de métier (dont accompagnant éducatif et social, développeur informatique, cuisinier) montrent maintenant les tâches et compétences de leur bon code officiel. Interne.

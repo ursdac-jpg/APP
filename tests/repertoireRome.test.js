@@ -20,7 +20,8 @@ test('les 21 domaines du répertoire élargi sont exactement ceux des compétenc
 test('chaque ligne a un intitulé, un code ROME valide et un domaine existant', () => {
   assert.ok(R.metiers.length > 10000, 'répertoire trop petit : ' + R.metiers.length);
   R.metiers.forEach(function (l) {
-    assert.strictEqual(l.length, 3);
+    assert.ok(l.length === 3 || l.length === 4, 'ligne mal formée : ' + l[0]);
+    if (l.length === 4) { assert.ok(typeof l[3] === 'string' && l[3].trim().length >= 2 && !/ \/ |[–—]/.test(l[3]), 'forme féminine invalide : ' + l[0]); }
     assert.ok(typeof l[0] === 'string' && l[0].trim().length >= 2, 'intitulé vide');
     assert.match(l[1], /^[A-N]\d{4}$/, 'code ROME invalide : ' + l[1]);
     assert.ok(Number.isInteger(l[2]) && l[2] >= 0 && l[2] < R.domaines.length, 'domaine invalide : ' + l[0]);
@@ -35,6 +36,14 @@ test('aucun intitulé en double, aucun tiret cadratin ni demi-cadratin', () => {
     vus[cle] = true;
     assert.ok(!/[–—]/.test(l[0]), 'tiret long : ' + l[0]);
   });
+});
+
+test('la forme féminine officielle est gardée à côté de la forme masculine', () => {
+  const de = {};
+  R.metiers.forEach(function (l) { de[l[0]] = l[3] || ''; });
+  assert.strictEqual(de['Hôte de caisse'], 'Hôtesse de caisse');
+  assert.strictEqual(de['Caissier'], 'Caissière');
+  assert.ok(R.metiers.filter(function (l) { return l[3]; }).length > 8000);
 });
 
 test('les 21 domaines reçoivent tous des métiers', () => {

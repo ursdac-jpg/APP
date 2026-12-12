@@ -97,11 +97,18 @@ function _pmfPastilles(D, t, liste, max) {
     return '<button type="button" class="cp" data-pmf="comp" data-v="' + t + ':' + i + '" title="Voir les métiers qui demandent cette compétence">' + _pmfE(D[t][i].lib) + (pmcEstChoisie(S, t, i) ? ' <i class="bi bi-check2" aria-label="déjà dans vos choix"></i>' : '') + '</button>';
   }).join('');
 }
+// Les savoir-faire d'un métier, le plus important d'abord : même classement que la fiche (COMPETENCES_ROME.parCode, consigne 834). Sans classement : ordre inchangé.
+function _pmfParImportance(liste, code) {
+  var ordre = (typeof COMPETENCES_ROME !== 'undefined' && COMPETENCES_ROME.parCode && COMPETENCES_ROME.parCode[code]) || [];
+  var rang = function (i) { var r = ordre.indexOf(i); return r === -1 ? ordre.length + i : r; };
+  return liste.slice().sort(function (a, b) { return rang(a) - rang(b); });
+}
 function _pmfBlocCompetences(D, idx) {
   var r = D.m[idx], P = pmfEtat();
   var h = '<div id="pmfCompetences"><p class="legende">Cliquez sur une compétence pour voir les métiers qui la demandent : vous pouvez ainsi voyager de métier en métier.</p>';
   PMC_TYPES.forEach(function (t) {
     var liste = r[PMC_RANG[t]]; if (!liste.length) { return; }
+    if (t === 'sf') { liste = _pmfParImportance(liste, r.code); }   // notre ordre d'importance, le même que « Les tâches concrètes »
     var max = t === 'sv' && !P.savTous ? PMF_NB_SAVOIRS : liste.length;
     h += '<h4 class="ft">' + PMF_NOMS_TYPES[t] + ' <small>(' + liste.length + ')</small></h4><div class="pastilles">' + _pmfPastilles(D, t, liste, max) + '</div>' +
       (t === 'sv' && liste.length > PMF_NB_SAVOIRS ? '<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-pmf="savtous">' + (P.savTous ? 'Voir moins de savoirs' : 'Voir les autres savoirs (' + (liste.length - PMF_NB_SAVOIRS) + ')') + '</button>' : '');

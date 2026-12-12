@@ -7357,3 +7357,6 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 .cqm-corps { padding: .6rem .9rem .8rem; }
 .cqm-corps ul { margin-bottom: .6rem; }
 .cqm-corps li { margin-bottom: .15rem; }
+/* Noms proches proposés : l'un sous l'autre, faciles à toucher sur téléphone. */
+.cqm-noms { display: flex; flex-direction: column; align-items: stretch; gap: .4rem; margin-bottom: .5rem; }
+.cqm-noms .btn { text-align: left; }

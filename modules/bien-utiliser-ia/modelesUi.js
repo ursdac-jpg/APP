@@ -430,6 +430,13 @@ function _buiaC2ChoisirModele(id) {
   buiaC2Aller(1);
 }
 
+// Ouverture d'un modèle depuis la barre de recherche de l'accueil : la page des modèles, puis le modèle choisi.
+function buiaOuvrirModeleDepuisRecherche(id) {
+  if (typeof naviguerVers !== 'function') { return; }
+  naviguerVers(BUIA_ROUTE_MODELES);
+  _buiaC2ChoisirModele(id);
+}
+
 // Saisie dans un champ : mise à jour sur place, sans redessiner la page (le curseur reste où il est).
 function buiaC2Saisie(champ, valeur) {
   var c = _buiaC2();

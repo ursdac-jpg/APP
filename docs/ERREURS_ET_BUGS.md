@@ -1,5 +1,11 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 12/12/2026 : des fiches écrites à la main restées sur un ancien code du ROME (corrigé)
+**Symptôme** : « Accompagnant éducatif et social » montrait les tâches du code devenu « Éducateur en locomotion » ; « Développeur informatique » celles du développeur web ; sept autres sur un code voisin. **Cause** : le ROME a redécoupé ses codes, les fiches de `data/metiers.js` n’ont pas suivi. **Correction** : neuf codes changés, puis `genererMetiersRome.js`, `genererIndexCompetences.js`, `genererNomsEmploi.js`, `ajouterPhrasesCV.js` ; secondes descriptions déplacées. **Garde-fou** : test « le nom et le code vont ensemble » (`tests/metierParNomFeminin.test.js`), à regarder à chaque nouvelle version du ROME.
+
+## 12/12/2026 : un métier cherché ouvrait la fiche d’un autre métier (corrigé)
+**Symptôme** : « caissière » dans la recherche de l’accueil, puis « Voir la fiche du métier » : tâches de travail du bois (fiche « Caissier de l’emballage industriel »). 1 528 noms sur 13 843 de la liste du ROME étaient touchés. **Cause** : notre code, pas le ROME : `metierParNom` (data/metiers.js) préférait un nom qui ressemble au code officiel que la liste venait de donner. **Correction** : le nom exact, puis le métier choisi ou le nom officiel du ROME, puis seulement la ressemblance ; il reste 31 noms rattachés à la fiche du même métier sous un code voisin. **Règle** : une ressemblance de mots ne passe jamais avant un code connu ; essayer la recherche avec un nom court.
+
 ## 10/12/2026 : changements officiels datés par le nom du fichier (« Depuis le 1er septembre » pour le Smic du 1er juin) (corrigé)
 **Symptôme** : 16 changements du balayage 2026-06 affichaient « Depuis le 1er septembre 2026 ». Repéré en répondant à Denis sur les fiches encore « Nouveau ».
 **Cause** : `_comprendreLeCadreDateChangement` ne lisait que les dates AAAA-MM-JJ ; une ligne Type en toutes lettres retombait sur `publie_le` du fichier. **Correction** : `_comprendreLeCadreDatesEnChiffres` + mots « applicable » et « application au » ; essai sur le contenu réel (un changement dont le Type porte une date n’est jamais daté autrement).

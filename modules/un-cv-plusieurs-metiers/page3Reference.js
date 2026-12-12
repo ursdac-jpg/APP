@@ -74,7 +74,8 @@ function _ucpmP3HtmlChoix(etat) {
   // Deux blocs, comme a la page 2 (retour de Denis, 2026-10-10) : mon metier appele autrement, puis les metiers qui utilisent mes competences.
   var unRadio = function (e) {
     return '<label style="display:flex;gap:.55rem;align-items:flex-start;margin:0 0 .4rem;cursor:pointer;"><input type="radio" name="ucpmRef" style="margin-top:.3rem;" value="' + e.id + '"' + (ref && ref.id === e.id ? ' checked' : '') + '> ' +
-      '<span><strong>' + _ucpmEsc(ucpmNomMetier(e, etat.sexe)) + '</strong><br><span class="small" style="color:var(--text-muted);">Objectif : ' + _ucpmEsc(ucpmEtiquetteObjectif(e.objectif)) + '</span></span></label>';
+      '<span><strong>' + _ucpmEsc(ucpmNomMetier(e, etat.sexe)) + '</strong><br><span class="small" style="color:var(--text-muted);">Objectif : ' + _ucpmEsc(ucpmEtiquetteObjectif(e.objectif)) + '</span></span></label>' +
+      (typeof metierTachesHTML === 'function' ? '<div class="mb-2">' + metierTachesHTML(ucpmNomMetier(e, etat.sexe)) + '</div>' : '');
   };
   var dansGauche = cochees.filter(function (e) { return etat.intitules.indexOf(e) !== -1; });
   var dansDroite = cochees.filter(function (e) { return etat.intitules.indexOf(e) === -1; });

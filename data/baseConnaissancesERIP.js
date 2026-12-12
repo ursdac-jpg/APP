@@ -91,7 +91,7 @@ var MODULES_RECHERCHABLES = [
   { titre: 'Cohérence de mon dossier', desc: 'Vérifier que CV, lettre et entretien racontent la même histoire.',
     motsCles: ['coherence', 'coherence de mon dossier', 'coherence transversale'], cible: 'fn:coherence' },
   { titre: 'Mes Repères', desc: 'Garder les réflexions utiles de votre parcours.',
-    motsCles: ['reperes', 'mes reperes', 'garder une reflexion', 'ancre'], cible: 'fn:reperes' },
+    motsCles: ['reperes', 'mes reperes', 'garder une reflexion', 'ancre', 'journal de parcours'], cible: 'fn:reperes' },
   { titre: 'Mon Carnet', desc: 'Noter librement ce qui vous passe par la tête.',
     motsCles: ['carnet', 'mon carnet', 'notes', 'bloc-notes', 'bloc notes', 'prendre des notes'], cible: 'fn:carnet' },
   { titre: 'Lexique', desc: 'Les mots du monde du travail, expliqués simplement. Dans chaque partie, le bouton « Mots de cette page » donne les mots de la page qui sont expliqués ici.',
@@ -100,9 +100,18 @@ var MODULES_RECHERCHABLES = [
     motsCles: ['ats', 'mots cles', 'tri automatique', 'logiciel de recrutement', 'robot recruteur'], cible: 'route:ats-intro' },
   { titre: 'Un regard sur mon CV', desc: 'Anticiper le regard d’un recruteur sur votre dossier.',
     motsCles: ['un regard sur mon cv', 'regard sur mon cv', 'regard recruteur', 'recruteur', 'point de vue recruteur'], cible: 'route:regard-recruteur-intro' },
-  { titre: 'Se tenir informé', desc: 'Comprendre le cadre : les repères sur vos droits, aides et démarches (emploi, budget, logement, formation, mobilité, garde d’enfant, justice…), organisés par rayon.',
+  { titre: 'Comprendre le cadre', desc: 'Comprendre le cadre : les repères sur vos droits, aides et démarches (emploi, budget, logement, formation, mobilité, garde d’enfant, justice…), organisés par rayon.',
     motsCles: ['se tenir informe', 'comprendre le cadre', 'actualites', 'actualite', 'informe', 's informer', 'nouveautes', 'veille',
       'mes droits', 'droits', 'aides', 'aide', 'demarches', 'demarche', 'dispositifs', 'dispositif', 'reglementation', 'reglement', 'la loi'], cible: 'route:se-tenir-informe-intro' },
+  // Les modules et les tuiles qui ne ressortaient pas par leur nom (12/12/2026). « Qui fait quoi » et les employeurs suivent l'ouverture du module (mtOuvert).
+  { titre: 'Comprendre les chiffres', desc: 'Les chiffres de l’emploi et de la formation près de chez vous, expliqués simplement.',
+    motsCles: ['comprendre les chiffres', 'les chiffres', 'statistiques'], cible: 'route:comprendre-les-chiffres-intro' },
+  { titre: 'Qui fait quoi', desc: 'À qui vous adresser près de chez vous pour l’emploi, la formation, les aides et les démarches.',
+    motsCles: ['qui fait quoi', 'a qui m adresser', 'a qui s adresser', 'annuaire local', 'structures pres de chez moi'], cible: 'route:mon-territoire-intro', ouvertSi: 'mtOuvert' },
+  { titre: 'Employeurs près de chez moi', desc: 'Trouver où envoyer votre candidature : des employeurs de votre département, par secteur.',
+    motsCles: ['employeurs pres de chez moi', 'employeurs', 'trouver un employeur', 'ou postuler', 'ou envoyer ma candidature', 'entreprises qui recrutent', 'candidature spontanee'], cible: 'route:employeurs-intro', ouvertSi: 'mtOuvert' },
+  { titre: 'Lettre et entretien en version rapide', desc: 'Dans « Mes documents » : une lettre de motivation et une préparation d’entretien d’embauche, sans le parcours complet.',
+    motsCles: ['lettre et entretien en version rapide', 'version rapide', 'lettre rapide', 'entretien rapide'], cible: 'carte:mesdocuments' },
   { titre: 'Comparer mes pistes', desc: 'Mettre 2 ou 3 pistes côte à côte, ou dans le temps, pour mieux comprendre ce que chacune implique.',
     motsCles: ['comparer mes pistes', 'comparer deux metiers', 'comparer des formations', 'orientation', 'aide a la decision', 'hesiter', 'hesitation', 'hesite entre deux metiers', 'choisir un metier', 'quel metier', 's orienter', 'reconversion'], cible: 'route:aide-decision-intro' },
   // Module « Un CV, plusieurs métiers » : `ouvertSi` = nom d'une variable globale qui doit etre vraie pour que ce resultat apparaisse
@@ -184,8 +193,19 @@ function rechercherBaseConnaissances(texte) {
       return s.length >= 3 && q.indexOf(s) !== -1;
     });
   });
+  // Le module dont le nom est exactement celui qui est tape passe en premier.
+  modulesTrouves.sort(function (a, b) { return (normaliserTexte(a.titre) === q ? 0 : 1) - (normaliserTexte(b.titre) === q ? 0 : 1); });
   if (modulesTrouves.length) {
     resultats.push({ categorie: 'Dans l\'application', icone: '🧭', resultats: modulesTrouves, type: 'module' });
+  }
+
+  // « Bien utiliser l'IA » : les demandes deja ecrites se trouvent par leur nom ou par ce qu'elles couvrent. Liste lue dans le module (BUIA_MODELES,
+  // data/buiaModeles.js, charge apres ce fichier) : rien de recopie ici. Jamais par les mots-cles larges du modele (« cv », « emploi »...).
+  if (q.length >= 4 && typeof BUIA_MODELES !== 'undefined' && typeof buiaOuvert === 'function' && buiaOuvert()) {
+    var demandes = BUIA_MODELES.filter(function (m) { return correspond(m.nom) || correspond(m.variantes); }).slice(0, 5).map(function (m) {
+      return { titre: 'Demande prête : ' + m.nom, desc: 'Une demande déjà écrite à compléter : ' + m.variantes + '.', cible: 'fn:buia-modele-' + m.id };
+    });
+    if (demandes.length) { resultats.push({ categorie: 'Dans Bien utiliser l’IA', icone: '✏️', resultats: demandes, type: 'module' }); }
   }
 
   // Metiers

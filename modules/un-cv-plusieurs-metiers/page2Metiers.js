@@ -422,6 +422,7 @@ function _ucpmP2HtmlEntree(etat, e, cote) {
       h += '<p class="small mb-0 mt-1" style="color:var(--text-muted);margin-left:1.6rem;">Dans votre CV : ' + retrouve.map(_ucpmEsc).join(' ; ') + '</p>';
     }
     if (e.aVerifier) { h += '<p class="small mb-0 mt-1" style="margin-left:1.6rem;"><span class="badge" style="background:var(--warning-bg-subtle);color:var(--warning-strong);border:1px solid var(--warning-border);">À vérifier</span> ' + _ucpmEsc(e.aVerifier) + '</p>'; }
+    if (typeof metierTachesHTML === 'function') { h += metierTachesHTML(ucpmNomMetier(e, etat.sexe)); }
     if (e.coche) {
       var etiquette = ucpmEtiquetteObjectif(e.objectif);
       h += '<div class="mt-2" style="margin-left:1.6rem;">' + (etiquette

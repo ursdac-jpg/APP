@@ -79,7 +79,8 @@ function _ucpmP5HtmlCarte(etat, e, ref) {
     '<p class="small mb-1" style="color:var(--text-muted);">' + _ucpmEsc(ucpmEtiquetteObjectif(e.objectif)) + '</p>' +
     '<p class="small mb-0" data-ucpm-alerte-pages="' + e.id + '" style="color:var(--warning-strong);"' + (alerte ? '' : ' hidden') + '>' + _ucpmEsc(alerte) + '</p></div></div>' +
     '<div class="mt-2 mb-2"><label class="form-label small mb-1" for="ucpmTitre_' + e.id + '"><strong>Titre du CV</strong></label>' +
-    '<input type="text" class="form-control" id="ucpmTitre_' + e.id + '" data-ucpm-titre="' + e.id + '" maxlength="80" value="' + _ucpmEsc(cv.titre) + '"></div>' +
+    '<input type="text" class="form-control" id="ucpmTitre_' + e.id + '" data-ucpm-titre="' + e.id + '" maxlength="80" value="' + _ucpmEsc(cv.titre) + '">' +
+    (typeof metierTachesHTML === 'function' ? metierTachesHTML(cv.titre, { champ: 'ucpmTitre_' + e.id }) : '') + '</div>' +
     _ucpmP5HtmlAccroche(etat, e, cv, estRef) +
     '<p class="small mb-1"><strong>Aspect</strong> ' + (propre ? '<span class="badge bg-secondary">propre à ce CV</span>' : '<span style="color:var(--text-muted);">comme la référence</span>') + '</p>' +
     '<div class="d-flex flex-wrap gap-2">' +

@@ -115,7 +115,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Protocoles de nettoyage", "Sécurité des produits"]
   },
   {
-    id: "advf", nom: "Assistant de vie aux familles (ADVF)", rome: "K1302", secteur: "Social et services à la personne",    activites: ["personnes_agees", "familles"],
+    id: "advf", nom: "Assistant de vie aux familles (ADVF)", rome: "K1311", secteur: "Social et services à la personne",    activites: ["personnes_agees", "familles"],
     actions: ["soigner", "cuisiner", "nettoyer"],
     environnement: ["domicile"],
     savoirFaire: ["Soins", "Hygiène", "Cuisine", "Entretien"],
@@ -171,7 +171,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Hygiène alimentaire (HACCP)", "Techniques de service", "Encaissement"]
   },
   {
-    id: "cuisinier", nom: "Cuisinier / Commis de cuisine", rome: "G1602", secteur: "Hôtellerie, restauration et tourisme",    activites: ["collegues", "machines", "aliments"],
+    id: "cuisinier", nom: "Cuisinier / Commis de cuisine", rome: "G1609", secteur: "Hôtellerie, restauration et tourisme",    activites: ["collegues", "machines", "aliments"],
     actions: ["cuisiner", "organiser"],
     environnement: ["cuisine"],
     savoirFaire: ["Cuisine", "Hygiène", "Précision", "Planification"],
@@ -179,7 +179,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Techniques culinaires", "Hygiène alimentaire (HACCP)"]
   },
   {
-    id: "agent_production", nom: "Agent de production", rome: "H2909", secteur: "Industrie, production et énergie",    activites: ["machines", "collegues"],
+    id: "agent_production", nom: "Agent de production", rome: "H2906", secteur: "Industrie, production et énergie",    activites: ["machines", "collegues"],
     actions: ["construire", "analyser", "organiser", "appliquer_consignes_securite", "utiliser_machines_outils"],
     environnement: ["usine"],
     savoirFaire: ["Technique", "Précision", "Maintenance"],
@@ -235,7 +235,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Normes électriques", "Lecture de schémas électriques", "Habilitations"]
   },
   {
-    id: "paysagiste", nom: "Ouvrier paysagiste / Jardinier", rome: "A1203", secteur: "Agriculture, nature et espaces verts",    activites: ["machines", "outils", "vegetaux"],
+    id: "paysagiste", nom: "Ouvrier paysagiste / Jardinier", rome: "A1208", secteur: "Agriculture, nature et espaces verts",    activites: ["machines", "outils", "vegetaux"],
     actions: ["creer", "nettoyer", "construire", "amenager_espace", "cultiver_entretenir_plantes"],
     environnement: ["exterieur", "espaces_verts"],
     savoirFaire: ["Entretien", "Travail manuel", "Conduite"],
@@ -283,7 +283,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Règles de sécurité", "Gestion de planning"]
   },
   {
-    id: "developpeur", nom: "Développeur informatique", rome: "M1855", secteur: "Informatique et numérique",    activites: ["collegues", "ordinateur"],
+    id: "developpeur", nom: "Développeur informatique", rome: "M1805", secteur: "Informatique et numérique",    activites: ["collegues", "ordinateur"],
     actions: ["analyser", "creer", "rechercher_tester", "concevoir"],
     environnement: ["bureau"],
     savoirFaire: ["Analyse de données", "Innovation", "Rédaction", "Gestion de projet"],
@@ -411,7 +411,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Hygiène hospitalière", "Protocoles de bionettoyage"]
   },
   {
-    id: "aes", nom: "Accompagnant éducatif et social (AES)", rome: "K1301", secteur: "Social et services à la personne",    activites: ["personnes_agees", "collegues", "personnes_handicap"],
+    id: "aes", nom: "Accompagnant éducatif et social (AES)", rome: "K1306", secteur: "Social et services à la personne",    activites: ["personnes_agees", "collegues", "personnes_handicap"],
     actions: ["soigner", "former"],
     environnement: ["sante", "domicile", "social_creche"],
     savoirFaire: ["Soins", "Transmission", "Accompagnement"],
@@ -491,7 +491,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Sécurité sur chantier", "Outillage"]
   },
   {
-    id: "menuisier_poseur", nom: "Menuisier poseur", rome: "F1607", secteur: "Bâtiment et travaux publics",    activites: ["clients", "outils", "materiaux"],
+    id: "menuisier_poseur", nom: "Menuisier poseur", rome: "F1616", secteur: "Bâtiment et travaux publics",    activites: ["clients", "outils", "materiaux"],
     actions: ["construire", "reparer"],
     environnement: ["domicile", "exterieur"],
     savoirFaire: ["Travail manuel", "Précision", "Lecture de plans", "Bâtiment"],
@@ -555,7 +555,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Gestes et postures", "Règles de sécurité"]
   },
   {
-    id: "agent_proprete_urbaine", nom: "Agent de propreté urbaine / Ripeur", rome: "K2303", secteur: "Propreté et gestion des déchets",    activites: ["collegues", "produits_dangereux"],
+    id: "agent_proprete_urbaine", nom: "Agent de propreté urbaine / Ripeur", rome: "K2307", secteur: "Propreté et gestion des déchets",    activites: ["collegues", "produits_dangereux"],
     actions: ["nettoyer", "transporter", "trier_environnement"],
     environnement: ["exterieur"],
     savoirFaire: ["Entretien", "Conduite", "Prévention des risques"],
@@ -980,7 +980,7 @@ const baseMetiersDetaillees = [
   // ---------- Commerce ----------
   {
     id: 'responsable_magasin', nom: 'Responsable de magasin', famille: 'Commerce', secteur: 'Commerce et vente',
-    rome: 'D1301', fap: null,
+    rome: 'D1302', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16) : code ROME
     // corrige, D1401 (ancien) = "Assistant commercial". D1301 (management
     // de magasin de detail) verifie
@@ -2495,14 +2495,39 @@ function lienFicheROME(metier) {
 // Retrouve une fiche de la base a partir d'un nom saisi (souple : accents,
 // pluriels, correspondance partielle). Renvoie null si rien ne matche.
 function metierParNom(nom) {
-  var fiche = _metierParNomTelQuel(nom);
-  if (fiche) { return fiche; }
-  // 3. Forme feminine (« Assistante de vie aux familles » pour « Assistant de vie aux familles ») : la base est ecrite au masculin
-  // (retour Denis 2026-09-30, « Vos savoirs » vide). Essayee seulement si rien n'a ete trouve tel quel.
   var masculin = _nomMetierAuMasculin(nom);
-  var feminin = masculin !== normaliserTexte(nom) ? _metierParNomTelQuel(masculin) : null;
-  // 4. Intitule choisi dans le repertoire elargi du ROME (13 800 intitules) : sa fiche se retrouve par le code du ROME (import du ROME, consigne 263)
-  return feminin || ficheDeIntituleChoisi(nom);
+  var estFeminin = masculin !== normaliserTexte(nom);
+  // 1. Nom exact d'une fiche.
+  var fiche = _metierParNomExact(nom);
+  if (fiche) { return fiche; }
+  // 2. Intitule choisi dans la liste du ROME (13 800 intitules) : son code du ROME fait foi, avant tout rapprochement par les mots.
+  // Sans cet ordre, « Caissier » (tenir une caisse) ouvrait la fiche « Caissier de l'emballage industriel » (travail du bois), 12/12/2026.
+  // Sans clic dans la liste : le meme nom ecrit tel quel dans la liste du ROME (masculin ou feminin), quand elle est deja chargee.
+  var choisie = ficheDeIntituleChoisi(nom) || ficheParCodeRome(_codeRomeAppellationExacte(nom));
+  if (choisie) { return choisie; }
+  // 3. Forme feminine exacte (« Assistante de vie aux familles ») : la base est ecrite au masculin (retour Denis 2026-09-30).
+  if (estFeminin) {
+    fiche = _metierParNomExact(masculin);
+    if (fiche) { return fiche; }
+  }
+  // 4. Rapprochement par les mots, en dernier recours.
+  return _metierParNomTelQuel(nom) || (estFeminin ? _metierParNomTelQuel(masculin) : null);
+}
+
+// Code du ROME d'un nom ecrit exactement comme dans la liste officielle (data/repertoireRome.js, chargee a la demande) ; vide sinon.
+var _indexAppellationsRome = null;
+function _codeRomeAppellationExacte(nom) {
+  if (typeof REPERTOIRE_ROME === 'undefined' || !REPERTOIRE_ROME || !REPERTOIRE_ROME.metiers) { return ''; }
+  if (!_indexAppellationsRome) {
+    _indexAppellationsRome = Object.create(null);
+    REPERTOIRE_ROME.metiers.forEach(function (m) {
+      [m[0], m[3]].forEach(function (x) {
+        var cle = x ? normaliserTexte(x) : '';
+        if (cle && !_indexAppellationsRome[cle]) { _indexAppellationsRome[cle] = m[1]; }
+      });
+    });
+  }
+  return _indexAppellationsRome[normaliserTexte(nom)] || '';
 }
 
 // Passe chaque mot d'un intitule de metier a sa forme masculine (trice/teur, euse/eur, ere/er, ienne/ien, e final apres consonne
@@ -2519,15 +2544,21 @@ function _nomMetierAuMasculin(nom) {
   }).join(' ');
 }
 
-function _metierParNomTelQuel(nom) {
+// Nom exact d'une fiche (nom court sans « / » ni parenthese), sans aucun rapprochement.
+function _metierParNomExact(nom) {
   var cible = normaliserTexte(nom);
   if (cible.length < 3) { return null; }
-  // 1. correspondance exacte (nom court sans / ni parenthese)
   for (var i = 0; i < baseMetiers.length; i++) {
     var court = normaliserTexte(baseMetiers[i].nom.split('/')[0].split('(')[0]);
     if (court === cible || normaliserTexte(baseMetiers[i].nom) === cible) { return baseMetiers[i]; }
   }
-  // 2. correspondance partielle par mots-cles
+  return null;
+}
+function _metierParNomTelQuel(nom) {
+  if (normaliserTexte(nom).length < 3) { return null; }
+  var exacte = _metierParNomExact(nom);
+  if (exacte) { return exacte; }
+  // Correspondance partielle par mots-cles
   for (var j = 0; j < baseMetiers.length; j++) {
     if (correspond(nom, baseMetiers[j].nom.split('/')[0].split('(')[0])) { return baseMetiers[j]; }
   }
