@@ -49,3 +49,4 @@ Points 1 à 15 : voir la consigne 819. Suites : numéros de téléphone du sas (
 - **Restent** : 489 phrases (audit puis maquette), numéros « vérifiés » (plan et maquette), film à refaire, points facultatifs de la priorité 4, premier lancement de la tournée de Claude (Denis, sur l'autre compte ; la construction est close depuis le 12/12/2026).
 - **Mise à jour** : le film « Voir les réglages du CV » est refait, mis en ligne et CLOS le 12/12/2026 (consigne 831).
 - **Mise à jour** : entrée en structure d'insertion (prescription) corrigée, mise en ligne et CLOSE le 12/12/2026 (consigne 832). Numéros : signe public abandonné, tri dans l'outil de veille à valider (consigne 833).
+- **Mise à jour** : numéros de téléphone (consignes 820 et 833) : tri construit dans l'outil de veille, mis en ligne et CLOS le 12/12/2026 ; reste à Denis de cliquer « Tenir pour bons » dans son outil.

@@ -192,6 +192,9 @@ function creerServeur(options) {
       case '/api/registre/controle/mensuel/etat': return repondreResultat(res, controleSas.bilanMensuel());
       case '/api/registre/controle/mensuel/nouvelle-adresse': return repondreResultat(res, controleSas.nouvelleAdresse(donnees));
       case '/api/registre/controle/numero-verifie': return repondreResultat(res, controleSas.numeroVerifie(donnees));
+      // Le tri des numéros (consigne 833) : lecture, puis le clic « tenir pour bons » qui n'écrit que la mention locale, jamais une fiche.
+      case '/api/registre/numeros/tri': return repondreResultat(res, controleSas.triNumeros());
+      case '/api/registre/numeros/tenir-pour-bons': return repondreResultat(res, controleSas.tenirNumerosPourBons());
       case '/api/registre/controle/mensuel/garder': return repondreResultat(res, controleSas.garderTelleQuelle(donnees));
       case '/api/registre/controle/mensuel/ne-plus-garder': return repondreResultat(res, controleSas.nePlusGarderTelleQuelle(donnees));
       case '/api/registre/controle/etat': return repondreResultat(res, controleSas.etat(Object.assign({}, donnees, { genre: 'registre' })));

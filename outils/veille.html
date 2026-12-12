@@ -7898,6 +7898,7 @@
       <option value="ctlnon" id="terrOptionCtl" style="display:none">Contrôle : pas tout retrouvé</option>
       <option value="numprouves" id="terrOptionNumP" style="display:none">Numéros : tous prouvés par le contrôle</option>
       <option value="nummain" id="terrOptionNumM" style="display:none">Numéros : à regarder à la main</option>
+      <option value="numsource" id="terrOptionNumS" style="display:none">Numéros : sans source, à vérifier</option>
       <option value="lot" id="terrOptionLot" style="display:none">Le lot du jour</option>
       <option value="inacc">Inaccessibles pour l'instant</option>
       <option value="aujourdhui">Vérifiées aujourd’hui</option>
@@ -7914,6 +7915,7 @@
     <button class="btn primaire" type="button" id="terrImporter">Importer plusieurs fiches</button>
     <button class="btn" type="button" id="terrSasOuvrir">Le sas</button>
   </div>
+  <div class="note" id="terrNumTri" style="display:none"><span>&#128222;</span><span><span id="terrNumTriTexte"></span> <button class="btn primaire petit" type="button" id="terrNumTenir" style="display:none"></button> <button class="btn petit" type="button" id="terrNumVoir" style="display:none">Voir ceux à vérifier</button></span></div>
   <div id="terrAjout" style="display:none" class="note"><div style="width:100%" id="terrAjoutContenu"></div></div>
   <div class="note" id="terrNoteOffres" style="display:none"><span>&#128161;</span><span><strong>Pages d'offres :</strong> une page est « à revérifier » dès 6 mois (elle perd sa pastille verte dans l'application) et disparaît à 12 mois. Ouvrez la page, vérifiez qu'une liste d'offres y figure, puis « Valider ». Le bouton « Contrôler les adresses » essaie d'ouvrir chaque page tout seul : il ne modifie rien et ne remplace jamais votre vérification à la main (beaucoup de sites refusent les contrôles automatiques).</span></div>
   <div id="terrVerifZone"></div>
@@ -8718,6 +8720,29 @@
     });
     return v;
   }
+  // Le tri des numéros (consigne 833) : pour Denis seul, jamais publié. Les comptes portent sur les deux registres ; le filtre, sur le registre affiché.
+  function terrNumRendre() {
+    var r = terr.numTri, boite = $d('terrNumTri'); if (!boite) { return; }
+    if (!r || terr.fichier === 'offres') { boite.style.display = 'none'; return; }
+    var s = function (n) { return n > 1 ? 's' : ''; };
+    boite.style.display = 'flex';
+    $d('terrNumTriTexte').innerHTML = '<strong>Numéros de téléphone (les deux registres) :</strong> ' + r.bons + ' tenu' + s(r.bons) + ' pour bon' + s(r.bons) + ', ' + r.avecSource + ' avec une source à valider d’un clic, ' + r.aVerifier + ' sans source, à vérifier à votre rythme. Rien de tout cela n’est montré au public : un numéro présent s’affiche toujours dans l’application.';
+    var b = $d('terrNumTenir'); b.style.display = r.avecSource ? '' : 'none'; b.disabled = false; b.textContent = 'Tenir pour bons les ' + r.avecSource + ' numéro' + s(r.avecSource) + ' qui ont une source';
+    $d('terrNumVoir').style.display = Object.keys(r.fiches[terr.fichier] || {}).length ? '' : 'none';
+  }
+  function terrNumCharger() {
+    if (terr.fichier === 'offres') { terr.numTri = null; terrNumRendre(); return Promise.resolve(); }
+    return appeler('/api/registre/numeros/tri', {}).then(function (r) { terr.numTri = r && r.ok ? r : null; terrNumRendre(); terrRendre(); });
+  }
+  function terrNumRestes(id) { return (terr.numTri && terr.numTri.fiches[terr.fichier] && terr.numTri.fiches[terr.fichier][id]) || null; }
+  $d('terrNumVoir').addEventListener('click', function () { $d('terrFiltre').value = 'numsource'; $d('terrRecherche').value = ''; $d('terrSecteur').value = ''; terrRendre(); });
+  $d('terrNumTenir').addEventListener('click', function () {
+    this.disabled = true;
+    appeler('/api/registre/numeros/tenir-pour-bons', {}).then(function (r) {
+      $d('terrResultat').innerHTML = r && r.ok ? note('ok', r.nombre + ' numéro' + (r.nombre > 1 ? 's' : '') + ' tenu' + (r.nombre > 1 ? 's' : '') + ' pour bon' + (r.nombre > 1 ? 's' : '') + ' d’après leur source. Aucune fiche n’est modifiée et rien n’est publié. Ils reviendront à valider dans un an.') : note('warn', esc((r && r.erreur) || 'Le choix n’a pas pu être gardé.'));
+      terrNumCharger(); regCtlCharger();
+    });
+  });
   function terrRendre() {
     var d = terr.donnees; if (!d) { return; }
     var q = ($d('terrRecherche').value || '').trim().toLowerCase(), filtre = $d('terrFiltre').value, sect = $d('terrSecteur').value;
@@ -8736,6 +8761,7 @@
       if (filtre === 'ctlnon') { var gv = regCtlVerdictDe(l); return gv === 'partiel' || gv === 'chercher' || gv === 'ouvrir'; }
       if (filtre === 'numprouves') { var np = regCtlNumeros(l); return !!np && np.amain === 0; }
       if (filtre === 'nummain') { var nm = regCtlNumeros(l); return !!nm && nm.amain > 0; }
+      if (filtre === 'numsource') { return !!terrNumRestes(l.id); }
       if (filtre === 'attente') { return !!terr.enAttente[l.id]; }
       if (filtre === 'derniers') { return !!l.modifieLe; }
       if (filtre === 'petites') { return sasPetite(l.valeurs); }
@@ -8752,7 +8778,7 @@
     var regle = d.regle || { revoirMois: 12, masqueeMois: 12 }, offres = terr.fichier === 'offres';
     $d('terrStats').textContent = offres
       ? d.lignes.length + ' pages : ' + vieux + ' à revérifier (' + regle.revoirMois + ' mois ou plus : plus de pastille verte ; ' + regle.masqueeMois + ' mois : retirée de l\'application), ' + sans + ' jamais vérifiée' + (sans > 1 ? 's' : '') + '. ' + lignes.length + ' affichée' + (lignes.length > 1 ? 's' : '') + '.'
-      : d.lignes.length + ' fiches : ' + sans + ' jamais vérifiée' + (sans > 1 ? 's' : '') + ', ' + vieux + ' vérifiée' + (vieux > 1 ? 's' : '') + ' il y a ' + regle.revoirMois + ' mois ou plus (à revérifier ; le site public ne les affiche plus comme à jour qu’à partir de ' + regle.masqueeMois + ' mois). ' + lignes.length + ' affichée' + (lignes.length > 1 ? 's' : '') + '.';
+      : d.lignes.length + ' fiches : ' + sans + ' jamais vérifiée' + (sans > 1 ? 's' : '') + ', ' + vieux + ' vérifiée' + (vieux > 1 ? 's' : '') + ' il y a ' + regle.revoirMois + ' mois ou plus (à revérifier ; à partir de ' + regle.masqueeMois + ' mois, le site public n’affiche plus leurs liens, mais garde les numéros de téléphone). ' + lignes.length + ' affichée' + (lignes.length > 1 ? 's' : '') + '.';
     terr.affichees = lignes;
     var h = lignes.map(function (l) {
       var ac = terr.enAttente[l.id], v = l.valeurs;
@@ -8764,6 +8790,7 @@
       else { actions = (v.date === d.aujourdhui ? '<button class="btn petit" type="button" disabled title="Déjà vérifiée aujourd\'hui : rien à valider">Déjà vérifiée aujourd\'hui</button>' : '<button class="btn petit" type="button" data-terr-valider="' + esc(l.id) + '">Valider</button>') + ' <button class="btn petit" type="button" data-terr-modifier="' + esc(l.id) + '">Modifier</button> <button class="btn petit" type="button" data-terr-supprimer="' + esc(l.id) + '">Supprimer</button>'; }
       if (!ac) { actions += ' ' + (l.attente ? '<button class="btn petit" type="button" data-terr-reafficher="' + esc(l.id) + '">Il est revenu : réafficher le lien</button> <button class="btn petit" type="button" data-terr-garder="' + esc(l.id) + '">Garder en attente</button>' : '<button class="btn petit" type="button" data-terr-inacc="' + esc(l.id) + '">Inaccessible pour l\'instant</button>'); }
       if (!ac) { actions += ' ' + verBoutonCarte('terr', l.id); }
+      if (!ac && filtre === 'numsource' && terrNumRestes(l.id)) { actions = '<div class="mini" style="margin-bottom:.4rem">Numéro à vérifier : <strong>' + esc(terrNumRestes(l.id).join(', ')) + '</strong> <button class="btn petit" type="button" data-terr-numbon="' + esc(l.id) + '">Ce numéro est bon</button></div>' + actions; }
       if (terr.fichier === 'employeurs' && (v.nature === 'enseigne' || v.nature === 'local') && l.etabs && l.etabs.length) { actions = '<div style="margin-bottom:.3rem">' + htmlBoutonsAutresMagasins(v.nom, l.etabs, l.depsEnseigne, v.nature, 'pub|' + l.id) + '</div>' + actions; }
       if (l.magasinsReleves && !ac && terr.modif !== l.id) {
         var nbRel = (l.magasinsReleves.nouveaux || []).length, nbCompl = (l.magasinsReleves.complements || []).length;
@@ -8832,13 +8859,14 @@
     var oc = $d('terrOptionCtl'); oc.style.display = d.controleRegistre ? '' : 'none'; oc.disabled = !d.controleRegistre; if (!d.controleRegistre && $d('terrFiltre').value === 'ctlnon') { $d('terrFiltre').value = 'tout'; }
     // Les deux piles de numéros (consigne 749) : seulement avec un contrôle de registre ET un registre qui a des numéros (jamais les pages d'offres).
     var aNum = !!d.controleRegistre && terr.fichier !== 'offres';
+    var os = $d('terrOptionNumS'); os.style.display = offres ? 'none' : ''; os.disabled = offres; if (offres && $d('terrFiltre').value === 'numsource') { $d('terrFiltre').value = 'tout'; }
     ['terrOptionNumP', 'terrOptionNumM'].forEach(function (id) { var o = $d(id); o.style.display = aNum ? '' : 'none'; o.disabled = !aNum; if (!aNum && $d('terrFiltre').value === o.value) { $d('terrFiltre').value = 'tout'; } });
     $d('terrImporter').style.display = offres ? 'none' : ''; $d('terrSasOuvrir').style.display = offres ? 'none' : '';
   }
   function terrCharger() {
     return appeler('/api/territoire/lister', { fichier: terr.fichier }).then(function (r) {
       if (!r.ok) { $d('terrResultat').innerHTML = note('warn', esc(r.erreur || 'Liste impossible.')); return; }
-      terr.donnees = r; terrListeCommunes(); terrAdapterRegistre(); terrRemplirSecteurs(); terrRendre(); regCtlCharger();
+      terr.donnees = r; terrListeCommunes(); terrAdapterRegistre(); terrRemplirSecteurs(); terrRendre(); regCtlCharger(); terrNumCharger();
       if (terr.fichier === 'employeurs') { terrChargerIdsSas(); }
       $d('terrAjoutContenu').innerHTML = terrChamps({}, true) + '<label style="display:flex;gap:.4rem;align-items:center;margin:.4rem 0"><input type="checkbox" id="terrAjoutDater" style="width:auto"> J\'ai ouvert l\'adresse, la page est bonne (elle sera datée d\'aujourd\'hui)</label><button class="btn primaire" type="button" id="terrAjouterOk">Mettre dans la liste</button> <span id="terrAjoutMessage" class="mini"></span>';
     });
@@ -8937,6 +8965,14 @@
     var t = e.target; if (!t || !t.getAttribute) { return; }
     var v = t.getAttribute('data-terr-valider'), m = t.getAttribute('data-terr-modifier'), su = t.getAttribute('data-terr-supprimer'), re = t.getAttribute('data-terr-retirer'), ok = t.getAttribute('data-terr-ok'), non = t.getAttribute('data-terr-non');
     var ia = t.getAttribute('data-terr-inacc'), iok = t.getAttribute('data-terr-inacc-ok'), rea = t.getAttribute('data-terr-reafficher'), gar = t.getAttribute('data-terr-garder');
+    var nb = t.getAttribute('data-terr-numbon');
+    if (nb) {
+      appeler('/api/registre/controle/numero-verifie', { fichier: terr.fichier, id: nb }).then(function (rt) {
+        $d('terrResultat').innerHTML = rt && rt.ok ? note('ok', 'Numéro noté comme vérifié.') : note('warn', 'Le numéro n’a pas pu être noté comme vérifié. ' + esc((rt && rt.erreur) || ''));
+        terrNumCharger(); regCtlCharger();
+      });
+      return;
+    }
     if (v) { terr.enAttente[v] = { op: 'valider', id: v }; }
     else if (m) { terr.modif = m; terr.inacc = null; }
     else if (ia) { terr.inacc = ia; terr.modif = null; }
@@ -8957,7 +8993,7 @@
       // Le numéro vérifié est noté tout de suite sur ce poste (rien n'est publié par cette case). Sans numéro saisi, rien à noter : la case vaut seulement vérification.
       if (caseTel && caseTel.checked && nouv.telephone) {
         appeler('/api/registre/controle/numero-verifie', { fichier: terr.fichier, id: ok, numero: nouv.telephone || '' }).then(function (rt) {
-          if (rt && rt.ok) { $d('terrResultat').innerHTML = note('ok', 'Numéro de téléphone noté comme vérifié. Il ne sera plus signalé « non retrouvé » tant qu’il ne change pas.'); regCtlCharger(); if (typeof window.majTestRafraichir === 'function') { window.majTestRafraichir(); } }
+          if (rt && rt.ok) { $d('terrResultat').innerHTML = note('ok', 'Numéro de téléphone noté comme vérifié. Il ne sera plus signalé « non retrouvé » tant qu’il ne change pas.'); regCtlCharger(); terrNumCharger(); if (typeof window.majTestRafraichir === 'function') { window.majTestRafraichir(); } }
           else { $d('terrResultat').innerHTML = note('warn', 'Le numéro n’a pas pu être noté comme vérifié. ' + esc((rt && rt.erreur) || '')); }
         });
       }
@@ -9229,7 +9265,7 @@
     if (!d || terr.fichier === 'offres') { return ''; }
     d.lignes.forEach(function (l) { var n = regCtlNumeros(l); if (!n) { return; } pr += n.prouves; am += n.amain; if (n.amain) { fiches++; g[n.raison] += n.amain; } });
     if (!pr && !am) { return ''; }
-    return 'Numéros : ' + pr + ' prouvé' + (pr > 1 ? 's' : '') + ' par le contrôle (écrits sur une page, dans l’annuaire officiel ou vérifiés par vous), ' + am + ' à regarder à la main sur ' + fiches + ' fiche' + (fiches > 1 ? 's' : '')
+    return 'Numéros : ' + pr + ' prouvé' + (pr > 1 ? 's' : '') + ' par le contrôle (écrits sur une page, dans l’annuaire officiel ou vérifiés ou tenus pour bons par vous), ' + am + ' à regarder à la main sur ' + fiches + ' fiche' + (fiches > 1 ? 's' : '')
       + (am ? ' (' + g.ferme + ' : le site refuse les robots ou ne répond pas ; ' + g.sanssite + ' : pas de site ; ' + g.absent + ' : site lu, numéro absent)' : '') + '. Les filtres « Numéros » séparent les deux piles. Le contrôle ne prouve ni que le numéro sonne, ni que c’est le bon établissement : le « C’est bon » reste le vôtre.';
   }
   function regCtlAppliquer(r) { regCtl.res = r.resultats || {}; regCtl.enCours = !!r.enCours; regCtl.fait = r.fait || 0; regCtl.total = r.total || 0; regCtl.erreur = r.erreur || ''; }

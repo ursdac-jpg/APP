@@ -1023,27 +1023,27 @@
     },
     {
       "id": "numeros-sas-avant-retrait-octobre-2027",
-      "titre": "Numéros de téléphone du sas : décider avant le premier retrait automatique (17/10/2027)",
-      "date": "2027-09-15",
+      "titre": "Numéros de téléphone : la vérification annuelle",
+      "date": "2027-12-15",
       "estimee": false,
-      "pourquoi": "Les quelque 2 400 numéros du sas ont tous une date de vérification d'octobre à décembre 2026. Au bout de douze mois la règle de l'application les retire de l'affichage : les premiers le 17/10/2027. Denis n'a pas le temps de les vérifier un par un, et certains ne sont plus vérifiables (affiches, papiers de bureaux).",
-      "quoi": "Compter combien de numéros ne sont pas vérifiés et vont être retirés. Proposer à Denis soit d'en faire vérifier une partie (lancer le contrôle), soit de prolonger de douze mois ceux qui ne peuvent pas l'être (décision de Denis, consigne 820), soit d'appliquer la règle (retrait). Ne rien retirer sans sa réponse.",
+      "pourquoi": "Les numéros tenus pour bons d'après leur source le sont pour un an : ils reviennent à valider. Aucun numéro n'est plus retiré de l'application avec l'âge (consigne 833).",
+      "quoi": "Dans l'outil de veille, « Qui fait quoi » : lire la ligne « Numéros de téléphone », proposer à Denis de valider d'un clic ceux qui ont une source et de regarder à son rythme ceux sans source. Ne rien retirer.",
       "fichiers": [
+        "outils/veilleControleSas.js",
         "modules/mon-territoire/contenu/employeurs.txt",
-        "modules/mon-territoire/contenu/lieux.txt",
-        "modules/mon-territoire/logique.js"
+        "modules/mon-territoire/contenu/lieux.txt"
       ],
       "sources": [],
       "faite": null,
       "creee_le": "2026-12-12",
       "reprise": {
-        "phrase": "Décider du sort des numéros du sas avant le 17/10/2027",
-        "contexte": "Lire la consigne 820 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md : compter les numéros non vérifiés par date, proposer à Denis vérifier, prolonger ou retirer, ne rien retirer sans sa réponse."
+        "phrase": "Faire la vérification annuelle des numéros de téléphone",
+        "contexte": "Consigne 833 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md : tri des numéros dans l'outil de veille ; rien n'est affiché au public, rien n'est retiré."
       },
       "miseAJour": {
         "module": "Qui fait quoi",
         "rubriques": [
-          "Numéros de téléphone des employeurs et des structures : vérification, prolongation ou retrait"
+          "Numéros de téléphone des employeurs et des structures : vérification annuelle"
         ],
         "nouveaute": "Non : mise à jour de données"
       }

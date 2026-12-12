@@ -524,3 +524,30 @@ test('test du mois : un registre publié est contrôlé en ENTIER, au-delà de 1
     assert.strictEqual(c.demarrer({ genre: 'sas', fichier: 'lieux', tout: true }).total, 1000, 'le sas reste contrôlé par paquets'); await c.attendre();
   } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
 });
+
+test('tri des numéros (consigne 833) : un clic tient pour bons ceux qui ont une source, les autres restent à vérifier, et la mention dure un an', () => {
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'ctl-tri-'));
+  try {
+    const lieu = (id, telephone, source) => ({ id: id, valeurs: { nom: id, commune: 'Bergerac', site: '', telephone: telephone, source: source }, etabs: [] });
+    const tables = { lieux: [lieu('avec-source', '05 53 00 00 01', 'Annuaire de l’administration'), lieu('assistant', '05 53 00 00 02', 'proposée par un assistant, source non donnée'),
+      lieu('affiche', '05 53 00 00 03', 'Petite structure ; Relevé sur une affiche'), lieu('court', '115', 'proposée par un assistant, source non donnée'), lieu('sans-numero', '', 'x')], employeurs: [] };
+    const depot = { listerTerritoire: (n) => ({ ok: true, lignes: tables[n] || [] }) };
+    let jour = '2026-12-12T09:00:00';
+    const c = creerControleSas(dossier, depot, { maintenant: () => jour });
+    let r = c.triNumeros();
+    assert.deepStrictEqual([r.bons, r.avecSource, r.aVerifier], [1, 1, 2]);
+    assert.deepStrictEqual(Object.keys(r.fiches.lieux).sort(), ['affiche', 'assistant']);
+    assert.deepStrictEqual(c.tenirNumerosPourBons(), { ok: true, nombre: 1 });
+    r = c.triNumeros(); assert.deepStrictEqual([r.bons, r.avecSource, r.aVerifier], [2, 0, 2]);
+    // vérifié à la main : le numéro sort de la liste à vérifier
+    assert.strictEqual(c.numeroVerifie({ fichier: 'lieux', id: 'assistant' }).ok, true);
+    r = c.triNumeros(); assert.deepStrictEqual([r.bons, r.aVerifier], [3, 1]);
+    // un an plus tard : la mention « d'après la source » est retombée, la vérification à la main reste
+    jour = '2027-12-13T09:00:00';
+    r = c.triNumeros(); assert.deepStrictEqual([r.bons, r.avecSource, r.aVerifier], [2, 1, 1]);
+    // un numéro qui change redevient à valider
+    jour = '2026-12-13T09:00:00';
+    tables.lieux[0].valeurs.telephone = '05 53 00 00 09';
+    assert.strictEqual(c.triNumeros().avecSource, 1);
+  } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
+});

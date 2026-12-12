@@ -30,10 +30,10 @@ test('mtFraicheur : sans date, récente, à revérifier au bout de 12 mois, date
   assert.equal(L.mtFraicheur('2026-11-01', '2026-10-12'), 'future');
 });
 
-test('mtContactAffichable : rien ne s\'affiche sans date récente, jamais un téléphone périmé', () => {
+test('mtContactAffichable : pas de site sans date récente ; un numéro que nous avons reste affiché', () => {
   const ligne = { date: '2026-10-12', site: 'https://a.fr/', telephone: '05 53 00 00 00', recrutement: '' };
   assert.deepEqual(L.mtContactAffichable(ligne, '2026-10-20'), { site: true, telephone: true, recrutement: false });
-  assert.deepEqual(L.mtContactAffichable(ligne, '2028-01-01'), { site: false, telephone: false, recrutement: false });
+  assert.deepEqual(L.mtContactAffichable(ligne, '2028-01-01'), { site: false, telephone: true, recrutement: false });
   assert.deepEqual(L.mtContactAffichable({ date: '', site: 'https://a.fr/', telephone: '', recrutement: '' }, '2026-10-20'), { site: false, telephone: false, recrutement: false });
 });
 
@@ -223,7 +223,7 @@ test('petites structures : mail, marque et contacts (mtParserLieux, mtVerifierLi
   const st = L.mtLieuEnStructure(lieu, '2026-10-20', null);
   assert.equal(st.telephone, '05 53 00 00 01'); assert.equal(st.mail, 'contact@exemple.fr'); assert.equal(st.petite, true); assert.equal(st.commune, 'Bergerac'); assert.equal(st.coordonnees, true);
   const vieux = L.mtLieuEnStructure(lieu, '2028-10-20', null);
-  assert.equal(vieux.telephone, ''); assert.equal(vieux.mail, ''); assert.equal(vieux.coordonnees, false, 'plus de 12 mois : aucune coordonnée affichée');
+  assert.ok(vieux.telephone, 'plus de 12 mois : le numéro reste affiché (consigne 833)'); assert.equal(vieux.mail, ''); assert.equal(vieux.coordonnees, false, 'plus de 12 mois : mail et adresse retirés');
   assert.equal(L.mtLieuEnStructure(L.mtParserLieux(ancienne).lignes[0], '2026-10-20', null).petite, false);
 });
 
@@ -264,7 +264,7 @@ test('carte de structure partagée : téléphone et mail cliquables et datés, p
   assert.ok(h.indexOf('Petite structure locale') !== -1 && h.indexOf('coordonnées vérifiées le le-2026-10-12') !== -1 && h.indexOf('téléphonez ou écrivez') !== -1);
   assert.ok(h.indexOf('Un atelier &lt;b&gt;') !== -1, 'le nom est échappé');
   const vieux = L.mtCarteStructureHtml(L.mtLieuEnStructure(lieu, '2028-10-20', null), {});
-  assert.ok(vieux.indexOf('tel:') === -1 && vieux.indexOf('mailto:') === -1 && vieux.indexOf('pas encore vérifiées') !== -1, 'sans date récente : aucune coordonnée');
+  assert.ok(vieux.indexOf('05&nbsp;53&nbsp;00&nbsp;00&nbsp;01') !== -1 && vieux.indexOf('mailto:') === -1 && vieux.indexOf('Coordonnées à revérifier : appelez avant de vous déplacer.') !== -1, 'plus de 12 mois : le numéro reste, le mail est retiré, la fiche est dite à revérifier');
   const grosse = L.mtCarteStructureHtml({ titre: 'Un service', detail: 'd', url: 'https://a.fr/', verifie: true, date: '2026-10-12' }, {});
   assert.ok(grosse.indexOf('adresse vérifiée le') !== -1 && grosse.indexOf('Petite structure') === -1, 'structure de collecte : comme avant');
 });

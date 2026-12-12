@@ -1024,7 +1024,7 @@ function _mtRenduFiche() {
   var telsMagasins = e.etablissementsListe.some(function (x) { return x.telephone; });
   var lieux = e.etablissementsListe.map(function (x, i) {
     // Le numéro du magasin est écrit sur sa propre ligne, sous la commune (consigne 309) ; sur téléphone portable, le bouton « Appeler le ... » compose directement.
-    var ligneTel = x.telephone && fraicheur === 'recente' ? '<span class="d-block ms-4"><i class="bi bi-telephone"></i> Téléphone : ' + mtTelephoneAffiche(x.telephone) + '</span>'
+    var ligneTel = x.telephone ? '<span class="d-block ms-4"><i class="bi bi-telephone"></i> Téléphone : ' + mtTelephoneAffiche(x.telephone) + '</span>'
       : (telsMagasins && !x.telephone && !e.telephone && !x.genere ? '<span class="d-block ms-4 text-muted"><i class="bi bi-telephone"></i> Téléphone : numéro en cours de vérification</span>' : '');
     return '<span class="d-block mb-1"><span class="d-block"><i class="bi bi-geo-alt"></i> <strong>' + _mtEsc(_mtCommuneCp(x.commune)) + '</strong>' + (x.adresse ? ' : ' + _mtEsc(x.adresse) : '') +
       (x.adresse && fraicheur === 'recente' ? ' ' + boutonCarteHtml(mtUrlCarte(e.nom + ', ' + x.adresse + ', ' + x.commune)) : '') + '</span>' + ligneTel + '</span>'; }).join('');
@@ -1032,7 +1032,7 @@ function _mtRenduFiche() {
     : fraicheur === 'a-reverifier' ? 'Vérifié le ' + _mtDateFr(e.date) + ' : à revérifier, appelez avant de vous déplacer' : 'Pas encore vérifié';
   var pastilles = e.nature === 'interim' ? '<span class="badge rounded-pill text-bg-light me-1">Inscription à l’agence</span>' : e.modesListe.map(function (m) { return '<span class="badge rounded-pill text-bg-light me-1">' + _mtEsc(MT_MODES[m] || m) + '</span>'; }).join('');
   var infos = '<span class="d-block"><i class="bi bi-building"></i> ' + _mtNatureLibelle(e) + (e.nature === 'interim' ? '' : ' · ' + _mtEsc(_mtLibelleSecteur(e.secteur))) + '</span>' + lieux +
-    (e.telephone ? '<span class="d-block"><i class="bi bi-telephone"></i> <strong>' + (e.nature === 'interim' ? 'Téléphone de l’agence' : (e.telephoneUnMagasin ? 'Numéro d’un des magasins de l’enseigne' : telsMagasins ? 'Numéro général de l’enseigne' : 'Téléphone du standard')) + '</strong> : ' + (aff.telephone ? mtTelephoneAffiche(e.telephone) : 'numéro en cours de vérification') + '</span>' : '') +
+    (e.telephone ? '<span class="d-block"><i class="bi bi-telephone"></i> <strong>' + (e.nature === 'interim' ? 'Téléphone de l’agence' : (e.telephoneUnMagasin ? 'Numéro d’un des magasins de l’enseigne' : telsMagasins ? 'Numéro général de l’enseigne' : 'Téléphone du standard')) + '</strong> : ' + mtTelephoneAffiche(e.telephone) + '</span>' : '') +
     '<span class="d-block"><i class="bi bi-clock-history"></i> ' + _mtEsc(verifie) + '</span>';
   var actions = '';
   if (aff.site) { actions += _mtBoutonLienExterne(e.site, 'Voir le site') + ' '; }

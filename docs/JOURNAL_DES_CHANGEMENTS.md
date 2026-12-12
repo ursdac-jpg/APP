@@ -795,3 +795,4 @@
 - 2026-12-12 : téléphone, le bouton « Retour » qui ramène au module d'origine (depuis le Lexique par exemple) passe à 44 px de haut, et le bouton qui échange le nom et le prénom à 44 px de large (taille minimale d'un bouton tactile).
 - 2026-12-12 : CV, le film « Voir les réglages du CV » (ordinateur et téléphone, avec ses extraits par rubrique) est refait avec les boutons actuels : « Au hasard », « Les plus utiles », l'en-tête et le retour au choix simple.
 - 2026-12-12 : Qui fait quoi et Comprendre le cadre, on entre dans une structure d'insertion avec une prescription (d'un conseiller ou d'une structure), et non avec « l'accord d'un conseiller » : 47 fiches et les explications corrigées.
+- 2026-12-12 : Qui fait quoi, un numéro de téléphone présent reste affiché même après douze mois ; dans l'outil de veille, tri des numéros (tenus pour bons d'un clic, ou à vérifier).

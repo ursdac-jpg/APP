@@ -235,10 +235,11 @@ function mtFraicheur(dateIso, aujourdhuiIso) {
   return (m >= MT_VALIDITE_MOIS) ? 'a-reverifier' : 'recente';
 }
 
-// Un site cliquable et un téléphone ne s'affichent que si la ligne est datée de moins de 12 mois.
+// Un site cliquable ne s'affiche que si la ligne est datée de moins de 12 mois. Un numéro de téléphone que nous avons s'affiche toujours, sans limite de durée
+// (consigne 833, Denis, 12/12/2026 : « si on a le numéro, on l'affiche » ; le bouton « Signaler une erreur ou un changement » est le recours).
 function mtContactAffichable(ligne, aujourdhuiIso) {
   var ok = mtFraicheur(ligne && ligne.date, aujourdhuiIso) === 'recente';
-  return { site: ok && !!(ligne && ligne.site), telephone: ok && !!(ligne && ligne.telephone), recrutement: ok && !!(ligne && ligne.recrutement) };
+  return { site: ok && !!(ligne && ligne.site), telephone: !!(ligne && ligne.telephone), recrutement: ok && !!(ligne && ligne.recrutement) };
 }
 
 // ------------------------------------------------------------
@@ -508,14 +509,14 @@ function mtLieuxDuRayon(lieux, rayon) {
 // Même forme que les structures lues dans la collecte d'un rayon : { titre, detail, url, verifie, date, portee }. Le lien n'est cliquable que si la ligne est datée de moins de 12 mois.
 function mtLieuEnStructure(lieu, aujourdhuiIso, commune) {
   var ok = mtFraicheur(lieu.date, aujourdhuiIso) === 'recente';
-  // Téléphone, mail et commune : montrés seulement avec une date de moins de 12 mois (jamais une coordonnée que Denis n'a pas confirmée).
-  return { id: lieu.id, titre: lieu.nom, detail: lieu.description, commune: lieu.commune || '', telephone: ok ? (lieu.telephone || '') : '', mail: ok ? (lieu.mail || '') : '', adresse: ok ? (lieu.adresse || '') : '', petite: mtPetiteStructure(lieu), enAttente: !!lieu.enAttente, coordonnees: ok && !!(lieu.telephone || lieu.mail || lieu.adresse || lieu.site), url: (ok && lieu.site) ? lieu.site : '', verifie: ok && !!lieu.site, date: ok ? lieu.date : '', portee: lieu.portee, type: lieu.type, couvre: mtZoneCouvre(lieu.zone, commune) };
+  // Mail et adresse : montrés seulement avec une date de moins de 12 mois. Le téléphone s'affiche toujours (consigne 833).
+  return { id: lieu.id, titre: lieu.nom, detail: lieu.description, commune: lieu.commune || '', telephone: lieu.telephone || '', mail: ok ? (lieu.mail || '') : '', adresse: ok ? (lieu.adresse || '') : '', petite: mtPetiteStructure(lieu), enAttente: !!lieu.enAttente, coordonnees: ok && !!(lieu.telephone || lieu.mail || lieu.adresse || lieu.site), url: (ok && lieu.site) ? lieu.site : '', verifie: ok && !!lieu.site, date: ok ? lieu.date : '', portee: lieu.portee, type: lieu.type, couvre: mtZoneCouvre(lieu.zone, commune) };
 }
 
 // ------------------------------------------------------------
 // CARTE D'UNE STRUCTURE : UNE SEULE pour « Comprendre le cadre » (Près de chez moi) ET « Qui fait quoi » (brique B.31, chantier petites structures, 2026-10-19).
 // s = { titre, detail, type, commune, telephone, mail, url, verifie, date, couvre, petite, coordonnees } (voir mtLieuEnStructure). Une structure venue d'une collecte
-// (sans téléphone ni mail) est acceptée : seuls les champs présents s'affichent. Téléphone, mail et site ne sont jamais présents sans une date de moins de 12 mois.
+// (sans téléphone ni mail) est acceptée : seuls les champs présents s'affichent. Mail et site ne sont jamais présents sans une date de moins de 12 mois ; le téléphone reste (consigne 833).
 // o = { dateFr: fonction de mise en forme d'une date, communeAffichee: « Bergerac (24100) », texteNonVerifie }
 // ------------------------------------------------------------
 function mtEchapperHtml(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -574,7 +575,7 @@ function mtCarteStructureHtml(s, o) {
   // Fiche « inaccessible pour l'instant » : jamais de lien, un message neutre, et le téléphone quand il y en a un (voir mtAppliquerAttente).
   if (s.enAttente) { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-pause-circle"></i> ' + e(MT_MESSAGE_ATTENTE + (s.telephone ? MT_MESSAGE_ATTENTE_TELEPHONE : '')) + '</span>'; }
   else if (coord) { h += '<span class="comprendre-le-cadre-source-date">' + (contacts ? 'coordonnées' : 'adresse') + ' vérifiée' + (contacts ? 's' : '') + ' le ' + e(dateFr(s.date)) + '</span>'; }
-  else { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-clock-history"></i> ' + e(o.texteNonVerifie || (s.petite ? 'Coordonnées pas encore vérifiées ou à revérifier.' : 'Adresse pas encore vérifiée ou à revérifier.')) + '</span>'; }
+  else { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-clock-history"></i> ' + e(o.texteNonVerifie || (s.telephone ? 'Coordonnées à revérifier : appelez avant de vous déplacer.' : (s.petite ? 'Coordonnées pas encore vérifiées ou à revérifier.' : 'Adresse pas encore vérifiée ou à revérifier.'))) + '</span>'; }
   if (s.petite && coord) { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-info-circle"></i> Une petite structure : téléphonez ou écrivez avant de vous déplacer, les horaires peuvent changer.</span>'; }
   // Signalement d'une adresse fermée, d'un numéro faux ou d'un changement (05/11/2026) : le formulaire de retours existant (js/app.js), avec le nom de la structure déjà indiqué. o.signaler === false : sans le bouton.
   if (o.signaler !== false) { h += mtBoutonSignalerCarteHtml('Structure « ' + String(s.titre || '').slice(0, 80) + ' » (qui fait quoi)'); }

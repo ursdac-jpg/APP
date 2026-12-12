@@ -327,7 +327,7 @@ function creerControleSas(racine, depot, options) {
   }
   // Rend les résultats du test avec les numéros vérifiés à la main comptés comme retrouvés ; le verdict « numéro à compléter » devient « complet » s'il ne restait que cela.
   function avecNumerosVerifies(fichier, res) {
-    const ver = lireNumeros(), ids = Object.keys(res || {}).filter(function (id) { return ver[fichier + ':' + id] && (res[id].numeros || []).some(function (n) { return !n.trouve; }); });
+    const ver = lireNumeros(), ids = Object.keys(res || {}).filter(function (id) { return mentionValable(ver[fichier + ':' + id]) && (res[id].numeros || []).some(function (n) { return !n.trouve; }); });
     if (!ids.length) { return res; }
     const courants = numerosDesFiches(fichier), sortie = Object.assign({}, res);
     ids.forEach(function (id) {
@@ -352,6 +352,55 @@ function creerControleSas(racine, depot, options) {
     if (!gardes.length) { return { ok: false, erreur: 'Aucun numéro à vérifier sur cette fiche.' }; }
     const tous = lireNumeros(); tous[fichier + ':' + id] = { numeros: gardes, date: jourDuPoste() };
     return ecrireNumeros(tous) ? { ok: true } : { ok: false, erreur: 'Le choix n’a pas pu être gardé sur ce poste.' };
+  }
+  // LE TRI DES NUMÉROS (consigne 833, Denis, 12/12/2026), pour l'outil seulement : rien de tout cela n'est lu par l'application ni affiché au public.
+  // « Bons » : numéro court (115, 3949...), retrouvé par le contrôle, vérifié par Denis, ou tenu pour bon d'après sa source depuis moins d'un an.
+  // « Avec une source » : les autres numéros d'une fiche qui cite une source ; un clic les tient pour bons. « À vérifier » : source non documentée ou papier.
+  function mentionValable(v) {
+    if (!v) { return false; }
+    if (v.origine !== 'source') { return true; }
+    const t = jourDuPoste();
+    return String(v.date || '') > (Number(t.slice(0, 4)) - 1) + t.slice(4);
+  }
+  function sourceDocumentee(source) {
+    const s = String(source || '').trim();
+    return !!s && !/non donn|non document|proposée par un assistant|affiche|papier|flyer|dépliant/i.test(s);
+  }
+  function fichesANumeros() {
+    const sortie = [], ver = lireNumeros();
+    ['lieux', 'employeurs'].forEach(function (fichier) {
+      const liste = depot.listerTerritoire(fichier), res = espace('registre', fichier).resultats;
+      (liste && liste.ok ? liste.lignes : []).forEach(function (l) {
+        const numeros = tachesDeCarte(l, fichier).numeros.filter(function (n) { return chiffres(n); });
+        if (!numeros.length) { return; }
+        const prouves = ((res[l.id] && res[l.id].numeros) || []).filter(function (n) { return n.trouve; }).map(function (n) { return chiffres(n.numero); });
+        const v = ver[fichier + ':' + l.id], tenus = mentionValable(v) ? (v.numeros || []) : [];
+        const restes = numeros.filter(function (n) { const c = chiffres(n); return c.length > 4 && prouves.indexOf(c) === -1 && tenus.indexOf(c) === -1; });
+        sortie.push({ fichier: fichier, id: l.id, numeros: numeros, restes: restes, source: String((l.valeurs || {}).source || '') });
+      });
+    });
+    return sortie;
+  }
+  function triNumeros() {
+    const r = { ok: true, bons: 0, avecSource: 0, aVerifier: 0, fiches: { lieux: {}, employeurs: {} } };
+    fichesANumeros().forEach(function (f) {
+      r.bons += f.numeros.length - f.restes.length;
+      if (!f.restes.length) { return; }
+      if (sourceDocumentee(f.source)) { r.avecSource += f.restes.length; return; }
+      r.aVerifier += f.restes.length; r.fiches[f.fichier][f.id] = f.restes;
+    });
+    return r;
+  }
+  function tenirNumerosPourBons() {
+    const tous = lireNumeros(), jour = jourDuPoste();
+    let nombre = 0;
+    fichesANumeros().forEach(function (f) {
+      if (!f.restes.length || !sourceDocumentee(f.source)) { return; }
+      nombre += f.restes.length;
+      tous[f.fichier + ':' + f.id] = { numeros: f.numeros.map(chiffres), date: jour, origine: 'source' };
+    });
+    if (!nombre) { return { ok: true, nombre: 0 }; }
+    return ecrireNumeros(tous) ? { ok: true, nombre: nombre } : { ok: false, erreur: 'Le choix n’a pas pu être gardé sur ce poste.' };
   }
   function nePlusGarderTelleQuelle(donnees) {
     const d = donnees || {}, cle = String(d.fichier || '') + ':' + String(d.id || ''), g = lireGardees();
@@ -422,7 +471,7 @@ function creerControleSas(racine, depot, options) {
   // Pour les essais : attend la fin du contrôle en cours.
   function attendre() { return new Promise(function (ok) { (function boucle() { if (!travail.enCours) { ok(); } else { setTimeout(boucle, 5); } })(); }); }
 
-  return { demarrer: demarrer, etat: etat, attendre: attendre, demarrerMensuel: demarrerMensuel, demarrerMisesDeCote: demarrerMisesDeCote, bilanMensuel: bilanMensuel, nouvelleAdresse: nouvelleAdresse, numeroVerifie: numeroVerifie, garderTelleQuelle: garderTelleQuelle, nePlusGarderTelleQuelle: nePlusGarderTelleQuelle, chemin: function (genre, fichier) { return cheminDe(genre || 'sas', fichier || 'employeurs'); } };
+  return { demarrer: demarrer, etat: etat, attendre: attendre, demarrerMensuel: demarrerMensuel, demarrerMisesDeCote: demarrerMisesDeCote, bilanMensuel: bilanMensuel, nouvelleAdresse: nouvelleAdresse, numeroVerifie: numeroVerifie, triNumeros: triNumeros, tenirNumerosPourBons: tenirNumerosPourBons, garderTelleQuelle: garderTelleQuelle, nePlusGarderTelleQuelle: nePlusGarderTelleQuelle, chemin: function (genre, fichier) { return cheminDe(genre || 'sas', fichier || 'employeurs'); } };
 }
 
 module.exports = { creerControleSas: creerControleSas, tachesDeCarte: tachesDeCarte, lireRepertoire: lireRepertoire, verdictDe: verdictDe, resume: resume, FICHIERS_CONTROLABLES: FICHIERS_CONTROLABLES, RE_PROTECTION_ROBOTS: RE_PROTECTION_ROBOTS };
