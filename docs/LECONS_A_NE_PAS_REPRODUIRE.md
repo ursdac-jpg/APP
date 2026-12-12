@@ -2122,3 +2122,6 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 
 ### 9.287 - Film tourné sur un réglage déjà allumé (2026-12-12)
 **Symptôme** : le film du dégradé éteignait le dégradé par son premier clic, puis cliquait des flèches grisées ; sur téléphone, le modèle choisi n'avait pas de dégradé. **Cause** : scénario écrit en supposant l'état de départ du réglage. **Règle** : dans un scénario, lire l'état (aria-pressed, bouton grisé) avant de cliquer, remettre l'état de départ à la fin, et regarder des images du film (planche) avant de l'installer, sur chacune des deux versions.
+
+### 9.288 - Dire « pas branché » d'après la liste de tâches au lieu du code (2026-12-12)
+**Symptôme** : j'ai dit à Denis que le ROME n'était pas branché et que les 489 phrases de compétences n'étaient affichées nulle part ; les deux étaient faux (1 789 fiches chargées par `index.html`, phrases utilisées dans « Ce que fait ce métier »). **Cause** : je me suis fié à d'anciennes lignes `[À FAIRE]` périmées de `docs/TACHES_VALIDEES.md`, sans grep du code. **Règle** : avant d'écrire qu'une chose « n'est pas branchée », « n'est affichée nulle part » ou « reste à faire », chercher son nom dans `index.html` et `js/` (une commande) ; une ligne de liste de tâches n'est jamais une preuve.

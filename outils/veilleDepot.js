@@ -27,6 +27,7 @@ const { creerPont, FICHIERS: pontFichiers } = require('./veillePont.js');
 const chg = require('./veilleChangements.js');
 const verif = require('./veilleVerification.js');
 const ficheChamps = require('./veilleFiche.js');
+const veilleTournee = require('./veilleTournee.js');
 const fichesSas = require('./veilleFichesSas.js');
 const ecartes = require('./veilleEcartes.js');
 const choix = require('./veilleChoix.js');
@@ -1457,6 +1458,9 @@ function creerDepot(racine, options) {
       const dernier = noms[noms.length - 1];
       r.exemples = dernier ? chg.exemplesDeStyle(fs.readFileSync(path.join(dossier, dernier), 'utf8'), dernier.replace(/\.md$/, '')) : [];
     } catch (e) { r.exemples = []; }
+    // Ce qui vient de « La tournée de Claude » (consigne 818) est reconnu à l'empreinte de son texte et marqué pour l'écran. Lecture seule.
+    const journal = veilleTournee.lireJournaux(racine).propositions;
+    (r.lignes || []).forEach(function (l) { const t2 = journal[veilleTournee.cle('changement', l.valeurs || {})]; if (t2) { l.tournee = t2; } });
     return r;
   }
 
@@ -1665,6 +1669,9 @@ function creerDepot(racine, options) {
   function listerFichesSas() {
     const t = lireOuNull(path.resolve(racine, fichesSas.CHEMIN_SAS)), prevs = lirePrevFichesSas();
     const r = fichesSas.lister(t ? t.toString('utf8') : '', Object.assign(contexteFichesSas(''), { prevDe: function (rec) { const p = prevs[rec.id]; return p && p.emp === fichesSas.empreinteProposition(rec) ? p.date : ''; } }));
+    const journal = veilleTournee.lireJournaux(racine).propositions, parId = {};
+    fichesSas.parserSas(t ? t.toString('utf8') : '').forEach(function (rec) { const t2 = journal[veilleTournee.cle('fiche', { genre: rec.genre, fiche: rec.fiche, texte: rec.champs && rec.champs.texte, raison: rec.champs && rec.champs.raison })]; if (t2) { parId[rec.id] = t2; } });
+    (r.lignes || []).forEach(function (l) { if (parId[l.id]) { l.tournee = parId[l.id]; } });
     r.aujourdhui = aujourdhui();
     return r;
   }

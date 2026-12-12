@@ -37,6 +37,7 @@
      - EXCEPTION ASSUMEE : la prospection des structures (/api/prospection/..., veilleProspection.js) ouvre, en lecture et seulement apres un clic, DEUX sites publics fixes (data.gouv.fr pour
        le fichier ouvert data.inclusion, recherche-entreprises.api.gouv.fr pour verifier les SIRET) ; aucune adresse ne vient de la page ; son seul dossier ecrit est outils/prospection_structures/ (resultat, cache et decisions.json : fiches ecartees ou tranchees par la personne, validees par le code, jamais le registre ni le sas)
        (ignore par Git) ; elle n'ecrit jamais le registre ni le sas ;
+     - « La tournee de Claude » (/api/tournee/lire, veilleTournee.js) LIT, sans rien ecrire, les journaux outils/tournees/AAAA-MM-JJ/journal.json (noms de jours valides seulement) ;
      - il N'ECRIT RIEN LUI-MEME (a part ce fichier) et ne construit aucune commande a partir d'une requete : l'ecriture, les verifications et Git sont dans
        veilleDepot.js (« Publier ») et veilleEnvoi.js (lots pour GitHub), sur des listes fermees de destinations. JAMAIS DE PUSH.
    ============================================================ */
@@ -58,6 +59,7 @@ const veillePreuveVerif = require('./veillePreuveVerif.js');
 const { creerPassages } = require('./veillePassages.js');
 const { creerFin } = require('./veilleFin.js');
 const { creerTaches } = require('./veilleTaches.js');
+const veilleTournee = require('./veilleTournee.js');
 const { creerRetours } = require('./veilleRetours.js');
 const { creerProspection } = require('./veilleProspection.js');
 
@@ -160,6 +162,7 @@ function creerServeur(options) {
       case '/api/passages/noter': return repondreResultat(res, passages.noter(donnees));
       // Les tâches programmées (consigne 233) : lecture et actions sur UN seul fichier, outils/taches_programmees.json (veilleTaches.js).
       case '/api/taches/lire': return repondreResultat(res, taches.lire());
+      case '/api/tournee/lire': return repondreResultat(res, veilleTournee.lireJournaux(racine));
       case '/api/taches/agir': return repondreResultat(res, taches.agir(donnees));
       // La prospection des structures (consigne 270) : chercher (clic), avancement, dernier résultat (veilleProspection.js).
       case '/api/prospection/chercher': return repondreResultat(res, prospection.chercher(donnees));

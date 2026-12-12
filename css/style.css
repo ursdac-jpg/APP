@@ -626,7 +626,7 @@ body {
 [data-theme="sombre"] #btnRetourModuleExterne { border: 2px solid var(--border-strong); box-shadow: none; }
 @media (max-width: 768px) {
   #btnRetourModuleExterne {
-    top: calc(var(--haut-rang) + 208px); right: 8px; height: 38px; padding: 0 0.6rem; font-size: 0.8rem;
+    top: calc(var(--haut-rang) + 208px); right: 8px; height: 44px; padding: 0 0.6rem; font-size: 0.8rem;   /* 44 px : cible tactile minimale (relevé téléphone du 12/12/2026) */
   }
   #btnRetourModuleExterne .bi { font-size: 1.1rem; }
 }
@@ -7330,7 +7330,7 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
   .ligne-prenom-nom > .col-5 { flex: 1 1 0; width: auto; max-width: none; min-width: 0; }
   .ligne-prenom-nom > .col-auto { flex: 0 0 auto; width: auto; }
   .ligne-prenom-nom .inv-texte { display: none; }
-  .ligne-prenom-nom [data-inverser-nom-prenom] { padding-left: 0.55rem; padding-right: 0.55rem; }
+  .ligne-prenom-nom [data-inverser-nom-prenom] { padding-left: 0.55rem; padding-right: 0.55rem; min-width: 44px; }   /* cible tactile minimale (relevé du 12/12/2026) */
 }
 
 .lib-court { display: none; }

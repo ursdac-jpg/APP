@@ -562,3 +562,5 @@ alptis-remboursements-2027 | https://www.alptis.org/actualites/sante-ce-qui-va-c
 etudiant-gouv-repas-1-euro | https://www.etudiant.gouv.fr/fr/comment-beneficier-du-repas-crous-1-eu-3123 | 2026-12-10 | national
 entreprendre-cotisations-plateformes-2027 | https://entreprendre.service-public.gouv.fr/actualites/A18550 | 2026-12-10 | national
 service-public-ij-accident-travail-2027 | https://www.service-public.gouv.fr/particuliers/actualites/A18969 | 2026-12-10 | national
+aripa-aide-au-recouvrement | https://pension-alimentaire.caf.fr/usagers/aides-et-demarches/aide-au-recouvrement | 2026-12-12 | national
+jorf-decret-2026-1144 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222730 | 2026-12-12 | national

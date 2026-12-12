@@ -1,0 +1,15 @@
+# Passage D : les chiffres
+
+`node scripts/tournee.js passage D en-cours`
+
+**Seulement ce qui a une parution nouvelle.** Ce qui a été relevé au passage A ne se refait pas (`deja`).
+
+1. **Trimestre** : les 5 chiffres clés et la lecture du territoire, zones d'emploi, demandeurs d'emploi, offres, emploi salarié.
+2. **Année** : portrait du territoire, France dans l'Union européenne, profil des découpes, professions de santé, métiers qui recrutent, niveau de vie, pouvoir d'achat.
+3. Méthode : `docs/FAIRE_LA_VEILLE.md`, section « Chiffres », avec le bloc `periodes:` et les textes d'appui. Fichiers officiels ouverts, jamais recopiés de mémoire.
+4. Les textes qui commentent un chiffre sont écrits **avec Denis** : liste-les au bilan, propose la phrase, ne la publie pas seul.
+5. Propositions : `chiffres.md`, `portrait.md`, `ue.md` (l'écran existant s'ouvre déjà rempli, Denis publie). Ces fichiers ne passent pas par le clic unique.
+
+`node scripts/tournee.js passage D fait "<ce qui a bougé>"`
+
+**Enchaîne avec le passage suivant demandé** (d'ordinaire E : `docs/tournee/E-lexique-reseau.md`), sans attendre Denis.

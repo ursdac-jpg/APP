@@ -792,3 +792,4 @@
 - 2026-12-09 : sur téléphone, le titre « Vos documents » tient sur une seule ligne (classe `titre-une-ligne`, réutilisable pour tout titre court).
 - 2026-12-09 : CV, les modèles, la couleur et les formes géométriques s'ouvrent chacun derrière un gros bouton (fermés au départ) ; poser ou effacer des formes est instantané (le CV n'est plus reconstruit en entier).
 - 2026-12-09 : CV, les formes se choisissent par une deuxième rangée de quatre boutons sous le dé (Aucune, Figures, Composition, deux dés pour en tirer d’autres), sans message ; palette « Couleur » repliée derrière un gros bouton ; Plein / Contour et Étirer sur chaque forme touchée ; le choix parmi les 60 compositions est dans « Plus d’options ».
+- 2026-12-12 : téléphone, le bouton « Retour » qui ramène au module d'origine (depuis le Lexique par exemple) passe à 44 px de haut, et le bouton qui échange le nom et le prénom à 44 px de large (taille minimale d'un bouton tactile).

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : la tournée de Claude</title>
+<style>
+  :root{--bg-page:#f4f6fb;--bg-card:#fff;--bg-subtle:#f1f4f9;--text:#1b2430;--text-strong:#0b1a33;--text-muted:#5a6a7e;--border:#e2e8f0;--border-strong:#d5dbe4;--accent:#0369a1;--accent-bg:#e2f0f8;--ok:#198754;--ok-bg:#d9f4e4;--warn:#b45309;--warn-bg:#fdf1d9;--tour:#0f766e;--tour-bg:#e0f2ef;--radius:10px}
+  body{margin:0;background:var(--bg-page);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:1.2rem}
+  main{max-width:860px;margin:0 auto}
+  h1{font-size:1.5rem;color:var(--text-strong);margin:.2rem 0}
+  h2{font-size:1.15rem;color:var(--text-strong);margin:0 0 .3rem}
+  .repere{margin:1.8rem 0 .5rem;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+  .carte{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:.7rem}
+  .carte.tour{border:2px dashed var(--tour)}
+  .sous{color:var(--text-muted);font-size:.92rem;margin:0}
+  .btn{font:inherit;border-radius:var(--radius);padding:.5rem 1rem;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);cursor:pointer;font-weight:600}
+  .btn.primaire{background:var(--tour);border-color:var(--tour);color:#fff}
+  .rangee{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+  .pastille{display:inline-block;border:1.5px dashed var(--tour);color:var(--tour);background:var(--tour-bg);border-radius:999px;padding:0 .55rem;font-size:.78rem;font-weight:800;white-space:nowrap}
+  .passage{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem 0;border-top:1px solid var(--border)}
+  .passage .lettre{flex:0 0 2rem;height:2rem;border-radius:8px;background:var(--tour-bg);color:var(--tour);font-weight:800;display:flex;align-items:center;justify-content:center}
+  .passage .corps{flex:1;min-width:0}
+  .etat{font-size:.8rem;font-weight:700;border-radius:999px;padding:.05rem .6rem;white-space:nowrap}
+  .du{background:var(--warn-bg);color:var(--warn)}
+  .fait{background:var(--ok-bg);color:var(--ok)}
+  .calme{background:var(--bg-subtle);color:var(--text-muted)}
+  textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--border-strong);border-radius:var(--radius);padding:.6rem;min-height:3.5rem}
+  pre{background:var(--bg-subtle);border-radius:var(--radius);padding:.7rem;white-space:pre-wrap;font-size:.86rem;margin:.6rem 0 0}
+  .pile{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+  .fiche{border-top:1px solid var(--border);padding:.55rem 0}
+  details summary{cursor:pointer;font-weight:700}
+  .confirme{display:none;margin-top:.7rem;background:var(--warn-bg);border-radius:var(--radius);padding:.8rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>La tournée de Claude</h1>
+  <p class="sous">Maquette à valider : rien n'est codé. Les nombres et les fiches sont des exemples.</p>
+
+  <p class="repere">1. Sur l'accueil de l'outil de veille, sous « À faire maintenant »</p>
+  <div class="carte tour">
+    <h2>&#10227; La tournée de Claude</h2>
+    <p class="sous">Toute la veille confiée à Claude, passage par passage. Dernière tournée : aucune.</p>
+    <div class="rangee"><button class="btn primaire" type="button">Ouvrir</button></div>
+  </div>
+
+  <p class="repere">2. L'écran de la tournée</p>
+  <div class="carte">
+    <h2>Ce qui est à faire aujourd'hui</h2>
+    <div class="passage"><div class="lettre">A</div><div class="corps"><strong>Les échéances</strong><p class="sous">Tâches programmées, inflation, Smic, ce qui expire.</p></div><span class="etat du">2 à faire</span></div>
+    <div class="passage"><div class="lettre">B</div><div class="corps"><strong>Ce qui a paru</strong><p class="sous">Une seule collecte, un seul tri.</p></div><span class="etat du">depuis le 11/12</span></div>
+    <div class="passage"><div class="lettre">C</div><div class="corps"><strong>Les fiches</strong><p class="sous">Les rayons arrivés à leur date.</p></div><span class="etat du">1 rayon</span></div>
+    <div class="passage"><div class="lettre">D</div><div class="corps"><strong>Les chiffres</strong><p class="sous">Seulement ce qui a une parution nouvelle.</p></div><span class="etat calme">rien avant le 18/12</span></div>
+    <div class="passage"><div class="lettre">E</div><div class="corps"><strong>Les mots et le réseau</strong><p class="sous">Lexique, ce qui circule chez les professionnels.</p></div><span class="etat calme">à jour</span></div>
+    <div class="passage"><div class="lettre">F</div><div class="corps"><strong>Structures, employeurs, adresses</strong><p class="sous">Adresses, pages d'offres, prospection des structures.</p></div><span class="etat du">adresses</span></div>
+    <div class="passage"><div class="lettre">G</div><div class="corps"><strong>Le bilan</strong><p class="sous">Compte rendu, message pour Perplexity, pages à ouvrir par vous.</p></div><span class="etat calme">toujours</span></div>
+    <p style="margin:.8rem 0 .3rem"><label><input type="radio" name="p" checked> Seulement ce qui est à faire</label> &nbsp; <label><input type="radio" name="p"> Tout, même à jour</label></p>
+    <p style="margin:.6rem 0 .3rem">À ajouter pour cette tournée (facultatif à remplir) :</p>
+    <textarea placeholder="Exemple : regarde aussi les nouveaux tarifs du gaz."></textarea>
+    <div class="rangee"><button class="btn primaire" type="button" id="copier">Copier le message pour Claude</button></div>
+    <pre id="msg">Lance la tournée de Claude (/tournee), passages à faire : A, B, C, F, puis le bilan G.
+Suis la méthode du dépôt jusqu'au bout sans t'arrêter entre les passages.
+Mon ajout : (rien)</pre>
+  </div>
+
+  <p class="repere">3. Après la tournée : le bouton à part dans le sas</p>
+  <div class="carte tour">
+    <div class="pile">
+      <div><h2>Avec preuve : 12 propositions <span class="pastille">&#10227; Tournée du 14/12</span></h2><p class="sous">Page officielle ouverte, ChatGPT d'accord, contrôles au vert.</p></div>
+      <button class="btn primaire" type="button" id="tout">Valider les 12</button>
+    </div>
+    <div class="confirme" id="conf">
+      <strong>Publier ces 12 propositions ?</strong> Elles seront marquées « vérifiées par la tournée », et le lot pourra être annulé en bloc.
+      <div class="rangee"><button class="btn primaire" type="button" id="oui">Oui, valider les 12</button><button class="btn" type="button" id="non">Pas maintenant</button></div>
+    </div>
+    <details style="margin-top:.7rem">
+      <summary>Les voir une par une</summary>
+      <div class="fiche">Pension alimentaire impayée : recouvrement jusqu'à 60 mois <span class="pastille">&#10227; Tournée</span><p class="sous">Décret du 8/12/2026, Journal officiel. Mise à jour d'une fiche.</p></div>
+      <div class="fiche">Gaz : le prix repère au 1er janvier <span class="pastille">&#10227; Tournée</span><p class="sous">Service Public, 10/12/2026. Annonce pour Nouveautés.</p></div>
+    </details>
+  </div>
+  <div class="carte"><div class="pile"><div><h2>À regarder : 3</h2><p class="sous">Un seul avis, ou un doute. Une par une, comme aujourd'hui.</p></div><button class="btn" type="button">Ouvrir</button></div></div>
+  <div class="carte"><div class="pile"><div><h2>En attente d'une réponse : 2</h2><p class="sous">Message pour Perplexity et pages à ouvrir par vous.</p></div><button class="btn" type="button">Copier le message</button></div></div>
+
+  <p class="repere">4. Sur une tâche programmée traitée par la tournée</p>
+  <div class="carte"><strong>Inflation de novembre</strong> <span class="etat fait">faite</span> <span class="pastille">&#10227; Tournée du 14/12</span><p class="sous">Une tâche faite à la main reste affichée comme aujourd'hui, sans pastille.</p></div>
+</main>
+<script>
+  var conf = document.getElementById('conf');
+  document.getElementById('tout').onclick = function () { conf.style.display = 'block'; };
+  document.getElementById('non').onclick = function () { conf.style.display = 'none'; };
+  document.getElementById('oui').onclick = function () { conf.innerHTML = '<strong>Lot enregistré (exemple).</strong>'; };
+  document.getElementById('copier').onclick = function () { this.textContent = 'Message copié (exemple)'; };
+</script>
+</body>
+</html>

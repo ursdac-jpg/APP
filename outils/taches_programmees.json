@@ -781,6 +781,40 @@
       }
     },
     {
+      "id": "csp-apres-2026-controle-fin-decembre",
+      "titre": "CSP : second contrôle après l'arrêté d'agrément (fin décembre 2026)",
+      "date": "2026-12-29",
+      "estimee": false,
+      "pourquoi": "L'an dernier l'avenant a été signé le 25 novembre et agréé par arrêté le 24 décembre (publié au Journal officiel le 28 décembre). Au 12/12/2026, aucune prolongation n'est publiée : le contrôle du 15/12 donnera probablement « rien », la réponse sûre n'arrive qu'après le 24/12.",
+      "quoi": "Le CSP est-il prolongé en 2027 (avenant, arrêté d'agrément, nouvelle date) ? Marche à suivre et textes prêts : docs/PREPARATION_VEILLE_CSP_2026-12-12.md. Si rien n'est publié, mettre la phrase « aucune prolongation n'avait été publiée à la date de la dernière vérification ».",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/emploi/emploi-csp.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service-Public, contrat de sécurisation professionnelle",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F13819"
+        },
+        {
+          "nom": "Unédic, actualités",
+          "url": "https://www.unedic.org/actualites"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-12",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Fiche « emploi-csp » : date de fin du dispositif"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
+      },
+      "reprise": {
+        "phrase": "Contrôler si le CSP est prolongé en 2027",
+        "contexte": "Lire docs/PREPARATION_VEILLE_CSP_2026-12-12.md (marche à suivre, trois cas, texte prêt), puis modifier modules/comprendre-le-cadre/contenu/emploi/emploi-csp.md si besoin."
+      }
+    },
+    {
       "id": "metiers-en-tension-apres-2026",
       "titre": "Régularisation « métiers en tension » : prolongée après le 31/12/2026 ?",
       "date": "2027-01-05",
@@ -986,6 +1020,62 @@
       },
       "faite": null,
       "creee_le": "2026-12-11"
+    },
+    {
+      "id": "numeros-sas-avant-retrait-octobre-2027",
+      "titre": "Numéros de téléphone du sas : décider avant le premier retrait automatique (17/10/2027)",
+      "date": "2027-09-15",
+      "estimee": false,
+      "pourquoi": "Les quelque 2 400 numéros du sas ont tous une date de vérification d'octobre à décembre 2026. Au bout de douze mois la règle de l'application les retire de l'affichage : les premiers le 17/10/2027. Denis n'a pas le temps de les vérifier un par un, et certains ne sont plus vérifiables (affiches, papiers de bureaux).",
+      "quoi": "Compter combien de numéros ne sont pas vérifiés et vont être retirés. Proposer à Denis soit d'en faire vérifier une partie (lancer le contrôle), soit de prolonger de douze mois ceux qui ne peuvent pas l'être (décision de Denis, consigne 820), soit d'appliquer la règle (retrait). Ne rien retirer sans sa réponse.",
+      "fichiers": [
+        "modules/mon-territoire/contenu/employeurs.txt",
+        "modules/mon-territoire/contenu/lieux.txt",
+        "modules/mon-territoire/logique.js"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-12",
+      "reprise": {
+        "phrase": "Décider du sort des numéros du sas avant le 17/10/2027",
+        "contexte": "Lire la consigne 820 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md : compter les numéros non vérifiés par date, proposer à Denis vérifier, prolonger ou retirer, ne rien retirer sans sa réponse."
+      },
+      "miseAJour": {
+        "module": "Qui fait quoi",
+        "rubriques": [
+          "Numéros de téléphone des employeurs et des structures : vérification, prolongation ou retrait"
+        ],
+        "nouveaute": "Non : mise à jour de données"
+      }
+    },
+    {
+      "id": "rome-veille-semestrielle-mai-2027",
+      "titre": "ROME : comparer la nouvelle version de France Travail avec nos fiches (tous les six mois)",
+      "date": "2027-05-10",
+      "estimee": true,
+      "pourquoi": "France Travail met à jour le ROME environ tous les six mois. Notre base est la version 62 (publication du 19/10/2026 ; 139 fiches écrites à la main, 1 791 générées). Denis veut un rappel tous les six mois pour répertorier les nouveaux métiers et les nouvelles fiches, SANS jeter nos anciennes fiches ni leurs informations (décision du 12/12/2026, consigne 821). Date estimée : à confirmer dès que le nouveau paquet est publié.",
+      "quoi": "1) Chercher le nouveau paquet ROME de France Travail (version, date de publication), le télécharger. 2) Lancer `node scripts/importRome/comparerRome.js <dossier> --ecrire` : liste des métiers nouveaux, supprimés, renommés, et des fiches dont le contenu a changé. 3) Pour chaque écart, regarder la pertinence : conserver les anciennes informations (fiches écrites à la main, phrases, listes de choix) quand elles restent justes, ne jamais écraser une fiche écrite à la main. 4) Proposer à Denis les nouveaux métiers à ajouter (nouvelles fiches). 5) Régénérer, `npm test`, noter dans `docs/suivi_rome/JOURNAL_VEILLE_ROME.md`. 6) Programmer la veille suivante, six mois plus tard (nouvelle tâche dans ce fichier). Rien n'est publié sans la validation de Denis.",
+      "fichiers": [
+        "scripts/importRome/comparerRome.js",
+        "scripts/importRome/genererMetiersRome.js",
+        "docs/suivi_rome/JOURNAL_VEILLE_ROME.md",
+        "data/metiersRome.js",
+        "data/competencesRome.js"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-12",
+      "miseAJour": {
+        "module": "Explorer les métiers",
+        "rubriques": [
+          "Fiches de métiers du ROME : nouveaux métiers, changements de version"
+        ],
+        "nouveaute": "Oui si de nouveaux métiers sont ajoutés"
+      },
+      "reprise": {
+        "phrase": "Comparer le ROME de France Travail avec nos fiches",
+        "contexte": "Lire la consigne 821 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md et la marche à suivre de docs/suivi_rome/JOURNAL_VEILLE_ROME.md ; conserver les anciennes informations pertinentes, jamais d'écrasement d'une fiche écrite à la main."
+      }
     }
   ]
 }
