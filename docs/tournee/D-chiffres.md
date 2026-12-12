@@ -2,7 +2,7 @@
 
 `node scripts/tournee.js passage D en-cours`
 
-**Seulement ce qui a une parution nouvelle.** Ce qui a été relevé au passage A ne se refait pas (`deja`).
+**Seulement ce qui a une parution nouvelle**, mais chaque point de la liste est regardé (trimestre, portrait, Union européenne, métiers qui recrutent, santé, autres annuels). Une tâche annuelle due se fait, même sans parution nouvelle : confirme les chiffres en place. Parution annoncée plus tard : `programmer`. Ce qui a été relevé au passage A ne se refait pas (`deja`).
 
 1. **Trimestre** : les 5 chiffres clés et la lecture du territoire, zones d'emploi, demandeurs d'emploi, offres, emploi salarié.
 2. **Année** : portrait du territoire, France dans l'Union européenne, profil des découpes, professions de santé, métiers qui recrutent, niveau de vie, pouvoir d'achat.

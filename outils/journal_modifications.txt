@@ -5938,3 +5938,101 @@
 2026-12-12 14:02 | liens | aripa-aide-au-recouvrement | ajoutée
 2026-12-12 14:02 | liens | jorf-decret-2026-1144 | ajoutée
 2026-12-12 14:02 | cadre | garde-pension-impayee-asf | modifiée | 2026-12-12 : page de l'Aripa « Aide au recouvrement » ouverte (cinq ans d'impayés) et décret n° 2026-1144 du 08/12/2026 lu au Journal officiel (échéancier de 60 mois au plus, en vigueur le 11/12/2026). La page Service Public F815 (01/04/2026) affiche encore deux ans : elle n'est pas suivie sur ce point. (validé en un clic, tournée du 12/12/2026)
+2026-12-12 17:59 | employeurs | isle-double-immo-montpon-menesterol | ajoutée
+2026-12-12 17:59 | employeurs | meca-moto-side-24-montpon-menesterol | ajoutée
+2026-12-12 17:59 | employeurs | ecil-chaudronnerie-industrielle-saint-laurent-des-hommes | ajoutée
+2026-12-12 17:59 | employeurs | garage-herve-saint-laurent-des-hommes | ajoutée
+2026-12-12 17:59 | employeurs | la-vieille-arme-armurerie-montpon-menesterol | ajoutée
+2026-12-12 17:59 | employeurs | la-malle-fleurie-montpon-menesterol | ajoutée
+2026-12-12 17:59 | employeurs | boulangerie-patisserie-de-menesplet-menesplet | ajoutée
+2026-12-12 17:59 | employeurs | ets-biot-terrassement-et-construction-menesplet | ajoutée
+2026-12-12 18:01 | lieux | siao-dordogne | modifiée
+2026-12-12 18:01 | lieux | conseil-departemental-dordogne-fsl | modifiée
+2026-12-12 18:01 | lieux | caf-dordogne-logement | modifiée
+2026-12-12 18:01 | lieux | prefecture-dordogne-dalo | modifiée
+2026-12-12 18:01 | lieux | conseil-departemental-dordogne-insertion | modifiée
+2026-12-12 18:01 | lieux | conseil-departemental-dordogne-mobilite | modifiée
+2026-12-12 18:01 | lieux | caf-dordogne | modifiée
+2026-12-12 18:01 | lieux | france-travail-jeunes-dordogne | modifiée
+2026-12-12 18:01 | lieux | cdad-dordogne-points-justice | modifiée
+2026-12-12 18:01 | lieux | bureau-aide-juridictionnelle-perigueux | modifiée
+2026-12-12 18:01 | lieux | france-travail-justice-dordogne | modifiée
+2026-12-12 18:01 | lieux | cpam-dordogne | modifiée
+2026-12-12 18:01 | lieux | cd24-service-social | modifiée
+2026-12-12 18:01 | lieux | prefecture-dordogne-etrangers | modifiée
+2026-12-12 18:01 | lieux | cpam-haute-vienne | modifiée
+2026-12-12 18:01 | lieux | fonds-solidarite-logement-haute-vienne-region | modifiée
+2026-12-12 18:01 | lieux | perigord-developpement-24 | modifiée
+2026-12-12 18:01 | lieux | anefa-dordogne-24 | modifiée
+2026-12-12 18:01 | lieux | points-justice-haute-vienne-87 | modifiée
+2026-12-12 18:01 | lieux | pmi-haute-vienne-87 | modifiée
+2026-12-12 18:01 | lieux | perigord-habitat-24 | modifiée
+2026-12-12 18:01 | lieux | carsat-centre-ouest-87 | modifiée
+2026-12-12 18:01 | lieux | france-services-val-d-oire-et-gartempe-87 | modifiée
+2026-12-12 18:01 | lieux | centre-communal-d-action-sociale-la-chapelle-gonaguet-24 | modifiée
+2026-12-12 18:01 | lieux | aec-bergerac-24 | modifiée
+2026-12-12 18:01 | lieux | dreets-unite-departementale-haute-vienne | modifiée
+2026-12-12 18:01 | lieux | cio-de-haute-vienne-les-quatre | modifiée
+2026-12-12 18:01 | lieux | agence-limoges-leclerc | modifiée
+2026-12-12 18:01 | lieux | pmi-de-la-haute-vienne | modifiée
+2026-12-12 18:01 | lieux | conseil-departemental-haute-vienne-employeurs-87 | modifiée
+2026-12-12 18:01 | lieux | caf-dordogne-24 | modifiée
+2026-12-12 18:01 | lieux | cada-association-soutien-dordogne-24 | modifiée
+2026-12-12 18:01 | lieux | cnam-nouvelle-aquitaine-limoges-87 | modifiée
+2026-12-12 18:01 | lieux | service-social-departemental-haute-vienne-87 | modifiée
+2026-12-12 18:01 | lieux | bibliotheque-francophone-multimedia-pages-et-partage-limoges-87 | modifiée
+2026-12-12 18:01 | lieux | dreets-unite-departementale-dordogne | modifiée
+2026-12-12 18:01 | lieux | ddetspp-haute-vienne | modifiée
+2026-12-12 18:01 | lieux | fsl-de-la-haute-vienne | modifiée
+2026-12-12 18:01 | lieux | centre-communal-d-action-sociale-ccas-saint-leonard-de-noblat-87 | modifiée
+2026-12-12 18:01 | lieux | france-terre-d-asile-bergerac-24 | modifiée
+2026-12-12 18:01 | lieux | petits-freres-des-pauvres-limoges-87 | modifiée
+2026-12-12 18:01 | lieux | reliance-limoges-87 | modifiée
+2026-12-12 18:01 | employeurs | unisylva | modifiée
+2026-12-12 18:01 | employeurs | credit-agricole-centre-ouest | modifiée
+2026-12-12 18:01 | employeurs | agon-electronics-fedd-val-de-louyre | modifiée
+2026-12-12 18:01 | employeurs | campanile-dordogne | modifiée
+2026-12-12 18:01 | employeurs | hunyvers-limoges-feytiat | modifiée
+2026-12-12 18:01 | employeurs | service-du-pneu-soubzmaigne | modifiée
+2026-12-12 18:01 | employeurs | auchan | modifiée
+2026-12-12 18:02 | offres | st-michel-recrutement | ajoutée
+2026-12-12 18:02 | offres | limousin-loctrans-recrutement | ajoutée
+2026-12-12 18:02 | offres | cfa-academique-du-limousin-recrutement | ajoutée
+2026-12-12 18:02 | offres | boulangerie-feuillette-recrutement | ajoutée
+2026-12-12 18:02 | offres | clinique-sirius-veterinaire-recrutement | ajoutée
+2026-12-12 18:02 | offres | apef-recrutement | ajoutée
+2026-12-12 18:02 | offres | dpd-france-recrutement | ajoutée
+2026-12-12 18:02 | offres | eiffage-recrutement | ajoutée
+2026-12-12 18:02 | offres | onela-recrutement | ajoutée
+2026-12-12 18:02 | offres | malakoff-humanis-recrutement | ajoutée
+2026-12-12 18:02 | offres | repetto-recrutement | ajoutée
+2026-12-12 18:02 | offres | socotec-recrutement | ajoutée
+2026-12-12 18:02 | offres | burger-king-recrutement | ajoutée
+2026-12-12 18:02 | offres | buffalo-grill-recrutement | ajoutée
+2026-12-12 18:02 | offres | castorama-recrutement | ajoutée
+2026-12-12 18:02 | offres | domino-s-pizza-recrutement | ajoutée
+2026-12-12 18:02 | offres | biocoop-recrutement | ajoutée
+2026-12-12 18:02 | offres | maison-thiriet-recrutement | ajoutée
+2026-12-12 18:02 | offres | audika-recrutement | ajoutée
+2026-12-12 18:02 | offres | bureau-vallee-recrutement | ajoutée
+2026-12-12 18:02 | offres | alain-afflelou-recrutement | ajoutée
+2026-12-12 18:02 | offres | carglass-recrutement | ajoutée
+2026-12-12 18:02 | offres | engie-recrutement | ajoutée
+2026-12-12 18:02 | offres | orano-recrutement | ajoutée
+2026-12-12 18:02 | offres | neosoft-recrutement | ajoutée
+2026-12-12 18:02 | offres | flunch-recrutement | ajoutée
+2026-12-12 18:02 | offres | amplifon-recrutement | ajoutée
+2026-12-12 18:02 | employeurs | apef-limoges-87 | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | eiffage-construction-limousin | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | malakoff-humanis-limoges | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | repetto-saint-medard-d-excideuil-24 | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | biocoop | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | buffalo-grill | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | castorama | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | maison-thiriet | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | alain-afflelou | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | bureau-vallee | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | carglass | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | orano-mining | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | engie-solutions-haute-vienne | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 18:02 | employeurs | flunch | modifiée (ancienne page de recrutement remplacée par la page d’offres)

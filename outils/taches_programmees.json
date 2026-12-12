@@ -309,9 +309,9 @@
     {
       "id": "chomage-localise-t3",
       "titre": "Taux de chômage localisés du 3e trimestre 2026",
-      "date": "2026-12-18",
+      "date": "2027-01-08",
       "estimee": true,
-      "pourquoi": "On a le chiffre de la France (8,2 %), pas encore celui des régions, des départements et des territoires. L'Insee les publie en décembre (le 2e trimestre est paru le 18/09/2026). Le jour exact reste à confirmer sur le calendrier de l'Insee.",
+      "pourquoi": "On a le chiffre de la France (8,2 %), pas encore celui des régions, des départements et des territoires. L'Insee les publie en décembre (le 2e trimestre est paru le 18/09/2026). Le jour exact reste à confirmer sur le calendrier de l'Insee. Date déplacée le 12/12/2026 : l'an dernier, les taux localisés du 3e trimestre ont paru le 8 janvier.",
       "quoi": "Taux de chômage du 3e trimestre 2026 : Dordogne, Haute-Vienne, Nouvelle-Aquitaine, France métropolitaine, avec le 2e trimestre et le 3e trimestre 2025 pour comparer. Zones d'emploi si elles sont publiées.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/2026-06.md (ligne par ligne)",
@@ -338,9 +338,9 @@
     {
       "id": "offres-emploi-salarie-t3",
       "titre": "Offres d'emploi et emploi salarié du 3e trimestre",
-      "date": "2026-12-18",
+      "date": "2027-01-08",
       "estimee": true,
-      "pourquoi": "Ces deux séries du 3e trimestre ne sont pas encore publiées. Les dates exactes ne sont pas confirmées.",
+      "pourquoi": "Ces deux séries du 3e trimestre ne sont pas encore publiées. Les dates exactes ne sont pas confirmées. Date déplacée le 12/12/2026, avec les chiffres localisés : l'emploi salarié national du 3e trimestre a paru le 27/11/2026 (Insee), le détail par département reste attendu.",
       "quoi": "Offres d'emploi (Data Emploi) pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France ; emploi salarié (Insee) du 3e trimestre 2026.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/2026-06.md"
@@ -464,9 +464,9 @@
     {
       "id": "salaires-departements-2025",
       "titre": "Salaires par département : chiffres de 2025",
-      "date": "2026-12-18",
+      "date": "2027-08-27",
       "estimee": true,
-      "pourquoi": "La France seule est à jour (2025, Insee Première n° 2132 paru le 22/10/2026, fichier salaires-france-insee.md, fait le 06/12/2026). Les départements et les régions affichent encore 2024 : au 06/12/2026 la page des comparaisons (parue le 04/12/2025) n'a pas changé, le jeu de données détaillé de l'Insee s'arrête à 2024 et le calendrier du 04/12/2026 n'annonce rien entre le 7 et le 18 décembre. Nouvelle date estimée : à confirmer.",
+      "pourquoi": "La France seule est à jour (2025, Insee Première n° 2132 paru le 22/10/2026, fichier salaires-france-insee.md, fait le 06/12/2026). Les départements et les régions affichent encore 2024 : au 06/12/2026 la page des comparaisons (parue le 04/12/2025) n'a pas changé, le jeu de données détaillé de l'Insee s'arrête à 2024 et le calendrier du 04/12/2026 n'annonce rien entre le 7 et le 18 décembre. Nouvelle date estimée : à confirmer. Date déplacée le 12/12/2026 : les salaires 2024 par département ont paru le 27/08/2026 ; ceux de 2025 sont attendus à l'été 2027.",
       "quoi": "Salaire net mensuel moyen en équivalent temps plein (secteur privé) pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France, par sexe et catégorie socioprofessionnelle, pour 2025, avec la date de parution.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/salaires-insee.md"
@@ -496,9 +496,9 @@
     {
       "id": "zones-emploi-t3-2026",
       "titre": "Chômage par zone d'emploi : 3e trimestre 2026",
-      "date": "2026-12-18",
+      "date": "2027-01-08",
       "estimee": true,
-      "pourquoi": "La rubrique des zones d'emploi affiche le 2e trimestre 2026. Les taux par zone d'emploi sortent avec les taux de chômage localisés du trimestre (tâche voisine du même jour). Le jour exact reste à confirmer sur le calendrier de l'Insee.",
+      "pourquoi": "La rubrique des zones d'emploi affiche le 2e trimestre 2026. Les taux par zone d'emploi sortent avec les taux de chômage localisés du trimestre (tâche voisine du même jour). Le jour exact reste à confirmer sur le calendrier de l'Insee. Date déplacée le 12/12/2026 : l'an dernier, les taux localisés du 3e trimestre ont paru le 8 janvier.",
       "quoi": "Taux de chômage du 3e trimestre 2026 pour les zones d'emploi de Bergerac, Périgueux, Sarlat-la-Canéda, Limoges et Saint-Junien, avec le 2e trimestre 2026 pour comparer.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/zones-emploi.md (période : 2e trimestre 2026)"
@@ -820,7 +820,7 @@
       "date": "2027-01-05",
       "estimee": false,
       "pourquoi": "La fiche etranger/etranger-regularisation-par-le-travail dit que la carte de séjour « métiers en tension » (article L. 435-4 du Ceseda, loi du 26 janvier 2024) n'existe que jusqu'au 31/12/2026, sauf prolongation par la loi. Au 27/11/2026, aucune prolongation adoptée n'a été trouvée (sites d'avocats seulement ; Légifrance n'a pas pu être ouvert, contrôle du lot 5 de la veille complète).",
-      "quoi": "La voie L. 435-4 est-elle prolongée ou remplacée (texte, date, conditions) ? Si rien n'est publié, retirer de la fiche la phrase sur cette voie et garder l'admission exceptionnelle au séjour.",
+      "quoi": "La voie L. 435-4 est-elle prolongée ou remplacée (texte, date, conditions) ? Si rien n'est publié, retirer de la fiche la phrase sur cette voie et garder l'admission exceptionnelle au séjour. Élément relevé le 12/12/2026 (article de presse, à confirmer sur une source officielle) : le 19/11/2026, à l'Assemblée nationale, le Gouvernement a annoncé vouloir conserver une voie de régularisation par le travail au titre de l'article L. 435-1, avec une nouvelle circulaire attendue : https://tpeactu.fr/2026/11/25/metiers-en-tension-2027-regularisation-circulaire/",
       "fichiers": [
         "modules/comprendre-le-cadre/contenu/etranger/etranger-regularisation-par-le-travail.md"
       ],
@@ -1075,6 +1075,28 @@
       "reprise": {
         "phrase": "Comparer le ROME de France Travail avec nos fiches",
         "contexte": "Lire la consigne 821 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md et la marche à suivre de docs/suivi_rome/JOURNAL_VEILLE_ROME.md ; conserver les anciennes informations pertinentes, jamais d'écrasement d'une fiche écrite à la main."
+      }
+    },
+    {
+      "id": "buia-mesures-bilan-mars-2027",
+      "titre": "« Bien utiliser l'IA » : lire les deux mesures et décider des modèles à ajouter",
+      "date": "2027-03-12",
+      "estimee": false,
+      "pourquoi": "Le 12/12/2026, Denis a suivi la recommandation : ne pas élargir le module à soixante situations, mais compter d'abord les clics sur « Aucun ne convient » et les recherches sans résultat (consigne 828). Trois mois après, regarder les chiffres.",
+      "quoi": "Demander à Denis de lire dans Umami les événements bien_utiliser_ia_aucun_ne_convient, bien_utiliser_ia_sans_resultat et bien_utiliser_ia_modele (trois mois). Proposer au plus cinq à huit modèles, seulement pour des besoins constatés ; sinon clore le sujet.",
+      "fichiers": [
+        "modules/bien-utiliser-ia/modelesUi.js",
+        "data/buiaModeles.js"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-12",
+      "miseAJour": {
+        "module": "Bien utiliser l'IA",
+        "rubriques": [
+          "Modèles du chemin « J'ai un papier ou une situation »"
+        ],
+        "nouveaute": "Oui si des modèles sont ajoutés"
       }
     }
   ]

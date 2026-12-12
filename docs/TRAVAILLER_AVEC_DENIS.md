@@ -207,6 +207,18 @@ répartition par défaut est : **Claude opère, Denis décide.**
   checklists « Ce mois-ci » / « Ce trimestre », mode cycle) et la section « Comment ça marche » de
   cette page sont faits pour ça ; le circuit complet est dans `docs/VEILLE_PROMPTS.md`.
 
+## Une tâche finie se ferme, et cela se note (décision de Denis, 12/12/2026, impératif)
+
+Dès qu'un travail arrive à son point abouti, Claude ne le laisse pas en suspens : il fait **une** des trois choses, à la fin de sa réponse.
+
+1. Il **recommande** un développement, s'il y en a un d'utile (lequel, pourquoi, ce qu'il coûte).
+2. Il **demande** à Denis s'il faut développer davantage.
+3. Il **demande la clôture** : « nous sommes au bout, je la note comme fermée ? »
+
+Quand Denis répond oui, la tâche est marquée terminée **dans le même passage**, partout où elle figure : `docs/CONSIGNES_DE_DENIS_A_SUIVRE.md`, `docs/TACHES_VALIDEES.md`, le chantier concerné (`docs/ETAT_DES_CHANTIERS.md` ou `docs/CHANTIER_<sujet>.md`) et la liste du reste à faire. Commit dans la foulée.
+
+**Pourquoi** : des tâches faites mais jamais notées ressortent ensuite comme à faire, et Denis les croit non réalisées. Avant d'écrire qu'une chose reste à faire, la chercher dans le code (leçon 9.288).
+
 ## Avant tout nouveau bloc / module / fonction - 4 fichiers à ouvrir (validé avec Denis le 2026-08-28, complété le 2026-08-30)
 
 Systématiquement, avant de proposer un plan ou d'écrire du code, **en lecture ciblée** (mise à jour 2026-09-29 : ces 4 fichiers pèsent ensemble environ 190 000 tokens, les lire en entier avant chaque chantier n'est ni réaliste ni utile) :

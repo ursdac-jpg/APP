@@ -437,16 +437,26 @@ function buiaC2Saisie(champ, valeur) {
   if (champ === 'mots') {
     c.mots = valeur;
     c.resultats = valeur.trim().length < 3 ? null : { source: 'mots', liste: buiaReperer(valeur, false, { redigesSeulement: !BUIA_C2_PROPOSER_NON_REDIGES }) };
-    _buiaC2MajResultats(); return;
+    _buiaC2SuivreSansResultat(); _buiaC2MajResultats(); return;
   }
   if (c.saisie && Object.prototype.hasOwnProperty.call(c.saisie.champs, champ)) { c.saisie.champs[champ] = valeur; _buiaC2DecocherConfirmation(buiaDefModele(c.modele), champ); _buiaC2MajApercu(); }
 }
 
+// Mesure (consigne 828) : une recherche restée sans aucun modèle est comptée une fois, quand la saisie s'arrête. Le texte tapé ou collé n'est JAMAIS envoyé.
+var _buiaC2MinuteurSansResultat = null;
+function _buiaC2SuivreSansResultat() {
+  var r = _buiaC2().resultats;
+  clearTimeout(_buiaC2MinuteurSansResultat);
+  if (!r || r.liste.length) { return; }
+  _buiaC2MinuteurSansResultat = setTimeout(function () {
+    if (typeof trackEvenement === 'function') { trackEvenement('bien_utiliser_ia_sans_resultat', { source: r.source }); }
+  }, 2000);
+}
 function _buiaC2Message(id, texte) { var z = _buiaById(id); if (z) { z.textContent = texte; z.hidden = !texte; } }
 function _buiaC2Reperer(source) {
   var c = _buiaC2(), texte = source === 'papier' ? c.papier : c.mots;
   c.resultats = { source: source, liste: buiaReperer(texte, source === 'papier', { redigesSeulement: !BUIA_C2_PROPOSER_NON_REDIGES }) };
-  _buiaC2MajResultats();
+  _buiaC2SuivreSansResultat(); _buiaC2MajResultats();
   var z = _buiaById('buiaZoneResultats'); if (z && z.scrollIntoView) { z.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 }
 
@@ -487,7 +497,7 @@ function buiaC2Clic(act, v, el) {
     _buiaC2Reperer('mots'); return true;
   }
   if (act === 'modele') { _buiaC2ChoisirModele(+v); return true; }
-  if (act === 'aucun') { naviguerVers(BUIA_ROUTE_LIBRE); return true; }
+  if (act === 'aucun') { if (typeof trackEvenement === 'function') { trackEvenement('bien_utiliser_ia_aucun_ne_convient'); } naviguerVers(BUIA_ROUTE_LIBRE); return true; }
   if (act === 'vu') { c.vu = !!(el && el.checked); _buiaC2MajAlertes(); return true; }
   if (act === 'confirme') { if (c.saisie) { c.saisie.confirme = !!(el && el.checked); } _buiaC2MajApercu(); return true; }
   if (act === 'reprise') { c.reprise = !!(el && el.checked); _buiaC2MajApercu(); return true; }

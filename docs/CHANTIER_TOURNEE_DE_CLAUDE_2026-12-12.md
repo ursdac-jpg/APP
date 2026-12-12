@@ -1,6 +1,6 @@
 # La tournée de Claude : toute la veille en une seule demande
 
-Consigne 818 de Denis (12/12/2026). **État (12/12/2026) : plan validé et construit** (écran « La tournée de Claude », pastille, « Valider les N avec preuve », « Verser le tout »), essayé sur une copie du projet. **Reste** : la première vraie tournée sur les passages A et B, comparée avec Denis avant C à F. Maquette : `docs/MAQUETTE_TOURNEE_DE_CLAUDE_2026-12-12.html`.
+Consigne 818 de Denis (12/12/2026). **État (12/12/2026) : plan validé et construit** (écran « La tournée de Claude », pastille, « Valider les N avec preuve », « Verser le tout »), essayé sur une copie du projet. **Reste** : la première vraie tournée sur les passages A et B, comparée avec Denis avant C à F. **Revu le 12/12/2026 (consigne 825)** : une seule tâche, un seul message, une ligne et un bilan court par tournée ; bouton fixe « La tournée » et carte en haut de l'accueil. L'écran à passages cochés du plan et de la maquette est abandonné. **Consigne 826** : liste de contrôle tenue par le script (un passage ne se ferme pas s'il manque un point), règles de qualité et « à ne jamais faire » dans `.claude/commands/tournee.md`, second message « mise en ligne » (`docs/tournee/H-mise-en-ligne.md`). **Consigne 829** : statuts par point (rien, proposé, pas dû, bloqué), `marquer` date les tâches de l'outil et les tâches programmées, `programmer` et `redater`, `tester-adresses`, reprise sur plusieurs jours. Maquette : `docs/MAQUETTE_TOURNEE_DE_CLAUDE_2026-12-12.html`.
 
 ## 1. Principe
 

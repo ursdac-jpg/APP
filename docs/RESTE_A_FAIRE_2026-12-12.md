@@ -39,3 +39,11 @@ Rien de ce qui reste ne repose sur un défaut constaté dans l'application. Les 
 ## 4. Réponses de Denis du 12/12/2026 (consignes 819 à 823)
 
 Points 1 à 15 : voir la consigne 819. Suites : numéros de téléphone du sas (consigne 820, tâche du 15/09/2027) ; veille du ROME tous les six mois (821, tâche du 10/05/2027) ; phrases de compétences (822, audit puis maquette) ; phase 5 du ROME périmée (823).
+
+## 5. Suite du 12/12/2026 au soir (ordre des priorités, consignes 827 et 828)
+
+- **Film « Voir les réglages du CV » : contrôlé, à refaire** (priorité 3). Le film du 05/12 dit « Style rapide » (devenu « Au hasard »), montre « Composition » (devenu « En-tête ») et « Les plus pertinentes » (devenu « Les plus utiles »), et ne montre ni le passage par « Plus d'options » ni les boutons « Voir cette partie en vidéo » (extraits de ce même film). Le scénario se rejoue en entier après un clic sur « Plus d'options » : reprise simple (ordinateur et téléphone).
+- **Priorité 1** : aucune tâche à date n'est encore échue. Dates estimées corrigées : chiffres localisés au 08/01/2027, salaires par département au 27/08/2027. Métiers en tension : annonce du 19/11/2026 notée dans la tâche du 05/01.
+- **Sas** : validé par Denis ; vérifié (ce qui reste dans les fichiers est déjà publié ou sert de trace).
+- **Deux mesures de « Bien utiliser l'IA »** : codées et essayées dans le navigateur ; bilan programmé le 12/03/2027.
+- **Restent** : 489 phrases (audit puis maquette), numéros « vérifiés » (plan et maquette), film à refaire, points facultatifs de la priorité 4, tournée de Claude (Denis, sur l'autre compte).
