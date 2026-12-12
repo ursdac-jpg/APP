@@ -801,3 +801,4 @@
 - 2026-12-12 : tâches d’un métier (bandeau « Ce que fait ce métier », « Vos pistes », cartes des métiers, fiche complète) rangées dans notre ordre, la plus importante d’abord, classé à la main pour 1 921 codes.
 - 2026-12-12 : recherche de l’accueil, les modules sortent par leur nom (et les demandes prêtes de « Bien utiliser l’IA ») ; la fiche ouverte est celle du métier choisi ; compétences de la fiche, la plus importante d’abord. Fait le 2026-12-12.
 - 2026-12-12 : neuf fiches de métier (dont accompagnant éducatif et social, développeur informatique, cuisinier) montrent maintenant les tâches et compétences de leur bon code officiel. Interne.
+- 2026-12-12 : « Ma synthèse » et « Comprendre les métiers » rangent les savoir-faire d’un métier du plus important au moins important.

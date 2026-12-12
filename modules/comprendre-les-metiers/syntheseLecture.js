@@ -55,12 +55,14 @@ function _synIdxMetier(D, nom) {
 }
 function _synNomsMetiersPasses(D, noms) { return noms.map(function (i) { return D.m[i.i][0]; }); }
 
-// Les compétences principales d'un métier (cœur du métier d'abord), en libellés.
+// Les compétences principales d'un métier, en libellés : savoir-faire dans notre ordre d'importance (celui des données), savoirs cœur du métier d'abord.
 function _synPrincipales(D, r, n) {
   var out = [];
   ['sf', 'sv'].forEach(function (t) {
     var rang = PMC_RANG[t], coeur = r.coeur[t] || {};
-    r[rang].slice().sort(function (a, b) { return (coeur[b] ? 1 : 0) - (coeur[a] ? 1 : 0) || a - b; }).forEach(function (id) { if (out.length < n) { out.push(D[t][id].lib); } });
+    var ids = r[rang].slice();
+    if (t === 'sv') { ids.sort(function (a, b) { return (coeur[b] ? 1 : 0) - (coeur[a] ? 1 : 0) || a - b; }); }
+    ids.forEach(function (id) { if (out.length < n) { out.push(D[t][id].lib); } });
   });
   return out;
 }

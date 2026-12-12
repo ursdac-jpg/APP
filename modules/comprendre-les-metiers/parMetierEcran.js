@@ -86,9 +86,9 @@ function _pmJauge(D, S, idx, sc, r) {
     '<span class="j-pct ' + (p >= 18 ? 'dedans' : 'dehors') + '" style="' + (p >= 18 ? 'left:.7rem' : 'left:calc(' + p + '% + .6rem)') + '">' + p + ' %</span></div></div>' +
     '<p class="j-titre">' + titre + '</p>';
 }
-// Deux repères de chaque type pour une carte sans choix : d'abord ceux qui sont « cœur de métier » dans le ROME.
+// Deux repères de chaque type pour une carte sans choix : les deux savoir-faire les plus importants (ordre des données) ; pour les savoirs, d'abord ceux « cœur de métier » du ROME.
 function _pmApercu(D, r, t) {
-  var ids = r[PMC_RANG[t]].slice(), cle = t === 'se' ? null : t;
+  var ids = r[PMC_RANG[t]].slice(), cle = t === 'sv' ? t : null;
   if (cle) { ids.sort(function (a, b) { return ((r.coeur[cle] && r.coeur[cle][b]) ? 1 : 0) - ((r.coeur[cle] && r.coeur[cle][a]) ? 1 : 0); }); }
   return ids.slice(0, 2);
 }

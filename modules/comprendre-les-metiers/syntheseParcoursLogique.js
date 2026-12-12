@@ -100,7 +100,8 @@ function synpNomAffiche(D, entree) {
   return i >= 0 ? D.m[i][0] : (entree && entree.nom) || SYNP_AUTRE;
 }
 // La fiche d'un métier exercé : null pour « Autre expérience » ou un métier devenu inconnu.
-// Retourne { idx, nom, sf: [{ i, l, c }], se: [{ i, l }], sv: [{ i, l, c }], diplomes: [libellés] } ; c = 1 pour le cœur du métier (cités d'abord).
+// Retourne { idx, nom, sf: [{ i, l, c }], se: [{ i, l }], sv: [{ i, l, c }], diplomes: [libellés] } ; c = 1 pour le cœur du métier.
+// Les savoir-faire arrivent déjà dans notre ordre d'importance (parMetierDonnees.js) ; les savoirs, sans classement, mettent le cœur d'abord.
 function synpFiche(D, entree) {
   var idx = synpIdxMetier(D, entree);
   if (idx < 0) { return null; }
@@ -108,7 +109,7 @@ function synpFiche(D, entree) {
   var tri = function (a, b) { return b.c - a.c || a.i - b.i; };
   return {
     idx: idx, nom: r[0],
-    sf: r[3].map(function (i) { return { i: i, l: D.sf[i].lib, c: coeur.sf[i] ? 1 : 0 }; }).sort(tri),
+    sf: r[3].map(function (i) { return { i: i, l: D.sf[i].lib, c: coeur.sf[i] ? 1 : 0 }; }),
     se: r[4].map(function (i) { return { i: i, l: D.se[i].lib }; }),
     sv: r[5].filter(function (i) { return D.sv[i].cat !== SYNP_CAT_DIPLOMES; }).map(function (i) { return { i: i, l: D.sv[i].lib, c: coeur.sv[i] ? 1 : 0 }; }).sort(tri),
     diplomes: r[5].filter(function (i) { return D.sv[i].cat === SYNP_CAT_DIPLOMES; }).map(function (i) { return D.sv[i].lib; })
@@ -162,7 +163,7 @@ function _synpLignes(D, parcours, plaf) {
     var morceaux = [];
     SYNP_TYPES.forEach(function (t) {
       var libs = (Array.isArray(e[t]) ? e[t] : []).filter(function (l) { return typeof l === 'string' && l; });
-      // ceux de la fiche dans l'ordre de la fiche (cœur d'abord), puis ceux ajoutés à la main
+      // ceux de la fiche dans l'ordre de la fiche (le plus important d'abord), puis ceux ajoutés à la main
       libs = libs.map(function (l, k) { return { l: l, o: ordre[t + '|' + l] !== undefined ? ordre[t + '|' + l] : 100000 + k }; }).sort(function (a, b) { return a.o - b.o; }).map(function (x) { return x.l; });
       if (!libs.length) { return; }
       var garde = libs.slice(0, plaf[t]);

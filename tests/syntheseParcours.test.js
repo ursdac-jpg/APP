@@ -49,12 +49,12 @@ test('cocher, décocher, tout décocher, plafond de saisie', () => {
   assert.strictEqual(e.se.length, P.SYNP_PLAFOND_SAISIE.se);
 });
 
-test('la fiche d’un métier exercé : cœur du métier d’abord, diplômes mis à part, rien pour « Autre expérience »', () => {
+test('la fiche d’un métier exercé : savoirs du cœur d’abord, diplômes mis à part, rien pour « Autre expérience »', () => {
   const f = P.synpFiche(D, P.synpEntree(codeDe('Animateur'), 'Animateur'));
   assert.strictEqual(f.nom, 'Animateur');
   assert.ok(f.sf.length > 5 && f.se.length > 0);
-  const premierNonCoeur = f.sf.findIndex((x) => !x.c);
-  assert.ok(f.sf.slice(0, premierNonCoeur).every((x) => x.c) && f.sf.slice(premierNonCoeur).every((x) => !x.c), 'cœur d’abord');
+  const premierNonCoeur = f.sv.findIndex((x) => !x.c);
+  if (premierNonCoeur >= 0) { assert.ok(f.sv.slice(premierNonCoeur).every((x) => !x.c), 'savoirs : cœur d’abord'); }
   assert.ok(f.diplomes.length > 0, 'des diplômes existent pour ce métier');
   assert.ok(f.sv.every((x) => D.sv[x.i].cat !== P.SYNP_CAT_DIPLOMES), 'aucun diplôme parmi les savoirs à cocher');
   f.diplomes.forEach((d) => assert.ok(!f.sv.some((x) => x.l === d)));
@@ -184,4 +184,13 @@ test('aller-retour dans la disquette : le parcours est gardé avec la synthèse,
   // un ancien fichier sans parcours se relit encore
   const ancien = S.synNormaliserDepuisFichier({ niveau: 3, suivi: ['non'] }, () => null);
   assert.deepStrictEqual(ancien.parcours, []);
+});
+
+test('les savoir-faire suivent notre ordre d’importance, sur la fiche comme dans la demande', () => {
+  const { COMPETENCES_ROME: C } = require('../data/competencesRome.js');
+  const e = P.synpEntree(codeDe('Cuisinier / Commis de cuisine'), 'Cuisinier'), f = P.synpFiche(D, e);
+  const attendu = C.parCode[e.rome].map((i) => C.phrases[i]);
+  assert.deepStrictEqual(f.sf.map((x) => x.l), attendu);
+  f.sf.slice().reverse().forEach((x) => P.synpBasculer(e, 'sf', x.l));   // cochés dans le désordre
+  assert.ok(P.synpLignesDemande(D, [e])[0].includes('savoir-faire : ' + attendu.slice(0, 3).join(', ')));
 });

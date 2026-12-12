@@ -71,6 +71,12 @@ function pmdConstruire(src) {
     index.se[lib].forEach(function (c) { var i = idxCode[c]; if (i !== undefined) { lignes[i][4].push(idSe[lib]); } });
   });
   lignes.forEach(function (r) { [3, 4, 5].forEach(function (k) { r[k].sort(function (a, b) { return a - b; }); }); });
+  // Les savoir-faire d'un métier, le plus important d'abord : notre classement (COMPETENCES_ROME.parCode, consigne 834), le même que la fiche et
+  // « Ce que fait ce métier ». Fait ici, une seule fois : tous les écrans du module lisent cet ordre. Sans classement : ordre inchangé.
+  lignes.forEach(function (r) {
+    var ordre = (comp.parCode && comp.parCode[r.code]) || [], rang = function (i) { var k = ordre.indexOf(i); return k === -1 ? ordre.length + i : k; };
+    r[3].sort(function (a, b) { return rang(a) - rang(b); });
+  });
 
   var D = { secteurs: secteurs, sf: sf, sfFam: sfFam, se: se, seFam: seFam, sv: sv, svCats: comp.categories, svNums: svNums, cond: libCond, condCles: PMD_CLES_CONDITIONS, m: lignes, idxCode: idxCode, noms: src.noms || {}, aNoms: !!(src.noms && Object.keys(src.noms).length) };
   // Inverse : pour chaque compétence, les métiers qui la citent
