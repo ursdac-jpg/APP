@@ -14,7 +14,11 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
-### [REPRISE, 11/12/2026 au soir] Lecture sur téléphone et choix simple du CV : à lire en premier
+### [REPRISE, 12/12/2026 au soir] Choix simple du CV et lecture sur téléphone : à lire en premier
+Fait le 12/12 (commits `8acb338f`, `b5749828`, non envoyés en ligne) : dégradé souple et lisible (jamais vers le blanc, texte foncé sur les couleurs claires, bandeau et colonne sans ligne de séparation, consignes 810 à 815), gris et ocre plus foncés (816), fiches Nouveautés « optimisé pour le téléphone » et explications remises dans Cohérence et Comparer mes pistes (817), films « Modèle, couleur, formes » refaits (ordinateur et téléphone, voix Kokoro).
+Reste : (1) l'envoi en ligne, seulement si Denis le demande ; (2) alléger « Candidature express » et « Les mots de votre CV » (maquette d'abord) ; (3) le mot « module », à trancher par Denis ; (4) le film « Voir les réglages du CV » (consigne 762) après validation du mode simple par Denis ; (5) essai réel de Denis sur téléphone ; (6) tâches datées : veille du 15/12, chiffres vers le 18/12, budget 2027 vers le 21/12, contrôle du 31/12.
+
+### [REPRISE, 11/12/2026 au soir, en partie dépassée par celle du 12/12]
 En ligne : GitHub `654e4066` (même contenu que `master` `41e5d7ba`) ; au moment de l’arrêt, GitHub fabriquait encore le site pour ce dernier envoi (à contrôler à la reprise).
 Fait le 11/12 : dépôt d’un document allégé, « Comprendre le cadre » en familles repliées sur téléphone, « Cohérence de mon dossier » allégé, bouton « Dégradé » dans le choix simple, établissement sous la barre quand le CV a de la place (consignes 800 à 807).
 Reste : (1) alléger « Candidature express », « Comparer mes pistes », « Les mots de votre CV » (maquette d’abord) ; (2) le mot « module », à trancher par Denis (recommandation : « cette partie ») ; (3) en dernier, le film « Voir les réglages du CV » et celui du mode simple (consigne 762), après validation du mode simple par Denis.

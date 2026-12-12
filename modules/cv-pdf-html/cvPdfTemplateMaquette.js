@@ -46,6 +46,43 @@
 var _pdfIntitulesPerso = {};
 // Texte AFFICHÉ par défaut quand il diffère de la clé (décision de Denis 2026-10-03 : « Expériences professionnelles » au pluriel). La clé reste inchangée.
 var _PDF_LIBELLES_DEFAUT = { 'Expérience professionnelle': 'Expériences professionnelles' };
+// Luminance relative (WCAG) d'une couleur [r, g, b], et « couleur claire » : en dessous de 0,203 le texte blanc est plus lisible que le texte foncé, au-dessus c'est l'inverse.
+function _pdfLumRelRgb(rgb) {
+  var lin = function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+}
+function _pdfCouleurClaire(hex) {
+  var m = /^#([0-9a-fA-F]{6})$/.exec(String(hex || '').trim());
+  if (!m) { return false; }
+  var n = parseInt(m[1], 16);
+  return _pdfLumRelRgb([(n >> 16) & 255, (n >> 8) & 255, n & 255]) > 0.203;
+}
+// Teinte de fin d'un dégradé « souple » (Denis, 11/12/2026) : jamais vers le blanc, le texte posé dessus reste lisible aux deux bouts.
+// Fond foncé (texte blanc) : on éclaircit au plus de 30 % tant que le blanc garde un contraste d'au moins 4,5 ; sinon on fonce de 28 %.
+// Fond clair (texte foncé) : on fonce de 10 %, jamais vers le blanc. Partagée par le rendu du CV et par le raccourci « Dégradé » du choix simple.
+function _pdfFinDegradeSouple(hex) {
+  var m = /^#([0-9a-fA-F]{6})$/.exec(String(hex || '').trim());
+  if (!m) { return 'color-mix(in srgb, ' + (hex || 'currentColor') + ' 80%, #000000)'; }
+  var n = parseInt(m[1], 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  var mix = function (vers, part) { return '#' + c.map(function (x) { return ('0' + Math.round(x + (vers - x) * part).toString(16)).slice(-2); }).join(''); };
+  var lumRel = _pdfLumRelRgb;
+  var texteBlanc = lumRel(c) <= 0.203;   // en dessous : le blanc est plus lisible que le texte foncé (à 0,203 les deux contrastes sont égaux)
+  if (!texteBlanc) { return mix(0, 0.10); }
+  for (var part = 0.30; part >= 0.12; part -= 0.02) {
+    var q = c.map(function (x) { return x + (255 - x) * part; });
+    if (1.05 / (lumRel(q) + 0.05) >= 4.5) { return mix(255, part); }
+  }
+  return mix(0, 0.28);
+}
+// Teinte de fin d'un modèle (« couleurFin » de sa recette ou de la palette) ramenée à la même douceur : on garde celle du modèle si elle est plus proche du départ que la teinte souple, sinon la teinte souple.
+function _pdfFinDegradeBornee(hexDebut, hexFin) {
+  var souple = _pdfFinDegradeSouple(hexDebut);
+  if (!/^#[0-9a-fA-F]{6}$/.test(hexFin || '') || !/^#[0-9a-fA-F]{6}$/.test(souple)) { return souple; }
+  var l = function (h) { var n = parseInt(h.slice(1), 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+  var d0 = l(hexDebut), dF = l(hexFin) - d0, dS = l(souple) - d0;
+  if (dF * dS <= 0) { return souple; }   // le modèle va dans l'autre sens que la teinte souple (ou n'a pas de dégradé) : on suit la teinte souple
+  return Math.abs(dF) <= Math.abs(dS) ? hexFin : souple;
+}
 function _pdfLibelle(origine) {
   var v = _pdfIntitulesPerso && _pdfIntitulesPerso[origine];
   v = (typeof v === 'string') ? v.replace(/\s+/g, ' ').trim() : '';
@@ -316,6 +353,10 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   // Couleur PROPRE de la colonne pleine hauteur (modele « Colonne claire ») : la colonne reste pale, l'accent (titres, filets) garde la couleur choisie.
   // Choix de la personne depuis la carte d'ambiance (_pdfMqChoix) ou couleur du modele ; jamais en dehors des modeles Creatif (un choix fait en Creatif ne colore pas un modele Sobre).
   var couleurColonne = (opts.creatifActif && /^#[0-9a-fA-F]{6}$/.test(opts.couleurColonne || '')) ? opts.couleurColonne : '';
+  // Jamais de texte BLANC sur une couleur claire (ocre, gris clair, jaune...) : le texte passe en foncé, que le réglage soit « Blanc » ou « Automatique » (Denis, 12/12/2026).
+  // La surface des colonnes est la couleur choisie, ou la teinte propre de la colonne (modèle à colonne pâle) ; celle du bandeau est toujours la couleur choisie.
+  if (texteSurFond === '#ffffff' && _pdfCouleurClaire(couleurColonne || opts.couleurDebut || '#2f6690')) { texteSurFond = '#1b1b1b'; }
+  texteSurBandeau = (opts.texteBandeau === 'blanc') ? (_pdfCouleurClaire(opts.couleurDebut || '#2f6690') ? '#1b1b1b' : '#ffffff') : texteSurFond;
   var degradeInverse = opts.degradeColonnes === 'clair-fonce';
   var degradeBandeau = opts.degradeBandeau || 'fonce-clair';
   var bandeauCouleur = !!opts.bandeauEnTete;
@@ -2035,7 +2076,8 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .page-a4.cv { position: relative; width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; color: #1c2430; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-family: ' + police + '; font-size: ' + tailleTexte.toFixed(2) + 'px; line-height: ' + interligne.toFixed(3) + '; }' +
 '  .page-a4.cv.cv-frise { padding-bottom: 0; overflow: hidden; }' +
 '  .cv-frise .fr-coin { position: absolute; top: 0; right: 0; width: 76%; height: 118px; background: var(--cv); clip-path: polygon(34% 0, 100% 0, 100% 86%); z-index: 0; }' +
-'  .cv-frise.degr .fr-coin { background: linear-gradient(120deg, var(--cv), color-mix(in srgb, var(--cv) 45%, #ffffff)); }' +
+'  .cv-frise.degr .fr-coin { background: linear-gradient(120deg, var(--cv), ' + _pdfFinDegradeSouple(couleur) + '); }' +
+(degradeInverse ? '  .cv-frise.degr .fr-coin { background: linear-gradient(120deg, ' + _pdfFinDegradeSouple(couleur) + ', var(--cv)); }' : '') +
 '  .cv-frise .fr-coin2 { position: absolute; top: 0; left: 0; width: 31%; height: 58px; background: #5f7288; clip-path: polygon(0 0, 100% 0, 0 100%); z-index: 3; }' +
 '  .cv-frise .fr-grille { display: grid; grid-template-columns: 31% 1fr; min-height: 296.5mm; position: relative; z-index: 1; }' +
 '  .cv-frise .fr-lat, .cv-frise .fr-main { min-width: 0; }' +
@@ -2347,7 +2389,7 @@ cssPuces +
   var largeurPage = '210mm';
   var hauteurPage = '297mm';
   var css =
-'  :root { --kh: ' + kh + '; --cv: ' + couleur + '; --col: ' + (couleurColonne || couleur) + '; --cv2: ' + (/^#[0-9a-fA-F]{6}$/.test(opts.couleurSecondaire || '') ? opts.couleurSecondaire : (couleurFinModele || 'color-mix(in srgb, var(--cv) 45%, #ffffff)')) + '; --tt: ' + tailleTitres + 'px; }' +
+'  :root { --kh: ' + kh + '; --cv: ' + couleur + '; --col: ' + (couleurColonne || couleur) + '; --cv2: ' + (/^#[0-9a-fA-F]{6}$/.test(opts.couleurSecondaire || '') ? opts.couleurSecondaire : (couleurFinModele ? _pdfFinDegradeBornee(couleur, couleurFinModele) : _pdfFinDegradeSouple(couleur))) + '; --tt: ' + tailleTitres + 'px; }' +
 '  * { box-sizing: border-box; }' +
 '  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }' +
 '  .page-a4.cv { position: relative; width: ' + largeurPage + '; min-height: ' + hauteurPage + '; margin: 24px auto; background: #fff; color: #1c2430; box-shadow: 0 2px 10px rgba(0,0,0,.18); padding-bottom: 8mm; font-family: ' + police + '; font-size: ' + tailleTexte.toFixed(2) + 'px; line-height: ' + interligne.toFixed(3) + '; }' +
@@ -2470,7 +2512,20 @@ cssPuces +
 '  .cv .poi-l:hover::after, .cv .poi-h:hover::after, .cv .poi-l:active::after, .cv .poi-h:active::after { background: #1f5aa8; }' +
 '  @media print { .cv .poi-l, .cv .poi-h { display: none !important; } .cv [data-bl] { outline: none !important; background: none !important; } }' +
 '  .cv .tete-plat, .cv.degr .tete-plat { background: var(--cv); }' +
-'  .cv.degr .tete-inv:not(.tete-diag) { background: linear-gradient(135deg, var(--cv2), var(--cv)); }' +
+'  .cv.degr .tete-inv:not(.tete-diag):not(.tete-vague) { background: linear-gradient(135deg, var(--cv2), var(--cv)); }' +
+// Sens du dégradé du bandeau (raccourci « Dégradé » du choix simple, 11/12/2026) : les bandeaux en diagonale et en vague suivent aussi le sens inverse ;
+// SANS colonne de page, le dégradé du bandeau va de gauche à droite (sens inverse : de droite à gauche). Avec une colonne, il reste vertical comme elle.
+'  .cv.degr .tete-inv.tete-diag::before, .cv.degr .tete-inv.tete-vague:not(.tete-plat)::before { background: linear-gradient(160deg, var(--cv2), var(--cv)); }' +
+'  .cv.degr:not(.col-vague-g):not(.col-vague-d) .tete-fond:not(.tete-diag):not(.tete-vague):not(.tete-plat):not(.tete-inv) { background: linear-gradient(90deg, var(--cv), var(--cv2)); }' +
+'  .cv.degr:not(.col-vague-g):not(.col-vague-d) .tete-inv:not(.tete-diag):not(.tete-vague):not(.tete-plat) { background: linear-gradient(90deg, var(--cv2), var(--cv)); }' +
+'  .cv.degr:not(.col-vague-g):not(.col-vague-d) .tete-diag::before, .cv.degr:not(.col-vague-g):not(.col-vague-d) .tete-vague:not(.tete-plat)::before { background: linear-gradient(90deg, var(--cv), var(--cv2)); }' +
+'  .cv.degr:not(.col-vague-g):not(.col-vague-d) .tete-inv.tete-diag::before, .cv.degr:not(.col-vague-g):not(.col-vague-d) .tete-inv.tete-vague:not(.tete-plat)::before { background: linear-gradient(90deg, var(--cv2), var(--cv)); }' +
+// Colonne de page ET bandeau : le bandeau prend la tranche du haut du MEME dégradé que la colonne (même hauteur de page), donc même couleur au croisement, sans ligne de séparation (consigne 811).
+(['g', 'd'].map(function (c) {
+  var p = '.cv.degr.col-vague-' + c, g = 'linear-gradient(' + (degradeInverse ? '0deg' : '180deg') + ', var(--cv), var(--cv2)) 0 0 / 100% 297mm no-repeat';
+  return '  ' + p + ' .tete-fond:not(.tete-plat):not(.tete-diag):not(.tete-vague) { background: ' + g + '; }' +
+    '  ' + p + ' .tete-diag::before, ' + p + ' .tete-vague:not(.tete-plat)::before { background: ' + g + '; }';
+}).join('')) +
 '  .cv .tete-2c { grid-template-columns: 1fr 1.7fr; }' +
 '  .cv .tete-fond .nom, .cv .tete-fond .metier, .cv .tete-fond { color: ' + texteSurBandeau + '; }' +
 '  .cv .col-fond, .cv .bloc-fond { color: ' + texteSurFond + '; }' +

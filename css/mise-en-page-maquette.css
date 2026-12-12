@@ -1588,7 +1588,23 @@
   .mep-mq .ms-formes-pastilles .sw { width: 100%; max-width: 2.2rem; height: auto; aspect-ratio: 1 / 1; }
 }
 
-/* Raccourci « Dégradé » du choix simple : sur sa propre ligne, sous les ronds de couleur. */
-.mep-mq .ms-degrade { margin-top: 0.7rem; }
-.mep-mq .ms-degrade[hidden] { display: none; }
-.mep-mq .ms-degrade .btn-degrade { display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; min-height: 44px; }
+/* Raccourci « Dégradé » du choix simple : UNE ligne de trois boutons sous les ronds de couleur (« Dégradé » puis les deux sens, en images : maquette de Denis, 11/12/2026).
+   Les trois tiennent sur une ligne à 375 px (le panneau ne laisse alors que 281 px). Les deux sens sont grisés tant que « Dégradé » est éteint. */
+.mep-mq .ms-degrade { display: flex; gap: 0.3rem; align-items: stretch; margin-top: 0.7rem; width: 100%; }
+.mep-mq .ms-degrade .btn-degrade { flex: 1 1 0; width: auto; min-width: 0; min-height: 48px; padding: 0 0.2rem; display: flex; align-items: center; justify-content: center; font-weight: 700; white-space: nowrap; }
+.mep-mq .ms-degrade .btn-degrade::before { content: none; }
+.mep-mq .ms-degrade .btn-sens { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 0.2rem; display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+.mep-mq .ms-degrade .btn-sens[aria-pressed="true"] { background: var(--accent); border: 2px solid var(--accent); color: #ffffff; }
+.mep-mq .ms-degrade .btn-sens[aria-pressed="true"] .sens-img { box-shadow: 0 0 0 2px #ffffff; }
+.mep-mq .ms-degrade .sens-fl { font-size: 1.15rem; line-height: 1; font-weight: 700; }
+/* L'image du sens : un petit rectangle qui passe du foncé au clair, dans le sens du bouton (vertical : colonne ; horizontal : bandeau seul). */
+.mep-mq .ms-degrade .sens-img { display: inline-block; flex: none; border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--bg-card)); }
+.mep-mq .ms-degrade[data-axe="v"] .sens-img { width: 22px; height: 30px; }
+.mep-mq .ms-degrade[data-axe="h"] .sens-img { width: 38px; height: 22px; }
+.mep-mq .ms-degrade[data-axe="v"] [data-mep-degrade-sens="fonce-clair"] .sens-img { background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 12%, #ffffff)); }
+.mep-mq .ms-degrade[data-axe="v"] [data-mep-degrade-sens="clair-fonce"] .sens-img { background: linear-gradient(0deg, var(--accent), color-mix(in srgb, var(--accent) 12%, #ffffff)); }
+.mep-mq .ms-degrade[data-axe="h"] [data-mep-degrade-sens="fonce-clair"] .sens-img { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 12%, #ffffff)); }
+.mep-mq .ms-degrade[data-axe="h"] [data-mep-degrade-sens="clair-fonce"] .sens-img { background: linear-gradient(270deg, var(--accent), color-mix(in srgb, var(--accent) 12%, #ffffff)); }
+[data-theme="sombre"] .mep-mq .ms-degrade .sens-img { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, #000000); }
+[data-theme="sombre"] .mep-mq .ms-degrade .btn-sens[aria-pressed="true"] { color: #000000; }
+[data-theme="sombre"] .mep-mq .ms-degrade .btn-sens[aria-pressed="true"] .sens-img { box-shadow: 0 0 0 2px #000000; }

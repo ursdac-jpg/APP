@@ -13,12 +13,12 @@ module.exports = {
   blocs: [
     { id: 's1', cle: 'Votre CV est déjà rempli', voix: 'Toutes vos informations sont déjà sur le CV. Ici, vous ne choisissez que la présentation : un modèle, une couleur, des formes. Votre texte ne change jamais.', sous_titre: 'Vos informations sont déjà sur le CV : vous ne choisissez que la présentation.' },
     { id: 's2', cle: 'Le dé : tout change au hasard', voix: 'Le dé change tout d’un seul coup : un autre modèle, d’autres couleurs, et des formes si vous en avez choisi. Relancez-le : voici une autre présentation. Et la flèche permet de revenir en arrière.', sous_titre: 'Le dé : tout change au hasard. La flèche revient en arrière.' },
-    { id: 's3', cle: 'Mise en page', voix: 'Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre.', sous_titre: 'Mise en page : le CV tient sur une page.' },
+    { id: 's3', cle: 'Mise en page', voix: 'Le bouton mise en page, celui qui porte un journal, fait tenir le CV sur une page, ou remplit l’espace libre.', sous_titre: 'Mise en page (le journal) : le CV tient sur une page.' },
     { id: 's4', cle: 'Les quatre boutons de formes', voix: 'Juste en dessous, quatre boutons règlent les formes géométriques du dé : aucune forme, des figures, une composition, ou les deux dés. Ce dernier ne relance que les formes, et garde votre modèle.', sous_titre: 'Formes du dé : aucune, figures, composition. Les deux dés : seulement les formes.' },
     { id: 's5', cle: 'Voir en grand', voix: 'Voir en grand ouvre le CV sur toute la page, pour le lire en détail et le retoucher. Les outils de cet écran ont leur propre film.', sous_titre: 'Voir en grand : le CV sur toute la page, pour le retoucher.' },
     { id: 's6', cle: 'Présentation des expériences', voix: 'Voir vos expériences : dans l’ordre du temps, par compétences, ou un mélange des deux. Le CV se met à jour tout de suite.', sous_titre: 'Expériences : chronologique, par compétences, ou mixte.' },
-    { id: 's7', cle: 'Les modèles', voix: 'Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et vous pouvez toujours revenir en arrière.', sous_titre: 'Les modèles : faites glisser, puis choisissez.' },
-    { id: 's8', cle: 'La couleur', voix: 'La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre.', sous_titre: 'La couleur : une pastille, ou une autre couleur.' },
+    { id: 's7', cle: 'Les modèles', voix: 'Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et les formes que vous avez posées restent en place. Vous pouvez toujours revenir en arrière.', sous_titre: 'Les modèles : faites glisser, puis choisissez. Vos formes restent.' },
+    { id: 's8', cle: 'La couleur', voix: 'La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre. Le bouton dégradé donne aux bandeaux et aux colonnes de couleur un fond qui passe en douceur d’une teinte à l’autre. Les deux flèches à côté choisissent le sens. Elles sont grisées tant que le dégradé est éteint, ou si le modèle n’a ni bandeau ni colonne de couleur.', sous_titre: 'La couleur : une pastille, une autre couleur, ou le dégradé.' },
     { id: 's9', cle: 'Les formes géométriques', voix: 'Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page.', sous_titre: 'Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.' },
     { id: 's10', cle: 'Le résumé du CV', voix: 'Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu.', sous_titre: 'Résumé : ce qui est affiché, et le nombre de pages.' },
     { id: 's11', cle: 'Plus d’options', voix: 'Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau.', sous_titre: 'Plus d’options : tous les réglages détaillés.' },
@@ -82,6 +82,7 @@ module.exports = {
     await o.cliquer(p.locator('#msDefile .ms-vig[data-ms-modele]').nth(4), 700); await dormir(1.2);
     const bd = await p.locator('#msDefile').boundingBox(); const yd = bd.y + bd.height / 2;
     for (let i = 0; i < 2; i++) { await o.glisser(bd.x + bd.width * 0.85, yd, bd.x + bd.width * 0.2, yd, 900); await dormir(1.5); }   // « faites glisser pour les voir »
+    await p.locator('#msDefile .ms-vig[data-ms-modele]').nth(14).scrollIntoViewIfNeeded(); await dormir(0.8);   // sur téléphone, la vignette doit être entièrement à l'écran pour être touchée
     await o.cliquer(p.locator('#msDefile .ms-vig[data-ms-modele]').nth(14), 700); await dormir(1.8);
     await o.cliquer(p.locator('#msModeles > summary'), 600); await dormir(0.8);   // on referme : les volets suivants restent bien en vue
     await o.finDeVoix(0.3);
@@ -89,6 +90,16 @@ module.exports = {
     await ouvrir('msCouleur');
     await o.cliquer(p.locator('#msCouleur .sw[data-mep-base]').nth(3), 650); await dormir(1.4);
     await o.cliquer(p.locator('#msCouleur .sw[data-mep-base]').nth(0), 650); await dormir(1.4);
+    // Le dégradé (ajouté le 11/12/2026) : le bouton n'apparaît que si le modèle a un bandeau ou une colonne de couleur ; on l'allume, puis on l'éteint pour que la suite montre le même CV.
+    const degrade = p.locator('#msDegrade [data-mep-degrade-simple]');
+    if (await degrade.isDisabled()) throw new Error('le bouton Dégradé est grisé sur ce modèle : choisir un autre modèle dans le passage s7');
+    await vers('#msDegrade', 330);
+    const etaitAllume = (await degrade.getAttribute('aria-pressed')) === 'true';   // allumé d'office sur certains modèles : on ne l'éteint pas par erreur
+    if (!etaitAllume) { await o.cliquer(degrade, 700); await dormir(2.0); }
+    else { await o.survol(degrade, 700); await dormir(1.5); }
+    await o.cliquer(p.locator('#msDegrade [data-mep-degrade-sens="clair-fonce"]'), 650); await dormir(2.0);   // le sens inverse
+    await o.cliquer(p.locator('#msDegrade [data-mep-degrade-sens="fonce-clair"]'), 650); await dormir(1.6);
+    if (!etaitAllume) { await o.cliquer(degrade, 600); await dormir(1.0); }   // on remet le CV comme au départ
     await o.cliquer(p.locator('#msCouleur > summary'), 600); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('s9');

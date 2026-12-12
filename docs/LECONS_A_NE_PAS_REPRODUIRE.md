@@ -2116,3 +2116,9 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 
 ### 9.285 - Deux sessions préparent un envoi en ligne à la même seconde (2026-12-10)
 **Symptôme** : le numéro envoyé sur GitHub n'était pas celui qui venait d'être préparé : l'autre session avait réécrit la branche `envoi-github` entre la préparation et l'envoi (sans dégât ici : même contenu, contrôlé après coup). **Cause** : la branche d'envoi est partagée par toutes les sessions. **Règle** : envoyer le numéro exact préparé (`git push origin <numero>:main`), jamais le nom de la branche ; relire le numéro affiché après l'envoi ; ne demander l'envoi qu'à une session à la fois.
+
+### 9.286 - « Moins à lire » écrit pour un texte seulement replié (2026-12-12)
+**Symptôme** : trois fiches Nouveautés annonçaient « moins à lire » ou « plus court » alors que le texte était replié derrière des boutons, et dans un cas (Cohérence de mon dossier) des phrases d'explication avaient vraiment été retirées. **Cause** : l'allègement et son annonce ont été écrits sans relever ce qui était coupé et ce qui était seulement rangé. **Règle** : avant d'annoncer un allègement, comparer avant/après (git diff) et classer chaque phrase retirée (essentielle, facultative, seulement repliée). Texte seulement replié = « optimisé pour le téléphone, rien n'est perdu ». Une explication essentielle retirée se remet derrière un bouton.
+
+### 9.287 - Film tourné sur un réglage déjà allumé (2026-12-12)
+**Symptôme** : le film du dégradé éteignait le dégradé par son premier clic, puis cliquait des flèches grisées ; sur téléphone, le modèle choisi n'avait pas de dégradé. **Cause** : scénario écrit en supposant l'état de départ du réglage. **Règle** : dans un scénario, lire l'état (aria-pressed, bouton grisé) avant de cliquer, remettre l'état de départ à la fin, et regarder des images du film (planche) avant de l'installer, sur chacune des deux versions.

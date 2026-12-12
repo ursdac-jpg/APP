@@ -545,7 +545,8 @@ function ctHtmlCollecte() {
     htmlAstuceDictee('encart', '&#127908; <strong>Aide à la rédaction</strong> : vous pouvez dicter ce texte au lieu de le taper.') +
     '</div></details>';
 
-  var html = htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', '', 'Le CV et la lettre sont obligatoires.') +
+  var html = htmlTitreEtapeModule('bi-check2-circle', 'Cohérence de mon dossier', '', 'Le CV et la lettre sont obligatoires, le reste est à compléter.') +
+    htmlExplicationRepliee('Pourquoi ces documents ?', '<p>L’analyse compare vos documents entre eux : ce que dit le CV doit se retrouver dans la lettre.</p><p>Si vous avez déjà préparé votre entretien, elle vérifie aussi que ce que vous comptez dire à l’oral va dans le même sens que vos documents.</p><p>Il reste à dire ce que vous visez, puis vous pourrez lancer l’analyse.</p>') +
     '<div id="ctErreurCollecte" class="small mb-3" style="display:none;color:var(--danger);"></div>' +
     bloc1 + bloc2 + bloc3 +
     bloc4 +

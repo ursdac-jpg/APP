@@ -961,7 +961,8 @@ function ouvrirComparerPistes() {
     }
 
     return '<div class="bilan-preparer">' +
-      '<p class="text-muted small" style="margin-bottom:1rem;">Comparez 2 ou 3 pistes.</p>' +
+      '<p class="text-muted small" style="margin-bottom:.3rem;">Comparez 2 ou 3 pistes.</p>' +
+      htmlExplicationRepliee('Comment les décrire ?', '<p>Choisissez la façon qui vous convient. Vous pouvez même en mélanger plusieurs (raconter pour une piste, coller un texte pour une autre).</p>') +
       recapHTML +
 
       // --- Bloc 1 : comment nous en parler (obligatoire) ---

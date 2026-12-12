@@ -22071,7 +22071,8 @@ function _resumeMiseEnPageActuelle() {
 // est calcul&eacute;e automatiquement (_mepCouleurClaireAuto).
 // TACHE (Denis, 2026-09-29 : « il reste de la place, ajoute d'autres couleurs que les gens utilisent ») : 5 -> 13 couleurs. Les 5 premieres sont inchangees (memes ids,
 // memes clics) ; les 8 suivantes sont des teintes courantes sur un CV : bleu marine, vert d'eau, terracotta, prune, anthracite, moutarde, olive, orange dore.
-var _MEP_COULEURS_SIMPLES = ['#2e7d5b', '#2f6690', '#7d8790', '#b23a3a', '#6b3fa0', '#1e3a5f', '#1f7a72', '#b5553a', '#8f3a5c', '#33383d', '#8a6a1e', '#4f5b23', '#d4974f'];
+// Le gris et l'ocre ont ete fonces le 12/12/2026 (consigne 816) : le texte blanc et les titres en couleur gardent un contraste d'au moins 4,5 (avant : gris #7d8790 = 3,7 ; ocre #d4974f = 2,5).
+var _MEP_COULEURS_SIMPLES = ['#2e7d5b', '#2f6690', '#6b747c', '#b23a3a', '#6b3fa0', '#1e3a5f', '#1f7a72', '#b5553a', '#8f3a5c', '#33383d', '#8a6a1e', '#4f5b23', '#a1631c'];
 // TACHE (Denis, 2026-09-23 : "il me manque le bouton mode aleatoire...
 // mise en page... revenir a la derniere mise en page... revenir au
 // tirage precedent" -- capture d'ecran de la maquette a l'appui) : bug
@@ -23111,8 +23112,14 @@ function _mepLuminance(hex) {
   return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 }
 function _mepTexteSelonFond(hex, hexFin) {
-  var l = hexFin ? (_mepLuminance(hex) + _mepLuminance(hexFin)) / 2 : _mepLuminance(hex);
-  return l < 0.6 ? 'blanc' : 'noir';
+  // Le texte (blanc ou noir) qui reste le plus lisible sur le fond, et sur sa deuxieme couleur s'il y en a une : on compare le PIRE contraste de chacun.
+  var lin = function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  var lum = function (h) { var m = /^#([0-9a-f]{6})$/i.exec(String(h || '')); if (!m) { return null; } var n = parseInt(m[1], 16); return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255); };
+  var fonds = [lum(hex), hexFin ? lum(hexFin) : null].filter(function (x) { return x !== null; });
+  if (!fonds.length) { return 'blanc'; }
+  var pireBlanc = Math.min.apply(null, fonds.map(function (l) { return 1.05 / (l + 0.05); }));
+  var pireNoir = Math.min.apply(null, fonds.map(function (l) { return (l + 0.05) / 0.061; }));
+  return pireBlanc >= pireNoir ? 'blanc' : 'noir';
 }
 function _htmlPanneauLooks(allure, htmlCouleurs, htmlEffetOptions) {
   var sobre = (allure === 'sobre');
@@ -23571,7 +23578,8 @@ function _htmlSimpleHaut() {
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.aucune + '</span> Aucune forme : le CV reste sans forme g&eacute;om&eacute;trique.</li>' +
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.figures + '</span> Figures : de 2 &agrave; 4 figures au hasard (rond, losange, &eacute;toile...).</li>' +
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.compo + '</span> Composition : un petit groupe de figures pos&eacute; dans un coin, tir&eacute; au hasard. Pour choisir la v&ocirc;tre parmi les 60 : &laquo;&nbsp;Plus d&rsquo;options&nbsp;&raquo;.</li>' +
-    '<li><span aria-hidden="true">&#127922;&#127922;</span> Les deux d&eacute;s : tirent d&rsquo;autres figures, ou une autre composition. Gris tant que vous n&rsquo;avez pas choisi Figures ou Composition.</li></ul>' +
+    '<li><span aria-hidden="true">&#127922;&#127922;</span> Les deux d&eacute;s : tirent d&rsquo;autres figures, ou une autre composition. Gris tant que vous n&rsquo;avez pas choisi Figures ou Composition.</li>' +
+    '<li><span aria-hidden="true">&#127752;</span> D&eacute;grad&eacute; (sous les couleurs) : le fond des bandeaux et des colonnes passe d&rsquo;une teinte &agrave; l&rsquo;autre. Les deux fl&egrave;ches choisissent le sens ; elles sont grises tant que le d&eacute;grad&eacute; est &eacute;teint, ou si le mod&egrave;le n&rsquo;a ni bandeau ni colonne de couleur.</li></ul>' +
     '<button type="button" class="ms-lien" id="msAideComplete">Voir l&rsquo;aide compl&egrave;te</button></div></div>' +
     // Mode d'emploi repliable (retour de Denis, 09/12/2026) : trois lignes de texte en moins sur telephone, lisible d'un toucher.
     '<details class="ms-info ms-intro" id="msIntro"' + (_msIntroOuvert ? ' open' : '') + '><summary><span aria-hidden="true">&#127922;</span> Comment &ccedil;a marche ?</summary><p>Toutes vos informations sont d&eacute;j&agrave; sur le CV. Choisissez un mod&egrave;le, ou touchez le d&eacute; pour en essayer un au hasard.</p></details>' +
@@ -23595,8 +23603,32 @@ function _mepMajBoutonDegradeSimple() {
   if (!zone) { return; }
   var s = _mepStructureCouleurs();
   var sobre = !!(dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV.allure === 'sobre');
-  zone.hidden = !s || sobre || (!s.colonne && !s.bandeau && !s.coin);
-  if (!zone.hidden) { zone.firstChild.setAttribute('aria-pressed', _mepDegradeMontre(s) ? 'true' : 'false'); }
+  // Sans colonne ni bandeau de couleur (ou en Sobre), il n'y a rien à dégrader : les trois boutons restent visibles mais grisés (Denis, 11/12/2026).
+  var sansObjet = !s || sobre || (!s.colonne && !s.bandeau && !s.coin);
+  var actif = !sansObjet && _mepDegradeMontre(s);
+  var vertical = !!(s && (s.colonne || !s.bandeau));   // colonne (avec ou sans bandeau) : de haut en bas ; bandeau seul : de gauche à droite
+  var inverse = false;
+  try {
+    var d = document.querySelector('#zonePdfInlineCV iframe').contentDocument;
+    var sel = d && d.getElementById(s && s.colonne ? 'regDegradeColonnes' : 'regDegradeBandeau');
+    inverse = !!(sel && sel.value === 'clair-fonce');
+  } catch (e) { inverse = false; }
+  zone.setAttribute('data-axe', vertical ? 'v' : 'h');
+  var titreSens = sansObjet ? 'Ce modèle n’a ni bandeau ni colonne de couleur' : (sobre ? 'Sans objet en mode Sobre' : '');
+  var bd = zone.querySelector('[data-mep-degrade-simple]');
+  bd.setAttribute('aria-pressed', actif ? 'true' : 'false');
+  bd.disabled = sansObjet;
+  if (titreSens) { bd.setAttribute('title', titreSens); } else { bd.removeAttribute('title'); }
+  Array.prototype.forEach.call(zone.querySelectorAll('[data-mep-degrade-sens]'), function (b) {
+    var premier = b.getAttribute('data-mep-degrade-sens') === 'fonce-clair';
+    var libelle = vertical ? (premier ? 'De haut en bas' : 'De bas en haut') : (premier ? 'De gauche à droite' : 'De droite à gauche');
+    var fleche = vertical ? (premier ? '↓' : '↑') : (premier ? '→' : '←');
+    b.disabled = !actif;
+    b.setAttribute('aria-pressed', actif && (premier !== inverse) ? 'true' : 'false');
+    b.setAttribute('aria-label', libelle);
+    b.setAttribute('title', titreSens || libelle);
+    b.querySelector('.sens-fl').textContent = fleche;
+  });
 }
 
 var _msCouleurOuverte = false;   // la palette « Couleur » est repliee au depart (gros bouton) ; son etat survit aux redessins
@@ -23621,8 +23653,11 @@ function _htmlSimpleChoix() {
     '<details class="ms-couleur ms-repli" id="msCouleur"' + (_msCouleurOuverte ? ' open' : '') + '><summary class="ms-repli-bt"><span class="ms-couleur-pastille" style="background:' + accent + '" aria-hidden="true"></span> Couleur <svg class="ms-repli-fleche" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ms-carte"><div class="ms-pastilles">' + pastilles +
     // Telephone : « Autre couleur » devient la 14e pastille (cercle arc-en-ciel, 2 rangees de 7) ; le texte reste lu par les lecteurs d'ecran. Elle montre la couleur choisie quand ce n'est pas l'une des pastilles.
     '<label class="ms-autre' + (_MEP_COULEURS_SIMPLES.indexOf(accent) === -1 ? ' on' : '') + '" style="--c:' + accent + '" title="Autre couleur"><span class="ms-autre-txt">Autre couleur</span> <input type="color" data-mep-accent-auto value="' + accent + '" aria-label="Autre couleur"></label></div>' +
-    // Raccourci « Dégradé » sous les ronds (maquette validée par Denis, 11/12/2026) : caché tant que le CV n'a ni colonne ni bandeau de couleur (voir _mepMajBoutonDegradeSimple).
-    '<div class="ms-degrade" id="msDegrade" hidden><button type="button" class="btn-miss btn-degrade" data-mep-degrade-simple aria-pressed="false"><span class="degrade-pastille" aria-hidden="true"></span>D&eacute;grad&eacute;</button></div>' +
+    // Raccourci « Dégradé » sous les ronds (maquette de Denis, 11/12/2026) : UNE ligne de trois boutons, « Dégradé » puis les deux sens (images). Les trois sont grisés tant que le CV n'a ni colonne ni bandeau de couleur ;
+    // les deux sens ne s'allument qu'avec « Dégradé ». Axe, libellés et états : voir _mepMajBoutonDegradeSimple.
+    '<div class="ms-degrade" id="msDegrade" data-axe="v"><button type="button" class="btn-miss btn-degrade" data-mep-degrade-simple aria-pressed="false">D&eacute;grad&eacute;</button>' +
+    '<button type="button" class="btn-miss btn-sens" data-mep-degrade-sens="fonce-clair" aria-pressed="false" disabled><span class="sens-img" aria-hidden="true"></span><span class="sens-fl" aria-hidden="true">&darr;</span></button>' +
+    '<button type="button" class="btn-miss btn-sens" data-mep-degrade-sens="clair-fonce" aria-pressed="false" disabled><span class="sens-img" aria-hidden="true"></span><span class="sens-fl" aria-hidden="true">&uarr;</span></button></div>' +
     '</div></details>' +
     // La carte « Formes geometriques » (defile d'images), SOUS « Couleur » : modele, couleur, puis decoration ; remplie apres la construction du panneau (consigne 772).
     '<div class="ms-formes-simple" id="msFormes"></div>' +
@@ -24606,7 +24641,8 @@ function _wireCarteSimpleMiseEnPage() {
     } else if (etatApercuInline && etatApercuInline.cv && typeof traduireVersEtatWord === 'function') {
       etatApercuInline.cv.couleur = traduireVersEtatWord(dossier.reglagesMiseEnPageCV).couleur;
     }
-    if (_mepTexteAutoAjuster) { _mepTexteAutoAjuster(hex); }   // « Texte sur le fond colore : Automatique »
+    var _sDeg = _mepStructureCouleurs();
+    if (_mepTexteAutoAjuster) { _mepTexteAutoAjuster(hex, !!(_sDeg && (_sDeg.degradeColonnes || _sDeg.degradeBandeau))); }   // « Texte sur le fond colore : Automatique » ; avec un degrade allume, le texte suit toujours la couleur
     var cc = dossier.reglagesMiseEnPageCV;
     _mepNoterCouleurs({ accent: String(hex).toLowerCase(), baseCouleur: cc.baseCouleur, accentClair: cc.accentClair, nuance: cc.nuance });
   }
@@ -24650,8 +24686,8 @@ function _wireCarteSimpleMiseEnPage() {
     _mepPousserAccentClairPdf(dossier.reglagesMiseEnPageCV.accentClair);
     return true;
   };
-  window._mepPoserDegradeGlobal = function (actif) {
-    var v = actif ? 'fonce-clair' : 'uni';
+  window._mepPoserDegradeGlobal = function (actif, sens) {
+    var v = actif ? (sens === 'clair-fonce' ? 'clair-fonce' : 'fonce-clair') : 'uni';
     _assurerReglagesMiseEnPageCV();
     dossier.reglagesMiseEnPageCV.degradeColonnes = v;
     try {
@@ -24731,7 +24767,19 @@ function _wireCarteSimpleMiseEnPage() {
       _mepPousserHistorique('degrade');   // « Retour » doit pouvoir l'annuler
       window._mepPoserDegradeGlobal(actif);
       poserDegradeBandeau(actif ? 'fonce-clair' : 'uni', true);   // le degrade du bandeau suit celui des colonnes : un seul bouton pour tout le CV
-      if (_mepTexteAutoAjuster) { _mepTexteAutoAjuster(); }
+      if (_mepTexteAutoAjuster) { _mepTexteAutoAjuster(undefined, true); }
+      setTimeout(rerendre, 30);
+    });
+  });
+  // Les deux sens du raccourci (images, grisées tant que « Dégradé » est éteint) : mêmes réglages que « Plus d'options » (foncé vers clair / clair vers foncé), posés sur les colonnes ET le bandeau, comme le bouton « Dégradé ».
+  document.querySelectorAll('[data-mep-degrade-sens]').forEach(function (cb) {
+    cb.addEventListener('click', function () {
+      if (this.disabled) { return; }
+      var sens = this.getAttribute('data-mep-degrade-sens') === 'clair-fonce' ? 'clair-fonce' : 'fonce-clair';
+      _mepPousserHistorique('degrade');   // « Retour » doit pouvoir l'annuler
+      window._mepPoserDegradeGlobal(true, sens);
+      poserDegradeBandeau(sens, true);
+      if (_mepTexteAutoAjuster) { _mepTexteAutoAjuster(undefined, true); }
       setTimeout(rerendre, 30);
     });
   });
@@ -24877,9 +24925,9 @@ function _wireCarteSimpleMiseEnPage() {
   });
   // « Texte sur le fond colore » (carte d'ambiance) : « Automatique » suit le contraste du fond a chaque changement de couleur ; Blanc / Noir le fixent.
   // Le fond jugé : la couleur choisie pour la colonne, sinon celle du modele, sinon la couleur principale (colonne) ; la couleur principale (bandeau seul).
-  function _mepAjusterTexteAuto(accentNouveau) {
+  function _mepAjusterTexteAuto(accentNouveau, forcer) {
     _assurerReglagesMiseEnPageCV();
-    if (dossier.reglagesMiseEnPageCV._texteAuto !== true) { return; }
+    if (!forcer && dossier.reglagesMiseEnPageCV._texteAuto !== true) { return; }   // `forcer` : le raccourci « Dégradé » recolore la colonne, le texte doit suivre
     var s = _mepStructureCouleurs();
     var accent = String(accentNouveau || (s && s.accent) || '#2f6690').toLowerCase();
     // Sans degrade : le fond de la colonne (choisi, du modele, sinon la couleur principale). Avec degrade : de la couleur principale a la deuxieme couleur (choisie, sinon l'accent clair de la couleur de base).
@@ -24887,7 +24935,7 @@ function _wireCarteSimpleMiseEnPage() {
     var fin = '';
     if (s && ((s.colonne && s.degradeColonnes) || (!s.colonne && s.degradeBandeau))) {
       fond = accent;
-      fin = (s.secondaire || String((dossier.reglagesMiseEnPageCV || {}).accentClair || '#d9e8f2')).toLowerCase();
+      fin = String(s.secondaire || _pdfFinDegradeSouple(accent)).toLowerCase();   // sans deuxieme couleur choisie : la teinte de fin souple du rendu (jamais plus loin)
     }
     var v = _mepTexteSelonFond(fond, fin);
     dossier.reglagesMiseEnPageCV.texteFondColonnes = v;

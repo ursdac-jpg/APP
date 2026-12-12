@@ -841,7 +841,7 @@
     },
     "choix-simple-cv": {
       "essentiel": "Le modèle, la couleur et les formes de votre CV en quelques gestes. Vos informations sont déjà sur le CV et votre texte ne change jamais.",
-      "duree": 149.8,
+      "duree": 156.2,
       "points": [
         {
           "t": 0.4,
@@ -858,59 +858,59 @@
         {
           "t": 22.2,
           "cle": "Mise en page",
-          "ligne": "Mise en page : le CV tient sur une page.",
-          "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre."
+          "ligne": "Mise en page (le journal) : le CV tient sur une page.",
+          "synthese": "Le bouton mise en page, celui qui porte un journal, fait tenir le CV sur une page, ou remplit l’espace libre."
         },
         {
-          "t": 27.6,
+          "t": 29.4,
           "cle": "Les quatre boutons de formes",
           "ligne": "Formes du dé : aucune, figures, composition. Les deux dés : seulement les formes.",
           "synthese": "Juste en dessous, quatre boutons règlent les formes géométriques du dé : aucune forme, des figures, une composition, ou les deux dés. Ce dernier ne relance que les formes, et garde votre modèle."
         },
         {
-          "t": 43.5,
+          "t": 42.6,
           "cle": "Voir en grand",
           "ligne": "Voir en grand : le CV sur toute la page, pour le retoucher.",
           "synthese": "Voir en grand ouvre le CV sur toute la page, pour le lire en détail et le retoucher. Les outils de cet écran ont leur propre film."
         },
         {
-          "t": 52.6,
+          "t": 51.6,
           "cle": "Présentation des expériences",
           "ligne": "Expériences : chronologique, par compétences, ou mixte.",
           "synthese": "Voir vos expériences : dans l’ordre du temps, par compétences, ou un mélange des deux. Le CV se met à jour tout de suite."
         },
         {
-          "t": 63.2,
+          "t": 62.3,
           "cle": "Les modèles",
-          "ligne": "Les modèles : faites glisser, puis choisissez.",
-          "synthese": "Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et vous pouvez toujours revenir en arrière."
+          "ligne": "Les modèles : faites glisser, puis choisissez. Vos formes restent.",
+          "synthese": "Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et les formes que vous avez posées restent en place. Vous pouvez toujours revenir en arrière."
         },
         {
-          "t": 88.3,
+          "t": 85.7,
           "cle": "La couleur",
-          "ligne": "La couleur : une pastille, ou une autre couleur.",
-          "synthese": "La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre."
+          "ligne": "La couleur : une pastille, une autre couleur, ou le dégradé.",
+          "synthese": "La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre. Le bouton dégradé donne aux bandeaux et aux colonnes de couleur un fond qui passe en douceur d’une teinte à l’autre. Les deux flèches à côté choisissent le sens. Elles sont grisées tant que le dégradé est éteint, ou si le modèle n’a ni bandeau ni colonne de couleur."
         },
         {
-          "t": 102.3,
+          "t": 109.5,
           "cle": "Les formes géométriques",
           "ligne": "Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.",
           "synthese": "Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page."
         },
         {
-          "t": 125,
+          "t": 131.3,
           "cle": "Le résumé du CV",
           "ligne": "Résumé : ce qui est affiché, et le nombre de pages.",
           "synthese": "Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu."
         },
         {
-          "t": 134,
+          "t": 140.3,
           "cle": "Plus d’options",
           "ligne": "Plus d’options : tous les réglages détaillés.",
           "synthese": "Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau."
         },
         {
-          "t": 144.2,
+          "t": 150.6,
           "cle": "Valider le CV",
           "ligne": "Quand votre CV vous plaît : Valider le CV.",
           "synthese": "Quand votre CV vous plaît, validez-le avec le bouton du bas de l’écran."
@@ -919,7 +919,7 @@
     },
     "choix-simple-cv-tel": {
       "essentiel": "Le modèle, la couleur et les formes de votre CV en quelques gestes. Vos informations sont déjà sur le CV et votre texte ne change jamais.",
-      "duree": 148.2,
+      "duree": 160,
       "points": [
         {
           "t": 0.4,
@@ -936,59 +936,59 @@
         {
           "t": 22.2,
           "cle": "Mise en page",
-          "ligne": "Mise en page : le CV tient sur une page.",
-          "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre."
+          "ligne": "Mise en page (le journal) : le CV tient sur une page.",
+          "synthese": "Le bouton mise en page, celui qui porte un journal, fait tenir le CV sur une page, ou remplit l’espace libre."
         },
         {
-          "t": 27.6,
+          "t": 29.4,
           "cle": "Les quatre boutons de formes",
           "ligne": "Formes du dé : aucune, figures, composition. Les deux dés : seulement les formes.",
           "synthese": "Juste en dessous, quatre boutons règlent les formes géométriques du dé : aucune forme, des figures, une composition, ou les deux dés. Ce dernier ne relance que les formes, et garde votre modèle."
         },
         {
-          "t": 43.7,
+          "t": 43.4,
           "cle": "Voir en grand",
           "ligne": "Voir en grand : le CV sur toute la page, pour le retoucher.",
           "synthese": "Voir en grand ouvre le CV sur toute la page, pour le lire en détail et le retoucher. Les outils de cet écran ont leur propre film."
         },
         {
-          "t": 53,
+          "t": 52.7,
           "cle": "Présentation des expériences",
           "ligne": "Expériences : chronologique, par compétences, ou mixte.",
           "synthese": "Voir vos expériences : dans l’ordre du temps, par compétences, ou un mélange des deux. Le CV se met à jour tout de suite."
         },
         {
-          "t": 64,
+          "t": 63.6,
           "cle": "Les modèles",
-          "ligne": "Les modèles : faites glisser, puis choisissez.",
-          "synthese": "Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et vous pouvez toujours revenir en arrière."
+          "ligne": "Les modèles : faites glisser, puis choisissez. Vos formes restent.",
+          "synthese": "Les modèles sont rangés derrière ce bouton. Faites glisser pour les voir, puis choisissez-en un : le CV change aussitôt, et les formes que vous avez posées restent en place. Vous pouvez toujours revenir en arrière."
         },
         {
-          "t": 88,
+          "t": 88.6,
           "cle": "La couleur",
-          "ligne": "La couleur : une pastille, ou une autre couleur.",
-          "synthese": "La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre."
+          "ligne": "La couleur : une pastille, une autre couleur, ou le dégradé.",
+          "synthese": "La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre. Le bouton dégradé donne aux bandeaux et aux colonnes de couleur un fond qui passe en douceur d’une teinte à l’autre. Les deux flèches à côté choisissent le sens. Elles sont grisées tant que le dégradé est éteint, ou si le modèle n’a ni bandeau ni colonne de couleur."
         },
         {
-          "t": 101.5,
+          "t": 113.5,
           "cle": "Les formes géométriques",
           "ligne": "Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.",
           "synthese": "Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page."
         },
         {
-          "t": 123.4,
+          "t": 135.2,
           "cle": "Le résumé du CV",
           "ligne": "Résumé : ce qui est affiché, et le nombre de pages.",
           "synthese": "Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu."
         },
         {
-          "t": 132.3,
+          "t": 144.2,
           "cle": "Plus d’options",
           "ligne": "Plus d’options : tous les réglages détaillés.",
           "synthese": "Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau."
         },
         {
-          "t": 142.6,
+          "t": 154.5,
           "cle": "Valider le CV",
           "ligne": "Quand votre CV vous plaît : Valider le CV.",
           "synthese": "Quand votre CV vous plaît, validez-le avec le bouton du bas de l’écran."
