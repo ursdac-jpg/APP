@@ -296,7 +296,11 @@ fs.writeFileSync(path.join(RACINE, 'data', 'conditionsRome.js'), enteteCond + 'v
 console.log('Conditions de travail : ' + Object.keys(parCode).length + ' codes sur ' + Object.keys(rome.codes).length);
 
 // ---- Ce que fait le métier, en phrases simples (phase 4, étape 2) : les 489 macro-compétences du ROME réécrites (phrasesMacros.js), rattachées à chaque code ROME
-// et classées par poids (nombre de compétences du code dans la macro). Un fichier pour TOUS les codes, fiches détaillées comprises (data/competencesRome.js).
+// Un fichier pour TOUS les codes, fiches détaillées comprises (data/competencesRome.js).
+// ORDRE D'IMPORTANCE (consigne 834, décision de Denis le 12/12/2026) : on reprend le contenu du ROME, pas son ordre. L'ordre est classé À LA MAIN, code par code :
+//  - ordreTaches.cles.json : les clés « objectif|libellé » dans l'ordre des numéros utilisés par le classement (le classement survit ainsi à une renumérotation du ROME) ;
+//  - ordreTaches.txt : « CODE|n1,n2,... » = jusqu'à 10 phrases, de la plus importante à la moins importante.
+// parCode[code] commence par les phrases classées, puis toutes les autres par poids (nombre de compétences du code dans la macro). Aucune phrase n'est retirée.
 {
   const { PHRASES_MACROS } = require('./phrasesMacros.js');
   const toutesLesCles = new Set(); Object.keys(rome.codes).forEach((c) => rome.codes[c].competences.forEach((x) => toutesLesCles.add(x.objectif + '|' + x.macro)));
@@ -306,12 +310,23 @@ console.log('Conditions de travail : ' + Object.keys(parCode).length + ' codes s
   if (sansPhrase.length) { console.error('Macro-compétences du ROME sans phrase simple (à ajouter dans scripts/importRome/phrasesMacros.js) :\n - ' + sansPhrase.join('\n - ')); process.exit(1); }
   if (phraseInutile.length) { console.log('Phrases de phrasesMacros.js qui ne correspondent plus à aucune macro-compétence du ROME (à retirer ou à vérifier) : ' + phraseInutile.join(' ; ')); }
   const numero = {}; cles.forEach((k, i) => { numero[k] = i; });
-  const parCodePhrases = {};
+  const clesOrdre = require('./ordreTaches.cles.json'), ordreMain = {};
+  fs.readFileSync(path.join(__dirname, 'ordreTaches.txt'), 'utf8').split(/\r?\n/).filter(Boolean).forEach((ligne) => {
+    const p = ligne.split('|');
+    ordreMain[p[0]] = p[1].split(',').map((i) => numero[clesOrdre[Number(i)]]).filter((i) => i !== undefined);
+  });
+  const parCodePhrases = {}, sansOrdre = [];
   Object.keys(rome.codes).sort().forEach((code) => {
     const n = {}; rome.codes[code].competences.forEach((x) => { const k = x.objectif + '|' + x.macro; n[k] = (n[k] || 0) + 1; });
-    parCodePhrases[code] = Object.keys(n).sort((a, b) => (n[b] - n[a]) || (numero[a] - numero[b])).map((k) => numero[k]);
+    const parPoids = Object.keys(n).sort((a, b) => (n[b] - n[a]) || (numero[a] - numero[b])).map((k) => numero[k]);
+    const main = ordreMain[code];
+    if (!main) { if (parPoids.length) { sansOrdre.push(code); } parCodePhrases[code] = parPoids; return; }
+    const classees = main.filter((i) => parPoids.indexOf(i) !== -1);
+    parCodePhrases[code] = classees.concat(parPoids.filter((i) => classees.indexOf(i) === -1));
   });
-  // Les compétences des CARTES de métiers (consigne 509, règle ajustée le 21/11/2026 après la feuille de Denis sur 30 métiers) : pour chaque code, les 6 phrases qui comptent le plus
+  if (sansOrdre.length) { console.log('Codes sans ordre classé à la main (à ajouter dans scripts/importRome/ordreTaches.txt) : ' + sansOrdre.join(', ')); }
+  // Les compétences des CARTES de métiers : les 6 premières de l'ordre classé à la main (consigne 834). Pour un code pas encore classé, l'ancienne règle s'applique
+  // (consigne 509, ajustée le 21/11/2026 après la feuille de Denis sur 30 métiers) : les 6 phrases qui comptent le plus
   // d'activités du code, pondérées par leur RARETÉ dans toute la base (ln(nombre de codes / nombre de codes qui ont la phrase)). Les phrases très répandues (« s'adapter », « gérer les stocks »)
   // ne distinguent aucun métier et passent après. Le « cœur de métier » du ROME n'est plus prioritaire : il mettait en tête des compétences trompeuses (mesuré sur la feuille de Denis).
   const codesPar = {}; Object.keys(rome.codes).forEach((code) => { new Set(rome.codes[code].competences.map((x) => x.objectif + '|' + x.macro)).forEach((k) => { codesPar[k] = (codesPar[k] || 0) + 1; }); });
@@ -319,14 +334,16 @@ console.log('Conditions de travail : ' + Object.keys(parCode).length + ' codes s
   Object.keys(rome.codes).sort().forEach((code) => {
     const n = {}; rome.codes[code].competences.forEach((x) => { const k = x.objectif + '|' + x.macro; n[k] = (n[k] || 0) + 1; });
     const sc = (k) => n[k] * Math.log(nbCodes / codesPar[k]);
-    const ids = Object.keys(n).sort((a, b) => (sc(b) - sc(a)) || (numero[a] - numero[b])).slice(0, 6).map((k) => numero[k]);
+    const ids = ordreMain[code]
+      ? parCodePhrases[code].slice(0, 6)
+      : Object.keys(n).sort((a, b) => (sc(b) - sc(a)) || (numero[a] - numero[b])).slice(0, 6).map((k) => numero[k]);
     if (ids.length) { cartes[code] = ids; }
   });
   const enteteCp = '/* ============================================================\n' +
     '   data/competencesRome.js -- FICHIER GÉNÉRÉ, NE JAMAIS LE MODIFIER À LA MAIN.\n' +
     '   « Ce que fait ce métier » : les 489 macro-compétences du ROME en phrases simples (scripts/importRome/phrasesMacros.js, écrit à la main) et, pour chaque code ROME,\n' +
-    '   les numéros de ses phrases classés du plus au moins important. Rattaché à la fiche par le code ROME (fiche.rome), jamais une seconde base de métiers.\n' +
-    '   phrases[i] = phrase simple ; objectifs[i] = objectif du ROME (83) de la phrase ; categories[i] = nom affiché de la catégorie de savoirs i ; parCode[code] = numéros de phrases ; cartes[code] = les 6 phrases montrées sur les cartes de métiers (rareté, voir genererMetiersRome.js).\n' +
+    '   les numéros de ses phrases classés du plus au moins important (ordre classé à la main, scripts/importRome/ordreTaches.txt). Rattaché à la fiche par le code ROME (fiche.rome), jamais une seconde base de métiers.\n' +
+    '   phrases[i] = phrase simple ; objectifs[i] = objectif du ROME (83) de la phrase ; categories[i] = nom affiché de la catégorie de savoirs i ; parCode[code] = numéros de phrases, la plus importante d’abord ; cartes[code] = les 6 phrases montrées sur les cartes de métiers.\n' +
     '   Produit par : node scripts/importRome/genererMetiersRome.js <dossier CSV ROME>\n' +
     '   ============================================================ */\n';
   fs.writeFileSync(path.join(RACINE, 'data', 'competencesRome.js'), enteteCp + 'var COMPETENCES_ROME = ' + JSON.stringify({ phrases: cles.map((k) => PHRASES_MACROS[k]), objectifs: cles.map((k) => k.split('|')[0]), categories: TC.CATEGORIES_SAVOIRS.map((c) => c[1]), parCode: parCodePhrases, cartes: cartes }) + ';\n\n' +

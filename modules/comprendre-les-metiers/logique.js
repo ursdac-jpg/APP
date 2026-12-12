@@ -698,7 +698,7 @@ function cmlAppliquerEvites(liste, evites) {
 
 // ---------------- Cartes enrichies (consigne 509, règle ajustée le 21/11/2026 sur la feuille de Denis) ----------------
 // Ce que fait le métier (compétences du ROME) et à savoir sur ce métier (conditions de travail) : UNE règle pour les cartes des trois chemins.
-//  - compétences : data/competencesRome.js, champ « cartes » (6 phrases par code, calculées à la génération : activités du code pondérées par la rareté de la phrase) ;
+//  - compétences : data/competencesRome.js, champ « cartes » (6 phrases par code : les premières de l'ordre d'importance classé à la main, consigne 834) ;
 //  - conditions : sans les statuts d'emploi (indépendant, intérim, fonction publique, alternance), les plus RARES d'abord (ce sont elles qui distinguent un métier d'un autre), égalité : ordre du ROME.
 // Seulement affichées : jamais demandées, jamais comptées dans un score.
 var CML_STATUTS_CARTE = ['s_independant', 's_interim', 's_public', 's_alternance'];
@@ -723,6 +723,12 @@ function cmlConditionsCarte(code, K) {
 function cmlCompetencesCarte(code, CP) {
   if (!CP || !CP.cartes || !code || !CP.cartes[code]) { return []; }
   return CP.cartes[code].map(function (i) { return CP.phrases[i]; }).filter(function (x) { return !!x; });
+}
+// Les tâches d'un métier en liste (bandeau sous le métier choisi, cartes de « Vos pistes ») : UNE seule source pour l'ordre, la plus importante d'abord.
+var CML_NB_TACHES_MAX = 10;
+function cmlTachesDuMetier(code, CP) {
+  if (!CP || !CP.parCode || !code || !CP.parCode[code]) { return []; }
+  return CP.parCode[code].slice(0, CML_NB_TACHES_MAX).map(function (i) { return CP.phrases[i]; }).filter(function (x) { return !!x; });
 }
 // Tout ce que la carte montre pour un code : { competences, resteCompetences, conditions, resteConditions }. « reste » = ce qui est dans la fiche du métier sans être sur la carte.
 function cmlResumeMetier(code, K, CP, nbCompetences, nbConditions) {
@@ -751,6 +757,6 @@ if (typeof module !== 'undefined' && module.exports) {
     cmlDirectionsChoix: cmlDirectionsChoix, cmlDirections2: cmlDirections2, CML_PART_COUVERTURE: CML_PART_COUVERTURE, CML_MIN_METIERS_COUVERTURE: CML_MIN_METIERS_COUVERTURE, CML_MIN_CHOIX_DIRECTIONS: CML_MIN_CHOIX_DIRECTIONS,
     CML_MAX_EVITER: CML_MAX_EVITER, cmlAppliquerEvites: cmlAppliquerEvites,
     CML_STATUTS_CARTE: CML_STATUTS_CARTE, CML_NB_COMPETENCES_CARTE: CML_NB_COMPETENCES_CARTE, CML_NB_CONDITIONS_CARTE: CML_NB_CONDITIONS_CARTE,
-    cmlConditionsCarte: cmlConditionsCarte, cmlCompetencesCarte: cmlCompetencesCarte, cmlResumeMetier: cmlResumeMetier
+    cmlConditionsCarte: cmlConditionsCarte, cmlCompetencesCarte: cmlCompetencesCarte, cmlResumeMetier: cmlResumeMetier, cmlTachesDuMetier: cmlTachesDuMetier
   };
 }

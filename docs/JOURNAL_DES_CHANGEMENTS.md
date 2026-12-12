@@ -796,3 +796,5 @@
 - 2026-12-12 : CV, le film « Voir les réglages du CV » (ordinateur et téléphone, avec ses extraits par rubrique) est refait avec les boutons actuels : « Au hasard », « Les plus utiles », l'en-tête et le retour au choix simple.
 - 2026-12-12 : Qui fait quoi et Comprendre le cadre, on entre dans une structure d'insertion avec une prescription (d'un conseiller ou d'une structure), et non avec « l'accord d'un conseiller » : 47 fiches et les explications corrigées.
 - 2026-12-12 : Qui fait quoi, un numéro de téléphone présent reste affiché même après douze mois ; dans l'outil de veille, tri des numéros (tenus pour bons d'un clic, ou à vérifier).
+- 2026-12-12 : lettre, entretien et objectif, sous le métier choisi, un bandeau « Ce que fait ce métier » (replié, 6 tâches en phrases simples puis les autres).
+- 2026-12-12 : tâches d’un métier (bandeau « Ce que fait ce métier », « Vos pistes », cartes des métiers, fiche complète) rangées dans notre ordre, la plus importante d’abord, classé à la main pour 1 921 codes.

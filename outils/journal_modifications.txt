@@ -6036,3 +6036,7 @@
 2026-12-12 18:02 | employeurs | orano-mining | modifiée (ancienne page de recrutement remplacée par la page d’offres)
 2026-12-12 18:02 | employeurs | engie-solutions-haute-vienne | modifiée (ancienne page de recrutement remplacée par la page d’offres)
 2026-12-12 18:02 | employeurs | flunch | modifiée (ancienne page de recrutement remplacée par la page d’offres)
+2026-12-12 22:13 | lieux | vauclaire-addictologie-escales-24 | modifiée
+2026-12-12 22:13 | lieux | cmp-enfants-beaumont-24 | modifiée
+2026-12-12 22:13 | lieux | centre-social-parenthese-glane-87 | modifiée
+2026-12-12 22:13 | lieux | federation-centres-sociaux-perigord-24 | modifiée

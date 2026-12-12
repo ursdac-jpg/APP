@@ -751,3 +751,34 @@ test('Cartes enrichies : sur les vraies données, toute carte a ses compétences
     L.cmlConditionsCarte(m.rome, K).forEach((x) => assert.ok(x.id.indexOf('s_') !== 0 && x.lib));
   });
 });
+
+test('les tâches d’un métier : une seule source pour l’ordre, dix au plus, rien sans code connu (consigne 834)', function () {
+  var CP = require('../data/competencesRome.js').COMPETENCES_ROME;
+  var L = require('../modules/comprendre-les-metiers/logique.js');
+  var t = L.cmlTachesDuMetier('D1106', CP);
+  assert.equal(t.length, 10);
+  assert.equal(t[0], CP.phrases[CP.parCode.D1106[0]]);
+  assert.deepEqual(L.cmlTachesDuMetier('ZZZZZ', CP), []);
+  assert.deepEqual(L.cmlTachesDuMetier('', CP), []);
+  assert.deepEqual(L.cmlTachesDuMetier('D1106', null), []);
+});
+
+test('ordre des tâches classé à la main : chaque code suit scripts/importRome/ordreTaches.txt, sans perdre de phrase (consigne 834)', function () {
+  var fs = require('fs'), path = require('path');
+  var dos = path.join(__dirname, '..', 'scripts', 'importRome');
+  var CP = require('../data/competencesRome.js').COMPETENCES_ROME;
+  var L = require('../modules/comprendre-les-metiers/logique.js');
+  var cles = require('../scripts/importRome/ordreTaches.cles.json'), P = require('../scripts/importRome/phrasesMacros.js').PHRASES_MACROS;
+  var lignes = fs.readFileSync(path.join(dos, 'ordreTaches.txt'), 'utf8').split(/\r?\n/).filter(Boolean), classes = {};
+  lignes.forEach(function (l) {
+    var p = l.split('|'), code = p[0];
+    assert.ok(!classes[code], code + ' classé deux fois'); classes[code] = true;
+    var voulu = p[1].split(',').map(function (n) { return P[cles[Number(n)]]; }), montrees = L.cmlTachesDuMetier(code, CP);
+    assert.ok(voulu.length >= 1 && voulu.length <= 10, code);
+    assert.deepEqual(montrees.slice(0, voulu.length), voulu, code + ' : les données ne suivent pas l’ordre classé (relancer genererMetiersRome.js)');
+    assert.equal(montrees.length, Math.min(10, CP.parCode[code].length), code + ' : aucune phrase n’est retirée');
+    assert.deepEqual(L.cmlCompetencesCarte(code, CP), montrees.slice(0, 6), code + ' : les cartes suivent le même ordre');
+  });
+  var sans = Object.keys(CP.parCode).filter(function (c) { return CP.parCode[c].length && !classes[c]; });
+  assert.deepEqual(sans, [], 'codes sans ordre classé à la main : les ajouter dans scripts/importRome/ordreTaches.txt');
+});

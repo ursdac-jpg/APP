@@ -7347,3 +7347,13 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
   .grille-situations .carte-objectif-titre { font-size: 0.9rem; }
   .grille-situations .carte-objectif-desc { display: none; }
 }
+
+/* Bandeau « Ce que fait ce métier » sous le métier choisi (consigne 834). */
+.cqm-tache { border: 1px solid var(--border); border-radius: 10px; margin-top: .75rem; overflow: hidden; }
+.cqm-tache > summary.cqm-titre { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; border: 0; border-radius: 0; text-align: left; list-style: none; }
+.cqm-tache > summary::-webkit-details-marker { display: none; }
+.cqm-tache[open] > summary.cqm-titre { background: var(--bs-btn-active-bg); color: var(--bs-btn-active-color); }
+.cqm-tache[open] .cqm-chevron { transform: rotate(180deg); }
+.cqm-corps { padding: .6rem .9rem .8rem; }
+.cqm-corps ul { margin-bottom: .6rem; }
+.cqm-corps li { margin-bottom: .15rem; }

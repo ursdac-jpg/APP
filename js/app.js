@@ -10356,6 +10356,52 @@ var etatAfficherChoixModeRecherche = false;
 // referentiel (jamais affiche pour un metier saisi tel quel, hors
 // referentiel -- aucune fiche n'existe alors). Mecanisme de recherche
 // sous-jacent (ajout/remplacement/mono-selection) strictement inchange.
+// Bandeau « Ce que fait ce métier » sous le métier choisi (consigne 834) : replié au départ, 6 phrases puis « Voir les autres tâches ».
+// Affichage seulement : rien n'est ajouté au message envoyé à l'assistant.
+var CQM_NB_VISIBLES = 6;
+function codeRomeDuMetierCible() {
+  var nom = dossier.metierCible;
+  if (!nom) { return ''; }
+  // Intitulé choisi dans le répertoire élargi (rangé avec les métiers « hors répertoire ») : son code du ROME est gardé.
+  var choix = _metiersRepertoireElargiChoisis[nom], saisi = dossier.secteurMetierSaisi;
+  if (choix && choix.rome) { return choix.rome; }
+  if (saisi && saisi.rome && saisi.metier === nom) { return saisi.rome; }
+  // Métier de la base. Un texte tapé librement ne reçoit jamais de bandeau (jamais de rapprochement approximatif).
+  if (dossier.metiersCandidats.indexOf(nom) === -1 || typeof metierParNom !== 'function') { return ''; }
+  var fiche = metierParNom(nom);
+  return (fiche && fiche.rome) || '';
+}
+function _bandeauTachesContenu(code) {
+  var taches = cmlTachesDuMetier(code, COMPETENCES_ROME), e = echapperAttribut;
+  if (!taches.length) { return ''; }
+  var h = '<details class="cqm-tache"><summary class="btn btn-outline-primary cqm-titre"><span><i class="bi bi-hammer" aria-hidden="true"></i> Ce que fait ce métier</span>' +
+    '<i class="bi bi-chevron-down cqm-chevron" aria-hidden="true"></i></summary><div class="cqm-corps">' +
+    '<p class="small text-muted mb-2">Des phrases simples pour trouver vos mots. Gardez seulement ce que vous avez vraiment fait.</p>' +
+    '<ul>' + taches.map(function (t, i) { return '<li' + (i >= CQM_NB_VISIBLES ? ' class="cqm-suite" hidden' : '') + '>' + e(t) + '</li>'; }).join('') + '</ul>';
+  if (taches.length > CQM_NB_VISIBLES) { h += '<button type="button" class="btn btn-sm btn-outline-secondary" data-cqm-autres="1" aria-expanded="false">Voir les autres tâches</button>'; }
+  return h + '</div></details>';
+}
+function bandeauTachesMetierHTML(code) {
+  if (!code) { return ''; }
+  if (typeof COMPETENCES_ROME !== 'undefined') { return _bandeauTachesContenu(code); }
+  // Les phrases se chargent à la demande : la place est réservée, puis remplie sans redessiner la page (rien de saisi n'est perdu).
+  _chargerScriptUneFois('data/competencesRome.js', function (ok) {
+    if (!ok || typeof COMPETENCES_ROME === 'undefined') { return; }
+    document.querySelectorAll('[data-cqm-attente]').forEach(function (z) { z.outerHTML = _bandeauTachesContenu(z.getAttribute('data-cqm-attente')); });
+  });
+  return '<div data-cqm-attente="' + echapperAttribut(code) + '"></div>';
+}
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', function (ev) {
+    var bt = ev.target && ev.target.closest ? ev.target.closest('[data-cqm-autres]') : null;
+    if (!bt) { return; }
+    var ouvert = bt.getAttribute('aria-expanded') !== 'true';
+    bt.parentElement.querySelectorAll('li.cqm-suite').forEach(function (li) { li.hidden = !ouvert; });
+    bt.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    bt.textContent = ouvert ? 'Voir moins de tâches' : 'Voir les autres tâches';
+  });
+}
+
 function contenuRechercheMetierCorps() {
   var actif = !!(dossier.metierCible || dossier.secteurCible);
   if (actif) {
@@ -10386,7 +10432,7 @@ function contenuRechercheMetierCorps() {
       '</div>' +
       (estCliquable
         ? '<p class="small text-muted mt-1 mb-0">&#128279; En cliquant sur ce métier, vous ouvrez sa fiche officielle (France Travail) dans un nouvel onglet, en dehors de notre plateforme.</p>'
-        : '') + domaineMetierSaisiHTML();
+        : '') + domaineMetierSaisiHTML() + bandeauTachesMetierHTML(codeRomeDuMetierCible());
   }
   var zoneRecherche = '<div class="banniere-metier-cible-recherche">' +
     '<p class="mb-1 small fw-semibold">&#128269; ' +
@@ -10754,8 +10800,12 @@ function ficheRomeDonnees(f, fiche) {
   function famille(i) { var g = f.k[i]; return { titre: CP.phrases[g[0]], items: g[2] }; }
   if (f.k && f.k.length) {
     var c = [], a = [];
-    f.k.forEach(function (g, i) { (g[1] > 0 ? c : a).push(i); });
-    if (!c.length) { c = a.splice(0, 3); }
+    // Notre ordre d'importance (consigne 834), pas celui du ROME : les familles se rangent comme CP.parCode[code]. Autant de familles visibles qu'avant (le nombre de « cœur de métier », 3 à défaut).
+    var ordre = (fiche && CP.parCode && CP.parCode[fiche.rome]) || [];
+    var rang = function (i) { var r = ordre.indexOf(f.k[i][0]); return r === -1 ? ordre.length + i : r; };
+    var tries = f.k.map(function (g, i) { return i; }).sort(function (x, y) { return rang(x) - rang(y); });
+    var visibles = f.k.filter(function (g) { return g[1] > 0; }).length || 3;
+    c = tries.slice(0, visibles); a = tries.slice(visibles);
     D.coeur = c.map(famille);
     D.autres = a.map(famille);
     D.nb = f.k.reduce(function (s, g) { return s + g[2].length; }, 0);
@@ -11338,8 +11388,8 @@ function _cmPanneauB(nom, fiche) {
     _chargerScriptUneFois('data/competencesRome.js', function (ok) { if (ok && pageActuelle === 'revelation') { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); } });
     return h + '<p class="text-muted mb-0">Chargement des tâches du métier…</p></div>';
   }
-  var ids = (COMPETENCES_ROME.parCode[code] || []).slice(0, 10);
-  function li(i) { return '<li>' + e(COMPETENCES_ROME.phrases[i]) + '</li>'; }
+  var ids = cmlTachesDuMetier(code, COMPETENCES_ROME);
+  function li(t) { return '<li>' + e(t) + '</li>'; }
   if (ids.length) {
     var tout = !!_cmEtat.autres[nom];
     h += '<ul>' + ids.slice(0, 3).map(li).join('') + (tout ? ids.slice(3).map(li).join('') : '') + '</ul>' +
