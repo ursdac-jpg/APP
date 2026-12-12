@@ -12,6 +12,8 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 ## 0. Photo actuelle - mise à jour 2026-12-07 (chaque chantier porte sa propre date ; les blocs les plus récents sont en tête)
 
+**La tournée de Claude (outil de veille) : CLOS le 12/12/2026** (consignes 818 à 829). Toute la maintenance passe par le bouton « La tournée » : veille, fiches, chiffres, Lexique, adresses, « Qui fait quoi », tâches programmées ; second message « mise en ligne ». Premier lancement réel à faire par Denis ; ne rouvrir que sur un défaut constaté. Voir `docs/CHANTIER_TOURNEE_DE_CLAUDE_2026-12-12.md`.
+
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
 ### [REPRISE, 12/12/2026 au soir] Choix simple du CV et lecture sur téléphone : à lire en premier

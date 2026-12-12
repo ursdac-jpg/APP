@@ -16,6 +16,10 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
+## [CLOS - 2026-12-12, validé par Denis] `[effort : haut]` La tournée de Claude : toute la maintenance depuis un bouton de l'outil de veille
+
+Consignes 818 à 829. Construite et vérifiée (essais automatisés, navigateur, essai de validation sur une copie du projet). Méthode : `.claude/commands/tournee.md`, `docs/tournee/` ; script `scripts/tournee.js`. La première vraie tournée, lancée par Denis, en sera l'essai réel : ne rouvrir que sur un défaut constaté.
+
 ## [CODÉ le 2026-12-09, vérifié au navigateur (ordinateur 850 px, téléphone 375 px, mode sombre) et par l'essai `modeSimple` (22 contrôles) ; reste l'essai réel de Denis] `[effort : haut]` CV : premier jet aléatoire et « mode simple » de la mise en page (consigne 751)
 
 Maquette : `docs/MAQUETTE_MODE_SIMPLE_CV_2026-12-09.html`. Verdict préliminaire (étape 2) : GO AVEC RÉSERVES. Audit léger du code (09/12/2026) : le premier affichage est « Standard » (`_MEP_DEFAUTS_PDF_MAQUETTE`, `js/app.js`) ; le tirage existe déjà (« Style rapide », galeries `_MEP_GALERIE_CREATIF` 26 modèles et `_MEP_GALERIE_SOBRE` 13) ; le panneau est dans `js/app.js` (`_mep...`) et `modules/cv-pdf-html/cvPdfPanneauReglages.js`.

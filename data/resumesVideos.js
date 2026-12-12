@@ -2354,151 +2354,151 @@
     },
     "reglages-cv": {
       "essentiel": "Tous les réglages du CV, du plus rapide au plus précis : vous les parcourez dans l’ordre de l’écran, et votre texte ne change jamais, seule la présentation.",
-      "duree": 222.1,
+      "duree": 218.3,
       "points": [
         {
           "t": 0.4,
-          "cle": "Style rapide",
-          "ligne": "Style rapide : un clic, un style complet. Les flèches reviennent en arrière.",
-          "synthese": "Ces réglages changent la présentation de votre CV, jamais votre texte. Pour aller vite, le style rapide compose un style complet en un clic. Un autre clic, un autre style, et les flèches permettent de revenir en arrière."
+          "cle": "Au hasard",
+          "ligne": "Au hasard : un clic, un CV complet. Les flèches reviennent en arrière.",
+          "synthese": "Ces réglages changent la présentation de votre CV, jamais votre texte. Pour aller vite, le bouton « Au hasard » compose un CV complet en un clic. Un autre clic, un autre résultat, et les flèches permettent de revenir en arrière."
         },
         {
-          "t": 17.2,
+          "t": 14.3,
           "cle": "Mise en page",
           "ligne": "Mise en page : le CV tient sur une page. Des suggestions en plus.",
           "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre. En dessous, des suggestions disent ce qui peut encore être gagné."
         },
         {
-          "t": 46.5,
+          "t": 42.2,
           "cle": "Choisir une ambiance",
           "ligne": "Une ambiance règle couleur, titres et icônes. Un clic pour l’annuler.",
           "synthese": "Une ambiance règle d’un coup la couleur, les titres, les coins et les icônes : sérieux, chaleureux, moderne, et d’autres. Un clic pour l’annuler."
         },
         {
-          "t": 65.2,
+          "t": 60.3,
           "cle": "Allure générale",
           "ligne": "Allure : sobre, standard ou créatif. Le standard ouvre les réglages détaillés.",
           "synthese": "L’allure générale : sobre, standard ou créatif. Le standard est une base libre : c’est lui qui ouvre tous les réglages détaillés, plus bas."
         },
         {
-          "t": 73.7,
+          "t": 68.7,
           "cle": "Les modèles",
           "ligne": "Les modèles créatifs, en familles. Des formes décoratives en transparence.",
           "synthese": "Les modèles créatifs sont rangés en familles : colonnes, bandeaux, cadres et formes. Les formes décoratives se posent en transparence, même derrière le texte."
         },
         {
-          "t": 93.6,
+          "t": 87.8,
           "cle": "Organisation du CV",
           "ligne": "Organisation : blocs, options rapides. Le « ? » donne un complément d’information.",
           "synthese": "Organisation du CV : standard, ou personnalisée. Les petits blocs se placent côte à côte ou l’un sous l’autre. Puis des options rapides : dates alignées, mois affichés, compétences en haut ou en pastilles, une ou deux colonnes, icônes. Et partout, les points d’interrogation sont des infobulles : passez dessus, ou touchez-les, pour lire un complément d’information."
         },
         {
-          "t": 112.4,
+          "t": 106.7,
           "cle": "En-tête de CV",
           "ligne": "En-tête : titre, accroche, coordonnées, photo. Le détail dans le grand aperçu.",
           "synthese": "L’en-tête : le titre sous votre nom, que vous choisissez ou modifiez ; la phrase d’accroche, ou pas d’accroche ; les coordonnées, en ligne ou en colonne ; la photo, à ajouter, changer ou retirer. Le bouton « Régler l’en-tête » ouvre le détail dans le grand aperçu."
         },
         {
-          "t": 127.2,
+          "t": 121.4,
           "cle": "Compétences",
           "ligne": "Compétences : lesquelles, disposition, style. Le nom de chaque rubrique se change.",
           "synthese": "Les compétences, professionnelles et comportementales : vous choisissez lesquelles montrer, leur disposition, à la suite ou sur une ou deux colonnes, et leur style, pastilles, rectangles ou texte. Vous pouvez aussi changer le nom de la rubrique : compétences clés, savoir-faire. C’est vrai pour toutes les rubriques du CV."
         },
         {
-          "t": 144.8,
+          "t": 139.1,
           "cle": "Expériences",
           "ligne": "Expériences : ordre, lesquelles, niveau de détail, place des dates.",
-          "synthese": "Les expériences : dans l’ordre du temps, par compétences, ou un mélange des deux ; toutes, ou seulement les plus pertinentes ; un niveau de détail automatique, complet ou résumé ; et la place des dates, à droite, sous, avant ou juste après le poste."
+          "synthese": "Les expériences : dans l’ordre du temps, par compétences, ou un mélange des deux ; toutes, ou seulement les plus utiles ; un niveau de détail automatique, complet ou résumé ; et la place des dates, à droite, sous, avant ou juste après le poste."
         },
         {
-          "t": 158.7,
+          "t": 152.9,
           "cle": "Formations",
           "ligne": "Formations : lesquelles, version complète ou optimisée.",
           "synthese": "Les formations : toutes, ou seulement les plus utiles ; en version complète, ou optimisée pour tenir sur la page. Là aussi, vous pouvez changer le nom de la rubrique."
         },
         {
-          "t": 168.8,
+          "t": 163,
           "cle": "Autres rubriques",
           "ligne": "Autres rubriques : vous affichez ce qui vous sert.",
           "synthese": "Les autres rubriques : logiciels et outils, centres d’intérêt, langues, certifications, informations complémentaires. Vous affichez ce qui vous sert, et vous pouvez ranger les listes courtes sur deux colonnes."
         },
         {
-          "t": 181.3,
+          "t": 175.5,
           "cle": "Mise en page et texte",
           "ligne": "Police, taille, interligne, marges, forme des puces, casse des titres.",
           "synthese": "Mise en page et texte : la police et sa taille, pour le texte ou pour les titres, l’espace entre les lignes, les marges de la page, la forme des compétences et des puces, la casse des titres, le trait entre les expériences."
         },
         {
-          "t": 194.4,
+          "t": 188.6,
           "cle": "Format",
           "ligne": "Format : A4 sur une page, complet, essentiel, ou mini CV A5.",
           "synthese": "Le format : l’A4 sur une page, l’A4 complet, l’A4 essentiel, ou un mini CV en A5, à la verticale ou à l’horizontale."
         },
         {
-          "t": 203.5,
+          "t": 197.7,
           "cle": "Réglages avancés",
           "ligne": "Réglages avancés. « Revenir au modèle de départ » annule vos réglages.",
-          "synthese": "Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film."
+          "synthese": "Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages, et « Revenir au choix simple » ramène aux réglages simples. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film."
         }
       ]
     },
     "reglages-cv-tel": {
       "essentiel": "Tous les réglages du CV, du plus rapide au plus précis : vous les parcourez dans l’ordre de l’écran, et votre texte ne change jamais, seule la présentation.",
-      "duree": 214.3,
+      "duree": 216.3,
       "points": [
         {
           "t": 0.4,
-          "cle": "Style rapide",
-          "ligne": "Style rapide : un toucher, un style complet. Les flèches reviennent en arrière.",
-          "synthese": "Ces réglages changent la présentation de votre CV, jamais votre texte. Pour aller vite, le style rapide compose un style complet en un toucher. Un autre toucher, un autre style, et les flèches permettent de revenir en arrière."
+          "cle": "Au hasard",
+          "ligne": "Au hasard : un toucher, un CV complet. Les flèches reviennent en arrière.",
+          "synthese": "Ces réglages changent la présentation de votre CV, jamais votre texte. Pour aller vite, le bouton « Au hasard » compose un CV complet en un toucher. Un autre toucher, un autre résultat, et les flèches permettent de revenir en arrière."
         },
         {
-          "t": 15.4,
+          "t": 14.3,
           "cle": "Mise en page",
           "ligne": "Mise en page : le CV tient sur une page. Des suggestions en plus.",
           "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre. En dessous, des suggestions disent ce qui peut encore être gagné."
         },
         {
-          "t": 41.7,
+          "t": 42.1,
           "cle": "Choisir une ambiance",
           "ligne": "Une ambiance règle couleur, titres et icônes. Un toucher pour l’annuler.",
           "synthese": "Une ambiance règle d’un coup la couleur, les titres, les coins et les icônes : sérieux, chaleureux, moderne, et d’autres. Un toucher pour l’annuler."
         },
         {
-          "t": 59.2,
+          "t": 59.9,
           "cle": "Allure générale",
           "ligne": "Allure : sobre, standard ou créatif. Le standard ouvre les réglages détaillés.",
           "synthese": "L’allure générale : sobre, standard ou créatif. Le standard est une base libre : c’est lui qui ouvre tous les réglages détaillés, plus bas."
         },
         {
-          "t": 67.6,
+          "t": 68.3,
           "cle": "Les modèles",
           "ligne": "Les modèles créatifs, en familles. Des formes décoratives en transparence.",
           "synthese": "Les modèles créatifs sont rangés en familles : colonnes, bandeaux, cadres et formes. Les formes décoratives se posent en transparence, même derrière le texte."
         },
         {
-          "t": 86.4,
+          "t": 86.5,
           "cle": "Organisation du CV",
           "ligne": "Organisation : blocs, options rapides. Le « ? » donne un complément d’information.",
           "synthese": "Organisation du CV : standard, ou personnalisée. Les petits blocs se placent côte à côte ou l’un sous l’autre. Puis des options rapides : dates alignées, mois affichés, compétences en haut ou en pastilles, une ou deux colonnes, icônes. Et partout, les points d’interrogation sont des infobulles : touchez-les, pour lire un complément d’information."
         },
         {
-          "t": 104.6,
+          "t": 104.7,
           "cle": "En-tête de CV",
           "ligne": "En-tête : titre, accroche, coordonnées, photo. Le détail dans le grand aperçu.",
           "synthese": "L’en-tête : le titre sous votre nom, que vous choisissez ou modifiez ; la phrase d’accroche, ou pas d’accroche ; les coordonnées, en ligne ou en colonne ; la photo, à ajouter, changer ou retirer. Le bouton « Régler l’en-tête » ouvre le détail dans le grand aperçu."
         },
         {
-          "t": 119.3,
+          "t": 119.4,
           "cle": "Compétences",
           "ligne": "Compétences : lesquelles, disposition, style. Le nom de chaque rubrique se change.",
           "synthese": "Les compétences, professionnelles et comportementales : vous choisissez lesquelles montrer, leur disposition, à la suite ou sur une ou deux colonnes, et leur style, pastilles, rectangles ou texte. Vous pouvez aussi changer le nom de la rubrique : compétences clés, savoir-faire. C’est vrai pour toutes les rubriques du CV."
         },
         {
-          "t": 137,
+          "t": 137.1,
           "cle": "Expériences",
           "ligne": "Expériences : ordre, lesquelles, niveau de détail, place des dates.",
-          "synthese": "Les expériences : dans l’ordre du temps, par compétences, ou un mélange des deux ; toutes, ou seulement les plus pertinentes ; un niveau de détail automatique, complet ou résumé ; et la place des dates, à droite, sous, avant ou juste après le poste."
+          "synthese": "Les expériences : dans l’ordre du temps, par compétences, ou un mélange des deux ; toutes, ou seulement les plus utiles ; un niveau de détail automatique, complet ou résumé ; et la place des dates, à droite, sous, avant ou juste après le poste."
         },
         {
           "t": 150.9,
@@ -2513,7 +2513,7 @@
           "synthese": "Les autres rubriques : logiciels et outils, centres d’intérêt, langues, certifications, informations complémentaires. Vous affichez ce qui vous sert, et vous pouvez ranger les listes courtes sur deux colonnes."
         },
         {
-          "t": 173.5,
+          "t": 173.4,
           "cle": "Mise en page et texte",
           "ligne": "Police, taille, interligne, marges, forme des puces, casse des titres.",
           "synthese": "Mise en page et texte : la police et sa taille, pour le texte ou pour les titres, l’espace entre les lignes, les marges de la page, la forme des compétences et des puces, la casse des titres, le trait entre les expériences."
@@ -2528,7 +2528,7 @@
           "t": 195.7,
           "cle": "Réglages avancés",
           "ligne": "Réglages avancés. « Revenir au modèle de départ » annule vos réglages.",
-          "synthese": "Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film."
+          "synthese": "Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages, et « Revenir au choix simple » ramène aux réglages simples. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film."
         }
       ]
     },

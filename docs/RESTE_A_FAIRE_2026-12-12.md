@@ -45,5 +45,6 @@ Points 1 à 15 : voir la consigne 819. Suites : numéros de téléphone du sas (
 - **Film « Voir les réglages du CV » : contrôlé, à refaire** (priorité 3). Le film du 05/12 dit « Style rapide » (devenu « Au hasard »), montre « Composition » (devenu « En-tête ») et « Les plus pertinentes » (devenu « Les plus utiles »), et ne montre ni le passage par « Plus d'options » ni les boutons « Voir cette partie en vidéo » (extraits de ce même film). Le scénario se rejoue en entier après un clic sur « Plus d'options » : reprise simple (ordinateur et téléphone).
 - **Priorité 1** : aucune tâche à date n'est encore échue. Dates estimées corrigées : chiffres localisés au 08/01/2027, salaires par département au 27/08/2027. Métiers en tension : annonce du 19/11/2026 notée dans la tâche du 05/01.
 - **Sas** : validé par Denis ; vérifié (ce qui reste dans les fichiers est déjà publié ou sert de trace).
-- **Deux mesures de « Bien utiliser l'IA »** : codées et essayées dans le navigateur ; bilan programmé le 12/03/2027.
-- **Restent** : 489 phrases (audit puis maquette), numéros « vérifiés » (plan et maquette), film à refaire, points facultatifs de la priorité 4, tournée de Claude (Denis, sur l'autre compte).
+- **Deux mesures de « Bien utiliser l'IA »** : CLOS, en ligne le 12/12/2026 (consigne 830) ; bilan programmé le 12/03/2027.
+- **Restent** : 489 phrases (audit puis maquette), numéros « vérifiés » (plan et maquette), film à refaire, points facultatifs de la priorité 4, premier lancement de la tournée de Claude (Denis, sur l'autre compte ; la construction est close depuis le 12/12/2026).
+- **Mise à jour** : le film « Voir les réglages du CV » est refait, mis en ligne et CLOS le 12/12/2026 (consigne 831).
