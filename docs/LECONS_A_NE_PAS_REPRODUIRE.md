@@ -2125,3 +2125,6 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 
 ### 9.288 - Dire « pas branché » d'après la liste de tâches au lieu du code (2026-12-12)
 **Symptôme** : j'ai dit à Denis que le ROME n'était pas branché et que les 489 phrases de compétences n'étaient affichées nulle part ; les deux étaient faux (1 789 fiches chargées par `index.html`, phrases utilisées dans « Ce que fait ce métier »). **Cause** : je me suis fié à d'anciennes lignes `[À FAIRE]` périmées de `docs/TACHES_VALIDEES.md`, sans grep du code. **Règle** : avant d'écrire qu'une chose « n'est pas branchée », « n'est affichée nulle part » ou « reste à faire », chercher son nom dans `index.html` et `js/` (une commande) ; une ligne de liste de tâches n'est jamais une preuve.
+
+### 9.289 - Maquette qui reste blanche chez Denis (2026-12-12)
+**Symptôme** : la maquette des numéros, ouverte par son lien, n'affichait que le panneau de réglages. **Cause** : ouvert depuis le lien, le fichier est affiché seul (adresse `data:`) : les feuilles de style et les scripts appelés en `../` ne sont pas chargés ; je ne l'avais essayée que par le serveur local. **Règle** : une maquette tient en un seul fichier (styles, scripts et police d'icônes recopiés dedans, moins de 2 Mo) et elle est essayée en l'ouvrant comme Denis l'ouvre, par le fichier, pas seulement par le serveur.

@@ -48,3 +48,4 @@ Points 1 à 15 : voir la consigne 819. Suites : numéros de téléphone du sas (
 - **Deux mesures de « Bien utiliser l'IA »** : CLOS, en ligne le 12/12/2026 (consigne 830) ; bilan programmé le 12/03/2027.
 - **Restent** : 489 phrases (audit puis maquette), numéros « vérifiés » (plan et maquette), film à refaire, points facultatifs de la priorité 4, premier lancement de la tournée de Claude (Denis, sur l'autre compte ; la construction est close depuis le 12/12/2026).
 - **Mise à jour** : le film « Voir les réglages du CV » est refait, mis en ligne et CLOS le 12/12/2026 (consigne 831).
+- **Mise à jour** : entrée en structure d'insertion (prescription) corrigée, mise en ligne et CLOSE le 12/12/2026 (consigne 832). Numéros : signe public abandonné, tri dans l'outil de veille à valider (consigne 833).

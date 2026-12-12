@@ -44,7 +44,7 @@ sources:
 structures:
   - "france-travail | France Travail : inscription, accompagnement, information sur les droits liés à un contrat et à sa fin | https://www.francetravail.fr/ | 2026-09-04"
   - "cdad-dordogne-points-justice | Points-justice et maisons de justice et du droit de la Dordogne : information juridique gratuite, dont le droit du travail | https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/dordogne/c75765f2-d8f8-4224-ba57-d8a92c30ce4b | 2026-11-03"
-  - "structures-iae-dordogne | Structures de l'insertion par l'activité économique de la Dordogne (entreprises d'insertion, associations intermédiaires, ateliers et chantiers d'insertion, ETTI) : recrutent en CDD d'insertion, sur orientation | https://nouvelle-aquitaine.dreets.gouv.fr/ | 2026-09-04"
+  - "structures-iae-dordogne | Structures de l'insertion par l'activité économique de la Dordogne (entreprises d'insertion, associations intermédiaires, ateliers et chantiers d'insertion, ETTI) : recrutent en CDD d'insertion, sur prescription | https://nouvelle-aquitaine.dreets.gouv.fr/ | 2026-09-04"
   - "cap-emploi-dordogne | Cap emploi de la Dordogne : accompagnement vers l'emploi et le CDD Tremplin pour les personnes ayant une reconnaissance de travailleur handicapé | https://www.capemploi.fr/ | 2026-09-04"
 ---
 
@@ -138,8 +138,8 @@ sur orientation d'un conseiller ou d'un travailleur social.
 Le contrat à durée déterminée d'insertion (CDDI) est réservé aux personnes sans emploi qui
 rencontrent des difficultés sociales et professionnelles particulières. Il est signé avec une
 entreprise d'insertion, une association intermédiaire ou un atelier et chantier d'insertion. Durée
-minimale de 4 mois, renouvelable jusqu'à 24 mois. Le passage se fait sur orientation (France Travail,
-travailleur social).
+minimale de 4 mois, renouvelable jusqu'à 24 mois. Il faut une prescription, faite par un conseiller (France Travail,
+travailleur social) ou par une structure d'insertion, qui décide de l'embauche.
 
 Le parcours emploi compétences (PEC) est un contrat aidé, à durée déterminée ou indéterminée, d'au
 moins 9 mois et 20 heures par semaine, dans le secteur non marchand (association, collectivité,

@@ -31,8 +31,10 @@ revisions:
   - "2026-11-04 : la page Service Public (F14100) ne traite que le CDD d'insertion : durée minimale de quatre mois et limite de deux ans confirmées ; l'orientation par un conseiller n'y figure pas (retirée) ; le parcours emploi compétences (durée et heures) et le CDD Tremplin n'y figurent pas (détails chiffrés retirés, à confirmer sur une page dédiée)"
   - "2026-11-05 : le CDD Tremplin est confirmé sur la page de France Travail (entreprise adaptée, reconnaissance de travailleur handicapé, CDD de quatre à vingt-quatre mois renouvelables, Cap emploi cité) ; le parcours emploi compétences est confirmé sur les pages de France Travail et du ministère du Travail relevées par recherche (secteur non marchand, aide de l'État, accompagnement et formation, mêmes droits que les autres salariés, orientation par France Travail, Cap emploi ou mission locale) ; la page du ministère citée en source était bloquée par un contrôle anti-robot ce jour"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cddi (01/06/2026), travail-emploi-pec (lue au navigateur), francetravail-cdd-tremplin)"
+  - "2026-12-12 : l'entrée en CDD d'insertion est corrigée : il faut une prescription (conseiller ou structure d'insertion), et c'est la structure qui décide"
 phrase_generale: "Certains contrats sont pensés pour les personnes qui ont des difficultés à entrer dans l'emploi : ils combinent un travail, un accompagnement et souvent une formation. Les contrats existants, leur durée et leurs conditions changent régulièrement : demandez à votre conseiller ou consultez les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
+maj_resume: "2026-12-12 : L'entrée en CDD d'insertion est précisée : une prescription, puis la décision de la structure."
 ---
 
 Certains contrats sont pensés pour les personnes qui ont des difficultés à entrer dans l'emploi. Ils combinent un travail, un accompagnement et souvent une formation.
@@ -43,4 +45,4 @@ Le parcours emploi compétences est un contrat aidé dans le secteur non marchan
 
 Le CDD Tremplin est proposé par une entreprise adaptée à des personnes ayant une reconnaissance de travailleur handicapé, pour se former et prendre de l'expérience avant un emploi classique. Renseignez-vous auprès de Cap emploi.
 
-Ces contrats ne se demandent pas directement : c'est votre conseiller France Travail, votre référent RSA, la Mission locale ou Cap emploi qui vous y oriente, selon votre situation.
+Pour un CDD d'insertion, il faut une prescription : elle est faite par un conseiller (France Travail, référent RSA, Mission locale, Cap emploi) ou par une structure d'insertion. C'est ensuite la structure qui décide. Pour les autres contrats, votre conseiller vous oriente selon votre situation.

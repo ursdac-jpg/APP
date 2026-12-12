@@ -117,7 +117,7 @@ l'acheteur à écrire la clause, calibre les heures, et met en relation avec les
 **Le PLIE** (plan local pluriannuel pour l'insertion et l'emploi) : un outil porté par une
 intercommunalité ou une maison de l'emploi, qui coordonne, sur un territoire, l'accompagnement
 renforcé des personnes les plus éloignées de l'emploi et l'animation des clauses sociales. On y entre
-sur orientation.
+avec une prescription.
 
 ## 6bis. L'offre de repérage et de remobilisation (O2R)
 

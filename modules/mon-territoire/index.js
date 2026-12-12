@@ -808,7 +808,7 @@ function _mtRenduSiae() {
     : '';
   return _mtTitre('bi-signpost-split', 'Insertion par l’activité économique', 'Des entreprises et des associations qui embauchent pour vous aider à retrouver un emploi, avec un accompagnement.') +
     '<details class="bloc-depli bd-ok" open><summary>Comment y entrer</summary><div class="bloc-depli-corps"><ol class="mb-0">' +
-      '<li><strong>Voyez un conseiller.</strong> Il regarde votre situation avec vous et confirme que ce parcours peut vous convenir. On appelle cela une « prescription ». Elle est faite par un conseiller en insertion d’une structure d’accompagnement (par exemple France Travail, une mission locale, Cap emploi ou un service social).</li>' +
+      '<li><strong>Voyez un conseiller.</strong> Il regarde votre situation avec vous et confirme que ce parcours peut vous convenir. On appelle cela une « prescription ». Elle est faite par un conseiller en insertion d’une structure d’accompagnement (par exemple France Travail, une mission locale, Cap emploi ou un service social). La structure d’insertion peut aussi la faire elle-même.</li>' +
       '<li><strong>Regardez les offres</strong> sur le site officiel « La plateforme de l’inclusion » (on peut chercher sans créer de compte), ou contactez directement une structure.</li>' +
       '<li><strong>Si votre candidature est retenue</strong>, la structure fait établir votre pass IAE au moment de l’embauche. Vous n’avez pas à le demander vous-même.</li></ol></div></details>' +
     '<details class="bloc-depli bd-ok" open><summary>Le pass IAE</summary><div class="bloc-depli-corps">' +
@@ -949,7 +949,7 @@ function _mtRenduLieux() {
   if (_mtEtat.rayon === 'accompagnement') {
     liste = liste.filter(function (l) { return l.type !== 'siae'; });
     carteInsertion = '<div class="comprendre-le-cadre-encart mb-3"><i class="bi bi-signpost-split"></i> <strong>Insertion par l’activité économique</strong>' +
-      '<p class="mb-2 mt-1">Des entreprises et des associations qui vous <strong>font travailler et vous accompagnent en même temps</strong>, pendant vos heures de travail. On y entre par un conseiller.</p>' +
+      '<p class="mb-2 mt-1">Des entreprises et des associations qui vous <strong>font travailler et vous accompagnent en même temps</strong>, pendant vos heures de travail. On y entre avec une prescription, faite par un conseiller ou par une structure ; c’est la structure qui décide.</p>' +
       '<button type="button" class="btn btn-primary btn-sm" data-mt-siae>Voir les structures d’insertion ' + _mtEsc(_mtDepInfo().en) + ' (' + _mtStructuresSiae().length + ')</button></div>';
   }
   function section(titre, l, notesHtml) { return l.length ? '<h2 class="h5 fw-bold text-uppercase text-muted mt-4 mb-2">' + titre + '</h2>' + (notesHtml || '') + l.map(_mtCarteLieu).join('') : ''; }
