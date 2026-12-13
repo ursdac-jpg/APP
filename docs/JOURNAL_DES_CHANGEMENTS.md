@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-13 | Ma session | « Exporter » actif pour le Carnet, les Repères, les favoris et le CV refait sans assistant ; « Tout effacer » ne laisse plus rien en mémoire | interne (correction, voir Problèmes corrigés)
 2026-12-12 | Métier visé, Un CV plusieurs métiers, Comparer mes pistes | « Ce que fait ce métier » reconnaît le masculin, le féminin et les autres noms ; sinon il propose des métiers proches ; la recherche de métier connaît les noms féminins (consigne 835) | fait le 2026-12-12
 2026-12-11 | Candidature express, Comparer mes pistes, Les mots de votre CV | explications repliées, moins de texte à l’écran sur téléphone ; une explication ouverte le reste après un choix | à condenser
 2026-12-11 | Les mots de votre CV | le point 2 « La référence » garde une phrase visible, le reste passe sous « Pourquoi l’un ou l’autre ? » (tous les écrans, consigne 809) | à condenser

@@ -4349,6 +4349,8 @@ function peutExporterSession() {
   // Un module qui garde son etat hors de `dossier` (Un CV plusieurs metiers, Decouvrir mes competences, Comparer mes pistes...) compte aussi :
   // avant le 29/10/2026 la disquette ne pulsait jamais pour eux et « Exporter » restait grise.
   if (_modulesOntUnTravail()) { return true; }
+  // Carnet, Reperes, favoris du Lexique : ranges dans `dossier`, sans CV ni lettre ; ils comptent aussi (13/12/2026, « Exporter » restait grise).
+  if ((dossier.carnet || []).length || (dossier.reperes || []).length || (dossier.lexiqueFavoris || []).length) { return true; }
   return _dossierAUnTravail();
 }
 
@@ -4370,6 +4372,8 @@ function _dossierAUnTravail() {
   // drapeau dedie (pose par decouverteParcours.js des le 1er import reussi
   // d'une reponse de l’assistant, voir sa declaration plus haut dans ce fichier).
   if (dossier.decouverteAnalyseRecue) { return true; }
+  // Un CV rempli sans second passage chez l'assistant (« Le refaire moi-meme », Reformuler version 1) : des experiences ou des formations suffisent.
+  if (dossier.csaRepere || dossier._origineReformuler || (dossier.experiences || []).length || (dossier.experiencesPerso || []).length || (dossier.formations || []).length) { return true; }
   if (!dossier.ia) { return false; }
   if (dossier.ia.cv && recommandationsIAPresentes(dossier.ia.cv.recommandations)) { return true; }
   if (dossier.ia.lettre && (dossier.ia.lettre.accroche || (dossier.ia.lettre.arguments || []).length)) { return true; }
@@ -42591,6 +42595,8 @@ function recommencer() {
   // (avec l'ancien dossier, déjà remplacé ci-dessous) et réapparaîtrait de
   // façon incohérente à la prochaine ouverture.
   if (typeof fermerDecouverteCompetences === 'function') { fermerDecouverteCompetences(); }
+  // Documents deposes gardes en memoire seulement (avant de vider `dossier`).
+  if (typeof oublierDocumentsEnMemoire === 'function') { oublierDocumentsEnMemoire(); }
   // TACHE (retour utilisateur : navigation libre entre CV/Lettre/Entretien) :
   // un vrai "recommencer" efface aussi les 3 tiroirs de progression, pas
   // seulement le dossier -- sinon un document deja avance dans la session
@@ -42666,6 +42672,14 @@ function recommencer() {
   if (typeof atsReinitialiser === 'function') { atsReinitialiser(); }
   if (typeof regardRecruteurReinitialiser === 'function') { regardRecruteurReinitialiser(); }
   if (typeof mesCompReinitialiser === 'function') { mesCompReinitialiser(); }
+  // 13/12/2026 : ces modules manquaient a la liste (tout nouveau module de la disquette doit avoir sa remise a zero ici).
+  if (typeof cmvReinitialiser === 'function') { cmvReinitialiser(); }
+  if (typeof cqcpmReinitialiser === 'function') { cqcpmReinitialiser(); }
+  if (typeof mplRestaurerEtatDepuisSauvegarde === 'function') { mplRestaurerEtatDepuisSauvegarde(null); }
+  if (typeof buiaRestaurerEtatDepuisSauvegarde === 'function') { buiaRestaurerEtatDepuisSauvegarde(null); }
+  if (typeof buiaReinitialiser === 'function') { buiaReinitialiser(); }
+  if (typeof cmaReinitialiser === 'function') { cmaReinitialiser(); }
+  window._cmaVersResultats = false;
   bilanReinitialiserEtatBilan();
   _bilanStatutsCorrection = {};
   _bilanPropositionsParRecommandation = {};
@@ -43026,6 +43040,7 @@ function restaurerSession() {
     function () {
       var s = lireSauvegarde();
       if (!s) { return; }
+      if (typeof oublierDocumentsEnMemoire === 'function') { oublierDocumentsEnMemoire(); }
       dossier = JSON.parse(JSON.stringify(s.dossier));
       assurerDetailsObjectifs();
       migrerIdsChoixParcours();
@@ -43210,6 +43225,7 @@ function importerSessionFichierSelectionne(input) {
       'La session en cours sera remplacée par celle contenue dans le fichier. Pensez à exporter votre session actuelle avant si vous ne voulez pas la perdre.',
       'Importer', 'btn-primary',
       function () {
+        if (typeof oublierDocumentsEnMemoire === 'function') { oublierDocumentsEnMemoire(); }   // le CV depose avant l'import ne reste pas
         dossier = donnees.dossier;
         assurerDetailsObjectifs();
         migrerIdsChoixParcours();
@@ -43250,8 +43266,19 @@ function texteFinParcours(debut) {
 // Fin de parcours sans fenetre (consigne 67, 30/10/2026) : la session est mise de cote AVANT d'etre effacee (retrouvable depuis l'accueil), puis retour a l'accueil. Une seule source : les documents
 // (CV, lettre) et les modules d'analyse (Regard, analyse de CV, Coherence, Comparer, Un CV plusieurs metiers) passent tous par ici.
 function terminerParcoursSansFenetre() {
-  ecrireSauvegarde(sauvegarderSession());   // sauvegarde AVANT suppression, comme reinitialiserSession()
+  var sauvegarde = sauvegarderSession();
+  ecrireSauvegarde(sauvegarde);   // sauvegarde AVANT suppression, comme reinitialiserSession()
   recommencer();
+  // On ne redemarre que si la sauvegarde de secours est bien ecrite dans le navigateur : sinon elle serait perdue avec la page.
+  var ecrite = false;
+  try { ecrite = localStorage.getItem(CLE_SESSION) === JSON.stringify(sauvegarde); } catch (e) { /* stockage indisponible */ }
+  if (ecrite) { redemarrerPageVierge(); }
+}
+
+// Recharge la page sur l'accueil : seul moyen sur d'oublier TOUT ce que les modules gardent en memoire (CV deposes, reponses, brouillons), y compris ceux des futurs modules.
+function redemarrerPageVierge() {
+  try { history.replaceState(null, '', location.pathname + location.search + '#cv'); } catch (e) { /* tant pis pour l'adresse */ }
+  location.reload();
 }
 
 function terminerParcours() {
@@ -45279,7 +45306,7 @@ function initBoutonSessionTransfert() {
     if (!btnExporter) { return; }
     var possible = peutExporterSession();
     btnExporter.disabled = !possible;
-    btnExporter.title = possible ? '' : 'Rien à exporter pour l’instant : complétez au moins un document (CV, lettre ou entretien) via l’assistant.';
+    btnExporter.title = possible ? '' : 'Rien à exporter pour l’instant : commencez un travail (un CV, une lettre, une note dans le Carnet, un Repère).';
     btnExporter.style.opacity = possible ? '' : '0.5';
     btnExporter.style.cursor = possible ? '' : 'not-allowed';
   }
@@ -45363,8 +45390,9 @@ function initBoutonSessionTransfert() {
         // navigateur pour cette application (pas seulement la sauvegarde de
         // session), pour retrouver exactement l'etat de la toute premiere
         // ouverture -- aucune information recuperable par la personne suivante.
-        try { localStorage.clear(); } catch (e) { /* stockage indisponible, rien a effacer */ }
         recommencer();                             // vide tout, retour a l'accueil
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* stockage indisponible, rien a effacer */ }
+        redemarrerPageVierge();
       });
     });
   }

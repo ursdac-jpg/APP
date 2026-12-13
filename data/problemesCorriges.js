@@ -9,6 +9,12 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-13', origine: 'nous', titre: 'Tout effacer : des documents déposés restaient à l’écran',
+    signale: 'Après « Tout effacer » ou la fin d’un parcours, certaines parties montraient encore le CV déposé juste avant.',
+    corrige: 'La page redémarre à neuf : il ne reste rien du travail précédent.' },
+  { date: '2026-12-13', origine: 'nous', titre: 'Ma session : le bouton « Exporter » restait grisé',
+    signale: 'Avec seulement des notes du Carnet, des Repères, des favoris du Lexique ou un CV refait sans assistant, impossible d’enregistrer son travail.',
+    corrige: 'Le bouton « Exporter ma session » est actif et ce travail part dans le fichier.' },
   { date: '2026-12-10', origine: 'nous', titre: 'Droits et règles : de mauvaises dates sur des changements plus anciens',
     signale: 'Seize changements affichaient « Depuis le 1er septembre 2026 », même la hausse du Smic du 1er juin.',
     corrige: 'Chaque changement reprend la date écrite dans son texte officiel.' },

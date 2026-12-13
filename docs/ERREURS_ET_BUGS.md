@@ -1,5 +1,13 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 13/12/2026 : « Tout effacer » laissait des CV déposés en mémoire (corrigé)
+**Symptôme** : après « Tout effacer sur cet appareil » (ou « Merci bien, j'ai fini »), « Ma lettre de motivation » affichait encore le CV « Déposé et relu », et « Candidature express » le nom du fichier. Sur un poste partagé, la personne suivante pouvait le lire.
+**Cause** : `recommencer()` ne vidait qu'une liste de modules tenue à la main ; lettre, entretien, « CV sans assistant », Candidature express, Mon plan, Ce qui compte pour moi, Explorer les métiers et Bien utiliser l'IA manquaient. **Correction** : `redemarrerPageVierge()` recharge la page après effacement ; `oublierDocumentsEnMemoire()` avant tout import ou restauration ; liste de `recommencer()` complétée et verrouillée par `tests/disquetteBranchements.test.js`.
+
+## 13/12/2026 : « Exporter ma session » grisé alors qu'il y avait du travail (corrigé)
+**Symptôme** : une note du Carnet, un Repère, un favori du Lexique, un CV « Le refaire moi-même » ou Reformuler version 1 : bouton grisé, aucun rappel de sauvegarde.
+**Cause** : `peutExporterSession()` ne regardait que les modules et les réponses de l'assistant. **Correction** : ces cas sont ajoutés (`js/app.js`).
+
 ## 12/12/2026 : des fiches écrites à la main restées sur un ancien code du ROME (corrigé)
 **Symptôme** : « Accompagnant éducatif et social » montrait les tâches du code devenu « Éducateur en locomotion » ; « Développeur informatique » celles du développeur web ; sept autres sur un code voisin. **Cause** : le ROME a redécoupé ses codes, les fiches de `data/metiers.js` n’ont pas suivi. **Correction** : neuf codes changés, puis `genererMetiersRome.js`, `genererIndexCompetences.js`, `genererNomsEmploi.js`, `ajouterPhrasesCV.js` ; secondes descriptions déplacées. **Garde-fou** : test « le nom et le code vont ensemble » (`tests/metierParNomFeminin.test.js`), à regarder à chaque nouvelle version du ROME.
 

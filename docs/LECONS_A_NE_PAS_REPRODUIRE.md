@@ -2132,3 +2132,7 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 
 ### 9.290 - Dire qu’un reste est sans gravité sans avoir ouvert chaque cas (2026-12-12)
 **Symptôme** : j’ai annoncé à Denis 31 noms « rattachés au même métier sous un code voisin » ; l’un menait à « Éducateur en locomotion ». **Cause** : je n’avais comparé que les noms de fiches, jamais les intitulés officiels des codes. **Règle** : avant de qualifier des écarts restants, les lister avec le nom officiel des deux codes et les lire un par un.
+
+### 9.291 - Effacer module par module : la liste prend toujours du retard (2026-12-13)
+**Symptôme** : « Tout effacer » laissait des CV déposés en mémoire. **Cause** : chaque nouveau module devait penser à s'ajouter à `recommencer()`, et plusieurs ne l'ont pas fait.
+**Règle** : un effacement « comme à la première ouverture » recharge la page. Tout nouveau module de la disquette se déclare à trois endroits (collecte, reprise, remise à zéro) : `tests/disquetteBranchements.test.js` le vérifie. Un travail qui ne passe pas par l'assistant doit aussi activer « Exporter » (`peutExporterSession()`).

@@ -5035,6 +5035,13 @@ function _coLettreVoirLettreDansVosDocuments() {
 // n'est PAS effacee ici -- meme regle que partout ailleurs, rien n'est
 // perdu tant qu'une nouvelle lettre n'est pas enregistree par-dessus.
 function _coLettreRecommencer() {
+  _coLettreOublierTravail();
+  _coLettreEcran = 'depot';
+  if (typeof naviguerVers === 'function') { naviguerVers('co-lettre'); }
+}
+
+// Oublie tout ce que le module garde en memoire (jamais dossier.ia.lettre), sans changer d'ecran : partage avec oublierDocumentsEnMemoire().
+function _coLettreOublierTravail() {
   _approfondiViaEncart = false;
   _coLettreSessionHistorique++;
   _coLettreDocument = null;
@@ -5050,9 +5057,8 @@ function _coLettreRecommencer() {
   _coLettreCvRelu = false;
   _coLettreEnvoi = ''; _coLettreNouvelleDemande = false; _coLettreAttente = null;
   _coLettreEtatDepot = { blocsOuverts: {} };
-  _coLettreEcran = 'depot';
+  _coLettreEcran = 'intro';
   _coLettreEcranRepris = null;
-  if (typeof naviguerVers === 'function') { naviguerVers('co-lettre'); }
 }
 
 // TACHE (retour Denis, 2026-08-31) : vraie page de presentation du module
@@ -11612,6 +11618,13 @@ function ouvrirParcoursEntretien() {
 // enregistree (dossier.ia.entretien), elle, n'est PAS effacee ici -- rien
 // n'est perdu tant qu'une nouvelle preparation n'est pas importee par-dessus.
 function _prepaEntretienRecommencerTravail() {
+  _prepaEntretienOublierTravail();
+  _prepaEntretienEcran = 'preparer';
+  if (typeof naviguerVers === 'function') { naviguerVers('prepa-entretien'); }
+}
+
+// Oublie tout ce que le module garde en memoire (jamais dossier.ia.entretien), sans changer d'ecran.
+function _prepaEntretienOublierTravail() {
   _approfondiViaEncart = false;
   _prepaEntretienSessionHistorique++;
   if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage('prepaCv'); reinitialiserDepotCVEnPage('prepaLettre'); }
@@ -11622,9 +11635,18 @@ function _prepaEntretienRecommencerTravail() {
   _prepaEntretienLettreRelue = false;
   _prepaEntretienEnvoi = ''; _prepaEntretienNouvelleDemande = false; _prepaEntretienAttente = null; _prepaEntretienForcerCollage = false;
   _prepaEntretienEtatPreparer = { blocsOuverts: {} };
-  _prepaEntretienEcran = 'preparer';
+  _prepaEntretienEcran = 'intro';
   _prepaEntretienEcranRepris = null;
-  if (typeof naviguerVers === 'function') { naviguerVers('prepa-entretien'); }
+}
+
+// Documents deposes gardes seulement en memoire (jamais dans la disquette) : lettre, entretien, « Reprendre mon CV », « CV sans assistant ».
+// A appeler AVANT de remplacer `dossier` : la personne suivante, ou la session importee, ne doit jamais retrouver le CV d'avant.
+function oublierDocumentsEnMemoire() {
+  _coLettreOublierTravail();
+  _prepaEntretienOublierTravail();
+  _prepLEEtat = null; _prepLEEcran = 'intro'; _prepLEDetour = false; _reprendreCvDepuis = false; _reformulerEcranReprise = null;
+  if (typeof csaReinitialiser === 'function') { csaReinitialiser(); }
+  if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage(); }
 }
 
 // Dispatcher (route 'prepa-entretien') -- meme principe que pageCoLettre()
