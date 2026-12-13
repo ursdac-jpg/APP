@@ -33,6 +33,29 @@ function csaReinitialiser() {
   if (typeof dossier !== 'undefined' && dossier) { dossier.modeFidele = false; }
 }
 
+/* ---------- Disquette (contrat standard, js/app.js) : seulement le travail pas encore rangé dans le CV ---------- */
+function csaExporterEtatPourSauvegarde() {
+  var e = _csaEtat;
+  if (!e || !e.blocs) { return null; }
+  var repere = typeof dossier !== 'undefined' && dossier && dossier.csaRepere;
+  if (repere && (!e.fiches || retourReponseEmpreinte([JSON.stringify(e.fiches)]) === repere.fiches)) { return null; }   // déjà dans le CV
+  var texteCv = (typeof _prepLEEtat !== 'undefined' && _prepLEEtat && _prepLEEtat.cvTexte) || '';
+  var identite = (typeof _identiteCaptee !== 'undefined' && _identiteCaptee) ? _identiteCaptee : null;
+  return csaEtatPourFichier(e, texteCv, identite);
+}
+// Jamais csaReinitialiser() ici : il changerait le mode du CV qui vient d'être importé.
+function csaRestaurerEtatDepuisSauvegarde(brut) {
+  _csaEtat = null; _csaSession++;
+  _csaOublierEtapes();
+  var lu = brut ? csaEtatDepuisFichier(brut) : null;
+  if (!lu) { return; }
+  _prepLEEtat = { cvTexte: lu.texteCv, dejaRelu: true, relectureFaite: true, situationTouchee: false };
+  _prepLEMode = 'maj'; _reprendreCvDepuis = true;
+  if (lu.identite) { _identiteCaptee = lu.identite; }
+  _csaEtat = lu.etat;
+  _csaEtat.signature = _csaSignature();
+}
+
 function _csaEchap(t) {
   return String(t === undefined || t === null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }

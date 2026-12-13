@@ -105,6 +105,7 @@ var AF_MODULES_SUIVIS = [
   { cle: 'comprendreLesMetiers', nom: 'Explorer les métiers', icone: 'bi-binoculars', route: 'comprendre-les-metiers', ouvert: function () { return typeof cmvOuvert !== 'function' || cmvOuvert(); } },
   { cle: 'ceQuiCompte', nom: 'Ce qui compte pour moi', icone: 'bi-compass', route: 'ce-qui-compte', ouvert: function () { return typeof cqcpmOuvert !== 'function' || cqcpmOuvert(); } },
   { cle: 'candidatureExpress', nom: 'Candidature express', icone: 'bi-lightning-charge', route: 'cv-mon-assistant', ouvert: function () { return typeof CMA_OUVERT === 'undefined' || CMA_OUVERT === true; } },
+  { cle: 'cvSansAssistant', nom: 'Le refaire moi-même', icone: 'bi-grid-3x3-gap', route: 'cv-sans-assistant' },
   { cle: 'unCvPlusieursMetiers', nom: 'Un CV, plusieurs métiers', icone: 'bi-files', route: 'un-cv-plusieurs-metiers', ouvert: function () { return typeof UCPM_OUVERT === 'undefined' || !!UCPM_OUVERT; } },
   { cle: 'comparerPistes', nom: 'Comparer mes pistes', icone: 'bi-layout-split', route: 'comparer-pistes' },
   { cle: 'bilanCandidature', nom: 'Analyser ma candidature', icone: 'bi-clipboard-check', route: 'bilan' },

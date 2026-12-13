@@ -157,6 +157,15 @@
           "nom": "Commission de régulation de l'énergie, communiqué du 09/11/2026",
           "url": "https://www.cre.fr/actualites/toute-lactualite/le-prix-repere-de-vente-de-gaz-augmente-de-58-ttc-au-1er-decembre-2026.html"
         }
+      },
+      {
+        "quoi": "Gaz",
+        "texte": "le prix repère augmente encore, de 3,9 %, au 1er janvier 2027, pour les contrats qui le suivent. Les contrats à prix fixe ne changent pas.",
+        "jusqu_au": "2027-01-01",
+        "source": {
+          "nom": "Commission de régulation de l'énergie, communiqué du 10/12/2026",
+          "url": "https://www.cre.fr/actualites/toute-lactualite/le-prix-repere-de-vente-de-gaz-augmente-de-39-ttc-au-1er-janvier-2027.html"
+        }
       }
     ],
     "resultats_definitifs_prevus": "2026-12-11",

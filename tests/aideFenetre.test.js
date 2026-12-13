@@ -79,7 +79,7 @@ test('« Où j\'en suis » : porte réservée à une disquette importée et reco
 
 test('chaque module suivi par « Où j\'en suis » est un état que la disquette garde vraiment', () => {
   const cles = [...mod.matchAll(/\{ cle: '(\w+)', nom:/g)].map((m) => m[1]);
-  assert.equal(cles.length, 15);
+  assert.equal(cles.length, 16);
   const collecte = app.slice(app.indexOf('function collecterEtatsModulesPourSauvegarde()'), app.indexOf('function _territoireExporterPourSauvegarde'));
   cles.filter((c) => c !== 'vosDocuments').forEach((c) => assert.ok(collecte.includes('\n    ' + c + ':'), 'état absent de la disquette : ' + c));
   assert.match(app, /etats\.vosDocuments = _dossierAUnTravail\(\)/);

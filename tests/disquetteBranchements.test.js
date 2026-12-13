@@ -30,7 +30,7 @@ test('chaque module enregistré dans la disquette est oublié par « recommencer
     comparerPistes: 'comparerReinitialiser', ucpm: 'ucpmReinitialiser', ats: 'atsReinitialiser',
     regardRecruteur: 'regardRecruteurReinitialiser', mg: 'mgReinitialiser', mesComp: 'mesCompReinitialiser',
     cmv: 'cmvReinitialiser', cqcpm: 'cqcpmReinitialiser', mpl: 'mplRestaurerEtatDepuisSauvegarde(null)',
-    buia: 'buiaRestaurerEtatDepuisSauvegarde(null)', cma: 'cmaReinitialiser'
+    buia: 'buiaRestaurerEtatDepuisSauvegarde(null)', cma: 'cmaReinitialiser', csa: 'oublierDocumentsEnMemoire'
   };
   prefixes(corps('collecterEtatsModulesPourSauvegarde'), 'ExporterEtatPourSauvegarde').forEach(p => {
     assert.ok(remiseAZero[p], 'module nouveau sans remise à zéro déclarée : ' + p);

@@ -43,6 +43,8 @@ function avEtapeDepuisEtat(cle, etat) {
     case 'comparerPistes':
       n = avEntier(etat.ecran);
       return (n === null || n < 0 || n >= AV_NB_ECRANS_COMPARER) ? rien : { pas: [n + 1, AV_NB_ECRANS_COMPARER], detail: '' };
+    case 'cvSansAssistant':
+      return { pas: null, detail: etat.ecran === 'verifier' ? 'Fiches à vérifier' : 'Classement en cours' };
     case 'candidatureExpress': {
       var morceaux = [];
       var docs = Array.isArray(etat.docs) ? etat.docs : [];

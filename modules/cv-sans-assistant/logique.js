@@ -633,8 +633,43 @@ function csaAppliquerAuDossier(dossierCible, F) {
   return fusion;
 }
 
+/* ---------- Disquette : le classement pas encore rangé dans le CV ----------
+   Le fichier emporte le texte relu, les blocs, les fiches en cours et les coordonnées captées au dépôt. Un fichier modifié à la main n'est jamais cru sur parole. */
+function _csaConforme(modele, v) {
+  if (modele === null || modele === undefined) { return true; }
+  if (Array.isArray(modele)) { return Array.isArray(v) && (!modele.length || v.every(function (x) { return _csaConforme(modele[0], x); })); }
+  if (typeof modele === 'object') { return !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(modele).every(function (k) { return _csaConforme(modele[k], v[k]); }); }
+  return typeof v === typeof modele;
+}
+
+function csaEtatPourFichier(etat, texteCv, identite) {
+  if (!etat || !Array.isArray(etat.blocs) || !etat.blocs.length || !texteCv) { return null; }
+  return JSON.parse(JSON.stringify({ version: 1, texteCv: texteCv, texte: etat.texte || '', perdu: !!etat.perdu, blocs: etat.blocs, ecran: etat.ecran === 'verifier' ? 'verifier' : 'classer',
+    fiches: etat.fiches || null, fichesBase: etat.fichesBase || null, fichesSig: etat.fichesSig || '', identite: identite || null }));
+}
+
+function csaEtatDepuisFichier(brut) {
+  if (!brut || typeof brut !== 'object' || typeof brut.texteCv !== 'string' || !brut.texteCv || !Array.isArray(brut.blocs) || !brut.blocs.length) { return null; }
+  var blocOk = function (b) {
+    return !!b && typeof b === 'object' && typeof b.id === 'number' && Array.isArray(b.lignes) && b.lignes.every(function (l) { return typeof l === 'string'; }) &&
+      (b.rub === 'aclasser' || Object.prototype.hasOwnProperty.call(CSA_RUBRIQUES, b.rub));
+  };
+  if (!brut.blocs.every(blocOk)) { return null; }
+  var etat = { texte: typeof brut.texte === 'string' ? brut.texte : brut.texteCv, perdu: !!brut.perdu, blocs: brut.blocs, ecran: brut.ecran === 'verifier' ? 'verifier' : 'classer', engage: true, ouvertId: null };
+  var modele = csaFicheVide();
+  // Des fiches abîmées sont abandonnées : elles se reconstruisent à partir des blocs.
+  if (brut.fiches && brut.fichesBase && _csaConforme(modele, brut.fiches) && _csaConforme(modele, brut.fichesBase)) {
+    etat.fiches = brut.fiches; etat.fichesBase = brut.fichesBase; etat.fichesSig = typeof brut.fichesSig === 'string' ? brut.fichesSig : '';
+  }
+  // Les nouveaux blocs (ciseaux, fusion) ne doivent pas reprendre un numéro déjà pris.
+  brut.blocs.forEach(function (b) { if (b.id > _csaUid) { _csaUid = b.id; } });
+  var identite = brut.identite && typeof brut.identite === 'object' ? brut.identite : null;
+  return { etat: etat, texteCv: brut.texteCv, identite: identite };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    csaEtatPourFichier: csaEtatPourFichier, csaEtatDepuisFichier: csaEtatDepuisFichier,
     CSA_OUVERT: CSA_OUVERT, csaTexteAplati: csaTexteAplati, csaIntitulesDOrigine: csaIntitulesDOrigine, CSA_NOM_ORIGINE_RUBRIQUE: CSA_NOM_ORIGINE_RUBRIQUE, CSA_RUBRIQUES: CSA_RUBRIQUES, CSA_ORDRE: CSA_ORDRE, csaTypeTitre: csaTypeTitre, csaClasserLigne: csaClasserLigne, csaDecouper: csaDecouper, csaAnalyserBloc: csaAnalyserBloc,
     csaChoisirRubrique: csaChoisirRubrique, csaFusionnerAvecLeDessus: csaFusionnerAvecLeDessus, csaCouperApres: csaCouperApres, csaPlageSeule: csaPlageSeule,
     csaParserExperience: csaParserExperience, csaConstruireFiches: csaConstruireFiches, csaCompter: csaCompter, csaVersDecisions: csaVersDecisions, csaRestituerMissions: csaRestituerMissions,

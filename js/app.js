@@ -42915,6 +42915,8 @@ function collecterEtatsModulesPourSauvegarde() {
     bienUtiliserIa: typeof buiaExporterEtatPourSauvegarde === 'function' ? buiaExporterEtatPourSauvegarde() : null,
     // « Candidature express » : documents déposés, offre et réponse à la question de la lettre (modules/cv-mon-assistant), pour y revenir (consigne 663).
     candidatureExpress: typeof cmaExporterEtatPourSauvegarde === 'function' ? cmaExporterEtatPourSauvegarde() : null,
+    // « Le refaire moi-même » : le classement pas encore rangé dans le CV (13/12/2026).
+    cvSansAssistant: typeof csaExporterEtatPourSauvegarde === 'function' ? csaExporterEtatPourSauvegarde() : null,
     // Departement et commune choisis (Qui fait quoi, Comprendre le cadre, Comprendre les chiffres) : un reglage, pas un travail (voir _modulesOntUnTravail).
     territoire: _territoireExporterPourSauvegarde()
   };
@@ -42960,6 +42962,7 @@ function restaurerEtatsModules(modulesEtat) {
   if (typeof mplRestaurerEtatDepuisSauvegarde === 'function') { mplRestaurerEtatDepuisSauvegarde(modulesEtat.monPlan || null); }
   if (typeof buiaRestaurerEtatDepuisSauvegarde === 'function') { buiaRestaurerEtatDepuisSauvegarde(modulesEtat.bienUtiliserIa || null); }
   if (typeof cmaRestaurerEtatDepuisSauvegarde === 'function') { cmaRestaurerEtatDepuisSauvegarde(modulesEtat.candidatureExpress || null); }
+  if (typeof csaRestaurerEtatDepuisSauvegarde === 'function') { csaRestaurerEtatDepuisSauvegarde(modulesEtat.cvSansAssistant || null); }
   _territoireRestaurerDepuisSauvegarde(modulesEtat.territoire);
 }
 
@@ -43079,6 +43082,16 @@ function restaurerSession() {
 // elle-meme (OneDrive, cle USB, email...) -- contrairement au bouton JSON
 // de l'ecran Exporter (normaliserDonneesCV(), CV deja finalise, a sens
 // unique), celui-ci porte TOUT le dossier en cours et se reimporte tel quel.
+// Dit ou est le fichier (13/12/2026) : dans le panneau de la disquette, quel que soit le bouton utilise pour enregistrer.
+function _montrerFichierEnregistre(nom) {
+  var panneau = document.getElementById('panneauSessionTransfert');
+  var message = document.getElementById('messageFichierExporte');
+  if (!panneau || !message) { return; }
+  message.querySelector('p').textContent = 'Enregistré dans vos « Téléchargements » : ' + nom + '. Gardez ce fichier pour vous, il contient vos informations.';
+  // Apres le clic en cours, qui referme le panneau quand il vient d'un autre bouton.
+  setTimeout(function () { message.hidden = false; panneau.hidden = false; }, 0);
+}
+
 function exporterSessionFichier() {
   try {
     var horodatage = dateFichierFr(new Date(), true);   // jour-mois-année-heure, en français (décision de Denis du 25/11/2026), heure locale
@@ -43089,6 +43102,7 @@ function exporterSessionFichier() {
     );
     _marquerSessionSauvegardee();
     trackEvenement('session_sauvegardee');
+    _montrerFichierEnregistre('session-cv-' + horodatage + '.json');
   } catch (e) {
     trackEvenement('erreur_sauvegarde');
   }
@@ -43237,6 +43251,7 @@ function importerSessionFichierSelectionne(input) {
         pileNavigation = [];
         restaurerAccordeonsDepuisSauvegarde(donnees.accordeons);
         var page = donnees.page || 'cv';
+        _signatureSessionImportee = _signatureSession();
         trackEvenement('session_restauree');
         if (dossier.ia.cv && recommandationsIAPresentes(dossier.ia.cv.recommandations)) {
           proposerDestinationApresImportSession(page, pageAvantImport);
@@ -43275,9 +43290,47 @@ function terminerParcoursSansFenetre() {
   if (ecrite) { redemarrerPageVierge(); }
 }
 
+// Avertissement avant de fermer ou recharger la page (13/12/2026) : rien n'est enregistre sur l'appareil, le navigateur pose seulement sa question.
+// Le texte est celui du navigateur ; iPhone et iPad ne la posent pas.
+var _signatureSessionImportee = null;   // le travail d'un fichier tout juste importe existe deja sur le disque
+var _departSansQuestion = false;        // redemarrage voulu, ou lien telephone / courriel
+
+// Travail garde seulement en memoire, pas encore range dans le dossier : il serait perdu meme apres un export.
+function _travailEnMemoireSeulement() {
+  var ia = (dossier && dossier.ia) || {};
+  // Le classement de « Le refaire moi-meme » part dans la disquette, avec son CV depose.
+  var classement = typeof _csaEtat !== 'undefined' && _csaEtat && _csaEtat.blocs;
+  if (typeof _prepLEEtat !== 'undefined' && _prepLEEtat && _prepLEEtat.cvTexte && dossier.modeCreation !== 'maj' && !classement) { return true; }
+  if (typeof _coLettreDocument !== 'undefined' && (_coLettreDocument || _coLettreAppuiTexte) && !(ia.lettre && ia.lettre.accroche)) { return true; }
+  if (typeof _prepaEntretienDocumentCv !== 'undefined' && _prepaEntretienDocumentCv && !(ia.entretien && ia.entretien.presentation)) { return true; }
+  return false;
+}
+
+function travailRisqueDEtrePerdu() {
+  try {
+    if (_travailEnMemoireSeulement()) { return true; }
+    if (!peutExporterSession() || sessionDejaSauvegardee()) { return false; }
+    return _signatureSession() !== _signatureSessionImportee;
+  } catch (e) { return false; }   // une erreur ne doit jamais empecher de fermer la page
+}
+
+window.addEventListener('beforeunload', function (e) {
+  if (_departSansQuestion || !travailRisqueDEtrePerdu()) { return; }
+  e.preventDefault();
+  e.returnValue = '';
+});
+// Un numero de telephone ou un courriel ouvre une autre application sans quitter la page : pas de question.
+document.addEventListener('click', function (e) {
+  if (e.target && e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href^="sms:"]')) {
+    _departSansQuestion = true;
+    setTimeout(function () { _departSansQuestion = false; }, 1500);
+  }
+}, true);
+
 // Recharge la page sur l'accueil : seul moyen sur d'oublier TOUT ce que les modules gardent en memoire (CV deposes, reponses, brouillons), y compris ceux des futurs modules.
 function redemarrerPageVierge() {
   try { history.replaceState(null, '', location.pathname + location.search + '#cv'); } catch (e) { /* tant pis pour l'adresse */ }
+  _departSansQuestion = true;
   location.reload();
 }
 
@@ -45335,6 +45388,8 @@ function initBoutonSessionTransfert() {
     // regard (coupe aussi le minuteur du coordinateur).
     _pulsePersistantLiberer('btnSessionTransfert');
     panneau.hidden = !panneau.hidden;
+    var fichierDit = document.getElementById('messageFichierExporte');
+    if (fichierDit) { fichierDit.hidden = true; }
     if (!panneau.hidden) { fermerAutresPanneauxHaut('panneauSessionTransfert'); actualiserDisponibiliteExport(); actualiserZoneEffacer(); }
   });
   document.addEventListener('click', function (e) {
@@ -45348,7 +45403,6 @@ function initBoutonSessionTransfert() {
       // Des qu'elle a sauvegarde (exporterSessionFichier() note l'empreinte), la disquette ne pulse plus tant qu'il n'y a pas de travail nouveau.
       _pulsePersistantLiberer('btnSessionTransfert');
       rafraichirRappelsSauvegarde();
-      panneau.hidden = true;
     });
   }
 
