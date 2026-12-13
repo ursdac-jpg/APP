@@ -1311,6 +1311,7 @@ Format : dans `AskUserQuestion`, le champ `description` de chaque option porte s
 - **Cause** : (1) un enregistrement prend environ une minute (génération + tests) et l'écran restait cliquable sans rien montrer : un second clic lançait une seconde publication qui trouvait les fichiers de la première non rangés ; (2) le journal des modifications, écrit par chaque publication, ne figurait pas dans la liste des fichiers que « Terminer » range : il restait modifié et bloquait toute la suite.
 - **Règle** : tout geste qui lance une publication bloque tous les boutons de l'écran et affiche « enregistrement en cours » jusqu'à la fin ; les gestes répétables (masquer plusieurs liens) se marquent d'abord, puis s'enregistrent d'un seul coup avec un bouton bien visible. Tout fichier qu'une publication écrit doit figurer dans `cheminsSuivis` (outils/veilleDepot.js).
 - **Récidive par Claude le 2026-11-28 (pages de recrutement)** : un script de Claude a modifié `employeurs.txt` et `offres.txt` sans commit immédiat ; à l'ouverture, l'outil de veille a affiché « Un enregistrement précédent a été interrompu » avec « Terminer » et « Annuler et remettre comme avant ». Un clic de Denis sur « Annuler » aurait effacé le travail. Règle : toute modification des registres publiés (`modules/mon-territoire/contenu/*.txt`) par un script est commitée AVANT d'ouvrir l'outil de veille ou de rendre la main à Denis ; ne jamais cliquer ces deux boutons soi-même.
+- **Nouvelle récidive le 2026-12-13** : une longue séance (abandons, sources, filtres) a laissé `liens-verifies.txt`, `base_fiches.js`, le Lexique et les index modifiés pendant des heures ; Denis a ouvert son outil et a eu le bandeau. Règle : enregistrer (tests puis commit) à chaque étape finie, pas seulement à la fin ; prévenir Denis dès qu'un fichier suivi par l'outil reste modifié.
 
 ## 9.134 Une démonstration filmée avec un texte raccourci peut promettre ce que le vrai texte ne permet pas (vidéo Perplexity, 2026-11-08)
 - **Symptôme** : la vidéo « comment faire sur Perplexity » dit « il s'utilise sans compte » ; or avec une demande de la taille réelle (environ 23 000 caractères) Perplexity bloque et impose de s'inscrire (confirmé le 08/11/2026, comme le test de Denis du 29/09). La démo avait collé une version raccourcie (2 200 caractères), qui passe.
@@ -2162,3 +2163,21 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 - **Symptôme** : Denis retrouve en quelques minutes le nouveau domaine de Lissac (.fr au lieu de .com) et d'Océalia, et apprend que Centre Inffo est en liquidation. Deux autres sites mis en attente avaient eux aussi changé de domaine.
 - **Cause** : adresse testée et retestée, mais organisme jamais recherché par son nom.
 - **Règle** : page muette = chercher le nouveau domaine (recherche web, ChatGPT sans compte), puis vérifier que l'organisme est encore en activité, avant de parler de panne. Méthode écrite dans `docs/tournee/F-structures-adresses.md`.
+
+### 9.261 « Chrome ne les ouvre pas non plus » dit après trois essais sur douze (13/12/2026)
+
+- **Symptôme** : Claude annonce que les sites masqués restants ne s’ouvrent pas non plus dans Chrome. Il n’en avait essayé que trois. Repris un par un à la demande de Denis : un site marche (Mon Spa), cinq ont une page de remplacement officielle.
+- **Cause** : un résultat sur quelques cas étendu à tous ; et un « page non chargée » pris pour définitif alors que certains sites sont seulement lents.
+- **Règle** : dire combien ont été essayés (« trois sur douze »), jamais « les autres ». Pour un site en erreur : le rouvrir après un temps d’attente, lire le certificat (il nomme souvent le nouveau domaine), essayer en http, puis chercher la page chez le groupe.
+
+### 9.262 Grande tournée annoncée « rien d’oublié » alors que des tâches étaient notées « pas encore dû » (13/12/2026)
+
+- **Symptôme** : Denis voit dans son outil « dernière fois il y a 34, 40, 50, 74 jours » juste après la grande tournée ; chiffres du trimestre, portrait, Union européenne, réseau et 20 rayons sur 21 n’avaient pas été relus.
+- **Cause** : ces points avaient été notés « pas-du » avant que la règle « tout est fait » soit écrite ; le garde-fou refuse les nouvelles notes, mais ne relit pas celles déjà posées, et le bilan s’est fermé.
+- **Règle** : quand une règle durcit en cours de tournée, rejouer le contrôle de fermeture sur les notes déjà posées ; ne jamais annoncer « rien d’oublié » sans avoir comparé les dates de l’outil à la date du jour.
+
+### 9.263 Un écran de validation ne renvoie pas ailleurs pour lire (outil de veille, 13/12/2026)
+
+- **Symptôme** : dans « Lire et valider », une ligne « Chiffres proposés : reseau » disait d’aller la lire dans « Travailler avec Claude » ; là-bas, Denis ne la retrouvait pas. Et les fiches écrites à sa demande n’apparaissaient nulle part.
+- **Cause** : les propositions d’écran n’étaient montrées que par un renvoi, sous un titre faux ; ce qui est écrit sans passer par un sas n’avait aucun endroit où se voir.
+- **Règle** : un écran qui demande de valider montre le contenu en entier et permet d’agir sur place ; il montre aussi ce qui est écrit et pas encore en ligne, pour que la personne ne croie pas que rien n’a été fait.

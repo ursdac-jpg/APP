@@ -4,14 +4,16 @@
 # pour que le texte soit signalé « à relire » dès que le relevé change.
 
 texte: Lecture | Le taux de chômage français
-  valeur: Taux de chômage | France : #1 | valeur | 8,5
+  valeur: Taux de chômage | France : #1 | valeur | 8,3 %
   valeur: Taux de chômage | Moyenne UE-27 : #1 | valeur | 6,2
   sens: Taux de chômage | Moyenne UE-27 : #1 | moins que | Taux de chômage | France : #1
+  relu_le: 2026-12-13
 
 texte: Lecture | Cet écart n'est pas propre
-  valeur: Chômage des jeunes (moins de 25 ans) | France : #1 | valeur | 21,9
-  valeur: Chômage des jeunes (moins de 25 ans) | Moyenne UE-27 : #1 | valeur | 15,5
+  valeur: Chômage des jeunes (moins de 25 ans) | France : #1 | valeur | 21,5 %
+  valeur: Chômage des jeunes (moins de 25 ans) | Moyenne UE-27 : #1 | valeur | 15,9 %
   sens: Chômage des jeunes (moins de 25 ans) | Moyenne UE-27 : #1 | moins que | Chômage des jeunes (moins de 25 ans) | France : #1
+  relu_le: 2026-12-13
 
 texte: Taux d'emploi des seniors (55 à 64 ans) | France :
   valeur: Taux d'emploi des seniors (55 à 64 ans) | France : #1 | valeur | 61,7

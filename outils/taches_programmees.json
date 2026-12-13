@@ -1061,7 +1061,12 @@
         "data/metiersRome.js",
         "data/competencesRome.js"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "nom": "France Travail, données ouvertes du ROME (version et date de publication)",
+          "url": "https://www.francetravail.org/opendata/repertoire-operationnel-des-meti.html?type=article"
+        }
+      ],
       "faite": null,
       "creee_le": "2026-12-12",
       "miseAJour": {
@@ -1245,6 +1250,240 @@
         {
           "nom": "Source indiquée",
           "url": "https://www.parcoursup.gouv.fr/calendrier"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-43",
+      "titre": "Inflation de novembre 2026 dans les 27 pays (fichier des salaires et prix européens)",
+      "date": "2026-12-18",
+      "estimee": false,
+      "pourquoi": "Au 13/12, 21 pays sur 27 seulement avaient publié novembre",
+      "quoi": "Valeur d'inflation sur un an de novembre pour les 27 pays",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-44",
+      "titre": "Carte européenne du handicap : règles françaises attendues",
+      "date": "2027-06-05",
+      "estimee": false,
+      "pourquoi": "date limite de transposition fixée par la directive",
+      "quoi": "La France a-t-elle publié ses règles d'application de la carte européenne du handicap ?",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024L2841"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-45",
+      "titre": "Transparence des salaires : le Sénat a-t-il voté",
+      "date": "2027-01-15",
+      "estimee": false,
+      "pourquoi": "projet de loi en procédure accélérée, déposé le 10/09/2026",
+      "quoi": "Où en est le projet de loi n° 944 sur la transparence des salaires ?",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-944.html"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-46",
+      "titre": "En discussion : titres-restaurant, le vote final a-t-il eu lieu ?",
+      "date": "2026-12-16",
+      "estimee": false,
+      "pourquoi": "Sujet en discussion, consigne 866",
+      "quoi": "Sénat le 14/12 et Assemblée le 15/12 : loi adoptée ou non ; mettre la carte à jour",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.senat.fr/leg/ppl26-247.html"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-47",
+      "titre": "En discussion : sujets du budget 2027 après le vote final",
+      "date": "2026-12-19",
+      "estimee": false,
+      "pourquoi": "Sujets en discussion, consigne 866",
+      "quoi": "CPF, prime d'activité et APL, CSG, emploi, familles, familles étrangères, retraités, titres de séjour : adopté, ou abandonné avec la raison",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.franceinfo.fr/economie/budget/quel-est-le-calendrier-budgetaire-avec-de-nouvelles-motions-de-censure-debattues-la-semaine-prochaine_8324955.html"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-48",
+      "titre": "En discussion : tarifs des péages 2027",
+      "date": "2027-01-15",
+      "estimee": false,
+      "pourquoi": "Sujet en discussion, consigne 866",
+      "quoi": "Tarifs autorisés au 1er février 2027 par l'État",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.europe1.fr/economie/jusqua-618-daugmentation-le-tarif-des-peages-risque-dexploser-pour-les-automobilistes-en-2027-1256822"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-49",
+      "titre": "En discussion : travail par les plateformes, un texte français ?",
+      "date": "2027-03-15",
+      "estimee": false,
+      "pourquoi": "Sujet en discussion, consigne 866",
+      "quoi": "La France a-t-elle présenté un texte pour appliquer la règle européenne ?",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.vie-publique.fr/en-bref/305237-plateformes-numeriques-quelle-transposition-de-la-directive-de-2024"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-50",
+      "titre": "Santé : taux exacts de remboursement pour 2027",
+      "date": "2026-12-28",
+      "estimee": false,
+      "pourquoi": "Les décrets ne donnent qu'une fourchette.",
+      "quoi": "La décision qui fixe les nouveaux taux (dentaire, matériel, transports, médicaments) : reporter les taux exacts dans la fiche des baisses de 2027.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.ameli.fr/assure/remboursements"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-51",
+      "titre": "Budget de la Sécu 2027 : forfait sans nuit et taxe sur les mutuelles",
+      "date": "2026-12-19",
+      "estimee": false,
+      "pourquoi": "Le vote n'est pas terminé.",
+      "quoi": "Ces deux mesures sont-elles adoptées, abandonnées ou encore en débat ? Mettre à jour les cartes « En discussion ».",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3488-n1_rapport-fond"
         }
       ],
       "faite": null,

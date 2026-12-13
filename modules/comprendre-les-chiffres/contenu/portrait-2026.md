@@ -3,7 +3,7 @@ type: portrait
 annee: 2026
 publie_le: 2026-09
 prochaine_maj: été 2027
-verifie_le: 2026-09
+verifie_le: 2026-12-13
 territoire: national
 sources:
   - "INSEE | Comparateur de territoire, Dordogne (24) | https://www.insee.fr/fr/statistiques/1405599?geo=DEP-24 | 2026-09"
@@ -57,7 +57,7 @@ personne.
 
 ## De quoi vit le territoire
 
-- Nombre total d'emplois : environ **153 200 en Dordogne** (dont environ 79 % de postes salariés, soit près de 126 000), environ **147 700 en Haute-Vienne** (dont 85,5 % de salariés), en 2022-2023. Source : INSEE, comparateur de territoire | https://www.insee.fr/fr/statistiques/1405599
+- Nombre total d'emplois : environ **153 200 en Dordogne** (dont environ 79 % de postes salariés, soit près de 121 000), environ **147 700 en Haute-Vienne** (dont 85,5 % de salariés), en 2023. Source : INSEE, comparateur de territoire | https://www.insee.fr/fr/statistiques/1405599
 - Tissu d'entreprises, Dordogne (24) : réparti surtout en **petites structures**, environ **73,5 % des établissements emploient moins de 10 salariés**. Source : INSEE, comparateur de territoire | https://www.insee.fr/fr/statistiques/1405599
 - Répartition des établissements par secteur, Dordogne (24) : commerce, transports et services divers **environ 57,7 %** ; construction **environ 12,0 %** ; administration, enseignement, santé et action sociale **environ 14,3 %** ; agriculture **environ 8,7 %** ; industrie **environ 7,3 %** (fin 2024). Source : INSEE, comparateur de territoire | https://www.insee.fr/fr/statistiques/1405599
 - Répartition des établissements par secteur, Haute-Vienne (87) : commerce, transports et services divers **environ 60,6 %** ; administration, enseignement, santé et action sociale **environ 15,0 %** ; construction **environ 10,2 %** ; industrie **environ 7,9 %** ; agriculture **environ 6,2 %** (fin 2024). Source : INSEE, comparateur de territoire | https://www.insee.fr/fr/statistiques/1405599

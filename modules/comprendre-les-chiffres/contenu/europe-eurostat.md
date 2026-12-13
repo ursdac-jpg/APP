@@ -1,9 +1,9 @@
 ---
-verifie_le: 2026-11-06
+verifie_le: 2026-12-13
 sources:
-  - "eurostat-salaire-minimum | Eurostat, Salaires minimaux mensuels (earn_mw_cur), second semestre 2026, en euros | https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table | 2026-11-06"
-  - "eurostat-remuneration-nette | Eurostat, Rémunération nette annuelle d'une personne seule sans enfant gagnant le salaire moyen (earn_nt_net), 2025, en euros | https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table | 2026-11-06"
-  - "eurostat-niveau-des-prix | Eurostat, Niveau des prix de la consommation finale des ménages (prc_ppp_ind), 2024, Union européenne = 100 | https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table | 2026-11-06"
+  - "eurostat-salaire-minimum | Eurostat, Salaires minimaux mensuels (earn_mw_cur), second semestre 2026, en euros | https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table | 2026-12-13"
+  - "eurostat-remuneration-nette | Eurostat, Rémunération nette annuelle d'une personne seule sans enfant gagnant le salaire moyen (earn_nt_net), 2025, en euros | https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table | 2026-12-13"
+  - "eurostat-niveau-des-prix | Eurostat, Niveau des prix de la consommation finale des ménages (prc_ppp_ind), 2024, Union européenne = 100 | https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table | 2026-12-13"
   - "eurostat-inflation | Eurostat, Indice des prix à la consommation harmonisé, taux de variation sur un an (prc_hicp_minr), octobre 2026 | https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table | 2026-12-10"
 ---
 
@@ -169,7 +169,7 @@ sources: eurostat-salaire-minimum, eurostat-remuneration-nette, eurostat-niveau-
 
 ## Slovénie
 salaire_minimum_mensuel: 1 482 €
-remuneration_nette_annuelle: 24 276 €
+remuneration_nette_annuelle: 24 279 €
 niveau_des_prix: 91,0
 inflation_annuelle: 3,8 %
 sources: eurostat-salaire-minimum, eurostat-remuneration-nette, eurostat-niveau-des-prix, eurostat-inflation

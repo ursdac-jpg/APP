@@ -76,10 +76,10 @@ test('appuis annuels : une phrase réécrite dont le début a changé devient «
 });
 
 test('appuis annuels : Europe, le taux français qui passe sous la moyenne européenne donne une alerte FORTE sur la Lecture', () => {
-  const faux = remplacer(UE, '- France : **8,5 %** (septembre 2026)', '- France : **5,9 %** (septembre 2026)');
+  const faux = remplacer(UE, '- France : **8,3 %** (octobre 2026)', '- France : **5,9 %** (octobre 2026)');
   const a = alertesDe(controler(faux, A_UE), 'Le taux de chômage français');
   assert.ok(a.some((x) => x.niveau === 'forte' && /Le sens change/.test(x.message)), JSON.stringify(a));
-  assert.ok(a.some((x) => x.niveau === 'legere' && /8,5/.test(x.message) && /5,9/.test(x.message)), JSON.stringify(a));
+  assert.ok(a.some((x) => x.niveau === 'legere' && /8,3/.test(x.message) && /5,9/.test(x.message)), JSON.stringify(a));
 });
 
 test('appuis annuels : « J\'ai relu » aligne la DÉCLARATION (chiffre et sens) du seul texte choisi, jamais le document', () => {

@@ -143,10 +143,10 @@ test('un site qui bloque laisse la tâche ouverte, et seule une tâche réelleme
     let sortie = lancer('marquer');
     assert.match(sortie, /reseau/);
     assert.match(sortie, /Reste ouvert : lexique \(un site à ouvrir vous-même\)/);
-    assert.match(sortie, /Reste ouvert : chiffres \(des propositions à valider d'abord\)/);
+    assert.match(sortie, /Vos validations restent attendues pour : chiffres/);
     assert.equal(passages().reseau, '2026-12-14');
     assert.equal(passages().lexique, undefined);
-    assert.equal(passages().chiffres, undefined);
+    assert.equal(passages().chiffres, '2026-12-14', 'vérifié = daté, même avec une proposition en attente (consigne 879)');
     assert.ok(JSON.parse(fs.readFileSync(path.join(racine, 'outils', 'taches_programmees.json'), 'utf8')).taches[0].faite);
     sortie = lancer('marquer', '--valide');
     assert.equal(passages().chiffres, '2026-12-14');
@@ -231,4 +231,10 @@ test('jamais deux fiches pour la même information : la fiche ressemblante et la
     assert.deepEqual(importees, ['budget-neuve', 'budget-attente', 'budget-libre']);
     assert.equal(fs.existsSync(path.join(dossier, 'fiches-rayon-budget.md')), false);
   } finally { fs.rmSync(racine, { recursive: true, force: true }); }
+});
+
+test('une tâche programmée sans aucune source n\'exige pas de page à citer', () => {
+  const T = require('../outils/veilleTournee.js');
+  assert.equal(T.pageRequise({ passage: 'A', id: 'A.tache-recette', sansSource: true }), false);
+  assert.equal(T.pageRequise({ passage: 'A', id: 'A.tache-publication' }), true);
 });

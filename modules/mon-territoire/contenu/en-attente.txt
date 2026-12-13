@@ -3,13 +3,7 @@
 # Écrit par l'outil de veille (module « Qui fait quoi »). Au bout de 90 jours sans nouvel avis, l'outil demande : garder en attente ou retirer la fiche. Rien ne s'efface tout seul.
 employeurs | gauquie-paysage | autre | 2026-11-08 | 2026-11-08
 employeurs | protection-securite-privee | autre | 2026-12-13 | 2026-12-13
-employeurs | les-briconautes-dordogne | panne | 2026-12-13 | 2026-12-13
-employeurs | fromarsac | autre | 2026-12-13 | 2026-12-13
 employeurs | bergerac-tp | securite | 2026-12-13 | 2026-12-13
-employeurs | socra-marsac-sur-l-isle | panne | 2026-12-13 | 2026-12-13
 employeurs | cvga-gour-arche | panne | 2026-12-13 | 2026-12-13
-employeurs | mon-spa-limoges | panne | 2026-12-13 | 2026-12-13
-employeurs | profil-interim-perigueux-perigueux-24 | securite | 2026-12-13 | 2026-12-13
 employeurs | centre-hospitalier-saint-yrieix | securite | 2026-12-13 | 2026-12-13
 lieux | club-dordogne-entrepreneurs-24 | securite | 2026-12-13 | 2026-12-13
-lieux | initiative-haute-vienne-87 | panne | 2026-12-13 | 2026-12-13

@@ -1,18 +1,18 @@
 ---
-verifie_le: 2026-11-06
+verifie_le: 2026-12-13
 sources:
-  - "eurostat-croissance | Eurostat, Taux de croissance du PIB réel en volume (tec00115), 2025, variation sur un an | https://ec.europa.eu/eurostat/databrowser/view/tec00115/default/table | 2026-11-06"
-  - "eurostat-revenu-menages | Eurostat, Revenu disponible brut ajusté des ménages par habitant en standards de pouvoir d'achat (tec00113), 2025 | https://ec.europa.eu/eurostat/databrowser/view/tec00113/default/table | 2026-11-06"
-  - "eurostat-evolution-emploi | Eurostat, Emploi total, variation sur un an (nama_10_pe), 2025 | https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table | 2026-11-06"
-  - "eurostat-taux-emploi | Eurostat, Taux d'emploi des 20 à 64 ans (tesem010), 2025 | https://ec.europa.eu/eurostat/databrowser/view/tesem010/default/table | 2026-11-06"
-  - "eurostat-evolution-salaire-minimum | Eurostat, Salaires minimaux mensuels en monnaie nationale (earn_mw_cur), évolution du 2e semestre 2025 au 2e semestre 2026 | https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table | 2026-11-06"
-  - "eurostat-evolution-remuneration | Eurostat, Rémunération nette annuelle d'une personne seule sans enfant gagnant le salaire moyen, monnaie nationale (earn_nt_net), évolution de 2024 à 2025 | https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table | 2026-11-06"
-  - "eurostat-creations | Eurostat, Démographie des entreprises (bd_size), 2024 : créations d'entreprises divisées par le nombre d'entreprises actives | https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table | 2026-11-06"
-  - "eurostat-cessations | Eurostat, Démographie des entreprises (bd_size), 2024 : cessations d'activité divisées par le nombre d'entreprises actives (chiffres provisoires) | https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table | 2026-11-06"
-  - "eurostat-faillites | Eurostat, Déclarations de faillite d'entreprises (sts_rb_q), 2e trimestre 2026 : variation par rapport au même trimestre un an plus tôt | https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table | 2026-11-06"
-  - "eurostat-depenses-alimentation | Eurostat, Dépenses des ménages (prc_ppp_ind_1), 2025 : produits alimentaires et boissons sans alcool, part de la dépense de consommation des ménages | https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table | 2026-11-06"
-  - "eurostat-depenses-logement | Eurostat, Dépenses des ménages (prc_ppp_ind_1), 2025 : logement, eau, électricité, gaz et autres combustibles, part de la dépense de consommation des ménages | https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table | 2026-11-06"
-  - "eurostat-depenses-energie | Eurostat, Dépenses des ménages (nama_10_co3_p3), 2022 : électricité, gaz et autres combustibles, part de la dépense de consommation des ménages | https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table | 2026-11-06"
+  - "eurostat-croissance | Eurostat, Taux de croissance du PIB réel en volume (tec00115), 2025, variation sur un an | https://ec.europa.eu/eurostat/databrowser/view/tec00115/default/table | 2026-12-13"
+  - "eurostat-revenu-menages | Eurostat, Revenu disponible brut ajusté des ménages par habitant en standards de pouvoir d'achat (tec00113), 2025 | https://ec.europa.eu/eurostat/databrowser/view/tec00113/default/table | 2026-12-13"
+  - "eurostat-evolution-emploi | Eurostat, Emploi total, variation sur un an (nama_10_pe), 2025 | https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table | 2026-12-13"
+  - "eurostat-taux-emploi | Eurostat, Taux d'emploi des 20 à 64 ans (tesem010), 2025 | https://ec.europa.eu/eurostat/databrowser/view/tesem010/default/table | 2026-12-13"
+  - "eurostat-evolution-salaire-minimum | Eurostat, Salaires minimaux mensuels en monnaie nationale (earn_mw_cur), évolution du 2e semestre 2025 au 2e semestre 2026 | https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table | 2026-12-13"
+  - "eurostat-evolution-remuneration | Eurostat, Rémunération nette annuelle d'une personne seule sans enfant gagnant le salaire moyen, monnaie nationale (earn_nt_net), évolution de 2024 à 2025 | https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table | 2026-12-13"
+  - "eurostat-creations | Eurostat, Démographie des entreprises (bd_size), 2024 : créations d'entreprises divisées par le nombre d'entreprises actives | https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table | 2026-12-13"
+  - "eurostat-cessations | Eurostat, Démographie des entreprises (bd_size), 2024 : cessations d'activité divisées par le nombre d'entreprises actives (chiffres provisoires) | https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table | 2026-12-13"
+  - "eurostat-faillites | Eurostat, Déclarations de faillite d'entreprises (sts_rb_q), 2e trimestre 2026 : variation par rapport au même trimestre un an plus tôt | https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table | 2026-12-13"
+  - "eurostat-depenses-alimentation | Eurostat, Dépenses des ménages (prc_ppp_ind_1), 2025 : produits alimentaires et boissons sans alcool, part de la dépense de consommation des ménages | https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table | 2026-12-13"
+  - "eurostat-depenses-logement | Eurostat, Dépenses des ménages (prc_ppp_ind_1), 2025 : logement, eau, électricité, gaz et autres combustibles, part de la dépense de consommation des ménages | https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table | 2026-12-13"
+  - "eurostat-depenses-energie | Eurostat, Dépenses des ménages (nama_10_co3_p3), 2022 : électricité, gaz et autres combustibles, part de la dépense de consommation des ménages | https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table | 2026-12-13"
 periodes:
   - "eurostat-croissance | 2025"
   - "eurostat-revenu-menages | 2025"
@@ -39,7 +39,7 @@ evolution_salaire_minimum: 5,8 %
 evolution_remuneration_nette: 0,8 %
 taux_creation_entreprises: 8,0 %
 taux_cessation_entreprises: 5,7 %
-evolution_faillites: 1,1 %
+evolution_faillites: 1,2 %
 part_depenses_alimentation: 10,5 %
 part_depenses_logement: 23,0 %
 part_depenses_energie: 7,6 %
@@ -171,7 +171,7 @@ evolution_salaire_minimum: 3,6 %
 evolution_remuneration_nette: 1,8 %
 taux_creation_entreprises: 14,2 %
 taux_cessation_entreprises: 11,0 %
-evolution_faillites: 4,4 %
+evolution_faillites: 5,0 %
 part_depenses_alimentation: 12,3 %
 part_depenses_logement: 28,9 %
 part_depenses_energie: 4,5 %
@@ -285,12 +285,12 @@ sources: eurostat-croissance, eurostat-revenu-menages, eurostat-evolution-emploi
 croissance_pib: 4,7 %
 revenu_menages_spa: 29 050
 evolution_emploi: 3,9 %
-taux_emploi: 83,6 %
+taux_emploi: 83,9 %
 evolution_salaire_minimum: 3,4 %
 evolution_remuneration_nette: 2,0 %
 taux_creation_entreprises: 14,4 %
 taux_cessation_entreprises: 4,4 %
-evolution_faillites: -80,0 %
+evolution_faillites: -60,0 %
 part_depenses_alimentation: 13,6 %
 part_depenses_logement: 18,1 %
 part_depenses_energie: 2,2 %
@@ -305,7 +305,7 @@ evolution_salaire_minimum: 4,1 %
 evolution_remuneration_nette: 5,0 %
 taux_creation_entreprises: 8,2 %
 taux_cessation_entreprises: 6,5 %
-evolution_faillites: -12,0 %
+evolution_faillites: -11,9 %
 part_depenses_alimentation: 11,3 %
 part_depenses_logement: 23,0 %
 part_depenses_energie: 3,2 %
@@ -319,7 +319,7 @@ taux_emploi: 77,6 %
 evolution_remuneration_nette: 2,9 %
 taux_creation_entreprises: 6,3 %
 taux_cessation_entreprises: 5,3 %
-evolution_faillites: -3,0 %
+evolution_faillites: -3,1 %
 part_depenses_alimentation: 10,5 %
 part_depenses_logement: 23,8 %
 part_depenses_energie: 4,7 %
@@ -328,7 +328,7 @@ sources: eurostat-croissance, eurostat-revenu-menages, eurostat-evolution-emploi
 ## Pologne
 croissance_pib: 3,8 %
 revenu_menages_spa: 25 872
-evolution_emploi: 0,1 %
+evolution_emploi: 0,2 %
 taux_emploi: 78,8 %
 evolution_salaire_minimum: 3,0 %
 evolution_remuneration_nette: 8,4 %
@@ -415,7 +415,7 @@ part_depenses_energie: 5,7 %
 sources: eurostat-croissance, eurostat-revenu-menages, eurostat-evolution-emploi, eurostat-taux-emploi, eurostat-evolution-remuneration, eurostat-creations, eurostat-cessations, eurostat-faillites, eurostat-depenses-alimentation, eurostat-depenses-logement, eurostat-depenses-energie
 
 ## Suède
-croissance_pib: 1,4 %
+croissance_pib: 1,6 %
 revenu_menages_spa: 30 123
 evolution_emploi: -0,1 %
 taux_emploi: 81,8 %

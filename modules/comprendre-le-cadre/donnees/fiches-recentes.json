@@ -1,10 +1,45 @@
 [
  {
+  "id": "accompagnement-argent-europeen-fse",
+  "rayon": "accompagnement",
+  "titre": "L'argent européen pour l'insertion : le Fonds social européen",
+  "date": "2026-12-13",
+  "ajoutee": "2026-12-13"
+ },
+ {
+  "id": "accompagnement-clause-sociale-plie",
+  "rayon": "accompagnement",
+  "titre": "La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi",
+  "date": "2026-12-13",
+  "ajoutee": ""
+ },
+ {
+  "id": "accompagnement-financement-des-dispositifs",
+  "rayon": "accompagnement",
+  "titre": "Qui paie l'aide au retour à l'emploi, et qui décide ?",
+  "date": "2026-12-13",
+  "ajoutee": "2026-12-13"
+ },
+ {
   "id": "budget-prime-de-noel",
   "rayon": "budget",
   "titre": "La prime de Noël : une aide versée en décembre à certains allocataires",
   "date": "2026-12-13",
   "ajoutee": "2026-11-15"
+ },
+ {
+  "id": "former-demission-reconversion",
+  "rayon": "former",
+  "titre": "Démissionner pour se reconvertir et garder le chômage : le dispositif démission-reconversion",
+  "date": "2026-12-13",
+  "ajoutee": ""
+ },
+ {
+  "id": "former-points-de-penibilite-c2p",
+  "rayon": "former",
+  "titre": "Points de pénibilité (C2P) : les utiliser pour se former ou changer de métier",
+  "date": "2026-12-13",
+  "ajoutee": "2026-12-13"
  },
  {
   "id": "logement-cheque-energie-et-factures-impayees",
@@ -14,17 +49,24 @@
   "ajoutee": ""
  },
  {
+  "id": "sante-franchises-participation-forfait-hospitalier",
+  "rayon": "sante",
+  "titre": "Soins : les petites sommes qui restent à votre charge",
+  "date": "2026-12-13",
+  "ajoutee": "2026-12-13"
+ },
+ {
+  "id": "sante-remboursements-en-baisse-2027",
+  "rayon": "sante",
+  "titre": "Soins : ce que l'Assurance maladie rembourse moins à partir de 2027",
+  "date": "2026-12-13",
+  "ajoutee": "2026-12-10"
+ },
+ {
   "id": "garde-pension-impayee-asf",
   "rayon": "parents-separes",
   "titre": "Une pension alimentaire non versée : l'allocation de soutien familial (ASF)",
   "date": "2026-12-12",
-  "ajoutee": ""
- },
- {
-  "id": "accompagnement-clause-sociale-plie",
-  "rayon": "accompagnement",
-  "titre": "La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi",
-  "date": "2026-12-11",
   "ajoutee": ""
  },
  {
@@ -75,13 +117,6 @@
   "titre": "Les aides financières quand on est jeune",
   "date": "2026-12-10",
   "ajoutee": ""
- },
- {
-  "id": "sante-remboursements-en-baisse-2027",
-  "rayon": "sante",
-  "titre": "Soins : ce que l'Assurance maladie rembourse moins à partir de 2027",
-  "date": "2026-12-10",
-  "ajoutee": "2026-12-10"
  },
  {
   "id": "budget-rsa-prime-activite-reprise-emploi",
@@ -411,13 +446,6 @@
   "titre": "Crédit à la consommation : ce qui change à partir du 20 novembre 2026",
   "date": "2026-11-18",
   "ajoutee": "2026-11-18"
- },
- {
-  "id": "former-demission-reconversion",
-  "rayon": "former",
-  "titre": "Démissionner pour se reconvertir et garder le chômage : le dispositif démission-reconversion",
-  "date": "2026-11-18",
-  "ajoutee": ""
  },
  {
   "id": "former-se-former-avant-l-embauche",

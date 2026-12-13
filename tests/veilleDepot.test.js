@@ -610,3 +610,26 @@ test('chiffres : le portrait (age-insee) se lit avec ses périodes, et une péri
     assert.ok(!depot.lireChiffres('age-inconnu.md').ok);
   } finally { nettoyer(d); }
 });
+
+test('le bouton « Je valide » ne fait rien perdre aux chiffres, et la ligne « Nouveautés » ne s\'ajoute qu\'une fois par jour', () => {
+  const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+  const r = fs.mkdtempSync(path.join(os.tmpdir(), 'perte-'));
+  const dossier = path.join(r, 'modules', 'comprendre-les-chiffres', 'contenu');
+  fs.mkdirSync(dossier, { recursive: true }); fs.mkdirSync(path.join(r, 'data')); fs.mkdirSync(path.join(r, 'docs'));
+  fs.writeFileSync(path.join(dossier, '2026-06.md'), '# T\n## Chômage\n- 1\n## Synthèse courte\n- x\n');
+  const { perteDe } = require('../outils/veilleDepot.js');
+  const essai = (texte) => perteDe(r, { type: 'chiffres', nom: '2026-09.md', chemin: 'modules/comprendre-les-chiffres/contenu/2026-09.md', texte: texte });
+  assert.match(essai('## Chômage\n- 2\n'), /Synthèse courte/);
+  assert.match(essai('## Chômage\n- [à vérifier]\n## Synthèse courte\n- y\n'), /à vérifier/);
+  assert.strictEqual(essai('## Chômage\n- 2\n## Synthèse courte\n- y\n'), '');
+  fs.writeFileSync(path.join(r, 'data', 'nouveautes.js'), 'var NOUVEAUTES = [\n  { date: \'2026-01-01\', titre: \'a\' },\n];\n');
+  fs.writeFileSync(path.join(r, 'docs', 'JOURNAL_DES_CHANGEMENTS.md'), '# J\n\n- 2026-01-01 : a\n');
+  const v = (t) => validerFichier(r, { type: t, nom: 'x', texte: 'L\'aide a changé.' }, []);
+  const n = v('nouveaute'); fs.writeFileSync(path.join(r, n.chemin), n.texte);
+  const n2 = v('nouveaute');
+  assert.strictEqual(n2.texte.match(/Informations mises à jour/g).length, 1);
+  assert.match(n2.texte, /2026-01-01/);
+  new Function(n2.texte)();
+  assert.match(v('journal-nouveaute').texte, /L'aide a changé\. \(passé dans les Nouveautés\)\n- 2026-01-01/);
+  fs.rmSync(r, { recursive: true, force: true });
+});

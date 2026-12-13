@@ -21,3 +21,6 @@ scripts/rendu/sorties_rectangles/
 
 # Relevés écrits à chaque essai des parcours (npm run parcours, telephone:parcours), relus dans la demi-heure : jamais des références
 scripts/parcours/protocole/sorties/
+
+# Complements d information deposes dans la fenetre « Lire et valider » (poste de Denis) : jamais envoyes sur GitHub
+outils/complements/

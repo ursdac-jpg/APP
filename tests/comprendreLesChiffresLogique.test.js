@@ -509,7 +509,7 @@ test("Europe, économie (Eurostat) : 27 pays, France lue, sens des évolutions, 
   assert.match(tout, /\+3,6 %/);
   assert.match(tout, /en 2022, en France/);
   assert.match(tout, /Eurostat ne publie pas ce chiffre pour : Bulgarie/);
-  assert.match(tout, /relevé le 6 novembre 2026/);
+  assert.match(tout, /relevé le 13 décembre 2026/);
   assert.ok(!/20\d\d-\d\d-\d\d/.test(tout), 'aucune date à l’anglo-saxonne');
   assert.ok(!/[–—]/.test(tout));
   const sans = _comprendreLesChiffresParserFiches(fs.readFileSync(path.join(CONTENU, 'europe-economie-eurostat.md'), 'utf8').replace(/\r\n/g, '\n').replace(/^## France\n[\s\S]*?\n\n/m, ''));

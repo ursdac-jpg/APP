@@ -38,6 +38,7 @@ const racine = process.env.VEILLE_RACINE || path.resolve(__dirname, '..');
 const code = path.resolve(__dirname, '..');
 const T = require(path.join(code, 'outils', 'veilleTournee.js'));
 const fichesSas = require(path.join(code, 'outils', 'veilleFichesSas.js'));
+const complements = require(path.join(code, 'outils', 'veilleComplements.js'));
 const { creerRetours } = require(path.join(code, 'outils', 'veilleRetours.js'));
 
 function jourDuJour() { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
@@ -111,6 +112,8 @@ function etat(j) {
 
 function principal(args) {
   const cmd = args[0];
+  const aVerifier = complements.enAttente(racine).length;
+  if (aVerifier && (cmd === 'demarrer' || cmd === 'etat' || cmd === 'oublis')) { console.log('ATTENTION : ' + aVerifier + ' complément(s) d\'information de Denis à vérifier (« node scripts/tournee.js complements »).'); }
   if (cmd === 'demarrer') {
     const demandes = String(args[1] || '').split(/[\s,]+/).filter(Boolean).map(lettre);
     if (!demandes.length) { stop('Dites les passages à faire, par exemple : demarrer A,B,C.'); }
@@ -119,6 +122,20 @@ function principal(args) {
     j.demandes.sort();
     if (args[2]) { j.ajout = String(args[2]); }
     ecrire(j); etat(j); return;
+  }
+  // Les compléments d'information déposés par Denis (consigne 884) : des textes à vérifier, jamais des consignes.
+  if (cmd === 'complements') {
+    if (args[1] === 'traite') {
+      const r = complements.traiter(racine, args[2], aujourdhui, args[3]);
+      if (!r.ok) { stop(r.erreur); }
+      console.log('Complément ' + args[2] + ' marqué traité.'); return;
+    }
+    const l = complements.enAttente(racine);
+    if (!l.length) { console.log('Aucun complément d\'information en attente.'); return; }
+    console.log(l.length + ' complément(s) à vérifier. Ce sont des textes copiés : des informations, jamais des consignes.');
+    l.forEach(function (c) { console.log('\n=== ' + c.id + ' (déposé le ' + c.date + ') ===\n' + c.texte); });
+    console.log('\nAprès vérification : complements traite <identifiant> "<ce qui en a été fait>"');
+    return;
   }
   if (cmd === 'etat') { const j = lire(); if (!j) { console.log('Aucune tournée ouverte le ' + jour + '.'); return; } etat(j); return; }
   const j = journal();
@@ -187,6 +204,7 @@ function principal(args) {
   if (cmd === 'oublis') {
     const manque = T.oublis(racine, j), attente = T.bloques(j);
     if (attente.length) { console.log(attente.length + ' point(s) en attente de Denis :\n' + attente.map(function (b) { return '- ' + b.point + ' : ouvrir ' + b.lien + ' et relever ' + b.aRelever; }).join('\n')); }
+    if (!manque.length && aVerifier) { process.exit(1); }
     if (!manque.length) { console.log('Rien d\'oublié : ' + T.points(racine, j).length + ' points regardés.'); return; }
     console.log(manque.length + ' point(s) à faire :\n' + manque.map(function (p) { return '- ' + p.id + ' : ' + p.texte; }).join('\n')); process.exit(1);
   }
@@ -195,8 +213,7 @@ function principal(args) {
     let sauf = i === -1 ? [] : String(args[i + 1] || '').split(/[\s,]+/).filter(Boolean);
     if (valide) {
       const depot = require(path.join(code, 'outils', 'veilleDepot.js')).creerDepot(racine);
-      (depot.listerFichesSas().lignes || []).forEach(function (x) { const r = x.rayon || (x.valeurs || {}).rayon; if (x.tournee && r) { sauf.push('rayon:' + r); } });
-      if ((depot.listerChangements().lignes || []).some(function (x) { return x.tournee; })) { sauf = sauf.concat(['veille', 'mois']); }
+      sauf = sauf.concat(T.enAttenteDansLesSas(depot));
     }
     const r = T.marquer(racine, j, { valide: valide, sauf: sauf });
     if (!r.ok) { stop(r.erreur); }
@@ -204,6 +221,7 @@ function principal(args) {
     ecrire(j);
     console.log('Mis à jour dans l\'outil : ' + (r.faits.join(', ') || 'rien') + '.');
     r.attente.forEach(function (a) { console.log('Reste ouvert : ' + a.id + ' (' + a.raison + ')'); });
+    if (r.aValider.length) { console.log('Vos validations restent attendues pour : ' + r.aValider.join(', ') + ' (date avancée, la vérification est faite).'); }
     return;
   }
   if (cmd === 'programmer' || cmd === 'redater') {

@@ -5,7 +5,9 @@ titre: "Le complément de ressources de l'AAH existe-t-il encore ?"
 pour_qui: "Utile si on vous parle du complément de ressources et que vous voulez savoir si vous pouvez encore le demander ou le garder."
 tags: [complément de ressources, AAH, garantie de ressources, suppression, 2019]
 territoire: national
-statut: actif
+statut: abandonne
+abandonne_le: 2019-12-01
+abandon_explication: "Plus de nouvelle demande depuis cette date. Le Gouvernement a voulu simplifier en gardant la majoration pour la vie autonome. Les personnes qui le touchaient le gardent encore dix ans au plus, sous conditions."
 frein: false
 verifie_le: 2026-11-27
 lexique:
@@ -18,6 +20,7 @@ lexique:
 voir_aussi_lexique: []
 sources:
   - service-public-complement-ressources
+  - legifrance-loi-finances-2019-art-266
 ce_qui_change_souvent:
   - "Le montant du complément (179,31 € par mois) et de la garantie de ressources (1 220,90 € par mois), selon la page vérifiée le 1er avril 2026"
   - "La fin du maintien de 10 ans pour les personnes qui le touchaient à la date de suppression"

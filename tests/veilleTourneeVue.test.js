@@ -86,8 +86,27 @@ test('une seule source (consigne 845) : ce qui attend vient des sas, la tournée
 });
 
 test('une seule source : ce qui doit être complété dans son sas ne part pas avec « je valide »', () => {
-  const u = V.unir(null, { mots: [{ k: 'i1', brouillon: { titre: 'Un', corps: 'x' } }, { k: 'i2', brouillon: { titre: 'Deux', corps: 'y' } }], ecrans: [{ id: 'chiffres', titre: 'Chiffres proposés', texte: 't' }], blocages: { 'mots:i2': ['à compléter'] } });
+  const u = V.unir(null, { mots: [{ k: 'i1', brouillon: { titre: 'Un', corps: 'x' } }, { k: 'i2', brouillon: { titre: 'Deux', corps: 'y' } }], ecrans: [{ id: 'lexique', titre: 'Mots proposés', texte: 't' }, { id: 'chiffres', titre: 'Chiffres proposés', texte: 't', brut: 't' }], blocages: { 'mots:i2': ['à compléter'] } });
   const p = V.preparer(u, {}, '2026-12-13');
-  assert.deepEqual(p.publies.map((x) => x.titre), ['Un']);
-  assert.equal(p.rubriques.reduce((n, r) => n + r.items.length, 0), 3);
+  assert.deepEqual(p.publies.map((x) => x.titre).sort(), ['Chiffres proposés', 'Un']);
+  assert.equal(p.rubriques.reduce((n, r) => n + r.items.length, 0), 4);
+});
+
+test('une proposition d’écran se lit en entier sur place, et une note déjà rangée n’attend plus', () => {
+  const brut = '[CONFRONTER periode: 4e trimestre 2026]\nsignal: Des postes en moins en 2027.\nd_ou: des fédérations\nstatut: CONFIRME\npreuve: https://www.senat.fr/x | sans date | extrait\n[/CONFRONTER]\n';
+  const V = require('../outils/veilleTourneeVue.js');
+  const e = V.ecransDe([{ id: 'reseau', type: 'ecran', texte: brut }, { id: 'ue', type: 'ecran', texte: 'x', range: true }, { id: 'balayage', type: 'changements' }]);
+  assert.equal(e.length, 1);
+  assert.match(e[0].texte, /Ce qui se dit : Des postes en moins en 2027\./);
+  assert.match(e[0].texte, /Page lue : https:\/\/www\.senat\.fr\/x$/m);
+  assert.doesNotMatch(e[0].texte, /CONFRONTER/);
+  assert.equal(e[0].brut, brut);
+});
+
+test('la phrase de « Nouveautés » ne parle que de ce que les personnes voient', () => {
+  const V = require('../outils/veilleTourneeVue.js');
+  assert.equal(V.phraseNouveautes([{ rubrique: 'qui' }, { rubrique: 'chiffres', ecran: 'reseau' }]), '');
+  assert.equal(V.phraseNouveautes([{ rubrique: 'fiches', nouveaute: 'La prime est confirmée.' }, { rubrique: 'mots' }]), 'La prime est confirmée.');
+  assert.equal(V.phraseNouveautes([{ rubrique: 'chiffres', ecran: 'ue' }, { rubrique: 'fiches' }]), 'Une mise à jour vient d’arriver : des chiffres, des fiches.');
+  assert.equal(V.phraseNouveautes([{ rubrique: 'fiches', titre: 'A' }, { rubrique: 'changements', titre: 'B' }, { rubrique: 'fiches', titre: 'C' }, { rubrique: 'fiches', titre: 'D' }]), 'À lire dans « Comprendre le cadre » : « A », « B », « C » et 1 autre.');
 });

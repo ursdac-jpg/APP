@@ -141,6 +141,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "L'aide juridictionnelle : faire payer l'avocat et la procédure par l'État"
     }
   ],
+  "aide-permis-b-france-travail": [
+    {
+      "ficheId": "mobilite-aide-permis-france-travail-arretee",
+      "rayon": "mobilite",
+      "titre": "Abandonné : Aide de France Travail au permis de conduire"
+    }
+  ],
   "aides-au-logement": [
     {
       "ficheId": "logement-aides-au-logement-caf",
@@ -565,6 +572,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "La complémentaire santé (mutuelle) : une obligation pour l'employeur"
     }
   ],
+  "compte-professionnel-de-prevention": [
+    {
+      "ficheId": "former-points-de-penibilite-c2p",
+      "rayon": "former",
+      "titre": "Points de pénibilité (C2P) : les utiliser pour se former ou changer de métier"
+    }
+  ],
   "conge-supplementaire-de-naissance": [
     {
       "ficheId": "garde-conge-supplementaire-de-naissance",
@@ -889,6 +903,11 @@ var LEXIQUE_RENVOIS_CADRE = {
   ],
   "emploi-franc": [
     {
+      "ficheId": "emploi-franc-arrete",
+      "rayon": "emploi",
+      "titre": "Abandonné : Emploi franc"
+    },
+    {
       "ficheId": "emploi-qpv-frr",
       "rayon": "emploi",
       "titre": "QPV et zones rurales fragiles (FRR) : des aides liées au territoire"
@@ -995,6 +1014,18 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "Les aides financières quand on est jeune"
     }
   ],
+  "fonds-social-europeen": [
+    {
+      "ficheId": "accompagnement-argent-europeen-fse",
+      "rayon": "accompagnement",
+      "titre": "L'argent européen pour l'insertion : le Fonds social européen"
+    },
+    {
+      "ficheId": "accompagnement-financement-des-dispositifs",
+      "rayon": "accompagnement",
+      "titre": "Qui paie l'aide au retour à l'emploi, et qui décide ?"
+    }
+  ],
   "foyer-jeunes-travailleurs": [
     {
       "ficheId": "logement-residences-sociales-fjt",
@@ -1014,6 +1045,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "creer-guichet-unique-installation-agricole",
       "rayon": "agriculture",
       "titre": "S'installer en agriculture : le futur guichet unique France Services Agriculture"
+    }
+  ],
+  "france-travail": [
+    {
+      "ficheId": "accompagnement-financement-des-dispositifs",
+      "rayon": "accompagnement",
+      "titre": "Qui paie l'aide au retour à l'emploi, et qui décide ?"
     }
   ],
   "france-travail-justice": [
@@ -1318,6 +1356,11 @@ var LEXIQUE_RENVOIS_CADRE = {
   ],
   "mission-locale": [
     {
+      "ficheId": "accompagnement-financement-des-dispositifs",
+      "rayon": "accompagnement",
+      "titre": "Qui paie l'aide au retour à l'emploi, et qui décide ?"
+    },
+    {
       "ficheId": "armees-service-militaire-volontaire",
       "rayon": "armees",
       "titre": "Le service militaire volontaire : une formation et un premier métier pour les jeunes sans emploi"
@@ -1610,6 +1653,11 @@ var LEXIQUE_RENVOIS_CADRE = {
     }
   ],
   "plie": [
+    {
+      "ficheId": "accompagnement-argent-europeen-fse",
+      "rayon": "accompagnement",
+      "titre": "L'argent européen pour l'insertion : le Fonds social européen"
+    },
     {
       "ficheId": "accompagnement-clause-sociale-plie",
       "rayon": "accompagnement",
@@ -2015,6 +2063,11 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "former-demission-reconversion",
       "rayon": "former",
       "titre": "Démissionner pour se reconvertir et garder le chômage : le dispositif démission-reconversion"
+    },
+    {
+      "ficheId": "former-points-de-penibilite-c2p",
+      "rayon": "former",
+      "titre": "Points de pénibilité (C2P) : les utiliser pour se former ou changer de métier"
     },
     {
       "ficheId": "former-projet-de-transition-professionnelle",

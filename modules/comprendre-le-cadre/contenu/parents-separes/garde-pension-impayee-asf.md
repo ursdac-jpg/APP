@@ -7,7 +7,7 @@ tags: [pension alimentaire, allocation de soutien familial, ASF, parent isolé, 
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-27
+verifie_le: 2026-12-13
 lexique:
   - terme: "allocation de soutien familial (ASF)"
     definition: "Allocation versée par la CAF ou la MSA à la personne qui élève seule un enfant privé de l'aide de l'un de ses parents."
@@ -30,6 +30,7 @@ revisions:
   - "2026-11-03 : relu sur Service Public : allocation de soutien familial (vérifiée le 01/04/2026), pension alimentaire impayée (vérifiée le 30/01/2026) et paiement direct (vérifiée le 18/11/2024) ; le seuil de l'ASF est de 200,78 euros sur la page, qui écrit aussi 201,78 euros dans un intertitre"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-asf (01/04/2026), service-public-paiement-direct (18/11/2024), service-public-pension-impayee (30/01/2026))"
   - "2026-12 : 2026-12-12 : page de l'Aripa « Aide au recouvrement » ouverte (cinq ans d'impayés) et décret n° 2026-1144 du 08/12/2026 lu au Journal officiel (échéancier de 60 mois au plus, en vigueur le 11/12/2026). La page Service Public F815 (01/04/2026) affiche encore deux ans : elle n'est pas suivie sur ce point. (validé en un clic, tournée du 12/12/2026)"
+  - "2026-12 : 2026-12-12 : page de l'Aripa « Aide au recouvrement » ouverte (cinq ans d'impayés) et décret n° 2026-1144 du 08/12/2026 lu au Journal officiel (échéancier de 60 mois au plus, en vigueur le 11/12/2026). La page Service Public F815 (01/04/2026) affiche encore deux ans : elle n'est pas suivie sur ce point."
 phrase_generale: "Quand l'autre parent ne paie pas la pension alimentaire, une aide existe : l'allocation de soutien familial, versée par la CAF ou par la MSA. Les conditions, le montant et les démarches changent régulièrement : confirmez-les auprès de la CAF ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-12-12 : La Caf peut maintenant récupérer jusqu'à cinq ans d'impayés de pension, et l'autre parent peut payer en plusieurs fois."
 collecte: parents-separes.collecte.md

@@ -46,6 +46,7 @@ les 4 questions y figurent, plus 2 ajoutées.
 | `emploi-cesu` | Travailler chez un particulier avec le CESU (ajoutée le 2026-09-11) |
 | `emploi-arret-maladie` | L'arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise (ajoutée le 2026-10-05, à valider par Denis) |
 | `emploi-territoires-zero-chomeur-longue-duree` | Territoires zéro chômeur de longue durée : un CDI près de chez vous quand la recherche d'emploi dure depuis longtemps |
+| `emploi-franc-arrete` | Abandonné : Emploi franc |
 
 ## Section « à qui s'adresser »
 

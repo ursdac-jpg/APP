@@ -137,17 +137,37 @@ function formeVigueur(ev) {
   if (RE_DATE.test(t)) { return 'en vigueur le ' + t; }
   return 'entrée en vigueur prévue le ' + t.replace(/^pr[ée]vu\s+/i, '');
 }
+// Consigne 853 : un projet, une proposition ou un texte pas encore adopté porte toujours « Statut : en discussion » (rubrique à part à l’écran).
+// La tournée écrit ensuite « confirmé le AAAA-MM-JJ » ou « abandonné le AAAA-MM-JJ ».
+function statutDuChangement(v) {
+  const s = String(v.statut || '').trim();
+  if (s) { return nettoyerChamp(s); }
+  return /projet de loi|proposition de loi|pas encore adopté/i.test(String(v.nature || '')) ? 'en discussion' : '';
+}
+// Consigne 866 : un sujet « En discussion » porte sa date de retour, sinon les contrôles refusent toute la publication.
+// La date vient du champ « revoir_le », sinon de la phrase « Nous revérifierons le 19 décembre 2026 » du texte complet, sinon une semaine plus tard.
+const MOIS_EN_LETTRES = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function dateDeRetour(v, date) {
+  const champ = String(v.revoir_le || '').trim();
+  if (RE_DATE.test(champ)) { return champ; }
+  const m = /rev[ée]rifierons le (\d{1,2})(?:er)? ([a-zéû]+) (\d{4})/i.exec(String(v.detail || ''));
+  const mois = m ? MOIS_EN_LETTRES.indexOf(m[2].toLowerCase()) + 1 : 0;
+  if (mois) { return m[3] + '-' + String(mois).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0'); }
+  const d = new Date(String(date) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 7);
+  return d.toISOString().slice(0, 10);
+}
 function blocChangement(v, date) {
   const nature = String(v.nature).replace(/[.\s]+$/, '');
   return ['### ' + nettoyerChamp(v.intitule),
-    'Type : ' + nettoyerChamp(nature) + (/^sans objet$/i.test(String(v.en_vigueur).trim()) ? '' : ', ' + formeVigueur(v.en_vigueur)) + '.',
+    'Type : ' + nettoyerChamp(nature) + (/^sans objet$/i.test(String(v.en_vigueur).trim()) ? '' : ', ' + formeVigueur(v.en_vigueur)) + '.'].concat(
+    statutDuChangement(v) ? ['Statut : ' + statutDuChangement(v)] : [], [
     'Concerne : ' + nettoyerChamp(v.concerne),
-    'Ce qui change : ' + nettoyerChamp(v.ce_qui_change)].concat(
+    'Ce qui change : ' + nettoyerChamp(v.ce_qui_change)], 
     String(v.fiche_liee || '').trim() ? ['Fiche liée : ' + String(v.fiche_liee).trim()] : [],
     elementsDuDetail(v.detail).map(function (el) { return 'Détail : ' + nettoyerChamp(el); }),
     [
     'Source : [' + nettoyerChamp(v.source_titre) + '](' + String(v.source_url).trim() + ')',
-    'Vérifié le : ' + date]);
+    'Vérifié le : ' + date], statutDuChangement(v) === 'en discussion' ? ['Revoir le : ' + dateDeRetour(v, date)] : []);
 }
 function entreeSource(v, date) {
   let hote = '';
@@ -265,6 +285,7 @@ function changementsDuDigest(texteDigest, mois) {
       }
       cur.nature = t.replace(/,\s*$/, '');
     } else if ((m = /^Concerne\s*:\s*(.+)$/.exec(l))) { cur.concerne = m[1].trim(); }
+    else if ((m = /^Statut\s*:\s*(.+)$/.exec(l))) { cur.statut = m[1].trim(); }
     else if ((m = /^Ce qui change\s*:\s*(.+)$/.exec(l))) { cur.ce_qui_change = m[1].trim(); }
     else if ((m = /^Source\s*:\s*\[(.+?)\]\((https?:\/\/[^\s)]+)\)/.exec(l))) { cur.source_titre = m[1].trim(); cur.source_url = m[2].trim(); }
     else if ((m = /^Fiche li[ée]e\s*:\s*(.+)$/.exec(l))) { cur.fiche_liee = m[1].trim(); }

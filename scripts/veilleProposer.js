@@ -19,8 +19,10 @@ const GABARIT = [
   '=== balayage.json : un tableau de changements (un objet par changement, tous les champs en texte) ===',
   JSON.stringify([{
     mois: '2026-10', periode: 'du 01/10/2026 au 31/10/2026', domaine: 'Emploi et contrats de travail', intitule: 'Titre court du changement', nature: 'décret, publié le 2026-10-07',
-    en_vigueur: '2026-11-01', concerne: 'Qui est concerné, en une phrase', ce_qui_change: 'Ce qui change concrètement, en une ou deux phrases', source_titre: 'Journal officiel du 07/10/2026', source_url: 'https://www.legifrance.gouv.fr/...'
+    en_vigueur: '2026-11-01', concerne: 'Qui est concerné, en une phrase', ce_qui_change: 'Ce qui change concrètement, en une ou deux phrases', source_titre: 'Journal officiel du 07/10/2026', source_url: 'https://www.legifrance.gouv.fr/...',
+    fiche_liee: '', detail: '# Ce qui change ¶ Un paragraphe simple. ¶ # Qui est concerné ¶ Un paragraphe simple. ¶ # Que faire ¶ Un paragraphe simple.'
   }], null, 2),
+  'Second niveau de lecture, OBLIGATOIRE (consigne 849) : « fiche_liee » (rayon/identifiant, si une fiche publiée couvre vraiment le changement) OU « detail » (le texte complet ; « ¶ » entre les éléments, « # » intertitre, « > libellé = valeur » rappel, « ! » note datée ; 3 000 signes au plus).',
   '',
   '=== fiches-hebdo.md, fiches-mois-<n>.md (n = numéro du message du scan du mois) ou fiches-rayon-<rayon>.md : des blocs [FICHE] (mise à jour ou nouvelle) et [RETRAIT] ===',
   '[FICHE]', 'id: identifiant-de-la-fiche', 'titre: ...', 'pour_qui: ...', 'tags: [mot, mot]', 'sources:', '  - Nom de la source', 'lexique:', '  - terme = définition', 'ce_qui_change_souvent:', '  - ...', 'chiffres:', '  - libellé | valeur | catégorie (date, montant, duree, pourcent, ref ou seuil ; seulement si la fiche cite un chiffre ; à recopier telle quelle depuis la fiche existante, en ne changeant que ce qui est périmé)', 'revisions:', '  - (mise à jour : les lignes déjà dans la fiche, PUIS une nouvelle « AAAA-MM : ce que vous avez changé, en une phrase »)', 'maj_resume: (mise à jour, obligatoire) une ou deux phrases simples qui disent ce qui est nouveau pour la personne (affiché dans Nouveautés)', 'texte:', '...', '[/FICHE]',
@@ -122,6 +124,8 @@ function controler(jour) {
       console.log('- ' + p.id + ' : ' + p.lignes.length + ' changement(s).' + (p.deja ? ' ' + p.deja + ' autre(s) ignoré(s) : même intitulé qu\'un changement déjà publié (changer l\'intitulé pour une mise à jour).' : ''));
       p.lignes.forEach(function (l, i) {
         const pb = chg.verifierChangement(l);
+        // Consigne 849 (Denis, 13/12/2026) : un changement proposé porte toujours son second niveau de lecture.
+        if (!String(l.fiche_liee || '').trim() && !String(l.detail || '').trim()) { pb.push('Il manque le second niveau de lecture : « fiche_liee » ou « detail ».'); }
         if (pb.length) { console.log('    ligne ' + (i + 1) + ' (' + (l.intitule || 'sans intitulé').slice(0, 50) + ') : à compléter : ' + pb.join(' ')); erreurs++; }
         if (dejaEcarte('changement', l)) { erreurs++; }
       });

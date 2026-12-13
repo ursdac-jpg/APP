@@ -53,6 +53,15 @@ test('le script de contrôle sait afficher ses gabarits, et l’onglet appelle l
   assert.match(cmd, /propositions\//); assert.match(cmd, /veilleProposer\.js controler/);
 });
 
+test('propositions : le second niveau de lecture d’un changement (texte complet, fiche liée) n’est pas perdu (consigne 849)', () => {
+  essai((d, r) => {
+    deposer(d, 'balayage.json', JSON.stringify([{ mois: '2026-10', intitule: 'Avec texte', fiche_liee: 'budget/budget-prime-de-noel', detail: '# Titre ¶ ' + 'a'.repeat(2500) }]));
+    const l = r.propositions().propositions[0].lignes[0];
+    assert.strictEqual(l.fiche_liee, 'budget/budget-prime-de-noel');
+    assert.ok(l.detail.length > 2400);
+  });
+});
+
 // Lot 4b : chiffres.md, reseau.md, lexique.md sont du texte pour l'écran existant (type « ecran »), lu par les lecteurs de la page.
 test('propositions : chiffres.md, reseau.md et lexique.md sont rendus en texte de type ecran', () => {
   essai((d, r) => {
@@ -115,4 +124,15 @@ test('le contrôle des fichiers annuels repère l’en-tête manquant ou le mauv
 test('l’onglet préremplit les écrans du portrait et de l’Europe avec leurs vérifications, et propose « Relancer »', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'outils', 'veille.html'), 'utf8');
   ['entrerFocusPortrait(); $(\'reponsePor\').value = e.texte', 'analyserTexteCollePor()', 'entrerFocusChiffresUe(); $(\'reponseUe\').value = e.texte', 'analyserTexteColleUe()', 'data-tc="relancer"', "act === 'relancer'", 'id="tc_main_groupe"'].forEach((s) => assert.ok(html.includes(s), s));
+});
+
+test('une proposition publiée depuis « Lire et valider » n’attend plus ; si elle change, elle revient', () => {
+  essai((d, r) => {
+    deposer(d, 'ue.md', '---' + NL + 'type: chiffres-ue' + NL + 'annee: 2027' + NL + '---' + NL + '## Une section');
+    assert.strictEqual(r.marquerPubliee('ue').ok, true);
+    assert.strictEqual(r.propositions().propositions[0].range, true);
+    deposer(d, 'ue.md', '---' + NL + 'type: chiffres-ue' + NL + 'annee: 2027' + NL + '---' + NL + '## Une autre section');
+    assert.strictEqual(r.propositions().propositions[0].range, false);
+    assert.strictEqual(r.marquerPubliee('../x').ok, false);
+  });
 });

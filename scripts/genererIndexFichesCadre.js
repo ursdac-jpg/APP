@@ -26,8 +26,9 @@ function construireIndex(parserFiche) {
     fs.readdirSync(dossier).sort().forEach(function (nom) {
       if (!/\.md$/.test(nom) || /^README\.md$/i.test(nom) || /\.collecte\.md$/.test(nom)) { return; }
       const f = parserFiche(fs.readFileSync(path.join(dossier, nom), 'utf8').replace(/\r\n/g, '\n'));
-      if (!f || !f.id || !f.titre || f.statut !== 'actif') { return; }
-      index.push({ id: f.id, rayon: f.rayon || rayon, titre: f.titre, pour_qui: f.pour_qui || '', tags: f.tags || [], territoire: f.territoire || 'national' });
+      if (!f || !f.id || !f.titre || (f.statut !== 'actif' && f.statut !== 'abandonne')) { return; }
+      // Une fiche abandonnée reste trouvable (consigne 873) : son titre le dit.
+      index.push({ id: f.id, rayon: f.rayon || rayon, titre: (f.statut === 'abandonne' ? 'Abandonné : ' : '') + f.titre, pour_qui: f.pour_qui || '', tags: f.tags || [], territoire: f.territoire || 'national' });
     });
   });
   return index;

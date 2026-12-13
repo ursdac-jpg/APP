@@ -461,7 +461,7 @@ function _comprendreLeCadreParserFiche(texteMd) {
   // aller plus loin -> Comprendre les chiffres" -- vide par defaut, jamais
   // devinee, meme principe que voir_aussi_lexique.
   // Consigne 95 (Denis, option 1 du 05/11/2026) : phrase_generale = phrase SANS chiffre, affichee a la place du texte quand la fiche a six mois ou plus.
-  ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'statut', 'verifie_le', 'collecte', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume'].forEach(function (cle) {
+  ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'statut', 'verifie_le', 'collecte', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'abandonne_le', 'abandon_explication'].forEach(function (cle) {
     var mm = entete.match(new RegExp('^' + cle + ':\\s*(.+)$', 'm'));
     if (mm) { f[cle] = mm[1].trim().replace(/^"|"$/g, ''); }
   });
@@ -544,6 +544,7 @@ function _comprendreLeCadreCiteDesChiffres(texte) {
   return new RegExp(COMPRENDRE_LE_CADRE_MOTIF_CHIFFRES, 'i').test(String(texte || ''));
 }
 function _comprendreLeCadreFichePerimee(f, aujourdhui) {
+  if (f && f.statut === 'abandonne') { return false; }   // une fiche abandonnée reste telle qu'elle était (consigne 873)
   if (!f || !_comprendreLeCadreCiteDesChiffres(f.corps)) { return false; }
   var m = String(f.verifie_le || '').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/), a = String(aujourdhui || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m || !a) { return !!a; }
@@ -864,7 +865,8 @@ function _comprendreLeCadreParserSourcesDigest(entete) {
 // côté écran, pas une erreur réseau à faire réessayer).
 // `nbMois` (facultatif) limite la lecture aux n derniers mois : « Nouveautés » n'a besoin que du récent (voir comprendreLeCadreLireRecent).
 function _comprendreLeCadreChargerDigests(dossier, onCharge, onErreur, nbMois) {
-  var moisCandidats = _comprendreLeCadreMoisRecents(nbMois || COMPRENDRE_LE_CADRE_NB_TRIMESTRES_ARCHIVE * 3);
+  // Sans limite demandée : dix ans, pour que les mesures arrêtées autrefois restent lisibles (consigne 874) ; seuls les mois publiés sont lus.
+  var moisCandidats = _comprendreLeCadreMoisRecents(nbMois || COMPRENDRE_LE_CADRE_NB_TRIMESTRES_ARCHIVE * 15);
   var base = COMPRENDRE_LE_CADRE_BASE_CONTENU + dossier + '/';
   // Seuls les mois réellement publiés sont demandés (liste digests.json, modules/digests-publies/logique.js) : aucune erreur 404.
   var moisPublies = typeof digestsPubliesLireMois === 'function' ? digestsPubliesLireMois(base, moisCandidats) : Promise.resolve(moisCandidats);
@@ -900,6 +902,12 @@ function _comprendreLeCadreRenduCorps(corps) {
       return '<ul>' + lignes.map(function (l) {
         return '<li>' + l.replace(/^[-*]\s/, '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</li>';
       }).join('') + '</ul>';
+    }
+    // Liste numérotée (« 1. », « 2. »...) : sans cela les points s'affichaient collés en un seul paragraphe (13/12/2026).
+    if (lignes.length > 1 && lignes.every(function (l) { return /^\d+\.\s/.test(l); })) {
+      return '<ol>' + lignes.map(function (l) {
+        return '<li>' + l.replace(/^\d+\.\s+/, '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</li>';
+      }).join('') + '</ol>';
     }
     return '<p>' + bloc.trim().replace(/\n/g, ' ').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>';
   }).join('');
@@ -1046,11 +1054,15 @@ function _comprendreLeCadreRenduLegende(avecCartes, avecDessin) {
   var dates = ligne(p('vig', 'bi-check-circle-fill', 'En vigueur depuis'), 'S’applique déjà.') +
     ligne(p('a', 'bi-hourglass-split', 'À partir du'), 'Pour plus tard.') +
     ligne(p('pub', 'bi-file-earmark-text', 'Texte publié le'), 'Sortie du texte.') +
+    ligne(p('disc', 'bi-chat-dots', 'En discussion'), 'Pas encore décidé.') +
+    ligne(p('aban', 'bi-x-circle', 'Abandonné'), 'Arrêté ou annulé.') +
     (avecCartes ? ligne(p('v', '', 'Nouvelle fiche'), 'Fiche toute neuve.') + ligne(p('m', '', 'Fiche mise à jour'), 'Fiche modifiée.')
       : ligne('<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>', 'Moins de 7 jours.'));   // sans bords, la pastille dit le « Nouveau »
   var bords = !avecCartes ? '' : partie('Le bord des cartes',
     ligne(bord('nouveau'), 'Nouveau : moins de 7 jours.') +
     ligne(bord('avenir'), 'À venir.') +
+    ligne(bord('discussion'), 'En discussion.') +
+    ligne(bord('abandon'), 'Abandonné.') +
     ligne(bord('autre'), 'Les autres, rangées par mois.')) +
     (avecDessin ? partie('Le dessin du thème', ligne('<span class="nv-icone" aria-hidden="true"><i class="bi bi-briefcase"></i></span>', 'Le thème de la carte.')) : '');
   return '<details class="cc-legende' + (avecCartes ? ' cc-legende--cartes' : '') + '"><summary><i class="bi bi-info-circle" aria-hidden="true"></i> Comprendre les cartes<i class="bi bi-chevron-down cc-legende-fleche" aria-hidden="true"></i></summary>' +
@@ -1124,7 +1136,8 @@ function _comprendreLeCadreAplatirChangements(digests) {
         if (vus[cle]) { return; }
         vus[cle] = true;
         var v = _comprendreLeCadreChampBloc(it, 'Vérifié le').match(/\d{4}-\d{2}-\d{2}/);
-        liste.push({ domaine: dom.nom || 'Autres changements', titre: it.titre, blocs: it.blocs, date: _comprendreLeCadreDateChangement(it, repli), verifie: v ? v[0] : '',
+        liste.push({ domaine: dom.nom || 'Autres changements', titre: it.titre, blocs: it.blocs, date: _comprendreLeCadreDateChangement(it, repli), verifie: (v && !/^oui/i.test(_comprendreLeCadreChampBloc(it, 'Archive') || '')) ? v[0] : '',   // archive : jamais « Nouveau » (consigne 874)
+       
           ficheLiee: _comprendreLeCadreFicheLiee(_comprendreLeCadreChampBloc(it, 'Fiche liée')), detail: _comprendreLeCadreDetailsDuChangement(it) });
       });
     });
@@ -1228,11 +1241,17 @@ function _comprendreLeCadreDerniereMiseAJour(liste) {
   return d;
 }
 
+// Une source est « officielle » quand c'est le site d'une administration, du Parlement ou d'un organisme chargé de la mesure (consigne 853 : les
+// médias sont cités aussi, et leur bouton ne doit jamais les présenter comme officiels).
+var _COMPRENDRE_LE_CADRE_HOTES_OFFICIELS = /(^|\.)(gouv\.fr|assemblee-nationale\.fr|senat\.fr|service-public\.fr|caf\.fr|msa\.fr|ameli\.fr|francetravail\.fr|francetravail\.org|urssaf\.fr|banque-france\.fr|insee\.fr|cre\.fr|francecompetences\.fr|unedic\.org|europa\.eu)$/;
+function _comprendreLeCadreHote(url) { var m = String(url).match(/^https?:\/\/([^\/?#]+)/i); return m ? m[1].toLowerCase().replace(/^www\./, '') : ''; }
+
 // Rendu des blocs d'un changement (ou des notes d'un domaine).
 function _comprendreLeCadreDigestRenduBlocs(blocs, aujourdhui) {
   var gras = _comprendreLeCadreDigestGras;
   var html = '', dansUneListe = false;
   var aDesDates = blocs.some(function (b) { return b.type === 'paragraphe' && /^type\s*:/i.test(b.texte); });
+  var plusieurs = blocs.filter(function (b) { return b.type === 'paragraphe' && /^source\s*:/i.test(b.texte); }).length > 1;
   var source = _comprendreLeCadreChampBloc({ blocs: blocs }, 'Source').match(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/);   // montrée avec la nature du texte ; le bouton reste à sa place
   blocs.forEach(function (b) {
     if (b.type === 'liste') {
@@ -1253,8 +1272,15 @@ function _comprendreLeCadreDigestRenduBlocs(blocs, aujourdhui) {
     // officiel. Tout autre champ garde l'ancienne note discrète.
     if (/^d[ée]tail$/i.test(label)) {
       return;   // texte complet : lu par la page Nouveautés (second niveau de lecture), jamais affiché ligne par ligne
+    } else if (/^statut$/i.test(label)) {
+      return;   // en discussion, abandonné ou confirmé : déjà dit par la pastille de la carte
     } else if (/^fiche li[ée]e$/i.test(label)) {
       return;   // ligne de liaison : jamais affichée telle quelle, elle sert au bouton « Lire la fiche en entier » de la page Nouveautés
+    } else if (/^archive$/i.test(label)) {
+      return;   // carte d'une mesure arrêtée autrefois : la ligne sert seulement à ne pas l'annoncer comme nouvelle
+    } else if (/^revoir le$/i.test(label)) {
+      // Sujet en discussion : la date à laquelle il sera revérifié (consigne 866).
+      html += '<p class="small text-muted mb-1"><i class="bi bi-calendar-check" aria-hidden="true"></i> <strong>Nous revérifierons vers le</strong> ' + _comprendreLeCadreDateFr(brut.trim()) + '</p>';
     } else if (/^ce qui change$/i.test(label)) {
       html += '<p class="comprendre-le-cadre-digest-cle mb-2"><strong>Ce qui change.</strong> ' + gras(brut) + '</p>';
     } else if (/^type$/i.test(label)) {
@@ -1273,8 +1299,8 @@ function _comprendreLeCadreDigestRenduBlocs(blocs, aujourdhui) {
       var ms = brut.match(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/);
       html += ms
         ? '<p class="comprendre-le-cadre-digest-source mb-0">' +
-            '<a class="comprendre-le-cadre-digest-btn-source" href="' + ms[2].replace(/"/g, '%22') + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la source officielle</a>' +
-            '<span class="small text-muted d-block mt-1">' + (aDesDates ? '' : 'Source : ' + ms[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '. ') + 'Ce lien ouvre un autre site.</span></p>'
+            '<a class="comprendre-le-cadre-digest-btn-source" href="' + ms[2].replace(/"/g, '%22') + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> ' + (_COMPRENDRE_LE_CADRE_HOTES_OFFICIELS.test(_comprendreLeCadreHote(ms[2])) ? 'Ouvrir la source officielle' : 'Lire sur ' + _comprendreLeCadreHote(ms[2])) + '</a>' +
+            '<span class="small text-muted d-block mt-1">' + (aDesDates && !plusieurs ? '' : 'Source : ' + ms[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '. ') + 'Ce lien ouvre un autre site.</span></p>'
         : '<p class="comprendre-le-cadre-digest-source small text-muted mb-0"><strong>Source :</strong> ' + gras(brut) + '</p>';
     } else {
       html += '<p class="small text-muted mb-1"><strong>' + label + ' :</strong> ' + gras(brut) + '</p>';
@@ -1289,8 +1315,23 @@ function _comprendreLeCadreDigestRenduBlocs(blocs, aujourdhui) {
 // marque verte « Vérifié le ») sont ceux de _comprendreLeCadreDigestRenduBlocs(), inchangés. Décisions de Denis conservées : un changement « à
 // vérifier » n'est jamais affiché (retiré par le découpage), et « Rien de nouveau retenu » n'est plus affiché nulle part.
 
+// Statut d’une mesure (consignes 851 et 853) : la ligne « Statut » du balayage dit « en discussion », « abandonné le AAAA-MM-JJ » ou
+// « confirmé le AAAA-MM-JJ ». Sans cette ligne, le changement est un changement ordinaire. Une mesure non décidée le dit avant tout le reste.
+function _comprendreLeCadreStatut(c) {
+  var v = _comprendreLeCadreChampBloc(c, 'Statut') || '', m = v.match(/^(abandonné|confirmé) le (\d{4}-\d{2}-\d{2})/i);
+  if (m) { return { code: m[1].toLowerCase() === 'abandonné' ? 'abandonne' : 'confirme', date: m[2] }; }
+  return /^en discussion/i.test(v) ? { code: 'discussion', date: '' } : { code: '', date: '' };
+}
+function _comprendreLeCadrePastilleStatut(c) {
+  var s = _comprendreLeCadreStatut(c);
+  var p = function (classe, icone, mot) { return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + classe + '" data-cc-statut="' + s.code + '"><i class="bi ' + icone + '" aria-hidden="true"></i> ' + mot + '</span>'; };
+  if (s.code === 'discussion') { return p('disc', 'bi-chat-dots', 'En discussion'); }
+  if (s.code === 'abandonne') { return p('aban', 'bi-x-circle', 'Abandonné'); }
+  return s.code === 'confirme' ? p('vig', 'bi-check2-all', 'Confirmé') : '';
+}
+
 function _comprendreLeCadrePastilleDate(c, aujourdhui) {
-  return _comprendreLeCadrePastillesDates(_comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')), aujourdhui, true);
+  return _comprendreLeCadrePastilleStatut(c) + _comprendreLeCadrePastillesDates(_comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')), aujourdhui, true);
 }
 
 function _comprendreLeCadrePastilleNouveau(c, aujourdhui) {
@@ -1316,6 +1357,32 @@ function _comprendreLeCadreBrancherReplier(conteneur, boutonOuvrir) {
   });
 }
 
+// Second niveau de lecture d’un changement officiel (consigne 849) : la fiche liée, sinon son texte complet. Un seul rendu pour la carte
+// (page « Nouveautés » et « Récemment ») et pour la vue « Par trimestre » ; brancher avec comprendreLeCadreBrancherElements().
+function _comprendreLeCadreRenduSecondNiveau(c, futur) {
+  var statut = _comprendreLeCadreStatut(c).code, attente = statut === 'discussion', abandon = statut === 'abandonne';
+  var bandeau = attente
+    ? '<div class="comprendre-le-cadre-disc-bandeau"><i class="bi bi-chat-dots" aria-hidden="true"></i><div><strong>Rien n’est décidé.</strong> Cette mesure est en discussion : elle peut changer ou être abandonnée. Ne faites aucune démarche sur cette seule base.</div></div>'
+    : (abandon ? '<div class="comprendre-le-cadre-disc-bandeau comprendre-le-cadre-disc-bandeau--aban"><i class="bi bi-x-circle" aria-hidden="true"></i><div><strong>Cette mesure a été abandonnée.</strong> Elle ne s’appliquera pas.</div></div>'
+    : (futur ? '<div class="comprendre-le-cadre-avenir-bandeau"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><strong>Cette règle n’est pas encore en vigueur.</strong> Ce texte explique ce qui est annoncé. Il peut changer quand le texte officiel paraîtra : relisez-le à ce moment-là.</div></div>' : ''));
+  var detail = c.detail && c.detail.length
+    ? '<div class="mt-2" data-cc-detail="1">' +
+        '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-detail="1" aria-expanded="false"><span>Lire plus d’informations</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
+        '<div data-cc-detail-corps hidden>' + bandeau +
+          '<div class="comprendre-le-cadre-avenir-texte">' + _comprendreLeCadreRenduDetail(c.detail) + '</div>' +
+          (futur && !attente && !abandon ? '<div class="comprendre-le-cadre-avenir-pied"><i class="bi bi-info-circle" aria-hidden="true"></i> Quand ce texte sera acté, il pourra devenir une fiche de « Comprendre le cadre », et ce bouton deviendra « Lire la fiche en entier ».</div>' : '') +
+          _comprendreLeCadreRenduBoutonSignaler('Changement « ' + String(c.titre || '').split('**').join('').slice(0, 80) + ' » (nouveautés)', 'Un montant, une date ou un texte qui a changé ? Dites-le nous : cela aide les autres.') +
+          _comprendreLeCadreBoutonReplierHtml('Replier la fiche') +
+        '</div></div>'
+    : '';
+  if (!c.ficheLiee) { return detail; }
+  // Une mesure en discussion explique d’abord ce qui est proposé ; la fiche liée, elle, dit la règle d’aujourd’hui.
+  return (attente || abandon ? detail : '') +
+    '<div class="mt-2" data-cc-fiche-liee="' + c.ficheLiee.rayon + '/' + c.ficheLiee.id + '">' +
+      '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-fiche-liee="1" aria-expanded="false"><span>' + (attente || (abandon && !/^oui/i.test(_comprendreLeCadreChampBloc(c, 'Archive') || '')) ? 'Lire la règle d’aujourd’hui' : 'Lire la fiche en entier') + '</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
+      '<div data-cc-fiche-liee-corps hidden></div></div>';
+}
+
 // Le repère qui dit qu'une carte s'ouvre (consigne 510) : un mot dans une pastille, « Lire » puis « Fermer » une fois ouverte. Un seul composant pour les cartes de changement, de fiche et de chiffres (page « Nouveautés » et vue « Récemment »). Décoratif : le résumé natif de la carte porte déjà le sens pour les lecteurs d'écran.
 function _comprendreLeCadreRepereOuvrir() { return '<span class="comprendre-le-cadre-chg-fleche" aria-hidden="true"><span class="cc-repere-lire">Lire</span><span class="cc-repere-fermer">Fermer</span><i class="bi bi-chevron-down"></i></span>'; }
 function comprendreLeCadreRepereOuvrir() { return _comprendreLeCadreRepereOuvrir(); }
@@ -1335,21 +1402,7 @@ function _comprendreLeCadreRenduCarteChangement(c, aujourdhui, extra, avecFiche,
       _comprendreLeCadreRepereCarte(nv) +
     '</summary>' +
     '<div class="comprendre-le-cadre-chg-corps">' + _comprendreLeCadreDigestRenduBlocs(c.blocs, aujourdhui) +
-      (avecFiche && c.ficheLiee
-        ? '<div class="mt-2" data-cc-fiche-liee="' + c.ficheLiee.rayon + '/' + c.ficheLiee.id + '">' +
-            '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-fiche-liee="1" aria-expanded="false"><span>Lire la fiche en entier</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
-            '<div data-cc-fiche-liee-corps hidden></div></div>'
-        : (avecFiche && c.detail && c.detail.length
-          ? '<div class="mt-2" data-cc-detail="1">' +
-              '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-detail="1" aria-expanded="false"><span>Lire plus d’informations</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
-              '<div data-cc-detail-corps hidden>' +
-                (futur ? '<div class="comprendre-le-cadre-avenir-bandeau"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><strong>Cette règle n’est pas encore en vigueur.</strong> Ce texte explique ce qui est annoncé. Il peut changer quand le texte officiel paraîtra : relisez-le à ce moment-là.</div></div>' : '') +
-                '<div class="comprendre-le-cadre-avenir-texte">' + _comprendreLeCadreRenduDetail(c.detail) + '</div>' +
-                (futur ? '<div class="comprendre-le-cadre-avenir-pied"><i class="bi bi-info-circle" aria-hidden="true"></i> Quand ce texte sera acté, il pourra devenir une fiche de « Comprendre le cadre », et ce bouton deviendra « Lire la fiche en entier ».</div>' : '') +
-                _comprendreLeCadreRenduBoutonSignaler('Changement « ' + String(c.titre || '').split('**').join('').slice(0, 80) + ' » (nouveautés)', 'Un montant, une date ou un texte qui a changé ? Dites-le nous : cela aide les autres.') +
-                _comprendreLeCadreBoutonReplierHtml('Replier la fiche') +
-              '</div></div>'
-          : '')) +
+      (avecFiche ? _comprendreLeCadreRenduSecondNiveau(c, futur) : '') +
     '</div>' +
   '</details>';
 }
@@ -1367,9 +1420,10 @@ function _comprendreLeCadreRenduChangementsParDomaine(items, aujourdhui) {
       '</summary>' +
       l.map(function (c) {
         return '<div class="comprendre-le-cadre-digest-item">' +
-          '<p class="comprendre-le-cadre-chg-pastilles mb-2">' + _comprendreLeCadrePastilleNouveau(c, aujourdhui) + '</p>' +
+          '<p class="comprendre-le-cadre-chg-pastilles mb-2">' + _comprendreLeCadrePastilleNouveau(c, aujourdhui) + _comprendreLeCadrePastilleStatut(c) + '</p>' +
           '<p class="comprendre-le-cadre-digest-item-titre fw-semibold mb-2">' + _comprendreLeCadreDigestGras(c.titre) + '</p>' +
           _comprendreLeCadreDigestRenduBlocs(c.blocs, aujourdhui) +
+          _comprendreLeCadreRenduSecondNiveau(c, c.date > aujourdhui) +
         '</div>';
       }).join('') +
     '</details>';
@@ -2507,7 +2561,8 @@ function _comprendreLeCadreRenduListeFiches(idRayon, fiches) {
       '<i class="bi bi-geo-alt"></i> Près de chez moi</button>' +
     fiches.map(function (f) {
       return '' +
-        '<button type="button" class="btn btn-outline-secondary text-start w-100 mb-2" data-comprendre-le-cadre-ouvrir-fiche="' + f.id + '">' +
+        '<button type="button" class="btn btn-outline-secondary text-start w-100 mb-2' + (f.statut === 'abandonne' ? ' comprendre-le-cadre-fiche-abandonnee' : '') + '" data-comprendre-le-cadre-ouvrir-fiche="' + f.id + '">' +
+          (f.statut === 'abandonne' ? _comprendreLeCadrePastilleAbandon() : '') +
           '<span class="d-block fw-semibold">' + f.titre + '</span>' +
           (f.pour_qui ? '<span class="d-block small text-muted mt-1">' + f.pour_qui + '</span>' : '') +
         '</button>';
@@ -2522,6 +2577,19 @@ function _comprendreLeCadreRenduErreurChargement(libelleRetour) {
     '<div class="comprendre-le-cadre-encart">' +
       '<i class="bi bi-exclamation-triangle"></i> Ce rayon n\'a pas pu être chargé pour le moment. Réessayez dans un instant.' +
     '</div>';
+}
+
+// Une fiche abandonnée n'est jamais supprimée (consigne 873, 13/12/2026) : elle garde son texte, avec la marque grise et l'explication
+// (depuis quand, combien de temps, pourquoi, par quoi c'est remplacé), écrite dans les champs « abandonne_le » et « abandon_explication ».
+function _comprendreLeCadrePastilleAbandon() {
+  return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--aban"><i class="bi bi-x-circle" aria-hidden="true"></i> Abandonné</span>';
+}
+function _comprendreLeCadreBandeauAbandon(f) {
+  if (!f || f.statut !== 'abandonne') { return ''; }
+  return '<div class="comprendre-le-cadre-disc-bandeau comprendre-le-cadre-disc-bandeau--aban"><i class="bi bi-x-circle" aria-hidden="true"></i><div>' +
+    '<strong>Abandonné' + (f.abandonne_le ? ' depuis le ' + _comprendreLeCadreDateFr(f.abandonne_le) : '') + '.</strong> ' +
+    _comprendreLeCadreEchapper(f.abandon_explication || '') +
+    '<br>Le texte ci-dessous est gardé pour mémoire.</div></div>';
 }
 
 // Écran "une fiche" (étape 2). Bloc de vérification en pied : la date à
@@ -2589,6 +2657,7 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
     : '';
   return '' +
     (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour('Retour au rayon') + '<h1>' + f.titre + '</h1>') +
+    _comprendreLeCadreBandeauAbandon(f) +
     // Passé six mois, un « Utile si... » qui cite un âge, une durée ou un montant n'est plus affiché (même raison que le texte : il a pu changer) ; la phrase générale dit à qui la fiche s'adresse.
     ((!enLigne && f.pour_qui && !(_comprendreLeCadreCiteDesChiffres(f.pour_qui) && _comprendreLeCadreFichePerimee(f, _comprendreLeCadreAujourdhui()))) ? '<p class="text-muted">' + f.pour_qui + '</p>' : '') +
     _comprendreLeCadreAvertissementPerime(f) +
@@ -2790,12 +2859,12 @@ function _comprendreLeCadreRenduVueRecente(liste, aujourdhui, sansTrimestre) {
   '</div>';
   if (v.avenir.length) {
     html += '<h2 class="comprendre-le-cadre-chg-groupe comprendre-le-cadre-chg-groupe--avenir"><i class="bi bi-hourglass-split"></i> À venir</h2>' +
-      v.avenir.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui); }).join('');
+      v.avenir.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true); }).join('');
   }
   v.mois.forEach(function (m) {
     var nom = COMPRENDRE_LE_CADRE_MOIS_LONGS[parseInt(m.cle.slice(5), 10) - 1];
     html += '<h2 class="comprendre-le-cadre-chg-groupe">' + nom.charAt(0).toUpperCase() + nom.slice(1) + ' ' + m.cle.slice(0, 4) + ' <span class="comprendre-le-cadre-chg-groupe-nb">(' + m.items.length + ')</span></h2>' +
-      m.items.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui); }).join('');
+      m.items.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true); }).join('');
   });
   html += _comprendreLeCadreRenduFichesRecentes(_comprendreLeCadreFichesRecentesVue(_comprendreLeCadreFichesRecentes, aujourdhui), v.depuis, aujourdhui);
   if (!sansTrimestre) {
@@ -2901,7 +2970,7 @@ function comprendreLeCadreLireElements(suite, tout) {
     if (!infos) { suite(null); return; }
     _comprendreLeCadreChargerFichesRecentes(function () {
       var liste = [];
-      (infos.liste || []).forEach(function (c) { if (c.date) { var d = _comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')); liste.push({ type: 'changement', genre: 'officiel', titre: c.titre, date: c.date, dates: [d.vigueur, d.publie, d.presente].filter(Boolean), domaine: c.domaine, ref: c }); } });
+      (infos.liste || []).forEach(function (c) { if (c.date) { var d = _comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')); var st = _comprendreLeCadreStatut(c); liste.push({ type: 'changement', genre: 'officiel', statut: st.code, statutDate: st.date, titre: c.titre, date: c.date, dates: [d.vigueur, d.publie, d.presente].filter(Boolean), domaine: c.domaine, ref: c }); } });
       (_comprendreLeCadreFichesRecentes || []).forEach(function (f) {
         if (f && f.date) { liste.push({ type: 'fiche', genre: f.ajoutee ? 'nouvelle' : 'maj', id: f.id, titre: f.titre, date: f.ajoutee ? f.ajoutee : f.date, rayon: f.rayon, ref: f }); }
       });
@@ -3724,10 +3793,14 @@ function pageComprendreLeCadre() {
     }
     evenement = 'comprendre_le_cadre_' + _comprendreLeCadreEtat.ecran + '_affiche';
   } else if (outilCourant) {
-    corpsHTML = _comprendreLeCadreRenduDigest(outilCourant, _comprendreLeCadreEtat.digests, _comprendreLeCadreEtat.digestVue, _comprendreLeCadreEtat.digestTrimestre);
+    corpsHTML = '<div id="comprendreLeCadreDigestZone">' + _comprendreLeCadreRenduDigest(outilCourant, _comprendreLeCadreEtat.digests, _comprendreLeCadreEtat.digestVue, _comprendreLeCadreEtat.digestTrimestre) + '</div>';
     brancherCorps = function () {
       _comprendreLeCadreBrancherRetour(_comprendreLeCadreAllerVersPrecedent);
       _comprendreLeCadreBrancherDigest();
+      comprendreLeCadreBrancherElements(document.getElementById('comprendreLeCadreDigestZone'), { label: 'Ce qui a changé', route: 'comprendre-le-cadre', retour: function () {
+        _comprendreLeCadreEtat.ecran = outilCourant.dossier;
+        naviguerVers('comprendre-le-cadre');
+      } });
     };
     evenement = 'comprendre_le_cadre_digest_affiche'; evenementDonnees = { outil: outilCourant.dossier };
   } else if (!_comprendreLeCadreTerritoireConnu()) {
@@ -3828,7 +3901,7 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreFicheLiee: _comprendreLeCadreFicheLiee,
     _comprendreLeCadreDetailsDuChangement: _comprendreLeCadreDetailsDuChangement,
     _comprendreLeCadreRenduDetail: _comprendreLeCadreRenduDetail,
-    _comprendreLeCadreRenduCarteChangement: _comprendreLeCadreRenduCarteChangement,
+    _comprendreLeCadreRenduCarteChangement: _comprendreLeCadreRenduCarteChangement, _comprendreLeCadreRenduChangementsParDomaine: _comprendreLeCadreRenduChangementsParDomaine,
     _comprendreLeCadreFichesRecentesVue: _comprendreLeCadreFichesRecentesVue,
     _comprendreLeCadreDateMoinsJours: _comprendreLeCadreDateMoinsJours,
     _comprendreLeCadreEstNouveau: _comprendreLeCadreEstNouveau,
@@ -3850,6 +3923,7 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreParserArnaques: _comprendreLeCadreParserArnaques,
     _comprendreLeCadreArnaquesAffichables: _comprendreLeCadreArnaquesAffichables,
     _comprendreLeCadreRenduFiche: _comprendreLeCadreRenduFiche,
+    _comprendreLeCadreBandeauAbandon: _comprendreLeCadreBandeauAbandon,
     _comprendreLeCadreRenduResumeFiche: _comprendreLeCadreRenduResumeFiche,
     _comprendreLeCadreTexteCeQuiChange: _comprendreLeCadreTexteCeQuiChange,
     _comprendreLeCadreRenduCarteFiche: _comprendreLeCadreRenduCarteFiche

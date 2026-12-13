@@ -408,3 +408,15 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 
 ## Tournée : « programmer » crée des tâches que les tests refusent (constaté le 2026-12-13, corrigé le même jour : identifiant « tour- » et module « à préciser avec Denis » par défaut)
 **Symptôme** : `npm test` en échec après `scripts/tournee.js programmer`. **Cause** : la tâche créée n'a pas de rubrique « mise à jour » (module à nourrir), et son identifiant `perso-...` est pris par un essai pour la tâche ajoutée à la main. **Contournement** : compléter la tâche et lui donner un identifiant qui dit son sujet.
+
+## 2026-12-13 : « Droits et règles », le nombre sortait du bouton « En discussion »
+
+- **Symptôme** (signalé par Denis) : avec cinq onglets de même largeur, le texte et le nombre débordaient du bouton.
+- **Cause** : colonnes égales, texte sur une seule ligne.
+- **Correction** : boutons à la largeur de leur contenu, retour à la ligne permis ; vérifié aux largeurs 320, 375, 620, 768 et 850. Règle : ajouter un onglet impose de mesurer débordement sur téléphone, tablette et ordinateur.
+
+## 2026-12-13 : une carte « En discussion » venue du sas bloquait toute la validation
+
+- **Symptôme** : « C'est bon, je valide » refusait les six éléments (« Les vérifications automatiques ont échoué »), fiches comprises. Deux « [object Object] » s'affichaient aussi à la place du texte des fiches.
+- **Cause** : l'outil écrivait la carte sans la ligne « Revoir le », que les contrôles exigent ; une seule carte refusée annule toute la publication. La fenêtre affichait le corps d'une fiche sans le mettre en texte.
+- **Correction** : la date de retour est écrite avec la carte (date annoncée dans le texte, sinon une semaine plus tard) ; le texte des fiches s'affiche avant et après. Règle : un nouveau type de contenu se teste jusqu'à la publication, pas seulement jusqu'au sas.

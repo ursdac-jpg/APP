@@ -176,11 +176,11 @@ function _nvCarteDe(n) { return n.carte || _NV_AUTRE_CARTE; }
 var _NV_NOMS_COURTS = { accompagnement: 'Accompagnement et insertion', former: 'Se former', seniors: 'Après 50 ans et retraite', region: 'Près de chez vous', budget: 'Budget et droits', justice: 'Sortie de détention', employeurs: 'Employeurs' };
 var _NV_ICONES_CHIFFRES = { prix: 'bi-cart3', salaires: 'bi-cash-stack', emploi: 'bi-briefcase' };
 var _NV_PHRASES = {
-  regles: { tout: 'Les nouveautés d’abord, puis ce qui va changer, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Déjà décidé, pas encore appliqué. Le plus proche en premier.' },
+  regles: { tout: 'Les nouveautés d’abord, puis ce qui va changer, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Déjà décidé, pas encore appliqué. Le plus proche en premier.', discussion: 'Des mesures qui font débat, sans décision définitive. Elles peuvent encore changer ou être abandonnées.', abandon: 'Ce qui s’est arrêté ou a été abandonné. Gardé pour mémoire, avec ce qui existe aujourd’hui quand il y a un remplacement.' },
   chiffres: { tout: 'Les nouveaux chiffres d’abord, puis ce qui est annoncé, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Les prochains chiffres déjà annoncés.' },
   appli: { tout: 'Les nouveautés d’abord, puis le reste mois par mois.', nouveau: 'Ajouté à l’application depuis moins de 7 jours.' }
 };
-var _NV_ZONE_PREMIERS = { nouveau: 4, avenir: 3 };
+var _NV_ZONE_PREMIERS = { nouveau: 4, avenir: 3, discussion: 3 };
 // L'habillage d'une carte : le thème (avec sa petite icône, montrée sur téléphone), la grande icône à côté de « Lire », et le repère « Nouveau » dans l'onglet « À venir ».
 function _nvHabillage(nom, icone, marquer) {
   return {
@@ -190,20 +190,33 @@ function _nvHabillage(nom, icone, marquer) {
   };
 }
 // « Que voulez-vous voir ? » avec « Signaler », les onglets et la phrase de l'onglet choisi. nbAvenir = null : pas d'onglet « À venir ».
-function _nvTeteHtml(ent, onglet, nbNeufs, nbAvenir, signaler) {
+function _nvTeteHtml(ent, onglet, nbNeufs, nbAvenir, signaler, nbDiscussion, nbAbandon) {
   var onglets = [['tout', 'bi-list-ul', 'Tout', null], ['nouveau', 'bi-stars', 'Nouveau', nbNeufs]];
   if (nbAvenir !== null) { onglets.push(['avenir', 'bi-hourglass-split', 'À venir', nbAvenir]); }
+  if (nbDiscussion !== undefined) { onglets.push(['discussion', 'bi-chat-dots', 'En discussion', nbDiscussion]); }   // « Droits et règles » seulement
+  if (nbAbandon !== undefined) { onglets.push(['abandon', 'bi-x-circle', 'Abandonné', nbAbandon]); }
   return '<div class="nv-question"><h2>Que voulez-vous voir ?</h2>' + signaler + '</div>' +
     '<div class="nv-onglets" role="group" aria-label="Choisir ce que vous voulez voir">' + onglets.map(function (o) {
       return '<button type="button" class="nv-onglet" data-nv-onglet="' + o[0] + '" aria-pressed="' + (o[0] === onglet) + '"><i class="bi ' + o[1] + '" aria-hidden="true"></i>' + o[2] + (o[3] === null ? '' : '<span class="nv-onglet-n">' + o[3] + '</span>') + '</button>';
     }).join('') + '</div>' +
     '<p class="nv-phrase">' + _NV_PHRASES[ent][onglet] + '</p>';
 }
-// Une zone (verte : nouveau ; jaune : à venir). Au-delà de `premiers`, le reste attend derrière un bouton ; jamais un bouton pour une seule carte.
+var _NV_ZONE_TITRES = { nouveau: ['bi-stars', 'Nouveau'], avenir: ['bi-hourglass-split', 'À venir'], discussion: ['bi-chat-dots', 'En discussion'] };
+// Où suivre les sujets en discussion (data/sitesSuivi.js) : sous les mesures, rangé derrière un bouton.
+function _nvSitesSuivi() {
+  if (typeof SITES_DE_SUIVI === 'undefined') { return ''; }
+  return '<details class="cc-legende nv-sites"><summary><i class="bi bi-globe2" aria-hidden="true"></i> Où suivre ces sujets<i class="bi bi-chevron-down cc-legende-fleche" aria-hidden="true"></i></summary><div class="nv-sites-boite">' +
+    SITES_DE_SUIVI.map(function (g) {
+      return '<p class="cc-legende-titre">' + _nvEchap(g.groupe) + '</p>' + (g.aide ? '<p class="nv-sites-aide">' + _nvEchap(g.aide) + '</p>' : '') + '<ul>' + g.sites.map(function (s) {
+        return '<li><a class="nv-chf-srcb" href="' + _nvEchap(s.url) + '" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> ' + _nvEchap(s.nom) + '</a><span>' + _nvEchap(s.quoi) + '</span></li>';
+      }).join('') + '</ul>';
+    }).join('') + '</div></details>';
+}
+// Une zone (verte : nouveau ; jaune : à venir ; rose : en discussion). Au-delà de `premiers`, le reste attend derrière un bouton ; jamais un bouton pour une seule carte.
 function _nvZoneHtml(type, items, rendre, premiers, quoi) {
   if (!items.length) { return ''; }
   var n = items.length <= premiers + 1 ? items.length : premiers, autres = items.slice(n);
-  return '<section class="nv-zone nv-zone--' + type + '"><h2 class="nv-zone-titre">' + (type === 'nouveau' ? '<i class="bi bi-stars" aria-hidden="true"></i> Nouveau' : '<i class="bi bi-hourglass-split" aria-hidden="true"></i> À venir') + '</h2>' +
+  return '<section class="nv-zone nv-zone--' + type + '"><h2 class="nv-zone-titre">' + '<i class="bi ' + _NV_ZONE_TITRES[type][0] + '" aria-hidden="true"></i> ' + _NV_ZONE_TITRES[type][1] + '</h2>' +
     items.slice(0, n).map(rendre).join('') +
     (autres.length ? '<div data-nv-autres hidden>' + autres.map(rendre).join('') + '</div><div class="nv-plus-rang pb-2"><button type="button" class="nv-btn-ovale" data-nv-voir-autres="1"><i class="bi bi-plus-circle" aria-hidden="true"></i> Voir les ' + autres.length + ' autres' + (quoi ? '<span class="nom-large"> ' + quoi + '</span>' : '') + '</button></div>' : '') +
     '</section>';
@@ -226,7 +239,7 @@ function _nvBrancherSuite(zone, idPlus, idTout, surPlus, surTout) {
   var plus = zone.querySelector('#' + idPlus), tout = zone.querySelector('#' + idTout);
   var garder = function (agir) {
     return function () {
-      var ouvertes = ['nouveau', 'avenir'].filter(function (type) { var a = zone.querySelector('.nv-zone--' + type + ' [data-nv-autres]'); return a && !a.hidden; });
+      var ouvertes = ['nouveau', 'avenir', 'discussion'].filter(function (type) { var a = zone.querySelector('.nv-zone--' + type + ' [data-nv-autres]'); return a && !a.hidden; });
       var y = window.pageYOffset;
       agir();
       ouvertes.forEach(function (type) { var z = zone.querySelector('.nv-zone--' + type); if (z) { _nvDeplierZone(z); } });
@@ -247,13 +260,23 @@ function _nvListeOnglet(ent, onglet, liste, aujIso, rendre, limite, filtre) {
   var avecRepere = function (e) { return rendre(e, nvEstRecent(ent, e, aujIso)); };
   if (onglet === 'nouveau') { return { html: _nvZoneHtml('nouveau', r.neufs, simple, r.neufs.length) || rien('Rien de nouveau ces 7 derniers jours.', 'Rien de nouveau ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
   if (onglet === 'avenir') { return { html: _nvZoneHtml('avenir', r.avenir, avecRepere, r.avenir.length) || rien('Rien d’annoncé pour l’instant.', 'Rien d’annoncé ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
+  if (onglet === 'discussion') { return { html: (_nvZoneHtml('discussion', r.discussion, avecRepere, r.discussion.length) || rien('Aucune mesure suivie pour l’instant.', 'Aucune mesure en discussion ne correspond à votre recherche ou à vos filtres.')) + _nvSitesSuivi(), reste: [] }; }
+  // « Abandonné » (consigne 876) : tout ce qui s'est arrêté, rangé par mois, du plus récent au plus ancien.
+  if (onglet === 'abandon') {
+    var moisA = '', cleA = '';
+    liste.filter(function (e) { return e.statut === 'abandonne'; }).sort(function (x, y) { return x.date < y.date ? 1 : -1; }).forEach(function (e) {
+      if (e.date.slice(0, 7) !== cleA) { cleA = e.date.slice(0, 7); moisA += '<h2 class="nv-mois">' + _nvEchap(nvMoisFr(e.date)) + '</h2>'; }
+      moisA += rendre(e, false);
+    });
+    return { html: moisA || rien('Rien d’abandonné pour l’instant.', 'Aucune mesure abandonnée ne correspond à votre recherche ou à vos filtres.'), reste: [] };
+  }
   var cle = '', mois = '';
   r.reste.slice(0, limite).forEach(function (e) {
     if (e.date.slice(0, 7) !== cle) { cle = e.date.slice(0, 7); mois += '<h2 class="nv-mois">' + _nvEchap(nvMoisFr(e.date)) + '</h2>'; }
     mois += rendre(e, false);
   });
   var zoneNeufs = ent === 'appli' ? _nvZoneHtml('nouveau', r.neufs, simple, _NV_APPLI_NEUFS, 'nouveautés') : _nvZoneHtml('nouveau', r.neufs, simple, _NV_ZONE_PREMIERS.nouveau);
-  return { html: zoneNeufs + _nvZoneHtml('avenir', r.attente, simple, _NV_ZONE_PREMIERS.avenir) + mois, reste: r.reste };
+  return { html: zoneNeufs + _nvZoneHtml('avenir', r.attente, simple, _NV_ZONE_PREMIERS.avenir) + _nvZoneHtml('discussion', r.discussion, avecRepere, _NV_ZONE_PREMIERS.discussion) + mois, reste: r.reste };
 }
 // Les onglets et les boutons « Voir les N autres » des zones. f = les filtres de la partie ; redessiner() = redessine la partie sans bouger l'écran.
 function _nvBrancherOnglets(zone, f, redessiner, depart) {
@@ -437,7 +460,7 @@ function _nvBrancherPanneau(zone) {
 // (consigne 418, lot 3 ; maquette docs/MAQUETTE_NOUVEAUTES_FILTRES_ET_DEJA_VU_2026-11-16.html). Tout est affiché au départ (consigne 420) ; ce qui est À VENIR reste en tête de la liste.
 // Les 6 derniers mois sont lus d'abord ; les mois plus anciens sont lus juste après, en arrière-plan : rien ne disparaît avec le temps.
 var _NV_LIB_PERIODE_REGLES = { 'avenir': 'À venir', '7': '7 derniers jours', '30': '30 derniers jours', '60': '60 derniers jours', 'anciens': 'Plus anciens', 'tout': 'Toute la période' };
-var _NV_LIB_GENRE = { '*': 'Tout', nouvelle: 'Nouvelles fiches', maj: 'Fiches mises à jour', officiel: 'Changements officiels' };
+var _NV_LIB_GENRE = { '*': 'Tout', nouvelle: 'Nouvelles fiches', maj: 'Fiches mises à jour', officiel: 'Changements officiels', abandonne: 'Abandonné' };
 var _NV_LIB_GENRE_PASTILLE = { nouvelle: 'Nouvelle fiche', maj: 'Fiche mise à jour', officiel: 'Changement officiel' };
 var _NV_NB_CADRES_VISIBLES = 8;
 var _NV_PAS_REGLES = 20;
@@ -446,7 +469,7 @@ _nvFiltres.regles = _nvFiltresReglesNeufs(true);
 _nvFiltres.chiffres = _nvFiltresReglesNeufs(true);
 // Les deux entrées « liste filtrable » (règles, chiffres) partagent UNE SEULE mécanique (onglets, barre de filtres, pastilles, « Voir les suivants ») : seuls ces textes et le dessin d'une carte diffèrent.
 var _NV_LISTES = {
-  regles: { filtre: 'les droits et les règles', libCadre: 'Cadre', toutCadre: 'Tous les cadres', genres: ['nouvelle', 'maj', 'officiel'], recherche: 'Chercher un mot (Smic, APL, CPF…)', ariaRecherche: 'Chercher dans les droits et les règles',
+  regles: { filtre: 'les droits et les règles', libCadre: 'Cadre', toutCadre: 'Tous les cadres', genres: ['nouvelle', 'maj', 'officiel', 'abandonne'], recherche: 'Chercher un mot (Smic, APL, CPF…)', ariaRecherche: 'Chercher dans les droits et les règles',
     vusTout: 'Vous avez tout vu : aucune fiche ni aucun changement nouveau depuis votre dernière visite.', nomCadre: function (c) { return _nvNomCadre(c); } },
   chiffres: { filtre: 'les chiffres', libCadre: 'Sujet', toutCadre: 'Tous les sujets', genres: ['nouvelle', 'maj'], recherche: 'Chercher un mot (chômage, Smic, prix…)', ariaRecherche: 'Chercher dans les chiffres',
     vusTout: 'Vous avez tout vu : aucune fiche nouvelle ni mise à jour depuis votre dernière visite.', nomCadre: function (c) { return (typeof COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES !== 'undefined' && COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES[c]) || c; } }
@@ -500,6 +523,7 @@ function _nvCorpsRegles() {
   var avantGenre = nvReglesFiltrer(toutes, f, ctx, 'genre'), avantCadre = nvReglesFiltrer(toutes, f, ctx, 'cadre'), avantPeriode = nvReglesFiltrer(toutes, f, ctx, 'periode');
   var nbGenre = { nouvelle: 0, maj: 0, officiel: 0, avenir: 0 };
   avantGenre.forEach(function (e) { nbGenre[e.genre]++; });
+  nbGenre.abandonne = avantGenre.filter(function (e) { return e.statut === 'abandonne'; }).length;
   var nbCadre = {};
   avantCadre.forEach(function (e) { nbCadre[e.cadre] = (nbCadre[e.cadre] || 0) + 1; });
   // Les vrais cadres d'abord (les plus fournis en tête), puis les deux cadres qui n'existent que pour ce filtre.
@@ -543,7 +567,8 @@ function _nvCorpsRegles() {
       (f.q ? 'Rien trouvé pour « ' + _nvEchap(f.q) + ' » avec ces filtres.' : (tousVus ? cfg.vusTout : 'Rien ne correspond à ce filtre.')) + '</strong></p>' +
       '<button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>';
   }
-  return _nvTeteHtml(ent, onglet, rep.neufs.length, rep.avenir.length, _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)', '', true)) + filtres +
+  return _nvTeteHtml(ent, onglet, rep.neufs.length, rep.avenir.length, _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)', '', true), ent === 'regles' ? rep.discussion.length : undefined,
+    ent === 'regles' ? liste.filter(function (e) { return e.statut === 'abandonne'; }).length : undefined) + filtres +
     (ent === 'regles' && liste.length && typeof comprendreLeCadreRenduLegende === 'function' ? comprendreLeCadreRenduLegende(true, true) : '') + corps;
 }
 

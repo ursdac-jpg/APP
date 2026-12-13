@@ -7,7 +7,7 @@ tags: [clause sociale, marchés publics, heures d'insertion, facilitateur, PLIE,
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-11
+verifie_le: 2026-12-13
 lexique:
   - terme: "clause sociale d'insertion"
     definition: "Disposition d'un marché public qui oblige l'entreprise retenue à réserver un volume d'heures de travail à des personnes éloignées de l'emploi."
@@ -23,6 +23,8 @@ sources:
   - economie-clauses-sociales
   - ville-emploi-clause-sociale
   - economie-daj-loi-climat-commande-publique-2026
+  - ville-emploi-consolidation-clause
+  - ville-emploi-fiche-facilitateur
 ce_qui_change_souvent:
   - "Les marchés concernés par des clauses sur un territoire"
   - "Le périmètre et les moyens des PLIE"
@@ -36,8 +38,9 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : l'échéance de la loi Climat et résilience est passée ; la page de la Direction des affaires juridiques (écrite le 23/07/2026), ajoutée aux sources, confirme l'entrée en vigueur de l'article 35 le 22 août 2026 ; la phrase est mise à jour"
   - "2026-12-02 : relue le 02/12/2026 : Légifrance affiche l'article L. 2112-2-1 en vigueur depuis le 22 août 2026 (plafond de cinq ans après la loi du 22 août 2021) mais service-public.gouv.fr écrit à partir du 21 août ; le jour exact n'est pas tranché, la phrase dit donc en août 2026"
   - "2026-12 : paragraphe sur la règle de droit remplacé par un renvoi vers la fiche destinée aux entreprises, pour que les deux fiches ne disent pas deux fois la même chose (recherche de doublons du 2026-12-10)"
+  - "2026-12-13 : paragraphes « Qui paie » ajoutés d'après la synthèse nationale de l'Alliance Villes Emploi (données à fin 2022) et sa fiche sur le rôle du facilitateur"
 phrase_generale: "Certains marchés publics réservent des heures de travail à des personnes en insertion, et le plan local pour l'insertion et l'emploi accompagne ces personnes. Le nombre d'heures, les publics concernés et les contacts changent selon les territoires : le plus sûr est de demander à votre conseiller ou de consulter les sources officielles indiquées plus bas."
-maj_resume: "2026-12-11 : La règle de droit est maintenant expliquée sur la fiche destinée aux entreprises, avec un renvoi."
+maj_resume: "2026-12-13 : Ajout : qui paie les clauses sociales et les postes de facilitateur."
 collecte: accompagnement.collecte.md
 ---
 
@@ -52,3 +55,9 @@ Une personne du service public de l'emploi local, le facilitateur de la clause s
 Ce facilitateur travaille en général au sein d'un plan local pour l'insertion et l'emploi, ou d'une maison de l'emploi : une structure qui coordonne, sur un territoire, l'accompagnement des personnes les plus éloignées de l'emploi et l'animation de ces clauses.
 
 Pour vous, cela veut dire qu'il existe, près de chez vous, des postes accessibles via ces marchés. On y accède sur orientation de votre conseiller ou d'un travailleur social, qui connaît les chantiers en cours. N'hésitez pas à leur demander si des clauses sociales sont ouvertes dans votre secteur.
+
+**Qui paie les clauses sociales ?** La clause n'a pas de caisse à part : c'est une condition écrite dans un marché public, et l'entreprise qui gagne le marché fait réaliser les heures dans ce cadre.
+
+Ce qui demande un financement, c'est le poste du facilitateur. Il est le plus souvent salarié d'un plan local pour l'insertion et l'emploi ou d'une maison de l'emploi, et il peut aussi être porté par une commune, un regroupement de communes, un département ou une association. Les moyens varient donc d'un territoire à l'autre.
+
+Le réseau national Alliance Villes Emploi comptait 583 facilitateurs dans 369 structures à la fin de 2022. L'État avait alors lancé un appel à projets pour financer 185 postes à temps plein de facilitateurs et de coordinateurs. Nous n'avons pas trouvé de budget national unique plus récent : pour votre territoire, demandez à la structure qui anime la clause.

@@ -159,10 +159,18 @@ function nvEstRecent(entree, e, aujIso) {
 }
 // Ce qui compte sur le porte-voix : les « Nouveau » pas encore regardés.
 function nvACompter(m, entree, liste, aujIso) { return nvNonVus(m, entree, (liste || []).filter(function (e) { return nvEstRecent(entree, e, aujIso); })); }
+// Une mesure abandonnée reste 60 jours avec les mesures en discussion (la personne qui en a entendu parler doit le savoir), puis rejoint l'historique.
+var NV_JOURS_ABANDON = 60;
+function nvEnDiscussion(e, aujIso) {
+  if (e.statut === 'discussion') { return true; }
+  return e.statut === 'abandonne' && !!e.statutDate && nvJoursEntreIso(e.statutDate, aujIso) <= NV_JOURS_ABANDON;
+}
 // Répartit une liste déjà filtrée et triée : `neufs` (zone verte), `avenir` (date après aujourd'hui, nouveaux compris), `attente` (à venir pas nouveaux : zone jaune de « Tout »), `reste` (mois par mois).
+// `discussion` (zone rose, consigne 853) : les mesures non décidées, à part ; elles ne sont jamais ailleurs.
 function nvRepartir(entree, liste, aujIso) {
-  var r = { neufs: [], avenir: [], attente: [], reste: [] };
+  var r = { neufs: [], avenir: [], attente: [], reste: [], discussion: [] };
   (liste || []).forEach(function (e) {
+    if (nvEnDiscussion(e, aujIso)) { r.discussion.push(e); return; }
     var neuf = nvEstRecent(entree, e, aujIso), av = nvReglesAvenir(e, aujIso);
     if (neuf) { r.neufs.push(e); }
     if (av) { r.avenir.push(e); }
@@ -245,7 +253,7 @@ function nvAppliTexteOk(n, q) { return nvTexteContient([n.titre, n.texte, n.modu
 function nvReglesTexteOk(el, q, libelles) {
   return nvTexteContient(el.titre + ' ' + (libelles.cadre[el.cadre] || '') + ' ' + (libelles.genre[el.genre] || ''), q);
 }
-/* Filtre la liste de « Droits et règles ». f = { montrer: 'tout' | 'nonvus', genre: '*' | 'nouvelle' | 'maj' | 'officiel', periode, date: '' | 'AAAA-MM-JJ' (un jour précis, prioritaire sur la période), cadre: '*' | clé, q }.
+/* Filtre la liste de « Droits et règles ». f = { montrer: 'tout' | 'nonvus', genre: '*' | 'nouvelle' | 'maj' | 'officiel' | 'abandonne' (statut, consigne 876), periode, date: '' | 'AAAA-MM-JJ' (un jour précis, prioritaire sur la période), cadre: '*' | clé, q }.
    ctx = { aujIso, estNeuf(el), libelles: { cadre: {clé: nom}, genre: {clé: nom} } }. `sauf` = 'genre' | 'cadre' | 'periode' : ne pas appliquer ce filtre-là (pour compter ses boutons).
    Au départ tout est affiché (consigne 420) ; « pas encore vu » ne garde que ce qui est nouveau pour la personne (consigne 422 : un clic sur « Nouveau » montre seulement ce qui est nouveau). Tri : l'à venir d'abord (le plus proche en premier), puis du plus récent au plus ancien. */
 function nvReglesFiltrer(liste, f, ctx, sauf) {
@@ -257,7 +265,7 @@ function nvReglesFiltrer(liste, f, ctx, sauf) {
       if (f.date) { if (el.date !== f.date && (el.dates || []).indexOf(f.date) === -1) { return false; } }
       else if (!nvReglesDansPeriode(el, f.periode, ctx.aujIso)) { return false; }
     }
-    if (sauf !== 'genre' && f.genre && f.genre !== '*' && el.genre !== f.genre) { return false; }
+    if (sauf !== 'genre' && f.genre && f.genre !== '*' && (f.genre === 'abandonne' ? el.statut !== 'abandonne' : el.genre !== f.genre)) { return false; }
     if (sauf !== 'cadre' && f.cadre && f.cadre !== '*' && el.cadre !== f.cadre) { return false; }
     return true;
   });
@@ -273,5 +281,5 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { nvTexteContient: nvTexteContient, nvAppliTexteOk: nvAppliTexteOk, nvMemoireNeuve: nvMemoireNeuve, nvLireMemoire: nvLireMemoire, nvEcrireMemoire: nvEcrireMemoire, nvCleElement: nvCleElement, nvEstVu: nvEstVu, nvNonVus: nvNonVus, nvMarquerVus: nvMarquerVus, nvNettoyer: nvNettoyer, nvIsoMoinsJours: nvIsoMoinsJours, NV_CLE_STOCKAGE: NV_CLE_STOCKAGE, NV_JOURS_NOUVEAU: NV_JOURS_NOUVEAU, nvAgeJours: nvAgeJours, nvEstNouveau: nvEstNouveau, nvCompterNouveaux: nvCompterNouveaux, nvDateFr: nvDateFr, nvMoisFr: nvMoisFr, nvGrouperParMois: nvGrouperParMois,
     NV_ENTREES: NV_ENTREES, nvEntreeValide: nvEntreeValide, nvOrigine: nvOrigine, nvLibelleOrigine: nvLibelleOrigine, nvLibelleIdee: nvLibelleIdee, nvTranche: nvTranche, nvLibelleAvant: nvLibelleAvant, nvTotalPastille: nvTotalPastille,
     NV_DOMAINE_CADRE: NV_DOMAINE_CADRE, NV_CADRES_A_PART: NV_CADRES_A_PART, nvCadreDuDomaine: nvCadreDuDomaine, nvDomaineConnu: nvDomaineConnu, nvSansAccents: nvSansAccents, nvReglesFiltrer: nvReglesFiltrer, nvReglesDansPeriode: nvReglesDansPeriode, nvReglesAvenir: nvReglesAvenir, nvJoursEntreIso: nvJoursEntreIso,
-    nvDateArrivee: nvDateArrivee, nvEstRecent: nvEstRecent, nvACompter: nvACompter, nvRepartir: nvRepartir };
+    nvDateArrivee: nvDateArrivee, nvEstRecent: nvEstRecent, nvACompter: nvACompter, nvRepartir: nvRepartir, nvEnDiscussion: nvEnDiscussion };
 }

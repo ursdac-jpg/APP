@@ -30,6 +30,19 @@ Denis demande que tu fasses toute la veille à sa place, le plus loin possible e
 
 **C'est la grande tournée** (consigne 842, 13/12/2026) : tous les passages, de A à G, et dans chacun **toutes** les tâches de l'outil (semaine, mois, trimestre, six mois, année, dates fixes, sites en attente, tous les rayons), dues ou non. La date de la tournée devient la nouvelle ligne de départ des rythmes. Seule exception : la prospection **approfondie**, tous les six mois (la prospection rapide, elle, se fait à chaque fois). Ce travail est profond : aller chercher, comparer, compléter, avec la même présentation des dates et des textes que l'existant.
 
+## Un changement se reporte partout (consignes 858 et 860)
+
+- **Une nouveauté, un chiffre ou une règle qui change ne s'arrête pas à la fiche.** Avant de passer à la suite, cherche l'ancienne valeur ou le nom du dispositif dans `modules/`, `data/` et le Lexique, et mets à jour chaque endroit avec la même source. L'application dit ce qui est vrai maintenant.
+- **Un dispositif qui n'existe plus** disparaît partout : fiches, Lexique, modules, listes. Si un autre le remplace, on parle du remplaçant.
+- **Les chiffres gardent leur histoire** : un trimestre nouveau est un **fichier nouveau** (`AAAA-MM.md`), l'ancien n'est pas écrasé ; la série d'un indicateur s'allonge, elle ne se raccourcit pas.
+- Le point `G.partout` se note en dernier, après cette recherche.
+
+## Aller chercher l'information jusqu'au bout (consigne 863)
+
+Denis autorise l'usage de son Chrome (outils `mcp__claude-in-chrome__*`) pour les pages que la lecture automatique ou le navigateur de l'application n'obtiennent pas. Ordre : lecture directe, navigateur de l'application, puis **Chrome** ; un point ne se note `bloque` qu'après les trois. Refuser les cookies non indispensables, fermer les onglets ouverts par la tournée. **Jamais** remplir ni contourner un contrôle « prouvez que vous êtes humain », jamais de compte, de connexion ni de donnée personnelle : dans ce cas, donner à Denis le lien exact.
+
+La tournée ne réduit jamais le contenu : elle garde la même exigence qu'au 13/12/2026 (chaque page source rouverte, montants et dates comparés, chiffres reportés partout) et propose des ajouts utiles.
+
 ## Rien d'oublié
 
 **Toute la maintenance de l'application passe par la tournée** : veille, fiches, chiffres (trimestre et année), Lexique, réseau, adresses, « Qui fait quoi », prospection, tâches programmées. La liste est tenue par le script (`node scripts/tournee.js points`, les points dus sont marqués). Chaque point se note après l'avoir fait, jamais d'avance ni en bloc :
@@ -51,7 +64,7 @@ Un passage refuse de se fermer tant qu'un point n'a pas été regardé. La tourn
 
 ## Les tâches de l'outil et leurs dates
 
-- **« À jour » dans l'outil** : seulement par `node scripts/tournee.js marquer`, qui ne date que les tâches dont tous les points sont lus, sans blocage ni proposition en attente. Les propositions se datent à la mise en ligne (`marquer --valide`). Ne jamais écrire `outils/passages.json` à la main.
+- **« À jour » dans l'outil** : seulement par `node scripts/tournee.js marquer`, qui date les tâches dont tous les points sont lus, sans blocage. La date dit quand la tâche a été vérifiée (consigne 879) : une proposition en attente ne la retient pas, elle est signalée au bilan. Ne jamais écrire `outils/passages.json` à la main.
 - **Tâches programmées** (`A.tache-...`) : une tâche due se traite ; si la publication n'a pas encore eu lieu, donne-lui sa nouvelle date (`redater`, jamais `rien`). Une tâche à venir : vérifie sa date sur la source (`rien` si elle est bonne, `redater` sinon).
 - **Parutions annoncées** : chaque fois qu'une page annonce une publication, une entrée en vigueur ou une échéance à date, programme la vérification (`programmer`). C'est obligatoire.
 
@@ -77,6 +90,13 @@ La tournée est longue et tient d'ordinaire en plusieurs séances. Elle reprend 
 - Écrire un chiffre de mémoire ou présenter une supposition comme un fait.
 - Laisser un fichier du projet modifié et non enregistré : l'outil de Denis vérifie tout le projet à chaque enregistrement, un travail à moitié fait bloque ses validations.
 - Modifier le code de l'application ou de l'outil pendant la tournée : un défaut trouvé se note au bilan et se corrige ensuite.
+
+## Tout passe par la fenêtre « Lire et valider » (consigne 881)
+
+- **Tout ce que la tournée capte, rédige ou met à jour attend dans la fenêtre** avant d'exister dans l'application : sas, liste des mots, ou proposition d'écran, avec une entrée dans `resultats`. Cela vaut aussi pour une fiche ou une mise à jour que Denis demande pendant la tournée : elle va dans son sas, jamais écrite directement.
+- **Un seul bouton** : « C'est bon, je valide » publie tout, y compris les chiffres, le portrait, l'Europe et la note du réseau, puis ajoute la ligne « Nouveautés » et date les tâches. Denis ne doit aller sur aucun autre écran : une proposition qui resterait bloquée (partie manquante, valeur « à vérifier ») se complète avant le bilan.
+- Une proposition `chiffres.md`, `portrait.md` ou `ue.md` est **complète** (toutes les parties de la version actuelle), sinon le bouton la refuse.
+- Jamais de `lexique.md` pendant la tournée : les mots se rédigent en entier avec `node scripts/tournee.js mots`.
 
 ## Règles de toute la tournée
 

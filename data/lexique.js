@@ -1436,7 +1436,7 @@ var LEXIQUE_FICHES = [
     id: 'qpv', titre: 'QPV (quartier prioritaire de la politique de la ville)', titreDeTri: 'QPV quartier prioritaire de la politique de la ville',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-administratif'],
     variantesRecherche: ['quartier prioritaire', 'zone urbaine sensible', 'aides emploi quartier'],
-    corps: "Un QPV est un quartier urbain classé par l'État parmi les plus fragiles, selon le niveau de revenu de ses habitants. Y résider ouvre droit à des dispositifs spécifiques d'aide à l'emploi, comme l'emploi franc. Le classement se vérifie à l'adresse exacte, pas à la ville entière : deux rues voisines peuvent être traitées différemment.",
+    corps: "Un QPV est un quartier urbain classé par l'État parmi les plus fragiles, selon le niveau de revenu de ses habitants. Y résider ouvre droit à des dispositifs spécifiques d'aide à l'emploi. L'emploi franc, une ancienne aide à l'embauche liée à ces quartiers, est arrêté. Le classement se vérifie à l'adresse exacte, pas à la ville entière : deux rues voisines peuvent être traitées différemment.",
     relations: [
       { ficheId: 'emploi-franc', type: 'voir-aussi' },
       { ficheId: 'frr', type: 'voir-aussi' },
@@ -1657,6 +1657,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["plan local pour l'insertion et l'emploi", 'plan local insertion emploi', "accompagnement renforcé vers l'emploi", 'coordination des acteurs de l\'insertion'],
     corps: "Le PLIE (plan local pour l'insertion et l'emploi) est un dispositif territorial qui coordonne les actions de plusieurs acteurs (structures d'insertion, employeurs, collectivités, entre autres) pour accompagner vers l'emploi les personnes rencontrant des difficultés particulières, sur un bassin géographique donné.",
     relations: [
+      { ficheId: 'fonds-social-europeen', type: 'voir-aussi' },
       { ficheId: 'siae', type: 'voir-aussi' }
     ]
   },
@@ -2253,6 +2254,25 @@ var LEXIQUE_FICHES = [
     },
     relations: [
       { ficheId: 'reconversion', type: 'voir-aussi' }, { ficheId: 'frein-emploi', type: 'voir-aussi' }, { ficheId: 'cep', type: 'voir-aussi' }
+    ]
+  },
+  {
+    id: 'fonds-social-europeen', titre: 'Fonds social européen (FSE+)', titreDeTri: 'Fonds social européen', type: 'terme',
+    univers: 'accompagnement-insertion', registres: ['langage-administratif', 'langage-cip'],
+    variantesRecherche: ['FSE', 'FSE+', 'argent européen', 'financement européen insertion'],
+    corps: "Le Fonds social européen, ou FSE+, est l'argent de l'Union européenne pour l'emploi, la formation et l'inclusion. Il paie une partie d'un projet porté par une structure, jamais sa totalité : au plus 60 % en Dordogne et en Haute-Vienne dans le programme national 2021 à 2027. Pour le détail, voyez la fiche « L'argent européen pour l'insertion » dans Comprendre le cadre.",
+    detailsAJour: {
+      phraseGenerale: "Le Fonds social européen est l'argent de l'Union européenne pour l'emploi, la formation et l'inclusion. Il ne paie qu'une partie d'un projet : la part dépend de la région, et l'appel à projets la précise.",
+      verifieLe: '2026-12-13',
+      source: { nom: 'Fonds social européen : le programme national (fse.gouv.fr)', url: 'https://fse.gouv.fr/programmes-nationaux/le-programme-national-fse' },
+      lignes: [
+        { libelle: "Part maximale payée par l'Europe en Dordogne et en Haute-Vienne (programme national)", valeur: '60 % du coût de l’action', categorie: 'montant', peutChanger: true },
+        { libelle: 'Argent du Fonds pour la France', valeur: '6,7 milliards d’euros de 2021 à 2027', categorie: 'montant', peutChanger: true }
+      ]
+    },
+    relations: [
+      { ficheId: 'plie', type: 'voir-aussi' },
+      { ficheId: 'clause-sociale', type: 'voir-aussi' }
     ]
   },
   {
@@ -5972,8 +5992,8 @@ var LEXIQUE_FICHES = [
     titre: "Compte professionnel de prévention (points de pénibilité)",
     titreDeTri: "Compte professionnel de prevention", type: 'terme',
     univers: 'conditions-travail', registres: ['langage-administratif'],
-    variantesRecherche: ["C2P", "points de pénibilité", "compte pénibilité", "compte personnel de prévention de la pénibilité"],
-    corps: "Le compte professionnel de prévention, ou C2P, est un compte de points que gagne un salarié du secteur privé quand son employeur déclare qu'il a été exposé à certaines conditions de travail difficiles, comme le travail de nuit. On l'appelle encore « compte pénibilité » ou « points de pénibilité ». Six facteurs sont pris en compte : le travail de nuit, le travail en équipes successives alternantes, le travail répétitif, le bruit, les températures extrêmes et les activités en milieu hyperbare (hautes pressions), et seulement au-delà d'un seuil d'exposition. Un salarié présent toute l'année et exposé à un facteur gagne 4 points par an, 8 s'il est exposé à deux facteurs. Il n'a aucune démarche à faire pour les gagner : c'est l'employeur qui déclare l'exposition dans la déclaration sociale nominative. Les points restent acquis jusqu'à leur utilisation ou jusqu'au départ en retraite, même si la personne change d'employeur ou connaît des périodes sans emploi. Ils servent à financer une formation pour accéder à un emploi non exposé ou moins exposé (les 20 premiers points sont réservés à cet usage, sauf exceptions selon l'année de naissance), à travailler à temps partiel sans perte de salaire, ou à partir plus tôt à la retraite (10 points donnent un trimestre, jusqu'à 8 trimestres). Les salariés d'un régime spécial de retraite (SNCF, RATP, industries électriques et gazières) n'acquièrent pas de points.",
+    variantesRecherche: ["C2P", "points de pénibilité", "compte pénibilité", "usure professionnelle"],
+    corps: "Le compte professionnel de prévention, ou C2P, est un compte de points que gagne un salarié du secteur privé quand son employeur déclare qu'il a été exposé à certaines conditions de travail difficiles, comme le travail de nuit. On l'appelle encore « compte pénibilité » ou « points de pénibilité ». Six facteurs sont pris en compte : le travail de nuit, le travail en équipes successives alternantes, le travail répétitif, le bruit, les températures extrêmes et les activités en milieu hyperbare (hautes pressions), et seulement au-delà d'un seuil d'exposition. Un salarié présent toute l'année et exposé à un facteur gagne 4 points par an, 8 s'il est exposé à deux facteurs. Il n'a aucune démarche à faire pour les gagner : c'est l'employeur qui déclare l'exposition dans la déclaration sociale nominative. Les points restent acquis jusqu'à leur utilisation ou jusqu'au départ en retraite, même si la personne change d'employeur ou connaît des périodes sans emploi. Ils servent à financer une formation pour accéder à un emploi non exposé ou moins exposé, ou un projet de changement de métier avec Transitions Pro (les 20 premiers points sont réservés à ces deux usages, sauf exceptions selon l'année de naissance), à travailler à temps partiel sans perte de salaire, ou à partir plus tôt à la retraite (10 points donnent un trimestre, jusqu'à 8 trimestres). Les salariés d'un régime spécial de retraite (SNCF, RATP, industries électriques et gazières) n'acquièrent pas de points.",
     detailsAJour: {
       verifieLe: "2026-11-03",
       source: { nom: "Service-public.fr, fiche « Compte professionnel de prévention (C2P) » (page vérifiée le 10 avril 2026) et Ameli", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F15504" },

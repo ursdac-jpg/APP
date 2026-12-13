@@ -23,6 +23,12 @@ sources:
   - "transports-nouvelle-aquitaine-tad | Le transport à la demande (TAD) en Nouvelle-Aquitaine | https://transports.nouvelle-aquitaine.fr/transports-la-demande | 2026-09-04"
   - "service-public-leasing-social | Service Public : location sociale de voitures électriques (leasing social 2026) | https://www.service-public.gouv.fr/particuliers/vosdroits/F39280 | 2026-11-03"
   - "mes-aides-france-travail-aide-mobilite-somme | Mes aides France Travail : aides à la mobilité (page du département de la Somme) | https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/departement-somme/aides-a-la-mobilite-somme | 2026-11-05"
+  - "economie-financer-le-permis | Comment financer votre permis de conduire ? | https://www.economie.gouv.fr/particuliers/gerer-mon-argent/gerer-mon-budget-et-mon-epargne/comment-financer-votre-permis-de-conduire | 2026-12-13"
+  - "assemblee-fin-aide-permis-apprentis | Assemblée nationale : réponse sur la fin de l’aide au permis des apprentis | https://questions.assemblee-nationale.fr/q17/17-13752QE.htm | 2026-12-13"
+  - "economie-fin-prime-conversion | Aides à l’achat de véhicules : les dispositifs évoluent (2 décembre 2024) | https://www.economie.gouv.fr/actualites/aides-lacquisition-de-vehicules-peu-polluants-les-dispositifs-evoluent | 2026-12-13"
+  - "francetravail-deliberation-2025-48 | France Travail : délibération 2025-48 qui supprime l’aide au permis | https://bo.francetravail.org/bulletinsofficiels/deliberation-n-2025-48-du-27-novembre-2025-bo-n-2025-73.html?type=dossiers/2025/bo-n-2025-73-du-4-decembre-2025 | 2026-12-13"
+  - "legifrance-loi-finances-2026 | Légifrance : loi de finances pour 2026, article 202 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053508155 | 2026-12-13"
+  - "legifrance-decret-2024-1084 | Légifrance : décret 2024-1084 sur les aides aux véhicules | https://www.legifrance.gouv.fr/loda/id/JORFTEXT000050690951 | 2026-12-13"
 structures:
   - "mes-aides-france-travail | Mes aides France Travail : annuaire des aides à la mobilité, des garages solidaires et des plateformes mobilité, filtrable par territoire | https://mes-aides.francetravail.fr/ | 2026-09-04"
   - "france-mobilites-solutions | France Mobilités : recensement des solutions de mobilité solidaire par territoire | https://www.francemobilites.fr/ | 2026-09-04"

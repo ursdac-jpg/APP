@@ -168,3 +168,13 @@ test('envoi : quand la version en ligne est connue, seul ce qui n\'y est pas res
     assert.strictEqual(e.etat().nbFichiers, 0);
   } finally { nettoyer(d); }
 });
+
+test('ce qui est écrit et pas encore en ligne est nommé simplement, sans les fichiers techniques', () => {
+  const { ecritsDe } = require('../outils/veilleEnvoi.js');
+  const l = ecritsDe(['modules/comprendre-le-cadre/contenu/emploi/README.md', 'modules/comprendre-le-cadre/contenu/emploi/emploi.collecte.md', 'modules/comprendre-le-cadre/contenu/emploi/emploi-x.md', 'modules/comprendre-le-cadre/contenu/balayage/2026-12.md', 'data/lexique.js', 'css/style.css'],
+    (c) => (c.indexOf('balayage') !== -1 ? '## Emploi\n### Ancienne\nCe qui change : rien\n' : null),
+    (c) => (c.indexOf('balayage') !== -1 ? '## Emploi\n### Ancienne\nCe qui change : rien\n### Neuve\nStatut : en discussion\nCe qui change : ceci\n' : '---\ntitre: "Une fiche"\n---\nLe texte.\n'));
+  assert.deepEqual(l.map((x) => x.genre + ' ' + x.titre), ['neuf Une fiche', 'maj Ce qui a changé : décembre 2026', 'maj Les mots du Lexique']);
+  assert.equal(l[0].texte, 'Le texte.');
+  assert.equal(l[1].texte, 'Nouvelle : Neuve\nStatut : en discussion\nceci');
+});

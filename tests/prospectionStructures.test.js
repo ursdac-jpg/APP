@@ -152,7 +152,7 @@ test('ressemblance : la même structure sous un autre nom est signalée, une str
   assert.ok(r.candidates[0].avertissements.some((a) => /ressemble à une fiche déjà publiée/.test(a)));
 });
 
-test('l\'adresse du fichier part au sas : casse refaite si tout est en majuscules, 12 colonnes si le fichier n\'en donne pas', () => {
+test('l\'adresse du fichier part au sas : casse refaite si tout est en majuscules, écartée sans adresse ou sans téléphone, effectif affiché', () => {
   assert.strictEqual(adresseLisible('PLACE DU CHAMP DE FOIRE', '24300', 'Nontron').texte, 'Place du Champ de Foire, 24300 Nontron');
   assert.strictEqual(adresseLisible("AVENUE D'AQUITAINE", '24000', 'Périgueux').texte, "Avenue d'Aquitaine, 24000 Périgueux");
   assert.strictEqual(adresseLisible('Place PAUL BERT', '24300', 'Nontron').converti, false, 'une adresse déjà en casse mixte est gardée telle quelle');
@@ -161,8 +161,12 @@ test('l\'adresse du fichier part au sas : casse refaite si tout est en majuscule
   const c = preparer([fiche({ adresse: 'RUE DE LA PAIX', siret: '33333333333333' })], { aujourdhui: AUJOURDHUI, officiel: off }).candidates[0];
   assert.strictEqual(c.adresseRegistre, 'Rue de la Paix, 87000 Limoges');
   assert.ok(c.avertissements.some((a) => /adresse écrite en majuscules/.test(a)));
-  const sans = preparer([fiche({ adresse: '', siret: '33333333333333' })], { aujourdhui: AUJOURDHUI, officiel: off }).candidates[0];
-  assert.strictEqual(sans.ligne.split(' | ').length, 12);
+  // Règle de Denis (13/12/2026) : sans adresse fixe ou sans téléphone, la structure n'est plus proposée.
+  const sans = preparer([fiche({ adresse: '', siret: '33333333333333' }), fiche({ nom: 'SANS TELEPHONE', telephone: '', siret: '33333333333333' })], { aujourdhui: AUJOURDHUI, officiel: off });
+  assert.strictEqual(sans.candidates.length, 0);
+  assert.strictEqual(sans.compte.sansAdresseOuTel, 2);
+  const grande = preparer([fiche({ siret: '33333333333333' })], { aujourdhui: AUJOURDHUI, officiel: { '33333333333333': { etat: 'A', commune: 'Limoges', effectif: '21' } } }).candidates[0];
+  assert.strictEqual(grande.effectif, '50 à 99 salariés');
 });
 
 test('un ancien résultat (ligne à 12 colonnes) est mis à niveau sans doublon', () => {

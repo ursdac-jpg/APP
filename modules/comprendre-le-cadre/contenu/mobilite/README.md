@@ -32,6 +32,10 @@ consignée dans `mobilite.collecte.md`.
 | `mobilite-leasing-social` | Le leasing social : louer une voiture électrique à petit prix |
 | `mobilite-prime-carburant-employeur-plafond-releve-2026` | La prime carburant versée par l'employeur : un plafond relevé jusqu'au 31 décembre 2026 |
 | `mobilite-aide-carburant-grands-rouleurs-2026` | L'aide carburant de l'État pour ceux qui font beaucoup de kilomètres pour travailler |
+| `mobilite-aide-permis-france-travail-arretee` | Abandonné : Aide de France Travail au permis de conduire |
+| `mobilite-aide-permis-apprentis-arretee` | Abandonné : Aide de 500 euros au permis des apprentis |
+| `mobilite-bonus-ecologique-remplace` | Abandonné : Bonus écologique pour une voiture électrique |
+| `mobilite-prime-a-la-conversion-arretee` | Abandonné : Prime à la conversion (mise à la casse d’un vieux véhicule) |
 
 ## Section « à qui s'adresser »
 

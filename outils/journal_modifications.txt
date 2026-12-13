@@ -6060,3 +6060,23 @@
 2026-12-13 14:14 | employeurs | centre-hospitalier-saint-yrieix | mise en attente
 2026-12-13 14:14 | lieux | club-dordogne-entrepreneurs-24 | mise en attente
 2026-12-13 14:14 | lieux | initiative-haute-vienne-87 | mise en attente
+2026-12-13 19:34 | cadre | former-demission-reconversion | modifiée | conditions en tête de fiche, avertissement avant de démissionner, que faire si c'est déjà fait
+2026-12-13 19:34 | cadre | former-points-de-penibilite-c2p | ajoutée | à quoi servent les points de pénibilité, comment changer de métier avec
+2026-12-13 20:03 | cadre | accompagnement-financement-des-dispositifs | ajoutée | Qui paie l'aide au retour à l'emploi et qui décide, avec les montants prévus pour 2027
+2026-12-13 20:03 | cadre | accompagnement-argent-europeen-fse | ajoutée | Le Fonds social européen : qui le gère, quelle part il paie, comment en demander
+2026-12-13 20:03 | cadre | accompagnement-clause-sociale-plie | modifiée | Ajout : qui paie les clauses sociales et les facilitateurs
+2026-12-13 22:45 | employeurs | airplum-augignac | ajoutée
+2026-12-13 22:57 | liens | legifrance-decret-2026-810-materiel-medical | ajoutée
+2026-12-13 22:57 | liens | legifrance-decret-2026-811-medicaments | ajoutée
+2026-12-13 22:57 | liens | legifrance-decret-2026-812-transports | ajoutée
+2026-12-13 22:57 | liens | legifrance-r871-2-contrats-responsables | ajoutée
+2026-12-13 22:57 | liens | legifrance-r322-10-transports | ajoutée
+2026-12-13 22:57 | liens | legifrance-conseil-etat-517230-ordonnances | ajoutée
+2026-12-13 22:57 | liens | ameli-franchise-medicale | ajoutée
+2026-12-13 22:57 | liens | ameli-participation-forfaitaire | ajoutée
+2026-12-13 22:57 | liens | ameli-forfait-hospitalier | ajoutée
+2026-12-13 22:57 | liens | legifrance-decret-2026-858-plafonds | ajoutée
+2026-12-13 22:57 | liens | legifrance-l871-1-contrats-responsables | ajoutée
+2026-12-13 22:57 | cadre | garde-pension-impayee-asf | redatée | 2026-12-12 : page de l'Aripa « Aide au recouvrement » ouverte (cinq ans d'impayés) et décret n° 2026-1144 du 08/12/2026 lu au Journal officiel (échéancier de 60 mois au plus, en vigueur le 11/12/2026). La page Service Public F815 (01/04/2026) affiche encore deux ans : elle n'est pas suivie sur ce point.
+2026-12-13 22:57 | cadre | sante-remboursements-en-baisse-2027 | modifiée | 2026-12-13 : les quatre décrets, l'article R871-2 et l'article R322-10 relus sur Légifrance ; fourchettes des médicaments, transports depuis le 1er octobre 2026 et ordonnances des médecins non conventionnés ajoutés
+2026-12-13 22:57 | cadre | sante-franchises-participation-forfait-hospitalier | ajoutée | nouvelle fiche

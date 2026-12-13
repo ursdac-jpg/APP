@@ -327,6 +327,10 @@ function validerFichier(racine, f, rayons) {
   // (Lexique : le texte de l'outil porte des commentaires avec des tirets ; ils sont retires, le controle porte sur les entrees elles-memes.)
   if (type !== 'lexique' && contientTiret(texte)) { return { ok: false, erreur: nom + ' : contient un tiret cadratin ou demi-cadratin (interdit dans l\'application).' }; }
   let chemin = '';
+  if (type === 'nouveaute' || type === 'journal-nouveaute') {
+    const l = ligneNouveaute(racine, type, texte);
+    return l.ok ? { ok: true, chemin: l.chemin, type: type, rayon: '', nom: path.basename(l.chemin), texte: l.texte } : l;
+  }
   if (type === 'fiche') {
     const rayon = String(f.rayon || '');
     if (rayons.indexOf(rayon) === -1) { return { ok: false, erreur: nom + ' : rayon inconnu (« ' + rayon + ' »).' }; }
@@ -373,6 +377,49 @@ function validerFichier(racine, f, rayons) {
   const absolu = path.resolve(racine, chemin);
   if (absolu.indexOf(path.resolve(racine) + path.sep) !== 0 || chemin.indexOf('..') !== -1) { return { ok: false, erreur: nom + ' : destination refusee.' }; }
   return { ok: true, chemin: chemin, type: type, rayon: String(f.rayon || ''), nom: nom, texte: texte };
+}
+
+// La ligne « Nouveautés » ajoutée par le bouton « Je valide » (et sa trace au journal des changements) : une seule ligne par jour.
+const TITRE_MAJ = 'Informations mises à jour';
+function ligneNouveaute(racine, type, texte) {
+  const d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, jour = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  const propre = texte.replace(/\s+/g, ' ').trim();
+  const chemin = type === 'nouveaute' ? 'data/nouveautes.js' : 'docs/JOURNAL_DES_CHANGEMENTS.md';
+  const avant = fs.readFileSync(path.resolve(racine, chemin), 'utf8'), fin = avant.indexOf('\r\n') !== -1 ? '\r\n' : '\n';
+  const q = function (x) { return '\'' + x.replace(/\\/g, '\\\\').replace(/'/g, '\\\'') + '\''; };
+  if (type === 'journal-nouveaute') {
+    const i = avant.search(/^- \d{4}-\d{2}-\d{2}/m), ligne = '- ' + jour + ' : ' + propre + ' (passé dans les Nouveautés)' + fin;
+    return { ok: true, chemin: chemin, texte: i < 0 ? avant + ligne : avant.slice(0, i) + ligne + avant.slice(i) };
+  }
+  const debut = 'var NOUVEAUTES = [', k = avant.indexOf(debut);
+  if (k < 0) { return { ok: false, erreur: 'data/nouveautes.js : la liste est introuvable.' }; }
+  const entree = '  { date: ' + q(jour) + ', titre: ' + q(TITRE_MAJ) + ', texte: ' + q(propre) + ', route: \'nouveautes\', icone: \'bi-megaphone\', module: \'Nouveautés\', carte: \'\', lieu: \'avec le bouton en forme de haut-parleur, en haut à gauche de chaque page\' },';
+  // Le même jour, la ligne est remplacée : jamais deux « Informations mises à jour » à la même date.
+  const reste = avant.slice(k + debut.length).split(fin).filter(function (l) { return !(l.indexOf('date: ' + q(jour) + ', titre: ' + q(TITRE_MAJ)) !== -1); }).join(fin);
+  return { ok: true, chemin: chemin, texte: avant.slice(0, k + debut.length) + fin + entree + reste };
+}
+
+// Publication depuis le seul bouton « Je valide » (options.sansPerte) : un fichier de chiffres ou une note ne doit rien perdre par rapport à la version
+// en place (ou, pour un nouveau trimestre ou une nouvelle année, à la précédente). Renvoie '' ou la raison du refus.
+const SERIES = { chiffres: /^\d{4}-\d{2}\.md$/, portrait: /^portrait-\d{4}\.md$/, ue: /^ue-\d{4}\.md$/, confronter: /^\d{4}-\d{2}\.md$/ };
+function perteDe(racine, v) {
+  const serie = SERIES[v.type];
+  if (!serie) { return ''; }
+  const absolu = path.resolve(racine, v.chemin), dossier = path.dirname(absolu);
+  let reference = fs.existsSync(absolu) ? absolu : '';
+  if (!reference && v.type !== 'confronter' && fs.existsSync(dossier)) {
+    const avant = fs.readdirSync(dossier).filter(function (n) { return serie.test(n) && n < v.nom; }).sort().pop();
+    if (avant) { reference = path.join(dossier, avant); }
+  }
+  if (!reference) { return ''; }
+  const ancien = fs.readFileSync(reference, 'utf8').replace(/\r\n/g, '\n'), neuf = v.texte.replace(/\r\n/g, '\n');
+  const titres = function (t) { return (t.match(v.type === 'confronter' ? /^### .+$/gm : /^## .+$/gm) || []).map(function (x) { return x.replace(/^#+ /, '').trim(); }); };
+  const presents = titres(neuf), manquent = titres(ancien).filter(function (x) { return presents.indexOf(x) === -1; });
+  if (manquent.length) { return 'la nouvelle version perdrait « ' + manquent.slice(0, 3).join(' », « ') + ' ». Demandez à Claude de la compléter.'; }
+  if (v.type === 'confronter') { return ''; }
+  const trous = function (t) { return (t.match(/\[[àa] v[ée]rifier\]|non trouv[ée]/gi) || []).length; };
+  if (trous(neuf) > trous(ancien)) { return 'des valeurs restent « à vérifier » ou « non trouvées ». Demandez à Claude de les compléter.'; }
+  return '';
 }
 
 // Ajoute la ligne d'une fiche NOUVELLE au tableau « Les N fiches » du README du rayon (et met le nombre a jour). Rend { ok, texte } ou { ok:false, erreur }.
@@ -523,6 +570,12 @@ function creerDepot(racine, options) {
       vus[cleVue] = true; vus[v.chemin] = v.type === 'lexique-champs' ? 'champs' : 'autre'; valides.push(v);
     });
     if (erreurs.length) { return { ok: false, code: 'invalide', erreur: erreurs[0], erreurs: erreurs }; }
+    if (options && options.sansPerte) {
+      for (let i = 0; i < valides.length; i++) {
+        const perte = perteDe(racine, valides[i]);
+        if (perte) { return { ok: false, code: 'perte', erreur: perte }; }
+      }
+    }
 
     // README : une fiche NOUVELLE (fichier absent du depot) doit etre ajoutee au tableau de son rayon.
     const prevus = {};   // chemin -> nouveau contenu (Buffer)
@@ -1744,7 +1797,17 @@ function creerDepot(racine, options) {
     return { ok: true, prompt: fichesSas.construirePrompt(rec, contexteFichesSas(rec.rayon), d && d.socle) };
   }
 
-  return { listerEcartes: listerEcartes, marquerPrevFichesSas: marquerPrevFichesSas, listerFichesSas: listerFichesSas, lireReponseFichesSas: lireReponseFichesSas, promptFicheSas: promptFicheSas, promptVerification: promptVerification, lireVerification: lireVerification, etat: etat, publier: publier, annuler: annuler, listerLiens: listerLiens, listerCorrections: listerCorrections, listerTerritoire: listerTerritoire, controlerTerritoire: controlerTerritoire, reprendre: reprendre, analyserLot: analyserLot, lirePont: lirePont, etatPont: etatPont, listerSas: listerSas, listerChangements: listerChangements, listerFiches: listerFiches, listerMots: listerMots, verifierMotLexique: verifierMotLexique, proposerMot: proposerMot, listerListe: listerListe, idees: idees, chercherMot: chercherMot, recherchesSansResultat: recherchesSansResultat, promptVerificationChiffres: promptVerificationChiffres, lireVerificationChiffres: lireVerificationChiffres, listerChiffres: listerChiffres, controlerAppuis: controlerAppuis, relireAppuis: relireAppuis, verifierChiffres: verifierChiffres, lireChiffres: lireChiffres, lireFiche: lireFiche, listerHistorique: listerHistorique, promptChangement: promptChangement, lireReponseChangement: lireReponseChangement, promptTexteComplet: promptTexteComplet, lireTexteCompletChangement: lireTexteCompletChangement };
+  // Des fichiers de suivi déjà écrits (dates des tâches) : enregistrés tels quels, sur ces seuls chemins.
+  function enregistrer(chemins, message) {
+    const st = git(['status', '--porcelain', '--'].concat(chemins));
+    if (st.code !== 0 || !lignesModifiees(st).length) { return { ok: st.code === 0 }; }
+    const a = git(['add', '--'].concat(chemins));
+    if (a.code !== 0) { return { ok: false, erreur: 'Git n\'a pas pu preparer l\'enregistrement.' }; }
+    const c = git(['commit', '-m', message, '--'].concat(chemins));
+    return c.code === 0 ? { ok: true } : { ok: false, erreur: 'Git n\'a pas pu enregistrer.' };
+  }
+
+  return { enregistrer: enregistrer, listerEcartes: listerEcartes, marquerPrevFichesSas: marquerPrevFichesSas, listerFichesSas: listerFichesSas, lireReponseFichesSas: lireReponseFichesSas, promptFicheSas: promptFicheSas, promptVerification: promptVerification, lireVerification: lireVerification, etat: etat, publier: publier, annuler: annuler, listerLiens: listerLiens, listerCorrections: listerCorrections, listerTerritoire: listerTerritoire, controlerTerritoire: controlerTerritoire, reprendre: reprendre, analyserLot: analyserLot, lirePont: lirePont, etatPont: etatPont, listerSas: listerSas, listerChangements: listerChangements, listerFiches: listerFiches, listerMots: listerMots, verifierMotLexique: verifierMotLexique, proposerMot: proposerMot, listerListe: listerListe, idees: idees, chercherMot: chercherMot, recherchesSansResultat: recherchesSansResultat, promptVerificationChiffres: promptVerificationChiffres, lireVerificationChiffres: lireVerificationChiffres, listerChiffres: listerChiffres, controlerAppuis: controlerAppuis, relireAppuis: relireAppuis, verifierChiffres: verifierChiffres, lireChiffres: lireChiffres, lireFiche: lireFiche, listerHistorique: listerHistorique, promptChangement: promptChangement, lireReponseChangement: lireReponseChangement, promptTexteComplet: promptTexteComplet, lireTexteCompletChangement: lireTexteCompletChangement };
 }
 
-module.exports = { analyserCandidatsLexique: analyserCandidatsLexique, integrerCandidatsLexique: integrerCandidatsLexique, creerDepot: creerDepot, validerFichier: validerFichier, ajouterLigneReadme: ajouterLigneReadme, rayonsExistants: rayonsExistants, lancerCommande: lancerCommande, TAILLE_MAX: TAILLE_MAX };
+module.exports = { perteDe: perteDe, analyserCandidatsLexique: analyserCandidatsLexique, integrerCandidatsLexique: integrerCandidatsLexique, creerDepot: creerDepot, validerFichier: validerFichier, ajouterLigneReadme: ajouterLigneReadme, rayonsExistants: rayonsExistants, lancerCommande: lancerCommande, TAILLE_MAX: TAILLE_MAX };

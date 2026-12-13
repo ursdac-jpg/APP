@@ -51,6 +51,8 @@ ministère du Travail, France Travail, économie.gouv.fr), consignée dans `acco
 | `accompagnement-clause-sociale-plie` | La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi |
 | `accompagnement-global-et-intensif` | L'accompagnement global, l'accompagnement intensif, et la sous-traitance |
 | `accompagnement-geiq` | Le GEIQ : être embauché par un groupement d'entreprises, en alternance (ajoutée le 2026-09-11) |
+| `accompagnement-financement-des-dispositifs` | Qui paie l'aide au retour à l'emploi, et qui décide ? (ajoutée le 2026-12-13) |
+| `accompagnement-argent-europeen-fse` | L'argent européen pour l'insertion : le Fonds social européen (ajoutée le 2026-12-13) |
 | `accompagnement-art-d-acceder-a-l-emploi` | L'Art d'accéder à l'emploi : un projet créatif en groupe, puis une rencontre avec des recruteurs |
 
 ## Recoupements avec d'autres rayons

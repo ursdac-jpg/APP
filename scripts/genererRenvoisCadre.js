@@ -43,8 +43,8 @@ function parserFiche(texteMd) {
   var m = texteMd.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
   if (!m) { return null; }
   var entete = m[1];
-  var f = { id: '', rayon: '', titre: '', voir_aussi_lexique: [] };
-  ['id', 'rayon', 'titre'].forEach(function (cle) {
+  var f = { id: '', rayon: '', titre: '', statut: '', voir_aussi_lexique: [] };
+  ['id', 'rayon', 'titre', 'statut'].forEach(function (cle) {
     var mm = entete.match(new RegExp('^' + cle + ':\\s*(.+)$', 'm'));
     if (mm) { f[cle] = mm[1].trim().replace(/^"|"$/g, ''); }
   });
@@ -72,7 +72,7 @@ function construireIndexInverse() {
     if (!f || !f.id || !f.voir_aussi_lexique.length) { return; }
     f.voir_aussi_lexique.forEach(function (idLexique) {
       if (!index[idLexique]) { index[idLexique] = []; }
-      index[idLexique].push({ ficheId: f.id, rayon: f.rayon, titre: f.titre });
+      index[idLexique].push({ ficheId: f.id, rayon: f.rayon, titre: (f.statut === 'abandonne' ? 'Abandonné : ' : '') + f.titre });
     });
   });
   // Ordre stable (id Lexique, puis id de fiche) : un diff git lisible

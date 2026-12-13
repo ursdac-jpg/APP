@@ -41,6 +41,7 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
 | `former-se-former-avant-l-embauche` | Se former avant d'être embauché : la POEI et la POEC |
 | `former-validation-des-acquis-vae` | La validation des acquis de l'expérience (VAE) |
 | `former-projet-de-transition-professionnelle` | Se former pour changer de métier en gardant son salaire |
+| `former-points-de-penibilite-c2p` | Points de pénibilité (C2P) : les utiliser pour se former ou changer de métier (ajoutée le 2026-12-13) |
 | `former-demission-reconversion` | Démissionner pour se reconvertir et garder le chômage |
 | `former-conseil-en-evolution-professionnelle` | Le conseil en évolution professionnelle : accompagnement gratuit |
 | `former-financer-sa-formation-demandeur-emploi` | Financer une formation quand on cherche un emploi (ajoutée le 2026-09-06) |

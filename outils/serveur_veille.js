@@ -60,6 +60,7 @@ const { creerPassages } = require('./veillePassages.js');
 const { creerFin } = require('./veilleFin.js');
 const { creerTaches } = require('./veilleTaches.js');
 const veilleTournee = require('./veilleTournee.js');
+const veilleComplements = require('./veilleComplements.js');
 const { creerRetours } = require('./veilleRetours.js');
 const { creerProspection } = require('./veilleProspection.js');
 
@@ -144,7 +145,25 @@ function creerServeur(options) {
   }
   function api(req, res, chemin, donnees) {
     switch (chemin) {
-      case '/api/publier': return repondreResultat(res, depot.publier(donnees && donnees.fichiers, { remplacerExistants: !!(donnees && donnees.remplacerExistants) }));
+      case '/api/publier': {
+        const options = { remplacerExistants: !!(donnees && donnees.remplacerExistants) };
+        if (donnees && donnees.sansPerte === true) { options.sansPerte = true; }
+        const r = depot.publier(donnees && donnees.fichiers, options);
+        if (r.ok && donnees && donnees.proposition) { retours.marquerPubliee(donnees.proposition); }
+        return repondreResultat(res, r);
+      }
+      case '/api/tournee/valider': {
+        const r = veilleTournee.fermerApresValidation(racine, depot);
+        if (r.ok) { depot.enregistrer(['outils/passages.json', 'outils/taches_programmees.json'].filter(function (c) { return fs.existsSync(path.join(racine, c)); }), 'Tournée validée : tâches datées'); }
+        return repondreResultat(res, r);
+      }
+      // Les compléments d'information (consigne 884) : déposés dans « Lire et valider », lus ensuite par la tournée. Dossier privé, rien n'est publié.
+      case '/api/complements/lister': return repondreResultat(res, { ok: true, complements: veilleComplements.lister(racine) });
+      case '/api/complements/ajouter': {
+        const d = new Date(), p2 = (n) => String(n).padStart(2, '0');
+        return repondreResultat(res, veilleComplements.ajouter(racine, donnees && donnees.texte, d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate())));
+      }
+      case '/api/complements/retirer': return repondreResultat(res, veilleComplements.retirer(racine, donnees && donnees.id));
       case '/api/ecartes/lister': return repondreResultat(res, depot.listerEcartes());
       case '/api/liens/lister': return repondreResultat(res, depot.listerLiens());
       case '/api/liens/corrections': return repondreResultat(res, depot.listerCorrections());

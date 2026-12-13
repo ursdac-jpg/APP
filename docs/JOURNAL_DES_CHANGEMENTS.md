@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-13 | Droits et règles, Comprendre le cadre, Lexique | Deux fiches nouvelles sur le financement (qui paie l'aide au retour à l'emploi ; le Fonds social européen), « qui paie » ajouté à la fiche clause sociale, mot « Fonds social européen » ; trois règles européennes sous « En discussion » (salaires dans les offres, plateformes, carte du handicap) | à condenser
+2026-12-13 | Droits et règles | Nouvelle fiche sur les points de pénibilité ; fiche démission pour reconversion complétée (conditions en tête, que faire si on a déjà démissionné) | à condenser
 2026-12-13 | Qui fait quoi, Comprendre les chiffres, Ce qui a changé | tous les liens retestés : adresses remises à jour, sites en panne cachés avec leur téléphone | interne (correction, voir Problèmes corrigés)
 2026-12-13 | Qui fait quoi, Lexique | quatre liens vers la préfecture de Dordogne remis sur les bonnes pages | interne (correction, voir Problèmes corrigés)
 2026-12-13 | Comprendre le cadre | fiches « Prime de Noël » (décret paru) et « Chèque énergie » (envois 2027, demande 2026) à jour, deux entrées dans « Ce qui a changé », annonce dans Nouveautés | fait le 2026-12-13
@@ -71,6 +73,7 @@
 2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
 2026-12-08 | Téléphone | derniers boutons sur une ligne, et messages raccourcis quand la fin n’apportait rien (téléphone seulement) | interne
 2026-12-08 | À partir de mon récit | les étapes du haut sont cliquables ; revenir en arrière ne bloque plus et ne fait plus rien perdre, et ce que vous corrigez après coup est bien reporté dans votre CV | à condenser
+- 2026-12-13 : Santé : nouvelle fiche sur les sommes qui restent à charge, fiche des baisses de 2027 complétée, trois changements suivis. (passé dans les Nouveautés)
 - 2026-12-08 : Comprendre le cadre et Nouveautés, le premier jour du mois s’écrit « 1er » dans les dates (« 1er janv. 2027 »).
 2026-12-08 | Découvrir mes compétences | revenir en arrière ne fait plus rien perdre : la réponse reste là, et une nouvelle réponse n’efface plus vos choix sans vous le demander | à condenser
 2026-12-08 | Comparer mes pistes | les étapes du haut sont cliquables ; revenir en arrière ou redemander une réponse ne fait plus rien perdre, et une piste ajoutée après coup est bien prise en compte | à condenser
@@ -811,3 +814,8 @@
 - 2026-12-12 : « Ma synthèse » et « Comprendre les métiers » rangent les savoir-faire d’un métier du plus important au moins important.
 - 2026-12-13 : quatre adresses de sites remises à jour après un changement de domaine (dont deux sites jusque-là mis en attente, de nouveau cliquables) ; une source de « Ce qui a changé » remplacée par le Bulletin officiel de France Travail.
 - 2026-12-13 : outil de veille, « Lire et valider la tournée » lit directement les sas et publie par les mêmes gestes (une seule source), avec un sas neuf pour les corrections de liens. Interne.
+- 2026-12-13 : « Droits et règles », onglet et filtre « Abandonné » (six aides arrêtées, gardées avec leur fiche), sujets « En discussion » expliqués en détail avec une date de retour, sites suivis plus variés, boutons qui gardent leur contenu sur tous les écrans.
+- 2026-12-13 : une quinzaine de liens d’employeurs et de structures remis sur la bonne page (nouveau site, site du groupe ou page déplacée) ; des fiches redeviennent cliquables.
+- 2026-12-13 : Nouveautés « Droits et règles », les 43 changements de novembre et décembre ont un second niveau de lecture (23 explications complètes écrites d’après les pages lues, 20 liens vers la fiche) ; la tournée le fait désormais pour chaque nouveau changement.
+- 2026-12-13 : « Ce qui a changé », les 27 changements de juin, septembre et octobre ont aussi leur second niveau de lecture ; le bouton est maintenant sur « Récemment » et « Par trimestre » de « Comprendre le cadre » ; corrigés au passage : compte formation (dispense des demandeurs d’emploi), renouvellement de titre de séjour, dossier de prud’hommes, décret sur le travail des étrangers.
+- 2026-12-13 : « Droits et règles », onglet « En discussion » (couleur rose, dans la légende) pour les mesures non décidées, avec la liste des sites pour les suivre ; trois sujets ajoutés (retraités, prestations familiales, péages).

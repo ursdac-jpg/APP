@@ -596,6 +596,10 @@ details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none;
 .cc-bord { display: inline-block; width: 2.4rem; height: 1.5rem; border: 1px solid var(--border-strong); border-left: 7px solid var(--accent); border-radius: 6px; background: var(--bg-card); }
 .cc-bord--nouveau { border-left-color: var(--success); }
 .cc-bord--avenir { border-left-color: var(--nv-ambre); }
+.cc-bord--discussion { border-left-color: var(--disc-border); }
+.cc-bord--abandon { border-left-color: var(--text-muted); }
+/* Fiche abandonnée : gardée dans son rayon, bord gris (consigne 873). */
+.btn.comprendre-le-cadre-fiche-abandonnee { border-left: 7px solid var(--text-muted); }
 @media (max-width: 700px) { .cc-legende--cartes .cc-legende-boite { grid-template-columns: 1fr; } .cc-legende li { grid-template-columns: 10rem 1fr; } }
 
 
@@ -680,8 +684,11 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 }
 .comprendre-le-cadre-chg--avenir { border-left-color: var(--warning-border); }
 .comprendre-le-cadre-chg--nouveau { border-color: var(--success); border-left-color: var(--success); }
+/* Une mesure en discussion ou abandonnée garde SA couleur, quels que soient sa date et le thème (Denis, 13/12/2026). */
+:root .comprendre-le-cadre-chg:has([data-cc-statut="discussion"]) { border-color: var(--border); border-left-color: var(--disc-border); }
+:root .comprendre-le-cadre-chg:has([data-cc-statut="abandonne"]) { border-color: var(--border); border-left-color: var(--text-muted); }
 /* Vert = nouveau, orange = à venir : quand la couleur choisie pour le site est le vert, l'orange ou le turquoise, les autres cartes passent en gris (comme sur « Nouveautés »), sinon elles se confondraient. */
-:is([data-accent="vert"], [data-accent="orange"], [data-accent="turquoise"]) :is(.comprendre-le-cadre-chg:not(.nv-carte):not(.comprendre-le-cadre-chg--nouveau):not(.comprendre-le-cadre-chg--avenir):not(.comprendre-le-cadre-chg--chiffres), .cc-bord--autre) { border-left-color: color-mix(in srgb, var(--text-muted) 40%, var(--bg-card)); }
+:is([data-accent="vert"], [data-accent="orange"], [data-accent="turquoise"]) :is(.comprendre-le-cadre-chg:not(.nv-carte):not(.comprendre-le-cadre-chg--nouveau):not(.comprendre-le-cadre-chg--avenir):not(.comprendre-le-cadre-chg--chiffres):not(:has([data-cc-statut="discussion"], [data-cc-statut="abandonne"])), .cc-bord--autre) { border-left-color: color-mix(in srgb, var(--text-muted) 40%, var(--bg-card)); }
 .comprendre-le-cadre-chg-resume {
   display: block;
   position: relative;

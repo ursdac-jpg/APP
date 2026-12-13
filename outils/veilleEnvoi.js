@@ -27,6 +27,67 @@ function git(racine, args, binaire) {
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function dateFr(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? (m[3] + '/' + m[2] + '/' + m[1]) : ''; }
 
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+// Les cartes d'un mois de « Ce qui a changé » : { titre: texte }.
+function cartesDe(texte) {
+  const m = {};
+  String(texte || '').replace(/\r\n/g, '\n').split(/^### /m).slice(1).forEach(function (b) { const lignes = b.split(/^## /m)[0].split('\n'); m[lignes[0].trim()] = lignes.slice(1).join('\n').trim(); });
+  return m;
+}
+// Les cartes nouvelles ou modifiées depuis la version en ligne, en quelques lignes chacune.
+function cartesEcrites(avant, apres) {
+  const vieux = cartesDe(avant), neufs = cartesDe(apres);
+  return Object.keys(neufs).filter(function (t) { return vieux[t] !== neufs[t]; }).map(function (t) {
+    const ligne = function (cle) { const x = new RegExp('^' + cle + ' : (.+)$', 'm').exec(neufs[t]); return x ? x[1] : ''; };
+    return [(vieux[t] === undefined ? 'Nouvelle : ' : 'Complétée : ') + t, ligne('Statut') && 'Statut : ' + ligne('Statut'), ligne('Ce qui change')].filter(Boolean).join('\n');
+  }).join('\n\n').replace(/(\d{4})-(\d{2})-(\d{2})/g, '$3/$2/$1');
+}
+
+// Les lignes de chiffres nouvelles ou changées depuis la version en ligne (sans l'en-tête technique).
+const NOMS_EUROPE = { 'europe-eurostat.md': 'Les pays d’Europe : salaires et prix', 'europe-economie-eurostat.md': 'Les pays d’Europe : économie et emploi' };
+function chiffresEcrits(avant, apres) {
+  const corps = function (t) { return String(t || '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').split('\n'); };
+  const vieux = new Set(corps(avant));
+  // Chaque ligne changée est précédée de son titre de partie (le pays, la section) : sinon le chiffre ne dit rien.
+  const neuves = []; let titre = '', dit = '';
+  corps(apres).forEach(function (l) {
+    const estTitre = /^#+ /.test(l);
+    if (estTitre) { titre = l; }
+    if (vieux.has(l) || !/[A-Za-zÀ-ÿ0-9]/.test(l) || /^(verifie_le|publie_le)\b/.test(l.trim())) { return; }
+    if (!estTitre && titre && titre !== dit) { neuves.push(titre); }
+    dit = titre; neuves.push(l);
+  });
+  return neuves.join('\n').replace(/^#+ |\*\*/gm, '').replace(/^([a-z_]+): /gm, function (m, cle) { return cle.charAt(0).toUpperCase() + cle.slice(1).replace(/_/g, ' ') + ' : '; }).replace(/(\d{4})-(\d{2})-(\d{2})/g, '$3/$2/$1').trim().slice(0, 4000)
+    || 'Seules la date de vérification et les sources ont changé.';
+}
+
+// Ce qui est écrit dans l'application mais pas encore en ligne, avec des titres lisibles (écran « Lire et valider », consigne 880).
+// fichiers : les chemins à envoyer ; ancien(chemin) : son texte en ligne (null s'il n'y est pas) ; lire(chemin) : son texte d'aujourd'hui.
+function ecritsDe(fichiers, ancien, lire) {
+  const l = [];
+  let lexique = false, registres = false;
+  (fichiers || []).forEach(function (c) {
+    const avant = ancien(c), genre = avant === null ? 'neuf' : 'maj';
+    let m = /^modules\/comprendre-le-cadre\/contenu\/balayage\/(\d{4})-(\d{2})\.md$/.exec(c);
+    if (m) { l.push({ type: 'changements', genre: genre, titre: 'Ce qui a changé : ' + MOIS[+m[2] - 1] + ' ' + m[1], texte: cartesEcrites(avant, lire(c)) }); return; }
+    if (/^modules\/comprendre-le-cadre\/contenu\/[a-z-]+\/(?!README\.md$)[a-z0-9-]+\.md$/.test(c)) {
+      const brut = lire(c).replace(/\r\n/g, '\n'), t = /^titre:\s*"?(.+?)"?\s*$/m.exec(brut);
+      l.push({ type: 'fiches', genre: genre, titre: (t ? t[1] : c.split('/').pop()) + (/^abandonne_le:/m.test(brut) ? ' (abandonné)' : ''), texte: brut.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^#+ |\*\*/gm, '').trim().slice(0, 6000) }); return;
+    }
+    if (/^modules\/comprendre-les-chiffres\/contenu\/[^/]+\.md$/.test(c)) {
+      const n = c.split('/').pop(), h = /^#\s+(.+?)\s*$/m.exec(lire(c)) || /^titre:\s*"?(.+?)"?\s*$/m.exec(lire(c));
+      l.push({ type: 'chiffres', genre: genre, titre: NOMS_EUROPE[n] || (h ? h[1] : 'Chiffres : ' + n.replace(/\.md$/, '')), texte: chiffresEcrits(avant, lire(c)) }); return;
+    }
+    if (c === 'data/lexique.js') { lexique = true; }
+    if (/^modules\/mon-territoire\/contenu\//.test(c)) { registres = true; }
+  });
+  if (lexique) { l.push({ type: 'mots', genre: 'maj', titre: 'Les mots du Lexique' }); }
+  if (registres) { l.push({ type: 'qui', genre: 'maj', titre: 'Employeurs et structures (liens et adresses)' }); }
+  const ordre = ['fiches', 'changements', 'chiffres', 'mots', 'qui'];
+  return l.sort(function (a, b) { return ordre.indexOf(a.type) - ordre.indexOf(b.type) || (a.genre === b.genre ? 0 : a.genre === 'neuf' ? -1 : 1); });
+}
+
 function creerEnvoi(racine) {
   const sortie = path.join(path.resolve(racine), NOM_DOSSIER);
 
@@ -185,10 +246,13 @@ function creerEnvoi(racine) {
     const p = prevoir(depuis);
     if (!p.ok) { return p; }
     const suivis = git(racine, ['ls-files', '-z']).sortie.split('\u0000').filter(function (x) { return x !== '' && x.indexOf(NOM_DOSSIER + '/') !== 0; }).length;
-    return { ok: true, depart: p.depart, nbEnLigne: p.depart.hash ? Math.max(0, suivis - p.aEnvoyer.length) : 0, fichiers: p.aEnvoyer, supprimes: p.aSupprimer, nbFichiers: p.aEnvoyer.length, nbLots: p.lots, nbSupprimes: p.aSupprimer.length, modificationsNonEnregistrees: p.modificationsNonEnregistrees, dossier: sortie, existe: fs.existsSync(sortie) };
+    const ecrits = p.depart.hash ? ecritsDe(p.aEnvoyer,
+      function (c) { const r = git(racine, ['show', p.depart.hash + ':' + c]); return r.code === 0 ? r.sortie : null; },
+      function (c) { try { return fs.readFileSync(path.join(racine, c), 'utf8'); } catch (e) { return ''; } }) : [];
+    return { ok: true, ecrits: ecrits, depart: p.depart, nbEnLigne: p.depart.hash ? Math.max(0, suivis - p.aEnvoyer.length) : 0, fichiers: p.aEnvoyer, supprimes: p.aSupprimer, nbFichiers: p.aEnvoyer.length, nbLots: p.lots, nbSupprimes: p.aSupprimer.length, modificationsNonEnregistrees: p.modificationsNonEnregistrees, dossier: sortie, existe: fs.existsSync(sortie) };
   }
 
   return { etat: etat, preparer: preparer, marquerEnvoye: marquerEnvoye, dossier: function () { return sortie; } };
 }
 
-module.exports = { creerEnvoi: creerEnvoi, NOM_DOSSIER: NOM_DOSSIER, ETIQUETTE: ETIQUETTE, TAILLE_LOT: TAILLE_LOT };
+module.exports = { creerEnvoi: creerEnvoi, ecritsDe: ecritsDe, NOM_DOSSIER: NOM_DOSSIER, ETIQUETTE: ETIQUETTE, TAILLE_LOT: TAILLE_LOT };

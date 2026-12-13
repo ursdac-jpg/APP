@@ -15,3 +15,26 @@
 `node scripts/tournee.js passage C fait "<rayons faits>"`
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire D : `docs/tournee/D-chiffres.md`), sans attendre Denis.
+
+## Dispositifs, conditions et financements (consigne 861, point `C.financements`)
+
+À chaque grande tournée, pour les personnes ET pour les professionnels :
+
+- chercher ce qui change : dispositifs créés, modifiés ou arrêtés ; conditions d'accès ; argent (budget voté ou en projet, qui paie, à quel niveau cela se décide : Europe, État, région, département, commune ou intercommunalité) ;
+- sujets à suivre : Missions locales, France Travail, insertion par l'activité économique, clauses sociales et PLIE, Fonds social européen (conditions, part payée), formation, handicap, budget de l'année (projet de loi de finances, votes, loi publiée) ;
+- mettre à jour les fiches qui en parlent, avec **l'année de chaque montant** ; l'ancien montant reste cité pour montrer l'évolution ;
+- **un sujet d'utilité publique qu'aucune fiche ne couvre : rédiger la fiche et la proposer** (Denis valide avant la mise en ligne) ;
+- ne jamais présenter une hausse ou une baisse de budget comme un présage de reprise ou de crise : dire ce que cela change, sans prévision.
+
+## Aucun doublon, une seule source (consigne 862)
+
+Avant d'écrire une fiche, un chiffre ou un mot, dans cet ordre :
+
+1. chercher le sujet dans ce qui est publié (tous les rayons, les chiffres, le Lexique) : `grep`, puis `node scripts/veilleDoublons.js <réponse.md>` sur le texte proposé ;
+2. chercher dans ce qui attend déjà : `node scripts/tournee.js restes` (les sas) ;
+3. le sujet existe : **compléter la fiche ou le mot qui existe**, ou renvoyer vers lui en une phrase. La même information n'est écrite qu'à un seul endroit ;
+4. une valeur ou une règle qui change se corrige à sa source, et l'application la relit partout (consigne 858).
+
+## Contrôle des rayons (13/12/2026)
+
+Chaque page source de chaque fiche est rouverte (lecture directe, puis navigateur, puis Chrome) ; les montants, pourcentages et durées de la fiche sont comparés au texte de ces pages ; chaque écart est lu et corrigé. La page est notée par `controle C`, puis le rayon par `point C.<rayon>`, ce qui le date du jour.

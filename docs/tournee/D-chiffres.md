@@ -4,11 +4,12 @@
 
 **Tout se revérifie** (trimestre, portrait, Union européenne, métiers qui recrutent, santé, autres annuels), même sans parution nouvelle : ouvre le fichier officiel, confirme les chiffres en place ou propose les nouveaux. Parution annoncée plus tard : `programmer`. Ce qui a été relevé au passage A ne se refait pas (`deja`).
 
+0. **La dernière valeur connue, partout** (consigne 858) : une valeur plus récente sur la page officielle remplace l'ancienne dans tous les fichiers qui la citent. Un trimestre nouveau est un fichier nouveau : l'ancien reste lisible (consigne 859).
 1. **Trimestre** : les 5 chiffres clés et la lecture du territoire, zones d'emploi, demandeurs d'emploi, offres, emploi salarié.
 2. **Année** : portrait du territoire, France dans l'Union européenne, profil des découpes, professions de santé, métiers qui recrutent, niveau de vie, pouvoir d'achat.
 3. Méthode : `docs/FAIRE_LA_VEILLE.md`, section « Chiffres », avec le bloc `periodes:` et les textes d'appui. Fichiers officiels ouverts, jamais recopiés de mémoire.
 4. Les textes qui commentent un chiffre sont écrits **avec Denis** : liste-les au bilan, propose la phrase, ne la publie pas seul.
-5. Propositions : `chiffres.md`, `portrait.md`, `ue.md` (l'écran existant s'ouvre déjà rempli, Denis publie). Ces fichiers ne passent pas par le clic unique.
+5. Propositions : `chiffres.md`, `portrait.md`, `ue.md` , chacun **complet** (toutes les parties de la version actuelle, aucune valeur « à vérifier »). Ils sont publiés par le bouton « C'est bon, je valide » avec le reste.
 
 `node scripts/tournee.js passage D fait "<ce qui a bougé>"`
 

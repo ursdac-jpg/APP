@@ -18,16 +18,16 @@ const RE_JOUR = /^\d{4}-\d{2}-\d{2}$/;
 // Ce que CHAQUE tournée doit avoir regardé (consignes 826 et 829 : rien d'oublié, toute la maintenance passe par la tournée).
 const FIXES = {
   A: [['A.reponses', 'Réponses collées en attente, lues'], ['A.ecartes', 'Informations déjà écartées, lues'], ['A.taches', 'Liste des tâches programmées relue en entier'], ['A.a-venir', 'Publications et échéances des prochaines semaines repérées, chaque date programmée'], ['A.dates-fixes', 'docs/VERIFICATIONS_A_DATE_FIXE.md suivi'], ['A.expire', 'Fiches et montants qui finissent bientôt']],
-  B: [['B.journal-officiel', 'Journal officiel depuis la dernière tournée'], ['B.actualites', 'Actualités officielles et ministères'], ['B.sites-bloques', 'Les sites à ouvrir à la main (fermés aux robots)'], ['B.recoupement', 'Recoupement avec ChatGPT sans compte'], ['B.doublons', 'Contrôle des doublons et « Rien à corriger »']],
-  C: [['C.arnaques', 'Liste des arnaques repérées']],
+  B: [['B.journal-officiel', 'Journal officiel depuis la dernière tournée'], ['B.actualites', 'Actualités officielles et ministères'], ['B.sites-bloques', 'Les sites à ouvrir à la main (fermés aux robots)'], ['B.en-discussion', 'Les mesures « En discussion » : toujours en débat, confirmées ou abandonnées ; nouveaux sujets sur les sites suivis'], ['B.europe', 'Règles européennes que la France doit appliquer : en retard, à venir, décidées'], ['B.recoupement', 'Recoupement avec ChatGPT sans compte'], ['B.doublons', 'Contrôle des doublons et « Rien à corriger »']],
+  C: [['C.arnaques', 'Liste des arnaques repérées'], ['C.financements', 'Dispositifs, conditions et financements qui changent (qui paie, qui décide) : fiches à jour, fiche nouvelle si un sujet utile manque']],
   D: [['D.trimestre', 'Les chiffres clés du trimestre et la lecture du territoire'], ['D.portrait', 'Le portrait du territoire (année)'], ['D.ue', 'La France dans l\'Union européenne (année)'], ['D.metiers-recrutent', 'Les métiers qui recrutent (année)'], ['D.sante', 'Les professions de santé (année)'], ['D.annuels', 'Salaires, niveau de vie, pouvoir d\'achat, découpes et autres chiffres annuels'], ['D.textes', 'Phrases qui commentent les chiffres, à relire avec Denis']],
   E: [['E.lexique', 'Les mots du Lexique, nouveaux ou changés'], ['E.reseau', 'Ce qui circule dans le réseau']],
   F: [['F.adresses-application', 'Les adresses de l\'application (fiches, Lexique, chiffres, modules)'], ['F.adresses-territoire', 'Le test des adresses (structures, employeurs, pages d\'offres)'], ['F.qfq-structures', 'Qui fait quoi : les structures'], ['F.qfq-employeurs', 'Qui fait quoi : les employeurs et l\'intérim'], ['F.qfq-offres', 'Qui fait quoi : les pages d\'offres'], ['F.qfq-telephones', 'Qui fait quoi : les téléphones'], ['F.qfq-attente', 'Qui fait quoi : sas et fiches mises de côté'], ['F.prospection', 'La prospection approfondie des structures (tous les six mois)'], ['F.prospection-rapide', 'La prospection rapide : structures et entreprises apparues sur le territoire'], ['F.sites-attente', 'Les sites en attente (écran « À faire maintenant »)'], ['F.urgences', 'Numéros d\'urgence et d\'aide'], ['F.repertoires', 'Répertoires des freins, des métiers et des niveaux d\'accès']],
-  G: [['G.preuves', 'Une preuve notée pour chaque proposition'], ['G.nouvelles-dates', 'Chaque parution annoncée repérée a sa tâche programmée'], ['G.ranger', 'Réponses traitées rangées'], ['G.resume', 'Lignes du bilan écrites'], ['G.enregistre', 'Aucun fichier du projet laissé non enregistré']]
+  G: [['G.preuves', 'Une preuve notée pour chaque proposition'], ['G.partout', 'Chaque valeur, règle ou dispositif changé a été cherché partout (fiches, chiffres, Lexique, modules) et mis à jour'], ['G.nouvelles-dates', 'Chaque parution annoncée repérée a sa tâche programmée'], ['G.ranger', 'Réponses traitées rangées'], ['G.resume', 'Lignes du bilan écrites'], ['G.enregistre', 'Aucun fichier du projet laissé non enregistré']]
 };
 // Les tâches affichées par l'outil, et les points qui les couvrent : une tâche n'est « à jour » que si tous ses points sont faits.
 const COUVRE = {
-  veille: ['B.journal-officiel', 'B.actualites', 'B.recoupement', 'B.doublons'], mois: ['B.journal-officiel', 'B.actualites', 'B.domaine-*'], manuel: ['B.sites-bloques'],
+  veille: ['B.journal-officiel', 'B.actualites', 'B.en-discussion', 'B.europe', 'B.recoupement', 'B.doublons'], mois: ['B.journal-officiel', 'B.actualites', 'B.domaine-*'], manuel: ['B.sites-bloques'],
   prospection: ['F.prospection'], adresses: ['F.adresses-territoire'], adressesapp: ['F.adresses-application'],
   chiffres: ['D.trimestre'], reseau: ['E.reseau'], lexique: ['E.lexique'], portrait: ['D.portrait'], ue: ['D.ue']
 };
@@ -96,15 +96,15 @@ function tachesOutil(racine, jour) {
 }
 function tachesProgrammees(racine, jour) {
   const r = require('./veilleTaches.js').creerTaches(racine).lire();
-  return (r.ok ? r.taches : []).filter(function (t) { return !t.faite; }).map(function (t) { return { id: t.id, titre: t.titre, date: t.date, estimee: t.estimee, due: ecartJours(t.date, jour) <= 14 }; });
+  return (r.ok ? r.taches : []).filter(function (t) { return !t.faite; }).map(function (t) { return { id: t.id, titre: t.titre, date: t.date, estimee: t.estimee, due: ecartJours(t.date, jour) <= 14, sansSource: !(t.sources && t.sources.length) }; });
 }
 function points(racine, journal) {
   const out = [], jour = (journal && journal.date) || aujourdhui(), nouvelles = (journal && journal.programmees) || [];
-  const ajouter = function (passage, id, texte) { out.push({ id: id, passage: passage, texte: texte }); };
+  const ajouter = function (passage, id, texte, sansSource) { out.push({ id: id, passage: passage, texte: texte, sansSource: !!sansSource }); };
   Object.keys(FIXES).forEach(function (l) { FIXES[l].forEach(function (x) { ajouter(l, x[0], x[1]); }); });
   tachesProgrammees(racine, jour).forEach(function (t) {
     if (nouvelles.indexOf(t.id) !== -1) { return; }
-    ajouter('A', 'A.tache-' + t.id, (t.due ? 'Tâche programmée du ' + dateFr(t.date) + ' : ' : 'Date à vérifier (' + dateFr(t.date) + (t.estimee ? ', estimée' : '') + ') : ') + t.titre);
+    ajouter('A', 'A.tache-' + t.id, (t.due ? 'Tâche programmée du ' + dateFr(t.date) + ' : ' : 'Date à vérifier (' + dateFr(t.date) + (t.estimee ? ', estimée' : '') + ') : ') + t.titre, t.sansSource);
   });
   domaines().forEach(function (d, i) { ajouter('B', 'B.domaine-' + (i + 1 < 10 ? '0' : '') + (i + 1), d); });
   rayons(racine).forEach(function (r) { ajouter('C', 'C.' + r, 'Rayon « ' + r.replace(/-/g, ' ') + ' » : fiches et chiffres à jour'); });
@@ -118,17 +118,19 @@ function notes(journal) {
 }
 function oublis(racine, journal, passage) {
   const n = notes(journal);
-  return points(racine, journal).filter(function (p) { return (!passage || p.passage === passage) && !n[p.id]; });
+  // Un « pas encore dû » posé avant la règle de la grande tournée compte comme non fait (13/12/2026 : quatre tâches et vingt rayons annoncés « rien d'oublié »).
+  return points(racine, journal).filter(function (p) { return (!passage || p.passage === passage) && (!n[p.id] || (n[p.id].statut === 'pas-du' && PAS_DU_PERMIS.indexOf(p.id) === -1)); });
 }
 // Regardés sans avoir pu lire : ils restent à faire, avec le lien exact à ouvrir.
 function bloques(journal) {
   const n = notes(journal);
   return Object.keys(n).filter(function (k) { return n[k].statut === 'bloque'; }).map(function (k) { return { point: k, texte: n[k].quoi, lien: n[k].page, aRelever: n[k].resultat }; });
 }
-// Met « à jour » dans l'outil ce que la tournée a réellement traité. valide : Denis a validé, les propositions sont faites.
+// Met « à jour » dans l'outil ce que la tournée a réellement traité. La date d'une tâche dit quand elle a été VÉRIFIÉE (consigne 879 de Denis, 13/12/2026) :
+// une proposition qui attend sa validation ne la retient pas, elle est signalée à part. Une tâche programmée, elle, n'est faite qu'une fois validée (valide).
 function marquer(racine, journal, opt) {
   const o = opt || {}, sauf = o.sauf || [], n = notes(journal), liste = points(racine, journal), jour = journal.date;
-  const faits = [], attente = [], passages = {};
+  const faits = [], attente = [], aValider = [], passages = {};
   tachesOutil(racine, jour).forEach(function (t) {
     if (t.parTest) { return; }
     const ids = [];
@@ -137,10 +139,10 @@ function marquer(racine, journal, opt) {
     if (lues.every(function (x) { return !x; }) || lues.every(function (x) { return x && x.statut === 'pas-du'; })) { return; }
     if (lues.some(function (x) { return !x; })) { attente.push({ id: t.id, raison: 'pas encore regardé en entier' }); return; }
     if (lues.some(function (x) { return x.statut === 'bloque'; })) { attente.push({ id: t.id, raison: 'un site à ouvrir vous-même' }); return; }
-    if (lues.some(function (x) { return x.statut === 'propose'; }) && !o.valide) { attente.push({ id: t.id, raison: 'des propositions à valider d\'abord' }); return; }
     if (sauf.indexOf(t.id) !== -1) { attente.push({ id: t.id, raison: 'il reste quelque chose à valider' }); return; }
     passages[t.id] = lues.map(function (x) { return x.le || jour; }).sort().pop();
     faits.push(t.id);
+    if (!o.valide && lues.some(function (x) { return x.statut === 'propose'; })) { aValider.push(t.id); }
   });
   if (Object.keys(passages).length) {
     const dernier = Object.keys(passages).map(function (k) { return passages[k]; }).sort().pop();
@@ -155,17 +157,42 @@ function marquer(racine, journal, opt) {
     else if (x.statut === 'propose') { attente.push({ id: t.id, raison: 'des propositions à valider d\'abord' }); }
     else if (x.statut === 'bloque') { attente.push({ id: t.id, raison: 'un site à ouvrir vous-même' }); }
   });
-  return { ok: true, faits: faits, attente: attente };
+  return { ok: true, faits: faits, attente: attente, aValider: aValider };
 }
 
 const PASSAGES = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
+// Les tâches à laisser ouvertes parce que quelque chose de la tournée attend encore dans un sas.
+function enAttenteDansLesSas(depot) {
+  const sauf = [];
+  (depot.listerFichesSas().lignes || []).forEach(function (x) { const r = x.rayon || (x.valeurs || {}).rayon; if (x.tournee && r) { sauf.push('rayon:' + r); } });
+  if ((depot.listerChangements().lignes || []).some(function (x) { return x.tournee; })) { sauf.push('veille', 'mois'); }
+  return sauf;
+}
+// Après le bouton « Je valide » : les tâches de la dernière tournée se ferment sans autre geste.
+function fermerApresValidation(racine, depot) {
+  const base = path.resolve(racine, DOSSIER.join('/'));
+  let jours = [];
+  try { jours = fs.readdirSync(base).filter(function (n) { return RE_JOUR.test(n); }).sort().reverse(); } catch (e) { jours = []; }
+  for (const jour of jours) {
+    const chemin = path.join(base, jour, 'journal.json'), j = lireJson(chemin);
+    if (!j || !(j.resultats || []).length) { continue; }
+    const r = marquer(racine, j, { valide: true, sauf: enAttenteDansLesSas(depot) });
+    if (!r.ok) { return r; }
+    j.taches = j.taches || [];
+    r.faits.forEach(function (id) { if (j.taches.indexOf(id) === -1) { j.taches.push(id); } });
+    fs.writeFileSync(chemin, JSON.stringify(j, null, 2) + '\n');
+    return r;
+  }
+  return { ok: true, faits: [], attente: [] };
+}
+
 // ---------- La grande tournée (consigne 842 de Denis, 13/12/2026) : tout est fait, et rien ne passe sans trace ----------
 // Seul point qui peut rester « pas dû » : la prospection approfondie, que Denis a placée tous les six mois.
 const PAS_DU_PERMIS = ['F.prospection'];
-// Points de contrôle interne : pas de page à citer. Tous les autres demandent l'adresse de la page lue.
+// Points de contrôle interne : pas de page à citer (de même une tâche programmée qui n'a aucune source : recette, relecture). Tous les autres demandent l'adresse de la page lue.
 const SANS_PAGE = ['A.reponses', 'A.ecartes', 'A.taches', 'A.dates-fixes', 'A.expire', 'B.doublons', 'D.textes', 'F.qfq-attente', 'F.adresses-application', 'F.adresses-territoire', 'F.prospection', 'F.sites-attente'];
-function pageRequise(point) { return point.passage !== 'G' && SANS_PAGE.indexOf(point.id) === -1 && !/^C\./.test(point.id); }
+function pageRequise(point) { return !point.sansSource && point.passage !== 'G' && SANS_PAGE.indexOf(point.id) === -1 && !/^C\./.test(point.id); }
 // Les sites d'actualité officiels à lire un par un (passage B).
 const ACTUALITES = [['Service-public', 'service-public'], ['ministère du Travail', 'travail-emploi.gouv.fr'], ['ministère de la Santé', 'sante.gouv.fr'], ['ministère du Logement', 'ecologie.gouv.fr|logement.gouv.fr'], ['ministère de l\'Intérieur', 'interieur.gouv.fr'],
   ['France Travail', 'francetravail'], ['Caf', 'caf.fr'], ['Ameli', 'ameli.fr'], ['Urssaf', 'urssaf.fr'], ['Banque de France', 'banque-france.fr'], ['Commission de régulation de l\'énergie', 'cre.fr'], ['Sénat', 'senat.fr'], ['Assemblée nationale', 'assemblee-nationale.fr']];
@@ -307,4 +334,4 @@ function lireJournaux(racine) {
   return r;
 }
 
-module.exports = { ajouterResultats: ajouterResultats, noterEnLigne: noterEnLigne, noterRetrait: noterRetrait, RUBRIQUES_RESULTAT: RUBRIQUES_RESULTAT, PAS_DU_PERMIS: PAS_DU_PERMIS, ACTUALITES: ACTUALITES, pageRequise: pageRequise, sourcesRayon: sourcesRayon, pagesLues: pagesLues, manque: manque, points: points, oublis: oublis, notes: notes, bloques: bloques, marquer: marquer, tachesOutil: tachesOutil, tachesProgrammees: tachesProgrammees, STATUTS: STATUTS, DOSSIER: DOSSIER, PASSAGES: PASSAGES, cle: cle, niveau: niveau, norme: norme, lireJournaux: lireJournaux };
+module.exports = { enAttenteDansLesSas: enAttenteDansLesSas, fermerApresValidation: fermerApresValidation, ajouterResultats: ajouterResultats, noterEnLigne: noterEnLigne, noterRetrait: noterRetrait, RUBRIQUES_RESULTAT: RUBRIQUES_RESULTAT, PAS_DU_PERMIS: PAS_DU_PERMIS, ACTUALITES: ACTUALITES, pageRequise: pageRequise, sourcesRayon: sourcesRayon, pagesLues: pagesLues, manque: manque, points: points, oublis: oublis, notes: notes, bloques: bloques, marquer: marquer, tachesOutil: tachesOutil, tachesProgrammees: tachesProgrammees, STATUTS: STATUTS, DOSSIER: DOSSIER, PASSAGES: PASSAGES, cle: cle, niveau: niveau, norme: norme, lireJournaux: lireJournaux };

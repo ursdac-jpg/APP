@@ -64,6 +64,10 @@ function parserCsv(texte) {
   return lignes.filter(function (l) { return l.length === entete.length; }).map(function (l) { const o = {}; entete.forEach(function (k, i) { o[k] = l[i]; }); return o; });
 }
 
+// Tranches d'effectif salarié de la base officielle (établissement).
+const TRANCHES = { '00': '0 salarié', '01': '1 à 2 salariés', '02': '3 à 5 salariés', '03': '6 à 9 salariés', '11': '10 à 19 salariés', '12': '20 à 49 salariés', '21': '50 à 99 salariés', '22': '100 à 199 salariés', '31': '200 à 249 salariés', '32': '250 à 499 salariés', '41': '500 à 999 salariés', '42': '1 000 à 1 999 salariés' };
+const GRANDES = ['11', '12', '21', '22', '31', '32', '41', '42'].map(function (k) { return TRANCHES[k]; });
+
 function departementDe(r) { const c = String(r.code_insee || ''); return c.indexOf('97') === 0 ? c.slice(0, 3) : c.slice(0, 2); }
 function moisEcoules(dateIso, aujourdhui) { return (new Date(aujourdhui) - new Date(dateIso)) / 86400000 / 30.4; }
 function listeReseaux(r) { return String(r.reseaux_porteurs || '').replace(/[\[\]' ]/g, '').split(',').filter(Boolean); }
@@ -211,7 +215,7 @@ function preparer(lignesCsv, options) {
   const officiel = o.officiel || {};
   const emp = empreinteExistante(o.lieuxExistants || '');
   const registre = registreParse(o.lieuxExistants || '');
-  const compte = { departements: 0, recentes: 0, sansContact: 0, ecartees: 0, fermees: 0, dejaConnues: 0, doublonsSources: 0, candidates: 0 };
+  const compte = { departements: 0, recentes: 0, sansContact: 0, sansAdresseOuTel: 0, ecartees: 0, fermees: 0, dejaConnues: 0, doublonsSources: 0, candidates: 0 };
   const ecartees = [], candidates = [];
   lignesCsv.forEach(function (r) {
     const dep = departementDe(r);
@@ -232,10 +236,14 @@ function preparer(lignesCsv, options) {
       id: identifiant(nom, r.commune, dep), nom: nom, commune: r.commune, cp: r.code_postal, dep: dep, adresse: r.adresse, tel: tel, site: site, source: r.source,
       majFiche: r.date_maj, reseaux: listeReseaux(r), siret: r.siret || '', etatOfficiel: !r.siret ? 'aucun SIRET' : (off ? (off.etat === 'A' ? 'actif' : 'inconnu') : 'non vérifié'),
       texteSource: r.finess ? ('Fichier FINESS (établissements sanitaires, sociaux et médico-sociaux) : ' + r.finess.label + (r.finess.gestionnaire ? ', géré par ' + r.finess.gestionnaire : '') + '. Aucune description ni aucun site dans ce fichier.') : String(r.description || '').replace(/\s+/g, ' ').trim().slice(0, 300),
-      avertissements: [], origine: r.finess ? 'finess' : 'inclusion', categorie: r.finess ? r.finess.label : ''
+      effectif: '', avertissements: [], origine: r.finess ? 'finess' : 'inclusion', categorie: r.finess ? r.finess.label : ''
     };
     const connue = dejaConnue(c, emp);
     if (connue) { compte.dejaConnues++; return; }
+    // Règle de Denis (13/12/2026) : on ne propose qu'une structure avec une adresse fixe ET un téléphone (site souhaité), sauf celle qu'il a remise en jeu.
+    if (!remise && (!tel || !String(r.adresse || '').trim())) { compte.sansAdresseOuTel++; return; }
+    const effectif = TRANCHES[(off && off.effectif) || ''] || '';
+    c.effectif = effectif;
     const cl = classer(r);
     c.type = cl ? cl.type : ''; c.rayons = cl ? cl.rayons : ''; c.aClasser = !cl;
     if (!r.siret) { c.avertissements.push('existence à confirmer : aucun SIRET, la base officielle ne peut pas la confirmer'); }
@@ -260,7 +268,7 @@ function preparer(lignesCsv, options) {
   // Identifiants uniques.
   const vus = {}; candidates.forEach(function (c) { if (vus[c.id]) { vus[c.id]++; c.id = c.id.replace(/-(24|87)$/, '-' + vus[c.id] + '-$1'); } else { vus[c.id] = 1; } });
   // Classement : fiches utiles d'abord (classées, SIRET actif, deux moyens de contact), puis les plus récentes.
-  const points = function (c) { return (c.aClasser ? 0 : 4) + (c.etatOfficiel === 'actif' ? 2 : 0) + (c.tel && c.site ? 1 : 0); };
+  const points = function (c) { return (c.aClasser ? 0 : 4) + (c.etatOfficiel === 'actif' ? 2 : 0) + (c.tel && c.site ? 1 : 0) + (GRANDES.indexOf(c.effectif) !== -1 ? 1 : 0); };
   candidates.sort(function (a, b) { return points(b) - points(a) || b.majFiche.localeCompare(a.majFiche); });
   candidates.forEach(function (c) {
     const source = (c.origine === 'finess' ? 'FINESS, ' + c.categorie + ', fichier du ' : 'data.inclusion (' + c.source + '), fiche du ') + dateFr(c.majFiche) + (c.etatOfficiel === 'actif' ? ' ; base officielle : active' : '') + ' ; à vérifier';
@@ -425,7 +433,7 @@ async function lireOfficiel(sirets, cache, o) {
   for (let i = 0; i < sirets.length; i++) {
     const s = sirets[i];
     const dejaLu = cache[s];
-    if (dejaLu && dejaLu.lu && (Date.now() - dejaLu.lu) < 30 * 86400000 && !dejaLu.erreur) { if (o.surProgres) { o.surProgres('Vérification des établissements auprès de la base officielle (' + (i + 1) + ' sur ' + sirets.length + ')...', 45 + Math.round(45 * (i + 1) / sirets.length)); } continue; }
+    if (dejaLu && dejaLu.lu && (Date.now() - dejaLu.lu) < 30 * 86400000 && !dejaLu.erreur && (dejaLu.introuvable || dejaLu.effectif !== undefined)) { if (o.surProgres) { o.surProgres('Vérification des établissements auprès de la base officielle (' + (i + 1) + ' sur ' + sirets.length + ')...', 45 + Math.round(45 * (i + 1) / sirets.length)); } continue; }
     try {
       let r = await o.fetch(url(s));
       if (r.status === 429) { await attendre(o.pauseLimite); r = await o.fetch(url(s)); }
@@ -433,7 +441,7 @@ async function lireOfficiel(sirets, cache, o) {
       else {
         const j = await r.json(); const e = (j.results || [])[0];
         const et = e && ((e.matching_etablissements || []).find(function (z) { return z.siret === s; }) || (e.siege && e.siege.siret === s ? e.siege : null));
-        cache[s] = e && et ? { etat: et.etat_administratif, commune: et.libelle_commune, lu: Date.now() } : { introuvable: true, lu: Date.now() };
+        cache[s] = e && et ? { etat: et.etat_administratif, commune: et.libelle_commune, effectif: et.tranche_effectif_salarie || '', lu: Date.now() } : { introuvable: true, lu: Date.now() };
       }
     } catch (err) { cache[s] = { erreur: String(err.message).slice(0, 60), lu: Date.now() }; }
     n++;
@@ -678,7 +686,7 @@ if (require.main === module) {
     const c = r.compte;
     console.log('\nTerminé le ' + dateFr(r.jour) + '.');
     console.log('Dordogne et Haute-Vienne : ' + c.departements + ' structures, dont ' + c.recentes + ' mises à jour depuis moins de ' + MOIS_MAX + ' mois.');
-    console.log('Sans téléphone ni site : ' + c.sansContact + '. Écartées d\'office : ' + c.ecartees + ' (dont ' + c.fermees + ' fermée(s)). Déjà connues : ' + c.dejaConnues + '.');
+    console.log('Sans téléphone ni site : ' + c.sansContact + '. Sans adresse ou sans téléphone : ' + (c.sansAdresseOuTel || 0) + '. Écartées d\'office : ' + c.ecartees + ' ; fermées : ' + c.fermees + '. Déjà connues : ' + c.dejaConnues + '.');
     console.log('À regarder : ' + c.candidates + '.');
     try { const rc = JSON.parse(fs.readFileSync(path.join(DOSSIER_SORTIE_DEFAUT, 'resultat.json'), 'utf8')).recoupement; if (rc) { console.log('Fiches déjà publiées : ' + rc.recoupees + ' sur ' + rc.total + ' retrouvées dans le fichier, ' + rc.aRevoir.length + ' à revoir.'); } } catch (e) { /* sans importance */ }
     console.log('Résultat : outils/prospection_structures/resultat.json');

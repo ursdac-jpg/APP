@@ -19,7 +19,8 @@ const QUALITES = ['ok', 'attention', 'inutilisable'];
 // chiffres.md, reseau.md, lexique.md (lot 4b), portrait.md et ue.md (lot 4c) sont le texte à mettre dans l'écran existant correspondant.
 const RE_PROPOSITION = /^(balayage\.json|fiches-(?:hebdo|mois-[0-9]{1,2}|rayon-[a-z0-9-]{1,40})\.md|chiffres\.md|reseau\.md|lexique\.md|portrait\.md|ue\.md)$/;
 function typeDeProposition(nom) { return /\.json$/.test(nom) ? 'changements' : /^fiches-/.test(nom) ? 'fiches' : 'ecran'; }
-const COLONNES_CHANGEMENT = ['mois', 'periode', 'domaine', 'intitule', 'nature', 'en_vigueur', 'concerne', 'ce_qui_change', 'source_titre', 'source_url'];
+// « detail » : le texte complet (second niveau de lecture), 3 000 signes au plus (consigne 849).
+const COLONNES_CHANGEMENT = ['mois', 'periode', 'domaine', 'intitule', 'nature', 'en_vigueur', 'concerne', 'ce_qui_change', 'source_titre', 'source_url', 'fiche_liee', 'detail'];
 const LIGNES_PROPOSITION_MAX = 200;
 const RE_JOUR = /^\d{4}-\d{2}-\d{2}$/;
 const JOURS_CONSERVES = 90;
@@ -161,6 +162,25 @@ function creerRetours(racine, opt) {
 
   // Ce que Claude a préparé aujourd'hui, en LECTURE SEULE : balayage.json (lignes du sas des changements), fiches-<cible>.md (blocs [FICHE] et [RETRAIT],
   // lus ensuite par le lecteur existant du sas des fiches) et chiffres.md / reseau.md / lexique.md (texte à mettre dans l'écran existant, type « ecran »). Rien n'est écrit ici ; le versement passe par les routes qui existent déjà.
+  // Publiée depuis « Lire et valider » : une marque garde le texte publié à côté de la proposition ; si la proposition change ensuite, elle revient.
+  function marque(nom) { return path.join(dossierDuJour(), 'propositions', nom.replace(/\.md$/, '') + '.publie'); }
+  function dejaPubliee(nom, texte) { try { return fs.readFileSync(marque(nom), 'utf8') === texte; } catch (e) { return false; } }
+  function marquerPubliee(id) {
+    const f = path.join(dossierDuJour(), 'propositions', String(id) + '.md');
+    if (!/^[a-z0-9-]+$/.test(String(id)) || !fs.existsSync(f)) { return { ok: false }; }
+    fs.writeFileSync(marque(id + '.md'), fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
+    return { ok: true };
+  }
+
+  // La note « Ce qui circule dans le réseau » est-elle déjà rangée (tous ses signaux dans docs/veille/a-confronter/) ?
+  function reseauRange(texte) {
+    const signaux = (texte.match(/^signal:\s*(.+)$/gm) || []).map(function (x) { return x.replace(/^signal:\s*/, '').trim(); }).filter(function (x) { return x && !/^rien\b/i.test(x); });
+    const d = path.join(racine, 'docs', 'veille', 'a-confronter');
+    if (!signaux.length || !fs.existsSync(d)) { return false; }
+    const notes = fs.readdirSync(d).filter(function (n) { return /\.md$/.test(n); }).map(function (n) { return fs.readFileSync(path.join(d, n), 'utf8'); }).join('\n');
+    return signaux.every(function (x) { return notes.indexOf(x) !== -1; });
+  }
+
   function propositions() {
     const jour = jourLocal(maintenant()), d = path.join(dossierDuJour(), 'propositions'), sortie = [];
     if (fs.existsSync(d)) {
@@ -176,18 +196,18 @@ function creerRetours(racine, opt) {
             const o = JSON.parse(t), liste = Array.isArray(o) ? o : (o && o.lignes);
             if (!Array.isArray(liste)) { throw new Error('liste absente'); }
             const lignes = liste.slice(0, LIGNES_PROPOSITION_MAX).filter(function (x) { return x && typeof x === 'object'; }).map(function (x) {
-              const v = {}; COLONNES_CHANGEMENT.forEach(function (k) { v[k] = typeof x[k] === 'string' ? x[k].slice(0, 2000) : ''; }); return v;
+              const v = {}; COLONNES_CHANGEMENT.forEach(function (k) { v[k] = typeof x[k] === 'string' ? x[k].slice(0, k === 'detail' ? 3000 : 2000) : ''; }); return v;
             });
             const publies = titresDuBalayage(), nouvelles = lignes.filter(function (x) { return !publies[normaliserTitre(x.intitule)]; });
             sortie.push({ id: id, type: 'changements', lignes: nouvelles, deja: lignes.length - nouvelles.length });
           } catch (e) { sortie.push({ id: id, type: 'changements', erreur: 'Fichier de propositions illisible (' + (e && e.message) + ').' }); }
-        } else { sortie.push({ id: id, type: typeDeProposition(n), texte: t }); }
+        } else { sortie.push({ id: id, type: typeDeProposition(n), texte: t, range: dejaPubliee(n, t) || (n === 'reseau.md' && reseauRange(t)) }); }
       });
     }
     return { ok: true, jour: jour, dossier: 'outils/retours/' + jour + '/propositions', propositions: sortie };
   }
 
-  return { enregistrer: enregistrer, lister: lister, archiver: archiver, propositions: propositions, dossierDuJour: dossierDuJour };
+  return { enregistrer: enregistrer, lister: lister, archiver: archiver, propositions: propositions, marquerPubliee: marquerPubliee, dossierDuJour: dossierDuJour };
 }
 
 module.exports = { creerRetours, RE_ID };
