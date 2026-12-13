@@ -146,3 +146,25 @@ test('envoi : le dossier de sortie n\'est jamais envoye lui-meme ; « J\'ai tout
     assert.ok(!/'push'|"push"|shell\s*:\s*true|(^|[^.\w])exec\(|execSync/.test(src));
   } finally { nettoyer(d); }
 });
+
+test('envoi : quand la version en ligne est connue, seul ce qui n\'y est pas reste à envoyer, avec le nombre de fichiers en ligne', () => {
+  const d = depot();
+  try {
+    ecrire(d, 'a.md', 'a'); ecrire(d, 'b.md', 'b');
+    enregistrer(d, 'depart');
+    git(d, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+    const e = creerEnvoi(d);
+    let r = e.etat();
+    assert.strictEqual(r.depart.origine, 'en-ligne');
+    assert.strictEqual(r.nbFichiers, 0);
+    assert.strictEqual(r.nbEnLigne, 3);   // a, b, .gitignore
+    ecrire(d, 'b.md', 'b2'); ecrire(d, 'c.md', 'c');
+    enregistrer(d, 'suite');
+    r = e.etat();
+    assert.deepStrictEqual(r.fichiers, ['b.md', 'c.md']);
+    assert.strictEqual(r.nbEnLigne, 2);
+    // Envoyé ensuite par les lots ou le bouton de l'outil : plus rien ne reste, même si Git ne l'a pas vu partir.
+    assert.ok(e.marquerEnvoye().ok);
+    assert.strictEqual(e.etat().nbFichiers, 0);
+  } finally { nettoyer(d); }
+});

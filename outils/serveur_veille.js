@@ -242,7 +242,11 @@ function creerServeur(options) {
       case '/api/github/config': return repondreResultat(res, github.ecrireConfig(donnees));
       case '/api/github/tester': return repondreResultat(res, github.tester());
       case '/api/github/comparer': return repondreResultat(res, github.comparer(donnees && donnees.groupes));
-      case '/api/github/envoyer': return repondreResultat(res, github.envoyer(donnees && donnees.groupes, donnees && donnees.message, !!(donnees && donnees.confirmerTerritoire)));
+      case '/api/github/envoyer': {
+        // Tout est parti (aucune partie ecartee) : on le note, sinon « Il reste a envoyer » garderait ces fichiers.
+        const partie = donnees && donnees.groupes && donnees.groupes.length && donnees.groupes.length < 4;
+        return repondreResultat(res, Promise.resolve(github.envoyer(donnees && donnees.groupes, donnees && donnees.message, !!(donnees && donnees.confirmerTerritoire))).then(function (r) { if (r && r.ok && !r.rien && !partie) { envoi.marquerEnvoye(); } return r; }));
+      }
       default: return json(res, 404, { ok: false, erreur: 'Introuvable.' });   // l'écran (appeler, veille.html) traduit ce mot : un serveur plus ancien que la page ne connaît pas la fonction
     }
   }

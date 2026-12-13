@@ -38,8 +38,27 @@ function creerEnvoi(racine) {
     return { hash: hash, date: d.sortie.trim() };
   }
 
-  // Quel est le point de depart ? { hash|null, origine: 'etiquette'|'date'|'tout', date? }
+  // La version qui est en ligne, telle que cet ordinateur la connait (mise a jour par chaque envoi ou lecture de GitHub par Git).
+  function enLigne() {
+    const r = git(racine, ['rev-parse', '-q', '--verify', 'refs/remotes/origin/main^{commit}']);
+    if (r.code !== 0 || !r.sortie.trim()) { return null; }
+    const hash = r.sortie.trim();
+    return { hash: hash, date: git(racine, ['show', '-s', '--format=%cI', hash]).sortie.trim() };
+  }
+
+  // Les fichiers qui different entre une version et la version enregistree ici.
+  function differents(hash) {
+    const r = git(racine, ['diff', '--name-status', '--no-renames', '-z', hash, 'HEAD']);
+    if (r.code !== 0) { return { erreur: 'Git n\'a pas pu comparer les versions : ' + r.erreur.trim() }; }
+    const jetons = r.sortie.split('\u0000').filter(function (x) { return x !== ''; }), envoi = [], supprime = [];
+    for (let i = 0; i + 1 < jetons.length; i += 2) { (jetons[i].charAt(0) === 'D' ? supprime : envoi).push(jetons[i + 1]); }
+    return { envoi: envoi, supprime: supprime };
+  }
+
+  // Quel est le point de depart ? { hash|null, origine: 'en-ligne'|'etiquette'|'date'|'tout', date? }
   function pointDeDepart(depuis) {
+    const l = enLigne();
+    if (l) { return { hash: l.hash, origine: 'en-ligne', date: l.date }; }
     const e = etiquette();
     if (e) { return { hash: e.hash, origine: 'etiquette', date: e.date }; }
     if (depuis) {
@@ -56,12 +75,14 @@ function creerEnvoi(racine) {
     if (depart.erreur) { return { ok: false, erreur: depart.erreur }; }
     let aEnvoyer = [], aSupprimer = [];
     if (depart.hash) {
-      const r = git(racine, ['diff', '--name-status', '--no-renames', '-z', depart.hash, 'HEAD']);
-      if (r.code !== 0) { return { ok: false, erreur: 'Git n\'a pas pu comparer les versions : ' + r.erreur.trim() }; }
-      const jetons = r.sortie.split('\u0000').filter(function (x) { return x !== ''; });
-      for (let i = 0; i + 1 < jetons.length; i += 2) {
-        const statut = jetons[i].charAt(0), chemin = jetons[i + 1];
-        if (statut === 'D') { aSupprimer.push(chemin); } else { aEnvoyer.push(chemin); }
+      const d = differents(depart.hash);
+      if (d.erreur) { return { ok: false, erreur: d.erreur }; }
+      aEnvoyer = d.envoi; aSupprimer = d.supprime;
+      // Envoye aussi par les lots ou le bouton de l'outil (etiquette posee) : un fichier identique a cette version-la est deja en ligne.
+      const e = depart.origine === 'en-ligne' ? etiquette() : null, t = e ? differents(e.hash) : null;
+      if (t && !t.erreur) {
+        aEnvoyer = aEnvoyer.filter(function (c) { return t.envoi.indexOf(c) !== -1; });
+        aSupprimer = aSupprimer.filter(function (c) { return t.supprime.indexOf(c) !== -1; });
       }
     } else {
       const r = git(racine, ['ls-files', '-z']);
@@ -128,6 +149,7 @@ function creerEnvoi(racine) {
         ['Ces fichiers n\'existent plus dans votre dossier. Supprimez-les sur GitHub (ouvrez le fichier, trois points en haut a droite, « Delete file »), apres avoir envoye les lots.', ''].concat(p.aSupprimer).join('\r\n') + '\r\n', 'utf8');
     }
     const quand = p.depart.origine === 'tout' ? 'depuis le tout debut (aucun envoi precedent connu)'
+      : p.depart.origine === 'en-ligne' ? 'qui ne sont pas encore en ligne'
       : (p.depart.origine === 'etiquette' ? 'depuis votre dernier envoi du ' + dateFr(p.depart.date) : 'depuis le ' + dateFr(depuis));
     const lignes = [
       'ENVOI SUR GITHUB : MODE D\'EMPLOI',
@@ -162,7 +184,8 @@ function creerEnvoi(racine) {
   function etat(depuis) {
     const p = prevoir(depuis);
     if (!p.ok) { return p; }
-    return { ok: true, depart: p.depart, nbFichiers: p.aEnvoyer.length, nbLots: p.lots, nbSupprimes: p.aSupprimer.length, modificationsNonEnregistrees: p.modificationsNonEnregistrees, dossier: sortie, existe: fs.existsSync(sortie) };
+    const suivis = git(racine, ['ls-files', '-z']).sortie.split('\u0000').filter(function (x) { return x !== '' && x.indexOf(NOM_DOSSIER + '/') !== 0; }).length;
+    return { ok: true, depart: p.depart, nbEnLigne: p.depart.hash ? Math.max(0, suivis - p.aEnvoyer.length) : 0, fichiers: p.aEnvoyer, supprimes: p.aSupprimer, nbFichiers: p.aEnvoyer.length, nbLots: p.lots, nbSupprimes: p.aSupprimer.length, modificationsNonEnregistrees: p.modificationsNonEnregistrees, dossier: sortie, existe: fs.existsSync(sortie) };
   }
 
   return { etat: etat, preparer: preparer, marquerEnvoye: marquerEnvoye, dossier: function () { return sortie; } };

@@ -1152,6 +1152,110 @@
         ],
         "nouveaute": "Inutile pour une mise à jour mensuelle courante : aucune ligne, sauf si une rubrique nouvelle est créée"
       }
+    },
+    {
+      "id": "tour-20261213-39",
+      "titre": "Inflation de décembre 2026 : première publication",
+      "date": "2027-01-05",
+      "estimee": false,
+      "pourquoi": "La carte Inflation montre le dernier chiffre publié ; l'Insee annonce cette parution le 5 janvier à 8h45.",
+      "quoi": "L'estimation provisoire de l'inflation de décembre 2026 sur un an, avec l'alimentation et l'énergie",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.insee.fr/fr/statistiques/9161375"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-40",
+      "titre": "Chômage en France : 4e trimestre 2026",
+      "date": "2027-02-16",
+      "estimee": false,
+      "pourquoi": "L'Insee annonce cette parution le 16 février 2027.",
+      "quoi": "Le taux de chômage du 4e trimestre 2026 et son évolution sur un an",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.insee.fr/fr/statistiques/9118603"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-41",
+      "titre": "Ce qui change en janvier 2027 : relire le dossier officiel",
+      "date": "2027-01-04",
+      "estimee": true,
+      "pourquoi": "Beaucoup de règles changent au 1er janvier ; le dossier de décembre a paru le 8.",
+      "quoi": "Le dossier « Ce qui change en janvier 2027 » de Service Public : ce qui touche les fiches et les chiffres",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
+    },
+    {
+      "id": "tour-20261213-42",
+      "titre": "Parcoursup 2027 : faut-il une fiche avant l'ouverture des vœux ?",
+      "date": "2027-01-11",
+      "estimee": false,
+      "pourquoi": "Aucune fiche ne donne ces dates aujourd'hui.",
+      "quoi": "Vœux du 18 janvier au 11 mars 2027, dossier à confirmer au plus tard le 1er avril : décider s'il faut une fiche ou une ligne dans le rayon des jeunes",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.parcoursup.gouv.fr/calendrier"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+      }
     }
   ]
 }

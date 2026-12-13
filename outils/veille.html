@@ -8282,12 +8282,24 @@
     var p = function (n) { return (n.length < 2 ? '0' : '') + n; };
     return m[3] + '-' + p(m[2]) + '-' + p(m[1]);
   }
+  // Ce qui est en ligne (fond vert) et ce qui reste a envoyer (liste a part), consigne 846.
+  function htmlEnLigne(r) {
+    var date = String(r.depart.date || '').slice(0, 10).split('-').reverse().join('/');
+    var nb = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var s = function (n) { return n > 1 ? 's' : ''; };
+    var reste = r.nbFichiers + r.nbSupprimes;
+    var h = note('ok', '<strong>' + nb(r.nbEnLigne) + ' fichiers sont en ligne.</strong> Dernier envoi le ' + esc(date) + '.' + (reste ? '' : ' Il ne reste rien à envoyer.'));
+    if (!reste) { return h; }
+    var noms = r.fichiers.map(function (f) { return '<li>' + esc(f) + '</li>'; }).concat(r.supprimes.map(function (f) { return '<li>' + esc(f) + ' (à supprimer)</li>'; }));
+    return h + note('warn', '<strong>Il reste ' + nb(reste) + ' fichier' + s(reste) + ' à envoyer.</strong> Ce sont des fichiers du projet, pas des fiches.<details><summary>Voir la liste</summary><ul>' + noms.join('') + '</ul></details>');
+  }
   function rafraichirEnvoi() {
     var d = dateIso();
     appeler('/api/envoi/etat', { depuis: d || undefined }).then(function (r) {
       if (!r.ok) { $d('depotEnvoiEtat').innerHTML = note('warn', esc(r.erreur || '')); return; }
       var depart = r.depart || {};
-      $d('depotDateBloc').style.display = depart.origine === 'etiquette' ? 'none' : 'block';
+      $d('depotDateBloc').style.display = depart.origine === 'etiquette' || depart.origine === 'en-ligne' ? 'none' : 'block';
+      if (depart.origine === 'en-ligne') { $d('depotEnvoiEtat').innerHTML = htmlEnLigne(r); return; }
       var quand = depart.origine === 'etiquette' ? 'depuis votre dernier envoi' : (depart.origine === 'date' ? 'depuis la date indiquée' : 'au total (aucun envoi précédent connu)');
       $d('depotEnvoiEtat').innerHTML = note(r.nbFichiers ? 'warn' : 'ok', '<strong>' + r.nbFichiers + ' fichier' + (r.nbFichiers > 1 ? 's' : '') + '</strong> à envoyer ' + quand + (r.nbFichiers ? ', soit ' + r.nbLots + ' lot' + (r.nbLots > 1 ? 's' : '') + ' de 100 au plus.' : '.') + (r.nbSupprimes ? ' ' + r.nbSupprimes + ' fichier(s) à supprimer sur GitHub.' : ''));
     });

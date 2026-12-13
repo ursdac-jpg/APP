@@ -32,8 +32,17 @@ const FAMILLES = [
   { id: 'cadre', libelle: 'Les sources des fiches de « Comprendre le cadre »', fichiers: ['modules/comprendre-le-cadre/liens-verifies.txt'] },
   { id: 'lexique', libelle: 'Les sources du Lexique', fichiers: ['data/lexique.js'] },
   { id: 'chiffres', libelle: 'Les sources de « Comprendre les chiffres » et des répertoires (freins, métiers, arnaques)', fichiers: ['modules/comprendre-les-chiffres/donnees/bmo-metiers.json', 'modules/comprendre-les-chiffres/donnees/smic-inflation.json', 'modules/comprendre-les-chiffres/index.js', 'data/freins.js', 'data/metiers.js', 'modules/comprendre-le-cadre/donnees/arnaques.txt'] },
-  { id: 'modules', libelle: 'Les liens écrits directement dans certains modules (Regard extérieur, Lexique, Mon territoire)', fichiers: ['modules/regard-exterieur/index.js', 'modules/lexique/index.js', 'modules/mon-territoire/logique.js'] }
+  { id: 'modules', libelle: 'Les liens écrits directement dans certains modules (Regard extérieur, Lexique, Mon territoire)', fichiers: ['modules/regard-exterieur/index.js', 'modules/lexique/index.js', 'modules/mon-territoire/logique.js'] },
+  // Ajoutée le 13/12/2026 : ces textes montrent des liens que le contrôle n'ouvrait pas. Un dossier (terminé par « / ») vaut tous ses textes .md, sauf les notes de collecte.
+  { id: 'textes', libelle: 'Les liens des textes affichés (Comprendre les chiffres, Ce qui a changé, accueil)', fichiers: ['modules/comprendre-les-chiffres/contenu/', 'modules/comprendre-le-cadre/contenu/balayage/', 'js/app.js', 'data/buiaFonctionne.js', 'modules/comprendre-les-metiers/syntheseLecture.js', 'index.html'] }
 ];
+
+function deplier(racine, fichiers) {
+  return [].concat.apply([], fichiers.map(function (rel) {
+    if (rel.slice(-1) !== '/') { return [rel]; }
+    try { return fs.readdirSync(path.join(racine, rel)).filter(function (n) { return /\.md$/.test(n) && n !== 'README.md' && !/\.collecte\.md$/.test(n); }).map(function (n) { return rel + n; }); } catch (e) { return []; }
+  }));
+}
 const NOM_FICHIER = {
   'data/lexique.js': 'Mot du Lexique',
   'modules/comprendre-les-chiffres/donnees/bmo-metiers.json': 'Comprendre les chiffres, métiers qui recrutent',
@@ -41,6 +50,10 @@ const NOM_FICHIER = {
   'modules/comprendre-les-chiffres/index.js': 'Comprendre les chiffres',
   'data/freins.js': 'Répertoire des freins',
   'data/metiers.js': 'Répertoire des métiers',
+  'js/app.js': 'Accueil et écrans généraux',
+  'data/buiaFonctionne.js': 'Module « Bien utiliser l’assistant en ligne »',
+  'modules/comprendre-les-metiers/syntheseLecture.js': 'Comprendre les métiers',
+  'index.html': 'Page d’entrée',
   'modules/comprendre-le-cadre/donnees/arnaques.txt': 'Comprendre le cadre, arnaques',
   'modules/regard-exterieur/index.js': 'Regard extérieur',
   'modules/lexique/index.js': 'Lexique (module)',
@@ -110,11 +123,11 @@ function rassembler(racine, ids) {
       });
       return;
     }
-    fam.fichiers.forEach(function (rel) {
+    deplier(racine, fam.fichiers).forEach(function (rel) {
       const brut = lire(racine, rel); if (brut === null) { return; }
       const lignes = brut.split(/\r?\n/);
       lignes.forEach(function (l, i) {
-        if (/^\s*(\/\/|\*|\/\*)/.test(l)) { return; }   // les commentaires du code ne sont vus de personne
+        if (!/\.md$/.test(rel) && /^\s*(\/\/|\*|\/\*)/.test(l)) { return; }   // les commentaires du code ne sont vus de personne
         const m = l.match(RE_URL); if (!m) { return; }
         const nom = nomPresDe(lignes, i, rel), lib = NOM_FICHIER[rel] || rel;
         m.forEach(function (u) { ajouter(u, fam.id, lib + (nom ? ', « ' + nom + ' »' : '')); });

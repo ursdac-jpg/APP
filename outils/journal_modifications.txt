@@ -6046,3 +6046,17 @@
 2026-12-13 12:01 | cadre | budget-prime-de-noel | modifiée | 2026-12-13 : décret n° 2026-1162 du 12/12/2026 lu au Journal officiel du 13/12/2026 (152,45 euros, majorations pour le RSA, une seule aide par foyer) et page info.gouv.fr du 07/12/2026 relue ; la réserve « avant parution du décret » est retirée
 2026-12-13 12:01 | cadre | logement-cheque-energie-et-factures-impayees | modifiée | 2026-12-13 : actualité Service Public A17885 (07/12/2026) lue : envois 2027 à partir du 14 janvier, barème non connu, demande 2026 jusqu'au 31/12/2026
 2026-12-13 12:07 | lexique | prime-de-noel | ajoutée | Tournée du 13/12/2026 : décret n° 2026-1162 (Journal officiel du 13/12/2026)
+2026-12-13 13:51 | employeurs | ouvrage-btp | réaffichée
+2026-12-13 14:14 | employeurs | protection-securite-privee | mise en attente
+2026-12-13 14:14 | employeurs | les-briconautes-dordogne | mise en attente
+2026-12-13 14:14 | employeurs | fromarsac | mise en attente
+2026-12-13 14:14 | employeurs | geiq-transport-nouvelle-aquitaine | mise en attente
+2026-12-13 14:14 | employeurs | bergerac-tp | mise en attente
+2026-12-13 14:14 | employeurs | socra-marsac-sur-l-isle | mise en attente
+2026-12-13 14:14 | employeurs | cvga-gour-arche | mise en attente
+2026-12-13 14:14 | employeurs | leclerc-menuiseries | mise en attente
+2026-12-13 14:14 | employeurs | mon-spa-limoges | mise en attente
+2026-12-13 14:14 | employeurs | profil-interim-perigueux-perigueux-24 | mise en attente
+2026-12-13 14:14 | employeurs | centre-hospitalier-saint-yrieix | mise en attente
+2026-12-13 14:14 | lieux | club-dordogne-entrepreneurs-24 | mise en attente
+2026-12-13 14:14 | lieux | initiative-haute-vienne-87 | mise en attente

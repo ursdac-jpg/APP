@@ -1,5 +1,13 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 13/12/2026 : une trentaine d'autres liens cassés ou en panne (corrigé)
+**Symptôme** : pages introuvables (France Travail, académies, quelques employeurs et structures), sites en panne ou au certificat périmé.
+**Cause** : changements d'adresses et sites arrêtés, non traités par la tournée. **Correction** : bonnes adresses remises après essai de chacune ; les sites en panne passent « en attente » (lien caché, téléphone gardé).
+
+## 13/12/2026 : quatre liens vers la préfecture de Dordogne menaient à une page introuvable (corrigé)
+**Symptôme** : « Qui fait quoi » (DDETSPP, sous-préfecture de Nontron, centre de gendarmerie de Saint-Astier) et la source du mot du Lexique sur la sécheresse 2026 : erreur 404.
+**Cause** : la préfecture a changé la forme de toutes ses adresses début décembre. **Correction** : nouvelles adresses relues une à une ; pour la DDETSPP, la fiche de l'annuaire de Service Public (la nouvelle page de la préfecture est vide).
+
 ## 13/12/2026 : « Tout effacer » laissait des CV déposés en mémoire (corrigé)
 **Symptôme** : après « Tout effacer sur cet appareil » (ou « Merci bien, j'ai fini »), « Ma lettre de motivation » affichait encore le CV « Déposé et relu », et « Candidature express » le nom du fichier. Sur un poste partagé, la personne suivante pouvait le lire.
 **Cause** : `recommencer()` ne vidait qu'une liste de modules tenue à la main ; lettre, entretien, « CV sans assistant », Candidature express, Mon plan, Ce qui compte pour moi, Explorer les métiers et Bien utiliser l'IA manquaient. **Correction** : `redemarrerPageVierge()` recharge la page après effacement ; `oublierDocumentsEnMemoire()` avant tout import ou restauration ; liste de `recommencer()` complétée et verrouillée par `tests/disquetteBranchements.test.js`.

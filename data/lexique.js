@@ -5314,7 +5314,7 @@ var LEXIQUE_FICHES = [
     corps: "L'indemnité de solidarité nationale est une indemnisation gérée par l'État pour des exploitants agricoles qui n'étaient pas assurés et qui ont subi des pertes de récoltes à cause d'un aléa climatique. En Dordogne, la commission compétente a reconnu les pertes liées à la sécheresse de 2026 sur tout le département pour plusieurs productions : grandes cultures, légumes frais et industriels, petits fruits. La demande se fait par une téléprocédure en ligne, AléaNAT, ouverte du 1er novembre au 31 décembre 2026. La direction départementale des territoires renseigne sur la démarche.",
     detailsAJour: {
       verifieLe: '2026-11-27',
-      source: { nom: "Préfecture de la Dordogne, communiqué « Indemnité de solidarité nationale : ouverture du dispositif d'indemnisation » (28 octobre 2026)", url: 'https://www.dordogne.gouv.fr/Publications/Espace-Presse/Communiques-de-presse-2026/Indemnite-de-solidarite-nationale-Ouverture-du-dispositif-d-indemnisation' },
+      source: { nom: "Préfecture de la Dordogne, « Aléas climatiques 2026 : sécheresse, ouverture du dispositif d'indemnisation » (28 octobre 2026)", url: 'https://www.dordogne.gouv.fr/actions-de-letat/agriculture-forets-et-preservation-des-espaces-naturels-agricoles-et-forestiers/agriculture/indemnisation-des-pertes-liees-un-alea-climatique/indemnisation-des-pertes-de-recoltes/aleas-climatiques-2026-secheresse-ouverture-du-dispositif' },
       lignes: [
         { libelle: 'Territoire concerné par le communiqué', valeur: 'la Dordogne seulement', categorie: 'seuil', peutChanger: true },
         { libelle: 'Téléprocédure AléaNAT', valeur: 'ouverte du 1er novembre au 31 décembre 2026', categorie: 'date', peutChanger: true }

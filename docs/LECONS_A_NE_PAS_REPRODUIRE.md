@@ -2148,3 +2148,11 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 
 ## 9.257 Une tournée « sans rien d'oublié » qui n'avait fait que le plus urgent (2026-12-13)
 **Symptôme** : Denis croyait toute la veille faite ; le bilan disait « Rien d'oublié », mais la plupart des points étaient notés « pas dû », le lot du jour et les sites en attente de l'écran « À faire maintenant » n'avaient pas été regardés, et le compte rendu disait « aucune nouvelle date » alors que 16 dates n'avaient pas été vérifiées. **Cause** : « Rien d'oublié » compte les points notés, pas le travail fait ; la liste des points ne vient pas de l'écran que Denis regarde. **Règle** : un bilan dit d'abord ce qui n'a PAS été fait ; « vérifié » seulement pour une page ouverte ; comparer avec l'écran « À faire maintenant » avant de conclure.
+
+## 9.258 Des liens à ouvrir redonnés à Denis sans les avoir rouverts (2026-12-13)
+**Symptôme** : trois liens « à ouvrir par vous », les trois en page introuvable chez lui. **Cause** : recopiés du journal de la tournée sans nouvel essai ; la préfecture de Dordogne avait changé toutes ses adresses et le site des Solidarités n'a jamais eu cette page.
+**Règle** : avant de donner un lien à Denis, l'ouvrir dans le navigateur. S'il ne répond pas, chercher la bonne page (accueil, rubriques, recherche du site) et corriger ce que l'application cite ; ne lui laisser que ce qui reste vraiment introuvable.
+
+## 9.259 Des adresses signalées « disparues » par le test et laissées en ligne (2026-12-13)
+**Symptôme** : une trentaine de liens cassés dans l'application, alors que la tournée venait de passer. **Cause** : le test signalait des adresses « la page n'existe plus » sans que la tournée les traite, et il n'ouvrait pas tous les textes montrés (« Comprendre les chiffres », « Ce qui a changé », accueil).
+**Règle** : une adresse signalée disparue se corrige ou se note bloquée dans le même passage ; le contrôle couvre tout texte qui montre un lien ; après un changement de site officiel, tout retester, dans les deux départements.
