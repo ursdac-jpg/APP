@@ -53,7 +53,7 @@ vie-publique | https://www.vie-publique.fr/ | 2026-09-08 | national
 insee | https://www.insee.fr/fr/statistiques | 2026-09-06 | national
 dares | https://dares.travail-emploi.gouv.fr/ | 2026-09-06 | national
 france-travail-stats | https://www.francetravail.org/statistiques-analyses/ | 2026-09-06 | national
-france-travail-bmo | https://statistiques.francetravail.org/bmo | 2026-09-06 | national
+france-travail-bmo | https://www.francetravail.org/statistiques-analyses/ | 2026-09-06 | national
 cap-metiers | https://pro.cap-metiers.fr/observer-analyser/si-terr/ | 2026-09-06 | region
 transitions-pro | https://www.transitionspro.fr/ | 2026-09-06 | national
 observatoire-territoires | https://www.observatoire-des-territoires.gouv.fr/ | 2026-09-06 | national

@@ -281,6 +281,15 @@ function principal(args) {
     if (!r.ok) { stop(r.erreur); }
     console.log(lignes.length + ' ligne(s) envoyée(s) au sas « ' + args[1] + ' » (les fiches déjà connues ou écartées sont ignorées).'); return;
   }
+  if (cmd === 'liens') {
+    // Des adresses qui ont bougé : dans le sas des corrections de liens. Rien n'est remplacé tant que Denis n'a pas validé.
+    let liste;
+    try { liste = JSON.parse(fs.readFileSync(args[1], 'utf8')); } catch (e) { stop('liens <fichier.json> ([{ ancienne, nouvelle, pourquoi }]) : ' + e.message); }
+    const r = require(path.join(code, 'outils', 'veilleDepot.js')).creerDepot(racine).publier([{ type: 'liens-sas', actions: [].concat(liste).map(function (x) { return { op: 'ajouter', ancienne: x.ancienne, nouvelle: x.nouvelle, pourquoi: x.pourquoi }; }) }]);
+    if (!r.ok) { stop(r.erreur); }
+    const S = require(path.join(code, 'outils', 'veilleLiensSas.js'));
+    console.log('Au sas des liens : ' + [].concat(liste).map(function (x) { return x.ancienne + ' -> ' + S.identifiant(x.ancienne); }).join(', ')); return;
+  }
   if (cmd === 'verser') {
     const r = require(path.join(code, 'outils', 'veilleTourneeSas.js')).verser(racine, jour, aujourdhui, j.verses, { gardees: (j.gardees || []).map(function (g) { return g.fiche; }) });
     j.verses = (j.verses || []).concat(r.cles); ecrire(j);

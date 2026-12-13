@@ -35,7 +35,7 @@ function genere(donnees, publieLe, verifieLe) {
     verifie_le: verifieLe,
     source: {
       nom: 'France Travail, enquête Besoins en main-d’œuvre ' + donnees.annee,
-      url: 'https://statistiques.francetravail.org/bmo'
+      url: 'https://www.francetravail.org/statistiques-analyses/'
     },
     departements: {}
   };

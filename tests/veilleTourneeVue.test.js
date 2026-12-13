@@ -33,7 +33,7 @@ test('l’écran : ce qui partira, ce qu’il faut lire d’abord, ce qui est pr
   assert.deepEqual(p.premier.map((x) => x.titre), ['Aide au permis', 'Prime de Noël']);
   assert.deepEqual(p.presse.map((x) => x.titre), ['Prime de Noël']);
   assert.equal(p.nouveautes.length, 1);
-  assert.deepEqual(p.reste, ['Ce qui a changé', 'Chiffres', 'Mots du Lexique', 'Employeurs et structures']);
+  assert.deepEqual(p.reste, ['Ce qui a changé', 'Chiffres', 'Mots du Lexique', 'Employeurs et structures', 'Liens']);
   assert.equal(V.preparer(j, { 'Prime de Noël': true }, '2026-12-13').publies.length, 1);
   assert.equal(V.preparer(j, {}, '2026-12-16').presse.length, 0);
 });
@@ -67,4 +67,27 @@ test('la tournée montrée est la dernière qui a des résultats ; les pages fer
   assert.equal(V.choisir([]), null);
   const l = V.pagesFermees({ bloques: [{ lien: 'https://x.fr/a', aRelever: 'le montant' }], aOuvrir: [{ page: 'https://x.fr/a', quoi: 'encore' }, { page: 'https://x.fr/b', quoi: 'la date' }] });
   assert.deepEqual(l, [{ page: 'https://x.fr/a', aRelever: 'le montant' }, { page: 'https://x.fr/b', aRelever: 'la date' }]);
+});
+
+test('une seule source (consigne 845) : ce qui attend vient des sas, la tournée n’ajoute que sa raison', () => {
+  const j = journal(); j.date = '2026-12-12';
+  assert.equal(T.ajouterResultats(j, [{ rubrique: 'qui', genre: 'neuf', titre: 'Airplum à Augignac', raison: 'Elle recrute.', cle: 'airplum-augignac' }, LAISSE, PRIME]).ok, true);
+  const sas = { qui: [{ fichier: 'employeurs', ligne: { id: 'airplum-augignac', nom: 'Airplum', valeurs: { id: 'airplum-augignac', nom: 'Airplum', site: 'https://airplum.fr/' } } }], mots: [{ k: 'i1', mot: 'Mot à moi', brouillon: { titre: 'Mot à moi', corps: 'Sa définition.' } }] };
+  const u = V.unir(j, sas);
+  const a = u.resultats.filter((x) => x.cle === 'airplum-augignac')[0];
+  assert.equal(a.raison, 'Elle recrute.');
+  assert.equal(a.titre, 'Airplum');   // le titre et le texte viennent du sas
+  assert.match(a.apres, /site : https:\/\/airplum\.fr\//);
+  assert.equal(u.resultats.filter((x) => x.cle === 'i1')[0].raison, 'Préparé en dehors de la tournée.');
+  assert.deepEqual(u.traites.map((x) => x.titre), ['Prime de Noël']);   // notée par la tournée, plus dans aucun sas : déjà réglée
+  assert.equal(u.resultats.filter((x) => x.genre === 'sorti').length, 1);
+  assert.equal(j.resultats.length, 3);   // le journal n’est pas modifié
+  assert.equal(V.preparer(u, {}, '2026-12-13').publies.length, 2);
+});
+
+test('une seule source : ce qui doit être complété dans son sas ne part pas avec « je valide »', () => {
+  const u = V.unir(null, { mots: [{ k: 'i1', brouillon: { titre: 'Un', corps: 'x' } }, { k: 'i2', brouillon: { titre: 'Deux', corps: 'y' } }], ecrans: [{ id: 'chiffres', titre: 'Chiffres proposés', texte: 't' }], blocages: { 'mots:i2': ['à compléter'] } });
+  const p = V.preparer(u, {}, '2026-12-13');
+  assert.deepEqual(p.publies.map((x) => x.titre), ['Un']);
+  assert.equal(p.rubriques.reduce((n, r) => n + r.items.length, 0), 3);
 });

@@ -1,9 +1,10 @@
 /* ============================================================
    veilleTourneeVue.js  --  l'écran « Lire et valider la tournée » (consignes 843 et 844, maquette docs/maquettes/maquette-tournee-publier.html)
    ------------------------------------------------------------
-   Il LIT le journal de la dernière tournée (/api/tournee/lire) et n'écrit rien : la tournée décide, Denis lit,
-   et chaque geste (valider, demander une vérification, retirer) prépare un message à coller dans la conversation.
-   La première partie (choisir, preparer, messages) est pure et testée par Node ; la seconde dessine.
+   UNE SEULE SOURCE (consigne 845) : ce qui attend une validation vient des sas eux-mêmes (window.sasUnique, veille.html),
+   jamais d'un second texte ; le journal de la tournée n'ajoute que la raison, l'urgence et la ligne de Nouveautés.
+   « Je valide » passe par la même publication que les écrans des sas : ce qui est validé d'un côté disparaît de l'autre.
+   La première partie (choisir, unir, preparer, messages) est pure et testée par Node ; la seconde dessine.
    ============================================================ */
 (function () {
   'use strict';
@@ -12,7 +13,8 @@
     { id: 'changements', nom: 'Ce qui a changé', passage: 'B', ico: '<path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9a4 4 0 0 1 0 6"/>' },
     { id: 'chiffres', nom: 'Chiffres', passage: 'D', ico: '<path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/>' },
     { id: 'mots', nom: 'Mots du Lexique', passage: 'E', ico: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>' },
-    { id: 'qui', nom: 'Employeurs et structures', passage: 'F', ico: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><path d="M9.5 9h5M12 6.5v5"/>' }
+    { id: 'qui', nom: 'Employeurs et structures', passage: 'F', ico: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><path d="M9.5 9h5M12 6.5v5"/>' },
+    { id: 'liens', nom: 'Liens', passage: 'F', ico: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>' }
   ];
   var PREMIERS = { argent: 'ARGENT', 'date limite': 'DATE LIMITE', droits: 'DROITS' };
   function fr(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
@@ -21,6 +23,64 @@
     var l = journaux || [];
     for (var i = l.length - 1; i >= 0; i--) { if (l[i].resultats && l[i].resultats.length) { return l[i]; } }
     return l.length ? l[l.length - 1] : null;
+  }
+  // ---------- une seule source : les sas ----------
+  function norme(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function lignes(t) { return t.filter(function (x) { return x && String(x).trim(); }).join('\n'); }
+  var CLE = { id: 1, date: 1, nom: 1, registre: 1, cible: 1 };
+  // Les lignes des sas, ramenées à la forme de l'écran. a = { fiches, changements, mots, qui: [{ fichier, ligne }], ecrans, blocages: { 'ecran:cle': [...] } }.
+  function desSas(a) {
+    var s = a || {}, pb = s.blocages || {}, l = [];
+    var ajouter = function (x) { x.blocages = pb[x.ecran + ':' + x.cle] || []; x.sas = true; l.push(x); };
+    (s.fiches || []).forEach(function (f) {
+      ajouter({ rubrique: 'fiches', ecran: 'fiches', cle: f.id, repere: f.fiche, genre: f.genre === 'nouv' ? 'neuf' : 'maj', titre: (f.genre === 'ret' ? 'Retrait : ' : '') + (f.titre || f.fiche), apres: f.genre === 'brut' ? f.texteBrut : (f.corps || ''), phrase: f.revision || '', exigeRevision: !!f.exigeRevision, sources: f.sources || [] });
+    });
+    (s.changements || []).forEach(function (c) {
+      var v = c.valeurs || {};
+      ajouter({ rubrique: 'changements', ecran: 'changements', cle: c.id, genre: c.dejaPublie ? 'maj' : 'neuf', titre: v.intitule || c.id, apres: v.ce_qui_change || '', phrase: lignes([v.concerne ? 'Pour : ' + v.concerne : '', v.en_vigueur ? 'En vigueur : ' + v.en_vigueur : '']), sources: v.source_url ? [{ nom: v.source_titre || v.source_url, adresse: v.source_url }] : [] });
+    });
+    (s.mots || []).forEach(function (m) {
+      var b = m.brouillon || {};
+      ajouter({ rubrique: 'mots', ecran: 'mots', cle: m.k, genre: 'neuf', titre: b.titre || m.mot, apres: lignes([b.corps, b.plus ? b.plus.titre + '\n' + b.plus.corps : '']), phrase: '' });
+    });
+    (s.qui || []).forEach(function (q) {
+      var o = q.ligne || {}, v = o.valeurs || {};
+      var texte = Object.keys(v).filter(function (k) { return !CLE[k] && v[k]; }).map(function (k) { return k + ' : ' + v[k]; });
+      ajouter({ rubrique: 'qui', ecran: q.fichier, cle: o.id, genre: 'neuf', titre: o.nom || o.id, apres: texte.join('\n'), phrase: '', sources: v.site ? [{ nom: v.site, adresse: v.site }] : [] });
+    });
+    (s.liens || []).forEach(function (c) {
+      var site = String(c.ancienne || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+      ajouter({ rubrique: 'liens', ecran: 'liens', cle: c.id, genre: 'maj', titre: 'Lien de ' + site, apres: 'Ancienne adresse : ' + c.ancienne + '\nNouvelle adresse : ' + c.nouvelle, phrase: c.pourquoi || 'L’adresse est remplacée partout où elle est citée.', sources: [{ nom: c.nouvelle, adresse: c.nouvelle }] });
+    });
+    (s.ecrans || []).forEach(function (e) {
+      ajouter({ rubrique: 'chiffres', ecran: 'chiffres', cle: e.id, genre: 'maj', titre: e.titre || e.id, apres: e.texte || '', phrase: '', ailleurs: true });
+    });
+    return l;
+  }
+  // La tournée à montrer, avec les sas comme seule source de ce qui attend. Rend une copie : le journal n'est jamais modifié.
+  function unir(t, a) {
+    var journal = (t && t.resultats) || [], pris = [];
+    var trouver = function (x) {
+      for (var i = 0; i < journal.length; i++) {
+        var r = journal[i];
+        if (pris[i] || r.rubrique !== x.rubrique || r.genre === 'sorti' || r.enLigne || r.retire) { continue; }
+        if ((r.cle && (r.cle === x.cle || r.cle === x.repere)) || norme(r.titre) === norme(x.titre)) { pris[i] = true; return r; }
+      }
+      return null;
+    };
+    var items = desSas(a).map(function (x) {
+      var r = trouver(x);
+      x.raison = r ? r.raison : 'Préparé en dehors de la tournée.';
+      if (r) { ['premier', 'limite', 'nouveaute', 'avant'].forEach(function (k) { if (r[k]) { x[k] = r[k]; } }); if (r.phrase) { x.phrase = r.phrase; } if (r.genre) { x.genre = r.genre; } }
+      return x;
+    });
+    var reste = journal.filter(function (r, i) { return !pris[i]; });
+    return {
+      date: t && t.date, passages: (t && t.passages) || {}, resume: (t && t.resume) || [], bloques: (t && t.bloques) || [], aOuvrir: (t && t.aOuvrir) || [],
+      resultats: items.concat(reste.filter(function (r) { return r.genre === 'sorti' || r.enLigne || r.retire; })),
+      // Notés par la tournée mais plus dans aucun sas : déjà validés (ou écartés) d'un autre côté.
+      traites: reste.filter(function (r) { return r.genre !== 'sorti' && !r.enLigne && !r.retire; })
+    };
   }
   // Ce qui s'affiche : les rubriques, ce qui partira en ligne, ce qu'il faut lire d'abord, ce qui est pressé. retires : titres que la personne ne veut pas publier.
   function preparer(t, retires, aujourdhui) {
@@ -31,7 +91,7 @@
       return { id: r.id, nom: r.nom, ico: r.ico, finie: fait, items: tous.filter(function (x) { return x.rubrique === r.id && attend(x); }) };
     });
     var publies = [];
-    rubriques.forEach(function (r) { r.items.forEach(function (x) { if (!non[x.titre]) { publies.push(x); } }); });
+    rubriques.forEach(function (r) { r.items.forEach(function (x) { if (!non[x.titre] && !x.ailleurs && !(x.blocages && x.blocages.length)) { publies.push(x); } }); });
     return {
       rubriques: rubriques,
       publies: publies,
@@ -71,7 +131,7 @@
       .forEach(function (x) { if (x.page && !vues[x.page]) { vues[x.page] = true; l.push(x); } });
     return l;
   }
-  var pur = { RUBRIQUES: RUBRIQUES, choisir: choisir, preparer: preparer, pagesFermees: pagesFermees, messageFin: messageFin, messageDemande: messageDemande, messageRetrait: messageRetrait, messageReponses: messageReponses, etiquette: etiquette, fr: fr };
+  var pur = { RUBRIQUES: RUBRIQUES, choisir: choisir, unir: unir, preparer: preparer, pagesFermees: pagesFermees, messageFin: messageFin, messageDemande: messageDemande, messageRetrait: messageRetrait, messageReponses: messageReponses, etiquette: etiquette, fr: fr };
   if (typeof module !== 'undefined' && module.exports) { module.exports = pur; return; }
 
   /* ----------------------------------------------------------- l'écran */
@@ -90,7 +150,7 @@
     + '#tvFenetre .large{width:100%;background:var(--bg-card);border:2px solid var(--accent);color:var(--accent);border-radius:14px;padding:.6rem 1rem;font-weight:700;margin:0 0 .8rem;}'
     + '#tvFenetre .premier{background:var(--bg-card);border:2px solid var(--maj2);border-radius:14px;padding:.7rem 1rem;margin:0 0 .9rem;}'
     + '#tvFenetre .ligne{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border);padding:.5rem 0;}'
-    + '#tvFenetre .tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;}'
+    + '#tvFenetre .tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.6rem;}'
     + '#tvFenetre .tuile{background:var(--bg-card);border:2px solid var(--border);border-radius:14px;padding:.7rem .6rem;text-align:left;display:flex;flex-direction:column;position:relative;}'
     + '#tvFenetre .tuile[aria-selected="true"]{border-color:var(--accent);background:var(--accent-bg);}#tvFenetre .tuile.attente{border-style:dashed;}'
     + '#tvFenetre .tuile svg{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}'
@@ -114,14 +174,12 @@
   function el(tag, cls, texte) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (texte !== undefined) { e.textContent = texte; } return e; }
   function bouton(cls, texte, fn) { var b = el('button', cls, texte); b.type = 'button'; b.onclick = fn; return b; }
   function cle() { return 'tournee-vue:' + (T ? T.date : ''); }
-  // Ce que la personne a fait sur cet écran (retiré, validé, vu) reste après une fermeture ; rien n'est envoyé nulle part.
+  // Ce que la personne a fait sur cet écran (retiré, vu) reste après une fermeture ; rien n'est envoyé nulle part.
   function reprendre() {
     var m = {}; try { m = JSON.parse(localStorage.getItem(cle())) || {}; } catch (e) { m = {}; }
-    s = { ici: 0, vues: m.vues || {}, retires: m.retires || {}, valide: m.valide === (T && signature()), vueBilan: false, coches: {}, demande: '', retrait: '', aRetirer: {}, reponses: {}, envoi: '' };
+    s = { ici: 0, vues: m.vues || {}, retires: m.retires || {}, publication: null, occupe: false, vueBilan: false, coches: {}, demande: '', retrait: '', aRetirer: {}, reponses: {}, envoi: '' };
   }
-  // La validation ne vaut que pour ce qui a été lu : si la tournée ajoute ou change un résultat, il faut relire.
-  function signature() { var t = JSON.stringify((T && T.resultats) || []), h = 0; for (var i = 0; i < t.length; i++) { h = (h * 31 + t.charCodeAt(i)) | 0; } return t.length + ':' + h; }
-  function garder() { try { localStorage.setItem(cle(), JSON.stringify({ vues: s.vues, retires: s.retires, valide: s.valide ? signature() : '' })); } catch (e) { /* tant pis */ } }
+  function garder() { try { localStorage.setItem(cle(), JSON.stringify({ vues: s.vues, retires: s.retires })); } catch (e) { /* tant pis */ } }
   function aujourdhui() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
 
   function copier(zone, temoin) {
@@ -146,14 +204,47 @@
   function item(x) {
     var retire = !!s.retires[x.titre], c = el('div', 'item' + (retire ? ' retire' : '')); c.setAttribute('data-titre', x.titre);
     c.appendChild(el('span', 'etiq ' + (retire ? 'sorti' : x.genre), retire ? 'RETIRÉ DE CETTE PUBLICATION' : (x.genre === 'neuf' ? 'NOUVEAU' : 'MIS À JOUR')));
-    c.appendChild(el('h3', '', x.titre)); c.appendChild(el('p', '', x.phrase)); c.appendChild(el('p', 'gris', 'Pourquoi : ' + x.raison));
+    c.appendChild(el('h3', '', x.titre)); if (x.phrase) { c.appendChild(el('p', '', x.phrase)); } c.appendChild(el('p', 'gris', 'Pourquoi : ' + x.raison));
+    if (x.sources && x.sources.length) {
+      var ls = el('p', 'gris', 'Sources : ');
+      x.sources.forEach(function (src, i) { if (i) { ls.appendChild(document.createTextNode(' · ')); } if (!/^https:\/\//.test(src.adresse || '')) { ls.appendChild(document.createTextNode(src.nom || '')); return; } var a = el('a', '', src.titre || src.nom || src.adresse); a.href = src.adresse; a.target = '_blank'; a.rel = 'noopener'; ls.appendChild(a); });
+      c.appendChild(ls);
+    }
+    if (x.blocages && x.blocages.length && !retire) { c.appendChild(blocManque(x)); }
     var d = el('details'); d.open = s.ouvert === x.titre;
     d.appendChild(el('summary', '', x.avant ? 'Voir avant et après' : 'Voir le texte'));
     if (x.avant) { d.appendChild(el('div', 'avant', x.avant)); }
     d.appendChild(el('div', 'apres', x.apres));
     d.appendChild(bouton('lien', retire ? 'Remettre dans la publication' : 'Quelque chose me gêne : ne pas publier celui-ci', function () { s.retires[x.titre] = !retire; if (retire) { delete s.retires[x.titre]; } s.ouvert = x.titre; garder(); rendre(); }));
     c.appendChild(d);
+    if (x.sas) { c.appendChild(bouton('lien', 'Ouvrir dans son sas', function () { fermer(); window.sasUnique.ouvrir(x.ecran); })); }
     return c;
+  }
+  var COCHE_SOURCES = /ouvert les sources/;
+  // Ce qui empêche de publier : la case des sources se coche ici ; le reste se complète dans le sas (un seul endroit pour écrire).
+  function blocManque(x) {
+    var d = el('div', 'encours'), autres = x.blocages.filter(function (b) { return !(x.ecran === 'fiches' && COCHE_SOURCES.test(b)); });
+    if (autres.length) { d.appendChild(el('strong', '', 'À compléter avant de valider : ')); d.appendChild(el('span', '', autres.join(' ; '))); }
+    if (autres.length !== x.blocages.length) {
+      var l = el('label'), k = el('input'); l.style.display = 'block'; k.type = 'checkbox'; k.onchange = function () { s.ouvert = x.titre; window.sasUnique.confirmerSources(x.cle, k.checked).then(recharger); };
+      l.appendChild(k); l.appendChild(document.createTextNode(' J’ai ouvert les sources et je confirme')); d.appendChild(l);
+    }
+    return d;
+  }
+  function publierTout(liste) {
+    if (s.occupe || !liste.length) { return; }
+    if (!window.confirm('Publier ' + (liste.length > 1 ? 'ces ' + liste.length + ' changements' : 'ce changement') + ' ? Ils sortiront de leurs sas. L’envoi en ligne reste un geste à part.')) { return; }
+    s.occupe = true; rendre();
+    window.sasUnique.publier(liste).then(function (r) { return recharger().then(function () { s.publication = r; s.occupe = false; rendre(); fen.scrollTop = 0; }); })
+      .catch(function (e) { s.occupe = false; s.publication = { publies: [], refus: [{ titre: 'Publication', raison: String((e && e.message) || e) }] }; rendre(); });
+  }
+  function blocPublication(pub, page) {
+    if (pub.publies.length) { page.appendChild(el('div', 'fin', '✓ ' + pub.publies.length + ' changement' + (pub.publies.length > 1 ? 's' : '') + ' enregistré' + (pub.publies.length > 1 ? 's' : '') + '. Dernier geste : l’envoi en ligne.')); }
+    if (pub.refus.length) { var w = el('div', 'encours'); w.appendChild(el('strong', '', 'Pas enregistré (resté dans son sas) :')); var u = el('ul'); pub.refus.forEach(function (x) { u.appendChild(el('li', '', x.titre + ' : ' + x.raison)); }); w.appendChild(u); page.appendChild(w); }
+    if (pub.publies.length) {
+      page.appendChild(bouton('large', 'Ouvrir le Dépôt pour envoyer en ligne', function () { fermer(); window.sasUnique.ouvrir('depot'); }));
+      var v = volet('Pour que Claude ajoute la ligne « Nouveautés » et ferme les tâches'); v.appendChild(blocMessage('Collez ce message dans la conversation de la tournée.', messageFin(T.date || aujourdhui(), s.retires, false))); page.appendChild(v);
+    }
   }
   function volet(titre) { var d = el('details', 'volet'); d.appendChild(el('summary', '', titre)); return d; }
 
@@ -243,28 +334,24 @@
   function rendre() {
     var haut = fen.scrollTop, page = fen.querySelector('.tv-page'), bas = fen.querySelector('.barre-bas>div');
     page.textContent = ''; bas.textContent = '';
-    var tete = el('div', 'tv-tete'); tete.appendChild(el('h1', '', T ? 'La tournée du ' + fr(T.date) : 'La tournée')); tete.appendChild(bouton('rond', 'Fermer', fermer)); page.appendChild(tete);
-    if (!T || !(T.resultats || []).length) {
-      page.appendChild(el('div', 'item', T && T.nbPropositions ? 'Cette tournée n’a pas noté ses résultats pour cet écran. Ses propositions se lisent dans « À valider », et les mots dans le Lexique.' : 'Aucun résultat à lire pour le moment. Ils arrivent ici quand la tournée les note.'));
+    var tete = el('div', 'tv-tete'); tete.appendChild(el('h1', '', T && T.date ? 'La tournée du ' + fr(T.date) : 'À valider')); tete.appendChild(bouton('rond', 'Fermer', fermer)); page.appendChild(tete);
+    if (!T || (!(T.resultats || []).length && !s.publication && !(T.traites || []).length)) {
+      page.appendChild(el('div', 'item', 'Rien n’attend votre validation. Ce que la tournée ou vous préparez dans un sas apparaît ici.'));
       fen.querySelector('.barre-bas').style.display = 'none'; return;
     }
     fen.querySelector('.barre-bas').style.display = '';
     var p = preparer(T, s.retires, aujourdhui()), attente = 0;
     p.rubriques.forEach(function (r) { attente += r.items.length; });
-    var enLigne = !attente && p.enLigne.length > 0, valide = !enLigne && s.valide, partiel = p.reste.length > 0, n = p.publies.length;
+    var enLigne = !attente && p.enLigne.length > 0 && !s.publication, partiel = p.reste.length > 0, n = p.publies.length;
     if (s.ici >= p.rubriques.length) { s.ici = 0; }
-    page.appendChild(el('p', 'gris', enLigne ? 'C’est en ligne.' : valide ? 'Vous avez validé.' : 'Rien n’est en ligne tant que vous n’avez pas validé.'));
-    var et = el('ol', 'etapes'); [['Claude a préparé', 'faite'], ['Vous lisez et validez', enLigne || valide ? 'faite' : 'ici'], ['Claude met en ligne', enLigne ? 'faite' : valide ? 'ici' : '']].forEach(function (x) { et.appendChild(el('li', x[1], x[0])); }); page.appendChild(et);
+    page.appendChild(el('p', 'gris', enLigne ? 'C’est en ligne.' : 'Rien n’est publié tant que vous n’avez pas validé, ici ou dans un sas.'));
+    var et = el('ol', 'etapes'); [['Préparé dans les sas', 'faite'], ['Vous lisez et validez', enLigne || s.publication ? 'faite' : 'ici'], ['Envoi en ligne', enLigne ? 'faite' : s.publication ? 'ici' : '']].forEach(function (x) { et.appendChild(el('li', x[1], x[0])); }); page.appendChild(et);
+    if (s.publication) { blocPublication(s.publication, page); }
     if (enLigne) {
       var dernier = p.enLigne.map(function (x) { return x.enLigne; }).sort().pop();
       page.appendChild(el('div', 'fin', '✓ ' + p.enLigne.length + ' changement' + (p.enLigne.length > 1 ? 's' : '') + ' en ligne depuis le ' + fr(dernier) + '.'));
       rendreRetrait(p, page);
       bas.appendChild(el('span', '', 'En ligne.'));
-    } else if (valide) {
-      page.appendChild(el('div', 'fin', '✓ ' + n + ' changement' + (n > 1 ? 's' : '') + ' validé' + (n > 1 ? 's' : '') + '. Rien n’est encore en ligne.'));
-      page.appendChild(blocMessage('Pour mettre en ligne, collez ce message dans la conversation de la tournée.', messageFin(T.date, s.retires, partiel)));
-      bas.appendChild(el('span', '', 'Dernier geste : coller le message dans la conversation.'));
-      bas.appendChild(bouton('rond', 'Revenir avant la validation', function () { s.valide = false; garder(); rendre(); }));
     } else {
       p.presse.forEach(function (x) { var d = el('div', 'presse'); d.appendChild(el('strong', '', 'À mettre en ligne avant le ' + fr(x.limite))); d.appendChild(el('span', '', ' : ' + x.titre)); page.appendChild(d); });
       if (partiel) { var c = el('div', 'encours'); c.appendChild(el('strong', '', 'Tournée pas terminée. ')); c.appendChild(el('span', '', 'Vous pouvez valider ce qui est prêt. Il reste : ' + p.reste.join(', ') + '. La prochaine séance n’effacera rien.')); page.appendChild(c); }
@@ -281,11 +368,12 @@
         pb.disabled = !coches.length; bas.appendChild(pb);
       } else {
         rendreResultats(p, z);
+        if (T.traites && T.traites.length) { var tr = volet('Déjà validé ou écarté (' + T.traites.length + ')'), ut = el('ul'); T.traites.forEach(function (x) { ut.appendChild(el('li', '', x.titre + ' (' + nomRubrique(x.rubrique) + ')')); }); tr.appendChild(ut); z.appendChild(tr); }
         if (p.enLigne.length) { var deja = volet('Déjà en ligne (' + p.enLigne.length + ') : revenir en arrière'); deja.open = !!s.retrait || Object.keys(s.aRetirer).length > 0; rendreRetrait(p, deja); z.appendChild(deja); }
         var vues = p.rubriques.filter(function (r) { return s.vues[r.id]; }).length;
         bas.appendChild(el('span', '', n + ' changement' + (n > 1 ? 's' : '') + ' prêt' + (n > 1 ? 's' : '') + '. Rubriques regardées : ' + vues + ' sur ' + p.rubriques.length + '.'));
-        var v = bouton('gros', partiel ? 'Je valide ce qui est prêt' : 'C’est bon, je valide', function () { s.valide = true; garder(); rendre(); fen.scrollTop = 0; });
-        v.disabled = !n; bas.appendChild(v);
+        var v = bouton('gros', s.occupe ? 'Enregistrement en cours, ne fermez rien…' : partiel ? 'Je valide ce qui est prêt' : 'C’est bon, je valide', function () { publierTout(p.publies); });
+        v.disabled = !n || s.occupe; bas.appendChild(v);
         return void (fen.scrollTop = haut);
       }
     }
@@ -297,16 +385,22 @@
     fen.appendChild(el('div', 'tv-page')); var b = el('div', 'barre-bas'); b.appendChild(el('div')); fen.appendChild(b);
     document.body.appendChild(fen);
   }
+  var journal = null;
+  function lireTout() {
+    return Promise.all([
+      fetch('/api/tournee/lire', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Veille-Jeton': meta.getAttribute('content') }, body: '{}' }).then(function (r) { return r.json(); }),
+      window.sasUnique.lire()
+    ]).then(function (r) { journal = r[0] && r[0].ok ? choisir(r[0].journaux) : null; T = unir(journal, r[1]); });
+  }
+  function recharger() { return lireTout().then(function () { rendre(); }); }
   window.ouvrirResultatsTournee = function () {
     if (!SERVI) { window.alert('Cet écran ne s’ouvre que depuis le lanceur : fermez cette page, puis double-cliquez sur « Lancer l’outil de veille ».'); return Promise.resolve(); }
     if (!fen) { installer(); }
-    return fetch('/api/tournee/lire', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Veille-Jeton': meta.getAttribute('content') }, body: '{}' })
-      .then(function (r) { return r.json(); })
-      .then(function (r) {
-        T = r && r.ok ? choisir(r.journaux) : null; reprendre(); if (T) { s.vues[RUBRIQUES[0].id] = true; }
-        fen.style.display = 'block'; document.body.style.overflow = 'hidden'; rendre(); fen.scrollTop = 0;
-      })
-      .catch(function () { window.alert('Lecture impossible : relancez l’outil de veille, puis réessayez.'); });
+    fen.style.display = 'block'; document.body.style.overflow = 'hidden';
+    fen.querySelector('.tv-page').textContent = 'Lecture des sas…';
+    return lireTout()
+      .then(function () { reprendre(); s.vues[RUBRIQUES[0].id] = true; rendre(); fen.scrollTop = 0; })
+      .catch(function () { fermer(); window.alert('Lecture impossible : relancez l’outil de veille, puis réessayez.'); });
   };
   window.TourneeVue = pur;
 })();

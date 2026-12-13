@@ -7835,6 +7835,7 @@
     <h2>Les adresses des fiches</h2>
     <button class="btn" type="button" id="liensFermer">Fermer</button>
   </div>
+  <div id="liensCorrections"></div>
   <p class="mini" id="liensStats"></p>
   <div class="note"><span>&#128161;</span><span>Cliquez sur l'adresse : elle s'ouvre dans un nouvel onglet. Si la page est bonne, « Valider » (date du jour). Si le site a changé, « Modifier » (collez la nouvelle adresse). Si la page n'existe plus, « Supprimer ». Rien n'est enregistré avant « Enregistrer les modifications » en bas.</span></div>
   <div class="barre fen-collant-bande">
@@ -8459,7 +8460,36 @@
       liens = r.liens; aujourdhuiLiens = r.aujourdhui; rendreLiens();
     });
   }
-  $d('liensOuvrir').addEventListener('click', function () { $d('liensFenetre').style.display = 'block'; $d('liensResultat').innerHTML = ''; chargerLiens(); });
+  $d('liensOuvrir').addEventListener('click', function () { $d('liensFenetre').style.display = 'block'; $d('liensResultat').innerHTML = ''; chargerLiens(); chargerCorrections(); });
+  // Les corrections de liens en attente (consigne 845) : les mêmes que sur l'écran « Lire et valider la tournée », avec les mêmes gestes.
+  function chargerCorrections(message) {
+    return appeler('/api/liens/corrections', {}).then(function (r) {
+      var z = $d('liensCorrections'), l = (r && r.ok && r.lignes) || [];
+      z.innerHTML = '';
+      if (message) { var m = document.createElement('p'); m.className = 'note'; m.textContent = message; z.appendChild(m); }
+      if (!l.length) { return; }
+      var h = document.createElement('h3'); h.textContent = 'Corrections à valider (' + l.length + ')'; z.appendChild(h);
+      l.forEach(function (c) {
+        var d = document.createElement('div'); d.className = 'note'; d.style.display = 'block';
+        [c.pourquoi, 'Ancienne : ' + c.ancienne, 'Nouvelle : '].forEach(function (t) { var p = document.createElement('div'); p.textContent = t; d.appendChild(p); });
+        var a = document.createElement('a'); a.href = c.nouvelle; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.nouvelle; d.lastChild.appendChild(a);
+        var zone = document.createElement('div'); zone.className = 'btn-rangee';
+        [['Valider : remplacer partout', 'lien-corriger', [{ id: c.id }], 'btn primaire'], ['Écarter', 'liens-sas', [{ op: 'retirer', id: c.id }], 'btn']].forEach(function (g) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = g[3]; b.textContent = g[0];
+          b.addEventListener('click', function () {
+            zone.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+            var p = document.createElement('p'); p.textContent = 'Enregistrement en cours, ne fermez rien…'; d.appendChild(p);
+            appeler('/api/publier', { fichiers: [{ type: g[1], actions: g[2] }] }).then(function (res) {
+              chargerLiens();
+              chargerCorrections(res && res.ok ? (g[1] === 'lien-corriger' ? 'Adresse remplacée. Dernier geste : l’envoi en ligne.' : 'Correction écartée.') : ((res && res.erreur) || 'Non enregistré.'));
+            });
+          });
+          zone.appendChild(b);
+        });
+        d.appendChild(zone); z.appendChild(d);
+      });
+    });
+  }
   $d('liensFermer').addEventListener('click', function () {
     if (nbAttente() && !window.confirm('Vous avez des modifications non enregistrées. Fermer quand même (elles seront perdues) ?')) { return; }
     enAttente = {}; modifEnCours = null; $d('liensFenetre').style.display = 'none';
@@ -10236,7 +10266,7 @@
     if (!fichiers.length) { $d('sasResultat').innerHTML = note('warn', 'Rien à enregistrer : aucun numéro saisi.'); return; }
     var b = document.querySelector('#sasContenu [data-sas="enregistrer"]'); if (b) { b.disabled = true; b.textContent = 'Enregistrement...'; }
     $d('sasResultat').innerHTML = note('', 'Vérification et enregistrement en cours (une vingtaine de secondes). <strong>Ne fermez ni cette page ni la fenêtre noire avant le message « Enregistré ».</strong>');
-    appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
+    return appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
       if (r.ok) {
         var rt = r.resumeTerritoire || {}, rs = r.resumeSas || {};
         $d('sasResultat').innerHTML = note('ok', '<strong>Enregistré</strong> (enregistrement ' + esc(r.commit) + ') : ' + ((rt.ajoutes || 0) + (rt.modifies || 0)) + ' fiche' + (((rt.ajoutes || 0) + (rt.modifies || 0)) > 1 ? 's' : '') + ' publiée' + (((rt.ajoutes || 0) + (rt.modifies || 0)) > 1 ? 's' : '') + ' avec la date du jour, ' + (rs.retires || 0) + ' retirée' + ((rs.retires || 0) > 1 ? 's' : '') + ' du sas' + ((r.resumeSansNumero && (r.resumeSansNumero.ajoutes + r.resumeSansNumero.renouveles)) ? ', ' + (r.resumeSansNumero.ajoutes + r.resumeSansNumero.renouveles) + ' fiche(s) notée(s) « sans numéro » avec la date du jour' : '') + ((r.resumeSansSite && (r.resumeSansSite.normal + r.resumeSansSite.aChercher)) ? ', ' + r.resumeSansSite.normal + ' fiche(s) notée(s) « pas de site, c’est normal » et ' + r.resumeSansSite.aChercher + ' « site à chercher »' : '') + '.');
@@ -10245,6 +10275,7 @@
         $d('sasResultat').innerHTML = note('warn', '<strong>Rien n\'a été enregistré.</strong> ' + esc(r.erreur || '') + detailEchec(r) + '<br>Vos choix restent à l\'écran : corrigez puis recommencez, ou prévenez Claude en lui copiant ce message.');
         sasRendre();
       }
+      return r;
     });
   }
   $d('sasFenetre').addEventListener('input', function (e) {
@@ -12113,10 +12144,10 @@
   function motsPublier(choisis) {
     if (mots.occupe || !choisis.length) { return; }
     mots.occupe = true; mots.msg = note('', 'Vérification et enregistrement en cours. <strong>Ne fermez ni cette page ni la fenêtre noire avant le message.</strong>'); motsRendre(); $d('motsFenetre').scrollTop = 0;
-    appeler('/api/publier', { fichiers: choisis.map(motAPublier) }).then(function (r) {
+    return appeler('/api/publier', { fichiers: choisis.map(motAPublier) }).then(function (r) {
       mots.occupe = false;
       mots.msg = r && r.ok ? note('ok', '<strong>Publié</strong> (enregistrement ' + esc(r.commit) + ') : ' + esc(choisis.map(function (l) { return l.brouillon.titre; }).join(', ')) + '.') : note('warn', '<strong>Rien n\'a été publié.</strong> ' + esc((r && r.erreur) || ''));
-      return motsCharger().then(motsRendre);
+      return motsCharger().then(motsRendre).then(function () { return r; });
     });
   }
   function motsClic(t) {
@@ -12140,6 +12171,82 @@
       return appeler('/api/ecartes/lister', {}).then(function (e) { chg.ecartees = (e && e.ok) ? e.lignes : []; chgRendre(); });
     });
   }
+  // ---------- Une seule source pour « Lire et valider la tournée » (consigne 845) : cet écran lit les sas et publie par les mêmes gestes que leurs écrans ----------
+  var SAS_QUI = ['employeurs', 'lieux', 'offres'];
+  function uniqueLire() {
+    return chgCharger().then(motsCharger).then(function () {
+      return Promise.all(SAS_QUI.map(function (f) { return appeler('/api/sas/lister', { fichier: f, doublons: true }); }).concat(appeler('/api/liens/corrections', {}), appeler('/api/propositions/lister', {})));
+    }).then(function (r) {
+      var propositions = r.pop(), corrections = r.pop(), pb = {}, qui = [];
+      fc.lignes.forEach(function (l) { pb['fiches:' + l.id] = fcBloquages(l); });
+      chg.lignes.forEach(function (l) { pb['changements:' + l.id] = chgBloquages(l); });
+      r.forEach(function (rep, i) {
+        ((rep && rep.ok && rep.lignes) || []).forEach(function (l) {
+          var p = (l.problemes || []).slice();
+          if (l.doublon) { p.push('ressemble à « ' + (l.doublon.nom || l.doublon.id) + ' », déjà connu : à comparer dans son sas'); }
+          if (l.ecartee) { p.push('déjà écartée : à revoir dans son sas'); }
+          pb[SAS_QUI[i] + ':' + l.id] = p; qui.push({ fichier: SAS_QUI[i], ligne: l });
+        });
+      });
+      var ecrans = ((propositions && propositions.propositions) || []).filter(function (p) { return p.type === 'ecran'; }).map(function (p) { return { id: p.id, titre: 'Chiffres proposés : ' + p.id, texte: 'À relire et publier sur son écran, dans « Travailler avec Claude ».' }; });
+      return { fiches: fc.lignes, changements: chg.lignes, mots: mots.lignes, qui: qui, liens: (corrections && corrections.lignes) || [], ecrans: ecrans, blocages: pb };
+    });
+  }
+  function uniquePublier(items) {
+    var sortie = { publies: [], refus: [] }, suite = Promise.resolve();
+    function noter(lot, r, zone) {
+      lot.forEach(function (x) {
+        if (r && r.ok) { sortie.publies.push(x.titre); return; }
+        var z = zone && $d(zone); sortie.refus.push({ titre: x.titre, raison: (r && r.erreur) || (z && z.textContent.trim()) || 'non enregistré' });
+      });
+    }
+    var cadre = items.filter(function (x) { return x.ecran === 'fiches' || x.ecran === 'changements'; });
+    var decouper = function (debut) {
+      var lot = cadre.slice(debut, debut + FC_LOT);
+      suite = suite.then(chgCharger).then(function () {
+        chg.attente = {}; chg.ecart = {}; fc.attente = {}; fc.ecart = {};
+        lot.forEach(function (x) { (x.ecran === 'fiches' ? fc : chg).attente[x.cle] = 'valider'; });
+        return chgEnregistrer();
+      }).then(function (r) { chg.attente = {}; fc.attente = {}; noter(lot, r, 'chgResultat'); });
+    };
+    for (var i = 0; i < cadre.length; i += FC_LOT) { decouper(i); }
+    var lesMots = items.filter(function (x) { return x.ecran === 'mots'; });
+    if (lesMots.length) {
+      suite = suite.then(motsCharger).then(function () {
+        return motsPublier(mots.lignes.filter(function (l) { return lesMots.some(function (x) { return x.cle === l.k; }); }));
+      }).then(function (r) { noter(lesMots, r); });
+    }
+    SAS_QUI.forEach(function (f) {
+      var lot = items.filter(function (x) { return x.ecran === f; }); if (!lot.length) { return; }
+      suite = suite.then(function () { sas.fichier = f; return sasChargerListe(); }).then(function () {
+        sas.attente = {}; sas.edits = {}; sas.ecart = {}; sas.sansSite = {};
+        lot.forEach(function (x) { sas.attente[x.cle] = 'publier'; });
+        return sasEnregistrer();
+      }).then(function (r) { sas.attente = {}; noter(lot, r, 'sasResultat'); });
+    });
+    var lesLiens = items.filter(function (x) { return x.ecran === 'liens'; });
+    if (lesLiens.length) {
+      suite = suite.then(function () { return appeler('/api/publier', { fichiers: [{ type: 'lien-corriger', actions: lesLiens.map(function (x) { return { id: x.cle }; }) }] }); })
+        .then(function (r) { noter(lesLiens, r); });
+    }
+    return suite.then(function () { return sortie; });
+  }
+  window.sasUnique = {
+    lire: uniqueLire,
+    publier: uniquePublier,
+    confirmerSources: function (id, oui) {
+      fc.src[id] = oui;
+      return appeler('/api/fichessas/prev', { id: id, prev: oui }).then(function (r) { var l = fcLigne(id); if (r && r.ok && l) { l.prev = r.prev; } });
+    },
+    ouvrir: function (ecran) {
+      if (ecran === 'depot') { var p = $d('depotPastille'); if (p.getAttribute('aria-expanded') !== 'true') { p.click(); } return; }
+      if (ecran === 'mots') { motsOuvrir(); return; }
+      if (ecran === 'liens') { $d('liensOuvrir').click(); return; }
+      if (ecran === 'fiches' || ecran === 'changements') { $d('chgOuvrir').click(); return; }
+      if (SAS_QUI.indexOf(ecran) !== -1) { sas.fichier = ecran; sasOuvrir('liste'); return; }
+      if (window.tcOuvrirSas) { window.tcOuvrirSas(); }
+    }
+  };
   // Met a jour la carte en cours de frappe SANS la redessiner (le curseur reste ou il est).
   // Le repère PRÉ-VÉRIFIÉ du coin de la carte suit la case « J'ai ouvert la source », sans redessiner la fenêtre (le curseur reste où il est).
   function chgMajBadge(id) {
@@ -12210,7 +12317,7 @@
     $d('chgResultat').innerHTML = note('', 'Vérification et enregistrement en cours (une vingtaine de secondes). <strong>Ne fermez ni cette page ni la fenêtre noire avant le message « Enregistré ».</strong>');
     function montrerResultat() { var zr = $d('chgResultat'); if (zr && zr.scrollIntoView) { zr.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     montrerResultat();
-    appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
+    return appeler('/api/publier', { fichiers: fichiers }).then(function (r) {
       setTimeout(montrerResultat, 50);
       if (r.ok) {
         var rc = r.resumeChangements || { valides: 0, retires: 0 };
@@ -12222,6 +12329,7 @@
         $d('chgResultat').innerHTML = note('warn', '<strong>Rien n\'a été enregistré.</strong> ' + esc(r.erreur || '') + detailEchec(r) + '<br>Vos choix restent à l\'écran : corrigez puis recommencez, ou prévenez Claude en lui copiant ce message.');
         chgRendre();
       }
+      return r;
     });
   }
 

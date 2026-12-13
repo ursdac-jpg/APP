@@ -2156,3 +2156,9 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 ## 9.259 Des adresses signalées « disparues » par le test et laissées en ligne (2026-12-13)
 **Symptôme** : une trentaine de liens cassés dans l'application, alors que la tournée venait de passer. **Cause** : le test signalait des adresses « la page n'existe plus » sans que la tournée les traite, et il n'ouvrait pas tous les textes montrés (« Comprendre les chiffres », « Ce qui a changé », accueil).
 **Règle** : une adresse signalée disparue se corrige ou se note bloquée dans le même passage ; le contrôle couvre tout texte qui montre un lien ; après un changement de site officiel, tout retester, dans les deux départements.
+
+### 9.260 Un site muet mis « en attente » sans avoir cherché où il est parti (13/12/2026)
+
+- **Symptôme** : Denis retrouve en quelques minutes le nouveau domaine de Lissac (.fr au lieu de .com) et d'Océalia, et apprend que Centre Inffo est en liquidation. Deux autres sites mis en attente avaient eux aussi changé de domaine.
+- **Cause** : adresse testée et retestée, mais organisme jamais recherché par son nom.
+- **Règle** : page muette = chercher le nouveau domaine (recherche web, ChatGPT sans compte), puis vérifier que l'organisme est encore en activité, avant de parler de panne. Méthode écrite dans `docs/tournee/F-structures-adresses.md`.

@@ -237,9 +237,9 @@ function lireJson(chemin) { try { return JSON.parse(fs.readFileSync(chemin, 'utf
 
 // Tous les journaux, du plus ancien au plus récent : pour une même proposition, le dernier avis l'emporte.
 // Les résultats que la personne lit dans « Lire et valider » (consigne 844) : une décision par entrée, en mots simples.
-const RUBRIQUES_RESULTAT = ['fiches', 'changements', 'chiffres', 'mots', 'qui'];
+const RUBRIQUES_RESULTAT = ['fiches', 'changements', 'chiffres', 'mots', 'qui', 'liens'];
 const PREMIERS = ['argent', 'date limite', 'droits'];
-const CHAMPS_RESULTAT = ['rubrique', 'genre', 'titre', 'phrase', 'raison', 'avant', 'apres', 'etiquette', 'premier', 'limite', 'nouveaute'];
+const CHAMPS_RESULTAT = ['rubrique', 'genre', 'titre', 'phrase', 'raison', 'avant', 'apres', 'etiquette', 'premier', 'limite', 'nouveaute', 'cle'];
 // Ajoute (ou remplace, même rubrique et même titre) des résultats dans le journal. Rend { ok, ajoutes } ou { ok:false, erreur } : rien n'est changé si une entrée est à corriger.
 function ajouterResultats(journal, liste) {
   if (!Array.isArray(liste) || !liste.length) { return { ok: false, erreur: 'Aucun résultat à noter.' }; }
@@ -251,7 +251,8 @@ function ajouterResultats(journal, liste) {
     if (RUBRIQUES_RESULTAT.indexOf(r.rubrique) === -1) { return { ok: false, erreur: nom + ' : rubrique attendue parmi ' + RUBRIQUES_RESULTAT.join(', ') + '.' }; }
     if (['neuf', 'maj', 'sorti'].indexOf(r.genre) === -1) { return { ok: false, erreur: nom + ' : genre attendu : neuf, maj ou sorti.' }; }
     if (!r.titre || !r.raison) { return { ok: false, erreur: nom + ' : il faut un titre et une raison.' }; }
-    if (r.genre !== 'sorti' && (!r.phrase || !r.apres)) { return { ok: false, erreur: nom + ' : il faut « phrase » (ce que cela change) et « apres » (le texte proposé).' }; }
+    // « cle » (identifiant dans son sas, consigne 845) : le texte est alors lu dans le sas, il n'est pas écrit une seconde fois ici.
+    if (r.genre !== 'sorti' && !r.cle && (!r.phrase || !r.apres)) { return { ok: false, erreur: nom + ' : il faut « phrase » (ce que cela change) et « apres » (le texte proposé).' }; }
     if (r.premier && PREMIERS.indexOf(r.premier) === -1) { return { ok: false, erreur: nom + ' : « premier » attendu parmi ' + PREMIERS.join(', ') + '.' }; }
     if (r.limite && !RE_JOUR.test(r.limite)) { return { ok: false, erreur: nom + ' : « limite » s\'écrit AAAA-MM-JJ.' }; }
     if (/[\u2013\u2014]/.test(JSON.stringify(r))) { return { ok: false, erreur: nom + ' : un tiret long ou demi-long s\'est glissé dans le texte.' }; }

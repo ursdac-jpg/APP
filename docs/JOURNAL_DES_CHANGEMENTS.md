@@ -809,3 +809,5 @@
 - 2026-12-12 : recherche de l’accueil, les modules sortent par leur nom (et les demandes prêtes de « Bien utiliser l’IA ») ; la fiche ouverte est celle du métier choisi ; compétences de la fiche, la plus importante d’abord. Fait le 2026-12-12.
 - 2026-12-12 : neuf fiches de métier (dont accompagnant éducatif et social, développeur informatique, cuisinier) montrent maintenant les tâches et compétences de leur bon code officiel. Interne.
 - 2026-12-12 : « Ma synthèse » et « Comprendre les métiers » rangent les savoir-faire d’un métier du plus important au moins important.
+- 2026-12-13 : quatre adresses de sites remises à jour après un changement de domaine (dont deux sites jusque-là mis en attente, de nouveau cliquables) ; une source de « Ce qui a changé » remplacée par le Bulletin officiel de France Travail.
+- 2026-12-13 : outil de veille, « Lire et valider la tournée » lit directement les sas et publie par les mêmes gestes (une seule source), avec un sas neuf pour les corrections de liens. Interne.

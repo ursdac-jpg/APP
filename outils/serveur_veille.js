@@ -147,6 +147,7 @@ function creerServeur(options) {
       case '/api/publier': return repondreResultat(res, depot.publier(donnees && donnees.fichiers, { remplacerExistants: !!(donnees && donnees.remplacerExistants) }));
       case '/api/ecartes/lister': return repondreResultat(res, depot.listerEcartes());
       case '/api/liens/lister': return repondreResultat(res, depot.listerLiens());
+      case '/api/liens/corrections': return repondreResultat(res, depot.listerCorrections());
       case '/api/territoire/lister': return repondreResultat(res, depot.listerTerritoire(donnees && donnees.fichier));
       case '/api/territoire/controler': return repondreResultat(res, depot.controlerTerritoire(donnees && donnees.fichier));
       case '/api/sas/analyser': return repondreResultat(res, depot.analyserLot(donnees && donnees.fichier, donnees && donnees.texte));

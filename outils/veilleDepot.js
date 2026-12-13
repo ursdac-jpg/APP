@@ -18,6 +18,7 @@ const reperesChiffres = require('../scripts/reperesChiffres.js');
 const reglesLexique = require('../scripts/checkLexique.js');
 const ideesLexique = require('./veilleIdees.js');
 const liens = require('./veilleLiens.js');
+const liensSas = require('./veilleLiensSas.js');   // les corrections de liens attendent dans leur sas (consigne 845)
 const territoire = require('./veilleTerritoire.js');
 const controle = require('./veilleControle.js');
 const sas = require('./veilleSas.js');
@@ -310,6 +311,11 @@ function validerFichier(racine, f, rayons) {
     if (!f.mot || typeof f.mot !== 'object' || Array.isArray(f.mot)) { return { ok: false, erreur: 'Mot neuf mal forme.' }; }
     return { ok: true, chemin: CHEMIN_LEXIQUE, type: 'lexique-nouveau', rayon: '', nom: String(f.mot.id || ''), texte: '', mot: f.mot, origine: String(f.origine || ''), sasId: String(f.sasId || '') };
   }
+  if (type === 'liens-sas' || type === 'lien-corriger') {
+    // Corrections de liens : « liens-sas » les range ou les écarte, « lien-corriger » (le clic de Denis) remplace l'adresse partout et les sort du sas.
+    if (!Array.isArray(f.actions) || !f.actions.length) { return { ok: false, erreur: 'Aucune correction de lien à enregistrer.' }; }
+    return { ok: true, chemin: liensSas.CHEMIN, type: type, fichier: '', rayon: '', nom: path.basename(liensSas.CHEMIN), texte: '', actions: f.actions };
+  }
   if (type === 'liens') {
     // Registre des adresses : pas de texte envoye, des ACTIONS (valider, modifier, supprimer, ajouter) que veilleLiens.js applique ligne par ligne.
     if (!Array.isArray(f.actions) || !f.actions.length) { return { ok: false, erreur: 'Aucune modification d\'adresse a enregistrer.' }; }
@@ -441,6 +447,11 @@ function creerDepot(racine, options) {
   function lignesModifiees(st) { return st.sortie.split('\n').filter(function (l) { return /^[ MADRCTU?!]{2} \S/.test(l); }); }
 
   function branche() { const r = git(['rev-parse', '--abbrev-ref', 'HEAD']); return r.code === 0 ? r.sortie.trim() : ''; }
+
+  function listerCorrections() {
+    const t = lireOuNull(path.resolve(racine, liensSas.CHEMIN));
+    return { ok: true, lignes: liensSas.lire(t ? t.toString('utf8') : '') };
+  }
 
   function etat() {
     const st = git(['status', '--porcelain']);
@@ -660,6 +671,25 @@ function creerDepot(racine, options) {
         if (r.texte === courantL) { return { ok: false, code: 'liens-rien', erreur: 'Ces modifications ne changent rien au registre des adresses.' }; }
         prevus[v.chemin] = Buffer.from(r.texte, 'utf8'); resumeLiens = r.resume;
         liensTouches(courantL, r.texte).forEach(function (x) { journalAjouts.push(maintenant() + ' | liens | ' + x.id + ' | ' + (x.nouvelle ? 'ajoutée' : 'modifiée')); });
+        continue;
+      }
+      if (v.type === 'liens-sas' || v.type === 'lien-corriger') {
+        const courantS = (prevus[v.chemin] || lireOuNull(path.resolve(racine, v.chemin)) || Buffer.from('')).toString('utf8');
+        let actionsS = v.actions;
+        if (v.type === 'lien-corriger') {
+          const demandes = v.actions.map(function (a) { return String(a && a.id); });
+          const choisies = liensSas.lire(courantS).filter(function (l) { return demandes.indexOf(l.id) !== -1; });
+          if (!choisies.length) { return { ok: false, code: 'lien-absent', erreur: 'Cette correction n\'est plus dans le sas (déjà validée ou écartée).' }; }
+          const c = liensSas.corriger(racine, choisies, aujourdhui(), function (rel) { const t = prevus[rel] || lireOuNull(path.resolve(racine, rel)); return t === null ? null : t.toString('utf8'); });
+          if (c.introuvables.length) { return { ok: false, code: 'lien-introuvable', erreur: 'Adresse introuvable dans l\'application (déjà remplacée ?) : ' + choisies.filter(function (l) { return l.id === c.introuvables[0]; })[0].ancienne }; }
+          Object.keys(c.textes).forEach(function (rel) { prevus[rel] = Buffer.from(c.textes[rel], 'utf8'); });
+          Object.assign(adresseChangee, c.registres);
+          choisies.forEach(function (l) { journalAjouts.push(maintenant() + ' | liens | ' + l.ancienne + ' | remplacée par ' + l.nouvelle); });
+          actionsS = choisies.map(function (l) { return { op: 'retirer', id: l.id }; });
+        }
+        const r = liensSas.appliquer(courantS, actionsS, aujourdhui());
+        if (!r.ok) { return { ok: false, code: 'liens-sas', erreur: r.erreur }; }
+        prevus[v.chemin] = Buffer.from(r.texte, 'utf8');
         continue;
       }
       if (v.type === 'sas') {
@@ -898,7 +928,7 @@ function creerDepot(racine, options) {
     } catch (e) { restaurer(); return { ok: false, code: 'ecriture', erreur: 'Ecriture impossible : ' + (e && e.message) }; }
 
     // Regeneration des copies derivees, puis tests.
-    const seulementSas = valides.every(function (v) { return v.type === 'sas' || v.type === 'fiches-sas' || v.type === 'ecartes' || v.type === 'mots-liste' || v.type === 'sans-numero' || v.type === 'sans-site' || v.type === 'mots-verifies' || (v.type === 'changements' && !v.actions.some(function (a) { return a && (a.op === 'valider' || a.op === 'lier'); })); });   // le sas n'est pas lu par l'application : rien a regenerer, rien a tester
+    const seulementSas = valides.every(function (v) { return v.type === 'sas' || v.type === 'liens-sas' || v.type === 'fiches-sas' || v.type === 'ecartes' || v.type === 'mots-liste' || v.type === 'sans-numero' || v.type === 'sans-site' || v.type === 'mots-verifies' || (v.type === 'changements' && !v.actions.some(function (a) { return a && (a.op === 'valider' || a.op === 'lier'); })); });   // le sas n'est pas lu par l'application : rien a regenerer, rien a tester
     const etapes = [];
     const base = path.join(racine, 'scripts', 'genererBaseVeille.js');
     if (!seulementSas && fs.existsSync(base)) { etapes.push(lancer(process.execPath, ['scripts/genererBaseVeille.js'])); }
@@ -913,7 +943,7 @@ function creerDepot(racine, options) {
     const echecGen = etapes.find(function (r) { return r.code !== 0; });
     if (echecGen) { restaurer(); return { ok: false, code: 'generation', erreur: 'La mise a jour des copies de l\'outil a echoue : rien n\'est publie.', details: echecGen.sortie.split('\n').slice(-15).join('\n') }; }
     let avertissementsLexique = [];
-    if (valides.some(function (v) { return v.type === 'lexique' || v.type === 'lexique-champs' || v.type === 'lexique-nouveau'; })) {
+    if (prevus[CHEMIN_LEXIQUE] && !seulementSas) {
       const verif = lancer(process.execPath, ['scripts/checkLexique.js']);
       if (verif.code !== 0) { restaurer(); return { ok: false, code: 'lexique-verification', erreur: 'La verification du Lexique (checkLexique) a echoue : rien n\'est publie, tout est remis comme avant.', details: verif.sortie.split('\n').slice(-25).join('\n') }; }
       // Avertissements : non bloquants mais montres (par exemple un mot jamais cite par un autre).
@@ -1714,7 +1744,7 @@ function creerDepot(racine, options) {
     return { ok: true, prompt: fichesSas.construirePrompt(rec, contexteFichesSas(rec.rayon), d && d.socle) };
   }
 
-  return { listerEcartes: listerEcartes, marquerPrevFichesSas: marquerPrevFichesSas, listerFichesSas: listerFichesSas, lireReponseFichesSas: lireReponseFichesSas, promptFicheSas: promptFicheSas, promptVerification: promptVerification, lireVerification: lireVerification, etat: etat, publier: publier, annuler: annuler, listerLiens: listerLiens, listerTerritoire: listerTerritoire, controlerTerritoire: controlerTerritoire, reprendre: reprendre, analyserLot: analyserLot, lirePont: lirePont, etatPont: etatPont, listerSas: listerSas, listerChangements: listerChangements, listerFiches: listerFiches, listerMots: listerMots, verifierMotLexique: verifierMotLexique, proposerMot: proposerMot, listerListe: listerListe, idees: idees, chercherMot: chercherMot, recherchesSansResultat: recherchesSansResultat, promptVerificationChiffres: promptVerificationChiffres, lireVerificationChiffres: lireVerificationChiffres, listerChiffres: listerChiffres, controlerAppuis: controlerAppuis, relireAppuis: relireAppuis, verifierChiffres: verifierChiffres, lireChiffres: lireChiffres, lireFiche: lireFiche, listerHistorique: listerHistorique, promptChangement: promptChangement, lireReponseChangement: lireReponseChangement, promptTexteComplet: promptTexteComplet, lireTexteCompletChangement: lireTexteCompletChangement };
+  return { listerEcartes: listerEcartes, marquerPrevFichesSas: marquerPrevFichesSas, listerFichesSas: listerFichesSas, lireReponseFichesSas: lireReponseFichesSas, promptFicheSas: promptFicheSas, promptVerification: promptVerification, lireVerification: lireVerification, etat: etat, publier: publier, annuler: annuler, listerLiens: listerLiens, listerCorrections: listerCorrections, listerTerritoire: listerTerritoire, controlerTerritoire: controlerTerritoire, reprendre: reprendre, analyserLot: analyserLot, lirePont: lirePont, etatPont: etatPont, listerSas: listerSas, listerChangements: listerChangements, listerFiches: listerFiches, listerMots: listerMots, verifierMotLexique: verifierMotLexique, proposerMot: proposerMot, listerListe: listerListe, idees: idees, chercherMot: chercherMot, recherchesSansResultat: recherchesSansResultat, promptVerificationChiffres: promptVerificationChiffres, lireVerificationChiffres: lireVerificationChiffres, listerChiffres: listerChiffres, controlerAppuis: controlerAppuis, relireAppuis: relireAppuis, verifierChiffres: verifierChiffres, lireChiffres: lireChiffres, lireFiche: lireFiche, listerHistorique: listerHistorique, promptChangement: promptChangement, lireReponseChangement: lireReponseChangement, promptTexteComplet: promptTexteComplet, lireTexteCompletChangement: lireTexteCompletChangement };
 }
 
 module.exports = { analyserCandidatsLexique: analyserCandidatsLexique, integrerCandidatsLexique: integrerCandidatsLexique, creerDepot: creerDepot, validerFichier: validerFichier, ajouterLigneReadme: ajouterLigneReadme, rayonsExistants: rayonsExistants, lancerCommande: lancerCommande, TAILLE_MAX: TAILLE_MAX };

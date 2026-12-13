@@ -16,3 +16,23 @@
 `node scripts/tournee.js passage F fait "<en une ligne>"`
 
 **Enchaîne avec le bilan** : `docs/tournee/G-bilan.md`.
+
+## Une adresse a bougé : son sas
+
+Une adresse trouvée ailleurs ne se remplace jamais à la main dans les fichiers : elle entre dans le sas des corrections de liens, avec la raison, puis Denis valide (écran « Lire et valider » ou « Les adresses »). Le clic la remplace partout.
+
+```
+node scripts/tournee.js liens <fichier.json>   # [{ "ancienne": "https://…", "nouvelle": "https://…", "pourquoi": "Le site a changé de nom de domaine." }]
+```
+
+La commande donne l'identifiant à reprendre dans `resultats` (`"rubrique": "liens", "cle": "…"`).
+
+## Quand une page ne répond pas (méthode de Denis, 13/12/2026)
+
+Jamais « injoignable, je laisse » sans avoir fait, dans l'ordre :
+
+1. **A-t-elle déménagé ?** Chercher l'organisme par son nom sur Internet (recherche web) : nouvelle adresse, nouveau domaine (exemple vécu : `.com` devenu `.fr`), page renommée. Ne retenir qu'un site qui est bien le sien (même nom, même activité, même territoire).
+2. **L'organisme est-il encore en activité ?** Source officielle : Annuaire des entreprises (annuaire-entreprises.data.gouv.fr), Journal officiel, Assemblée nationale, BODACC. Une liquidation ou une fermeture se propose au retrait ; la page citée comme source se remplace par le texte officiel.
+3. **Recouper avec ChatGPT sans compte** (navigateur de l'application, aucune donnée personnelle) : « cet organisme existe-t-il toujours, quelle est l'adresse actuelle de son site ». Sa réponse est une piste : la page trouvée s'ouvre avant d'être écrite.
+4. **La page résiste au navigateur de l'application** : essayer le Chrome de Denis (Claude dans Chrome) s'il est relié, sans jamais passer un contrôle anti-robot à sa place.
+5. **Le site est le bon, l'organisme est actif, mais la page reste inaccessible** : le mettre en attente, et donner à Denis le lien exact et la question précise.
