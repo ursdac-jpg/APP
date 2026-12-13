@@ -255,6 +255,18 @@ function lireSecondNiveau(contenu) {
     return { id: chaineJs(par('id')), titre: chaineJs(par('titre')), fiches: fiches, corps: chaineJs(par('corps')), suivi: lireDetails(par('suivi')) };
   }).filter(function (e) { return e.id; });
 }
+// Ajoute l'entrée « En savoir plus » d'un mot à la fin de LEXIQUE_SECOND_NIVEAU (consigne 842). Une seule par mot créé ainsi.
+function ajouterSecondNiveau(contenu, ficheId, plus) {
+  const liste = objetsDeLaListe(contenu, 'var LEXIQUE_SECOND_NIVEAU = [');
+  if (!liste) { return { ok: false, erreur: 'La liste du second niveau est introuvable dans data/lexique.js.' }; }
+  const id = 'second-niveau-' + ficheId;
+  if (lireSecondNiveau(contenu).some(function (e) { return e.id === id; })) { return { ok: false, erreur: 'Ce mot a déjà son « En savoir plus ».' }; }
+  const ouvre = 'var LEXIQUE_SECOND_NIVEAU = [', vide = !liste.objets.length;
+  const fin = vide ? contenu.indexOf(ouvre) + ouvre.length : liste.objets[liste.objets.length - 1].fin, saut = contenu.indexOf('\r\n') !== -1 ? '\r\n' : '\n';
+  const echap = function (s) { return String(s).trim().replace(/[\r\n]+/g, ' ').replace(/\\/g, '\\\\').replace(/"/g, '\\"'); };
+  const bloc = [vide ? '' : ',', '  {', '    id: "' + id + '",', '    titre: "' + echap(plus.titre) + '",', '    fichesEntree: [\'' + ficheId + '\'],', '    corps: "' + echap(plus.corps) + '"', '  }'].join(saut);
+  return { ok: true, texte: contenu.slice(0, fin) + bloc + contenu.slice(fin) };
+}
 // Les collections et parcours : [{ id, titre, mode, fiches: [ids] }].
 function lireCollections(contenu) {
   const liste = objetsDeLaListe(contenu, 'var LEXIQUE_COLLECTIONS = [');
@@ -413,4 +425,4 @@ function detailsCanonique(d) {
   return o;
 }
 
-module.exports = { lireSecondNiveau: lireSecondNiveau, lireLitteral: lireLitteral, lireDetails: lireDetails, ecrireDetails: ecrireDetails, detailsCanonique: detailsCanonique, lireMots: lireMots, lireCollections: lireCollections, proprietesPositions: proprietesPositions, remplacerChamps: remplacerChamps, CHAMPS_MODIFIABLES: CHAMPS_MODIFIABLES, objetsDeLaListe: objetsDeLaListe, proprietes: proprietes, trouverEntree: trouverEntree, identifiantsExistants: identifiantsExistants, lireEntrees: lireEntrees, remplacerEntree: remplacerEntree, construireBloc: construireBloc, CHAMPS_DE_L_OUTIL: CHAMPS_DE_L_OUTIL };
+module.exports = { ajouterSecondNiveau: ajouterSecondNiveau, lireSecondNiveau: lireSecondNiveau, lireLitteral: lireLitteral, lireDetails: lireDetails, ecrireDetails: ecrireDetails, detailsCanonique: detailsCanonique, lireMots: lireMots, lireCollections: lireCollections, proprietesPositions: proprietesPositions, remplacerChamps: remplacerChamps, CHAMPS_MODIFIABLES: CHAMPS_MODIFIABLES, objetsDeLaListe: objetsDeLaListe, proprietes: proprietes, trouverEntree: trouverEntree, identifiantsExistants: identifiantsExistants, lireEntrees: lireEntrees, remplacerEntree: remplacerEntree, construireBloc: construireBloc, CHAMPS_DE_L_OUTIL: CHAMPS_DE_L_OUTIL };

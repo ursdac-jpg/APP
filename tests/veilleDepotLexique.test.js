@@ -248,3 +248,22 @@ test('publier : dater d\'un coup les chiffres de plusieurs fiches (bouton « mar
     assert.strictEqual((lire(d, 'data/lexique.js').match(/2026-12-01/g) || []).length, 2);
   } finally { nettoyer(d); }
 });
+
+test('mot neuf avec son « En savoir plus » et ses chiffres : le brouillon les garde, la publication les écrit, un chiffre dans le second niveau est refusé', () => {
+  const ideesLexique = require('../outils/veilleIdees.js');
+  const lexiqueLu = require('../outils/veilleLexique.js');
+  const plus = { titre: 'Précisions', corps: 'Une précision utile, sans aucune valeur à suivre.' };
+  let r = ideesLexique.appliquer('', [{ op: 'ajouter', mot: 'Mot de la tournée' }], { existants: [], aujourdhui: '2026-12-20' });
+  const k = r.resume.ajoutees[0].k;
+  r = ideesLexique.appliquer(r.texte, [{ op: 'brouillon', k: k, champs: { titre: 'Mot de la tournée', univers: 'dispositifs', registres: ['langage-cip'], corps: 'Un texte.', plus: plus } }], { existants: [] });
+  // L'écran de rédaction n'envoie pas le second niveau : il ne doit pas s'effacer.
+  r = ideesLexique.appliquer(r.texte, [{ op: 'brouillon', k: k, champs: { titre: 'Mot de la tournée', univers: 'dispositifs', registres: ['langage-cip'], corps: 'Un autre texte.' } }], { existants: [] });
+  assert.deepEqual(ideesLexique.parser(r.texte).map(ideesLexique.versObjet)[0].brouillon.plus, plus);
+  const vide = lexiqueLu.ajouterSecondNiveau('var LEXIQUE_SECOND_NIVEAU = [];\n', 'mot', plus);
+  assert.ok(vide.ok, vide.erreur);
+  const deux = lexiqueLu.ajouterSecondNiveau(vide.texte, 'autre', plus);
+  assert.deepEqual(lexiqueLu.lireSecondNiveau(deux.texte).map((e) => [e.fiches[0], e.corps]), [['mot', plus.corps], ['autre', plus.corps]]);
+  assert.equal(lexiqueLu.ajouterSecondNiveau(deux.texte, 'mot', plus).ok, false);
+  const faux = mots.verifierMot(Object.assign({}, BON, { plus: { titre: 'Précisions', corps: 'La somme est de 152 euros.' } }), EXISTANTS, { nouveau: true });
+  assert.ok(faux.erreurs.some((e) => /En savoir plus/.test(e)));
+});

@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-13 | Comprendre le cadre | fiches « Prime de Noël » (décret paru) et « Chèque énergie » (envois 2027, demande 2026) à jour, deux entrées dans « Ce qui a changé », annonce dans Nouveautés | fait le 2026-12-13
+2026-12-13 | Lexique | nouveau mot « Prime de Noël » : définition, chiffres à jour et « En savoir plus » ; « RSA » y renvoie | à condenser
 2026-12-13 | Ma session, Le refaire moi-même | question avant de fermer la page si un travail n’est pas enregistré ; après « Exporter », la disquette dit où est le fichier ; le classement en cours part dans le fichier (consigne 841) | fait le 2026-12-13
 2026-12-13 | Ma session | « Exporter » actif pour le Carnet, les Repères, les favoris et le CV refait sans assistant ; « Tout effacer » ne laisse plus rien en mémoire | interne (correction, voir Problèmes corrigés)
 2026-12-13 | Comprendre les chiffres | « Ce qui est annoncé » ajoute la hausse du prix repère du gaz de 3,9 % au 1er janvier 2027 | à condenser

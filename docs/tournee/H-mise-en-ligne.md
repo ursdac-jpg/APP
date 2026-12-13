@@ -1,6 +1,16 @@
 # Fin de tournée : vérifier, puis mettre en ligne
 
-Seulement quand Denis l'a demandé avec le message « fin ». Ce message est son autorisation de mettre en ligne ce jour-là, rien de plus.
+Seulement quand Denis l'a demandé avec le message « fin ». Ce message est son autorisation de mettre en ligne ce jour-là, rien de plus. Un message « retirer » : va à la section 6.
+
+## 0. Publier ce que Denis a validé
+
+Il a lu les résultats dans « Lire et valider » (ou validé lui-même dans les écrans habituels). Ce qui attend encore dans les sas se publie **par les écrans de l'outil**, ouverts dans le navigateur de l'application (configuration `outil-veille-sans-ouverture`), jamais en réécrivant les fichiers à la main : « À valider » pour les fiches et les changements, Lexique « Les mots à valider », « Qui fait quoi » pour les structures et les employeurs, l'écran des chiffres pour les valeurs.
+
+- **Les titres après « Sans : » ne se publient pas.** Ils restent dans leur sas (« Plus tard ») : dis-le à Denis au compte rendu.
+- « mets en ligne ce qui est prêt » : la tournée n'est pas finie, seuls les résultats notés partent ; le reste reste à faire.
+- Ne publie rien qui ne figure pas dans les résultats que Denis a lus, sauf ce qu'il a validé lui-même.
+- Si un enregistrement est refusé, corrige la cause ou laisse l'élément de côté et dis-le : jamais de contrôle contourné.
+- Note dans le journal les enregistrements faits (`git log --oneline`) : ils servent au retrait.
 
 ## 1. Rien ne manque
 
@@ -37,4 +47,14 @@ Les historiques local et en ligne n'ont pas d'ancêtre commun : un seul enregist
 
 ## 5. Rendre compte
 
+Une fois le site public vérifié : `node scripts/tournee.js en-ligne` (ajoute entre guillemets les titres du « Sans : »). L'écran de Denis affiche alors « en ligne » et permet de revenir en arrière.
+
 En quelques lignes : ce qui est en ligne et vérifié, ce qui est resté dans les sas, et le rappel de recharger la page (Ctrl+F5).
+
+## 6. Retirer (message « /tournee retirer : ... »)
+
+Ce message autorise le retrait et la remise en ligne, pour les titres nommés (ou toute la tournée), rien de plus.
+
+1. Retrouve les enregistrements de la tournée (`git log`). Un élément seul : remets ses fichiers comme avant sans toucher au reste (une fiche créée est supprimée, une fiche modifiée retrouve son texte d'avant, une ligne de Nouveautés ou de journal est retirée). Toute la tournée : `git revert` de ses enregistrements, dans l'ordre inverse, jamais de réécriture de l'historique.
+2. Mêmes contrôles (section 3), même envoi (section 4).
+3. `node scripts/tournee.js retire "titre" ...` (sans titre : toute la tournée), puis dis à Denis ce qui a été retiré et vérifié sur le site.

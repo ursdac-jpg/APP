@@ -1,5 +1,19 @@
 [
  {
+  "id": "budget-prime-de-noel",
+  "rayon": "budget",
+  "titre": "La prime de Noël : une aide versée en décembre à certains allocataires",
+  "date": "2026-12-13",
+  "ajoutee": "2026-11-15"
+ },
+ {
+  "id": "logement-cheque-energie-et-factures-impayees",
+  "rayon": "logement",
+  "titre": "Payer sa facture d'énergie : le chèque énergie, et que faire en cas d'impayé",
+  "date": "2026-12-13",
+  "ajoutee": ""
+ },
+ {
   "id": "garde-pension-impayee-asf",
   "rayon": "parents-separes",
   "titre": "Une pension alimentaire non versée : l'allocation de soutien familial (ASF)",
@@ -423,13 +437,6 @@
   "id": "budget-decouvert-bancaire-verification-solvabilite",
   "rayon": "budget",
   "titre": "Découvert bancaire : la banque doit vérifier votre situation avant de l'accorder",
-  "date": "2026-11-16",
-  "ajoutee": "2026-11-15"
- },
- {
-  "id": "budget-prime-de-noel",
-  "rayon": "budget",
-  "titre": "La prime de Noël : une aide versée en décembre à certains allocataires",
   "date": "2026-11-16",
   "ajoutee": "2026-11-15"
  },

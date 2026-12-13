@@ -1,0 +1,70 @@
+'use strict';
+// L'écran « Lire et valider la tournée » (consigne 844) : les résultats notés par la tournée, ce qui partira en ligne, les messages préparés.
+const test = require('node:test');
+const assert = require('node:assert');
+const T = require('../outils/veilleTournee.js');
+const V = require('../outils/veilleTourneeVue.js');
+
+const AIDE = { rubrique: 'fiches', genre: 'maj', titre: 'Aide au permis', phrase: 'La limite d’âge change.', raison: 'La page officielle l’annonce.', avant: '18 ans.', apres: '17 ans.', premier: 'droits', nouveaute: 'La fiche du permis est à jour.' };
+const PRIME = { rubrique: 'fiches', genre: 'neuf', titre: 'Prime de Noël', phrase: 'Qui la reçoit.', raison: 'Aucune fiche n’en parlait.', apres: 'Elle est versée en décembre.', premier: 'argent', limite: '2026-12-15' };
+const LAISSE = { rubrique: 'qui', genre: 'sorti', etiquette: 'réuni', titre: 'Deux fiches garage', raison: 'La même structure.' };
+const journal = () => ({ resultats: [], passages: { C: { etat: 'fait' } } });
+
+test('noter des résultats : tout ou rien, et un titre repris remplace l’ancien', () => {
+  const j = journal();
+  assert.equal(T.ajouterResultats(j, [AIDE, PRIME, LAISSE]).ok, true);
+  assert.equal(j.resultats.length, 3);
+  assert.equal(T.ajouterResultats(j, [Object.assign({}, AIDE, { raison: 'Relu.' })]).ok, true);
+  assert.equal(j.resultats.length, 3);
+  assert.equal(j.resultats.filter((r) => r.titre === 'Aide au permis')[0].raison, 'Relu.');
+  const avant = JSON.stringify(j.resultats);
+  [{ rubrique: 'autre' }, { genre: 'x' }, { raison: '' }, { apres: '' }, { premier: 'urgent' }, { limite: '15/12/2026' }, { phrase: 'a — b' }].forEach((faux) => {
+    assert.equal(T.ajouterResultats(j, [PRIME, Object.assign({}, AIDE, faux)]).ok, false, JSON.stringify(faux));
+  });
+  assert.equal(JSON.stringify(j.resultats), avant);
+  assert.equal(T.ajouterResultats(j, []).ok, false);
+});
+
+test('l’écran : ce qui partira, ce qu’il faut lire d’abord, ce qui est pressé, ce qui n’est pas fini', () => {
+  const j = journal(); T.ajouterResultats(j, [AIDE, PRIME, LAISSE]);
+  const p = V.preparer(j, {}, '2026-12-13');
+  assert.equal(p.publies.length, 2);
+  assert.equal(p.ecartes.length, 1);
+  assert.deepEqual(p.premier.map((x) => x.titre), ['Aide au permis', 'Prime de Noël']);
+  assert.deepEqual(p.presse.map((x) => x.titre), ['Prime de Noël']);
+  assert.equal(p.nouveautes.length, 1);
+  assert.deepEqual(p.reste, ['Ce qui a changé', 'Chiffres', 'Mots du Lexique', 'Employeurs et structures']);
+  assert.equal(V.preparer(j, { 'Prime de Noël': true }, '2026-12-13').publies.length, 1);
+  assert.equal(V.preparer(j, {}, '2026-12-16').presse.length, 0);
+});
+
+test('les messages préparés disent quoi faire, avec les éléments nommés', () => {
+  assert.equal(V.messageFin('2026-12-13', {}, false), '/tournee fin : j’ai validé la tournée du 13/12/2026, mets en ligne.');
+  assert.equal(V.messageFin('2026-12-13', { 'Prime de Noël': true }, true), '/tournee fin : j’ai validé la tournée du 13/12/2026, mets en ligne ce qui est prêt. Sans : « Prime de Noël ».');
+  const d = V.messageDemande('2026-12-13', [{ rubrique: 'fiches', etiquette: 'créé', titre: 'Prime de Noël', raison: 'Manquait.', question: 'La date ?' }]);
+  assert.match(d, /ne mets rien en ligne/);
+  assert.match(d, /1\. \[Fiches, créé\] « Prime de Noël »\n {3}Ta raison : Manquait\.\n {3}Ma question : La date \?/);
+  assert.match(V.messageRetrait('2026-12-13', ['Prime de Noël']), /^\/tournee retirer : .*« Prime de Noël »\.$/);
+  assert.match(V.messageRetrait('2026-12-13', null), /retire toute la tournée du 13\/12\/2026/);
+});
+
+test('après la mise en ligne : en ligne, retirés à part, retrait possible', () => {
+  const j = journal(); T.ajouterResultats(j, [AIDE, PRIME, LAISSE]);
+  assert.deepEqual(T.noterEnLigne(j, '2026-12-13', ['Prime de Noël']), { enLigne: 1, retires: 1 });
+  let p = V.preparer(j, {}, '2026-12-13');
+  assert.equal(p.publies.length, 0);
+  assert.deepEqual(p.enLigne.map((x) => x.titre), ['Aide au permis']);
+  assert.equal(p.ecartes.length, 2);
+  assert.equal(V.etiquette(j.resultats.filter((r) => r.titre === 'Prime de Noël')[0]), 'retiré par vous');
+  assert.equal(T.noterRetrait(j, '2026-12-14', []), 1);
+  assert.equal(V.preparer(j, {}, '2026-12-14').enLigne.length, 0);
+});
+
+test('la tournée montrée est la dernière qui a des résultats ; les pages fermées sans doublon', () => {
+  const a = { date: '2026-12-13', resultats: [AIDE] }, b = { date: '2026-12-20', resultats: [] };
+  assert.equal(V.choisir([a, b]).date, '2026-12-13');
+  assert.equal(V.choisir([b]).date, '2026-12-20');
+  assert.equal(V.choisir([]), null);
+  const l = V.pagesFermees({ bloques: [{ lien: 'https://x.fr/a', aRelever: 'le montant' }], aOuvrir: [{ page: 'https://x.fr/a', quoi: 'encore' }, { page: 'https://x.fr/b', quoi: 'la date' }] });
+  assert.deepEqual(l, [{ page: 'https://x.fr/a', aRelever: 'le montant' }, { page: 'https://x.fr/b', aRelever: 'la date' }]);
+});

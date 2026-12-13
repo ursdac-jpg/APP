@@ -4,10 +4,18 @@
    node scripts/tournee.js demarrer A,B,C ["mot de Denis"]     ouvre (ou reprend) la tournée du jour
    node scripts/tournee.js etat                                 où en est la tournée du jour : à lire pour reprendre
    node scripts/tournee.js passage B en-cours|fait ["note"]
-   node scripts/tournee.js controle B "<ce qui a été contrôlé>" "<résultat>" [https://page]
+   node scripts/tournee.js controle B "<ce qui a été contrôlé>" "<résultat>" [https://page https://autre-page ...]
+   node scripts/tournee.js sources <rayon>                      les pages du rayon pas encore lues
+   node scripts/tournee.js verser                               verse dans les sas les fiches et changements déposés (après « avis »)
+   node scripts/tournee.js garder <fiche> "<pourquoi>"         fiche comparée à ses voisines : à verser quand même
+   node scripts/tournee.js resultats <fichier.json>             ce que Denis lit dans « Lire et valider »
+   node scripts/tournee.js en-ligne ["titre non publié" ...]    après la mise en ligne vérifiée
+   node scripts/tournee.js retire ["titre" ...]                 après un retrait vérifié (sans titre : tout)
+   node scripts/tournee.js mots <fichier.json>                  dépose des mots rédigés en entier dans l'écran du Lexique « Les mots à valider »
+   node scripts/tournee.js sas <employeurs|lieux|offres> <lignes.txt>   dépose des fiches proposées dans le sas de « Qui fait quoi »
    node scripts/tournee.js deja "<mot>"                         ce point a-t-il déjà été contrôlé aujourd'hui ?
    node scripts/tournee.js points [B]                           la liste de ce qui doit être regardé
-   node scripts/tournee.js point <id> rien|propose|pas-du "<résultat>" [https://page]
+   node scripts/tournee.js point <id> rien|propose "<résultat>" https://page   (« pas-du » : seulement la prospection approfondie)
    node scripts/tournee.js point <id> bloque https://page/exacte "<ce qu'il faut y relever>"   reste à faire
    node scripts/tournee.js oublis                               ce qui manque encore, et ce qui attend Denis
    node scripts/tournee.js marquer [--valide] [--sauf a,b]      met « à jour » dans l'outil ce qui est réellement traité
@@ -34,13 +42,13 @@ const { creerRetours } = require(path.join(code, 'outils', 'veilleRetours.js'));
 
 function jourDuJour() { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
 const aujourdhui = process.env.TOURNEE_JOUR || jourDuJour();
-// Une tournée tient parfois en plusieurs séances, sur plusieurs jours : on reprend la dernière (14 jours au plus) au lieu d'en ouvrir une autre.
+// Une tournée tient souvent en plusieurs séances, sur plusieurs jours : on reprend la dernière (30 jours au plus) au lieu d'en ouvrir une autre.
 function jourOuvert(commande) {
   const base = path.join(racine, T.DOSSIER.join('/'));
   let jours = [];
   try { jours = fs.readdirSync(base).filter(function (n) { return /^\d{4}-\d{2}-\d{2}$/.test(n) && n <= aujourdhui && fs.existsSync(path.join(base, n, 'journal.json')); }).sort(); } catch (e) { jours = []; }
   const dernier = jours.pop();
-  if (!dernier || (Date.parse(aujourdhui) - Date.parse(dernier)) / 86400000 > 14) { return aujourdhui; }
+  if (!dernier || (Date.parse(aujourdhui) - Date.parse(dernier)) / 86400000 > 30) { return aujourdhui; }
   if (commande !== 'demarrer' || dernier === aujourdhui) { return dernier; }
   let j = null; try { j = JSON.parse(fs.readFileSync(path.join(base, dernier, 'journal.json'), 'utf8')); } catch (e) { return aujourdhui; }
   return j.passages && j.passages.G && j.passages.G.etat === 'fait' ? aujourdhui : dernier;
@@ -56,8 +64,12 @@ function lettre(l) { const x = String(l || '').toUpperCase(); if (T.PASSAGES.ind
 
 // Les propositions déposées ce jour, avec leur empreinte (la même que celle que l'outil calcule sur le sas).
 function propositionsDuJour() {
-  const [a, m, d] = jour.split('-').map(Number);
-  const r = creerRetours(racine, { maintenant: () => new Date(a, m - 1, d, 12, 0) }).propositions();
+  // Une tournée reprise un autre jour a déposé ses propositions à plusieurs dates : on les lit toutes, du début à aujourd'hui.
+  const r = { propositions: [] };
+  for (let t = Date.parse(jour + 'T12:00:00Z'); t <= Date.parse(aujourdhui + 'T12:00:00Z'); t += 86400000) {
+    const [a, m, d] = new Date(t).toISOString().slice(0, 10).split('-').map(Number);
+    r.propositions = r.propositions.concat(creerRetours(racine, { maintenant: () => new Date(a, m - 1, d, 12, 0) }).propositions().propositions);
+  }
   const existe = function (id) {
     const base = path.join(racine, 'modules', 'comprendre-le-cadre', 'contenu');
     try { return fs.readdirSync(base).some(function (r2) { return fs.existsSync(path.join(base, r2, id + '.md')); }); } catch (e) { return false; }
@@ -119,6 +131,7 @@ function principal(args) {
       if (l === 'G') {
         const avant = j.demandes.filter(function (x) { return x !== 'G' && (!j.passages[x] || j.passages[x].etat !== 'fait'); });
         if (avant.length) { stop('Le bilan ne se ferme pas : passages non finis : ' + avant.join(', ') + '.'); }
+        if ((j.propositions || []).length && !(j.resultats || []).length) { stop('Le bilan ne se ferme pas : aucun résultat noté pour l\'écran « Lire et valider » (« resultats <fichier.json> »).'); }
       }
     }
     j.passages[l] = { etat: args[2], note: String(args[3] || ''), le: new Date().toISOString() };
@@ -128,8 +141,14 @@ function principal(args) {
   if (cmd === 'controle') {
     const l = lettre(args[1]);
     if (!args[2] || !args[3]) { stop('controle <passage> "<quoi>" "<résultat>" [page]'); }
-    j.controles.push({ passage: l, quoi: args[2], resultat: args[3], page: String(args[4] || '') });
+    (args.length > 4 ? args.slice(4) : ['']).forEach(function (page) { j.controles.push({ passage: l, quoi: args[2], resultat: args[3], page: String(page) }); });
     ecrire(j); console.log('Noté (' + j.controles.length + ').'); return;
+  }
+  if (cmd === 'sources') {
+    const toutes = T.sourcesRayon(racine, String(args[1] || '')), reste = T.manque(racine, j, 'C.' + args[1]);
+    console.log('Rayon ' + args[1] + ' : ' + toutes.length + ' page(s) en source, ' + reste.length + ' pas encore lue(s).');
+    toutes.filter(function (s) { return reste.indexOf(s.url) !== -1; }).forEach(function (s) { console.log(s.url + '  (' + s.fiches.join(', ') + ')'); });
+    return;
   }
   if (cmd === 'points') {
     const n = T.notes(j), dus = {};
@@ -148,6 +167,12 @@ function principal(args) {
     const page = statut === 'bloque' ? String(args[3] || '') : String(args[4] || ''), resultat = statut === 'bloque' ? String(args[4] || '') : String(args[3] || '');
     if (!resultat) { stop(statut === 'bloque' ? 'Dites ce qu\'il faut relever sur cette page.' : 'Dites le résultat en une ligne.'); }
     if (statut === 'bloque' && !/^https:\/\/[^\/\s]+\/\S+$/.test(page)) { stop('Il faut le lien exact de la page à ouvrir (https://site/page), pas seulement le nom du site.'); }
+    if (statut === 'pas-du' && T.PAS_DU_PERMIS.indexOf(p.id) === -1) { stop('La grande tournée fait tout : lisez la page et notez « rien » ou « propose », ou notez « bloque » avec le lien exact. Une parution pas encore sortie : lisez la page qui l\'annonce, notez « rien » et programmez la date.'); }
+    if (statut === 'rien' || statut === 'propose') {
+      if (T.pageRequise(p) && !/^https:\/\/\S+$/.test(page)) { stop('Dites quelle page vous avez lue : point ' + p.id + ' ' + statut + ' "<résultat>" https://page'); }
+      const reste = T.manque(racine, j, p.id);
+      if (reste.length) { stop('« ' + p.id + ' » : pas encore tout lu (' + reste.length + ') :\n- ' + reste.slice(0, 15).join('\n- ') + (reste.length > 15 ? '\n- ...' : '') + '\nNotez chaque page lue avec « controle », ou le point avec « bloque ».'); }
+    }
     if (statut === 'pas-du') {
       const due = T.tachesOutil(racine, jour).filter(function (t) { return t.du && t.couvre.some(function (c) { return c === p.id || (c === 'B.domaine-*' && /^B\.domaine-/.test(p.id)); }); });
       const prog = T.tachesProgrammees(racine, jour).filter(function (t) { return t.due && 'A.tache-' + t.id === p.id; });
@@ -190,7 +215,7 @@ function principal(args) {
       if (!titre || !date || !quoi || !/^https:\/\//.test(source) || !pourquoi) { stop('programmer "<titre>" AAAA-MM-JJ "<quoi relever>" https://page "<pourquoi>" [--estimee]'); }
       const deja = liste.filter(function (t) { return !t.faite && (T.norme(t.titre) === T.norme(titre) || (t.date === date && (t.sources || []).some(function (s) { return s.url === source; }))); })[0];
       if (deja) { stop('Déjà programmée : ' + deja.id + ' (' + deja.titre + ').'); }
-      const r = taches.agir({ op: 'ajouter', titre: titre, date: date, quoi: quoi, source: source, estimee: estimee, pourquoi: pourquoi });
+      const r = taches.agir({ op: 'ajouter', titre: titre, date: date, quoi: quoi, source: source, estimee: estimee, pourquoi: pourquoi, prefixe: 'tour' });
       if (!r.ok) { stop(r.erreur); }
       const nouveau = r.taches.filter(function (t) { return !liste.some(function (x) { return x.id === t.id; }); })[0];
       j.programmees = (j.programmees || []).concat([nouveau.id]); ecrire(j); console.log('Tâche programmée : ' + nouveau.id + ' le ' + nouveau.dateFr + '.'); return;
@@ -240,12 +265,60 @@ function principal(args) {
     if (!/^https:\/\/\S+$/.test(args[1] || '') || !args[2]) { stop('ouvrir "https://page" "<ce qu\'il faut relever>" ["fiche"]'); }
     j.aOuvrir.push({ page: args[1], quoi: args[2], fiche: String(args[3] || '') }); ecrire(j); console.log('Page notée.'); return;
   }
+  if (cmd === 'mots') {
+    // Des mots rédigés en entier (les deux niveaux, la famille) : rangés dans « Ma liste » en rédaction, lus et publiés par Denis dans « À valider ». Rien n'est publié ici.
+    let liste;
+    try { liste = JSON.parse(fs.readFileSync(args[1], 'utf8')); } catch (e) { stop('Fichier de mots illisible : ' + e.message); }
+    const r = require(path.join(code, 'outils', 'veilleTourneeSas.js')).deposer(racine, liste);
+    if (!r.ok) { stop(r.erreur); }
+    console.log(r.deposes.length + ' mot(s) dans « Les mots à valider » (Lexique) : ' + r.deposes.join(', ') + '.'); r.avertissements.forEach(function (a) { console.log('À regarder : ' + a); }); return;
+  }
+  if (cmd === 'sas') {
+    // Des employeurs ou des structures trouvés par la tournée : dans le sas, jamais dans l'application. Denis les vérifie puis les publie.
+    let lignes;
+    try { lignes = fs.readFileSync(args[2], 'utf8').split(/\r?\n/).filter(function (l) { return l.trim() && l.charAt(0) !== '#'; }); } catch (e) { stop('sas <employeurs|lieux|offres> <fichier de lignes> : ' + e.message); }
+    const r = require(path.join(code, 'outils', 'veilleDepot.js')).creerDepot(racine).publier([{ type: 'sas', fichier: String(args[1] || ''), actions: [{ op: 'importer', lignes: lignes }] }]);
+    if (!r.ok) { stop(r.erreur); }
+    console.log(lignes.length + ' ligne(s) envoyée(s) au sas « ' + args[1] + ' » (les fiches déjà connues ou écartées sont ignorées).'); return;
+  }
+  if (cmd === 'verser') {
+    const r = require(path.join(code, 'outils', 'veilleTourneeSas.js')).verser(racine, jour, aujourdhui, j.verses, { gardees: (j.gardees || []).map(function (g) { return g.fiche; }) });
+    j.verses = (j.verses || []).concat(r.cles); ecrire(j);
+    console.log('Versé dans les sas : ' + r.fiches + ' fiche(s), ' + r.changements + ' changement(s).');
+    r.restes.forEach(function (x) { console.log('Reste à part : ' + x); }); return;
+  }
+  if (cmd === 'garder') {
+    // La tournée a comparé : cette fiche n'est pas un doublon (ou les deux mises à jour ont été réunies).
+    if (!args[1] || !args[2]) { stop('garder <identifiant de la fiche> "<ce qui a été comparé>"'); }
+    j.gardees = (j.gardees || []).concat({ fiche: args[1], pourquoi: args[2] }); ecrire(j);
+    console.log('Noté. Relancez « verser ».'); return;
+  }
+  if (cmd === 'resultats') {
+    // Ce que Denis lit dans « Lire et valider » : une entrée par décision (créé, mis à jour, laissé de côté), avec sa raison.
+    let liste; try { liste = JSON.parse(fs.readFileSync(args[1], 'utf8')); } catch (e) { stop('resultats <fichier.json> : ' + e.message); }
+    const r = T.ajouterResultats(j, liste);
+    if (!r.ok) { stop(r.erreur); }
+    ecrire(j); console.log(r.ajoutes + ' résultat(s) noté(s), ' + j.resultats.length + ' au total.'); return;
+  }
+  if (cmd === 'en-ligne') {
+    // Après la mise en ligne vérifiée. Les titres donnés en plus sont ceux que Denis n'a pas voulu publier.
+    const r = T.noterEnLigne(j, aujourdhui, args.slice(1));
+    ecrire(j); console.log(r.enLigne + ' résultat(s) noté(s) en ligne, ' + r.retires + ' retiré(s).'); return;
+  }
+  if (cmd === 'retire') {
+    // Après un retrait vérifié en ligne. Sans titre : toute la tournée.
+    const n = T.noterRetrait(j, aujourdhui, args.slice(1));
+    ecrire(j); console.log(n + ' résultat(s) noté(s) retiré(s).'); return;
+  }
   if (cmd === 'resume') {
     if (!args[1]) { stop('resume "<une ligne très courte>"'); }
     j.resume = (j.resume || []).concat([String(args[1])]); ecrire(j); console.log('Ligne notée (' + j.resume.length + ').'); return;
   }
   if (cmd === 'bilan') {
     etat(j);
+    // Le bilan commence par ce qui n'est PAS fait (leçon 9.257).
+    const reste = T.oublis(racine, j);
+    console.log('\nPAS FAIT : ' + reste.length + ' point(s) non regardé(s), ' + T.bloques(j).length + ' en attente de vous.' + (reste.length ? ' ' + reste.map(function (p) { return p.id; }).join(', ') : ''));
     const n = (v) => j.propositions.filter(function (p) { return T.niveau(p) === v; }).length;
     console.log('\nAvec preuve (un clic) : ' + n('preuve') + ' | à regarder : ' + n('regarder') + ' | en attente : ' + n('attente'));
     if (j.aOuvrir.length) { console.log('\nPages à ouvrir par Denis :'); j.aOuvrir.forEach(function (p) { console.log('- ' + p.page + ' : ' + p.quoi + (p.fiche ? ' (' + p.fiche + ')' : '')); }); }

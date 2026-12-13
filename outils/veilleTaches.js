@@ -127,10 +127,11 @@ function creerTaches(racine, opt) {
       const adresse = String(d.source || '').trim();
       if (adresse && !RE_HTTPS.test(adresse)) { return { ok: false, erreur: 'L\'adresse de la source doit commencer par https://.' }; }
       if (taches.length >= MAX_TACHES) { return { ok: false, erreur: 'Trop de tâches (200 au plus) : marquez des tâches faites ou retirez-en du fichier.' }; }
-      let id = 'perso-' + aujourdhui().replace(/-/g, '') + '-' + (taches.length + 1);
+      let id = (d.prefixe === 'tour' ? 'tour-' : 'perso-') + aujourdhui().replace(/-/g, '') + '-' + (taches.length + 1);
       while (taches.some(function (t) { return t.id === id; })) { id += 'b'; }
       taches.push({ id: id, titre: titre, date: d.date, estimee: !!d.estimee, pourquoi: texte(d.pourquoi, 1500) || 'Tâche ajoutée à la main le ' + dateFr(aujourdhui()) + '.', quoi: quoi, fichiers: ['à préciser avec Claude'],
-        sources: adresse ? [{ nom: 'Source indiquée', url: adresse }] : [], faite: null, creee_le: aujourdhui() });
+        sources: adresse ? [{ nom: 'Source indiquée', url: adresse }] : [], faite: null, creee_le: aujourdhui(),
+        miseAJour: { module: 'à préciser avec Denis', rubriques: ['à déterminer d\'après « Quoi relever »'], nouveaute: 'Si le changement se voit dans l\'application, une ligne dans Nouveautés.' } });
     } else {
       const t = taches.filter(function (x) { return x.id === String(d.id || ''); })[0];
       if (!t) { return { ok: false, erreur: 'Tâche introuvable.' }; }

@@ -592,7 +592,7 @@ function creerDepot(racine, options) {
           const mot = {
             id: String(v.mot.id || '').trim(), titre: String(v.mot.titre || '').trim(), titreDeTri: String(v.mot.titreDeTri || '').trim(), type: v.mot.type === 'notion' ? 'notion' : 'terme', gabarit: v.mot.type === 'notion' ? String(v.mot.gabarit || '') : '', univers: String(v.mot.univers || ''),
             registres: Array.isArray(v.mot.registres) ? v.mot.registres : [], variantes: (Array.isArray(v.mot.variantes) ? v.mot.variantes : []).map(function (x) { return String(x).trim(); }).filter(Boolean),
-            corps: String(v.mot.corps || '').trim(), relations: Array.isArray(v.mot.relations) ? v.mot.relations : [], chiffres: '', details: v.mot.details || null
+            corps: String(v.mot.corps || '').trim(), relations: Array.isArray(v.mot.relations) ? v.mot.relations : [], chiffres: '', details: v.mot.details || null, plus: v.mot.plus || null
           };
           const verif = motsLexique.verifierMot(mot, tousLx, { nouveau: true, transition: transitionIds() });
           if (verif.erreurs.length) { return { ok: false, code: 'lexique-mot', erreur: (mot.id || 'mot neuf') + ' : ' + verif.erreurs[0], erreurs: verif.erreurs }; }
@@ -605,6 +605,11 @@ function creerDepot(racine, options) {
             const rd = lexique.remplacerChamps(texteNeuf, mot.id, { details: mot.details });
             if (!rd.ok) { return { ok: false, code: 'lexique-ecriture', erreur: mot.id + ' : ' + rd.erreur }; }
             texteNeuf = rd.texte;
+          }
+          if (mot.plus) {   // et avec son « En savoir plus »
+            const rp = lexique.ajouterSecondNiveau(texteNeuf, mot.id, mot.plus);
+            if (!rp.ok) { return { ok: false, code: 'lexique-ecriture', erreur: mot.id + ' : ' + rp.erreur }; }
+            texteNeuf = rp.texte;
           }
           prevus[v.chemin] = Buffer.from(texteNeuf, 'utf8');
           const ancienEvo = (courantDe(motsLexique.CHEMIN_EVOLUTION) || Buffer.from('')).toString('utf8');
@@ -1111,7 +1116,9 @@ function creerDepot(racine, options) {
     if (!tous) { return { ok: false, erreur: 'data/lexique.js illisible.' }; }
     const lignes = ideesLexique.parser(lireTexteDepot(ideesLexique.CHEMIN_LISTE) || '').map(ideesLexique.versObjet);
     const nb = {}; ideesLexique.ETATS.forEach(function (e) { nb[e] = 0; }); lignes.forEach(function (l) { nb[l.etat] = (nb[l.etat] || 0) + 1; });
-    return { ok: true, lignes: lignes, nb: nb, motifs: ideesLexique.MOTIFS, aujourdhui: aujourdhui() };
+    const module_ = lireTexteDepot('modules/lexique/index.js') || '';
+    return { ok: true, lignes: lignes, nb: nb, motifs: ideesLexique.MOTIFS, aujourdhui: aujourdhui(),
+      familles: motsLexique.libellesDepuis(module_, '_LEXIQUE_LIBELLES_UNIVERS', reglesLexique.UNIVERS_CONNUS), registres: motsLexique.libellesDepuis(module_, '_LEXIQUE_LIBELLES_REGISTRES', reglesLexique.REGISTRES_CONNUS), motifs: ideesLexique.MOTIFS };
   }
   // Porte A : les mots qui reviennent dans l'application sans fiche du Lexique (lecture seule, rien n'est ecrit).
   function idees() {

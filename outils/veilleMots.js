@@ -148,6 +148,14 @@ function verifierMot(mot, existants, options) {
       else { av(msg + 'Cette fiche est sur la liste de transition : ses chiffres seront repris dans le bloc « Les chiffres à jour » (doctrine du Lexique, principe 1).'); }
     }
   }
+  // Le second niveau (« En savoir plus ») écrit en même temps qu'un mot neuf (consigne 842).
+  if (mot.plus) {
+    const pt = String(mot.plus.titre || '').trim(), pc = String(mot.plus.corps || '').trim();
+    if (!pt || !pc) { ko('Le « En savoir plus » demande un titre et un texte.'); }
+    if (TIRET.test(pt + pc)) { ko('Un tiret long ou demi-long s\'est glissé dans le « En savoir plus ».'); }
+    if (/à vérifier|a verifier/i.test(pc)) { ko('Le « En savoir plus » contient « à vérifier » : une information incertaine ne se publie pas.'); }
+    if (pc && reperesChiffres.extrait(pc)) { ko('Le « En savoir plus » contient un chiffre ou une date (« ' + reperesChiffres.extrait(pc) + ' ») : mettez-les dans « Les chiffres à jour ».'); }
+  }
   let modifies = [];
   if (!opt.nouveau && opt.original) {
     modifies = differences(opt.original, Object.assign({}, mot, { titre: titre, corps: corps, variantes: vars.filter(Boolean) })).map(function (x) { return x.champ; });

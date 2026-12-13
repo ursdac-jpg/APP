@@ -2136,3 +2136,15 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 ### 9.291 - Effacer module par module : la liste prend toujours du retard (2026-12-13)
 **Symptôme** : « Tout effacer » laissait des CV déposés en mémoire. **Cause** : chaque nouveau module devait penser à s'ajouter à `recommencer()`, et plusieurs ne l'ont pas fait.
 **Règle** : un effacement « comme à la première ouverture » recharge la page. Tout nouveau module de la disquette se déclare à trois endroits (collecte, reprise, remise à zéro) : `tests/disquetteBranchements.test.js` le vérifie. Un travail qui ne passe pas par l'assistant doit aussi activer « Exporter » (`peutExporterSession()`).
+
+## 9.254 Demander « l'aide » d'une commande qui n'en a pas la lance pour de vrai (2026-12-13)
+**Symptôme** : `node scripts/tournee.js tester-adresses --aide`, tapé pour lire le mode d'emploi, a lancé le test complet des adresses (15 minutes), et sa sortie, coupée après deux lignes, a été perdue. **Règle** : le mode d'emploi se lit en tête du fichier du script, jamais en lançant la commande avec une option devinée.
+
+## 9.255 « Ce n'est que des données » : un enregistrement sans les tests les a laissés au rouge (2026-12-13)
+**Symptôme** : après l'enregistrement de deux vérifications programmées, `npm test` échouait ; vu seulement au changement suivant. **Cause** : `outils/taches_programmees.json` est contrôlé par les tests, et je l'ai enregistré sans les relancer. **Règle** : `npm test` avant CHAQUE enregistrement, y compris quand seul un fichier de données a changé, y compris pendant la tournée.
+
+## 9.256 Un lien annoncé « mort » alors que son éditeur le donne toujours (2026-12-13)
+**Symptôme** : `statistiques.francetravail.org/bmo` ne répondait pas ; je l'ai dit mort et remplacé par une page de téléchargement, moins pratique. La page 2026 de France Travail renvoie pourtant toujours vers lui. **Règle** : avant de dire un lien mort, chercher si le site officiel le cite encore ; sans réponse n'est pas « disparu ». Proposer d'abord à Denis de l'essayer. Un lien de remplacement doit donner le même contenu (même recherche, pas seulement les mêmes chiffres) ; sinon le dire et demander avant de remplacer (demande de Denis du 13/12/2026).
+
+## 9.257 Une tournée « sans rien d'oublié » qui n'avait fait que le plus urgent (2026-12-13)
+**Symptôme** : Denis croyait toute la veille faite ; le bilan disait « Rien d'oublié », mais la plupart des points étaient notés « pas dû », le lot du jour et les sites en attente de l'écran « À faire maintenant » n'avaient pas été regardés, et le compte rendu disait « aucune nouvelle date » alors que 16 dates n'avaient pas été vérifiées. **Cause** : « Rien d'oublié » compte les points notés, pas le travail fait ; la liste des points ne vient pas de l'écran que Denis regarde. **Règle** : un bilan dit d'abord ce qui n'a PAS été fait ; « vérifié » seulement pour une page ouverte ; comparer avec l'écran « À faire maintenant » avant de conclure.

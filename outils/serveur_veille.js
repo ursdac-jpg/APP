@@ -73,7 +73,8 @@ const FICHIERS = {
   '/veille.html': { nom: 'veille.html', type: 'text/html; charset=utf-8' },
   '/base_fiches.js': { nom: 'base_fiches.js', type: 'text/javascript; charset=utf-8' },
   '/veillePreuve.js': { nom: 'veillePreuve.js', type: 'text/javascript; charset=utf-8' },
-  '/veilleRessemblance.js': { nom: 'veilleRessemblance.js', type: 'text/javascript; charset=utf-8' }
+  '/veilleRessemblance.js': { nom: 'veilleRessemblance.js', type: 'text/javascript; charset=utf-8' },
+  '/veilleTourneeVue.js': { nom: 'veilleTourneeVue.js', type: 'text/javascript; charset=utf-8' }
 };
 const HOTE_AUTORISE = /^(127\.0\.0\.1|localhost)(:\d{1,5})?$/i;
 const ORIGINE_AUTORISEE = /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/i;

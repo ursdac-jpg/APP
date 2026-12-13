@@ -8,6 +8,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const T = require('../outils/veilleTournee.js');
 
+// Les pages que la grande tournée demande pour noter les actualités : une par site.
+const ACTUS = T.ACTUALITES.map((a) => 'https://www.' + a[1].split('|')[0] + '/x');
 const PREUVE = { page: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F998', passage_lu: 'La procédure de paiement direct peut être engagée.', chatgpt: 'accord' };
 
 test('avec preuve seulement si page https, passage recopié, ChatGPT d\'accord et rien en attente', () => {
@@ -49,7 +51,7 @@ test('le script écrit le journal, et le code (pas l\'avis) décide du niveau', 
     assert.match(sortie, /PREUVE : Gaz/);
     assert.match(sortie, /SANS AVIS \(restera à la main\) : Autre/);
     lancer('tache', 'csp-apres-2026');
-    T.points(racine).filter((pt) => pt.passage === 'A').forEach((pt) => lancer('point', pt.id, 'rien', 'lu'));
+    T.points(racine).filter((pt) => pt.passage === 'A').forEach((pt) => lancer('point', pt.id, 'rien', 'lu', 'https://a.fr/lu'));
     lancer('passage', 'A', 'fait');
     assert.match(lancer('etat'), /Reprendre au passage B/);
     const r = T.lireJournaux(racine);
@@ -99,7 +101,8 @@ test('le bilan de Denis : ses lignes, et chaque page lue une seule fois', () => 
   assert.equal(j.faite, false);
   assert.throws(() => lancer('passage', 'G', 'fait'), /il manque/);
   assert.throws(() => lancer('oublis'));
-  T.points(racine).forEach((pt) => lancer('point', pt.id, 'rien', 'lu'));
+  lancer('controle', 'B', 'actualités', 'lues', ...ACTUS);
+  T.points(racine).forEach((pt) => lancer('point', pt.id, 'rien', 'lu', 'https://a.fr/lu'));
   assert.match(lancer('oublis'), /Rien d'oublié/);
   assert.throws(() => lancer('passage', 'G', 'fait'), /passages non finis/);
   'ABCDEF'.split('').forEach((l) => lancer('passage', l, 'fait'));
@@ -130,12 +133,13 @@ test('un site qui bloque laisse la tâche ouverte, et seule une tâche réelleme
     fs.mkdirSync(path.join(racine, 'outils'), { recursive: true });
     fs.writeFileSync(path.join(racine, 'outils', 'taches_programmees.json'), JSON.stringify({ taches: [{ id: 'smic-essai', titre: 'Smic à vérifier', date: '2026-12-10', quoi: 'Montant', sources: [] }] }));
     lancer('demarrer', 'A,B,C,D,E,F,G');
-    assert.throws(() => lancer('point', 'E.lexique', 'pas-du', 'plus tard'), /est dû/);
+    assert.throws(() => lancer('point', 'E.lexique', 'pas-du', 'plus tard'), /fait tout/);
+    assert.throws(() => lancer('point', 'E.lexique', 'rien', 'lu'), /quelle page/);
     assert.throws(() => lancer('point', 'E.lexique', 'bloque', 'https://site.fr', 'le mot'), /lien exact/);
     lancer('point', 'E.lexique', 'bloque', 'https://site.fr/page/mot', 'la définition du mot');
-    lancer('point', 'E.reseau', 'rien', 'lu');
-    lancer('point', 'D.trimestre', 'propose', 'nouveau taux');
-    lancer('point', 'A.tache-smic-essai', 'rien', 'montant inchangé');
+    lancer('point', 'E.reseau', 'rien', 'lu', 'https://a.fr/reseau');
+    lancer('point', 'D.trimestre', 'propose', 'nouveau taux', 'https://a.fr/taux');
+    lancer('point', 'A.tache-smic-essai', 'rien', 'montant inchangé', 'https://a.fr/smic');
     let sortie = lancer('marquer');
     assert.match(sortie, /reseau/);
     assert.match(sortie, /Reste ouvert : lexique \(un site à ouvrir vous-même\)/);
@@ -147,7 +151,7 @@ test('un site qui bloque laisse la tâche ouverte, et seule une tâche réelleme
     sortie = lancer('marquer', '--valide');
     assert.equal(passages().chiffres, '2026-12-14');
     assert.equal(passages().lexique, undefined);
-    lancer('point', 'E.lexique', 'rien', 'texte collé par Denis, lu');
+    lancer('point', 'E.lexique', 'rien', 'texte collé par Denis, lu', 'https://site.fr/page/mot');
     lancer('marquer');
     assert.equal(passages().lexique, '2026-12-14');
   } finally { fs.rmSync(racine, { recursive: true, force: true }); }
@@ -164,5 +168,67 @@ test('les parutions annoncées se programment une seule fois, et la tournée rep
     assert.throws(() => lancer('2026-12-14', ...args), /Déjà programmée/);
     assert.match(lancer('2026-12-17', 'demarrer', 'A'), /Tournée du 2026-12-14/);
     assert.match(lancer('2027-01-20', 'demarrer', 'A'), /Tournée du 2027-01-20/);
+  } finally { fs.rmSync(racine, { recursive: true, force: true }); }
+});
+
+test('grande tournée : un rayon n\'est noté qu\'une fois toutes ses pages lues, et « pas dû » est refusé', () => {
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'tournee-'));
+  try {
+    const ecrire = (chemin, texte) => { fs.mkdirSync(path.dirname(path.join(racine, chemin)), { recursive: true }); fs.writeFileSync(path.join(racine, chemin), texte); };
+    ecrire('modules/comprendre-le-cadre/liens-verifies.txt', 'caf-a | https://caf.fr/a | 2026-09-06 | national\n');
+    ecrire('modules/comprendre-le-cadre/contenu/budget/budget-x.md', '---\nid: budget-x\nstatut: actif\nsources:\n  - caf-a\n  - https://b.fr/b/\n---\nTexte.\n');
+    ecrire('modules/comprendre-le-cadre/contenu/budget/budget-y.md', '---\nid: budget-y\nstatut: retire\nsources:\n  - https://c.fr/c\n---\nTexte.\n');
+    assert.deepEqual(T.sourcesRayon(racine, 'budget').map((s) => s.url), ['https://b.fr/b', 'https://caf.fr/a']);
+    const lancer = (...args) => execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'tournee.js'), ...args], { env: Object.assign({}, process.env, { VEILLE_RACINE: racine, TOURNEE_JOUR: '2026-12-20' }), encoding: 'utf8', stdio: 'pipe' });
+    lancer('demarrer', 'C,F');
+    assert.throws(() => lancer('point', 'C.budget', 'rien', 'relu'), /pas encore tout lu \(2\)/);
+    lancer('controle', 'C', 'fiche x', 'relue', 'https://caf.fr/a#haut', 'https://b.fr/b');
+    assert.match(lancer('sources', 'budget'), /0 pas encore lue/);
+    lancer('point', 'C.budget', 'rien', 'relu');
+    assert.throws(() => lancer('point', 'D.ue', 'pas-du', 'plus tard'), /fait tout/);
+    ecrire('outils/passages.json', JSON.stringify({ passages: { prospection: '2026-12-13' } }));
+    lancer('point', 'F.prospection', 'pas-du', 'faite le 13/12, tous les six mois');
+    assert.ok(T.manque(racine, { controles: [] }, 'B.actualites').length === T.ACTUALITES.length);
+  } finally { fs.rmSync(racine, { recursive: true, force: true }); }
+});
+
+test('la tournée verse seule ses propositions dans les sas, une seule fois chacune', () => {
+  const S = require('../outils/veilleTourneeSas.js');
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'tournee-'));
+  try {
+    const dossier = path.join(racine, 'outils', 'retours', '2026-12-20', 'propositions');
+    const poser = () => { fs.mkdirSync(dossier, { recursive: true }); fs.writeFileSync(path.join(dossier, 'balayage.json'), JSON.stringify([{ mois: '2026-12', intitule: 'Gaz', ce_qui_change: 'Plus', source_url: 'https://a.fr/1' }])); fs.writeFileSync(path.join(dossier, 'chiffres.md'), '[CHIFFRES]\nx\n[/CHIFFRES]\n'); };
+    poser();
+    const appels = [], depot = { publier: (f) => { appels.push(f); return { ok: true }; }, lireReponseFichesSas: () => ({ ok: true, items: [] }) };
+    const r = S.verser(racine, '2026-12-20', '2026-12-21', [], { depot: depot });
+    assert.equal(r.changements, 1);
+    assert.equal(appels[0][0].actions[0].lignes[0].origine, 'balayage');
+    assert.ok(r.restes.some((x) => /^chiffres/.test(x)));
+    assert.equal(fs.existsSync(path.join(dossier, 'balayage.json')), false);
+    poser();
+    assert.equal(S.verser(racine, '2026-12-20', '2026-12-21', r.cles, { depot: depot }).changements, 0);
+    assert.equal(appels.length, 1);
+  } finally { fs.rmSync(racine, { recursive: true, force: true }); }
+});
+
+test('jamais deux fiches pour la même information : la fiche ressemblante et la seconde mise à jour sont retenues', () => {
+  const S = require('../outils/veilleTourneeSas.js');
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'tournee-'));
+  try {
+    const dossier = path.join(racine, 'outils', 'retours', '2026-12-20', 'propositions');
+    fs.mkdirSync(dossier, { recursive: true });
+    fs.writeFileSync(path.join(dossier, 'fiches-rayon-budget.md'), 'x');
+    let importees = null;
+    const items = [{ proposition: { genre: 'nouv', fiche: 'budget-neuve', champs: { titre: 'A' } }, problemes: [], ressemble: [{ id: 'budget-vieille', titre: 'Déjà là' }] },
+      { proposition: { genre: 'maj', fiche: 'budget-attente', champs: {} }, problemes: [], ressemble: [] },
+      { proposition: { genre: 'maj', fiche: 'budget-libre', champs: {} }, problemes: [], ressemble: [] }];
+    const depot = { publier: (f) => { importees = f[0].actions[0].items.map((i) => i.fiche); return { ok: true }; }, lireReponseFichesSas: () => ({ ok: true, items: items }), listerFichesSas: () => ({ lignes: [{ fiche: 'budget-attente' }] }) };
+    const r = S.verser(racine, '2026-12-20', '2026-12-20', [], { depot: depot });
+    assert.deepEqual(importees, ['budget-libre']);
+    assert.equal(r.retenues, 2);
+    assert.equal(fs.existsSync(path.join(dossier, 'fiches-rayon-budget.md')), true);
+    S.verser(racine, '2026-12-20', '2026-12-20', r.cles, { depot: depot, gardees: ['budget-neuve', 'budget-attente'] });
+    assert.deepEqual(importees, ['budget-neuve', 'budget-attente', 'budget-libre']);
+    assert.equal(fs.existsSync(path.join(dossier, 'fiches-rayon-budget.md')), false);
   } finally { fs.rmSync(racine, { recursive: true, force: true }); }
 });

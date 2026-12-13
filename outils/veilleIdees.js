@@ -15,13 +15,13 @@ const crypto = require('crypto');
 const motsLexique = require('./veilleMots.js');
 
 const CHEMIN_LISTE = 'outils/sas/mots.sas.txt';
-const COLONNES = ['k', 'etat', 'mot', 'porte', 'origine', 'matiere', 'motif', 'cree_le', 'titre', 'titreDeTri', 'univers', 'registres', 'variantes', 'corps', 'relations', 'type', 'gabarit'];
+const COLONNES = ['k', 'etat', 'mot', 'porte', 'origine', 'matiere', 'motif', 'cree_le', 'titre', 'titreDeTri', 'univers', 'registres', 'variantes', 'corps', 'relations', 'type', 'gabarit', 'plus_titre', 'plus_corps', 'details'];
 const NB_COLONNES_ANCIEN = 15;   // les lignes ecrites avant l'ajout de type et gabarit restent lisibles
 const ETATS = ['trier', 'redaction', 'plustard', 'ecarte', 'publie'];
 const PORTES = ['revient', 'umami', 'assistant', 'saisie'];
 const MOTIFS = ['pas un mot du Lexique', 'déjà couvert par une autre fiche', 'trop pointu ou éphémère', 'un nom propre'];
 const EN_TETE = ['# Ma liste du Lexique : mots PROPOSES (repérage, saisie, assistant en ligne), pas encore dans le Lexique. L\'application NE LIT PAS ce fichier.',
-  '# Format : k | etat | mot | porte | origine | matiere | motif | cree_le | titre | titreDeTri | univers | registres | variantes | corps | relations | type | gabarit',
+  '# Format : k | etat | mot | porte | origine | matiere | motif | cree_le | titre | titreDeTri | univers | registres | variantes | corps | relations | type | gabarit | plus_titre | plus_corps | details',
   '# etat : trier, redaction, plustard, ecarte, publie. Un mot sort de « redaction » quand il est publié dans le Lexique (outil de veille, bouton « Publier »). Aucune date de vérification : ce sont de purs textes.', ''].join('\n');
 const norm = motsLexique.norm;
 
@@ -51,14 +51,21 @@ function versObjet(v) {
     brouillon: { titre: v.titre, titreDeTri: v.titreDeTri, univers: v.univers, registres: v.registres ? v.registres.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : [],
       variantes: v.variantes ? v.variantes.split(' ; ').map(function (x) { return x.trim(); }).filter(Boolean) : [], corps: v.corps,
       relations: v.relations ? v.relations.split(',').map(function (x) { const p = x.trim().split(':'); return [p[0], p[1] === 'n' ? 'a-ne-pas-confondre' : 'voir-aussi']; }).filter(function (r) { return r[0]; }) : [],
-      type: v.type === 'notion' ? 'notion' : 'terme', gabarit: v.type === 'notion' ? (v.gabarit || '') : '' }
+      type: v.type === 'notion' ? 'notion' : 'terme', gabarit: v.type === 'notion' ? (v.gabarit || '') : '',
+      // Le second niveau (« En savoir plus ») et le bloc « Les chiffres à jour » du brouillon (consigne 842) : facultatifs, écrits par la tournée.
+      plus: v.plus_corps ? { titre: v.plus_titre, corps: v.plus_corps } : null, details: lireJson(v.details) }
   };
 }
+function lireJson(t) { try { const o = t ? JSON.parse(t) : null; return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
 function depuisBrouillon(b) {
   const x = b || {};
-  return { titre: x.titre, titreDeTri: x.titreDeTri, univers: x.univers, registres: (x.registres || []).join(','), variantes: (x.variantes || []).join(' ; '), corps: x.corps,
+  const sortie = { titre: x.titre, titreDeTri: x.titreDeTri, univers: x.univers, registres: (x.registres || []).join(','), variantes: (x.variantes || []).join(' ; '), corps: x.corps,
     relations: (x.relations || []).map(function (r) { return r[0] + ':' + (r[1] === 'a-ne-pas-confondre' ? 'n' : 'v'); }).join(','),
     type: x.type === 'notion' ? 'notion' : '', gabarit: x.type === 'notion' ? x.gabarit : '' };
+  // Absents de la demande : on garde ce que la ligne avait déjà (l'écran de rédaction n'envoie pas ces deux champs).
+  if (x.plus !== undefined) { sortie.plus_titre = x.plus ? x.plus.titre : ''; sortie.plus_corps = x.plus ? x.plus.corps : ''; }
+  if (x.details !== undefined) { sortie.details = x.details ? JSON.stringify(x.details) : ''; }
+  return sortie;
 }
 
 // ---------- ce que le Lexique connait deja ----------
@@ -101,7 +108,7 @@ function appliquer(texte, actions, ctx) {
       const etat = ETATS.indexOf(a.etat) !== -1 && a.etat !== 'publie' ? a.etat : 'trier';
       const porte = PORTES.indexOf(a.porte) !== -1 ? a.porte : 'saisie';
       lignes.push({ k: cle(mot), etat: etat, mot: mot, porte: porte, origine: nettoyer(a.origine), matiere: nettoyer(a.matiere), motif: etat === 'ecarte' ? nettoyer(a.motif) : '', cree_le: ctx.aujourdhui || '',
-        titre: '', titreDeTri: '', univers: '', registres: '', variantes: '', corps: '', relations: '' });
+        titre: '', titreDeTri: '', univers: '', registres: '', variantes: '', corps: '', relations: '', plus_titre: '', plus_corps: '', details: '' });
       resume.ajoutees.push({ mot: mot, k: cle(mot), proche: connu.proche });
     } else if (a.op === 'etat') {
       const l = par(a.k);

@@ -46,10 +46,6 @@
           "url": "https://www.francetravail.org/statistiques-analyses/enquete-besoins-main-oeuvre.html"
         }
       ],
-      "reprise": {
-        "phrase": "Mettre à jour les métiers qui recrutent (nouvelle enquête BMO)",
-        "contexte": "Marche à suivre : docs/VERIFICATIONS_A_DATE_FIXE.md, section « Les métiers qui recrutent le plus ». Je télécharge moi-même le fichier .xlsx de la nouvelle enquête et je te le dis quand il est déposé dans PROSPECTION/donnees_externes/bmo. Ne rien inventer si les colonnes ont changé."
-      },
       "faite": null,
       "creee_le": "2026-11-10",
       "miseAJour": {
@@ -60,6 +56,10 @@
           "Si l’enquête apporte une information utile non affichée (métiers en tension, difficulté de recrutement) : proposer à Denis une rubrique de plus"
         ],
         "nouveaute": "Une nouvelle enquête change la liste affichée : ajouter une ligne"
+      },
+      "reprise": {
+        "phrase": "Mettre à jour les métiers qui recrutent (nouvelle enquête BMO)",
+        "contexte": "Marche à suivre : docs/VERIFICATIONS_A_DATE_FIXE.md, section « Les métiers qui recrutent le plus ». Je télécharge moi-même le fichier .xlsx de la nouvelle enquête et je te le dis quand il est déposé dans PROSPECTION/donnees_externes/bmo. Ne rien inventer si les colonnes ont changé."
       }
     },
     {
@@ -140,10 +140,6 @@
           "url": "https://www.insee.fr/fr/statistiques/2011101?geo=DEP-17"
         }
       ],
-      "reprise": {
-        "phrase": "Reprendre à la deuxième étape",
-        "contexte": "Point de reprise : docs/ETAT_DES_CHANTIERS.md, étape 2 des blocs écarts de « Comprendre les chiffres » (relevés partiels déjà notés pour 6 départements, reste la part des 65 ans ou plus, les 9 régions et les 15 textes sourcés). Réessayer l'Insee un appel à la fois ; si l'erreur 500 persiste, noter l'heure du nouvel essai et ne rien écrire sans chiffres exacts."
-      },
       "faite": "2026-11-17",
       "creee_le": "2026-11-10",
       "miseAJour": {
@@ -154,6 +150,10 @@
           "Les 15 textes sourcés des extrêmes (un test échoue tant qu’un extrême n’a pas son texte)"
         ],
         "nouveaute": "Quand l’étape 2 est terminée, vérifiée et ouverte au public : ajouter une ligne"
+      },
+      "reprise": {
+        "phrase": "Reprendre à la deuxième étape",
+        "contexte": "Point de reprise : docs/ETAT_DES_CHANTIERS.md, étape 2 des blocs écarts de « Comprendre les chiffres » (relevés partiels déjà notés pour 6 départements, reste la part des 65 ans ou plus, les 9 régions et les 15 textes sourcés). Réessayer l'Insee un appel à la fois ; si l'erreur 500 persiste, noter l'heure du nouvel essai et ne rien écrire sans chiffres exacts."
       }
     },
     {
@@ -244,7 +244,7 @@
       "titre": "Smic : appliquer le nouveau montant du 1er décembre 2026",
       "date": "2026-12-01",
       "estimee": false,
-      "pourquoi": "Le décret n° 2026-1082 du 25/11/2026 est paru au Journal officiel du 26/11/2026 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987), relu le 27/11/2026 : à partir du 01/12/2026, 12,51 euros brut de l'heure, 1 897,35 euros brut par mois pour 35 heures, hausse de 1,6 %, minimum garanti 4,39 euros, Mayotte 9,71 euros ; net estimé 1 501,94 euros selon info.gouv.fr (« Ce qui change en décembre 2026 »). Décision de Denis du 27/11/2026 : l'application garde 12,31 euros jusqu'au 30/11 et passe au nouveau montant le 01/12/2026. FAIT le 30/11/2026, un jour plus tôt, à la demande de Denis (veille Perplexity du 30/11) : smic-inflation.json, carte du Smic, mot « Smic » du Lexique et tests à jour ; net horaire non publié, ligne retirée. Ce jour-là : appliquer la marche à suivre de `docs/VERIFICATIONS_A_DATE_FIXE.md` (smic-inflation.json, smic-dares.md, mots du Lexique, tous les textes qui citent 1 867,02 euros ou 12,31 euros, tests figés), et faire retirer par Denis l'entrée « Hausse du Smic de 1,6 % annoncée » du balayage de novembre (remplacée par « Smic : 12,51 euros de l'heure au 1er décembre 2026, le décret est paru », proposée le 27/11/2026). Rubrique « Ce qui change au prochain Smic » : EN RÉSERVE (décision de Denis, 23/11/2026), à reproposer seulement après la mise à jour des chiffres (mode A, effort haut). Le changement du balayage « Smic : 12,51 euros de l'heure au 1er décembre 2026 » attend dans le sas depuis le 27/11/2026 (le test du Smic refuse un montant absent de smic-inflation.json) : le valider dans le même passage, une fois smic-inflation.json à jour.",
+      "pourquoi": "Le décret n° 2026-1082 du 25/11/2026 est paru au Journal officiel du 26/11/2026 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987), relu le 27/11/2026 : à partir du 01/12/2026, 12,51 euros brut de l'heure, 1 897,35 euros brut par mois pour 35 heures, hausse de 1,6 %, minimum garanti 4,39 euros, Mayotte 9,71 euros ; net estimé 1 501,94 euros selon info.gouv.fr (« Ce qui change en décembre 2026 »). Décision de Denis du 27/11/2026 : l'application garde 12,31 euros jusqu'au 30/11 et passe au nouveau montant le 01/12/2026. FAIT le 30/11/2026, un jour plus tôt, à la demande de Denis (veille Perplexity du 30/11) : smic-inflation.json, carte du Smic, mot « Smic » du Lexique et tests à jour ; net horaire non publié, ligne retirée. Ce jour-là : appliquer la marche à suivre de `docs/VERIFICATIONS_A_DATE_FIXE.md` (smic-inflation.json, smic-dares.md, mots du Lexique, tous les textes qui citent 1 867,02 euros ou 12,31 euros, tests figés), et faire retirer par Denis l'entrée « Hausse du Smic de 1,6 % annoncée » du balayage de novembre (remplacée par « Smic : 12,51 euros de l'heure au 1er décembre 2026, le décret est paru », proposée le 27/11/2026). Rubrique « Ce qui change au prochain Smic » : EN RÉSERVE (décision de Denis, 23/11/2026), à reproposer seulement après la mise à jour des chiffres (mode A, effort haut). Le changement du balayage « Smic : 12,51 euros de l'heure au 1er décembre 2026 » attend dans le sas depuis le 27/11/2026 (le test du Smic refuse un montant absent de s",
       "quoi": "Rien à rechercher : le décret est relevé. Appliquer les montants le 01/12/2026.",
       "fichiers": [
         "modules/comprendre-les-chiffres/donnees/smic-inflation.json",
@@ -412,6 +412,8 @@
           "url": "https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/table/"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -424,9 +426,7 @@
       "reprise": {
         "phrase": "Mettre à jour les entreprises par département (BODACC)",
         "contexte": "Fichier : modules/comprendre-les-chiffres/contenu/entreprises-departements.md (relevé du 20/10/2026, période du 01/11/2025 au 18/10/2026, 12 mois glissants). Méthode : docs/TACHES_VALIDEES.md (ligne « Mise à jour trimestrielle du fichier entreprises-departements.md », période saisie en jour/mois/année) et contrôle par échantillon d'une semaine dans docs/CONTROLE_ECHANTILLON_BODACC_2026-10-19.md. Les chiffres viennent des annonces du BODACC comptées par l'outil de prospection : vérifier avec Denis où lancer le relevé, ne pas démarrer de prospection d'entreprises pour autant (elle est reportée à la fin du sas). Ne rien écrire sans chiffres exacts et sans la période."
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "recensement-2023-formation-temps-partiel",
@@ -449,6 +449,8 @@
           "url": "https://www.insee.fr/fr/statistiques/8581424"
         }
       ],
+      "faite": "2026-11-12",
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -457,9 +459,7 @@
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": "2026-11-12",
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "salaires-departements-2025",
@@ -481,6 +481,8 @@
           "url": "https://www.insee.fr/fr/statistiques/9087193"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -489,9 +491,7 @@
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "zones-emploi-t3-2026",
@@ -509,6 +509,8 @@
           "url": "https://www.insee.fr/fr/statistiques/1893230"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -517,9 +519,7 @@
           "Se faire en même temps que la tâche « Taux de chômage localisés du 3e trimestre 2026 »"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "population-age-2027",
@@ -542,6 +542,8 @@
           "url": "https://www.insee.fr/fr/statistiques/2012692"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -550,9 +552,7 @@
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "sante-densites-2027",
@@ -594,6 +594,8 @@
           "url": "https://www.insee.fr/fr/statistiques/serie/010761346"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -602,9 +604,7 @@
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "niveau-de-vie-2024",
@@ -626,6 +626,8 @@
           "url": "https://www.insee.fr/fr/statistiques/2012803"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -633,9 +635,7 @@
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "pouvoir-achat-2027",
@@ -653,6 +653,8 @@
           "url": "https://www.insee.fr/fr/statistiques/8996855"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-11-10",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -661,9 +663,7 @@
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
         "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
-      },
-      "faite": null,
-      "creee_le": "2026-11-10"
+      }
     },
     {
       "id": "niveaux-acces-metierscope-reprise",
@@ -685,10 +685,6 @@
           "url": "https://candidat.francetravail.fr/metierscope/fiche-metier/F1619/m"
         }
       ],
-      "reprise": {
-        "phrase": "Reprendre les niveaux d’accès des métiers (MétierScope)",
-        "contexte": "État : docs/NIVEAUX_VERIFIES_PAR_ASSISTANT_2026-11-17.json (533 niveaux dont F1619 = 3 depuis le 25/11/2026). Les deux fiches agricoles restent aux anciens codes en attendant la décision de Denis."
-      },
       "faite": "2026-11-25",
       "creee_le": "2026-11-17",
       "miseAJour": {
@@ -698,6 +694,10 @@
           "Fiches Ouvrier agricole / viticole, Ouvrier de chai et Couvreur"
         ],
         "nouveaute": "Une ligne dans data/nouveautes.js si le niveau d’accès devient visible sur de nouveaux métiers"
+      },
+      "reprise": {
+        "phrase": "Reprendre les niveaux d’accès des métiers (MétierScope)",
+        "contexte": "État : docs/NIVEAUX_VERIFIES_PAR_ASSISTANT_2026-11-17.json (533 niveaux dont F1619 = 3 depuis le 25/11/2026). Les deux fiches agricoles restent aux anciens codes en attendant la décision de Denis."
       }
     },
     {
@@ -858,7 +858,6 @@
       "sources": [],
       "faite": null,
       "creee_le": "2026-11-30",
-      "reprise": "Reprends la recette mensuelle de robustesse : lis docs/PROTOCOLE_ROBUSTESSE_DANS_LE_TEMPS.md, lance les commandes de la section 1 (une par une, en arrière-plan), puis résume-moi les écarts et ce que tu proposes.",
       "miseAJour": {
         "module": "Toute l'application",
         "rubriques": [
@@ -916,10 +915,6 @@
           "url": "https://entreprendre.service-public.gouv.fr/actualites"
         }
       ],
-      "reprise": {
-        "phrase": "Revoir les fiches qui s’arrêtaient le 31/12/2026",
-        "contexte": "Les quatre fiches sont listées dans la tâche. Vérifier chacune sur une page officielle, puis passer par le sas. Ne rien retirer sans la page qui le justifie."
-      },
       "faite": null,
       "creee_le": "2026-12-07",
       "miseAJour": {
@@ -929,6 +924,10 @@
           "Le Lexique si l’une d’elles y reporte un montant ou une date"
         ],
         "nouveaute": "Une aide qui s’arrête ou se prolonge : ajouter une ligne"
+      },
+      "reprise": {
+        "phrase": "Revoir les fiches qui s’arrêtaient le 31/12/2026",
+        "contexte": "Les quatre fiches sont listées dans la tâche. Vérifier chacune sur une page officielle, puis passer par le sas. Ne rien retirer sans la page qui le justifie."
       }
     },
     {
@@ -944,10 +943,6 @@
         "docs/CHANTIER_VERIFICATION_NUMEROS.md"
       ],
       "sources": [],
-      "reprise": {
-        "phrase": "Préparer la validation en lot des fiches prouvées",
-        "contexte": "Lire docs/CHANTIER_VERIFICATION_NUMEROS.md (audit du 09/12/2026). Mode B, effort moyen. Maquette et questions à Denis avant le code (interface de l'outil de veille)."
-      },
       "faite": null,
       "creee_le": "2026-12-09",
       "miseAJour": {
@@ -957,6 +952,10 @@
           "Dates de vérification des fiches (registres employeurs.txt et lieux.txt)"
         ],
         "nouveaute": "Aucune ligne : outil interne. Si le contenu des fiches s'enrichit, une ligne générale sans commune (consigne 750)."
+      },
+      "reprise": {
+        "phrase": "Préparer la validation en lot des fiches prouvées",
+        "contexte": "Lire docs/CHANTIER_VERIFICATION_NUMEROS.md (audit du 09/12/2026). Mode B, effort moyen. Maquette et questions à Denis avant le code (interface de l'outil de veille)."
       }
     },
     {
@@ -1009,6 +1008,8 @@
           "url": "https://www.insee.fr/fr/statistiques/2011101"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-12-11",
       "miseAJour": {
         "module": "Comprendre les chiffres",
         "rubriques": [
@@ -1017,9 +1018,7 @@
           "Portrait du territoire : les phrases qui citent ces chiffres"
         ],
         "nouveaute": "Inutile pour une mise à jour annuelle courante"
-      },
-      "faite": null,
-      "creee_le": "2026-12-11"
+      }
     },
     {
       "id": "numeros-sas-avant-retrait-octobre-2027",
@@ -1036,16 +1035,16 @@
       "sources": [],
       "faite": null,
       "creee_le": "2026-12-12",
-      "reprise": {
-        "phrase": "Faire la vérification annuelle des numéros de téléphone",
-        "contexte": "Consigne 833 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md : tri des numéros dans l'outil de veille ; rien n'est affiché au public, rien n'est retiré."
-      },
       "miseAJour": {
         "module": "Qui fait quoi",
         "rubriques": [
           "Numéros de téléphone des employeurs et des structures : vérification annuelle"
         ],
         "nouveaute": "Non : mise à jour de données"
+      },
+      "reprise": {
+        "phrase": "Faire la vérification annuelle des numéros de téléphone",
+        "contexte": "Consigne 833 de docs/CONSIGNES_DE_DENIS_A_SUIVRE.md : tri des numéros dans l'outil de veille ; rien n'est affiché au public, rien n'est retiré."
       }
     },
     {
@@ -1097,6 +1096,61 @@
           "Modèles du chemin « J'ai un papier ou une situation »"
         ],
         "nouveaute": "Oui si des modèles sont ajoutés"
+      }
+    },
+    {
+      "id": "cheque-energie-envois-2027",
+      "titre": "Chèque énergie 2027 : les envois ont-ils commencé ?",
+      "date": "2027-01-14",
+      "estimee": false,
+      "pourquoi": "envois annoncés à partir du 14 janvier 2027",
+      "quoi": "le début des envois, le montant et les conditions pour 2027",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17885"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Fiche « Chèque énergie et factures d’énergie impayées » : début des envois de 2027, montant et conditions (logement-cheque-energie-et-factures-impayees)",
+          "Mot du Lexique « Chèque énergie »"
+        ],
+        "nouveaute": "Ajouter une ligne seulement si le montant ou les conditions changent pour les personnes"
+      }
+    },
+    {
+      "id": "inflation-decembre-definitif",
+      "titre": "Inflation : chiffres de décembre 2026",
+      "date": "2027-01-15",
+      "estimee": false,
+      "pourquoi": "publication annoncée par l'Insee le 15 janvier 2027",
+      "quoi": "la hausse des prix sur un an, l'énergie et l'alimentation",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.insee.fr/fr/statistiques/9189458"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-13",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Inflation » : chiffre définitif de décembre, le mois d’avant, il y a un an, la série du graphique (smic-inflation.json)",
+          "Carte « Inflation » : le détail des prix de l’énergie et des aliments, et « Ce qui est annoncé » (inflation.detail, inflation.annonces)",
+          "Ligne « détails à jour » du mot « Inflation » du Lexique"
+        ],
+        "nouveaute": "Inutile pour une mise à jour mensuelle courante : aucune ligne, sauf si une rubrique nouvelle est créée"
       }
     }
   ]

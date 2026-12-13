@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : publier la tournée</title>
+<style>
+  :root { --fond:#f4f6fb; --carte:#fff; --doux:#eef2f8; --texte:#1b2430; --fort:#0b1a33; --gris:#5a6a7e; --trait:#dde3ee;
+    --accent:#0369a1; --accent-doux:#e2f0f8; --neuf:#146c43; --neuf-doux:#dcf3e6; --maj:#8a4b00; --maj-doux:#fff0cc; --sorti:#a3372b; --sorti-doux:#fbe6e3; }
+  body.sombre { --fond:#12161f; --carte:#1b212c; --doux:#232a37; --texte:#dbe2ee; --fort:#f1f5fc; --gris:#a8b3c4; --trait:#343e50;
+    --accent:#38bdf8; --accent-doux:#16283a; --neuf:#6fdc9b; --neuf-doux:#17301f; --maj:#ffd166; --maj-doux:#3a2f10; --sorti:#f0a298; --sorti-doux:#3a1f1b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--texte); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:1rem 1rem 8rem; }
+  .essai { display:flex; justify-content:space-between; gap:.6rem; align-items:center; font-size:.8rem; color:var(--gris); border:1px dashed var(--trait); border-radius:8px; padding:.3rem .7rem; }
+  h1 { font-size:1.7rem; color:var(--fort); margin:1rem 0 .1rem; }
+  .sous { margin:0 0 1rem; color:var(--gris); }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .etapes { display:flex; gap:.4rem; list-style:none; padding:0; margin:0 0 1.2rem; }
+  .etapes li { flex:1; border-top:5px solid var(--trait); padding-top:.3rem; font-size:.85rem; color:var(--gris); }
+  .etapes li.faite { border-color:var(--neuf); }
+  .etapes li.ici { border-color:var(--accent); color:var(--fort); font-weight:700; }
+  .tuiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:.6rem; }
+  .tuile { background:var(--carte); border:2px solid var(--trait); border-radius:14px; padding:.7rem .6rem; text-align:left; display:flex; flex-direction:column; gap:.1rem; position:relative; }
+  .tuile[aria-selected="true"] { border-color:var(--accent); background:var(--accent-doux); }
+  .tuile svg { width:28px; height:28px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .tuile b { font-size:1.8rem; line-height:1.1; color:var(--fort); }
+  .tuile span { font-size:.88rem; line-height:1.3; }
+  .tuile i { position:absolute; top:.5rem; right:.6rem; font-style:normal; font-weight:800; color:var(--neuf); }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin:1.1rem 0 .4rem; gap:.6rem; }
+  .nav h2 { font-size:1.15rem; margin:0; color:var(--fort); }
+  .fleche { background:var(--carte); border:1px solid var(--trait); border-radius:999px; padding:.3rem .9rem; font-size:.9rem; }
+  .fleche:disabled { opacity:.4; cursor:default; }
+  .item { background:var(--carte); border:1px solid var(--trait); border-radius:14px; padding:.8rem 1rem; margin:.6rem 0; }
+  .item.retire { opacity:.55; }
+  .etiq { display:inline-block; border-radius:999px; padding:0 .7rem; font-size:.78rem; font-weight:800; }
+  .neuf { background:var(--neuf-doux); color:var(--neuf); }
+  .maj { background:var(--maj-doux); color:var(--maj); }
+  .sorti { background:var(--sorti-doux); color:var(--sorti); }
+  .item h3 { font-size:1.05rem; margin:.35rem 0 .2rem; color:var(--fort); }
+  .item p { margin:.25rem 0; }
+  .pourquoi { font-size:.92rem; color:var(--gris); }
+  details > summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:.95rem; margin-top:.4rem; }
+  .avant, .apres { border-radius:8px; padding:.45rem .7rem; margin:.4rem 0; font-size:.95rem; }
+  .avant { background:var(--sorti-doux); text-decoration:line-through; }
+  .apres { background:var(--neuf-doux); }
+  .lien-bouton { background:none; border:0; padding:0; color:var(--gris); text-decoration:underline; font-size:.88rem; }
+  .volet { background:var(--carte); border:1px solid var(--trait); border-radius:14px; padding:.6rem 1rem; margin:.6rem 0; }
+  .volet > summary { color:var(--fort); font-size:1rem; margin:0; }
+  .volet ul { margin:.5rem 0; padding-left:1.1rem; } .volet li { margin:.35rem 0; }
+  textarea { width:100%; font:inherit; font-size:.95rem; background:var(--doux); color:var(--texte); border:1px solid var(--trait); border-radius:8px; padding:.5rem; }
+  .petit { background:var(--carte); border:1px solid var(--accent); color:var(--accent); border-radius:999px; padding:.3rem .9rem; font-size:.9rem; font-weight:600; }
+  .barre { position:fixed; left:0; right:0; bottom:0; background:var(--carte); border-top:1px solid var(--trait); padding:.7rem 1rem; }
+  .barre div { max-width:728px; margin:0 auto; display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+  .gros { background:var(--accent); border:0; color:#fff; border-radius:999px; padding:.7rem 1.6rem; font-size:1.05rem; font-weight:700; }
+  body.sombre .gros { color:#06202e; }
+  .secondaire { background:none; border:1px solid var(--trait); border-radius:999px; padding:.6rem 1.1rem; }
+  .fin { background:var(--neuf-doux); border-radius:14px; padding:1.2rem; text-align:center; color:var(--neuf); font-weight:700; font-size:1.15rem; }
+  .large { width:100%; background:var(--carte); border:2px solid var(--accent); color:var(--accent); border-radius:14px; padding:.6rem 1rem; font-weight:700; margin:0 0 .8rem; }
+  .dec { display:flex; gap:.8rem; align-items:flex-start; background:var(--carte); border:1px solid var(--trait); border-radius:14px; padding:.7rem 1rem; margin:.5rem 0; }
+  .dec.coche { border-color:var(--accent); background:var(--accent-doux); }
+  .dec input[type=checkbox] { width:1.3rem; height:1.3rem; margin-top:.3rem; flex:0 0 auto; }
+  .dec > div { flex:1; min-width:0; } .dec p { margin:.2rem 0; }
+  .dec input[type=text] { width:100%; font:inherit; font-size:.95rem; background:var(--carte); color:var(--texte); border:1px solid var(--trait); border-radius:8px; padding:.35rem .5rem; }
+  .demande { background:var(--carte); border:2px solid var(--accent); border-radius:14px; padding:.8rem 1rem; margin:.8rem 0; }
+  .demande textarea { min-height:11rem; }
+  .essai + .essai { margin-top:.3rem; }
+  .presse { background:var(--sorti-doux); color:var(--sorti); border:2px solid var(--sorti); border-radius:12px; padding:.6rem .9rem; margin:0 0 .8rem; }
+  .encours { background:var(--maj-doux); color:var(--maj); border-radius:12px; padding:.6rem .9rem; margin:0 0 .8rem; }
+  .premier { background:var(--carte); border:2px solid var(--maj); border-radius:14px; padding:.7rem 1rem; margin:0 0 .9rem; }
+  .premier h2, h2.retour { font-size:1.1rem; margin:.1rem 0; color:var(--fort); } .premier p { margin:.1rem 0 .4rem; }
+  .ligne { display:flex; gap:.6rem; align-items:center; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--trait); padding:.5rem 0; }
+  .ligne .etiq { flex:0 0 auto; }
+  .tuile.attente { border-style:dashed; opacity:.65; }
+  h2.retour { margin-top:1.2rem; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="essai"><span><strong>Maquette : TOUT est inventé</strong> pour montrer l'écran. Aucune de ces informations n'est vraie, rien n'est enregistré.</span><button class="fleche" type="button" id="theme">Mode sombre</button></div>
+  <div class="essai"><span>Pour essayer : une tournée peut tenir en plusieurs séances.</span><button class="fleche" type="button" id="demo"></button></div>
+  <h1>La tournée du 13 décembre</h1>
+  <p class="sous" id="sous"></p>
+  <ol class="etapes"><li class="faite" id="e1">Claude a préparé</li><li class="ici" id="e2">Vous lisez et validez</li><li id="e3">Claude met en ligne</li></ol>
+  <div id="presse"></div>
+  <div id="avancement"></div>
+  <button class="large" type="button" id="voirBilan"></button>
+  <div id="corps">
+    <div id="premier"></div>
+    <div class="tuiles" id="tuiles" role="tablist"></div>
+    <div class="nav"><button class="fleche" type="button" id="avant">&#8592; Précédente</button><h2 id="titre"></h2><button class="fleche" type="button" id="apres">Suivante &#8594;</button></div>
+    <div id="liste"></div>
+    <details class="volet"><summary id="nvTitre"></summary>
+      <p class="pourquoi">Voici les lignes ajoutées à la page « Nouveautés » de l'application.</p>
+      <ul id="nvListe"></ul>
+    </details>
+    <details class="volet"><summary>Si vous avez deux minutes (vous pouvez valider sans) (1)</summary>
+      <p>Une page refuse de s'ouvrir pour moi. Si vous l'ouvrez, collez ici ce que vous lisez sur le montant et sa date.</p>
+      <p class="pourquoi">https://exemple.gouv.fr/aide</p>
+      <textarea rows="3" id="colle" aria-label="Ce que vous lisez sur la page"></textarea>
+      <p><button class="petit" type="button" id="envoyer">Garder ma réponse</button> <span class="pourquoi" id="garde"></span></p>
+    </details>
+  </div>
+  <div id="bilan" hidden></div>
+  <div id="fin" hidden></div>
+</main>
+<div class="barre" id="barre"><div id="pied"></div></div>
+<script>
+var ICONES = {
+  fiche: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+  nouveau: '<path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
+  chiffre: '<path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/>',
+  mot: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>',
+  lieu: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><path d="M9.5 9h5M12 6.5v5"/>'
+};
+var R = [
+  { ico:'fiche', nom:'Fiches', items:[
+    { g:'maj', t:'Prime de Noël : la date de versement', p:'La date annoncée est maintenant précise.', r:'La page officielle a changé cette semaine.', a:'Versée mi-décembre.', b:'Versée autour du 15 décembre.', premier:'Argent', limite:'15/12/2026', nv:'Prime de Noël : la date de versement est précisée.' },
+    { g:'neuf', t:'Permis de conduire : une nouvelle aide', p:'Les personnes en formation peuvent la demander.', r:'Aucune fiche ne traitait ce sujet.', b:'Texte complet de la nouvelle fiche, avec « Utile si » et les sources.', premier:'Droits', nv:'Permis de conduire : une nouvelle aide pour les personnes en formation.' },
+    { g:'maj', t:'Aide à la mobilité : la condition de distance', p:'La condition est expliquée plus clairement.', r:'La source manquait : je l’ai trouvée et ajoutée.', a:'Ancienne condition.', b:'Nouvelle condition, avec sa source officielle.' },
+    { g:'neuf', t:'Aide au déménagement (publiée sans montant)', p:'L’aide est expliquée ; pour le montant, la fiche dit à qui le demander.', r:'La page officielle confirme l’aide, pas le montant : je publie la fiche sans chiffre.', b:'La fiche complète, sans montant, avec l’organisme à contacter.', nv:'Aide au déménagement : à qui la demander.' } ] },
+  { ico:'nouveau', nom:'Ce qui a changé', items:[
+    { g:'neuf', t:'Gaz : le prix repère au 1er janvier', p:'La facture de certaines personnes va bouger.', r:'Annonce officielle du mois.', b:'Ce qui change, qui est concerné, à partir de quand.', premier:'Date limite', nv:'Gaz : le prix repère change au 1er janvier.' },
+    { g:'neuf', t:'Timbre : un nouveau tarif', p:'Envoyer un courrier coûtera un peu plus.', r:'Annonce officielle du mois.', b:'Le nouveau tarif et sa date.' } ] },
+  { ico:'chiffre', nom:'Chiffres', apresSeance:true, items:[
+    { g:'maj', t:'Taux de chômage du trimestre', p:'Le chiffre affiché est le dernier publié.', r:'Nouvelle publication officielle.', a:'Ancienne valeur.', b:'Nouvelle valeur, avec sa date.' } ] },
+  { ico:'mot', nom:'Mots du Lexique', items:[
+    { g:'neuf', t:'Mot d’exemple', p:'Un mot rencontré dans les nouveautés.', r:'Absent du Lexique.', b:'La définition, puis « En savoir plus ».', nv:'Deux nouveaux mots expliqués dans le Lexique.' },
+    { g:'neuf', t:'Second mot d’exemple', p:'Un sigle expliqué simplement.', r:'Absent du Lexique.', b:'La définition, puis « En savoir plus ».' } ] },
+  { ico:'lieu', nom:'Employeurs et structures', apresSeance:true, items:[
+    { g:'neuf', t:'Structure d’exemple, à Périgueux', p:'Adresse, téléphone et site.', r:'Ouverte récemment, trouvée sur une page officielle.', b:'La fiche complète de la structure.' } ] }
+];
+var AUTRES = [
+  { g:'sorti', etiq:'LAISSÉ DE CÔTÉ', rub:'Fiches', t:'Une aide seulement annoncée', r:'Aucune page officielle ne confirme qu’elle existe.' },
+  { g:'sorti', etiq:'RÉUNI', rub:'Fiches', t:'Prime de reprise', r:'Une fiche traitait déjà ce sujet : je l’ai complétée au lieu d’en créer une seconde.' },
+  { g:'sorti', etiq:'PAS FAIT', rub:'Sources', t:'Une page fermée', r:'Elle refuse de s’ouvrir pour moi.' }
+];
+var ici = 0, vues = {0:true}, etat = 'lire', vueBilan = false, demande = '', retrait = '', partiel = false;
+function $(i) { return document.getElementById(i); }
+function el(tag, cls, texte) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (texte !== undefined) { e.textContent = texte; } return e; }
+function bouton(cls, texte, fn) { var b = el('button', cls, texte); b.type = 'button'; b.onclick = fn; return b; }
+function dispo(r) { return !(partiel && r.apresSeance); }
+function publies() { var l = []; R.forEach(function (r) { if (dispo(r)) { r.items.forEach(function (x) { if (!x.retire) { x.rub = r.nom; l.push(x); } }); } }); return l; }
+function aller(i) { ici = i; vues[i] = true; rendre(); }
+function montrer(x) { R.forEach(function (r, i) { if (r.items.indexOf(x) !== -1) { x.ouvert = true; aller(i); } }); var c = document.querySelector('[data-t="' + x.t + '"]'); if (c) { c.scrollIntoView({ block:'center' }); } }
+function rendrePresse() {
+  var z = $('presse'); z.textContent = '';
+  if (etat === 'enligne') { return; }
+  publies().filter(function (x) { return x.limite; }).forEach(function (x) {
+    var d = el('div', 'presse'); d.appendChild(el('strong', '', 'À mettre en ligne avant le ' + x.limite)); d.appendChild(el('span', '', ' : ' + x.t)); z.appendChild(d);
+  });
+}
+function rendreAvancement() {
+  var z = $('avancement'); z.textContent = '';
+  if (!partiel || etat === 'enligne') { return; }
+  var reste = R.filter(function (r) { return !dispo(r); }).map(function (r) { return r.nom; });
+  var d = el('div', 'encours'); d.appendChild(el('strong', '', 'Tournée pas terminée. ')); d.appendChild(el('span', '', 'Vous pouvez valider ce qui est prêt. Il reste : ' + reste.join(', ') + '. La prochaine séance n’effacera rien.')); z.appendChild(d);
+}
+function rendrePremier() {
+  var z = $('premier'); z.textContent = '';
+  var l = publies().filter(function (x) { return x.premier; });
+  if (!l.length) { return; }
+  var d = el('div', 'premier'); d.appendChild(el('h2', '', 'À regarder en premier')); d.appendChild(el('p', 'pourquoi', 'Si vous n’avez qu’une minute, lisez ceux-là.'));
+  l.forEach(function (x) { var b = bouton('ligne', '', function () { montrer(x); }); b.appendChild(el('span', 'etiq maj', x.premier.toUpperCase())); b.appendChild(el('span', '', x.t)); d.appendChild(b); });
+  z.appendChild(d);
+}
+function rendreNouveautes() {
+  var l = publies().filter(function (x) { return x.nv; });
+  $('nvTitre').textContent = 'Ce que les personnes liront dans « Nouveautés » (' + l.length + ')';
+  var u = $('nvListe'); u.textContent = ''; l.forEach(function (x) { u.appendChild(el('li', '', x.nv)); });
+}
+function rendre() {
+  var n = publies().length, nbVues = Object.keys(vues).length, fini = etat === 'valide' || etat === 'enligne';
+  $('demo').textContent = partiel ? 'Voir une tournée terminée' : 'Voir une tournée pas terminée';
+  $('sous').textContent = etat === 'enligne' ? 'C’est en ligne.' : etat === 'valide' ? 'Vous avez validé.' : 'Rien n’est en ligne tant que vous n’avez pas validé.';
+  $('e2').className = etat === 'lire' ? 'ici' : 'faite'; $('e3').className = etat === 'enligne' ? 'faite' : etat === 'valide' ? 'ici' : '';
+  $('corps').hidden = vueBilan || fini; $('bilan').hidden = !vueBilan || fini; $('voirBilan').hidden = fini; $('fin').hidden = !fini;
+  $('voirBilan').textContent = vueBilan ? '← Revenir aux résultats' : 'Le bilan : toutes les décisions, à cocher si vous avez un doute';
+  rendrePresse(); rendreAvancement(); rendrePremier(); rendreNouveautes();
+  $('tuiles').textContent = '';
+  R.forEach(function (r, i) {
+    var t = bouton('tuile' + (dispo(r) ? '' : ' attente'), '', function () { aller(i); }), neufs = r.items.filter(function (x) { return x.g === 'neuf'; }).length, majs = r.items.length - neufs;
+    t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', i === ici);
+    t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES[r.ico] + '</svg>';
+    t.appendChild(el('b', '', dispo(r) ? String(r.items.length) : '…')); t.appendChild(el('span', '', r.nom));
+    t.appendChild(el('span', 'pourquoi', !dispo(r) ? 'pas encore fait' : (neufs ? neufs + ' ajout' + (neufs > 1 ? 's' : '') : '') + (neufs && majs ? ', ' : '') + (majs ? majs + ' mise' + (majs > 1 ? 's' : '') + ' à jour' : '')));
+    if (vues[i] && dispo(r)) { t.appendChild(el('i', '', '✓')); }
+    $('tuiles').appendChild(t);
+  });
+  $('titre').textContent = (ici + 1) + ' sur ' + R.length + ' : ' + R[ici].nom;
+  $('avant').disabled = ici === 0; $('apres').disabled = ici === R.length - 1;
+  var l = $('liste'); l.textContent = '';
+  if (!dispo(R[ici])) { l.appendChild(el('div', 'item', 'Cette partie n’est pas encore faite. Elle arrivera à la prochaine séance.')); }
+  else {
+    R[ici].items.forEach(function (x) {
+      var c = el('div', 'item' + (x.retire ? ' retire' : '')); c.setAttribute('data-t', x.t);
+      c.appendChild(el('span', 'etiq ' + (x.retire ? 'sorti' : x.g), x.retire ? 'RETIRÉ DE CETTE PUBLICATION' : (x.g === 'neuf' ? 'NOUVEAU' : 'MIS À JOUR')));
+      c.appendChild(el('h3', '', x.t)); c.appendChild(el('p', '', x.p)); c.appendChild(el('p', 'pourquoi', 'Pourquoi : ' + x.r));
+      var d = el('details'); d.open = !!x.ouvert; d.ontoggle = function () { x.ouvert = d.open; };
+      d.appendChild(el('summary', '', x.a ? 'Voir avant et après' : 'Voir le texte'));
+      if (x.a) { d.appendChild(el('div', 'avant', x.a)); }
+      d.appendChild(el('div', 'apres', x.b));
+      d.appendChild(bouton('lien-bouton', x.retire ? 'Remettre dans la publication' : 'Quelque chose me gêne : ne pas publier celui-ci', function () { x.retire = !x.retire; rendre(); }));
+      c.appendChild(d); l.appendChild(c);
+    });
+  }
+  var p = $('pied'); p.textContent = '';
+  if (etat === 'enligne') {
+    rendreEnLigne();
+    p.appendChild(el('span', '', 'En ligne (exemple).'));
+    p.appendChild(bouton('secondaire', 'Revenir au début de la maquette', function () { etat = 'lire'; retrait = ''; R.forEach(function (r) { r.items.forEach(function (x) { x.aRetirer = false; }); }); rendre(); }));
+  } else if (etat === 'valide') {
+    rendreFin(n);
+    p.appendChild(el('span', '', 'Dernier geste : coller le message dans la conversation.'));
+    p.appendChild(bouton('secondaire', 'Revenir avant la validation', function () { etat = 'lire'; rendre(); }));
+  } else if (vueBilan) {
+    var k = coches().length;
+    p.appendChild(el('span', '', k ? k + ' décision' + (k > 1 ? 's' : '') + ' cochée' + (k > 1 ? 's' : '') : 'Cochez ce qui vous pose question.'));
+    p.appendChild(bouton('gros', 'Préparer ma demande', function () { demande = texteDemande(); rendreBilan(); $('demande').scrollIntoView({ block:'center' }); })).disabled = !k;
+    rendreBilan();
+  } else {
+    p.appendChild(el('span', '', n + ' changements prêts. Rubriques regardées : ' + nbVues + ' sur ' + R.length + '.'));
+    p.appendChild(bouton('gros', partiel ? 'Je valide ce qui est prêt' : 'C’est bon, je valide', function () { etat = 'valide'; vueBilan = false; rendre(); window.scrollTo(0, 0); }));
+  }
+}
+function decisions() {
+  var l = [];
+  R.forEach(function (r) { if (dispo(r)) { r.items.forEach(function (x) { x.etiq = x.retire ? 'RETIRÉ PAR VOUS' : (x.g === 'neuf' ? 'CRÉÉ' : 'MIS À JOUR'); x.rub = r.nom; l.push(x); }); } });
+  return l.concat(AUTRES);
+}
+function coches() { return decisions().filter(function (x) { return x.doute; }); }
+function texteDemande() {
+  return 'Tournée du 13/12/2026. Avant que je valide, vérifie ou complète ces points en rouvrant les pages officielles. Dis-moi ce que tu constates, corrige si besoin, et ne mets rien en ligne.\n\n'
+    + coches().map(function (x, i) { return (i + 1) + '. [' + x.rub + ', ' + x.etiq.toLowerCase() + '] « ' + x.t + ' »\n   Ta raison : ' + x.r + (x.note ? '\n   Ma question : ' + x.note : ''); }).join('\n');
+}
+function copier(zone, temoin) {
+  zone.select();
+  var ok = function () { temoin.textContent = 'Copié. Collez-le dans la conversation de la tournée.'; }, ko = function () { temoin.textContent = 'Sélectionné : faites Ctrl+C.'; };
+  if (navigator.clipboard) { navigator.clipboard.writeText(zone.value).then(ok, ko); } else { ko(); }
+}
+function blocMessage(titre, texte, id, court) {
+  var d = el('div', 'demande'); d.id = id; d.appendChild(el('p', '', titre));
+  var z = el('textarea'); z.readOnly = true; z.value = texte; z.setAttribute('aria-label', titre); if (court) { z.style.minHeight = '5rem'; } d.appendChild(z);
+  var t = el('span', 'pourquoi', ''); d.appendChild(bouton('petit', 'Copier le message', function () { copier(z, t); })); d.appendChild(document.createTextNode(' ')); d.appendChild(t);
+  return d;
+}
+function caseDecision(x, coche, changer) {
+  var c = el('div', 'dec' + (coche ? ' coche' : '')), k = el('input'); k.type = 'checkbox'; k.checked = !!coche; k.setAttribute('aria-label', x.t);
+  k.onchange = function () { changer(k.checked); };
+  var d = el('div'); d.appendChild(el('span', 'etiq ' + (x.retire ? 'sorti' : x.g), x.etiq)); d.appendChild(el('p', '', x.t + ' (' + x.rub + ')')); d.appendChild(el('p', 'pourquoi', x.r));
+  c.appendChild(k); c.appendChild(d);
+  return c;
+}
+function rendreBilan() {
+  var z = $('bilan'); z.textContent = '';
+  z.appendChild(el('p', 'pourquoi', 'Voici chaque décision et sa raison. Vous n’avez rien à vérifier : cochez seulement ce qui vous pose question.'));
+  decisions().forEach(function (x) {
+    var c = caseDecision(x, x.doute, function (v) { x.doute = v; demande = ''; rendre(); });
+    if (x.doute) { var q = el('input'); q.type = 'text'; q.placeholder = 'Votre question (si vous voulez)'; q.value = x.note || ''; q.oninput = function () { x.note = q.value; }; c.lastChild.appendChild(q); }
+    z.appendChild(c);
+  });
+  if (demande) { z.appendChild(blocMessage('Votre demande est prête.', demande, 'demande')); }
+}
+function rendreFin(n) {
+  var z = $('fin'); z.textContent = '';
+  z.appendChild(el('div', 'fin', '✓ ' + n + ' changements validés. Rien n’est encore en ligne.'));
+  var sans = []; R.forEach(function (r) { if (dispo(r)) { r.items.forEach(function (x) { if (x.retire) { sans.push('« ' + x.t + ' »'); } }); } });
+  z.appendChild(blocMessage('Pour mettre en ligne, collez ce message dans la conversation de la tournée.', '/tournee fin : j’ai validé la tournée du 13/12/2026, mets en ligne' + (partiel ? ' ce qui est prêt' : '') + '.' + (sans.length ? ' Sans : ' + sans.join(', ') + '.' : ''), 'fin-message', true));
+  z.appendChild(bouton('secondaire', 'Aperçu : l’écran une fois en ligne', function () { etat = 'enligne'; rendre(); window.scrollTo(0, 0); }));
+}
+function rendreEnLigne() {
+  var z = $('fin'); z.textContent = '';
+  var l = publies();
+  z.appendChild(el('div', 'fin', '✓ ' + l.length + ' changements sont en ligne.'));
+  var h = el('h2', 'retour', 'Revenir en arrière'); z.appendChild(h);
+  z.appendChild(el('p', 'pourquoi', 'Une erreur vue après coup ? Cochez ce qu’il faut retirer. Tout revient comme avant.'));
+  l.forEach(function (x) { x.etiq = x.g === 'neuf' ? 'CRÉÉ' : 'MIS À JOUR'; z.appendChild(caseDecision(x, x.aRetirer, function (v) { x.aRetirer = v; retrait = ''; rendre(); })); });
+  var choisis = l.filter(function (x) { return x.aRetirer; }), rang = el('p');
+  var b = bouton('petit', 'Préparer le retrait de la sélection (' + choisis.length + ')', function () { retrait = '/tournee retirer : sur la tournée du 13/12/2026, retire de l’application et du site : ' + choisis.map(function (x) { return '« ' + x.t + ' »'; }).join(', ') + '.'; rendre(); $('retrait').scrollIntoView({ block:'center' }); });
+  b.disabled = !choisis.length; rang.appendChild(b); rang.appendChild(document.createTextNode(' '));
+  rang.appendChild(bouton('petit', 'Retirer toute la tournée', function () { retrait = '/tournee retirer : retire toute la tournée du 13/12/2026 de l’application et du site, et remets tout comme avant.'; rendre(); $('retrait').scrollIntoView({ block:'center' }); }));
+  z.appendChild(rang);
+  if (retrait) { z.appendChild(blocMessage('Collez ce message dans la conversation de la tournée.', retrait, 'retrait', true)); }
+}
+$('demo').onclick = function () { partiel = !partiel; etat = 'lire'; vueBilan = false; demande = ''; ici = 0; vues = {0:true}; rendre(); };
+$('voirBilan').onclick = function () { vueBilan = !vueBilan; demande = ''; rendre(); window.scrollTo(0, 0); };
+$('avant').onclick = function () { aller(ici - 1); };
+$('apres').onclick = function () { aller(ici + 1); };
+$('envoyer').onclick = function () { $('garde').textContent = $('colle').value.trim() ? 'Gardé. Je le traite à la prochaine séance.' : 'Collez d’abord le texte.'; };
+$('theme').onclick = function () { document.body.classList.toggle('sombre'); this.textContent = document.body.classList.contains('sombre') ? 'Mode clair' : 'Mode sombre'; };
+rendre();
+</script>
+</body>
+</html>

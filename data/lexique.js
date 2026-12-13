@@ -2305,7 +2305,8 @@ var LEXIQUE_FICHES = [
     relations: [
       { ficheId: 'prime-activite', type: 'a-ne-pas-confondre' },
       { ficheId: 'rsa-ou-prime-activite', type: 'voir-aussi' },
-      { ficheId: 'france-travail', type: 'voir-aussi' }
+      { ficheId: 'france-travail', type: 'voir-aussi' },
+      { ficheId: 'prime-de-noel', type: 'voir-aussi' }
     ]
   },
   {
@@ -5569,13 +5570,15 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["aide facture électricité", "aide facture gaz", "aide chauffage", "chèque énergie papier"],
     corps: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. Il faut que le revenu fiscal de référence du foyer soit inférieur à 11 000 € par unité de consommation, d'après l'avis d'imposition d'il y a deux ans. Depuis le 15 février 2025, il ne finance plus les travaux de rénovation énergétique. Les droits sont ouverts du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante. Un centre d'assistance gratuit répond aux questions. La page officielle qui décrit ces règles date d'octobre 2025 : à relire pour l'année en cours.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-13',
       source: { nom: 'Service-public.gouv.fr, fiche « Chèque énergie » (vérifiée le 17 octobre 2025, page ancienne)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33667' },
       lignes: [
         { libelle: 'Revenu fiscal de référence', valeur: "moins de 11 000 € par unité de consommation (avis d'imposition d'il y a deux ans)", categorie: 'seuil', peutChanger: true },
         { libelle: 'Unités de consommation', valeur: '1 pour le premier déclarant, 0,5 pour le second, 0,3 pour chaque autre personne à charge', categorie: 'seuil', peutChanger: true },
         { libelle: 'Travaux de rénovation énergétique', valeur: 'plus financés depuis le 15 février 2025', categorie: 'date', peutChanger: false },
-        { libelle: 'Droits ouverts', valeur: "du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante", categorie: 'date', peutChanger: true }
+        { libelle: 'Droits ouverts', valeur: "du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante", categorie: 'date', peutChanger: true },
+        { libelle: 'Envoi des chèques 2027', valeur: 'à partir du 14 janvier 2027', categorie: 'date', peutChanger: true },
+        { libelle: 'Demande du chèque 2026', valeur: "jusqu'au 31 décembre 2026", categorie: 'date', peutChanger: true }
       ],
       phraseGenerale: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. L'aide dépend des revenus du foyer, d'après l'avis d'imposition, et les plafonds, les dates et les usages permis changent régulièrement. Un centre d'assistance gratuit répond aux questions : consultez la source officielle pour les règles de l'année en cours."
     },
@@ -6697,7 +6700,32 @@ var LEXIQUE_FICHES = [
       { ficheId: 'anonymiser', type: 'voir-aussi' },
       { ficheId: 'memoire-conversation', type: 'voir-aussi' }
     ]
-  }
+  },
+
+  // -- Ajouts de la veille 2026-12 --
+
+  {
+    id: 'prime-de-noel',
+    titre: "Prime de Noël",
+    titreDeTri: "Prime de Noël", type: 'terme',
+    univers: 'protection-sociale',
+    registres: ['langage-administratif'],
+    variantesRecherche: ["prime de fin d’année", "aide de Noël", "aide de fin d’année"],
+    corps: "La prime de Noël est une aide exceptionnelle versée en fin d’année à certaines personnes qui touchent le RSA, l’allocation de solidarité spécifique (ASS) ou l’allocation équivalent retraite (AER). Vous n’avez rien à demander : elle est versée automatiquement, une seule fois par foyer. Elle n’est pas imposable. Son montant dépend du lieu d’habitation et de la situation familiale.",
+    detailsAJour: {
+      verifieLe: '2026-12-13',
+      source: { nom: 'info.gouv.fr, « Prime de Noël 2026 : montant, date de versement et bénéficiaires »', url: 'https://www.info.gouv.fr/actualite/prime-de-noel-2026-montant-date-de-versement-et-beneficiaires' },
+      lignes: [
+        { libelle: 'Versement 2026', valeur: 'à partir du 15 décembre 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Montant pour une personne seule sans enfant (RSA)', valeur: '152,45 €', categorie: 'montant', peutChanger: true }
+      ],
+      phraseGenerale: 'La prime de Noël est une aide de fin d’année pour certaines personnes qui touchent le RSA ou une allocation de France Travail. La date et le montant sont fixés chaque année : consultez la source officielle ou la Caf.'
+    },
+    relations: [
+      { ficheId: 'rsa', type: 'voir-aussi' },
+      { ficheId: 'ass', type: 'voir-aussi' }
+    ]
+  },
 ];
 
 var LEXIQUE_COLLECTIONS = [
@@ -10729,5 +10757,11 @@ var LEXIQUE_SECOND_NIVEAU = [
     titre: 'Exemples concrets',
     fichesEntree: ['clause-d-execution-ou-critere-d-attribution'],
     corps: "Une commune fait construire une école. Avec une clause d'exécution, l'entreprise retenue doit réserver un volume d'heures de travail à des personnes éloignées de l'emploi, quelle que soit l'entreprise choisie. Avec un critère d'attribution, l'engagement social entre dans la notation : l'entreprise qui propose le plus d'heures d'insertion, ou qui travaille avec une structure d'insertion, reçoit une meilleure note, ce qui peut la faire gagner. Les deux peuvent se combiner : un minimum d'heures est exigé, et celles qui en proposent davantage sont mieux notées. Pour une personne en recherche d'emploi, cela veut dire qu'un chantier public peut ouvrir des heures d'insertion : un conseiller ou une structure d'insertion peut l'expliquer."
+  },
+  {
+    id: "second-niveau-prime-de-noel",
+    titre: "Précisions",
+    fichesEntree: ['prime-de-noel'],
+    corps: "L'organisme qui vous la verse dépend de votre allocation : la Caf ou la MSA pour le RSA, France Travail pour l'allocation de solidarité spécifique ou l'allocation équivalent retraite. Vérifiez que vos coordonnées bancaires et votre situation familiale sont à jour. Si vous pensez y avoir droit et que rien n'arrive, adressez-vous à l'organisme qui verse votre allocation."
   }
 ];

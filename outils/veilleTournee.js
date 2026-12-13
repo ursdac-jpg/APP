@@ -17,12 +17,12 @@ const DOSSIER = ['outils', 'tournees'];
 const RE_JOUR = /^\d{4}-\d{2}-\d{2}$/;
 // Ce que CHAQUE tournée doit avoir regardé (consignes 826 et 829 : rien d'oublié, toute la maintenance passe par la tournée).
 const FIXES = {
-  A: [['A.reponses', 'Réponses collées en attente, lues'], ['A.ecartes', 'Informations déjà écartées, lues'], ['A.taches', 'Liste des tâches programmées relue en entier'], ['A.dates-fixes', 'docs/VERIFICATIONS_A_DATE_FIXE.md suivi'], ['A.expire', 'Fiches et montants qui finissent bientôt']],
+  A: [['A.reponses', 'Réponses collées en attente, lues'], ['A.ecartes', 'Informations déjà écartées, lues'], ['A.taches', 'Liste des tâches programmées relue en entier'], ['A.a-venir', 'Publications et échéances des prochaines semaines repérées, chaque date programmée'], ['A.dates-fixes', 'docs/VERIFICATIONS_A_DATE_FIXE.md suivi'], ['A.expire', 'Fiches et montants qui finissent bientôt']],
   B: [['B.journal-officiel', 'Journal officiel depuis la dernière tournée'], ['B.actualites', 'Actualités officielles et ministères'], ['B.sites-bloques', 'Les sites à ouvrir à la main (fermés aux robots)'], ['B.recoupement', 'Recoupement avec ChatGPT sans compte'], ['B.doublons', 'Contrôle des doublons et « Rien à corriger »']],
   C: [['C.arnaques', 'Liste des arnaques repérées']],
   D: [['D.trimestre', 'Les chiffres clés du trimestre et la lecture du territoire'], ['D.portrait', 'Le portrait du territoire (année)'], ['D.ue', 'La France dans l\'Union européenne (année)'], ['D.metiers-recrutent', 'Les métiers qui recrutent (année)'], ['D.sante', 'Les professions de santé (année)'], ['D.annuels', 'Salaires, niveau de vie, pouvoir d\'achat, découpes et autres chiffres annuels'], ['D.textes', 'Phrases qui commentent les chiffres, à relire avec Denis']],
   E: [['E.lexique', 'Les mots du Lexique, nouveaux ou changés'], ['E.reseau', 'Ce qui circule dans le réseau']],
-  F: [['F.adresses-application', 'Les adresses de l\'application (fiches, Lexique, chiffres, modules)'], ['F.adresses-territoire', 'Le test des adresses (structures, employeurs, pages d\'offres)'], ['F.qfq-structures', 'Qui fait quoi : les structures'], ['F.qfq-employeurs', 'Qui fait quoi : les employeurs et l\'intérim'], ['F.qfq-offres', 'Qui fait quoi : les pages d\'offres'], ['F.qfq-telephones', 'Qui fait quoi : les téléphones'], ['F.qfq-attente', 'Qui fait quoi : sas et fiches mises de côté'], ['F.prospection', 'La prospection des structures'], ['F.urgences', 'Numéros d\'urgence et d\'aide'], ['F.repertoires', 'Répertoires des freins, des métiers et des niveaux d\'accès']],
+  F: [['F.adresses-application', 'Les adresses de l\'application (fiches, Lexique, chiffres, modules)'], ['F.adresses-territoire', 'Le test des adresses (structures, employeurs, pages d\'offres)'], ['F.qfq-structures', 'Qui fait quoi : les structures'], ['F.qfq-employeurs', 'Qui fait quoi : les employeurs et l\'intérim'], ['F.qfq-offres', 'Qui fait quoi : les pages d\'offres'], ['F.qfq-telephones', 'Qui fait quoi : les téléphones'], ['F.qfq-attente', 'Qui fait quoi : sas et fiches mises de côté'], ['F.prospection', 'La prospection approfondie des structures (tous les six mois)'], ['F.prospection-rapide', 'La prospection rapide : structures et entreprises apparues sur le territoire'], ['F.sites-attente', 'Les sites en attente (écran « À faire maintenant »)'], ['F.urgences', 'Numéros d\'urgence et d\'aide'], ['F.repertoires', 'Répertoires des freins, des métiers et des niveaux d\'accès']],
   G: [['G.preuves', 'Une preuve notée pour chaque proposition'], ['G.nouvelles-dates', 'Chaque parution annoncée repérée a sa tâche programmée'], ['G.ranger', 'Réponses traitées rangées'], ['G.resume', 'Lignes du bilan écrites'], ['G.enregistre', 'Aucun fichier du projet laissé non enregistré']]
 };
 // Les tâches affichées par l'outil, et les points qui les couvrent : une tâche n'est « à jour » que si tous ses points sont faits.
@@ -160,6 +160,60 @@ function marquer(racine, journal, opt) {
 
 const PASSAGES = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
+// ---------- La grande tournée (consigne 842 de Denis, 13/12/2026) : tout est fait, et rien ne passe sans trace ----------
+// Seul point qui peut rester « pas dû » : la prospection approfondie, que Denis a placée tous les six mois.
+const PAS_DU_PERMIS = ['F.prospection'];
+// Points de contrôle interne : pas de page à citer. Tous les autres demandent l'adresse de la page lue.
+const SANS_PAGE = ['A.reponses', 'A.ecartes', 'A.taches', 'A.dates-fixes', 'A.expire', 'B.doublons', 'D.textes', 'F.qfq-attente', 'F.adresses-application', 'F.adresses-territoire', 'F.prospection', 'F.sites-attente'];
+function pageRequise(point) { return point.passage !== 'G' && SANS_PAGE.indexOf(point.id) === -1 && !/^C\./.test(point.id); }
+// Les sites d'actualité officiels à lire un par un (passage B).
+const ACTUALITES = [['Service-public', 'service-public'], ['ministère du Travail', 'travail-emploi.gouv.fr'], ['ministère de la Santé', 'sante.gouv.fr'], ['ministère du Logement', 'ecologie.gouv.fr|logement.gouv.fr'], ['ministère de l\'Intérieur', 'interieur.gouv.fr'],
+  ['France Travail', 'francetravail'], ['Caf', 'caf.fr'], ['Ameli', 'ameli.fr'], ['Urssaf', 'urssaf.fr'], ['Banque de France', 'banque-france.fr'], ['Commission de régulation de l\'énergie', 'cre.fr'], ['Sénat', 'senat.fr'], ['Assemblée nationale', 'assemblee-nationale.fr']];
+function adresseNue(u) { return String(u || '').trim().replace(/#.*$/, '').replace(/\/+$/, ''); }
+function registreAdresses(racine) {
+  const m = {};
+  lireTexte(path.join(racine, 'modules', 'comprendre-le-cadre', 'liens-verifies.txt')).split(/\r?\n/).forEach(function (l) {
+    if (l.charAt(0) === '#') { return; }
+    const c = l.split('|').map(function (x) { return x.trim(); });
+    if (c.length > 1 && /^https?:\/\//.test(c[1])) { m[c[0]] = c[1]; }
+  });
+  return m;
+}
+// Les pages citées en source par les fiches publiées d'un rayon : [{ url, fiches: [ids] }].
+function sourcesRayon(racine, rayon) {
+  const base = path.join(dossierFiches(racine), rayon), registre = registreAdresses(racine), vues = {};
+  let noms = []; try { noms = fs.readdirSync(base); } catch (e) { noms = []; }
+  noms.forEach(function (n) {
+    if (!/\.md$/.test(n)) { return; }
+    const t = lireTexte(path.join(base, n)).replace(/\r\n/g, '\n'), tete = /^---\n([\s\S]*?)\n---/.exec(t);
+    if (!tete || /^statut:\s*retire/m.test(tete[1])) { return; }
+    const bloc = /^sources:[ \t]*\n((?:[ \t]+-.*\n?)+)/m.exec(tete[1] + '\n');
+    (bloc ? bloc[1].split('\n') : []).forEach(function (l) {
+      const c = /^[ \t]+-[ \t]*(.+?)[ \t]*$/.exec(l); if (!c) { return; }
+      const cle = c[1].replace(/^["']|["']$/g, ''), url = /^https?:\/\//.test(cle) ? cle : registre[cle];
+      if (!url) { return; }
+      const u = adresseNue(url); (vues[u] = vues[u] || []).push(n.replace(/\.md$/, ''));
+    });
+  });
+  return Object.keys(vues).sort().map(function (u) { return { url: u, fiches: vues[u] }; });
+}
+// Les pages notées comme lues pendant la tournée (une page notée une fois vaut pour tous les passages). Un point bloqué ne compte pas comme une lecture.
+function pagesLues(journal) {
+  const m = {};
+  ((journal && journal.controles) || []).forEach(function (c) { if (c && c.page && c.statut !== 'bloque') { m[adresseNue(c.page)] = true; } });
+  return m;
+}
+// Ce qui manque avant de pouvoir noter un point « rien » ou « propose » : les pages d'un rayon, ou les sites d'actualité.
+function manque(racine, journal, id) {
+  const lues = pagesLues(journal);
+  if (/^C\./.test(id) && id !== 'C.arnaques') { return sourcesRayon(racine, id.slice(2)).filter(function (s) { return !lues[s.url]; }).map(function (s) { return s.url; }); }
+  if (id === 'B.actualites') {
+    const adresses = Object.keys(lues).join(' ').toLowerCase();
+    return ACTUALITES.filter(function (a) { return !a[1].split('|').some(function (d) { return adresses.indexOf(d) !== -1; }); }).map(function (a) { return a[0]; });
+  }
+  return [];
+}
+
 function norme(s) { return String(s === undefined || s === null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ''); }
 function empreinte(s) { return crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 16); }
 
@@ -182,6 +236,52 @@ function niveau(avis) {
 function lireJson(chemin) { try { return JSON.parse(fs.readFileSync(chemin, 'utf8')); } catch (e) { return null; } }
 
 // Tous les journaux, du plus ancien au plus récent : pour une même proposition, le dernier avis l'emporte.
+// Les résultats que la personne lit dans « Lire et valider » (consigne 844) : une décision par entrée, en mots simples.
+const RUBRIQUES_RESULTAT = ['fiches', 'changements', 'chiffres', 'mots', 'qui'];
+const PREMIERS = ['argent', 'date limite', 'droits'];
+const CHAMPS_RESULTAT = ['rubrique', 'genre', 'titre', 'phrase', 'raison', 'avant', 'apres', 'etiquette', 'premier', 'limite', 'nouveaute'];
+// Ajoute (ou remplace, même rubrique et même titre) des résultats dans le journal. Rend { ok, ajoutes } ou { ok:false, erreur } : rien n'est changé si une entrée est à corriger.
+function ajouterResultats(journal, liste) {
+  if (!Array.isArray(liste) || !liste.length) { return { ok: false, erreur: 'Aucun résultat à noter.' }; }
+  const prets = [];
+  for (const x of liste) {
+    const r = {};
+    CHAMPS_RESULTAT.forEach(function (k) { if (x && typeof x[k] === 'string' && x[k].trim()) { r[k] = x[k].trim().slice(0, 6000); } });
+    const nom = r.titre || '(sans titre)';
+    if (RUBRIQUES_RESULTAT.indexOf(r.rubrique) === -1) { return { ok: false, erreur: nom + ' : rubrique attendue parmi ' + RUBRIQUES_RESULTAT.join(', ') + '.' }; }
+    if (['neuf', 'maj', 'sorti'].indexOf(r.genre) === -1) { return { ok: false, erreur: nom + ' : genre attendu : neuf, maj ou sorti.' }; }
+    if (!r.titre || !r.raison) { return { ok: false, erreur: nom + ' : il faut un titre et une raison.' }; }
+    if (r.genre !== 'sorti' && (!r.phrase || !r.apres)) { return { ok: false, erreur: nom + ' : il faut « phrase » (ce que cela change) et « apres » (le texte proposé).' }; }
+    if (r.premier && PREMIERS.indexOf(r.premier) === -1) { return { ok: false, erreur: nom + ' : « premier » attendu parmi ' + PREMIERS.join(', ') + '.' }; }
+    if (r.limite && !RE_JOUR.test(r.limite)) { return { ok: false, erreur: nom + ' : « limite » s\'écrit AAAA-MM-JJ.' }; }
+    if (/[\u2013\u2014]/.test(JSON.stringify(r))) { return { ok: false, erreur: nom + ' : un tiret long ou demi-long s\'est glissé dans le texte.' }; }
+    prets.push(r);
+  }
+  const anciens = Array.isArray(journal.resultats) ? journal.resultats : [], cleDe = function (r) { return r.rubrique + '|' + norme(r.titre); };
+  const nouvelles = new Set(prets.map(cleDe));
+  journal.resultats = anciens.filter(function (r) { return !nouvelles.has(cleDe(r)); }).concat(prets);
+  return { ok: true, ajoutes: prets.length };
+}
+// Après la mise en ligne vérifiée : tout ce qui attendait est en ligne, sauf les titres que la personne n'a pas voulu publier (marqués « retiré »).
+function noterEnLigne(journal, jour, sans) {
+  const non = new Set((sans || []).map(norme));
+  let en = 0, retires = 0;
+  (journal.resultats || []).forEach(function (r) {
+    if (r.genre === 'sorti' || r.enLigne || r.retire) { return; }
+    if (non.has(norme(r.titre))) { r.retire = jour; retires++; } else { r.enLigne = jour; en++; }
+  });
+  return { enLigne: en, retires: retires };
+}
+// Après un retrait vérifié en ligne (« /tournee retirer »). Sans titre : toute la tournée.
+function noterRetrait(journal, jour, titres) {
+  const qui = titres && titres.length ? new Set(titres.map(norme)) : null;
+  let n = 0;
+  (journal.resultats || []).forEach(function (r) {
+    if (r.enLigne && (!qui || qui.has(norme(r.titre)))) { delete r.enLigne; r.retire = jour; n++; }
+  });
+  return n;
+}
+
 function lireJournaux(racine) {
   const base = path.resolve(racine, DOSSIER.join('/'));
   let jours = [];
@@ -201,9 +301,9 @@ function lireJournaux(racine) {
     (j.propositions || []).concat(j.controles || []).forEach(function (x) { const u = String((x && x.page) || ''); if (/^https:\/\//.test(u) && sources.indexOf(u) === -1) { sources.push(u); } });
     const compte = j.compte || { total: points(racine, j).length, faits: 0 };
     if (!j.compte) { compte.faits = compte.total - oublis(racine, j).length; }
-    r.journaux.push({ date: jour, points: compte.faits, pointsTotal: compte.total, attente: bloques(j).length, faite: !!(j.passages && j.passages.G && j.passages.G.etat === 'fait'), nbPropositions: (j.propositions || []).length, resume: j.resume || [], sources: sources, demandes: j.demandes || [], passages: j.passages || {}, ajout: String(j.ajout || ''), perplexity: j.perplexity || [], aOuvrir: j.aOuvrir || [], controles: (j.controles || []).length });
+    r.journaux.push({ date: jour, points: compte.faits, pointsTotal: compte.total, attente: bloques(j).length, faite: !!(j.passages && j.passages.G && j.passages.G.etat === 'fait'), nbPropositions: (j.propositions || []).length, resume: j.resume || [], sources: sources, demandes: j.demandes || [], passages: j.passages || {}, ajout: String(j.ajout || ''), perplexity: j.perplexity || [], aOuvrir: j.aOuvrir || [], controles: (j.controles || []).length, resultats: j.resultats || [], bloques: bloques(j) });
   });
   return r;
 }
 
-module.exports = { points: points, oublis: oublis, notes: notes, bloques: bloques, marquer: marquer, tachesOutil: tachesOutil, tachesProgrammees: tachesProgrammees, STATUTS: STATUTS, DOSSIER: DOSSIER, PASSAGES: PASSAGES, cle: cle, niveau: niveau, norme: norme, lireJournaux: lireJournaux };
+module.exports = { ajouterResultats: ajouterResultats, noterEnLigne: noterEnLigne, noterRetrait: noterRetrait, RUBRIQUES_RESULTAT: RUBRIQUES_RESULTAT, PAS_DU_PERMIS: PAS_DU_PERMIS, ACTUALITES: ACTUALITES, pageRequise: pageRequise, sourcesRayon: sourcesRayon, pagesLues: pagesLues, manque: manque, points: points, oublis: oublis, notes: notes, bloques: bloques, marquer: marquer, tachesOutil: tachesOutil, tachesProgrammees: tachesProgrammees, STATUTS: STATUTS, DOSSIER: DOSSIER, PASSAGES: PASSAGES, cle: cle, niveau: niveau, norme: norme, lireJournaux: lireJournaux };

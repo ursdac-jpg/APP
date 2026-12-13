@@ -164,7 +164,7 @@ test('tâches : chaque tâche livrée dit quel module et quelles rubriques son r
   assert.ok(vue.filter((x) => x.genre === 'releve').every((x) => x.consigneClaude.includes(x.titre)), 'consigne présente pour chaque relevé');
   const reprise = vue.filter((x) => x.id === 'ecarts-etape2')[0];
   assert.ok(reprise.texteACopier.startsWith('Reprendre à la deuxième étape') && reprise.texteACopier.includes('MISE À JOUR DE L’APPLICATION'), 'la phrase de reprise embarque la consigne de mise à jour');
-  const manuelle = outil.agir({ op: 'ajouter', titre: 'Essai', date: '2027-03-01', quoi: 'Un chiffre' }).taches.filter((x) => x.id.startsWith('perso-'))[0];
+  const manuelle = outil.agir({ op: 'ajouter', titre: 'Essai', date: '2027-03-01', quoi: 'Un chiffre' }).taches.filter((x) => x.id.startsWith('perso-') && x.titre === 'Essai')[0];
   assert.match(manuelle.consigneClaude, /à préciser avec Denis/, 'une tâche ajoutée à la main demande de préciser le module');
   const html = fs.readFileSync(path.join(RACINE, 'outils', 'veille.html'), 'utf8');
   ['consigne', 'copier-consigne'].forEach((a) => assert.ok(html.includes("a === '" + a + "'"), 'action câblée : ' + a));
