@@ -1363,7 +1363,7 @@ function _comprendreLeCadreRenduSecondNiveau(c, futur) {
   var statut = _comprendreLeCadreStatut(c).code, attente = statut === 'discussion', abandon = statut === 'abandonne';
   var bandeau = attente
     ? '<div class="comprendre-le-cadre-disc-bandeau"><i class="bi bi-chat-dots" aria-hidden="true"></i><div><strong>Rien n’est décidé.</strong> Cette mesure est en discussion : elle peut changer ou être abandonnée. Ne faites aucune démarche sur cette seule base.</div></div>'
-    : (abandon ? '<div class="comprendre-le-cadre-disc-bandeau comprendre-le-cadre-disc-bandeau--aban"><i class="bi bi-x-circle" aria-hidden="true"></i><div><strong>Cette mesure a été abandonnée.</strong> Elle ne s’appliquera pas.</div></div>'
+    : (abandon ? '<div class="comprendre-le-cadre-disc-bandeau comprendre-le-cadre-disc-bandeau--aban"><i class="bi bi-x-circle" aria-hidden="true"></i><div><strong>Cette mesure a été arrêtée ou annulée.</strong> Elle ne s’applique pas.</div></div>'
     : (futur ? '<div class="comprendre-le-cadre-avenir-bandeau"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><strong>Cette règle n’est pas encore en vigueur.</strong> Ce texte explique ce qui est annoncé. Il peut changer quand le texte officiel paraîtra : relisez-le à ce moment-là.</div></div>' : ''));
   var detail = c.detail && c.detail.length
     ? '<div class="mt-2" data-cc-detail="1">' +

@@ -1866,7 +1866,7 @@
     },
     "nouveautes": {
       "essentiel": "Quatre parties, chacune avec son film ; rien ne disparaît d’ici, et vous pouvez signaler tout ce qui ne va pas.",
-      "duree": 76.7,
+      "duree": 84.8,
       "points": [
         {
           "t": 0.4,
@@ -1882,30 +1882,30 @@
         },
         {
           "t": 19.9,
-          "cle": "Les trois boutons",
-          "ligne": "« Tout », « Nouveau » (moins de 7 jours) et, pour les droits et les chiffres, « À venir ».",
-          "synthese": "Dans une liste, la page demande : que voulez-vous voir ? Tout montre la liste entière. Nouveau réunit ce qui est arrivé depuis moins de 7 jours. Pour les droits et les chiffres, À venir montre ce qui est déjà annoncé."
+          "cle": "Les boutons du choix",
+          "ligne": "Tout, Nouveau, À venir. Pour les droits aussi : En discussion et Abandonné.",
+          "synthese": "Dans une liste, la page demande : que voulez-vous voir ? Tout montre la liste entière. Nouveau réunit ce qui est arrivé depuis moins de 7 jours. Pour les droits et les chiffres, À venir montre ce qui est déjà annoncé. Pour les droits, En discussion montre ce qui n’est pas décidé, et Abandonné ce qui s’est arrêté."
         },
         {
-          "t": 36.4,
+          "t": 44.6,
           "cle": "Le nombre du porte-voix",
           "ligne": "Ouvrir une partie fait baisser le nombre. « Tout remettre à neuf » le redonne.",
           "synthese": "Quand vous ouvrez une partie, le nombre du porte-voix baisse. Le bouton Tout remettre à neuf vous redonne ces nombres, comme à votre première visite."
         },
         {
-          "t": 45.1,
+          "t": 53.3,
           "cle": "Rien ne disparaît",
           "ligne": "Rien ne disparaît : c’est une trace. Les filtres aident à retrouver.",
           "synthese": "Rien ne disparaît d’ici : une fiche créée ou mise à jour reste toujours dans la page. C’est une trace. Les filtres servent à retrouver ce que vous cherchez."
         },
         {
-          "t": 55.8,
+          "t": 63.9,
           "cle": "Vérifié, mais pas parfait",
           "ligne": "Vérifié et testé régulièrement, mais pas parfait : une erreur peut rester.",
           "synthese": "Ces informations sont vérifiées, mises à jour et testées régulièrement. Mais l’application n’est pas parfaite : une erreur ou une incohérence peut rester."
         },
         {
-          "t": 64.7,
+          "t": 72.7,
           "cle": "Signaler",
           "ligne": "Une erreur, une incohérence, un oubli, une idée : « Signaler une erreur ». Votre nom n’est pas demandé.",
           "synthese": "Si vous voyez une erreur, une incohérence, une information qui manque, ou si vous avez une idée, utilisez le bouton Signaler une erreur. Vous n’avez pas besoin de donner votre nom."
@@ -1914,16 +1914,16 @@
     },
     "nouveautes-appli": {
       "essentiel": "Ici, tout ce qui a été ajouté ou amélioré dans l’application, avec un bouton pour l’essayer pendant 7 jours, puis l’endroit où le retrouver.",
-      "duree": 65.6,
+      "duree": 71.3,
       "points": [
         {
           "t": 0.4,
           "cle": "Ce que contient cette partie",
           "ligne": "Ce qui a été ajouté ou amélioré dans l’application.",
-          "synthese": "Cette partie montre ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante."
+          "synthese": "Cette partie montre ce qui a été ajouté ou amélioré dans l’application : une nouvelle partie, une nouvelle fonction, une amélioration importante."
         },
         {
-          "t": 9.1,
+          "t": 9.3,
           "cle": "Les plus récentes en haut",
           "ligne": "En haut, « Nouveau ». Puis mois par mois. « Voir les suivantes » ou « Tout voir ».",
           "synthese": "Les plus récentes sont réunies en haut, sous Nouveau. Les autres sont rangées mois par mois. Quelques fiches s’affichent d’abord : les boutons Voir les suivantes et Tout voir montrent le reste."
@@ -1935,19 +1935,19 @@
           "synthese": "Chaque nouveauté est une fiche. Vous voyez la date, la carte de l’accueil où se trouve la fonction, et le titre. Le bouton Lire ouvre le texte."
         },
         {
-          "t": 29,
+          "t": 28.8,
           "cle": "Essayer tout de suite",
           "ligne": "Pendant 7 jours : « Essayer ». Ensuite, la fiche dit où retrouver la fonction.",
           "synthese": "Pendant 7 jours, un bouton Essayer vous emmène directement à la fonction, ou ouvre le réglage concerné. Ensuite, la fiche vous dit où la retrouver."
         },
         {
-          "t": 40,
+          "t": 46,
           "cle": "Retrouver ce qui manque",
           "ligne": "Filtres : pas encore vu, période, carte.",
           "synthese": "Les filtres vous aident à retrouver : ce que vous n’avez pas encore vu, une période, ou la carte où se trouve la fonction."
         },
         {
-          "t": 54.7,
+          "t": 60.4,
           "cle": "D’où viennent les idées",
           "ligne": "Une partie vient d’idées de personnes qui utilisent l’application. Merci à elles.",
           "synthese": "Une partie de ces ajouts vient d’idées et de remarques de personnes qui utilisent l’application. Elles sont lues, et celles qui aident vraiment sont reprises. Merci à elles."
@@ -1956,7 +1956,7 @@
     },
     "nouveautes-chiffres": {
       "essentiel": "Un chiffre est une photo à une date : regardez sa source et sa date ; il aide à situer un territoire, il ne dit rien de vous.",
-      "duree": 60.5,
+      "duree": 67.1,
       "points": [
         {
           "t": 0.4,
@@ -1971,40 +1971,40 @@
           "synthese": "Vous pouvez regarder les chiffres de votre département, de la région ou de la France. Un clic sur un territoire change les chiffres de toutes les fiches."
         },
         {
-          "t": 19.9,
+          "t": 19.8,
           "cle": "Les trois boutons",
           "ligne": "« Tout », « Nouveau » ou « À venir » : les prochains chiffres annoncés.",
           "synthese": "Là aussi, choisissez : Tout, Nouveau ou À venir. À venir montre les prochains chiffres déjà annoncés."
         },
         {
-          "t": 30.6,
+          "t": 30.5,
           "cle": "À quoi ils servent",
-          "ligne": "Comprendre l’évolution des prix, des salaires, du chômage, de l’emploi.",
-          "synthese": "Ils servent à comprendre comment évoluent les prix, les salaires, le chômage et l’emploi, et à mieux situer ce que vous voyez autour de vous."
+          "ligne": "Prix, salaires, chômage, emploi. « Lire la fiche en entier » explique comment lire le chiffre.",
+          "synthese": "Ils servent à comprendre comment évoluent les prix, les salaires, le chômage et l’emploi, et à mieux situer ce que vous voyez autour de vous. Dans une fiche, le bouton Lire la fiche en entier explique le chiffre : comment le lire et ce qu’il veut dire."
         },
         {
-          "t": 38.7,
+          "t": 45.2,
           "cle": "Ils ne disent rien de vous",
           "ligne": "Un chiffre décrit un territoire. Il ne dit rien de vous.",
           "synthese": "Un chiffre décrit un territoire, jamais une personne. Il ne dit rien de vous."
         },
         {
-          "t": 43.3,
+          "t": 49.9,
           "cle": "Une photo à une date",
           "ligne": "Un chiffre est une photo à une date. Vérifiez la date et la source.",
           "synthese": "Un chiffre est une photo à une date. Vérifiez la date et la source. Nous pouvons nous tromper ou en oublier : si cela vous donne une vision plus juste, allez voir d’autres sites."
         },
         {
-          "t": 53.6,
+          "t": 60.1,
           "cle": "Comparer plus loin",
-          "ligne": "Pour comparer : le module « Comprendre les chiffres ».",
-          "synthese": "Pour comparer ou approfondir, le module Comprendre les chiffres vous attend, en bas de la page."
+          "ligne": "Pour comparer : la partie « Comprendre les chiffres ».",
+          "synthese": "Pour comparer ou approfondir, la partie Comprendre les chiffres vous attend, en bas de la page."
         }
       ]
     },
     "nouveautes-corriges": {
       "essentiel": "Tous les problèmes trouvés sont publiés en toute transparence, avec ce qui a été corrigé ; merci à celles et ceux qui les signalent.",
-      "duree": 41.2,
+      "duree": 41.3,
       "points": [
         {
           "t": 0.4,
@@ -2025,13 +2025,13 @@
           "synthese": "La liste montre d’abord les plus récents. Les boutons Voir les suivants et Tout voir affichent le reste."
         },
         {
-          "t": 22.6,
+          "t": 22.8,
           "cle": "Lire une fiche",
           "ligne": "Ce qui avait été constaté ou signalé, puis ce qui a été corrigé.",
           "synthese": "Pour chaque problème, vous lisez ce qui avait été constaté ou signalé, puis ce qui a été corrigé. Une mention indique quand c’est une personne qui l’a signalé."
         },
         {
-          "t": 31.9,
+          "t": 32,
           "cle": "Merci, et comment signaler",
           "ligne": "Merci à celles et ceux qui signalent. Votre nom n’est pas demandé.",
           "synthese": "Merci aux personnes qui prennent la peine de nous signaler un problème : chaque signalement est lu. Vous n’avez pas besoin de donner votre nom."
@@ -2040,7 +2040,7 @@
     },
     "nouveautes-regles": {
       "essentiel": "Une fiche dit ce qui change, à partir de quand et pour qui, avec ses sources officielles ; ce n’est pas un avis sur votre situation, alors vérifiez toujours.",
-      "duree": 105.7,
+      "duree": 172.4,
       "points": [
         {
           "t": 0.4,
@@ -2056,48 +2056,72 @@
         },
         {
           "t": 19.8,
-          "cle": "Les trois boutons",
-          "ligne": "« Tout », « Nouveau » ou « À venir ». Dans « Tout » : les nouveautés, ce qui va changer, puis mois par mois.",
-          "synthese": "Choisissez ce que vous voulez voir : Tout, Nouveau ou À venir. Dans Tout, les nouveautés viennent d’abord, puis ce qui va changer, puis le reste mois par mois."
+          "cle": "Les boutons du choix",
+          "ligne": "Tout, Nouveau, À venir, En discussion, Abandonné. Le bouton choisi se remplit de sa couleur.",
+          "synthese": "Choisissez ce que vous voulez voir : Tout, Nouveau, À venir, En discussion ou Abandonné. Chaque bouton a son dessin et un contour de sa couleur, et il se remplit quand vous le choisissez. Dans Tout, les nouveautés viennent d’abord, puis ce qui va changer, puis ce qui est en discussion, et le reste mois par mois."
         },
         {
-          "t": 30.3,
+          "t": 36.5,
+          "cle": "En discussion",
+          "ligne": "En rose : pas encore décidé. Cela peut changer ou être abandonné.",
+          "synthese": "En discussion réunit les mesures dont il est question, mais qui ne sont pas décidées. Elles peuvent encore changer, ou être abandonnées. Elles sont en rose. La source peut aussi être un média."
+        },
+        {
+          "t": 47.5,
+          "cle": "Où suivre ces sujets",
+          "ligne": "« Où suivre ces sujets » : une liste de sites. Comparez avec un texte officiel.",
+          "synthese": "Sous ces mesures, le bouton Où suivre ces sujets ouvre une liste de sites : des textes officiels, des chaînes publiques, des associations, des journaux. Certains défendent des idées ou ont de la publicité : comparez avec un texte officiel."
+        },
+        {
+          "t": 61.6,
+          "cle": "Abandonné",
+          "ligne": "En gris : ce qui s’est arrêté. La fiche reste, avec sa date.",
+          "synthese": "Abandonné réunit les aides et les mesures arrêtées. Rien n’est effacé : la fiche reste, en gris. Vous voyez depuis quand cela s’est arrêté, et ce qui existe aujourd’hui quand il y a un remplacement."
+        },
+        {
+          "t": 76.7,
           "cle": "Comprendre les cartes",
-          "ligne": "Bleu foncé : déjà appliqué. Orange : plus tard. Turquoise : sortie du texte. Bord vert : nouveau ; orange : à venir.",
-          "synthese": "Le bouton Comprendre les cartes explique les couleurs. Bleu foncé : la règle s’applique déjà. Orange : ce sera pour plus tard. Turquoise : la sortie du texte. Et sur le bord des cartes, vert pour le nouveau, orange pour ce qui arrive."
+          "ligne": "Bleu foncé : déjà appliqué. Orange : plus tard. Turquoise : sortie du texte. Rose : en discussion. Gris : abandonné.",
+          "synthese": "Le bouton Comprendre les cartes explique les couleurs. Bleu foncé : la règle s’applique déjà. Orange : ce sera pour plus tard. Turquoise : la sortie du texte. Rose : pas encore décidé. Gris : abandonné. Et sur le bord des cartes : vert pour le nouveau, orange pour ce qui arrive, rose, gris, et bleu pour les autres."
         },
         {
-          "t": 49,
+          "t": 104.9,
           "cle": "Une carte ouverte",
           "ligne": "Carte ouverte : les dates en entier, la nature du texte et la source.",
           "synthese": "Ouvrez une carte : les dates sont écrites en entier, avec la nature du texte et sa source."
         },
         {
-          "t": 60.2,
+          "t": 116.6,
+          "cle": "Des explications en plus",
+          "ligne": "Sous un changement : une explication complète, ou la fiche sur le sujet.",
+          "synthese": "Sous un changement, un bouton ouvre soit une explication complète, avec qui est concerné et que faire, soit la fiche sur le sujet."
+        },
+        {
+          "t": 126.8,
           "cle": "Lire une fiche",
           "ligne": "Ce qui change, à partir de quand, pour qui. « Lire la fiche en entier » ouvre le détail.",
           "synthese": "Chaque fiche dit ce qui change, à partir de quand et pour qui. Le bouton Lire la fiche en entier ouvre le détail."
         },
         {
-          "t": 67.4,
+          "t": 134.1,
           "cle": "Les sources",
           "ligne": "En bas de la fiche : les sources, avec un bouton pour ouvrir la page.",
           "synthese": "Plus bas, les sources renvoient au texte d’origine. Un bouton ouvre la page officielle."
         },
         {
-          "t": 72.7,
+          "t": 139.4,
           "cle": "Retrouver une fiche",
           "ligne": "Les étiquettes servent de filtres. Vous pouvez aussi chercher un mot.",
           "synthese": "Les petites étiquettes d’une fiche, la date, le cadre, le type, servent de filtres. Vous pouvez aussi chercher un mot."
         },
         {
-          "t": 82.6,
+          "t": 149.3,
           "cle": "Pas un avis sur votre situation",
           "ligne": "Une information générale, pas un avis sur votre cas. Une personne qui vous accompagne peut vous aider.",
           "synthese": "Une fiche n’est pas un avis sur votre situation : c’est une information générale. Pour votre cas précis, une personne qui vous accompagne peut vous aider à la vérifier."
         },
         {
-          "t": 92.4,
+          "t": 159.1,
           "cle": "Vérifiez",
           "ligne": "Nous pouvons nous tromper ou en oublier. Ouvrez les sources, allez voir ailleurs.",
           "synthese": "Nous essayons de réunir le plus d’informations possible, mais nous pouvons nous tromper ou en oublier. Ouvrez les sources, et si cela vous donne une vision plus juste, allez voir d’autres sites. Il y en a toujours."

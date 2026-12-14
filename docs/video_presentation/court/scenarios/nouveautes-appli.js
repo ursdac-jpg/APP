@@ -5,7 +5,7 @@ module.exports = {
   cleApp: 'nouveautes-appli',
   essentiel: 'Ici, tout ce qui a été ajouté ou amélioré dans l’application, avec un bouton pour l’essayer pendant 7 jours, puis l’endroit où le retrouver.',
   blocs: [
-    { id: 'b1', cle: 'Ce que contient cette partie', voix: 'Cette partie montre ce qui a été ajouté ou amélioré dans l’application : un nouveau module, une nouvelle fonction, une amélioration importante.', sous_titre: 'Ce qui a été ajouté ou amélioré dans l’application.' },
+    { id: 'b1', cle: 'Ce que contient cette partie', voix: 'Cette partie montre ce qui a été ajouté ou amélioré dans l’application : une nouvelle partie, une nouvelle fonction, une amélioration importante.', sous_titre: 'Ce qui a été ajouté ou amélioré dans l’application.' },
     { id: 'b1b', cle: 'Les plus récentes en haut', voix: 'Les plus récentes sont réunies en haut, sous Nouveau. Les autres sont rangées mois par mois. Quelques fiches s’affichent d’abord : les boutons Voir les suivantes et Tout voir montrent le reste.', sous_titre: 'En haut, « Nouveau ». Puis mois par mois. « Voir les suivantes » ou « Tout voir ».' },
     { id: 'b2', cle: 'Ouvrir une fiche', voix: 'Chaque nouveauté est une fiche. Vous voyez la date, la carte de l’accueil où se trouve la fonction, et le titre. Le bouton Lire ouvre le texte.', sous_titre: 'Une fiche : date, carte de l’accueil, titre. « Lire » ouvre le texte.' },
     { id: 'b3', cle: 'Essayer tout de suite', voix: 'Pendant 7 jours, un bouton Essayer vous emmène directement à la fonction, ou ouvre le réglage concerné. Ensuite, la fiche vous dit où la retrouver.', sous_titre: 'Pendant 7 jours : « Essayer ». Ensuite, la fiche dit où retrouver la fonction.' },
@@ -30,22 +30,25 @@ module.exports = {
     await o.survol(p.locator('#nvToutVoirAppli'), 700); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('b2');
-    // la fiche du son attend derrière « Voir les 10 autres nouveautés » : la zone est dépliée d'abord
+    // une nouveauté récente qui a son bouton « Essayer » : les autres sont dépliées d'abord
     await amener(o, '[data-nv-voir-autres]', 420);
     await o.cliquer(p.locator('[data-nv-voir-autres]').first(), 700); await dormir(0.8);
-    // la nouveauté du son : sa fiche s'ouvre sous le curseur ; son bouton « Essayer » ouvre « Mes réglages »
-    const son = p.locator('.nv-fiche-appli:has([data-nv-bouton="btnPreferencesAffichage"])').first();
-    await amener(o, '.nv-fiche-appli:has([data-nv-bouton="btnPreferencesAffichage"])', 330);
-    await o.survol(son, 800); await dormir(0.4);
-    await o.cliquer(son.locator('summary'), 700); await dormir(1.2);
+    const voulue = p.locator('.nv-fiche-appli:has([data-nv-route="comprendre-le-cadre"])');
+    const essai = (await voulue.count()) ? voulue.first() : p.locator('.nv-fiche-appli:has([data-nv-route])').first();
+    await essai.evaluate(e => { e.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -330); }); await dormir(0.5);
+    await o.survol(essai, 800); await dormir(0.4);
+    await o.cliquer(essai.locator('summary'), 700); await dormir(1.2);
     await o.finDeVoix(0.3);
     await o.bloc('b3');
-    await o.survol(son.locator('[data-nv-bouton]'), 800); await dormir(0.4);
-    await o.cliquer(son.locator('[data-nv-bouton]'), 800); await dormir(2.2);
-    await p.keyboard.press('Escape'); await dormir(0.8);
-    // une fiche plus ancienne : elle dit où retrouver la fonction
-    await amener(o, '.nv-fiche-appli:has(.nv-ou)', 260);
-    await o.cliquer(p.locator('.nv-fiche-appli:has(.nv-ou) summary').first(), 700); await dormir(1.2);
+    await o.survol(essai.locator('[data-nv-route]'), 800); await dormir(0.4);
+    await o.cliquer(essai.locator('[data-nv-route]'), 800); await dormir(2.4);
+    // retour à la page Nouveautés par le porte-voix, puis une fiche plus ancienne : elle dit où retrouver la fonction
+    await p.evaluate(() => window.scrollTo(0, 0)); await dormir(0.3);
+    await o.cliquer(p.locator('#btnNouveautes'), 800); await dormir(0.8);
+    await o.cliquer(p.locator('[data-nv-entree="appli"]'), 700); await dormir(1.0);
+    const ancienne = p.locator('.nv-fiche-appli:has(.nv-ou):visible').first();
+    await ancienne.evaluate(e => { e.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -260); }); await dormir(0.5);
+    await o.cliquer(ancienne.locator('summary'), 700); await dormir(1.2);
     await o.finDeVoix(0.3);
     await o.bloc('b4');
     await p.evaluate(() => window.scrollTo(0, 0)); await dormir(0.5);

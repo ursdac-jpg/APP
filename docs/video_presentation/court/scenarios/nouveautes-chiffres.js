@@ -9,10 +9,10 @@ module.exports = {
     { id: 'b1', cle: 'D’où viennent les chiffres', voix: 'Ces chiffres viennent d’organismes publics : les statistiques de l’Insee, celles de France Travail, la Banque de France. Chaque fiche nomme sa source et donne un bouton pour l’ouvrir.', sous_titre: 'D’organismes publics : Insee, France Travail, Banque de France. Chaque fiche nomme sa source.' },
     { id: 'b2', cle: 'Choisir son territoire', voix: 'Vous pouvez regarder les chiffres de votre département, de la région ou de la France. Un clic sur un territoire change les chiffres de toutes les fiches.', sous_titre: 'Votre département, la région ou la France : un clic change toutes les fiches.' },
     { id: 'b2b', cle: 'Les trois boutons', voix: 'Là aussi, choisissez : Tout, Nouveau ou À venir. À venir montre les prochains chiffres déjà annoncés.', sous_titre: '« Tout », « Nouveau » ou « À venir » : les prochains chiffres annoncés.' },
-    { id: 'b3', cle: 'À quoi ils servent', voix: 'Ils servent à comprendre comment évoluent les prix, les salaires, le chômage et l’emploi, et à mieux situer ce que vous voyez autour de vous.', sous_titre: 'Comprendre l’évolution des prix, des salaires, du chômage, de l’emploi.' },
+    { id: 'b3', cle: 'À quoi ils servent', voix: 'Ils servent à comprendre comment évoluent les prix, les salaires, le chômage et l’emploi, et à mieux situer ce que vous voyez autour de vous. Dans une fiche, le bouton Lire la fiche en entier explique le chiffre : comment le lire et ce qu’il veut dire.', sous_titre: 'Prix, salaires, chômage, emploi. « Lire la fiche en entier » explique comment lire le chiffre.' },
     { id: 'b4', cle: 'Ils ne disent rien de vous', voix: 'Un chiffre décrit un territoire, jamais une personne. Il ne dit rien de vous.', sous_titre: 'Un chiffre décrit un territoire. Il ne dit rien de vous.' },
     { id: 'b5', cle: 'Une photo à une date', voix: 'Un chiffre est une photo à une date. Vérifiez la date et la source. Nous pouvons nous tromper ou en oublier : si cela vous donne une vision plus juste, allez voir d’autres sites.', sous_titre: 'Un chiffre est une photo à une date. Vérifiez la date et la source.' },
-    { id: 'b6', cle: 'Comparer plus loin', voix: 'Pour comparer ou approfondir, le module Comprendre les chiffres vous attend, en bas de la page.', sous_titre: 'Pour comparer : le module « Comprendre les chiffres ».' }
+    { id: 'b6', cle: 'Comparer plus loin', voix: 'Pour comparer ou approfondir, la partie Comprendre les chiffres vous attend, en bas de la page.', sous_titre: 'Pour comparer : la partie « Comprendre les chiffres ».' }
   ],
   async jouer(o) {
     const p = o.p;
@@ -42,7 +42,11 @@ module.exports = {
     await o.finDeVoix(0.3);
     await o.bloc('b3');
     await p.evaluate(() => window.scrollTo(0, 0)); await dormir(0.4);
-    await o.survol(p.locator('.nv-mois').first(), 800); await dormir(1.0);
+    await o.survol(p.locator('.nv-mois').first(), 800); await dormir(3.0);
+    await amener(o, '#nvReglesCorps details:has(.nv-chf-terr)', 200);
+    if (!(await premiere.evaluate(d => d.open))) { await o.cliquer(premiere.locator('summary'), 800); await dormir(0.6); }
+    await o.cliquer(premiere.locator('[data-nv-chf-lire]:visible').first(), 800); await dormir(1.0);
+    await o.defiler(await p.evaluate(() => window.scrollY + 260), 2000); await dormir(1.0);
     await o.finDeVoix(0.3);
     await o.bloc('b4');
     await dormir(1.2);
