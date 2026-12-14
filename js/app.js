@@ -35018,7 +35018,7 @@ function brancherEvenementsResultats() {
 // pas touchee dans cette tache.
 var ASSISTANTS_IA = [
   { id: 'claude', nom: 'Claude', url: 'https://claude.ai/' },
-  { id: 'chatgpt', nom: 'ChatGPT', url: 'https://chat.openai.com/' },
+  { id: 'chatgpt', nom: 'ChatGPT', url: 'https://chatgpt.com/' },
   { id: 'gemini', nom: 'Gemini', url: 'https://gemini.google.com/' },
   { id: 'perplexity', nom: 'Perplexity', url: 'https://www.perplexity.ai/' },
   { id: 'mistral', nom: 'Mistral', url: 'https://chat.mistral.ai/' },

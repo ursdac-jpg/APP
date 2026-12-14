@@ -153,14 +153,14 @@ function creerControleSas(racine, depot, options) {
 
   // Codes INSEE des communes (fichiers communes-24.txt, communes-87.txt...) : pour interroger l'annuaire officiel. Vide si les fichiers manquent : le contrôle se passe alors de l'annuaire.
   function codesCommunes() {
-    try { return territoire.contexteDepuis(racine, String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 10)).communesCodes || {}; } catch (e) { return {}; }
+    try { return territoire.contexteDepuis(racine, String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 10)).communesCodes || {}; } catch (e) { return {}; }
   }
 
   async function controlerCartes(cartes, esp, fichier) {
     // Structures seulement (l'annuaire officiel de l'administration ne connaît pas les employeurs) : un numéro non retrouvé sur les pages est cherché dans l'annuaire de la commune.
     const codes = fichier === 'lieux' ? codesCommunes() : {}, cacheAnnuaire = new Map();
     const cachePlus = new Map();
-    const cache = new Map(), date = String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 16).replace('T', ' ');
+    const cache = new Map(), date = String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 16).replace('T', ' ');
     let suivant = 0;
     async function travailleur() {
       while (suivant < cartes.length) {
@@ -242,7 +242,7 @@ function creerControleSas(racine, depot, options) {
     lignes = lignes.slice(0, genre === 'registre' ? MAX_CARTES_REGISTRE : MAX_CARTES);
     if (!lignes.length) { return { ok: false, erreur: 'Aucune carte ne correspond.' }; }
     const cartes = lignes.map(function (l) { return tachesDeCarte(l, fichier); }), esp = espace(genre, fichier);
-    travail = { enCours: true, cle: cleDe(genre, fichier), fait: 0, total: cartes.length, debut: new Date().toISOString().slice(0, 16).replace('T', ' '), erreur: '' };
+    travail = { enCours: true, cle: cleDe(genre, fichier), fait: 0, total: cartes.length, debut: controle.heureDuPoste().slice(0, 16).replace('T', ' '), erreur: '' };
     controlerCartes(cartes, esp, fichier).then(function () { travail.enCours = false; ecrireFichier(esp); suiteMensuelle(); }, function (e) { travail.enCours = false; travail.erreur = 'Le contrôle s\'est arrêté : ' + (e && e.message); ecrireFichier(esp); mensuel.enCours = false; mensuel.erreur = travail.erreur; });
     return { ok: true, total: cartes.length };
   }
@@ -257,7 +257,7 @@ function creerControleSas(racine, depot, options) {
   }
   function demarrerMensuel() {
     if (travail.enCours) { return { ok: false, erreur: 'Un contrôle est déjà en cours : attendez sa fin.' }; }
-    mensuel = { enCours: true, suite: ORDRE_MENSUEL.slice(1), erreur: '', debut: String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 16).replace('T', ' ') };
+    mensuel = { enCours: true, suite: ORDRE_MENSUEL.slice(1), erreur: '', debut: String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 16).replace('T', ' ') };
     const r = demarrer({ genre: 'registre', fichier: ORDRE_MENSUEL[0], tout: true });
     if (!r.ok) { mensuel.enCours = false; return r; }
     return { ok: true, registres: ORDRE_MENSUEL.length };
@@ -271,7 +271,7 @@ function creerControleSas(racine, depot, options) {
       if (ids.length) { etapes.push({ fichier: fichier, ids: ids }); }
     });
     if (!etapes.length) { return { ok: false, erreur: 'Aucune fiche n’est mise de côté : rien à retester.' }; }
-    mensuel = { enCours: true, suite: etapes.slice(1), erreur: '', debut: String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 16).replace('T', ' ') };
+    mensuel = { enCours: true, suite: etapes.slice(1), erreur: '', debut: String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 16).replace('T', ' ') };
     const r = demarrer({ genre: 'registre', fichier: etapes[0].fichier, ids: etapes[0].ids });
     if (!r.ok) { mensuel.enCours = false; return r; }
     return { ok: true, fiches: etapes.reduce(function (n, e) { return n + e.ids.length; }, 0) };
@@ -287,7 +287,7 @@ function creerControleSas(racine, depot, options) {
   function ecrireGardees(g) {
     try { fs.mkdirSync(path.dirname(cheminGardees), { recursive: true }); const tmp = cheminGardees + '.tmp'; fs.writeFileSync(tmp, JSON.stringify({ version: 1, gardees: g }), 'utf8'); fs.renameSync(tmp, cheminGardees); return true; } catch (e) { return false; }
   }
-  function jourDuPoste() { return String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 10); }
+  function jourDuPoste() { return String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 10); }
   function garderTelleQuelle(donnees) {
     const d = donnees || {}, fichier = String(d.fichier || ''), id = String(d.id || '');
     if (ORDRE_MENSUEL.indexOf(fichier) === -1 || !RE_ID.test(id)) { return { ok: false, erreur: 'Cette fiche n’est pas dans le test du mois.' }; }
@@ -409,7 +409,7 @@ function creerControleSas(racine, depot, options) {
     return ecrireGardees(g) ? { ok: true } : { ok: false, erreur: 'Le choix n’a pas pu être gardé sur ce poste.' };
   }
   function bilanMensuel() {
-    const maintenant = String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 10);
+    const maintenant = String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 10);
     const gardees = lireGardees();
     const registres = ORDRE_MENSUEL.map(function (fichier) {
       const liste = depot.listerTerritoire(fichier), res = avecNumerosVerifies(fichier, espace('registre', fichier).resultats);
@@ -451,7 +451,10 @@ function creerControleSas(racine, depot, options) {
           r.problemes.push({ id: id, nom: x.nom || id, motif: x.motif, url: (x.site && x.site.url) || '', finale: (x.site && x.site.finale) || '', etat: 'supprimee', urlActuelle: '' });
         });
       }
-      if (r.controlees < r.cartes) { r.derniere = ''; }
+      // Une fiche ajoutée depuis le dernier test n'efface pas la date du test (14/12/2026 : une seule fiche nouvelle affichait « jamais fait », en retard).
+      // Au-delà d'une fiche sur dix sans résultat, le registre n'a pas vraiment été testé.
+      r.nouvelles = r.cartes - r.controlees;
+      if (r.nouvelles * 10 > r.cartes) { r.derniere = ''; }
       return r;
     });
     const datees = registres.map(function (r) { return r.derniere; });

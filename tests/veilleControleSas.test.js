@@ -75,6 +75,12 @@ test('lireEtClasser : répond (avec la page), mène ailleurs, refuse les robots,
   assert.strictEqual(delai.etat, 'sans-reponse');
 });
 
+test('lireEtClasser : un nom de domaine à vendre répond mais le site n\'existe plus', async () => {
+  const o = { fetch: reseau({ 'https://vide.fr/': page('<title>Parked Domain name on Hostinger DNS system</title>'), 'https://bon.fr/': page('<title>Domaine de la Vigne : vente à la propriété</title>') }), resoudre: PUBLIC };
+  const r = await C.lireEtClasser('https://vide.fr/', o); assert.strictEqual(r.etat, 'absente'); assert.match(r.detail, /n.existe plus/);
+  assert.strictEqual((await C.lireEtClasser('https://bon.fr/', o)).etat, 'repond', 'un domaine viticole n\'est pas un domaine à vendre');
+});
+
 test('lireEtClasser : un site muet sans « www. » mais qui répond avec « www. » est signalé « mène ailleurs » vers l\'adresse avec « www. » (jamais vers un autre site)', async () => {
   const muet = Object.assign(new Error('refusé'), { cause: { code: 'ECONNREFUSED' } });
   const f = reseau({ 'https://cfa.fr/': muet, 'https://www.cfa.fr/': page('<title>CFA</title>'), 'https://seul.fr/': muet, 'https://www.seul.fr/': muet, 'https://fuite.fr/': muet, 'https://www.fuite.fr/': new Response('', { status: 301, headers: { location: 'https://autre.com/' } }), 'https://autre.com/': page('<title>Autre</title>') });
@@ -325,6 +331,13 @@ test('test du mois : les trois registres l\'un après l\'autre, un bilan par reg
     // une carte ajoutée depuis le dernier test n'a pas de résultat : le registre n'est pas « à jour »
     tables.lieux.push(fiche('l-neuf', 'Neuf', 'site', 'https://bon.test/'));
     assert.strictEqual(c.bilanMensuel().registres[0].derniere, ''); assert.strictEqual(c.bilanMensuel().derniere, '');
+    // mais une seule fiche nouvelle parmi beaucoup n'efface pas la date du test : elle est comptée à part
+    for (let i = 0; i < 20; i++) { tables.lieux.push(fiche('l-plus-' + i, 'Plus', 'site', 'https://bon.test/')); }
+    assert.strictEqual(c.demarrerMensuel().ok, true); await c.attendre();
+    tables.lieux.push(fiche('l-apres', 'Apres', 'site', 'https://bon.test/'));
+    const apres = c.bilanMensuel();
+    assert.strictEqual(apres.registres[0].nouvelles, 1);
+    assert.notStrictEqual(apres.registres[0].derniere, ''); assert.notStrictEqual(apres.jours, null);
   } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
 });
 

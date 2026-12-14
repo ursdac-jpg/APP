@@ -223,6 +223,8 @@ function adresseAvecWww(url) {
   try { const u = new URL(url); if (u.protocol !== 'https:' || /^www\./i.test(u.hostname)) { return ''; } u.hostname = 'www.' + u.hostname; return u.href; } catch (e) { return ''; }
 }
 
+const RE_DOMAINE_PARQUE = /parked domain|domain( name)? (is )?(for sale|parked)|buy this domain|(nom de )?domaine (est )?(à vendre|en vente|parqué)/i;
+
 // Une adresse -> { etat, detail, finale, page } où page = analyserHtml(...) quand la page répond. États : repond | ailleurs | refuse | absente | sans-reponse.
 async function lireEtClasser(url, opt) {
   let lue;
@@ -245,6 +247,11 @@ async function lireEtClasser(url, opt) {
   if (lue.etat) { return { etat: lue.etat, detail: lue.detail, finale: lue.finale }; }
   const c = classer(url, { statut: lue.statut, finale: lue.finale }, null);
   const sortie = { etat: c.etat, detail: c.etat === 'repond' ? 'Le site répond sur sa propre adresse.' : c.detail, finale: c.finale || lue.finale };
+  // Un nom de domaine à vendre répond, mais le site n'existe plus (14/12/2026 : annoncé « de nouveau là » par le test).
+  const titre = (/<title[^>]*>([^<]*)<\/title>/i.exec(lue.html || '') || [])[1] || '';
+  if (c.etat === 'repond' && RE_DOMAINE_PARQUE.test(titre)) {
+    return { etat: 'absente', detail: 'Le site n’existe plus : son nom de domaine est à vendre ou vide.', finale: sortie.finale };
+  }
   if (c.etat === 'repond' && lue.html) {
     sortie.page = analyserHtml(lue.html);
     // Beaucoup de sites mettent leur numéro sur une page « Contact » : on la lit aussi (même site, 2 pages au plus, mêmes garde-fous), sans changer l'état de l'adresse.
@@ -302,5 +309,8 @@ function preuvesDePage(page, carte) {
   };
 }
 
-module.exports = { controler: controler, classer: classer, hote: hote, MAX_ADRESSES: MAX_ADRESSES, lirePage: lirePage, lireEtClasser: lireEtClasser, liensContact: liensContact, liensComplementaires: liensComplementaires, lireUnePageDePlus: lireUnePageDePlus, liensRecrutement: liensRecrutement, analyserHtml: analyserHtml, preuvesDePage: preuvesDePage, numeroNational: numeroNational, ipPrivee: ipPrivee, normaliser: normaliser, decoderEntites: decoderEntites, TAILLE_MAX_LECTURE: TAILLE_MAX_LECTURE };
+// L'heure du poste (pas l'heure universelle) : « à 12 h 27 » s'affichait pour un test fait à 13 h 27 (14/12/2026).
+function heureDuPoste(d) { const x = d || new Date(); return new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString(); }
+
+module.exports = { heureDuPoste: heureDuPoste, controler: controler, classer: classer, hote: hote, MAX_ADRESSES: MAX_ADRESSES, lirePage: lirePage, lireEtClasser: lireEtClasser, liensContact: liensContact, liensComplementaires: liensComplementaires, lireUnePageDePlus: lireUnePageDePlus, liensRecrutement: liensRecrutement, analyserHtml: analyserHtml, preuvesDePage: preuvesDePage, numeroNational: numeroNational, ipPrivee: ipPrivee, normaliser: normaliser, decoderEntites: decoderEntites, TAILLE_MAX_LECTURE: TAILLE_MAX_LECTURE };
 

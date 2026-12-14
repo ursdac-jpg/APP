@@ -7,3 +7,5 @@ employeurs | bergerac-tp | securite | 2026-12-13 | 2026-12-13
 employeurs | cvga-gour-arche | panne | 2026-12-13 | 2026-12-13
 employeurs | centre-hospitalier-saint-yrieix | securite | 2026-12-13 | 2026-12-13
 lieux | club-dordogne-entrepreneurs-24 | securite | 2026-12-13 | 2026-12-13
+lieux | asso-france-terre-d-asile-24 | autre | 2026-12-14 | 2026-12-14
+lieux | france-terre-d-asile-bergerac-24 | autre | 2026-12-14 | 2026-12-14

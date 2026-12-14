@@ -5902,7 +5902,7 @@
     if (_majTest.onglet === 'retirees') { h += majTestOngletRetirees(); }
     else {
       h += '<div class="sous-tache">' + (r.derniere ? 'Dernier test complet : le ' + echap(dateFr(r.derniere.slice(0, 10))) + (r.jours > 0 ? ' (il y a ' + r.jours + ' jour' + (r.jours > 1 ? 's' : '') + ')' : ' (aujourd\'hui)') : 'Aucun test complet encore : les trois registres ne sont pas tous contrôlés.')
-        + (r.aFaire ? ' <span class="etat-tache du">À refaire</span>' : '') + '<br>Ouvre chaque site de vos structures, employeurs et pages d\'offres, et dit lesquels ne répondent plus. Une quinzaine de minutes. Rien n\'est modifié.</div>';
+        + (r.aFaire ? ' <span class="etat-tache du">À refaire</span>' : '') + majTestNouvelles(r) + '<br>Ouvre chaque site de vos structures, employeurs et pages d\'offres, et dit lesquels ne répondent plus. Une quinzaine de minutes. Rien n\'est modifié.</div>';
       if (r.erreur) { h += '<div class="note warn" style="margin-top:.4rem"><span>&#9888;&#65039;</span><span>' + echap(r.erreur) + '</span></div>'; }
       h += '<div class="btn-rangee" style="margin-top:.5rem"><button class="btn primaire" type="button" data-maj-test="lancer">' + (r.derniere ? 'Refaire le test' : 'Lancer le test') + '</button></div>';
       if (r.registres.some(function (x) { return x.controlees > 0; })) { h += majTestCorps(r); }
@@ -5911,6 +5911,11 @@
     }
     zone.innerHTML = h + '</div></div>';
     if (_majTest.occupe) { Array.prototype.forEach.call(zone.querySelectorAll('button, select, input'), function (b) { b.disabled = true; }); }
+  }
+  // Les fiches ajoutées depuis le dernier test : elles n'ont pas encore été ouvertes.
+  function majTestNouvelles(r) {
+    var n = (r.registres || []).reduce(function (t, x) { return t + (x.nouvelles > 0 ? x.nouvelles : 0); }, 0);
+    return r.derniere && n ? '<br>' + n + ' fiche' + (n > 1 ? 's ajoutées depuis : elles seront testées' : ' ajoutée depuis : elle sera testée') + ' au prochain test.' : '';
   }
   function majTestRendre() {
     var zone = $('majTestAdresses'); if (!zone) { return; }
@@ -6176,7 +6181,7 @@
      « Corriger » ouvre la fenêtre des adresses des fiches (Cadre) ou note l'adresse pour Claude (Lexique, chiffres, modules). */
   var _adr = { apercu: null, selection: {}, etat: null, filtre: 'tous', minuteur: null, ouvertes: {}, saisie: {} };
   var ADR_ETATS = { absente: ['Absente', 'pv-alert'], ailleurs: ['Mène ailleurs', 'pv-warn'], 'sans-reponse': ['Sans réponse', 'pv-warn'], refuse: ['Refusée aux robots', 'pv-jamais'] };
-  var ADR_FAMILLES = { cadre: 'Comprendre le cadre', lexique: 'Lexique', chiffres: 'Chiffres et répertoires', modules: 'Liens des modules' };
+  var ADR_FAMILLES = { cadre: 'Comprendre le cadre', lexique: 'Lexique', chiffres: 'Chiffres et répertoires', modules: 'Liens des modules', textes: 'Textes affichés', autres: 'Autres liens' };
   var ADR_REGISTRES = { employeurs: 'Employeurs', lieux: 'Structures', offres: 'Pages d\'offres' };
   function adrDateFr(d) { var m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(String(d || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] + (m[4] ? ' à ' + m[4] + ' h ' + m[5] : '') : ''; }
   function adrPluriel(n, un, plusieurs) { return n + ' ' + (n > 1 ? plusieurs : un); }

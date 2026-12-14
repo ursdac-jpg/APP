@@ -428,3 +428,17 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 - **Cause** : `_nvBrancherRegles` relisait les six derniers mois à chaque visite, mais ne relisait les mois anciens qu’à la première.
 - **Correction** : une fois tous les mois lus, ils sont tous redemandés (`modules/nouveautes/index.js`), avec un test.
 - **Leçon** : tester un écran à sa seconde visite, pas seulement à la première. Une cause annoncée doit avoir été reproduite : la première réponse (« mis en ligne seulement ce soir ») était une supposition.
+
+## Outil de veille : test des adresses « en retard » et liens jamais ouverts (14/12/2026)
+
+- **Symptôme** : « Le test des adresses : aucune date de passage notée » alors qu’il avait été fait la veille ; la liste « Où suivre ce qui se discute » n’était contrôlée par aucun des deux tests.
+- **Cause** : une fiche sans résultat effaçait la date de tout le registre ; le contrôle des adresses de l’application lisait une liste de fichiers écrite à la main.
+- **Correction** : la date reste tant que neuf fiches sur dix ont un résultat (les nouvelles sont comptées à part) ; un filet cherche les liens dans tous les fichiers de l’application.
+- **Leçon** : un contrôle « de tout » ne doit pas reposer sur une liste à tenir à la main.
+
+## Outil de veille : un nom de domaine à vendre compté comme un site qui répond (14/12/2026)
+
+- **Symptôme** : une fiche mise de côté annoncée « Le site répond de nouveau », alors que la page était un nom de domaine à vendre.
+- **Cause** : le test ne regardait que la réponse du serveur.
+- **Correction** : un titre de page « domaine à vendre ou parqué » vaut « le site n’existe plus ».
+- **Encore à faire** : une page qui renvoie vers l’accueil du même site n’est pas signalée (vu sur deux pages d’offres).

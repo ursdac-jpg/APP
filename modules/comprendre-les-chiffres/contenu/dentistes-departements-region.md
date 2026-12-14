@@ -3,7 +3,7 @@ periode: 2025
 verifie_le: 2026-09
 sources:
   - "insee-densite-dentistes | INSEE, série TCRED, densité des chirurgiens-dentistes pour 100 000 habitants | https://www.insee.fr/fr/statistiques/serie/010761463 | 2026-09-12"
-  - "creuse-desert-dentaire | France Bleu, La Creuse a deux fois moins de dentistes que la moyenne nationale | https://www.francebleu.fr/infos/sante-sciences/la-creuse-a-deux-fois-moins-de-dentistes-que-la-moyenne-nationale-2296483 | 2026-09-12"
+  - "creuse-desert-dentaire | France Bleu, La Creuse a deux fois moins de dentistes que la moyenne nationale | https://www.ici.fr/infos/sante-sciences/la-creuse-a-deux-fois-moins-de-dentistes-que-la-moyenne-nationale-2296483 | 2026-09-12"
   - "normandie-sans-faculte-dentaire | L'Information Dentaire, Normandie : la région, sans faculté dentaire, désertée, tente d'attirer les futurs praticiens | https://www.information-dentaire.fr/actualites/normandie-la-region-sans-faculte-dentaire-desertee-tente-d-attirer-les-futurs-praticiens/ | 2026-09-12"
 ---
 

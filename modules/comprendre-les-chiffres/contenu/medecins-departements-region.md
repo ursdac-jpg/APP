@@ -3,7 +3,7 @@ periode: 2025
 verifie_le: 2026-09
 sources:
   - "insee-densite-generalistes | INSEE, série TCRED, densité des médecins généralistes pour 100 000 habitants | https://www.insee.fr/fr/statistiques/serie/010760995 | 2026-09-12"
-  - "hautes-alpes-jeunes-medecins | CRSI, Densité médicale en France : un indicateur trompeur qui masque de fortes inégalités d'accès aux soins | https://www.crsi-paris.fr/densite-medicale-en-france/ | 2026-09-12"
+  - "hautes-alpes-jeunes-medecins | CRSI, Densité médicale en France : un indicateur trompeur qui masque de fortes inégalités d'accès aux soins | https://www.crsi-france.fr/densite-medicale-en-france/ | 2026-09-12"
   - "eure-et-loir-desert-medical | Pourquoi Docteur, L'Eure : premier désert médical de France | https://www.pourquoidocteur.fr/Articles/Question-d-actu/11155-L-Eure-premier-desert-medical-de-France | 2026-09-12"
 ---
 

@@ -6086,3 +6086,14 @@
 2026-12-14 11:55 | liens | jorf-arrete-apa-cancer-2026 | ajoutée
 2026-12-14 11:55 | cadre | budget-dates-de-versement-caf | modifiée | 2026-12-14 : actualité Caf « Calendrier 2027 » du 07/12/2026 lue en entier ; ajout des trois mois de 2027 où le versement n'a pas lieu le 5
 2026-12-14 11:55 | cadre | sante-activite-physique-sur-ordonnance | ajoutée | nouvelle fiche
+2026-12-14 12:18 | employeurs | le-baccara-limoges | retirée (Fermeture d’établissement)
+2026-12-14 12:18 | employeurs | cafe-de-la-mauvendiere-limoges | retirée (Fermeture d’établissement)
+2026-12-14 12:18 | employeurs | capfra-limoges | retirée (Fermeture d’établissement)
+2026-12-14 12:18 | employeurs | la-pause-e-clop-saint-junien | retirée (Fermeture d’établissement)
+2026-12-14 12:18 | employeurs | dordogne-auto-24-la-roche-chalais | retirée (Fermeture d’établissement)
+2026-12-14 12:18 | offres | elsan-cliniques-recrutement | modifiée
+2026-12-14 12:33 | employeurs | picard | modifiée
+2026-12-14 12:33 | lieux | asso-france-terre-d-asile-24 | mise en attente
+2026-12-14 12:33 | lieux | france-terre-d-asile-bergerac-24 | mise en attente
+2026-12-14 13:22 | offres | bernardaud-recrutement | retirée (Autre raison)
+2026-12-14 13:22 | offres | ecoles-de-la-cci-dordogne-recrutement | retirée (Autre raison)

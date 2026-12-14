@@ -34,8 +34,41 @@ const FAMILLES = [
   { id: 'chiffres', libelle: 'Les sources de « Comprendre les chiffres » et des répertoires (freins, métiers, arnaques)', fichiers: ['modules/comprendre-les-chiffres/donnees/bmo-metiers.json', 'modules/comprendre-les-chiffres/donnees/smic-inflation.json', 'modules/comprendre-les-chiffres/index.js', 'data/freins.js', 'data/metiers.js', 'modules/comprendre-le-cadre/donnees/arnaques.txt'] },
   { id: 'modules', libelle: 'Les liens écrits directement dans certains modules (Regard extérieur, Lexique, Mon territoire)', fichiers: ['modules/regard-exterieur/index.js', 'modules/lexique/index.js', 'modules/mon-territoire/logique.js'] },
   // Ajoutée le 13/12/2026 : ces textes montrent des liens que le contrôle n'ouvrait pas. Un dossier (terminé par « / ») vaut tous ses textes .md, sauf les notes de collecte.
-  { id: 'textes', libelle: 'Les liens des textes affichés (Comprendre les chiffres, Ce qui a changé, accueil)', fichiers: ['modules/comprendre-les-chiffres/contenu/', 'modules/comprendre-le-cadre/contenu/balayage/', 'js/app.js', 'data/buiaFonctionne.js', 'modules/comprendre-les-metiers/syntheseLecture.js', 'index.html'] }
+  { id: 'textes', libelle: 'Les liens des textes affichés (Comprendre les chiffres, Ce qui a changé, accueil)', fichiers: ['modules/comprendre-les-chiffres/contenu/', 'modules/comprendre-le-cadre/contenu/balayage/', 'js/app.js', 'data/buiaFonctionne.js', 'modules/comprendre-les-metiers/syntheseLecture.js', 'index.html'] },
+  // Le filet (Denis, 14/12/2026 : « l'intégralité des sites qu'on a ») : tout lien écrit dans l'application qu'aucune autre famille ni le test des fiches de « Qui fait quoi » n'ouvre.
+  // Les fichiers sont trouvés tout seuls : un nouveau fichier n'a pas à être ajouté ici.
+  { id: 'autres', libelle: 'Tous les autres liens de l’application (dont « Où suivre ce qui se discute »)', fichiers: [], filet: true }
 ];
+const DOSSIERS_DU_FILET = ['js', 'modules', 'data'];
+const HORS_FILET = /^modules\/(cv-editor|cv-word)\/|(^|\/)(README[^\/]*|ARCHITECTURE[^\/]*)\.md$|\.collecte\.md$|\.(min|umd)\.js$/;
+// Les trois registres de « Qui fait quoi » : leurs adresses sont ouvertes par « Le test des adresses » (colonnes site, recrutement, page).
+const REGISTRES_QFQ = { 'modules/mon-territoire/contenu/lieux.txt': [7], 'modules/mon-territoire/contenu/employeurs.txt': [6, 7], 'modules/mon-territoire/contenu/offres.txt': [5] };
+
+function fichiersDuFilet(racine) {
+  const sortie = ['index.html'];
+  function marcher(rel) {
+    let entrees = [];
+    try { entrees = fs.readdirSync(path.join(racine, rel), { withFileTypes: true }); } catch (e) { return; }
+    entrees.forEach(function (e) {
+      const r = rel + '/' + e.name;
+      if (e.isDirectory()) { marcher(r); } else if (/\.(js|json|md|txt|html)$/.test(e.name) && !HORS_FILET.test(r) && !REGISTRES_QFQ[r]) { sortie.push(r); }
+    });
+  }
+  DOSSIERS_DU_FILET.forEach(marcher);
+  return sortie;
+}
+function adressesDesRegistres(racine) {
+  const vues = {};
+  Object.keys(REGISTRES_QFQ).forEach(function (rel) {
+    const brut = lire(racine, rel); if (brut === null) { return; }
+    brut.split(/\r?\n/).forEach(function (l) {
+      if (l.charAt(0) === '#') { return; }
+      const champs = l.split('|');
+      REGISTRES_QFQ[rel].forEach(function (i) { const u = String(champs[i] || '').trim(); if (/^https?:\/\//.test(u)) { (u.match(RE_URL) || []).forEach(function (x) { vues[nettoyer(x)] = true; }); } });
+    });
+  });
+  return vues;
+}
 
 function deplier(racine, fichiers) {
   return [].concat.apply([], fichiers.map(function (rel) {
@@ -49,6 +82,7 @@ const NOM_FICHIER = {
   'modules/comprendre-les-chiffres/donnees/smic-inflation.json': 'Comprendre les chiffres, Smic et inflation',
   'modules/comprendre-les-chiffres/index.js': 'Comprendre les chiffres',
   'data/freins.js': 'Répertoire des freins',
+  'data/sitesSuivi.js': 'Nouveautés, « Où suivre ce qui se discute »',
   'data/metiers.js': 'Répertoire des métiers',
   'js/app.js': 'Accueil et écrans généraux',
   'data/buiaFonctionne.js': 'Module « Bien utiliser l’assistant en ligne »',
@@ -104,6 +138,18 @@ function nomPresDe(lignes, i, rel) {
 function rassembler(racine, ids) {
   const voulues = Array.isArray(ids) && ids.length ? ids : FAMILLES.map(function (f) { return f.id; });
   const sortie = {};
+  // Les adresses d'un fichier de texte ou de code, chacune avec l'endroit où elle est écrite.
+  function balayer(rel, famille, dejaVues) {
+    const brut = lire(racine, rel); if (brut === null) { return; }
+    const lignes = brut.split(/\r?\n/);
+    lignes.forEach(function (l, i) {
+      if (!/\.md$/.test(rel) && /^\s*(\/\/|\*|\/\*)/.test(l)) { return; }   // les commentaires du code ne sont vus de personne
+      if (/\.txt$/.test(rel) && /^\s*#/.test(l)) { return; }
+      const m = l.match(RE_URL); if (!m) { return; }
+      const nom = nomPresDe(lignes, i, rel), lib = NOM_FICHIER[rel] || rel;
+      m.forEach(function (u) { if (!dejaVues || !dejaVues[nettoyer(u)]) { ajouter(u, famille, lib + (nom ? ', « ' + nom + ' »' : '')); } });
+    });
+  }
   function ajouter(url, famille, ou, nom) {
     const u = nettoyer(url);
     if (!adresseLisible(u)) { return; }
@@ -123,16 +169,14 @@ function rassembler(racine, ids) {
       });
       return;
     }
-    deplier(racine, fam.fichiers).forEach(function (rel) {
-      const brut = lire(racine, rel); if (brut === null) { return; }
-      const lignes = brut.split(/\r?\n/);
-      lignes.forEach(function (l, i) {
-        if (!/\.md$/.test(rel) && /^\s*(\/\/|\*|\/\*)/.test(l)) { return; }   // les commentaires du code ne sont vus de personne
-        const m = l.match(RE_URL); if (!m) { return; }
-        const nom = nomPresDe(lignes, i, rel), lib = NOM_FICHIER[rel] || rel;
-        m.forEach(function (u) { ajouter(u, fam.id, lib + (nom ? ', « ' + nom + ' »' : '')); });
-      });
-    });
+    if (fam.filet) {
+      // Ce qu'aucune autre famille ni le test de « Qui fait quoi » n'ouvre déjà.
+      const autres = FAMILLES.filter(function (f) { return !f.filet; }).map(function (f) { return f.id; });
+      const dejaVues = Object.assign(adressesDesRegistres(racine), rassembler(racine, autres));
+      fichiersDuFilet(racine).forEach(function (rel) { balayer(rel, fam.id, dejaVues); });
+      return;
+    }
+    deplier(racine, fam.fichiers).forEach(function (rel) { balayer(rel, fam.id); });
   });
   return sortie;
 }
@@ -170,7 +214,7 @@ function creerAdresses(racine, options) {
     return j;
   }
   function lireGardees() { const j = lireJson(cheminGardees, 'gardees'); return j || { version: 1, gardees: {}, aCorriger: {} }; }
-  function maintenant() { return String(opt.maintenant ? opt.maintenant() : new Date().toISOString()).slice(0, 16).replace('T', ' '); }
+  function maintenant() { return String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 16).replace('T', ' '); }
 
   function apercu() {
     const tout = rassembler(racine);

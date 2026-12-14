@@ -53,7 +53,7 @@ var SITES_DE_SUIVI = [
     { nom: 'Union des Missions locales', url: 'https://www.unml.info/', quoi: 'Les jeunes et les Missions locales.' }
   ] },
   { groupe: 'Près de chez vous', sites: [
-    { nom: 'ICI Périgord', url: 'https://www.francebleu.fr/perigord', quoi: 'La radio publique en Dordogne.' },
+    { nom: 'ICI Périgord', url: 'https://www.ici.fr/radio/perigord', quoi: 'La radio publique en Dordogne.' },
     { nom: 'Sud Ouest, Dordogne', url: 'https://www.sudouest.fr/dordogne/', quoi: 'Le journal local.' },
     { nom: 'Le Populaire du Centre', url: 'https://www.lepopulaire.fr/', quoi: 'Le journal en Haute-Vienne.' }
   ] }

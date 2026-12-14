@@ -51,6 +51,27 @@ test('rassembler : les adresses de chaque famille, chacune avec OÙ elle est uti
   assert.deepStrictEqual(Object.keys(seulementLexique), ['https://www.service-public.gouv.fr/F1', 'https://monenfant.fr/mam']);
 });
 
+test('rassembler : un lien écrit dans un fichier non prévu est quand même ouvert (le filet), sans doublon avec les autres familles ni avec « Qui fait quoi »', () => {
+  const racine = depotTemporaire();
+  ecrire(racine, 'modules/mon-territoire/contenu/lieux.txt', 'a | type | Nom | desc | commune | zone | 05 | https://lieu.example-qfq.fr/ | 24 | r | source | 2026-01-01\n');
+  ecrire(racine, 'data/sitesSuivi.js', "var S = [ { nom: 'Sénat', url: 'https://www.senat.fr/dossiers' } ];\n");
+  ecrire(racine, 'modules/nouveau/index.js', "var U = 'https://nouveau.fr/page';\nvar V = 'https://lieu.example-qfq.fr/';\nvar W = 'https://www.caf.fr/aides';\n");
+  const t = rassembler(racine);
+  assert.strictEqual(t['https://nouveau.fr/page'][0].famille, 'autres');
+  assert.strictEqual(t['https://www.senat.fr/dossiers'][0].famille, 'autres');
+  assert.strictEqual(t['https://lieu.example-qfq.fr/'], undefined, 'déjà ouverte par le test des fiches de « Qui fait quoi »');
+  assert.ok(t['https://www.caf.fr/aides'].every((x) => x.famille !== 'autres'), 'pas deux fois');
+  assert.deepStrictEqual(Object.keys(rassembler(racine, ['autres'])).sort(), ['https://nouveau.fr/page', 'https://www.senat.fr/dossiers']);
+});
+
+test('rassembler : sur le dépôt réel, toute la liste « Où suivre ce qui se discute » est ouverte', () => {
+  const racine = path.resolve(__dirname, '..');
+  const t = rassembler(racine);
+  const urls = require('node:fs').readFileSync(path.join(racine, 'data/sitesSuivi.js'), 'utf8').match(/url: '([^']+)'/g).map((x) => x.slice(6, -1));
+  assert.ok(urls.length >= 30);
+  urls.forEach((u) => assert.ok(t[u], 'jamais ouverte : ' + u));
+});
+
 test('rassembler : fonctionne sur le dépôt réel et trouve les quatre familles', () => {
   const racine = path.resolve(__dirname, '..');
   const t = rassembler(racine), vues = {};
