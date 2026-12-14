@@ -607,3 +607,4 @@ ameli-activite-physique-adaptee | https://www.ameli.fr/medecin/sante-prevention/
 sports-maisons-sport-sante | https://www.sports.gouv.fr/maisons-sport-sante | 2026-12-14 | national
 jorf-arrete-apa-cancer-2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054125429 | 2026-12-14 | national
 service-public-aah-rsa | https://www.service-public.gouv.fr/particuliers/vosdroits/F20209 | 2026-12-14 | national
+francetravail-afd | https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/aides-financieres-et-autres-allo/autres-allocations/aide-a-lallocataire-arrivant-en.html | 2026-12-14 | national

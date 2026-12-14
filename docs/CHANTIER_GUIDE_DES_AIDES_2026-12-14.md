@@ -231,3 +231,28 @@ Chaque fiche passe par le circuit de veille habituel : sources officielles, sas,
 | 2 | RSA, prime d'activité, chômage | [effort : moyen] |
 | 3 | Page « Les aides » : recherche et situations (entrée à choisir, maquette de l'accueil si besoin) | [effort : haut] |
 | 4 | Ouverture au public et ligne « Nouveautés » | [effort : bas] |
+
+## Suite du 14/12/2026
+
+- **Entrée choisie par Denis** : un bouton « Les aides » dans la tuile « Se tenir informé » (étape 3).
+- **Étape 1** : affichage en blocs codé et essayé (ordinateur, téléphone, mode sombre). La fiche « L’aide de fin de droits » est déposée pour le sas (`outils/retours/2026-12-14/propositions/fiches-rayon-budget.md`) : **à valider par Denis**. Aucune ligne « Nouveautés » avant l’ouverture de la page.
+- **Comment écrire une fiche d’aide** : intertitres « ## » (En bref, Pour qui ?, Les papiers à préparer, Comment ça se passe, Où s’adresser, Avec quoi ça se cumule) ; sous « En bref », des lignes « - Libellé : valeur » ; un renvoi « [Texte](fiche:rayon/identifiant) » seul dans son paragraphe devient un bouton ; « > » un encart. Exemple : la proposition ci-dessus.
+- **PCGI 87 et Inkéo** (consigne 907) : à explorer dès que Denis donne les adresses.
+
+## Mise à jour : une seule source de vérité (consigne 908, plan validé par Denis le 14/12/2026)
+
+Ce qui est déjà en place, parce qu’une fiche d’aide est une fiche ordinaire :
+
+- la page « Les aides » sera construite à partir des fiches : aucun montant ni texte retapé ;
+- une fiche mise à jour apparaît dans « Nouveautés » (`maj_resume`) ;
+- une aide supprimée passe au statut `abandonne` (avec `abandonne_le` et `abandon_explication`) : gardée, grisée, dite abandonnée ;
+- après six mois sans relecture, les montants sont remplacés par la phrase générale (consigne 906).
+
+Ce qui reste à construire :
+
+1. **Passage « Aides » de la tournée** (après les passages C et D) : relire la source officielle de chaque fiche d’aide ; reporter les changements trouvés dans les autres fiches ; chercher les aides nouvelles, en partant de l’inventaire de ce document ; proposer l’abandon des aides supprimées.
+2. **Contrôle automatique des montants partagés** : un même montant cité par plusieurs fiches (et le Lexique) doit être partout le même ; le contrôle signale l’écart. Le Lexique sait déjà recopier un chiffre depuis une fiche (`outils/lexique_chiffres_depuis_fiches.txt`).
+
+Limite à dire clairement : l’application ne va rien chercher seule. Les changements arrivent quand la tournée passe et que Denis valide.
+
+Ne pas toucher aux fichiers de la tournée tant que le chantier de la consigne 906, en cours dans une autre séance, n’est pas enregistré.

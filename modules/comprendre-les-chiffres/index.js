@@ -321,7 +321,7 @@ function _comprendreLesChiffresParserDigest(md) {
   // syntheseCourte), rempli via des sous-titres "### <territoire>" a
   // l'interieur de la section "## Lecture du territoire".
   var out = { periode: '', publie_le: '', prochaine_maj: '', sections: {}, lecture: {}, ouSeSituer: {}, serieAnnuelle: {}, syntheseCourte: {} };
-  ['periode', 'publie_le', 'prochaine_maj', 'verifie_le'].forEach(function (cle) {
+  ['periode', 'publie_le', 'prochaine_maj', 'verifie_le', 'donnees_du'].forEach(function (cle) {
     var mm = entete.match(new RegExp('^' + cle + ':\\s*(.+)$', 'm'));
     if (mm) { out[cle] = mm[1].trim().replace(/^"|"$/g, ''); }
   });
@@ -4358,6 +4358,8 @@ function _comprendreLesChiffresParserFiches(md) {
   var out = { verifie_le: '', sources: {}, periodes: {}, groupes: {}, ordre: {} };
   var mv = entete.match(/^verifie_le:\s*(.+)$/m);
   if (mv) { out.verifie_le = mv[1].trim().replace(/^"|"$/g, ''); }
+  var mdu = entete.match(/^donnees_du:\s*(.+)$/m);
+  if (mdu) { out.donnees_du = mdu[1].trim().replace(/^"|"$/g, ''); }
   (_comprendreLesChiffresExtraireListeSimple(entete, 'sources') || []).forEach(function (ligne) {
     var p = ligne.split('|').map(function (x) { return x.trim(); });
     if (p.length >= 3) { out.sources[p[0]] = { titre: p[1], url: p[2], date: p[3] || '' }; }
@@ -6006,6 +6008,7 @@ function _clnEvolutionAn(e) {
   return avant && avant.v ? (dernier.v / avant.v - 1) * 100 : null;
 }
 // Une fiche vaut « nouvelle » tant que ses données ne sont pas plus récentes que son jour d'ouverture ; sinon « mise à jour » à la date des données.
+// `donnees_du` : posé quand un fichier est seulement revérifié (le compteur des 6 mois repart, consigne 906) ; ce n'est pas une nouveauté.
 function _clnGenreEtDate(ajoutee, dateDonnees) {
   var d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateDonnees || '')) ? dateDonnees : '';
   if (d && d > ajoutee) { return { genre: 'maj', date: d }; }
@@ -6130,7 +6133,7 @@ function _clnSalaires(doc) {
   });
   var phrase = 'En ' + an + ', les salariés du privé ont gagné en moyenne ' + fe(moy.n) + ' net par mois, comme à temps plein.' +
     (med ? ' La moitié d’entre eux ont gagné moins de ' + fe(med.n) + '.' : '');
-  var g = _clnGenreEtDate(COMPRENDRE_LES_CHIFFRES_AJOUTEE_SALAIRES, doc.verifie_le);
+  var g = _clnGenreEtDate(COMPRENDRE_LES_CHIFFRES_AJOUTEE_SALAIRES, doc.donnees_du || doc.verifie_le);
   var plus = ['La moyenne additionne tous les salaires puis les partage. Quelques salaires très élevés la tirent vers le haut.',
     'La médiane coupe en deux : la moitié des salariés gagnent moins, l’autre moitié plus. Elle ressemble davantage à un salaire ordinaire.' + (med && med.n < moy.n ? ' Ici, elle est plus basse que la moyenne de ' + fe(moy.n - med.n) + '.' : ''),
     'Ces salaires sont nets (après les cotisations, avant l’impôt sur le revenu) et comptés comme à temps plein. À temps partiel, la somme reçue est plus petite.',
@@ -6152,7 +6155,7 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
   };
   // --- Fiches qui changent avec le territoire (digest trimestriel) ---
   if (dg) {
-    var gd = _clnGenreEtDate(ajoutee, dg.verifie_le);
+    var gd = _clnGenreEtDate(ajoutee, dg.donnees_du || dg.verifie_le);
     COMPRENDRE_LES_CHIFFRES_FICHES_TERR.forEach(function (def) {
       var par = {}, terr = [];
       COMPRENDRE_LES_CHIFFRES_TERR_FICHES.forEach(function (t) {

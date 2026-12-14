@@ -71,6 +71,11 @@
       var texte = Object.keys(v).filter(function (k) { return !CLE[k] && v[k]; }).map(function (k) { return k + ' : ' + v[k]; });
       ajouter({ rubrique: 'qui', ecran: q.fichier, cle: o.id, genre: 'neuf', titre: o.nom || o.id, apres: texte.join('\n'), phrase: '', sources: v.site ? [{ nom: v.site, adresse: v.site }] : [] });
     });
+    var k = s.compteurs || {}, mots = k.lexique || [], fichiers = k.chiffres || [];
+    if (mots.length || fichiers.length) {
+      ajouter({ rubrique: 'chiffres', ecran: 'compteurs', cle: 'compteurs', genre: 'maj', titre: 'Compteurs des 6 mois remis à zéro : ' + mots.length + ' mot(s) du Lexique, ' + fichiers.length + ' fichier(s) de chiffres',
+        apres: 'Relus sur leurs sources, sans rien à changer.\n' + (mots.length ? 'Mots : ' + mots.join(', ') + '\n' : '') + (fichiers.length ? 'Fichiers : ' + fichiers.join(', ') : ''), phrase: '', raison: 'Sans ce clic, au bout de 6 mois, l’application remplacerait ces chiffres par une phrase générale.' });
+    }
     (s.liens || []).forEach(function (c) {
       var site = String(c.ancienne || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
       ajouter({ rubrique: 'liens', ecran: 'liens', cle: c.id, genre: 'maj', titre: 'Lien de ' + site, apres: 'Ancienne adresse : ' + c.ancienne + '\nNouvelle adresse : ' + c.nouvelle, phrase: c.pourquoi || 'L’adresse est remplacée partout où elle est citée.', sources: [{ nom: c.nouvelle, adresse: c.nouvelle }] });
@@ -246,7 +251,7 @@
     d.appendChild(bouton('lien', retire ? 'Remettre dans la publication' : 'Quelque chose me gêne : ne pas publier celui-ci', function () { s.retires[x.titre] = !retire; if (retire) { delete s.retires[x.titre]; } s.ouvert = x.titre; garder(); rendre(); }));
     c.appendChild(d);
     if (x.ailleurs) { c.appendChild(bouton('lien', 'Ouvrir son écran, déjà rempli', function () { fermer(); window.tcOuvrirEcran(x.cle, x.brut); })); }
-    else if (x.sas && !x.brut) { c.appendChild(bouton('lien', 'Ouvrir dans son sas', function () { fermer(); window.sasUnique.ouvrir(x.ecran); })); }
+    else if (x.sas && !x.brut && x.ecran !== 'compteurs') { c.appendChild(bouton('lien', 'Ouvrir dans son sas', function () { fermer(); window.sasUnique.ouvrir(x.ecran); })); }
     return c;
   }
   var COCHE_SOURCES = /ouvert les sources/;

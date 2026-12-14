@@ -786,3 +786,16 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 .comprendre-le-cadre-famille .sous-carte-accueil i { font-size: 1.2rem; width: 1.5rem; margin: 0; flex-shrink: 0; text-align: center; }
 .comprendre-le-cadre-famille .sous-carte-accueil strong { margin: 0; line-height: 1.25; }
 .comprendre-le-cadre-famille .sous-carte-accueil span { display: none; }
+
+/* Fiche d'aide (maquette validée le 14/12/2026) : un bloc par question, deux côte à côte pour les courts. */
+.cc-aide-grille { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.cc-aide-bloc { grid-column: 1 / -1; min-width: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; }
+.cc-aide-bloc.cc-aide-demi { grid-column: auto; }
+@media (max-width: 700px) { .cc-aide-bloc.cc-aide-demi { grid-column: 1 / -1; } }
+.cc-aide-bloc > :last-child { margin-bottom: 0; }
+.comprendre-le-cadre-corps .cc-aide-titre, .cc-aide-titre { font-size: var(--t-grand); font-weight: 700; margin: 0 0 .75rem; }
+.cc-aide-titre .bi { color: var(--accent); margin-right: .35rem; }
+.cc-aide-bref { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin-bottom: .6rem; }
+.cc-aide-case-bref { background: var(--accent-bg-subtle); border-radius: 12px; padding: .65rem .8rem; }
+.cc-aide-case-bref span { display: block; font-size: var(--t-petit); color: var(--text-muted); }
+.cc-aide-case-bref strong { font-size: var(--t-grand); }

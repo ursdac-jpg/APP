@@ -12189,9 +12189,9 @@
   var SAS_QUI = ['employeurs', 'lieux', 'offres'];
   function uniqueLire() {
     return chgCharger().then(motsCharger).then(function () {
-      return Promise.all(SAS_QUI.map(function (f) { return appeler('/api/sas/lister', { fichier: f, doublons: true }); }).concat(appeler('/api/liens/corrections', {}), appeler('/api/propositions/lister', {})));
+      return Promise.all(SAS_QUI.map(function (f) { return appeler('/api/sas/lister', { fichier: f, doublons: true }); }).concat(appeler('/api/liens/corrections', {}), appeler('/api/compteurs/lister', {}), appeler('/api/propositions/lister', {})));
     }).then(function (r) {
-      var propositions = r.pop(), corrections = r.pop(), pb = {}, qui = [];
+      var propositions = r.pop(), relus = r.pop(), corrections = r.pop(), pb = {}, qui = [];
       fc.lignes.forEach(function (l) { pb['fiches:' + l.id] = fcBloquages(l); });
       chg.lignes.forEach(function (l) { pb['changements:' + l.id] = chgBloquages(l); });
       r.forEach(function (rep, i) {
@@ -12203,7 +12203,7 @@
         });
       });
       var ecrans = window.TourneeVue.ecransDe((propositions && propositions.propositions) || []);
-      return { fiches: fc.lignes, changements: chg.lignes, mots: mots.lignes, qui: qui, liens: (corrections && corrections.lignes) || [], ecrans: ecrans, blocages: pb };
+      return { fiches: fc.lignes, changements: chg.lignes, mots: mots.lignes, qui: qui, liens: (corrections && corrections.lignes) || [], compteurs: (relus && relus.compteurs) || null, ecrans: ecrans, blocages: pb };
     });
   }
   // Le fichier que l'écran d'une proposition aurait produit (la zone de collage de l'écran est remise comme avant).
@@ -12266,6 +12266,11 @@
         return sasEnregistrer();
       }).then(function (r) { sas.attente = {}; noter(lot, r, 'sasResultat'); });
     });
+    // Compteurs des 6 mois (consigne 906) : les dates repartent de zéro d'un seul geste.
+    var lesCompteurs = items.filter(function (x) { return x.ecran === 'compteurs'; });
+    if (lesCompteurs.length) {
+      suite = suite.then(function () { return appeler('/api/publier', { fichiers: [{ type: 'compteurs' }] }); }).then(function (r) { noter(lesCompteurs, r); });
+    }
     var lesLiens = items.filter(function (x) { return x.ecran === 'liens'; });
     if (lesLiens.length) {
       suite = suite.then(function () { return appeler('/api/publier', { fichiers: [{ type: 'lien-corriger', actions: lesLiens.map(function (x) { return { id: x.cle }; }) }] }); })

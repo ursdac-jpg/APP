@@ -16,6 +16,10 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
+## [CLOS - 2026-12-14, validé par Denis] `[effort : moyen]` Les compteurs des 6 mois repartent de zéro à chaque grande tournée (consigne 906)
+
+Fiches par leur sas, mots du Lexique et fichiers de chiffres par leur ligne dans « C'est bon, je valide » (`outils/veilleCompteurs.js`, `scripts/compteursChiffres.js`). La tournée ne se ferme pas tant qu'un compteur manque. La règle reste à appliquer à chaque grande tournée.
+
 ## [CLOS - 2026-12-12, validé par Denis] `[effort : haut]` La tournée de Claude : toute la maintenance depuis un bouton de l'outil de veille
 
 Consignes 818 à 829. Construite et vérifiée (essais automatisés, navigateur, essai de validation sur une copie du projet). Méthode : `.claude/commands/tournee.md`, `docs/tournee/` ; script `scripts/tournee.js`. La première vraie tournée, lancée par Denis, en sera l'essai réel : ne rouvrir que sur un défaut constaté.

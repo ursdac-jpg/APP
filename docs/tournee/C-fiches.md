@@ -12,6 +12,8 @@
 5. Corrections : étapes 4 à 6 de `.claude/commands/veille.md` (`fiches-rayon-<rayon>.md`). Recoupement ChatGPT pour tout fait qui change.
 6. Commence par les rayons les plus anciens. Note chaque rayon fini avec `controle` : si la séance s'arrête, la suivante reprend au rayon d'après.
 
+**Le compteur des 6 mois repart de zéro** (consigne 906) : chaque fiche à chiffres relue sur ses sources et sans rien à changer se dépose avec `node scripts/compteursChiffres.js relue <fiche> <fiche>...` ; le clic de Denis la redate. Jamais une fiche dont les sources n'ont pas été lues : elle reste au bilan avec son lien.
+
 `node scripts/tournee.js passage C fait "<rayons faits>"`
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire D : `docs/tournee/D-chiffres.md`), sans attendre Denis.

@@ -30,6 +30,7 @@ const verif = require('./veilleVerification.js');
 const ficheChamps = require('./veilleFiche.js');
 const veilleTournee = require('./veilleTournee.js');
 const fichesSas = require('./veilleFichesSas.js');
+const compteurs = require('./veilleCompteurs.js');
 const ecartes = require('./veilleEcartes.js');
 const choix = require('./veilleChoix.js');
 const chiffres = require('./veilleChiffres.js');
@@ -252,6 +253,11 @@ function validerFichier(racine, f, rayons) {
     if (!Array.isArray(f.actions) || !f.actions.length) { return { ok: false, erreur: 'Aucune fiche à marquer « sans site ».' }; }
     const cheminS = sansSite.CHEMIN.join('/');
     return { ok: true, chemin: cheminS, type: 'sans-site', fichier: '', rayon: '', nom: path.basename(cheminS), texte: '', actions: f.actions };
+  }
+  if (type === 'compteurs-sas' || type === 'compteurs') {
+    // Compteurs des 6 mois (consigne 906) : « compteurs-sas » range ce qui a été relu, « compteurs » est le clic de Denis qui redate. veilleCompteurs.js fait le travail.
+    if (type === 'compteurs-sas' && (!Array.isArray(f.actions) || f.actions.length !== 1)) { return { ok: false, erreur: 'Aucun compteur a ranger.' }; }
+    return { ok: true, chemin: compteurs.CHEMIN_SAS, type: type, fichier: '', rayon: '', nom: path.basename(compteurs.CHEMIN_SAS), texte: '', actions: f.actions };
   }
   if (type === 'mots-verifies') {
     // « Ce mot du Lexique a été revérifié aujourd'hui » : la date est gardée dans un petit fichier de l'outil, que l'application ne lit pas.
@@ -776,6 +782,18 @@ function creerDepot(racine, options) {
         v.actions.forEach(function (a) { journalAjouts.push(maintenant() + ' | sans-site | ' + a.registre + ' : ' + a.id + ' | ' + (a.op === 'normal' ? 'pas de site, normal' : 'site à chercher')); });
         continue;
       }
+      if (v.type === 'compteurs-sas') {
+        const rC = compteurs.deposer(racine, (courantDe(v.chemin) || Buffer.from('')).toString('utf8'), v.actions[0] || {});
+        if (!rC.ok) { return { ok: false, code: 'compteurs', erreur: rC.erreur }; }
+        prevus[v.chemin] = Buffer.from(rC.texte, 'utf8');
+        continue;
+      }
+      if (v.type === 'compteurs') {
+        const rC = compteurs.valider(racine, aujourdhui());
+        if (!rC.ok) { return { ok: false, code: 'compteurs', erreur: rC.erreur }; }
+        Object.keys(rC.prevus).forEach(function (c) { prevus[c] = Buffer.from(rC.prevus[c], 'utf8'); });
+        continue;
+      }
       if (v.type === 'mots-verifies') {
         const courantV = (lireOuNull(path.resolve(racine, v.chemin)) || Buffer.from('')).toString('utf8');
         const tLex = lireTexteDepot(CHEMIN_LEXIQUE), motsLex = tLex === null ? null : lexique.lireMots(tLex);
@@ -957,7 +975,7 @@ function creerDepot(racine, options) {
     } catch (e) { restaurer(); return { ok: false, code: 'ecriture', erreur: 'Ecriture impossible : ' + (e && e.message) }; }
 
     // Regeneration des copies derivees, puis tests.
-    const seulementSas = valides.every(function (v) { return v.type === 'sas' || v.type === 'liens-sas' || v.type === 'fiches-sas' || v.type === 'ecartes' || v.type === 'mots-liste' || v.type === 'sans-numero' || v.type === 'sans-site' || v.type === 'mots-verifies' || (v.type === 'changements' && !v.actions.some(function (a) { return a && (a.op === 'valider' || a.op === 'lier'); })); });   // le sas n'est pas lu par l'application : rien a regenerer, rien a tester
+    const seulementSas = valides.every(function (v) { return v.type === 'compteurs-sas' || v.type === 'sas' || v.type === 'liens-sas' || v.type === 'fiches-sas' || v.type === 'ecartes' || v.type === 'mots-liste' || v.type === 'sans-numero' || v.type === 'sans-site' || v.type === 'mots-verifies' || (v.type === 'changements' && !v.actions.some(function (a) { return a && (a.op === 'valider' || a.op === 'lier'); })); });   // le sas n'est pas lu par l'application : rien a regenerer, rien a tester
     const etapes = [];
     const base = path.join(racine, 'scripts', 'genererBaseVeille.js');
     if (!seulementSas && fs.existsSync(base)) { etapes.push(lancer(process.execPath, ['scripts/genererBaseVeille.js'])); }

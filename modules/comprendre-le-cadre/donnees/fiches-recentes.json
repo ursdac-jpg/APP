@@ -1,5 +1,12 @@
 [
  {
+  "id": "budget-aide-de-fin-de-droits",
+  "rayon": "budget",
+  "titre": "L'aide de fin de droits",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "budget-dates-de-versement-caf",
   "rayon": "budget",
   "titre": "Quand la Caf verse-t-elle les prestations ? Le jour de paiement et comment le vérifier",

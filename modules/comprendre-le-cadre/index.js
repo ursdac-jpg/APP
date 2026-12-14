@@ -567,7 +567,7 @@ var COMPRENDRE_LE_CADRE_PHRASE_COMMUNE_PERIMEE = "Les montants, les durées et l
   "le plus sûr est de consulter les sources officielles indiquées plus bas, ou de demander à un conseiller.";
 // Le texte que voit la personne : le texte precis tant que la fiche est a jour, sinon la phrase generale de la fiche (ou la phrase commune).
 function _comprendreLeCadreCorpsAffiche(f, aujourdhui) {
-  if (!_comprendreLeCadreFichePerimee(f, aujourdhui || _comprendreLeCadreAujourdhui())) { return _comprendreLeCadreRenduCorps(f.corps); }
+  if (!_comprendreLeCadreFichePerimee(f, aujourdhui || _comprendreLeCadreAujourdhui())) { return _comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduBlocsAide(f.corps) : _comprendreLeCadreRenduCorps(f.corps); }
   var phrase = String(f.phrase_generale || '').trim() || COMPRENDRE_LE_CADRE_PHRASE_COMMUNE_PERIMEE;
   return '<p data-cadre-phrase-generale="' + (String(f.phrase_generale || '').trim() ? 'fiche' : 'commune') + '">' + phrase + '</p>';
 }
@@ -912,6 +912,104 @@ function _comprendreLeCadreRenduCorps(corps) {
     return '<p>' + bloc.trim().replace(/\n/g, ' ').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>';
   }).join('');
 }
+
+// Fiche d'aide (maquette validée le 14/12/2026) : une fiche ordinaire dont le texte porte des intertitres « ## ». Le premier paragraphe reste libre,
+// chaque intertitre devient un bloc. L'intertitre « En bref » désigne une fiche d'aide ; ses lignes « - Libellé : valeur » deviennent des cases.
+// Une ligne « [Texte](fiche:rayon/identifiant) » devient un bouton, un paragraphe « > ... » un encart.
+var COMPRENDRE_LE_CADRE_ICONES_BLOCS = {
+  'En bref': 'bi-lightning-charge', 'Pour qui ?': 'bi-card-checklist', 'Les papiers à préparer': 'bi-folder2-open',
+  'Comment ça se passe': 'bi-signpost-split', 'Où s\'adresser': 'bi-telephone', 'Avec quoi ça se cumule': 'bi-puzzle'
+};
+var COMPRENDRE_LE_CADRE_BLOCS_DEMI = ['Les papiers à préparer', 'Comment ça se passe'];
+function _comprendreLeCadreEstFicheAide(corps) { return /^## En bref[ \t]*\r?$/m.test(String(corps || '')); }
+function _comprendreLeCadreRenduMorceauAide(morceau, titre) {
+  var lignes = morceau.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+  if (!lignes.length) { return ''; }
+  var reBouton = /^\[([^\]]+)\]\(fiche:([a-z0-9-]+\/[a-z0-9-]+)\)$/;
+  if (lignes.every(function (l) { return reBouton.test(l); })) {
+    return '<div class="d-flex flex-wrap gap-2 mb-2">' + lignes.map(function (l) {
+      var m = reBouton.exec(l);
+      return '<button type="button" class="btn btn-outline-secondary btn-sm" data-cadre-aide-fiche="' + m[2] + '"><i class="bi bi-journal-text" aria-hidden="true"></i> ' + m[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  if (lignes[0].charAt(0) === '>') {
+    return '<div class="comprendre-le-cadre-encart mb-2">' + lignes.map(function (l) { return l.replace(/^>\s?/, ''); }).join(' ').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</div>';
+  }
+  if (titre === 'En bref' && lignes.every(function (l) { return /^-\s.+?\s:\s.+$/.test(l); })) {
+    return '<div class="cc-aide-bref">' + lignes.map(function (l) {
+      var m = /^-\s(.+?)\s:\s(.+)$/.exec(l);
+      return '<div class="cc-aide-case-bref"><span>' + m[1] + '</span><strong>' + m[2] + '</strong></div>';
+    }).join('') + '</div>';
+  }
+  return _comprendreLeCadreRenduCorps(morceau);
+}
+function _comprendreLeCadreRenduBlocsAide(corps) {
+  var parties = String(corps).replace(/\r\n/g, '\n').split(/^## +(.+?)[ \t]*$/m);
+  var intro = parties[0].trim() ? '<div class="cc-aide-intro">' + _comprendreLeCadreRenduCorps(parties[0].trim()) + '</div>' : '';
+  var blocs = '';
+  for (var i = 1; i < parties.length; i += 2) {
+    var titre = parties[i];
+    var contenu = String(parties[i + 1] || '').trim().split(/\n\s*\n/).map(function (m) { return _comprendreLeCadreRenduMorceauAide(m, titre); }).join('');
+    blocs += '<section class="cc-aide-bloc' + (COMPRENDRE_LE_CADRE_BLOCS_DEMI.indexOf(titre) !== -1 ? ' cc-aide-demi' : '') + '">' +
+      '<h2 class="cc-aide-titre"><i class="bi ' + (COMPRENDRE_LE_CADRE_ICONES_BLOCS[titre] || 'bi-info-circle') + '" aria-hidden="true"></i> ' + titre + '</h2>' + contenu + '</section>';
+  }
+  return intro + '<div class="cc-aide-grille">' + blocs + '</div>';
+}
+
+// « Aller plus loin » : le texte que la personne copie chez l'assistant en ligne. Rien de personnel n'y entre.
+function _comprendreLeCadrePromptAide(titre) {
+  return 'Je cherche des informations sur une aide en France : « ' + titre + ' ».\n' +
+    'Explique-moi avec des mots simples : qui peut la recevoir, son montant actuel, les démarches, et ce que je peux demander ensuite.\n' +
+    'Pour chaque information, donne le lien de la source officielle et sa date. Si tu n\'es pas sûr, dis-le.\n' +
+    'Ne me demande aucun renseignement personnel.\n' +
+    'Ma question en plus :';
+}
+function _comprendreLeCadreRenduQuestionAide(f) {
+  return '<div class="cc-aide-bloc mt-3" data-cadre-aide-question>' +
+    '<h2 class="cc-aide-titre"><i class="bi bi-compass" aria-hidden="true"></i> Aller plus loin</h2>' +
+    '<p class="mb-2">Un complément avec l\'assistant en ligne, pour une question précise.</p>' +
+    '<button type="button" class="btn btn-primary" data-cadre-aide-preparer aria-expanded="false">Préparer ma question</button>' +
+    '<div class="mt-2" data-cadre-aide-zone hidden>' +
+      '<textarea class="comprendre-le-cadre-textarea" rows="7" aria-label="Texte à copier">' + _comprendreLeCadreEchapper(_comprendreLeCadrePromptAide(f.titre)) + '</textarea>' +
+      '<button type="button" class="btn btn-outline-secondary mb-2" data-cadre-aide-copier><i class="bi bi-clipboard" aria-hidden="true"></i> Copier le texte</button>' +
+      _comprendreLeCadreLiensAssistants() +
+      '<div class="comprendre-le-cadre-encart mt-2"><i class="bi bi-info-circle"></i> La réponse peut contenir des erreurs. Vérifiez sur les sources officielles avant de compter dessus.</div>' +
+    '</div>' +
+  '</div>';
+}
+function _comprendreLeCadreOuvrirFicheLieeAide(reference) {
+  var parties = String(reference).split('/'), rayon = parties[0], id = parties[1], e = _comprendreLeCadreEtat;
+  var ici = e.ecran === 'fiche' && e.rayon === rayon && (e.fiches || []).some(function (f) { return f.id === id; });
+  if (ici) {
+    e.ficheOrigine = e.ficheId;
+    e.ficheId = id;
+    pageComprendreLeCadre();
+    window.scrollTo(0, 0);
+    return;
+  }
+  comprendreLeCadreOuvrirFiche(rayon, id);
+}
+// Un seul écouteur pour toutes les fiches d'aide, où qu'elles soient lues (écran du module, lecture sur place depuis les Nouveautés).
+function _comprendreLeCadreClicAide(evenement) {
+  var cible = evenement.target && evenement.target.closest ? evenement.target.closest('[data-cadre-aide-fiche], [data-cadre-aide-preparer], [data-cadre-aide-copier]') : null;
+  if (!cible) { return; }
+  if (cible.hasAttribute('data-cadre-aide-fiche')) { _comprendreLeCadreOuvrirFicheLieeAide(cible.getAttribute('data-cadre-aide-fiche')); return; }
+  var bloc = cible.closest('[data-cadre-aide-question]'), zone = bloc.querySelector('[data-cadre-aide-zone]');
+  if (cible.hasAttribute('data-cadre-aide-preparer')) {
+    var ouvrir = zone.hasAttribute('hidden');
+    if (ouvrir) { zone.removeAttribute('hidden'); } else { zone.setAttribute('hidden', ''); }
+    cible.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    cible.textContent = ouvrir ? 'Cacher ma question' : 'Préparer ma question';
+    return;
+  }
+  var texte = zone.querySelector('textarea'), avant = cible.innerHTML;
+  var dire = function (message) { cible.textContent = message; setTimeout(function () { cible.innerHTML = avant; }, 2500); };
+  texte.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texte.value).then(function () { dire('Texte copié'); }, function () { dire('Texte sélectionné : faites Ctrl+C'); });
+  } else { dire('Texte sélectionné : faites Ctrl+C'); }
+}
+if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('click', _comprendreLeCadreClicAide); }
 
 // Un lien « [titre](https://...) » devient une adresse cliquable (retour
 // Denis 2026-09-14), même icône et mêmes attributs que les sources de
@@ -1932,7 +2030,10 @@ function _comprendreLeCadreInscrireHistorique() {
 function _comprendreLeCadreAllerVersPrecedent() {
   var e = _comprendreLeCadreEtat;
   var estOutil = COMPRENDRE_LE_CADRE_OUTILS.some(function (o) { return o.dossier === e.ecran; }) || e.ecran === 'delais' || e.ecran === 'arnaques';
-  if (e.ecran === 'fiche' || e.ecran === 'structures') {
+  if (e.ecran === 'fiche' && e.ficheOrigine) {
+    e.ficheId = e.ficheOrigine;
+    e.ficheOrigine = '';
+  } else if (e.ecran === 'fiche' || e.ecran === 'structures') {
     e.ecran = 'rayon';
   } else if (e.ecran === 'recherche-resultat') {
     e.ecran = 'recherche-prompt2';
@@ -2231,13 +2332,9 @@ function _comprendreLeCadreTerritoirePourPrompt() {
 // Écran « copier le texte de recherche / coller la réponse », partagé par
 // les deux temps (prompt 1 et prompt 2) : seul le contenu change (titre,
 // texte du prompt, ids de la zone de réponse et du bouton suivant).
-function _comprendreLeCadreRenduCollageRecherche(cfg) {
-  var assistantsSans = (typeof ASSISTANTS_IA !== 'undefined')
-    ? ASSISTANTS_IA.filter(function (a) { return typeof ASSISTANTS_SANS_COMPTE_IA !== 'undefined' && ASSISTANTS_SANS_COMPTE_IA.indexOf(a.id) !== -1; })
-    : [];
-  var assistantsCompte = (typeof ASSISTANTS_IA !== 'undefined')
-    ? ASSISTANTS_IA.filter(function (a) { return !(typeof ASSISTANTS_SANS_COMPTE_IA !== 'undefined' && ASSISTANTS_SANS_COMPTE_IA.indexOf(a.id) !== -1); })
-    : [];
+function _comprendreLeCadreLiensAssistants() {
+  var tous = (typeof ASSISTANTS_IA !== 'undefined') ? ASSISTANTS_IA : [];
+  function sansCompte(a) { return typeof ASSISTANTS_SANS_COMPTE_IA !== 'undefined' && ASSISTANTS_SANS_COMPTE_IA.indexOf(a.id) !== -1; }
   function liens(liste, label) {
     if (!liste.length) { return ''; }
     return '<p class="small text-muted mb-1 mt-2">' + label + '</p>' +
@@ -2245,6 +2342,10 @@ function _comprendreLeCadreRenduCollageRecherche(cfg) {
         return '<a class="comprendre-le-cadre-assistant" href="' + a.url + '" target="_blank" rel="noopener">' + a.nom + '</a>';
       }).join('') + '</div>';
   }
+  return liens(tous.filter(sansCompte), 'Sans compte :') + liens(tous.filter(function (a) { return !sansCompte(a); }), 'Avec un compte :');
+}
+
+function _comprendreLeCadreRenduCollageRecherche(cfg) {
   // Revenir sur cet écran avec une réponse déjà collée : on le dit, et on continue sans rien refaire.
   var retour = _comprendreLeCadreRetourReponse(cfg);
   var suivant = '<button type="button" class="btn btn-primary" id="' + cfg.btnSuivantId + '">' +
@@ -2259,8 +2360,7 @@ function _comprendreLeCadreRenduCollageRecherche(cfg) {
     '<button type="button" class="btn btn-primary mt-2 mb-3" id="' + cfg.btnCopierId + '">' +
       '<i class="bi bi-clipboard"></i> Copier le texte</button>' +
     '<p class="small text-muted mb-1"><strong>1.</strong> Copiez le texte, ouvrez un assistant en ligne, collez.</p>' +
-    liens(assistantsSans, 'Sans compte :') +
-    liens(assistantsCompte, 'Avec un compte :') +
+    _comprendreLeCadreLiensAssistants() +
     (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('chatgpt-recherche-web') : '') +
     '<p class="small text-muted mb-1 mt-2"><strong>2.</strong> Copiez sa réponse et collez-la ici :</p>' +
     '<textarea id="' + cfg.reponseId + '" class="comprendre-le-cadre-textarea" rows="5" ' +
@@ -2656,12 +2756,13 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
       '</div>'
     : '';
   return '' +
-    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour('Retour au rayon') + '<h1>' + f.titre + '</h1>') +
+    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreEtat.ficheOrigine ? 'Retour à la fiche précédente' : 'Retour au rayon') + '<h1>' + f.titre + '</h1>') +
     _comprendreLeCadreBandeauAbandon(f) +
     // Passé six mois, un « Utile si... » qui cite un âge, une durée ou un montant n'est plus affiché (même raison que le texte : il a pu changer) ; la phrase générale dit à qui la fiche s'adresse.
     ((!enLigne && f.pour_qui && !(_comprendreLeCadreCiteDesChiffres(f.pour_qui) && _comprendreLeCadreFichePerimee(f, _comprendreLeCadreAujourdhui()))) ? '<p class="text-muted">' + f.pour_qui + '</p>' : '') +
     _comprendreLeCadreAvertissementPerime(f) +
     '<div class="comprendre-le-cadre-corps">' + _comprendreLeCadreCorpsAffiche(f) + '</div>' +
+    (_comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduQuestionAide(f) : '') +
     (enLigne ? '' : blocVoirAussi) +
     '<div class="comprendre-le-cadre-fiche-verif mt-4">' +
       '<p class="comprendre-le-cadre-verif-ligne">' +
@@ -3434,6 +3535,7 @@ function _comprendreLeCadreBrancherListeFiches() {
     btn.addEventListener('click', function () {
       _comprendreLeCadreEtat.ecran = 'fiche';
       _comprendreLeCadreEtat.ficheId = this.dataset.comprendreLeCadreOuvrirFiche;
+      _comprendreLeCadreEtat.ficheOrigine = '';
       pageComprendreLeCadre();
     });
   });
@@ -3542,6 +3644,7 @@ function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanc
     _comprendreLeCadreEtat.rayon = rayon;
     _comprendreLeCadreEtat.fiches = fiches;
     _comprendreLeCadreEtat.ficheId = ficheId;
+    _comprendreLeCadreEtat.ficheOrigine = '';
     pageComprendreLeCadre();
     if (provenanceLabel && typeof definirRetourModuleExterne === 'function') {
       definirRetourModuleExterne(provenanceLabel, provenanceRetour, provenanceRoute, 'comprendre-le-cadre');
@@ -3890,6 +3993,9 @@ window.comprendreLeCadreOuvrirAccueil = comprendreLeCadreOuvrirAccueil;
 if (typeof module !== 'undefined') {
   module.exports = {
     _comprendreLeCadreSocleRecherche: _comprendreLeCadreSocleRecherche,
+    _comprendreLeCadreEstFicheAide: _comprendreLeCadreEstFicheAide,
+    _comprendreLeCadreRenduBlocsAide: _comprendreLeCadreRenduBlocsAide,
+    _comprendreLeCadrePromptAide: _comprendreLeCadrePromptAide,
     _comprendreLeCadreParserFiche: _comprendreLeCadreParserFiche,
     _comprendreLeCadreParserDigest: _comprendreLeCadreParserDigest,
     _comprendreLeCadreDateChangement: _comprendreLeCadreDateChangement,

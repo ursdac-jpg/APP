@@ -204,7 +204,10 @@ function principal(args) {
   if (cmd === 'oublis') {
     const manque = T.oublis(racine, j), attente = T.bloques(j);
     if (attente.length) { console.log(attente.length + ' point(s) en attente de Denis :\n' + attente.map(function (b) { return '- ' + b.point + ' : ouvrir ' + b.lien + ' et relever ' + b.aRelever; }).join('\n')); }
-    if (!manque.length && aVerifier) { process.exit(1); }
+    // Consigne 906 de Denis : la tournée n'est pas finie tant qu'un compteur de 6 mois n'est pas reparti de zéro (ou n'attend son clic). Ne vaut que pour les tournées ouvertes depuis le 14/12/2026.
+    const compteurs = j.date >= '2026-12-14' ? require(path.join(code, 'outils', 'veilleCompteurs.js')).pasRevus(racine, j.date) : [];
+    if (compteurs.length) { console.log(compteurs.length + ' compteur(s) de 6 mois pas remis à zéro : node scripts/compteursChiffres.js --depuis ' + j.date); }
+    if (!manque.length && (aVerifier || compteurs.length)) { process.exit(1); }
     if (!manque.length) { console.log('Rien d\'oublié : ' + T.points(racine, j).length + ' points regardés.'); return; }
     console.log(manque.length + ' point(s) à faire :\n' + manque.map(function (p) { return '- ' + p.id + ' : ' + p.texte; }).join('\n')); process.exit(1);
   }

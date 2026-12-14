@@ -287,6 +287,7 @@ function modifierTerritoire(texte, demande, contexte) {
     const derniere = lu.sources.reduce(function (m, x) { return Math.max(m, x.i); }, 0);
     periodes.forEach(function (p) { entete = ecrirePeriodeEntete(entete, p.id, p.valeur, derniere); });
   }
+  if (chiffre) { entete = entete.replace(/^donnees_du:.*\r?\n?/m, ''); }   // des valeurs nouvelles : la date des données redevient celle de la vérification
   if (datation === 'redater') { entete = redaterEntete(entete, cx.aujourdhui); }
   lu.entete = entete;
   const sortie = territoireEnTexte(lu);
@@ -456,6 +457,7 @@ function modifierDigest(texte, demande, contexte) {
     const l = lu.sources.filter(function (x) { return x.url === e.sourceUrl; }).map(function (x) { return x.i; });
     entete = dateSources(entete, l, cx.aujourdhui);
   }
+  if (chiffre) { entete = entete.replace(/^donnees_du:.*\r?\n?/m, ''); }   // des valeurs nouvelles : la date des données redevient celle de la vérification
   if (datation === 'redater') { entete = redaterEntete(entete, cx.aujourdhui); }
   lu.entete = entete;
   const sortie = digestEnTexte(lu);

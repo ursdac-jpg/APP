@@ -9,3 +9,7 @@
 `node scripts/tournee.js passage E fait "<n mots, n signaux>"`
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire F : `docs/tournee/F-structures-adresses.md`), sans attendre Denis.
+
+## Le compteur des 6 mois des mots (consigne 906)
+
+`node scripts/compteursChiffres.js --depuis <début de la tournée>` donne les mots dont la date n'est pas repartie. Un mot qui suit une fiche repart avec elle. Les autres : relis la source du mot, puis `node scripts/compteursChiffres.js relue <mot> <mot>...` ; une valeur qui a changé se propose comme d'habitude. La tournée n'est finie que quand `oublis` ne signale plus aucun compteur.

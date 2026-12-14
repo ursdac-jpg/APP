@@ -13,6 +13,8 @@
 
 Chaque fiche « Chiffres » des Nouveautés explique son chiffre (consigne 850) : les phrases sont calculées dans `modules/comprendre-les-chiffres/index.js` (`plus`). Relis-les quand un chiffre change ; `npm test` refuse une fiche sans explication.
 
+**Le compteur des 6 mois repart de zéro** (consigne 906) : chaque fichier de chiffres confirmé sur sa source, sans rien à changer, se dépose avec `node scripts/compteursChiffres.js relue <fichier>.md ...` ; le clic de Denis le redate.
+
 `node scripts/tournee.js passage D fait "<ce qui a bougé>"`
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire E : `docs/tournee/E-lexique-reseau.md`), sans attendre Denis.

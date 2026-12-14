@@ -158,6 +158,7 @@ function creerServeur(options) {
         return repondreResultat(res, r);
       }
       // Les compléments d'information (consigne 884) : déposés dans « Lire et valider », lus ensuite par la tournée. Dossier privé, rien n'est publié.
+      case '/api/compteurs/lister': return repondreResultat(res, { ok: true, compteurs: require('./veilleCompteurs.js').lister(racine) });
       case '/api/complements/lister': return repondreResultat(res, { ok: true, complements: veilleComplements.lister(racine) });
       case '/api/complements/ajouter': {
         const d = new Date(), p2 = (n) => String(n).padStart(2, '0');
