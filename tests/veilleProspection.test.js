@@ -368,3 +368,16 @@ test('si FINESS ne répond pas, la recherche se termine quand même et le dit', 
   assert.deepStrictEqual(l.candidates.map((c) => c.nom), ['Atelier Bon']);
   assert.ok(/FINESS/.test(l.finess.avertissement));
 });
+
+test('« revu » : la fiche comparée sort de la liste à revoir, et revient si la source dit autre chose', async () => {
+  const { racine, dossier } = await preparerDecisions(REG_CC);
+  const orange = lireResultat({ racine, dossier }).candidates.find((c) => c.controle === 'orange');
+  assert.strictEqual(decider({ racine, dossier }, { op: 'trancher', id: orange.id, choix: 'meme', regId: 'cc-ivs-24' }).ok, true);
+  assert.strictEqual(decider({ racine, dossier }, { op: 'revu', id: 'cc-ivs-24' }).ok, true);
+  assert.ok(!lireResultat({ racine, dossier }).recoupement.aRevoir.some((z) => z.id === 'cc-ivs-24'));
+  assert.strictEqual(decider({ racine, dossier }, { op: 'revu', id: 'cc-ivs-24' }).ok, false, 'elle n\'est plus à revoir');
+  const d = lireDecisions(dossier);
+  d.revues['cc-ivs-24'].tel = '000000000';
+  fs.writeFileSync(path.join(dossier, 'decisions.json'), JSON.stringify(d));
+  assert.ok(lireResultat({ racine, dossier }).recoupement.aRevoir.some((z) => z.id === 'cc-ivs-24'));
+});

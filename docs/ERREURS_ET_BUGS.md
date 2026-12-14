@@ -442,3 +442,15 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 - **Cause** : le test ne regardait que la réponse du serveur.
 - **Correction** : un titre de page « domaine à vendre ou parqué » vaut « le site n’existe plus ».
 - **Encore à faire** : une page qui renvoie vers l’accueil du même site n’est pas signalée (vu sur deux pages d’offres).
+
+## 14/12/2026 : prospection, une fiche à revoir restait comptée pour toujours
+
+- **Symptôme** : le compteur de la prospection ne descendait pas, même après comparaison et mise à jour des fiches existantes.
+- **Cause** : la liste « à revoir » n’avait aucune décision « traitée ».
+- **Corrigé** : décision `revu` (la fiche revient seulement si la source dit autre chose). Test ajouté. Reste : aucun bouton à l’écran pour la donner soi-même.
+
+## 14/12/2026 : repères des téléphones mal appliqués (outil de veille)
+
+- **Symptôme** : une ligne du sas « Téléphones » notée « À regarder » restait « Jamais vérifiée » ; 42 structures aux numéros vérifiés restaient aussi « Jamais vérifiée ».
+- **Cause** : la liste des fiches déjà regardées n’était lue que pour les structures et les employeurs ; au dépôt, aucun repère « vérifié » n’avait été posé.
+- **Corrigé** : liste lue aussi pour les téléphones ; base « numero-recoupe » ajoutée et posée sur les 42 fiches. **Règle** : après un dépôt au sas, compter les trois cases à l’écran avant d’annoncer un résultat.

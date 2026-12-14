@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-14 | Droits et règles, Nouveautés | « Où suivre ces sujets » : 17 sites ajoutés (santé et mutuelles, formation et jeunes, handicap, logement, retraite, étrangers, pétitions) | à condenser
 2026-12-13 | Droits et règles, Comprendre le cadre, Lexique | Deux fiches nouvelles sur le financement (qui paie l'aide au retour à l'emploi ; le Fonds social européen), « qui paie » ajouté à la fiche clause sociale, mot « Fonds social européen » ; trois règles européennes sous « En discussion » (salaires dans les offres, plateformes, carte du handicap) | à condenser
 2026-12-13 | Droits et règles | Nouvelle fiche sur les points de pénibilité ; fiche démission pour reconversion complétée (conditions en tête, que faire si on a déjà démissionné) | à condenser
 2026-12-13 | Qui fait quoi, Comprendre les chiffres, Ce qui a changé | tous les liens retestés : adresses remises à jour, sites en panne cachés avec leur téléphone | interne (correction, voir Problèmes corrigés)

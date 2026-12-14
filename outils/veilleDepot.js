@@ -1130,7 +1130,7 @@ function creerDepot(racine, options) {
       const tn = lireOuNull(path.resolve(racine, sansNumero.CHEMIN.join('/')));
       sansNumero.cartesSansNumero(regs, tn ? tn.toString('utf8') : '', aujourdhui(), r.lignes.map(function (x) { return x.valeurs.cible; })).forEach(function (c) { r.lignes.push(c); });
     }
-    if (r.ok) { r.aujourdhui = aujourdhui(); annoterEtablissements(r.lignes); if (f === 'employeurs') { annoterPresenceEnseignes(r.lignes); } const tp = lireOuNull(path.resolve(racine, prevalidees.CHEMIN.join('/'))); prevalidees.annoter(f, r.lignes, tp ? tp.toString('utf8') : ''); if (f === 'employeurs' || f === 'lieux') { const tr = lireOuNull(path.resolve(racine, regardees.CHEMIN.join('/'))); regardees.annoter(r.lignes, tr ? tr.toString('utf8') : ''); const tss = lireOuNull(path.resolve(racine, sansSite.CHEMIN.join('/'))); sansSite.annoter(f, r.lignes, tss ? tss.toString('utf8') : '', aujourdhui()); } }
+    if (r.ok) { r.aujourdhui = aujourdhui(); annoterEtablissements(r.lignes); if (f === 'employeurs') { annoterPresenceEnseignes(r.lignes); } const tp = lireOuNull(path.resolve(racine, prevalidees.CHEMIN.join('/'))); prevalidees.annoter(f, r.lignes, tp ? tp.toString('utf8') : ''); if (f === 'employeurs' || f === 'lieux' || f === 'complements') { const tr = lireOuNull(path.resolve(racine, regardees.CHEMIN.join('/'))); regardees.annoter(r.lignes, tr ? tr.toString('utf8') : ''); } if (f === 'employeurs' || f === 'lieux') { const tss = lireOuNull(path.resolve(racine, sansSite.CHEMIN.join('/'))); sansSite.annoter(f, r.lignes, tss ? tss.toString('utf8') : '', aujourdhui()); } }
     return r;
   }
 

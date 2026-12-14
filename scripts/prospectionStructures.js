@@ -523,9 +523,9 @@ const CHOIX_TRANCHE = ['meme', 'demenage', 'antenne', 'autre'];
 function cleSiret(c) { return /^\d{14}$/.test(String(c.siret || '')) ? 'siret:' + c.siret : ''; }
 function cleNom(nom, commune, dep) { return 'nom:' + slug(nom) + '|' + slug(commune) + '|' + dep; }
 function clesDe(c) { return [cleSiret(c), cleNom(c.nom, c.commune, c.dep)].filter(Boolean); }
-function decisionsVides() { return { ecartees: {}, tranchees: {}, remises: {} }; }
+function decisionsVides() { return { ecartees: {}, tranchees: {}, remises: {}, revues: {} }; }
 function lireDecisions(dossier) {
-  try { const d = JSON.parse(fs.readFileSync(path.join(dossier, 'decisions.json'), 'utf8')); return { ecartees: d.ecartees || {}, tranchees: d.tranchees || {}, remises: d.remises || {} }; } catch (e) { return decisionsVides(); }
+  try { const d = JSON.parse(fs.readFileSync(path.join(dossier, 'decisions.json'), 'utf8')); return { ecartees: d.ecartees || {}, tranchees: d.tranchees || {}, remises: d.remises || {}, revues: d.revues || {} }; } catch (e) { return decisionsVides(); }
 }
 function ecrireDecisions(dossier, d) {
   fs.mkdirSync(dossier, { recursive: true });
@@ -607,7 +607,8 @@ function lireResultat(options) {
       if (deja) { raisons.forEach(function (z) { if (deja.raisons.indexOf(z) === -1) { deja.raisons.push(z); } }); return; }
       aRevoir.push({ id: g.id, type: g.type, nom: g.nom, commune: g.commune, dep: g.dep, telRegistre: g.tel || '', siteRegistre: g.site || '', raisons: raisons, retrouveParLe: 'votre décision', sourceNom: c.nom, sourceTel: c.tel || '', sourceSite: c.site || '', sourceMaj: t.date, siret: '' });
     });
-    recoupement = Object.assign({}, r.recoupement, { aRevoir: aRevoir });
+    // Une fiche déjà revue (ses données comparées et mises à jour) ne revient que si la source dit autre chose qu'au moment de la relecture.
+    recoupement = Object.assign({}, r.recoupement, { aRevoir: aRevoir.filter(function (x) { const v = dec.revues[x.id]; return !v || v.tel !== chiffres9(x.sourceTel) || v.site !== (x.sourceSite || ''); }) });
   }
   const ecarteesParVous = Object.keys(dec.ecartees).map(function (k) { const e = dec.ecartees[k]; return { cle: k, nom: e.nom, commune: e.commune, dep: e.dep, raison: e.raison, texte: e.texte || '', date: e.date }; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
   const ecarteesOffice = (r.ecartees || []).map(function (e) { const cle = e.cle || cleNom(e.nom, e.commune, e.dep); return Object.assign({}, e, { cle: cle, remise: !!dec.remises[cle] }); });
@@ -659,6 +660,10 @@ function decider(options, donnees) {
     if (!reg) { return { ok: false, erreur: 'Cette fiche ne ressemble pas à celle indiquée.' }; }
     const ancien = chercherDecision(dec.tranchees, c); if (ancien) { delete dec.tranchees[ancien]; }
     dec.tranchees[cleNom(c.nom, c.commune, c.dep)] = { cles: clesDe(c), choix: d.choix, regId: reg.id, regNom: reg.nom, date: date, cand: { nom: c.nom, commune: c.commune, dep: c.dep, tel: c.tel, site: c.site, adresse: c.adresse } };
+  } else if (d.op === 'revu') {
+    const x = rr.recoupement && rr.recoupement.aRevoir.find(function (y) { return y.id === d.id; });
+    if (!x) { return { ok: false, erreur: 'Cette fiche n\'est pas à revoir.' }; }
+    dec.revues[x.id] = { tel: chiffres9(x.sourceTel), site: x.sourceSite || '', date: date };
   } else if (d.op === 'detrancher') {
     if (!dec.tranchees[d.cle]) { return { ok: false, erreur: 'Cette décision n\'existe pas.' }; }
     delete dec.tranchees[d.cle];
