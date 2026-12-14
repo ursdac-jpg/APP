@@ -7,7 +7,6 @@ manucentre-limoges | employeurs | 05 55 36 27 04 | https://www.manucentre.fr/
 corolle-limoges | employeurs | 05 55 79 41 58 | https://www.fleurs-corolle.fr/
 pharmacie-saint-martial-limoges | employeurs | 05 55 34 23 99 | https://www.pharmacie-stmartial.com/
 saveurs-fermieres-limoges | employeurs | 05 55 79 88 51 | https://www.saveurs-fermieres.fr/
-centre-rnpc-limoges-limoges | employeurs | 06 61 94 73 01 | https://www.openstreetmap.org/node/9680136717
 pharmacie-jourdan-limoges | employeurs | 05 55 77 67 64 | https://pharmacies.giphar.fr/nouvelle-aquitaine/haute-vienne/limoges/pharmacie-jourdan-limoges-627
 pharmacie-du-tilleul-limoges | employeurs | 05 55 01 31 62 | https://pharmaciedutilleul.santalis.fr/
 pharmacie-de-landouge-limoges | employeurs | 05 55 34 51 87 | https://www.pharmacie-de-landouge-limoges.fr/
@@ -20,7 +19,6 @@ pharmacie-denis-dussoubs-limoges | employeurs | 05 55 77 44 94 | https://pharmac
 pharmacie-de-fleurus-limoges | employeurs | 05 55 34 19 84 | https://pharmaciedefleurus.mesoigner.fr/
 pharmacie-du-midi-limoges | employeurs | 05 55 34 45 19 | https://pharmaciedumidi-limoges.giropharm.fr/
 la-petite-graine-limoges | employeurs | 05 87 19 67 47 | https://www.restaurant-la-petite-graine-limoges.com/
-la-fabrique-du-cafe-limoges | employeurs | 05 55 14 28 16 | https://www.openstreetmap.org/node/2780011704
 le-pont-saint-etienne-limoges | employeurs | 05 55 30 52 54 | https://lepontsaintetienne.fr/
 le-geyracois-limoges | employeurs | 05 55 32 58 51 | https://www.geyracois-restaurant.fr/
 mojo-limoges | employeurs | 05 55 71 30 11 | https://www.mojolimoges.fr/

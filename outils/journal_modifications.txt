@@ -6150,3 +6150,7 @@
 2026-12-14 14:24 | employeurs | audition-sante | modifiée
 2026-12-14 14:24 | employeurs | carglass | modifiée
 2026-12-14 14:24 | employeurs | spar | modifiée
+2026-12-14 14:59 | liens | service-public-aah-rsa | ajoutée
+2026-12-14 14:59 | cadre | handicap-fin-du-cumul-ass-aah-au-31-decembre-2026 | modifiée | 2026-12-14 : ajout d’un paragraphe sur le RSA, d’après la page officielle ouverte le 14/12/2026
+2026-12-14 15:00 | employeurs | centre-rnpc-limoges-limoges | retirée (Fermeture d’établissement)
+2026-12-14 15:00 | employeurs | la-fabrique-du-cafe-limoges | retirée (Fermeture d’établissement)
