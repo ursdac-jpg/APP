@@ -6012,7 +6012,17 @@ function _clnGenreEtDate(ajoutee, dateDonnees) {
   return { genre: 'nouvelle', date: ajoutee };
 }
 
-// Une fiche par territoire : { bref, change, rows: [[libellé, valeur]], sources: [{texte, url}] }, ou null si la ligne manque dans le digest.
+// Second niveau de lecture (consignes 850 et 869) : chaque fiche porte `plus`, des phrases qui expliquent le chiffre et aident à le lire.
+// Elles sont calculées à partir des mêmes données que le tableau : aucun nombre n'est écrit ici, et elles restent justes quand les données changent.
+var COMPRENDRE_LES_CHIFFRES_PLUS_TITRE = 'Les chiffres en détail';
+// 1 : en hausse ; -1 : en baisse ; 0 : écart trop petit pour compter ; null : une des deux valeurs manque.
+function _clnSens(avant, apres, seuil) {
+  var a = _comprendreLesChiffresNombre(avant), b = _comprendreLesChiffresNombre(apres);
+  if (a === null || b === null) { return null; }
+  return Math.abs(b - a) < seuil ? 0 : (b > a ? 1 : -1);
+}
+
+// Une fiche par territoire : { bref, change, rows: [[libellé, valeur]], plus: [phrase], sources: [{texte, url}] }, ou null si la ligne manque dans le digest.
 function _clnChomage(dg, code, L) {
   var e = _clnEntree(dg, 'chomage', code);
   if (!e || !e.valeur) { return null; }
@@ -6020,7 +6030,19 @@ function _clnChomage(dg, code, L) {
   if (e.precedent) { rows.push(['Trimestre d’avant', e.precedent]); }
   if (e.anPrecedent) { rows.push(['Un an plus tôt', e.anPrecedent]); }
   var suite = e.precedent ? ' Il était de ' + e.precedent + ' le trimestre d’avant' + (e.anPrecedent ? ' et de ' + e.anPrecedent + ' un an plus tôt' : '') + '.' : '';
+  var taux = _comprendreLesChiffresNombre(e.valeur), plus = [];
+  if (taux !== null) { plus.push('Ce que veut dire ce chiffre : sur 100 personnes qui travaillent ou cherchent un emploi en ' + L + ', environ ' + Math.round(taux) + ' sont sans emploi et en cherchent un.'); }
+  var court = _clnSens(e.precedent, e.valeur, 0.2), an = _clnSens(e.anPrecedent, e.valeur, 0.2);
+  if (court !== null) { plus.push(court === 0 ? 'Depuis le trimestre d’avant, il a très peu bougé.' : 'Depuis le trimestre d’avant, il a ' + (court > 0 ? 'monté : le chômage gagne un peu de terrain.' : 'baissé : le chômage recule un peu.')); }
+  if (an !== null) { plus.push(an === 0 ? 'Il est à peu près au même niveau qu’il y a un an.' : 'Il est plus ' + (an > 0 ? 'haut' : 'bas') + ' qu’il y a un an.'); }
+  var fr = code === 'fr' ? null : _clnEntree(dg, 'chomage', 'fr');
+  if (fr && _clnPeriode(fr.date) === per) {
+    var ecart = _clnSens(fr.valeur, e.valeur, 0.3);
+    if (ecart !== null) { plus.push('En France, au même moment, il est de ' + fr.valeur + ' : en ' + L + ', il est ' + (ecart === 0 ? 'proche de ce niveau.' : (ecart > 0 ? 'plus haut.' : 'plus bas.'))); }
+  }
+  plus.push('Ce que ce chiffre ne dit pas : vos chances à vous. Elles dépendent du métier cherché, du lieu et de votre parcours.');
   return {
+    plus: plus, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE,
     bref: 'En ' + L + ', le taux de chômage est de ' + e.valeur + ' au ' + per + '.' + suite,
     change: 'Dernier chiffre connu en ' + L + ' : ' + e.valeur + ' au ' + per + (e.precedent ? ', contre ' + e.precedent + ' le trimestre d’avant' : '') + '.',
     rows: rows, sources: _clnSource(e)
@@ -6036,7 +6058,12 @@ function _clnInscrits(dg, code, L) {
   if (ev !== null) { rows.push(['Évolution sur un an', _clnSigne(ev, 1)]); }
   if (ld && ld.valeur) { rows.push(['Inscrites depuis un an ou plus', ld.valeur]); }
   var src = _clnSource(e);
+  var plus = ['Ce chiffre compte les personnes inscrites à France Travail qui n’ont eu aucune activité pendant la période (la « catégorie A »).'];
+  if (ev !== null) { plus.push(Math.abs(ev) < 0.5 ? 'Sur un an, leur nombre a très peu changé en ' + L + '.' : 'Sur un an, leur nombre a ' + (ev > 0 ? 'augmenté' : 'baissé') + ' en ' + L + '.'); }
+  if (ld && ld.valeur) { plus.push('La ligne « depuis un an ou plus » montre la part des inscriptions qui durent : une recherche longue est fréquente, ce n’est pas un échec.'); }
+  plus.push('Ce nombre décrit un territoire. Il ne dit rien de votre situation à vous.');
   return {
+    plus: plus, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE,
     bref: _clnMaj1(_clnEnviron(e.valeur).replace(/ personnes$/, '')) + ' personnes sont inscrites à France Travail en ' + L + ' sans aucune activité (' + e.date + ')' + tendance + '.',
     change: 'Dernier chiffre connu en ' + L + ' : ' + _clnEnviron(e.valeur) + ' sans aucune activité (' + e.date + ')' + tendance + '.',
     rows: rows, sources: src
@@ -6050,7 +6077,11 @@ function _clnOffres(dg, code, L) {
   if (mp) { rows.push(['À la fin du trimestre d’avant', 'environ ' + mp[1].replace(/\s+/g, ' ')]); }
   if (emb && emb.valeur) { rows.push(['Embauches de plus d’un mois (' + String(emb.date).split(',')[0] + ')', emb.valeur]); }
   var phrase = 'Environ ' + _clnEnviron(e.valeur).replace(/^environ /i, '').replace(/ offres$/, '') + ' offres d’emploi ont été diffusées en ' + L + ' sur les douze derniers mois (' + e.date + ').' + (e.repere ? ' ' + _clnApos(e.repere) : '');
-  return { bref: phrase, change: phrase, rows: rows, sources: _clnSource(e) };
+  var plus = ['Ce chiffre compte les annonces d’emploi diffusées pendant douze mois en ' + L + '. Une annonce n’est pas toujours un emploi en plus : beaucoup proposent un contrat très court.'];
+  var sens = mp ? _clnSens(mp[1], e.valeur, 1) : null;
+  if (sens !== null) { plus.push(sens === 0 ? 'Il y en a à peu près autant qu’à la fin du trimestre d’avant.' : 'Il y en a ' + (sens > 0 ? 'plus' : 'moins') + ' qu’à la fin du trimestre d’avant.'); }
+  plus.push('Pour vous : moins d’annonces ne veut pas dire aucune. Des embauches se font aussi sans annonce, par une candidature spontanée ou par une connaissance.');
+  return { bref: phrase, change: phrase, rows: rows, plus: plus, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSource(e) };
 }
 function _clnEmploiSalarie(dg, code, L) {
   var e = _clnEntree(dg, 'emploi-salarie', code);
@@ -6059,7 +6090,13 @@ function _clnEmploiSalarie(dg, code, L) {
   for (var i = s.length - 1; i >= 0 && rows.length < 3; i--) { rows.push([_clnLibTrimestre(s[i].label), _clnSigne(s[i].v, 1)]); }
   if (!rows.length) { rows.push(['Au ' + e.date, e.valeur]); }
   var phrase = 'Au ' + e.date + ', l’emploi salarié a évolué de ' + (v === null ? e.valeur : _clnSigne(v, 1)) + ' en ' + L + ' sur le trimestre.' + (e.repere ? ' ' + _clnApos(e.repere) : '');
-  return { bref: phrase, change: phrase, rows: rows, sources: _clnSource(e) };
+  var plus = ['Ce pourcentage dit si le nombre de salariés a monté ou baissé en trois mois en ' + L + '.'];
+  if (v !== null) {
+    var mille = Math.round(Math.abs(v) * 10);
+    plus.push(mille === 0 ? 'Il n’a presque pas bougé : à peu près autant d’emplois qu’au trimestre d’avant.' : 'En clair : pour 1 000 emplois, environ ' + mille + ' de ' + (v > 0 ? 'plus' : 'moins') + ' qu’au trimestre d’avant.');
+  }
+  plus.push('Ce chiffre ne dit pas dans quels métiers : la fiche des métiers qui recrutent donne des pistes.');
+  return { bref: phrase, change: phrase, rows: rows, plus: plus, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSource(e) };
 }
 
 // Fiches qui s'adaptent au territoire choisi.
@@ -6094,11 +6131,15 @@ function _clnSalaires(doc) {
   var phrase = 'En ' + an + ', les salariés du privé ont gagné en moyenne ' + fe(moy.n) + ' net par mois, comme à temps plein.' +
     (med ? ' La moitié d’entre eux ont gagné moins de ' + fe(med.n) + '.' : '');
   var g = _clnGenreEtDate(COMPRENDRE_LES_CHIFFRES_AJOUTEE_SALAIRES, doc.verifie_le);
+  var plus = ['La moyenne additionne tous les salaires puis les partage. Quelques salaires très élevés la tirent vers le haut.',
+    'La médiane coupe en deux : la moitié des salariés gagnent moins, l’autre moitié plus. Elle ressemble davantage à un salaire ordinaire.' + (med && med.n < moy.n ? ' Ici, elle est plus basse que la moyenne de ' + fe(moy.n - med.n) + '.' : ''),
+    'Ces salaires sont nets (après les cotisations, avant l’impôt sur le revenu) et comptés comme à temps plein. À temps partiel, la somme reçue est plus petite.',
+    'Pour vous : c’est un repère pour situer une offre, pas ce que vous devez gagner. Le salaire dépend du métier, du lieu et de l’expérience.'];
   return { id: 'salaires-france', titre: 'Les salaires en France en ' + an + ' : ' + fe(moy.n) + ' net par mois en moyenne', cadre: 'salaires', genre: g.genre, date: g.date,
     quiSert: 'Utile si vous voulez un repère sur ce que gagnent les salariés en France.',
     note: 'Ce sont des chiffres pour toute la France. Les chiffres par département paraissent plus tard.',
     vers: { libelle: 'les salaires', aide: 'La moyenne, la médiane et ce que veut dire la différence entre les deux.' }, ancre: 'comprendre-les-chiffres-carte-smic-salaires', territoires: [],
-    par: { tous: { bref: phrase, change: phrase, rows: rows, sources: moy.src ? [{ texte: 'Source : ' + moy.src.titre + '.', url: moy.src.url }] : [] } } };
+    par: { tous: { bref: phrase, change: phrase, rows: rows, plus: plus, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: moy.src ? [{ texte: 'Source : ' + moy.src.titre + '.', url: moy.src.url }] : [] } } };
 }
 
 // Construit la liste des fiches « Chiffres ». `sources` = { digest, smic, bmo, salaires } (chacun peut manquer : la fiche correspondante n'est alors pas dessinée), `aujIso` = « AAAA-MM-JJ ».
@@ -6146,9 +6187,16 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
     var panier = '100 € de courses d’il y a un an coûtent en moyenne ' + _comprendreLesChiffresFormatDecimal(100 + D.sur_un_an, 2) + ' € aujourd’hui.';
     var change = P.mois ? 'L’inflation est passée de ' + pc(P.sur_un_an) + ' en ' + moisPrec + ' à ' + pc(D.sur_un_an) + ' en ' + moisTxt + '.' : 'L’inflation est de ' + pc(D.sur_un_an) + ' sur un an en ' + moisTxt + '.';
     var gi = _clnGenreEtDate(ajoutee, D.publie_le);
+    var plusI = ['L’inflation mesure de combien les prix augmentent en moyenne sur un an. À ' + pc(D.sur_un_an) + ', ' + panier.charAt(0).toLowerCase() + panier.slice(1)];
+    if (P.mois && typeof P.sur_un_an === 'number') {
+      plusI.push(Math.abs(D.sur_un_an - P.sur_un_an) < 0.05 ? 'La hausse est la même que le mois d’avant.' : (D.sur_un_an > P.sur_un_an ? 'Les prix montent plus vite que le mois d’avant.' : 'Les prix montent moins vite que le mois d’avant. Attention : ils ne baissent pas, ils augmentent seulement moins vite.'));
+    }
+    if (typeof D.energie === 'number' && D.energie > D.sur_un_an) { plusI.push('L’énergie augmente plus que le reste. La hausse se sent davantage avec beaucoup de route ou un logement long à chauffer.'); }
+    plusI.push('Pour vous : votre hausse à vous dépend de ce que vous achetez. Elle peut être plus forte ou plus faible que cette moyenne.');
     base({ id: 'inflation', titre: 'L’inflation ' + _clnDeMois(moisTxt) + ' : ' + pc(D.sur_un_an) + ' sur un an', cadre: 'prix', genre: gi.genre, date: gi.date,
       quiSert: 'Utile si vous voulez savoir de combien les prix ont augmenté.', note: '', vers: { libelle: 'l’inflation', aide: 'Le graphique sur 12 mois, sur 5 ans, les prix poste par poste et l’explication.' }, ancre: 'carte-inflation',
       territoires: [], par: { tous: {
+        plus: plusI, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE,
         bref: 'Les prix ont augmenté de ' + pc(D.sur_un_an) + ' en un an (' + moisTxt + '). ' + panier + (typeof D.energie === 'number' ? ' L’énergie pèse le plus : ' + _clnSigne(D.energie, 1) + ' sur un an.' : '') + provisoire,
         change: change + (typeof D.energie === 'number' ? ' L’énergie pèse le plus : ' + _clnSigne(D.energie, 1) + ' sur un an.' : '') + provisoire,
         rows: rows, sources: (I.sources || []).concat(det && det.source ? [det.source] : []).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
@@ -6161,7 +6209,7 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
         quiSert: '', note: '', vers: { libelle: 'l’inflation', aide: 'Le graphique sur 12 mois, sur 5 ans, les prix poste par poste et l’explication.' }, ancre: 'carte-inflation', territoires: [],
         par: { tous: { avenir: 'L’Insee publiera ce chiffre le ' + dpub + '. D’ici là, le chiffre à retenir reste celui ' + _clnDeMois(moisTxt) + ' : ' + pc(D.sur_un_an) + ' sur un an.',
         // Second niveau de lecture (« Lire plus d’informations ») : ce que veut dire le chiffre, puis où l'on en est aujourd'hui.
-        plus: ['L’inflation mesure de combien les prix augmentent en moyenne sur un an. À ' + pc(D.sur_un_an) + ', ' + panier.charAt(0).toLowerCase() + panier.slice(1), 'Le nouveau chiffre remplacera celui-ci dès sa publication. Cette fiche indiquera alors ce qui a changé.' + provisoire], plusTitre: 'Où on en est aujourd’hui', rows: rows, sources: (I.sources || []).slice(0, 1).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
+        plus: ['L’inflation mesure de combien les prix augmentent en moyenne sur un an. À ' + pc(D.sur_un_an) + ', ' + panier.charAt(0).toLowerCase() + panier.slice(1), 'Le nouveau chiffre remplacera celui-ci dès sa publication. Cette fiche indiquera alors ce qui a changé.' + provisoire, 'Pour vous : aucune démarche à faire. Ce chiffre dit seulement à quelle vitesse les prix montent.'], plusTitre: 'Où on en est aujourd’hui', rows: rows, sources: (I.sources || []).slice(0, 1).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
     }
   }
   // --- Smic (tant que sa vérification a moins de six mois) ---
@@ -6172,9 +6220,15 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
     if (S.mensuel_net_indicatif) { rs.push(['Smic mensuel net, à titre indicatif', _comprendreLesChiffresFormatEuros(S.mensuel_net_indicatif)]); }
     if (SP.horaire_brut) { rs.push(['Smic horaire brut avant (' + (_comprendreLesChiffresDateEnClair(SP.effet) || SP.effet) + ')', _comprendreLesChiffresFormatEuros(SP.horaire_brut)]); }
     if (S.pourcentage) { rs.push(['Hausse', _clnSigne(S.pourcentage, 2)]); }
+    var plusS = ['Le Smic est le salaire le plus bas pour une heure de travail. Quelques exceptions existent, par exemple pour l’apprentissage.'];
+    var gain = SP.horaire_brut ? S.mensuel_brut_35h * (S.horaire_brut - SP.horaire_brut) / S.horaire_brut : 0;   // la durée du mois vient des données elles-mêmes
+    if (gain > 0) { plusS.push('Avec la dernière hausse, un temps plein gagne environ ' + _comprendreLesChiffresFormatEuros(Math.round(gain)) + ' brut de plus par mois.'); }
+    plusS.push('« Brut » : avant les cotisations. « Net » : ce qui arrive sur le compte.' + (S.mensuel_net_indicatif ? ' Pour un temps plein, c’est environ ' + _comprendreLesChiffresFormatEuros(S.mensuel_net_indicatif) + ' net par mois.' : ''));
+    plusS.push('Pour vous : regardez le taux horaire brut sur votre fiche de paie. À temps partiel, le salaire du mois suit le nombre d’heures.');
     base({ id: 'smic', titre: 'Le Smic horaire brut : ' + _comprendreLesChiffresFormatEuros(S.horaire_brut) + ' depuis le ' + eff, cadre: 'salaires', genre: gs.genre, date: gs.date,
       quiSert: 'Utile si vous voulez connaître le salaire minimum.', note: 'Le net est indicatif : il dépend de la situation de chacun.', vers: { libelle: 'le Smic', aide: 'La valeur du Smic, ce qu’il veut dire en net et en salaire mensuel.' }, ancre: 'carte-smic', territoires: [],
       par: { tous: {
+        plus: plusS, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE,
         bref: 'Le Smic horaire brut est de ' + _comprendreLesChiffresFormatEuros(S.horaire_brut) + ' depuis le ' + eff + ', soit ' + _comprendreLesChiffresFormatEuros(S.mensuel_brut_35h) + ' brut par mois pour 35 heures par semaine.',
         change: SP.horaire_brut ? 'Le Smic horaire brut est passé de ' + _comprendreLesChiffresFormatEuros(SP.horaire_brut) + ' à ' + _comprendreLesChiffresFormatEuros(S.horaire_brut) + ' le ' + eff + '.' : 'Le Smic horaire brut est de ' + _comprendreLesChiffresFormatEuros(S.horaire_brut) + ' depuis le ' + eff + '.',
         rows: rs, sources: ((sm.smic.sources) || []).map(function (s) { return { texte: 'Source : ' + s.nom + '.', url: s.url }; }) } } });
@@ -6190,7 +6244,10 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
       if (!d || !d.metiers || !d.metiers.length) { return; }
       var trois = d.metiers.slice(0, 3).map(function (m) { return m.nom.charAt(0).toLowerCase() + m.nom.slice(1); });
       var phrase = 'En ' + t.libelle + ', les employeurs pensent embaucher surtout : ' + trois.join(' ; ') + '. Ce sont des intentions d’employeurs (enquête ' + bmo.annee + '), pas des embauches garanties.';
-      pb[t.cle] = { bref: phrase, change: phrase, sources: [{ texte: 'Source : ' + bmo.source.nom + '.', url: bmo.source.url }],
+      var plusM = ['Ce sont les métiers pour lesquels les employeurs disent vouloir embaucher, d’après une enquête faite une fois par an.',
+        '« Au moins » veut dire que le vrai nombre peut être plus grand : les très petits nombres sont masqués.',
+        'Pour vous : un métier de la liste n’est pas une embauche garantie, et un métier absent n’est pas fermé. C’est une piste à creuser.'];
+      pb[t.cle] = { bref: phrase, change: phrase, plus: plusM, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: [{ texte: 'Source : ' + bmo.source.nom + '.', url: bmo.source.url }],
         rows: d.metiers.map(function (m) { return [_clnMaj1(m.nom), 'au moins ' + _comprendreLesChiffresFormatDecimal(m.met, 0)]; }) };
       tb.push(t.cle);
     });

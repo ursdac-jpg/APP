@@ -94,7 +94,7 @@ La tournée est longue et tient d'ordinaire en plusieurs séances. Elle reprend 
 ## Tout passe par la fenêtre « Lire et valider » (consigne 881)
 
 - **Tout ce que la tournée capte, rédige ou met à jour attend dans la fenêtre** avant d'exister dans l'application : sas, liste des mots, ou proposition d'écran, avec une entrée dans `resultats`. Cela vaut aussi pour une fiche ou une mise à jour que Denis demande pendant la tournée : elle va dans son sas, jamais écrite directement.
-- **Un seul bouton** : « C'est bon, je valide » publie tout, y compris les chiffres, le portrait, l'Europe et la note du réseau, puis ajoute la ligne « Nouveautés » et date les tâches. Denis ne doit aller sur aucun autre écran : une proposition qui resterait bloquée (partie manquante, valeur « à vérifier ») se complète avant le bilan.
+- **Un seul bouton** : « C'est bon, je valide » publie tout, y compris les chiffres, le portrait, l'Europe et la note du réseau, puis date les tâches. Aucune ligne n'entre dans les « nouveautés de l'application » : elles ne disent que ce qui change dans l'application (consigne 852). Denis ne doit aller sur aucun autre écran : une proposition qui resterait bloquée (partie manquante, valeur « à vérifier ») se complète avant le bilan.
 - Une proposition `chiffres.md`, `portrait.md` ou `ue.md` est **complète** (toutes les parties de la version actuelle), sinon le bouton la refuse.
 - Jamais de `lexique.md` pendant la tournée : les mots se rédigent en entier avec `node scripts/tournee.js mots`.
 

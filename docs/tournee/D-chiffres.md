@@ -11,6 +11,8 @@
 4. Les textes qui commentent un chiffre sont écrits **avec Denis** : liste-les au bilan, propose la phrase, ne la publie pas seul.
 5. Propositions : `chiffres.md`, `portrait.md`, `ue.md` , chacun **complet** (toutes les parties de la version actuelle, aucune valeur « à vérifier »). Ils sont publiés par le bouton « C'est bon, je valide » avec le reste.
 
+Chaque fiche « Chiffres » des Nouveautés explique son chiffre (consigne 850) : les phrases sont calculées dans `modules/comprendre-les-chiffres/index.js` (`plus`). Relis-les quand un chiffre change ; `npm test` refuse une fiche sans explication.
+
 `node scripts/tournee.js passage D fait "<ce qui a bougé>"`
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire E : `docs/tournee/E-lexique-reseau.md`), sans attendre Denis.

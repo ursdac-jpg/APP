@@ -420,3 +420,11 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 - **Symptôme** : « C'est bon, je valide » refusait les six éléments (« Les vérifications automatiques ont échoué »), fiches comprises. Deux « [object Object] » s'affichaient aussi à la place du texte des fiches.
 - **Cause** : l'outil écrivait la carte sans la ligne « Revoir le », que les contrôles exigent ; une seule carte refusée annule toute la publication. La fenêtre affichait le corps d'une fiche sans le mettre en texte.
 - **Correction** : la date de retour est écrite avec la carte (date annoncée dans le texte, sinon une semaine plus tard) ; le texte des fiches s'affiche avant et après. Règle : un nouveau type de contenu se teste jusqu'à la publication, pas seulement jusqu'au sas.
+
+
+## Nouveautés, « Droits et règles » : les anciens éléments disparaissaient à la seconde visite (14/12/2026)
+
+- **Symptôme** : « Abandonné » montrait six mesures, puis zéro avec le filtre grisé après un passage par une autre partie (20 éléments perdus en tout).
+- **Cause** : `_nvBrancherRegles` relisait les six derniers mois à chaque visite, mais ne relisait les mois anciens qu’à la première.
+- **Correction** : une fois tous les mois lus, ils sont tous redemandés (`modules/nouveautes/index.js`), avec un test.
+- **Leçon** : tester un écran à sa seconde visite, pas seulement à la première. Une cause annoncée doit avoir été reproduite : la première réponse (« mis en ligne seulement ce soir ») était une supposition.

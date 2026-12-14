@@ -32,7 +32,6 @@ test('l’écran : ce qui partira, ce qu’il faut lire d’abord, ce qui est pr
   assert.equal(p.ecartes.length, 1);
   assert.deepEqual(p.premier.map((x) => x.titre), ['Aide au permis', 'Prime de Noël']);
   assert.deepEqual(p.presse.map((x) => x.titre), ['Prime de Noël']);
-  assert.equal(p.nouveautes.length, 1);
   assert.deepEqual(p.reste, ['Ce qui a changé', 'Chiffres', 'Mots du Lexique', 'Employeurs et structures', 'Liens']);
   assert.equal(V.preparer(j, { 'Prime de Noël': true }, '2026-12-13').publies.length, 1);
   assert.equal(V.preparer(j, {}, '2026-12-16').presse.length, 0);
@@ -105,8 +104,4 @@ test('une proposition d’écran se lit en entier sur place, et une note déjà 
 
 test('la phrase de « Nouveautés » ne parle que de ce que les personnes voient', () => {
   const V = require('../outils/veilleTourneeVue.js');
-  assert.equal(V.phraseNouveautes([{ rubrique: 'qui' }, { rubrique: 'chiffres', ecran: 'reseau' }]), '');
-  assert.equal(V.phraseNouveautes([{ rubrique: 'fiches', nouveaute: 'La prime est confirmée.' }, { rubrique: 'mots' }]), 'La prime est confirmée.');
-  assert.equal(V.phraseNouveautes([{ rubrique: 'chiffres', ecran: 'ue' }, { rubrique: 'fiches' }]), 'Une mise à jour vient d’arriver : des chiffres, des fiches.');
-  assert.equal(V.phraseNouveautes([{ rubrique: 'fiches', titre: 'A' }, { rubrique: 'changements', titre: 'B' }, { rubrique: 'fiches', titre: 'C' }, { rubrique: 'fiches', titre: 'D' }]), 'À lire dans « Comprendre le cadre » : « A », « B », « C » et 1 autre.');
 });

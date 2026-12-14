@@ -522,3 +522,10 @@ test('Nouveautés de l’application : recherche d’un mot, sans accents, avec 
   assert.ok(src.indexOf('nvAppliTexteOk(n, f.q)') !== -1 && src.indexOf('_nvBrancherRecherche(zone, _nvFiltres.appli, _NV_APPLI_PREMIERS') !== -1);
   assert.ok(src.indexOf("q: '', onglet: 'tout', limite: _NV_APPLI_PREMIERS") !== -1, '« Tout réinitialiser » efface aussi la recherche');
 });
+
+// Consigne 888 : à la seconde visite de « Droits et règles », les mois anciens ne doivent pas disparaître (les mesures abandonnées s'effaçaient).
+test('Droits et règles : une fois tous les mois lus, la visite suivante les redemande tous', () => {
+  const code = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8').replace(/\r\n/g, '\n');
+  const fonction = code.slice(code.indexOf('function _nvBrancherRegles()'), code.indexOf('function _nvBrancherChiffres()'));
+  assert.match(fonction, /\}, _nvRegles\.complet\);\n\}/);
+});

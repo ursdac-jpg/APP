@@ -94,7 +94,7 @@
     var items = desSas(a).map(function (x) {
       var r = trouver(x);
       x.raison = r ? r.raison : (x.raison || 'Préparé en dehors de la tournée.');
-      if (r) { ['premier', 'limite', 'nouveaute', 'avant'].forEach(function (k) { if (r[k]) { x[k] = r[k]; } }); if (r.phrase) { x.phrase = r.phrase; } if (r.genre) { x.genre = r.genre; } }
+      if (r) { ['premier', 'limite', 'avant'].forEach(function (k) { if (r[k]) { x[k] = r[k]; } }); if (r.phrase) { x.phrase = r.phrase; } if (r.genre) { x.genre = r.genre; } }
       return x;
     });
     var reste = journal.filter(function (r, i) { return !pris[i]; });
@@ -122,25 +122,11 @@
       enLigne: tous.filter(function (x) { return x.enLigne; }),
       premier: publies.filter(function (x) { return x.premier; }),
       presse: publies.filter(function (x) { return x.limite && (!aujourdhui || x.limite >= aujourdhui); }),
-      nouveautes: publies.filter(function (x) { return x.nouveaute; }),
       reste: rubriques.filter(function (r) { return !r.finie; }).map(function (r) { return r.nom; })
     };
   }
   function nomRubrique(id) { var r = RUBRIQUES.filter(function (x) { return x.id === id; })[0]; return r ? r.nom : id; }
   function etiquette(x, retire) { return retire || x.retire ? 'retiré par vous' : x.genre === 'neuf' ? 'créé' : x.genre === 'maj' ? 'mis à jour' : (x.etiquette || 'laissé de côté'); }
-  // La phrase de « Nouveautés » : celles que la tournée a écrites, sinon les rubriques mises à jour. Rien pour ce que personne ne voit (réseau, liens, employeurs).
-  var VUES = { fiches: 'des fiches', changements: 'ce qui a changé', chiffres: 'des chiffres', mots: 'des mots du Lexique' };
-  function phraseNouveautes(publies) {
-    var vus = (publies || []).filter(function (x) { return VUES[x.rubrique] && x.ecran !== 'reseau'; });
-    if (!vus.length) { return ''; }
-    var dites = vus.map(function (x) { return x.nouveaute; }).filter(function (p, i, l) { return p && l.indexOf(p) === i; });
-    if (dites.length) { return dites.join(' '); }
-    var noms = vus.map(function (x) { return VUES[x.rubrique]; }).filter(function (p, i, l) { return l.indexOf(p) === i; });
-    // Des titres valent mieux qu'une formule : la personne sait tout de suite si cela la concerne.
-    var titres = vus.map(function (x) { return x.titre; }).filter(function (p, i, l) { return p && l.indexOf(p) === i; });
-    if (titres.length) { return 'À lire dans « Comprendre le cadre » : ' + guillemets(titres.slice(0, 3)) + (titres.length > 3 ? ' et ' + (titres.length - 3) + ' autre' + (titres.length > 4 ? 's' : '') : '') + '.'; }
-    return 'Une mise à jour vient d’arriver : ' + noms.join(', ') + '.';
-  }
   function guillemets(l) { return l.map(function (t) { return '« ' + t + ' »'; }).join(', '); }
   function messageFin(date, retires, partiel) {
     var sans = Object.keys(retires || {}).filter(function (k) { return retires[k]; });
@@ -173,7 +159,7 @@
       .forEach(function (x) { if (x.page && !vues[x.page]) { vues[x.page] = true; l.push(x); } });
     return l;
   }
-  var pur = { RUBRIQUES: RUBRIQUES, choisir: choisir, unir: unir, preparer: preparer, pagesFermees: pagesFermees, messageFin: messageFin, messageDemande: messageDemande, messageRetrait: messageRetrait, messageReponses: messageReponses, etiquette: etiquette, fr: fr, ecransDe: ecransDe, phraseNouveautes: phraseNouveautes, messageComplements: messageComplements };
+  var pur = { RUBRIQUES: RUBRIQUES, choisir: choisir, unir: unir, preparer: preparer, pagesFermees: pagesFermees, messageFin: messageFin, messageDemande: messageDemande, messageRetrait: messageRetrait, messageReponses: messageReponses, etiquette: etiquette, fr: fr, ecransDe: ecransDe, messageComplements: messageComplements };
   if (typeof module !== 'undefined' && module.exports) { module.exports = pur; return; }
 
   /* ----------------------------------------------------------- l'écran */
@@ -278,24 +264,21 @@
     if (s.occupe || !liste.length) { return; }
     if (!window.confirm('Publier ' + (liste.length > 1 ? 'ces ' + liste.length + ' changements' : 'ce changement') + ' ? Ils sortiront de leurs sas. L’envoi en ligne reste un geste à part.')) { return; }
     s.occupe = true; rendre();
-    window.sasUnique.publier(liste).then(function (r) { return apresValidation(r, liste); }).then(function (r) { return recharger().then(function () { s.publication = r; s.occupe = false; rendre(); fen.scrollTop = 0; }); })
+    window.sasUnique.publier(liste).then(function (r) { return apresValidation(r); }).then(function (r) { return recharger().then(function () { s.publication = r; s.occupe = false; rendre(); fen.scrollTop = 0; }); })
       .catch(function (e) { s.occupe = false; s.publication = { publies: [], refus: [{ titre: 'Publication', raison: String((e && e.message) || e) }] }; rendre(); });
   }
-  // Tout est parti : la ligne « Nouveautés » et les tâches suivent, sans autre geste. S'il reste un refus, elles attendent.
-  function apresValidation(r, liste) {
+  // Tout est parti : les tâches suivent, sans autre geste. S'il reste un refus, elles attendent. Aucune ligne dans les nouveautés de
+  // l'application : une fiche, un changement ou un chiffre apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852).
+  function apresValidation(r) {
     if (r.refus.length || !r.publies.length) { return r; }
-    var phrase = phraseNouveautes(liste);
-    var ligne = phrase ? appelJson('/api/publier', { fichiers: [{ type: 'nouveaute', nom: 'nouveautes.js', texte: phrase }, { type: 'journal-nouveaute', nom: 'JOURNAL_DES_CHANGEMENTS.md', texte: phrase }] }) : Promise.resolve({ ok: true });
-    return ligne.then(function (l) { r.nouveaute = l && l.ok ? phrase : ''; r.nouveauteRefus = l && l.ok ? '' : ((l && l.erreur) || 'pas de réponse'); return appelJson('/api/tournee/valider'); })
-      .then(function (t) { r.taches = !!(t && t.ok); return r; });
+    return appelJson('/api/tournee/valider').then(function (t) { r.taches = !!(t && t.ok); return r; });
   }
   function blocPublication(pub, page) {
     if (pub.publies.length) { page.appendChild(el('div', 'fin', '✓ ' + pub.publies.length + ' changement' + (pub.publies.length > 1 ? 's' : '') + ' enregistré' + (pub.publies.length > 1 ? 's' : '') + '. Dernier geste : l’envoi en ligne.')); }
     if (pub.refus.length) { var w = el('div', 'encours'); w.appendChild(el('strong', '', 'Pas enregistré (resté dans son sas) :')); var u = el('ul'); pub.refus.forEach(function (x) { u.appendChild(el('li', '', x.titre + ' : ' + x.raison)); }); w.appendChild(u); page.appendChild(w); }
     if (pub.publies.length) {
       page.appendChild(bouton('large', 'Ouvrir le Dépôt pour envoyer en ligne', function () { fermer(); window.sasUnique.ouvrir('depot'); }));
-      if (pub.nouveaute) { page.appendChild(el('p', 'gris', 'Ligne ajoutée dans « Nouveautés » : ' + pub.nouveaute)); }
-      if (pub.nouveauteRefus) { page.appendChild(el('p', 'gris', 'La ligne « Nouveautés » n’a pas pu être ajoutée : ' + pub.nouveauteRefus)); }
+      if (pub.publies.length) { page.appendChild(el('p', 'gris', 'Fiches, changements et chiffres apparaissent tout seuls dans « Droits et règles » et « Chiffres » des Nouveautés.')); }
       if (pub.taches) { page.appendChild(el('p', 'gris', 'Les tâches de la tournée sont datées.')); }
       var v = volet('Ou demandez à Claude de mettre en ligne'); v.appendChild(blocMessage('Collez ce message dans la conversation de la tournée.', messageFin(T.date || aujourdhui(), s.retires, false))); page.appendChild(v);
     }
@@ -378,10 +361,6 @@
     nav.appendChild(av); nav.appendChild(el('h2', '', (s.ici + 1) + ' sur ' + p.rubriques.length + ' : ' + r.nom)); nav.appendChild(ap); z.appendChild(nav);
     if (!r.items.length) { z.appendChild(el('div', 'item', r.finie ? 'Rien à changer ici.' : 'Cette partie n’est pas encore faite. Elle arrivera à la prochaine séance.')); }
     else { r.items.forEach(function (x) { z.appendChild(item(x)); }); }
-    if (p.nouveautes.length) {
-      var nv = volet('Ce que les personnes liront dans « Nouveautés » (' + p.nouveautes.length + ')'), u = el('ul');
-      p.nouveautes.forEach(function (x) { u.appendChild(el('li', '', x.nouveaute)); }); nv.appendChild(u); z.appendChild(nv);
-    }
     var fermees = pagesFermees(T);
     if (fermees.length) {
       var f = volet('Si vous avez deux minutes (vous pouvez valider sans) (' + fermees.length + ')');

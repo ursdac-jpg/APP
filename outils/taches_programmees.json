@@ -26,7 +26,7 @@
           "Mot « Smic » et mot « RGDU » du Lexique, et tout texte qui cite un montant du Smic",
           "Si une règle liée au Smic a changé (cumul emploi-retraite, RGDU) : la rubrique correspondante"
         ],
-        "nouveaute": "Seulement si le montant ou une règle a changé : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -55,7 +55,7 @@
           "Module « Explorer les métiers », chemin « Les emplois en demande » : même fichier, mêmes 10 métiers par département. Ajouter les métiers nouveaux dans CMR_FICHES_ENQUETE (modules/comprendre-les-metiers/recrute.js) ; le test tests/recrute.test.js échoue tant qu’un métier n’a pas ses fiches",
           "Si l’enquête apporte une information utile non affichée (métiers en tension, difficulté de recrutement) : proposer à Denis une rubrique de plus"
         ],
-        "nouveaute": "Une nouvelle enquête change la liste affichée : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       },
       "reprise": {
         "phrase": "Mettre à jour les métiers qui recrutent (nouvelle enquête BMO)",
@@ -89,7 +89,7 @@
           "Les textes écrits à la main qui commentent ces chiffres (fichier d’appuis) : à relire avec les nouveaux chiffres",
           "Si un thème n’a plus de chiffre récent ou si un nouveau thème devient disponible : le dire à Denis avant de créer ou retirer une rubrique"
         ],
-        "nouveaute": "Le portrait est mis à jour : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -119,7 +119,7 @@
           "Les textes écrits à la main qui commentent ces chiffres (fichier d’appuis) : à relire",
           "Si un indicateur nouveau ou disparu change la vue : proposer à Denis la rubrique à créer ou à retirer"
         ],
-        "nouveaute": "Les chiffres européens sont mis à jour : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -274,7 +274,7 @@
           "Mots « Smic » et « RGDU » du Lexique, et toutes les fiches qui citent un montant",
           "Si une hausse est annoncée : une rubrique « Ce qui change au prochain Smic » (montant à venir et date d’effet), EN RÉSERVE depuis le 23/11/2026 : à reproposer à Denis avec maquette seulement après la mise à jour des chiffres"
         ],
-        "nouveaute": "Une hausse annoncée ou appliquée est visible par les personnes : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -303,7 +303,7 @@
           "Mots « Smic » et « RGDU » du Lexique, et toutes les fiches qui citent un montant",
           "Si le décret est publié : retirer toute mention « annoncé » devenue fausse"
         ],
-        "nouveaute": "Une hausse publiée est visible par les personnes : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -332,7 +332,7 @@
           "Retirer la note « Ces trois chiffres sont ceux du 2e trimestre »",
           "Zones d’emploi, si elles sont publiées : proposer à Denis une rubrique de plus"
         ],
-        "nouveaute": "Les taux de chômage locaux changent : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -363,7 +363,7 @@
           "Cartes « Offres d’emploi » et « Emploi salarié » : valeurs du 3e trimestre 2026 pour la Dordogne, la Haute-Vienne, la Nouvelle-Aquitaine et la France (2026-06.md)",
           "Retirer toute note qui signale un trimestre plus ancien"
         ],
-        "nouveaute": "Les chiffres affichés changent : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -391,7 +391,7 @@
           "Carte « Demandeurs d’emploi » : catégorie A, puis A, B et C, part des inscrits depuis un an ou plus, pour les quatre territoires (2026-06.md et demandeurs-dares.md)",
           "Retirer toute note qui signale un trimestre plus ancien"
         ],
-        "nouveaute": "Les chiffres affichés changent : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -458,7 +458,7 @@
           "Cartes « Temps partiel » (temps-partiel-insee.md) : valeurs et année du recensement",
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -490,7 +490,7 @@
           "L'écart de salaire entre femmes et hommes du portrait du territoire",
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -518,7 +518,7 @@
           "Retirer toute note qui signale le 2e trimestre",
           "Se faire en même temps que la tâche « Taux de chômage localisés du 3e trimestre 2026 »"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -551,7 +551,7 @@
           "Blocs « écarts » qui citent la part des 65 ans ou plus",
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -603,7 +603,7 @@
           "Les textes sourcés des extrêmes (départements les mieux et les moins bien dotés) : à vérifier avec les nouveaux chiffres",
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -634,7 +634,7 @@
           "Cartes « Niveau de vie » et « Pauvreté » (niveau-de-vie-insee.md) : valeurs, année et sources",
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -662,7 +662,7 @@
           "Vue de l'Union européenne si elle reprend ce chiffre",
           "Le portrait du territoire et les cartes de croisement qui reprennent le même chiffre (recherche dans tout le dépôt)"
         ],
-        "nouveaute": "Si les chiffres affichés changent pour les personnes : ajouter une ligne ; aucune si rien ne se voit"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -693,7 +693,7 @@
           "Niveau d’accès affiché sur les fiches métiers (scripts/importRome/niveauxAcces.js puis données régénérées)",
           "Fiches Ouvrier agricole / viticole, Ouvrier de chai et Couvreur"
         ],
-        "nouveaute": "Une ligne dans data/nouveautes.js si le niveau d’accès devient visible sur de nouveaux métiers"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       },
       "reprise": {
         "phrase": "Reprendre les niveaux d’accès des métiers (MétierScope)",
@@ -722,7 +722,7 @@
           "Affirmations du chemin « Comprendre » sur la conservation des conversations et la recherche sur le web",
           "Fiches du Lexique « Numérique et assistants en ligne »"
         ],
-        "nouveaute": "Seulement si une affirmation ou une fiche a changé pour les personnes : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -747,7 +747,7 @@
           "Textes de fin de rubrique de l’accueil",
           "Vidéo de présentation, si l’accueil a changé"
         ],
-        "nouveaute": "Seulement si un texte ou un écran visible a changé : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -923,7 +923,7 @@
           "Les quatre fiches listées",
           "Le Lexique si l’une d’elles y reporte un montant ou une date"
         ],
-        "nouveaute": "Une aide qui s’arrête ou se prolonge : ajouter une ligne"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       },
       "reprise": {
         "phrase": "Revoir les fiches qui s’arrêtaient le 31/12/2026",
@@ -988,7 +988,7 @@
           "Fiches du rayon « Venir de l'étranger » : prix des titres et de la nationalité",
           "Fiches budget et logement : prime d'activité, aides au logement"
         ],
-        "nouveaute": "Oui si un montant ou une règle change pour les personnes"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1127,7 +1127,7 @@
           "Fiche « Chèque énergie et factures d’énergie impayées » : début des envois de 2027, montant et conditions (logement-cheque-energie-et-factures-impayees)",
           "Mot du Lexique « Chèque énergie »"
         ],
-        "nouveaute": "Ajouter une ligne seulement si le montant ou les conditions changent pour les personnes"
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1181,7 +1181,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1207,7 +1207,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1233,7 +1233,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1259,7 +1259,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1285,7 +1285,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1311,7 +1311,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1337,7 +1337,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1363,7 +1363,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1389,7 +1389,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1415,7 +1415,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1441,7 +1441,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1467,7 +1467,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     },
     {
@@ -1493,7 +1493,7 @@
         "rubriques": [
           "à déterminer d'après « Quoi relever »"
         ],
-        "nouveaute": "Si le changement se voit dans l'application, une ligne dans Nouveautés."
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     }
   ]

@@ -23,7 +23,7 @@ Il a lu les résultats dans « Lire et valider » (ou validé lui-même dans les
 ## 2. Tout ce qui se rapporte à ce qui a été fait
 
 1. Fiches validées : `node scripts/genererFichesRecentes.js --verifier` (elles doivent apparaître dans Nouveautés).
-2. **La ligne de Nouveautés** : si quelque chose de visible a changé, une entrée dans `data/nouveautes.js` (date système réelle, titre court, une ou deux phrases simples, `route`, `icone`, `module`, `carte`) qui résume la mise à jour, jamais une fonction encore fermée au public.
+2. **La ligne de Nouveautés** : seulement si l'application elle-même a changé (une fonction, un écran, une présentation). Une information de fond (prime, Smic, prix, règle, fiche nouvelle ou mise à jour) n'y va jamais : elle apparaît toute seule dans « Droits et règles » ou « Chiffres » (consigne 852). Si l'application a changé : une entrée dans `data/nouveautes.js` (date système réelle, titre court, une ou deux phrases simples, `route`, `icone`, `module`, `carte`) qui résume la mise à jour, jamais une fonction encore fermée au public.
 3. `docs/JOURNAL_DES_CHANGEMENTS.md` : une ligne, dans le même commit.
 4. Tâches programmées à rythme (mensuelles, annuelles) : la suivante est programmée (`programmer`). `docs/VERIFICATIONS_A_DATE_FIXE.md` à jour. `outils/passages.json` et `outils/taches_programmees.json` sont dans le commit.
 5. `docs/CONSIGNES_DE_DENIS_A_SUIVRE.md` et `docs/ETAT_DES_CHANTIERS.md` si leur état a changé.

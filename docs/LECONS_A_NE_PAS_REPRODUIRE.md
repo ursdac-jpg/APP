@@ -2181,3 +2181,9 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 - **Symptôme** : dans « Lire et valider », une ligne « Chiffres proposés : reseau » disait d’aller la lire dans « Travailler avec Claude » ; là-bas, Denis ne la retrouvait pas. Et les fiches écrites à sa demande n’apparaissaient nulle part.
 - **Cause** : les propositions d’écran n’étaient montrées que par un renvoi, sous un titre faux ; ce qui est écrit sans passer par un sas n’avait aucun endroit où se voir.
 - **Règle** : un écran qui demande de valider montre le contenu en entier et permet d’agir sur place ; il montre aussi ce qui est écrit et pas encore en ligne, pour que la personne ne croie pas que rien n’a été fait.
+
+### 9.264 Une ligne « Nouveautés » ajoutée contre une consigne notée le jour même (13/12/2026)
+
+- **Symptôme** : une ligne sur la santé ajoutée aux « nouveautés de l'application », alors que la consigne 852 (notée le matin, pas encore faite) réserve cette partie aux changements de l'application.
+- **Cause** : la procédure de mise en ligne et l'outil ajoutaient cette ligne d'office ; les consignes ouvertes n'ont pas été relues avant d'agir.
+- **Règle** : avant une mise en ligne, relire les consignes encore ouvertes qui touchent ce qui va être écrit ; une consigne notée s'applique déjà, même si son chantier n'est pas fait.

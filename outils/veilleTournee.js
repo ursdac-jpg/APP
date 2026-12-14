@@ -266,7 +266,7 @@ function lireJson(chemin) { try { return JSON.parse(fs.readFileSync(chemin, 'utf
 // Les résultats que la personne lit dans « Lire et valider » (consigne 844) : une décision par entrée, en mots simples.
 const RUBRIQUES_RESULTAT = ['fiches', 'changements', 'chiffres', 'mots', 'qui', 'liens'];
 const PREMIERS = ['argent', 'date limite', 'droits'];
-const CHAMPS_RESULTAT = ['rubrique', 'genre', 'titre', 'phrase', 'raison', 'avant', 'apres', 'etiquette', 'premier', 'limite', 'nouveaute', 'cle'];
+const CHAMPS_RESULTAT = ['rubrique', 'genre', 'titre', 'phrase', 'raison', 'avant', 'apres', 'etiquette', 'premier', 'limite', 'cle'];
 // Ajoute (ou remplace, même rubrique et même titre) des résultats dans le journal. Rend { ok, ajoutes } ou { ok:false, erreur } : rien n'est changé si une entrée est à corriger.
 function ajouterResultats(journal, liste) {
   if (!Array.isArray(liste) || !liste.length) { return { ok: false, erreur: 'Aucun résultat à noter.' }; }

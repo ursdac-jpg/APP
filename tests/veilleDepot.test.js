@@ -622,14 +622,5 @@ test('le bouton « Je valide » ne fait rien perdre aux chiffres, et la ligne «
   assert.match(essai('## Chômage\n- 2\n'), /Synthèse courte/);
   assert.match(essai('## Chômage\n- [à vérifier]\n## Synthèse courte\n- y\n'), /à vérifier/);
   assert.strictEqual(essai('## Chômage\n- 2\n## Synthèse courte\n- y\n'), '');
-  fs.writeFileSync(path.join(r, 'data', 'nouveautes.js'), 'var NOUVEAUTES = [\n  { date: \'2026-01-01\', titre: \'a\' },\n];\n');
-  fs.writeFileSync(path.join(r, 'docs', 'JOURNAL_DES_CHANGEMENTS.md'), '# J\n\n- 2026-01-01 : a\n');
-  const v = (t) => validerFichier(r, { type: t, nom: 'x', texte: 'L\'aide a changé.' }, []);
-  const n = v('nouveaute'); fs.writeFileSync(path.join(r, n.chemin), n.texte);
-  const n2 = v('nouveaute');
-  assert.strictEqual(n2.texte.match(/Informations mises à jour/g).length, 1);
-  assert.match(n2.texte, /2026-01-01/);
-  new Function(n2.texte)();
-  assert.match(v('journal-nouveaute').texte, /L'aide a changé\. \(passé dans les Nouveautés\)\n- 2026-01-01/);
   fs.rmSync(r, { recursive: true, force: true });
 });

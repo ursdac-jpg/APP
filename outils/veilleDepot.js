@@ -327,10 +327,6 @@ function validerFichier(racine, f, rayons) {
   // (Lexique : le texte de l'outil porte des commentaires avec des tirets ; ils sont retires, le controle porte sur les entrees elles-memes.)
   if (type !== 'lexique' && contientTiret(texte)) { return { ok: false, erreur: nom + ' : contient un tiret cadratin ou demi-cadratin (interdit dans l\'application).' }; }
   let chemin = '';
-  if (type === 'nouveaute' || type === 'journal-nouveaute') {
-    const l = ligneNouveaute(racine, type, texte);
-    return l.ok ? { ok: true, chemin: l.chemin, type: type, rayon: '', nom: path.basename(l.chemin), texte: l.texte } : l;
-  }
   if (type === 'fiche') {
     const rayon = String(f.rayon || '');
     if (rayons.indexOf(rayon) === -1) { return { ok: false, erreur: nom + ' : rayon inconnu (« ' + rayon + ' »).' }; }
@@ -377,26 +373,6 @@ function validerFichier(racine, f, rayons) {
   const absolu = path.resolve(racine, chemin);
   if (absolu.indexOf(path.resolve(racine) + path.sep) !== 0 || chemin.indexOf('..') !== -1) { return { ok: false, erreur: nom + ' : destination refusee.' }; }
   return { ok: true, chemin: chemin, type: type, rayon: String(f.rayon || ''), nom: nom, texte: texte };
-}
-
-// La ligne « Nouveautés » ajoutée par le bouton « Je valide » (et sa trace au journal des changements) : une seule ligne par jour.
-const TITRE_MAJ = 'Informations mises à jour';
-function ligneNouveaute(racine, type, texte) {
-  const d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, jour = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-  const propre = texte.replace(/\s+/g, ' ').trim();
-  const chemin = type === 'nouveaute' ? 'data/nouveautes.js' : 'docs/JOURNAL_DES_CHANGEMENTS.md';
-  const avant = fs.readFileSync(path.resolve(racine, chemin), 'utf8'), fin = avant.indexOf('\r\n') !== -1 ? '\r\n' : '\n';
-  const q = function (x) { return '\'' + x.replace(/\\/g, '\\\\').replace(/'/g, '\\\'') + '\''; };
-  if (type === 'journal-nouveaute') {
-    const i = avant.search(/^- \d{4}-\d{2}-\d{2}/m), ligne = '- ' + jour + ' : ' + propre + ' (passé dans les Nouveautés)' + fin;
-    return { ok: true, chemin: chemin, texte: i < 0 ? avant + ligne : avant.slice(0, i) + ligne + avant.slice(i) };
-  }
-  const debut = 'var NOUVEAUTES = [', k = avant.indexOf(debut);
-  if (k < 0) { return { ok: false, erreur: 'data/nouveautes.js : la liste est introuvable.' }; }
-  const entree = '  { date: ' + q(jour) + ', titre: ' + q(TITRE_MAJ) + ', texte: ' + q(propre) + ', route: \'nouveautes\', icone: \'bi-megaphone\', module: \'Nouveautés\', carte: \'\', lieu: \'avec le bouton en forme de haut-parleur, en haut à gauche de chaque page\' },';
-  // Le même jour, la ligne est remplacée : jamais deux « Informations mises à jour » à la même date.
-  const reste = avant.slice(k + debut.length).split(fin).filter(function (l) { return !(l.indexOf('date: ' + q(jour) + ', titre: ' + q(TITRE_MAJ)) !== -1); }).join(fin);
-  return { ok: true, chemin: chemin, texte: avant.slice(0, k + debut.length) + fin + entree + reste };
 }
 
 // Publication depuis le seul bouton « Je valide » (options.sansPerte) : un fichier de chiffres ou une note ne doit rien perdre par rapport à la version

@@ -5400,31 +5400,24 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-question button { min-height: 38px; white-space: nowrap; }
 .nv-onglets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .35rem; padding: .35rem; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 16px; }
 /* Chaque onglet a son contour et une ombre, choisi ou non : on voit que ce sont des boutons, sans leur donner la forme arrondie des quatre parties du haut (choix de Denis, 08/12/2026, consigne 744). */
-.nv-onglet { min-height: 52px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg-card); box-shadow: 0 2px 6px rgba(0,0,0,.12); color: var(--text-strong); font-weight: 800; white-space: nowrap; cursor: pointer; }
-[data-theme="sombre"] .nv-onglet:not([aria-pressed="true"]):not(:hover):not(:focus-visible) { border-color: color-mix(in srgb, var(--text-muted) 60%, var(--bg-card)); }   /* sur fond sombre, ni l'ombre ni le contour courant ne se voient assez */
+.nv-onglet { min-height: 52px; border: 2px solid var(--onglet-trait, var(--border)); border-radius: 12px; background: var(--bg-card); box-shadow: 0 2px 6px rgba(0,0,0,.12); color: var(--text-strong); font-weight: 800; white-space: nowrap; cursor: pointer; }
 .nv-onglet .bi { margin-right: .35rem; }
 .nv-onglet-n { display: inline-block; min-width: 1.5rem; margin-left: .35rem; padding: 0 .35rem; border-radius: 999px; background: var(--bg-card); font-size: .85rem; line-height: 1.5rem; }
-/* Chaque bouton a sa couleur : celle du site pour « Tout », vert pour « Nouveau », jaune pour « À venir ». Choisi : fond de sa couleur. Survol ou clavier : il se soulève et prend sa couleur, choisi ou non (consigne 745). */
+/* Chaque bouton garde le contour de sa couleur, choisi ou non (Denis, 14/12/2026), la même que le bord des cartes dans la légende : celle du site pour « Tout », vert « Nouveau », ambre « À venir », rose « En discussion », gris « Abandonné ». Choisi : fond de sa couleur. Survol ou clavier : il se soulève et prend sa couleur, choisi ou non (consigne 745). */
 .nv-onglet { --onglet-fond: var(--accent-bg-subtle); --onglet-trait: var(--accent); --onglet-survol: var(--accent); transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease; }
 .nv-onglet[data-nv-onglet="nouveau"] { --onglet-fond: var(--success-bg-subtle); --onglet-trait: var(--success); --onglet-survol: var(--success); }
-.nv-onglet[data-nv-onglet="avenir"] { --onglet-fond: var(--warning-bg-subtle); --onglet-trait: var(--warning-border); --onglet-survol: #f59e0b; }
+.nv-onglet[data-nv-onglet="avenir"] { --onglet-fond: var(--warning-bg-subtle); --onglet-trait: var(--nv-ambre); --onglet-survol: var(--nv-ambre); }
 .nv-onglet[aria-pressed="true"] { background: var(--onglet-fond); border-color: var(--onglet-trait); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
 .nv-onglet[data-nv-onglet="nouveau"] .bi { color: var(--success); }
 .nv-onglet[data-nv-onglet="avenir"] .bi { color: var(--warning); }
 .nv-onglet[data-nv-onglet="discussion"] { --onglet-fond: var(--disc-bg-subtle); --onglet-trait: var(--disc-border); --onglet-survol: var(--disc-border); }
 .nv-onglet[data-nv-onglet="discussion"] .bi { color: var(--disc-border); }
-/* Denis, 13/12/2026 : ce bouton est rose même quand il n'est pas choisi (contour et mot), rempli de rose quand il l'est ; jamais de bleu. */
-:root .nv-onglet[data-nv-onglet="discussion"], :root[data-theme="sombre"] .nv-onglet[data-nv-onglet="discussion"] { border-color: var(--disc-border); color: var(--disc-strong); }
 .nv-onglet[data-nv-onglet="abandon"] { --onglet-fond: var(--bg-subtle); --onglet-trait: var(--text-muted); --onglet-survol: var(--text-muted); }
 .nv-onglet[data-nv-onglet="abandon"] .bi { color: var(--text-muted); }
 /* « Droits et règles » : cinq boutons de longueurs différentes. Chacun prend la place de son contenu, et passe à la ligne plutôt que de déborder (Denis, 13/12/2026). */
 .nv-onglets:has([data-nv-onglet="discussion"]) { display: flex; flex-wrap: wrap; }
 .nv-onglets:has([data-nv-onglet="discussion"]) .nv-onglet { flex: 1 1 auto; padding-left: .6rem; padding-right: .6rem; }
-/* Tablette : sans les petits dessins, les cinq boutons tiennent sur une ligne. */
-@media (min-width: 601px) and (max-width: 900px) {
-  .nv-onglets:has([data-nv-onglet="discussion"]) .nv-onglet { padding-left: .35rem; padding-right: .35rem; }
-  .nv-onglets:has([data-nv-onglet="discussion"]) .nv-onglet .bi { display: none; }
-}
+/* Chaque bouton garde son dessin (Denis, 14/12/2026) : faute de place, les boutons passent à la ligne. */
 .nv-onglet:focus-visible { background: color-mix(in srgb, var(--onglet-fond) 80%, var(--onglet-survol) 20%); border-color: var(--onglet-trait); }
 @media (hover: hover) {
   .nv-onglet:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--onglet-fond) 80%, var(--onglet-survol) 20%); border-color: var(--onglet-trait); box-shadow: 0 6px 14px rgba(0,0,0,.22); }
@@ -5488,7 +5481,7 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
   .nv-question h2 { font-size: 1.05rem; }
   .nv-onglets { gap: .25rem; padding: .25rem; }
   .nv-onglet { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; column-gap: .35rem; padding: .2rem 0; font-size: .88rem; }   /* faute de place, le nombre passe sous le mot */
-  .nv-onglet .bi { display: none; }
+  .nv-onglet .bi { margin-right: 0; }
   .nv-onglet-n { margin-left: 0; }
   /* « Droits et règles » : deux boutons par rangée, le dernier sur toute la largeur. */
   .nv-onglets:has([data-nv-onglet="discussion"]) .nv-onglet { flex: 1 1 40%; padding-left: .2rem; padding-right: .2rem; }

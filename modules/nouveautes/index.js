@@ -268,7 +268,8 @@ function _nvListeOnglet(ent, onglet, liste, aujIso, rendre, limite, filtre) {
       if (e.date.slice(0, 7) !== cleA) { cleA = e.date.slice(0, 7); moisA += '<h2 class="nv-mois">' + _nvEchap(nvMoisFr(e.date)) + '</h2>'; }
       moisA += rendre(e, false);
     });
-    return { html: moisA || rien('Rien d’abandonné pour l’instant.', 'Aucune mesure abandonnée ne correspond à votre recherche ou à vos filtres.'), reste: [] };
+    // Les mesures arrêtées sont surtout anciennes : tant que les mois anciens se lisent, « rien » serait faux.
+    return { html: moisA || rien(ent === 'regles' && !_nvRegles.complet ? 'Lecture des mois plus anciens en cours…' : 'Rien d’abandonné pour l’instant.', 'Aucune mesure abandonnée ne correspond à votre recherche ou à vos filtres.'), reste: [] };
   }
   var cle = '', mois = '';
   r.reste.slice(0, limite).forEach(function (e) {
@@ -568,19 +569,22 @@ function _nvCorpsRegles() {
       '<button type="button" class="nv-btn-ovale" data-nv-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>';
   }
   return _nvTeteHtml(ent, onglet, rep.neufs.length, rep.avenir.length, _nvSignaler(ent === 'chiffres' ? 'Nouveautés, Chiffres (nouveautes)' : 'Nouveautés, Droits et règles (nouveautes)', '', true), ent === 'regles' ? rep.discussion.length : undefined,
-    ent === 'regles' ? liste.filter(function (e) { return e.statut === 'abandonne'; }).length : undefined) + filtres +
+    ent === 'regles' ? (_nvRegles.complet ? liste.filter(function (e) { return e.statut === 'abandonne'; }).length : null) : undefined) + filtres +
     (ent === 'regles' && liste.length && typeof comprendreLeCadreRenduLegende === 'function' ? comprendreLeCadreRenduLegende(true, true) : '') + corps;
 }
 
+// Où tout se retrouve (consigne 852) : la page Nouveautés montre ce qui bouge, le classement complet est dans le module d'origine.
+function _nvOuTout(module) { return '<p class="nv-ou"><i class="bi bi-signpost-2" aria-hidden="true"></i> Ici, ce qui bouge. Tout est classé et se lit en entier dans « ' + module + ' ».</p>'; }
+
 function _nvPanneauRegles() {
-  return '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
+  return _nvOuTout('Comprendre le cadre') + '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
     (typeof comprendreLeCadreEncartSource === 'function' ? comprendreLeCadreEncartSource() : '') +
     '<div class="nv-invitation"><p class="mb-2">Envie de lire les fiches en entier, rayon par rayon, ou les changements trimestre par trimestre ?</p>' +
     '<button type="button" class="nv-btn-ovale" data-nv-ouvrir-cadre="1"><i class="bi bi-compass" aria-hidden="true"></i> Ouvrir « Comprendre le cadre »</button></div>';
 }
 
 function _nvPanneauChiffres() {
-  return '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
+  return _nvOuTout('Comprendre les chiffres') + '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
     '<div class="nv-invitation"><p class="mb-2">Envie de comparer ces chiffres, de voir leur évolution ou de comprendre comment les lire ?</p>' +
     '<button type="button" class="nv-btn-ovale" data-nv-ouvrir-chiffres="1"><i class="bi bi-bar-chart" aria-hidden="true"></i> Ouvrir « Comprendre les chiffres »</button></div>';
 }
@@ -809,6 +813,7 @@ function _nvBrancherRegles() {
   var vide = '<p class="text-center text-muted">Les droits et les règles ne peuvent pas s’afficher pour l’instant. Vous les retrouvez dans « Comprendre le cadre ».</p>';
   if (typeof comprendreLeCadreLireElements !== 'function' || typeof comprendreLeCadreRenduElement !== 'function') { zone.innerHTML = vide; return; }
   var present = function () { return document.getElementById('nvReglesCorps') === zone; };   // la personne a pu changer d'entrée entre-temps
+  // Une fois les mois anciens lus, on les redemande tout de suite à la visite suivante : sinon ils disparaissaient (mesures abandonnées, anciennes règles).
   comprendreLeCadreLireElements(function (liste) {
     if (!present()) { return; }
     if (!liste) { zone.innerHTML = vide; return; }
@@ -821,7 +826,7 @@ function _nvBrancherRegles() {
       if (toute) { _nvRegles.elements = _nvPreparerRegles(toute); _nvMarquerEntree('regles', toute); }
       if (present()) { _nvRedessinerRegles(undefined, undefined, document.activeElement && document.activeElement.id === 'nvQ'); }
     }, true);
-  });
+  }, _nvRegles.complet);
 }
 
 // Lit les fiches « Chiffres » (module « Comprendre les chiffres »), les marque « vues » (le « Nouveau » de la visite est gardé dans _nvInstantane) et les affiche.

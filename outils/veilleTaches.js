@@ -50,7 +50,7 @@ function consigneClaude(t) {
     + 'Rubriques à mettre à jour ou à créer :\n' + rub.map(function (r) { return '- ' + r; }).join('\n') + '\n'
     + 'Règles : seulement des valeurs avec leur période, leur date de publication et la page réellement lue (jamais de mémoire). Si une rubrique n’existe pas encore, la créer ; s’il y a un doute d’interface, maquette et questions avant le code. '
     + 'Brancher la recherche de toute nouvelle rubrique (barre d’accueil et Lexique). Mettre à jour les dates « à jour » et tous les textes qui citent ces chiffres (recherche dans tout le dépôt), puis `npm test` (et `node scripts/checkLexique.js` si le Lexique change).\n'
-    + 'NOUVEAUTÉS : ' + (m.nouveaute || 'si le changement est visible par les personnes, ajouter une ligne') + ' dans `docs/JOURNAL_DES_CHANGEMENTS.md` et dans `data/nouveautes.js` (date système réelle, titre court, une ou deux phrases simples, route, icône, module, carte de l’accueil du module), dans le même commit, puis me l’annoncer en une ligne. Aucune ligne si rien n’est visible.\n'
+    + 'NOUVEAUTÉS : seulement si l’application elle-même change (jamais pour un montant, une date ou une règle : consigne 852). ' + (m.nouveaute || 'Dans ce cas, ajouter une ligne') + ' dans `docs/JOURNAL_DES_CHANGEMENTS.md` et dans `data/nouveautes.js` (date système réelle, titre court, une ou deux phrases simples, route, icône, module, carte de l’accueil du module), dans le même commit, puis me l’annoncer en une ligne. Aucune ligne si rien n’est visible.\n'
     + 'Enfin marquer la tâche faite (date système réelle) dans `outils/taches_programmees.json`, dans le même commit.';
 }
 
@@ -131,7 +131,7 @@ function creerTaches(racine, opt) {
       while (taches.some(function (t) { return t.id === id; })) { id += 'b'; }
       taches.push({ id: id, titre: titre, date: d.date, estimee: !!d.estimee, pourquoi: texte(d.pourquoi, 1500) || 'Tâche ajoutée à la main le ' + dateFr(aujourdhui()) + '.', quoi: quoi, fichiers: ['à préciser avec Claude'],
         sources: adresse ? [{ nom: 'Source indiquée', url: adresse }] : [], faite: null, creee_le: aujourdhui(),
-        miseAJour: { module: 'à préciser avec Denis', rubriques: ['à déterminer d\'après « Quoi relever »'], nouveaute: 'Si le changement se voit dans l\'application, une ligne dans Nouveautés.' } });
+        miseAJour: { module: 'à préciser avec Denis', rubriques: ['à déterminer d\'après « Quoi relever »'], nouveaute: 'Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852).' } });
     } else {
       const t = taches.filter(function (x) { return x.id === String(d.id || ''); })[0];
       if (!t) { return { ok: false, erreur: 'Tâche introuvable.' }; }

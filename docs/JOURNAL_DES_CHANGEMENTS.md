@@ -73,6 +73,8 @@
 2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
 2026-12-08 | Téléphone | derniers boutons sur une ligne, et messages raccourcis quand la fin n’apportait rien (téléphone seulement) | interne
 2026-12-08 | À partir de mon récit | les étapes du haut sont cliquables ; revenir en arrière ne bloque plus et ne fait plus rien perdre, et ce que vous corrigez après coup est bien reporté dans votre CV | à condenser
+- 2026-12-14 : Nouveautés : les boutons gardent leur icône et le contour de leur couleur ; les anciennes mesures abandonnées restent accessibles à chaque visite.
+- 2026-12-13 : Les fiches des chiffres expliquent chaque chiffre ; « Nouveautés de l'application » ne montre plus que ce qui change dans l'application.
 - 2026-12-13 : Santé : nouvelle fiche sur les sommes qui restent à charge, fiche des baisses de 2027 complétée, trois changements suivis. (passé dans les Nouveautés)
 - 2026-12-08 : Comprendre le cadre et Nouveautés, le premier jour du mois s’écrit « 1er » dans les dates (« 1er janv. 2027 »).
 2026-12-08 | Découvrir mes compétences | revenir en arrière ne fait plus rien perdre : la réponse reste là, et une nouvelle réponse n’efface plus vos choix sans vous le demander | à condenser

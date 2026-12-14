@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les boutons et l’historique des chiffres</title>
+<link rel="stylesheet" href="../vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--bg-page, #f7f8fc); padding: 1rem; }
+  .mq { max-width: 760px; margin: 0 auto; }
+  .mq h1 { font-size: 1.4rem; font-weight: 800; }
+  .mq h2 { font-size: 1.15rem; font-weight: 800; margin-top: 1.8rem; }
+  .mq .choix { background: var(--bg-card, #fff); border: 1px solid var(--border); border-radius: 14px; padding: .8rem; margin: .8rem 0; }
+  .mq .choix h3 { font-size: 1rem; font-weight: 800; }
+  /* A : sobres. La couleur n'apparaît que sur le bouton choisi (et le petit dessin). */
+  .optA .nv-onglet[data-nv-onglet="discussion"]:not([aria-pressed="true"]) { border-color: var(--border) !important; color: var(--text-strong) !important; }
+  /* B : chacun garde sa couleur, choisi ou non. */
+  .optB .nv-onglet[data-nv-onglet] { border-color: var(--onglet-trait); }
+  .optB .nv-onglet[data-nv-onglet="tout"] { color: var(--accent); }
+  .optB .nv-onglet[data-nv-onglet="nouveau"] { color: var(--success); }
+  .optB .nv-onglet[data-nv-onglet="avenir"] { color: #8a5a00; }
+  .an { border: 2px solid var(--border); border-radius: 12px; background: var(--bg-card, #fff); font-weight: 800; padding: .45rem 1rem; min-height: 46px; }
+  .an[aria-pressed="true"] { background: var(--accent-solide, #0d6efd); border-color: var(--accent-solide, #0d6efd); color: #fff; }
+  .carte { background: var(--bg-card, #fff); border: 1px solid var(--border); border-left: 7px solid var(--accent); border-radius: 14px; padding: .8rem 1rem; margin-top: .6rem; }
+</style>
+</head>
+<body>
+<div class="mq">
+  <h1>Deux choses à choisir</h1>
+  <p>Les boutons marchent : cliquez pour voir ce que cela donne.</p>
+
+  <h2>1. Les boutons de « Droits et règles »</h2>
+  <p>Aujourd’hui, seul « En discussion » reste entouré de rose quand il n’est pas choisi.</p>
+
+  <div class="choix">
+    <h3>A. Tous pareils, sobres (recommandé)</h3>
+    <div class="nv-onglets optA" data-groupe></div>
+    <p class="mb-0 mt-2">Seul le bouton choisi prend sa couleur. On voit d’un coup d’œil où l’on est.</p>
+  </div>
+  <div class="choix">
+    <h3>B. Tous pareils, chacun sa couleur en permanence</h3>
+    <div class="nv-onglets optB" data-groupe></div>
+    <p class="mb-0 mt-2">Plus coloré. Le bouton choisi se voit moins vite.</p>
+  </div>
+
+  <h2>2. Revoir les chiffres des années passées</h2>
+  <div class="choix">
+    <h3>Des boutons « année » en haut du portrait et de l’Europe</h3>
+    <div class="d-flex gap-2 flex-wrap" role="group" aria-label="Choisir l’année">
+      <button type="button" class="an" aria-pressed="true" data-an="2027">2027</button>
+      <button type="button" class="an" aria-pressed="false" data-an="2026">2026</button>
+    </div>
+    <div class="carte">
+      <strong id="anTitre">Le portrait de la Dordogne en 2027</strong>
+      <p class="mb-0" id="anTexte">Les chiffres publiés en 2027.</p>
+    </div>
+    <p class="mb-0 mt-2">Exemple tel qu’il serait en 2027 : <strong>aujourd’hui, l’application n’a que 2026</strong>. Chaque nouvelle année s’ajoute, les anciennes restent. Les trimestres gardent leur bloc « Les trimestres précédents ».</p>
+  </div>
+</div>
+<script>
+  var BOUTONS = [['tout', 'bi-list-ul', 'Tout', ''], ['nouveau', 'bi-stars', 'Nouveau', '43'], ['avenir', 'bi-hourglass-split', 'À venir', '21'], ['discussion', 'bi-chat-dots', 'En discussion', '15'], ['abandon', 'bi-x-circle', 'Abandonné', '6']];
+  document.querySelectorAll('[data-groupe]').forEach(function (g) {
+    g.innerHTML = BOUTONS.map(function (b, i) { return '<button type="button" class="nv-onglet" data-nv-onglet="' + b[0] + '" aria-pressed="' + (i === 0) + '"><i class="bi ' + b[1] + '" aria-hidden="true"></i>' + b[2] + (b[3] ? '<span class="nv-onglet-n">' + b[3] + '</span>' : '') + '</button>'; }).join('');
+    g.addEventListener('click', function (e) { var x = e.target.closest('.nv-onglet'); if (!x) { return; } g.querySelectorAll('.nv-onglet').forEach(function (y) { y.setAttribute('aria-pressed', String(y === x)); }); });
+  });
+  document.querySelectorAll('[data-an]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-an');
+      document.querySelectorAll('[data-an]').forEach(function (y) { y.setAttribute('aria-pressed', String(y === b)); });
+      document.getElementById('anTitre').textContent = 'Le portrait de la Dordogne en ' + a;
+      document.getElementById('anTexte').textContent = 'Les chiffres publiés en ' + a + '.';
+    });
+  });
+</script>
+</body>
+</html>
