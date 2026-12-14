@@ -1,5 +1,19 @@
 [
  {
+  "id": "budget-dates-de-versement-caf",
+  "rayon": "budget",
+  "titre": "Quand la Caf verse-t-elle les prestations ? Le jour de paiement et comment le vérifier",
+  "date": "2026-12-14",
+  "ajoutee": "2026-11-27"
+ },
+ {
+  "id": "sante-activite-physique-sur-ordonnance",
+  "rayon": "sante",
+  "titre": "Le sport sur ordonnance : bouger avec un suivi quand la santé le demande",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "accompagnement-argent-europeen-fse",
   "rayon": "accompagnement",
   "titre": "L'argent européen pour l'insertion : le Fonds social européen",
@@ -166,13 +180,6 @@
   "titre": "Aide alimentaire et aides d'urgence : à qui s'adresser",
   "date": "2026-11-27",
   "ajoutee": ""
- },
- {
-  "id": "budget-dates-de-versement-caf",
-  "rayon": "budget",
-  "titre": "Quand la Caf verse-t-elle les prestations ? Le jour de paiement et comment le vérifier",
-  "date": "2026-11-27",
-  "ajoutee": "2026-11-27"
  },
  {
   "id": "budget-fausses-aides-reseaux-sociaux",

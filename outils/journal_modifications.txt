@@ -6080,3 +6080,9 @@
 2026-12-13 22:57 | cadre | garde-pension-impayee-asf | redatée | 2026-12-12 : page de l'Aripa « Aide au recouvrement » ouverte (cinq ans d'impayés) et décret n° 2026-1144 du 08/12/2026 lu au Journal officiel (échéancier de 60 mois au plus, en vigueur le 11/12/2026). La page Service Public F815 (01/04/2026) affiche encore deux ans : elle n'est pas suivie sur ce point.
 2026-12-13 22:57 | cadre | sante-remboursements-en-baisse-2027 | modifiée | 2026-12-13 : les quatre décrets, l'article R871-2 et l'article R322-10 relus sur Légifrance ; fourchettes des médicaments, transports depuis le 1er octobre 2026 et ordonnances des médecins non conventionnés ajoutés
 2026-12-13 22:57 | cadre | sante-franchises-participation-forfait-hospitalier | ajoutée | nouvelle fiche
+2026-12-14 11:55 | liens | caf-calendrier-2027 | ajoutée
+2026-12-14 11:55 | liens | ameli-activite-physique-adaptee | ajoutée
+2026-12-14 11:55 | liens | sports-maisons-sport-sante | ajoutée
+2026-12-14 11:55 | liens | jorf-arrete-apa-cancer-2026 | ajoutée
+2026-12-14 11:55 | cadre | budget-dates-de-versement-caf | modifiée | 2026-12-14 : actualité Caf « Calendrier 2027 » du 07/12/2026 lue en entier ; ajout des trois mois de 2027 où le versement n'a pas lieu le 5
+2026-12-14 11:55 | cadre | sante-activite-physique-sur-ordonnance | ajoutée | nouvelle fiche

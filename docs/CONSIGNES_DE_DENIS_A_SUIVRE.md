@@ -1548,3 +1548,5 @@ Précisions de Denis (01/12/2026, validation de la maquette) : on garde tout ce 
 
 888. (14/12/2026) **Les mesures abandonnées disparaissent après consultation (Denis)** : « Abandonné » doit toujours donner accès à ce que l’État a abandonné. CORRIGÉ le 14/12/2026 : à la seconde visite de « Droits et règles », les mois anciens sont redemandés (20 éléments se perdaient). En ligne le 14/12/2026.
 889. (14/12/2026) **Icônes des boutons (Denis)** : sur ordinateur, chaque bouton garde toujours son icône ; sur téléphone aussi si cela tient. FAIT le 14/12/2026 : icônes à toutes les largeurs, mesuré à 320, 375, 768, 850 et 1280. En ligne le 14/12/2026.
+
+890. (14/12/2026) **[FAIT le 14/12/2026, propositions à valider]** **Veille Perplexity du 14/12 et « sport sur ordonnance » chez Décathlon (Denis)** : vérifiés sur les pages officielles. Prime de Noël déjà à jour ; deux propositions dans `outils/retours/2026-12-14/propositions/` (dates Caf 2027, fiche santé nouvelle) ; rapport sur les jeunes et Cour des comptes non retenus (aucune règle ne change).

@@ -602,3 +602,7 @@ ameli-participation-forfaitaire | https://www.ameli.fr/assure/remboursements/res
 ameli-forfait-hospitalier | https://www.ameli.fr/assure/remboursements/reste-charge/forfait-hospitalier | 2026-12-13 | national
 legifrance-decret-2026-858-plafonds | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054833929 | 2026-12-13 | national
 legifrance-l871-1-contrats-responsables | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051382496 | 2026-12-13 | national
+caf-calendrier-2027 | https://www.caf.fr/allocataires/actualites/actualites-nationales/calendrier-2027-mois-par-mois-la-date-des-versements-de-la-caf | 2026-12-14 | national
+ameli-activite-physique-adaptee | https://www.ameli.fr/medecin/sante-prevention/activite-physique-activite-physique-adaptee/prescription-activite-physique-adaptee | 2026-12-14 | national
+sports-maisons-sport-sante | https://www.sports.gouv.fr/maisons-sport-sante | 2026-12-14 | national
+jorf-arrete-apa-cancer-2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054125429 | 2026-12-14 | national
