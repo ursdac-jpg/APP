@@ -40,3 +40,7 @@ secours-catholique-bessines-sur-gartempe-87 | secours-catholique-nouvelle-aquita
 secours-catholique-delegation-limousin-87 | secours-catholique-nouvelle-aquitaine-region | délégation départementale et fiche régionale
 secours-catholique-delegation-perigord-agenais-24 | secours-catholique-nouvelle-aquitaine-region | délégation départementale et fiche régionale
 secours-catholique-bessines-sur-gartempe-87 | secours-catholique-delegation-limousin-87 | équipe locale de Bessines et délégation du Limousin
+maison-relais-udaf-24-perigueux-24 | point-conseil-budget-udaf-24-perigueux-24 | pension de famille (un logement), autre service que le point conseil budget, au numéro de l’UDAF
+maison-relais-les-clarisses-limoges-87 | habitat-et-humanisme-limousin-limoges-87 | pension de famille (un logement), autre service que l’association, au même numéro
+maison-relais-udaf-24-perigueux-24 | point-conseil-budget-udaf-24-sarlat-24 | pension de famille à Périgueux, autre service et autre lieu que le point conseil budget, au numéro de l’UDAF
+maison-relais-udaf-24-perigueux-24 | point-conseil-budget-udaf-24-bergerac-24 | pension de famille à Périgueux, autre service et autre lieu que le point conseil budget, au numéro de l’UDAF

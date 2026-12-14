@@ -1,0 +1,233 @@
+# Guide des aides : inventaire de ce qui est couvert (14/12/2026)
+
+## L'idée (Denis, 14/12/2026)
+
+Réunir en un seul endroit toutes les aides et tous les droits d'une personne en difficulté (CAF, France Travail, département, impôts, Cap emploi, handicap, CCAS et mairies, associations, justice, consommation, étranger) : une recherche, les conditions, les montants, ce qui se cumule ou non, et un suivi par la veille et la grande tournée. Pour les personnes comme pour les professionnels.
+
+**État : inventaire fait, direction précisée. Rien n'est changé dans l'application.**
+
+## Direction précisée par Denis (14/12/2026, après le premier avis)
+
+- **PCGI 87 ne compte plus comme limite** : chacun avance de son côté, leur projet est resté à quelques pages. La direction commune se verra plus tard. Cela remplace, pour ce guide, la règle « pas de catalogue » du 28/08/2026 (`docs/CHANTIER_RESSOURCES.md`).
+- **Toutes les aides**, et pas seulement celles de l'État : associations, fondations, épiceries de quartier, tout ce qui peut aider ou orienter.
+- **Une recherche avec des synonymes.**
+- **Pour chaque aide** : pour qui, les critères, le montant quand il peut être annoncé, où et à qui s'adresser, les contacts, comment ça marche.
+- **Un prompt** pour aller chercher un complément d'information au moment voulu.
+- **L'État, les mairies et les caisses en font partie**, y compris les aides exceptionnelles sur demande et les aides peu connues que les structures mettent peu en avant.
+- **Handicap au travail** : AGEFIPH (privé) et FIPHFP (fonction publique). **Formation** : compte personnel de formation, points de pénibilité.
+- **Toujours les papiers demandés et le lien officiel**, pour que la personne puisse aller voir par elle-même. **Aucune simulation** : seulement le lien vers les simulateurs officiels.
+- **À vérifier** : combien d'aides existent, et si ce qui est proposé en ligne est déjà assez clair.
+
+## Ce qui existe en ligne (pages ouvertes le 14/12/2026)
+
+| Site | Ce qu'il affiche | Ce qui manque pour notre public |
+|---|---|---|
+| [Mes aides France Travail](https://mes-aides.francetravail.fr/) | « Plus de 5000 solutions », recherche par besoin et par commune | Centré sur l'emploi. Sur la fiche du fonds d'aide aux jeunes de la Haute-Vienne : une seule condition écrite, pas de montant, mise à jour du 05/08/2025 |
+| [Simulateur 1jeune1solution](https://mes-aides.1jeune1solution.beta.gouv.fr/aides) | 1 024 aides, filtre par code postal | Pour les jeunes seulement ; une liste de noms officiels |
+| [Mes Droits Sociaux](https://www.mesdroitssociaux.gouv.fr/) | Simulateurs, évènements de vie, droits personnels | Accueil tourné vers le compte et les simulateurs, pas vers un catalogue en mots simples |
+| [Soliguide](https://soliguide.fr/fr) | 4 255 lieux, 15 254 services (douches, colis, permanences, mobilité...) | Dit où aller, pas à quoi on a droit ni à quelles conditions |
+
+Pour un jeune, le simulateur 1jeune1solution liste, en plus des 55 aides européennes et nationales, 16 aides locales à Limoges et 16 à Périgueux (région, département, agglomération, CAF).
+
+**Avis** : chaque site est bon sur sa tranche. Je n'en ai vu aucun qui réunisse des mots simples, tous les âges, les droits et les associations, les cumuls, et quoi dire au guichet. Jugement tiré de quelques pages, sans essai avec des personnes.
+
+## Combien d'aides pour ce guide
+
+Estimation de ma part, à affiner : **100 à 150 fiches d'aide** (nationales, Région, départements 24 et 87, caisses), dont 33 sujets déjà couverts. Les structures (associations, épiceries, permanences) ne font pas une fiche chacune : elles vivent dans « Qui fait quoi », qui a déjà l'outil de veille et la vérification des numéros.
+
+## Comment lire
+
+| Repère | Sens |
+|---|---|
+| **Fiche** | une fiche explique l'aide |
+| **En partie** | des fiches la citent ou traitent un seul aspect ; il manque « pour qui » et « comment la demander » |
+| **Définition** | une entrée du Lexique, presque rien ailleurs |
+| **Rien** | je n'ai rien trouvé |
+
+**Limite de la méthode** : recherche par mots dans les 193 fiches actives de « Comprendre le cadre », le Lexique, les freins et les urgences. Je n'ai pas relu chaque fiche. « Rien » peut cacher une formulation différente. « Qui fait quoi » (les structures locales) n'est pas inventorié.
+
+## Résultat : 75 aides ou sujets passés en revue
+
+| Fiche | En partie | Définition | Rien |
+|---|---|---|---|
+| 33 | 19 | 6 | 17 |
+
+### Argent pour vivre
+
+| Aide | État |
+|---|---|
+| **RSA : qui peut le toucher, comment le demander** | **En partie** (reprise d'emploi et accompagnement seulement) |
+| **Prime d'activité : qui peut la toucher, comment la demander** | **En partie** |
+| **Chômage (ARE) : conditions et demande** | **En partie** (fins de contrat, reconversion, après 55 ans) |
+| Allocation de solidarité spécifique (ASS) | Fiche |
+| Minimum vieillesse (ASPA) | Fiche |
+| Prime de Noël | Fiche |
+| Aide de fin de droits au chômage (AFD), [page France Travail](https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/aides-financieres-et-autres-allo/autres-allocations/aide-a-lallocataire-arrivant-en.html) : 355,86 € au 1er juillet 2025, versée une seule fois, automatiquement | **Rien** |
+| Indemnités journalières (arrêt maladie) | Fiche |
+| Pension de réversion, allocation veuvage | Rien |
+
+### Famille et enfants
+
+| Aide | État |
+|---|---|
+| Pension alimentaire impayée, allocation de soutien familial | Fiche |
+| Garde d'enfant (CAF et France Travail) | Fiche |
+| Allocations familiales, complément familial | En partie |
+| Naissance (prime, allocation de base) | En partie |
+| Allocation de rentrée scolaire | Rien |
+| Cantine, vacances, loisirs | Rien |
+| Aide à domicile pour les familles (TISF) | Rien |
+
+### Handicap et autonomie
+
+| Aide | État |
+|---|---|
+| Allocation aux adultes handicapés (AAH) | Fiche |
+| Pension d'invalidité | Fiche |
+| Majoration pour la vie autonome | Fiche |
+| Congé et allocation du proche aidant | Fiche |
+| AGEFIPH | Fiche |
+| FIPHFP (l'équivalent dans la fonction publique) | Définition |
+| Allocation supplémentaire d'invalidité | En partie |
+| Prestation de compensation du handicap (PCH) | Définition |
+| Allocation d'éducation de l'enfant handicapé (AEEH) | Définition |
+| Allocation personnalisée d'autonomie (APA) | Définition |
+
+### Logement et factures
+
+| Aide | État |
+|---|---|
+| Aides au logement (APL) | Fiche |
+| Garantie Visale, avance Loca-Pass | Fiche |
+| Fonds de solidarité pour le logement (FSL) | Fiche |
+| Chèque énergie, impayés d'énergie | Fiche |
+| Logement social, DALO, expulsion, sans hébergement | Fiche |
+| Autres aides d'Action Logement en cas de difficulté | En partie |
+| Rénover ou adapter son logement | En partie |
+| Mobili-Jeune | Définition |
+| Prime de déménagement | Rien |
+| Eau : aides et tarifs sociaux | Rien |
+| Téléphone et internet à petit prix | Rien |
+
+### Santé
+
+| Aide | État |
+|---|---|
+| Couverture santé, complémentaire santé solidaire | Fiche |
+| « Mon soutien psy » | Fiche |
+| Affection de longue durée | En partie |
+| Aide médicale de l'État | En partie |
+| Dents, lunettes, audition sans reste à payer (100 % santé) | En partie |
+| Aide financière exceptionnelle de la CPAM | Rien |
+
+### Se déplacer
+
+| Aide | État |
+|---|---|
+| Permis de conduire | Fiche |
+| Carburant | Fiche |
+| Aide à la mobilité de France Travail | Fiche |
+| Garages solidaires, leasing social | Fiche |
+| Transports à tarif réduit | En partie |
+| Vélo | En partie |
+
+### Urgence, budget et dettes
+
+| Aide | État |
+|---|---|
+| Aide alimentaire et secours d'urgence | Fiche |
+| Surendettement, point conseil budget, fichage | Fiche |
+| Microcrédit, droit au compte | Fiche |
+| Ce que proposent la mairie et le CCAS : aides exceptionnelles sur demande, domiciliation | En partie |
+| Caisses de retraite : aides aux retraités | En partie |
+| Associations : au-delà de l'alimentaire | En partie |
+| **Aides financières individuelles de la CAF** | **Rien** |
+| Action sociale de la MSA | Rien |
+| **Trop-perçu (CAF, France Travail) : demander une remise ou un échelonnement** | **Rien** (la contestation a sa fiche) |
+| Impôts : délai de paiement, remise | Rien |
+| Intérimaires : aides du FASTT | Rien |
+| Obsèques et décès d'un proche | Rien |
+
+### Jeunes et études
+
+| Aide | État |
+|---|---|
+| Contrat d'engagement jeune | Fiche |
+| Fonds d'aide aux jeunes | Fiche (dans « Les aides quand on est jeune ») |
+| Bourses d'études, collège, lycée | En partie |
+
+### Se former
+
+| Aide | État |
+|---|---|
+| Compte personnel de formation (CPF) | Fiche |
+| Points de pénibilité (C2P) | Fiche |
+| Financement d'une formation quand on cherche un emploi | Fiche |
+| Projet de transition professionnelle | Fiche |
+
+### Justice, violences, consommation, étranger, numérique
+
+| Aide | État |
+|---|---|
+| Aide juridictionnelle | Fiche |
+| Conseil juridique gratuit | Fiche |
+| Aide aux victimes | Définition |
+| Violences conjugales : aide financière d'urgence | Rien (le numéro 3919 est dans les urgences) |
+| **Consommation : litige avec un vendeur ou un opérateur, arnaques** | **Rien** |
+| Allocation des demandeurs d'asile | En partie |
+| France Services, aide au numérique, matériel à petit prix | En partie |
+
+## Ce que cet inventaire montre
+
+1. **Le logement, la mobilité, le handicap et les dettes sont bien couverts.**
+2. **Les trois droits les plus courants n'ont pas de fiche à eux** : RSA, prime d'activité, chômage. Une page « Les aides » ouverte sans eux paraîtrait vide.
+3. **Les coups de pouce discrétionnaires manquent** (CAF, CCAS, MSA, caisses de retraite) : ce sont les aides « cachées » dont parle la demande.
+4. **La consommation est absente.**
+5. **Les cumuls** : 25 fiches parlent de cumul. C'est une base, à rassembler sans la recopier.
+
+## Ordre proposé pour combler les manques
+
+| Lot | Fiches | Effort |
+|---|---|---|
+| 1 | RSA, prime d'activité, chômage | [effort : moyen] |
+| 2 | Aides de la CAF, ce que fait le CCAS, trop-perçu | [effort : moyen] |
+| 3 | PCH, AEEH, APA | [effort : moyen] |
+| 4 | Consommation, eau, téléphone et internet | [effort : moyen] |
+| Ensuite | Page « Les aides » (maquette d'abord) | [effort : haut] |
+
+Chaque fiche passe par le circuit de veille habituel : sources officielles, sas, validation par Denis, date de vérification.
+
+## Points à garder en tête
+
+- **Local** : dire quelle porte pousser et quoi demander, sans montant, sauf règlement officiel publié (FSL, fonds d'aide aux jeunes).
+- **Aucun calcul de droits** : renvoi vers les simulateurs officiels.
+- **Le prompt de complément** : demander le lien de la source et la date ; sa réponse reste un complément à vérifier, elle n'entre jamais seule dans le guide ; aucune donnée personnelle dans le prompt.
+- **Recherche** : les synonymes des freins (`data/freins.js`) et la tolérance aux fautes (`data/toleranceOrthographiqueERIP.js`) existent déjà, à réutiliser.
+- **Montants** : une seule place par montant, avec sa date ; pour les aides au cas par cas, « selon votre situation ».
+- **Reprendre des données d'un autre site** (Soliguide, data·inclusion) : vérifier d'abord leurs conditions de réutilisation.
+- PCGI 87 cite aussi des aides nommées FAME et APRE : absentes des fiches, à vérifier avant d'ajouter.
+- Fusion RSA, APL et prime d'activité (« allocation sociale unique ») : d'après la presse, le projet a été retiré en mai 2026. Non vérifié sur une source officielle. À surveiller.
+
+## Maquette (14/12/2026, forme de la fiche VALIDÉE par Denis)
+
+`docs/maquettes/maquette-guide-des-aides-2026-12-14.html` : la page « Les aides » (recherche avec synonymes, choix par situation) et la fiche de l'aide de fin de droits. À ouvrir par le serveur de développement. Les blocs de la fiche se déplacent et changent de largeur depuis les réglages.
+
+À trancher : où l'on entre dans « Les aides » (carte de l'accueil ou dans « Comprendre le cadre ») ; l'ordre et le contenu des blocs ; le texte du prompt (brouillon, à essayer par Denis).
+
+## Plan de réalisation (après lecture du code, 14/12/2026)
+
+**Choix technique** : une fiche d'aide est une fiche ordinaire de « Comprendre le cadre », dont le texte porte des intertitres convenus (En bref, Pour qui ?, Les papiers à préparer, Comment ça se passe, Où s'adresser, Avec quoi ça se cumule). L'application les affiche en blocs ; les synonymes sont les « mots de recherche » déjà prévus.
+
+| Point | Constat |
+|---|---|
+| Outil de veille | un texte avec intertitres passe par le sas sans perte (essayé) : rien à changer dans l'outil |
+| Fiches périmées | après six mois sans vérification, le texte (donc tous les blocs) est remplacé par la phrase générale : voulu, mais la relecture devient obligatoire |
+| Affichage | à coder : les intertitres en blocs (fonction _comprendreLeCadreRenduCorps, aussi utilisée par le résultat de la recherche libre) |
+| Page « Les aides » | à coder ; fermée au public tant qu'elle est trop vide |
+
+| Étape | Contenu | Effort |
+|---|---|---|
+| 1 | Affichage en blocs, et la première vraie fiche (aide de fin de droits), validée par Denis au sas | [effort : moyen] |
+| 2 | RSA, prime d'activité, chômage | [effort : moyen] |
+| 3 | Page « Les aides » : recherche et situations (entrée à choisir, maquette de l'accueil si besoin) | [effort : haut] |
+| 4 | Ouverture au public et ligne « Nouveautés » | [effort : bas] |

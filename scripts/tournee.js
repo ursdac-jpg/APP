@@ -373,7 +373,23 @@ async function testerAdresses() {
     const l = r.problemes.filter(function (x) { return x.etat === 'a-corriger'; });
     console.log(r.fichier + ' : ' + r.controlees + ' sur ' + r.cartes + ' testées, ' + l.length + ' à corriger.');
     l.forEach(function (x) { console.log('- ' + x.nom + ' (' + x.motif + ') : ' + x.url + (x.finale && x.finale !== x.url ? ' -> ' + x.finale : '')); });
+    // Les sites muets ne sont pas dans la liste « à corriger » de l'outil : la tournée les vérifie aussi (Denis, 14/12/2026).
+    const muets = sitesMuets(depot, sas, r.fichier);
+    console.log(r.fichier + ' : ' + muets.length + ' site(s) sans réponse, à vérifier (organisme encore actif ? nouvelle adresse ?).');
+    muets.forEach(function (x) { console.log('- ' + x.nom + ' : ' + x.url + ' (' + x.fiches + ' fiche(s), dont ' + x.id + ')'); });
   });
+}
+
+// Une ligne par adresse muette ; les fiches déjà mises de côté sont suivies à part (« sites en attente »).
+function sitesMuets(depot, sas, fichier) {
+  const res = sas.etat({ genre: 'registre', fichier: fichier }).resultats || {}, liste = depot.listerTerritoire(fichier), parAdresse = {};
+  (liste.ok ? liste.lignes : []).forEach(function (l) {
+    const x = res[l.id], site = x && x.site, champ = fichier === 'offres' ? 'page' : 'site';
+    if (l.attente || !x || x.motif !== 'sans-reponse' || !site || site.url !== String((l.valeurs || {})[champ] || '').trim()) { return; }
+    if (!parAdresse[site.url]) { parAdresse[site.url] = { url: site.url, nom: (l.valeurs && l.valeurs.nom) || l.id, id: l.id, fiches: 0 }; }
+    parAdresse[site.url].fiches++;
+  });
+  return Object.keys(parAdresse).map(function (u) { return parAdresse[u]; });
 }
 
 if (process.argv[2] === 'tester-adresses') { testerAdresses().catch(function (e) { stop(e.message); }); }

@@ -168,8 +168,3 @@ servolle-charcuterie | 2026-11-05 | message 12 des employeurs : aucune page ouve
 vitadom | 2026-11-05 | page de recrutement trouvée ; adresses des agences à vérifier
 crc-logistique | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
 viandes-logistique-distribution | 2026-11-05 | message 2 des employeurs relancé : ChatGPT ne trouve aucun site ni établissement
-aed-poeles-et-cheminees-limoges | 2026-12-14 | À regarder : numéro d’OpenStreetMap seul : ni les annuaires ni Google Maps ne montrent ce commerce
-mademoiselle-hortense-saint-junien | 2026-12-14 | À regarder : numéro d’OpenStreetMap seul : Google Maps montre la boutique sans numéro
-home-pizzas-saint-junien | 2026-12-14 | À regarder : numéro d’OpenStreetMap seul : commerce introuvable ailleurs
-le-fournil-de-cavardus-rochechouart | 2026-12-14 | À regarder : numéro d’OpenStreetMap seul : Google Maps montre la boulangerie sans numéro
-engie-solutions-haute-vienne | 2026-12-14 | À regarder : numéro d’OpenStreetMap seul : aucune agence trouvée à ce numéro

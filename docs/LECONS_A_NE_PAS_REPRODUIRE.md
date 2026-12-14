@@ -2187,3 +2187,9 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 - **Symptôme** : une ligne sur la santé ajoutée aux « nouveautés de l'application », alors que la consigne 852 (notée le matin, pas encore faite) réserve cette partie aux changements de l'application.
 - **Cause** : la procédure de mise en ligne et l'outil ajoutaient cette ligne d'office ; les consignes ouvertes n'ont pas été relues avant d'agir.
 - **Règle** : avant une mise en ligne, relire les consignes encore ouvertes qui touchent ce qui va être écrit ; une consigne notée s'applique déjà, même si son chantier n'est pas fait.
+
+### 9.292 « Prospection » comprise comme structures seulement (14/12/2026)
+
+- **Symptôme** : Denis attendait de nouveaux employeurs après la prospection et OpenStreetMap ; son écran des employeurs est vide.
+- **Cause** : l’outil ne cherche que des structures ; OpenStreetMap n’a servi qu’aux numéros des fiches déjà là. Cela n’a pas été dit : « prospection terminée » annoncé sans préciser ce qui n’avait pas été cherché.
+- **Règle** : en annonçant une recherche finie, nommer ce qui a été cherché ET ce qui ne l’a pas été (structures, employeurs, numéros).

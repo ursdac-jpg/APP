@@ -328,16 +328,15 @@ test('test du mois : les trois registres l\'un après l\'autre, un bilan par reg
     // un mois plus tard, le rappel revient
     maintenant = '2026-12-01T09:00:00';
     b = c.bilanMensuel(); assert.strictEqual(b.jours, 31); assert.strictEqual(b.aFaire, true);
-    // une carte ajoutée depuis le dernier test n'a pas de résultat : le registre n'est pas « à jour »
-    tables.lieux.push(fiche('l-neuf', 'Neuf', 'site', 'https://bon.test/'));
-    assert.strictEqual(c.bilanMensuel().registres[0].derniere, ''); assert.strictEqual(c.bilanMensuel().derniere, '');
-    // mais une seule fiche nouvelle parmi beaucoup n'efface pas la date du test : elle est comptée à part
+    // des fiches ajoutées depuis le dernier test, même nombreuses, n'effacent pas sa date : elles sont comptées à part
     for (let i = 0; i < 20; i++) { tables.lieux.push(fiche('l-plus-' + i, 'Plus', 'site', 'https://bon.test/')); }
-    assert.strictEqual(c.demarrerMensuel().ok, true); await c.attendre();
-    tables.lieux.push(fiche('l-apres', 'Apres', 'site', 'https://bon.test/'));
     const apres = c.bilanMensuel();
-    assert.strictEqual(apres.registres[0].nouvelles, 1);
-    assert.notStrictEqual(apres.registres[0].derniere, ''); assert.notStrictEqual(apres.jours, null);
+    assert.strictEqual(apres.registres[0].nouvelles, 20);
+    assert.strictEqual(apres.registres[0].derniere.slice(0, 10), '2026-10-31'); assert.strictEqual(apres.jours, 31);
+    // un test lancé par un autre programme (la tournée) est vu sans relancer l'outil
+    const autre = creerControleSas(dossier, depot, { fetch: f, resoudre: PUBLIC, maintenant: () => maintenant });
+    assert.strictEqual(autre.demarrerMensuel().ok, true); await autre.attendre();
+    assert.strictEqual(c.bilanMensuel().jours, 0); assert.strictEqual(c.bilanMensuel().registres[0].nouvelles, 0);
   } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
 });
 

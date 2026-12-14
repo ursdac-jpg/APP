@@ -131,9 +131,20 @@ function creerControleSas(racine, depot, options) {
   function cheminDe(genre, fichier) { return path.resolve(racine, ...DOSSIER, genre + '_' + fichier + '.json'); }
   function espace(genre, fichier) {
     const cle = cleDe(genre, fichier);
-    if (!espaces[cle]) { espaces[cle] = { chemin: cheminDe(genre, fichier), resultats: lireFichier(cheminDe(genre, fichier)) }; }
+    // Un test lancé par un autre programme (la tournée de Claude) est repris : le fichier a changé depuis la dernière lecture.
+    const chemin = cheminDe(genre, fichier), ecrit = ecritLe(chemin);
+    const garde = espaces[cle];
+    if (!garde || (garde.ecrit !== ecrit && !(travail.enCours && travail.cle === cle))) {
+      const lus = lireFichier(chemin);
+      // Un fichier devenu illisible ne remplace jamais ce qui est déjà en mémoire.
+      if (!garde || Object.keys(lus).length) { espaces[cle] = { chemin: chemin, resultats: lus, complet: lireComplet(chemin), ecrit: ecrit }; }
+      else { garde.ecrit = ecrit; }
+    }
     return espaces[cle];
   }
+  function ecritLe(chemin) { try { return fs.statSync(chemin).mtimeMs; } catch (e) { return 0; } }
+  // La date du dernier test de TOUT le registre : des fiches ajoutées ensuite ne l'effacent pas (Denis, 14/12/2026 : test fait le matin, « en retard » le soir).
+  function lireComplet(chemin) { try { return String(JSON.parse(fs.readFileSync(chemin, 'utf8')).complet || ''); } catch (e) { return ''; } }
   function lireFichier(chemin) {
     try { const j = JSON.parse(fs.readFileSync(chemin, 'utf8')); return (j && j.version === 2 && j.cartes && typeof j.cartes === 'object') ? j.cartes : {}; } catch (e) { return {}; }
   }
@@ -141,8 +152,9 @@ function creerControleSas(racine, depot, options) {
     try {
       fs.mkdirSync(path.dirname(esp.chemin), { recursive: true });
       const tmp = esp.chemin + '.tmp';
-      fs.writeFileSync(tmp, JSON.stringify({ version: 2, cartes: esp.resultats }), 'utf8');
+      fs.writeFileSync(tmp, JSON.stringify({ version: 2, complet: esp.complet || undefined, cartes: esp.resultats }), 'utf8');
       fs.renameSync(tmp, esp.chemin);
+      esp.ecrit = ecritLe(esp.chemin);
     } catch (e) { travail.erreur = 'Le résultat n\'a pas pu être gardé sur ce poste : ' + (e && e.message); }
   }
 
@@ -242,8 +254,9 @@ function creerControleSas(racine, depot, options) {
     lignes = lignes.slice(0, genre === 'registre' ? MAX_CARTES_REGISTRE : MAX_CARTES);
     if (!lignes.length) { return { ok: false, erreur: 'Aucune carte ne correspond.' }; }
     const cartes = lignes.map(function (l) { return tachesDeCarte(l, fichier); }), esp = espace(genre, fichier);
+    const lanceLe = String(opt.maintenant ? opt.maintenant() : controle.heureDuPoste()).slice(0, 16).replace('T', ' ');
     travail = { enCours: true, cle: cleDe(genre, fichier), fait: 0, total: cartes.length, debut: controle.heureDuPoste().slice(0, 16).replace('T', ' '), erreur: '' };
-    controlerCartes(cartes, esp, fichier).then(function () { travail.enCours = false; ecrireFichier(esp); suiteMensuelle(); }, function (e) { travail.enCours = false; travail.erreur = 'Le contrôle s\'est arrêté : ' + (e && e.message); ecrireFichier(esp); mensuel.enCours = false; mensuel.erreur = travail.erreur; });
+    controlerCartes(cartes, esp, fichier).then(function () { travail.enCours = false; if (d.tout && genre === 'registre') { esp.complet = lanceLe; } ecrireFichier(esp); suiteMensuelle(); }, function (e) { travail.enCours = false; travail.erreur = 'Le contrôle s\'est arrêté : ' + (e && e.message); ecrireFichier(esp); mensuel.enCours = false; mensuel.erreur = travail.erreur; });
     return { ok: true, total: cartes.length };
   }
 
@@ -454,7 +467,9 @@ function creerControleSas(racine, depot, options) {
       // Une fiche ajoutée depuis le dernier test n'efface pas la date du test (14/12/2026 : une seule fiche nouvelle affichait « jamais fait », en retard).
       // Au-delà d'une fiche sur dix sans résultat, le registre n'a pas vraiment été testé.
       r.nouvelles = r.cartes - r.controlees;
-      if (r.nouvelles * 10 > r.cartes) { r.derniere = ''; }
+      const complet = espace('registre', fichier).complet;
+      if (complet) { r.derniere = complet; }
+      else if (r.nouvelles * 10 > r.cartes) { r.derniere = ''; }
       return r;
     });
     const datees = registres.map(function (r) { return r.derniere; });

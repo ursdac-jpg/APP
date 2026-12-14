@@ -1,6 +1,7 @@
 # Chantier module Ressources (répertoire des freins) - recueil de conception
 
 **Statut : recueil de travail, RIEN à coder, RIEN de décidé.** Créé le 2026-08-28.
+**Depuis le 14/12/2026** : pour le guide des aides, PCGI 87 ne limite plus le contenu (voir `docs/CHANTIER_GUIDE_DES_AIDES_2026-12-14.md`).
 Complète la mémoire assistant `chantier-repertoire-freins-ressources` et `docs/IDEES_A_RECLASSER.md`.
 Principe déjà acté : l'assistant classe / reformule le frein (fiable) ; le code garantit les ressources (déterministe, jamais d'adresses ou de numéros générés).
 

@@ -723,7 +723,7 @@ function creerDepot(racine, options) {
       }
       if (v.type === 'sas') {
         const courantS = (lireOuNull(path.resolve(racine, v.chemin)) || Buffer.from('')).toString('utf8');
-        const r = sas.appliquer(v.fichier, courantS, v.actions, registresDuDepot(), Object.assign(territoire.contexteDepuis(racine, aujourdhui()), { ecartes: ecartesCourants() }), aujourdhui());
+        const r = sas.appliquer(v.fichier, courantS, v.actions, registresDuDepot(), Object.assign(territoire.contexteDepuis(racine, aujourdhui()), { ecartes: ecartesCourants(), pasDoublons: lirePasDoublons() }), aujourdhui());
         if (!r.ok) { return { ok: false, code: 'sas', erreur: r.erreur }; }
         if (r.texte === courantS && !(r.resume.ecartes || []).length) { return { ok: false, code: 'sas-rien', erreur: 'Ces modifications ne changent rien au sas.' }; }
         noterEcarts(r.ecarts);
@@ -1069,7 +1069,7 @@ function creerDepot(racine, options) {
   // Le contexte des controles du module « Qui fait quoi », avec l'historique des employeurs ecartes (jamais lu par l'application).
   function contexteAvecEcartes() {
     const t = lireOuNull(path.resolve(racine, ecartes.CHEMIN));
-    return Object.assign(territoire.contexteDepuis(racine, aujourdhui()), { ecartes: ecartes.parser(t ? t.toString('utf8') : '') });
+    return Object.assign(territoire.contexteDepuis(racine, aujourdhui()), { ecartes: ecartes.parser(t ? t.toString('utf8') : ''), pasDoublons: lirePasDoublons() });
   }
 
   // Analyse un lot colle (aucune ecriture) : ligne par ligne, prete / deja connue / a corriger.

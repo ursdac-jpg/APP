@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr" data-route="guide-des-aides">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : Les aides</title>
+<link href="../../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../modules/comprendre-le-cadre/comprendre-le-cadre.css">
+<style>
+  /* Styles propres à la maquette. Couleurs : uniquement les jetons de l'application. */
+  body { background: var(--bg-page); color: var(--text-strong); }
+  .ga-page { max-width: 960px; padding-top: 1rem; padding-bottom: 6rem; }
+  .ga-page h1 { font-size: var(--t-titre-page); font-weight: 700; }
+  .ga-page h1 .bi { color: var(--accent); }
+  .ga-titre-bloc { font-size: var(--t-grand); font-weight: 700; margin: 0 0 .75rem; }
+  .ga-titre-bloc .bi { color: var(--accent); margin-right: .35rem; }
+  .ga-bloc { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; height: 100%; }
+  .ga-grille { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .ga-case { min-width: 0; }
+  .ga-case.pleine { grid-column: 1 / -1; }
+  @media (max-width: 700px) { .ga-case { grid-column: 1 / -1; } }
+  .ga-bref { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; }
+  .ga-tuile { background: var(--accent-bg-subtle); border-radius: 12px; padding: .65rem .8rem; }
+  .ga-tuile span { display: block; font-size: var(--t-petit); color: var(--text-muted); }
+  .ga-tuile strong { font-size: var(--t-grand); }
+  .ga-liste { list-style: none; padding: 0; margin: 0; }
+  .ga-liste li { display: flex; gap: .6rem; margin-bottom: .55rem; }
+  .ga-liste li > .bi { color: var(--accent); flex: 0 0 auto; }
+  .ga-etapes { list-style: none; padding: 0; margin: 0; counter-reset: etape; }
+  .ga-etapes li { counter-increment: etape; display: flex; gap: .7rem; margin-bottom: .6rem; align-items: flex-start; }
+  .ga-etapes li::before { content: counter(etape); flex: 0 0 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent-solide); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--t-petit); }
+  .ga-phrase { font-size: var(--t-moyen); }
+  .ga-petit { font-size: var(--t-petit); color: var(--text-muted); }
+  .ga-jetons { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+  .ga-jetons .btn { border-radius: 999px; }
+  .ga-resultat { width: 100%; text-align: left; margin-bottom: .6rem; border-radius: 12px; }
+  .ga-resultat small { display: block; }
+  .ga-reglages { background: var(--jaune-bg-subtle); border-bottom: 1px solid var(--jaune-border); color: var(--jaune-strong); padding: .5rem .8rem; font-size: var(--t-petit); }
+  .ga-reglages summary { cursor: pointer; font-weight: 700; }
+  .ga-rangement { display: none; gap: .3rem; flex-wrap: wrap; margin-bottom: .35rem; }
+  .ga-en-rangement .ga-rangement { display: flex; }
+  .ga-en-rangement .ga-bloc { outline: 2px dashed var(--accent); }
+  .ga-prompt { width: 100%; min-height: 9rem; font-size: var(--t-petit); background: var(--bg-subtle); color: var(--text-strong); border: 1px solid var(--border-strong); border-radius: 12px; padding: .6rem; }
+</style>
+</head>
+<body>
+
+<div class="ga-reglages">
+  <details open>
+    <summary>Réglages de la maquette (pas dans l'application)</summary>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="reg-theme">Passer en sombre</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="reg-ecran">Voir la fiche</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="reg-ranger">Ranger les blocs de la fiche</button>
+    </div>
+    <div id="reg-config" class="mt-2" hidden>
+      <p class="mb-1">Déplacez les blocs avec les flèches et changez leur largeur. La disposition choisie s'écrit ci-dessous : envoyez-la moi.</p>
+      <textarea class="ga-prompt" id="reg-texte" readonly style="min-height:4rem"></textarea>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="reg-copier">Copier la disposition</button>
+    </div>
+  </details>
+</div>
+
+<div class="container ga-page">
+
+  <!-- ÉCRAN 1 : l'entrée « Les aides » -->
+  <section id="ecran-liste">
+    <nav class="nav-fil" aria-label="Vous êtes ici"><i class="bi bi-geo-alt-fill nav-fil-pin" aria-hidden="true"></i><span class="nav-fil-titre">Vous êtes ici</span><span class="nav-fil-ici" aria-current="page">Les aides</span></nav>
+    <div class="text-center mb-3">
+      <h1><i class="bi bi-life-preserver"></i> Les aides</h1>
+      <p class="mb-0">Dites ce dont vous avez besoin, avec vos mots.</p>
+    </div>
+
+    <div class="input-group input-group-lg mb-2">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="form-control" id="recherche" placeholder="Exemple : loyer, essence, fin de chômage" aria-label="Rechercher une aide">
+      <button type="button" class="btn btn-outline-secondary" id="effacer">Effacer</button>
+    </div>
+    <div class="ga-jetons mb-3" id="situations"></div>
+
+    <p class="ga-petit" id="compteur"></p>
+    <div id="resultats"></div>
+    <div class="comprendre-le-cadre-encart" id="message-maquette" hidden><i class="bi bi-info-circle"></i> Maquette : seule la fiche « Aide de fin de droits » est dessinée.</div>
+  </section>
+
+  <!-- ÉCRAN 2 : une fiche d'aide -->
+  <section id="ecran-fiche" hidden>
+    <nav class="nav-fil" aria-label="Vous êtes ici"><i class="bi bi-geo-alt-fill nav-fil-pin" aria-hidden="true"></i><span class="nav-fil-titre">Vous êtes ici</span><button type="button" class="nav-fil-passe nav-fil-lien" data-aller="liste">Les aides</button><span class="nav-fil-sep" aria-hidden="true">&#8250;</span><span class="nav-fil-ici" aria-current="page">Aide de fin de droits</span></nav>
+    <div class="text-center mb-3">
+      <h1><i class="bi bi-hourglass-bottom"></i> L'aide de fin de droits</h1>
+      <p class="mb-1">Une somme versée une fois, quand le chômage s'arrête.</p>
+      <p class="ga-petit mb-0">Nom officiel : aide à l'allocataire arrivant en fin de droits (AFD).</p>
+    </div>
+
+    <div class="ga-grille" id="blocs">
+
+      <div class="ga-case pleine" data-bloc="En bref">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-lightning-charge"></i>En bref</h2>
+          <div class="ga-bref">
+            <div class="ga-tuile"><span>Combien</span><strong>355,86 €</strong></div>
+            <div class="ga-tuile"><span>Combien de fois</span><strong>Une seule fois</strong></div>
+            <div class="ga-tuile"><span>Faut-il la demander ?</span><strong>Non</strong></div>
+            <div class="ga-tuile"><span>Qui la verse</span><strong>France Travail</strong></div>
+          </div>
+          <p class="ga-petit mt-2 mb-0">Montant en vigueur depuis le 01/07/2025, resté le même en juillet 2026.</p>
+        </div>
+      </div>
+
+      <div class="ga-case pleine" data-bloc="Pour qui ?">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-card-checklist"></i>Pour qui ?</h2>
+          <p class="ga-phrase">Les trois conditions doivent être réunies :</p>
+          <ul class="ga-liste">
+            <li><i class="bi bi-check2-square"></i><span>Votre allocation chômage se termine, et vous n'avez pas assez retravaillé pour en ouvrir une nouvelle.</span></li>
+            <li><i class="bi bi-check2-square"></i><span>Vos ressources ne dépassent pas le plafond fixé pour l'allocation de solidarité spécifique (ASS).</span></li>
+            <li><i class="bi bi-check2-square"></i><span>Vous n'avez pas assez travaillé pour toucher l'ASS : il faut pour elle 5 ans de travail dans les 10 dernières années.</span></li>
+          </ul>
+          <button type="button" class="btn btn-outline-secondary btn-sm mt-1" data-hors-maquette><i class="bi bi-journal-text"></i> Voir la fiche ASS</button>
+          <div class="comprendre-le-cadre-encart mt-3 mb-0"><i class="bi bi-info-circle"></i> C'est France Travail qui vérifie ces conditions. Cette page ne calcule pas vos droits.</div>
+        </div>
+      </div>
+
+      <div class="ga-case" data-bloc="Les papiers">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-folder2-open"></i>Les papiers à préparer</h2>
+          <p class="ga-phrase mb-1"><strong>Aucun.</strong> Le versement est automatique.</p>
+          <p class="ga-petit mb-0">Une exception : si votre chômage s'est arrêté avant le 01/04/2025, demandez à votre conseiller, qui fera la demande avec vous.</p>
+        </div>
+      </div>
+
+      <div class="ga-case" data-bloc="Comment ça se passe">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-signpost-split"></i>Comment ça se passe</h2>
+          <ol class="ga-etapes">
+            <li><span>Votre allocation chômage arrive à sa fin.</span></li>
+            <li><span>France Travail regarde si vous remplissez les conditions.</span></li>
+            <li><span>Si oui, la somme est versée en une fois.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ga-case pleine" data-bloc="Où s'adresser">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-telephone"></i>Où s'adresser</h2>
+          <p class="ga-phrase mb-2">Votre conseiller France Travail, votre agence, ou le <strong>3949</strong>.</p>
+          <div class="comprendre-le-cadre-encart mb-2"><i class="bi bi-chat-left-quote"></i> La phrase à dire : « Mon allocation se termine. Est-ce que je peux avoir l'aide de fin de droits ? »</div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-hors-maquette><i class="bi bi-geo-alt"></i> Voir les agences près de chez moi</button>
+        </div>
+      </div>
+
+      <div class="ga-case pleine" data-bloc="Avec quoi ça se cumule">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-puzzle"></i>Avec quoi ça se cumule</h2>
+          <ul class="ga-liste">
+            <li><i class="bi bi-x-square"></i><span><strong>Pas avec l'ASS :</strong> cette aide est pour les personnes qui ne peuvent pas la toucher, faute d'avoir assez travaillé.</span></li>
+            <li><i class="bi bi-question-square"></i><span><strong>À demander au guichet :</strong> ce que vous pouvez recevoir en plus ou ensuite.</span></li>
+          </ul>
+          <p class="ga-petit mb-1">À regarder aussi :</p>
+          <button type="button" class="btn btn-outline-secondary btn-sm mb-1" data-hors-maquette>Le RSA</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm mb-1" data-hors-maquette>La prime d'activité</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm mb-1" data-hors-maquette>Le chèque énergie</button>
+        </div>
+      </div>
+
+      <div class="ga-case pleine" data-bloc="Aller plus loin">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-compass"></i>Aller plus loin</h2>
+          <p class="ga-phrase mb-2">Un complément avec l'assistant en ligne, pour une question précise.</p>
+          <button type="button" class="btn btn-primary" id="voir-prompt" aria-expanded="false">Préparer ma question</button>
+          <div id="zone-prompt" class="mt-2" hidden>
+            <textarea class="ga-prompt" id="prompt" aria-label="Texte à copier">Je cherche des informations sur une aide en France : l'aide de fin de droits de France Travail (aide à l'allocataire arrivant en fin de droits).
+Explique-moi avec des mots simples : qui peut la recevoir, son montant actuel, les démarches, et ce que je peux demander ensuite.
+Pour chaque information, donne le lien de la source officielle et sa date. Si tu n'es pas sûr, dis-le.
+Ne me demande aucun renseignement personnel.
+Ma question en plus :</textarea>
+            <button type="button" class="btn btn-outline-secondary mt-1" id="copier"><i class="bi bi-clipboard"></i> Copier le texte</button>
+            <div class="comprendre-le-cadre-encart mt-2 mb-0"><i class="bi bi-info-circle"></i> La réponse peut contenir des erreurs. Vérifiez sur la page officielle avant de compter dessus.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ga-case pleine" data-bloc="Vérifier">
+        <div class="ga-bloc">
+          <h2 class="ga-titre-bloc"><i class="bi bi-calendar-check"></i>Vérifier par vous-même</h2>
+          <p class="mb-2">Information vérifiée le <strong>14/12/2026</strong>.</p>
+          <a class="btn btn-outline-primary btn-sm mb-2" href="https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/aides-financieres-et-autres-allo/autres-allocations/aide-a-lallocataire-arrivant-en.html" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la page de France Travail</a>
+          <br>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-hors-maquette><i class="bi bi-flag"></i> Une information a changé ? Dites-le nous</button>
+        </div>
+      </div>
+    </div>
+    <div class="comprendre-le-cadre-encart mt-3" id="message-fiche" hidden><i class="bi bi-info-circle"></i> Maquette : ce bouton n'est pas encore dessiné.</div>
+  </section>
+</div>
+
+<div class="barre-navigation-fixe">
+  <div class="d-flex justify-content-between align-items-center barre-navigation">
+    <button type="button" class="btn btn-nav-erip btn-lg" id="retour">&larr; Retour</button>
+    <button type="button" class="btn btn-nav-erip btn-accueil" data-aller="liste"><i class="bi bi-house-door" aria-hidden="true"></i> Accueil</button>
+    <span></span>
+  </div>
+</div>
+
+<script>
+var AIDES = [
+  { id: 'afd', titre: "L'aide de fin de droits", quoi: 'Une somme versée une fois quand le chômage s\'arrête.', s: ['emploi', 'argent'], mots: 'fin de droits, fin de chomage, plus de chomage, chomage fini, chomage termine, plus d are, fin d indemnisation, afd, prime de fin de chomage' },
+  { id: 'ass', titre: 'Allocation de solidarité spécifique (ASS)', quoi: 'Un revenu après le chômage, sous conditions de travail passé.', s: ['emploi', 'argent'], mots: 'ass, fin de droits, fin de chomage, apres le chomage' },
+  { id: 'rsa', titre: 'Revenu de solidarité active (RSA)', quoi: 'Un revenu minimum quand les ressources sont très faibles.', s: ['argent', 'emploi'], mots: 'rsa, plus de revenu, sans ressources, pas d argent, revenu minimum' },
+  { id: 'urgence', titre: "Aide alimentaire et secours d'urgence", quoi: 'Manger, payer ce qui ne peut pas attendre.', s: ['argent'], mots: 'manger, nourriture, faim, colis, epicerie sociale, pas d argent, urgence, fin de mois' },
+  { id: 'energie', titre: 'Chèque énergie', quoi: "Une aide pour payer l'électricité ou le gaz.", s: ['logement', 'argent'], mots: 'electricite, gaz, facture, chauffage, coupure' },
+  { id: 'apl', titre: 'Aides au logement de la CAF (APL)', quoi: 'Une partie du loyer prise en charge.', s: ['logement'], mots: 'loyer, apl, logement trop cher' },
+  { id: 'fsl', titre: 'Fonds de solidarité pour le logement (FSL)', quoi: 'Entrer dans un logement ou régler un impayé.', s: ['logement'], mots: 'loyer, impaye, dette, coupure, caution, expulsion' },
+  { id: 'mobilite', titre: 'Aide à la mobilité de France Travail', quoi: 'Frais de déplacement pour un entretien, une formation, un emploi.', s: ['deplacer', 'emploi'], mots: 'essence, carburant, transport, deplacement, entretien, train' },
+  { id: 'garde', titre: "Aide à la garde d'enfants de France Travail", quoi: "Faire garder ses enfants pour reprendre un emploi ou une formation.", s: ['famille', 'emploi'], mots: 'nounou, creche, garde, enfant, parent seul' },
+  { id: 'aah', titre: 'Allocation aux adultes handicapés (AAH)', quoi: 'Un revenu en cas de handicap.', s: ['sante'], mots: 'handicap, aah, mdph, maladie' },
+  { id: 'cpf', titre: 'Compte personnel de formation (CPF)', quoi: 'De l\'argent mis de côté pour se former.', s: ['former', 'emploi'], mots: 'formation, cpf, reconversion, apprendre un metier' }
+];
+var SITUATIONS = [['emploi', 'Chômage et emploi'], ['argent', 'Argent et urgence'], ['logement', 'Logement'], ['deplacer', 'Se déplacer'], ['famille', 'Famille'], ['sante', 'Santé et handicap'], ['former', 'Se former']];
+var situation = null;
+
+function $(id) { return document.getElementById(id); }
+function normal(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+function filtrer() {
+  var q = normal($('recherche').value);
+  var motsSaisis = q.split(' ').filter(function (m) { return m.length > 2; });
+  return AIDES.filter(function (a) {
+    if (situation && a.s.indexOf(situation) === -1) { return false; }
+    if (!q) { return true; }
+    var synonymes = a.mots.split(',').map(normal);
+    if (synonymes.some(function (s) { return q.indexOf(s) !== -1 || (q.length > 2 && s.indexOf(q) !== -1); })) { return true; }
+    var tout = normal(a.titre + ' ' + a.quoi + ' ' + a.mots);
+    return motsSaisis.length > 0 && motsSaisis.every(function (m) { return tout.indexOf(m) !== -1; });
+  });
+}
+
+function rendreListe() {
+  var liste = filtrer();
+  $('message-maquette').hidden = true;
+  $('compteur').textContent = liste.length === 0 ? '' : (liste.length + (liste.length > 1 ? ' aides' : ' aide'));
+  $('resultats').innerHTML = liste.length
+    ? liste.map(function (a) {
+        return '<button type="button" class="btn btn-outline-secondary ga-resultat" data-aide="' + a.id + '"><strong>' + a.titre + '</strong><small>' + a.quoi + '</small></button>';
+      }).join('')
+    : '<div class="comprendre-le-cadre-encart"><i class="bi bi-info-circle"></i> Aucune aide trouvée avec ces mots. Essayez un mot plus court, ou choisissez une situation au-dessus. Un conseiller, ou le CCAS de votre commune, peut aussi vous orienter.</div>';
+  $('situations').innerHTML = SITUATIONS.map(function (s) {
+    return '<button type="button" class="btn btn-sm ' + (situation === s[0] ? 'btn-primary' : 'btn-outline-primary') + '" data-situation="' + s[0] + '" aria-pressed="' + (situation === s[0]) + '">' + s[1] + '</button>';
+  }).join('');
+}
+
+function aller(ecran) {
+  var fiche = ecran === 'fiche';
+  $('ecran-fiche').hidden = !fiche;
+  $('ecran-liste').hidden = fiche;
+  $('reg-ecran').textContent = fiche ? 'Voir la recherche' : 'Voir la fiche';
+  window.scrollTo(0, 0);
+}
+
+function ecrireDisposition() {
+  var cases = Array.prototype.slice.call(document.querySelectorAll('#blocs > .ga-case'));
+  $('reg-texte').value = cases.map(function (c, i) {
+    return (i + 1) + '. ' + c.dataset.bloc + ' (' + (c.classList.contains('pleine') ? 'pleine largeur' : 'demi-largeur') + ')';
+  }).join('\n');
+  cases.forEach(function (c, i) {
+    c.querySelector('[data-monter]').disabled = i === 0;
+    c.querySelector('[data-descendre]').disabled = i === cases.length - 1;
+    c.querySelector('[data-largeur]').textContent = c.classList.contains('pleine') ? 'Mettre en demi-largeur' : 'Mettre en pleine largeur';
+  });
+}
+
+document.querySelectorAll('#blocs > .ga-case').forEach(function (c) {
+  var barre = document.createElement('div');
+  barre.className = 'ga-rangement';
+  barre.innerHTML = '<button type="button" class="btn btn-sm btn-primary" data-monter>▲ Monter</button><button type="button" class="btn btn-sm btn-primary" data-descendre>▼ Descendre</button><button type="button" class="btn btn-sm btn-primary" data-largeur></button>';
+  c.insertBefore(barre, c.firstChild);
+});
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) { return; }
+  if (b.dataset.aller) { aller(b.dataset.aller); return; }
+  if (b.dataset.situation) { situation = situation === b.dataset.situation ? null : b.dataset.situation; rendreListe(); return; }
+  if (b.dataset.aide) {
+    if (b.dataset.aide === 'afd') { aller('fiche'); } else { $('message-maquette').hidden = false; $('message-maquette').scrollIntoView({ block: 'nearest' }); }
+    return;
+  }
+  if (b.hasAttribute('data-hors-maquette')) { $('message-fiche').hidden = false; $('message-fiche').scrollIntoView({ block: 'center' }); return; }
+  var c = b.closest('.ga-case');
+  if (c && b.hasAttribute('data-monter') && c.previousElementSibling) { c.parentNode.insertBefore(c, c.previousElementSibling); ecrireDisposition(); return; }
+  if (c && b.hasAttribute('data-descendre') && c.nextElementSibling) { c.parentNode.insertBefore(c.nextElementSibling, c); ecrireDisposition(); return; }
+  if (c && b.hasAttribute('data-largeur')) { c.classList.toggle('pleine'); ecrireDisposition(); }
+});
+
+$('recherche').addEventListener('input', rendreListe);
+$('effacer').addEventListener('click', function () { $('recherche').value = ''; situation = null; rendreListe(); });
+$('retour').addEventListener('click', function () { aller('liste'); });
+$('reg-ecran').addEventListener('click', function () { aller($('ecran-fiche').hidden ? 'fiche' : 'liste'); });
+$('reg-theme').addEventListener('click', function () {
+  var sombre = document.documentElement.getAttribute('data-theme') !== 'sombre';
+  if (sombre) { document.documentElement.setAttribute('data-theme', 'sombre'); }
+  else { document.documentElement.removeAttribute('data-theme'); }
+  this.textContent = sombre ? 'Passer en clair' : 'Passer en sombre';
+});
+$('reg-ranger').addEventListener('click', function () {
+  var actif = !document.body.classList.contains('ga-en-rangement');
+  document.body.classList.toggle('ga-en-rangement', actif);
+  $('reg-config').hidden = !actif;
+  this.textContent = actif ? 'Terminer le rangement' : 'Ranger les blocs de la fiche';
+  if (actif) { aller('fiche'); ecrireDisposition(); }
+});
+function copier(zone, bouton) {
+  var avant = bouton.innerHTML;
+  var fini = function (ok) { bouton.textContent = ok ? 'Texte copié' : 'Sélectionné : faites Ctrl+C'; setTimeout(function () { bouton.innerHTML = avant; }, 2500); };
+  zone.select();
+  if (navigator.clipboard) { navigator.clipboard.writeText(zone.value).then(function () { fini(true); }, function () { fini(false); }); }
+  else { fini(false); }
+}
+$('copier').addEventListener('click', function () { copier($('prompt'), this); });
+$('reg-copier').addEventListener('click', function () { copier($('reg-texte'), this); });
+$('voir-prompt').addEventListener('click', function () {
+  var ouvert = $('zone-prompt').hidden;
+  $('zone-prompt').hidden = !ouvert;
+  this.setAttribute('aria-expanded', ouvert);
+  this.textContent = ouvert ? 'Cacher ma question' : 'Préparer ma question';
+});
+
+rendreListe();
+</script>
+</body>
+</html>
