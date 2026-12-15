@@ -1677,6 +1677,84 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "tour-20261215-59",
+      "titre": "Aides : revérifier le minimum vieillesse et les montants du contrat d’engagement jeune en 2027",
+      "date": "2027-04-06",
+      "estimee": true,
+      "pourquoi": "L’ASPA est revalorisée chaque année et l’allocation du contrat d’engagement jeune au 1er avril.",
+      "quoi": "Fiches seniors-aspa-minimum-vieillesse (1 043,59 €, 1 620,18 €, seuil de récupération sur la succession) et jeunes-mission-locale-cej (566,17 €, 339,70 €, 226,48 €) ; pages Service-Public F16871 et F32700.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-60",
+      "titre": "Aides : vérifier si l’offre de repérage et de remobilisation (O2R) continue après 2027",
+      "date": "2027-01-12",
+      "estimee": true,
+      "pourquoi": "Denis veut savoir si le dispositif est prolongé et ce qu’il rémunère.",
+      "quoi": "Fiche accompagnement-o2r-remobilisation : durée du dispositif (appels à projets régionaux de 2024 à 2027), barème de la rémunération des participants, prolongation ou arrêt. Si une page officielle donne le barème, passer la fiche au format d’aide.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R71090"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-61",
+      "titre": "Aides : vérifier le pass Sport de la saison 2027-2028",
+      "date": "2027-08-30",
+      "estimee": true,
+      "pourquoi": "Le dispositif est reconduit saison par saison et ses règles ont changé en 2026.",
+      "quoi": "Fiche garde-aide-pass-sport : montant (50 €), quotient familial (699 €), âges, dates de la campagne, aide complémentaire de la Caisse nationale des allocations familiales.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.pass.sports.gouv.fr/v2/une-question"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }

@@ -455,7 +455,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "jeunes-mission-locale-cej",
       "rayon": "jeunes",
-      "titre": "La Mission locale et le contrat d'engagement jeune"
+      "titre": "Le contrat d’engagement jeune et la Mission locale : un accompagnement et une allocation"
     }
   ],
   "cep": [
@@ -877,14 +877,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "jeunes-e2c-epide",
       "rayon": "jeunes",
-      "titre": "L'école de la deuxième chance et l'EPIDE : reprendre un parcours quand on est sorti sans diplôme"
+      "titre": "L’école de la deuxième chance et l’EPIDE : reprendre un parcours, rémunéré"
     }
   ],
   "ecole-2e-chance-ou-epide": [
     {
       "ficheId": "jeunes-e2c-epide",
       "rayon": "jeunes",
-      "titre": "L'école de la deuxième chance et l'EPIDE : reprendre un parcours quand on est sorti sans diplôme"
+      "titre": "L’école de la deuxième chance et l’EPIDE : reprendre un parcours, rémunéré"
     }
   ],
   "ecole-de-production": [
@@ -952,7 +952,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "jeunes-e2c-epide",
       "rayon": "jeunes",
-      "titre": "L'école de la deuxième chance et l'EPIDE : reprendre un parcours quand on est sorti sans diplôme"
+      "titre": "L’école de la deuxième chance et l’EPIDE : reprendre un parcours, rémunéré"
     }
   ],
   "esat": [
@@ -1140,7 +1140,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-insertion-par-activite-economique",
       "rayon": "accompagnement",
-      "titre": "L'insertion par l'activité économique : travailler tout en étant accompagné"
+      "titre": "L’insertion par l’activité économique : un vrai contrat et un salaire, avec un accompagnement"
     },
     {
       "ficheId": "justice-vers-l-emploi",
@@ -1368,7 +1368,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "jeunes-mission-locale-cej",
       "rayon": "jeunes",
-      "titre": "La Mission locale et le contrat d'engagement jeune"
+      "titre": "Le contrat d’engagement jeune et la Mission locale : un accompagnement et une allocation"
     }
   ],
   "mobili-jeune": [
@@ -1551,7 +1551,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-insertion-par-activite-economique",
       "rayon": "accompagnement",
-      "titre": "L'insertion par l'activité économique : travailler tout en étant accompagné"
+      "titre": "L’insertion par l’activité économique : un vrai contrat et un salaire, avec un accompagnement"
     }
   ],
   "pec": [
@@ -1992,7 +1992,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-insertion-par-activite-economique",
       "rayon": "accompagnement",
-      "titre": "L'insertion par l'activité économique : travailler tout en étant accompagné"
+      "titre": "L’insertion par l’activité économique : un vrai contrat et un salaire, avec un accompagnement"
     }
   ],
   "siao-115": [

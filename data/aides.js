@@ -39,16 +39,15 @@ var AIDES_FICHES_ANCIENNES = [
   'garde-pension-impayee-asf', 'parents-separes-aripa-intermediation-pension',
   'handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah', 'handicap-pension-invalidite', 'handicap-majoration-vie-autonome',
   'handicap-proche-aidant', 'handicap-agefiph', 'handicap-rqth-mdph', 'handicap-cap-emploi-emploi-accompagne',
-  'jeunes-aides-financieres', 'jeunes-mission-locale-cej', 'jeunes-service-civique',
+  'jeunes-aides-financieres', 'jeunes-service-civique',
   'juridique-aide-juridictionnelle', 'juridique-trouver-un-conseil-gratuit', 'justice-sortie-acces-aux-droits',
   'logement-aides-au-logement-caf', 'logement-action-logement', 'logement-cheque-energie-et-factures-impayees', 'logement-demande-de-logement-social',
   'logement-droit-au-logement-opposable', 'logement-expulsion', 'logement-fonds-de-solidarite-logement', 'logement-proprietaire-sans-moyens-travaux',
   'logement-residences-sociales-fjt', 'logement-sans-hebergement-urgence',
   'mobilite-financer-le-permis', 'mobilite-garages-et-locations-solidaires', 'mobilite-leasing-social', 'mobilite-acheter-ou-reparer-un-vehicule',
-  'mobilite-se-deplacer-sans-voiture', 'mobilite-aide-mobilite-france-travail', 'mobilite-aide-carburant-grands-rouleurs-2026',
+  'mobilite-se-deplacer-sans-voiture', 'mobilite-aide-carburant-grands-rouleurs-2026',
   'mobilite-aide-permis-france-travail-arretee', 'mobilite-aide-permis-apprentis-arretee',
-  'sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah', 'sante-mon-soutien-psy-seances-psychologue', 'sante-puma-c2s-et-medecin-traitant',
-  'seniors-aspa-minimum-vieillesse'
+  'sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah', 'sante-mon-soutien-psy-seances-psychologue', 'sante-puma-c2s-et-medecin-traitant'
 ];
 
 var AIDES_SITUATIONS_PAR_FICHE = {
@@ -82,6 +81,14 @@ var AIDES_SITUATIONS_PAR_FICHE = {
   'handicap-cap-emploi-emploi-accompagne': ['sante', 'emploi'],
   'seniors-aide-pension-de-reversion': ['age', 'argent'],
   'seniors-aide-apa': ['age', 'sante'],
+  'seniors-aspa-minimum-vieillesse': ['age', 'argent'],
+  'seniors-aide-retraite-anticipee-handicap-travail': ['age', 'sante'],
+  'armees-aide-anciens-militaires-et-familles': ['emploi', 'argent'],
+  'jeunes-mission-locale-cej': ['jeunes', 'emploi'],
+  'jeunes-e2c-epide': ['jeunes', 'former'],
+  'garde-aide-pass-sport': ['famille', 'jeunes'],
+  'sante-aide-cure-thermale': ['sante', 'age'],
+  'handicap-aide-remuneration-esat': ['sante', 'emploi'],
   'emploi-arret-maladie': ['sante', 'emploi'],
   'former-financer-sa-formation-demandeur-emploi': ['former', 'emploi']
 };

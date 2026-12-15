@@ -1586,3 +1586,5 @@ Précisions de Denis (01/12/2026, validation de la maquette) : on garde tout ce 
 
 Denis garde le sujet « logements trop chauds » (déposé en 2025, étés de plus en plus chauds).
 919. (15/12/2026) **« Où suivre ces sujets » garde tous les sites (Denis)**. Liste courte avec un bouton proposée puis écartée : ne pas la reproposer.
+
+920. (15/12/2026) **Cinq sujets validés par Claude à la place de Denis, puis mis en ligne (Denis)**. Décidé pour cette fois seulement : « tu les valides, ils sortiront du travail avec Claude, tu les mets directement en ligne ». Fait le 15/12/2026 : fiches arnaque aux codes, travaux MaPrimeRénov' 2027, dates de versement de la retraite (nouvelle), décret du 4 décembre 2026 et logements trop chauds (balayage). Redater laissé décoché (anciennes sources non relues). La page Les aides et les fiches de l’autre séance déjà enregistrées sont parties avec, Denis ayant dit de ne pas les séparer. Une nouvelle mise en ligne demande toujours son accord.

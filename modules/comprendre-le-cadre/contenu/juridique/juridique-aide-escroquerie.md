@@ -7,7 +7,7 @@ tags: [arnaque, escroquerie, fraude carte bancaire, faux conseiller, hameçonnag
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-14
+verifie_le: 2026-12-15
 lexique:
   - terme: "opposition"
     definition: "le blocage d’une carte ou d’un chéquier auprès de la banque"
@@ -22,6 +22,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 27/11/2026."
   - "2026-12 : ajout du remboursement par la banque après un faux site, d’après l’actualité de Service-Public du 02/11/2026 (arrêt européen du 15/10/2026), lue le 15/12/2026."
+  - "2026-12 : 2026-12-15 : relue le 15/12/2026 sans écart : les démarches, le numéro et les horaires d’Info Escroqueries, Perceval, Pharos et le dépôt de plainte sont retrouvés sur service-public-escroquerie (page vérifiée le 27/11/2026) ; le remboursement par la banque est retrouvé sur service-public-hameconnage-remboursement."
 phrase_generale: "Après une arnaque, prévenez vite votre banque, puis signalez et portez plainte. Des services gratuits peuvent vous guider."
 maj_resume: "2026-12-15 : Si un faux site a pris vos codes et que de l’argent est parti sans votre accord, la banque doit d’abord vous rembourser, a rappelé la justice européenne le 15 octobre 2026."
 collecte: juridique.collecte.md

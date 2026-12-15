@@ -24,7 +24,7 @@ consignée dans `handicap.collecte.md`.
    le 2026-09-11 et datées dans `liens-verifies.txt` : `ameli-demander-pension-invalidite`,
    `ameli-entree-invalidite`, `pour-les-personnes-agees-conge-proche-aidant`, `pour-les-personnes-agees-ajpa`.
 
-## Les 26 fiches
+## Les 27 fiches
 
 | id | titre |
 |---|---|
@@ -54,6 +54,7 @@ consignée dans `handicap.collecte.md`.
 | `handicap-aide-retraite-des-aidants` | Aidant d’un proche : des trimestres de retraite peuvent être pris en charge |
 | `handicap-aide-reprendre-apres-un-arret` | Reprendre après un long arrêt : mi-temps thérapeutique, essai, rééducation en entreprise |
 | `handicap-aide-carte-mobilite-inclusion` | La carte mobilité inclusion : stationnement, priorité, invalidité |
+| `handicap-aide-remuneration-esat` | Travailler en ESAT : la rémunération garantie et l’aide au poste |
 
 ## Recoupements
 

@@ -3563,10 +3563,17 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['E2C', 'deuxième chance', 'école pour les jeunes sans diplôme', 'reprendre après avoir tout arrêté'],
     corps: "Une école de la deuxième chance (E2C) accueille des jeunes sortis du système scolaire sans diplôme ni qualification et sans emploi. Le parcours, individualisé et rémunéré au titre de la formation professionnelle, alterne remise à niveau des savoirs de base, travail sur le projet, stages en entreprise et suivi personnalisé. L'entrée se fait toute l'année, sans condition de diplôme, souvent via la mission locale.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Onisep', url: 'https://www.onisep.fr/orientation/les-ecoles-de-la-deuxieme-chance' },
       lignes: [
-        { libelle: 'Âge des jeunes accueillis', valeur: 'de 16 à 25 ans', categorie: 'seuil', peutChanger: true }
+        { libelle: 'E2C : âge', valeur: 'de 16 à 25 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'E2C : âge avec la RQTH', valeur: 'jusqu’à 30 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'E2C : durée du parcours', valeur: 'de 4 à 18 mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'E2C : rémunération moyenne après 18 ans', valeur: '500 € par mois', categorie: 'montant', peutChanger: true },
+        { libelle: 'E2C : rémunération moyenne de 16 à 18 ans', valeur: '200 € par mois', categorie: 'montant', peutChanger: true },
+        { libelle: 'EPIDE : durée', valeur: 'environ 8 mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'EPIDE : allocation', valeur: '460 € par mois', categorie: 'montant', peutChanger: true },
+        { libelle: 'EPIDE : prime après un emploi ou une formation', valeur: '106,17 € par mois', categorie: 'montant', peutChanger: true }
       ]
     },
     relations: [

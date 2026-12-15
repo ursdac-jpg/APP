@@ -276,9 +276,17 @@ Ne pas toucher aux fichiers de la tournée tant que le chantier de la consigne 9
 - **Code** : `data/aides.js` (situations, anciennes fiches, synonymes), `modules/les-aides/`, test `tests/lesAides.test.js`.
 - **Écart avec la maquette** : la liste complète ne s’affiche pas d’emblée (102 boutons), mais après un mot, une situation ou « Voir toutes les aides ».
 
+## Séance du 15/12/2026 (Claude, autonomie)
+
+- Passage « Aides » de la tournée fait (commit `6504e41d`). Allocation chômage : plafond **75 %** tranché d'après le texte officiel, la différence avec les 70 % de la page F38881 est expliquée dans la fiche.
+- Fiches écrites au format d'aide, par thème : France Travail (mobilité, garde, allocation ponctuelle, congés non payés, reprise d'un travail avec le chômage, allocation décès, reprise après CSP, indépendants) ; congés et famille (événements familiaux, don de jours, maternité, paternité, PreParE, allocation de base, enfant gravement malade, fin de vie, retraite des aidants) ; accident du travail et invalidité (4) ; minimum vieillesse (ASPA réécrite), départ anticipé pour handicap ou séquelles, ONaCVG et Défense mobilité ; contrat d'engagement jeune, école de la deuxième chance et EPIDE ; ESAT, insertion par l'activité économique ; pass Sport, cure thermale.
+- Quatre tâches programmées pour les montants datés (1er janvier, 1er avril, 1er juillet 2027) et trois autres (minimum vieillesse et contrat d'engagement jeune, O2R, pass Sport 2027-2028).
+- Réponse à la question « tout est-il vérifié par la tournée ? » : oui. Le grand tour relit les sources de chaque fiche (passage C), le compteur des 6 mois suit les fiches qui ont des chiffres, le passage Aides propage les valeurs changées. Limite : une valeur écrite dans le texte mais absente de l'en-tête `chiffres:` ne dépend que de la relecture du passage C.
+- Dettes : `docs/tournee/aides-a-trouver.md` (liste à jour, thèmes demandés par Denis et leur état).
+
 ## Ce qui reste
 
 1. **Film de la page** : à faire (exception notée dans `tests/filmsParPage.test.js` et `tests/aideFenetre.test.js`).
-2. **Passage « Aides » de la tournée** et contrôle des montants partagés (consigne 908).
-3. **Non vérifié** : pages de la Caf (contrôle anti-robot) et de Légifrance (contrôle Cloudflare), remplacées par d’autres sources officielles ; fonds social formation et FAME de la Région (pages en erreur 404 : aucune fiche) ; plafond de l’allocation chômage (70 % ou 75 %) ; tarifs solidaires des bus de Limoges et de Périgueux (page non trouvée).
-4. **Pas de fiche** : FIPHFP, cantine et vacances, aide à domicile pour les familles (TISF), action sociale de la MSA.
+2. **Non vérifié** : pages de la Caf (contrôle anti-robot) ; Légifrance lu seulement en attendant le contrôle Cloudflare ; fonds social formation et FAME de la Région (pages 404, prompt Perplexity à fournir) ; certificat invalide du site `for.onac-vg.fr` (non contourné).
+3. **Pas de fiche** : voir `docs/tournee/aides-a-trouver.md` (SAGE, rémunération de l'O2R, EPNAC, crèches à tarif social, sport des retraités, régimes spéciaux, autres aides au logement, fondations).
+4. **Fiches CMG et AVIP** encore à l'ancien format (garde d'enfants) ; répertoire PCGI 87 et Inkéo à comparer.

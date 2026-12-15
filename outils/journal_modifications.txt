@@ -7166,3 +7166,15 @@
 2026-12-15 09:43 | cadre | armees-aide-anciens-militaires-et-familles | ajoutée | nouvelle fiche
 2026-12-15 09:43 | cadre | seniors-aide-retraite-anticipee-handicap-travail | ajoutée | nouvelle fiche
 2026-12-15 09:43 | cadre | seniors-aspa-minimum-vieillesse | modifiée | plafond d’une personne seule, montant le plus élevé et récupération sur la succession ajoutés ; fiche présentée comme une aide.
+2026-12-15 09:45 | cadre | jeunes-mission-locale-cej | modifiée | fiche présentée comme une aide : montants de l’allocation pour majeur et mineur, conditions, comment choisir entre la Mission locale et l’école de la deuxième chance ; le tableau plus ancien de France Travail (561,68 €) n’est pas retenu.
+2026-12-15 09:47 | liens | reseau-e2c | ajoutée
+2026-12-15 09:47 | cadre | jeunes-e2c-epide | modifiée | fiche présentée comme une aide : conditions des deux dispositifs, rémunérations, comment s’inscrire, et le choix entre l’école de la deuxième chance et la Mission locale ; le texte disait « sans diplôme » alors que la page officielle dit « avec ou sans diplôme ».
+2026-12-15 09:49 | liens | legifrance-r243-5 | ajoutée
+2026-12-15 09:49 | liens | legifrance-r243-6 | ajoutée
+2026-12-15 09:49 | cadre | handicap-aide-remuneration-esat | ajoutée | nouvelle fiche
+2026-12-15 09:54 | liens | sports-gouv-pass-sport-2026 | ajoutée
+2026-12-15 09:54 | liens | pass-sport-questions | ajoutée
+2026-12-15 09:54 | liens | ameli-cure-thermale | ajoutée
+2026-12-15 09:54 | cadre | accompagnement-insertion-par-activite-economique | modifiée | fiche présentée comme une aide : le contrat est payé au moins au Smic ; les quatre types de structures sont expliqués.
+2026-12-15 09:54 | cadre | garde-aide-pass-sport | ajoutée | nouvelle fiche
+2026-12-15 09:54 | cadre | sante-aide-cure-thermale | ajoutée | nouvelle fiche

@@ -1,18 +1,20 @@
 ---
 id: jeunes-e2c-epide
 rayon: jeunes
-titre: "L'école de la deuxième chance et l'EPIDE : reprendre un parcours quand on est sorti sans diplôme"
-pour_qui: "Utile si vous avez quitté l'école sans diplôme et que vous voulez repartir sur de bonnes bases."
-tags: [école de la deuxième chance, E2C, EPIDE, sans diplôme, remise à niveau, internat, rémunération]
+titre: "L’école de la deuxième chance et l’EPIDE : reprendre un parcours, rémunéré"
+pour_qui: "Utile si vous avez quitté l’école et que vous voulez repartir sur de bonnes bases, avec une rémunération."
+tags: [école de la deuxième chance, E2C, EPIDE, sans diplôme, remise à niveau, internat, rémunération stagiaire, moins de 26 ans, RQTH, 30 ans, quitter l’école, Mission locale ou école]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "école de la deuxième chance"
-    definition: "Parcours individualisé de 4 à 18 mois, en alternance avec des stages, pour les 16-25 ans sans diplôme. Gratuit, avec une rémunération de stagiaire de la formation professionnelle."
+    definition: "parcours gratuit et rémunéré pour les jeunes sortis de l’école, en alternance avec des stages"
   - terme: "EPIDE"
-    definition: "Établissement pour l'insertion dans l'emploi. Internat pour les 17-25 ans sans diplôme, avec un cadre proche du monde militaire, d'environ huit mois."
+    definition: "établissement pour l’insertion dans l’emploi, un internat pour les 17 à 25 ans peu diplômés"
+  - terme: "stagiaire de la formation professionnelle"
+    definition: "le statut qui donne une rémunération et une protection sociale pendant une formation"
 voir_aussi_lexique:
   - ecole-2e-chance
   - epide
@@ -20,24 +22,67 @@ voir_aussi_lexique:
 sources:
   - service-public-e2c
   - service-public-epide
+  - reseau-e2c
 ce_qui_change_souvent:
-  - "Les montants de la rémunération et de l'allocation"
-  - "Les durées de parcours"
-  - "Les villes où ces structures sont implantées"
+  - "Les âges, les rémunérations et les durées."
 chiffres_verifie_le: 2026-12-02
 chiffres:
-  - "Âge des jeunes accueillis | de 16 à 25 ans | seuil"
+  - "E2C : âge | de 16 à 25 ans | seuil"
+  - "E2C : âge avec la RQTH | jusqu’à 30 ans | seuil"
+  - "E2C : durée du parcours | de 4 à 18 mois | duree"
+  - "E2C : rémunération moyenne après 18 ans | 500 € par mois | montant"
+  - "E2C : rémunération moyenne de 16 à 18 ans | 200 € par mois | montant"
+  - "EPIDE : durée | environ 8 mois | duree"
+  - "EPIDE : allocation | 460 € par mois | montant"
+  - "EPIDE : prime après un emploi ou une formation | 106,17 € par mois | montant"
 revisions:
   - "2026-11-04 : page Service Public F1190 relue : la prime de l'Épide est mensuelle et versée trois mois après la fin du parcours ; l'aspect militaire et l'uniforme ne figurent pas sur la page, retirés"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-e2c (12/06/2026), service-public-epide (01/04/2026))"
-phrase_generale: "Quitter l'école sans diplôme n'est pas une porte fermée : l'école de la deuxième chance et l'EPIDE sont des dispositifs différents pour reprendre un parcours. Les âges, les conditions d'entrée et les durées changent selon les dispositifs : renseignez-vous auprès de la Mission locale ou consultez les sources officielles indiquées plus bas."
+  - "2026-12 : fiche présentée comme une aide : conditions des deux dispositifs, rémunérations, comment s’inscrire, et le choix entre l’école de la deuxième chance et la Mission locale ; le texte disait « sans diplôme » alors que la page officielle dit « avec ou sans diplôme »."
+phrase_generale: "Quitter l’école n’est pas une porte fermée : deux parcours gratuits et rémunérés existent. Les âges, les durées et les rémunérations changent : confirmez-les auprès de l’école, de l’EPIDE ou de la Mission locale."
+maj_resume: "2026-12-15 : la fiche présente les conditions et la rémunération des deux dispositifs, et explique comment choisir entre l’école de la deuxième chance et la Mission locale."
 collecte: jeunes.collecte.md
 ---
 
-Quitter l'école sans diplôme n'est pas une porte fermée. Deux dispositifs existent, avec des ambiances très différentes.
+Deux parcours très différents : une école de la deuxième chance, ouverte et en alternance, ou l’EPIDE, un internat plus strict.
 
-L'école de la deuxième chance s'adresse aux seize-vingt-cinq ans sans diplôme, sortis de l'école depuis au moins un an et sans emploi, à condition d'être motivé. Le parcours dure de quatre à dix-huit mois, en alternance entre l'école et des stages en entreprise. On y remet à niveau les savoirs de base, on découvre des métiers, et on prépare une sortie vers un emploi, un contrat en alternance ou une formation. C'est gratuit, et vous êtes rémunéré comme stagiaire de la formation professionnelle : environ cinq cents euros par mois après dix-huit ans, environ deux cents avant.
+## En bref
 
-L'EPIDE est un internat, pour les dix-sept-vingt-cinq ans peu ou pas diplômés (au plus un CAP ou un BEP), avec une discipline et un règlement intérieur stricts, et une vie collective. Il dure environ huit mois. Vous recevez une allocation d'environ quatre cent soixante euros par mois, non imposable, avec l'hébergement et les repas gratuits. Si vous trouvez ensuite un emploi durable ou une formation qualifiante, une prime mensuelle est versée, trois mois après la fin du parcours.
+- École de la deuxième chance : de 16 à 25 ans, environ 500 € par mois
+- EPIDE : de 17 à 25 ans, 460 € par mois
+- Les deux : gratuits, avec la protection sociale
+- Où s’inscrire : à l’école, ou par la Mission locale
 
-Pour savoir lequel vous conviendrait, parlez-en à votre conseiller de la Mission locale, qui connaît les places disponibles près de chez vous.
+## Pour qui ?
+
+- **École de la deuxième chance** : de 16 à 25 ans, jusqu’à 30 ans avec la RQTH ; sorti de l’école depuis au moins 1 an, avec ou sans diplôme ; sans emploi. Toutes nationalités.
+- **EPIDE** : un parcours d’environ 8 mois, de 17 à 25 ans, un niveau CAP ou BEP au plus (ou lycée abandonné avant le bac), la journée défense et citoyenneté faite ou à venir, sans emploi. Français ou étranger en situation régulière.
+- **Rémunération à l’école** : en moyenne 500 € par mois après 18 ans, 200 € de 16 à 18 ans, financée par la région, avec la protection sociale.
+- **EPIDE** : une allocation de 460 € par mois, non imposable. Hébergement et repas gratuits. Une prime de 106,17 € par mois si vous trouvez ensuite un emploi durable ou une formation qualifiante, versée 3 mois après la fin.
+
+> **École de la deuxième chance ou Mission locale ?** L’école est un lieu de formation : vous y restez de 4 à 18 mois, avec 40 % du temps en entreprise. La Mission locale est un accompagnement : elle vous suit sur tout (travail, logement, santé) et peut vous orienter vers l’école. Les deux ne s’opposent pas : on peut s’inscrire à l’école directement, ou par la Mission locale ou France Travail.
+
+**À savoir** : la page officielle de l’école indique 30 ans avec la RQTH, alors que le contrat d’engagement jeune s’arrête à 29 ans révolus, la veille des 30 ans. Confirmez votre cas auprès de l’école.
+
+## Les papiers à préparer
+
+- Une pièce d’identité.
+- Pour l’EPIDE : le certificat de la journée défense et citoyenneté, ou la convocation.
+
+## Comment ça se passe
+
+1. **École de la deuxième chance** : choisissez une école du réseau, et contactez-la pour une réunion d’information puis un entretien. L’entretien regarde votre motivation. Les inscriptions se font toute l’année. Vous pouvez aussi passer par la Mission locale ou France Travail.
+2. Le parcours se fait en 5 temps : évaluation, découverte de métiers et stages, confirmation du projet, préparation à l’emploi, puis suivi jusqu’à 1 an après la sortie.
+3. **EPIDE** : candidatez en ligne ou auprès d’un centre. Une journée de préadmission, un entretien, puis une journée d’admission.
+
+## Où s'adresser
+
+Une **école de la deuxième chance** près de chez vous (carte sur reseau-e2c.fr), ou la **Mission locale**. Pour l’EPIDE, le centre le plus proche (20 centres en France).
+
+> **La phrase à dire :** « J’ai quitté l’école depuis plus d’un an. Puis-je entrer à l’école de la deuxième chance, et serai-je rémunéré ? »
+
+[La Mission locale et le contrat d’engagement jeune](fiche:jeunes/jeunes-mission-locale-cej)
+
+[Le service civique](fiche:jeunes/jeunes-service-civique)
+
+[Le contrat d’apprentissage](fiche:jeunes/jeunes-contrat-apprentissage)

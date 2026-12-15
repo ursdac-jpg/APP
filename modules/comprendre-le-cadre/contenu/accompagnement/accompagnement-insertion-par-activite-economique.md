@@ -1,44 +1,73 @@
 ---
 id: accompagnement-insertion-par-activite-economique
 rayon: accompagnement
-titre: "L'insertion par l'activité économique : travailler tout en étant accompagné"
-pour_qui: "Utile si vous êtes éloigné de l'emploi depuis longtemps et qu'on vous propose un chantier d'insertion ou une entreprise d'insertion."
-tags: [insertion par l'activité économique, IAE, entreprise d'insertion, chantier d'insertion, association intermédiaire, ETTI, CDD d'insertion, Pass IAE]
+titre: "L’insertion par l’activité économique : un vrai contrat et un salaire, avec un accompagnement"
+pour_qui: "Utile si vous êtes éloigné de l’emploi depuis longtemps et qu’on vous propose un chantier d’insertion, une entreprise d’insertion ou une association intermédiaire."
+tags: [insertion par l’activité économique, IAE, entreprise d’insertion, EI, association intermédiaire, AI, atelier et chantier d’insertion, ACI, ETTI, CDD d’insertion, CDDI, Pass IAE, salaire, chômage de longue durée, RSA]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
-  - terme: "insertion par l'activité économique"
-    definition: "Dispositif qui permet à des personnes très éloignées de l'emploi de travailler dans une structure dédiée, avec un contrat, un salaire et un accompagnement, pour rebondir vers un emploi durable."
-  - terme: "atelier et chantier d'insertion"
-    definition: "Structure d'insertion, souvent portée par une association ou une collectivité, qui propose des activités d'utilité sociale (espaces verts, recyclage, bâtiment...)."
+  - terme: "insertion par l’activité économique"
+    definition: "travailler dans une structure spéciale, avec un contrat et un salaire, et un accompagnement"
+  - terme: "atelier et chantier d’insertion"
+    definition: "structure qui mène des activités d’utilité sociale"
   - terme: "Pass IAE"
-    definition: "Agrément ouvert quand on entre dans une structure d'insertion. Il atteste que la personne relève du dispositif et suit son parcours."
+    definition: "le document qui ouvre l’entrée dans ces structures"
 voir_aussi_lexique:
   - iae
   - siae
   - pass-iae
 sources:
   - service-public-iae
-  - plateforme-inclusion-emplois
+  - service-public-cddi
 ce_qui_change_souvent:
-  - "Les critères d'éligibilité"
-  - "La durée du parcours et les cas de CDI"
-  - "Les modalités d'entrée (auto-candidature, prescripteurs habilités)"
+  - "Les critères d’entrée, la durée et les cas de CDI."
 revisions:
   - "2026-11-04 : la page Service Public cite les moins de 26 ans et les plus de 50 ans comme critères complémentaires à cumuler ; durée minimale de quatre mois, plafond de deux ans en principe et CDI à partir de 57 ans confirmés ; le lien entre le CDDI et les quatre mois est une déduction de la page"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-iae (16/10/2026), plateforme-inclusion-emplois (non ouverte : site bloqué))"
-phrase_generale: "L'insertion par l'activité économique permet de reprendre un travail dans une structure spéciale, avec un vrai contrat, un salaire et un accompagnateur, quand on est très éloigné de l'emploi. Les publics concernés, la durée des contrats et les conditions d'entrée changent : renseignez-vous auprès d'un conseiller ou consultez les sources officielles indiquées plus bas."
+  - "2026-12 : fiche présentée comme une aide : le contrat est payé au moins au Smic ; les quatre types de structures sont expliqués."
+phrase_generale: "Des structures spéciales proposent un vrai contrat de travail, payé au moins au Smic, avec un accompagnateur, aux personnes éloignées de l’emploi. Les critères d’entrée et la durée changent : confirmez-les avec votre conseiller."
+maj_resume: "2026-12-15 : la fiche explique le salaire, les quatre types de structures et la durée du contrat."
+chiffres:
+  - "Contrat d’insertion : durée minimale | 4 mois | duree"
+  - "Contrat d’insertion : durée maximale en principe | 2 ans | duree"
+  - "CDI possible à partir de | 57 ans | seuil"
 collecte: accompagnement.collecte.md
 ---
 
-L'insertion par l'activité économique permet de reprendre un travail dans une structure spéciale, avec un vrai contrat et un salaire, quand on est très éloigné de l'emploi. En parallèle, un accompagnateur aide à lever les difficultés et à préparer la suite.
+C’est un vrai travail, avec un salaire. Ce n’est ni un stage ni un bénévolat. Les structures sont différentes de l’ESAT, qui relève du médico-social.
 
-Elle s'adresse notamment aux personnes au chômage depuis très longtemps, aux bénéficiaires du RSA, de l'allocation de solidarité spécifique ou de l'AAH, aux jeunes de moins de vingt-six ans, aux personnes de plus de cinquante ans, aux personnes handicapées, aux sortants de détention, aux parents isolés, aux personnes réfugiées. Pour certains de ces critères, il faut en remplir plusieurs.
+## En bref
 
-Il existe quatre types de structures : l'entreprise d'insertion, qui produit et vend ; l'entreprise de travail temporaire d'insertion, qui met à disposition en intérim ; l'atelier et chantier d'insertion, qui mène des activités d'utilité sociale ; l'association intermédiaire, qui propose des missions ponctuelles chez des particuliers ou des entreprises.
+- Contrat : à durée déterminée d’insertion, de 4 mois à 2 ans
+- Salaire : au moins le Smic
+- Pour qui : très éloigné de l’emploi (chômage long, RSA, ASS, AAH...)
+- Comment : un Pass IAE, par un conseiller ou en candidatant vous-même
 
-Le contrat est un contrat à durée déterminée d'insertion, d'au moins quatre mois, renouvelable jusqu'à deux ans. À partir de cinquante-sept ans, un CDI est possible.
+## Pour qui ?
 
-Pour entrer, vous pouvez candidater vous-même sur le site « Les emplois de l'inclusion », ou être orienté par France Travail, la Mission locale, Cap emploi, le département ou un travailleur social.
+- Vous êtes sans emploi depuis très longtemps, ou vous touchez le RSA, l’allocation de solidarité spécifique ou l’allocation aux adultes handicapés.
+- Sont aussi concernés : les moins de 26 ans, les plus de 50 ans, les personnes handicapées, les sortants de détention, les parents isolés, les personnes réfugiées. Pour certains critères, il faut en remplir plusieurs.
+- **Quatre types de structures** : l’entreprise d’insertion (elle produit et vend), l’entreprise de travail temporaire d’insertion (en intérim), l’atelier et chantier d’insertion (activités d’utilité sociale), l’association intermédiaire (missions ponctuelles chez des particuliers ou des entreprises).
+
+> **À savoir** : le contrat dure au moins 4 mois, renouvelable jusqu’à 2 ans en principe. À partir de 57 ans, un contrat à durée indéterminée est possible. Le salaire est au moins égal au Smic, calculé sur les heures travaillées : il est donc à temps partiel dans beaucoup de cas.
+
+## Comment ça se passe
+
+1. Candidatez vous-même sur le site « Les emplois de l’inclusion », ou faites-vous orienter par France Travail, la Mission locale, Cap emploi, le département ou un travailleur social.
+2. Un Pass IAE est délivré à l’embauche.
+3. Un accompagnateur vous aide à lever les difficultés (logement, santé, mobilité) et à préparer la suite.
+
+## Où s'adresser
+
+**France Travail**, la **Mission locale**, **Cap emploi** ou le service social du **département**.
+
+> **La phrase à dire :** « Je suis sans emploi depuis longtemps. Puis-je entrer dans une structure d’insertion par l’activité économique ? »
+
+[Les contrats de l’insertion](fiche:emploi/emploi-contrats-de-l-insertion)
+
+[Entreprise adaptée ou ESAT](fiche:handicap/handicap-entreprise-adaptee-esat)
+
+[Travailler en ESAT](fiche:handicap/handicap-aide-remuneration-esat)

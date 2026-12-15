@@ -16,7 +16,7 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
    coordonnées territoriales) de Dordogne ou de Haute-Vienne ont un site stable dans le temps, pour les
    citer nommément plutôt qu'un renvoi générique à santé.fr - pas fait dans cette première passe.
 
-## Les 13 fiches
+## Les 14 fiches
 
 | id | titre |
 |---|---|
@@ -33,6 +33,7 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
 | `sante-aide-financiere-cpam` | L’aide financière de votre caisse d’assurance maladie |
 | `sante-aide-accident-du-travail` | Accident du travail, de trajet ou maladie professionnelle : vos droits |
 | `sante-aide-sequelles-accident-du-travail` | Séquelles après un accident du travail : le capital ou la rente |
+| `sante-aide-cure-thermale` | La cure thermale : ce que l’Assurance maladie prend en charge |
 
 ## Section « à qui s'adresser »
 

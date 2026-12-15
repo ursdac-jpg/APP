@@ -1,5 +1,12 @@
 [
  {
+  "id": "accompagnement-insertion-par-activite-economique",
+  "rayon": "accompagnement",
+  "titre": "L’insertion par l’activité économique : un vrai contrat et un salaire, avec un accompagnement",
+  "date": "2026-12-15",
+  "ajoutee": ""
+ },
+ {
   "id": "armees-aide-anciens-militaires-et-familles",
   "rayon": "armees",
   "titre": "Ancien militaire, conjoint ou veuf d’un ancien combattant : les aides de l’ONaCVG et de Défense mobilité",
@@ -126,6 +133,13 @@
   "ajoutee": ""
  },
  {
+  "id": "garde-aide-pass-sport",
+  "rayon": "garde",
+  "titre": "Le pass Sport : 50 € pour inscrire un enfant ou un jeune dans un club",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
   "id": "handicap-aide-accompagner-fin-de-vie",
   "rayon": "handicap",
   "titre": "Accompagner un proche en fin de vie : le congé de solidarité familiale",
@@ -154,6 +168,13 @@
   "ajoutee": "2026-12-15"
  },
  {
+  "id": "handicap-aide-remuneration-esat",
+  "rayon": "handicap",
+  "titre": "Travailler en ESAT : la rémunération garantie et l’aide au poste",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
   "id": "handicap-aide-reprendre-apres-un-arret",
   "rayon": "handicap",
   "titre": "Reprendre après un long arrêt : mi-temps thérapeutique, essai, rééducation en entreprise",
@@ -173,6 +194,20 @@
   "titre": "Moins de 26 ans : l’allocation ponctuelle quand l’argent manque",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "jeunes-e2c-epide",
+  "rayon": "jeunes",
+  "titre": "L’école de la deuxième chance et l’EPIDE : reprendre un parcours, rémunéré",
+  "date": "2026-12-15",
+  "ajoutee": ""
+ },
+ {
+  "id": "jeunes-mission-locale-cej",
+  "rayon": "jeunes",
+  "titre": "Le contrat d’engagement jeune et la Mission locale : un accompagnement et une allocation",
+  "date": "2026-12-15",
+  "ajoutee": ""
  },
  {
   "id": "juridique-aide-escroquerie",
@@ -206,6 +241,13 @@
   "id": "sante-aide-accident-du-travail",
   "rayon": "sante",
   "titre": "Accident du travail, de trajet ou maladie professionnelle : vos droits",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "sante-aide-cure-thermale",
+  "rayon": "sante",
+  "titre": "La cure thermale : ce que l’Assurance maladie prend en charge",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
  },
@@ -1120,13 +1162,6 @@
   "ajoutee": ""
  },
  {
-  "id": "accompagnement-insertion-par-activite-economique",
-  "rayon": "accompagnement",
-  "titre": "L'insertion par l'activité économique : travailler tout en étant accompagné",
-  "date": "2026-11-04",
-  "ajoutee": ""
- },
- {
   "id": "accompagnement-rsa",
   "rayon": "accompagnement",
   "titre": "Quand on touche le RSA : l'orientation et l'accompagnement",
@@ -1319,13 +1354,6 @@
   "id": "handicap-entreprise-adaptee-esat",
   "rayon": "handicap",
   "titre": "Travailler en entreprise adaptée ou en ESAT : quelles différences ?",
-  "date": "2026-11-04",
-  "ajoutee": ""
- },
- {
-  "id": "jeunes-e2c-epide",
-  "rayon": "jeunes",
-  "titre": "L'école de la deuxième chance et l'EPIDE : reprendre un parcours quand on est sorti sans diplôme",
   "date": "2026-11-04",
   "ajoutee": ""
  },

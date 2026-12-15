@@ -7,7 +7,7 @@ tags: [propriétaire, héritage, travaux, rénovation, Anah, MaPrimeRénov', MaP
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "Anah"
     definition: "Agence nationale de l'habitat. Elle accorde des aides aux propriétaires pour améliorer les logements existants : économie d'énergie, adaptation, mise en sécurité."
@@ -34,6 +34,7 @@ revisions:
   - "2026-11-04 : les pages du service public, de l'Anah, d'Action Logement (prêt travaux pour les salariés du secteur privé) et du réseau des ADIL (conseil gratuit, neutre, aides aux travaux comprises) confirment l'essentiel ; le caractère gratuit et confidentiel de l'accompagnement social d'Action Logement, l'ADIL « par département » (certaines sont interdépartementales) et SOLIHA ne sont pas confirmés (retirés ou assouplis)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-maprimerenov (01/09/2026), anah-accueil (23/09/2026), actionlogement-pret-travaux, actionlogement-pret-accession, anil-reseau-adil)"
   - "2026-12 : ajout du changement de 2027 pour les travaux faits un par un, d'après le communiqué de l'Anah du 09/12/2026, lu le 15/12/2026."
+  - "2026-12 : 2026-12-15 : relue le 15/12/2026 sans écart : MaPrimeRénov’ et France Rénov’ (service-public-maprimerenov, page vérifiée le 01/09/2026), MaPrimeAdapt’ (Service-Public), MaPrimeLogement Décent (page de France Rénov’), prêts et accompagnement social d’Action Logement (actionlogement-pret-travaux, actionlogement-pret-accession), conseil gratuit et neutre des ADIL (anil-reseau-adil) et changement de 2027 (anah-budget-2027) retrouvés sur leurs pages."
 phrase_generale: "France Rénov' informe gratuitement les propriétaires et les oriente vers les aides aux travaux. Les aides changent souvent : demandez conseil avant de signer un devis."
 maj_resume: "2026-12-15 : En 2027, les travaux faits un par un, comme une pompe à chaleur seule, ne seront plus financés par MaPrimeRénov', a annoncé l'Anah le 9 décembre 2026."
 collecte: logement.collecte.md
