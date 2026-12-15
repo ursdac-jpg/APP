@@ -2193,3 +2193,17 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 - **Symptôme** : Denis attendait de nouveaux employeurs après la prospection et OpenStreetMap ; son écran des employeurs est vide.
 - **Cause** : l’outil ne cherche que des structures ; OpenStreetMap n’a servi qu’aux numéros des fiches déjà là. Cela n’a pas été dit : « prospection terminée » annoncé sans préciser ce qui n’avait pas été cherché.
 - **Règle** : en annonçant une recherche finie, nommer ce qui a été cherché ET ce qui ne l’a pas été (structures, employeurs, numéros).
+
+### 9.293 « Tous les compteurs » annoncé sans les avoir recensés (14/12/2026)
+
+- **Symptôme** : consigne 906 fermée en disant que la tournée remet à zéro tous les compteurs de 6 mois ; les pages d’offres (6 et 12 mois), les structures et les employeurs (12 mois) n’étaient pas couverts.
+- **Cause** : seuls les endroits déjà en tête (fiches, Lexique, chiffres) ont été cherchés ; pas de recherche de toutes les règles de péremption dans le code.
+- **Règle** : avant de dire « tous », chercher dans tout le code chaque règle (ici : les seuils en mois) et citer la liste trouvée.
+
+### 9.294 « La tournée les consulte toutes » sans aucune preuve (15/12/2026)
+
+**Symptôme** : 41 sites suivis sur 55 sans aucune trace de lecture ; des liens testés (ils s’ouvrent) pris pour des sites lus. **Cause** : un point unique pour toute la liste. **Règle** : une liste à parcourir se vérifie élément par élément, avec un relevé écrit ; « ouvrir » un lien n’est pas « lire » une page.
+
+### 9.295 Date de retour écrite, mais aucun rappel (15/12/2026)
+
+**Symptôme** : 3 dates « Revoir le » sur 7 sans tâche dans l’outil. **Cause** : la date et le rappel étaient deux gestes séparés, le second oublié. **Règle** : `node scripts/rappelsDiscussion.js` doit répondre « Chaque date de retour a son rappel ».

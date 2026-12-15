@@ -100,6 +100,8 @@ var MODULES_RECHERCHABLES = [
     motsCles: ['ats', 'mots cles', 'tri automatique', 'logiciel de recrutement', 'robot recruteur'], cible: 'route:ats-intro' },
   { titre: 'Un regard sur mon CV', desc: 'Anticiper le regard d’un recruteur sur votre dossier.',
     motsCles: ['un regard sur mon cv', 'regard sur mon cv', 'regard recruteur', 'recruteur', 'point de vue recruteur'], cible: 'route:regard-recruteur-intro' },
+  { titre: 'Les aides', desc: 'Toutes les aides au même endroit : argent, logement, santé, famille, permis. Pour qui, combien, où s’adresser.',
+    motsCles: ['les aides', 'aides', 'aide', 'aide financiere', 'aides financieres', 'guide des aides', 'toutes les aides', 'a quoi ai je droit', 'mes droits', 'coup de pouce', 'difficultes d argent'], cible: 'route:les-aides' },
   { titre: 'Comprendre le cadre', desc: 'Comprendre le cadre : les repères sur vos droits, aides et démarches (emploi, budget, logement, formation, mobilité, garde d’enfant, justice…), organisés par rayon.',
     motsCles: ['se tenir informe', 'comprendre le cadre', 'actualites', 'actualite', 'informe', 's informer', 'nouveautes', 'veille',
       'mes droits', 'droits', 'aides', 'aide', 'demarches', 'demarche', 'dispositifs', 'dispositif', 'reglementation', 'reglement', 'la loi'], cible: 'route:se-tenir-informe-intro' },

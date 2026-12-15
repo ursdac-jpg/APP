@@ -24,7 +24,7 @@ consignée dans `handicap.collecte.md`.
    le 2026-09-11 et datées dans `liens-verifies.txt` : `ameli-demander-pension-invalidite`,
    `ameli-entree-invalidite`, `pour-les-personnes-agees-conge-proche-aidant`, `pour-les-personnes-agees-ajpa`.
 
-## Les 17 fiches
+## Les 26 fiches
 
 | id | titre |
 |---|---|
@@ -45,6 +45,15 @@ consignée dans `handicap.collecte.md`.
 | `handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah` | Qui peut recevoir l'allocation aux adultes handicapés (AAH) ? |
 | `handicap-comment-demander-l-aah-et-que-faire-en-cas-de-refus-ou-de-renouvellement` | Comment demander l'AAH, et que faire en cas de refus ou de renouvellement ? |
 | `handicap-adaptation-examens-titres-professionnels` | Passer un titre professionnel avec un handicap : un nouveau guide pour adapter l'examen à partir de 2027 |
+| `handicap-aide-pch` | La prestation de compensation du handicap (PCH) |
+| `handicap-aide-aeeh` | L’allocation d’éducation de l’enfant handicapé (AEEH) |
+| `handicap-aide-asi` | L’allocation supplémentaire d’invalidité (ASI) |
+| `handicap-aide-fiphfp` | Agents publics en situation de handicap : les aides du FIPHFP |
+| `handicap-aide-don-de-jours` | Aider un proche ou soigner un enfant : recevoir des jours de repos de ses collègues |
+| `handicap-aide-accompagner-fin-de-vie` | Accompagner un proche en fin de vie : le congé de solidarité familiale |
+| `handicap-aide-retraite-des-aidants` | Aidant d’un proche : des trimestres de retraite peuvent être pris en charge |
+| `handicap-aide-reprendre-apres-un-arret` | Reprendre après un long arrêt : mi-temps thérapeutique, essai, rééducation en entreprise |
+| `handicap-aide-carte-mobilite-inclusion` | La carte mobilité inclusion : stationnement, priorité, invalidité |
 
 ## Recoupements
 

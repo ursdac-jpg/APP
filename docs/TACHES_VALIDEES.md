@@ -16,6 +16,10 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
+## [CLOS - 2026-12-14, validé par Denis] `[effort : moyen]` « Qui fait quoi » repart aussi à zéro à chaque grande tournée (consigne 909)
+
+Structures, employeurs et pages d’offres : `node scripts/compteursChiffres.js annuaire <début de tournée>` après le test des adresses, puis le clic de Denis. Essayé sur une copie : 4 285 fiches redatées, 317 non confirmées (elles gardent leur date). À appliquer à chaque grande tournée.
+
 ## [CLOS - 2026-12-14, validé par Denis] `[effort : moyen]` Les compteurs des 6 mois repartent de zéro à chaque grande tournée (consigne 906)
 
 Fiches par leur sas, mots du Lexique et fichiers de chiffres par leur ligne dans « C'est bon, je valide » (`outils/veilleCompteurs.js`, `scripts/compteursChiffres.js`). La tournée ne se ferme pas tant qu'un compteur manque. La règle reste à appliquer à chaque grande tournée.

@@ -256,3 +256,29 @@ Ce qui reste à construire :
 Limite à dire clairement : l’application ne va rien chercher seule. Les changements arrivent quand la tournée passe et que Denis valide.
 
 Ne pas toucher aux fichiers de la tournée tant que le chantier de la consigne 906, en cours dans une autre séance, n’est pas enregistré.
+
+## Étape 2 (14/12/2026)
+
+- Étape 1 validée par Denis au sas.
+- Trois fiches déposées, à valider : « Le RSA », « La prime d'activité », « L'allocation chômage (ARE) » (`outils/retours/2026-12-14/propositions/fiches-rayon-budget.md`).
+- À vérifier au prochain passage : le plafond de l'allocation chômage est écrit 70 % du salaire de référence sur la page Service Public F38881 et 75 % sur la page F14860. Non repris dans la fiche.
+- Non lu : le document « paramètres utiles » de l'Unédic (PDF illisible ici).
+
+## Autonomie (14/12/2026)
+
+- Claude valide lui-même les fiches par le circuit de l’outil (sas, contrôles, enregistrement local), sans mise en ligne.
+- Étape 2 validée et enregistrée (RSA, prime d’activité, allocation chômage).
+
+## Page « Les aides » construite (14/12/2026)
+
+- **Entrée** : tuile « Se tenir informé », premier bouton « Les aides » (route `les-aides`). Trouvable aussi par la recherche de l’accueil. Ligne « Nouveautés » notée. Rien n’est mis en ligne.
+- **Contenu** : 102 aides, dont 38 au format « En bref » (aides nationales, Haute-Vienne, Dordogne) et les anciennes fiches désignées dans `data/aides.js`. Une nouvelle fiche au format d’aide entre toute seule (index généré).
+- **Code** : `data/aides.js` (situations, anciennes fiches, synonymes), `modules/les-aides/`, test `tests/lesAides.test.js`.
+- **Écart avec la maquette** : la liste complète ne s’affiche pas d’emblée (102 boutons), mais après un mot, une situation ou « Voir toutes les aides ».
+
+## Ce qui reste
+
+1. **Film de la page** : à faire (exception notée dans `tests/filmsParPage.test.js` et `tests/aideFenetre.test.js`).
+2. **Passage « Aides » de la tournée** et contrôle des montants partagés (consigne 908).
+3. **Non vérifié** : pages de la Caf (contrôle anti-robot) et de Légifrance (contrôle Cloudflare), remplacées par d’autres sources officielles ; fonds social formation et FAME de la Région (pages en erreur 404 : aucune fiche) ; plafond de l’allocation chômage (70 % ou 75 %) ; tarifs solidaires des bus de Limoges et de Périgueux (page non trouvée).
+4. **Pas de fiche** : FIPHFP, cantine et vacances, aide à domicile pour les familles (TISF), action sociale de la MSA.

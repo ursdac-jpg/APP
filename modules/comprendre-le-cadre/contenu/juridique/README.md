@@ -28,7 +28,7 @@ jamais de diagnostic sur la personne.**
      d'inscription ; RSA contesté auprès du président du conseil départemental ;
    - CAF : commission de recours amiable dans les 2 mois.
 
-## Les 6 fiches
+## Les 10 fiches
 
 | id | titre |
 |---|---|
@@ -38,6 +38,10 @@ jamais de diagnostic sur la personne.**
 | `juridique-faire-respecter-ses-droits-au-travail` | Faire respecter ses droits au travail : salaire, heures, harcèlement |
 | `juridique-discrimination-a-l-embauche` | La discrimination à l'embauche ou au travail : le Défenseur des droits |
 | `juridique-contester-une-decision` | Contester une décision de France Travail, de la CAF ou d'une autre administration |
+| `juridique-aide-violences-conjugales` | L’aide d’urgence en cas de violences conjugales |
+| `juridique-aide-litige-consommation` | Un problème avec un vendeur ou un opérateur |
+| `juridique-aide-aux-victimes` | Victime : à qui parler |
+| `juridique-aide-escroquerie` | Victime d’une arnaque |
 
 ## Recoupements
 

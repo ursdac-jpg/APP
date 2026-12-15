@@ -18,6 +18,7 @@ const SORTIE = path.join(RACINE, 'data', 'indexFichesCadre.js');
 // Les dossiers qui ne sont pas des rayons de fiches (balayage = notes de veille, methode = textes du module).
 const DOSSIERS_IGNORES = ['balayage', 'methode'];
 
+// « aide: true » : la fiche est au format d’aide (intertitre « En bref ») et entre dans la page « Les aides ».
 function construireIndex(parserFiche) {
   const index = [];
   fs.readdirSync(CONTENU).sort().forEach(function (rayon) {
@@ -25,10 +26,11 @@ function construireIndex(parserFiche) {
     if (!fs.statSync(dossier).isDirectory() || DOSSIERS_IGNORES.indexOf(rayon) !== -1) { return; }
     fs.readdirSync(dossier).sort().forEach(function (nom) {
       if (!/\.md$/.test(nom) || /^README\.md$/i.test(nom) || /\.collecte\.md$/.test(nom)) { return; }
-      const f = parserFiche(fs.readFileSync(path.join(dossier, nom), 'utf8').replace(/\r\n/g, '\n'));
+      const texte = fs.readFileSync(path.join(dossier, nom), 'utf8').replace(/\r\n/g, '\n');
+      const f = parserFiche(texte);
       if (!f || !f.id || !f.titre || (f.statut !== 'actif' && f.statut !== 'abandonne')) { return; }
       // Une fiche abandonnée reste trouvable (consigne 873) : son titre le dit.
-      index.push({ id: f.id, rayon: f.rayon || rayon, titre: (f.statut === 'abandonne' ? 'Abandonné : ' : '') + f.titre, pour_qui: f.pour_qui || '', tags: f.tags || [], territoire: f.territoire || 'national' });
+      index.push({ id: f.id, rayon: f.rayon || rayon, titre: (f.statut === 'abandonne' ? 'Abandonné : ' : '') + f.titre, pour_qui: f.pour_qui || '', tags: f.tags || [], territoire: f.territoire || 'national', ...(/^## En bref[ \t]*$/m.test(texte) ? { aide: true } : {}) });
     });
   });
   return index;

@@ -1,0 +1,20 @@
+/* Page « Les aides ». Couleurs : uniquement les jetons de l’application (mode sombre suivi tout seul). */
+.la-page { max-width: 960px; margin: 0 auto; padding-bottom: 6rem; }
+.la-page h1 { font-size: var(--t-titre-page); font-weight: 700; }
+.la-page h1 .bi { color: var(--accent); }
+.la-jetons { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; align-items: center; }
+.la-jetons .btn { border-radius: 999px; }
+.la-departement span { color: var(--text-muted); font-size: var(--t-petit); }
+.la-compteur { color: var(--text-muted); font-size: var(--t-petit); margin-bottom: .4rem; }
+.la-liste { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.la-resultat { text-align: left; border-radius: 12px; min-width: 0; }
+.la-resultat strong, .la-resultat span { display: block; }
+.la-resultat span { font-size: var(--t-petit); font-weight: 400; }
+.la-abandonnee { opacity: .7; border-style: dashed; }
+@media (max-width: 700px) { .la-liste { grid-template-columns: 1fr; } }
+.la-page .form-control, .la-page .input-group-text { background: var(--bg-card); color: var(--text-strong); border-color: var(--border-strong); }
+.la-page .form-control::placeholder { color: var(--text-muted); }
+.la-page .form-control::-webkit-search-cancel-button { display: none; }
+.la-resultat { color: var(--text-strong); border-color: var(--border-strong); }
+.la-resultat span { color: var(--text-muted); }
+.la-resultat:hover span, .la-resultat:active span { color: inherit; }

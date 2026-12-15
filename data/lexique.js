@@ -1829,11 +1829,15 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['aide au permis', 'permis de conduire', 'frais de deplacement', 'se deplacer pour un emploi'],
     corps: "L'aide à la mobilité de France Travail peut prendre en charge une partie des frais de déplacement, de repas ou d'hébergement liés à une recherche d'emploi, une reprise de travail ou une formation éloignée du domicile. Elle s'adresse surtout aux personnes inscrites et non indemnisées, ou faiblement indemnisées. Elle ne finance pas le permis de conduire. Pour le permis, d'autres pistes existent : aides du conseil régional, financement par le CPF, auto-écoles sociales et solidaires. En parler à son conseiller ou à un travailleur social permet de voir ce qui est possible.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'France Travail, page « Aide à la mobilité pour une formation »', url: 'https://www.francetravail.fr/candidat/en-formation/les-dispositifs/jentre-en-formation---laide-au-d.html' },
       lignes: [
         { libelle: 'Éloignement minimal du domicile', valeur: 'plus de 60 km ou 2 heures aller-retour', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Aide au permis B de France Travail', valeur: 'terminée le 1er avril 2026', categorie: 'date', peutChanger: false }
+        { libelle: 'Aide au permis B de France Travail', valeur: 'terminée le 1er avril 2026', categorie: 'date', peutChanger: false },
+        { libelle: 'Aide à la mobilité : montant par kilomètre', valeur: '0,23 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Aide à la mobilité : forfait par repas', valeur: '6,25 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Aide à la mobilité : nuit d’hébergement, au plus', valeur: '31,20 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Aide à la mobilité : plafond sur douze mois', valeur: '5 200 €', categorie: 'seuil', peutChanger: true }
       ]
     },
     relations: [
@@ -1905,12 +1909,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['AGEPI', 'aide a la garde d enfants', 'faire garder mon enfant', 'complement mode de garde'],
     corps: "L'AGE (Aide à la Garde d'Enfants) de France Travail aide à payer la garde d'un ou plusieurs enfants au moment d'une reprise d'emploi ou d'une entrée en formation. Elle a remplacé l'AGEPI et n'est plus réservée aux parents seuls : toutes les familles concernées peuvent la demander. C'est une somme forfaitaire, qui varie selon le nombre d'enfants et le nombre d'heures ; elle se demande depuis l'espace personnel France Travail. La CAF propose aussi un complément pour le mode de garde, et les crèches appliquent des tarifs adaptés aux revenus.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'France Travail', url: 'https://www.francetravail.fr/candidat/vos-recherches/les-aides-financieres/reprise-demploi---laide-a-la-gar.html' },
       lignes: [
         { libelle: 'Âge des enfants concernés', valeur: 'moins de 12 ans', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Délai pour la demander', valeur: "au plus tard dans les 3 mois qui suivent la reprise ou l'entrée en formation", categorie: 'duree', peutChanger: true },
-        { libelle: "Remplacement de l'AGEPI", valeur: 'depuis le 1er mai 2024', categorie: 'date', peutChanger: false }
+        { libelle: 'Délai pour la demander', valeur: 'au plus tard dans les 3 mois qui suivent la reprise ou l’entrée en formation', categorie: 'duree', peutChanger: true },
+        { libelle: 'Remplacement de l’AGEPI', valeur: 'depuis le 1er mai 2024', categorie: 'date', peutChanger: false },
+        { libelle: 'Aide à la garde d’enfants : un enfant, 15 à 35 heures par semaine', valeur: '416 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'Aide à la garde d’enfants : allocation chômage la plus élevée par jour', valeur: '41,77 €', categorie: 'seuil', peutChanger: true }
       ]
     },
     relations: [
@@ -5615,15 +5621,17 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["minimum vieillesse", "allocation personnes âgées", "complément retraite faible", "retraite trop faible"],
     corps: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par la caisse de retraite (Carsat, MSA...). Son montant varie selon que l'on vit seul ou en couple. Dans le cas général, on peut l'obtenir dès 65 ans ; dès 62 ans pour une retraite anticipée pour carrière longue ou pour handicap. Pour un couple, depuis le 1er janvier 2026, le total des revenus ne doit pas dépasser 1 620,18 € brut par mois ; pour une personne seule, le plafond est plus bas. Les revenus pris en compte sont ceux des 3 mois qui précèdent le début du droit, recalculés sur 12 mois si ce total est dépassé. Si l'on n'a aucune retraite, la demande se fait auprès de la caisse qui verserait la pension.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Allocation de solidarité aux personnes âgées (Aspa) » (vérifiée le 23 juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16871' },
       lignes: [
         { libelle: 'Âge (cas général)', valeur: 'dès 65 ans', categorie: 'seuil', peutChanger: true },
         { libelle: 'Âge (carrière longue ou handicap)', valeur: 'dès 62 ans', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Âge (ancien combattant, déporté, mère de famille ouvrière...)', valeur: "avant 65 ans, selon l'année de naissance", categorie: 'seuil', peutChanger: true },
-        { libelle: 'Séjour en France', valeur: "plus de 9 mois dans l'année de versement", categorie: 'duree', peutChanger: true },
+        { libelle: 'Âge (ancien combattant, déporté, mère de famille ouvrière...)', valeur: 'avant 65 ans, selon l’année de naissance', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Séjour en France', valeur: 'plus de 9 mois dans l’année de versement', categorie: 'duree', peutChanger: true },
         { libelle: 'Plafond de ressources du couple', valeur: '1 620,18 € brut par mois depuis le 1er janvier 2026', categorie: 'montant', peutChanger: true },
-        { libelle: 'Revenus pris en compte', valeur: '3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé', categorie: 'duree', peutChanger: true }
+        { libelle: 'Revenus pris en compte', valeur: '3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé', categorie: 'duree', peutChanger: true },
+        { libelle: 'ASPA : montant le plus élevé par mois', valeur: '1 043,59 €', categorie: 'montant', peutChanger: true },
+        { libelle: 'ASPA : succession à partir de laquelle elle peut être récupérée', valeur: '108 586,14 €', categorie: 'seuil', peutChanger: true }
       ],
       phraseGenerale: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par la caisse de retraite. Son montant varie selon que l'on vit seul ou en couple, et les plafonds de ressources et les âges d'accès changent selon la situation et selon les années. Si l'on n'a aucune retraite, la demande se fait auprès de la caisse qui verserait la pension. Consultez la source officielle pour les règles en vigueur."
     },

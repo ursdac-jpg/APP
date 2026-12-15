@@ -1946,6 +1946,7 @@ function _comprendreLeCadreChaineFil() {
   var idx = _comprendreLeCadreIndexEtape();
   var nom = 'Comprendre le cadre';
   if (idx === 0) { return [{ label: nom, aller: null }]; }
+  if (_comprendreLeCadreEtat.ecran === 'fiche' && _comprendreLeCadreEtat.depuisAides) { return [{ label: 'Les aides', aller: 9 }, { label: 'La fiche', aller: null }]; }
   var rayon = (typeof RAYON_LABEL !== 'undefined' && _comprendreLeCadreEtat.rayon && RAYON_LABEL[_comprendreLeCadreEtat.rayon]) ? RAYON_LABEL[_comprendreLeCadreEtat.rayon].titre : '';
   if (idx === 1 && rayon) {
     if (_comprendreLeCadreEtat.ecran === 'fiche') { return [{ label: nom, aller: 0 }, { label: rayon, aller: 1 }, { label: 'La fiche', aller: null }]; }
@@ -1955,6 +1956,8 @@ function _comprendreLeCadreChaineFil() {
 }
 
 function _comprendreLeCadreFilAller(numero) {
+  _comprendreLeCadreEtat.depuisAides = false;
+  if (numero === 9) { naviguerVers('les-aides'); return; }
   _comprendreLeCadreEtat.ecran = (numero === 1 && _comprendreLeCadreEtat.rayon) ? 'rayon' : 'accueil';
   pageComprendreLeCadre();
 }
@@ -2033,6 +2036,9 @@ function _comprendreLeCadreAllerVersPrecedent() {
   if (e.ecran === 'fiche' && e.ficheOrigine) {
     e.ficheId = e.ficheOrigine;
     e.ficheOrigine = '';
+  } else if (e.ecran === 'fiche' && e.depuisAides) {
+    naviguerVers('les-aides');
+    return;
   } else if (e.ecran === 'fiche' || e.ecran === 'structures') {
     e.ecran = 'rayon';
   } else if (e.ecran === 'recherche-resultat') {
@@ -2756,7 +2762,7 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
       '</div>'
     : '';
   return '' +
-    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreEtat.ficheOrigine ? 'Retour à la fiche précédente' : 'Retour au rayon') + '<h1>' + f.titre + '</h1>') +
+    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreEtat.ficheOrigine ? 'Retour à la fiche précédente' : (_comprendreLeCadreEtat.depuisAides ? 'Retour aux aides' : 'Retour au rayon')) + '<h1>' + f.titre + '</h1>') +
     _comprendreLeCadreBandeauAbandon(f) +
     // Passé six mois, un « Utile si... » qui cite un âge, une durée ou un montant n'est plus affiché (même raison que le texte : il a pu changer) ; la phrase générale dit à qui la fiche s'adresse.
     ((!enLigne && f.pour_qui && !(_comprendreLeCadreCiteDesChiffres(f.pour_qui) && _comprendreLeCadreFichePerimee(f, _comprendreLeCadreAujourdhui()))) ? '<p class="text-muted">' + f.pour_qui + '</p>' : '') +
@@ -3536,6 +3542,7 @@ function _comprendreLeCadreBrancherListeFiches() {
       _comprendreLeCadreEtat.ecran = 'fiche';
       _comprendreLeCadreEtat.ficheId = this.dataset.comprendreLeCadreOuvrirFiche;
       _comprendreLeCadreEtat.ficheOrigine = '';
+      _comprendreLeCadreEtat.depuisAides = false;
       pageComprendreLeCadre();
     });
   });
@@ -3633,7 +3640,7 @@ function _comprendreLeCadreOuvrirRayon(id) {
 // le bouton "Revenir a..." (definirRetourModuleExterne) reste le chemin
 // pour repartir vers le module d'origine. Meme signature que
 // lexiqueOuvrirFiche() (modules/lexique/index.js).
-function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanceRoute, provenanceRetour) {
+function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanceRoute, provenanceRetour, depuisAides) {
   naviguerVers('comprendre-le-cadre');
   if (typeof historiqueInterneRemplacerProchain === 'function') { historiqueInterneRemplacerProchain(); }
   var onRetourRayon = function () { _comprendreLeCadreEtat.ecran = 'accueil'; pageComprendreLeCadre(); };
@@ -3645,6 +3652,7 @@ function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanc
     _comprendreLeCadreEtat.fiches = fiches;
     _comprendreLeCadreEtat.ficheId = ficheId;
     _comprendreLeCadreEtat.ficheOrigine = '';
+    _comprendreLeCadreEtat.depuisAides = !!depuisAides;   // ouverte depuis la page « Les aides » : « Retour » y ramène
     pageComprendreLeCadre();
     if (provenanceLabel && typeof definirRetourModuleExterne === 'function') {
       definirRetourModuleExterne(provenanceLabel, provenanceRetour, provenanceRoute, 'comprendre-le-cadre');

@@ -26,7 +26,7 @@ diagnostic sur la personne.
    - crèche AVIP de la communauté d'agglomération bergeracoise ouverte début 2026 (à revérifier avant
      de la nommer dans « Près de chez moi »).
 
-## Les 7 fiches
+## Les 11 fiches
 
 | id | titre |
 |---|---|
@@ -37,6 +37,10 @@ diagnostic sur la personne.
 | `garde-horaires-decales-urgence` | Garde en horaires décalés, garde ponctuelle ou d'urgence |
 | `garde-elever-seul-son-enfant` | Quand on élève seul son ou ses enfants |
 | `garde-conge-supplementaire-de-naissance` | Le congé supplémentaire de naissance : du temps en plus après l'arrivée d'un enfant |
+| `garde-aide-conge-maternite` | Le congé de maternité : sa durée et l’argent versé |
+| `garde-aide-conge-paternite` | Le congé de paternité et d’accueil de l’enfant |
+| `garde-aide-conge-parental-prepare` | S’arrêter ou travailler moins pour son enfant : le congé parental et la PreParE |
+| `garde-aide-enfant-gravement-malade` | Votre enfant est gravement malade ou handicapé : le congé et l’allocation de présence parentale |
 
 ## Recoupements
 

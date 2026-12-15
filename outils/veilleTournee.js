@@ -21,6 +21,7 @@ const FIXES = {
   B: [['B.journal-officiel', 'Journal officiel depuis la dernière tournée'], ['B.actualites', 'Actualités officielles et ministères'], ['B.sites-bloques', 'Les sites à ouvrir à la main (fermés aux robots)'], ['B.en-discussion', 'Les mesures « En discussion » : toujours en débat, confirmées ou abandonnées ; nouveaux sujets sur les sites suivis'], ['B.europe', 'Règles européennes que la France doit appliquer : en retard, à venir, décidées'], ['B.recoupement', 'Recoupement avec ChatGPT sans compte'], ['B.doublons', 'Contrôle des doublons et « Rien à corriger »']],
   C: [['C.arnaques', 'Liste des arnaques repérées'], ['C.financements', 'Dispositifs, conditions et financements qui changent (qui paie, qui décide) : fiches à jour, fiche nouvelle si un sujet utile manque']],
   D: [['D.trimestre', 'Les chiffres clés du trimestre et la lecture du territoire'], ['D.portrait', 'Le portrait du territoire (année)'], ['D.ue', 'La France dans l\'Union européenne (année)'], ['D.metiers-recrutent', 'Les métiers qui recrutent (année)'], ['D.sante', 'Les professions de santé (année)'], ['D.annuels', 'Salaires, niveau de vie, pouvoir d\'achat, découpes et autres chiffres annuels'], ['D.textes', 'Phrases qui commentent les chiffres, à relire avec Denis']],
+  AIDES: [['AIDES.suivi', 'Aides encore introuvables (docs/tournee/aides-a-trouver.md), retentées'], ['AIDES.nouvelles', 'Aides nouvelles ou pas encore couvertes (État, organismes, Région, 24 et 87, associations)'], ['AIDES.arretees', 'Aides arrêtées ou remplacées : fiche gardée et marquée « Abandonné »'], ['AIDES.partout', 'Valeurs changées reprises ailleurs (node scripts/chercherValeur.js)'], ['AIDES.classement', 'Les aides nouvelles bien rangées dans la page « Les aides »']],
   E: [['E.lexique', 'Les mots du Lexique, nouveaux ou changés'], ['E.reseau', 'Ce qui circule dans le réseau']],
   F: [['F.adresses-application', 'Les adresses de l\'application (fiches, Lexique, chiffres, modules)'], ['F.adresses-territoire', 'Le test des adresses (structures, employeurs, pages d\'offres)'], ['F.qfq-structures', 'Qui fait quoi : les structures'], ['F.qfq-employeurs', 'Qui fait quoi : les employeurs et l\'intérim'], ['F.qfq-offres', 'Qui fait quoi : les pages d\'offres'], ['F.qfq-telephones', 'Qui fait quoi : les téléphones'], ['F.qfq-attente', 'Qui fait quoi : sas et fiches mises de côté'], ['F.prospection', 'La prospection approfondie des structures (tous les six mois)'], ['F.prospection-rapide', 'La prospection rapide : structures et entreprises apparues sur le territoire'], ['F.sites-attente', 'Les sites en attente (écran « À faire maintenant »)'], ['F.urgences', 'Numéros d\'urgence et d\'aide'], ['F.repertoires', 'Répertoires des freins, des métiers et des niveaux d\'accès']],
   G: [['G.preuves', 'Une preuve notée pour chaque proposition'], ['G.partout', 'Chaque valeur, règle ou dispositif changé a été cherché partout (fiches, chiffres, Lexique, modules) et mis à jour'], ['G.nouvelles-dates', 'Chaque parution annoncée repérée a sa tâche programmée'], ['G.ranger', 'Réponses traitées rangées'], ['G.resume', 'Lignes du bilan écrites'], ['G.enregistre', 'Aucun fichier du projet laissé non enregistré']]
@@ -108,7 +109,7 @@ function points(racine, journal) {
   });
   domaines().forEach(function (d, i) { ajouter('B', 'B.domaine-' + (i + 1 < 10 ? '0' : '') + (i + 1), d); });
   rayons(racine).forEach(function (r) { ajouter('C', 'C.' + r, 'Rayon « ' + r.replace(/-/g, ' ') + ' » : fiches et chiffres à jour'); });
-  return out.sort(function (a, b) { return a.passage < b.passage ? -1 : (a.passage > b.passage ? 1 : 0); });
+  return out.sort(function (a, b) { return ordre(a.passage, b.passage); });
 }
 // Pour chaque point, la dernière note l'emporte.
 function notes(journal) {
@@ -160,7 +161,9 @@ function marquer(racine, journal, opt) {
   return { ok: true, faits: faits, attente: attente, aValider: aValider };
 }
 
-const PASSAGES = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+// L'ordre de la tournée. « AIDES » (consigne 908) passe après les fiches, les chiffres et les structures, juste avant le bilan.
+const PASSAGES = ['A', 'B', 'C', 'D', 'E', 'F', 'AIDES', 'G'];
+function ordre(a, b) { return PASSAGES.indexOf(a) - PASSAGES.indexOf(b); }
 
 // Les tâches à laisser ouvertes parce que quelque chose de la tournée attend encore dans un sas.
 function enAttenteDansLesSas(depot) {
@@ -191,7 +194,7 @@ function fermerApresValidation(racine, depot) {
 // Seul point qui peut rester « pas dû » : la prospection approfondie, que Denis a placée tous les six mois.
 const PAS_DU_PERMIS = ['F.prospection'];
 // Points de contrôle interne : pas de page à citer (de même une tâche programmée qui n'a aucune source : recette, relecture). Tous les autres demandent l'adresse de la page lue.
-const SANS_PAGE = ['A.reponses', 'A.ecartes', 'A.taches', 'A.dates-fixes', 'A.expire', 'B.doublons', 'D.textes', 'F.qfq-attente', 'F.adresses-application', 'F.adresses-territoire', 'F.prospection', 'F.sites-attente'];
+const SANS_PAGE = ['A.reponses', 'A.ecartes', 'A.taches', 'A.dates-fixes', 'A.expire', 'B.doublons', 'D.textes', 'F.qfq-attente', 'F.adresses-application', 'F.adresses-territoire', 'F.prospection', 'F.sites-attente', 'AIDES.suivi', 'AIDES.partout', 'AIDES.classement'];
 function pageRequise(point) { return !point.sansSource && point.passage !== 'G' && SANS_PAGE.indexOf(point.id) === -1 && !/^C\./.test(point.id); }
 // Les sites d'actualité officiels à lire un par un (passage B).
 const ACTUALITES = [['Service-public', 'service-public'], ['ministère du Travail', 'travail-emploi.gouv.fr'], ['ministère de la Santé', 'sante.gouv.fr'], ['ministère du Logement', 'ecologie.gouv.fr|logement.gouv.fr'], ['ministère de l\'Intérieur', 'interieur.gouv.fr'],
@@ -334,4 +337,4 @@ function lireJournaux(racine) {
   return r;
 }
 
-module.exports = { enAttenteDansLesSas: enAttenteDansLesSas, fermerApresValidation: fermerApresValidation, ajouterResultats: ajouterResultats, noterEnLigne: noterEnLigne, noterRetrait: noterRetrait, RUBRIQUES_RESULTAT: RUBRIQUES_RESULTAT, PAS_DU_PERMIS: PAS_DU_PERMIS, ACTUALITES: ACTUALITES, pageRequise: pageRequise, sourcesRayon: sourcesRayon, pagesLues: pagesLues, manque: manque, points: points, oublis: oublis, notes: notes, bloques: bloques, marquer: marquer, tachesOutil: tachesOutil, tachesProgrammees: tachesProgrammees, STATUTS: STATUTS, DOSSIER: DOSSIER, PASSAGES: PASSAGES, cle: cle, niveau: niveau, norme: norme, lireJournaux: lireJournaux };
+module.exports = { enAttenteDansLesSas: enAttenteDansLesSas, fermerApresValidation: fermerApresValidation, ajouterResultats: ajouterResultats, noterEnLigne: noterEnLigne, noterRetrait: noterRetrait, RUBRIQUES_RESULTAT: RUBRIQUES_RESULTAT, PAS_DU_PERMIS: PAS_DU_PERMIS, ACTUALITES: ACTUALITES, pageRequise: pageRequise, sourcesRayon: sourcesRayon, pagesLues: pagesLues, manque: manque, points: points, oublis: oublis, notes: notes, bloques: bloques, marquer: marquer, tachesOutil: tachesOutil, tachesProgrammees: tachesProgrammees, STATUTS: STATUTS, DOSSIER: DOSSIER, PASSAGES: PASSAGES, ordre: ordre, cle: cle, niveau: niveau, norme: norme, lireJournaux: lireJournaux };

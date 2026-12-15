@@ -34,7 +34,7 @@
 
 `node scripts/tournee.js passage F fait "<en une ligne>"`
 
-**Enchaîne avec le bilan** : `docs/tournee/G-bilan.md`.
+**Enchaîne avec le passage suivant** : `docs/tournee/Aides.md`.
 
 ## Une adresse a bougé : son sas
 
@@ -56,3 +56,7 @@ Jamais « injoignable, je laisse » sans avoir fait, dans l'ordre :
 4. **La page résiste au navigateur de l'application** : essayer le Chrome de Denis (Claude dans Chrome) s'il est relié, sans jamais passer un contrôle anti-robot à sa place.
 5. **Le site est le bon, l'organisme est actif, mais la page reste inaccessible** : le mettre en attente, et donner à Denis le lien exact et la question précise.
 6. **Indices à relever** : le certificat d’un site en « erreur de confidentialité » nomme souvent le nouveau propriétaire ou le nouveau domaine (`openssl s_client`, sans jamais passer outre) ; une page d’attente ou « site non installé » veut dire domaine abandonné ; à défaut de site propre, la page officielle du groupe ou du réseau remplace. Essayer **chaque** site, et laisser aux sites lents le temps de charger.
+
+## Les compteurs de « Qui fait quoi » repartent de zéro (consigne 909)
+
+Après `tester-adresses` et le traitement des lignes « à corriger » et « sans réponse » : `node scripts/compteursChiffres.js annuaire <début de la tournée>`. Règle validée par Denis : site qui répond et activité ouverte au répertoire officiel ; sans site, le répertoire officiel suffit ; une page d’offres doit répondre. Les fiches non confirmées gardent leur date : essaie de les confirmer (page lue, annuaire officiel), puis `node scripts/compteursChiffres.js relue lieux:<id> employeurs:<id>` ; le reste va au bilan, avec le compte par raison. Le clic de Denis redate.

@@ -1,44 +1,89 @@
 ---
 id: mobilite-aide-mobilite-france-travail
 rayon: mobilite
-titre: "L'aide à la mobilité de France Travail : frais de déplacement, repas, hébergement"
-pour_qui: "Utile si vous devez vous déplacer loin pour un entretien, un concours, une formation ou une reprise d'emploi."
-tags: [aide à la mobilité, France Travail, frais de déplacement, entretien d'embauche, formation, reprise d'emploi]
+titre: "L’aide à la mobilité de France Travail : frais de déplacement, repas, hébergement"
+pour_qui: "Utile si un emploi, un entretien ou une formation est loin de chez vous."
+tags: [aide à la mobilité, France Travail, frais de déplacement, essence, carburant, gazole, kilomètres, reprise d’emploi, entretien d’embauche, formation, ASS, RSA, promesse d’embauche, premier mois de travail]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "aide à la mobilité"
-    definition: "Aide financière de France Travail pour les frais de déplacement, de repas et d'hébergement liés à une recherche ou à une reprise d'emploi, sous conditions de distance et de ressources."
+    definition: "aide de France Travail pour les frais de déplacement, de repas et d’hébergement"
+  - terme: "ASS"
+    definition: "allocation de solidarité spécifique, versée après la fin du chômage"
 voir_aussi_lexique:
   - aide-a-la-mobilite
 sources:
   - service-public-aide-mobilite-chomage
   - mes-aides-france-travail-mobilite
+  - francetravail-aide-reprise-emploi
+  - francetravail-bo-aide-mobilite-2026
 ce_qui_change_souvent:
-  - "Les barèmes (kilomètre, repas, hébergement) et le plafond annuel"
-  - "Le seuil d'allocation journalière en dessous duquel on y a droit"
-  - "Les délais pour déposer la demande"
+  - "Les montants au kilomètre, pour le repas et la nuit, le plafond et les délais."
 chiffres_verifie_le: 2026-12-02
 chiffres:
   - "Éloignement minimal du domicile | plus de 60 km ou 2 heures aller-retour | seuil"
   - "Aide au permis B de France Travail | terminée le 1er avril 2026 | date | stable"
+  - "Aide à la mobilité : montant par kilomètre | 0,23 € | montant"
+  - "Aide à la mobilité : forfait par repas | 6,25 € | montant"
+  - "Aide à la mobilité : nuit d’hébergement, au plus | 31,20 € | montant"
+  - "Aide à la mobilité : plafond sur douze mois | 5 200 € | seuil"
 revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aide-mobilite-chomage (01/07/2024), mes-aides-france-travail-mobilite (non ouverte : site bloqué))"
   - "2026-12 : fin de l'aide au permis B ajoutée, repris du mot « aide à la mobilité » du Lexique (vérifié le 02/12/2026 sur France Travail, page « Aide à la mobilité pour une formation »), pour que le texte de la fiche et le mot du Lexique disent la même chose"
-phrase_generale: "France Travail peut prendre en charge une partie des frais de déplacement, de repas et d'hébergement quand un déplacement est nécessaire pour retrouver un emploi : entretien, concours, formation ou reprise d'emploi. Les personnes concernées, les montants et les distances minimales changent régulièrement : confirmez-les auprès de France Travail ou sur les sources officielles indiquées plus bas."
+  - "2026-12 : fiche complétée avec les montants, les délais et les conditions lus sur la délibération de France Travail du 28 mai 2026."
+phrase_generale: "Quand un emploi, un entretien ou une formation est loin de chez vous, France Travail peut payer une partie des trajets, des repas et des nuits. Parlez-en tout de suite à votre conseiller."
+maj_resume: "2026-12-15 : la fiche indique maintenant ce que France Travail peut payer pour aller travailler loin de chez soi, et dans quel délai le demander."
 collecte: mobilite.collecte.md
 ---
 
-France Travail peut prendre en charge une partie des frais quand un déplacement est nécessaire pour votre retour à l'emploi.
+France Travail peut payer une partie de vos frais pour aller travailler, passer un entretien ou suivre une formation loin de chez vous. Par exemple, pendant le **premier mois** d’un nouveau travail.
 
-Cette aide s'adresse aux demandeurs d'emploi non indemnisés, à ceux qui touchent une faible allocation, et aux bénéficiaires du RSA, quand ils n'ont pas de solution de transport adaptée.
+## En bref
 
-Elle couvre plusieurs situations : un entretien d'embauche, un concours public, une prestation d'accompagnement, une formation financée par France Travail, ou la reprise d'un emploi ou d'un contrat d'apprentissage d'au moins trois mois.
+- Trajet : 0,23 € par kilomètre, aller et retour
+- Distance : Plus de 60 km aller-retour, ou 2 heures
+- Reprise d’emploi : Les frais du premier mois
+- Plafond : 5 200 € sur douze mois
 
-Le lieu doit être assez éloigné : plus de soixante kilomètres aller-retour, ou plus de deux heures de trajet aller-retour.
+## Pour qui ?
 
-Ce qui est pris en charge : les frais de route au kilomètre ou le billet de train, les repas, et l'hébergement pour les nuits passées loin de chez vous, dans la limite d'un plafond annuel. Les montants exacts sont indiqués sur votre espace France Travail. L'aide au permis B de France Travail est terminée depuis le 1er avril 2026 : l'aide à la mobilité ne finance pas le permis de conduire.
+- Vous êtes inscrit à France Travail.
+- Vous n’avez pas d’allocation chômage, ou une petite allocation : 32,13 € par jour au plus.
+- **À l’ASS**, vous êtes sous ce montant. Le RSA et l’AAH remplissent aussi la condition de revenus.
+- Pour un emploi : CDI, ou CDD ou intérim d’au moins 3 mois, à temps plein ou partiel.
+- Le lieu est à plus de 60 km aller-retour, ou à 2 heures aller-retour (20 km outre-mer).
 
-Il faut l'accord de votre conseiller, et la demande se fait avant le déplacement ou dans un délai court après. Parlez-en à votre conseiller dès que le déplacement se profile.
+> Une condition manque ? Parlez-en quand même à votre conseiller : France Travail peut accorder des exceptions.
+
+## Comment ça se passe
+
+1. **Demandez vite**, dans votre espace personnel France Travail : au plus tard dans le mois qui suit la reprise d’emploi.
+2. Pour un entretien ou un concours : de préférence avant, et au plus tard 7 jours après.
+3. Pour les trajets : 0,23 € par kilomètre, quel que soit le carburant.
+4. Repas : 6,25 € par jour, sauf si l’employeur les paie.
+5. Nuit sur place : jusqu’à 31,20 €, avec la facture.
+
+Le montant peut être plus petit si vous avez déjà reçu cette aide dans les douze derniers mois.
+
+Cette aide ne paie pas le permis de conduire.
+
+## Où s'adresser
+
+Votre **conseiller France Travail**, ou au **39 49**.
+
+> **La phrase à dire :** « Je reprends un travail loin de chez moi. Puis-je avoir l’aide aux déplacements pour le premier mois ? »
+
+## Avec quoi ça se cumule
+
+Selon votre situation, d’autres aides peuvent s’ajouter pour le carburant.
+
+À regarder aussi :
+
+[L’aide carburant pour les grands rouleurs](fiche:mobilite/mobilite-aide-carburant-grands-rouleurs-2026)
+
+[La prime carburant de l’employeur](fiche:mobilite/mobilite-prime-carburant-employeur-plafond-releve-2026)
+
+[Se déplacer sans voiture](fiche:mobilite/mobilite-se-deplacer-sans-voiture)

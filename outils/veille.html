@@ -12266,7 +12266,7 @@
         return sasEnregistrer();
       }).then(function (r) { sas.attente = {}; noter(lot, r, 'sasResultat'); });
     });
-    // Compteurs des 6 mois (consigne 906) : les dates repartent de zéro d'un seul geste.
+    // Compteurs de 6 mois et d'un an (consignes 906 et 909) : les dates repartent de zéro d'un seul geste.
     var lesCompteurs = items.filter(function (x) { return x.ecran === 'compteurs'; });
     if (lesCompteurs.length) {
       suite = suite.then(function () { return appeler('/api/publier', { fichiers: [{ type: 'compteurs' }] }); }).then(function (r) { noter(lesCompteurs, r); });

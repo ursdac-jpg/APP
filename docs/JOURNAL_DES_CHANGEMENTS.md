@@ -827,3 +827,4 @@
 - 2026-12-14 : « Qui fait quoi », deux pages d’offres disparues retirées (Bernardaud, Écoles de la CCI Dordogne). | interne
 - 2026-12-14 : les cinq films de la page « Nouveautés » refaits (boutons « En discussion » et « Abandonné », explications sous les changements) ; phrase de l’onglet « Tout » et bandeau des mesures arrêtées corrigés.
 - 2026-12-14 : « Droits et règles », nouvelle fiche « L’aide de fin de droits », présentée en blocs, avec une question à poser à l’assistant en ligne.
+- 2026-12-14 : nouvelle page « Les aides » (bouton dans « Se tenir informé ») : recherche, situations, aides de Haute-Vienne et de Dordogne. | fait le 2026-12-14

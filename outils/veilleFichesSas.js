@@ -22,9 +22,9 @@ const RE_ID = /^[a-z0-9][a-z0-9-]{2,100}$/;
 const TERRITOIRES = ['national', 'region', '24', '87'];
 const EN_TETE = ['# Sas des fiches du cadre : propositions de l\'assistant (mise a jour, nouvelle fiche, retrait), PAS ENCORE verifiees. L\'application NE LIT PAS ce fichier.',
   '# Une proposition par ligne (JSON). Elle sort d\'ici quand elle est validee (outil de veille, « Mise a jour », « A valider », bouton « C\'est bon »).', ''].join('\n');
-const LIBELLES = { titre: 'Titre', pour_qui: 'Utile si', tags: 'Mots de recherche', territoire: 'Territoire', lexique: 'Mots expliqués', sources: 'Sources', ce_qui_change_souvent: 'Ce qui change souvent', phrase_generale: 'Phrase générale (affichée après six mois)', maj_resume: 'Ce qui change (affiché dans Nouveautés)', chiffres: 'Chiffres de la fiche (repris par le Lexique)' };
+const LIBELLES = { titre: 'Titre', pour_qui: 'Utile si', tags: 'Mots de recherche', territoire: 'Territoire', lexique: 'Mots expliqués', sources: 'Sources', ce_qui_change_souvent: 'Ce qui change souvent', phrase_generale: 'Phrase générale (affichée après six mois)', maj_resume: 'Ce qui change (affiché dans Nouveautés)', chiffres: 'Chiffres de la fiche (repris par le Lexique)', statut: 'État de l\'aide', abandonne_le: 'Arrêtée depuis le (AAAA-MM-JJ)', abandon_explication: 'Pourquoi elle s\'arrête, et ce qui la remplace' };
 const CLES_LISTES = ['tags', 'sources', 'ce_qui_change_souvent'];
-const CLES_BLOC = ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'tags', 'lexique', 'sources', 'ce_qui_change_souvent', 'revisions', 'texte', 'resume', 'fiche', 'structures', 'voir_aussi_lexique', 'phrase_generale', 'maj_resume', 'chiffres'];
+const CLES_BLOC = ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'tags', 'lexique', 'sources', 'ce_qui_change_souvent', 'revisions', 'texte', 'resume', 'fiche', 'structures', 'voir_aussi_lexique', 'phrase_generale', 'maj_resume', 'chiffres', 'abandonne_le', 'abandon_explication'];
 
 function finDeLigne(t) { return String(t).indexOf('\r\n') !== -1 ? '\r\n' : '\n'; }
 function nettoyer(s) { return String(s === undefined || s === null ? '' : s).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -72,7 +72,7 @@ function ecrireSas(recs, fin) {
 // ---------- lire ce que l'assistant a repondu ----------
 // Un bloc [FICHE] comme celui du prompt de redaction (cles « id: », « titre: »..., listes a tirets, « texte: » suivi de la prose).
 function lireBloc(bloc) {
-  const out = { id: '', rayon: '', titre: '', pour_qui: '', territoire: '', verifie_le: '', tags: [], lexique: [], sources: [], ce_qui_change_souvent: [], revisions: [], chiffres: [], texte: '', phrase_generale: '', maj_resume: '', presents: {} };
+  const out = { id: '', rayon: '', titre: '', pour_qui: '', territoire: '', verifie_le: '', tags: [], lexique: [], sources: [], ce_qui_change_souvent: [], revisions: [], chiffres: [], texte: '', phrase_generale: '', maj_resume: '', abandonne_le: '', abandon_explication: '', presents: {} };
   const lignes = String(bloc || '').replace(/\r\n/g, '\n').split('\n'), prose = [];
   let cur = null;
   for (const ln of lignes) {
@@ -80,7 +80,7 @@ function lireBloc(bloc) {
     const cle = mk && (cur !== 'texte' || CLES_BLOC.indexOf(mk[1]) !== -1) ? mk[1] : null;
     if (cle && cle !== 'texte' && cle !== 'resume' && cle !== 'fiche') {
       const val = mk[2].trim();
-      if (['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le'].indexOf(cle) !== -1) { out[cle] = retirerGuillemets(val); out.presents[cle] = true; cur = cle; continue; }
+      if (['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'abandonne_le', 'abandon_explication'].indexOf(cle) !== -1) { out[cle] = retirerGuillemets(val); out.presents[cle] = true; cur = cle; continue; }
       if (cle === 'tags') {
         out.presents.tags = true; cur = 'tags';
         const m = /^\[([^\]]*)\]$/.exec(val);
@@ -137,6 +137,7 @@ function lireReponse(texte, ctx) {
     if (!id) { id = slug((rayonBloc || cx.rayon || '') + '-' + titre).slice(0, 100); }
     const existante = id ? (cx.trouverFiche ? cx.trouverFiche(id) : null) : null;
     const champs = { titre: titre, pour_qui: b.pour_qui, tags: b.tags, territoire: b.territoire, lexique: b.lexique, sources: b.sources, ce_qui_change_souvent: b.ce_qui_change_souvent, texte: b.texte, revisions: b.revisions, chiffres: b.chiffres, phrase_generale: b.phrase_generale, maj_resume: b.maj_resume };
+    if (b.abandonne_le || b.abandon_explication) { champs.abandonne_le = b.abandonne_le; champs.abandon_explication = b.abandon_explication; }
     let revision = '';
     if (existante) {
       const actuel = ficheChamps.lire(existante.texte), anciennes = actuel.ok ? (ficheChamps.champs(actuel).revisions || []) : [];
@@ -322,6 +323,14 @@ function evaluer(rec, ctx) {
   if (ch.corps !== undefined) {
     if (ch.corps.trim() === avantCorps.trim()) { delete ch.corps; } else { sortie.corps = { avant: paragraphes(avantCorps), apres: paragraphes(ch.corps) }; }
   }
+  // Aide arrêtée (consigne 908) : la fiche est gardée et marquée « Abandonné » ; la date et l'explication vont ensemble.
+  if (String(c.abandonne_le || '').trim() || String(c.abandon_explication || '').trim()) {
+    [['statut', 'abandonne'], ['abandonne_le', String(c.abandonne_le || '').trim()], ['abandon_explication', String(c.abandon_explication || '').trim()]].forEach(function (x) {
+      if (!x[1] || actuels[x[0]] === x[1]) { return; }
+      ch[x[0]] = x[1];
+      sortie.champsChanges.push({ cle: x[0], libelle: LIBELLES[x[0]], avant: x[0] === 'statut' ? 'En cours' : String(actuels[x[0]] || ''), apres: x[0] === 'statut' ? 'Abandonnée (la fiche reste visible)' : x[1] });
+    });
+  }
   sortie.exigeRevision = ch.titre !== undefined || ch.corps !== undefined || ch.sources !== undefined;
   {
     const corpsFinal = ch.corps !== undefined ? ch.corps : avantCorps, phraseFinale = ch.phrase_generale !== undefined ? ch.phrase_generale : String(actuels.phrase_generale || '').trim();
@@ -477,6 +486,7 @@ function construirePrompt(rec, ctx, socle) {
     .concat(['lexique:']).concat((c.lexique || []).map(function (x) { return '  - ' + x.terme + ' = ' + x.definition; }))
     .concat(['ce_qui_change_souvent:']).concat((c.ce_qui_change_souvent || []).map(function (s) { return '  - ' + s; }))
     .concat((c.chiffres || []).length ? ['chiffres:'].concat(c.chiffres.map(function (s) { return '  - ' + s; })) : [])   // les chiffres que le Lexique reprend (consigne 682)
+    .concat(c.abandonne_le ? ['abandonne_le: ' + c.abandonne_le, 'abandon_explication: ' + (c.abandon_explication || '')] : [])
     .concat(['phrase_generale: ' + (c.phrase_generale || '')]).concat(rec.genre === 'maj' ? ['maj_resume: ' + (c.maj_resume || '')] : []).concat(['texte:', c.texte || '', '[/FICHE]']).join('\n');
   const adr = (c.sources || []).map(function (s) { const a = cx.adresseDe ? cx.adresseDe(s) : ''; return '- ' + s + (a ? ' : ' + a : ''); }).join('\n') || '(aucune source indiquée)';
   const quoi = rec.genre === 'nouv' ? 'une NOUVELLE fiche' : (rec.genre === 'ret' ? 'le RETRAIT d\'une fiche' : 'une MISE À JOUR de fiche');

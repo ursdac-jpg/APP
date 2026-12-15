@@ -9813,6 +9813,7 @@ var INFOS_CARTE_ACCUEIL = {
   informe: {
     intro: 'Un aperçu de ce qui bouge dans l’emploi et la formation, sans le stress d’un fil d’actualités.',
     items: [
+      ['Les aides', 'bi-life-preserver', 'Argent, logement, santé, famille, permis... Cherchez avec vos mots : pour qui, combien, où s’adresser.'],
       ['Comprendre le cadre', 'bi-newspaper', 'Organisé par rayon (emploi, logement, mobilité, droits...), avec une recherche à affiner si vous ne savez pas par où commencer.'],
       ['Comprendre les chiffres', 'bi-bar-chart', 'Le chômage, l’emploi, les métiers qui recrutent près de chez vous : des chiffres officiels, expliqués simplement, datés.']
     ]
@@ -10023,6 +10024,8 @@ function ouvrirCarteAccueil(id) {
         'Mes documents se tiennent-ils ? Votre CV, votre lettre et votre entretien racontent la même histoire.')
     ] },
     informe: { titre: '<i class="bi bi-newspaper titre-icone-accent"></i> Se tenir informé', tuiles: [
+      tuile('btnCarteAccueilAides', 'bi-life-preserver', 'Les aides',
+        'Toutes les aides au même endroit : cherchez avec vos mots, ou par situation. Pour qui, combien, où s’adresser.'),
       tuile('btnCarteAccueilActualites', 'bi-newspaper', 'Comprendre le cadre',
         'Des fiches courtes et des liens officiels sur l’emploi, la formation et les dispositifs, à consulter quand vous en avez besoin.'),
       tuile('btnCarteAccueilChiffres', 'bi-bar-chart', 'Comprendre les chiffres',
@@ -10066,6 +10069,9 @@ function ouvrirCarteAccueil(id) {
   if (overlay) { overlay.dataset.carteAccueil = id; brancherInfoCarteAccueil(overlay); }   // l'aide (ampoule) reconnaît ainsi la carte ouverte (consigne 717)
 
   if (id === 'informe') {
+    brancher('btnCarteAccueilAides', function () {
+      track('les_aides'); fermerFenetreERIP(); naviguerVers('les-aides');
+    });
     brancher('btnCarteAccueilActualites', function () {
       track('se_tenir_informe'); fermerFenetreERIP(); naviguerVers('se-tenir-informe-intro');
     });

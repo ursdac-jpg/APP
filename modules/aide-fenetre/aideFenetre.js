@@ -37,6 +37,7 @@ var AF_OUTIL_PAR_PAGE = {
   'ats-intro': ['analyse', 'Les mots de votre CV (ATS)'],
   'ats': ['analyse', 'Les mots de votre CV (ATS)'],
   'coherence-transversale': ['analyse', 'Cohérence de mon dossier'],
+  'les-aides': ['informe', 'Les aides'],
   'comprendre-le-cadre': ['informe', 'Comprendre le cadre'],
   'se-tenir-informe-intro': ['informe', 'Comprendre le cadre'],
   'comprendre-les-chiffres-intro': ['informe', 'Comprendre les chiffres'],
@@ -119,6 +120,7 @@ var AF_MODULES_SUIVIS = [
 
 // Pour chaque outil d'une carte de l'accueil (titre lu dans itemsInfoCarteAccueil) : la page qui présente ce module. Elle donne son film, sa phrase et ses passages dans la vue « module » de l'aide (consigne 717).
 var AF_ROUTE_PAR_OUTIL = {
+  'Les aides': 'les-aides',
   'Créer un nouveau CV': 'creer-cv',
   'Reprendre mon CV': 'reprendre-cv',
   'Candidature express': 'cv-mon-assistant-intro',

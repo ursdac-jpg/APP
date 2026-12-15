@@ -7,7 +7,7 @@
 1. **Vérifier les adresses** de `../../liens-verifies.txt` pour les sources de `armees.collecte.md`.
 2. **Fiches à rédiger plus tard** : voir `docs/PLAN_DE_REPRISE_DOSSIER_CLOUD_2026-11-03.md`, section 2.1 (une page officielle lue avant chaque fiche).
 
-## Les 7 fiches
+## Les 8 fiches
 
 | id | titre |
 |---|---|
@@ -18,6 +18,7 @@
 | `armees-legion-etrangere` | S'engager dans la Légion étrangère : conditions, contrat et sélection (ajoutée le 2026-11-03) |
 | `armees-pompier-volontaire` | Devenir sapeur-pompier volontaire : conditions, engagement et candidature (exemple de la Haute-Vienne) (ajoutée le 2026-11-03) |
 | `armees-solde-et-vie-quotidienne` | Militaire du rang : la solde, le logement et la vie quotidienne (ajoutée le 2026-11-03) |
+| `armees-aide-anciens-militaires-et-familles` | Ancien militaire, conjoint ou veuf d’un ancien combattant : les aides de l’ONaCVG et de Défense mobilité |
 
 ## Section « à qui s'adresser »
 

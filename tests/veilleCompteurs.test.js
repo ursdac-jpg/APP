@@ -43,6 +43,25 @@ test('compteurs : revérifier sans rien changer n\'annonce pas une nouveauté', 
   assert.ok(C.redaterFichier(source, '2027-03-01', 'medecins-regions-france.md').indexOf('donnees_du') === -1);
 });
 
+test('compteurs : « Qui fait quoi » repart si le site répond et si l\'activité est ouverte', function () {
+  const bon = { date: '2027-03-02 10:00', verdict: 'complet', motif: '' }, muet = { date: '2027-03-02 10:00', verdict: 'main', motif: 'sans-reponse' };
+  const R = C.raisonDeNePasRedater, site = { site: 'https://exemple.fr/' };
+  assert.strictEqual(R('employeurs', site, bon, '', '2027-03-01'), '');
+  assert.strictEqual(R('employeurs', site, bon, 'ouvert', '2027-03-01'), '');
+  assert.ok(R('employeurs', site, bon, 'ferme', '2027-03-01'));
+  assert.ok(R('employeurs', site, muet, 'ouvert', '2027-03-01'));
+  assert.strictEqual(R('employeurs', { site: '' }, { date: '2027-03-02 10:00', verdict: 'complet', repertoire: { etat: 'ouvert' } }, '', '2027-03-01'), '');
+  assert.ok(R('lieux', { site: '' }, muet, '', '2027-03-01'));
+  assert.ok(R('offres', {}, muet, '', '2027-03-01'));
+  assert.ok(R('lieux', site, bon, '', '2027-03-03'), 'un test d\'avant la tournée ne vaut pas');
+});
+
+test('compteurs : seule la date déjà écrite change dans un registre', function () {
+  const r = '# x | y\r\na | asso | A | d | c | z | t | https://a.fr/ | 24 | r | s | 2026-10-17 | m@a.fr\r\nb | asso | B | d | c | z | t | | 24 | r | s |\r\n';
+  const s = C.redaterRegistre(r, 'lieux', ['a', 'b'], '2027-03-02');
+  assert.strictEqual(s, r.replace('2026-10-17', '2027-03-02'));
+});
+
 test('compteurs : un identifiant sans date est refusé', function () {
   assert.strictEqual(C.deposer(projet(), '', { lexique: ['inconnu'] }).ok, false);
 });

@@ -9,11 +9,11 @@
 'use strict';
 
 // Clés dont la valeur s'écrit entre guillemets, clés en liste (une ligne « - » par élément, éléments entre guillemets ou non).
-const CLES_TEXTE_GUILLEMETS = ['titre', 'pour_qui', 'periode', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'retire_raison'];
-const CLES_TEXTE_BRUT = ['id', 'rayon', 'territoire', 'statut', 'verifie_le', 'chiffres_verifie_le', 'collecte', 'type', 'publie_le', 'retire_le', 'remplace_par', 'frein'];
+const CLES_TEXTE_GUILLEMETS = ['titre', 'pour_qui', 'periode', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'retire_raison', 'abandon_explication'];
+const CLES_TEXTE_BRUT = ['id', 'rayon', 'territoire', 'statut', 'verifie_le', 'chiffres_verifie_le', 'collecte', 'type', 'publie_le', 'retire_le', 'abandonne_le', 'remplace_par', 'frein'];
 const CLES_LISTES = { sources: false, structures: false, voir_aussi_lexique: false, ce_qui_change_souvent: true, chiffres: true, revisions: true, delai: false };
 // Clés qu'une personne peut modifier depuis l'outil (id, rayon, collecte restent verrouillés).
-const CLES_MODIFIABLES = ['titre', 'pour_qui', 'tags', 'territoire', 'statut', 'frein', 'verifie_le', 'lexique', 'voir_aussi_lexique', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'sources', 'structures', 'ce_qui_change_souvent', 'chiffres', 'chiffres_verifie_le', 'revisions', 'retire_le', 'retire_raison', 'remplace_par'];
+const CLES_MODIFIABLES = ['titre', 'pour_qui', 'tags', 'territoire', 'statut', 'frein', 'verifie_le', 'lexique', 'voir_aussi_lexique', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'sources', 'structures', 'ce_qui_change_souvent', 'chiffres', 'chiffres_verifie_le', 'revisions', 'retire_le', 'retire_raison', 'remplace_par', 'abandonne_le', 'abandon_explication'];
 const CLES_VERROUILLEES = ['id', 'rayon', 'collecte'];
 
 function echapGuillemets(v) { return String(v).replace(/"/g, '\\"'); }
@@ -255,7 +255,7 @@ function appliquerModification(texte, demande, contexte) {
     if (/à vérifier/i.test(p)) { return { ok: false, erreur: 'Le « Ce qui change » contient « à vérifier » : une information incertaine ne se publie pas.' }; }
   }
   if (ch.frein !== undefined && ch.frein !== 'true' && ch.frein !== 'false') { return { ok: false, erreur: 'Le champ « frein » vaut true ou false.' }; }
-  if (ch.statut !== undefined && ch.statut !== 'actif' && ch.statut !== 'retire') { return { ok: false, erreur: 'État de la fiche inconnu : « ' + ch.statut + ' ».' }; }
+  if (ch.statut !== undefined && ['actif', 'retire', 'abandonne'].indexOf(ch.statut) === -1) { return { ok: false, erreur: 'État de la fiche inconnu : « ' + ch.statut + ' ».' }; }
   if (ch.tags !== undefined && (!Array.isArray(ch.tags) || ch.tags.some(function (t) { return !String(t).trim() || String(t).indexOf(',') !== -1; }))) { return { ok: false, erreur: 'Les mots de recherche sont des mots non vides, sans virgule à l\'intérieur.' }; }
   if (ch.lexique !== undefined && (!Array.isArray(ch.lexique) || ch.lexique.some(function (x) { return !x || !String(x.terme || '').trim() || !String(x.definition || '').trim(); }))) { return { ok: false, erreur: 'Un mot du Lexique a son mot ou sa définition vide.' }; }
   if (ch.ce_qui_change_souvent !== undefined && (!Array.isArray(ch.ce_qui_change_souvent) || ch.ce_qui_change_souvent.some(function (t) { return !String(t).trim(); }))) { return { ok: false, erreur: 'Une ligne de « Ce qui change souvent » est vide.' }; }
@@ -271,6 +271,17 @@ function appliquerModification(texte, demande, contexte) {
     if (inconnus.length) { return { ok: false, erreur: 'Fiche du Lexique introuvable : ' + inconnus.join(', ') + '.' }; }
   }
 
+  // Aide ou dispositif arrêté (consignes 873 à 875 et 908) : la fiche reste, marquée « Abandonné », avec la date de l'arrêt et une explication.
+  if ((ch.statut !== undefined ? ch.statut : actuels.statut) === 'abandonne') {
+    const depuis = String(ch.abandonne_le !== undefined ? ch.abandonne_le : (actuels.abandonne_le || '')).trim();
+    const pourquoi = String(ch.abandon_explication !== undefined ? ch.abandon_explication : (actuels.abandon_explication || '')).trim();
+    if (!RE_DATE.test(depuis)) { return { ok: false, erreur: 'Pour dire une aide arrêtée, donnez la date de l\'arrêt (« abandonne_le », écrite AAAA-MM-JJ).' }; }
+    if (!pourquoi) { return { ok: false, erreur: 'Pour dire une aide arrêtée, expliquez en quelques mots ce qu\'elle était et ce qui la remplace (« abandon_explication »).' }; }
+    if (/[<>&]/.test(pourquoi)) { return { ok: false, erreur: 'L\'explication de l\'arrêt ne peut pas contenir « < », « > » ni « & ».' }; }
+  } else if (ch.abandonne_le !== undefined || ch.abandon_explication !== undefined) {
+    if (ch.statut !== 'actif') { return { ok: false, erreur: 'La date et l\'explication de l\'arrêt n\'ont de sens que pour une aide arrêtée.' }; }
+  }
+
   // 3. Retrait et réactivation (le texte de la fiche est gardé dans les deux cas).
   const supprimer = (retirerChiffres ? ['voir_aussi_chiffres'] : []).concat(retirerPhrase ? ['phrase_generale'] : []).concat(retirerMaj ? ['maj_resume'] : []);
   const etaitRetiree = actuels.statut === 'retire';
@@ -284,6 +295,9 @@ function appliquerModification(texte, demande, contexte) {
     action = 'retirée';
   } else if (ch.statut === 'actif' && etaitRetiree) {
     ['retire_le', 'retire_raison', 'remplace_par'].forEach(function (k) { if (actuels[k] !== undefined) { supprimer.push(k); } });
+    action = 'réactivée';
+  } else if (ch.statut === 'actif' && actuels.statut === 'abandonne') {
+    ['abandonne_le', 'abandon_explication'].forEach(function (k) { if (actuels[k] !== undefined) { delete ch[k]; supprimer.push(k); } });
     action = 'réactivée';
   } else if (!etaitRetiree && (ch.retire_raison !== undefined || ch.remplace_par !== undefined)) {
     return { ok: false, erreur: 'La raison du retrait et la fiche de remplacement n\'ont de sens que pour une fiche retirée.' };

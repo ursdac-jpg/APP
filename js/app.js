@@ -4037,6 +4037,8 @@ var routes = {
   // (data/metiers.js), 'comprendre-le-cadre' = le module lui-meme, page
   // routee, pure consultation (aucun etat a reprendre entre 2 visites).
   'comprendre-le-cadre': pageComprendreLeCadre,
+  // Page « Les aides » (bouton de la tuile « Se tenir informé ») : les fiches d’aide de « Comprendre le cadre » réunies, avec recherche et situations.
+  'les-aides': typeof pageLesAides === 'function' ? pageLesAides : function () { naviguerVers('cv'); },
   // Module "Comprendre les chiffres" (2e sous-carte de "Se tenir informe",
   // decision Denis 2026-09-06). 'comprendre-les-chiffres-intro' = presentation
   // (data/metiers.js), 'comprendre-les-chiffres' = le module lui-meme
@@ -5446,7 +5448,7 @@ function pageChoixCV() {
         ((typeof mtOuvert === 'function' && mtOuvert())
           ? 'Les règles, les aides et les chiffres de l’emploi et de la formation près de chez vous, et à qui vous adresser : expliqués simplement, à consulter quand vous en avez besoin.'
           : 'Les règles, les aides et les chiffres de l’emploi et de la formation près de chez vous, expliqués simplement et à consulter quand vous en avez besoin.'),
-        ['Comprendre le cadre', 'Comprendre les chiffres'].concat((typeof mtOuvert === 'function' && mtOuvert()) ? ['Qui fait quoi'] : [])) +
+        ['Les aides', 'Comprendre le cadre', 'Comprendre les chiffres'].concat((typeof mtOuvert === 'function' && mtOuvert()) ? ['Qui fait quoi'] : [])) +
       htmlCarteAccueil('orientation', 'bi-signpost-split', 'Vous hésitez encore ?',
         ((typeof cmvOuvert === 'function' && cmvOuvert())
           ? 'Vous n’êtes pas sûr de la direction à prendre ? Découvrez des métiers, voyez ce qui vous attire, et comparez vos pistes, à votre rythme.'
@@ -44390,6 +44392,16 @@ var AIDE_PAGES = {
       texte: 'La barre en haut suit les six étapes : Mes pistes, Collecter, Fiches, Comparer, Aller plus loin, Ce que je retiens. L’étape en cours est mise en avant.' },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
       texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ. Vos saisies ne sont pas perdues.' }
+  ],
+  'les-aides': [
+    { selecteur: '#lesAidesRecherche', icone: '<i class="bi bi-search"></i>', titre: 'Chercher avec vos mots',
+      texte: 'Écrivez ce qui vous préoccupe : « loyer », « essence », « fin de chômage ». La liste se met à jour pendant que vous tapez.' },
+    { selecteur: '#lesAidesSituations', icone: '<i class="bi bi-signpost-split"></i>', titre: 'Votre situation',
+      texte: 'Touchez une situation pour voir les aides qui s’y rapportent. Touchez-la à nouveau pour l’enlever.' },
+    { selecteur: '#lesAidesDepartement', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Aides locales',
+      texte: 'Choisissez la Dordogne ou la Haute-Vienne pour ne voir que les aides locales de ce département. Les aides nationales restent affichées.' },
+    { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
+      texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ.' }
   ],
   'se-tenir-informe-intro': [
     { selecteur: 'h1', icone: '<i class="bi bi-newspaper"></i>', titre: 'Se tenir informé',

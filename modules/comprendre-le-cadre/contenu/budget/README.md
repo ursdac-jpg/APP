@@ -25,7 +25,7 @@
    - microcrédit : **8 000 €** max, **6 mois à 7 ans** ;
    - droit au compte : délais 1 jour ouvré / 3 jours ouvrés.
 
-## Les 17 fiches
+## Les 37 fiches
 
 | id | titre |
 |---|---|
@@ -46,6 +46,26 @@
 | `budget-credit-a-la-consommation-ce-qui-change-20-novembre-2026` | Crédit à la consommation : ce qui change à partir du 20 novembre 2026 |
 | `budget-dates-de-versement-caf` | Quand la Caf verse-t-elle les prestations ? Le jour de paiement et comment le vérifier |
 | `budget-aide-de-fin-de-droits` | L'aide de fin de droits |
+| `budget-aide-rsa` | Le RSA |
+| `budget-aide-prime-activite` | La prime d'activité |
+| `budget-aide-allocation-chomage` | L'allocation chômage (ARE) |
+| `budget-aide-capital-deces` | Le capital décès |
+| `budget-aide-allocations-familiales` | Les allocations familiales |
+| `budget-aide-prime-de-naissance` | La prime à la naissance |
+| `budget-aide-rentree-scolaire` | L’allocation de rentrée scolaire (ARS) |
+| `budget-aide-factures-eau-telephone` | L’eau et le téléphone quand la facture ne passe plus |
+| `budget-aide-impots-delai-remise` | Les impôts quand vous ne pouvez pas payer |
+| `budget-aide-trop-percu` | On vous réclame une somme versée en trop |
+| `budget-aide-bourses-college-lycee` | Les bourses de collège et de lycée |
+| `budget-aide-ccas` | Le CCAS de votre mairie |
+| `budget-aide-passeau-haute-vienne` | Haute-Vienne : Pass’eau, une aide pour la facture d’eau |
+| `budget-aide-insertion-dordogne` | Dordogne : les coups de pouce pour les personnes au RSA |
+| `budget-aide-cantine` | La cantine de vos enfants : les aides possibles |
+| `budget-aide-vacances-enfants` | Vacances des enfants et de la famille : les aides de la Caf et de la MSA |
+| `budget-aide-a-domicile-familles` | Une aide à la maison quand la famille traverse un moment difficile |
+| `budget-aide-msa-familles` | Vous relevez de la MSA : les aides pour la famille et les coups durs |
+| `budget-aide-allocation-deces-france-travail` | Décès d’un proche qui touchait le chômage : l’allocation décès de France Travail |
+| `budget-aide-allocation-base-paje` | L’allocation de base de la Paje : une somme chaque mois après une naissance |
 
 ## Section « à qui s'adresser »
 

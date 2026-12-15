@@ -141,10 +141,11 @@ const METIERS = [
   [/^7[1-5]/, 'architecte|geometre|bureau-d-etude|laboratoire|veterinaire|publicite|communication'], [/^77/, 'location'], [/^79/, 'voyage|tourisme'],
   [/^8[012]/, 'securite|nettoyage|paysag|jardinier|entretien|gardiennage'], [/^85/, 'ecole|formation|auto-ecole'],
   [/^86/, 'clinique|laboratoire|ambulan|hopital|radiolog|centre-de-sante|centre-medical'], [/^8[78]/, 'retraite|ehpad|residence|domicile|creche|association|foyer|handicap'],
-  [/^9[0-3]/, 'musee|parc-|loisir|golf|cinema|spectacle|casino'], [/^9[456]/, 'association|blanchisser|pressing|funebre|thermal']
+  [/^9[0-3]/, 'musee|parc-|loisir|golf|cinema|spectacle|casino'], [/^9[456]/, 'association|blanchisser|pressing|funebre|thermal|coiff|beaut|estheti|barbier']
 ];
 // Les pages bottin.fr des seules communes et métiers utiles. Déjà lues : gardées (bottin.json).
-async function bottin(restes) {
+// tout : lire toutes les pages de métiers des communes (pour les fiches sans numéro, où le métier déclaré ne suffit pas à deviner la rubrique).
+async function bottin(restes, tout) {
   const d = lireJson('bottin.json', { villes: {}, pages: {} });
   const page = async u => { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(15000) }); if (r.status === 429 || r.status === 503) { await attendre(8000); return null; } return r.ok ? await r.text() : ''; } catch (e) { return null; } };
   const communes = {};
@@ -162,9 +163,9 @@ async function bottin(restes) {
   }
   const aFaire = [];
   for (const code of Object.keys(communes)) {
-    if (!d.villes[code] || !communes[code].metiers.size) continue;
+    if (!d.villes[code] || (!tout && !communes[code].metiers.size)) continue;
     const re = new RegExp([...communes[code].metiers].join('|'));
-    aFaire.push(...d.villes[code].filter(u => re.test(u.split('/annuaire/')[1]) && d.pages[u] === undefined));
+    aFaire.push(...d.villes[code].filter(u => (tout || re.test(u.split('/annuaire/')[1])) && d.pages[u] === undefined));
   }
   console.log('pages bottin.fr à lire :', aFaire.length);
   for (let i = 0; i < aFaire.length; i += 3) {
@@ -186,7 +187,8 @@ async function bottin(restes) {
     const c = (parCommune[e.insee] || []).filter(x => N(x.ville).replace(/ cedex.*/, '') === N(e.commune) && e.noms.some(a => memeNom(a, forts(x.nom))));
     const memeRue = c.filter(x => rue(x.rue).some(w => rue(e.adresse).includes(w)));
     const nums = [...new Set((memeRue.length ? memeRue : c).map(x => telephone(x.tel)).filter(Boolean))];
-    if (nums.length === 1) e.sources['bottin.fr'] = nums[0];
+    const no = t => (String(t || '').match(/^\D{0,3}(\d+)/) || [])[1];
+    if (nums.length === 1) { e.sources['bottin.fr'] = nums[0]; e.memeAdresse = memeRue.some(x => !no(x.rue) || !no(e.adresse) || no(x.rue) === no(e.adresse)); }
   }
 }
 
@@ -204,7 +206,7 @@ function carte(restes) {
     const p = { lat: +e.lat, lon: +e.lon };
     const c = points.filter(o => e.noms.some(a => o.noms.some(b => memeNom(a, b))) && (distance(p, o) < 250 || (o.ville === N(e.commune) && e.noms.some(a => o.noms.some(b => cles(a).length && a.join(' ') === b.join(' '))))));
     const nums = [...new Set(c.map(o => o.tel))];
-    if (nums.length === 1) { e.sources.OpenStreetMap = nums[0]; e.site = c[0].site; }
+    if (nums.length === 1) { e.sources.OpenStreetMap = nums[0]; e.site = c[0].site; e.pres = c.some(o => distance(p, o) < 250); }
   }
 }
 
@@ -370,7 +372,7 @@ function deposer(ecrire) {
   console.log('déposées :', pretes.length, '; au sas :', cartes.length, '. Enregistrez outils/sas/prevalidees.txt (git commit).');
 }
 
-module.exports = { numeroDansTexte, memeNom, forts, telephone, secteur, recouper, ligneDeSas, manquants };
+module.exports = { numeroDansTexte, memeNom, forts, telephone, secteur, recouper, ligneDeSas, manquants, bottin, carte, fichiersOfficiels };
 
 if (require.main === module) {
   const [quoi, ...args] = process.argv.slice(2);

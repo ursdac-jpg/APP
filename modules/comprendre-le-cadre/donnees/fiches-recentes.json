@@ -1,8 +1,344 @@
 [
  {
+  "id": "armees-aide-anciens-militaires-et-familles",
+  "rayon": "armees",
+  "titre": "Ancien militaire, conjoint ou veuf d’un ancien combattant : les aides de l’ONaCVG et de Défense mobilité",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-a-domicile-familles",
+  "rayon": "budget",
+  "titre": "Une aide à la maison quand la famille traverse un moment difficile",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-allocation-base-paje",
+  "rayon": "budget",
+  "titre": "L’allocation de base de la Paje : une somme chaque mois après une naissance",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-allocation-deces-france-travail",
+  "rayon": "budget",
+  "titre": "Décès d’un proche qui touchait le chômage : l’allocation décès de France Travail",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-cantine",
+  "rayon": "budget",
+  "titre": "La cantine de vos enfants : les aides possibles",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-msa-familles",
+  "rayon": "budget",
+  "titre": "Vous relevez de la MSA : les aides pour la famille et les coups durs",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-vacances-enfants",
+  "rayon": "budget",
+  "titre": "Vacances des enfants et de la famille : les aides de la Caf et de la MSA",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "creer-aide-allocation-independants",
+  "rayon": "creer",
+  "titre": "Votre activité indépendante s’arrête : l’allocation des travailleurs indépendants",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "emploi-aide-conges-evenements-familiaux",
+  "rayon": "emploi",
+  "titre": "Mariage, naissance, décès : les jours de congé auxquels vous avez droit",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "emploi-aide-conges-non-payes",
+  "rayon": "emploi",
+  "titre": "Nouvel emploi et entreprise fermée pour les vacances : l’aide de France Travail",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "emploi-aide-reprendre-un-travail-avec-le-chomage",
+  "rayon": "emploi",
+  "titre": "Reprendre un travail et garder une partie de son allocation chômage",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "emploi-aide-reprise-apres-csp",
+  "rayon": "emploi",
+  "titre": "En CSP et vous reprenez un emploi : la prime ou le complément de salaire",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "former-aide-fonds-social-formation",
+  "rayon": "former",
+  "titre": "Fonds social formation de la Région : suspendu pour le moment",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "garde-aide-conge-maternite",
+  "rayon": "garde",
+  "titre": "Le congé de maternité : sa durée et l’argent versé",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "garde-aide-conge-parental-prepare",
+  "rayon": "garde",
+  "titre": "S’arrêter ou travailler moins pour son enfant : le congé parental et la PreParE",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "garde-aide-conge-paternite",
+  "rayon": "garde",
+  "titre": "Le congé de paternité et d’accueil de l’enfant",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "garde-aide-enfant-gravement-malade",
+  "rayon": "garde",
+  "titre": "Votre enfant est gravement malade ou handicapé : le congé et l’allocation de présence parentale",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "garde-aide-france-travail",
+  "rayon": "garde",
+  "titre": "L’aide à la garde d’enfants de France Travail (AGE) pour reprendre un emploi ou une formation",
+  "date": "2026-12-15",
+  "ajoutee": ""
+ },
+ {
+  "id": "handicap-aide-accompagner-fin-de-vie",
+  "rayon": "handicap",
+  "titre": "Accompagner un proche en fin de vie : le congé de solidarité familiale",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "handicap-aide-carte-mobilite-inclusion",
+  "rayon": "handicap",
+  "titre": "La carte mobilité inclusion : stationnement, priorité, invalidité",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "handicap-aide-don-de-jours",
+  "rayon": "handicap",
+  "titre": "Aider un proche ou soigner un enfant : recevoir des jours de repos de ses collègues",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "handicap-aide-fiphfp",
+  "rayon": "handicap",
+  "titre": "Agents publics en situation de handicap : les aides du FIPHFP",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "handicap-aide-reprendre-apres-un-arret",
+  "rayon": "handicap",
+  "titre": "Reprendre après un long arrêt : mi-temps thérapeutique, essai, rééducation en entreprise",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "handicap-aide-retraite-des-aidants",
+  "rayon": "handicap",
+  "titre": "Aidant d’un proche : des trimestres de retraite peuvent être pris en charge",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "jeunes-aide-allocation-ponctuelle",
+  "rayon": "jeunes",
+  "titre": "Moins de 26 ans : l’allocation ponctuelle quand l’argent manque",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "juridique-aide-escroquerie",
+  "rayon": "juridique",
+  "titre": "Victime d’une arnaque",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "logement-proprietaire-sans-moyens-travaux",
+  "rayon": "logement",
+  "titre": "J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser",
+  "date": "2026-12-15",
+  "ajoutee": ""
+ },
+ {
+  "id": "mobilite-aide-mobilite-france-travail",
+  "rayon": "mobilite",
+  "titre": "L’aide à la mobilité de France Travail : frais de déplacement, repas, hébergement",
+  "date": "2026-12-15",
+  "ajoutee": ""
+ },
+ {
+  "id": "mobilite-aide-tarifs-solidaires",
+  "rayon": "mobilite",
+  "titre": "Train, car et bus : payer moins cher quand les revenus sont petits",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "sante-aide-accident-du-travail",
+  "rayon": "sante",
+  "titre": "Accident du travail, de trajet ou maladie professionnelle : vos droits",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "sante-aide-sequelles-accident-du-travail",
+  "rayon": "sante",
+  "titre": "Séquelles après un accident du travail : le capital ou la rente",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "seniors-aide-retraite-anticipee-handicap-travail",
+  "rayon": "seniors",
+  "titre": "Partir plus tôt à la retraite : handicap, séquelles du travail, inaptitude",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "seniors-aspa-minimum-vieillesse",
+  "rayon": "seniors",
+  "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible",
+  "date": "2026-12-15",
+  "ajoutee": ""
+ },
+ {
+  "id": "seniors-dates-de-versement-retraite",
+  "rayon": "seniors",
+  "titre": "Quand ma retraite est-elle versée en 2027 ?",
+  "date": "2026-12-15",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-allocation-chomage",
+  "rayon": "budget",
+  "titre": "L'allocation chômage (ARE)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-allocations-familiales",
+  "rayon": "budget",
+  "titre": "Les allocations familiales",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-bourses-college-lycee",
+  "rayon": "budget",
+  "titre": "Les bourses de collège et de lycée",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-capital-deces",
+  "rayon": "budget",
+  "titre": "Le capital décès",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-ccas",
+  "rayon": "budget",
+  "titre": "Le CCAS de votre mairie",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "budget-aide-de-fin-de-droits",
   "rayon": "budget",
   "titre": "L'aide de fin de droits",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-factures-eau-telephone",
+  "rayon": "budget",
+  "titre": "L’eau et le téléphone quand la facture ne passe plus",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-impots-delai-remise",
+  "rayon": "budget",
+  "titre": "Les impôts quand vous ne pouvez pas payer",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-insertion-dordogne",
+  "rayon": "budget",
+  "titre": "Dordogne : les coups de pouce pour les personnes au RSA",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-passeau-haute-vienne",
+  "rayon": "budget",
+  "titre": "Haute-Vienne : Pass’eau, une aide pour la facture d’eau",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-prime-activite",
+  "rayon": "budget",
+  "titre": "La prime d'activité",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-prime-de-naissance",
+  "rayon": "budget",
+  "titre": "La prime à la naissance",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-rentree-scolaire",
+  "rayon": "budget",
+  "titre": "L’allocation de rentrée scolaire (ARS)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-rsa",
+  "rayon": "budget",
+  "titre": "Le RSA",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "budget-aide-trop-percu",
+  "rayon": "budget",
+  "titre": "On vous réclame une somme versée en trop",
   "date": "2026-12-14",
   "ajoutee": "2026-12-14"
  },
@@ -14,6 +350,34 @@
   "ajoutee": "2026-11-27"
  },
  {
+  "id": "emploi-aide-interimaires-fastt",
+  "rayon": "emploi",
+  "titre": "Les aides pour les intérimaires (FASTT)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "handicap-aide-aeeh",
+  "rayon": "handicap",
+  "titre": "L’allocation d’éducation de l’enfant handicapé (AEEH)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "handicap-aide-asi",
+  "rayon": "handicap",
+  "titre": "L’allocation supplémentaire d’invalidité (ASI)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "handicap-aide-pch",
+  "rayon": "handicap",
+  "titre": "La prestation de compensation du handicap (PCH)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "handicap-fin-du-cumul-ass-aah-au-31-decembre-2026",
   "rayon": "handicap",
   "titre": "Je touche l'ASS et l'AAH en même temps : que se passe-t-il au 31 décembre 2026 ?",
@@ -21,9 +385,135 @@
   "ajoutee": ""
  },
  {
+  "id": "jeunes-aide-faj-haute-vienne",
+  "rayon": "jeunes",
+  "titre": "Haute-Vienne : le fonds d’aide aux jeunes",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "juridique-aide-aux-victimes",
+  "rayon": "juridique",
+  "titre": "Victime : à qui parler",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "juridique-aide-litige-consommation",
+  "rayon": "juridique",
+  "titre": "Un problème avec un vendeur ou un opérateur",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "juridique-aide-violences-conjugales",
+  "rayon": "juridique",
+  "titre": "L’aide d’urgence en cas de violences conjugales",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "logement-aide-domiciliation",
+  "rayon": "logement",
+  "titre": "Avoir une adresse quand on n’a pas de domicile stable",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "logement-aide-fsl-dordogne",
+  "rayon": "logement",
+  "titre": "Dordogne : le fonds de solidarité pour le logement",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "logement-aide-fsl-haute-vienne",
+  "rayon": "logement",
+  "titre": "Haute-Vienne : le fonds de solidarité pour le logement",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "logement-aide-mobili-jeune",
+  "rayon": "logement",
+  "titre": "Mobili-Jeune : une aide au loyer en alternance",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "logement-aide-prime-demenagement",
+  "rayon": "logement",
+  "titre": "La prime de déménagement",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "mobilite-aide-permis-haute-vienne",
+  "rayon": "mobilite",
+  "titre": "Haute-Vienne : l’aide au permis de conduire",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "mobilite-aide-permis-region",
+  "rayon": "mobilite",
+  "titre": "Le permis B avec l’aide de la Région",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "sante-activite-physique-sur-ordonnance",
   "rayon": "sante",
   "titre": "Le sport sur ordonnance : bouger avec un suivi quand la santé le demande",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "sante-aide-100-pour-cent-sante",
+  "rayon": "sante",
+  "titre": "Lunettes, dents, audition : le 100 % Santé",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "sante-aide-affection-longue-duree",
+  "rayon": "sante",
+  "titre": "L’affection de longue durée (ALD)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "sante-aide-financiere-cpam",
+  "rayon": "sante",
+  "titre": "L’aide financière de votre caisse d’assurance maladie",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "sante-aide-medicale-etat",
+  "rayon": "sante",
+  "titre": "L’aide médicale de l’État (AME)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "seniors-aide-apa",
+  "rayon": "seniors",
+  "titre": "L’allocation personnalisée d’autonomie (APA)",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "seniors-aide-caisses-de-retraite",
+  "rayon": "seniors",
+  "titre": "Les aides des caisses de retraite à domicile",
+  "date": "2026-12-14",
+  "ajoutee": "2026-12-14"
+ },
+ {
+  "id": "seniors-aide-pension-de-reversion",
+  "rayon": "seniors",
+  "titre": "La pension de réversion",
   "date": "2026-12-14",
   "ajoutee": "2026-12-14"
  },
@@ -318,13 +808,6 @@
   "id": "francais-se-former-pour-le-travail",
   "rayon": "francais",
   "titre": "Se former en français pour le travail, et faire financer la formation",
-  "date": "2026-11-27",
-  "ajoutee": ""
- },
- {
-  "id": "garde-aide-france-travail",
-  "rayon": "garde",
-  "titre": "L'aide à la garde d'enfants de France Travail (AGE) pour reprendre un emploi ou une formation",
   "date": "2026-11-27",
   "ajoutee": ""
  },
@@ -927,13 +1410,6 @@
   "id": "logement-fonds-de-solidarite-logement",
   "rayon": "logement",
   "titre": "Le fonds de solidarité pour le logement : aide à l'entrée et aux impayés",
-  "date": "2026-11-04",
-  "ajoutee": ""
- },
- {
-  "id": "logement-proprietaire-sans-moyens-travaux",
-  "rayon": "logement",
-  "titre": "J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser",
   "date": "2026-11-04",
   "ajoutee": ""
  },

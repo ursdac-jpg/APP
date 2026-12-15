@@ -21,7 +21,7 @@ coopérative d'autre part (décision 13 de la maquette).
      dans la fiche `creer-regime-micro-au-quotidien` (volontairement, faute d'être à jour) : à
      revérifier avant publication.
 
-## Les 6 fiches
+## Les 7 fiches
 
 | id | titre |
 |---|---|
@@ -31,6 +31,7 @@ coopérative d'autre part (décision 13 de la maquette).
 | `creer-se-faire-accompagner` | Se faire accompagner et financer son projet (chambres, BGE, ADIE, Initiative France, France Active) |
 | `creer-premieres-demarches` | Les premières démarches : le guichet unique, l'immatriculation, le SIRET |
 | `creer-regime-micro-au-quotidien` | Le régime micro-entrepreneur au quotidien : chiffre d'affaires, cotisations, plafonds |
+| `creer-aide-allocation-independants` | Votre activité indépendante s’arrête : l’allocation des travailleurs indépendants |
 
 ## Recoupements
 

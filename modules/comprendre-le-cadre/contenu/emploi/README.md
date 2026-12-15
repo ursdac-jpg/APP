@@ -28,7 +28,7 @@ les 4 questions y figurent, plus 2 ajoutées.
    le 31 décembre 2024, non reconduit en 2025 (recoupé sur plusieurs sources) - présenté comme arrêté
    dans les fiches, jamais comme disponible.
 
-## Les 14 fiches
+## Les 19 fiches
 
 | id | titre |
 |---|---|
@@ -47,6 +47,11 @@ les 4 questions y figurent, plus 2 ajoutées.
 | `emploi-arret-maladie` | L'arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise (ajoutée le 2026-10-05, à valider par Denis) |
 | `emploi-territoires-zero-chomeur-longue-duree` | Territoires zéro chômeur de longue durée : un CDI près de chez vous quand la recherche d'emploi dure depuis longtemps |
 | `emploi-franc-arrete` | Abandonné : Emploi franc |
+| `emploi-aide-interimaires-fastt` | Les aides pour les intérimaires (FASTT) |
+| `emploi-aide-conges-non-payes` | Nouvel emploi et entreprise fermée pour les vacances : l’aide de France Travail |
+| `emploi-aide-reprendre-un-travail-avec-le-chomage` | Reprendre un travail et garder une partie de son allocation chômage |
+| `emploi-aide-reprise-apres-csp` | En CSP et vous reprenez un emploi : la prime ou le complément de salaire |
+| `emploi-aide-conges-evenements-familiaux` | Mariage, naissance, décès : les jours de congé auxquels vous avez droit |
 
 ## Section « à qui s'adresser »
 

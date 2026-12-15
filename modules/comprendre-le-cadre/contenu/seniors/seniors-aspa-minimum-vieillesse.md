@@ -1,44 +1,87 @@
 ---
 id: seniors-aspa-minimum-vieillesse
 rayon: seniors
-titre: "L'ASPA : un complément quand la retraite est trop faible"
-pour_qui: "Utile si vous avez 65 ans ou plus (ou un peu moins dans certains cas) et une retraite très faible, ou aucune retraite."
-tags: [ASPA, minimum vieillesse, retraite, faibles ressources, caisse de retraite, personnes âgées]
+titre: "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible"
+pour_qui: "Utile si vous avez 65 ans ou plus (parfois moins) et une retraite très faible, ou aucune retraite."
+tags: [ASPA, minimum vieillesse, retraite solidaire, retraite trop faible, minimum social, caisse de retraite, personnes âgées, faibles ressources, récupération sur succession]
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "ASPA"
-    definition: "Allocation de solidarité aux personnes âgées : prestation mensuelle versée par la caisse de retraite aux retraités qui ont de faibles ressources et vivent en France. On l'appelle aussi minimum vieillesse."
+    definition: "allocation de solidarité aux personnes âgées, qu’on appelle le minimum vieillesse"
+  - terme: "Carsat"
+    definition: "la caisse de retraite du privé"
 voir_aussi_lexique:
   - aspa
   - css
 sources:
   - service-public-aspa
 ce_qui_change_souvent:
-  - "Le plafond de ressources (revalorisé chaque année)"
-  - "Les âges d'ouverture du droit"
+  - "Le plafond de ressources, le montant le plus élevé et les âges."
 chiffres:
   - "Âge (cas général) | dès 65 ans | seuil"
   - "Âge (carrière longue ou handicap) | dès 62 ans | seuil"
-  - "Âge (ancien combattant, déporté, mère de famille ouvrière...) | avant 65 ans, selon l'année de naissance | seuil"
-  - "Séjour en France | plus de 9 mois dans l'année de versement | duree"
+  - "Âge (ancien combattant, déporté, mère de famille ouvrière...) | avant 65 ans, selon l’année de naissance | seuil"
+  - "Séjour en France | plus de 9 mois dans l’année de versement | duree"
   - "Plafond de ressources du couple | 1 620,18 € brut par mois depuis le 1er janvier 2026 | montant"
   - "Revenus pris en compte | 3 mois avant le début du droit, recalculés sur 12 mois si le plafond est dépassé | duree"
+  - "ASPA : montant le plus élevé par mois | 1 043,59 € | montant"
+  - "ASPA : succession à partir de laquelle elle peut être récupérée | 108 586,14 € | seuil"
 revisions:
   - "2026-11-03 : relu sur Service Public : Aspa (vérifiée le 23/06/2026) : plafond de 1 620,18 euros brut par mois pour un couple depuis le 1er janvier 2026 (le plafond d'une personne seule n'est pas repris), âges d'ouverture, séjour de plus de 9 mois, demande à la caisse de retraite ou, sans retraite, à la mairie"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aspa (23/06/2026))"
-phrase_generale: "L'ASPA, souvent appelée minimum vieillesse, est une prestation mensuelle versée par la caisse de retraite aux personnes qui ont de faibles ressources et vivent en France. L'âge, les plafonds de ressources et le montant changent régulièrement : confirmez-les auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
+  - "2026-12 : plafond d’une personne seule, montant le plus élevé et récupération sur la succession ajoutés ; fiche présentée comme une aide."
+phrase_generale: "Quand la retraite est très faible, une allocation peut la compléter. Elle se demande à la caisse de retraite. Elle peut être récupérée sur une grosse succession."
+maj_resume: "2026-12-15 : la fiche indique maintenant le montant le plus élevé de l’ASPA, comment il se calcule, et ce qui peut être récupéré à la succession."
 collecte: seniors.collecte.md
 ---
 
-L'ASPA est une prestation mensuelle versée aux retraités qui ont de faibles ressources, revenus et patrimoine, et qui vivent en France. Elle est versée par votre caisse de retraite (la Carsat ou la MSA, par exemple). On l'appelle souvent le minimum vieillesse.
+On l’appelle le minimum vieillesse. Elle complète une petite retraite, ou remplace une retraite absente, pour les personnes qui vivent en France.
 
-Dans le cas général, on peut l'obtenir dès 65 ans. Dès 62 ans, si vous touchez une retraite anticipée pour carrière longue ou pour handicap. Avant 65 ans, si vous touchez une retraite d'ancien combattant, de prisonnier de guerre, de déporté ou interné, ou de mère de famille ouvrière : l'âge exact dépend alors de votre année de naissance. Pour un séjour principal en France, il faut y séjourner plus de 9 mois l'année de versement.
+## En bref
 
-Le montant dépend de votre situation : seul ou en couple. Pour un couple, depuis le 1er janvier 2026, le total des revenus ne doit pas dépasser 1 620,18 euros brut par mois ; pour une personne seule, le plafond est plus bas et se lit sur la page officielle. Les revenus pris en compte sont calculés sur les 3 mois qui précèdent le point de départ de l'ASPA. Si ce total dépasse le maximum, il est recalculé sur les 12 mois qui précèdent. Le point de départ est le premier jour du mois qui suit la réception de votre demande.
+- Au plus par mois : 1 043,59 €
+- Âge : 65 ans, parfois moins
+- Couple : 1 620,18 € de revenus au plus
+- Demande : À la caisse de retraite
 
-Pour demander l'ASPA, on s'adresse à un seul organisme, pour l'ensemble des activités exercées : la caisse du régime général (Carsat) ou la MSA. Si vous n'avez aucune retraite, la demande se fait auprès de la caisse qui vous versera la pension. Le formulaire peut aussi être obtenu à la mairie.
+## Pour qui ?
 
-Si vous avez des ressources très faibles, la complémentaire santé solidaire est un autre appui à regarder. Votre situation exacte se vérifie auprès de votre caisse de retraite.
+- Vous avez 65 ans ou plus. **Plus tôt** dans certains cas : 62 ans après une retraite anticipée pour carrière longue ou handicap ; ancien combattant, déporté, mère de famille ouvrière.
+- Vous vivez en France plus de 9 mois dans l’année.
+- Vos ressources et votre patrimoine sont faibles : pour une personne seule, l’ASPA est la différence entre 1 043,59 € et vos revenus du mois.
+- En couple, le total des revenus ne dépasse pas 1 620,18 € brut par mois.
+
+> **À savoir** : à votre décès, la caisse peut récupérer l’ASPA versée si votre succession dépasse 108 586,14 € une fois les dettes et les obsèques déduits (montant 2026). Une succession plus petite n’est pas touchée.
+
+## Les papiers à préparer
+
+- Le formulaire de demande d’ASPA, auprès de votre caisse de retraite ou de la mairie.
+- Vos justificatifs de revenus et de patrimoine.
+
+## Comment ça se passe
+
+1. Demandez le formulaire à la caisse qui vous verse votre retraite (Carsat, MSA...). Sans retraite, à la caisse qui la versera.
+2. Un seul dossier couvre tous vos anciens emplois.
+3. Les revenus des 3 mois qui précèdent le début du droit sont regardés, puis ceux des 12 mois si le plafond est dépassé.
+4. L’ASPA est versée à partir du 1er jour du mois qui suit la réception de la demande.
+
+## Où s'adresser
+
+Votre **caisse de retraite** (Carsat, MSA) ou la **mairie**.
+
+> **La phrase à dire :** « Ma retraite est très faible. Puis-je demander le minimum vieillesse, l’ASPA ? »
+
+## Avec quoi ça se cumule
+
+Avec la complémentaire santé solidaire, qui peut être demandée en plus.
+
+À regarder aussi :
+
+[La complémentaire santé solidaire](fiche:sante/sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah)
+
+[La pension de réversion](fiche:seniors/seniors-aide-pension-de-reversion)
+
+[Les aides des caisses de retraite à domicile](fiche:seniors/seniors-aide-caisses-de-retraite)

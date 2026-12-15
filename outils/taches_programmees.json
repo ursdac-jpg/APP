@@ -1495,6 +1495,188 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "perso-20261215-52",
+      "titre": "Arrêté des organismes pouvant transmettre une inscription à France Travail",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Sans cette liste, le décret ne sert encore à personne.",
+      "quoi": "Dire si l’arrêté du ministre chargé de l’emploi listant ces organismes est paru (décret n° 2026-1120) et, si oui, mettre à jour le changement « Étrangers nouvellement arrivés ».",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055194463"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-53",
+      "titre": "En discussion : à revoir le 18/12/2026",
+      "date": "2026-12-18",
+      "estimee": true,
+      "pourquoi": "Date de retour écrite sur le sujet.",
+      "quoi": "Voté, appliqué, abandonné ou toujours en débat ? Puis fiche nouvelle ou mise à jour si c’est décidé : Logement : la location des logements mal isolés et les HLM en débat",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.banquedesterritoires.fr/projet-de-loi-logement-lassemblee-nationale-reprend-la-main-en-sappuyant-sur-les-compromis-de-la"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-54",
+      "titre": "En discussion : à revoir le 21/12/2026",
+      "date": "2026-12-21",
+      "estimee": true,
+      "pourquoi": "Date de retour écrite sur le sujet.",
+      "quoi": "Voté, appliqué, abandonné ou toujours en débat ? Puis fiche nouvelle ou mise à jour si c’est décidé : RSA, prime d’activité et aide au logement : un projet pour les calculer de la même façon",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.banquedesterritoires.fr/allocation-de-solidarite-unifiee-nouveau-report-pour-le-projet-de-loi"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-55",
+      "titre": "En discussion : à revoir le 05/06/2027",
+      "date": "2027-06-05",
+      "estimee": true,
+      "pourquoi": "Date de retour écrite sur le sujet.",
+      "quoi": "Voté, appliqué, abandonné ou toujours en débat ? Puis fiche nouvelle ou mise à jour si c’est décidé : Handicap : une carte reconnue dans toute l’Union européenne",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024L2841"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-56",
+      "titre": "Aides : revérifier les montants qui changent au 1er janvier 2027",
+      "date": "2027-01-12",
+      "estimee": true,
+      "pourquoi": "Le montant le plus élevé par jour (104,02 €) suit le plafond de la Sécurité sociale, revu chaque 1er janvier.",
+      "quoi": "Plafond de la Sécurité sociale et ce qui en dépend : indemnités de maternité et de paternité. Fiches garde-aide-conge-maternite et garde-aide-conge-paternite ; chercher les anciennes valeurs avec scripts/chercherValeur.js.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2265"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-57",
+      "titre": "Aides : revérifier les montants de la Caf, de la MSA et de France Travail au 1er avril 2027",
+      "date": "2027-04-06",
+      "estimee": true,
+      "pourquoi": "Ces montants sont en général revus au 1er avril.",
+      "quoi": "PreParE, allocation de base de la Paje, présence parentale, fin de vie, proche aidant, prime à la naissance, allocation ponctuelle des jeunes. Fiches garde-aide-conge-parental-prepare, budget-aide-allocation-base-paje, garde-aide-enfant-gravement-malade, handicap-aide-accompagner-fin-de-vie, handicap-proche-aidant, jeunes-aide-allocation-ponctuelle.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F32485"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-58",
+      "titre": "Aides : revérifier les seuils liés à l’allocation chômage au 1er juillet 2027",
+      "date": "2027-07-06",
+      "estimee": true,
+      "pourquoi": "L’allocation chômage est en général revue au 1er juillet ; plusieurs droits en dépendent.",
+      "quoi": "Allocation chômage minimale par jour et seuils qui en dépendent : fiches budget-aide-allocation-chomage, mobilite-aide-mobilite-france-travail (32,13 €), garde-aide-france-travail (41,77 €, soit 1,3 fois le minimum), et le barème de France Travail (kilomètre, repas, nuit, plafond).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1011"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }

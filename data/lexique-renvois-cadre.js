@@ -112,7 +112,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "mobilite-aide-mobilite-france-travail",
       "rayon": "mobilite",
-      "titre": "L'aide à la mobilité de France Travail : frais de déplacement, repas, hébergement"
+      "titre": "L’aide à la mobilité de France Travail : frais de déplacement, repas, hébergement"
     },
     {
       "ficheId": "mobilite-leasing-social",
@@ -159,7 +159,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-aide-france-travail",
       "rayon": "garde",
-      "titre": "L'aide à la garde d'enfants de France Travail (AGE) pour reprendre un emploi ou une formation"
+      "titre": "L’aide à la garde d’enfants de France Travail (AGE) pour reprendre un emploi ou une formation"
     }
   ],
   "aif": [
@@ -269,7 +269,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "seniors-aspa-minimum-vieillesse",
       "rayon": "seniors",
-      "titre": "L'ASPA : un complément quand la retraite est trop faible"
+      "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible"
     }
   ],
   "atelier-sociolinguistique": [
@@ -733,7 +733,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "seniors-aspa-minimum-vieillesse",
       "rayon": "seniors",
-      "titre": "L'ASPA : un complément quand la retraite est trop faible"
+      "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible"
     }
   ],
   "cumul-emploi-retraite": [

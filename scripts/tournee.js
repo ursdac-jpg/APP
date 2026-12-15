@@ -61,7 +61,7 @@ function lire() { try { return JSON.parse(fs.readFileSync(chemin, 'utf8')); } ca
 function ecrire(j) { fs.mkdirSync(path.dirname(chemin), { recursive: true }); fs.writeFileSync(chemin + '.tmp', JSON.stringify(j, null, 2) + '\n'); fs.renameSync(chemin + '.tmp', chemin); }
 function stop(m) { console.error(m); process.exit(1); }
 function journal() { const j = lire(); if (!j) { stop('Aucune tournée ouverte le ' + jour + ' : lancez d\'abord « node scripts/tournee.js demarrer A,B ».'); } return j; }
-function lettre(l) { const x = String(l || '').toUpperCase(); if (T.PASSAGES.indexOf(x) === -1) { stop('Passage inconnu : « ' + l + ' » (A à G).'); } return x; }
+function lettre(l) { const x = String(l || '').toUpperCase(); if (T.PASSAGES.indexOf(x) === -1) { stop('Passage inconnu : « ' + l + ' » (' + T.PASSAGES.join(', ') + ').'); } return x; }
 
 // Les propositions déposées ce jour, avec leur empreinte (la même que celle que l'outil calcule sur le sas).
 function propositionsDuJour() {
@@ -119,7 +119,7 @@ function principal(args) {
     if (!demandes.length) { stop('Dites les passages à faire, par exemple : demarrer A,B,C.'); }
     const j = lire() || { date: jour, demandes: [], ajout: '', passages: {}, controles: [], propositions: [], taches: [], perplexity: [], aOuvrir: [] };
     demandes.forEach(function (l) { if (j.demandes.indexOf(l) === -1) { j.demandes.push(l); } });
-    j.demandes.sort();
+    j.demandes.sort(T.ordre);
     if (args[2]) { j.ajout = String(args[2]); }
     ecrire(j); etat(j); return;
   }

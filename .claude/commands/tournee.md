@@ -1,8 +1,8 @@
 ---
-description: La tournée de Claude : toute la veille, passage par passage (A à G), en autonomie jusqu'à la validation par Denis
+description: La tournée de Claude : toute la veille, passage par passage (A à F, les aides, puis G), en autonomie jusqu'à la validation par Denis
 ---
 
-**La tournée de Claude** (consignes 818 et 825 de Denis, 12/12/2026). C'est **une seule tâche** : les passages A à G sont tes sous-tâches, Denis ne les choisit pas et ne les suit pas. Demande de Denis : « $ARGUMENTS ».
+**La tournée de Claude** (consignes 818 et 825 de Denis, 12/12/2026). C'est **une seule tâche** : les passages sont tes sous-tâches, Denis ne les choisit pas et ne les suit pas. Demande de Denis : « $ARGUMENTS ».
 
 Denis demande que tu fasses toute la veille à sa place, le plus loin possible en autonomie, jusqu'au moment où il ne lui reste qu'à valider puis mettre en ligne.
 
@@ -26,9 +26,10 @@ Denis demande que tu fasses toute la veille à sa place, le plus loin possible e
 | D | `docs/tournee/D-chiffres.md` | les chiffres |
 | E | `docs/tournee/E-lexique-reseau.md` | les mots et le réseau |
 | F | `docs/tournee/F-structures-adresses.md` | structures, employeurs, adresses |
+| AIDES | `docs/tournee/Aides.md` | la page « Les aides » : ce qui manque, les aides nouvelles et arrêtées |
 | G | `docs/tournee/G-bilan.md` | le bilan |
 
-**C'est la grande tournée** (consigne 842, 13/12/2026) : tous les passages, de A à G, et dans chacun **toutes** les tâches de l'outil (semaine, mois, trimestre, six mois, année, dates fixes, sites en attente, tous les rayons), dues ou non. La date de la tournée devient la nouvelle ligne de départ des rythmes. Seule exception : la prospection **approfondie**, tous les six mois (la prospection rapide, elle, se fait à chaque fois). Ce travail est profond : aller chercher, comparer, compléter, avec la même présentation des dates et des textes que l'existant.
+**C'est la grande tournée** (consigne 842, 13/12/2026) : tous les passages du tableau, et dans chacun **toutes** les tâches de l'outil (semaine, mois, trimestre, six mois, année, dates fixes, sites en attente, tous les rayons), dues ou non. La date de la tournée devient la nouvelle ligne de départ des rythmes. Seule exception : la prospection **approfondie**, tous les six mois (la prospection rapide, elle, se fait à chaque fois). Ce travail est profond : aller chercher, comparer, compléter, avec la même présentation des dates et des textes que l'existant.
 
 ## Un changement se reporte partout (consignes 858 et 860)
 

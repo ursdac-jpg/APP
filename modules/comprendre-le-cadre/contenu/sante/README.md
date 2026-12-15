@@ -16,7 +16,7 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
    coordonnées territoriales) de Dordogne ou de Haute-Vienne ont un site stable dans le temps, pour les
    citer nommément plutôt qu'un renvoi générique à santé.fr - pas fait dans cette première passe.
 
-## Les 7 fiches
+## Les 13 fiches
 
 | id | titre |
 |---|---|
@@ -27,6 +27,12 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
 | `sante-remboursements-en-baisse-2027` | Soins : ce que l'Assurance maladie rembourse moins à partir de 2027 |
 | `sante-franchises-participation-forfait-hospitalier` | Soins : les petites sommes qui restent à votre charge |
 | `sante-activite-physique-sur-ordonnance` | Le sport sur ordonnance : bouger avec un suivi quand la santé le demande |
+| `sante-aide-affection-longue-duree` | L’affection de longue durée (ALD) |
+| `sante-aide-medicale-etat` | L’aide médicale de l’État (AME) |
+| `sante-aide-100-pour-cent-sante` | Lunettes, dents, audition : le 100 % Santé |
+| `sante-aide-financiere-cpam` | L’aide financière de votre caisse d’assurance maladie |
+| `sante-aide-accident-du-travail` | Accident du travail, de trajet ou maladie professionnelle : vos droits |
+| `sante-aide-sequelles-accident-du-travail` | Séquelles après un accident du travail : le capital ou la rente |
 
 ## Section « à qui s'adresser »
 

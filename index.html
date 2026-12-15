@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="modules/lexique/lexique.css">
   <!-- Module « Comprendre le cadre », voir modules/comprendre-le-cadre/ARCHITECTURE_TECHNIQUE.md. -->
   <link rel="stylesheet" href="modules/comprendre-le-cadre/comprendre-le-cadre.css">
+  <link rel="stylesheet" href="modules/les-aides/les-aides.css">
   <!-- Module « Comprendre les chiffres », voir modules/comprendre-les-chiffres/ARCHITECTURE_TECHNIQUE.md. -->
   <link rel="stylesheet" href="modules/comprendre-les-chiffres/comprendre-les-chiffres.css">
   <!-- Module « Un regard sur mon CV » (ex Regard recruteur), voir modules/regard-recruteur/ARCHITECTURE_TECHNIQUE.md. -->
@@ -739,6 +740,10 @@
   <!-- Liste des mois de digest réellement publiés (plus d'erreur 404 au démarrage) : lue par « Comprendre le cadre » et « Comprendre les chiffres ». -->
   <script src="modules/digests-publies/logique.js" charset="UTF-8"></script>
   <script src="modules/comprendre-le-cadre/index.js" charset="UTF-8"></script>
+  <!-- Page « Les aides » : réglages (data/aides.js), recherche (logique.js) puis écran. Les fiches restent celles de « Comprendre le cadre ». Chargé avant js/app.js (route 'les-aides'). -->
+  <script src="data/aides.js" charset="UTF-8"></script>
+  <script src="modules/les-aides/logique.js" charset="UTF-8"></script>
+  <script src="modules/les-aides/index.js" charset="UTF-8"></script>
   <!-- Module « Comprendre les chiffres » (2e sous-carte de « Se tenir informé »),
        page routée, pure consultation. Chargé avant js/app.js (référencé dans
        l'objet `routes`). Voir modules/comprendre-les-chiffres/ARCHITECTURE_TECHNIQUE.md. -->

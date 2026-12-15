@@ -19,7 +19,7 @@ La fiche « sans hébergement » a été écrite le 2026-09-04 à la demande de 
    - DALO : critères prioritaires, délais 3 à 6 mois, recours contentieux à 4 mois ;
    - le FSL dépend de chaque département (conditions de ressources, prêt ou subvention).
 
-## Les 10 fiches
+## Les 15 fiches
 
 | id | titre |
 |---|---|
@@ -33,6 +33,11 @@ La fiche « sans hébergement » a été écrite le 2026-09-04 à la demande de 
 | `logement-demande-de-logement-social` | Demander un logement social : le numéro unique, les pièces, le renouvellement (ajoutée le 2026-09-06) |
 | `logement-proprietaire-sans-moyens-travaux` | J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser (France Rénov', Anah, Action Logement, ADIL, SOLIHA ; chiffres dans trois fiches du Lexique ; ajoutée le 2026-10-27) |
 | `logement-cheque-energie-et-factures-impayees` | Payer sa facture d'énergie : le chèque énergie, et que faire en cas d'impayé |
+| `logement-aide-prime-demenagement` | La prime de déménagement |
+| `logement-aide-domiciliation` | Avoir une adresse quand on n’a pas de domicile stable |
+| `logement-aide-mobili-jeune` | Mobili-Jeune : une aide au loyer en alternance |
+| `logement-aide-fsl-haute-vienne` | Haute-Vienne : le fonds de solidarité pour le logement |
+| `logement-aide-fsl-dordogne` | Dordogne : le fonds de solidarité pour le logement |
 
 ## Section « à qui s'adresser »
 
