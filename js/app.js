@@ -4080,9 +4080,8 @@ function naviguerVers(route, sansHistorique) {
   // (Lexique, Comprendre les chiffres...) et son module d'origine --
   // toute autre route (Accueil, un autre module...) l'efface, pour que le
   // bouton ne reste jamais affiche a un endroit ou il n'aurait plus de sens.
-  if (typeof _provenanceExterneModule !== 'undefined' && _provenanceExterneModule &&
-      route !== _provenanceExterneModule.cibleRoute && route !== _provenanceExterneModule.moduleRoute) {
-    effacerRetourModuleExterne();
+  if (typeof _provenanceExterneModule !== 'undefined' && _provenanceExterneModule) {
+    _suivreRetourModuleExterne(route);
   }
   // TACHE (bouton Restaurer limite a l'accueil) : quitter la page d'accueil
   // constitue un "engagement" dans un parcours -- la sauvegarde issue d'une
@@ -45549,6 +45548,29 @@ function positionnerIconePersistante(idBouton, idBoutonReference) {
 // seulement Comprendre le cadre), voir moduleRoute ci-dessous.
 var _provenanceExterneModule = null;
 
+// Le bouton « Revenir à ... » reste pendant toute la visite (consigne 978) : dans toute la partie ouverte, et chaque nouveau saut garde le point de départ précédent.
+var _PARTIES_RETOUR = {
+  'comprendre-le-cadre': ['comprendre-le-cadre-intro', 'les-aides', 'les-aides-intro'],
+  'les-aides': ['les-aides-intro', 'comprendre-le-cadre'],
+  'comprendre-les-chiffres': ['comprendre-les-chiffres-intro'],
+  'mon-territoire': ['mon-territoire-intro', 'employeurs-intro'],
+  'lexique': ['lexique-intro']
+};
+function _retourExterneVaut(p, route) {
+  // Parti des Nouveautés : le retour reste proposé sur toutes les pages, jusqu'à l'accueil ou au retour sur les Nouveautés.
+  if (p.moduleRoute === 'nouveautes') { return route !== 'nouveautes' && route !== 'cv' && route !== 'accueil'; }
+  return route === p.cibleRoute || route === p.moduleRoute || (_PARTIES_RETOUR[p.cibleRoute] || []).indexOf(route) !== -1;
+}
+// À chaque changement de page : le niveau qui n'a plus de sens laisse la place au précédent, ou le bouton disparaît.
+function _suivreRetourModuleExterne(route) {
+  var p = _provenanceExterneModule;
+  while (p && (!_retourExterneVaut(p, route) ||
+      (p.parent && route === p.moduleRoute && (_PARTIES_RETOUR[p.cibleRoute] || []).indexOf(route) === -1 && route !== p.cibleRoute))) { p = p.parent; }
+  if (p === _provenanceExterneModule) { return; }
+  if (!p) { effacerRetourModuleExterne(); return; }
+  _afficherRetourModuleExterne(p);
+}
+
 // label : texte du bouton (ex. "Comprendre le cadre"). retour : fonction
 // qui replace la personne exactement ou elle etait. moduleRoute : la
 // route d'origine (ex. 'comprendre-le-cadre'). cibleRoute : la route vers
@@ -45617,8 +45639,16 @@ function memoriserPositionPourRetour() {
 }
 
 function definirRetourModuleExterne(label, retour, moduleRoute, cibleRoute) {
-  var etaitCache = !_provenanceExterneModule;
-  _provenanceExterneModule = { label: label, retour: retour, moduleRoute: moduleRoute, cibleRoute: cibleRoute || 'lexique' };
+  var avant = _provenanceExterneModule, cible = cibleRoute || 'lexique', parent = null;
+  if (avant) { parent = avant.label === label ? avant.parent : (_retourExterneVaut(avant, moduleRoute) ? avant : null); }
+  // Vers une page d'où l'on venait déjà : les niveaux qui en partaient n'ont plus lieu d'être (jamais un retour qui tourne en rond).
+  for (var q = parent; q; q = q.parent) { if (q.moduleRoute === cible) { parent = q.parent; break; } }
+  _afficherRetourModuleExterne({ label: label, retour: retour, moduleRoute: moduleRoute, cibleRoute: cible, parent: parent }, !avant);
+}
+
+function _afficherRetourModuleExterne(provenance, premiereFois) {
+  _provenanceExterneModule = provenance;
+  var label = provenance.label;
   var bouton = document.getElementById('btnRetourModuleExterne');
   if (!bouton) { return; }
   var texte = 'Revenir à ' + label;
@@ -45632,7 +45662,7 @@ function definirRetourModuleExterne(label, retour, moduleRoute, cibleRoute) {
   // a la toute premiere apparition (pas a chaque fiche du Lexique visitee
   // ensuite, ou le bouton resterait deja affiche) -- meme classe/duree que
   // les autres pulses d'attention de l'appli (ex. champIntitule plus haut).
-  if (etaitCache) {
+  if (premiereFois) {
     bouton.classList.add('pulse-attention');
     setTimeout(function () { bouton.classList.remove('pulse-attention'); }, 10000);
   }
@@ -45644,14 +45674,26 @@ function effacerRetourModuleExterne() {
   if (bouton) { bouton.hidden = true; }
 }
 
+// Retire le niveau courant sans le suivre (la personne est déjà revenue par la page) : le point de départ précédent reparaît.
+function remonterRetourModuleExterne() {
+  var p = _provenanceExterneModule;
+  effacerRetourModuleExterne();
+  if (p && p.parent) { _afficherRetourModuleExterne(p.parent); }
+}
+
+// Le bouton : revenir, puis reproposer le point de départ précédent.
+function revenirRetourModuleExterne() {
+  var p = _provenanceExterneModule;
+  effacerRetourModuleExterne();
+  if (!p) { return; }
+  if (typeof p.retour === 'function') { p.retour(); }
+  if (p.parent && !_provenanceExterneModule) { _afficherRetourModuleExterne(p.parent); }
+}
+
 function initBoutonRetourModuleExterne() {
   var bouton = document.getElementById('btnRetourModuleExterne');
   if (!bouton) { return; }
-  bouton.addEventListener('click', function () {
-    var provenance = _provenanceExterneModule;
-    effacerRetourModuleExterne();
-    if (provenance && typeof provenance.retour === 'function') { provenance.retour(); }
-  });
+  bouton.addEventListener('click', revenirRetourModuleExterne);
 }
 
 function initHauteurProgressionFixe() {

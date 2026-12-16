@@ -73,6 +73,12 @@ function _synNombreSourcesLues(etat) {
   var compte = [!!synRetenu(1), ((typeof _cmaNombreChoix === 'function') && _cmaNombreChoix(etat) > 0), !!(etat.q && etat.q.resultat)];
   return compte.filter(function (c, i) { return c && cote.indexOf(i + 1) === -1; }).length;
 }
+// Les choix de la personne qu'un métier retrouve, tels que sa carte les montre (« Pourquoi ce métier ») : l'assistant n'a pas à les deviner.
+function _synChoixRetrouves(m) {
+  var c = m.communes || {};
+  return ['activites', 'actions', 'environnement'].reduce(function (s, cle) { return s.concat((c[cle] || []).map(function (id) { return _cmaLibelle(cle, id); })); }, []);
+}
+
 // tout = vrai : aucun passage n'est mis de côté (l'interprétation d'un seul chemin lit toujours les choix de ce chemin). Sinon, un passage mis de côté par la personne (étape 2, consigne 543) n'est pas collecté.
 function synDonneesPourLecture(etat, tout) {
   var s = synEtat(), D = (typeof _pmfD === 'function') ? _pmfD() : null, S = (typeof pmEtat === 'function') ? pmEtat() : null;
@@ -109,7 +115,7 @@ function synDonneesPourLecture(etat, tout) {
       eviter: (etat.choix.eviter || []).map(function (id) { return _cmaLibelle(_cmaCatDeId(id), id); }),
       choix:['actions1', 'actions2', 'actions3'].map(function (v) { var P = CMA_PAGES[v]; return { titre: CMA_RESUME_LIBELLES[P.n - 1], valeurs: etat.choix[P.cle].map(function (id) { return _cmaLibelle(P.cle, id); }) }; }),
       faciles: etat.choix.faciles.map(_cmaLibelleCondition), difficiles: etat.choix.conditions.map(_cmaLibelleCondition),
-      metiers: _cmaListeMetiers(etat).slice(0, SYN_NB_DEMANDE).map(function (m) { return { nom: m.nom, pct: m.score, niveau: _synLibNiveau(cmlNiveauDeMetier(m)), evites: (m.evitesPortes || []).map(function (x) { return _cmaLibelle(x.cat, x.item); }) }; }),
+      metiers: _cmaListeMetiers(etat).slice(0, SYN_NB_DEMANDE).map(function (m) { return { nom: m.nom, pct: m.score, niveau: _synLibNiveau(cmlNiveauDeMetier(m)), retrouves: _synChoixRetrouves(m), evites: (m.evitesPortes || []).map(function (x) { return _cmaLibelle(x.cat, x.item); }) }; }),
       retenu: r2 ? { nom: r2.nom, niveau: f2 ? _synLibNiveau(cmlNiveauDeMetier(f2)) : '' } : null,
       nonRetrouves: f2 ? synChoixNonRetrouves(_cmaChoixPourMoteur(etat), f2).map(function (a) { return _cmaLibelle(a.cle, a.id); }) : [] };
   }

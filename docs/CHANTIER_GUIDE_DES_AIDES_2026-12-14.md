@@ -492,4 +492,6 @@ Denis a clos le chantier après le film corrigé. Reste à part, sans bloquer : 
 
 ## Après la clôture : navigation entre les pages (16/12/2026, consignes 974 et 975)
 
-Codé et vérifié dans le navigateur (4412 essais verts) : question à un assistant dans « Les aides » seulement, renvois entre les pages avec « Retour » juste, aide liée dépliée sur place dans les Nouveautés, départements séparés dans les fiches. **Pas encore en ligne** : envoi à proposer après essai de Denis.
+Codé et vérifié dans le navigateur (4412 essais verts) : question à un assistant dans « Les aides » seulement, renvois entre les pages avec « Retour » juste, aide liée dépliée sur place dans les Nouveautés, départements séparés dans les fiches. **En ligne le 16/12/2026** (envoi `aa932c08`, même contenu que `master` `7ef6cae6`, à la demande de Denis).
+
+Consignes 977 et 978 codées le 16/12/2026 : coordonnées sous les fiches d'aide des Nouveautés, et retour qui garde chaque point de départ (`definirRetourModuleExterne` dans `js/app.js`, essais `tests/retourModuleExterne.test.js`). **Pas encore en ligne.**

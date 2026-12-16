@@ -1975,12 +1975,15 @@ function lexiqueOuvrirFiche(id, retour, provenanceLabel, provenanceRoute, proven
   // sur la page de presentation.
   _lexiqueEcranIntro = false;
   _lexiqueIntroDetour = false;
+  // Le point de retour est posé AVANT de changer de page : le précédent (par exemple les Nouveautés) n'est pas oublié en route (consigne 978).
+  var pose = provenanceLabel && typeof definirRetourModuleExterne === 'function';
+  if (pose) { definirRetourModuleExterne(provenanceLabel, provenanceRetour || retour, provenanceRoute); }
   naviguerVers('lexique');
   if (typeof historiqueInterneRemplacerProchain === 'function') { historiqueInterneRemplacerProchain(); }
   _lexiqueAfficherFiche(id, retour || _lexiqueAfficherRecherche);
-  if (provenanceLabel && typeof definirRetourModuleExterne === 'function') {
-    definirRetourModuleExterne(provenanceLabel, provenanceRetour || retour, provenanceRoute);
+  if (pose) {
     _lexiqueMotsPageInsererAutres(id);
+    if (typeof _ajusterBoutonRetourModuleExterne === 'function') { _ajusterBoutonRetourModuleExterne(); }
   }
   return true;
 }

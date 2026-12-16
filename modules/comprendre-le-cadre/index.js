@@ -1080,16 +1080,53 @@ function _comprendreLeCadreRenduOuDemander(f) {
   '</div>';
 }
 // Remplit la zone des guichets une fois la fiche affichée (la liste de « Qui fait quoi » se charge à part).
-function _comprendreLeCadreCompleterOuDemander(f) {
-  var zone = document.querySelector('[data-cadre-ou-demander-zone]');
+function _comprendreLeCadreCompleterOuDemander(f, conteneur) {
+  var zone = (conteneur || document).querySelector('[data-cadre-ou-demander-zone]');
   var guichets = _comprendreLeCadreGuichetsDeLaFiche(f);
   if (!zone || !guichets.length || typeof monTerritoireStructuresDesGuichets !== 'function') { return; }
   monTerritoireStructuresDesGuichets(guichets, function (rep) {
     if (!zone.isConnected) { return; }
     if (!rep) { return; }
+    // En lecture sur place, le département se choisit ici même : jamais un renvoi vers une autre page.
+    if (rep.sansDepartement && conteneur) { zone.innerHTML = _comprendreLeCadreRenduChoixDepartement(); return; }
     if (rep.sansDepartement) { zone.innerHTML = '<p class="small text-muted mt-2 mb-0">Indiquez votre département (en haut de la page « Les aides ») pour voir ici les structures près de chez vous.</p>'; return; }
-    zone.innerHTML = rep.html || '<p class="small text-muted mt-2 mb-0">Aucune structure de cette liste n\'est enregistrée pour votre département : la page officielle ci-dessus indique où s\'adresser.</p>';
+    zone.innerHTML = (rep.html || '<p class="small text-muted mt-2 mb-0">Aucune structure de cette liste n\'est enregistrée pour votre département : la page officielle ci-dessus indique où s\'adresser.</p>') +
+      (conteneur ? '<p class="mt-2 mb-0"><button type="button" class="btn btn-sm btn-outline-secondary" data-cc-dep-changer="1">Changer de département</button></p>' : '');
   });
+}
+function _comprendreLeCadreRenduChoixDepartement() {
+  var ouverts = typeof mtDepartementsOuverts === 'function' ? mtDepartementsOuverts() : [];
+  return '<p class="mb-1 mt-2">Choisissez votre département :</p><p class="mb-0">' + ouverts.map(function (d) {
+    return '<button type="button" class="btn btn-sm btn-outline-primary me-2 mb-1" data-cc-dep="' + d.code + '">' + d.nom + ' (' + d.code + ')</button>';
+  }).join('') + '</p>';
+}
+var _comprendreLeCadreFichesSurPlace = {};
+function _comprendreLeCadreRenduOuAdresser(f) {
+  if (!_comprendreLeCadreRenduOuDemander(f)) { return ''; }
+  _comprendreLeCadreFichesSurPlace[f.id] = f;
+  var libelle = _comprendreLeCadreGuichetsDeLaFiche(f).length ? 'Où s’adresser près de chez vous' : 'Où faire la demande';
+  return '<div class="mt-3" data-cc-ou-adresser="' + f.id + '">' +
+    '<button type="button" class="btn btn-primary btn-sm" data-cc-ou-adresser-bouton="1" aria-expanded="false"><i class="bi bi-geo-alt" aria-hidden="true"></i> ' + libelle + '</button>' +
+    '<div data-cc-ou-adresser-bloc hidden></div></div>';
+}
+// Les clics du bloc « Où s'adresser » : déplier, choisir ou changer de département.
+function _comprendreLeCadreClicOuAdresser(vise) {
+  var ensemble = vise.closest('[data-cc-ou-adresser]');
+  if (!ensemble) { return false; }
+  var f = _comprendreLeCadreFichesSurPlace[ensemble.getAttribute('data-cc-ou-adresser')], bloc = ensemble.querySelector('[data-cc-ou-adresser-bloc]');
+  if (!f || !bloc) { return false; }
+  var remplir = function () { bloc.innerHTML = _comprendreLeCadreRenduOuDemander(f); _comprendreLeCadreCompleterOuDemander(f, bloc); };
+  var ouvrir = vise.closest('[data-cc-ou-adresser-bouton]');
+  if (ouvrir) {
+    bloc.hidden = !bloc.hidden;
+    ouvrir.setAttribute('aria-expanded', bloc.hidden ? 'false' : 'true');
+    if (!bloc.hidden) { remplir(); }
+    return true;
+  }
+  var dep = vise.closest('[data-cc-dep]');
+  if (dep) { if (typeof memoriserDepartementRessources === 'function') { memoriserDepartementRessources(dep.getAttribute('data-cc-dep')); } remplir(); return true; }
+  if (vise.closest('[data-cc-dep-changer]')) { var zone = bloc.querySelector('[data-cadre-ou-demander-zone]'); if (zone) { zone.innerHTML = _comprendreLeCadreRenduChoixDepartement(); } return true; }
+  return false;
 }
 // Chemin suivi d'une fiche à l'autre (consigne 975) : « Retour » ramène à la fiche ou à la page d'où la personne vient, jamais dans un module qu'elle n'a pas choisi.
 function _comprendreLeCadreEtapeCourante() {
@@ -1167,15 +1204,25 @@ function _comprendreLeCadreBrancherSuite(conteneur, rayon, id, opts) {
   var chemin = opts.retour ? [{ externe: { label: opts.label, retour: opts.retour } }] : [];
   if (bf) { bf.addEventListener('click', function () { comprendreLeCadreOuvrirFiche(rayon, id, opts.label, opts.route, opts.retour, false, chemin); }); }
   if (br) { br.addEventListener('click', function () { comprendreLeCadreOuvrirRayonDepuis(rayon, opts.label, opts.route, opts.retour); }); }
-  if (ba) { ba.addEventListener('click', function () { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id, chemin); }); }
+  if (ba) { ba.addEventListener('click', function () {
+    if (opts.retour && typeof definirRetourModuleExterne === 'function') { definirRetourModuleExterne(opts.label, opts.retour, opts.route, 'les-aides'); }
+    _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id, chemin);
+  }); }
 }
 // Un seul écouteur pour toutes les fiches d'aide, où qu'elles soient lues (écran du module, lecture sur place depuis les Nouveautés).
 function _comprendreLeCadreClicAide(evenement) {
   var vise = evenement.target && evenement.target.closest ? evenement.target : null;
   if (!vise) { return; }
+  if (_comprendreLeCadreClicOuAdresser(vise)) { return; }
   if (vise.closest('[data-cadre-voir-dans-aides]')) {
-    var e = _comprendreLeCadreEtat;
-    _comprendreLeCadreOuvrirFicheDepuisAides(e.rayon, e.ficheId, (e.pile || []).concat([_comprendreLeCadreEtapeCourante()]));
+    var e = _comprendreLeCadreEtat, etape = _comprendreLeCadreEtapeCourante(), pile = e.pile || [];
+    if (typeof definirRetourModuleExterne === 'function') {
+      definirRetourModuleExterne('Comprendre le cadre', function () {
+        e.ecran = 'fiche'; e.rayon = etape.rayon; e.ficheId = etape.ficheId; e.fiches = etape.fiches; e.depuisAides = false; e.pile = pile;
+        naviguerVers('comprendre-le-cadre');
+      }, 'comprendre-le-cadre', 'les-aides');
+    }
+    _comprendreLeCadreOuvrirFicheDepuisAides(e.rayon, e.ficheId, pile.concat([etape]));
     return;
   }
   var cible = vise.closest('[data-cadre-aide-fiche]');
@@ -2212,11 +2259,15 @@ function _comprendreLeCadreAllerVersPrecedent() {
   if (e.ecran === 'fiche' && (e.pile || []).length) {
     var p = e.pile[e.pile.length - 1];
     e.pile = e.pile.slice(0, -1);
+    var bouton = typeof _provenanceExterneModule !== 'undefined' ? _provenanceExterneModule : null;
     if (p.externe) {
+      if (bouton && bouton.label === p.externe.label) { revenirRetourModuleExterne(); return; }
       if (typeof effacerRetourModuleExterne === 'function') { effacerRetourModuleExterne(); }
       p.externe.retour();
       return;
     }
+    // Revenue à « Comprendre le cadre » par la page : le bouton « Revenir à Comprendre le cadre » n'a plus lieu d'être.
+    if (e.depuisAides && !p.depuisAides && bouton && bouton.label === 'Comprendre le cadre') { remonterRetourModuleExterne(); }
     e.rayon = p.rayon; e.ficheId = p.ficheId; e.fiches = p.fiches; e.depuisAides = p.depuisAides;
   } else if (e.ecran === 'fiche' && e.depuisAides) {
     naviguerVers('les-aides');
@@ -2954,7 +3005,7 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
     ((!enLigne && f.pour_qui && !(_comprendreLeCadreCiteDesChiffres(f.pour_qui) && _comprendreLeCadreFichePerimee(f, _comprendreLeCadreAujourdhui()))) ? '<p class="text-muted">' + f.pour_qui + '</p>' : '') +
     _comprendreLeCadreAvertissementPerime(f) +
     '<div class="comprendre-le-cadre-corps">' + _comprendreLeCadreCorpsAffiche(f) + '</div>' +
-    ((!enLigne && _comprendreLeCadreEstFicheAide(f.corps)) ? _comprendreLeCadreRenduOuDemander(f) : '') +
+    (_comprendreLeCadreEstFicheAide(f.corps) ? (enLigne ? _comprendreLeCadreRenduOuAdresser(f) : _comprendreLeCadreRenduOuDemander(f)) : '') +
     ((!enLigne && _comprendreLeCadreEstFicheAide(f.corps)) ? (_comprendreLeCadreEtat.depuisAides ? _comprendreLeCadreRenduQuestionAide(f) : _comprendreLeCadreRenduRenvoiAides()) : '') +
     (enLigne ? '' : blocVoirAussi) + marqueMotsChoisis +
     '<div class="comprendre-le-cadre-fiche-verif mt-4">' +
@@ -4023,7 +4074,6 @@ function pageComprendreLeCadre() {
         btnVoirAussiChiffres.addEventListener('click', function () {
           var ecranActuel = _comprendreLeCadreEtat.ecran;
           var ficheActuelle = _comprendreLeCadreEtat.ficheId;
-          naviguerVers('comprendre-les-chiffres');
           if (typeof definirRetourModuleExterne === 'function') {
             definirRetourModuleExterne('Comprendre le cadre', function () {
               _comprendreLeCadreEtat.ecran = ecranActuel;
@@ -4031,6 +4081,7 @@ function pageComprendreLeCadre() {
               naviguerVers('comprendre-le-cadre');
             }, 'comprendre-le-cadre', 'comprendre-les-chiffres');
           }
+          naviguerVers('comprendre-les-chiffres');
         });
       }
     };

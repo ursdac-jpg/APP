@@ -1217,3 +1217,5 @@ UNE source du format de `contenu/en-attente.txt` (logique.js) : l'application et
 - **Source unique** : `.nom-tel` n’apparaît qu’à 480 px et moins ; `.nom-large` y disparaît.
 - **Usage** : de préférence entourer les seuls mots en trop (`Préparer ma fiche<span class="nom-large"> à garder</span>`) ; sinon donner les deux noms. Jamais un script qui réécrit un nom selon la largeur.
 - **Qui l’utilise** : barre du bas, fenêtre « Collez la réponse » (précision finale entre parenthèses retirée d’office par `_fcBouton`), « Mes réglages », choix de candidature, Repères, « Bien utiliser l’IA » (`boutonTel` dans les données), messages raccourcis (consigne 739), titres de thèmes du Lexique (`titreTel`), aide, logiciels de tri, découverte, mise en page du CV.
+
+**Bouton « Revenir à » (16/12/2026)** : source unique `definirRetourModuleExterne` (`js/app.js`). Toute sortie d'une page vers une autre partie le pose AVANT de changer de page ; il garde les points de départ précédents, et « toute sortie des Nouveautés » passe par `_nvPoserRetour`.

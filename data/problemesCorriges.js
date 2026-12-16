@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-16', origine: 'nous', titre: 'Le bouton pour revenir en arrière disparaissait en route',
+    signale: 'Parti lire une fiche depuis les Nouveautés ou une autre partie, le bouton « Revenir à » pouvait disparaître après quelques pages.',
+    corrige: 'Il reste maintenant pendant que vous explorez, et vous ramène d’étape en étape jusqu’à votre point de départ.' },
   { date: '2026-12-16', origine: 'nous', titre: 'Les aides : un bouton vous emmenait dans une autre partie',
     signale: 'En lisant une aide dans les Nouveautés, un bouton vers une autre aide ouvrait « Comprendre le cadre », et revenir à votre lecture n’était pas simple.',
     corrige: 'L’autre aide se déplie maintenant sous le bouton, et « Retour » vous ramène à la page d’où vous venez.' },

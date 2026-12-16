@@ -113,8 +113,8 @@ function _synlSections(d, portee) {
     ajouter('p2', lignes2);
     var m2 = (Array.isArray(p2.metiers) ? p2.metiers : []).slice(0, _synlBase.plafonds.metiersParPassage);
     ajouter('p2m', [m2.length ? 'Métiers qui retrouvent le plus de ses choix : ' + m2.map(function (m) {
-      var aVerifier = _synlListe(m.evites, 4);
-      return m.nom + (_synlPct(m.pct) ? ' (' + _synlPct(m.pct) + ')' : '') + (m.niveau ? ', niveau d’accès : ' + m.niveau : '') + (aVerifier.length ? ', à vérifier car il peut demander ce qu’elle veut éviter : ' + aVerifier.join(', ') : '');
+      var aVerifier = _synlListe(m.evites, 4), retrouves = _synlListe(m.retrouves, 8);
+      return m.nom + (_synlPct(m.pct) ? ' (' + _synlPct(m.pct) + ')' : '') + (m.niveau ? ', niveau d’accès : ' + m.niveau : '') + (retrouves.length ? ', retrouve : ' + retrouves.join(', ') : '') + (aVerifier.length ? ', à vérifier car il peut demander ce qu’elle veut éviter : ' + aVerifier.join(', ') : '');
     }).join(' ; ') + '.' : '']);
     ajouter('p2r', [
       p2.retenu && p2.retenu.nom ? 'Métier retenu par la personne à ce passage : ' + p2.retenu.nom + (p2.retenu.niveau ? ' (niveau d’accès : ' + p2.retenu.niveau + ')' : '') + '.' : '',

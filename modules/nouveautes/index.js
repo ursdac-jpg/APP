@@ -101,8 +101,16 @@ function nvOuvrirEntree(cle) {
   if (typeof naviguerVers === 'function') { naviguerVers('nouveautes'); }
 }
 
+// Toute sortie des Nouveautés vers une autre partie garde le chemin du retour, jusqu'à l'entrée qu'on lisait (consigne 978).
+function _nvPoserRetour(route) {
+  var entree = _nvEntree;
+  if (typeof definirRetourModuleExterne === 'function') { definirRetourModuleExterne('Nouveautés', function () { nvOuvrirEntree(entree); }, 'nouveautes', route); }
+}
+
 function nvEssayer(route) {
-  if (route && typeof naviguerVers === 'function') { naviguerVers(route); }
+  if (!route || typeof naviguerVers !== 'function') { return; }
+  if (route !== 'cv' && route !== 'accueil') { _nvPoserRetour(route); }
+  naviguerVers(route);
 }
 
 var _NV_ENTREES_AFFICHAGE = {
@@ -449,9 +457,9 @@ function _nvBrancherPanneau(zone) {
   var neuf = zone.querySelector('#nvRemettreNeuf');
   if (neuf) { neuf.addEventListener('click', _nvRemettreANeuf); }
   var vers = zone.querySelector('[data-nv-ouvrir-cadre]');
-  if (vers) { vers.addEventListener('click', function () { if (typeof comprendreLeCadreOuvrirAccueil === 'function') { comprendreLeCadreOuvrirAccueil(); } }); }
+  if (vers) { vers.addEventListener('click', function () { if (typeof comprendreLeCadreOuvrirAccueil === 'function') { _nvPoserRetour('comprendre-le-cadre'); comprendreLeCadreOuvrirAccueil(); } }); }
   var versChiffres = zone.querySelector('[data-nv-ouvrir-chiffres]');
-  if (versChiffres) { versChiffres.addEventListener('click', function () { if (typeof comprendreLesChiffresOuvrirCarte === 'function') { comprendreLesChiffresOuvrirCarte(''); } }); }
+  if (versChiffres) { versChiffres.addEventListener('click', function () { if (typeof comprendreLesChiffresOuvrirCarte === 'function') { _nvPoserRetour('comprendre-les-chiffres'); comprendreLesChiffresOuvrirCarte(''); } }); }
   if (_nvEntree !== 'appli') { return; }
   zone.querySelectorAll('[data-nv-g]').forEach(function (b) {
     b.addEventListener('click', function () { var g = b.getAttribute('data-nv-g'), v = b.getAttribute('data-nv-v'); _nvFiltres.appli[g] = v; _nvFiltres.appli.limite = _NV_APPLI_PREMIERS; _nvRedessinerAppli(g, v); });
@@ -675,7 +683,7 @@ function _nvBrancherFichesChiffres(zone) {
       b.addEventListener('click', function () { _nvChoisirTerritoire(zone, b.getAttribute('data-nv-terr')); });
     });
     d.querySelectorAll('[data-nv-chf-vers]').forEach(function (b) {
-      b.addEventListener('click', function () { if (typeof comprendreLesChiffresOuvrirCarte === 'function') { comprendreLesChiffresOuvrirCarte(b.getAttribute('data-nv-chf-vers')); } });
+      b.addEventListener('click', function () { if (typeof comprendreLesChiffresOuvrirCarte === 'function') { _nvPoserRetour('comprendre-les-chiffres'); comprendreLesChiffresOuvrirCarte(b.getAttribute('data-nv-chf-vers')); } });
     });
   });
 }

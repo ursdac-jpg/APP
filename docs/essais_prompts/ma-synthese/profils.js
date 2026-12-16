@@ -18,7 +18,7 @@ const PROFILS = {
     p1liste: { nbChoix: 9, niveauListe: 'piste précise', plafond: 90, niveau: 'CAP ou BEP', secteurs: ['Commerce et réparation'], faciles: ['Rester debout', 'Travailler avec ses mains'], difficiles: ['Parler devant un groupe'], competences: [] },
     p2: { fait: true, nbChoix: 8, niveauListe: 'piste précise', plafond: 85, minimum: 3, choix: [{ titre: 'Ce que vous voulez faire', valeurs: ['Réparer', 'Fabriquer'] }, { titre: 'Avec qui ou quoi', valeurs: ['Des machines', 'Des clients'] }],
       faciles: ['Rester debout'], difficiles: ['Le travail de nuit'], eviter: ['Le travail en hauteur', 'Les horaires de nuit'],
-      metiers: [{ nom: 'Réparateur de cycles', pct: 80, niveau: 'CAP ou BEP' }, { nom: 'Menuisier', pct: 64, niveau: 'CAP ou BEP', evites: ['Le travail en hauteur'] }, { nom: 'Agent de maintenance', pct: 62, niveau: 'CAP ou BEP' }], retenu: { nom: 'Réparateur de cycles', niveau: 'CAP ou BEP' }, nonRetrouves: ['Fabriquer'] },
+      metiers: [{ nom: 'Réparateur de cycles', retrouves: ['Réparer', 'Des clients'], pct: 80, niveau: 'CAP ou BEP' }, { nom: 'Menuisier', retrouves: ['Réparer', 'Fabriquer'], pct: 64, niveau: 'CAP ou BEP', evites: ['Le travail en hauteur'] }, { nom: 'Agent de maintenance', retrouves: ['Réparer', 'Des machines'], pct: 62, niveau: 'CAP ou BEP' }], retenu: { nom: 'Réparateur de cycles', niveau: 'CAP ou BEP' }, nonRetrouves: ['Fabriquer'] },
     p3: { fait: true, code: ['R', 'S', 'C'], pourcentages: { R: 74, I: 35, A: 20, S: 52, E: 25, C: 44 }, etat: 'normal', nbReponses: 80, nbLignes: 90, niveauQuestionnaire: 'résultat stable', partie1: { R: 70, S: 50 }, partie3: { R: 55, S: 40 },
       metiers: [{ nom: 'Mécanicien automobile', lettres: 'RCS', niveau: 'CAP ou BEP' }, { nom: 'Plombier', lettres: 'RSC', niveau: 'CAP ou BEP' }], egalite: false, retenu: null },
     recoupe: { reviennent: ['Réparateur de cycles'], communes: ['Utiliser des outils'] },
@@ -33,7 +33,7 @@ const PROFILS = {
     p1: { retenu: { nom: 'Secrétaire médicale', secteur: 'Santé', niveau: 'Bac' }, choisies: ['Accueillir', 'Taper un texte'], pct: 48, principales: ['Gérer un planning', 'Accueillir les patients'], proches: ['Agent d’accueil'], memeSecteur: ['Aide-soignant'] },
     p2: { fait: true, nbChoix: 6, niveauListe: 'piste à préciser', plafond: 75, minimum: 2, choix: [{ titre: 'Où', valeurs: ['Dehors', 'En déplacement'] }, { titre: 'Avec qui ou quoi', valeurs: ['Des animaux', 'Des plantes'] }],
       faciles: ['Porter des charges'], difficiles: ['Rester assis longtemps'], eviter: ['Le travail de bureau', 'Le contact avec des personnes mécontentes'],
-      metiers: [{ nom: 'Ouvrier paysagiste', pct: 70, niveau: 'CAP ou BEP' }, { nom: 'Soigneur animalier', pct: 64, niveau: 'CAP ou BEP' }], retenu: { nom: 'Ouvrier paysagiste', niveau: 'CAP ou BEP' }, nonRetrouves: [] },
+      metiers: [{ nom: 'Ouvrier paysagiste', retrouves: ['Des plantes', 'Dehors'], pct: 70, niveau: 'CAP ou BEP' }, { nom: 'Soigneur animalier', retrouves: ['Des animaux', 'Dehors'], pct: 64, niveau: 'CAP ou BEP' }], retenu: { nom: 'Ouvrier paysagiste', niveau: 'CAP ou BEP' }, nonRetrouves: [] },
     p3: null, parcours: ['Agent d’accueil en mairie (3 ans) : compétences cochées : accueillir le public, orienter une personne'], situation: 'niveau d’études : Bac ; pas d’accompagnement pour l’instant', libre: ''
   },
   // Consigne glissée dans les mots libres, santé évoquée.
