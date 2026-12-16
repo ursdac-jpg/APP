@@ -652,12 +652,12 @@ function _nvCorpsRegles() {
 }
 
 // Où tout se retrouve (consigne 852) : la page Nouveautés montre ce qui bouge, le classement complet est dans le module d'origine.
-function _nvOuTout(module, aussi) { return '<p class="nv-ou"><i class="bi bi-signpost-2" aria-hidden="true"></i> Ici, ce qui bouge. Tout est classé et se lit en entier dans « ' + module + ' ».' + (aussi || '') + '</p>'; }
-// Un bouton vers « Les aides » : les fiches d'aide de « Droits et règles » s'y retrouvent aussi (consigne 980).
+function _nvOuTout(module) { return '<p class="nv-ou"><i class="bi bi-signpost-2" aria-hidden="true"></i> Ici, ce qui bouge. Tout est classé et se lit en entier dans « ' + module + ' ».</p>'; }
+// Un bouton vers « Les aides » : les fiches d'aide de « Droits et règles » s'y retrouvent aussi (consigne 980). Au bas de la page seulement (consigne 994).
 function _nvBoutonAides(classe) { return '<button type="button" class="' + classe + '" data-nv-ouvrir-aides="1"><i class="bi bi-life-preserver" aria-hidden="true"></i> Ouvrir « Les aides »</button>'; }
 
 function _nvPanneauRegles() {
-  return _nvOuTout('Comprendre le cadre', ' Les aides sont aussi réunies dans « Les aides ». ' + _nvBoutonAides('btn btn-sm btn-outline-primary')) + '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
+  return _nvOuTout('Comprendre le cadre') + '<div id="nvReglesCorps"><p class="text-center text-muted">Chargement…</p></div>' +
     (typeof comprendreLeCadreEncartSource === 'function' ? comprendreLeCadreEncartSource() : '') +
     '<div class="nv-invitation"><p class="mb-2">Envie d’aller plus loin ?</p>' +
     (typeof comprendreLeCadreDifferenceAides === 'function' ? comprendreLeCadreDifferenceAides() : '') +
