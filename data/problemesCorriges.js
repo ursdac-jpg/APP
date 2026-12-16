@@ -9,6 +9,12 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-16', origine: 'nous', titre: 'Les aides : un bouton vous emmenait dans une autre partie',
+    signale: 'En lisant une aide dans les Nouveautés, un bouton vers une autre aide ouvrait « Comprendre le cadre », et revenir à votre lecture n’était pas simple.',
+    corrige: 'L’autre aide se déplie maintenant sous le bouton, et « Retour » vous ramène à la page d’où vous venez.' },
+  { date: '2026-12-16', origine: 'nous', titre: 'Les aides : les adresses de la Dordogne et de la Haute-Vienne se suivaient',
+    signale: 'Sur certaines fiches, les adresses des deux départements étaient écrites sur la même ligne.',
+    corrige: 'Chaque département a maintenant son paragraphe, avec son numéro.' },
   { date: '2026-12-16', origine: 'nous', titre: 'La demande à l’assistant contenait des notes qui ne le concernaient pas',
     signale: 'Certaines demandes préparées pour l’assistant commençaient par des notes de travail de l’application, longues et sans rapport avec vous.',
     corrige: 'Ces notes ne partent plus : la demande est plus courte et ne contient que ce qui sert à votre réponse.' },

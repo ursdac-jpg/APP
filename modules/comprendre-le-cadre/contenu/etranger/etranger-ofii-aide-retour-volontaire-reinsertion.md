@@ -30,8 +30,9 @@ ce_qui_change_souvent:
   - "Le montant de l'aide financière versée au départ"
 revisions:
   - "2026-12-15 : fiche créée d'après les pages de l'Ofii (ofii.fr, « Retourner dans son pays ») et du Portail des étrangers en France (aide au retour volontaire, mise à jour le 23/04/2025 ; aide à la réinsertion, mise à jour le 23/11/2026 ; retour volontaire, prendre sa décision, mise à jour le 28/07/2026). Montants de la réinsertion relevés sur la page du Portail, la plus récente. Le montant de l'aide financière versée au départ n'est écrit sur aucune des pages lues : il n'est donc pas repris. La liste des pays n'est pas reprise non plus, car les deux sites de l'Ofii ne donnent pas exactement la même liste ; le simulateur de l'Ofii fait foi."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
 phrase_generale: "L'Ofii peut organiser et financer le voyage de retour de la personne qui veut rentrer volontairement dans son pays d'origine, et lui proposer une aide pour s'y réinstaller. Le retour reste un choix : la personne peut changer d'avis à tout moment."
-maj_resume: "2026-12-15 : nouvelle fiche : l'aide au retour volontaire et l'aide à la réinsertion de l'Ofii, avec les montants maximaux et la démarche."
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 collecte: etranger.collecte.md
 ---
 
@@ -64,7 +65,7 @@ Les aides à la réinsertion sont versées en nature, pas en espèces.
 
 ## Comment ça se passe
 
-1. Vous prenez rendez-vous à la direction territoriale de l'Ofii dont dépend votre département (Limoges pour la Haute-Vienne, Bordeaux pour la Dordogne). Un agent enregistre votre demande et fait appel à un interprète si vous en avez besoin.
+1. Vous prenez rendez-vous à la direction territoriale de l'Ofii dont dépend votre département (Bordeaux pour la Dordogne, 24 ; Limoges pour la Haute-Vienne, 87). Un agent enregistre votre demande et fait appel à un interprète si vous en avez besoin.
 2. Il vous aide à obtenir un document de voyage si besoin. Un deuxième rendez-vous prépare les détails du voyage.
 3. Vous recevez une convocation pour le départ. Vérifiez le nombre et le poids de bagages autorisés.
 4. Le jour du départ, un agent de l'Ofii vous accueille à l'aéroport et vous accompagne jusqu'à la salle d'embarquement, où vous recevez l'aide financière. Gardez votre passeport ou votre document de voyage et votre OQTF.

@@ -180,6 +180,27 @@
   table.registre th { background:var(--bg-subtle); }
 
   .toggle-theme { position:fixed; top:.6rem; right:.6rem; font-size:.8rem; }
+  /* La barre de chargement (veilleChargement.js) : hors de <main>, pour rester visible aussi dans « Travailler avec Claude ». */
+  .charge { max-width:840px; margin:0 auto; padding:.6rem 1rem 0; }
+  /* Fenêtre étroite : la barre se place entre les boutons fixes des deux coins, puis sous eux, pour que son texte reste lisible. */
+  @media (max-width:1339px) { .charge { max-width:none; padding-left:14rem; padding-right:8.5rem; } }
+  @media (max-width:699px) { .charge { padding:10.8rem 1rem 0; } }
+  .charge.colle { position:sticky; top:0; z-index:20; background:var(--bg-page); padding-bottom:.4rem; }
+  .charge-corps { border:2px solid var(--accent); background:var(--accent-bg); border-radius:var(--radius); padding:.5rem .8rem; color:var(--text); }
+  .charge[data-ton="fini"] .charge-corps { border-color:var(--ok); background:var(--ok-bg); }
+  .charge[data-ton="alerte"] .charge-corps { border-color:var(--warn); background:var(--warn-bg); }
+  .charge-corps strong { display:block; color:var(--text-strong); }
+  .charge-corps p { margin:.15rem 0; font-size:.86rem; }
+  .charge-piste { height:.6rem; border-radius:999px; background:var(--bg-card); border:1px solid var(--border-strong); overflow:hidden; margin:.35rem 0; }
+  .charge-remplissage { height:100%; width:0; background:var(--accent); }
+  .charge[data-ton="fini"] .charge-remplissage { background:var(--ok); }
+  .charge[data-ton="alerte"] .charge-remplissage { background:var(--warn); }
+  .charge details { font-size:.82rem; }
+  .charge summary { cursor:pointer; }
+  .charge ul { margin:.3rem 0 0; padding:0; list-style:none; columns:2 16rem; }
+  .charge li[data-s="echec"] { color:var(--warn); font-weight:700; }
+  .charge .btn { margin:.3rem .4rem 0 0; font-size:.82rem; }
+  .charge.flotte .charge-corps { position:fixed; top:.4rem; left:50%; transform:translateX(-50%); width:min(560px, calc(100vw - 1rem)); max-height:60vh; overflow:auto; z-index:1100; box-shadow:var(--shadow); }
   /* Onglet « Travailler avec Claude » : le deuxième chemin (les assistants cherchent, Claude compare aux fiches) */
   .btn-claude { position:fixed; top:.6rem; left:.6rem; font-size:.8rem; z-index:30; }
   /* Orange tant que Claude a déposé des propositions qui n'ont pas encore été versées dans les sas ; sinon le bouton reste tel quel. */
@@ -686,6 +707,17 @@
 <button class="btn btn-sas" id="btnSas" type="button" onclick="tcOuvrirSas()">Sas à valider</button>
 <button class="btn btn-tour" id="btnTournee" type="button" onclick="ouvrirTourneeDirect()">La tournée</button>
 <button class="btn btn-prosp" id="btnProsp" type="button" onclick="ouvrirProspectionDirect()" aria-label="Prospection des structures">Prospection</button>
+
+<!-- La barre de chargement (demande de Denis, 16/12/2026). Le texte écrit ici ne reste visible que si veilleChargement.js n'a pas pu être lu (outil lancé avant la mise à jour). -->
+<div class="charge" id="barreCharge" data-ton="alerte">
+  <div class="charge-corps">
+    <div role="status" aria-live="polite"><strong id="chargeTitre">&#9888; La barre de chargement n'a pas démarré.</strong><p id="chargeSous">Fermez la fenêtre noire, puis relancez « Lancer l'outil de veille ».</p></div>
+    <div class="charge-piste" id="chargePiste" role="progressbar" aria-label="Chargement de l'outil" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="charge-remplissage" id="chargeRemplissage"></div></div>
+    <details><summary>Voir le détail de ce qui se charge</summary><ul id="chargeListe"></ul></details>
+    <button class="btn primaire" type="button" id="chargeRecharger" hidden>Recharger la page</button><button class="btn" type="button" id="chargePlusTard" hidden>Plus tard</button>
+  </div>
+</div>
+<script src="veilleChargement.js"></script>
 
 <main>
   <h1>Outil de veille</h1>
@@ -15067,8 +15099,9 @@
     b.setAttribute('aria-label', actif ? 'Travailler avec Claude : ' + c.n + ' proposition' + (c.n > 1 ? 's' : '') + ' en attente' : (ouvert ? 'Retour à l\'outil' : 'Travailler avec Claude'));
   }
   // Regarde s'il y a du nouveau chez Claude sans ouvrir l'onglet (au démarrage, au retour sur la fenêtre, puis toutes les 30 secondes). Onglet ouvert : il se met à jour tout seul.
-  function verifierNotifClaude() {
-    if (!AVEC_SERVEUR || document.body.classList.contains('vue-claude') || document.hidden) { return; }
+  // « premier » : à l'ouverture, on lit même si la fenêtre est déjà passée derrière une autre, sinon la barre de chargement attendrait son retour.
+  function verifierNotifClaude(premier) {
+    if (!AVEC_SERVEUR || document.body.classList.contains('vue-claude') || (document.hidden && premier !== true)) { return; }
     var avant = JSON.stringify(compterNotifClaude());
     var apres = function () { majBoutonClaude(); if (JSON.stringify(compterNotifClaude()) !== avant) { rafraichirAFaire(); } };
     chargerPropositions().then(apres, apres);
@@ -15077,7 +15110,7 @@
   window.addEventListener('focus', verifierNotifClaude);
   document.addEventListener('visibilitychange', verifierNotifClaude);
   setInterval(verifierNotifClaude, 30000);
-  setTimeout(verifierNotifClaude, 1500);
+  setTimeout(function () { verifierNotifClaude(true); }, 1500);
   setTimeout(rafraichirAFaire, 0);   // l'accueil s'est dessiné avant ce script : il se redessine avec les pastilles d'étape
   window.tcActualiser = function () { charger(); };
   // Fin de parcours (consigne 699, amélioration 2) : ne fait que LIRE. Dit si les fiches proposées aujourd'hui apparaissent dans « Ce qui a changé récemment » (Nouveautés) et si ce bloc est à jour ;

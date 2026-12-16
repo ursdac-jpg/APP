@@ -24,8 +24,9 @@ ce_qui_change_souvent:
   - "Les personnes à qui l'Ofii propose le rendez-vous santé"
 revisions:
   - "2026-12-15 : fiche créée d'après deux pages du Portail des étrangers en France (la visite médicale obligatoire à l'Ofii, mise à jour le 12/11/2026 ; le rendez-vous santé à l'Ofii, mise à jour le 21/04/2026), lues dans le navigateur."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
 phrase_generale: "L'Ofii convoque certaines personnes étrangères à une visite médicale gratuite et obligatoire, dont le certificat est demandé par la préfecture. Un autre rendez-vous, sur la santé, est proposé à d'autres personnes, sans obligation."
-maj_resume: "2026-12-15 : nouvelle fiche : la visite médicale obligatoire de l'Ofii et le rendez-vous santé qui n'est pas obligatoire."
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 collecte: etranger.collecte.md
 ---
 
@@ -66,7 +67,7 @@ C'est une visite d'environ **1 heure** avec un médecin et un infirmier de l'Ofi
 
 ## Où s'adresser
 
-Parlez-en à votre travailleur social, ou demandez le rendez-vous à la **direction territoriale de l'Ofii** dont dépend votre département (Limoges pour la Haute-Vienne, Bordeaux pour la Dordogne). Les adresses et numéros de téléphone sont dans « Près de chez moi ».
+Parlez-en à votre travailleur social, ou demandez le rendez-vous à la **direction territoriale de l'Ofii** dont dépend votre département (Bordeaux pour la Dordogne, 24 ; Limoges pour la Haute-Vienne, 87). Les adresses et numéros de téléphone sont dans « Près de chez moi ».
 
 [Le contrat d'intégration républicaine et l'Ofii](fiche:etranger/etranger-contrat-integration-republicaine)
 

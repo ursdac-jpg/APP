@@ -22,6 +22,8 @@ ce_qui_change_souvent:
   - "Les adresses et numéros des associations locales."
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "Plusieurs lieux d’écoute gratuits existent pour les femmes victimes de violences, par téléphone, en ligne ou près de chez vous. En cas de danger, appelez tout de suite les services d’urgence."
 collecte: juridique.collecte.md
 ---
@@ -56,7 +58,9 @@ Aucun papier pour être écoutée. Pour déposer plainte ou demander une protect
 
 ## Où s'adresser
 
-**Dordogne** : France victimes Dordogne, 9 rue Maleville, 24000 Périgueux, 05 53 06 11 73. **Haute-Vienne** : AVIMED, association d’aide aux victimes, 7 bis rue du Général Cérez, 87000 Limoges, 05 55 32 68 10.
+**Dordogne (24)** : France victimes Dordogne, 9 rue Maleville, 24000 Périgueux, 05 53 06 11 73.
+
+**Haute-Vienne (87)** : AVIMED, association d’aide aux victimes, 7 bis rue du Général Cérez, 87000 Limoges, 05 55 32 68 10.
 
 > **Comment présenter votre demande :** Auprès de l’association d’aide aux victimes de votre département, vous pouvez expliquer que vous subissez des violences et demander à être écoutée et aidée dans vos démarches.
 

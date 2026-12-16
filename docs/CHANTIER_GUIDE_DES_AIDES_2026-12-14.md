@@ -487,3 +487,9 @@ Film corrigé le 16/12/2026 après la deuxième écoute (consignes 970 et 971) :
 ## CLOS le 16/12/2026 (consigne 973)
 
 Denis a clos le chantier après le film corrigé. Reste à part, sans bloquer : mise en ligne de la version complète (à décider) ; contrôle CSP du 29/12/2026 ; taux de l'aide PEC quand l'arrêté préfectoral 2026 paraît ; limites connues de la liste d'ouverture, à reprendre seulement si des retours le demandent.
+
+**En ligne le 16/12/2026** : envoi GitHub `fda0bbaa` (même contenu que `master` `10fcbaa2`, 4400 essais verts sur copie propre), fichiers du site vérifiés identiques.
+
+## Après la clôture : navigation entre les pages (16/12/2026, consignes 974 et 975)
+
+Codé et vérifié dans le navigateur (4412 essais verts) : question à un assistant dans « Les aides » seulement, renvois entre les pages avec « Retour » juste, aide liée dépliée sur place dans les Nouveautés, départements séparés dans les fiches. **Pas encore en ligne** : envoi à proposer après essai de Denis.

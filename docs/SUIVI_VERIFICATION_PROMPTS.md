@@ -32,14 +32,14 @@ Plafonds : réponse illisible par l'application, 8 au maximum ; fait inventé qu
 
 Les autres prompts sont ajoutés au fur et à mesure.
 
-## Inventaire complet (16/12/2026) : 64 demandes, 2 faites, 62 à revoir
+## Inventaire complet (16/12/2026) : 64 demandes, 3 faites, 61 à revoir
 
 57 fichiers de `prompts/` réellement utilisés, plus 7 demandes écrites directement dans le code. Hors compte : `aide-decision-avant-reecriture.md` (abandonné le 29/08) et `bilan-v1-extraction-prototype.md` (prototype non chargé), le dossier `prompts/Old/` et les deux fragments `_voix-humaine.md` et `_garde-fou-reponse.md` (relus avec les prompts qui les appellent).
 
 | Partie de l'application | Nombre | Demandes |
 |---|---|---|
 | Ce qui compte pour moi et Mon plan | 2, faites | ce-qui-revient, mon-plan |
-| Explorer les métiers | 5 | ma-synthese, interpretation-chemin-metier, -actions, -q, recherche d'offres (code) |
+| Explorer les métiers | 5, 1 faite | ma-synthese (faite), interpretation-chemin-metier, -actions, -q, recherche d'offres (code) |
 | CV : créer, reprendre, importer, reformuler | 8 | cv, cv-choix-personne, cv-missions-sans-lien, extraction-cv, extraction-cv-preambule, extraction-cv-lettre, reformuler-cv, ats |
 | Découvrir ses compétences | 4 | decouverte-competences, decouverte-redaction, decouverte-metiers, mes-competences |
 | Lettre et entretien | 4 | lettre, lettre-co, entretien, entretien-accueil |
@@ -60,6 +60,7 @@ Note de départ, note finale, et ce qui a été modifié pour la gagner, en quel
 |---|---|---|---|
 | Ce qui revient dans mes cartes | 15,3 | 18,6 | L'assistant liste d'abord les thèmes et leurs cartes ; les « Je le veux » et « Je préfère éviter » ne vont plus dans « Ce qui compte » ; plus de contradiction inventée ni d'accord au féminin ou au masculin ; questions plus simples. Dans l'application : les cartes partent entières. |
 | Mon plan | 16,9 | 18,8 | Le nombre exact d'actions ; une seule voix (« mon, ma ») ; des actions concrètes qui tiennent compte des empêchements ; rien de privé dans les sujets à aborder. Dans l'application : la lecture des cartes arrive entière. |
+| Ma lecture (ma-synthese) | 17,7 | 19,3 | La deuxième partie apporte du neuf au lieu de redire la première ; les compétences sont courtes ; moins de différences inventées ; un métier seulement proposé n'est plus dit « retenu » ; ni « on » ni accord au féminin ou au masculin. Plafond de la demande porté à 26 000 signes. Essais : `docs/essais_prompts/ma-synthese/`. |
 
 ## Limites
 

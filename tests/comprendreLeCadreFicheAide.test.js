@@ -99,7 +99,7 @@ test('ouverture d’une fiche depuis Les aides : une seule fiche lue, un seul de
   assert.ok(bloc.indexOf('_comprendreLeCadreChargerUneFiche(rayon, ficheId') !== -1, 'une seule fiche est lue');
   assert.ok(bloc.indexOf('_comprendreLeCadreChargerRayon') === -1, 'le rayon entier n’est pas lu');
   assert.ok(bloc.indexOf("_comprendreLeCadreEtat.ecran = 'fiche'") < bloc.indexOf("naviguerVers('comprendre-le-cadre')"), 'l’état « fiche » est posé avant d’ouvrir le module : l’accueil n’est jamais dessiné');
-  assert.ok(src.indexOf("if (e.ecran === 'fiche' && e.depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id); return; }") !== -1, 'une fiche liée s’ouvre de la même façon');
+  assert.ok(src.indexOf("if (e.ecran === 'fiche' && e.depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id, pile); return; }") !== -1, 'une fiche liée s’ouvre de la même façon');
   assert.ok(src.indexOf("document.getElementById('comprendreLeCadreOutils')) { pageComprendreLeCadre(); }") !== -1, 'l’accueil du module ne recouvre plus une attente');
   const aides = fs.readFileSync(path.join(__dirname, '..', 'modules', 'les-aides', 'index.js'), 'utf8');
   assert.ok(aides.indexOf('comprendreLeCadrePrechargerFiche(rf[0], rf[1])') !== -1 && aides.indexOf("'touchstart', prechargerCarte") !== -1, 'la fiche est préchargée au survol, au clavier et au doigt');
@@ -110,4 +110,37 @@ test('fiche « Aide alimentaire » : formulation sans « plus de quoi manger » 
   const corps = md.split('\n').filter((l) => !/^\s*-\s*"20/.test(l)).join('\n');
   assert.strictEqual(/plus de quoi manger/.test(corps), false);
   assert.ok(md.indexOf('vous pouvez expliquer votre situation, vos difficultés financières ou pour vous alimenter') !== -1);
+});
+
+test('la question à un assistant : dans « Les aides » seulement, ailleurs un renvoi, et rien en lecture sur place (consigne 975)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
+  assert.ok(src.indexOf("((!enLigne && _comprendreLeCadreEstFicheAide(f.corps)) ? (_comprendreLeCadreEtat.depuisAides ? _comprendreLeCadreRenduQuestionAide(f) : _comprendreLeCadreRenduRenvoiAides()) : '')") !== -1);
+  const R = require('../modules/comprendre-le-cadre/index.js');
+  const aide = { id: 'a', rayon: 'creer', titre: 'Une aide', corps: 'Intro.\n\n## En bref\n\n- Montant : 100 euros\n', sources: [], sourcesResolues: [], verifie_le: '2026-12-16' };
+  const surPlace = R._comprendreLeCadreRenduFiche(aide, true);
+  assert.ok(!surPlace.includes('data-cadre-aide-question') && !surPlace.includes('data-cadre-renvoi-aides'));
+  const dansLeCadre = R._comprendreLeCadreRenduFiche(aide, false);
+  assert.ok(dansLeCadre.includes('data-cadre-voir-dans-aides') && !dansLeCadre.includes('data-cadre-aide-question'));
+});
+
+test('sous une aide lue sur place : deux boutons, « Les aides » et « Comprendre le cadre » ; lien vers une autre aide déplié sans changer de page', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
+  assert.ok(src.indexOf('data-cc-vers-aides="1"') !== -1);
+  const clic = src.slice(src.indexOf('function _comprendreLeCadreClicAide'), src.indexOf("document.addEventListener('click', _comprendreLeCadreClicAide)"));
+  assert.ok(clic.indexOf("closest('[data-cc-lecture]')") !== -1 && clic.indexOf('_comprendreLeCadreDeplierFicheLiee') < clic.lastIndexOf('_comprendreLeCadreOuvrirFicheLieeAide'), 'en lecture sur place, on déplie au lieu de partir');
+  assert.ok(src.indexOf("p.externe.retour();") !== -1, '« Retour » ramène à la page d’où vient la personne');
+});
+
+test('fiches : jamais la Dordogne et la Haute-Vienne, avec leurs adresses, sur la même ligne (consigne 974)', () => {
+  const base = path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'contenu');
+  const fautives = [];
+  for (const rayon of fs.readdirSync(base)) {
+    if (rayon === 'balayage' || !fs.statSync(path.join(base, rayon)).isDirectory()) { continue; }
+    for (const nom of fs.readdirSync(path.join(base, rayon))) {
+      if (!nom.endsWith('.md') || nom === 'README.md') { continue; }
+      const lignes = fs.readFileSync(path.join(base, rayon, nom), 'utf8').split('\n');
+      if (lignes.some((l) => /\*\*[^*]*Dordogne[^*]*\*\*.*\*\*[^*]*Haute-Vienne[^*]*\*\*|\*\*[^*]*Haute-Vienne[^*]*\*\*.*\*\*[^*]*Dordogne[^*]*\*\*/.test(l))) { fautives.push(rayon + '/' + nom); }
+    }
+  }
+  assert.deepEqual(fautives, []);
 });

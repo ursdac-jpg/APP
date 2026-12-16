@@ -4,7 +4,7 @@
    Lance par « Lancer l'outil de veille.bat ». Aucune dependance (Node seul).
    Il est VOLONTAIREMENT tres limite :
      - il n'ecoute que sur 127.0.0.1 (cet ordinateur, jamais le reseau) ;
-     - il ne sert que QUATRE fichiers (veille.html, base_fiches.js, veillePreuve.js et veilleRessemblance.js) et des reponses d'API, rien d'autre : aucun autre fichier du dossier, aucun
+     - il ne sert que SIX fichiers (veille.html, base_fiches.js, veillePreuve.js, veilleRessemblance.js, veilleTourneeVue.js et veilleChargement.js) et des reponses d'API, rien d'autre : aucun autre fichier du dossier, aucun
        dossier parent, aucune liste de dossier ;
      - GET et HEAD pour les pages ; POST seulement pour /api/..., et seulement avec un JETON secret (tire au sort a chaque lancement, ecrit dans la
        page servie, donc connu de la page ouverte par le lanceur et de personne d'autre), une adresse locale, et une origine locale ;
@@ -73,6 +73,7 @@ const FICHIERS = {
   '/': { nom: 'veille.html', type: 'text/html; charset=utf-8' },
   '/veille.html': { nom: 'veille.html', type: 'text/html; charset=utf-8' },
   '/base_fiches.js': { nom: 'base_fiches.js', type: 'text/javascript; charset=utf-8' },
+  '/veilleChargement.js': { nom: 'veilleChargement.js', type: 'text/javascript; charset=utf-8' },
   '/veillePreuve.js': { nom: 'veillePreuve.js', type: 'text/javascript; charset=utf-8' },
   '/veilleRessemblance.js': { nom: 'veilleRessemblance.js', type: 'text/javascript; charset=utf-8' },
   '/veilleTourneeVue.js': { nom: 'veilleTourneeVue.js', type: 'text/javascript; charset=utf-8' }

@@ -23,6 +23,8 @@ ce_qui_change_souvent:
   - "Les horaires et les lieux d’accueil de chaque comité."
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "Le Secours populaire accueille sans condition de pays d’origine ni de statut. L’aide alimentaire est souvent la première porte, puis les bénévoles vous orientent vers l’accès aux droits, aux soins ou à l’aide matérielle."
 collecte: budget.collecte.md
 ---
@@ -57,7 +59,9 @@ Aucun papier n’est exigé pour être écouté. Les bénévoles vous disent ens
 
 ## Où s'adresser
 
-**Dordogne** : 15 rue Yves Farges, 24750 Boulazac, 05 53 09 57 84, ouvert du lundi au vendredi de 9 h à 12 h 30 et de 13 h 30 à 17 h. **Haute-Vienne** : 6 rue Fulton, 87280 Limoges, 05 55 04 20 00.
+**Dordogne (24)** : 15 rue Yves Farges, 24750 Boulazac, 05 53 09 57 84, ouvert du lundi au vendredi de 9 h à 12 h 30 et de 13 h 30 à 17 h.
+
+**Haute-Vienne (87)** : 6 rue Fulton, 87280 Limoges, 05 55 04 20 00.
 
 > **Comment présenter votre demande :** À la permanence d’accueil du Secours populaire, vous pouvez demander à être reçu et vous renseigner sur les jours d’ouverture et sur les papiers à apporter.
 

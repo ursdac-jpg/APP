@@ -26,6 +26,8 @@ ce_qui_change_souvent:
   - "Les adresses, les horaires et les groupes de chaque centre."
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "Les centres de soins en addictologie accueillent gratuitement, sur rendez-vous et de façon confidentielle, les personnes concernées et leur entourage. Certains proposent des groupes de parole ou d’entraide."
 collecte: sante.collecte.md
 ---
@@ -61,7 +63,9 @@ Aucun papier pour un premier appel. L’accueil est anonyme à la demande.
 
 ## Où s'adresser
 
-**Dordogne** : CSAPA Addictions France, 13 rue Alphée Maziéras, Périgueux, 05 53 07 66 82. CEID Addictions, 8 rue Kléber, Périgueux, 05 53 46 63 83. CSAPA de Bergerac, 10 rue Saint-Georges, 05 53 61 70 83. **Haute-Vienne** : CSAPA Addictions France, 19 rue Cruveilhier, Limoges, 05 55 34 46 00, avec des consultations à Bellac, Saint-Junien et Saint-Yrieix-la-Perche.
+**Dordogne (24)** : CSAPA Addictions France, 13 rue Alphée Maziéras, Périgueux, 05 53 07 66 82. CEID Addictions, 8 rue Kléber, Périgueux, 05 53 46 63 83. CSAPA de Bergerac, 10 rue Saint-Georges, 05 53 61 70 83.
+
+**Haute-Vienne (87)** : CSAPA Addictions France, 19 rue Cruveilhier, Limoges, 05 55 34 46 00, avec des consultations à Bellac, Saint-Junien et Saint-Yrieix-la-Perche.
 
 > **Comment présenter votre demande :** Auprès du centre de soins en addictologie de votre département, vous pouvez demander un rendez-vous, et vous renseigner sur les groupes de parole ou d’entraide, pour vous ou pour un proche.
 

@@ -1091,24 +1091,98 @@ function _comprendreLeCadreCompleterOuDemander(f) {
     zone.innerHTML = rep.html || '<p class="small text-muted mt-2 mb-0">Aucune structure de cette liste n\'est enregistrée pour votre département : la page officielle ci-dessus indique où s\'adresser.</p>';
   });
 }
+// Chemin suivi d'une fiche à l'autre (consigne 975) : « Retour » ramène à la fiche ou à la page d'où la personne vient, jamais dans un module qu'elle n'a pas choisi.
+function _comprendreLeCadreEtapeCourante() {
+  var e = _comprendreLeCadreEtat;
+  return { rayon: e.rayon, ficheId: e.ficheId, fiches: e.fiches, depuisAides: !!e.depuisAides };
+}
+function _comprendreLeCadreLibelleRetourFiche() {
+  var e = _comprendreLeCadreEtat, pile = e.pile || [], p = pile[pile.length - 1];
+  if (!p) { return e.depuisAides ? 'Retour aux aides' : 'Retour au rayon'; }
+  if (p.externe) { return 'Retour à « ' + p.externe.label + ' »'; }
+  if (p.ficheId === e.ficheId) { return p.depuisAides ? 'Retour aux aides' : 'Retour à « Comprendre le cadre »'; }
+  return 'Retour à la fiche précédente';
+}
 function _comprendreLeCadreOuvrirFicheLieeAide(reference) {
   var parties = String(reference).split('/'), rayon = parties[0], id = parties[1], e = _comprendreLeCadreEtat;
+  var pile = e.ecran === 'fiche' ? (e.pile || []).concat([_comprendreLeCadreEtapeCourante()]) : [];
   var ici = e.ecran === 'fiche' && e.rayon === rayon && (e.fiches || []).some(function (f) { return f.id === id; });
   if (ici) {
-    e.ficheOrigine = e.ficheId;
+    e.pile = pile;
     e.ficheId = id;
     pageComprendreLeCadre();
     window.scrollTo(0, 0);
     return;
   }
   // Fiche lue depuis « Les aides » : la fiche liée s'ouvre de la même façon (une seule fiche lue, jamais l'écran de « Comprendre le cadre »).
-  if (e.ecran === 'fiche' && e.depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id); return; }
+  if (e.ecran === 'fiche' && e.depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id, pile); return; }
+  if (e.ecran === 'fiche') {
+    _comprendreLeCadreChargerRayon(rayon, function (fiches) {
+      e.rayon = rayon; e.fiches = fiches; e.ficheId = id; e.depuisAides = false; e.pile = pile;
+      pageComprendreLeCadre();
+      window.scrollTo(0, 0);
+    }, function () { comprendreLeCadreOuvrirFiche(rayon, id); });
+    return;
+  }
   comprendreLeCadreOuvrirFiche(rayon, id);
+}
+// Sous une fiche d'aide lue dans « Comprendre le cadre » : la question à un assistant en ligne se pose dans « Les aides » (consigne 975).
+function _comprendreLeCadreRenduRenvoiAides() {
+  return '<div class="comprendre-le-cadre-encart mt-3" data-cadre-renvoi-aides>' +
+    '<p class="mb-2">Une question sur votre situation ? Dans « Les aides », vous pouvez affiner votre recherche et préparer un message pour un assistant en ligne.</p>' +
+    '<button type="button" class="btn btn-primary btn-sm" data-cadre-voir-dans-aides="1"><i class="bi bi-life-preserver" aria-hidden="true"></i> Voir cette aide dans « Les aides »</button></div>';
+}
+// Lecture sur place (page Nouveautés) : un bouton vers une autre aide la déplie juste en dessous, sans changer de page.
+function _comprendreLeCadreDeplierFicheLiee(bouton, reference, lecture) {
+  var rangee = bouton.parentNode, suivant = rangee.nextSibling;
+  while (suivant && suivant.getAttribute && suivant.getAttribute('data-cc-deplie')) {
+    if (suivant.getAttribute('data-cc-deplie') === reference) {
+      suivant.hidden = !suivant.hidden;
+      bouton.setAttribute('aria-expanded', suivant.hidden ? 'false' : 'true');
+      return;
+    }
+    suivant = suivant.nextSibling;
+  }
+  var parties = String(reference).split('/'), rayon = parties[0], id = parties[1];
+  var panneau = document.createElement('div');
+  panneau.className = 'cc-aide-deplie';
+  panneau.setAttribute('data-cc-deplie', reference);
+  panneau.textContent = 'Chargement...';
+  rangee.parentNode.insertBefore(panneau, rangee.nextSibling);
+  bouton.setAttribute('aria-expanded', 'true');
+  _comprendreLeCadreChargerUneFiche(rayon, id, function (f) {
+    panneau.innerHTML = '<h3 class="h6 mb-2">' + _comprendreLeCadreEchapper(f.titre || '') + '</h3>' + _comprendreLeCadreRenduFiche(f, true) + _comprendreLeCadreRenduSuiteFiche(rayon, f) +
+      '<button type="button" class="btn btn-outline-secondary btn-sm" data-cc-refermer="1"><i class="bi bi-chevron-up" aria-hidden="true"></i> Replier</button>';
+    _comprendreLeCadreBrancherSuite(panneau, rayon, id, lecture._ccOpts || {});
+    var fermer = panneau.querySelector(':scope > [data-cc-refermer]');
+    if (fermer) { fermer.addEventListener('click', function () { panneau.hidden = true; bouton.setAttribute('aria-expanded', 'false'); bouton.focus(); }); }
+  }, function () {
+    panneau.removeAttribute('data-cc-deplie');   // un échec peut être retenté
+    panneau.textContent = 'Cette fiche ne peut pas s’afficher pour l’instant.';
+  });
+}
+// Les boutons placés sous une fiche lue sur place.
+function _comprendreLeCadreBrancherSuite(conteneur, rayon, id, opts) {
+  var bf = conteneur.querySelector('[data-cc-vers-fiche]'), br = conteneur.querySelector('[data-cc-vers-rayon]'), ba = conteneur.querySelector('[data-cc-vers-aides]');
+  var chemin = opts.retour ? [{ externe: { label: opts.label, retour: opts.retour } }] : [];
+  if (bf) { bf.addEventListener('click', function () { comprendreLeCadreOuvrirFiche(rayon, id, opts.label, opts.route, opts.retour, false, chemin); }); }
+  if (br) { br.addEventListener('click', function () { comprendreLeCadreOuvrirRayonDepuis(rayon, opts.label, opts.route, opts.retour); }); }
+  if (ba) { ba.addEventListener('click', function () { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id, chemin); }); }
 }
 // Un seul écouteur pour toutes les fiches d'aide, où qu'elles soient lues (écran du module, lecture sur place depuis les Nouveautés).
 function _comprendreLeCadreClicAide(evenement) {
-  var cible = evenement.target && evenement.target.closest ? evenement.target.closest('[data-cadre-aide-fiche]') : null;
-  if (cible) { _comprendreLeCadreOuvrirFicheLieeAide(cible.getAttribute('data-cadre-aide-fiche')); }
+  var vise = evenement.target && evenement.target.closest ? evenement.target : null;
+  if (!vise) { return; }
+  if (vise.closest('[data-cadre-voir-dans-aides]')) {
+    var e = _comprendreLeCadreEtat;
+    _comprendreLeCadreOuvrirFicheDepuisAides(e.rayon, e.ficheId, (e.pile || []).concat([_comprendreLeCadreEtapeCourante()]));
+    return;
+  }
+  var cible = vise.closest('[data-cadre-aide-fiche]');
+  if (!cible) { return; }
+  var lecture = cible.closest('[data-cc-lecture]');
+  if (lecture) { _comprendreLeCadreDeplierFicheLiee(cible, cible.getAttribute('data-cadre-aide-fiche'), lecture); return; }
+  _comprendreLeCadreOuvrirFicheLieeAide(cible.getAttribute('data-cadre-aide-fiche'));
 }
 if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('click', _comprendreLeCadreClicAide); }
 
@@ -2058,6 +2132,7 @@ function _comprendreLeCadreChaineFil() {
 
 function _comprendreLeCadreFilAller(numero) {
   _comprendreLeCadreEtat.depuisAides = false;
+  _comprendreLeCadreEtat.pile = [];
   if (numero === 9) { naviguerVers('les-aides'); return; }
   _comprendreLeCadreEtat.ecran = (numero === 1 && _comprendreLeCadreEtat.rayon) ? 'rayon' : 'accueil';
   pageComprendreLeCadre();
@@ -2104,7 +2179,7 @@ function _comprendreLeCadreSynchroniserHistorique() {
   if (typeof historiqueInterneSynchroniser !== 'function') { return; }
   var e = _comprendreLeCadreEtat;
   historiqueInterneSynchroniser('comprendre-le-cadre', {
-    cle: JSON.stringify([e.ecran, e.rayon || null, e.ficheId || null, e.digestVue || null, e.digestTrimestre || null]),
+    cle: JSON.stringify([e.ecran, e.rayon || null, e.ficheId || null, e.digestVue || null, e.digestTrimestre || null, e.ecran === 'fiche' && e.depuisAides ? 'aides' : null]),
     etat: _comprendreLeCadreCopierEtat()
   });
 }
@@ -2134,9 +2209,15 @@ function _comprendreLeCadreInscrireHistorique() {
 function _comprendreLeCadreAllerVersPrecedent() {
   var e = _comprendreLeCadreEtat;
   var estOutil = COMPRENDRE_LE_CADRE_OUTILS.some(function (o) { return o.dossier === e.ecran; }) || e.ecran === 'delais' || e.ecran === 'arnaques';
-  if (e.ecran === 'fiche' && e.ficheOrigine) {
-    e.ficheId = e.ficheOrigine;
-    e.ficheOrigine = '';
+  if (e.ecran === 'fiche' && (e.pile || []).length) {
+    var p = e.pile[e.pile.length - 1];
+    e.pile = e.pile.slice(0, -1);
+    if (p.externe) {
+      if (typeof effacerRetourModuleExterne === 'function') { effacerRetourModuleExterne(); }
+      p.externe.retour();
+      return;
+    }
+    e.rayon = p.rayon; e.ficheId = p.ficheId; e.fiches = p.fiches; e.depuisAides = p.depuisAides;
   } else if (e.ecran === 'fiche' && e.depuisAides) {
     naviguerVers('les-aides');
     return;
@@ -2867,14 +2948,14 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
       '</div>'
     : '';
   return '' +
-    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreEtat.ficheOrigine ? 'Retour à la fiche précédente' : (_comprendreLeCadreEtat.depuisAides ? 'Retour aux aides' : 'Retour au rayon')) + '<h1>' + f.titre + '</h1>' + (_comprendreLeCadreEstFicheAide(f.corps) ? '<p class="comprendre-le-cadre-repere-aide">' + _comprendreLeCadrePastilleAide() + '</p>' : '')) +
+    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreLibelleRetourFiche()) + '<h1>' + f.titre + '</h1>' + (_comprendreLeCadreEstFicheAide(f.corps) ? '<p class="comprendre-le-cadre-repere-aide">' + _comprendreLeCadrePastilleAide() + '</p>' : '')) +
     _comprendreLeCadreBandeauAbandon(f) +
     // Passé six mois, un « Utile si... » qui cite un âge, une durée ou un montant n'est plus affiché (même raison que le texte : il a pu changer) ; la phrase générale dit à qui la fiche s'adresse.
     ((!enLigne && f.pour_qui && !(_comprendreLeCadreCiteDesChiffres(f.pour_qui) && _comprendreLeCadreFichePerimee(f, _comprendreLeCadreAujourdhui()))) ? '<p class="text-muted">' + f.pour_qui + '</p>' : '') +
     _comprendreLeCadreAvertissementPerime(f) +
     '<div class="comprendre-le-cadre-corps">' + _comprendreLeCadreCorpsAffiche(f) + '</div>' +
     ((!enLigne && _comprendreLeCadreEstFicheAide(f.corps)) ? _comprendreLeCadreRenduOuDemander(f) : '') +
-    (_comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduQuestionAide(f) : '') +
+    ((!enLigne && _comprendreLeCadreEstFicheAide(f.corps)) ? (_comprendreLeCadreEtat.depuisAides ? _comprendreLeCadreRenduQuestionAide(f) : _comprendreLeCadreRenduRenvoiAides()) : '') +
     (enLigne ? '' : blocVoirAussi) + marqueMotsChoisis +
     '<div class="comprendre-le-cadre-fiche-verif mt-4">' +
       '<p class="comprendre-le-cadre-verif-ligne">' +
@@ -3046,7 +3127,14 @@ function _comprendreLeCadreRenduResumeFiche(f, dateCarte, nouvelle) {
 }
 
 // Sous une fiche lue sur place : une phrase, puis deux boutons que la personne choisit ou non (la fiche dans son rayon ; le rayon entier).
-function _comprendreLeCadreRenduSuiteFiche(rayon) {
+function _comprendreLeCadreRenduSuiteFiche(rayon, f) {
+  if (f && _comprendreLeCadreEstFicheAide(f.corps)) {
+    return '<div class="comprendre-le-cadre-encart mt-3">' +
+      '<p class="mb-2">Pour aller plus loin sur cette aide, vous pouvez l’ouvrir dans « Les aides » ou dans « Comprendre le cadre ».</p>' +
+      '<button type="button" class="btn btn-primary btn-sm me-2 mb-2" data-cc-vers-aides="1"><i class="bi bi-life-preserver"></i> Voir dans « Les aides »</button>' +
+      '<button type="button" class="btn btn-primary btn-sm mb-2" data-cc-vers-fiche="1"><i class="bi bi-journal-text"></i> Ouvrir dans « Comprendre le cadre »</button>' +
+    '</div>';
+  }
   var titreRayon = (RAYON_LABEL[rayon] || {}).titre || rayon;
   return '<div class="comprendre-le-cadre-encart mt-3">' +
     '<p class="mb-2">Pour mieux comprendre le contexte de cette fiche, vous pouvez la lire dans « Comprendre le cadre », là où elle est rangée, ou parcourir tout son rayon.</p>' +
@@ -3266,11 +3354,10 @@ function comprendreLeCadreBrancherElements(zone, opts) {
       bloc.setAttribute('data-cc-charge', '1');
       bouton.disabled = true;
       _comprendreLeCadreChargerUneFiche(rayon, id, function (f) {
-        corps.innerHTML = '<h3 class="h6 mt-2 mb-2">' + _comprendreLeCadreEchapper(f.titre || '') + '</h3>' + _comprendreLeCadreRenduFiche(f, true) + _comprendreLeCadreRenduSuiteFiche(rayon) + _comprendreLeCadreBoutonReplierHtml('Replier la fiche');
+        corps.innerHTML = '<h3 class="h6 mt-2 mb-2">' + _comprendreLeCadreEchapper(f.titre || '') + '</h3>' + _comprendreLeCadreRenduFiche(f, true) + _comprendreLeCadreRenduSuiteFiche(rayon, f) + _comprendreLeCadreBoutonReplierHtml('Replier la fiche');
         _comprendreLeCadreBrancherReplier(corps, bouton);
-        var bf = corps.querySelector('[data-cc-vers-fiche]'), br = corps.querySelector('[data-cc-vers-rayon]');
-        if (bf) { bf.addEventListener('click', function () { comprendreLeCadreOuvrirFiche(rayon, id, opts.label, opts.route, opts.retour); }); }
-        if (br) { br.addEventListener('click', function () { comprendreLeCadreOuvrirRayonDepuis(rayon, opts.label, opts.route, opts.retour); }); }
+        corps.setAttribute('data-cc-lecture', '1'); corps._ccOpts = opts;
+        _comprendreLeCadreBrancherSuite(corps, rayon, id, opts);
         bouton.disabled = false;
         basculer();
       }, function () {
@@ -3290,7 +3377,7 @@ function comprendreLeCadreBrancherElements(zone, opts) {
         // Deux temps : le résumé d'abord ; le texte entier (avec sources et boutons vers le module) s'ouvre sur demande.
         corps.innerHTML = _comprendreLeCadreRenduResumeFiche(f, d.getAttribute('data-cc-date'), d.getAttribute('data-cc-nouvelle') === '1') +
           '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-tout="1" aria-expanded="false"><span>Lire la fiche en entier</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
-          '<div data-cc-fiche-entiere hidden>' + _comprendreLeCadreRenduFiche(f, true) + _comprendreLeCadreRenduSuiteFiche(rayon) + _comprendreLeCadreBoutonReplierHtml('Replier la fiche') + '</div>';
+          '<div data-cc-fiche-entiere hidden>' + _comprendreLeCadreRenduFiche(f, true) + _comprendreLeCadreRenduSuiteFiche(rayon, f) + _comprendreLeCadreBoutonReplierHtml('Replier la fiche') + '</div>';
         var bl = corps.querySelector('[data-cc-lire-tout]'), entiere = corps.querySelector('[data-cc-fiche-entiere]');
         bl.addEventListener('click', function () {
           var ouvrir = entiere.hasAttribute('hidden');
@@ -3299,9 +3386,8 @@ function comprendreLeCadreBrancherElements(zone, opts) {
           bl.firstChild.textContent = ouvrir ? 'Revenir au résumé' : 'Lire la fiche en entier';
         });
         _comprendreLeCadreBrancherReplier(entiere, bl);
-        var bf = corps.querySelector('[data-cc-vers-fiche]'), br = corps.querySelector('[data-cc-vers-rayon]');
-        if (bf) { bf.addEventListener('click', function () { comprendreLeCadreOuvrirFiche(rayon, id, opts.label, opts.route, opts.retour); }); }
-        if (br) { br.addEventListener('click', function () { comprendreLeCadreOuvrirRayonDepuis(rayon, opts.label, opts.route, opts.retour); }); }
+        corps.setAttribute('data-cc-lecture', '1'); corps._ccOpts = opts;
+        _comprendreLeCadreBrancherSuite(corps, rayon, id, opts);
       }, function () {
         d.removeAttribute('data-cc-charge');   // un échec peut être retenté à la prochaine ouverture
         corps.innerHTML = '<p class="mb-2">Cette fiche ne peut pas s’afficher pour l’instant.</p><button type="button" class="btn btn-primary btn-sm" data-cc-vers-fiche="1"><i class="bi bi-journal-text"></i> L’ouvrir dans « Comprendre le cadre »</button>';
@@ -3647,7 +3733,7 @@ function _comprendreLeCadreBrancherListeFiches() {
     btn.addEventListener('click', function () {
       _comprendreLeCadreEtat.ecran = 'fiche';
       _comprendreLeCadreEtat.ficheId = this.dataset.comprendreLeCadreOuvrirFiche;
-      _comprendreLeCadreEtat.ficheOrigine = '';
+      _comprendreLeCadreEtat.pile = [];
       _comprendreLeCadreEtat.depuisAides = false;
       pageComprendreLeCadre();
     });
@@ -3746,7 +3832,7 @@ function _comprendreLeCadreOuvrirRayon(id) {
 // le bouton "Revenir a..." (definirRetourModuleExterne) reste le chemin
 // pour repartir vers le module d'origine. Meme signature que
 // lexiqueOuvrirFiche() (modules/lexique/index.js).
-function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanceRoute, provenanceRetour, depuisAides) {
+function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanceRoute, provenanceRetour, depuisAides, chemin) {
   // Ouverte depuis « Les aides » (consignes 960 et 965) : on ne lit QUE cette fiche (3 fichiers au lieu d'une soixantaine) et l'écran de « Comprendre le cadre » n'est jamais dessiné avant elle.
   if (depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId); return; }
   naviguerVers('comprendre-le-cadre');
@@ -3759,7 +3845,7 @@ function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanc
     _comprendreLeCadreEtat.rayon = rayon;
     _comprendreLeCadreEtat.fiches = fiches;
     _comprendreLeCadreEtat.ficheId = ficheId;
-    _comprendreLeCadreEtat.ficheOrigine = '';
+    _comprendreLeCadreEtat.pile = chemin || [];
     _comprendreLeCadreEtat.depuisAides = false;
     pageComprendreLeCadre();
     if (provenanceLabel && typeof definirRetourModuleExterne === 'function') {
@@ -3772,7 +3858,7 @@ function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanc
 
 // Attente d'une fiche ouverte depuis « Les aides » : écran neutre, sans l'interface de « Comprendre le cadre » (consigne 960).
 var _comprendreLeCadreJetonAides = 0;
-function _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId) {
+function _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId, chemin) {
   var jeton = ++_comprendreLeCadreJetonAides;
   // L'attente (« Retour aux aides » + « Chargement... ») s'affiche tout de suite, sans changer de page : si la personne revient, l'ouverture est annulée.
   _comprendreLeCadreAfficherAttenteAides(function () { _comprendreLeCadreJetonAides++; });
@@ -3782,7 +3868,7 @@ function _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId) {
     _comprendreLeCadreEtat.rayon = rayon;
     _comprendreLeCadreEtat.fiches = _comprendreLeCadreCache[rayon] || [fiche];
     _comprendreLeCadreEtat.ficheId = ficheId;
-    _comprendreLeCadreEtat.ficheOrigine = '';
+    _comprendreLeCadreEtat.pile = chemin || [];
     _comprendreLeCadreEtat.depuisAides = true;   // « Retour » ramène à la page « Les aides »
     naviguerVers('comprendre-le-cadre');   // un seul dessin : la fiche
   }, function () {

@@ -22,6 +22,8 @@ ce_qui_change_souvent:
   - "Les associations partenaires et les règles de chaque structure."
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "La Banque alimentaire ne distribue pas directement aux personnes : elle approvisionne des associations et des CCAS. Pour être aidé, prenez rendez-vous avec une assistante sociale, ou présentez-vous à une association en cas d’urgence."
 collecte: budget.collecte.md
 ---
@@ -41,7 +43,9 @@ La Banque alimentaire fournit les denrées. **Vous êtes aidé par l’associati
 - **Formes d’aide** : colis ou paniers (une participation financière peut être demandée), épicerie sociale ou solidaire (participation par aliment), repas chauds (gratuits ou à participation minimale), maraudes pour les personnes sans abri.
 - **En urgence** : vous n’avez plus rien à manger, présentez-vous directement à l’association d’aide alimentaire la plus proche. Une aide de secours est généralement proposée, puis un rendez-vous avec une assistante sociale.
 
-> En Dordogne, la Banque alimentaire approvisionne **70 associations et CCAS** partenaires. En Haute-Vienne, **67**.
+> **Dordogne (24)** : la Banque alimentaire approvisionne **70 associations et CCAS** partenaires.
+
+> **Haute-Vienne (87)** : la Banque alimentaire approvisionne **67 associations et CCAS** partenaires.
 
 ## Les papiers à préparer
 
@@ -56,7 +60,11 @@ Pour le rendez-vous avec l’assistante sociale : justificatifs de ressources (a
 
 ## Où s'adresser
 
-**Dordogne** : Banque alimentaire à Marsac-sur-l’Isle (chemin du Claud de l’Eau), antenne à Bergerac. **Haute-Vienne** : 9 rue Fernand Malinvaud, zone industrielle de Romanet, Limoges. Pour être aidé, commencez par votre CCAS.
+**Dordogne (24)** : Banque alimentaire à Marsac-sur-l’Isle (chemin du Claud de l’Eau), antenne à Bergerac.
+
+**Haute-Vienne (87)** : 9 rue Fernand Malinvaud, zone industrielle de Romanet, Limoges.
+
+Pour être aidé, commencez par votre CCAS.
 
 > **Comment présenter votre demande :** À votre CCAS ou à l’association, vous pouvez expliquer que vous n’arrivez plus à manger correctement et demander un rendez-vous avec une assistante sociale pour l’aide alimentaire.
 

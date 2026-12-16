@@ -417,7 +417,7 @@ function monTerritoireStructuresDesGuichets(guichets, rappel) {
         montrees.map(function (st) { return _mtCarteLieu(lieux.filter(function (l) { return l.id === st.id; })[0]); }).join('') +
         (reste > 0 ? '<p class="small text-muted mb-0">' + (beaucoup ? 'Il y en a ' + reste + ' ' + _mtEsc(dep.dans) + ' : indiquez votre commune dans « Qui fait quoi » pour voir celle qui vous est la plus proche.' : 'Et ' + reste + ' autre' + (reste > 1 ? 's' : '') + ' ' + _mtEsc(dep.dans) + ', dans « Qui fait quoi ».') + '</p>' : '') + '</div>';
     }).join('');
-    rappel({ html: blocs ? '<p class="small mb-0"><strong>' + _mtEsc(mtMajuscule(dep.dans)) + '</strong></p>' + blocs : '', total: total });
+    rappel({ html: blocs ? '<p class="small mb-0"><strong>' + _mtEsc(mtMajuscule(dep.dans)) + ' (' + _mtEsc(dep.code) + ')</strong></p>' + blocs : '', total: total });
   }, function () { rappel(null); });
 }
 

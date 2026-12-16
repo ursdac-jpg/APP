@@ -812,3 +812,5 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 .cc-verif-reponse { border-left: 3px solid var(--accent); background: var(--bg-card); border-radius: 8px; padding: .55rem .8rem; margin-top: .65rem; }
 .cc-verif-reponse > :last-child { margin-bottom: 0; }
 
+/* Aide dépliée sur place, sous le bouton qui l'a demandée (consigne 975). */
+.cc-aide-deplie { border-left: 4px solid var(--aide-bord); padding: .25rem 0 .25rem 1rem; margin: 0 0 1rem; }

@@ -20,6 +20,8 @@ ce_qui_change_souvent:
   - "Les permanences et leurs jours d’ouverture."
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "Le Secours catholique est ouvert à tous, sans condition de religion. Les équipes accueillent, écoutent et orientent ; l’aide proposée varie selon les équipes locales : appelez la délégation de votre département."
 collecte: budget.collecte.md
 ---
@@ -54,7 +56,9 @@ Aucun papier n’est annoncé pour un premier accueil. L’équipe vous précise
 
 ## Où s'adresser
 
-**Dordogne** (délégation du Périgord-Agenais) : 38 avenue Georges Pompidou, 24000 Périgueux, 05 53 05 79 29. **Haute-Vienne** (délégation du Limousin) : résidence Le Capitole, 46 avenue des Bénédictins, 87000 Limoges, 05 55 34 38 65.
+**Dordogne (24)** (délégation du Périgord-Agenais) : 38 avenue Georges Pompidou, 24000 Périgueux, 05 53 05 79 29.
+
+**Haute-Vienne (87)** (délégation du Limousin) : résidence Le Capitole, 46 avenue des Bénédictins, 87000 Limoges, 05 55 34 38 65.
 
 > **Comment présenter votre demande :** À la permanence du Secours catholique la plus proche, vous pouvez demander à être reçu et vous renseigner sur les jours et les heures d’ouverture.
 

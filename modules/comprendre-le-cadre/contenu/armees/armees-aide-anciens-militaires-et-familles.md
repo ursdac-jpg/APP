@@ -26,8 +26,9 @@ ce_qui_change_souvent:
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12 : une nouvelle fiche présente les aides pour les anciens militaires et leurs proches."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
 phrase_generale: "Les anciens militaires, leurs conjoints, les veufs et les pupilles de la Nation peuvent avoir des aides à part : un conseiller, une aide financière, un appui pour changer de métier."
-maj_resume: "2026-12-15 : une nouvelle fiche présente les aides pour les anciens militaires et leurs proches."
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 collecte: armees.collecte.md
 ---
 
@@ -55,7 +56,9 @@ Deux services différents, peu connus en dehors du monde militaire.
 
 ## Où s'adresser
 
-ONaCVG de la **Dordogne** à Périgueux : 05 54 25 00 25, numéro vert 0 801 907 901. ONaCVG de la **Haute-Vienne** à Limoges, 6 rue Haute de la Comédie : 05 55 33 51 30 (accueil téléphonique dès 9 h le matin).
+**Dordogne (24)** : ONaCVG à Périgueux, 05 54 25 00 25, numéro vert 0 801 907 901.
+
+**Haute-Vienne (87)** : ONaCVG à Limoges, 6 rue Haute de la Comédie, 05 55 33 51 30 (accueil téléphonique dès 9 h le matin).
 
 > **Comment présenter votre demande :** À l’ONaCVG de votre département, vous pouvez expliquer que vous quittez l’armée, ou que votre conjoint était ancien combattant, et demander quelles aides existent pour vous.
 

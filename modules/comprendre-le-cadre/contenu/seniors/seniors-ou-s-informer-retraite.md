@@ -30,6 +30,8 @@ revisions:
   - "2026-11-04 : les pages d'info-retraite.fr et de Service Public confirment le compte retraite (informations personnalisées, simulations) et l'entretien information retraite (dès 45 ans, personnalisé et gratuit) ; la CARSAT Nouvelle-Aquitaine reste à confirmer"
   - "2026-11-04 : la page « contacts » de l'Assurance retraite indique que la Dordogne dépend de la Carsat Aquitaine et la Haute-Vienne de la Carsat Centre-Ouest (Limoges) : la mention « Carsat Nouvelle-Aquitaine » était fausse et est corrigée"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-ou-sinformer-retraite (lue au navigateur), info-retraite, lassuranceretraite)"
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "La retraite ne dépend pas de France Travail : elle est gérée par l'Assurance retraite pour les salariés du privé, par les régimes complémentaires, et par d'autres caisses selon la profession. Les adresses, les services en ligne et les règles changent régulièrement : pour connaître vos droits, consultez votre caisse ou les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---
@@ -38,7 +40,13 @@ La retraite ne dépend pas de France Travail. Elle est gérée par l'Assurance r
 
 Le point d'entrée unique, c'est le compte retraite sur info-retraite.fr. Il permet d'accéder à des informations personnalisées sur vos droits à la retraite et d'effectuer des simulations, notamment du montant de vos pensions.
 
-Pour le régime général, votre interlocuteur est la CARSAT de votre région, la Carsat Aquitaine pour la Dordogne (carsat-aquitaine.fr) et la Carsat Centre-Ouest, à Limoges, pour la Haute-Vienne (carsat-centreouest.fr). Le site national est lassuranceretraite.fr.
+Pour le régime général, votre interlocuteur est la CARSAT de votre région.
+
+**Dordogne (24)** : la Carsat Aquitaine (carsat-aquitaine.fr).
+
+**Haute-Vienne (87)** : la Carsat Centre-Ouest, à Limoges (carsat-centreouest.fr).
+
+Le site national est lassuranceretraite.fr.
 
 Vérifiez votre relevé de carrière sans attendre la fin de votre activité : c'est le meilleur moment pour retrouver un justificatif et faire corriger un trimestre oublié. À partir de 45 ans, tout assuré qui a enregistré des droits à la retraite dans un régime français obligatoire peut bénéficier d'un entretien information retraite, personnalisé et gratuit : il permet de faire le point sur sa carrière passée, d'obtenir des simulations du montant de sa retraite et de poser des questions à un expert.
 

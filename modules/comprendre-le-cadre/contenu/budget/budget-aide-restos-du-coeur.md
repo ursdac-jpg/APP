@@ -24,6 +24,8 @@ chiffres:
   - "Renouvellement de l’inscription | chaque année | duree"
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "Les Restos du Cœur proposent des produits à cuisiner chez soi, après inscription et selon vos ressources, et des repas chauds sans condition de ressources. Appelez l’association de votre département pour connaître le centre le plus proche."
 collecte: budget.collecte.md
 ---
@@ -59,7 +61,11 @@ Le centre vous indique les pièces à apporter. En général : une pièce d’id
 
 ## Où s'adresser
 
-**Dordogne** : 2 rue Pierre Fanlac, 24660 Coulounieix-Chamiers, 05 53 07 26 41. **Haute-Vienne** : 2 rue des Tramways, 87220 Feytiat, 05 55 79 89 89. La liste des centres est sur le site de chaque association départementale.
+**Dordogne (24)** : 2 rue Pierre Fanlac, 24660 Coulounieix-Chamiers, 05 53 07 26 41.
+
+**Haute-Vienne (87)** : 2 rue des Tramways, 87220 Feytiat, 05 55 79 89 89.
+
+La liste des centres est sur le site de chaque association départementale.
 
 > **Comment présenter votre demande :** Auprès du centre des Restos du Cœur le plus proche, vous pouvez demander à vous inscrire à l’aide alimentaire et vous renseigner sur les papiers à apporter.
 

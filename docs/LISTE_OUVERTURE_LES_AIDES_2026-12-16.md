@@ -1,6 +1,6 @@
 # Les aides : liste de contrôle avant l'ouverture au public
 
-**Chantier clos par Denis le 16/12/2026 (consigne 973).** La liste ci-dessous reste comme trace ; seule la mise en ligne de la version complète est à décider.
+**Chantier clos par Denis le 16/12/2026 (consigne 973).** La liste ci-dessous reste comme trace ; et la version complète est **en ligne** depuis le 16/12/2026 (envoi `fda0bbaa`).
 
 Préparée le 16/12/2026 à la demande de Denis. État du dépôt : dernier commit `c7f59d6e`, rien n'est poussé. Cette liste vient des notes du chantier (`docs/CHANTIER_GUIDE_DES_AIDES_2026-12-14.md`) ; chaque point marqué « à vérifier » n'a pas été revérifié le 16/12/2026.
 

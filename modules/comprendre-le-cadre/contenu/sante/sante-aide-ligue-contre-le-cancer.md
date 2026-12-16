@@ -23,6 +23,8 @@ chiffres:
   - "Réunion de la commission en Haute-Vienne | toutes les 2 semaines | duree"
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
 phrase_generale: "Les comités départementaux de la Ligue contre le cancer accordent des aides financières ponctuelles aux personnes malades et à leurs proches. Le fonctionnement varie d’un département à l’autre : appelez le comité de votre lieu de résidence."
 collecte: sante.collecte.md
 ---
@@ -59,7 +61,9 @@ Le dossier de demande d’aide, un certificat médical et une attestation de dé
 
 ## Où s'adresser
 
-**Haute-Vienne** : comité de Limoges, 23 avenue des Bénédictins, 05 55 77 20 76, cd87@ligue-cancer.net. **Dordogne** : comité de Périgueux, 10 place André Maurois, 24000 Périgueux, 05 53 09 54 45, cd24@ligue-cancer.net.
+**Dordogne (24)** : comité de Périgueux, 10 place André Maurois, 24000 Périgueux, 05 53 09 54 45, cd24@ligue-cancer.net.
+
+**Haute-Vienne (87)** : comité de Limoges, 23 avenue des Bénédictins, 05 55 77 20 76, cd87@ligue-cancer.net.
 
 > **Comment présenter votre demande :** Auprès du comité de la Ligue contre le cancer de votre département, vous pouvez expliquer que vous êtes malade d’un cancer et que vous avez des frais que vous ne pouvez pas payer, et demander quelle aide est possible.
 

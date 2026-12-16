@@ -75,6 +75,7 @@
 2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
 2026-12-08 | Téléphone | derniers boutons sur une ligne, et messages raccourcis quand la fin n’apportait rien (téléphone seulement) | interne
 2026-12-08 | À partir de mon récit | les étapes du haut sont cliquables ; revenir en arrière ne bloque plus et ne fait plus rien perdre, et ce que vous corrigez après coup est bien reporté dans votre CV | à condenser
+- 2026-12-16 : « Ma lecture » (Explorer les métiers) : la deuxième partie apporte du neuf au lieu de redire la première, et les compétences sont listées en quelques mots | à condenser
 - 2026-12-14 : Nouveautés : les boutons gardent leur icône et le contour de leur couleur ; les anciennes mesures abandonnées restent accessibles à chaque visite.
 - 2026-12-13 : Les fiches des chiffres expliquent chaque chiffre ; « Nouveautés de l'application » ne montre plus que ce qui change dans l'application.
 - 2026-12-13 : Santé : nouvelle fiche sur les sommes qui restent à charge, fiche des baisses de 2027 complétée, trois changements suivis. (passé dans les Nouveautés)
@@ -842,3 +843,4 @@
 - 2026-12-16 : « Ce qui revient dans mes cartes » : la lecture faite par l’assistant est plus juste (rien d’oublié dans ce qui revient, plus d’accord au féminin ou au masculin, des questions plus simples) | fait le 2026-12-16
 - 2026-12-16 : « Mon plan » : des actions plus concrètes, le nombre choisi chaque semaine, rien de privé dans les sujets à aborder | fait le 2026-12-16
 - 2026-12-16 : « Les aides », film raccourci aux phrases moins tranchées ; à l’écran, plusieurs « fiche » deviennent « aide » et les chiffres du filtre sont mieux expliqués.
+- 2026-12-16 : la question à un assistant se pose dans « Les aides » ; dans les Nouveautés, une aide liée se déplie sur place et « Retour » ramène à votre page ; Dordogne (24) et Haute-Vienne (87) sont séparées dans les fiches.

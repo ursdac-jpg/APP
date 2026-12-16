@@ -27,7 +27,7 @@ var SYN_PLAFONDS = {
   libre: 600,                  // caractères du texte libre de la personne
   complements: 10,
   suivi: 6,
-  demande: 22000               // caractères de toute la demande, consignes comprises (tâche A9 ; 9000, 12000, 14000, 16000 puis 20000 étaient trop justes : la version 3 du prompt, en deux messages, fait plus de 10 000 signes à elle seule, consigne 529 : les consignes en font déjà plus de 9000 depuis la version 2 du prompt, consigne 525). Les demandes des autres modules font déjà 23 000 signes sans problème.
+  demande: 26000               // caractères de toute la demande, consignes comprises (tâche A9 ; 9000, 12000, 14000, 16000, 20000 puis 22000 étaient trop justes : la version 3 du prompt, en deux messages, fait plus de 10 000 signes à elle seule, consigne 529 : les consignes en font déjà plus de 9000 depuis la version 2 du prompt, consigne 525). Les demandes des autres modules font déjà 23 000 signes sans problème.
 };
 
 // Texte sans accent, sans majuscule, espaces simples : pour comparer des noms de métiers écrits parfois sans accent dans la base.

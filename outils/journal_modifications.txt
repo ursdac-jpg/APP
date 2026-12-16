@@ -7374,3 +7374,14 @@
 2026-12-16 00:56 | cadre | handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026 | modifiée | mise au format d'aide, faits inchangés
 2026-12-16 00:56 | cadre | emploi-territoires-zero-chomeur-longue-duree | modifiée | mise au format d'aide, faits inchangés
 2026-12-16 02:22 | cadre | budget-aide-alimentaire-et-aides-urgence | modifiée | formulation adoucie (difficultés pour s'alimenter, expliquer sa situation), faits inchangés
+2026-12-16 12:53 | cadre | armees-aide-anciens-militaires-et-familles | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | budget-aide-banque-alimentaire | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | budget-aide-restos-du-coeur | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | budget-aide-secours-catholique | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | budget-aide-secours-populaire | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | etranger-ofii-aide-retour-volontaire-reinsertion | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | etranger-ofii-visite-medicale-et-rendez-vous-sante | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | sante-aide-addictions-groupes-de-parole-et-csapa | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | sante-aide-ligue-contre-le-cancer | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
+2026-12-16 12:53 | cadre | seniors-ou-s-informer-retraite | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés

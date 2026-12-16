@@ -1,10 +1,45 @@
 [
  {
+  "id": "armees-aide-anciens-militaires-et-familles",
+  "rayon": "armees",
+  "titre": "Ancien militaire, conjoint ou veuf d’un ancien combattant : les aides de l’ONaCVG et de Défense mobilité",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
   "id": "budget-aide-alimentaire-et-aides-urgence",
   "rayon": "budget",
   "titre": "Aide alimentaire et aides d’urgence : à qui s’adresser",
   "date": "2026-12-16",
   "ajoutee": ""
+ },
+ {
+  "id": "budget-aide-banque-alimentaire",
+  "rayon": "budget",
+  "titre": "La Banque alimentaire : comment obtenir l’aide alimentaire (Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-restos-du-coeur",
+  "rayon": "budget",
+  "titre": "Les Restos du Cœur : aide alimentaire et accompagnement (Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-secours-catholique",
+  "rayon": "budget",
+  "titre": "Le Secours catholique : accueil, écoute et aide (Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "budget-aide-secours-populaire",
+  "rayon": "budget",
+  "titre": "Le Secours populaire : accueil, aide alimentaire et accès aux droits (Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
  },
  {
   "id": "creer-aides-a-la-creation",
@@ -49,6 +84,20 @@
   "ajoutee": "2026-12-07"
  },
  {
+  "id": "etranger-ofii-aide-retour-volontaire-reinsertion",
+  "rayon": "etranger",
+  "titre": "Retourner dans son pays d'origine : l'aide au retour volontaire et l'aide à la réinsertion de l'Ofii",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "etranger-ofii-visite-medicale-et-rendez-vous-sante",
+  "rayon": "etranger",
+  "titre": "La visite médicale de l'Ofii : quand elle est obligatoire, et le rendez-vous santé qui ne l'est pas",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
   "id": "handicap-aah-et-travail",
   "rayon": "handicap",
   "titre": "L'allocation aux adultes handicapés (AAH) et le travail",
@@ -59,6 +108,34 @@
   "id": "handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026",
   "rayon": "handicap",
   "titre": "Je travaille en Esat : comment mon AAH est-elle calculée à partir de fin 2026 ?",
+  "date": "2026-12-16",
+  "ajoutee": ""
+ },
+ {
+  "id": "juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil",
+  "rayon": "juridique",
+  "titre": "Violences faites aux femmes : où être écoutée et aidée (3919, associations en Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "sante-aide-addictions-groupes-de-parole-et-csapa",
+  "rayon": "sante",
+  "titre": "Addictions : groupes de parole, entraide et centres de soins (Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "sante-aide-ligue-contre-le-cancer",
+  "rayon": "sante",
+  "titre": "Cancer : les aides financières de la Ligue contre le cancer (Dordogne et Haute-Vienne)",
+  "date": "2026-12-16",
+  "ajoutee": "2026-12-15"
+ },
+ {
+  "id": "seniors-ou-s-informer-retraite",
+  "rayon": "seniors",
+  "titre": "Où m'informer sur ma retraite, à qui m'adresser",
   "date": "2026-12-16",
   "ajoutee": ""
  },
@@ -126,13 +203,6 @@
   "ajoutee": ""
  },
  {
-  "id": "armees-aide-anciens-militaires-et-familles",
-  "rayon": "armees",
-  "titre": "Ancien militaire, conjoint ou veuf d’un ancien combattant : les aides de l’ONaCVG et de Défense mobilité",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
   "id": "budget-aide-a-domicile-familles",
   "rayon": "budget",
   "titre": "Une aide à la maison quand la famille traverse un moment difficile",
@@ -154,13 +224,6 @@
   "ajoutee": "2026-12-15"
  },
  {
-  "id": "budget-aide-banque-alimentaire",
-  "rayon": "budget",
-  "titre": "La Banque alimentaire : comment obtenir l’aide alimentaire (Dordogne et Haute-Vienne)",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
   "id": "budget-aide-cantine",
   "rayon": "budget",
   "titre": "La cantine de vos enfants : les aides possibles",
@@ -178,27 +241,6 @@
   "id": "budget-aide-msa-familles",
   "rayon": "budget",
   "titre": "Vous relevez de la MSA : les aides pour la famille et les coups durs",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "budget-aide-restos-du-coeur",
-  "rayon": "budget",
-  "titre": "Les Restos du Cœur : aide alimentaire et accompagnement (Dordogne et Haute-Vienne)",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "budget-aide-secours-catholique",
-  "rayon": "budget",
-  "titre": "Le Secours catholique : accueil, écoute et aide (Dordogne et Haute-Vienne)",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "budget-aide-secours-populaire",
-  "rayon": "budget",
-  "titre": "Le Secours populaire : accueil, aide alimentaire et accès aux droits (Dordogne et Haute-Vienne)",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
  },
@@ -381,20 +423,6 @@
   "id": "etranger-embauche-taxe-employeur",
   "rayon": "etranger",
   "titre": "Embauche d'une personne étrangère hors Union européenne : la taxe et les démarches de l'employeur, et comment préparer votre argumentaire",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "etranger-ofii-aide-retour-volontaire-reinsertion",
-  "rayon": "etranger",
-  "titre": "Retourner dans son pays d'origine : l'aide au retour volontaire et l'aide à la réinsertion de l'Ofii",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "etranger-ofii-visite-medicale-et-rendez-vous-sante",
-  "rayon": "etranger",
-  "titre": "La visite médicale de l'Ofii : quand elle est obligatoire, et le rendez-vous santé qui ne l'est pas",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
  },
@@ -756,13 +784,6 @@
   "ajoutee": "2026-12-14"
  },
  {
-  "id": "juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil",
-  "rayon": "juridique",
-  "titre": "Violences faites aux femmes : où être écoutée et aidée (3919, associations en Dordogne et Haute-Vienne)",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
   "id": "juridique-aide-juridictionnelle",
   "rayon": "juridique",
   "titre": "L’aide juridictionnelle : faire payer l’avocat et la procédure par l’État",
@@ -966,13 +987,6 @@
   "ajoutee": "2026-12-15"
  },
  {
-  "id": "sante-aide-addictions-groupes-de-parole-et-csapa",
-  "rayon": "sante",
-  "titre": "Addictions : groupes de parole, entraide et centres de soins (Dordogne et Haute-Vienne)",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
   "id": "sante-aide-complementaire-sante-solidaire",
   "rayon": "sante",
   "titre": "La complémentaire santé solidaire (ex-CMU) : gratuite ou à 8 € à 30 € par mois",
@@ -990,13 +1004,6 @@
   "id": "sante-aide-examen-dentaire-jeunes-mt-dents",
   "rayon": "sante",
   "titre": "Examen chez le dentiste gratuit chaque année jusqu’à 24 ans : « M’T dents tous les ans ! »",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "sante-aide-ligue-contre-le-cancer",
-  "rayon": "sante",
-  "titre": "Cancer : les aides financières de la Ligue contre le cancer (Dordogne et Haute-Vienne)",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
  },
@@ -1886,13 +1893,6 @@
   "id": "seniors-depart-volontaire-retraite",
   "rayon": "seniors",
   "titre": "Partir à la retraite : le départ volontaire du salarié",
-  "date": "2026-11-04",
-  "ajoutee": ""
- },
- {
-  "id": "seniors-ou-s-informer-retraite",
-  "rayon": "seniors",
-  "titre": "Où m'informer sur ma retraite, à qui m'adresser",
   "date": "2026-11-04",
   "ajoutee": ""
  },
