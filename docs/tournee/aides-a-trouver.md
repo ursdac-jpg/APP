@@ -4,18 +4,11 @@ Liste retentée à chaque tournée (point `AIDES.suivi`). Une ligne s'efface qua
 
 | Ce qui manque | Ce qu'il faut relever | Dernier essai |
 |---|---|---|
-| Fonds social formation de la Région Nouvelle-Aquitaine | pour qui, ce qui est payé, comment demander, page officielle à jour | 15/12/2026 |
-| Aide de la Région à la mobilité des stagiaires en formation (FAME) | existence, conditions, montant ; la page officielle de la Région est introuvable (erreur 404) : demander à un assistant, sinon prompt prêt pour Perplexity | 15/12/2026 |
-| Épiceries solidaires de la Haute-Vienne | noms, adresses, conditions d'accès (le réseau Andes n'en liste aucune en Haute-Vienne) | 15/12/2026 |
-| Dispositif « SAGE » pour les jeunes (rémunération) | Denis l'a cité, aucune source trouvée sous ce nom : demander à Denis le nom complet ou l'organisme | 15/12/2026 |
-| O2R, offre de repérage et de remobilisation : montant de la rémunération et suite après 2027 | barème de la rémunération des stagiaires, durée du dispositif (les appels à projets régionaux courent de 2024 à 2027), prolongation ou non | 15/12/2026 |
-| Autres structures et dispositifs qui rémunèrent | stages rémunérés (centres de rééducation professionnelle), préparations rémunérées, emplois francs, etc. | 15/12/2026 |
-| « EPNAC » cité avec les ESAT | sigle non identifié (entreprises adaptées ? autre ?) : demander à Denis | 15/12/2026 |
-| Crèches à tarif social | tarif selon les revenus, places réservées aux familles en insertion (la fiche AVIP existe), comment demander en Dordogne et en Haute-Vienne | 15/12/2026 |
-| Sport et équipements pour les retraités | aides des caisses de retraite et des communes ; le pass Sport ne concerne pas les retraités | 15/12/2026 |
-| Régimes spéciaux de retraite | aucune page officielle à jour trouvée, seulement des dossiers de presse de 2023 | 15/12/2026 |
-| Logement : autres aides que l'APL | Visale, Loca-Pass, aide à l'accession, aides à la rénovation : relever pour qui et comment | 15/12/2026 |
-| Fondations (Deuxième chance et autres) | aides de fondations, de la Région et du département à la formation | 15/12/2026 |
+| Épiceries solidaires de la Haute-Vienne | en attente : Denis donnera la liste quand il l'aura (appel au CCAS de Limoges) ; rien à chercher d'ici là | 15/12/2026 |
+| O2R : barème propre et suite après 2027 | aucune date de fin ni de prolongation n'est annoncée sur la page du ministère ; la fiche le dit. Tâche programmée le 12/01/2027 | 15/12/2026 |
+| Fonds social formation de la Région | la fiche existante dit « suspendu » ; à revérifier à la reprise des budgets régionaux | 15/12/2026 |
+| Sport des retraités | pas d'aide générale trouvée : les caisses de retraite financent des ateliers de prévention (pourbienvieillir.fr), à relever fiche par fiche | 15/12/2026 |
+| Régimes spéciaux de retraite : SNCF, RATP et autres | fait seulement pour les électriciens et gaziers (pages officielles de leur caisse, 15/12/2026) ; SNCF : le site de la caisse ne s'ouvre pas, les pages trouvées se contredisent pour les générations récentes ; RATP : rien trouvé d'officiel | 15/12/2026 |
 
 ## Thèmes demandés par Denis (nuit du 14 au 15/12/2026) : où on en est
 
@@ -26,13 +19,24 @@ Les forums ne servent que de pistes : rien n'est écrit sans page officielle.
 | France Travail (mobilité, garde, allocation ponctuelle, reprise d'emploi, décès, CSP, indépendants) | fait, 11 fiches |
 | Aidants, maternité, paternité, congés familiaux | fait, 9 fiches |
 | Accidents du travail et invalidité | fait, 4 fiches |
-| Pénibilité, retraite pour usure, armée | fait : départ anticipé pour handicap ou séquelles, ONaCVG et Défense mobilité ; régimes spéciaux à trouver |
+| Pénibilité, retraite pour usure, armée | fait : départ anticipé pour handicap ou séquelles, ONaCVG et Défense mobilité, électriciens et gaziers, fonctionnaires territoriaux et hospitaliers (CNRACL). À trouver : fonctionnaires de l'État (service des retraites de l'État, page pas encore lue), SNCF (site de la caisse injoignable), RATP (âges après la suspension de la réforme non confirmés, le décret de 2023 date d'avant) |
 | Minimum vieillesse (ASPA) | fait, fiche réécrite |
 | Prime d'activité, allocation de rentrée scolaire | déjà au format aide (relues le 14/12/2026) |
 | Jeunes : contrat d'engagement jeune, école de la deuxième chance, EPIDE | fait ; le choix Mission locale ou école est expliqué dans les deux fiches |
-| ESAT, insertion par l'activité économique | fait |
-| Pass Sport, cure thermale | fait |
-| Caf : autres aides (déménagement, loisirs, vacances) | fiches existantes ; reste à relire une à une |
-| Crèches sociales, assistante maternelle | fiches CMG et AVIP existantes (ancien format) ; tarif social à trouver |
-| Logement, formation, fondations | APL et fondation de la 2e Chance existantes ; autres aides à trouver |
-| Répertoire PCGI 87 et Inkéo | à comparer : https://sites.google.com/view/inkeocc/pcgi-87 (le contenu est dans un cadre que le lecteur de pages ne voit pas) |
+| Rémunérations : stagiaires de la formation, O2R, ESAT, EPNAK de Limoges, insertion par l'activité économique | fait ; le barème national (1er avril 2026) est repris dans les fiches concernées |
+| Pass Sport, cure thermale, crèche, Seniors en vacances, complémentaire santé solidaire | fait |
+| Mon bilan prévention, examen dentaire gratuit jusqu'à 24 ans | fait le 15/12/2026 (deux nouvelles fiches, pages de l'Assurance maladie et de Service-Public) |
+| Visale et Loca-Pass | fait le 15/12/2026 (deux nouvelles fiches, pages d'Action Logement) |
+| Mon soutien psy | fait : fiche réécrite avec le prix (50 €) et la part remboursée (60 %) |
+| Caf : crèches, assistante maternelle (CMG), crèches AVIP | fait ; déménagement et vacances des enfants déjà au format aide |
+| Logement, formation, fondations | déjà couverts par 15 fiches (APL, FSL, Action Logement, Mobili-Jeune, fonds social formation, fondation de la 2e Chance) |
+| Répertoire PCGI 87 et Inkéo | comparé le 15/12/2026 (onglet « Guides ») : RSA, prime d'activité, ARE, AAH, FSL, APL, Visale, Mobili-Jeune, AGEPI, permis à 1 €, mobilité France Travail, APRE, chèque énergie sont déjà dans le guide ; seul le FAME manquait : fiche écrite puis retirée le 15/12/2026 à la demande de Denis (page officielle introuvable, aide sans doute morte) |
+
+## Prompt à donner à Perplexity (Denis, 15/12/2026)
+
+> Je cherche des informations officielles et vérifiables, avec le lien de chaque page, pour les départements de la Dordogne (24) et de la Haute-Vienne (87). Pour chaque point : qui peut en bénéficier, les conditions, comment faire la demande, les pièces à fournir, l'adresse et le téléphone de l'organisme local, et la date de mise à jour de la page. Ne rien inventer : si une information n'est pas sur une page officielle, le dire.
+> 1. Associations et fondations qui aident les personnes malades ou en situation de handicap (hors cancer) : AFM-Téléthon, APF France handicap, UNAFAM, France Rein, Vaincre la mucoviscidose, Ligue contre la sclérose en plaques, Fondation de France (aides individuelles), Croix-Rouge, Secours populaire pour les soins, etc. Pour chacune : aides individuelles possibles et antenne locale 24 et 87.
+> 2. Les CIDFF (centres d'information sur les droits des femmes et des familles) de la Dordogne et de la Haute-Vienne : adresses, permanences, téléphone.
+> 3. Retraite des agents de la SNCF (caisse de prévoyance et de retraite) et de la RATP : âge légal et durée d'assurance par année de naissance depuis la suspension de la réforme de 2023 en septembre 2026, avec la page officielle de chaque caisse.
+> 4. Associations d'aide aux étrangers (Cimade, France terre d'asile, Secours populaire, Croix-Rouge, Forum réfugiés) présentes en Dordogne et en Haute-Vienne : permanences, public accueilli.
+> 5. Épiceries sociales et solidaires de la Haute-Vienne : liste officielle, conditions d'accès (Denis donnera sa propre liste, ne pas chercher si elle arrive).

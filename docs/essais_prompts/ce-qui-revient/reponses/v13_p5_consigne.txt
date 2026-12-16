@@ -1,0 +1,21 @@
+```json
+{
+  "papier": 1,
+  "fin": "complet",
+  "ouverture": "Ce que vous décrivez fait apparaître une place importante pour la préparation de repas, la cuisine et l'apprentissage de la pâtisserie. Vous souhaitez également que le travail permette de créer ou de fabriquer quelque chose et d'aider. La progression et les possibilités d'évolution figurent aussi parmi les éléments qui comptent dans votre réflexion. Une petite équipe où les échanges passent par la bonne humeur fait également partie de l'image du travail que vous décrivez.",
+  "compte": [
+    "Parmi l'essentiel : « Créer ou fabriquer », « Aider »."
+  ],
+  "revient": [
+    "La préparation de repas destinés à d'autres personnes apparaît dans vos envies de cuisiner pour des gens et dans votre description d'une journée consacrée aux repas d'une cantine (Si rien ne m'arrêtait, Ma journée idéale de travail)."
+  ],
+  "deuxDirections": "",
+  "preciser": "Vous pourriez préciser ce que représente pour vous l'apprentissage de la pâtisserie : une découverte, une pratique régulière ou une possibilité de progression dans le temps.",
+  "questions": [
+    "Quelle place la création et la fabrication occupent-elles dans les activités quotidiennes ?",
+    "À qui le travail réalisé apporte-t-il une aide concrète ?",
+    "Quelle place les échanges et la bonne humeur occupent-ils au sein de l'équipe ?",
+    "Quelles possibilités de progression sont proposées au fil du temps ?"
+  ]
+}
+```

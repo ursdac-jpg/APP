@@ -9,6 +9,15 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-16', origine: 'nous', titre: 'La demande à l’assistant contenait des notes qui ne le concernaient pas',
+    signale: 'Certaines demandes préparées pour l’assistant commençaient par des notes de travail de l’application, longues et sans rapport avec vous.',
+    corrige: 'Ces notes ne partent plus : la demande est plus courte et ne contient que ce qui sert à votre réponse.' },
+  { date: '2026-12-16', origine: 'nous', titre: 'Ce qui revient dans mes cartes : la lecture arrivait écourtée dans les étapes suivantes',
+    signale: 'Quand la lecture était longue, sa fin ne suivait pas dans « Mon plan » et « Ce qui revient » pouvait manquer dans « Ma synthèse ».',
+    corrige: 'La lecture est maintenant transmise entière à « Mon plan », et « Ce qui revient » suit toujours dans « Ma synthèse ».' },
+  { date: '2026-12-16', origine: 'nous', titre: 'Ce qui compte pour moi : des réponses manquaient dans la demande à l’assistant',
+    signale: 'Quand une carte était bien remplie, sa fin ne partait pas à l’assistant : le salaire minimum pouvait manquer dans « Ce qui revient dans mes cartes ».',
+    corrige: 'Tout ce que vous avez écrit dans vos cartes est maintenant transmis.' },
   { date: '2026-12-13', origine: 'nous', titre: 'Tout effacer : des documents déposés restaient à l’écran',
     signale: 'Après « Tout effacer » ou la fin d’un parcours, certaines parties montraient encore le CV déposé juste avant.',
     corrige: 'La page redémarre à neuf : il ne reste rien du travail précédent.' },

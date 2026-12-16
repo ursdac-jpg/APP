@@ -223,3 +223,13 @@ test('aucune fonction déclarée deux fois dans les fichiers de « Mon plan » (
     assert.deepEqual(doublons, [], f);
   });
 });
+
+test('le papier « Ce qui revient » arrive entier dans la demande, même quand une partie dépasse 900 signes', () => {
+  const L = require('../modules/mon-plan/logique.js');
+  const etat = L.mplEtatInitial();
+  L.mplPoserVise(etat, 'Trouver un travail stable');
+  const longue = 'Ce qui revient : ' + 'un thème dit en entier. '.repeat(80) + 'DERNIER THÈME';
+  const d = L.mplDemande('{DONNEES}', etat, { pas: null, papier: { date: '2026-12-16', lignes: [longue] }, metiers: [] });
+  assert.ok(longue.length > 900);
+  assert.ok(d.texte.includes('DERNIER THÈME'));
+});

@@ -49,6 +49,8 @@ ministère du Travail, France Travail, économie.gouv.fr), consignée dans `acco
 | `accompagnement-o2r-remobilisation` | L'offre de repérage et de remobilisation (O2R) : pour repartir quand on est très loin de l'emploi (ajoutée le 2026-09-04) |
 | `accompagnement-insertion-par-activite-economique` | L'IAE : travailler tout en étant accompagné (EI, ETTI, ACI, AI) |
 | `accompagnement-clause-sociale-plie` | La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi |
+| `accompagnement-clause-sociale-haute-vienne` | Heures d'insertion des chantiers publics en Haute-Vienne : où trouver le facilitateur |
+| `accompagnement-clause-sociale-dordogne` | Heures d'insertion des chantiers publics en Dordogne : où trouver le facilitateur |
 | `accompagnement-global-et-intensif` | L'accompagnement global, l'accompagnement intensif, et la sous-traitance |
 | `accompagnement-geiq` | Le GEIQ : être embauché par un groupement d'entreprises, en alternance (ajoutée le 2026-09-11) |
 | `accompagnement-financement-des-dispositifs` | Qui paie l'aide au retour à l'emploi, et qui décide ? (ajoutée le 2026-12-13) |

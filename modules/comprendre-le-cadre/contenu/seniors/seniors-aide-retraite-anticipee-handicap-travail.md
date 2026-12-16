@@ -58,7 +58,7 @@ Trois dispositifs peu connus, à ne pas confondre avec la carrière longue.
 
 Votre **caisse de retraite** (Carsat, MSA).
 
-> **La phrase à dire :** « Mon travail m’a usé. Puis-je partir à la retraite avant l’âge habituel ? »
+> **Comment présenter votre demande :** À votre caisse de retraite (Carsat ou MSA), vous pouvez expliquer que votre travail vous a usé et demander si vous pouvez partir à la retraite avant l’âge habituel.
 
 [Carrière longue](fiche:seniors/seniors-carriere-longue-depart-anticipe)
 

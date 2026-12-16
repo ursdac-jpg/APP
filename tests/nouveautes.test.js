@@ -529,3 +529,20 @@ test('Droits et règles : une fois tous les mois lus, la visite suivante les red
   const fonction = code.slice(code.indexOf('function _nvBrancherRegles()'), code.indexOf('function _nvBrancherChiffres()'));
   assert.match(fonction, /\}, _nvRegles\.complet\);\n\}/);
 });
+
+// « Tout » : un nombre sur l'onglet, un total réel, et « Tout voir » montre tout (Denis, 16/12/2026, consigne 962).
+test('« Tout » porte son nombre, « Tout voir » compte les trois zones et les déplie toutes', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
+  assert.ok(src.indexOf("['tout', 'bi-list-ul', 'Tout', nbTout === undefined ? null : nbTout]") !== -1, 'l’onglet Tout a un nombre');
+  assert.ok(src.indexOf('total: r.neufs.length + r.attente.length + r.discussion.length + r.reste.length') !== -1, 'total = zones + mois par mois');
+  assert.ok(src.indexOf("_nvSuiteHtml('nvPlus', 'nvToutVoir', _NV_PAS_REGLES, Math.max(0, vue.reste.length - f.limite), vue.total, false,") !== -1, 'le total affiché est le total réel');
+  assert.ok(src.indexOf('garder(surTout, true)') !== -1, '« Tout voir » bascule l’état tout déplié');
+  assert.ok(src.indexOf('Tout replier') !== -1 && src.indexOf('f.limite >= 1000000 ? _NV_REGLES_PREMIERS : 1000000') !== -1, '« Tout replier » revient à trois cartes par rubrique');
+  assert.ok(src.indexOf('var _NV_ZONE_PREMIERS = { nouveau: 3, avenir: 3, discussion: 3 };') !== -1 && src.indexOf('_NV_REGLES_PREMIERS = 3') !== -1, 'trois cartes ouvertes par rubrique');
+  // Le total d'un onglet « Tout » est la somme des parties exclusives de nvRepartir.
+  const r = L.nvRepartir('regles', [
+    { id: 'a', date: '2026-10-25', statut: 'en_vigueur', depuis: '2026-10-25' },
+    { id: 'b', date: '2026-01-10', statut: 'en_vigueur' }
+  ], '2026-10-26');
+  assert.strictEqual(r.neufs.length + r.attente.length + r.discussion.length + r.reste.length, 2);
+});

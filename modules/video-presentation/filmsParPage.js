@@ -79,6 +79,8 @@
     'comprendre-les-chiffres': 'chiffres',
     'mon-territoire-intro': 'quifaitquoi',
     'mon-territoire': 'quifaitquoi',
+    'les-aides-intro': 'aides',
+    'les-aides': 'aides',
     'employeurs-intro': 'employeurs'
   };
 

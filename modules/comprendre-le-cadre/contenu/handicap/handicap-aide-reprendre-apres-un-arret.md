@@ -53,7 +53,7 @@ Trois moyens peu connus pour ne pas reprendre « tout ou rien ».
 
 Le **médecin du travail**, puis votre **CPAM**. Cap emploi peut aider si le handicap est en cause.
 
-> **La phrase à dire :** « Je suis en arrêt et la reprise m’inquiète. Puis-je avoir une visite de pré-reprise et un essai ? »
+> **Comment présenter votre demande :** À la médecine du travail, vous pouvez expliquer que vous êtes en arrêt et que la reprise vous inquiète, puis demander une visite de pré-reprise et un essai.
 
 [La médecine du travail et l’inaptitude](fiche:handicap/handicap-inaptitude-medecine-du-travail)
 

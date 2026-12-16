@@ -19,7 +19,7 @@ consignée dans `mobilite.collecte.md`.
    - bonus écologique supprimé au 1er juillet 2025 ; leasing social rouvert le 16 juillet 2026 ;
    - Carte Solidaire Nouvelle-Aquitaine : 80 % de réduction, gratuite, valable un an.
 
-## Les 12 fiches
+## Les 13 fiches
 
 | id | titre |
 |---|---|

@@ -1,0 +1,31 @@
+```json
+{
+  "papier": 1,
+  "fin": "complet",
+  "ouverture": "Ce que vous décrivez fait apparaître une place importante pour apprendre, comprendre et voir le résultat concret de votre travail. Vous cherchez un cadre clair, avec des horaires réguliers et une organisation qui permette de garder du temps pour votre vie de famille. Le travail manuel, la réparation et la fabrication occupent également une place importante dans vos envies. Vous accordez aussi une place à l'aide aux autres et à la transmission de ce que vous savez.",
+  "compte": [
+    "Parmi l'essentiel : « Apprendre et comprendre », « Voir un résultat concret » et « Avoir un cadre clair ».",
+    "Vous pouvez accepter : des tâches répétitives, à condition que le travail soit expliqué clairement.",
+    "Vous préférez éviter : rester assis longtemps, travailler de nuit, travailler le week-end, répondre au téléphone ou aux messages toute la journée et conduire pour travailler.",
+    "Salaire minimum : « 1 450 euros net »."
+  ],
+  "revient": [
+    "La réparation et la remise en état des objets apparaissent dans plusieurs expériences et envies : réparer des vélos, remettre des objets en état et réparer plutôt que jeter (Si rien ne m'arrêtait, Ceux qui m'inspirent, Mes expériences, côté ressenti).",
+    "Le travail manuel avec un résultat visible revient à plusieurs reprises, qu'il s'agisse de réparer, de fabriquer ou de remettre des objets en état (Si rien ne m'arrêtait, Ma journée idéale de travail, Mes expériences, côté ressenti).",
+    "Le fait de travailler avec quelques personnes, avec une possibilité d'apprendre auprès d'elles, revient dans votre description du travail en équipe et de la transmission (Ma journée idéale de travail, Comment je veux travailler, Mes expériences, côté ressenti).",
+    "La proximité du lieu de travail et la possibilité de s'y rendre sans voiture reviennent dans vos indications sur le trajet et sur votre manière de travailler (Ma journée idéale de travail, Comment je veux travailler).",
+    "La présence d'un cadre de travail stable et lisible revient dans votre souhait de garder les mêmes horaires et dans votre expérience des consignes changeantes (Comment je veux travailler, Ce qui compte au travail).",
+    "Le travail en extérieur apparaît dans vos envies de jardinage et dans votre souhait de travailler dehors (Si rien ne m'arrêtait, Comment je veux travailler).",
+    "Le calme et le temps en solitaire reviennent dans ce qui vous aide à réfléchir à un problème et à retrouver de l'énergie après une journée de travail (Ceux qui m'inspirent, Comment je veux travailler, Mes expériences, côté ressenti)."
+  ],
+  "deuxDirections": "Une tension apparaît entre le besoin de temps en solitaire pour réfléchir ou retrouver de l'énergie et la place importante accordée au travail en équipe et à l'apprentissage auprès d'autres personnes.",
+  "preciser": "Vous pourriez préciser ce que signifie pour vous un cadre clair au quotidien : les consignes, leur stabilité, la répartition des tâches ou la présence d'un responsable. Il pourrait également être utile de préciser quelle place vous souhaitez donner au travail en extérieur dans votre journée.",
+  "questions": [
+    "Quel résultat concret le travail permet-il de voir à la fin de la journée ?",
+    "Comment les nouvelles tâches et les consignes sont-elles expliquées ?",
+    "Quelle place est accordée au travail en équipe dans la journée ?",
+    "Quelle liberté existe pour organiser son travail et réfléchir à un problème ?",
+    "Quel temps de trajet prévoir et quels moyens de transport permettent de rejoindre le lieu de travail ?"
+  ]
+}
+```

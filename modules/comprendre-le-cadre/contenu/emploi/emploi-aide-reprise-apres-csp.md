@@ -53,6 +53,6 @@ Vous êtes en CSP et vous reprenez un emploi avant la fin : **deux aides** exist
 
 Votre **conseiller France Travail** chargé du CSP.
 
-> **La phrase à dire :** « Je reprends un emploi pendant mon CSP. Puis-je avoir la prime de reclassement ou le complément de salaire ? »
+> **Comment présenter votre demande :** À votre conseiller France Travail chargé du CSP, vous pouvez indiquer que vous reprenez un emploi pendant votre CSP et demander si vous avez droit à la prime de reclassement ou au complément de salaire.
 
 [Le contrat de sécurisation professionnelle](fiche:emploi/emploi-csp)

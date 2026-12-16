@@ -57,7 +57,7 @@ La facture, vos justificatifs de ressources, et pour le téléphone l’attestat
 
 Le **CCAS** ou la mairie, le **FSL** du département, et **Orange** pour la réduction sur le téléphone fixe.
 
-> **La phrase à dire :** « Je n’arrive plus à payer mes factures. Qu’est-ce qui existe pour m’aider ? »
+> **Comment présenter votre demande :** Au CCAS, à la mairie ou auprès du FSL, vous pouvez expliquer que vous n’arrivez plus à payer vos factures et demander quelles aides existent.
 
 [Le chèque énergie et les factures d’énergie](fiche:logement/logement-cheque-energie-et-factures-impayees)
 

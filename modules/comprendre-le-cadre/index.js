@@ -371,7 +371,7 @@ var RAYON_LABEL = {
     quoi: "Micro-entreprise, société, coopérative d'activité et d'emploi, aides à la création." },
   employeurs: { icone: 'bi-building', titre: 'Employeurs et entrepreneurs',
     quoi: "Ce que représente une embauche pour un employeur : obligations, coût réel, période d'essai, licenciement, aides pour recruter." },
-  jeunes: { icone: 'bi-backpack2', titre: 'Moins de 26 ans',
+  jeunes: { icone: 'bi-person-walking', titre: 'Moins de 26 ans',
     quoi: "Mission Locale et contrat d'engagement jeune, école de la deuxième chance, EPIDE, service civique, obligation de formation des 16-18 ans, écoles de production, accompagnement intensif jeunes." },
   seniors: { icone: 'bi-hourglass-split', titre: 'Travailler après 50 ans et retraite',
     quoi: "Aménager sa fin de carrière, la retraite progressive, le cumul emploi-retraite, le départ et la mise à la retraite, où s'informer sur ses droits." },
@@ -567,7 +567,7 @@ var COMPRENDRE_LE_CADRE_PHRASE_COMMUNE_PERIMEE = "Les montants, les durées et l
   "le plus sûr est de consulter les sources officielles indiquées plus bas, ou de demander à un conseiller.";
 // Le texte que voit la personne : le texte precis tant que la fiche est a jour, sinon la phrase generale de la fiche (ou la phrase commune).
 function _comprendreLeCadreCorpsAffiche(f, aujourdhui) {
-  if (!_comprendreLeCadreFichePerimee(f, aujourdhui || _comprendreLeCadreAujourdhui())) { return _comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduBlocsAide(f.corps) : _comprendreLeCadreRenduCorps(f.corps); }
+  if (!_comprendreLeCadreFichePerimee(f, aujourdhui || _comprendreLeCadreAujourdhui())) { return _comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduBlocsAide(f.corps, f.id) : _comprendreLeCadreRenduCorps(f.corps); }
   var phrase = String(f.phrase_generale || '').trim() || COMPRENDRE_LE_CADRE_PHRASE_COMMUNE_PERIMEE;
   return '<p data-cadre-phrase-generale="' + (String(f.phrase_generale || '').trim() ? 'fiche' : 'commune') + '">' + phrase + '</p>';
 }
@@ -943,39 +943,153 @@ function _comprendreLeCadreRenduMorceauAide(morceau, titre) {
   }
   return _comprendreLeCadreRenduCorps(morceau);
 }
-function _comprendreLeCadreRenduBlocsAide(corps) {
+function _comprendreLeCadreRenduBlocsAide(corps, ficheId) {
   var parties = String(corps).replace(/\r\n/g, '\n').split(/^## +(.+?)[ \t]*$/m);
   var intro = parties[0].trim() ? '<div class="cc-aide-intro">' + _comprendreLeCadreRenduCorps(parties[0].trim()) + '</div>' : '';
-  var blocs = '';
+  var blocs = '', verifAdresse = _comprendreLeCadreRenduVerifierAdresse(ficheId), verifPlacee = false;
   for (var i = 1; i < parties.length; i += 2) {
     var titre = parties[i];
+    if (verifAdresse && !verifPlacee && titre === 'Comment ça se passe') { blocs += verifAdresse; verifPlacee = true; }
     var contenu = String(parties[i + 1] || '').trim().split(/\n\s*\n/).map(function (m) { return _comprendreLeCadreRenduMorceauAide(m, titre); }).join('');
     blocs += '<section class="cc-aide-bloc' + (COMPRENDRE_LE_CADRE_BLOCS_DEMI.indexOf(titre) !== -1 ? ' cc-aide-demi' : '') + '">' +
       '<h2 class="cc-aide-titre"><i class="bi ' + (COMPRENDRE_LE_CADRE_ICONES_BLOCS[titre] || 'bi-info-circle') + '" aria-hidden="true"></i> ' + titre + '</h2>' + contenu + '</section>';
   }
+  if (verifAdresse && !verifPlacee) { blocs += verifAdresse; }
   return intro + '<div class="cc-aide-grille">' + blocs + '</div>';
 }
 
-// « Aller plus loin » : le texte que la personne copie chez l'assistant en ligne. Rien de personnel n'y entre.
-function _comprendreLeCadrePromptAide(titre) {
-  return 'Je cherche des informations sur une aide en France : « ' + titre + ' ».\n' +
-    'Explique-moi avec des mots simples : qui peut la recevoir, son montant actuel, les démarches, et ce que je peux demander ensuite.\n' +
-    'Pour chaque information, donne le lien de la source officielle et sa date. Si tu n\'es pas sûr, dis-le.\n' +
-    'Ne me demande aucun renseignement personnel.\n' +
-    'Ma question en plus :';
+// « Vérifier une adresse » (consignes 953 et 954) : la personne ouvre le site officiel, tape son adresse là-bas (l'application ne la voit jamais),
+// puis revient cliquer sur ce que le site a répondu. Rien n'est enregistré. Les chiffres ne sont jamais répétés ici : ils restent dans le texte de la fiche.
+// Les fiches qui l'affichent et leurs questions : AIDES_VERIFIER_ADRESSE (data/aides.js).
+var COMPRENDRE_LE_CADRE_VERIF_ADRESSE = {
+  qpv: {
+    question: 'Mon logement est-il dans un quartier prioritaire ?', qui: 'C’est l’adresse où vous habitez qui compte.',
+    etape1: 'Tapez votre adresse sur le site officiel', bouton: 'Ouvrir l’outil officiel (SIG Ville)', url: 'https://sig.ville.gouv.fr/page/174',
+    etape2: 'Que répond le site ?', oui: 'Mon adresse est dans un quartier prioritaire', non: 'Elle n’y est pas', nsp: 'Je n’arrive pas à savoir',
+    reponses: {
+      oui: '<p><strong>Vous faites partie des personnes visées par les heures d’insertion des marchés publics.</strong> Ce ne sont pas des aides versées : ce sont des heures de travail réservées, sur des chantiers, aux personnes éloignées de l’emploi.</p>' +
+        '<p>Pour savoir s’il y en a près de chez vous, parlez-en à France Travail ou à la Mission locale. La phrase toute prête se trouve plus bas dans cette fiche, dans « Comment présenter votre demande ».</p>',
+      non: '<p><strong>Cette adresse n’est pas dans un quartier prioritaire</strong>, donc ce motif ne s’applique pas à vous. D’autres situations peuvent ouvrir l’accès aux heures d’insertion : demandez à France Travail ou à la Mission locale.</p>',
+      nsp: '<p>Pas de souci. Vous pouvez poser la question directement à France Travail ou à la Mission locale, avec votre adresse : ils savent la vérifier.</p>'
+    }
+  },
+  frr: {
+    question: 'L’entreprise est-elle dans une zone rurale aidée ?', qui: 'C’est la commune où vous travaillerez qui compte, pas celle où vous habitez. Si vous ne la connaissez pas encore, laissez cette question de côté.',
+    etape1: 'Choisissez la commune de l’entreprise sur le simulateur officiel', bouton: 'Ouvrir le simulateur officiel (Service Public)', url: 'https://www.service-public.gouv.fr/simulateur/calcul/zonageFranceRuralitesRevitalisation',
+    etape2: 'Que répond le simulateur ?', oui: 'La commune est en zone rurale aidée', non: 'Elle n’y est pas', nsp: 'Je n’arrive pas à savoir',
+    reponses: {
+      oui: '<p><strong>L’entreprise peut avoir moins de cotisations à payer, pendant une durée limitée, en vous embauchant</strong>, si elle remplit les conditions indiquées plus haut dans cette fiche. Rien n’est versé à la personne embauchée. C’est l’employeur qui fait la demande à la Dreets.</p>' +
+        '<p>Si vous le souhaitez, vous pouvez le lui dire ; vous n’y êtes pas obligé.</p>',
+      non: '<p><strong>La commune n’est pas en zone rurale aidée</strong>, donc cette exonération ne s’applique pas. L’entreprise peut avoir droit à d’autres aides, selon votre situation.</p>' +
+        '<p><button type="button" class="btn btn-outline-secondary btn-sm" data-cadre-aide-fiche="employeurs/employeurs-aides-a-embauche"><i class="bi bi-journal-text" aria-hidden="true"></i> Les aides financières pour recruter</button></p>',
+      nsp: '<p>Pas de souci. La Dreets ou le conseiller entreprise de France Travail peut vérifier avec l’employeur.</p>'
+    }
+  },
+  // Pour créer son activité (ACRE) : c'est l'adresse où s'exerce l'activité qui compte, pas celle du logement (Service Public F11677, relue le 16/12/2026).
+  'qpv-activite': {
+    question: 'L’adresse de mon activité est-elle dans un quartier prioritaire ?', qui: 'C’est l’adresse où s’exerce l’activité qui compte, pas celle de votre logement. Si vous ne la connaissez pas encore, laissez cette question de côté.',
+    etape1: 'Tapez l’adresse de l’activité sur le site officiel', bouton: 'Ouvrir l’outil officiel (SIG Ville)', url: 'https://sig.ville.gouv.fr/page/174',
+    etape2: 'Que répond le site ?', oui: 'L’adresse de mon activité est dans un quartier prioritaire', non: 'Elle n’y est pas', nsp: 'Je n’arrive pas à savoir',
+    reponses: {
+      oui: '<p><strong>Vous pouvez demander l’ACRE, qui réduit vos cotisations sociales au démarrage.</strong> Il faudra justifier de l’adresse où s’exerce l’activité. Les autres conditions de l’ACRE, indiquées plus haut dans cette fiche, s’appliquent aussi.</p>',
+      non: '<p><strong>Cette adresse n’est pas dans un quartier prioritaire</strong>, donc ce motif ne s’applique pas à vous. D’autres situations peuvent ouvrir droit à l’ACRE : elles sont indiquées plus haut.</p>',
+      nsp: '<p>Pas de souci. Vous pouvez poser la question à l’Urssaf, qui traite la demande d’ACRE, avec l’adresse de l’activité.</p>'
+    }
+  },
+  'frr-activite': {
+    question: 'La commune de mon activité est-elle dans une zone rurale aidée ?', qui: 'C’est la commune où s’exerce l’activité qui compte, pas celle où vous habitez.',
+    etape1: 'Choisissez la commune sur le simulateur officiel', bouton: 'Ouvrir le simulateur officiel (Service Public)', url: 'https://www.service-public.gouv.fr/simulateur/calcul/zonageFranceRuralitesRevitalisation',
+    etape2: 'Que répond le simulateur ?', oui: 'La commune est en zone rurale aidée', non: 'Elle n’y est pas', nsp: 'Je n’arrive pas à savoir',
+    reponses: {
+      oui: '<p><strong>Vous pouvez demander l’ACRE, qui réduit vos cotisations sociales au démarrage.</strong> Il faudra justifier de l’adresse où s’exerce l’activité. Les autres conditions de l’ACRE s’appliquent aussi.</p>',
+      non: '<p><strong>La commune n’est pas en zone rurale aidée</strong>, donc ce motif ne s’applique pas à vous. D’autres situations peuvent ouvrir droit à l’ACRE : elles sont indiquées plus haut.</p>',
+      nsp: '<p>Pas de souci. Vous pouvez poser la question à l’Urssaf, qui traite la demande d’ACRE, avec l’adresse de l’activité.</p>'
+    }
+  }
+};
+function _comprendreLeCadreRenduVerifierAdresse(ficheId) {
+  if (typeof AIDES_VERIFIER_ADRESSE === 'undefined' || !ficheId) { return ''; }
+  var codes = (AIDES_VERIFIER_ADRESSE[ficheId] || []).filter(function (c) { return COMPRENDRE_LE_CADRE_VERIF_ADRESSE[c]; });
+  if (!codes.length) { return ''; }
+  var cartes = codes.map(function (c) {
+    var v = COMPRENDRE_LE_CADRE_VERIF_ADRESSE[c];
+    var boutons = ['oui', 'non', 'nsp'].map(function (r) {
+      return '<button type="button" class="btn btn-outline-primary btn-sm" data-cadre-verif="' + c + ':' + r + '" aria-pressed="false">' + v[r] + '</button>';
+    }).join('');
+    var reponses = ['oui', 'non', 'nsp'].map(function (r) {
+      return '<div class="cc-verif-reponse" data-cadre-verif-rep="' + c + ':' + r + '" hidden>' + v.reponses[r] + '</div>';
+    }).join('');
+    return '<div class="cc-verif-carte" data-cadre-verif-carte="' + c + '">' +
+      '<h3 class="cc-verif-question">' + v.question + '</h3><p class="cc-verif-qui">' + v.qui + '</p>' +
+      '<p class="cc-verif-etape">1. ' + v.etape1 + '</p><p class="mb-2">' + boutonExterneHtml(v.url, v.bouton, { petit: true }) + '</p>' +
+      '<p class="cc-verif-etape">2. ' + v.etape2 + '</p><div class="d-flex flex-wrap gap-2">' + boutons + '</div>' + reponses + '</div>';
+  }).join('');
+  return '<section class="cc-aide-bloc" data-cadre-verifier-adresse="' + ficheId + '">' +
+    '<h2 class="cc-aide-titre"><i class="bi bi-pin-map" aria-hidden="true"></i> ' + (codes.length > 1 ? 'Vérifier une adresse' : 'Vérifier mon adresse') + '</h2>' +
+    '<p class="cc-verif-rassure"><strong>Votre adresse n’est jamais tapée dans cette application.</strong> Vous la saisissez sur le site officiel de l’État, dans un nouvel onglet. Vous revenez ensuite ici.</p>' +
+    cartes + '</section>';
 }
+// Un clic sur « Oui / Non / Je n'arrive pas à savoir » montre la réponse correspondante de la même question (une seule à la fois).
+function _comprendreLeCadreClicVerifierAdresse(evenement) {
+  var bouton = evenement.target && evenement.target.closest ? evenement.target.closest('[data-cadre-verif]') : null;
+  if (!bouton) { return; }
+  var valeur = bouton.getAttribute('data-cadre-verif'), code = valeur.split(':')[0];
+  var carte = bouton.closest('[data-cadre-verif-carte]');
+  if (!carte) { return; }
+  Array.prototype.forEach.call(carte.querySelectorAll('[data-cadre-verif]'), function (b) {
+    var actif = b === bouton;
+    b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+    b.classList.toggle('active', actif);
+  });
+  Array.prototype.forEach.call(carte.querySelectorAll('[data-cadre-verif-rep]'), function (r) {
+    r.hidden = r.getAttribute('data-cadre-verif-rep') !== valeur;
+  });
+}
+if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('click', _comprendreLeCadreClicVerifierAdresse); }
+
+// « Une question sur cette aide » : la brique « Décrire ma situation » (modules/les-aides/situation.js), la même que sur la page Les aides (consignes 932 et 938).
+// Le message est construit par la brique ; rien n'est enregistré et la réponse reste chez l'assistant en ligne.
 function _comprendreLeCadreRenduQuestionAide(f) {
-  return '<div class="cc-aide-bloc mt-3" data-cadre-aide-question>' +
-    '<h2 class="cc-aide-titre"><i class="bi bi-compass" aria-hidden="true"></i> Aller plus loin</h2>' +
-    '<p class="mb-2">Un complément avec l\'assistant en ligne, pour une question précise.</p>' +
-    '<button type="button" class="btn btn-primary" data-cadre-aide-preparer aria-expanded="false">Préparer ma question</button>' +
-    '<div class="mt-2" data-cadre-aide-zone hidden>' +
-      '<textarea class="comprendre-le-cadre-textarea" rows="7" aria-label="Texte à copier">' + _comprendreLeCadreEchapper(_comprendreLeCadrePromptAide(f.titre)) + '</textarea>' +
-      '<button type="button" class="btn btn-outline-secondary mb-2" data-cadre-aide-copier><i class="bi bi-clipboard" aria-hidden="true"></i> Copier le texte</button>' +
-      _comprendreLeCadreLiensAssistants() +
-      '<div class="comprendre-le-cadre-encart mt-2"><i class="bi bi-info-circle"></i> La réponse peut contenir des erreurs. Vérifiez sur les sources officielles avant de compter dessus.</div>' +
-    '</div>' +
+  if (typeof lesAidesSituationHtml !== 'function') { return ''; }
+  var nom = function () { return typeof lesAidesSituationNomDepartement === 'function' ? lesAidesSituationNomDepartement(_comprendreLeCadreDepartementCourant()) : ''; };
+  return '<div class="cc-aide-bloc mt-3" data-cadre-aide-question>' + lesAidesSituationHtml('fiche-' + f.id, {
+    aide: f.titre,
+    libelle: function () { return { bouton: 'J’ai une question sur cette aide', aide: 'Cumul avec une autre aide, votre statut, votre cas particulier…' }; },
+    chips: function () { return nom() ? [{ id: 'dep', kind: 'dep', texte: nom(), affiche: 'Mon département : ' + nom() }] : []; },
+    titreChoix: 'Ce que nous savons déjà',
+    libelleTexte: 'Ma question',
+    exemple: 'Par exemple : est-ce que je peux la recevoir si je travaille à temps partiel ?'
+  }) + '</div>';
+}
+// « Où faire la demande » : la page officielle de l'aide (première source vérifiée de la fiche) et les guichets de SON département, tirés de « Qui fait quoi » (AIDES_GUICHETS, data/aides.js). Jamais vide : au pire, la page officielle.
+function _comprendreLeCadreGuichetsDeLaFiche(f) {
+  if (typeof AIDES_GUICHETS === 'undefined' || typeof AIDES_GUICHETS_TYPES === 'undefined') { return []; }
+  return (AIDES_GUICHETS[f.id] || []).filter(function (c) { return AIDES_GUICHETS_TYPES[c]; }).map(function (c) {
+    var t = AIDES_GUICHETS_TYPES[c];
+    return { code: c, type: t[0], motif: t[1], libelle: t[2], etendu: !!t[3] };
+  });
+}
+function _comprendreLeCadreRenduOuDemander(f) {
+  var officielle = (f.sourcesResolues || []).filter(function (s) { return s.verifie && s.url; })[0];
+  var guichets = _comprendreLeCadreGuichetsDeLaFiche(f);
+  if (!officielle && !guichets.length) { return ''; }
+  return '<div class="cc-aide-bloc mt-3" data-cadre-ou-demander="' + f.id + '">' +
+    '<h2 class="cc-aide-titre"><i class="bi bi-geo-alt" aria-hidden="true"></i> Où faire la demande</h2>' +
+    (officielle ? '<p class="mb-2">Pour faire la demande ou en savoir plus, la page officielle :</p><p class="mb-2">' + boutonExterneHtml(officielle.url, 'Ouvrir la page officielle', { petit: true }) + '</p>' : '') +
+    (guichets.length ? '<p class="mb-1">Pour être reçu ou accompagné près de chez vous :</p><div data-cadre-ou-demander-zone></div>' : '') +
   '</div>';
+}
+// Remplit la zone des guichets une fois la fiche affichée (la liste de « Qui fait quoi » se charge à part).
+function _comprendreLeCadreCompleterOuDemander(f) {
+  var zone = document.querySelector('[data-cadre-ou-demander-zone]');
+  var guichets = _comprendreLeCadreGuichetsDeLaFiche(f);
+  if (!zone || !guichets.length || typeof monTerritoireStructuresDesGuichets !== 'function') { return; }
+  monTerritoireStructuresDesGuichets(guichets, function (rep) {
+    if (!zone.isConnected) { return; }
+    if (!rep) { return; }
+    if (rep.sansDepartement) { zone.innerHTML = '<p class="small text-muted mt-2 mb-0">Indiquez votre département (en haut de la page « Les aides ») pour voir ici les structures près de chez vous.</p>'; return; }
+    zone.innerHTML = rep.html || '<p class="small text-muted mt-2 mb-0">Aucune structure de cette liste n\'est enregistrée pour votre département : la page officielle ci-dessus indique où s\'adresser.</p>';
+  });
 }
 function _comprendreLeCadreOuvrirFicheLieeAide(reference) {
   var parties = String(reference).split('/'), rayon = parties[0], id = parties[1], e = _comprendreLeCadreEtat;
@@ -987,27 +1101,14 @@ function _comprendreLeCadreOuvrirFicheLieeAide(reference) {
     window.scrollTo(0, 0);
     return;
   }
+  // Fiche lue depuis « Les aides » : la fiche liée s'ouvre de la même façon (une seule fiche lue, jamais l'écran de « Comprendre le cadre »).
+  if (e.ecran === 'fiche' && e.depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id); return; }
   comprendreLeCadreOuvrirFiche(rayon, id);
 }
 // Un seul écouteur pour toutes les fiches d'aide, où qu'elles soient lues (écran du module, lecture sur place depuis les Nouveautés).
 function _comprendreLeCadreClicAide(evenement) {
-  var cible = evenement.target && evenement.target.closest ? evenement.target.closest('[data-cadre-aide-fiche], [data-cadre-aide-preparer], [data-cadre-aide-copier]') : null;
-  if (!cible) { return; }
-  if (cible.hasAttribute('data-cadre-aide-fiche')) { _comprendreLeCadreOuvrirFicheLieeAide(cible.getAttribute('data-cadre-aide-fiche')); return; }
-  var bloc = cible.closest('[data-cadre-aide-question]'), zone = bloc.querySelector('[data-cadre-aide-zone]');
-  if (cible.hasAttribute('data-cadre-aide-preparer')) {
-    var ouvrir = zone.hasAttribute('hidden');
-    if (ouvrir) { zone.removeAttribute('hidden'); } else { zone.setAttribute('hidden', ''); }
-    cible.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
-    cible.textContent = ouvrir ? 'Cacher ma question' : 'Préparer ma question';
-    return;
-  }
-  var texte = zone.querySelector('textarea'), avant = cible.innerHTML;
-  var dire = function (message) { cible.textContent = message; setTimeout(function () { cible.innerHTML = avant; }, 2500); };
-  texte.select();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(texte.value).then(function () { dire('Texte copié'); }, function () { dire('Texte sélectionné : faites Ctrl+C'); });
-  } else { dire('Texte sélectionné : faites Ctrl+C'); }
+  var cible = evenement.target && evenement.target.closest ? evenement.target.closest('[data-cadre-aide-fiche]') : null;
+  if (cible) { _comprendreLeCadreOuvrirFicheLieeAide(cible.getAttribute('data-cadre-aide-fiche')); }
 }
 if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('click', _comprendreLeCadreClicAide); }
 
@@ -2166,7 +2267,8 @@ function _comprendreLeCadreChargerAccueilExtra() {
     }).filter(Boolean);
     _comprendreLeCadreCacheSourcesOfficielles = _comprendreLeCadreParserSourcesOfficielles(r[1], r[2]);
     _comprendreLeCadreAccueilExtraEtat = 'ok';
-    if (_comprendreLeCadreEtat.ecran === 'accueil') { pageComprendreLeCadre(); }
+    // Seulement si l'accueil du module est bien à l'écran : sinon il recouvrait l'attente d'une fiche (défaut vu dans le film, 16/12/2026).
+    if (_comprendreLeCadreEtat.ecran === 'accueil' && document.getElementById('comprendreLeCadreOutils')) { pageComprendreLeCadre(); }
   }).catch(function () { _comprendreLeCadreAccueilExtraEtat = 'erreur'; });
 }
 
@@ -2669,6 +2771,7 @@ function _comprendreLeCadreRenduListeFiches(idRayon, fiches) {
       return '' +
         '<button type="button" class="btn btn-outline-secondary text-start w-100 mb-2' + (f.statut === 'abandonne' ? ' comprendre-le-cadre-fiche-abandonnee' : '') + '" data-comprendre-le-cadre-ouvrir-fiche="' + f.id + '">' +
           (f.statut === 'abandonne' ? _comprendreLeCadrePastilleAbandon() : '') +
+          (_comprendreLeCadreEstFicheAide(f.corps) ? '<span class="d-block mb-1">' + _comprendreLeCadrePastilleAide() + '</span>' : '') +
           '<span class="d-block fw-semibold">' + f.titre + '</span>' +
           (f.pour_qui ? '<span class="d-block small text-muted mt-1">' + f.pour_qui + '</span>' : '') +
         '</button>';
@@ -2689,6 +2792,11 @@ function _comprendreLeCadreRenduErreurChargement(libelleRetour) {
 // (depuis quand, combien de temps, pourquoi, par quoi c'est remplacé), écrite dans les champs « abandonne_le » et « abandon_explication ».
 function _comprendreLeCadrePastilleAbandon() {
   return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--aban"><i class="bi bi-x-circle" aria-hidden="true"></i> Abandonné</span>';
+}
+// Repère des fiches au format d'aide (« En bref », « Pour qui ? », « Où s'adresser »...) : dans la liste d'un rayon et en haut de la fiche, pour qu'on les distingue
+// des fiches qui expliquent (16/12/2026). Le repère ne cite pas « Les aides » : cette page n'est pas encore ouverte au public.
+function _comprendreLeCadrePastilleAide() {
+  return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--aide"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Aide</span>';
 }
 function _comprendreLeCadreBandeauAbandon(f) {
   if (!f || f.statut !== 'abandonne') { return ''; }
@@ -2730,12 +2838,10 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
   // (ecran 'fiche'), qui pose aussi le bouton "colle" (definirRetourModuleExterne(),
   // app.js) pour que la personne retrouve cette fiche EXACTEMENT, meme
   // apres avoir navigue entre plusieurs fiches du Lexique.
-  var voirAussiLexique = (f.voir_aussi_lexique || []).map(function (idLex) {
-    var ficheLex = (typeof _lexiqueTrouverFiche === 'function') ? _lexiqueTrouverFiche(idLex) : null;
-    if (!ficheLex) { return ''; }
-    return '<button type="button" class="btn btn-outline-secondary btn-sm me-2 mb-2" data-voir-aussi-lexique="' + idLex + '">' +
-      '<i class="bi bi-book"></i> ' + ficheLex.titre + ' (Lexique)</button>';
-  }).join('');
+  // Retour Denis 2026-12-16 : ces boutons doublonnaient « Mots de cette page expliqués dans le Lexique », tout en bas de la page. Les mots choisis à la main ne sont plus des boutons ici :
+  // un marqueur caché les ajoute à la liste du bas (modules/lexique/index.js, `data-mots-page-ajout`), donc aucun renvoi n'est perdu et chaque mot n'apparaît qu'une fois.
+  var motsChoisisAMain = (f.voir_aussi_lexique || []).filter(function (idLex) { return typeof _lexiqueTrouverFiche === 'function' && _lexiqueTrouverFiche(idLex); }).join(' ');
+  var marqueMotsChoisis = (!enLigne && motsChoisisAMain) ? '<span data-mots-page-ajout="' + motsChoisisAMain + '" hidden></span>' : '';
   // TACHE (retour Denis 2026-09-12) : le titre seul ne disait pas la vraie
   // valeur ajoutee du Lexique. 1ere formulation ecartee ("explique ce mot
   // plus en detail") : pas toujours vrai, la fiche du Cadre est parfois
@@ -2753,23 +2859,23 @@ function _comprendreLeCadreRenduFiche(f, enLigne) {
         '<i class="bi bi-bar-chart"></i> ' + f.voir_aussi_chiffres + ' (Comprendre les chiffres)</button>'
     : '';
   var phrasesVoirAussi = '' +
-    (voirAussiLexique ? '<p class="text-muted small mb-2">Le Lexique relie ce mot à d\'autres mots et expressions du même sujet, pour naviguer de l\'un à l\'autre.</p>' : '') +
     (voirAussiChiffres ? '<p class="text-muted small mb-2">Comprendre les chiffres montre, pour votre territoire, les chiffres réels derrière cette question.</p>' : '');
-  var blocVoirAussi = (voirAussiLexique || voirAussiChiffres)
+  var blocVoirAussi = voirAussiChiffres
     ? '<div class="comprendre-le-cadre-encart mt-4">' +
         '<p class="fw-semibold mb-1">Pour aller plus loin :</p>' +
-        phrasesVoirAussi + voirAussiLexique + voirAussiChiffres +
+        phrasesVoirAussi + voirAussiChiffres +
       '</div>'
     : '';
   return '' +
-    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreEtat.ficheOrigine ? 'Retour à la fiche précédente' : (_comprendreLeCadreEtat.depuisAides ? 'Retour aux aides' : 'Retour au rayon')) + '<h1>' + f.titre + '</h1>') +
+    (enLigne ? '' : _comprendreLeCadreRenduBoutonRetour(_comprendreLeCadreEtat.ficheOrigine ? 'Retour à la fiche précédente' : (_comprendreLeCadreEtat.depuisAides ? 'Retour aux aides' : 'Retour au rayon')) + '<h1>' + f.titre + '</h1>' + (_comprendreLeCadreEstFicheAide(f.corps) ? '<p class="comprendre-le-cadre-repere-aide">' + _comprendreLeCadrePastilleAide() + '</p>' : '')) +
     _comprendreLeCadreBandeauAbandon(f) +
     // Passé six mois, un « Utile si... » qui cite un âge, une durée ou un montant n'est plus affiché (même raison que le texte : il a pu changer) ; la phrase générale dit à qui la fiche s'adresse.
     ((!enLigne && f.pour_qui && !(_comprendreLeCadreCiteDesChiffres(f.pour_qui) && _comprendreLeCadreFichePerimee(f, _comprendreLeCadreAujourdhui()))) ? '<p class="text-muted">' + f.pour_qui + '</p>' : '') +
     _comprendreLeCadreAvertissementPerime(f) +
     '<div class="comprendre-le-cadre-corps">' + _comprendreLeCadreCorpsAffiche(f) + '</div>' +
+    ((!enLigne && _comprendreLeCadreEstFicheAide(f.corps)) ? _comprendreLeCadreRenduOuDemander(f) : '') +
     (_comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduQuestionAide(f) : '') +
-    (enLigne ? '' : blocVoirAussi) +
+    (enLigne ? '' : blocVoirAussi) + marqueMotsChoisis +
     '<div class="comprendre-le-cadre-fiche-verif mt-4">' +
       '<p class="comprendre-le-cadre-verif-ligne">' +
         '<i class="bi bi-calendar-check"></i> Information vérifiée le ' +
@@ -3641,6 +3747,8 @@ function _comprendreLeCadreOuvrirRayon(id) {
 // pour repartir vers le module d'origine. Meme signature que
 // lexiqueOuvrirFiche() (modules/lexique/index.js).
 function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanceRoute, provenanceRetour, depuisAides) {
+  // Ouverte depuis « Les aides » (consignes 960 et 965) : on ne lit QUE cette fiche (3 fichiers au lieu d'une soixantaine) et l'écran de « Comprendre le cadre » n'est jamais dessiné avant elle.
+  if (depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId); return; }
   naviguerVers('comprendre-le-cadre');
   if (typeof historiqueInterneRemplacerProchain === 'function') { historiqueInterneRemplacerProchain(); }
   var onRetourRayon = function () { _comprendreLeCadreEtat.ecran = 'accueil'; pageComprendreLeCadre(); };
@@ -3652,7 +3760,7 @@ function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanc
     _comprendreLeCadreEtat.fiches = fiches;
     _comprendreLeCadreEtat.ficheId = ficheId;
     _comprendreLeCadreEtat.ficheOrigine = '';
-    _comprendreLeCadreEtat.depuisAides = !!depuisAides;   // ouverte depuis la page « Les aides » : « Retour » y ramène
+    _comprendreLeCadreEtat.depuisAides = false;
     pageComprendreLeCadre();
     if (provenanceLabel && typeof definirRetourModuleExterne === 'function') {
       definirRetourModuleExterne(provenanceLabel, provenanceRetour, provenanceRoute, 'comprendre-le-cadre');
@@ -3661,6 +3769,40 @@ function comprendreLeCadreOuvrirFiche(rayon, ficheId, provenanceLabel, provenanc
     _comprendreLeCadreAfficherTransitoire(_comprendreLeCadreRenduErreurChargement(), onRetourRayon, 'accueil');
   });
 }
+
+// Attente d'une fiche ouverte depuis « Les aides » : écran neutre, sans l'interface de « Comprendre le cadre » (consigne 960).
+var _comprendreLeCadreJetonAides = 0;
+function _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId) {
+  var jeton = ++_comprendreLeCadreJetonAides;
+  // L'attente (« Retour aux aides » + « Chargement... ») s'affiche tout de suite, sans changer de page : si la personne revient, l'ouverture est annulée.
+  _comprendreLeCadreAfficherAttenteAides(function () { _comprendreLeCadreJetonAides++; });
+  _comprendreLeCadreChargerUneFiche(rayon, ficheId, function (fiche) {
+    if (jeton !== _comprendreLeCadreJetonAides) { return; }
+    _comprendreLeCadreEtat.ecran = 'fiche';
+    _comprendreLeCadreEtat.rayon = rayon;
+    _comprendreLeCadreEtat.fiches = _comprendreLeCadreCache[rayon] || [fiche];
+    _comprendreLeCadreEtat.ficheId = ficheId;
+    _comprendreLeCadreEtat.ficheOrigine = '';
+    _comprendreLeCadreEtat.depuisAides = true;   // « Retour » ramène à la page « Les aides »
+    naviguerVers('comprendre-le-cadre');   // un seul dessin : la fiche
+  }, function () {
+    if (jeton !== _comprendreLeCadreJetonAides) { return; }
+    naviguerVers('comprendre-le-cadre');
+    _comprendreLeCadreAfficherTransitoire(_comprendreLeCadreRenduErreurChargement(), function () { _comprendreLeCadreEtat.ecran = 'accueil'; pageComprendreLeCadre(); }, 'accueil');
+  });
+}
+function comprendreLeCadrePrechargerFiche(rayon, ficheId) {
+  if (!rayon || !ficheId) { return; }
+  _comprendreLeCadreChargerUneFiche(rayon, ficheId, function () {}, function () {});
+}
+function _comprendreLeCadreAfficherAttenteAides(onRetour) {
+  var piedFixe = (typeof barreNavigation === 'function')
+    ? '<div class="barre-navigation-fixe">' + barreNavigation('cv', null, null, { onclickPrecedent: "naviguerVers('les-aides')" }) + '</div>'
+    : '';
+  app.innerHTML = '<div class="page-catalogue-contenu">' + _comprendreLeCadreRenduBoutonRetour('Retour aux aides') + '<p class="text-muted" role="status">Chargement...</p></div>' + piedFixe;
+  _comprendreLeCadreBrancherRetour(function () { if (onRetour) { onRetour(); } naviguerVers('les-aides'); });
+}
+// Chargement à l'avance des fiches d'un rayon (cache) : appelé quand le pointeur ou le clavier arrive sur une carte de « Les aides », pour que la fiche s'ouvre sans attente.
 
 // Point d'entrée public pour arriver directement sur la liste des fiches d'UN rayon depuis un autre module (Qui fait quoi -> Cadre), avec le bouton
 // « Revenir à ... » (definirRetourModuleExterne). Même patron que comprendreLeCadreOuvrirFiche().
@@ -3784,33 +3926,12 @@ function pageComprendreLeCadre() {
     corpsHTML = _comprendreLeCadreRenduFiche(fiche);
     brancherCorps = function () {
       _comprendreLeCadreBrancherRetour(_comprendreLeCadreAllerVersPrecedent);
-      // TACHE (audit croise Lexique/Cadre/Chiffres, 2026-09-12) : autant de
-      // boutons "Pour aller plus loin" que de fiches liees en frontmatter
-      // (voir_aussi_lexique) -- generalise depuis la demo validee par Denis
-      // sur emploi-csp -> Lexique "csp".
-      document.querySelectorAll('[data-voir-aussi-lexique]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var idLexique = this.dataset.voirAussiLexique;
-          var ecranActuel = _comprendreLeCadreEtat.ecran;
-          var ficheActuelle = _comprendreLeCadreEtat.ficheId;
-          var revenirALaPlace = typeof memoriserPositionPourRetour === 'function' ? memoriserPositionPourRetour() : null; // consigne 146 : retour à la même place
-          // TACHE (retour Denis 2026-09-12 : "les deux boutons font la meme
-          // chose") : le "Retour" local de la fiche Lexique (1er argument)
-          // n'est PLUS ce chemin -- laisse a null, il garde son
-          // comportement habituel (retour a la recherche du Lexique). Seul
-          // le bouton qui colle (5e argument, provenanceRetour) ramene ici.
-          lexiqueOuvrirFiche(idLexique, null, 'Comprendre le cadre', 'comprendre-le-cadre', function () {
-            _comprendreLeCadreEtat.ecran = ecranActuel;
-            _comprendreLeCadreEtat.ficheId = ficheActuelle;
-            naviguerVers('comprendre-le-cadre');
-            if (revenirALaPlace) { revenirALaPlace(); }
-          });
-        });
-      });
+      // Les renvois vers le Lexique (voir_aussi_lexique) passent par « Mots de cette page expliqués dans le Lexique », en bas de la page (retour Denis 2026-12-16).
       // TACHE (extension Comprendre les chiffres, 2026-09-12) : meme
       // principe que le lien Lexique ci-dessus, mais vers l'accueil de
       // Comprendre les chiffres (pas de fiche individuelle adressable
       // dans ce module).
+      if (_comprendreLeCadreEstFicheAide(fiche.corps)) { _comprendreLeCadreCompleterOuDemander(fiche); }
       var btnVoirAussiChiffres = document.querySelector('[data-voir-aussi-chiffres]');
       if (btnVoirAussiChiffres) {
         btnVoirAussiChiffres.addEventListener('click', function () {
@@ -4003,7 +4124,9 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreSocleRecherche: _comprendreLeCadreSocleRecherche,
     _comprendreLeCadreEstFicheAide: _comprendreLeCadreEstFicheAide,
     _comprendreLeCadreRenduBlocsAide: _comprendreLeCadreRenduBlocsAide,
-    _comprendreLeCadrePromptAide: _comprendreLeCadrePromptAide,
+    _comprendreLeCadreRenduVerifierAdresse: _comprendreLeCadreRenduVerifierAdresse,
+    _comprendreLeCadreClicVerifierAdresse: _comprendreLeCadreClicVerifierAdresse,
+    _comprendreLeCadreRenduQuestionAide: _comprendreLeCadreRenduQuestionAide,
     _comprendreLeCadreParserFiche: _comprendreLeCadreParserFiche,
     _comprendreLeCadreParserDigest: _comprendreLeCadreParserDigest,
     _comprendreLeCadreDateChangement: _comprendreLeCadreDateChangement,

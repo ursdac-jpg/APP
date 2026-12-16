@@ -74,7 +74,7 @@ La Caf, ou la MSA si vous travaillez dans l’agriculture, peut payer une partie
 
 Votre **Caf** ou votre **MSA**. Un centre social ou le **CCAS** peut vous aider à réserver.
 
-> **La phrase à dire :** « Ai-je droit à une aide pour les vacances cette année, et comment réserver ? »
+> **Comment présenter votre demande :** À votre Caf ou à votre MSA, vous pouvez demander si vous avez droit à une aide pour les vacances cette année et comment réserver.
 
 ## Avec quoi ça se cumule
 

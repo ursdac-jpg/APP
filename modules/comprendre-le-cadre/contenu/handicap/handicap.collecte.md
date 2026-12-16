@@ -136,8 +136,8 @@ qu'un employeur a un intérêt concret à l'embaucher.
 
 **La reconnaissance de la lourdeur du handicap (RLH)** : quand le handicap a un impact durable et
 important sur le travail, malgré l'aménagement du poste, une aide financière peut être versée. La
-demande se fait auprès de l'AGEFIPH. En 2026, l'aide est d'environ 6 770 euros par an à temps complet
-au taux normal, environ 13 479 euros au taux majoré. Elle est versée à l'employeur ou au travailleur
+demande se fait auprès de l'AGEFIPH. En 2026, l'aide est de 6 880,50 euros par an à temps complet
+au taux normal, 13 698,45 euros au taux majoré, accordée pour 3 ans et renouvelable (Service Public Entreprendre F15204, vérifiée le 01/12/2026). Elle est versée à l'employeur ou au travailleur
 indépendant handicapé.
 
 ## 7. La pension d'invalidité

@@ -218,8 +218,7 @@ test("chaque outil d'une carte de l'accueil a sa page dans AF_ROUTE_PAR_OUTIL, e
   const outil = new Set([...mod.slice(mod.indexOf('var AF_OUTIL_PAR_PAGE'), mod.indexOf('var AF_RESUME_LIBRE')).matchAll(/^\s*'([\w-]+)': \['/gm)].map((m) => m[1]));
   paires.forEach(([titre, route]) => {
     assert.ok(outil.has(route), 'page sans phrase « À quoi sert ce module » : ' + route);
-    // « les-aides » (14/12/2026) : film à faire ; la fenêtre d'aide n'affiche alors aucun bloc vidéo (jamais un lien mort).
-    assert.ok(route === 'les-aides' || filmDeLaPage(route), 'page sans film : ' + route + ' (' + titre + ')');
+    assert.ok(filmDeLaPage(route), 'page sans film : ' + route + ' (' + titre + ')');
     assert.ok(metiers.includes("'" + titre + "'"), 'titre absent de l’infobulle de l’accueil (data/metiers.js) : ' + titre);
   });
   // tous les outils d'une carte (data/metiers.js, INFOS_CARTE_ACCUEIL et itemsInfoCarteAccueil ; les quatre de « Mes documents » sont lus dans MES_DOCUMENTS_PARCOURS) ont leur page

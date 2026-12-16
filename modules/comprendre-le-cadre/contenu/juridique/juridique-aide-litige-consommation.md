@@ -51,6 +51,6 @@ Toute personne qui a un désaccord avec un professionnel : produit non livré ou
 
 **SignalConso**, le **médiateur** du professionnel, un **conciliateur de justice** ou un point-justice.
 
-> **La phrase à dire :** « J’ai un problème avec un professionnel et il ne répond pas. Où m’adresser ? »
+> **Comment présenter votre demande :** Auprès du médiateur du professionnel, d’un conciliateur de justice ou d’un point-justice, vous pouvez expliquer que vous avez un problème avec un professionnel qui ne répond pas et demander comment faire.
 
 [Trouver un conseil juridique gratuit](fiche:juridique/juridique-trouver-un-conseil-gratuit)

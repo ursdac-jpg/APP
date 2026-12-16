@@ -57,7 +57,7 @@ Une preuve des violences : dépôt de plainte, signalement au procureur ou ordon
 
 La **Caf** ou la **MSA**, le commissariat ou la gendarmerie, et les associations d’aide aux victimes.
 
-> **La phrase à dire :** « Je subis des violences. Comment demander l’aide universelle d’urgence ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez expliquer que vous subissez des violences et demander comment obtenir l’aide universelle d’urgence.
 
 [L’aide juridictionnelle](fiche:juridique/juridique-aide-juridictionnelle)
 

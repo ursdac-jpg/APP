@@ -174,7 +174,7 @@ var MT_SOUS_BRANCHES = {
   ],
   formation: [
     { id: 'former', libelle: 'Se former et se reconvertir', icone: 'bi-mortarboard', rayon: 'former', sousTitre: 'Conseil, VAE, formations pour adultes' },
-    { id: 'jeunes', libelle: 'Moins de 26 ans', icone: 'bi-backpack2', rayon: 'jeunes', sousTitre: 'Écoles, parcours, information jeunesse' }
+    { id: 'jeunes', libelle: 'Moins de 26 ans', icone: 'bi-person-walking', rayon: 'jeunes', sousTitre: 'Écoles, parcours, information jeunesse' }
   ],
   'accueil-langue': [
     { id: 'francais', libelle: 'Apprendre le français', icone: 'bi-chat-left-text', rayon: 'francais', sousTitre: 'Ateliers, cours, savoirs de base' },

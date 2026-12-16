@@ -10070,7 +10070,7 @@ function ouvrirCarteAccueil(id) {
 
   if (id === 'informe') {
     brancher('btnCarteAccueilAides', function () {
-      track('les_aides'); fermerFenetreERIP(); naviguerVers('les-aides');
+      track('les_aides'); fermerFenetreERIP(); naviguerVers('les-aides-intro');
     });
     brancher('btnCarteAccueilActualites', function () {
       track('se_tenir_informe'); fermerFenetreERIP(); naviguerVers('se-tenir-informe-intro');
@@ -12393,6 +12393,60 @@ function pageIntroMonTerritoire() {
   app.innerHTML = htmlPageIntroModuleParcours(config);
   brancherPageIntroModuleParcours(config);
   if (typeof trackEvenement === 'function') { trackEvenement('mon_territoire_intro_affichee'); }
+}
+
+// Page de PRESENTATION du module « Les aides » (route 'les-aides-intro'). Famille 1 (consultation) : bouton « Revoir la présentation » sur la page du module,
+// aucun encart « Continuer / Recommencer ». Son film : `video: 'aides'` (consigne 955). Module : modules/les-aides/index.js (route 'les-aides').
+function pageIntroLesAides() {
+  // Une étape numérotée : une pastille, un titre, une explication (même présentation pour toutes les étapes, pour une lecture facile).
+  var etape = function (n, titre, texte) {
+    return '<div style="display:flex;gap:.8rem;align-items:flex-start;margin-bottom:1.1rem;"><span aria-hidden="true" style="flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">' + n + '</span><div><p class="mb-1"><strong>' + titre + '</strong></p><p class="mb-0" style="line-height:1.6;">' + texte + '</p></div></div>';
+  };
+  var enDetour = (typeof _lesAidesDetourPresentation !== 'undefined' && _lesAidesDetourPresentation);
+  var config = {
+    temps: 'aides',   // repère de temps et d'autonomie (data/tempsModules.js) : rapide, des choix à faire
+    carteRetour: 'informe',
+    detour: enDetour,
+    detourLogo: 'bi-life-preserver',
+    detourBoutonId: 'btnLesAidesRevenirModuleHaut',
+    detourCtaId: 'btnLesAidesRevenirModuleBas',
+    onRevenir: (typeof lesAidesRevenirDeLaPresentation === 'function') ? lesAidesRevenirDeLaPresentation : null,
+    onRevenirExpr: 'lesAidesRevenirDeLaPresentation()',
+    titre: '<i class="bi bi-life-preserver"></i> Les aides',
+    sousTitre: 'Toutes les aides qui peuvent exister pour vous, réunies au même endroit, à titre d’information.',
+    video: 'aides',
+    ctaId: 'btnLesAidesCommencer',
+    ctaLabel: 'Je commence &#8594;',
+    onCta: function () { if (typeof naviguerVers === 'function') { naviguerVers('les-aides'); } },
+    blocsHTML:
+      _introBlocAccroche('<strong>Ici, vous voyez ce qui existe, pas ce que vous allez recevoir.</strong> Chaque aide est expliquée avec des mots simples : pour qui elle est et où faire la demande.') +
+      _introBlocSection('&#128161; À savoir avant de commencer',
+        '<p style="line-height:1.6;">Cette partie est là <strong>pour vous informer</strong>, à titre indicatif. Elle réunit les aides qui peuvent exister, mais elle ne sait pas ce que vous pouvez réellement obtenir.</p>' +
+        '<p style="line-height:1.6;">Les <strong>montants</strong>, les <strong>noms des aides</strong> et les <strong>règles</strong> changent régulièrement. D’autres aides peuvent aussi exister, ou apparaître, sans figurer ici.</p>' +
+        '<p class="mb-0" style="line-height:1.6;">Avant de faire une démarche, vérifiez donc sur le site officiel de l’aide ou auprès de l’organisme concerné. C’est lui qui calcule vos droits et c’est lui qui décide.</p>') +
+      _introBlocSection('&#128203; Comment ça marche',
+        etape(1, 'Vous choisissez votre département et votre situation', 'Vous pouvez choisir plusieurs situations si elles vous concernent toutes. Par exemple : jeune, en situation de handicap, avec un souci de déplacement.') +
+        etape(2, 'Vous précisez votre besoin', 'Argent, logement, santé, permis, garde d’enfant… Vous pouvez en choisir plusieurs. Vous pouvez aussi écrire un mot dans la barre de recherche, comme « loyer », « essence » ou « fin de chômage ».') +
+        etape(3, 'Vous affinez, si vous le souhaitez', 'Quelques questions permettent de repérer les aides qui vous correspondent le mieux. Vous répondez seulement à ce que vous voulez.') +
+        etape(4, 'Vous ouvrez une aide', 'Vous voyez pour qui elle est, ce qu’elle apporte, comment faire la demande et à qui vous adresser près de chez vous.') +
+        etape(5, 'Vous ne trouvez pas votre cas ?', 'À tout moment, le bouton « Décrire ma situation » (puis « J’ai d’autres questions ») prépare un message pour un assistant en ligne : vous répondez à quelques questions à choix, vous décrivez votre situation avec vos mots, puis vous copiez le message (vous pouvez le relire avant, avec « Voir le message »). Cela vous mène en dehors de l’application : les échanges restent chez l’assistant, qui peut vous poser des questions. Rien n’est enregistré ici.')) +
+      _introBlocSection('&#128683; Ce que cette partie ne fait pas',
+        '<ul class="mb-0" style="padding-left:1.25rem;line-height:1.6;">' +
+        '<li style="margin-bottom:.6rem;">Elle ne <strong>calcule pas vos droits</strong> et ne promet aucune aide.</li>' +
+        '<li style="margin-bottom:.6rem;">Elle ne <strong>fait pas la demande</strong> à votre place.</li>' +
+        '<li style="margin-bottom:.6rem;">Elle ne présente que des aides <strong>vérifiées sur des sources officielles</strong>. Une aide absente de la liste peut exister : un conseiller peut vous renseigner.</li>' +
+        '<li>Elle ne pose <strong>aucun diagnostic sur vous</strong>.</li>' +
+        '</ul>') +
+      _introBlocSection('&#9999;&#65039; Ce que vous pourrez faire ensuite',
+        '<ul class="mb-0" style="padding-left:1.25rem;line-height:1.6;">' +
+        '<li style="margin-bottom:.6rem;">Estimer vos droits sur le site officiel.</li>' +
+        '<li style="margin-bottom:.6rem;">Trouver une structure près de chez vous, avec le bouton « Trouver une structure près de chez moi », sans quitter la page.</li>' +
+        '<li>Comprendre un dispositif plus en détail dans « Comprendre le cadre ».</li>' +
+        '</ul>')
+  };
+  app.innerHTML = htmlPageIntroModuleParcours(config);
+  brancherPageIntroModuleParcours(config);
+  if (typeof trackEvenement === 'function') { trackEvenement('les_aides_intro_affichee'); }
 }
 
 // Page de PRESENTATION de la porte « Employeurs près de chez moi » (carte « Me préparer à candidater »). C'est le MEME module que « Qui fait quoi »

@@ -47,6 +47,6 @@ Les personnes aux ressources modestes qui habitent une des communes concernées.
 
 La **Maison du Département**, qui confirme si votre commune est concernée.
 
-> **La phrase à dire :** « Ma facture d’eau est trop lourde. Ma commune est-elle couverte par Pass’eau ? »
+> **Comment présenter votre demande :** À la Maison du Département, vous pouvez expliquer que votre facture d’eau est trop lourde et demander si votre commune est couverte par Pass’eau.
 
 [L’eau et le téléphone quand la facture ne passe plus](fiche:budget/budget-aide-factures-eau-telephone)

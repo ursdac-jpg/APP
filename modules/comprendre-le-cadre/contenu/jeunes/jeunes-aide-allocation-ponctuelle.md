@@ -52,7 +52,7 @@ Une aide peu connue, pour une dépense précise qui bloque : un équipement, un 
 
 Votre **conseiller France Travail** ou la **Mission locale**.
 
-> **La phrase à dire :** « Une dépense m’empêche de chercher ou de prendre un travail. Ai-je droit à l’allocation ponctuelle ? »
+> **Comment présenter votre demande :** À votre conseiller France Travail ou à la Mission locale, vous pouvez expliquer qu’une dépense vous empêche de chercher ou de prendre un travail et demander si vous avez droit à l’allocation ponctuelle.
 
 [Les aides quand on est jeune](fiche:jeunes/jeunes-aides-financieres)
 

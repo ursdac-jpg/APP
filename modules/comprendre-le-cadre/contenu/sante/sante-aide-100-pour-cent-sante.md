@@ -54,6 +54,6 @@ Toute personne couverte par l’Assurance maladie et par une complémentaire san
 
 Votre **opticien**, **dentiste** ou **audioprothésiste**, et votre complémentaire santé.
 
-> **La phrase à dire :** « Je voudrais un devis avec l’offre 100 % Santé, sans reste à charge. »
+> **Comment présenter votre demande :** Auprès de votre opticien, de votre dentiste ou de votre audioprothésiste, vous pouvez demander un devis avec l’offre 100 % Santé, sans reste à charge.
 
 [La complémentaire santé solidaire](fiche:sante/sante-puma-c2s-et-medecin-traitant)

@@ -333,16 +333,13 @@ function cqcpmCartesPourEnvoi(etat) {
   return cqcpmCartesGardees(etat).map(function (c) { return { id: c.id, nom: c.nom, coche: cqcpmEnvoiCoche(etat, c.id) }; });
 }
 
-var CQCPM_SYN_MAX_TEXTE = 300;    // signes d'un texte libre dans la demande
-var CQCPM_SYN_MAX_CARTE = 900;    // signes d'une carte dans la demande
-function _cqcpmCourt(t, max) {
-  var s = String(t === undefined || t === null ? '' : t).replace(/\s+/g, ' ').trim();
-  return s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : s;
-}
+// Rien de ce que la personne a écrit n'est raccourci dans la demande (16/12/2026) : un plafond de 900 signes par carte coupait le salaire minimum
+// et les dernières réponses avant l'envoi. La taille reste bornée par les champs eux-mêmes (CQCPM_MAX_TEXTE, CQCPM_MAX_PHRASE, nombre d'entrées).
+function _cqcpmUneLigne(t) { return String(t === undefined || t === null ? '' : t).replace(/\s+/g, ' ').trim(); }
 // Une section du résultat, écrite en une ligne : « titre : contenu ». Chaque texte de la personne est raccourci ; aucune section vide.
 function _cqcpmLigneSection(s, nomCarte) {
   if (s.vide) { return ''; }
-  var c = function (t) { return _cqcpmCourt(t, CQCPM_SYN_MAX_TEXTE); }, corps = '';
+  var c = _cqcpmUneLigne, corps = '';
   if (s.type === 'texte') { corps = c(s.texte); }
   else if (s.type === 'liste' || s.type === 'option') { corps = s.items.map(c).join(' ; '); }
   else if (s.type === 'phrases') { corps = s.items.map(function (x) { return c(x.lib) + ' ' + c(x.reponse); }).join(' ; '); }
@@ -361,7 +358,7 @@ function cqcpmPourSynthese(etat) {
     var r = cqcpmResultat(carte.id, cqcpmNettoyerReponses(carte, JSON.parse(JSON.stringify(g.reponses)), etat), etat);
     if (!r || r.vide) { return; }
     var corps = r.sections.map(function (sec) { return _cqcpmLigneSection(sec, carte.nom); }).filter(Boolean).join(' / ');
-    if (corps) { lignes.push(_cqcpmCourt(carte.nom + ' : ' + corps, CQCPM_SYN_MAX_CARTE)); }
+    if (corps) { lignes.push(_cqcpmUneLigne(carte.nom + ' : ' + corps)); }
   });
   return lignes;
 }

@@ -54,7 +54,7 @@ La cantine peut coûter moins cher selon vos revenus. La personne à qui demande
 
 La **mairie** pour l’école primaire. Le **secrétariat** ou l’**assistante sociale** pour le collège et le lycée.
 
-> **La phrase à dire :** « La cantine est difficile à payer. Y a-t-il un tarif selon les revenus, ou un fonds social ? »
+> **Comment présenter votre demande :** À la mairie, au secrétariat de l’établissement ou auprès de l’assistante sociale, vous pouvez expliquer que la cantine est difficile à payer et demander s’il existe un tarif selon les revenus ou un fonds social.
 
 [Les bourses de collège et de lycée](fiche:budget/budget-aide-bourses-college-lycee)
 

@@ -161,15 +161,19 @@ function cqcpmPapierSections(etat) {
 
 /* ---------- Vers Ma synthèse (Explorer les métiers) ---------- */
 // Ce qui part dans la demande de « Ma lecture » : UNE chaîne, seulement si la personne a joint son papier. Tableau vide sinon (les cartes une à une ne partent plus).
-var CQCPM_PAPIER_MAX_SYN = 2500;
+var CQCPM_PAPIER_MAX_SYN = 4000;
+// Si la place manque quand même, on retire en entier, dans cet ordre : ce qui redit le reste d'abord, « Ce qui revient » en dernier.
+var CQCPM_PAPIER_ORDRE_RETRAIT = ['ouverture', 'deuxDirections', 'compte'];
 function cqcpmPapierPourSynthese(etat) {
   if (!cqcpmPapierJoint(etat)) { return []; }
-  // Seules les parties qui disent quelque chose de la personne partent vers « Ma lecture » : « À préciser » et les questions sont des suggestions de l'assistant, pas des informations. Si la place manque, les dernières parties sont retirées EN ENTIER : jamais une phrase coupée au milieu.
-  var morceaux = cqcpmPapierSections(etat).filter(function (s) { return !s.pasPourLecture; }).map(function (s) {
-    return s.titreFeuille + ' : ' + (s.type === 'liste' ? s.valeur.join(' ; ') : s.valeur);
+  // Seules les parties qui disent quelque chose de la personne partent vers « Ma lecture » : « À préciser » et les questions sont des suggestions de l'assistant, pas des informations. Si la place manque, des parties sont retirées EN ENTIER : jamais une phrase coupée au milieu, et « Ce qui revient » reste.
+  var parties = cqcpmPapierSections(etat).filter(function (s) { return !s.pasPourLecture; }).map(function (s) {
+    return { id: s.id, texte: s.titreFeuille + ' : ' + (s.type === 'liste' ? s.valeur.join(' ; ') : s.valeur) };
   });
-  var assembler = function () { return morceaux.join(' / ').replace(/\s+/g, ' ').trim(); };
-  while (morceaux.length > 1 && assembler().length > CQCPM_PAPIER_MAX_SYN) { morceaux.pop(); }
+  var assembler = function () { return parties.map(function (x) { return x.texte; }).join(' / ').replace(/\s+/g, ' ').trim(); };
+  CQCPM_PAPIER_ORDRE_RETRAIT.forEach(function (id) {
+    if (parties.length > 1 && assembler().length > CQCPM_PAPIER_MAX_SYN) { parties = parties.filter(function (x) { return x.id !== id; }); }
+  });
   var t = assembler();
   if (!t) { return []; }
   if (t.length > CQCPM_PAPIER_MAX_SYN) { t = t.slice(0, CQCPM_PAPIER_MAX_SYN - 1).replace(/\s+\S*$/, '') + '…'; }

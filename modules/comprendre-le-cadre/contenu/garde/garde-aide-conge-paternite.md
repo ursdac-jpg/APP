@@ -52,7 +52,7 @@ Il s’ajoute au congé de naissance de 3 jours. Le salarié peut toucher des in
 
 Votre **employeur** et votre **CPAM** (ou la MSA).
 
-> **La phrase à dire :** « Mon enfant va naître. Comment prendre le congé de paternité et toucher les indemnités ? »
+> **Comment présenter votre demande :** À votre employeur et à votre CPAM (ou à la MSA), vous pouvez indiquer que votre enfant va naître et demander comment prendre le congé de paternité et toucher les indemnités.
 
 [Le congé de maternité](fiche:garde/garde-aide-conge-maternite)
 

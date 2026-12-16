@@ -62,6 +62,6 @@ Attention : cette décision ne parle pas des virements que vous faites vous-mêm
 
 Votre **banque**, **Info Escroqueries**, le commissariat ou la gendarmerie.
 
-> **La phrase à dire :** « Je pense avoir été victime d’une arnaque. Par quoi commencer ? »
+> **Comment présenter votre demande :** À votre banque, puis au commissariat ou à la gendarmerie, vous pouvez expliquer que vous pensez avoir été victime d’une arnaque et demander par quoi commencer.
 
 [Les fausses aides sur les réseaux sociaux](fiche:budget/budget-fausses-aides-reseaux-sociaux)

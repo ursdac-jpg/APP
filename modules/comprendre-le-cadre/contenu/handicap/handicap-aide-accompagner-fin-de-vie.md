@@ -53,6 +53,6 @@ Le congé protège votre emploi. L’allocation compense une partie de la perte 
 
 Votre **employeur**, puis le **Cnajap**, à Guéret, au 08 06 06 10 09.
 
-> **La phrase à dire :** « Un proche est en fin de vie à la maison. Comment demander le congé et l’allocation ? »
+> **Comment présenter votre demande :** À votre employeur, puis au Cnajap, vous pouvez expliquer qu’un proche est en fin de vie à la maison et demander comment obtenir le congé et l’allocation.
 
 [Le congé de proche aidant](fiche:handicap/handicap-proche-aidant)

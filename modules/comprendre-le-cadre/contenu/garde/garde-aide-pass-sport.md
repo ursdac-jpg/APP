@@ -60,7 +60,7 @@ Le club retire la somme directement de l’inscription : vous n’avez rien à a
 
 Le site **pass.sports.gouv.fr**, la **Caf** ou la **MSA**, et le **club** de votre choix.
 
-> **La phrase à dire :** « Mon enfant a 8 ans. A-t-il droit au pass Sport et comment recevoir le code ? »
+> **Comment présenter votre demande :** Sur le site du pass Sport, à la Caf ou à la MSA, vous pouvez demander si votre enfant y a droit et comment recevoir le code, puis le présenter au club de votre choix.
 
 [L’allocation de rentrée scolaire](fiche:budget/budget-aide-rentree-scolaire)
 

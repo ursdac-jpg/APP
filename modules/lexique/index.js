@@ -2015,6 +2015,16 @@ function lexiqueMotsPageSynchroniser() {
   var ancien = app.querySelector('.mots-page-zone');
   if (ancien && ancien.getAttribute('data-longueur') === String(texte.length)) { _lexiqueMotsPageEmplacer(ancien); return; }
   var r = _lexiqueMotsDeLaPage(texte, 9999);
+  // Les mots que la page désigne elle-même (marqueur caché `data-mots-page-ajout`, posé par les fiches de Comprendre le cadre : mots choisis à la main, même absents du texte) rejoignent la liste.
+  [].slice.call(app.querySelectorAll('[data-mots-page-ajout]')).forEach(function (marque) {
+    String(marque.getAttribute('data-mots-page-ajout') || '').split(/\s+/).filter(Boolean).forEach(function (idMot) {
+      if (r.mots.some(function (m) { return m.id === idMot; })) { return; }
+      var ficheMot = typeof _lexiqueTrouverFiche === 'function' ? _lexiqueTrouverFiche(idMot) : null;
+      if (!ficheMot) { return; }
+      r.mots.push({ id: ficheMot.id, titre: ficheMot.titre, univers: ficheMot.univers });
+      r.total += 1;
+    });
+  });
   if (ancien) { ancien.remove(); }
   _lexiqueMotsPageResultat = r;
   if (!r.total) { delete _lexiqueMotsPageMemoire[_lexiqueMotsPageCle()]; return; }

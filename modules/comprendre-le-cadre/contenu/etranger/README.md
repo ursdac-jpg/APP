@@ -20,11 +20,12 @@ consignées dans `etranger.collecte.md`. Relu et validé par Denis le 2026-09-06
      12 juin 2026) peut avoir modifié ce point, à revérifier ;
    - comparabilité de diplôme : coût ~120 €, plus acceptée pour la naturalisation depuis 2026.
 
-## Les 9 fiches
+## Les 10 fiches
 
 | id | titre |
 |---|---|
 | `etranger-titre-de-sejour-et-travail` | Mon titre de séjour me permet-il de travailler ? |
+| `etranger-embauche-taxe-employeur` | La taxe et les démarches de l'employeur qui embauche une personne étrangère, et comment préparer son argumentaire |
 | `etranger-comparabilite-diplome` | Faire reconnaître un diplôme obtenu à l'étranger : à quoi sert l'attestation de comparabilité ? |
 | `etranger-permis-de-conduire-etranger` | J'ai un permis de conduire étranger : puis-je le garder, ou faut-il l'échanger ? |
 | `etranger-naturalisation-grandes-etapes` | Demande de naturalisation : les grandes étapes |
@@ -33,6 +34,10 @@ consignées dans `etranger.collecte.md`. Relu et validé par Denis le 2026-09-06
 | `etranger-regularisation-par-le-travail` | Se faire régulariser par le travail : ce qui est possible, ce qui ne l'est pas (ajoutée le 2026-09-06) |
 | `etranger-cout-titre-de-sejour-et-nationalite` | Titre de séjour et nationalité : combien ça coûte ? |
 | `etranger-examen-civique` | L'examen civique : qui doit le passer, et comment s'y préparer ? |
+| `etranger-aide-allocation-demandeur-asile-ada` | Demandeur d’asile : l’allocation pour demandeur d’asile (Ada) |
+| `etranger-ofii-visite-medicale-et-rendez-vous-sante` | La visite médicale de l'Ofii : quand elle est obligatoire, et le rendez-vous santé qui ne l'est pas |
+| `etranger-ofii-aide-retour-volontaire-reinsertion` | Retourner dans son pays d'origine : l'aide au retour volontaire et l'aide à la réinsertion de l'Ofii |
+| `etranger-comede-sante-des-exiles` | Le Comede : un centre de santé et des permanences téléphoniques pour les personnes exilées |
 
 La 7e entrée de l'écran (« Comment savoir quelle règle s'applique à ma situation ? ») est une
 **fiche méthode**, déjà écrite : `../methode/comment-savoir-quelle-regle-s-applique-a-ma-situation.md`.

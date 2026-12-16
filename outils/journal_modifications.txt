@@ -7178,3 +7178,199 @@
 2026-12-15 09:54 | cadre | accompagnement-insertion-par-activite-economique | modifiée | fiche présentée comme une aide : le contrat est payé au moins au Smic ; les quatre types de structures sont expliqués.
 2026-12-15 09:54 | cadre | garde-aide-pass-sport | ajoutée | nouvelle fiche
 2026-12-15 09:54 | cadre | sante-aide-cure-thermale | ajoutée | nouvelle fiche
+2026-12-15 10:43 | liens | monenfant-cout-creche | ajoutée
+2026-12-15 10:43 | liens | caf-bareme-eaje-2026 | ajoutée
+2026-12-15 10:43 | cadre | garde-aide-creche-tarif-selon-revenus | ajoutée | nouvelle fiche
+2026-12-15 10:45 | liens | pph-seniors-en-vacances | ajoutée
+2026-12-15 10:45 | liens | ancv-seniors-en-vacances | ajoutée
+2026-12-15 10:45 | cadre | seniors-aide-seniors-en-vacances | ajoutée | nouvelle fiche
+2026-12-15 12:32 | liens | epnak-demarches | ajoutée
+2026-12-15 12:32 | liens | epnak-limoges | ajoutée
+2026-12-15 12:32 | cadre | handicap-aide-reeducation-professionnelle-epnak | ajoutée | nouvelle fiche
+2026-12-15 12:32 | cadre | sante-aide-complementaire-sante-solidaire | ajoutée | nouvelle fiche
+2026-12-15 12:59 | liens | asp-rsfp | ajoutée
+2026-12-15 12:59 | liens | travail-emploi-o2r-page | ajoutée
+2026-12-15 12:59 | liens | service-public-o2r-formulaire | ajoutée
+2026-12-15 12:59 | cadre | handicap-aide-reeducation-professionnelle-epnak | modifiée | une nouvelle fiche présente l’EPNAK de Limoges, la formation rémunérée en réadaptation professionnelle et les démarches.
+2026-12-15 12:59 | cadre | jeunes-e2c-epide | modifiée | Fiche mise à jour : texte, sources, chiffres de la fiche (repris par le lexique).
+2026-12-15 12:59 | cadre | accompagnement-o2r-remobilisation | modifiée | fiche présentée comme une aide : la rémunération (barème des stagiaires de la formation professionnelle), le plafond de ressources, le formulaire ; la suite du dispositif après 2027 n’est pas annoncée.
+2026-12-15 12:59 | cadre | former-aide-remuneration-stagiaire-formation-professionnelle | ajoutée | nouvelle fiche
+2026-12-15 13:03 | cadre | sante-mon-soutien-psy-seances-psychologue | modifiée | fiche présentée comme une aide : prix de la séance, part remboursée, plafond de séances.
+2026-12-15 13:05 | cadre | garde-complement-mode-de-garde-cmg | modifiée | fiche présentée comme une aide : pour qui, combien, comment, micro-crèche ajoutée.
+2026-12-15 13:05 | cadre | garde-creche-insertion-avip | modifiée | fiche présentée comme une aide : pour qui, à quoi sert la garde, qui oriente.
+2026-12-15 13:08 | liens | aides-territoires-fame | ajoutée
+2026-12-15 13:08 | liens | region-na-fame | ajoutée
+2026-12-15 13:08 | cadre | mobilite-aide-fame-region-nouvelle-aquitaine | ajoutée | nouvelle fiche
+2026-12-15 13:28 | liens | onacvg-haute-vienne | ajoutée
+2026-12-15 13:28 | cadre | armees-aide-anciens-militaires-et-familles | modifiée | une nouvelle fiche présente les aides pour les anciens militaires et leurs proches.
+2026-12-15 13:33 | liens | ameli-bilan-prevention | ajoutée
+2026-12-15 13:33 | liens | service-public-mt-dents | ajoutée
+2026-12-15 13:33 | cadre | sante-aide-mon-bilan-prevention | ajoutée | nouvelle fiche
+2026-12-15 13:33 | cadre | sante-aide-examen-dentaire-jeunes-mt-dents | ajoutée | nouvelle fiche
+2026-12-15 13:35 | liens | cnieg-age-legal | ajoutée
+2026-12-15 13:35 | liens | cnieg-service-actif | ajoutée
+2026-12-15 13:35 | cadre | seniors-aide-retraite-electriciens-gaziers-ieg | ajoutée | nouvelle fiche
+2026-12-15 13:38 | liens | actionlogement-visale-2026 | ajoutée
+2026-12-15 13:38 | cadre | logement-aide-garantie-visale | ajoutée | nouvelle fiche
+2026-12-15 13:38 | cadre | logement-aide-avance-loca-pass | ajoutée | nouvelle fiche
+2026-12-15 13:44 | liens | ligue-aides-financieres | ajoutée
+2026-12-15 13:44 | liens | ligue-87-commission | ajoutée
+2026-12-15 13:44 | liens | ligue-24-comite | ajoutée
+2026-12-15 13:44 | cadre | sante-aide-ligue-contre-le-cancer | ajoutée | nouvelle fiche
+2026-12-15 13:48 | liens | cnracl-age-legal | ajoutée
+2026-12-15 13:48 | liens | cnracl-septembre-2026 | ajoutée
+2026-12-15 13:48 | cadre | seniors-aide-retraite-electriciens-gaziers-ieg | modifiée | une nouvelle fiche donne les âges de départ à la retraite des électriciens et gaziers, avec les services actifs.
+2026-12-15 13:48 | cadre | seniors-aide-retraite-fonctionnaires-cnracl | ajoutée | nouvelle fiche
+2026-12-15 13:51 | liens | sp-ptz | ajoutée
+2026-12-15 13:51 | cadre | logement-aide-pret-a-taux-zero-ptz | ajoutée | nouvelle fiche
+2026-12-15 13:53 | cadre | logement-aide-maprimerenov-renovation-ampleur | ajoutée | nouvelle fiche
+2026-12-15 13:59 | liens | restos-aide-alimentaire | ajoutée
+2026-12-15 13:59 | liens | restos-ad24 | ajoutée
+2026-12-15 13:59 | liens | restos-ad87 | ajoutée
+2026-12-15 13:59 | liens | ba-trouver-aide | ajoutée
+2026-12-15 13:59 | liens | ba24 | ajoutée
+2026-12-15 13:59 | liens | ba87 | ajoutée
+2026-12-15 13:59 | liens | sp-aide-alimentaire | ajoutée
+2026-12-15 13:59 | liens | sp-accueil | ajoutée
+2026-12-15 13:59 | liens | sp-24 | ajoutée
+2026-12-15 13:59 | liens | sp-87 | ajoutée
+2026-12-15 13:59 | liens | sc-faq | ajoutée
+2026-12-15 13:59 | liens | sc-perigord-agenais | ajoutée
+2026-12-15 13:59 | liens | sc-limousin | ajoutée
+2026-12-15 13:59 | cadre | budget-aide-restos-du-coeur | ajoutée | nouvelle fiche
+2026-12-15 13:59 | cadre | budget-aide-banque-alimentaire | ajoutée | nouvelle fiche
+2026-12-15 13:59 | cadre | budget-aide-secours-populaire | ajoutée | nouvelle fiche
+2026-12-15 13:59 | cadre | budget-aide-secours-catholique | ajoutée | nouvelle fiche
+2026-12-15 14:04 | liens | arretonslesviolences-aide | ajoutée
+2026-12-15 14:04 | liens | justice-france-victimes-24 | ajoutée
+2026-12-15 14:04 | liens | justice-avimed-87 | ajoutée
+2026-12-15 14:04 | liens | sp-ada | ajoutée
+2026-12-15 14:04 | liens | sp-enfant-en-danger | ajoutée
+2026-12-15 14:04 | cadre | juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil | ajoutée | nouvelle fiche
+2026-12-15 14:04 | cadre | etranger-aide-allocation-demandeur-asile-ada | ajoutée | nouvelle fiche
+2026-12-15 14:04 | cadre | garde-aide-enfant-en-danger-119 | ajoutée | nouvelle fiche
+2026-12-15 14:07 | liens | msa-aides-paiement-cotisations | ajoutée
+2026-12-15 14:07 | liens | sp-difficultes-impots | ajoutée
+2026-12-15 14:07 | liens | impots-remise-gracieuse | ajoutée
+2026-12-15 14:07 | liens | sp-delai-urssaf-micro | ajoutée
+2026-12-15 14:07 | cadre | agriculture-aide-difficultes-paiement-cotisations-msa | ajoutée | nouvelle fiche
+2026-12-15 14:07 | cadre | budget-aide-difficultes-de-paiement-impots | ajoutée | nouvelle fiche
+2026-12-15 14:07 | cadre | creer-aide-delai-paiement-cotisations-urssaf-micro | ajoutée | nouvelle fiche
+2026-12-15 14:09 | liens | sante-csapa | ajoutée
+2026-12-15 14:09 | liens | sante-entraide-pairs | ajoutée
+2026-12-15 14:09 | liens | alcool-info-service | ajoutée
+2026-12-15 14:09 | liens | csapa-perigueux-af | ajoutée
+2026-12-15 14:09 | liens | csapa-perigueux-ceid | ajoutée
+2026-12-15 14:09 | liens | csapa-bergerac | ajoutée
+2026-12-15 14:09 | liens | csapa-limoges | ajoutée
+2026-12-15 14:09 | cadre | sante-aide-addictions-groupes-de-parole-et-csapa | ajoutée | nouvelle fiche
+2026-12-15 14:18 | cadre | logement-demande-de-logement-social | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 14:18 | cadre | logement-residences-sociales-fjt | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 14:20 | liens | travail-emploi-boeth | ajoutée
+2026-12-15 14:20 | cadre | handicap-statut-boeth-droits-rqth-et-autres-reconnaissances | ajoutée | nouvelle fiche
+2026-12-15 14:54 | liens | retraites-etat-age-legal | ajoutée
+2026-12-15 14:54 | cadre | seniors-aide-retraite-fonctionnaires-etat | ajoutée | nouvelle fiche
+2026-12-15 15:03 | cadre | budget-aide-alimentaire-et-aides-urgence | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-droit-au-compte | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-microcredit-personnel | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-point-conseil-budget | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-surendettement | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-prime-de-noel | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-rsa-prime-activite-reprise-emploi | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-l-allocation-de-solidarite-specifique-ass-qui-peut-la-toucher-et-comment-ca-se-passe | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:03 | cadre | budget-ass-reprise-d-activite-que-devient-mon-allocation | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:05 | cadre | accompagnement-a-qui-m-adresser | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:05 | cadre | creer-aides-a-la-creation | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:05 | cadre | emploi-arret-maladie | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:05 | cadre | emploi-csp | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:05 | cadre | former-compte-personnel-de-formation | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:07 | cadre | former-financer-sa-formation-demandeur-emploi | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:07 | cadre | former-aides-moins-connues-financer-formation | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:07 | cadre | former-points-de-penibilite-c2p | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:07 | cadre | former-projet-de-transition-professionnelle | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:07 | cadre | former-validation-des-acquis-vae | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:07 | cadre | francais-apprendre-pres-de-chez-soi | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | former-fondation-deuxieme-chance | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | garde-elever-seul-son-enfant | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | garde-horaires-decales-urgence | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | garde-pension-impayee-asf | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | parents-separes-aripa-intermediation-pension | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-pension-invalidite | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-majoration-vie-autonome | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-proche-aidant | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-agefiph | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-rqth-mdph | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:10 | cadre | handicap-cap-emploi-emploi-accompagne | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:12 | cadre | jeunes-service-civique | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:12 | cadre | juridique-aide-juridictionnelle | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:12 | cadre | juridique-trouver-un-conseil-gratuit | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:12 | cadre | justice-sortie-acces-aux-droits | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | jeunes-aides-financieres | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-aides-au-logement-caf | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-action-logement | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-droit-au-logement-opposable | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-expulsion | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-fonds-de-solidarite-logement | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-proprietaire-sans-moyens-travaux | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-sans-hebergement-urgence | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:13 | cadre | logement-cheque-energie-et-factures-impayees | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-financer-le-permis | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-garages-et-locations-solidaires | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-leasing-social | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-acheter-ou-reparer-un-vehicule | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-se-deplacer-sans-voiture | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-aide-carburant-grands-rouleurs-2026 | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-aide-permis-france-travail-arretee | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | mobilite-aide-permis-apprentis-arretee | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:15 | cadre | sante-puma-c2s-et-medecin-traitant | modifiée | fiche créée à partir de la page officielle, lue en décembre 2026.
+2026-12-15 15:32 | liens | annuaire-cidff-dordogne-bergerac | ajoutée
+2026-12-15 15:32 | liens | annuaire-cidff-dordogne-perigueux | ajoutée
+2026-12-15 15:32 | liens | annuaire-cidff-limousin-limoges | ajoutée
+2026-12-15 15:32 | cadre | juridique-aide-cidff-droits-des-femmes-et-des-familles | ajoutée | nouvelle fiche
+2026-12-15 15:42 | liens | unafam-dordogne | ajoutée
+2026-12-15 15:42 | liens | unafam-haute-vienne | ajoutée
+2026-12-15 15:42 | liens | unafam-ecoute-famille | ajoutée
+2026-12-15 15:42 | liens | cprpf-reforme-des-retraites-2023 | ajoutée
+2026-12-15 15:42 | liens | cprpf-comprendre-ses-droits | ajoutée
+2026-12-15 15:42 | liens | cprpf-contacter | ajoutée
+2026-12-15 15:42 | cadre | sante-aide-unafam-accueil-des-familles-maladie-psychique | ajoutée | nouvelle fiche
+2026-12-15 15:42 | cadre | seniors-aide-retraite-cheminots-sncf | ajoutée | nouvelle fiche
+2026-12-15 17:30 | cadre | handicap-embauche-aides-employeur | ajoutée | nouvelle fiche
+2026-12-15 17:30 | cadre | handicap-obligation-emploi-lourdeur | modifiée | montants de l'aide pour la lourdeur du handicap mis à jour (6 880,50 € et 13 698,45 €)
+2026-12-15 18:10 | cadre | emploi-alternance-aides-employeur | ajoutée | nouvelle fiche
+2026-12-15 18:10 | cadre | handicap-embauche-aides-employeur | modifiée | montants en euros de la contribution annuelle, aide de l'État de 6 000 € pour l'apprenti handicapé
+2026-12-15 18:10 | cadre | employeurs-aides-a-embauche | modifiée | aide exceptionnelle des entreprises de 250 salariés et plus : 2 000 € pour un diplôme jusqu'au niveau bac ajoutés
+2026-12-15 19:30 | cadre | handicap-aide-fiphfp | modifiée | aides au recrutement du FIPHFP, obligation d'emploi et contribution du secteur public, comparaison privé et public
+2026-12-15 20:10 | cadre | emploi-qpv-frr | modifiée | zones aidées : conditions, montants et durées pour l'employeur, bassins d'emploi, zones de la défense, où vérifier une adresse
+2026-12-15 21:10 | cadre | accompagnement-clause-sociale-plie | modifiée | publics qui peuvent être embauchés sur les heures d'insertion, annuaire pour trouver le facilitateur
+2026-12-15 21:10 | cadre | accompagnement-clause-sociale-haute-vienne | ajoutée | nouvelle fiche
+2026-12-15 21:10 | cadre | accompagnement-clause-sociale-dordogne | ajoutée | nouvelle fiche
+2026-12-15 22:00 | cadre | etranger-embauche-taxe-employeur | ajoutée | nouvelle fiche
+2026-12-15 22:40 | cadre | etranger-embauche-taxe-employeur | modifiée | règles à part pour les ressortissants algériens, sans montant de taxe
+2026-12-15 23:10 | cadre | etranger-embauche-taxe-employeur | modifiée | taxe des employeurs d'Algériens confirmée par le texte de loi et la doctrine fiscale
+2026-12-15 23:40 | cadre | etranger-ofii-visite-medicale-et-rendez-vous-sante | ajoutée | nouvelle fiche
+2026-12-15 23:40 | cadre | etranger-ofii-aide-retour-volontaire-reinsertion | ajoutée | nouvelle fiche
+2026-12-15 23:40 | cadre | etranger-comede-sante-des-exiles | ajoutée | nouvelle fiche
+2026-12-15 23:44 | cadre | employeurs-reduction-generale-rgdu | modifiée | coefficient maximal au niveau du Smic, exemple de l'Urssaf et calcul sur le salaire minimum de branche à partir de 2027
+2026-12-15 23:45 | cadre | emploi-contrats-de-l-insertion | modifiée | durée minimale et durée de prise en charge du parcours emploi compétences, secteur marchand
+2026-12-15 23:46 | cadre | accompagnement-geiq | modifiée | relue sur la page du ministère du Travail du 24/11/2026, secteurs des GEIQ ajoutés
+2026-12-15 23:47 | cadre | agriculture-saisonnier-agricole-contrat-et-tesa | modifiée | relue sur la page de la MSA du 31/03/2026, sans écart
+2026-12-15 23:49 | cadre | former-se-former-avant-l-embauche | modifiée | durées de la POEI et de la POEC, publics, contrats à l'issue, rémunération pendant la formation
+2026-12-15 23:52 | cadre | etranger-contrat-integration-republicaine | modifiée | durée et prolongation du contrat corrigées, programme AGIR, carte pluriannuelle, dispenses
+2026-12-15 23:53 | cadre | etranger-demandeur-asile-et-emploi | modifiée | délai d'instruction de deux mois, durée de l'autorisation, conditions du recours devant la CNDA
+2026-12-15 23:53 | cadre | etranger-titre-de-sejour-et-travail | modifiée | étapes de la démarche pour la carte salarié ou travailleur temporaire
+2026-12-15 23:53 | cadre | etranger-regularisation-par-le-travail | modifiée | conditions et suites de la demande dans le cas général
+2026-12-16 00:10 | cadre | emploi-qpv-frr | modifiée | emploi franc ramené à une phrase qui renvoie à sa fiche
+2026-12-16 00:10 | cadre | emploi-franc-arrete | modifiée | chiffres de l'arrêt portés dans cette fiche
+2026-12-16 00:30 | cadre | creer-aides-a-la-creation | modifiée | réseaux d'accompagnement à la création ajoutés à « Où s'adresser »
+2026-12-16 00:30 | cadre | creer-se-faire-accompagner | modifiée | plafond du microcrédit de l'Adie relu sur son site
+2026-12-16 00:36 | cadre | creer-se-faire-accompagner | modifiée | mise au format d'aide, faits relus sur les pages de l'Adie et de France Active
+2026-12-16 00:36 | cadre | creer-cooperative-activite-emploi | modifiée | mise au format d'aide, relue sur Service Public, mention du RSA et entretien retirées
+2026-12-16 00:43 | cadre | creer-cooperative-activite-emploi | modifiée | annuaire de la Fédération des CAE lu : aucune coopérative en Haute-Vienne, CoActions retirée de ce département
+2026-12-16 00:47 | cadre | creer-aides-a-la-creation | modifiée | situations de l'ACRE relues sur Service Public : quartier prioritaire = adresse de l'activité, zone rurale aidée et contrat d'appui ajoutés
+2026-12-16 00:56 | cadre | handicap-aah-et-travail | modifiée | mise au format d'aide, faits inchangés
+2026-12-16 00:56 | cadre | handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026 | modifiée | mise au format d'aide, faits inchangés
+2026-12-16 00:56 | cadre | emploi-territoires-zero-chomeur-longue-duree | modifiée | mise au format d'aide, faits inchangés
+2026-12-16 02:22 | cadre | budget-aide-alimentaire-et-aides-urgence | modifiée | formulation adoucie (difficultés pour s'alimenter, expliquer sa situation), faits inchangés

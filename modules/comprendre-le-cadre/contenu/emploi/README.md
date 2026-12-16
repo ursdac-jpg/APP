@@ -37,6 +37,7 @@ les 4 questions y figurent, plus 2 ajoutées.
 | `emploi-cdd-cdi-saisonnier` | CDD, CDI, contrat saisonnier : quelles différences concrètes ? |
 | `emploi-interim` | L'intérim, et l'intérim d'insertion (ETTI) |
 | `emploi-contrats-de-l-insertion` | CDD d'insertion, parcours emploi compétences, CDD Tremplin |
+| `emploi-alternance-aides-employeur` | Alternance : les aides que touche votre employeur quand il vous embauche (ajoutée le 2026-12-15) |
 | `emploi-quand-un-contrat-se-termine` | Les documents, le solde de tout compte, la mutuelle |
 | `emploi-licenciement` | Le licenciement : la procédure, l'indemnité, le droit au chômage (ajoutée le 2026-09-06) |
 | `emploi-demission` | Démissionner d'un CDI : le préavis, et ce qui se passe pour le chômage (ajoutée le 2026-09-06) |

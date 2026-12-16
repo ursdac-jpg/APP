@@ -3,18 +3,18 @@ id: former-points-de-penibilite-c2p
 rayon: former
 titre: "Points de pénibilité (C2P) : les utiliser pour se former ou changer de métier"
 pour_qui: "Utile si vous avez travaillé de nuit, en équipes, dans le bruit, la chaleur ou le froid, ou à un rythme répétitif, et pour les personnes qui vous accompagnent."
-tags: [C2P, points de pénibilité, compte pénibilité, compte professionnel de prévention, usure professionnelle, reconversion, travail de nuit, Transitions Pro, Prévention Usure-Reconversion]
+tags: [C2P, points de pénibilité, compte pénibilité, compte professionnel de prévention, usure professionnelle, reconversion, travail de nuit, Transitions Pro, Prévention Usure-Reconversion, retraite anticipée]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-13
+verifie_le: 2026-12-15
 lexique:
   - terme: "compte professionnel de prévention"
-    definition: "Compte de points que gagne un salarié du secteur privé quand son employeur déclare qu'il a été exposé à certaines conditions de travail difficiles."
+    definition: "compte de points que gagne un salarié du secteur privé quand son employeur déclare qu’il a été exposé à certaines conditions de travail difficiles"
   - terme: "Prévention Usure-Reconversion"
-    definition: "Dispositif géré par Transitions Pro qui permet à un salarié d'utiliser ses points de pénibilité pour préparer un changement de métier."
+    definition: "dispositif géré par Transitions Pro qui permet d’utiliser ses points de pénibilité pour préparer un changement de métier"
   - terme: "conseil en évolution professionnelle"
-    definition: "Accompagnement gratuit et individuel pour réfléchir à son avenir professionnel et construire un projet."
+    definition: "accompagnement gratuit pour faire le point sur son projet professionnel"
 voir_aussi_lexique:
   - compte-professionnel-de-prevention
   - transitions-pro
@@ -24,47 +24,53 @@ sources:
   - transitionspro-usure-reconversion
   - moncompteformation-c2p
 ce_qui_change_souvent:
-  - "La valeur d'un point"
-  - "Le nombre de points réservés à la formation"
-  - "Les seuils à partir desquels une condition de travail compte"
+  - "Les seuils et les utilisations des points."
 revisions:
   - "2026-12-13 : fiche créée d'après la page Service Public du compte professionnel de prévention (vérifiée le 10/04/2026), la page Transitions Pro « Prévention Usure-Reconversion » et la page Mon Compte Formation sur le compte professionnel de prévention"
-phrase_generale: "Les points du compte professionnel de prévention peuvent financer une formation ou un changement de métier, réduire le temps de travail sans perte de salaire ou avancer le départ à la retraite. La valeur d'un point, la part réservée à la formation et les démarches peuvent changer : consultez les sources officielles indiquées plus bas."
-maj_resume: "2026-12-13 : Nouvelle fiche : à quoi servent les points de pénibilité, comment changer de métier avec, et l’erreur à éviter avant de payer une formation."
+  - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+phrase_generale: "Le compte professionnel de prévention, ou points de pénibilité, est un compte à votre nom que vous alimentez sans démarche quand votre employeur déclare des conditions de travail difficiles. Ces points peuvent aider à se former ou à changer de métier."
+maj_resume: "2026-12-15 : la fiche sur les points de pénibilité est refaite au nouveau format."
+chiffres:
+  - "Valeur d’un point en formation | 500 € | montant"
+  - "Âge à partir duquel les points permettent un départ anticipé | 55 ans | seuil"
+  - "Points pour un trimestre de retraite | 10 points | seuil"
 collecte: former.collecte.md
 ---
 
-Le compte professionnel de prévention (C2P), souvent appelé « points de pénibilité », est un compte à votre nom. Un salarié du secteur privé y gagne des points quand son employeur déclare qu'il a travaillé dans certaines conditions difficiles. Vous n'avez aucune démarche à faire pour les gagner. Ces points peuvent vous aider à changer de métier avant que le travail n'abîme votre santé.
+Vous n’avez **aucune démarche à faire pour gagner des points**. Ils restent à vous même si vous changez d’employeur ou si vous êtes sans emploi, jusqu’à ce que vous les utilisiez ou jusqu’à la retraite.
 
-Six situations donnent des points, au-delà d'un certain seuil : le travail de nuit, le travail en équipes qui se relaient (les 3x8 ou les 5x8), le travail répétitif à cadence élevée, le bruit, les températures très hautes ou très basses, et le travail sous haute pression (milieu hyperbare). Porter des charges lourdes, les postures pénibles et les vibrations ne donnent pas de points.
+## En bref
 
-**Pour savoir si vous avez des points :** connectez-vous à votre espace personnel du compte professionnel de prévention (compteprofessionnelprevention.fr). Les points restent à vous même si vous changez d'employeur ou si vous êtes sans emploi, jusqu'à ce que vous les utilisiez ou jusqu'à la retraite.
+- Pour qui : salariés du secteur privé exposés à certaines pénibilités
+- Un point vaut 500 € de formation
+- Utilisable aussi pour le temps partiel et la retraite
+- Accompagnement gratuit par un conseil en évolution professionnelle
 
-**Ce que les points permettent :**
+## Pour qui ?
 
-1. suivre une formation pour aller vers un emploi moins exposé : un point vaut 500 € de formation, en complément du compte personnel de formation ou seul ;
-2. préparer un changement de métier avec Transitions Pro (dispositif Prévention Usure-Reconversion) : formation qui donne une certification, bilan de compétences ou validation des acquis de l'expérience ;
-3. travailler à temps partiel sans perte de salaire, avec l'accord de votre employeur ;
-4. partir plus tôt à la retraite, à partir de 55 ans : 10 points donnent un trimestre, jusqu'à 8 trimestres.
+- **Six situations donnent des points**, au-delà d’un certain seuil : le travail de nuit, le travail en équipes qui se relaient (3x8 ou 5x8), le travail répétitif à cadence élevée, le bruit, les températures très hautes ou très basses, et le travail sous haute pression (milieu hyperbare). Porter des charges lourdes, les postures pénibles et les vibrations ne donnent pas de points.
+- **Ce que permettent les points** : suivre une formation pour aller vers un emploi moins exposé (un point vaut 500 € de formation, en complément du compte personnel de formation ou seul) ; préparer un changement de métier avec Transitions Pro (dispositif Prévention Usure-Reconversion) ; travailler à temps partiel sans perte de salaire, avec l’accord de l’employeur ; partir plus tôt à la retraite, à partir de 55 ans : 10 points donnent un trimestre, jusqu’à 8 trimestres.
+- **Des points sont mis de côté** : les 20 premiers points servent seulement à la formation ou au changement de métier. Exceptions : 10 points mis de côté si vous êtes né entre 1960 et 1962, aucun si vous êtes né avant 1960.
+- **Pour changer de métier avec ses points** : être salarié du secteur privé, avoir assez de points (s’il en manque, un complément est parfois possible, par exemple avec le compte personnel de formation ou Transitions Pro), et se faire accompagner par un conseil en évolution professionnelle. Transitions Pro indique que les frais de formation et de déplacement peuvent être pris en charge, et que votre salaire et votre contrat de travail sont maintenus.
 
-**Des points sont mis de côté.** Les 20 premiers points servent seulement à la formation ou au changement de métier. Ils ne peuvent pas servir au temps partiel ni à la retraite. Exceptions : 10 points mis de côté si vous êtes né entre 1960 et 1962, aucun si vous êtes né avant 1960.
+> Pour payer une formation avec vos points sur Mon Compte Formation, la conversion **n’est pas automatique** : il faut la demander. Ne validez pas votre dossier de formation en payant le reste avant que vos points soient ajoutés, sinon ils ne pourront plus l’être.
 
-**Changer de métier avec ses points : les conditions**
+## Comment ça se passe
 
-1. être salarié du secteur privé ;
-2. avoir un compte professionnel de prévention avec assez de points (s'il en manque, un complément est parfois possible, par exemple avec le compte personnel de formation ou Transitions Pro) ;
-3. se faire accompagner par un conseil en évolution professionnelle, gratuit.
+1. Connectez-vous à votre espace personnel du compte professionnel de prévention (compteprofessionnelprevention.fr) pour voir vos points.
+2. Avant toute formation, voyez un **conseil en évolution professionnelle**, qui remet une attestation.
+3. Si une période manque, écrivez d’abord à votre employeur, avec une preuve de la date. Sans réponse sous deux mois, la demande est refusée ; vous avez alors deux mois pour saisir la caisse de retraite (Carsat ou MSA).
+4. **Si vous accompagnez quelqu’un** : posez la question, même sur un ancien emploi (nuit, équipes alternantes, gestes répétés, bruit, chaud ou froid), et regardez ensemble le relevé de points.
+5. Sans points mais avec un métier qui use (charges lourdes, postures, vibrations) : regardez le projet de transition professionnelle.
 
-Pour une formation suivie avec ce dispositif, Transitions Pro indique que les frais de formation et de déplacement peuvent être pris en charge, et que votre salaire et votre contrat de travail sont maintenus.
+## Où s'adresser
 
-**Attention, une erreur fréquente à éviter.** Pour payer une formation avec vos points sur Mon Compte Formation, la conversion n'est pas automatique : il faut la demander. Ne validez pas votre dossier de formation en payant le reste avant que vos points soient ajoutés, sinon ils ne pourront plus l'être.
+L’espace personnel du **compte professionnel de prévention**, **Transitions Pro** de votre région, un **conseil en évolution professionnelle**, la **Carsat** ou la **MSA**.
 
-**Si vous accompagnez quelqu'un**
+> **Comment présenter votre demande :** Sur l’espace personnel du compte professionnel de prévention, ou auprès de la Carsat ou de la MSA, vous pouvez indiquer que vous avez travaillé de nuit ou en équipes et demander si vous avez des points de pénibilité, et si vous pouvez les utiliser pour vous former.
 
-1. Posez la question, même sur un ancien emploi : nuit, équipes alternantes, gestes répétés, bruit, chaud ou froid ?
-2. Proposez de regarder ensemble le relevé de points sur l'espace personnel.
-3. Si une période manque, la personne écrit d'abord à son employeur, avec une preuve de la date. Sans réponse sous deux mois, la demande est refusée ; elle a alors deux mois pour saisir la caisse de retraite (Carsat ou MSA).
-4. Avant toute formation : un conseil en évolution professionnelle, qui remet une attestation.
-5. Sans points, mais avec un métier qui use (charges lourdes, postures, vibrations) : regardez le projet de transition professionnelle, dans la fiche voisine.
+[Le projet de transition professionnelle](fiche:former/former-projet-de-transition-professionnelle)
 
-Pour le détail des seuils et des utilisations, cherchez « points de pénibilité » dans le Lexique.
+[Partir plus tôt pour usure ou handicap](fiche:seniors/seniors-aide-retraite-anticipee-handicap-travail)
+
+[Le compte personnel de formation](fiche:former/former-compte-personnel-de-formation)

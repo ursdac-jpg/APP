@@ -6,6 +6,8 @@ Reprise de la **veille légale** par le chemin rapide de l'outil de veille (ongl
 
 **Quand Denis te demande de chercher toi-même** (consigne 731, 07/12/2026), cela prime sur « Pas de recherche large » : cherche, puis **recoupe avec ChatGPT utilisé sans compte** (`chatgpt.com` dans le navigateur de l'application : aucun compte n'est nécessaire ; refuse les cookies non indispensables ; jamais de nom ni de donnée personnelle dans la demande). Au moins deux sources avant de déposer, et dis à Denis les écarts. Perplexity reste à Denis : si une troisième source manque, dis-le-lui. Si ChatGPT refuse ou coupe pour de bon, dis ce qui s'est passé au lieu de le supposer.
 
+**Information incomplète ou ambiguë** (consigne 952, 15/12/2026) : monte l'échelle de vérification de `.claude/commands/tournee.md` (page officielle, ChatGPT sans compte, Chrome ouvert par toi si besoin, Edge) avant de noter un point `bloque` ou de laisser une zone d'ombre.
+
 **Le lundi matin** (consigne 732, 07/12/2026) : quand Denis colle la veille hebdomadaire de Perplexity, ne te contente pas de la trier : fais aussi la veille de la semaine toi-même et recoupe avec ChatGPT sans compte, puis réunis les trois avant de déposer. Les autres tâches en retard passent après, si le temps le permet.
 
 Fais, dans l'ordre :

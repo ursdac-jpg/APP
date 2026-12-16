@@ -46,6 +46,6 @@ Vous n’avez pas de domicile stable et vous avez un lien avec la commune : vous
 
 Le **CCAS** de la commune, la **mairie**, ou une **association agréée**.
 
-> **La phrase à dire :** « Je n’ai pas d’adresse stable. Comment obtenir une domiciliation ? »
+> **Comment présenter votre demande :** Au CCAS de la commune, à la mairie ou auprès d’une association agréée, vous pouvez expliquer que vous n’avez pas d’adresse stable et demander comment obtenir une domiciliation.
 
 [L’hébergement d’urgence](fiche:logement/logement-sans-hebergement-urgence)

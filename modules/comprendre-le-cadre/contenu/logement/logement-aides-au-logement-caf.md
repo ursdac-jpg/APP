@@ -1,18 +1,18 @@
 ---
 id: logement-aides-au-logement-caf
 rayon: logement
-titre: "Les aides au logement de la CAF (APL, ALF, ALS) : qui y a droit ?"
+titre: "Les aides au logement de la Caf (APL, ALF, ALS) : qui y a droit ?"
 pour_qui: "Utile si vous êtes locataire et que vous voulez savoir si vous pouvez réduire votre loyer."
-tags: [APL, ALS, ALF, aide au logement, CAF, MSA, loyer, ressources, loyer impayé, Ccapex]
+tags: [APL, ALS, ALF, aide au logement, CAF, MSA, loyer, ressources, loyer impayé, Ccapex, étudiant étranger]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-07
+verifie_le: 2026-12-15
 lexique:
   - terme: "APL"
-    definition: "Aide personnalisée au logement. Elle concerne les logements conventionnés, c'est-à-dire ayant fait l'objet d'un accord entre le propriétaire et l'État."
+    definition: "aide personnalisée au logement, pour les logements conventionnés, c’est-à-dire ayant fait l’objet d’un accord entre le propriétaire et l’État"
   - terme: "ALS et ALF"
-    definition: "Allocation de logement sociale et allocation de logement familiale. Elles concernent les logements non conventionnés ; l'ALF vise les familles et certains jeunes ménages."
+    definition: "allocation de logement sociale et allocation de logement familiale, pour les logements non conventionnés ; l’ALF vise les familles et certains jeunes ménages"
 voir_aussi_lexique:
   - aides-au-logement
 sources:
@@ -21,32 +21,55 @@ sources:
   - caf-impayes-de-loyer-2027
   - legifrance-decret-2026-84-impayes-logement
 ce_qui_change_souvent:
-  - "Les plafonds de loyer et de ressources"
-  - "Le mode de calcul et sa périodicité"
-  - "Les conditions pour les étudiants étrangers"
-  - "Le taux de revalorisation du 1er octobre"
+  - "La revalorisation du 1er octobre de chaque année et les règles sur les impayés de loyer, qui changent le 1er janvier 2027."
 revisions:
   - "2026-11-04 : la page Service Public confirme les ressources sur douze mois actualisées tous les trois mois, l'aide due à partir du mois qui suit la demande (versement le 5 du mois) et la règle des étudiants étrangers (précisée) ; le plafond de loyer n'y figure pas (retiré)"
   - "2026-11 : 2026-11-09 : revalorisation du 1er octobre ajoutée d'après l'actualité Service-Public « L'APL revalorisée au 1er octobre » (publiée le 11 septembre 2026, mise à jour le 30 septembre 2026), ouverte et relue le 2026-11-09"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aides-au-logement-caf (01/07/2026), service-public-actu-apl-revalorisation-oct-2026 (11/09/2026))"
   - "2026-12 : Ajout des nouvelles règles en cas de loyer impayé, à partir du 1er janvier 2027."
-phrase_generale: "La CAF (ou la MSA pour le régime agricole) verse une aide au logement à beaucoup de locataires aux revenus modestes, et c'est elle qui détermine laquelle de ces aides vous concerne. Les conditions, les plafonds et les montants changent régulièrement : faites une simulation auprès de la CAF ou consultez les sources officielles indiquées plus bas."
-maj_resume: "2026-12-07 : Au 1er janvier 2027, les règles changent en cas de loyer impayé quand vous touchez une aide au logement."
+  - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+phrase_generale: "La Caf, ou la MSA pour le régime agricole, verse une aide au logement à beaucoup de locataires aux revenus modestes. Il en existe trois, dont une seule est versée : la Caf détermine laquelle vous concerne."
+maj_resume: "2026-12-15 : la fiche sur les aides au logement de la Caf est refaite au nouveau format, avec les nouvelles règles sur les impayés de loyer."
+chiffres:
+  - "Revalorisation au 1er octobre 2026 | 1,15 % | seuil"
+  - "Impayé constaté dès que la dette dépasse | 450 € | seuil"
 collecte: logement.collecte.md
 ---
 
-La CAF verse une aide au logement à beaucoup de locataires aux revenus modestes. Il en existe trois : l'APL, l'ALS et l'ALF. On ne peut en toucher qu'une seule, et c'est la CAF, ou la MSA pour le régime agricole, qui détermine laquelle vous concerne selon votre logement et votre situation.
+Pensez à faire la demande **dès l’entrée dans le logement** : l’aide commence le mois qui suit votre demande.
 
-Pour y avoir droit, le logement doit être votre résidence principale, décent, situé en France. Le montant dépend de vos ressources, de la composition de votre foyer et de l'endroit où vous habitez.
+## En bref
 
-Vos ressources sont recalculées tous les trois mois, sur la base des douze derniers mois : si vos revenus baissent, l'aide augmente sans que vous ayez de démarche à faire, à condition de bien déclarer vos changements.
+- Pour qui : locataires aux revenus modestes
+- Trois aides, une seule versée
+- Demande en ligne sur le site de la Caf ou de la MSA
+- Versée le plus souvent au propriétaire
 
-Chaque année au 1er octobre, ces trois aides sont revalorisées en fonction de l'évolution de l'indice de référence des loyers du deuxième trimestre. Le 1er octobre 2026, la hausse est de 1,15 %. Elle est appliquée automatiquement par la CAF ou la MSA : vérifiez sur votre compte en ligne que le nouveau montant est bien versé, et contactez votre CAF ou votre MSA si ce n'est pas le cas.
+## Pour qui ?
 
-La demande se fait en ligne, sur le site de la CAF ou de la MSA. L'aide est le plus souvent versée directement au propriétaire, qui la déduit de votre loyer. Elle commence le mois qui suit votre demande : pensez à faire la démarche dès l'entrée dans le logement.
+- **Trois aides** : APL, ALS, ALF. On ne peut en toucher qu’une, et c’est la Caf (ou la MSA) qui détermine laquelle vous concerne selon votre logement et votre situation.
+- **Conditions** : le logement doit être votre résidence principale, décent, situé en France. Le montant dépend de vos ressources, de la composition de votre foyer et de l’endroit où vous habitez.
+- **Ressources** : recalculées tous les trois mois, sur la base des douze derniers mois. Si vos revenus baissent, l’aide augmente sans démarche, à condition de bien déclarer vos changements.
+- **Revalorisation** : chaque année au 1er octobre. Le 1er octobre 2026, la hausse est de **1,15 %**, appliquée automatiquement. Vérifiez sur votre compte en ligne que le nouveau montant est bien versé.
+- **Étudiant étranger** (hors Union européenne, ou venant de l’Espace économique européen ou de Suisse avec un titre de séjour pour études) : depuis le 1er juillet 2026, seulement dans trois cas : bourse sur critères sociaux, activité professionnelle, contrat d’apprentissage ou de professionnalisation.
+- **Exclusion** : elle n’est pas versée si votre propriétaire est un de vos parents ou grands-parents.
 
-Si vous avez du mal à payer votre loyer, les règles changent le 1er janvier 2027. L'impayé sera constaté dès que la dette dépasse 450 € (loyer et charges), ou si, trois mois après un premier retard, tout n'est pas réglé, quel que soit le montant. La CAF ou la MSA préviendra alors la commission de prévention des expulsions (la Ccapex), qui oriente vers un accompagnement. Une aide au logement suspendue pour impayé sera de nouveau versée, sans rattraper les mois passés, sauf dans certains cas : dette entièrement remboursée, plan de remboursement suivi ou nouveau bail. N'attendez pas : parlez-en à la CAF, à votre propriétaire ou à un travailleur social.
+> Les règles sur les loyers impayés changent le **1er janvier 2027** : l’impayé sera constaté dès que la dette dépasse **450 €** (loyer et charges), ou si, trois mois après un premier retard, tout n’est pas réglé, quel que soit le montant. La Caf ou la MSA préviendra alors la commission de prévention des expulsions (Ccapex), qui oriente vers un accompagnement. Une aide suspendue pour impayé sera de nouveau versée, sans rattraper les mois passés, sauf dette entièrement remboursée, plan de remboursement suivi ou nouveau bail. N’attendez pas : parlez-en à la Caf, à votre propriétaire ou à un travailleur social.
 
-Depuis le 1er juillet 2026, un étudiant étranger (hors Union européenne, ou venant de l'Espace économique européen ou de Suisse avec un titre de séjour pour études) n'y a droit que dans trois cas : bourse sur critères sociaux, activité professionnelle, contrat d'apprentissage ou de professionnalisation.
+## Comment ça se passe
 
-Elle n'est pas versée si votre propriétaire est un de vos parents ou grands-parents. Pour une simulation, utilisez l'outil sur le site de la CAF.
+1. Faites la demande **en ligne**, sur le site de la Caf ou de la MSA.
+2. L’aide est le plus souvent versée directement au propriétaire, qui la déduit de votre loyer.
+3. Pour une simulation, utilisez l’outil sur le site de la Caf.
+
+## Où s'adresser
+
+Le site de la **Caf** ou de la **MSA**.
+
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez indiquer que vous êtes locataire avec peu de revenus et demander si vous avez droit à une aide au logement, et à partir de quand.
+
+[Menacé d’expulsion](fiche:logement/logement-expulsion)
+
+[Le fonds de solidarité pour le logement](fiche:logement/logement-fonds-de-solidarite-logement)
+
+[Demander un logement social](fiche:logement/logement-demande-de-logement-social)

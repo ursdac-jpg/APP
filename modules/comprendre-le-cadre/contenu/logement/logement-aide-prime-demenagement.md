@@ -55,7 +55,7 @@ Le formulaire cerfa n°11363 et les factures du déménagement.
 
 La **Caf** ou la **MSA** de votre nouveau domicile.
 
-> **La phrase à dire :** « Nous déménageons avec trois enfants. Avons-nous droit à la prime de déménagement ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA de votre nouveau domicile, vous pouvez indiquer que vous déménagez avec trois enfants et demander si vous avez droit à la prime de déménagement.
 
 [Les aides au logement](fiche:logement/logement-aides-au-logement-caf)
 

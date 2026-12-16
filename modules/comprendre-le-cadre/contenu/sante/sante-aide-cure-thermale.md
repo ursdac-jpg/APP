@@ -63,6 +63,6 @@ La cure thermale soigne une maladie. Elle se distingue de la thalassothérapie, 
 
 Votre **caisse d’assurance maladie** et le site **ameli.fr**.
 
-> **La phrase à dire :** « Mon médecin me prescrit une cure thermale. Quelles sont les démarches et que sera-t-il remboursé ? »
+> **Comment présenter votre demande :** À votre caisse d’assurance maladie, vous pouvez indiquer que votre médecin vous prescrit une cure thermale et demander quelles sont les démarches, et ce qui sera remboursé.
 
 [La complémentaire santé solidaire](fiche:sante/sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah)

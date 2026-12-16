@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : Vérifier une adresse (quartier prioritaire, zone rurale aidée)</title>
+<style>
+:root{--bg:#eef1f6;--bg-card:#fff;--bg-subtle:#f8fafc;--border:#e2e8f0;--border-strong:#c9d2de;--text-strong:#0b1a33;--text-muted:#4a5b6e;--accent:#0d6efd;--accent-texte:#0a58ca;--accent-bg-subtle:#eef4ff;--success:#146c43;--success-bg-subtle:#e8f5ee;--warning:#8a5a00;--warning-bg-subtle:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1218;--bg-card:#1b212c;--bg-subtle:#222834;--border:#313a4a;--border-strong:#46516a;--text-strong:#e8edf5;--text-muted:#a8b3c4;--accent:#4d94ff;--accent-texte:#8bb8ff;--accent-bg-subtle:#16233a;--success:#5fd39a;--success-bg-subtle:#12281e;--warning:#f0c060;--warning-bg-subtle:#2b2412}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-strong);font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.45;padding:1rem 16px 7rem}
+.page{max-width:900px;margin:0 auto}
+h1{font-size:1.35rem;margin:.2rem 0}
+h2{font-size:1.05rem;margin:1.4rem 0 .4rem}
+.intro{color:var(--text-muted);margin:.2rem 0 1rem}
+.note,.reco,.alerte{border-radius:8px;padding:.6rem .8rem;margin:1rem 0}
+.note{background:var(--accent-bg-subtle);border-left:3px solid var(--accent)}
+.reco{background:var(--success-bg-subtle);border-left:3px solid var(--success)}
+.alerte{background:var(--warning-bg-subtle);border-left:3px solid var(--warning)}
+.note p,.reco p,.alerte p{margin:.25rem 0}
+.fiche{background:var(--bg-card);border:2px solid var(--border-strong);border-radius:16px;padding:1.1rem 1.2rem;margin:.6rem 0 1.2rem}
+.fiche h3.titre{font-size:1.1rem;margin:0 0 .3rem}
+.fiche .section-t{font-size:1rem;font-weight:700;margin:1rem 0 .3rem}
+.fiche ul,.fiche ol{margin:.2rem 0 .4rem 1.2rem;padding:0}
+.grise{color:var(--text-muted);font-style:italic;font-size:.9rem;margin:.3rem 0}
+.bloc{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem;margin:1rem 0}
+.bloc>:last-child{margin-bottom:0}
+.bloc-titre{font-size:1.05rem;font-weight:700;margin:0 0 .5rem}
+.bloc-titre .pic{color:var(--accent);margin-right:.35rem}
+.rassure{background:var(--accent-bg-subtle);border-radius:10px;padding:.5rem .75rem;margin:.4rem 0 .8rem;font-size:.92rem}
+.verif{border:1.5px solid var(--border-strong);border-radius:12px;padding:.75rem .9rem;margin:.6rem 0;background:var(--bg-subtle)}
+.verif h4{margin:0 0 .15rem;font-size:1rem}
+.verif .qui{margin:0 0 .5rem;color:var(--text-muted);font-size:.9rem}
+.etape{font-size:.85rem;font-weight:700;color:var(--accent-texte);margin:.6rem 0 .25rem}
+.btn{display:inline-block;border:1.5px solid var(--accent);background:var(--bg-card);color:var(--accent-texte);border-radius:8px;padding:.4rem .8rem;font-weight:700;cursor:pointer;font-size:.9rem;font-family:inherit;text-decoration:none;margin:.15rem .3rem .15rem 0}
+.btn.plein{background:var(--accent);color:#fff}
+.btn.petit{font-size:.82rem;padding:.25rem .6rem}
+.btn.on{background:var(--accent);color:#fff}
+.btn.on::before{content:"✓ "}
+.reponse{border-left:3px solid var(--accent);background:var(--bg-card);border-radius:8px;padding:.55rem .8rem;margin:.55rem 0 0;font-size:.93rem}
+.reponse p{margin:.25rem 0}
+.phrase{background:var(--accent-bg-subtle);border-radius:8px;padding:.5rem .7rem;margin:.4rem 0}
+.cache{display:none!important}
+.phrase-fiche{border-left:3px solid var(--accent);background:var(--accent-bg-subtle);border-radius:8px;padding:.5rem .8rem;margin:.8rem 0}
+/* panneau de réglages */
+.reglages{position:fixed;left:0;right:0;bottom:0;background:var(--bg-card);border-top:2px solid var(--accent);box-shadow:0 -4px 18px rgba(0,0,0,.18);padding:.6rem 16px;z-index:10}
+.reglages .in{max-width:900px;margin:0 auto}
+.reglages h5{margin:0;font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+.reglages .croix{border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--text-strong);padding:0 .3rem}
+.reglages .corps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem 1.2rem;margin-top:.5rem;font-size:.9rem}
+.reglages label{display:block;margin:.1rem 0;cursor:pointer}
+.reglages select{font-family:inherit;font-size:.9rem;max-width:100%}
+.reglages .conf{grid-column:1/-1;background:var(--bg-subtle);border-radius:8px;padding:.4rem .7rem;font-size:.86rem}
+.rouvrir{position:fixed;right:16px;bottom:16px;z-index:10}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Maquette : « Vérifier une adresse »</h1>
+<p class="intro">Fiche concernée en premier : « Zones aidées (quartier prioritaire, zone rurale, bassin d'emploi, défense) ». Le panneau en bas de la page vous permet de déplacer le bloc, de changer de fiche d'exemple et d'afficher ou non les réponses « Oui / Non ». Tout ce qui est cliquable ici fonctionne.</p>
+
+<div class="alerte">
+<p><b>Ce que j'ai vérifié dans le code et sur les sites officiels avant cette maquette</b></p>
+<p><b>Simple, repris de l'existant :</b> un bloc de fiche dans le même style que « Où faire la demande », et le bouton d'ouverture d'un site officiel déjà utilisé partout dans l'application.</p>
+<p><b>Impossible honnêtement : un vrai « oui / non » calculé dans l'application.</b> Le service officiel qui répond « cette adresse est dans un quartier prioritaire » (ANCT, SIG Ville) ne s'utilise par programme qu'après la création d'un compte, avec une clé que l'application statique ne peut pas garder secrète. Pour les zones rurales aidées, je n'ai trouvé aucun service ouvert : seul le simulateur de Service Public, qui se remplit à la main. La seule autre voie serait de recopier les listes de quartiers et de communes dans l'application : elles changent, et vous avez demandé de ne jamais en recopier.</p>
+<p><b>À noter aussi :</b> aujourd'hui, l'application n'envoie aucune adresse à qui que ce soit. Un champ « adresse » dans l'application serait le premier à le faire.</p>
+</div>
+
+<div class="reco">
+<p><b>Ce que la maquette propose à la place (recommandé) :</b> le bloc ouvre le site officiel, où la personne tape elle-même son adresse (l'application ne la voit jamais), puis la personne revient et clique sur ce que le site lui a répondu. L'application affiche alors ce que cela change pour elle et la phrase à dire à un conseiller.</p>
+</div>
+
+<h2>La fiche, avec le bloc</h2>
+
+<div class="fiche" id="fiche">
+  <h3 class="titre" id="titre-fiche">Zones aidées (quartier prioritaire, zone rurale, bassin d'emploi, défense) : ce que cela change pour l'employeur qui vous embauche</h3>
+  <p class="grise" id="chapeau-autre" hidden>(Début de la fiche : texte réel inchangé, non reproduit dans cette maquette.)</p>
+
+  <div id="corps-reel">
+    <div class="section-t">En bref</div>
+    <ul>
+      <li>Zone rurale aidée (FRR) : une petite entreprise installée dans la zone peut ne pas payer certaines cotisations pendant 12 mois quand elle embauche</li>
+      <li>Quartier prioritaire (QPV) : les habitants font partie des publics visés par les heures d'insertion des marchés publics</li>
+      <li>Vous pouvez vérifier vous-même une adresse sur les outils officiels, sans rien recopier ici</li>
+    </ul>
+  </div>
+
+  <div class="slot" id="slot-avant-comment" data-slot="avant-comment"></div>
+
+  <div class="section-t">Comment ça se passe</div>
+  <ol>
+    <li><b>Vérifiez</b> si la commune de l'entreprise est en zone rurale aidée, ou si une adresse est dans un quartier prioritaire, avec les outils officiels.</li>
+    <li><b>L'employeur fait lui-même sa demande</b> : pour une zone rurale aidée, avec le formulaire de la Dreets dans les 30 jours après le début du contrat.</li>
+    <li>Pour les heures d'insertion d'un marché public, c'est le facilitateur qui vérifie que vous pouvez être embauché sur ces heures.</li>
+  </ol>
+
+  <div class="slot" id="slot-apres-comment" data-slot="apres-comment"></div>
+
+  <div class="section-t">Où s'adresser</div>
+  <p><b>France Travail</b> ou la <b>Mission locale</b> pour savoir si une entreprise ou un chantier proche de chez vous offre des heures d'insertion ; la <b>Dreets</b> pour l'exonération en zone rurale aidée.</p>
+
+  <div class="slot" id="slot-apres-ou" data-slot="apres-ou"></div>
+
+  <div id="presenter" class="phrase-fiche"><b>Comment présenter votre demande :</b> À France Travail ou à la Mission locale, vous pouvez dire : « J'habite dans un quartier prioritaire (ou dans une commune rurale). Y a-t-il des chantiers ou des entreprises près de chez moi qui réservent des heures d'insertion ? »</div>
+</div>
+
+<!-- Le bloc : un seul exemplaire, déplacé dans le slot choisi -->
+<div class="bloc" id="bloc-verifier" aria-labelledby="bv-titre">
+  <h2 class="bloc-titre" id="bv-titre" style="margin-top:0"><span class="pic">📍</span><span id="bv-titre-txt">Vérifier une adresse</span></h2>
+  <div class="rassure"><b>Votre adresse n'est jamais tapée dans cette application.</b> Vous la saisissez sur le site officiel de l'État, dans un nouvel onglet. Vous revenez ensuite ici.</div>
+
+  <div class="verif" id="verif-qpv">
+    <h4>Mon logement est-il dans un quartier prioritaire ?</h4>
+    <p class="qui">C'est l'adresse où vous habitez qui compte.</p>
+    <div class="etape">1. Tapez votre adresse sur le site officiel</div>
+    <a class="btn plein" href="https://sig.ville.gouv.fr/page/174" target="_blank" rel="noopener">Ouvrir l'outil officiel (SIG Ville) ↗</a>
+    <div class="avec-reponses">
+      <div class="etape">2. Que répond le site ?</div>
+      <button class="btn petit rep" data-cible="qpv" data-val="oui" type="button">Mon adresse est dans un quartier prioritaire</button>
+      <button class="btn petit rep" data-cible="qpv" data-val="non" type="button">Elle n'y est pas</button>
+      <button class="btn petit rep" data-cible="qpv" data-val="nsp" type="button">Je n'arrive pas à savoir</button>
+      <div class="reponse cache" id="rep-qpv-oui">
+        <p><b>Vous faites partie des personnes visées par les heures d'insertion des marchés publics.</b> Ce ne sont pas des aides versées : ce sont des heures de travail réservées, sur des chantiers, aux personnes éloignées de l'emploi.</p>
+        <p>Pour savoir s'il y en a près de chez vous, parlez-en à France Travail ou à la Mission locale. La phrase toute prête se trouve plus bas dans cette fiche, dans « Comment présenter votre demande ».</p>
+      </div>
+      <div class="reponse cache" id="rep-qpv-non">
+        <p><b>Cette adresse n'est pas dans un quartier prioritaire</b>, donc ce motif ne s'applique pas à vous. D'autres situations peuvent ouvrir l'accès aux heures d'insertion : demandez à France Travail ou à la Mission locale.</p>
+      </div>
+      <div class="reponse cache" id="rep-qpv-nsp">
+        <p>Pas de souci. Vous pouvez poser la question directement à France Travail ou à la Mission locale, avec votre adresse : ils savent la vérifier.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="verif" id="verif-frr">
+    <h4>L'entreprise est-elle dans une zone rurale aidée ?</h4>
+    <p class="qui">C'est la commune où vous travaillerez qui compte, pas celle où vous habitez. Si vous ne la connaissez pas encore, laissez cette question de côté.</p>
+    <div class="etape">1. Choisissez la commune de l'entreprise sur le simulateur officiel</div>
+    <a class="btn plein" href="https://www.service-public.gouv.fr/simulateur/calcul/zonageFranceRuralitesRevitalisation" target="_blank" rel="noopener">Ouvrir le simulateur officiel (Service Public) ↗</a>
+    <div class="avec-reponses">
+      <div class="etape">2. Que répond le simulateur ?</div>
+      <button class="btn petit rep" data-cible="frr" data-val="oui" type="button">La commune est en zone rurale aidée</button>
+      <button class="btn petit rep" data-cible="frr" data-val="non" type="button">Elle n'y est pas</button>
+      <button class="btn petit rep" data-cible="frr" data-val="nsp" type="button">Je n'arrive pas à savoir</button>
+      <div class="reponse cache" id="rep-frr-oui">
+        <p><b>L'entreprise peut avoir moins de cotisations à payer pendant 12 mois en vous embauchant</b>, si elle compte au plus 50 salariés et remplit les autres conditions. Rien n'est versé à la personne embauchée. C'est l'employeur qui fait la demande à la Dreets, dans les 30 jours après le début du contrat.</p>
+        <p>Si vous le souhaitez, vous pouvez le lui dire ; vous n'y êtes pas obligé.</p>
+      </div>
+      <div class="reponse cache" id="rep-frr-non">
+        <p><b>La commune n'est pas en zone rurale aidée</b>, donc cette exonération ne s'applique pas. L'entreprise peut avoir droit à d'autres aides, selon votre situation : voir la fiche « Les aides à l'embauche ».</p>
+      </div>
+      <div class="reponse cache" id="rep-frr-nsp">
+        <p>Pas de souci. La Dreets ou le conseiller entreprise de France Travail peut vérifier avec l'employeur.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>Questions pour vous</h2>
+<div class="note">
+<p><b>Retenu (votre réponse du 16/12) :</b> ouverture du site officiel, puis réponse Oui / Non sur la page. Corrigé suite à vos deux remarques : plus de bouton « Copier » (la phrase à dire existe déjà en bas de la fiche, elle n'est pas dupliquée) et plus aucune mention de l'emploi franc dans ce bloc.</p>
+<p><b>1. Le principe (réglé).</b> Je recommande ce que vous voyez : ouverture du site officiel, puis réponse Oui / Non sur la page. Bénéfice : rien n'est recopié, rien ne vieillit, aucune adresse ne quitte l'application, et la personne comprend ce que la réponse change pour elle. Risque : la personne doit faire un aller-retour entre deux onglets. Autres choix : (b) seulement les deux boutons d'ouverture, sans les réponses Oui / Non : plus léger, mais la personne reste seule devant le résultat ; (c) un vrai champ adresse dans l'application : je le déconseille (compte et clé à obtenir, adresse envoyée à un service extérieur, aucun service ouvert pour les zones rurales).</p>
+<p><b>2. Le nom.</b> « Vérifier mon adresse » serait inexact pour la zone rurale (c'est l'adresse de l'entreprise). Je propose « Vérifier une adresse », avec deux questions distinctes comme ici. D'accord ?</p>
+<p><b>3. L'emplacement.</b> Essayez les trois places dans le panneau du bas. Je recommande « Juste avant Comment ça se passe », car la première étape de la fiche est justement de vérifier.</p>
+<p><b>4. Les fiches.</b> Une seule brique, réglée fiche par fiche (les deux questions, ou seulement celle qui concerne la fiche). Essayez les trois fiches d'exemple. Je propose de la placer sur : Zones aidées, Clause sociale des marchés publics (quartier prioritaire seulement), Aides à la création d'entreprise (les deux), Aides à l'embauche des employeurs (les deux). Souhaitez-vous en retirer ou en ajouter une ?</p>
+<p><b>5. Les textes des réponses</b> reprennent uniquement ce qui est écrit dans la fiche, déjà vérifié sur les pages officielles. Ils sont à valider par vous avant le code.</p>
+</div>
+
+</div>
+
+<!-- Panneau de réglages refermable -->
+<button class="btn plein rouvrir cache" id="rouvrir" type="button">Réglages de la maquette</button>
+<div class="reglages" id="reglages">
+  <div class="in">
+    <h5>Réglages de la maquette <button class="croix" id="fermer" type="button" aria-label="Fermer le panneau">×</button></h5>
+    <div class="corps">
+      <div>
+        <b>Place du bloc dans la fiche</b>
+        <label><input type="radio" name="place" value="avant-comment" checked> Juste avant « Comment ça se passe »</label>
+        <label><input type="radio" name="place" value="apres-comment"> Juste après « Comment ça se passe »</label>
+        <label><input type="radio" name="place" value="apres-ou"> Tout en bas, après « Où s'adresser »</label>
+      </div>
+      <div>
+        <b>Fiche d'exemple</b>
+        <select id="fiche-ex">
+          <option value="zones">Zones aidées (les deux questions)</option>
+          <option value="clause">Clause sociale des marchés publics (quartier prioritaire seulement)</option>
+          <option value="creation">Aides à la création d'entreprise (les deux questions)</option>
+        </select>
+        <label style="margin-top:.4rem"><input type="checkbox" id="avec-rep" checked> Afficher les réponses « Oui / Non »</label>
+      </div>
+      <div class="conf" id="conf"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var bloc=document.getElementById('bloc-verifier');
+  var etat={place:'avant-comment',fiche:'zones',rep:true};
+  var FICHES={
+    zones:{titre:"Zones aidées (quartier prioritaire, zone rurale, bassin d'emploi, défense) : ce que cela change pour l'employeur qui vous embauche",qpv:true,frr:true,reel:true,nom:'Zones aidées'},
+    clause:{titre:"La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi",qpv:true,frr:false,reel:false,nom:'Clause sociale'},
+    creation:{titre:"Les aides à la création d'entreprise",qpv:true,frr:true,reel:false,nom:'Aides à la création'}
+  };
+  var NOMS_PLACE={'avant-comment':'avant « Comment ça se passe »','apres-comment':'après « Comment ça se passe »','apres-ou':'tout en bas, après « Où s\'adresser »'};
+  function appliquer(){
+    var f=FICHES[etat.fiche];
+    document.getElementById('titre-fiche').textContent=f.titre;
+    document.getElementById('corps-reel').classList.toggle('cache',!f.reel);
+    document.getElementById('presenter').classList.toggle('cache',!f.reel);
+    document.getElementById('chapeau-autre').hidden=f.reel;
+    document.getElementById('verif-qpv').classList.toggle('cache',!f.qpv);
+    document.getElementById('verif-frr').classList.toggle('cache',!f.frr);
+    document.getElementById('bv-titre-txt').textContent=(f.qpv&&f.frr)?'Vérifier une adresse':'Vérifier mon adresse';
+    var avec=bloc.querySelectorAll('.avec-reponses');
+    for(var i=0;i<avec.length;i++){avec[i].classList.toggle('cache',!etat.rep);}
+    document.getElementById('slot-'+etat.place).appendChild(bloc);
+    var questions=[f.qpv?'quartier prioritaire (adresse du logement)':null,f.frr?'zone rurale aidée (adresse de l\'entreprise)':null].filter(Boolean).join(' + ');
+    document.getElementById('conf').innerHTML='<b>Configuration choisie, que je recopierai dans le code :</b> fiche « '+f.nom+' » ; place = '+NOMS_PLACE[etat.place]+' ; questions = '+questions+' ; réponses Oui / Non = '+(etat.rep?'affichées':'masquées')+' ; titre = « '+document.getElementById('bv-titre-txt').textContent+' ».';
+  }
+  var radios=document.querySelectorAll('input[name=place]');
+  for(var i=0;i<radios.length;i++){radios[i].addEventListener('change',function(){etat.place=this.value;appliquer();});}
+  document.getElementById('fiche-ex').addEventListener('change',function(){etat.fiche=this.value;appliquer();});
+  document.getElementById('avec-rep').addEventListener('change',function(){etat.rep=this.checked;appliquer();});
+  // Réponses Oui / Non
+  var reps=document.querySelectorAll('.rep');
+  for(var j=0;j<reps.length;j++){reps[j].addEventListener('click',function(){
+    var c=this.getAttribute('data-cible'),v=this.getAttribute('data-val');
+    var tous=['oui','non','nsp'];
+    for(var k=0;k<tous.length;k++){document.getElementById('rep-'+c+'-'+tous[k]).classList.toggle('cache',tous[k]!==v);}
+    var freres=document.querySelectorAll('.rep[data-cible='+c+']');
+    for(var m=0;m<freres.length;m++){freres[m].classList.toggle('on',freres[m]===this);}
+  });}
+  // Panneau refermable
+  document.getElementById('fermer').addEventListener('click',function(){document.getElementById('reglages').classList.add('cache');document.getElementById('rouvrir').classList.remove('cache');});
+  document.getElementById('rouvrir').addEventListener('click',function(){document.getElementById('reglages').classList.remove('cache');this.classList.add('cache');});
+  appliquer();
+})();
+</script>
+</body>
+</html>

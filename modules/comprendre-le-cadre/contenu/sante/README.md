@@ -16,7 +16,7 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
    coordonnées territoriales) de Dordogne ou de Haute-Vienne ont un site stable dans le temps, pour les
    citer nommément plutôt qu'un renvoi générique à santé.fr - pas fait dans cette première passe.
 
-## Les 14 fiches
+## Les 20 fiches
 
 | id | titre |
 |---|---|
@@ -34,6 +34,12 @@ maladie, Géoconfluences), consignée dans `sante.collecte.md`.
 | `sante-aide-accident-du-travail` | Accident du travail, de trajet ou maladie professionnelle : vos droits |
 | `sante-aide-sequelles-accident-du-travail` | Séquelles après un accident du travail : le capital ou la rente |
 | `sante-aide-cure-thermale` | La cure thermale : ce que l’Assurance maladie prend en charge |
+| `sante-aide-complementaire-sante-solidaire` | La complémentaire santé solidaire (ex-CMU) : gratuite ou à 8 € à 30 € par mois |
+| `sante-aide-mon-bilan-prevention` | Mon bilan prévention : un rendez-vous gratuit pour faire le point sur sa santé |
+| `sante-aide-examen-dentaire-jeunes-mt-dents` | Examen chez le dentiste gratuit chaque année jusqu’à 24 ans : « M’T dents tous les ans ! » |
+| `sante-aide-ligue-contre-le-cancer` | Cancer : les aides financières de la Ligue contre le cancer (Dordogne et Haute-Vienne) |
+| `sante-aide-addictions-groupes-de-parole-et-csapa` | Addictions : groupes de parole, entraide et centres de soins (Dordogne et Haute-Vienne) |
+| `sante-aide-unafam-accueil-des-familles-maladie-psychique` | L’Unafam : être écouté quand un proche a une maladie psychique (Dordogne et Haute-Vienne) |
 
 ## Section « à qui s'adresser »
 

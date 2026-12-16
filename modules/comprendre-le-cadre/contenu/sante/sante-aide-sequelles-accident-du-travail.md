@@ -57,7 +57,7 @@ Quand votre état ne change plus, le médecin de la caisse évalue les séquelle
 
 Votre **CPAM** (ou la MSA).
 
-> **La phrase à dire :** « J’ai des séquelles après mon accident. Comment est fixé mon taux et que vais-je recevoir ? »
+> **Comment présenter votre demande :** À votre CPAM (ou à la MSA), vous pouvez expliquer que vous gardez des séquelles après votre accident et demander comment votre taux est fixé, et ce que vous allez recevoir.
 
 [La reconnaissance de travailleur handicapé](fiche:handicap/handicap-rqth-mdph)
 

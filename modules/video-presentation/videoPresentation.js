@@ -25,6 +25,7 @@
     cadre:                { titre: 'Comprendre le cadre' },
     chiffres:             { titre: 'Comprendre les chiffres' },
     quifaitquoi:          { titre: 'Qui fait quoi' },
+    aides:                { titre: 'Les aides' },
     pistes:               { titre: 'Comparer mes pistes' },
     'ce-qui-compte':      { titre: 'Ce qui compte pour moi' },
     'ce-qui-compte-aimerais': { titre: 'Ce qui compte pour moi : ce que j’aimerais', libelle: 'Voir cette partie en vidéo' },

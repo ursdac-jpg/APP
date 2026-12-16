@@ -52,6 +52,6 @@ Une possibilité peu connue : un collègue vous donne des jours de repos, et vou
 
 Votre **employeur**, le service du personnel ou un représentant du personnel.
 
-> **La phrase à dire :** « J’aide un proche et je n’ai plus de jours. Le don de jours est-il possible dans l’entreprise ? »
+> **Comment présenter votre demande :** À votre employeur ou au service du personnel, vous pouvez expliquer que vous aidez un proche et que vous n’avez plus de jours, puis demander si le don de jours est possible dans l’entreprise.
 
 [Le congé de proche aidant](fiche:handicap/handicap-proche-aidant)

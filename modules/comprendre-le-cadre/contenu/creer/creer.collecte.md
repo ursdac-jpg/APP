@@ -105,7 +105,7 @@ forment, et aident à monter le dossier.
 **Les réseaux d'accompagnement**, souvent gratuits, en particulier pour les personnes éloignées de
 l'emploi :
 - **BGE** : accompagnement de l'idée au démarrage et après, dans toute la France ;
-- **ADIE** : microcrédit professionnel jusqu'à 12 000 euros pour les personnes sans accès au crédit
+- **ADIE** : microcrédit professionnel jusqu'à 15 000 euros pour les personnes sans accès au crédit
   bancaire, avec un accompagnement ;
 - **Initiative France** : prêt d'honneur à taux zéro et sans garantie, qui renforce l'apport
   personnel et rassure les banques, plus un parrainage par un chef d'entreprise ;

@@ -828,3 +828,17 @@
 - 2026-12-14 : les cinq films de la page « Nouveautés » refaits (boutons « En discussion » et « Abandonné », explications sous les changements) ; phrase de l’onglet « Tout » et bandeau des mesures arrêtées corrigés.
 - 2026-12-14 : « Droits et règles », nouvelle fiche « L’aide de fin de droits », présentée en blocs, avec une question à poser à l’assistant en ligne.
 - 2026-12-14 : nouvelle page « Les aides » (bouton dans « Se tenir informé ») : recherche, situations, aides de Haute-Vienne et de Dordogne. | fait le 2026-12-14
+- 2026-12-15 : page « Les aides », bouton « Estimer mes droits sur le simulateur officiel » (mesdroitssociaux.gouv.fr).
+- 2026-12-16 : « Nouveautés », « Où suivre ce qui se discute » : deux sites ajoutés (BFM économie, Projet Arcadie) et le lien de Localtis mène maintenant à ses articles.
+- 2026-12-16 : « Comprendre le cadre », un repère « Fiche d’aide » sur les fiches présentées en blocs (dans la liste d’un rayon et sous le titre de la fiche), pour les distinguer des fiches qui expliquent.
+- 2026-12-16 : page « Les aides », la visite guidée explique aussi « Pour affiner », le répertoire, « Estimer mes droits » et les structures près de chez vous ; la présentation affiche le temps à prévoir et l’autonomie demandée, comme les autres parties.
+- 2026-12-16 : page « Les aides », un film de présentation (voix et sous-titres) : département, recherche avec ses mots, situation et besoin, fiche d’aide, où faire la demande, « Décrire ma situation ».
+- 2026-12-16 : « Nouveautés », l’onglet « Tout » affiche son nombre de fiches, et « Tout voir » montre l’ensemble des fiches de toutes les catégories (le total annoncé est le vrai total).
+- 2026-12-16 : page « Les aides », une fiche s’ouvre sans montrer l’écran d’un autre module ; les textes de la visite guidée ne parlent plus d’aides « locales » et « nationales ».
+- 2026-12-16 : « Nouveautés », dans « Tout » : trois cartes ouvertes par rubrique (nouveau, à venir, en discussion, en vigueur), le total des fiches sur l’onglet, « Tout voir » qui ouvre tout puis « Tout replier » qui revient au départ.
+- 2026-12-16 : Lexique, nouvelle entrée « BER (bassin d’emploi à redynamiser) », reliée à FRR et QPV.
+- 2026-12-16 : le film de présentation de « Les aides » est refait : il dit que ce sont des aides qui existent sous certains critères, cite les thèmes, et ne parle plus de « phrase à dire ».
+- 2026-12-16 : « Les aides », une fiche s’ouvre presque instantanément (une seule fiche est lue, plus l’écran d’un autre module) ; la fiche « Aide alimentaire et aides d’urgence » est reformulée avec plus de douceur.
+- 2026-12-16 : « Ce qui revient dans mes cartes » : la lecture faite par l’assistant est plus juste (rien d’oublié dans ce qui revient, plus d’accord au féminin ou au masculin, des questions plus simples) | fait le 2026-12-16
+- 2026-12-16 : « Mon plan » : des actions plus concrètes, le nombre choisi chaque semaine, rien de privé dans les sujets à aborder | fait le 2026-12-16
+- 2026-12-16 : « Les aides », film raccourci aux phrases moins tranchées ; à l’écran, plusieurs « fiche » deviennent « aide » et les chiffres du filtre sont mieux expliqués.

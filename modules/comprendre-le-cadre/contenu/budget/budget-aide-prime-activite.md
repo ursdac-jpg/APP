@@ -45,7 +45,7 @@ Le calcul part d'un montant de base de 638,28 € pour une personne seule. Ce n'
 
 Si vous n'êtes pas de nationalité française, des conditions de séjour s'ajoutent.
 
-> C'est la Caf qui vérifie ces conditions. Cette page ne calcule pas vos droits.
+> C'est la Caf qui vérifie ces conditions.
 
 ## Les papiers à préparer
 
@@ -62,7 +62,7 @@ La demande se fait en ligne. Préparez les montants de vos revenus des trois der
 
 La **Caf**, ou la **MSA** si vous dépendez du régime agricole.
 
-> **La phrase à dire :** « Je travaille et je gagne peu. Est-ce que j'ai droit à la prime d'activité ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez expliquer que vous travaillez et gagnez peu, et demander si vous avez droit à la prime d’activité.
 
 ## Avec quoi ça se cumule
 

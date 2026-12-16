@@ -46,7 +46,7 @@ Ces montants sont le maximum : vos autres ressources sont retirées. Un forfait 
 
 Si vous n'êtes pas de nationalité française, des conditions de séjour s'ajoutent.
 
-> En général, pas de RSA pendant des études, un stage non payé, un congé parental, un congé sabbatique ou un congé sans solde. C'est la Caf qui vérifie : cette page ne calcule pas vos droits.
+> En général, pas de RSA pendant des études, un stage non payé, un congé parental, un congé sabbatique ou un congé sans solde. C'est la Caf qui vérifie.
 
 ## Les papiers à préparer
 
@@ -65,7 +65,7 @@ Si vous n'êtes pas de nationalité française, des conditions de séjour s'ajou
 
 La **Caf**, ou la **MSA** si vous dépendez du régime agricole. Selon les départements : les services du département, le CCAS de votre commune ou une association habilitée.
 
-> **La phrase à dire :** « J'ai très peu de ressources. Est-ce que je peux demander le RSA ? »
+> **Comment présenter votre demande :** À la Caf, à la MSA, au CCAS ou auprès des services du département, vous pouvez expliquer que vous avez très peu de ressources et demander si le RSA est possible pour vous.
 
 ## Avec quoi ça se cumule
 

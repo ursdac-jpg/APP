@@ -71,6 +71,6 @@ En décembre 2026, les bus de Limoges sont aussi gratuits le week-end pour tout 
 
 Le **CCAS** de votre commune. Pour la Carte Solidaire, un conseiller répond au **0 969 36 89 11**, du lundi au vendredi.
 
-> **La phrase à dire :** « Mes revenus sont petits. Ai-je droit à la Carte Solidaire ou à un tarif réduit sur le bus ? »
+> **Comment présenter votre demande :** Au CCAS de votre commune, vous pouvez expliquer que vos revenus sont petits et demander si vous avez droit à la Carte Solidaire, ou à un tarif réduit sur le bus.
 
 [Se déplacer sans voiture](fiche:mobilite/mobilite-se-deplacer-sans-voiture)

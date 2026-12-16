@@ -57,7 +57,7 @@ Une pièce d’identité, un justificatif de domicile, vos ressources, vos charg
 
 Le **CCAS** ou le **CIAS** de votre commune, ou la **mairie**. Les adresses sont dans le module « Qui fait quoi ».
 
-> **La phrase à dire :** « Je traverse un moment difficile. Quelles aides la commune peut-elle proposer ? »
+> **Comment présenter votre demande :** Au CCAS de votre commune, vous pouvez expliquer que vous traversez un moment difficile et demander quelles aides la commune peut proposer.
 
 [Avoir une adresse sans domicile stable](fiche:logement/logement-aide-domiciliation)
 

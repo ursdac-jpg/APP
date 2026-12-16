@@ -56,7 +56,7 @@ Le salaire de référence est votre ancien salaire ramené à la journée. Le mi
 
 [La démission](fiche:emploi/emploi-demission)
 
-> Des règles particulières existent pour une première indemnisation. C’est France Travail qui vérifie : cette page ne calcule pas vos droits.
+> Des règles particulières existent pour une première indemnisation. C’est France Travail qui vérifie.
 
 ## Les papiers à préparer
 
@@ -77,7 +77,7 @@ Le salaire de référence est votre ancien salaire ramené à la journée. Le mi
 
 **France Travail** : sur internet, en agence, ou au **3949**.
 
-> **La phrase à dire :** « Mon contrat se termine. Comment m’inscrire et ouvrir mes droits au chômage ? »
+> **Comment présenter votre demande :** À France Travail, vous pouvez expliquer que votre contrat se termine et demander comment vous inscrire et ouvrir vos droits au chômage.
 
 ## Avec quoi ça se cumule
 

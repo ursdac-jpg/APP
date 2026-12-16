@@ -72,7 +72,7 @@ Une somme versée en une fois pour vous aider à faire garder vos enfants au mom
 
 Votre **conseiller France Travail**, ou au **39 49**.
 
-> **La phrase à dire :** « Je reprends un travail et je dois faire garder mes enfants. Puis-je avoir l’aide à la garde d’enfants ? »
+> **Comment présenter votre demande :** À votre conseiller France Travail, vous pouvez expliquer que vous reprenez un travail et que vous devez faire garder vos enfants, puis demander si vous pouvez avoir l’aide à la garde d’enfants.
 
 ## Avec quoi ça se cumule
 

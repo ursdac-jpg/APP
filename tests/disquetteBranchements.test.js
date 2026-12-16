@@ -29,7 +29,7 @@ test('chaque module enregistré dans la disquette est oublié par « recommencer
     ct: 'ctStoreReinitialiser', bilan: 'bilanStoreReinitialiser', regardExterieur: 'regardExterieurReinitialiser',
     comparerPistes: 'comparerReinitialiser', ucpm: 'ucpmReinitialiser', ats: 'atsReinitialiser',
     regardRecruteur: 'regardRecruteurReinitialiser', mg: 'mgReinitialiser', mesComp: 'mesCompReinitialiser',
-    cmv: 'cmvReinitialiser', cqcpm: 'cqcpmReinitialiser', mpl: 'mplRestaurerEtatDepuisSauvegarde(null)',
+    cmv: 'cmvReinitialiser', cqcpm: 'cqcpmReinitialiser', lesAides: 'lesAidesReinitialiser', mpl: 'mplRestaurerEtatDepuisSauvegarde(null)',
     buia: 'buiaRestaurerEtatDepuisSauvegarde(null)', cma: 'cmaReinitialiser', csa: 'oublierDocumentsEnMemoire'
   };
   prefixes(corps('collecterEtatsModulesPourSauvegarde'), 'ExporterEtatPourSauvegarde').forEach(p => {

@@ -48,7 +48,7 @@ Elle aide pour les dépenses d’un jeune enfant. Elle est différente de la pri
 
 La **Caf**, ou la **MSA** si vous relevez du monde agricole.
 
-> **La phrase à dire :** « Mon enfant est né. Ai-je droit à l’allocation de base de la Paje ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez indiquer la naissance de votre enfant et demander si vous avez droit à l’allocation de base de la Paje.
 
 [La prime à la naissance](fiche:budget/budget-aide-prime-de-naissance)
 

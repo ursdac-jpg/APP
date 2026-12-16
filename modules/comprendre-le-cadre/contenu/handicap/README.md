@@ -18,13 +18,13 @@ consignée dans `handicap.collecte.md`.
      dans la fiche AGEFIPH) ;
    - inaptitude : obligation de reclassement de l'employeur et ses exceptions ; indemnité doublée si
      inaptitude d'origine professionnelle ;
-   - reconnaissance de la lourdeur du handicap : aide ~6 770 € / an (taux normal), ~13 479 € (majoré) ;
+   - reconnaissance de la lourdeur du handicap : aide 6 880,50 € / an (taux normal), 13 698,45 € (majoré), pour 3 ans renouvelable (Service Public Entreprendre F15204, vérifiée le 01/12/2026) ;
    - OETH : 6 % à partir de 20 salariés ; fin de l'écrêtement depuis le 1er janvier 2025.
 4. **Les 2 fiches du 2026-09-11 sont désormais validées.** Sources vérifiées au navigateur par Denis
    le 2026-09-11 et datées dans `liens-verifies.txt` : `ameli-demander-pension-invalidite`,
    `ameli-entree-invalidite`, `pour-les-personnes-agees-conge-proche-aidant`, `pour-les-personnes-agees-ajpa`.
 
-## Les 27 fiches
+## Les 29 fiches
 
 | id | titre |
 |---|---|
@@ -34,6 +34,7 @@ consignée dans `handicap.collecte.md`.
 | `handicap-cap-emploi-emploi-accompagne` | Cap emploi et l'emploi accompagné |
 | `handicap-entreprise-adaptee-esat` | Travailler en entreprise adaptée ou en ESAT : quelles différences ? |
 | `handicap-obligation-emploi-lourdeur` | L'obligation d'emploi et la reconnaissance de la lourdeur du handicap |
+| `handicap-embauche-aides-employeur` | Votre embauche peut aider votre employeur : obligation d'emploi et aides pour recruter une personne handicapée (ajoutée le 2026-12-15) |
 | `handicap-aah-et-travail` | L'allocation aux adultes handicapés (AAH) et le travail (ajoutée le 2026-09-06) |
 | `handicap-pension-invalidite` | La pension d'invalidité : qui la demande, comment, selon quels critères (ajoutée le 2026-09-11) |
 | `handicap-proche-aidant` | Accompagner un proche en travaillant : le congé de proche aidant et l'AJPA (ajoutée le 2026-09-11) |
@@ -55,6 +56,8 @@ consignée dans `handicap.collecte.md`.
 | `handicap-aide-reprendre-apres-un-arret` | Reprendre après un long arrêt : mi-temps thérapeutique, essai, rééducation en entreprise |
 | `handicap-aide-carte-mobilite-inclusion` | La carte mobilité inclusion : stationnement, priorité, invalidité |
 | `handicap-aide-remuneration-esat` | Travailler en ESAT : la rémunération garantie et l’aide au poste |
+| `handicap-aide-reeducation-professionnelle-epnak` | Se reconvertir avec un handicap : l’EPNAK de Limoges (réadaptation professionnelle) et sa rémunération |
+| `handicap-statut-boeth-droits-rqth-et-autres-reconnaissances` | RQTH, AAH, pension d’invalidité, carte « invalidité » : le statut BOETH et les droits qui l’accompagnent |
 
 ## Recoupements
 

@@ -50,6 +50,7 @@
   --maj-bg-subtle: #ece4fa;
   --vigueur-fond: #1e3a5f; --vigueur-texte: #ffffff;                                  /* « En vigueur depuis » (Denis, 10/12/2026) */
   --publie-fond: #d5f3f6; --publie-bord: #0e7490; --publie-texte: #0b5566;            /* « Texte publié » */
+  --aide-fond: #ffffff; --aide-bord: #1e5fa8; --aide-texte: #1e5fa8;                    /* « Fiche d'aide » : bleu cerné, sans fond plein (16/12/2026) */
   --chf: #0e7490;   /* turquoise des fiches « Chiffres » de la page Nouveautés (consigne 440) */
   --chf-fond: #e3f4f8;
   --chf-bord: #67b8cc;
@@ -107,6 +108,7 @@
   --maj-bg-subtle: #2b2248;
   --vigueur-fond: #c7dbf5; --vigueur-texte: #10223a;
   --publie-fond: #0f3238; --publie-bord: #3aa8bd; --publie-texte: #a5e6f0;
+  --aide-fond: transparent; --aide-bord: #7fb0ea; --aide-texte: #bcd6f5;
   --chf: #4fc3dc;
   --chf-fond: #10303a;
   --chf-bord: #2a6f82;
@@ -1095,6 +1097,8 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
 }
 /* « Mots de cette page » : tout en bas de la page, au-dessus de la barre du bas (consigne 218, 10/11/2026 ; avant : sous « Revoir la présentation », consignes 155 et 156). */
 .mots-page-zone { margin: 1.6rem 0 1rem; }
+/* Quand la zone est rangée directement dans la page (module dont la racine n'est pas un conteneur connu, ex. Les aides), rien ne réservait la place de la barre du bas : elle cachait le bouton. Place réservée (signalement Denis 15/12/2026). */
+#app > .mots-page-zone { margin-bottom: 6rem; }
 .mots-page-panneau { margin-top: 0.5rem; padding: 0.6rem 0.8rem; max-width: min(40rem, 100%); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; }
 .mots-page-panneau[hidden] { display: none; }
 .mots-page-panneau .mots-page-mot, .mots-page-autres .mots-page-mot { margin: 0 0.3rem 0.4rem 0; border-left-width: 6px; }

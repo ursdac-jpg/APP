@@ -9,7 +9,7 @@
    ============================================================ */
 
 // Modules dont l'état n'est pas un travail (un réglage, pas une production : voir _modulesOntUnTravail dans js/app.js).
-var DM_CLES_IGNOREES = ['territoire'];
+var DM_CLES_IGNOREES = ['territoire', 'lesAides'];
 
 function dmEmpreinte(texte) {
   var s = typeof texte === 'string' ? texte : '';

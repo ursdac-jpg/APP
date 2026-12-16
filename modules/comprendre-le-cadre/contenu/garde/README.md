@@ -26,7 +26,7 @@ diagnostic sur la personne.
    - crèche AVIP de la communauté d'agglomération bergeracoise ouverte début 2026 (à revérifier avant
      de la nommer dans « Près de chez moi »).
 
-## Les 12 fiches
+## Les 14 fiches
 
 | id | titre |
 |---|---|
@@ -42,6 +42,8 @@ diagnostic sur la personne.
 | `garde-aide-conge-parental-prepare` | S’arrêter ou travailler moins pour son enfant : le congé parental et la PreParE |
 | `garde-aide-enfant-gravement-malade` | Votre enfant est gravement malade ou handicapé : le congé et l’allocation de présence parentale |
 | `garde-aide-pass-sport` | Le pass Sport : 50 € pour inscrire un enfant ou un jeune dans un club |
+| `garde-aide-creche-tarif-selon-revenus` | La crèche : un tarif calculé sur vos revenus, très bas pour les petits budgets |
+| `garde-aide-enfant-en-danger-119` | Un enfant en danger : le 119 et comment le signaler |
 
 ## Recoupements
 

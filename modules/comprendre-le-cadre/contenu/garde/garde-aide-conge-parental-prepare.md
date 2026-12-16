@@ -54,6 +54,6 @@ Deux choses différentes : le **congé** (avec l’employeur) et l’**aide en a
 
 Votre **employeur** pour le congé, la **Caf** ou la **MSA** pour l’aide.
 
-> **La phrase à dire :** « Je veux m’arrêter ou travailler moins pour mon enfant. Ai-je droit à la PreParE, et pendant combien de temps ? »
+> **Comment présenter votre demande :** À votre employeur, puis à la Caf ou à la MSA, vous pouvez expliquer que vous voulez vous arrêter ou travailler moins pour votre enfant et demander si vous avez droit à la PreParE, et pendant combien de temps.
 
 [Le complément pour faire garder son enfant](fiche:garde/garde-complement-mode-de-garde-cmg)

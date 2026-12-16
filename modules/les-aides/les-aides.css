@@ -18,3 +18,83 @@
 .la-resultat { color: var(--text-strong); border-color: var(--border-strong); }
 .la-resultat span { color: var(--text-muted); }
 .la-resultat:hover span, .la-resultat:active span { color: inherit; }
+.la-logo { color: var(--accent); margin-right: .25rem; }
+.la-jetons .btn-primary .la-logo { color: inherit; }
+.la-page .btn:hover .la-logo, .la-page .btn:focus-visible .la-logo, .la-page .btn:active .la-logo { color: inherit; }
+.la-deux-boutons { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; margin-bottom: 1rem; }
+.la-repertoire { border-top: 1px solid var(--border-strong); margin: 1.2rem 0 1rem; padding-top: 1rem; text-align: center; }
+.la-repertoire-titre { font-size: var(--t-grand); font-weight: 700; }
+.la-repertoire-titre .bi { color: var(--accent); }
+@media (max-width: 700px) { .la-deux-boutons { flex-direction: column; gap: 1rem; } .la-deux-boutons .btn { width: 100%; } }
+.la-structures { border-top: 1px solid var(--border-strong); margin-top: 2.5rem; padding-top: 1.5rem; text-align: center; }
+.la-structures .la-jetons { margin-bottom: 1.2rem; }
+.la-structures-entete { display: flex; flex-direction: column; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
+.la-structures-entete .la-repertoire-titre { margin: 0; }
+#lesAidesStructures { scroll-margin-top: 5rem; }
+.la-entonnoir { text-align: center; }
+.la-etape { font-weight: 700; margin: 1rem 0 .5rem; color: var(--text-strong); }
+.la-aide-etape { color: var(--text-muted); font-size: var(--t-petit); margin: -.3rem 0 .8rem; }
+.la-groupe { margin-bottom: .9rem; }
+.la-groupe-titre { font-size: var(--t-petit); color: var(--text-muted); margin: 0 0 .35rem; }
+.la-n { display: inline-block; min-width: 1.7em; text-align: center; margin-left: .25rem; padding: 0 .45rem; border-radius: 999px; background: var(--accent-bg-subtle); color: var(--text-strong); border: 2px solid var(--accent); font-size: var(--t-petit); font-weight: 700; }
+.la-jetons .btn-primary .la-n { background: transparent; color: inherit; border-color: currentColor; }
+.la-resultat small { display: block; }
+.la-etiq { font-size: var(--t-petit); color: var(--text-muted); margin-top: .25rem; }
+.la-resultat .la-ok { color: var(--accent-texte); font-weight: 600; }
+.la-resultat:hover .la-etiq, .la-resultat:active .la-etiq { color: inherit; }
+.la-portes { border-top: 1px solid var(--border-strong); margin-top: 1.5rem; padding-top: 1rem; }
+.la-portes-titre { font-size: var(--t-grand); font-weight: 700; text-align: center; }
+.la-portes-titre .bi { color: var(--accent); }
+.la-portes > p { text-align: center; }
+/* Les boutons qui effacent : une couleur à part, pour qu’on voie tout de suite que ce n’est pas un choix de plus. */
+.la-effacer { color: var(--warning-strong); border: 1px solid var(--warning-border); background: var(--warning-bg-subtle); }
+.la-effacer:hover, .la-effacer:focus-visible, .la-effacer:active { color: var(--warning-strong); background: var(--warning-border); border-color: var(--warning); }
+.la-departement { margin-top: .2rem; }
+/* Chaque situation choisie a son bloc, bien séparé des autres : on voit tout de suite de quelle situation vient chaque besoin. */
+.la-groupe-sit { margin: 1.1rem 0; padding: .8rem .9rem 1rem; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-card); }
+.la-groupe-sit-titre { font-weight: 700; color: var(--text-strong); margin: 0 0 .7rem; }
+.la-groupe-sit-titre .la-logo { font-size: 1.1rem; }
+.la-groupe-sit .la-jetons { gap: .6rem; }
+
+/* Le rappel du bas de page : une icône bien visible, deux phrases complètes. */
+.la-info { display: flex; gap: .8rem; align-items: flex-start; }
+.la-info > i { font-size: 1.6rem; line-height: 1.2; color: var(--accent-texte); flex-shrink: 0; }
+.la-info p { margin: 0 0 .5rem; }
+.la-info p:last-child { margin-bottom: 0; }
+
+/* Brique « Décrire ma situation » (page Les aides et fiches d'aide). Couleurs : jetons de l'application, mode sombre suivi tout seul. */
+.las-bloc { margin: 1rem 0; }
+.las-entree { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: flex-end; text-align: right; margin: 1.75rem 0 1rem; }
+.las-entree .btn { background: var(--accent-bg-subtle); border: 1px solid var(--accent); color: var(--text-strong); }
+.las-entree .btn:hover, .las-entree .btn:focus-visible, .las-entree .btn:active { background: var(--accent-bg-subtle); border-color: var(--accent-hover); color: var(--text-strong); }
+.las-choix { border: 0; padding: 0; margin: .8rem 0; min-width: 0; }
+.las-puces { display: flex; flex-wrap: wrap; gap: .4rem .6rem; }
+.las-puce { border: 1px solid var(--border-strong); border-radius: 999px; padding: .25rem .8rem .25rem 2rem; margin: 0; background: var(--bg-card); }
+.las-aide { color: var(--text-muted); font-size: var(--t-petit); }
+.las-titre { font-size: 1.15rem; font-weight: 700; margin: 0 0 .6rem; }
+.las-titre .bi { color: var(--accent); }
+.las-etiquette { color: var(--text-muted); font-size: var(--t-petit); margin: .6rem 0 .4rem; }
+.las-questions { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; margin-bottom: .8rem; }
+.las-question { min-width: 0; border: 0; padding: 0; margin: 0; }
+.las-legende { display: block; font-weight: 600; margin: 0 0 .25rem; padding: 0; font-size: 1rem; }
+.las-bloc .form-select, .las-bloc .form-control { background-color: var(--bg-card); color: var(--text-strong); border-color: var(--border-strong); }
+.las-bloc .form-check-label { color: var(--text-strong); }
+.las-inclure { margin: .6rem 0; }
+.las-boutons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.las-erreur { color: var(--text-strong); border-left: 4px solid var(--accent); padding: .4rem .7rem; margin: .5rem 0 0; }
+@media (max-width: 700px) { .las-questions { grid-template-columns: 1fr; } }
+
+.las-groupe { font-size: 1.05rem; font-weight: 700; margin: 1.1rem 0 .5rem; padding-top: .6rem; border-top: 1px solid var(--border-strong); }
+.las-explication { color: var(--text-muted); font-size: var(--t-petit); margin: 0 0 .3rem; }
+.las-demande { margin-top: 1rem; border-top: 1px solid var(--border-strong); padding-top: .8rem; grid-template-columns: 1fr; }
+.las-cases { grid-column: 1 / -1; }
+.las-cases-liste { columns: 2 16rem; column-gap: 1.5rem; }
+.las-cases-liste .form-check { break-inside: avoid; }
+.las-bloc { scroll-margin-top: 4.5rem; }
+.las-recap { margin: 0 0 .5rem; padding-left: 1.25rem; }
+.las-recap li { margin-bottom: .2rem; }
+.las-groupe-premier { border-top: 0; margin-top: .6rem; padding-top: 0; }
+/* Quand la brique est ouverte, le reste de la page (étapes, répertoire, résultats) s'efface : une seule chose à lire à la fois. Les choix faits restent repris dans la brique. */
+.la-page:has([data-las-ouvert="1"]) :is(.input-group, #lesAidesEntonnoir, .la-repertoire, #lesAidesResultats, .la-info, .la-deux-boutons, #lesAidesStructures) { display: none; }
+.las-bloc .comprendre-le-cadre-encart { display: flex; gap: .6rem; align-items: flex-start; }
+.las-bloc .comprendre-le-cadre-encart > .bi { margin-top: .15rem; flex: 0 0 auto; }

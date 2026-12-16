@@ -53,6 +53,6 @@ En Dordogne, le département peut aider pour entrer dans un logement, acheter le
 
 Le **centre médico-social** dont vous dépendez.
 
-> **La phrase à dire :** « J’ai besoin d’aide pour mon logement. Puis-je déposer une demande au fonds de solidarité pour le logement ? »
+> **Comment présenter votre demande :** Au centre médico-social dont vous dépendez, vous pouvez expliquer que vous avez besoin d’aide pour votre logement et demander à déposer une demande au fonds de solidarité pour le logement.
 
 [Le fonds de solidarité pour le logement](fiche:logement/logement-fonds-de-solidarite-logement)

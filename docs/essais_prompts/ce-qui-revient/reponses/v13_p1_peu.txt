@@ -1,0 +1,16 @@
+```json
+{
+  "papier": 1,
+  "fin": "complet",
+  "ouverture": "Ce que vous décrivez laisse apparaître une recherche encore ouverte, avec l'idée d'un travail tranquille qui semble compter dans votre journée idéale. Vous souhaitez également avancer par une première démarche concrète, en allant voir. La possibilité de vous appuyer sur votre conseiller fait partie de ce que vous avez identifié pour ce prochain petit pas.",
+  "compte": [],
+  "revient": [],
+  "deuxDirections": "",
+  "preciser": "Qu'entendez-vous par un « travail tranquille » ? Vous pourriez préciser ce qui rendrait une journée de travail tranquille à vos yeux. Que souhaitez-vous aller voir lors de votre prochain petit pas ?",
+  "questions": [
+    "Quel rythme donne sa place à une journée de travail tranquille ?",
+    "Quelle place les moments de calme occupent-ils dans une journée de travail ?",
+    "Comment découvrir concrètement la réalité d'un travail avant de s'y engager ?"
+  ]
+}
+```

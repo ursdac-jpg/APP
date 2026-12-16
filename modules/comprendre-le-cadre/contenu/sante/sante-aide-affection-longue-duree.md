@@ -51,6 +51,6 @@ Une maladie qui demande un traitement prolongé et particulièrement coûteux : 
 
 Votre **médecin traitant**, puis la **CPAM** ou la **MSA**.
 
-> **La phrase à dire :** « Ma maladie demande des soins longs. Est-ce qu’elle peut être reconnue en affection de longue durée ? »
+> **Comment présenter votre demande :** À votre médecin traitant, vous pouvez expliquer que votre maladie demande des soins longs et demander si elle peut être reconnue en affection de longue durée.
 
 [La complémentaire santé solidaire](fiche:sante/sante-puma-c2s-et-medecin-traitant)

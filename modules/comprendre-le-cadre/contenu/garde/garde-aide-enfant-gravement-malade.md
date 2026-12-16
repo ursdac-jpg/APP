@@ -52,7 +52,7 @@ Vous pouvez vous absenter jour par jour, selon les besoins, et toucher une alloc
 
 Votre **employeur** et la **Caf** ou la **MSA**.
 
-> **La phrase à dire :** « Mon enfant a besoin de moi pour ses soins. Comment demander le congé et l’allocation de présence parentale ? »
+> **Comment présenter votre demande :** À votre employeur, puis à la Caf ou à la MSA, vous pouvez expliquer que votre enfant a besoin de vous pour ses soins et demander le congé et l’allocation de présence parentale.
 
 [Recevoir des jours de ses collègues](fiche:handicap/handicap-aide-don-de-jours)
 

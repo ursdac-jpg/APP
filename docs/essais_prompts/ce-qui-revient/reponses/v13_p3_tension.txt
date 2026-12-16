@@ -1,0 +1,24 @@
+```json
+{
+  "papier": 1,
+  "fin": "complet",
+  "ouverture": "Ce que vous décrivez fait apparaître plusieurs aspirations : conduire de gros engins, partir travailler plusieurs mois dans d'autres régions et voir grandir vos enfants au quotidien. Vous accordez une place importante à la liberté de vous organiser, à la stabilité de l'emploi et à un cadre de travail clair. La proximité du domicile et le temps consacré à votre vie de famille occupent également une place importante dans votre recherche. Vous souhaitez aussi conserver des horaires réguliers et pouvoir changer de lieu au cours de la journée.",
+  "compte": [
+    "Parmi l'essentiel : être libre de s'organiser, avoir un cadre clair, un revenu confortable et un emploi stable.",
+    "Vous pouvez accepter : faire des heures en plus l'été si l'hiver est plus calme.",
+    "Vous pouvez vous adapter : faire un travail saisonnier.",
+    "Vous préférez éviter : déménager pour un emploi.",
+    "Salaire minimum : « 1 800 euros net par mois »."
+  ],
+  "revient": [],
+  "deuxDirections": "Une tension apparaît entre l'envie de partir travailler plusieurs mois dans d'autres régions et le souhait de rester près de chez vous pour voir grandir vos enfants tous les jours et garder du temps pour votre vie de famille.",
+  "preciser": "Vous pourriez préciser ce que représente pour vous un revenu confortable, ainsi que la durée et la fréquence des déplacements compatibles avec votre vie de famille.",
+  "questions": [
+    "Quelle liberté d'organisation le travail permet-il réellement ?",
+    "Quelle place les horaires réguliers occupent-ils dans le déroulement des journées ?",
+    "Quelle fréquence de changement de lieu est prévue au cours d'une journée ?",
+    "Quelle durée de déplacement hors du domicile est associée au travail ?",
+    "Quelle place reste-t-il pour la vie de famille au quotidien ?"
+  ]
+}
+```

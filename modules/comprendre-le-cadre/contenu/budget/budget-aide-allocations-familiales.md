@@ -51,7 +51,7 @@ Le montant baisse quand les revenus du foyer montent. Un supplément s’ajoute 
 
 La **Caf**, ou la **MSA** si vous dépendez du régime agricole.
 
-> **La phrase à dire :** « J’ai deux enfants. Est-ce que mes allocations familiales sont bien ouvertes ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez indiquer que vous avez deux enfants et demander si vos allocations familiales sont bien ouvertes.
 
 [La prime à la naissance](fiche:budget/budget-aide-prime-de-naissance)
 

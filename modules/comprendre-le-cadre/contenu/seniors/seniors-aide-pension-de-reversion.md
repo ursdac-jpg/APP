@@ -53,6 +53,6 @@ Les autres caisses, dont les retraites complémentaires, ont leurs propres règl
 
 Le site **info-retraite.fr**, ou votre caisse de retraite (CARSAT).
 
-> **La phrase à dire :** « Mon conjoint est décédé. Comment demander la pension de réversion ? »
+> **Comment présenter votre demande :** À votre caisse de retraite, ou sur info-retraite.fr, vous pouvez indiquer que votre conjoint est décédé et demander comment faire la demande de pension de réversion.
 
 [Le capital décès](fiche:budget/budget-aide-capital-deces)

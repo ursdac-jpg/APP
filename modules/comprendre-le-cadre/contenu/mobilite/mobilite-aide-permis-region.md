@@ -54,6 +54,6 @@ Les apprentis ont des montants plus bas : 700 € ou 300 €.
 
 La **Mission locale**, **France Travail** ou **Cap emploi**, puis le **Guide des aides** de la Région.
 
-> **La phrase à dire :** « J’ai besoin du permis pour travailler. Ai-je droit à l’aide de la Région ? »
+> **Comment présenter votre demande :** À la Mission locale, à France Travail ou à Cap emploi, vous pouvez expliquer que vous avez besoin du permis pour travailler et demander si vous avez droit à l’aide de la Région.
 
 [Financer le permis](fiche:mobilite/mobilite-financer-le-permis)

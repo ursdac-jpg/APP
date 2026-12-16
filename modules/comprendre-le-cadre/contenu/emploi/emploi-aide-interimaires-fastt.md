@@ -51,7 +51,7 @@ Les personnes qui travaillent en intérim. Chaque service a ses conditions, à v
 
 Le **FASTT** (fastt.org) ou votre agence d’intérim.
 
-> **La phrase à dire :** « J’ai une mission mais un problème pour m’y rendre. Que peut faire le FASTT ? »
+> **Comment présenter votre demande :** Au FASTT ou à votre agence d’intérim, vous pouvez expliquer que vous avez une mission mais des difficultés pour vous y rendre, et demander ce qui est possible.
 
 [L’aide à la mobilité de France Travail](fiche:mobilite/mobilite-aide-mobilite-france-travail)
 

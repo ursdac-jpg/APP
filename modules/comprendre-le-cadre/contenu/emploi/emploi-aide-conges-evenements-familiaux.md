@@ -63,4 +63,4 @@ Ces jours sont **payés** comme si vous aviez travaillé, et ils ne sont pas ret
 
 Votre **employeur** ou le service du personnel. La convention collective se consulte dans l’entreprise et sur le Code du travail numérique.
 
-> **La phrase à dire :** « Un événement arrive dans ma famille. Combien de jours de congé ma convention collective prévoit-elle ? »
+> **Comment présenter votre demande :** À votre employeur ou au service du personnel, vous pouvez expliquer qu’un événement arrive dans votre famille et demander combien de jours de congé votre convention collective prévoit.

@@ -60,7 +60,7 @@ Vous pouvez reprendre un travail et garder **une partie** de votre allocation ch
 
 Votre **conseiller France Travail**, ou au **39 49**.
 
-> **La phrase à dire :** « On me propose un travail. Que devient mon allocation chômage si je l’accepte ? »
+> **Comment présenter votre demande :** À votre conseiller France Travail, vous pouvez expliquer qu’un employeur vous propose un travail et demander ce que devient votre allocation chômage si vous l’acceptez.
 
 [L’allocation chômage](fiche:budget/budget-aide-allocation-chomage)
 

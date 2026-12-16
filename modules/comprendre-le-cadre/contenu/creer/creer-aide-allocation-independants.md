@@ -62,7 +62,7 @@ Les personnes à leur compte peuvent aussi avoir une allocation quand leur activ
 
 **France Travail**, au **39 49**.
 
-> **La phrase à dire :** « J’ai dû arrêter mon activité. Ai-je droit à l’allocation des travailleurs indépendants ? »
+> **Comment présenter votre demande :** À France Travail, vous pouvez expliquer que vous avez dû arrêter votre activité et demander si vous avez droit à l’allocation des travailleurs indépendants.
 
 ## Avec quoi ça se cumule
 

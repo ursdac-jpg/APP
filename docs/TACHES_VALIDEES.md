@@ -16,6 +16,20 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
+## [EN COURS - lancé le 2026-12-16, suivi dans `docs/SUIVI_VERIFICATION_PROMPTS.md`] `[effort : haut]` Vérification approfondie de tous les prompts de l'application (consignes 967 et 968)
+
+**Demande de Denis** : reprendre chaque prompt de l'application (la plupart ont été vérifiés à la main par Denis) et l'amener à sa version la plus aboutie : robuste, fiable, pertinent, cohérent, juste.
+
+**Méthode demandée**, prompt par prompt : (1) ce qu'il devrait faire ; (2) ce qu'il fait ; (3) des profils fictifs, autant qu'il en faut ; (4) copier le prompt dans ChatGPT, recevoir la réponse, l'analyser ; (5) corriger, puis rejouer jusqu'à ce que la réponse soit à la hauteur de ce qui était prévu.
+
+**Périmètre à inventorier au départ** : les fichiers de `prompts/` (59 hors dossier `Old` et les deux fichiers communs `_garde-fou-reponse.md` et `_voix-humaine.md`, compte du 16/12/2026) et les messages préparés écrits directement dans le code.
+
+**Garde-fous** (règles déjà en place) : textes fictifs uniquement ; ne jamais baisser les quantités demandées ni retirer une consigne sans accord ; une seule mission par prompt ; vérifier que l'application relit toujours la réponse après correction (import) ; essai méthodique déjà connu dans `docs/RESULTATS_ESSAIS_BIEN_UTILISER_L_IA_2026-11-25.md`.
+
+**À cadrer au lancement** : ordre de passage (par module), corrections appliquées au fil de l'eau ou validées par lot, recoupement ou non sur un second assistant. Chantier sur plusieurs séances : ChatGPT sans compte limite le nombre d'envois.
+
+---
+
 ## [CLOS - 2026-12-14, validé par Denis] `[effort : moyen]` « Qui fait quoi » repart aussi à zéro à chaque grande tournée (consigne 909)
 
 Structures, employeurs et pages d’offres : `node scripts/compteursChiffres.js annuaire <début de tournée>` après le test des adresses, puis le clic de Denis. Essayé sur une copie : 4 285 fiches redatées, 317 non confirmées (elles gardent leur date). À appliquer à chaque grande tournée.
@@ -1563,3 +1577,13 @@ Un seul niveau d'effort par lot, un seul changement d'effort sur la série (haut
 ## Séance du 15/12/2026 : cinq sujets de veille validés et mis en ligne (consigne 920)
 
 - [CLOS 15/12/2026] Cinq sujets du « Travail avec Claude » validés par Claude à la demande de Denis, puis mis en ligne : fiches `juridique-aide-escroquerie` (section remboursement par la banque) et `logement-proprietaire-sans-moyens-travaux` (2027), nouvelle fiche `seniors-dates-de-versement-retraite`, décret n° 2026-1120 (arrêté à attendre, rappel 15/01/2027), logements trop chauds (en discussion, à revoir le 15/03/2027).
+
+## Séance du 15/12/2026 : « Décrire ma situation » (consignes 932, 933 et 938)
+
+- [CLOS 16/12/2026, avec « Les aides »] [FAIT 15/12/2026, à relire par Denis dans le navigateur] `[effort : haut]` Brique partagée « Décrire ma situation » : cinq questions à choix + récit libre + message prêt à copier vers un assistant en ligne, offerte sous les choix de la page Les aides à tout moment et dans les fiches d'aide (remplace le bloc « Aller plus loin / Préparer ma question »). Aucun prompt existant modifié ; texte du message à faire valider par Denis.
+- [FAIT 15/12/2026] `[effort : bas]` « Décrire ma situation » mentionné dans la présentation (étape 5), l'aide guidée et la recherche de l'accueil ; la disquette ne la garde pas (rien n'est enregistré).
+- [CLOS 16/12/2026, avec « Les aides »] [FAIT 15/12/2026 : fiche convertie et classée avec la fiche « Entreprise adaptée ou ESAT » ; à relire par Denis] `[effort : moyen]` La fiche « Les contrats de l'insertion : CDD d'insertion, parcours emploi compétences, CDD Tremplin » (`emploi-contrats-de-l-insertion`, vérifiée le 27/11/2026) existe dans Comprendre le cadre mais n'est pas classée dans le guide des aides (seule `accompagnement-insertion-par-activite-economique` l'est). Denis pensait qu'il n'y avait pas de fiche CDDI : la lui montrer, puis décider si elle entre dans le filtre (besoin « emploi / insertion »).
+
+## Séance du 16/12/2026 : « Les aides » clos (consigne 973)
+
+- [CLOS 16/12/2026] Page « Les aides » : guide de toutes les aides, « Décrire ma situation », page de présentation, film (1 min 46 s), branchements (aide, visite guidée, recherche, disquette).

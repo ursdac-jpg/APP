@@ -49,7 +49,7 @@ Les trois conditions doivent être réunies :
 
 [La fiche sur l'ASS](fiche:budget/budget-l-allocation-de-solidarite-specifique-ass-qui-peut-la-toucher-et-comment-ca-se-passe)
 
-> C'est France Travail qui vérifie ces conditions. Cette page ne calcule pas vos droits.
+> C'est France Travail qui vérifie ces conditions.
 
 ## Les papiers à préparer
 
@@ -67,7 +67,7 @@ Une exception : si votre chômage s'est arrêté avant le 01/04/2025, demandez �
 
 Votre conseiller France Travail, votre agence, ou le **3949**.
 
-> **La phrase à dire :** « Mon allocation se termine. Est-ce que je peux avoir l'aide de fin de droits ? »
+> **Comment présenter votre demande :** À votre conseiller France Travail, vous pouvez indiquer que votre allocation se termine et demander si vous pouvez avoir l’aide de fin de droits.
 
 ## Avec quoi ça se cumule
 

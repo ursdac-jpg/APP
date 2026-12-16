@@ -354,13 +354,15 @@ test('lien avec Ma synthèse : la case se décoche, se recoche, et la carte trè
   assert.equal(L.cqcpmEnvoiCoche(etat, 'aide'), false);
   assert.equal((etat.envoi || {}).aide, undefined);
 });
-test('lien avec Ma synthèse : les textes sont raccourcis, une carte tient dans son plafond, rien d’une carte vide', () => {
+test('demande à l’assistant : rien n’est coupé, une carte tient sur une ligne, rien d’une carte vide', () => {
   const etat = L.cqcpmEtatInitial();
-  L.cqcpmPoserReponse(etat, 'journee', 'matin', 'mot '.repeat(400));
+  ['matin', 'trajet', 'faire', 'avec'].forEach((c) => L.cqcpmPoserReponse(etat, 'journee', c, 'mot '.repeat(140)));
+  L.cqcpmPoserReponse(etat, 'journee', 'soir', 'du temps pour mon fils');
   assert.equal(L.cqcpmGarder(etat, 'journee', '2026-11-22'), true);
   const l = L.cqcpmPourSynthese(etat);
   assert.equal(l.length, 1);
-  assert.ok(l[0].length <= 900, 'longueur d’une carte : ' + l[0].length);
+  assert.ok(l[0].endsWith('du temps pour mon fils'), 'la dernière réponse d’une carte longue arrive en entier');
+  assert.equal(l[0].includes('…'), false);
   assert.equal(/\n/.test(l[0]), false, 'une carte tient sur une seule ligne');
   assert.equal(L.cqcpmPourSynthese(null).length, 0);
   assert.equal(L.cqcpmPourSynthese({}).length, 0);

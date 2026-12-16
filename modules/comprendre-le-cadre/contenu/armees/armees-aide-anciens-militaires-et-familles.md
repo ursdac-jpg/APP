@@ -19,12 +19,15 @@ voir_aussi_lexique: []
 sources:
   - onacvg-solidarite
   - defense-mobilite
+  - onacvg-haute-vienne
   - annuaire-onacvg-dordogne
 ce_qui_change_souvent:
   - "Les types d’aides et les conditions."
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12 : une nouvelle fiche présente les aides pour les anciens militaires et leurs proches."
 phrase_generale: "Les anciens militaires, leurs conjoints, les veufs et les pupilles de la Nation peuvent avoir des aides à part : un conseiller, une aide financière, un appui pour changer de métier."
+maj_resume: "2026-12-15 : une nouvelle fiche présente les aides pour les anciens militaires et leurs proches."
 collecte: armees.collecte.md
 ---
 
@@ -52,9 +55,9 @@ Deux services différents, peu connus en dehors du monde militaire.
 
 ## Où s'adresser
 
-ONaCVG de la **Dordogne** à Périgueux : 05 54 25 00 25, numéro vert 0 801 907 901. Pour la **Haute-Vienne**, cherchez votre service sur onac-vg.fr.
+ONaCVG de la **Dordogne** à Périgueux : 05 54 25 00 25, numéro vert 0 801 907 901. ONaCVG de la **Haute-Vienne** à Limoges, 6 rue Haute de la Comédie : 05 55 33 51 30 (accueil téléphonique dès 9 h le matin).
 
-> **La phrase à dire :** « Je quitte l’armée, ou mon conjoint était ancien combattant. Quelles aides existent pour moi ? »
+> **Comment présenter votre demande :** À l’ONaCVG de votre département, vous pouvez expliquer que vous quittez l’armée, ou que votre conjoint était ancien combattant, et demander quelles aides existent pour vous.
 
 [S’engager dans l’armée](fiche:armees/emploi-armees)
 

@@ -70,7 +70,7 @@ function installerStubDom() {
     'pageIntroAts', 'pageIntroRegardRecruteur', 'pageIntroSeTenirInforme',
     'pageIntroAideDecision', 'pageComparerPistes', 'pageComprendreLeCadre',
     'pageIntroComprendreLesChiffres', 'pageComprendreLesChiffres',
-    'pageIntroMonTerritoire', 'pageIntroEmployeursTerritoire', 'pageMonTerritoire',
+    'pageIntroMonTerritoire', 'pageIntroEmployeursTerritoire', 'pageIntroLesAides', 'pageMonTerritoire',
     'pagePreparerLettreEntretien', 'pageMettreAJourCv', 'pageCreerCv', 'pageCreerCvMain', 'pageCreerCvAssistant',
     'pageReformulerCv', 'pageReprendreCv', 'pageMissionsCompetences', 'pageChoixMissions'].forEach(function (nom) {
     if (typeof global[nom] === 'undefined') {

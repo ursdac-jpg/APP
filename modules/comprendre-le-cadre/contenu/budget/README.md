@@ -25,7 +25,7 @@
    - microcrédit : **8 000 €** max, **6 mois à 7 ans** ;
    - droit au compte : délais 1 jour ouvré / 3 jours ouvrés.
 
-## Les 37 fiches
+## Les 42 fiches
 
 | id | titre |
 |---|---|
@@ -66,6 +66,11 @@
 | `budget-aide-msa-familles` | Vous relevez de la MSA : les aides pour la famille et les coups durs |
 | `budget-aide-allocation-deces-france-travail` | Décès d’un proche qui touchait le chômage : l’allocation décès de France Travail |
 | `budget-aide-allocation-base-paje` | L’allocation de base de la Paje : une somme chaque mois après une naissance |
+| `budget-aide-restos-du-coeur` | Les Restos du Cœur : aide alimentaire et accompagnement (Dordogne et Haute-Vienne) |
+| `budget-aide-banque-alimentaire` | La Banque alimentaire : comment obtenir l’aide alimentaire (Dordogne et Haute-Vienne) |
+| `budget-aide-secours-populaire` | Le Secours populaire : accueil, aide alimentaire et accès aux droits (Dordogne et Haute-Vienne) |
+| `budget-aide-secours-catholique` | Le Secours catholique : accueil, écoute et aide (Dordogne et Haute-Vienne) |
+| `budget-aide-difficultes-de-paiement-impots` | Difficultés pour payer vos impôts : délai de paiement et remise gracieuse |
 
 ## Section « à qui s'adresser »
 

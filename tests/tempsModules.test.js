@@ -13,9 +13,9 @@ test('trois mots exacts, sans minutes', () => {
   Object.values(T.TEMPS_MOTS).forEach((m) => assert.ok(!/\d|min|heure/i.test(m), 'jamais de durée annoncée : ' + m));
 });
 
-test('les 23 modules ont un niveau de 1 à 3', () => {
+test('les 24 modules ont un niveau de 1 à 3', () => {
   const ids = Object.keys(T.TEMPS_MODULES);
-  assert.strictEqual(ids.length, 23);
+  assert.strictEqual(ids.length, 24);
   ids.forEach((id) => assert.ok([1, 2, 3].includes(T.TEMPS_MODULES[id].n), id));
 });
 

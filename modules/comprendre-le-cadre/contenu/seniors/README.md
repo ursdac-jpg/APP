@@ -30,7 +30,7 @@ n'est pas une source de droit.
      **traitée le 2026-11-03 dans la fiche `seniors-retraite-et-enfants`** (la partie durable : trimestres, surcote, majoration) ; la nouveauté du 1er septembre 2026 y est datée, et signalée dans le digest Balayage de septembre 2026 (03/11/2026) ;
    - cumul emploi-retraite : conditions du cumul intégral, nouveaux droits depuis 2023.
 
-## Les 15 fiches
+## Les 20 fiches
 
 | id | titre |
 |---|---|
@@ -49,6 +49,11 @@ n'est pas une source de droit.
 | `seniors-aide-caisses-de-retraite` | Les aides des caisses de retraite à domicile |
 | `seniors-dates-de-versement-retraite` | Quand ma retraite est-elle versée en 2027 ? |
 | `seniors-aide-retraite-anticipee-handicap-travail` | Partir plus tôt à la retraite : handicap, séquelles du travail, inaptitude |
+| `seniors-aide-seniors-en-vacances` | Seniors en vacances : des séjours à prix réduit, avec une aide selon les revenus |
+| `seniors-aide-retraite-electriciens-gaziers-ieg` | Retraite des électriciens et gaziers (régime spécial des IEG) : âge de départ, services actifs |
+| `seniors-aide-retraite-fonctionnaires-cnracl` | Retraite des fonctionnaires territoriaux et hospitaliers (CNRACL) : âge de départ selon la catégorie |
+| `seniors-aide-retraite-fonctionnaires-etat` | Retraite des fonctionnaires de l’État : âge de départ selon la catégorie |
+| `seniors-aide-retraite-cheminots-sncf` | La retraite des cheminots de la SNCF (régime spécial) : l’âge de départ selon votre génération |
 
 ## Section « à qui s'adresser »
 

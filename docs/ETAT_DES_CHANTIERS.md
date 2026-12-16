@@ -18,6 +18,11 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
+### [EN COURS, 16/12/2026] Vérification de tous les prompts (consignes 967 à 969) : chacun essayé sur des profils fictifs et amené à 18 sur 20 au minimum. Faits : `ce-qui-revient.md`, `mon-plan.md`. Suite, méthode et notes : `docs/SUIVI_VERIFICATION_PROMPTS.md`.
+
+### [CLOS le 16/12/2026] Page « Les aides » (guide de toutes les aides)
+Clos par Denis après le film corrigé (consigne 973). La version complète n'est pas encore en ligne : le site public a encore celle du 15/12, sans film ni « Décrire ma situation ». Restent à part, sans bloquer : contrôle CSP du 29/12/2026 (tâche programmée), taux de l'aide PEC quand l'arrêté préfectoral 2026 paraît. Détail : `docs/CHANTIER_GUIDE_DES_AIDES_2026-12-14.md` (fin du fichier).
+
 ### [REPRISE, 12/12/2026 au soir] Choix simple du CV et lecture sur téléphone : à lire en premier
 Fait le 12/12, EN LIGNE (envoi GitHub `60da09ac`, arbre = master `a85822a0`, 4 246 verts sur copie propre) : dégradé souple et lisible (jamais vers le blanc, texte foncé sur les couleurs claires, bandeau et colonne sans ligne de séparation, consignes 810 à 815), gris et ocre plus foncés (816), fiches Nouveautés « optimisé pour le téléphone » et explications remises dans Cohérence et Comparer mes pistes (817), films « Modèle, couleur, formes » refaits (ordinateur et téléphone, voix Kokoro).
 Déjà fait le 11/12 (ne plus le lister comme restant) : allègement de Candidature express, Comparer mes pistes, Les mots de votre CV (consigne 809) ; « module » devenu « partie » (consigne 803).

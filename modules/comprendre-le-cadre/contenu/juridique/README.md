@@ -28,7 +28,7 @@ jamais de diagnostic sur la personne.**
      d'inscription ; RSA contesté auprès du président du conseil départemental ;
    - CAF : commission de recours amiable dans les 2 mois.
 
-## Les 10 fiches
+## Les 12 fiches
 
 | id | titre |
 |---|---|
@@ -42,6 +42,8 @@ jamais de diagnostic sur la personne.**
 | `juridique-aide-litige-consommation` | Un problème avec un vendeur ou un opérateur |
 | `juridique-aide-aux-victimes` | Victime : à qui parler |
 | `juridique-aide-escroquerie` | Victime d’une arnaque |
+| `juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil` | Violences faites aux femmes : où être écoutée et aidée (3919, associations en Dordogne et Haute-Vienne) |
+| `juridique-aide-cidff-droits-des-femmes-et-des-familles` | Le CIDFF : s’informer sur ses droits quand on est une femme (Dordogne et Haute-Vienne) |
 
 ## Recoupements
 

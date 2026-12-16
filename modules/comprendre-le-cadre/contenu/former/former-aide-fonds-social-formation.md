@@ -44,7 +44,7 @@ Quand elle est ouverte, elle concerne notamment les stagiaires d’une formation
 
 Votre **organisme de formation**.
 
-> **La phrase à dire :** « Le fonds social formation a-t-il repris ? Sinon, quelle autre aide pour mes frais ? »
+> **Comment présenter votre demande :** À votre organisme de formation, vous pouvez demander si le fonds social formation a repris et, sinon, quelle autre aide existe pour vos frais.
 
 [L’aide à la mobilité de France Travail](fiche:mobilite/mobilite-aide-mobilite-france-travail)
 

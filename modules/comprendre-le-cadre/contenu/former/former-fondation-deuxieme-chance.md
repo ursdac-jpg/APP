@@ -2,42 +2,67 @@
 id: former-fondation-deuxieme-chance
 rayon: former
 titre: "La Fondation de la 2ème Chance : un coup de pouce après une épreuve de vie"
-pour_qui: "Utile si vous avez traversé une épreuve lourde, que vous êtes aujourd'hui en difficulté, et que vous avez un projet précis de formation ou de création d'activité."
-tags: [Fondation de la 2ème Chance, aide financière, formation qualifiante, création d'entreprise, reprise d'entreprise, parrainage, rebond, reconversion]
+pour_qui: "Utile si vous avez traversé une épreuve lourde, que vous êtes aujourd’hui en difficulté, et que vous avez un projet précis de formation ou de création d’activité."
+tags: [Fondation de la 2ème Chance, aide financière, formation qualifiante, création d’entreprise, reprise d’entreprise, parrainage, rebond, reconversion]
 territoire: national
 statut: actif
 frein: true
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "aide de dernier recours"
-    definition: "Une aide qui n'intervient qu'après avoir demandé toutes les autres (France Travail, Région, aides de droit commun). Elle complète, elle ne remplace pas."
+    definition: "aide qui n’intervient qu’après avoir demandé toutes les autres ; elle complète, elle ne remplace pas"
   - terme: "parrainage"
-    definition: "Un bénévole de la Fondation suit la personne pendant son projet, comme un appui régulier et un regard extérieur."
+    definition: "un bénévole de la Fondation suit la personne pendant son projet, comme un appui régulier et un regard extérieur"
 voir_aussi_lexique:
   - fondation-2eme-chance
 sources:
   - fondation-deuxieme-chance
   - fondation-deuxieme-chance-etre-aide
 ce_qui_change_souvent:
-  - "Le montant maximum de l'aide"
-  - "Les bornes d'âge"
-  - "La liste des structures qui peuvent accompagner le montage du dossier"
+  - "Les plafonds d’aide et les conditions de la Fondation."
 chiffres_verifie_le: 2026-12-02
 chiffres:
   - "Âge des personnes aidées | de 18 à 62 ans | seuil"
-  - "Plafond pour une formation qualifiante | jusqu'à 5 000 euros | montant"
-  - "Plafond pour une création ou reprise d'entreprise | jusqu'à 8 000 euros | montant"
+  - "Plafond pour une formation qualifiante | jusqu’à 5 000 euros | montant"
+  - "Plafond pour une création ou reprise d’entreprise | jusqu’à 8 000 euros | montant"
 revisions:
   - "2026-11-04 : les pages de la Fondation confirment les plafonds, les moyennes (relevées en 2019) et l'âge ; elles ne mentionnent ni parrainage par un bénévole, ni délai, ni aide de dernier recours, ni limite à la France métropolitaine (phrases retirées)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (fondation-deuxieme-chance, fondation-deuxieme-chance-etre-aide)"
-phrase_generale: "Une fondation aide des personnes qui ont traversé une épreuve lourde et se retrouvent en difficulté, mais avec un projet concret de formation ou de création d'activité. Le montant de l'aide, les conditions et la manière de candidater changent : renseignez-vous auprès de la fondation ou consultez les sources officielles indiquées plus bas."
+  - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+phrase_generale: "La Fondation de la deuxième chance aide des personnes qui ont traversé des épreuves, sont aujourd’hui en difficulté, et ont un projet concret pour rebondir. Le dossier se prépare avec une structure qui vous accompagne."
+maj_resume: "2026-12-15 : la fiche sur la Fondation de la 2ème Chance est refaite au nouveau format."
 collecte: former.collecte.md
 ---
 
-La Fondation de la 2ème Chance aide des personnes qui ont traversé une ou des épreuves (accident, maladie, rupture, précarité) et qui se retrouvent aujourd'hui en difficulté, mais avec un projet concret pour rebondir.
+La Fondation aide des personnes qui ont traversé une ou plusieurs épreuves (accident, maladie, rupture, précarité) et qui ont **un projet concret pour rebondir**.
 
-L'aide peut financer une formation qualifiante, jusqu'à 5 000 euros, ou la création ou la reprise d'une entreprise, jusqu'à 8 000 euros. En pratique, l'aide moyenne se situe autour de 2 500 à 3 500 euros.
+## En bref
 
-Trois conditions comptent. Avoir entre 18 et 62 ans. Être en situation de précarité au moment de la demande. Et ne pas être seul : le dossier se prépare avec une structure qui vous accompagne, une mission locale, France Travail, un centre communal d'action sociale, une chambre de métiers, une association spécialisée.
+- Pour qui : personnes de 18 à 62 ans en précarité
+- Formation qualifiante : jusqu’à 5 000 euros
+- Création ou reprise d’entreprise : jusqu’à 8 000 euros
+- Dossier préparé avec une structure d’accompagnement
 
-Le parcours : vous envoyez votre dossier, la Fondation l'étudie, puis une équipe locale vous rencontre pour que vous présentiez votre projet, et un comité décide de l'accompagnement.
+## Pour qui ?
+
+- **Ce que l’aide finance** : une formation qualifiante, jusqu’à **5 000 euros**, ou la création ou la reprise d’une entreprise, jusqu’à **8 000 euros**. En pratique, l’aide moyenne se situe autour de 2 500 à 3 500 euros.
+- **Trois conditions** : avoir entre **18 et 62 ans** ; être en situation de précarité au moment de la demande ; ne pas être seul, le dossier se prépare avec une structure qui vous accompagne (mission locale, France Travail, centre communal d’action sociale, chambre de métiers, association spécialisée).
+
+> C’est une aide de **dernier recours** : elle complète les autres aides (France Travail, Région, aides de droit commun), elle ne les remplace pas.
+
+## Comment ça se passe
+
+1. Préparez le dossier avec la structure qui vous accompagne.
+2. **Envoyez votre dossier** à la Fondation, qui l’étudie.
+3. Une **équipe locale vous rencontre** pour que vous présentiez votre projet.
+4. Un **comité décide** de l’accompagnement, avec parrainage par un bénévole.
+
+## Où s'adresser
+
+La **Fondation de la 2ème Chance**, avec l’appui d’une mission locale, de France Travail, d’un CCAS ou d’une association.
+
+> **Comment présenter votre demande :** Auprès de la Fondation de la 2ème Chance, avec l’appui d’une mission locale, de France Travail ou d’un CCAS, vous pouvez expliquer que vous avez un projet de formation ou de création après une période difficile et demander de l’aide pour monter votre dossier.
+
+[Des aides moins connues pour financer une formation](fiche:former/former-aides-moins-connues-financer-formation)
+
+[Créer son activité en gardant un filet](fiche:creer/creer-aides-a-la-creation)

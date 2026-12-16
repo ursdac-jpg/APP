@@ -58,6 +58,6 @@ Votre avis d’impôt de 2026 sur les revenus de 2025.
 
 Le **secrétariat du collège ou du lycée**.
 
-> **La phrase à dire :** « Est-ce que mon enfant a droit à une bourse ? Comment faire la demande ? »
+> **Comment présenter votre demande :** Au secrétariat du collège ou du lycée, vous pouvez demander si votre enfant a droit à une bourse et comment faire la demande.
 
 [L’allocation de rentrée scolaire](fiche:budget/budget-aide-rentree-scolaire)

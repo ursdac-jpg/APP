@@ -51,7 +51,7 @@ D’autres lignes existent : le **119** pour un enfant en danger, le **3919** po
 
 Le **116 006**, une association d’aide aux victimes, le commissariat ou la gendarmerie.
 
-> **La phrase à dire :** « J’ai été victime. Qui peut m’accompagner dans mes démarches ? »
+> **Comment présenter votre demande :** Au 116 006, ou auprès d’une association d’aide aux victimes, vous pouvez expliquer que vous avez été victime et demander qui peut vous accompagner dans vos démarches.
 
 [L’aide d’urgence en cas de violences conjugales](fiche:juridique/juridique-aide-violences-conjugales)
 

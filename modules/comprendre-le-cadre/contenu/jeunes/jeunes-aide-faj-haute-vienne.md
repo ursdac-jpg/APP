@@ -47,6 +47,6 @@ Les jeunes de 18 à 24 ans en situation régulière, en difficulté dans leur pa
 
 La **Mission locale**, le **CCAS** ou la **Maison du Département**.
 
-> **La phrase à dire :** « Je suis bloqué par manque d’argent. Pouvez-vous faire une demande au fonds d’aide aux jeunes ? »
+> **Comment présenter votre demande :** À la Mission locale, au CCAS ou à la Maison du Département, vous pouvez expliquer que vous êtes bloqué par manque d’argent et demander qu’une demande soit faite au fonds d’aide aux jeunes.
 
 [Les aides quand on est jeune](fiche:jeunes/jeunes-aides-financieres)

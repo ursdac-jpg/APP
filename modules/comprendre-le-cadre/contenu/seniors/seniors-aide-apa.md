@@ -55,7 +55,7 @@ Selon vos ressources, une partie du coût reste à votre charge. Rien à payer j
 
 Le **département** (services de l’autonomie), ou le CCAS de votre commune pour être aidé dans la demande.
 
-> **La phrase à dire :** « J’ai du mal à faire certains gestes. Comment demander l’APA ? »
+> **Comment présenter votre demande :** Au département (services de l’autonomie), ou au CCAS de votre commune, vous pouvez expliquer que certains gestes vous sont difficiles et demander comment faire la demande d’APA.
 
 ## Avec quoi ça se cumule
 

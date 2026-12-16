@@ -204,18 +204,34 @@ test('le paragraphe d’ouverture : lu et rangé en premier, mais il ne compte p
   assert.match(P.cqcpmPapier(relu).ouverture, /geste concret/, 'l’ouverture voyage avec la disquette');
 });
 
+test('vers Ma lecture : un papier long mais habituel part en entier', () => {
+  const etat = etatDeTest();
+  P.cqcpmPoserPapier(etat, { ouverture: 'Une phrase d’ouverture. '.repeat(22), revient: Array(9).fill('Un thème qui revient, dit en entier avec ses cartes. '.repeat(4)), compte: ['Parmi l’essentiel : « Aider ».'], deuxDirections: '', preciser: '', questions: [] }, '2026-11-23');
+  P.cqcpmJoindrePapier(etat, true);
+  const t = P.cqcpmPapierPourSynthese(etat)[0];
+  assert.ok(t.length > 2500, 'longueur ' + t.length);
+  assert.match(t, /^En quelques mots/);
+  assert.match(t, /Ce qui compte beaucoup : /);
+});
+
 test('vers Ma lecture : ni « à préciser » ni les questions, et jamais une phrase coupée au milieu', () => {
   const etat = etatDeTest();
   P.cqcpmPoserPapier(etat, P.cqcpmAnalyserPapier(REPONSE).parties, '2026-11-23');
   P.cqcpmJoindrePapier(etat, true);
   const court = P.cqcpmPapierPourSynthese(etat)[0];
   assert.doesNotMatch(court, /À préciser|pourrait être précisé|Questions à se poser|Ce que vous accepteriez/, 'les suggestions de l’assistant ne partent pas');
-  const long = { ouverture: 'Une phrase d’ouverture complète. '.repeat(20), revient: ['Un thème qui revient, dit en entier. '.repeat(12), 'Un autre thème qui revient, dit en entier. '.repeat(12)], compte: ['Parmi l’essentiel : « Aider ».'], deuxDirections: 'Une tension dite en entier. '.repeat(30), preciser: 'Une piste à préciser.', questions: ['Une question ?'] };
+  const long = { ouverture: 'Une phrase d’ouverture complète. '.repeat(80), revient: ['Un thème qui revient, dit en entier. '.repeat(12), 'Un autre thème qui revient, dit en entier. '.repeat(12)], compte: ['Parmi l’essentiel : « Aider ».'], deuxDirections: 'Une tension dite en entier. '.repeat(30), preciser: 'Une piste à préciser.', questions: ['Une question ?'] };
   const e2 = etatDeTest();
   P.cqcpmPoserPapier(e2, long, '2026-11-23');
   P.cqcpmJoindrePapier(e2, true);
   const t = P.cqcpmPapierPourSynthese(e2)[0];
-  assert.ok(t.length <= 2500, 'longueur ' + t.length);
+  assert.ok(t.length <= 4000, 'longueur ' + t.length);
   assert.doesNotMatch(t, /…$/, 'aucune coupure au milieu d’une phrase : les dernières parties sont retirées en entier');
-  assert.match(t, /Une phrase d’ouverture complète\. \/ Ce qui revient/);
+  assert.match(t, /^Ce qui revient : Un thème qui revient/, 'l’ouverture part la première : « Ce qui revient » reste toujours');
+});
+
+test('le champ de préparation « reperage » (version 15 du prompt) est lu sans erreur et n’est jamais gardé', () => {
+  const r = P.cqcpmAnalyserPapier('{"papier":1,"fin":"complet","reperage":["calme : Carte A + Carte B"],"ouverture":"","compte":[],"revient":["Le calme (Carte A, Carte B)."],"deuxDirections":"","preciser":"","questions":["Le lieu est-il calme ?"]}');
+  assert.equal(r.ok, true);
+  assert.equal(Object.prototype.hasOwnProperty.call(r.parties, 'reperage'), false);
 });

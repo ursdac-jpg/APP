@@ -74,7 +74,7 @@ Cette aide ne paie pas le permis de conduire.
 
 Votre **conseiller France Travail**, ou au **39 49**.
 
-> **La phrase à dire :** « Je reprends un travail loin de chez moi. Puis-je avoir l’aide aux déplacements pour le premier mois ? »
+> **Comment présenter votre demande :** À votre conseiller France Travail, vous pouvez expliquer que vous reprenez un travail loin de chez vous et demander si vous pouvez avoir l’aide aux déplacements pour le premier mois.
 
 ## Avec quoi ça se cumule
 

@@ -207,6 +207,22 @@ répartition par défaut est : **Claude opère, Denis décide.**
   checklists « Ce mois-ci » / « Ce trimestre », mode cycle) et la section « Comment ça marche » de
   cette page sont faits pour ça ; le circuit complet est dans `docs/VEILLE_PROMPTS.md`.
 
+## Quand une information reste incomplète ou ambiguë : l'échelle de vérification (consigne 952, 15/12/2026, impératif)
+
+Denis impose cet ordre. On ne s'arrête pas à « page bloquée » ou « source ancienne » : on monte l'échelle jusqu'au bout.
+
+1. **La page officielle**, lue directement ou dans le navigateur de l'application.
+2. **ChatGPT sans compte** (`chatgpt.com`, navigateur de l'application, cookies non indispensables refusés), pour recouper : une question générique, jamais de nom ni de donnée personnelle.
+3. **Si cela n'apporte rien ou reste ambigu : Chrome** (outils `mcp__claude-in-chrome__*`). **Si Chrome est fermé, l'ouvrir soi-même** (Denis l'autorise) au lieu de lui demander de le faire. Si l'extension ne répond pas, la rouvrir ou la reconnecter (icône Claude, même compte). Exemple vécu le 15/12/2026 : la vérification de Légifrance, que le navigateur de l'application ne passait pas, s'est faite toute seule dans le Chrome de Denis, sans rien cliquer.
+4. **Si Chrome est inutilisable : Microsoft Edge**, ouvert par Claude (Denis l'autorise : l'autre compte l'a déjà fait sur ce poste). Edge se pilote avec les mêmes outils `mcp__claude-in-chrome__*` **à condition que l'extension Claude y soit installée et connectée** : `list_connected_browsers` doit alors le montrer, et `select_browser` ou `switch_browser` le choisit. Constaté le 15/12/2026 : Edge tourne sur le poste mais l'extension n'y est pas connectée, seul un Chrome apparaît. Sans l'extension dans Edge, repli : lecture par captures d'écran (outil « computer-use », navigateur en lecture seule, sans clic), une page à la fois.
+5. **Seulement après tout cela**, le point est noté `bloque` avec le lien exact et ce qu'il faut y relever.
+
+Interdits permanents : jamais cliquer, remplir ni contourner un contrôle « prouvez que vous êtes humain » (si la page passe d'elle-même, on lit ; sinon on s'arrête et on donne le lien à Denis) ; jamais de compte, de connexion ni de donnée personnelle ; fermer les onglets ouverts par la tournée.
+
+Un chiffre que cette échelle ne confirme pas n'est jamais écrit : la fiche dit ce qu'on n'a pas pu confirmer et à qui poser la question.
+
+Même méthode dans la tournée (`.claude/commands/tournee.md`) et dans la veille (`.claude/commands/veille.md`).
+
 ## Une tâche finie se ferme, et cela se note (décision de Denis, 12/12/2026, impératif)
 
 Dès qu'un travail arrive à son point abouti, Claude ne le laisse pas en suspens : il fait **une** des trois choses, à la fin de sa réponse.
@@ -256,6 +272,12 @@ Denis travaille seul sur ce dépôt et veut le travail terminé directement sur 
 - Créer une branche, ou demander avant de fusionner, **uniquement** si : le changement est gros ou risqué, il n'est pas encore vérifié, c'est un travail en cours que Denis veut relire avant qu'il n'atterrisse, ou Denis le demande explicitement.
 - **Ne jamais `push` ni fusionner vers un dépôt distant sans que Denis le demande.**
 - Ne pas transformer la question du branchement en friction récurrente : la règle ci-dessus tranche par défaut.
+
+## Nouveau module : ouvert au public seulement quand il est clôturé (décision de Denis, 16/12/2026, consigne 972)
+
+- **Ouvert au public** quand tout est fini et validé, dans cet ordre : les constructions et améliorations, la page de présentation, puis **la vidéo en dernier**. Vidéo jugée bonne, tâche marquée close : alors seulement Claude **propose** la mise en ligne.
+- **Avant cela**, le travail peut partir sur GitHub avec d'autres envois, mais le module reste **fermé au public** : tout nouveau module naît derrière un interrupteur (`XXX_OUVERT = false`), sans tuile, sans recherche, sans ligne Nouveautés. Un envoi emporte tout `master` : c'est l'interrupteur qui protège, pas l'attente.
+- **Module déjà en ligne** qui reçoit des corrections ou des améliorations : il reste ouvert, les changements sont apportés puis notés (journal, Nouveautés).
 
 ## Autres repères déjà établis (voir `docs/LECONS_A_NE_PAS_REPRODUIRE.md`, section 10)
 

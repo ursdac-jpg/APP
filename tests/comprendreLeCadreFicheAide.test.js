@@ -1,5 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 // Fiches d'aide (guide des aides, 14/12/2026) : une fiche ordinaire dont le texte porte des intertitres « ## », affichée en blocs.
 require('./_domStub').installerStubDom();
@@ -9,7 +11,7 @@ const {
   _comprendreLeCadreCorpsAffiche,
   _comprendreLeCadreEstFicheAide,
   _comprendreLeCadreRenduBlocsAide,
-  _comprendreLeCadrePromptAide
+  _comprendreLeCadreRenduQuestionAide
 } = require('../modules/comprendre-le-cadre/index.js');
 
 const CORPS = [
@@ -28,7 +30,7 @@ const CORPS = [
   '',
   '**France Travail** : 3949.',
   '',
-  '> **La phrase à dire au guichet :** « Est-ce que j\'y ai droit ? »',
+  '> **Comment présenter votre demande :** à l\'accueil, vous pouvez demander si vous y avez droit.',
   '',
   '[L\'allocation suivante](fiche:budget/budget-allocation-specifique)'
 ].join('\r\n');
@@ -64,9 +66,48 @@ test('une fiche à jour s\'affiche en blocs ; périmée, ses chiffres disparaiss
   assert.ok(!perimee.includes('100 euros'));
 });
 
-test('le texte à copier nomme l\'aide, exige les sources et ne demande rien de personnel', () => {
-  const texte = _comprendreLeCadrePromptAide('L\'aide de fin de droits');
-  assert.ok(texte.includes('« L\'aide de fin de droits »'));
-  assert.ok(texte.includes('source officielle'));
-  assert.ok(texte.includes('Ne me demande aucun renseignement personnel.'));
+test('le bloc « une question sur cette aide » est la brique commune, vide si elle n\'est pas chargée', () => {
+  assert.equal(_comprendreLeCadreRenduQuestionAide({ id: 'x', titre: 'L\'aide de fin de droits' }), '');
+  const S = require('../modules/les-aides/situation.js');
+  global.lesAidesSituationHtml = (cle, cfg) => '<div data-cle="' + cle + '">' + cfg.aide + '|' + cfg.libelle().bouton + '</div>';
+  global.lesAidesSituationNomDepartement = S.lesAidesSituationNomDepartement;
+  try {
+    const html = _comprendreLeCadreRenduQuestionAide({ id: 'x', titre: 'L\'aide de fin de droits' });
+    assert.ok(html.includes('data-cadre-aide-question'));
+    assert.ok(html.includes('fiche-x') && html.includes('L\'aide de fin de droits') && html.includes('J’ai une question sur cette aide'));
+  } finally { delete global.lesAidesSituationHtml; delete global.lesAidesSituationNomDepartement; }
+});
+
+// Repère « Fiche d'aide » (16/12/2026) : liste d'un rayon et haut de la fiche, seulement pour les fiches au format d'aide.
+test('le repère « Fiche d\'aide » n\'apparaît que sur les fiches au format d\'aide', () => {
+  const R = require('../modules/comprendre-le-cadre/index.js');
+  const aide = { id: 'a', rayon: 'creer', titre: 'Une aide', pour_qui: 'Utile si.', corps: 'Intro.\n\n## En bref\n\n- Montant : 100 euros\n', sources: [], sourcesResolues: [], verifie_le: '2026-12-16' };
+  const texte = { id: 'b', rayon: 'creer', titre: 'Une explication', pour_qui: 'Utile si.', corps: 'Un texte qui explique.', sources: [], sourcesResolues: [], verifie_le: '2026-12-16' };
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'modules/comprendre-le-cadre/comprendre-le-cadre.css'), 'utf8');
+  const theme = require('fs').readFileSync(require('path').join(__dirname, '..', 'css/style.css'), 'utf8');
+  assert.match(R._comprendreLeCadreRenduFiche(aide, false), /comprendre-le-cadre-repere-aide[^>]*>.*> Aide<\/span>/);
+  assert.ok(!R._comprendreLeCadreRenduFiche(texte, false).includes('comprendre-le-cadre-pastille--aide'));
+  assert.match(css, /comprendre-le-cadre-pastille--aide/);
+  assert.equal((theme.match(/--aide-bord:/g) || []).length, 2, 'les couleurs du repère existent en clair et en sombre');
+});
+
+// Fiche ouverte depuis « Les aides » : une seule fiche lue, jamais l'écran de « Comprendre le cadre » (Denis, 16/12/2026, consigne 965).
+test('ouverture d’une fiche depuis Les aides : une seule fiche lue, un seul dessin, liens entre fiches compris', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
+  assert.ok(src.indexOf('if (depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, ficheId); return; }') !== -1, 'le chemin des aides est à part');
+  const bloc = src.slice(src.indexOf('function _comprendreLeCadreOuvrirFicheDepuisAides'), src.indexOf('function comprendreLeCadrePrechargerFiche'));
+  assert.ok(bloc.indexOf('_comprendreLeCadreChargerUneFiche(rayon, ficheId') !== -1, 'une seule fiche est lue');
+  assert.ok(bloc.indexOf('_comprendreLeCadreChargerRayon') === -1, 'le rayon entier n’est pas lu');
+  assert.ok(bloc.indexOf("_comprendreLeCadreEtat.ecran = 'fiche'") < bloc.indexOf("naviguerVers('comprendre-le-cadre')"), 'l’état « fiche » est posé avant d’ouvrir le module : l’accueil n’est jamais dessiné');
+  assert.ok(src.indexOf("if (e.ecran === 'fiche' && e.depuisAides) { _comprendreLeCadreOuvrirFicheDepuisAides(rayon, id); return; }") !== -1, 'une fiche liée s’ouvre de la même façon');
+  assert.ok(src.indexOf("document.getElementById('comprendreLeCadreOutils')) { pageComprendreLeCadre(); }") !== -1, 'l’accueil du module ne recouvre plus une attente');
+  const aides = fs.readFileSync(path.join(__dirname, '..', 'modules', 'les-aides', 'index.js'), 'utf8');
+  assert.ok(aides.indexOf('comprendreLeCadrePrechargerFiche(rf[0], rf[1])') !== -1 && aides.indexOf("'touchstart', prechargerCarte") !== -1, 'la fiche est préchargée au survol, au clavier et au doigt');
+});
+
+test('fiche « Aide alimentaire » : formulation sans « plus de quoi manger » adressée à la personne', () => {
+  const md = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'contenu', 'budget', 'budget-aide-alimentaire-et-aides-urgence.md'), 'utf8');
+  const corps = md.split('\n').filter((l) => !/^\s*-\s*"20/.test(l)).join('\n');
+  assert.strictEqual(/plus de quoi manger/.test(corps), false);
+  assert.ok(md.indexOf('vous pouvez expliquer votre situation, vos difficultés financières ou pour vous alimenter') !== -1);
 });

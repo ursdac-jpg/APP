@@ -50,6 +50,6 @@ Un droit peu connu : la Caf ou la MSA cotise à votre place pour votre retraite 
 
 La **Caf** ou la **MSA**, et votre caisse de retraite pour le relevé de carrière.
 
-> **La phrase à dire :** « J’aide un proche et je travaille moins. Puis-je bénéficier de l’assurance vieillesse des aidants ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez expliquer que vous aidez un proche et que vous travaillez moins, puis demander si vous pouvez bénéficier de l’assurance vieillesse des aidants.
 
 [Retraite et enfants](fiche:seniors/seniors-retraite-et-enfants)

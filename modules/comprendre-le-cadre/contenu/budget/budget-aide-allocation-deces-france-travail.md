@@ -59,7 +59,7 @@ Si vous êtes héritier, demandez aussi les jours de chômage restant dus au jou
 
 **France Travail**, au **39 49** ou en agence.
 
-> **La phrase à dire :** « Mon proche touchait le chômage quand il est décédé. Comment demander l’allocation décès ? »
+> **Comment présenter votre demande :** À France Travail, vous pouvez expliquer que votre proche touchait le chômage quand il est décédé et demander comment faire la demande d’allocation décès.
 
 ## Avec quoi ça se cumule
 

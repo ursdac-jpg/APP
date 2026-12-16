@@ -77,7 +77,7 @@ La Mission locale suit gratuitement les jeunes sur l’emploi, la formation, le 
 
 La **Mission locale** de votre secteur (coordonnées dans « Près de chez moi »), ou **France Travail** au 39 49.
 
-> **La phrase à dire :** « J’ai moins de 26 ans et je ne suis ni en emploi ni en formation. Puis-je entrer dans un contrat d’engagement jeune ? »
+> **Comment présenter votre demande :** À la Mission locale de votre secteur, vous pouvez expliquer que vous avez moins de 26 ans et que vous n’êtes ni en emploi ni en formation, puis demander si vous pouvez entrer dans un contrat d’engagement jeune.
 
 ## Avec quoi ça se cumule
 

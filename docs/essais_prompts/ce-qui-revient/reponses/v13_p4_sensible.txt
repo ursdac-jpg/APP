@@ -1,0 +1,24 @@
+```json
+{
+  "papier": 1,
+  "fin": "complet",
+  "ouverture": "Ce que vous décrivez fait apparaître une recherche de calme dans le lieu de travail et de proximité avec votre domicile. Vous accordez une place aux contacts avec le public, notamment lorsque les échanges avec les habitués ont leur place dans la journée. Le respect dans les relations avec la personne responsable semble également compter dans votre expérience du travail. La possibilité de retrouver de l'énergie dans des moments en solitaire constitue un autre élément de votre recherche.",
+  "compte": [
+    "Ce que vous souhaitez : travailler dans un endroit calme et rester près de chez vous.",
+    "Vous pouvez accepter : être en contact avec le public et avoir un responsable présent près de vous.",
+    "Vous préférez éviter : porter des charges et accueillir des personnes en difficulté ou mécontentes."
+  ],
+  "revient": [
+    "Les moments en solitaire pour retrouver de l'énergie apparaissent dans votre expérience en caisse et dans votre manière de décrire ce qui vous aide après une journée difficile.",
+    "Le calme apparaît dans votre expérience du stage en crèche, notamment pendant les siestes, et dans votre souhait concernant le lieu de travail."
+  ],
+  "deuxDirections": "",
+  "preciser": "Vous pourriez préciser ce que signifie pour vous un responsable présent près de vous, notamment la place de cette présence dans l'organisation quotidienne du travail.",
+  "questions": [
+    "Quelle place les moments de calme occupent-ils dans la journée de travail ?",
+    "Quelle fréquence de contacts avec le public caractérise le travail ?",
+    "Quelle place les échanges avec les personnes habituées occupent-ils dans les journées ?",
+    "Comment les responsables s'adressent-ils aux personnes dans l'équipe ?"
+  ]
+}
+```

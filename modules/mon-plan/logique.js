@@ -46,6 +46,8 @@ var MPL_MAX_PRIORITES = 3;
 var MPL_MAX_OBSTACLES = 3;
 var MPL_MAX_VISE = 400;
 var MPL_MAX_PHRASE = 200;
+// Une partie du papier « Ce qui revient » arrive entière : « Ce qui revient » dépasse souvent 900 signes. La borne ne protège que d'un fichier anormal.
+var MPL_MAX_LIGNE_PAPIER = 8000;
 var MPL_MAX_PARLER = 4;
 var MPL_TEMPS = [
   { id: 'peu', lib: 'Un peu de temps', n: 1 },
@@ -132,7 +134,7 @@ function _mplLu(etat, sources) {
   if (ids.indexOf('pas') !== -1) {
     lu.pas = { action: _mplTexte(sources.pas.action, MPL_MAX_PHRASE), qui: (Array.isArray(sources.pas.qui) ? sources.pas.qui : []).map(function (x) { return _mplTexte(x, 80); }).filter(Boolean), parler: _mplTexte(sources.pas.parler, MPL_MAX_PHRASE * 2) };
   }
-  if (ids.indexOf('papier') !== -1) { lu.papier = sources.papier.lignes.map(function (l) { return _mplTexte(l, 900); }).filter(Boolean); }
+  if (ids.indexOf('papier') !== -1) { lu.papier = sources.papier.lignes.map(function (l) { return _mplTexte(l, MPL_MAX_LIGNE_PAPIER); }).filter(Boolean); }
   if (ids.indexOf('metiers') !== -1) { lu.metiers = sources.metiers.map(function (m) { return _mplTexte(m, 140); }).filter(Boolean).slice(0, 3); }
   return lu;
 }

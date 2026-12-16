@@ -1,0 +1,43 @@
+```json
+{
+  "plan": 1,
+  "rappel": "Vous avez indiqué viser un travail stable, dans lequel vous pourriez réparer des objets, à proximité de votre domicile, avant la rentrée de septembre. Vous avez retenu trois métiers à explorer : réparateur de cycles, agent de recyclerie et menuisier d'atelier. Vous accordez de l'importance à l'apprentissage, aux résultats concrets, à un cadre de travail clair et à la possibilité de préserver du temps pour votre famille.",
+  "priorites": [
+    "Explorer les possibilités de travail dans la réparation, la remise en état et les activités manuelles.",
+    "Découvrir les ateliers et les structures qui accueillent des débutants.",
+    "Repérer des lieux de travail accessibles sans voiture et compatibles avec mes contraintes familiales."
+  ],
+  "semaines": [
+    [
+      "Noter les trois métiers que je souhaite découvrir : réparateur de cycles, agent de recyclerie et menuisier d'atelier.",
+      "Demander à une personne de ma famille de citer des ateliers ou des structures de réparation proches de mon domicile."
+    ],
+    [
+      "Lire une présentation du métier de réparateur de cycles pour découvrir les tâches réalisées pendant une journée de travail.",
+      "Consulter des informations sur le métier d'agent de recyclerie et les possibilités d'apprentissage auprès d'autres personnes.",
+      "Comparer les activités d'un menuisier d'atelier avec celles d'un réparateur de cycles à partir de documents disponibles."
+    ],
+    [
+      "Rencontrer une personne qui connaît le travail en atelier de réparation pour découvrir ses tâches quotidiennes.",
+      "Demander à la personne qui m'accompagne de m'aider à préparer trois questions sur les conditions de travail en atelier.",
+      "Échanger avec une personne de ma famille sur les lieux de travail accessibles en bus près de mon domicile."
+    ],
+    [
+      "Envoyer un message écrit à un atelier de réparation pour demander un premier échange sur les possibilités de découverte du métier.",
+      "Me rendre dans un atelier ayant accepté ma demande pour découvrir le lieu de travail et les activités réalisées.",
+      "Vérifier avec une personne de ma famille les possibilités de trajet et les horaires compatibles avec mon organisation familiale."
+    ]
+  ],
+  "obstacles": [
+    { "si": "Je n'ai pas le permis et le bus passe peu.", "alors": "Je demanderai à une personne de ma famille de rechercher avec moi un trajet en bus adapté pour rejoindre un atelier proche.", "frein": "mobilite" },
+    { "si": "Je dois organiser la garde de mon fils le mercredi.", "alors": "Je demanderai à une personne de ma famille d'étudier avec moi une possibilité de garde pour un rendez-vous professionnel le mercredi.", "frein": "gardeEnfants" },
+    { "si": "J'ai peur de téléphoner à des personnes que je ne connais pas.", "alors": "Je privilégierai les messages écrits ou les demandes directement sur place pour prendre contact avec les ateliers.", "frein": "" }
+  ],
+  "parler": [
+    "J'aimerais parler des trajets et des lieux de travail accessibles sans voiture près de mon domicile.",
+    "J'aimerais parler de l'organisation des horaires de travail avec la garde de mon fils.",
+    "J'aimerais parler des possibilités de découvrir un métier en atelier sans passer par un appel téléphonique."
+  ],
+  "fin": "complet"
+}
+```

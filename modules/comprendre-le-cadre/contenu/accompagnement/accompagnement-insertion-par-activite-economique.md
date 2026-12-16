@@ -64,7 +64,7 @@ C’est un vrai travail, avec un salaire. Ce n’est ni un stage ni un bénévol
 
 **France Travail**, la **Mission locale**, **Cap emploi** ou le service social du **département**.
 
-> **La phrase à dire :** « Je suis sans emploi depuis longtemps. Puis-je entrer dans une structure d’insertion par l’activité économique ? »
+> **Comment présenter votre demande :** Auprès de France Travail, de la Mission locale ou de Cap emploi, vous pouvez expliquer que vous êtes sans emploi depuis longtemps et demander si une structure d’insertion par l’activité économique est possible pour vous.
 
 [Les contrats de l’insertion](fiche:emploi/emploi-contrats-de-l-insertion)
 

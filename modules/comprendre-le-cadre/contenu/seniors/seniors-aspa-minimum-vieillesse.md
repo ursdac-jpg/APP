@@ -72,7 +72,7 @@ On l’appelle le minimum vieillesse. Elle complète une petite retraite, ou rem
 
 Votre **caisse de retraite** (Carsat, MSA) ou la **mairie**.
 
-> **La phrase à dire :** « Ma retraite est très faible. Puis-je demander le minimum vieillesse, l’ASPA ? »
+> **Comment présenter votre demande :** À votre caisse de retraite (Carsat ou MSA) ou à la mairie, vous pouvez expliquer que votre retraite est très faible et demander si vous pouvez demander le minimum vieillesse, l’ASPA.
 
 ## Avec quoi ça se cumule
 

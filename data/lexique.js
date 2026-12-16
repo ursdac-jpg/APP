@@ -692,12 +692,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['compte personnel de formation', 'financer ma formation'],
     corps: "Le CPF (compte personnel de formation) permet de financer une formation à partir d'un compte associé à chaque personne active, alimenté au fil de sa vie professionnelle. Seule une formation reconnue par l'État peut être financée par ce moyen : inscrite au RNCP ou au RS (répertoire spécifique), ou un autre dispositif éligible comme la VAE, un bilan de compétences ou certains permis de conduire. Un plafond différent s'applique aussi selon ce qui est financé.",
     detailsAJour: {
-      verifieLe: '2026-12-10',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr (fiche F10705)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
       lignes: [
-        { libelle: 'Mise en place des plafonds selon ce qui est financé', valeur: 'depuis le 26 février 2026', categorie: 'date', peutChanger: false },
         { libelle: 'Participation forfaitaire par formation', valeur: '150 euros', categorie: 'montant', peutChanger: true },
-        { libelle: 'Complément envisagé pour 2027', valeur: '200 euros', categorie: 'montant', peutChanger: true }
+        { libelle: 'Complément envisagé pour 2027', valeur: '200 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Alimentation annuelle pour un salarié à temps plein', valeur: '500 euros', categorie: 'montant', peutChanger: true }
       ]
     },
     relations: [
@@ -775,15 +775,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['IJ', 'arrêt maladie', 'qui me paie pendant un arrêt de travail', 'carence arrêt maladie'],
     corps: "Un arrêt de travail, prescrit par un médecin, suspend le contrat pendant une maladie ou un accident. Depuis une date récente, un décret plafonne sa durée : un plafond pour un arrêt initial, un plafond plus long pour chaque prolongation, sauf si le médecin justifie d'aller au-delà. Depuis une date récente aussi, pour certains arrêts très longs dont les soins ne sont pas pris en charge intégralement, les indemnités journalières ne sont plus versées au-delà d'une durée limitée, plus courte qu'auparavant ; les affections prises en charge intégralement gardent la durée la plus longue. Pendant cette période, la Sécurité sociale (CPAM ou MSA) verse des indemnités journalières (IJ), qui ne remplacent qu'une partie du salaire, après un délai de carence de quelques jours ; l'employeur peut compléter selon la convention collective ou l'ancienneté. Un arrêt qui se prolonge peut déboucher, selon la situation, sur une visite de reprise, un aménagement de poste, ou l'examen d'une pension d'invalidité si la capacité de travail reste durablement réduite.",
     detailsAJour: {
-      verifieLe: '2026-12-10',
+      verifieLe: '2026-12-15',
       source: { nom: "Service-Public et Légifrance : durée maximale d'indemnisation des arrêts longs", url: 'https://www.service-public.gouv.fr/particuliers/actualites/A19066' },
       lignes: [
-        { libelle: "Plafond de durée d'un arrêt initial", valeur: '31 jours', categorie: 'duree', peutChanger: true },
+        { libelle: 'Plafond de durée d’un arrêt initial', valeur: '31 jours', categorie: 'duree', peutChanger: true },
         { libelle: 'Plafond de durée de chaque prolongation', valeur: '62 jours', categorie: 'duree', peutChanger: true },
-        { libelle: 'Date du plafonnement de la durée des arrêts', valeur: 'depuis le 1er septembre 2026', categorie: 'date', peutChanger: true },
-        { libelle: 'Durée maximale des indemnités pour ces arrêts très longs (soins non pris en charge à 100 %)', valeur: 'un an (au lieu de trois ans)', categorie: 'duree', peutChanger: true },
-        { libelle: 'Durée maximale des indemnités, affection de longue durée prise en charge à 100 %', valeur: 'trois ans', categorie: 'duree', peutChanger: true },
-        { libelle: 'Date de la limitation à un an', valeur: 'pour les arrêts prescrits à partir du 15 octobre 2026 (et les arrêts en cours qui atteignent six mois après cette date)', categorie: 'date', peutChanger: true },
         { libelle: 'Durée maximale des indemnités après un accident du travail (accidents à partir du 1er janvier 2027)', valeur: '4 ans', categorie: 'duree', peutChanger: true }
       ]
     },
@@ -875,10 +871,10 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['différence entre France Travail, Mission Locale et Cap Emploi', "quelle structure choisir pour l'emploi"],
     corps: "Les trois accompagnent vers l'emploi, mais chacun avec un public ou un rôle différent. France Travail accompagne toute personne en recherche d'emploi, quel que soit son âge ou sa situation. La Mission Locale se concentre sur les jeunes, avec un accompagnement souvent plus large que la seule recherche d'emploi. Cap Emploi accompagne spécifiquement les personnes en situation de handicap. Une personne peut être suivie par plusieurs de ces structures en même temps, qui se coordonnent entre elles.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: "Annuaire de l'administration (service-public.gouv.fr)", url: 'https://lannuaire.service-public.gouv.fr/ile-de-france/paris/b7c5ef55-664f-4e16-90c3-87518a823b81' },
       lignes: [
-        { libelle: 'Âge des jeunes suivis par la Mission Locale', valeur: 'de 16 à 25 ans', categorie: 'seuil', peutChanger: true }
+        { libelle: 'Âge des jeunes suivis par la Mission locale', valeur: 'de seize à vingt-cinq ans', categorie: 'seuil', peutChanger: true }
       ]
     },
     relations: [
@@ -1463,17 +1459,28 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
+    id: 'ber', titre: 'BER (bassin d\'emploi à redynamiser)', titreDeTri: 'BER bassin d emploi a redynamiser',
+    type: 'terme', univers: 'emploi-recrutement', registres: ['langage-administratif'],
+    variantesRecherche: ['BER', 'bassin d\'emploi', 'bassin d\'emploi à redynamiser', 'exonération entreprise qui s\'installe'],
+    corps: "Un bassin d'emploi à redynamiser (BER) est un territoire classé par l'État où les entreprises qui s'installent peuvent bénéficier d'exonérations fiscales et de cotisations sociales. Il n'en existe que deux en France : la vallée de la Meuse (Grand Est) et Lavelanet (Occitanie). Aucun n'est en Dordogne ni en Haute-Vienne. Ce dispositif s'adresse à l'entreprise qui s'installe, pas à la personne qui cherche un emploi : l'adresse qui compte est celle de l'établissement.",
+    relations: [
+      { ficheId: 'frr', type: 'voir-aussi' },
+      { ficheId: 'qpv', type: 'voir-aussi' }
+    ]
+  },
+  {
     id: 'emploi-franc', titre: 'Emploi franc (dispositif arrêté)', titreDeTri: 'Emploi franc',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-france-travail', 'langage-administratif'],
     variantesRecherche: ['aide embauche QPV', 'prime employeur quartier prioritaire'],
     corps: "L'emploi franc était une aide financière versée à une entreprise qui embauchait, en CDI ou en CDD d'une certaine durée, une personne résidant en QPV. Le dispositif a pris fin et n'a pas été reconduit : aucune embauche récente n'y ouvre droit. Les entreprises qui avaient embauché avant cette date continuent de toucher l'aide pour la durée restante. Le terme peut encore apparaître dans un contrat plus ancien, ou revenir si le dispositif était un jour relancé.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr (fiche F34547) ; durée des CDD : France Travail, page « Recruteurs : profitez de l’opportunité des emplois francs »', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F34547' },
       lignes: [
-        { libelle: 'Fin du dispositif', valeur: '31 décembre 2024', categorie: 'date', peutChanger: false },
-        { libelle: "Embauches ouvrant droit à l'aide", valeur: 'aucune à partir de 2025', categorie: 'date', peutChanger: false },
-        { libelle: "CDD concernés avant l'arrêt", valeur: "CDD d'au moins six mois", categorie: 'duree', peutChanger: false }
+        { libelle: 'Zone rurale aidée : entreprise de', valeur: '50 salariés au maximum', categorie: 'seuil', peutChanger: false },
+        { libelle: "Zone rurale aidée : durée de l'exonération de cotisations patronales", valeur: '12 mois', categorie: 'duree', peutChanger: false },
+        { libelle: "Zone rurale aidée : exonération totale jusqu'à", valeur: '1,5 fois le Smic', categorie: 'seuil', peutChanger: false },
+        { libelle: 'Zone rurale aidée : embauches concernées au plus tard le', valeur: '31 décembre 2029', categorie: 'date', peutChanger: false }
       ]
     },
     relations: [
@@ -1515,13 +1522,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["aide création d'entreprise", 'exonération cotisations première année', 'aide reprise entreprise'],
     corps: "L'ACRE réduit les cotisations sociales pendant les premiers mois d'une entreprise, en micro-entreprise comme en société. Elle n'est plus automatique : elle est réservée à certains publics (demandeurs d'emploi, bénéficiaires du RSA ou de l'ASS, jeunes, personnes qui créent en quartier prioritaire de la politique de la ville, entre autres) et se demande auprès de l'Urssaf, en général dans un délai court qui suit la création ou la reprise. Elle ne peut pas être redemandée avant plusieurs années si on en a déjà bénéficié.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-16',
       source: { nom: 'Urssaf', url: 'https://www.urssaf.fr/accueil/actualites/acre-nouvelles-regles-demarches.html' },
       lignes: [
-        { libelle: 'Durée de la réduction des cotisations', valeur: "12 mois, ou jusqu'à la fin du troisième trimestre civil suivant le début d'activité pour un micro-entrepreneur", categorie: 'duree', peutChanger: true },
-        { libelle: 'Jeunes concernés', valeur: 'de 18 à 25 ans (29 ans si handicap reconnu), ou moins de 30 ans sans allocation chômage', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Délai pour la demander', valeur: "60 jours au plus après le début de l'activité", categorie: 'duree', peutChanger: true },
-        { libelle: "Fin de l'attribution automatique", valeur: 'depuis le 1er janvier 2026', categorie: 'date', peutChanger: false }
+        { libelle: 'Délai pour demander l’ACRE', valeur: '60 jours', categorie: 'duree', peutChanger: true },
+        { libelle: 'Plafond du cumul avec le maintien de l’ARE', valeur: '60 pour cent', categorie: 'seuil', peutChanger: true }
       ]
     },
     relations: [
@@ -1851,13 +1856,13 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['aide 100 euros carburant', 'grand rouleur', 'aide trajet domicile travail voiture'],
     corps: "Une aide existe pour les personnes qui utilisent beaucoup leur véhicule pour se rendre au travail. Elle est réservée aux foyers sous un plafond de ressources et suppose d'être domicilié fiscalement en France. Les personnes qui l'ont déjà reçue la reçoivent de nouveau automatiquement ; les autres la demandent en ligne sur impots.gouv.fr. La demande a une fenêtre limitée dans le temps, régulièrement prolongée : mieux vaut vérifier la date limite en cours plutôt que de se fier à une date déjà passée.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-Public : aide « grands rouleurs »', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18903' },
       lignes: [
-        { libelle: "Montant de l'aide", valeur: '100 € pour octobre à décembre 2026 (50 € auparavant)', categorie: 'montant', peutChanger: true },
-        { libelle: 'Revenu fiscal de référence par part (année 2024)', valeur: '22 770 € au plus (16 880 € auparavant)', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Distance domicile-travail', valeur: 'au moins 15 km par trajet', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Ou kilométrage professionnel', valeur: 'au moins 8 000 km par an', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Montant de l’aide pour octobre à décembre 2026', valeur: '100 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond du revenu fiscal de référence par part', valeur: '22 770 euros', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Distance domicile-travail', valeur: '15 km', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Kilométrage professionnel annuel', valeur: '8 000 km', categorie: 'seuil', peutChanger: true },
         { libelle: 'Date limite de la demande', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true }
       ]
     },
@@ -1942,11 +1947,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['congé de proche aidant', 'AJPA', 'aider un parent malade en travaillant', 'accompagner un proche dépendant'],
     corps: "Le congé de proche aidant permet de suspendre ou réduire son activité pour accompagner un proche en perte d'autonomie ou en situation de handicap (conjoint, parent, enfant, ou une personne avec qui existent des liens étroits et stables). Pendant ce congé, l'allocation journalière du proche aidant (AJPA), versée par la CAF ou la MSA, compense en partie la perte de revenu. Le contrat de travail est suspendu, jamais rompu : le poste est retrouvé à la fin du congé.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'CAF', url: 'https://www.caf.fr/allocataires/actualites/actualites-nationales/aider-plus-et-plus-longtemps-grace-l-allocation-du-proche-aidant' },
       lignes: [
-        { libelle: "Plafond de l'allocation", valeur: '66 jours par personne aidée', categorie: 'duree', peutChanger: true },
-        { libelle: 'Reprise du plafond', valeur: "jusqu'à quatre proches différents au cours d'une carrière", categorie: 'seuil', peutChanger: true }
+        { libelle: 'Plafond de l’allocation par personne aidée', valeur: '66 jours', categorie: 'duree', peutChanger: true },
+        { libelle: 'Maximum sur une carrière', valeur: '264 jours', categorie: 'duree', peutChanger: true }
       ]
     },
     relations: [
@@ -2250,12 +2255,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['fondation deuxième chance', 'aide de dernier recours pour se former', 'aide après une épreuve de vie'],
     corps: "La Fondation de la 2ème Chance aide des personnes qui ont traversé de lourdes épreuves de vie, sont aujourd'hui en situation de précarité, et portent un projet concret. Elle finance une formation qualifiante ou une création ou reprise d'entreprise, avec un parrainage par un bénévole. C'est une aide de dernier recours : il faut avoir cherché les autres financements avant. Le dossier se monte avec une structure d'accompagnement.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Fondation de la 2ème Chance', url: 'https://www.deuxiemechance.org/faq' },
       lignes: [
         { libelle: 'Âge des personnes aidées', valeur: 'de 18 à 62 ans', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Plafond pour une formation qualifiante', valeur: "jusqu'à 5 000 euros", categorie: 'montant', peutChanger: true },
-        { libelle: "Plafond pour une création ou reprise d'entreprise", valeur: "jusqu'à 8 000 euros", categorie: 'montant', peutChanger: true }
+        { libelle: 'Plafond pour une formation qualifiante', valeur: 'jusqu’à 5 000 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Plafond pour une création ou reprise d’entreprise', valeur: 'jusqu’à 8 000 euros', categorie: 'montant', peutChanger: true }
       ]
     },
     relations: [
@@ -2285,7 +2290,7 @@ var LEXIQUE_FICHES = [
     id: 'clause-sociale', titre: "La clause sociale d'insertion", titreDeTri: "Clause sociale d'insertion", type: 'terme',
     univers: 'accompagnement-insertion', registres: ['langage-administratif', 'langage-cip'],
     variantesRecherche: ["clause d'insertion", "insertion dans un marché public", 'marché public insertion'],
-    corps: "La clause sociale d'insertion est une obligation inscrite dans un marché public : l'entreprise qui décroche le marché doit réserver un volume d'heures de travail (les heures d'insertion) à des personnes éloignées de l'emploi. Ces heures correspondent à un vrai poste, payé normalement. L'entreprise embauche directement, passe par une structure d'insertion, ou propose une alternance. On y accède par l'intermédiaire d'un facilitateur, sur orientation de son conseiller. La loi prévoit que les marchés publics les plus importants comportent des conditions d'exécution sociales, avec quelques exceptions.",
+    corps: "La clause sociale d'insertion est une obligation inscrite dans un marché public : l'entreprise qui décroche le marché doit réserver un volume d'heures de travail (les heures d'insertion) à des personnes éloignées de l'emploi. Ces heures correspondent à un vrai poste, payé normalement. L'entreprise embauche directement, passe par une structure d'insertion, ou propose une alternance. On y accède par l'intermédiaire d'un facilitateur, sur orientation de son conseiller. Le pass de l'insertion par l'activité économique n'est pas exigé ; l'éligibilité est vérifiée avant l'embauche. La loi prévoit que les marchés publics les plus importants comportent des conditions d'exécution sociales, avec quelques exceptions.",
     relations: [
       { ficheId: 'facilitateur-clause-sociale', type: 'voir-aussi' }, { ficheId: 'maitre-ouvrage-ou-maitre-oeuvre', type: 'voir-aussi' }, { ficheId: 'iae', type: 'voir-aussi' }
     ]
@@ -2294,7 +2299,7 @@ var LEXIQUE_FICHES = [
     id: 'facilitateur-clause-sociale', titre: 'Le facilitateur de la clause sociale', titreDeTri: 'Facilitateur de la clause sociale', type: 'terme',
     univers: 'structures-organismes', registres: ['langage-administratif'],
     variantesRecherche: ['facilitateur clause sociale', "qui gère les heures d'insertion", 'assistant à maîtrise d\'ouvrage insertion'],
-    corps: "Le facilitateur de la clause sociale est la personne qui fait le lien entre l'acheteur public, les entreprises titulaires des marchés et les candidats en insertion. Il joue le rôle d'assistant de l'acheteur public, sur toute la durée du marché : on parle d'assistance à maîtrise d'ouvrage en matière d'insertion. Il aide à rédiger la clause, conseille l'acheteur sur ses choix, propose des profils, suit les heures réalisées et en fait le bilan, sans jamais décider à sa place. Il est en général rattaché à une maison de l'emploi, à un PLIE ou au service emploi d'un conseil départemental. C'est lui qu'on contacte, souvent via son conseiller, pour accéder à des heures d'insertion.",
+    corps: "Le facilitateur de la clause sociale est la personne qui fait le lien entre l'acheteur public, les entreprises titulaires des marchés et les candidats en insertion. Il joue le rôle d'assistant de l'acheteur public, sur toute la durée du marché : on parle d'assistance à maîtrise d'ouvrage en matière d'insertion. Il aide à rédiger la clause, conseille l'acheteur sur ses choix, propose des profils, suit les heures réalisées et en fait le bilan, sans jamais décider à sa place. Il est en général rattaché à une maison de l'emploi, à un PLIE ou au service emploi d'un conseil départemental. C'est lui qu'on contacte, souvent via son conseiller, pour accéder à des heures d'insertion. L'annuaire de l'Alliance Villes Emploi indique, structure par structure, s'il y en a un.",
     relations: [
       { ficheId: 'clause-sociale', type: 'voir-aussi' }, { ficheId: 'plie', type: 'voir-aussi' },
       { ficheId: 'acheteur-public', type: 'voir-aussi' }
@@ -2341,7 +2346,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["prime pour l'activité", 'complément de salaire CAF', 'RSA activité'],
     corps: "La prime d'activité est un complément de revenu versé par la CAF ou la MSA aux personnes qui travaillent, salariées ou indépendantes, mais dont les revenus restent modestes. Elle vise à ce que reprendre ou garder un emploi peu rémunéré reste plus avantageux que de ne pas travailler. Son montant dépend des revenus d'activité et de la situation du foyer ; elle se demande puis se renouvelle en déclarant ses ressources à intervalle régulier. On peut estimer son droit avec le simulateur de la CAF ou en parler à un travailleur social.",
     detailsAJour: {
-      verifieLe: '2026-12-07',
+      verifieLe: '2026-12-15',
       source: { nom: 'CAF', url: 'https://www.caf.fr' },
       lignes: [
         { libelle: 'Fréquence de la déclaration de ressources', valeur: 'tous les trois mois', categorie: 'duree', peutChanger: true }
@@ -2368,14 +2373,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['allocation aux adultes handicapés', 'allocation handicap'],
     corps: "L'AAH (allocation aux adultes handicapés) est un revenu versé par la CAF ou la MSA aux personnes dont le handicap est reconnu par la maison départementale des personnes handicapées et qui ne peuvent pas, ou seulement en partie, tirer un revenu suffisant d'un emploi. Elle peut se cumuler, pour partie, avec un salaire. La reconnaissance passe par un dossier déposé à la maison départementale, distinct de la RQTH même si les deux se demandent souvent ensemble.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-Public.fr, « Allocation aux adultes handicapés (AAH) » (fiche vérifiée le 14 septembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12242' },
       lignes: [
         { libelle: 'Montant maximal par mois', valeur: '1 041,59 €', categorie: 'montant', peutChanger: true },
         { libelle: 'Plafond annuel de ressources, personne seule sans enfant', valeur: '12 499 €', categorie: 'montant', peutChanger: true },
-        { libelle: "Taux d'incapacité", valeur: "au moins 80 %, ou 50 à 79 % avec une restriction durable d'accès à l'emploi", categorie: 'seuil', peutChanger: true },
-        { libelle: "Durée d'attribution (taux d'au moins 80 %)", valeur: 'de 1 à 10 ans, ou à vie si le handicap ne peut pas évoluer favorablement', categorie: 'duree', peutChanger: true },
-        { libelle: 'Délai de réponse de la commission', valeur: '4 mois, sans réponse la demande est réputée rejetée', categorie: 'duree', peutChanger: true }
+        { libelle: 'Délai de réponse de la commission', valeur: '4 mois', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "L'AAH dépend du taux d'incapacité, des ressources et du lieu de résidence. Le montant et les plafonds changent : vérifiez-les sur la page officielle ou auprès de la Caf ou de la MSA."
     },
@@ -2422,11 +2425,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['contrat de sécurisation professionnelle', 'licenciement économique accompagnement', 'ASP allocation sécurisation professionnelle'],
     corps: "Le CSP est proposé à un salarié dont le licenciement économique est envisagé, dans les entreprises qui n'atteignent pas un certain effectif. En l'acceptant, la personne quitte l'entreprise plus tôt (pas de préavis à effectuer) et bénéficie, à la place de l'ARE classique, d'un accompagnement renforcé par France Travail pendant une durée limitée et d'une allocation spécifique, l'ASP. Le choix se fait dans un délai limité après la proposition de l'employeur : accepter ou refuser est réversible seulement avant la signature.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'France Travail', url: 'https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/contrat-de-securisation-professi.html' },
       lignes: [
         { libelle: 'Effectif des entreprises concernées', valeur: 'moins de 1 000 salariés', categorie: 'seuil', peutChanger: true },
-        { libelle: "Durée de l'accompagnement renforcé", valeur: 'douze mois maximum', categorie: 'duree', peutChanger: true }
+        { libelle: 'Durée de l’accompagnement renforcé', valeur: '12 mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Délai de réflexion', valeur: '21 jours', categorie: 'duree', peutChanger: true }
       ]
     },
     relations: [
@@ -2847,11 +2851,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['FJT', 'résidence habitat jeunes', 'se loger quand on est jeune'],
     corps: "Un foyer de jeunes travailleurs (FJT), aussi appelé résidence habitat jeunes, propose un logement meublé temporaire, pour une durée limitée, à des jeunes en emploi, en alternance, en formation, en stage ou en recherche : jeunes actifs, apprentis, saisonniers, personnes en mobilité. La redevance ouvre droit aux aides au logement. Un accompagnement à l'autonomie (budget, démarches, mobilité) et des espaces collectifs font partie du principe.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'service-public.gouv.fr', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2018' },
       lignes: [
-        { libelle: 'Durée habituelle du séjour', valeur: 'souvent de quelques mois à deux ans', categorie: 'duree', peutChanger: true },
-        { libelle: 'Âge des jeunes accueillis', valeur: "de 16 à 25 ans en priorité, jusqu'à 30 ans", categorie: 'seuil', peutChanger: true }
+        { libelle: 'Âge des jeunes accueillis en foyer', valeur: '16 à 25 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Durée maximale de la convention d’intermédiation locative', valeur: '18 mois', categorie: 'duree', peutChanger: true }
       ]
     },
     relations: [
@@ -2999,7 +3003,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['petit prêt quand on a peu de revenus', 'prêt pour le permis ou la voiture', 'crédit refusé par la banque'],
     corps: "Le microcrédit personnel accompagné est un petit prêt bancaire, sur une durée courte, destiné à des personnes sans accès au crédit classique (revenus modestes, emploi précaire, éventuelle inscription au FICP). Il finance un projet qui aide à l'insertion ou à la vie quotidienne : permis de conduire, voiture pour aller travailler, équipement, formation, mobilité. Il est toujours associé à un accompagnement (travailleur social, association, point conseil budget) et une partie du risque est garantie par un fonds public.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-Public.fr, « Microcrédit personnel » (fiche vérifiée le 10 avril 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F21375' },
       lignes: [
         { libelle: 'Montant maximal', valeur: '8 000 €', categorie: 'montant', peutChanger: true },
@@ -3091,7 +3095,7 @@ var LEXIQUE_FICHES = [
     id: 'oeth', titre: "Obligation d'emploi des travailleurs handicapés (OETH)", titreDeTri: 'Obligation d emploi des travailleurs handicapes',
     type: 'terme', univers: 'droit-travail', registres: ['langage-juridique', 'langage-rh'],
     variantesRecherche: ['OETH', 'quota de travailleurs handicapés', 'les 6 pour cent', 'obligation emploi handicap'],
-    corps: "L'obligation d'emploi des travailleurs handicapés (OETH) impose à tout employeur d'au moins vingt salariés de compter dans ses effectifs une proportion de travailleurs handicapés fixée par la loi. L'employeur qui n'atteint pas ce taux verse une contribution : il la déclare avec sa déclaration sociale nominative d'avril et la paie à l'Urssaf ou à la MSA, qui la reversent à l'Agefiph (ou au FIPHFP pour la fonction publique). Elle peut être remplie par l'embauche directe, l'accueil de stagiaires ou d'alternants, ou la sous-traitance auprès du secteur adapté et protégé. C'est ce qui donne une valeur concrète à la RQTH côté employeur. Attention : des démarcheurs se font passer pour l'Agefiph, l'Urssaf, la MSA ou une entreprise adaptée et promettent de faire baisser cette contribution, souvent en pressant d'acheter avant la fin de l'année. Seuls l'Agefiph, l'Urssaf et la MSA sont vos interlocuteurs pour la déclaration (alerte publiée par l'Agefiph).",
+    corps: "L'obligation d'emploi des travailleurs handicapés (OETH) impose à tout employeur d'au moins vingt salariés de compter dans ses effectifs une proportion de travailleurs handicapés fixée par la loi. Le seuil et le principe sont les mêmes dans la fonction publique. L'employeur qui n'atteint pas ce taux verse une contribution : il la déclare avec sa déclaration sociale nominative d'avril et la paie à l'Urssaf ou à la MSA, qui la reversent à l'Agefiph (ou au FIPHFP pour la fonction publique). Elle peut être remplie par l'embauche directe, l'accueil de stagiaires ou d'alternants, ou la sous-traitance auprès du secteur adapté et protégé. C'est ce qui donne une valeur concrète à la RQTH côté employeur. Attention : des démarcheurs se font passer pour l'Agefiph, l'Urssaf, la MSA ou une entreprise adaptée et promettent de faire baisser cette contribution, souvent en pressant d'acheter avant la fin de l'année. Seuls l'Agefiph, l'Urssaf et la MSA sont vos interlocuteurs pour la déclaration (alerte publiée par l'Agefiph).",
     relations: [
       { ficheId: 'rqth-ou-oeth', type: 'voir-aussi' },
       { ficheId: 'agefiph', type: 'voir-aussi' },
@@ -3569,8 +3573,8 @@ var LEXIQUE_FICHES = [
         { libelle: 'E2C : âge', valeur: 'de 16 à 25 ans', categorie: 'seuil', peutChanger: true },
         { libelle: 'E2C : âge avec la RQTH', valeur: 'jusqu’à 30 ans', categorie: 'seuil', peutChanger: true },
         { libelle: 'E2C : durée du parcours', valeur: 'de 4 à 18 mois', categorie: 'duree', peutChanger: true },
-        { libelle: 'E2C : rémunération moyenne après 18 ans', valeur: '500 € par mois', categorie: 'montant', peutChanger: true },
-        { libelle: 'E2C : rémunération moyenne de 16 à 18 ans', valeur: '200 € par mois', categorie: 'montant', peutChanger: true },
+        { libelle: 'E2C : rémunération de 18 à 25 ans', valeur: '566,17 € par mois', categorie: 'montant', peutChanger: true },
+        { libelle: 'E2C : rémunération de 16 à 18 ans', valeur: '226,48 € par mois', categorie: 'montant', peutChanger: true },
         { libelle: 'EPIDE : durée', valeur: 'environ 8 mois', categorie: 'duree', peutChanger: true },
         { libelle: 'EPIDE : allocation', valeur: '460 € par mois', categorie: 'montant', peutChanger: true },
         { libelle: 'EPIDE : prime après un emploi ou une formation', valeur: '106,17 € par mois', categorie: 'montant', peutChanger: true }
@@ -3623,10 +3627,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['mission de service civique', 'engagement volontaire jeune', "s'engager quelques mois", 'volontariat associatif'],
     corps: "Le service civique est un engagement volontaire de plusieurs mois dans une mission d'intérêt général, au sein d'une association, d'une collectivité ou d'un établissement public : solidarité, environnement, éducation, sport, culture, santé. Il est ouvert aux jeunes, sans condition de diplôme, et donne lieu à une indemnité. Ce n'est ni un emploi, ni un stage : c'est une expérience qui peut aider à mûrir un projet, reprendre confiance et étoffer un parcours.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service Civique', url: 'https://www.service-civique.gouv.fr/etre-volontaire' },
       lignes: [
-        { libelle: 'Âge des personnes concernées', valeur: '16-25 ans (30 ans en situation de handicap)', categorie: 'seuil', peutChanger: true }
+        { libelle: 'Durée de l’engagement', valeur: 'six à douze mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Temps de mission par semaine', valeur: 'au moins vingt-quatre heures', categorie: 'duree', peutChanger: true }
       ]
     },
     relations: [
@@ -4555,9 +4560,9 @@ var LEXIQUE_FICHES = [
     id: 'cape', titre: "Contrat d'appui au projet d'entreprise (CAPE)", titreDeTri: "Contrat d appui au projet d entreprise CAPE",
     type: 'terme', univers: 'entrepreneuriat-independance', registres: ['langage-administratif'],
     variantesRecherche: ['CAPE cooperative', 'tester une activite avant de creer', 'phase de test entreprise'],
-    corps: "Le CAPE est une phase de test, dans une coopérative d'activité et d'emploi, pour développer une activité sans créer d'entreprise et sans perdre ses allocations : pendant une durée limitée, la personne facture ses clients sous le numéro de la coopérative, avant de décider si elle poursuit avec un contrat d'entrepreneur salarié associé.",
+    corps: "Le CAPE est une phase de test, dans une coopérative d'activité et d'emploi, pour développer une activité sans créer d'entreprise et, sous conditions, sans perdre ses allocations : pendant une durée limitée, la personne facture ses clients sous le numéro de la coopérative, avant de décider si elle poursuit avec un contrat d'entrepreneur salarié associé.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-16',
       source: { nom: "Service-public.gouv.fr, fiche « Contrat d'appui au projet d'entreprise (Cape) »", url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F11299' },
       lignes: [
         { libelle: 'Durée maximale du CAPE', valeur: "jusqu'à 36 mois", categorie: 'duree', peutChanger: true }
@@ -4612,12 +4617,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['FAJ', 'aide urgente jeune 18-25 ans', 'aide ponctuelle jeune insertion'],
     corps: "Le fonds d'aide aux jeunes est une aide financière ponctuelle du conseil départemental, versée via la Mission locale, pour répondre à un besoin urgent d'un jeune en difficulté d'insertion (transport, alimentation, logement...). Le montant et les conditions varient d'un département à l'autre.",
     detailsAJour: {
-      verifieLe: '2026-12-10',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Quelles aides pour financer le permis de conduire ? » (F13609), rubrique sur le Fonds d’aide aux jeunes', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F13609' },
       lignes: [
-        { libelle: 'Âge des jeunes concernés', valeur: 'de 18 à 25 ans', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Repas au Crous pour les étudiants', valeur: '1 euro', categorie: 'montant', peutChanger: true },
-        { libelle: 'Début du repas à 1 euro', valeur: 'depuis le 4 mai 2026', categorie: 'date', peutChanger: true }
+        { libelle: 'Âge des jeunes concernés par le fonds d’aide', valeur: '18 à 25 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Allocation du contrat d’engagement jeune, au plus par mois depuis avril 2026', valeur: '566 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Repas au Crous pour les étudiants', valeur: '1 euro', categorie: 'montant', peutChanger: true }
       ]
     },
     relations: [
@@ -4883,10 +4888,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['ADA demande asile', 'papier pendant ma demande d asile', 'preuve demande asile en cours'],
     corps: "L'attestation de demande d'asile (ADA) atteste qu'une demande d'asile est en cours d'examen par l'OFPRA ou en recours devant la Cour nationale du droit d'asile. Elle autorise à rester en France pendant l'instruction. Après un certain délai sans décision, sa durée de validité conditionne la possibilité, pour un employeur, de demander une autorisation de travail.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Demandeur d’asile : autorisation de travail » (F2741)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2741' },
       lignes: [
         { libelle: 'Délai sans décision de l’Ofpra avant de pouvoir demander l’autorisation de travail', valeur: 'six mois', categorie: 'duree', peutChanger: true },
+        { libelle: "Délai d'instruction de la demande d'autorisation de travail par l'administration", valeur: 'deux mois', categorie: 'duree', peutChanger: true },
         { libelle: 'Point de départ de ce délai pour les demandes à partir du 12 juin 2026', valeur: 'date d’enregistrement de la demande au guichet unique (GUDA)', categorie: 'date', peutChanger: true }
       ]
     },
@@ -5077,10 +5083,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['commandement de payer loyer', 'premiere etape expulsion', 'document commissaire de justice loyer impaye'],
     corps: "Le commandement de payer est le document remis par un commissaire de justice qui réclame les loyers en retard : c'est la première étape d'une procédure d'expulsion. Il ouvre un délai légal pour régler la dette ou trouver un accord avant que le propriétaire ne saisisse le juge.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Loyers impayés et expulsion du locataire » (F31272)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F31272' },
       lignes: [
-        { libelle: 'Délai pour régler la dette ou trouver un accord', valeur: 'six semaines', categorie: 'duree', peutChanger: true }
+        { libelle: 'Délai pour régler la dette ou trouver un accord', valeur: 'six semaines', categorie: 'duree', peutChanger: true },
+        { libelle: 'Délais de paiement accordés par le juge', valeur: 'trois ans', categorie: 'duree', peutChanger: true },
+        { libelle: 'Délai du commandement de quitter les lieux', valeur: 'deux mois', categorie: 'duree', peutChanger: true }
       ]
     },
     relations: [
@@ -5093,10 +5101,11 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['permis un euro par jour', 'pret permis sans interet jeune', 'financer permis 15 25 ans'],
     corps: "Le permis à un euro par jour est un prêt sans intérêt pour financer le permis de conduire, réservé aux jeunes à leur première inscription : l'État prend en charge les intérêts, la personne rembourse par petites mensualités. Il faut passer par une auto-école ayant signé la convention avec l'État.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Quelles aides pour financer le permis de conduire ? » (F13609)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F13609' },
       lignes: [
-        { libelle: 'Âge des personnes concernées', valeur: 'de 15 à 25 ans à la signature du contrat de formation', categorie: 'seuil', peutChanger: true }
+        { libelle: 'Âge pour le permis à 1 euro par jour', valeur: '15 et 25 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Âge pour le fonds d’aide aux jeunes', valeur: '18 et 25 ans', categorie: 'seuil', peutChanger: true }
       ]
     },
     relations: [
@@ -5199,14 +5208,16 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["complément mode de garde", "aide de la CAF pour la garde", "aide assistante maternelle", "aide garde à domicile"],
     corps: "Le CMG « emploi direct » est une aide versée par la Caf, ou par la MSA, à un parent qui emploie lui-même une assistante maternelle agréée ou une garde à domicile pour garder son enfant. Il prend en charge une partie du coût de la garde. En général, l'enfant doit avoir moins de 6 ans ; un parent isolé peut le toucher jusqu'aux 12 ans de l'enfant. Il fait partie de la Paje, l'ensemble des aides pour l'accueil du jeune enfant, et une autre version existe pour l'accueil dans une structure, décrite sur une page à part. Le montant dépend des ressources du foyer, du nombre d'enfants, du coût horaire de la garde et du nombre d'heures de garde par mois. Les cotisations sociales sont prises en charge à 100 % pour une assistante maternelle agréée et à 50 % pour une garde à domicile, dans la limite d'un plafond mensuel. Chaque mois, le parent déclare la rémunération versée sur le service Pajemploi, qui calcule et verse le CMG. Un simulateur permet d'estimer le montant.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Complément de libre choix de mode de garde (CMG) : emploi direct » (vérifiée le 26 juin 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39152' },
       lignes: [
-        { libelle: "Âge de l'enfant (cas général)", valeur: 'moins de 6 ans', categorie: 'seuil', peutChanger: true },
-        { libelle: "Âge de l'enfant (parent isolé)", valeur: "jusqu'aux 12 ans de l'enfant", categorie: 'seuil', peutChanger: true },
-        { libelle: 'Cotisations sociales prises en charge', valeur: "100 % pour une assistante maternelle agréée ; 50 % pour une garde à domicile, dans la limite d'un plafond mensuel", categorie: 'pourcent', peutChanger: true },
-        { libelle: 'Résidence alternée', valeur: 'depuis le 1er décembre 2025, le CMG peut être versé à chacun des 2 parents, avec un montant propre à chacun', categorie: 'date', peutChanger: false },
-        { libelle: 'Diminution possible du CMG', valeur: 'à compter du 1er septembre 2025 (la page officielle renvoie à un détail)', categorie: 'date', peutChanger: false }
+        { libelle: 'Âge de l’enfant, cas général', valeur: 'moins de 6 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Âge de l’enfant, parent qui vit seul', valeur: 'jusqu’aux 12 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Micro-crèche : part des frais prise en charge', valeur: 'jusqu’à 85 %', categorie: 'montant', peutChanger: true },
+        { libelle: 'Micro-crèche : tarif maximal', valeur: '10 € par heure', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Majoration pour une personne seule', valeur: '30 %', categorie: 'montant', peutChanger: true },
+        { libelle: 'Cotisations sociales prises en charge, assistante maternelle', valeur: '100 %', categorie: 'montant', peutChanger: true },
+        { libelle: 'Cotisations sociales prises en charge, garde à domicile', valeur: '50 %', categorie: 'montant', peutChanger: true }
       ],
       phraseGenerale: "Le CMG « emploi direct » est une aide versée par la Caf, ou par la MSA, à un parent qui emploie lui-même une assistante maternelle agréée ou une garde à domicile pour garder son enfant. Elle prend en charge une partie du coût de la garde. L'âge de l'enfant, les montants et les plafonds changent régulièrement : le service Pajemploi calcule et verse l'aide, un simulateur permet de l'estimer, et la source officielle donne les règles en vigueur."
     },
@@ -5249,12 +5260,15 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["réduction générale", "réduction Fillon", "allègement de cotisations patronales", "exonération bas salaires"],
     corps: "La RGDU est une réduction des cotisations sociales que paie l'employeur. Elle est la plus forte au niveau du Smic et diminue à mesure que le salaire augmente. Depuis le 1er janvier 2026, elle s'applique aux rémunérations inférieures à 3 fois le Smic, et elle porte le nom de « réduction générale dégressive unique ». Pour la salariée ou le salarié, rien ne change sur la fiche de paie : la réduction concerne seulement ce que l'employeur verse en plus du salaire. Les particuliers employeurs ne sont pas concernés.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr (entreprises), fiche « Réduction générale dégressive unique (RGDU) de cotisations patronales » (vérifiée le 15 juin 2026)', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F24542' },
       lignes: [
         { libelle: 'Plafond de rémunération', valeur: '3 fois le Smic au 1er janvier 2026 (ou 2,9293 Smic au 1er juin 2026, selon le calcul)', categorie: 'seuil', peutChanger: true },
         { libelle: 'Smic mensuel brut retenu', valeur: '1 823,03 €', categorie: 'montant', peutChanger: true },
         { libelle: 'Mayotte', valeur: '1,6 Smic en 2026', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Coefficient maximal de la réduction, entreprise de moins de 50 salariés', valeur: '0,3981', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Coefficient maximal de la réduction, entreprise de 50 salariés et plus', valeur: '0,4021', categorie: 'seuil', peutChanger: true },
+        { libelle: "Exemple de l'Urssaf : réduction mensuelle pour 2 000 € brut, entreprise de 70 salariés, juin 2026", valeur: '635,60 €', categorie: 'montant', peutChanger: true },
         { libelle: 'Particuliers employeurs', valeur: 'non concernés', categorie: 'seuil', peutChanger: false }
       ],
       phraseGenerale: "La RGDU est une réduction des cotisations sociales que paie l'employeur. Elle est la plus forte pour les salaires les plus bas et diminue à mesure que le salaire augmente. Pour la salariée ou le salarié, rien ne change sur la fiche de paie. Les seuils et les taux changent régulièrement : consultez la source officielle."
@@ -5272,15 +5286,15 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["location voiture électrique pas chère", "voiture électrique 200 euros par mois", "location sociale voiture électrique", "leasing social 2026"],
     corps: "Le leasing social est une aide de l'État pour louer une voiture électrique neuve avec un loyer mensuel plafonné à 200 € TTC, sur au moins 3 ans. Il s'adresse aux personnes majeures dont le revenu fiscal de référence par part est de 16 880 € au plus et qui font beaucoup de route pour leur travail : plus de 10 kilomètres entre le domicile et le lieu de travail avec leur véhicule personnel, ou plus de 8 000 kilomètres par an pour leur activité. On fait la demande auprès d'un professionnel de l'automobile, qui vérifie les conditions, avance l'aide et la déduit du premier loyer, qui est alors de 0 €. L'édition 2026 s'applique aux contrats signés à partir du 16 juillet 2026. On ne peut en bénéficier qu'une seule fois, et les conditions peuvent changer à chaque édition.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Location sociale de voitures électriques (Leasing social 2026) » (vérifiée le 31 juillet 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39280' },
       lignes: [
-        { libelle: 'Revenu fiscal de référence par part', valeur: '16 880 € au plus', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Distance domicile-travail (ou kilométrage professionnel)', valeur: 'plus de 10 km avec son véhicule personnel, ou plus de 8 000 km par an dans le cadre de son activité', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Loyer mensuel', valeur: '200 € TTC au plus, hors assurances obligatoires et options ; au moins un modèle proposé à 140 € ou moins (hors Outre-mer)', categorie: 'montant', peutChanger: true },
-        { libelle: 'Durée du contrat', valeur: "3 ans ou plus ; pour l'édition 2026, contrat signé à partir du 16 juillet 2026, jusqu'au 31 décembre 2031", categorie: 'duree', peutChanger: true },
-        { libelle: "Montant de l'aide", valeur: "29 % du coût d'achat hors options, plafonnée à 6 500 € (9 000 € si le véhicule est produit en Europe)", categorie: 'montant', peutChanger: true },
-        { libelle: 'Cumul', valeur: 'pas de cumul avec la prime « coup de pouce » pour les véhicules électriques', categorie: 'ref', peutChanger: true }
+        { libelle: 'Revenu fiscal de référence par part', valeur: '16 880 euros', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Loyer mensuel', valeur: '200 euros TTC', categorie: 'montant', peutChanger: true },
+        { libelle: 'Montant de l’aide, plafond', valeur: '6 500 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Début de l’édition 2026', valeur: '16 juillet 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Distance domicile-travail', valeur: 'plus de 10 kilomètres', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Kilométrage annuel', valeur: 'plus de 8 000 kilomètres', categorie: 'seuil', peutChanger: true }
       ],
       phraseGenerale: "Le leasing social est une aide de l'État pour louer une voiture électrique neuve avec un loyer mensuel réduit, pour des personnes à revenus modestes qui font beaucoup de route pour leur travail. La demande se fait auprès d'un professionnel de l'automobile. Le loyer, les conditions de revenu et de distance et les dates de chaque édition changent : consultez la source officielle."
     },
@@ -5582,11 +5596,12 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["déclarer un médecin traitant", "parcours de soins coordonnés", "hors parcours de soins", "choisir son médecin traitant"],
     corps: "Le médecin traitant est votre premier interlocuteur pour votre santé. On le déclare à sa caisse d'assurance maladie. Pour un enfant de moins de 16 ans, l'un des parents choisit le médecin traitant. Quand on consulte en dehors du parcours de soins, le remboursement est moins élevé. On est remboursé normalement, même sans passer par son médecin traitant, pour certaines consultations : le psychiatre (pour les moins de 26 ans), le gynécologue, l'ophtalmologue, le stomatologue (à condition d'avoir déclaré un médecin traitant), les chirurgiens-dentistes et les sages-femmes.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Médecin traitant et parcours de soins coordonnés » (vérifiée le 21 août 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F163' },
       lignes: [
-        { libelle: 'Enfant', valeur: 'moins de 16 ans : un des parents choisit le médecin traitant', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Psychiatre sans passer par le médecin traitant', valeur: 'pour les moins de 26 ans', categorie: 'seuil', peutChanger: true }
+        { libelle: 'Plafond annuel des franchises et participations depuis le 1er octobre 2026', valeur: '140 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Âge pour le psychiatre sans médecin traitant', valeur: 'moins de 26 ans', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Âge de l’enfant dont un parent choisit le médecin traitant', valeur: 'moins de 16 ans', categorie: 'seuil', peutChanger: true }
       ],
       phraseGenerale: "Le médecin traitant est votre premier interlocuteur pour votre santé. On le déclare à sa caisse d'assurance maladie. Pour un enfant, l'un des parents choisit le médecin traitant. Quand on consulte en dehors du parcours de soins, le remboursement est moins élevé, sauf pour certaines consultations, comme chez le gynécologue, l'ophtalmologue, le chirurgien-dentiste ou la sage-femme. Les règles peuvent évoluer : consultez la source officielle."
     },
@@ -5603,15 +5618,14 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["aide facture électricité", "aide facture gaz", "aide chauffage", "chèque énergie papier"],
     corps: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. Il faut que le revenu fiscal de référence du foyer soit inférieur à 11 000 € par unité de consommation, d'après l'avis d'imposition d'il y a deux ans. Depuis le 15 février 2025, il ne finance plus les travaux de rénovation énergétique. Les droits sont ouverts du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante. Un centre d'assistance gratuit répond aux questions. La page officielle qui décrit ces règles date d'octobre 2025 : à relire pour l'année en cours.",
     detailsAJour: {
-      verifieLe: '2026-12-13',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Chèque énergie » (vérifiée le 17 octobre 2025, page ancienne)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33667' },
       lignes: [
-        { libelle: 'Revenu fiscal de référence', valeur: "moins de 11 000 € par unité de consommation (avis d'imposition d'il y a deux ans)", categorie: 'seuil', peutChanger: true },
-        { libelle: 'Unités de consommation', valeur: '1 pour le premier déclarant, 0,5 pour le second, 0,3 pour chaque autre personne à charge', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Travaux de rénovation énergétique', valeur: 'plus financés depuis le 15 février 2025', categorie: 'date', peutChanger: false },
-        { libelle: 'Droits ouverts', valeur: "du 1er avril de l'année du chèque jusqu'au 30 avril de l'année suivante", categorie: 'date', peutChanger: true },
-        { libelle: 'Envoi des chèques 2027', valeur: 'à partir du 14 janvier 2027', categorie: 'date', peutChanger: true },
-        { libelle: 'Demande du chèque 2026', valeur: "jusqu'au 31 décembre 2026", categorie: 'date', peutChanger: true }
+        { libelle: 'Revenu fiscal de référence par unité de consommation', valeur: '11 000 euros', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Envoi des chèques 2027', valeur: '14 janvier 2027', categorie: 'date', peutChanger: true },
+        { libelle: 'Demande du chèque 2026 jusqu’au', valeur: '31 décembre 2026', categorie: 'date', peutChanger: true },
+        { libelle: 'Chèque énergie : plus de travaux financés depuis le', valeur: '15 février 2025', categorie: 'date', peutChanger: true },
+        { libelle: 'Fin des droits', valeur: '30 avril', categorie: 'date', peutChanger: true }
       ],
       phraseGenerale: "Le chèque énergie est une aide financière pour les personnes à revenus modestes. Il sert à régler une facture d'électricité ou de gaz, l'achat de combustibles de chauffage, ou les charges d'énergie incluses dans le loyer d'un logement social ou d'un logement-foyer. L'aide dépend des revenus du foyer, d'après l'avis d'imposition, et les plafonds, les dates et les usages permis changent régulièrement. Un centre d'assistance gratuit répond aux questions : consultez la source officielle pour les règles de l'année en cours."
     },
@@ -5655,13 +5669,13 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ["majoration vie autonome", "complément AAH", "aide AAH logement indépendant"],
     corps: "La majoration pour la vie autonome est un complément versé aux personnes qui touchent l'AAH à taux plein (ou en complément d'une retraite, d'une pension d'invalidité ou d'une rente d'accident du travail), ou l'allocation supplémentaire d'invalidité, et qui vivent dans un logement indépendant. Il faut notamment un taux d'incapacité permanente d'au moins 80 %, percevoir une aide personnelle au logement et ne pas avoir de revenu d'activité professionnelle. Son montant est de 104,77 € par mois. Elle est versée jusqu'au 60e jour d'hospitalisation, d'hébergement en établissement ou d'incarcération. Avec l'AAH, aucune démarche n'est à faire ; avec l'allocation supplémentaire d'invalidité, il faut la demander à la MDPH, qui répond dans un délai de 4 mois.",
     detailsAJour: {
-      verifieLe: '2026-11-27',
+      verifieLe: '2026-12-15',
       source: { nom: 'Service-public.gouv.fr, fiche « Majoration pour la vie autonome (MVA) » (vérifiée le 22 avril 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12903' },
       lignes: [
-        { libelle: "Taux d'incapacité permanente", valeur: 'au moins 80 %', categorie: 'seuil', peutChanger: true },
-        { libelle: 'Montant', valeur: '104,77 € par mois', categorie: 'montant', peutChanger: true },
-        { libelle: 'Maintien du versement', valeur: "jusqu'au 60e jour d'hospitalisation, d'hébergement ou d'incarcération", categorie: 'duree', peutChanger: true },
-        { libelle: "Réponse de la MDPH (allocation supplémentaire d'invalidité)", valeur: '4 mois ; sans réponse, rejet implicite', categorie: 'duree', peutChanger: true }
+        { libelle: 'Taux d’incapacité permanente', valeur: '80 %', categorie: 'seuil', peutChanger: true },
+        { libelle: 'Montant par mois', valeur: '104,77 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Réponse de la commission', valeur: '4 mois', categorie: 'duree', peutChanger: true },
+        { libelle: 'Versement maintenu jusqu’au', valeur: '60e jour', categorie: 'duree', peutChanger: true }
       ],
       phraseGenerale: "La majoration pour la vie autonome est un complément versé aux personnes qui touchent l'AAH à taux plein, ou l'allocation supplémentaire d'invalidité, et qui vivent dans un logement indépendant. Il faut notamment un taux d'incapacité permanente élevé, percevoir une aide personnelle au logement et ne pas avoir de revenu d'activité professionnelle. Avec l'AAH, aucune démarche n'est à faire ; avec l'allocation supplémentaire d'invalidité, il faut la demander à la MDPH. Le montant et les délais changent : consultez la source officielle."
     },

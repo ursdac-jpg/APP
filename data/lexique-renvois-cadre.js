@@ -20,12 +20,12 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-majoration-vie-autonome",
       "rayon": "handicap",
-      "titre": "La majoration pour la vie autonome : un complément de l'AAH pour vivre chez soi"
+      "titre": "La majoration pour la vie autonome : un complément de l’AAH pour vivre chez soi"
     },
     {
       "ficheId": "handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah",
       "rayon": "handicap",
-      "titre": "Qui peut recevoir l'allocation aux adultes handicapés (AAH) ?"
+      "titre": "Qui peut recevoir l’allocation aux adultes handicapés (AAH) ?"
     },
     {
       "ficheId": "handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026",
@@ -65,7 +65,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-sans-hebergement-urgence",
       "rayon": "logement",
-      "titre": "Sans hébergement, à la rue : à qui s'adresser"
+      "titre": "Sans hébergement, à la rue : à qui s’adresser"
     }
   ],
   "acre": [
@@ -93,7 +93,12 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-agefiph",
       "rayon": "handicap",
-      "titre": "L'AGEFIPH : les aides pour l'emploi quand on a une reconnaissance de travailleur handicapé"
+      "titre": "L’AGEFIPH : les aides pour l’emploi quand on a une reconnaissance de travailleur handicapé"
+    },
+    {
+      "ficheId": "handicap-embauche-aides-employeur",
+      "rayon": "handicap",
+      "titre": "Votre embauche peut aider votre employeur : obligation d'emploi et aides pour recruter une personne handicapée"
     },
     {
       "ficheId": "handicap-trouver-formation-accessible",
@@ -124,35 +129,35 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "budget-aide-alimentaire-et-aides-urgence",
       "rayon": "budget",
-      "titre": "Aide alimentaire et aides d'urgence : à qui s'adresser"
+      "titre": "Aide alimentaire et aides d’urgence : à qui s’adresser"
     }
   ],
   "aide-carburant-grands-rouleurs": [
     {
       "ficheId": "mobilite-aide-carburant-grands-rouleurs-2026",
       "rayon": "mobilite",
-      "titre": "L'aide carburant de l'État pour ceux qui font beaucoup de kilomètres pour travailler"
+      "titre": "L’aide carburant de l’État pour ceux qui font beaucoup de kilomètres pour travailler"
     }
   ],
   "aide-juridictionnelle": [
     {
       "ficheId": "juridique-aide-juridictionnelle",
       "rayon": "juridique",
-      "titre": "L'aide juridictionnelle : faire payer l'avocat et la procédure par l'État"
+      "titre": "L’aide juridictionnelle : faire payer l’avocat et la procédure par l’État"
     }
   ],
   "aide-permis-b-france-travail": [
     {
       "ficheId": "mobilite-aide-permis-france-travail-arretee",
       "rayon": "mobilite",
-      "titre": "Abandonné : Aide de France Travail au permis de conduire"
+      "titre": "Abandonné : Aide de France Travail au permis de conduire (supprimée)"
     }
   ],
   "aides-au-logement": [
     {
       "ficheId": "logement-aides-au-logement-caf",
       "rayon": "logement",
-      "titre": "Les aides au logement de la CAF (APL, ALF, ALS) : qui y a droit ?"
+      "titre": "Les aides au logement de la Caf (APL, ALF, ALS) : qui y a droit ?"
     }
   ],
   "aides-garde-enfants": [
@@ -213,7 +218,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-elever-seul-son-enfant",
       "rayon": "garde",
-      "titre": "Quand on élève seul son ou ses enfants : priorités d'accès et aides"
+      "titre": "Quand on élève seul son ou ses enfants : priorités d’accès et aides"
     },
     {
       "ficheId": "garde-pension-alimentaire-paiement-direct",
@@ -223,12 +228,12 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-pension-impayee-asf",
       "rayon": "parents-separes",
-      "titre": "Une pension alimentaire non versée : l'allocation de soutien familial (ASF)"
+      "titre": "Une pension alimentaire non versée : l’allocation de soutien familial (ASF)"
     },
     {
       "ficheId": "parents-separes-aripa-intermediation-pension",
       "rayon": "parents-separes",
-      "titre": "Pension alimentaire : l'Aripa collecte et verse à votre place (intermédiation financière)"
+      "titre": "Pension alimentaire : l’Aripa collecte et verse à votre place (intermédiation financière)"
     },
     {
       "ficheId": "parents-separes-fixer-la-pension-alimentaire",
@@ -240,7 +245,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "emploi-arret-maladie",
       "rayon": "emploi",
-      "titre": "L'arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise"
+      "titre": "L’arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise"
     }
   ],
   "asf": [
@@ -252,12 +257,12 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-pension-impayee-asf",
       "rayon": "parents-separes",
-      "titre": "Une pension alimentaire non versée : l'allocation de soutien familial (ASF)"
+      "titre": "Une pension alimentaire non versée : l’allocation de soutien familial (ASF)"
     },
     {
       "ficheId": "parents-separes-aripa-intermediation-pension",
       "rayon": "parents-separes",
-      "titre": "Pension alimentaire : l'Aripa collecte et verse à votre place (intermédiation financière)"
+      "titre": "Pension alimentaire : l’Aripa collecte et verse à votre place (intermédiation financière)"
     },
     {
       "ficheId": "parents-separes-fixer-la-pension-alimentaire",
@@ -389,7 +394,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-cap-emploi-emploi-accompagne",
       "rayon": "handicap",
-      "titre": "Cap emploi et l'emploi accompagné : être suivi vers l'emploi et dans l'emploi"
+      "titre": "Cap emploi et l’emploi accompagné : être suivi vers l’emploi et dans l’emploi"
     }
   ],
   "cape": [
@@ -493,10 +498,20 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-cheque-energie-et-factures-impayees",
       "rayon": "logement",
-      "titre": "Payer sa facture d'énergie : le chèque énergie, et que faire en cas d'impayé"
+      "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé"
     }
   ],
   "clause-sociale": [
+    {
+      "ficheId": "accompagnement-clause-sociale-dordogne",
+      "rayon": "accompagnement",
+      "titre": "Heures d'insertion des chantiers publics en Dordogne : où trouver le facilitateur"
+    },
+    {
+      "ficheId": "accompagnement-clause-sociale-haute-vienne",
+      "rayon": "accompagnement",
+      "titre": "Heures d'insertion des chantiers publics en Haute-Vienne : où trouver le facilitateur"
+    },
     {
       "ficheId": "accompagnement-clause-sociale-plie",
       "rayon": "accompagnement",
@@ -519,7 +534,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-complement-mode-de-garde-cmg",
       "rayon": "garde",
-      "titre": "Le complément de libre choix du mode de garde (CMG) : l'aide de la CAF pour payer la garde"
+      "titre": "Le complément de libre choix du mode de garde (CMG) : l’aide de la Caf pour payer la garde"
     },
     {
       "ficheId": "garde-conge-supplementaire-de-naissance",
@@ -541,7 +556,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-expulsion",
       "rayon": "logement",
-      "titre": "Menacé d'expulsion : les étapes de la procédure, ce qu'on peut faire"
+      "titre": "Menacé d’expulsion : les étapes de la procédure, ce qu’on peut faire"
     }
   ],
   "commissaire-de-justice": [
@@ -594,6 +609,11 @@ var LEXIQUE_RENVOIS_CADRE = {
     }
   ],
   "contrat-d-apprentissage": [
+    {
+      "ficheId": "emploi-alternance-aides-employeur",
+      "rayon": "emploi",
+      "titre": "Alternance : les aides que touche votre employeur quand il vous embauche"
+    },
     {
       "ficheId": "emploi-fonction-publique-apprentissage-age",
       "rayon": "fonction-publique",
@@ -695,7 +715,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-creche-insertion-avip",
       "rayon": "garde",
-      "titre": "Les crèches à vocation d'insertion professionnelle (AVIP) : une place liée à un accompagnement vers l'emploi"
+      "titre": "Les crèches à vocation d’insertion professionnelle (AVIP) : une place liée à un accompagnement vers l’emploi"
     }
   ],
   "credit-conso-nouvelles-regles-2026": [
@@ -856,14 +876,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-sans-hebergement-urgence",
       "rayon": "logement",
-      "titre": "Sans hébergement, à la rue : à qui s'adresser"
+      "titre": "Sans hébergement, à la rue : à qui s’adresser"
     }
   ],
   "droit-au-compte": [
     {
       "ficheId": "budget-droit-au-compte",
       "rayon": "budget",
-      "titre": "Une banque refuse de m'ouvrir un compte : le droit au compte"
+      "titre": "Une banque refuse de m’ouvrir un compte : le droit au compte"
     }
   ],
   "duerp": [
@@ -898,7 +918,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-cap-emploi-emploi-accompagne",
       "rayon": "handicap",
-      "titre": "Cap emploi et l'emploi accompagné : être suivi vers l'emploi et dans l'emploi"
+      "titre": "Cap emploi et l’emploi accompagné : être suivi vers l’emploi et dans l’emploi"
     }
   ],
   "emploi-franc": [
@@ -910,7 +930,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "emploi-qpv-frr",
       "rayon": "emploi",
-      "titre": "QPV et zones rurales fragiles (FRR) : des aides liées au territoire"
+      "titre": "Zones aidées (quartier prioritaire, zone rurale, bassin d'emploi, défense) : ce que cela change pour l'employeur qui vous embauche"
     }
   ],
   "entreprise-adaptee": [
@@ -945,7 +965,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "budget-aide-alimentaire-et-aides-urgence",
       "rayon": "budget",
-      "titre": "Aide alimentaire et aides d'urgence : à qui s'adresser"
+      "titre": "Aide alimentaire et aides d’urgence : à qui s’adresser"
     }
   ],
   "epide": [
@@ -977,6 +997,16 @@ var LEXIQUE_RENVOIS_CADRE = {
     }
   ],
   "facilitateur-clause-sociale": [
+    {
+      "ficheId": "accompagnement-clause-sociale-dordogne",
+      "rayon": "accompagnement",
+      "titre": "Heures d'insertion des chantiers publics en Dordogne : où trouver le facilitateur"
+    },
+    {
+      "ficheId": "accompagnement-clause-sociale-haute-vienne",
+      "rayon": "accompagnement",
+      "titre": "Heures d'insertion des chantiers publics en Haute-Vienne : où trouver le facilitateur"
+    },
     {
       "ficheId": "accompagnement-clause-sociale-plie",
       "rayon": "accompagnement",
@@ -1030,7 +1060,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-residences-sociales-fjt",
       "rayon": "logement",
-      "titre": "Se loger en résidence sociale, en foyer de jeunes travailleurs, ou par une association"
+      "titre": "Résidence sociale, foyer de jeunes travailleurs, pension de famille : se loger à petit loyer"
     }
   ],
   "francais-a-visee-professionnelle": [
@@ -1065,14 +1095,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "former-validation-des-acquis-vae",
       "rayon": "former",
-      "titre": "La validation des acquis de l'expérience (VAE) : faire reconnaître ce qu'on sait déjà faire"
+      "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce qu’on sait déjà faire"
     }
   ],
   "francetravail-missionlocale-capemploi": [
     {
       "ficheId": "accompagnement-a-qui-m-adresser",
       "rayon": "accompagnement",
-      "titre": "Qui accompagne vers l'emploi : le bon interlocuteur selon ma situation"
+      "titre": "Qui accompagne vers l’emploi : le bon interlocuteur selon ma situation"
     }
   ],
   "franchise-de-tva": [
@@ -1086,19 +1116,19 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "emploi-qpv-frr",
       "rayon": "emploi",
-      "titre": "QPV et zones rurales fragiles (FRR) : des aides liées au territoire"
+      "titre": "Zones aidées (quartier prioritaire, zone rurale, bassin d'emploi, défense) : ce que cela change pour l'employeur qui vous embauche"
     }
   ],
   "fsl": [
     {
       "ficheId": "logement-cheque-energie-et-factures-impayees",
       "rayon": "logement",
-      "titre": "Payer sa facture d'énergie : le chèque énergie, et que faire en cas d'impayé"
+      "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé"
     },
     {
       "ficheId": "logement-fonds-de-solidarite-logement",
       "rayon": "logement",
-      "titre": "Le fonds de solidarité pour le logement : aide à l'entrée et aux impayés"
+      "titre": "Le fonds de solidarité pour le logement : aide à l’entrée et aux impayés"
     }
   ],
   "garage-solidaire": [
@@ -1206,7 +1236,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-residences-sociales-fjt",
       "rayon": "logement",
-      "titre": "Se loger en résidence sociale, en foyer de jeunes travailleurs, ou par une association"
+      "titre": "Résidence sociale, foyer de jeunes travailleurs, pension de famille : se loger à petit loyer"
     }
   ],
   "juge-de-l-application-des-peines": [
@@ -1269,21 +1299,21 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-proprietaire-sans-moyens-travaux",
       "rayon": "logement",
-      "titre": "J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser"
+      "titre": "J’ai hérité d’un logement sans pouvoir l’entretenir : à qui m’adresser"
     }
   ],
   "maprimerenov": [
     {
       "ficheId": "logement-proprietaire-sans-moyens-travaux",
       "rayon": "logement",
-      "titre": "J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser"
+      "titre": "J’ai hérité d’un logement sans pouvoir l’entretenir : à qui m’adresser"
     }
   ],
   "mdph": [
     {
       "ficheId": "handicap-majoration-vie-autonome",
       "rayon": "handicap",
-      "titre": "La majoration pour la vie autonome : un complément de l'AAH pour vivre chez soi"
+      "titre": "La majoration pour la vie autonome : un complément de l’AAH pour vivre chez soi"
     },
     {
       "ficheId": "handicap-rqth-mdph",
@@ -1313,6 +1343,11 @@ var LEXIQUE_RENVOIS_CADRE = {
     }
   ],
   "metier-en-tension": [
+    {
+      "ficheId": "etranger-embauche-taxe-employeur",
+      "rayon": "etranger",
+      "titre": "Embauche d'une personne étrangère hors Union européenne : la taxe et les démarches de l'employeur, et comment préparer votre argumentaire"
+    },
     {
       "ficheId": "etranger-regularisation-par-le-travail",
       "rayon": "etranger",
@@ -1375,19 +1410,19 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-action-logement",
       "rayon": "logement",
-      "titre": "Entrer dans un logement : la garantie Visale et l'avance Loca-Pass"
+      "titre": "Entrer dans un logement : la garantie Visale et l’avance Loca-Pass"
     }
   ],
   "monoparentalite": [
     {
       "ficheId": "garde-elever-seul-son-enfant",
       "rayon": "garde",
-      "titre": "Quand on élève seul son ou ses enfants : priorités d'accès et aides"
+      "titre": "Quand on élève seul son ou ses enfants : priorités d’accès et aides"
     },
     {
       "ficheId": "garde-pension-impayee-asf",
       "rayon": "parents-separes",
-      "titre": "Une pension alimentaire non versée : l'allocation de soutien familial (ASF)"
+      "titre": "Une pension alimentaire non versée : l’allocation de soutien familial (ASF)"
     }
   ],
   "msa": [
@@ -1421,7 +1456,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-majoration-vie-autonome",
       "rayon": "handicap",
-      "titre": "La majoration pour la vie autonome : un complément de l'AAH pour vivre chez soi"
+      "titre": "La majoration pour la vie autonome : un complément de l’AAH pour vivre chez soi"
     }
   ],
   "naturalisation-par-decret": [
@@ -1435,14 +1470,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-demande-de-logement-social",
       "rayon": "logement",
-      "titre": "Demander un logement social : le numéro unique, les pièces, le renouvellement"
+      "titre": "Demander un logement social (HLM) : conditions, pièces, démarche"
     }
   ],
   "o2r": [
     {
       "ficheId": "accompagnement-o2r-remobilisation",
       "rayon": "accompagnement",
-      "titre": "L'offre de repérage et de remobilisation (O2R) : pour repartir quand on est très loin de l'emploi"
+      "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour ceux qu’on ne voit plus"
     }
   ],
   "obligation-de-formation": [
@@ -1468,6 +1503,16 @@ var LEXIQUE_RENVOIS_CADRE = {
   ],
   "oeth": [
     {
+      "ficheId": "handicap-aide-fiphfp",
+      "rayon": "handicap",
+      "titre": "Fonction publique et handicap : les aides du FIPHFP, pour vous et pour l'employeur qui vous embauche"
+    },
+    {
+      "ficheId": "handicap-embauche-aides-employeur",
+      "rayon": "handicap",
+      "titre": "Votre embauche peut aider votre employeur : obligation d'emploi et aides pour recruter une personne handicapée"
+    },
+    {
       "ficheId": "handicap-obligation-emploi-lourdeur",
       "rayon": "handicap",
       "titre": "L'obligation d'emploi et la reconnaissance de la lourdeur du handicap"
@@ -1492,6 +1537,16 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "Le contrat d'intégration républicaine et l'OFII : à quoi ça sert ?"
     },
     {
+      "ficheId": "etranger-ofii-aide-retour-volontaire-reinsertion",
+      "rayon": "etranger",
+      "titre": "Retourner dans son pays d'origine : l'aide au retour volontaire et l'aide à la réinsertion de l'Ofii"
+    },
+    {
+      "ficheId": "etranger-ofii-visite-medicale-et-rendez-vous-sante",
+      "rayon": "etranger",
+      "titre": "La visite médicale de l'Ofii : quand elle est obligatoire, et le rendez-vous santé qui ne l'est pas"
+    },
+    {
       "ficheId": "francais-cours-de-l-ofii-cir",
       "rayon": "francais",
       "titre": "Les cours de français de l'OFII, avec le contrat d'intégration républicaine"
@@ -1502,6 +1557,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "etranger-demandeur-asile-et-emploi",
       "rayon": "etranger",
       "titre": "Demandeur d'asile ou protection internationale : ce que je peux faire pour l'emploi"
+    }
+  ],
+  "opco": [
+    {
+      "ficheId": "emploi-alternance-aides-employeur",
+      "rayon": "emploi",
+      "titre": "Alternance : les aides que touche votre employeur quand il vous embauche"
     }
   ],
   "orientation": [
@@ -1520,7 +1582,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "parents-separes-aripa-intermediation-pension",
       "rayon": "parents-separes",
-      "titre": "Pension alimentaire : l'Aripa collecte et verse à votre place (intermédiation financière)"
+      "titre": "Pension alimentaire : l’Aripa collecte et verse à votre place (intermédiation financière)"
     }
   ],
   "pait": [
@@ -1539,7 +1601,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-complement-mode-de-garde-cmg",
       "rayon": "garde",
-      "titre": "Le complément de libre choix du mode de garde (CMG) : l'aide de la CAF pour payer la garde"
+      "titre": "Le complément de libre choix du mode de garde (CMG) : l’aide de la Caf pour payer la garde"
     },
     {
       "ficheId": "parents-separes-residence-alternee-et-cmg",
@@ -1565,14 +1627,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-residences-sociales-fjt",
       "rayon": "logement",
-      "titre": "Se loger en résidence sociale, en foyer de jeunes travailleurs, ou par une association"
+      "titre": "Résidence sociale, foyer de jeunes travailleurs, pension de famille : se loger à petit loyer"
     }
   ],
   "pension-invalidite": [
     {
       "ficheId": "handicap-pension-invalidite",
       "rayon": "handicap",
-      "titre": "La pension d'invalidité : qui la demande, comment, selon quels critères"
+      "titre": "La pension d’invalidité : qui la demande, comment, selon quels critères"
     }
   ],
   "periode-essai": [
@@ -1614,14 +1676,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-o2r-remobilisation",
       "rayon": "accompagnement",
-      "titre": "L'offre de repérage et de remobilisation (O2R) : pour repartir quand on est très loin de l'emploi"
+      "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour ceux qu’on ne voit plus"
     }
   ],
   "plafond-de-ressources": [
     {
       "ficheId": "logement-demande-de-logement-social",
       "rayon": "logement",
-      "titre": "Demander un logement social : le numéro unique, les pièces, le renouvellement"
+      "titre": "Demander un logement social (HLM) : conditions, pièces, démarche"
     }
   ],
   "plafond-securite-sociale": [
@@ -1724,7 +1786,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-proprietaire-sans-moyens-travaux",
       "rayon": "logement",
-      "titre": "J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser"
+      "titre": "J’ai hérité d’un logement sans pouvoir l’entretenir : à qui m’adresser"
     }
   ],
   "prevoyance-complementaire": [
@@ -1759,7 +1821,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-proche-aidant",
       "rayon": "handicap",
-      "titre": "Accompagner un proche en travaillant : le congé de proche aidant et l'AJPA"
+      "titre": "Accompagner un proche en travaillant : le congé de proche aidant et l’AJPA"
     }
   ],
   "profession-reglementee": [
@@ -1801,7 +1863,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "emploi-qpv-frr",
       "rayon": "emploi",
-      "titre": "QPV et zones rurales fragiles (FRR) : des aides liées au territoire"
+      "titre": "Zones aidées (quartier prioritaire, zone rurale, bassin d'emploi, défense) : ce que cela change pour l'employeur qui vous embauche"
     }
   ],
   "recepisse": [
@@ -1926,6 +1988,16 @@ var LEXIQUE_RENVOIS_CADRE = {
   ],
   "rqth": [
     {
+      "ficheId": "handicap-aide-fiphfp",
+      "rayon": "handicap",
+      "titre": "Fonction publique et handicap : les aides du FIPHFP, pour vous et pour l'employeur qui vous embauche"
+    },
+    {
+      "ficheId": "handicap-embauche-aides-employeur",
+      "rayon": "handicap",
+      "titre": "Votre embauche peut aider votre employeur : obligation d'emploi et aides pour recruter une personne handicapée"
+    },
+    {
       "ficheId": "handicap-recrutement-fonction-publique",
       "rayon": "fonction-publique",
       "titre": "Entrer dans la fonction publique avec un handicap : concours aménagé ou contrat"
@@ -1966,7 +2038,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "budget-aide-alimentaire-et-aides-urgence",
       "rayon": "budget",
-      "titre": "Aide alimentaire et aides d'urgence : à qui s'adresser"
+      "titre": "Aide alimentaire et aides d’urgence : à qui s’adresser"
     }
   ],
   "service-civique": [
@@ -1978,14 +2050,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "jeunes-service-civique",
       "rayon": "jeunes",
-      "titre": "Le service civique : s'engager sur une mission d'intérêt général"
+      "titre": "Le service civique : s’engager sur une mission d’intérêt général"
     }
   ],
   "services-bancaires-de-base": [
     {
       "ficheId": "budget-droit-au-compte",
       "rayon": "budget",
-      "titre": "Une banque refuse de m'ouvrir un compte : le droit au compte"
+      "titre": "Une banque refuse de m’ouvrir un compte : le droit au compte"
     }
   ],
   "siae": [
@@ -1999,7 +2071,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-sans-hebergement-urgence",
       "rayon": "logement",
-      "titre": "Sans hébergement, à la rue : à qui s'adresser"
+      "titre": "Sans hébergement, à la rue : à qui s’adresser"
     }
   ],
   "siren-ou-siret": [
@@ -2093,19 +2165,19 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-cheque-energie-et-factures-impayees",
       "rayon": "logement",
-      "titre": "Payer sa facture d'énergie : le chèque énergie, et que faire en cas d'impayé"
+      "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé"
     },
     {
       "ficheId": "logement-expulsion",
       "rayon": "logement",
-      "titre": "Menacé d'expulsion : les étapes de la procédure, ce qu'on peut faire"
+      "titre": "Menacé d’expulsion : les étapes de la procédure, ce qu’on peut faire"
     }
   ],
   "vae": [
     {
       "ficheId": "former-validation-des-acquis-vae",
       "rayon": "former",
-      "titre": "La validation des acquis de l'expérience (VAE) : faire reconnaître ce qu'on sait déjà faire"
+      "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce qu’on sait déjà faire"
     }
   ],
   "versement-liberatoire": [
@@ -2119,7 +2191,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-action-logement",
       "rayon": "logement",
-      "titre": "Entrer dans un logement : la garantie Visale et l'avance Loca-Pass"
+      "titre": "Entrer dans un logement : la garantie Visale et l’avance Loca-Pass"
     }
   ],
   "visite-d-information-et-de-prevention": [
@@ -2133,7 +2205,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "emploi-arret-maladie",
       "rayon": "emploi",
-      "titre": "L'arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise"
+      "titre": "L’arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise"
     },
     {
       "ficheId": "employeurs-suivi-medical",

@@ -51,7 +51,7 @@ Le dossier de la caisse, vos devis ou factures, vos justificatifs de ressources 
 
 La **CPAM** de votre domicile, ou la **MSA** pour le régime agricole.
 
-> **La phrase à dire :** « Je ne peux pas payer le reste de ces soins. Puis-je demander une aide financière à la caisse ? »
+> **Comment présenter votre demande :** À la CPAM de votre domicile, ou à la MSA, vous pouvez expliquer que vous ne pouvez pas payer le reste à charge de vos soins et demander si vous pouvez avoir une aide financière.
 
 [Lunettes, dents, audition : le 100 % Santé](fiche:sante/sante-aide-100-pour-cent-sante)
 

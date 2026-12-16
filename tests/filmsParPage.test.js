@@ -13,8 +13,7 @@ const bloc = app.slice(app.indexOf('var routes = {'), app.indexOf('function rout
 const routes = [...bloc.matchAll(/'([\w-]+)':\s*(?:typeof |page)/g)].map((m) => m[1]);
 
 // Pages qui n'ont volontairement aucun film : des pages de résultat ou de passage, jamais un module présenté.
-// « les-aides » (14/12/2026) : le film de cette page reste à faire ; retirer cette exception quand il existe.
-const SANS_FILM = ['candidater', 'fiche-metier', 'chercher-metier', 'changer-secteur', 'metiers-du-secteur', 'mon-plan', 'les-aides'];
+const SANS_FILM = ['candidater', 'fiche-metier', 'chercher-metier', 'changer-secteur', 'metiers-du-secteur', 'mon-plan'];
 
 test('la liste des routes est bien lue (garde-fou du test lui-même)', () => {
   assert.ok(routes.length > 60, 'trop peu de routes lues : ' + routes.length);

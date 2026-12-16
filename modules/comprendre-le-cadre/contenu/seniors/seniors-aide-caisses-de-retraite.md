@@ -49,6 +49,6 @@ Les retraités fragiles qui ont besoin d’un accompagnement. Les conditions cha
 
 Votre **caisse de retraite** (CARSAT, MSA), ou le **CCAS**.
 
-> **La phrase à dire :** « J’ai du mal à tenir mon logement. Quelles aides ma caisse de retraite propose-t-elle ? »
+> **Comment présenter votre demande :** À votre caisse de retraite (Carsat ou MSA) ou au CCAS, vous pouvez expliquer que vous avez du mal à tenir votre logement et demander quelles aides la caisse propose.
 
 [L’APA](fiche:seniors/seniors-aide-apa)

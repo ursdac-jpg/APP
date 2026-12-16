@@ -7,7 +7,7 @@ tags: [titre de séjour, autorisation de travail, droit au travail, étranger, r
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "autorisation de travail"
     definition: "Accord donné par l'administration pour qu'une personne étrangère occupe un emploi précis, chez un employeur précis. C'est l'employeur qui la demande."
@@ -44,6 +44,7 @@ revisions:
   - "2026-11 : 2026-11-08 : nouveautés du 30 octobre 2026 ajoutées d'après l'actualité Service-Public du 6 novembre 2026 (délai de décision de la préfecture, changement d'employeur, chômage avec une carte travailleur temporaire, carte bleue européenne) ; texte complet du décret n° 2026-1001 du 26 octobre 2026 (Journal officiel du 29 octobre 2026) et de l'actualité Service-Public relus par Claude sur les copies collées par Denis le 2026-11-08"
   - "2026-11 : 2026-11-09 : durée et conditions de la carte « talent carte bleue européenne » ajoutées d'après la page Service-Public F16922 (vérifiée le 1er juin 2026, signalée « en cours de mise à jour » après le décret du 26 octobre 2026), page ouverte et relue le 2026-11-09 ; le montant du seuil de rémunération n'est pas recopié, il change chaque année"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : décret du 26 octobre 2026, entrée en vigueur le 30 octobre et actualité du 6 novembre 2026 confirmés sur les pages Service-Public ; la date du Journal officiel (29 octobre 2026) avait été relue le 08/11/2026 sur le texte copié par Denis ; le décret n° 2026-308 est relu sur Légifrance (copie de Denis du 27/11/2026, Journal officiel du 25 avril 2026) : l'inscription à France Travail demande un document de séjour autorisant le travail salarié"
+  - "2026-12-15 : page Service Public F15898 relue dans le navigateur (vérifiée le 08/12/2026, plus signalée « en cours de mise à jour ») : carte « salarié » pour un CDI et « travailleur temporaire » pour un CDD, autorisation de travail, visa de long séjour valant titre de séjour pour une première admission : sans écart ; ajout des étapes de la démarche (demande d'autorisation par l'employeur avant l'arrivée, validation du visa dans les 3 mois avec une taxe de 300 €, demande de carte au plus tard 2 mois avant la fin du visa)."
 phrase_generale: "Le droit de travailler dépend du titre de séjour que l'on détient. Plusieurs règles ont changé récemment : les délais et les conditions se vérifient sur la fiche officielle et auprès de la préfecture."
 maj_resume: "2026-11-09 : Les nouveautés du décret du 26 octobre 2026 sont ajoutées : le délai de décision de la préfecture, le changement d’employeur et le chômage avec une carte de travailleur temporaire. La durée et les conditions de la carte « talent carte bleue européenne » sont aussi précisées."
 collecte: etranger.collecte.md
@@ -53,7 +54,7 @@ Le droit de travailler dépend du titre de séjour que vous détenez. Trois situ
 
 Certains titres ouvrent le droit de travailler sans aucune démarche supplémentaire, comme salarié ou à votre compte : la carte de résident, la carte « vie privée et familiale » (avec quelques exceptions, à lire sur votre titre), le « passeport talent », ainsi que le statut de réfugié et la protection subsidiaire. La mention « autorise son titulaire à travailler » figure alors sur le titre.
 
-D'autres titres demandent une autorisation de travail : c'est le cas des cartes « salarié » (pour un CDI) et « travailleur temporaire » (pour un CDD). Pour une première admission au séjour, il faut en plus un visa de long séjour valant titre de séjour. Renseignez-vous auprès de votre employeur et de la préfecture sur l'autorisation à obtenir.
+D'autres titres demandent une autorisation de travail : c'est le cas des cartes « salarié » (pour un CDI) et « travailleur temporaire » (pour un CDD). Pour une première admission au séjour, il faut en plus un visa de long séjour valant titre de séjour. Renseignez-vous auprès de votre employeur et de la préfecture sur l'autorisation à obtenir. Si vous êtes encore à l'étranger, c'est votre employeur qui fait la demande d'autorisation sur internet avant votre arrivée ; en cas d'accord, vous demandez le visa et vous pouvez commencer à travailler dès votre arrivée en France. Dans les 3 mois qui suivent votre arrivée, vous validez le visa sur internet et vous payez une taxe de 300 €. Vous déposez ensuite votre demande de carte à la préfecture de votre domicile, au plus tard 2 mois avant la fin de validité de votre visa.
 
 Un titre « étudiant » permet de travailler comme salarié sans autorisation, mais dans une limite d'heures fixée sur l'année. Au-delà de cette limite, l'employeur doit demander une autorisation.
 

@@ -51,7 +51,7 @@ Le département de la Haute-Vienne aide les jeunes à financer le code et le per
 
 Le **Département de la Haute-Vienne**, service jeunesse.
 
-> **La phrase à dire :** « Ai-je droit à l’aide au permis du département ou à celle de la Région ? »
+> **Comment présenter votre demande :** Au Département de la Haute-Vienne, au service jeunesse, vous pouvez demander si vous avez droit à l’aide au permis du département ou à celle de la Région.
 
 [Le permis B avec l’aide de la Région](fiche:mobilite/mobilite-aide-permis-region)
 

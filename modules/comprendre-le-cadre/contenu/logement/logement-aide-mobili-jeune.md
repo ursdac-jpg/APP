@@ -57,7 +57,7 @@ Au plus 1 100 € par année de formation, sur deux années de formation au maxi
 
 **Action Logement**, en ligne.
 
-> **La phrase à dire :** « Je suis en alternance et je paie un loyer. Ai-je droit à Mobili-Jeune ? »
+> **Comment présenter votre demande :** Auprès d’Action Logement, vous pouvez indiquer que vous êtes en alternance et que vous payez un loyer, puis demander si vous avez droit à Mobili-Jeune.
 
 [Les aides au logement](fiche:logement/logement-aides-au-logement-caf)
 

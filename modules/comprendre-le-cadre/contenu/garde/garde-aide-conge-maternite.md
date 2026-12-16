@@ -55,7 +55,7 @@ Un arrêt avant et après la naissance. Votre contrat est suspendu, et l’Assur
 
 Votre **CPAM** (ou la MSA) et votre employeur.
 
-> **La phrase à dire :** « J’attends un enfant. Quelles sont les dates de mon congé et à quelles indemnités ai-je droit ? »
+> **Comment présenter votre demande :** À votre CPAM (ou à la MSA) et à votre employeur, vous pouvez indiquer que vous attendez un enfant et demander quelles sont les dates de votre congé, et à quelles indemnités vous avez droit.
 
 [La prime à la naissance](fiche:budget/budget-aide-prime-de-naissance)
 

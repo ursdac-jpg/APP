@@ -50,6 +50,6 @@ Montants de la rentrée 2026, par enfant.
 
 La **Caf**, ou la **MSA**.
 
-> **La phrase à dire :** « Mon enfant fait sa rentrée. Est-ce que j’ai droit à l’allocation de rentrée ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez indiquer que votre enfant fait sa rentrée et demander si vous avez droit à l’allocation de rentrée scolaire.
 
 [Les allocations familiales](fiche:budget/budget-aide-allocations-familiales)

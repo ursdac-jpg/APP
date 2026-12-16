@@ -21,10 +21,12 @@ sources:
   - economie-clauses-sociales
   - ville-emploi-clause-sociale
   - economie-daj-loi-climat-commande-publique-2026
+  - ccag-travaux-article-20-publics
 ce_qui_change_souvent:
   - "Le seuil de marché à partir duquel la clause sociale est obligatoire (relevé par la loi Climat et résilience à compter d'août 2026)"
   - "Le montant des pénalités en cas de non-respect, fixé au cas par cas par les documents du marché"
 revisions:
+  - "2026-12-15 : les publics visés, dont les jeunes de moins de 26 ans, sont confirmés pour les marchés de travaux par l'article 20.1.1 du cahier des clauses administratives générales (lu le 15/12/2026) ; la liste est ouverte (« notamment ») et le pass de l'insertion par l'activité économique n'est pas exigé ; la mention « reste à confirmer » du 27/11/2026 est levée pour ces marchés"
   - "2026-11-04 : la page de l'association Ville et emploi confirme le rôle des facilitateurs de clauses sociales (maisons de l'emploi et PLIE) ; le caractère obligatoire de la clause à partir du 22 août 2026 n'y figure pas (paragraphe retiré, à confirmer sur une page officielle avant de le remettre) ; les publics cités, le suivi par réunions périodiques et la pénalité financière n'y figurent pas non plus (à confirmer)"
   - "2026-11-04 : la page de economie.gouv.fr (achat public durable) confirme l'obligation d'une condition d'exécution sociale pour les contrats au-dessus des seuils européens, en vigueur au plus tard en août 2026 (la date du 22 août 2026 n'y figure pas et n'est pas reprise)"
   - "2026-11-04 : l'article L. 2112-2 du Code de la commande publique (en vigueur depuis le 22 août 2026 dans cette version) dit que les conditions d'exécution « peuvent » prendre en compte le domaine social et l'emploi ; il ne confirme pas une obligation pour les marchés publics : le paragraphe est assoupli, l'obligation reste à confirmer sur le texte précis de la loi"
@@ -35,7 +37,7 @@ phrase_generale: "Quand une entreprise remporte un marché public qui comporte u
 collecte: employeurs.collecte.md
 ---
 
-Quand une entreprise remporte un marché public (un chantier, un contrat d'entretien, une prestation de services) qui comporte une clause sociale, elle s'engage contractuellement à réserver une partie des heures de travail générées par ce marché à des personnes éloignées de l'emploi : demandeurs d'emploi de longue durée, personnes en situation de handicap, jeunes de moins de 26 ans, bénéficiaires de minima sociaux, entre autres.
+Quand une entreprise remporte un marché public (un chantier, un contrat d'entretien, une prestation de services) qui comporte une clause sociale, elle s'engage contractuellement à réserver une partie des heures de travail générées par ce marché à des personnes éloignées de l'emploi : demandeurs d'emploi de longue durée, personnes en situation de handicap, jeunes de moins de 26 ans, bénéficiaires de minima sociaux, entre autres. Pour les marchés de travaux, la liste est celle de l'article 20.1.1 du cahier des clauses administratives générales, qui dit « notamment » : elle n'est pas fermée. Le pass de l'insertion par l'activité économique n'est pas exigé.
 
 C'est le maître d'ouvrage - la collectivité ou l'organisme qui commande le marché - qui fixe cette clause dans le contrat, souvent avec l'appui d'un facilitateur de la clause sociale, qui aide aussi l'entreprise à trouver les bonnes personnes et les bonnes structures d'insertion pour honorer son engagement.
 

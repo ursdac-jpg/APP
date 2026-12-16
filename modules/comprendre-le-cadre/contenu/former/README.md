@@ -33,7 +33,7 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
      404) : à réintégrer si une adresse vérifiable est retrouvée (matière dans
      `docs/NOTES_RESSOURCES_2026-09-08.md` § 4ter) ;
 
-## Les 12 fiches
+## Les 13 fiches
 
 | id | titre |
 |---|---|
@@ -50,6 +50,7 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
 | `former-metiers-et-intelligence-artificielle-vision-des-employeurs` | L'intelligence artificielle va-t-elle changer mon métier ? Ce que pensent les employeurs |
 | `former-passeport-de-prevention-formations-securite` | Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail |
 | `former-aide-fonds-social-formation` | Fonds social formation de la Région : suspendu pour le moment |
+| `former-aide-remuneration-stagiaire-formation-professionnelle` | Être rémunéré pendant une formation : le barème des stagiaires de la formation professionnelle |
 
 ## Reste à collecter (noté dans `former.collecte.md`)
 

@@ -52,6 +52,6 @@ Une aide peu connue : un professionnel vient à la maison, pour un temps, aider 
 
 Un **service d’aide à domicile** conventionné, votre **Caf**, ou votre **MSA**.
 
-> **La phrase à dire :** « En ce moment, je n’arrive plus à faire face à la maison. Puis-je avoir une aide à domicile pour la famille ? »
+> **Comment présenter votre demande :** Auprès d’un service d’aide à domicile, de la Caf ou de la MSA, vous pouvez expliquer que vous n’arrivez plus à faire face à la maison en ce moment et demander s’il est possible d’avoir une aide à domicile pour votre famille.
 
 [Le centre communal d’action sociale](fiche:budget/budget-aide-ccas)

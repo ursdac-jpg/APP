@@ -57,7 +57,7 @@ Le formulaire de demande auprès de la MDPH, avec les justificatifs qu’il dema
 
 La **MDPH** de votre département.
 
-> **La phrase à dire :** « Mon enfant a un handicap. Comment demander l’AEEH et ses compléments ? »
+> **Comment présenter votre demande :** À la MDPH de votre département, vous pouvez expliquer que votre enfant a un handicap et demander comment obtenir l’AEEH et ses compléments.
 
 ## Avec quoi ça se cumule
 

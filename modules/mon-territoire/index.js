@@ -370,6 +370,57 @@ function monTerritoireStructuresDuType(type, rappel) {
   }, function () { rappel(null); });
 }
 
+// Les structures du département de la personne pour un ou plusieurs rayons (page « Les aides » : la personne reste sur sa page, on lui apporte la liste de « Qui fait quoi »).
+// rappel(null) si le répertoire est illisible ; rappel({ sansDepartement: true }) si le département n'est pas choisi ou pas ouvert ; sinon rappel({ dans, notes, cartes: [html], total }).
+function monTerritoireStructuresDesRayons(rayons, rappel) {
+  if (!_mtDep()) { rappel({ sansDepartement: true }); return; }
+  _mtCharger(function () {
+    var commune = mtCommuneInfoMemorisee();
+    var vus = {};
+    var lieux = [];
+    rayons.forEach(function (r) {
+      mtLieuxDuRayon(_mtLieux(), r).forEach(function (l) {
+        if (l.portee === _mtDepInfo().code && !vus[l.id]) { vus[l.id] = true; lieux.push(l); }
+      });
+    });
+    var structures = mtOrdonnerParCommune(lieux.map(function (l) { return mtLieuEnStructure(l, _mtAujourdhui(), commune); }));
+    var notes = mtNotesSelonCommune(structures).map(function (n) { return '<div class="comprendre-le-cadre-encart mb-2"><i class="bi bi-info-circle"></i> ' + _mtEsc(n) + '</div>'; }).join('');
+    rappel({
+      dans: mtMajuscule(_mtDepInfo().dans), notes: notes, total: structures.length,
+      cartes: structures.map(function (st) { return _mtCarteLieu(lieux.filter(function (l) { return l.id === st.id; })[0]); })
+    });
+  }, function () { rappel(null); });
+}
+
+// Les guichets d'une aide (bloc « Où faire la demande » des fiches d'aide) : pour chaque guichet { libelle, type, motif }, les structures de « Qui fait quoi » du DÉPARTEMENT de la personne.
+// Jamais plus de 2 cartes par guichet ; quand il y en a beaucoup (CCAS : une par commune) et que la commune de la personne n'est pas connue, on dit combien il y en a au lieu d'en montrer au hasard.
+// rappel({ sansDepartement: true }) sans département ; rappel(null) si le répertoire est illisible ; sinon rappel({ html, total }).
+function monTerritoireStructuresDesGuichets(guichets, rappel) {
+  if (!_mtDep()) { rappel({ sansDepartement: true }); return; }
+  _mtCharger(function () {
+    var commune = mtCommuneInfoMemorisee();
+    var dep = _mtDepInfo();
+    var total = 0;
+    var blocs = guichets.map(function (g) {
+      var re = g.motif ? new RegExp(g.motif, 'i') : null;
+      var lieux = _mtLieux().filter(function (l) { return (g.type === '*' || l.type === g.type) && l.portee === dep.code && (!re || re.test(l.nom)); });
+      // `etendu` : à défaut de structure dans le département, celle de la région (par exemple une coopérative d'activité ou l'Adie, qui couvrent toute la Nouvelle-Aquitaine).
+      if (!lieux.length && g.etendu) { lieux = _mtLieux().filter(function (l) { return (g.type === '*' || l.type === g.type) && l.portee === 'region' && (!re || re.test(l.nom)); }); }
+      if (!lieux.length) { return ''; }
+      var structures = mtOrdonnerParCommune(lieux.map(function (l) { return mtLieuEnStructure(l, _mtAujourdhui(), commune); }));
+      var connue = structures.some(function (st) { return st.couvre === true; });
+      var beaucoup = structures.length > 6 && !connue;
+      var montrees = beaucoup ? [] : structures.slice(0, 2);
+      total += structures.length;
+      var reste = structures.length - montrees.length;
+      return '<div class="mt-3"><p class="fw-semibold mb-1">' + _mtEsc(mtMajuscule(g.libelle)) + '</p>' +
+        montrees.map(function (st) { return _mtCarteLieu(lieux.filter(function (l) { return l.id === st.id; })[0]); }).join('') +
+        (reste > 0 ? '<p class="small text-muted mb-0">' + (beaucoup ? 'Il y en a ' + reste + ' ' + _mtEsc(dep.dans) + ' : indiquez votre commune dans « Qui fait quoi » pour voir celle qui vous est la plus proche.' : 'Et ' + reste + ' autre' + (reste > 1 ? 's' : '') + ' ' + _mtEsc(dep.dans) + ', dans « Qui fait quoi ».') + '</p>' : '') + '</div>';
+    }).join('');
+    rappel({ html: blocs ? '<p class="small mb-0"><strong>' + _mtEsc(mtMajuscule(dep.dans)) + '</strong></p>' + blocs : '', total: total });
+  }, function () { rappel(null); });
+}
+
 // Point d'entrée depuis « Comprendre le cadre » (écran « Près de chez moi » d'un rayon) : ouvre la liste du même rayon, avec le bouton « Revenir à Comprendre le cadre »
 // (definirRetourModuleExterne) qui ramène à l'écran quitté. Même patron que Lexique <-> Comprendre le cadre.
 function monTerritoireOuvrirDepuisCadre(rayon) {

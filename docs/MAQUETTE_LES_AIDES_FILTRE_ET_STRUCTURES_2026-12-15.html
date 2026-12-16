@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : Les aides, filtre « Mon profil » et structures liées</title>
+<style>
+:root{--bg:#eef1f6;--bg-card:#fff;--bg-subtle:#f8fafc;--border:#e2e8f0;--border-strong:#c9d2de;--text-strong:#0b1a33;--text-muted:#4a5b6e;--accent:#0d6efd;--accent-texte:#0a58ca;--accent-bg-subtle:#eef4ff;--success:#146c43;--success-bg-subtle:#e8f5ee;--warning:#8a5a00;--warning-bg-subtle:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1218;--bg-card:#1b212c;--bg-subtle:#222834;--border:#313a4a;--border-strong:#46516a;--text-strong:#e8edf5;--text-muted:#a8b3c4;--accent:#4d94ff;--accent-texte:#8bb8ff;--accent-bg-subtle:#16233a;--success:#5fd39a;--success-bg-subtle:#12281e;--warning:#f0c060;--warning-bg-subtle:#2b2412}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-strong);font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.45;padding:1rem 16px 4rem}
+.page{max-width:960px;margin:0 auto}
+h1{font-size:1.35rem;margin:.2rem 0}
+h2{font-size:1.05rem;margin:1.6rem 0 .4rem}
+.intro{color:var(--text-muted);margin:.2rem 0 1rem}
+.note{background:var(--accent-bg-subtle);border-left:3px solid var(--accent);border-radius:8px;padding:.6rem .8rem;margin:1rem 0}
+.reco{background:var(--success-bg-subtle);border-left:3px solid var(--success);border-radius:8px;padding:.6rem .8rem;margin:1rem 0}
+.alerte{background:var(--warning-bg-subtle);border-left:3px solid var(--warning);border-radius:8px;padding:.6rem .8rem;margin:1rem 0}
+.ecran{background:var(--bg-card);border:2px solid var(--border-strong);border-radius:16px;padding:1.1rem 1.2rem;margin:.6rem 0 1.2rem}
+.etiquette{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-texte);margin-bottom:.4rem}
+.centre{text-align:center}
+.jetons{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.jeton{border:1.5px solid var(--accent);background:var(--bg-card);color:var(--accent-texte);border-radius:999px;padding:.32rem .8rem;font-size:.9rem;cursor:pointer;font-family:inherit}
+.jeton.on{background:var(--accent);color:#fff;font-weight:700}
+.jeton.on::before{content:"✓ "}
+.groupe{border-top:1px solid var(--border);padding:.7rem 0}
+.groupe:first-of-type{border-top:0}
+.groupe b{display:block;margin-bottom:.4rem;text-align:center}
+.btn{border:1.5px solid var(--accent);background:var(--bg-card);color:var(--accent-texte);border-radius:8px;padding:.4rem .8rem;font-weight:700;cursor:pointer;font-size:.9rem;font-family:inherit}
+.btn.plein{background:var(--accent);color:#fff}
+.btn.petit{font-size:.82rem;padding:.25rem .6rem}
+.carte{border:1.5px solid var(--border-strong);border-radius:12px;padding:.7rem .9rem;margin:.55rem 0;background:var(--bg-card)}
+.carte h3{margin:0 0 .15rem;font-size:1rem}
+.carte .quoi{color:var(--text-muted);font-size:.9rem;margin:0}
+.pourquoi{font-size:.84rem;color:var(--success);font-weight:700;margin:.35rem 0 0}
+.pourquoi.neutre{color:var(--text-muted);font-weight:400}
+.ou{border-top:1px dashed var(--border-strong);margin-top:.6rem;padding-top:.6rem}
+.ou h4{margin:.2rem 0;font-size:.92rem}
+.struct{border-left:3px solid var(--accent);background:var(--bg-subtle);border-radius:8px;padding:.45rem .7rem;margin:.4rem 0;font-size:.9rem}
+.struct b{display:block}
+.struct small{color:var(--text-muted)}
+.compteur{color:var(--text-muted);font-size:.88rem;margin:.5rem 0 .2rem;text-align:center}
+.barre{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.vide{color:var(--text-muted);text-align:center;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--bg-card)}
+th,td{border:1px solid var(--border);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--bg-subtle)}
+.q{background:var(--bg-card);border:1.5px solid var(--border-strong);border-radius:12px;padding:.7rem .9rem;margin:.7rem 0}
+.q b{display:block;margin-bottom:.2rem}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Maquette : Les aides, filtre « Mon profil » et structures liées aux aides</h1>
+<p class="intro">Maquette cliquable, 15/12/2026. Rien n'est codé dans l'application. Les structures et les téléphones montrés sont les vrais de Qui fait quoi (Caf, France Travail, Assurance maladie, impôts, MDPH). Les aides sont un échantillon de 10 sur 166.</p>
+
+<div class="note"><b>Ce que vous pouvez essayer.</b> 1) Cochez des cases dans « Mon profil » : la liste se réduit. 2) Changez de département. 3) Cliquez « Où faire la demande » sur une aide : le site officiel (page directe) et les structures près de chez vous s'affichent, sans quitter la page.</div>
+
+<h2>Écran 1 : le filtre « Mon profil » et la liste</h2>
+<div class="ecran" id="ecran">
+  <span class="etiquette">Page Les aides</span>
+  <div class="centre"><b>Aides locales :</b> <span class="jetons" style="display:inline-flex" id="dep"></span></div>
+  <div class="groupe" style="margin-top:.6rem"><b>Mon profil <span style="font-weight:400;color:var(--text-muted)">(cochez ce qui vous correspond, plusieurs choix possibles)</span></b></div>
+  <div id="groupes"></div>
+  <div class="barre"><button class="btn" id="raz">Tout décocher</button></div>
+  <div class="compteur" id="compteur"></div>
+  <div id="liste"></div>
+</div>
+
+<h2>Comment le filtre décide (règle simple)</h2>
+<div class="reco">
+<b>Une aide reste visible sauf si elle contredit une case cochée.</b>
+<ul style="margin:.3rem 0 0 1.1rem;padding:0">
+<li>Aucune case cochée : toutes les aides.</li>
+<li>Dans un même groupe, plusieurs cases s'additionnent (« salarié » ou « demandeur d'emploi » : les aides de l'un ou de l'autre).</li>
+<li>Entre deux groupes, les conditions se cumulent (« locataire » et « enfant de moins de 3 ans » : seules restent les aides compatibles avec les deux).</li>
+<li>Une aide qui ne dépend d'aucun critère (par exemple « Trouver un conseil juridique gratuit ») reste toujours visible : une case cochée ne donne donc jamais zéro aide.</li>
+<li>La page dit « peuvent vous concerner », jamais « vous avez droit » : le seuil exact de revenus reste dans la fiche, la page ne calcule rien.</li>
+</ul>
+</div>
+
+<h2>Écran 2 : « Où faire la demande » sous chaque aide (cliquez sur le bouton ci-dessus)</h2>
+<div class="note">Le bloc contient deux parties, et il y en a toujours au moins une : <b>le site officiel</b>, ouvert sur la bonne page (pas l'accueil du site), et <b>les structures près de chez vous</b>, prises dans Qui fait quoi pour le département choisi. Si une aide n'a pas de guichet local, il n'y a que le site. S'il n'y a pas de démarche en ligne, il n'y a que les structures. Jamais de bloc vide.</div>
+
+<h2>Ce qui sera vérifié automatiquement (test)</h2>
+<table>
+<tr><th>Contrôle</th><th>Pourquoi</th></tr>
+<tr><td>Chaque case du filtre donne au moins une aide, dans chaque département.</td><td>Jamais de « aucune aide » après un choix.</td></tr>
+<tr><td>Chaque aide a au moins un site officiel ou un type de structure locale.</td><td>Jamais de bloc « Où faire la demande » vide.</td></tr>
+<tr><td>Chaque type de structure cité par une aide existe dans Qui fait quoi pour les deux départements.</td><td>Une aide ne promet pas une structure que nous n'avons pas.</td></tr>
+<tr><td>Chaque critère de chaque fiche est couvert par une case du filtre.</td><td>Aucune condition d'une fiche n'est oubliée.</td></tr>
+</table>
+
+<h2>Questions pour vous</h2>
+<div class="q"><b>1. Ces 6 groupes de cases vous conviennent-ils ?</b> Je suis, mon foyer, ma santé, mon logement, mon âge, mon budget. Manque-t-il un groupe, ou faut-il en retirer un ?</div>
+<div class="q"><b>2. Où placer le filtre ?</b> Recommandé : un bloc « Mon profil » replié par défaut sous la recherche, que la personne déplie si elle veut affiner. Alternative : toujours déplié (plus visible, mais la page devient longue).</div>
+<div class="q"><b>3. Garder aussi les 10 situations (argent, emploi, logement...) ?</b> Recommandé : oui, comme entrée rapide ; « Mon profil » affine ensuite. Alternative : remplacer les 10 situations par « Mon profil ».</div>
+<div class="q"><b>4. Le panneau « Trouver une structure près de chez moi » ?</b> Recommandé : le garder pour chercher une structure sans passer par une aide ; le bloc « Où faire la demande » sous chaque aide fait le lien direct avec une aide précise.</div>
+</div>
+
+<script>
+var DEPS={'87':'Haute-Vienne','24':'Dordogne'};
+var dep='87';
+var coches={};
+var GROUPES=[
+ {id:'je',titre:'Je suis',v:[['sal','salarié·e'],['dem','demandeur d’emploi'],['rsa','au RSA'],['arret','en arrêt maladie'],['indep','indépendant·e ou micro-entrepreneur'],['agri','agriculteur·trice (MSA)'],['etu','étudiant·e ou en alternance'],['retr','retraité·e']]},
+ {id:'foyer',titre:'Mon foyer',v:[['e3','enfant de moins de 3 ans'],['enf','enfant(s)'],['seul','parent seul'],['aidant','j’aide un proche'],['deces','décès d’un proche']]},
+ {id:'sante',titre:'Ma santé',v:[['hand','handicap ou maladie reconnue'],['soins','soins trop chers']]},
+ {id:'loge',titre:'Mon logement',v:[['loc','locataire'],['cherche','je cherche un logement'],['sdf','sans domicile stable'],['expul','menacé d’expulsion']]},
+ {id:'age',titre:'Mon âge',v:[['m26','moins de 26 ans'],['m30','moins de 30 ans'],['p55','55 ans et plus']]},
+ {id:'budget',titre:'Mon budget',v:[['modeste','revenus modestes'],['dettes','dettes ou impayés']]}
+];
+/* criteres : par groupe, liste de cases compatibles. Groupe absent = aucune condition. */
+var AIDES=[
+ {t:'Les aides au logement de la Caf (APL, ALF, ALS)',q:'Utile si vous louez votre logement et que vos revenus sont modestes ou moyens.',c:{loge:['loc'],budget:['modeste']},st:'caf',web:['caf.fr, page « Aide au logement »','https://www.caf.fr']},
+ {t:'L’allocation de base de la Paje',q:'Utile si vous avez un enfant de moins de 3 ans et des revenus modestes ou moyens.',c:{foyer:['e3']},st:'caf',web:['caf.fr, page « Paje »','https://www.caf.fr']},
+ {t:'La prime d’activité',q:'Utile si vous travaillez avec de petits revenus.',c:{je:['sal','indep','agri','etu']},st:'caf',web:['caf.fr, page « Prime d’activité »','https://www.caf.fr']},
+ {t:'Le RSA : conditions et démarches',q:'Utile si vous n’avez pas ou presque pas de ressources et que vous avez plus de 25 ans.',c:{je:['dem','rsa'],budget:['modeste']},st:'caf',web:['caf.fr, page « RSA »','https://www.caf.fr']},
+ {t:'La garantie Visale : un garant gratuit',q:'Utile si vous cherchez un logement à louer et que vous n’avez pas de garant.',c:{loge:['cherche'],age:['m30']},st:null,web:['Action Logement, page « Visale »','https://www.visale.fr']},
+ {t:'Les aides de France Travail pour se déplacer',q:'Utile si vous cherchez du travail et que les trajets coûtent trop cher.',c:{je:['dem','rsa']},st:'ft',web:['francetravail.fr, page « Aides à la mobilité »','https://www.francetravail.fr']},
+ {t:'Lunettes, dents, audition : le 100 % Santé',q:'Utile si vous renoncez à des lunettes, des dents ou un appareil auditif à cause du prix.',c:{sante:['soins']},st:'cpam',web:['ameli.fr, page « 100 % Santé »','https://www.ameli.fr']},
+ {t:'RQTH, AAH, carte « invalidité » : le sens de chaque sigle',q:'Utile si vous avez une reconnaissance liée à votre santé ou à un handicap.',c:{sante:['hand']},st:'mdph',web:['Service-Public.fr, page « Handicap »','https://www.service-public.fr']},
+ {t:'Difficulté pour payer ses impôts : délai ou échelonnement',q:'Utile si vous ne pouvez pas régler un impôt à la date prévue.',c:{budget:['dettes']},st:'sip',web:['impots.gouv.fr, page « Difficultés de paiement »','https://www.impots.gouv.fr']},
+ {t:'Trouver un conseil juridique gratuit',q:'Utile si vous avez une question de droit et que vous ne savez pas à qui vous adresser.',c:{},st:null,web:['Service-Public.fr, page « Accès au droit »','https://www.service-public.fr']}
+];
+var TYPES={
+ caf:{nom:'Caf',s:{'87':[['Caf de la Haute-Vienne, siège de Limoges','25 rue Firmin-Delage, 87046 Limoges Cedex 1','32 30'],['Accueil de Bellac','1 rue Thiers, 87300 Bellac','32 30'],['Accueil de Saint-Junien','2 place Auguste-Roche, 87200 Saint-Junien','32 30']],'24':[['Caf de la Dordogne, siège de Périgueux','50 rue Claude-Bernard, 24000 Périgueux','32 30'],['Accueil de Bergerac','24 boulevard Victor-Hugo, 24100 Bergerac','32 30']]},tot:{'87':6,'24':2}},
+ ft:{nom:'France Travail',s:{'87':[['Agence Limoges Jourdan','13 cours Jourdan, 87000 Limoges','39 49'],['Agence Limoges Leclerc','135 avenue du Général Leclerc, Limoges','39 49'],['Agence Limoges Ventadour','18 rue Paul-Claudel, 87000 Limoges','39 49']],'24':[['Agence de Périgueux','134 avenue Maréchal Juin, 24000 Périgueux','39 49'],['Agence de Bergerac','2 rue Rudolf Noureev, 24100 Bergerac','39 49'],['Agence de Sarlat-la-Canéda','77 route du Pont de Campagnac, 24200 Sarlat','39 49']]},tot:{'87':6,'24':6}},
+ cpam:{nom:'Assurance maladie',s:{'87':[['Accueil de Bellac','1 rue Thiers, 87300 Bellac','36 46'],['Accueil d’Ambazac','2 place de la Gare, 87240 Ambazac','36 46'],['Accueil de Châlus','28 avenue François-Mitterrand, 87230 Châlus','36 46']],'24':[['Siège de Périgueux','50 rue Claude-Bernard, 24000 Périgueux','36 46'],['Accueil de Bergerac','2 boulevard du 8-Mai-1945, 24100 Bergerac','36 46'],['Accueil de Sarlat-la-Canéda','12 avenue du Colonel-Kauffmann, 24200 Sarlat','36 46']]},tot:{'87':6,'24':5}},
+ mdph:{nom:'Maison départementale des personnes handicapées',s:{'87':[['MDPH de la Haute-Vienne','8 place des Carmes, 87000 Limoges','05 55 14 14 50']],'24':[['MDPH de la Dordogne','Cité administrative Bugeaud, bâtiment E, 24000 Périgueux','05 53 02 03 55']]},tot:{'87':1,'24':1}},
+ sip:{nom:'Service des impôts des particuliers',s:{'87':[['SIP de Limoges','30 rue Cruveilhier, 87000 Limoges','0809 40 14 01'],['SIP de Saint-Junien','28 rue Junien-Rigaud, 87200 Saint-Junien','0809 40 14 01']],'24':[['SIP de Périgueux','15 rue du 26e Régiment-d’Infanterie, 24000 Périgueux','0809 40 14 01'],['SIP de Bergerac','6 bis rue du Docteur-Simounet, 24100 Bergerac','0809 40 14 01'],['SIP de Sarlat-la-Canéda','26 avenue de Selves, 24200 Sarlat','0809 40 14 01']]},tot:{'87':2,'24':4}}
+};
+var ouvert={};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function etiquettes(){var m={};GROUPES.forEach(function(g){g.v.forEach(function(x){m[x[0]]=x[1];});});return m;}
+var ETI=etiquettes();
+function visible(a){
+ var raisons=[];
+ for(var i=0;i<GROUPES.length;i++){
+  var g=GROUPES[i]; var choisis=g.v.filter(function(x){return coches[x[0]];}).map(function(x){return x[0];});
+  if(!choisis.length) continue;
+  var cond=a.c[g.id];
+  if(!cond) continue;
+  var commun=choisis.filter(function(x){return cond.indexOf(x)!==-1;});
+  if(!commun.length) return null;
+  raisons=raisons.concat(commun);
+ }
+ return raisons;
+}
+function dessiner(){
+ document.getElementById('dep').innerHTML=Object.keys(DEPS).map(function(k){return '<button class="jeton'+(k===dep?' on':'')+'" data-dep="'+k+'">'+DEPS[k]+'</button>';}).join('');
+ document.getElementById('groupes').innerHTML=GROUPES.map(function(g){return '<div class="groupe"><b>'+g.titre+'</b><div class="jetons">'+g.v.map(function(x){return '<button class="jeton'+(coches[x[0]]?' on':'')+'" data-c="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div></div>';}).join('');
+ var nbCoches=Object.keys(coches).filter(function(k){return coches[k];}).length;
+ var res=[];
+ AIDES.forEach(function(a,i){var r=visible(a);if(r)res.push({a:a,i:i,r:r});});
+ document.getElementById('compteur').textContent=nbCoches?('Ces '+res.length+' aides (sur 10 dans cette maquette) peuvent vous concerner.'):'Toutes les aides sont affichées (10 dans cette maquette, 166 dans l’application).';
+ document.getElementById('liste').innerHTML=res.map(function(o){
+  var a=o.a;
+  var pourquoi=o.r.length?'<p class="pourquoi">Pourquoi : vous avez coché '+o.r.map(function(k){return '« '+esc(ETI[k])+' »';}).join(', ')+'</p>':'<p class="pourquoi neutre">'+(Object.keys(a.c).length?'Rien dans votre profil n’exclut cette aide : lisez la fiche pour les conditions.':'Cette aide ne dépend d’aucune situation précise.')+'</p>';
+  var bloc='';
+  if(ouvert[o.i]){
+   var t=a.st?TYPES[a.st]:null;
+   var liste=t?t.s[dep]:[];
+   bloc='<div class="ou"><h4>Où faire la demande</h4>'+
+    '<p style="margin:.2rem 0"><button class="btn plein petit">↗ Ouvrir le site officiel</button> <small style="color:var(--text-muted)">'+esc(a.web[0])+'. Vous quittez l’application.</small></p>'+
+    (t?('<h4>Près de chez vous : '+esc(t.nom)+', '+DEPS[dep]+'</h4>'+liste.map(function(s){return '<div class="struct"><b>'+esc(s[0])+'</b>'+esc(s[1])+'<br><small>Téléphone : '+esc(s[2])+' · coordonnées vérifiées le 15 décembre 2026</small></div>';}).join('')+(t.tot[dep]>liste.length?'<p style="margin:.3rem 0"><button class="btn petit">Voir les '+t.tot[dep]+' structures</button></p>':'')):'<p class="vide" style="text-align:left;margin:.3rem 0">Cette démarche se fait en ligne ou par courrier : pas de guichet à indiquer. Pour être aidé, la page « Trouver une structure près de chez moi » reste disponible.</p>')+
+    '</div>';
+  }
+  return '<div class="carte"><h3>'+esc(a.t)+'</h3><p class="quoi">'+esc(a.q)+'</p>'+pourquoi+'<p style="margin:.5rem 0 0"><button class="btn petit" data-ou="'+o.i+'">'+(ouvert[o.i]?'Replier':'Où faire la demande')+'</button></p>'+bloc+'</div>';
+ }).join('')||'<p class="vide">Aucune aide.</p>';
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.dep){dep=b.dataset.dep;dessiner();}
+ else if(b.dataset.c){coches[b.dataset.c]=!coches[b.dataset.c];dessiner();}
+ else if(b.dataset.ou!==undefined){ouvert[b.dataset.ou]=!ouvert[b.dataset.ou];dessiner();}
+ else if(b.id==='raz'){coches={};dessiner();}
+});
+dessiner();
+</script>
+</body>
+</html>

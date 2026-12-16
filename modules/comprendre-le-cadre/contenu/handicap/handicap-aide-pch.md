@@ -58,7 +58,7 @@ Le formulaire de demande auprès de la MDPH, avec les justificatifs qu’il dema
 
 La **MDPH** de votre département (en Haute-Vienne ou en Dordogne).
 
-> **La phrase à dire :** « Mon handicap me demande des dépenses. Comment demander la prestation de compensation ? »
+> **Comment présenter votre demande :** À la MDPH de votre département, vous pouvez expliquer que votre handicap vous demande des dépenses et demander comment obtenir la prestation de compensation.
 
 ## Avec quoi ça se cumule
 

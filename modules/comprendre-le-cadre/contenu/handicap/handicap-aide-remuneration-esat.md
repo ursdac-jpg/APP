@@ -62,7 +62,7 @@ En ESAT, vous n’avez pas un salaire ordinaire mais une rémunération garantie
 
 La **maison départementale des personnes handicapées** de votre département, ou **Cap emploi**.
 
-> **La phrase à dire :** « Je travaille en ESAT. Comment est calculée ma rémunération, et ai-je droit à l’allocation aux adultes handicapés en plus ? »
+> **Comment présenter votre demande :** À la MDPH de votre département ou à Cap emploi, vous pouvez expliquer que vous travaillez en ESAT et demander comment votre rémunération est calculée, et si vous avez droit à l’allocation aux adultes handicapés en plus.
 
 ## Avec quoi ça se cumule
 

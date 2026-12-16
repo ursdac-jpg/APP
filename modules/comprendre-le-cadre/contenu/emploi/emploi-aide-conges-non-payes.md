@@ -57,6 +57,6 @@ Vous venez de reprendre un emploi, et l’entreprise ferme : sans assez de cong�
 
 **France Travail**, au **39 49**.
 
-> **La phrase à dire :** « Mon entreprise ferme et je n’ai pas assez de congés. Puis-je avoir l’aide pour congés non payés ? »
+> **Comment présenter votre demande :** À France Travail, vous pouvez expliquer que votre entreprise ferme et que vous n’avez pas assez de congés, et demander si vous avez droit à l’aide pour congés non payés.
 
 [L’allocation chômage](fiche:budget/budget-aide-allocation-chomage)

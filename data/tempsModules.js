@@ -47,6 +47,7 @@ var TEMPS_MODULES = {
   cadre:       { n: 1 },
   chiffres:    { n: 1 },
   quifaitquoi: { n: 1 },
+  aides:       { n: 1 },
   pistes:      { n: 2 },
   ucpm:        { n: 2 },
   metiers:     { n: 3, chemins: { metier: 1, actions: 2, q: 3, recrute: 1 } }
@@ -74,6 +75,7 @@ var AUTONOMIE_MODULES = {
   cadre:       { n: 1 },
   chiffres:    { n: 1 },
   quifaitquoi: { n: 1 },
+  aides:       { n: 2 },
   pistes:      { n: 2 },
   ucpm:        { n: 2 },
   metiers:     { n: 2, chemins: { metier: 2, actions: 2, q: 1, recrute: 1 } }

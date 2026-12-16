@@ -45,6 +45,78 @@
         }
       ]
     },
+    "aides": {
+      "essentiel": "Des aides qui existent, chacune avec ses conditions, classées par thèmes, à trouver avec la recherche ou le filtre, avec des adresses et des structures pour se renseigner.",
+      "duree": 106.1,
+      "points": [
+        {
+          "t": 0.4,
+          "cle": "Des aides qui existent",
+          "ligne": "Des aides qui existent, chacune avec ses conditions.",
+          "synthese": "Les aides rassemble des aides qui existent, chacune avec ses conditions."
+        },
+        {
+          "t": 4.7,
+          "cle": "Deux repères",
+          "ligne": "Rapide, avec quelques choix à faire.",
+          "synthese": "C’est rapide, avec quelques choix à faire."
+        },
+        {
+          "t": 9.2,
+          "cle": "Mon département",
+          "ligne": "Vous commencez par votre département.",
+          "synthese": "Vous commencez par votre département."
+        },
+        {
+          "t": 18.6,
+          "cle": "La barre de recherche",
+          "ligne": "La recherche donne accès à toutes les aides.",
+          "synthese": "La barre de recherche donne accès à toutes les aides."
+        },
+        {
+          "t": 25.8,
+          "cle": "Les thèmes",
+          "ligne": "Des aides classées par thèmes.",
+          "synthese": "Elles sont aussi classées par thèmes."
+        },
+        {
+          "t": 30.6,
+          "cle": "Le filtre",
+          "ligne": "Le filtre : votre situation, puis votre besoin.",
+          "synthese": "Un filtre aide à les repérer : votre situation, puis votre besoin."
+        },
+        {
+          "t": 39.7,
+          "cle": "Pour affiner",
+          "ligne": "Le nombre d’aides change selon vos choix.",
+          "synthese": "Quelques questions permettent d’affiner. Le nombre d’aides change selon vos choix."
+        },
+        {
+          "t": 50.9,
+          "cle": "Le détail d’une aide",
+          "ligne": "D’abord les questions courantes et le fonctionnement.",
+          "synthese": "Une aide ouverte répond d’abord aux questions courantes et explique comment cela fonctionne."
+        },
+        {
+          "t": 66.4,
+          "cle": "Les informations utiles",
+          "ligne": "Plus bas : les informations utiles et les structures répertoriées.",
+          "synthese": "Plus bas, les informations utiles, comme des adresses et des numéros de téléphone, avec les structures que nous avons répertoriées. Il en existe sans doute d’autres."
+        },
+        {
+          "t": 76.2,
+          "cle": "Décrire ma situation",
+          "ligne": "Un message préparé pour un assistant en ligne.",
+          "synthese": "Vous ne trouvez pas votre cas ? Décrire ma situation prépare un message pour un assistant en ligne, en dehors de l’application."
+        },
+        {
+          "t": 95.2,
+          "cle": "Estimer mes droits",
+          "ligne": "Pour estimer vos droits : le site officiel.",
+          "synthese": "Et pour estimer vos droits, un bouton mène au site officiel."
+        }
+      ]
+    },
     "ats": {
       "essentiel": "Un module qui compare le vocabulaire de votre CV avec celui d’une offre ou d’un métier, pour mieux faire ressortir votre parcours : des mots, jamais une note.",
       "duree": 65.4,

@@ -55,7 +55,7 @@ Vos revenus, vos charges (loyer par exemple) et les preuves de ce qui a changé.
 
 Le **service des impôts** indiqué sur votre avis, ou votre espace sur **impots.gouv.fr**.
 
-> **La phrase à dire :** « Je ne peux pas payer cet impôt. Pouvez-vous m’aider à demander un délai ou une remise ? »
+> **Comment présenter votre demande :** Au service des impôts indiqué sur votre avis, vous pouvez expliquer que vous ne pouvez pas payer cet impôt et demander un délai ou une remise.
 
 [Le point conseil budget](fiche:budget/budget-point-conseil-budget)
 

@@ -47,7 +47,7 @@ La somme va d’abord aux personnes qui étaient à sa charge, puis au conjoint,
 
 La **CPAM** de la personne décédée, ou la **MSA** pour le régime agricole.
 
-> **La phrase à dire :** « Un proche qui travaillait est décédé. Comment demander le capital décès ? »
+> **Comment présenter votre demande :** À la CPAM de la personne décédée, ou à la MSA, vous pouvez expliquer qu’un proche qui travaillait est décédé et demander comment faire la demande de capital décès.
 
 [La pension de réversion](fiche:seniors/seniors-aide-pension-de-reversion)
 

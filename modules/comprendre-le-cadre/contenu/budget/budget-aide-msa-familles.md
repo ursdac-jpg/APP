@@ -63,6 +63,6 @@ En plus des allocations, la MSA propose des aides que beaucoup de personnes ne c
 
 Votre **MSA**, service d’action sanitaire et sociale.
 
-> **La phrase à dire :** « Quelles aides d’action sociale la MSA peut-elle proposer dans ma situation ? »
+> **Comment présenter votre demande :** À votre MSA, au service d’action sanitaire et sociale, vous pouvez décrire votre situation et demander quelles aides d’action sociale peuvent vous concerner.
 
 [Vacances des enfants et de la famille](fiche:budget/budget-aide-vacances-enfants)

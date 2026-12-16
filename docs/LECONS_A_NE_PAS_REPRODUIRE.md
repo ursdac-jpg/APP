@@ -2207,3 +2207,19 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
 ### 9.295 Date de retour écrite, mais aucun rappel (15/12/2026)
 
 **Symptôme** : 3 dates « Revoir le » sur 7 sans tâche dans l’outil. **Cause** : la date et le rappel étaient deux gestes séparés, le second oublié. **Règle** : `node scripts/rappelsDiscussion.js` doit répondre « Chaque date de retour a son rappel ».
+- **15/12/2026 : Légifrance déclaré « bloqué » à tort.** Symptôme : j'ai écrit que Légifrance renvoyait une vérification Cloudflare et demandé à Denis de l'ouvrir lui-même. Cause : je n'avais essayé que le navigateur de l'application. Règle : monter l'échelle (ChatGPT sans compte, puis Chrome, puis Edge) avant de dire qu'une page est bloquée ; dans Chrome, la vérification s'est passée d'elle-même, sans rien cliquer. Voir consigne 952.
+
+- **16/12/2026 : « le module n'est pas ouvert au public » alors qu'il était en ligne.**
+  - **Symptôme** : la liste d'ouverture et mes réponses annonçaient « Les aides » comme jamais publié ; une première version était sur le site public depuis le 15/12.
+  - **Cause** : reprise d'une note de passation, sans comparer avec `origin/main`.
+  - **Règle** : avant de dire ce qui est ou n'est pas en ligne, faire `git fetch` puis comparer avec `origin/main` (et, au besoin, avec le fichier servi par le site).
+
+- **16/12/2026 : film « Les aides » trop long et redondant.**
+  - **Symptôme** : la voix énumérait les thèmes visibles, relisait les phrases de l'écran, disait « fiche » et affirmait de façon tranchée.
+  - **Cause** : scénario écrit comme une description complète de la page.
+  - **Règle** : un film présente la page en peu de mots, avec des phrases peu tranchées, sans redire ce qui est écrit ni employer les mots internes (« fiche »).
+
+- **16/12/2026 : « Les aides » en ligne avant d'être fini.**
+  - **Symptôme** : un nouveau module visible du public sans sa vidéo, sa présentation ni les dernières améliorations.
+  - **Cause** : construit sans interrupteur de fermeture, puis emporté par un envoi.
+  - **Règle** : tout nouveau module naît derrière `XXX_OUVERT = false` ; la mise en ligne n'est proposée qu'après la vidéo validée et la tâche close (consigne 972).

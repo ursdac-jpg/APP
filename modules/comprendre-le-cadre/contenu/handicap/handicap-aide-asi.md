@@ -57,7 +57,7 @@ Le formulaire de demande d’ASI, avec les justificatifs qu’il demande.
 
 Votre **CPAM**, ou la **MSA** si vous dépendez du régime agricole.
 
-> **La phrase à dire :** « J’ai une petite pension d’invalidité. Est-ce que j’ai droit à l’allocation supplémentaire ? »
+> **Comment présenter votre demande :** À votre CPAM, ou à la MSA, vous pouvez indiquer que vous touchez une petite pension d’invalidité et demander si vous avez droit à l’allocation supplémentaire.
 
 ## Avec quoi ça se cumule
 

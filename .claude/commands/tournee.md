@@ -38,9 +38,21 @@ Denis demande que tu fasses toute la veille à sa place, le plus loin possible e
 - **Les chiffres gardent leur histoire** : un trimestre nouveau est un **fichier nouveau** (`AAAA-MM.md`), l'ancien n'est pas écrasé ; la série d'un indicateur s'allonge, elle ne se raccourcit pas.
 - Le point `G.partout` se note en dernier, après cette recherche.
 
-## Aller chercher l'information jusqu'au bout (consigne 863)
+## Quand une information reste incomplète ou ambiguë : l'échelle de vérification (consigne 952, 15/12/2026, impératif)
 
-Denis autorise l'usage de son Chrome (outils `mcp__claude-in-chrome__*`) pour les pages que la lecture automatique ou le navigateur de l'application n'obtiennent pas. Ordre : lecture directe, navigateur de l'application, puis **Chrome** ; un point ne se note `bloque` qu'après les trois. Refuser les cookies non indispensables, fermer les onglets ouverts par la tournée. **Jamais** remplir ni contourner un contrôle « prouvez que vous êtes humain », jamais de compte, de connexion ni de donnée personnelle : dans ce cas, donner à Denis le lien exact.
+Denis impose cet ordre. On ne s'arrête pas à « page bloquée » ou « source ancienne » : on monte l'échelle jusqu'au bout.
+
+1. **La page officielle**, lue directement ou dans le navigateur de l'application.
+2. **ChatGPT sans compte** (`chatgpt.com`, navigateur de l'application, cookies non indispensables refusés), pour recouper : une question générique, jamais de nom ni de donnée personnelle.
+3. **Si cela n'apporte rien ou reste ambigu : Chrome** (outils `mcp__claude-in-chrome__*`). **Si Chrome est fermé, l'ouvrir soi-même** (Denis l'autorise) au lieu de lui demander de le faire. Si l'extension ne répond pas, la rouvrir ou la reconnecter (icône Claude, même compte). Exemple vécu le 15/12/2026 : la vérification de Légifrance, que le navigateur de l'application ne passait pas, s'est faite toute seule dans le Chrome de Denis, sans rien cliquer.
+4. **Si Chrome est inutilisable : Microsoft Edge**, ouvert par Claude (Denis l'autorise : l'autre compte l'a déjà fait sur ce poste). Edge se pilote avec les mêmes outils `mcp__claude-in-chrome__*` **à condition que l'extension Claude y soit installée et connectée** : `list_connected_browsers` doit alors le montrer, et `select_browser` ou `switch_browser` le choisit. Constaté le 15/12/2026 : Edge tourne sur le poste mais l'extension n'y est pas connectée, seul un Chrome apparaît. Sans l'extension dans Edge, repli : lecture par captures d'écran (outil « computer-use », navigateur en lecture seule, sans clic), une page à la fois.
+5. **Seulement après tout cela**, le point est noté `bloque` avec le lien exact et ce qu'il faut y relever.
+
+Interdits permanents : jamais cliquer, remplir ni contourner un contrôle « prouvez que vous êtes humain » (si la page passe d'elle-même, on lit ; sinon on s'arrête et on donne le lien à Denis) ; jamais de compte, de connexion ni de donnée personnelle ; fermer les onglets ouverts par la tournée.
+
+Un chiffre que cette échelle ne confirme pas n'est jamais écrit : la fiche dit ce qu'on n'a pas pu confirmer et à qui poser la question.
+
+Cette échelle prolonge la consigne 863 (usage du Chrome de Denis) : un point ne se note `bloque` qu'après les cinq marches.
 
 La tournée ne réduit jamais le contenu : elle garde la même exigence qu'au 13/12/2026 (chaque page source rouverte, montants et dates comparés, chiffres reportés partout) et propose des ajouts utiles.
 
@@ -108,7 +120,7 @@ La tournée est longue et tient d'ordinaire en plusieurs séances. Elle reprend 
 - **Une chose n'est contrôlée qu'une fois.** Avant de contrôler : `node scripts/tournee.js deja "<mot>"`. Après : `node scripts/tournee.js controle <passage> "<quoi>" "<résultat>" <page>`.
 - **Reprise** : `node scripts/tournee.js etat` dit où reprendre. Après un résumé de conversation, recommence par là.
 - **Rien n'est publié par toi** : ni fiche, ni mot, ni structure, ni mise en ligne. Tout part en propositions (étapes 4 à 6 de `.claude/commands/veille.md`, qui font foi pour les formats, les doublons et les informations écartées).
-- **Recoupement** : page officielle lue, puis ChatGPT sans compte dans le navigateur de l'application (cookies non indispensables refusés, jamais de nom ni de donnée personnelle). Désaccord non tranché : une question pour Perplexity. Page fermée aux robots : jamais de contournement, `ouvrir` pour Denis.
+- **Recoupement** : page officielle lue, puis ChatGPT sans compte dans le navigateur de l'application (cookies non indispensables refusés, jamais de nom ni de donnée personnelle). Désaccord non tranché : une question pour Perplexity. Page fermée aux robots : jamais de contournement ; monter d'abord l'échelle ci-dessus (Chrome, Edge), puis seulement `ouvrir` pour Denis.
 - **Jamais de chiffre de mémoire.** Une valeur sans page lue n'est pas déposée.
 - Les non-négociables de `CLAUDE.md` s'appliquent (français, dates en français à l'écran, jamais de tiret long, jamais le mot « IA » dans l'application). Commits avec chemins explicites, jamais `git add -A`, jamais `git stash`, aucun `push`.
 - Ne modifie et n'efface jamais un fichier en cours de modification par une autre séance (`git status` avant d'écrire).

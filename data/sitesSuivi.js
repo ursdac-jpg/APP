@@ -1,5 +1,5 @@
 // Où suivre ce qui se discute (consigne 853, 13/12/2026) : la liste montrée sous « En discussion » (page « Nouveautés », « Droits et règles »)
-// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : le 14/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
+// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14 et 16/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
 var SITES_DE_SUIVI = [
   { groupe: 'Les textes officiels', aide: 'Pour savoir où en est un texte : c’est là que la décision se prend.', sites: [
     { nom: 'Assemblée nationale', url: 'https://www.assemblee-nationale.fr/dyn/17/dossiers', quoi: 'Les dossiers des lois en cours.' },
@@ -27,6 +27,7 @@ var SITES_DE_SUIVI = [
   ] },
   { groupe: 'Des sites privés, utiles pour être prévenu', aide: 'Ils vont vite, et certains ont de la publicité : vérifiez avec un texte officiel.', sites: [
     { nom: 'MoneyVox', url: 'https://www.moneyvox.fr/', quoi: 'L’argent au quotidien.' },
+    { nom: 'BFM : économie', url: 'https://www.bfmtv.com/economie/', quoi: 'L’actualité de l’argent, des entreprises et du logement.' },
     { nom: 'Tout sur mes finances', url: 'https://www.toutsurmesfinances.com/', quoi: 'Aides, impôts, épargne.' },
     { nom: 'NosParlementaires : le budget', url: 'https://nosparlementaires.fr/budget-2027', quoi: 'Suivi indépendant du budget, mesure par mesure.' }
   ] },
@@ -45,6 +46,7 @@ var SITES_DE_SUIVI = [
   { groupe: 'Des journaux indépendants', aide: 'Certains défendent des idées, et certains articles sont réservés aux abonnés : comparez, et vérifiez avec un texte officiel.', sites: [
     { nom: 'Alternatives Économiques', url: 'https://www.alternatives-economiques.fr/', quoi: 'L’économie et le social.' },
     { nom: 'Basta!', url: 'https://basta.media/', quoi: 'Enquêtes sur le travail et la société.' },
+    { nom: 'Projet Arcadie', url: 'https://projetarcadie.com/', quoi: 'Le travail du Parlement suivi de près, par une journaliste.' },
     { nom: 'Les Surligneurs', url: 'https://lessurligneurs.eu/', quoi: 'Vérifie si les annonces sont conformes au droit.' },
     { nom: 'Rue89 Bordeaux', url: 'https://rue89bordeaux.com/', quoi: 'L’actualité en Nouvelle-Aquitaine.' }
   ] },
@@ -69,7 +71,7 @@ var SITES_DE_SUIVI = [
     { nom: 'Gisti', url: 'https://www.gisti.org/', quoi: 'Les droits des personnes étrangères.' }
   ] },
   { groupe: 'Pour les professionnels de l’accompagnement', sites: [
-    { nom: 'Localtis', url: 'https://www.banquedesterritoires.fr/localtis', quoi: 'Ce qui change pour les territoires.' },
+    { nom: 'Localtis (Banque des Territoires)', url: 'https://www.banquedesterritoires.fr/edition-localtis', quoi: 'Ce qui change pour les territoires.' },
     { nom: 'ASH', url: 'https://www.ash.tm.fr/', quoi: 'L’actualité du travail social.' },
     { nom: 'Le Media Social', url: 'https://www.lemediasocial.fr/', quoi: 'Le secteur social et médico-social.' },
     { nom: 'Uniopss', url: 'https://www.uniopss.asso.fr/actualites', quoi: 'Les associations de solidarité.' },

@@ -55,7 +55,7 @@ Elle existe en trois mentions, selon votre situation.
 
 La **MDPH** de la Dordogne ou de la Haute-Vienne, ou le service APA du département.
 
-> **La phrase à dire :** « Marcher et rester debout me sont difficiles. Comment demander la carte mobilité inclusion ? »
+> **Comment présenter votre demande :** À la MDPH de votre département, vous pouvez expliquer que marcher ou rester debout vous est difficile et demander comment obtenir la carte mobilité inclusion.
 
 [La reconnaissance de travailleur handicapé](fiche:handicap/handicap-rqth-mdph)
 

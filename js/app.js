@@ -4039,6 +4039,8 @@ var routes = {
   'comprendre-le-cadre': pageComprendreLeCadre,
   // Page « Les aides » (bouton de la tuile « Se tenir informé ») : les fiches d’aide de « Comprendre le cadre » réunies, avec recherche et situations.
   'les-aides': typeof pageLesAides === 'function' ? pageLesAides : function () { naviguerVers('cv'); },
+  // Présentation de « Les aides » (data/metiers.js) : « Je commence » ouvre la page ci-dessus.
+  'les-aides-intro': pageIntroLesAides,
   // Module "Comprendre les chiffres" (2e sous-carte de "Se tenir informe",
   // decision Denis 2026-09-06). 'comprendre-les-chiffres-intro' = presentation
   // (data/metiers.js), 'comprendre-les-chiffres' = le module lui-meme
@@ -4395,7 +4397,7 @@ var MESSAGE_RAPPEL_SAUVEGARDE = 'Ce travail n\u2019est gard\u00e9 que dans cette
 function _modulesOntUnTravail() {
   try {
     var etats = collecterEtatsModulesPourSauvegarde();
-    return Object.keys(etats).some(function (k) { return k !== 'territoire' && etats[k] !== null && etats[k] !== undefined; });
+    return Object.keys(etats).some(function (k) { return k !== 'territoire' && k !== 'lesAides' && etats[k] !== null && etats[k] !== undefined; });
   } catch (e) { return false; }
 }
 
@@ -36104,6 +36106,9 @@ function chargerFragmentGardeFouReponse() {
   return _promesseGardeFouReponse;
 }
 
+// Les notes de version écrites en tête des fichiers de prompts (« ### VERSION ... ») servent au suivi : elles ne partent jamais chez l'assistant de la personne.
+function sansNotesDeVersion(texte) { return String(texte || '').replace(/^#{2,4} *VERSION \d.*(\r?\n|$)/gm, ''); }
+
 function chargerPromptsExternes() {
   if (typeof fetch !== 'function') { return; } // navigateur trop ancien : reste sur le texte par defaut
   chargerFragmentVoixHumaine();
@@ -36114,7 +36119,7 @@ function chargerPromptsExternes() {
         return reponse.text();
       })
       .then(function (texte) {
-        var t = texte.trim();
+        var t = sansNotesDeVersion(texte).trim();
         if (!t) { return; }
         var aVoix = t.indexOf('{{VOIX_HUMAINE}}') !== -1, aGarde = t.indexOf('{{GARDE_FOU_REPONSE}}') !== -1;
         if (!aVoix && !aGarde) { promptsExternesCharges[type] = t; return; }
@@ -42599,6 +42604,7 @@ function recommencer() {
   if (typeof fermerDecouverteCompetences === 'function') { fermerDecouverteCompetences(); }
   // Documents deposes gardes en memoire seulement (avant de vider `dossier`).
   if (typeof oublierDocumentsEnMemoire === 'function') { oublierDocumentsEnMemoire(); }
+  if (typeof lesAidesReinitialiser === 'function') { lesAidesReinitialiser(); }   // les choix du filtre de « Les aides » ne survivent pas à un nouveau départ
   // TACHE (retour utilisateur : navigation libre entre CV/Lettre/Entretien) :
   // un vrai "recommencer" efface aussi les 3 tiroirs de progression, pas
   // seulement le dossier -- sinon un document deja avance dans la session
@@ -42919,6 +42925,8 @@ function collecterEtatsModulesPourSauvegarde() {
     candidatureExpress: typeof cmaExporterEtatPourSauvegarde === 'function' ? cmaExporterEtatPourSauvegarde() : null,
     // « Le refaire moi-même » : le classement pas encore rangé dans le CV (13/12/2026).
     cvSansAssistant: typeof csaExporterEtatPourSauvegarde === 'function' ? csaExporterEtatPourSauvegarde() : null,
+    // « Les aides » : les choix faits dans le filtre (situations, besoins, réponses, âge). Un réglage de lecture, pas un travail (voir _modulesOntUnTravail).
+    lesAides: typeof lesAidesExporterEtatPourSauvegarde === 'function' ? lesAidesExporterEtatPourSauvegarde() : null,
     // Departement et commune choisis (Qui fait quoi, Comprendre le cadre, Comprendre les chiffres) : un reglage, pas un travail (voir _modulesOntUnTravail).
     territoire: _territoireExporterPourSauvegarde()
   };
@@ -42965,6 +42973,7 @@ function restaurerEtatsModules(modulesEtat) {
   if (typeof buiaRestaurerEtatDepuisSauvegarde === 'function') { buiaRestaurerEtatDepuisSauvegarde(modulesEtat.bienUtiliserIa || null); }
   if (typeof cmaRestaurerEtatDepuisSauvegarde === 'function') { cmaRestaurerEtatDepuisSauvegarde(modulesEtat.candidatureExpress || null); }
   if (typeof csaRestaurerEtatDepuisSauvegarde === 'function') { csaRestaurerEtatDepuisSauvegarde(modulesEtat.cvSansAssistant || null); }
+  if (typeof lesAidesRestaurerEtatDepuisSauvegarde === 'function') { lesAidesRestaurerEtatDepuisSauvegarde(modulesEtat.lesAides || null); }
   _territoireRestaurerDepuisSauvegarde(modulesEtat.territoire);
 }
 
@@ -44394,12 +44403,32 @@ var AIDE_PAGES = {
       texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ. Vos saisies ne sont pas perdues.' }
   ],
   'les-aides': [
+    { selecteur: '#btnLesAidesRevoirIntro', icone: '<i class="bi bi-life-preserver"></i>', titre: 'Revoir la présentation',
+      texte: 'Ce bouton rouvre la présentation de cette partie : à quoi elle sert, comment elle marche et ce qu’elle ne fait pas. Vos choix sont gardés, vous revenez à la même place.' },
+    { selecteur: '#lesAidesDepartement', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Mon département',
+      texte: 'Choisissez la Dordogne ou la Haute-Vienne : la page s’adapte à votre département.' },
     { selecteur: '#lesAidesRecherche', icone: '<i class="bi bi-search"></i>', titre: 'Chercher avec vos mots',
       texte: 'Écrivez ce qui vous préoccupe : « loyer », « essence », « fin de chômage ». La liste se met à jour pendant que vous tapez.' },
-    { selecteur: '#lesAidesSituations', icone: '<i class="bi bi-signpost-split"></i>', titre: 'Votre situation',
-      texte: 'Touchez une situation pour voir les aides qui s’y rapportent. Touchez-la à nouveau pour l’enlever.' },
-    { selecteur: '#lesAidesDepartement', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Aides locales',
-      texte: 'Choisissez la Dordogne ou la Haute-Vienne pour ne voir que les aides locales de ce département. Les aides nationales restent affichées.' },
+    { selecteur: '#lesAidesEntonnoir', icone: '<i class="bi bi-signpost-split"></i>', titre: 'Votre situation, puis votre besoin',
+      texte: 'Choisissez d’abord votre situation, puis le besoin précis. Vous pouvez en choisir plusieurs : les aides qui peuvent vous concerner s’affichent. Des questions pour affiner apparaissent ensuite, à compléter si vous le souhaitez. Pour retirer un choix, choisissez-le à nouveau.' },
+    { selecteur: '#lesAidesAffiner', icone: '<i class="bi bi-sliders"></i>', titre: 'Pour affiner',
+      texte: 'Ces questions apparaissent après votre besoin. Vous répondez seulement à ce que vous voulez. Les chiffres indiquent le nombre d’aides selon vos choix, et « Effacer mes choix » repart de zéro.' },
+    { selecteur: '[data-las-racine="page"]', icone: '<i class="bi bi-chat-text"></i>', titre: 'Décrire ma situation',
+      texte: 'Vous ne trouvez pas votre cas, ou votre situation est plus complexe ? Ce bouton prépare un message pour un assistant en ligne, avec vos choix, quelques questions à choix et vos mots. Cela vous mène en dehors de l’application : rien n’est enregistré ici et les échanges restent chez l’assistant.' },
+    { selecteur: '.la-repertoire', icone: '<i class="bi bi-journal-text"></i>', titre: 'Le répertoire de toutes les aides',
+      texte: 'Sous vos choix, la liste montre les aides qui peuvent vous concerner. Le bouton « Voir toutes les aides » ouvre le répertoire entier. Toutes ne sont pas faites pour vous : pour chacune, il est indiqué à qui elle s’adresse.' },
+    { selecteur: '.la-deux-boutons a', icone: '<i class="bi bi-box-arrow-up-right"></i>', titre: 'Estimer mes droits',
+      texte: 'Ce bouton ouvre le site officiel, qui calcule vos droits. Vous quittez l’application : cette page, elle, ne calcule rien.' },
+    { selecteur: '[data-aides-structures]', icone: '<i class="bi bi-geo-alt"></i>', titre: 'Une structure près de chez vous',
+      texte: 'Ce bouton ouvre la liste des structures de votre département. Vous choisissez votre besoin, et seules celles qui y répondent s’affichent.' },
+    { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
+      texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ.' }
+  ],
+  'les-aides-intro': [
+    { selecteur: 'h1', icone: '<i class="bi bi-life-preserver"></i>', titre: 'Les aides',
+      texte: 'Cette partie réunit, à titre d’information, les aides qui peuvent exister : argent, logement, santé, famille, déplacements, formation, droits. Elle ne calcule pas vos droits et ne promet aucune aide.' },
+    { selecteur: '#btnLesAidesCommencer', icone: '<i class="bi bi-arrow-right-circle"></i>', titre: 'Je commence',
+      texte: 'Ce bouton ouvre la page des aides. Vous pouvez revenir ici à tout moment avec « Revoir la présentation ».' },
     { selecteur: '.barre-navigation-fixe', icone: '&#8617;&#65039;', titre: 'Navigation',
       texte: '« Retour » revient à l’écran précédent, « Accueil » ramène à l’écran de départ.' }
   ],

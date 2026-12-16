@@ -571,7 +571,9 @@
 /* Dates d'un changement (Denis, 10/12/2026) : « En vigueur depuis » en bleu foncé (la date qui compte le plus), « Texte publié » en turquoise ; « À partir du » garde l'orange ci-dessus. */
 .comprendre-le-cadre-pastille--vig { background: var(--vigueur-fond); border-color: var(--vigueur-fond); color: var(--vigueur-texte); }
 .comprendre-le-cadre-pastille--pub { background: var(--publie-fond); border-color: var(--publie-bord); color: var(--publie-texte); }
+.comprendre-le-cadre-pastille--aide { background: var(--aide-fond); border: 2px solid var(--aide-bord); color: var(--aide-texte); }   /* repère « Fiche d'aide » : liste du rayon et haut de la fiche */
 .comprendre-le-cadre-pastille > .bi { margin-right: .3rem; }
+.comprendre-le-cadre-repere-aide { margin: -.25rem 0 .75rem; }
 .cc-dates { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin-bottom: .75rem; }
 .cc-infos { margin-bottom: .75rem; font-size: .92rem; }
 .cc-infos p { margin: 0 0 .2rem; color: var(--text-strong); }
@@ -799,3 +801,14 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 .cc-aide-case-bref { background: var(--accent-bg-subtle); border-radius: 12px; padding: .65rem .8rem; }
 .cc-aide-case-bref span { display: block; font-size: var(--t-petit); color: var(--text-muted); }
 .cc-aide-case-bref strong { font-size: var(--t-grand); }
+
+/* « Vérifier une adresse » (maquette validée le 16/12/2026) : une carte par question, la réponse s'affiche sous les boutons. */
+.cc-verif-rassure { background: var(--accent-bg-subtle); border-radius: 10px; padding: .55rem .8rem; margin: 0 0 .8rem; }
+.cc-verif-carte { background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 12px; padding: .8rem .95rem; margin-bottom: .75rem; }
+.cc-verif-carte:last-child { margin-bottom: 0; }
+.cc-verif-question { font-size: var(--t-grand); font-weight: 700; margin: 0 0 .15rem; }
+.cc-verif-qui { color: var(--text-muted); font-size: var(--t-petit); margin: 0 0 .5rem; }
+.cc-verif-etape { font-size: var(--t-petit); font-weight: 700; color: var(--text-strong); margin: .6rem 0 .3rem; }
+.cc-verif-reponse { border-left: 3px solid var(--accent); background: var(--bg-card); border-radius: 8px; padding: .55rem .8rem; margin-top: .65rem; }
+.cc-verif-reponse > :last-child { margin-bottom: 0; }
+

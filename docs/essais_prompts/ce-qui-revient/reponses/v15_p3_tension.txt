@@ -1,0 +1,29 @@
+```json
+{
+  "papier": 1,
+  "fin": "complet",
+  "reperage": [
+    "Vie de famille et présence auprès des enfants : Si rien ne m’arrêtait + Comment je veux travailler",
+    "Déplacements et départs dans d’autres régions ou pour plusieurs jours : Si rien ne m’arrêtait + Comment je veux travailler"
+  ],
+  "ouverture": "Ce que vous décrivez place au premier plan la liberté de vous organiser, la clarté du cadre de travail, un revenu confortable et la stabilité de l'emploi. La vie de famille et la proximité du domicile comptent également dans la manière dont vous imaginez votre quotidien. La conduite de gros engins et la possibilité de changer de lieu au cours de la journée font aussi partie de vos envies.",
+  "compte": [
+    "Parmi l'essentiel : « Être libre de s'organiser », « Avoir un cadre clair », « Un revenu confortable », « Un emploi stable ».",
+    "Vous pouvez accepter : faire des heures en plus l'été si l'hiver est plus calme.",
+    "Salaire minimum : « 1 800 euros net par mois »."
+  ],
+  "revient": [
+    "La vie de famille et le temps auprès de vos enfants occupent une place dans ce que vous souhaitez préserver au quotidien (Si rien ne m’arrêtait, Comment je veux travailler).",
+    "Les déplacements pour travailler, dans d'autres régions ou pendant plusieurs jours, reviennent dans vos envies (Si rien ne m’arrêtait, Comment je veux travailler)."
+  ],
+  "deuxDirections": "Une tension apparaît entre l'envie de partir travailler plusieurs mois dans d'autres régions et de partir plusieurs jours de temps en temps, et le souhait de rester près de chez vous, de voir grandir vos enfants tous les jours et de garder du temps pour votre vie de famille.",
+  "preciser": "Quelles distances ou durées de déplacement restent compatibles avec le fait de rester près de chez vous ?",
+  "questions": [
+    "Quelle fréquence de déplacements le travail implique-t-il ?",
+    "Combien de jours consécutifs le travail peut-il se dérouler loin du domicile ?",
+    "Les horaires restent-ils identiques tout au long de l'année ?",
+    "Quelle part de la journée est consacrée à la conduite d'engins ?",
+    "Le temps de travail permet-il de préserver du temps pour la vie de famille ?"
+  ]
+}
+```

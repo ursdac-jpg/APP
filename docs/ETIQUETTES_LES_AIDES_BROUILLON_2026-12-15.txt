@@ -1,0 +1,169 @@
+# Brouillon d'étiquettes des 166 aides (15/12/2026) : besoins (ce qui amène la personne) et conditions (statut, foyer, santé, logement, ressources, séjour, âge).
+# Format : id | besoins | conditions. Absence de condition = valable pour tous. Brouillon tiré d'une phrase par fiche, à affiner fiche par fiche avant tout code.
+
+accompagnement-a-qui-m-adresser | chomage,insertion | 
+accompagnement-insertion-par-activite-economique | insertion | 
+accompagnement-o2r-remobilisation | insertion | statut=chom
+agriculture-aide-difficultes-paiement-cotisations-msa | dettes | statut=agri
+armees-aide-anciens-militaires-et-familles | revenu | 
+budget-aide-a-domicile-familles | urgence,naissance | foyer=enf/enc ; reponse=rapide
+budget-aide-alimentaire-et-aides-urgence | manger,urgence | reponse=rapide
+budget-aide-allocation-base-paje | naissance | foyer=e3 ; ress=mod
+budget-aide-allocation-chomage | chomage | statut=chom
+budget-aide-allocation-deces-france-travail | deuil | 
+budget-aide-allocations-familiales | enfants | foyer=f2
+budget-aide-banque-alimentaire | manger | reponse=rapide
+budget-aide-bourses-college-lycee | enfants | foyer=sco ; ress=mod
+budget-aide-cantine | enfants | foyer=sco ; ress=mod
+budget-aide-capital-deces | deuil | 
+budget-aide-ccas | urgence | reponse=rapide
+budget-aide-de-fin-de-droits | chomage | statut=fin
+budget-aide-difficultes-de-paiement-impots | dettes | 
+budget-aide-factures-eau-telephone | factures | 
+budget-aide-impots-delai-remise | dettes | 
+budget-aide-insertion-dordogne | revenu,insertion | statut=rsa
+budget-aide-msa-familles | enfants,revenu | statut=agri
+budget-aide-passeau-haute-vienne | factures | ress=mod
+budget-aide-prime-activite | revenu | statut=sal/ind/agri/fpe/fpt/alt ; ress=mod
+budget-aide-prime-de-naissance | naissance | foyer=enc ; ress=mod
+budget-aide-rentree-scolaire | enfants | foyer=sco ; ress=mod
+budget-aide-restos-du-coeur | manger | reponse=rapide
+budget-aide-rsa | revenu | ress=mod
+budget-aide-secours-catholique | urgence | reponse=rapide
+budget-aide-secours-populaire | urgence | reponse=rapide
+budget-aide-trop-percu | dettes | 
+budget-aide-vacances-enfants | enfants | foyer=enf ; ress=mod
+budget-ass-reprise-d-activite-que-devient-mon-allocation | reprise | statut=fin
+budget-droit-au-compte | banque | ress=nb
+budget-l-allocation-de-solidarite-specifique-ass-qui-peut-la-toucher-et-comment-ca-se-passe | chomage | statut=fin
+budget-microcredit-personnel | banque | ress=mod
+budget-point-conseil-budget | dettes | 
+budget-prime-de-noel | revenu | statut=rsa/fin
+budget-rsa-prime-activite-reprise-emploi | reprise | statut=rsa
+budget-surendettement | dettes | ress=sur
+creer-aide-allocation-independants | chomage | statut=ind
+creer-aide-delai-paiement-cotisations-urssaf-micro | dettes | statut=ind
+creer-aides-a-la-creation | creer | statut=chom/rsa/fin
+emploi-aide-conges-evenements-familiaux | travail | statut=sal
+emploi-aide-conges-non-payes | travail | statut=sal
+emploi-aide-interimaires-fastt | travail | statut=int
+emploi-aide-reprendre-un-travail-avec-le-chomage | reprise | statut=chom
+emploi-aide-reprise-apres-csp | reprise | statut=lic
+emploi-arret-maladie | travail,atravail | statut=arret/sal
+emploi-csp | chomage | statut=lic
+etranger-aide-allocation-demandeur-asile-ada | asile | sejour=asile
+former-aide-fonds-social-formation | formation | statut=form
+former-aide-remuneration-stagiaire-formation-professionnelle | formation | statut=form/chom
+former-aides-moins-connues-financer-formation | formation | 
+former-compte-personnel-de-formation | formation | 
+former-financer-sa-formation-demandeur-emploi | formation | statut=chom
+former-fondation-deuxieme-chance | formation,urgence | 
+former-points-de-penibilite-c2p | retraite,travail | statut=sal
+former-projet-de-transition-professionnelle | formation | statut=sal
+former-validation-des-acquis-vae | vae | 
+francais-apprendre-pres-de-chez-soi | francais | sejour=etr
+garde-aide-conge-maternite | naissance | statut=sal ; foyer=enc
+garde-aide-conge-parental-prepare | garde | statut=sal ; foyer=e3
+garde-aide-conge-paternite | naissance | statut=sal ; foyer=enc
+garde-aide-creche-tarif-selon-revenus | garde | foyer=e3
+garde-aide-enfant-en-danger-119 | victime | reponse=rapide
+garde-aide-enfant-gravement-malade | aidant | foyer=emal/ehand
+garde-aide-france-travail | garde | statut=chom ; foyer=e12
+garde-aide-pass-sport | enfants | 
+garde-complement-mode-de-garde-cmg | garde | foyer=e6/seul
+garde-creche-insertion-avip | garde | statut=chom ; foyer=e3
+garde-elever-seul-son-enfant | garde | foyer=seul
+garde-horaires-decales-urgence | garde | foyer=enf
+handicap-agefiph | hand_travail | sante=rqth
+handicap-aide-accompagner-fin-de-vie | aidant | sante=fv
+handicap-aide-aeeh | handicap | foyer=ehand
+handicap-aide-asi | handicap | statut=inval ; ress=mod
+handicap-aide-carte-mobilite-inclusion | handicap | sante=hand
+handicap-aide-don-de-jours | aidant | statut=sal ; foyer=emal/ehand/aid
+handicap-aide-fiphfp | hand_travail | statut=fpe/fpt ; sante=rqth/hand
+handicap-aide-pch | handicap | sante=hand
+handicap-aide-reeducation-professionnelle-epnak | hand_travail,formation | sante=rqth/hand/at
+handicap-aide-remuneration-esat | hand_travail | sante=rqth/hand
+handicap-aide-reprendre-apres-un-arret | atravail | statut=arret
+handicap-aide-retraite-des-aidants | aidant | foyer=aid
+handicap-cap-emploi-emploi-accompagne | hand_travail | sante=rqth
+handicap-majoration-vie-autonome | handicap | sante=aah
+handicap-pension-invalidite | atravail | statut=inval
+handicap-proche-aidant | aidant | foyer=aid
+handicap-qui-peut-recevoir-l-allocation-aux-adultes-handicapes-aah | handicap | sante=hand
+handicap-rqth-mdph | handicap | sante=hand/mal
+handicap-statut-boeth-droits-rqth-et-autres-reconnaissances | handicap | sante=rqth/aah/at/hand
+jeunes-aide-allocation-ponctuelle | jeunes | ress=tmod ; age=16-25
+jeunes-aide-faj-haute-vienne | jeunes | ress=tmod ; age=18-24
+jeunes-aides-financieres | jeunes | ress=mod ; age=16-25
+jeunes-e2c-epide | jeunes,insertion | age=16-30
+jeunes-mission-locale-cej | jeunes,insertion | age=16-29
+jeunes-service-civique | jeunes | age=16-30
+juridique-aide-aux-victimes | victime | reponse=rapide
+juridique-aide-cidff-droits-des-femmes-et-des-familles | droit,victime | 
+juridique-aide-escroquerie | conso | reponse=rapide
+juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil | victime | reponse=rapide
+juridique-aide-juridictionnelle | droit | ress=mod
+juridique-aide-litige-consommation | conso | 
+juridique-aide-violences-conjugales | victime | reponse=rapide
+juridique-trouver-un-conseil-gratuit | droit | 
+justice-sortie-acces-aux-droits | sortie | statut=det
+logement-action-logement | trouver,entrer | 
+logement-aide-avance-loca-pass | entrer | 
+logement-aide-domiciliation | sansabri | logement=sdf ; reponse=rapide
+logement-aide-fsl-dordogne | entrer,garder | ress=mod ; reponse=rapide
+logement-aide-fsl-haute-vienne | entrer,garder | ress=mod ; reponse=rapide
+logement-aide-garantie-visale | entrer | 
+logement-aide-maprimerenov-renovation-ampleur | travaux | logement=prop
+logement-aide-mobili-jeune | entrer | statut=alt
+logement-aide-pret-a-taux-zero-ptz | travaux | logement=acq
+logement-aide-prime-demenagement | entrer | foyer=f3/enc
+logement-aides-au-logement-caf | entrer,garder | logement=loc
+logement-cheque-energie-et-factures-impayees | energie | ress=mod
+logement-demande-de-logement-social | trouver | 
+logement-droit-au-logement-opposable | sansabri,garder | reponse=rapide
+logement-expulsion | garder | logement=expul/loc ; reponse=rapide
+logement-fonds-de-solidarite-logement | entrer,garder | ress=mod ; reponse=rapide
+logement-proprietaire-sans-moyens-travaux | travaux | logement=prop
+logement-residences-sociales-fjt | trouver | logement=cherche
+logement-sans-hebergement-urgence | sansabri | logement=sdf ; reponse=rapide
+mobilite-acheter-ou-reparer-un-vehicule | vehicule | 
+mobilite-aide-carburant-grands-rouleurs-2026 | vehicule | statut=sal/ind/agri/fpe/fpt
+mobilite-aide-mobilite-france-travail | transports | statut=chom/fin/rsa
+mobilite-aide-permis-apprentis-arretee | permis | 
+mobilite-aide-permis-france-travail-arretee | permis | 
+mobilite-aide-permis-haute-vienne | permis | ress=mod ; age=15-24
+mobilite-aide-permis-region | permis | age=17-25
+mobilite-aide-tarifs-solidaires | transports | 
+mobilite-financer-le-permis | permis | 
+mobilite-garages-et-locations-solidaires | vehicule | ress=mod
+mobilite-leasing-social | vehicule | ress=mod
+mobilite-se-deplacer-sans-voiture | transports | 
+garde-pension-impayee-asf | separation | foyer=seul
+parents-separes-aripa-intermediation-pension | separation | foyer=sep
+sante-aide-100-pour-cent-sante | soins | 
+sante-aide-accident-du-travail | atravail | sante=at
+sante-aide-addictions-groupes-de-parole-et-csapa | maladie | sante=add
+sante-aide-affection-longue-duree | maladie | sante=ald
+sante-aide-complementaire-sante-solidaire | soins | ress=mod
+sante-aide-cure-thermale | maladie | sante=mal
+sante-aide-examen-dentaire-jeunes-mt-dents | soins | age=3-24
+sante-aide-financiere-cpam | soins | 
+sante-aide-ligue-contre-le-cancer | maladie | sante=mal
+sante-aide-medicale-etat | soins | sejour=sanst ; ress=mod
+sante-aide-mon-bilan-prevention | soins | age=18-25/45-50/60-65/70-75
+sante-aide-sequelles-accident-du-travail | atravail | sante=at
+sante-aide-unafam-accueil-des-familles-maladie-psychique | maladie | sante=tpsy
+sante-complementaire-sante-solidaire-si-je-touche-l-ass-ou-l-aah | soins | 
+sante-mon-soutien-psy-seances-psychologue | maladie | sante=mental
+sante-puma-c2s-et-medecin-traitant | soins | 
+seniors-aide-apa | autonomie | age=60-
+seniors-aide-caisses-de-retraite | autonomie | statut=ret
+seniors-aide-pension-de-reversion | retraite | age=55-
+seniors-aide-retraite-anticipee-handicap-travail | retraite | sante=hand/at ; age=55-
+seniors-aide-retraite-cheminots-sncf | retraite | statut=sncf
+seniors-aide-retraite-electriciens-gaziers-ieg | retraite | statut=ieg
+seniors-aide-retraite-fonctionnaires-cnracl | retraite | statut=fpt
+seniors-aide-retraite-fonctionnaires-etat | retraite | statut=fpe
+seniors-aide-seniors-en-vacances | autonomie | age=55-
+seniors-aspa-minimum-vieillesse | retraite | ress=mod ; age=62-

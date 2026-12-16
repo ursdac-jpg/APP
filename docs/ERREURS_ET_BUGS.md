@@ -454,3 +454,24 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 - **Symptôme** : une ligne du sas « Téléphones » notée « À regarder » restait « Jamais vérifiée » ; 42 structures aux numéros vérifiés restaient aussi « Jamais vérifiée ».
 - **Cause** : la liste des fiches déjà regardées n’était lue que pour les structures et les employeurs ; au dépôt, aucun repère « vérifié » n’avait été posé.
 - **Corrigé** : liste lue aussi pour les téléphones ; base « numero-recoupe » ajoutée et posée sur les 42 fiches. **Règle** : après un dépôt au sas, compter les trois cases à l’écran avant d’annoncer un résultat.
+
+### « Mots de cette page » caché par la barre du bas dans Les aides (15/12/2026)
+**Symptôme** : le bouton tout en bas passait sous « Retour / Accueil » (signalé par Denis). **Cause** : la zone est rangée dans le dernier bloc de la page seulement s'il fait partie d'une liste de conteneurs connus ; la page des aides n'y était pas, la zone restait directement dans la page, sans place réservée. **Corrigé** : `#app > .mots-page-zone { margin-bottom: 6rem; }` (css/style.css). **Règle** : tout élément ajouté en bas de page par un composant partagé doit réserver la place de la barre fixe, quelle que soit la racine du module.
+
+## 16/12/2026 : « Ce qui revient dans mes cartes » recevait des cartes coupées
+
+- **Symptôme** : au premier essai avec un profil bien rempli, la carte « Comment je veux travailler » s'arrêtait à « Quand… » : salaire minimum absent de la demande.
+- **Cause** : plafonds de 900 signes par carte et 300 par texte, posés pour l'ancien envoi direct vers « Ma synthèse », gardés quand seul le papier a utilisé ces lignes.
+- **Corrigé** : plus de coupe dans la demande (les champs sont déjà limités à la saisie). Test ajouté. **Règle** : avant de juger une réponse, lire le message réellement envoyé.
+
+## 16/12/2026 : le papier « Ce qui revient » arrivait coupé dans « Mon plan » et « Ma synthèse »
+
+- **Symptôme** : repéré à la lecture du code : chaque partie du papier était coupée à 900 signes vers « Mon plan » ; vers « Ma synthèse », au-delà de 2 500 signes, les parties de fin étaient retirées, « Ce qui revient » compris.
+- **Cause** : plafonds posés quand le papier était court. La version 15 du prompt l'allonge.
+- **Corrigé** : plus de coupe vers « Mon plan » ; 4 000 signes vers « Ma synthèse », et l'ouverture part la première, « Ce qui revient » reste. Tests ajoutés. **Règle** : après un prompt qui allonge une réponse, vérifier chaque endroit qui la reprend ensuite.
+
+## 16/12/2026 : les notes de version des prompts partaient chez l'assistant
+
+- **Symptôme** : la demande de « Ma synthèse » commençait par dix lignes « ### VERSION ... » (environ 3 200 signes), dont le récit d'essais passés.
+- **Cause** : le fichier du prompt est envoyé tel quel ; seuls deux modules retiraient leurs notes.
+- **Corrigé** : `sansNotesDeVersion` au chargement (js/app.js). **Règle** : les notes restent en tête de fichier, sous la forme « ### VERSION n » ; tout autre commentaire doit être vérifié dans la demande affichée.

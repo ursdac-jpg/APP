@@ -54,6 +54,6 @@ Puis 195 € de plus par personne supplémentaire.
 
 La **Maison du Département** de votre secteur.
 
-> **La phrase à dire :** « J’ai du mal avec mon logement. Puis-je faire une demande au fonds de solidarité pour le logement ? »
+> **Comment présenter votre demande :** À la Maison du Département de votre secteur, vous pouvez expliquer que votre logement vous pose des difficultés et demander à déposer une demande au fonds de solidarité pour le logement.
 
 [Le fonds de solidarité pour le logement](fiche:logement/logement-fonds-de-solidarite-logement)

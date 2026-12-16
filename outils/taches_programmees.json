@@ -770,7 +770,7 @@
           "url": "https://www.unedic.org/actualites"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-15",
       "creee_le": "2026-11-27",
       "miseAJour": {
         "module": "Comprendre le cadre",
@@ -1356,7 +1356,7 @@
           "url": "https://www.senat.fr/leg/ppl26-247.html"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-16",
       "creee_le": "2026-12-13",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -1748,6 +1748,351 @@
       ],
       "faite": null,
       "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-62",
+      "titre": "Aides : vérifier si le fonds d’aide à la mobilité vers l’emploi (FAME) de la Région existe encore",
+      "date": "2027-01-12",
+      "estimee": true,
+      "pourquoi": "La fiche dit « à confirmer » : il faut la confirmer ou la mettre en aide arrêtée.",
+      "quoi": "Fiche mobilite-aide-fame-region-nouvelle-aquitaine : la page officielle de la Région renvoyait une erreur 404 le 15/12/2026, alors que l’annuaire Aides-territoires et le guide de PCGI 87 la décrivent encore.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://les-aides.nouvelle-aquitaine.fr/"
+        }
+      ],
+      "faite": "2026-12-15",
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-63",
+      "titre": "Aides : revérifier le barème de la rémunération des stagiaires de la formation professionnelle",
+      "date": "2027-04-06",
+      "estimee": true,
+      "pourquoi": "Le barème est revalorisé chaque 1er avril.",
+      "quoi": "Fiches former-aide-remuneration-stagiaire-formation-professionnelle, jeunes-e2c-epide, handicap-aide-reeducation-professionnelle-epnak, accompagnement-o2r-remobilisation (barème en vigueur du 01/04/2026 au 31/03/2027).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.asp.gouv.fr/aides/remuneration-des-stagiaires-de-la-formation-professionnelle"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "tour-20261215-64",
+      "titre": "Aides : revérifier Mon soutien psy (prix, remboursement, tiers payant)",
+      "date": "2027-03-01",
+      "estimee": true,
+      "pourquoi": "Les mesures du tiers payant peuvent être publiées dans l’année.",
+      "quoi": "Fiche sante-mon-soutien-psy-seances-psychologue : 50 €, 60 %, 12 séances, tiers payant généralisé par la loi mais mesures d’application attendues.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-65",
+      "titre": "Aides : revérifier MaPrimeRénov’ rénovation d’ampleur (plafonds, taux, fin des travaux un par un)",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Le budget et les règles de l’Anah changent au 1er janvier 2027.",
+      "quoi": "Fiche logement-aide-maprimerenov-renovation-ampleur : taux 80/60/45/10 %, plafonds 30 000 et 40 000 €, plafonds de revenus (hors Île-de-France), changement de 2027.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-66",
+      "titre": "Aides : revérifier le prêt à taux zéro (conditions de revenus et zones)",
+      "date": "2027-02-01",
+      "estimee": true,
+      "pourquoi": "Les règles du prêt à taux zéro sont fixées par la loi de finances et changent souvent au 1er janvier.",
+      "quoi": "Fiche logement-aide-pret-a-taux-zero-ptz : durée 25 ans, différé 2 ans, conditions ; ajouter les plafonds si une page officielle claire existe.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-67",
+      "titre": "Aides : revérifier la retraite des fonctionnaires (CNRACL) et le cumul emploi-retraite",
+      "date": "2027-01-10",
+      "estimee": true,
+      "pourquoi": "Le cumul emploi-retraite change au 1er janvier 2027.",
+      "quoi": "Fiche seniors-aide-retraite-fonctionnaires-cnracl : âges légaux par génération et catégorie, nouveautés du 1er septembre 2026.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-68",
+      "titre": "Aides : revérifier les comités de la Ligue contre le cancer (Dordogne, Haute-Vienne)",
+      "date": "2027-06-15",
+      "estimee": true,
+      "pourquoi": "Coordonnées et fonctionnement des commissions à relire une fois par an.",
+      "quoi": "Fiche sante-aide-ligue-contre-le-cancer : contacts, réunion toutes les 2 semaines en Haute-Vienne, montant moyen 449 €.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-69",
+      "titre": "Aides : revérifier l’allocation pour demandeur d’asile (montants, règles du pacte européen)",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "La page officielle était en cours de mise à jour après les textes de juin 2026.",
+      "quoi": "Fiche etranger-aide-allocation-demandeur-asile-ada : 6,80 €, 14,20 €, 7,40 € par jour, conditions.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-70",
+      "titre": "Aides : revérifier les aides alimentaires (Restos du Cœur, Banque alimentaire, Secours populaire, Secours catholique) en Dordogne et Haute-V",
+      "date": "2027-09-15",
+      "estimee": true,
+      "pourquoi": "Les contacts et les centres changent ; les Restos publient un barème chaque année.",
+      "quoi": "Fiches budget-aide-restos-du-coeur, budget-aide-banque-alimentaire, budget-aide-secours-populaire, budget-aide-secours-catholique : adresses et téléphones.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-71",
+      "titre": "Aides : revérifier les difficultés de paiement des impôts, de l’Urssaf (micro) et de la MSA",
+      "date": "2027-09-15",
+      "estimee": true,
+      "pourquoi": "Les modalités sont révisées chaque année avec les campagnes de déclaration.",
+      "quoi": "Fiches budget-aide-difficultes-de-paiement-impots, creer-aide-delai-paiement-cotisations-urssaf-micro, agriculture-aide-difficultes-paiement-cotisations-msa.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-72",
+      "titre": "Aides : revérifier les centres de soins en addictologie et les contacts d’écoute (Dordogne, Haute-Vienne)",
+      "date": "2027-06-15",
+      "estimee": true,
+      "pourquoi": "Adresses, horaires et groupes de parole à relire une fois par an.",
+      "quoi": "Fiche sante-aide-addictions-groupes-de-parole-et-csapa.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261215-73",
+      "titre": "Aides : revérifier les contacts d’écoute des femmes victimes de violences et l’enfant en danger",
+      "date": "2027-06-15",
+      "estimee": true,
+      "pourquoi": "Les associations d’aide aux victimes changent d’adresse ou de nom.",
+      "quoi": "Fiches juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil et garde-aide-enfant-en-danger-119 (page officielle vérifiée en septembre 2024).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [],
+      "faite": null,
+      "creee_le": "2026-12-15",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261216-74",
+      "titre": "Titres-restaurant : la loi est-elle publiée au Journal officiel ?",
+      "date": "2026-12-28",
+      "estimee": true,
+      "pourquoi": "La carte dit « pas encore publiée ».",
+      "quoi": "Loi adoptée le 14/12. Relever le numéro et la date de publication, puis compléter la carte de décembre.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/moderniser_fonctionnement_titre_restaurant_17e"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-16",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261216-75",
+      "titre": "En discussion : à revoir le 22/12/2026",
+      "date": "2026-12-22",
+      "estimee": true,
+      "pourquoi": "Date de retour écrite sur le sujet.",
+      "quoi": "Voté, appliqué, abandonné ou toujours en débat ? Puis fiche nouvelle ou mise à jour si c’est décidé : Logements trop chauds l’été : une proposition de loi attend d’être examinée",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/adapter_logement_fortes_chaleurs_17e"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-16",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261216-76",
+      "titre": "Budget 2027 : frais de scolarité et compte formation, après le vote final",
+      "date": "2026-12-19",
+      "estimee": true,
+      "pourquoi": "Repéré le 16/12/2026, à traiter en une fois après le vote.",
+      "quoi": "Frais de scolarité : la réduction d’impôt est supprimée dans le texte retenu (article 199 quater F), aucune carte dans l’application. Compte formation : comparer la carte au texte final (cas de dispense des demandeurs d’emploi).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3609-n0_rapport-fond"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-16",
       "miseAJour": {
         "module": "à préciser avec Denis",
         "rubriques": [

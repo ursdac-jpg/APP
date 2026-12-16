@@ -19,7 +19,7 @@ La fiche « sans hébergement » a été écrite le 2026-09-04 à la demande de 
    - DALO : critères prioritaires, délais 3 à 6 mois, recours contentieux à 4 mois ;
    - le FSL dépend de chaque département (conditions de ressources, prêt ou subvention).
 
-## Les 15 fiches
+## Les 19 fiches
 
 | id | titre |
 |---|---|
@@ -38,6 +38,10 @@ La fiche « sans hébergement » a été écrite le 2026-09-04 à la demande de 
 | `logement-aide-mobili-jeune` | Mobili-Jeune : une aide au loyer en alternance |
 | `logement-aide-fsl-haute-vienne` | Haute-Vienne : le fonds de solidarité pour le logement |
 | `logement-aide-fsl-dordogne` | Dordogne : le fonds de solidarité pour le logement |
+| `logement-aide-garantie-visale` | La garantie Visale : un garant gratuit pour louer un logement |
+| `logement-aide-avance-loca-pass` | L’avance Loca-Pass : un prêt sans intérêt pour le dépôt de garantie |
+| `logement-aide-pret-a-taux-zero-ptz` | Acheter ou construire sa résidence principale : le prêt à taux zéro (PTZ) |
+| `logement-aide-maprimerenov-renovation-ampleur` | MaPrimeRénov’ rénovation d’ampleur : taux, plafonds de revenus et démarche |
 
 ## Section « à qui s'adresser »
 

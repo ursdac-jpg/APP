@@ -56,7 +56,7 @@ Les soins liés à l’accident sont pris en charge à 100 % (au tarif de l’As
 
 Votre **CPAM** (ou la MSA), par le compte Ameli ou au 36 46.
 
-> **La phrase à dire :** « J’ai eu un accident au travail. Que dois-je envoyer, et comment sont calculées mes indemnités ? »
+> **Comment présenter votre demande :** À votre CPAM (ou à la MSA), vous pouvez indiquer que vous avez eu un accident au travail et demander ce qu’il faut envoyer, et comment vos indemnités sont calculées.
 
 [Les séquelles d’un accident du travail](fiche:sante/sante-aide-sequelles-accident-du-travail)
 

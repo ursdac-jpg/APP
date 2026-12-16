@@ -50,6 +50,6 @@ Des aides peu connues pour les allocataires du RSA engagés dans un parcours d�
 
 Votre **référent insertion** ou le **centre médico-social**.
 
-> **La phrase à dire :** « Je suis au RSA et il me manque de quoi avancer. Existe-t-il une aide individuelle du département ? »
+> **Comment présenter votre demande :** À votre référent insertion ou au centre médico-social, vous pouvez expliquer que vous êtes au RSA et qu’il vous manque de quoi avancer, puis demander s’il existe une aide individuelle du département.
 
 [Le RSA](fiche:budget/budget-aide-rsa)

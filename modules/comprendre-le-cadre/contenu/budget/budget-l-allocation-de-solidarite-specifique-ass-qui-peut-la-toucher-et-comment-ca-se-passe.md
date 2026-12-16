@@ -1,43 +1,75 @@
 ---
 id: budget-l-allocation-de-solidarite-specifique-ass-qui-peut-la-toucher-et-comment-ca-se-passe
 rayon: budget
-titre: "L'allocation de solidarité spécifique (ASS) : qui peut la toucher et comment ça se passe ?"
-pour_qui: "Utile si vous arrivez en fin de droits au chômage et que vous vous demandez si vous pouvez recevoir l'ASS."
-tags: [ASS, allocation de solidarité spécifique, fin de droits, France Travail, ressources, chômage]
+titre: "L’allocation de solidarité spécifique (ASS) : qui peut la toucher et comment ça se passe ?"
+pour_qui: "Utile si vous arrivez en fin de droits au chômage et que vous vous demandez si vous pouvez recevoir l’ASS."
+tags: [ASS, allocation de solidarité spécifique, fin de droits, France Travail, ressources, chômage, ARE, RFF]
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-11-27
+verifie_le: 2026-12-15
 lexique:
   - terme: "ASS"
     definition: "allocation de solidarité spécifique, versée par France Travail après la fin des allocations chômage"
   - terme: "ARE"
-    definition: "allocation d'aide au retour à l'emploi, l'allocation chômage classique"
-  - terme: "RFF"
-    definition: "rémunération de fin de formation"
+    definition: "allocation d’aide au retour à l’emploi, l’allocation chômage classique"
   - terme: "plafond de ressources"
-    definition: "montant de ressources au-delà duquel on n'a plus droit à l'aide"
-  - terme: "à terme échu"
-    definition: "versé après le mois concerné, par exemple début novembre pour octobre"
+    definition: "montant de ressources au-delà duquel on n’a plus droit à l’aide"
 voir_aussi_lexique: []
 sources:
   - service-public-ass
 ce_qui_change_souvent:
-  - "Le montant journalier de l'ASS et le montant mensuel qui en découle, revalorisés par décret (19,48 € par jour, soit 584,40 € pour 30 jours, selon la fiche vérifiée le 1er avril 2026)."
-  - "Le plafond de ressources pour une personne seule (1 363,60 € par mois) et pour un couple (2 142,80 € par mois)."
-  - "Les seuils à partir desquels l'ASS est réduite : 779,20 € pour une personne seule, 1 558,40 € pour un couple."
+  - "Les plafonds de ressources et le montant de l’allocation."
 revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-ass (01/04/2026))"
-phrase_generale: "L'ASS est une allocation versée par France Travail aux personnes qui ont épuisé leurs droits au chômage, qui cherchent activement un emploi et dont les ressources sont limitées. Les montants, les plafonds et les seuils de ressources sont revalorisés régulièrement : ils se vérifient sur la fiche officielle."
+  - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+phrase_generale: "L’allocation de solidarité spécifique peut prendre le relais à la fin des allocations chômage. Elle est versée par France Travail, qui envoie lui-même les dossiers à ceux qui peuvent y prétendre."
+maj_resume: "2026-12-15 : la fiche sur l’allocation de solidarité spécifique est refaite au nouveau format."
+chiffres:
+  - "Durée de travail exigée | 5 ans | duree"
+  - "Période de référence | 10 ans | duree"
+  - "Période d’attribution | 6 mois | duree"
 collecte: budget.collecte.md
 ---
 
-Vous arrivez à la fin de vos allocations chômage et vous cherchez toujours du travail ? L'allocation de solidarité spécifique, ou ASS, peut prendre le relais.
+Côté démarches, **il n’y a rien à faire** : à la fin de vos allocations chômage, France Travail vous envoie les imprimés du dossier si vous pouvez y prétendre.
 
-Pour la toucher, il faut remplir toutes les conditions suivantes : être apte au travail, faire des démarches positives et répétées pour retrouver un emploi (ou créer ou reprendre une entreprise), et avoir épuisé ses droits à l'allocation chômage (ARE) ou à la rémunération de fin de formation (RFF).
-Il faut aussi avoir travaillé au moins 5 ans, à temps plein ou à temps partiel, pendant les 10 ans qui précèdent la fin du dernier contrat. Tous les contrats comptent (CDI, CDD, intérim, alternance), en France ou en Europe, de même que les périodes assimilées à du travail, comme le service national ou la formation professionnelle. Si vous avez arrêté de travailler pour élever un enfant, la durée de 5 ans est réduite d'un an par enfant, dans la limite de 3 ans.
-Les ressources comptent aussi. On regarde la moyenne des 12 derniers mois, avec un plafond différent pour une personne seule et pour un couple. Si vos ressources sont basses, vous touchez l'ASS complète. Si elles se situent entre deux seuils, l'ASS est égale à l'écart entre le plafond et vos ressources. Au-delà du plafond, il n'y a pas d'allocation. L'ASS elle-même est comptée dans les ressources. Les prestations familiales, l'allocation de logement et la majoration de l'ASS ne sont pas comptées. Des revenus d'activité qui se sont arrêtés au moment de la demande ne comptent pas non plus, sauf s'ils ont été remplacés par un revenu de substitution, comme des indemnités journalières.
-Il n'y a pas d'âge minimum. En revanche, si vous avez assez de trimestres pour une retraite à taux plein, vous ne pouvez plus toucher l'ASS après l'âge légal de départ.
-Côté démarches, il n'y a rien à faire : à la fin de vos allocations chômage, France Travail vous envoie les imprimés du dossier si vous pouvez y prétendre. L'ASS est accordée par périodes de 6 mois renouvelables, et France Travail envoie la demande de renouvellement. Elle est versée chaque mois, à terme échu.
-Si vous reprenez un travail, une formation ou un arrêt maladie, le versement peut s'arrêter : voir la fiche sur la reprise d'un travail en touchant l'ASS, qui détaille les cas.
-Si vous pouvez aussi toucher l'allocation aux adultes handicapés (AAH), voir la fiche sur la fin du cumul entre l'ASS et l'AAH.
+## En bref
+
+- Pour qui : fin des allocations chômage, toujours en recherche d’emploi
+- Avoir travaillé 5 ans sur les 10 dernières années
+- Accordée par périodes de 6 mois renouvelables
+- Versée chaque mois, à terme échu
+
+## Pour qui ?
+
+**Toutes les conditions suivantes :**
+
+- être apte au travail ;
+- faire des démarches positives et répétées pour retrouver un emploi (ou créer ou reprendre une entreprise) ;
+- avoir épuisé ses droits à l’allocation chômage (ARE) ou à la rémunération de fin de formation (RFF) ;
+- avoir travaillé au moins **5 ans**, à temps plein ou partiel, pendant les **10 ans** qui précèdent la fin du dernier contrat. Tous les contrats comptent (CDI, CDD, intérim, alternance), en France ou en Europe, ainsi que les périodes assimilées (service national, formation professionnelle). Si vous avez arrêté de travailler pour élever un enfant, la durée de 5 ans est réduite d’un an par enfant, dans la limite de 3 ans.
+
+**Ressources** : on regarde la moyenne des 12 derniers mois, avec un plafond différent pour une personne seule et pour un couple. Si vos ressources sont basses, l’ASS est complète. Entre deux seuils, elle est égale à l’écart entre le plafond et vos ressources. Au-delà du plafond, il n’y a pas d’allocation. Les prestations familiales, l’allocation de logement et la majoration de l’ASS ne sont pas comptées.
+
+**Âge** : pas d’âge minimum. Si vous avez assez de trimestres pour une retraite à taux plein, vous ne pouvez plus toucher l’ASS après l’âge légal de départ.
+
+> Si vous reprenez un travail, une formation ou un arrêt maladie, le versement peut s’arrêter : voir la fiche sur la reprise d’un travail en touchant l’ASS. Si vous pouvez aussi toucher l’AAH, voir la fiche sur la fin du cumul entre l’ASS et l’AAH.
+
+## Comment ça se passe
+
+1. À la fin de vos allocations chômage, **France Travail vous envoie** les imprimés si vous pouvez y prétendre.
+2. L’ASS est accordée par **périodes de 6 mois renouvelables** : France Travail envoie la demande de renouvellement.
+3. Elle est versée chaque mois, à terme échu.
+
+## Où s'adresser
+
+Votre conseiller **France Travail**.
+
+> **Comment présenter votre demande :** À votre conseiller France Travail, vous pouvez expliquer que vos allocations chômage se terminent et demander si vous pouvez toucher l’ASS, et quels documents fournir.
+
+[Je touche l’ASS et je reprends un travail](fiche:budget/budget-ass-reprise-d-activite-que-devient-mon-allocation)
+
+[La fin du cumul ASS et AAH](fiche:handicap/handicap-fin-du-cumul-ass-aah-au-31-decembre-2026)
+
+[L’aide de fin de droits](fiche:budget/budget-aide-de-fin-de-droits)

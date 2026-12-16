@@ -49,6 +49,6 @@ Une prime versée pendant la grossesse pour préparer l’arrivée de l’enfant
 
 La **Caf**, ou la **MSA**.
 
-> **La phrase à dire :** « J’attends un enfant. Est-ce que j’ai droit à la prime à la naissance ? »
+> **Comment présenter votre demande :** À la Caf ou à la MSA, vous pouvez indiquer que vous attendez un enfant et demander si vous avez droit à la prime à la naissance.
 
 [Les allocations familiales](fiche:budget/budget-aide-allocations-familiales)

@@ -57,6 +57,6 @@ Le formulaire cerfa n°17620 et les justificatifs d’identité, de présence en
 
 La **CPAM**, une **France Services**, la **PASS** de l’hôpital ou un **CCAS**.
 
-> **La phrase à dire :** « Je n’ai pas de titre de séjour et j’ai besoin de soins. Comment demander l’aide médicale de l’État ? »
+> **Comment présenter votre demande :** À la CPAM, dans une France Services, à la PASS de l’hôpital ou au CCAS, vous pouvez expliquer que vous n’avez pas de titre de séjour et que vous avez besoin de soins, et demander comment faire la demande d’aide médicale de l’État.
 
 [La complémentaire santé solidaire](fiche:sante/sante-puma-c2s-et-medecin-traitant)

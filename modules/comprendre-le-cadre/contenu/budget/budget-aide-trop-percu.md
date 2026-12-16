@@ -59,7 +59,7 @@ Le courrier reçu, vos justificatifs de ressources et de charges, et ce qui prou
 
 La **Caf**, la **MSA** ou **France Travail** selon le courrier. Une France Services ou un travailleur social peut aider à écrire.
 
-> **La phrase à dire :** « On me demande de rembourser. Je voudrais comprendre, et savoir si je peux étaler ou demander une remise. »
+> **Comment présenter votre demande :** À l’organisme qui vous écrit (Caf, MSA ou France Travail), vous pouvez expliquer que vous avez reçu une demande de remboursement, demander à comprendre de quoi il s’agit, puis voir si vous pouvez étaler le paiement ou demander une remise.
 
 [Contester une décision](fiche:juridique/juridique-contester-une-decision)
 
