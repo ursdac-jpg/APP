@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-16', origine: 'nous', titre: 'Nouveautés : une liste dépliée ne se repliait pas toujours',
+    signale: 'Après avoir déplié une liste, le bouton pouvait disparaître, sans moyen de la replier.',
+    corrige: 'Le bouton reste et devient « Tout replier », dans toutes les rubriques.' },
   { date: '2026-12-16', origine: 'nous', titre: 'Le bouton pour revenir en arrière disparaissait en route',
     signale: 'Parti lire une fiche depuis les Nouveautés ou une autre partie, le bouton « Revenir à » pouvait disparaître après quelques pages.',
     corrige: 'Il reste maintenant pendant que vous explorez, et vous ramène d’étape en étape jusqu’à votre point de départ.' },

@@ -1686,3 +1686,7 @@ Denis garde le sujet « logements trop chauds » (déposé en 2025, étés de pl
 977. (16/12/2026) **Coordonnées dans les Nouveautés : oui** (décision sur 976, option 1) : sous une fiche d'aide lue dans les Nouveautés, un bouton « Où s'adresser près de chez vous » déplie la page officielle et les structures du département.
 
 978. (16/12/2026) **Retour possible à tout moment** : parti des Nouveautés vers une partie, la personne peut y revenir à tout moment, même après avoir navigué dedans ; même chose entre les parties (de « Comprendre le cadre » vers « Les aides », retour à « Comprendre le cadre » à tout moment).
+
+979. (16/12/2026) **Nouveautés : la même règle de dépliage dans chaque rubrique** : « Voir les 20 suivants » (de 20 en 20), « Tout voir » ; ce bouton ne disparaît pas, il devient « Tout replier » dès qu'il n'y a plus rien à déplier (quel que soit le chemin) ; « Tout replier » possible aussi en cours de route. Remplace les pas de 10 (consigne 743) et de 5 (06/12).
+
+980. (16/12/2026) **Nouveautés : renvois vers les deux parties** : en haut de « Droits et règles » et en bas, renvoyer vers « Comprendre le cadre » ET « Les aides » ; là où les deux sont proposées, une petite phrase dit ce qui les distingue (pourquoi aller dans l'une ou dans l'autre).

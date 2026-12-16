@@ -3178,10 +3178,16 @@ function _comprendreLeCadreRenduResumeFiche(f, dateCarte, nouvelle) {
 }
 
 // Sous une fiche lue sur place : une phrase, puis deux boutons que la personne choisit ou non (la fiche dans son rayon ; le rayon entier).
+// Ce qui distingue les deux parties (consigne 980) : une seule écriture, sous une aide lue sur place et en bas des Nouveautés.
+function comprendreLeCadreDifferenceAides() {
+  return '<ul class="cc-deux-parties">' +
+    '<li><strong>« Les aides »</strong> part de votre situation : les aides possibles, où faire la demande et votre question à préparer.</li>' +
+    '<li><strong>« Comprendre le cadre »</strong> explique les droits et les règles, rayon par rayon, avec les changements trimestre par trimestre.</li></ul>';
+}
 function _comprendreLeCadreRenduSuiteFiche(rayon, f) {
   if (f && _comprendreLeCadreEstFicheAide(f.corps)) {
     return '<div class="comprendre-le-cadre-encart mt-3">' +
-      '<p class="mb-2">Pour aller plus loin sur cette aide, vous pouvez l’ouvrir dans « Les aides » ou dans « Comprendre le cadre ».</p>' +
+      '<p class="mb-2">Deux façons d’aller plus loin avec cette aide :</p>' + comprendreLeCadreDifferenceAides() +
       '<button type="button" class="btn btn-primary btn-sm me-2 mb-2" data-cc-vers-aides="1"><i class="bi bi-life-preserver"></i> Voir dans « Les aides »</button>' +
       '<button type="button" class="btn btn-primary btn-sm mb-2" data-cc-vers-fiche="1"><i class="bi bi-journal-text"></i> Ouvrir dans « Comprendre le cadre »</button>' +
     '</div>';

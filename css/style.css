@@ -5343,6 +5343,9 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
 .nv-btn-ovale { min-height: 44px; padding: .35rem 1.4rem; border: 2px solid var(--accent); border-radius: 999px; background: var(--bg-card); color: var(--accent-texte); font-weight: 700; cursor: pointer; }
 .nv-invitation { border: 1px dashed var(--accent); border-radius: 12px; padding: .8rem 1rem; text-align: center; background: var(--accent-bg-subtle); margin-top: 1rem; }
 .nv-merci-ligne { text-align: center; margin: 0 0 .6rem; }
+/* Ce qui distingue « Les aides » et « Comprendre le cadre » (consigne 980). */
+.cc-deux-parties { text-align: left; max-width: 36rem; margin: 0 auto .8rem; padding-left: 1.2rem; }
+.cc-deux-parties li { margin-bottom: .35rem; }
 .nv-badge-corrige { font-size: .78rem; font-weight: 700; padding: .05rem .65rem; border-radius: 999px; background: var(--success-bg-subtle); color: var(--success-strong); border: 1px solid var(--success-strong); }
 .nv-origine { font-size: .78rem; font-weight: 700; padding: .05rem .6rem; border-radius: 999px; background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-strong); }
 /* Barre de filtres de la page « Nouveautés » (consigne 418) : collée sous la barre du haut, repliable par un bouton en haut à droite (replié : titre, une ligne de résumé et le nombre d'éléments). Couleurs par variables : mode sombre déjà prévu. */

@@ -232,7 +232,7 @@ assert.deepStrictEqual(titres({ periode: '60' }), ['Prime de Noël', 'Découvert
 test('entrée « Droits et règles » (lot 3) : barre repliable, recherche, lecture 20 par 20, mois anciens, un seul rendu des cartes', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
   const bloc = src.slice(src.indexOf('// Entrée 2'), src.indexOf('// Entrée 3'));
-  ['_nvChampRecherche(f.q, cfg.recherche', 'id="nvPlier"', 'id="nvReinit"', "_nvSuiteHtml('nvPlus', 'nvToutVoir'", 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
+  ['_nvChampRecherche(f.q, cfg.recherche', 'id="nvPlier"', 'id="nvReinit"', "idPlus: 'nvPlus', idTout: 'nvToutVoir'", 'id="nvTousCadres"', "_nvBoutonFiltre('periode'", "_nvBoutonFiltre('cadre'", "_nvBoutonFiltre('genre'", 'comprendreLeCadreRenduElement', ', true);'].forEach((t) => assert.ok(bloc.indexOf(t) !== -1, t));
   assert.ok(!/localStorage/.test(bloc), 'les filtres ne sont jamais mémorisés');
   assert.ok(!/[–—]/.test(bloc), 'aucun tiret long dans les textes');
   assert.ok(src.indexOf('_nvMarquerRegles') === -1, 'plus de marquage séparé : il se fait avant l’affichage');
@@ -497,10 +497,10 @@ test('consigne 741 : zones « Nouveau » et « À venir », puis le reste mois p
   assert.deepStrictEqual(t(r.reste), ['D']);
 });
 
-test('« Nouveautés de l’application » : 3 fiches nouvelles, 5 anciennes, puis « 10 suivantes » et « Tout voir » (consigne 743)', () => {
+test('« Nouveautés de l’application » : 3 fiches nouvelles, 5 anciennes, puis « 20 suivantes » et « Tout voir » (consignes 743 et 979)', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
-  assert.ok(src.indexOf('var _NV_APPLI_NEUFS = 3, _NV_APPLI_PREMIERS = 5, _NV_APPLI_PAS = 10;') !== -1);
-  assert.ok(src.indexOf("_nvSuiteHtml('nvPlusAppli', 'nvToutVoirAppli', _NV_APPLI_PAS") !== -1, 'les deux boutons sous la liste');
+  assert.ok(src.indexOf('var _NV_APPLI_NEUFS = 3, _NV_APPLI_PREMIERS = 5, _NV_APPLI_PAS = 20;') !== -1);
+  assert.ok(src.indexOf("idPlus: 'nvPlusAppli', idTout: 'nvToutVoirAppli', pas: _NV_APPLI_PAS") !== -1, 'les deux boutons sous la liste');
   const bloc = src.slice(src.indexOf('function _nvSuiteHtml'), src.indexOf('function _nvBrancherSuite'));
   const suite = new Function(bloc + 'return _nvSuiteHtml;')();
   const lu = (h) => h.replace(/<[^>]+>/g, '');
@@ -535,9 +535,9 @@ test('« Tout » porte son nombre, « Tout voir » compte les trois zones et les
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
   assert.ok(src.indexOf("['tout', 'bi-list-ul', 'Tout', nbTout === undefined ? null : nbTout]") !== -1, 'l’onglet Tout a un nombre');
   assert.ok(src.indexOf('total: r.neufs.length + r.attente.length + r.discussion.length + r.reste.length') !== -1, 'total = zones + mois par mois');
-  assert.ok(src.indexOf("_nvSuiteHtml('nvPlus', 'nvToutVoir', _NV_PAS_REGLES, Math.max(0, vue.reste.length - f.limite), vue.total, false,") !== -1, 'le total affiché est le total réel');
-  assert.ok(src.indexOf('garder(surTout, true)') !== -1, '« Tout voir » bascule l’état tout déplié');
-  assert.ok(src.indexOf('Tout replier') !== -1 && src.indexOf('f.limite >= 1000000 ? _NV_REGLES_PREMIERS : 1000000') !== -1, '« Tout replier » revient à trois cartes par rubrique');
+  assert.ok(src.indexOf("idPlus: 'nvPlus', idTout: 'nvToutVoir', pas: _NV_PAS_REGLES, premiers: _NV_REGLES_PREMIERS, reste: vue.reste.length, limite: f.limite, total: vue.total") !== -1, 'le total affiché est le total réel');
+  assert.ok(src.indexOf('} else if (b.id === idTout) {') !== -1, '« Tout voir » bascule l’état tout déplié');
+  assert.ok(src.indexOf('Tout replier') !== -1 && src.indexOf('function () { f.limite = _NV_REGLES_PREMIERS; _nvRedessinerRegles(null); }') !== -1, '« Tout replier » revient à trois cartes par rubrique');
   assert.ok(src.indexOf('var _NV_ZONE_PREMIERS = { nouveau: 3, avenir: 3, discussion: 3 };') !== -1 && src.indexOf('_NV_REGLES_PREMIERS = 3') !== -1, 'trois cartes ouvertes par rubrique');
   // Le total d'un onglet « Tout » est la somme des parties exclusives de nvRepartir.
   const r = L.nvRepartir('regles', [
@@ -545,4 +545,22 @@ test('« Tout » porte son nombre, « Tout voir » compte les trois zones et les
     { id: 'b', date: '2026-01-10', statut: 'en_vigueur' }
   ], '2026-10-26');
   assert.strictEqual(r.neufs.length + r.attente.length + r.discussion.length + r.reste.length, 2);
+});
+
+// La même règle dans toutes les rubriques (Denis, 16/12/2026, consigne 979).
+test('dépliage : de 20 en 20, « Tout voir » devient « Tout replier » quel que soit le chemin, et on peut replier en cours de route', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8').replace(/\r\n/g, '\n');
+  const bloc = src.slice(src.indexOf('function _nvListeCoupee'), src.indexOf('function _nvBrancherListes'));
+  const F = new Function('var _NV_PAS_LISTE = 20; var _NV_ZONE_TITRES = {};' + bloc + 'return { coupee: _nvListeCoupee, liste: _nvSuiteListe };')();
+  const lu = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const cartes = F.coupee('nouveau', Array.from({ length: 45 }, (x, i) => i), (i) => '<b>' + i + '</b>', 3, false, false);
+  assert.equal((cartes.match(/data-nv-autre hidden>/g) || []).length, 42);
+  const depart = lu(F.liste('nouveau', 3, 45, 3, false));
+  assert.ok(depart.includes('Voir les 20 suivants') && depart.includes('Tout voir') && !depart.includes('Tout replier'));
+  const enRoute = lu(F.liste('nouveau', 3, 45, 23, false));
+  assert.ok(enRoute.includes('Voir les 20 suivants') && enRoute.includes('Tout voir') && enRoute.includes('Tout replier'));
+  const auBout = lu(F.liste('nouveau', 3, 45, 45, false));
+  assert.ok(auBout.includes('Tout replier') && !auBout.includes('Tout voir') && !auBout.includes('suivant'));
+  assert.ok(F.coupee('avenir', [1, 2, 3, 4], (i) => String(i), 3, false, false).indexOf('button') === -1, 'jamais un bouton pour une seule carte');
+  assert.ok(src.includes('var _NV_CORRIGES_PREMIERS = 5, _NV_PAS_CORRIGES = 20;'), '« Problèmes corrigés » aussi de 20 en 20');
 });

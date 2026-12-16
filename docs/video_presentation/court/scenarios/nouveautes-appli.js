@@ -31,8 +31,8 @@ module.exports = {
     await o.finDeVoix(0.3);
     await o.bloc('b2');
     // une nouveauté récente qui a son bouton « Essayer » : les autres sont dépliées d'abord
-    await amener(o, '[data-nv-voir-autres]', 420);
-    await o.cliquer(p.locator('[data-nv-voir-autres]').first(), 700); await dormir(0.8);
+    await amener(o, '[data-nv-zsuite] button', 420);
+    await o.cliquer(p.locator('[data-nv-zsuite] button').first(), 700); await dormir(0.8);
     const voulue = p.locator('.nv-fiche-appli:has([data-nv-route="comprendre-le-cadre"])');
     const essai = (await voulue.count()) ? voulue.first() : p.locator('.nv-fiche-appli:has([data-nv-route])').first();
     await essai.evaluate(e => { e.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -330); }); await dormir(0.5);

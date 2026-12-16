@@ -846,3 +846,4 @@
 - 2026-12-16 : « Les aides », film raccourci aux phrases moins tranchées ; à l’écran, plusieurs « fiche » deviennent « aide » et les chiffres du filtre sont mieux expliqués.
 - 2026-12-16 : la question à un assistant se pose dans « Les aides » ; dans les Nouveautés, une aide liée se déplie sur place et « Retour » ramène à votre page ; Dordogne (24) et Haute-Vienne (87) sont séparées dans les fiches.
 - 2026-12-16 : sous une fiche d'aide lue dans les Nouveautés, « Où s'adresser près de chez vous » (département au choix sur place) ; le bouton « Revenir à » reste pendant toute la visite, d'une partie à l'autre.
+- 2026-12-16 : Nouveautés : même dépliage partout (20 suivants, « Tout voir », « Tout replier ») ; renvois vers « Les aides » et « Comprendre le cadre », avec ce qui les distingue.
