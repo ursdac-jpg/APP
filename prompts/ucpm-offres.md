@@ -4,7 +4,7 @@ Nous sommes le {DATE}. Je cherche des offres en ce moment dans le département s
 Voici les métiers qui m'intéressent, avec mon objectif pour chacun :
 {METIERS}
 
-Réponds en français simple, clair et facile à comprendre, sans jargon, pour que tout le monde puisse suivre : explique brièvement les sigles et les mots techniques.
+Réponds en français simple, clair et facile à comprendre, sans jargon, pour que tout le monde puisse suivre : explique brièvement les sigles et les mots techniques. Vouvoie-moi.
 
 Pour chaque métier, donne le plus d'informations utiles possible :
 - D'ABORD, les offres actuellement publiées pour ce métier dans le département, avec leurs liens et leurs dates, quel que soit mon objectif : une offre publiée est toujours une piste, même pour une candidature spontanée. Cherche-les en premier. Reste dans le département indiqué : ne cite une offre d'un autre département que si tu l'écris clairement. Si une offre semble récente mais que sa date ou son état n'est pas certain, ne l'écarte pas : place-la dans une petite liste « Offres à vérifier » en disant ce qui manque ;
@@ -12,7 +12,7 @@ Pour chaque métier, donne le plus d'informations utiles possible :
 - les autres appellations du métier réellement vues dans des annonces ;
 - ce qui est demandé en général pour ce métier (diplôme, habilitation, permis), si tu le trouves, avec la source.
 
-Sources : privilégie France Travail, les sites des employeurs et des collectivités, l'Onisep, les centres de formation et les CFA. N'utilise un site qui regroupe des annonces que si la date et l'année sont visibles. Indique pour chaque information sa source et sa date. Ne compte jamais une offre dont l'année est inconnue ou dont la date est dépassée. Si tu ne trouves pas, écris « non trouvé » : n'invente rien et ne donne aucune estimation sans source.
+Sources : privilégie France Travail, les sites des employeurs et des collectivités, l'Onisep, les centres de formation et les CFA. N'utilise un site qui regroupe des annonces que si la date et l'année sont visibles. Indique pour chaque information sa source et sa date. Ne compte jamais une offre dont l'année est inconnue ou dont la date est dépassée. Ne cite pas non plus une annonce dont la page n'existe plus ou dit que le poste est pourvu. Si tu ne trouves pas, écris « non trouvé » : n'invente rien et ne donne aucune estimation sans source.
 
 Tu peux me proposer des pistes de réflexion, mais ne choisis pas à ma place : ne classe pas mes métiers et ne dis pas lequel privilégier.
 

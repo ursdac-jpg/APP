@@ -143,7 +143,13 @@ Chaque conclusion suit trois temps : le fait observé, ce qu'il signifie pour un
 
 D'abord une phrase courte annonçant que le bilan est prêt — jamais un résumé de son contenu (il n'existe que dans le JSON, pour éviter toute répétition).
 
-Termine IMPÉRATIVEMENT par un bloc de code contenant uniquement du JSON strictement valide, sans aucun texte après. Limite-toi à 2-4 observations argumentées et 2-3 points forts/faibles par axe, et à 3-6 attentes pour l'axe Adéquation : les plus significatifs, jamais une liste exhaustive.
+Termine IMPÉRATIVEMENT par un bloc de code contenant uniquement du JSON strictement valide, sans aucun texte après.
+
+**La réponse doit rester courte, sinon elle est coupée et perdue.** Au-delà de 8 000 caractères environ, la personne ne reçoit rien. Écris le JSON **sans indentation ni ligne vide**, et tiens ces limites :
+- par axe : **une seule** observation argumentée (deux au plus pour Adéquation), une phrase de 25 mots maximum ; `observationsFactuellesLiees` vide sauf observation fournie par l'application ;
+- `pointsForts`, `pointsFaibles` : un élément au plus chacun, quelques mots ; `incoherences` et `risques` : `[]` sauf problème réel ;
+- `premiereImpression`, `ceQuiDonneEnvie`, `ceQuiPeutFreiner`, `syntheseProjectionRecruteur` : **deux phrases** chacun ;
+- 3 `attentes` au plus, **5 `recommandations` au plus**, `contenu` de deux phrases maximum, une seule observation dans `observationsLiees`.
 
 ```json
 {
@@ -193,7 +199,7 @@ Termine IMPÉRATIVEMENT par un bloc de code contenant uniquement du JSON stricte
 Précisions :
 - N'inclus un axe dans `axes` que s'il est réellement évaluable à ce niveau ; sinon il n'apparaît que dans `dimensionsNonEvaluables`.
 - Une liste vide (`incoherences`, `risques`, `alertesPrioritaires`, `attentes`…) est un résultat normal quand rien ne le justifie, jamais une erreur à éviter. Cette règle vaut pour toutes les listes de la réponse.
-- `resumeNarratif` : **4 à 6 phrases**, jamais une seule. L'impression d'ensemble, les deux ou trois points qui pèsent le plus (forts comme faibles, nommés concrètement, jamais en termes vagues), et l'amélioration qui ferait le plus progresser la candidature. Jamais la simple reprise d'un seul axe ni une paraphrase de `premiereImpression`.
+- `resumeNarratif` : **3 à 4 phrases**, jamais une seule. L'impression d'ensemble, les deux ou trois points qui pèsent le plus (forts comme faibles, nommés concrètement, jamais en termes vagues), et l'amélioration qui ferait le plus progresser la candidature. Jamais la simple reprise d'un seul axe ni une paraphrase de `premiereImpression`.
 - `planAction` : identifiants de `recommandations` ordonnés, limité aux priorités `critique`/`haute`, complété si besoin jusqu'à 5-7 maximum — jamais exhaustif.
 - `extraitConcerne` : le passage du CV visé par la recommandation, copié mot pour mot, jamais reconstruit ni approximé. `null` seulement si aucun passage précis n'est concerné (ex. ajouter une rubrique absente). **Pour une recommandation liée à `impact` ou `credibilite` qui vise une expérience précise, il doit contenir un passage exact de CETTE expérience** (poste ou mission), jamais `null` : c'est lui qui rattache la recommandation à la bonne expérience. Les `id` (recommandations, alertes) sont courts, stables, jamais répétés (`reco-1`, `alerte-1`).
 - `phraseAChiffrer` : une **phrase courte à la première personne, prête à figurer dans le CV, avec des `___`** là où la personne complétera. **Vise d'abord un chiffre** (volume, effectif, budget, fréquence, durée) sur une recommandation liée à `impact` ou `credibilite`. **Si le CV est trop peu détaillé pour qu'un chiffre ait un sens, ou si le manque le plus utile est ailleurs, vise un autre élément concret absent** : ce que la personne faisait précisément, pour qui, avec quels outils, dans quel contexte, avec quel résultat. Objectif constant : une phrase à compléter qui **étoffe ce point précis**. Jamais un chiffre, un détail ou un ordre de grandeur inventé. Exemples : `"Sur ce poste, j'accueillais en moyenne ___ personnes par jour."` ; `"Concrètement, je m'occupais surtout de ___ et de ___, pour ___."`. `null` (ou absent) seulement quand la recommandation ne porte pas sur le contenu d'une expérience.

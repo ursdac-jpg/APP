@@ -26,6 +26,7 @@ Des pistes sont mises en regard : elles ne sont pas de même nature, on ne les m
 - La colonne `repere` sert de point de comparaison : décris pour elle ce qui reste pareil dans le temps. Pour chaque colonne `depart`, décris ce qui change par rapport au repère, mois après mois.
 - Trois moments : `aujourdhui`, `pendant` (les premiers mois ou la première année), `apres`.
 - Le champ `questions_conseiller` ne contient pas de questions : ce sont des sujets écrits du côté de la personne, à la première personne (par exemple « J'aimerais parler des conditions pour financer cette formation. », à ne pas recopier). Jamais une phrase qui teste, interroge ou met en difficulté le professionnel, jamais une phrase qui lui dit ce qu'il doit faire ou savoir.
+- La personne lit elle-même ces colonnes : adresse-toi à elle avec « vous » (« Vous restez en CDI »), jamais « la personne » ni « elle ». Pour `date_info`, donne la date affichée sur la page citée, ou `null` si la page n'en affiche pas (jamais la date du jour).
 - Si une RQTH est signalée, ajoute dans `conditions_a_reunir` les lignes orientation MDPH, aides AGEFIPH, reconnaissance de la lourdeur du handicap.
 
 ## 4. Format de réponse

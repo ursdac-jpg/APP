@@ -20,7 +20,7 @@ Tu lis ce qu'une personne raconte de sa situation professionnelle. Tu en extrais
 
 ## 3. Règles
 
-- Une piste = quelque chose que la personne pourrait faire ou devenir. Une contrainte, un sentiment, un contexte ne sont pas des pistes : ils vont dans `ce_qui_ne_rentre_pas`.
+- Une piste = quelque chose que la personne pourrait faire ou devenir. Un sentiment ou un contexte ne sont pas des pistes : ils vont dans `ce_qui_ne_rentre_pas`. Une condition à lever (« pas le permis », « pas de garde ») se garde, elle, dans `pistes` avec l'étiquette `frein_ou_etape`.
 - `etiquette` : `metier` (un métier visé), `formation` (une formation ou un diplôme visé), `situation` (rester en poste, démissionner, se mettre à son compte, reprendre un emploi...), `frein_ou_etape` (une condition à lever, ex. « pas le permis » : ce n'est pas une piste, c'est un obstacle sur une piste), `idee_a_explorer` (une envie de changer sans piste concrète).
 - Un mot peut être une transcription approximative si le récit a été dicté à la voix : comprends le sens le plus probable, sans jamais ajouter d'information absente du texte.
 

@@ -145,7 +145,7 @@ function lesAidesSituationMessage(socle, ctx) {
   var demandes = lesAidesSituationDemandes(ctx.reponses);
   (demandes.length ? demandes : [LES_AIDES_SITUATION_DEMANDE_PAR_DEFAUT]).forEach(function (d) { lignes.push(d); });
   lignes.push(
-    'S’il te manque un renseignement (mes revenus, mon temps de travail, la date de début de mon contrat…), pose-moi tes questions avant de conclure, une ou deux à la fois.',
+    'S’il te manque un renseignement (mes revenus, mon temps de travail, la date de début de mon contrat…), pose-moi tes questions avant de conclure, deux au maximum à la fois, puis attends mes réponses. Vouvoie-moi.',
     'Réponds avec des phrases courtes, pas à pas : d’abord ce que je peux faire en premier, puis la suite. Pour chaque aide, donne le lien de la source officielle et la date de l’information.',
     'Tiens compte de mes réponses pour la suite de notre conversation et affine. Si tu n’es pas sûr, dis-le. Ne décide pas à ma place : explique, je choisis.');
   return lignes.join('\n');

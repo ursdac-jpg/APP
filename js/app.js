@@ -36105,8 +36105,8 @@ function chargerFragmentGardeFouReponse() {
   return _promesseGardeFouReponse;
 }
 
-// Les notes de version écrites en tête des fichiers de prompts (« ### VERSION ... ») servent au suivi : elles ne partent jamais chez l'assistant de la personne.
-function sansNotesDeVersion(texte) { return String(texte || '').replace(/^#{2,4} *VERSION \d.*(\r?\n|$)/gm, ''); }
+// Les notes écrites en tête des fichiers de prompts (« # PROMPT ... », « ### À coller ... », « ### VERSION ... », commentaire) servent au suivi : elles ne partent jamais chez l'assistant de la personne.
+function sansNotesDeVersion(texte) { return String(texte || '').replace(/^\s*<!--[\s\S]*?-->\s*/, '').replace(/^(#{2,4} *VERSION \d|# PROMPT\b|### À coller\b).*(\r?\n|$)/gm, ''); }
 
 function chargerPromptsExternes() {
   if (typeof fetch !== 'function') { return; } // navigateur trop ancien : reste sur le texte par defaut

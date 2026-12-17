@@ -24,7 +24,9 @@ function ucpmChargerPrompt(cle, fichier) {
     if (!r.ok) { throw new Error('prompt introuvable : ' + fichier); }
     return r.text();
   }).then(function (t) {
-    var texte = String(t || '').trim();
+    var texte = String(t || '');
+    if (typeof sansNotesDeVersion === 'function') { texte = sansNotesDeVersion(texte); }
+    texte = texte.trim();
     if (!texte) { throw new Error('prompt vide : ' + fichier); }
     if (texte.indexOf('{{VOIX_HUMAINE}}') === -1) { return texte; }
     // Fragment commun « voix humaine » (prompts/_voix-humaine.md) : celui déjà chargé par l'application, sinon chargé ici ; s'il manque, le repère disparaît.

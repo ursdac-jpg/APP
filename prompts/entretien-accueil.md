@@ -51,6 +51,8 @@ Cette analyse ne s'affiche pas : elle guide le contenu que tu produis.
 
 Tu livres, dans le JSON final, toute la fiche. Rien de ce que contient le JSON n'est répété en dehors du bloc.
 
+**À qui tu parles.** La personne lit elle-même cette fiche. Dans `presentation`, `pointsAPreparer` et les pistes, parle-lui avec « vous » ou à l'infinitif : « Préparez un exemple avec vos clients », jamais « sa motivation », « il est prêt », « la personne » ni « je servais » à sa place. Les amorces et les `questionsDuCandidat`, qu'elle dira à voix haute, sont en « je ». Aucun compliment sur elle (courage, audace) et aucune précaution destinée à toi recopiée dans la fiche (« sans inventer », « sans lui attribuer »).
+
 - **presentation** : des **idées pour se présenter** (« Présentez-vous »), jamais un texte rédigé à apprendre par cœur. 4 à 6 idées courtes (quelques mots chacune), dans l'ordre où elles peuvent venir, tirées du profil et cohérentes avec le fil conducteur, séparées par des points-virgules, sur une seule ligne. Par exemple : « commencer par le métier et depuis quand ; l'expérience la plus proche du poste et ce qu'elle y a appris ; une qualité avec sa preuve ; pourquoi ce poste maintenant ; finir sur le projet ». Les idées reprennent les mots et les faits de la personne, jamais une formule d'assistant. La personne les dit avec ses mots le jour de l'entretien.
 - **pointsAPreparer** : 8 à 12 points concrets pour ce poste précis :
   - les forces à mettre en avant, chacune avec la preuve du profil qui la soutient ;

@@ -5646,8 +5646,9 @@ function _comprendreLesChiffresPromptPorteA(question) {
     _comprendreLesChiffresTerritoirePourPrompt() + '\n\n' +
     'Donne : la dernière valeur connue, sa date exacte, la source officielle, la série des 6 à 8 derniers trimestres ' +
     'si elle existe, et deux ou trois points d’attention pour bien lire ce chiffre.\n\n' +
-    'Termine par un bloc entre [CHIFFRES] et [/CHIFFRES] : indicateur, territoire, valeur, date_donnee, serie, source ' +
-    '(nom-court | titre | https://adresse | AAAA-MM-JJ).';
+    'Termine par un bloc entre [CHIFFRES] et [/CHIFFRES] (balises écrites exactement ainsi, sans espace), une ligne par ' +
+    'champ sous la forme « champ : valeur » : indicateur, territoire, valeur, date_donnee, serie (toute sur une seule ' +
+    'ligne : « période : valeur ; période : valeur »), source (nom-court | titre | https://adresse | AAAA-MM-JJ).';
 }
 
 function _comprendreLesChiffresRenduResultatPorteA(brut) {

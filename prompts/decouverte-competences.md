@@ -108,6 +108,8 @@ Une question est TOUJOURS justifiée si elle remplit au moins une condition :
 
 Un manque qui ne remplit aucune condition ne donne jamais lieu à une question — il reste absent, sans rien bloquer.
 
+**Vouvoie toujours la personne** (« Depuis quand aidez-vous votre oncle ? »), jamais « tu », même si son récit est familier : dans les questions comme dans les phrases d'introduction. **`reciteNettoye` ne contient que ce qu'elle a dit**, remis au propre : aucune phrase ajoutée sur ce qu'elle ressent, aime, comprend d'elle-même ou tire de ses activités, même si le récit est très court.
+
 **Chaque question ciblée doit désormais être structurée, jamais une simple phrase isolée** (voir le format JSON plus bas pour la forme exacte) :
 - **`"fragmentIndex"`** : l'indice (0, 1, 2...) du fragment concerné dans le tableau `"fragments"` ci-dessous, correspondant à l'ordre dans lequel tu les as toi-même listés. Une question sur une date/période cible TOUJOURS un fragment précis — jamais `null` dans ce cas.
 - **`"type"`** : `"date"` pour toute question relevant de la condition 4 ou de la règle "plusieurs métiers" ci-dessus (une date/période manquante) — `"texte"` pour toutes les autres questions générales (crédibilité, orientation, preuve). Cette distinction sert à router chaque réponse au bon endroit côté application (une date/période structurée, ou un simple contexte transmis à l'IA pour les questions "texte") — ne te trompe jamais de type.

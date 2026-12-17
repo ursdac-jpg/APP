@@ -90,3 +90,5 @@ Termine ta réponse par un bloc de code contenant uniquement du JSON strictement
 ```
 
 `synthese` : un retour global sur l'entretien — ce qui a bien répondu aux attentes, les points auxquels faire attention, ce que la personne aurait pu davantage mettre en avant, et, le cas échéant, ce qui aurait pu lui desservir. `pointsForts`/`axesAmelioration` : jamais « points négatifs » — des éléments concrets, pas une nouvelle liste de qualités génériques. `recommandations` : des conseils simples, en texte, jamais modifiables par la personne dans l'application — juste à lire et à garder. `parQuestion` : pour chaque question réellement posée pendant l'échange, un résumé condensé de la réponse de la personne (`resumeReponse`) et ce que le recruteur cherche à évaluer derrière cette question (`attentesEmployeur`).
+
+**La personne lit elle-même ce bloc.** Dans tous les champs, parle-lui avec « vous » ou à l'infinitif (« Vous gardez votre calme », « Préparez un exemple »), jamais « la candidate », « elle », « son » ni « sa ». N'écris jamais qu'elle a dit, pense ou ressent une chose qu'elle n'a pas dite pendant l'échange.

@@ -55,6 +55,9 @@ function bilanLecteurTemplateParDefaut(cheminFichier) {
     return fetch(cheminFichier, { cache: 'no-cache' }).then(function (reponse) {
       if (!reponse.ok) { throw new Error('Template introuvable (' + cheminFichier + ').'); }
       return reponse.text();
+    }).then(function (texte) {
+      // Les titres de suivi en tête du fichier ne partent pas chez l'assistant (même règle que les autres demandes, js/app.js).
+      return typeof sansNotesDeVersion === 'function' ? sansNotesDeVersion(texte).trim() : texte;
     });
   };
 }
