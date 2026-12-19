@@ -77,6 +77,16 @@ function genererDocxComposeur(dossierSource, variantesChoisies, idTheme, formatP
   var sansAccropcheEffectif = sansAccroche || !!(theme && theme.lettreJointe);
   if (sansAccropcheEffectif && objetCV.profil) { objetCV.profil = { profilIA: '', profilUtilisateur: '' }; }
 
+  // Les compétences du CV à l'écran (cases cochées) remplacent le tri et les plafonds de ce moteur (consigne 1005).
+  // Les qualités passent dans leur bloc à part, comme sur le PDF.
+  var duCV = (typeof _cvAvecCompetencesDuCV === 'function') ? _cvAvecCompetencesDuCV(objetCV) : objetCV;
+  var cochees = duCV !== objetCV ? { pro: duCV.competences.savoirFaire, comp: duCV.competences.savoirEtre.map(function (c) { return { competence: c }; }) } : null;
+  if (cochees) {
+    objetCV = duCV;
+    objetCV.competences = { savoirFaire: cochees.pro, savoirEtre: [], savoirs: [] };
+    objetCV.competencesPersonnelles = cochees.comp;
+  }
+
   var profil = composeurAnalyserProfil(objetCV, dossierSource.objectif);
   var decisions = composeurAppliquerRegles(profil);
   // TACHE (chantier Mini CV A5 -- refonte Portrait) : dossierSource
@@ -85,6 +95,11 @@ function genererDocxComposeur(dossierSource, variantesChoisies, idTheme, formatP
   // unifierEtPlafonnerCompetences() (js/app.js) telle quelle, jamais une
   // 2e logique de fusion/tri de competences ecrite a la main.
   var composition = composeurComposer(objetCV, profil, decisions, variantesChoisies || {}, formatPage, theme, dossierSource, recommandationsIACV);
+  if (cochees) {
+    var retenu = composition.contenuRetenu || composition;   // A4 : contenuRetenu ; Mini CV : à plat
+    retenu.competences = cochees.pro;
+    retenu.competencesPersonnelles = cochees.comp;
+  }
 
   return chargerLibrairieDocxNatif().then(function (docx) {
     var document = composeurConstruireDocument(docx, objetCV, composition, theme);

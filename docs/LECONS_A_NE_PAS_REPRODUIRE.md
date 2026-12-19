@@ -2282,3 +2282,7 @@ Symptôme : dans un lot de 24 fiches, une fiche sautée à la recherche sur la c
 ## 9.302 Annoncer une consigne absente d'un message sans la chercher dans le code (18/12/2026)
 - Symptôme : j'ai écrit que le message des lettres de « Un CV, plusieurs métiers » n'avait pas de consigne de genre, après une recherche trop étroite (une expression régulière qui ne pouvait pas trouver la ligne). La consigne existait (`ucpmGenreTexte`) ; c'est l'assistant qui ne l'avait pas suivie.
 - Règle : avant de dire qu'un message ne contient pas une consigne, chercher dans le modèle (`prompts/*.md`) et dans le constructeur du module, pas seulement dans le texte copié, et lire un exemple de la ligne.
+
+## 9.303 Annoncer une limite d’après une recherche de mots, sans essayer (19/12/2026)
+- Symptôme : j’ai écrit à Denis que le Word ne suivait pas les cases cochées à la mise en page, parce que le nom du réglage n’apparaissait que dans les fichiers du PDF. Faux : le Word est tiré du rendu PDF lui-même.
+- Règle : avant d’annoncer qu’une sortie (Word, PDF, texte copié) ne suit pas un réglage, fabriquer le fichier avec ce réglage et le lire.

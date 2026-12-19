@@ -689,6 +689,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
       return pool;
     };
     window._mepCompetencesAffichees = {
+      signature: (typeof _cvSignatureCompetences === 'function') ? _cvSignatureCompetences() : '',
       pro: competencesPro.filter(function (x) { return retirees.indexOf(x) === -1; }),
       comp: competencesComp.filter(function (x) { return retirees.indexOf(x) === -1; }),
       poolPro: avecAjoutees(reunir(versTextes(opts.competencesProfessionnelles || contenu.competences), versTextes(reservoir.pro)), (opts.competencesAjoutees || {}).pro),

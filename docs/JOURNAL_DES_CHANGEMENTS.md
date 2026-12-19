@@ -14,6 +14,9 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-19 | Mon CV, exporter | Le Word de secours reprend les compétences cochées ; en Mini CV, il se fabrique de nouveau | à condenser
+2026-12-19 | Mon CV, exporter | « Copier le texte » et le fichier Canva reprennent les compétences et les qualités cochées sur le CV |
+2026-12-19 | Mon CV, mise en page | Les savoirs du métier visé sont proposés à cocher, plus écrits d’office ; un bloc de compétences vide le dit et mène à la liste |
 2026-12-19 | Mon CV, mise en page | Les qualités attendues du métier sont proposées à cocher, plus ajoutées d’office ; plus de « Motivation, Apprentissage » de remplacement |
 2026-12-19 | Réponses de l’assistant, dépôt d’un CV, Mon plan | Points à vérifier affichés (durées, accords) ; savoirs du métier non montrés écartés ; rue et nom en tête de CV repérés ; CV gardé en version masquée ; sujet de rendez-vous garanti dans Mon plan |
 2026-12-19 | Comprendre le cadre, affichage, Reformuler mon CV | Textes du cadre sans « on » ; titres dégagés du bouton de droite sur téléphone et petit écran ; un intitulé identique n’est plus signalé comme rapproché | à condenser
@@ -907,3 +910,4 @@
 - 2026-12-19 : « Employeurs près de chez moi » : 38 grandes entreprises de Haute-Vienne ajoutées.
 - 2026-12-19 : « Employeurs près de chez moi » : adresses affichées en double et liens qui ne menaient nulle part retirés.
 - 2026-12-19 : « Employeurs près de chez moi » : plus de quatre cents employeurs de Dordogne ajoutés (commerces, garages, artisans, bâtiment).
+- 2026-12-19 : « Employeurs près de chez moi » : noms de fiches de Dordogne simplifiés.

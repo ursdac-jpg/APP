@@ -416,6 +416,7 @@ function genererDocxNatifCVFormat(modeleId, couleurId, formatPage, sansAccroche)
   }
 
   return promesseObjet.then(function (objetCV) {
+    if (typeof _cvAvecCompetencesDuCV === 'function') { objetCV = _cvAvecCompetencesDuCV(objetCV); }
     if (sansAccroche && objetCV.profil) { objetCV.profil = { profilIA: '', profilUtilisateur: '' }; }
     return chargerLibrairieDocxNatif().then(function (docx) {
       var document = _dnConstruireDocumentAvecOptions(docx, objetCV, modeleId, couleurId, formatPage);

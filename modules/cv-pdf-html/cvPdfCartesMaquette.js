@@ -1536,26 +1536,34 @@ function _mepHtmlMentionSecteurMq() {
 function _mepHtmlQualitesMetierMq() {
   var qualites = window._mepQualitesMetier || [];
   var mention = _mepHtmlMentionSecteurMq();
-  // Les qualites attendues sont des competences comportementales : rubrique masquee = rien a proposer.
-  if (!qualites.length || !_mepAfficherCompActif('comp')) { return mention; }
-  var aff = window._mepCompetencesAffichees || { comp: [] };
-  if (!qualites.some(function (q) { return aff.comp.indexOf(q) === -1; })) { return mention; }
-  return mention + '<p class="sous">Des qualit&eacute;s sont souvent attendues pour ce m&eacute;tier. Elles ne sont pas ajout&eacute;es &agrave; votre place : avec &laquo;&nbsp;Les montrer et les choisir&nbsp;&raquo;, cochez celles qui vous ressemblent.</p>';
+  // Rubrique masquee = rien a proposer.
+  var aff = window._mepCompetencesAffichees || { pro: [], comp: [] };
+  var reste = function (cle, liste) { return _mepAfficherCompActif(cle) && liste.some(function (x) { return (aff[cle] || []).indexOf(x) === -1; }); };
+  var pro = reste('pro', window._mepProAttendues || []);
+  var comp = reste('comp', qualites);
+  if (!pro && !comp) { return mention; }
+  var quoi = pro && comp ? 'Des comp&eacute;tences et des qualit&eacute;s' : (pro ? 'Des comp&eacute;tences' : 'Des qualit&eacute;s');
+  return mention + '<p class="sous">' + quoi + ' sont souvent attendues pour ce m&eacute;tier. Elles ne sont pas ajout&eacute;es &agrave; votre place : avec &laquo;&nbsp;Les montrer et les choisir&nbsp;&raquo;, cochez celles qui vous correspondent.</p>';
 }
-// Mode simple : un CV sans aucune qualite le dit, avec un bouton vers la liste a cocher (la liste n'existe que dans « Plus d'options »).
-function _mepMajAvisQualites(aff) {
+// Mode simple : un bloc de competences vide le dit, avec un bouton vers la liste a cocher (la liste n'existe que dans « Plus d'options »).
+var _MEP_AVIS_BLOC_VIDE = {
+  comp: { id: 'mepAvisQualites', pool: 'poolComp', liste: 'mepPickComp', phrase: 'Votre CV n’affiche aucune qualité. Vous pouvez cocher celles qui vous ressemblent.', bouton: 'Choisir mes qualités' },
+  pro: { id: 'mepAvisSavoirs', pool: 'poolPro', liste: 'mepPickPro', phrase: 'Votre CV n’affiche aucune compétence professionnelle. Vous pouvez cocher celles que vous avez.', bouton: 'Choisir mes compétences' }
+};
+function _mepMajAvisBlocVide(cle, aff) {
   var apercu = document.getElementById('zonePdfInlineCV');
   if (!apercu || !apercu.parentNode) { return; }
-  var zone = document.getElementById('mepAvisQualites');
-  var utile = typeof _mepModeSimple === 'function' && _mepModeSimple() && _mepAfficherCompActif('comp') && !aff.comp.length && (aff.poolComp || []).length > 0;
+  var avis = _MEP_AVIS_BLOC_VIDE[cle];
+  var zone = document.getElementById(avis.id);
+  var utile = typeof _mepModeSimple === 'function' && _mepModeSimple() && _mepAfficherCompActif(cle) && !(cle === 'pro' && window._mepProSansEffetC) &&
+    !aff[cle].length && (aff[avis.pool] || []).length > 0;
   if (!utile) { if (zone) { zone.parentNode.removeChild(zone); } return; }
   if (zone) { return; }
   zone = document.createElement('div');
-  zone.id = 'mepAvisQualites';
+  zone.id = avis.id;
   zone.className = 'info-auto';
   zone.style.cssText = 'margin-top:0.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.8rem;';
-  zone.innerHTML = '<span>Votre CV n’affiche aucune qualité. Vous pouvez cocher celles qui vous ressemblent.</span>' +
-    '<button type="button" class="mep-btn">Choisir mes qualités</button>';
+  zone.innerHTML = '<span>' + avis.phrase + '</span><button type="button" class="mep-btn">' + avis.bouton + '</button>';
   apercu.parentNode.insertBefore(zone, apercu.nextSibling);
   zone.querySelector('button').addEventListener('click', function () {
     _mepCartesOuvertes.cComp = true;
@@ -1563,7 +1571,7 @@ function _mepMajAvisQualites(aff) {
     _assurerReglagesMiseEnPageCV();
     dossier.reglagesMiseEnPageCV.optionsOuvertes = true;
     _mepRerendre();
-    setTimeout(function () { var z = document.getElementById('mepPickComp'); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 500);
+    setTimeout(function () { var z = document.getElementById(avis.liste); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 500);
   });
 }
 // Nombre de certifications du dossier, et etat reel de la case « Certifications » (rubrique a part) : explicite (vrai / faux) si la personne a choisi,
@@ -2086,7 +2094,8 @@ function _mepMajCompetencesMq() {
   var aff = window._mepCompetencesAffichees;
   if (!aff) { return; }
   var choix = _mepEtatChoixMq();
-  _mepMajAvisQualites(aff);
+  _mepMajAvisBlocVide('comp', aff);
+  _mepMajAvisBlocVide('pro', aff);
   [['pro', aff.pro, aff.poolPro || [], choix.competencesProChoisies, 'Pro', 'pro'],
    ['comp', aff.comp, aff.poolComp || [], choix.competencesCompChoisies, 'Comp', 'comportementales']].forEach(function (d) {
     var cle = d[0], affichees = d[1], pool = d[2], perso = !!d[3];

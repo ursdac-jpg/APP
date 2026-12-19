@@ -24,7 +24,7 @@
 
    Depend, au moment de l'appel (pas au chargement du fichier), de
    quelques fonctions/variables globales declarees dans js/app.js
-   (deduireCompetences, obtenirSavoirs, categorieCompetence) : comme
+   (deduireCompetences, savoirsDeLaPersonne, categorieCompetence) : comme
    cette fonction n'est jamais appelee avant une interaction de la
    personne (bouton export, ouverture de l'editeur...), l'ordre de
    chargement des <script> n'a pas d'impact.
@@ -44,11 +44,12 @@ function extraireDonneesCV(dossierSource) {
   // TACHE (dette technique, chantier 2) : utilise desormais les fonctions
   // canoniques savoirFaireActuels()/savoirEtreActuels() (app.js) au lieu de
   // reimplementer localement le meme filtre -- meme garde defensive
-  // typeof que pour deduireCompetences()/obtenirSavoirs() ci-dessous
+  // typeof que pour deduireCompetences()/savoirsDeLaPersonne() ci-dessous
   // (ce fichier peut en principe etre charge/appele independamment).
   var savoirFaire = (typeof savoirFaireActuels === 'function') ? savoirFaireActuels() : [];
   var savoirEtre = (typeof savoirEtreActuels === 'function') ? savoirEtreActuels() : [];
-  var savoirs = (typeof obtenirSavoirs === 'function') ? obtenirSavoirs() : [];
+  // Seuls les savoirs de la personne vont sur le CV ; ceux de la fiche d'un métier ou d'un secteur sont proposés à cocher (cvPdfDonnees.js), jamais écrits d'office (consigne 1003).
+  var savoirs = (typeof savoirsDeLaPersonne === 'function') ? savoirsDeLaPersonne() : [];
   // MODE FIDELE (Lot 7, voie 3 de « Reprendre mon CV », 26/10/2026) : seules les listes ECRITES par la personne (competencesCV, savoirEtreCV, savoirsCV) sont lues.
   // Ni competence deduite des loisirs ou des actions, ni savoir devine d'apres des metiers qui ressemblent au profil, ni rangement par le catalogue : une competence
   // rangee sous « Competences » reste professionnelle, une qualite reste comportementale. Eteint partout ailleurs (d.modeFidele n'est vrai que pour cette voie).

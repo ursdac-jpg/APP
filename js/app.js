@@ -12022,8 +12022,10 @@ var CONFIG_BLOC_PROFIL = {
       complet: function () { return obtenirSavoirs().length > 0; },
       fermetureManuelleUniquement: true,
       contenuHTML: function () {
+        // La liste garde les savoirs du métier visé, mais le CV ne les écrit pas seul (consigne 1003) : le dire ici.
+        var noteMetier = savoirsAjoutesParLeMetier().length ? '<p class="small text-muted mt-2 mb-0">Ceux qui viennent du métier visé ne sont pas écrits sur votre CV : à la mise en page, cochez ceux que vous avez.</p>' : '';
         return contenuCompetencesProfilFamille(competencesProfilParFamille().savoirs, 'bg-info',
-          'Les savoirs, ce sont vos connaissances théoriques ou techniques : un vocabulaire, une réglementation, une méthode que vous maîtrisez. Certains sont propres à un domaine précis, d’autres se retrouvent dans plusieurs métiers proches - les repérer permet d’élargir le champ des possibles, pas seulement de confirmer ce que vous savez déjà.');
+          'Les savoirs, ce sont vos connaissances théoriques ou techniques : un vocabulaire, une réglementation, une méthode que vous maîtrisez. Certains sont propres à un domaine précis, d’autres se retrouvent dans plusieurs métiers proches - les repérer permet d’élargir le champ des possibles, pas seulement de confirmer ce que vous savez déjà.') + noteMetier;
       },
       masquerIndicateurCompletion: true
     }
@@ -15372,7 +15374,7 @@ function wireRectExporter(rerender) {
           ? construireObjetCVPourExport(modele)
           : Promise.resolve(normaliserDonneesCV(dossier));
         promesse.then(function (objetCV) {
-          var texte = (typeof genererBlocsTexteCV === 'function') ? genererBlocsTexteCV(objetCV) : '';
+          var texte = (typeof genererBlocsTexteCV === 'function') ? genererBlocsTexteCV(_cvAvecCompetencesDuCV(objetCV)) : '';
           copierTexteVersPressePapier(texte, btn);
           marquerDocumentEnregistre('cv');
           trackEvenement('cv_telecharge', { format: 'copie-texte' });
@@ -34279,9 +34281,14 @@ function genererBlobDocumentActif(type) {
             : couleur;
           return genererDocxComposeur(dossier, {}, themeAEnvoyer, etat.formatPage, etat.sansAccroche);
         }
+        // Mini CV (A5) : ses deux modèles sont dessinés par le moteur ci-dessus (comme dans formatA5CV.js) ; sans ce renvoi, le secours ne fabriquait rien.
+        if (etat.formatPage === 'A5' && typeof genererDocxComposeur === 'function') {
+          return genererDocxComposeur(dossier, {}, couleur, 'A5-' + (modele === 'paysage' ? 'paysage' : 'portrait'), etat.sansAccroche);
+        }
         // TACHE (retour utilisateur : "sans accroche") : efface la copie
         // locale "donnees" (déjà une reconstruction propre à cette
         // génération, jamais dossier.profil lui-même).
+        donnees = _cvAvecCompetencesDuCV(donnees);
         if (etat.sansAccroche && donnees.profil) { donnees.profil = { profilIA: '', profilUtilisateur: '' }; }
         if (typeof _dnConstruireDocumentAvecOptions === 'function') {
           return chargerLibrairieDocxNatif().then(function (docx) {
@@ -35022,7 +35029,7 @@ function brancherEvenementsResultats() {
           var promesseObjetTexte = (typeof construireObjetCVPourExport === 'function')
             ? construireObjetCVPourExport(modelePourTexte)
             : Promise.resolve(normaliserDonneesCV(dossier));
-          promesseObjetTexte.then(function (objetCV) { copierEtConfirmer(genererBlocsTexteCV(objetCV)); });
+          promesseObjetTexte.then(function (objetCV) { copierEtConfirmer(genererBlocsTexteCV(_cvAvecCompetencesDuCV(objetCV))); });
         } else if (type === 'lettre' && typeof genererBlocsTexteLettre === 'function') {
           copierEtConfirmer(genererBlocsTexteLettre(normaliserDonneesLettre(dossier)));
         } else if (type === 'entretien' && typeof genererBlocsTexteEntretien === 'function') {
@@ -39500,13 +39507,27 @@ function promptCache(type, profilTexte) {
 // - Ajout de tous les champs deja existants dans le dossier mais absents du
 //   CSV jusqu'ici : lieu de chaque experience, permis, contrat(s) recherches,
 //   temps de travail, certifications, loisirs, engagements.
+// Ce que la personne voit sur son CV (cases cochées comprises) : le Word est tiré de ce rendu ; le texte à copier, le fichier Canva et le Word de secours le reprennent d'ici (consignes 1004 et 1005).
+function _cvSignatureCompetences() {
+  return JSON.stringify([dossier.identite, dossier.experiences, dossier.metierCible, dossier.competencesCV, dossier.savoirEtreCV, dossier.savoirsCV, dossier.competencesProfilRetirees]);
+}
+// La liste du rendu ne sert que si le dossier n'a pas changé depuis (autre personne, fichier rouvert) ; sinon l'objet reste tel quel.
+function _cvAvecCompetencesDuCV(objetCV) {
+  var aff = (typeof window !== 'undefined') ? window._mepCompetencesAffichees : null;
+  if (!objetCV || !aff || aff.signature !== _cvSignatureCompetences()) { return objetCV; }
+  var copie = Object.assign({}, objetCV);
+  copie.competences = { savoirFaire: aff.pro.slice(), savoirEtre: aff.comp.slice(), savoirs: [] };
+  copie.competencesPersonnelles = [];   // déjà dans les qualités ci-dessus : jamais deux fois, jamais une qualité décochée
+  return copie;
+}
+
 function genererCSVCanva(inclureIdentite) {
   if (inclureIdentite === undefined) { inclureIdentite = true; }
   // TACHE (modules/cv-core) : lecture de "dossier" desormais deleguee a
   // extraireDonneesCV() (modules/cv-core/extraireDonneesCV.js), partagee
   // avec normaliserDonneesCV() -- une seule logique d'extraction, pas deux.
   // Le comportement et la sortie CSV restent strictement identiques.
-  var donnees = extraireDonneesCV(dossier);
+  var donnees = _cvAvecCompetencesDuCV(extraireDonneesCV(dossier));
   var id = donnees.identite;
   var texteAmeliore = (donnees.texteAmelioreCanva || '').trim();
 

@@ -12,7 +12,7 @@ const ctx = { console: console };
 ctx.window = ctx; ctx.globalThis = ctx;
 ctx.savoirFaireActuels = () => ['Déduit des loisirs'];
 ctx.savoirEtreActuels = () => ['Endurance'];
-ctx.obtenirSavoirs = () => ['Savoir deviné d’après un métier'];
+ctx.savoirsDeLaPersonne = () => ['Savoir deviné d’après un métier'];
 vm.createContext(ctx);
 ['modules/cv-core/extraireDonneesCV.js', 'modules/cv-core/normaliserDonneesCV.js'].forEach((f) => {
   vm.runInContext(fs.readFileSync(path.join(racine, f), 'utf8'), ctx, { filename: f });

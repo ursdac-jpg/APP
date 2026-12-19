@@ -11,7 +11,17 @@ test('CV : les compétences retirées sortent des trois familles, les autres res
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'modules', 'cv-core', 'extraireDonneesCV.js'), 'utf8'), ctx);
   ctx.savoirFaireActuels = () => ['Soins', 'Accompagnement'];
   ctx.savoirEtreActuels = () => ['Patience', 'Écoute'];
-  ctx.obtenirSavoirs = () => ['Gestes de premiers secours', 'Connaissance du handicap'];
+  ctx.savoirsDeLaPersonne = () => ['Gestes de premiers secours', 'Connaissance du handicap'];
   const c = ctx.extraireDonneesCV({ competencesProfilRetirees: { Soins: true, Patience: true, 'Gestes de premiers secours': true } }).competences;
   assert.deepEqual(JSON.parse(JSON.stringify(c)), { savoirFaire: ['Accompagnement'], savoirEtre: ['Écoute'], savoirs: ['Connaissance du handicap'] });
+});
+
+test('CV : les savoirs de la fiche du métier visé ne sont jamais écrits seuls (consigne 1003)', () => {
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'modules', 'cv-core', 'extraireDonneesCV.js'), 'utf8'), ctx);
+  ctx.savoirsDeLaPersonne = () => ['Gestes de premiers secours'];
+  ctx.obtenirSavoirs = () => ['Gestes de premiers secours', 'Protocoles de soins'];
+  const c = ctx.extraireDonneesCV({ metierCible: 'Aide-soignant' }).competences;
+  assert.deepEqual(JSON.parse(JSON.stringify(c.savoirs)), ['Gestes de premiers secours']);
 });

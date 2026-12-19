@@ -585,3 +585,7 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 ## 19/12/2026 : « 7 intitulés rapprochés » alors qu'ils sont identiques (Reformuler mon CV)
 
 Cause : l'assistant recopie l'intitulé d'origine à l'identique et toute valeur présente comptait comme un changement. Corrigé : `_reformulerCvIntituleChange` (data/metiers.js), test ajouté.
+
+## 19/12/2026 : en Mini CV (A5), le Word de secours ne fabriquait rien
+
+Symptôme : si la fabrication principale du Word échouait en Mini CV, le secours s’arrêtait sur « Modele non couvert ». Cause : les modèles « portrait » et « paysage » n’étaient pas renvoyés vers le moteur qui les dessine (`genererBlobDocumentActif`, js/app.js). Corrigé ; vérifié dans le navigateur en forçant l’échec.

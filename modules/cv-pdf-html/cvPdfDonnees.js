@@ -324,6 +324,12 @@ function construireDonneesPdfCV(dossierSource, formatPage, bandeauDisponibilite,
         { origine: 'secteur', liste: [].concat((refSecteur && refSecteur.savoirFaire) || [], (refSecteur && refSecteur.savoirs) || []) }
       ]).map(function (c) { return c.competence; })
     : [];
+  // Tout savoir que « Votre profil » montre d'après le métier visé reste à cocher sous son libellé : le rapprochement de mots proches (« Soins ») ne l'écarte pas.
+  if (typeof savoirsAjoutesParLeMetier === 'function') {
+    var cleExacte = function (t) { return String(t).trim().toLowerCase(); };
+    var dejaListes = proConnues.concat(proAttendues).map(cleExacte);
+    proAttendues = proAttendues.concat(savoirsAjoutesParLeMetier().filter(function (s) { return dejaListes.indexOf(cleExacte(s)) === -1; }));
+  }
   // Ni la fiche du métier, ni le secteur, ni l'assistant ne rajoutent une compétence que la personne a retirée.
   if (typeof cvSansCompetencesRetirees === 'function') {
     qualitesAttenduesMetier = cvSansCompetencesRetirees(qualitesAttenduesMetier, dossierSource);

@@ -272,4 +272,6 @@ Limites : le filet repère des formes connues ; une invention dite autrement peu
 
 **Qualités (consigne 1002, Denis : « proposer seulement »)** : les qualités attendues du métier sont dans la liste à cocher, jamais ajoutées seules (ni par le bouton « + » ni par une suggestion d’équilibre) ; « Motivation, Apprentissage » de remplacement supprimés.
 
-Restent à part : à décider, les savoirs du métier visé (« Protocoles de soins »...) encore écrits d’office sur le CV ; les fiches « Qui fait quoi » et la relecture des demandes, qui sont d’autres chantiers.
+**Savoirs du métier visé (consigne 1003, Denis : « proposer aussi »)** : le CV ne porte plus que les savoirs de la personne ; ceux du métier restent sur « Votre profil » (avec une phrase qui le dit) et dans la liste à cocher, sous leur libellé. Le Word suit les cases cochées (tiré du rendu PDF, vérifié sur un vrai fichier) ; « Copier le texte » et le fichier Canva aussi (consigne 1004). Le fichier de secours les suit aussi (consigne 1005).
+
+Restent à part : les fiches « Qui fait quoi » et la relecture des demandes, qui sont d’autres chantiers.

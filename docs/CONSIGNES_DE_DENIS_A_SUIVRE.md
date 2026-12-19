@@ -1784,3 +1784,21 @@ STATUT : appliquée le 19/12/2026. Détail : `docs/VERIFICATION_PARCOURS_2026-12
 Denis choisit « proposer seulement » : ni « Motivation » et « Apprentissage » de remplacement, ni les qualités attendues du métier ajoutées seules ; la personne les coche. Cela remplace en partie la décision du 29/09 (LOT 3.4).
 
 STATUT : appliquée le 19/12/2026. Les savoirs du métier visé, encore écrits d’office, restent à trancher.
+
+## Consigne 1003 (19/12/2026) : les savoirs du métier visé sont proposés, plus écrits d’office sur le CV
+
+Denis choisit « proposer aussi » : le CV ne porte que les savoirs de la personne ; ceux de la fiche du métier (ou du secteur) sont dans la liste à cocher. La liste « Vos savoirs » de « Votre profil » reste remplie (demande du 30/09).
+
+STATUT : appliquée le 19/12/2026.
+
+## Consigne 1004 (19/12/2026) : le Word suit les cases cochées
+
+Denis : « fais que le Word suive les cases cochées ».
+
+STATUT : appliquée le 19/12/2026. Vérifié sur un vrai fichier : le Word suivait déjà les cases (tiré du rendu PDF). « Copier le texte » et le fichier Canva ne les suivaient pas : corrigé. Reste : le fichier de secours (si la fabrication du Word échoue) fait son propre tri.
+
+## Consigne 1005 (19/12/2026) : le fichier Word de secours suit aussi les cases cochées
+
+Denis : « fais que le fichier de secours suive aussi les cases cochées ».
+
+STATUT : appliquée le 19/12/2026. Secours forcé et lu en A4, A4 Essentiel et Mini CV (A5) : cases cochées présentes, décochées absentes. Le secours en Mini CV ne fabriquait rien du tout : réparé.

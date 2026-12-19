@@ -269,3 +269,10 @@ Mode B, `[effort : moyen]` (la passe 0 et les passes 1 à 3).
 - Paires vérifiées au registre : quatre vraies doubles retirées, « Le Cheverny » masqué (à vérifier), les autres sont des structures distinctes.
 - Limites assumées : adresses des récoltes relevées en liste, sans ouvrir chaque fiche ; numéros de portable relevés à la vérification conservés (absents des récoltes) ; services départementaux sans adresse (27 en 87, 75 en 24) ; parcours rue par rue (consigne 988) abandonné ; sites sans page de recrutement non repris.
 - Une vérification vieillit : elle dit l'état du 19/12/2026. La suite relève de la veille habituelle.
+
+## Contrôle par échantillon en Dordogne (19/12/2026, après la clôture)
+
+- 60 fiches tirées au hasard parmi les 419, ouvertes sur la carte : aucune fermée, aucune introuvable ; 59 numéros identiques au premier résultat, 1 (EHPAD Parrot) identique à la seconde fiche du même lieu ; 1 code postal corrigé (Sanilhac).
+- Sur les 419 : aucun numéro de mobile, aucun numéro partagé avec une autre fiche, codes postaux comparés au géocodeur de l'État (un seul écart, dû à une commune homonyme de Corrèze).
+- 20 noms contenant un prénom de personne : prénom retiré.
+- Limite : contrôle fait sur la même source que la récolte (la carte), sans ouvrir de registre ni appeler.
