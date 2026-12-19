@@ -1,0 +1,9 @@
+# Ce que « Voir sur la carte » cherche, quand le nom et l'adresse de la fiche ne mènent pas au bon endroit.
+# Format : registre (lieux ou employeurs) | identifiant | où : Commune:adresse pour un employeur, adresse pour une structure | recherche (un texte, ou latitude,longitude) | date (AAAA-MM-JJ).
+employeurs | ctauto87 | Bellac:1 bis Rue du Général Arbellot, 87300 Bellac | DEKRA contrôle technique Bellac, 1 bis Rue du Général Arbellot, 87300 Bellac | 2026-12-16
+employeurs | telephone-store-bellac | Bellac:27 Rue du Coq, 87300 Bellac | Coriolis Bellac, 27 Rue du Coq, 87300 Bellac | 2026-12-16
+employeurs | au-bellachon-bellac | Bellac:40-44 Rue du Coq, 87300 Bellac | Ô Bellachon, 40 Rue du Coq, 87300 Bellac | 2026-12-16
+employeurs | le-palais-bellac | Bellac:18 Place du Palais, 87300 Bellac | La Brasserie du Palais, 18 Place du Palais, 87300 Bellac | 2026-12-16
+employeurs | olympe-pneus-bellac | Bellac:Rue de l’Ancien Abattoir Route de Limoges, 87300 Bellac | A~D Garage Olympe, Route de Limoges, 87300 Bellac | 2026-12-16
+employeurs | vigier-automobiles-saint-junien | Saint-Junien:Route de Limoges, 87200 Saint-Junien | Peugeot Vigier Automobiles, Route de Limoges, 87200 Saint-Junien | 2026-12-16
+employeurs | garage-vigier-saint-junien | Saint-Junien:Le Pavillon, 87200 Saint-Junien | Citroën Garage Vigier, 87200 Saint-Junien | 2026-12-16

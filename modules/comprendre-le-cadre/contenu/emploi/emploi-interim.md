@@ -2,7 +2,7 @@
 id: emploi-interim
 rayon: emploi
 titre: "L'intérim : comment ça marche, et qu'est-ce que l'intérim qui accompagne vers l'emploi durable ?"
-pour_qui: "Utile si vous travaillez ou envisagez de travailler en intérim, ou si on vous parle d'une agence d'intérim d'insertion."
+pour_qui: "Utile si vous travaillez ou envisagez de travailler en intérim, ou s'il est question pour vous d'une agence d'intérim d'insertion."
 tags: [intérim, travail temporaire, ETT, contrat de mission, indemnité de fin de mission, ETTI, CDI intérimaire]
 territoire: national
 statut: actif
@@ -14,7 +14,7 @@ lexique:
   - terme: "indemnité de fin de mission"
     definition: "Indemnité versée à la fin d'une mission d'intérim, d'au moins 10 % de la rémunération brute. Elle n'est pas due si vous êtes embauché en CDI juste après."
   - terme: "entreprise de travail temporaire d'insertion"
-    definition: "Agence d'intérim conventionnée qui emploie des personnes en difficulté et les accompagne pendant leurs missions. On y entre sur orientation."
+    definition: "Agence d'intérim conventionnée qui emploie des personnes en difficulté et les accompagne pendant leurs missions. L'entrée se fait sur orientation."
 voir_aussi_lexique:
   - interim
   - etti
@@ -51,6 +51,6 @@ Pendant la mission, vous avez les mêmes droits que les salariés de l'entrepris
 
 Il existe aussi le CDI intérimaire, signé avec l'agence, qui garantit un revenu minimum entre les missions.
 
-L'entreprise de travail temporaire d'insertion est une agence d'intérim particulière : elle emploie des personnes qui rencontrent des difficultés et les accompagne pendant leurs missions. On y accède sur orientation d'un conseiller France Travail ou d'un travailleur social.
+L'entreprise de travail temporaire d'insertion est une agence d'intérim particulière : elle emploie des personnes qui rencontrent des difficultés et les accompagne pendant leurs missions. L'accès se fait sur orientation d'un conseiller France Travail ou d'un travailleur social.
 
 Pour vous inscrire dans une agence d'intérim, chaque agence fixe sa propre liste de justificatifs : demandez-la en prenant rendez-vous. Préparez au moins votre CV et une pièce d'identité en cours de validité.

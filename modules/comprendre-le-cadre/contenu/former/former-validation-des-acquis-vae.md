@@ -1,7 +1,7 @@
 ---
 id: former-validation-des-acquis-vae
 rayon: former
-titre: "La validation des acquis de l’expérience (VAE) : faire reconnaître ce qu’on sait déjà faire"
+titre: "La validation des acquis de l’expérience (VAE) : faire reconnaître ce que vous savez déjà faire"
 pour_qui: "Utile si vous avez de l’expérience dans un métier mais pas le diplôme qui va avec."
 tags: [VAE, validation des acquis de l’expérience, diplôme, France VAE, jury, expérience, congé payé, certification]
 territoire: national
@@ -12,7 +12,7 @@ lexique:
   - terme: "validation des acquis de l’expérience"
     definition: "procédure qui permet d’obtenir tout ou partie d’un diplôme, d’un titre ou d’un certificat reconnu grâce à son expérience, sans repasser par la formation"
   - terme: "recevabilité"
-    definition: "première étape de la VAE : on vérifie que votre expérience a bien un lien avec la certification visée"
+    definition: "première étape de la VAE : la vérification que votre expérience a bien un lien avec la certification visée"
   - terme: "France VAE"
     definition: "portail officiel unique par lequel passent toutes les démarches de validation des acquis"
 voir_aussi_lexique:
@@ -55,7 +55,7 @@ Elle est **ouverte à tout le monde**, quel que soit votre statut, votre âge ou
 
 1. Déposez votre candidature sur le portail **France VAE**.
 2. Vous pouvez être accompagné.
-3. On vérifie que votre dossier est **recevable**.
+3. La **recevabilité** de votre dossier est vérifiée.
 4. Vous écrivez un dossier qui décrit votre expérience.
 5. Vous passez devant un **jury**.
 6. Un point relais conseil ou un conseil en évolution professionnelle peut vous aider à choisir la bonne certification : c’est souvent la première chose à faire.

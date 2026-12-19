@@ -349,7 +349,7 @@ function ctHtmlExplication(detour) {
         '<h4>&#127919; À quoi ça sert ?</h4>' +
         '<p class="mb-0">Un recruteur lit votre CV, votre lettre, puis vous rencontre en entretien, dans cet ordre ou dans le désordre. Si ces documents se contredisent (un métier différent, une expérience oubliée, un ton qui change), ça peut semer le doute. Cette partie compare vos documents entre eux, et avec l’offre visée si vous en avez une, pour repérer ce qui est cohérent et ce qui mérite d’être ajusté.</p>' },
       { corpsHTML:
-        '<h4>&#128203; Ce qu’on va vous demander</h4>' +
+        '<h4>&#128203; Ce qui vous est demandé</h4>' +
         '<p class="mb-0">Votre CV et votre lettre de motivation (obligatoires), votre préparation d’entretien d’embauche si vous en avez une (à compléter), et si vous le souhaitez : l’offre visée, l’entreprise, ou une question précise. Chaque document peut être déposé en fichier ou collé directement en texte.</p>' },
       { corpsHTML:
         '<h4>&#128221; Ce qui va se passer</h4>' +

@@ -90,6 +90,16 @@ function sectionTexteLibreLettreCo(texte) {
   var t = nettoyerTexteLibreAppui(texte);
   return t ? 'CE QUE LA PERSONNE AJOUTE AVEC SES MOTS (écrit ou dicté par elle, relu par elle)\n' + t : '';
 }
+// Consigne 995 (16/12/2026) : la lettre rapide et la candidature express reçoivent aussi une ancienne lettre de motivation et un bon moment raconté.
+var TEXTE_ANCIENNE_LETTRE_MAX = 4000;
+function sectionAncienneLettre(texte) {
+  var t = String(texte || '').replace(/\r\n?/g, '\n').trim().slice(0, TEXTE_ANCIENNE_LETTRE_MAX);
+  return t ? 'ANCIENNE LETTRE DE MOTIVATION DE LA PERSONNE (relue et masquée par elle)\n' + t : '';
+}
+function sectionMomentRaconte(texte) {
+  var t = String(texte || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+  return t ? 'UN BON MOMENT RACONTÉ PAR LA PERSONNE (avec ses mots ; à utiliser seulement s’il dit quelque chose de précis)\n' + t : '';
+}
 // doc : le document final de « Mes compétences » (mesCompObtenirDocument), null tant que la personne n'a pas termine. Les « envies » n'y entrent pas : ce ne sont pas des competences.
 function sectionMesCompetencesLettreCo(doc) {
   if (!doc || doc.vide || !doc.sections || !doc.sections.length) { return ''; }
@@ -118,6 +128,9 @@ if (typeof module !== 'undefined') {
     TEXTE_LIBRE_APPUI_MAX: TEXTE_LIBRE_APPUI_MAX,
     nettoyerTexteLibreAppui: nettoyerTexteLibreAppui,
     sectionTexteLibreLettreCo: sectionTexteLibreLettreCo,
+    sectionAncienneLettre: sectionAncienneLettre,
+    sectionMomentRaconte: sectionMomentRaconte,
+    TEXTE_ANCIENNE_LETTRE_MAX: TEXTE_ANCIENNE_LETTRE_MAX,
     sectionMesCompetencesLettreCo: sectionMesCompetencesLettreCo,
     sectionMesCompetencesDeposeLettreCo: sectionMesCompetencesDeposeLettreCo,
     TEXTE_MES_COMPETENCES_DEPOSE_MAX: TEXTE_MES_COMPETENCES_DEPOSE_MAX,

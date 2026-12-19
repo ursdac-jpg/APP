@@ -10,7 +10,7 @@ frein: false
 verifie_le: 2026-11-27
 lexique:
   - terme: "détention à domicile sous surveillance électronique"
-    definition: "Aménagement de peine avec un bracelet électronique : on reste à son domicile en dehors des heures autorisées par le juge."
+    definition: "Aménagement de peine avec un bracelet électronique : la personne reste à son domicile en dehors des heures autorisées par le juge."
   - terme: "libération sous contrainte"
     definition: "Aménagement de peine dont bénéficie en principe automatiquement une personne condamnée à moins de deux ans à qui il reste 3 mois de prison à exécuter."
   - terme: "juge de l'application des peines"

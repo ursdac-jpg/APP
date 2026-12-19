@@ -44,7 +44,7 @@ collecte: garde.collecte.md
 
 Depuis le 1er juillet 2026, chaque parent peut prendre un congé supplémentaire de naissance, de 1 à 2 mois, indemnisé. Il s'ajoute aux congés qui existent déjà (maternité, paternité et accueil de l'enfant, adoption) et ne les remplace pas.
 
-C'est un droit personnel : chaque parent a le sien, et il ne peut pas être donné à l'autre. Les deux parents peuvent le prendre en même temps ou l'un après l'autre. On peut aussi le couper en deux périodes d'un mois.
+C'est un droit personnel : chaque parent a le sien, et il ne peut pas être donné à l'autre. Les deux parents peuvent le prendre en même temps ou l'un après l'autre. Il peut aussi être coupé en deux périodes d'un mois.
 
 Il concerne les enfants nés ou adoptés à partir du 1er janvier 2026, ou dont la naissance était prévue à cette date. Il doit commencer au plus tard 9 mois après la naissance ou l'arrivée de l'enfant, et seulement après la fin des autres congés auxquels vous avez droit. Pour un enfant né entre le 1er janvier et le 30 juin 2026, ces 9 mois se comptent à partir du 1er juillet 2026 : le congé doit donc commencer avant le 1er avril 2027. En cas de naissance ou d'adoption multiple, la durée du congé reste la même, mais le délai de 9 mois est allongé de la durée supplémentaire du congé de maternité ou d'adoption (par exemple 12 semaines de plus pour des jumeaux).
 

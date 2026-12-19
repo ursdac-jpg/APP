@@ -79,7 +79,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "former-financer-sa-formation-demandeur-emploi",
       "rayon": "former",
-      "titre": "Financer une formation quand on cherche un emploi"
+      "titre": "Financer une formation pendant la recherche d’emploi"
     }
   ],
   "admission-exceptionnelle-au-sejour": [
@@ -93,7 +93,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-agefiph",
       "rayon": "handicap",
-      "titre": "L’AGEFIPH : les aides pour l’emploi quand on a une reconnaissance de travailleur handicapé"
+      "titre": "L’AGEFIPH : les aides pour l’emploi avec une reconnaissance de travailleur handicapé"
     },
     {
       "ficheId": "handicap-embauche-aides-employeur",
@@ -171,7 +171,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "former-financer-sa-formation-demandeur-emploi",
       "rayon": "former",
-      "titre": "Financer une formation quand on cherche un emploi"
+      "titre": "Financer une formation pendant la recherche d’emploi"
     },
     {
       "ficheId": "francais-se-former-pour-le-travail",
@@ -197,7 +197,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-inaptitude-medecine-du-travail",
       "rayon": "handicap",
-      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus"
+      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible"
     }
   ],
   "arce": [
@@ -211,14 +211,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "former-financer-sa-formation-demandeur-emploi",
       "rayon": "former",
-      "titre": "Financer une formation quand on cherche un emploi"
+      "titre": "Financer une formation pendant la recherche d’emploi"
     }
   ],
   "aripa": [
     {
       "ficheId": "garde-elever-seul-son-enfant",
       "rayon": "garde",
-      "titre": "Quand on élève seul son ou ses enfants : priorités d’accès et aides"
+      "titre": "Élever seul son ou ses enfants : priorités d’accès et aides"
     },
     {
       "ficheId": "garde-pension-alimentaire-paiement-direct",
@@ -556,7 +556,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-expulsion",
       "rayon": "logement",
-      "titre": "Menacé d’expulsion : les étapes de la procédure, ce qu’on peut faire"
+      "titre": "Menacé d’expulsion : les étapes de la procédure et ce que vous pouvez faire"
     }
   ],
   "commissaire-de-justice": [
@@ -1041,7 +1041,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "jeunes-aides-financieres",
       "rayon": "jeunes",
-      "titre": "Les aides financières quand on est jeune"
+      "titre": "Les aides financières pour les jeunes"
     }
   ],
   "fonds-social-europeen": [
@@ -1095,7 +1095,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "former-validation-des-acquis-vae",
       "rayon": "former",
-      "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce qu’on sait déjà faire"
+      "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce que vous savez déjà faire"
     }
   ],
   "francetravail-missionlocale-capemploi": [
@@ -1332,7 +1332,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-inaptitude-medecine-du-travail",
       "rayon": "handicap",
-      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus"
+      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible"
     }
   ],
   "mesures-imposees": [
@@ -1417,7 +1417,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "garde-elever-seul-son-enfant",
       "rayon": "garde",
-      "titre": "Quand on élève seul son ou ses enfants : priorités d’accès et aides"
+      "titre": "Élever seul son ou ses enfants : priorités d’accès et aides"
     },
     {
       "ficheId": "garde-pension-impayee-asf",
@@ -1477,7 +1477,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-o2r-remobilisation",
       "rayon": "accompagnement",
-      "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour ceux qu’on ne voit plus"
+      "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour les personnes restées à l’écart"
     }
   ],
   "obligation-de-formation": [
@@ -1570,7 +1570,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-rsa",
       "rayon": "accompagnement",
-      "titre": "Quand on touche le RSA : l'orientation et l'accompagnement"
+      "titre": "Le RSA : l'orientation et l'accompagnement"
     }
   ],
   "paiement-direct-pension": [
@@ -1676,7 +1676,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-o2r-remobilisation",
       "rayon": "accompagnement",
-      "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour ceux qu’on ne voit plus"
+      "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour les personnes restées à l’écart"
     }
   ],
   "plafond-de-ressources": [
@@ -1884,7 +1884,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-inaptitude-medecine-du-travail",
       "rayon": "handicap",
-      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus"
+      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible"
     }
   ],
   "recours-amiable": [
@@ -1898,7 +1898,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "accompagnement-rsa",
       "rayon": "accompagnement",
-      "titre": "Quand on touche le RSA : l'orientation et l'accompagnement"
+      "titre": "Le RSA : l'orientation et l'accompagnement"
     }
   ],
   "refugie-ou-protection-subsidiaire": [
@@ -2170,14 +2170,14 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "logement-expulsion",
       "rayon": "logement",
-      "titre": "Menacé d’expulsion : les étapes de la procédure, ce qu’on peut faire"
+      "titre": "Menacé d’expulsion : les étapes de la procédure et ce que vous pouvez faire"
     }
   ],
   "vae": [
     {
       "ficheId": "former-validation-des-acquis-vae",
       "rayon": "former",
-      "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce qu’on sait déjà faire"
+      "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce que vous savez déjà faire"
     }
   ],
   "versement-liberatoire": [
@@ -2215,7 +2215,7 @@ var LEXIQUE_RENVOIS_CADRE = {
     {
       "ficheId": "handicap-inaptitude-medecine-du-travail",
       "rayon": "handicap",
-      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus"
+      "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible"
     }
   ],
   "volontariat-armees": [

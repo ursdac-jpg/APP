@@ -92,3 +92,15 @@ test('branchement : scripts chargés dans l’ordre, route et disquette déclar�
   assert.ok(!/[—–]/.test(page), 'jamais de tiret long');
   assert.ok(!/\bIA\b/.test(page.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), 'jamais le mot visible');
 });
+
+test('une difficulté personnelle reconnue ajoute le sujet de rendez-vous, une seule fois ; un frein de transport ne l’ajoute pas', () => {
+  const poser = (frein, parler) => {
+    const e = L.mplEtatInitial(); L.mplPoserVise(e, 'Trouver un travail'); L.mplAjouterObstacle(e, 'Mon dos.');
+    L.mplPoserPlan(e, { rappel: '', priorites: [], semaines: [['a'], [], [], []], obstacles: [{ si: 'x', alors: 'y', frein: frein }], parler: parler }, { pas: null, papier: null, metiers: ['Menuisier'] }, '2026-12-19');
+    return L.mplPlan(e).parler.filter((p) => /difficulté personnelle/.test(p.texte)).length;
+  };
+  assert.equal(poser('sante', []), 1);
+  assert.equal(poser('sante', ['J’aimerais parler d’une difficulté personnelle qui pèse sur mes démarches.']), 1);
+  assert.equal(poser('sante', ['a', 'b', 'c', 'd']), 1);
+  assert.equal(poser('mobilite', []), 0);
+});

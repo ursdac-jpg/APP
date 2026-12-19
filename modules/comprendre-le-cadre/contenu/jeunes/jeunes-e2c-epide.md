@@ -62,7 +62,7 @@ Deux parcours très différents : une école de la deuxième chance, ouverte et 
 - **Rémunération à l’école** : 566,17 € par mois de 18 à 25 ans, 226,48 € de 16 à 18 ans (barème national des stagiaires de la formation professionnelle, au 1er avril 2026), financée par la région, avec la protection sociale.
 - **EPIDE** : une allocation de 460 € par mois, non imposable. Hébergement et repas gratuits. Une prime de 106,17 € par mois si vous trouvez ensuite un emploi durable ou une formation qualifiante, versée 3 mois après la fin.
 
-> **École de la deuxième chance ou Mission locale ?** L’école est un lieu de formation : vous y restez de 4 à 18 mois, avec 40 % du temps en entreprise. La Mission locale est un accompagnement : elle vous suit sur tout (travail, logement, santé) et peut vous orienter vers l’école. Les deux ne s’opposent pas : on peut s’inscrire à l’école directement, ou par la Mission locale ou France Travail.
+> **École de la deuxième chance ou Mission locale ?** L’école est un lieu de formation : vous y restez de 4 à 18 mois, avec 40 % du temps en entreprise. La Mission locale est un accompagnement : elle vous suit sur tout (travail, logement, santé) et peut vous orienter vers l’école. Les deux ne s’opposent pas : l’inscription à l’école peut se faire directement, ou par la Mission locale ou France Travail.
 
 **À savoir** : la page du Service-Public parle encore de 500 € et 200 € en moyenne : ce sont d’anciens montants. Celui de cette fiche est le barème de l’Agence de services et de paiement. De plus, la page officielle de l’école indique 30 ans avec la RQTH, alors que le contrat d’engagement jeune s’arrête à 29 ans révolus, la veille des 30 ans. Confirmez votre cas auprès de l’école.
 

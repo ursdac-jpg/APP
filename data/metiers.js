@@ -1205,7 +1205,7 @@ const baseMetiersDetaillees = [
     niveauPertinence: null
   },
   {
-    id: 'chef_reception', nom: 'Chef de reception', famille: 'Tourisme', secteur: 'Hôtellerie, restauration et tourisme',
+    id: 'chef_reception', nom: 'Chef de réception', famille: 'Tourisme', secteur: 'Hôtellerie, restauration et tourisme',
     rome: 'G1706', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // "Chef / Cheffe de reception en hotellerie",
@@ -1481,7 +1481,7 @@ const baseMetiersDetaillees = [
     rome: 'A1504', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1504/veterinaire
-    // -- metier reglemente (diplome d'Etat + inscription a l'Ordre).
+    // -- metier reglemente (diplome d'État + inscription a l'Ordre).
     activites: ['patients', 'outils'], actions: ['soigner', 'controler'],
     environnement: ['sante'],
     savoirFaire: ['Diagnostic', 'Soins', 'Soins aux animaux'], savoirEtre: ['Empathie', 'Rigueur', 'Responsabilité', 'Communication'],
@@ -2927,6 +2927,30 @@ function _emailNormalise(valeur) {
   var v = String(valeur || '');
   return v.indexOf('@') !== -1 ? v : (emailDepuisTexteSansArobase(v) || v);
 }
+// Rue (numéro + type de voie + nom) : ajoutée le 19/12/2026 (consigne 1001), le message envoyé contenait la rue du CV déposé. Prudence : un numéro est exigé, et ce qui suit le type de voie commence par un article ou une majuscule.
+function _detecterRues(texte) {
+  var motif = /(?<![\dA-Za-zà-ÿ])\d{1,4}(?:[ \t]*(?:bis|ter|quater))?[ \t]*,?[ \t]+(rue|avenue|av\.|boulevard|bd\.?|chemin|route|impasse|allée|allee|place|quai|lotissement|résidence|residence|square|sentier|hameau|faubourg)[ \t]+[^\n,;|•()]{2,60}/gi;
+  var sortie = [], trouve;
+  while ((trouve = motif.exec(String(texte || ''))) !== null) {
+    var valeur = trouve[0].split(/[ \t]{2,}|[ \t]+(?=\d{5}(?!\d))|[ \t]+[-\u2013][ \t]+/)[0].replace(/[ \t.]+$/, '');
+    var suite = valeur.slice(valeur.toLowerCase().indexOf(trouve[1].toLowerCase()) + trouve[1].length).trim();
+    if (/^(?:de |des |du |d['’]|la |le |les |aux? |l['’]|[A-ZÀ-Ý0-9])/.test(suite)) { sortie.push(valeur); }
+  }
+  return sortie;
+}
+
+// Nom en tête de CV (« Julie MARTEAU » ou « MARTEAU Julie » en première ligne) : un mot en minuscules et un mot tout en majuscules, jamais un intitulé de métier.
+function _detecterNomEnTete(texte) {
+  var ligne = String(texte || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean)[0] || '';
+  var mixte = "[A-ZÀ-Ý][a-zà-ÿ'’]+(?:-[A-ZÀ-Ý][a-zà-ÿ'’]+)?", majuscules = "[A-ZÀ-Ý][A-ZÀ-Ý'’-]+";
+  var fin = "(?=$|[ \\t]*[,;|•]|[ \\t]+\\d)";
+  var trouve = new RegExp('^(?:' + mixte + '[ \\t]+' + majuscules + '|' + majuscules + '[ \\t]+' + mixte + ')' + fin).exec(ligne);
+  if (!trouve) { return []; }
+  var metier = /^(cv|curriculum|vitae|employee?|agente?|aide|chef|cheffe|assistante?|conducteur|conductrice|vendeur|vendeuse|ouvrier|ouvriere|technicien|technicienne|responsable|profil|poste|contact|adresse|candidature|recherche|emploi|serveur|serveuse|cuisinier|cuisiniere|animateur|animatrice|hotesse|secretaire|auxiliaire|preparateur|preparatrice|chauffeur|manutentionnaire|accompagnante?|educateur|educatrice|infirmiere?|madame|monsieur)$/;
+  var estMetier = trouve[0].split(/[ \t-]+/).some(function (mot) { return metier.test(mot.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')); });
+  return estMetier ? [] : [trouve[0]];
+}
+
 function detecterCoordonneesSensibles(texte, nomsConfirmes) {
   var regexTelephone = /(?<!\d)0[1-9](?:[\s.\-]?\d{2}){4}(?!\d)|(?:\+33|00[\s.\-]?33)[\s.\-]?(?:\(0\)[\s.\-]?)?[1-9](?:[\s.\-]?\d{2}){4}/g;
   // TACHE (retour utilisateur 2026-09-17, bug reel confirme : "sophie.martin@email.frPermis"
@@ -3009,8 +3033,10 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
     var jetons = local.split(/[._+-]/).filter(function (j) { return /^[a-zà-ÿ]{2,}$/i.test(j); });
     for (var i = 0; i < jetons.length - 1; i++) {
       var a = jetons[i], b = jetons[i + 1];
-      var trouve = texte.match(new RegExp('\\b' + a + '\\s+' + b + '\\b', 'i')) ||
-        texte.match(new RegExp('\\b' + b + '\\s+' + a + '\\b', 'i'));
+      // Le courriel s'écrit sans accents (bensaid), le CV avec (Bensaïd) : chaque lettre accepte ses accents ; \b ignore les lettres accentuées.
+      var motif = function (mot) { return mot.replace(/[aeiouyc]/gi, function (l) { return '[' + l + ({ a: 'àâä', e: 'éèêë', i: 'îï', o: 'ôö', u: 'ùûü', y: 'ÿ', c: 'ç' }[l.toLowerCase()]) + ']'; }); };
+      var mots = function (x, y) { return new RegExp('(?<![a-zà-ÿ])' + motif(x) + '\\s+' + motif(y) + '(?![a-zà-ÿ])', 'i'); };
+      var trouve = texte.match(mots(a, b)) || texte.match(mots(b, a));
       if (trouve) { nomsDepuisEmail.push(trouve[0]); }
     }
   });
@@ -3018,10 +3044,13 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
     return texte.indexOf(nom) !== -1;
   });
   var noms = dedupe((texte.match(regexNom) || []).concat(nomsDepuisEmail).concat(nomsEncorePresents));
+  // Le nom en tête n'est ajouté que s'il n'est pas déjà repéré par une des règles ci-dessus (jamais deux pastilles pour le même nom).
+  _detecterNomEnTete(texte).forEach(function (nom) { if (!noms.some(function (x) { return x.toLowerCase().indexOf(nom.toLowerCase()) !== -1; })) { noms.push(nom); } });
 
   return [].concat(
     telephones.map(function (v) { return { valeur: v, icone: '📞' }; }),
     emails.map(function (v) { return { valeur: v, icone: '📧' }; }),
+    dedupe(_detecterRues(texte)).map(function (v) { return { valeur: v, icone: '🏠' }; }),
     codesPostauxVilles.map(function (v) { return { valeur: v, icone: '📍' }; }),
     reseaux.map(function (v) { return { valeur: v, icone: '🔗' }; }),
     urls.map(function (v) { return { valeur: v, icone: '🌐' }; }),
@@ -3064,6 +3093,8 @@ function extraireIdentiteCapteeDepuisTexte(texte) {
     var inverse = /(?<![A-Za-zà-ÿ])([A-ZÀ-Ý][A-Za-zà-ÿ'’-]+(?:[ \t-][A-ZÀ-Ý][A-Za-zà-ÿ'’-]+)*)[ \t]*,[ \t]*((?:0[1-9]|[1-9]\d)\d{3})(?!\d)/.exec(t);
     if (inverse) { valeurs.ville = inverse[1].trim(); valeurs.codePostal = inverse[2]; }
   }
+  var rues = trouves.filter(function (x) { return x.icone === '\uD83C\uDFE0'; });
+  if (rues.length) { valeurs.adresse = rues[0].valeur; if (rues.length > 1) { plusieurs.adresse = true; } }
   var motNom = "([A-ZÀ-Ý][A-Za-zà-ÿ'’-]+(?:[ \\t]+[A-ZÀ-Ý][A-Za-zà-ÿ'’-]+)?)";
   var mPrenom = new RegExp("(?<![a-zà-ÿ])pr[ée]nom[ \\t]*:[ \\t]*" + motNom, "i").exec(t);
   var mNom = new RegExp("(?<![a-zà-ÿ])nom[ \\t]*:[ \\t]*" + motNom, "i").exec(t);
@@ -3076,6 +3107,8 @@ function extraireIdentiteCapteeDepuisTexte(texte) {
     var v = String(x.valeur).split(String.fromCharCode(10))[0].trim();
     var appelle = /m['’]appelle\s+(.+)$/i.exec(v);
     var brut = (appelle ? appelle[1] : v).trim().split(/\s+/);
+    // « MARTEAU Julie » : le nom écrit en majuscules passe en second.
+    if (brut.length === 2 && brut[0] === brut[0].toUpperCase() && brut[1] !== brut[1].toUpperCase()) { brut.reverse(); }
     if (brut.length >= 2 && !suggestionNom) { suggestionNom = { prenom: brut[0], nom: brut.slice(1).join(' ') }; }
   });
   // Retour Denis 2026-09-30 : un nom et un prenom CERTAINS (les deux mots de l'adresse de courriel se retrouvent cote a
@@ -3716,7 +3749,7 @@ function cablerVerificationDocument(cfg) {
 // Un seul bloc, dans le point 1 de la page du module : choisir un fichier ou coller le texte (deux cartes), relire et masquer (meme composant
 // que partout : htmlVerificationDocument), rubrique « Retire du texte, garde chez vous » (identite reperee, corrigeable), Enregistrer.
 // Aucune fenetre, aucun bouton « Continuer » ici : le module garde le sien dans la barre du bas (data-barre-bas).
-// Etat PRIVE de la brique (une seule instance affichee a la fois, comme htmlVerificationDocument) ; le module garde le CV valide dans son propre etat.
+// État PRIVE de la brique (une seule instance affichee a la fois, comme htmlVerificationDocument) ; le module garde le CV valide dans son propre etat.
 //   cfg : { cle (identifiant du module), titreDocument, intro, avecIdentite (rubrique + pre-remplissage d'« Identite »), ecrireCV (defaut vrai :
 //           memes ecritures dans le dossier que la fenetre : cvAnalyse, cvTexte), fait (le module a deja un document valide), nomFait,
 //           texteFait (texte valide, pour « Revoir »), optionnel, nomsInitiaux, rerender(), onDocumentPrepare({type, valeur, fichier, nomFichier}), onPasser(),
@@ -3762,6 +3795,18 @@ function _depotPageNormaliser(k, v) {
 function _depotPageChampsInitiaux(texteOriginal) {
   var r = (typeof extraireIdentiteCapteeDepuisTexte === 'function') ? extraireIdentiteCapteeDepuisTexte(texteOriginal) : null;
   var existant = (typeof dossier !== 'undefined' && dossier.identite) || {};
+  // Un CV d'une autre personne (nom ou prénom repérés différents de ceux gardés) ne reprend rien de l'ancienne fiche : sinon une adresse ou un téléphone
+  // que le nouveau CV ne donne pas resterait ceux de la personne d'avant.
+  if (r) {
+    var _minuscule = function (t) { return String(t || '').trim().toLocaleLowerCase('fr-FR'); };
+    var _chiffres = function (t) { return String(t || '').replace(/[^0-9]/g, ''); };
+    var v = r.valeurs || {}, sg = r.suggestionNom || {};
+    var autreNom = (v.nom || sg.nom) && existant.nom && _minuscule(v.nom || sg.nom) !== _minuscule(existant.nom);
+    var autrePrenom = (v.prenom || sg.prenom) && existant.prenom && _minuscule(v.prenom || sg.prenom) !== _minuscule(existant.prenom);
+    var autreMail = v.email && existant.email && _minuscule(v.email) !== _minuscule(existant.email);
+    var autreTel = v.telephone && existant.telephone && _chiffres(v.telephone) !== _chiffres(existant.telephone);
+    if (autreNom || autrePrenom || autreMail || autreTel) { existant = {}; }
+  }
   var champs = {};
   _DEPOT_CHAMPS.concat([['adresse', 'Adresse']]).forEach(function (c) {
     var k = c[0];
@@ -4025,7 +4070,8 @@ function cablerDepotCVEnPage(cfg) {
       onEnregistre: function (resultat) {
         if (cfg.ecrireCV !== false && typeof dossier !== 'undefined') {
           dossier.cvAnalyse = true;
-          if (s.fichier) { dossier.cvTexte = s.texteRaw || ''; }
+          // La version relue et masquée, jamais le texte brut du fichier : ce champ est recopié dans certains messages à l'assistant (consigne 1001).
+          if (s.fichier) { dossier.cvTexte = resultat.texte || ''; }
         }
         if (cfg.avecIdentite) { _depotPageAppliquerIdentite(s); }
         var documentPrepare = { type: 'texte', valeur: resultat.texte, fichier: s.fichier || null, nomFichier: s.fichier ? s.fichier.name : '', texteOriginal: s.texte };
@@ -4963,6 +5009,16 @@ function _retourProfilCompare(type) {
   try { return texteProfilEffectif(type); } finally { table[type] = avant; }
 }
 
+// Choisir « Madame » ou « Monsieur » APRÈS la réponse (l'écran des coordonnées le demande) ne la périme pas : si l'empreinte d'alors est celle
+// d'un profil sans civilité, la réponse reste à jour (constat du 16/12/2026). Passer d'une civilité à l'autre la périme toujours.
+function _retourSansCivilite(gardee, calcul) {
+  var actuelle = calcul();
+  if (actuelle === gardee || !dossier.identite || !dossier.identite.civilite) { return actuelle; }
+  var civilite = dossier.identite.civilite;
+  dossier.identite.civilite = null;
+  try { return calcul() === gardee ? gardee : actuelle; } finally { dossier.identite.civilite = civilite; }
+}
+
 // ---------- Revenir après une réponse (consigne 728, brique modules/retour-reponse/) : lettre ----------
 var _coLettreEnvoi = '';                 // empreinte de la dernière demande envoyée
 var _coLettreNouvelleDemande = false;    // la personne a demandé à recommencer alors qu'une lettre est là
@@ -4983,7 +5039,7 @@ function _coLettreSituation() {
   if (!_coLettreAReponse()) { return ''; }
   var gardee = dossier.ia.lettre.retour.empreinte;
   // Sans le CV en mémoire (sauvegarde rouverte), rien ne permet de comparer : la lettre est considérée à jour.
-  return retourReponseSituation(true, gardee, (_coLettreDocument && _coLettreCvRelu) ? _coLettreEmpreinte() : gardee);
+  return retourReponseSituation(true, gardee, (_coLettreDocument && _coLettreCvRelu) ? _retourSansCivilite(gardee, _coLettreEmpreinte) : gardee);
 }
 function _coLettreEtapeARevoir(i) { return i >= 2 && _coLettreSituation() === 'perimee'; }
 function _coLettreNouvelle() { _coLettreNouvelleDemande = true; _coLettreRetourChoixAssistant(); }
@@ -5053,6 +5109,7 @@ function _coLettreOublierTravail() {
   _coLettreRecoReponse = null;
   _coLettreAppuiMesComp = null;
   _coLettreAppuiTexte = '';
+  _coLettreAppuiMoment = ''; _coLettreAncienne = null; _coLettreAncienneDepotOuvert = false;
   _coLettreAppuiTexteValide = ''; _coLettreAppuiMotsOuvert = null; _coLettreAppuiMesCompDepose = null; _coLettreMesCompDepotOuvert = false;
   _coLettreCvRelu = false;
   _coLettreEnvoi = ''; _coLettreNouvelleDemande = false; _coLettreAttente = null;
@@ -5150,7 +5207,7 @@ function _coLettreRendreIntro() {
         _introBlocSection('&#128683; Ce que cette partie ne fait pas',
           '<ul class="mb-0" style="padding-left:1.25rem;">' +
           '<li>Ce n’est pas une lettre générée d’un clic qu’il n’y aurait plus qu’à envoyer.</li>' +
-          '<li>Ce n’est pas une analyse de votre CV : ici, on rédige un document, on ne fait pas l’état des lieux de votre candidature.</li>' +
+          '<li>Ce n’est pas une analyse de votre CV : ici, vous rédigez un document, vous ne faites pas l’état des lieux de votre candidature.</li>' +
           '<li>Rien n’est écrit à votre place sans que vous le validiez. La lettre reste la vôtre.</li>' +
           '</ul>') +
         _introBlocSection('&#128077; Vous gardez la main',
@@ -5451,6 +5508,10 @@ function _coLettreDetecterCoordonneesDepuisCV(texte) {
     var mail = trouves.filter(function (t) { return t.icone === '📧'; })[0];
     if (mail) { dossier.identite.email = mail.valeur; }
   }
+  if (!dossier.identite.adresse) {
+    var rue = trouves.filter(function (t) { return t.icone === '🏠'; })[0];
+    if (rue) { dossier.identite.adresse = rue.valeur; }
+  }
   if (!dossier.identite.codePostal && !dossier.identite.ville) {
     var cpVille = trouves.filter(function (t) { return t.icone === '📍'; })[0];
     if (cpVille) {
@@ -5582,7 +5643,7 @@ function _appuisDocDetecte() {
   var nb = (typeof compterLignesMesCompetences === 'function') ? compterLignesMesCompetences(doc) : 0;
   return (doc && nb) ? { doc: doc, nb: nb } : null;
 }
-// Etat des trois parties, recalcule a chaque affichage et a chaque saisie : { e1, e2, e3, n } ; chaque etat = { lib, fait }.
+// État des trois parties, recalcule a chaque affichage et a chaque saisie : { e1, e2, e3, n } ; chaque etat = { lib, fait }.
 function _appuisEtats() {
   var reponse = _coLettreRecoReponse;
   var oui = reponse === 'oui' || (reponse !== 'non' && _coLettreRecos.length > 0);
@@ -5597,7 +5658,57 @@ function _appuisEtats() {
   var t = String(_coLettreAppuiTexte || '').trim();
   var valide = t !== '' && t === _coLettreAppuiTexteValide;
   var e3 = valide ? { lib: 'Fait', fait: true } : (t ? { lib: 'À valider', fait: false } : { lib: 'À compléter', fait: false });
-  return { e1: e1, e2: e2, e3: e3, valide: valide, texte: t, n: (lettre ? 1 : 0) + (jointMc ? 1 : 0) + (valide ? 1 : 0) };
+  return { lettre: lettre, e1: e1, e2: e2, e3: e3, valide: valide, texte: t, n: (lettre ? 1 : 0) + (jointMc ? 1 : 0) + (valide ? 1 : 0) };
+}
+function _appuisCompte(etats, total) {
+  var n = etats.n;
+  if (total === 4) { n += _coLettreAncienne ? 1 : 0; }
+  if (total === 2) { n -= etats.lettre ? 1 : 0; }
+  if ((total === 4 || total === 2) && !etats.valide && String(_coLettreAppuiMoment || '').trim()) { n += 1; }
+  return n;
+}
+// Partie « ancienne lettre de motivation » (lettre rapide) : même zone de dépôt que la recommandation.
+function _appuisHtmlAncienne(etats) {
+  var a = _coLettreAncienne;
+  var h = '<div class="appui-partie"><div class="appui-partie-titre"><span class="num-rubrique" aria-hidden="true">2</span><span>Une ancienne lettre de motivation</span>' + _appuisBadge(4, a ? { lib: 'Fait', fait: true } : { lib: 'À compléter', fait: false }) + '</div><div class="appui-partie-corps">' +
+    '<p class="small text-muted mb-2">Si vous en avez une, même ancienne : elle montre ce que vous aimez dire de vous. Elle n’est pas recopiée.</p>';
+  if (_coLettreAncienneDepotOuvert && typeof htmlDepotCVEnPage === 'function') {
+    h += '<div id="coAncienneDepot">' + htmlDepotCVEnPage(_coLettreAncienneDepotCfg()) + '</div>';
+  } else if (a) {
+    h += '<p class="small mb-2">&#10003; Lettre déposée : <strong>' + echapperAttribut(a.nom || 'texte collé') + '</strong></p><button type="button" class="appui-ovale petit" data-appui-ancienne-retirer="1">Retirer</button>';
+  } else {
+    h += '<div class="appui-encart"><button type="button" class="appui-ovale depot" data-appui-ancienne-deposer="1">&#128196; Déposer mon ancienne lettre</button>' +
+      '<p class="preparer-detail mb-0">Fichier (PDF, Word, photo) ou texte collé. <strong>Elle n’est envoyée nulle part</strong> à ce stade, et elle n’est pas gardée avec votre session.</p></div>';
+  }
+  return h + '</div></div>';
+}
+function _coLettreAncienneDepotCfg(rerender) {
+  var rr = rerender || _coLettreRendreDepot;
+  return {
+    cle: 'coAncienne',
+    titreDocument: 'Ancienne lettre de motivation',
+    nomAffiche: 'ancienne lettre',
+    attention: '<strong>Pensez à vous protéger</strong> : à la relecture, supprimez votre nom, votre adresse, votre téléphone et votre e-mail.',
+    avecIdentite: false,
+    ecrireCV: false,
+    nomsInitiaux: nomsSignatureLettreCo,
+    rerender: rr,
+    onFermer: function () { _coLettreAncienneDepotOuvert = false; rr(); },
+    onDocumentPrepare: function (documentPrepare) {
+      if (documentPrepare && documentPrepare.type === 'texte' && String(documentPrepare.valeur || '').trim()) {
+        _coLettreAncienne = { texte: String(documentPrepare.valeur).trim(), nom: documentPrepare.nomFichier || '' };
+      }
+      _coLettreAncienneDepotOuvert = false;
+      rr();
+    }
+  };
+}
+// Ce que la lettre rapide (avec la recommandation et l'ancienne lettre) ou la candidature express (sans elles : déjà dans ses documents) ajoute au message.
+function sectionAppuisLettreCourte(express) {
+  var moment = String(_coLettreAppuiMoment || '');
+  if (typeof detecterCoordonneesSensibles === 'function') { detecterCoordonneesSensibles(moment).forEach(function (c) { moment = moment.split(c.valeur).join(''); }); }
+  return [express ? '' : sectionRecommandationPourMessage(), express ? '' : sectionAncienneLettre(_coLettreAncienne ? _coLettreAncienne.texte : ''),
+    sectionAutresAppuisPourMessage(), sectionMomentRaconte(moment)].filter(Boolean).join('\n\n');
 }
 function _appuisBadge(numero, e) {
   return '<span class="appui-etat' + (e.fait ? ' fait' : '') + '" data-appui-etat="' + numero + '">' + e.lib + '</span>';
@@ -5618,13 +5729,19 @@ function _appuisLibelleBoutonMots(etats) {
 function _coLettreHtmlAppuis(options) {
   var pourCv = !!(options && options.pourCv);
   var pourEntretien = !!(options && options.pourEntretien);
+  // Consigne 995 : la lettre rapide montre aussi l'ancienne lettre et le moment raconté ; la candidature express n'ajoute que « Mes compétences » et les mots
+  // (sa recommandation et son ancienne lettre se déposent déjà avec le CV). Les autres pages gardent les trois parties.
+  var rapide = !!(options && options.pourLettreRapide), express = !!(options && options.pourExpress);
+  var total = rapide ? 4 : (express ? 2 : 3);
   var etats = _appuisEtats();
+  var n = _appuisCompte(etats, total);
   var h = '<div id="coLettreAppuis" class="appuis-rubrique">' +
-    '<div class="appuis-entete"><h3 class="titre-rubrique">&#129309; Vos appuis <span class="appuis-bilan' + (etats.n === 3 ? ' complet' : '') + '" data-appui-bilan="1">' + etats.n + (etats.n > 1 ? ' appuis' : ' appui') + ' sur 3</span></h3>' +
+    '<div class="appuis-entete"><h3 class="titre-rubrique">&#129309; Vos appuis <span class="appuis-bilan' + (n === total ? ' complet' : '') + '" data-appui-bilan="' + total + '">' + n + (n > 1 ? ' appuis' : ' appui') + ' sur ' + total + '</span></h3>' +
     '<p class="small text-muted mb-0">Des documents et des mots que l’assistant peut lire pour ' + (pourEntretien ? 'choisir un cas pratique et des questions qui vous ressemblent' : 'employer les mots justes de votre métier') + '. Plus vous donnez d’appuis, plus votre candidature a de poids. Rien n’est obligatoire : vous pouvez passer à la suite à tout moment.</p></div>' +
-    _appuisHtmlLettre(pourCv, pourEntretien, etats) +
-    _appuisHtmlMesCompetences(etats) +
-    _appuisHtmlMots(etats) +
+    (express ? '' : _appuisHtmlLettre(pourCv, pourEntretien, etats)) +
+    (rapide ? _appuisHtmlAncienne(etats) : '') +
+    _appuisHtmlMesCompetences(etats, express ? 1 : (rapide ? 3 : 2)) +
+    _appuisHtmlMots(etats, express ? 2 : (rapide ? 4 : 3), rapide || express) +
     '</div>';
   return h;
 }
@@ -5677,9 +5794,9 @@ function _appuisHtmlLettre(pourCv, pourEntretien, etats) {
 function _coLettreDocMesCompetences() {
   try { return (typeof mesCompObtenirDocument === 'function' && typeof _mesCompEtat !== 'undefined') ? mesCompObtenirDocument(_mesCompEtat) : null; } catch (e) { return null; }
 }
-function _appuisHtmlMesCompetences(etats) {
+function _appuisHtmlMesCompetences(etats, numero) {
   var detecte = _appuisDocDetecte();
-  var h = '<div class="appui-partie"><div class="appui-partie-titre"><span class="num-rubrique" aria-hidden="true">2</span><span>Votre document « Mes compétences »</span>' + _appuisBadge(2, etats.e2) + '</div><div class="appui-partie-corps">' +
+  var h = '<div class="appui-partie"><div class="appui-partie-titre"><span class="num-rubrique" aria-hidden="true">' + (numero || 2) + '</span><span>Votre document « Mes compétences »</span>' + _appuisBadge(2, etats.e2) + '</div><div class="appui-partie-corps">' +
     '<p class="small text-muted mb-1">Le document que vous obtenez à la fin de « Découvrir mes compétences ». Il permet de retrouver des compétences que votre CV ne montrait pas.</p>';
   if (detecte) {
     h += '<p class="small mb-1">&#10003; Le document de « Découvrir mes compétences » est retrouvé dans l’application (' + detecte.nb + (detecte.nb > 1 ? ' lignes' : ' ligne') + ').</p>';
@@ -5716,10 +5833,15 @@ function _appuisHtmlMesCompetences(etats) {
 }
 
 // Partie 3 : « Dites-le avec vos mots » : fermee d'office ; le texte est pris en compte des qu'il est ecrit, « Valider mon texte » est une confirmation visible.
-function _appuisHtmlMots(etats) {
+function _appuisHtmlMots(etats, numero, avecMoment) {
   var ouvert = _appuisMotsOuvert();
-  return '<div class="appui-partie"><div class="appui-partie-titre"><span class="num-rubrique" aria-hidden="true">3</span><span>Dites-le avec vos mots</span>' + _appuisBadge(3, etats.e3) + '</div><div class="appui-partie-corps">' +
-    '<p class="small text-muted mb-2">Un complément utile, pas la clé du CV : si vous n’avez pas trouvé ailleurs où le dire, écrivez ou dictez ce que vous voudriez mettre en avant.</p>' +
+  return '<div class="appui-partie"><div class="appui-partie-titre"><span class="num-rubrique" aria-hidden="true">' + (numero || 3) + '</span><span>Dites-le avec vos mots</span>' + _appuisBadge(3, etats.e3) + '</div><div class="appui-partie-corps">' +
+    (avecMoment
+      ? '<p class="small mb-1"><label for="coLettreAppuiMoment"><strong>Racontez un moment dont vous gardez un bon souvenir</strong>, au travail ou ailleurs. Quelques mots suffisent, même avec des fautes. Si vous en connaissez un, ajoutez un chiffre, même à peu près : combien de clients, de chambres ou de colis.</label></p>' +
+        '<textarea class="form-control mb-3" id="coLettreAppuiMoment" rows="3" maxlength="600" placeholder="Exemple : le midi, il y avait beaucoup de monde et je gardais le sourire.">' + echapperAttribut(_coLettreAppuiMoment) + '</textarea>' +
+        '<p class="small text-muted mb-2">Vous pouvez aussi ajouter : ce qui vous attire dans ce poste, ce que vous avez envie d’apprendre, ou un savoir-faire que votre CV ne montre pas.</p>'
+      : '') +
+    (avecMoment ? '' : '<p class="small text-muted mb-2">Un complément utile, pas la clé du CV : si vous n’avez pas trouvé ailleurs où le dire, écrivez ou dictez ce que vous voudriez mettre en avant.</p>') +
     '<button type="button" class="appui-ovale ouvrir' + (etats.valide ? ' valide' : '') + '" data-appui-mots="1" aria-expanded="' + (ouvert ? 'true' : 'false') + '">' + _appuisLibelleBoutonMots(etats) + '</button>' +
     '<div class="appui-zone-mots"' + (ouvert ? '' : ' hidden') + '>' +
     '<p class="small mt-3 mb-1"><label for="coLettreAppuiTexte">Quelques lignes suffisent. Évitez les noms, les téléphones et les adresses : ce texte est lu par l’assistant.</label></p>' +
@@ -5736,7 +5858,10 @@ function _appuisMajEtats() {
   [[1, etats.e1], [2, etats.e2], [3, etats.e3]].forEach(function (p) {
     document.querySelectorAll('[data-appui-etat="' + p[0] + '"]').forEach(function (b) { b.textContent = p[1].lib; b.classList.toggle('fait', !!p[1].fait); });
   });
-  document.querySelectorAll('[data-appui-bilan]').forEach(function (b) { b.textContent = etats.n + (etats.n > 1 ? ' appuis' : ' appui') + ' sur 3'; b.classList.toggle('complet', etats.n === 3); });
+  document.querySelectorAll('[data-appui-bilan]').forEach(function (b) {
+    var total = parseInt(b.getAttribute('data-appui-bilan'), 10) || 3, n = _appuisCompte(etats, total);
+    b.textContent = n + (n > 1 ? ' appuis' : ' appui') + ' sur ' + total; b.classList.toggle('complet', n === total);
+  });
   document.querySelectorAll('[data-appui-valider]').forEach(function (b) { b.disabled = !(etats.texte && !etats.valide); });
   document.querySelectorAll('[data-appui-msg-valide]').forEach(function (m) { m.hidden = !etats.valide; });
   document.querySelectorAll('[data-appui-mots]').forEach(function (b) {
@@ -5880,6 +6005,11 @@ function _coLettreBrancherAppuis(rerender) {
   document.querySelectorAll('#coLettreAppuis [data-appui-mescomp-retirer]').forEach(function (el) { el.addEventListener('click', function () { _coLettreAppuiMesCompDepose = null; rr(); }); });
   if (_coLettreMesCompDepotOuvert && _coLettreAppuiMesComp === true && typeof cablerDepotCVEnPage === 'function') { cablerDepotCVEnPage(_coLettreMesCompDepotCfg(rr)); }
   // Partie 3 : le texte est pris en compte des qu'il est ecrit ; « Valider mon texte » le confirme (etat « Fait »), toute modification le remet « À valider ».
+  var zoneMoment = document.getElementById('coLettreAppuiMoment');
+  if (zoneMoment) { zoneMoment.addEventListener('input', function () { _coLettreAppuiMoment = this.value.slice(0, 600); _appuisMajEtats(); }); }
+  document.querySelectorAll('#coLettreAppuis [data-appui-ancienne-deposer]').forEach(function (el) { el.addEventListener('click', function () { _coLettreAncienneDepotOuvert = true; rr(); }); });
+  document.querySelectorAll('#coLettreAppuis [data-appui-ancienne-retirer]').forEach(function (el) { el.addEventListener('click', function () { _coLettreAncienne = null; rr(); }); });
+  if (_coLettreAncienneDepotOuvert && typeof cablerDepotCVEnPage === 'function') { cablerDepotCVEnPage(_coLettreAncienneDepotCfg(rr)); }
   var zoneTexteAppui = document.getElementById('coLettreAppuiTexte');
   if (zoneTexteAppui) { zoneTexteAppui.addEventListener('input', function () { _coLettreAppuiTexte = this.value.slice(0, TEXTE_LIBRE_APPUI_MAX); _appuisMajEtats(); }); }
   document.querySelectorAll('#coLettreAppuis [data-appui-mots]').forEach(function (el) {
@@ -6092,7 +6222,7 @@ function _reprendreCvPastilleVoie(id) { return '<span class="carte-voie-num">Che
 // Les deux parcours de « Lettre et entretien en version rapide » : source unique du nom, de la phrase et de la pastille, lue par la page de présentation, les cartes de la page de dépôt et
 // l'en-tête des pages de travail (maquette validée par Denis le 25/10/2026).
 var PARCOURS_RAPIDES = [
-  { id: 'lettre', num: 1, icone: 'bi-envelope', titre: 'Ma lettre de motivation rapide', mode: 'Version rapide.', phrase: 'L’assistant vous propose deux lettres de motivation, vous choisissez : le papier tout de suite.' },
+  { id: 'lettre', num: 1, icone: 'bi-envelope', titre: 'Ma lettre de motivation rapide', mode: 'Version rapide.', phrase: 'L’assistant vous propose deux lettres de motivation au choix. Vous avez le papier tout de suite.' },
   { id: 'entretien', num: 2, icone: 'bi-mic', titre: 'Ma fiche de préparation à l’entretien', mode: 'Version rapide.', phrase: 'Une fiche résumé : votre présentation, les questions probables, un cas pratique, les questions à poser.' }
 ];
 function _parcoursRapideDef(id) { return PARCOURS_RAPIDES.filter(function (p) { return p.id === id; })[0]; }
@@ -7545,7 +7675,7 @@ function _reformulerCvRenduCorpsProposition(struct) {
   if (struct.competences.length) {
     html += '<h3 class="reformuler-rubrique">Compétences</h3><ul class="reformuler-liste">' +
       struct.competences.map(function (c) {
-        return '<li>' + echapperAttribut(c.intitule) + (c.origine ? ' <span class="reformuler-origine">(d’origine : ' + echapperAttribut(c.origine) + ')</span>' : '') + '</li>';
+        return '<li>' + echapperAttribut(c.intitule) + (_reformulerCvIntituleChange(c) ? ' <span class="reformuler-origine">(d’origine : ' + echapperAttribut(c.origine) + ')</span>' : '') + '</li>';
       }).join('') + '</ul>';
   }
   if (struct.langues.length) {
@@ -7579,11 +7709,17 @@ function _reformulerCvRenduCorpsProposition(struct) {
   return html;
 }
 
+// L'intitulé d'origine n'est signalé que s'il est vraiment différent : l'assistant le recopie souvent à l'identique (19/12/2026).
+function _reformulerCvIntituleChange(c) {
+  var net = function (t) { return _precisionNorm(t).replace(/’/g, "'").replace(/[.;]+$/, ''); };
+  return !!(c && c.origine) && net(c.origine) !== net(c.intitule);
+}
+
 // "Ce qui a change", calcule directement depuis la structure (plus besoin de
 // re-analyser du texte pour compter les rubriques/[ORIGINE : ...]).
 function _reformulerCvResumeChangements(struct) {
   struct = struct || {};
-  var nbOrigine = (struct.competences || []).filter(function (c) { return c.origine; }).length;
+  var nbOrigine = (struct.competences || []).filter(_reformulerCvIntituleChange).length;
   var lignes = [];
   if (nbOrigine) { lignes.push(nbOrigine + ' intitulé(s) de compétence rapproché(s) du vocabulaire du poste (l’intitulé d’origine reste affiché entre parenthèses).'); }
   lignes.push('Formulations retravaillées : verbes d’action, phrases plus courtes.');
@@ -7619,7 +7755,8 @@ function _reformulerCvTexteFinalProposition(struct) {
     experiences.forEach(function (e) {
       e = e || {};
       var entete = [e.poste, e.entreprise].filter(Boolean).join(' - ');
-      var dates = [e.dateDebut, e.dateFin || 'Aujourd’hui'].filter(Boolean).join(' - ');
+      // Sans aucune date, rien n'est écrit (jamais « Aujourd’hui » : un bénévolat sans date ne devient pas un engagement en cours) ; une seule année s'écrit une fois.
+      var dates = !e.dateDebut ? (e.dateFin || '') : (e.dateFin === e.dateDebut ? e.dateDebut : e.dateDebut + ' - ' + (e.dateFin || 'Aujourd’hui'));
       if (entete || dates) { lignes.push(entete + (dates ? ' (' + dates + ')' : '')); }
       _reformulerCvArr(e.missions).forEach(function (m) { lignes.push('- ' + m); });
       lignes.push('');
@@ -9002,7 +9139,7 @@ function htmlPreparerLettreEntretienDepliante() {
   var situationConnue = !!(typeof dossier !== 'undefined' && dossier.objectif);
   // Reformuler n'envoie pas vers « Votre objectif » après l'assistant : seule la mise à jour (Reprendre voie 1) et la version rapide dépendent de etatAccesRevelation().
   var accesBloque = !estReformuler && avecObjectif && situationConnue && reformulerCibleOk && typeof etatAccesRevelation === 'function' && !etatAccesRevelation().accessible;
-  // Etat de « Continuer » selon que le metier ou le domaine vise (stage, alternance, immersion) est renseigne ou non (source unique du rendu et de la mise a jour en direct).
+  // État de « Continuer » selon que le metier ou le domaine vise (stage, alternance, immersion) est renseigne ou non (source unique du rendu et de la mise a jour en direct).
   var _prepLEContexteRaison = function (posteManquant) {
     return { cvPresent: cvPresent, relu: relu, estPret: estPret, choixRapide: choixRapide, avecObjectif: avecObjectif, situationConnue: situationConnue,
       reformulerCibleOk: reformulerCibleOk || (posteStageManquant && !posteManquant), accesBloque: accesBloque, stageATrancher: stageATrancher, posteStageManquant: posteManquant };
@@ -9066,7 +9203,7 @@ function htmlPreparerLettreEntretienDepliante() {
       (estPret && choixRapide && typeof htmlVideoPresentation === 'function' ? htmlVideoPresentation('pret-' + choixRapide) : '') +
       // Decision Denis 2026-09-30 : la situation (les six cartes) est choisie ICI, avant le passage a l'assistant, pour qu'il adapte
       // le vocabulaire des competences ; l'ecran « Votre objectif » de la fin du parcours n'est plus montre (voir _reformulerCvVersModele).
-      (objectifDeCandidaterActif() ? '' : '<p>Dites pourquoi vous faites ce CV : cela permet à l’assistant d’adapter le vocabulaire de vos compétences. Selon votre choix, quelques questions apparaissent ensuite.</p>') +
+      (objectifDeCandidaterActif() ? '' : '<p>Dites pourquoi vous ' + (estPret ? 'préparez ce document' : 'faites ce CV') + ' : cela permet à l’assistant d’adapter le vocabulaire de vos compétences. Selon votre choix, quelques questions apparaissent ensuite.</p>') +
       htmlCartesSituationOuRappel('data-prepel-situation') +
       // Lot 4a : le composant « Votre candidature » de la lettre, tel quel. Reformuler n'a pas besoin de la civilite du recruteur ni de la couleur de l'entreprise (son prompt ne les lit pas) ;
       // la mise a jour (Reprendre, voie 1) les garde, comme « Votre objectif » du CV. « Vos appuis » n'est plus propose ici (decision de Denis, 28/10/2026) : une seule fois, a « Vos documents ».
@@ -10730,6 +10867,9 @@ var _coLettreAppuiTexteValide = '';   // 10/11/2026 : dernier texte « Dites-le 
 var _coLettreAppuiMotsOuvert = null;  // 10/11/2026 : null = ouvert seulement s'il y a deja un texte ; true / false = choix de la personne
 var _coLettreAppuiMesCompDepose = null;   // 10/11/2026 : document « Mes compétences » deposé, relu et masqué par la personne : { texte, nom } ; mémoire seulement
 var _coLettreMesCompDepotOuvert = false;  // 10/11/2026 : zone de depot du document « Mes compétences » ouverte
+var _coLettreAppuiMoment = '';             // consigne 995 : « un bon moment » raconté (lettre rapide, candidature express), en mémoire seulement
+var _coLettreAncienne = null;              // consigne 995 : ancienne lettre de motivation relue et masquée : { texte, nom } ; mémoire seulement
+var _coLettreAncienneDepotOuvert = false;
 
 var _profilCiviliteSeule = false;   // leve le temps d'assembler le message de la lettre (etape (f)) ; defaut faux : les autres prompts inchanges
 function _coLettreConstruireMessage() {
@@ -11750,7 +11890,7 @@ function _prepaEntretienEmpreinte() {
 function _prepaEntretienSituation() {
   if (!_prepaEntretienAReponse()) { return ''; }
   var gardee = dossier.ia.entretien.retour.empreinte;
-  return retourReponseSituation(true, gardee, _prepaEntretienDocumentCv ? _prepaEntretienEmpreinte() : gardee);
+  return retourReponseSituation(true, gardee, _prepaEntretienDocumentCv ? _retourSansCivilite(gardee, _prepaEntretienEmpreinte) : gardee);
 }
 function _prepaEntretienEtapeARevoir(i) { return i >= 2 && _prepaEntretienSituation() === 'perimee'; }
 function _prepaEntretienNouvelle() { _prepaEntretienNouvelleDemande = true; _prepaEntretienRetourChoixAssistant(); }

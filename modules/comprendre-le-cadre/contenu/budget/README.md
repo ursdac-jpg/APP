@@ -55,7 +55,7 @@
 | `budget-aide-rentree-scolaire` | L’allocation de rentrée scolaire (ARS) |
 | `budget-aide-factures-eau-telephone` | L’eau et le téléphone quand la facture ne passe plus |
 | `budget-aide-impots-delai-remise` | Les impôts quand vous ne pouvez pas payer |
-| `budget-aide-trop-percu` | On vous réclame une somme versée en trop |
+| `budget-aide-trop-percu` | Une somme versée en trop vous est réclamée |
 | `budget-aide-bourses-college-lycee` | Les bourses de collège et de lycée |
 | `budget-aide-ccas` | Le CCAS de votre mairie |
 | `budget-aide-passeau-haute-vienne` | Haute-Vienne : Pass’eau, une aide pour la facture d’eau |

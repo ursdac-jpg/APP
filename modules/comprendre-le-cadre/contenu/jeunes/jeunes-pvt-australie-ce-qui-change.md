@@ -25,7 +25,7 @@ phrase_generale: "Le gouvernement australien a annoncé de nouvelles règles, pl
 collecte: jeunes.collecte.md
 ---
 
-Le Programme Vacances-Travail, qu'on appelle aussi PVT, permet à un jeune de partir à l'étranger pour voyager, tout en ayant le droit d'y travailler pour payer son séjour. Il existe avec une soixantaine de pays. Pour l'Australie, il est ouvert aux Français de 18 à 35 ans.
+Le Programme Vacances-Travail, appelé aussi PVT, permet à un jeune de partir à l'étranger pour voyager, tout en ayant le droit d'y travailler pour payer son séjour. Il existe avec une soixantaine de pays. Pour l'Australie, il est ouvert aux Français de 18 à 35 ans.
 
 Le 17 novembre 2026, le gouvernement australien a annoncé de nouvelles règles, plus strictes, pour celles et ceux qui veulent rester une année de plus. Service-Public les a présentées le 20 novembre 2026. Ces règles ne concernent pas tout le monde : elles touchent les personnes qui demandent une deuxième ou une troisième année.
 

@@ -10,7 +10,7 @@ frein: false
 verifie_le: 2026-12-14
 lexique:
   - terme: "remise gracieuse"
-    definition: "la demande de payer moins, ou de ne pas payer, quand on ne peut vraiment pas"
+    definition: "la demande de payer moins, ou de ne pas payer, quand payer n’est vraiment pas possible"
   - terme: "échéancier"
     definition: "le calendrier des paiements"
 voir_aussi_lexique: []

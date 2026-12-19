@@ -29,6 +29,27 @@ var LONGUEURS_TEXTE_LETTRE = {
   'A5': 350
 };
 
+// « Message par mail » quand l'assistant n'a pas rédigé de version courte (lettre écrite avec l'assistant) : des paragraphes entiers, jamais une phrase coupée
+// (constat du 16/12/2026). Formule d'appel, premier paragraphe, dernier paragraphe (et la formule de politesse si elle est à part).
+function messageCourtDepuisLettre(texte) {
+  var blocs = String(texte || '').split(/\n+/).map(function (b) { return b.trim(); }).filter(Boolean);
+  var appel = (blocs.length > 1 && blocs[0].length <= 40) ? blocs.shift() : '';
+  if (blocs.length > 2) {
+    var fin = blocs.slice(-1);
+    // Formule de politesse ou signature seule : le paragraphe d'avant, qui propose la rencontre, vient avec.
+    if (fin[0].length < 60 || /^(Je vous prie|Veuillez|Recevez|Cordialement|Bien cordialement|Sincères salutations)/.test(fin[0])) { fin = blocs.slice(-2); }
+    blocs = [blocs[0]].concat(fin);
+  }
+  return (appel ? [appel] : []).concat(blocs).join('\n\n');
+}
+// Le message part dans un courriel : le nom de la personne le signe, s'il n'y est pas déjà.
+function signerMessageMail(texte, identite) {
+  var i = identite || {};
+  var nom = [i.prenom, i.nom].filter(Boolean).join(' ');
+  if (!texte || !nom || (i.nom && texte.toLowerCase().indexOf(String(i.nom).toLowerCase()) !== -1)) { return texte; }
+  return texte + '\n\n' + nom;
+}
+
 function construireObjetLettrePourExportFormat(formatPage) {
   var objetLettre = normaliserDonneesLettre(dossier);
   var limite = LONGUEURS_TEXTE_LETTRE[formatPage];
@@ -47,7 +68,8 @@ function construireObjetLettrePourExportFormat(formatPage) {
   // "Co-construire" qui ne passe pas par ce schéma).
   objetTronque.texte = objetLettre.texteCourt
     ? objetLettre.texteCourt
-    : _dnTronquerTexte(objetLettre.texte, limite);
+    : (formatPage === 'A4-essentiel' ? messageCourtDepuisLettre(objetLettre.texte) : _dnTronquerTexte(objetLettre.texte, limite));
+  if (formatPage === 'A4-essentiel') { objetTronque.texte = signerMessageMail(objetTronque.texte, (typeof dossier !== 'undefined' && dossier) ? dossier.identite : null); }
   return objetTronque;
 }
 
@@ -136,4 +158,8 @@ function _fusionnerOptsLettreEntretien() {
     Object.keys(o).forEach(function (cle) { resultat[cle] = o[cle]; });
   }
   return resultat;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { messageCourtDepuisLettre: messageCourtDepuisLettre, signerMessageMail: signerMessageMail };
 }

@@ -2,7 +2,7 @@
 id: emploi-quand-un-contrat-se-termine
 rayon: emploi
 titre: "Quand un contrat se termine : les documents, le solde de tout compte, la mutuelle"
-pour_qui: "Utile au moment où un contrat prend fin, pour vérifier ce qu'on doit vous remettre et ce que vous pouvez contester."
+pour_qui: "Utile au moment où un contrat prend fin, pour vérifier ce qui doit vous être remis et ce que vous pouvez contester."
 tags: [fin de contrat, certificat de travail, attestation France Travail, solde de tout compte, portabilité mutuelle, prud'hommes]
 territoire: national
 statut: actif
@@ -14,7 +14,7 @@ lexique:
   - terme: "reçu pour solde de tout compte"
     definition: "Document qui liste toutes les sommes versées à la fin du contrat. Une fois signé, il peut être contesté pendant six mois."
   - terme: "portabilité de la mutuelle"
-    definition: "Droit de garder gratuitement la complémentaire santé de l'entreprise après la fin du contrat, jusqu'à douze mois, si on est indemnisé par le chômage."
+    definition: "Droit de garder gratuitement la complémentaire santé de l'entreprise après la fin du contrat, jusqu'à douze mois, en cas d'indemnisation par le chômage."
 voir_aussi_lexique:
   - solde-tout-compte
   - portabilite-mutuelle

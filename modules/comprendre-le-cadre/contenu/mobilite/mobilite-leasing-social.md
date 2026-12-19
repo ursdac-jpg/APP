@@ -12,7 +12,7 @@ lexique:
   - terme: "leasing social"
     definition: "aide de l’État pour louer une voiture électrique neuve avec un loyer mensuel plafonné, sur au moins 3 ans, réservée aux personnes à revenus modestes qui roulent beaucoup pour leur travail"
   - terme: "revenu fiscal de référence"
-    definition: "montant inscrit sur votre avis d’imposition ; ici, on le divise par le nombre de parts"
+    definition: "montant inscrit sur votre avis d’imposition ; ici, il est divisé par le nombre de parts"
 voir_aussi_lexique:
   - leasing-social
   - aide-a-la-mobilite
@@ -51,7 +51,7 @@ Le dispositif revient **par éditions**, avec des conditions qui peuvent changer
 - **Conditions** : être majeur et habiter en France. Votre revenu fiscal de référence, divisé par le nombre de parts, ne doit pas dépasser **16 880 euros**. Il faut beaucoup rouler pour le travail : soit plus de 10 kilomètres entre votre domicile et votre lieu de travail avec votre véhicule personnel, soit plus de 8 000 kilomètres par an dans le cadre de votre activité.
 - **Véhicule** : neuf, 100 % électrique, au plus 47 000 euros TTC hors options. La liste des modèles éligibles est publiée en ligne, avec le montant d’aide de chacun.
 - **Loyer** : **200 euros TTC** par mois au maximum, hors assurances obligatoires et options. Le professionnel doit proposer au moins un modèle à 140 euros ou moins (sauf en Outre-mer). Il n’y a pas d’apport à avancer. Le contrat dure 3 ans ou plus ; pour l’édition 2026, il doit être signé à partir du **16 juillet 2026** et peut courir jusqu’au 31 décembre 2031.
-- **Aide** : 29 % du prix d’achat hors options, avec un plafond de **6 500 euros**, ou de 9 000 euros si la voiture est produite en Europe. On ne peut en bénéficier qu’une seule fois.
+- **Aide** : 29 % du prix d’achat hors options, avec un plafond de **6 500 euros**, ou de 9 000 euros si la voiture est produite en Europe. Il n’est possible d’en bénéficier qu’une seule fois.
 
 > Elle **ne se cumule pas** avec la prime « coup de pouce » pour les véhicules électriques.
 

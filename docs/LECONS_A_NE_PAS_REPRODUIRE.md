@@ -863,6 +863,7 @@ Format : dans `AskUserQuestion`, le champ `description` de chaque option porte s
 - **Symptôme** : j'ai dit à Denis que la couleur choisie dans la carte d'ambiance « reste quand on change de modèle » ; l'essai montre que seuls 9 modèles sur 25 la respectent (recette `respecteCouleur`), les 16 autres reprennent leur propre palette.
 - **Cause** : je me suis fié à un commentaire du code (« les modèles ne l'écrasent plus jamais ») au lieu de tester sur quelques modèles.
 - **Règle** : avant d'expliquer à Denis ce que fait l'application, le vérifier dans le navigateur de test (trois ou quatre cas suffisent) ; un commentaire du code n'est pas une mesure.
+- **Récidive (2026-12-19)** : j’ai dit que « Motivation » et « Apprentissage » sur un CV venaient du métier visé ; ce sont des qualités de remplacement, posées quand la personne n’a rien indiqué (`deduireCompetences`). Lire d’où vient une valeur avant de l’expliquer.
 
 
 ### Annoncer « une seule source de vérité » sans avoir cherché tous les endroits qui disent déjà la même chose (2026-10-12)
@@ -2223,3 +2224,61 @@ Même passage (retour de Denis 09/12/2026) : l'en-tête « La mise en page » av
   - **Symptôme** : un nouveau module visible du public sans sa vidéo, sa présentation ni les dernières améliorations.
   - **Cause** : construit sans interrupteur de fermeture, puis emporté par un envoi.
   - **Règle** : tout nouveau module naît derrière `XXX_OUVERT = false` ; la mise en ligne n'est proposée qu'après la vidéo validée et la tâche close (consigne 972).
+
+### 9.296 « Vérifié » sur la seule foi du registre des entreprises (16/12/2026)
+- **Symptôme** : des fiches « Vérifié le » mènent à la commune seule, à une autre entreprise, ou à un commerce « définitivement fermé » (Maison Renard, Distri-Bellac), et disent « téléphonez » sans numéro.
+- **Cause** : le registre officiel dit « actif » tant que la société n'est pas radiée ; il a été pris pour une preuve d'activité, et le lien carte n'a jamais été ouvert.
+- **Règle** : une fiche n'est « vérifiée » qu'avec deux preuves dont une trace actuelle (carte, site, mairie), et le lien carte réellement ouvert ; aucune phrase ne suppose une coordonnée absente.
+
+### 9.297 Une adresse de Bellac écrite sur la commune voisine (16/12/2026)
+- **Symptôme** : au premier essai de l'outil de vérification, des adresses de Bellac ont été écrites sur les lignes d'Isle ou d'Eymoutiers d'une même enseigne. Vu avant tout enregistrement, annulé.
+- **Cause** : la clé d'un magasin était « enseigne + adresse » ; sans adresse, tous les magasins de l'enseigne avaient la même.
+- **Règle** : la clé d'un magasin porte toujours la commune ; l'outil refuse une adresse dont le « code postal Commune » n'est pas celui de la fiche ; après chaque lot, relire les lignes modifiées (commune et adresse) avant d'enregistrer.
+- **Verrou** : `mtAdresseAutreCommune` (logique.js), vérifié par un test sur tout le registre ; vaut pour le 24 comme pour le 87.
+
+### 9.298 « Introuvable sur la carte » traité trop vite (16/12/2026)
+- **Symptôme** : des employeurs absents de Google Maps étaient cachés après une seule recherche ; Denis : une entreprise récente ou petite peut ne pas y être.
+- **Cause** : une seule source.
+- **Règle** : absence = « pas tranché », jamais « fermé ». Fermé = mention explicite (registre, bulletin légal, carte « définitivement fermé » du même nom). Sinon deuxième niveau avant de laisser la fiche cachée : `node scripts/verificationFiches.js niveau2 <dep>`, puis web, puis ChatGPT.
+- **Preuve du deuxième niveau (16/12/2026)** : trois retraits étaient faux (Distri-Bellac ouvert sous « Utile », Castel de Glane rouvert, B& J Drive = le McDonald’s) alors que la carte disait « définitivement fermé ». Et beaucoup d’« introuvables » sont sur la carte sous le nom d’enseigne (chercher par adresse et par nom commercial).
+- **Règle** : avant tout retrait, preuve officielle (radiation, liquidation au BODACC, registre) ou preuve récente concordante (presse, site) ; la carte seule ne suffit ni pour retirer ni pour conclure.
+
+### 9.299 Un nom ajouté dans un module a écrasé celui du fichier voisin (16/12/2026)
+- **Symptôme** : tests tous verts, mais dans le navigateur le repérage des listes cachées signalait tout.
+- **Cause** : deux noms ajoutés dans `modules/ats/resultatParser.js` existaient déjà dans `detectionTexteCache.js` ; dans la page, les scripts partagent les mêmes noms, pas dans les tests.
+- **Règle** : avant d'ajouter une fonction ou une variable de premier niveau, chercher son nom dans tout le dépôt ; puis rejouer le cas dans le navigateur.
+
+## 9.300 Empiler les règles dans une demande rend le texte plat (16/12/2026)
+
+- **Symptôme** : lettres avec redites et phrases creuses, notées 15,5 à 17, malgré 14 000 signes de règles ajoutées au fil des essais.
+- **Cause** : le petit modèle gratuit devient prudent sous les règles, et cinq paragraphes imposés obligent au remplissage quand le CV est court. La matière manquante ne se remplace pas par des consignes.
+- **Règle** : avant d’ajouter une règle, comparer avec la demande nue (« fais-moi une lettre ») sur le même profil ; raccourcir et montrer la manière par un exemple ; pour dépasser le plafond, aller chercher la matière auprès de la personne.
+
+- **Récidive (17/12/2026, lettre avec l’assistant)** : six règles ajoutées après un seul essai, mené avec d’autres réponses que celui qui avait donné 17,5 à 18 la veille : note inférieure (environ 13,5), comparaison impossible. Signalé par Denis.
+- **Règle en plus** : relire la note enregistrée et l’essai qui l’a produite (`docs/essais_prompts/`) AVANT de rejouer ; rejouer le même scénario ; ne rien corriger tant que la version validée n’a pas été comparée.
+
+### 9.301 Une question ajoutée qui existait déjà
+
+- **Symptôme** : une question « avec vos mots » ajoutée à la lettre rapide (16/12/2026), alors que la rubrique « Vos appuis » propose déjà « Dites-le avec vos mots » aux autres parcours. Signalé par Denis.
+- **Cause** : champ créé sans chercher dans le code ce qui recueillait déjà les mots de la personne.
+- **Règle** : avant tout champ nouveau, `grep` sur la donnée demandée (mots libres, recommandation, compétences) et réutiliser la rubrique existante en la paramétrant.
+
+### Vérification des adresses : un rang sauté décale tout le lot (17/12/2026)
+Symptôme : dans un lot de 24 fiches, une fiche sautée à la recherche sur la carte a décalé les rangs suivants du fichier de relevé ; cinq fiches ont reçu le numéro, le site ou l'adresse de la voisine (préfecture, CSAPA, Maison des adolescents, accès au droit, service insertion). Les tests ont détecté deux erreurs de format. Cause : rangs écrits de tête, sans relire la liste. Règle : écrire le rang AVEC le nom de la fiche en note de travail avant de composer le fichier de relevé, et relire les lignes du dépôt après application. Un journal de relevé ne se corrige pas par un second passage : réparer la ligne de la fiche à la main.
+
+### Test du pont de la veille : une fiche trop longue le faisait échouer (17/12/2026)
+- Symptôme : `veillePont.test.js` en échec (1 au lieu de 2) après la vérification de Sarlat.
+- Cause : le test prend la première fiche de `employeurs.txt` ; Aldi, devenue longue à force d'établissements ajoutés, dépassait le plafond de 1200 caractères du pont.
+- Règle : un test ne choisit pas « la première ligne » d'un fichier de données vivant. Il prend la première ligne qui respecte ses propres limites.
+
+### Vérification sur la carte : jamais un résultat « sponsorisé » (17/12/2026)
+- Symptôme : au repli « premier résultat », la carte a rendu une annonce (« Studio anémone... », marquée Sponsorisé) pour une recherche sans résultat propre.
+- Règle (consigne de Denis) : une annonce ou un contenu sponsorisé n'est jamais une source. Un résultat au nom long et publicitaire, sans rapport avec la fiche, est écarté et la fiche reste masquée.
+
+## 9.301 Retoucher une phrase de consigne sans chercher dans les tests, et valider un commit sans lire le résultat des tests (18/12/2026)
+- Symptôme : une phrase voulue par Denis (consigne 658) a été reformulée pour retirer un « on » ; un test la vérifiait mot pour mot et a échoué. Le commit est parti quand même, car la commande enchaînée ne regardait que le filtre d'affichage, pas le nombre d'échecs.
+- Règle : avant de reformuler un texte, grep de la phrase dans `tests/` (une phrase verrouillée par un test est une décision de Denis, on n'y touche pas). Et lancer `npm test`, lire « fail 0 », puis seulement commiter (jamais `test | grep && git commit`).
+
+## 9.302 Annoncer une consigne absente d'un message sans la chercher dans le code (18/12/2026)
+- Symptôme : j'ai écrit que le message des lettres de « Un CV, plusieurs métiers » n'avait pas de consigne de genre, après une recherche trop étroite (une expression régulière qui ne pouvait pas trouver la ligne). La consigne existait (`ucpmGenreTexte`) ; c'est l'assistant qui ne l'avait pas suivie.
+- Règle : avant de dire qu'un message ne contient pas une consigne, chercher dans le modèle (`prompts/*.md`) et dans le constructeur du module, pas seulement dans le texte copié, et lire un exemple de la ligne.

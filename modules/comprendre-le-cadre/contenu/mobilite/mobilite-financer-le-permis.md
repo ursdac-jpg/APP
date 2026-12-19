@@ -69,6 +69,6 @@ La **Mission locale**, votre conseiller **France Travail**, une **auto-école co
 
 [Le compte personnel de formation](fiche:former/former-compte-personnel-de-formation)
 
-[Les aides financières quand on est jeune](fiche:jeunes/jeunes-aides-financieres)
+[Les aides financières pour les jeunes](fiche:jeunes/jeunes-aides-financieres)
 
 [Aide au permis de France Travail (supprimée)](fiche:mobilite/mobilite-aide-permis-france-travail-arretee)

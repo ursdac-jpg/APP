@@ -12,7 +12,7 @@ lexique:
   - terme: "service national"
     definition: "Un engagement militaire volontaire de dix mois dans les armées, ouvert aux personnes de 18 à 25 ans, avec sélection et solde."
   - terme: "Cirfa"
-    definition: "Centre d'information et de recrutement des forces armées : le lieu où l'on peut poser ses questions et déposer sa candidature, gratuitement et sans engagement."
+    definition: "Centre d'information et de recrutement des forces armées : le lieu où poser ses questions et déposer sa candidature, gratuitement et sans engagement."
 voir_aussi_lexique:
   - volontariat-armees
 sources:
@@ -33,8 +33,8 @@ Il dure dix mois, non fractionnables : un mois de formation militaire initiale, 
 
 Une solde d'environ 800 euros brut par mois est versée, avec le logement et les repas en caserne, une carte SNCF militaire (75 pour cent de réduction sur les lignes nationales) et 21 jours de permission.
 
-La sélection comprend un examen des compétences et de la motivation, une visite médicale complète et un examen de sécurité. Pour candidater, il faut avoir fait la journée défense et citoyenneté. On dépose ensuite sa candidature sur l'application Défense+, sur les sites des armées, auprès d'un Cirfa, ou par téléphone au 09 70 84 51 51 (numéro non surtaxé). Une réponse est donnée avant le 31 mars de l'année d'incorporation.
+La sélection comprend un examen des compétences et de la motivation, une visite médicale complète et un examen de sécurité. Pour candidater, il faut avoir fait la journée défense et citoyenneté. La candidature se dépose ensuite sur l'application Défense+, sur les sites des armées, auprès d'un Cirfa, ou par téléphone au 09 70 84 51 51 (numéro non surtaxé). Une réponse est donnée avant le 31 mars de l'année d'incorporation.
 
 Le dispositif devait démarrer en septembre 2026, avec environ 3 000 volontaires. La page officielle prévoit aussi une candidature pour 2027. Les dates changent : regardez le site des armées ou demandez au Cirfa le plus proche, voir « Qui fait quoi ».
 
-Après le service, il peut compter comme année de césure sur Parcoursup, et on rejoint la réserve opérationnelle de disponibilité pour cinq ans. Ce dispositif est différent du service militaire volontaire, réservé aux jeunes sans emploi : voir la fiche sur le service militaire volontaire.
+Après le service, il peut compter comme année de césure sur Parcoursup, et il ouvre sur la réserve opérationnelle de disponibilité pour cinq ans. Ce dispositif est différent du service militaire volontaire, réservé aux jeunes sans emploi : voir la fiche sur le service militaire volontaire.

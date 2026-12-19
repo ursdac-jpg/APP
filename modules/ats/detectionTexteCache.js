@@ -75,14 +75,22 @@ function _atsMesurer(chaine) {
   };
 }
 
+// Une ligne datee (intitule de poste, diplome) n'a ni virgule ni mot de liaison, mais ce n'est pas une liste de mots-cles
+// (constat du 16/12/2026 : « Préparateur de commandes - LogiSud, 2019-2024 » etait signale).
+function _atsLigneDatee(texte) {
+  return /(^|[^0-9])(19|20)[0-9]{2}([^0-9]|$)/.test(texte);
+}
+
 // TIER 1 : l'ecart d'espaces anormal est deja un signal fort -> seuil large.
 function _atsBlocMalColleSuspect(bloc) {
+  if (_atsLigneDatee(bloc)) { return false; }
   var m = _atsMesurer(bloc);
   return m.nbMots >= 6 && m.nbVirgules <= 1 && m.ratioOutils < 0.22;
 }
 
 // TIER 2 : sans le signal de l'espacement -> seuil beaucoup plus strict.
 function _atsRunSuspect(run) {
+  if (_atsLigneDatee(run)) { return false; }
   var m = _atsMesurer(run);
   return m.nbMots >= 9 && m.nbVirgules <= 1 && m.ratioOutils < 0.12;
 }
@@ -137,7 +145,9 @@ function detecterTexteCache(texteCV) {
   }
 
   // TIER 1 -- segments isoles par un ecart d'espaces anormal.
-  marque.split(ATS_SEP).forEach(function (bloc) {
+  var morceaux = marque.split(ATS_SEP);
+  // Sans aucun ecart anormal, ce seuil large ne s'applique pas : les lignes ordinaires d'un CV le depasseraient.
+  (morceaux.length > 1 ? morceaux : []).forEach(function (bloc) {
     bloc.split(/[.!?;:\n]+/).forEach(function (seg) {
       seg = seg.replace(/\s+/g, ' ').trim();
       if (seg && _atsBlocMalColleSuspect(seg)) { ajouter(seg); }

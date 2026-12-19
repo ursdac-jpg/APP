@@ -104,3 +104,12 @@ test('document « Mes compétences » déposé : section dédiée, plafonnée, v
   const long = A.sectionMesCompetencesDeposeLettreCo('x'.repeat(A.TEXTE_MES_COMPETENCES_DEPOSE_MAX + 500));
   assert.ok(long.length <= A.TEXTE_MES_COMPETENCES_DEPOSE_MAX + 200, 'le texte déposé est plafonné');
 });
+
+test('consigne 995 : ancienne lettre et moment raconté, rien si la case est vide, texte plafonné', () => {
+  const A = require('../modules/lettre-core/appuisLettreCo.js');
+  assert.strictEqual(A.sectionAncienneLettre('  '), '');
+  assert.strictEqual(A.sectionMomentRaconte(''), '');
+  assert.ok(/^ANCIENNE LETTRE DE MOTIVATION/.test(A.sectionAncienneLettre('Madame,\r\nMerci.')));
+  assert.ok(A.sectionAncienneLettre('a'.repeat(9000)).length < A.TEXTE_ANCIENNE_LETTRE_MAX + 200);
+  assert.strictEqual(A.sectionMomentRaconte('Le  midi,\nje souriais').split('\n')[1], 'Le midi, je souriais');
+});

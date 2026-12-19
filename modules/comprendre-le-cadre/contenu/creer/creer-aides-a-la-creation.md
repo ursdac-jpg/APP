@@ -38,7 +38,7 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12-16 : « Où s'adresser » complétée par les réseaux d'accompagnement à la création (BGE, Initiative, coopérative d'activité et d'emploi, couveuse, Adie, chambres consulaires) et renvois vers les fiches « Se faire accompagner » et « Coopérative d'activité et d'emploi » : ces structures sont maintenant proposées près de chez vous dans « Où faire la demande » ; aucun chiffre ajouté"
   - "2026-12-16 : liste des situations de l'ACRE relue sur la fiche Service Public F11677 (vérifiée le 01/07/2026) : le quartier prioritaire concerne l'adresse de l'établissement où s'exerce l'activité (pas celle du logement), et deux situations manquaient (zone France ruralités revitalisation, contrat d'appui au projet d'entreprise) : ajoutées ; les deux chiffres de la fiche relus le même jour (60 jours pour demander l'ACRE : Service Public F11677 ; plafond de 60 % du maintien de l'ARE : page « Quelles aides financières pour les entrepreneurs ? » de France Travail), sans écart"
-phrase_generale: "Créer une activité quand on a peu de revenus fait peur, à juste titre. Plusieurs dispositifs limitent le risque : réduction de cotisations, maintien ou capital sur les droits au chômage, RSA recalculé. Voyez un conseiller avant de créer."
+phrase_generale: "Créer une activité avec peu de revenus fait peur, à juste titre. Plusieurs dispositifs limitent le risque : réduction de cotisations, maintien ou capital sur les droits au chômage, RSA recalculé. Voyez un conseiller avant de créer."
 maj_resume: "2026-12-15 : la fiche sur les aides à la création d’activité est refaite au nouveau format."
 collecte: creer.collecte.md
 ---

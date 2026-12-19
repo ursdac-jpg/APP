@@ -2,7 +2,7 @@
 id: handicap-entreprise-adaptee-esat
 rayon: handicap
 titre: "Travailler en entreprise adaptée ou en ESAT : quelles différences ?"
-pour_qui: "Utile si on vous oriente vers une entreprise adaptée ou un ESAT et que vous voulez comprendre ce que ça implique."
+pour_qui: "Utile si une orientation vers une entreprise adaptée ou un ESAT vous est proposée et que vous voulez comprendre ce que ça implique."
 tags: [entreprise adaptée, ESAT, milieu protégé, milieu adapté, contrat de travail, MDPH, orientation]
 territoire: national
 statut: actif

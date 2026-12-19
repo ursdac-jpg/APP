@@ -36,7 +36,7 @@ phrase_generale: "La retraite progressive permet de réduire son temps de travai
 collecte: seniors.collecte.md
 ---
 
-La retraite progressive permet de réduire son temps de travail en fin de carrière tout en touchant déjà une partie de sa pension de retraite. C'est une transition en douceur : on travaille moins, on gagne un peu moins, mais la caisse de retraite comble une partie de la différence.
+La retraite progressive permet de réduire son temps de travail en fin de carrière tout en touchant déjà une partie de sa pension de retraite. C'est une transition en douceur : moins de travail, un salaire un peu plus bas, mais la caisse de retraite comble une partie de la différence.
 
 Trois conditions, pour les pensions qui prennent effet à partir du 1er septembre 2025 : avoir au moins 60 ans, réunir au moins 150 trimestres tous régimes de retraite confondus, et passer à un temps partiel compris entre 40 % et 80 % d'un temps plein.
 

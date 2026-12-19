@@ -109,12 +109,17 @@ test('plan : le petit pas en tête de la semaine 1 sans doublon, plafond par sem
   assert.deepEqual(p.semaines[0].actions, [{ texte: 'Appeler un atelier près de chez moi', origine: 'pas' }, { texte: 'Noter ce que je sais faire', origine: '' }]);
   assert.ok(p.semaines.every((s) => s.actions.length <= 2));
   assert.equal(p.parler[0].origine, 'pas');
-  assert.equal(p.parler.length, 2, 'le sujet déjà écrit par la personne n’est pas répété');
+  assert.equal(p.parler.length, 3, 'le sujet déjà écrit par la personne n’est pas répété ; la difficulté de logement ajoute le sien');
   assert.equal(p.joint, false);
   assert.deepEqual(p.sources, ['pas', 'papier', 'metiers']);
   assert.deepEqual(L.mplFreinsAvant(p), ['hebergement']);
   assert.equal(L.mplFrein('mobilite').titre, 'Se déplacer');
   assert.equal(L.mplFrein('inconnu'), null);
+});
+
+test('« La santé » ne passe pas devant le plan ; les autres besoins vitaux si (consigne 998)', () => {
+  const plan = { obstacles: ['sante', 'alimentaire', 'violences', 'addiction', 'hebergement'].map((frein) => ({ frein })) };
+  assert.deepEqual(L.mplFreinsAvant(plan), ['alimentaire', 'violences', 'addiction', 'hebergement']);
 });
 
 test('cases « Fait » et « Joindre » : seulement sur une action qui existe ; effacer retire tout', () => {

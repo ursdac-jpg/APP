@@ -1,7 +1,7 @@
 ---
 id: garde-elever-seul-son-enfant
 rayon: garde
-titre: "Quand on élève seul son ou ses enfants : priorités d’accès et aides"
+titre: "Élever seul son ou ses enfants : priorités d’accès et aides"
 pour_qui: "Utile si vous élevez seul un ou plusieurs enfants et que la garde est un obstacle pour travailler ou vous former."
 tags: [parent isolé, famille monoparentale, allocation de soutien familial, RSA majoré, priorité crèche, CMG, Aripa]
 territoire: national

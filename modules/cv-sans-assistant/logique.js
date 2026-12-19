@@ -124,10 +124,10 @@ var CSA_RE = {
   qualite: /\b(serieu\w*|ponctuel\w*|rigoureu\w*|autonom\w*|motive\w*|dynamique|organise\w*|adaptab\w*|curieu\w*|polyvalen\w*|esprit d.equipe|patien\w*|sociable|fiable|consciencieu\w*|volontaire)\b/,
   loisir: /\b(football|rugby|basket|handball|tennis|natation|randonnee|course a pied|velo|cyclisme|lecture|cinema|musique|dessin|photographie|voyages?|cuisine|jardinage|bricolage|peche|chasse|echecs|jeux video|theatre|danse|yoga)\b/
 };
-var _CSA_ICONES = { tel: String.fromCodePoint(0x1F4DE), mail: String.fromCodePoint(0x1F4E7), cpv: String.fromCodePoint(0x1F4CD), reseau: String.fromCodePoint(0x1F517) };
-// Ce que le repérage existant trouve dans UNE ligne : { tel, mail, cpv, reseau } (valeurs, ou chaîne vide).
+var _CSA_ICONES = { tel: String.fromCodePoint(0x1F4DE), mail: String.fromCodePoint(0x1F4E7), cpv: String.fromCodePoint(0x1F4CD), reseau: String.fromCodePoint(0x1F517), rue: String.fromCodePoint(0x1F3E0) };
+// Ce que le repérage existant trouve dans UNE ligne : { tel, mail, cpv, reseau, rue } (valeurs, ou chaîne vide).
 function csaCoordonnees(ligne) {
-  var res = { tel: '', mail: '', cpv: '', reseau: '' };
+  var res = { tel: '', mail: '', cpv: '', reseau: '', rue: '' };
   _csa('detecterCoordonneesSensibles')(String(ligne)).forEach(function (e) {
     Object.keys(_CSA_ICONES).forEach(function (k) { if (e.icone === _CSA_ICONES[k] && !res[k]) { res[k] = e.valeur; } });
   });

@@ -36,4 +36,4 @@ L'accompagnement global associe un conseiller France Travail et un travailleur s
 
 France Travail propose aussi des suivis plus ou moins rapprochés : la nature et la fréquence des rendez-vous sont définies avec vous.
 
-Si l'accompagnement qu'on vous propose ne vous semble pas adapté, dites-le à votre conseiller : le type de suivi peut être revu.
+Si l'accompagnement proposé ne vous semble pas adapté, dites-le à votre conseiller : le type de suivi peut être revu.

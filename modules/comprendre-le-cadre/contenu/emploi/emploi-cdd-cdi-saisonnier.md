@@ -2,7 +2,7 @@
 id: emploi-cdd-cdi-saisonnier
 rayon: emploi
 titre: "CDD, CDI, contrat saisonnier : quelles différences concrètes ?"
-pour_qui: "Utile pour comprendre ce que change le type de contrat qu'on vous propose."
+pour_qui: "Utile pour comprendre ce que change le type de contrat qui vous est proposé."
 tags: [CDD, CDI, contrat saisonnier, durée, renouvellement, prime de précarité, délai de carence]
 territoire: national
 statut: actif
@@ -36,7 +36,7 @@ collecte: emploi.collecte.md
 
 Le CDI est la forme normale du contrat de travail : il n'a pas de date de fin.
 
-Le CDD ne peut servir qu'à une tâche précise et temporaire : remplacer un salarié absent, faire face à un surcroît d'activité, un emploi saisonnier, un contrat d'usage dans certains métiers. Il ne peut pas remplacer un emploi permanent. Le motif doit figurer dans le contrat, qu'on doit vous remettre dans les deux jours ouvrables.
+Le CDD ne peut servir qu'à une tâche précise et temporaire : remplacer un salarié absent, faire face à un surcroît d'activité, un emploi saisonnier, un contrat d'usage dans certains métiers. Il ne peut pas remplacer un emploi permanent. Le motif doit figurer dans le contrat, qui doit vous être remis dans les deux jours ouvrables.
 
 Sa durée est en général de dix-huit mois au maximum, renouvellement compris. À la fin, vous touchez une prime de précarité d'au moins dix pour cent de ce que vous avez gagné, sauf dans plusieurs cas : contrat saisonnier, contrat pendant vos vacances scolaires, refus de votre part d'un CDI sur le même poste, contrat aidé, rupture du contrat à votre initiative, faute grave.
 

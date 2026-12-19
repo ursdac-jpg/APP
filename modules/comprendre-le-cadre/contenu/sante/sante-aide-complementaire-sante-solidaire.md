@@ -71,7 +71,7 @@ Votre **caisse d’assurance maladie** (compte ameli, rendez-vous téléphonique
 
 ## Avec quoi ça se cumule
 
-Elle remplace votre mutuelle : on ne cumule pas les deux.
+Elle remplace votre mutuelle : les deux ne se cumulent pas.
 
 À regarder aussi :
 

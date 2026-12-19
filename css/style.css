@@ -2740,6 +2740,8 @@ button.assistant-rect-tete:hover { background: var(--bg-subtle); }
 .et-apres .ea-boutons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .assistant-aide { color: var(--text-muted); font-size: 0.85rem; margin: 0 0 0.75rem; }
+/* Réponse reçue et vérifiée : la phrase « la mise en page viendra après la réponse » n'a plus lieu d'être (2026-12-19). */
+body:has(.fc-recu) .note-attente-reponse { display: none; }
 .assistant-groupe {
   border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px;
   padding: 0.7rem 0.85rem; margin: 0.65rem 0; background: var(--bg-card);
@@ -4021,9 +4023,21 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
      Vaut pour les pages d'introduction de module et pour l'accueil. */
   .page-catalogue-contenu > .text-center > .sousTitre,
   #app > .text-center > .sousTitre,
-  #app > .accueil-page > .text-center > .sousTitre { padding-left: 3.25rem; padding-right: 3.25rem; }
+  #app > .accueil-page > .text-center > .sousTitre,
+  .page-catalogue-contenu > p.text-center,
+  #app .reperes-accueil-accroche { padding-left: 3.25rem; padding-right: 3.25rem; }
+  /* Bandeau « Envie de lire plus confortablement ? » : son texte aussi passait sous le bouton de droite (19/12/2026). */
+  #app .message-affichage-texte, .message-affichage .message-affichage-texte { padding-right: 3.25rem; }
   h1 { font-size: 2rem; }
   .carte { min-width: 140px; flex: 1 0 140px; }
+}
+
+/* Ecran etroit d'ordinateur ou tablette (19/12/2026) : le titre et le sous-titre centres prenaient toute la largeur et le bouton « Carnet » en cachait la fin. Retrait symetrique a la largeur du bouton. */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .page-catalogue-contenu > .text-center > h1, .page-catalogue-contenu > .text-center > .sousTitre,
+  #app > .text-center > h1, #app > .text-center > .sousTitre,
+  #app > .accueil-page > .text-center > h1, #app > .accueil-page > .text-center > .sousTitre,
+  .page-catalogue-contenu > p.text-center, #app .reperes-accueil-accroche, #app .message-affichage .message-affichage-texte { padding-left: 4rem; padding-right: 4rem; }
 }
 
 /* TACHE (adaptation ecran portable) : entre un ordinateur portable (souvent
@@ -5734,8 +5748,10 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
 .fc-action .fc-quoi { text-align: left; max-width: 36rem; margin: 1rem auto 0; }
 .fc-info { position: relative; }
 .fc-info::after { content: ""; position: absolute; inset: -7px; }
-/* Un seul titre : le titre du bloc numerote suffit (Reformuler et version rapide ecrivaient « Collez la reponse de l'assistant » deux fois de suite). */
-#fcRacinePrepLE .fc-titre, #fcRacineReformulerCv .fc-titre { display: none; }
+/* Un seul titre : quand l'écran porte déjà un titre au-dessus de la fenêtre de collage, celui de la fenêtre est masqué (il redisait la même chose, avec la même icône :
+   signalé par Denis le 16/12/2026 sur la lettre rapide). */
+#fcRacinePrepLE .fc-titre, #fcRacineReformulerCv .fc-titre,
+#fcRacineActionIA .fc-titre, #fcRacineCma .fc-titre, #fcRacineDecouverte .fc-titre { display: none; }
 /* Ecran bas (portable 720 a 800 px) : « Coller la reponse » doit se voir sans defiler. */
 @media (max-height: 800px) {
   .bilan-preparer h1 { font-size: 2.1rem; margin-bottom: 0.3rem; }
@@ -5808,9 +5824,9 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
 @media (max-width: 480px) {
   .zone-recherche-erip-large input { padding-left: 3rem; text-align: left; }
 }
-/* Telephone : le bouton flottant de droite ne recouvre plus la fin du grand titre (marge symetrique, le titre reste centre). Taille 24 px (Denis, 10/12/2026, consigne 791) : le titre tient plus souvent sur une ou deux lignes. */
+/* Telephone : le bouton flottant de droite ne recouvre plus la fin du grand titre. Retrait de droite = largeur prise par le bouton (19/12/2026 : 2,75 laissait encore 8 px sous le bouton) ; a gauche, aucun bouton a cette hauteur, retrait plus court pour qu'aucun titre ne gagne une ligne. Taille 24 px (Denis, 10/12/2026, consigne 791) : le titre tient plus souvent sur une ou deux lignes. */
 @media (max-width: 480px) {
-  #app h1 { padding-left: 2.75rem; padding-right: 2.75rem; font-size: 1.5rem; }
+  #app h1 { padding-left: 2.25rem; padding-right: 3.25rem; font-size: 1.5rem; }
 }
 /* Telephone : un grand titre court avec son icone tient sur UNE ligne (« Vos documents », retour de Denis, 09/12/2026) : taille qui suit la largeur de l'ecran, jamais de retour a la ligne. */
 @media (max-width: 480px) {

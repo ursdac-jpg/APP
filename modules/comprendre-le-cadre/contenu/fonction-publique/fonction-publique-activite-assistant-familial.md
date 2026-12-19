@@ -29,7 +29,7 @@ collecte: fonction-publique.collecte.md
 
 Depuis le 31 octobre 2026, les agents publics peuvent être autorisés par leur administration employeur à exercer, en plus de leur emploi, une activité accessoire d'assistant familial. Cette mesure répond à la pénurie d'assistants familiaux.
 
-Un assistant familial héberge chez lui, moyennant rémunération, un ou plusieurs enfants en difficulté. Avec les personnes qui vivent à son domicile, il forme ce qu'on appelle une famille d'accueil.
+Un assistant familial héberge chez lui, moyennant rémunération, un ou plusieurs enfants en difficulté. Avec les personnes qui vivent à son domicile, il forme ce qui s'appelle une famille d'accueil.
 
 Pour un agent public, il y a une condition : n'accueillir qu'un seul mineur, ou un seul jeune majeur de moins de 21 ans, en âge d'être scolarisé (qu'il soit étudiant ou en emploi). L'accueil peut être continu ou intermittent. Il est considéré comme continu notamment lorsqu'il dure plus de 15 jours consécutifs.
 

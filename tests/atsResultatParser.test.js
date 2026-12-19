@@ -66,8 +66,8 @@ test('analyseImpossible : drapeau et message', () => {
 
 test('meme terme dans dejaExprime et pasRetrouve : garde seulement dans dejaExprime', () => {
   const r = parserResultatAts(colle(reponseValide({
-    dejaExprime: [{ terme: 'gestion des stocks', origine: 'offre' }],
-    pasRetrouve: [{ terme: 'Gestion des stocks', origine: 'offre' }]
+    dejaExprime: [{ terme: 'mise en rayon', origine: 'offre' }],
+    pasRetrouve: [{ terme: 'Mise en rayon', origine: 'offre' }]
   })), CV, DEPS);
   assert.equal(r.dejaExprime.length, 1);
   assert.equal(r.pasRetrouve.length, 0);
@@ -231,4 +231,22 @@ test('jamais de throw sur des listes de types inattendus', () => {
       aVerifier: [{}], changementsPrioritaires: undefined
     })), CV, DEPS);
   });
+});
+
+test('un mot annoncé « déjà écrit » mais absent du CV passe dans « pas retrouvé »', () => {
+  const cv = 'Je conduisais le chariot élévateur (CACES 3) et je faisais les inventaires.';
+  const r = parserResultatAts(JSON.stringify({ dejaExprime: [{ terme: 'cariste', origine: 'offre' }, { terme: 'CACES 3', origine: 'offre' }, { terme: 'Inventaire', origine: 'offre' }] }), cv, DEPS);
+  assert.deepEqual(r.dejaExprime.map((e) => e.terme), ['CACES 3', 'Inventaire']);
+  assert.equal(r.pasRetrouve[0].terme, 'cariste');
+});
+
+test('un mot déjà écrit dans l’extrait n’est pas proposé « à formuler autrement »', () => {
+  const r = parserResultatAts(colle(reponseValide({
+    dejaExprime: [],
+    peutEtreFormuleAutrement: [{ terme: 'Tenue de caisse', origine: 'offre', extraitCV: 'Mise en rayon, tenue de caisse', piste: 'Si…' }],
+    changementsPrioritaires: [{ phraseCV: 'tenue de caisse', motReference: 'tenue de caisse', condition: 'si…' }]
+  })), CV, DEPS);
+  assert.equal(r.peutEtreFormuleAutrement.length, 0);
+  assert.equal(r.dejaExprime[0].terme, 'Tenue de caisse');
+  assert.equal(r.changementsPrioritaires.length, 0);
 });

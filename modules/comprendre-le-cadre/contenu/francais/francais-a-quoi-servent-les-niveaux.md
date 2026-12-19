@@ -2,7 +2,7 @@
 id: francais-a-quoi-servent-les-niveaux
 rayon: francais
 titre: "À quoi servent les niveaux de langue (A1, A2, B1, B2)"
-pour_qui: "Utile si on vous demande un niveau de français pour un titre de séjour, une formation ou un emploi."
+pour_qui: "Utile si un niveau de français vous est demandé pour un titre de séjour, une formation ou un emploi."
 tags: [niveau de langue, CECRL, A2, B1, titre de séjour, formation]
 territoire: national
 statut: actif
@@ -27,11 +27,11 @@ revisions:
   - "2026-11-04 : la référence à la loi du 26 janvier 2024 n'est pas sur les pages relues (retirée) ; les niveaux A2 et B1 pour le titre de séjour restent à confirmer sur la page officielle du ministère de l'Intérieur"
   - "2026-11-05 : relu sur Service Public (F34501, vérifiée le 10 février 2026) : depuis le 1er janvier 2026, les ressortissants non européens qui sollicitent une première carte de séjour pluriannuelle (niveau A2) ou une première carte de résident (niveau B1) doivent justifier de ce niveau, toutes les cartes n'étant pas concernées, par un diplôme, une certification professionnelle ou une certification linguistique ; la réussite à l'examen civique est également obligatoire ; la phrase est précisée (« première » carte) et la loi du 26 janvier 2024 n'est toujours pas citée"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-francais-titre-sejour (10/02/2026), service-public-contrat-integration-republicaine (26/06/2026), interieur-parcours-integration-republicaine (lue au navigateur))"
-phrase_generale: "Quand on vous demande un niveau de français, il s'agit presque toujours de l'échelle européenne, qui va de débutant à avancé. Le niveau exigé pour un titre de séjour, une formation ou un emploi change selon les situations et les lois : demandez à la structure qui vous le réclame ou consultez les sources officielles indiquées plus bas."
+phrase_generale: "Quand un niveau de français vous est demandé, il s'agit presque toujours de l'échelle européenne, qui va de débutant à avancé. Le niveau exigé pour un titre de séjour, une formation ou un emploi change selon les situations et les lois : demandez à la structure qui vous le réclame ou consultez les sources officielles indiquées plus bas."
 collecte: francais.collecte.md
 ---
 
-Quand on vous demande un niveau de français, il s'agit presque toujours de l'échelle européenne : A1 et A2 pour un niveau débutant, B1 et B2 pour un niveau intermédiaire, C1 et C2 pour un niveau avancé.
+Quand un niveau de français vous est demandé, il s'agit presque toujours de l'échelle européenne : A1 et A2 pour un niveau débutant, B1 et B2 pour un niveau intermédiaire, C1 et C2 pour un niveau avancé.
 
 Ce niveau sert dans plusieurs situations.
 

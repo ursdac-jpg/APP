@@ -113,7 +113,7 @@ function _configApercuDocx(type) {
       }
     },
     lettre: {
-      titre: 'Aperçu de la lettre (Word)', nomFichier: 'lettre.docx',
+      titre: 'Aperçu de la lettre (Word)', nomFichier: function () { return (typeof nomFichierCV === 'function' && typeof dossier !== 'undefined') ? nomFichierCV({ identite: dossier.identite, titreCV: 'lettre de motivation' }, 'docx') : 'lettre.docx'; },
       modeles: function () { return typeof MODELES_LETTRE_DISPONIBLES !== 'undefined' ? MODELES_LETTRE_DISPONIBLES : []; },
       modelesNatifs: function () { return typeof MODELES_AVEC_DOCX_NATIF_LETTRE !== 'undefined' ? MODELES_AVEC_DOCX_NATIF_LETTRE : []; },
       // TACHE (couleurs + formats pour la lettre) : genererDocxNatifLettreFormat()

@@ -12,7 +12,7 @@ lexique:
   - terme: "cofinancement"
     definition: "Plusieurs financeurs paient ensemble un même projet. L'argent européen ne paie jamais seul."
   - terme: "appel à projets"
-    definition: "Annonce d'un financeur qui dit ce qu'il veut financer, à quelles conditions et jusqu'à quelle date on peut déposer une demande."
+    definition: "Annonce d'un financeur qui dit ce qu'il veut financer, à quelles conditions et jusqu'à quelle date une demande peut être déposée."
 voir_aussi_lexique:
   - fonds-social-europeen
   - plie

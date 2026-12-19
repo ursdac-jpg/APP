@@ -26,7 +26,7 @@ phrase_generale: "Le ministère du Travail a publié un nouveau guide qui préci
 collecte: handicap.collecte.md
 ---
 
-Passer un titre professionnel quand on est en situation de handicap suppose parfois d'adapter la façon dont se déroule l'examen. Le ministère du Travail et des Solidarités vient de publier un nouveau guide qui précise comment faire. Il s'appuie sur l'obligation d'adaptation prévue par le code du travail, remplace le guide en vigueur depuis 2019 et s'applique aux sessions d'examen organisées à partir du 1er janvier 2027.
+Passer un titre professionnel en situation de handicap suppose parfois d'adapter la façon dont se déroule l'examen. Le ministère du Travail et des Solidarités vient de publier un nouveau guide qui précise comment faire. Il s'appuie sur l'obligation d'adaptation prévue par le code du travail, remplace le guide en vigueur depuis 2019 et s'applique aux sessions d'examen organisées à partir du 1er janvier 2027.
 
 Ce qui reste identique. L'adaptation porte sur la façon de passer l'examen, jamais sur le niveau demandé : aucune dispense d'épreuve n'est accordée pour un titre professionnel du ministère chargé de l'emploi ou un certificat de compétences.
 

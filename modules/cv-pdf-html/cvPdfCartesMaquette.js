@@ -1514,16 +1514,6 @@ function _htmlSecExperiencePersoMiseEnPage() {
 // Les compteurs et les listes « Choisir » sont remplis APRES chaque rendu du CV (_mepMajCompetencesMq),
 // à partir des listes réellement affichées (window._mepCompetencesAffichees, posée par le rendu).
 // ============================================================
-// LOT 3.5 (decision Denis 2026-09-29) : case COCHEE par defaut « qualites attendues pour ce poste » (proposees par l'assistant). Decochee,
-// elles disparaissent du CV et de « Choisir » ; recochee, elles reviennent. Masquee tant qu'aucune n'est proposee (pas de metier vise).
-function _mepQualitesMetierActives() {
-  try {
-    var pr = dossier.pdfReglages;
-    var iframe = document.querySelector('#zonePdfInlineCV iframe');
-    if (iframe && iframe.contentWindow && typeof iframe.contentWindow._cvPdfQualitesMetierActives === 'boolean') { return iframe.contentWindow._cvPdfQualitesMetierActives; }
-    return !(pr && pr.qualitesMetierActives === false);
-  } catch (e) { return true; }
-}
 // Cases « Afficher les competences professionnelles / comportementales » (Denis 2026-09-29) : cochees par defaut, lues dans l'iframe du CV
 // (ou dans les reglages enregistres), remises a jour apres chaque rendu.
 function _mepAfficherCompActif(cle) {
@@ -1548,9 +1538,33 @@ function _mepHtmlQualitesMetierMq() {
   var mention = _mepHtmlMentionSecteurMq();
   // Les qualites attendues sont des competences comportementales : rubrique masquee = rien a proposer.
   if (!qualites.length || !_mepAfficherCompActif('comp')) { return mention; }
-  return mention + '<div class="checks auto">' +
-    _mepCkMq('data-mep-qualites-metier', 'Ajouter les qualit&eacute;s attendues pour ce poste (' + qualites.length + ') ' + _mepAideBtn('Propos&eacute;es pour ce m&eacute;tier : gardez ce qui vous ressemble.'), _mepQualitesMetierActives(), 'ck ck-marque' + (_mepQualitesMetierActives() ? ' on' : '')) +
-    '</div>';
+  var aff = window._mepCompetencesAffichees || { comp: [] };
+  if (!qualites.some(function (q) { return aff.comp.indexOf(q) === -1; })) { return mention; }
+  return mention + '<p class="sous">Des qualit&eacute;s sont souvent attendues pour ce m&eacute;tier. Elles ne sont pas ajout&eacute;es &agrave; votre place : avec &laquo;&nbsp;Les montrer et les choisir&nbsp;&raquo;, cochez celles qui vous ressemblent.</p>';
+}
+// Mode simple : un CV sans aucune qualite le dit, avec un bouton vers la liste a cocher (la liste n'existe que dans « Plus d'options »).
+function _mepMajAvisQualites(aff) {
+  var apercu = document.getElementById('zonePdfInlineCV');
+  if (!apercu || !apercu.parentNode) { return; }
+  var zone = document.getElementById('mepAvisQualites');
+  var utile = typeof _mepModeSimple === 'function' && _mepModeSimple() && _mepAfficherCompActif('comp') && !aff.comp.length && (aff.poolComp || []).length > 0;
+  if (!utile) { if (zone) { zone.parentNode.removeChild(zone); } return; }
+  if (zone) { return; }
+  zone = document.createElement('div');
+  zone.id = 'mepAvisQualites';
+  zone.className = 'info-auto';
+  zone.style.cssText = 'margin-top:0.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.8rem;';
+  zone.innerHTML = '<span>Votre CV n’affiche aucune qualité. Vous pouvez cocher celles qui vous ressemblent.</span>' +
+    '<button type="button" class="mep-btn">Choisir mes qualités</button>';
+  apercu.parentNode.insertBefore(zone, apercu.nextSibling);
+  zone.querySelector('button').addEventListener('click', function () {
+    _mepCartesOuvertes.cComp = true;
+    _mepPickOuvert.pro = true; _mepPickOuvert.comp = true;
+    _assurerReglagesMiseEnPageCV();
+    dossier.reglagesMiseEnPageCV.optionsOuvertes = true;
+    _mepRerendre();
+    setTimeout(function () { var z = document.getElementById('mepPickComp'); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 500);
+  });
 }
 // Nombre de certifications du dossier, et etat reel de la case « Certifications » (rubrique a part) : explicite (vrai / faux) si la personne a choisi,
 // sinon automatique (des trois certifications).
@@ -2061,18 +2075,10 @@ function _mepMajCompetencesMq() {
     }
   } catch (e) { /* panneau pas prêt */ }
   _mepRemplirCompetencesMissionsMq();
-  // LOT 3.5 : la case des qualites attendues est remplie apres chaque rendu (l'apercu calcule les qualites APRES la construction de la carte).
+  // La phrase sur les qualites attendues est remplie apres chaque rendu (l'apercu calcule les qualites APRES la construction de la carte).
   var zoneQualites = document.getElementById('mepZoneQualitesMetier');
   if (zoneQualites) {
     zoneQualites.innerHTML = _mepHtmlQualitesMetierMq();
-    _mepBrancherAidesOptions(zoneQualites);
-    var caseQualites = zoneQualites.querySelector('[data-mep-qualites-metier]');
-    if (caseQualites) {
-      caseQualites.addEventListener('click', function () {
-        _mepPousserHistorique('qualitesMetier');
-        _mepAppelerIframePdf('_pdfBasculerQualitesMetier');
-      });
-    }
   }
   // Edition des competences : la zone est (re)remplie apres chaque rendu, quand la liste des competences affichees est connue.
   var zoneEditComp = document.getElementById('mepZoneEditComp');
@@ -2080,6 +2086,7 @@ function _mepMajCompetencesMq() {
   var aff = window._mepCompetencesAffichees;
   if (!aff) { return; }
   var choix = _mepEtatChoixMq();
+  _mepMajAvisQualites(aff);
   [['pro', aff.pro, aff.poolPro || [], choix.competencesProChoisies, 'Pro', 'pro'],
    ['comp', aff.comp, aff.poolComp || [], choix.competencesCompChoisies, 'Comp', 'comportementales']].forEach(function (d) {
     var cle = d[0], affichees = d[1], pool = d[2], perso = !!d[3];
@@ -2089,7 +2096,8 @@ function _mepMajCompetencesMq() {
     var plus = document.querySelector('[data-mep-comp-' + d[5] + '-plus]');
     var sansEffetPro = (cle === 'pro' && !!window._mepProSansEffetC);
     if (moins) { moins.disabled = sansEffetPro || affichees.length <= 3; }
-    if (plus) { plus.disabled = sansEffetPro || affichees.length >= pool.length; }
+    // « + » n'ajoute que ce qui vient de la personne ; les competences attendues se cochent dans la liste.
+    if (plus) { plus.disabled = sansEffetPro || affichees.length >= pool.filter(function (x) { return affichees.indexOf(x) !== -1 || !_mepEstCompetenceAttendue(cle, x); }).length; }
     var btn = document.querySelector('[data-mep-pick="' + cle + '"]');
     if (btn) { btn.className = 'btn-miss' + (perso ? ' perso' : ''); btn.innerHTML = (perso ? 'Ma s&eacute;lection' : 'Les montrer et les choisir') + _mepRondBtn(!!_mepPickOuvert[cle]); }
     if (btn) { btn.disabled = sansEffetPro; }

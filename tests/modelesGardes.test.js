@@ -11,7 +11,7 @@ const CLES_PDF_RELEVEES = ('echelle regSobreActif regCreatifActif regFormatCV re
   'regSoulignerEntreprise regItaliqueEntreprise regStyleBordures regStyleCompetences regCouleurFondCompetences regCouleurTextePuces regIcones regIconesCoordonnees regPolice regTexteFondColonnes ' +
   'regBandeauCompetencesCles regCoinsArrondis ordrePersonnalise creatifVariante sobreVariante echellesRubriques enteteBoost policesRubriques stylesPuceRubriques positionsEntete hauteurEntete ' +
   'stylesTexteEntete rubriquesForceesColonne textesEdites modePresentation experiencesTout experiencesChoisies missionsParExperience missionsChoisies missionsGlobal afficherLieuExp afficherDuree ' +
-  'lieuDansMarge nomEmpattement traitVertical coinCouleur formesDeco composition compositionTrait croisement decor enteteMin qualitesMetierActives afficherCompPro afficherCompComp styleLieuExp ' +
+  'lieuDansMarge nomEmpattement traitVertical coinCouleur formesDeco composition compositionTrait croisement decor enteteMin afficherCompPro afficherCompComp styleLieuExp ' +
   'positionDatesExp positionDatesChoisie datesAlignees positionDatesFormations positionDatesPerso afficherMissionsFormation espacementFormations barresFines competencesProMax competencesComportementalesMax ' +
   'competencesEnHaut colonnesAvantModele competencesRetirees rubriquesRetirees missionsRetirees historiqueRetraits ordreExperiencesMien ordreFormationsMien ordreFormations ordreExpPersoMien ' +
   'ordreExpPerso certifsRubrique ordreMissions reglagesRubriquesMq enteteLibreMq enteteDecaleeAuto enteteParModele cleModeleEntete avantA5 formatPrecedent textesEditesMq choixMq formationsAvantExp ' +

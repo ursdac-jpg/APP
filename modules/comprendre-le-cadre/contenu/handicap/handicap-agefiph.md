@@ -1,7 +1,7 @@
 ---
 id: handicap-agefiph
 rayon: handicap
-titre: "L’AGEFIPH : les aides pour l’emploi quand on a une reconnaissance de travailleur handicapé"
+titre: "L’AGEFIPH : les aides pour l’emploi avec une reconnaissance de travailleur handicapé"
 pour_qui: "Utile si vous avez une RQTH et que vous cherchez un emploi, une formation, ou que vous voulez garder votre poste."
 tags: [AGEFIPH, aides financières, travailleur handicapé, aménagement, formation, création d’entreprise, maintien dans l’emploi, appui spécifique, Cap emploi]
 territoire: national

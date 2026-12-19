@@ -72,6 +72,6 @@ Avec l’allocation aux adultes handicapés : oui, avec un abattement sur la ré
 
 [Entreprise adaptée ou ESAT](fiche:handicap/handicap-entreprise-adaptee-esat)
 
-[L’AAH quand on travaille en ESAT](fiche:handicap/handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026)
+[L’AAH et le travail en ESAT](fiche:handicap/handicap-travail-en-esat-calcul-de-l-aah-a-partir-de-fin-2026)
 
 [L’AAH et le travail](fiche:handicap/handicap-aah-et-travail)

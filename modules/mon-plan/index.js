@@ -54,7 +54,7 @@ function _mplSourcePapier() {
   var etat = cqcpmEtat(), p = typeof cqcpmPapier === 'function' ? cqcpmPapier(etat) : null;
   if (!p) { return null; }
   var lignes = cqcpmPapierSections(etat).filter(function (s) { return !s.pasPourLecture; }).map(function (s) {
-    return s.titreFeuille + ' : ' + (s.type === 'liste' ? s.valeur.join(' ; ') : s.valeur);
+    return s.titreFeuille + ' : ' + (s.type === 'liste' ? s.valeur.map(function (x) { return x.replace(/\s*\.$/, ''); }).join(' ; ') : s.valeur);
   });
   return lignes.length ? { date: p.date || '', lignes: lignes } : null;
 }
@@ -260,12 +260,13 @@ function _mplHtmlAvant(p) {
 function _mplHtmlPlan() {
   var etat = mplEtat(), p = mplPlan(etat), sources = mplSources();
   if (!p) { return '<div class="cqcpm-vide"><p>Vous n’avez pas encore de plan.</p><button type="button" class="btn btn-primary" data-mpl-act="refaire">Préparer mon plan</button></div>'; }
-  var noms = { pas: '« Mon prochain petit pas »', papier: 'votre papier', metiers: 'les métiers que vous retenez' };
+  var noms = { pas: 'de « Mon prochain petit pas »', papier: 'de votre papier', metiers: 'des métiers que vous retenez' };
+  var repris = p.sources.map(function (id) { return noms[id]; }).concat('de vos trois réponses'), dernier = repris.pop();
   var avant = mplFreinsAvant(p);
   var h = (mplPlanAChange(etat, sources) ? _mplAlerte('Depuis ce plan, vous avez changé une réponse qu’il reprenait. Vous pouvez le garder tel quel, ou le refaire quand vous le souhaitez.') : '') +
     _mplHtmlAvant(p) +
     '<div class="cqcpm-papier mpl-plan"><div class="entete"><span class="cqcpm-ico"><i class="bi ' + MPL_ICONE + '" aria-hidden="true"></i></span><div><h2>' + _mplE(MPL_TITRE) + '</h2>' +
-    '<span class="cqcpm-note">' + (p.date ? 'Préparé le ' + _mplE(mplDateCourte(p.date)) + ', à partir de ' : 'À partir de ') + (p.sources.length ? p.sources.map(function (id) { return noms[id]; }).join(', ') + ' et de vos trois réponses' : 'vos trois réponses') + '. Cochez ce qui est fait, quand vous voulez : rien n’est compté.</span></div></div>';
+    '<span class="cqcpm-note">' + (p.date ? 'Préparé le ' + _mplE(mplDateCourte(p.date)) + ', à partir ' : 'À partir ') + (repris.length ? repris.join(', ') + ' et ' : '') + dernier + '. Cochez ce qui est fait, quand vous voulez : rien n’est compté.</span></div></div>';
   if (p.rappel) { h += '<h3><i class="bi bi-chat-square-quote" aria-hidden="true"></i> Ce que vous avez indiqué</h3><p>' + _mplE(p.rappel) + '</p>'; }
   if (p.priorites.length) { h += '<h3><i class="bi bi-list-ol" aria-hidden="true"></i> Mes priorités</h3><ol>' + p.priorites.map(function (x) { return '<li>' + _mplE(x) + '</li>'; }).join('') + '</ol>'; }
   h += '<h3><i class="bi bi-calendar3" aria-hidden="true"></i> Mes quatre semaines</h3>';

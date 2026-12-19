@@ -342,7 +342,7 @@ function _cqcpmLigneSection(s, nomCarte) {
   var c = _cqcpmUneLigne, corps = '';
   if (s.type === 'texte') { corps = c(s.texte); }
   else if (s.type === 'liste' || s.type === 'option') { corps = s.items.map(c).join(' ; '); }
-  else if (s.type === 'phrases') { corps = s.items.map(function (x) { return c(x.lib) + ' ' + c(x.reponse); }).join(' ; '); }
+  else if (s.type === 'phrases') { corps = s.items.map(function (x) { return c(x.lib) + ' : ' + c(x.reponse); }).join(' ; '); }
   else if (s.type === 'colonnes') { corps = s.colonnes.filter(function (k) { return k.items.length; }).map(function (k) { return c(k.nom) + ' : ' + k.items.map(c).join(', '); }).join(' ; '); }
   else if (s.type === 'entrees') { corps = s.items.map(function (e) { return c(e.titre) + (e.lignes.length ? ' (' + e.lignes.map(function (l) { return c(l.lib) + ' : ' + c(l.texte); }).join(' ; ') + ')' : ''); }).join(' ; '); }
   else if (s.type === 'textes') { corps = s.lignes.map(function (l) { return c(l.lib) + ' : ' + c(l.texte); }).join(' ; '); }

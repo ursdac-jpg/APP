@@ -27,7 +27,7 @@ revisions:
 collecte: former.collecte.md
 ---
 
-Le conseil en évolution professionnelle est un accompagnement gratuit, ouvert à tout le monde : salarié, demandeur d'emploi, travailleur indépendant. On y fait le point sur sa situation, on explore des pistes, on construit un plan d'action, et on identifie qui peut financer quoi.
+Le conseil en évolution professionnelle est un accompagnement gratuit, ouvert à tout le monde : salarié, demandeur d'emploi, travailleur indépendant. C'est l'occasion de faire le point sur sa situation, d'explorer des pistes, de construire un plan d'action, et de savoir qui peut financer quoi.
 
 L'interlocuteur dépend de votre situation :
 

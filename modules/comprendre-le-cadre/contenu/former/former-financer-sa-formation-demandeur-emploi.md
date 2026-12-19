@@ -1,7 +1,7 @@
 ---
 id: former-financer-sa-formation-demandeur-emploi
 rayon: former
-titre: "Financer une formation quand on cherche un emploi"
+titre: "Financer une formation pendant la recherche d’emploi"
 pour_qui: "Utile si vous êtes inscrit à France Travail et qu’une formation vous aiderait à retrouver un emploi."
 tags: [aide individuelle à la formation, action de formation conventionnée, programme régional, rémunération de formation, AREF, demandeur d’emploi, France Travail, Région]
 territoire: national
@@ -28,7 +28,7 @@ revisions:
   - "2026-11-04 : la participation de 150 euros et le montant plus élevé à partir de vingt-six ans ne figurent pas sur la page relue (retirés)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-formation-demandeur-emploi (30/01/2026), francetravail-cpf-aif-poec)"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Quand on cherche un emploi, une formation peut être financée sans qu’on ait à en avancer le coût. Plusieurs voies existent, souvent combinées, et votre conseiller France Travail est le point de passage."
+phrase_generale: "Pendant une recherche d’emploi, une formation peut être financée sans avoir à en avancer le coût. Plusieurs voies existent, souvent combinées, et votre conseiller France Travail est le point de passage."
 maj_resume: "2026-12-15 : la fiche sur le financement d’une formation pour un demandeur d’emploi est refaite au nouveau format."
 collecte: former.collecte.md
 ---

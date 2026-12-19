@@ -121,14 +121,17 @@ function _mtCharger(onOk, onErreur) {
     // Fiches « inaccessibles pour l'instant » : s'il manque, aucune fiche n'est en attente (le reste du module fonctionne).
     fetch(MT_BASE + 'en-attente.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
     // Magasins des enseignes relevés dans le registre des entreprises (fichier produit par un script) : s'il manque, seules les adresses saisies à la main s'affichent.
-    fetch(MT_BASE + 'magasins-generes.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
+    fetch(MT_BASE + 'magasins-generes.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
+    // Fiches à vérifier (non montrées) et points exacts de la carte : s'ils manquent, rien ne change.
+    fetch(MT_BASE + 'a-verifier.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
+    fetch(MT_BASE + 'points-carte.txt').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
   ].concat(communes)).then(function (t) {
     var toutes = [];
-    for (var i = 6; i < t.length; i++) { toutes = toutes.concat(mtParserCommunes(t[i]).lignes); }
+    for (var i = 8; i < t.length; i++) { toutes = toutes.concat(mtParserCommunes(t[i]).lignes); }
     var attente = mtAttenteParCle(mtParserAttente(t[4]).lignes);
     var fiches = mtParserEmployeurs(t[0]).lignes;
     mtFusionnerMagasins(fiches, mtParserMagasinsGeneres(t[5]));
-    _mtDonnees = { releveMagasins: mtDateReleveMagasins(t[5]), employeurs: mtAppliquerAttente('employeurs', fiches, attente), communes: toutes, lieux: mtAppliquerAttente('lieux', mtParserLieux(t[1]).lignes, attente), offres: mtAppliquerAttente('offres', mtParserOffres(t[2]).lignes, attente), liens: mtLiensDepuisRegistre(t[3]) };
+    _mtDonnees = { releveMagasins: mtDateReleveMagasins(t[5]), employeurs: mtAppliquerVerification('employeurs', mtAppliquerAttente('employeurs', fiches, attente), t[6], t[7]), communes: toutes, lieux: mtAppliquerVerification('lieux', mtAppliquerAttente('lieux', mtParserLieux(t[1]).lignes, attente), t[6], t[7]), offres: mtAppliquerAttente('offres', mtParserOffres(t[2]).lignes, attente), liens: mtLiensDepuisRegistre(t[3]) };
     _mtChargement = 'ok';
     onOk();
   }).catch(function () { _mtChargement = 'erreur'; onErreur(); });
@@ -718,8 +721,8 @@ function _mtRenduListe() {
 // Pastille « Petit employeur local » (recensement par commune, maquette validée le 28/11/2026) : même place et même forme que la pastille « Via prospection ».
 function _mtPastillePetitEmployeur() { return '<span class="badge text-bg-secondary mt-1"><i class="bi bi-shop"></i> ' + MT_MARQUE_PETIT_EMPLOYEUR + '</span>'; }
 function _mtPastilleProspection() { return '<span class="badge text-bg-primary mt-1"><i class="bi bi-binoculars"></i> ' + MT_MARQUE_PROSPECTION + '</span>'; }
-function _mtPhraseProspection() {
-  return 'Cet employeur a été repéré lors d’une démarche de prospection, pas parce qu’il a publié une offre. Nous ne savons pas s’il recrute en ce moment : une candidature spontanée est possible, et il vaut mieux téléphoner d’abord.';
+function _mtPhraseProspection(e) {
+  return 'Cet employeur a été repéré lors d’une démarche de prospection, pas parce qu’il a publié une offre. Nous ne savons pas s’il recrute en ce moment : une candidature spontanée est possible' + (mtNumeros(e) === 'aucun' ? '.' : ', et il vaut mieux téléphoner d’abord.');
 }
 
 function _mtRenduProspection() {
@@ -755,7 +758,7 @@ function _mtRenduProspection() {
         : _mtAucuneCommune());
   }
   return _mtTitre('bi-binoculars', MT_MARQUE_PROSPECTION + ' ' + _mtDepInfo().en) +
-    _mtEncart('bi-info-circle', 'Ces employeurs ont été <strong>repérés lors de démarches de prospection</strong>, pas parce qu’ils ont publié une offre. Rien ne dit qu’ils recrutent en ce moment : une candidature spontanée est possible, et il vaut mieux téléphoner d’abord. Ils sont rangés ici, à part des autres listes.') +
+    _mtEncart('bi-info-circle', 'Ces employeurs ont été <strong>repérés lors de démarches de prospection</strong>, pas parce qu’ils ont publié une offre. Rien ne dit qu’ils recrutent en ce moment : une candidature spontanée est possible, et il vaut mieux téléphoner d’abord quand un numéro est indiqué. Ils sont rangés ici, à part des autres listes.') +
     corps +
     '<p class="small text-muted mt-3">Liste non exhaustive. Aucun partenariat, aucune rémunération, aucun classement.</p>';
 }
@@ -1078,12 +1081,12 @@ function _mtRenduFiche() {
     var ligneTel = x.telephone ? '<span class="d-block ms-4"><i class="bi bi-telephone"></i> Téléphone : ' + mtTelephoneAffiche(x.telephone) + '</span>'
       : (telsMagasins && !x.telephone && !e.telephone && !x.genere ? '<span class="d-block ms-4 text-muted"><i class="bi bi-telephone"></i> Téléphone : numéro en cours de vérification</span>' : '');
     return '<span class="d-block mb-1"><span class="d-block"><i class="bi bi-geo-alt"></i> <strong>' + _mtEsc(_mtCommuneCp(x.commune)) + '</strong>' + (x.adresse ? ' : ' + _mtEsc(x.adresse) : '') +
-      (x.adresse && fraicheur === 'recente' ? ' ' + boutonCarteHtml(mtUrlCarte(e.nom + ', ' + x.adresse + ', ' + x.commune)) : '') + '</span>' + ligneTel + '</span>'; }).join('');
+      (x.adresse && fraicheur === 'recente' ? ' ' + boutonCarteHtml(mtCarteDe(x.pointCarte, e.nom, x.adresse, x.commune)) : '') + '</span>' + ligneTel + '</span>'; }).join('');
   var verifie = fraicheur === 'recente' ? 'Vérifié le ' + _mtDateFr(e.date)
-    : fraicheur === 'a-reverifier' ? 'Vérifié le ' + _mtDateFr(e.date) + ' : à revérifier, appelez avant de vous déplacer' : 'Pas encore vérifié';
+    : fraicheur === 'a-reverifier' ? 'Vérifié le ' + _mtDateFr(e.date) + ' : à revérifier' + (mtNumeros(e) === 'aucun' ? '' : ', appelez avant de vous déplacer') : 'Pas encore vérifié';
   var pastilles = e.nature === 'interim' ? '<span class="badge rounded-pill text-bg-light me-1">Inscription à l’agence</span>' : e.modesListe.map(function (m) { return '<span class="badge rounded-pill text-bg-light me-1">' + _mtEsc(MT_MODES[m] || m) + '</span>'; }).join('');
   var infos = '<span class="d-block"><i class="bi bi-building"></i> ' + _mtNatureLibelle(e) + (e.nature === 'interim' ? '' : ' · ' + _mtEsc(_mtLibelleSecteur(e.secteur))) + '</span>' + lieux +
-    (e.telephone ? '<span class="d-block"><i class="bi bi-telephone"></i> <strong>' + (e.nature === 'interim' ? 'Téléphone de l’agence' : (e.telephoneUnMagasin ? 'Numéro d’un des magasins de l’enseigne' : telsMagasins ? 'Numéro général de l’enseigne' : 'Téléphone du standard')) + '</strong> : ' + mtTelephoneAffiche(e.telephone) + '</span>' : '') +
+    (e.telephone ? '<span class="d-block"><i class="bi bi-telephone"></i> <strong>' + (e.nature === 'interim' ? 'Téléphone de l’agence' : (e.telephoneUnMagasin ? 'Numéro d’un des magasins de l’enseigne' : telsMagasins ? 'Numéro général de l’enseigne' : e.nature === 'local' ? 'Téléphone' : 'Téléphone du standard')) + '</strong> : ' + mtTelephoneAffiche(e.telephone) + '</span>' : '') +
     '<span class="d-block"><i class="bi bi-clock-history"></i> ' + _mtEsc(verifie) + '</span>';
   var actions = '';
   if (aff.site) { actions += _mtBoutonLienExterne(e.site, 'Voir le site') + ' '; }
@@ -1099,14 +1102,14 @@ function _mtRenduFiche() {
     (viaProspection ? '<p class="text-center">' + _mtPastilleProspection() + '</p>' : '') +
     (petitEmployeur ? '<p class="text-center">' + _mtPastillePetitEmployeur() + '</p>' : '') +
     '<div class="comprendre-le-cadre-encart mb-3">' + infos + '</div>' +
-    (petitEmployeur ? _mtEncart('bi-shop', '<strong>Petite entreprise sans site internet :</strong> présentez-vous sur place ou téléphonez.') : '') +
-    (e.nbMagasinsGeneres ? '<p class="small text-muted"><i class="bi bi-info-circle"></i> Les magasins ajoutés viennent du registre officiel des entreprises' + (_mtDonnees.releveMagasins ? ' (relevé du ' + _mtDateFr(_mtDonnees.releveMagasins) + ')' : '') + ' : la liste peut être incomplète ou dépassée. ' + (e.etablissementsListe.some(function (x) { return (x.genere || x.telephoneReleve) && x.telephone; }) ? 'Les numéros ajoutés viennent des sites des enseignes ou des contributeurs d’OpenStreetMap (© OpenStreetMap, licence ODbL) : ils peuvent avoir changé. ' : '') + 'Appelez avant de vous déplacer.</p>' : '') +
+    (petitEmployeur ? _mtEncart('bi-shop', mtEncartPetitEmployeur(e, aff.site)) : '') +
+    (e.nbMagasinsGeneres ? '<p class="small text-muted"><i class="bi bi-info-circle"></i> Les magasins ajoutés viennent du registre officiel des entreprises' + (_mtDonnees.releveMagasins ? ' (relevé du ' + _mtDateFr(_mtDonnees.releveMagasins) + ')' : '') + ' : la liste peut être incomplète ou dépassée. ' + (e.etablissementsListe.some(function (x) { return (x.genere || x.telephoneReleve) && x.telephone; }) ? 'Les numéros ajoutés viennent des sites des enseignes ou des contributeurs d’OpenStreetMap (© OpenStreetMap, licence ODbL) : ils peuvent avoir changé. ' : '') + (mtNumeros(e) === 'aucun' ? '' : 'Appelez avant de vous déplacer.') + '</p>' : '') +
     (messageAgences ? _mtEncart('bi-info-circle', _mtEsc(messageAgences)) : '') +
-    (viaProspection ? _mtEncart('bi-binoculars', '<strong>Pourquoi cet employeur est ici ?</strong> ' + _mtEsc(_mtPhraseProspection())) : '') +
+    (viaProspection ? _mtEncart('bi-binoculars', '<strong>Pourquoi cet employeur est ici ?</strong> ' + _mtEsc(_mtPhraseProspection(e))) : '') +
     '<details class="bloc-depli bd-ok" open><summary>Comment candidater ici ?</summary><div class="bloc-depli-corps">' + pastilles +
-      (e.nature === 'interim' ? '<p class="small mt-2 mb-0">Une agence d’intérim propose des missions temporaires dans plusieurs secteurs. Vous vous inscrivez auprès d’elle (sur place, par téléphone ou sur son site) ; elle vous contacte quand une mission correspond à votre profil.</p>' : '<p class="small text-muted mt-2 mb-0">Ces repères informent, ils ne sont pas à cocher. Nous ne savons pas à quelle fréquence cet employeur recrute et ne l’affirmons jamais.</p>') + '</div></details>' +
+      (e.nature === 'interim' ? '<p class="small mt-2 mb-0">Une agence d’intérim propose des missions temporaires dans plusieurs secteurs. Vous vous inscrivez auprès d’elle (' + (mtNumeros(e) === 'aucun' ? 'sur place ou sur son site' : 'sur place, par téléphone ou sur son site') + ') ; elle vous contacte quand une mission correspond à votre profil.</p>' : '<p class="small text-muted mt-2 mb-0">Ces repères informent, ils ne sont pas à cocher. Nous ne savons pas à quelle fréquence cet employeur recrute et ne l’affirmons jamais.</p>') + '</div></details>' +
     '<details class="bloc-depli bd-warn" open><summary>Avant d’y aller</summary><div class="bloc-depli-corps"><ul class="mb-0">' +
-      '<li>Téléphonez d’abord pour demander à qui remettre votre candidature.</li><li>Ayez votre CV à jour sur vous, ou envoyez-le avant.</li>' +
+      MT_CONSEILS_CONTACT[mtNumeros(e)].map(function (t) { return '<li>' + t + '</li>'; }).join('') +
       '<li>Préparez une phrase simple : qui vous êtes et le poste qui vous intéresse.</li></ul></div></details>' +
     (actions ? '<div class="d-flex flex-wrap gap-2 mt-3">' + actions + '</div>' : '') + noteSite +
     '<p class="small text-muted mt-3">Ni recommandation ni garantie de recrutement. Liste non exhaustive.</p>' +

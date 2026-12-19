@@ -47,7 +47,7 @@ Pensez à faire la demande **dès l’entrée dans le logement** : l’aide comm
 
 ## Pour qui ?
 
-- **Trois aides** : APL, ALS, ALF. On ne peut en toucher qu’une, et c’est la Caf (ou la MSA) qui détermine laquelle vous concerne selon votre logement et votre situation.
+- **Trois aides** : APL, ALS, ALF. Une seule peut être touchée, et c’est la Caf (ou la MSA) qui détermine laquelle vous concerne selon votre logement et votre situation.
 - **Conditions** : le logement doit être votre résidence principale, décent, situé en France. Le montant dépend de vos ressources, de la composition de votre foyer et de l’endroit où vous habitez.
 - **Ressources** : recalculées tous les trois mois, sur la base des douze derniers mois. Si vos revenus baissent, l’aide augmente sans démarche, à condition de bien déclarer vos changements.
 - **Revalorisation** : chaque année au 1er octobre. Le 1er octobre 2026, la hausse est de **1,15 %**, appliquée automatiquement. Vérifiez sur votre compte en ligne que le nouveau montant est bien versé.

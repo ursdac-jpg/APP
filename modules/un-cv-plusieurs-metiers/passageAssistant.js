@@ -193,7 +193,7 @@ function _ucpmPassageCablerColler(etat, cle, config) {
     verif: 'relisez ce que l’application a retenu à l’étape suivante : rien n’est définitif, vous pouvez corriger.'
   };
   var controleur = brancherCollageUniquePage({
-    suffixe: s, idAncre: 'fcRacine' + s, rerendre: function () { _ucpmRerendre(config); }, evenementBloque: _ucpmOptSuivi(config) + '_popup_bloque',
+    redaction: true, suffixe: s, idAncre: 'fcRacine' + s, rerendre: function () { _ucpmRerendre(config); }, evenementBloque: _ucpmOptSuivi(config) + '_popup_bloque',
     module: module,
     verifier: function (texte) {
       // Lecture sans rien enregistrer quand le module sait la faire ; sinon la lecture a lieu à « Continuer ».

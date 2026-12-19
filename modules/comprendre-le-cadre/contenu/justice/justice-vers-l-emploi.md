@@ -28,7 +28,7 @@ revisions:
 collecte: justice.collecte.md
 ---
 
-Après une détention, on est accompagné vers l'emploi comme n'importe quelle personne en recherche, avec en plus des points d'entrée dédiés.
+Après une détention, la personne est accompagnée vers l'emploi comme n'importe quelle personne en recherche, avec en plus des points d'entrée dédiés.
 
 France Travail justice : des conseillers spécialisés peuvent vous recevoir directement sur votre lieu de détention, pour vous inscrire et commencer à travailler votre projet. La demande se fait auprès de votre conseiller pénitentiaire d'insertion et de probation. À la sortie, l'accompagnement pour rechercher un emploi continue.
 

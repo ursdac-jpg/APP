@@ -17,7 +17,7 @@ sources:
 collecte: mobilite.collecte.md
 ---
 
-**Ce que c'était.** Une prime versée quand on mettait un vieux véhicule à la casse pour en prendre un moins polluant.
+**Ce que c'était.** Une prime versée pour la mise à la casse d'un vieux véhicule au profit d'un moins polluant.
 
 **Depuis quand.** Supprimée depuis le 2 décembre 2024, pour toutes les catégories de véhicules, vélos compris.
 

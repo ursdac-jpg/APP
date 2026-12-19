@@ -74,7 +74,12 @@ function _mcFicheFusionnee(id) {
   return attente ? null : mcFusionnerFiches(fiches);
 }
 function _mcNomsMetiers(id) {
-  return mcCodesMetiers(_mcEtat(), id).map(function (c) { var f = _mcFichePrete(c); return f ? f.nom : ''; }).filter(Boolean).join(', ');
+  var choisis = ((_mcEtat().panneau || {})[id] || {}).noms || {};
+  return mcCodesMetiers(_mcEtat(), id).map(function (c) {
+    var f = _mcFichePrete(c), officiel = f ? f.nom : '', choisi = choisis[c];
+    if (!choisi || !officiel || mcCleTexte(choisi) === mcCleTexte(officiel)) { return officiel || choisi || ''; }
+    return choisi + ' (fiche « ' + officiel + ' »)';
+  }).filter(Boolean).join(', ');
 }
 var _MC_ETIQUETTE_PANNEAU = '<span class="vp-panneau">Choisi dans Vos informations</span>';
 // Cherche la fiche de chaque poste (règles validées, rechercheFiche.js). Une fiche reconnue (niveau A) est présélectionnée, jamais cochée pour la personne ;
@@ -213,7 +218,7 @@ function _mcHtmlCible(nbExp, cible, fiches) {
   var nbV = 0;
   if (cible) { var vue = mcVueCible(_mcEtat(), fiches, cible, null); vue.exp.forEach(function (g) { nbV += g.cartes.length; }); }
   return '<div class="vp-cible"><div class="text-muted small">&#127919; Le métier que vous visez</div><div class="vp-cible-metier">' + _mcT(nom) + '</div>' +
-    '<p class="mb-1 mt-1">Votre CV s’appuie sur vos <strong>' + _mcPluriel(nbExp, 'expérience', false) + '</strong> pour raconter un parcours cohérent avec ce métier. Choisissez en priorité ce qui s’en rapproche.' +
+    '<p class="mb-1 mt-1">Votre CV s’appuie sur ' + (nbExp === 1 ? 'votre <strong>expérience</strong>' : 'vos <strong>' + _mcPluriel(nbExp, 'expérience', false) + '</strong>') + ' pour raconter un parcours cohérent avec ce métier. Choisissez en priorité ce qui s’en rapproche.' +
     (nbV ? ' Vos expériences proposent déjà <strong>' + nbV + ' compétence' + (nbV > 1 ? 's' : '') + '</strong> que demande ce métier : elles sont signalées « métier visé ».' : '') + '</p>' +
     '<button type="button" class="btn btn-sm btn-nav-erip" data-mc-nav="objectif">Changer de métier</button></div>';
 }
@@ -221,8 +226,8 @@ function _mcHtmlBlocMissions(exps) {
   var etat = _mcEtat(), i = Math.min(_mcUi.exp, exps.length - 1), x = exps[i], nm = mcNbMissionsTotal(etat), nbI = mcNbMissions(etat, x.id);
   var corps = '<p class="vp-consigne">Cliquez sur une phrase pour la choisir : elle est cochée (✓) et ira dans votre CV. Cliquez de nouveau pour l’enlever. Faites-le expérience par expérience, avec les onglets.</p>';
   corps += nbI > 7
-    ? '<div class="encart-limite-missions">' + _mcPluriel(nbI, 'mission') + ' pour cette expérience : un CV se lit mieux avec 4 à 6 missions par expérience.</div>'
-    : '<p class="vp-consigne vp-plafond" role="status"><strong>' + _mcPluriel(nbI, 'mission') + '</strong> pour cette expérience (4 à 6 conviennent bien).</p>';
+    ? '<div class="encart-limite-missions">' + _mcPluriel(nbI, 'mission') + ' pour cette expérience. Gardez les plus importantes : ' + MC_CONSIGNE_MISSIONS + '</div>'
+    : '<p class="vp-consigne vp-plafond" role="status"><strong>' + _mcPluriel(nbI, 'mission') + '</strong> pour cette expérience. ' + MC_CONSIGNE_MISSIONS + '</p>';
   corps += _mcOnglets('exp', exps.map(function (e) { return _mcLibOnglet(e, mcNbMissions(etat, e.id)); }), i) + _mcHtmlMissions(x);
   return _mcDetails('q1', 'vp-question', true,
     '<span class="vp-qnum">1</span><span class="vp-qtitre">Vos missions</span><span class="vp-qpil ' + (nm ? 'ok' : 'vide') + '">' + (nm ? _mcPluriel(nm, 'mission') : 'à compléter') + '</span>',

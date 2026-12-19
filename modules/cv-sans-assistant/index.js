@@ -276,7 +276,7 @@ var _CSA_LIBELLE_AUTO = {
   choix: 'choisi par vous',
   aucun: 'pas sûr : à vous de choisir'
 };
-var _CSA_ICONE_REPERAGE = { tel: 'bi-telephone', mail: 'bi-envelope', cpv: 'bi-geo-alt', reseau: 'bi-link-45deg' };
+var _CSA_ICONE_REPERAGE = { tel: 'bi-telephone', mail: 'bi-envelope', cpv: 'bi-geo-alt', reseau: 'bi-link-45deg', rue: 'bi-house' };
 
 // Une ligne, avec les coordonnées repérées (même repérage que la fenêtre de masquage) surlignées.
 function _csaSurligner(ligne) {

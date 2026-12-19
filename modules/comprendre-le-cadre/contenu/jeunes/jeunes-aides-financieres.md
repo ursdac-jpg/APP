@@ -1,7 +1,7 @@
 ---
 id: jeunes-aides-financieres
 rayon: jeunes
-titre: "Les aides financières quand on est jeune"
+titre: "Les aides financières pour les jeunes"
 pour_qui: "Utile si vous avez moins de 26 ans, peu ou pas de revenus, et un besoin d’argent pour avancer sur votre projet."
 tags: [aides financières, jeune, fonds d’aide aux jeunes, allocation contrat d’engagement jeune, mobilité, premier emploi, Mission locale, repas à 1 euro, Crous, étudiant, apprenti]
 territoire: national

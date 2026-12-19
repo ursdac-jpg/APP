@@ -1,5 +1,16 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 19/12/2026 : le texte brut d’un CV déposé pouvait partir à l’assistant (corrigé)
+
+**Symptômes** : la rue et le nom en haut d’un CV n’étaient pas surlignés ; le CV gardé en mémoire après un dépôt de fichier était le texte brut, relu par certains messages (version rapide de l’entretien, cohérence du dossier).
+**Causes** : aucune règle pour la rue ni pour un nom seul en première ligne ; `dossier.cvTexte` recevait `texteRaw` au lieu du texte relu.
+**Correction** : `_detecterRues` et `_detecterNomEnTete` (data/metiers.js), texte relu gardé. **Règle** : ce qui peut partir à l’assistant vient toujours de la version relue.
+
+## 19/12/2026 : défauts trouvés en jouant les trois derniers modules (corrigés)
+**Symptômes** : certification en double sur la lettre ; « Copier le texte » qui téléchargeait un fichier (bloc « Exporter ») ; 1 783 métiers dessinés d'un coup après le questionnaire ; rubrique « Employeurs » absente de la demande d'offres à la première visite ; département de la demande d'offres resté sur l'ancien.
+**Causes** : comparaison des certifications avec leur année ; ancien export en fichier texte ; aucun affichage progressif ; bloc dessiné avant l'arrivée des chiffres et jamais redessiné ; choix du formulaire gardé en mémoire à part.
+**Règle** : un bloc dessiné avant ses données doit être revu à la première visite (page rechargée), pas après un retour. Détail : `docs/VERIFICATION_PARCOURS_2026-12-18.md`.
+
 ## 13/12/2026 : une trentaine d'autres liens cassés ou en panne (corrigé)
 **Symptôme** : pages introuvables (France Travail, académies, quelques employeurs et structures), sites en panne ou au certificat périmé.
 **Cause** : changements d'adresses et sites arrêtés, non traités par la tournée. **Correction** : bonnes adresses remises après essai de chacune ; les sites en panne passent « en attente » (lien caché, téléphone gardé).
@@ -475,3 +486,102 @@ Chaque événement envoie : `message` (tronqué à 200 caractères), `fichier` (
 - **Symptôme** : la demande de « Ma synthèse » commençait par dix lignes « ### VERSION ... » (environ 3 200 signes), dont le récit d'essais passés.
 - **Cause** : le fichier du prompt est envoyé tel quel ; seuls deux modules retiraient leurs notes.
 - **Corrigé** : `sansNotesDeVersion` au chargement (js/app.js). **Règle** : les notes restent en tête de fichier, sous la forme « ### VERSION n » ; tout autre commentaire doit être vérifié dans la demande affichée.
+
+## 16/12/2026 : « Qui fait quoi » montrait des employeurs fermés ou introuvables, et disait « téléphonez » sans numéro
+
+- **Symptôme** : signalé par Denis (Bellac Automobiles, carte sur la commune seule). Test de dix petits employeurs : deux fermés, un introuvable, un remplacé par une autre entreprise sur la carte.
+- **Cause** : voir leçon 9.296.
+- **État** : **ouvert**, chantier `docs/CHANTIER_VERIFICATION_ADRESSES_ET_ACTIVITE_2026-12-16.md`.
+
+## 16/12/2026 : au retour de la réponse du CV, chaque emploi apparaissait deux fois
+
+- **Symptôme** : sur l'écran des choix, « Aide à domicile, ADMR, Périgueux » puis « Aide à domicile, ADMR ». Dès qu'un lieu était renseigné. Avec deux emplois au même intitulé, les missions de l'un pouvaient passer à l'autre.
+- **Cause** : la demande écrit « (ADMR, Périgueux, 2019 à 2024) » ; l'assistant recopie « ADMR, Périgueux » ; la comparaison exigeait « ADMR ».
+- **Corrigé** : `modules/cv-core/rattacherEmployeursIA.js` (à la lecture des deux parties) et repli sur l'intitulé limité au même employeur. **Règle** : ce qu'un assistant recopie du message n'est jamais comparé mot pour mot à la fiche.
+
+## 16/12/2026 : la demande présentait les savoirs d'un métier comme ceux de la personne
+
+- **Symptôme** : une jeune bachelière « connaissait » le merchandising des plantes et la gestion des inventaires, « appris » à son bac.
+- **Cause** : la ligne « Savoirs » mêlait les siens et ceux de la fiche du métier visé.
+- **Corrigé** : deux lignes distinctes dans le message (`savoirsDeLaPersonne`, js/app.js) et une règle dans `prompts/cv.md`. La liste affichée sur le CV ne change pas (décision du 29/09).
+
+## 16/12/2026 : sur le CV, durée fausse et doublons non signalés quand la personne a choisi ses missions
+
+- **Symptôme** : accroche annonçant « six ans » pour une expérience de 2019 à 2024 ; sur une fiche chargée, deux lignes de même sens non signalées, ligne de plus de 140 signes sans version courte, compétences proposées qui répétaient des lignes choisies.
+- **Cause** : consignes présentes mais trop générales, noyées dans une demande de 55 000 signes.
+- **Correction** : calcul de durée précisé dans `prompts/cv.md` ; trois vérifications avant réponse dans `prompts/cv-choix-personne.md`.
+- **État** : corrigé et vérifié sur ChatGPT.
+
+## 16/12/2026 : lecture d'un ancien CV (affirmations non vérifiées, fautes recopiées, diplôme en double)
+
+- **Symptôme** : ce qu'une ancienne lettre de motivation affirmait sans preuve (logiciel, encadrement) était rangé dans les informations de la personne ; fautes, prénom en minuscules et « je faisait » recopiés ; certification « SST (Croix-Rouge, , 2022) » ; « CAP - CAP cuisine » sur le CV ; 40 savoir-faire recopiant les missions d'un CV long.
+- **Cause** : le préambule envoyait ces affirmations dans `informationsNonClassees` ; la consigne de lecture interdisait toute correction, contre la consigne 362 ; le libellé de diplôme ne retirait le niveau que s'il était identique à l'intitulé.
+- **Correction** : `prompts/extraction-cv.md`, `prompts/extraction-cv-preambule.md`, `libelleFormation` (`js/app.js`) et `_pdfTexteDiplome`.
+- **État** : corrigé et vérifié sur ChatGPT (cinq messages).
+
+## 16/12/2026 : « Reformuler mon CV » (geste inventé, « mon père malade », « Aujourd'hui » sans date)
+
+- **Symptôme** : « Préparer et donner les médicaments à mon père » pour une ligne « medicaments » ; bénévolat sans date affiché « (Aujourd'hui) » ; année seule affichée « 2021 - 2021 ».
+- **Cause** : consigne muette sur la première personne et sur les gestes non écrits ; texte final qui écrivait « Aujourd'hui » dès que la date de fin manquait.
+- **Correction** : `prompts/reformuler-cv.md`, `_reformulerCvTexteFinalProposition` (`data/metiers.js`) et son test.
+- **État** : corrigé et vérifié sur ChatGPT (trois profils).
+
+## 16/12/2026 : « Les mots de votre CV » (fausse alerte de liste cachée, mot absent annoncé présent)
+
+- **Symptôme** : « Préparateur de commandes - LogiSud, 2019-2024 » signalé comme passage suspect ; « cariste » annoncé « déjà exprimé » pour un CV qui disait « chariot élévateur ».
+- **Cause** : le seuil large du repérage local, prévu pour un passage isolé par un grand écart d'espaces, s'appliquait à toutes les lignes ; la liste « déjà exprimé » n'était pas vérifiée contre le CV.
+- **Correction** : `modules/ats/detectionTexteCache.js`, `modules/ats/resultatParser.js`, `prompts/ats.md` et leurs tests.
+- **État** : corrigé et vérifié (trois profils sur ChatGPT, lecture dans le navigateur).
+
+## 16/12/2026 : lettre avec l'assistant (message par mail coupé, réponse dite périmée à tort)
+
+- **Symptôme** : « Message par mail » = les 900 premiers signes de la lettre, « … » en fin, annoncé « jamais une coupure » ; juste après l'import, « Cette réponse date d'avant votre dernière modification » ; fichier Word nommé « lettre.docx ».
+- **Cause** : cette lettre n'a pas de version courte dans la réponse, l'application coupait le texte ; la civilité choisie sur l'écran des coordonnées changeait l'empreinte de la demande.
+- **Correction** : `messageCourtDepuisLettre` (`modules/cv-editor/formatsLettreEntretien.js`), `_retourSansCivilite` (`data/metiers.js`, lettre et entretien), libellé et nom du Word.
+- **État** : corrigé et vérifié dans le navigateur avec une lettre réelle obtenue sur ChatGPT.
+
+## 16/12/2026 : nom accentué non repéré à la relecture du CV
+
+- **Symptôme** : « Karim Bensaïd » avec « karim.bensaid@… » : le nom n'était pas proposé au masquage et partait vers l'assistant.
+- **Cause** : comparaison lettre à lettre entre le courriel (sans accents) et le texte (accentué), avec `\b` qui ignore les lettres accentuées.
+- **Correction** : `detecterCoordonneesSensibles` (`data/metiers.js`) accepte les accents ; deux tests.
+- **Non traité, choix existant** : la rue (« 12 rue des Tilleuls ») n'est pas repérée (décision du 17/09/2026, tenue par un test) ; l'écran le dit.
+
+## 16/12/2026 : fenêtre de collage, deux titres identiques l’un sous l’autre
+
+- **Symptôme** (signalé par Denis) : « Importer la réponse » puis « Collez la réponse de l’assistant », avec la même icône (lettre rapide, Candidature express, Découvrir, Un CV plusieurs métiers).
+- **Cause** : la fenêtre commune de collage porte son titre, et ces écrans en mettent déjà un au-dessus.
+- **Correction** : `css/style.css`, titre de la fenêtre masqué pour `#fcRacineActionIA`, `#fcRacineCma`, `#fcRacineDecouverte` (déjà fait pour deux autres). Tout nouvel écran qui titre la fenêtre doit s’ajouter à cette règle.
+
+## 16/12/2026 : lettre rapide, une mission de l’annonce écrite comme déjà faite
+
+- **Symptôme** : « la préparation à la voix [...] fait partie du travail que j’ai déjà réalisé », alors que seule l’offre la mentionne ; une version ouverte par « Monsieur, Madame ».
+- **Correction** : `prompts/lettre.md` (l’annonce n’est pas le vécu, ordre de l’appel, profil court, plus de récitation de l’offre). Essayé cinq fois sur ChatGPT sans compte.
+
+## 18/12/2026 : nouveau CV après « Réinitialiser », propositions de l'ancien CV encore affichées
+
+- **Symptôme** : après une réinitialisation, « Créer un nouveau CV » avec l'assistant montrait déjà « Ce que l'assistant a préparé » (titre, accroche, points forts) de l'ancien CV, sans demander de réponse à l'assistant.
+- **Cause** : `recommencer()` (`js/app.js`) ne vidait pas `_relectureIAValideeParType` ni `_brouillonRelectureIACV`.
+- **Correction** : les deux variables sont remises à zéro dans `recommencer()`. Vérifié dans le navigateur.
+
+## 18/12/2026 : entretien, qualités transmises sans que la personne les ait choisies
+
+- **Symptôme** : le message de « M'entraîner à l'entretien » contenait « Savoir-être : Motivation, Apprentissage » pour un CV déposé tel quel.
+- **Cause** : filet de secours interne (`deduireCompetences`), conçu pour un parcours sans compétences, repris par le profil transmis.
+- **Correction** : avec un CV déposé tel quel, ce filet n'est plus transmis (`js/app.js`, section « Compétences et atouts »).
+
+## 19/12/2026 : recherche de l'accueil et « Créer un nouveau CV »
+
+- **Sigles** : « RSA » sortait des modules sans rapport (les trois lettres étaient trouvées au milieu de « conversation »). À 3 lettres ou moins, la saisie doit commencer un mot (`contientRechercheERIP`, `data/baseConnaissancesERIP.js`).
+- **Nom du métier** : la page « Missions et compétences » affichait le nom de la fiche, pas celui cliqué. Le nom cliqué est retenu (`etat.panneau[id].noms`).
+- **Missions** : trois conseils différents (« 5 à 8 », « 4 à 6 », 3 affichées). Une seule phrase (`MC_CONSIGNE_MISSIONS`).
+
+## 19/12/2026 : compétence retirée sur « Votre profil » encore présente dans le CV (corrigé)
+
+- **Symptôme** : la personne retire une compétence (croix) ; elle disparaît du message à l'assistant mais reste dans les données du CV, alors que le bouton « Remettre cette compétence dans votre CV » laisse penser qu'elle en était sortie.
+- **Cause** : `extraireDonneesCV()` (`modules/cv-core/extraireDonneesCV.js`) ne lit pas `dossier.competencesProfilRetirees`.
+- **Correction** : `cvSansCompetencesRetirees()` appliquée aux données du CV et aux compétences proposées d'après le métier ou le secteur (`cvPdfDonnees.js`), pour qu'elles ne reviennent pas. Vérifié dans le navigateur sur les trois formats.
+
+## 19/12/2026 : « 7 intitulés rapprochés » alors qu'ils sont identiques (Reformuler mon CV)
+
+Cause : l'assistant recopie l'intitulé d'origine à l'identique et toute valeur présente comptait comme un changement. Corrigé : `_reformulerCvIntituleChange` (data/metiers.js), test ajouté.

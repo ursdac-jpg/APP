@@ -59,7 +59,7 @@ C’est un petit prêt bancaire pour un projet qui vous aide à travailler. **Vo
 
 ## Où s'adresser
 
-Parcours Confiance (marque de l’Institut de microcrédit) : on ne le contacte pas directement, c’est l’association ou le service qui vous accompagne qui fait la demande. L’Appui, service de La Banque Postale, réservé à ses clients, par téléphone. L’Adie et l’Atelier budgétaire de Périgueux aident aussi à monter le dossier.
+Parcours Confiance (marque de l’Institut de microcrédit) : il ne se contacte pas directement, c’est l’association ou le service qui vous accompagne qui fait la demande. L’Appui, service de La Banque Postale, réservé à ses clients, par téléphone. L’Adie et l’Atelier budgétaire de Périgueux aident aussi à monter le dossier.
 
 > **Comment présenter votre demande :** À l’association ou au service qui vous accompagne, vous pouvez expliquer que vous avez un projet pour votre travail et qu’une banque vous a refusé un prêt, puis demander un accompagnement pour un microcrédit personnel.
 

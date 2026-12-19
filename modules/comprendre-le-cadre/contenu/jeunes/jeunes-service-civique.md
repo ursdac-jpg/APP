@@ -58,4 +58,4 @@ Le site de l’**Agence du service civique** et votre **Mission locale**.
 
 > **Comment présenter votre demande :** Sur le site de l’Agence du service civique ou auprès de votre Mission locale, vous pouvez dire que vous voulez faire un service civique et demander comment trouver une mission près de chez vous.
 
-[Les aides financières quand on est jeune](fiche:jeunes/jeunes-aides-financieres)
+[Les aides financières pour les jeunes](fiche:jeunes/jeunes-aides-financieres)

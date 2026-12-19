@@ -2,7 +2,7 @@
 id: emploi-aide-reprendre-un-travail-avec-le-chomage
 rayon: emploi
 titre: "Reprendre un travail et garder une partie de son allocation chômage"
-pour_qui: "Utile si vous touchez le chômage et qu’on vous propose un travail, même petit ou à temps partiel."
+pour_qui: "Utile si vous touchez le chômage et qu’un travail, même petit ou à temps partiel, vous est proposé."
 tags: [cumul chômage et salaire, reprise d’emploi, temps partiel, petit boulot, intérim, CDD, actualisation, allocation chômage, ARE, travailler en touchant le chômage]
 territoire: national
 statut: actif

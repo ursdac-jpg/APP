@@ -140,7 +140,7 @@ function _cmrBlocSaisonniers(dep) {
   var i = Math.min(cmvEtat().cmrFamille || 0, Math.max(familles.length - 1, 0));
   var corps = '<p>Un emploi saisonnier dépend d’une période de l’année (vendanges, récoltes, saison touristique). Le besoin revient chaque année, mais le contrat dure quelques semaines ou quelques mois.</p>';
   if (sais.length) {
-    corps += '<p>Dans ' + cmvE(_cmrLeDep(dep)) + ', la majorité des projets de recrutement de ces métiers sont saisonniers : ' + sais.map(function (o) { return '<b>' + cmvE(_cmrNom(o.nom)) + '</b>'; }).join(', ') + '.</p>';
+    corps += '<p>Dans ' + cmvE(_cmrLeDep(dep)) + ', la majorité des projets de recrutement de ces métiers sont saisonniers : ' + sais.map(function (o) { return '<b>' + cmvE(_cmrNom(o.nom)) + '</b>'; }).join(' ; ') + '.</p>';
   }
   if (familles.length) {
     corps += '<div class="cml-tabs" role="group" aria-label="Familles de métiers saisonniers">' + familles.map(function (g, k) {
@@ -266,7 +266,12 @@ cmvEnregistrerAction('recruteAller', function (el) {
   if (typeof cible.focus === 'function') { cible.focus({ preventScroll: true }); }
   return false;
 });
-cmvEnregistrerAction('recruteDep', function (el) { if (typeof memoriserDepartementRessources === 'function') { memoriserDepartementRessources(el.getAttribute('data-dep')); } });
+cmvEnregistrerAction('recruteDep', function (el) {
+  var dep = el.getAttribute('data-dep');
+  if (typeof memoriserDepartementRessources === 'function') { memoriserDepartementRessources(dep); }
+  // La demande d'offres, plus bas dans la page, suit le département choisi en haut (19/12/2026).
+  if (typeof _pmfOffres === 'function' && _cmrDepCouvert(dep)) { var fo = _pmfOffres(); if (fo.dep !== dep) { fo.dep = dep; fo.terr = ''; fo.voisins = []; fo.pret = false; } }
+});
 cmvEnregistrerAction('recruteChanger', function () { if (typeof oublierDepartementRessources === 'function') { oublierDepartementRessources(); } });
 // Vers « Employeurs près de chez moi » (module Qui fait quoi) : le bouton « Revenir à Explorer les métiers » ramène à cette page.
 function _cmrRevenirIci() { cmvEtat().vue = 'recrute'; if (typeof naviguerVers === 'function') { naviguerVers(CMV_ROUTE); } }
@@ -290,7 +295,9 @@ function _cmrRemplir() {
   if (zc) { zc.innerHTML = _cmrCles(dep); }
   if (z) { z.innerHTML = _cmrBlocsChiffres(dep); if (typeof _comprendreLesChiffresBrancherVues === 'function') { _comprendreLesChiffresBrancherVues(); } }
   if (zs) { zs.innerHTML = _cmrBlocSaisonniers(dep); }
-  if (o && !document.querySelector('#cmrZoneOffres #pmfCandidater')) { o.innerHTML = _cmrBlocOffres(dep); }
+  // Le bloc des offres a pu être dessiné avant l'arrivée des chiffres : la rubrique « Employeurs » y manquait à la première visite (19/12/2026). Les cases cochées sont gardées.
+  var bloc = o && o.querySelector('#pmfCandidater');
+  if (o && (!bloc || (_cmrChiffres(dep).metiers.length && !bloc.querySelector('#pmfOng-enquete')))) { o.innerHTML = _cmrBlocOffres(dep); }
 }
 
 cmvEnregistrerVue('recrute', {

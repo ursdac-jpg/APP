@@ -9,7 +9,7 @@ statut: actif
 frein: false
 verifie_le: 2026-12-15
 delai:
-  - "Emploi et ruptures de contrat | 21 jours pour répondre | Vous êtes licencié pour motif économique et on vous propose un contrat de sécurisation professionnelle | Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé."
+  - "Emploi et ruptures de contrat | 21 jours pour répondre | Vous êtes licencié pour motif économique et un contrat de sécurisation professionnelle vous est proposé | Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé."
 lexique:
   - terme: "contrat de sécurisation professionnelle (CSP)"
     definition: "dispositif proposé en cas de licenciement économique dans les entreprises de moins de 1 000 salariés : sortie anticipée contre un accompagnement renforcé et une allocation spécifique"
@@ -72,4 +72,4 @@ Votre **employeur**, **France Travail** et le service de **conseil en évolution
 
 [L’allocation chômage](fiche:budget/budget-aide-allocation-chomage)
 
-[Financer sa formation quand on est demandeur d’emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)
+[Financer sa formation en étant demandeur d’emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)

@@ -2,7 +2,7 @@
 id: employeurs-reduction-generale-rgdu
 rayon: employeurs
 titre: "La réduction générale des cotisations patronales : pour quels salaires"
-pour_qui: "Utile si vous voulez comprendre pourquoi une embauche près du Smic coûte moins cher à l'employeur qu'on ne le croit."
+pour_qui: "Utile si vous voulez comprendre pourquoi une embauche près du Smic coûte moins cher à l'employeur qu'il n'y paraît."
 tags: [réduction générale, RGDU, cotisations patronales, coût employeur, Smic, allègement]
 territoire: national
 statut: actif

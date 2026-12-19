@@ -58,7 +58,7 @@ function _cqcpmHtmlListe(champ, ctx) {
       '<button type="button" class="btn btn-primary" data-cqcpm-act="liste-ajouter" data-champ="' + _cqcpmEsc(champ.id) + '"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter</button></div>';
   }
   if (champ.libPasser) { h += '<p><button type="button" class="btn btn-outline-secondary btn-sm" data-cqcpm-act="passer">' + _cqcpmEsc(champ.libPasser) + '</button></p>'; }
-  h += '<p class="cqcpm-note"><span class="cqcpm-compte' + (l.length >= (champ.min || 1) ? ' plein' : '') + '">' + l.length + ' sur ' + (champ.max || 10) + ' au plus</span> De ' + (champ.min || 0) + ' à ' + (champ.max || 10) + ' sont attendues, mais « je ne sais pas » est une réponse possible : vous pouvez continuer sans rien écrire.</p>';
+  h += '<p class="cqcpm-note"><span class="cqcpm-compte' + (l.length >= (champ.min || 1) ? ' plein' : '') + '">' + l.length + ' sur ' + (champ.max || 10) + ' au plus</span> ' + (champ.min ? 'Vous pouvez en écrire de ' + champ.min + ' à ' + (champ.max || 10) : 'Vous pouvez en écrire jusqu’à ' + (champ.max || 10)) + '. « Je ne sais pas » est aussi une réponse : vous pouvez continuer sans rien écrire.</p>';
   return h;
 }
 function _cqcpmHtmlChoix(champ, ctx) {
@@ -75,7 +75,7 @@ function _cqcpmHtmlChoix(champ, ctx) {
     var pris = sel.indexOf(o.id) !== -1;
     return '<button type="button" class="' + (opts.length > 8 ? 'petit' : '') + '" data-cqcpm-act="choix"' + _cqcpmAttrs(champ, ctx) + ' data-v="' + _cqcpmEsc(o.id) + '" aria-pressed="' + pris + '">' +
       (pris ? '<i class="bi bi-check-lg" aria-hidden="true"></i> ' : '') + _cqcpmEsc(o.lib) + '</button>';
-  }).join('') + '</div>' + (max > 1 ? '<p class="cqcpm-note">' + sel.length + ' choisi' + (sel.length > 1 ? 's' : '') + ' sur ' + max + ' au plus.</p>' : '');
+  }).join('') + '</div>' + (max > 1 ? '<p class="cqcpm-note">' + sel.length + ' choisi' + (sel.length > 1 ? 's' : '') + (max < opts.length ? ' sur ' + max + ' au plus' : '') + '.</p>' : '');   // « 3 sur 7 au plus » n'a pas de sens quand tout peut être choisi
 }
 // champ.compact : le libellé et les réponses sur une même ligne (les dix-neuf repères), le nom court des réponses, le nom entier en info-bulle.
 function _cqcpmHtmlLigne(champ, ligne, options, valeur) {

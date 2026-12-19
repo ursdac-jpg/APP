@@ -34,7 +34,7 @@ ce_qui_change_souvent:
   - "Le coût des titres de séjour pour motif professionnel"
   - "Les règles d'inscription à France Travail selon le titre"
   - "Le délai de décision de la préfecture et le délai supplémentaire pour un dossier complexe"
-  - "La période pendant laquelle on ne peut pas changer d'employeur après une première autorisation de travail"
+  - "La période pendant laquelle il n'est pas possible de changer d'employeur après une première autorisation de travail"
   - "La durée de chômage tolérée sans perdre son droit au séjour avec une carte « travailleur temporaire »"
   - "Le seuil de rémunération et les conditions de la carte « talent carte bleue européenne »"
 revisions:
@@ -45,7 +45,7 @@ revisions:
   - "2026-11 : 2026-11-09 : durée et conditions de la carte « talent carte bleue européenne » ajoutées d'après la page Service-Public F16922 (vérifiée le 1er juin 2026, signalée « en cours de mise à jour » après le décret du 26 octobre 2026), page ouverte et relue le 2026-11-09 ; le montant du seuil de rémunération n'est pas recopié, il change chaque année"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : décret du 26 octobre 2026, entrée en vigueur le 30 octobre et actualité du 6 novembre 2026 confirmés sur les pages Service-Public ; la date du Journal officiel (29 octobre 2026) avait été relue le 08/11/2026 sur le texte copié par Denis ; le décret n° 2026-308 est relu sur Légifrance (copie de Denis du 27/11/2026, Journal officiel du 25 avril 2026) : l'inscription à France Travail demande un document de séjour autorisant le travail salarié"
   - "2026-12-15 : page Service Public F15898 relue dans le navigateur (vérifiée le 08/12/2026, plus signalée « en cours de mise à jour ») : carte « salarié » pour un CDI et « travailleur temporaire » pour un CDD, autorisation de travail, visa de long séjour valant titre de séjour pour une première admission : sans écart ; ajout des étapes de la démarche (demande d'autorisation par l'employeur avant l'arrivée, validation du visa dans les 3 mois avec une taxe de 300 €, demande de carte au plus tard 2 mois avant la fin du visa)."
-phrase_generale: "Le droit de travailler dépend du titre de séjour que l'on détient. Plusieurs règles ont changé récemment : les délais et les conditions se vérifient sur la fiche officielle et auprès de la préfecture."
+phrase_generale: "Le droit de travailler dépend du titre de séjour détenu. Plusieurs règles ont changé récemment : les délais et les conditions se vérifient sur la fiche officielle et auprès de la préfecture."
 maj_resume: "2026-11-09 : Les nouveautés du décret du 26 octobre 2026 sont ajoutées : le délai de décision de la préfecture, le changement d’employeur et le chômage avec une carte de travailleur temporaire. La durée et les conditions de la carte « talent carte bleue européenne » sont aussi précisées."
 collecte: etranger.collecte.md
 ---
@@ -66,9 +66,9 @@ Depuis le 30 octobre 2026, plusieurs règles ont changé pour les personnes étr
 
 Pour la plupart des demandes de titre de séjour, la préfecture a maintenant 90 jours pour décider, au lieu de quatre mois. Elle peut ajouter 30 jours si le dossier est particulièrement complexe.
 
-Après une première autorisation de travail, la période pendant laquelle on ne peut pas changer d'employeur passe de 12 mois à 6 mois. Cette limite ne s'applique pas si l'employeur a gravement manqué à ses obligations envers vous.
+Après une première autorisation de travail, la période pendant laquelle il n'est pas possible de changer d'employeur passe de 12 mois à 6 mois. Cette limite ne s'applique pas si l'employeur a gravement manqué à ses obligations envers vous.
 
-Avec une carte « travailleur temporaire » (pour un CDD), on peut garder son droit au séjour si l'on perd son emploi sans l'avoir voulu, à condition de ne pas rester plus de 3 mois sans emploi pendant la validité de la carte. Cette durée peut aller jusqu'à 6 mois dans certaines situations de travail très graves, comme le travail forcé ou la traite des êtres humains. Si vous trouvez un nouvel employeur pendant cette période, vous pouvez rester en France le temps que la nouvelle demande d'autorisation de travail soit examinée.
+Avec une carte « travailleur temporaire » (pour un CDD), le droit au séjour peut être gardé après la perte d'un emploi non voulue, à condition de ne pas rester plus de 3 mois sans emploi pendant la validité de la carte. Cette durée peut aller jusqu'à 6 mois dans certaines situations de travail très graves, comme le travail forcé ou la traite des êtres humains. Si vous trouvez un nouvel employeur pendant cette période, vous pouvez rester en France le temps que la nouvelle demande d'autorisation de travail soit examinée.
 
 La carte « talent carte bleue européenne » autorise à séjourner et à travailler en France, et l'employeur n'a pas à demander d'autorisation de travail. Sa durée dépend du contrat de travail : si le contrat dure au moins 2 ans, la carte est délivrée pour la durée du contrat, dans la limite de 4 ans ; s'il dure moins de 2 ans, elle est délivrée pour la durée du contrat augmentée de 3 mois, dans la limite de 2 ans. Parmi les conditions, il faut un contrat de travail d'au moins 6 mois, un diplôme de l'enseignement supérieur d'au moins 3 années d'études (ou une expérience professionnelle de niveau comparable) et une rémunération annuelle supérieure à un seuil fixé chaque année, que vous lirez sur la page Service-Public de la carte talent, en cours de mise à jour depuis le décret d'octobre 2026.
 

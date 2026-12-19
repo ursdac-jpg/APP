@@ -93,8 +93,7 @@ function construireReservoirCompetencesPdf(objetCV, qualitesAssemblees, proAtten
     // R.4 (option A, decision Denis) : les savoir-faire ATTENDUS (fiche du metier, secteur) sont proposes dans « Choisir » avec la mention
     // « attendu dans ce secteur », JAMAIS affiches d'office : ce serait affirmer un fait sur la personne.
     pro: sansDoublon((brutes.savoirFaire || []).concat(brutes.savoirs || [], themees, proAttendues || [])),
-    // LOT 3.4 : les qualites ATTENDUES POUR LE POSTE VISE sont dans le reservoir (« Choisir » peut les proposer) ; le gabarit les retire
-    // si la personne decoche l'option (3.5).
+    // Les qualites ATTENDUES POUR LE POSTE VISE sont dans le reservoir : « Choisir » les propose, la personne coche.
     comportementales: sansDoublon((brutes.savoirEtre || []).concat((objetCV && objetCV.competencesPersonnelles) || [], (objetCV && objetCV.competencesPersonnellesProposees) || [], qualitesAssemblees || ((objetCV && objetCV.competencesAttenduesMetier) || [])))
   };
 }
@@ -300,9 +299,7 @@ function construireDonneesPdfCV(dossierSource, formatPage, bandeauDisponibilite,
   var competencesProfessionnelles = (composition && composition.contenuRetenu && composition.contenuRetenu.competences) || [];
   var competencesComportementales = (composition && composition.contenuRetenu && composition.contenuRetenu.competencesPersonnelles) || [];
 
-  // LOT 3.4 (decision Denis 2026-09-29) : qualites attendues pour le poste visé (assistant, deja debarrassees des doublons par le moteur),
-  // placees APRES les comportementales connues et dans la limite de la place laissee par le format (9 en A4 detaille, sans limite en A4
-  // complet, aucune par defaut en A4 essentiel et A5 : place comptee, elles restent proposees dans « Choisir »).
+  // Qualites attendues pour le poste visé (assistant, deja debarrassees des doublons par le moteur) : PROPOSEES dans « Choisir », jamais ajoutees seules (decision Denis 19/12/2026).
   // R.4 : sources par priorite = savoir-etre connus de la personne, puis fiche du metier vise, puis secteur, puis liste de l'assistant.
   var ficheVisee = (dossierSource.metierCible && typeof metierParNom === 'function') ? metierParNom(dossierSource.metierCible) : null;
   var choixDomaineMetier = dossierSource.secteurMetierSaisi;
@@ -327,17 +324,18 @@ function construireDonneesPdfCV(dossierSource, formatPage, bandeauDisponibilite,
         { origine: 'secteur', liste: [].concat((refSecteur && refSecteur.savoirFaire) || [], (refSecteur && refSecteur.savoirs) || []) }
       ]).map(function (c) { return c.competence; })
     : [];
-  var capaciteComportementales = (formatPage === 'A4-detaille' && typeof COMPOSEUR_CAPACITES_A4_DETAILLE_CV !== 'undefined') ? COMPOSEUR_CAPACITES_A4_DETAILLE_CV.competencesPersonnelles
-    : (formatPage === 'A4-integral' ? 99 : 0);
-  var placesQualitesMetier = Math.max(0, capaciteComportementales - competencesComportementales.length);
+  // Ni la fiche du métier, ni le secteur, ni l'assistant ne rajoutent une compétence que la personne a retirée.
+  if (typeof cvSansCompetencesRetirees === 'function') {
+    qualitesAttenduesMetier = cvSansCompetencesRetirees(qualitesAttenduesMetier, dossierSource);
+    proAttendues = cvSansCompetencesRetirees(proAttendues, dossierSource);
+  }
   // Mode fidele : jamais de qualite « du metier vise » ajoutee au CV (ce ne sont pas des mots de la personne).
-  if (dossierSource.modeFidele === true) { qualitesAttenduesMetier = []; placesQualitesMetier = 0; }
+  if (dossierSource.modeFidele === true) { qualitesAttenduesMetier = []; }
 
   return {
     objetCV: objetCV,
     composition: composition,
     qualitesAttenduesMetier: qualitesAttenduesMetier,
-    placesQualitesMetier: placesQualitesMetier,
     competencesCles: competencesCles,
     competencesProfessionnelles: competencesProfessionnelles,
     competencesComportementales: competencesComportementales,

@@ -394,14 +394,20 @@ function _versListeTextes(v) {
   return String(v || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
 }
 function _sansParenthese(t) { return String(t || '').replace(/\s*\([^()]*\)\s*$/, ''); }
+// Retire la seule date finale (« (2023) » ou « , 2023) »), jamais une parenthèse qui fait partie du nom (« PSC1 (premiers secours) »).
+function _sansDateFinale(t) {
+  return String(t || '').replace(/\s*\(\s*(?:19|20)\d{2}(?:\s*-\s*(?:19|20)\d{2})?\s*\)\s*$/, '').replace(/,\s*(?:19|20)\d{2}(?:\s*-\s*(?:19|20)\d{2})?\s*\)\s*$/, ')');
+}
 // Ajoute sans doublon ; « SST » déjà présent et « SST (2024) » proposé => la version détaillée remplace la simple.
 function _ajouterSansDoublon(liste, texte) {
   var cle = _incNorm(_sansParenthese(texte));
   if (!cle) { return; }
+  var cleNom = _incNorm(_sansDateFinale(texte));
   for (var i = 0; i < liste.length; i++) {
     var existant = typeof liste[i] === 'string' ? liste[i] : (liste[i] && liste[i].texte);
-    if (_incNorm(_sansParenthese(existant)) === cle) {
-      if (typeof liste[i] === 'string' && String(texte).length > String(liste[i]).length && _sansParenthese(liste[i]) === String(liste[i])) { liste[i] = texte; }
+    var sansDateEnPlus = _sansDateFinale(existant) === String(existant || '') && _sansDateFinale(texte) !== String(texte);
+    if (_incNorm(_sansParenthese(existant)) === cle || _incNorm(_sansDateFinale(existant)) === cleNom) {
+      if (typeof liste[i] === 'string' && String(texte).length > String(liste[i]).length && (sansDateEnPlus || _sansParenthese(liste[i]) === String(liste[i]))) { liste[i] = texte; }
       return;
     }
   }
@@ -432,7 +438,8 @@ function reclasserRubriquesMalRangees(objet) {
   if (Array.isArray(objet.formations)) {
     objet.formations = objet.formations.filter(function (f) {
       if (!f || !f.intitule || f.etablissement || !certifs.courte(f.intitule)) { return true; }
-      _ajouterSansDoublon(objet.certifications, String(f.intitule).trim() + (f.annee ? ' (' + f.annee + ')' : ''));
+      var nom = String(f.intitule).trim();
+      _ajouterSansDoublon(objet.certifications, !f.annee ? nom : (/\)$/.test(nom) ? nom.replace(/\)$/, ', ' + f.annee + ')') : nom + ' (' + f.annee + ')'));
       deplaces++;
       return false;
     });

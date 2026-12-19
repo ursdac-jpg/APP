@@ -1455,13 +1455,14 @@ var LEXIQUE_FICHES = [
     },
     relations: [
       { ficheId: 'qpv', type: 'voir-aussi' },
-      { ficheId: 'zone-d-emploi', type: 'voir-aussi' }
+      { ficheId: 'zone-d-emploi', type: 'voir-aussi' },
+      { ficheId: 'ber', type: 'voir-aussi' }
     ]
   },
   {
     id: 'ber', titre: 'BER (bassin d\'emploi à redynamiser)', titreDeTri: 'BER bassin d emploi a redynamiser',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-administratif'],
-    variantesRecherche: ['BER', 'bassin d\'emploi', 'bassin d\'emploi à redynamiser', 'exonération entreprise qui s\'installe'],
+    variantesRecherche: ['BER', 'bassin d\'emploi à redynamiser', 'exonération entreprise qui s\'installe'],
     corps: "Un bassin d'emploi à redynamiser (BER) est un territoire classé par l'État où les entreprises qui s'installent peuvent bénéficier d'exonérations fiscales et de cotisations sociales. Il n'en existe que deux en France : la vallée de la Meuse (Grand Est) et Lavelanet (Occitanie). Aucun n'est en Dordogne ni en Haute-Vienne. Ce dispositif s'adresse à l'entreprise qui s'installe, pas à la personne qui cherche un emploi : l'adresse qui compte est celle de l'établissement.",
     relations: [
       { ficheId: 'frr', type: 'voir-aussi' },
@@ -5772,7 +5773,7 @@ var LEXIQUE_FICHES = [
       lignes: [
         { libelle: 'Âge minimum de départ', valeur: "entre 62 et 64 ans selon l'année de naissance", categorie: 'seuil', peutChanger: true },
         { libelle: "Début d'activité", valeur: 'avant 16, 18, 20 ou 21 ans', categorie: 'seuil', peutChanger: true },
-        { libelle: "Trimestres en tout début d'activité", valeur: "5 trimestres, ou 4 si l'on est né entre le 1er octobre et le 31 décembre", categorie: 'duree', peutChanger: true },
+        { libelle: "Trimestres en tout début d'activité", valeur: '5 trimestres, ou 4 pour une naissance entre le 1er octobre et le 31 décembre', categorie: 'duree', peutChanger: true },
         { libelle: "Pension d'invalidité retenue", valeur: '2 trimestres au plus', categorie: 'duree', peutChanger: true },
         { libelle: 'Autres périodes retenues', valeur: '4 trimestres au plus pour chaque type de période', categorie: 'duree', peutChanger: true },
         { libelle: 'Suspension de la réforme', valeur: "la réforme de 2023, jusqu'en 2028 (loi de financement de la Sécurité sociale pour 2026)", categorie: 'date', peutChanger: true },
@@ -6189,7 +6190,7 @@ var LEXIQUE_FICHES = [
   {
     id: 'ame',
     titre: "Aide médicale de l'État (AME)",
-    titreDeTri: "Aide medicale de l'Etat AME", type: 'terme',
+    titreDeTri: "Aide medicale de l'État AME", type: 'terme',
     univers: 'acces-aux-soins', registres: ['langage-administratif'],
     variantesRecherche: ["AME", "soins sans papiers", "santé étranger en situation irrégulière"],
     corps: "L'aide médicale de l'État permet à une personne étrangère en situation irrégulière de se soigner sans avancer les frais. Il faut vivre en France depuis plus de 3 mois, ne pas avoir de titre de séjour depuis plus de 3 mois et avoir des ressources sous un plafond. Les enfants mineurs y ont droit sans délai de résidence. Les demandeurs d'asile n'en relèvent pas : ils dépendent de la protection universelle maladie. Le dossier se dépose à la caisse d'assurance maladie du lieu de résidence ; l'aide est valable un an.",

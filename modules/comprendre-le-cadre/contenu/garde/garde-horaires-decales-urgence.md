@@ -60,4 +60,4 @@ La **Caf**, le **relais petite enfance**, votre conseiller **France Travail** et
 
 [L’aide à la garde d’enfants de France Travail](fiche:garde/garde-aide-france-travail)
 
-[Quand on élève seul son enfant](fiche:garde/garde-elever-seul-son-enfant)
+[Élever seul son enfant](fiche:garde/garde-elever-seul-son-enfant)

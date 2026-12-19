@@ -1690,3 +1690,97 @@ Denis garde le sujet « logements trop chauds » (déposé en 2025, étés de pl
 979. (16/12/2026) **Nouveautés : la même règle de dépliage dans chaque rubrique** : « Voir les 20 suivants » (de 20 en 20), « Tout voir » ; ce bouton ne disparaît pas, il devient « Tout replier » dès qu'il n'y a plus rien à déplier (quel que soit le chemin) ; « Tout replier » possible aussi en cours de route. Remplace les pas de 10 (consigne 743) et de 5 (06/12).
 
 980. (16/12/2026) **Nouveautés : renvois vers les deux parties** : en haut de « Droits et règles » et en bas, renvoyer vers « Comprendre le cadre » ET « Les aides » ; là où les deux sont proposées, une petite phrase dit ce qui les distingue (pourquoi aller dans l'une ou dans l'autre).
+
+981. (16/12/2026) **Vérifier toutes les fiches de « Qui fait quoi » (24 et 87) avant d'en ajouter** : « Voir sur la carte » mène à l'endroit exact (ordinateur et téléphone), établissement en activité (impératif), téléphone et site ajoutés quand ils existent, date de vérification du jour ; fermé retiré, incertain caché et mis « à vérifier » dans l'outil. Département par département, résultat à la fin de chaque département, en autonomie ; même rigueur pour les fiches futures. STATUT : méthode écrite (`docs/CHANTIER_VERIFICATION_ADRESSES_ET_ACTIVITE_2026-12-16.md`), à lancer.
+
+982. (16/12/2026) **Jamais « téléphonez » sans numéro affiché** : sans numéro, le dire très court (se présenter sur place). STATUT : à faire (passe 0 de la consigne 981).
+
+985. (16/12/2026) **Prompts : longueur d'une réponse** : la longueur seule n'est pas un défaut (22 000 signes acceptés) tant que la réponse reste affichée, entière, copiable et importable. La limite est le moment où ChatGPT fait disparaître la réponse à la fin : aucun prompt ne doit y arriver. Si la longueur est nécessaire, faire deux parties : l'assistant annonce la deuxième et la personne répond « oui ».
+
+984. (16/12/2026) **Prompts : compte rendu à chaque prompt validé** : note de départ, note finale, ce qui a été modifié ; et la liste des prompts faits, restants, au total. STATUT : suivi dans `docs/SUIVI_VERIFICATION_PROMPTS.md`.
+
+983. (16/12/2026) **Sources divergentes** (suite de 981) : majorité et information la plus récente (Google Maps contre site officiel ; sans site, Google Maps) ; corriger aussi ce qui est déjà dans nos fiches, directement, sans validation derrière : correction massive et rapide. STATUT : appliquée dans la méthode, en cours.
+
+986. (16/12/2026) **Absent de la carte ne veut pas dire fermé** : avant de conclure, deuxième niveau de vérification (registre officiel, date d'ouverture, bulletin légal BODACC, recherche web, Pages Jaunes, Mappy ou autre outil gratuit, ChatGPT à la fin de chaque commune pour ce qui reste). STATUT : en cours.
+
+987. (16/12/2026) **Récupérer les autres activités affichées par la carte** pendant la vérification : toute activité économique, sociale ou de service en activité, dans la commune ou les communes voisines (24 et 87 seulement), absente de l'application, tous secteurs ; les vérifier puis créer les fiches. Y compris pour Bellac et Saint-Junien déjà faits. Jamais les établissements affichés fermés. STATUT : en cours (récolte), fiches à créer.
+
+988. (16/12/2026) **Plus tard, après la vérification 24 et 87 : parcourir les communes rue par rue** sur Google Maps et Mappy pour récupérer toute activité économique et sociale manquante, la vérifier et créer les fiches. STATUT : à faire (après la consigne 981).
+
+989. (16/12/2026) **Lettre de motivation : panne signalée par courriel (vendredi de la semaine précédente, « le module lettre de motivation ne fonctionnait pas », aucun autre détail).** À faire dès la fin de la vérification des demandes du CV, avant toute autre famille de demandes : parcourir CHAQUE entrée (lettre rapide, lettre avec l'assistant, entrée par l'accueil, « Un CV, plusieurs métiers ») avec des profils fictifs et de vrais échanges ChatGPT, jusqu'à la lettre obtenue sur papier ou en message ; corriger les demandes (18 sur 20 au minimum) et les parcours. STATUT : [CLOS le 17/12/2026 sur décision de Denis] parcours essayés jusqu’au document, aucun blocage trouvé ; la cause de la panne signalée reste inconnue ; 18 sur 20 pas atteint partout.
+
+990. (16/12/2026) **Lettre de motivation : proposer à la personne trois tailles parlantes (page A4 remplie, trois quarts, demi-page), transmises à l'assistant.** Seulement APRÈS la fin des essais de tous les parcours et de toutes les demandes de lettre (aucun dysfonctionnement, aucune faute, 18/20 minimum), et seulement si cela apporte vraiment quelque chose. Constat du jour : la longueur se choisit déjà avant l'assistant (Très synthétique 170 à 250 mots, Équilibrée 330 à 420, Détaillée 450 à 510) et, mesurée sur la feuille avec l'en-tête, elle occupe environ la moitié, les deux tiers à trois quarts, les quatre cinquièmes de la page. Piste : écrire ces équivalents sur les boutons, sans compter en caractères (les assistants comptent mal) ; harmoniser au passage « Synthétique » et « Très synthétique ». STATUT : [MIS DE CÔTÉ le 17/12/2026, à la clôture du chantier des lettres]. Ne pas relancer sans demande de Denis.
+
+991. (16/12/2026) **Lettre : essayer TOUTES les possibilités, puis finir la lettre avec l'assistant.** Lettre rapide : les deux versions proposées, le choix de l'une, le message par courriel ; la lettre de « Candidature express » ; les entrées par l'accueil, la barre de recherche et « Un CV, plusieurs métiers ». Ensuite, impérativement, retour à la lettre avec l'assistant (bloquée sous 18) jusqu'à la terminer, avant de passer à autre chose. Essais ChatGPT sans compte, dans une fenêtre neuve. STATUT : [CLOS le 17/12/2026 sur décision de Denis] essais faits ; non faits : impression réelle en PDF, ouverture du Word, toutes les combinaisons d’options, relecture finale de la lettre avec l’assistant.
+
+## Consigne 992 (16/12/2026) : les lettres doivent atteindre 18, au moins pour un public en difficulté
+
+Claude est chef de projet des lettres. Minimum 18 sur 20, note sincère. Une lettre courte et percutante vaut mieux qu’une page plate. La personne ne doit pas être obligée de répondre à des questions pour avoir une lettre correcte ; les questions sont un complément. Le résultat doit être nettement meilleur que ChatGPT gratuit utilisé seul. Liberté de changer la demande, la structure ou la logique.
+
+STATUT : en cours.
+
+## Consigne 993 (16/12/2026) : cases à cocher et questions gardées seulement si 18 partout
+
+Cases à cocher et questions optionnelles : gardées uniquement si tous les exemples fictifs atteignent au moins 18 sur 20, sinon abandonnées. Le public visé a du mal à s’exprimer : une réponse pauvre à une question ne doit pas tirer la lettre vers le bas.
+
+STATUT : fait. Question écrite, phrases choisies et brouillon puis réécriture : essayés, sans atteindre 18, retirés. Lettre rapide acceptée par Denis à 16 à 17. Cases à cocher : essayées sur trois métiers (16,5 ; 14,5 ; 16 à 16,5), **abandonnées**.
+
+## Consigne 994 (16/12/2026) : Nouveautés, un seul accès à « Les aides »
+
+Dans « Droits et règles », pas de doublon : retirer le bouton « Ouvrir « Les aides » » du haut de la page ; garder les deux boutons du bas (« Les aides » et « Comprendre le cadre »).
+
+STATUT : fait. Le bouton du haut et la phrase qui l’annonçait sont retirés.
+
+## Consigne 994 (16/12/2026) : question facultative dans la lettre rapide seulement
+
+Ajouter la question facultative « un moment dont vous gardez un bon souvenir », avec l’aide sur les chiffres, dans la lettre rapide. Pas dans la lettre avec l’assistant, qui pose déjà ces questions. Ni, pour l’instant, dans la candidature express.
+
+STATUT : fait le 16/12/2026. Décision prise en sachant que 18 sur 20 n’est pas atteint : la question ne remplace pas la règle de la consigne 993 ailleurs.
+
+## Consigne 995 (16/12/2026) : « Vos appuis » dans la lettre rapide et la candidature express
+
+Rubrique entièrement facultative : question « un bon moment » avec aide sur les chiffres, zone de texte libre avec des idées, lettre de recommandation, ancienne lettre de motivation, « Mes compétences ». Vérifier que les demandes modifiées en tiennent compte. Lettre avec l’assistant : inchangée.
+
+STATUT : fait le 17/12/2026 et essayé. La candidature express avait déjà le dépôt de la recommandation et de l’ancienne lettre : seuls « Mes compétences » et les mots sont ajoutés. Lettre avec l’assistant : trois appuis comme avant.
+
+## Consigne 996 (17/12/2026) : rien de religieux dans l'application
+
+Aucun lieu de culte (église, monastère, mosquée, temple, synagogue...) et aucune structure à caractère religieux, ni dans les fiches existantes ni dans la récolte d'autres adresses vues sur la carte (consigne 987). Lieux de culte : aucun présent dans les données. Structures masquées : Association Familiale Protestante Partage (Limoges), Entraide protestante (Bergerac). À trancher avec Denis : les 14 fiches « Secours catholique » (aide alimentaire et matérielle) et Caritas, associations caritatives d'origine confessionnelle, encore visibles.
+
+STATUT : appliqué le 17/12/2026 sur l'existant ; règle à respecter pour toute nouvelle fiche.
+
+## Consigne 997 (18/12/2026) : mode Nuit, vérification de chaque carte et de chaque parcours
+
+Vérifier chaque carte de l'accueil et chaque parcours de l'application, de bout en bout, sur des profils fictifs. Chercher incohérences, bugs, boutons sans effet, textes faux, mode sombre, accents, tirets longs, mot « IA » visible. Noter chaque parcours sur 20 (objectif 18 de moyenne). Corriger tout de suite ce qui est sans enjeu de décision ; noter seulement les suggestions importantes dans la section « Suggestions d'amélioration » du suivi `docs/VERIFICATION_PARCOURS_2026-12-18.md`. Prompts de lettres : écrans seulement, pas de retouche des prompts.
+
+STATUT : **[CLOS le 19/12/2026, décision de Denis]** Parcours vérifiés, corrections faites et notées. Le complément (trois modules jamais joués en entier) est une tâche à part : voir `docs/ETAT_DES_CHANTIERS.md`, Partie 0.
+
+## Consigne 998 (19/12/2026) : dans « Mon plan », « La santé » ne passe plus devant le plan
+
+Une difficulté classée « La santé » (par exemple une peur d'avoir mal au dos) s'affiche sous la phrase concernée, comme les autres difficultés, et non plus en tête avec « un point qui passe en premier ». Le logement, la nourriture, les violences et les addictions restent en tête. « Regard extérieur » n'est pas modifié.
+
+STATUT : appliqué le 19/12/2026.
+
+## Consigne 999 (19/12/2026) : distinguer une maladie déjà là d'une peur
+
+La santé concerne les personnes qui ont déjà une pathologie, une difficulté, un problème, avec ou sans reconnaissance : il faut le comprendre dans leurs mots, sans le confondre avec une peur ou une inquiétude. Orienter alors vers le médecin traitant et la MDPH. Formulation validée pour la demande de « Mon plan », et une phrase sur la MDPH dans la fiche « La santé » (partagée avec « Regard extérieur »).
+
+STATUT : appliqué le 19/12/2026.
+
+## Consigne 1000 (19/12/2026) : dernière passe de clôture de la vérification des parcours
+
+Essayer ce qui ne l'a pas été (« Reprendre mon CV », « Créer un nouveau CV » avec l'assistant, « Bien utiliser l'IA », la sauvegarde, l'affichage sur téléphone) et corriger les petits défauts connus, sans envoi en ligne.
+
+STATUT : appliquée le 19/12/2026 ; les quatre avis restent à trancher.
+
+## Consigne 1001 (19/12/2026) : filet contre les inventions, puis jugement de clôture
+
+Denis choisit le « filet dans l’application » (la consigne envoyée à l’assistant ne change pas) : savoirs du métier non montrés écartés, durées signalées. Claude juge ensuite si le résultat est à la hauteur : sinon il fait ce qui est important, puis le chantier peut être clos.
+
+STATUT : appliquée le 19/12/2026. Détail : `docs/VERIFICATION_PARCOURS_2026-12-18.md`, « Filet à la réception ».
+
+## Consigne 1002 (19/12/2026) : les qualités sur le CV sont proposées, jamais ajoutées d’office
+
+Denis choisit « proposer seulement » : ni « Motivation » et « Apprentissage » de remplacement, ni les qualités attendues du métier ajoutées seules ; la personne les coche. Cela remplace en partie la décision du 29/09 (LOT 3.4).
+
+STATUT : appliquée le 19/12/2026. Les savoirs du métier visé, encore écrits d’office, restent à trancher.

@@ -30,9 +30,9 @@ Un sapeur-pompier volontaire est une personne qui secourt les autres en plus de 
 
 Pour candidater, il faut avoir au moins 17 ans et demi, passer une évaluation de la condition physique et de l'aptitude médicale, et recevoir l'avis favorable d'une commission d'engagement. La nationalité française n'est pas exigée. Les tests physiques détaillés sur la page ne concernent que les centres de Limoges.
 
-L'engagement dure cinq ans et peut être reconduit sans nouvelle démarche. Il commence par une période probatoire qui peut durer jusqu'à trois ans. On peut y mettre fin à tout moment par un écrit, ou demander une pause. Il se termine de plein droit à 60 ans.
+L'engagement dure cinq ans et peut être reconduit sans nouvelle démarche. Il commence par une période probatoire qui peut durer jusqu'à trois ans. La personne peut y mettre fin à tout moment par un écrit, ou demander une pause. Il se termine de plein droit à 60 ans.
 
-La formation initiale se fait par modules : découverte du matériel et de l'organisation, secours aux personnes, protection des biens et de l'environnement, lutte contre les incendies. Ensuite, on peut prendre plus de responsabilités selon l'ancienneté et la formation.
+La formation initiale se fait par modules : découverte du matériel et de l'organisation, secours aux personnes, protection des biens et de l'environnement, lutte contre les incendies. Ensuite, il est possible de prendre plus de responsabilités selon l'ancienneté et la formation.
 
 Un volontaire reçoit des indemnités pour chaque intervention ou astreinte. Elles ne sont soumises ni à l'impôt ni aux prélèvements sociaux, et elles se cumulent avec un revenu ou une prestation sociale. En cas d'accident ou de maladie contractés en service, une protection sociale s'applique. Le montant dépend du grade ; le SDIS le donne sur sa page.
 

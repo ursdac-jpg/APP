@@ -29,7 +29,7 @@ collecte: armees.collecte.md
 
 La solde est le salaire d'un militaire. D'après le site officiel du recrutement de l'armée de Terre, un militaire du rang gagne environ 1 982 € brut par mois après une première année de service, sans compter les primes, pour une personne célibataire et sans enfant. La solde est versée à partir de la date indiquée sur le contrat. En opération à l'étranger, elle est multipliée par 2,5. Le détail des primes n'est pas donné sur les pages que nous avons lues : le CIRFA le précise selon le métier choisi.
 
-Pour le logement et la nourriture, le militaire du rang est nourri et logé au sein de son régiment, gratuitement, pendant environ six mois. Ensuite, il peut demander à se loger à l'extérieur, à ses frais. Cela peut aider quand on cherche un emploi et qu'on n'a pas de logement : mais il faut accepter de vivre en collectivité, loin de chez soi.
+Pour le logement et la nourriture, le militaire du rang est nourri et logé au sein de son régiment, gratuitement, pendant environ six mois. Ensuite, il peut demander à se loger à l'extérieur, à ses frais. Cela peut aider pendant une recherche d'emploi sans logement : mais il faut accepter de vivre en collectivité, loin de chez soi.
 
 Les congés, appelés « permissions », sont de neuf semaines par an, soit 45 jours. Pour la santé, l'affiliation à la Caisse nationale militaire de sécurité sociale (CNMSS) est automatique.
 

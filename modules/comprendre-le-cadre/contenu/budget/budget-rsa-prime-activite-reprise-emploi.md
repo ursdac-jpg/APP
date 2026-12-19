@@ -35,7 +35,7 @@ revisions:
   - "2026-11 : 2026-11-27 : ajout du changement d'adresse déclaré une seule fois, à la Caf, d'après le décret n° 2026-1090 du 24 novembre 2026 (Journal officiel du 27/11/2026, en vigueur le 28/11/2026), relu sur Légifrance"
   - "2026-12 : Ajout : à partir des revenus de janvier 2027, la part de l'employeur pour la mutuelle et la prévoyance compte dans les revenus."
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Reprendre un emploi quand on touche le RSA ne fait pas perdre ses droits d’un coup. La Caf calcule automatiquement la prime d’activité ; ce qui compte, c’est de continuer les déclarations de ressources."
+phrase_generale: "Reprendre un emploi en touchant le RSA ne fait pas perdre ses droits d’un coup. La Caf calcule automatiquement la prime d’activité ; ce qui compte, c’est de continuer les déclarations de ressources."
 maj_resume: "2026-12-15 : la fiche sur le RSA et la reprise d’emploi est refaite au nouveau format."
 collecte: budget.collecte.md
 ---

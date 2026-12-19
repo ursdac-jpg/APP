@@ -2,7 +2,7 @@
 id: handicap-le-complement-de-ressources-de-l-aah-existe-t-il-encore
 rayon: handicap
 titre: "Le complément de ressources de l'AAH existe-t-il encore ?"
-pour_qui: "Utile si on vous parle du complément de ressources et que vous voulez savoir si vous pouvez encore le demander ou le garder."
+pour_qui: "Utile s'il est question du complément de ressources et que vous voulez savoir si vous pouvez encore le demander ou le garder."
 tags: [complément de ressources, AAH, garantie de ressources, suppression, 2019]
 territoire: national
 statut: abandonne
@@ -39,7 +39,7 @@ Une exception existe pour celles et ceux qui le touchaient jusqu'à cette date. 
 
 Le complément de ressources cesse d'être versé si vous travaillez. Si vous avez un projet d'emploi et que vous le touchez, il faut donc en tenir compte.
 
-Le complément et l'AAH formaient ensemble ce que l'on appelle la garantie de ressources. Les montants sont dans « ce qui change souvent », car ils peuvent évoluer.
+Le complément et l'AAH formaient ensemble ce qui s'appelle la garantie de ressources. Les montants sont dans « ce qui change souvent », car ils peuvent évoluer.
 
 Une autre évolution est prévue pour l'AAH. Une loi de finances permet aux personnes qui touchent l'AAH de continuer à la recevoir si elles poursuivent leur activité après l'âge d'ouverture des droits à la retraite. Cette mesure entrera en vigueur à une date fixée par décret. La page officielle, vérifiée en avril 2026, ne signalait pas encore ce décret.
 

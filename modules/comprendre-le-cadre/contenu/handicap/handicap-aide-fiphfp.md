@@ -74,7 +74,7 @@ Tout employeur public d'au moins 20 agents doit compter 6 % de personnes handica
 - **Le fonds** : l'AGEFIPH dans le secteur privé, le FIPHFP dans la fonction publique.
 - **Ce qui est identique** : le seuil de 20 salariés ou agents, le taux de 6 %, la contribution calculée avec 400, 500 ou 600 fois le Smic horaire, et le fait que les aides sont versées à l'employeur.
 - **Ce qui diffère** : les montants et les aides. Dans le privé, l'AGEFIPH a des aides à montant précis (accueil, apprentissage, professionnalisation, lourdeur du handicap : voir la fiche sur l'embauche). Dans le public, le FIPHFP décide au cas par cas, avec un plancher de 200 € et un plafond de 40 000 € par an.
-- **Les contrats** : dans la fonction publique, on entre aussi par un concours aménagé ou un contrat, comme l'explique la fiche « Entrer dans la fonction publique avec un handicap : concours aménagé ou contrat », dans « Comprendre le cadre ».
+- **Les contrats** : dans la fonction publique, l'entrée se fait aussi par un concours aménagé ou un contrat, comme l'explique la fiche « Entrer dans la fonction publique avec un handicap : concours aménagé ou contrat », dans « Comprendre le cadre ».
 
 ## Comment ça se passe
 

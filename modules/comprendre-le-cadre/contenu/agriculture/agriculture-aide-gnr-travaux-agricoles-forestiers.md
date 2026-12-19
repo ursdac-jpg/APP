@@ -18,7 +18,7 @@ sources:
   - impots-gouv-aide-gnr-agricole
 ce_qui_change_souvent:
   - "Les mois de livraison couverts par l'aide"
-  - "Les périodes pendant lesquelles on peut déposer la demande (chaque mois a la sienne)"
+  - "Les périodes pendant lesquelles la demande peut être déposée (chaque mois a la sienne)"
   - "Le tarif par litre"
   - "Les pièces à joindre à la demande"
 revisions:

@@ -14,7 +14,7 @@ lexique:
   - terme: "agent de conduite"
     definition: "catégorie de personnel roulant qui a des âges de départ plus bas que le cas général"
   - terme: "surcote"
-    definition: "majoration de la pension quand on continue à travailler au-delà de l’âge et de la durée nécessaires au taux plein"
+    definition: "majoration de la pension pour le travail poursuivi au-delà de l’âge et de la durée nécessaires au taux plein"
 voir_aussi_lexique: []
 sources:
   - cprpf-reforme-des-retraites-2023

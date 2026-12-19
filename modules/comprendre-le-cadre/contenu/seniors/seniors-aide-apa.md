@@ -28,7 +28,7 @@ phrase_generale: "L’allocation personnalisée d’autonomie aide les personnes
 collecte: seniors.collecte.md
 ---
 
-Une aide du département pour rester chez soi, ou pour payer une partie de l’établissement où l’on vit.
+Une aide du département pour rester chez soi, ou pour payer une partie de l’établissement où la personne vit.
 
 ## En bref
 

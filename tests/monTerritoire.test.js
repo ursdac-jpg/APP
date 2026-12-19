@@ -1252,3 +1252,40 @@ test('contenu/en-attente.txt : aucune erreur, et chaque fiche citée existe enco
   assert.deepEqual(L.mtVerifierAttente(lire('modules/mon-territoire/contenu/en-attente.txt'), { ids, aujourdhui: new Date().toISOString().slice(0, 10) }), []);
   assert.deepEqual(L.mtVerifierAttente('lieux | fiche-qui-nexiste-pas | panne | 2026-10-01 | 2026-10-01', { ids }).length, 1);
 });
+
+test('consigne 982 : aucune phrase ne demande d’appeler sans numéro', () => {
+  const sans = { etablissementsListe: [{ telephone: '' }], telephone: '', source: '' };
+  const certains = { etablissementsListe: [{ telephone: '05 55 00 00 00' }, { telephone: '' }], telephone: '' };
+  assert.strictEqual(L.mtNumeros(sans), 'aucun');
+  assert.strictEqual(L.mtNumeros(certains), 'certains');
+  assert.strictEqual(L.mtNumeros({ telephone: '05 55 00 00 00', etablissementsListe: [] }), 'tous');
+  assert.ok(!/téléphon/i.test(L.MT_CONSEILS_CONTACT.aucun.join(' ')));
+  const encart = L.mtEncartPetitEmployeur(sans, false);
+  assert.ok(!/téléphonez/i.test(encart) && encart.indexOf('En activité') === -1);
+  assert.ok(L.mtEncartPetitEmployeur({ etablissementsListe: [], source: 'x ; activité constatée le 16/12/2026' }, false).indexOf('En activité à la dernière vérification') !== -1);
+  assert.ok(L.mtEncartPetitEmployeur(certains, true).indexOf('sans site') === -1);
+});
+
+test('consigne 981 : la recherche carte est nettoyée, un point enregistré l’emporte, une fiche à vérifier n’est pas montrée', () => {
+  assert.strictEqual(L.mtRequeteCarte('Delhoume Carrosserie', 'Ld Cassepierre 75 Avenue Emile Zola, 87570 Rilhac-Rancon', 'Rilhac-Rancon'),
+    'Delhoume Carrosserie, 75 Avenue Emile Zola, 87570 Rilhac-Rancon');
+  assert.strictEqual(L.mtRequeteCarte('Bellac Automobiles', 'Rte du Dorat, 87300 Bellac', 'Bellac'), 'Bellac Automobiles, Route du Dorat, 87300 Bellac');
+  assert.strictEqual(L.mtRequeteCarte('A', '2 rue Haute', 'Bellac'), 'A, 2 rue Haute, Bellac');
+  const fiches = () => [{ id: 'a', etablissementsListe: [{ commune: 'Bellac', adresse: '1 rue A' }, { commune: 'Bellac', adresse: '2 rue B' }] }, { id: 'b', etablissementsListe: [{ adresse: '3 rue C' }] }];
+  const r = L.mtAppliquerVerification('employeurs', fiches(), 'employeurs | a | Bellac:2 rue B | introuvable | 2026-12-16\nemployeurs | b |  | fermé | 2026-12-16', 'employeurs | a | Bellac:1 rue A | 45.1,1.2 | 2026-12-16');
+  assert.deepStrictEqual(r.map(f => f.id), ['a']);
+  assert.strictEqual(r[0].etablissementsListe.length, 1);
+  assert.strictEqual(r[0].etablissementsListe[0].pointCarte, '45.1,1.2');
+  const enseigne = [{ id: 'e', etablissementsListe: [{ commune: 'Bellac', adresse: '' }, { commune: 'Isle', adresse: '' }] }];
+  assert.deepStrictEqual(L.mtAppliquerVerification('employeurs', enseigne, 'employeurs | e | Bellac: | introuvable | 2026-12-16', '')[0].etablissementsListe.map(x => x.commune), ['Isle']);
+  assert.strictEqual(L.mtAppliquerVerification('lieux', [{ id: 'x', adresse: 'z' }], 'lieux | x |  | introuvable | 2026-12-16', '').length, 0);
+});
+
+test('adresses du registre : « code postal Commune » correspond à la commune de la fiche (leçon 9.297)', () => {
+  assert.strictEqual(L.mtAdresseAutreCommune('3 rue A, 87300 Bellac', 'Isle'), true);
+  assert.strictEqual(L.mtAdresseAutreCommune('2 Av du Gal, 87500 St Yrieix la Perche', 'Saint-Yrieix-la-Perche'), false);
+  const E = L.mtParserEmployeurs(require('fs').readFileSync(require('path').join(__dirname, '../modules/mon-territoire/contenu/employeurs.txt'), 'utf8')).lignes;
+  const fautes = [];
+  E.forEach((e) => e.etablissementsListe.forEach((x) => { if (L.mtAdresseAutreCommune(x.adresse, x.commune)) { fautes.push(e.id + ' | ' + x.commune + ' | ' + x.adresse); } }));
+  assert.deepStrictEqual(fautes, []);
+});

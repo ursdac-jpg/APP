@@ -10,11 +10,11 @@ frein: false
 verifie_le: 2026-12-15
 lexique:
   - terme: "ESRP"
-    definition: "établissement et service de réadaptation professionnelle : on y apprend un nouveau métier compatible avec son handicap"
+    definition: "établissement et service de réadaptation professionnelle : un nouveau métier compatible avec son handicap s’y apprend"
   - terme: "EPNAK"
     definition: "établissement public qui accompagne des personnes handicapées vers la formation et l’emploi"
   - terme: "pré-orientation"
-    definition: "module pour construire son projet quand on n’en a pas encore"
+    definition: "module pour construire son projet quand il n’est pas encore défini"
 voir_aussi_lexique: []
 sources:
   - asp-rsfp
@@ -35,7 +35,7 @@ maj_resume: "2026-12-15 : une nouvelle fiche présente l’EPNAK de Limoges, la 
 collecte: handicap.collecte.md
 ---
 
-À Limoges, l’EPNAK accueille les personnes qui doivent changer de métier à la suite d’un accident ou d’une maladie, quelle que soit la pathologie. Ce n’est pas un ESAT : on y prépare un diplôme et un emploi.
+À Limoges, l’EPNAK accueille les personnes qui doivent changer de métier à la suite d’un accident ou d’une maladie, quelle que soit la pathologie. Ce n’est pas un ESAT : la personne y prépare un diplôme et un emploi.
 
 ## En bref
 

@@ -12,7 +12,7 @@ delai:
   - "Droits et recours | 2 mois pour contester, 4 mois pour saisir le tribunal | Votre demande de logement prioritaire (DALO) est refusée, ou reconnue sans proposition de logement | Si la commission refuse, vous avez deux mois pour contester. Si vous êtes reconnu prioritaire mais qu'aucune proposition n'arrive, vous pouvez saisir le tribunal administratif dans un délai de quatre mois."
 lexique:
   - terme: "droit au logement opposable"
-    definition: "droit qui permet, quand on remplit certains critères, de faire reconnaître par l’État un besoin prioritaire et urgent de logement, puis d’exiger une proposition"
+    definition: "droit qui permet, sous certains critères, de faire reconnaître par l’État un besoin prioritaire et urgent de logement, puis d’exiger une proposition"
   - terme: "commission de médiation"
     definition: "commission du département qui examine les recours et décide si la personne est prioritaire"
 voir_aussi_lexique:

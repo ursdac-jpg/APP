@@ -239,7 +239,9 @@ function modeleFenetreCollage(entree) {
   modele.zoneMain = { visible: etat === 'main', consigne: T.main.consigne, verifier: T.main.verifier, retourAuto: T.main.retourAuto, placeholder: T.main.placeholder };
 
   var lignes = [{ type: 'ok', texte: m.recuTexte || T.recu.complete },
-    { type: 'info', texte: '<strong>À vérifier :</strong> ' + (m.verif || T.recu.verifierDefaut) }];
+    { type: 'info', texte: '<strong>À vérifier :</strong> ' + (m.verif || T.recu.verifierDefaut) }]
+    // Remarques propres à la réponse reçue (filet contre les inventions, consigne 1001).
+    .concat((e.notes || []).map(function (n) { return { type: 'info', texte: n }; }));
   modele.recu = { visible: etat === 'recu', titre: T.recu.titre, morceaux: pieces > 1 ? T.recu.morceaux(pieces) : '', lignes: lignes,
     avertissement: (mode === 'complement' && e.avertissement) ? { titre: T.complement.videTitre, texte: String(e.avertissement) } : null };
 

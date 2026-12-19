@@ -2,7 +2,7 @@
 id: budget-ass-reprise-d-activite-que-devient-mon-allocation
 rayon: budget
 titre: "Je touche l’ASS et je reprends un travail : que devient mon allocation ?"
-pour_qui: "Utile si vous touchez l’allocation de solidarité spécifique et qu’on vous propose un emploi, même court ou à temps partiel."
+pour_qui: "Utile si vous touchez l’allocation de solidarité spécifique et qu’un emploi, même court ou à temps partiel, vous est proposé."
 tags: [ASS, reprise d’activité, cumul, prime d’activité, allocation de solidarité spécifique, mois civil]
 territoire: national
 statut: actif
@@ -24,7 +24,7 @@ revisions:
   - "2026-11 : 2026-11-08 : le plafond et le montant de l'ASS ne sont écrits que dans la fiche sur les conditions de l'ASS (pour ne pas les tenir à jour à deux endroits)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-ass (01/04/2026))"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Reprendre un travail quand on touche l’allocation de solidarité spécifique ne fait pas perdre l’allocation tout de suite : elle peut se cumuler un temps avec le salaire, puis la prime d’activité peut prendre le relais."
+phrase_generale: "Reprendre un travail en touchant l’allocation de solidarité spécifique ne fait pas perdre l’allocation tout de suite : elle peut se cumuler un temps avec le salaire, puis la prime d’activité peut prendre le relais."
 maj_resume: "2026-12-15 : la fiche sur l’ASS et la reprise d’un travail est refaite au nouveau format."
 chiffres:
   - "Cumul intégral avec le salaire | 3 mois | duree"

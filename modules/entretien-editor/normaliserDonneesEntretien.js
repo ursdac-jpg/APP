@@ -50,7 +50,8 @@ function normaliserDonneesEntretien(dossierSource) {
     // ici en local (fonction du seul parametre recu, jamais de reference a
     // la variable globale "dossier", comme le reste de ce fichier).
     entreprise: (d.rechercheCandidature && d.rechercheCandidature.entreprise) || of.structure || '',
-    presentation: ent.presentation || '',
+    // La réponse de l'assistant commence parfois par une minuscule (liste à points-virgules) : majuscule en tête, rien d'autre.
+    presentation: String(ent.presentation || '').replace(/^(\s*)([a-zà-ÿ])/, function (m, blanc, lettre) { return blanc + lettre.toUpperCase(); }),
     pointsAPreparer: ent.pointsAPreparer || [],
     questionsAnticipees: questionsAnticipees,
     questionsDuCandidat: ent.questionsDuCandidat || []

@@ -27,12 +27,12 @@ collecte: armees.collecte.md
 
 Le service militaire volontaire, ou SMV, est un dispositif des armées pour des jeunes éloignés de l'emploi. Il s'adresse aux personnes de 18 à 25 ans, de nationalité française, sans emploi, en règle avec la journée défense et citoyenneté et physiquement aptes. Aucun diplôme n'est demandé.
 
-On y entre soit comme « volontaire stagiaire » si l'on n'a pas de diplôme, pour 8 à 12 mois de formation, soit comme « volontaire expert » si l'on a au moins un CAP, avec un contrat d'un an renouvelable.
+L'entrée se fait soit comme « volontaire stagiaire » sans diplôme, pour 8 à 12 mois de formation, soit comme « volontaire expert » avec au moins un CAP, avec un contrat d'un an renouvelable.
 
 Le programme comprend une formation militaire de base, des activités sportives, le permis de conduire, une formation aux premiers secours, et si besoin une remise à niveau scolaire. Les stagiaires suivent aussi une formation à un métier, d'environ 400 heures en moyenne. Les volontaires experts, eux, ont une première expérience professionnelle et une préparation à la recherche d'emploi.
 
 Le logement, la nourriture et l'uniforme sont pris en charge. Une rémunération est versée : au moins 358 euros brut par mois pour un stagiaire, 745 euros par mois pour un expert, selon la page officielle. Une carte de réduction de la SNCF est aussi donnée.
 
-Il y a 7 centres en métropole, qui dépendent de l'armée de Terre, de l'armée de l'Air ou de la Marine nationale. Pour candidater, on remplit un dossier en ligne ou par courrier auprès du centre choisi. La sélection comporte une visite médicale et une évaluation de la motivation ; les candidats présélectionnés passent un test d'aptitude et un entretien.
+Il y a 7 centres en métropole, qui dépendent de l'armée de Terre, de l'armée de l'Air ou de la Marine nationale. Pour candidater, il faut remplir un dossier en ligne ou par courrier auprès du centre choisi. La sélection comporte une visite médicale et une évaluation de la motivation ; les candidats présélectionnés passent un test d'aptitude et un entretien.
 
 Un conseiller France Travail ou de la mission locale peut vous aider à déposer le dossier. Ce dispositif est différent du service national volontaire de dix mois : voir la fiche « Le service national volontaire de dix mois ».

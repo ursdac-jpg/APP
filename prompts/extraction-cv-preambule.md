@@ -23,7 +23,7 @@ Une lettre de recommandation est écrite par **une autre personne** (ancien empl
 
 ## Les lettres de motivation
 
-Une lettre de motivation a un **poids léger** : elle est souvent écrite avec l'aide d'un assistant ou d'un modèle, et peut contenir des éléments exagérés ou inventés. Ce n'est pas forcément la lettre du poste visé : ce peut être une lettre proche. Sers-t'en **seulement pour repérer des éléments à faire ressortir** (une mission, un outil, une qualité) qui figurent déjà dans un CV ou une lettre de recommandation. Une lettre de motivation seule ne crée jamais une expérience, une formation ni une compétence : ce qu'elle seule affirme ne va pas dans le JSON, sauf dans `informationsNonClassees`.
+Une lettre de motivation a un **poids léger** : elle est souvent écrite avec l'aide d'un assistant ou d'un modèle, et peut contenir des éléments exagérés ou inventés. Ce n'est pas forcément la lettre du poste visé : ce peut être une lettre proche. Sers-t'en **seulement pour repérer des éléments à faire ressortir** (une mission, un outil, une qualité) qui figurent déjà dans un CV ou une lettre de recommandation. Une lettre de motivation seule ne crée jamais une expérience, une formation ni une compétence : ce qu'elle seule affirme n'est écrit **nulle part** dans le JSON (pas même dans `informationsNonClassees`, qui sert ensuite de vérité sur la personne) : signale-le seulement en une phrase dans ton message avant le JSON.
 
 ## L'offre d'emploi
 

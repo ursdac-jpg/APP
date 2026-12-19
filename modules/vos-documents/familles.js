@@ -47,7 +47,7 @@ function _vdTitre(s) {
   if (s.docActif === 'entretien' && s.origine === 'prepa-entretien') { return VD_TITRE_ENTRETIEN; }
   var rapide = (s.modeCreation === 'pret' || s.modeCreation === 'maj') && (s.docActif === 'lettre' || s.docActif === 'entretien');
   var coLettreEnCours = !!s.origineCoLettre && s.docActif !== 'cv';
-  if (rapide && !coLettreEnCours) { return VD_TITRES_RAPIDES[s.docActif]; }
+  if (rapide && !coLettreEnCours) { return s.origineCma && s.docActif === 'lettre' ? 'Ma lettre de motivation' : VD_TITRES_RAPIDES[s.docActif]; }   // la lettre de la candidature express n'est pas la « lettre rapide »
   // C19 : tant que la personne prepare l'assistant (choix, collage, relecture), la page ne s'appelle plus « Vos documents », reserve au resultat (mise en page, export).
   if (s.preparationAssistant && (s.modeCreation === 'maj' || s.modeCreation === 'pret')) { return VD_TITRE_PREPARATION; }
   return VD_TITRE_PAR_DEFAUT;

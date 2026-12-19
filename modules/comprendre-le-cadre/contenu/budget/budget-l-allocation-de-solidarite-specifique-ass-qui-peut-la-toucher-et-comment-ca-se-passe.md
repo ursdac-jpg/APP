@@ -14,7 +14,7 @@ lexique:
   - terme: "ARE"
     definition: "allocation d’aide au retour à l’emploi, l’allocation chômage classique"
   - terme: "plafond de ressources"
-    definition: "montant de ressources au-delà duquel on n’a plus droit à l’aide"
+    definition: "montant de ressources au-delà duquel le droit à l’aide s’arrête"
 voir_aussi_lexique: []
 sources:
   - service-public-ass
@@ -50,7 +50,7 @@ Côté démarches, **il n’y a rien à faire** : à la fin de vos allocations c
 - avoir épuisé ses droits à l’allocation chômage (ARE) ou à la rémunération de fin de formation (RFF) ;
 - avoir travaillé au moins **5 ans**, à temps plein ou partiel, pendant les **10 ans** qui précèdent la fin du dernier contrat. Tous les contrats comptent (CDI, CDD, intérim, alternance), en France ou en Europe, ainsi que les périodes assimilées (service national, formation professionnelle). Si vous avez arrêté de travailler pour élever un enfant, la durée de 5 ans est réduite d’un an par enfant, dans la limite de 3 ans.
 
-**Ressources** : on regarde la moyenne des 12 derniers mois, avec un plafond différent pour une personne seule et pour un couple. Si vos ressources sont basses, l’ASS est complète. Entre deux seuils, elle est égale à l’écart entre le plafond et vos ressources. Au-delà du plafond, il n’y a pas d’allocation. Les prestations familiales, l’allocation de logement et la majoration de l’ASS ne sont pas comptées.
+**Ressources** : c'est la moyenne des 12 derniers mois qui compte, avec un plafond différent pour une personne seule et pour un couple. Si vos ressources sont basses, l’ASS est complète. Entre deux seuils, elle est égale à l’écart entre le plafond et vos ressources. Au-delà du plafond, il n’y a pas d’allocation. Les prestations familiales, l’allocation de logement et la majoration de l’ASS ne sont pas comptées.
 
 **Âge** : pas d’âge minimum. Si vous avez assez de trimestres pour une retraite à taux plein, vous ne pouvez plus toucher l’ASS après l’âge légal de départ.
 

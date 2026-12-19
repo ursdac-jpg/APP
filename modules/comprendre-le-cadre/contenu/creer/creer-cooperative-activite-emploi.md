@@ -12,9 +12,9 @@ lexique:
   - terme: "coopérative d'activité et d'emploi"
     definition: "Structure qui héberge des entrepreneurs : ils développent leur activité sous le numéro de la coopérative, avec un contrat de travail et un accompagnement."
   - terme: "contrat d'appui au projet d'entreprise"
-    definition: "Phase de test dans une coopérative, jusqu'à 36 mois, sans créer d'entreprise. On facture ses clients avec le numéro de la coopérative et on garde, sous conditions, son inscription à France Travail et ses allocations."
+    definition: "Phase de test dans une coopérative, jusqu'à 36 mois, sans créer d'entreprise. La facturation des clients se fait avec le numéro de la coopérative, et l'inscription à France Travail et les allocations sont gardées sous conditions."
   - terme: "contrat d'entrepreneur salarié associé"
-    definition: "CDI signé avec la coopérative une fois l'activité lancée. On tire un salaire de son chiffre d'affaires et on a tous les droits d'un salarié."
+    definition: "CDI signé avec la coopérative une fois l'activité lancée. La personne tire un salaire de son chiffre d'affaires et a tous les droits d'un salarié."
 voir_aussi_lexique:
   - cae
   - cape

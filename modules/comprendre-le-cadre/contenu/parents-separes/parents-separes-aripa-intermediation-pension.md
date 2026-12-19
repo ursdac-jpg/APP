@@ -63,4 +63,4 @@ L’**Aripa**, la **Caf** ou la **MSA**.
 
 [La pension alimentaire non versée : l’allocation de soutien familial](fiche:parents-separes/garde-pension-impayee-asf)
 
-[Quand on élève seul son enfant](fiche:garde/garde-elever-seul-son-enfant)
+[Élever seul son enfant](fiche:garde/garde-elever-seul-son-enfant)

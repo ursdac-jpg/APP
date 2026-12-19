@@ -52,7 +52,7 @@ C'est un rendez-vous gratuit et obligatoire pour les personnes qui demandent un 
 
 1. Vous recevez une **convocation**. Elle est obligatoire : si vous ne pouvez pas venir, vous devez justifier votre absence.
 2. La visite a lieu à l'Ofii, ou dans un établissement hospitalier, un centre de soins ou un cabinet médical. Elle est faite par du personnel médical et paramédical. Si vous ne parlez pas français, un interprète peut vous aider.
-3. On vous remet le certificat médical, à présenter à la préfecture.
+3. Le certificat médical vous est remis, à présenter à la préfecture.
 4. Dans certains cas, le médecin demande des examens en plus. Vous êtes alors convoqué une deuxième fois pour lui montrer les résultats.
 
 Le secret médical est absolu : si vous êtes majeur, vos informations médicales ne sont transmises qu'à vous.

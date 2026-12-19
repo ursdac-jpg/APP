@@ -446,7 +446,8 @@ function _pdfTexteDiplome(f) {
   var nettoie = function (t) { return String(t || '').replace(/\s*\(\s*niveau\s*\)\s*/gi, ' ').replace(/\s{2,}/g, ' ').trim(); };
   var niveau = nettoie(f && f.niveau), intitule = nettoie(f && f.intitule);
   var norm = function (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, ' ').trim(); };
-  if (niveau && intitule && norm(niveau) === norm(intitule)) { niveau = ''; }
+  // Même chose quand l'intitulé commence déjà par le niveau (« CAP - CAP cuisine », lu tel quel dans le CV d'origine).
+  if (niveau && intitule && (norm(intitule) + ' ').indexOf(norm(niveau) + ' ') === 0) { niveau = ''; }
   return [niveau, intitule].filter(Boolean).join(' - ');
 }
 function _pdfFormationDetails(f, aff) {
@@ -554,7 +555,7 @@ function _pdfBlocCompetences(competences, iconesActives, styleCompetences, titre
 function _pdfBlocLangues(langues, iconesActives) {
   if (!langues || !langues.length) { return ''; }
   var items = langues.map(function (l) {
-    return '<div class="item">' + _pdfEscaperHtml(l.langue) + (l.niveau ? ' - niveau ' + _pdfEscaperHtml(l.niveau) : '') + '</div>';
+    return '<div class="item">' + _pdfEscaperHtml(l.langue) + (l.niveau ? ' - niveau ' + _pdfEscaperHtml(String(l.niveau).replace(/^[A-ZÉ](?=[a-zé])/, function (c) { return c.toLowerCase(); })) : '') + '</div>';
   }).join('');
   return '<div class="rubrique">' + _pdfTitreH2('langues', 'Langues', iconesActives) + items + '</div>';
 }

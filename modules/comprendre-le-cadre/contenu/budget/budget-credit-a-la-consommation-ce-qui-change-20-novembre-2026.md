@@ -10,7 +10,7 @@ frein: false
 verifie_le: 2026-11-27
 lexique:
   - terme: "fiche d'informations précontractuelles européennes normalisées"
-    definition: "Document que le prêteur doit vous remettre avant de signer : il résume les éléments essentiels du contrat (montant, durée, taux, coût total) pour comparer plusieurs offres. On l'appelle aussi FIPEN."
+    definition: "Document que le prêteur doit vous remettre avant de signer : il résume les éléments essentiels du contrat (montant, durée, taux, coût total) pour comparer plusieurs offres. Il s'appelle aussi FIPEN."
 voir_aussi_lexique:
   - credit-conso-nouvelles-regles-2026
 sources:

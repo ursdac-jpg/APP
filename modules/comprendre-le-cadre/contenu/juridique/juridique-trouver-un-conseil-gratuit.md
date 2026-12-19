@@ -29,7 +29,7 @@ maj_resume: "2026-12-15 : la fiche sur le conseil juridique gratuit est refaite 
 collecte: juridique.collecte.md
 ---
 
-Les **points-justice** sont des lieux gratuits et confidentiels : on y explique vos droits, on vous aide à comprendre un courrier ou à remplir un dossier, et on vous oriente.
+Les **points-justice** sont des lieux gratuits et confidentiels : vos droits vous y sont expliqués, une aide est possible pour comprendre un courrier ou remplir un dossier, et vous êtes orienté.
 
 ## En bref
 
@@ -47,7 +47,7 @@ Les **points-justice** sont des lieux gratuits et confidentiels : on y explique 
 ## Comment ça se passe
 
 1. Pour trouver la permanence la plus proche, demandez à la **mairie** ou au **point-justice**, ou regardez sur **justice.fr**.
-2. Présentez votre question : on vous oriente vers le bon interlocuteur.
+2. Présentez votre question : vous êtes orienté vers le bon interlocuteur.
 
 ## Où s'adresser
 

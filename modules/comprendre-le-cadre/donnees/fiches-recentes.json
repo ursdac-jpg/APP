@@ -184,7 +184,7 @@
  {
   "id": "accompagnement-o2r-remobilisation",
   "rayon": "accompagnement",
-  "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour ceux qu’on ne voit plus",
+  "titre": "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour les personnes restées à l’écart",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -471,7 +471,7 @@
  {
   "id": "former-financer-sa-formation-demandeur-emploi",
   "rayon": "former",
-  "titre": "Financer une formation quand on cherche un emploi",
+  "titre": "Financer une formation pendant la recherche d’emploi",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -506,7 +506,7 @@
  {
   "id": "former-validation-des-acquis-vae",
   "rayon": "former",
-  "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce qu’on sait déjà faire",
+  "titre": "La validation des acquis de l’expérience (VAE) : faire reconnaître ce que vous savez déjà faire",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -590,7 +590,7 @@
  {
   "id": "garde-elever-seul-son-enfant",
   "rayon": "garde",
-  "titre": "Quand on élève seul son ou ses enfants : priorités d’accès et aides",
+  "titre": "Élever seul son ou ses enfants : priorités d’accès et aides",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -611,7 +611,7 @@
  {
   "id": "handicap-agefiph",
   "rayon": "handicap",
-  "titre": "L’AGEFIPH : les aides pour l’emploi quand on a une reconnaissance de travailleur handicapé",
+  "titre": "L’AGEFIPH : les aides pour l’emploi avec une reconnaissance de travailleur handicapé",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -744,7 +744,7 @@
  {
   "id": "jeunes-aides-financieres",
   "rayon": "jeunes",
-  "titre": "Les aides financières quand on est jeune",
+  "titre": "Les aides financières pour les jeunes",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -772,7 +772,7 @@
  {
   "id": "juridique-aide-cidff-droits-des-femmes-et-des-familles",
   "rayon": "juridique",
-  "titre": "Le CIDFF : s’informer sur ses droits quand on est une femme (Dordogne et Haute-Vienne)",
+  "titre": "Le CIDFF : pour les femmes, s’informer sur ses droits (Dordogne et Haute-Vienne)",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
  },
@@ -870,7 +870,7 @@
  {
   "id": "logement-expulsion",
   "rayon": "logement",
-  "titre": "Menacé d’expulsion : les étapes de la procédure, ce qu’on peut faire",
+  "titre": "Menacé d’expulsion : les étapes de la procédure et ce que vous pouvez faire",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -1206,7 +1206,7 @@
  {
   "id": "budget-aide-trop-percu",
   "rayon": "budget",
-  "titre": "On vous réclame une somme versée en trop",
+  "titre": "Une somme versée en trop vous est réclamée",
   "date": "2026-12-14",
   "ajoutee": "2026-12-14"
  },
@@ -1283,7 +1283,7 @@
  {
   "id": "logement-aide-domiciliation",
   "rayon": "logement",
-  "titre": "Avoir une adresse quand on n’a pas de domicile stable",
+  "titre": "Avoir une adresse sans domicile stable",
   "date": "2026-12-14",
   "ajoutee": "2026-12-14"
  },
@@ -1556,7 +1556,7 @@
  {
   "id": "handicap-inaptitude-medecine-du-travail",
   "rayon": "handicap",
-  "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus",
+  "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible",
   "date": "2026-11-27",
   "ajoutee": ""
  },
@@ -1731,7 +1731,7 @@
  {
   "id": "accompagnement-rsa",
   "rayon": "accompagnement",
-  "titre": "Quand on touche le RSA : l'orientation et l'accompagnement",
+  "titre": "Le RSA : l'orientation et l'accompagnement",
   "date": "2026-11-04",
   "ajoutee": ""
  },

@@ -58,7 +58,7 @@ L’allocation aux adultes handicapés, l’AAH, est un revenu minimum versé pa
 
 1. Si vous reprenez un emploi, une partie de votre salaire n’est pas comptée grâce à un abattement. Votre AAH baisse moins vite que votre salaire n’augmente : reprendre un travail reste avantageux.
 2. Si vous travaillez en ESAT, vous déclarez vos revenus à la CAF tous les trois mois, dans votre espace sur caf.fr ou dans l’application, au lieu d’une fois par an. Le passage se fait petit à petit, en octobre, novembre ou décembre 2026 : la CAF vous prévient par courrier ou par courriel du mois où commencer, puis quand la déclaration est ouverte.
-3. Le formulaire n’est pas prérempli : vous complétez vous-même les montants, en net imposable (les revenus sur lesquels on paye un impôt). La CAF vous prévient de l’ouverture de chaque déclaration par courriel ou par SMS. Un tutoriel « facile à lire et à comprendre » et une vidéo pas à pas existent sur caf.fr.
+3. Le formulaire n’est pas prérempli : vous complétez vous-même les montants, en net imposable (les revenus soumis à l’impôt). La CAF vous prévient de l’ouverture de chaque déclaration par courriel ou par SMS. Un tutoriel « facile à lire et à comprendre » et une vidéo pas à pas existent sur caf.fr.
 4. Si vous touchez aussi la prime d’activité, il y a deux déclarations différentes. Celle de la prime d’activité est préremplie, en net social, et ses mois à déclarer ne sont pas les mêmes que ceux de l’AAH : vous pouvez donc avoir à les faire sur deux mois différents. Lisez bien les mois indiqués dans chaque déclaration.
 
 ## Où s’adresser

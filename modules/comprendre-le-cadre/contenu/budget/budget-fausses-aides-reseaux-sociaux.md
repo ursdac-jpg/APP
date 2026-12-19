@@ -30,7 +30,7 @@ Chaque mois, ou presque, des publications sur les réseaux sociaux annoncent une
 
 D'où vient ce montant ? Il est réel, mais ce n'est pas une aide en plus. C'est le montant forfaitaire majoré de la prime d'activité pour un parent isolé avec deux enfants, en vigueur depuis le 1er avril 2026. Quant au 5 novembre, c'est simplement le jour où la Caf verse toutes ses prestations. Ce montant sert de base au calcul de la prime : peu de personnes le touchent en entier, parce que la prime dépend des ressources du foyer.
 
-Ces fausses annonces s'appuient souvent sur de vrais montants pris dans les barèmes de la Caf (allocation aux adultes handicapés, aides au logement, prime d'activité). Cela les rend crédibles. Elles invitent à cliquer sur un lien qui mène vers des sites remplis de publicités. Elles peuvent aussi servir à récupérer des informations bancaires : c'est ce qu'on appelle l'hameçonnage.
+Ces fausses annonces s'appuient souvent sur de vrais montants pris dans les barèmes de la Caf (allocation aux adultes handicapés, aides au logement, prime d'activité). Cela les rend crédibles. Elles invitent à cliquer sur un lien qui mène vers des sites remplis de publicités. Elles peuvent aussi servir à récupérer des informations bancaires : c'est ce qui s'appelle l'hameçonnage.
 
 Quelques réflexes simples. Une aide qui existe vraiment s'annonce sur les sites officiels, comme caf.fr ou service-public.gouv.fr : cherchez-la là-bas, pas à partir d'une publication. Ne cliquez pas sur le lien d'un message ou d'une publication qui promet une aide, et ne donnez jamais vos coordonnées bancaires ou vos identifiants à partir d'un message reçu.
 

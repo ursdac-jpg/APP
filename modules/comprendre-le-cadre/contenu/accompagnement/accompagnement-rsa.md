@@ -1,7 +1,7 @@
 ---
 id: accompagnement-rsa
 rayon: accompagnement
-titre: "Quand on touche le RSA : l'orientation et l'accompagnement"
+titre: "Le RSA : l'orientation et l'accompagnement"
 pour_qui: "Utile si vous percevez le RSA et que vous voulez comprendre ce qui est attendu de vous et qui vous suit."
 tags: [RSA, accompagnement, orientation, référent unique, contrat d'engagement, France Travail, département]
 territoire: national
@@ -25,7 +25,7 @@ ce_qui_change_souvent:
 revisions:
   - "2026-11-04 : la page Service Public parle d'une diminution du nombre d'heures (handicap, invalidité, parent isolé d'un enfant de moins de 12 ans), pas de dispenses ; l'âge et la condition « sans solution de garde » ne figurent pas sur la page"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-accompagnement-renove-rsa (27/03/2025, lue au navigateur), travail-emploi-loi-plein-emploi (05/02/2025, lue au navigateur))"
-phrase_generale: "Quand on touche le RSA, on est inscrit à France Travail et on signe un contrat d'engagement, puis on est orienté vers un accompagnement. Les règles, les durées et les obligations évoluent régulièrement : avant toute démarche, confirmez-les auprès de la personne qui vous suit ou sur les sources officielles indiquées plus bas."
+phrase_generale: "Toucher le RSA, c'est être inscrit à France Travail et signer un contrat d'engagement, puis être orienté vers un accompagnement. Les règles, les durées et les obligations évoluent régulièrement : avant toute démarche, confirmez-les auprès de la personne qui vous suit ou sur les sources officielles indiquées plus bas."
 collecte: accompagnement.collecte.md
 ---
 

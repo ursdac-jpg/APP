@@ -49,7 +49,7 @@ Ces services sont en général **déclenchés par un conseiller** (par exemple u
 - **Garages solidaires** : le plus souvent sous forme associative, ils proposent l’entretien et la réparation de véhicules (voitures et deux-roues motorisés) à tarif solidaire.
 - **Location solidaire** : des services mettent à disposition des voitures ou des deux-roues motorisés (scooters, mobylettes), temporairement, de quelques heures à quelques mois. Chez Wimoov, par exemple, la location d’une voiture demande le permis B, la signature d’un contrat de mise à disposition et des points de suivi réguliers.
 - **Haute-Vienne** : la plateforme mobilité de la Fédération Châtaigne loue des scooters ou des voitures à des personnes en insertion professionnelle ou en recherche d’emploi, sur prescription de France Travail, de Cap emploi, de la Mission locale rurale ou d’un assistant social.
-- **Dordogne** : la plateforme mobilité MUST, à Coulounieix-Chamiers, propose gratuitement des informations et aides à la mobilité, un diagnostic complet et un parcours, avec des ateliers (savoirs de base du code de la route, préparation du permis AM). On y est adressé par un prescripteur partenaire.
+- **Dordogne** : la plateforme mobilité MUST, à Coulounieix-Chamiers, propose gratuitement des informations et aides à la mobilité, un diagnostic complet et un parcours, avec des ateliers (savoirs de base du code de la route, préparation du permis AM). L'adresse se fait par un prescripteur partenaire.
 
 > La fiche de la plateforme MUST a été publiée en 2022 : vérifiez qu’elle est toujours ouverte avant de vous déplacer.
 

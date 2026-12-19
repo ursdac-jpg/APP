@@ -54,7 +54,7 @@ Ces logements se situent **entre l’hébergement d’urgence et un logement ord
 
 - **Foyer de jeunes travailleurs** (Habitat Jeunes) : jeunes actifs de **16 à 25 ans**, parfois jusqu’à 30 ans. Logement meublé à petit prix, avec une équipe qui aide à devenir autonome. Il peut ouvrir droit à l’aide au logement (APL ou ALS) s’il est conventionné. Le séjour dure souvent de quelques mois à deux ans.
 - **Résidence sociale** : espaces privatifs et collectifs, pour les personnes ou familles qui ne peuvent pas accéder à un logement ordinaire en raison de difficultés économiques ou sociales. L’occupation est temporaire.
-- **Pension de famille** : pour des personnes à faible niveau de ressources, en situation d’isolement ou d’exclusion sociale. On peut y rester sans limite de durée. Le loyer dépend de la surface du logement.
+- **Pension de famille** : pour des personnes à faible niveau de ressources, en situation d’isolement ou d’exclusion sociale. Il est possible d’y rester sans limite de durée. Le loyer dépend de la surface du logement.
 - **Intermédiation locative** : pour les ménages en grande précarité, ou qui ont du mal à obtenir un logement ordinaire avec un bail classique. Un organisme agréé sous-loue le logement, avec une convention d’occupation de **18 mois** au plus.
 
 > **Résidence sociale** : le contrat est conclu pour un mois et se renouvelle automatiquement tant que vous le souhaitez. Le préavis est d’un mois, ramené à huit jours, sur justificatif, en cas d’emploi trouvé, de mutation, de perte d’emploi ou d’offre de logement.

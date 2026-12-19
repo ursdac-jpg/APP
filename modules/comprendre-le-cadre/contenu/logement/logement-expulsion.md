@@ -1,7 +1,7 @@
 ---
 id: logement-expulsion
 rayon: logement
-titre: "Menacé d’expulsion : les étapes de la procédure, ce qu’on peut faire"
+titre: "Menacé d’expulsion : les étapes de la procédure et ce que vous pouvez faire"
 pour_qui: "Utile si vous avez du retard de loyer et que votre propriétaire parle d’expulsion, ou si vous avez reçu un document du tribunal."
 tags: [expulsion, loyers impayés, commandement de payer, trêve hivernale, juge, délais, CCAPEX, dette de loyer, SOS loyers impayés]
 territoire: national

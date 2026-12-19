@@ -26,7 +26,7 @@ ministère du Travail, ministère de l'Éducation nationale, Agence du service c
 | `jeunes-service-civique` | Le service civique : s'engager sur une mission d'intérêt général |
 | `jeunes-obligation-de-formation-16-18` | L'obligation de formation des 16-18 ans : un droit à être accompagné |
 | `jeunes-prepa-apprentissage-ecoles-de-production` | La prépa-apprentissage et les écoles de production |
-| `jeunes-aides-financieres` | Les aides financières quand on est jeune |
+| `jeunes-aides-financieres` | Les aides financières pour les jeunes |
 | `jeunes-contrat-apprentissage` | Le contrat d'apprentissage : apprendre un métier en étant payé (ajoutée le 2026-09-06) |
 | `jeunes-apprentissage-sans-employeur` | Inscrit en apprentissage mais sans employeur : qui peut vous aider (ajoutée le 2026-11-03) |
 | `jeunes-pvt-australie-ce-qui-change` | Partir en Australie avec un Programme Vacances-Travail : ce qui change pour la 2e et la 3e année |

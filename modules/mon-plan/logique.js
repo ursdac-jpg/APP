@@ -49,6 +49,8 @@ var MPL_MAX_PHRASE = 200;
 // Une partie du papier « Ce qui revient » arrive entière : « Ce qui revient » dépasse souvent 900 signes. La borne ne protège que d'un fichier anormal.
 var MPL_MAX_LIGNE_PAPIER = 8000;
 var MPL_MAX_PARLER = 4;
+var MPL_FREINS_PERSONNELS = ['alimentaire', 'hebergement', 'sante', 'handicap', 'violences', 'addiction'];
+var MPL_PARLER_DIFFICULTE = 'J’aimerais parler d’une difficulté personnelle qui pèse sur mes démarches.';
 var MPL_TEMPS = [
   { id: 'peu', lib: 'Un peu de temps', n: 1 },
   { id: 'moment', lib: 'Un moment par semaine', n: 2 },
@@ -60,7 +62,7 @@ var MPL_SOURCES = ['pas', 'papier', 'metiers'];
 // Le point de la semaine (consigne 619) : trois questions ouvertes, fixes, pour la personne elle-même.
 var MPL_POINT_SEMAINE = [
   'Qu’est-ce qui a avancé cette semaine, même un peu ?',
-  'Qu’est-ce qui m’a freiné ?',
+  'Qu’est-ce qui a freiné mes démarches ?',
   'Qu’est-ce que je garde pour la semaine prochaine ?'
 ];
 var MPL_PRUDENCE_ECRAN = 'Ce plan reprend ce que vous avez écrit. Ce n’est ni un profil, ni un diagnostic, ni une obligation : vous pouvez le changer ou le refaire quand vous voulez.';
@@ -263,6 +265,12 @@ function mplPoserPlan(etat, parties, sources, dateIso) {
   (parties.parler || []).forEach(function (t) {
     if (parler.length < MPL_MAX_PARLER && !parler.some(function (p) { return _mplCle(p.texte) === _mplCle(t); })) { parler.push({ texte: t, origine: '' }); }
   });
+  // La demande prévoit ce sujet quand la personne a écrit une difficulté personnelle ; l'assistant l'oublie parfois (consigne 1001) : l'application le garantit.
+  var difficulte = (parties.obstacles || []).some(function (o) { return MPL_FREINS_PERSONNELS.indexOf(o.frein) !== -1; });
+  if (difficulte && !parler.some(function (p) { return /difficult[ée] personnelle/i.test(p.texte); })) {
+    if (parler.length >= MPL_MAX_PARLER) { parler.pop(); }
+    parler.push({ texte: MPL_PARLER_DIFFICULTE, origine: '' });
+  }
   // Plan refait (consigne 728) : ce que la personne avait coché reste coché quand la même action revient.
   var ancien = mplPlan(etat), dejaFaites = {};
   if (ancien) { ancien.semaines.forEach(function (s, i) { s.actions.forEach(function (a, j) { if (mplEstFait(etat, i, j)) { dejaFaites[_mplCle(a.texte)] = true; } }); }); }
@@ -311,11 +319,13 @@ function mplJoindre(etat, oui) { var p = mplPlan(etat); if (!p) { return false; 
 function mplEffacerPlan(etat) { if (!etat) { return false; } var avait = !!etat.plan; etat.plan = null; return avait; }
 // Le titre et le niveau d'un frein connu (null sinon).
 function mplFrein(code) { var R = _mplFreins(); return code && R[code] ? R[code] : null; }
-// Les freins « vitaux » reconnus dans le plan : ils s'affichent AVANT le plan (même règle que « Regard extérieur »).
+// Les freins « vitaux » reconnus dans le plan : ils s'affichent AVANT le plan (même règle que « Regard extérieur »), sauf « La santé » : une simple peur d'avoir
+// mal au dos y est classée, elle reste sous sa phrase comme les autres difficultés (consigne 998, 19/12/2026).
+var MPL_JAMAIS_AVANT = ['sante'];
 function mplFreinsAvant(plan) {
   if (!plan) { return []; }
   var vus = [];
-  plan.obstacles.forEach(function (o) { var f = mplFrein(o.frein); if (f && f.niveau === 'vital' && vus.indexOf(o.frein) === -1) { vus.push(o.frein); } });
+  plan.obstacles.forEach(function (o) { var f = mplFrein(o.frein); if (f && f.niveau === 'vital' && MPL_JAMAIS_AVANT.indexOf(o.frein) === -1 && vus.indexOf(o.frein) === -1) { vus.push(o.frein); } });
   return vus;
 }
 

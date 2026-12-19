@@ -901,7 +901,10 @@ function niveauFormationAffiche(niveau, texte, typeCredential) {
 // trouves par grep, tous corriges dans le meme commit.
 function libelleFormation(f) {
   f = f || {};
-  return [f.niveau, f.intitule].filter(function (v) { return (v || '').trim().length > 0; }).join(' - ');
+  var n = String(f.niveau || '').trim().toLowerCase(), i = String(f.intitule || '').trim().toLowerCase();
+  // « CAP - CAP cuisine » : l'intitulé qui commence par le niveau suffit.
+  var niveau = (n && (i === n || i.indexOf(n + ' ') === 0)) ? '' : f.niveau;
+  return [niveau, f.intitule].filter(function (v) { return (v || '').trim().length > 0; }).join(' - ');
 }
 
 // famille/amis herite des memes competences que le travail en equipe
@@ -917,30 +920,30 @@ var mappingCompetences = {
   // CATALOGUE_PERSONNES_MATERIELS_LIEUX, CATALOGUE_ENVIRONNEMENTS_TRAVAIL
   // et CATALOGUE_VALEURS_PROFESSIONNELLES, avec les MEMES valeurs (aucun
   // doublon fonctionnel, juste une contribution partagee).
-  'exterieur': ['Adaptabilite', 'Endurance', 'Securite'],
+  'exterieur': ['Adaptabilité', 'Endurance', 'Sécurité'],
   'organiser': ['Planification', 'Gestion de projet', 'Coordination'],
-  'reparer': ['Diagnostic', 'Reparation', 'Maintenance'],
-  'conseiller': ['Conseil', 'Communication', 'Pedagogie'],
-  'vendre': ['Negociation', 'Persuasion', 'Relation client'],
-  'transporter': ['Logistique', 'Conduite', 'Respect des delais'],
-  'nettoyer': ['Hygiene', 'Entretien', 'Rigueur'],
-  'former': ['Formation', 'Pedagogie', 'Transmission'],
-  'soigner': ['Soins', 'Precision', 'Empathie'],
-  'cuisiner': ['Cuisine', 'Creativite', 'Respect des normes'],
-  'construire': ['Batiment', 'Lecture de plans', 'Travail manuel'],
-  'analyser': ['Analyse de donnees', 'Raisonnement logique', 'Redaction'],
-  'creer': ['Creativite', 'Innovation', 'Expression artistique'],
+  'reparer': ['Diagnostic', 'Réparation', 'Maintenance'],
+  'conseiller': ['Conseil', 'Communication', 'Pédagogie'],
+  'vendre': ['Négociation', 'Persuasion', 'Relation client'],
+  'transporter': ['Logistique', 'Conduite', 'Respect des délais'],
+  'nettoyer': ['Hygiène', 'Entretien', 'Rigueur'],
+  'former': ['Formation', 'Pédagogie', 'Transmission'],
+  'soigner': ['Soins', 'Précision', 'Empathie'],
+  'cuisiner': ['Cuisine', 'Créativité', 'Respect des normes'],
+  'construire': ['Bâtiment', 'Lecture de plans', 'Travail manuel'],
+  'analyser': ['Analyse de données', 'Raisonnement logique', 'Rédaction'],
+  'creer': ['Créativité', 'Innovation', 'Expression artistique'],
   // TACHE 24C : 'stabilite', 'contact_humain', 'evolution', 'autonomie',
   // 'responsabilites' et 'proximite' ont ete retirees ci-dessous : le nouveau
   // referentiel CATALOGUE_VALEURS_PROFESSIONNELLES fournit exactement les
   // memes savoir-etre pour ces valeurs (verifie terme a terme, aucune perte).
   // 'salaire', 'horaires_fixes' et 'teletravail' sont en revanche CONSERVEES :
-  // elles contenaient chacune un savoir-faire ('Gestion financiere',
+  // elles contenaient chacune un savoir-faire ('Gestion financière',
   // 'Planification', 'Bureautique') que le nouveau referentiel ne reprend pas
   // (il ne decrit que des savoir-etre pour les valeurs professionnelles,
   // par choix de structure de la TACHE 24B) — les retirer aurait fait perdre
   // cette information.
-  'salaire': ['Rigueur', 'Gestion financiere'],
+  'salaire': ['Rigueur', 'Gestion financière'],
   'horaires_fixes': ['Organisation', 'Planification'],
   'teletravail': ['Autonomie', 'Organisation', 'Bureautique']
 };
@@ -1287,8 +1290,8 @@ function rendreResultatsRechercheERIP(texte) {
     if (qSect.length >= 3) {
       var secteursTrouves = SECTEURS_APP.filter(function (s) {
         var ln = normaliserTexte(s.libelle);
-        if (ln.indexOf(qSect) !== -1 || qSect.indexOf(ln) !== -1) { return true; }
-        if (normaliserTexte(s.cle.split('-').join(' ')).indexOf(qSect) !== -1) { return true; }
+        if (contientRechercheERIP(ln, qSect) || qSect.indexOf(ln) !== -1) { return true; }
+        if (contientRechercheERIP(normaliserTexte(s.cle.split('-').join(' ')), qSect)) { return true; }
         return ln.split(/[ ,]+/).some(function (mot) { return mot.length >= 4 && mot.indexOf(qSect) === 0; });
       });
       if (secteursTrouves.length) {
@@ -3556,19 +3559,7 @@ function deduireCompetences(seulementChoix) {
   // Consigne 261 (12/11/2026) : l'ancien bloc « valeurs professionnelles » (savoir-etre deduits de ce que la personne souhaite) est retire : une preference n'est pas une qualite du CV.
   if (seulementChoix) { return ordre; }
   if (dossier.competencesCV) { dossier.competencesCV.forEach(ajouter); }
-  // TACHE (retour utilisateur : "quel est le lien entre le BTP et ces
-  // compétences ?") : bug réel et confirmé, trouvé en traçant le JSON réel
-  // -- ce filet de secours (compétences génériques si rien n'a été déduit
-  // du parcours catalogue "Mon Projet") se déclenchait systématiquement
-  // pour un dossier alimenté par le module Découverte, puisque celui-ci
-  // écrit dans dossier.competences.savoirFaire/savoirEtre, un champ que
-  // deduireCompetences() ne regardait jamais. Résultat : "Motivation,
-  // Apprentissage" s'affichait à la place des vraies compétences BTP,
-  // pourtant bien enregistrées à côté. Le filet ne se déclenche
-  // désormais que si le module Découverte n'a lui non plus rien fourni.
-  var decouverteAFourniQuelqueChose = !!(dossier.competences &&
-    ((dossier.competences.savoirFaire || []).length || (dossier.competences.savoirEtre || []).length));
-  if (ordre.length === 0 && !decouverteAFourniQuelqueChose) { ['Motivation', 'Apprentissage'].forEach(ajouter); }
+  // Aucun remplacement quand rien n'est indiqué (les anciens « Motivation, Apprentissage ») : une qualité n'apparaît que si elle vient de la personne (décision Denis 19/12/2026).
   return ordre;
 }
 
@@ -3649,7 +3640,8 @@ function competencesFrequentesDuSecteur(secteur, max) {
   return { savoirFaire: top('savoirFaire'), savoirEtre: top('savoirEtre'), savoirs: top('savoirs') };
 }
 
-function obtenirSavoirs() {
+// Les savoirs que la personne a donnés ou montrés (CV déposé, gestes, personnes et lieux cochés), sans ceux de la fiche d'un métier.
+function savoirsDeLaPersonne() {
   var set = {};
   var ordre = [];
   function ajouter(s) { if (!set[s]) { set[s] = true; ordre.push(s); } }
@@ -3669,6 +3661,13 @@ function obtenirSavoirs() {
     var refEnv = trouverItemParId(CATALOGUE_ENVIRONNEMENTS_TRAVAIL, idEnv);
     if (refEnv) { (refEnv.savoirs || []).forEach(ajouter); }
   });
+  return ordre;
+}
+function obtenirSavoirs() {
+  var ordre = savoirsDeLaPersonne();
+  var set = {};
+  ordre.forEach(function (s) { set[s] = true; });
+  function ajouter(s) { if (!set[s]) { set[s] = true; ordre.push(s); } }
   // DEFAUT B (2026-09-29, decision Denis : « oui, traite le defaut B », constate au test n°2 sur ChatGPT) : les savoirs des deux
   // metiers de la base qui ressemblent le plus au profil etaient ajoutes au CV meme quand la personne vise un metier precis
   // (danse + cuisine -> « Photographe » -> « Techniques photographiques » sur le CV d'une future aide-soignante). Des qu'un metier
@@ -4921,7 +4920,8 @@ function barreNavigation(precedent, suivant, labelSuivant, options) {
         ? "document.getElementById('" + options.blocCibleId + "')"
         : "this.closest('.barre-navigation')";
       html += '<button class="btn btn-primary btn-lg" id="' + (options.idSuivant || 'btnSuivantNavigation') + '"' + (options.blocCibleId ? ' data-cible="' + options.blocCibleId + '"' : '') + ' onclick="' + jsOnclickSuivant + '" disabled title="' +
-        (options.suivantDesactiveMessage || 'Selectionnez au moins un element pour continuer.') + '" ' +
+        // Le message peut contenir des balises (<span class="nom-large">) : dans un attribut, texte brut et échappé, sinon le guillemet casse l'attribut et le code s'affiche à l'écran.
+        echapperAttribut(String(options.suivantDesactiveMessage || 'Sélectionnez au moins un élément pour continuer.').replace(/<[^>]*>/g, '')) + '" ' +
         'onmouseenter="var c=' + cibleClignote + '; if(c){c.classList.add(\'bloc-erip-clignote-leger\');}" ' +
         'onmouseleave="var c=' + cibleClignote + '; if(c){c.classList.remove(\'bloc-erip-clignote-leger\');}">' +
         (labelSuivant || 'Continuer &#8594;') + '</button>' +
@@ -9391,7 +9391,7 @@ function raisonsBlocageVosInformations() {
   var raisons = [];
   // Consigne 261 (Denis, 12/11/2026) : seule l'identité est obligatoire. Les langues et le permis (Mobilité) ne bloquent JAMAIS : personne n'est obligé d'avoir une langue étrangère ou un permis.
   var identiteManquante = !reprise && !dossier.identiteEnregistree;
-  if (identiteManquante) { raisons.push('remplir l’identité de la partie « Vous »'); }
+  if (identiteManquante) { raisons.push('remplir l’identité de la partie « Vous », puis cliquer sur « Enregistrer mon identité »'); }
   // Consigne 400 (16/11/2026) : pour un stage (dont les stages de découverte des adolescents), une alternance, une immersion ou une formation, personne n'est tenu d'avoir une expérience : rien ne bloque.
   var objectifSansExperienceRequise = ['stage', 'alternance', 'pmsmp', 'formation'].indexOf(dossier.objectif) !== -1;
   if (!objectifSansExperienceRequise && !(dossier.experiences || []).length && !(dossier.experiencesPerso || []).length) {
@@ -12699,7 +12699,9 @@ function pageRevelation(conserverTirage) {
     // N'apporte rien, source de confusion. Le mecanisme reperesBoutonAncre()
     // reste utilise ailleurs sur cette meme page (une carte metier
     // precise, CONFIG_BLOC_METIERS) -- jamais touche ici.
-    '<p class="revelation-et-apres">' + (_creerCvSansAssistant() ? 'À l’étape suivante, vous voyez votre CV et vous le mettez en page : les textes sont les vôtres.' : 'À l\'étape suivante, l\'assistant en ligne rédige votre CV à partir de tout ceci.') + '</p>' +
+    '<p class="revelation-et-apres">' + (_creerCvSansAssistant() ? 'À l’étape suivante, vous voyez votre CV et vous le mettez en page : les textes sont les vôtres.'
+      // Version rapide (2026-12-19) : c'est la lettre ou la fiche que l'assistant prépare, pas le CV.
+      : 'À l’étape suivante, l’assistant en ligne ' + (dossier.modeCreation === 'pret' ? (dossier.pretChoixPremier === 'lettre' ? 'rédige votre lettre' : 'prépare votre fiche d’entretien') : 'rédige votre CV') + ' à partir de tout ceci.') + '</p>' +
     (_creerCvSansAssistant() ? '<div class="text-center mb-3"><button type="button" class="btn btn-outline-secondary btn-sm" id="btnCreerCvChangerAvecAssistantProfil">Changer : être aidé par l’assistant</button></div>' : '') +
     (entrepriseConcernee ? htmlBlocEntrepriseProfil() : '') +
     '</div>' +
@@ -12956,6 +12958,14 @@ function htmlQuestionPlafondLettre(prefs) {
     '</div>' + jetonsPaliers + '</div>';
 }
 // sansPlafond (facultatif) : « Un CV, plusieurs métiers » écrit plusieurs lettres à la fois et n'a pas l'écran « texte à coller » : il ne pose pas la question.
+// Lettre rapide (consigne 995, 16/12/2026) : la rubrique « Vos appuis » (composant unique, data/metiers.js), fermée au départ pour que la lettre reste rapide.
+var _appuisRapideOuverts = false;
+function htmlAppuisLettreRapide() {
+  if (typeof _coLettreHtmlAppuis !== 'function') { return ''; }
+  return '<details class="bloc-depli" id="appuisLettreRapide"' + (_appuisRapideOuverts ? ' open' : '') + '><summary><span class="preparer-titre">Ajouter des documents ou des mots à vous</span><span class="pilule-etat pe-info">à compléter</span></summary>' +
+    '<div class="bloc-depli-corps">' + _coLettreHtmlAppuis({ pourLettreRapide: true }) + '</div></details>';
+}
+
 function contenuRectangleStyleCV(docActif, masquerBoutonValider, situationObligatoire, sansPlafond) {
   var prefs = dossier.preferencesIAParType[docActif] || {};
   var questionPlafond = (docActif === 'lettre' && !sansPlafond && typeof plafondCaracteresValide === 'function');
@@ -13006,7 +13016,7 @@ function contenuRectangleStyleCV(docActif, masquerBoutonValider, situationObliga
     : '';
   return '<p class="assistant-aide">Ces choix <span class="nom-large">orientent seulement l\'assistant : ils </span>n\'apparaissent jamais sur votre CV.<span class="nom-large"> ' +
     'Les réglages ci-dessous conviennent à la plupart des situations : gardez-les tels quels, ou ajustez-les.</span></p>' +
-    boutonReprendreStyleCv + groupes + groupeSituation +
+    boutonReprendreStyleCv + groupes + groupeSituation + ((docActif === 'lettre' && !masquerBoutonValider) ? htmlAppuisLettreRapide() : '') +
     (masquerBoutonValider ? '' : '<div class="assistant-actions-fin">' +
       '<button type="button" class="assistant-btn plein sm" id="btnStyleCvOk">Continuer &#8594;</button>' +
       '</div>');
@@ -13027,6 +13037,11 @@ function resumeRectangleStyleCV(docActif) {
   return bouts.join(' · ');
 }
 function wireRectangleStyleCV(docActif, rerender) {
+  var blocAppuis = document.getElementById('appuisLettreRapide');
+  if (blocAppuis && typeof _coLettreBrancherAppuis === 'function') {
+    blocAppuis.addEventListener('toggle', function () { _appuisRapideOuverts = blocAppuis.open; });
+    _coLettreBrancherAppuis(rerender);
+  }
   var btnReprendreStyleCv = document.getElementById('btnReprendreStyleCvPourLettre');
   if (btnReprendreStyleCv) {
     btnReprendreStyleCv.addEventListener('click', function () {
@@ -13408,7 +13423,7 @@ function contenuLangues() {
 // Conservee pour compatibilite (plus appelee par pageProjet depuis l'Etape B).
 function blocLangues() {
   var liste = dossier.langues.map(function (l, i) {
-    return '<div class="cv-item"><div><strong>' + l.langue + '</strong> &middot; niveau ' + l.niveau +
+    return '<div class="cv-item"><div><strong>' + l.langue + '</strong> &middot; niveau ' + String(l.niveau || '').replace(/^[A-ZÉ](?=[a-zé])/, function (c) { return c.toLowerCase(); }) +
       '</div><span class="remove-item" data-index="' + i + '" data-type="langue">&#10005;</span></div>';
   }).join('');
   return '<div class="cv-section"><h5>&#127760; Langues</h5>' +
@@ -14903,8 +14918,13 @@ function wireChoixAssistantIA(rerender, clePromptOverride) {
           // sinon (ou module fermé, bloc pas chargé) c'est le message d'avant, sans changement.
           var messageAssistant = (type === 'cv' && !clePromptOverride && typeof mcMessageCVChemin === 'function' && mcMessageCVChemin(texteProfilEffectif(type))) ||
             promptCache(cleP, texteProfilEffectif(type));
+          // Consigne 995 : la lettre rapide part avec les appuis de la personne (rien si elle n'en donne aucun).
+          if (cleP === 'lettre' && typeof sectionAppuisLettreCourte === 'function') {
+            var appuisLettre = sectionAppuisLettreCourte(false);
+            if (appuisLettre) { messageAssistant += '\n\n' + appuisLettre; }
+          }
           // E5 (24/10/2026) : lettres de recommandation du CV (deux au plus), relues et masquees par la personne, apres le profil ; rien si « Non » ou aucune.
-          // 25/10/2026 (décision Denis) : la lettre de motivation rapide et la fiche d'entretien rapide vont vite, sans lettre de recommandation ; elle reste pour le CV et pour les deux modules approfondis (leurs propres messages).
+          // La fiche d'entretien rapide va vite, sans appui. La lettre rapide reçoit les siens depuis le 16/12/2026 (consigne 995, plus haut) ; le CV garde les siens.
           if (type === 'cv') {
             var sectionReco = sectionAppuisPourMessage();
             if (sectionReco) { messageAssistant += '\n\n' + sectionReco; }
@@ -15612,6 +15632,8 @@ function fusionnerComplementCV(texteColle, verifierSeulement) {
     return { succes: false, erreur: 'Je n’ai trouvé aucun élément du complément de CV dans ce texte. Vérifiez que vous avez collé la réponse à « complément de CV ».' };
   }
   if (verifierSeulement) { return { succes: true }; }
+  // Même règle qu'à la première réponse : l'employeur écrit avec la ville redevient celui du dossier.
+  if (typeof rattacherEmployeursIA === 'function') { rattacherEmployeursIA({ regroupementExperiences: objets.regroupementExperiences }, dossier.experiences, dossier.experiencesPerso); }
   if (!dossier.ia) { dossier.ia = {}; }
   if (!dossier.ia.cv) { dossier.ia.cv = {}; }
   var reco = dossier.ia.cv.recommandations = dossier.ia.cv.recommandations || {};
@@ -15891,7 +15913,7 @@ function wireImportIA(docActif, rerender, idEtapeApres, options) {
     return 'autre';
   }
   var controleurImport = brancherCollageUniquePage({
-    suffixe: 'ActionIA', idAncre: 'fcRacineActionIA', rerendre: rerender, evenementBloque: 'action_popup_bloque',
+    redaction: true, suffixe: 'ActionIA', idAncre: 'fcRacineActionIA', rerendre: rerender, evenementBloque: 'action_popup_bloque',
     module: reponseIAImportee(docActif) ? Object.assign({}, _moduleImportActionIA(docActif), { libelleSuite: 'Remplacer ma réponse' }) : _moduleImportActionIA(docActif),
     continuerVisible: reponseIAImportee(docActif),
     continuerAbsentSiInactif: reponseIAImportee(docActif),
@@ -15910,6 +15932,7 @@ function wireImportIA(docActif, rerender, idEtapeApres, options) {
         } };
       }
       if (!r.succes) { trackEvenement('erreur_import', { document: type, raison: raisonErreurImport(r.erreur) }); return { ok: false }; }
+      if (type === 'cv') { return { ok: true, notes: _notesFiletInventions(r.valeurs.avertissements.durees, r.valeurs.avertissements.savoirsEcartes) }; }
       return { ok: true };
     },
     onEchecAction: function () { naviguerVers('projet'); },
@@ -16200,9 +16223,29 @@ function htmlCollageUniquePage(suffixe) {
   // Le bandeau du decompte n'est plus pose ici : brancherCollageUniquePage() le dessine DANS la fenetre (apercu de ce que la personne retrouvera au retour).
   return '<div id="fcRacine' + suffixe + '"></div>';
 }
-// o : { suffixe, idAncre, rerendre, evenementBloque, passage, module: {quoi, differe, verif, libelleSuite, conseil}, echecInitial, exigerFin,
+// o : { redaction (le texte reçu est écrit au nom de la personne), suffixe, idAncre, rerendre, evenementBloque, passage, module: {quoi, differe, verif, libelleSuite, conseil}, echecInitial, exigerFin,
 //       onEtat(etat) (appele apres chaque affichage de la fenetre), continuerVisible (Continuer dans la fenetre, pas dans la barre du bas), verifier(texte) -> { ok, personnalise? }, onContinuer(texte), onChangerAssistant, onEchecAction }
 // Retourne le controleur de la fenetre (ou null tant que l'assistant n'est pas ouvert).
+// Ajoute au verdict de la réponse collée les remarques à vérifier, pour tous les modules (un seul endroit, consigne 1001) :
+// les accords au masculin partout ; les durées seulement quand le texte est écrit au nom de la personne (redaction).
+function _verifierAvecFilet(verifier, redaction) {
+  return function (texte) {
+    var verdict = typeof verifier === 'function' ? verifier(texte) : { ok: true };
+    if (!verdict || verdict.ok === false) { return verdict; }
+    var notes = (verdict.notes || []).slice();
+    var dureeDejaDite = notes.some(function (n) { return n.indexOf('Vérifiez la durée') !== -1; });
+    if (redaction && !dureeDejaDite && typeof filetDurees === 'function') { notes = notes.concat(_notesFiletInventions(filetDurees([texte], _preuvesDeLaPersonne()), [])); }
+    if (typeof filetAccordsMasculins === 'function' && typeof genreDuCandidat === 'function' && genreDuCandidat() === 'inconnu') {
+      var accords = filetAccordsMasculins(texte);
+      if (accords.length) {
+        notes.push('<strong>Vérifiez les accords :</strong> vous n’avez pas indiqué Madame ou Monsieur, et le texte est écrit au masculin (' +
+          accords.map(function (x) { return '« ' + echapperAttribut(x) + ' »'; }).join(', ') + '). Corrigez ces mots s’ils ne vous correspondent pas.');
+      }
+    }
+    return notes.length ? Object.assign({}, verdict, { notes: notes }) : verdict;
+  };
+}
+
 function brancherCollageUniquePage(o) {
   var racine = document.getElementById('fcRacine' + o.suffixe);
   if (!racine || typeof activerFenetreCollage !== 'function') { return null; }
@@ -16245,7 +16288,7 @@ function brancherCollageUniquePage(o) {
   return activerFenetreCollage({
     racine: racine, suffixe: o.suffixe, nomAssistant: transition ? transition.nomAssistant : '', passage: o.passage || '', module: o.module || {},
     etatInitial: o.echecInitial ? 'echec' : ((transition && transition.phase === 'ouvert') ? 'ouvert' : 'pret'),
-    exigerFin: !!o.exigerFin, continuerVisible: !!o.continuerVisible, continuerAbsentSiInactif: !!o.continuerAbsentSiInactif, verifier: o.verifier, echecParDefaut: o.echecParDefaut,
+    exigerFin: !!o.exigerFin, continuerVisible: !!o.continuerVisible, continuerAbsentSiInactif: !!o.continuerAbsentSiInactif, verifier: _verifierAvecFilet(o.verifier, o.redaction), echecParDefaut: o.echecParDefaut,
     // Point commun de TOUS les retours de l'assistant : si la session a change (le retour a ete lu), le rappel de sauvegarde se declenche.
     onContinuer: o.onContinuer ? function (texte) {
       var avant = _signatureSession();
@@ -18782,6 +18825,8 @@ function ouvrirFenetreModifierExperienceUnique(index, liste) {
 // passe dans le nom s'ecrit EN MAJUSCULES, le nom qui passe dans le prenom prend une majuscule initiale (modules/cv-core/identiteFormat.js). Source unique,
 // utilisee par les trois formulaires d'identite ; le clic est gere par un ecouteur commun (ecouterIdentiteFormat).
 function champsPrenomNomHTML(idPrenom, idNom, prenom, nom) {
+  // Un nom repris d'un CV déposé arrive tel que l'assistant l'a écrit (« Marteau ») : on l'affiche comme la page le demande (nom en MAJUSCULES, prénom avec une majuscule).
+  if (typeof formaterNom === 'function' && typeof formaterPrenom === 'function') { prenom = formaterPrenom(prenom); nom = formaterNom(nom); }
   return '<div class="col-5 col-md-3"><label class="form-label small fw-semibold mb-1" for="' + idPrenom + '">Prénom</label>' +
       '<input type="text" class="form-control form-control-sm champ-a-completer" id="' + idPrenom + '" value="' + echapperAttribut(prenom || '') + '"></div>' +
     '<div class="col-auto"><button type="button" class="btn btn-outline-primary btn-sm fw-bold text-nowrap" data-inverser-nom-prenom title="Le nom et le prénom sont à l’envers ? Cliquez pour les échanger" aria-label="Inverser le nom et le prénom"><span style="font-size:1.15rem;line-height:1;vertical-align:-0.1em">&#8644;</span><span class="inv-texte"> Inverser</span></button></div>' +
@@ -19573,7 +19618,9 @@ function construireContenuApercuFinalisation(docActif, opts) {
           }
           var LIBELLES_EXPLICATION = {
             cv: 'A4 Essentiel : contenu allégé sur une page A4 normale. Mini CV (A5) : vraie demi-page, rubriques essentielles uniquement. Dans les deux cas, la sélection se fait automatiquement selon le métier visé.',
-            lettre: 'Message par mail : un texte plus court, rédigé à part par l’assistant, conçu pour être copié directement dans le corps d’un email, jamais une coupure de la version « Feuille A4 ».'
+            lettre: (dossier.ia && dossier.ia.lettre && dossier.ia.lettre.lettre && dossier.ia.lettre.lettre.texteCourt)
+              ? 'Message par mail : un texte plus court, rédigé à part par l’assistant, à copier directement dans le corps d’un courriel.'
+              : 'Message par mail : le début et la fin de votre lettre, à copier dans un courriel. Joignez la lettre complète et relisez avant d’envoyer.'
           };
           return '<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--border);">' +
             '<h4 style="font-size:0.875rem;font-weight:700;margin-bottom:0.5rem;">&#128209; Format</h4>' +
@@ -22535,12 +22582,13 @@ function _mepPrevisualiserSuggestion(i) {
 function _mepAppliquerSuggestion(i) {
   var s = _mepSuggestions[i];
   if (!s) { return; }
-  // « Choisir moi-meme » : ne change rien au CV, ouvre la liste « Choisir » des competences professionnelles.
+  // « Choisir moi-meme » : ne change rien au CV, ouvre la liste « Choisir » des competences.
   if (s.changes.some(function (c) { return c.cle === '__ouvrirChoix'; })) {
     _mepCartesOuvertes.cComp = true;
     _mepPickOuvert.pro = true; _mepPickOuvert.comp = true;
     _mepRerendre();
-    setTimeout(function () { var z = document.getElementById('mepPickPro'); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 300);
+    var idListe = s.changes.some(function (c) { return c.valeur === 'comp'; }) ? 'mepPickComp' : 'mepPickPro';
+    setTimeout(function () { var z = document.getElementById(idListe); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 300);
     return;
   }
   var passeParBouton = s.changes.some(function (c) { return c.cle === '__reg'; });
@@ -27239,7 +27287,7 @@ function pageResultats() {
     // difference de "Co-construire ma lettre" (carte dediee, plus de questions).
     // Precise ici, au tout premier ecran, pour que ce ne soit plus une surprise.
     var texteIntroAdaptation = (docActif === 'lettre')
-      ? 'Ce chemin réutilise directement votre CV, sans autre question que le style d’écriture ci-dessous. Pour une lettre plus approfondie, avec davantage d’échanges, utilisez plutôt « Ma lettre de motivation » depuis l’accueil.'
+      ? 'Ce chemin réutilise directement votre CV. Réglez l’écriture ci-dessous et, si vous le voulez, ajoutez quelques mots à vous. Pour une lettre plus approfondie, avec davantage d’échanges, utilisez plutôt « Ma lettre de motivation » depuis l’accueil.'
       : '';
     accordeonAdaptation = panneauEtapeAction('adaptation-metier', titreEtape('&#127891; Adaptation au métier'),
       texteIntroAdaptation,
@@ -27699,10 +27747,12 @@ function pageResultats() {
           ((!secondPasseIARequise || secondPasseIAValidee)
             // Lettre (demande de Denis, 24/10/2026) : la mise en page n'apparait qu'une fois l'identite verifiee et enregistree dans le rectangle ci-dessus.
             ? (essaiModeles || (typeof mgMasquerExporterVerrouille === 'function' && mgMasquerExporterVerrouille(docActif)) ? rectMiseEnPage : (docActif === 'lettre' && bandeauCoordonneesManquantes) ? '' : (docActif === 'cv' || docActif === 'lettre' || docActif === 'entretien') ? ((!exportVerrouille && _rectDocOuvert === 'exporter') ? rectExporter : rectMiseEnPage) : rectMiseEnPage + rectExporter)
-            : '<p class="assistant-aide text-center" style="margin-top:1rem;">' +
+            : '<p class="assistant-aide text-center note-attente-reponse" style="margin-top:1rem;">' +
               (estDocCv
-                ? 'Importez d’abord la réponse de l’assistant<span class="nom-large"> ci-dessus : ses propositions s’appliquent alors toutes seules et la mise en forme devient accessible</span>.'
-                : 'Importez d’abord la réponse de l’assistant<span class="nom-large"> ci-dessus : la mise en forme sera alors accessible</span>.') +
+                // Vérification des parcours 2026-12-19 : ce texte s'affiche aussi avant le choix de l'assistant, quand aucun cadre d'import
+                // n'est encore « ci-dessus ».
+                ? 'La mise en page viendra après la réponse de l’assistant<span class="nom-large">, quand vous l’aurez collée sur cette page : ses propositions s’appliqueront toutes seules</span>.'
+                : 'La mise en page viendra après la réponse de l’assistant<span class="nom-large">, quand vous l’aurez collée sur cette page</span>.') +
               '</p>') +
           (essaiModeles ? '' : _htmlEncartVersApprofondi(docActif, coLettreEnCoursLettreCo(dossier, docActif), venantDeEntretien) + suggestionSuivante)
         )
@@ -27779,7 +27829,7 @@ function _afficherEncartCvSansAssistant() {
     '<div class="cv-section" id="encartCvSansAssistant" role="note"><p class="mb-1"><strong>&#9997;&#65039; Vous avez fait votre CV à la main : vos textes sont exactement les vôtres.</strong></p>' +
     (accrocheVide ? '<p class="mb-1">Il n’y a pas de phrase d’accroche toute faite. Vous pouvez en écrire une dans « La mise en page » (titre et phrase d’accroche), ou vous en passer.</p>' : '') +
     '<details class="small"><summary>Voir ce que l’assistant en ligne aurait pu ajouter</summary>' +
-    '<ul class="mb-1" style="padding-left:1.25rem;"><li>une phrase d’accroche proposée ;</li><li>vos missions regroupées et reformulées ;</li><li>des compétences mises en situation et les qualités attendues pour le poste.</li></ul>' +
+    '<ul class="mb-1" style="padding-left:1.25rem;"><li>une phrase d’accroche proposée ;</li><li>vos missions regroupées et reformulées ;</li><li>des compétences mises en situation et des qualités attendues pour le poste, à cocher si elles vous ressemblent.</li></ul>' +
     '<p class="mb-0">Vous pouvez toujours changer d’avis : « Retour » jusqu’à « Votre profil », puis choisir l’assistant.</p></details>' +
     '<p class="small text-muted mb-0 mt-2">La lettre de motivation et la préparation d’entretien, proposées ensuite, se préparent avec l’assistant en ligne : vous les faites quand vous voulez, ou vous vous arrêtez ici.</p></div>');
 }
@@ -28947,7 +28997,7 @@ function htmlChoixAssistantBilanCorps(config) {
     conseil +
     '<div class="bilan-choix-ia">' +
     '<div class="choix-ia-colonne-pastilles">' +
-    '<span class="choix-ia-etiq">' + titreAutres + (conseil ? ' <span class="quoi">: choisissez-le ici, seulement si vous avez déjà votre compte</span>' : '') + '</span>' +
+    '<span class="choix-ia-etiq">' + titreAutres + (conseil ? ' <span class="quoi">Choisissez-le ici, seulement si vous avez déjà votre compte.</span>' : '') + '</span>' +
     pastillesAutres +
     '</div>' +
     '</div>' +
@@ -29682,7 +29732,7 @@ function brancherEvenementsCorrectionLotColler() {
   // Fenetre unique (dette B.17, etape C, 2026-10-28) : « Coller la reponse » lit et verifie (parseur pur du lot) sans rien enregistrer ;
   // l'enregistrement a lieu au clic sur « Continuer » (barre du bas). Deuxieme passage chez l'assistant (le premier est l'analyse).
   var controleurLot = brancherCollageUniquePage({
-    suffixe: 'CorrectionLot', idAncre: 'bilanCorrectionLotImportAncre', rerendre: pageBilanCandidature, evenementBloque: 'bilan_correction_lot_popup_bloque',
+    redaction: true, suffixe: 'CorrectionLot', idAncre: 'bilanCorrectionLotImportAncre', rerendre: pageBilanCandidature, evenementBloque: 'bilan_correction_lot_popup_bloque',
     passage: '2/2',
     module: {
       libelleSuite: 'Voir les propositions',
@@ -29838,7 +29888,7 @@ function rendreCarteAxe(axe, nomsAxes) {
   // personne a comprendre ce que le niveau (vert/ambre/rouge) juge vraiment.
   var defAxe = (typeof bilanObtenirAxe === 'function') ? bilanObtenirAxe(axe.axeId) : null;
   var introAxe = (defAxe && defAxe.ceQuOnRegarde)
-    ? '<p class="small text-muted mb-2"><em>On regarde : ' + echapperAttribut(defAxe.ceQuOnRegarde) + '</em></p>'
+    ? '<p class="small text-muted mb-2"><em>Ce qui est regardé : ' + echapperAttribut(defAxe.ceQuOnRegarde) + '</em></p>'
     : '';
   var corpsAxe = introAxe + (axe.axeId === 'adequation'
       ? '<div class="mt-2 mb-2 d-flex gap-2 flex-wrap">' +
@@ -30453,7 +30503,7 @@ function brancherEvenementsTitreAccrocheColler() {
   // Fenetre unique (dette B.17, 2026-10-28) : « Coller la reponse » lit et verifie (parseur pur) sans rien enregistrer ; le choix du titre et de l'accroche
   // s'ouvre au clic sur « Continuer » (barre du bas).
   var controleurTitre = brancherCollageUniquePage({
-    suffixe: 'TitreAccroche', idAncre: 'bilanTitreAccrocheImportAncre', rerendre: pageBilanCandidature, evenementBloque: 'bilan_titre_accroche_popup_bloque',
+    redaction: true, suffixe: 'TitreAccroche', idAncre: 'bilanTitreAccrocheImportAncre', rerendre: pageBilanCandidature, evenementBloque: 'bilan_titre_accroche_popup_bloque',
     module: {
       libelleSuite: 'Voir les propositions',
       quoi: 'L’assistant vient d’écrire un titre et plusieurs phrases d’accroche pour votre CV, à partir de ce que contient votre CV.',
@@ -31229,7 +31279,7 @@ function htmlBilanAgirChoixContenu() {
     // ecran (raison d'etre du passage, pas juste "on range vos infos").
     return '<div class="cv-section" style="margin-bottom:1rem;">' +
       '<h4>Éditer votre CV</h4>' +
-      '<p class="mb-2">Vous pouvez dès maintenant éditer votre CV avec les corrections que nous venons de vous recommander. Pour cela, on le range d’abord en rubriques : vos expériences, vos formations, vos compétences… Ce court passage se fait avec l’assistant en ligne, comme pour l’analyse. <strong>Vos informations ne changent pas : elles sont seulement rangées et préparées, pour pouvoir appliquer les recommandations si vous le souhaitez.</strong></p>' +
+      '<p class="mb-2">Vous pouvez dès maintenant éditer votre CV avec les corrections recommandées. Pour cela, il est d’abord rangé en rubriques : vos expériences, vos formations, vos compétences… Ce court passage se fait avec l’assistant en ligne, comme pour l’analyse. <strong>Vos informations ne changent pas : elles sont seulement rangées et préparées, pour pouvoir appliquer les recommandations si vous le souhaitez.</strong></p>' +
       '<p class="small text-muted mb-3">Ensuite, vous pourrez modifier n’importe quelle rubrique quand vous voudrez.</p>' +
       '<button type="button" class="btn btn-primary" id="btnAgirOrganiserCV">Organiser mon CV</button>' +
       '</div>';
@@ -32674,7 +32724,7 @@ function brancherEvenementsAssistanceLotColler() {
   // Fenetre unique (dette B.17, etape C, 2026-10-28) : « Coller la reponse » lit et verifie (parseur pur du lot) sans rien enregistrer ;
   // l'enregistrement a lieu au clic sur « Continuer » (barre du bas). Deuxieme passage chez l'assistant (le premier est l'analyse).
   var controleurAssistanceLot = brancherCollageUniquePage({
-    suffixe: 'AssistanceLot', idAncre: 'bilanAssistanceLotImportAncre', rerendre: pageBilanCandidature, evenementBloque: 'bilan_assistance_lot_popup_bloque',
+    redaction: true, suffixe: 'AssistanceLot', idAncre: 'bilanAssistanceLotImportAncre', rerendre: pageBilanCandidature, evenementBloque: 'bilan_assistance_lot_popup_bloque',
     passage: '2/2',
     module: {
       libelleSuite: 'Voir les propositions',
@@ -34169,7 +34219,7 @@ function genererBlobDocumentActif(type) {
   var modeleActif = (type === 'cv' && etat.formatPage === 'A5')
     ? (etat.modeleA5 || 'portrait')
     : (etat.modele || modeleParDefautParType[type]);
-  var nomFichierDocx = type === 'lettre' ? 'lettre.docx' : type === 'entretien' ? 'preparation-entretien.docx' : nomFichierCV(dossier, 'docx');   // CV : « NOM_poste.docx »
+  var nomFichierDocx = type === 'lettre' ? nomFichierCV({ identite: dossier.identite, titreCV: 'lettre de motivation' }, 'docx') : type === 'entretien' ? 'preparation-entretien.docx' : nomFichierCV(dossier, 'docx');   // CV : « NOM_poste.docx »
   var GENERATEURS_NATIFS_PAR_TYPE = {
     cv: {
       generer: function (modele, donnees, couleur) {
@@ -34926,7 +34976,7 @@ function brancherEvenementsResultats() {
           trackEvenement('erreur_generation_document', { type: 'word', document: type });
           boutonDocx.textContent = texteOriginalDocx;
           boutonDocx.disabled = false;
-          var nomFichierDocx = type === 'lettre' ? 'lettre.docx' : type === 'entretien' ? 'preparation-entretien.docx' : nomFichierCV(dossier, 'docx');
+          var nomFichierDocx = type === 'lettre' ? nomFichierCV({ identite: dossier.identite, titreCV: 'lettre de motivation' }, 'docx') : type === 'entretien' ? 'preparation-entretien.docx' : nomFichierCV(dossier, 'docx');
           exporterDocumentEnDocx(etat.html, etat.css, nomFichierDocx, boutonDocx, function () {
             marquerDocumentEnregistre(type);
             trackEvenement(type + '_telecharge', { format: 'word' });
@@ -34955,6 +35005,14 @@ function brancherEvenementsResultats() {
         // CSV "Canva" (qui necessitait Canva Pro, payant) par un texte
         // simple, pret a copier-coller. Memes donnees que le DOCX, aucune
         // divergence possible.
+        // Vérification des parcours 2026-12-19 : « Copier le texte » copie vraiment (avant : un fichier .txt était téléchargé).
+        var copierEtConfirmer = function (texte) {
+          copierTexteVersPressePapier(texte, null);
+          marquerDocumentEnregistre(type);
+          trackEvenement(type + '_telecharge', { format: 'texte' });
+          var msg = document.getElementById('messageTelechargerWord');
+          if (msg) { msg.style.display = 'block'; msg.style.color = 'var(--success-strong)'; msg.textContent = '✓ Le texte est copié : collez-le où vous voulez (Ctrl + V).'; }
+        };
         if (type === 'cv' && typeof genererBlocsTexteCV === 'function') {
           // TACHE (correction regression : moteur de decision IA) : meme
           // logique que le Word (construireObjetCVPourExport), pour que le
@@ -34964,19 +35022,11 @@ function brancherEvenementsResultats() {
           var promesseObjetTexte = (typeof construireObjetCVPourExport === 'function')
             ? construireObjetCVPourExport(modelePourTexte)
             : Promise.resolve(normaliserDonneesCV(dossier));
-          promesseObjetTexte.then(function (objetCV) {
-            telechargerFichierTexte('cv-texte.txt', genererBlocsTexteCV(objetCV), 'text/plain;charset=utf-8');
-            marquerDocumentEnregistre(type);
-            trackEvenement(type + '_telecharge', { format: 'texte' });
-          });
+          promesseObjetTexte.then(function (objetCV) { copierEtConfirmer(genererBlocsTexteCV(objetCV)); });
         } else if (type === 'lettre' && typeof genererBlocsTexteLettre === 'function') {
-          telechargerFichierTexte('lettre-texte.txt', genererBlocsTexteLettre(normaliserDonneesLettre(dossier)), 'text/plain;charset=utf-8');
-          marquerDocumentEnregistre(type);
-          trackEvenement(type + '_telecharge', { format: 'texte' });
+          copierEtConfirmer(genererBlocsTexteLettre(normaliserDonneesLettre(dossier)));
         } else if (type === 'entretien' && typeof genererBlocsTexteEntretien === 'function') {
-          telechargerFichierTexte('entretien-texte.txt', genererBlocsTexteEntretien(normaliserDonneesEntretien(dossier)), 'text/plain;charset=utf-8');
-          marquerDocumentEnregistre(type);
-          trackEvenement(type + '_telecharge', { format: 'texte' });
+          copierEtConfirmer(genererBlocsTexteEntretien(normaliserDonneesEntretien(dossier)));
         }
       }
     });
@@ -35381,7 +35431,11 @@ function texteProfil(type, sectionsSeulement) {
   // fonctions sources, seulement au texte du profil.
   var savoirEtre = filtrerCompetencesGardees(savoirEtreActuels()).join(', ');
   var savoirFaire = filtrerCompetencesGardees(savoirFaireActuels()).join(', ');
-  var savoirs = filtrerCompetencesGardees(obtenirSavoirs()).join(', ');
+  // À l'assistant, les savoirs ajoutés par la fiche d'un métier sont annoncés comme tels : sinon il les affirmait comme ceux de la personne (et les attribuait à son diplôme).
+  var savoirsPropres = savoirsDeLaPersonne();
+  var savoirsGardes = filtrerCompetencesGardees(obtenirSavoirs());
+  var savoirs = savoirsGardes.filter(function (s) { return savoirsPropres.indexOf(s) !== -1; }).join(', ');
+  var savoirsDuMetier = savoirsAjoutesParLeMetier().join(', ');
 
   var langues = dossier.langues.map(function (l) { return l.langue + ' (' + l.niveau + ')'; }).join(', ');
   var permis = '';
@@ -35500,7 +35554,9 @@ function texteProfil(type, sectionsSeulement) {
     var entrepriseCible = entrepriseCibleActuelle();
     var siteCible = siteCibleActuel();
     var lienCible = lienOffreCibleActuel();
+    // Un domaine n'est pas un poste : sans métier ni intitulé choisi, aucune ligne « Poste » (le domaine est déjà dit plus haut).
     var posteCible = posteCibleActuel();
+    if (posteCible && posteCible === dossier.secteurCible) { posteCible = ''; }
     // TACHE (retour utilisateur : lien/message de l'offre séparé du site,
     // "hyper important") : deux lignes distinctes desormais -- le site
     // (contexte general sur l'entreprise) et l'offre elle-meme (lien ou
@@ -35509,10 +35565,12 @@ function texteProfil(type, sectionsSeulement) {
     if (siteCible) { candidature += '- Site de l’entreprise : ' + siteCible + '\n'; }
     if (lienCible) { candidature += '- Offre visée (lien ou texte) : ' + lienCible + '\n'; }
     if (dossier.objectif === 'offre') {
-      if (posteCible || entrepriseCible) { candidature += '- Poste visé : ' + (posteCible || '?') + (entrepriseCible ? ' chez ' + entrepriseCible : '') + '\n'; }
+      if (posteCible) { candidature += '- Poste visé : ' + posteCible + (entrepriseCible ? ' chez ' + entrepriseCible : '') + '\n'; }
+      else if (entrepriseCible) { candidature += '- Entreprise visée : ' + entrepriseCible + '\n'; }
     } else if (dossier.objectif === 'spontanee') {
       candidature += '- Démarche : candidature spontanée.\n';
-      if (posteCible || entrepriseCible) { candidature += '- Poste souhaité : ' + (posteCible || '?') + (entrepriseCible ? ' chez ' + entrepriseCible : '') + '\n'; }
+      if (posteCible) { candidature += '- Poste souhaité : ' + posteCible + (entrepriseCible ? ' chez ' + entrepriseCible : '') + '\n'; }
+      else if (entrepriseCible) { candidature += '- Entreprise visée : ' + entrepriseCible + '\n'; }
     } else { // reconversion
       candidature += '- Démarche : changer de métier (reconversion).\n';
       if (of.ancien) { candidature += '- Activité précédente de la personne (ancien ' + of.ancien + ').\n'; }
@@ -35795,6 +35853,7 @@ function texteProfil(type, sectionsSeulement) {
   competences += '- Savoir-être : ' + (savoirEtre || 'non renseigné') + '\n';
   competences += '- Savoir-faire : ' + (savoirFaire || 'non renseigné') + '\n';
   competences += '- Savoirs : ' + (savoirs || 'non renseigné') + '\n';
+  if (savoirsDuMetier) { competences += '- Savoirs habituels du métier, ajoutés par l’application (la personne ne les a pas montrés) : ' + savoirsDuMetier + '\n'; }
 
   // ---- SECTION : INFORMATIONS COMPLÉMENTAIRES ----
   var complements = '';
@@ -36327,7 +36386,8 @@ function trouverEntreeExperienceIA(liste, poste, entreprise) {
       normaliserTexte(s.entreprise || '') === normaliserTexte(entreprise || '');
   })[0];
   if (!stricte && poste) {
-    stricte = liste.filter(function (s) { return s.poste && correspond(poste, s.poste); })[0];
+    // Repli sur le seul intitulé, jamais vers un autre employeur : deux emplois « Vendeur » ne se prêtent pas leurs missions.
+    stricte = liste.filter(function (s) { return s.poste && correspond(poste, s.poste) && (typeof employeursCompatiblesIA !== 'function' || employeursCompatiblesIA(s.entreprise, entreprise)); })[0];
   }
   return stricte;
 }
@@ -37668,11 +37728,12 @@ function normaliserCouleurHexIA(brut) {
 // et remontes dans resultat.avertissements.elementsEcartes, affiches en
 // clair a la personne par genererResumeImportCV() (le message visible deja
 // affiche apres import), jamais un jargon technique.
-var CHAMPS_ATTENDUS_CV_RACINE = ['titresProposes', 'accrochesProposees', 'accrochesCourtesProposees', 'pointsForts', 'motsCles', 'couleurEntrepriseSuggeree', 'couleursEntrepriseSuggerees', 'recommandations'];
+// « fin » : marque de réponse entière demandée à l'assistant (prompts/_garde-fou-reponse.md), attendue et non lue ici.
+var CHAMPS_ATTENDUS_CV_RACINE = ['titresProposes', 'accrochesProposees', 'accrochesCourtesProposees', 'pointsForts', 'motsCles', 'couleurEntrepriseSuggeree', 'couleursEntrepriseSuggerees', 'recommandations', 'fin'];
 var CHAMPS_ATTENDUS_CV_RECOMMANDATIONS = ['typeCV', 'postesRecommandes', 'experiencesAMettreEnAvant', 'competencesAValoriser',
   'competencesPersonnelles', 'competencesAttenduesMetier', 'secteurProche', 'rubriquesMasquables', 'savoirFaireParExperience', 'formationRetenue',
   'certificationsAMettreEnAvant', 'experiencePersonnelleAMettreEnAvant', 'regroupementExperiences',
-  'competencesGroupeesParTheme', 'missionsEnActionProposees', 'loisirRetenu', 'engagementsAvecMissions', 'formationsAvecMissions', 'certificationsAvecMissions',
+  'competencesGroupeesParTheme', 'missionsEnActionProposees', 'loisirRetenu', 'engagementsAvecMissions', 'formationsAvecMissions', 'certificationsAvecMissions', 'fin',
   'doublonsMissions', 'competencesEnPlus', 'missionsPlusCourtes', 'missionsEnAvant'];
 function _clesInconnues(objet, attendues) {
   if (!objet || typeof objet !== 'object') { return []; }
@@ -37804,6 +37865,45 @@ function detecterMissionsRedondantes(reco) {
 // exprimer. Le succes/echec reste uniquement determine par
 // profil/pointsForts/motsCles (les recommandations sont un enrichissement,
 // jamais le critere de succes du parsing).
+// Savoirs que l'application ajoute d'après la fiche d'un métier : la personne ne les a pas montrés (source unique : texte envoyé et filet à la réception).
+function savoirsAjoutesParLeMetier() {
+  var propres = savoirsDeLaPersonne();
+  return filtrerCompetencesGardees(obtenirSavoirs()).filter(function (s) { return propres.indexOf(s) === -1; });
+}
+
+// Ce que la personne a elle-même indiqué : la référence du filet ci-dessous.
+function _preuvesDeLaPersonne() {
+  return [JSON.stringify([dossier.experiences, dossier.formations, dossier.certifications, dossier.experiencesPerso, dossier.engagements, dossier.loisirs,
+    dossier.logiciels, dossier.competencesCV, dossier.savoirEtreCV, dossier.competences, dossier.cvTexte, savoirsDeLaPersonne()])];
+}
+
+// Filet contre les inventions (consigne 1001, modules/cv-core/filetInventions.js) : appliqué à la réponse reçue, avant qu'elle entre dans le dossier.
+function _appliquerFiletInventions(resultat) {
+  if (typeof filetEcarterSavoirs !== 'function') { return; }
+  var preuves = _preuvesDeLaPersonne();
+  var duMetier = savoirsAjoutesParLeMetier();
+  var forts = filetEcarterSavoirs(resultat.pointsForts, duMetier, preuves);
+  var valoriser = filetEcarterSavoirs(resultat.recommandations.competencesAValoriser, duMetier, preuves, function (c) { return c.competence; });
+  resultat.pointsForts = forts.gardes;
+  resultat.recommandations.competencesAValoriser = valoriser.gardes;
+  var ecartes = forts.ecartes.concat(valoriser.ecartes.map(function (c) { return c.competence; }));
+  resultat.avertissements.savoirsEcartes = ecartes.filter(function (s, i) { return ecartes.indexOf(s) === i; });
+  resultat.avertissements.durees = filetDurees(resultat.accrochesProposees.concat(resultat.accrochesCourtesProposees, resultat.pointsForts), preuves);
+}
+
+// Ce que la fenêtre « Réponse bien reçue » ajoute sous « À vérifier » quand le filet a trouvé quelque chose.
+function _notesFiletInventions(durees, savoirsEcartes) {
+  var cite = function (t) { return '« ' + echapperAttribut(t) + ' »'; };
+  var notes = [];
+  if (durees && durees.length) {
+    notes.push('<strong>Vérifiez la durée :</strong> l’assistant écrit ' + durees.map(cite).join(', ') + '. L’application ne connaît que les années de vos dates : corrigez la phrase si ce n’est pas exact.');
+  }
+  if (savoirsEcartes && savoirsEcartes.length) {
+    notes.push('<strong>Retiré :</strong> ' + savoirsEcartes.map(cite).join(', ') + '. Le métier le demande souvent, mais vous ne l’avez pas indiqué. Si vous l’avez, ajoutez-le à vos compétences.');
+  }
+  return notes;
+}
+
 function analyserReponseIACV(texteColle) {
   if (!(texteColle || '').trim()) {
     return { succes: false, erreur: 'Aucun texte a analyser. Collez la reponse de l\'assistant avant de continuer.' };
@@ -37898,6 +37998,9 @@ function analyserReponseIACV(texteColle) {
   }
 
   resultat.avertissements = auditReponseIACV(objetBrut, recoBrut, resultat.recommandations);
+  _appliquerFiletInventions(resultat);
+  // L'employeur revient souvent avec la ville : on le remet tel qu'il est écrit dans le dossier, sinon l'emploi s'affiche deux fois.
+  if (typeof rattacherEmployeursIA === 'function') { rattacherEmployeursIA(resultat.recommandations, dossier.experiences, dossier.experiencesPerso); }
 
   return { succes: true, valeurs: resultat };
 }
@@ -42583,7 +42686,7 @@ function declencherImpressionAvecNomCV(boutonImprimer) {
 }
 function recommencer() {
   // Les lettres de recommandation (donnees d'une tierce personne, jamais enregistrees) ne survivent pas a un nouveau parcours.
-  if (typeof _coLettreRecos !== 'undefined') { _coLettreRecos = []; _coLettreRecoFichiers = {}; _coLettreRecoChoisie = null; _coLettreRecoReponse = null; _coLettreAppuiMesComp = null; _coLettreAppuiTexte = ''; _coLettreAppuiTexteValide = ''; _coLettreAppuiMotsOuvert = null; _coLettreAppuiMesCompDepose = null; _coLettreMesCompDepotOuvert = false; }
+  if (typeof _coLettreRecos !== 'undefined') { _coLettreRecos = []; _coLettreRecoFichiers = {}; _coLettreRecoChoisie = null; _coLettreRecoReponse = null; _coLettreAppuiMesComp = null; _coLettreAppuiMoment = ''; _coLettreAncienne = null; _coLettreAncienneDepotOuvert = false; _coLettreAppuiTexte = ''; _coLettreAppuiTexteValide = ''; _coLettreAppuiMotsOuvert = null; _coLettreAppuiMesCompDepose = null; _coLettreMesCompDepotOuvert = false; }
   // TACHE (retour utilisateur : "le panneau 'Vous hésitez encore ?' garde
   // toujours le dernier département choisi, même après Réinitialiser") :
   // ce choix est mémorisé dans le navigateur (localStorage, voir
@@ -42610,6 +42713,10 @@ function recommencer() {
   // precedente reapparaitrait "atteint" des la premiere carte choisie.
   etatAccordeonParType = {};
   etatAccordeonValideParType = {};
+  // Relecture des propositions de l'assistant : sans ce vidage, un nouveau CV démarré après une réinitialisation montrait encore « Ce que l'assistant a préparé » de l'ancien CV
+  // (titre, accroche, points forts) et ne redemandait rien à l'assistant (vérifié avec un vrai aller-retour, 2026-12-18).
+  _relectureIAValideeParType = {};
+  _brouillonRelectureIACV = null;
   // TACHE (point 8, "reprendre au point le plus loin") : _barreEtapesMaxAtteint
   // (js/app.js, barreEtapesModule()) retient par tableau d'etapes le point
   // le plus loin jamais atteint -- sans ce reset, une "Reinitialiser"
@@ -42738,7 +42845,7 @@ function _htmlEtMaintenantCV() {
 function _parcoursRapide() { return dossier.modeCreation === 'pret' || dossier.modeCreation === 'maj'; }
 // Passerelle de la version rapide vers la version approfondie (demande de Denis, 25/10/2026) : sous les deux lettres ou la fiche d'entretien, un encart visible propose
 // l'échange approfondi si le résultat ne satisfait pas. Le bouton reprend le CV déjà déposé et relu (ouvrirLettreApprofondieDepuisRapide, data/metiers.js) : pas de redépôt.
-// Pas de lettre de recommandation dans la version rapide : elle reste le plus de « Ma lettre de motivation » et de « M'entraîner à l'entretien ».
+// La version approfondie apporte l'échange pas à pas (les appuis, eux, sont aussi proposés dans la lettre rapide depuis la consigne 995).
 function _htmlEncartVersApprofondi(docActif, deepLettreEnCours, venantDeEntretien) {
   if (docActif !== 'lettre' && docActif !== 'entretien') { return ''; }
   if (dossier.modeCreation !== 'pret' && dossier.modeCreation !== 'maj') { return ''; }
@@ -42751,7 +42858,7 @@ function _htmlEncartVersApprofondi(docActif, deepLettreEnCours, venantDeEntretie
   return '<div class="encart-approfondir" id="encartVersApprofondi">' +
     '<p class="encart-approfondir-titre"><i class="bi bi-chat-dots" aria-hidden="true"></i> ' + (estLettre ? 'Pas encore satisfait de ces deux lettres ?' : 'Envie d’aller plus loin que cette fiche ?') + '</p>' +
     '<p class="mb-2">' + (estLettre
-      ? 'Ces deux lettres ont été écrites en une seule fois, à partir des informations de votre CV. Vous pouvez les modifier. Si elles ne vous conviennent toujours pas, vous pouvez aussi écrire votre lettre <strong>par un échange approfondi avec l’assistant</strong> : il vous pose des questions, vous choisissez le ton et les points forts, et la lettre peut s’appuyer sur une <strong>lettre de recommandation</strong> pour l’ancrer dans du concret.'
+      ? 'Ces deux lettres ont été écrites en une seule fois, à partir des informations de votre CV. Vous pouvez les modifier. Si elles ne vous conviennent toujours pas, vous pouvez aussi écrire votre lettre <strong>par un échange approfondi avec l’assistant</strong> : il vous pose des questions, vous choisissez le ton et les points forts, et il vous aide à trouver <strong>des exemples concrets</strong> à mettre dedans.'
       : 'Cette fiche a été préparée en une seule fois, à partir des informations de votre CV : c’est une base de réflexion. Dans la version approfondie, vous <strong>vous entraînez en échangeant avec l’assistant</strong> : il vous pose des <strong>questions plus pertinentes et plus pointues</strong>, vous fait répondre, vous donne des <strong>stratégies pour vous présenter</strong> et pour aborder les points délicats. Il s’appuie sur votre CV, votre lettre de motivation et, si vous en avez, une lettre de recommandation.') + '</p>' +
     '<button type="button" class="btn btn-outline-primary" onclick="' + (estLettre ? 'ouvrirLettreApprofondieDepuisRapide()' : 'ouvrirEntretienApprofondiDepuisRapide()') + '">' +
     (estLettre ? '&#9993; Ma lettre de motivation' : '&#127908; M’entraîner à l’entretien') + ' &#8594;</button>' +

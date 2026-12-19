@@ -43,6 +43,6 @@ L'aide individuelle à la formation de France Travail peut prendre le relais, ap
 
 Pour les salariés, l'employeur et son OPCO peuvent financer la formation dans le cadre du plan de développement des compétences.
 
-Il existe aussi la formation en situation de travail : on apprend le français directement sur le poste, avec un accompagnement, dans le cadre d'un contrat aidé ou d'un parcours d'insertion.
+Il existe aussi la formation en situation de travail : le français s'apprend directement sur le poste, avec un accompagnement, dans le cadre d'un contrat aidé ou d'un parcours d'insertion.
 
 Le rayon « Se former et se reconvertir » a une fiche qui détaille l'ensemble de ces financements pour les demandeurs d'emploi, au-delà du seul français.

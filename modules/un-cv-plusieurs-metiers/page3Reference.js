@@ -241,7 +241,7 @@ function _ucpmP3HtmlAssistant() {
   // « Vos appuis » (lettres de recommandation) est visible tout de suite, avant le choix de l'assistant : il n'est plus caché dans un rectangle replié (F15, 24/10/2026).
   var appuis = (typeof _coLettreHtmlAppuis === 'function') ? '<div class="mb-3">' + _coLettreHtmlAppuis({ pourCv: true }) + '</div>' : '';
   var deuxiemePartie = (importee && typeof complementCVEnAttente === 'function' && complementCVEnAttente())
-    ? '<div class="cv-section" style="border-left:4px solid var(--accent);"><p class="mb-0"><strong>Il reste une deuxième partie.</strong> Votre assistant propose aussi un complément de CV. Le bouton « Voir la deuxième partie », en bas de l’écran, vous y emmène : vous pourrez l’aller chercher ou passer.</p></div>'
+    ? '<div class="cv-section" style="border-left:4px solid var(--accent);"><p class="mb-0"><strong>Il reste une deuxième partie.</strong> Votre assistant propose aussi un complément de CV. Le bouton « Continuer », en bas de l’écran, vous y emmène : vous pourrez l’aller chercher ou passer.</p></div>'
     : '';
   return deuxiemePartie + (importee ? '' : appuis) +
     '<div class="cv-section"><p class="mb-0">L’application a préparé la demande de votre CV complet. Choisissez un assistant : elle copie tout, ouvre l’assistant, puis vous revenez coller sa réponse.</p></div>' +

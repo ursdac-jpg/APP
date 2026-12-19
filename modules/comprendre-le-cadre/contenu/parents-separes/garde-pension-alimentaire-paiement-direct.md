@@ -37,7 +37,7 @@ phrase_generale: "Quand une pension alimentaire n'est pas payée, la procédure 
 collecte: parents-separes.collecte.md
 ---
 
-Quand une pension alimentaire n'est pas payée, on peut attendre longtemps avant de réagir. Pourtant, la procédure de paiement direct peut être lancée dès le premier impayé : un seul jour de retard suffit.
+Quand une pension alimentaire n'est pas payée, il arrive d'attendre longtemps avant de réagir. Pourtant, la procédure de paiement direct peut être lancée dès le premier impayé : un seul jour de retard suffit.
 
 Le principe est le suivant. Un commissaire de justice notifie la procédure à un tiers qui verse de l'argent au parent qui doit la pension. Ce tiers doit alors payer la pension directement au parent qui la reçoit, à la place du débiteur.
 

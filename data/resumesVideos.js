@@ -2268,7 +2268,7 @@
           "t": 38.1,
           "cle": "Chemin 1 : la lettre",
           "ligne": "Chemin 1 : deux lettres, vous choisissez. Rapide, pas à pas.",
-          "synthese": "Premier chemin : ma lettre de motivation rapide. L’assistant en ligne vous propose deux lettres, vous choisissez : le papier tout de suite. Elle ne s’appuie pas sur une lettre de recommandation. Temps : rapide. Autonomie : pas à pas."
+          "synthese": "Premier chemin : ma lettre de motivation rapide. L’assistant en ligne vous propose deux lettres au choix. Vous avez le papier tout de suite. Vous pouvez y ajouter vos appuis : recommandation, ancienne lettre, « Mes compétences », vos mots. Temps : rapide. Autonomie : pas à pas."
         },
         {
           "t": 51.6,
@@ -2322,7 +2322,7 @@
       ]
     },
     "pret-lettre": {
-      "essentiel": "À partir de votre CV seul, un assistant en ligne vous propose deux lettres de motivation et vous choisissez : le papier tout de suite.",
+      "essentiel": "À partir de votre CV seul, un assistant en ligne vous propose deux lettres de motivation au choix. Vous avez le papier tout de suite.",
       "etapes": true,
       "duree": 58.6,
       "points": [
@@ -2354,7 +2354,7 @@
           "t": 44.5,
           "cle": "Aller plus loin",
           "ligne": "Plus poussée : « Écrire ma lettre avec l’assistant ». Entretien : la fiche rapide.",
-          "synthese": "Cette lettre rapide ne s’appuie pas sur une lettre de recommandation. Pour une lettre plus poussée, choisissez Écrire ma lettre avec l’assistant, dans Me préparer à candidater. Et pour l’entretien, il y a la fiche rapide."
+          "synthese": "Dans cette lettre rapide, vous pouvez aussi ajouter vos appuis : recommandation, ancienne lettre, « Mes compétences », vos mots. Pour une lettre plus poussée, choisissez Écrire ma lettre avec l’assistant, dans Me préparer à candidater. Et pour l’entretien, il y a la fiche rapide."
         }
       ]
     },

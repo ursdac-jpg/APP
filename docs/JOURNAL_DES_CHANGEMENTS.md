@@ -14,6 +14,33 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-19 | Mon CV, mise en page | Les qualités attendues du métier sont proposées à cocher, plus ajoutées d’office ; plus de « Motivation, Apprentissage » de remplacement |
+2026-12-19 | Réponses de l’assistant, dépôt d’un CV, Mon plan | Points à vérifier affichés (durées, accords) ; savoirs du métier non montrés écartés ; rue et nom en tête de CV repérés ; CV gardé en version masquée ; sujet de rendez-vous garanti dans Mon plan |
+2026-12-19 | Comprendre le cadre, affichage, Reformuler mon CV | Textes du cadre sans « on » ; titres dégagés du bouton de droite sur téléphone et petit écran ; un intitulé identique n’est plus signalé comme rapproché | à condenser
+2026-12-18 | Comprendre les chiffres, Un regard sur mon CV | Le tableau de comparaison dit « Non comparé » au lieu d'un tiret ; deux textes du regard sur le CV sans « on » | interne
+2026-12-18 | Explorer les métiers | « Diplôme d'État » s'écrit avec son accent dans les fiches de métiers | interne
+2026-12-18 | Comparer mes pistes | Quand vous nommez vous-même vos pistes, l'écran ne dit plus qu'un assistant les a lues | interne
+2026-12-18 | Cohérence de mon dossier | Le texte d'introduction dit « Ce qui vous est demandé » | interne
+2026-12-18 | Dépôt de CV | Quand un CV d'une autre personne est déposé, l'adresse et les coordonnées de l'ancienne fiche ne sont plus reprises par erreur | interne
+2026-12-18 | Reprendre mon CV, Candidature express, Lettre et entretien rapide | Le nom d'un CV déposé s'affiche en majuscules, un texte d'explication est plus juste (« Dites pourquoi vous préparez ce document ») | interne
+2026-12-18 | Barre du bas | Plus aucun code qui s'affiche près du bouton « Continuer » quand un message explique pourquoi il est grisé | interne
+2026-12-18 | Créer un nouveau CV | Les compétences proposées s'écrivent avec leurs accents (Pédagogie, Hygiène...), le message de « Vos informations » indique le bouton « Enregistrer mon identité » et « votre expérience » s'accorde au singulier | interne
+2026-12-17 | Lettre | La lettre écrite avec l’assistant est relue à la fin : tout en « je », accords et fautes | à condenser
+2026-12-17 | Un CV, plusieurs métiers | Les lettres ne commencent plus par une définition du métier | à condenser
+2026-12-17 | Candidature express | La page de la lettre ne s’appelle plus « lettre rapide » | à condenser
+2026-12-17 | Recherche | « lettre de motivation » propose aussi la lettre rapide et la candidature express | à condenser
+2026-12-16 | Lettre rapide | La rubrique « Vos appuis » (recommandation, ancienne lettre, « Mes compétences », un bon souvenir raconté) ; aussi dans la candidature express pour « Mes compétences » et les mots | à condenser
+2026-12-16 | Nouveautés | dans « Droits et règles », les boutons « Les aides » et « Comprendre le cadre » sont réunis au bas de la page, sans doublon en haut | à condenser
+2026-12-16 | Lettre rapide | Lettres plus courtes et plus concrètes, sans phrases toutes faites | à condenser
+2026-12-16 | Lettre | la lettre écrite avec l’assistant suit mieux le plan validé, se répète moins et respecte mieux les accords | à condenser
+2026-12-16 | Lettre | le « Message par mail » est fait de paragraphes entiers et signé, choisir « Madame » ou « Monsieur » ne demande plus de refaire la lettre, le fichier Word porte votre nom | à condenser
+2026-12-16 | CV | « Les mots de votre CV » n'annonce « déjà écrit » que ce qui se lit dans votre CV et ne signale plus une ligne de poste datée comme une liste cachée | à condenser
+2026-12-16 | CV | dans « Reformuler mon CV », les missions ne disent plus « mon » ou « mes », rien n'est ajouté à ce que vous avez écrit, et une activité sans date n'est plus marquée « Aujourd'hui » | à condenser
+2026-12-16 | CV | à la reprise d'un ancien CV, les fautes d'orthographe sont corrigées sans changer vos mots, les noms prennent leurs majuscules et les savoir-faire ne répètent plus vos missions | à condenser
+2026-12-16 | Employeurs près de chez moi | 167 commerces, artisans et services ajoutés autour de Bellac et de Saint-Junien, avec leur numéro | à condenser
+2026-12-16 | CV | les propositions de l’assistant sont plus fidèles à ce que vous avez indiqué ; chaque emploi n’apparaît qu’une fois sur l’écran des choix | à condenser
+2026-12-16 | Explorer les métiers | recherche d'offres : vouvoiement, noms des structures en français, annonces closes écartées et anciennes mises à part | fait le 2026-12-16
+2026-12-16 | Employeurs près de chez moi | numéros, adresses et sites vérifiés à Bellac, commerces fermés retirés ; carte plus précise, plus de « téléphonez » sans numéro | à condenser
 2026-12-14 | Employeurs près de chez moi | 554 établissements de 10 salariés et plus ajoutés en Dordogne et en Haute-Vienne, et 3 adresses ajoutées à des fiches existantes | interne (fiches : hors Nouveautés)
 2026-12-14 | Droits et règles, Nouveautés | « Où suivre ces sujets » : 17 sites ajoutés (santé et mutuelles, formation et jeunes, handicap, logement, retraite, étrangers, pétitions) | à condenser
 2026-12-13 | Droits et règles, Comprendre le cadre, Lexique | Deux fiches nouvelles sur le financement (qui paie l'aide au retour à l'emploi ; le Fonds social européen), « qui paie » ajouté à la fiche clause sociale, mot « Fonds social européen » ; trois règles européennes sous « En discussion » (salaires dans les offres, plateformes, carte du handicap) | à condenser
@@ -75,7 +102,7 @@
 2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
 2026-12-08 | Téléphone | derniers boutons sur une ligne, et messages raccourcis quand la fin n’apportait rien (téléphone seulement) | interne
 2026-12-08 | À partir de mon récit | les étapes du haut sont cliquables ; revenir en arrière ne bloque plus et ne fait plus rien perdre, et ce que vous corrigez après coup est bien reporté dans votre CV | à condenser
-- 2026-12-16 : « Explorer les métiers », interprétation d’un chemin : l’assistant dit les bons choix retrouvés par chaque métier, et ne parle plus du niveau d’études quand il suffit | à condenser
+- 2026-12-16 : « Explorer les métiers », interprétation d’un chemin : l’assistant dit les bons choix retrouvés par chaque métier, et ne parle plus du niveau d’études quand il suffit | fait le 2026-12-16
 - 2026-12-16 : « Ma lecture » (Explorer les métiers) : la deuxième partie apporte du neuf au lieu de redire la première, et les compétences sont listées en quelques mots | à condenser
 - 2026-12-14 : Nouveautés : les boutons gardent leur icône et le contour de leur couleur ; les anciennes mesures abandonnées restent accessibles à chaque visite.
 - 2026-12-13 : Les fiches des chiffres expliquent chaque chiffre ; « Nouveautés de l'application » ne montre plus que ce qui change dans l'application.
@@ -847,3 +874,36 @@
 - 2026-12-16 : la question à un assistant se pose dans « Les aides » ; dans les Nouveautés, une aide liée se déplie sur place et « Retour » ramène à votre page ; Dordogne (24) et Haute-Vienne (87) sont séparées dans les fiches.
 - 2026-12-16 : sous une fiche d'aide lue dans les Nouveautés, « Où s'adresser près de chez vous » (département au choix sur place) ; le bouton « Revenir à » reste pendant toute la visite, d'une partie à l'autre.
 - 2026-12-16 : Nouveautés : même dépliage partout (20 suivants, « Tout voir », « Tout replier ») ; renvois vers « Les aides » et « Comprendre le cadre », avec ce qui les distingue.
+- 2026-12-16 : « Comprendre le cadre », trois cartes en discussion sur le budget 2027 : prêt à taux zéro (moins de 35 ans, jeunes parents), tranches de l’impôt, frais de scolarité.
+- 2026-12-17 : les demandes copiées pour l’assistant en ligne ne commencent plus par un titre de travail (« PROMPT 1... »).
+- 2026-12-17 : fiche d’entretien rapide : elle vous parle avec « vous » d’un bout à l’autre.
+- 2026-12-17 : « Analyser ma candidature » : la réponse de l’assistant arrive en entier (elle pouvait disparaître avant la fin).
+- 2026-12-17 : entraînement à l’entretien : la fiche de fin parle avec « vous » et n’ajoute rien que vous n’ayez dit.
+- 2026-12-17 : « Analyser ma candidature » : les textes proposés n’ajoutent plus de tâches ni de qualités que vous n’avez pas dites.
+- 2026-12-17 : « Découvrir mes compétences » : les questions vous vouvoient et le récit remis au propre ne contient que ce que vous avez dit.
+- 2026-12-17 : « Un CV, plusieurs métiers » : la recherche d’offres vous vouvoie et écarte les annonces retirées ou pourvues.
+- 2026-12-17 : « Cohérence de mon dossier » : le bilan de l’entretien avancé vous parle directement (« vous ») au lieu de parler de « la candidate ».
+- 2026-12-17 : « Comparer mes pistes » : « dans le temps » vous parle avec « vous », les questions « pour aller plus loin » sont plus courtes, et une condition comme « pas de permis » est bien notée comme une condition à lever.
+- 2026-12-17 : « Les aides » : l'assistant en ligne vous vouvoie et pose deux questions au plus à la fois ; « Comprendre les chiffres » : le chiffre demandé s'affiche mieux dans la carte de résultat.
+- 2026-12-17 : « Bien utiliser l’IA » : les demandes pour le mail de candidature et pour expliquer un trou dans le parcours évitent mieux les accords au masculin ou au féminin.
+- 2026-12-18 : « Employeurs près de chez moi » : dix employeurs de Thiviers ajoutés après contrôle du registre officiel et de la carte (récolte pilote, Dordogne).
+- 2026-12-18 : « Employeurs près de chez moi » : une centaine de fiches ajoutées en Dordogne et environ 160 en Haute-Vienne (commerces, garages, restaurants, entreprises) après contrôle du registre officiel et de la carte ; cinq structures ajoutées à « Qui fait quoi ».
+- 2026-12-18 : « Employeurs près de chez moi » : près de 180 employeurs ont maintenant le lien direct vers leur page de recrutement.
+- 2026-12-18 : « Créer un nouveau CV » : après une réinitialisation, la page de l'assistant ne reprend plus les propositions de l'ancien CV.
+- 2026-12-18 : « M'entraîner à l'entretien » : l'assistant ne reçoit plus de qualités par défaut que la personne n'a pas choisies.
+- 2026-12-19 : recherche de l'accueil : un sigle court (RSA, ATS) fait sortir d'abord le bon résultat.
+- 2026-12-19 : « Créer un nouveau CV » : le métier choisi s'affiche sous le nom que la personne a cliqué, et le conseil sur le nombre de missions est le même partout.
+- 2026-12-19 : CV : une compétence retirée sur « Votre profil » ne figure plus sur le CV.
+- 2026-12-19 : « Lettre et entretien en version rapide » : une certification n'apparaît plus deux fois, les phrases d'attente nomment le bon document, et « Copier le texte » de la fiche d'entretien copie au lieu de télécharger un fichier.
+- 2026-12-19 : « Ce qui compte pour moi » : les consignes sur le nombre de réponses sont plus claires.
+- 2026-12-19 : « Explorer les métiers » : les métiers du questionnaire s'affichent par groupes de 30 ; la demande d'offres suit le département choisi et propose les métiers des employeurs dès la première visite.
+- 2026-12-19 : « Employeurs près de chez moi » : une soixantaine d adresses d employeurs de nouveau affichées après vérification.
+- 2026-12-19 : « Explorer les métiers », « Partir de vos envies » : les métiers proposés s'affichent eux aussi par groupes de 30.
+- 2026-12-19 : « Mon plan » et « Ce qui compte pour moi » : quelques phrases corrigées (tournures sans accord au masculin, sans « on », ponctuation).
+- 2026-12-19 : « Mon plan » : une difficulté de santé s'affiche sous la phrase concernée, elle ne passe plus devant le plan.
+- 2026-12-19 : « Mon plan » distingue une maladie déjà suivie d'une simple inquiétude ; la fiche « La santé » mentionne la MDPH (aussi dans « Regard extérieur »).
+- 2026-12-19 : fiche « Se nourrir » : accents rétablis.
+- 2026-12-19 : « Employeurs près de chez moi » : 24 grandes entreprises de Dordogne ajoutées.
+- 2026-12-19 : « Employeurs près de chez moi » : 38 grandes entreprises de Haute-Vienne ajoutées.
+- 2026-12-19 : « Employeurs près de chez moi » : adresses affichées en double et liens qui ne menaient nulle part retirés.
+- 2026-12-19 : « Employeurs près de chez moi » : plus de quatre cents employeurs de Dordogne ajoutés (commerces, garages, artisans, bâtiment).

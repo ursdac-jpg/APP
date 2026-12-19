@@ -30,7 +30,7 @@ Comment cela se passe-t-il ? Le groupe reste petit, une quinzaine de personnes a
 
 Un exemple : à Livry-Gargan, en Seine-Saint-Denis, dix chercheurs d'emploi seniors, avec ou sans reconnaissance de handicap, ont travaillé sur le portrait. Ils ont découvert des portraits dans un lieu culturel, travaillé en ateliers l'image de soi, la confiance et les idées reçues, puis chacun a fait réaliser son portrait professionnel par un photographe, utilisable sur un CV ou sur les réseaux sociaux. Ils ont enfin présenté leur portrait à des entreprises du territoire.
 
-Trois idées reçues à écarter. Il ne s'agit pas de former aux métiers de la culture : l'art est un support, et ce qu'il révèle (confiance, coopération, prise de parole) sert dans tous les secteurs. La rencontre finale n'est pas un spectacle : c'est un échange avec des recruteurs. Et on ne s'inscrit pas en ligne : c'est le conseiller France Travail qui propose l'action, lorsqu'elle a du sens dans le parcours de la personne.
+Trois idées reçues à écarter. Il ne s'agit pas de former aux métiers de la culture : l'art est un support, et ce qu'il révèle (confiance, coopération, prise de parole) sert dans tous les secteurs. La rencontre finale n'est pas un spectacle : c'est un échange avec des recruteurs. Et il n'y a pas d'inscription en ligne : c'est le conseiller France Travail qui propose l'action, lorsqu'elle a du sens dans le parcours de la personne.
 
 Que dit France Travail des résultats ? Selon l'organisme, six participants sur dix sont en emploi dans les douze mois, et la grande majorité sont relancés dans une dynamique de retour à l'emploi. Ce sont les chiffres annoncés par France Travail, pas une garantie pour chaque personne.
 

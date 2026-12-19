@@ -10,7 +10,7 @@ frein: true
 verifie_le: 2026-12-15
 lexique:
   - terme: "ASPA"
-    definition: "allocation de solidarité aux personnes âgées, qu’on appelle le minimum vieillesse"
+    definition: "allocation de solidarité aux personnes âgées, appelée le minimum vieillesse"
   - terme: "Carsat"
     definition: "la caisse de retraite du privé"
 voir_aussi_lexique:
@@ -38,7 +38,7 @@ maj_resume: "2026-12-15 : la fiche indique maintenant le montant le plus élevé
 collecte: seniors.collecte.md
 ---
 
-On l’appelle le minimum vieillesse. Elle complète une petite retraite, ou remplace une retraite absente, pour les personnes qui vivent en France.
+C’est ce qui s’appelle le minimum vieillesse. Elle complète une petite retraite, ou remplace une retraite absente, pour les personnes qui vivent en France.
 
 ## En bref
 

@@ -2,7 +2,7 @@
  {
   "theme": "Emploi et ruptures de contrat",
   "quand": "21 jours pour répondre",
-  "situation": "Vous êtes licencié pour motif économique et on vous propose un contrat de sécurisation professionnelle",
+  "situation": "Vous êtes licencié pour motif économique et un contrat de sécurisation professionnelle vous est proposé",
   "resume": "Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé.",
   "fiche": "emploi-csp",
   "rayon": "emploi",
@@ -16,7 +16,7 @@
   "resume": "La contestation se fait devant le conseil de prud'hommes, dans les 15 jours qui suivent la remise de l'avis. Passé ce délai, elle n'est plus recevable.",
   "fiche": "handicap-inaptitude-medecine-du-travail",
   "rayon": "handicap",
-  "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus",
+  "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible",
   "verifie_le": "2026-11-27"
  },
  {

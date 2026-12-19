@@ -736,7 +736,7 @@ function _regardExterieurRenduPistesRessourcesListe(liste) {
       // conseille d'aller sur le site X" -- jamais juste un nom cliquable
       // isolé, pour que l'invitation soit sans ambiguïté.
       // Consigne 147 (C3, maquette validée le 07/11/2026) : plus de lien dans la phrase, le NOM de la structure est un bouton (composant commun modules/boutons-communs/logique.js).
-      ligneSite = '<p class="regard-exterieur-piste-invite">On vous conseille d\'aller sur le site de cet organisme :</p><p class="mb-2">' + boutonExterneHtml(p.url, p.libelle) + '</p>';
+      ligneSite = '<p class="regard-exterieur-piste-invite">Rendez-vous sur le site de cet organisme :</p><p class="mb-2">' + boutonExterneHtml(p.url, p.libelle) + '</p>';
     }
     var ligneMotsCles = '';
     if (p.motsCles.length) {
@@ -744,7 +744,7 @@ function _regardExterieurRenduPistesRessourcesListe(liste) {
       // à chercher" SEUL -- la liste de mots-clés elle-même reste en texte
       // normal, jamais en gras (source de confusion signalée).
       ligneMotsCles = '<p class="regard-exterieur-piste-motscles">&#128161; <strong>Mots-clés à chercher :</strong> ' + p.motsCles.map(echapperAttribut).join(', ') + '</p>' +
-        '<p class="text-muted small">On vous invite à taper ces mots-clés dans votre moteur de recherche (Google...) pour trouver des informations à ce sujet.</p>';
+        '<p class="text-muted small">Tapez ces mots-clés dans votre moteur de recherche (Google...) pour trouver des informations à ce sujet.</p>';
     }
     return '<div class="regard-exterieur-piste"><p class="regard-exterieur-piste-titre">' + nomEchappe + '</p>' + ligneSite + ligneMotsCles + '</div>';
   }).join('');

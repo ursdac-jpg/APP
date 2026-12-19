@@ -25,7 +25,7 @@ revisions:
   - "2026-11-04 : l'orientation vers l'emploi accompagné (demande à la MDPH, préconisation par Cap emploi, France Travail, l'employeur ou la mission locale) est confirmée ; la présence « dans chaque département » de Cap emploi n'est pas sur la page (retirée) ; le lien avec l'employeur est assuré par la plateforme"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (travail-emploi-cap-emploi (lue au navigateur), service-public-emploi-accompagne (12/01/2026))"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Deux formes d’accompagnement existent quand on a une reconnaissance de travailleur handicapé : Cap emploi, vers l’emploi et pour s’y maintenir, et l’emploi accompagné, plus durable, avec un même référent."
+phrase_generale: "Deux formes d’accompagnement existent avec une reconnaissance de travailleur handicapé : Cap emploi, vers l’emploi et pour s’y maintenir, et l’emploi accompagné, plus durable, avec un même référent."
 maj_resume: "2026-12-15 : la fiche sur Cap emploi et l’emploi accompagné est refaite au nouveau format."
 collecte: handicap.collecte.md
 ---
@@ -46,7 +46,7 @@ Pour être orienté vers la bonne formule, parlez-en à votre conseiller ou à l
 
 ## Comment ça se passe
 
-1. On entre dans l’emploi accompagné sur **décision de la MDPH**, ou sur **orientation de Cap emploi ou de France Travail**.
+1. L’entrée dans l’emploi accompagné se fait sur **décision de la MDPH**, ou sur **orientation de Cap emploi ou de France Travail**.
 2. Parlez-en à votre conseiller ou à la MDPH pour choisir la bonne formule.
 
 ## Où s'adresser

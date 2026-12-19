@@ -1,7 +1,7 @@
 ---
 id: handicap-inaptitude-medecine-du-travail
 rayon: handicap
-titre: "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus"
+titre: "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible"
 pour_qui: "Utile si votre santé rend votre poste difficile, ou si le médecin du travail parle d'aménagement ou d'inaptitude."
 tags: [médecine du travail, visite de reprise, aménagement de poste, inaptitude, reclassement, licenciement pour inaptitude]
 territoire: national

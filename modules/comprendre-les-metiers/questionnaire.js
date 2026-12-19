@@ -245,7 +245,7 @@ function cmqvCalculerResultat(etat) {
   etat.q.ordre = null;
   etat.q.resultat = { calcul: calcul, date: _cmqvDateDuJour() };
   etat.q.terminee = true;
-  etat.plusRes = false;
+  etat.nbMetiersQ = 0;
   etat.vue = 'resultat';
   if (typeof trackEvenement === 'function') { trackEvenement('comprendre_metiers_questionnaire_termine', { etat: calcul.etat }); }
 }
@@ -262,19 +262,19 @@ function _cmqvBarresHTML(calcul, classes) {
   }).join('');
 }
 
+// Six métiers d'abord, puis la suite par groupes (cmvBoutonMetiersDePlus, index.js).
+var CMQV_METIERS_D_ABORD = 6;
 function cmvCartesMetiersLettres(lettres, etat) {
   var liste = cmlMetiersPourLettres(lettres);
-  var vus = etat.plusRes ? liste : liste.slice(0, 6);
+  var vus = liste.slice(0, etat.nbMetiersQ || CMQV_METIERS_D_ABORD);
   var html = '<div class="metier-cartes-grille">' + vus.map(function (x) {
     var niv = x.niveau ? '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(x.niveau) + '</p>' : '';
     var lettresMetier = (x.lettres || '');
     return cmvCarteMetier(x.metier, '<div class="cml-let">' + cmvLettres(lettresMetier) + '</div>' + niv, { retenir: 3 });
   }).join('') + '</div>';
-  if (!etat.plusRes && liste.length > 6) {
-    html += '<div class="metier-voir-reste"><button type="button" class="btn btn-outline-primary" data-cml="plusRes"><i class="bi bi-chevron-down" aria-hidden="true"></i> Voir les ' + (liste.length - 6) + ' autres</button></div>';
-  }
-  return html;
+  return html + cmvBoutonMetiersDePlus(liste.length - vus.length, 'data-cml="plusMetiersQ"');
 }
+cmvEnregistrerAction('plusMetiersQ', function (el, etat) { etat.nbMetiersQ = (etat.nbMetiersQ || CMQV_METIERS_D_ABORD) + CMV_METIERS_DE_PLUS; });
 // « Comment vos réponses ont été lues » (consigne 499) : une ligne par lettre du code. Comptages : cmlChoixLus3 (logique.js). Jamais un jugement : chaque lettre est un goût de travail.
 function _cmqvBlocLu(lettres) {
   var lus = cmlChoixLus3(lettres);

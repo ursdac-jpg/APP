@@ -2,7 +2,7 @@
 id: budget-fichage-banque-de-france
 rayon: budget
 titre: "Je suis fiché à la Banque de France : ce que ça change, comment en sortir"
-pour_qui: "Utile si un crédit vous est refusé et qu'on vous parle d'un fichage à la Banque de France."
+pour_qui: "Utile si un crédit vous est refusé et qu'il est question d'un fichage à la Banque de France."
 tags: [FICP, fichage, interdit bancaire, Banque de France, incident de paiement, crédit, radiation, droit d'accès]
 territoire: national
 statut: actif
@@ -28,7 +28,7 @@ phrase_generale: "Être fiché à la Banque de France veut dire, le plus souvent
 collecte: budget.collecte.md
 ---
 
-« Être fiché à la Banque de France » veut dire, le plus souvent, être inscrit au FICP : le fichier des incidents de remboursement des crédits aux particuliers. On y est inscrit après des impayés répétés sur un crédit, ou dès le dépôt d'un dossier de surendettement.
+« Être fiché à la Banque de France » veut dire, le plus souvent, être inscrit au FICP : le fichier des incidents de remboursement des crédits aux particuliers. L'inscription arrive après des impayés répétés sur un crédit, ou dès le dépôt d'un dossier de surendettement.
 
 Ce que ça change : l'inscription n'interdit pas légalement de demander un crédit. Mais les banques consultent ce fichier avant d'accorder un prêt, donc en pratique, elle bloque souvent l'accès au crédit.
 

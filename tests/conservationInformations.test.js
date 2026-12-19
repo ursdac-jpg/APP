@@ -144,16 +144,16 @@ test('LOT 3.0 : toutes les comportementales proposées par l\'assistant (même n
   assert.strictEqual(Array.from(reservoir.comportementales).filter((m) => m === 'MKCP1').length, 1, 'doublon');
 });
 
-test('LOT 3.4 : les qualités attendues pour le poste s\'ajoutent après les comportementales connues, dans la limite des places ; option décochée : aucune', () => {
+test('les qualités attendues pour le poste sont proposées, jamais ajoutées seules ; cochées, elles s\'affichent', () => {
   const donnees = ctx.construireDonneesPdfCV(creerDossier(), 'A4-detaille', false, false, null);
-  const opts = (extra) => Object.assign({ competencesProfessionnelles: [], competencesComportementales: ['MKCONNUE1', 'MKCONNUE2'], reservoirCompetences: { pro: [], comportementales: ['MKCONNUE1', 'MKCONNUE2', 'MKQ1', 'MKQ2', 'MKQ3', 'MKQ4'] },
-    qualitesAttenduesMetier: ['MKQ1', 'MKQ2', 'MKQ3', 'MKQ4'], placesQualitesMetier: 3 }, extra || {});
+  const opts = (extra) => Object.assign({ competencesProfessionnelles: [], competencesComportementales: ['MKCONNUE1'], reservoirCompetences: { pro: [], comportementales: ['MKCONNUE1', 'MKDOSSIER', 'MKQ1', 'MKQ2'] },
+    qualitesAttenduesMetier: ['MKQ1', 'MKQ2'] }, extra || {});
   const html = (o) => (ctx._pdfConstruireMaquette(donnees.objetCV, donnees.composition, o, '').pageHtml) || '';
-  const actif = html(opts());
-  ['MKCONNUE1', 'MKCONNUE2', 'MKQ1', 'MKQ2', 'MKQ3'].forEach((m) => assert.ok(actif.indexOf(m) !== -1, m + ' absent'));
-  assert.ok(actif.indexOf('MKQ4') === -1, 'au-delà des places laissées, la 4e qualité ne s\'affiche pas d\'office');
-  assert.ok(actif.indexOf('MKCONNUE1') < actif.indexOf('MKQ1'), 'les qualités connues passent avant les qualités attendues');
-  const inactif = html(opts({ qualitesMetierActives: false }));
-  assert.ok(inactif.indexOf('MKCONNUE1') !== -1);
-  ['MKQ1', 'MKQ2', 'MKQ3', 'MKQ4'].forEach((m) => assert.ok(inactif.indexOf(m) === -1, m + ' visible alors que l\'option est décochée'));
+  const defaut = html(opts());
+  assert.ok(defaut.indexOf('MKCONNUE1') !== -1);
+  ['MKQ1', 'MKQ2'].forEach((m) => assert.ok(defaut.indexOf(m) === -1, m + ' ajoutée d\'office'));
+  const plus = html(opts({ competencesComportementalesMax: 4 }));
+  assert.ok(plus.indexOf('MKDOSSIER') !== -1, 'le bouton « + » ajoute ce qui vient de la personne');
+  assert.ok(plus.indexOf('MKQ1') === -1, 'le bouton « + » n\'ajoute pas une qualité attendue');
+  assert.ok(html(opts({ competencesCompChoisies: ['MKCONNUE1', 'MKQ1'] })).indexOf('MKQ1') !== -1, 'cochée : affichée');
 });

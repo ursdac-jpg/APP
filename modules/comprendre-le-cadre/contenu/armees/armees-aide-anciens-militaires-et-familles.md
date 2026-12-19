@@ -46,7 +46,7 @@ Deux services différents, peu connus en dehors du monde militaire.
 - **L’ONaCVG** : les anciens combattants, les victimes de guerre et d’attentats, leurs conjoints ou partenaires survivants, les veufs, les orphelins et les pupilles de la Nation.
 - **Défense mobilité** : les militaires qui quittent l’armée et les conjoints de la communauté de Défense.
 
-> Les aides de l’Office complètent les aides habituelles : on vous demande d’abord d’avoir fait les autres demandes.
+> Les aides de l’Office complètent les aides habituelles : il vous est demandé d’avoir d’abord fait les autres demandes.
 
 ## Comment ça se passe
 

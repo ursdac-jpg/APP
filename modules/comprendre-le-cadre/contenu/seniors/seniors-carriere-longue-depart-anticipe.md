@@ -10,7 +10,7 @@ frein: false
 verifie_le: 2026-11-27
 lexique:
   - terme: "retraite anticipée pour carrière longue"
-    definition: "Possibilité de partir avant l'âge minimum de départ quand on a commencé à travailler tôt et cotisé un certain nombre de trimestres, tous régimes confondus."
+    definition: "Possibilité de partir avant l'âge minimum de départ après avoir commencé à travailler tôt et cotisé un certain nombre de trimestres, tous régimes confondus."
 voir_aussi_lexique:
   - carriere-longue
   - suspension-reforme-retraites-2026
@@ -25,7 +25,7 @@ ce_qui_change_souvent:
 chiffres:
   - "Âge minimum de départ | entre 62 et 64 ans selon l'année de naissance | seuil"
   - "Début d'activité | avant 16, 18, 20 ou 21 ans | seuil"
-  - "Trimestres en tout début d'activité | 5 trimestres, ou 4 si l'on est né entre le 1er octobre et le 31 décembre | duree"
+  - "Trimestres en tout début d'activité | 5 trimestres, ou 4 pour une naissance entre le 1er octobre et le 31 décembre | duree"
   - "Pension d'invalidité retenue | 2 trimestres au plus | duree"
   - "Autres périodes retenues | 4 trimestres au plus pour chaque type de période | duree"
   - "Suspension de la réforme | la réforme de 2023, jusqu'en 2028 (loi de financement de la Sécurité sociale pour 2026) | date"
@@ -34,7 +34,7 @@ revisions:
   - "2026-11-03 : relu sur Service Public : retraite anticipée pour carrière longue du salarié (vérifiée le 01/09/2026) et actualité du 15/07/2026 (mise à jour le 17/07/2026) sur la suspension de la réforme pour les carrières longues ; la mention d'une majoration pour enfant dans les trimestres cotisés, absente de la page, a été retirée"
   - "2026-11-03 : phrase sur les trimestres de majoration liés aux enfants ajoutée d'après la page du ministère du Travail « Retraite et parentalité » (publiée le 19/10/2026, ouverte le 03/11/2026), qui cite le décret n° 2026-700 du 29 juillet 2026 ; elle remplace la mention retirée plus tôt faute de source"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-carriere-longue (01/09/2026), service-public-retraite-carriere-longue-2026 (15/07/2026), travail-emploi-retraite-parentalite (lue au navigateur))"
-phrase_generale: "Quand on a commencé à travailler jeune, on peut partir à la retraite avant l'âge minimum normal, à condition de justifier d'une durée d'assurance cotisée suffisante. L'âge, la durée et les règles de calcul changent selon l'année de naissance et les réformes : vérifiez votre situation auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
+phrase_generale: "Après avoir commencé à travailler jeune, il est possible de partir à la retraite avant l'âge minimum normal, à condition de justifier d'une durée d'assurance cotisée suffisante. L'âge, la durée et les règles de calcul changent selon l'année de naissance et les réformes : vérifiez votre situation auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
 ---
 

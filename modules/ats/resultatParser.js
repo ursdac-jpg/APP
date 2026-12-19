@@ -63,6 +63,27 @@ function _atsNettoyerOrigine(v) {
   return ATS_ORIGINES_VALIDES.indexOf(v) !== -1 ? v : null;
 }
 
+// Un mot annonce « deja dans votre CV » doit s'y lire (constat du 16/12/2026 : « cariste » annonce present alors que le CV ne disait que « chariot elevateur »).
+// Comparaison sans accents ni traits d'union, sur le debut de chaque mot de 4 lettres ou plus (« inventaire » retrouve « inventaires »).
+// La moitie des mots suffit : « prise des repas » reste present quand le CV dit « repas ».
+var ATS_PETITS_MOTS_TERME = ['pour', 'avec', 'dans', 'leur', 'leurs', 'sous', 'chez', 'entre'];
+function _atsComparable(texte) {
+  return _atsNormaliser(texte).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/-/g, '');
+}
+function _atsTermeAncre(terme, cvNormalise) {
+  var cv = _atsComparable(cvNormalise);
+  var mots = _atsComparable(terme).split(/[^a-z0-9]+/).filter(function (m) { return m.length >= 4 && ATS_PETITS_MOTS_TERME.indexOf(m) === -1; });
+  if (!mots.length) { return true; }
+  var lus = mots.filter(function (m) { return cv.indexOf(m.slice(0, 5)) !== -1; }).length;
+  return lus * 2 >= mots.length;
+}
+
+// Le terme est-il ecrit tel quel (mots entiers) dans le passage ?
+function _atsContient(passage, terme) {
+  var mots = function (t) { return ' ' + _atsComparable(t).split(/[^a-z0-9]+/).filter(Boolean).join(' ') + ' '; };
+  return mots(passage).indexOf(mots(terme)) !== -1;
+}
+
 // --- Reconstruction d'une entree par liste --------------------------
 
 function _atsEntreeDejaExprime(brut, ctx) {
@@ -70,7 +91,13 @@ function _atsEntreeDejaExprime(brut, ctx) {
     ctx.anomalies.push('dejaExprime : entree sans terme, ecartee');
     return null;
   }
-  return { terme: brut.terme.trim(), origine: _atsNettoyerOrigine(brut.origine) };
+  var entree = { terme: brut.terme.trim(), origine: _atsNettoyerOrigine(brut.origine) };
+  if (ctx.cvNormalise && !_atsTermeAncre(entree.terme, ctx.cvNormalise)) {
+    ctx.anomalies.push('dejaExprime (' + entree.terme + ') : mot absent du CV soumis, range dans pasRetrouve');
+    ctx.nonAncres.push({ terme: entree.terme, origine: entree.origine, note: 'Ce mot ne figure pas tel quel dans votre CV. Si cela correspond à ce que vous avez fait, vous pouvez l’écrire.' });
+    return null;
+  }
+  return entree;
 }
 
 function _atsEntreePeutEtreFormuleAutrement(brut, ctx) {
@@ -310,7 +337,7 @@ function parserResultatAts(reponseCollee, cvTexte, deps, modeReference) {
     return base;
   }
 
-  var ctx = { anomalies: base.anomalies, cvNormalise: _atsNormaliser(cvTexte) };
+  var ctx = { anomalies: base.anomalies, cvNormalise: _atsNormaliser(cvTexte), nonAncres: [] };
   if (!ctx.cvNormalise) {
     base.anomalies.push('CV soumis vide ou absent : les extraits ne peuvent pas etre verifies, listes ancrees sur le CV ecartees.');
   }
@@ -321,8 +348,15 @@ function parserResultatAts(reponseCollee, cvTexte, deps, modeReference) {
   base.dejaExprime = _atsListe(obj.dejaExprime, _atsEntreeDejaExprime, ctx);
   base.peutEtreFormuleAutrement = _atsListe(obj.peutEtreFormuleAutrement, _atsEntreePeutEtreFormuleAutrement, ctx)
     .slice(0, 5); // plafond du prompt (section 4)
-  base.pasRetrouve = _atsListe(obj.pasRetrouve, _atsEntreePasRetrouve, ctx);
+  base.pasRetrouve = ctx.nonAncres.concat(_atsListe(obj.pasRetrouve, _atsEntreePasRetrouve, ctx));
   base.aVerifier = _atsListe(obj.aVerifier, _atsEntreeAVerifier, ctx);
+
+  // Un mot deja ecrit dans l'extrait cite n'est pas « a formuler autrement » : il est deja la.
+  base.peutEtreFormuleAutrement = base.peutEtreFormuleAutrement.filter(function (e) {
+    if (!_atsContient(e.extraitCV, e.terme)) { return true; }
+    base.dejaExprime.push({ terme: e.terme, origine: e.origine });
+    return false;
+  });
 
   _atsDedoublonner(base, ctx);
 
@@ -330,6 +364,7 @@ function parserResultatAts(reponseCollee, cvTexte, deps, modeReference) {
   // Un motReference distinct par changement (section 5 du prompt), plafond 3.
   var motsVus = {};
   base.changementsPrioritaires = base.changementsPrioritaires.filter(function (c) {
+    if (_atsContient(c.phraseCV, c.motReference)) { return false; }
     var k = _atsNormaliser(c.motReference);
     if (motsVus[k]) { ctx.anomalies.push('changement en double sur « ' + c.motReference + ' », retire'); return false; }
     motsVus[k] = true;

@@ -232,6 +232,11 @@ function _cmaAssurerZone(e, type) {
 // La consigne complète à copier pour l'assistant : consigne(s) de l'application, puis ce que la personne donne (ou rien, pour « Copier la consigne »).
 function _cmaPromptComplet(suite) {
   var texte = suite || '';
+  // Consigne 995 : les appuis de la lettre (« Mes compétences », mots de la personne) suivent ses documents.
+  if (cmaLettreVoulue(_cmaEtat) && _cmaEtat.facon === 'depot' && typeof sectionAppuisLettreCourte === 'function') {
+    var appuis = sectionAppuisLettreCourte(true);
+    if (appuis) { texte = (texte ? texte + '\n\n' : '') + appuis; }
+  }
   var ids = cmaConsignes(_cmaEtat);
   for (var i = ids.length - 1; i >= 0; i--) {
     // La lettre demandée : le maximum de caractères choisi (même ligne que la lettre rapide) suit la consigne de la lettre.
@@ -361,6 +366,7 @@ function _cmaSyncLettre(e) {
   e.lettre.mode = max ? 'plafond' : 'libre';
   e.lettre.max = max || CMA_PLAFOND_DEFAUT;
 }
+var _cmaAppuisOuverts = false;   // consigne 995 : le bloc des appuis garde sa position d'un rendu à l'autre
 function _cmaHtmlBlocLettre(e) {
   var veut = cmaLettreVoulue(e), repondu = cmaLettreRepondue(e);
   if (veut) { _cmaSyncLettre(e); }
@@ -371,6 +377,9 @@ function _cmaHtmlBlocLettre(e) {
     '<div class="bloc-depli-corps">' + htmlExplicationRepliee('Pourquoi maintenant ?', '<p>L’assistant peut écrire en même temps, dans la même réponse, une <strong>lettre de motivation</strong> collée à l’offre d’emploi et cohérente avec votre CV. Une seule version. Vous la retrouverez sur la page « Vos documents ». <strong>Si vous ne la demandez pas maintenant, il faudra recommencer pour en avoir une.</strong></p>', 'C’est le moment de la demander.') +
     '<div class="assistant-jetons">' + jeton('non', 'Non, juste le CV', repondu && !veut) + jeton('oui', 'Oui, écrire aussi ma lettre', veut) + '</div>' +
     (veut && typeof htmlQuestionPlafondLettre === 'function' ? '<div class="mt-3">' + htmlQuestionPlafondLettre((dossier.preferencesIAParType && dossier.preferencesIAParType.lettre) || {}) + '</div>' : '') +
+    (veut && typeof _coLettreHtmlAppuis === 'function'
+      ? '<details class="bloc-depli mt-3" id="appuisExpress"' + (_cmaAppuisOuverts ? ' open' : '') + '><summary><span class="preparer-titre">Ajouter « Mes compétences » ou des mots à vous</span><span class="pilule-etat pe-info">à compléter</span></summary><div class="bloc-depli-corps">' + _coLettreHtmlAppuis({ pourExpress: true }) + '</div></details>'
+      : '') +
     '</div></details>';
 }
 
@@ -510,6 +519,11 @@ function _cmaBrancherPage(e, assistantChoisi) {
     });
   }
   // Question de la lettre : « Non, juste le CV » ou « Oui » (le maximum de caractères est posé comme dans la lettre rapide).
+  var blocAppuis = document.getElementById('appuisExpress');
+  if (blocAppuis && typeof _coLettreBrancherAppuis === 'function') {
+    blocAppuis.addEventListener('toggle', function () { _cmaAppuisOuverts = blocAppuis.open; });
+    _coLettreBrancherAppuis(_cmaRendre);
+  }
   Array.prototype.forEach.call(document.querySelectorAll('[data-cma-lettre]'), function (b) {
     b.addEventListener('click', function () {
       var veut = b.getAttribute('data-cma-lettre') === 'oui';
@@ -573,7 +587,7 @@ function _cmaBrancherPage(e, assistantChoisi) {
 
   // Fenêtre commune « Collez la réponse » : « Continuer » (barre du bas) lit la réponse, la range, puis ouvre DIRECTEMENT « Vos documents ».
   brancherCollageUniquePage({
-    suffixe: 'Cma', idAncre: 'fcRacineCma', rerendre: _cmaRendre, evenementBloque: 'cma_popup_bloque',
+    redaction: true, suffixe: 'Cma', idAncre: 'fcRacineCma', rerendre: _cmaRendre, evenementBloque: 'cma_popup_bloque',
     module: {
       videoCollage: 'coller-reponse',
       libelleSuite: 'Voir les modèles de CV',

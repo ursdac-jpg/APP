@@ -29,7 +29,7 @@ consignée dans `handicap.collecte.md`.
 | id | titre |
 |---|---|
 | `handicap-rqth-mdph` | La RQTH : à quoi ça sert, comment la demander |
-| `handicap-inaptitude-medecine-du-travail` | La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe si on ne peut plus |
+| `handicap-inaptitude-medecine-du-travail` | La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible |
 | `handicap-agefiph` | L'AGEFIPH : les aides pour l'emploi |
 | `handicap-cap-emploi-emploi-accompagne` | Cap emploi et l'emploi accompagné |
 | `handicap-entreprise-adaptee-esat` | Travailler en entreprise adaptée ou en ESAT : quelles différences ? |

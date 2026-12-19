@@ -2674,12 +2674,12 @@ function _comprendreLesChiffresLignesSynthese(d) {
     if (!e || !e.valeur) { return ''; }
     var tend = _comprendreLesChiffresTendance(carte, e);
     var na = get('na'), fr = get('fr', true);
-    var meme = function (x) { return x && x.valeur && _comprendreLesChiffresMemeNature(e.valeur, x.valeur) ? '<span class="chiffre">' + _comprendreLesChiffresEchappe(x.valeur) + '</span>' : '&#8212;'; };
+    var meme = function (x) { return x && x.valeur && _comprendreLesChiffresMemeNature(e.valeur, x.valeur) ? '<span class="chiffre">' + _comprendreLesChiffresEchappe(x.valeur) + '</span>' : 'Non comparé'; };
     return '<tr><td>' + _comprendreLesChiffresEchappe(carte.q.replace(/\s*\?$/, '')) + '</td>' +
       '<td><span class="chiffre">' + _comprendreLesChiffresEchappe(e.valeur) + '</span></td>' +
-      '<td>' + (tend ? tend.fleche + ' ' + tend.mot : '&#8212;') + '</td>' +
-      '<td>' + (carte.comparerTerr ? meme(na) : '&#8212;') + '</td>' +
-      '<td>' + (carte.comparerTerr ? meme(fr) : '&#8212;') + '</td></tr>';
+      '<td>' + (tend ? tend.fleche + ' ' + tend.mot : 'Non comparé') + '</td>' +
+      '<td>' + (carte.comparerTerr ? meme(na) : 'Non comparé') + '</td>' +
+      '<td>' + (carte.comparerTerr ? meme(fr) : 'Non comparé') + '</td></tr>';
   });
 }
 

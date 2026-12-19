@@ -760,6 +760,8 @@ function _comprendreLeCadreChargerStructuresRayon(id, onCharge, onErreur) {
     }).catch(function (e) { if (migre) { throw e; } return ''; }));
     // Fiches « inaccessibles pour l'instant » (lien caché, message neutre) : s'il manque, aucune fiche n'est en attente.
     lectures.push(fetch('modules/mon-territoire/contenu/en-attente.txt').then(function (reponse) { return reponse.ok ? reponse.text() : ''; }).catch(function () { return ''; }));
+    // Fiches à vérifier (non montrées) et points exacts de la carte, comme dans « Qui fait quoi ».
+    ['a-verifier.txt', 'points-carte.txt'].forEach(function (nom) { lectures.push(fetch('modules/mon-territoire/contenu/' + nom).then(function (reponse) { return reponse.ok ? reponse.text() : ''; }).catch(function () { return ''; })); });
   }
   Promise.all(lectures).then(function (resultats) {
     var texteCollecte = resultats[0], liensVerifies = resultats[1];
@@ -778,13 +780,18 @@ function _comprendreLeCadreChargerStructuresRayon(id, onCharge, onErreur) {
     if (resultats.length > 2 && resultats[2]) {
       var aujourdhui = new Date().toISOString().slice(0, 10);
       var commune = (typeof mtCommuneInfoMemorisee === 'function') ? mtCommuneInfoMemorisee() : null;
-      var lignesRepertoire = mtAppliquerAttente('lieux', mtParserLieux(resultats[2]).lignes, mtAttenteParCle(mtParserAttente(resultats[3] || '').lignes));
+      var toutesLignes = mtAppliquerAttente('lieux', mtParserLieux(resultats[2]).lignes, mtAttenteParCle(mtParserAttente(resultats[3] || '').lignes));
+      var lignesRepertoire = mtAppliquerVerification('lieux', toutesLignes, resultats[4], resultats[5]);
+      var montrees = {}, cachees = {};
+      lignesRepertoire.forEach(function (l) { montrees[l.id] = true; });
+      toutesLignes.forEach(function (l) { if (!montrees[l.id]) { cachees[l.id] = true; } });
+      structures = structures.filter(function (x) { return !cachees[x.id]; });
       var parId = {};
       lignesRepertoire.forEach(function (l) { parId[l.id] = mtLieuEnStructure(l, aujourdhui, commune); });
       // Adresse, date, portée, type et couverture viennent du répertoire ; le texte reste celui du rayon.
       structures = structures.map(function (x) {
         var o = parId[x.id];
-        return o ? { id: x.id, titre: x.titre, detail: x.detail, url: o.url, verifie: o.verifie, date: o.date, portee: o.portee, type: o.type, couvre: o.couvre, enAttente: o.enAttente, telephone: o.enAttente ? o.telephone : undefined } : x;
+        return o ? { id: x.id, pointCarte: o.pointCarte, titre: x.titre, detail: x.detail, url: o.url, verifie: o.verifie, date: o.date, portee: o.portee, type: o.type, couvre: o.couvre, enAttente: o.enAttente, telephone: o.enAttente ? o.telephone : undefined } : x;
       });
       if (migre) {
         var duRepertoire = mtLieuxDuRayon(lignesRepertoire, id).map(function (l) { return parId[l.id]; });
@@ -2367,7 +2374,7 @@ function _comprendreLeCadreRenduAccueil() {
     '</div>' +
     '<p class="small text-muted mb-4" id="comprendreLeCadreRechercheVide" hidden>Aucun rayon ne correspond à cette recherche.</p>' +
     '<div class="comprendre-le-cadre-encart mb-3">' +
-      '<p class="mb-2"><strong>Vous ne trouvez pas, ou votre situation touche plusieurs sujets ?</strong> Décrivez-la avec vos mots, on prépare une recherche pour vous.</p>' +
+      '<p class="mb-2"><strong>Vous ne trouvez pas, ou votre situation touche plusieurs sujets ?</strong> Décrivez-la avec vos mots, une recherche sera préparée pour vous.</p>' +
       '<button type="button" class="btn btn-primary" data-comprendre-le-cadre-ouvrir-orienteur>' +
         '<i class="bi bi-search"></i> Affiner ma recherche' +
       '</button>' +
@@ -2504,7 +2511,7 @@ function _comprendreLeCadreRenduOrienteur() {
     '<h1><i class="bi bi-search"></i> Affiner ma recherche</h1>' +
     '<p class="fs-6">Deux façons de trouver les bons sujets. La première si vous savez nommer votre situation. La seconde si c\'est plus flou.</p>' +
     '<h2 class="h5 fw-bold mt-4 mb-1">1. Cochez ce qui vous concerne</h2>' +
-    '<p class="small text-muted mb-2">Vous pouvez en cocher plusieurs. Ce n\'est pas un avis sur vous : on vous montre juste les rayons à regarder.</p>' +
+    '<p class="small text-muted mb-2">Vous pouvez en cocher plusieurs. Ce n\'est pas un avis sur vous : c’est juste pour vous montrer les rayons à regarder.</p>' +
     '<div class="comprendre-le-cadre-orienteur-cases mb-3" id="comprendreLeCadreOrienteurCases">' +
       ORIENTEUR_CASES.map(function (c) {
         return '<button type="button" class="comprendre-le-cadre-case" data-comprendre-le-cadre-case="' + c.r + '">' +

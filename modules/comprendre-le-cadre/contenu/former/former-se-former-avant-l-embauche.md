@@ -55,4 +55,4 @@ Pendant la formation, vous restez stagiaire de la formation professionnelle, ave
 
 Si vous êtes en situation de handicap : la préparation individuelle est adaptée à vos besoins, avec par exemple un rythme de formation adapté, une formation à temps partiel et les aménagements nécessaires. Elle peut aller jusqu'à 600 heures. D'après France Travail, 3 personnes en situation de handicap sur 4 retrouvent un emploi dans les six mois qui suivent cette formation courte, qui est prise en charge en totalité par France Travail. Le nombre de ces formations pour ce public a augmenté de plus de 25 % entre 2024 et 2025.
 
-Ces formations passent toujours par un conseiller France Travail : c'est avec lui qu'on repère l'offre, qu'on monte le dossier et qu'on choisit l'organisme. Parlez-en dès qu'un poste vous intéresse.
+Ces formations passent toujours par un conseiller France Travail : c'est avec lui que se fait le repérage de l'offre, le montage du dossier et le choix de l'organisme. Parlez-en dès qu'un poste vous intéresse.

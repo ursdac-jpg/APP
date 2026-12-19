@@ -71,7 +71,7 @@ Le site ou l’application **Mon compte formation**, votre conseiller **France T
 
 > **Comment présenter votre demande :** Sur Mon compte formation ou auprès de votre conseiller, vous pouvez indiquer que vous voulez financer une formation avec votre CPF et demander ce qu’il vous resterait à payer, et si un abondement est possible.
 
-[Financer sa formation quand on est demandeur d’emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)
+[Financer sa formation en étant demandeur d’emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)
 
 [Les aides moins connues pour financer une formation](fiche:former/former-aides-moins-connues-financer-formation)
 

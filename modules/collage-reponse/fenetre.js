@@ -144,14 +144,14 @@ function activerFenetreCollage(config) {
   var suffixe = config.suffixe || 'Fc';
   var mode = config.mode === 'complement' ? 'complement' : 'reponse';
   var etat = config.etatInitial || (mode === 'complement' ? 'pret' : 'ouvert');
-  var morceaux = [], silencieux = false, echecApresSuite = false, venaitDeCoupe = false, texteFinal = '', echecPerso = null, avertissementRecu = '';
+  var morceaux = [], silencieux = false, echecApresSuite = false, venaitDeCoupe = false, texteFinal = '', echecPerso = null, avertissementRecu = '', notesRecu = [];
   var lirePressePapiers = config.lirePressePapiers || function () {
     return (navigator.clipboard && navigator.clipboard.readText) ? navigator.clipboard.readText() : Promise.reject(new Error('presse-papiers indisponible'));
   };
 
   function entree() {
     return { etat: etat, mode: mode, passage: config.passage || '', silencieux: silencieux, echecApresSuite: echecApresSuite, pieces: morceaux.length,
-      echecPersonnalise: echecPerso, avertissement: avertissementRecu, nomAssistant: _fcEchapper(config.nomAssistant || ''), conseilAssistant: config.conseilAssistant || '', module: config.module || {} };
+      echecPersonnalise: echecPerso, avertissement: avertissementRecu, notes: notesRecu, nomAssistant: _fcEchapper(config.nomAssistant || ''), conseilAssistant: config.conseilAssistant || '', module: config.module || {} };
   }
   function el(nom) { return racine.querySelector('[data-fc="' + nom + '"]'); }
   function message(texte) { var z = el('message'); if (z) { z.textContent = texte || ''; } }
@@ -174,7 +174,7 @@ function activerFenetreCollage(config) {
       traiter(valeur, venaitDeCoupe);
     });
     lier('retourAuto', function () { etat = venaitDeCoupe ? 'coupe' : (mode === 'complement' ? 'pret' : 'pret'); dessiner(); });
-    lier('recommencer', function () { avertissementRecu = ''; echecPerso = null; morceaux = []; silencieux = false; echecApresSuite = false; venaitDeCoupe = false; texteFinal = ''; etat = 'pret'; dessiner(); });
+    lier('recommencer', function () { notesRecu = []; avertissementRecu = ''; echecPerso = null; morceaux = []; silencieux = false; echecApresSuite = false; venaitDeCoupe = false; texteFinal = ''; etat = 'pret'; dessiner(); });
     lier('echecAction', function () { if (config.onEchecAction) { config.onEchecAction(); } });
     lier('changer', function () { if (config.onChangerAssistant) { config.onChangerAssistant(); } });
     Array.prototype.forEach.call(racine.querySelectorAll('[data-fc-info]'), function (b) {
@@ -214,7 +214,7 @@ function activerFenetreCollage(config) {
       var analyseSeul = analyserCompletude(seul, { exigerFin: !!config.exigerFin });
       var verdictSeul = (analyseSeul.statut === 'complete' && typeof config.verifier === 'function') ? config.verifier(seul) : { ok: true };
       if (analyseSeul.statut === 'complete' && !(verdictSeul && verdictSeul.ok === false)) {
-        morceaux = [seul]; texteFinal = seul; echecApresSuite = false; avertissementRecu = (verdictSeul && verdictSeul.avertissement) || ''; etat = 'recu'; dessiner(); return;
+        morceaux = [seul]; texteFinal = seul; echecApresSuite = false; notesRecu = (verdictSeul && verdictSeul.notes) || []; avertissementRecu = (verdictSeul && verdictSeul.avertissement) || ''; etat = 'recu'; dessiner(); return;
       }
       echecApresSuite = true; etat = 'echec'; dessiner(); return;
     }
@@ -223,7 +223,7 @@ function activerFenetreCollage(config) {
     } else if (analyse.statut === 'complete') {
       var verdict = (typeof config.verifier === 'function') ? config.verifier(assemble.texte) : { ok: true };
       if (verdict && verdict.ok === false) { echecApresSuite = estSuite; echecPerso = verdict.personnalise || config.echecParDefaut || null; etat = 'echec'; }
-      else { morceaux = liste; texteFinal = assemble.texte; echecApresSuite = false; avertissementRecu = (verdict && verdict.avertissement) || ''; etat = 'recu'; }
+      else { morceaux = liste; texteFinal = assemble.texte; echecApresSuite = false; notesRecu = (verdict && verdict.notes) || []; avertissementRecu = (verdict && verdict.avertissement) || ''; etat = 'recu'; }
     } else {
       echecApresSuite = estSuite; echecPerso = config.echecParDefaut || null; etat = 'echec';
     }

@@ -75,6 +75,7 @@ function pmcMessageOffres(o) {
   if (o.niveau && o.voieFormation) { L.push('Si l’un de ces métiers demande un niveau plus élevé que le mien, dis-le et indique aussi les formations qui y mènent.'); }
   L.push('');
   L.push('Réponds en français simple, clair et facile à comprendre, sans jargon, pour que tout le monde puisse suivre : explique brièvement les sigles et les mots techniques.');
+  L.push('Vouvoie-moi du début à la fin, sans jamais me tutoyer. Écris le nom de chaque employeur et de chaque structure comme il s’écrit en France, sans le traduire en anglais. N’affiche pas de carte.');
   L.push('');
   L.push('Donne le plus d’informations utiles possible :');
   L.push('- D’ABORD, les offres actuellement publiées pour ' + ceMetier + ', avec leurs liens et leurs dates. Si une offre semble récente mais que sa date ou son état n’est pas certain, ne l’écarte pas : place-la dans une petite liste « Offres à vérifier » en disant ce qui manque ;');
@@ -84,6 +85,7 @@ function pmcMessageOffres(o) {
   L.push('- ce qui est demandé en général pour ' + ceMetier + ' (diplôme, habilitation, permis), si tu le trouves, avec la source.');
   L.push('');
   L.push('Sources : privilégie France Travail, les sites des employeurs et des collectivités, l’Onisep, les centres de formation. Indique pour chaque information sa source et sa date. Ne compte jamais une offre dont l’année est inconnue ou dont la date est dépassée. Si tu ne trouves pas, écris « non trouvé » : n’invente rien.');
+  L.push('Ouvre la page de chaque offre avant de la citer : si elle dit que l’offre est close, expirée ou plus en ligne, ne la cite pas. Une offre publiée ou mise à jour il y a plus de deux mois ne va jamais avec les offres actuelles : place-la dans « Offres à vérifier ».');
   L.push('Tu peux me proposer des pistes de réflexion, mais ne choisis pas à ma place.');
   L.push('Présentation : un petit récapitulatif simple au début, puis les offres, puis les structures à contacter. Termine par une courte rubrique sur les limites de la recherche : ce que tu n’as pas pu vérifier. Réponds en français.');
   return L.join('\n');

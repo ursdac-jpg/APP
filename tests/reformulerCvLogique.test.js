@@ -118,6 +118,11 @@ test('nettoyerStruct : ligne "informations complementaires" jamais confondue ave
   assert.deepEqual(s.informationsComplementaires, ['Sophie Martin', '29 ans - Bergerac (24)', 'Disponible immediatement']);
 });
 
+test('un intitulé recopié à l’identique n’est pas compté comme rapproché', () => {
+  const lignes = _reformulerCvResumeChangements({ competences: [{ intitule: 'Entretien du logement', origine: 'Entretien du logement.' }] });
+  assert.equal(lignes.length, 2);
+});
+
 // ---------- _reformulerCvResumeChangements ----------
 
 test('resumeChangements : compte les competences avec origine, garde les 2 lignes fixes', () => {
@@ -227,4 +232,11 @@ test('nettoyerStruct : le lieu des experiences et le centre des formations sont 
   assert.equal(s.formations[0].etablissement, 'CFA');
   assert.equal(s.formations[0].lieu, 'Tulle');
   assert.equal(s.formations[0].niveau, 'CAP');
+});
+
+test('texteFinalProposition : sans date, rien n’est écrit ; une seule année ne se répète pas', () => {
+  const texte = _reformulerCvTexteFinalProposition({ experiences: [{ poste: 'Bénévole', entreprise: 'Expérience personnelle' }, { poste: 'Agent', entreprise: 'Clinique', dateDebut: '2021', dateFin: '2021' }] });
+  assert.ok(!/Aujourd’hui/.test(texte));
+  assert.match(texte, /Bénévole - Expérience personnelle\n/);
+  assert.match(texte, /Agent - Clinique \(2021\)/);
 });

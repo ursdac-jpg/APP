@@ -1587,3 +1587,8 @@ Un seul niveau d'effort par lot, un seul changement d'effort sur la série (haut
 ## Séance du 16/12/2026 : « Les aides » clos (consigne 973)
 
 - [CLOS 16/12/2026] Page « Les aides » : guide de toutes les aides, « Décrire ma situation », page de présentation, film (1 min 46 s), branchements (aide, visite guidée, recherche, disquette).
+
+## Séance du 19/12/2026 : vérification des cartes et des parcours close (consigne 997)
+
+- [CLOS le 19/12/2026] Vérification de chaque carte et de chaque parcours, corrections comprises (recherche des sigles, nom du métier, conseil sur les missions, compétences retirées du CV). Suivi : `docs/VERIFICATION_PARCOURS_2026-12-18.md`.
+- [À FAIRE] `[effort : haut]` Jouer en entier les trois modules restants (voir `docs/ETAT_DES_CHANTIERS.md`, Partie 0).

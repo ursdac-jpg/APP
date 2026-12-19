@@ -35,7 +35,7 @@ var MG_CLES_PDF_CONTENU = [
   'echelle', 'barresFines', 'regFormatCV', 'regSansAccroche', 'regLettreJointe', 'regRegroupementActif', 'regOrdreExperiences', 'ordrePersonnalise', 'rubriquesForceesColonne',
   'textesEdites', 'experiencesTout', 'experiencesChoisies', 'missionsParExperience', 'missionsChoisies', 'missionsGlobal', 'ordreExperiencesMien',
   'ordreFormationsMien', 'ordreFormations', 'ordreExpPersoMien', 'ordreExpPerso', 'certifsRubrique', 'ordreMissions', 'reglagesRubriquesMq',
-  'qualitesMetierActives', 'afficherCompPro', 'afficherCompComp', 'afficherMissionsFormation', 'competencesProMax', 'competencesComportementalesMax',
+  'afficherCompPro', 'afficherCompComp', 'afficherMissionsFormation', 'competencesProMax', 'competencesComportementalesMax',
   'competencesEnHaut', 'competencesRetirees', 'rubriquesRetirees', 'missionsRetirees', 'historiqueRetraits', 'avantA5', 'formatPrecedent', 'textesEditesMq',
   'formationsAvantExp', 'organisationPerso', 'ordrePersoRubriques', 'experiencePersoTout', 'experiencePersoChoisies', 'missionsParExpPerso',
   'missionsChoisiesExpPerso', 'texteParExpPerso', 'expPersoModeAffichage', 'formationsTout', 'formationsChoisies', 'missionsParFormation',

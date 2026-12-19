@@ -30,6 +30,12 @@
    chargement des <script> n'a pas d'impact.
    ============================================================ */
 
+// Ce que la personne a retiré sur « Votre profil » (croix) ne va pas sur son CV. Aussi lu par cvPdfDonnees.js, pour que la fiche du métier ne le rajoute pas.
+function cvSansCompetencesRetirees(liste, dossierSource) {
+  var retirees = (dossierSource && dossierSource.competencesProfilRetirees) || {};
+  return (liste || []).filter(function (c) { return !retirees[c]; });
+}
+
 function extraireDonneesCV(dossierSource) {
   var d = dossierSource || {};
   var id = d.identite || {};
@@ -74,9 +80,9 @@ function extraireDonneesCV(dossierSource) {
     // aucun titre explicite n'a encore ete choisi.
     titreCV: d.titreCV || d.metierCible || d.secteurCible || '',
     competences: {
-      savoirFaire: savoirFaire.slice(),
-      savoirEtre: savoirEtre.slice(),
-      savoirs: savoirs.slice()
+      savoirFaire: cvSansCompetencesRetirees(savoirFaire, d),
+      savoirEtre: cvSansCompetencesRetirees(savoirEtre, d),
+      savoirs: cvSansCompetencesRetirees(savoirs, d)
     },
     experiences: (d.experiences || []).map(function (e) {
       return {

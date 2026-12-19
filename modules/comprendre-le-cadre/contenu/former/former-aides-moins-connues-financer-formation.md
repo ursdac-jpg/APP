@@ -63,7 +63,7 @@ Votre conseiller **France Travail**, **Cap emploi** ou une **mission locale**, e
 
 > **Comment présenter votre demande :** À votre conseiller France Travail ou de Cap emploi, vous pouvez expliquer qu’il vous reste une partie de la formation à payer et demander s’il existe une bourse ou une aide pour la couvrir.
 
-[Financer une formation quand on cherche un emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)
+[Financer une formation pendant la recherche d’emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)
 
 [La Fondation de la 2ème Chance](fiche:former/former-fondation-deuxieme-chance)
 

@@ -28,11 +28,11 @@ phrase_generale: "Les employeurs pensent que l'intelligence artificielle aura un
 collecte: former.collecte.md
 ---
 
-Vous entendez peut-être dire que l'intelligence artificielle, c'est-à-dire les assistants en ligne capables de rédiger, de résumer ou de traduire, va faire disparaître des métiers. France Travail a posé la question aux employeurs : leurs réponses sont plus nuancées que ce que l'on entend souvent.
+Vous entendez peut-être dire que l'intelligence artificielle, c'est-à-dire les assistants en ligne capables de rédiger, de résumer ou de traduire, va faire disparaître des métiers. France Travail a posé la question aux employeurs : leurs réponses sont plus nuancées que ce qui s'entend souvent.
 
-Ce que mesure l'étude : pour la première fois, France Travail a posé la question aux employeurs. Un peu plus de 16 000 établissements ont été interrogés dans le cadre de l'enquête sur les besoins en main-d'œuvre de 2026. On leur a demandé ce qu'ils pensent de l'effet de l'intelligence artificielle, d'ici cinq ans, sur le principal métier de leur établissement. Ce sont des avis d'employeurs, pas des décisions déjà prises : à lire comme une tendance, jamais comme une promesse.
+Ce que mesure l'étude : pour la première fois, France Travail a posé la question aux employeurs. Un peu plus de 16 000 établissements ont été interrogés dans le cadre de l'enquête sur les besoins en main-d'œuvre de 2026. La question leur a été posée : que pensent-ils de l'effet de l'intelligence artificielle, d'ici cinq ans, sur le principal métier de leur établissement ? Ce sont des avis d'employeurs, pas des décisions déjà prises : à lire comme une tendance, jamais comme une promesse.
 
-Les résultats d'ensemble. Une petite minorité d'employeurs, environ 6 %, pense que l'intelligence artificielle pourrait faire beaucoup de tâches à la place des personnes : on parle alors d'emploi « automatisable ». Plus d'un tiers des employeurs, environ 35 %, pense qu'elle fera surtout gagner du temps sur un nombre limité de tâches : on parle d'emploi « augmenté », avec un outil qui aide et une personne qui garde l'essentiel du travail. Au total, environ 41 % des employeurs pensent qu'elle aura un effet, ce qui veut dire que la majorité en attend peu ou pas.
+Les résultats d'ensemble. Une petite minorité d'employeurs, environ 6 %, pense que l'intelligence artificielle pourrait faire beaucoup de tâches à la place des personnes : c'est alors un emploi dit « automatisable ». Plus d'un tiers des employeurs, environ 35 %, pense qu'elle fera surtout gagner du temps sur un nombre limité de tâches : c'est un emploi dit « augmenté », avec un outil qui aide et une personne qui garde l'essentiel du travail. Au total, environ 41 % des employeurs pensent qu'elle aura un effet, ce qui veut dire que la majorité en attend peu ou pas.
 
 L'effet est très différent selon les métiers.
 

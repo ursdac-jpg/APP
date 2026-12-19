@@ -54,6 +54,6 @@ Votre **conseiller France Travail** ou la **Mission locale**.
 
 > **Comment présenter votre demande :** À votre conseiller France Travail ou à la Mission locale, vous pouvez expliquer qu’une dépense vous empêche de chercher ou de prendre un travail et demander si vous avez droit à l’allocation ponctuelle.
 
-[Les aides quand on est jeune](fiche:jeunes/jeunes-aides-financieres)
+[Les aides financières pour les jeunes](fiche:jeunes/jeunes-aides-financieres)
 
 [La Mission locale](fiche:jeunes/jeunes-mission-locale-cej)

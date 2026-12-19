@@ -2,7 +2,7 @@
 id: accompagnement-insertion-par-activite-economique
 rayon: accompagnement
 titre: "L’insertion par l’activité économique : un vrai contrat et un salaire, avec un accompagnement"
-pour_qui: "Utile si vous êtes éloigné de l’emploi depuis longtemps et qu’on vous propose un chantier d’insertion, une entreprise d’insertion ou une association intermédiaire."
+pour_qui: "Utile si vous êtes éloigné de l’emploi depuis longtemps et qu’un chantier d’insertion, une entreprise d’insertion ou une association intermédiaire vous est proposé."
 tags: [insertion par l’activité économique, IAE, entreprise d’insertion, EI, association intermédiaire, AI, atelier et chantier d’insertion, ACI, ETTI, CDD d’insertion, CDDI, Pass IAE, salaire, chômage de longue durée, RSA]
 territoire: national
 statut: actif

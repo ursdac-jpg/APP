@@ -148,3 +148,7 @@ test('C19 : les titres rapides, l’entretien du module, l’essai et les autres
   assert.equal(familleVosDocuments({ essaiModeles: true, modeCreation: 'maj', preparationAssistant: true }).titre, 'Nos modèles de CV');
   assert.equal(familleVosDocuments({ docActif: 'cv', origine: 'bilan', preparationAssistant: true }).titre, 'Vos documents');
 });
+
+test('la lettre de la candidature express ne s’appelle pas « rapide »', () => {
+  assert.equal(familleVosDocuments({ modeCreation: 'maj', docActif: 'lettre', origineCma: true }).titre, 'Ma lettre de motivation');
+});

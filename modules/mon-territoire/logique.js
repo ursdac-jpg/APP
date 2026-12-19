@@ -324,6 +324,11 @@ function mtDateReleveMagasins(texte) {
   var m = /Relevé du (\d{4}-\d{2}-\d{2})/.exec(String(texte || ''));
   return m ? m[1] : '';
 }
+// Deux écritures d’une même adresse dans la même commune : le numéro local du magasin le dit. Les numéros nationaux (08, 09) ne prouvent rien.
+function mtMemeNumeroDeMagasin(a, b) {
+  var x = String(a || '').replace(/\D/g, ''), y = String(b || '').replace(/\D/g, '');
+  return x.length === 10 && x === y && !/^0[89]/.test(x);
+}
 // Ajoute les magasins générés aux enseignes du registre (mêmes objets, établissements complétés). Retourne le nombre de magasins ajoutés.
 function mtFusionnerMagasins(employeurs, parId) {
   var ajoutes = 0;
@@ -337,7 +342,7 @@ function mtFusionnerMagasins(employeurs, parId) {
     var ajoutesFiche = 0;
     gen.forEach(function (g) {
       var cle = mtNormaliser(g.commune);
-      var connu = liste.filter(function (x) { return mtNormaliser(x.commune) === cle && mtMemeAdresse(x.adresse, g.adresse, g.commune); })[0];
+      var connu = liste.filter(function (x) { return mtNormaliser(x.commune) === cle && (mtMemeAdresse(x.adresse, g.adresse, g.commune) || mtMemeNumeroDeMagasin(x.telephone, g.telephone)); })[0];
       var deja = !!connu;
       // Un magasin saisi à la main sans numéro reçoit celui du relevé ; un numéro saisi à la main n'est jamais remplacé.
       if (connu && !connu.telephone && g.telephone) { connu.telephone = g.telephone; connu.telephoneReleve = true; }
@@ -510,7 +515,7 @@ function mtLieuxDuRayon(lieux, rayon) {
 function mtLieuEnStructure(lieu, aujourdhuiIso, commune) {
   var ok = mtFraicheur(lieu.date, aujourdhuiIso) === 'recente';
   // Mail et adresse : montrés seulement avec une date de moins de 12 mois. Le téléphone s'affiche toujours (consigne 833).
-  return { id: lieu.id, titre: lieu.nom, detail: lieu.description, commune: lieu.commune || '', telephone: lieu.telephone || '', mail: ok ? (lieu.mail || '') : '', adresse: ok ? (lieu.adresse || '') : '', petite: mtPetiteStructure(lieu), enAttente: !!lieu.enAttente, coordonnees: ok && !!(lieu.telephone || lieu.mail || lieu.adresse || lieu.site), url: (ok && lieu.site) ? lieu.site : '', verifie: ok && !!lieu.site, date: ok ? lieu.date : '', portee: lieu.portee, type: lieu.type, couvre: mtZoneCouvre(lieu.zone, commune) };
+  return { id: lieu.id, pointCarte: lieu.pointCarte || '', titre: lieu.nom, detail: lieu.description, commune: lieu.commune || '', telephone: lieu.telephone || '', mail: ok ? (lieu.mail || '') : '', adresse: ok ? (lieu.adresse || '') : '', petite: mtPetiteStructure(lieu), enAttente: !!lieu.enAttente, coordonnees: ok && !!(lieu.telephone || lieu.mail || lieu.adresse || lieu.site), url: (ok && lieu.site) ? lieu.site : '', verifie: ok && !!lieu.site, date: ok ? lieu.date : '', portee: lieu.portee, type: lieu.type, couvre: mtZoneCouvre(lieu.zone, commune) };
 }
 
 // ------------------------------------------------------------
@@ -568,7 +573,7 @@ function mtCarteStructureHtml(s, o) {
     (s.petite ? ' <span class="badge text-bg-secondary ms-1"><i class="bi bi-people"></i> Petite structure locale</span>' : '') + '</span>' +
     (s.detail ? '<span class="d-block small">' + e(s.detail) + '</span>' : '') +
     (meta.length ? '<span class="d-block small text-muted">' + meta.map(e).join(' · ') + '</span>' : '');
-  if (s.adresse) { h += '<span class="d-block small mt-1"><i class="bi bi-geo-alt"></i> ' + bc.adresse(s.adresse, mtUrlCarte(s.titre + ', ' + s.adresse)) + '</span>'; }
+  if (s.adresse) { h += '<span class="d-block small mt-1"><i class="bi bi-geo-alt"></i> ' + bc.adresse(s.adresse, mtCarteDe(s.pointCarte, s.titre, s.adresse, '')) + '</span>'; }
   if (s.telephone) { h += '<span class="d-block small mt-1"><i class="bi bi-telephone"></i> <strong>' + mtTelephoneAffiche(s.telephone, o.appel) + '</strong></span>'; }
   if (s.mail) { h += '<span class="d-block small' + (s.telephone ? '' : ' mt-1') + '"><i class="bi bi-envelope"></i> ' + mtMailAffiche(s.mail, o.ecrire) + '</span>'; }
   if (s.verifie) { h += '<span class="d-flex align-items-start gap-2 mt-2"><i class="bi bi-globe2 mt-icone-site mt-2"></i>' + bc.externe(s.url, bc.libelleSite(s.titre), { petit: true }) + '</span>'; }
@@ -576,7 +581,7 @@ function mtCarteStructureHtml(s, o) {
   if (s.enAttente) { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-pause-circle"></i> ' + e(MT_MESSAGE_ATTENTE + (s.telephone ? MT_MESSAGE_ATTENTE_TELEPHONE : '')) + '</span>'; }
   else if (coord) { h += '<span class="comprendre-le-cadre-source-date">' + (contacts ? 'coordonnées' : 'adresse') + ' vérifiée' + (contacts ? 's' : '') + ' le ' + e(dateFr(s.date)) + '</span>'; }
   else { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-clock-history"></i> ' + e(o.texteNonVerifie || (s.telephone ? 'Coordonnées à revérifier : appelez avant de vous déplacer.' : (s.petite ? 'Coordonnées pas encore vérifiées ou à revérifier.' : 'Adresse pas encore vérifiée ou à revérifier.'))) + '</span>'; }
-  if (s.petite && coord) { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-info-circle"></i> Une petite structure : téléphonez ou écrivez avant de vous déplacer, les horaires peuvent changer.</span>'; }
+  if (s.petite && coord && (s.telephone || s.mail)) { h += '<span class="d-block small text-muted mt-1"><i class="bi bi-info-circle"></i> Une petite structure : ' + (s.telephone ? (s.mail ? 'téléphonez ou écrivez' : 'téléphonez') : 'écrivez') + ' avant de vous déplacer, les horaires peuvent changer.</span>'; }
   // Signalement d'une adresse fermée, d'un numéro faux ou d'un changement (05/11/2026) : le formulaire de retours existant (js/app.js), avec le nom de la structure déjà indiqué. o.signaler === false : sans le bouton.
   if (o.signaler !== false) { h += mtBoutonSignalerCarteHtml('Structure « ' + String(s.titre || '').slice(0, 80) + ' » (qui fait quoi)'); }
   return h + '</div>';
@@ -585,6 +590,92 @@ function mtCarteStructureHtml(s, o) {
 function mtBoutonSignalerCarteHtml(nomPage) {
   return '<button type="button" class="comprendre-le-cadre-signaler-lien" data-signaler-probleme="1" data-signaler-page="' + mtEchapperHtml(nomPage) + '"><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button>';
 }
+
+// ------------------------------------------------------------
+// Ce que les phrases ont le droit de dire (consigne 982, 16/12/2026) : « téléphonez » seulement quand un numéro est affiché.
+// ------------------------------------------------------------
+// 'tous' (un numéro pour chaque adresse), 'certains' ou 'aucun'.
+function mtNumeros(employeur) {
+  var e = employeur || {}, liste = e.etablissementsListe || [];
+  if (e.telephone) { return 'tous'; }
+  var n = liste.filter(function (x) { return x.telephone; }).length;
+  return n === 0 ? 'aucun' : (n === liste.length ? 'tous' : 'certains');
+}
+// La fiche porte la trace d'une activité constatée (deux preuves, voir docs/CHANTIER_VERIFICATION_ADRESSES_ET_ACTIVITE_2026-12-16.md).
+var MT_RE_ACTIVITE_CONSTATEE = /activité constatée le \d{2}\/\d{2}\/\d{4}/;
+function mtActiviteConstatee(fiche) { return MT_RE_ACTIVITE_CONSTATEE.test(String((fiche && fiche.source) || '')); }
+var MT_CONSEILS_CONTACT = {
+  tous: ['Téléphonez d’abord pour demander à qui remettre votre candidature.', 'Ayez votre CV à jour sur vous, ou envoyez-le avant.'],
+  certains: ['Un numéro est indiqué ? Téléphonez d’abord. Sinon, allez sur place et demandez à qui remettre votre CV.', 'Ayez votre CV à jour sur vous.'],
+  aucun: ['Allez sur place et demandez à qui remettre votre CV.', 'Ayez votre CV à jour sur vous.']
+};
+// L'encart d'un petit employeur, en HTML. `aUnSite` : un site est affiché, l'encart ne dit alors jamais « sans site internet ».
+function mtEncartPetitEmployeur(employeur, aUnSite) {
+  var numeros = mtNumeros(employeur);
+  var titre = aUnSite ? 'Petite entreprise locale' : 'Petite entreprise sans site internet';
+  if (numeros !== 'aucun') { return '<strong>' + titre + ' :</strong> présentez-vous sur place ou téléphonez.'; }
+  return '<strong>' + titre + '.</strong> ' + (mtActiviteConstatee(employeur) ? 'En activité à la dernière vérification. ' : '') +
+    'Nous n’avons pas son numéro : présentez-vous sur place.';
+}
+
+// ------------------------------------------------------------
+// Ce que « Voir sur la carte » cherche (consigne 981). Le texte du registre officiel est nettoyé : lieu-dit écrit devant un numéro, abréviations, commune répétée.
+// ------------------------------------------------------------
+var MT_ABREVIATIONS_VOIE = { rte: 'Route', av: 'Avenue', ave: 'Avenue', bd: 'Boulevard', bld: 'Boulevard', pl: 'Place', imp: 'Impasse', che: 'Chemin', chem: 'Chemin', all: 'Allée', fg: 'Faubourg', ld: 'Lieu-dit' };
+function mtRequeteCarte(nom, adresse, commune) {
+  var a = String(adresse || '').trim();
+  // « Ld Cassepierre 75 Avenue Emile Zola » : le numéro et la rue suffisent, le lieu-dit égare la carte.
+  a = a.replace(/^(?:ld|lieu[- ]dit)\s+[^,\d]+?\s+(?=\d+\s*(?:bis|ter)?\s+(?:rue|avenue|av\.?|route|rte|boulevard|bd|place|chemin|impasse|all[ée]e)\s)/i, '');
+  a = a.split(' ').map(function (mot) { var k = mot.toLowerCase().replace(/\.$/, ''); return Object.prototype.hasOwnProperty.call(MT_ABREVIATIONS_VOIE, k) ? MT_ABREVIATIONS_VOIE[k] : mot; }).join(' ');
+  var morceaux = [nom, a].filter(Boolean);
+  if (commune && mtNormaliser(a).indexOf(mtNormaliser(commune)) === -1) { morceaux.push(commune); }
+  return morceaux.join(', ');
+}
+
+// ------------------------------------------------------------
+// Point exact de la carte, fiche par fiche (contenu/points-carte.txt), quand le nom et l'adresse ne suffisent pas :
+// « registre | identifiant | où (Commune:adresse pour un employeur, adresse pour une structure) | recherche | date ». La recherche est un texte, ou « latitude,longitude ».
+// ------------------------------------------------------------
+var MT_COLONNES_POINTS = ['registre', 'id', 'adresse', 'recherche', 'date'];
+// Fiches ou adresses qu'on ne montre pas au public tant qu'elles ne sont pas vérifiées (contenu/a-verifier.txt) :
+// « registre | identifiant | où (Commune:adresse, ou adresse ; vide = toute la fiche) | raison | date ».
+var MT_COLONNES_A_VERIFIER = ['registre', 'id', 'adresse', 'raison', 'date'];
+// « Où » : « Commune:adresse » pour un employeur (une enseigne a une adresse par magasin), l'adresse seule pour une structure. Vide = toute la fiche.
+// Une adresse qui finit par « code postal Commune » doit être sur la fiche de cette commune (16/12/2026, leçon 9.297).
+function mtAdresseAutreCommune(adresse, commune) {
+  var m = String(adresse || '').replace(/\s*\([^)]*\)\s*$/, '').match(/\b\d{5}\s+([^,0-9]+)$/);
+  if (!m) { return false; }
+  var net = function (t) { return mtNormaliser(String(t).replace(/\s*cedex.*$/i, '')).replace(/\bste?\b/g, function (a) { return a === 'ste' ? 'sainte' : 'saint'; }).replace(/[-\s]+/g, ' '); };
+  return net(commune).indexOf(net(m[1])) !== 0;
+}
+
+function mtCleAdresse(registre, id, ou) { return registre + ':' + id + ':' + mtNormaliser(ou || ''); }
+function mtOuDe(x) { return x.commune + ':' + (x.adresse || ''); }
+function mtPointsParCle(texte) {
+  var m = {};
+  mtParserRegistre(texte, MT_COLONNES_POINTS).lignes.forEach(function (l) { m[mtCleAdresse(l.registre, l.id, l.adresse)] = l.recherche; });
+  return m;
+}
+// La porte unique de l'application pour ces deux fichiers : retire les fiches (ou les seules adresses d'une enseigne) à vérifier, et pose le point enregistré
+// (`pointCarte`) sur les adresses qui en ont un. Une fiche dont toutes les adresses sont retirées disparaît. Les fichiers absents ne changent rien.
+function mtAppliquerVerification(registre, lignes, texteAVerifier, textePoints) {
+  var caches = {}, points = mtPointsParCle(textePoints || '');
+  mtParserRegistre(texteAVerifier || '', MT_COLONNES_A_VERIFIER).lignes.forEach(function (l) { if (l.registre === registre) { caches[mtCleAdresse(registre, l.id, l.adresse)] = true; } });
+  return lignes.filter(function (f) {
+    if (caches[mtCleAdresse(registre, f.id, '')]) { return false; }
+    if (registre !== 'employeurs') {
+      var p = points[mtCleAdresse(registre, f.id, f.adresse)];
+      if (p) { f.pointCarte = p; }
+      return true;
+    }
+    var avant = (f.etablissementsListe || []).length;
+    f.etablissementsListe = (f.etablissementsListe || []).filter(function (x) { return !caches[mtCleAdresse(registre, f.id, mtOuDe(x))]; });
+    f.etablissementsListe.forEach(function (x) { var q = points[mtCleAdresse(registre, f.id, mtOuDe(x))]; if (q) { x.pointCarte = q; } });
+    return !avant || f.etablissementsListe.length > 0;
+  });
+}
+// L'adresse de carte : le point enregistré s'il existe, sinon le texte nettoyé.
+function mtCarteDe(point, nom, adresse, commune) { return mtUrlCarte(point || mtRequeteCarte(nom, adresse, commune)); }
 
 // ------------------------------------------------------------
 // Zones (décision D12) : « epci:200070647 ; commune:Bergerac ». Vide = zone pas encore relevée : on ne devine JAMAIS.
@@ -1026,7 +1117,7 @@ if (typeof module !== 'undefined') {
     mtTrierAlphabetique: mtTrierAlphabetique, mtEmployeursDuSecteur: mtEmployeursDuSecteur, mtCompterParSecteur: mtCompterParSecteur, mtPaginer: mtPaginer,
     MT_RAYONS: MT_RAYONS, MT_PORTEES: MT_PORTEES, MT_RAYONS_MIGRES: MT_RAYONS_MIGRES, MT_SOUS_BRANCHES: MT_SOUS_BRANCHES, MT_COLONNES_LIEUX: MT_COLONNES_LIEUX,
     mtDomaineDuRayon: mtDomaineDuRayon, MT_TYPES_SELON_COMMUNE: MT_TYPES_SELON_COMMUNE, MT_CLE_COMMUNE_INFO: MT_CLE_COMMUNE_INFO, mtParserZone: mtParserZone, mtZoneCouvre: mtZoneCouvre, mtOrdonnerParCommune: mtOrdonnerParCommune, mtNotesSelonCommune: mtNotesSelonCommune, mtCommuneInfoMemorisee: mtCommuneInfoMemorisee,
-    mtNbFacultativesFin: mtNbFacultativesFin, mtCompleterFin: mtCompleterFin, mtColonnesAEcrire: mtColonnesAEcrire, MT_COLONNES_FACULTATIVES_FIN: MT_COLONNES_FACULTATIVES_FIN, mtUrlCarte: mtUrlCarte, mtEstTelephone: mtEstTelephone, mtTelephoneAffiche: mtTelephoneAffiche, mtMailAffiche: mtMailAffiche, mtEstTactile: mtEstTactile,
+    mtNbFacultativesFin: mtNbFacultativesFin, mtCompleterFin: mtCompleterFin, mtColonnesAEcrire: mtColonnesAEcrire, MT_COLONNES_FACULTATIVES_FIN: MT_COLONNES_FACULTATIVES_FIN, mtUrlCarte: mtUrlCarte, mtNumeros: mtNumeros, mtActiviteConstatee: mtActiviteConstatee, MT_CONSEILS_CONTACT: MT_CONSEILS_CONTACT, mtEncartPetitEmployeur: mtEncartPetitEmployeur, mtRequeteCarte: mtRequeteCarte, MT_COLONNES_POINTS: MT_COLONNES_POINTS, MT_COLONNES_A_VERIFIER: MT_COLONNES_A_VERIFIER, mtCleAdresse: mtCleAdresse, mtPointsParCle: mtPointsParCle, mtCarteDe: mtCarteDe, mtAppliquerVerification: mtAppliquerVerification, mtAdresseAutreCommune, mtEstTelephone: mtEstTelephone, mtTelephoneAffiche: mtTelephoneAffiche, mtMailAffiche: mtMailAffiche, mtEstTactile: mtEstTactile,
     mtParserLieux: mtParserLieux, MT_MARQUE_PETITE_STRUCTURE: MT_MARQUE_PETITE_STRUCTURE, mtPetiteStructure: mtPetiteStructure, MT_RE_MAIL: MT_RE_MAIL, mtRayonMigre: mtRayonMigre, mtLieuxDuRayon: mtLieuxDuRayon, mtLieuEnStructure: mtLieuEnStructure, mtCarteStructureHtml: mtCarteStructureHtml, mtBoutonSignalerCarteHtml: mtBoutonSignalerCarteHtml, mtHrefTelephone: mtHrefTelephone, mtEchapperHtml: mtEchapperHtml, mtRechercherLieux: mtRechercherLieux, mtLieuxVisibles: mtLieuxVisibles, MT_DEPARTEMENTS: MT_DEPARTEMENTS, MT_DEPARTEMENT_PAR_DEFAUT: MT_DEPARTEMENT_PAR_DEFAUT, mtDepartement: mtDepartement, mtDepartementOuvert: mtDepartementOuvert, mtDepartementsOuverts: mtDepartementsOuverts, mtMajuscule: mtMajuscule, mtNomsDesDepartementsOuverts: mtNomsDesDepartementsOuverts, mtPhraseTerritoireNonCouvert: mtPhraseTerritoireNonCouvert, mtCommunesDuDepartement: mtCommunesDuDepartement, mtEmployeursDuDepartement: mtEmployeursDuDepartement, mtRequeteSensible: mtRequeteSensible, mtVerifierLieux: mtVerifierLieux,
     mtFreinsCorrespondants: mtFreinsCorrespondants, mtFreinParTitre: mtFreinParTitre, mtLieuxPourFrein: mtLieuxPourFrein, mtTypeDeFicheLexique: mtTypeDeFicheLexique, mtLieuxDuType: mtLieuxDuType,
     MT_MARQUE_PROSPECTION: MT_MARQUE_PROSPECTION, mtViaProspection: mtViaProspection, MT_MARQUE_PETIT_EMPLOYEUR: MT_MARQUE_PETIT_EMPLOYEUR, mtPetitEmployeur: mtPetitEmployeur, mtMessageAgencesNombreuses: mtMessageAgencesNombreuses, mtSeparerProspection: mtSeparerProspection,

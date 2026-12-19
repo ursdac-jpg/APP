@@ -1,7 +1,7 @@
 ---
 id: logement-aide-domiciliation
 rayon: logement
-titre: "Avoir une adresse quand on n’a pas de domicile stable"
+titre: "Avoir une adresse sans domicile stable"
 pour_qui: "Utile si vous dormez chez des proches, en centre d’hébergement, en caravane ou dehors."
 tags: [domiciliation, élection de domicile, sans adresse, sans domicile fixe, SDF, hébergé, recevoir son courrier, justificatif de domicile, CCAS]
 territoire: national

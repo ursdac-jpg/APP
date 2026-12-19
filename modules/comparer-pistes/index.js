@@ -1398,7 +1398,7 @@ function ouvrirComparerPistes() {
     var situationDetection = envoiIASituation('detection');
     return '<div class="bilan-preparer">' +
       htmlRetourReponseResultat(situationDetection) +
-      '<p class="text-muted small" style="margin-bottom:1rem;">Un assistant a lu ce que vous avez dit et propose des pistes, chacune avec une <strong>étiquette</strong>. Corrigez d’un clic si c’est faux, changez un nom, choisissez une couleur.</p>' +
+      '<p class="text-muted small" style="margin-bottom:1rem;">' + (etat.detectionFaite ? 'Un assistant a lu ce que vous avez dit et propose des pistes, chacune avec une <strong>étiquette</strong>.' : 'Chaque piste porte une <strong>étiquette</strong>.') + ' Corrigez d’un clic si c’est faux, changez un nom, choisissez une couleur.</p>' +
       listeHTML +
       (etat.pistes.length < _COMPARER_ANALYSE_MAX
         ? '<button type="button" class="btn btn-outline-secondary btn-sm" data-cp-ajouter-piste>+ Ajouter une piste</button>'
@@ -2955,6 +2955,7 @@ function ouvrirComparerPistes() {
     var scrollPrecedent = (_dernierEcranComparerRendu === ecran) ? (window.scrollY || window.pageYOffset || 0) : 0;
     _dernierEcranComparerRendu = ecran;
     var titre = COMPARER_TITRES_ECRANS[ecran] || '';
+    if (ecran === 1 && !etat.detectionFaite) { titre = 'Vos pistes'; }
     // Collecte : deux sous-étapes (choisir, coller) ne portent plus le même sous-titre.
     if (ecran === 2 && ((!etat.collecteSansAssistant && !etat.dossiersCollecte) || envoiIANouvelle('collecte'))) {
       titre += ' : ' + ({ coller: 'coller la réponse' }[envoiIAPhase('collecte')] || 'choisir l’assistant');

@@ -10,7 +10,7 @@ frein: true
 verifie_le: 2026-11-27
 lexique:
   - terme: "juge aux affaires familiales"
-    definition: "Le juge qui décide des questions familiales : résidence de l'enfant, pension alimentaire, droit de visite. On le saisit avec un formulaire."
+    definition: "Le juge qui décide des questions familiales : résidence de l'enfant, pension alimentaire, droit de visite. La saisie se fait avec un formulaire."
   - terme: "convention parentale"
     definition: "Un accord écrit entre les parents. Homologuée par le juge, elle a la même force qu'une décision de justice."
 voir_aussi_lexique:
@@ -32,11 +32,11 @@ collecte: parents-separes.collecte.md
 
 La pension alimentaire sert à payer ce dont l'enfant a besoin chaque jour : se nourrir, se loger, être soigné, étudier. Le parent chez qui l'enfant ne vit pas, ou vit moins, y contribue.
 
-Première voie : l'accord entre les parents. Ils peuvent écrire leur accord dans une convention, par exemple une convention parentale. Si cette convention est homologuée par le juge aux affaires familiales, elle a force exécutoire : on pourra la faire appliquer en cas d'impayé.
+Première voie : l'accord entre les parents. Ils peuvent écrire leur accord dans une convention, par exemple une convention parentale. Si cette convention est homologuée par le juge aux affaires familiales, elle a force exécutoire : elle pourra être appliquée de force en cas d'impayé.
 
 Deuxième voie : le juge. S'il n'y a pas d'accord, le juge aux affaires familiales fixe le montant. Il tient compte des ressources des deux parents, de la façon dont l'enfant est gardé (résidence principale chez un parent, alternée, ou plus réduite) et de ses besoins : âge, santé, handicap éventuel. Les revenus d'un nouveau conjoint ne s'ajoutent pas à ceux du parent, mais comptent dans les charges du foyer. Un simulateur peut donner une idée du montant : il est indicatif, et le juge peut décider d'un autre chiffre.
 
-Pour saisir le juge, on utilise le formulaire « Demande au juge aux affaires familiales ». L'avocat n'est pas obligatoire. Une aide juridictionnelle est possible sous conditions de ressources.
+Pour saisir le juge, il faut utiliser le formulaire « Demande au juge aux affaires familiales ». L'avocat n'est pas obligatoire. Une aide juridictionnelle est possible sous conditions de ressources.
 
 La pension est le plus souvent une somme versée chaque mois, tous les mois de l'année, vacances comprises. Elle ne s'arrête pas automatiquement à 18 ans : elle continue tant que l'enfant poursuit ses études et n'est pas autonome financièrement. Elle peut être revalorisée chaque année si le jugement prévoit une clause d'indexation, et révisée si les besoins de l'enfant ou les revenus des parents changent.
 

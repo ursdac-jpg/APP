@@ -65,10 +65,10 @@ var FREINS_REPERTOIRE = {
     niveau: 'vital',
     titre: 'Se nourrir',
     definition: 'Il vous arrive de sauter des repas, ou les fins de mois sont trop justes pour manger correctement. C\'est un besoin de base : il se regarde avant le reste, jamais en dernier.',
-    commentLever: 'Plusieurs reseaux d\'aide alimentaire existent partout en France, avec ou sans conditions selon les endroits. Une assistante sociale peut aussi ouvrir une aide d\'urgence rapide.',
+    commentLever: 'Plusieurs réseaux d\'aide alimentaire existent partout en France, avec ou sans conditions selon les endroits. Une assistante sociale peut aussi ouvrir une aide d\'urgence rapide.',
     pistesDeReflexion: [
-      'Est-ce une periode difficile ponctuelle, ou une situation qui dure depuis plusieurs mois ?',
-      'Avez-vous deja fait le point sur vos droits (RSA, prime d\'activite...) avec quelqu\'un ?'
+      'Est-ce une période difficile ponctuelle, ou une situation qui dure depuis plusieurs mois ?',
+      'Avez-vous déjà fait le point sur vos droits (RSA, prime d\'activité...) avec quelqu\'un ?'
     ],
     quiVoir: [
       'Le CCAS de votre commune (accueil, aide d\'urgence)',
@@ -162,7 +162,7 @@ var FREINS_REPERTOIRE = {
     niveau: 'vital',
     titre: 'La santé',
     definition: 'Une situation de santé, physique ou morale, pèse aujourd\'hui sur votre parcours. Ce n\'est pas un défaut : c\'est un point à prendre en compte, qui peut évoluer.',
-    commentLever: 'Un médecin traitant fait le point et oriente. Pour la santé psychique, un CMP propose des consultations gratuites, et le dispositif Mon Soutien Psy rembourse des séances avec un psychologue.',
+    commentLever: 'Un médecin traitant fait le point et oriente. Pour la santé psychique, un CMP propose des consultations gratuites, et le dispositif Mon Soutien Psy rembourse des séances avec un psychologue. Si ce point dure et gêne le travail, la MDPH peut étudier une reconnaissance (RQTH).',
     pistesDeReflexion: [
       'Ce point limite-t-il certains types de postes en particulier, ou toute démarche pour l\'instant ?',
       'Un suivi est-il déjà en place, ou reste-t-il à mettre en route ?'

@@ -29,12 +29,12 @@ La fiche « sans hébergement » a été écrite le 2026-09-04 à la demande de 
 | `logement-aides-au-logement-caf` | Les aides au logement de la CAF (APL, ALF, ALS) : qui y a droit ? |
 | `logement-droit-au-logement-opposable` | Le droit au logement opposable (DALO) : faire reconnaître un besoin prioritaire |
 | `logement-residences-sociales-fjt` | Se loger en résidence sociale, en foyer de jeunes travailleurs, ou par une association |
-| `logement-expulsion` | Menacé d'expulsion : les étapes de la procédure, ce qu'on peut faire (ajoutée le 2026-09-06) |
+| `logement-expulsion` | Menacé d'expulsion : les étapes de la procédure et ce que vous pouvez faire (ajoutée le 2026-09-06) |
 | `logement-demande-de-logement-social` | Demander un logement social : le numéro unique, les pièces, le renouvellement (ajoutée le 2026-09-06) |
 | `logement-proprietaire-sans-moyens-travaux` | J'ai hérité d'un logement sans pouvoir l'entretenir : à qui m'adresser (France Rénov', Anah, Action Logement, ADIL, SOLIHA ; chiffres dans trois fiches du Lexique ; ajoutée le 2026-10-27) |
 | `logement-cheque-energie-et-factures-impayees` | Payer sa facture d'énergie : le chèque énergie, et que faire en cas d'impayé |
 | `logement-aide-prime-demenagement` | La prime de déménagement |
-| `logement-aide-domiciliation` | Avoir une adresse quand on n’a pas de domicile stable |
+| `logement-aide-domiciliation` | Avoir une adresse sans domicile stable |
 | `logement-aide-mobili-jeune` | Mobili-Jeune : une aide au loyer en alternance |
 | `logement-aide-fsl-haute-vienne` | Haute-Vienne : le fonds de solidarité pour le logement |
 | `logement-aide-fsl-dordogne` | Dordogne : le fonds de solidarité pour le logement |

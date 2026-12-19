@@ -27,3 +27,10 @@ test('recherche de l’accueil : une demande prête de « Bien utiliser l’IA �
   // Jamais par les mots-clés larges : « emploi » n'affiche pas la liste des demandes.
   assert.ok(!cibles('emploi').some((c) => c.startsWith('fn:buia-modele-')));
 });
+
+test('recherche de l’accueil : un sigle de trois lettres commence un mot, jamais au milieu (« rsa », « ats »)', () => {
+  assert.ok(!cibles('rsa').includes('route:coherence-transversale'), 'rsa ne sort plus « conversation »');
+  assert.equal(vm.runInContext('contientRechercheERIP("une conversation", "rsa")', ctx), false);
+  assert.equal(vm.runInContext('contientRechercheERIP("le rsa jeune", "rsa")', ctx), true);
+  assert.equal(vm.runInContext('contientRechercheERIP("les candidats", "ats")', ctx), false);
+});

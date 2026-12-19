@@ -10,7 +10,7 @@ frein: true
 verifie_le: 2026-12-15
 lexique:
   - terme: "épicerie sociale et solidaire"
-    definition: "magasin où l’on achète des produits en payant une petite partie de leur prix, le plus souvent sur orientation d’un travailleur social"
+    definition: "magasin où les produits s’achètent en payant une petite partie de leur prix, le plus souvent sur orientation d’un travailleur social"
   - terme: "secours d’urgence"
     definition: "aide financière ponctuelle versée par le centre communal d’action sociale ou le département, en espèces, en bons ou en prise en charge d’une facture"
 voir_aussi_lexique:
@@ -31,7 +31,7 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : le fonds d'aide aux jeunes concerne les 18 à 25 ans selon la fiche Service-Public F13609 (vérifiée le 01/04/2026), ajoutée aux sources ; « moins de 26 ans » remplacé par « 18 à 25 ans »"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12-16 : la fiche est reformulée avec plus de douceur : elle invite à expliquer sa situation et ses difficultés pour s’alimenter ; les aides décrites sont inchangées."
-phrase_generale: "Quand s’alimenter ou payer une dépense qu’on ne peut pas reporter devient difficile, il existe des solutions immédiates : associations d’aide alimentaire, épiceries solidaires et aides d’urgence des services sociaux."
+phrase_generale: "Quand s’alimenter ou payer une dépense impossible à reporter devient difficile, il existe des solutions immédiates : associations d’aide alimentaire, épiceries solidaires et aides d’urgence des services sociaux."
 maj_resume: "2026-12-16 : la fiche sur l’aide alimentaire et les aides d’urgence est reformulée avec plus de douceur, sans rien changer aux aides décrites."
 collecte: budget.collecte.md
 ---
@@ -49,7 +49,7 @@ Ces solutions ne règlent pas le fond, mais elles laissent le temps de souffler.
 
 - **Aide alimentaire** : quatre grands réseaux sont présents partout, les **Restos du Cœur**, la **Banque alimentaire**, le **Secours populaire** et la **Croix-Rouge**. À côté, des épiceries solidaires et des associations locales.
 - **Paniers de produits à cuisiner** : en général une inscription une fois par an, en montrant que vos ressources sont insuffisantes, auprès de l’association ou avec l’aide d’un travailleur social.
-- **Repas chauds et colis d’urgence** : aucun critère de ressources. On vous propose ensuite de voir un travailleur social pour un accompagnement plus complet.
+- **Repas chauds et colis d’urgence** : aucun critère de ressources. Il vous est ensuite proposé de voir un travailleur social pour un accompagnement plus complet.
 - **Épicerie sociale et solidaire** : vous achetez les produits en payant une petite partie de leur prix, le plus souvent sur orientation d’un travailleur social. Les règles d’accès et la durée varient d’une épicerie à l’autre.
 - **Aide financière d’urgence** : un secours ponctuel, des bons alimentaires, la prise en charge d’une facture ou, pour les jeunes de 18 à 25 ans, le fonds d’aide aux jeunes.
 

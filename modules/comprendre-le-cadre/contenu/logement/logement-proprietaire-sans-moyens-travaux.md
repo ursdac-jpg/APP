@@ -34,7 +34,7 @@ revisions:
   - "2026-12 : ajout du changement de 2027 pour les travaux faits un par un, d'après le communiqué de l'Anah du 09/12/2026, lu le 15/12/2026."
   - "2026-12 : 2026-12-15 : relue le 15/12/2026 sans écart : MaPrimeRénov’ et France Rénov’ (service-public-maprimerenov, page vérifiée le 01/09/2026), MaPrimeAdapt’ (Service-Public), MaPrimeLogement Décent (page de France Rénov’), prêts et accompagnement social d’Action Logement (actionlogement-pret-travaux, actionlogement-pret-accession), conseil gratuit et neutre des ADIL (anil-reseau-adil) et changement de 2027 (anah-budget-2027) retrouvés sur leurs pages."
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Quand on est propriétaire d’un logement et qu’il faut y faire des travaux, plusieurs acteurs existent, chacun pour un besoin différent : France Rénov’, l’Anah, Action Logement et l’agence départementale d’information sur le logement."
+phrase_generale: "Pour les travaux d’un logement dont vous êtes propriétaire, plusieurs acteurs existent, chacun pour un besoin différent : France Rénov’, l’Anah, Action Logement et l’agence départementale d’information sur le logement."
 maj_resume: "2026-12-15 : la fiche sur les propriétaires sans moyens pour les travaux est refaite au nouveau format."
 collecte: logement.collecte.md
 ---

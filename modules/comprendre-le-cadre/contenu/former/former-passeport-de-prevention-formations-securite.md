@@ -19,7 +19,7 @@ sources:
 ce_qui_change_souvent:
   - "Les moyens de se connecter à son espace"
   - "Le partage de son passeport directement en ligne avec un employeur, annoncé pour une étape à venir"
-  - "Les formations que l'on peut ajouter soi-même"
+  - "Les formations qui peuvent être ajoutées par vous-même"
 revisions:
   - "2026-11-23 : fiche créée d'après l'actualité du Portail d'information du Passeport de prévention « Mon Passeport Prévention ouvre son espace aux travailleurs et aux demandeurs d'emploi » (publiée le 13/11/2026), page copiée par Denis le 23/11/2026 et relue en entier, ainsi que la liste des actualités du même site ; les pages d'aide (FAQ) citées par l'article n'ont pas été lues"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (passeport-prevention-espace-travailleurs-demandeurs-emploi (13/11/2026), moncompteformation (non ouverte : site bloqué))"

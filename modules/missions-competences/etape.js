@@ -88,6 +88,7 @@ function mcEtatNormalise(brut) {
     if (!x || typeof x !== 'object') { return; }
     var p = { miss: mcListeTexte(x.miss), comp: {} };
     MC_TYPES.forEach(function (t) { var l = mcListeTexte((x.comp || {})[t]); if (l.length) { p.comp[t] = l; } });
+    if (x.noms && typeof x.noms === 'object') { Object.keys(x.noms).forEach(function (c) { if (typeof x.noms[c] === 'string') { p.noms = p.noms || {}; p.noms[c] = x.noms[c]; } }); }
     e.panneau[id] = p;
   });
   var a = brut.ajoute || {};
@@ -430,12 +431,17 @@ function mcDefinirMetiers(etat, id, codes, ficheParCode) {
   return true;
 }
 
+// Une seule consigne sur le nombre de missions (panneau d'expérience et page « Missions et compétences »), alignée sur ce que le CV affiche par défaut (18/12/2026).
+var MC_CONSIGNE_MISSIONS = 'Votre CV en montre 3 au plus par expérience (moins s’il y a beaucoup d’expériences) ; ce nombre se règle à la mise en page.';
+
 // ---------- Traçabilité : ce qui vient du panneau d'expérience (consigne 390) ----------
 // Photographie de ce que la personne a choisi pour l'expérience, à la validation du panneau.
-function mcMarquerPanneau(etat, id) {
+// noms : { code: nom que la personne a cliqué }, parfois différent du nom officiel de la fiche.
+function mcMarquerPanneau(etat, id, noms) {
   var comp = {};
   MC_TYPES.forEach(function (t) { var l = mcCochees(etat, id, t); if (l.length) { comp[t] = l.slice(); } });
   etat.panneau[id] = { miss: mcMissionsChoisies(etat, id).slice(), comp: comp };
+  if (noms && Object.keys(noms).length) { etat.panneau[id].noms = noms; }
 }
 function mcViensDuPanneau(etat, id) { return !!(etat.panneau && etat.panneau[id]); }
 function mcOrigineMission(etat, id, texte) {

@@ -10,7 +10,7 @@ frein: false
 verifie_le: 2026-12-10
 lexique:
   - terme: "naturalisation par décret"
-    definition: "Voie principale pour devenir français quand on ne l'est pas par la naissance ou le mariage. La décision est prise par l'État, elle n'est jamais automatique."
+    definition: "Voie principale pour devenir français sans l'être par la naissance ou le mariage. La décision est prise par l'État, elle n'est jamais automatique."
   - terme: "examen civique"
     definition: "Questionnaire en français sur les valeurs, les institutions, l'histoire et la société françaises. Obligatoire depuis le 1er janvier 2026 pour la naturalisation et pour certaines cartes de séjour."
   - terme: "entretien d'assimilation"
@@ -44,7 +44,7 @@ maj_resume: "2026-12-10 : La fiche indique le prix du timbre (255 €), les cas 
 collecte: etranger.collecte.md
 ---
 
-La naturalisation par décret est la voie principale pour devenir français quand on ne l'est pas de naissance. C'est une demande, pas un droit : l'État décide.
+La naturalisation par décret est la voie principale pour devenir français sans l'être de naissance. C'est une demande, pas un droit : l'État décide.
 
 Les conditions générales sont les suivantes. Il faut en principe résider en France de façon régulière depuis cinq ans. Ce délai est réduit à deux ans si vous avez réussi deux années d'études supérieures en France. Il n'y a pas de durée minimale pour une personne réfugiée, ni pour une personne venant d'un pays où le français est une langue officielle, si le français est sa langue maternelle ou si elle a suivi au moins cinq années de scolarité en français. Il faut aussi vivre effectivement en France avec le centre de ses attaches, avoir des revenus stables et suffisants, un casier judiciaire compatible, et montrer son assimilation à la communauté française. Votre travail compte beaucoup : le service public présente l'insertion professionnelle comme une condition essentielle.
 

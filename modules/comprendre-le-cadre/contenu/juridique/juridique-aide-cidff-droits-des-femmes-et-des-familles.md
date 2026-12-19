@@ -1,7 +1,7 @@
 ---
 id: juridique-aide-cidff-droits-des-femmes-et-des-familles
 rayon: juridique
-titre: "Le CIDFF : s’informer sur ses droits quand on est une femme (Dordogne et Haute-Vienne)"
+titre: "Le CIDFF : pour les femmes, s’informer sur ses droits (Dordogne et Haute-Vienne)"
 pour_qui: "Utile si vous avez une question de droit, de famille, d’emploi ou de violences et que vous ne savez pas à qui vous adresser."
 tags: [CIDFF, droits des femmes, accès au droit, violences, emploi, formation, création d’entreprise, parentalité, santé, Périgueux, Bergerac, Limoges]
 territoire: region
@@ -49,7 +49,7 @@ C’est une mission d’intérêt général, déléguée par l’État, pour fac
 ## Comment ça se passe
 
 1. Appelez ou écrivez au centre de votre département pour savoir comment prendre rendez-vous.
-2. Dites simplement quelle est votre question : on vous indique le bon interlocuteur.
+2. Dites simplement quelle est votre question : le bon interlocuteur vous est indiqué.
 
 ## Où s'adresser
 

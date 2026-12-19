@@ -14,7 +14,7 @@ lexique:
   - terme: "SIAO"
     definition: "service intégré d’accueil et d’orientation, plateforme départementale unique qui gère le 115 et coordonne toutes les places d’hébergement"
   - terme: "domiciliation"
-    definition: "droit d’avoir une adresse administrative quand on n’a pas de logement stable, pour recevoir son courrier et accéder à ses droits"
+    definition: "droit d’avoir une adresse administrative sans logement stable, pour recevoir son courrier et accéder à ses droits"
 voir_aussi_lexique:
   - siao-115
   - accueil-de-jour
@@ -31,7 +31,7 @@ revisions:
   - "2026-11-05 : relu dans Chrome : page Service Public F2003 (vérifiée le 6 août 2026) : centre d'hébergement d'urgence pour tous publics, 115 accessible 24 h sur 24 ; page de la Dihal sur les accueils de jour et les maraudes : 115 géré par les SIAO, accueils de jour et maraudes, domiciliation par les accueils de jour et les CCAS ; l'annuaire de Service Public donne le 115 gratuit et ouvert 24 h sur 24 ; « sans condition de papiers ni de ressources », « on ne remet personne à la rue sans solution » et « se laver, laver son linge » ne figurent pas sur ces pages (retirés ou assouplis)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 : accueils de jour, maraudes et domiciliation confirmés sur les pages de la Dihal et du ministère des Solidarités (lues au navigateur) ; le 115 gratuit, jour et nuit, géré par le SIAO, confirmé par la page « Moderniser le 115 » de la Dihal, ajoutée aux sources"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
-phrase_generale: "Chercher un emploi est presque impossible quand on ne sait pas où dormir. Un réseau existe pour ces situations : le numéro gratuit d’hébergement d’urgence, les accueils de jour, les maraudes et la domiciliation."
+phrase_generale: "Chercher un emploi est presque impossible sans savoir où dormir. Un réseau existe pour ces situations : le numéro gratuit d’hébergement d’urgence, les accueils de jour, les maraudes et la domiciliation."
 maj_resume: "2026-12-15 : la fiche sur l’hébergement d’urgence est refaite au nouveau format."
 chiffres:
   - "Durée de la domiciliation | un an | duree"

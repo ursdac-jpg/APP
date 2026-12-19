@@ -33,7 +33,7 @@ function _ucpmP2HtmlSynthese(etat) {
   var exps = (s.experiences || []).map(function (e) {
     return '<div class="mb-2"><p class="mb-1"><strong>' + _ucpmEsc(e.intitule) + '</strong></p>' +
       (e.missionsPrincipales.length ? '<ul class="mb-1" style="padding-left:1.25rem;">' + e.missionsPrincipales.map(function (m) { return '<li>' + _ucpmEsc(m) + '</li>'; }).join('') + '</ul>' : '') +
-      (e.competencesRetirees.length ? '<p class="small mb-0" style="color:var(--text-muted);">Compétences qu’on en retire : ' + e.competencesRetirees.map(_ucpmEsc).join(', ') + '.</p>' : '') +
+      (e.competencesRetirees.length ? '<p class="small mb-0" style="color:var(--text-muted);">Compétences à retenir de cette expérience : ' + e.competencesRetirees.map(_ucpmEsc).join(', ') + '.</p>' : '') +
       '</div>';
   }).join('');
   return '<div class="cv-section" id="ucpmSynthese">' +

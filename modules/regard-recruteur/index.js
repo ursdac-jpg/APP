@@ -87,7 +87,7 @@ var RR_TITRES = {
   'choix-assistant': 'Choisir l’assistant',
   'coller': 'De retour : coller la réponse',
   'erreur-lecture': 'On n’a pas réussi à lire cette réponse',
-  'regard': 'Ce qu’on voit sur votre CV',
+  'regard': 'Ce qui se voit sur votre CV',
   'fiche': 'Votre fiche de préparation'
 };
 
@@ -1188,7 +1188,7 @@ function ouvrirRegardRecruteur() {
 
     var synthese = '<div class="rr-carte rr-synthese">' +
       '<p style="margin:0;font-size:1.02rem;">' + _rrEchapTexte(r.syntheseOuverture) + '</p>' +
-      '<p class="rr-detail" style="margin:.5rem 0 0;">Notre lecture est limitée : on part de ce que vous nous montrez, pas de votre CV complet en main. Et tous les recruteurs ne réagissent pas de la même façon. Ce sont des pistes, pas des vérités.</p>' +
+      '<p class="rr-detail" style="margin:.5rem 0 0;">Notre lecture est limitée : elle part de ce que vous montrez, pas de votre CV complet. Et tous les recruteurs ne réagissent pas de la même façon. Ce sont des pistes, pas des vérités.</p>' +
       '</div>';
 
     var bandeauCourt = r.cvCourt

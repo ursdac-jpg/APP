@@ -77,7 +77,7 @@ var MODULES_RECHERCHABLES = [
   { titre: 'Le refaire moi-même (Reprendre mon CV)', desc: 'Sans assistant : vous classez et vous vérifiez les informations de votre CV, puis vous choisissez un de nos modèles. Rien n’est reformulé.',
     motsCles: ['refaire mon cv moi meme', 'le refaire moi meme dans un modele', 'mon cv dans un modele', 'mettre mon cv en page', 'cv sans assistant', 'sans assistant', 'garder mes mots', 'ne rien changer a mon cv', 'changer la mise en page de mon cv', 'classer mon cv'], cible: 'route:cv-sans-assistant-intro' },
   { titre: 'Candidature express', desc: 'La façon la plus rapide de candidater : avec votre propre assistant en ligne, vous obtenez votre CV dans un modèle et, si vous le voulez, une lettre de motivation à nombre de caractères. Votre CV et l’offre d’emploi visée sont indispensables. Vous décidez du contenu, l’application s’occupe de la forme.',
-    motsCles: ['candidature express', 'candidature rapide', 'lettre avec nombre de caracteres', 'lettre a nombre de caracteres', 'directement aux modeles', 'aller directement aux modeles de cv', 'acces direct aux modeles', 'je sais utiliser un assistant', 'mon assistant en ligne', 'mon propre assistant', 'utiliser mon assistant', 'mon assistant me connait', 'donner mon cv a mon assistant', 'donner mon cv a un assistant', 'fichier de mon assistant', 'coller la reponse de mon assistant', 'cv a ma facon', 'lettre de recommandation', 'lettres de recommandation', 'recommandation', 'offre d emploi', 'deposer mes documents', 'cv et lettre'], cible: 'route:cv-mon-assistant-intro' },
+    motsCles: ['candidature express', 'candidature rapide', 'lettre de motivation', 'motivation', 'lettre pour un formulaire', 'lettre avec nombre de caracteres', 'lettre a nombre de caracteres', 'directement aux modeles', 'aller directement aux modeles de cv', 'acces direct aux modeles', 'je sais utiliser un assistant', 'mon assistant en ligne', 'mon propre assistant', 'utiliser mon assistant', 'mon assistant me connait', 'donner mon cv a mon assistant', 'donner mon cv a un assistant', 'fichier de mon assistant', 'coller la reponse de mon assistant', 'cv a ma facon', 'lettre de recommandation', 'lettres de recommandation', 'recommandation', 'offre d emploi', 'deposer mes documents', 'cv et lettre'], cible: 'route:cv-mon-assistant-intro' },
   { titre: 'Ma lettre de motivation', desc: 'Écrire une lettre de motivation avec un assistant, phrase par phrase.',
     motsCles: ['lettre', 'lettre de motivation', 'motivation', 'co-construire ma lettre', 'ecrire ma lettre de motivation', 'ecrire ma lettre avec l assistant'], cible: 'route:co-lettre' },
   { titre: 'M’entraîner à l’entretien', desc: 'S’entraîner aux questions d’un entretien, à l’écrit ou à l’oral.',
@@ -114,7 +114,7 @@ var MODULES_RECHERCHABLES = [
   { titre: 'Employeurs près de chez moi', desc: 'Trouver où envoyer votre candidature : des employeurs de votre département, par secteur.',
     motsCles: ['employeurs pres de chez moi', 'employeurs', 'trouver un employeur', 'ou postuler', 'ou envoyer ma candidature', 'entreprises qui recrutent', 'candidature spontanee'], cible: 'route:employeurs-intro', ouvertSi: 'mtOuvert' },
   { titre: 'Lettre et entretien en version rapide', desc: 'Dans « Mes documents » : une lettre de motivation et une préparation d’entretien d’embauche, sans le parcours complet.',
-    motsCles: ['lettre et entretien en version rapide', 'version rapide', 'lettre rapide', 'entretien rapide'], cible: 'carte:mesdocuments' },
+    motsCles: ['lettre et entretien en version rapide', 'version rapide', 'lettre rapide', 'entretien rapide', 'lettre de motivation', 'motivation', 'mail de candidature'], cible: 'carte:mesdocuments' },
   { titre: 'Comparer mes pistes', desc: 'Mettre 2 ou 3 pistes côte à côte, ou dans le temps, pour mieux comprendre ce que chacune implique.',
     motsCles: ['comparer mes pistes', 'comparer deux metiers', 'comparer des formations', 'orientation', 'aide a la decision', 'hesiter', 'hesitation', 'hesite entre deux metiers', 'choisir un metier', 'quel metier', 's orienter', 'reconversion'], cible: 'route:aide-decision-intro' },
   // Module « Un CV, plusieurs métiers » : `ouvertSi` = nom d'une variable globale qui doit etre vraie pour que ce resultat apparaisse
@@ -145,6 +145,11 @@ var MODULES_RECHERCHABLES = [
 // meme si la phrase tapee n'est pas contenue telle quelle dans un libelle : chaque mot utile tape doit commencer un mot du libelle.
 // `q` : texte deja passe dans normaliserTexte(). Les mots de moins de 3 lettres et les mots vides ne comptent pas ; il faut au moins 2 mots utiles.
 var MOTS_VIDES_RECHERCHE_ERIP = ['les', 'des', 'une', 'pour', 'mon', 'mes', 'dans', 'sur', 'avec', 'que', 'qui', 'est', 'entre', 'par'];
+// Un libellé (déjà normalisé) contient-il la saisie ? À 3 lettres ou moins, la saisie doit COMMENCER un mot : « rsa » ne sort plus « conversation » ni « transversale », « ats » ne sort plus « candidats » (18/12/2026).
+function contientRechercheERIP(libelleNormalise, q) {
+  if (q.length > 3) { return libelleNormalise.indexOf(q) !== -1; }
+  return (' ' + libelleNormalise.replace(/[^a-z0-9]+/g, ' ')).indexOf(' ' + q) !== -1;
+}
 function motsRechercheERIP(q) {
   return String(q || '').split(/[^a-z0-9]+/).filter(function (m) { return m.length >= 3 && MOTS_VIDES_RECHERCHE_ERIP.indexOf(m) === -1; });
 }
@@ -176,7 +181,7 @@ function rangFicheLexiqueERIP(f, q) {
 function rechercherBaseConnaissances(texte) {
   var q = normaliserTexte(String(texte || '')).trim();
   if (!q || q.length < 2) { return []; }
-  function correspond(libelle) { return normaliserTexte(libelle || '').indexOf(q) !== -1; }
+  function correspond(libelle) { return contientRechercheERIP(normaliserTexte(libelle || ''), q); }
   var motsTapes = motsRechercheERIP(q);
 
   var resultats = [];
@@ -192,7 +197,7 @@ function rechercherBaseConnaissances(texte) {
     return (m.motsCles || []).some(function (mc) {
       var s = normaliserTexte(mc);
       if (!s) { return false; }
-      if (s.indexOf(q) !== -1) { return true; }
+      if (contientRechercheERIP(s, q)) { return true; }
       return s.length >= 3 && q.indexOf(s) !== -1;
     });
   });
@@ -305,7 +310,7 @@ function rechercherBaseConnaissances(texte) {
         var s = normaliserTexte(syn || '');
         if (!s) { return false; }
         // mot tape contenu dans le synonyme ("voiture" -> "pas de voiture")
-        if (s.indexOf(q) !== -1) { return true; }
+        if (contientRechercheERIP(s, q)) { return true; }
         // synonyme assez long contenu dans une phrase tapee
         // ("je n'ai pas de voiture" -> "voiture") -- seuil >= 4 pour ne pas
         // matcher un synonyme court dans un mot sans rapport ("bus"/"business").
@@ -444,7 +449,7 @@ function rechercherBaseConnaissances(texte) {
       return (f.variantesRecherche || []).some(function (v) {
         var s = normaliserTexte(v || '');
         if (!s) { return false; }
-        if (s.indexOf(q) !== -1) { return true; }
+        if (contientRechercheERIP(s, q)) { return true; }
         return s.length >= 4 && q.indexOf(s) !== -1;
       });
     }).map(function (f) { return { id: f.id, titre: f.titre }; });
@@ -471,7 +476,7 @@ function rechercherBaseConnaissances(texte) {
     ];
     var motStructure = STRUCTURE_MOTS.some(function (m) {
       var s = normaliserTexte(m);
-      return s.indexOf(q) !== -1 || (s.length >= 4 && q.indexOf(s) !== -1);
+      return contientRechercheERIP(s, q) || (s.length >= 4 && q.indexOf(s) !== -1);
     });
     var estTypeStructure = function (id) {
       return typeof _LEXIQUE_FICHES_TYPE_STRUCTURE !== 'undefined' && _LEXIQUE_FICHES_TYPE_STRUCTURE[id];
@@ -481,7 +486,7 @@ function rechercherBaseConnaissances(texte) {
       if (correspond(f.titre)) { return true; }
       return (f.variantesRecherche || []).some(function (v) {
         var s = normaliserTexte(v || '');
-        return s && (s.indexOf(q) !== -1 || (s.length >= 4 && q.indexOf(s) !== -1));
+        return s && (contientRechercheERIP(s, q) || (s.length >= 4 && q.indexOf(s) !== -1));
       });
     }).map(function (f) { return { kind: 'fiche', id: f.id, titre: f.titre }; });
     var resultatsStruct = fichesStructure.slice();
@@ -514,7 +519,7 @@ function rechercherBaseConnaissances(texte) {
       if (correspond(f.titre)) { rang = 0; }
       else if ((f.tags || []).some(function (t) {
         var s = normaliserTexte(t || '');
-        return s && (s.indexOf(q) !== -1 || (s.length >= 4 && q.indexOf(s) !== -1));
+        return s && (contientRechercheERIP(s, q) || (s.length >= 4 && q.indexOf(s) !== -1));
       })) { rang = 1; }
       else if (libellesCorrespondentParMots(motsTapes, [f.titre].concat(f.tags || []))) { rang = 2; }
       return rang < 9 ? { rang: rang, fiche: f } : null;

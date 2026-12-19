@@ -43,7 +43,7 @@ test('Pont : un dossier nommé comme un fichier n\'est pas lu', () => {
 });
 
 test('Pont : lirePont rend les lignes nouvelles et compte celles que la veille connaît déjà (vrai dépôt, lecture seule)', () => {
-  const premiere = fs.readFileSync(path.join(RACINE, 'modules', 'mon-territoire', 'contenu', 'employeurs.txt'), 'utf8').split(/\r?\n/).filter((l) => l.trim() && l.charAt(0) !== '#')[0];
+  const premiere = fs.readFileSync(path.join(RACINE, 'modules', 'mon-territoire', 'contenu', 'employeurs.txt'), 'utf8').split(/\r?\n/).filter((l) => l.trim() && l.charAt(0) !== '#' && l.length < 1100)[0];
   const connue = premiere.split('|').slice(0, 10).join('|') + '|'; // même identifiant : connue
   const pont = P.creerPont(RACINE, { dossier: dossierPont({ 'employeurs.json': { version: 1, fichier: 'employeurs', lignes: [LIGNE, connue] } }) });
   const depot = creerDepot(RACINE, { pont: pont });

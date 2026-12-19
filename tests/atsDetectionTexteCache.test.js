@@ -67,3 +67,15 @@ test('au plus 3 extraits', () => {
   const r = detecterTexteCache(cv);
   assert.ok(r.extraits.length <= 3);
 });
+
+test('lignes ordinaires d’un CV (intitulés de poste datés) : jamais suspectes', () => {
+  const cv = 'Préparateur de commandes - LogiSud, 2019-2024\n- je préparais les colis\nEmployé polyvalent libre service - Carrefour Market Bordeaux Lac 2015 2019\n- mise en rayon';
+  assert.equal(detecterTexteCache(cv).suspect, false);
+});
+
+test('une longue liste de mots sur sa propre ligne reste repérée', () => {
+  const cv = 'Agent d’entretien - Propre Net, 2020-2025 : nettoyage des bureaux.\nautolaveuse monobrosse décapage vitrerie désinfection protocole autonomie rigueur polyvalence nacelle';
+  const r = detecterTexteCache(cv);
+  assert.equal(r.extraits.length, 1);
+  assert.match(r.extraits[0].bloc, /^autolaveuse/);
+});

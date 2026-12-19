@@ -1033,7 +1033,6 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // Epaisseur du bandeau reglee a la main sur l'apercu (poignee ronde, cvPdfPoigneesCv.js) : hauteur minimale en px, 0 = d'office ; remise a zero a chaque changement de modele.
 'var _cvPdfEnteteMin = 0;' +   // index de la forme en cours de reglage a la main (cadre sur l\'apercu), null sinon ; jamais gardee
 // LOT 3.5 : qualites attendues pour le poste visé (assistant) : COCHE par defaut ; decocher les retire du CV et de « Choisir ».
-'var _cvPdfQualitesMetierActives = true;' +
 // Cases « Afficher les competences professionnelles / comportementales » : cochees par defaut, decochees = rubrique retiree du CV.
 'var _cvPdfAfficherCompPro = true;' +
 'var _cvPdfAfficherCompComp = true;' +
@@ -1769,7 +1768,6 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // Allure Sobre, niveau 1 (decision de Denis, 2026-10-08) : des que la personne a CHOISI une couleur, elle se voit aussi sur les titres et le nom, en teinte sobre ; sinon le CV Sobre reste tel quel.
 '    sobreCouleurs: _pdfCouleurChoisieParLaPersonne(),' +
 '    coinCouleur: _cvPdfCoinCouleur,' +
-'    qualitesMetierActives: _cvPdfQualitesMetierActives,' +
 '    afficherCompetencesPro: _cvPdfAfficherCompPro,' +
 '    afficherCompetencesComportementales: _cvPdfAfficherCompComp,' +
 '    styleLieu: _cvPdfStyleLieu,' +
@@ -2061,7 +2059,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '    opts.competencesProfessionnelles = donnees.competencesProfessionnelles;' +
 '    opts.competencesComportementales = donnees.competencesComportementales;' +
 '    opts.qualitesAttenduesMetier = donnees.qualitesAttenduesMetier;' +
-'    opts.placesQualitesMetier = donnees.placesQualitesMetier;' +
+'    opts.competencesProAttendues = donnees.competencesProAttendues;' +
 '    opts.reservoirCompetences = donnees.reservoirCompetences;' +
 '    window.__cvPdfCompetencesInfo = { autoPro: opts.competencesProfessionnelles, autoComp: opts.competencesComportementales, pool: donnees.reservoirCompetences };' +
 '    resultat = window.parent._pdfConstruireStyleEtPage(donnees.objetCV, donnees.composition, opts);' +
@@ -4282,7 +4280,10 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  var ecart = eq.hPro - eq.hComp;' +
 '  if (Math.abs(ecart) < 45) { return l; }' +
 '  var aff = window.parent._mepCompetencesAffichees || {};' +
-'  var nPro = (aff.pro || []).length, nComp = (aff.comp || []).length, poolComp = (aff.poolComp || []).length;' +
+'  var nPro = (aff.pro || []).length, nComp = (aff.comp || []).length;' +
+'  var attendues = window.parent._mepQualitesMetier || [];' +
+// Seules les competences venant de la personne peuvent etre ajoutees par une suggestion ; les qualites attendues se cochent.
+'  var poolComp = (aff.poolComp || []).filter(function (x) { return (aff.comp || []).indexOf(x) !== -1 || attendues.indexOf(x) === -1; }).length;' +
 '  var proAvant = _cvPdfCompetencesProMax, compAvant = _cvPdfCompetencesComportementalesMax, choixAvant = _cvPdfChoixMq;' +
 '  try {' +
 '    if (ecart >= 45) {' +
@@ -4303,6 +4304,13 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '      }' +
 '      _cvPdfCompetencesComportementalesMax = compAvant;' +
 '      _pdfRafraichir();' +
+'    }' +
+// Des qualites attendues pour le metier restent a cocher : la suggestion ouvre la liste, elle n'ajoute rien.
+'    if ((aff.poolComp || []).some(function (x) { return (aff.comp || []).indexOf(x) === -1 && attendues.indexOf(x) !== -1; })) {' +
+'      l.push({ id: "eq-choisir-comp", equilibre: true, libelle: "Équilibre : des qualités à choisir",' +
+'        titre: "Choisir des qualités qui me ressemblent",' +
+'        detail: "Ouvre la liste « Les montrer et les choisir » : cochez seulement les qualités qui vous ressemblent.",' +
+'        picto: "deux", changes: [{ cle: "__ouvrirChoix", valeur: "comp" }] });' +
 '    }' +
 '    if (!_cvPdfChoixMq.competencesProChoisies && nPro > 4) {' +
 '      var plancher = Math.max(4, Math.ceil(nPro / 2));' +
@@ -4329,18 +4337,10 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '        detail: "Ouvre la liste « Les montrer et les choisir » de la carte « " + _pdfNA("Compétences") + " » : cochez les compétences professionnelles à garder. Les autres sont considérées comme secondaires et restent dans votre dossier.",' +
 '        picto: "deux", changes: [{ cle: "__ouvrirChoix", valeur: "pro" }] });' +
 '    }' +
-// TACHE (J5, 2026-09-28, regle de priorite donnee par Denis) : sens inverse, jamais traite avant
-// -- competences comportementales trop hautes par rapport aux pro. "Motivation"/"Apprentissage"
-// (repli par defaut, js/app.js ~3511, ne s'affiche QUE si la personne n'a renseigne aucune vraie
-// competence comportementale) doivent toujours partir EN PREMIER, jamais une competence reellement
-// saisie -- on retrie la liste affichee pour les mettre en dernier, la reduction par compte (meme
-// principe que eq-moins-pro) les coupe alors en priorite via competencesCompChoisies (liste
-// explicite), pas un simple maximum (l'ordre naturel de la liste les met en tete, pas en queue).
+// Sens inverse : competences comportementales trop hautes par rapport aux professionnelles (les mieux classees restent).
 '    } else if (!_cvPdfChoixMq.competencesCompChoisies && nComp > 2) {' +
 '      var compActuels = (aff.comp || []).slice();' +
-'      var resteComp = compActuels.filter(function (x) { return x !== "Motivation" && x !== "Apprentissage"; });' +
-'      var sacrificesComp = compActuels.filter(function (x) { return x === "Motivation" || x === "Apprentissage"; });' +
-'      var cibleOrdre = resteComp.concat(sacrificesComp);' +
+'      var cibleOrdre = compActuels;' +
 '      var plancherComp = Math.max(2, Math.ceil(nComp / 2));' +
 '      var mc = nComp;' +
 '      while (mc > plancherComp) {' +
@@ -4356,7 +4356,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '      if (mc < nComp) {' +
 '        l.push({ id: "eq-moins-comp", equilibre: true, libelle: "Équilibre : " + nComp + " compétences comportementales deviennent " + mc,' +
 '          titre: "Garder les " + mc + " compétences comportementales les plus utiles",' +
-'          detail: "Le bloc des compétences comportementales passe de " + nComp + " à " + mc + " compétences" + (sacrificesComp.length ? " (« Motivation »/« Apprentissage », ajoutées par défaut, partent en premier)" : "") + ". Les autres restent dans votre dossier et dans « " + _pdfNA("Compétences") + " > Les montrer et les choisir » : rien n’est supprimé.",' +
+'          detail: "Le bloc des compétences comportementales passe de " + nComp + " à " + mc + " compétences" + ". Les autres restent dans votre dossier et dans « " + _pdfNA("Compétences") + " > Les montrer et les choisir » : rien n’est supprimé.",' +
 '          picto: "deux", changes: [{ cle: "competencesCompChoisies", valeur: cibleOrdre.slice(0, mc) }] });' +
 '      }' +
 '      _cvPdfChoixMq = choixAvant;' +
@@ -5387,10 +5387,6 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  if (cle === "pro") { _cvPdfAfficherCompPro = !_cvPdfAfficherCompPro; } else if (cle === "comp") { _cvPdfAfficherCompComp = !_cvPdfAfficherCompComp; } else { return; }' +
 '  _pdfRafraichir();' +
 '}' +
-'function _pdfBasculerQualitesMetier() {' +
-'  _cvPdfQualitesMetierActives = !_cvPdfQualitesMetierActives;' +
-'  _pdfRafraichir();' +
-'}' +
 'function _pdfBasculerCoinCouleur() {' +
 '  _cvPdfCoinCouleur = !_cvPdfCoinCouleur;' +
 '  _pdfRafraichir();' +
@@ -5693,7 +5689,6 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _cvPdfCroisement = {};' +
 '  _cvPdfDecor = {};' +
 '  _cvPdfEnteteMin = 0;' +
-'  _cvPdfQualitesMetierActives = true;' +
 '  _cvPdfAfficherCompPro = true;' +
 '  _cvPdfAfficherCompComp = true;' +
 '  _cvPdfStyleLieu = "italique";' +
@@ -5817,7 +5812,6 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  etat.croisement = _cvPdfCroisement;' +
 '  etat.decor = _cvPdfDecor;' +
 '  etat.enteteMin = _cvPdfEnteteMin;' +
-'  etat.qualitesMetierActives = _cvPdfQualitesMetierActives;' +
 '  etat.afficherCompPro = _cvPdfAfficherCompPro;' +
 '  etat.afficherCompComp = _cvPdfAfficherCompComp;' +
 '  etat.styleLieuExp = _cvPdfStyleLieu;' +
@@ -5915,7 +5909,6 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  _cvPdfCroisement = (window.parent && typeof window.parent._croisementNormaliser === "function") ? window.parent._croisementNormaliser(etat.croisement) : {};' +
 '  _cvPdfDecor = (window.parent && typeof window.parent._decorNormaliser === "function") ? window.parent._decorNormaliser(etat.decor) : {};' +
 '  _cvPdfEnteteMin = parseInt(etat.enteteMin, 10) || 0;' +
-'  _cvPdfQualitesMetierActives = (etat.qualitesMetierActives !== false);' +
 '  _cvPdfAfficherCompPro = (etat.afficherCompPro !== false);' +
 '  _cvPdfAfficherCompComp = (etat.afficherCompComp !== false);' +
 '  _cvPdfStyleLieu = etat.styleLieuExp || "normal";' +

@@ -70,4 +70,4 @@ La **Caf** ou la **MSA**, l’**Aripa**, un **commissaire de justice**, le **jug
 
 [L’Aripa et l’intermédiation de pension](fiche:parents-separes/parents-separes-aripa-intermediation-pension)
 
-[Quand on élève seul son enfant](fiche:garde/garde-elever-seul-son-enfant)
+[Élever seul son enfant](fiche:garde/garde-elever-seul-son-enfant)

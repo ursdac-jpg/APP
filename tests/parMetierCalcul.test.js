@@ -349,6 +349,12 @@ test('pmcMessageOffres : les cinq appellations les plus courantes du métier son
   assert.ok(!/[—–]/.test(avec));
 });
 
+test('pmcMessageOffres : vouvoiement, noms de structures non traduits, offres closes ou anciennes écartées (essais du 16/12/2026)', () => {
+  const m = C.pmcMessageOffres({ metier: 'Plombier', dateTexte: '16 décembre 2026', departement: 'Corrèze (19)', zone: '', voisins: [], competences: [], niveau: '' });
+  assert.ok(m.includes('Vouvoie-moi') && m.includes('sans le traduire en anglais'));
+  assert.ok(m.includes('plus en ligne, ne la cite pas') && m.includes('plus de deux mois'));
+});
+
 test('pmcNomsEmploi : forme masculine, doublons et nom du métier retirés, ordre conservé (consigne 496)', () => {
   const r = C.pmcNomsEmploi(['Aide-soignant / Aide-soignante', 'Aide-soignant / Aide-soignante en gériatrie', 'Agent de soins', 'agent de soins', "Conducteur / Conductrice d'engins"], 'Aide-soignant');
   assert.deepEqual(r, ['Aide-soignant en gériatrie', 'Agent de soins', "Conducteur d'engins"]);

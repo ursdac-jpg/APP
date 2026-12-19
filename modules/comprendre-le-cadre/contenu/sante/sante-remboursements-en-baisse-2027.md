@@ -12,7 +12,7 @@ lexique:
   - terme: "ticket modérateur"
     definition: "Part d'une dépense de santé que l'Assurance maladie ne rembourse pas. La mutuelle peut la payer."
   - terme: "médecin non conventionné"
-    definition: "Médecin qui n'a pas signé l'accord avec l'Assurance maladie. Il fixe librement ses prix et le remboursement est très faible. On dit aussi « secteur 3 »."
+    definition: "Médecin qui n'a pas signé l'accord avec l'Assurance maladie. Il fixe librement ses prix et le remboursement est très faible. C'est ce qui s'appelle aussi le « secteur 3 »."
 voir_aussi_lexique: []
 sources:
   - legifrance-decret-2026-809-ticket-moderateur-dentaire

@@ -61,9 +61,7 @@ test('email : TLD de 4 lettres (info) toujours reconnue', () => {
 // TACHE (retour utilisateur 2026-09-17, "il y a l'adresse, il y a le mail,
 // autant les mettre directement dans le formulaire") : code postal + ville
 // -- forme quasi fixe en France (5 chiffres + nom propre), assez fiable
-// pour un pre-remplissage. La rue elle-meme (numero + nom de voie) n'a
-// aucune forme fiable et n'est jamais tentee (meme prudence que pour le
-// nom/prenom).
+// pour un pre-remplissage. La rue est reperee a part (voir plus bas).
 test('adresse : code postal + ville simple detectee', () => {
   const t = detecterCoordonneesSensibles('12 rue de la Paix, 75001 Paris\nTéléphone : 06 12 34 56 78');
   assert.deepEqual(valeurs(t, '📍'), ['75001 Paris']);
@@ -77,4 +75,30 @@ test('adresse : ville composee (trait d\'union, 2 mots capitalises) detectee ent
 test('adresse : code postal invalide (00000) non detecte', () => {
   const t = detecterCoordonneesSensibles('Référence dossier 00000 Non');
   assert.deepEqual(valeurs(t, '📍'), []);
+});
+
+test('nom écrit avec des accents, courriel sans : repéré quand même', () => {
+  const t = detecterCoordonneesSensibles('Karim Bensaïd\nkarim.bensaid@exemple.fr');
+  assert.deepEqual(valeurs(t, '🪪'), ['Karim Bensaïd']);
+});
+
+test('nom qui commence ou finit par une lettre accentuée : repéré, jamais un morceau d’un autre mot', () => {
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('Éric Barré\neric.barre@exemple.fr'), '🪪'), ['Éric Barré']);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('Frédéric Barreau\neric.barre@exemple.fr'), '🪪'), []);
+});
+
+test('rue avec numéro repérée, sans la suite de la ligne', () => {
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('12 rue des Essais, 24000 Périgueux'), '🏠'), ['12 rue des Essais']);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('3 bis avenue Jean Jaurès - 24000 Périgueux'), '🏠'), ['3 bis avenue Jean Jaurès']);
+});
+
+test('pas de rue inventée dans une phrase ordinaire', () => {
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('2 cours de français\n4 places disponibles\n1 route parcourue chaque jour'), '🏠'), []);
+});
+
+test('nom en première ligne repéré, jamais un intitulé de métier', () => {
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('Julie MARTEAU\n12 rue des Essais'), '🪪'), ['Julie MARTEAU']);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('MARTEAU Julie\nAide à domicile'), '🪪'), ['MARTEAU Julie']);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('Agent POLYVALENT\nJulie MARTEAU'), '🪪'), []);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('AIDE À DOMICILE\nJulie MARTEAU'), '🪪'), []);
 });

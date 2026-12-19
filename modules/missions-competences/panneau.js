@@ -8,7 +8,7 @@
    Lot 2 : seulement dans « Vos informations » du parcours « Créer un nouveau CV ». Les autres écrans gardent l'ancien formulaire (lot 3).
    ============================================================ */
 
-var MC_PAN_MISSIONS = { min: 5, max: 8, alerte: 10 };   // propositions de la maquette, à confirmer par Denis à l'essai
+var MC_PAN_MISSIONS = { alerte: 10 };   // la consigne affichée est MC_CONSIGNE_MISSIONS (etape.js)
 var MC_PAN_COMPETENCES = { min: 6, max: 10, alerte: 12 };
 var MC_PAN_NB_PROPOSES = 6;
 var MC_PAN_MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
@@ -65,7 +65,8 @@ function _mcPanDepuisDossier(index) {
   var etat = dossier.etapeMC;
   mcRelier(etat, dossier.experiences);
   var id = e.idEtape;
-  b.metiers = mcCodesMetiers(etat, id).map(function (c) { return { code: c, nom: _mcPanNomMetier(c) }; });
+  var noms = (etat.panneau[id] || {}).noms || {};   // le nom que la personne a cliqué, pas celui de la fiche
+  b.metiers = mcCodesMetiers(etat, id).map(function (c) { return { code: c, nom: noms[c] || _mcPanNomMetier(c) }; });
   b.missions = (etat.miss[id] || []).slice();
   b.missionsPerso = (etat.perso[id] || []).slice();
   MC_TYPES.forEach(function (t) { b.comp[t] = mcCochees(etat, id, t).slice(); });
@@ -224,9 +225,15 @@ function _mcPanJeton(attrs, coche, texte) {
 }
 function _mcPanGardeFou(nom, n, reglage) {
   var mot = nom === 'missions' ? (n > 1 ? 'missions choisies' : 'mission choisie') : (n > 1 ? 'compétences choisies' : 'compétence choisie');
-  var h = '<div class="fm-garde"><b>Il ne faut pas tout cocher.</b> Choisissez les ' + reglage.min + ' à ' + reglage.max + ' ' + nom + ' les plus importantes : ce sont elles qui apparaîtront sur votre CV. Un CV lisible met en valeur peu de choses, bien choisies.</div>' +
+  var conseil = nom === 'missions'
+    ? 'Choisissez les missions les plus importantes. ' + MC_CONSIGNE_MISSIONS
+    : 'Choisissez les ' + reglage.min + ' à ' + reglage.max + ' ' + nom + ' les plus importantes : ce sont elles qui apparaîtront sur votre CV. Un CV lisible met en valeur peu de choses, bien choisies.';
+  var h = '<div class="fm-garde"><b>Il ne faut pas tout cocher.</b> ' + conseil + '</div>' +
     '<p class="fm-compteur' + (n > reglage.alerte ? ' trop' : '') + '" id="mcPanCompteur-' + (nom === 'missions' ? 'm' : 'c') + '">' + n + ' ' + mot + '</p>';
-  if (n > reglage.alerte) { h += '<p class="fm-aide" style="margin-top:0;font-weight:700">Au-delà de ' + reglage.max + ', votre CV risque d’être long et vos meilleures ' + nom + ' se perdent. Gardez les plus importantes.</p>'; }
+  if (n > reglage.alerte) {
+    h += '<p class="fm-aide" style="margin-top:0;font-weight:700">' + (nom === 'missions' ? 'Votre CV ne les montrera pas toutes. Gardez les plus importantes.'
+      : 'Au-delà de ' + reglage.max + ', votre CV risque d’être long et vos meilleures ' + nom + ' se perdent. Gardez les plus importantes.') + '</p>';
+  }
   return h;
 }
 function _mcPanRubriqueMissions(b) {
@@ -390,7 +397,9 @@ function _mcPanValider() {
   MC_TYPES.forEach(function (t) { if (b.comp[t].length) { comp[t] = b.comp[t].slice(); } });
   if (b.compPerso.length) { etat.compPerso[id] = { sf: b.compPerso.slice() }; comp.sf = mcSansDoublon((comp.sf || []).concat(b.compPerso)); } else { delete etat.compPerso[id]; }
   etat.comp[id] = comp;
-  mcMarquerPanneau(etat, id);
+  var nomsChoisis = {};
+  b.metiers.forEach(function (m) { if (m.nom && m.nom !== m.code) { nomsChoisis[m.code] = m.nom; } });
+  mcMarquerPanneau(etat, id, nomsChoisis);
   mcAppliquerAuDossier(etat, dossier, _mcOutils());
   // « Corriger mon CV » : le moteur du CV lit d'abord la réponse de l'assistant ; les missions de l'expérience y sont reportées (comme le faisait « Compléter avec la fiche du métier »).
   if (typeof mcApresValidationExperience === 'function') { mcApresValidationExperience(rang); }

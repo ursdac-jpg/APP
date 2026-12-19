@@ -64,4 +64,4 @@ L’**organisme de formation**, votre conseiller **France Travail** ou de la **M
 
 [L’EPNAK de Limoges](fiche:handicap/handicap-aide-reeducation-professionnelle-epnak)
 
-[Financer sa formation quand on cherche un emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)
+[Financer sa formation pendant la recherche d’emploi](fiche:former/former-financer-sa-formation-demandeur-emploi)

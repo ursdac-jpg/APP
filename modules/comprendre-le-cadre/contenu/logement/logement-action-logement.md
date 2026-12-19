@@ -2,7 +2,7 @@
 id: logement-action-logement
 rayon: logement
 titre: "Entrer dans un logement : la garantie Visale et l’avance Loca-Pass"
-pour_qui: "Utile si vous cherchez un logement et qu’on vous demande un garant ou un dépôt de garantie."
+pour_qui: "Utile si vous cherchez un logement et qu’un garant ou un dépôt de garantie vous est demandé."
 tags: [Action Logement, Visale, garantie loyer, Loca-Pass, dépôt de garantie, caution, garant]
 territoire: national
 statut: actif

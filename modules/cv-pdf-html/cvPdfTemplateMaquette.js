@@ -657,7 +657,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
     (ajoutees || []).forEach(function (x) { if (x && deja.indexOf(cleTexte(x)) === -1) { l.push(x); deja.push(cleTexte(x)); } });
     return l;
   }
-  function listeCompetences(auto, reservoir, max, choisies, ordre, ajoutees) {
+  function listeCompetences(auto, reservoir, max, choisies, ordre, ajoutees, attendues) {
     if (choisies) {
       var base = reservoir.slice();
       auto.forEach(function (x) { if (base.indexOf(x) === -1) { base.push(x); } });
@@ -668,27 +668,18 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
       if (max <= l.length) { l = l.slice(0, max); }
       else {
         var deja = l.map(cleTexte);
-        reservoir.forEach(function (x) { if (l.length < max && deja.indexOf(cleTexte(x)) === -1) { l.push(x); deja.push(cleTexte(x)); } });
+        // Une competence attendue (fiche, secteur, assistant) ne comble jamais une place : elle ne s'affiche que cochee (decision Denis 19/12/2026).
+        var clesAttendues = (attendues || []).map(cleTexte);
+        reservoir.forEach(function (x) { if (l.length < max && deja.indexOf(cleTexte(x)) === -1 && clesAttendues.indexOf(cleTexte(x)) === -1) { l.push(x); deja.push(cleTexte(x)); } });
       }
     }
     return appliquerOrdreCompetences(avecAjoutees(l, ajoutees), ordre);
   }
   var reservoir = opts.reservoirCompetences || {};
-  var competencesPro = listeCompetences(versTextes(opts.competencesProfessionnelles || contenu.competences), versTextes(reservoir.pro), opts.competencesProfessionnellesMax, opts.competencesProChoisies, (opts.ordreMotsCles || {}).pro, (opts.competencesAjoutees || {}).pro);
-  // LOT 3.4 : qualites attendues pour le poste visé, AJOUTEES apres les comportementales connues (dans la limite des places du format),
-  // sauf si la personne a decoche l'option (opts.qualitesMetierActives === false, 3.5) : elles disparaissent alors aussi du reservoir.
-  var qualitesMetier = versTextes(opts.qualitesAttenduesMetier);
-  var qualitesMetierActives = opts.qualitesMetierActives !== false;
+  var competencesPro = listeCompetences(versTextes(opts.competencesProfessionnelles || contenu.competences), versTextes(reservoir.pro), opts.competencesProfessionnellesMax, opts.competencesProChoisies, (opts.ordreMotsCles || {}).pro, (opts.competencesAjoutees || {}).pro, versTextes(opts.competencesProAttendues));
   var autoComp = versTextes(opts.competencesComportementales);
   var reservoirComp = versTextes(reservoir.comportementales);
-  if (qualitesMetierActives) {
-    var dejaComp = autoComp.map(cleTexte);
-    qualitesMetier.slice(0, Math.max(0, opts.placesQualitesMetier || 0)).forEach(function (q) { if (dejaComp.indexOf(cleTexte(q)) === -1) { autoComp.push(q); dejaComp.push(cleTexte(q)); } });
-  } else {
-    var clesQualites = qualitesMetier.map(cleTexte);
-    reservoirComp = reservoirComp.filter(function (x) { return clesQualites.indexOf(cleTexte(x)) === -1; });
-  }
-  var competencesComp = listeCompetences(autoComp, reservoirComp, opts.competencesComportementalesMax, opts.competencesCompChoisies, (opts.ordreMotsCles || {}).comp, (opts.competencesAjoutees || {}).comp);
+  var competencesComp = listeCompetences(autoComp, reservoirComp, opts.competencesComportementalesMax, opts.competencesCompChoisies, (opts.ordreMotsCles || {}).comp, (opts.competencesAjoutees || {}).comp, versTextes(opts.qualitesAttenduesMetier));
   // Ce qui est reellement affiche + le reservoir complet : lus par la carte « Elements supplementaires » (js/app.js,
   // _mepMajCompetencesMq) pour les compteurs et les listes « Choisir ». (Ecrit seulement dans un navigateur.)
   if (typeof window !== 'undefined' && !opts.__sansEtatPanneau) {
@@ -805,7 +796,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   }
   function blocLogi() { return blocListe(_PDF_INTITULES.logiciels, contenu.logiciels); }
   function libellesLangues() {
-    return (contenu.langues || []).map(function (l) { return (l && l.langue) ? (l.langue + (l.niveau ? ' - niveau ' + l.niveau : '')) : String(l); });
+    return (contenu.langues || []).map(function (l) { return (l && l.langue) ? (l.langue + (l.niveau ? ' - niveau ' + String(l.niveau).replace(/^[A-ZÉ](?=[a-zé])/, function (c) { return c.toLowerCase(); }) : '')) : String(l); });
   }
   function blocLangues() { return blocListe(_PDF_INTITULES.langues, libellesLangues()); }
   // Certifications (retour Denis 2026-10-03) : quand « Dates alignées » est cochée (par défaut), chaque certification est une vraie ligne datée, placée comme celles des

@@ -57,7 +57,7 @@ Une personne du service public de l'emploi local, le facilitateur de la clause s
 
 Ce facilitateur travaille en général au sein d'un plan local pour l'insertion et l'emploi, ou d'une maison de l'emploi : une structure qui coordonne, sur un territoire, l'accompagnement des personnes les plus éloignées de l'emploi et l'animation de ces clauses.
 
-Pour vous, cela veut dire qu'il existe, près de chez vous, des postes accessibles via ces marchés. On y accède sur orientation de votre conseiller ou d'un travailleur social, qui connaît les chantiers en cours. N'hésitez pas à leur demander si des clauses sociales sont ouvertes dans votre secteur.
+Pour vous, cela veut dire qu'il existe, près de chez vous, des postes accessibles via ces marchés. L'accès se fait sur orientation de votre conseiller ou d'un travailleur social, qui connaît les chantiers en cours. N'hésitez pas à leur demander si des clauses sociales sont ouvertes dans votre secteur.
 
 **Qui paie les clauses sociales ?** La clause n'a pas de caisse à part : c'est une condition écrite dans un marché public, et l'entreprise qui gagne le marché fait réaliser les heures dans ce cadre.
 

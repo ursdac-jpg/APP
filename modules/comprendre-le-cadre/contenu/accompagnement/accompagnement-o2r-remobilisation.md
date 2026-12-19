@@ -1,7 +1,7 @@
 ---
 id: accompagnement-o2r-remobilisation
 rayon: accompagnement
-titre: "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour ceux qu’on ne voit plus"
+titre: "L’offre de repérage et de remobilisation (O2R) : un accompagnement rémunéré pour les personnes restées à l’écart"
 pour_qui: "Utile si vous êtes sans emploi depuis longtemps, sans accompagnement, et parfois pas même inscrit à France Travail."
 tags: [O2R, offre de repérage et de remobilisation, personnes invisibles, éloignés de l’emploi, rémunération, RSFP, aller vers, sans accompagnement, plein emploi, remobilisation, décrochage]
 territoire: national

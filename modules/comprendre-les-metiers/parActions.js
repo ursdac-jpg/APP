@@ -155,13 +155,13 @@ cmvEnregistrerAction('choix', function (el, etat) {
     var ev = (etat.choix.eviter || []).indexOf(id);
     if (ev !== -1) { etat.choix.eviter.splice(ev, 1); }   // on ne peut pas à la fois choisir et éviter
   }
-  etat.plusRes = false;
+  etat.nbMetiersA = {};
 });
 cmvEnregistrerAction('vider', function (el, etat) {
   var cle = el.getAttribute('data-cle');
   etat.choix[cle] = [];
   if (cle === 'conditions') { etat.choix.faciles = []; }
-  etat.plusRes = false;
+  etat.nbMetiersA = {};
 });
 
 // ---------------- Page 4 : ce que vous voulez éviter (consigne 502, maquette validée le 21/11/2026) ----------------
@@ -197,16 +197,16 @@ cmvEnregistrerAction('eviter', function (el, etat) {
   if (!cle || etat.choix[cle].indexOf(id) !== -1) { return; }
   if (i !== -1) { liste.splice(i, 1); }
   else if (liste.length < CML_MAX_EVITER) { liste.push(id); }
-  etat.plusRes = false;
+  etat.nbMetiersA = {};
 });
-cmvEnregistrerAction('masquer-evites', function (el, etat) { etat.masquerEvites = !etat.masquerEvites; etat.plusRes = false; });
+cmvEnregistrerAction('masquer-evites', function (el, etat) { etat.masquerEvites = !etat.masquerEvites; etat.nbMetiersA = {}; });
 
 // ---------------- Page 5 : ce qui serait facile ou difficile pour vous (une nuance dans le pourcentage, jamais un barrage) ----------------
 cmvEnregistrerVue('actions4', {
   titre: 'Ce qui serait facile ou difficile pour vous ?',
   barre: function (etat) {
     var vide = _cmaNombreChoix(etat) === 0;
-    return { retour: 'actionsEviter', suivant: { libelle: 'Voir les métiers &#8594;', libelleExact: true, desactive: vide, message: 'Choisissez au moins un élément dans les pages précédentes pour voir des métiers.', action: function () { etat.plusRes = false; cmvAller('resultats2'); } } };
+    return { retour: 'actionsEviter', suivant: { libelle: 'Voir les métiers &#8594;', libelleExact: true, desactive: vide, message: 'Choisissez au moins un élément dans les pages précédentes pour voir des métiers.', action: function () { etat.nbMetiersA = {}; cmvAller('resultats2'); } } };
   },
   rendre: function (etat) {
     var nd = etat.choix.conditions.length, nf = etat.choix.faciles.length, n = nd + nf;
@@ -319,8 +319,8 @@ function _cmaBlocChoix(etat) {
   return '<div class="cml-bloc"><h3>Vos choix</h3>' + ['actions1', 'actions2', 'actions3'].map(ligne).join('') + ligneEviter + ligneConditions + masquer + '</div>';
 }
 var CMA_RESUME_LIBELLES = ['Avec qui ou quoi', 'Ce que je fais', 'Où'];
-cmvEnregistrerAction('masquer', function (el, etat) { etat.masquerConditions = !etat.masquerConditions; etat.plusRes = false; });
-cmvEnregistrerAction('grouper', function (el, etat) { etat.grouper = !etat.grouper; etat.plusRes = false; });
+cmvEnregistrerAction('masquer', function (el, etat) { etat.masquerConditions = !etat.masquerConditions; etat.nbMetiersA = {}; });
+cmvEnregistrerAction('grouper', function (el, etat) { etat.grouper = !etat.grouper; etat.nbMetiersA = {}; });
 function _cmaBlocGrouper(etat) {
   var oui = etat.grouper;
   return '<div class="cml-bloc"><h3>Comment lire la liste</h3><p class="mb-2">' +
@@ -328,21 +328,22 @@ function _cmaBlocGrouper(etat) {
       : 'Les métiers sont rangés du plus proche de vos choix au moins proche. Le niveau d’accès est écrit sur chaque carte.') + '</p>' +
     '<button type="button" class="btn btn-outline-primary" data-cml="grouper"><i class="bi bi-mortarboard" aria-hidden="true"></i> ' + (oui ? 'Revenir à un seul classement' : 'Grouper par niveau d’accès') + '</button></div>';
 }
-function _cmaVoirLesAutres(restant) {
-  return '<div class="metier-voir-reste"><button type="button" class="btn btn-outline-secondary" data-cml="plusRes"><i class="bi bi-chevron-down" aria-hidden="true"></i> Voir les ' + restant + ' autres</button></div>';
+// Une liste (« tous », ou un niveau d'accès) : quelques métiers d'abord, puis CMV_METIERS_DE_PLUS à chaque clic sur SON bouton. Chaque niveau avance seul.
+function _cmaListe(metiers, etat, N, cle, dAbord) {
+  var vus = metiers.slice(0, (etat.nbMetiersA && etat.nbMetiersA[cle]) || dAbord);
+  return '<div class="metier-cartes-grille">' + vus.map(function (m) { return _cmaCarte(m, etat, N, false); }).join('') + '</div>' +
+    cmvBoutonMetiersDePlus(metiers.length - vus.length, 'data-cml="plusMetiersA" data-cle="' + cle + '" data-d-abord="' + dAbord + '"');
 }
+cmvEnregistrerAction('plusMetiersA', function (el, etat) {
+  var cle = el.getAttribute('data-cle'), deja = etat.nbMetiersA || (etat.nbMetiersA = {});
+  deja[cle] = (deja[cle] || Number(el.getAttribute('data-d-abord'))) + CMV_METIERS_DE_PLUS;
+});
 function _cmaListeAutres(reste, etat, N, titre) {
   if (!etat.grouper) {
-    var vus = etat.plusRes ? reste : reste.slice(0, CMA_LIMITE);
-    return '<div class="cml-bloc"><h3>' + (titre || 'Les autres métiers qui retrouvent le plus de vos choix') + '</h3><div class="metier-cartes-grille">' +
-      vus.map(function (m) { return _cmaCarte(m, etat, N, false); }).join('') + '</div>' +
-      (!etat.plusRes && reste.length > CMA_LIMITE ? _cmaVoirLesAutres(reste.length - CMA_LIMITE) : '') + '</div>';
+    return '<div class="cml-bloc"><h3>' + (titre || 'Les autres métiers qui retrouvent le plus de vos choix') + '</h3>' + _cmaListe(reste, etat, N, 'tous', CMA_LIMITE) + '</div>';
   }
   return cmlGrouperParNiveau(reste).map(function (g) {
-    var vus = etat.plusRes ? g.metiers : g.metiers.slice(0, CMA_LIMITE_GROUPE);
-    return '<div class="cml-bloc"><h3>' + g.titre + ' <span class="cml-pill">' + g.metiers.length + '</span></h3><div class="metier-cartes-grille">' +
-      vus.map(function (m) { return _cmaCarte(m, etat, N, false); }).join('') + '</div>' +
-      (!etat.plusRes && g.metiers.length > CMA_LIMITE_GROUPE ? _cmaVoirLesAutres(g.metiers.length - CMA_LIMITE_GROUPE) : '') + '</div>';
+    return '<div class="cml-bloc"><h3>' + g.titre + ' <span class="cml-pill">' + g.metiers.length + '</span></h3>' + _cmaListe(g.metiers, etat, N, g.cle, CMA_LIMITE_GROUPE) + '</div>';
   }).join('');
 }
 

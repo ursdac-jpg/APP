@@ -42,9 +42,9 @@ collecte: agriculture.collecte.md
 
 Devenir agriculteur, ce n'est pas seulement une envie de métier : c'est créer ou reprendre une entreprise, avec ses règles propres. En Dordogne, où l'agriculture pèse lourd, tout un réseau existe pour accompagner ce projet. Cette fiche décrit le parcours en Nouvelle-Aquitaine ; les grandes étapes sont les mêmes partout, mais l'aide financière à l'installation dépend de la région.
 
-Le premier réflexe : le Point Accueil Installation Transmission, souvent abrégé en PAIT, à la chambre d'agriculture de votre département. Le rendez-vous est gratuit, sans engagement, et ne juge pas le projet : on vous explique les étapes, les contacts, les aides, et on vous oriente. Si vous cherchez une ferme à reprendre, ce point d'accueil tient aussi le répertoire des exploitations disponibles.
+Le premier réflexe : le Point Accueil Installation Transmission, souvent abrégé en PAIT, à la chambre d'agriculture de votre département. Le rendez-vous est gratuit, sans engagement, et ne juge pas le projet : les étapes, les contacts et les aides vous sont expliqués, et vous êtes orienté. Si vous cherchez une ferme à reprendre, ce point d'accueil tient aussi le répertoire des exploitations disponibles.
 
-Pour s'installer avec les aides publiques, il faut la capacité professionnelle agricole. Elle s'obtient avec un diplôme agricole de niveau bac au minimum. Pour une reconversion, le diplôme le plus courant est le BPREA : une formation continue, souvent d'un an, en centre de formation agricole ou à distance, organisée en blocs que l'on peut valider un par un. Elle prépare directement à l'installation.
+Pour s'installer avec les aides publiques, il faut la capacité professionnelle agricole. Elle s'obtient avec un diplôme agricole de niveau bac au minimum. Pour une reconversion, le diplôme le plus courant est le BPREA : une formation continue, souvent d'un an, en centre de formation agricole ou à distance, organisée en blocs qui se valident un par un. Elle prépare directement à l'installation.
 
 Vient ensuite un parcours personnalisé, le plan de professionnalisation, mis au point avec un conseiller. Il peut prévoir des stages, des compléments de formation, une immersion chez un exploitant.
 

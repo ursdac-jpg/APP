@@ -14,7 +14,7 @@ lexique:
   - terme: "AAH"
     definition: "allocation aux adultes handicapés : un revenu minimum versé aux personnes en situation de handicap qui ont de faibles ressources"
   - terme: "actualisation mensuelle"
-    definition: "la déclaration que l'on fait chaque mois à France Travail pour continuer à être indemnisé"
+    definition: "la déclaration à faire chaque mois à France Travail pour continuer à être indemnisé"
   - terme: "RSA"
     definition: "revenu de solidarité active : un revenu minimum versé par la Caf ou la MSA aux foyers qui ont peu de ressources"
 voir_aussi_lexique:
@@ -38,7 +38,7 @@ collecte: handicap.collecte.md
 
 Vous touchez l'ASS et l'AAH en même temps. Cette situation est une exception qui se termine : le cumul prend fin le 31 décembre 2026.
 
-Depuis le 1er janvier 2017, on ne peut plus toucher les deux allocations ensemble. Si vous pouvez avoir l'AAH, vous ne pouvez plus obtenir l'ASS. Une seule exception avait été prévue : les personnes qui avaient des droits ouverts aux deux allocations au 31 décembre 2016 ont pu les garder, pendant dix ans au plus. Ces dix ans arrivent à leur terme à la fin de l'année 2026.
+Depuis le 1er janvier 2017, il n’est plus possible de toucher les deux allocations ensemble. Si vous pouvez avoir l'AAH, vous ne pouvez plus obtenir l'ASS. Une seule exception avait été prévue : les personnes qui avaient des droits ouverts aux deux allocations au 31 décembre 2016 ont pu les garder, pendant dix ans au plus. Ces dix ans arrivent à leur terme à la fin de l'année 2026.
 
 À partir du 1er janvier 2027, si vous avez un droit à l'AAH en cours, c'est l'AAH qui continue et le versement de l'ASS s'arrête. Votre droit à l'AAH et son montant ne changent pas.
 

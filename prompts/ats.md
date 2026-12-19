@@ -111,6 +111,12 @@ Quatre listes de **même importance**. Aucune n'est un score, aucune ne « manqu
 
 Une liste vide est un résultat normal, jamais une erreur.
 
+**Avant de répondre, relis chaque terme classé :**
+1. un terme de `dejaExprime` doit se lire dans le CV (le même mot, ou un mot de la même famille : « inventaire » et « inventaires »). « Je conduisais le chariot élévateur » ne contient pas « cariste » : c'est une formulation autrement, pas un mot déjà exprimé ;
+2. « travail en équipe » et les autres savoir-être ne vont dans `peutEtreFormuleAutrement` que si l'extrait montre la situation (des collègues, une équipe, d'autres personnes nommées). Un extrait qui ne décrit qu'une tâche faite seule ne le montre pas : `pasRetrouve` ;
+3. l'extrait et le mot de la référence parlent de la **même action** : « je vérifiais que rien ne manquait » parle de contrôle, jamais de sécurité ;
+4. un mot qui ne figure que dans le passage signalé par `texteCache`, sans aucune tâche qui le décrive, n'est pas « déjà exprimé » : `aVerifier`.
+
 **Vise l'essentiel.** Sur l'ensemble des quatre listes, retiens en général une douzaine de termes structurants, rarement plus de quinze. Dix mots qui comptent valent mieux que trente qui noient la personne.
 
 ---

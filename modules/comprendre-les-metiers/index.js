@@ -50,7 +50,7 @@ function cmvEtatInitial() {
     secteur: null, depuis: 'metier',
     // entrée 2 : identifiants des catalogues de l'application (activites = personnes, matériels, animaux ; actions ; environnement)
     choix: { activites: [], actions: [], environnement: [], conditions: [], faciles: [], eviter: [] },
-    masquerConditions: false, masquerEvites: false, grouper: false, plusRes: false, proches: {}, pont: null, plusPont: false, gardeChoix: null,
+    masquerConditions: false, masquerEvites: false, grouper: false, nbMetiersA: {}, nbMetiersQ: 0, proches: {}, pont: null, plusPont: false, gardeChoix: null,
     // entrée 3
     q: { p1: {}, p2: {}, p3: {}, p4: {}, partie4Passee: false, partie: 1, page: { p1: 0, p2: 0, p3: 0, p4: 0 }, graine: 0, ordre: null, resultat: null, terminee: false, garde: false },
     // « Ma synthèse » (chantier du 18/11/2026) : jamais une réponse du questionnaire. retenu1, retenu2, retenu3 = le métier que la personne a retenu à chaque passage
@@ -502,8 +502,14 @@ function _cmvSaisie() { /* réservé */ }
 cmvEnregistrerAction('aller', function (el) { cmvAller(el.getAttribute('data-vue')); return false; });
 cmvEnregistrerAction('entrer', function (el) { cmvEntrerDansChemin(el.getAttribute('data-chemin')); });
 cmvEnregistrerAction('presenter', function (el) { cmvRetourVersPresentation(false, el.getAttribute('data-chemin')); return false; });
-// « Voir les autres » (listes de métiers : résultat du questionnaire, métiers proposés par l'entrée 2) : tout s'affiche, le même geste pour les deux.
-cmvEnregistrerAction('plusRes', function (el, etat) { etat.plusRes = true; });
+// Listes de métiers (résultat du questionnaire, métiers proposés par l'entrée 2) : quelques métiers d'abord, puis 30 de plus à chaque clic. Une liste dépasse souvent
+// 1 000 métiers, les dessiner d'un coup fige l'écran (vérification des parcours, 19/12/2026). Un seul bouton pour les deux chemins.
+var CMV_METIERS_DE_PLUS = 30;
+function cmvBoutonMetiersDePlus(reste, attributs) {
+  if (reste <= 0) { return ''; }
+  return '<div class="metier-voir-reste"><button type="button" class="btn btn-outline-primary" ' + attributs + '><i class="bi bi-chevron-down" aria-hidden="true"></i> ' +
+    (reste > CMV_METIERS_DE_PLUS ? 'Voir ' + CMV_METIERS_DE_PLUS + ' métiers de plus (il en reste ' + cmvNombre(reste) + ')' : (reste > 1 ? 'Voir les ' + reste + ' autres' : 'Voir le dernier')) + '</button></div>';
+}
 
 // ---------------- Accueil du module : les trois entrées ----------------
 cmvEnregistrerVue('accueil', {

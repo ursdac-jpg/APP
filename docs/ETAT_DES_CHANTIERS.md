@@ -18,6 +18,23 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
+### [JOUÉ le 19/12/2026] Jouer en entier les trois modules restants (suite de la consigne 997, close) `[effort : haut]`
+
+**Résultat** : les trois sont joués et les défauts sans choix corrigés. Notes : lettre et entretien rapides 18, Ce qui compte pour moi 17,5, Explorer les métiers 18. Restent quelques points à juger, listés à la fin du document de vérification. Pas mis en ligne.
+
+- **Lettre et entretien en version rapide** : la fiche d'entretien (chemin 2) et les exports de la lettre (PDF, Word, copie) ; qualifier le texte « Importez d'abord la réponse… ».
+- **Ce qui compte pour moi** : toutes les cartes, de bout en bout (seules l'introduction et la première carte ont été vues).
+- **Explorer les métiers** : le questionnaire et les emplois en demande (la recherche d'un métier et la fiche sont faites).
+- **Méthode** : profil fictif Julie MARTEAU (aide à domicile, Périgueux) ; vraies réponses de ChatGPT sans compte, dans un second onglet ; navigateur intégré seulement ; corriger au passage ce qui ne demande aucun choix, noter le reste ; prompts non modifiés ; une note sur 20 par module (objectif 18). En fin : `localStorage.clear()` et arrêt du serveur lancé.
+- Détail et notes : `docs/VERIFICATION_PARCOURS_2026-12-18.md`.
+
+### [CLOS, 19/12/2026] Vérification de toutes les fiches de « Qui fait quoi » (consignes 981 et 982) : adresse sur la carte, activité, téléphone, site, 87 puis 24. Vérification, récoltes et revue faites pour le 87 et le 24 ; limites dans la section « Clôture » du fichier de suivi. Rien n'est envoyé en ligne sans Denis. Suivi : `docs/CHANTIER_VERIFICATION_ADRESSES_ET_ACTIVITE_2026-12-16.md`. `[effort : moyen]`
+- Point du 18/12/2026 (nuit) : 87 et 24 vérifiés ; masquées 500 (87) et 538 (24) ; récolte des établissements manquants : Dordogne environ 100 fiches (traîne de 1 227 candidats non traitée, rendement faible), Haute-Vienne environ 160 (récolte par catégorie et par commune, contrôlée par échantillon). Règle Sponsorisé assouplie (accepté si le registre officiel confirme). Détail : docs/CHANTIER_VERIFICATION_ADRESSES_ET_ACTIVITE_2026-12-16.md.
+
+### [CLOS le 17/12/2026, décision de Denis] Lettres de motivation (consignes 989 à 991)
+
+Parcours essayés jusqu’au document, sans blocage. Mis de côté, à ne pas relancer sans demande : 18 sur 20 (pas atteint partout), trois tailles (990), essais PDF et Word, cause de la panne signalée. Corrections enregistrées, pas mises en ligne.
+
 ### [EN COURS, 16/12/2026] Vérification de tous les prompts (consignes 967 à 969) : chacun essayé sur des profils fictifs et amené à 18 sur 20 au minimum. Faits : `ce-qui-revient.md`, `mon-plan.md`. Suite, méthode et notes : `docs/SUIVI_VERIFICATION_PROMPTS.md`.
 
 ### [CLOS le 16/12/2026] Page « Les aides » (guide de toutes les aides)
