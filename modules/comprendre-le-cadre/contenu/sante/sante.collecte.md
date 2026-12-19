@@ -16,6 +16,7 @@ sources:
   - "service-public-medecin-traitant | Service Public : médecin traitant et parcours de soins coordonnés | https://www.service-public.gouv.fr/particuliers/vosdroits/F163 | 2026-11-03"
   - "legifrance-decret-2026-809-ticket-moderateur-dentaire | Légifrance : décret n° 2026-809 du 21 août 2026 sur la participation aux soins dentaires | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054733581 | 2026-12-10"
   - "caducee-deremboursements-2027 | Caducée : déremboursements en 2027, les nouvelles bornes sont fixées (09/09/2026) | https://www.caducee.net/actualite-medicale/16954/deremboursements-en-2027-les-nouvelles-bornes-sont-fixees-les-taux-restent-a-decider.html | 2026-12-10"
+  - "legifrance-arrete-2026-12-18-taux-remboursement | Légifrance : arrêté du 18 décembre 2026 fixant les taux de participation des assurés (Journal officiel du 19/12/2026) | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055296099 | 2026-12-19"
   - "alptis-remboursements-2027 | Alptis : remboursements santé, ce qui change en 2027 (modifié le 30/09/2026) | https://www.alptis.org/actualites/sante-ce-qui-va-changer-dans-les-remboursements-en-2027/ | 2026-12-10"
 structures:
 ---

@@ -1382,6 +1382,7 @@ function _comprendreLeCadreRenduLegende(avecCartes, avecDessin) {
     ligne(p('a', 'bi-hourglass-split', 'À partir du'), 'Pour plus tard.') +
     ligne(p('pub', 'bi-file-earmark-text', 'Texte publié le'), 'Sortie du texte.') +
     ligne(p('disc', 'bi-chat-dots', 'En discussion'), 'Pas encore décidé.') +
+    ligne(p('vig', 'bi-check2', 'Voté'), 'Adopté, pas encore officiel.') +
     ligne(p('aban', 'bi-x-circle', 'Abandonné'), 'Arrêté ou annulé.') +
     (avecCartes ? ligne(p('v', '', 'Nouvelle fiche'), 'Fiche toute neuve.') + ligne(p('m', '', 'Fiche mise à jour'), 'Fiche modifiée.')
       : ligne('<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>', 'Moins de 7 jours.'));   // sans bords, la pastille dit le « Nouveau »
@@ -1643,10 +1644,10 @@ function _comprendreLeCadreDigestRenduBlocs(blocs, aujourdhui) {
 // vérifier » n'est jamais affiché (retiré par le découpage), et « Rien de nouveau retenu » n'est plus affiché nulle part.
 
 // Statut d’une mesure (consignes 851 et 853) : la ligne « Statut » du balayage dit « en discussion », « abandonné le AAAA-MM-JJ » ou
-// « confirmé le AAAA-MM-JJ ». Sans cette ligne, le changement est un changement ordinaire. Une mesure non décidée le dit avant tout le reste.
+// « voté le AAAA-MM-JJ » (adopté par le Parlement, pas encore publié au Journal officiel) ou « confirmé le AAAA-MM-JJ ». Sans cette ligne, le changement est un changement ordinaire. Une mesure non décidée le dit avant tout le reste.
 function _comprendreLeCadreStatut(c) {
-  var v = _comprendreLeCadreChampBloc(c, 'Statut') || '', m = v.match(/^(abandonné|confirmé) le (\d{4}-\d{2}-\d{2})/i);
-  if (m) { return { code: m[1].toLowerCase() === 'abandonné' ? 'abandonne' : 'confirme', date: m[2] }; }
+  var v = _comprendreLeCadreChampBloc(c, 'Statut') || '', m = v.match(/^(abandonné|voté|confirmé) le (\d{4}-\d{2}-\d{2})/i);
+  if (m) { return { code: { 'abandonné': 'abandonne', 'voté': 'vote', 'confirmé': 'confirme' }[m[1].toLowerCase()], date: m[2] }; }
   return /^en discussion/i.test(v) ? { code: 'discussion', date: '' } : { code: '', date: '' };
 }
 function _comprendreLeCadrePastilleStatut(c) {
@@ -1654,6 +1655,7 @@ function _comprendreLeCadrePastilleStatut(c) {
   var p = function (classe, icone, mot) { return '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--' + classe + '" data-cc-statut="' + s.code + '"><i class="bi ' + icone + '" aria-hidden="true"></i> ' + mot + '</span>'; };
   if (s.code === 'discussion') { return p('disc', 'bi-chat-dots', 'En discussion'); }
   if (s.code === 'abandonne') { return p('aban', 'bi-x-circle', 'Abandonné'); }
+  if (s.code === 'vote') { return p('vig', 'bi-check2', 'Voté'); }
   return s.code === 'confirme' ? p('vig', 'bi-check2-all', 'Confirmé') : '';
 }
 

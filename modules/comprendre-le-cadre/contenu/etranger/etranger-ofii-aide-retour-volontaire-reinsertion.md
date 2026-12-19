@@ -17,6 +17,7 @@ sources:
   - portail-etrangers-aide-reinsertion
   - portail-etrangers-retour-volontaire-decision
   - ofii-ou-nous-trouver
+  - legifrance-arrete-2026-12-10-aide-retour
 chiffres:
   - "Réinsertion sociale : aide maximale par adulte | 400 € | montant"
   - "Réinsertion sociale : aide maximale par enfant mineur à charge | 300 € | montant"
@@ -31,8 +32,9 @@ ce_qui_change_souvent:
 revisions:
   - "2026-12-15 : fiche créée d'après les pages de l'Ofii (ofii.fr, « Retourner dans son pays ») et du Portail des étrangers en France (aide au retour volontaire, mise à jour le 23/04/2025 ; aide à la réinsertion, mise à jour le 23/11/2026 ; retour volontaire, prendre sa décision, mise à jour le 28/07/2026). Montants de la réinsertion relevés sur la page du Portail, la plus récente. Le montant de l'aide financière versée au départ n'est écrit sur aucune des pages lues : il n'est donc pas repris. La liste des pays n'est pas reprise non plus, car les deux sites de l'Ofii ne donnent pas exactement la même liste ; le simulateur de l'Ofii fait foi."
   - "2026-12-16 : présentation : la Dordogne (24) et la Haute-Vienne (87) sont séparées, avec le numéro du département ; aucune adresse ni aucun numéro changé"
+  - "2026-12 : 2026-12-19 : arrêté du 10 décembre 2026 (Journal officiel du 13 décembre) lu ; règle ajoutée pour les ressortissants syriens et afghans"
 phrase_generale: "L'Ofii peut organiser et financer le voyage de retour de la personne qui veut rentrer volontairement dans son pays d'origine, et lui proposer une aide pour s'y réinstaller. Le retour reste un choix : la personne peut changer d'avis à tout moment."
-maj_resume: "2026-12-16 : la Dordogne (24) et la Haute-Vienne (87) sont présentées séparément, avec le numéro du département."
+maj_resume: "2026-12-19 : La fiche ajoute la règle prévue pendant deux ans pour les Syriens et les Afghans sur le montant de l'aide au départ."
 collecte: etranger.collecte.md
 ---
 
@@ -54,6 +56,8 @@ Cette fiche ne vous pousse à rien. Elle explique ce que l'Ofii propose à une p
 ## Ce que l'Ofii prend en charge
 
 **Aide au retour volontaire** : une assistance administrative (l'Ofii vous aide à obtenir un document de voyage si le vôtre n'est plus valable), le billet d'avion, les bagages dans la limite autorisée, le transport de chez vous à l'aéroport si besoin, et une aide financière remise au moment du départ. Les pages lues de l'Ofii n'indiquent pas le montant de cette aide financière : demandez-le à votre direction territoriale.
+
+**Syriens et Afghans** : un arrêté du 10 décembre 2026, publié le 13 décembre, prévoit que, pendant deux ans, le montant maximal de l'aide financière reste celui de la première période, quels que soient la date de l'obligation de quitter le territoire et le temps écoulé depuis.
 
 **Aide à la réinsertion**, en trois niveaux selon votre projet :
 

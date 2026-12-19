@@ -17,6 +17,7 @@ sources:
   - "service-public-niveau-francais-nationalite | Nationalité française : comment justifier de son niveau en français ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F11926 | 2026-09-05"
   - "interieur-examen-civique | À partir du 1er janvier 2026, la réussite à l'examen civique sera nécessaire | https://www.interieur.gouv.fr/actualites/communiques-de-presse/a-partir-du-1er-janvier-2026-reussite-a-lexamen-civique-sera-necessaire-pour-obtenir-carte-de-sejour | 2026-09-05"
   - "service-public-contrat-integration-republicaine | Qu'est-ce que le contrat d'intégration républicaine (CIR) ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F17048 | 2026-09-04"
+  - "legifrance-arrete-2026-12-10-aide-retour | Légifrance : arrêté du 10 décembre 2026 sur l'aide au retour et à la réinsertion (Journal officiel du 13/12/2026) | https://www.legifrance.gouv.fr/eli/arrete/2026/12/10/INTV2632671A/jo/texte | 2026-12-19"
   - "ofii-accueil-integration | OFII : la procédure d'accueil et d'intégration | https://www.ofii.fr/procedure/accueil-integration/ | 2026-09-04"
   - "service-public-acces-travail-demandeur-asile | Accès au travail du demandeur d'asile | https://www.service-public.gouv.fr/particuliers/vosdroits/F2741 | 2026-09-05"
   - "service-public-protection-subsidiaire | Protection subsidiaire : statut, titre de séjour et titre de voyage | https://www.service-public.gouv.fr/particuliers/vosdroits/F2689 | 2026-09-04"

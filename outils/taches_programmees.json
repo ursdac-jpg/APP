@@ -1278,7 +1278,7 @@
           "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-13",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -1382,7 +1382,7 @@
           "url": "https://www.franceinfo.fr/economie/budget/quel-est-le-calendrier-budgetaire-avec-de-nouvelles-motions-de-censure-debattues-la-semaine-prochaine_8324955.html"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-13",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -1460,7 +1460,7 @@
           "url": "https://www.ameli.fr/assure/remboursements"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-13",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -1486,7 +1486,7 @@
           "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3488-n1_rapport-fond"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-13",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -1538,7 +1538,7 @@
           "url": "https://www.banquedesterritoires.fr/projet-de-loi-logement-lassemblee-nationale-reprend-la-main-en-sappuyant-sur-les-compromis-de-la"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-15",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -1564,7 +1564,7 @@
           "url": "https://www.banquedesterritoires.fr/allocation-de-solidarite-unifiee-nouveau-report-pour-le-projet-de-loi"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-15",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -2065,7 +2065,7 @@
           "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/adapter_logement_fortes_chaleurs_17e"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-16",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -2091,8 +2091,34 @@
           "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3609-n0_rapport-fond"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-19",
       "creee_le": "2026-12-16",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261219-77",
+      "titre": "En discussion : à revoir le 05/01/2027",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "Date de retour écrite sur le sujet.",
+      "quoi": "Voté, appliqué, abandonné ou toujours en débat ? Puis fiche nouvelle ou mise à jour si c’est décidé : Étudiants et lycéens : plus de boursiers et de places annoncés ; Apprentissage : moins d’argent prévu en 2027 pour les aides et les centres de formation ; Aide au numérique : l’État prévoit de ne presque plus payer les conseillers numériques ; Emploi et formation : moins de moyens prévus en 2027",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.publicsenat.fr/actualites/education/refonte-de-parcoursup-60-000-places-supplementaires-dans-le-superieur-100-000-nouveaux-boursiers-les-reponses-de-sebastien-lecornu-au-mouvement-lyceen"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-19",
       "miseAJour": {
         "module": "à préciser avec Denis",
         "rubriques": [

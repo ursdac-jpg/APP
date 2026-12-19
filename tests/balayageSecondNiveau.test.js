@@ -42,6 +42,8 @@ test('une mesure en discussion porte « En discussion » ; abandonnée ou confir
   assert.ok(carte('en discussion').includes('data-cc-statut="discussion"'));
   assert.ok(carte('abandonné le 2026-12-20').includes('Abandonné'));
   assert.ok(carte('confirmé le 2026-12-20').includes('Confirmé'));
+  const vote = carte('voté le 2026-12-18');
+  assert.ok(vote.includes('data-cc-statut="vote"') && vote.includes('Voté') && !vote.includes('Confirmé'), 'voté mais pas publié : jamais « Confirmé »');
   assert.ok(!carte('').includes('data-cc-statut'));
   assert.ok(!carte('en discussion').includes('Statut'), 'la ligne « Statut » n’est jamais écrite telle quelle');
 });
@@ -51,7 +53,7 @@ test('tout projet ou texte pas encore adopté porte une ligne « Statut » (il v
   fs.readdirSync(dossier).filter((f) => /^\d{4}-\d{2}\.md$/.test(f)).forEach((f) => {
     fs.readFileSync(path.join(dossier, f), 'utf8').replace(/\r/g, '').split(/\n(?=#{2,3} )/).forEach((bloc) => {
       if (bloc.startsWith('### ') && /^Type\s*:.*(projet de loi|proposition de loi|pas encore adopté)/im.test(bloc)) {
-        assert.ok(/^Statut : (en discussion|confirmé le \d{4}-\d{2}-\d{2}|abandonné le \d{4}-\d{2}-\d{2})$/m.test(bloc), f + ' : ' + bloc.split('\n')[0]);
+        assert.ok(/^Statut : (en discussion|voté le \d{4}-\d{2}-\d{2}|confirmé le \d{4}-\d{2}-\d{2}|abandonné le \d{4}-\d{2}-\d{2})$/m.test(bloc), f + ' : ' + bloc.split('\n')[0]);
       }
     });
   });

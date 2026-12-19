@@ -26,6 +26,7 @@ sources:
   - actionlogement-pret-accession
   - anil-reseau-adil
   - anah-budget-2027
+  - vie-publique-consultation-maprimerenov-geste-2026
 ce_qui_change_souvent:
   - "Les aides de l’Anah, revues pour 2027 : fin du financement des travaux faits un par un."
 revisions:
@@ -34,8 +35,9 @@ revisions:
   - "2026-12 : ajout du changement de 2027 pour les travaux faits un par un, d'après le communiqué de l'Anah du 09/12/2026, lu le 15/12/2026."
   - "2026-12 : 2026-12-15 : relue le 15/12/2026 sans écart : MaPrimeRénov’ et France Rénov’ (service-public-maprimerenov, page vérifiée le 01/09/2026), MaPrimeAdapt’ (Service-Public), MaPrimeLogement Décent (page de France Rénov’), prêts et accompagnement social d’Action Logement (actionlogement-pret-travaux, actionlogement-pret-accession), conseil gratuit et neutre des ADIL (anil-reseau-adil) et changement de 2027 (anah-budget-2027) retrouvés sur leurs pages."
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12 : 2026-12-19 : consultation publique du ministère du Logement lue (10/12/2026) : fin des dossiers MaPrimeRénov’ pour les travaux faits un par un au 10 décembre 2026"
 phrase_generale: "Pour les travaux d’un logement dont vous êtes propriétaire, plusieurs acteurs existent, chacun pour un besoin différent : France Rénov’, l’Anah, Action Logement et l’agence départementale d’information sur le logement."
-maj_resume: "2026-12-15 : la fiche sur les propriétaires sans moyens pour les travaux est refaite au nouveau format."
+maj_resume: "2026-12-19 : Travaux faits un par un : plus de nouveau dossier MaPrimeRénov’ depuis le 10 décembre 2026, une autre aide prend le relais."
 collecte: logement.collecte.md
 ---
 
@@ -55,7 +57,7 @@ France Rénov’ est la **porte d’entrée** vers les aides de l’Anah : avant
 - **Action Logement** : propose, aux salariés de certaines entreprises du secteur privé, des prêts à conditions avantageuses pour des travaux ou pour acheter, et un accompagnement social quand le logement est en difficulté.
 - **ADIL** de votre territoire : conseil gratuit et neutre sur le logement, y compris sur les aides aux travaux.
 
-> Ce qui change en 2027 : l’Anah a annoncé le 9 décembre 2026 que les **travaux faits un par un**, par exemple l’installation d’une pompe à chaleur seule, ne seront plus financés par MaPrimeRénov’. Leur financement passe par les certificats d’économies d’énergie. MaPrimeRénov’ se concentre sur les rénovations d’ampleur (plusieurs gros travaux à la fois) et sur les copropriétés.
+> À savoir : le Gouvernement a prévu qu’**aucun nouveau dossier MaPrimeRénov’ ne puisse être déposé depuis le 10 décembre 2026** pour les travaux faits un par un, par exemple l’installation d’une pompe à chaleur seule. Depuis le 11 décembre, ces travaux passent par une autre aide, celle des certificats d’économies d’énergie (CEE). La rénovation d’ampleur (plusieurs gros travaux à la fois) et les copropriétés restent concernées par MaPrimeRénov’. Les textes définitifs ne sont pas encore publiés au Journal officiel : demandez à un conseiller France Rénov’ avant de signer un devis.
 
 ## Comment ça se passe
 

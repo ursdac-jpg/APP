@@ -27,6 +27,7 @@ sources:
   - "ecologie-treve-hivernale-2026 | Ministères de la Transition écologique : trêve hivernale 2026, quand commence-t-elle ? | https://www.ecologie.gouv.fr/actualites/treve-hivernale-2026-quand-commence-t-elle-que-prevoit-loi | 2026-11-03"
   - "service-public-heures-creuses-plages | Service Public : heures creuses, de nouvelles plages horaires | https://www.service-public.gouv.fr/particuliers/actualites/A18476 | 2026-11-03"
   - "service-public-maprimerenov | Service Public : MaPrimeRénov' | https://www.service-public.gouv.fr/particuliers/vosdroits/F35083 | 2026-10-27"
+  - "vie-publique-consultation-maprimerenov-geste-2026 | Vie publique : consultation sur le décret MaPrimeRénov’, fin des travaux faits un par un (mise en ligne le 10/12/2026) | https://www.vie-publique.fr/consultations/305739-decret-prime-transition-energetique | 2026-12-19"
   - "anah-accueil | Anah : agence nationale de l'habitat | https://www.anah.gouv.fr/ | 2026-10-27"
   - "actionlogement-pret-travaux | Action Logement : le prêt travaux amélioration | https://www.actionlogement.fr/le-pret-travaux-amelioration | 2026-10-27"
   - "actionlogement-pret-accession | Action Logement : le prêt accession | https://www.actionlogement.fr/le-pret-accession | 2026-10-27"

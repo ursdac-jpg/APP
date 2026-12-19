@@ -589,3 +589,7 @@ Cause : l'assistant recopie l'intitulé d'origine à l'identique et toute valeur
 ## 19/12/2026 : en Mini CV (A5), le Word de secours ne fabriquait rien
 
 Symptôme : si la fabrication principale du Word échouait en Mini CV, le secours s’arrêtait sur « Modele non couvert ». Cause : les modèles « portrait » et « paysage » n’étaient pas renvoyés vers le moteur qui les dessine (`genererBlobDocumentActif`, js/app.js). Corrigé ; vérifié dans le navigateur en forçant l’échec.
+
+## 19/12/2026 : le même changement écrit dans deux trimestres de « Droits et règles »
+
+Symptôme : la fin de l’aide au permis de France Travail et le plafond du chômage après une rupture conventionnelle apparaissaient deux fois. Cause : le remplacement d’une carte ne compare que le même trimestre et le même titre ; une collecte ultérieure avec un autre titre ajoutait une seconde carte. Corrigé : une carte de chaque paire retirée. Règle : avant d’ajouter une carte, chercher le sujet dans **tous** les trimestres.

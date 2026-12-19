@@ -911,3 +911,8 @@
 - 2026-12-19 : « Employeurs près de chez moi » : adresses affichées en double et liens qui ne menaient nulle part retirés.
 - 2026-12-19 : « Employeurs près de chez moi » : plus de quatre cents employeurs de Dordogne ajoutés (commerces, garages, artisans, bâtiment).
 - 2026-12-19 : « Employeurs près de chez moi » : noms de fiches de Dordogne simplifiés.
+- 2026-12-19 : « Droits et règles » : budget 2027 voté, quinze cartes passent en « Voté », deux mesures ajoutées, doublement des titres de séjour abandonné, deux cartes écrites en double retirées.
+- 2026-12-19 : « Droits et règles » : taux officiels de remboursement des soins pour 2027 reportés dans la fiche et la carte ; bourses et places étudiantes reliées à la page du ministère, gratuité des parkings d’hôpital ajoutée en « En discussion ».
+- 2026-12-19 : « Chiffres » : inflation de novembre dans les 27 pays de l’Union européenne.
+- 2026-12-19 : « Droits et règles » : aide au retour, règle ajoutée pour les Syriens et les Afghans ; allocation unifiée et logements trop chauds revérifiés.
+- 2026-12-19 : « Droits et règles » : MaPrimeRénov’, fin des dossiers pour les travaux faits un par un ; carte, deux fiches et lexique mis à jour.

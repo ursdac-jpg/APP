@@ -21,6 +21,7 @@ voir_aussi_lexique: []
 sources:
   - service-public-maprimerenov
   - anah-budget-2027
+  - vie-publique-consultation-maprimerenov-geste-2026
 ce_qui_change_souvent:
   - "Les plafonds de revenus, les taux, les conditions techniques et le financement des travaux faits un par un."
 chiffres:
@@ -34,7 +35,9 @@ chiffres:
   - "Plafond de la prise en charge de l’accompagnement | 2 000 € | montant"
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12 : 2026-12-19 : consultation publique du ministère du Logement lue (10/12/2026) : fin des dossiers MaPrimeRénov’ pour les travaux faits un par un au 10 décembre 2026"
 phrase_generale: "MaPrimeRénov’ rénovation d’ampleur aide les propriétaires à financer plusieurs gros travaux de rénovation énergétique. Le taux dépend de vos revenus et du gain obtenu : prenez d’abord rendez-vous avec un conseiller France Rénov’, avant tout devis."
+maj_resume: "2026-12-19 : Travaux faits un par un : plus de nouveau dossier MaPrimeRénov’ depuis le 10 décembre 2026, une autre aide prend le relais."
 collecte: logement.collecte.md
 ---
 
@@ -61,7 +64,7 @@ L’aide est versée par l’Anah. Elle finance un **ensemble de travaux** qui a
 
 **Accompagnement** : Mon Accompagnateur Rénov’ est pris en charge à 100 % pour les ménages très modestes (80 %, 40 % ou 20 % selon vos revenus), dans la limite de **2 000 €**, ou 4 000 € en cas de logement indigne ou de précarité énergétique avec revenus très modestes.
 
-**Ce qui change en 2027** : l’Anah a annoncé le 9 décembre 2026 que les travaux faits un par un ne seront plus financés par MaPrimeRénov’ mais par un autre système. La rénovation d’ampleur et les copropriétés restent concernées.
+**Travaux faits un par un** : le Gouvernement a prévu qu’**aucun nouveau dossier MaPrimeRénov’ ne puisse être déposé depuis le 10 décembre 2026** pour les travaux faits un par un, par exemple l’installation d’une pompe à chaleur seule. Depuis le 11 décembre, ces travaux passent par une autre aide, celle des certificats d’économies d’énergie (CEE). La rénovation d’ampleur (plusieurs gros travaux à la fois) et les copropriétés restent concernées par MaPrimeRénov’. Les textes définitifs ne sont pas encore publiés au Journal officiel : demandez à un conseiller France Rénov’ avant de signer un devis.
 
 ## Les papiers à préparer
 
