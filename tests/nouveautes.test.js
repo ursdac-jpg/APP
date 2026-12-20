@@ -564,3 +564,28 @@ test('dépliage : de 20 en 20, « Tout voir » devient « Tout replier » quel q
   assert.ok(F.coupee('avenir', [1, 2, 3, 4], (i) => String(i), 3, false, false).indexOf('button') === -1, 'jamais un bouton pour une seule carte');
   assert.ok(src.includes('var _NV_CORRIGES_PREMIERS = 5, _NV_PAS_CORRIGES = 20;'), '« Problèmes corrigés » aussi de 20 en 20');
 });
+
+test('nvNouveauxDabord : les cartes « Nouveau » passent devant, les autres gardent leur ordre (jamais de mélange)', () => {
+  const auj = '2026-12-20';
+  const l = [
+    { type: 'fiche', id: 'a', date: '2026-11-01' },
+    { type: 'fiche', id: 'b', date: '2026-12-19' },
+    { type: 'fiche', id: 'c', date: '2026-10-01' },
+    { type: 'fiche', id: 'd', date: '2026-12-15' }
+  ];
+  const r = L.nvNouveauxDabord('regles', l, auj).map(function (e) { return e.id; });
+  assert.deepStrictEqual(r, ['b', 'd', 'a', 'c']);
+  assert.deepStrictEqual(L.nvNouveauxDabord('regles', [], auj), []);
+  assert.deepStrictEqual(L.nvNouveauxDabord('regles', undefined, auj), []);
+});
+
+test('règle absolue « Nouveau en tête » : toute liste qui dessine la marque passe par nvNouveauxDabord (garde pour la suite)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'nouveautes', 'index.js'), 'utf8');
+  const lignes = src.split('\n').filter(function (l) { return /_nvZoneHtml\(.*avecRepere/.test(l); });
+  assert.ok(lignes.length >= 3, 'les trois listes qui portent la marque sont trouvées');
+  lignes.forEach(function (l) { assert.ok(/nouveauxDabord\(/.test(l), 'une liste avec marque doit mettre les « Nouveau » en tête : ' + l.slice(0, 80)); });
+  assert.ok(!/rendre\(e, true\)|marquer\s*=\s*true/.test(src), 'la marque ne se dessine que par avecRepere');
+  const cadre = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');
+  const recente = cadre.slice(cadre.indexOf('function _comprendreLeCadreRenduVueRecente'), cadre.indexOf('function _comprendreLeCadreRenduVueTrimestre'));
+  assert.ok(recente.indexOf('Nouveau <span') < recente.indexOf('À venir</h2>') && recente.indexOf('À venir</h2>') < recente.indexOf('COMPRENDRE_LE_CADRE_MOIS_LONGS'), 'vue « Récemment » : Nouveau, puis À venir, puis les mois');
+});

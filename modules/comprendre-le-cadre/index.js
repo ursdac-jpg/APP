@@ -1382,7 +1382,8 @@ function _comprendreLeCadreRenduLegende(avecCartes, avecDessin) {
     ligne(p('a', 'bi-hourglass-split', 'À partir du'), 'Pour plus tard.') +
     ligne(p('pub', 'bi-file-earmark-text', 'Texte publié le'), 'Sortie du texte.') +
     ligne(p('disc', 'bi-chat-dots', 'En discussion'), 'Pas encore décidé.') +
-    ligne(p('vig', 'bi-check2', 'Voté'), 'Adopté, pas encore officiel.') +
+    ligne(p('vig', 'bi-check2', 'Voté'), 'Adopté par le Parlement, pas encore publié au Journal officiel.') +
+    ligne(p('vig', 'bi-check2-all', 'Confirmé'), 'Publié au Journal officiel : c’est officiel.') +
     ligne(p('aban', 'bi-x-circle', 'Abandonné'), 'Arrêté ou annulé.') +
     (avecCartes ? ligne(p('v', '', 'Nouvelle fiche'), 'Fiche toute neuve.') + ligne(p('m', '', 'Fiche mise à jour'), 'Fiche modifiée.')
       : ligne('<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>', 'Moins de 7 jours.'));   // sans bords, la pastille dit le « Nouveau »
@@ -3239,14 +3240,23 @@ function _comprendreLeCadreRenduVueRecente(liste, aujourdhui, sansTrimestre) {
       '<p class="small text-muted mb-2">Ce qui date de plus longtemps se retrouve dans les rayons, ou trimestre par trimestre.</p>' : '') +
     (v.nb > 1 ? _comprendreLeCadreBoutonToutDeplier() : '') +
   '</div>';
-  if (v.avenir.length) {
-    html += '<h2 class="comprendre-le-cadre-chg-groupe comprendre-le-cadre-chg-groupe--avenir"><i class="bi bi-hourglass-split"></i> À venir</h2>' +
-      v.avenir.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true); }).join('');
+  // Règle absolue (Denis, 20/12/2026) : toutes les cartes « Nouveau » se lisent d'abord, dans un groupe à elles ; ce qui suit n'en porte jamais.
+  var carte = function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true); };
+  var neuve = function (c) { return _comprendreLeCadreEstNouveau(c, aujourdhui); }, pasNeuve = function (c) { return !neuve(c); };
+  var neufs = v.avenir.filter(neuve);
+  v.mois.forEach(function (m) { neufs = neufs.concat(m.items.filter(neuve)); });
+  if (neufs.length) {
+    html += '<h2 class="comprendre-le-cadre-chg-groupe"><i class="bi bi-stars"></i> Nouveau <span class="comprendre-le-cadre-chg-groupe-nb">(' + neufs.length + ')</span></h2>' + neufs.map(carte).join('');
+  }
+  var avenir = v.avenir.filter(pasNeuve);
+  if (avenir.length) {
+    html += '<h2 class="comprendre-le-cadre-chg-groupe comprendre-le-cadre-chg-groupe--avenir"><i class="bi bi-hourglass-split"></i> À venir</h2>' + avenir.map(carte).join('');
   }
   v.mois.forEach(function (m) {
+    var items = m.items.filter(pasNeuve);
+    if (!items.length) { return; }
     var nom = COMPRENDRE_LE_CADRE_MOIS_LONGS[parseInt(m.cle.slice(5), 10) - 1];
-    html += '<h2 class="comprendre-le-cadre-chg-groupe">' + nom.charAt(0).toUpperCase() + nom.slice(1) + ' ' + m.cle.slice(0, 4) + ' <span class="comprendre-le-cadre-chg-groupe-nb">(' + m.items.length + ')</span></h2>' +
-      m.items.map(function (c) { return _comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true); }).join('');
+    html += '<h2 class="comprendre-le-cadre-chg-groupe">' + nom.charAt(0).toUpperCase() + nom.slice(1) + ' ' + m.cle.slice(0, 4) + ' <span class="comprendre-le-cadre-chg-groupe-nb">(' + items.length + ')</span></h2>' + items.map(carte).join('');
   });
   html += _comprendreLeCadreRenduFichesRecentes(_comprendreLeCadreFichesRecentesVue(_comprendreLeCadreFichesRecentes, aujourdhui), v.depuis, aujourdhui);
   if (!sansTrimestre) {

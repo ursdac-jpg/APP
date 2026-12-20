@@ -157,6 +157,12 @@ function nvEstRecent(entree, e, aujIso) {
   if (entree === 'regles' && e && e.type === 'changement' && e.statut !== 'discussion' && e.statut !== 'abandonne' && semaine(e.ref && e.ref.enVigueur)) { return true; }
   return semaine(nvDateArrivee(entree, e));
 }
+// Dans une liste qui porte la marque « Nouveau » (onglets « À venir » et « En discussion », zone « En discussion » de « Tout »), toutes les cartes « Nouveau » passent devant, les autres suivent
+// dans leur ordre d'origine (Denis, 20/12/2026 : jamais une carte marquée « Nouveau » au milieu de cartes qui ne le sont pas).
+function nvNouveauxDabord(entree, liste, aujIso) {
+  var l = liste || [], neufs = l.filter(function (e) { return nvEstRecent(entree, e, aujIso); });
+  return neufs.concat(l.filter(function (e) { return !nvEstRecent(entree, e, aujIso); }));
+}
 // Ce qui compte sur le porte-voix : les « Nouveau » pas encore regardés.
 function nvACompter(m, entree, liste, aujIso) { return nvNonVus(m, entree, (liste || []).filter(function (e) { return nvEstRecent(entree, e, aujIso); })); }
 // « En discussion » ne garde que ce qui n'est pas décidé (consigne 1010) : une mesure abandonnée en sort tout de suite, passe une semaine dans « Nouveau », puis se lit dans « Abandonné ».
@@ -279,5 +285,5 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { nvTexteContient: nvTexteContient, nvAppliTexteOk: nvAppliTexteOk, nvMemoireNeuve: nvMemoireNeuve, nvLireMemoire: nvLireMemoire, nvEcrireMemoire: nvEcrireMemoire, nvCleElement: nvCleElement, nvEstVu: nvEstVu, nvNonVus: nvNonVus, nvMarquerVus: nvMarquerVus, nvNettoyer: nvNettoyer, nvIsoMoinsJours: nvIsoMoinsJours, NV_CLE_STOCKAGE: NV_CLE_STOCKAGE, NV_JOURS_NOUVEAU: NV_JOURS_NOUVEAU, nvAgeJours: nvAgeJours, nvEstNouveau: nvEstNouveau, nvCompterNouveaux: nvCompterNouveaux, nvDateFr: nvDateFr, nvMoisFr: nvMoisFr, nvGrouperParMois: nvGrouperParMois,
     NV_ENTREES: NV_ENTREES, nvEntreeValide: nvEntreeValide, nvOrigine: nvOrigine, nvLibelleOrigine: nvLibelleOrigine, nvLibelleIdee: nvLibelleIdee, nvTranche: nvTranche, nvLibelleAvant: nvLibelleAvant, nvTotalPastille: nvTotalPastille,
     NV_DOMAINE_CADRE: NV_DOMAINE_CADRE, NV_CADRES_A_PART: NV_CADRES_A_PART, nvCadreDuDomaine: nvCadreDuDomaine, nvDomaineConnu: nvDomaineConnu, nvSansAccents: nvSansAccents, nvReglesFiltrer: nvReglesFiltrer, nvReglesDansPeriode: nvReglesDansPeriode, nvReglesAvenir: nvReglesAvenir, nvJoursEntreIso: nvJoursEntreIso,
-    nvDateArrivee: nvDateArrivee, nvEstRecent: nvEstRecent, nvACompter: nvACompter, nvRepartir: nvRepartir, nvEnDiscussion: nvEnDiscussion };
+    nvDateArrivee: nvDateArrivee, nvEstRecent: nvEstRecent, nvNouveauxDabord: nvNouveauxDabord, nvACompter: nvACompter, nvRepartir: nvRepartir, nvEnDiscussion: nvEnDiscussion };
 }

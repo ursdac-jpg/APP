@@ -906,6 +906,8 @@
 - 2026-12-18 : « Créer un nouveau CV » : après une réinitialisation, la page de l'assistant ne reprend plus les propositions de l'ancien CV.
 - 2026-12-18 : « M'entraîner à l'entretien » : l'assistant ne reçoit plus de qualités par défaut que la personne n'a pas choisies.
 - 2026-12-20 | Comprendre le cadre, « Les aides » | nouvelle fiche « Se faire aider gratuitement pour les démarches en ligne », avec un besoin « Me faire aider pour une démarche en ligne » dans « Les aides » | interne
+- 2026-12-20 | Nouveautés, « Droits et règles » | dans « À venir » et « En discussion », les cartes « Nouveau » sont toujours en tête ; la légende explique « Voté » et « Confirmé » | fait
+- 2026-12-20 | Comprendre le cadre, « Ce qui a changé récemment » | un groupe « Nouveau » se lit d'abord, puis « À venir », puis les mois | fait
 - 2026-12-20 | Nouveautés, « Droits et règles » | chaque mesure se range dans le bon onglet : abandonnée hors d’« En discussion », « Nouveau » une semaine quand elle commence à s’appliquer, votée sans date dans « À venir » ; règles écrites sous les onglets | fait le 2026-12-20
 - 2026-12-19 : recherche de l'accueil : un sigle court (RSA, ATS) fait sortir d'abord le bon résultat.
 - 2026-12-19 : « Créer un nouveau CV » : le métier choisi s'affiche sous le nom que la personne a cliqué, et le conseil sur le nombre de missions est le même partout.

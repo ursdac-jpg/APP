@@ -337,8 +337,9 @@ function _nvListeOnglet(ent, onglet, liste, aujIso, rendre, limite, filtre, depl
   var simple = function (e) { return rendre(e, false); };
   var avecRepere = function (e) { return rendre(e, nvEstRecent(ent, e, aujIso)); };
   if (onglet === 'nouveau') { return { html: _nvZoneHtml('nouveau', r.neufs, simple, _NV_PAS_LISTE, ent === 'appli' ? 'nouveautés' : undefined) || rien('Rien de nouveau ces 7 derniers jours.', 'Rien de nouveau ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
-  if (onglet === 'avenir') { return { html: _nvZoneHtml('avenir', r.avenir, avecRepere, _NV_PAS_LISTE) || rien('Rien d’annoncé pour l’instant.', 'Rien d’annoncé ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
-  if (onglet === 'discussion') { return { html: (_nvZoneHtml('discussion', r.discussion, avecRepere, _NV_PAS_LISTE) || rien('Aucune mesure suivie pour l’instant.', 'Aucune mesure en discussion ne correspond à votre recherche ou à vos filtres.')) + _nvSitesSuivi(), reste: [] }; }
+  var nouveauxDabord = function (l) { return nvNouveauxDabord(ent, l, aujIso); };   // la marque « Nouveau » se lit toujours en tête de liste
+  if (onglet === 'avenir') { return { html: _nvZoneHtml('avenir', nouveauxDabord(r.avenir), avecRepere, _NV_PAS_LISTE) || rien('Rien d’annoncé pour l’instant.', 'Rien d’annoncé ne correspond à votre recherche ou à vos filtres.'), reste: [] }; }
+  if (onglet === 'discussion') { return { html: (_nvZoneHtml('discussion', nouveauxDabord(r.discussion), avecRepere, _NV_PAS_LISTE) || rien('Aucune mesure suivie pour l’instant.', 'Aucune mesure en discussion ne correspond à votre recherche ou à vos filtres.')) + _nvSitesSuivi(), reste: [] }; }
   // « Abandonné » (consigne 876) : tout ce qui s'est arrêté, rangé par mois, du plus récent au plus ancien.
   if (onglet === 'abandon') {
     var cleA = '';
@@ -358,7 +359,7 @@ function _nvListeOnglet(ent, onglet, liste, aujIso, rendre, limite, filtre, depl
     mois += rendre(e, false);
   });
   var zoneNeufs = ent === 'appli' ? _nvZoneHtml('nouveau', r.neufs, simple, _NV_APPLI_NEUFS, 'nouveautés', deplie) : _nvZoneHtml('nouveau', r.neufs, simple, _NV_ZONE_PREMIERS.nouveau, undefined, deplie);
-  return { html: zoneNeufs + _nvZoneHtml('avenir', r.attente, simple, _NV_ZONE_PREMIERS.avenir, undefined, deplie) + _nvZoneHtml('discussion', r.discussion, avecRepere, _NV_ZONE_PREMIERS.discussion, undefined, deplie) + mois, reste: r.reste,
+  return { html: zoneNeufs + _nvZoneHtml('avenir', r.attente, simple, _NV_ZONE_PREMIERS.avenir, undefined, deplie) + _nvZoneHtml('discussion', nouveauxDabord(r.discussion), avecRepere, _NV_ZONE_PREMIERS.discussion, undefined, deplie) + mois, reste: r.reste,
     // Total RÉEL de l'onglet « Tout » (consigne 962) : les trois zones (nouveau, à venir, en discussion) PLUS la liste mois par mois. Un élément « nouveau et à venir » n'est compté qu'une fois.
     total: r.neufs.length + r.attente.length + r.discussion.length + r.reste.length };
 }

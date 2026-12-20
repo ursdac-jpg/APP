@@ -32,7 +32,7 @@ test('« Récemment » et « Par trimestre » proposent le second niveau de lect
   assert.ok(M._comprendreLeCadreRenduChangementsParDomaine([c], '2026-12-13').includes('data-cc-lire-detail'));
   const source = fs.readFileSync(path.join(contenu, '..', 'index.js'), 'utf8');
   const recente = source.slice(source.indexOf('function _comprendreLeCadreRenduVueRecente'), source.indexOf('function _comprendreLeCadreRenduDigest('));
-  assert.strictEqual(recente.split("_comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true)").length - 1, 2);
+  assert.strictEqual(recente.split("_comprendreLeCadreRenduCarteChangement(c, aujourdhui, '', true)").length - 1, 1, 'un seul dessin de carte, utilisé par les trois groupes');
   assert.ok(source.includes("comprendreLeCadreBrancherElements(document.getElementById('comprendreLeCadreDigestZone')"));
 });
 

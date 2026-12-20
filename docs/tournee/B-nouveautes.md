@@ -51,3 +51,5 @@
 - une mesure publiée qui attend sa date : « date pas encore fixée » dans « Type », sinon elle sort de « À venir » ;
 - à chaque changement de statut : « Statut » et « Vérifié le » à la date du jour ;
 - un « voté » dont la date est passée reste à confirmer au Journal officiel : `node scripts/rappelsDiscussion.js` en donne la liste (« Statuts à confirmer », avec aussi les « en discussion » dont la date est passée). La lancer à chaque tournée et vérifier chaque ligne.
+
+Deux règles de lecture (Denis, 20/12/2026) : **règle absolue (consigne 1022) : partout où la marque « Nouveau » s’affiche (« À venir », « En discussion », « Ce qui a changé récemment »), toutes les cartes « Nouveau » sont en tête**, jamais mélangées aux autres, et tout nouvel affichage de liste suit la même règle (un test de garde le vérifie) ; **« Voté » = adopté par le Parlement, pas encore publié au Journal officiel ; « Confirmé » = publié, c’est officiel** (les deux mots sont dans la légende « Comprendre les cartes »).
