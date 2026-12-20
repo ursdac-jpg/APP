@@ -46,6 +46,7 @@ ministère du Travail, France Travail, économie.gouv.fr), consignée dans `acco
 | `accompagnement-a-qui-m-adresser` | Qui accompagne vers l'emploi : le bon interlocuteur selon ma situation |
 | `accompagnement-contrat-d-engagement` | Le contrat d'engagement : ce que je signe, mes droits, mes devoirs |
 | `accompagnement-rsa` | Le RSA : l'orientation et l'accompagnement |
+| `accompagnement-aide-demarches-en-ligne` | Se faire aider gratuitement pour les démarches en ligne (ajoutée le 2026-12-20) |
 | `accompagnement-o2r-remobilisation` | L'offre de repérage et de remobilisation (O2R) : pour repartir quand on est très loin de l'emploi (ajoutée le 2026-09-04) |
 | `accompagnement-insertion-par-activite-economique` | L'IAE : travailler tout en étant accompagné (EI, ETTI, ACI, AI) |
 | `accompagnement-clause-sociale-plie` | La clause sociale des marchés publics et le plan local pour l'insertion et l'emploi |

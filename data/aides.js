@@ -35,6 +35,7 @@ var AIDES_FICHES_ANCIENNES = [
 ];
 
 var AIDES_SITUATIONS_PAR_FICHE = {
+  'accompagnement-aide-demarches-en-ligne': ['emploi', 'argent'],
   'budget-aide-allocation-chomage': ['emploi', 'argent'],
   'budget-aide-de-fin-de-droits': ['emploi', 'argent'],
   'budget-l-allocation-de-solidarite-specifique-ass-qui-peut-la-toucher-et-comment-ca-se-passe': ['emploi', 'argent'],
@@ -141,7 +142,7 @@ var AIDES_SYNONYMES = [
 // Une réponse n’écarte jamais une aide dont la condition est inconnue : seule une condition connue, et différente de la réponse, la cache.
 // Une aide sans aucune condition est « ouverte à tous » : elle reste dans son besoin, rangée après celles qui correspondent aux réponses.
 var AIDES_ENTONNOIR = [
-  ['argent', 'Argent et urgence', 'bi-cash-coin', ['manger', 'urgence', 'revenu', 'dettes', 'banque', 'factures', 'deuil']],
+  ['argent', 'Argent et urgence', 'bi-cash-coin', ['manger', 'urgence', 'demarches', 'revenu', 'dettes', 'banque', 'factures', 'deuil']],
   ['emploi', 'Chômage et emploi', 'bi-briefcase', ['chomage', 'reprise', 'insertion', 'creer', 'travail']],
   ['logement', 'Logement et factures', 'bi-house', ['trouver', 'entrer', 'garder', 'energie', 'travaux', 'sansabri']],
   ['deplacer', 'Se déplacer', 'bi-car-front', ['permis', 'vehicule', 'transports']],
@@ -155,6 +156,7 @@ var AIDES_ENTONNOIR = [
 ];
 
 var AIDES_BESOINS = {
+  demarches: 'Me faire aider pour une démarche en ligne',
   manger: 'Manger : un repas, un colis',
   urgence: 'Une aide d’urgence, un lieu d’écoute',
   revenu: 'Compléter ou remplacer mes revenus',
@@ -307,6 +309,7 @@ var AIDES_PORTES_ENTREE = [
 // Étiquettes : identifiant de fiche -> [besoins, conditions (codes de réponse et tranches d’âge « 16-25 »), réponse rapide possible (1)].
 var AIDES_ETIQUETTES = {
   'accompagnement-a-qui-m-adresser': ['chomage,insertion', ''],
+  'accompagnement-aide-demarches-en-ligne': ['demarches', ''],
   'accompagnement-insertion-par-activite-economique': ['insertion', ''],
   'emploi-contrats-de-l-insertion': ['insertion', ''],
   'accompagnement-o2r-remobilisation': ['insertion', 'chom'],
@@ -533,6 +536,7 @@ var AIDES_GUICHETS_TYPES = {
 };
 var AIDES_GUICHETS = {
   'accompagnement-a-qui-m-adresser': ['france-travail', 'mission-locale', 'cap-emploi', 'departement'],
+  'accompagnement-aide-demarches-en-ligne': ['france-services', 'ccas'],
   'accompagnement-insertion-par-activite-economique': ['france-travail', 'mission-locale', 'cap-emploi', 'departement'],
   'emploi-contrats-de-l-insertion': ['france-travail', 'mission-locale', 'cap-emploi', 'departement'],
   'accompagnement-o2r-remobilisation': ['france-travail', 'departement'],

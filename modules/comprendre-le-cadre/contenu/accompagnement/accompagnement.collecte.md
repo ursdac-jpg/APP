@@ -3,6 +3,11 @@ id: accompagnement.collecte
 rayon: accompagnement
 collecte_le: 2026-09
 sources:
+  - "info-gouv-aide-demarches | Gouvernement : démarches administratives, où trouver un conseiller | https://www.info.gouv.fr/actualite/demarches-administratives-ou-trouver-un-conseiller | 2026-12-20"
+  - "france-services-accueil | France services : trouver une maison près de chez vous | https://www.france-services.gouv.fr/ | 2026-12-20"
+  - "conseiller-numerique-accueil | Conseillers numériques : apprendre à utiliser le numérique | https://conseiller-numerique.gouv.fr/ | 2026-12-20"
+  - "cartographie-inclusion-numerique | Carte nationale des lieux d’aide au numérique | https://cartographie.societenumerique.gouv.fr/ | 2026-12-20"
+  - "defenseur-droits-dematerialisation | Défenseur des droits : les démarches en ligne | https://www.defenseurdesdroits.fr/dematerialisation-des-services-publics-1247 | 2026-12-20"
   - "francetravail-art-d-acceder-a-l-emploi-culture | France Travail : l’art d’accéder à l’emploi, la culture change d’échelle | https://www.francetravail.org/accueil/acteurs-de-lemploi/AAE/l-art-d-acceder-a-l-emploi-la-culture-change-d-echelle.html?type=article | 2026-11-23"
   - "economie-daj-loi-climat-commande-publique-2026 | Ministère de l’Économie : considérations environnementales et sociales dans les marchés publics, des fiches pratiques | https://www.economie.gouv.fr/daj/considerations-environnementales-et-sociales-dans-les-marches-publics-publication-de-fiches-pratiques-pour-repondre-aux-nouvelles-exigences-de-la | 2026-11-27"
   - "lesgeiq-brochure-entreprises | Les GEIQ : brochure pour les entreprises | https://www.lesgeiq.fr/system/files/2023-09/2023%20-%20Brochure%20entreprises%20-%20Engagement.pdf | 2026-11-27"

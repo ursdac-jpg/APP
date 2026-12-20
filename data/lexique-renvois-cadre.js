@@ -608,6 +608,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "Un litige avec l'employeur : le conseil de prud'hommes"
     }
   ],
+  "conseiller-numerique": [
+    {
+      "ficheId": "accompagnement-aide-demarches-en-ligne",
+      "rayon": "accompagnement",
+      "titre": "Se faire aider gratuitement pour les démarches en ligne"
+    }
+  ],
   "contrat-d-apprentissage": [
     {
       "ficheId": "emploi-alternance-aides-employeur",
@@ -1070,6 +1077,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "titre": "Se former en français pour le travail, et faire financer la formation"
     }
   ],
+  "france-services": [
+    {
+      "ficheId": "accompagnement-aide-demarches-en-ligne",
+      "rayon": "accompagnement",
+      "titre": "Se faire aider gratuitement pour les démarches en ligne"
+    }
+  ],
   "france-services-agriculture": [
     {
       "ficheId": "creer-guichet-unique-installation-agricole",
@@ -1176,6 +1190,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "justice-vers-l-emploi",
       "rayon": "justice",
       "titre": "Reprendre un parcours vers l'emploi après la détention"
+    }
+  ],
+  "illectronisme": [
+    {
+      "ficheId": "accompagnement-aide-demarches-en-ligne",
+      "rayon": "accompagnement",
+      "titre": "Se faire aider gratuitement pour les démarches en ligne"
     }
   ],
   "illettrisme": [
