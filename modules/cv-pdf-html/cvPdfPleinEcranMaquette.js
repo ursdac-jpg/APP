@@ -1135,11 +1135,12 @@ function _mqAjusterEchelle() {
   var cs = window.getComputedStyle(zone), marges = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
   // Deux passes : la barre de defilement verticale apparait (et mange de la largeur) une fois le conteneur dimensionne.
   for (var passe = 0; passe < 2; passe++) {
-    var dispo = zone.clientWidth - marges, s = dispo > 0 ? Math.max(0.3, Math.min(1, dispo / 830)) : 1;
+    var larg = parseFloat(f.style.width) || 830;   // 830 pour une A4 ; la largeur du mini CV sinon
+    var dispo = zone.clientWidth - marges, s = dispo > 0 ? Math.max(0.25, Math.min(1, dispo / larg)) : 1;
     if (_mqAgrandi()) { s = _MQ_ECHELLE_AGRANDI; }   // téléphone, « Agrandir le CV » : la page défile de côté dans la zone
     f.style.transformOrigin = '0 0'; f.style.transform = s !== 1 ? 'scale(' + s + ')' : '';
     try { f.contentDocument.body.style.setProperty('--ech', String(s)); } catch (e) { /* cadre pas prêt */ }
-    cad.style.width = Math.round(830 * s) + 'px'; cad.style.height = Math.round(f.offsetHeight * s) + 'px';
+    cad.style.width = Math.round(larg * s) + 'px'; cad.style.height = Math.round(f.offsetHeight * s) + 'px';
   }
 }
 window.addEventListener('resize', function () { if (_mqEl('mqFrame') && _mqEl('mqEchelle')) { _mqAjusterEchelle(); } });
@@ -1187,7 +1188,15 @@ function _mqRendu() {
   d.write('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>' + res.css + _MQ_CSS_MODES + '</style></head><body class="' + classes + '">' + res.pageHtml + '</body></html>');
   d.close();
   var feuille = d.querySelector('.page-a4');
-  if (!feuille) { _mqRetirerAncienApresDessin(echange.ancien, echange.jeton); return; }
+  var pageVue = d.querySelector('.page-a4, .page-a5');
+  if (pageVue && _mqEl('mqFormat') && typeof _pdfMentionFormat === 'function') { _mqEl('mqFormat').textContent = _pdfMentionFormat(pageVue); }
+  if (!feuille) {
+    // Mini CV : la feuille (ou les deux feuilles côte à côte) n'a pas la largeur d'une A4, le cadre la suit pour qu'elle soit vue en entier.
+    var boite = pageVue && (pageVue.closest('.feuille-a4-remplie') || pageVue);
+    if (boite) { f.style.width = (boite.offsetWidth + 36) + 'px'; f.style.height = (boite.offsetHeight + 60) + 'px'; _mqAjusterEchelle(); }
+    _mqRetirerAncienApresDessin(echange.ancien, echange.jeton); return;
+  }
+  f.style.width = '830px';
   feuille.style.margin = '0 auto';
   if (typeof _pdfMqApresRendu === 'function') { _pdfMqApresRendu(feuille); }
   // Formes decoratives choisies par la personne : posees sur le grand apercu comme sur l'apercu du panneau (cvPdfFormesDeco.js, une seule regle ; jamais bloquant).
@@ -1465,6 +1474,8 @@ function ouvrirPleinEcranMaquette(cible, options) {
   racine.innerHTML =
     '<div class="plein ouvert" role="dialog" aria-label="Aperçu en plein écran">' +
     '<div class="plein-tete"><button type="button" class="mep-btn" id="mqRetour">' + libelleRetour + '</button>' +
+    // Format regardé (A4, ou Mini CV portrait / paysage), visible en lecture comme en retouche (demande de Denis, 19/12/2026).
+    '<span class="mention-format-cv" id="mqFormat" style="font-weight:700"></span>' +
     '<span class="hint" id="mqHint">Vous agissez directement sur le CV.</span><span class="hint" id="mqPage" style="margin-left:auto"></span>' +
     '<button type="button" class="mep-btn mq-agrandir" id="mqAgrandir" aria-pressed="false">&#128269; Agrandir le CV</button>' +
     // Mode lecture (mode simple) : seul bouton qui mene aux outils de retouche.

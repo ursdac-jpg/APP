@@ -14,6 +14,15 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-20 | Accueil, boutons du haut | Ils se rangent seuls derrière les flèches, sortent un par un quand ils ont quelque chose à dire, l’ampoule vient après un moment sans action, et la page ne bouge plus | fait le 2026-12-20
+2026-12-20 | Mon CV, mini CV | La pastille « Couleur » montre la couleur du modèle A5 affiché | interne
+2026-12-20 | Mon CV | Le dé des formes ne pose plus de découpe là où elle ne se verrait pas | interne
+2026-12-20 | Mon CV, « Mon style » | Dans « Plus d’options », les onglets « Bandeau », « Colonne », « Composition » et « Formes » sont de nouveau sous l’aperçu | interne
+2026-12-20 | Mon CV, mini CV | En A5, les formes décoratives (figures, compositions, dés) marchent, et « un ou deux CV par feuille » se choisit avec deux dessins sur la ligne du format | fait le 2026-12-20
+2026-12-20 | Accueil, recherche | La recherche trouve « mini CV » (format A5) | fait le 2026-12-20
+2026-12-20 | Mon CV, mini CV | En A5, « Compétences », « Mise en page » et « Garder ce modèle » marchent | fait le 2026-12-20
+2026-12-20 | Mon CV, mini CV | Dans « Plus d’options », le choix « A4 » ou « A5 » est à côté de « Revenir au modèle de départ » | fait le 2026-12-20
+2026-12-20 | Mon CV, mini CV | Sous « Couleur », un choix « A4 » ou « A5 » (debout ou couché) ; en A5, dix modèles et le dé les tire ; les boutons sans effet sont grisés | fait le 2026-12-20
 2026-12-19 | Mon CV, exporter | Le Word de secours reprend les compétences cochées ; en Mini CV, il se fabrique de nouveau | à condenser
 2026-12-19 | Mon CV, exporter | « Copier le texte » et le fichier Canva reprennent les compétences et les qualités cochées sur le CV |
 2026-12-19 | Mon CV, mise en page | Les savoirs du métier visé sont proposés à cocher, plus écrits d’office ; un bloc de compétences vide le dit et mène à la liste |
@@ -917,4 +926,14 @@
 - 2026-12-19 : « Droits et règles » : taux officiels de remboursement des soins pour 2027 reportés dans la fiche et la carte ; bourses et places étudiantes reliées à la page du ministère, gratuité des parkings d’hôpital ajoutée en « En discussion ».
 - 2026-12-19 : « Chiffres » : inflation de novembre dans les 27 pays de l’Union européenne.
 - 2026-12-19 : « Droits et règles » : aide au retour, règle ajoutée pour les Syriens et les Afghans ; allocation unifiée et logements trop chauds revérifiés.
+- 2026-12-19 : Mini CV (A5) : dix modèles au choix, debout ou couché, avec ou sans photo, choisis en image, avec des ajouts possibles (« Je recherche », habilitations, notes du recruteur).
 - 2026-12-19 : « Droits et règles » : MaPrimeRénov’, fin des dossiers pour les travaux faits un par un ; carte, deux fiches et lexique mis à jour.
+- 2026-12-19 : Mini CV (A5) : l’aperçu se voit en entier (il était coupé sur les côtés, avec des barres pour faire défiler), et le format regardé est écrit au-dessus du CV, et dans le grand aperçu.
+- 2026-12-20 : Mini CV (A5) : six modèles de plus (Grand titre, Cartes, Initiales, Titres à gauche, Arche, Disponible).
+- 2026-12-20 : Mini CV (A5) : « Mise en page » remplit toute la feuille, et un bouton met deux mini CV sur une feuille A4 à couper.
+- 2026-12-20 : Mini CV (A5) : on choisit les formations à montrer et le nombre de missions de chacune, comme sur le CV A4.
+- 2026-12-20 : Mini CV (A5) : le dégradé, la forme des puces, la casse des titres et l’e-mail en gras se règlent aussi.
+- 2026-12-20 : Mini CV (A5) : « Voir en grand » montre la feuille entière, au téléphone aussi et avec deux CV par feuille.
+- 2026-12-20 : Mini CV (A5) : la version Word des nouveaux modèles reprend mieux la page, et la phrase au-dessus du CV dit « portrait » ou « paysage », sur une ligne au téléphone.
+- 2026-12-20 : Mini CV (A5) à deux par feuille : les deux exemplaires sont identiques, à l'écran, en PDF et en Word.
+- 2026-12-20 : Mini CV (A5), « un par feuille » : le PDF et le Word sortent sur une feuille A4, le mini CV sur une moitié avec le trait de coupe.

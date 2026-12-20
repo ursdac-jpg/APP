@@ -45,6 +45,9 @@ function aplatirCatalogue(catalogue) {
 var MODULES_RECHERCHABLES = [
   { titre: 'Créer un nouveau CV', desc: 'L’assistant construit votre CV avec vous, pas à pas.',
     motsCles: ['cv', 'creer un cv', 'nouveau cv', 'faire un cv', 'curriculum', 'curriculum vitae', 'mon cv'], cible: 'carte:mesdocuments' },
+  // Mini CV au format A5 (consigne 1011, 20/12/2026) : un choix de format de la page « La mise en page », pas un parcours à part.
+  { titre: 'Un mini CV au format A5', desc: 'Une demi-feuille à donner sur un salon de l’emploi : dans « Mes documents », à la mise en page de votre CV, choisissez A5.',
+    motsCles: ['mini cv', 'cv a5', 'a5', 'format a5', 'petit cv', 'demi page', 'demi feuille', 'salon de l emploi', 'forum de l emploi', 'job dating', 'carte de visite'], cible: 'carte:mesdocuments' },
   // Lot 7 du panneau des expériences (16/11/2026) : choisir ses missions et ses compétences pour son CV (étape « Vos informations » puis « Vos missions et compétences »).
   { titre: 'Choisir mes missions et mes compétences pour mon CV', desc: 'Dans « Créer un nouveau CV » : ajoutez chaque expérience, choisissez le métier, puis cochez les missions et les compétences que vous avez vraiment, sans rien écrire.',
     motsCles: ['mes missions', 'choisir mes missions', 'missions de mon metier', 'missions de mon poste', 'missions et competences', 'mes missions et competences', 'ajouter une experience', 'ajouter une experience professionnelle', 'mes experiences', 'experiences professionnelles', 'que mettre dans mon cv', 'quoi ecrire dans mon cv', 'mettre en premier mes missions', 'mettre en avant mes missions', 'ordre de mes missions', 'missions les plus importantes', 'ce que je faisais au travail'], cible: 'carte:mesdocuments' },

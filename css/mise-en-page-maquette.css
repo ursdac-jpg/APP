@@ -300,6 +300,7 @@
 .mep-mq .swatches-ligne2 .sw-perso { white-space: nowrap; }
 /* « Revenir au modele de depart » : a droite d'« Apercu en plein ecran », sur la meme ligne (2026-09-26, demande de Denis) */
 .mep-mq .rangee-modes .mep-btn-depart { margin-left: auto; white-space: nowrap; }
+.mep-mq .rangee-modes .ms-format { margin-right: auto; }
 /* « Valider le CV » : tout en bas de la colonne des reglages, sous « Reglages supplementaires » ; bouton a gauche, message et infos a sa suite */
 .mep-mq .bloc-valider-mep { display: flex; align-items: center; justify-content: flex-start; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.75rem; }
 .mep-mq .bloc-valider-mep .mep-btn { white-space: nowrap; flex: 0 0 auto; }
@@ -1462,6 +1463,37 @@
 .mep-mq .ms-carte-tete h4 { margin: 0; }
 .mep-mq .ms-petit-haut { min-height: 2.2rem; padding: 0.3rem 0.8rem; }
 .mep-mq .ms-bas { margin: 0.2rem 0 0.7rem; }
+/* Ligne du format (maquette version 3 de Denis, 20/12/2026) : « A4 | A5 », puis « portrait | paysage » en A5, et « Plus d'options » à droite, sur UNE ligne même au téléphone. */
+.mep-mq.mep-simple .ms-bas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.mep-mq .ms-format { display: flex; align-items: center; gap: 0.5rem; }
+.mep-mq .ms-bas > .ms-bascule { margin-left: auto; white-space: nowrap; }
+.mep-mq .ms-seg { display: inline-flex; flex: none; border: 2px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+.mep-mq .ms-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-height: 44px; min-width: 42px; padding: 0.3rem 0.65rem; border: 0; background: var(--bg-card); color: var(--text-strong); font-weight: 700; cursor: pointer; }
+.mep-mq .ms-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.mep-mq .ms-seg button:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+.mep-mq .ms-seg svg, .mep-mq .ms-ico-aide svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.mep-mq .ms-ico-aide svg { vertical-align: -0.3rem; }
+.mep-mq .ms-note-a5 { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--text); }
+.mep-mq .ms-bas > .ms-note-a5 { flex: 1 1 9rem; align-self: center; }
+/* « Un ou deux par feuille » (20/12/2026) : deux dessins côte à côte, à droite de la ligne du format. */
+.mep-mq .ms-seg button.ms-parf { min-width: 46px; padding-left: 4px; padding-right: 4px; }
+.mep-mq .ms-seg button.ms-parf svg.parf-h { width: 34px; height: 26px; stroke-width: 1.7; }
+.mep-mq .ms-seg button.ms-parf svg.parf-v { width: 23px; height: 30px; stroke-width: 1.7; }
+.mep-mq .ms-haut button:disabled, .mep-mq .ms-presentation button:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Vignettes des modèles A5 du panneau rapide */
+/* Largeur de la vignette = largeur de la petite feuille (debout ou couchée) : les règles des vignettes A4 ne la rétrécissent pas. */
+.mep-mq .ms-vig.ms-vig-a5, .mep-mq .ms-defile .ms-vig.ms-vig-a5 { flex: 0 0 auto; height: auto; width: 6.7rem; }
+.mep-mq .ms-vig.ms-vig-a5.paysage, .mep-mq .ms-defile .ms-vig.ms-vig-a5.paysage { width: 9.2rem; }
+.mep-mq .ms-vig-a5 .mini-a5 { background: #fff; border: 1px solid var(--border); overflow: hidden; margin: 0 auto; }
+.mep-mq .ms-vig-a5 .mini-a5.portrait { width: 6rem; height: 8.5rem; }
+.mep-mq .ms-vig-a5 .mini-a5.paysage { width: 8.5rem; height: 6rem; }
+@media (max-width: 575px) {
+  .mep-mq .ms-bas, .mep-mq .ms-format { gap: 0.35rem; }
+  .mep-mq .ms-seg button { font-size: 0.88rem; padding: 0.3rem 0.4rem; min-width: 34px; }
+  .mep-mq .ms-seg svg { width: 17px; height: 17px; }
+  .mep-mq .ms-bas > .ms-bascule { font-size: 0.85rem; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .mep-mq .ms-bas > .ms-bascule svg { display: none; }
+}
 .mep-mq .ms-sous-cv { margin-top: 0.6rem; display: grid; gap: 0.5rem; }
 /* Bloc d'INFORMATION repliable (pas un bouton d'action) : barre bleue a gauche et fond bleute, sans cadre complet ; les boutons d'action gardent leur cadre ou leur fond plein. */
 .mep-mq .ms-info { border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 8px 8px 0; padding: 0.45rem 0.7rem; }
@@ -1498,11 +1530,9 @@
 .mep-mq .ms-ligne-bas { position: relative; flex: 0 0 auto; }
 .mep-mq .ms-ligne-bas > .ms-bascule { display: none; }
 @media (max-width: 575px) {
-  .mep-mq.mep-simple .ms-ligne-bas > .ms-bascule { display: inline-flex; position: absolute; right: 0; top: 0; box-sizing: border-box; height: 44px; min-height: 0; padding: 0.2rem 0.7rem; font-size: 0.9rem; }
-  .mep-mq.mep-simple .ms-ligne-bas > .ms-resume > summary { margin: 0 !important; min-height: 48px; display: flex; align-items: center; padding-right: 8.8rem; font-size: 0.92rem; }
+  .mep-mq.mep-simple .ms-ligne-bas > .ms-resume > summary { margin: 0 !important; min-height: 48px; display: flex; align-items: center; font-size: 0.92rem; }
   .mep-mq.mep-simple .ms-ligne-bas > .ms-resume > summary::before { content: "▸"; margin-right: 0.45rem; }
   .mep-mq.mep-simple .ms-ligne-bas > .ms-resume[open] > summary::before { content: "▾"; }
-  .mep-mq.mep-simple .ms-bas { display: none; }
 }
 
 .mep-mq .ms-grand { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 2.8rem; border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: var(--radius); padding: 0.45rem 1rem; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow); }
@@ -1608,3 +1638,11 @@
 [data-theme="sombre"] .mep-mq .ms-degrade .sens-img { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, #000000); }
 [data-theme="sombre"] .mep-mq .ms-degrade .btn-sens[aria-pressed="true"] { color: #000000; }
 [data-theme="sombre"] .mep-mq .ms-degrade .btn-sens[aria-pressed="true"] .sens-img { box-shadow: 0 0 0 2px #000000; }
+
+/* Vignettes des modèles du Mini CV A5 (carte « Format ») : la feuille entière, debout ou couchée. */
+.mep-mq .gab-a5 .vignettes { flex-wrap: wrap; overflow: visible; height: auto; }
+.mep-mq .gab-a5 .vign { flex: 0 0 auto; width: auto; height: auto; align-items: center; justify-content: flex-start; }
+.mep-mq .gab-a5 .mini-a5 { flex: none; background: #fff; border: 1px solid var(--border); overflow: hidden; }
+.mep-mq .gab-a5 .mini-a5.portrait { width: 6rem; height: 8.5rem; }
+.mep-mq .gab-a5 .mini-a5.paysage { width: 8.5rem; height: 6rem; }
+.mep-mq .gab-a5 .vign-nom { max-width: 8.5rem; line-height: 1.2; margin-top: 0.25rem; }

@@ -1,15 +1,25 @@
 /* ============================================================
-   Boutons repliables : interface (pas de test Node : test navigateur obligatoire). Logique pure : logique.js.
+   Boutons repliables : interface (pas de test Node : test navigateur obligatoire). Logique pure et règles : logique.js.
    Trois flèches (index.html) rangent les boutons fixes : celle de gauche (roue, ampoule, disquette, nouveautés), celle d'Introduction, celle de droite (Carnet, Journal, Pistes de côté).
-   - Le repli est toujours un geste de la personne ; il dure toute la session (sessionStorage), jamais enregistré plus longtemps.
+   - Sur l'accueil les groupes se rangent l'un après l'autre ; ailleurs ils sont rangés. L'état dure toute la visite (sessionStorage), jamais davantage.
    - Les boutons glissent derrière la flèche (feuille de style : classes repli-gauche, repli-intro, repli-droite sur <body>) ; rien d'autre ne bouge.
-   - Quand un bouton rangé clignote, sa flèche clignote pendant la même durée (relais des animations).
-   - La flèche de gauche porte aussi le chiffre des Nouveautés tant que les boutons sont rangés.
+   - Un bouton rangé qui clignote, ou dont le panneau est ouvert, sort seul (classe br-sorti), puis repart. La sortie ne dépend d'aucune animation.
+   - La flèche de gauche porte le chiffre des Nouveautés tant que le haut-parleur est rangé, et le point rouge quand le son des films est coupé.
+   - L'ampoule sort après un long moment sans action sur une page (jamais sur l'accueil), et repart à l'action suivante.
    ============================================================ */
 
 var _brEtat = brEtatInitial();
 var _brCle = 'aps_repli_boutons';
-var _brMinuteurRelais = null;
+var _brClePremiere = 'aps_repli_premiere';
+// Posée à la toute première arrivée sur l'appareil (nom repris de l'ancien clignotement de découverte de la disquette : les appareils déjà passés ne redeviennent pas « nouveaux »).
+var _brCleDejaVenu = 'aps_disquette_decouverte_vue';
+var _brPremiereVisite = false;
+var _brDepart = 0;
+var _brTic = null;
+var _brDebutSignal = {};   // identifiant du bouton -> heure du début de son clignotement
+var _brDerniereAction = 0;
+var _brAmpouleDehors = false;
+var _brAmpouleVue = {};    // page -> l'ampoule y est déjà sortie
 
 function _brLireSession() {
   var texte = null;
@@ -17,63 +27,186 @@ function _brLireSession() {
   return brLireEtat(texte);
 }
 function _brEcrireSession() {
-  try { sessionStorage.setItem(_brCle, brEcrireEtat(_brEtat)); } catch (e) { /* pas grave : le repli reste valable jusqu'à l'actualisation */ }
+  try { sessionStorage.setItem(_brCle, brEcrireEtat(_brEtat)); } catch (e) { /* pas grave : l'état reste valable jusqu'à l'actualisation */ }
 }
 
-// Un bouton du groupe est-il en train de clignoter ? On interroge les animations réellement en cours (fiable même si un événement est manqué).
-function _brGroupeClignote(nom) {
-  return BR_GROUPES[nom].boutons.some(function (id) {
-    var b = document.getElementById(id);
-    return !!b && typeof b.getAnimations === 'function' && b.getAnimations().some(function (a) { return brEstAnimationPulse(a.animationName) && a.playState === 'running'; });
-  });
+function _brLirePremiereVisite() {
+  try {
+    var session = sessionStorage.getItem(_brClePremiere);
+    if (session !== null) { return session === '1'; }
+    var premiere = localStorage.getItem(_brCleDejaVenu) !== '1';
+    localStorage.setItem(_brCleDejaVenu, '1');
+    sessionStorage.setItem(_brClePremiere, premiere ? '1' : '0');
+    return premiere;
+  } catch (e) { return false; }
 }
 
-// Met à jour le clignotement des flèches (replié + un bouton du groupe clignote = la flèche clignote). Tant qu'une flèche clignote, on revérifie chaque seconde.
-function _brMajRelais() {
-  var encore = false;
+// On n'écrit dans la page que ce qui change : les observateurs ci-dessous ne doivent pas se réveiller eux-mêmes sans fin.
+function _brClasse(el, classe, oui) {
+  if (el && el.classList.contains(classe) !== !!oui) { el.classList.toggle(classe, !!oui); }
+}
+function _brAttribut(el, nom, valeur) {
+  if (el && el.getAttribute(nom) !== valeur) { el.setAttribute(nom, valeur); }
+}
+
+function _brSurAccueil() { return (document.documentElement.getAttribute('data-route') || 'cv') === 'cv'; }
+
+function _brPanneauOuvert(id) {
+  var p = BR_PANNEAU_DU_BOUTON[id] && document.getElementById(BR_PANNEAU_DU_BOUTON[id]);
+  return !!p && !p.hidden;
+}
+
+function _brPointe(b) {
+  if (!b || !b.matches) { return false; }
+  try { return b.matches(':hover') || b.matches(':focus-visible'); } catch (e) { return b.matches(':hover'); }
+}
+
+function _brOccupe(nom) {
+  return BR_GROUPES[nom].boutons.some(function (id) { return _brPointe(document.getElementById(id)) || _brPanneauOuvert(id); });
+}
+
+function _brNombreNouveautes() {
+  var p = document.getElementById('nvPastille');
+  if (!p || p.hidden) { return 0; }
+  return parseInt(p.textContent, 10) || 0;
+}
+
+function _brClassesPulse(b) { return Array.prototype.filter.call(b.classList, brEstClassePulse); }
+
+// Le bouton clignote-t-il (depuis moins de BR_DUREE_SIGNAL) ?
+function _brSignal(id, b) {
+  if (!_brClassesPulse(b).length) { delete _brDebutSignal[id]; return false; }
+  if (!_brDebutSignal[id]) { _brDebutSignal[id] = Date.now(); setTimeout(brPlacerBoutons, BR_DUREE_SIGNAL + 50); }
+  return Date.now() - _brDebutSignal[id] < BR_DUREE_SIGNAL;
+}
+
+// Sort (ou rentre) chaque bouton des groupes rangés, et range contre la flèche ceux de gauche qui sont dehors.
+function brPlacerBoutons() {
+  var accueil = _brSurAccueil(), nouveautes = _brNombreNouveautes(), sortisGauche = [];
   BR_NOMS.forEach(function (nom) {
-    var f = document.getElementById(BR_GROUPES[nom].fleche);
-    var actif = !!_brEtat[nom] && _brGroupeClignote(nom);
-    if (f) { f.classList.toggle('fleche-relais', actif); }
-    if (actif) { encore = true; }
+    BR_GROUPES[nom].boutons.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) { return; }
+      var sortir = brDoitSortir(_brEtat, id, {
+        signal: _brSignal(id, b), panneauOuvert: _brPanneauOuvert(id), retenu: b.classList.contains('br-sorti') && _brPointe(b),
+        aide: _brAmpouleDehors, nouveautes: nouveautes, accueil: accueil });
+      _brClasse(b, 'br-sorti', sortir);
+      if (sortir && nom === 'gauche') { sortisGauche.push(id); }
+    });
   });
-  clearTimeout(_brMinuteurRelais); _brMinuteurRelais = null;
-  if (encore) { _brMinuteurRelais = setTimeout(_brMajRelais, 1000); }
+  var places = brPlaces(sortisGauche);
+  BR_GROUPES.gauche.boutons.forEach(function (id) {
+    var b = document.getElementById(id);
+    for (var i = 0; i < BR_GROUPES.gauche.boutons.length; i++) { _brClasse(b, 'br-place-' + i, places[id] === i); }
+  });
+  _brClasse(document.body, 'br-nv-sorti', sortisGauche.indexOf('btnNouveautes') !== -1);
 }
 
-// Pose tout ce qui dépend de l'état : classes sur <body>, textes des flèches, clignotement relayé, panneaux fermés.
+// Pose tout ce qui dépend de l'état : classes sur <body>, textes des flèches, boutons sortis.
 function brAppliquer() {
   BR_NOMS.forEach(function (nom) {
-    var g = BR_GROUPES[nom], replie = !!_brEtat[nom];
-    document.body.classList.toggle(g.classe, replie);
+    var g = BR_GROUPES[nom], range = brEstRange(_brEtat, nom);
+    _brClasse(document.body, g.classe, range);
     var f = document.getElementById(g.fleche);
     if (f) {
-      var libelle = brLibelleFleche(nom, replie);
-      f.setAttribute('aria-label', libelle);
-      f.setAttribute('title', libelle);
-      f.setAttribute('aria-expanded', replie ? 'false' : 'true');
-    }
-    if (replie) {   // un panneau ouvert depuis un bouton rangé se ferme avec lui
-      g.panneaux.forEach(function (id) { var p = document.getElementById(id); if (p) { p.hidden = true; } });
+      var sonCoupe = document.documentElement.getAttribute('data-son-coupe') === '1';
+      _brClasse(f, 'br-son-coupe', nom === 'gauche' && range && sonCoupe);
+      var libelle = brLibelleFleche(nom, range, sonCoupe);
+      _brAttribut(f, 'aria-label', libelle);
+      _brAttribut(f, 'title', libelle);
+      _brAttribut(f, 'aria-expanded', range ? 'false' : 'true');
     }
   });
-  _brMajRelais();
+  brPlacerBoutons();
   if (typeof window._ajusterBoutonRetourModuleExterne === 'function') { window._ajusterBoutonRetourModuleExterne(); }
 }
 
+// La flèche clignote 3 secondes quand son groupe vient de se ranger tout seul (jamais après un clic).
+function _brSignalerFleche(nom) {
+  var f = document.getElementById(BR_GROUPES[nom].fleche);
+  if (!f) { return; }
+  _brClasse(f, 'br-flash', false);
+  void f.offsetWidth;
+  _brClasse(f, 'br-flash', true);
+  setTimeout(function () { _brClasse(f, 'br-flash', false); }, 3600);
+}
+
+// Range les groupes dont le temps est venu. Tourne tant qu'un groupe attend.
+function brTic() {
+  var accueil = _brSurAccueil(), change = false;
+  BR_NOMS.forEach(function (nom) {
+    var oui = brDoitRanger(_brEtat, nom, {
+      ms: Date.now() - _brDepart, accueil: accueil, premiereVisite: _brPremiereVisite, occupe: _brOccupe(nom),
+      messageAffiche: !!document.getElementById('messageAffichage'), visite: !!_brAvantVisite });
+    if (!oui) { return; }
+    _brEtat = brRangerSeul(_brEtat, nom);
+    change = true;
+    if (accueil) { _brSignalerFleche(nom); }
+  });
+  if (change) { _brEcrireSession(); brAppliquer(); }
+  if (_brTic && !BR_NOMS.some(function (n) { return _brEtat[n] === 'attente'; })) { clearInterval(_brTic); _brTic = null; }
+}
+
+function _brRoute() { return document.documentElement.getAttribute('data-route') || 'cv'; }
+
+function _brAbsent() {
+  if (document.hidden || _brAvantVisite) { return true; }
+  return Array.prototype.some.call(document.querySelectorAll('video'), function (v) { return !v.paused; });
+}
+
+function _brRentrerAmpoule() {
+  if (!_brAmpouleDehors) { return; }
+  _brAmpouleDehors = false;
+  delete _brDebutSignal.btnAide;
+  if (typeof _pulsePersistantLiberer === 'function') { _pulsePersistantLiberer('btnAide'); }
+  brPlacerBoutons();
+}
+
+// Une action de la personne. La souris qui bouge n'en est pas une : quelqu'un qui cherche la déplace sans rien faire.
+function _brNoterAction(ev) {
+  _brDerniereAction = Date.now();
+  // Un geste sur l'ampoule elle-même ne la fait pas partir avant le clic.
+  if (ev && ev.target && ev.target.closest && ev.target.closest('#btnAide')) { return; }
+  _brRentrerAmpoule();
+}
+
+function _brSurveillerAmpoule() {
+  if (_brAbsent()) { _brDerniereAction = Date.now(); return; }
+  var page = _brRoute();
+  if (_brAmpouleDehors || !brAmpouleDoitSortir(_brEtat, {
+    inactif: Date.now() - _brDerniereAction, accueil: _brSurAccueil(), dejaSortie: !!_brAmpouleVue[page], absent: false })) { return; }
+  _brAmpouleDehors = true;
+  _brAmpouleVue[page] = true;
+  delete _brDebutSignal.btnAide;
+  if (typeof declencherPulseAide === 'function') { declencherPulseAide(); }
+  brPlacerBoutons();
+}
+
+// Ranger à la main fait taire le groupe : ni clignotement en cours, ni bouton qui ressort aussitôt.
 function brBasculerGroupe(nom) {
   _brEtat = brBasculer(_brEtat, nom);
   _brEcrireSession();
+  if (brEstRange(_brEtat, nom)) {
+    if (nom === 'gauche') { _brAmpouleDehors = false; }
+    BR_GROUPES[nom].panneaux.forEach(function (id) { var p = document.getElementById(id); if (p) { p.hidden = true; } });
+    BR_GROUPES[nom].boutons.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) { return; }
+      if (typeof _pulsePersistantLiberer === 'function') { _pulsePersistantLiberer(id); }
+      _brClassesPulse(b).forEach(function (c) { b.classList.remove(c); });
+      delete _brDebutSignal[id];
+    });
+  }
   brAppliquer();
 }
 
-// Visite guidée : les boutons visés doivent se voir ; on les sort le temps de la visite puis on remet le choix de la personne.
+// Visite guidée : les boutons visés doivent se voir ; on les sort le temps de la visite puis on remet l'état d'avant.
 var _brAvantVisite = null;
 function boutonsRepliablesPreparerVisite() {
   if (_brAvantVisite) { return; }
   _brAvantVisite = brLireEtat(brEcrireEtat(_brEtat));
   document.body.classList.add('repli-sans-transition');
-  _brEtat = brEtatInitial();
+  _brEtat = { gauche: 'sorti-main', intro: 'sorti-main', droite: 'sorti-main' };
   brAppliquer();
 }
 function boutonsRepliablesRestaurerApresVisite() {
@@ -84,34 +217,59 @@ function boutonsRepliablesRestaurerApresVisite() {
   setTimeout(function () { document.body.classList.remove('repli-sans-transition'); }, 50);
 }
 
-// Relais du clignotement : à chaque début, fin ou annulation d'une animation de pulse d'un bouton rangé, on met les flèches à jour.
-function _brSuivreAnimation(ev) {
-  var cible = ev.target;
-  if (!cible || !cible.id || !brEstAnimationPulse(ev.animationName) || !brGroupeDe(cible.id)) { return; }
-  setTimeout(_brMajRelais, 0);
-}
-
-// Le chiffre des Nouveautés se recopie sur la flèche de gauche (il ne s'affiche que lorsque les boutons sont rangés).
+// Le chiffre des Nouveautés se recopie sur la flèche de gauche (il ne s'affiche que lorsque le haut-parleur est rangé).
 function _brRecopierPastille() {
   var source = document.getElementById('nvPastille'), copie = document.getElementById('flechePastille');
   if (!source || !copie) { return; }
   copie.textContent = source.textContent;
   copie.hidden = source.hidden || !source.textContent;
+  brPlacerBoutons();
+}
+
+// Le bouton « Revenir à ... » a besoin de la rangée du haut : tant qu'il est là, la page la garde.
+function _brSuivreRetour() {
+  var r = document.getElementById('btnRetourModuleExterne');
+  _brClasse(document.body, 'br-retour', !!r && !r.hidden);
 }
 
 function brInitialiser() {
+  var observer = function (el, options, fonction) {
+    if (el && typeof MutationObserver !== 'undefined') { new MutationObserver(fonction).observe(el, options); }
+  };
   BR_NOMS.forEach(function (nom) {
     var f = document.getElementById(BR_GROUPES[nom].fleche);
     if (f && !f.__brBranche) { f.__brBranche = true; f.addEventListener('click', function () { brBasculerGroupe(nom); }); }
+    BR_GROUPES[nom].boutons.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) { return; }
+      observer(b, { attributes: true, attributeFilter: ['class', 'hidden'] }, brPlacerBoutons);
+      b.addEventListener('mouseleave', brPlacerBoutons);
+      b.addEventListener('blur', brPlacerBoutons);
+    });
+    BR_GROUPES[nom].panneaux.forEach(function (id) {
+      observer(document.getElementById(id), { attributes: true, attributeFilter: ['hidden'] }, brPlacerBoutons);
+    });
   });
-  ['animationstart', 'animationend', 'animationcancel'].forEach(function (nom) { document.addEventListener(nom, _brSuivreAnimation, true); });
-  var pastille = document.getElementById('nvPastille');
-  if (pastille && typeof MutationObserver !== 'undefined') {
-    new MutationObserver(_brRecopierPastille).observe(pastille, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-  }
-  _brRecopierPastille();
+  observer(document.getElementById('nvPastille'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }, _brRecopierPastille);
+  observer(document.getElementById('btnRetourModuleExterne'), { attributes: true, attributeFilter: ['hidden'] }, _brSuivreRetour);
+  // Changement de page : quitter l'accueil range tout, et le haut-parleur ne reste que sur l'accueil.
+  observer(document.documentElement, { attributes: true, attributeFilter: ['data-route'] }, function () { _brDerniereAction = Date.now(); _brRentrerAmpoule(); brTic(); brPlacerBoutons(); });
+  observer(document.documentElement, { attributes: true, attributeFilter: ['data-son-coupe'] }, brAppliquer);
+  ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input', 'scroll'].forEach(function (n) { document.addEventListener(n, _brNoterAction, { capture: true, passive: true }); });
+  // Revenir dans l'application (après l'assistant en ligne, par exemple) repart de zéro.
+  document.addEventListener('visibilitychange', function () { _brDerniereAction = Date.now(); });
+  window.addEventListener('focus', function () { _brDerniereAction = Date.now(); });
+
   _brEtat = _brLireSession();
+  _brPremiereVisite = _brLirePremiereVisite();
+  if (_brPremiereVisite && _brEtat.intro === 'attente') { _brClasse(document.getElementById('btnIntroduction'), 'br-decouverte', true); }
+  _brDepart = Date.now();
+  _brDerniereAction = _brDepart;
+  _brRecopierPastille();
+  _brSuivreRetour();
   brAppliquer();
+  _brTic = setInterval(brTic, 500);
+  setInterval(_brSurveillerAmpoule, 1000);
 }
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', brInitialiser); } else { brInitialiser(); }

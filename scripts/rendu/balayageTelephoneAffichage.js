@@ -79,6 +79,8 @@ async function atteindreFilmLettre(b) {
   const m = [null, sc.slice(debut, fin + 'naviguerVers(\'resultats\');'.length)];
   const p = await ouvrir(b, LARGEUR, optionsTelephone(LARGEUR));
   await p.goto('http://app.local/index.html'); await p.waitForTimeout(3500);
+  // Les boutons du haut se rangent seuls (consigne 1017) : on les garde tous sortis pour ce contrôle.
+  await p.evaluate(() => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } });
   await p.evaluate('(function () {' + m[1] + '})()');
   await p.waitForTimeout(3000);
   const ok = await p.evaluate(() => !!document.querySelector('#app .vm-bouton') && [].slice.call(document.querySelectorAll('#app .vm-bouton')).some((x) => /réglages de la lettre/.test(x.textContent)));
@@ -119,6 +121,8 @@ async function mesurerTout(p, liste, etatsAFaire, resultats, parRoute) {
   const erreursPage = [];
   p.on('pageerror', (e) => erreursPage.push(e.message.slice(0, 140)));
   await p.goto('http://app.local/index.html');
+  // Les boutons du haut se rangent seuls (consigne 1017) : on les garde tous sortis pour ce contrôle.
+  await p.evaluate(() => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } });
   await p.waitForTimeout(3500);
   const resultats = [];
   await mesurerTout(p, surfaces(), ETATS, resultats, true);

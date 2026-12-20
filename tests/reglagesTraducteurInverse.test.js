@@ -14,7 +14,7 @@ function pick(o, cles) { const r = {}; cles.forEach((k) => { r[k] = o[k]; }); re
 // Champs que traduireVersRegPdf emet ET que lireDepuisRegPdf reconstruit.
 const CLES_PDF = [
   'format', 'colonnes', 'colonnesInversees', 'separateurColonnes', 'formeColonnes',
-  'largeurColonneGauche', 'taille', 'fondColonnesA5', 'enteteInverseeA5', 'remplirPageA5', 'echelleA5',
+  'largeurColonneGauche', 'taille', 'fondColonnesA5', 'enteteInverseeA5', 'remplirPageA5', 'modeleA5', 'a5Recherche', 'a5Habilitations', 'a5Notes', 'a5AutresRubriques', 'echelleA5',
   'accent', 'accentClair', 'fondColonnes', 'fondColonnesEffet', 'fondColonnePleineHauteur',
   'degradeColonnes', 'texteFondColonnes', 'couleurFondCompetences', 'couleurTextePuces',
   'bandeauEnTete', 'formeEnTete', 'degradeBandeau', 'bandeauDisponibilite', 'dispositionEntete',

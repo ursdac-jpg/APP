@@ -40,6 +40,7 @@ module.exports = {
     const d = await dl; await d.saveAs(FICHIER); await o.finDeVoix(0.6);
     // Plus tard : la page est rouverte, tout est vide.
     await p.evaluate(() => recommencer()); await dormir(1.0);   // page rouverte plus tard : la session est vide (sans rechargement, qui laisserait un écran blanc)
+    await p.evaluate(() => { document.getElementById('panneauSessionTransfert').hidden = true; });   // resté ouvert après « Exporter » : sans cela, le clic suivant le refermerait
     await p.mouse.move(640, 620); o.mx = 640; o.my = 620;
     await o.bloc('d3');
     await o.cliquer(p.locator('#btnSessionTransfert'), 800); await dormir(0.5);

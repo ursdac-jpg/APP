@@ -1802,3 +1802,103 @@ STATUT : appliquée le 19/12/2026. Vérifié sur un vrai fichier : le Word suiva
 Denis : « fais que le fichier de secours suive aussi les cases cochées ».
 
 STATUT : appliquée le 19/12/2026. Secours forcé et lu en A4, A4 Essentiel et Mini CV (A5) : cases cochées présentes, décochées absentes. Le secours en Mini CV ne fabriquait rien du tout : réparé.
+
+## Consigne 1006 (19/12/2026) : une dizaine de modèles de Mini CV (A5), dans les deux sens
+
+Denis : « j'aime bien les modèles (...) j'aimerais bien avoir une petite dizaine quand même », puis « Oui, les 10 ».
+
+STATUT : appliquée le 19/12/2026. Dix modèles codés (l'ancien reste sous « Classique »), vérifiés en PDF et dans Word. Détail : `docs/CHANTIER_MINI_CV_A5_2026-12-19.md`.
+
+## Consigne 1007 (19/12/2026) : le même raccourci pour choisir A4 ou A5 dans le panneau rapide
+
+Denis : « après, on va regarder (...) à quel endroit je pourrais mettre dans le panneau rapide, celui qui permet directement d'arriver à des modèles. Comment est-ce que je pourrais choisir A4 ou A5 et avoir en fait même type de raccourci. »
+
+STATUT : faite le 20/12/2026 sous la forme validée à la consigne 1009 (« A4 | A5 » sous « Couleur »).
+
+## Consigne 1008 (20/12/2026) : en Mini CV (A5), retrouver les mêmes fonctions que pour le CV A4
+
+Denis : « j’aimerais bien avoir les mêmes fonctions que j’ai pour un CV A4. (...) j’aimerais bien retrouver le dé, la mise en page, tout ce que j’ai pour A4, (...) applicable pour A5. »
+
+STATUT : faite le 20/12/2026 pour le dé, « Mise en page », « Compétences », les formes et les dix-sept modèles. Restent gris en A5, donc réservés au A4 : « Mixte », les vignettes de modèles A4, la forme du bandeau et de la colonne, les compositions d’en-tête, l’organisation en colonnes, la phrase d’accroche et une partie des réglages fins de « Plus d’options ».
+
+## Consigne 1009 (20/12/2026) : le choix A4 / A5 doit être discret, sur la ligne de « Plus d’options »
+
+Denis : le choix en grands boutons ne convient pas. « Plus d’options » passe à droite, sur la même ligne sous « Couleur » ; juste avant, un bouton pour choisir A4 ou A5, puis portrait ou paysage quand c’est A5. Ne pas ajouter de contenu volumineux : partager les lignes déjà utilisées, et tout doit rester sur la même ligne sur un téléphone.
+
+STATUT : faite le 20/12/2026 (version 3 validée et codée, raccourci dans « Plus d’options », explication dans l’aide de l’ampoule).
+
+Puis, le 20/12/2026, Denis demande un mélange des deux (version 3, montrée) : « A4 » et « A5 » sur la ligne (pas « Mini CV »), avec une icône ; en A5, les icônes portrait ou paysage à côté ; l’explication du format ajoutée dans l’aide de l’ampoule « Que font ces boutons ? ». Version 3 validée par Denis le 20/12/2026 ; il demande la marche à suivre avant de coder.
+
+## Consigne 1010 (20/12/2026) : rangement des mesures, de « En discussion » à leur place
+
+Denis : une mesure abandonnée ne reste pas dans « En discussion », elle va dans « Abandonné ». Une mesure votée va dans « À venir », puis dans « Nouveau » le jour où elle s’applique, pendant une semaine, puis dans « Tout ».
+
+Précisé avec lui le même jour (« Oui, applique ») : l’abandon passe par « Nouveau » pendant 7 jours avec l’étiquette « Abandonné » ; toute carte « Voté » figure dans « À venir ».
+
+Complément (20/12/2026) : les règles doivent être écrites très clairement dans « Nouveautés » (dans quel onglet va chaque fiche, combien de temps elle y reste, ce qui change son statut) ; chaque changement déplace la fiche ; rien de daté du passé ne reste dans « À venir ».
+
+STATUT : **FERMÉ le 20/12/2026** (Denis : « Oui, note-le fermé »), en ligne et vérifié sur le site. Règles écrites sous les onglets de « Droits et règles » et dans docs/tournee/B-nouveautes.md ; contrôle à l’écran : 35 « À venir » sans date passée (le rendez-vous médical manqué, sans date, en dernier), 13 « En discussion » sans abandon, 7 « Abandonné ».
+
+## Consigne 1011 (20/12/2026) : en Mini CV (A5), ce qui n’agit pas est grisé et désactivé
+
+Denis : passer en revue tout ce qui est propre au A4 ; l’adapter au A5 quand c’est possible ; sinon, pas de bouton actif qui ne fait rien. Il préfère griser et désactiver plutôt que masquer : on comprend que c’est pour l’autre format et la page ne bouge pas, surtout sur téléphone.
+
+STATUT : première livraison faite le 20/12/2026 (ligne « A4 | A5 » sous « Couleur », dix modèles A5 dans « Les modèles », les deux dés tirent un modèle A5, réglages sans effet grisés avec la phrase « En gris : seulement pour le CV A4 »). Deuxième livraison faite le 20/12/2026 : « Compétences », « Mise en page » et « Garder ce modèle » marchent en A5 (« Mixte » et les formes restent grisés) ; Raccourci A4 / A5 dans « Plus d’options » : maquette validée puis codée le 20/12/2026. Troisième livraison faite le 20/12/2026 : six modèles de plus, feuille remplie par « Mise en page », deux mini CV par feuille A4, formations et leurs missions, dégradé, puces, casse des titres, e-mail en gras, grand aperçu entier, Word rouvert sur tous les modèles. RESTE : le passage sur le A4 / A5 dans le film, à la toute fin, après en avoir parlé avec Denis.
+
+## Consigne 1012 (20/12/2026) : alerte sur les statuts et fiche d’aide pour les démarches en ligne
+
+Après l’état des lieux des cinq parties (« Oui, les deux ») : 1) une alerte qui signale toute mesure encore « votée » ou « en discussion » alors que sa date d’application est passée ; 2) une fiche qui dit où se faire aider pour ses démarches en ligne, avec des sources officielles.
+
+STATUT : **FERMÉ le 20/12/2026** (Denis : « Oui, note-le fermé »), en ligne et vérifié sur le site. Alerte : `node scripts/rappelsDiscussion.js` liste les « statuts à confirmer » (aujourd’hui : la carte du compte formation). Fiche `accompagnement-aide-demarches-en-ligne`, sources officielles lues le 20/12/2026 et recoupées avec ChatGPT sans compte.
+
+## Consigne 1013 (20/12/2026) : la phrase au-dessus du Mini CV tient sur une ligne et reprend les mots du choix
+
+Denis : au téléphone, le nombre de lignes compte ; la phrase « Vous regardez… » passait sur deux lignes avec deux CV par feuille. Les mots sont ceux du choix : « portrait » et « paysage », pas « debout » ni « couché ». Sur le dessin, les ciseaux se voient à l’écran mais ne s’impriment pas : seule la ligne pointillée reste.
+
+STATUT : fait le 20/12/2026, vérifié au téléphone (375 px) dans les quatre cas, et sur le PDF pour les ciseaux.
+
+## Consigne 1014 (20/12/2026) : les formes et les compositions aussi en Mini CV (A5)
+
+Denis : les « Figures » et les « Compositions » tirées au dé sont à proposer en A5, à leur taille habituelle (ne pas les rapetisser), au choix de la personne, en portrait et en paysage. Si le Word ne les rend pas, un message conseille d’imprimer en PDF : ce n’est pas une raison de les retirer.
+
+STATUT : codé le 20/12/2026 après le feu vert de Denis (« Oui, codez »). En A5 : les trois boutons et les dés, l’onglet « Formes » de « Plus d’options », la retouche à la main, le grand dé. Le dé du Mini CV ne tire pas de découpe « vide » (invisible sur du blanc). PDF vérifié (un et deux par feuille), Word : une page et le message « les formes décoratives ne sont pas reproduites ».
+
+## Consigne 1015 (20/12/2026) : « un ou deux par feuille » sur la ligne Portrait / Paysage
+
+Denis : pas de ligne en plus, surtout au téléphone. Remplacer le bouton aux ciseaux par un dessin de feuille A4, une moitié remplie pour un seul CV, les deux pour deux, sur la ligne du choix de feuille.
+
+STATUT : codé le 20/12/2026 avec les deux dessins côte à côte (choix de Denis). Au téléphone, la mention « En gris : CV A4 seulement. » partage la ligne de « Plus d’options » : deux lignes au lieu de trois.
+
+## Consigne 1016 (20/12/2026) : le dé ne pose plus de forme invisible sur du blanc, en A4 comme en A5
+
+Denis : « Oui, corrigez ». Une forme « vide » (découpe) n’est tirée que sur une zone colorée ; ailleurs, c’est un contour. Même règle si un autre modèle la fait tomber sur du blanc.
+
+STATUT : codé et vérifié le 20/12/2026 (A4 et A5, dé des formes et grand dé, changement de modèle), commit 30fa0636. Une découpe posée à la main reste au choix de la personne tant qu’elle ne change pas de modèle.
+
+## Consigne 1017 (20/12/2026) : les boutons de l’accueil se rangent tout seuls, et ressortent un par un quand il y a une raison
+
+Denis : la disquette qui pulse à l’arrivée attire l’œil sur une fonction qui sert surtout aux habitués. À l’arrivée tout est visible, puis le carnet se range (10 s), puis « Introduction » (15 s), puis les quatre boutons de gauche (20 s) ; les flèches deviennent bleues. Le haut-parleur reste dehors tant qu’il y a des nouveautés non lues. Un bouton rangé qui a quelque chose à dire ressort seul à sa place, pulse environ 10 s, puis repart. Un rangement fait à la main range tout, haut-parleur compris. Cette demande remplace la règle du 15/11/2026 (« le repli est toujours le choix de la personne »).
+
+À trancher sur la maquette : (1) les rappels de l’ampoule et de la roue (proposé : supprimés) ; (2) le haut-parleur peut-il revenir après un rangement à la main (proposé : non) ; (3) compte à rebours une fois par visite ou à chaque retour sur l’accueil (proposé : une fois).
+
+STATUT : maquette faite le 20/12/2026 (`docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html`), à essayer par Denis. Rien n’est codé dans l’application.
+
+Relevé en essayant la maquette, à prévoir au codage : (a) le message « Envie de lire plus confortablement ? » parle de la roue « en haut de la page » : les boutons de gauche attendent sa fermeture ; (b) sur téléphone, la page ne doit pas remonter tant qu’un bouton est dehors ; (c) ranger un groupe ne doit pas fermer le panneau ouvert d’un autre groupe ; (d) la sortie d’un bouton ne doit pas dépendre de l’animation (réglage « mouvements arrêtés »). Constaté aussi le 20/12/2026 dans l’application : à la toute première visite sur un appareil, le haut-parleur affiche 236 (224 « Droits et règles », surtout des fiches redatées du 14 au 16/12, et 12 nouveautés de l’application). À trancher par Denis.
+
+Retour de Denis sur la maquette (20/12/2026) : resté seul, le haut-parleur vient contre la flèche, à la place de la roue ; il reprend sa place quand les autres reviennent. Fait dans la maquette ; la suite reste à voir par Denis.
+
+Décision de Denis (20/12/2026) : la disquette qui sort seule vient aussi contre la flèche (à côté du haut-parleur s’il est là). La règle vaut pour tout bouton de gauche qui sort seul. Fait dans la maquette.
+
+Question de Denis (20/12/2026) : le texte monte et descend quand les boutons se rangent ou ressortent (gênant, surtout au téléphone), et la bande vide est dommage hors accueil. Mesuré : 62 px de mouvement au téléphone ; sur ordinateur en grand écran rien ne bouge, mais 76 px restent vides. Choix 4 ajouté à la maquette (recommandé : l’accueil garde sa rangée ; ailleurs aucune rangée, les boutons passent par-dessus, le haut-parleur reste derrière la flèche avec son chiffre). Reviendrait sur la remontée demandée le 09/12/2026. À trancher par Denis.
+
+Idées de Denis (20/12/2026), ajoutées à la maquette : (a) son des films coupé = le point rouge de la roue est repris en bas de la flèche de gauche quand les boutons sont rangés ; (b) l’ampoule sort quand la personne ne fait plus rien sur une page (hors accueil et hors départ vers l’assistant) : délai proposé 90 s, pulse 10 s puis reste sans pulser jusqu’à la prochaine action, une fois par page, jamais pendant un film, aucun message sur la personne. (b) remplacerait les rappels de l’ampoule à chaque page (choix 1). Délai à trancher ensemble.
+
+Décision de Denis (20/12/2026) : l’ampoule sort après 1 min 30 sans action. La maquette est réglée sur ce délai.
+
+Choix complets (20/12/2026) : toutes les recommandations acceptées, sauf le plafond « 9+ » (le haut-parleur garde le vrai nombre). Plan et décisions : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
+
+**Codé le 20/12/2026** ; reste l’essai de Denis (dont un vrai téléphone).
+
+## Consigne 1018 (20/12/2026) : un ou deux Mini CV par feuille A4, au choix de la personne
+
+« C'est la personne qui décide. Si elle veut en faire un par A4, c'est libre à elle. Et s'il veut en faire 2 par A4, elle choisit. » Avec « un », le PDF et le Word sortent sur une feuille A4 : le Mini CV sur une moitié, l'autre blanche (et non plus une petite page A5). L'écran ne change pas.

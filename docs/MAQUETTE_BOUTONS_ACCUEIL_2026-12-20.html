@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les boutons de l’accueil se rangent</title>
+<style>
+  :root { --fond: #eef1f6; --carte: #fff; --trait: #c9d2de; --texte: #0b1a33; --doux: #4a5b6e; --accent: #0a58ca; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #0e1218; --carte: #1b212c; --trait: #46516a; --texte: #e8edf5; --doux: #a8b3c4; --accent: #7db1ff; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--fond); color: var(--texte); font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; }
+  #panneau { background: var(--carte); border-bottom: 2px solid var(--trait); padding: .5rem .8rem .6rem; }
+  #panneau[hidden] { display: none; }
+  .rang { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: .35rem; }
+  .rang b { font-size: .85rem; color: var(--doux); }
+  input[type="number"] { width: 3.6rem; }
+  input, select, button { font: inherit; color: var(--texte); background: var(--carte); border: 1px solid var(--trait); border-radius: 6px; padding: .2rem .45rem; }
+  button { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .entete { display: flex; align-items: center; gap: .8rem; }
+  .entete strong { font-size: 1rem; }
+  #chrono { color: var(--doux); }
+  #fermer { margin-left: auto; font-size: 1.1rem; line-height: 1; padding: .25rem .6rem; }
+  #rouvrir { position: fixed; left: 8px; bottom: 8px; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #rouvrir[hidden] { display: none; }
+  #scene { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  #appli { border: 0; width: 100%; height: 100%; background: #fff; }
+  body.telephone #appli { width: 375px; border-left: 2px solid var(--trait); border-right: 2px solid var(--trait); }
+  #souci { margin: 1rem; padding: .8rem 1rem; border: 2px solid #b45309; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<div id="panneau">
+  <div class="entete">
+    <strong>Réglages de la maquette</strong>
+    <span id="chrono" role="status"></span>
+    <button type="button" id="fermer" aria-label="Fermer les réglages" title="Fermer les réglages">×</button>
+  </div>
+  <div class="rang">
+    <label>Le carnet se range à <input type="number" id="dCarnet" value="10" min="2" max="120"> s</label>
+    <label>« Introduction » à <input type="number" id="dIntro" value="15" min="2" max="120"> s</label>
+    <label>Les quatre boutons à <input type="number" id="dGauche" value="20" min="2" max="120"> s</label>
+    <button type="button" id="rejouer">Rejouer l’arrivée</button>
+  </div>
+  <div class="rang">
+    <label>Qui arrive ? <select id="qui"><option value="premiere">Première visite</option><option value="habituee" selected>Personne habituée</option></select></label>
+    <label>Nouveautés <select id="nouv"><option value="vrai" selected>comme en vrai</option><option value="aucune">aucune à lire</option></select></label>
+    <button type="button" id="nonLues">Remettre les nouveautés à non lues</button>
+    <label>Écran <select id="ecran"><option value="ordi" selected>ordinateur</option><option value="tel">téléphone</option></select></label>
+  </div>
+  <div class="rang">
+    <b>Faire comme si :</b>
+    <button type="button" id="simSauver">Il y a du travail à sauvegarder</button>
+    <button type="button" id="simNote">Une note vient d’être ajoutée au carnet</button>
+    <button type="button" id="simSon">Couper ou remettre le son des films</button>
+    <button type="button" id="simRien">La personne ne fait plus rien (hors accueil)</button>
+    <label>L’ampoule sort après <input type="number" id="dAide" value="90" min="0" max="600"> s sans action (0 : jamais)</label>
+  </div>
+  <div class="rang">
+    <b>À trancher (le premier choix est ma recommandation) :</b>
+    <label>1. Rappels de l’ampoule et de la roue <select id="rappels"><option value="aucun">supprimés</option><option value="fleche">la flèche pulse à leur place</option></select></label>
+    <label>2. Après un rangement à la main, le haut-parleur revient <select id="revient"><option value="non">non</option><option value="oui">oui</option></select></label>
+    <label>3. Compte à rebours <select id="rebours"><option value="visite">une fois par visite</option><option value="accueil">à chaque retour sur l’accueil</option></select></label>
+    <label>4. Le texte en haut de page <select id="texte"><option value="fixe">ne bouge jamais, les boutons passent par-dessus</option><option value="bouge">monte et descend, comme aujourd’hui</option></select></label>
+    <label><input type="checkbox" id="flash" checked> La flèche pulse 3 s quand les boutons partent seuls</label>
+  </div>
+</div>
+<button type="button" id="rouvrir" hidden>Réglages</button>
+<div id="scene"><iframe id="appli" title="L’application" src="../index.html"></iframe></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var appli = $('appli');
+
+  if (location.protocol === 'file:') {
+    $('scene').innerHTML = '<p id="souci"><strong>Cette maquette a besoin du serveur.</strong> Ouvrez-la depuis le serveur de développement (adresse qui commence par « http://localhost »), pas par un double-clic sur le fichier.</p>';
+    return;
+  }
+
+  window.REGLAGES = function () {
+    return {
+      delais: { droite: +$('dCarnet').value || 10, intro: +$('dIntro').value || 15, gauche: +$('dGauche').value || 20 },
+      qui: $('qui').value, nouv: $('nouv').value, rappels: $('rappels').value,
+      revient: $('revient').value === 'oui', rebours: $('rebours').value, flash: $('flash').checked, texte: $('texte').value, aide: +$('dAide').value || 0
+    };
+  };
+  window.CHRONO = function (texte) { $('chrono').textContent = texte; };
+
+  /* ---------- Le comportement proposé, exécuté À L'INTÉRIEUR de l'application ---------- */
+  function comportement() {
+    var BOUTONS = {
+      btnPreferencesAffichage: 'panneauPreferencesAffichage', btnAide: null, btnSessionTransfert: 'panneauSessionTransfert', btnNouveautes: null,
+      btnCarnet: 'panneauCarnet', btnJournalParcours: 'panneauJournalParcours', btnComparerPanier: 'panneauComparerPanier'
+    };
+    var R = function () { return window.parent.REGLAGES(); };
+    var manuel = { gauche: false, intro: false, droite: false };
+    var parti = { gauche: false, intro: false, droite: false };
+    var debutPulse = {};
+    var hautRetire = false;
+    var arrivee = Date.now();
+    var pagePrecedente = pageActuelle;
+    var el = function (id) { return document.getElementById(id); };
+
+    var style = document.createElement('style');
+    style.textContent =
+      'body.repli-gauche #btnPreferencesAffichage.demo-sorti, body.repli-gauche #btnAide.demo-sorti, body.repli-gauche #btnSessionTransfert.demo-sorti, body.repli-gauche #btnNouveautes.demo-sorti,' +
+      'body.repli-droite #btnCarnet.demo-sorti, body.repli-droite #btnJournalParcours.demo-sorti, body.repli-droite #btnComparerPanier.demo-sorti' +
+      '{ transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition: transform .3s ease, opacity .25s ease, visibility 0s; }' +
+      'body.demo-nv-sorti #flechePastille, body.demo-sans-nv #flechePastille, body.demo-sans-nv #nvPastille { display: none !important; }' +
+      '#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, body.repli-gauche #btnPreferencesAffichage.demo-sorti, body.repli-gauche #btnAide.demo-sorti, body.repli-gauche #btnSessionTransfert.demo-sorti, body.repli-gauche #btnNouveautes.demo-sorti' +
+      '{ transition: transform .3s ease, opacity .25s ease, visibility 0s, left .3s ease; }' +
+      'body.demo-page-interieure #app { padding-top: .8rem !important; }' +
+      '@media (max-width: 768px) { body.demo-page-interieure #app { padding-left: 1.6rem !important; padding-right: 1.6rem !important; } }' +
+      'body.demo-page-interieure.demo-barre #app { padding-top: calc(var(--haut-rang) + .4rem) !important; }' +
+      '@media (max-width: 768px) { body.demo-fixe.demo-accueil.haut-libre.repli-gauche.repli-intro.repli-droite #app { padding-top: calc(var(--haut-rang) + 3rem); } }' +
+      'body.demo-fixe button.demo-sorti[id]:not(#aucun) { box-shadow: 0 0 0 3px var(--bg-card), 0 6px 18px rgba(0,0,0,.35); }' +
+      'html[data-son-coupe="1"] body.repli-gauche #flecheBoutonsGauche::before { content: ""; position: absolute; bottom: -7px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--danger); border: 2px solid var(--bg-card); pointer-events: none; }' +
+      '.fleche-bouton.demo-fleche { animation: pulseAccentPersistant 1.8s ease-in-out 2; }' +
+      '#btnIntroduction.demo-pulse { animation: pulseAccentPersistant 1.8s ease-in-out 4; }';
+    document.head.appendChild(style);
+
+    /* Rien n'est gardé d'un essai à l'autre. */
+    window._brEcrireSession = function () {};
+    window._brMajRelais = function () { BR_NOMS.forEach(function (n) { el(BR_GROUPES[n].fleche).classList.remove('fleche-relais'); }); };
+
+    function poser(nom, range) {
+      var g = BR_GROUPES[nom], f = el(g.fleche);
+      _brEtat[nom] = range;
+      document.body.classList.toggle(g.classe, range);
+      f.setAttribute('aria-expanded', range ? 'false' : 'true');
+      f.setAttribute('aria-label', brLibelleFleche(nom, range));
+      f.setAttribute('title', brLibelleFleche(nom, range));
+    }
+    function clignoterFleche(nom) {
+      var f = el(BR_GROUPES[nom].fleche);
+      f.classList.remove('demo-fleche'); void f.offsetWidth; f.classList.add('demo-fleche');
+      setTimeout(function () { f.classList.remove('demo-fleche'); }, 3600);
+    }
+
+    /* Clic sur une flèche : le choix de la personne passe avant tout le reste. */
+    window.brBasculerGroupe = function (nom) {
+      var range = !_brEtat[nom];
+      manuel[nom] = true;
+      poser(nom, range);
+      if (range) {
+        BR_GROUPES[nom].boutons.forEach(function (id) { var b = el(id); if (b) { b.classList.remove('demo-sorti'); delete debutPulse[id]; _pulsePersistantLiberer(id); } });
+        BR_GROUPES[nom].panneaux.forEach(function (id) { var p = el(id); if (p) { p.hidden = true; } });
+      }
+      suivre();
+    };
+
+    /* Les rappels de routine (à chaque page) ne font plus ressortir de bouton. */
+    var rappelDeRoutine = function () { if (R().rappels === 'fleche' && _brEtat.gauche) { clignoterFleche('gauche'); } };
+    window.declencherPulseAide = function () { if (pageActuelle !== 'cv') { rappelDeRoutine(); } };
+    window.declencherPulseBreveePreferencesAffichage = function () {};
+    window.declencherPulseDecouverteDisquette = function () { return false; };
+    var disquetteDOrigine = window.declencherPulseDisquetteNavigation;
+    window.declencherPulseDisquetteNavigation = function () {
+      if (document.querySelector('[data-rappel-sauvegarde] .rappel-sauvegarde:not(.fait)')) { disquetteDOrigine(); }
+    };
+    _pulsePersistantViderTout();
+
+    function nombreNouveautes() {
+      var p = el('nvPastille');
+      if (R().nouv === 'aucune' || !p || p.hidden) { return 0; }
+      return parseInt(p.textContent, 10) || 0;
+    }
+    function panneauOuvert(id) { var p = BOUTONS[id] && el(BOUTONS[id]); return !!p && !p.hidden; }
+    function occupe(nom) {
+      return BR_GROUPES[nom].boutons.some(function (id) { var b = el(id); return !!b && (b.matches(':hover') || panneauOuvert(id)); });
+    }
+
+    /* Un bouton de gauche qui sort pendant que le groupe est rangé vient contre la flèche (à la place de la roue) ; le haut-parleur d'abord, le suivant à côté.
+       Quand le groupe revient, chacun reprend sa place. */
+    var PLACES = ['btnPreferencesAffichage', 'btnAide', 'btnSessionTransfert', 'btnNouveautes'];
+    function rapprocherDeLaFleche() {
+      if (!_brEtat.gauche) { PLACES.forEach(function (id) { el(id).style.left = ''; }); return; }
+      var dehors = PLACES.filter(function (id) { return el(id).classList.contains('demo-sorti'); });
+      dehors.sort(function (x, y) { return (y === 'btnNouveautes') - (x === 'btnNouveautes'); });
+      dehors.forEach(function (id, i) { if (el(id).style.left !== placesHabituelles[i]) { el(id).style.left = placesHabituelles[i]; } });
+    }
+    /* Lues une fois, avant tout déplacement (un changement d'écran recharge la maquette). */
+    var placesHabituelles = PLACES.map(function (id) { return getComputedStyle(el(id)).left; });
+
+    /* Texte fixe : l'accueil garde toujours sa rangée ; les autres pages n'en ont aucune, les boutons y sont rangés d'emblée et passent par-dessus quand ils sortent. */
+    function placerLeTexte() {
+      var fixe = R().texte === 'fixe', accueil = pageActuelle === 'cv', c = document.body.classList;
+      c.toggle('demo-fixe', fixe);
+      c.toggle('demo-accueil', accueil);
+      c.toggle('demo-page-interieure', fixe && !accueil);
+      c.toggle('demo-barre', !!document.querySelector('#app .progression'));
+      if (fixe && !accueil) { BR_NOMS.forEach(function (n) { if (!manuel[n] && !parti[n]) { parti[n] = true; poser(n, true); } }); }
+    }
+    var naviguerDOrigine = window.naviguerVers;
+    window.naviguerVers = function () { var r = naviguerDOrigine.apply(this, arguments); placerLeTexte(); return r; };
+
+    /* L'ampoule d'aide : sort quand la personne ne fait plus rien sur une page (hors accueil), une seule fois par page. Elle pulse 10 s, reste ensuite sans pulser, et repart à la prochaine action.
+       La souris qui bouge ne compte pas comme une action : quelqu'un qui cherche déplace la souris sans rien faire. Rien pendant un film, ni quand l'application n'est pas à l'écran (départ vers l'assistant). */
+    var derniereAction = Date.now(), aideDehors = false, aideDejaSortie = {}, pageAide = pageActuelle;
+    function actionDeLaPersonne(ev) {
+      if (ev && ev.target && ev.target.closest && ev.target.closest('#btnAide')) { derniereAction = Date.now(); return; }
+      derniereAction = Date.now();
+      if (aideDehors) { aideDehors = false; delete debutPulse.btnAide; _pulsePersistantLiberer('btnAide'); }
+    }
+    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input', 'scroll'].forEach(function (n) { document.addEventListener(n, actionDeLaPersonne, true); });
+    document.addEventListener('visibilitychange', function () { derniereAction = Date.now(); });
+    function surveillerLAide(t, r) {
+      if (pageActuelle !== pageAide) { pageAide = pageActuelle; aideDehors = false; derniereAction = t; }
+      var film = Array.prototype.some.call(document.querySelectorAll('video'), function (v) { return !v.paused; });
+      if (film || document.hidden) { derniereAction = t; return; }
+      if (aideDehors || !r.aide || pageActuelle === 'cv' || aideDejaSortie[pageActuelle] || !_brEtat.gauche || t - derniereAction < r.aide * 1000) { return; }
+      aideDehors = true; aideDejaSortie[pageActuelle] = true; delete debutPulse.btnAide;
+      _pulsePersistantViderTout(); _pulsePersistantDemander('btnAide', 'aide-pulse-attention', 10000, 1);
+    }
+    function marquerLeSon() {
+      var f = el('flecheBoutonsGauche'), coupe = document.documentElement.getAttribute('data-son-coupe') === '1';
+      var nom = brLibelleFleche('gauche', !!_brEtat.gauche) + (coupe && _brEtat.gauche ? ' (le son des films est coupé)' : '');
+      if (f.getAttribute('title') !== nom) { f.setAttribute('title', nom); f.setAttribute('aria-label', nom); }
+    }
+
+    function suivre() {
+      var r = R(), t = Date.now(), ecoule = (t - arrivee) / 1000;
+      document.body.classList.toggle('demo-sans-nv', r.nouv === 'aucune');
+      placerLeTexte();
+      surveillerLAide(t, r);
+      marquerLeSon();
+      if (pageActuelle !== pagePrecedente) {
+        if (pageActuelle === 'cv' && r.rebours === 'accueil') {
+          arrivee = t; ecoule = 0;
+          BR_NOMS.forEach(function (n) { if (!manuel[n]) { parti[n] = false; poser(n, false); } });
+        }
+        pagePrecedente = pageActuelle;
+      }
+
+      BR_NOMS.forEach(function (nom) {
+        if (manuel[nom] || parti[nom]) { return; }
+        var echu = ecoule >= r.delais[nom];
+        if (nom === 'intro' && r.qui === 'premiere') { echu = pageActuelle !== 'cv'; }
+        /* Tant que le message « Envie de lire plus confortablement ? » montre la roue dentée « en haut de la page », les boutons de gauche attendent. */
+        if (!echu || occupe(nom) || (nom === 'gauche' && el('messageAffichage'))) { return; }
+        parti[nom] = true;
+        poser(nom, true);
+        if (r.flash) { clignoterFleche(nom); }
+      });
+
+      var nouveautesDehors = false;
+      Object.keys(BOUTONS).forEach(function (id) {
+        var b = el(id), nom = brGroupeDe(id);
+        if (!b) { return; }
+        var pulse = Array.prototype.some.call(b.classList, function (c) { return /pulse/.test(c); });
+        if (!pulse) { delete debutPulse[id]; } else if (!debutPulse[id]) { debutPulse[id] = t; }
+        var sortir = !!_brEtat[nom] && (
+          (pulse && t - debutPulse[id] < 11000) || panneauOuvert(id) || (id === 'btnAide' && aideDehors) ||
+          (b.classList.contains('demo-sorti') && b.matches(':hover')) ||
+          (id === 'btnNouveautes' && nombreNouveautes() > 0 && (!manuel.gauche || r.revient) && (r.texte !== 'fixe' || pageActuelle === 'cv')));
+        b.classList.toggle('demo-sorti', sortir);
+        if (id === 'btnNouveautes') { nouveautesDehors = sortir; }
+      });
+      rapprocherDeLaFleche();
+      document.body.classList.toggle('demo-nv-sorti', nouveautesDehors);
+      /* Sur téléphone et tablette, la page remonte quand tout est rangé : pas tant qu'un bouton est dehors, sinon il recouvre le contenu. */
+      var unDehors = !!document.querySelector('.demo-sorti');
+      if (r.texte === 'fixe') { unDehors = false; }
+      if (unDehors && document.body.classList.contains('haut-libre')) { document.body.classList.remove('haut-libre'); hautRetire = true; }
+      else if (!unDehors && hautRetire) { document.body.classList.add('haut-libre'); hautRetire = false; }
+
+      var etat = BR_NOMS.every(function (n) { return _brEtat[n]; }) ? 'tout est rangé' : 'arrivée il y a ' + Math.floor((t - arrivee) / 1000) + ' s';
+      window.parent.CHRONO(etat);
+    }
+
+    BR_NOMS.forEach(function (n) { poser(n, false); });
+    if (R().qui === 'premiere') { el('btnIntroduction').classList.add('demo-pulse'); }
+    setInterval(suivre, 250);
+
+    window.DEMO = {
+      rien: function () { delete aideDejaSortie[pageActuelle]; aideDehors = false; derniereAction = Date.now() - 3600000; },
+      son: function () { sonFilmsChanger({ coupe: !sonFilmsEtat().coupe }); },
+      sauver: function () { _pulsePersistantViderTout(); delete debutPulse.btnSessionTransfert; _pulsePersistantDemander('btnSessionTransfert', 'aide-pulse-disquette-verte', 11000, 2); },
+      note: function () {
+        var b = el('btnCarnet');
+        b.classList.remove('carnet-pulse-confirmation'); void b.offsetWidth; b.classList.add('carnet-pulse-confirmation');
+        delete debutPulse.btnCarnet;
+        setTimeout(function () { b.classList.remove('carnet-pulse-confirmation'); }, 11000);
+      }
+    };
+  }
+
+  function installer() {
+    var w = appli.contentWindow, d = appli.contentDocument;
+    if (!d || !d.body || w.DEMO) { return; }
+    var s = d.createElement('script');
+    s.textContent = '(' + comportement.toString() + ')();';
+    d.body.appendChild(s);
+  }
+  appli.addEventListener('load', installer);
+  if (appli.contentDocument && appli.contentDocument.readyState === 'complete' && appli.contentWindow.naviguerVers) { installer(); }
+
+  function rejouer() {
+    try { appli.contentWindow.sessionStorage.removeItem('aps_repli_boutons'); } catch (e) { /* pas grave */ }
+    appli.src = '../index.html?essai=' + Date.now();
+  }
+  ['dCarnet', 'dIntro', 'dGauche', 'qui', 'rebours', 'texte'].forEach(function (id) { $(id).addEventListener('change', rejouer); });
+  $('rejouer').addEventListener('click', rejouer);
+  $('nonLues').addEventListener('click', function () {
+    var w = appli.contentWindow;
+    try { w.localStorage.removeItem(w.NV_CLE_STOCKAGE); } catch (e) { /* pas grave */ }
+    $('nouv').value = 'vrai';
+    rejouer();
+  });
+  $('simSauver').addEventListener('click', function () { if (appli.contentWindow.DEMO) { appli.contentWindow.DEMO.sauver(); } });
+  $('simSon').addEventListener('click', function () { if (appli.contentWindow.DEMO) { appli.contentWindow.DEMO.son(); } });
+  $('simRien').addEventListener('click', function () { if (appli.contentWindow.DEMO) { appli.contentWindow.DEMO.rien(); } });
+  $('simNote').addEventListener('click', function () { if (appli.contentWindow.DEMO) { appli.contentWindow.DEMO.note(); } });
+  $('ecran').addEventListener('change', function () { document.body.classList.toggle('telephone', this.value === 'tel'); rejouer(); });
+  $('fermer').addEventListener('click', function () { $('panneau').hidden = true; $('rouvrir').hidden = false; });
+  $('rouvrir').addEventListener('click', function () { $('panneau').hidden = false; $('rouvrir').hidden = true; });
+})();
+</script>
+</body>
+</html>

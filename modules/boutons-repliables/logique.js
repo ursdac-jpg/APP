@@ -1,8 +1,11 @@
 /* ============================================================
    Boutons repliables : logique pure (testée par Node, tests/boutonsRepliables.test.js).
-   Trois flèches rangent les boutons fixes du haut : « gauche » (roue, ampoule, disquette, nouveautés),
-   « intro » (Introduction), « droite » (Carnet, Journal, Pistes de côté). Maquette : docs/MAQUETTE_BOUTONS_REPLIABLES_2026-11-15.html (consignes 332 à 332 sexies).
-   Règles : le repli est toujours le choix de la personne (jamais automatique), il dure toute la navigation (la session) ; les boutons se posent par-dessus la page et ne la poussent jamais.
+   Trois flèches rangent les boutons fixes du haut : « gauche » (roue, ampoule, disquette, nouveautés), « intro » (Introduction), « droite » (Carnet, Journal, Pistes de côté).
+   Règles de la consigne 1017 (20/12/2026, docs/CHANTIER_BOUTONS_ACCUEIL.md, maquette docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html) :
+   - à l'arrivée tout se voit, puis les groupes se rangent l'un après l'autre (droite, Introduction, gauche), une seule fois par visite ;
+   - quitter l'accueil range tout ; un clic sur une flèche passe toujours avant l'automatique ;
+   - un bouton rangé qui a quelque chose à dire sort seul ;
+   - les boutons se posent par-dessus la page et ne la poussent jamais.
    ============================================================ */
 
 var BR_GROUPES = {
@@ -14,6 +17,24 @@ var BR_GROUPES = {
 };
 var BR_NOMS = ['gauche', 'intro', 'droite'];
 
+// Le panneau qu'ouvre chaque bouton (tant qu'il est ouvert, son bouton reste visible).
+var BR_PANNEAU_DU_BOUTON = {
+  btnPreferencesAffichage: 'panneauPreferencesAffichage', btnSessionTransfert: 'panneauSessionTransfert',
+  btnCarnet: 'panneauCarnet', btnJournalParcours: 'panneauJournalParcours', btnComparerPanier: 'panneauComparerPanier'
+};
+
+// Temps passé sur l'accueil avant qu'un groupe se range tout seul (du moins utile au plus utile).
+var BR_DELAIS = { droite: 10000, intro: 15000, gauche: 20000 };
+
+// Un bouton sorti parce qu'il clignote reste dehors le temps du clignotement, jamais davantage.
+var BR_DUREE_SIGNAL = 11000;
+
+// Sans clic, frappe, défilement ni toucher pendant ce temps, l'ampoule d'aide sort (1 min 30, Denis, 20/12/2026).
+var BR_DELAI_AMPOULE = 90000;
+
+// Les quatre états d'un groupe : « attente » (visible, pas encore rangé), « range » (rangé tout seul), « range-main » (rangé par la personne), « sorti-main » (ressorti par la personne).
+var BR_ETATS = ['attente', 'range', 'range-main', 'sorti-main'];
+
 // Le groupe d'un bouton (par son identifiant), ou null.
 function brGroupeDe(idBouton) {
   for (var i = 0; i < BR_NOMS.length; i++) {
@@ -22,40 +43,94 @@ function brGroupeDe(idBouton) {
   return null;
 }
 
-// État de départ : rien n'est replié (première visite exactement comme avant).
-function brEtatInitial() { return { gauche: false, intro: false, droite: false }; }
+// État de départ : tout est visible.
+function brEtatInitial() { return { gauche: 'attente', intro: 'attente', droite: 'attente' }; }
 
 // Relit un état enregistré (texte) ; tout ce qui n'est pas clair redonne l'état de départ.
+// Ancienne forme (avant le 20/12/2026) : true voulait dire « rangé par la personne ».
 function brLireEtat(texte) {
   var etat = brEtatInitial();
   if (typeof texte !== 'string' || !texte) { return etat; }
   var obj;
   try { obj = JSON.parse(texte); } catch (e) { return etat; }
   if (!obj || typeof obj !== 'object') { return etat; }
-  BR_NOMS.forEach(function (n) { etat[n] = obj[n] === true; });
+  BR_NOMS.forEach(function (n) {
+    if (obj[n] === true) { etat[n] = 'range-main'; }
+    else if (BR_ETATS.indexOf(obj[n]) !== -1) { etat[n] = obj[n]; }
+  });
   return etat;
 }
 
-function brEcrireEtat(etat) { return JSON.stringify({ gauche: !!(etat && etat.gauche), intro: !!(etat && etat.intro), droite: !!(etat && etat.droite) }); }
+function brEcrireEtat(etat) {
+  var e = etat || brEtatInitial();
+  return JSON.stringify({ gauche: e.gauche, intro: e.intro, droite: e.droite });
+}
 
-// Replie ou déplie un groupe (nouvel état, l'ancien n'est pas modifié).
+function _brCopie(etat) { return brLireEtat(brEcrireEtat(etat)); }
+
+function brEstRange(etat, nom) { return !!etat && (etat[nom] === 'range' || etat[nom] === 'range-main'); }
+
+// Clic sur une flèche : le choix de la personne (nouvel état, l'ancien n'est pas modifié).
 function brBasculer(etat, nom) {
-  var suite = brLireEtat(brEcrireEtat(etat));
-  if (BR_NOMS.indexOf(nom) !== -1) { suite[nom] = !suite[nom]; }
+  var suite = _brCopie(etat);
+  if (BR_NOMS.indexOf(nom) !== -1) { suite[nom] = brEstRange(suite, nom) ? 'sorti-main' : 'range-main'; }
   return suite;
 }
 
-// Texte du bouton-flèche (lecteur d'écran et infobulle).
-function brLibelleFleche(nom, replie) {
-  var g = BR_GROUPES[nom];
-  if (!g) { return ''; }
-  return (replie ? 'Montrer ' : 'Cacher ') + g.libelle;
+// Rangement automatique : ne touche jamais à un groupe sur lequel la personne a déjà décidé.
+function brRangerSeul(etat, nom) {
+  var suite = _brCopie(etat);
+  if (suite[nom] === 'attente') { suite[nom] = 'range'; }
+  return suite;
 }
 
-// Une animation de clignotement d'un bouton rangé doit-elle faire clignoter la flèche ? (le nom d'une animation de pulse contient « pulse »).
-function brEstAnimationPulse(nomAnimation) { return typeof nomAnimation === 'string' && /pulse/i.test(nomAnimation); }
+// Faut-il ranger ce groupe maintenant ? contexte : { ms (depuis l'arrivée), accueil, premiereVisite, occupe (souris, doigt, clavier ou panneau ouvert), messageAffiche, visite (visite guidée en cours) }.
+function brDoitRanger(etat, nom, contexte) {
+  var c = contexte || {};
+  if (!etat || etat[nom] !== 'attente' || c.visite || c.occupe) { return false; }
+  if (!c.accueil) { return true; }
+  if (nom === 'intro' && c.premiereVisite) { return false; }        // première visite : « Introduction » reste tant qu'on est sur l'accueil
+  if (nom === 'gauche' && c.messageAffiche) { return false; }       // le message « Envie de lire plus confortablement ? » montre la roue en haut de la page
+  return c.ms >= BR_DELAIS[nom];
+}
+
+// Un bouton d'un groupe rangé doit-il sortir seul ? contexte : { signal, panneauOuvert, retenu (déjà sorti et pointé), aide, nouveautes (nombre non lu), accueil }.
+function brDoitSortir(etat, id, contexte) {
+  var nom = brGroupeDe(id), c = contexte || {};
+  if (!nom || !brEstRange(etat, nom) || id === 'btnIntroduction') { return false; }
+  if (c.signal || c.panneauOuvert || c.retenu) { return true; }
+  if (id === 'btnAide') { return !!c.aide; }
+  if (id === 'btnNouveautes') { return c.nouveautes > 0 && etat[nom] === 'range' && !!c.accueil; }   // après un rangement à la main, il ne revient pas
+  return false;
+}
+
+// L'ampoule doit-elle sortir ? contexte : { inactif (ms sans action), accueil, dejaSortie (sur cette page), absent (film en cours, application pas à l'écran, visite guidée) }.
+function brAmpouleDoitSortir(etat, contexte) {
+  var c = contexte || {};
+  return brEstRange(etat, 'gauche') && !c.accueil && !c.dejaSortie && !c.absent && c.inactif >= BR_DELAI_AMPOULE;
+}
+
+// Places des boutons de gauche sortis seuls : contre la flèche, le haut-parleur d'abord, les suivants à côté. Rend { identifiant: rang }.
+function brPlaces(idsSortis) {
+  var ordre = BR_GROUPES.gauche.boutons.filter(function (id) { return (idsSortis || []).indexOf(id) !== -1; });
+  ordre.sort(function (a, b) { return (b === 'btnNouveautes') - (a === 'btnNouveautes'); });
+  var places = {};
+  ordre.forEach(function (id, i) { places[id] = i; });
+  return places;
+}
+
+// Texte du bouton-flèche (lecteur d'écran et infobulle).
+function brLibelleFleche(nom, range, sonCoupe) {
+  var g = BR_GROUPES[nom];
+  if (!g) { return ''; }
+  return (range ? 'Montrer ' : 'Cacher ') + g.libelle + (nom === 'gauche' && range && sonCoupe ? ' (le son des films est coupé)' : '');
+}
+
+// Une classe de clignotement d'un bouton (son nom contient « pulse »).
+function brEstClassePulse(nomClasse) { return typeof nomClasse === 'string' && /pulse/i.test(nomClasse); }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { BR_GROUPES: BR_GROUPES, BR_NOMS: BR_NOMS, brGroupeDe: brGroupeDe, brEtatInitial: brEtatInitial, brLireEtat: brLireEtat, brEcrireEtat: brEcrireEtat,
-    brBasculer: brBasculer, brLibelleFleche: brLibelleFleche, brEstAnimationPulse: brEstAnimationPulse };
+  module.exports = { BR_GROUPES: BR_GROUPES, BR_NOMS: BR_NOMS, BR_DELAIS: BR_DELAIS, BR_DUREE_SIGNAL: BR_DUREE_SIGNAL, BR_DELAI_AMPOULE: BR_DELAI_AMPOULE, brAmpouleDoitSortir: brAmpouleDoitSortir, BR_PANNEAU_DU_BOUTON: BR_PANNEAU_DU_BOUTON,
+    brGroupeDe: brGroupeDe, brEtatInitial: brEtatInitial, brLireEtat: brLireEtat, brEcrireEtat: brEcrireEtat, brEstRange: brEstRange, brBasculer: brBasculer,
+    brRangerSeul: brRangerSeul, brDoitRanger: brDoitRanger, brDoitSortir: brDoitSortir, brPlaces: brPlaces, brLibelleFleche: brLibelleFleche, brEstClassePulse: brEstClassePulse };
 }

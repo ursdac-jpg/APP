@@ -18,6 +18,8 @@ const sc = require(/[\/]/.test(id0) ? id0 : './scenarios/' + id + '.js');
   const fmt = formatDe(sc);
   const ctx = await b.newContext(Object.assign({ viewport: (process.env.ESSAI_VP ? { width: Number(process.env.ESSAI_VP.split('x')[0]), height: Number(process.env.ESSAI_VP.split('x')[1]) } : fmt.fenetre), acceptDownloads: true }, fmt.contexte, { deviceScaleFactor: Number(process.env.ESSAI_DSF) || (fmt.tel ? 2 : 1) }, sc.contexte || {}));
   await ctx.addInitScript(fmt.tel && !process.env.ESSAI_FLECHE ? DOIGT : CURSEUR);
+  // Les boutons du haut se rangent seuls (consigne 1017) : pendant un film ils restent tous sortis, pour que les scénarios puissent les montrer et les toucher.
+  await ctx.addInitScript(() => window.addEventListener('load', () => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } }));
   // Contrôle (consigne 700) : signale tout passage de l'ancienne barre à 8 repères (Expérience, Environnement...), qui ne doit jamais apparaître dans un film. Sans effet sur l'application actuelle (la barre n'existe plus).
   await ctx.addInitScript(() => { const vu = () => { if (document.querySelector('.progression-etapes, .progression .etape')) { console.log('ANCIENNE_BARRE_VUE ' + location.hash); return true; } return false; }; new MutationObserver(() => { if (vu()) { window.__barreVue = true; } }).observe(document, { childList: true, subtree: true }); });
   const p = await ctx.newPage(); const erreurs = []; p.on('pageerror', e => erreurs.push(String(e).slice(0, 300))); let barreVue = null; p.on('console', m => { if (/^ANCIENNE_BARRE_VUE/.test(m.text()) && !barreVue) { barreVue = m.text(); } });

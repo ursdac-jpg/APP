@@ -2286,3 +2286,37 @@ Symptôme : dans un lot de 24 fiches, une fiche sautée à la recherche sur la c
 ## 9.303 Annoncer une limite d’après une recherche de mots, sans essayer (19/12/2026)
 - Symptôme : j’ai écrit à Denis que le Word ne suivait pas les cases cochées à la mise en page, parce que le nom du réglage n’apparaissait que dans les fichiers du PDF. Faux : le Word est tiré du rendu PDF lui-même.
 - Règle : avant d’annoncer qu’une sortie (Word, PDF, texte copié) ne suit pas un réglage, fabriquer le fichier avec ce réglage et le lire.
+
+## 9.304 Juger une mise en page d’après le seul PDF, sans ouvrir le Word (19/12/2026)
+- Symptôme : des modèles justes à l’écran sortaient dans Word sur 2 pages (case haute sur deux rangées d’une grille) ou avec le nom et les coordonnées collés en un seul bloc (photo à côté du texte).
+- Cause : l’export Word relit la page mesurée ; il ne sait pas tout refaire (cases sur deux rangées, contour d’un rond dessiné en CSS, fond d’un rond posé sur le texte).
+- Règle : tout nouveau modèle s’ouvre dans un vrai Word, avec et sans photo, dans chaque sens, avant d’être annoncé. Après un changement de l’export, rejouer `scripts/rendu/banc.js` (« verifier »).
+
+## 9.305 Annoncer un format « vérifié » sans regarder l’écran que la personne utilise (19/12/2026)
+- Symptôme : les dix modèles du Mini CV étaient contrôlés un par un, mais l’aperçu à droite les montrait coupés, et le dé, les formes et les modèles A4 restaient proposés sans effet. Denis l’a vu avant moi.
+- Cause : contrôle fait sur le dessin du CV et sur le Word, jamais sur l’écran de choix en entier.
+- Règle : un nouveau format ou modèle se vérifie aussi sur l’écran complet (aperçu, grand aperçu, chaque bouton proposé à côté).
+
+## 9.306 Répondre « ça n’existe pas » sur une recherche coupée (20/12/2026)
+- Symptôme : j’ai dit à Denis que « deux mini CV par feuille » n’existait pas ; le choix était dans « Plus d’options ».
+- Cause : le résultat de la recherche était limité aux quinze premières lignes, et la bonne ligne venait après.
+- Règle : avant d’annoncer qu’une fonction n’existe pas, relire la recherche sans limite, puis regarder l’écran (voir 9.303).
+
+## 9.307 Écrire une phrase avec d’autres mots que les boutons, sans la regarder au téléphone (20/12/2026)
+- Symptôme : la phrase au-dessus du Mini CV passait sur deux lignes au téléphone, puis disait « debout » et « couché » alors que le choix dit « Portrait » et « Paysage ».
+- Cause : phrase écrite et vérifiée sur grand écran, avec des mots choisis à part.
+- Règle : un texte qui nomme un choix reprend les mots du bouton, et se mesure à 375 px de large dans tous ses cas.
+
+Rappel de 9.304 (20/12/2026) : six nouveaux modèles de Mini CV annoncés après le seul PDF. Word avait un bas de page vide (« Disponible »), des initiales décentrées et un CV sur deux pages (« Cartes » paysage). Corrigé le même jour.
+
+## 9.308 Dire « vérifié » sur un nombre de pages, avec une photo d'essai que Word n'affiche pas (20/12/2026)
+
+- Symptôme : les essais Word « avec photo » et « deux par feuille » étaient annoncés bons ; des colonnes invisibles et des exemplaires qui se chevauchaient sont passés.
+- Cause : seules les pages étaient comptées, et la photo d'exemple est un dessin SVG que Word n'embarque pas.
+- Règle : un essai Word utilise une vraie photo (JPEG) et chaque fichier est regardé en image, les deux exemplaires compris. Compter les pages ne prouve rien sur la mise en page.
+
+## 9.309 Dessiner sur un bouton ce que le fichier ne fait pas (20/12/2026)
+
+- Symptôme : le bouton « un par feuille » montre une feuille à moitié remplie, comme Denis l'avait demandé ; le PDF sortait en petite page A5.
+- Cause : seul l'écran avait été fait ; le fichier produit par ce choix n'avait pas été ouvert.
+- Règle : pour tout choix d'impression, ouvrir le PDF et le Word de chaque valeur et les comparer au dessin du bouton.

@@ -322,6 +322,50 @@ function _formesDecoGeometrie(f, ctx) {
   }
   return { F: F, w: w, h: h, pos: pos, miroir: miroirBase !== !!f.flip, rot: f.rot || 0 };
 }
+// ---- Formes « vide » (une découpe) : elles ne se voient que sur une zone colorée (consigne 1016 de Denis, 20/12/2026) ----
+// Vrai si la couleur calculée (rgb, rgba ou color(srgb…)) se distingue du blanc du papier.
+function _formesDecoCouleurVisible(c) {
+  var n = String(c || '').match(/[\d.]+/g); if (!n || n.length < 3) { return false; }
+  var k = /^color\(/.test(c) ? 255 : 1, a = n.length > 3 ? parseFloat(n[3]) : 1;
+  return a >= 0.5 && [0, 1, 2].some(function (i) { return parseFloat(n[i]) * k < 235; });
+}
+// Une boîte { x, y, w, h } est « sur la couleur » si son milieu est dans une zone colorée qui en couvre au moins 60 %.
+function _formesDecoSurCouleur(boite, colores) {
+  var cx = boite.x + boite.w / 2, cy = boite.y + boite.h / 2;
+  return (colores || []).some(function (z) {
+    if (cx < z.x || cx > z.x + z.w || cy < z.y || cy > z.y + z.h) { return false; }
+    var l = Math.min(boite.x + boite.w, z.x + z.w) - Math.max(boite.x, z.x), h = Math.min(boite.y + boite.h, z.y + z.h) - Math.max(boite.y, z.y);
+    return l * h >= 0.6 * boite.w * boite.h;
+  });
+}
+// La boîte d'un élément dans les pixels de la page (l'aperçu est mis à l'échelle).
+function _formesDecoBoiteDansPage(pageEl, el) {
+  var pr = pageEl.getBoundingClientRect(), r = el.getBoundingClientRect(), k = (pageEl.offsetWidth && pr.width) ? pr.width / pageEl.offsetWidth : 1;
+  return { x: (r.left - pr.left) / k, y: (r.top - pr.top) / k, w: r.width / k, h: r.height / k };
+}
+// Les zones colorées de la page affichée (bandeau, colonne, cartouche...) ; le calque des formes et ses copies de page ne comptent pas.
+function _formesDecoZonesColorees(pageEl) {
+  var vue = pageEl.ownerDocument.defaultView, zones = [];
+  Array.prototype.forEach.call(pageEl.querySelectorAll('*'), function (e) {
+    if (e.closest('.formes-deco, .forme-deco-edition')) { return; }
+    var s = vue.getComputedStyle(e);
+    if (!_formesDecoCouleurVisible(s.backgroundColor) && String(s.backgroundImage).indexOf('gradient') === -1) { return; }
+    var b = _formesDecoBoiteDansPage(pageEl, e);
+    if (b.w > 8 && b.h > 8) { zones.push(b); }
+  });
+  return zones;
+}
+// Après un changement de modèle : une découpe qui tombe maintenant sur du blanc devient un contour. Rend la liste changée, ou null.
+function _formesDecoVidesSurBlanc(pageEl, liste) {
+  var l = _formesDecoNormaliser(liste), colores = null, change = false;
+  l.forEach(function (f, i) {
+    if (f.style !== 'vide') { return; }
+    var el = pageEl.querySelector('.formes-deco .forme-deco[data-idx="' + i + '"]'); if (!el) { return; }
+    colores = colores || _formesDecoZonesColorees(pageEl);
+    if (!_formesDecoSurCouleur(_formesDecoBoiteDansPage(pageEl, el), colores)) { f.style = 'contour'; change = true; }
+  });
+  return change ? l : null;
+}
 // ---- STYLE ALEATOIRE des formes (Denis, 2026-10-20) ----
 // 1 ou 2 formes (nombre au hasard ; decision de Denis, 24/10/2026 : « mieux vaut une ou deux formes bien placees que quatre entassees ») posees LIBREMENT par le code, SANS se chevaucher ni se toucher (marge de 14 px entre deux boites, mesure sur la boite englobante de la forme tournee),
 // jamais sur les zones interdites (tout texte et photo, 24/10/2026 : les formes proposees ne vont que sur du blanc ; `ctx.interdits`, liste de { x, y, w, h } en px de la page), toujours entieres dans la page. Forme, taille, orientation, remplissage (plein, vide, contour),
@@ -349,7 +393,8 @@ function _formesDecoAuHasard(ctx, rnd) {
       if (!libre) { continue; }
       f.fx = Math.round((cx - g.w / 2) / pageL * 1000) / 1000; f.fy = Math.round((cy - g.h / 2) / pageH * 1000) / 1000;
       var r = rnd();
-      f.style = r < 0.55 ? 'plein' : (r < 0.75 ? 'vide' : 'contour');
+      // Une découpe « vide » sur du blanc ne se voit pas : hors d'une zone colorée (`ctx.colores`), c'est un contour (consigne 1016).
+      f.style = r < 0.55 ? 'plein' : (r < 0.75 && _formesDecoSurCouleur(boite, ctx.colores) ? 'vide' : 'contour');
       f.transp = tire(['leger', 'leger', 'moyen']);
       f.couleur = tire(['cv', 'cv', 'gris', 'claire']);
       f.teinte = tire(_FORMES_DECO.TEINTES);
@@ -396,14 +441,14 @@ function _formesDecoHtml(liste, ctx) {
 // Mesure de la page : taille, bas de l'en-tete (premier element « en-tete » connu des gabarits), place du titre du metier.
 function _formesDecoMesurer(pageEl) {
   var ctx = { pageL: pageEl.offsetWidth || _FORMES_DECO.PAGE_L, pageH: pageEl.offsetHeight || _FORMES_DECO.PAGE_H, enteteBas: 0 };
-  var ent = pageEl.querySelector('.tete-fond, .tete, .ban, .ent');
+  var ent = pageEl.querySelector('.tete-fond, .tete, .ban, .ent, .tete-a5');
   if (ent) { ctx.enteteBas = ent.offsetTop + ent.offsetHeight; }
   // Couleur du papier (fond de la page) : celle d'une forme « vide » (une decoupe qui laisse voir le papier).
   try {
     var vue = pageEl.ownerDocument.defaultView, bg = vue && vue.getComputedStyle(pageEl).backgroundColor;
     ctx.papier = (bg && !/^rgba\(.*,\s*0\)$/.test(bg) && bg !== 'transparent') ? bg : '#ffffff';
   } catch (e) { ctx.papier = '#ffffff'; }
-  var met = pageEl.querySelector('.metier');
+  var met = pageEl.querySelector('.metier, .objectif-a5');
   if (met && met.getBoundingClientRect) {
     var pr = pageEl.getBoundingClientRect(), mr = met.getBoundingClientRect();
     var k = (pageEl.offsetWidth && pr.width) ? pr.width / pageEl.offsetWidth : 1;
@@ -866,7 +911,7 @@ function _formesDecoActiver(pageEl, rappels) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    _cvPagesA4: _cvPagesA4, _FORMES_DECO: _FORMES_DECO, _formesDecoParDefaut: _formesDecoParDefaut, _formesDecoSuivante: _formesDecoSuivante, _formesDecoAuHasard: _formesDecoAuHasard, _formesDecoNormaliser: _formesDecoNormaliser,
+    _cvPagesA4: _cvPagesA4, _formesDecoCouleurVisible: _formesDecoCouleurVisible, _formesDecoSurCouleur: _formesDecoSurCouleur, _FORMES_DECO: _FORMES_DECO, _formesDecoParDefaut: _formesDecoParDefaut, _formesDecoSuivante: _formesDecoSuivante, _formesDecoAuHasard: _formesDecoAuHasard, _formesDecoNormaliser: _formesDecoNormaliser,
     _formesDecoCompoSurCoin: _formesDecoCompoSurCoin, _formesDecoBoiteCompo: _formesDecoBoiteCompo, _formesDecoCoinsLibres: _formesDecoCoinsLibres, _formesDecoCompositionAuHasard: _formesDecoCompositionAuHasard, _formesDecoMode: _formesDecoMode, _formesDecoTirage: _formesDecoTirage, _formesDecoTrouver: _formesDecoTrouver,
     _formesDecoAnneauxLocaux: _formesDecoAnneauxLocaux, _formesDecoAnneauxPage: _formesDecoAnneauxPage, _formesDecoCheminAnneaux: _formesDecoCheminAnneaux,
     _formesDecoGeometrie: _formesDecoGeometrie, _formesDecoHtml: _formesDecoHtml, _formesDecoCouleurCss: _formesDecoCouleurCss, _formesDecoLimiter: _formesDecoLimiter, _formesDecoRendu: _formesDecoRendu, _formesDecoMasqueSvg: _formesDecoMasqueSvg, _formesDecoMasqueContour: _formesDecoMasqueContour

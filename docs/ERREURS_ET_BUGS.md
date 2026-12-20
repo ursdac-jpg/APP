@@ -1,5 +1,23 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 20/12/2026 : en Mini CV (A5), la pastille « Couleur » restait bleue (corrigé)
+
+**Symptômes** : le CV arrivait violet ou vert avec le modèle choisi ou le dé, la pastille à côté de « Couleur » ne changeait pas.
+**Cause** : la pastille lisait la couleur sur la page A4 (`.cv`), absente du Mini CV, et retombait sur la couleur enregistrée.
+**Règle** : la couleur d’un modèle A5 se demande à `_pdfA5Couleur`, la même fonction pour le rendu et pour le panneau.
+
+## 20/12/2026 : en « Mon style », les onglets « Bandeau », « Colonne », « Composition », « Formes » n'apparaissaient plus (corrigé)
+
+**Symptômes** : dans « Plus d’options », la barre d’onglets sous l’aperçu restait vide quand le modèle affiché était « Mon style ».
+**Cause** : `js/app.js` déclarait deux fois `_mepCleModeleActuel` (ajout du 09/12/2026) ; la seconde remplaçait la première en silence et rendait « rien » au lieu de « standard ».
+**Règle** : avant d’écrire une fonction, chercher son nom ; un nom déclaré deux fois ne signale aucune erreur.
+
+## 19/12/2026 : aperçu du Mini CV (A5) coupé, avec des barres de défilement (corrigé)
+
+**Symptômes** : en Mini CV, l’aperçu à droite ne montrait qu’un morceau de la page, avec des barres de haut en bas et de droite à gauche dans un cadre presque vide.
+**Cause** : la mise à la taille de l’aperçu (`_pdfInlineAjusterEchelle`, et le grand aperçu de `js/app.js`) ne cherchait que `.page-a4` ; le Mini CV gardait un cadre de 4000 points, jamais réduit. Défaut antérieur au chantier des dix modèles.
+**Règle** : tout code qui mesure « la page du CV » prend aussi `.page-a5`.
+
 ## 19/12/2026 : le texte brut d’un CV déposé pouvait partir à l’assistant (corrigé)
 
 **Symptômes** : la rue et le nom en haut d’un CV n’étaient pas surlignés ; le CV gardé en mémoire après un dépôt de fichier était le texte brut, relu par certains messages (version rapide de l’entretien, cohérence du dossier).
@@ -593,3 +611,10 @@ Symptôme : si la fabrication principale du Word échouait en Mini CV, le secour
 ## 19/12/2026 : le même changement écrit dans deux trimestres de « Droits et règles »
 
 Symptôme : la fin de l’aide au permis de France Travail et le plafond du chômage après une rupture conventionnelle apparaissaient deux fois. Cause : le remplacement d’une carte ne compare que le même trimestre et le même titre ; une collecte ultérieure avec un autre titre ajoutait une seconde carte. Corrigé : une carte de chaque paire retirée. Règle : avant d’ajouter une carte, chercher le sujet dans **tous** les trimestres.
+
+
+## 20/12/2026 : deux Mini CV par feuille différents l'un de l'autre, à l'écran et dans Word
+
+Symptômes : côte à côte, celui de gauche écrit bien plus petit (modèles Épuré, Ovales) ; dans Word, colonne de couleur et nom invisibles (Colonne), second exemplaire remonté sur le premier (Rectangles couché), ronds à cheval sur la ligne de coupe (Ovales), petit carré blanc des ciseaux, fond gris perdu à un par feuille (Cartes).
+Causes : la ligne côte à côte donnait à chacun la hauteur du voisin pendant l'ajustement du texte ; l'export Word prenait la mini page pour un bloc ordinaire (fond posé par-dessus les formes, formes non coupées au bord, rangée sans hauteur, faux élément des ciseaux exporté).
+Corrigé : `align-items: flex-start` (cvPdfTemplateA5.js) et règles propres à la mini page (wordExtracteur.js). Vérifié sur les 17 modèles, debout et couché, un et deux par feuille, avec et sans photo, fichiers ouverts dans Word et regardés.

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : mini CV (A5)</title>
+<style>
+  :root { --fond: #e9ebef; --carte: #fff; --texte: #1b1b1b; --bord: #c5cad3; --accent: #2f6690; }
+  [data-theme="sombre"] { --fond: #15181d; --carte: #222730; --texte: #eceff4; --bord: #3a414d; --accent: #6aa6d4; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: 'Segoe UI', Arial, sans-serif; }
+  header.haut { position: sticky; top: 0; z-index: 20; background: var(--carte); border-bottom: 1px solid var(--bord); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  header.haut h1 { font-size: 16px; margin: 0; }
+  button { font: inherit; font-size: 13.5px; padding: 5px 10px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte); border-radius: 6px; cursor: pointer; }
+  button.actif { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #reglages { position: fixed; right: 12px; bottom: 12px; width: 268px; max-height: calc(100vh - 90px); overflow: auto; z-index: 30; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.25); padding: 10px 12px 12px; font-size: 13.5px; }
+  #reglages .titre { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  #reglages fieldset { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  #reglages legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+  #reglages .pastille-c { width: 26px; height: 26px; border-radius: 50%; padding: 0; border: 2px solid var(--bord); }
+  #reglages .pastille-c.actif { border-color: var(--texte); box-shadow: 0 0 0 2px var(--accent); }
+  #reglages label { display: block; width: 100%; }
+  #ouvrir { position: fixed; right: 12px; bottom: 12px; z-index: 30; display: none; }
+  nav#sommaire { padding: 10px 16px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  section { padding: 14px 16px 6px; scroll-margin-top: 100px; }
+  section h2 { font-size: 18px; margin: 0 0 2px; }
+  section p.note { margin: 0 0 10px; font-size: 14px; max-width: 900px; }
+  .rang { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  main { padding-bottom: 40px; }
+
+  /* La feuille : tailles réelles (millimètres et points), comme à l'impression */
+  .feuille { position: relative; isolation: isolate; background: #fff; color: #1b1b1b; box-shadow: 0 3px 14px rgba(0,0,0,.3); overflow: hidden; display: flex; flex-direction: column; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.32; box-sizing: border-box; }
+  .feuille * { box-sizing: border-box; margin: 0; padding: 0; }
+  .portrait { width: 148mm; height: 210mm; }
+  .paysage { width: 210mm; height: 148mm; }
+  .metier { font-size: 18pt; font-weight: 700; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+  .cherche { font-size: 10pt; font-weight: 600; margin-top: 1mm !important; }
+  .nom { font-size: 13pt; font-weight: 600; margin-top: 1.5mm !important; }
+  .contact { font-size: 10.5pt; }
+  .tel { font-size: 13pt; font-weight: 700; }
+  .feuille h3 { font-size: 11.5pt; line-height: 1.25; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 1.5mm; color: var(--cv); border-bottom: .6mm solid var(--cv); padding-bottom: .8mm; }
+  .feuille ul { list-style: none; }
+  .feuille li { padding-left: 3.5mm; position: relative; }
+  .feuille li::before { content: ""; position: absolute; left: 0; top: .5em; width: 1.6mm; height: 1.6mm; background: var(--cv); }
+  .exp { margin-bottom: 2mm !important; }
+  .exp b { display: block; }
+  .exp span { display: block; font-size: 9.5pt; color: #444; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4mm; }
+  .deux { display: flex; gap: 6mm; }
+  .infos { flex: 1; min-width: 0; }
+  .corps { flex: 1; min-height: 0; padding: 5mm 9mm 6mm; display: flex; flex-direction: column; gap: 3.5mm; position: relative; z-index: 1; }
+  .portrait .corps { justify-content: space-evenly; }
+  .paysage .corps { justify-content: flex-start; }
+  .notes { border: .4mm dashed #777; border-radius: 2mm; min-height: 14mm; padding: 1.5mm 2.5mm !important; font-size: 9pt; color: #555; flex: none; }
+
+  .photo, .initiales { width: 26mm; height: 26mm; border-radius: 50%; flex: none; position: relative; overflow: hidden; }
+  .photo { background: #cfd5dd; border: .8mm solid #fff; display: none; }
+  .photo::before { content: ""; position: absolute; left: 8mm; top: 5mm; width: 9mm; height: 9mm; border-radius: 50%; background: #8d97a5; }
+  .photo::after { content: ""; position: absolute; left: 4mm; top: 15.5mm; width: 17mm; height: 14mm; border-radius: 50% 50% 0 0; background: #8d97a5; }
+  .initiales { display: flex; align-items: center; justify-content: center; font-size: 22pt; font-weight: 700; background: var(--cv); color: #fff; }
+  body.avec-photo .photo { display: block; }
+  body.avec-photo .initiales { display: none; }
+
+  /* En-tête de couleur (modèle 1) : le bord du bas suit la forme choisie */
+  .tete-couleur { position: relative; z-index: 1; color: #fff; padding: 7mm 9mm 5mm; display: flex; gap: 6mm; align-items: center; flex: none; }
+  .tete-couleur::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cv); clip-path: var(--poly, none); }
+  .feuille.bord-forme .tete-couleur { padding-bottom: 11mm; }
+
+  /* 2 et 5. Colonnes colorées */
+  .m-colonne, .m-vague { flex-direction: row; }
+  .cote { position: relative; z-index: 1; color: #fff; padding: 8mm 5mm; display: flex; flex-direction: column; gap: 6mm; flex: none; width: 50mm; }
+  .cote::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cv); }
+  .cote h3 { color: #fff; border-bottom: .3mm solid rgba(255,255,255,.55); }
+  .cote li::before { background: #fff; }
+  .cote .tel { font-size: 12.5pt; }
+  .cote .email { font-size: 9.5pt; overflow-wrap: anywhere; }
+  .principal { flex: 1; min-width: 0; padding: 8mm 6mm 6mm; display: flex; flex-direction: column; gap: 4mm; position: relative; z-index: 1; }
+  .portrait .principal { justify-content: space-evenly; }
+  .principal .metier { color: var(--cv); }
+  .m-vague .cote { width: 54mm; padding-left: 8mm; }
+  .m-vague.paysage .cote { width: 60mm; }
+
+  /* 3. Rectangles arrondis */
+  .m-rect { padding: 6mm; gap: 3mm; }
+  .m-rect .tete { position: relative; z-index: 1; border: .5mm solid var(--cv); border-radius: 4mm; padding: 3.5mm 5mm; display: flex; gap: 5mm; align-items: center; flex: none; }
+  .m-rect .metier { color: var(--cv); }
+  .m-rect .boite { border: .4mm solid var(--cv); border-radius: 3.5mm; overflow: hidden; }
+  .m-rect .boite h3 { background: var(--cv); color: #fff; padding: 1.2mm 3mm; margin: 0; text-align: center; border: 0; }
+  .m-rect .boite > div { padding: 2.2mm 3mm; }
+  .m-rect .corps { padding: 0; gap: 3mm; }
+  .m-rect.portrait .corps { justify-content: space-between; }
+  .m-rect.paysage .grille { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr 1fr; grid-template-rows: auto 1fr; gap: 3mm; }
+  .m-rect.paysage .b-exp { grid-row: 1 / 3; grid-column: 2; }
+  .m-rect .photo { border-color: var(--cv); }
+
+  /* 4. Épuré noir et blanc */
+  .m-epure h3 { color: #111; border-bottom: .3mm solid #111; }
+  .m-epure li::before { background: #111; }
+  .m-epure .tete { position: relative; z-index: 1; text-align: center; border-bottom: .7mm solid #111; margin: 8mm 10mm 0 !important; padding-bottom: 3.5mm; display: flex; flex-direction: column; align-items: center; gap: .8mm; flex: none; }
+  .m-epure .corps { padding: 4mm 10mm 7mm; }
+  .m-epure .photo { border-color: #111; }
+  .m-epure .initiales { display: none; }
+
+  /* 6. Diagonales */
+  .m-diag .tete { position: relative; z-index: 1; color: #fff; padding: 7mm 9mm 13mm; display: flex; gap: 6mm; flex: none; align-items: center; }
+  .m-diag .tete::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cv); clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%); }
+  .m-diag .tete::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100%; z-index: -2; background: var(--cv); opacity: .3; clip-path: polygon(0 100%, 100% 62%, 100% 74%, 12% 100%); }
+  .m-diag .coin { position: absolute; right: 0; bottom: 0; width: 34mm; height: 22mm; background: var(--cv); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .m-diag h3 { border-bottom: 0; border-left: 2mm solid var(--cv); padding: 0 0 0 2mm; }
+
+  /* 7. Ovales */
+  .m-ovale .o { position: absolute; border-radius: 50%; background: var(--cv); z-index: 0; }
+  .m-ovale .o1 { width: 66mm; height: 38mm; left: -28mm; top: -20mm; }
+  .m-ovale .o2 { width: 50mm; height: 30mm; left: -6mm; top: -22mm; opacity: .3; }
+  .m-ovale .o3 { width: 70mm; height: 34mm; right: -32mm; bottom: -23mm; }
+  .m-ovale .o4 { width: 46mm; height: 26mm; right: 14mm; bottom: -20mm; opacity: .3; }
+  .m-ovale .tete { position: relative; z-index: 1; text-align: center; padding: 11mm 12mm 0; display: flex; flex-direction: column; align-items: center; gap: 1mm; flex: none; }
+  .m-ovale .metier { background: var(--cv); color: #fff; border-radius: 12mm; padding: 1.8mm 7mm !important; font-size: 15.5pt; }
+  .m-ovale h3 { border-bottom: 0; background: color-mix(in srgb, var(--cv) 14%, #fff); border-radius: 6mm; padding: .6mm 4mm; }
+  .m-ovale .corps { padding: 3mm 11mm 9mm; }
+  .m-ovale .photo { border-color: var(--cv); }
+
+  /* 8. Frise */
+  .m-frise .tete { position: relative; z-index: 1; display: flex; flex: none; align-items: stretch; border-bottom: 1.2mm solid var(--cv); }
+  .m-frise .bloc { background: var(--cv); color: #fff; padding: 6mm 6mm 5mm 9mm; flex: 1; min-width: 0; }
+  .m-frise .joue { display: flex; align-items: center; justify-content: center; padding: 4mm 7mm; background: color-mix(in srgb, var(--cv) 16%, #fff); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); padding-left: 12mm; }
+  .m-frise .photo { border-color: var(--cv); }
+  .m-frise .fil { border-left: .6mm solid var(--cv); margin-left: 1.5mm !important; padding-left: 4mm !important; }
+  .m-frise .fil > * { position: relative; }
+  .m-frise .fil > *::before { content: ""; position: absolute; left: -5.8mm; top: 1.2mm; width: 3mm; height: 3mm; border-radius: 50%; background: #fff; border: .7mm solid var(--cv); }
+
+  /* 9. Pictogrammes */
+  .m-picto .tete { position: relative; z-index: 1; display: flex; gap: 6mm; align-items: center; margin: 7mm 9mm 0 !important; padding: 4mm 6mm; border-radius: 18mm; background: color-mix(in srgb, var(--cv) 13%, #fff); flex: none; }
+  .m-picto .metier { color: var(--cv); font-size: 16pt; }
+  .m-picto h3 { display: flex; align-items: center; gap: 2mm; border-bottom: 0; }
+  .m-picto h3 i { display: inline-flex; align-items: center; justify-content: center; width: 6.6mm; height: 6.6mm; border-radius: 50%; background: var(--cv); flex: none; }
+  .m-picto h3 svg { width: 4.2mm; height: 4.2mm; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 10. Cadre et barre */
+  .m-cadre .cadre { position: absolute; inset: 4mm; border: .6mm solid var(--cv); pointer-events: none; z-index: 2; }
+  .m-cadre .cadre::after { content: ""; position: absolute; inset: 1mm; border: .25mm solid var(--cv); }
+  .m-cadre .tete { position: relative; z-index: 1; margin: 9mm 10mm 0 !important; display: flex; gap: 5mm; align-items: center; flex: none; }
+  .m-cadre .tete .infos { border-left: 3mm solid var(--cv); padding-left: 4mm; }
+  .m-cadre .metier { color: var(--cv); }
+  .m-cadre h3 { border-bottom: 0; background: var(--cv); color: #fff; padding: .6mm 2.5mm; }
+  .m-cadre .corps { padding: 4mm 10mm 8mm; }
+  .m-cadre .photo { border-color: var(--cv); }
+
+  /* Couché : la feuille est basse, tout se resserre un peu pour que les ajouts tiennent */
+  .feuille.paysage { font-size: 10pt; line-height: 1.26; }
+  .paysage .metier { font-size: 16pt; }
+  .paysage .nom { margin-top: .5mm !important; }
+  .paysage .tel { font-size: 12pt; }
+  .paysage .photo, .paysage .initiales { width: 22mm; height: 22mm; }
+  .paysage .photo::before { left: 6.6mm; top: 3.6mm; }
+  .paysage .photo::after { left: 2mm; top: 13mm; }
+  .paysage h3 { font-size: 10.5pt !important; margin-bottom: 1mm !important; }
+  .paysage .exp { margin-bottom: 1.2mm !important; }
+  .paysage .exp span { font-size: 9pt; }
+  .feuille.paysage .corps { padding-top: 3.5mm; padding-bottom: 4mm; gap: 2.5mm; }
+  .feuille.paysage .col { gap: 2.5mm; }
+  .feuille.paysage .principal { padding-top: 5mm; padding-bottom: 4mm; gap: 2.5mm; }
+  .feuille.paysage .cote { padding-top: 5mm; gap: 4mm; }
+  .paysage .notes { min-height: 9mm; }
+  .m-bandeau.paysage .tete-couleur { padding-top: 5mm; padding-bottom: 4mm; }
+  .m-bandeau.paysage.bord-forme .tete-couleur { padding-bottom: 9mm; }
+  .m-diag.paysage .tete { padding-top: 4.5mm; padding-bottom: 9mm; }
+  .m-picto.paysage .tete { margin-top: 4mm !important; padding: 2.5mm 6mm; }
+  .m-cadre.paysage .tete { margin-top: 7mm !important; }
+  .m-cadre.paysage .corps { padding-top: 3mm; padding-bottom: 7mm; }
+  .m-frise.paysage .bloc { padding-top: 4mm; padding-bottom: 3.5mm; }
+  .m-frise.paysage .joue { padding-top: 2mm; padding-bottom: 2mm; }
+  /* Épuré et Ovales couchés : la photo passe à côté du texte au lieu d'être au-dessus */
+  .m-epure.paysage .tete { flex-direction: row; justify-content: center; flex-wrap: wrap; column-gap: 5mm; row-gap: 0; margin-top: 5mm !important; padding-bottom: 2mm; }
+  .m-ovale.paysage .tete { flex-direction: row; justify-content: center; gap: 6mm; padding-top: 6mm; text-align: left; }
+  .m-ovale.paysage .metier { display: inline-block; font-size: 13.5pt; padding: 1.2mm 5mm !important; }
+  .entete-texte { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .m-ovale.paysage .entete-texte { align-items: flex-start; }
+  .m-ovale.paysage .corps { padding-bottom: 6mm; }
+  .m-epure.portrait .photo { width: 22mm; height: 22mm; }
+  .m-epure.portrait .photo::before { left: 6.6mm; top: 3.6mm; }
+  .m-epure.portrait .photo::after { left: 2mm; top: 13mm; }
+  .feuille.m-ovale.portrait .corps, .feuille.m-epure.portrait .corps { gap: 2mm; }
+
+  /* Réglage « titres des rubriques » : remplace le titre d'origine du modèle */
+  body.titres-souligne .feuille .corps h3, body.titres-souligne .feuille .principal h3 { background: none; color: var(--cv); border: 0; border-bottom: .6mm solid var(--cv); border-radius: 0; padding: 0 0 .8mm; text-align: left; clip-path: none; }
+  body.titres-ruban .feuille .corps h3, body.titres-ruban .feuille .principal h3 { background: var(--cv); color: #fff; border: 0; border-radius: 0; padding: .7mm 6mm .7mm 3mm; align-self: flex-start; width: fit-content; max-width: 100%; clip-path: polygon(0 0, 100% 0, calc(100% - 3mm) 50%, 100% 100%, 0 100%); }
+  body.titres-pilule .feuille .corps h3, body.titres-pilule .feuille .principal h3 { background: color-mix(in srgb, var(--cv) 15%, #fff); color: var(--cv); border: 0; border-radius: 8mm; padding: .7mm 4mm; width: fit-content; max-width: 100%; clip-path: none; }
+</style>
+</head>
+<body>
+<header class="haut">
+  <h1>Maquette : mini CV (A5), 10 modèles</h1>
+  <div id="sens"><button data-s="les-deux" class="actif">Les deux sens</button> <button data-s="portrait">Debout</button> <button data-s="paysage">Couché</button></div>
+  <div id="photo"><button data-p="0" class="actif">Sans photo</button> <button data-p="1">Avec photo</button></div>
+  <div id="taille"><button data-z="0.75" class="actif">Vue réduite</button> <button data-z="1">Taille réelle</button></div>
+  <div><button id="nuit">Mode sombre</button></div>
+</header>
+<nav id="sommaire"></nav>
+<main id="page"></main>
+
+<aside id="reglages">
+  <div class="titre"><span>Réglages à essayer</span><button id="fermer" aria-label="Fermer les réglages">✕</button></div>
+  <fieldset id="couleur"><legend>Couleur</legend></fieldset>
+  <fieldset id="forme"><legend>Forme décorative (celles du CV A4)</legend></fieldset>
+  <fieldset id="bord"><legend>Bord du bandeau (modèle 1)</legend></fieldset>
+  <fieldset id="titres"><legend>Titres des rubriques</legend></fieldset>
+  <fieldset id="ajouts"><legend>Informations en plus</legend>
+    <label><input type="checkbox" data-a="cherche"> Ce que je recherche</label>
+    <label><input type="checkbox" data-a="habil"> Mes habilitations</label>
+    <label><input type="checkbox" data-a="notes"> Cadre « notes » pour le recruteur</label>
+  </fieldset>
+</aside>
+<button id="ouvrir">Réglages</button>
+
+<!-- Les formes décoratives sont celles de l'application : même fichier, aucune copie -->
+<script src="../modules/cv-pdf-html/cvPdfFormesDeco.js" charset="UTF-8"></script>
+<script>
+  var E = { sens: 'les-deux', zoom: 0.75, couleur: '', forme: '', bord: 'droit', ajouts: {} };
+  // Un seul exemple de contenu pour les dix modèles
+  var D = {
+    metier: 'Agent de service hôtelier', nom: 'Camille MARTIN', initiales: 'CM', tel: '06 12 34 56 78',
+    mail: 'camille.martin@exemple.fr', ville: 'Périgueux (24000)', cherche: 'CDD ou CDI, temps plein',
+    competences: ['Entretien des locaux', 'Service en salle', 'Gestion du linge', 'Règles d’hygiène (HACCP)'],
+    atouts: ['Ponctualité', 'Discrétion', 'Travail en équipe'],
+    exp: [
+      ['Agent d’entretien', 'Clinique du Parc, Périgueux · 2021 - 2024', 'Nettoyage des chambres et des parties communes'],
+      ['Employée de restauration', 'Lycée Bertran, Bergerac · 2019 - 2021', 'Service au self, plonge']
+    ],
+    form: 'CAP Agent de propreté et d’hygiène - 2017',
+    pratique: ['Disponible dès maintenant', 'Permis B et véhicule', 'Portugais : niveau B1'],
+    habil: 'Habilitation : PSC1 (premiers secours)'
+  };
+  var TITRES = { competences: 'Mes compétences', atouts: 'Mes atouts', exp: 'Mon expérience', form: 'Ma formation', pratique: 'En pratique' };
+  var ICONES = {
+    competences: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/></svg>',
+    atouts: '<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>',
+    exp: '<svg viewBox="0 0 24 24"><path d="M3 8h18v11H3zM9 8V5h6v3"/></svg>',
+    form: '<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 2.5 8.5 2.5 12 0v-5.5"/></svg>',
+    pratique: '<svg viewBox="0 0 24 24"><path d="M5 4h14v17H5zM5 9h14M9 2v4M15 2v4"/></svg>'
+  };
+  function ul(t) { return '<ul>' + t.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function contenu(c) {
+    if (c === 'competences') { return ul(D.competences); }
+    if (c === 'atouts') { return ul(D.atouts); }
+    if (c === 'pratique') { return ul(E.ajouts.habil ? D.pratique.concat(D.habil) : D.pratique); }
+    if (c === 'form') { return '<p>' + D.form + '</p>'; }
+    return D.exp.map(function (e) { return '<div class="exp"><b>' + e[0] + '</b><span>' + e[1] + '</span>' + e[2] + '</div>'; }).join('');
+  }
+  function rub(c, classe) { return '<div><h3>' + TITRES[c] + '</h3><div class="' + (classe || '') + '">' + contenu(c) + '</div></div>'; }
+  function rubPicto(c) { return '<div><h3><i>' + ICONES[c] + '</i>' + TITRES[c] + '</h3>' + contenu(c) + '</div>'; }
+  function boite(c) { return '<div class="boite b-' + c + '"><h3>' + TITRES[c] + '</h3><div>' + contenu(c) + '</div></div>'; }
+  var PHOTO = '<div class="photo" role="img" aria-label="Emplacement de la photo"></div>';
+  function cherche() { return E.ajouts.cherche ? '<p class="cherche">Je recherche : ' + D.cherche + '</p>' : ''; }
+  function metier() { return '<p class="metier">' + D.metier + '</p>' + cherche(); }
+  function ligne() { return '<p class="nom">' + D.nom + '</p><p class="tel">' + D.tel + '</p><p class="contact">' + D.mail + ' · ' + D.ville + '</p>'; }
+  function notes() { return E.ajouts.notes ? '<div class="notes">Notes du recruteur :</div>' : ''; }
+
+  // Disposition commune des rubriques : debout sur une colonne, couché sur deux
+  function corps(s, r) {
+    r = r || rub;
+    var dedans = s === 'portrait'
+      ? '<div class="deux"><div class="col">' + r('competences') + '</div><div class="col">' + r('atouts') + '</div></div>' + r('exp') + r('form') + r('pratique')
+      : '<div class="deux"><div class="col" style="flex:1.25">' + r('exp') + r('form') + '</div><div class="col" style="gap:3mm">' + r('competences') + r('atouts') + r('pratique') + '</div></div>';
+    return '<div class="corps">' + dedans + notes() + '</div>';
+  }
+  function colonne(s, classe, aDroite) {
+    var cote = '<div class="cote">' + PHOTO + '<div><p class="nom">' + D.nom + '</p><p class="tel">' + D.tel + '</p><p class="email">' + D.mail + '</p><p class="contact">' + D.ville + '</p></div>' + rub('pratique') + rub('atouts') + '</div>';
+    var principal = '<div class="principal">' + '<div>' + metier() + '</div>' + (s === 'portrait'
+      ? rub('competences') + rub('exp') + rub('form')
+      : '<div class="deux"><div class="col" style="flex:1.2">' + rub('exp') + '</div><div class="col">' + rub('competences') + rub('form') + '</div></div>') + notes() + '</div>';
+    return aDroite ? principal + cote : cote + principal;
+  }
+  function feuille(classe, s, dedans) { return '<div class="feuille ' + classe + ' ' + s + '">' + dedans + '</div>'; }
+
+  var MODELES = [
+    ['bandeau', 'Bandeau', '#2f6690', 'Repris du A4 « Bandeau entier ». Le bord du bandeau se choisit dans les réglages.', function (s) {
+      return feuille('m-bandeau', s, '<div class="tete-couleur"><div class="infos">' + metier() + ligne() + '</div>' + PHOTO + '</div>' + corps(s));
+    }],
+    ['colonne', 'Colonne colorée', '#1f2a44', 'Repris du A4 « Colonne foncée ». Les coordonnées et le côté pratique sont à part.', function (s) {
+      return feuille('m-colonne', s, colonne(s));
+    }],
+    ['rect', 'Rectangles arrondis', '#2f5597', 'Repris du A4 « Rectangles arrondis ». Une boîte par rubrique.', function (s) {
+      var dedans = s === 'portrait'
+        ? '<div class="deux" style="gap:3mm"><div class="col">' + boite('competences') + '</div><div class="col">' + boite('atouts') + '</div></div>' + boite('exp') + boite('form') + boite('pratique')
+        : '<div class="grille">' + boite('competences') + boite('exp') + boite('atouts') + boite('form') + boite('pratique') + '</div>';
+      return feuille('m-rect', s, '<div class="tete"><div class="infos">' + metier() + ligne() + '</div>' + PHOTO + '</div><div class="corps">' + dedans + notes() + '</div>');
+    }],
+    ['epure', 'Épuré noir et blanc', '#111111', 'Repris du A4 « Épuré ». Fait pour la photocopie.', function (s) {
+      var dedans = s === 'portrait'
+        ? rub('competences') + rub('exp') + rub('form') + '<div class="deux"><div class="col">' + rub('atouts') + '</div><div class="col">' + rub('pratique') + '</div></div>'
+        : '<div class="deux"><div class="col">' + rub('competences') + rub('atouts') + '</div><div class="col" style="flex:1.35">' + rub('exp') + rub('form') + '</div><div class="col">' + rub('pratique') + '</div></div>';
+      return feuille('m-epure', s, '<div class="tete">' + PHOTO + '<div class="entete-texte">' + metier() + ligne() + '</div></div><div class="corps">' + dedans + notes() + '</div>');
+    }],
+    ['vague', 'Colonne à vague', '#3B2E5C', 'Repris du A4 « Colonne à vague ». La colonne est à droite, avec un bord ondulé.', function (s) {
+      return feuille('m-vague', s, colonne(s, '', true));
+    }],
+    ['diag', 'Diagonales', '#0F6E56', 'Inspiré des A4 « Bandeau diagonal » et « Diagonales contrastées ».', function (s) {
+      return feuille('m-diag', s, '<div class="coin"></div><div class="tete"><div class="infos">' + metier() + ligne() + '</div>' + PHOTO + '</div>' + corps(s));
+    }],
+    ['ovale', 'Ovales', '#2f6690', 'Inspiré du A4 « Duo ovale ». Formes douces dans deux coins.', function (s) {
+      return feuille('m-ovale', s, '<div class="o o2"></div><div class="o o1"></div><div class="o o4"></div><div class="o o3"></div><div class="tete">' + PHOTO + '<div class="entete-texte">' + metier() + ligne() + '</div></div>' + corps(s));
+    }],
+    ['frise', 'Frise', '#1f4e9c', 'Inspiré du A4 « Colonne et frise ». Le parcours se lit comme une ligne du temps.', function (s) {
+      var r = function (c) { return c === 'exp' ? rub(c, 'fil') : (c === 'form' ? '<div><h3>' + TITRES.form + '</h3><div class="fil"><p>' + D.form + '</p></div></div>' : rub(c)); };
+      return feuille('m-frise', s, '<div class="tete"><div class="bloc">' + metier() + ligne() + '</div><div class="joue">' + PHOTO + '<div class="initiales">' + D.initiales + '</div></div></div>' + corps(s, r));
+    }],
+    ['picto', 'Pictogrammes', '#7d2e43', 'Repris des A4 « Titres à pictogrammes » et « Pastille ». Sans photo, les initiales la remplacent.', function (s) {
+      return feuille('m-picto', s, '<div class="tete">' + PHOTO + '<div class="initiales">' + D.initiales + '</div><div class="infos">' + metier() + ligne() + '</div></div>' + corps(s, rubPicto));
+    }],
+    ['cadre', 'Cadre et barre', '#1c3d52', 'Repris du A4 « Cadre et barre ». La page est encadrée.', function (s) {
+      return feuille('m-cadre', s, '<div class="cadre"></div><div class="tete"><div class="infos">' + metier() + ligne() + '</div>' + PHOTO + '</div>' + corps(s));
+    }]
+  ];
+
+  // Bords du bandeau : mêmes tracés que sur le A4 (cvPdfTemplateMaquette.js)
+  function bords(nom) {
+    var p, i;
+    if (nom === 'diagonale') { return 'polygon(0 0, 100% 0, 100% 80%, 0 100%)'; }
+    if (nom === 'pointe') { return 'polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%)'; }
+    if (nom === 'vague') { p = ['0 0', '100% 0']; for (i = 36; i >= 0; i--) { p.push((i / 36 * 100).toFixed(2) + '% ' + (92 + 8 * Math.sin(i / 36 * Math.PI * 6)).toFixed(2) + '%'); } return 'polygon(' + p.join(', ') + ')'; }
+    if (nom === 'arrondi') { p = ['0 0', '100% 0']; for (i = 0; i <= 40; i++) { var x = 100 - i / 40 * 100; p.push(x.toFixed(2) + '% ' + (78 + 22 * Math.sqrt(Math.max(0, 1 - Math.pow((x - 50) / 50, 2)))).toFixed(2) + '%'); } return 'polygon(' + p.join(', ') + ')'; }
+    return 'none';
+  }
+  function vague() {
+    var p = [], i;
+    for (i = 0; i <= 60; i++) { p.push((2.2 - 2.2 * Math.sin(i / 60 * Math.PI * 6)).toFixed(2) + 'mm ' + (i / 60 * 100).toFixed(2) + '%'); }
+    p.push('100% 100%', '100% 0');
+    return 'polygon(' + p.join(', ') + ')';
+  }
+  var styleVague = document.createElement('style');
+  styleVague.textContent = '.m-vague .cote::before { clip-path: ' + vague() + '; }';
+  document.head.appendChild(styleVague);
+
+  // La forme décorative est posée dans un coin qui ne couvre aucun texte (même règle que l'application)
+  function poserForme(f) {
+    if (!E.forme) { return; }
+    var R = f.getBoundingClientRect(), k = R.width / f.offsetWidth;
+    var interdits = Array.prototype.map.call(f.querySelectorAll('p, li, .exp, h3, .photo, .initiales'), function (el) {
+      var r = el.getBoundingClientRect(), portee = document.createRange(); portee.selectNodeContents(el);
+      var t = el.matches('.photo, .initiales') ? r : portee.getBoundingClientRect();
+      return { x: (t.left - R.left) / k, y: (t.top - R.top) / k, w: t.width / k, h: t.height / k };
+    });
+    var ctx = { pageL: f.offsetWidth, pageH: f.offsetHeight, interdits: interdits };
+    var libres = _formesDecoCoinsLibres(E.forme, ctx);
+    var coin = ['bd', 'hd', 'bg', 'hg'].filter(function (c) { return libres[c]; })[0];
+    if (!coin) { return; }
+    f.insertAdjacentHTML('beforeend', _formesDecoHtml([_formesDecoCompoSurCoin(E.forme, coin, ctx)], ctx));
+  }
+
+  function afficher() {
+    var sens = E.sens === 'les-deux' ? ['portrait', 'paysage'] : [E.sens];
+    var y = window.scrollY;
+    document.getElementById('page').innerHTML = MODELES.map(function (m, i) {
+      return '<section id="' + m[0] + '"><h2>' + (i + 1) + '. ' + m[1] + '</h2><p class="note">' + m[3] + '</p><div class="rang">' +
+        sens.map(function (s) { return '<div style="zoom:' + E.zoom + '">' + m[4](s) + '</div>'; }).join('') + '</div></section>';
+    }).join('');
+    MODELES.forEach(function (m) {
+      document.querySelectorAll('#' + m[0] + ' .feuille').forEach(function (f) {
+        f.style.setProperty('--cv', E.couleur || m[2]);
+        if (m[0] === 'bandeau' && E.bord !== 'droit') { f.classList.add('bord-forme'); f.style.setProperty('--poly', bords(E.bord)); }
+        poserForme(f);
+      });
+    });
+    window.scrollTo(0, y);
+  }
+
+  function boutons(id, liste, cle) {
+    var zone = document.getElementById(id);
+    liste.forEach(function (x, i) {
+      var b = document.createElement('button');
+      if (cle === 'couleur') { b.className = 'pastille-c'; b.style.background = x[0] || 'conic-gradient(#2f6690, #0F6E56, #7d2e43, #b4541a, #2f6690)'; b.title = x[1]; b.setAttribute('aria-label', x[1]); }
+      else { b.textContent = x[1]; }
+      if (i === 0) { b.classList.add('actif'); }
+      b.addEventListener('click', function () {
+        zone.querySelectorAll('button').forEach(function (o) { o.classList.toggle('actif', o === b); });
+        if (cle === 'titres') { document.body.classList.remove('titres-souligne', 'titres-ruban', 'titres-pilule'); if (x[0]) { document.body.classList.add('titres-' + x[0]); } }
+        else { E[cle] = x[0]; }
+        afficher();
+      });
+      zone.appendChild(b);
+    });
+  }
+  boutons('couleur', [['', 'Couleur du modèle'], ['#2f6690', 'Bleu'], ['#1f2a44', 'Marine'], ['#0F6E56', 'Vert'], ['#7d2e43', 'Bordeaux'], ['#5b3b8c', 'Violet'], ['#a3480f', 'Orange'], ['#333333', 'Gris foncé']], 'couleur');
+  boutons('forme', [['', 'Aucune']].concat(_FORMES_DECO.COMPOSITIONS.map(function (c) { return [c.id, c.nom]; })), 'forme');
+  boutons('bord', [['droit', 'Droit'], ['vague', 'Vague'], ['diagonale', 'Diagonale'], ['pointe', 'Pointe'], ['arrondi', 'Arrondi']], 'bord');
+  boutons('titres', [['', 'Du modèle'], ['souligne', 'Soulignés'], ['ruban', 'Ruban'], ['pilule', 'Pastille']], 'titres');
+
+  function groupe(id, action) {
+    document.querySelectorAll('#' + id + ' button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#' + id + ' button').forEach(function (x) { x.classList.toggle('actif', x === b); });
+        action(b.dataset);
+      });
+    });
+  }
+  groupe('sens', function (d) { E.sens = d.s; afficher(); });
+  groupe('photo', function (d) { document.body.classList.toggle('avec-photo', d.p === '1'); afficher(); });
+  groupe('taille', function (d) { E.zoom = +d.z; afficher(); });
+  document.querySelectorAll('#ajouts input').forEach(function (c) { c.addEventListener('change', function () { E.ajouts[c.dataset.a] = c.checked; afficher(); }); });
+  document.getElementById('nuit').addEventListener('click', function () {
+    var h = document.documentElement, s = h.dataset.theme === 'sombre';
+    h.dataset.theme = s ? '' : 'sombre'; this.classList.toggle('actif', !s);
+  });
+  document.getElementById('fermer').addEventListener('click', function () { document.getElementById('reglages').style.display = 'none'; document.getElementById('ouvrir').style.display = 'block'; });
+  document.getElementById('ouvrir').addEventListener('click', function () { document.getElementById('reglages').style.display = ''; this.style.display = 'none'; });
+  document.getElementById('sommaire').innerHTML = MODELES.map(function (m, i) { return '<button data-v="' + m[0] + '">' + (i + 1) + '. ' + m[1] + '</button>'; }).join('');
+  document.querySelectorAll('#sommaire button').forEach(function (b) { b.addEventListener('click', function () { document.getElementById(b.dataset.v).scrollIntoView(); }); });
+  afficher();
+</script>
+</body>
+</html>

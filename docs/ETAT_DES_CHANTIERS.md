@@ -18,6 +18,16 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
+### [CODÉ le 20/12/2026, reste l’essai de Denis] Boutons de l’accueil qui se rangent et ressortent un par un (consigne 1017) `[effort : haut]`
+
+Codé, testé et vérifié au navigateur (ordinateur et 375 px). Reste : l’essai de Denis, dont un vrai téléphone, avant de le noter clos. Détail : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
+
+### [CLOS le 20/12/2026, décision de Denis] Changements récents, rangement des mesures et aide aux démarches en ligne (consignes 1010 et 1012)
+
+**Fait et en ligne** : cartes du budget 2027 et mesures récentes, deux doublons retirés, inflation de novembre ; rangement de « Nouveautés » (abandon, entrée en application, vote sans date) avec les règles sous les onglets et dans `docs/tournee/B-nouveautes.md` ; alerte « statuts à confirmer » (`node scripts/rappelsDiscussion.js`) ; fiche « Se faire aider gratuitement pour les démarches en ligne ».
+
+**Suites déjà programmées** (`outils/taches_programmees.json`), pas des restes du chantier : budget au Journal officiel (21/12), titres-restaurant (28/12), CSP (29/12), changements de janvier (04 et 05/01/2027). Le Mini CV A5 est un autre chantier.
+
 ### [JOUÉ le 19/12/2026] Jouer en entier les trois modules restants (suite de la consigne 997, close) `[effort : haut]`
 
 **Résultat** : les trois sont joués et les défauts sans choix corrigés. Notes : lettre et entretien rapides 18, Ce qui compte pour moi 17,5, Explorer les métiers 18. Restent quelques points à juger, listés à la fin du document de vérification. Pas mis en ligne.

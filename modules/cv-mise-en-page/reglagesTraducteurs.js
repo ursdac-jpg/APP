@@ -331,6 +331,11 @@ function traduireVersRegPdf(canon) {
     regFondColonnesA5: g('fondColonnesA5', 'droite'),
     regEnteteInverseeA5: !!canon.enteteInverseeA5,
     regRemplirPageA5: !!canon.remplirPageA5,
+    regModeleA5: g('modeleA5', 'bandeau'),
+    regA5Recherche: !!canon.a5Recherche,
+    regA5Habilitations: !!canon.a5Habilitations,
+    regA5Notes: !!canon.a5Notes,
+    regA5AutresRubriques: !!canon.a5AutresRubriques,
     regEchelleA5: String(g('echelleA5', 11)),
 
     // --- Les couleurs (hex en minuscules, comme les <input type=color>)
@@ -506,6 +511,11 @@ function lireDepuisRegPdf(g) {
   if (g.regFondColonnesA5) { p.fondColonnesA5 = g.regFondColonnesA5; }
   p.enteteInverseeA5 = b('regEnteteInverseeA5');
   p.remplirPageA5 = b('regRemplirPageA5');
+  if (g.regModeleA5) { p.modeleA5 = g.regModeleA5; }
+  p.a5Recherche = b('regA5Recherche');
+  p.a5Habilitations = b('regA5Habilitations');
+  p.a5Notes = b('regA5Notes');
+  p.a5AutresRubriques = b('regA5AutresRubriques');
   if (g.regEchelleA5 !== undefined) { p.echelleA5 = _num(g.regEchelleA5, 11); }
 
   if (g.regCouleurDebut) { p.accent = String(g.regCouleurDebut).toLowerCase(); }

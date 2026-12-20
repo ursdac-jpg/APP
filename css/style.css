@@ -3970,7 +3970,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
   50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 #btnAide.aide-pulse-attention { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
-#btnPreferencesAffichage.aide-pulse-accent { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
 #btnSessionTransfert.aide-pulse-disquette { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
 #btnSessionTransfert.aide-pulse-disquette-verte { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
 /* TACHE (retour Denis 2026-09-19, point 1 -- module "Un regard sur mon CV") :
@@ -6639,7 +6638,7 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
    Boutons repliables (15/11/2026, modules/boutons-repliables, consignes 332 à 332 sexies ; maquette docs/MAQUETTE_BOUTONS_REPLIABLES_2026-11-15.html).
    Trois petites flèches collées au bord de l'écran rangent les boutons fixes : celle de gauche (roue, ampoule, disquette, nouveautés), celle d'Introduction (en haut à droite),
    celle de la colonne Carnet / Journal / Pistes de côté (à la hauteur du Journal, la carte du milieu). Les boutons se posent PAR-DESSUS la page : rien d'autre ne bouge,
-   ni quand un bouton apparaît, ni quand on les range. Au départ tout est sorti (aucune classe sur <body>). Le repli est toujours le choix de la personne.
+   ni quand un bouton apparaît, ni quand on les range. Au départ tout est sorti (aucune classe sur <body>), puis les groupes se rangent seuls (consigne 1017, 20/12/2026).
    Couleurs : variables seulement (mode sombre automatique, comme les autres boutons fixes).
    ============================================================ */
 .fleche-bouton {
@@ -6664,12 +6663,15 @@ body.repli-gauche #flecheBoutonsGauche, body.repli-intro #flecheIntroduction, bo
 body.repli-gauche #flecheBoutonsGauche:hover, body.repli-intro #flecheIntroduction:hover, body.repli-droite #flecheBoutonsDroite:hover { background: var(--accent-solide-hover); border-color: var(--accent-solide-hover); }
 /* La flèche tourne quand le groupe est rangé. */
 body.repli-gauche #flecheBoutonsGauche i, body.repli-intro #flecheIntroduction i, body.repli-droite #flecheBoutonsDroite i { transform: rotate(180deg); }
-/* Un bouton rangé qui clignote fait clignoter sa flèche (même animation, même rythme). */
-.fleche-bouton.fleche-relais { animation: pulseAccentPersistant 1.8s ease-in-out infinite; }
+/* Un groupe vient de se ranger tout seul : sa flèche clignote un instant. */
+.fleche-bouton.br-flash { animation: pulseAccentPersistant 1.8s ease-in-out 2; }
+/* Première visite : « Introduction » se fait remarquer une fois. */
+#btnIntroduction.br-decouverte { animation: pulseAccentPersistant 1.8s ease-in-out 4; }
+#btnComparerPanier.cp-pulse-confirmation { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
 
 /* Boutons rangés : ils glissent derrière la flèche, deviennent invisibles et inatteignables au clavier (visibility), sans quitter le rendu (leur clignotement continue, la flèche le relaie). */
 #btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, #btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier {
-  transition: transform .3s ease, opacity .25s ease, visibility 0s;
+  transition: transform .3s ease, opacity .25s ease, visibility 0s, left .3s ease;
 }
 body.repli-gauche :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes) { transform: translateX(-320px); }
 body.repli-intro #btnIntroduction, body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier) { transform: translateX(320px); }
@@ -6678,14 +6680,35 @@ body.repli-intro #btnIntroduction,
 body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier) {
   opacity: 0; visibility: hidden; pointer-events: none; transition: transform .3s ease, opacity .25s ease, visibility 0s .3s;
 }
+/* Un bouton rangé qui a quelque chose à dire sort seul (classe br-sorti), avec une ombre pour se détacher du texte qu'il recouvre. */
+body.repli-gauche :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-sorti,
+body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier).br-sorti {
+  transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition: transform .3s ease, opacity .25s ease, visibility 0s, left .3s ease;
+  box-shadow: 0 0 0 3px var(--bg-card), 0 6px 18px rgba(0,0,0,.35);
+}
+/* Ceux de gauche viennent contre la flèche, à la place de la roue puis à côté. */
+:is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-0 { left: 20px; }
+:is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-1 { left: 74px; }
+:is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-2 { left: 128px; }
+:is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-3 { left: 182px; }
+@media (max-width: 768px) {
+  :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-0 { left: 26px; }
+  :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-1 { left: 70px; }
+  :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-2 { left: 114px; }
+  :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-3 { left: 158px; }
+}
+body.br-nv-sorti #flechePastille { display: none; }
+/* Son des films coupé : le point rouge de la roue est repris au bas de la flèche, quand les boutons sont rangés (le chiffre reste en haut). */
+.fleche-bouton.br-son-coupe::before { content: ""; position: absolute; bottom: -7px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--danger); border: 2px solid var(--bg-card); pointer-events: none; }
 body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, #btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier), body.repli-sans-transition .fleche-bouton i { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   #btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, #btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier, .fleche-bouton i { transition: none; }
 }
-/* Tous les groupes de boutons sont rangés et aucune barre fixe en haut : plus de rangée à réserver, le contenu monte. Téléphone (Denis, 09/12/2026) et TABLETTE (10/12/2026) : tout écran qu'on touche,
-   quelle que soit sa largeur. Un ordinateur avec souris reste comme avant. La classe haut-libre est posée par initHauteurProgressionFixe (js/app.js). */
-@media (max-width: 768px), (pointer: coarse) {
-  body.haut-libre.repli-gauche.repli-intro.repli-droite #app { padding-top: 0.6rem; }
+/* Le texte ne bouge jamais (Denis, 20/12/2026) : l'accueil garde toujours sa rangée de boutons ; les autres pages n'en ont aucune, les boutons passent par-dessus quand ils sortent.
+   Exception : le bouton « Revenir à ... » (classe br-retour) a besoin de la rangée. La page courante est posée sur <html> (data-route, js/app.js). */
+html[data-route]:not([data-route="cv"]) body:not(.br-retour) #app { padding-top: .8rem; }
+@media (max-width: 768px) {
+  html[data-route]:not([data-route="cv"]) #app { padding-left: 1.6rem; padding-right: 1.6rem; }
 }
 /* Téléphone : même rangée que les boutons ronds (sous la barre des étapes), flèches un peu plus petites ; les boutons sont décalés de 18 px (voir plus haut) pour laisser la place aux flèches. */
 @media (max-width: 768px) {

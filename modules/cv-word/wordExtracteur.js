@@ -211,7 +211,44 @@ var WordExtracteur = (function () {
       return pts.length >= 3 ? pts : null;
     }
 
-    function ajouterDecor(f) { f.ordreZ = ordreZ++; decors.push(f); }
+    // Deux Mini CV par feuille : Word ne coupe une forme qu'au bord de la feuille, pas au bord d'une mini page. Les ronds qui dépassent
+    // (modèle « Ovales ») sont donc coupés ici, pour ne pas mordre sur l'autre exemplaire ni sur la ligne de découpe.
+    var limiteDecor = null;
+    function contourDe(f) {
+      var l = f.lPx, h = f.hPx;
+      if (f.genre === 'polygone') { return f.points; }
+      if (f.genre === 'rect') { return [[0, 0], [l, 0], [l, h], [0, h]]; }
+      var rx = f.genre === 'ellipse' ? l / 2 : Math.min(f.rayonPx, l / 2), ry = f.genre === 'ellipse' ? h / 2 : Math.min(f.rayonPx, h / 2);
+      var pts = [];
+      [[l - rx, ry, -90], [l - rx, h - ry, 0], [rx, h - ry, 90], [rx, ry, 180]].forEach(function (c) {
+        for (var i = 0; i <= 8; i++) { var a = (c[2] + i * 90 / 8) * Math.PI / 180; pts.push([c[0] + rx * Math.cos(a), c[1] + ry * Math.sin(a)]); }
+      });
+      return pts;
+    }
+    function couperAuBord(f, b) {
+      if (!/^(rect|rectArrondi|ellipse|polygone)$/.test(f.genre)) { return f; }
+      if (f.xPx >= b.x - 1 && f.yPx >= b.y - 1 && f.xPx + f.lPx <= b.r + 1 && f.yPx + f.hPx <= b.b + 1) { return f; }
+      var pts = contourDe(f).map(function (p) { return [p[0] + f.xPx, p[1] + f.yPx]; });
+      [[0, b.x, 1], [0, b.r, -1], [1, b.y, 1], [1, b.b, -1]].forEach(function (c) {
+        var axe = c[0], bord = c[1], sens = c[2], reste = [];
+        pts.forEach(function (p, i) {
+          var q = pts[(i + pts.length - 1) % pts.length];
+          var dedans = (p[axe] - bord) * sens >= 0, avant = (q[axe] - bord) * sens >= 0;
+          if (dedans !== avant) { var t = (bord - q[axe]) / (p[axe] - q[axe]); reste.push([q[0] + (p[0] - q[0]) * t, q[1] + (p[1] - q[1]) * t]); }
+          if (dedans) { reste.push(p); }
+        });
+        pts = reste;
+      });
+      if (pts.length < 3) { return null; }
+      var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+      var x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+      return Object.assign({}, f, { genre: 'polygone', xPx: x, yPx: y, lPx: Math.max.apply(null, xs) - x, hPx: Math.max.apply(null, ys) - y,
+        points: pts.map(function (p) { return [p[0] - x, p[1] - y]; }) });
+    }
+    function ajouterDecor(f) {
+      if (limiteDecor) { f = couperAuBord(f, limiteDecor); if (!f) { return; } }
+      f.ordreZ = ordreZ++; decors.push(f);
+    }
 
     // Couleur du decor visible derriere le point (x, y) : dernier decor plein ou degrade qui le contient (degrade lu a la position du point).
     function fondEn(x, y) {
@@ -306,9 +343,19 @@ var WordExtracteur = (function () {
       var s = cs(el);
       var r = rect(el);
       var estPage = (el === cv);
+      var mini = el.closest ? el.closest('.page-a5') : null;
+      limiteDecor = mini ? rect(mini) : null;
       if (r.l > 0.5 && r.h > 0.5) {
-        var aFond = !o.sansFond && !estPage && ((couleurHex(s.backgroundColor, true) !== null) || (s.backgroundImage && s.backgroundImage !== 'none'));
-        if (aFond) { decorRectangle(r, s, true); }
+        // Un seul Mini CV : la page racine porte elle-meme son fond. Blanc, il est inutile ; en couleur (gris de « Cartes »), il faut le garder.
+        var miniPage = el.classList && el.classList.contains('page-a5');
+        var aFond = !o.sansFond && (!estPage || (miniPage && couleurHex(s.backgroundColor, true) !== 'FFFFFF')) && ((couleurHex(s.backgroundColor, true) !== null) || (s.backgroundImage && s.backgroundImage !== 'none'));
+        if (aFond) {
+          var avantFond = decors.length;
+          decorRectangle(r, s, true);
+          // Deux Mini CV par feuille : le fond de chaque mini page passe SOUS toutes ses formes. Sans cela, son blanc recouvrait
+          // la colonne de couleur (posée en arrière-plan) et le nom, écrit en blanc, devenait invisible.
+          if (decors.length > avantFond && miniPage) { decors[decors.length - 1]._z = -100; }
+        }
         if (!o.sansBordures) { decorBordures(r, s); }
       }
       if (r.l > 0.5 && r.h > 0.5 && s.boxShadow && s.boxShadow !== 'none') {
@@ -330,7 +377,9 @@ var WordExtracteur = (function () {
           ajouterDecor({ genre: 'rect', xPx: r.x + w2 / 2, yPx: r.y + w2 / 2, lPx: r.l - w2, hPx: r.h - w2, remplissage: null, contour: { couleur: hexOmbre, epaisseurPx: w2 } });
         });
       }
-      ['::before', '::after'].forEach(function (pseudo) {
+      // Les ciseaux de la feuille a deux Mini CV ne s'impriment pas (le CSS les cache a l'impression) : leur petit fond blanc non plus.
+      var pseudos = el.classList && el.classList.contains('feuille-a4-remplie') ? [] : ['::before', '::after'];
+      pseudos.forEach(function (pseudo) {
         var p = cs(el, pseudo);
         if (!p || p.content === 'none' || p.content === 'normal') { return; }
         if (p.position !== 'absolute') { return; }
@@ -777,6 +826,8 @@ var WordExtracteur = (function () {
       var a = blocEls[0], b = blocEls[1];
       var na = noeudsUtiles(a), nb = noeudsUtiles(b);
       if (!na.length || !nb.length) { return null; }
+      // « à droite » doit rester une ligne (une date) : un bloc de plusieurs paragraphes (nom, coordonnées à côté d'une photo) n'en est pas une
+      if (nb.filter(function (n) { return n.nodeType === 1 && !estInlineNiveau(n); }).length >= 2) { return null; }
       var ra = rect(a), rb = rect(b), re = rect(el);
       var droiteContenu = re.r - px(s.paddingRight);
       if (Math.abs(rb.r - droiteContenu) > 3) { return null; }
@@ -829,6 +880,8 @@ var WordExtracteur = (function () {
       var droiteMax = Math.max.apply(null, items.map(function (i) { return i.r.r; }));
       var largeurs = gauches.map(function (g, i) { return (i + 1 < gauches.length ? gauches[i + 1] : droiteMax) - g; });
       var colIndex = function (x) { var k = 0; for (var i = 0; i < gauches.length; i++) { if (Math.abs(x - gauches[i]) <= 3) { k = i; break; } } return k; };
+      var enColonnes = essayerBlocHautAGauche(el, items, gauches, largeurs, colIndex, ctx) || essayerColonnesEmpilees(el, items, gauches, largeurs, colIndex, ctx);
+      if (enColonnes) { return enColonnes; }
       var rows = lignes.map(function (l, li) {
         var haut = hauts[li];
         var suivant = hauts[li + 1];
@@ -852,7 +905,9 @@ var WordExtracteur = (function () {
         });
         while (col < gauches.length) { cellules.push({ largeurPx: largeurs[col], blocs: [] }); col++; }
         // hauteur minimale : ecart jusqu'a la ligne suivante, ou hauteur de la ligne si elle est courte (garde les marges internes du bloc) ; jamais sur une derniere ligne tres haute, qui doit pouvoir se couper entre deux pages
-        var hauteurLigne = suivant !== undefined ? (suivant - haut) : (function () { var hm = Math.max.apply(null, l.map(function (i) { return i.r.h; })); return hm < 0.6 * HAUTEUR_PAGE_PX ? hm : 0; })();
+        // Mini CV A5 « Disponible » : les colonnes sont suivies d'un bandeau de bas de page (.bas-a5). Sans leur hauteur, le bandeau remontait dans Word sur le blanc et son texte, blanc, disparaissait.
+        var avantBandeau = !!(el.nextElementSibling && el.nextElementSibling.classList.contains('bas-a5'));
+        var hauteurLigne = suivant !== undefined ? (suivant - haut) : (function () { var hm = Math.max.apply(null, l.map(function (i) { return i.r.h; })); return (avantBandeau || hm < 0.6 * HAUTEUR_PAGE_PX) ? hm : 0; })();
         return { hauteurPx: hauteurLigne || undefined, regleHauteur: 'auMoins', cellules: cellules };
       });
       var haut0 = Math.min.apply(null, items.map(function (i) { return i.r.y; }));
@@ -860,6 +915,94 @@ var WordExtracteur = (function () {
       var t = { genre: 'tableau', largeursPx: largeurs, lignes: rows, retraitGauchePx: gauches[0] - ctx.gauche, _y: haut0, _b: bas0, _extraHaut: 0, _extraBas: 0 };
       // les fonds et bordures des cellules (blocs enfants) sont traites par blocsDe (decors)
       return t;
+    }
+
+    // Mini CV A5 « Cartes » couché : une case haute à gauche, deux cases côte à côte puis une large à sa droite. En rangées, la large tombait sous
+    // la case haute (et le bas du CV passait en page 2). Une seule rangée de deux cases, avec un petit tableau à droite.
+    function essayerBlocHautAGauche(el, items, gauches, largeurs, colIndex, ctx) {
+      if (!el.closest || !el.closest('.page-a5')) { return null; }
+      var bord = gauches[1];
+      var gauche = items.filter(function (it) { return colIndex(it.r.x) === 0 && it.r.r <= bord + 3; });
+      if (gauche.length !== 1) { return null; }
+      var haut0 = Math.min.apply(null, items.map(function (i) { return i.r.y; }));
+      var basGauche = Math.max.apply(null, gauche.map(function (i) { return i.r.b; }));
+      var droite = items.filter(function (it) { return it.r.x >= bord - 3 && it.r.y < basGauche - 4; });
+      var dessous = items.filter(function (it) { return it.r.y >= basGauche - 4; }).sort(function (a, b) { return a.r.y - b.r.y; });
+      if (gauche.length + droite.length + dessous.length !== items.length) { return null; }
+      var rangs = grouper(droite.map(function (i) { return i.r.y; }), 4).map(function (h) { return droite.filter(function (i) { return Math.abs(i.r.y - h) <= 4; }).sort(function (a, b) { return a.r.x - b.r.x; }); });
+      if (rangs.length < 2 || !rangs.some(function (g) { return g.length > 1; })) { return null; }
+      // les rangées de droite ne se chevauchent pas (sinon une case à cheval sur deux rangées : voir essayerColonnesEmpilees)
+      var aCheval = rangs.some(function (g, i) { return i + 1 < rangs.length && g.some(function (a) { return a.r.b > rangs[i + 1][0].r.y + 3; }); });
+      if (aCheval) { return null; }
+      var total = largeurs.reduce(function (a, b) { return a + b; }, 0);
+      var x0 = Math.min.apply(null, droite.map(function (i) { return i.r.x; }));
+      var x1 = Math.max.apply(null, droite.map(function (i) { return i.r.r; }));
+      var ctxDroite = { gauche: x0, droite: x1, y0: haut0 };
+      var internes = [];
+      rangs.forEach(function (g) {
+        if (g.length === 1) { internes = internes.concat(blocsDe(g[0].el, ctxDroite)); return; }
+        var xs = g.map(function (i) { return i.r.x; });
+        var ls = xs.map(function (x, i) { return (i + 1 < xs.length ? xs[i + 1] : x1) - x; });
+        var haut = Math.min.apply(null, g.map(function (i) { return i.r.y; }));
+        var bas = Math.max.apply(null, g.map(function (i) { return i.r.b; }));
+        var cases = g.map(function (it, i) {
+          var ctxCase = { gauche: it.r.x, droite: it.r.r, y0: haut };
+          return { largeurPx: ls[i], blocs: espacer(blocsDe(it.el, ctxCase), ctxCase), margesPx: { gauche: 0, droite: Math.max(0, ls[i] - it.r.l), haut: 0, bas: 0 } };
+        });
+        internes.push({ genre: 'tableau', largeursPx: ls, lignes: [{ hauteurPx: bas - haut, regleHauteur: 'auMoins', cellules: cases }], retraitGauchePx: xs[0] - x0, _y: haut, _b: bas, _extraHaut: 0, _extraBas: 0 });
+      });
+      var largGauche = bord - gauches[0];
+      var ctxGauche = { gauche: gauche[0].r.x, droite: Math.max.apply(null, gauche.map(function (i) { return i.r.r; })), y0: haut0 };
+      var blocsGauche = [];
+      gauche.sort(function (a, b) { return a.r.y - b.r.y; }).forEach(function (it) { blocsGauche = blocsGauche.concat(blocsDe(it.el, ctxGauche)); });
+      var margeG = gauche[0].r.x - gauches[0];
+      var rows = [{ hauteurPx: dessous.length ? dessous[0].r.y - haut0 : undefined, regleHauteur: 'auMoins', cellules: [
+        { largeurPx: largGauche, blocs: espacer(blocsGauche, ctxGauche), margesPx: { gauche: margeG, droite: Math.max(0, largGauche - margeG - (ctxGauche.droite - ctxGauche.gauche)), haut: 0, bas: 0 } },
+        { largeurPx: total - largGauche, fusionColonnes: gauches.length > 2 ? gauches.length - 1 : undefined, blocs: espacer(internes, ctxDroite), margesPx: { gauche: x0 - bord, droite: Math.max(0, total - largGauche - (x0 - bord) - (x1 - x0)), haut: 0, bas: 0 } }
+      ] }];
+      dessous.forEach(function (it) {
+        var ctxCase = { gauche: it.r.x, droite: it.r.r, y0: it.r.y };
+        rows.push({ regleHauteur: 'auMoins', cellules: [{ largeurPx: total, fusionColonnes: gauches.length, blocs: espacer(blocsDe(it.el, ctxCase), ctxCase), margesPx: { gauche: it.r.x - gauches[0], droite: Math.max(0, total - (it.r.x - gauches[0]) - it.r.l), haut: 0, bas: 0 } }] });
+      });
+      var bas0 = Math.max.apply(null, items.map(function (i) { return i.r.b; }));
+      return { genre: 'tableau', largeursPx: largeurs, lignes: rows, retraitGauchePx: gauches[0] - ctx.gauche, _y: haut0, _b: bas0, _extraHaut: 0, _extraBas: 0 };
+    }
+
+    // Une case haute qui couvre deux rangees (grille du Mini CV A5) : un tableau a rangees gonflerait la premiere et pousserait la suite sur
+    // une deuxieme page. Une seule rangee, chaque colonne empile ses blocs ; les cases pleine largeur, en bas, font une rangee fusionnee.
+    function essayerColonnesEmpilees(el, items, gauches, largeurs, colIndex, ctx) {
+      var couvre = function (it) { var c = colIndex(it.r.x); return c + 1 < gauches.length && it.r.r > gauches[c + 1] + 3; };
+      var larges = items.filter(couvre);
+      var normaux = items.filter(function (it) { return !couvre(it); });
+      if (!normaux.length) { return null; }
+      var aCheval = normaux.some(function (a) { return normaux.some(function (b) { return b.r.y > a.r.y + 4 && b.r.y < a.r.b - 4; }); });
+      if (!aCheval) { return null; }
+      var basColonnes = Math.max.apply(null, normaux.map(function (it) { return it.r.b; }));
+      if (larges.some(function (it) { return it.r.y < basColonnes - 4; })) { return null; }
+      var haut0 = Math.min.apply(null, items.map(function (i) { return i.r.y; }));
+      var cellule = function (its, gauche, larg, haut) {
+        var droite = Math.max.apply(null, its.map(function (i) { return i.r.r; }));
+        var ctxCell = { gauche: its[0].r.x, droite: droite, y0: haut };
+        var internes = [];
+        its.forEach(function (it) { internes = internes.concat(blocsDe(it.el, ctxCell)); });
+        var margeG = its[0].r.x - gauche;
+        return { largeurPx: larg, blocs: espacer(internes, ctxCell), margesPx: { gauche: margeG, droite: Math.max(0, larg - margeG - (droite - its[0].r.x)), haut: 0, bas: 0 } };
+      };
+      var cellules = gauches.map(function (g, c) {
+        var its = normaux.filter(function (it) { return colIndex(it.r.x) === c; }).sort(function (a, b) { return a.r.y - b.r.y; });
+        return its.length ? cellule(its, g, largeurs[c], haut0) : { largeurPx: largeurs[c], blocs: [] };
+      });
+      var rows = [{ regleHauteur: 'auMoins', cellules: cellules }];
+      // Deux Mini CV par feuille : la rangee garde la hauteur de sa mini page, sinon le second remontait sur le premier (modele Rectangles).
+      if (!larges.length && el.closest('.feuille-a4-remplie')) { rows[0].hauteurPx = rect(el).b - haut0; }
+      var total = largeurs.reduce(function (a, b) { return a + b; }, 0);
+      larges.sort(function (a, b) { return a.r.y - b.r.y; }).forEach(function (it) {
+        var c = cellule([it], gauches[0], total, it.r.y);
+        c.fusionColonnes = gauches.length;
+        rows.push({ regleHauteur: 'auMoins', cellules: [c] });
+      });
+      var bas0 = Math.max.apply(null, items.map(function (i) { return i.r.b; }));
+      return { genre: 'tableau', largeursPx: largeurs, lignes: rows, retraitGauchePx: gauches[0] - ctx.gauche, _y: haut0, _b: bas0, _extraHaut: 0, _extraBas: 0 };
     }
 
     // Decor de page (colle au bord de la page, ou plus haut que la moitie de la page) ou decor de contenu (suit son paragraphe).
@@ -1225,6 +1368,16 @@ var WordExtracteur = (function () {
         plan.decorsSuivantes.push(d.genre === 'polygone' ? Object.assign({}, d) : Object.assign({}, d, { yPx: 0, hPx: HAUTEUR_A4 }));
       }
     });
+    // Un seul Mini CV : la feuille Word est une A4 comme le PDF, le Mini CV sur une moitié (à gauche debout, en haut couché) et le
+    // trait de coupe au milieu. La mise en page est mesurée sur le Mini CV : seules la feuille et la marge d'en face grandissent.
+    if (cv.matches && cv.matches('.page-a5')) {
+      var MM = 96 / 25.4, debout = pageL < HAUTEUR_PAGE_PX;
+      var ajout = 297 * MM - (debout ? pageL : HAUTEUR_PAGE_PX);
+      if (debout) { plan.page.largeurPx += ajout; plan.page.margesPx.droite += Math.floor(ajout); }
+      else { plan.page.hauteurPx += ajout; plan.page.margesPx.bas += Math.floor(ajout); }
+      plan.decorsPremierePage.push({ genre: 'rect', ordreZ: ordreZ++, remplissage: { genre: 'uni', couleur: '9CA3AF' },
+        xPx: debout ? pageL : 5 * MM, yPx: debout ? 5 * MM : HAUTEUR_PAGE_PX, lPx: debout ? 1 : 200 * MM, hPx: debout ? 200 * MM : 1 });
+    }
     // TACHE (retour utilisateur H3/point 21, 2026-09-28, bug reel confirme) : un bloc d'en-tete en
     // "position libre" (glisse/redimensionne a la main, cvPdfPleinEcranMaquette.js) qui deborde de sa
     // zone ou en recouvre un autre casse le calcul de l'espacement du corps du CV qui suit (espacer()

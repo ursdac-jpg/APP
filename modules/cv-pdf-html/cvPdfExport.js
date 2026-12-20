@@ -48,16 +48,24 @@ function _pdfInlineAjusterEchelle(iframe, scaleWrap, conteneurVisible) {
   iframe.style.transform = 'none';
   iframe.style.width = PAGE_L + 'px';
   iframe.style.height = '4000px';
-  var page = iframe.contentDocument.querySelector('.page-a4');
+  // Mini CV (A5) compris : sans lui, l'aperçu n'était jamais réduit et la page restait coupée sur les côtés.
+  var page = iframe.contentDocument.querySelector('.page-a4, .page-a5');
   var zoneApercu = iframe.contentDocument.querySelector('.zone-apercu');
   if (!page) { return; }
   var pageH = page.offsetHeight;
   if (!pageH) { return; }
+  var estA5 = page.classList.contains('page-a5');
+  // Le format affiché est écrit au-dessus du CV (demande de Denis, 19/12/2026) : lu sur la page réellement dessinée.
+  var mention = conteneurVisible.previousElementSibling;
+  if (mention && mention.classList.contains('mention-format-cv')) { mention.textContent = _pdfMentionFormat(page); }
+  // Le Mini CV debout est plus étroit qu'une A4 : le cadre se resserre autour de lui (marges de 24 px) pour qu'il se voie en grand.
+  if (estA5) { iframe.style.width = (page.offsetWidth + 48) + 'px'; }
   var pageL = zoneApercu ? zoneApercu.scrollWidth : PAGE_L;
   var pageHTotal = zoneApercu ? zoneApercu.scrollHeight : pageH;
   // Un CV court : la zone remplit toute la hauteur provisoire de l'iframe (4000 px) ; on ne garde que la hauteur reellement occupee
   // (bas de la derniere page + la marge de 24 px), sinon le CV d'une page serait reduit comme s'il en faisait quatre.
-  var pagesCV = (typeof _cvPagesA4 === 'function') ? _cvPagesA4(iframe.contentDocument) : iframe.contentDocument.querySelectorAll('.page-a4');
+  var pagesCV = estA5 ? iframe.contentDocument.querySelectorAll('#conteneurPage .page-a5')
+    : (typeof _cvPagesA4 === 'function') ? _cvPagesA4(iframe.contentDocument) : iframe.contentDocument.querySelectorAll('.page-a4');
   if (pagesCV.length) {
     var dernierePage = pagesCV[pagesCV.length - 1];
     var basUtile = dernierePage.getBoundingClientRect().bottom + (iframe.contentWindow.pageYOffset || 0) + 6;
@@ -82,6 +90,16 @@ function _pdfInlineAjusterEchelle(iframe, scaleWrap, conteneurVisible) {
   iframe.style.transformOrigin = 'top left';
   scaleWrap.style.width = (pageL * echelle) + 'px';
   scaleWrap.style.height = (pageHTotal * echelle) + 'px';
+}
+
+function _pdfMentionFormat(page) {
+  if (page.classList.contains('page-a5')) {
+    // Une seule ligne au téléphone (demande de Denis, 20/12/2026) : avec deux CV par feuille, la phrase se passe de « Vous regardez ».
+    var nom = 'Mini CV A5 ' + (page.classList.contains('paysage') ? 'paysage' : 'portrait');
+    return page.closest('.feuille-a4-remplie') ? nom + ', 2 par feuille' : 'Vous regardez : ' + nom;
+  }
+  var format = (typeof dossier !== 'undefined' && dossier && dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV.format) || '';
+  return 'Vous regardez : CV A4' + (format === 'a4-essentiel' ? ' essentiel' : format === 'a4-integral' ? ' complet' : '');
 }
 
 function ouvrirApercuPdfHtml(type, dossierSource) {
@@ -142,6 +160,10 @@ function ouvrirApercuPdfHtml(type, dossierSource) {
   scaleWrap.appendChild(iframe);
   conteneurVisible.appendChild(scaleWrap);
   conteneur.innerHTML = '';
+  var mentionFormat = document.createElement('div');
+  mentionFormat.className = 'mention-format-cv';
+  mentionFormat.style.cssText = 'text-align:center;font-weight:700;color:var(--text-strong);margin-bottom:0.35rem;';
+  conteneur.appendChild(mentionFormat);
   conteneur.appendChild(conteneurVisible);
   // Garde (02/12/2026) : un nouveau dessin de la page peut survenir au milieu de celui-ci (le champ qui perd le focus relance « rerender » pendant que la page est reconstruite) ;
   // l'iframe n'est alors plus dans la page et n'a pas de fenêtre. Le dessin extérieur, qui continue ensuite, refait l'aperçu : rien à faire ici.

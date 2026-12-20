@@ -19,6 +19,8 @@ const IDS = ['btnPreferencesAffichage', 'btnAide', 'btnSessionTransfert', 'btnNo
   for (const L of LARGEURS) {
     const p = await ouvrir(b, L, optionsTelephone(L));
     await p.goto('http://app.local/index.html');
+    // Les boutons du haut se rangent seuls (consigne 1017) : on les garde tous sortis pour ce contrôle.
+    await p.evaluate(() => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } });
     await p.waitForFunction(() => typeof naviguerVers !== 'undefined');
     await p.waitForTimeout(1200);
     for (const etat of ETATS) {

@@ -18,7 +18,7 @@ var MG_CLES_PDF_STYLE = [
   'regSobreActif', 'regCreatifActif', 'regFormatExperiences', 'regColonnes', 'regFormationsMisesEnAvant', 'regColonnesInversees', 'regFormeColonnes',
   'regColonneBordDroit', 'regColonneArche', 'regColonneForme', 'regBordBandeauSens', 'regColonneSens', 'regTexteHors', 'regTexteHorsPerso', 'regBandeauTeinte',
   'regColonneTeinte', 'regBordBandeau', 'regSeparateurColonnes', 'regCouleurDebut', 'regCouleurFin', 'regFondColonnes', 'regFondColonnesEffet', 'regDegradeColonnes',
-  'regFondColonnePleineHauteur', 'regFondColonnesA5', 'regEnteteInverseeA5', 'regRemplirPageA5', 'regBandeauEnTete', 'regFormeEnTete', 'regDegradeBandeau',
+  'regFondColonnePleineHauteur', 'regFondColonnesA5', 'regEnteteInverseeA5', 'regRemplirPageA5', 'regModeleA5', 'regA5Recherche', 'regA5Habilitations', 'regA5Notes', 'regA5AutresRubriques', 'regBandeauEnTete', 'regFormeEnTete', 'regDegradeBandeau',
   'regBandeauDisponibilite', 'regDispositionEntete', 'regPositionLibreEntete', 'regAnneauPhoto', 'regStyleTitres', 'regLectureGuidee', 'regStyleProfessionnel',
   'regStylePersonnel', 'regStyleFormations', 'regSeparateurMissions', 'regSoulignerPoste', 'regItaliquePoste', 'regSoulignerDates', 'regItaliqueDates',
   'regSoulignerEntreprise', 'regItaliqueEntreprise', 'regStyleBordures', 'regStyleCompetences', 'regCouleurFondCompetences', 'regCouleurTextePuces', 'regIcones',
@@ -45,7 +45,7 @@ var MG_CLES_PDF_CONTENU = [
 // Modèle canonique (dossier.reglagesMiseEnPageCV) : STYLE.
 var MG_CLES_MEP_STYLE = [
   'colonnes', 'taille', 'densite', 'interligne', 'espacementParas', 'marges', 'alignement', 'colonnesInversees', 'largeurColonneGauche', 'formeColonnes',
-  'separateurColonnes', 'separateurCouleur', 'fondColonnesA5', 'enteteInverseeA5', 'remplirPageA5', 'echelleA5', 'accent', 'accentClair', 'nuance',
+  'separateurColonnes', 'separateurCouleur', 'fondColonnesA5', 'enteteInverseeA5', 'remplirPageA5', 'modeleA5', 'a5Recherche', 'a5Habilitations', 'a5Notes', 'a5AutresRubriques', 'echelleA5', 'accent', 'accentClair', 'nuance',
   'fondColonnes', 'fondColonnesEffet', 'fondColonnePleineHauteur', 'degradeColonnes', 'texteFondColonnes', 'couleurFondCompetences', 'couleurTextePuces',
   'bandeauEnTete', 'formeEnTete', 'degradeBandeau', 'bandeauDisponibilite', 'dispositionEntete', 'anneauPhoto', 'positionLibreEntete', 'largeurAccrocheLibre',
   'largeurMetierLibre', 'police', 'styleTitres', 'lectureGuidee', 'styleCompetences', 'icones', 'iconesCoordonnees', 'styleBordures', 'styleProfessionnel',
@@ -83,8 +83,11 @@ function mgExtraireStyle(pdfReglages, reglagesMep) {
   _mgCopierCles(pdfReglages, mgEstStylePdf, style.pdf);
   _mgCopierCles(reglagesMep, mgEstStyleMep, style.mep);
   if (style.pdf.choixMq && typeof style.pdf.choixMq === 'object') { delete style.pdf.choixMq.intitulesPerso; }
+  // Mini CV : un modèle gardé en A5 retient son format (debout ou couché). En A4, rien n'est noté : le format de la personne (essentiel, complet) reste le sien.
+  if (reglagesMep && mgEstFormatA5(reglagesMep.format)) { style.format = reglagesMep.format; }
   return style;
 }
+function mgEstFormatA5(f) { return /^a5-/i.test(String(f || '')); }
 
 // Pose un style sur les réglages d'un vrai CV : le contenu choisi par la personne reste (clés hors liste), seul le style est remplacé.
 // Rend de NOUVEAUX objets (rien n'est modifié). `_baseApplique` est remis à faux : le Word et le modèle canonique se recalculent à l'ouverture.
@@ -94,6 +97,9 @@ function mgAppliquerStyle(pdfReel, mepReel, style) {
   var s = style || {};
   _mgCopierCles(s.pdf, mgEstStylePdf, pdf);
   _mgCopierCles(s.mep, mgEstStyleMep, mep);
+  // Le format suit le modèle entre A4 et A5 : un modèle A5 remet le Mini CV, un modèle A4 sort du Mini CV.
+  if (mgEstFormatA5(s.format)) { mep.format = s.format; pdf.regFormatCV = 'A' + s.format.slice(1); }   // le moteur écrit « A5-portrait », le modèle « a5-portrait »
+  else if (mgEstFormatA5(mep.format) || mgEstFormatA5(pdf.regFormatCV)) { mep.format = 'a4-detaille'; pdf.regFormatCV = 'A4-detaille'; }
   mep._baseApplique = false;
   return { pdf: pdf, mep: mep };
 }
@@ -106,7 +112,9 @@ function _mgTrier(x) {
 // Empreinte stable d'un style (même style = même texte, quel que soit l'ordre des clés).
 function mgSignature(style) {
   var s = style || {};
-  return JSON.stringify(_mgTrier({ pdf: s.pdf || {}, mep: s.mep || {} }));
+  var o = { pdf: s.pdf || {}, mep: s.mep || {} };
+  if (s.format) { o.format = s.format; }   // absent en A4 : les empreintes d'avant ne changent pas
+  return JSON.stringify(_mgTrier(o));
 }
 function mgMemeStyle(a, b) { return mgSignature(a) === mgSignature(b); }
 
@@ -127,7 +135,9 @@ function mgNormaliserListe(brut) {
   brut.forEach(function (m) {
     if (!m || typeof m !== 'object' || typeof m.id !== 'string' || !m.id || vus[m.id] || !m.style || typeof m.style !== 'object') { return; }
     vus[m.id] = true;
-    liste.push({ id: m.id, nom: String(m.nom || 'Modèle'), style: { pdf: mgCloner(m.style.pdf) || {}, mep: mgCloner(m.style.mep) || {} } });
+    var style = { pdf: mgCloner(m.style.pdf) || {}, mep: mgCloner(m.style.mep) || {} };
+    if (mgEstFormatA5(m.style.format)) { style.format = m.style.format; }
+    liste.push({ id: m.id, nom: String(m.nom || 'Modèle'), style: style });
   });
   return liste.slice(0, MG_MAX);
 }
@@ -153,6 +163,7 @@ function mgAjouter(liste, nom, style) {
   if (existant) { return { ok: false, raison: 'deja', liste: l, modele: existant }; }
   if (mgListePleine(l)) { return { ok: false, raison: 'plein', liste: l, modele: null }; }
   var modele = { id: mgNouvelId(l), nom: String(nom || 'Modèle'), style: { pdf: mgCloner(style && style.pdf) || {}, mep: mgCloner(style && style.mep) || {} } };
+  if (style && mgEstFormatA5(style.format)) { modele.style.format = style.format; }
   return { ok: true, raison: '', liste: l.concat([modele]), modele: modele };
 }
 function mgRetirer(liste, id) { return mgNormaliserListe(liste).filter(function (m) { return m.id !== id; }); }

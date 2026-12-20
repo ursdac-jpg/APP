@@ -38,6 +38,8 @@ async function enregistrer() {
   const fenetre = fmt.fenetre;
   const ctx = await b.newContext(Object.assign({ viewport: fenetre, deviceScaleFactor: fmt.echelle, acceptDownloads: true }, fmt.contexte, sc.contexte || {}));
   await ctx.addInitScript(fmt.tel ? DOIGT : CURSEUR);
+  // Les boutons du haut se rangent seuls (consigne 1017) : pendant un film ils restent tous sortis, pour que les scénarios puissent les montrer et les toucher.
+  await ctx.addInitScript(() => window.addEventListener('load', () => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } }));
   const p = await ctx.newPage(); p.errs = []; global.PG = p;
   p.on('pageerror', e => p.errs.push((e.stack || String(e)).slice(0, 700)));
   const o = creer(p, duree, sc.zone || fmt.zone); o.tel = fmt.tel; o.top();

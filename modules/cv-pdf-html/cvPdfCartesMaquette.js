@@ -188,17 +188,33 @@ function _mepFormatA5() {
   return /^a5-/.test(String(((dossier.reglagesMiseEnPageCV || {}).format) || ''));
 }
 var _MEP_RAISON_A5 = 'le Mini CV A5 a sa propre pr&eacute;sentation';
+// « Dégradé » en Mini CV : seulement sur les modèles qui ont une surface de couleur.
+function _mepDegradeA5Possible() {
+  return typeof _PDF_A5_MODELES_DEGRADE !== 'undefined' && _PDF_A5_MODELES_DEGRADE.indexOf(_pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id) !== -1;
+}
 
 // Mini CV A5 (2026-09-26, demande de Denis : « aucun bouton qui ne fait rien ») : les reglages que le rendu A5 ne lit pas sont GRISES, avec la raison
 // (mesure : chacun a ete actionne, le CV A5 ne change pas). Ce qui marche en A5 reste actif : couleurs, allure, icones, style des competences,
 // police, choix / ordre / missions / dates / lieu / mois des experiences, fond des colonnes A5, en-tete inversee, « Deux par feuille »...
 var _MEP_SANS_EFFET_A5 = [
-  '[data-mep-degrade-simple]', '[data-mep-cote]', '[data-mep-org-perso]', '[data-mep-org-colonnes]', '[data-mep-org-couleursliees]',
-  '[data-mep-mode-presentation="B"]', '[data-mep-mode-presentation="C"]', '[data-mep-src-exp]',
+  '[data-mep-cote]', '[data-mep-org-perso]', '[data-mep-org-colonnes]', '[data-mep-org-couleursliees]',
+  '[data-mep-mode-presentation="B"]', '[data-mep-src-exp]',
   '[data-mep-formations]', '[data-mep-form-missions]', '[data-mep-form-aff]', '[data-mep-form-ligne]',
   '[data-mep-select-accroche]', '[data-mep-sans-accroche-case]',
   '[data-mep-entete-fixe]',
-  '[data-mep-fondcolonnes]', '[data-mep-justif-simple]', '[data-mep-densite-large]', '[data-mep-stylecomp="rectangle"]'
+  '[data-mep-fondcolonnes]', '[data-mep-justif-simple]', '[data-mep-densite-large]', '[data-mep-stylecomp="rectangle"]',
+  // Passage en revue du 20/12/2026 (consigne 1011 de Denis) : chaque réglage cliqué en A5, ceux qui ne changent rien sur le Mini CV sont grisés.
+  // Les modèles A4 (les modèles A5 sont dans la carte « Format »). Les formes décoratives marchent en A5 depuis le 20/12/2026.
+  '[data-mep-galerie-creatif]', '[data-mep-galerie-fam]', '[data-mep-galerie-tous]', '[data-mep-allure]',
+  // En-tête, colonnes, décors
+  '[data-mep-bandeau]', '[data-mep-degradebandeau]', '[data-mep-coordapart]', '[data-mep-barre-profil]', '[data-mep-coord-gras="telephone"]',
+  '[data-mep-colonnesinv]', '[data-mep-largeurgauche]', '[data-mep-formecolonnes]', '[data-mep-fondeffet]', '[data-mep-fondpleine]', '[data-mep-coin-couleur]',
+  '[data-mep-petits-carres]', '[data-mep-sepcol-simple]', '[data-mep-coinsarrondis]', '[data-mep-veuves]',
+  // Puces, titres, expériences, compétences, formations
+  '[data-mep-puce-rub]', '[data-mep-puces-memes]', '[data-mep-titresesp]', '[data-mep-sepexp]', '[data-mep-sepmissions]',
+  '[data-mep-regroupement]', '[data-mep-missionspro]', '[data-mep-coulcomp]', '[data-mep-coulpuces]', '[data-mep-bandeaucompcles]', '[data-mep-afficher-comp]',
+  '[data-mep-dates-alignees]', '[data-mep-dates-adapter]', '[data-mep-dates-suit]',
+  '[data-mep-form-espacement]', '[data-mep-form-style]'
 ];
 // Geste UNIQUE de grisage d'un reglage sans effet (Mini CV A5 ET modeles) : desactive, explique au survol, estompe la boite.
 function _mepGriserElement(el, raison) {
@@ -217,9 +233,15 @@ function _mepGriserSansEffetA5() {
   if (!zone) { return; }
   _MEP_SANS_EFFET_A5.forEach(function (sel) {
     Array.prototype.forEach.call(zone.querySelectorAll(sel), function (el) {
-      _mepGriserElement(el, el.matches('[data-mep-select-accroche], [data-mep-sans-accroche-case]') ? 'Sans effet : le Mini CV n’a pas d’accroche' : 'Sans effet : le Mini CV A5 a sa propre présentation');
+      _mepGriserElement(el, el.matches('[data-mep-select-accroche], [data-mep-sans-accroche-case]') ? 'Sans effet : le Mini CV n’a pas d’accroche'
+        : el.matches('[data-mep-coord-gras]') ? 'Sur le Mini CV, le téléphone est toujours en gras' : 'Seulement pour le CV A4');
     });
   });
+  if (!_mepDegradeA5Possible()) {
+    Array.prototype.forEach.call(zone.querySelectorAll('[data-mep-degrade-simple]'), function (el) { _mepGriserElement(el, 'Sans effet : ce modèle n’a ni bandeau ni colonne de couleur'); });
+  }
+  // Au téléphone rien ne s'affiche au survol : une phrase explique les boutons gris, en haut de « Plus d'options » (le mode simple a la sienne).
+  if (!zone.closest('.mep-simple') && !zone.querySelector('.ms-note-a5')) { zone.insertAdjacentHTML('afterbegin', '<p class="ms-note-a5">En gris : seulement pour le CV A4.</p>'); }
 }
 // TACHE (Denis, 2026-09-29, inventaire « bouton x modele ») : cle du modele actif = celle de l'inventaire (scripts/word/matrice_options.js) :
 // « standard », « sobre:<variante> », « creatif:<id> ».
@@ -947,7 +969,7 @@ function _htmlSecEnteteMiseEnPage() {
     _mepCkMqSansObjet('data-mep-coord-ligne', 'Coordonnées en ligne sous l’en-tête', !!c.bandeauDisponibilite && _mepCoordEnLignePossible(), !_mepCoordEnLignePossible(),
       'la ligne sous l’en-tête de ce modèle n’est pas droite, ou ce modèle a son propre en-tête',
       'Les coordonnées (téléphone, e-mail, ville) passent sur une seule ligne, sous l’en-tête, au lieu d’être en colonne sous le nom. Utile quand le nom est long ou qu’il y a une photo : l’en-tête prend moins de place. Décochez pour les remettre en colonne.') +
-    _mepCkMq('data-mep-coord-gras="telephone"', 'Téléphone en gras', !!(_mepEtatChoixMq().coordGras || {}).telephone) +
+    _mepCkMq('data-mep-coord-gras="telephone"', 'Téléphone en gras', !!(_mepEtatChoixMq().coordGras || {}).telephone || _mepFormatA5()) +
     _mepCkMq('data-mep-coord-gras="email"', 'E-mail en gras', !!(_mepEtatChoixMq().coordGras || {}).email) +
     '</div></div>' +
     (_mepEtatEditorial().edito ? '<div class="champ"><label>Modèle Éditorial</label><div class="checks auto">' +
@@ -1236,7 +1258,8 @@ function _htmlSecFormationsMiseEnPage() {
     var estCochee = toutesForm || !etat.choisies || etat.choisies.indexOf(cle) !== -1;
     // TACHE (audit "mise en page", 2026-09-28) : voir meme correctif sur la carte Experiences juste au-dessus.
     var segments = (typeof _pdfDecouperMissions === 'function') ? _pdfDecouperMissions(f.missions || '') : (f.missions || '').split('\n').map(function (m) { return m.trim(); }).filter(Boolean);
-    var n = (etat.missionsParItem[cle] != null) ? Math.min(etat.missionsParItem[cle], segments.length) : Math.min(segments.length, 4);
+    // Le Mini CV montre une mission par formation tant qu'on n'y touche pas : le compteur dit la même chose.
+    var n = (etat.missionsParItem[cle] != null) ? Math.min(etat.missionsParItem[cle], segments.length) : Math.min(segments.length, _mepFormatA5() ? 1 : 4);
     var diplome = _pdfTexteDiplome(f);
     var override = (etat.texteParItem || {})[cle] || null;
     var editionOuverte = !!_mepEditionFormationOuverte[cle];
@@ -2266,7 +2289,7 @@ function _htmlSecTexteSimplifieeMiseEnPage() {
     '<div class="champ"><label>Marges de la page</label>' + _mepSegMq('mep-marge-mm', [['6', '6 mm'], ['8', '8 mm'], ['10', '10 mm'], ['14', '14 mm']], String(marge)) + '</div>' +
     '<div class="champ"><label>Comp&eacute;tences</label>' + _mepSegMq('mep-stylecomp', [['pastille', 'Pastilles'], ['rectangle', 'Rectangles'], ['texte-seul', 'Texte']], styleComp) + '</div>' +
     // Forme des puces (retour Denis 2026-10-02) : un seul choix pour toutes les listes a puces (missions epurees, listes de competences, formations).
-    '<div class="champ"><label>Forme des puces ' + _mepAideBtn(choix.formesPuces ? 'Indisponible ici : chaque rubrique a sa propre forme de puce (Organisation du CV, option « Mêmes puces partout » décochée).' : 'Pour toutes les listes.') + '</label>' + (choix.formesPuces ? _mepSegMq('mep-formepuce', _MEP_PUCES_FORMES, choix.formePuce || 'rond', 'seg-mini').replace(/<button type="button"/g, '<button type="button" disabled') : _mepSegMq('mep-formepuce', _MEP_PUCES_FORMES, choix.formePuce || 'rond', 'seg-mini')) + '</div>' +
+    '<div class="champ"><label>Forme des puces ' + _mepAideBtn(choix.formesPuces && !_mepFormatA5() ? 'Indisponible ici : chaque rubrique a sa propre forme de puce (Organisation du CV, option « Mêmes puces partout » décochée).' : 'Pour toutes les listes.') + '</label>' + (choix.formesPuces && !_mepFormatA5() ? _mepSegMq('mep-formepuce', _MEP_PUCES_FORMES, choix.formePuce || (_mepFormatA5() ? 'carre' : 'rond'), 'seg-mini').replace(/<button type="button"/g, '<button type="button" disabled') : _mepSegMq('mep-formepuce', _MEP_PUCES_FORMES, choix.formePuce || (_mepFormatA5() ? 'carre' : 'rond'), 'seg-mini')) + '</div>' +
     // Lot d'options simples (2026-10-21, cahier T1, T2, P4) : casse et espacement des titres, separateur entre les experiences ; « Comme le modele » = rien d'ecrit.
     '<div class="champ"><label>Casse des titres</label>' + _mepSegMq('mep-titrescasse', [['', 'Modèle'], ['maj', 'MAJUSCULES'], ['min', 'minuscules'], ['normale', 'Normale']], choix.titresCasse || '', 'seg-mini') + '</div>' +
     '<div class="champ"><label>Lettres des titres</label>' + _mepSegMq('mep-titresesp', [['', 'Modèle'], ['oui', 'Espacées']], choix.titresEspaces ? 'oui' : '', 'seg-mini') + '</div>' +

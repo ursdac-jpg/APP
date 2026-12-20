@@ -35,7 +35,7 @@ var _PDF_A5_TITRES_RUBRIQUES = {
 // Intitulés choisis par la personne (retour Denis 2026-10-03) : clé A5 -> nom d'origine (A4) de la rubrique ; le texte choisi remplace le titre A5,
 // sans choix le titre A5 habituel reste (data-rub = nom d'origine, pour que le panneau sache quelles rubriques sont sur le CV).
 var _PDF_A5_CLE_INTITULE = { experiences: 'experience', competences: 'competencesPro', formations: 'formations', loisirs: 'loisirs', langues: 'langues',
-  engagements: 'experiencePerso', certifications: 'certifications', competencesPersonnelles: 'competencesComp', logiciels: 'logiciels' };
+  engagements: 'experiencePerso', certifications: 'certifications', competencesPersonnelles: 'competencesComp', logiciels: 'logiciels', atouts: 'competencesComp' };
 // TACHE (memes pictogrammes "trait fin" que l'A4 -- _PDF_ICONES_SVG,
 // cvPdfTemplateA4.js, meme scope global) : cles au lieu d'emoji, meme
 // principe. competencesPersonnelles ('✨' avant -- aussi vague que l'etoile
@@ -48,7 +48,9 @@ var _PDF_A5_ICONES_RUBRIQUES = {
   langues: 'langues', engagements: 'engagements', certifications: 'certifications', competencesPersonnelles: 'competencesComportementales',
   // TACHE (rubrique « Logiciels et outils » dédiée) : icône réutilisée
   // ('competences', liste), jamais un pictogramme dessiné en double.
-  logiciels: 'competences'
+  logiciels: 'competences',
+  // Rubriques propres aux modèles du Mini CV (cvPdfModelesA5.js).
+  atouts: 'competencesComportementales', pratique: 'localisation', autres: 'loisirs'
 };
 
 // Port de texteEngagementA5/texteCompetencePersoA5 (composeurRender.js:706-707) :
@@ -106,16 +108,39 @@ function _pdfA5ExperiencesReglees(objetCV, opts) {
 // ni par le filtre Sobre (qui force ce reglage a 'texte' -- voir
 // _pdfLireOptions()/cvPdfPanneauReglages.js -- mais que ce fichier
 // ignorait completement, un 2e systeme de rendu jamais branche sur le 1er).
-function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, styleParties, styleCompetences) {
+// `presentation` (facultatif, cvPdfModelesA5.js) : { titres, listes, deuxLignes, pratique } pour les modèles du Mini CV ; sans lui, rendu « Classique » inchangé.
+// « Compétences » sur le Mini CV (20/12/2026) : les phrases du A4 « Par compétences » (sans la réserve ni celles retirées par la personne), 5 au plus sur une demi-feuille.
+var _PDF_A5_MAXI_ACTIONS = 5;
+function _pdfA5Actions(composition, opts) {
+  if (!opts || opts.modePresentation !== 'C') { return []; }
+  var retirees = opts.competencesRetirees || [], textes = [];
+  ((composition && composition.competencesEnAction) || []).forEach(function (g) {
+    (g.items || []).forEach(function (it) {
+      var t = String((it && it.texte) || '').trim();
+      if (t && !it.reserve && retirees.indexOf(t) === -1 && textes.indexOf(t) === -1) { textes.push(t); }
+    });
+  });
+  return textes.slice(0, _PDF_A5_MAXI_ACTIONS);
+}
+function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, styleParties, styleCompetences, presentation) {
   var origineIntitule = (typeof _PDF_INTITULES !== 'undefined') ? _PDF_INTITULES[_PDF_A5_CLE_INTITULE[cle]] : '';
-  var titre = (origineIntitule && typeof _pdfLibelle === 'function' && _pdfLibelle(origineIntitule) !== (_PDF_LIBELLES_DEFAUT[origineIntitule] || origineIntitule)) ? _pdfLibelle(origineIntitule) : _PDF_A5_TITRES_RUBRIQUES[cle];
+  var titreOrigine = (presentation && presentation.titres && presentation.titres[cle]) || _PDF_A5_TITRES_RUBRIQUES[cle];
+  var titre = (origineIntitule && typeof _pdfLibelle === 'function' && _pdfLibelle(origineIntitule) !== (_PDF_LIBELLES_DEFAUT[origineIntitule] || origineIntitule)) ? _pdfLibelle(origineIntitule) : titreOrigine;
   var icone = _PDF_A5_ICONES_RUBRIQUES[cle] || '';
+  var enListe = function (textes) { return textes.length ? '<ul class="liste-a5">' + textes.map(function (t) { return '<li>' + _pdfEscaperHtml(t) + '</li>'; }).join('') + '</ul>' : ''; };
   var stylePoste = styleParties && styleParties.poste;
   var styleDates = styleParties && styleParties.dates;
   var styleEntreprise = styleParties && styleParties.entreprise;
   var corpsHtml = '';
-  if (cle === 'experiences') {
+  var actions = compositionA5.actionsA5 || [];
+  if (cle === 'competences' && actions.length) {
+    origineIntitule = (typeof _PDF_INTITULES !== 'undefined') ? _PDF_INTITULES.competencesEnAction : origineIntitule;
+    titre = (origineIntitule && typeof _pdfLibelle === 'function') ? _pdfLibelle(origineIntitule) : 'Compétences en action';
+    corpsHtml = enListe(actions);
+  } else if (cle === 'experiences') {
     corpsHtml = (compositionA5.experiences || []).map(function (e) {
+      // En « Compétences », les missions sont déjà dites plus haut : l'expérience tient en une ligne.
+      if (actions.length) { e = Object.assign({}, e, { missions: '' }); }
       var periode = _pdfFormaterPeriode(e.dateDebut, e.dateFin);
       // TACHE (retour utilisateur : "Carrelage : 2017-2022", pas de
       // parentheses) : meme convention deux-points que l'A4.
@@ -125,12 +150,25 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
       var oe = _pdfA5OptionsExp || {};
       var titreHtml = [_pdfSpanStylePartie(e.poste, stylePoste), _pdfLigneEntrepriseLieu(e.entreprise, e.lieu, styleEntreprise, oe.afficherLieu, oe.styleLieu)].filter(Boolean).join(' - ');
       var datesHtml = periode ? _pdfSpanStylePartie(periode, styleDates) : '';
+      // Modèles du Mini CV : le poste, puis en dessous l'entreprise et les dates (sauf si une position des dates est choisie).
+      if (presentation && presentation.deuxLignes && !oe.positionDates) {
+        var sousTitre = [_pdfLigneEntrepriseLieu(e.entreprise, e.lieu, styleEntreprise, oe.afficherLieu, oe.styleLieu), datesHtml].filter(Boolean).join(' · ');
+        return '<div class="item-a5"><strong>' + _pdfSpanStylePartie(e.poste, stylePoste) + '</strong>' + (sousTitre ? '<span class="item-a5-secondaire">' + sousTitre + '</span>' : '') + _pdfLignesMissions(e.missions) + '</div>';
+      }
       // Position des dates (reglage du panneau) : « sous » le poste, « avant » le poste, « a droite » (au bout de la ligne) ; sans choix, comme avant.
       if (oe.positionDates === 'sous') { return '<div class="item-a5"><strong>' + titreHtml + '</strong>' + (datesHtml ? '<div class="item-a5-secondaire">' + datesHtml + '</div>' : '') + _pdfLignesMissions(e.missions) + '</div>'; }
       if (oe.positionDates === 'avant') { return '<div class="item-a5"><strong>' + (datesHtml ? datesHtml + ' : ' : '') + titreHtml + '</strong>' + _pdfLignesMissions(e.missions) + '</div>'; }
       if (oe.positionDates === 'droite') { return '<div class="item-a5"><div style="display:flex;justify-content:space-between;gap:6px"><strong>' + titreHtml + '</strong>' + (datesHtml ? '<span style="white-space:nowrap">' + datesHtml + '</span>' : '') + '</div>' + _pdfLignesMissions(e.missions) + '</div>'; }
       return '<div class="item-a5"><strong>' + titreHtml + (datesHtml ? ' : ' + datesHtml : '') + '</strong>' + _pdfLignesMissions(e.missions) + '</div>';
     }).join('');
+  } else if (cle === 'pratique') {
+    corpsHtml = enListe((presentation && presentation.pratique) || []);
+  } else if (cle === 'autres') {
+    corpsHtml = enListe((presentation && presentation.autres) || []);
+  } else if (cle === 'atouts') {
+    corpsHtml = enListe((compositionA5.atouts || []).map(_pdfA5TexteItem).filter(Boolean));
+  } else if (cle === 'competences' && presentation && presentation.listes && styleCompetences !== 'texte') {
+    corpsHtml = enListe((compositionA5.competences || []).map(_pdfA5TexteItem).filter(Boolean));
   } else if (cle === 'competences') {
     corpsHtml = (styleCompetences === 'texte')
       ? '<p class="texte-competences-a5">' + (compositionA5.competences || []).map(function (c) { return _pdfEscaperHtml(_pdfA5TexteItem(c)); }).join(' • ') + '</p>'
@@ -143,9 +181,11 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
       // BTS - 2015") : tiret simple au lieu de parentheses.
       var diplomeTexte = _pdfTexteDiplome(f);
       var ligne = _pdfSpanStylePartie(diplomeTexte, stylePoste) + (f.annee ? ' - ' + _pdfSpanStylePartie(f.annee, styleDates) : '');
-      var premiereMission = _pdfDecouperMissions(f.missions)[0];
+      // Une seule mission par défaut ; toutes celles gardées quand la personne a réglé cette formation.
+      var missions = _pdfDecouperMissions(f.missions);
+      if (!f.__missionsReglees) { missions = missions.slice(0, 1); }
       return '<div class="item-a5">' + (diplomeTexte || f.annee ? ligne : '') +
-        (premiereMission ? '<div class="item-a5-secondaire">' + _pdfEscaperHtml(premiereMission) + '</div>' : '') + '</div>';
+        missions.map(function (m) { return '<div class="item-a5-secondaire">' + _pdfEscaperHtml(m) + '</div>'; }).join('') + '</div>';
     }).join('');
   } else if (cle === 'loisirs') {
     corpsHtml = (compositionA5.loisirs || []).map(function (l) {
@@ -230,9 +270,9 @@ function _pdfA5NomCoordPermis(objetCV, iconesCoordonnees) {
     : '';
   return nomHtml + coordHtml + permisHtml;
 }
-function _pdfA5Objectif(objetCV) {
+function _pdfA5Objectif(objetCV, casseNormale) {
   return objetCV.objectifProfessionnel
-    ? '<p class="objectif-a5">' + _pdfEscaperHtml(objetCV.objectifProfessionnel.toUpperCase()) + '</p>'
+    ? '<p class="objectif-a5">' + _pdfEscaperHtml(casseNormale ? objetCV.objectifProfessionnel : objetCV.objectifProfessionnel.toUpperCase()) + '</p>'
     : '';
 }
 function _pdfA5ZoneIdentitePortrait(objetCV, anneauPhoto, iconesCoordonnees) {
@@ -267,6 +307,20 @@ function _pdfA5BlocIdentitePaysage(objetCV, anneauPhoto, iconesCoordonnees) {
 // L'orientation (Portrait/Paysage) est lue sur compositionA5.formatPage
 // (deja pose par composeurComposerA5Portrait/composeurComposer, jamais
 // redecidee ici).
+// Les formations du Mini CV après les choix faits dans « Plus d'options ». Sans réglage : la liste du composeur, inchangée.
+// Les certifications sont écartées ici : le Mini CV les range déjà dans leur propre rubrique.
+function _pdfA5FormationsReglees(objetCV, formations, opts) {
+  var choix = opts.formationsTout === 'pertinentes' && !!opts.formationsChoisies;
+  var reglees = [opts.missionsParFormation, opts.missionsChoisiesFormation, opts.texteParFormation]
+    .reduce(function (cles, r) { return cles.concat(Object.keys(r || {})); }, []);
+  if ((!choix && !reglees.length) || typeof _pdfPreparerContenuFormations !== 'function') { return formations; }
+  var liste = _pdfPreparerContenuFormations({ formations: formations }, Object.assign({}, objetCV, { certifications: [] }), opts).formations || [];
+  if (!choix) { liste = liste.slice(0, (formations || []).length); }
+  return liste.map(function (f) {
+    return reglees.indexOf(_pdfCleFormation(f)) === -1 ? f : Object.assign({}, f, { __missionsReglees: true });
+  });
+}
+
 function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
   var opts = options || {};
   var composition = compositionA5 || {};
@@ -287,6 +341,13 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
     compositionFormOrdre.formations = _pdfOrdonnerFormationsMien(composition.formations, opts);
     composition = compositionFormOrdre;
   }
+  // Choix des formations, nombre de missions et textes corrigés pour ce CV : même source que le CV A4.
+  if (objetCV) {
+    var compositionChoix = {};
+    Object.keys(composition).forEach(function (cle) { compositionChoix[cle] = composition[cle]; });
+    compositionChoix.formations = _pdfA5FormationsReglees(objetCV, composition.formations, opts);
+    composition = compositionChoix;
+  }
   // TACHE (retour utilisateur : "je veux pouvoir choisir l'ordre
   // d'affichage, par date ou par poste") : meme reglage/logique que l'A4
   // (cvPdfTemplateA4.js) -- "pertinence" (defaut) ne trie pas. Copie de
@@ -305,7 +366,12 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
     compositionA5Triee.experiences = experiencesA5Triees;
     composition = compositionA5Triee;
   }
+  var actionsA5 = _pdfA5Actions(composition, opts);
+  if (actionsA5.length) { composition = Object.assign({}, composition, { actionsA5: actionsA5 }); }
   var orientation = (composition.formatPage === 'A5-paysage') ? 'paysage' : 'portrait';
+  // Les 10 modèles (cvPdfModelesA5.js). « Classique » garde la présentation écrite plus bas.
+  var modeleA5 = (typeof _pdfModeleA5 === 'function') ? _pdfModeleA5(opts.modeleA5) : null;
+  if (modeleA5 && modeleA5.id !== 'classique') { return _pdfA5RenduModele(objetCV, composition, opts, modeleA5, orientation); }
   var largeurPage = orientation === 'paysage' ? '210mm' : '148mm';
   var hauteurPage = orientation === 'paysage' ? '148mm' : '210mm';
   var couleurDebut = opts.couleurDebut || '#2f6690';
@@ -480,25 +546,7 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
     // propre `css` complet, jamais un import de celui de l'A4) : taille
     // relative (em), suit la police reduite de ce format.
     '.icone-ligne { width: 0.85em; height: 0.85em; vertical-align: -0.1em; margin-right: 0.3em; flex-shrink: 0; }' +
-    // TACHE (2 Mini CV A5 par feuille A4) : .page-a5 garde EXACTEMENT les
-    // memes dimensions/CSS qu'un exemplaire seul (jamais retaillee) --
-    // seul son cadre (marge/ombre) est neutralise ici pour les 2 copies
-    // collees dans .feuille-a4-remplie, qui porte desormais la marge/ombre
-    // exterieure a sa place. `* { box-sizing: border-box }` (tout en haut)
-    // garantit que la bordure pointillee posee sur la 2e copie ne fait pas
-    // deborder la feuille d'1px.
-    '.feuille-a4-remplie { display: flex; margin: 24px auto; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.25); position: relative; }' +
-    '.feuille-a4-remplie .page-a5 { margin: 0; box-shadow: none; flex: none; }' +
-    '.feuille-a4-remplie.pile { flex-direction: column; width: 210mm; }' +
-    '.feuille-a4-remplie.rangee { flex-direction: row; width: 297mm; }' +
-    '.feuille-a4-remplie.pile .page-a5:last-child { border-top: 1px dashed #9ca3af; }' +
-    '.feuille-a4-remplie.rangee .page-a5:last-child { border-left: 1px dashed #9ca3af; }' +
-    // Repere de decoupe (ciseaux), pose au milieu de la ligne pointillee --
-    // fond blanc pour "casser" le trait, jamais un simple ::after sur le
-    // trait lui-meme (invisible, superpose au pointille).
-    '.feuille-a4-remplie.pile::after { content: "✂️"; position: absolute; top: 50%; left: 6mm; transform: translateY(-50%); background: #fff; padding: 0 4px; font-size: 11px; line-height: 1; }' +
-    '.feuille-a4-remplie.rangee::after { content: "✂️"; position: absolute; left: 50%; top: 6mm; transform: translateX(-50%); background: #fff; padding: 4px 0; font-size: 11px; line-height: 1; }' +
-    '@media print { .page-a5, .feuille-a4-remplie { margin: 0 auto; box-shadow: none; } .rubrique-a5, .item-a5 { break-inside: avoid; } }';
+    _pdfA5CssFeuille() + (typeof _pdfA5CssChoix === 'function' ? _pdfA5CssChoix(opts, '.page-a5') : '');
 
   var pageHtml;
   if (orientation === 'paysage') {
@@ -536,6 +584,65 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
       '</div></div>';
   }
 
+  return _pdfA5Finaliser(css, pageHtml, orientation, remplirPageA5, nomCompletTitre);
+}
+
+// Règles communes à toutes les présentations (page, deux exemplaires par feuille, impression).
+function _pdfA5CssFeuille() {
+  return '.feuille-a4-remplie { display: flex; margin: 24px auto; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.25); position: relative; }' +
+    '.feuille-a4-remplie .page-a5 { margin: 0; box-shadow: none; flex: none; }' +
+    '.feuille-a4-remplie.pile { flex-direction: column; width: 210mm; }' +
+    // align-items : chacun garde sa hauteur. Sinon le mini CV pas encore ajusté étirait son voisin, qui écrivait alors en tout petit.
+    '.feuille-a4-remplie.rangee { flex-direction: row; width: 297mm; align-items: flex-start; }' +
+    '.feuille-a4-remplie.pile .page-a5:last-child { border-top: 1px dashed #9ca3af; }' +
+    '.feuille-a4-remplie.rangee .page-a5:last-child { border-left: 1px dashed #9ca3af; }' +
+    // Repere de decoupe (ciseaux), pose au milieu de la ligne pointillee --
+    // fond blanc pour "casser" le trait, jamais un simple ::after sur le
+    // trait lui-meme (invisible, superpose au pointille).
+    '.feuille-a4-remplie.pile::after { content: "✂️"; position: absolute; top: 50%; left: 6mm; transform: translateY(-50%); background: #fff; padding: 0 4px; font-size: 11px; line-height: 1; }' +
+    '.feuille-a4-remplie.rangee::after { content: "✂️"; position: absolute; left: 50%; top: 6mm; transform: translateX(-50%); background: #fff; padding: 4px 0; font-size: 11px; line-height: 1; }' +
+    '@media print { .page-a5, .feuille-a4-remplie { margin: 0 auto; box-shadow: none; } .rubrique-a5, .item-a5 { break-inside: avoid; } ' +
+    // Les ciseaux ne sont qu'un repère à l'écran : sur le papier, seule la ligne pointillée à découper reste.
+    '.feuille-a4-remplie::after { display: none; } }';
+}
+
+// Rendu d'un des modèles : mêmes réglages du panneau que le Classique (police, taille, marges, interligne, titres, couleur).
+function _pdfA5RenduModele(objetCV, composition, opts, modele, orientation) {
+  var paysage = orientation === 'paysage';
+  var largeur = paysage ? '210mm' : '148mm';
+  var hauteur = paysage ? '148mm' : '210mm';
+  var police = _PDF_POLICES[opts.police] || _PDF_POLICES.segoe;
+  var choisie = String(opts.couleurDebut || '').toLowerCase();
+  // Chaque modèle garde sa couleur (celle de sa vignette), sauf si la personne en a choisi une elle-même.
+  var voulue = !!(typeof dossier !== 'undefined' && dossier && dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV._couleurChoisie);
+  var couleur = _pdfA5Couleur(modele, voulue ? choisie : '');
+  var rendu = _pdfA5ModeleConstruire(objetCV, composition, {
+    modele: modele, paysage: paysage, opts: opts, couleur: couleur,
+    icones: !!opts.iconesRubriques, iconesCoordonnees: !!opts.iconesCoordonnees, anneauPhoto: !!opts.anneauPhoto, lectureGuidee: !!opts.lectureGuidee,
+    styleParties: {
+      poste: { souligne: !!opts.soulignerPoste, italique: !!opts.italiquePoste },
+      dates: { souligne: !!opts.soulignerDates, italique: !!opts.italiqueDates },
+      entreprise: { souligne: !!opts.soulignerEntreprise, italique: !!opts.italiqueEntreprise }
+    },
+    styleCompetences: opts.styleCompetences || 'pastille', styleTitres: opts.styleTitres || 'souligne', bordures: opts.styleBordures || 'fine',
+    echelle: opts.echelleContenu || 1,
+    interligne: composition.interligneCorps || 1,
+    espacement: composition.espacementExtra || 1,
+    marge: (typeof opts.margePage === 'number' && opts.margePage > 0) ? opts.margePage / 10 : 1,
+    titres: ((typeof opts.tailleTitres === 'number' && opts.tailleTitres > 0) ? opts.tailleTitres / 13 : 1) * (opts.titresAgrandis ? 1.2 : 1)
+  });
+  var css = '* { box-sizing: border-box; }* { print-color-adjust: exact; -webkit-print-color-adjust: exact; }' +
+    '.page-a5 { width: ' + largeur + '; min-height: ' + hauteur + '; margin: 24px auto; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.25); font-family: ' + police + '; color: #1b1b1b; overflow: hidden; }' +
+    rendu.css + _pdfA5CssFeuille();
+  var identite = objetCV.identite || {};
+  return _pdfA5Finaliser(css, rendu.pageHtml, orientation, !!opts.remplirPageA5, [identite.prenom, identite.nom].filter(Boolean).join(' '));
+}
+
+// Page finie : un exemplaire ou deux, toujours imprimés sur une feuille A4 à découper.
+function _pdfA5Finaliser(css, pageHtml, orientation, remplirPageA5, nomCompletTitre) {
+  var largeurPage = orientation === 'paysage' ? '210mm' : '148mm';
+  var hauteurPage = orientation === 'paysage' ? '148mm' : '210mm';
+
   // TACHE (2 Mini CV A5 par feuille A4) : 2 exemplaires STRICTEMENT
   // identiques (memes reglages, meme contenu) cote a cote/empiles -- jamais
   // un 2e CV different, juste une mise en page d'impression econome en
@@ -547,6 +654,13 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
   if (remplirPageA5) {
     var modeRemplissage = orientation === 'paysage' ? 'pile' : 'rangee';
     pageHtml = '<div class="feuille-a4-remplie ' + modeRemplissage + '">' + pageHtml + pageHtml + '</div>';
+    largeurPage = orientation === 'paysage' ? '210mm' : '297mm';
+    hauteurPage = orientation === 'paysage' ? '297mm' : '210mm';
+  } else {
+    // « Un seul » (consigne 1018) : la feuille imprimée est une A4, le Mini CV sur une moitié, l'autre blanche, avec le trait
+    // de coupe. À l'écran, le Mini CV reste affiché seul, en grand.
+    css += '@media print { .page-a5 { margin: 0; } body::after { content: ""; position: absolute; border: 0 dashed #9ca3af; ' +
+      (orientation === 'paysage' ? 'top: 148mm; left: 5mm; width: 200mm; border-top-width: 1px; } }' : 'left: 148mm; top: 5mm; height: 200mm; border-left-width: 1px; } }');
     largeurPage = orientation === 'paysage' ? '210mm' : '297mm';
     hauteurPage = orientation === 'paysage' ? '297mm' : '210mm';
   }

@@ -27,6 +27,8 @@ const poser = (p, etat) => p.evaluate(([attrs, tous]) => { tous.forEach((a) => d
   const erreursPage = [];
   p.on('pageerror', (e) => erreursPage.push(e.message.slice(0, 140)));
   await p.goto('http://app.local/index.html');
+  // Les boutons du haut se rangent seuls (consigne 1017) : on les garde tous sortis pour ce contrôle.
+  await p.evaluate(() => { if (typeof boutonsRepliablesPreparerVisite === 'function') { boutonsRepliablesPreparerVisite(); } });
   await p.waitForTimeout(3500);
   const routes = ROUTES_DEMANDEES.length ? ROUTES_DEMANDEES : await p.evaluate(() => Object.keys(routes));
   const groupes = {};

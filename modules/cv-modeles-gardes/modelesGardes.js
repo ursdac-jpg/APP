@@ -37,6 +37,7 @@ function _mgEsc(t) { return (typeof echapperAttribut === 'function') ? echapperA
 
 // Le nom du modèle affiché (celui de la galerie), d'après la clé « creatif:<id> », « sobre:<variante> » ou « standard ».
 function _mgNomModeleCourant() {
+  if (typeof _mepFormatA5 === 'function' && _mepFormatA5() && typeof _pdfModeleA5 === 'function') { return 'Mini CV ' + _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).nom; }
   var cle = (typeof _mepCleModeleActuel === 'function') ? _mepCleModeleActuel() : null;
   if (!cle) { return 'Modèle'; }
   if (cle === 'standard') { return 'Standard'; }

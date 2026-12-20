@@ -68,6 +68,11 @@ var REGLAGES_MISE_EN_PAGE_CHAMPS = {
   fondColonnesA5:    { type: 'enum', valeurs: ['droite', 'gauche', 'lesDeux', 'milieu', 'aucun'], defaut: 'droite', word: false, section: 'page' },
   enteteInverseeA5:  { type: 'bool', defaut: false, word: false, section: 'page' },
   remplirPageA5:     { type: 'bool', defaut: false, word: false, section: 'page' },
+  modeleA5:          { type: 'enum', valeurs: ['bandeau', 'colonne', 'rectangles', 'epure', 'vague', 'diagonales', 'ovales', 'frise', 'pictos', 'cadre', 'grandtitre', 'cartes', 'initiales', 'marge', 'arche', 'disponible', 'classique'], defaut: 'bandeau', word: true, section: 'page' },
+  a5Recherche:       { type: 'bool', defaut: false, word: true, section: 'page' },
+  a5Habilitations:   { type: 'bool', defaut: false, word: true, section: 'page' },
+  a5Notes:           { type: 'bool', defaut: false, word: true, section: 'page' },
+  a5AutresRubriques: { type: 'bool', defaut: false, word: true, section: 'page' },
   echelleA5:         { type: 'nombre', min: 9, max: 14, pas: 0.5, defaut: 11, word: false, section: 'page' },
 
   /* ----- Les couleurs ----- */

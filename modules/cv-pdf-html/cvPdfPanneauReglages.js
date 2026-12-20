@@ -602,6 +602,14 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '<div id="sectionA5Seulement">' +
 '<h3>Mini CV A5</h3>' +
 '<div class="contenu-accordeon">' +
+'<div class="champ-reglage"><label>Modèle du Mini CV</label><select id="regModeleA5">' +
+// Une seule liste des modèles du Mini CV : celle de cvPdfModelesA5.js.
+_PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.nom + '</option>'; }).join('') +
+'</select></div>' +
+'<div class="champ-reglage case"><input type="checkbox" id="regA5Recherche"><label for="regA5Recherche">Ce que je recherche</label></div>' +
+'<div class="champ-reglage case"><input type="checkbox" id="regA5Habilitations"><label for="regA5Habilitations">Mes habilitations</label></div>' +
+'<div class="champ-reglage case"><input type="checkbox" id="regA5Notes"><label for="regA5Notes">Cadre « notes » pour le recruteur</label></div>' +
+'<div class="champ-reglage case"><input type="checkbox" id="regA5AutresRubriques"><label for="regA5AutresRubriques">Mes autres rubriques</label></div>' +
 '<div class="champ-reglage"><label>Fond des colonnes</label><select id="regFondColonnesA5">' +
 '<option value="droite">Droite</option><option value="gauche">Gauche</option><option value="lesDeux">Les deux</option>' +
 '<option value="milieu">Milieu (Paysage uniquement)</option><option value="aucun">Aucun</option></select></div>' +
@@ -1667,7 +1675,10 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // A5") : seule cle propre a l'A5 (cvPdfTemplateA5.js), absente jusqu'ici
 // de ce dictionnaire -- la mini-barre flottante affichait la cle brute
 // "competencesPersonnelles" comme titre, jamais un vrai libelle.
-'  competencesPersonnelles: "Compétences comportementales"' +
+'  competencesPersonnelles: "Compétences comportementales",' +
+'  atouts: "Mes atouts",' +
+'  pratique: "En pratique",' +
+'  autres: "Et aussi"' +
 '};' +
 'function _pdfLireOptions() {' +
 '  var opts = {' +
@@ -1737,6 +1748,11 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '    fondColonnesA5: document.getElementById("regFondColonnesA5").value,' +
 '    enteteInverseeA5: document.getElementById("regEnteteInverseeA5").checked,' +
 '    remplirPageA5: document.getElementById("regRemplirPageA5").checked,' +
+'    modeleA5: document.getElementById("regModeleA5").value,' +
+'    a5Recherche: document.getElementById("regA5Recherche").checked,' +
+'    a5Habilitations: document.getElementById("regA5Habilitations").checked,' +
+'    a5Notes: document.getElementById("regA5Notes").checked,' +
+'    a5AutresRubriques: document.getElementById("regA5AutresRubriques").checked,' +
 // TACHE (retour utilisateur : "Une lettre de motivation accompagne ce
 // CV ? Si oui, la phrase d'accroche est retirée automatiquement") : meme
 // regle que composeurMoteur.js:77 (Word) -- sansAccroche effectif = case
@@ -2107,6 +2123,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  document.getElementById("conteneurPage").innerHTML = resultat.pageHtml;' +
 '  try { _pdfAjusterNomEditorial(); } catch (errNom) { /* un plus : le nom garde sa taille d\'origine */ }' +
 '  _pdfPoserComposition();' +
+'  try { if (typeof window.parent._pdfA5AjusterALaPage === "function") { window.parent._pdfA5AjusterALaPage(document.getElementById("conteneurPage")); } } catch (e) { /* un plus */ }' +
 '  _pdfPoserFormesDeco();' +
 '  _pdfPoserPoigneesCv();' +
 '  try { if (typeof window.parent._texteHorsPoser === "function") { window.parent._texteHorsPoser(document.querySelector("#conteneurPage .page-a4")); } } catch (e) { /* le texte a deux tons est un plus */ }' +
@@ -2139,12 +2156,13 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 'function _pdfPoserFormesDeco() {' +
 '  try {' +
 '    if (typeof window.parent._formesDecoPoser !== "function") { return; }' +
-'    var pages = document.querySelectorAll("#conteneurPage .page-a4, #conteneurPage .page-a5");' +
+// Les copies de page des formes « vide » et « contour » portent les mêmes classes : elles sont écartées.
+'    var pages = Array.prototype.filter.call(document.querySelectorAll("#conteneurPage .page-a4, #conteneurPage .page-a5"), function (p) { return !p.closest(".formes-deco, .forme-deco-vide, .vide-copie"); });' +
 '    for (var i = 0; i < pages.length; i++) {' +
 '      var a4 = pages[i].className.indexOf("page-a4") !== -1;' +
 '      if (a4 && i > 0) { continue; }' +
 '      window.parent._formesDecoPoser(pages[i], _cvPdfFormesDeco);' +
-'      if (a4) {' +
+'      if (i === 0) {' +
 '        window.parent._formesDecoPoserCadre(pages[i], _cvPdfFormesDeco, _cvPdfEditionFormeDeco, _PDF_RAPPELS_FORME_DECO);' +
 '        window.parent._formesDecoActiver(pages[i], _PDF_RAPPELS_FORME_DECO);' +
 '      }' +
@@ -2161,7 +2179,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  deselectionner: function () { if (_cvPdfEditionFormeDeco !== null) { _pdfFinirEditionFormeDeco(); } }' +
 '};' +
 'function _pdfEditerFormeDeco(i) {' +
-'  var page = document.querySelector("#conteneurPage .page-a4");' +
+'  var page = document.querySelector("#conteneurPage .page-a4, #conteneurPage .page-a5");' +
 '  if (!page || typeof window.parent._formesDecoVersLibre !== "function") { return; }' +
 '  var avantForme = _cvPdfFormesDeco[i];' +
 '  if (avantForme && avantForme.zone !== "libre") { try { window.parent._mepPousserHistorique("formesDeco"); } catch (e) { /* sans effet */ } }' +
@@ -6211,7 +6229,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 '  regBandeauEnTete: false, regFormeEnTete: "rectangle", regDegradeBandeau: "fonce-clair", regBandeauDisponibilite: false, regAnneauPhoto: false,' +
 '  regStyleTitres: "souligne", regLectureGuidee: false, regStyleProfessionnel: "epure", regStylePersonnel: "epure", regStyleFormations: "epure", regSeparateurMissions: "pointvirgule", regStyleBordures: "fine", regIcones: false, regIconesCoordonnees: false, regPolice: "arial", regTexteFondColonnes: "blanc", regBandeauCompetencesCles: false,' +
 '  regStyleCompetences: "pastille", regCouleurFondCompetences: "#e9e9e9", regCouleurTextePuces: "#1b1b1b",' +
-'  regCoinsArrondis: false, regFondColonnesA5: "droite", regEnteteInverseeA5: false, regRemplirPageA5: false, regSansAccroche: false, regPositionLibreEntete: true, regLargeurAccrocheLibre: "30", regLargeurMetierLibre: "32", regFondColonnePleineHauteur: false,' +
+'  regCoinsArrondis: false, regFondColonnesA5: "droite", regEnteteInverseeA5: false, regRemplirPageA5: false, regModeleA5: "bandeau", regA5Recherche: false, regA5Habilitations: false, regA5Notes: false, regA5AutresRubriques: false, regSansAccroche: false, regPositionLibreEntete: true, regLargeurAccrocheLibre: "30", regLargeurMetierLibre: "32", regFondColonnePleineHauteur: false,' +
 '  regLettreJointe: false, regRegroupementActif: false, regOrdreExperiences: "pertinence", regFormatExperiences: "standard", regDispositionEntete: "3colonnes",' +
 '  regSoulignerPoste: false, regItaliquePoste: false, regSoulignerDates: false, regItaliqueDates: false, regSoulignerEntreprise: false, regItaliqueEntreprise: false,' +
 '  regSobreActif: false,' +
@@ -6396,7 +6414,7 @@ _PDF_GALERIE_CREATIF_IDS.map(function (id) {
 // leur valeur juste avant le tirage, la restaure juste apres (avant le
 // rafraichissement) : desormais strictement manuels, jamais touches par
 // le de, quel que soit ce que le tirage a pu leur assigner au passage.
-'var _PDF_CHAMPS_HORS_MAQUETTE_JAMAIS_ALEATOIRES = ["regAnneauPhoto", "regBandeauCompetencesCles", "regCoinsArrondis", "regDegradeBandeau", "regDispositionEntete", "regEnteteInverseeA5", "regFondColonnePleineHauteur", "regFondColonnesA5", "regFondColonnesEffet", "regFormatExperiences", "regFormeColonnes", "regFormeEnTete", "regItaliqueDates", "regItaliqueEntreprise", "regItaliquePoste", "regSoulignerDates", "regSoulignerEntreprise", "regSoulignerPoste", "regLargeurAccrocheLibre", "regLargeurMetierLibre", "regLargeurColonneGauche", "regLectureGuidee", "regStyleBordures", "regStylePersonnel", "regStyleProfessionnel", "regStyleTitres", "regTexteFondColonnes"];' +
+'var _PDF_CHAMPS_HORS_MAQUETTE_JAMAIS_ALEATOIRES = ["regModeleA5", "regA5Recherche", "regA5Habilitations", "regA5Notes", "regA5AutresRubriques", "regAnneauPhoto", "regBandeauCompetencesCles", "regCoinsArrondis", "regDegradeBandeau", "regDispositionEntete", "regEnteteInverseeA5", "regFondColonnePleineHauteur", "regFondColonnesA5", "regFondColonnesEffet", "regFormatExperiences", "regFormeColonnes", "regFormeEnTete", "regItaliqueDates", "regItaliqueEntreprise", "regItaliquePoste", "regSoulignerDates", "regSoulignerEntreprise", "regSoulignerPoste", "regLargeurAccrocheLibre", "regLargeurMetierLibre", "regLargeurColonneGauche", "regLectureGuidee", "regStyleBordures", "regStylePersonnel", "regStyleProfessionnel", "regStyleTitres", "regTexteFondColonnes"];' +
 'function _pdfFigerChampsHorsMaquette() {' +
 '  var etat = {};' +
 '  _PDF_CHAMPS_HORS_MAQUETTE_JAMAIS_ALEATOIRES.forEach(function (id) {' +

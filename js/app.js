@@ -4170,11 +4170,6 @@ function naviguerVers(route, sansHistorique) {
   }
   window.scrollTo(0, 0);
   routes[route]();
-  declencherPulseAide();
-  // TACHE (implémentation Regard extérieur, étape 1/5) : même patron que
-  // declencherPulseAide() ci-dessus -- app.js reste orchestrateur pur, il
-  // ne sait pas où ni pourquoi cette fonction agit (voir
-  // modules/regard-exterieur/ARCHITECTURE_TECHNIQUE.md).
   if (typeof regardExterieurApresNavigation === 'function') { regardExterieurApresNavigation(route); }
   // TACHE (retour utilisateur, 2026-08-25) : carnetApresNavigation() doit
   // s'executer AVANT reperesApresNavigation() -- #btnCarnet (toujours
@@ -4197,21 +4192,8 @@ function naviguerVers(route, sansHistorique) {
   // _comparerPositionnerIconePanier(), modules/comparer-pistes/index.js),
   // qui doit donc deja etre a sa place reelle pour cette page.
   if (typeof comparerApresNavigation === 'function') { comparerApresNavigation(route); }
-  // La roue dentée (préférences d'affichage) : rappel BREF (3s) sur les pages autres que l'accueil. Sur l'accueil elle ne clignote
-  // plus (consigne 738, Denis, 07/12/2026) ; un rappel commencé ailleurs s'arrête en y revenant.
-  if (route === 'cv') {
-    _pulsePersistantLiberer('btnPreferencesAffichage');
-    // TACHE (retour utilisateur : "a chaque changement de page, si elle n'a
-    // pas encore sauvegarde, la disquette doit pulser en vert") : le pulse
-    // de decouverte (1re fois seulement, voir sa declaration plus haut)
-    // est prioritaire -- s'il se declenche reellement, l'appel general
-    // ci-dessous (qui l'aurait sinon aussitot annule, rien n'etant encore
-    // exploitable a ce stade) est saute pour cette navigation.
-    if (!declencherPulseDecouverteDisquette()) { declencherPulseDisquetteNavigation(); }
-  } else {
-    declencherPulseBreveePreferencesAffichage();
-    declencherPulseDisquetteNavigation();
-  }
+  // Boutons du haut (consigne 1017, 20/12/2026) : plus aucun rappel à chaque page. La disquette ne se signale que lorsqu'il y a du neuf à sauvegarder.
+  signalerPremierTravail();
 }
 
 // TACHE (retour utilisateur : "quand une personne arrive sur une page et ne
@@ -4231,7 +4213,7 @@ function naviguerVers(route, sansHistorique) {
 // appelle _pulsePersistantViderTout() (voir brancherInfoCarteAccueil,
 // data/metiers.js).
 // ============================================================
-var _PULSE_PERSISTANT_CLASSES = ['aide-pulse-attention', 'aide-pulse-accent', 'aide-pulse-disquette', 'aide-pulse-disquette-verte'];
+var _PULSE_PERSISTANT_CLASSES = ['aide-pulse-attention', 'aide-pulse-disquette', 'aide-pulse-disquette-verte'];
 var _PULSE_PERSISTANT_BOUTONS = ['btnAide', 'btnPreferencesAffichage', 'btnSessionTransfert'];
 var _pulsePersistantActuel = null;   // { btnId, priorite } ou null
 var _pulsePersistantMinuteur = null;
@@ -4279,17 +4261,11 @@ function _pulsePersistantDemander(btnId, classe, dureeMs, priorite) {
   return true;
 }
 
-// L'ampoule pulse ~30s à chaque navigation (rappel « perdu ? regarde ici »), SAUF sur la page d'accueil :
-// consigne 738 (Denis, 07/12/2026), les panneaux de l'accueil guident assez, elle n'y clignote plus du tout.
-// Un clignotement commencé sur une autre page s'arrête aussi en y revenant.
+// L'ampoule pulse 10 s après un long moment sans action (consigne 1017, modules/boutons-repliables), jamais sur la page d'accueil
+// (consigne 738, Denis, 07/12/2026 : les panneaux de l'accueil guident assez).
 function declencherPulseAide() {
   if (pageActuelle === 'cv') { _pulsePersistantLiberer('btnAide'); return; }
-  _pulsePersistantDemander('btnAide', 'aide-pulse-attention', 30000, 1);
-}
-
-// Rappel BREF (3s) de la roue dentée sur les pages autres que l'accueil. Priorité la plus basse : cède à l'ampoule et à la disquette.
-function declencherPulseBreveePreferencesAffichage() {
-  _pulsePersistantDemander('btnPreferencesAffichage', 'aide-pulse-accent', 3000, 0);
+  _pulsePersistantDemander('btnAide', 'aide-pulse-attention', 10000, 1);
 }
 
 // Rappel apres CHAQUE retour reussi de l'assistant (consigne 49, 29/10/2026 ; avant : seulement apres le 2e passage, et seulement dans
@@ -4297,48 +4273,28 @@ function declencherPulseBreveePreferencesAffichage() {
 // Rien si la session est deja sauvegardee ou s'il n'y a rien a sauvegarder. Priorite haute (2).
 function declencherPulseSessionApresImportIA() {
   if (!peutExporterSession() || sessionDejaSauvegardee()) { return; }
-  var pose = _pulsePersistantDemander('btnSessionTransfert', 'aide-pulse-disquette-verte', 20000, 2);
+  var pose = _pulsePersistantDemander('btnSessionTransfert', 'aide-pulse-disquette-verte', 10000, 2);
   var messageEl = document.getElementById('messagePulseDisquette');
   if (pose && messageEl) {
     messageEl.textContent = '\uD83D\uDCBE ' + MESSAGE_RAPPEL_SAUVEGARDE;
     messageEl.style.display = '';
   }
 }
-// TACHE (retour utilisateur : "a chaque page changee, si pas encore
-// sauvegarde, la disquette doit pulser") -- a CHAQUE navigation, tant que
-// peutExporterSession() est vrai ET session jamais exportee. Priorite
-// haute (2) : "il reste quelque chose a faire" passe devant l'aide.
-// forcerDecouverte : ignore ces conditions (1re arrivee sur l'accueil,
-// rien a exporter mais le bouton merite d'etre remarque une fois).
-function declencherPulseDisquetteNavigation(forcerDecouverte) {
+// La disquette pulse 10 s quand il y a du travail non sauvegardé : bloc de rappel en fin de parcours, et premier travail à garder de la visite.
+function declencherPulseDisquetteNavigation() {
   if (!document.getElementById('btnSessionTransfert')) { return; }
-  if (!forcerDecouverte && (sessionDejaSauvegardee() || !peutExporterSession())) {
+  if (sessionDejaSauvegardee() || !peutExporterSession()) {
     _pulsePersistantLiberer('btnSessionTransfert');
     return;
   }
-  _pulsePersistantDemander('btnSessionTransfert', 'aide-pulse-disquette-verte', 15000, 2);
+  _pulsePersistantDemander('btnSessionTransfert', 'aide-pulse-disquette-verte', 10000, 2);
 }
-// TACHE (retour utilisateur : "je veux que la disquette pulse en vert la
-// toute PREMIERE fois qu'on arrive sur l'accueil, meme sans rien a
-// exporter -- pour que les gens decouvrent que cette fonction existe et
-// s'en souviennent par la suite") : declenche UNE SEULE FOIS (flag
-// persiste, meme famille que CLE_SESSION/CLE_DEPARTEMENT_RESSOURCES plus
-// bas dans ce fichier) -- jamais a chaque retour sur l'accueil, sinon
-// deviendrait aussi agacant que ce que ce mecanisme cherche justement a
-// eviter. "Le bouton est actif" (dixit le retour) fait reference au
-// bouton disquette lui-meme (toujours cliquable, ouvre le panneau) --
-// jamais a Exporter specifiquement, qui reste conditionne comme avant.
-// Retourne true si le pulse de decouverte s'est reellement declenche
-// (permet a l'appelant, naviguerVers(), de sauter l'appel general sinon
-// aussitot en conflit -- voir son commentaire).
-var CLE_DISQUETTE_DECOUVERTE_VUE = 'aps_disquette_decouverte_vue';
-function declencherPulseDecouverteDisquette() {
-  var dejaVue;
-  try { dejaVue = localStorage.getItem(CLE_DISQUETTE_DECOUVERTE_VUE) === '1'; } catch (e) { dejaVue = false; }
-  if (dejaVue) { return false; }
-  try { localStorage.setItem(CLE_DISQUETTE_DECOUVERTE_VUE, '1'); } catch (e) { /* pas grave */ }
-  declencherPulseDisquetteNavigation(true);
-  return true;
+// Une seule fois par visite, au premier changement de page qui suit le premier travail à garder.
+var _premierTravailSignale = false;
+function signalerPremierTravail() {
+  if (_premierTravailSignale || !peutExporterSession()) { return; }
+  _premierTravailSignale = true;
+  declencherPulseDisquetteNavigation();
 }
 // TACHE (retour utilisateur : "au tout premier arrivage sur l'accueil, je
 // ne peux pas avoir l'option d'exporter puisqu'il n'y a pas d'information
@@ -20314,6 +20270,10 @@ function _mepVarianteSobreActuelle() {
 // jamais une exception si le modele actuel n'est pas encore dans la
 // galerie -- retombe sur la 1re position).
 function _mepLibelleDe() {
+  if (_mepFormatA5()) {   // Mini CV : le dé tire parmi les modèles A5
+    var a5 = _mepModelesA5Simples().map(function (m) { return m.id; });
+    return { titre: 'Un autre modèle (' + (a5.indexOf(_pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id) + 1 || 1) + ' sur ' + a5.length + ')', sous: 'Passe à un autre modèle du Mini CV.' };
+  }
   var allure = _mepAllureActuelle();
   // TACHE (Denis, 2026-09-25, "la maquette est la source de verite") : en PDF, le de
   // porte le libelle de la maquette (« Style rapide (aléatoire) »). Word garde
@@ -20376,7 +20336,7 @@ function _mepMiniMontrer(el, d) {
   racine.innerHTML = '<style>:host{all:initial;display:block;position:relative;overflow:hidden;}.mini-ech{position:absolute;top:0;left:0;width:794px;transform-origin:0 0;transform:scale(' + (largeur / 794) + ');}.mini-ech *{pointer-events:none;}' + d.css + '</style>' +
     '<div class="mini-ech">' + d.html + '</div>';
   // Formes decoratives choisies par la personne : posees sur la miniature comme sur le CV (cvPdfFormesDeco.js, une seule regle).
-  try { if (typeof _formesDecoPoser === 'function') { _formesDecoPoser(racine.querySelector('.page-a4'), _mepFormesDeco()); } } catch (e) { /* un plus : jamais bloquer la galerie */ }
+  try { if (typeof _formesDecoPoser === 'function') { _formesDecoPoser(racine.querySelector('.page-a4, .page-a5'), _mepFormesDeco()); } } catch (e) { /* un plus : jamais bloquer la galerie */ }
   return true;
 }
 function _mepMiniaturesReelles() {
@@ -20390,6 +20350,12 @@ function _mepMiniaturesReelles() {
 var _mepMiniObservateur = null;
 function _mepMiniDessiner(el, sigFormes) {
   var cle = el.getAttribute('data-mini-reel');
+  if (cle.indexOf('a5:') === 0) {
+    var parties = cle.split(':');
+    var reglages = dossier.reglagesMiseEnPageCV || {};
+    if (_pdfA5MiniMontrer(el, parties[1], parties[2], reglages._couleurChoisie ? reglages.accent : null)) { el.__miniSig = cle + '|' + sigFormes; el.__miniLarg = el.clientWidth; }
+    return;
+  }
   var poser = function (d) {
     if (!document.body.contains(el)) { return; }
     if (_mepMiniMontrer(el, d)) { el.__miniSig = cle + '|' + sigFormes; el.__miniLarg = el.clientWidth; }
@@ -20430,6 +20396,8 @@ var _mepTiroirForme = null;   // { bandeau, colonne, formes } : les panneaux ouv
 var _mepTirageDecorDeja = false;   // les formes decoratives viennent d'etre tirees par le style rapide du Standard
 var _mepTirageFormesEnAttente = false;   // vrai apres un clic sur le tirage au hasard : au prochain rendu, le tirage choisit bandeau, colonne (avec leur sens) et formes, puis ouvre les panneaux concernes
 var _mepModeleVu = null, _mepModeleVuDossier = null;   // dernier modele vu : un changement de modele sans « Garder mes formes » efface les formes decoratives
+// Feuille sur laquelle les formes ont été posées (A4, A5 debout, A5 paysage) et demande de nouvelle place par le dé du Mini CV (20/12/2026).
+var _mepFormesFeuilleVue = null, _mepFormesARedessiner = false;
 // Interrupteur « Garder mes formes quand je change de modele » (Denis, 2026-10-20) : reglage `garderFormes` du CV ; sans lui, un autre modele repart sans forme ; avec lui, les formes suivent ET le style au hasard n'y touche jamais.
 function _mepGarderFormes() { try { return !!(dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV.garderFormes === true); } catch (e) { return false; } }
 var _mepOngletsTouche = false;   // vrai des que la personne a clique un onglet : la pulsation d'invitation s'arrete (Denis, 2026-10-20)
@@ -20911,7 +20879,7 @@ function _mepFormesSurPhotoOuNom() {
   try {
     var d = document.querySelector('#zonePdfInlineCV iframe').contentDocument;
     var formes = Array.prototype.slice.call(d.querySelectorAll('#conteneurPage .formes-deco .forme-deco')).map(function (f) { return f.getBoundingClientRect(); });
-    var interdits = Array.prototype.slice.call(d.querySelectorAll('#conteneurPage .photo-mq, #conteneurPage .nom')).map(function (x) { return x.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+    var interdits = Array.prototype.slice.call(d.querySelectorAll('#conteneurPage .photo-mq, #conteneurPage .nom, #conteneurPage .photo-conteneur-a5, #conteneurPage .initiales-a5, #conteneurPage .nom-a5')).map(function (x) { return x.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
     return formes.some(function (a) { return interdits.some(function (z) { return a.left < z.right && a.right > z.left && a.top < z.bottom && a.bottom > z.top; }); });
   } catch (e) { return false; }
 }
@@ -20920,6 +20888,16 @@ function _mepRebatir() {
   if (_mepRafraichirSimpleLeger()) { setTimeout(function () { _mepMajOngletsApercu(); }, 40); return; }
   if (_mepRerendre) { _mepRerendre(); }
 }
+function _mepRendreVidesVisibles() {
+  try {
+    var page = document.querySelector('#zonePdfInlineCV iframe').contentDocument.querySelector('#conteneurPage .page-a4, #conteneurPage .page-a5');
+    var liste = page && _formesDecoVidesSurBlanc(page, _mepFormesDeco());
+    if (liste) { _mepAppelerIframePdf('_pdfDefinirFormesDeco', liste); _mepRafraichirPanneauxFormes(); }
+  } catch (e) { /* un plus : la forme garde son rendu */ }
+}
+function _mepPageA5Affichee() {
+  try { return !!document.querySelector('#zonePdfInlineCV iframe').contentDocument.querySelector('#conteneurPage .page-a5'); } catch (e) { return false; }
+}
 function _mepMajOngletsApercu(essai) {
   var barreHote = document.getElementById('mepOngletsApercu');
   Array.prototype.forEach.call(document.querySelectorAll('#mepPanneauxForme'), function (x) { x.remove(); });
@@ -20927,16 +20905,29 @@ function _mepMajOngletsApercu(essai) {
   if (!_mepRedimBranche) { _mepRedimBranche = true; window.addEventListener('resize', function () { _mepMajOngletsApercu(); }); }
   barreHote.innerHTML = '';
   if (!_cvEcranUniqueMiseEnPage()) { return; }
-  var cle = _mepCleModeleActuel(), e = _mepEtatFormesActuel();
+  // Mini CV (A5) : ni bandeau, ni colonne, ni en-tête à choisir ; seules les formes décoratives sont proposées (demande de Denis, 20/12/2026).
+  var a5 = _mepFormatA5();
+  if (a5) { _mepMajBoutonDegradeSimple(); }
+  var cle = a5 ? 'a5:' + _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id : _mepCleModeleActuel();
+  var e = a5 ? (_mepPageA5Affichee() ? {} : null) : _mepEtatFormesActuel();
   if (!cle || !e) {
     if ((essai || 0) < 12) { setTimeout(function () { _mepMajOngletsApercu((essai || 0) + 1); }, 350); }
     return;
   }
   _mepMajBoutonDegradeSimple();   // le modèle affiché a pu changer : le raccourci « Dégradé » suit
   // Autre modele que le precedent : sans « Garder mes formes », ses formes decoratives sont retirees (aucune ne suit toute seule) ; la reconstruction qui suit redessine tout.
-  if (_mepModeleVuDossier !== dossier) { _mepModeleVuDossier = dossier; _mepModeleVu = null; }
+  if (_mepModeleVuDossier !== dossier) { _mepModeleVuDossier = dossier; _mepModeleVu = null; _mepFormesFeuilleVue = null; _mepFormesARedessiner = false; }
+  // Autre feuille (A4 / A5, portrait / paysage) : les figures sont replacées sur la nouvelle page, sinon elles tomberaient sur le texte. Le dé du Mini CV en tire aussi d'autres.
+  var feuille = a5 ? String((dossier.reglagesMiseEnPageCV || {}).format) : 'a4';
+  var autreFeuille = !!_mepFormesFeuilleVue && _mepFormesFeuilleVue !== feuille;
+  if ((autreFeuille && _formesDecoMode(_mepFormesDeco()) === 'figures') || (a5 && _mepFormesARedessiner)) {
+    _mepFormesARedessiner = false;
+    if (typeof window._mepRedessinerFormesTirage === 'function' && window._mepRedessinerFormesTirage()) { _mepRafraichirPanneauxFormes(); }
+  }
+  _mepFormesFeuilleVue = feuille;
+  if (autreFeuille) { _mepModeleVu = cle; }
   // Une composition ne suit pas d'un modele a l'autre (comme le bandeau et la colonne) ni ne reste sur un CV qui ne la permet plus : elle est retiree, puis le CV est reconstruit. Garde-fou : trois essais au plus.
-  if (_mepComposition() && ((_mepModeleVu && _mepModeleVu !== cle) || !_mepCompositionDispo(cle, e) || !_mepCompositionValide(_mepComposition(), e)) && _mepCompoRetraits < 3) {
+  if (!a5 && _mepComposition() && ((_mepModeleVu && _mepModeleVu !== cle) || !_mepCompositionDispo(cle, e) || !_mepCompositionValide(_mepComposition(), e)) && _mepCompoRetraits < 3) {
     _mepCompoRetraits++;
     _mepAppelerIframePdf('_pdfDefinirComposition', '');
     setTimeout(_mepRebatir, 30);
@@ -20944,7 +20935,7 @@ function _mepMajOngletsApercu(essai) {
   }
   if (!_mepComposition()) { _mepCompoRetraits = 0; }
   // Un croisement ne suit pas d'un modele a l'autre et ne reste pas sur un CV qui ne s'y prete plus : retire, puis le CV est reconstruit (trois essais au plus).
-  if (_croisementActif(_mepCroisement()) && ((_mepModeleVu && _mepModeleVu !== cle) || !_mepCroisementDispo(cle, e)) && _mepCroiRetraits < 3) {
+  if (!a5 && _croisementActif(_mepCroisement()) && ((_mepModeleVu && _mepModeleVu !== cle) || !_mepCroisementDispo(cle, e)) && _mepCroiRetraits < 3) {
     _mepCroiRetraits++;
     _mepAppelerIframePdf('_pdfDefinirCroisement', {});
     setTimeout(_mepRebatir, 30);
@@ -20952,7 +20943,7 @@ function _mepMajOngletsApercu(essai) {
   }
   if (!_croisementActif(_mepCroisement())) { _mepCroiRetraits = 0; }
   // Un decor ne suit pas d'un modele a l'autre (trois essais au plus).
-  if (_decorActif(_mepDecor()) && _mepModeleVu && _mepModeleVu !== cle && _mepDecorRetraits < 3) {
+  if (!a5 && _decorActif(_mepDecor()) && _mepModeleVu && _mepModeleVu !== cle && _mepDecorRetraits < 3) {
     _mepDecorRetraits++;
     _mepAppelerIframePdf('_pdfDefinirDecor', {});
     setTimeout(_mepRebatir, 30);
@@ -20966,7 +20957,10 @@ function _mepMajOngletsApercu(essai) {
     setTimeout(_mepRebatir, 30);
     return;
   }
+  var modeleChange = !!_mepModeleVu && _mepModeleVu !== cle;
   _mepModeleVu = cle;
+  // Une découpe « vide » que le nouveau modèle (ou la mise en page tirée au hasard) fait tomber sur du blanc ne se verrait plus : elle devient un contour (consigne 1016).
+  if (modeleChange || _mepVerifFormesTirage.jusqua > Date.now()) { _mepRendreVidesVisibles(); }
   // Garde-fou après un tirage au hasard : les formes sont mesurées sur la page d'AVANT le nouveau rendu ; si le bandeau, la colonne ou l'ambiance tirés ensuite ont déplacé la photo ou le nom,
   // une forme peut les recouvrir. Pendant quelques secondes seulement (jamais sur les formes que la personne place elle-même), on les retire alors au hasard sur la mise en page FINALE. Trois essais au plus.
   if (_mepVerifFormesTirage.jusqua > Date.now() && _mepVerifFormesTirage.essais > 0 && _mepFormesSurPhotoOuNom() && typeof window._mepRedessinerFormesTirage === 'function' && window._mepRedessinerFormesTirage()) {
@@ -20974,11 +20968,12 @@ function _mepMajOngletsApercu(essai) {
     setTimeout(_mepRebatir, 30);
     return;
   }
-  var kinds = _mepKindsDuModele(cle, e).concat(['formes']);
+  var kinds = a5 ? ['formes'] : _mepKindsDuModele(cle, e).concat(['formes']);
+  if (a5) { _mepTirageFormesEnAttente = false; }
   // Composition (cvPdfCompositions.js) : proposee seulement quand le modele et le CV affiche la permettent ; elle REMPLACE le bandeau, donc les onglets Bandeau et Colonne disparaissent tant qu'elle est choisie.
   // Consigne 141 (Denis, 2026-11-07) : ces deux onglets ne disparaissent plus, ils restent visibles mais grisés, avec un retour évident (sinon la personne se croit coincée).
   var grises = [];
-  if (_mepCompositionDispo(cle, e)) {
+  if (!a5 && _mepCompositionDispo(cle, e)) {
     if (_mepComposition()) {
       grises = kinds.filter(function (k) { return k === 'bandeau' || k === 'colonne'; });
       kinds = kinds.filter(function (k) { return k !== 'bandeau' && k !== 'colonne'; });
@@ -21332,6 +21327,7 @@ function _mepRafraichirSimpleLeger() {
     if (autre) { autre.classList.toggle('on', !uneEgale); autre.style.setProperty('--c', accent); var ci = autre.querySelector('input[type=color]'); if (ci) { ci.value = accent; } }
     var pastille = document.querySelector('#msCouleur .ms-couleur-pastille'); if (pastille) { pastille.style.background = accent; }
     var modeExp = 'A'; try { modeExp = _mepEtatExperiences().mode || 'A'; } catch (e1) { modeExp = 'A'; }
+    if (_mepFormatA5() && modeExp === 'B') { modeExp = 'A'; }
     Array.prototype.forEach.call(document.querySelectorAll('[data-ms-mode]'), function (b) { var on = b.getAttribute('data-ms-mode') === modeExp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var bilan = document.getElementById('msBilan'); if (bilan && !_mepDernierMessageMEP) { bilan.parentNode.removeChild(bilan); }
     _mepRafraichirPanneauxFormes();
@@ -21872,12 +21868,6 @@ function _mepSyncColonnesDepuisMoteur() {
 // le « sac » du tour en cours, et le clic sur le bouton cache de l'iframe qui active l'allure ET le modele (_pdfChoisirModeleCreatif / _pdfChoisirVarianteSobre :
 // l'allure precedente est desactivee d'abord). Ne choisit QUE le modele : il arrive avec ses couleurs d'origine. Renvoie la cle tiree ('creatif:id' / 'sobre:id') ou null.
 var _mepSacTirageTous = [];
-function _mepCleModeleActuel() {
-  var allure = _mepAllureActuelle();
-  if (allure === 'creatif') { var c = _mepModeleCreatifActuel(); return c ? 'creatif:' + c : null; }
-  if (allure === 'sobre') { var s = _mepVarianteSobreActuelle(); return s ? 'sobre:' + s : null; }
-  return null;
-}
 function _mepTirerCleModeleTous() {
   if (typeof _tirageModeleTous !== 'function') { return null; }
   var candidats = _tirageCandidats(_MEP_GALERIE_CREATIF, _MEP_GALERIE_SOBRE, _mepModeleVisible);
@@ -22230,7 +22220,7 @@ function _htmlSecAllureMiseEnPage() {
   // Le bouton « Degrade » dit ce que le CV MONTRE (colonne ou bandeau en degrade dans l'apercu) ; a defaut d'apercu, le reglage enregistre. Avant, il se fiait au seul reglage enregistre : sur un modele sans degrade
   // (Colonne foncee, Bandeau...), il paraissait enfonce alors que rien n'etait en degrade, et le premier clic semblait ne rien faire (defaut trouve pendant le chantier « autres couleurs », 2026-10-11).
   var _stDeg = _mepStructureCouleurs();
-  var degradeActif = _stDeg ? _mepDegradeMontre(_stDeg) : (c.degradeColonnes !== 'uni');
+  var degradeActif = _mepFormatA5() ? !!_mepEtatChoixMq().degradeA5 : (_stDeg ? _mepDegradeMontre(_stDeg) : (c.degradeColonnes !== 'uni'));
   // TACHE (Denis, 2026-09-25, cadre commun, « meme aspect que la maquette ») :
   // markup IDENTIQUE a la carte plate « Allure generale + Couleurs » de la
   // maquette (classes .style-grille / .titre-mini / .seg / .swatches / .sw /
@@ -22300,6 +22290,28 @@ function _htmlSecAllureMiseEnPage() {
 // pattern que _mepEtatExperiences juste en dessous.
 // Dernier message du bouton « Mise en page » (affiche sous ce bouton, dans la carte Allure) ; efface par « Annuler » et « Revenir au modele de depart ».
 var _mepDernierMessageMEP = '';
+// ---- « Mise en page » sur le Mini CV (A5), 20/12/2026 : le texte rétrécit déjà tout seul quand il déborde ; le bouton le fait grandir pour remplir la demi-feuille ----
+// Recalcule le texte du Mini CV affiché (sans effet hors A5) et rend les tailles en pixels.
+function _mepAjusterApercuA5() {
+  try {
+    if (!_mepFormatA5() || typeof _pdfA5AjusterALaPage !== 'function') { return null; }
+    var doc = document.querySelector('#zonePdfInlineCV iframe').contentDocument;
+    return _pdfA5AjusterALaPage(doc.getElementById('conteneurPage'));
+  } catch (e) { return null; }
+}
+function _mepMiseEnPageA5() {
+  _mepPousserHistorique('miseEnPage');
+  dossier.reglagesMiseEnPageCV.ajusteA5 = true;
+  var bilan = _mepAjusterApercuA5();
+  var pt = function (px) { return String(Math.round(px * 0.75 * 10) / 10).replace('.', ',') + ' pt'; };
+  _mepSuggestions = []; _mepSuggestionsOuvert = false; _mepSuggestionAppliquee = -1; _mepSuggAppliquees = [];
+  if (!bilan) { _mepDernierMessageMEP = ''; }
+  else if (bilan.deborde) { _mepDernierMessageMEP = 'Le texte ne tient pas sur la feuille.\nEnlevez une ligne, par exemple une expérience ou une formation.'; }
+  else if (bilan.finale > bilan.base + 0.2) { _mepDernierMessageMEP = 'Texte et titres agrandis : ' + pt(bilan.base) + ' → ' + pt(bilan.finale) + '\nLa feuille est mieux remplie.\nAucune information n’a été retirée ni ajoutée.'; }
+  else if (bilan.finale < bilan.base - 0.2) { _mepDernierMessageMEP = 'Texte un peu réduit pour tenir sur la feuille : ' + pt(bilan.base) + ' → ' + pt(bilan.finale) + '\nAucune information n’a été retirée ni ajoutée.'; }
+  else if (bilan.repartie) { _mepDernierMessageMEP = 'Les rubriques sont réparties sur toute la feuille.\nAucune information n’a été retirée ni ajoutée.'; }
+  else { _mepDernierMessageMEP = 'La feuille est déjà bien remplie : rien à changer.'; }
+}
 // Pulsation du bouton « Mise en page » (decision de Denis, 2026-10-07) : apres un changement de modele ou un tirage au sort, si la mise en page peut encore etre amelioree
 // (page qui deborde ou trop vide), le bouton pulse 10 secondes dans la couleur du theme, pour montrer qu'il faut l'actionner. S'arrete tout seul, ou au clic.
 var _mepPulseJusqua = 0, _mepPulseMinuteur = null;
@@ -22950,11 +22962,32 @@ function _mepEtatSupplementaires() {
 // quand un format A5 est choisi (plus dans « Reglages supplementaires »).
 function _htmlReglagesA5MiseEnPage(c) {
   // Meme habillage que les autres cartes de la maquette (segments _mepSegMq), memes attributs de cablage qu'avant.
-  return '<div class="grille-el reglages-a5">' +
-    '<div class="champ" style="grid-column:1/-1"><label>Fond des colonnes (A5)</label>' +
-    _mepSegMq('mep-fondcolonnesa5', [['droite', 'Droite'], ['gauche', 'Gauche'], ['lesDeux', 'Les deux'], ['milieu', 'Milieu'], ['aucun', 'Aucun']], c.fondColonnesA5 || 'droite') + '</div>' +
-    '<div class="champ"><label>En-tête inversée (Portrait)</label>' +
-    _mepSegMq('mep-enteteinva5', [['1', 'Inversée'], ['0', 'Normale']], c.enteteInverseeA5 ? '1' : '0') + '</div>' +
+  var modele = _pdfModeleA5(c.modeleA5).id;
+  var sens = (c.format === 'a5-paysage') ? 'paysage' : 'portrait';
+  var vignettes = _PDF_MODELES_A5.map(function (m) {
+    return '<button type="button" class="vign' + (modele === m.id ? ' on' : '') + '" data-mep-modelea5="' + m.id + '" aria-pressed="' + (modele === m.id) + '">' +
+      '<div class="mini mini-a5 ' + sens + '" data-mini-reel="a5:' + sens + ':' + m.id + '" aria-hidden="true"></div><span class="vign-nom">' + m.nom + '</span></button>';
+  }).join('');
+  var ajout = function (attr, cle, libelle) {
+    return '<div class="champ"><label>' + libelle + '</label>' + _mepSegMq(attr, [['1', 'Oui'], ['0', 'Non']], c[cle] ? '1' : '0') + '</div>';
+  };
+  var propreAuModele = '';
+  if (modele === 'classique') {
+    propreAuModele = '<div class="champ" style="grid-column:1/-1"><label>Fond des colonnes (A5)</label>' +
+      _mepSegMq('mep-fondcolonnesa5', [['droite', 'Droite'], ['gauche', 'Gauche'], ['lesDeux', 'Les deux'], ['milieu', 'Milieu'], ['aucun', 'Aucun']], c.fondColonnesA5 || 'droite') + '</div>' +
+      '<div class="champ"><label>En-tête inversée (Portrait)</label>' +
+      _mepSegMq('mep-enteteinva5', [['1', 'Inversée'], ['0', 'Normale']], c.enteteInverseeA5 ? '1' : '0') + '</div>';
+  } else {
+    if (modele === 'bandeau') {
+      var bord = (c.bordBandeau && c.bordBandeau !== 'droit') ? c.bordBandeau : 'droit';
+      propreAuModele = '<div class="champ" style="grid-column:1/-1"><label>Bord du bandeau</label>' +
+        _mepSegMq('mep-borda5', [['droit', 'Droit'], ['vallonne', 'Vague'], ['diagonale', 'Diagonale'], ['pointe', 'Pointe'], ['demiovale', 'Arrondi']], bord) + '</div>';
+    }
+    propreAuModele += ajout('mep-recherchea5', 'a5Recherche', 'Ce que je recherche') + ajout('mep-habila5', 'a5Habilitations', 'Mes habilitations') +
+      ajout('mep-notesa5', 'a5Notes', 'Cadre « notes » pour le recruteur') + ajout('mep-autresa5', 'a5AutresRubriques', 'Mes autres rubriques');
+  }
+  return '<div class="gab-ligne gab-a5"><div class="vignettes">' + vignettes + '</div></div>' +
+    '<div class="grille-el reglages-a5">' + propreAuModele +
     '<div class="champ"><label>Remplir la page (2 par feuille A4)</label>' +
     _mepSegMq('mep-remplira5', [['1', 'Deux par feuille'], ['0', 'Un seul']], c.remplirPageA5 ? '1' : '0') + '</div>' +
     '<p class="sous" style="grid-column:1/-1;margin:0">La taille du texte du Mini CV se règle avec le curseur « Taille de » de la carte « Mise en page et texte ».</p>' +
@@ -23132,6 +23165,8 @@ var _MEP_SECONDES_DEGRADE = [['#e0e8ee', 'Bleu très clair'], ['#6fa3c7', 'Bleu 
 // Ce que l'apercu du CV montre : colonne coloree ? bandeau ? couleur propre de la colonne, choix deja faits, degrade, couleur du texte. null si l'apercu n'est pas pret.
 // La couleur principale que le CV affiche (celle de l'apercu), a defaut celle retenue dans les reglages.
 function _mepAccentAffiche(c) {
+  // Mini CV : chaque modèle arrive avec sa couleur ; la pastille montre celle que le CV porte vraiment.
+  if (_mepFormatA5()) { return _pdfA5Couleur(_pdfModeleA5((c || {}).modeleA5), (c || {})._couleurChoisie ? c.accent : ''); }
   var st = _mepStructureCouleurs();
   return (st && /^#[0-9a-f]{6}$/.test(st.accent || '')) ? st.accent : String((c && c.accent) || '#2f6690').toLowerCase();
 }
@@ -23647,6 +23682,62 @@ function _htmlSimpleVignette(m, actuelCle) {
   return '<button type="button" class="vign ms-vig' + (on ? ' on' : '') + '" data-ms-modele="' + m.cle + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + mini +
     '<span class="vign-nom">' + (on ? '&#10003; ' : '') + m.nom + '</span></button>';
 }
+// ---- Format de la feuille sur le panneau rapide : A4 | A5, puis portrait | paysage en A5 (maquette version 3 validée par Denis, 20/12/2026, consigne 1009) ----
+// Les boutons portent data-mep-format-simple : ils sont câblés par le même gestionnaire que les tuiles de la carte « Format » (aucune logique recopiée).
+// En A5, ce qui n'agit pas sur le Mini CV est grisé et désactivé (consigne 1011), jamais retiré : la page ne bouge pas quand on change de format.
+var _msDernierA4 = 'a4-detaille', _msDernierA5 = 'a5-portrait', _msSacA5 = [];
+var _MS_RAISON_A4 = 'Seulement pour le CV A4';
+var _MS_ICO_FEUILLE = (function () {
+  var svg = function (c) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + c + '</svg>'; };
+  return {
+    a4: svg('<rect x="5" y="2" width="14" height="20" rx="1.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="16" y2="15"/>'),
+    a5: svg('<rect x="5" y="2" width="14" height="10" rx="1.5"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M5 15v5.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V15" stroke-dasharray="2.5 3"/>'),
+    portrait: svg('<rect x="6" y="2.5" width="12" height="19" rx="1.5"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/>'),
+    paysage: svg('<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><line x1="6" y1="10" x2="18" y2="10"/><line x1="6" y1="14" x2="14" y2="14"/>')
+  };
+})();
+// « Un ou deux par feuille » (maquette choisie par Denis, 20/12/2026) : une feuille A4 à moitié remplie (un CV) ou remplie (deux CV à couper).
+// Deux A5 debout sont côte à côte sur une A4 couchée ; deux A5 en paysage sont l'un sous l'autre sur une A4 debout.
+function _msIcoParFeuille(paysage, combien) {
+  var lignes = function (x, y, l) { return '<path d="M' + x + ' ' + y + 'h' + l + 'M' + x + ' ' + (y + 3.2) + 'h' + l + 'M' + x + ' ' + (y + 6.4) + 'h' + (l - 2) + '" stroke-width="1.5"/>'; };
+  var fond = function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="currentColor" opacity=".22" stroke="none"/>'; };
+  var deux = combien === 2;
+  if (!paysage) {
+    return '<svg class="parf-h" viewBox="0 0 32 24" aria-hidden="true">' + fond(2, 3, 14, 18) + (deux ? fond(16, 3, 14, 18) : '') +
+      '<rect x="2" y="3" width="28" height="18" rx="1.5"/><path d="M16 3v18" stroke-dasharray="2 2"/>' + lignes(5, 8, 8) + (deux ? lignes(19, 8, 8) : '') + '</svg>';
+  }
+  return '<svg class="parf-v" viewBox="0 0 24 32" aria-hidden="true">' + fond(3, 2, 18, 14) + (deux ? fond(3, 16, 18, 14) : '') +
+    '<rect x="3" y="2" width="18" height="28" rx="1.5"/><path d="M3 16h18" stroke-dasharray="2 2"/>' + lignes(7, 6, 10) + (deux ? lignes(7, 20, 10) : '') + '</svg>';
+}
+// Le même choix sert au panneau rapide (id « msFormat ») et, en raccourci, à « Plus d'options » (accord de Denis, 20/12/2026).
+function _htmlSimpleChoixFormat(id) {
+  var f = String((dossier.reglagesMiseEnPageCV || {}).format || 'a4-detaille'), a5 = _mepFormatA5();
+  if (a5) { _msDernierA5 = f; } else { _msDernierA4 = f; }
+  var b = function (valeur, choisi, contenu, nom) {
+    return '<button type="button" data-mep-format-simple="' + valeur + '" aria-pressed="' + (choisi ? 'true' : 'false') + '" title="' + nom + '" aria-label="' + nom + '">' + contenu + '</button>';
+  };
+  var h = '<div class="ms-format" id="' + (id || 'msFormat') + '"><span class="ms-seg" role="group" aria-label="Format de la feuille">' +
+    b(_msDernierA4, !a5, _MS_ICO_FEUILLE.a4 + 'A4', 'Feuille A4, la feuille habituelle') +
+    b(_msDernierA5, a5, _MS_ICO_FEUILLE.a5 + 'A5', 'Feuille A5, la moitié d’une A4') + '</span>';
+  if (a5) {
+    h += '<span class="ms-seg" role="group" aria-label="Sens de la feuille">' +
+      b('a5-portrait', f !== 'a5-paysage', _MS_ICO_FEUILLE.portrait, 'Portrait, feuille debout') +
+      b('a5-paysage', f === 'a5-paysage', _MS_ICO_FEUILLE.paysage, 'Paysage, feuille couchée') + '</span>';
+    if (!id) {   // panneau rapide seulement : « Plus d'options » a sa case dans la carte « Format »
+      var deux = !!(dossier.reglagesMiseEnPageCV || {}).remplirPageA5, pays = f === 'a5-paysage';
+      var bn = function (n, nom) { return '<button type="button" class="ms-parf" data-mep-parfeuille="' + n + '" aria-pressed="' + ((n === 2) === deux ? 'true' : 'false') + '" title="' + nom + '" aria-label="' + nom + '">' + _msIcoParFeuille(pays, n) + '</button>'; };
+      h += '<span class="ms-seg" role="group" aria-label="Nombre de CV par feuille A4">' + bn(1, 'Un seul CV sur la feuille') + bn(2, 'Deux CV par feuille A4, à couper') + '</span>';
+    }
+  }
+  return h + '</div>';
+}
+// Les dix modèles du Mini CV (le « Classique » d'avant reste dans « Plus d'options »).
+function _mepModelesA5Simples() { return _PDF_MODELES_A5.filter(function (m) { return m.id !== 'classique'; }); }
+function _htmlSimpleVignetteA5(m) {
+  var c = dossier.reglagesMiseEnPageCV || {}, on = _pdfModeleA5(c.modeleA5).id === m.id, sens = c.format === 'a5-paysage' ? 'paysage' : 'portrait';
+  return '<button type="button" class="vign ms-vig ms-vig-a5 ' + sens + (on ? ' on' : '') + '" data-ms-modelea5="' + m.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+    '<div class="mini mini-a5 ' + sens + '" data-mini-reel="a5:' + sens + ':' + m.id + '" aria-hidden="true"></div><span class="vign-nom">' + (on ? '&#10003; ' : '') + m.nom + '</span></button>';
+}
 // Haut du mode simple : le titre et la petite ampoule d'aide (infobulle), le message du premier modele, puis les trois boutons a icone seule sur UNE ligne (de, equerre, retour).
 function _htmlSimpleHaut() {
   var peutAnnuler = _mepPileUndo.length > 0;
@@ -23661,13 +23752,14 @@ function _htmlSimpleHaut() {
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.figures + '</span> Figures : de 2 &agrave; 4 figures au hasard (rond, losange, &eacute;toile...).</li>' +
     '<li><span aria-hidden="true">' + _MS_ICO_FORMES.compo + '</span> Composition : un petit groupe de figures pos&eacute; dans un coin, tir&eacute; au hasard. Pour choisir la v&ocirc;tre parmi les 60 : &laquo;&nbsp;Plus d&rsquo;options&nbsp;&raquo;.</li>' +
     '<li><span aria-hidden="true">&#127922;&#127922;</span> Les deux d&eacute;s : tirent d&rsquo;autres figures, ou une autre composition. Gris tant que vous n&rsquo;avez pas choisi Figures ou Composition.</li>' +
-    '<li><span aria-hidden="true">&#127752;</span> D&eacute;grad&eacute; (sous les couleurs) : le fond des bandeaux et des colonnes passe d&rsquo;une teinte &agrave; l&rsquo;autre. Les deux fl&egrave;ches choisissent le sens ; elles sont grises tant que le d&eacute;grad&eacute; est &eacute;teint, ou si le mod&egrave;le n&rsquo;a ni bandeau ni colonne de couleur.</li></ul>' +
+    '<li><span aria-hidden="true">&#127752;</span> D&eacute;grad&eacute; (sous les couleurs) : le fond des bandeaux et des colonnes passe d&rsquo;une teinte &agrave; l&rsquo;autre. Les deux fl&egrave;ches choisissent le sens ; elles sont grises tant que le d&eacute;grad&eacute; est &eacute;teint, ou si le mod&egrave;le n&rsquo;a ni bandeau ni colonne de couleur.</li>' +
+    '<li><span aria-hidden="true" class="ms-ico-aide">' + _MS_ICO_FEUILLE.a5 + '</span> A4 ou A5 : A4 est la feuille habituelle. A5 en fait la moiti&eacute; : un petit CV &agrave; distribuer, par exemple dans un forum de l&rsquo;emploi. En A5, choisissez la feuille debout (portrait) ou couch&eacute;e (paysage). Les boutons gris servent seulement au CV A4.</li></ul>' +
     '<button type="button" class="ms-lien" id="msAideComplete">Voir l&rsquo;aide compl&egrave;te</button></div></div>' +
     // Mode d'emploi repliable (retour de Denis, 09/12/2026) : trois lignes de texte en moins sur telephone, lisible d'un toucher.
     '<details class="ms-info ms-intro" id="msIntro"' + (_msIntroOuvert ? ' open' : '') + '><summary><span aria-hidden="true">&#127922;</span> Comment &ccedil;a marche ?</summary><p>Toutes vos informations sont d&eacute;j&agrave; sur le CV. Choisissez un mod&egrave;le, ou touchez le d&eacute; pour en essayer un au hasard.</p></details>' +
     '<div class="ms-duo">' +
     '<button type="button" class="ms-gros" id="msDe" title="Au hasard : un modèle complet, choisi pour vous" aria-label="Au hasard : un modèle complet, choisi pour vous"><span aria-hidden="true">&#127922;</span></button>' +
-    '<button type="button" class="ms-gros" id="msMep" title="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace" aria-label="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace"><span aria-hidden="true">&#128240;</span></button>' +
+    '<button type="button" class="ms-gros" id="msMep" title="' + (_mepFormatA5() ? 'Mise en page : agrandit le texte pour remplir la feuille' : 'Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace') + '" aria-label="Mise en page : fait tenir le CV sur une page, ou remplit l&rsquo;espace"><span aria-hidden="true">&#128240;</span></button>' +
     '<button type="button" class="ms-petit" id="msRetour" title="Revenir en arri&egrave;re" aria-label="Revenir en arri&egrave;re"' + (peutAnnuler ? '' : ' disabled') + '><span aria-hidden="true">&#8617;&#65039;</span></button>' +
     '</div>' +
     // Deuxieme rangee : Aucune forme, Figures, Composition (+ les deux des), remplie apres la construction du panneau (consigne 772)
@@ -23680,23 +23772,29 @@ function _htmlSimpleBoutonOptions(id) {
 }
 // Un dégradé ne se voit que sur une colonne ou un bandeau de couleur : le réglage seul ne suffit pas (le bouton paraissait enfoncé sur un CV sans aucun dégradé).
 function _mepDegradeMontre(s) { return !!(((s.colonne || s.coin) && s.degradeColonnes) || (s.bandeau && s.degradeBandeau)); }
+// « Dégradé » du Mini CV : noté aussi tout de suite dans le dossier, pour que le bouton redessiné le voie enfoncé.
+function _mepPoserDegradeA5(valeur) {
+  _mepDefinirChoixMq('degradeA5', valeur);   // garde l'ancienne valeur pour « Retour »
+  if (dossier.pdfReglages) { dossier.pdfReglages.choixMq = Object.assign({}, dossier.pdfReglages.choixMq, { degradeA5: valeur }); }
+}
 function _mepMajBoutonDegradeSimple() {
   var zone = document.getElementById('msDegrade');
   if (!zone) { return; }
   var s = _mepStructureCouleurs();
   var sobre = !!(dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV.allure === 'sobre');
   // Sans colonne ni bandeau de couleur (ou en Sobre), il n'y a rien à dégrader : les trois boutons restent visibles mais grisés (Denis, 11/12/2026).
-  var sansObjet = !s || sobre || (!s.colonne && !s.bandeau && !s.coin);
-  var actif = !sansObjet && _mepDegradeMontre(s);
-  var vertical = !!(s && (s.colonne || !s.bandeau));   // colonne (avec ou sans bandeau) : de haut en bas ; bandeau seul : de gauche à droite
+  var a5 = _mepFormatA5();
+  var sansObjet = a5 ? !_mepDegradeA5Possible() : (!s || sobre || (!s.colonne && !s.bandeau && !s.coin));
+  var actif = !sansObjet && (a5 ? !!_mepEtatChoixMq().degradeA5 : _mepDegradeMontre(s));
+  var vertical = a5 ? _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id === 'colonne' || _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id === 'vague' : !!(s && (s.colonne || !s.bandeau));   // colonne (avec ou sans bandeau) : de haut en bas ; bandeau seul : de gauche à droite
   var inverse = false;
   try {
     var d = document.querySelector('#zonePdfInlineCV iframe').contentDocument;
     var sel = d && d.getElementById(s && s.colonne ? 'regDegradeColonnes' : 'regDegradeBandeau');
-    inverse = !!(sel && sel.value === 'clair-fonce');
+    inverse = a5 ? _mepEtatChoixMq().degradeA5 === 'clair-fonce' : !!(sel && sel.value === 'clair-fonce');
   } catch (e) { inverse = false; }
   zone.setAttribute('data-axe', vertical ? 'v' : 'h');
-  var titreSens = sansObjet ? 'Ce modèle n’a ni bandeau ni colonne de couleur' : (sobre ? 'Sans objet en mode Sobre' : '');
+  var titreSens = sansObjet ? 'Ce modèle n’a ni bandeau ni colonne de couleur' : (sobre && !a5 ? 'Sans objet en mode Sobre' : '');
   var bd = zone.querySelector('[data-mep-degrade-simple]');
   bd.setAttribute('aria-pressed', actif ? 'true' : 'false');
   bd.disabled = sansObjet;
@@ -23718,7 +23816,11 @@ function _htmlSimpleChoix() {
   var actuelCle = _mepCleModeleActuel();
   var groupes = _mepGroupesModelesSimple();
   var total = 0; groupes.forEach(function (g) { total += g[1].length; });
-  var corps = _msVoirTous
+  var a5 = _mepFormatA5();
+  if (a5) { total = _mepModelesA5Simples().length; }
+  var corps = a5
+    ? '<div class="' + (_msVoirTous ? 'ms-grille' : 'ms-defile') + '"' + (_msVoirTous ? '' : ' id="msDefile"') + '>' + _mepModelesA5Simples().map(_htmlSimpleVignetteA5).join('') + '</div>'
+    : _msVoirTous
     ? groupes.map(function (g) { return '<h5 class="ms-famille">' + g[0] + '</h5><div class="ms-grille">' + g[1].map(function (m) { return _htmlSimpleVignette(m, actuelCle); }).join('') + '</div>'; }).join('')
     : '<div class="ms-defile" id="msDefile">' + groupes.map(function (g) { return g[1].map(function (m) { return _htmlSimpleVignette(m, actuelCle); }).join(''); }).join('') + '</div>';
   _assurerReglagesMiseEnPageCV();
@@ -23743,7 +23845,9 @@ function _htmlSimpleChoix() {
     '</div></details>' +
     // La carte « Formes geometriques » (defile d'images), SOUS « Couleur » : modele, couleur, puis decoration ; remplie apres la construction du panneau (consigne 772).
     '<div class="ms-formes-simple" id="msFormes"></div>' +
-    '<div class="ms-bas">' + _htmlSimpleBoutonOptions('msOptions') + '</div>';
+    '<div class="ms-bas">' + _htmlSimpleChoixFormat() + (a5 ? '<p class="ms-note-a5">En gris : CV A4 seulement.</p>' : '') +
+    // En Mini CV, la mention des boutons gris partage la ligne de « Plus d'options » (au téléphone : pas de ligne en plus, consigne 1015).
+    _htmlSimpleBoutonOptions('msOptions') + '</div>';
 }
 // Presentation des experiences (chronologique, par competences, mixte) : le choix qui change vraiment le CV (decision de Denis, 09/12/2026, a la place du message sur les missions des formations).
 // Meme geste que les trois boutons radio de la carte Experiences du panneau complet (_msChoisirModePresentation) : aucune logique recopiee.
@@ -23751,6 +23855,7 @@ function _htmlSimplePresentation() {
   var nbExp = 1; try { nbExp = _mepListeExperiencesMoteur().length; } catch (e) { nbExp = 1; }
   if (!nbExp) { return ''; }
   var mode = 'A'; try { mode = _mepEtatExperiences().mode || 'A'; } catch (e2) { mode = 'A'; }
+  var a5 = _mepFormatA5(); if (a5 && mode === 'B') { mode = 'A'; }   // le Mini CV n'a pas le « Mixte » : trop de texte pour une demi-feuille
   var choix = [['A', 'Chronologique'], ['C', 'Comp&eacute;tences'], ['B', 'Mixte']];
   // Les explications sont derriere le « i » (une bulle), pas en texte gris sous les boutons : place gagnee sur telephone (retour de Denis, 09/12/2026).
   return '<div class="ms-presentation"><div class="ms-carte"><div class="ms-carte-tete"><h4>Voir vos exp&eacute;riences :</h4>' +
@@ -23760,7 +23865,7 @@ function _htmlSimplePresentation() {
     '<li><b>Comp&eacute;tences</b> : vos missions les plus importantes, rang&eacute;es par comp&eacute;tence.</li>' +
     '<li><b>Mixte</b> : des mots-cl&eacute;s de comp&eacute;tences, puis vos missions, puis vos exp&eacute;riences.</li></ul></div>' +
     '<div class="ms-modes">' +
-    choix.map(function (c) { return '<button type="button" class="ms-mode' + (mode === c[0] ? ' on' : '') + '" data-ms-mode="' + c[0] + '" aria-pressed="' + (mode === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>'; }).join('') +
+    choix.map(function (c) { return '<button type="button" class="ms-mode' + (mode === c[0] ? ' on' : '') + '" data-ms-mode="' + c[0] + '" aria-pressed="' + (mode === c[0] ? 'true' : 'false') + '"' + (a5 && c[0] === 'B' ? ' disabled title="' + _MS_RAISON_A4 + '"' : '') + '>' + c[1] + '</button>'; }).join('') +
     '</div></div></div>';
 }
 function _htmlSimpleSousCv() {
@@ -23891,6 +23996,8 @@ function construireMiseEnPageCV(docActif) {
       '<svg class="ic" viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Aper&ccedil;u en plein &eacute;cran</button>' +
       // Retour de Denis (2026-10-10) : « Boutons plus grands » au milieu de cette rangée, dans le vide entre les deux autres boutons.
       '<button type="button" class="btn-plein aide-grands' + (document.documentElement.getAttribute('data-grands-boutons') === '1' ? ' on' : '') + '" data-mep-grands-boutons aria-pressed="' + (document.documentElement.getAttribute('data-grands-boutons') === '1' ? 'true' : 'false') + '" title="Agrandir les boutons et le texte de cet écran"><svg class="ic" viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Boutons plus grands</button>' +
+      // Raccourci A4 / A5, à gauche de « Revenir au modèle de départ » : le format ne se cherche plus dans la carte « Format ».
+      _htmlSimpleChoixFormat('mepFormatRaccourci') +
       '<button type="button" class="mep-btn mep-btn-depart" id="btnMepDepart"><svg class="ic" viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg> Revenir au mod&egrave;le de d&eacute;part</button></div>'
     : '';
   // TACHE (Denis, 2026-09-25, cadre commun) : en-tete de la maquette. Le rond a
@@ -24000,6 +24107,7 @@ function _mepMajInfoPage() {
   _msMajTuileActive();   // mode simple : la tuile choisie suit le CV affiche
   if (_mepHauteurPageMinuteur) { setTimeout(_mepLacherHauteurPage, 120); }   // le resume est rempli : la page peut reprendre sa hauteur naturelle
   // Mini CV A5 : grise les reglages sans effet (avant tout autre calcul : ce format n'a pas de .page-a4).
+  _mepAjusterApercuA5();   // Mini CV : la taille du texte suit le réglage « Mise en page » (y compris après « Annuler »)
   if (typeof _mepGriserSansEffetA5 === 'function') { _mepGriserSansEffetA5(); }
   if (typeof _mepGriserSansEffetModele === 'function') { _mepGriserSansEffetModele(); }
   if (typeof _mepGriserDependances === 'function') { _mepGriserDependances(); }
@@ -24579,6 +24687,8 @@ function _wireCarteSimpleMiseEnPage() {
       _assurerReglagesMiseEnPageCV();
       var c = dossier.reglagesMiseEnPageCV;
       c.format = this.getAttribute('data-mep-format') || this.getAttribute('data-mep-format-simple');
+      // Le message de « Mise en page » parlait de l'autre format : il est effacé.
+      _mepDernierMessageMEP = ''; _mepSuggestions = []; _mepSuggestionsOuvert = false;
       if (_cvEcranUniqueMiseEnPage()) {
         try {
           var d = document.querySelector('#zonePdfInlineCV iframe').contentDocument;
@@ -24624,6 +24734,21 @@ function _wireCarteSimpleMiseEnPage() {
   });
   document.querySelectorAll('[data-mep-remplira5]').forEach(function (b) {
     b.addEventListener('click', function () { _mepReglageMoteur('remplirPageA5', this.getAttribute('data-mep-remplira5'), null, 'regRemplirPageA5', { bool: true }); });
+  });
+  // Les vignettes A5 ne se dessinent que visibles : à l'ouverture de la carte « Format ».
+  var carteFormat = document.getElementById('cFormat');
+  if (carteFormat) { carteFormat.addEventListener('toggle', function () { if (carteFormat.open) { _mepRedessinerMiniatures(); } }); }
+  document.querySelectorAll('[data-mep-modelea5]').forEach(function (b) {
+    b.addEventListener('click', function () { _mepReglageMoteur('modeleA5', this.getAttribute('data-mep-modelea5'), null, 'regModeleA5', {}); });
+  });
+  [['mep-recherchea5', 'a5Recherche', 'regA5Recherche'], ['mep-habila5', 'a5Habilitations', 'regA5Habilitations'],
+    ['mep-notesa5', 'a5Notes', 'regA5Notes'], ['mep-autresa5', 'a5AutresRubriques', 'regA5AutresRubriques']].forEach(function (r) {
+    document.querySelectorAll('[data-' + r[0] + ']').forEach(function (b) {
+      b.addEventListener('click', function () { _mepReglageMoteur(r[1], this.getAttribute('data-' + r[0]), null, r[2], { bool: true }); });
+    });
+  });
+  document.querySelectorAll('[data-mep-borda5]').forEach(function (b) {
+    b.addEventListener('click', function () { _mepReglageMoteur('bordBandeau', this.getAttribute('data-mep-borda5'), null, 'regBordBandeau', {}); });
   });
   var rgLarg = document.querySelector('[data-mep-largeurgauche]');
   if (rgLarg) { rgLarg.addEventListener('change', function () { _mepReglageMoteur('largeurColonneGauche', this.value, null, 'regLargeurColonneGauche', { num: true }); }); }
@@ -24846,6 +24971,8 @@ function _wireCarteSimpleMiseEnPage() {
   document.querySelectorAll('[data-mep-degrade-simple]').forEach(function (cb) {
     cb.addEventListener('click', function () {
       var actif = this.getAttribute('aria-pressed') !== 'true';
+      // Mini CV : son propre interrupteur (le dégradé du CV A4 n'est pas touché).
+      if (_mepFormatA5()) { _mepPoserDegradeA5(actif ? 'fonce-clair' : false); return; }
       _mepPousserHistorique('degrade');   // « Retour » doit pouvoir l'annuler
       window._mepPoserDegradeGlobal(actif);
       poserDegradeBandeau(actif ? 'fonce-clair' : 'uni', true);   // le degrade du bandeau suit celui des colonnes : un seul bouton pour tout le CV
@@ -24858,6 +24985,7 @@ function _wireCarteSimpleMiseEnPage() {
     cb.addEventListener('click', function () {
       if (this.disabled) { return; }
       var sens = this.getAttribute('data-mep-degrade-sens') === 'clair-fonce' ? 'clair-fonce' : 'fonce-clair';
+      if (_mepFormatA5()) { _mepPoserDegradeA5(sens); return; }
       _mepPousserHistorique('degrade');   // « Retour » doit pouvoir l'annuler
       window._mepPoserDegradeGlobal(true, sens);
       poserDegradeBandeau(sens, true);
@@ -24900,9 +25028,9 @@ function _wireCarteSimpleMiseEnPage() {
   // Mesure la page affichee : sa taille et tout ce que les formes proposees doivent eviter (photo, nom, texte, decor). Sert au tirage ET a la carte des formes (coins couverts par du texte).
   function _mepContexteFormesDe(w) {
     try {
-      var page = w.document.querySelector('#conteneurPage .page-a4'); if (!page) { return null; }
+      var page = w.document.querySelector('#conteneurPage .page-a4, #conteneurPage .page-a5'); if (!page) { return null; }
       var pr = page.getBoundingClientRect(), k = (page.offsetWidth && pr.width) ? pr.width / page.offsetWidth : 1, interdits = [];
-      Array.prototype.forEach.call(page.querySelectorAll('.photo-mq, .nom'), function (e) { var r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0) { interdits.push({ x: (r.left - pr.left) / k - 6, y: (r.top - pr.top) / k - 6, w: r.width / k + 12, h: r.height / k + 12 }); } });
+      Array.prototype.forEach.call(page.querySelectorAll('.photo-mq, .nom, .photo-conteneur-a5, .initiales-a5, .nom-a5'), function (e) { var r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0) { interdits.push({ x: (r.left - pr.left) / k - 6, y: (r.top - pr.top) / k - 6, w: r.width / k + 12, h: r.height / k + 12 }); } });
       // Tout le texte du CV est interdit (decision de Denis, 24/10/2026) : les formes proposees ne vont que sur du blanc ; la personne seule decide d'en mettre une sur du texte.
       var marcheurTexte = w.document.createTreeWalker(page, NodeFilter.SHOW_TEXT, null);
       while (marcheurTexte.nextNode()) {
@@ -24912,7 +25040,7 @@ function _wireCarteSimpleMiseEnPage() {
         Array.prototype.forEach.call(plageTexte.getClientRects(), function (r) { if (r.width > 0 && r.height > 0) { interdits.push({ x: (r.left - pr.left) / k - 4, y: (r.top - pr.top) / k - 4, w: r.width / k + 8, h: r.height / k + 8 }); } });
       }
       (window._mepInterditsDecor || []).forEach(function (z) { interdits.push(z); });   // le decor ajoute (equerre, ruban, quarts de cercle) : les formes libres s'en tiennent a distance
-      return { pageL: page.offsetWidth, pageH: page.offsetHeight, interdits: interdits };
+      return { pageL: page.offsetWidth, pageH: page.offsetHeight, interdits: interdits, colores: _formesDecoZonesColorees(page) };
     } catch (e) { return null; }
   }
   window._mepContexteFormes = function () { try { return _mepContexteFormesDe(document.querySelector('#zonePdfInlineCV iframe').contentWindow); } catch (e) { return null; } };
@@ -25313,7 +25441,7 @@ function _wireCarteSimpleMiseEnPage() {
     b.addEventListener('click', function () { var v = this.getAttribute('data-mep-sepexp'); _mepDefinirChoixMq('separateurExp', v || null); });
   });
   document.querySelectorAll('[data-mep-formepuce]').forEach(function (b) {
-    b.addEventListener('click', function () { var v = this.getAttribute('data-mep-formepuce'); _mepDefinirChoixMq('formePuce', v === 'rond' ? null : v); });
+    b.addEventListener('click', function () { var v = this.getAttribute('data-mep-formepuce'); _mepDefinirChoixMq('formePuce', v === 'rond' && !_mepFormatA5() ? null : v); });
   });
   document.querySelectorAll('[data-mep-stylecomp]').forEach(function (b) {
     b.addEventListener('click', function () { definirStyleCompetences(this.getAttribute('data-mep-stylecomp')); });
@@ -25530,6 +25658,16 @@ function _wireCarteSimpleMiseEnPage() {
   _mepMiniaturesReelles();
   // Choisir un modele PRECIS (galerie du panneau complet ET mode simple : une seule fonction). `cle` : 'creatif:id', 'sobre:id' ou 'defaut' (Standard : meme geste que le bouton d'allure).
   // Les boutons caches de l'iframe activent l'allure ET le modele (l'allure precedente est desactivee d'abord) : le defile du mode simple passe d'une allure a l'autre.
+  // Mini CV : les deux dés (panneau rapide et « Plus d'options ») tirent un des dix modèles A5, avec sa couleur. L'étape d'annulation est prise AVANT de rendre la main à la couleur du modèle.
+  var tirerModeleA5 = function () {
+    var tirage = _tirageModeleTous(_mepModelesA5Simples().map(function (m) { return { cle: m.id }; }), _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id, _msSacA5, Math.random);
+    if (!tirage) { return; }
+    _msSacA5 = tirage.sac;
+    _mepPousserHistorique('modeleA5');
+    delete dossier.reglagesMiseEnPageCV._couleurChoisie;
+    _mepFormesARedessiner = true;   // comme le dé de l'A4 : d'autres formes du genre choisi (aucune si la personne n'en veut pas)
+    _mepReglageMoteur('modeleA5', tirage.cle, null, 'regModeleA5', {});
+  };
   var choisirModeleParCle = function (cle, sansRerendre) {
     if (cle === 'defaut') { var bStd = document.querySelector('[data-mep-allure="defaut"]'); if (bStd) { bStd.click(); } return; }
     var p = String(cle).split(':'), creatif = (p[0] === 'creatif');
@@ -25606,12 +25744,22 @@ function _wireCarteSimpleMiseEnPage() {
   document.querySelectorAll('[data-ms-modele]').forEach(function (b) {
     b.addEventListener('click', function () { premierModeleVu(); choisirModeleParCle(this.getAttribute('data-ms-modele')); });
   });
+  document.querySelectorAll('[data-mep-parfeuille]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (this.getAttribute('aria-pressed') === 'true') { return; }
+      _mepReglageMoteur('remplirPageA5', this.getAttribute('data-mep-parfeuille') === '2' ? '1' : '0', null, 'regRemplirPageA5', { bool: true });
+    });
+  });
+  document.querySelectorAll('[data-ms-modelea5]').forEach(function (b) {
+    b.addEventListener('click', function () { premierModeleVu(); _mepReglageMoteur('modeleA5', this.getAttribute('data-ms-modelea5'), null, 'regModeleA5', {}); });
+  });
   var msFormes = document.getElementById('msFormes'); if (msFormes) { _mepCarteFormes(msFormes); }
   var msFormesRang = document.getElementById('msFormesRang'); if (msFormesRang) { _mepRangeeFormes(msFormesRang); }
   var msDe = document.getElementById('msDe');
   if (msDe) {
     msDe.addEventListener('click', function () {
       premierModeleVu(); _mepGuideArreter();
+      if (_mepFormatA5()) { tirerModeleA5(); return; }
       var cle = _mepTirerCleModeleTous();   // tire parmi TOUS les modeles (sans le Standard), sans repeter, jamais le modele actuel
       if (cle) { _mepLotDebut(); try { choisirModeleParCle(cle, true); tirerCombinaisonsAuHasard(); } finally { _mepLotFin(); } }   // le modele, puis bandeau, colonne, formes : comme le de du panneau complet
     });
@@ -26685,6 +26833,7 @@ function _wireCarteSimpleMiseEnPage() {
   var de = document.getElementById('btnMepDe');
   if (de) {
     var lancerTirageAuHasard = function () {
+      if (_mepFormatA5()) { tirerModeleA5(); return; }
       _mepPousserHistorique('de');
       // TACHE (retour Denis 2026-09-27, P6) : le message "Ce que Mise en
       // page a fait" decrit le modele D'AVANT ce tirage -- jamais valable
@@ -26719,6 +26868,7 @@ function _wireCarteSimpleMiseEnPage() {
     mep.addEventListener('click', function () {
       _mepMiseEnPageNoterClic();
       _mepPulseArreter();
+      if (_mepFormatA5()) { _mepMiseEnPageA5(); setTimeout(rerendre, 30); return; }
       _mepSuggPulseArreter(); _mepSuggPulseAttendu = true;   // les suggestions qui suivront ce clic feront pulser leur bouton
       _mepPousserHistorique('miseEnPage');
       _mepDernierMessageMEP = '';
@@ -41826,7 +41976,7 @@ function ouvrirGrandApercuPdf(dossierSource) {
       // l'impression par son propre chemin (contenuRectangleExporter(),
       // .bouton-imprimer de l'iframe), independant de ce bouton.
       '</div>' +
-      '<div id="mepGrandColonneCv" style="overflow:auto;padding:1rem;display:flex;align-items:flex-start;justify-content:center;background:var(--bg-subtle,#f8fafc);">' +
+      '<div id="mepGrandColonneCv" style="overflow:auto;padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:var(--bg-subtle,#f8fafc);">' +
       // TACHE (retour utilisateur 2026-09-13, bug trouve en testant) :
       // overflow:hidden indispensable ici -- transform:scale() ne change
       // JAMAIS la boite de mise en page de l'iframe (794x1123 reels), seul
@@ -41834,6 +41984,7 @@ function ouvrirGrandApercuPdf(dossierSource) {
       // wrap une fois redimensionne) cree un debordement scrollable dans
       // wrap puis dans la colonne, avec des barres de defilement parasites
       // autour d'un CV pourtant deja entierement visible.
+      '<div id="mepGrandMention" class="mention-format-cv" style="font-weight:700;color:var(--text-strong);margin-bottom:0.35rem;"></div>' +
       '<div id="mepGrandCvScaleWrap" style="flex:0 0 auto;overflow:hidden;">' +
       '<iframe id="iframeGrandApercuPdf" title="Aper&ccedil;u &agrave; taille r&eacute;elle du CV (PDF)" ' +
       // TACHE (retour utilisateur 2026-09-13) : largeur/hauteur de depart
@@ -41895,13 +42046,21 @@ function ouvrirGrandApercuPdf(dossierSource) {
       ifr.style.transform = 'none';
       ifr.style.width = PAGE_L + 'px';
       ifr.style.height = '4000px';
-      var page = ifr.contentDocument.querySelector('.page-a4');
+      var page = ifr.contentDocument.querySelector('.page-a4, .page-a5');
       if (!page) { return; }
-      var pageL = PAGE_L, pageH = page.offsetHeight;
-      if (!pageH) { return; }
+      // Mini CV (A5) debout : plus étroit qu'une A4, le cadre se resserre autour de lui.
+      var estA5 = page.classList.contains('page-a5');
+      var boite = (estA5 && page.closest('.feuille-a4-remplie')) || page;   // deux mini CV par feuille : les deux sont vus
+      var pageL = estA5 ? boite.offsetWidth + 48 : PAGE_L, pageH = boite.offsetHeight + (estA5 ? 48 : 0);
+      if (!page.offsetHeight) { return; }
+      var mention = document.getElementById('mepGrandMention');
+      if (mention && typeof _pdfMentionFormat === 'function') { mention.textContent = _pdfMentionFormat(page); }
       ifr.style.width = pageL + 'px';
       ifr.style.height = pageH + 'px';
-      var dispoL = colonne.clientWidth - 32, dispoH = colonne.clientHeight - 32;
+      // Mini CV : pas de barre de défilement dans le cadre, la page est déjà montrée en entier.
+      var zoneVue = ifr.contentDocument.querySelector('.zone-apercu');
+      if (zoneVue) { zoneVue.style.overflow = estA5 ? 'hidden' : ''; }
+      var dispoL = colonne.clientWidth - 32, dispoH = colonne.clientHeight - 32 - (mention ? mention.offsetHeight + 10 : 0);
       var echelle = Math.max(0.05, Math.min(dispoL / pageL, dispoH / pageH, 1));
       ifr.style.transform = 'scale(' + echelle + ')';
       // TACHE (retour utilisateur 2026-09-13, bug trouve en testant) :
@@ -44122,9 +44281,11 @@ var AIDE_PAGES = {
     { selecteur: '#btnNouveautes', icone: '<i class="bi bi-megaphone"></i>', titre: 'Nouveautés',
       texte: 'Ce bouton ouvre la page des nouveautés : ce qui a été ajouté ou amélioré dans l’application, ce qui vient de changer dans les règles, les chiffres du moment et les problèmes corrigés. Une pastille indique combien d’éléments arrivés depuis moins de 7 jours vous n’avez pas encore regardés.' },
     { selecteur: '#btnAide', icone: '<i class="bi bi-lightbulb"></i>', titre: 'L’aide (l’ampoule)',
-      texte: 'Ce bouton, présent sur toutes les pages, vous explique la page où vous êtes. Vous pouvez le toucher à tout moment, sans rien perdre de ce que vous faisiez.' },
+      texte: 'Ce bouton, présent sur toutes les pages, vous explique la page où vous êtes. Vous pouvez le toucher à tout moment, sans rien perdre de ce que vous faisiez. S’il est rangé, il ressort de lui-même quand la page reste un moment sans action.' },
     { selecteur: '#btnIntroduction', icone: '<i class="bi bi-compass"></i>', titre: 'Introduction',
-      texte: 'Une présentation de l’application en quelques mots et en images. Vous pouvez la revoir quand vous voulez.' }
+      texte: 'Une présentation de l’application en quelques mots et en images. Vous pouvez la revoir quand vous voulez.' },
+    { selecteur: '#flecheBoutonsGauche', icone: '<i class="bi bi-chevron-left"></i>', titre: 'Les petites flèches',
+      texte: 'Après un moment, les boutons du haut se rangent derrière ces petites flèches, au bord de l’écran, pour laisser la place à la page. Une flèche bleue veut dire qu’il y a des boutons derrière : touchez-la pour les revoir, touchez-la encore pour les ranger.' }
   ],
   // TACHE (etape 8, refonte parcours guide) : ecran Objectif restructure --
   // cartes compactes .grille-objectif/.carte-objectif ; apres un choix, deux
@@ -44217,6 +44378,8 @@ var AIDE_PAGES = {
       texte: 'Une pastille pour choisir la couleur du CV, ou la dernière pour en prendre une autre. Quand le modèle a une colonne ou un bandeau de couleur, « Dégradé » fait passer la couleur en douceur du foncé au clair.' },
     { selecteur: '.mep-simple #msFormesPanneau', icone: '<i class="bi bi-hexagon-half"></i>', titre: 'Formes géométriques',
       texte: 'La couleur des formes et, pour une composition, son coin. Sur le CV, une forme se déplace, tourne, s’agrandit ou se retire.' },
+    { selecteur: '.mep-simple #msFormat, #mepFormatRaccourci', icone: '<i class="bi bi-file-earmark"></i>', titre: 'A4 ou A5',
+      texte: 'A4 est la feuille habituelle. A5 en fait la moitié : un petit CV à distribuer. En A5, choisissez la feuille en portrait (debout) ou en paysage (couchée). Les deux dessins suivants disent combien de CV mettre sur une feuille : un seul, ou deux à découper. Les boutons gris servent seulement au CV A4.' },
     { selecteur: '.mep-simple #msOptions, .mep-simple #msOptionsLigne', icone: '<i class="bi bi-sliders"></i>', titre: 'Plus d’options',
       texte: 'Tous les réglages détaillés. « Revenir au choix simple » vous ramène ici.' },
     // TACHE (chantier aide a jour, 2026-10-15) : boutons de l'editeur de mise en page absents de l'aide (Style rapide,
@@ -45167,7 +45330,7 @@ var AIDE_ACCUEIL_HAUT = [
   { icone: 'bi-compass', titre: 'Introduction', cible: 'bouton:btnIntroduction',
     texte: 'Une présentation de l’application en quelques mots et en images, tout à droite de la ligne du haut. Utile si vous découvrez l’application, ou pour la montrer à quelqu’un.' },
   { icone: 'bi-megaphone', titre: 'Nouveautés', cible: 'bouton:btnNouveautes',
-    texte: 'Ce qui a été ajouté ou amélioré dernièrement. La pastille orange compte les ajouts des 30 derniers jours.' },
+    texte: 'Ce qui a été ajouté ou amélioré dernièrement. La pastille orange compte les ajouts des 7 derniers jours que vous n’avez pas encore regardés.' },
   { icone: 'bi-journal-text', titre: 'Mon Carnet', cible: 'bouton:btnCarnet',
     texte: 'Un espace à vous pour noter en un instant une idée, un numéro, une offre repérée, sans décider tout de suite quoi en faire. Personne ne le lit ni ne l’analyse.' },
   { icone: 'bi-journals', titre: 'Journal de parcours', etiquette: 'Apparaît dès que vous avez gardé un premier Repère', cible: 'carte:boiteaoutils:Mes Repères',
@@ -45219,7 +45382,7 @@ function htmlAideAccueil() {
     '<a href="#aideAccCartes" data-aide-bloc="aideAccCartes"><span class="aide-acc-num">3</span> Six cartes <i class="bi bi-arrow-down-circle aide-acc-plan-fleche" aria-hidden="true"></i></a>' +
     '<a href="#aideAccBas" data-aide-bloc="aideAccBas"><span class="aide-acc-num">4</span> Bas de page <i class="bi bi-arrow-down-circle aide-acc-plan-fleche" aria-hidden="true"></i></a>' +
     '</nav></div>' +
-    _aideAccueilBloc(1, 'aideAccHaut', 'Les boutons du haut', 'En haut à gauche de l’écran, et à droite pour le Carnet. Ils restent là sur toutes les pages.',
+    _aideAccueilBloc(1, 'aideAccHaut', 'Les boutons du haut', 'En haut à gauche de l’écran, et à droite pour le Carnet. Après un moment, ils se rangent derrière les petites flèches du bord de l’écran : touchez une flèche pour les revoir. Quand l’un d’eux a quelque chose à vous dire, il ressort tout seul.',
       '<div class="aide-acc-corps">' + AIDE_ACCUEIL_HAUT.map(_aideAccueilLigne).join('') + '</div>') +
     _aideAccueilBloc(2, 'aideAccRecherche', 'La recherche', 'La grande barre, sous le titre « Par où voulez-vous commencer ? ».',
       '<div class="aide-acc-corps">' + AIDE_ACCUEIL_RECHERCHE.map(_aideAccueilLigne).join('') + '</div>') +
@@ -45843,9 +46006,6 @@ function initHauteurProgressionFixe() {
     var telephone = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
     var valeur = Math.max(Math.ceil(hauteur + 24), (telephone && !prog) ? 14 : 76);
     document.documentElement.style.setProperty('--hauteur-progression', valeur + 'px');
-    // Tablette (Denis, 10/12/2026) : un écran tactile plus large suit la même règle quand les boutons du haut sont rangés (css/style.css) ; seule la place des boutons visibles (14 px) reste propre au téléphone.
-    var tactile = telephone || !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    document.body.classList.toggle('haut-libre', tactile && !prog);
   }
   ajuster();
   new MutationObserver(ajuster).observe(appEl, { childList: true });

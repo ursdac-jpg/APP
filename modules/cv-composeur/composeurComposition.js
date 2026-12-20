@@ -233,8 +233,30 @@ function composeurComposerA5Portrait(objetCV, theme, dossierSource, recommandati
     colonneDroite.push(theme.blocA5DeplaceDroite);
   }
 
+  // Pour les modèles du Mini CV (cvPdfModelesA5.js) : compétences et atouts séparés, et les informations pratiques.
+  var competencesObjet = objetCV.competences || {};
+  var poolPro = (typeof unifierEtPlafonnerCompetences === 'function')
+    ? unifierEtPlafonnerCompetences({ savoirFaire: competencesObjet.savoirFaire || [], savoirEtre: [], savoirs: competencesObjet.savoirs || [] }, recoCompetences, metierCible, plafond('competences')).savoirFaire
+    : [].concat(competencesObjet.savoirFaire || [], competencesObjet.savoirs || []).slice(0, plafond('competences'));
+  var atoutsVus = {};
+  var atoutsA5 = [].concat(competencesObjet.savoirEtre || [], objetCV.competencesPersonnelles || []).filter(function (c) {
+    var texte = String((typeof c === 'string') ? c : ((c && (c.texte || c.competence)) || '')).toLowerCase().trim();
+    if (!texte || atoutsVus[texte]) { return false; }
+    atoutsVus[texte] = true;
+    return true;
+  }).slice(0, 3);
+  var situationA5 = dossierSource || {};
+  var objectifA5 = (typeof detailsObjectifDossier === 'function' && situationA5.objectif) ? detailsObjectifDossier(situationA5.objectif) : null;
+  var disponibilitesA5 = (objectifA5 && objectifA5.dispo && objectifA5.dispo.length) ? objectifA5.dispo.slice() : [].concat(situationA5.disponibilite || []);
+
   return {
     competences: competencesFinales,
+    competencesPro: poolPro || [],
+    atouts: atoutsA5,
+    disponibilites: disponibilitesA5,
+    contrat: (situationA5.contrat || []).slice(),
+    tempsTravail: (situationA5.tempsTravail || []).slice(),
+    habilitations: masqueesA5.certifications ? [] : (objetCV.certifications || []).slice(0, 3),
     experiences: experiencesA5,
     formations: formationsA5,
     loisirs: loisirsA5,

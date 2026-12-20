@@ -85,7 +85,7 @@ function _introBlocBoutonsHaut() {
   var boutons = introChoisirBoutonsHaut(typeof AIDE_ACCUEIL_HAUT !== 'undefined' ? AIDE_ACCUEIL_HAUT : [], INTRO_TITRES_BOUTONS_HAUT);
   if (!boutons.length) { return ''; }
   return '<div class="cv-section"><h4>&#129517; Les boutons du haut de l’écran</h4>' +
-    '<p>En haut de l’écran, sur toutes les pages, quelques boutons vous aident à vous repérer et à circuler dans l’application. Les connaître facilite beaucoup la navigation.</p>' +
+    '<p>En haut de l’écran, sur toutes les pages, quelques boutons vous aident à vous repérer et à circuler dans l’application. Les connaître facilite beaucoup la navigation. Après un moment, ils se rangent derrière les petites flèches du bord de l’écran : une flèche les fait revenir.</p>' +
     '<ul class="ip-liste ip-liste-boutons">' + boutons.map(function (b) {
       return '<li><span class="ip-bouton-haut" aria-hidden="true"><i class="bi ' + b.icone + '"></i></span><span><strong>' + b.titre.replace(/ \(l’ampoule\)/, '') + '</strong> : ' + b.texte + '</span></li>';
     }).join('') + '</ul>' +

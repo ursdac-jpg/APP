@@ -61,6 +61,11 @@ const DEFAUTS_ATTENDUS = {
   fondColonnesA5: 'droite',
   enteteInverseeA5: false,
   remplirPageA5: false,
+  modeleA5: 'bandeau',
+  a5Recherche: false,
+  a5Habilitations: false,
+  a5Notes: false,
+  a5AutresRubriques: false,
   allure: 'defaut',
   formations: 'complet'
 };

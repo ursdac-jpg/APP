@@ -211,6 +211,23 @@ test('style aléatoire : 100 tirages, 2 à 4 figures (consigne 769), entières d
   assert.deepStrictEqual(Object.keys(vus).sort(), ['2', '3', '4'], 'les trois nombres de figures sortent');
 });
 
+test('découpe « vide » (consigne 1016) : tirée seulement sur une zone colorée, jamais sur du blanc', () => {
+  const m = require('../modules/cv-pdf-html/cvPdfFormesDeco.js');
+  let graine = 11; const rnd = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
+  const styles = (ctx) => { const vus = {}; for (let t = 0; t < 200; t++) { m._formesDecoAuHasard(ctx, rnd).forEach((f) => { vus[f.style] = true; }); } return Object.keys(vus).sort(); };
+  assert.deepStrictEqual(styles({ pageL: 794, pageH: 1123 }), ['contour', 'plein']);
+  assert.deepStrictEqual(styles({ pageL: 794, pageH: 1123, colores: [{ x: 0, y: 0, w: 794, h: 1123 }] }), ['contour', 'plein', 'vide']);
+});
+test('découpe « vide » : ce qui compte comme zone colorée', () => {
+  const m = require('../modules/cv-pdf-html/cvPdfFormesDeco.js');
+  ['rgb(30, 79, 138)', 'rgba(0, 0, 0, 0.8)', 'color(srgb 0.2 0.4 0.6)'].forEach((c) => assert.ok(m._formesDecoCouleurVisible(c), c));
+  ['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)', 'transparent', 'color(srgb 1 1 1)', 'rgb(244, 246, 248)', ''].forEach((c) => assert.ok(!m._formesDecoCouleurVisible(c), c));
+  const colonne = [{ x: 0, y: 0, w: 260, h: 1123 }];
+  assert.ok(m._formesDecoSurCouleur({ x: 40, y: 500, w: 100, h: 100 }, colonne));
+  assert.ok(!m._formesDecoSurCouleur({ x: 220, y: 500, w: 100, h: 100 }, colonne), 'à cheval : le milieu est sur le blanc');
+  assert.ok(!m._formesDecoSurCouleur({ x: 400, y: 500, w: 100, h: 100 }, colonne));
+});
+
 // ---- Impression : le moteur d'impression de Chrome et d'Edge ignore les masques, les formes vide et contour sont redessinees en vectoriel (essai d'impression reel, 2026-10-21) ----
 const trouver = (id) => D.FORMES.filter((F) => F.id === id)[0];
 

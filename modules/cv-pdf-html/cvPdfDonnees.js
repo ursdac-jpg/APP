@@ -260,6 +260,13 @@ function construireDonneesPdfCV(dossierSource, formatPage, bandeauDisponibilite,
     try { composition.contenuRetenu.competencesGroupees = _pdfCompetencesEnAction(varianteCompetences, composition, objetCV, dossierSource, recommandationsIACV); }
     catch (e) { /* repli : le contenu du Composeur reste en place */ }
   }
+  // Mini CV (A5), « Compétences » : la même sélection de missions que le A4 « Par compétences » (le Mini CV n'a pas de `contenuRetenu`, d'où cette mise en forme).
+  if (strategieForcee === 'parCompetences' && varianteCompetences === 'C' && composition && String(formatPage || '').indexOf('A5') === 0) {
+    try {
+      var crA5 = { experiences: composition.experiences || [], competences: composition.competences || [], competencesGroupees: objetCV.competencesGroupeesParTheme || [] };
+      composition.competencesEnAction = _pdfCompetencesEnAction('C', { contenuRetenu: crA5 }, objetCV, dossierSource, recommandationsIACV);
+    } catch (eA5) { /* repli : le Mini CV reste dans l'ordre des dates */ }
+  }
   if (composition && composition.contenuRetenu) {
     var contenuRetenuPDF = composition.contenuRetenu;
     // Sans doublon : quand le plafond est leve (C2), la liste contient deja ces elements.

@@ -6,7 +6,7 @@ const mg = require('../modules/cv-modeles-gardes/logique.js');
 const CLES_PDF_RELEVEES = ('echelle regSobreActif regCreatifActif regFormatCV regSansAccroche regLettreJointe regRegroupementActif regOrdreExperiences regFormatExperiences regColonnes ' +
   'regFormationsMisesEnAvant regColonnesInversees regFormeColonnes regColonneBordDroit regColonneArche regColonneForme regBordBandeauSens regColonneSens regTexteHors regTexteHorsPerso ' +
   'regBandeauTeinte regColonneTeinte regBordBandeau regSeparateurColonnes regCouleurDebut regCouleurFin regFondColonnes regFondColonnesEffet regDegradeColonnes regFondColonnePleineHauteur ' +
-  'regFondColonnesA5 regEnteteInverseeA5 regRemplirPageA5 regBandeauEnTete regFormeEnTete regDegradeBandeau regBandeauDisponibilite regDispositionEntete regPositionLibreEntete regAnneauPhoto ' +
+  'regFondColonnesA5 regEnteteInverseeA5 regRemplirPageA5 regModeleA5 regA5Recherche regA5Habilitations regA5Notes regA5AutresRubriques regBandeauEnTete regFormeEnTete regDegradeBandeau regBandeauDisponibilite regDispositionEntete regPositionLibreEntete regAnneauPhoto ' +
   'regStyleTitres regLectureGuidee regStyleProfessionnel regStylePersonnel regStyleFormations regSeparateurMissions regSoulignerPoste regItaliquePoste regSoulignerDates regItaliqueDates ' +
   'regSoulignerEntreprise regItaliqueEntreprise regStyleBordures regStyleCompetences regCouleurFondCompetences regCouleurTextePuces regIcones regIconesCoordonnees regPolice regTexteFondColonnes ' +
   'regBandeauCompetencesCles regCoinsArrondis ordrePersonnalise creatifVariante sobreVariante echellesRubriques enteteBoost policesRubriques stylesPuceRubriques positionsEntete hauteurEntete ' +
@@ -18,7 +18,7 @@ const CLES_PDF_RELEVEES = ('echelle regSobreActif regCreatifActif regFormatCV re
   'titresAgrandis organisationPerso ordrePersoRubriques experiencePersoTout experiencePersoChoisies missionsParExpPerso missionsChoisiesExpPerso texteParExpPerso expPersoModeAffichage formationsTout ' +
   'formationsChoisies missionsParFormation missionsChoisiesFormation texteParFormation').split(' ');
 const CLES_MEP_RELEVEES = ('format colonnes taille densite interligne espacementParas marges alignement pages colonnesInversees largeurColonneGauche formeColonnes separateurColonnes separateurCouleur ' +
-  'fondColonnesA5 enteteInverseeA5 remplirPageA5 echelleA5 accent accentClair nuance couleurEntrepriseActive fondColonnes fondColonnesEffet fondColonnePleineHauteur degradeColonnes texteFondColonnes ' +
+  'fondColonnesA5 enteteInverseeA5 remplirPageA5 modeleA5 a5Recherche a5Habilitations a5Notes a5AutresRubriques echelleA5 accent accentClair nuance couleurEntrepriseActive fondColonnes fondColonnesEffet fondColonnePleineHauteur degradeColonnes texteFondColonnes ' +
   'couleurFondCompetences couleurTextePuces bandeauEnTete formeEnTete degradeBandeau bandeauDisponibilite dispositionEntete anneauPhoto positionLibreEntete largeurAccrocheLibre largeurMetierLibre police ' +
   'styleTitres lectureGuidee styleCompetences icones iconesCoordonnees styleBordures styleProfessionnel stylePersonnel styleFormations separateurMissions bandeauCompetencesCles coinsArrondis souligner ' +
   'italique ordreExperiences ordreDatesPoste accrocheItalique sansAccroche lettreJointe regroupement formatExperiences formationsMisesEnAvant veuves rubriques ordreRubriques blocMisEnAvant ' +
@@ -137,4 +137,20 @@ test('la photo d\'exemple est une silhouette sans visage', () => {
   const svg = decodeURIComponent(mg.MG_PHOTO_EXEMPLE.split(',')[1]);
   assert.match(svg, /circle/);
   assert.doesNotMatch(svg, /eye|mouth|smile/i);
+});
+
+test('Mini CV : un modèle gardé en A5 retient son format, un modèle A4 en sort, et les empreintes A4 ne changent pas', () => {
+  const a5 = mg.mgExtraireStyle({ regPolice: 'arial' }, { format: 'a5-paysage', modeleA5: 'frise' });
+  assert.equal(a5.format, 'a5-paysage');
+  const a4 = mg.mgExtraireStyle({ regPolice: 'arial' }, { format: 'a4-essentiel' });
+  assert.equal(a4.format, undefined);
+  assert.equal(mg.mgSignature(a4).includes('format'), false);
+  assert.notEqual(mg.mgSignature(a5), mg.mgSignature(mg.mgExtraireStyle({ regPolice: 'arial' }, { format: 'a5-portrait', modeleA5: 'frise' })));
+  assert.equal(mg.mgNormaliserListe([{ id: 'mg1', style: a5 }])[0].style.format, 'a5-paysage');
+  assert.equal(mg.mgAjouter([], 'Mini CV : Frise', a5).modele.style.format, 'a5-paysage');
+  const versA5 = mg.mgAppliquerStyle({}, { format: 'a4-detaille' }, a5);
+  assert.equal(versA5.mep.format, 'a5-paysage');
+  assert.equal(versA5.pdf.regFormatCV, 'A5-paysage');
+  assert.equal(mg.mgAppliquerStyle({ regFormatCV: 'A5-paysage' }, { format: 'a5-paysage' }, a4).mep.format, 'a4-detaille');
+  assert.equal(mg.mgAppliquerStyle({}, { format: 'a4-essentiel' }, a4).mep.format, 'a4-essentiel');
 });

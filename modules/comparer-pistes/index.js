@@ -581,6 +581,8 @@ function _comparerInstallerHandlerIconePanier() {
   });
 }
 
+var _cpNombreVu = null;   // nombre de pistes de côté déjà montré par le bouton
+
 // Appelee a chaque navigation reelle (js/app.js, meme patron que
 // carnetApresNavigation/reperesApresNavigation) ET a chaque changement
 // interne au sac (ajout/retrait/vidage). Seule condition d'affichage :
@@ -595,8 +597,15 @@ function _comparerMettreAJourIconePanier() {
   if (typeof document === 'undefined') { return; }
   var bouton = document.getElementById('btnComparerPanier');
   if (!bouton) { return; }
-  var visible = comparerSacPistes().length >= 1;
+  var nombre = comparerSacPistes().length;
+  var visible = nombre >= 1;
   bouton.hidden = !visible;
+  // Une piste de plus : le bouton se signale 10 s (rangé derrière sa flèche, il sort alors le temps de se montrer, consigne 1017).
+  if (_cpNombreVu !== null && nombre > _cpNombreVu) {
+    bouton.classList.add('cp-pulse-confirmation');
+    setTimeout(function () { bouton.classList.remove('cp-pulse-confirmation'); }, 10000);
+  }
+  _cpNombreVu = nombre;
   // Carnet doit se recaler (fermer son panneau perime) qu'on vienne de
   // reveler ou de masquer le panier -- toujours appele, avant le return
   // de la branche masquee.

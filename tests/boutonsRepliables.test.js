@@ -11,20 +11,72 @@ const lire = (...p) => fs.readFileSync(path.join(__dirname, '..', ...p), 'utf8')
 const html = lire('index.html');
 const css = lire('css', 'style.css');
 
-test('au départ rien n\'est replié (première visite comme avant)', () => {
-  assert.deepStrictEqual(L.brEtatInitial(), { gauche: false, intro: false, droite: false });
+const E = (gauche, intro, droite) => ({ gauche, intro, droite });
+
+test('au départ tout est visible', () => {
+  assert.deepStrictEqual(L.brEtatInitial(), E('attente', 'attente', 'attente'));
   assert.deepStrictEqual(L.brLireEtat(null), L.brEtatInitial());
   assert.deepStrictEqual(L.brLireEtat('pas du json'), L.brEtatInitial());
   assert.deepStrictEqual(L.brLireEtat('{"gauche":"oui"}'), L.brEtatInitial());
+  L.BR_NOMS.forEach((n) => assert.strictEqual(L.brEstRange(L.brEtatInitial(), n), false));
 });
 
-test('replier / déplier un groupe change ce groupe seulement, et l\'état se relit à l\'identique', () => {
+test('clic sur une flèche : le choix de la personne change ce groupe seulement, et se relit à l\'identique', () => {
   const e1 = L.brBasculer(L.brEtatInitial(), 'droite');
-  assert.deepStrictEqual(e1, { gauche: false, intro: false, droite: true });
+  assert.deepStrictEqual(e1, E('attente', 'attente', 'range-main'));
   assert.deepStrictEqual(L.brLireEtat(L.brEcrireEtat(e1)), e1);
-  assert.deepStrictEqual(L.brBasculer(e1, 'droite'), L.brEtatInitial());
+  assert.deepStrictEqual(L.brBasculer(e1, 'droite'), E('attente', 'attente', 'sorti-main'));
   assert.deepStrictEqual(L.brBasculer(e1, 'inconnu'), e1);
-  assert.deepStrictEqual(L.brEtatInitial(), { gauche: false, intro: false, droite: false }, 'l\'état de départ n\'est jamais modifié');
+  assert.deepStrictEqual(L.brEtatInitial(), E('attente', 'attente', 'attente'), 'l\'état de départ n\'est jamais modifié');
+  assert.deepStrictEqual(L.brLireEtat('{"gauche":true,"intro":false}'), E('range-main', 'attente', 'attente'), 'ancienne forme reprise');
+});
+
+test('rangement automatique : droite à 10 s, Introduction à 15 s, gauche à 20 s, et jamais contre le choix de la personne', () => {
+  const sur = (nom, ms, autre) => L.brDoitRanger(L.brEtatInitial(), nom, Object.assign({ ms, accueil: true }, autre));
+  assert.ok(!sur('droite', 9999) && sur('droite', 10000));
+  assert.ok(!sur('intro', 14999) && sur('intro', 15000));
+  assert.ok(!sur('gauche', 19999) && sur('gauche', 20000));
+  assert.ok(!sur('gauche', 60000, { occupe: true }), 'souris dessus ou panneau ouvert : on attend');
+  assert.ok(!sur('gauche', 60000, { visite: true }), 'pendant la visite guidée : on attend');
+  assert.ok(!sur('gauche', 60000, { messageAffiche: true }) && sur('droite', 60000, { messageAffiche: true }));
+  assert.ok(!sur('intro', 60000, { premiereVisite: true }) && sur('droite', 60000, { premiereVisite: true }));
+  L.BR_NOMS.forEach((n) => assert.ok(L.brDoitRanger(L.brEtatInitial(), n, { ms: 0, accueil: false, premiereVisite: true, messageAffiche: true }), 'quitter l\'accueil range tout : ' + n));
+  assert.ok(!L.brDoitRanger(E('sorti-main', 'attente', 'attente'), 'gauche', { ms: 60000, accueil: false }), 'ressorti à la main : il reste');
+  assert.deepStrictEqual(L.brRangerSeul(E('attente', 'sorti-main', 'range-main'), 'gauche'), E('range', 'sorti-main', 'range-main'));
+  assert.deepStrictEqual(L.brRangerSeul(E('attente', 'sorti-main', 'range-main'), 'intro'), E('attente', 'sorti-main', 'range-main'));
+});
+
+test('un bouton rangé sort seul seulement s\'il a quelque chose à dire', () => {
+  const range = E('range', 'range', 'range');
+  assert.ok(!L.brDoitSortir(range, 'btnSessionTransfert', {}));
+  assert.ok(L.brDoitSortir(range, 'btnSessionTransfert', { signal: true }));
+  assert.ok(L.brDoitSortir(range, 'btnCarnet', { panneauOuvert: true }));
+  assert.ok(L.brDoitSortir(range, 'btnAide', { aide: true }) && !L.brDoitSortir(range, 'btnCarnet', { aide: true }));
+  assert.ok(!L.brDoitSortir(range, 'btnIntroduction', { signal: true }), 'Introduction ne sort jamais seul');
+  assert.ok(!L.brDoitSortir(L.brEtatInitial(), 'btnSessionTransfert', { signal: true }), 'groupe visible : rien à sortir');
+  assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3, accueil: true }));
+  assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0, accueil: true }));
+  assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3, accueil: false }), 'hors accueil il reste derrière la flèche');
+  assert.ok(!L.brDoitSortir(E('range-main', 'range', 'range'), 'btnNouveautes', { nouveautes: 3, accueil: true }), 'après un rangement à la main il ne revient pas');
+});
+
+test('l\'ampoule sort après 1 min 30 sans action, hors accueil, une fois par page', () => {
+  const range = E('range', 'range', 'range');
+  const oui = (c, etat) => L.brAmpouleDoitSortir(etat || range, Object.assign({ inactif: 90000, accueil: false }, c));
+  assert.strictEqual(L.BR_DELAI_AMPOULE, 90000);
+  assert.ok(oui({}));
+  assert.ok(!oui({ inactif: 89999 }));
+  assert.ok(!oui({ accueil: true }), 'jamais sur l\'accueil');
+  assert.ok(!oui({ dejaSortie: true }), 'une seule fois par page');
+  assert.ok(!oui({ absent: true }), 'ni pendant un film ni hors de l\'écran');
+  assert.ok(!oui({}, L.brEtatInitial()), 'boutons visibles : rien à sortir');
+});
+
+test('les boutons sortis seuls se placent contre la flèche, le haut-parleur d\'abord', () => {
+  assert.deepStrictEqual(L.brPlaces(['btnSessionTransfert']), { btnSessionTransfert: 0 });
+  assert.deepStrictEqual(L.brPlaces(['btnSessionTransfert', 'btnNouveautes']), { btnNouveautes: 0, btnSessionTransfert: 1 });
+  assert.deepStrictEqual(L.brPlaces(['btnCarnet']), {});
+  assert.deepStrictEqual(L.brPlaces([]), {});
 });
 
 test('chaque bouton fixe appartient à un seul groupe, comme décidé', () => {
@@ -40,16 +92,14 @@ test('chaque bouton fixe appartient à un seul groupe, comme décidé', () => {
 test('textes des flèches en français simple', () => {
   assert.strictEqual(L.brLibelleFleche('gauche', false), 'Cacher les boutons du haut');
   assert.strictEqual(L.brLibelleFleche('gauche', true), 'Montrer les boutons du haut');
+  assert.strictEqual(L.brLibelleFleche('gauche', true, true), 'Montrer les boutons du haut (le son des films est coupé)');
+  assert.strictEqual(L.brLibelleFleche('droite', true, true), 'Montrer les boutons de droite');
   assert.strictEqual(L.brLibelleFleche('intro', false), 'Cacher Introduction');
-  assert.strictEqual(L.brLibelleFleche('droite', true), 'Montrer les boutons de droite');
 });
 
-test('seules les animations de clignotement sont relayées par la flèche', () => {
-  assert.ok(L.brEstAnimationPulse('pulseAccentPersistant'));
-  assert.ok(L.brEstAnimationPulse('carnetPulseConfirmation'));
-  assert.ok(L.brEstAnimationPulse('reperesPulseJournal'));
-  assert.ok(!L.brEstAnimationPulse('spin'));
-  assert.ok(!L.brEstAnimationPulse(undefined));
+test('seules les classes de clignotement font sortir un bouton', () => {
+  ['aide-pulse-attention', 'aide-pulse-disquette-verte', 'carnet-pulse-confirmation', 'reperes-pulse-confirmation', 'cp-pulse-confirmation'].forEach((c) => assert.ok(L.brEstClassePulse(c), c));
+  assert.ok(!L.brEstClassePulse('br-sorti') && !L.brEstClassePulse('br-decouverte') && !L.brEstClassePulse(undefined));
 });
 
 test('Nouveautés : ce qui a été vu est retiré du total, le reste demeure (mémoire élément par élément, consigne 418)', () => {
@@ -78,7 +128,8 @@ test('feuille de style : par-dessus la page, jamais de décalage, mode sombre, c
   assert.ok(/\[data-theme="sombre"\] \.fleche-bouton/.test(bloc), 'mode sombre');
   assert.ok(/visibility: hidden/.test(bloc), 'un bouton rangé ne se prend pas au clavier');
   assert.ok(/translateX\(-320px\)/.test(bloc) && /translateX\(320px\)/.test(bloc), 'les boutons glissent derrière la flèche');
-  assert.ok(/pulseAccentPersistant 1\.8s ease-in-out infinite/.test(bloc), 'la flèche relaie le clignotement');
+  assert.ok(/\.fleche-bouton\.br-flash \{ animation: pulseAccentPersistant/.test(bloc), 'la flèche signale un rangement automatique');
+  assert.ok(/\.br-sorti \{|\.br-sorti \{\n|\.br-sorti,/.test(bloc), 'un bouton rangé peut sortir seul');
   assert.ok(/#flecheBoutonsDroite \{ top: 165px; \}/.test(bloc), 'à la hauteur du Journal (161 + 26)');
   assert.ok(!/(^|[^-])(margin|padding)[^;]*;[^}]*repli-/.test(bloc), 'aucune marge ni aucun remplissage ne change au repli');
   assert.ok(/html \.fleche-bouton \{ font-size: calc\(1rem \* var\(--echelle-fixe\)\)/.test(css), 'taille compensée comme les autres boutons fixes');

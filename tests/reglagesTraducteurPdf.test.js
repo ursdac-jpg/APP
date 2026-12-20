@@ -15,7 +15,7 @@ const PDF_DEFAUT_ATTENDU = {
   regBandeauEnTete: true, regFormeEnTete: 'rectangle', regDegradeBandeau: 'fonce-clair', regBandeauDisponibilite: false, regAnneauPhoto: false,
   regStyleTitres: 'souligne', regLectureGuidee: false, regStyleProfessionnel: 'epure', regStylePersonnel: 'epure', regStyleFormations: 'epure', regSeparateurMissions: 'pointvirgule', regStyleBordures: 'fine', regIcones: false, regIconesCoordonnees: false, regPolice: 'segoe', regTexteFondColonnes: 'blanc', regBandeauCompetencesCles: false,
   regStyleCompetences: 'pastille', regCouleurFondCompetences: '#e9e9e9', regCouleurTextePuces: '#1b1b1b',
-  regCoinsArrondis: false, regFondColonnesA5: 'droite', regEnteteInverseeA5: false, regRemplirPageA5: false, regSansAccroche: false, regPositionLibreEntete: true, regLargeurAccrocheLibre: '30', regLargeurMetierLibre: '32', regFondColonnePleineHauteur: false,
+  regCoinsArrondis: false, regFondColonnesA5: 'droite', regEnteteInverseeA5: false, regRemplirPageA5: false, regModeleA5: 'bandeau', regA5Recherche: false, regA5Habilitations: false, regA5Notes: false, regA5AutresRubriques: false, regSansAccroche: false, regPositionLibreEntete: true, regLargeurAccrocheLibre: '30', regLargeurMetierLibre: '32', regFondColonnePleineHauteur: false,
   regLettreJointe: false, regRegroupementActif: false, regOrdreExperiences: 'pertinence', regFormatExperiences: 'standard', regDispositionEntete: '3colonnes',
   regSoulignerPoste: false, regItaliquePoste: false, regSoulignerDates: false, regItaliqueDates: false, regSoulignerEntreprise: false, regItaliqueEntreprise: false,
   regSobreActif: false,
