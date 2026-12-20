@@ -1464,7 +1464,7 @@ function _comprendreLeCadreAplatirChangements(digests) {
         if (vus[cle]) { return; }
         vus[cle] = true;
         var v = _comprendreLeCadreChampBloc(it, 'Vérifié le').match(/\d{4}-\d{2}-\d{2}/);
-        liste.push({ domaine: dom.nom || 'Autres changements', titre: it.titre, blocs: it.blocs, date: _comprendreLeCadreDateChangement(it, repli), verifie: (v && !/^oui/i.test(_comprendreLeCadreChampBloc(it, 'Archive') || '')) ? v[0] : '',   // archive : jamais « Nouveau » (consigne 874)
+        liste.push({ domaine: dom.nom || 'Autres changements', titre: it.titre, blocs: it.blocs, date: _comprendreLeCadreDateChangement(it, repli), enVigueur: /^oui/i.test(_comprendreLeCadreChampBloc(it, 'Archive') || '') ? '' : _comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(it, 'Type')).vigueur, verifie: (v && !/^oui/i.test(_comprendreLeCadreChampBloc(it, 'Archive') || '')) ? v[0] : '',   // archive : jamais « Nouveau » (consigne 874)
        
           ficheLiee: _comprendreLeCadreFicheLiee(_comprendreLeCadreChampBloc(it, 'Fiche liée')), detail: _comprendreLeCadreDetailsDuChangement(it) });
       });
@@ -1487,7 +1487,18 @@ function _comprendreLeCadreArriveRecemment(dateIso, aujourdhui) {
   var j = _comprendreLeCadreJoursEntre(dateIso, aujourdhui);
   return j >= 0 && j < COMPRENDRE_LE_CADRE_JOURS_NOUVEAU;   // 7 jours : du jour même au 6e jour ; le 7e, la marque a disparu
 }
-function _comprendreLeCadreEstNouveau(c, aujourdhui) { return _comprendreLeCadreArriveRecemment(c.verifie, aujourdhui); }
+// Une mesure qui commence à s'appliquer redevient « Nouveau » une semaine (consigne 1010).
+function _comprendreLeCadreEstNouveau(c, aujourdhui) {
+  var statut = _comprendreLeCadreStatut(c).code;
+  return _comprendreLeCadreArriveRecemment(c.verifie, aujourdhui) ||
+    (statut !== 'discussion' && statut !== 'abandonne' && _comprendreLeCadreArriveRecemment(c.enVigueur, aujourdhui));
+}
+// Décidée, mais sans date d'application (consigne 1010) : un vote sans date, ou une ligne Type qui dit « date pas encore fixée ». Elle reste dans « À venir ».
+function _comprendreLeCadreAttendDate(c) {
+  var type = _comprendreLeCadreChampBloc(c, 'Type'), statut = _comprendreLeCadreStatut(c).code;
+  if ((statut !== 'vote' && statut !== 'confirme') || _comprendreLeCadreDatesDuType(type).vigueur) { return false; }
+  return statut === 'vote' || /date pas encore fixée/i.test(type);
+}
 var _comprendreLeCadreMarqueNouveau = '<span class="comprendre-le-cadre-chg-nouveau"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>';
 
 // Vue « Récemment » : ce qui est à venir (date après aujourd'hui, le plus proche d'abord) et ce qui s'applique depuis 60 jours ou moins, rangé par mois.
@@ -1496,7 +1507,7 @@ function _comprendreLeCadreVueRecente(liste, aujourdhui) {
   liste.forEach(function (c) {
     if (!c.date) { return; }
     var j = _comprendreLeCadreJoursEntre(c.date, aujourdhui);
-    if (j < 0) { avenir.push(c); }
+    if (j < 0 || _comprendreLeCadreAttendDate(c)) { avenir.push(c); }
     else if (j <= COMPRENDRE_LE_CADRE_JOURS_RECENT) {
       var k = c.date.slice(0, 7);
       if (!index[k]) { index[k] = { cle: k, items: [] }; mois.push(index[k]); }
@@ -1505,7 +1516,11 @@ function _comprendreLeCadreVueRecente(liste, aujourdhui) {
     nb++;
     if (_comprendreLeCadreEstNouveau(c, aujourdhui)) { nbNouveaux++; }
   });
-  avenir.sort(function (a, b) { return a.date > b.date ? 1 : (a.date < b.date ? -1 : 0); });
+  avenir.sort(function (a, b) {
+    var sa = _comprendreLeCadreAttendDate(a), sb = _comprendreLeCadreAttendDate(b);
+    if (sa !== sb) { return sa ? 1 : -1; }   // sans date fixée : à la fin
+    return a.date > b.date ? 1 : (a.date < b.date ? -1 : 0);
+  });
   return { avenir: avenir, mois: mois, nb: nb, nbNouveaux: nbNouveaux, depuis: _comprendreLeCadreDateMoinsJours(aujourdhui, COMPRENDRE_LE_CADRE_JOURS_RECENT) };
 }
 
@@ -1722,7 +1737,7 @@ function _comprendreLeCadreRepereCarte(nv) { return nv ? '<span class="nv-droite
 // `nv` (facultatif, page « Nouveautés », consigne 741) : { theme, icone, devant } en HTML. La carte prend alors le thème court et son icône, sans la pastille « Nouveau » (la page a sa propre zone). Aucune carte ne s'ouvre d'office, ici comme là-bas.
 // `avecFiche` (page « Nouveautés ») : si le changement a une fiche liée, un second niveau de lecture la propose en entier, lue sur place.
 function _comprendreLeCadreRenduCarteChangement(c, aujourdhui, extra, avecFiche, nv) {
-  var nouveau = !nv && _comprendreLeCadreEstNouveau(c, aujourdhui), futur = c.date > aujourdhui;
+  var nouveau = !nv && _comprendreLeCadreEstNouveau(c, aujourdhui), futur = c.date > aujourdhui || _comprendreLeCadreAttendDate(c);
   return '<details class="comprendre-le-cadre-chg' + (nv ? ' nv-carte' : '') + (nouveau ? ' comprendre-le-cadre-chg--nouveau' : '') + (futur ? ' comprendre-le-cadre-chg--avenir' : '') + '">' +
     '<summary class="comprendre-le-cadre-chg-resume">' +
       '<span class="comprendre-le-cadre-chg-pastilles">' + (nv ? nv.devant : _comprendreLeCadrePastilleNouveau(c, aujourdhui)) + _comprendreLeCadrePastilleDate(c, aujourdhui) +
@@ -3337,7 +3352,7 @@ function comprendreLeCadreLireElements(suite, tout) {
     if (!infos) { suite(null); return; }
     _comprendreLeCadreChargerFichesRecentes(function () {
       var liste = [];
-      (infos.liste || []).forEach(function (c) { if (c.date) { var d = _comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')); var st = _comprendreLeCadreStatut(c); liste.push({ type: 'changement', genre: 'officiel', statut: st.code, statutDate: st.date, titre: c.titre, date: c.date, dates: [d.vigueur, d.publie, d.presente].filter(Boolean), domaine: c.domaine, ref: c }); } });
+      (infos.liste || []).forEach(function (c) { if (c.date) { var d = _comprendreLeCadreDatesDuType(_comprendreLeCadreChampBloc(c, 'Type')); var st = _comprendreLeCadreStatut(c); liste.push({ type: 'changement', genre: 'officiel', statut: st.code, statutDate: st.date, titre: c.titre, date: c.date, attendDate: _comprendreLeCadreAttendDate(c), dates: [d.vigueur, d.publie, d.presente].filter(Boolean), domaine: c.domaine, ref: c }); } });
       (_comprendreLeCadreFichesRecentes || []).forEach(function (f) {
         if (f && f.date) { liste.push({ type: 'fiche', genre: f.ajoutee ? 'nouvelle' : 'maj', id: f.id, titre: f.titre, date: f.ajoutee ? f.ajoutee : f.date, rayon: f.rayon, ref: f }); }
       });
@@ -4293,7 +4308,7 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreRenduCarteChangement: _comprendreLeCadreRenduCarteChangement, _comprendreLeCadreRenduChangementsParDomaine: _comprendreLeCadreRenduChangementsParDomaine,
     _comprendreLeCadreFichesRecentesVue: _comprendreLeCadreFichesRecentesVue,
     _comprendreLeCadreDateMoinsJours: _comprendreLeCadreDateMoinsJours,
-    _comprendreLeCadreEstNouveau: _comprendreLeCadreEstNouveau,
+    _comprendreLeCadreEstNouveau: _comprendreLeCadreEstNouveau, _comprendreLeCadreAttendDate: _comprendreLeCadreAttendDate,
     _comprendreLeCadreVueRecente: _comprendreLeCadreVueRecente,
     _comprendreLeCadreTrimestres: _comprendreLeCadreTrimestres,
     _comprendreLeCadreMoisRecents: _comprendreLeCadreMoisRecents,

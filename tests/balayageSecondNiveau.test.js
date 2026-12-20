@@ -59,12 +59,12 @@ test('tout projet ou texte pas encore adopté porte une ligne « Statut » (il v
   });
 });
 
-test('page « Nouveautés » : les mesures en discussion sont à part, les abandonnées y restent 60 jours', () => {
+test('page « Nouveautés » : « En discussion » ne garde que ce qui n’est pas décidé (consigne 1010)', () => {
   const L = require('../modules/nouveautes/logique.js');
   const el = (statut, statutDate) => ({ type: 'changement', genre: 'officiel', date: '2026-12-11', statut: statut, statutDate: statutDate, ref: { verifie: '2026-12-13' } });
   const r = L.nvRepartir('regles', [el('discussion'), el('abandonne', '2026-12-10'), el('abandonne', '2026-09-01'), el('')], '2026-12-13');
-  assert.equal(r.discussion.length, 2);
-  assert.equal(r.neufs.length, 2);
+  assert.equal(r.discussion.length, 1);
+  assert.equal(r.neufs.length, 3);   // les abandonnées passent par « Nouveau » la semaine où elles arrivent
   assert.ok(!r.neufs.concat(r.reste, r.attente, r.avenir).some((e) => e.statut === 'discussion'));
 });
 
@@ -84,3 +84,20 @@ test('un bouton de source ne dit « officielle » que pour un site officiel', ()
   assert.equal(html.split('Ouvrir la source officielle').length - 1, 1);
   assert.ok(html.includes('Lire sur moneyvox.fr') && html.includes('Source : MoneyVox, un article.'));
 });
+
+test('une mesure redevient « Nouveau » le jour où elle s’applique ; un vote sans date reste « À venir » (consigne 1010)', () => {
+  const L = require('../modules/nouveautes/logique.js');
+  const M = require('../modules/comprendre-le-cadre/index.js');
+  const carte = (titre, type, statut) => M._comprendreLeCadreAplatirChangements([{ publie_le: '2026-12', corps: '## D\n\n### ' + titre + '\n\nType : ' + type + '\n\nStatut : ' + statut + '\n\nVérifié le : 2026-12-19\n' }])[0];
+  const date = carte('Datée', 'loi, application à compter du 2027-01-01.', 'voté le 2026-12-18');
+  const sans = carte('Sans date', 'loi, votée le 18/12/2026, pas encore publiée.', 'voté le 2026-12-18');
+  const attente = carte('Publiée sans date', 'loi, date pas encore fixée.', 'confirmé le 2026-12-19');
+  assert.equal(M._comprendreLeCadreEstNouveau(date, '2026-12-31'), false);
+  assert.equal(M._comprendreLeCadreEstNouveau(date, '2027-01-01'), true);
+  assert.equal(M._comprendreLeCadreEstNouveau(date, '2027-01-08'), false);
+  assert.equal(L.nvEstRecent('regles', { type: 'changement', statut: 'vote', date: date.date, ref: date }, '2027-01-03'), true);
+  assert.deepEqual([date, sans, attente].map((c) => M._comprendreLeCadreAttendDate(c)), [false, true, true]);
+  const vue = M._comprendreLeCadreVueRecente([sans, date], '2026-12-20');
+  assert.deepEqual(vue.avenir.map((c) => c.titre), ['Datée', 'Sans date']);
+});
+

@@ -152,25 +152,21 @@ function nvDateArrivee(entree, e) {
   return e.date || '';
 }
 function nvEstRecent(entree, e, aujIso) {
-  var d = nvDateArrivee(entree, e);
-  if (!d) { return false; }
-  var j = nvJoursEntreIso(d, aujIso);
-  return j >= 0 && j < NV_JOURS_NOUVEAU;
+  var semaine = function (d) { if (!d) { return false; } var j = nvJoursEntreIso(d, aujIso); return j >= 0 && j < NV_JOURS_NOUVEAU; };
+  // Une mesure qui commence à s'appliquer redevient « Nouveau » pendant une semaine (consigne 1010), sauf si elle n'est pas décidée ou est abandonnée.
+  if (entree === 'regles' && e && e.type === 'changement' && e.statut !== 'discussion' && e.statut !== 'abandonne' && semaine(e.ref && e.ref.enVigueur)) { return true; }
+  return semaine(nvDateArrivee(entree, e));
 }
 // Ce qui compte sur le porte-voix : les « Nouveau » pas encore regardés.
 function nvACompter(m, entree, liste, aujIso) { return nvNonVus(m, entree, (liste || []).filter(function (e) { return nvEstRecent(entree, e, aujIso); })); }
-// Une mesure abandonnée reste 60 jours avec les mesures en discussion (la personne qui en a entendu parler doit le savoir), puis rejoint l'historique.
-var NV_JOURS_ABANDON = 60;
-function nvEnDiscussion(e, aujIso) {
-  if (e.statut === 'discussion') { return true; }
-  return e.statut === 'abandonne' && !!e.statutDate && nvJoursEntreIso(e.statutDate, aujIso) <= NV_JOURS_ABANDON;
-}
+// « En discussion » ne garde que ce qui n'est pas décidé (consigne 1010) : une mesure abandonnée en sort tout de suite, passe une semaine dans « Nouveau », puis se lit dans « Abandonné ».
+function nvEnDiscussion(e) { return e.statut === 'discussion'; }
 // Répartit une liste déjà filtrée et triée : `neufs` (zone verte), `avenir` (date après aujourd'hui, nouveaux compris), `attente` (à venir pas nouveaux : zone jaune de « Tout »), `reste` (mois par mois).
 // `discussion` (zone rose, consigne 853) : les mesures non décidées, à part ; elles ne sont jamais ailleurs.
 function nvRepartir(entree, liste, aujIso) {
   var r = { neufs: [], avenir: [], attente: [], reste: [], discussion: [] };
   (liste || []).forEach(function (e) {
-    if (nvEnDiscussion(e, aujIso)) { r.discussion.push(e); return; }
+    if (nvEnDiscussion(e)) { r.discussion.push(e); return; }
     var neuf = nvEstRecent(entree, e, aujIso), av = nvReglesAvenir(e, aujIso);
     if (neuf) { r.neufs.push(e); }
     if (av) { r.avenir.push(e); }
@@ -232,7 +228,8 @@ function nvJoursEntreIso(debut, fin) {
   var a = String(debut).split('-'), b = String(fin).split('-');
   return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000);
 }
-function nvReglesAvenir(el, aujIso) { return !!el.date && el.date > aujIso; }
+// À venir : la date n'est pas arrivée, ou la mesure est décidée sans date d'application (consigne 1010, `attendDate` posé à la lecture des cartes).
+function nvReglesAvenir(el, aujIso) { return !!el.attendDate || (!!el.date && el.date > aujIso); }
 // Période : 'avenir', '7', '30', '60' (jours écoulés, sans l'à venir), 'anciens' (plus de 60 jours), 'tout'.
 function nvReglesDansPeriode(el, p, aujIso) {
   if (p === 'tout' || !p) { return true; }
@@ -272,6 +269,7 @@ function nvReglesFiltrer(liste, f, ctx, sauf) {
   return out.sort(function (a, b) {
     var aa = nvReglesAvenir(a, ctx.aujIso), ab = nvReglesAvenir(b, ctx.aujIso);
     if (aa !== ab) { return aa ? -1 : 1; }
+    if (aa && !a.attendDate !== !b.attendDate) { return a.attendDate ? 1 : -1; }   // sans date fixée : après celles qui en ont une
     if (a.date === b.date) { return 0; }
     return aa ? (a.date < b.date ? -1 : 1) : (a.date < b.date ? 1 : -1);
   });

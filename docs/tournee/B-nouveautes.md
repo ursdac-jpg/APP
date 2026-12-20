@@ -15,7 +15,7 @@
    - sinon : `detail`, le texte complet (« Lire plus d'informations »), écrit d'après la page officielle ouverte : « # Ce qui change », « # Où on en est aujourd'hui », « # Qui est concerné », « # Que faire » ; pour une règle pas encore en vigueur, « Ce qui est annoncé » et « Ce qui n'est pas encore décidé ». Phrases courtes, aucun sigle non expliqué, aucun chiffre ni date absent de la page lue, 3 000 signes au plus.
    `controler` refuse un changement qui n'a ni l'un ni l'autre.
 6 ter. **Les mesures « En discussion »** (consignes 851 et 853, point `B.en-discussion`), à chaque tournée :
-   - **chaque** changement qui porte « Statut : en discussion » (`grep -rn "Statut : en discussion" modules/comprendre-le-cadre/contenu/balayage`) : ouvrir la page officielle et dire où cela en est. Trois issues : toujours en débat (mettre à jour le texte « Où cela en est » et « Vérifié le ») ; **décidé** (texte publié) : réécrire « Type », « Ce qui change » et le « detail » en explication complète, comme les autres changements, et remplacer le statut par « confirmé le AAAA-MM-JJ » ; **voté par le Parlement mais pas encore publié au Journal officiel** : réécrire la carte de la même façon avec « voté le AAAA-MM-JJ » (pastille « Voté »), dire qu’il n’est pas encore officiel, puis passer à « confirmé le » à la publication ; **abandonné** ou retiré du texte voté : « abandonné le AAAA-MM-JJ » et dire en une phrase que la mesure ne s'appliquera pas (jamais effacé : des personnes en ont entendu parler) ;
+   - **chaque** changement qui porte « Statut : en discussion » (`grep -rn "Statut : en discussion" modules/comprendre-le-cadre/contenu/balayage`) : ouvrir la page officielle et dire où cela en est. Trois issues : toujours en débat (mettre à jour le texte « Où cela en est » et « Vérifié le ») ; **décidé** (texte publié) : réécrire « Type », « Ce qui change » et le « detail » en explication complète, comme les autres changements, et remplacer le statut par « confirmé le AAAA-MM-JJ » ; **voté par le Parlement mais pas encore publié au Journal officiel** : réécrire la carte de la même façon avec « voté le AAAA-MM-JJ » (pastille « Voté »), dire qu’il n’est pas encore officiel, puis passer à « confirmé le » à la publication ; **abandonné** ou retiré du texte voté : « abandonné le AAAA-MM-JJ » et dire en une phrase que la mesure ne s'appliquera pas (jamais effacé : des personnes en ont entendu parler). Dans les trois derniers cas, mettre « Vérifié le » à la date du jour : c’est ce qui place la carte dans « Nouveau » pendant une semaine. Le rangement suit tout seul (tableau « Où va une carte », à la fin de ce fichier) ;
    - **chercher de nouveaux sujets** sur les sites de `data/sitesSuivi.js` (la liste montrée aux personnes) et plus largement : ce qui touche le budget des personnes (prix, aides, impôt, santé, logement, transports). Un média sert à être prévenu ; la carte cite le texte officiel dès qu'il existe, sinon le dit ;
    - « nature » d'une mesure non décidée : écrire « projet de loi », « proposition de loi » ou « pas encore adopté » (le statut « en discussion » est alors ajouté tout seul), « en_vigueur » : « sans objet ».
 
@@ -33,3 +33,21 @@
 `node scripts/tournee.js passage B fait "<n propositions>"`
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire C : `docs/tournee/C-fiches.md`), sans attendre Denis.
+
+## Où va une carte dans « Nouveautés » (consigne 1010, Denis, 20/12/2026)
+
+| Situation de la mesure | Onglet | Combien de temps | Ce qui la fait changer de place |
+|---|---|---|---|
+| Pas encore décidée (« Statut : en discussion ») | En discussion | tant que rien n’est décidé | un vote, une publication ou un abandon |
+| Votée ou publiée, date à venir | À venir | jusqu’au jour où elle s’applique | la date arrive (toute seule) |
+| Votée sans date d’application | À venir, après les dates connues | jusqu’à ce qu’une date soit connue | la date est écrite dans « Type » |
+| Commence à s’appliquer | Nouveau | 7 jours | après 7 jours : Tout, à son mois |
+| Abandonnée ou retirée | Abandonné, et Nouveau les 7 premiers jours | Abandonné : sans limite | rien |
+| Carte ajoutée ou vérifiée ici | Nouveau (en plus de sa place) | 7 jours | la date « Vérifié le » |
+
+« Tout » montre toutes les cartes. Ce que la tournée doit écrire pour que le rangement soit juste :
+
+- la date d’application dans « Type » : « en vigueur le AAAA-MM-JJ » ou « application à compter du AAAA-MM-JJ » ;
+- une mesure publiée qui attend sa date : « date pas encore fixée » dans « Type », sinon elle sort de « À venir » ;
+- à chaque changement de statut : « Statut » et « Vérifié le » à la date du jour ;
+- un « voté » dont la date est passée reste à confirmer au Journal officiel.
