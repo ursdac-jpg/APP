@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les boutons se remplissent avant de se ranger</title>
+<style>
+  :root { --fond: #eef1f6; --carte: #fff; --trait: #c9d2de; --texte: #0b1a33; --doux: #4a5b6e; --accent: #0a58ca; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #0e1218; --carte: #1b212c; --trait: #46516a; --texte: #e8edf5; --doux: #a8b3c4; --accent: #7db1ff; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--fond); color: var(--texte); font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; }
+  #panneau { background: var(--carte); border-bottom: 2px solid var(--trait); padding: .5rem .8rem .6rem; }
+  #panneau[hidden] { display: none; }
+  .rang { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: .35rem; }
+  .rang b { font-size: .85rem; color: var(--doux); }
+  input[type="number"] { width: 3.6rem; }
+  input, select, button { font: inherit; color: var(--texte); background: var(--carte); border: 1px solid var(--trait); border-radius: 6px; padding: .2rem .45rem; }
+  button { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .entete { display: flex; align-items: center; gap: .8rem; }
+  .entete strong { font-size: 1rem; }
+  #chrono { color: var(--doux); }
+  #fermer { margin-left: auto; font-size: 1.1rem; line-height: 1; padding: .25rem .6rem; }
+  #rouvrir { position: fixed; left: 8px; bottom: 8px; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #rouvrir[hidden] { display: none; }
+  #scene { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  #appli { border: 0; width: 100%; height: 100%; background: #fff; }
+  body.telephone #appli { width: 375px; border-left: 2px solid var(--trait); border-right: 2px solid var(--trait); }
+  #souci { margin: 1rem; padding: .8rem 1rem; border: 2px solid #b45309; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<div id="panneau">
+  <div class="entete">
+    <strong>Réglages de la maquette</strong>
+    <span id="chrono" role="status"></span>
+    <button type="button" id="fermer" aria-label="Fermer les réglages" title="Fermer les réglages">×</button>
+  </div>
+  <div class="rang">
+    <label>Le remplissage <select id="variante">
+      <option value="fin" selected>les 5 dernières secondes (ma recommandation)</option>
+      <option value="tout">sur toute la durée (votre idée)</option>
+      <option value="non">aucun, comme aujourd’hui</option>
+    </select></label>
+    <label>Forme <select id="forme"><option value="cote" selected>le bleu avance vers le côté où le bouton part (votre idée)</option><option value="monte">le bouton se remplit de bas en haut</option><option value="fonce">tout le bouton fonce</option></select></label>
+    <label>Couleur <select id="couleur"><option value="22" selected>douce</option><option value="42">marquée</option></select></label>
+  </div>
+  <div class="rang">
+    <label>Souris posée sur le bouton <select id="souris"><option value="arrete" selected>le remplissage s’arrête</option><option value="continue">il continue</option></select></label>
+    <label>Écran <select id="ecran"><option value="ordi" selected>ordinateur</option><option value="tel">téléphone</option></select></label>
+    <button type="button" id="rejouer">Rejouer l’arrivée</button>
+  </div>
+</div>
+<button type="button" id="rouvrir" hidden>Réglages</button>
+<div id="scene"><iframe id="appli" title="L’application" src="../index.html"></iframe></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var appli = $('appli');
+
+  if (location.protocol === 'file:') {
+    $('scene').innerHTML = '<p id="souci"><strong>Cette maquette a besoin du serveur.</strong> Ouvrez-la depuis le serveur de développement (adresse qui commence par « http://localhost »), pas par un double-clic sur le fichier.</p>';
+    return;
+  }
+
+  window.REGLAGES = function () { return { variante: $('variante').value, forme: $('forme').value, couleur: +$('couleur').value, souris: $('souris').value }; };
+  window.CHRONO = function (texte) { $('chrono').textContent = texte; };
+
+  /* ---------- Le remplissage, ajouté À L'INTÉRIEUR de l'application (le rangement, lui, est déjà le vrai) ---------- */
+  function remplissage() {
+    var pause = { gauche: 0, intro: 0, droite: 0 }, range = {}, avant = Date.now();
+    var origine = window.brDoitRanger;
+    window.brDoitRanger = function (etat, nom, contexte) {
+      return origine(etat, nom, Object.assign({}, contexte, { ms: contexte.ms - pause[nom] }));
+    };
+    function peindre(b, part, r, nom) {
+      var teinte = 'color-mix(in srgb, var(--accent) ' + r.couleur + '%, transparent)';
+      var pc = Math.round(part * 1000) / 10;
+      /* Vers le côté : les boutons de gauche se remplissent de droite à gauche, ceux de droite de gauche à droite. */
+      var sens = r.forme === 'monte' ? 'to top' : (nom === 'gauche' ? 'to left' : 'to right');
+      b.style.backgroundImage = (part > 0 && r.forme !== 'fonce') ? 'linear-gradient(' + sens + ', ' + teinte + ' ' + pc + '%, transparent ' + pc + '%)' : '';
+      b.style.backgroundColor = (part > 0 && r.forme === 'fonce') ? 'color-mix(in srgb, var(--accent) ' + (part * r.couleur).toFixed(1) + '%, var(--bg-card))' : '';
+    }
+    setInterval(function () {
+      var r = window.parent.REGLAGES(), t = Date.now(), pas = t - avant; avant = t;
+      var accueil = _brSurAccueil();
+      BR_NOMS.forEach(function (nom) {
+        var attend = _brEtat[nom] === 'attente';
+        var retenu = attend && r.souris === 'arrete' && (_brOccupe(nom) || (nom === 'gauche' && !!document.getElementById('messageAffichage')));
+        if (retenu) { pause[nom] += pas; }
+        if (!attend && !range[nom]) { range[nom] = t; }
+        var ms = t - _brDepart - pause[nom], delai = BR_DELAIS[nom], part = 0;
+        if (attend && accueil && !(nom === 'intro' && _brPremiereVisite)) {
+          part = r.variante === 'tout' ? ms / delai : (r.variante === 'fin' ? (ms - (delai - 5000)) / 5000 : 0);
+          part = Math.max(0, Math.min(1, part));
+        }
+        /* Le bouton reste plein le temps de glisser derrière sa flèche. */
+        if (!attend && _brEtat[nom] === 'range' && t - range[nom] < 400) { return; }
+        BR_GROUPES[nom].boutons.forEach(function (id) {
+          var b = document.getElementById(id);
+          if (!b) { return; }
+          var reste = id === 'btnNouveautes' && _brNombreNouveautes() > 0;   // le haut-parleur reste : il ne se remplit pas
+          peindre(b, reste ? 0 : part, r, nom);
+        });
+      });
+      var fini = BR_NOMS.every(function (n) { return _brEtat[n] !== 'attente'; });
+      window.parent.CHRONO(fini ? 'tout est rangé' : 'arrivée il y a ' + Math.floor((t - _brDepart) / 1000) + ' s');
+    }, 100);
+  }
+
+  function installer() {
+    var w = appli.contentWindow, d = appli.contentDocument;
+    if (!d || !d.body || w.__remplissage || !w.brDoitRanger) { return; }
+    w.__remplissage = true;
+    var s = d.createElement('script');
+    s.textContent = '(' + remplissage.toString() + ')();';
+    d.body.appendChild(s);
+  }
+  appli.addEventListener('load', installer);
+  if (appli.contentDocument && appli.contentDocument.readyState === 'complete') { installer(); }
+
+  function rejouer() {
+    try { appli.contentWindow.sessionStorage.removeItem('aps_repli_boutons'); } catch (e) { /* pas grave */ }
+    appli.src = '../index.html?essai=' + Date.now();
+  }
+  ['variante', 'forme', 'couleur', 'souris'].forEach(function (id) { $(id).addEventListener('change', rejouer); });
+  $('rejouer').addEventListener('click', rejouer);
+  $('ecran').addEventListener('change', function () { document.body.classList.toggle('telephone', this.value === 'tel'); rejouer(); });
+  $('fermer').addEventListener('click', function () { $('panneau').hidden = true; $('rouvrir').hidden = false; });
+  $('rouvrir').addEventListener('click', function () { $('panneau').hidden = false; $('rouvrir').hidden = true; });
+})();
+</script>
+</body>
+</html>

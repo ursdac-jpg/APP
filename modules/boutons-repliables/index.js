@@ -5,6 +5,7 @@
    - Les boutons glissent derrière la flèche (feuille de style : classes repli-gauche, repli-intro, repli-droite sur <body>) ; rien d'autre ne bouge.
    - Un bouton rangé qui clignote, ou dont le panneau est ouvert, sort seul (classe br-sorti), puis repart. La sortie ne dépend d'aucune animation.
    - La flèche de gauche porte le chiffre des Nouveautés tant que le haut-parleur est rangé, et le point rouge quand le son des films est coupé.
+   - Les dernières secondes avant de se ranger, les boutons se remplissent de bleu (classe br-remplit) ; le compte à rebours s'arrête tant que la personne est sur l'un d'eux.
    - L'ampoule sort après un long moment sans action sur une page (jamais sur l'accueil), et repart à l'action suivante.
    ============================================================ */
 
@@ -16,6 +17,10 @@ var _brCleDejaVenu = 'aps_disquette_decouverte_vue';
 var _brPremiereVisite = false;
 var _brDepart = 0;
 var _brTic = null;
+var _brDernierTic = 0;
+var _brPause = {};         // groupe -> temps (ms) pendant lequel son compte à rebours est resté arrêté
+var _brRangeLe = {};       // groupe -> heure de son rangement tout seul
+var BR_DUREE_GLISSE = 400; // le bouton reste plein le temps de glisser derrière sa flèche
 var _brDebutSignal = {};   // identifiant du bouton -> heure du début de son clignotement
 var _brDerniereAction = 0;
 var _brAmpouleDehors = false;
@@ -102,6 +107,26 @@ function brPlacerBoutons() {
   _brClasse(document.body, 'br-nv-sorti', sortisGauche.indexOf('btnNouveautes') !== -1);
 }
 
+function _brTemps(nom) { return Date.now() - _brDepart - (_brPause[nom] || 0); }
+
+// Remplit les boutons qui vont se ranger. Le haut-parleur ne se remplit pas tant qu'il a des nouveautés : il ne part pas.
+function brPeindre() {
+  var accueil = _brSurAccueil(), nouveautes = _brNombreNouveautes();
+  var reduit = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  BR_NOMS.forEach(function (nom) {
+    if (accueil && _brEtat[nom] === 'range' && Date.now() - (_brRangeLe[nom] || 0) < BR_DUREE_GLISSE) { return; }
+    var part = brPartRemplie(_brEtat, nom, {
+      ms: _brTemps(nom), accueil: accueil, premiereVisite: _brPremiereVisite, visite: !!_brAvantVisite, mouvementReduit: reduit });
+    BR_GROUPES[nom].boutons.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) { return; }
+      var p = (id === 'btnNouveautes' && nouveautes > 0) ? 0 : part;
+      if (p > 0) { b.style.setProperty('--br-part', (p * 100).toFixed(1) + '%'); }
+      _brClasse(b, 'br-remplit', p > 0);
+    });
+  });
+}
+
 // Pose tout ce qui dépend de l'état : classes sur <body>, textes des flèches, boutons sortis.
 function brAppliquer() {
   BR_NOMS.forEach(function (nom) {
@@ -118,6 +143,7 @@ function brAppliquer() {
     }
   });
   brPlacerBoutons();
+  brPeindre();
   if (typeof window._ajusterBoutonRetourModuleExterne === 'function') { window._ajusterBoutonRetourModuleExterne(); }
 }
 
@@ -133,18 +159,27 @@ function _brSignalerFleche(nom) {
 
 // Range les groupes dont le temps est venu. Tourne tant qu'un groupe attend.
 function brTic() {
-  var accueil = _brSurAccueil(), change = false;
+  var accueil = _brSurAccueil(), change = false, maintenant = Date.now(), pas = maintenant - _brDernierTic;
+  _brDernierTic = maintenant;
   BR_NOMS.forEach(function (nom) {
+    var occupe = _brOccupe(nom), message = !!document.getElementById('messageAffichage');
+    // La personne est sur un bouton du groupe (ou le message occupe la place) : le compte à rebours et le remplissage s'arrêtent.
+    if (_brEtat[nom] === 'attente' && (occupe || (nom === 'gauche' && message))) { _brPause[nom] = (_brPause[nom] || 0) + pas; }
     var oui = brDoitRanger(_brEtat, nom, {
-      ms: Date.now() - _brDepart, accueil: accueil, premiereVisite: _brPremiereVisite, occupe: _brOccupe(nom),
-      messageAffiche: !!document.getElementById('messageAffichage'), visite: !!_brAvantVisite });
+      ms: _brTemps(nom), accueil: accueil, premiereVisite: _brPremiereVisite, occupe: occupe,
+      messageAffiche: message, visite: !!_brAvantVisite });
     if (!oui) { return; }
     _brEtat = brRangerSeul(_brEtat, nom);
+    _brRangeLe[nom] = maintenant;
     change = true;
     if (accueil) { _brSignalerFleche(nom); }
   });
-  if (change) { _brEcrireSession(); brAppliquer(); }
-  if (_brTic && !BR_NOMS.some(function (n) { return _brEtat[n] === 'attente'; })) { clearInterval(_brTic); _brTic = null; }
+  if (change) { _brEcrireSession(); brAppliquer(); } else { brPeindre(); }
+  if (_brTic && !BR_NOMS.some(function (n) { return _brEtat[n] === 'attente'; })) {
+    clearInterval(_brTic);
+    _brTic = null;
+    setTimeout(brPeindre, BR_DUREE_GLISSE + 50);
+  }
 }
 
 function _brRoute() { return document.documentElement.getAttribute('data-route') || 'cv'; }
@@ -264,11 +299,12 @@ function brInitialiser() {
   _brPremiereVisite = _brLirePremiereVisite();
   if (_brPremiereVisite && _brEtat.intro === 'attente') { _brClasse(document.getElementById('btnIntroduction'), 'br-decouverte', true); }
   _brDepart = Date.now();
+  _brDernierTic = _brDepart;
   _brDerniereAction = _brDepart;
   _brRecopierPastille();
   _brSuivreRetour();
   brAppliquer();
-  _brTic = setInterval(brTic, 500);
+  _brTic = setInterval(brTic, 100);
   setInterval(_brSurveillerAmpoule, 1000);
 }
 if (typeof document !== 'undefined') {

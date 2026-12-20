@@ -1,7 +1,7 @@
 /* Film « Modèle, couleur, formes » (clé de geste : choix-simple-cv), en haut du panneau « La mise en page » quand il est en MODE SIMPLE (consignes 762 et 775, décision de Denis du 10/12/2026 :
    un nom bien distinct de « Voir les réglages du CV », qui reste le film de « Plus d'options »). Même fabrication que les autres films : voix Kokoro, frise de repères (un passage = un repère, `cle` de 40 signes au plus).
-   Douze passages, dans l'ORDRE DE L'ÉCRAN, de haut en bas : le CV déjà rempli, le dé, la mise en page, les quatre boutons de formes, voir en grand, la présentation des expériences, les modèles, la couleur,
-   les formes géométriques, le résumé, plus d'options, valider.
+   Les passages suivent l'ORDRE DE L'ÉCRAN, de haut en bas : le CV déjà rempli, le dé, la mise en page, les quatre boutons de formes, voir en grand, la présentation des expériences, les modèles, la couleur,
+   les formes géométriques, le résumé, la feuille (A4 ou A5), plus d'options, valider.
    Règles de voix : aucun chiffre ni nombre de modèles (il change), jamais le mot « IA », « votre texte ne change jamais » dit une seule fois, mots simples, pas de « on », pas de félicitations.
    Hasard : la graine est fixée DANS LE NAVIGATEUR DE TOURNAGE seulement, pour que le dé donne de beaux résultats. Ne rien cliquer avant le premier dé. */
 const { dormir } = require('../lib');
@@ -21,6 +21,7 @@ module.exports = {
     { id: 's8', cle: 'La couleur', voix: 'La couleur : une pastille pour la choisir, ou la dernière pour en prendre une autre. Le bouton dégradé donne aux bandeaux et aux colonnes de couleur un fond qui passe en douceur d’une teinte à l’autre. Les deux flèches à côté choisissent le sens. Elles sont grisées tant que le dégradé est éteint, ou si le modèle n’a ni bandeau ni colonne de couleur.', sous_titre: 'La couleur : une pastille, une autre couleur, ou le dégradé.' },
     { id: 's9', cle: 'Les formes géométriques', voix: 'Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page.', sous_titre: 'Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.' },
     { id: 's10', cle: 'Le résumé du CV', voix: 'Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu.', sous_titre: 'Résumé : ce qui est affiché, et le nombre de pages.' },
+    { id: 'sf', cle: 'La feuille : A4 ou A5', voix: 'En bas, choisissez la taille de la feuille : A4, la feuille habituelle, ou A5, la moitié, pour un mini CV à donner en main propre. En A5, choisissez la feuille debout ou couchée, puis un ou deux CV par feuille. Avec deux, il ne reste qu’à couper. Les boutons en gris ne servent qu’au CV en A4.', sous_titre: 'La feuille : A4, ou A5 pour un mini CV. Un ou deux par feuille.' },
     { id: 's11', cle: 'Plus d’options', voix: 'Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau.', sous_titre: 'Plus d’options : tous les réglages détaillés.' },
     { id: 's12', cle: 'Valider le CV', voix: 'Quand votre CV vous plaît, validez-le avec le bouton du bas de l’écran.', sous_titre: 'Quand votre CV vous plaît : Valider le CV.' }
   ],
@@ -123,6 +124,24 @@ module.exports = {
     await vers('#msResume', 260);
     await o.cliquer(p.locator('#msResume > summary'), 650); await dormir(1.8);
     await o.finDeVoix(0.3);
+    await o.bloc('sf');
+    await vers('#msFormat', 330);
+    const feuille = (s) => p.locator('#msFormat ' + s);
+    // Au téléphone, le CV est plus haut que la ligne : on remonte le montrer après chaque choix.
+    const voirCV = async () => { if (o.tel) { await vers('#zonePdfInlineCV', 130); await dormir(1.5); } };
+    await o.cliquer(feuille('[data-mep-format-simple^="a5"]'), 700); await dormir(2.0); await voirCV();
+    await vers('#msFormat', 330);
+    await o.cliquer(feuille('[data-mep-format-simple="a5-paysage"]'), 700); await dormir(1.8); await voirCV();
+    await vers('#msFormat', 330);
+    await o.cliquer(feuille('[data-mep-format-simple="a5-portrait"]'), 700); await dormir(1.4);
+    await vers('#msFormat', 330);
+    await o.cliquer(feuille('[data-mep-parfeuille="2"]'), 700); await dormir(2.4); await voirCV();
+    await vers('#msFormat', 330);
+    await o.cliquer(feuille('[data-mep-parfeuille="1"]'), 700); await dormir(1.4);
+    await o.finDeVoix(0.3);
+    // retour au CV en A4 : la suite du film montre le CV de départ
+    await vers('#msFormat', 330);
+    await o.cliquer(feuille('[data-mep-format-simple^="a4"]'), 650); await dormir(1.2);
     await o.bloc('s11');
     await o.survol(p.locator('#msOptionsLigne:visible, #msOptions:visible').first(), 700); await dormir(0.8);
     await o.finDeVoix(0.3);

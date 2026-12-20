@@ -6680,11 +6680,10 @@ body.repli-intro #btnIntroduction,
 body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier) {
   opacity: 0; visibility: hidden; pointer-events: none; transition: transform .3s ease, opacity .25s ease, visibility 0s .3s;
 }
-/* Un bouton rangé qui a quelque chose à dire sort seul (classe br-sorti), avec une ombre pour se détacher du texte qu'il recouvre. */
+/* Un bouton rangé qui a quelque chose à dire sort seul (classe br-sorti). Il garde sa taille et son aspect habituels : aucun contour ajouté (Denis, 20/12/2026). */
 body.repli-gauche :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-sorti,
 body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier).br-sorti {
   transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition: transform .3s ease, opacity .25s ease, visibility 0s, left .3s ease;
-  box-shadow: 0 0 0 3px var(--bg-card), 0 6px 18px rgba(0,0,0,.35);
 }
 /* Ceux de gauche viennent contre la flèche, à la place de la roue puis à côté. */
 :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-0 { left: 20px; }
@@ -6698,6 +6697,9 @@ body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier).br-so
   :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-3 { left: 158px; }
 }
 body.br-nv-sorti #flechePastille { display: none; }
+/* Les dernières secondes avant de se ranger, le bouton se remplit de bleu clair vers le côté où il part (consigne 1021) : ceux de gauche de droite à gauche, les autres de gauche à droite. La part remplie (--br-part) est posée par modules/boutons-repliables. « body » devant : sinon le fond de survol d’un bouton (carnet.css, chargé après) efface le bleu. */
+body :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-remplit { background-image: linear-gradient(to left, color-mix(in srgb, var(--accent) 22%, transparent) var(--br-part), transparent var(--br-part)); }
+body :is(#btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier).br-remplit { background-image: linear-gradient(to right, color-mix(in srgb, var(--accent) 22%, transparent) var(--br-part), transparent var(--br-part)); }
 /* Son des films coupé : le point rouge de la roue est repris au bas de la flèche, quand les boutons sont rangés (le chiffre reste en haut). */
 .fleche-bouton.br-son-coupe::before { content: ""; position: absolute; bottom: -7px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--danger); border: 2px solid var(--bg-card); pointer-events: none; }
 body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes, #btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier), body.repli-sans-transition .fleche-bouton i { transition: none; }

@@ -1474,7 +1474,7 @@
 .mep-mq .ms-seg svg, .mep-mq .ms-ico-aide svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .mep-mq .ms-ico-aide svg { vertical-align: -0.3rem; }
 .mep-mq .ms-note-a5 { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--text); }
-.mep-mq .ms-bas > .ms-note-a5 { flex: 1 1 9rem; align-self: center; }
+
 /* « Un ou deux par feuille » (20/12/2026) : deux dessins côte à côte, à droite de la ligne du format. */
 .mep-mq .ms-seg button.ms-parf { min-width: 46px; padding-left: 4px; padding-right: 4px; }
 .mep-mq .ms-seg button.ms-parf svg.parf-h { width: 34px; height: 26px; stroke-width: 1.7; }

@@ -18,9 +18,9 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **OUVERTURE AU PUBLIC (vérifiée contre le code le 25/11/2026)** : tous les modules sont ouverts au public. Les interrupteurs `*_OUVERT` du code (`BUIA_OUVERT`, `CQCPM_OUVERT`, `CMV_OUVERT`, `INT_OUVERT`, `CSA_OUVERT`, `MESCOMP_OUVERT`, `MC_OUVERT`, `MT_OUVERT`, `UCPM_OUVERT`) valent tous `true` (grep `_OUVERT` pour revérifier ; c'est le code qui fait foi, jamais ce document). Les mentions « fermé » plus bas décrivent l'état d'un chantier À SA DATE, pas l'état d'aujourd'hui.
 
-### [CODÉ le 20/12/2026, reste l’essai de Denis] Boutons de l’accueil qui se rangent et ressortent un par un (consigne 1017) `[effort : haut]`
+### [CLOS le 20/12/2026, validé par Denis] Boutons de l’accueil qui se rangent et ressortent un par un (consigne 1017) `[effort : haut]`
 
-Codé, testé et vérifié au navigateur (ordinateur et 375 px). Reste : l’essai de Denis, dont un vrai téléphone, avant de le noter clos. Détail : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
+Codé, testé, mis en ligne et validé par Denis. Ajouts du même jour (consigne 1021 : remplissage bleu avant le rangement, contour retiré), à essayer par Denis, pas encore en ligne. Ne pas rouvrir sauf dysfonctionnement signalé. Seule suite, à part : les films (`docs/TACHES_VALIDEES.md`). Détail : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
 
 ### [CLOS le 20/12/2026, décision de Denis] Changements récents, rangement des mesures et aide aux démarches en ligne (consignes 1010 et 1012)
 

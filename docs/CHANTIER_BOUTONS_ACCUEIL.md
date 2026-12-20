@@ -1,6 +1,6 @@
 # Chantier : les boutons de l'accueil se rangent et ressortent un par un (consigne 1017)
 
-Décidé avec Denis le 20/12/2026, sur la maquette `docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html` (cible à reproduire). **Codé le 20/12/2026, reste l'essai de Denis** (ordinateur et vrai téléphone). Mode A, effort haut.
+Décidé avec Denis le 20/12/2026, sur la maquette `docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html` (cible à reproduire). **CLOS le 20/12/2026, validé par Denis** après la mise en ligne. Mode A, effort haut.
 
 ## Décisions (toutes prises)
 
@@ -59,10 +59,16 @@ Un commit par tâche, `npm test` et essai dans le navigateur (ordinateur et 375 
 
 Tests Node tous verts ; dans le navigateur, ordinateur et 375 px : ordre et délais, clic sur les flèches, disquette et carnet qui sortent seuls, ampoule après un moment sans action puis clic qui ouvre l'aide, point rouge du son, page intérieure sans rangée, bouton « Revenir à ... », visite guidée, première visite avec le message « Envie de lire plus confortablement ? ». Rangée de boutons sur téléphone : 56 combinaisons sans défaut (`scripts/rendu/balayageBoutonsHaut.js`). Film de la disquette rejoué à blanc.
 
-**Non vérifié** : un vrai téléphone ; les autres films à blanc.
+**Essai de Denis** : validé le 20/12/2026. **Non vérifié** : les autres films à blanc (tâche « Films » dans `TACHES_VALIDEES.md`).
 
 ## Précisions apportées en codant
 
 - Les pistes de côté n'avaient pas de clignotement : une piste de plus fait désormais sortir leur bouton 10 s (sinon il serait resté invisible derrière la flèche).
 - Le bouton « Revenir à ... » garde la rangée en haut tant qu'il est affiché.
 - Quand un bouton est sorti à la main par sa flèche, il reste visible sur les pages suivantes, par-dessus le texte, jusqu'au clic suivant sur la flèche.
+
+## Ajout après la clôture (consigne 1021, 20/12/2026)
+
+- Les 5 dernières secondes, les boutons se remplissent de bleu (couleur douce) vers le côté où ils partent ; le compte à rebours s'arrête tant que la souris est sur un bouton du groupe, qu'un panneau est ouvert ou que le message de lecture confortable occupe la place. Rien sur les appareils qui limitent les animations.
+- Un bouton sorti seul n'a plus de contour ajouté : même taille et même aspect qu'avec les autres.
+- Vérifié au navigateur (ordinateur, 375 px, mode sombre, souris posée). Reste l'essai de Denis.

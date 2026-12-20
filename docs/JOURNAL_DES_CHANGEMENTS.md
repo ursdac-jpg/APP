@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-20 | Accueil, boutons du haut | Ils se remplissent de bleu dans les 5 dernières secondes, vers le côté où ils partent (la souris posée arrête le compte), et un bouton sorti seul ne paraît plus grossi | fait le 2026-12-20
+2026-12-20 | Mon CV, film « Modèle, couleur, formes » | Il montre le choix A4 ou A5, portrait ou paysage, un ou deux CV par feuille ; sur cette ligne, « Plus d’options » est à côté et la phrase sur les boutons gris est retirée | fait le 2026-12-20
 2026-12-20 | Accueil, boutons du haut | Ils se rangent seuls derrière les flèches, sortent un par un quand ils ont quelque chose à dire, l’ampoule vient après un moment sans action, et la page ne bouge plus | fait le 2026-12-20
 2026-12-20 | Mon CV, mini CV | La pastille « Couleur » montre la couleur du modèle A5 affiché | interne
 2026-12-20 | Mon CV | Le dé des formes ne pose plus de découpe là où elle ne se verrait pas | interne

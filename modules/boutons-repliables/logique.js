@@ -26,6 +26,9 @@ var BR_PANNEAU_DU_BOUTON = {
 // Temps passé sur l'accueil avant qu'un groupe se range tout seul (du moins utile au plus utile).
 var BR_DELAIS = { droite: 10000, intro: 15000, gauche: 20000 };
 
+// Les dernières secondes avant le rangement, le bouton se remplit de bleu vers le côté où il part (consigne 1021, 20/12/2026).
+var BR_DUREE_REMPLISSAGE = 5000;
+
 // Un bouton sorti parce qu'il clignote reste dehors le temps du clignotement, jamais davantage.
 var BR_DUREE_SIGNAL = 11000;
 
@@ -94,6 +97,15 @@ function brDoitRanger(etat, nom, contexte) {
   return c.ms >= BR_DELAIS[nom];
 }
 
+// Part remplie (de 0 à 1) des boutons d'un groupe qui attend. contexte : celui de brDoitRanger, plus mouvementReduit (l'appareil limite les animations).
+function brPartRemplie(etat, nom, contexte) {
+  var c = contexte || {};
+  if (!etat || etat[nom] !== 'attente' || !c.accueil || c.visite || c.mouvementReduit) { return 0; }
+  if (nom === 'intro' && c.premiereVisite) { return 0; }
+  var part = (c.ms - (BR_DELAIS[nom] - BR_DUREE_REMPLISSAGE)) / BR_DUREE_REMPLISSAGE;
+  return Math.max(0, Math.min(1, part || 0));
+}
+
 // Un bouton d'un groupe rangé doit-il sortir seul ? contexte : { signal, panneauOuvert, retenu (déjà sorti et pointé), aide, nouveautes (nombre non lu), accueil }.
 function brDoitSortir(etat, id, contexte) {
   var nom = brGroupeDe(id), c = contexte || {};
@@ -130,7 +142,7 @@ function brLibelleFleche(nom, range, sonCoupe) {
 function brEstClassePulse(nomClasse) { return typeof nomClasse === 'string' && /pulse/i.test(nomClasse); }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { BR_GROUPES: BR_GROUPES, BR_NOMS: BR_NOMS, BR_DELAIS: BR_DELAIS, BR_DUREE_SIGNAL: BR_DUREE_SIGNAL, BR_DELAI_AMPOULE: BR_DELAI_AMPOULE, brAmpouleDoitSortir: brAmpouleDoitSortir, BR_PANNEAU_DU_BOUTON: BR_PANNEAU_DU_BOUTON,
+  module.exports = { BR_GROUPES: BR_GROUPES, BR_NOMS: BR_NOMS, BR_DELAIS: BR_DELAIS, BR_DUREE_SIGNAL: BR_DUREE_SIGNAL, BR_DELAI_AMPOULE: BR_DELAI_AMPOULE, BR_DUREE_REMPLISSAGE: BR_DUREE_REMPLISSAGE, brPartRemplie: brPartRemplie, brAmpouleDoitSortir: brAmpouleDoitSortir, BR_PANNEAU_DU_BOUTON: BR_PANNEAU_DU_BOUTON,
     brGroupeDe: brGroupeDe, brEtatInitial: brEtatInitial, brLireEtat: brLireEtat, brEcrireEtat: brEcrireEtat, brEstRange: brEstRange, brBasculer: brBasculer,
     brRangerSeul: brRangerSeul, brDoitRanger: brDoitRanger, brDoitSortir: brDoitSortir, brPlaces: brPlaces, brLibelleFleche: brLibelleFleche, brEstClassePulse: brEstClassePulse };
 }

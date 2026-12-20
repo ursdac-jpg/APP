@@ -1881,7 +1881,7 @@ Denis : la disquette qui pulse à l’arrivée attire l’œil sur une fonction 
 
 À trancher sur la maquette : (1) les rappels de l’ampoule et de la roue (proposé : supprimés) ; (2) le haut-parleur peut-il revenir après un rangement à la main (proposé : non) ; (3) compte à rebours une fois par visite ou à chaque retour sur l’accueil (proposé : une fois).
 
-STATUT : maquette faite le 20/12/2026 (`docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html`), à essayer par Denis. Rien n’est codé dans l’application.
+STATUT : **CLOS le 20/12/2026, validé par Denis** (codé, mis en ligne). Maquette : `docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html`. Les notes ci-dessous sont l’historique des choix.
 
 Relevé en essayant la maquette, à prévoir au codage : (a) le message « Envie de lire plus confortablement ? » parle de la roue « en haut de la page » : les boutons de gauche attendent sa fermeture ; (b) sur téléphone, la page ne doit pas remonter tant qu’un bouton est dehors ; (c) ranger un groupe ne doit pas fermer le panneau ouvert d’un autre groupe ; (d) la sortie d’un bouton ne doit pas dépendre de l’animation (réglage « mouvements arrêtés »). Constaté aussi le 20/12/2026 dans l’application : à la toute première visite sur un appareil, le haut-parleur affiche 236 (224 « Droits et règles », surtout des fiches redatées du 14 au 16/12, et 12 nouveautés de l’application). À trancher par Denis.
 
@@ -1897,8 +1897,26 @@ Décision de Denis (20/12/2026) : l’ampoule sort après 1 min 30 sans action. 
 
 Choix complets (20/12/2026) : toutes les recommandations acceptées, sauf le plafond « 9+ » (le haut-parleur garde le vrai nombre). Plan et décisions : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
 
-**Codé le 20/12/2026** ; reste l’essai de Denis (dont un vrai téléphone).
+**Codé et validé le 20/12/2026.**
 
 ## Consigne 1018 (20/12/2026) : un ou deux Mini CV par feuille A4, au choix de la personne
 
 « C'est la personne qui décide. Si elle veut en faire un par A4, c'est libre à elle. Et s'il veut en faire 2 par A4, elle choisit. » Avec « un », le PDF et le Word sortent sur une feuille A4 : le Mini CV sur une moitié, l'autre blanche (et non plus une petite page A5). L'écran ne change pas.
+
+## Consigne 1019 (20/12/2026) : dire que le mini CV A5 existe, là où l'on choisit un modèle avant de commencer
+
+Une phrase dans les modules concernés (« on peut aussi faire des CV au format A5 ») et la possibilité de voir les modèles A5 et d'en garder un, comme dans l'essai des modèles. Pas de nouveau tournage de vidéo pour cela. Texte à valider avant de coder.
+
+## Consigne 1020 (20/12/2026) : les choix du CV A4, dont le CV détaillé (à discuter APRÈS avoir fini tout le A5)
+
+En A4, le panneau rapide n'offre pas de choix comme en A5. À trancher ensemble : portrait seulement, ou aussi paysage ? Et un CV détaillé, à apporter à l'entretien ou à une deuxième étape de recrutement (pas pour un premier envoi), sans limite de missions, sur 2 ou 3 pages, avec une présentation différente du CV d'une page. Prévu depuis longtemps, jamais développé au niveau du A4 d'une page.
+
+## Consigne 1021 (20/12/2026) : les boutons se remplissent de bleu avant de se ranger
+
+Demande de Denis : pendant le compte à rebours, le bouton (Introduction, carnet, les quatre boutons) devient bleu clair peu à peu ; une fois plein, il se range et la flèche devient bleue. « Est-ce possible ? Montre-moi d’abord la maquette et donne-moi ton avis. »
+
+STATUT : codé le 20/12/2026, à essayer par Denis. Maquette : `docs/MAQUETTE_REMPLISSAGE_BOUTONS_2026-12-20.html`.
+
+Choix (20/12/2026) : les **5 dernières secondes**. Demande ajoutée : le bleu avance vers le côté où le bouton part (de gauche à droite pour ceux de droite, de droite à gauche pour ceux de gauche) ; ajouté à la maquette.
+
+Codé le 20/12/2026, couleur douce. Ajout de Denis : un bouton sorti seul garde la même taille et le même aspect (contour retiré). Reste l’essai de Denis.

@@ -97,6 +97,19 @@ test('textes des flèches en français simple', () => {
   assert.strictEqual(L.brLibelleFleche('intro', false), 'Cacher Introduction');
 });
 
+test('remplissage : les 5 dernières secondes seulement, et jamais pour un bouton qui ne part pas (consigne 1021)', () => {
+  const e = L.brEtatInitial(), c = { accueil: true };
+  assert.strictEqual(L.BR_DUREE_REMPLISSAGE, 5000);
+  assert.strictEqual(L.brPartRemplie(e, 'droite', { ...c, ms: 5000 }), 0, 'pas avant les 5 dernières secondes');
+  assert.strictEqual(L.brPartRemplie(e, 'droite', { ...c, ms: 7500 }), 0.5);
+  assert.strictEqual(L.brPartRemplie(e, 'gauche', { ...c, ms: 17500 }), 0.5);
+  assert.strictEqual(L.brPartRemplie(e, 'intro', { ...c, ms: 99000 }), 1, 'jamais plus que plein');
+  assert.strictEqual(L.brPartRemplie(e, 'intro', { ...c, ms: 14000, premiereVisite: true }), 0, 'première visite : Introduction reste');
+  ['visite', 'mouvementReduit'].forEach((k) => assert.strictEqual(L.brPartRemplie(e, 'droite', { ...c, ms: 9000, [k]: true }), 0, k));
+  assert.strictEqual(L.brPartRemplie(e, 'droite', { ms: 9000, accueil: false }), 0, 'seulement sur l\'accueil');
+  assert.strictEqual(L.brPartRemplie(L.brRangerSeul(e, 'droite'), 'droite', { ...c, ms: 9000 }), 0, 'déjà rangé');
+});
+
 test('seules les classes de clignotement font sortir un bouton', () => {
   ['aide-pulse-attention', 'aide-pulse-disquette-verte', 'carnet-pulse-confirmation', 'reperes-pulse-confirmation', 'cp-pulse-confirmation'].forEach((c) => assert.ok(L.brEstClassePulse(c), c));
   assert.ok(!L.brEstClassePulse('br-sorti') && !L.brEstClassePulse('br-decouverte') && !L.brEstClassePulse(undefined));
@@ -131,6 +144,9 @@ test('feuille de style : par-dessus la page, jamais de décalage, mode sombre, c
   assert.ok(/\.fleche-bouton\.br-flash \{ animation: pulseAccentPersistant/.test(bloc), 'la flèche signale un rangement automatique');
   assert.ok(/\.br-sorti \{|\.br-sorti \{\n|\.br-sorti,/.test(bloc), 'un bouton rangé peut sortir seul');
   assert.ok(/#flecheBoutonsDroite \{ top: 165px; \}/.test(bloc), 'à la hauteur du Journal (161 + 26)');
+  assert.ok(/#btnNouveautes\)\.br-remplit \{ background-image: linear-gradient\(to left,/.test(bloc), 'à gauche, le bleu avance vers la gauche');
+  assert.ok(/#btnComparerPanier\)\.br-remplit \{ background-image: linear-gradient\(to right,/.test(bloc), 'à droite, le bleu avance vers la droite');
+  assert.ok(!/\.br-sorti \{[^}]*box-shadow/.test(bloc), 'sorti seul, un bouton ne paraît pas plus gros');
   assert.ok(!/(^|[^-])(margin|padding)[^;]*;[^}]*repli-/.test(bloc), 'aucune marge ni aucun remplissage ne change au repli');
   assert.ok(/html \.fleche-bouton \{ font-size: calc\(1rem \* var\(--echelle-fixe\)\)/.test(css), 'taille compensée comme les autres boutons fixes');
 });

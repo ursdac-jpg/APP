@@ -23845,8 +23845,7 @@ function _htmlSimpleChoix() {
     '</div></details>' +
     // La carte « Formes geometriques » (defile d'images), SOUS « Couleur » : modele, couleur, puis decoration ; remplie apres la construction du panneau (consigne 772).
     '<div class="ms-formes-simple" id="msFormes"></div>' +
-    '<div class="ms-bas">' + _htmlSimpleChoixFormat() + (a5 ? '<p class="ms-note-a5">En gris : CV A4 seulement.</p>' : '') +
-    // En Mini CV, la mention des boutons gris partage la ligne de « Plus d'options » (au téléphone : pas de ligne en plus, consigne 1015).
+    '<div class="ms-bas">' + _htmlSimpleChoixFormat() +
     _htmlSimpleBoutonOptions('msOptions') + '</div>';
 }
 // Presentation des experiences (chronologique, par competences, mixte) : le choix qui change vraiment le CV (decision de Denis, 09/12/2026, a la place du message sur les missions des formations).
