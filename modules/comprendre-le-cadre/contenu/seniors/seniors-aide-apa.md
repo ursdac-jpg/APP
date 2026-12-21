@@ -7,7 +7,7 @@ tags: [APA, autonomie, personne âgée, aide à domicile, perte d’autonomie, d
 territoire: national
 statut: actif
 frein: false
-verifie_le: 2026-12-14
+verifie_le: 2026-12-21
 lexique:
   - terme: "APA"
     definition: "allocation personnalisée d’autonomie"
@@ -16,6 +16,7 @@ lexique:
 voir_aussi_lexique: []
 sources:
   - service-public-apa
+  - service-public-apa-participation-2027
 ce_qui_change_souvent:
   - "Les montants maximum et la part qui reste à votre charge."
 chiffres:
@@ -24,7 +25,9 @@ chiffres:
   - "Ressources mensuelles sans reste à charge | 933,89 € | seuil"
 revisions:
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 01/12/2026."
+  - "2026-12-21 : nouveau calcul de la participation au 1er janvier 2027 ajouté (décret n° 2026-1095), d’après Service-Public, actualité A17778 (09/12/2026), lue le 21/12/2026"
 phrase_generale: "L’allocation personnalisée d’autonomie aide les personnes âgées qui ont besoin d’aide au quotidien. Ses montants changent : ils se vérifient sur la page officielle ou auprès du département."
+maj_resume: "2026-12-21 : La part qui reste à payer pour l’APA à domicile se calcule autrement à partir du 1er janvier 2027."
 collecte: seniors.collecte.md
 ---
 
@@ -38,6 +41,8 @@ Une aide du département pour rester chez soi, ou pour payer une partie de l’�
 - Qui la verse : Le département
 
 Selon vos ressources, une partie du coût reste à votre charge. Rien à payer jusqu’à 933,89 € de ressources par mois.
+
+> **À partir du 1er janvier 2027**, la part à payer est calculée avec une nouvelle formule : rien à payer jusqu’à **941,37 €** de ressources par mois, et 90 % du plan d’aide au-delà de **3 466,83 €**. Pour une personne qui touche déjà l’APA, le changement se fait lors de la mise à jour annuelle.
 
 ## Pour qui ?
 

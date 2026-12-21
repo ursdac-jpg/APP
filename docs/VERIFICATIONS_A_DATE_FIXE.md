@@ -4,6 +4,10 @@ Fichier vivant (sans date dans le nom). Il liste les chiffres de l'application q
 
 Source unique des deux séries : `modules/comprendre-les-chiffres/donnees/smic-inflation.json`. Affichées dans « Comprendre les chiffres » (carte du chômage et vue Union européenne) et citées dans le Lexique (mots « Smic » et « Inflation »).
 
+## Règle « à confirmer » (consigne 1025, 21/12/2026)
+
+Toute information utile à notre public mais **pas confirmée par un texte officiel** (doute, information incomplète, annonce, article de presse, avis d’un assistant) reçoit, le jour même, une tâche dans `outils/taches_programmees.json` : titre commençant par « À confirmer : », date de vérification à 24 ou 48 heures, ou à la date annoncée si elle est connue, ce qu’il faut chercher et où. On ne l’écrit pas comme un fait dans l’application ; on sait ce qu’on cherche quand le texte paraît. La tâche se ferme quand c’est confirmé (et reporté dans les fiches) ou démenti ; sinon on la reporte.
+
 ## L'inflation : chaque mois
 
 | Prochaine échéance | Ce qui sort |

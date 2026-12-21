@@ -7386,3 +7386,6 @@
 2026-12-16 12:53 | cadre | sante-aide-ligue-contre-le-cancer | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
 2026-12-16 12:53 | cadre | seniors-ou-s-informer-retraite | modifiée | Dordogne (24) et Haute-Vienne (87) séparées, faits inchangés
 2026-12-20 13:59 | cadre | accompagnement-aide-demarches-en-ligne | ajoutée | Où se faire aider gratuitement pour les démarches en ligne
+2026-12-21 09:30 | cadre | accompagnement-global-et-intensif | modifiée | France Travail : accompagnements Essentiel et Intensif
+2026-12-21 09:30 | cadre | seniors-aide-apa | modifiée | APA à domicile : nouveau calcul de la participation au 1er janvier 2027
+2026-12-21 09:30 | cadre | creer-regime-micro-au-quotidien | modifiée | Factures électroniques et nouveau code APE en 2027

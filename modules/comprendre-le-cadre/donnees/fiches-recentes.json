@@ -1,5 +1,26 @@
 [
  {
+  "id": "accompagnement-global-et-intensif",
+  "rayon": "accompagnement",
+  "titre": "L'accompagnement global, l'accompagnement intensif, et la sous-traitance",
+  "date": "2026-12-21",
+  "ajoutee": ""
+ },
+ {
+  "id": "creer-regime-micro-au-quotidien",
+  "rayon": "creer",
+  "titre": "Le régime micro-entrepreneur au quotidien : chiffre d'affaires, cotisations, plafonds",
+  "date": "2026-12-21",
+  "ajoutee": ""
+ },
+ {
+  "id": "seniors-aide-apa",
+  "rayon": "seniors",
+  "titre": "L’allocation personnalisée d’autonomie (APA)",
+  "date": "2026-12-21",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "accompagnement-aide-demarches-en-ligne",
   "rayon": "accompagnement",
   "titre": "Se faire aider gratuitement pour les démarches en ligne",
@@ -1372,13 +1393,6 @@
   "ajoutee": "2026-12-14"
  },
  {
-  "id": "seniors-aide-apa",
-  "rayon": "seniors",
-  "titre": "L’allocation personnalisée d’autonomie (APA)",
-  "date": "2026-12-14",
-  "ajoutee": "2026-12-14"
- },
- {
   "id": "seniors-aide-caisses-de-retraite",
   "rayon": "seniors",
   "titre": "Les aides des caisses de retraite à domicile",
@@ -1426,13 +1440,6 @@
   "titre": "Soins : ce que l'Assurance maladie rembourse moins à partir de 2027",
   "date": "2026-12-13",
   "ajoutee": "2026-12-10"
- },
- {
-  "id": "creer-regime-micro-au-quotidien",
-  "rayon": "creer",
-  "titre": "Le régime micro-entrepreneur au quotidien : chiffre d'affaires, cotisations, plafonds",
-  "date": "2026-12-10",
-  "ajoutee": ""
  },
  {
   "id": "etranger-cout-titre-de-sejour-et-nationalite",
@@ -1725,13 +1732,6 @@
   "id": "accompagnement-contrat-d-engagement",
   "rayon": "accompagnement",
   "titre": "Le contrat d'engagement : ce que je signe, mes droits, mes devoirs",
-  "date": "2026-11-04",
-  "ajoutee": ""
- },
- {
-  "id": "accompagnement-global-et-intensif",
-  "rayon": "accompagnement",
-  "titre": "L'accompagnement global, l'accompagnement intensif, et la sous-traitance",
   "date": "2026-11-04",
   "ajoutee": ""
  },

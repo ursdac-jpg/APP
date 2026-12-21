@@ -817,3 +817,8 @@ france-services-accueil | https://www.france-services.gouv.fr/ | 2026-12-20 | na
 conseiller-numerique-accueil | https://conseiller-numerique.gouv.fr/ | 2026-12-20 | national
 cartographie-inclusion-numerique | https://cartographie.societenumerique.gouv.fr/ | 2026-12-20 | national
 defenseur-droits-dematerialisation | https://www.defenseurdesdroits.fr/dematerialisation-des-services-publics-1247 | 2026-12-20 | national
+francetravail-votre-accompagnement | https://www.francetravail.fr/candidat/francetravail-et-vous/votre-accompagnement-france-trav.html | 2026-12-21 | national
+bo-francetravail-deliberation-2026-30 | https://bo.francetravail.org/bulletinsofficiels/deliberation-n-2026-30-du-25-juin-2026-bo-n-2026-37.html | 2026-12-21 | national
+service-public-apa-participation-2027 | https://www.service-public.gouv.fr/particuliers/actualites/A17778 | 2026-12-21 | national
+impots-facturation-electronique | https://www.impots.gouv.fr/professionnel/je-decouvre-la-facturation-electronique | 2026-12-21 | national
+insee-code-ape-2027 | https://www.insee.fr/fr/information/9167164 | 2026-12-21 | national
