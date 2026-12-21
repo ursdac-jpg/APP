@@ -232,7 +232,7 @@ test("les films s'appellent par leur nom (consigne 717) : « la vidéo de l'appl
   const v = require('../modules/video-presentation/videoPresentation.js');
   const htmlApp = v.htmlVideoPresentation('introduction');
   assert.ok(htmlApp.includes('Voir la vidéo de l’application'), 'libellé du film de l’application');
-  assert.ok(htmlApp.includes('4 min 37 s'), 'durée réelle du film de l’application');
+  assert.ok(htmlApp.includes('4 min 44 s'), 'durée réelle du film de l’application');
   assert.ok(!htmlApp.includes('>1 min<'));
   assert.ok(v.htmlVideoGeste('aide').includes('Voir comment utiliser cette aide'), 'libellé du film de l’aide');
   assert.ok(!/fonctionne l’aide/.test(lire('modules/video-presentation/videoPresentation.js')), 'ancien libellé du film de l’aide');

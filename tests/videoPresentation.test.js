@@ -118,6 +118,6 @@ test('la durée affichée d’un film de module est sa durée réelle, jamais «
   assert.strictEqual(V.dureeEnTexte(72), '1 min 12 s');
   assert.strictEqual(V.dureeEnTexte(276.5), '4 min 37 s');
   const R = require('../data/resumesVideos.js').RESUMES_VIDEOS;
-  assert.ok(/4 min 37 s/.test(V.htmlVideoPresentation('introduction')), 'la vidéo de l’application dit sa vraie durée');
+  assert.ok(/4 min 44 s/.test(V.htmlVideoPresentation('introduction')), 'la vidéo de l’application dit sa vraie durée');
   assert.strictEqual(V.dureeDuFilm('introduction'), V.dureeEnTexte(R.introduction.duree));
 });

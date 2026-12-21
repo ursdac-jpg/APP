@@ -20,6 +20,8 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 Les boutons du haut se rangent maintenant derrière les flèches. Les films existants les montrent toujours sortis et n'en parlent pas : rien n'y est faux au point de les refaire tout de suite. Au prochain tournage : ajouter une phrase au passage « Les boutons du haut » du film d'introduction (`scenarios/module-introduction.js`, i5) et à celui de l'aide. Les lanceurs de films gardent les boutons sortis pendant le tournage.
 
+**Fait le 21/12/2026** : film de présentation retourné (passages i5 et i15, geste sur la flèche de gauche), à regarder par Denis. La phrase à ajouter au film de l’aide reste en réserve.
+
 ## [EN COURS - lancé le 2026-12-16, suivi dans `docs/SUIVI_VERIFICATION_PROMPTS.md`] `[effort : haut]` Vérification approfondie de tous les prompts de l'application (consignes 967 et 968)
 
 **Demande de Denis** : reprendre chaque prompt de l'application (la plupart ont été vérifiés à la main par Denis) et l'amener à sa version la plus aboutie : robuste, fiable, pertinent, cohérent, juste.

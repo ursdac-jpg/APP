@@ -1716,7 +1716,7 @@
     },
     "introduction": {
       "essentiel": "Une application pour avancer dans votre recherche d’emploi à votre rythme : vous choisissez ce qui vous est utile, deux repères vous aident à choisir, et vous gardez toujours la main.",
-      "duree": 277,
+      "duree": 284.3,
       "points": [
         {
           "t": 0.4,
@@ -1737,76 +1737,76 @@
           "synthese": "Voici l’accueil. Six grandes cartes : Mes documents, Me préparer à candidater, la Boîte à outils, les Outils d’analyse, Se tenir informé, et Vous hésitez encore. Vous choisissez celle par laquelle commencer. Les autres restent là, pour plus tard."
         },
         {
-          "t": 45.8,
+          "t": 47.1,
           "cle": "La recherche",
           "ligne": "La barre de recherche : l’application, les métiers, les mots du Lexique.",
           "synthese": "En haut de l’accueil, une barre de recherche. Tapez quelques lettres, par exemple « lettre » : la liste apparaît pendant que vous écrivez, avec les parties de l’application, les métiers, et les mots du Lexique."
         },
         {
-          "t": 58.6,
+          "t": 60.5,
           "cle": "Les boutons du haut",
-          "ligne": "Les boutons du haut : réglages, aide, disquette, nouveautés, Introduction.",
-          "synthese": "En haut de l’écran, sur toutes les pages, quelques boutons ronds. Mes réglages, pour agrandir le texte et régler le son des films. L’aide, qui vous guide sur la page. La disquette, pour enregistrer votre travail. Les nouveautés. Et à droite, le bouton Introduction, qui vous ramène à cette présentation."
+          "ligne": "Les boutons du haut. S’ils sont rangés, touchez la petite flèche.",
+          "synthese": "En haut de l’écran, quelques boutons ronds. Mes réglages, pour agrandir le texte et régler le son des films. L’aide, qui vous guide sur la page. La disquette, pour enregistrer votre travail. Les nouveautés. Et à droite, le bouton Introduction, qui vous ramène à cette présentation. Après un moment, ils se rangent derrière les petites flèches, au bord de l’écran : touchez une flèche pour les revoir."
         },
         {
-          "t": 83.1,
+          "t": 90.3,
           "cle": "Deux repères",
           "ligne": "Deux repères : le temps à prévoir et l’autonomie demandée. Jamais une note.",
           "synthese": "Sous le titre de chaque module et de chaque chemin, deux repères vous aident à choisir. Le temps à prévoir : rapide, un peu plus long, ou à votre rythme, sans aucune minute annoncée. Et l’autonomie demandée : pas à pas, des choix à faire, ou vous menez. Ce n’est jamais une note : c’est ce que le chemin vous demande."
         },
         {
-          "t": 100.2,
+          "t": 107.3,
           "cle": "La légende des repères",
           "ligne": "Un clic sur un repère : l’explication de chaque niveau, en bas de la page.",
           "synthese": "Un clic sur un repère descend directement à son explication, en bas de la page : ce que veut dire chaque niveau. Vous pouvez ainsi choisir sans mauvaise surprise."
         },
         {
-          "t": 112.6,
+          "t": 119.9,
           "cle": "Votre CV, masqué",
           "ligne": "Un exemple avec Camille : elle dépose son CV et masque ce qui est personnel.",
           "synthese": "Prenons un exemple, avec Camille, un personnage inventé. Elle écrit sa lettre de motivation. Elle dépose son CV, puis elle masque ce qui est personnel : son nom, son adresse, son téléphone. Rien de cela n’est envoyé à l’assistant."
         },
         {
-          "t": 128,
+          "t": 135.1,
           "cle": "La demande toute prête",
           "ligne": "L’application prépare et copie la demande. Camille la colle chez l’assistant.",
           "synthese": "Elle dit à qui elle écrit. L’application prépare une demande toute prête, et la copie. Elle choisit l’assistant en ligne qu’elle préfère, puis elle colle la demande dans sa conversation. L’application n’envoie rien : c’est elle qui garde la main."
         },
         {
-          "t": 160.1,
+          "t": 166.4,
           "cle": "Coller la réponse",
           "ligne": "Camille revient, colle la réponse. L’application la vérifie.",
           "synthese": "Quand l’assistant a répondu, Camille copie toute sa réponse et revient dans l’application. Elle clique sur « Je suis de retour », puis sur « Coller la réponse ». L’application vérifie que tout est lisible, et la lettre apparaît."
         },
         {
-          "t": 172.7,
+          "t": 179,
           "cle": "Relire, modifier",
           "ligne": "La lettre est mise en page. Elle relit, modifie, télécharge.",
           "synthese": "La lettre est mise en page, et elle est à Camille : elle relit, elle modifie ce qu’elle veut, elle choisit le format, puis elle la télécharge. L’assistant propose, elle décide."
         },
         {
-          "t": 188.3,
+          "t": 194.4,
           "cle": "Vos informations",
           "ligne": "Rien n’est gardé. La disquette enregistre votre travail dans un fichier, chez vous.",
           "synthese": "Ce que vous écrivez reste sur votre appareil, tant que la page est ouverte. Quand vous fermez la page, tout disparaît. Pour retrouver votre travail, la disquette l’enregistre dans un fichier, chez vous. Vous choisissez où."
         },
         {
-          "t": 202.8,
+          "t": 208.9,
           "cle": "Les autres outils",
           "ligne": "La Boîte à outils : Repères, Carnet, Lexique, compétences, et plus.",
           "synthese": "L’application propose aussi d’autres outils. Dans la Boîte à outils : vos Repères, un Carnet, le Lexique, la découverte de vos compétences, et deux outils pour dire ce qui compte pour vous et apprendre à bien demander à un assistant. Vous les ouvrez quand vous en avez besoin."
         },
         {
-          "t": 222.5,
+          "t": 228.1,
           "cle": "Vérifier, hésiter, s’informer",
           "ligne": "Analyser, comparer, explorer, s’informer près de chez vous.",
           "synthese": "Les Outils d’analyse regardent votre candidature avant que vous postuliez. Si vous hésitez sur la direction, vous pouvez comparer vos pistes et explorer des métiers. Et Se tenir informé vous donne des repères sur les règles, les chiffres et les adresses utiles près de chez vous."
         },
         {
-          "t": 260.8,
+          "t": 266.4,
           "cle": "À votre rythme",
           "ligne": "Aucun outil n’est obligatoire. Vous avancez à votre rythme.",
-          "synthese": "Aucun outil n’est obligatoire. S’il y en a trop pour vous, laissez de côté ceux qui ne vous servent pas. Vous avancez à votre rythme, et vous revenez quand vous voulez. Pour revoir cette présentation, le bouton Introduction est toujours en haut, à droite."
+          "synthese": "Aucun outil n’est obligatoire. S’il y en a trop pour vous, laissez de côté ceux qui ne vous servent pas. Vous avancez à votre rythme, et vous revenez quand vous voulez. Pour revoir cette présentation, le bouton Introduction est en haut, à droite. S’il est rangé, touchez la petite flèche."
         }
       ]
     },

@@ -3,7 +3,7 @@
   "revue": {
     "_explication": "Date jusqu'à laquelle les changements de code ont été regardés à la main : le script les ignore pour le film concerné (« * » = tous les films, une clé de film = celui-là seulement, qui l'emporte). Ne mettre une date que APRÈS avoir ouvert le film et regardé que l'écran filmé n'a pas changé.",
     "*": "2026-12-03",
-    "introduction": "2026-12-06",
+    "introduction": "2026-12-21",
     "modele": "2026-12-06",
     "grand-apercu": "2026-12-06",
     "cadre": "2026-12-06",
