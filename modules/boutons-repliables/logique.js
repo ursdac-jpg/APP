@@ -4,6 +4,7 @@
    Règles de la consigne 1017 (20/12/2026, docs/CHANTIER_BOUTONS_ACCUEIL.md, maquette docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html) :
    - à l'arrivée tout se voit, puis les groupes se rangent l'un après l'autre (droite, Introduction, gauche), une seule fois par visite ;
    - quitter l'accueil range tout ; un clic sur une flèche passe toujours avant l'automatique ;
+   - le haut-parleur reste visible partout tant qu'il y a des nouveautés à voir, et sur sa page même quand il n'y en a plus (consigne 1023, 21/12/2026) ;
    - un bouton rangé qui a quelque chose à dire sort seul ;
    - les boutons se posent par-dessus la page et ne la poussent jamais.
    ============================================================ */
@@ -106,13 +107,14 @@ function brPartRemplie(etat, nom, contexte) {
   return Math.max(0, Math.min(1, part || 0));
 }
 
-// Un bouton d'un groupe rangé doit-il sortir seul ? contexte : { signal, panneauOuvert, retenu (déjà sorti et pointé), aide, nouveautes (nombre non lu), accueil }.
+// Un bouton d'un groupe rangé doit-il sortir seul ? contexte : { signal, panneauOuvert, retenu (déjà sorti et pointé), aide, nouveautes (nombre non lu), surNouveautes (la personne est sur la page des nouveautés) }.
 function brDoitSortir(etat, id, contexte) {
   var nom = brGroupeDe(id), c = contexte || {};
   if (!nom || !brEstRange(etat, nom) || id === 'btnIntroduction') { return false; }
   if (c.signal || c.panneauOuvert || c.retenu) { return true; }
   if (id === 'btnAide') { return !!c.aide; }
-  if (id === 'btnNouveautes') { return c.nouveautes > 0 && etat[nom] === 'range' && !!c.accueil; }   // après un rangement à la main, il ne revient pas
+  // Le haut-parleur reste tant qu'il y a du nouveau à voir, et tant que la personne est sur sa page. Après un rangement à la main, il ne revient pas.
+  if (id === 'btnNouveautes') { return etat[nom] === 'range' && (c.nouveautes > 0 || !!c.surNouveautes); }
   return false;
 }
 

@@ -6709,6 +6709,10 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
 /* Le texte ne bouge jamais (Denis, 20/12/2026) : l'accueil garde toujours sa rangée de boutons ; les autres pages n'en ont aucune, les boutons passent par-dessus quand ils sortent.
    Exception : le bouton « Revenir à ... » (classe br-retour) a besoin de la rangée. La page courante est posée sur <html> (data-route, js/app.js). */
 html[data-route]:not([data-route="cv"]) body:not(.br-retour) #app { padding-top: .8rem; }
+/* Le haut-parleur reste sur les pages tant qu'il y a des nouveautés (consigne 1023) : ce qui se trouve sous lui se pousse sur le côté, jamais vers le bas. */
+html[data-route]:not([data-route="cv"]) body.br-nv-sorti:not(.br-retour) #app :is(.bloc-revoir-module, .nav-fil, .nv-geste-video) { margin-left: 52px; }
+html[data-route]:not([data-route="cv"]) body.br-nv-sorti:not(.br-retour) #app :is(.intro-module-parcours h1, #mcRacine h1, .barre-etapes-cadre) { padding-inline: 52px; }
+html[data-route="introduction-diaporama"] body.br-nv-sorti #btnNouveautes { visibility: hidden; }   /* le diaporama occupe tout l’écran */
 @media (max-width: 768px) {
   html[data-route]:not([data-route="cv"]) #app { padding-left: 1.6rem; padding-right: 1.6rem; }
 }

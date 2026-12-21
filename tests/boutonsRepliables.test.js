@@ -54,10 +54,10 @@ test('un bouton rangé sort seul seulement s\'il a quelque chose à dire', () =>
   assert.ok(L.brDoitSortir(range, 'btnAide', { aide: true }) && !L.brDoitSortir(range, 'btnCarnet', { aide: true }));
   assert.ok(!L.brDoitSortir(range, 'btnIntroduction', { signal: true }), 'Introduction ne sort jamais seul');
   assert.ok(!L.brDoitSortir(L.brEtatInitial(), 'btnSessionTransfert', { signal: true }), 'groupe visible : rien à sortir');
-  assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3, accueil: true }));
-  assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0, accueil: true }));
-  assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3, accueil: false }), 'hors accueil il reste derrière la flèche');
-  assert.ok(!L.brDoitSortir(E('range-main', 'range', 'range'), 'btnNouveautes', { nouveautes: 3, accueil: true }), 'après un rangement à la main il ne revient pas');
+  assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3 }), 'sur toutes les pages tant qu\'il y a du nouveau à voir (consigne 1023)');
+  assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0 }));
+  assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0, surNouveautes: true }), 'tout vu : il reste tant qu\'on est sur la page des nouveautés');
+  assert.ok(!L.brDoitSortir(E('range-main', 'range', 'range'), 'btnNouveautes', { nouveautes: 3, surNouveautes: true }), 'après un rangement à la main il ne revient pas');
 });
 
 test('l\'ampoule sort après 1 min 30 sans action, hors accueil, une fois par page', () => {

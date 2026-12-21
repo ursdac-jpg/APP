@@ -87,14 +87,14 @@ function _brSignal(id, b) {
 
 // Sort (ou rentre) chaque bouton des groupes rangés, et range contre la flèche ceux de gauche qui sont dehors.
 function brPlacerBoutons() {
-  var accueil = _brSurAccueil(), nouveautes = _brNombreNouveautes(), sortisGauche = [];
+  var surNouveautes = _brRoute() === 'nouveautes', nouveautes = _brNombreNouveautes(), sortisGauche = [];
   BR_NOMS.forEach(function (nom) {
     BR_GROUPES[nom].boutons.forEach(function (id) {
       var b = document.getElementById(id);
       if (!b) { return; }
       var sortir = brDoitSortir(_brEtat, id, {
         signal: _brSignal(id, b), panneauOuvert: _brPanneauOuvert(id), retenu: b.classList.contains('br-sorti') && _brPointe(b),
-        aide: _brAmpouleDehors, nouveautes: nouveautes, accueil: accueil });
+        aide: _brAmpouleDehors, nouveautes: nouveautes, surNouveautes: surNouveautes });
       _brClasse(b, 'br-sorti', sortir);
       if (sortir && nom === 'gauche') { sortisGauche.push(id); }
     });
@@ -287,7 +287,7 @@ function brInitialiser() {
   });
   observer(document.getElementById('nvPastille'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }, _brRecopierPastille);
   observer(document.getElementById('btnRetourModuleExterne'), { attributes: true, attributeFilter: ['hidden'] }, _brSuivreRetour);
-  // Changement de page : quitter l'accueil range tout, et le haut-parleur ne reste que sur l'accueil.
+  // Changement de page : quitter l'accueil range tout ; le haut-parleur, lui, reste tant qu'il y a du nouveau à voir.
   observer(document.documentElement, { attributes: true, attributeFilter: ['data-route'] }, function () { _brDerniereAction = Date.now(); _brRentrerAmpoule(); brTic(); brPlacerBoutons(); });
   observer(document.documentElement, { attributes: true, attributeFilter: ['data-son-coupe'] }, brAppliquer);
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input', 'scroll'].forEach(function (n) { document.addEventListener(n, _brNoterAction, { capture: true, passive: true }); });
