@@ -412,6 +412,12 @@ function rechercherBaseConnaissances(texte) {
     if (typeof COMPRENDRE_LES_CHIFFRES_PROFESSIONS_SANTE !== 'undefined' && Array.isArray(COMPRENDRE_LES_CHIFFRES_PROFESSIONS_SANTE)) {
       chiffresSujets = chiffresSujets.concat(COMPRENDRE_LES_CHIFFRES_PROFESSIONS_SANTE.map(function (p) { return { t: p.titre || '', d: '' }; }));
     }
+    // Les cartes de repères du portrait (âge, formation, voiture, RSA…) et les deux cartes à part (consigne 1026).
+    if (typeof COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES !== 'undefined' && Array.isArray(COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES)) {
+      chiffresSujets = chiffresSujets.concat(COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES.map(function (c) { return { t: c.q || '', d: c.mots || '' }; }), [
+        { t: 'Combien de foyers touchent la prime d’activité ?', d: 'Prime d’activité, revenu des personnes qui travaillent.' },
+        { t: 'Quel loyer est demandé dans les villes ?', d: 'Loyers, logement, louer un appartement, prix au mètre carré.' }]);
+    }
     var chiffresTrouves = chiffresSujets.filter(function (s) {
       return correspond((s.t || '') + ' ' + (s.d || ''));
     }).map(function (s) {

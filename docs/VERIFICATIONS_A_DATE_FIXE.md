@@ -8,6 +8,10 @@ Source unique des deux séries : `modules/comprendre-les-chiffres/donnees/smic-i
 
 Toute information utile à notre public mais **pas confirmée par un texte officiel** (doute, information incomplète, annonce, article de presse, avis d’un assistant) reçoit, le jour même, une tâche dans `outils/taches_programmees.json` : titre commençant par « À confirmer : », date de vérification à 24 ou 48 heures, ou à la date annoncée si elle est connue, ce qu’il faut chercher et où. On ne l’écrit pas comme un fait dans l’application ; on sait ce qu’on cherche quand le texte paraît. La tâche se ferme quand c’est confirmé (et reporté dans les fiches) ou démenti ; sinon on la reporte.
 
+## Règle « un chiffre affiché, une vérification prévue » (consigne 1026, 21/12/2026)
+
+**Chaque chiffre de « ce qui bouge » a sa vérification programmée** (consigne 1026) : quand une vérification de chiffres se ferme, la suivante est programmée le même jour, à la prochaine parution officielle (date estimée si elle n’est pas annoncée). Un changement annoncé sans confirmation reçoit une tâche « À confirmer ». `npm test` refuse un fichier de chiffres montré là sans aucune tâche.
+
 ## L'inflation : chaque mois
 
 | Prochaine échéance | Ce qui sort |

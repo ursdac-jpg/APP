@@ -4,6 +4,8 @@ verifie_le: 2026-09
 sources:
   - "insee-densite-specialistes | INSEE, série TCRED, densité des médecins spécialistes pour 100 000 habitants | https://www.insee.fr/fr/statistiques/serie/010761346 | 2026-09-12"
   - "ain-desert-specialistes | Rue89 Lyon, désert médical : la situation s'aggrave à Lyon et dans la métropole | https://www.rue89lyon.fr/2022/02/22/deserts-medicaux-lyon-metropole/ | 2026-09-12"
+periodes:
+  - "insee-densite-specialistes | 2025"
 ---
 
 # na

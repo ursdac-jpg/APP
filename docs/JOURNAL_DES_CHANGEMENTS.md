@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-21 | Comprendre les chiffres, Nouveautés | « Chiffres : ce qui bouge » passe de 9 à 23 fiches ; nouveaux repères en Dordogne et Haute-Vienne : foyers sans voiture, RSA et prime d’activité, loyers demandés dans les villes. | fait le 2026-12-21
 2026-12-21 | Introduction, vidéo de présentation | Elle montre les boutons du haut qui se rangent et reviennent avec la petite flèche, et ne dit plus qu’ils sont sur toutes les pages | fait le 2026-12-21
 2026-12-21 | Droits et règles, Comprendre le cadre | Huit changements ajoutés (marchés publics des artisans, accompagnement de France Travail, APA à domicile, factures électroniques, code APE, TVA, documents de séjour, Parcoursup 2027) et trois fiches mises à jour | à condenser
 2026-12-21 | Accueil et toutes les pages, haut-parleur | Il reste visible tant qu’il y a des nouveautés à voir, et sur la page des nouveautés jusqu’à ce qu’on la quitte ; ce qu’il recouvrait se pousse sur le côté | fait le 2026-12-21

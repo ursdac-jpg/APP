@@ -6,7 +6,7 @@
 
 0. **La dernière valeur connue, partout** (consigne 858) : une valeur plus récente sur la page officielle remplace l'ancienne dans tous les fichiers qui la citent. Un trimestre nouveau est un fichier nouveau : l'ancien reste lisible (consigne 859).
 1. **Trimestre** : les 5 chiffres clés et la lecture du territoire, zones d'emploi, demandeurs d'emploi, offres, emploi salarié.
-2. **Année** : portrait du territoire, France dans l'Union européenne, profil des découpes, professions de santé, métiers qui recrutent, niveau de vie, pouvoir d'achat.
+2. **Année** : portrait du territoire, France dans l'Union européenne, profil des découpes, professions de santé, métiers qui recrutent, niveau de vie, pouvoir d'achat, salaires, secteurs, Europe (salaire minimum), et les repères voiture, RSA, prime d’activité et loyers des villes (`voiture-insee.md`, `rsa-drees.md`, `prime-activite-drees.md`, `loyers-anil.md`).
 3. Méthode : `docs/FAIRE_LA_VEILLE.md`, section « Chiffres », avec le bloc `periodes:` et les textes d'appui. Fichiers officiels ouverts, jamais recopiés de mémoire.
 4. Les textes qui commentent un chiffre sont écrits **avec Denis** : liste-les au bilan, propose la phrase, ne la publie pas seul.
 5. Propositions : `chiffres.md`, `portrait.md`, `ue.md` , chacun **complet** (toutes les parties de la version actuelle, aucune valeur « à vérifier »). Ils sont publiés par le bouton « C'est bon, je valide » avec le reste.
@@ -14,6 +14,8 @@
 Chaque fiche « Chiffres » des Nouveautés explique son chiffre (consigne 850) : les phrases sont calculées dans `modules/comprendre-les-chiffres/index.js` (`plus`). Relis-les quand un chiffre change ; `npm test` refuse une fiche sans explication.
 
 **Le compteur des 6 mois repart de zéro** (consigne 906) : chaque fichier de chiffres confirmé sur sa source, sans rien à changer, se dépose avec `node scripts/compteursChiffres.js relue <fichier>.md ...` ; le clic de Denis le redate.
+
+**Chaque chiffre de « ce qui bouge » a sa vérification programmée** (consigne 1026) : quand une vérification de chiffres se ferme, la suivante est programmée le même jour, à la prochaine parution officielle (date estimée si elle n’est pas annoncée). Un changement annoncé sans confirmation reçoit une tâche « À confirmer ». `npm test` refuse un fichier de chiffres montré là sans aucune tâche.
 
 `node scripts/tournee.js passage D fait "<ce qui a bougé>"`
 

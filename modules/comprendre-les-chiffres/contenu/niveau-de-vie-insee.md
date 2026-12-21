@@ -3,6 +3,9 @@ verifie_le: 2026-11-06
 sources:
   - "insee-niveau-vie-2023 | Insee, Niveau de vie en 2023, comparaisons départementales et régionales (Filosofi, paru le 11 mai 2026) | https://www.insee.fr/fr/statistiques/2012717 | 2026-11-06"
   - "insee-pauvrete-2023 | Insee, Taux de pauvreté par tranches d'âges en 2023, comparaisons départementales et régionales (Filosofi 2023, taux à 60 % du niveau de vie médian, ensemble de la population) | https://www.insee.fr/fr/statistiques/2012803 | 2026-11-06"
+periodes:
+  - "insee-niveau-vie-2023 | 2023"
+  - "insee-pauvrete-2023 | 2023"
 ---
 
 # departements

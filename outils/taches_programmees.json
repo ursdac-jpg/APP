@@ -993,14 +993,15 @@
     },
     {
       "id": "recensement-2024-formation-temps-partiel",
-      "titre": "Niveau de diplôme et temps partiel : recensement 2024",
+      "titre": "Niveau de diplôme, temps partiel et foyers sans voiture : recensement 2024",
       "date": "2027-07-01",
       "estimee": true,
       "pourquoi": "Les fichiers de formation et de temps partiel utilisent le recensement 2023 depuis le 11/12/2026. L'Insee diffuse le recensement suivant vers le début de l'été : date estimée.",
-      "quoi": "Niveau de diplôme (population non scolarisée de 15 ans ou plus) et part des actifs occupés à temps partiel, recensement 2024, par département : date de parution et valeurs.",
+      "quoi": "Niveau de diplôme (population non scolarisée de 15 ans ou plus) et part des actifs occupés à temps partiel, recensement 2024, par département : date de parution et valeurs. Et la part des ménages sans voiture (Dossier complet, « Équipement automobile des ménages »), par département et France métropolitaine. Voie rapide pour la voiture : le service ouvert de l’Insee (api.insee.fr/melodi, jeu DS_RP_LOGEMENT_PRINC) donne tous les départements en une demande (GEO=DEP, CARS=C0 rapporté au total) ; la France métropolitaine est le total des 96 départements.",
       "fichiers": [
         "modules/comprendre-les-chiffres/contenu/formation-insee.md",
-        "modules/comprendre-les-chiffres/contenu/temps-partiel-insee.md"
+        "modules/comprendre-les-chiffres/contenu/temps-partiel-insee.md",
+        "modules/comprendre-les-chiffres/contenu/voiture-insee.md"
       ],
       "sources": [
         {
@@ -1015,7 +1016,8 @@
         "rubriques": [
           "Cartes « Niveau de formation » (formation-insee.md) : valeurs et année du recensement",
           "Carte « Temps partiel » (temps-partiel-insee.md) : valeurs et année du recensement",
-          "Portrait du territoire : les phrases qui citent ces chiffres"
+          "Portrait du territoire : les phrases qui citent ces chiffres",
+          "Carte « Foyers sans voiture » (voiture-insee.md) et sa fiche de « ce qui bouge »"
         ],
         "nouveaute": "Inutile pour une mise à jour annuelle courante"
       }
@@ -2179,6 +2181,168 @@
           "Droits et règles : Assurance chômage et France Travail"
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : la règle apparaît toute seule dans « Droits et règles » (consigne 852)."
+      }
+    },
+    {
+      "id": "loyers-carte-2026",
+      "titre": "À confirmer : parution de la nouvelle carte des loyers (annonces 2026)",
+      "date": "2027-01-08",
+      "estimee": true,
+      "pourquoi": "La carte des loyers 2025 a été publiée le 11/12/2025. Le 21/12/2026, aucune édition 2026 trouvée sur data.gouv.fr (consignes 1025 et 1026).",
+      "quoi": "Chercher l’édition 2026. Si elle est parue : loyers des petits et des grands logements des neuf villes de Dordogne et de Haute-Vienne, surfaces de référence, année ; reporter dans le fichier. Sinon, reporter de trois semaines. En fermant cette vérification, programmer la suivante à la prochaine parution (consigne 1026).",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/loyers-anil.md"
+      ],
+      "sources": [
+        {
+          "nom": "Carte des loyers, data.gouv.fr",
+          "url": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-21",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Quel loyer est demandé dans les villes » du portrait",
+          "Fiche « Les loyers demandés dans les villes » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "europe-salaire-minimum-2027",
+      "titre": "Salaire minimum et prix en Europe : premier semestre 2027",
+      "date": "2027-02-05",
+      "estimee": true,
+      "pourquoi": "Eurostat publie les salaires minimaux deux fois par an ; le fichier porte le second semestre 2026.",
+      "quoi": "Salaires minimaux mensuels du premier semestre 2027 pour chaque pays, et les autres colonnes du fichier si elles ont une donnée plus récente. En fermant cette vérification, programmer la suivante à la prochaine parution (consigne 1026).",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/europe-eurostat.md"
+      ],
+      "sources": [
+        {
+          "nom": "Eurostat, salaires minimaux mensuels",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-21",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Cartes de la vue Union européenne",
+          "Fiche « Le salaire minimum en France et en Europe » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "secteurs-etablissements-2025",
+      "titre": "Secteurs d’activité : établissements au 31 décembre 2025",
+      "date": "2027-09-07",
+      "estimee": true,
+      "pourquoi": "Le comparateur de territoires de l’Insee a paru le 03/09/2026 avec les établissements au 31/12/2024 : la parution suivante est attendue un an plus tard.",
+      "quoi": "Part des établissements par secteur, au 31 décembre 2025, pour chaque département et la France métropolitaine. En fermant cette vérification, programmer la suivante à la prochaine parution (consigne 1026).",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/secteurs-insee.md"
+      ],
+      "sources": [
+        {
+          "nom": "Insee, base du comparateur de territoires",
+          "url": "https://www.insee.fr/fr/statistiques/2521169"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-21",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Secteurs » du portrait",
+          "Fiche « Les secteurs d’activité présents ici » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "rsa-2026",
+      "titre": "RSA : part des allocataires par département, 2026",
+      "date": "2027-10-11",
+      "estimee": true,
+      "pourquoi": "La Drees a mis les valeurs 2025 en ligne début octobre 2026 : la suite est attendue un an plus tard.",
+      "quoi": "Taux d’allocataires du RSA parmi les 15 à 64 ans, 2026, pour chaque département et la France métropolitaine. En fermant cette vérification, programmer la suivante à la prochaine parution (consigne 1026).",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/rsa-drees.md"
+      ],
+      "sources": [
+        {
+          "nom": "Drees, indicateurs sociaux départementaux",
+          "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/631_insertion-sociale-et-minima-sociaux/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-21",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « RSA » du portrait",
+          "Fiche « RSA et prime d’activité » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "salaires-france-2026",
+      "titre": "Salaires en France en 2026 (parution nationale)",
+      "date": "2027-10-22",
+      "estimee": true,
+      "pourquoi": "L’Insee a publié les salaires 2025 du privé le 22/10/2026 : la parution suivante est attendue à la même époque.",
+      "quoi": "Salaire net mensuel moyen, médian, par sexe et par catégorie, pour la France en 2026. En fermant cette vérification, programmer la suivante à la prochaine parution (consigne 1026).",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/salaires-france-insee.md"
+      ],
+      "sources": [
+        {
+          "nom": "Insee, les salaires dans le secteur privé",
+          "url": "https://www.insee.fr/fr/statistiques/9087193"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-21",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Smic et salaires »",
+          "Fiche des salaires en France de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "prime-activite-2026",
+      "titre": "Prime d’activité : foyers par département, fin 2026",
+      "date": "2027-12-14",
+      "estimee": true,
+      "pourquoi": "La Drees a mis les données au 31/12/2025 en ligne le 11/12/2026 : la suite est attendue un an plus tard.",
+      "quoi": "Nombre de foyers et de personnes couvertes par la prime d’activité au 31/12/2026, Dordogne, Haute-Vienne et France métropolitaine (tableaux 10 et 13 du classeur départemental). En fermant cette vérification, programmer la suivante à la prochaine parution (consigne 1026).",
+      "fichiers": [
+        "modules/comprendre-les-chiffres/contenu/prime-activite-drees.md"
+      ],
+      "sources": [
+        {
+          "nom": "Drees, minima sociaux, RSA et prime d’activité",
+          "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-21",
+      "miseAJour": {
+        "module": "Comprendre les chiffres",
+        "rubriques": [
+          "Carte « Prime d’activité » du portrait",
+          "Fiche « RSA et prime d’activité » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
       }
     }
   ]

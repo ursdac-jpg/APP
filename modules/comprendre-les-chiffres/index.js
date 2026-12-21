@@ -3701,8 +3701,77 @@ var COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES = [
     groupes: [{ titre: 'Médecins généralistes', champ: 'densite_medecins', comparer: 'medecinsInsee', fmt: function (n) { return String(n); } }] },
   { id: 'portrait-demandeurs', q: 'Qui cherche un emploi ici ?', note: 'Part des demandeurs d’emploi inscrits à France Travail (catégories A, B et C), {fin}, effectifs arrondis. Le département choisi est situé face aux départements où la part est la plus haute et la plus basse, en Nouvelle-Aquitaine et en France métropolitaine.',
     groupes: [{ titre: 'Moins de 25 ans', champ: 'part_moins_25', comparer: 'demandeursDares' }, { titre: '50 ans et plus', champ: 'part_50_plus', comparer: 'demandeursDares' }, { titre: 'Femmes', champ: 'part_femmes', comparer: 'demandeursDares' },
-      { titre: 'Bénéficiaires du RSA (France Travail, {fin})', champ: 'demandeurs_rsa' }, { titre: 'Travailleurs handicapés reconnus (France Travail, {fin})', champ: 'demandeurs_rqth' }] }
+      { titre: 'Bénéficiaires du RSA (France Travail, {fin})', champ: 'demandeurs_rsa' }, { titre: 'Travailleurs handicapés reconnus (France Travail, {fin})', champ: 'demandeurs_rqth' }] },
+  { id: 'portrait-voiture', q: 'Combien de foyers n’ont pas de voiture ?', mots: 'Foyers sans voiture, transport, mobilité, se déplacer.',
+    note: 'Part des foyers qui n’ont aucune voiture, recensement {fin}. Le département choisi est situé face aux départements où cette part est la plus haute et la plus basse, en Nouvelle-Aquitaine et en France métropolitaine.',
+    groupes: [{ titre: 'Foyers sans voiture', champ: 'sans_voiture', comparer: 'voitureInsee' }] },
+  { id: 'portrait-rsa', q: 'Combien de personnes touchent le RSA ?', mots: 'Revenu de solidarité active, allocataires, aides.',
+    note: 'Sur 100 personnes de 15 à 64 ans, part de celles qui sont allocataires du RSA, {fin}. L’allocataire reçoit le RSA pour son foyer : le nombre de personnes qui en vivent est plus grand.',
+    groupes: [{ titre: 'Allocataires du RSA parmi les 15 à 64 ans', champ: 'taux_rsa', comparer: 'rsaDrees' }] }
 ];
+
+// ---------- Prime d'activité et loyers : deux cartes à part (un nombre de foyers et des villes ne se comparent pas entre départements) ----------
+function _comprendreLesChiffresPortraitLigne(lib, texte, fort, source) {
+  return '<div class="comprendre-les-chiffres-ligne' + (fort ? ' fort' : '') + '"><span class="comprendre-les-chiffres-ligne-lib">' + _comprendreLesChiffresEchappe(lib) + '</span>' +
+    '<span class="comprendre-les-chiffres-ligne-val"><span class="chiffre" data-source="' + _comprendreLesChiffresEchappe(source) + '">' + _comprendreLesChiffresEchappe(texte) + '</span></span></div>';
+}
+function _comprendreLesChiffresPortraitGroupe(titre, lignesHtml) {
+  return '<div class="comprendre-les-chiffres-vues-groupe"><p class="comprendre-les-chiffres-vues-titre">' + _comprendreLesChiffresEchappe(titre) + '</p><div class="comprendre-les-chiffres-lignes">' + lignesHtml + '</div></div>';
+}
+// L'année (ou la période) du chiffre, lue dans le bloc periodes: du fichier ; '' si elle manque (la carte n'est alors pas affichée).
+function _comprendreLesChiffresPeriodeDe(doc, v) {
+  var p = v && v.src && doc && doc.periodes && doc.periodes[v.src.cle];
+  return p ? _comprendreLesChiffresPeriodeMots(p.fin, false) : '';
+}
+function _comprendreLesChiffresPrimeCarte(doc, nom) {
+  var v = function (champ) { return _comprendreLesChiffresFicheValeur(doc, 'departements', nom, champ); };
+  var foyers = v('foyers_prime'), avant = v('foyers_prime_avant'), personnes = v('personnes_prime'), an = _comprendreLesChiffresPeriodeDe(doc, foyers);
+  if (!foyers || !an) { return ''; }
+  var n = function (x) { return _comprendreLesChiffresFormatDecimal(x.n, 0); }, src = foyers.src ? foyers.src.titre : '';
+  var lignes = _comprendreLesChiffresPortraitLigne('Foyers, fin ' + an, n(foyers), true, src) +
+    (avant ? _comprendreLesChiffresPortraitLigne('Foyers, un an plus tôt', n(avant), false, src) : '') +
+    (personnes ? _comprendreLesChiffresPortraitLigne('Personnes qui vivent dans ces foyers', n(personnes), false, src) : '');
+  return '<div class="comprendre-les-chiffres-indic" id="comprendre-les-chiffres-carte-portrait-prime"><p class="comprendre-les-chiffres-indic-q">Combien de foyers touchent la prime d’activité ?</p>' +
+    _comprendreLesChiffresPortraitGroupe(nom, lignes) +
+    _comprendreLesChiffresFicheEncart('La prime d’activité complète le revenu de personnes qui travaillent et gagnent peu. Ce sont des nombres : ils dépendent de la taille du département et ne se comparent pas d’un département à l’autre.') +
+    _comprendreLesChiffresFicheSourcesHTML([foyers.src]) + '</div>';
+}
+// Les loyers d'annonce des villes d'un département : { an, src, surfaces: {petit, grand}, villes: [{ nom, petit, grand }] } ou null.
+function _comprendreLesChiffresLoyers(doc, codeDep) {
+  if (!doc || !doc.groupes.villes) { return null; }
+  var ref = doc.ordre.reference && doc.ordre.reference.length ? doc.groupes.reference[doc.ordre.reference[0]] : null;
+  var sp = ref && _comprendreLesChiffresFicheValeurDe(doc, ref, 'surface_petit'), sg = ref && _comprendreLesChiffresFicheValeurDe(doc, ref, 'surface_grand');
+  if (!sp || !sg) { return null; }
+  var villes = [], src = null;
+  (doc.ordre.villes || []).forEach(function (cle) {
+    var f = doc.groupes.villes[cle];
+    if (!f || String(f.champs.departement) !== String(codeDep)) { return; }
+    var p = _comprendreLesChiffresFicheValeurDe(doc, f, 'loyer_petit'), g = _comprendreLesChiffresFicheValeurDe(doc, f, 'loyer_grand');
+    if (p && g) { villes.push({ nom: f.nom, petit: p.n, grand: g.n }); src = p.src; }
+  });
+  var an = _comprendreLesChiffresPeriodeDe(doc, { src: src });
+  return villes.length && an ? { an: an, src: src, surfaces: { petit: sp.n, grand: sg.n }, villes: villes } : null;
+}
+// Le loyer par mois pour la surface de référence, arrondi à la dizaine : un ordre de grandeur, jamais un prix.
+function _comprendreLesChiffresLoyerMois(m2, surface) { return _comprendreLesChiffresFormatDecimal(Math.round(m2 * surface / 10) * 10, 0) + ' €'; }
+function _comprendreLesChiffresLoyerTexte(m2, surface) {
+  return 'environ ' + _comprendreLesChiffresLoyerMois(m2, surface) + ' par mois (' + _comprendreLesChiffresFormatDecimal(m2, 1) + ' € le m²)';
+}
+function _comprendreLesChiffresLoyersCarte(doc, codeDep, nom) {
+  var L = _comprendreLesChiffresLoyers(doc, codeDep);
+  if (!L) { return ''; }
+  var source = L.src ? L.src.titre : '';
+  var groupe = function (cle, titre) {
+    return _comprendreLesChiffresPortraitGroupe(titre, L.villes.map(function (v) {
+      // Valeur courte : avec quatre villes ou moins, l'écran montre des tuiles étroites.
+      return _comprendreLesChiffresPortraitLigne(v.nom + ', ' + _comprendreLesChiffresFormatDecimal(v[cle], 1) + ' € le m²', _comprendreLesChiffresLoyerMois(v[cle], L.surfaces[cle]), false, source);
+    }).join(''));
+  };
+  return '<div class="comprendre-les-chiffres-indic" id="comprendre-les-chiffres-carte-portrait-loyers"><p class="comprendre-les-chiffres-indic-q">Quel loyer est demandé dans les villes de ' + _comprendreLesChiffresEchappe(nom) + ' ?</p>' +
+    groupe('petit', 'Logement d’une ou deux pièces (' + L.surfaces.petit + ' m²), environ par mois') + groupe('grand', 'Logement de trois pièces ou plus (' + L.surfaces.grand + ' m²), environ par mois') +
+    _comprendreLesChiffresFicheEncart('Ce sont les loyers demandés dans les annonces, charges comprises, pour un logement loué vide, en ' + _comprendreLesChiffresEchappe(L.an) + '. Le loyer d’un logement précis peut être plus haut ou plus bas.') +
+    _comprendreLesChiffresFicheSourcesHTML([L.src]) + '</div>';
+}
 // La source propre au champ parmi celles de la fiche du département.
 function _comprendreLesChiffresPortraitSource(doc, f, champ) {
   var debut = champ.indexOf('demandeurs_') === 0 ? 'dataemploi' : (champ === 'densite_medecins' ? 'insee-medecins' : 'insee-comparateur');
@@ -3786,6 +3855,9 @@ function _comprendreLesChiffresPortraitChiffresCartes() {
     html += '<div class="comprendre-les-chiffres-indic" id="comprendre-les-chiffres-carte-' + c.id + '"><p class="comprendre-les-chiffres-indic-q">' + _comprendreLesChiffresEchappe(c.q) + '</p>' + corps +
       _comprendreLesChiffresFicheEncart(noteCarte + ' Valeurs arrondies : ce sont des repères.') + _comprendreLesChiffresFicheSourcesHTML(sources) + '</div>';
   });
+  var docPrime = _comprendreLesChiffresFicheDoc('primeActivite'), docLoyers = _comprendreLesChiffresFicheDoc('loyers');
+  if (docPrime) { html += _comprendreLesChiffresPrimeCarte(docPrime, nom); }
+  if (docLoyers) { html += _comprendreLesChiffresLoyersCarte(docLoyers, _comprendreLesChiffresDepartementCourant(), nom); }
   if (!html) { return ''; }
   return '<p class="comprendre-les-chiffres-section-intro"><b>Les repères de ' + _comprendreLesChiffresEchappe(nom) + '</b> : les chiffres les plus utiles du portrait. Le détail rédigé est dans les rubriques en dessous.</p>' + html;
 }
@@ -4274,7 +4346,17 @@ var COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS = {
   secteursInsee: 'secteurs-insee.md',
   tempsPartielInsee: 'temps-partiel-insee.md',
   medecinsInsee: 'generalistes-insee.md',
-  demandeursDares: 'demandeurs-dares.md'
+  demandeursDares: 'demandeurs-dares.md',
+  // Trois repères ajoutés le 21/12/2026 (consigne 1026) : voiture, RSA et prime d'activité, loyers
+  voitureInsee: 'voiture-insee.md',
+  rsaDrees: 'rsa-drees.md',
+  primeActivite: 'prime-activite-drees.md',
+  loyers: 'loyers-anil.md',
+  // Lus seulement par les fiches de « ce qui bouge » (les cartes les chargent à part)
+  dentistes: 'dentistes-departements-region.md',
+  pharmaciens: 'pharmaciens-departements-region.md',
+  specialistes: 'specialistes-departements-region.md',
+  entreprises: 'entreprises-departements.md'
 };
 var _comprendreLesChiffresFiches = {};
 var _comprendreLesChiffresFichesEtat = {};
@@ -4416,7 +4498,7 @@ function _comprendreLesChiffresChargerFiches(cle) {
 }
 function _comprendreLesChiffresChargerFichesDuNiveau() {
   // « salaires » aussi à ce niveau : la rubrique « Salaire moyen et salaire médian » du bloc du Smic lit les chiffres nationaux.
-  var cles = (_comprendreLesChiffresNiveauCourant() === 'ue' ? ['europe', 'europeEconomie', 'salaires', 'salairesFrance'] : ['salaires', 'salairesFrance', 'niveauVie', 'portraitChiffres', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee', 'medecinsInsee', 'demandeursDares']).concat(['smicDares', 'pouvoirAchat']);
+  var cles = (_comprendreLesChiffresNiveauCourant() === 'ue' ? ['europe', 'europeEconomie', 'salaires', 'salairesFrance'] : ['salaires', 'salairesFrance', 'niveauVie', 'portraitChiffres', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee', 'medecinsInsee', 'demandeursDares', 'voitureInsee', 'rsaDrees', 'primeActivite', 'loyers']).concat(['smicDares', 'pouvoirAchat']);
   cles.forEach(_comprendreLesChiffresChargerFiches);
 }
 
@@ -4850,6 +4932,12 @@ function _comprendreLesChiffresNiveauVieCarteFrance(N) {
   });
 }
 
+// Les années présentes dans le fichier du pouvoir d'achat (champs pouvoir_achat_AAAA), de la plus ancienne à la plus récente.
+function _comprendreLesChiffresPouvoirAchatAnnees(D) {
+  var fiche = D && D.groupes.france && D.ordre.france && D.ordre.france.length && D.groupes.france[D.ordre.france[0]];
+  return Object.keys(fiche ? fiche.champs : {}).map(function (k) { return (k.match(/^pouvoir_achat_(20\d\d)$/) || [])[1]; }).filter(Boolean).map(Number).sort();
+}
+
 // Pouvoir d'achat des ménages (Insee, comptes de la Nation, Insee Première n° 2105) : ce que l'on peut acheter avec le revenu du foyer, une fois les prix pris en compte.
 // Chiffre national, par « unité de consommation » (le revenu est partagé selon la taille du foyer). Tout vient du fichier pouvoir-achat-insee.md ;
 // un chiffre absent, ou un fichier sans vraie date, et la carte n'est pas affichée. Les valeurs négatives sont une baisse : la flèche dit le sens.
@@ -4858,8 +4946,7 @@ function _comprendreLesChiffresPouvoirAchatCarte(D) {
   var fs = function (n) { return (n > 0 ? '+' : '') + _comprendreLesChiffresFormatPourcent(n, 1); };
   var fpt = function (n) { return (n > 0 ? '+' : '') + _comprendreLesChiffresFormatDecimal(n, 1) + ' point' + (Math.abs(n) >= 2 ? 's' : ''); };
   // Les années viennent des champs du fichier (pouvoir_achat_AAAA), jamais d'une liste écrite ici (consigne 145) : la dernière année du fichier est celle de la carte.
-  var fiche = D && D.groupes.france && D.ordre.france && D.ordre.france.length && D.groupes.france[D.ordre.france[0]];
-  var listeAnnees = Object.keys(fiche ? fiche.champs : {}).map(function (k) { return (k.match(/^pouvoir_achat_(20\d\d)$/) || [])[1]; }).filter(Boolean).map(Number).sort();
+  var listeAnnees = _comprendreLesChiffresPouvoirAchatAnnees(D);
   var derniere = listeAnnees.length ? listeAnnees[listeAnnees.length - 1] : 0;
   var an = derniere ? v('pouvoir_achat_' + derniere) : null, prec = derniere ? v('pouvoir_achat_' + (derniere - 1)) : null;
   if (!an) { return ''; }
@@ -5971,7 +6058,7 @@ var COMPRENDRE_LES_CHIFFRES_TERR_FICHES = [
   { cle: 'nouvelle-aquitaine', code: 'na', libelle: 'Nouvelle-Aquitaine' },
   { cle: 'france', code: 'fr', libelle: 'France' }
 ];
-var COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES = { prix: 'Prix', salaires: 'Salaires', emploi: 'Emploi' };
+var COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES = { prix: 'Prix', salaires: 'Salaires', emploi: 'Emploi', revenus: 'Revenus et aides', logement: 'Logement et transport', sante: 'Santé', territoire: 'Habitants et activité' };
 // Jour où chaque fiche a été ouverte au public. Une fiche dont les données sont plus récentes que ce jour devient « Fiche mise à jour ».
 var COMPRENDRE_LES_CHIFFRES_AJOUTEE_FICHES = '2026-11-17';
 
@@ -6146,6 +6233,304 @@ function _clnSalaires(doc) {
     par: { tous: { bref: phrase, change: phrase, rows: rows, plus: plus, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: moy.src ? [{ texte: 'Source : ' + moy.src.titre + '.', url: moy.src.url }] : [] } } };
 }
 
+// ---------- Les autres chiffres du module dans « ce qui bouge » (consigne 1026, 21/12/2026) ----------
+// Niveau de vie, pouvoir d'achat, salaires des territoires, médecins, habitants, secteurs, temps partiel, personnes inscrites,
+// salaire minimum en Europe, hausse du Smic, entreprises, voiture, RSA et prime d'activité, loyers. Aucun chiffre n'est écrit ici : tout vient des fichiers
+// lus par les cartes. Un fichier ou un territoire absent, et la fiche (ou le territoire) n'est pas dessiné.
+var COMPRENDRE_LES_CHIFFRES_FICHES_DOCS = ['salaires', 'niveauVie', 'pouvoirAchat', 'europe', 'ageInsee', 'formationInsee', 'secteursInsee', 'tempsPartielInsee',
+  'medecinsInsee', 'demandeursDares', 'voitureInsee', 'rsaDrees', 'primeActivite', 'loyers', 'dentistes', 'pharmaciens', 'specialistes', 'entreprises', 'smicDares'];
+// Les chiffres présents depuis longtemps dans le module : ils prennent la date de leurs données. Les trois repères nouveaux portent celle de leur arrivée.
+var COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE = '2026-11-06';
+var COMPRENDRE_LES_CHIFFRES_AJOUTEE_REPERES = '2026-12-21';
+
+// La valeur d'un champ pour un territoire des fiches ('24', '87', 'na', 'fr') ; null si le fichier ne l'a pas.
+function _clnValeurDoc(doc, code, champ) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  if (code === 'na') { return _comprendreLesChiffresFicheValeur(doc, 'regions', 'Nouvelle-Aquitaine', champ); }
+  if (code === 'fr') { return _comprendreLesChiffresFicheFrance(doc, champ); }
+  return _comprendreLesChiffresFicheValeur(doc, 'departements', COMPRENDRE_LES_CHIFFRES_DEP_NOMS[code], champ);
+}
+function _clnLieu(code, L, v) { return 'en ' + (code === 'fr' && v ? v.nom : L); }
+function _clnSourcesDe(valeurs) {
+  var vues = {}, out = [];
+  valeurs.forEach(function (v) {
+    var s = v && v.src;
+    if (s && !vues[s.cle]) { vues[s.cle] = true; out.push({ texte: 'Source : ' + s.titre + '.', url: s.url }); }
+  });
+  return out;
+}
+function _clnNombre(n) { return _comprendreLesChiffresFormatDecimal(n, 0); }
+function _clnPct(n) { return _comprendreLesChiffresFormatPourcent(n, 1); }
+function _clnEuros(n) { return _comprendreLesChiffresFicheEuros(n); }
+// « C’est plus qu’en France métropolitaine (18,6 %). » ; '' quand le territoire est la France ou qu'une valeur manque.
+function _clnFaceFrance(code, v, fr, fmt, seuil, plusMot, moinsMot) {
+  if (code === 'fr' || !v || !fr) { return ''; }
+  var sens = _clnSens(fr.n, v.n, seuil);
+  return (sens === 0 ? 'C’est à peu près comme en ' : 'C’est ' + (sens > 0 ? plusMot : moinsMot) + ' qu’en ') + fr.nom + ' (' + fmt(fr.n) + ').';
+}
+// Une fiche « un territoire, quelques lignes » : champs = [[clé du fichier, champ, libellé, format]] ; le premier est obligatoire.
+// ecrire(valeurs, an, code, L) rend { phrase, plus: [phrase] } ; les lignes du tableau ajoutent la valeur de la France à côté de celle du territoire.
+function _clnRepere(docs, champs, code, L, ecrire) {
+  var vals = champs.map(function (c) { return _clnValeurDoc(docs[c[0]], code, c[1]); });
+  if (!vals[0]) { return null; }
+  var an = _comprendreLesChiffresPeriodeDe(docs[champs[0][0]], vals[0]);
+  if (!an) { return null; }
+  var rows = [], frs = champs.map(function (c) { return code === 'fr' ? null : _clnValeurDoc(docs[c[0]], 'fr', c[1]); });
+  champs.forEach(function (c, i) {
+    if (!vals[i]) { return; }
+    rows.push([c[2], c[3](vals[i].n)]);
+    if (frs[i]) { rows.push([c[2] + ' (' + frs[i].nom + ')', c[3](frs[i].n)]); }
+  });
+  var t = ecrire(vals, an, code, L, frs);
+  return { bref: t.phrase, change: t.phrase, rows: rows, plus: t.plus.filter(Boolean), plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe(vals) };
+}
+
+var COMPRENDRE_LES_CHIFFRES_REPERES_FICHES = [
+  { id: 'niveau-vie', cadre: 'revenus', docs: ['niveauVie'], titre: 'Le niveau de vie des habitants', ancre: 'comprendre-les-chiffres-carte-nv-dep',
+    quiSert: 'Utile si vous voulez comparer les revenus d’ici avec ceux d’ailleurs.',
+    vers: { libelle: 'le niveau de vie', aide: 'La comparaison entre départements et la part des habitants sous le seuil de pauvreté.' },
+    note: 'Ce sont les revenus des foyers après les impôts et les aides, partagés selon le nombre de personnes.', territoires: ['24', '87', 'na', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['niveauVie', 'niveau_vie_median', 'Niveau de vie médian, par an', _clnEuros], ['niveauVie', 'niveau_vie_decile_1', 'Les 10 % les plus modestes vivent avec moins de', _clnEuros],
+        ['niveauVie', 'niveau_vie_decile_9', 'Les 10 % les plus aisés vivent avec plus de', _clnEuros], ['niveauVie', 'taux_pauvrete', 'Habitants sous le seuil de pauvreté', _clnPct]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', la moitié des habitants vivent avec moins de ' + _clnEuros(v[0].n) + ' par an (' + an + ').', plus: [
+          'Le niveau de vie médian coupe la population en deux : la moitié vit avec moins, l’autre moitié avec plus.',
+          _clnFaceFrance(c, v[0], fr[0], _clnEuros, 200, 'plus', 'moins'),
+          'Pour vous : c’est un repère sur un territoire, pas sur votre foyer.'] };
+      });
+    } },
+  { id: 'salaires-territoires', cadre: 'salaires', docs: ['salaires'], titre: 'Les salaires du privé près de chez vous', ancre: 'comprendre-les-chiffres-carte-sal-moyen-dep',
+    quiSert: 'Utile si vous voulez un repère sur les salaires du territoire.',
+    vers: { libelle: 'les salaires', aide: 'Les salaires selon le métier, l’écart entre femmes et hommes et la comparaison entre départements.' },
+    note: 'Salaires nets du secteur privé, comptés comme à temps plein : à temps partiel, la somme reçue est plus petite.', territoires: ['24', '87', 'na', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['salaires', 'salaire_net_mensuel', 'Salaire moyen, net par mois', _clnEuros], ['salaires', 'salaire_femmes', 'Femmes', _clnEuros], ['salaires', 'salaire_hommes', 'Hommes', _clnEuros],
+        ['salaires', 'salaire_cadres', 'Cadres', _clnEuros], ['salaires', 'salaire_employes', 'Employés', _clnEuros], ['salaires', 'salaire_ouvriers', 'Ouvriers', _clnEuros]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', les salariés du privé gagnent en moyenne ' + _clnEuros(v[0].n) + ' net par mois, comme à temps plein (' + an + ').', plus: [
+          'La moyenne additionne tous les salaires puis les partage : quelques salaires très élevés la tirent vers le haut.',
+          _clnFaceFrance(c, v[0], fr[0], _clnEuros, 30, 'plus', 'moins'),
+          'Pour vous : c’est un repère pour situer une offre, pas ce que vous devez gagner.'] };
+      });
+    } },
+  { id: 'medecins', cadre: 'sante', docs: ['medecinsInsee', 'specialistes', 'dentistes', 'pharmaciens'], titre: 'Médecins, dentistes, pharmaciens : combien près de chez vous', ancre: 'comprendre-les-chiffres-carte-portrait-medecins',
+    quiSert: 'Utile si vous voulez comprendre pourquoi un rendez-vous peut être long à obtenir.',
+    vers: { libelle: 'les médecins', aide: 'La comparaison avec les départements où ce nombre est le plus haut et le plus bas.' },
+    note: 'C’est une moyenne : certaines communes ont bien moins de médecins que d’autres.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      var par = _clnRepere(docs, [['medecinsInsee', 'densite_medecins', 'Généralistes pour 100 000 habitants', _clnNombre]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', il y a ' + _clnNombre(v[0].n) + ' médecins généralistes pour 100 000 habitants (' + an + ').', plus: [
+          'Plus ce nombre est petit, plus chaque médecin a de personnes à suivre.',
+          _clnFaceFrance(c, v[0], fr[0], _clnNombre, 3, 'plus', 'moins'),
+          'Ce chiffre ne dit pas quels médecins prennent de nouvelles personnes.'] };
+      });
+      // Les autres professions : le nombre du département seulement (ces fichiers n'ont pas de valeur pour la France).
+      if (par && code !== 'fr') {
+        [['specialistes', 'Médecins spécialistes'], ['dentistes', 'Dentistes'], ['pharmaciens', 'Pharmaciens']].forEach(function (p) {
+          var v = _comprendreLesChiffresFicheValeur(docs[p[0]], 'na', COMPRENDRE_LES_CHIFFRES_DEP_NOMS[code], 'valeur');
+          if (v) { par.rows.push([p[1] + ' pour 100 000 habitants', _clnNombre(v.n)]); par.sources = par.sources.concat(_clnSourcesDe([v])); }
+        });
+      }
+      return par;
+    } },
+  { id: 'habitants', cadre: 'territoire', docs: ['ageInsee', 'formationInsee'], titre: 'Qui habite ici : âge et diplômes', ancre: 'comprendre-les-chiffres-carte-portrait-age',
+    quiSert: 'Utile si vous voulez connaître le territoire avant un projet ou un entretien.',
+    vers: { libelle: 'les habitants', aide: 'L’âge et le niveau de formation, face aux autres départements.' },
+    note: 'Ces chiffres décrivent les habitants d’un territoire, pas les personnes que vous rencontrez.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['ageInsee', 'part_65_plus', '65 ans et plus', _clnPct], ['ageInsee', 'part_moins_25', 'Moins de 25 ans', _clnPct],
+        ['formationInsee', 'sans_diplome', 'Sans diplôme ou brevet seul', _clnPct], ['formationInsee', 'diplomes_superieur', 'Diplômés du supérieur', _clnPct]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', sur 100 habitants, environ ' + Math.round(v[0].n) + ' ont 65 ans ou plus (' + an + ').', plus: [
+          _clnFaceFrance(c, v[0], fr[0], _clnPct, 1, 'plus', 'moins'),
+          'La part des diplômes est calculée sur les personnes de 15 ans et plus qui ne sont plus en études.',
+          'Pour vous : un territoire qui vieillit a des besoins dans l’aide aux personnes et la santé.'] };
+      });
+    } },
+  { id: 'secteurs', cadre: 'territoire', docs: ['secteursInsee'], titre: 'Les secteurs d’activité présents ici', ancre: 'comprendre-les-chiffres-carte-portrait-secteurs',
+    quiSert: 'Utile si vous voulez savoir quels types d’activité sont les plus présents.',
+    vers: { libelle: 'les secteurs', aide: 'Chaque secteur, face aux autres départements.' },
+    note: 'On compte ici les établissements, pas les emplois : un grand établissement compte comme un petit.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['secteursInsee', 'etab_commerce_services', 'Commerce, transports et services divers', _clnPct], ['secteursInsee', 'etab_administration_sante', 'Administration, enseignement, santé, action sociale', _clnPct],
+        ['secteursInsee', 'etab_construction', 'Construction', _clnPct], ['secteursInsee', 'etab_agriculture', 'Agriculture', _clnPct], ['secteursInsee', 'etab_industrie', 'Industrie', _clnPct]], code, L, function (v, an, c, lieu) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', sur 100 établissements, environ ' + Math.round(v[0].n) + ' sont dans le commerce, les transports et les services divers (' + an + ').', plus: [
+          'Un établissement est un lieu de travail : une boutique, un atelier, une école, une exploitation agricole.',
+          'Pour vous : un secteur peu représenté peut quand même recruter. La fiche des métiers qui recrutent donne d’autres pistes.'] };
+      });
+    } },
+  { id: 'temps-partiel', cadre: 'emploi', docs: ['tempsPartielInsee'], titre: 'Le temps partiel : combien de personnes', ancre: 'comprendre-les-chiffres-carte-portrait-temps-partiel',
+    quiSert: 'Utile si vous voulez savoir si le temps partiel est fréquent près de chez vous.',
+    vers: { libelle: 'le temps partiel', aide: 'La comparaison avec les autres départements.' },
+    note: 'Temps partiel choisi ou subi : ce chiffre ne fait pas la différence.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['tempsPartielInsee', 'temps_partiel', 'Personnes en emploi à temps partiel', _clnPct]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', sur 100 personnes qui ont un emploi, environ ' + Math.round(v[0].n) + ' travaillent à temps partiel (' + an + ').', plus: [
+          _clnFaceFrance(c, v[0], fr[0], _clnPct, 0.5, 'plus', 'moins'),
+          'À temps partiel, le salaire du mois est plus petit. La prime d’activité peut le compléter, selon les ressources du foyer.',
+          'Pour vous : avant un contrat, regardez le nombre d’heures par semaine.'] };
+      });
+    } },
+  { id: 'demandeurs-profil', cadre: 'emploi', docs: ['demandeursDares'], titre: 'Qui cherche un emploi ici', ancre: 'comprendre-les-chiffres-carte-portrait-demandeurs',
+    quiSert: 'Utile si vous voulez voir que beaucoup de personnes, de tous les âges, cherchent un emploi.',
+    vers: { libelle: 'les personnes inscrites', aide: 'La comparaison avec les autres départements.' },
+    note: 'Personnes inscrites à France Travail en catégories A, B et C, effectifs arrondis.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['demandeursDares', 'part_50_plus', '50 ans et plus', _clnPct], ['demandeursDares', 'part_moins_25', 'Moins de 25 ans', _clnPct], ['demandeursDares', 'part_femmes', 'Femmes', _clnPct]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', sur 100 personnes inscrites à France Travail, environ ' + Math.round(v[0].n) + ' ont 50 ans ou plus (' + an + ').', plus: [
+          _clnFaceFrance(c, v[0], fr[0], _clnPct, 1, 'plus', 'moins'),
+          'Ces parts décrivent les personnes inscrites sur un territoire.',
+          'Pour vous : votre âge ne décide pas seul de vos chances. Le métier cherché et le parcours comptent aussi.'] };
+      });
+    } },
+  { id: 'entreprises', cadre: 'territoire', docs: ['entreprises'], titre: 'Les entreprises ici : procédures et ventes de commerces', ancre: 'comprendre-les-chiffres-carte-entreprises-ouvertures',
+    quiSert: 'Utile si vous voulez savoir ce qui bouge dans les commerces et les entreprises du département.',
+    vers: { libelle: 'les entreprises', aide: 'Ce que mesurent ces annonces et comment les lire.' },
+    note: 'Ce sont des annonces publiées au registre du commerce, pas des entreprises : une même affaire peut en produire plusieurs.', territoires: ['24', '87'],
+    fabrique: function (docs, code, L) {
+      var D = docs.entreprises, nom = COMPRENDRE_LES_CHIFFRES_DEP_NOMS[code];
+      var v = function (champ) { return _clnValeurDoc(D, code, champ); };
+      var o = v('ouvertures'), oa = v('ouvertures_an_precedent'), ve = v('ventes'), va = v('ventes_an_precedent');
+      var f = D.groupes.departements && D.groupes.departements[_comprendreLesChiffresNorm(nom)];
+      if (!o || !oa || !f || !f.champs.periode_du || !f.champs.periode_au) { return null; }
+      var periode = 'du ' + f.champs.periode_du + ' au ' + f.champs.periode_au;
+      var rows = [['Procédures collectives ouvertes, ' + periode, _clnNombre(o.n)], ['La même période, un an plus tôt', _clnNombre(oa.n)]];
+      if (ve && va) { rows.push(['Annonces de vente d’un fonds de commerce, ' + periode, _clnNombre(ve.n)], ['La même période, un an plus tôt ', _clnNombre(va.n)]); }
+      var phrase = 'En ' + L + ', ' + _clnNombre(o.n) + ' annonces ont ouvert une procédure collective (liquidation, redressement, sauvegarde) ' + periode + ', contre ' + _clnNombre(oa.n) + ' un an plus tôt.';
+      return { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([o]), plus: [
+        'Une procédure collective est ouverte par un tribunal quand une entreprise ne peut plus payer ce qu’elle doit. Toutes ne ferment pas : certaines continuent leur activité.',
+        'Pour vous : avant de rejoindre ou de reprendre une entreprise, les annonces officielles se consultent librement.'] };
+    } },
+  { id: 'voiture', cadre: 'logement', docs: ['voitureInsee'], nouveau: true, titre: 'Les foyers sans voiture', ancre: 'comprendre-les-chiffres-carte-portrait-voiture',
+    quiSert: 'Utile si la question des déplacements compte pour chercher un emploi ou une formation.',
+    vers: { libelle: 'les foyers sans voiture', aide: 'La comparaison avec les départements où cette part est la plus haute et la plus basse.' },
+    note: 'Un foyer sans voiture peut avoir d’autres moyens de se déplacer : ce chiffre ne les compte pas.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      return _clnRepere(docs, [['voitureInsee', 'sans_voiture', 'Foyers sans voiture', _clnPct]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', sur 100 foyers, environ ' + Math.round(v[0].n) + ' n’ont pas de voiture (recensement ' + an + ').', plus: [
+          _clnFaceFrance(c, v[0], fr[0], _clnPct, 1, 'plus', 'moins'),
+          'Dans les grandes villes, on se passe plus souvent de voiture, car les transports sont plus nombreux.',
+          'Pour vous : si vous n’avez pas de voiture, dites-le à votre conseiller ou conseillère. Des aides à la mobilité existent.'] };
+      });
+    } },
+  { id: 'rsa-prime', cadre: 'revenus', docs: ['rsaDrees', 'primeActivite'], nouveau: true, titre: 'RSA et prime d’activité : combien de personnes', ancre: 'comprendre-les-chiffres-carte-portrait-rsa',
+    quiSert: 'Utile si vous voulez savoir que ces aides concernent beaucoup de monde.',
+    vers: { libelle: 'le RSA et la prime d’activité', aide: 'La comparaison entre départements et le nombre de foyers aidés.' },
+    note: 'Ces nombres ne disent pas si vous avez droit à une aide : cela dépend de la situation du foyer.', territoires: ['24', '87', 'fr'],
+    fabrique: function (docs, code, L) {
+      var par = _clnRepere(docs, [['rsaDrees', 'taux_rsa', 'Allocataires du RSA, parmi les 15 à 64 ans', _clnPct]], code, L, function (v, an, c, lieu, fr) {
+        return { phrase: _clnMaj1(_clnLieu(c, lieu, v[0])) + ', sur 100 personnes de 15 à 64 ans, environ ' + Math.round(v[0].n) + ' sont allocataires du RSA (' + an + ').', plus: [
+          _clnFaceFrance(c, v[0], fr[0], _clnPct, 0.3, 'plus', 'moins'),
+          'L’allocataire reçoit le RSA pour son foyer : le nombre de personnes qui en vivent est plus grand.',
+          'La prime d’activité, elle, complète le revenu de personnes qui travaillent et gagnent peu.',
+          'Pour vous : un simulateur officiel permet de voir si vous pouvez y avoir droit.'] };
+      });
+      if (!par) { return null; }
+      var foyers = _clnValeurDoc(docs.primeActivite, code, 'foyers_prime'), avant = _clnValeurDoc(docs.primeActivite, code, 'foyers_prime_avant'), an = _comprendreLesChiffresPeriodeDe(docs.primeActivite, foyers);
+      if (foyers && an) {
+        par.rows.push(['Foyers qui touchent la prime d’activité, fin ' + an, _clnNombre(foyers.n)]);
+        if (avant) { par.rows.push(['Ces foyers, un an plus tôt', _clnNombre(avant.n)]); }
+        par.sources = par.sources.concat(_clnSourcesDe([foyers]));
+      }
+      return par;
+    } },
+  { id: 'loyers', cadre: 'logement', docs: ['loyers'], nouveau: true, titre: 'Les loyers demandés dans les villes', ancre: 'comprendre-les-chiffres-carte-portrait-loyers',
+    quiSert: 'Utile si vous pensez déménager pour un emploi ou une formation.',
+    vers: { libelle: 'les loyers', aide: 'Les loyers des petits et des grands logements, ville par ville.' },
+    note: 'Loyers demandés dans les annonces, charges comprises, logement loué vide.', territoires: ['24', '87'],
+    fabrique: function (docs, code, L) {
+      var l = _comprendreLesChiffresLoyers(docs.loyers, code);
+      if (!l) { return null; }
+      var rows = [];
+      [['petit', 'petit logement'], ['grand', 'grand logement']].forEach(function (g) {
+        l.villes.forEach(function (v) { rows.push([v.nom + ', ' + g[1] + ' (' + l.surfaces[g[0]] + ' m²)', _comprendreLesChiffresLoyerTexte(v[g[0]], l.surfaces[g[0]])]); });
+      });
+      var a = l.villes[0];
+      var phrase = 'En ' + L + ', à ' + a.nom + ', un logement de ' + l.surfaces.petit + ' m² est proposé à environ ' + _comprendreLesChiffresLoyerMois(a.petit, l.surfaces.petit) + ' par mois, charges comprises (' + l.an + ').';
+      return { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([{ src: l.src }]), plus: [
+        'Le montant par mois est calculé à partir du prix au mètre carré : c’est un ordre de grandeur.',
+        'Les petites villes affichent souvent des loyers plus bas. Comptez aussi le coût des trajets.',
+        'Pour vous : des aides au logement existent, selon les ressources du foyer. Demandez à votre conseiller ou conseillère.'] };
+    } }
+];
+
+// Les fiches nationales : pouvoir d'achat et salaire minimum en Europe.
+function _clnPouvoirAchatFiche(doc) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  var annees = _comprendreLesChiffresPouvoirAchatAnnees(doc);
+  if (!annees.length) { return null; }
+  var derniere = annees[annees.length - 1], v = _comprendreLesChiffresFicheFrance(doc, 'pouvoir_achat_' + derniere);
+  if (!v) { return null; }
+  var signe = function (n) { return (n > 0 ? '+' : '') + _clnPct(n); };
+  var rows = annees.map(function (a) { var x = _comprendreLesChiffresFicheFrance(doc, 'pouvoir_achat_' + a); return x ? [String(a), signe(x.n)] : null; }).filter(Boolean);
+  var phrase = 'En ' + derniere + ', en France, le pouvoir d’achat des ménages ' + (v.n < 0 ? 'a baissé de ' + _clnPct(-v.n) : (v.n > 0 ? 'a augmenté de ' + _clnPct(v.n) : 'est resté stable')) + ', par personne du foyer (unité de consommation).';
+  return { id: 'pouvoir-achat', cadre: 'revenus', titre: 'Le pouvoir d’achat des ménages en ' + derniere, ancre: 'comprendre-les-chiffres-carte-pouvoir-achat',
+    quiSert: 'Utile si vous voulez comprendre pourquoi un budget peut sembler plus serré.', vers: { libelle: 'le pouvoir d’achat', aide: 'Les années précédentes et ce qui a joué.' },
+    note: 'C’est une moyenne pour toute la France : elle ne dit pas ce que vit chaque foyer.', territoires: [], doc: doc,
+    par: { tous: { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([v]), plus: [
+      'Le pouvoir d’achat, c’est ce que les revenus permettent d’acheter une fois les prix pris en compte.',
+      'Pour vous : votre budget peut suivre un autre chemin, selon votre logement, vos trajets et vos revenus.'] } } };
+}
+function _clnEuropeSmicFiche(doc) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  var cl = _comprendreLesChiffresFicheClassement(doc, 'pays', 'salaire_minimum_mensuel'), fr = _comprendreLesChiffresFicheValeur(doc, 'pays', 'France', 'salaire_minimum_mensuel');
+  if (cl.length < 10 || !fr) { return null; }
+  var rang = cl.map(function (v) { return v.nom; }).indexOf(fr.nom) + 1;
+  var rows = cl.slice(0, 3).concat(rang > 3 && rang <= cl.length - 3 ? [fr] : []).concat(cl.slice(-3)).map(function (v) { return [v.nom, _clnEuros(v.n)]; });
+  var phrase = 'En France, le salaire minimum vaut ' + _clnEuros(fr.n) + ' brut par mois selon Eurostat. C’est le ' + (rang === 1 ? '1er' : rang + 'e') + ' plus haut des ' + cl.length + ' pays de l’Union européenne qui en ont un.';
+  return { id: 'europe-smic', cadre: 'salaires', titre: 'Le salaire minimum en France et en Europe', ancre: 'comprendre-les-chiffres-carte-eu-salaire-minimum',
+    quiSert: 'Utile si vous voulez situer le Smic par rapport aux pays voisins.', vers: { libelle: 'l’Europe', aide: 'Tous les pays, les prix et les salaires.' },
+    note: 'Eurostat répartit le salaire annuel sur douze mois : le montant peut différer un peu du Smic mensuel français.', territoires: [], doc: doc,
+    par: { tous: { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([fr]), plus: [
+      'Les prix ne sont pas les mêmes partout : un même salaire ne permet pas d’acheter la même chose.',
+      'Certains pays de l’Union n’ont pas de salaire minimum fixé pour tout le pays : ils ne sont pas dans la liste.'] } } };
+}
+function _clnSmicBeneficiairesFiche(doc) {
+  if (!doc || !_comprendreLesChiffresDateEnClair(doc.verifie_le)) { return null; }
+  var v = function (c) { return _comprendreLesChiffresFicheFrance(doc, c); };
+  var tous = v('part_beneficiaires_smic'), millions = v('beneficiaires_smic_millions');
+  if (!tous || !millions) { return null; }
+  var quand = _comprendreLesChiffresPeriodeSubstituer('{en_fin}', doc, (tous.src && tous.src.cle) || '');
+  if (quand === null) { return null; }
+  var rows = [['Ensemble des salariés du privé', _clnPct(tous.n)]];
+  [['part_beneficiaires_smic_temps_partiel', 'Salariés à temps partiel'], ['part_beneficiaires_smic_temps_complet', 'Salariés à temps complet'], ['part_beneficiaires_smic_tpe', 'Entreprises de 1 à 9 salariés'],
+   ['part_beneficiaires_smic_autres', 'Entreprises de 10 salariés ou plus']].forEach(function (c) { var x = v(c[0]); if (x) { rows.push([c[1], _clnPct(x.n)]); } });
+  var phrase = 'En France, ' + _comprendreLesChiffresFormatDecimal(millions.n, 1) + ' millions de salariés du privé, soit ' + _clnPct(tous.n) + ', ont été concernés par la hausse du Smic ' + quand + '.';
+  return { id: 'smic-beneficiaires', cadre: 'salaires', titre: 'La hausse du Smic : combien de salariés concernés', ancre: 'comprendre-les-chiffres-carte-smic-beneficiaires',
+    quiSert: 'Utile si vous voulez savoir combien de personnes sont payées près du Smic.', vers: { libelle: 'la hausse du Smic', aide: 'Selon le temps de travail et la taille de l’entreprise, avec l’explication.' },
+    note: 'Ne sont pas comptés : apprentis, stagiaires, intérimaires, agriculture, fonction publique et particuliers employeurs.', territoires: [], doc: doc,
+    par: { tous: { bref: phrase, change: phrase, rows: rows, plusTitre: COMPRENDRE_LES_CHIFFRES_PLUS_TITRE, sources: _clnSourcesDe([tous]), plus: [
+      'Sont comptés les salariés dont le salaire de base se trouvait entre l’ancien Smic et le nouveau.',
+      'La part est plus forte à temps partiel et dans les petites entreprises.'] } } };
+}
+// La liste des fiches construites à partir des documents lus (docs = { clé de fichier: document }).
+function _clnAutresFiches(docs) {
+  if (!docs) { return []; }
+  var out = [];
+  var dater = function (ajoutee, liste) {
+    var d = liste.map(function (x) { return (x && (x.donnees_du || x.verifie_le)) || ''; }).sort().pop();
+    return _clnGenreEtDate(ajoutee, d);
+  };
+  COMPRENDRE_LES_CHIFFRES_REPERES_FICHES.forEach(function (def) {
+    if (def.docs.some(function (k) { return !docs[k] || !_comprendreLesChiffresDateEnClair(docs[k].verifie_le); })) { return; }   // « a-valider » : rien n’est montré
+    var par = {}, terr = [];
+    COMPRENDRE_LES_CHIFFRES_TERR_FICHES.forEach(function (t) {
+      if (def.territoires.indexOf(t.code) === -1) { return; }
+      var p = def.fabrique(docs, t.code, t.libelle);
+      if (p) { par[t.cle] = p; terr.push(t.cle); }
+    });
+    if (!terr.length) { return; }
+    var g = dater(def.nouveau ? COMPRENDRE_LES_CHIFFRES_AJOUTEE_REPERES : COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE, def.docs.map(function (k) { return docs[k]; }));
+    out.push({ id: def.id, cadre: def.cadre, titre: def.titre, genre: g.genre, date: g.date, quiSert: def.quiSert, note: def.note, vers: def.vers, ancre: def.ancre, territoires: terr, par: par });
+  });
+  [_clnPouvoirAchatFiche(docs.pouvoirAchat), _clnEuropeSmicFiche(docs.europe), _clnSmicBeneficiairesFiche(docs.smicDares)].forEach(function (f) {
+    if (!f) { return; }
+    var g = dater(COMPRENDRE_LES_CHIFFRES_AJOUTEE_MODULE, [f.doc]);
+    delete f.doc;
+    f.genre = g.genre; f.date = g.date;
+    out.push(f);
+  });
+  return out;
+}
+
 // Construit la liste des fiches « Chiffres ». `sources` = { digest, smic, bmo, salaires } (chacun peut manquer : la fiche correspondante n'est alors pas dessinée), `aujIso` = « AAAA-MM-JJ ».
 // Chaque élément : { type: 'chiffres', id, titre, date, genre: 'nouvelle' | 'maj' | 'avenir', cadre (sujet), titre du sujet, quiSert, note, vers, territoires: [clés], par: { clé: { bref, change, rows, sources } } }.
 function comprendreLesChiffresConstruireFiches(sources, aujIso) {
@@ -6262,10 +6647,12 @@ function comprendreLesChiffresConstruireFiches(sources, aujIso) {
         vers: { libelle: 'les métiers qui recrutent', aide: 'Les 10 métiers, la part de saisonniers et l’explication de l’enquête.' }, ancre: 'carte-metiers-bmo', territoires: tb, par: pb });
     }
   }
+  // --- Les autres chiffres du module (consigne 1026) : mêmes fichiers que les cartes ---
+  _clnAutresFiches(sources && sources.docs).forEach(base);
   return out;
 }
 
-// Lecture des trois fichiers (une fois par session) puis `suite(liste)` ; `suite(null)` si aucun fichier n'a pu être lu. La page Nouveautés passe par là, jamais par les fichiers.
+// Lecture des fichiers (une fois par session) puis `suite(liste)` ; `suite(null)` si aucun fichier n'a pu être lu. La page Nouveautés passe par là, jamais par les fichiers.
 var _comprendreLesChiffresFichesCache = null;
 function comprendreLesChiffresLireFiches(suite) {
   if (_comprendreLesChiffresFichesCache) { suite(comprendreLesChiffresConstruireFiches(_comprendreLesChiffresFichesCache, _comprendreLesChiffresAujourdhuiIso())); return; }
@@ -6276,25 +6663,37 @@ function comprendreLesChiffresLireFiches(suite) {
     _comprendreLesChiffresMoisPublies().then(function (mois) { return Promise.all(mois.map(function (m) { return lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + m + '.md', true); })); }),
     lire(COMPRENDRE_LES_CHIFFRES_SMIC_URL, false),
     lire(COMPRENDRE_LES_CHIFFRES_BMO_URL, false),
-    lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS.salairesFrance, true)
+    lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS.salairesFrance, true),
+    Promise.all(COMPRENDRE_LES_CHIFFRES_FICHES_DOCS.map(function (cle) { return lire(COMPRENDRE_LES_CHIFFRES_BASE_CONTENU + COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS[cle], true); }))
   ]).then(function (r) {
     var digest = null;
     r[0].forEach(function (t) { if (t && !digest) { digest = _comprendreLesChiffresParserDigest(t); } });
     var salaires = r[3] ? _comprendreLesChiffresParserFiches(r[3]) : null;
-    if (!digest && !r[1] && !r[2] && !salaires) { suite(null); return; }
-    _comprendreLesChiffresFichesCache = { digest: digest, smic: r[1], bmo: r[2], salaires: salaires };
+    var docs = {};
+    COMPRENDRE_LES_CHIFFRES_FICHES_DOCS.forEach(function (cle, i) { if (r[4][i]) { docs[cle] = _comprendreLesChiffresParserFiches(r[4][i]); } });
+    if (!digest && !r[1] && !r[2] && !salaires && !Object.keys(docs).length) { suite(null); return; }
+    _comprendreLesChiffresFichesCache = { digest: digest, smic: r[1], bmo: r[2], salaires: salaires, docs: docs };
     suite(comprendreLesChiffresConstruireFiches(_comprendreLesChiffresFichesCache, _comprendreLesChiffresAujourdhuiIso()));
   }).catch(function () { suite(null); });
 }
 // Ouvre « Comprendre les chiffres » sur la carte voulue (bouton « Voir ... dans Comprendre les chiffres » d'une fiche).
 function comprendreLesChiffresOuvrirCarte(ancre) {
   if (ancre === 'comprendre-les-chiffres-carte-smic-salaires') { _comprendreLesChiffresEtat.niveau = 'fr'; }
+  if (/-carte-eu-/.test(ancre || '')) { _comprendreLesChiffresEtat.niveau = 'ue'; }
+  else if (/-carte-(portrait|nv-dep|sal-moyen-dep|entreprises)/.test(ancre || '')) { _comprendreLesChiffresEtat.niveau = 'dep'; }
   if (typeof naviguerVers === 'function') { naviguerVers('comprendre-les-chiffres'); }
   if (!ancre) { return; }
+  // Les cartes d'un département ne s'affichent que pour les deux départements suivis (consigne du 06/11/2026) : on le dit.
+  if (/-carte-(portrait|nv-dep|sal-moyen-dep|entreprises)/.test(ancre) && !COMPRENDRE_LES_CHIFFRES_DEP_NOMS[_comprendreLesChiffresDepartementCourant()] && typeof afficherToast === 'function') {
+    afficherToast('Cette carte s’affiche quand le département choisi est la Dordogne ou la Haute-Vienne.', 7000);
+  }
   var essais = 0, cherche = function () {
     var el = document.getElementById(ancre);
-    if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'start' }); return; }
-    if (++essais < 12) { setTimeout(cherche, 250); }
+    if (el && el.scrollIntoView) {
+      for (var p = el.parentElement; p; p = p.parentElement) { if (p.tagName === 'DETAILS') { p.open = true; } }
+      el.scrollIntoView({ block: 'start' }); return;
+    }
+    if (++essais < 24) { setTimeout(cherche, 250); }
   };
   setTimeout(cherche, 250);
 }
@@ -6374,6 +6773,9 @@ if (typeof module !== 'undefined') {
     COMPRENDRE_LES_CHIFFRES_CROISABLES: COMPRENDRE_LES_CHIFFRES_CROISABLES,
     COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES: COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES,
     COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS: COMPRENDRE_LES_CHIFFRES_FICHES_FICHIERS,
+    COMPRENDRE_LES_CHIFFRES_FICHES_DOCS: COMPRENDRE_LES_CHIFFRES_FICHES_DOCS,
+    _comprendreLesChiffresPrimeCarte: _comprendreLesChiffresPrimeCarte,
+    _comprendreLesChiffresLoyersCarte: _comprendreLesChiffresLoyersCarte,
     _comprendreLesChiffresFicheValeur: _comprendreLesChiffresFicheValeur,
     _comprendreLesChiffresFicheFrance: _comprendreLesChiffresFicheFrance,
     _comprendreLesChiffresFicheClassement: _comprendreLesChiffresFicheClassement,

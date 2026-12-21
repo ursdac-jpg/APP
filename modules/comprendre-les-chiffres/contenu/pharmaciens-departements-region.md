@@ -5,6 +5,8 @@ sources:
   - "insee-densite-pharmaciens | INSEE, série TCRED, densité des pharmaciens pour 100 000 habitants | https://www.insee.fr/fr/statistiques/serie/010760878 | 2026-09-12"
   - "limoges-faculte-pharmacie | Faculté de pharmacie de Limoges (Université de Limoges), présentation | https://www.pharmacie.unilim.fr/ | 2026-09-12"
   - "seine-saint-denis-pharmacies-bloquees | Le Quotidien du Pharmacien, Seine-Saint-Denis : situation bloquée | https://www.lequotidiendupharmacien.fr/gestion-de-lofficine/installation/seine-saint-denis-situation-bloquee | 2026-09-12"
+periodes:
+  - "insee-densite-pharmaciens | 2025"
 ---
 
 # na

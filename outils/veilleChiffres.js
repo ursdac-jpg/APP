@@ -53,10 +53,12 @@ const FORMES_CHAMP = {
   // le portrait du territoire (age-insee, formation-insee, secteurs-insee, temps-partiel-insee, generalistes-insee, demandeurs-dares, portrait-chiffres) : une ligne par département
   part_65_plus: 'pct', part_moins_25: 'pct', part_50_plus: 'pct', part_femmes: 'pct', sans_diplome: 'pct', diplomes_superieur: 'pct', temps_partiel: 'pct', densite_medecins: 'nb',
   etab_commerce_services: 'pct', etab_administration_sante: 'pct', etab_construction: 'pct', etab_agriculture: 'pct', etab_industrie: 'pct',
-  demandeurs_moins_26: 'pct', demandeurs_55_plus: 'pct', demandeurs_femmes: 'pct', demandeurs_rsa: 'pct', demandeurs_rqth: 'pct'
+  demandeurs_moins_26: 'pct', demandeurs_55_plus: 'pct', demandeurs_femmes: 'pct', demandeurs_rsa: 'pct', demandeurs_rqth: 'pct',
+  // voiture-insee, rsa-drees, prime-activite-drees, loyers-anil (consigne 1026) : les loyers sont en euros le m², avec une décimale
+  sans_voiture: 'pct', taux_rsa: 'pct', foyers_prime: 'nb', foyers_prime_avant: 'nb', personnes_prime: 'nb', departement: 'nb', loyer_petit: 'loyer', loyer_grand: 'loyer', surface_petit: 'nb', surface_grand: 'nb'
 };
-const RE_FORME = { pct: /^\d+(,\d+)? ?%$/, eur: /^\d[\d  ]* ?€$/, nb: /^\d[\d  ]*$/, nombre: /^-?\d+(,\d+)?( ?%)?$/, txt: /\S/, jour: /^\d{2}\/\d{2}\/\d{4}$/ };
-const AIDE_FORME = { pct: 'un pourcentage à la française, par exemple « 8,5 % »', eur: 'un montant en euros, par exemple « 23 700 € »', nb: 'un nombre entier', nombre: 'un nombre à la française, par exemple « 8,5 % » ou « 133 »', txt: 'un texte non vide', jour: 'une date jour/mois/année, par exemple « 18/10/2026 »' };
+const RE_FORME = { loyer: /^\d+(,\d+)? ?€$/, pct: /^\d+(,\d+)? ?%$/, eur: /^\d[\d  ]* ?€$/, nb: /^\d[\d  ]*$/, nombre: /^-?\d+(,\d+)?( ?%)?$/, txt: /\S/, jour: /^\d{2}\/\d{2}\/\d{4}$/ };
+const AIDE_FORME = { loyer: 'un loyer au mètre carré, par exemple « 10,4 € »', pct: 'un pourcentage à la française, par exemple « 8,5 % »', eur: 'un montant en euros, par exemple « 23 700 € »', nb: 'un nombre entier', nombre: 'un nombre à la française, par exemple « 8,5 % » ou « 133 »', txt: 'un texte non vide', jour: 'une date jour/mois/année, par exemple « 18/10/2026 »' };
 // Une date jour/mois/année qui existe vraiment (pas de 31/02).
 function jourFrValide(v) {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(v || ''));

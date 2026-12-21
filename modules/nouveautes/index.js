@@ -182,7 +182,7 @@ function _nvCarteDe(n) { return n.carte || _NV_AUTRE_CARTE; }
 // ---- Présentation commune aux trois parties à onglets (consigne 741, 08/12/2026 ; maquette docs/MAQUETTE_NOUVEAUTES_CLAIRE_2026-12-08.html) ----
 // Une seule couleur, celle que la personne a choisie pour le site : le thème se lit à son icône. Noms courts pour les thèmes les plus longs.
 var _NV_NOMS_COURTS = { accompagnement: 'Accompagnement et insertion', former: 'Se former', seniors: 'Après 50 ans et retraite', region: 'Près de chez vous', budget: 'Budget et droits', justice: 'Sortie de détention', employeurs: 'Employeurs' };
-var _NV_ICONES_CHIFFRES = { prix: 'bi-cart3', salaires: 'bi-cash-stack', emploi: 'bi-briefcase' };
+var _NV_ICONES_CHIFFRES = { prix: 'bi-cart3', salaires: 'bi-cash-stack', emploi: 'bi-briefcase', revenus: 'bi-wallet2', logement: 'bi-house', sante: 'bi-heart-pulse', territoire: 'bi-geo-alt' };
 var _NV_PHRASES = {
   regles: { tout: 'Les nouveautés d’abord, puis ce qui va changer, puis ce qui est en discussion, et le reste mois par mois.', nouveau: 'Ajouté, mis à jour ou entré en application depuis moins de 7 jours. Ensuite, chaque carte se lit à sa place : « À venir », « Abandonné » ou « Tout ».', avenir: 'Déjà décidé, pas encore appliqué. Le plus proche en premier, puis ce qui n’a pas encore de date. Le jour où la mesure s’applique, elle passe 7 jours dans « Nouveau ».', discussion: 'Pas encore décidé. Une mesure votée passe dans « À venir », ou dans « Nouveau » si elle s’applique déjà. Une mesure abandonnée passe dans « Abandonné ».', abandon: 'Ce qui s’est arrêté ou a été abandonné. La carte y arrive aussitôt et se montre aussi 7 jours dans « Nouveau ». Gardé pour mémoire, avec ce qui existe aujourd’hui quand il y a un remplacement.' },
   chiffres: { tout: 'Les nouveaux chiffres d’abord, puis ce qui est annoncé, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Les prochains chiffres déjà annoncés.' },
@@ -551,7 +551,7 @@ _nvFiltres.chiffres = _nvFiltresReglesNeufs(true);
 var _NV_LISTES = {
   regles: { filtre: 'les droits et les règles', libCadre: 'Cadre', toutCadre: 'Tous les cadres', genres: ['nouvelle', 'maj', 'officiel', 'abandonne'], recherche: 'Chercher un mot (Smic, APL, CPF…)', ariaRecherche: 'Chercher dans les droits et les règles',
     vusTout: 'Vous avez tout vu : aucune fiche ni aucun changement nouveau depuis votre dernière visite.', nomCadre: function (c) { return _nvNomCadre(c); } },
-  chiffres: { filtre: 'les chiffres', libCadre: 'Sujet', toutCadre: 'Tous les sujets', genres: ['nouvelle', 'maj'], recherche: 'Chercher un mot (chômage, Smic, prix…)', ariaRecherche: 'Chercher dans les chiffres',
+  chiffres: { filtre: 'les chiffres', libCadre: 'Sujet', toutCadre: 'Tous les sujets', genres: ['nouvelle', 'maj'], recherche: 'Chercher un mot (chômage, Smic, loyer…)', ariaRecherche: 'Chercher dans les chiffres',
     vusTout: 'Vous avez tout vu : aucune fiche nouvelle ni mise à jour depuis votre dernière visite.', nomCadre: function (c) { return (typeof COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES !== 'undefined' && COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES[c]) || c; } }
 };
 function _nvEstListe() { return _nvEntree === 'regles' || _nvEntree === 'chiffres'; }
