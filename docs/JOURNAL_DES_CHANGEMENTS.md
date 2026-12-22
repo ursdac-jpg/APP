@@ -945,3 +945,5 @@
 - 2026-12-20 : Mini CV (A5) : la version Word des nouveaux modèles reprend mieux la page, et la phrase au-dessus du CV dit « portrait » ou « paysage », sur une ligne au téléphone.
 - 2026-12-20 : Mini CV (A5) à deux par feuille : les deux exemplaires sont identiques, à l'écran, en PDF et en Word.
 - 2026-12-20 : Mini CV (A5), « un par feuille » : le PDF et le Word sortent sur une feuille A4, le mini CV sur une moitié avec le trait de coupe.
+- 2026-12-22 : Droits et règles : budget 2027, cinq cartes nouvelles (compte formation, minimum vieillesse, livreurs et VTC, prime de partage de la valeur, pourboires), recours devant le Conseil constitutionnel signalés, et aides au logement corrigées pour les personnes étrangères.
+- 2026-12-22 : Droits et règles : L’Express Éducation rejoint les sites à suivre pour ce qui se discute.

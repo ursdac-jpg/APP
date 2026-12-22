@@ -1,5 +1,19 @@
 [
  {
+  "id": "former-compte-personnel-de-formation",
+  "rayon": "former",
+  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
+  "date": "2026-12-22",
+  "ajoutee": ""
+ },
+ {
+  "id": "seniors-aspa-minimum-vieillesse",
+  "rayon": "seniors",
+  "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible",
+  "date": "2026-12-22",
+  "ajoutee": ""
+ },
+ {
   "id": "accompagnement-global-et-intensif",
   "rayon": "accompagnement",
   "titre": "L'accompagnement global, l'accompagnement intensif, et la sous-traitance",
@@ -486,13 +500,6 @@
   "id": "former-aides-moins-connues-financer-formation",
   "rayon": "former",
   "titre": "Des aides moins connues pour financer une formation ou une reconversion",
-  "date": "2026-12-15",
-  "ajoutee": ""
- },
- {
-  "id": "former-compte-personnel-de-formation",
-  "rayon": "former",
-  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
   "date": "2026-12-15",
   "ajoutee": ""
  },
@@ -1118,13 +1125,6 @@
   "titre": "Seniors en vacances : des séjours à prix réduit, avec une aide selon les revenus",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
- },
- {
-  "id": "seniors-aspa-minimum-vieillesse",
-  "rayon": "seniors",
-  "titre": "L’ASPA, le minimum vieillesse : un complément quand la retraite est trop faible",
-  "date": "2026-12-15",
-  "ajoutee": ""
  },
  {
   "id": "seniors-dates-de-versement-retraite",

@@ -872,7 +872,7 @@
       "date": "2027-01-08",
       "estimee": true,
       "pourquoi": "Service-public (CPF, vérifié le 27/06/2026) annonce que le projet de loi de finances pour 2027 prévoit une hausse de la participation forfaitaire obligatoire (demandes de 2027 et demandes validées à partir du 2 octobre 2026). Notre fiche de second niveau donne 150 € (décret du 30 mars 2026). Décision de Denis du 01/12/2026.",
-      "quoi": "La loi de finances pour 2027 est-elle publiée, et change-t-elle la participation forfaitaire du CPF (montant, date, exemptions) ? Si oui, corriger la fiche « Les changements récents du CPF » avec le recoupement habituel (page officielle précise, deux assistants ou lecture directe), puis dater les chiffres. Si la loi n'est pas encore publiée, le dire et reprogrammer.",
+      "quoi": "La loi de finances pour 2027 est-elle publiée, et change-t-elle la participation forfaitaire du CPF (montant, date, exemptions) ? Si oui, corriger la fiche « Les changements récents du CPF » avec le recoupement habituel (page officielle précise, deux assistants ou lecture directe), puis dater les chiffres. Si la loi n'est pas encore publiée, le dire et reprogrammer. Voir aussi : arrêté qui liste les métiers qui recrutent et les secteurs prioritaires, et décret qui fixe la somme en plus (200 € au plus).",
       "fichiers": [
         "data/lexique.js (fiche second-niveau-cpf-changements-recents, fiche cpf)"
       ],
@@ -963,8 +963,8 @@
       "titre": "Budget 2027 : ce qui est vraiment adopté (titres de séjour, aides, sécurité sociale)",
       "date": "2026-12-30",
       "estimee": true,
-      "pourquoi": "Au 10/12/2026, le budget 2027 passe au 49.3 et rien n'est définitif : doublement des prix des titres de séjour et de la nationalité voté au Sénat, gel de la prime d'activité et des aides au logement, délai d'un an avant certaines aides de la Caf pour les étrangers. Lecture définitive visée les 18 et 19 décembre, puis Conseil constitutionnel (consigne 793). Point du 21/12/2026 : les deux budgets sont adoptés depuis le 18/12 (cartes « Voté » en place, remboursements de santé mis à jour), pas encore publiés au Journal officiel ; saisine du Conseil constitutionnel annoncée. Reste à faire après publication : passer les cartes en « Confirmé » et relever les montants fixés par décret.",
-      "quoi": "Lire les lois de finances et de financement de la Sécurité sociale pour 2027 (adoptées, puis publiées au Journal officiel) : pour chaque mesure annoncée, adoptée, modifiée ou retirée, et à partir de quand. Mettre à jour les fiches et les changements annoncés ; si rien n'est publié, le dire et reporter à début janvier. Vérifier aussi : la participation au compte formation pour les demandeurs d'emploi (fiche former-compte-personnel-de-formation) et les taux de remboursement santé du 1er janvier 2027, publiés ou non (fiche sante-remboursements-en-baisse-2027). Et encore : le vote final sur les titres-restaurant, la CSG sur les allocations chômage, la reconduction de l'aide à l'embauche d'apprentis, le budget 2027 de la Région Nouvelle-Aquitaine (places de formation) et le nouveau modèle de bulletin de paie (aucune page officielle trouvée le 10/12/2026).",
+      "pourquoi": "Au 10/12/2026, le budget 2027 passe au 49.3 et rien n'est définitif : doublement des prix des titres de séjour et de la nationalité voté au Sénat, gel de la prime d'activité et des aides au logement, délai d'un an avant certaines aides de la Caf pour les étrangers. Lecture définitive visée les 18 et 19 décembre, puis Conseil constitutionnel (consigne 793). Point du 21/12/2026 : les deux budgets sont adoptés depuis le 18/12 (cartes « Voté » en place, remboursements de santé mis à jour), pas encore publiés au Journal officiel ; saisine du Conseil constitutionnel annoncée. Reste à faire après publication : passer les cartes en « Confirmé » et relever les montants fixés par décret. Point du 22/12/2026 : le Conseil constitutionnel a été saisi le 21/12 (n° 2026-918 DC pour la Sécurité sociale, n° 2026-919 DC pour l’État), réponse au plus tard le 21/01/2027. Cartes concernées : indemnités de rupture, indemnités journalières imposées, abattement des retraités, gel de la prime d’activité et des aides au logement, rendez-vous manqué, hôpital sans nuit, familles étrangères.",
+      "quoi": "Lire les lois de finances et de financement de la Sécurité sociale pour 2027 (adoptées, puis publiées au Journal officiel) : pour chaque mesure annoncée, adoptée, modifiée ou retirée, et à partir de quand. Mettre à jour les fiches et les changements annoncés ; si rien n'est publié, le dire et reporter à début janvier. Vérifier aussi : la participation au compte formation pour les demandeurs d'emploi (fiche former-compte-personnel-de-formation) et les taux de remboursement santé du 1er janvier 2027, publiés ou non (fiche sante-remboursements-en-baisse-2027). Et encore : le vote final sur les titres-restaurant, la CSG sur les allocations chômage, la reconduction de l'aide à l'embauche d'apprentis, le budget 2027 de la Région Nouvelle-Aquitaine (places de formation) et le nouveau modèle de bulletin de paie (aucune page officielle trouvée le 10/12/2026). Lire la décision du Conseil constitutionnel : toute mesure annulée passe en « abandonné » sur sa carte et dans sa fiche.",
       "fichiers": [
         "modules/comprendre-le-cadre/contenu/etranger/etranger-cout-titre-de-sejour-et-nationalite.md",
         "modules/comprendre-le-cadre/contenu/etranger/etranger-naturalisation-grandes-etapes.md",
@@ -2341,6 +2341,110 @@
         "rubriques": [
           "Carte « Prime d’activité » du portrait",
           "Fiche « RSA et prime d’activité » de « ce qui bouge »"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "confirmer-arrete-france-competences-2027",
+      "titre": "À confirmer : arrêté du 11/12/2026 sur France compétences, à lire sur Légifrance",
+      "date": "2026-12-23",
+      "estimee": true,
+      "pourquoi": "La carte « moins d’argent national en 2027 pour le compte formation » repose sur une reproduction du texte et sur Localtis : Légifrance a bloqué la lecture le 22/12/2026.",
+      "quoi": "Ouvrir le texte officiel (au besoin dans Chrome) et comparer les montants : compte formation 1 000 M€, demandeurs d’emploi 0, alternance 3 600 M€.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Légifrance, arrêté du 11 décembre 2026",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055253151"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-22",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Droits et règles"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "confirmer-exceptions-prestations-etrangers",
+      "titre": "À confirmer : qui échappe à la condition d’un an (prestations familiales et aides au logement)",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Vie publique cite les titulaires d’une carte de résident et les étrangers autorisés à travailler ; le texte voté parle du droit à l’égalité de traitement.",
+      "quoi": "Après publication de la loi, chercher la page Service Public ou Caf qui dit quels titres de séjour sont exemptés, puis préciser la carte.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Vie publique, budget 2027 de la Sécurité sociale",
+          "url": "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-22",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Droits et règles"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "aspa-decret-somme-retiree-2027",
+      "titre": "ASPA : le décret qui fixe la somme retirée aux propriétaires et aux personnes hébergées",
+      "date": "2027-03-15",
+      "estimee": true,
+      "pourquoi": "La loi votée le 18/12/2026 renvoie à un décret, au plus tard neuf mois après sa publication.",
+      "quoi": "Le décret est-il paru ? Relever la somme, la date et la façon de choisir, puis corriger la carte et la fiche « L’ASPA ».",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service Public, l’ASPA",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-22",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Droits et règles"
+        ],
+        "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "plateformes-accidents-travail-decret",
+      "titre": "Livreurs et VTC : le décret sur l’assurance accidents du travail",
+      "date": "2027-06-15",
+      "estimee": true,
+      "pourquoi": "La loi votée le 18/12/2026 renvoie à un décret, au plus tard le 1er janvier 2028.",
+      "quoi": "Le décret est-il paru ? Relever les conditions et la date, puis compléter la carte.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Vie publique, budget 2027 de la Sécurité sociale",
+          "url": "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-22",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Droits et règles"
         ],
         "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
       }

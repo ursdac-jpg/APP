@@ -33,8 +33,9 @@ revisions:
   - "2026-11-03 : relu sur Service Public : Aspa (vérifiée le 23/06/2026) : plafond de 1 620,18 euros brut par mois pour un couple depuis le 1er janvier 2026 (le plafond d'une personne seule n'est pas repris), âges d'ouverture, séjour de plus de 9 mois, demande à la caisse de retraite ou, sans retraite, à la mairie"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aspa (23/06/2026))"
   - "2026-12 : plafond d’une personne seule, montant le plus élevé et récupération sur la succession ajoutés ; fiche présentée comme une aide."
+  - "2026-12-22 : changement voté au budget 2027 de la Sécurité sociale ajouté (reprise sur l’héritage supprimée, somme retirée aux propriétaires et aux personnes logées gratuitement), d’après le texte de l’Assemblée nationale, lu le 22/12/2026"
 phrase_generale: "Quand la retraite est très faible, une allocation peut la compléter. Elle se demande à la caisse de retraite. Elle peut être récupérée sur une grosse succession."
-maj_resume: "2026-12-15 : la fiche indique maintenant le montant le plus élevé de l’ASPA, comment il se calcule, et ce qui peut être récupéré à la succession."
+maj_resume: "2026-12-22 : Le budget 2027 voté prévoit la fin de la reprise de l’ASPA sur l’héritage, avec une somme retirée à certaines personnes."
 collecte: seniors.collecte.md
 ---
 
@@ -55,6 +56,8 @@ C’est ce qui s’appelle le minimum vieillesse. Elle complète une petite retr
 - En couple, le total des revenus ne dépasse pas 1 620,18 € brut par mois.
 
 > **À savoir** : à votre décès, la caisse peut récupérer l’ASPA versée si votre succession dépasse 108 586,14 € une fois les dettes et les obsèques déduits (montant 2026). Une succession plus petite n’est pas touchée.
+
+> **Ce qui va changer** : le budget 2027, voté le 18 décembre 2026 et pas encore publié, supprime cette reprise sur l’héritage. En échange, une somme fixe sera retirée aux personnes propriétaires de leur logement ou logées gratuitement. La date sera fixée par un décret. Les personnes qui touchent déjà l’ASPA pourront choisir de garder l’ancienne règle. D’ici là, les règles de cette fiche s’appliquent.
 
 ## Les papiers à préparer
 

@@ -23,11 +23,11 @@ sources:
   - moncompteformation
   - moncompteformation-evolution-octobre-2026
 ce_qui_change_souvent:
-  - "La participation forfaitaire, qui peut changer en 2027 selon le budget, et les plafonds de prise en charge."
+  - "La participation forfaitaire, revue chaque année, les nouvelles règles du budget 2027 et les plafonds de prise en charge."
 chiffres_verifie_le: 2026-12-02
 chiffres:
   - "Participation forfaitaire par formation | 150 euros | montant"
-  - "Complément envisagé pour 2027 | 200 euros | montant"
+  - "Complément voté pour 2027, au plus | 200 euros | montant"
   - "Alimentation annuelle pour un salarié à temps plein | 500 euros | montant"
 revisions:
   - "2026 : la participation forfaitaire du titulaire passe de 100 à 150 euros par formation (montant revu chaque 1er janvier, confirmé sur service-public.fr le 2026-09-05)"
@@ -35,8 +35,9 @@ revisions:
   - "2026-12 : plafonds selon ce qui est financé ajoutés (date de mise en place), repris du mot « CPF » du Lexique (vérifié le 02/12/2026 sur Service-public.gouv.fr, fiche F10705), pour que le texte de la fiche et le mot du Lexique disent la même chose"
   - "2026-12 : effet du projet de budget 2027 sur les demandeurs d'emploi ajouté, d'après la page Mon Compte Formation publiée le 02/10/2026, lue le 2026-12-10"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-22 : budget 2027 voté le 18/12/2026 (article 89) : participation des demandeurs d’emploi, permis de conduire et somme en plus, d’après le texte de l’Assemblée nationale et la page Mon Compte Formation du 02/10/2026, lus le 22/12/2026"
 phrase_generale: "Le compte personnel de formation est un compte en euros alimenté en travaillant, qui suit toute la vie active et finance des formations reconnues. Une participation reste à votre charge selon votre situation."
-maj_resume: "2026-12-15 : la fiche sur le compte personnel de formation est refaite au nouveau format."
+maj_resume: "2026-12-22 : Le budget 2027 est voté : des demandeurs d’emploi devront aussi payer une participation, par exemple pour le permis de conduire."
 collecte: former.collecte.md
 ---
 
@@ -47,16 +48,16 @@ Tout se passe sur l’application ou le site **Mon compte formation**, avec l’
 - Compte en euros alimenté en travaillant
 - 500 euros par an pour un temps plein
 - Participation de 150 euros par formation depuis 2026
-- Dispense pour les demandeurs d’emploi
+- Demandeurs d’emploi : parfois à payer
 
 ## Pour qui ?
 
 - **Alimentation** : pour un salarié à temps plein, **500 euros** par an, jusqu’à un plafond de 5 000 euros. **800 euros** par an, avec un plafond de 8 000 euros, pour une personne peu qualifiée ou en situation de handicap.
 - **Ce qu’il finance** : une formation qui débouche sur un diplôme ou un titre reconnu, un bilan de compétences, une validation des acquis de l’expérience, et le permis de conduire dans certains cas.
-- **Participation** : depuis 2026, **150 euros** restent à votre charge pour chaque formation. Vous en êtes dispensé si vous êtes demandeur d’emploi, ou si l’employeur, France Travail ou la région la prennent en charge.
+- **Participation** : depuis 2026, **150 euros** restent à votre charge pour chaque formation. Vous en êtes dispensé si l’employeur, France Travail ou la région la prennent en charge. Pour les demandeurs d’emploi, la règle change : voir ci-dessous.
 - **Plafond de prise en charge** : depuis le 26 février 2026, il est différent selon ce qui est financé (formation, bilan de compétences, permis).
 
-> Le **projet de budget pour 2027** veut changer cette règle pour les formations validées depuis le 2 octobre 2026. S’il est voté, la participation de base serait demandée aussi aux demandeurs d’emploi en 2027, sauf formation dans un secteur prioritaire ou financement d’au moins 150 euros par un autre organisme ; elle serait due pour un bilan de compétences, mais pas pour la validation des acquis. Pour les autres, un complément pouvant atteindre **200 euros** pourrait être demandé en 2027, avec des exceptions. En confirmant un achat, vous vous engagez à payer ce complément s’il vous concerne : parlez-en à votre conseiller avant.
+> Le **budget 2027**, voté le 18 décembre 2026 et pas encore publié, change cette règle pour les demandes faites depuis le 2 octobre 2026. Les demandeurs d’emploi paient eux aussi la participation de base, sauf pour la validation des acquis, pour un métier qui recrute ou d’un secteur prioritaire, ou si un autre organisme apporte au moins le même montant. Elle reste due pour le permis de conduire et le bilan de compétences. Les autres personnes pourront devoir une somme en plus, jusqu’à **200 euros**, avec des exceptions. En confirmant un achat, vous vous engagez à payer ce qui vous concerne : parlez-en à votre conseiller avant.
 
 ## Comment ça se passe
 

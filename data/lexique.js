@@ -696,7 +696,7 @@ var LEXIQUE_FICHES = [
       source: { nom: 'Service-public.gouv.fr (fiche F10705)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10705' },
       lignes: [
         { libelle: 'Participation forfaitaire par formation', valeur: '150 euros', categorie: 'montant', peutChanger: true },
-        { libelle: 'Complément envisagé pour 2027', valeur: '200 euros', categorie: 'montant', peutChanger: true },
+        { libelle: 'Complément voté pour 2027, au plus', valeur: '200 euros', categorie: 'montant', peutChanger: true },
         { libelle: 'Alimentation annuelle pour un salarié à temps plein', valeur: '500 euros', categorie: 'montant', peutChanger: true }
       ]
     },

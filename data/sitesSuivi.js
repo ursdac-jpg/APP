@@ -1,5 +1,5 @@
 // Où suivre ce qui se discute (consigne 853, 13/12/2026) : la liste montrée sous « En discussion » (page « Nouveautés », « Droits et règles »)
-// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14 et 16/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
+// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14, 16 et 22/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
 var SITES_DE_SUIVI = [
   { groupe: 'Les textes officiels', aide: 'Pour savoir où en est un texte : c’est là que la décision se prend.', sites: [
     { nom: 'Assemblée nationale', url: 'https://www.assemblee-nationale.fr/dyn/17/dossiers', quoi: 'Les dossiers des lois en cours.' },
@@ -28,6 +28,7 @@ var SITES_DE_SUIVI = [
   { groupe: 'Des sites privés, utiles pour être prévenu', aide: 'Ils vont vite, et certains ont de la publicité : vérifiez avec un texte officiel.', sites: [
     { nom: 'MoneyVox', url: 'https://www.moneyvox.fr/', quoi: 'L’argent au quotidien.' },
     { nom: 'BFM : économie', url: 'https://www.bfmtv.com/economie/', quoi: 'L’actualité de l’argent, des entreprises et du logement.' },
+    { nom: 'L’Express Éducation', url: 'https://lexpress-education.com/actualites/', quoi: 'La formation, les études et le compte formation.' },
     { nom: 'Tout sur mes finances', url: 'https://www.toutsurmesfinances.com/', quoi: 'Aides, impôts, épargne.' },
     { nom: 'NosParlementaires : le budget', url: 'https://nosparlementaires.fr/budget-2027', quoi: 'Suivi indépendant du budget, mesure par mesure.' }
   ] },
