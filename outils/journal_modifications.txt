@@ -7397,3 +7397,4 @@
 2026-12-23 16:22 | cadre | budget-aide-allocation-chomage | modifiée | Attestation employeur : nouveau nom
 2026-12-23 16:22 | cadre | logement-cheque-energie-et-factures-impayees | modifiée | Chèque énergie : fermeture du site avant la date limite
 2026-12-23 16:22 | cadre | sante-franchises-participation-forfait-hospitalier | modifiée | Forfait hospitalier : hausse envisagée en février 2027
+2026-12-23 17:54 | cadre | handicap-aide-carte-mobilite-inclusion | modifiée | Carte d’invalidité : les anciennes cartes ne sont plus valables après le 31 décembre 2026

@@ -2604,6 +2604,84 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "perso-20261223-96",
+      "titre": "À confirmer : décret convoquant les électeurs (présidentielle avancée)",
+      "date": "2027-02-01",
+      "estimee": true,
+      "pourquoi": "Dates annoncées par l’Élysée le 23/12/2026 ; le décret doit paraître au plus tard le 31/01/2027.",
+      "quoi": "Vérifier au Journal officiel les dates des deux tours, la limite d’inscription (5 mars) et des procurations, puis mettre la carte à jour.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-97",
+      "titre": "À confirmer : bus gratuits le week-end à Limoges, reconduits en 2027 ?",
+      "date": "2027-01-08",
+      "estimee": true,
+      "pourquoi": "Expérimentation votée en mai 2025 pour 12 à 18 mois ; aucune décision pour 2027 trouvée le 23/12/2026. Le site du réseau annonce toujours la gratuité.",
+      "quoi": "Lire le site du réseau (stcl.fr, titres et tarifs) et de Limoges Métropole. Mettre à jour la fiche des tarifs solidaires et faire une carte si cela change.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.stcl.fr/un-titre-pour-chacun-2/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-98",
+      "titre": "Écoleadeuses (Limoges, femmes éloignées de l’emploi) : dates de la prochaine session",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "La deuxième session finit début février 2027 ; six sessions sont prévues.",
+      "quoi": "Trouver les dates et la façon de s’inscrire auprès du CIDFF 87 ou de Limoges Métropole ; ajouter une fiche dans « Les aides » si l’inscription est ouverte.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.limoges-metropole.fr/informations-transversales/actualites/ecoleadeuses-apres-un-premier-bilan-positif-continue-725973"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }

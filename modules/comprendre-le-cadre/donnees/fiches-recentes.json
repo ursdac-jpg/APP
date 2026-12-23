@@ -21,6 +21,13 @@
   "ajoutee": ""
  },
  {
+  "id": "handicap-aide-carte-mobilite-inclusion",
+  "rayon": "handicap",
+  "titre": "La carte mobilité inclusion : stationnement, priorité, invalidité",
+  "date": "2026-12-23",
+  "ajoutee": "2026-12-15"
+ },
+ {
   "id": "handicap-fin-du-cumul-ass-aah-au-31-decembre-2026",
   "rayon": "handicap",
   "titre": "Je touche l'ASS et l'AAH en même temps : que se passe-t-il au 31 décembre 2026 ?",
@@ -689,13 +696,6 @@
   "id": "handicap-aide-accompagner-fin-de-vie",
   "rayon": "handicap",
   "titre": "Accompagner un proche en fin de vie : le congé de solidarité familiale",
-  "date": "2026-12-15",
-  "ajoutee": "2026-12-15"
- },
- {
-  "id": "handicap-aide-carte-mobilite-inclusion",
-  "rayon": "handicap",
-  "titre": "La carte mobilité inclusion : stationnement, priorité, invalidité",
   "date": "2026-12-15",
   "ajoutee": "2026-12-15"
  },
