@@ -16,6 +16,7 @@ voir_aussi_lexique:
   - treve-hivernale
   - fsl
 sources:
+  - chequeenergie-gouv
   - service-public-cheque-energie
   - service-public-cheque-energie-2027
   - service-public-treve-hivernale-energie
@@ -35,8 +36,9 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-cheque-energie (17/10/2025), service-public-treve-hivernale-energie (19/11/2025), ecologie-treve-hivernale-2026 (31/10/2025), service-public-heures-creuses-plages (02/10/2025))"
   - "2026-12 : 2026-12-13 : actualité Service Public A17885 (07/12/2026) lue : envois 2027 à partir du 14 janvier, barème non connu, demande 2026 jusqu'au 31/12/2026"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12 : 2026-12-23 : fermetures du site du chèque énergie avant la date limite (chequeenergie.gouv.fr, lu le 23/12/2026) ; montant 2027 annoncé à partir du 14 janvier"
 phrase_generale: "Quand une facture d’énergie ne peut pas être payée, il existe deux sortes de protections : une aide pour payer, le chèque énergie, et des règles qui encadrent les coupures. La trêve hivernale interdit les coupures de gaz."
-maj_resume: "2026-12-15 : la fiche sur le chèque énergie et les factures impayées est refaite au nouveau format."
+maj_resume: "2026-12-23 : Le site du chèque énergie ferme du 24 au 28 décembre, puis à partir du 31 décembre à midi : faites votre demande avant."
 collecte: logement.collecte.md
 ---
 
@@ -55,7 +57,7 @@ Si vous êtes reconnu comme ayant droit, le chèque vous est envoyé **automatiq
 - **Facture impayée** : votre fournisseur ne peut pas couper tout de suite : il doit respecter une procédure par courriers successifs, avec des délais, qui s’appliquent à votre résidence principale. Si vous bénéficiez du chèque énergie ou si vous avez reçu une aide du fonds de solidarité pour le logement dans les 12 derniers mois, des règles particulières s’appliquent.
 - **Trêve hivernale** (du 1er novembre 2026 au 31 mars 2027 cette année) : les coupures de gaz sont interdites. Les coupures d’électricité aussi, mais la puissance peut être réduite. Chez EDF, l’électricité est maintenue toute l’année. En dehors de la trêve, la puissance est d’abord réduite à 1 kVA pendant au moins 60 jours, ce qui permet de garder l’éclairage et un réfrigérateur, le temps de chercher un accord.
 
-> Ce qui arrive en 2027 : les envois commencent à partir du **14 janvier 2027**, plus tôt que les années passées. Le montant de 2027 n’est pas encore connu, il dépend du budget qui n’est pas encore voté. Si vous pensez avoir droit au chèque de 2026 et que vous ne l’avez pas reçu, vous pouvez encore le demander jusqu’au **31 décembre 2026**, en ligne sur le site du chèque énergie ou par courrier. La page officielle qui décrit ces règles a été vérifiée en octobre 2025 : relisez-la pour les règles de l’année en cours.
+> Ce qui arrive en 2027 : les envois commencent à partir du **14 janvier 2027**, plus tôt que les années passées. Le montant de 2027 n’est pas encore connu, il sera indiqué à partir du 14 janvier 2027 sur le site du chèque énergie. Si vous pensez avoir droit au chèque de 2026 et que vous ne l’avez pas reçu, vous pouvez encore le demander jusqu’au **31 décembre 2026**, en ligne sur le site du chèque énergie ou par courrier. **Attention : le site est fermé du 24 décembre à midi au 28 décembre à 8 h, puis du 31 décembre à midi au 4 janvier à 8 h.** Faites la demande en ligne avant le 31 décembre à midi. La page officielle qui décrit ces règles a été vérifiée en octobre 2025 : relisez-la pour les règles de l’année en cours.
 
 ## Comment ça se passe
 

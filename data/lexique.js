@@ -904,8 +904,8 @@ var LEXIQUE_FICHES = [
   {
     id: 'attestation-employeur', titre: 'Attestation employeur', titreDeTri: 'Attestation employeur', type: 'terme',
     univers: 'demarches-administratives', registres: ['langage-administratif'],
-    variantesRecherche: ['attestation pôle emploi', 'document de fin de contrat'],
-    corps: "L'attestation employeur est un document que l'employeur remet à la fin d'un contrat de travail, résumant la période travaillée et les rémunérations perçues. Elle sert notamment à faire valoir des droits auprès de France Travail.",
+    variantesRecherche: ['attestation pôle emploi', 'document de fin de contrat', 'document d\'assurance chômage', 'attestation France Travail'],
+    corps: "L'attestation employeur est un document que l'employeur remet à la fin d'un contrat de travail, résumant la période travaillée et les rémunérations perçues. Elle sert notamment à faire valoir des droits auprès de France Travail. Elle s'appelle désormais le « document d'assurance chômage ». France Travail doit bientôt la mettre à disposition en ligne, dans la plupart des cas.",
     relations: [
       { ficheId: 'france-travail', type: 'voir-aussi' }
     ]

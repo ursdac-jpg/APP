@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-23 | Droits et règles | huit cartes (AAH et ASS un an de plus annoncé, forfaits à l’hôpital, émeutes, document d’assurance chômage, avocat pour l’enfant, protection des enfants, information des victimes, dossier médical au travail) et fiches mises à jour, dont le chèque énergie (site fermé avant la date limite) | interne
 2026-12-21 | Comprendre les chiffres, Nouveautés | « Chiffres : ce qui bouge » passe de 9 à 23 fiches ; nouveaux repères en Dordogne et Haute-Vienne : foyers sans voiture, RSA et prime d’activité, loyers demandés dans les villes. | fait le 2026-12-21
 2026-12-21 | Introduction, vidéo de présentation | Elle montre les boutons du haut qui se rangent et reviennent avec la petite flèche, et ne dit plus qu’ils sont sur toutes les pages | fait le 2026-12-21
 2026-12-21 | Droits et règles, Comprendre le cadre | Huit changements ajoutés (marchés publics des artisans, accompagnement de France Travail, APA à domicile, factures électroniques, code APE, TVA, documents de séjour, Parcoursup 2027) et trois fiches mises à jour | à condenser

@@ -28,8 +28,9 @@ revisions:
   - "2026-11 : 2026-11-08 : précisions de la page Caf « AAH et ESAT : une nouvelle façon de déclarer vos revenus » (29/09/2026), relue sur la copie collée par Denis : revenus à déclarer, montants en net imposable et formulaire non prérempli, avis par courriel ou SMS, deux déclarations si la prime d'activité est aussi versée"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aah (14/09/2026), caf-aah-esat-declaration-trimestrielle, service-public-aah-ass-cumul-2027 (19/10/2026))"
   - "2026-12-16 : fiche mise au format d'aide (en bref, pour qui, papiers, comment ça se passe, où s'adresser, cumul), texte repris sans changer les faits relus le 27/11/2026"
+  - "2026-12 : 2026-12-23 : annonce d’un an de cumul AAH et ASS en plus (décret attendu)"
 phrase_generale: "L'allocation aux adultes handicapés est un revenu minimum versé par la CAF aux personnes en situation de handicap qui ont de faibles ressources, et elle peut se cumuler en partie avec un travail. Les conditions, les montants et les règles de cumul changent régulièrement : avant de reprendre une activité, confirmez-les auprès de la CAF ou sur les sources officielles indiquées plus bas."
-maj_resume: "2026-11-08 : La fiche précise comment déclarer ses revenus pour l’AAH quand on travaille en ESAT : revenus à déclarer, montants en net imposable, formulaire non prérempli, avis par courriel ou SMS, et deux déclarations si la prime d’activité est aussi versée. Les conditions d’accès, le montant et les délais de la MDPH se lisent maintenant dans deux fiches dédiées."
+maj_resume: "2026-12-23 : Le gouvernement annonce un an de cumul AAH et ASS en plus. Le décret n’est pas encore publié."
 collecte: handicap.collecte.md
 ---
 
@@ -69,7 +70,7 @@ La **CAF**, qui verse l’AAH, pour la déclaration de vos revenus. Pour faire l
 
 ## Avec quoi ça se cumule
 
-L’AAH et l’allocation de solidarité spécifique (ASS) ne sont plus cumulables depuis 2017, mais les personnes qui avaient le droit de les percevoir ensemble au 31 décembre 2016 ont pu garder ce cumul pendant dix ans. Il prend fin au 31 décembre 2026, soit à partir du 1er janvier 2027 : l’AAH est alors prioritaire sur l’ASS.
+L’AAH et l’allocation de solidarité spécifique (ASS) ne sont plus cumulables depuis 2017, mais les personnes qui avaient le droit de les percevoir ensemble au 31 décembre 2016 ont pu garder ce cumul pendant dix ans. Il devait prendre fin au 31 décembre 2026, l’AAH devenant alors prioritaire sur l’ASS. En décembre 2026, le gouvernement a annoncé un an de plus : le décret n’est pas encore publié.
 
 À regarder aussi :
 

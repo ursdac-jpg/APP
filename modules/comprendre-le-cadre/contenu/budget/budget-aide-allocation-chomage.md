@@ -30,8 +30,9 @@ revisions:
   - "2026-12 : fiche créée à partir de Service Public (pages vérifiées le 23/07/2026 et le 10/10/2025) et de l'Unédic (page mise à jour le 05/10/2026), pour les contrats terminés depuis le 01/04/2025."
   - "2026-12 : ajout du plafond de 75 % (article 16 du règlement d'assurance chômage, lu sur Légifrance, et page Unédic)."
   - "2026-12 : ajout d'une explication sur les chiffres 70 % et 75 %."
+  - "2026-12 : 2026-12-23 : nouveau nom « document d’assurance chômage » (décret n° 2026-1214)"
 phrase_generale: "L'allocation chômage remplace une partie du salaire quand vous perdez votre emploi, sous conditions. Ses règles changent : elles se vérifient auprès de France Travail ou sur la page officielle."
-maj_resume: "2026-12-14 : la fiche donne le montant le plus élevé de l'allocation et explique pourquoi deux chiffres circulent, 70 % et 75 %."
+maj_resume: "2026-12-23 : L’attestation donnée par l’employeur change de nom : « document d’assurance chômage »."
 collecte: budget.collecte.md
 ---
 
@@ -63,7 +64,7 @@ Le salaire de référence est votre ancien salaire ramené à la journée. Le mi
 - Votre pièce d’identité
 - Votre numéro de sécurité sociale
 - Un justificatif de domicile
-- Votre attestation France Travail, donnée par l’employeur, et vos fiches de paie
+- Votre attestation France Travail (appelée « document d’assurance chômage » depuis le 23 décembre 2026), donnée par l’employeur, et vos fiches de paie
 - Votre relevé d’identité bancaire (RIB)
 
 ## Comment ça se passe

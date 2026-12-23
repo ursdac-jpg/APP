@@ -35,7 +35,9 @@ chiffres:
   - "Forfait hospitalier par jour en psychiatrie | 17 € | montant"
 revisions:
   - "2026-12 : 2026-12-13 : fiche créée d'après les pages ameli.fr sur la franchise, la participation forfaitaire et le forfait hospitalier, et le décret n° 2026-858 du 11 septembre 2026 lu sur Légifrance"
+  - "2026-12 : 2026-12-23 : ajout de la hausse envisagée au 1er février 2027, non publiée (MoneyVox et Boursorama)"
 phrase_generale: "Quelques petites sommes peuvent rester à votre charge même quand un soin est remboursé. Les montants et les personnes dispensées se vérifient sur ameli.fr ou auprès de votre caisse d'assurance maladie."
+maj_resume: "2026-12-23 : Une hausse du forfait hospitalier est envisagée au 1er février 2027. Elle n’est pas encore publiée."
 collecte: sante.collecte.md
 ---
 
@@ -47,7 +49,7 @@ La franchise médicale : 1 € par boîte de médicaments, 1 € par acte d'un i
 
 Vous ne les payez souvent pas sur le moment : elles sont retirées d'un remboursement suivant, parfois d'une indemnité d'arrêt de travail ou d'une pension. C'est pourquoi un virement peut être plus petit que prévu. Votre caisse peut aussi les reprendre sur les 5 années précédentes.
 
-Le forfait hospitalier : quand vous restez à l'hôpital ou en clinique, il est de 23 € par jour, et de 17 € par jour dans un service de psychiatrie. Une mutuelle « responsable » doit le payer, sans limite de durée. En revanche, elle ne rembourse pas la participation forfaitaire ni la franchise.
+Le forfait hospitalier : quand vous restez à l'hôpital ou en clinique, il est de 23 € par jour, et de 17 € par jour dans un service de psychiatrie. Une mutuelle « responsable » doit le payer, sans limite de durée. Le gouvernement prévoit une hausse au 1er février 2027 (26,50 € par jour) : elle n’est pas encore publiée. En revanche, elle ne rembourse pas la participation forfaitaire ni la franchise.
 
 Qui ne paie ni la participation forfaitaire ni la franchise : les moins de 18 ans, les personnes qui ont la complémentaire santé solidaire ou l'aide médicale de l'État, et les femmes enceintes à partir du 6e mois et jusqu'à 12 jours après l'accouchement. Quelques situations particulières sont aussi indiquées sur ameli.fr. Une affection de longue durée ne dispense pas de les payer.
 

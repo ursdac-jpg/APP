@@ -2361,7 +2361,7 @@
           "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055253151"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-23",
       "creee_le": "2026-12-22",
       "miseAJour": {
         "module": "Comprendre le cadre",
@@ -2447,6 +2447,162 @@
           "Droits et règles"
         ],
         "nouveaute": "Inutile pour une mise à jour courante : la fiche de « Chiffres : ce qui bouge » change toute seule."
+      }
+    },
+    {
+      "id": "perso-20261223-90",
+      "titre": "En discussion : à revoir le 28/12/2026",
+      "date": "2026-12-28",
+      "estimee": true,
+      "pourquoi": "Date de retour écrite sur le sujet.",
+      "quoi": "Voté, appliqué, abandonné ou toujours en débat ? Puis fiche nouvelle ou mise à jour si c’est décidé : AAH et ASS : le cumul devrait continuer un an de plus, jusqu’à fin 2027",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.franceinfo.fr/sante/handicap/handicap-le-cumul-des-allocations-aah-et-ass-maintenu-jusqu-a-fin-2027_8338107.html"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-91",
+      "titre": "À confirmer : le décret AAH et ASS (un an de cumul en plus) est-il paru ?",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "Annoncé le 17/12/2026, pas publié au 23/12/2026. Des personnes sont concernées dès janvier.",
+      "quoi": "Chercher le décret au Journal officiel et la page Service Public A19095. S’il est paru : passer la carte en « confirmé » et mettre à jour la fiche (montant, durée, démarches).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19095"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-92",
+      "titre": "À confirmer : taux de la contribution « émeutes » sur les assurances",
+      "date": "2026-12-31",
+      "estimee": true,
+      "pourquoi": "Le décret est paru le 23/12/2026, mais pas l’arrêté qui fixe le taux (la presse évoque 0,8 %).",
+      "quoi": "Chercher l’arrêté au Journal officiel et mettre le taux dans la carte.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055318233"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-93",
+      "titre": "À confirmer : lois « protection des enfants » et « information des victimes » publiées ?",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "Les deux lois ont été votées définitivement le 17/12/2026, pas encore publiées.",
+      "quoi": "Journal officiel et Conseil constitutionnel : si elles sont publiées, passer les deux cartes en « confirmé » avec la date d’application.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-protection-des-enfants.html"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-94",
+      "titre": "À confirmer : hausse des forfaits hospitaliers au 1er février 2027",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Projet connu par la presse le 23/12/2026, rien au Journal officiel.",
+      "quoi": "Chercher l’arrêté et le décret au Journal officiel. Mettre à jour la carte et la fiche « franchises et forfait hospitalier » (chiffres 23 € et 17 €).",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.moneyvox.fr/votre-argent/actualites/111865/sante-augmentation-en-vue-pour-les-forfaits-hospitaliers-le-1er-fevrier"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-95",
+      "titre": "À confirmer : France Travail met-il le « document d’assurance chômage » en ligne ?",
+      "date": "2027-06-15",
+      "estimee": true,
+      "pourquoi": "Décret n° 2026-1214 : mise à disposition en ligne à partir du 01/07/2027.",
+      "quoi": "Vérifier la date et le mode d’accès (Service Public, France Travail), puis expliquer où le trouver dans la fiche fin de contrat.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055309108"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
     }
   ]
