@@ -35,11 +35,32 @@
   "ajoutee": ""
  },
  {
+  "id": "jeunes-aide-cheque-sport-dordogne",
+  "rayon": "jeunes",
+  "titre": "Dordogne : le chèque-sport pour les 11 à 16 ans",
+  "date": "2026-12-23",
+  "ajoutee": "2026-12-23"
+ },
+ {
+  "id": "jeunes-aide-haute-vienne-departement",
+  "rayon": "jeunes",
+  "titre": "Haute-Vienne : les aides du Département pour les enfants et les jeunes",
+  "date": "2026-12-23",
+  "ajoutee": "2026-12-23"
+ },
+ {
   "id": "logement-cheque-energie-et-factures-impayees",
   "rayon": "logement",
   "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé",
   "date": "2026-12-23",
   "ajoutee": ""
+ },
+ {
+  "id": "logement-preavis-quitter-son-logement",
+  "rayon": "logement",
+  "titre": "Quitter son logement : préavis de trois mois ou d’un mois",
+  "date": "2026-12-23",
+  "ajoutee": "2026-12-23"
  },
  {
   "id": "sante-franchises-participation-forfait-hospitalier",

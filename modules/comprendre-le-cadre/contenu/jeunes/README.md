@@ -32,6 +32,8 @@ ministère du Travail, ministère de l'Éducation nationale, Agence du service c
 | `jeunes-pvt-australie-ce-qui-change` | Partir en Australie avec un Programme Vacances-Travail : ce qui change pour la 2e et la 3e année |
 | `jeunes-aide-faj-haute-vienne` | Haute-Vienne : le fonds d’aide aux jeunes |
 | `jeunes-aide-allocation-ponctuelle` | Moins de 26 ans : l’allocation ponctuelle quand l’argent manque |
+| `jeunes-aide-haute-vienne-departement` | Haute-Vienne : les aides du Département pour les enfants et les jeunes (ajoutée le 2026-12-23) |
+| `jeunes-aide-cheque-sport-dordogne` | Dordogne : le chèque-sport pour les 11 à 16 ans (ajoutée le 2026-12-23) |
 
 ## Recoupements
 

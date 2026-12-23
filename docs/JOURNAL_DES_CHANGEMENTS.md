@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-23 | Droits, aides et sites suivis | Haute-Vienne (aides aux jeunes, dont 100 euros avant le 31 décembre), Dordogne (chèque-sport), préavis du locataire, budget 2027 de la Région ; neuf sites ajoutés sous « En discussion » | interne
 2026-12-23 | Droits et règles | quatre cartes de plus (présidentielle avancée aux 11 et 25 avril, ancienne carte d’invalidité, DPE des logements chauffés à l’électricité, tarifs du courrier) et fiche de la carte mobilité inclusion à jour | interne
 2026-12-23 | Droits et règles | huit cartes (AAH et ASS un an de plus annoncé, forfaits à l’hôpital, émeutes, document d’assurance chômage, avocat pour l’enfant, protection des enfants, information des victimes, dossier médical au travail) et fiches mises à jour, dont le chèque énergie (site fermé avant la date limite) | interne
 2026-12-21 | Comprendre les chiffres, Nouveautés | « Chiffres : ce qui bouge » passe de 9 à 23 fiches ; nouveaux repères en Dordogne et Haute-Vienne : foyers sans voiture, RSA et prime d’activité, loyers demandés dans les villes. | fait le 2026-12-21

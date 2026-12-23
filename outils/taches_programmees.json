@@ -2682,6 +2682,136 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "perso-20261223-99",
+      "titre": "Veille locale Haute-Vienne : aides du Département après le 31/12/2026",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "L’aide de 100 euros ne vaut que pour 2026 et les autres aides aux jeunes changent d’une année à l’autre.",
+      "quoi": "Relire la page des aides aux jeunes : aide reconduite pour les jeunes nés en 2009 ? montants changés ? Mettre à jour la fiche jeunes-aide-haute-vienne-departement. Puis reprogrammer dans trois mois.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.haute-vienne.fr/nos-actions/jeunesse/besoin-dun-coup-de-pouce"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-100",
+      "titre": "Veille locale 87 et 24 : budgets 2027 des deux Départements",
+      "date": "2027-02-15",
+      "estimee": true,
+      "pourquoi": "Aucun vote du budget 2027 trouvé le 23/12/2026 pour la Haute-Vienne ni pour la Dordogne ; les finances sont annoncées serrées.",
+      "quoi": "Lire les actualités et délibérations des deux Départements : aides créées, réduites ou supprimées (insertion, jeunes, logement, transport). Faire les fiches. Puis reprogrammer dans trois mois.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.dordogne.fr/information-transversale/actualites"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-101",
+      "titre": "À confirmer : 25 000 places de formation en moins en Nouvelle-Aquitaine",
+      "date": "2027-01-20",
+      "estimee": true,
+      "pourquoi": "Chiffre trouvé le 23/12/2026 dans un seul article (organisme de formation privé), repris d’une diapositive du Conseil régional du 12/10/2026.",
+      "quoi": "Chercher la confirmation de la Région (site, délibérations, presse). Si confirmé, compléter la carte sur le budget 2027.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.benjaminduplaa.com/blog/budget-2027-nouvelle-aquitaine-places-formation"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-102",
+      "titre": "Veille régionale Nouvelle-Aquitaine : aides, formations, transports",
+      "date": "2027-03-15",
+      "estimee": true,
+      "pourquoi": "La Région décide de la formation, des transports et de plusieurs aides aux jeunes.",
+      "quoi": "Relire les aides pour les jeunes, l’aide au permis, le programme de formation et les tarifs des trains et cars. Mettre à jour les fiches. Puis reprogrammer dans trois mois.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://jeunes.nouvelle-aquitaine.fr/formation/scolarite-et-quotidien-les-aides"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261223-103",
+      "titre": "Zones tendues : une commune du 87 ou du 24 a-t-elle été ajoutée ?",
+      "date": "2027-09-01",
+      "estimee": true,
+      "pourquoi": "La liste change par décret, en général à la fin de l’été. Aucune commune du 87 ni du 24 le 23/12/2026.",
+      "quoi": "Chercher un nouveau décret sur Légifrance. Mettre à jour la fiche logement-preavis-quitter-son-logement. Puis reprogrammer dans un an.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054761859"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-23",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }

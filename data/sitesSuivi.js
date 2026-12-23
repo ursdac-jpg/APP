@@ -1,5 +1,5 @@
 // Où suivre ce qui se discute (consigne 853, 13/12/2026) : la liste montrée sous « En discussion » (page « Nouveautés », « Droits et règles »)
-// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14, 16 et 22/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
+// et relue par la tournée de Claude. Chaque adresse a été ouverte le 13/12/2026 (ajouts : les 14, 16 et 22 et 23/12/2026). La tournée les consulte toutes (consigne 869). Une seule source : ne pas recopier cette liste ailleurs.
 var SITES_DE_SUIVI = [
   { groupe: 'Les textes officiels', aide: 'Pour savoir où en est un texte : c’est là que la décision se prend.', sites: [
     { nom: 'Assemblée nationale', url: 'https://www.assemblee-nationale.fr/dyn/17/dossiers', quoi: 'Les dossiers des lois en cours.' },
@@ -7,6 +7,8 @@ var SITES_DE_SUIVI = [
     { nom: 'Vie publique : les lois', url: 'https://www.vie-publique.fr/panorama-des-lois', quoi: 'Les lois expliquées, avec leur avancement.' },
     { nom: 'Vie publique : les consultations', url: 'https://www.vie-publique.fr/consultations', quoi: 'Les sujets sur lesquels le public peut donner son avis.' },
     { nom: 'Service-Public : actualités', url: 'https://www.service-public.gouv.fr/particuliers/actualites', quoi: 'Ce qui change une fois décidé.' },
+    { nom: 'Info.gouv', url: 'https://www.info.gouv.fr/', quoi: 'Les annonces du gouvernement.' },
+    { nom: 'Légifrance', url: 'https://www.legifrance.gouv.fr/', quoi: 'Les lois et les décrets publiés.' },
     { nom: 'Ministère du Travail', url: 'https://travail-emploi.gouv.fr/', quoi: 'Le travail, l’emploi et la formation.' },
     { nom: 'Pétitions de l’Assemblée nationale', url: 'https://petitions.assemblee-nationale.fr/', quoi: 'Signer une demande adressée aux députés.' },
     { nom: 'Pétitions du Sénat', url: 'https://petitions.senat.fr/', quoi: 'Signer une demande adressée aux sénateurs.' }
@@ -22,6 +24,7 @@ var SITES_DE_SUIVI = [
     { nom: 'Que Choisir', url: 'https://www.quechoisir.org/', quoi: 'Association de consommateurs.' },
     { nom: 'CLCV', url: 'https://www.clcv.org/', quoi: 'Association de consommateurs et de locataires.' },
     { nom: 'Unaf', url: 'https://www.unaf.fr/', quoi: 'Ce qui touche les familles.' },
+    { nom: 'Caf : actualités', url: 'https://www.caf.fr/allocataires/actualites/actualites-nationales', quoi: 'Les prestations et les dates de paiement.' },
     { nom: 'ANIL', url: 'https://www.anil.org/', quoi: 'Le logement.' },
     { nom: 'Unédic', url: 'https://www.unedic.org/', quoi: 'L’assurance chômage.' }
   ] },
@@ -83,7 +86,14 @@ var SITES_DE_SUIVI = [
   { groupe: 'Près de chez vous', sites: [
     { nom: 'ICI Périgord', url: 'https://www.ici.fr/radio/perigord', quoi: 'La radio publique en Dordogne.' },
     { nom: 'Sud Ouest, Dordogne', url: 'https://www.sudouest.fr/dordogne/', quoi: 'Le journal local.' },
-    { nom: 'Le Populaire du Centre', url: 'https://www.lepopulaire.fr/', quoi: 'Le journal en Haute-Vienne.' }
+    { nom: 'Le Populaire du Centre', url: 'https://www.lepopulaire.fr/', quoi: 'Le journal en Haute-Vienne.' },
+    { nom: 'Département de la Haute-Vienne', url: 'https://www.haute-vienne.fr/tous-les-actualites-et-evenements', quoi: 'Les nouvelles du Département.' },
+    { nom: 'Haute-Vienne : les aides aux jeunes', url: 'https://www.haute-vienne.fr/nos-actions/jeunesse/besoin-dun-coup-de-pouce', quoi: 'Permis, BAFA, sport, coups de pouce.' },
+    { nom: 'Département de la Dordogne', url: 'https://www.dordogne.fr/information-transversale/actualites', quoi: 'Les nouvelles du Département.' },
+    { nom: 'Région Nouvelle-Aquitaine : le budget', url: 'https://www.nouvelle-aquitaine.fr/linstitution/le-budget', quoi: 'Ce que la Région finance cette année.' },
+    { nom: 'Région : les aides pour les jeunes', url: 'https://jeunes.nouvelle-aquitaine.fr/formation/scolarite-et-quotidien-les-aides', quoi: 'Études, apprentissage, permis.' },
+    { nom: 'Limoges Métropole', url: 'https://www.limoges-metropole.fr/informations-transversales/actualites', quoi: 'Les nouvelles de l’agglomération de Limoges.' },
+    { nom: 'Bus de Limoges : titres et tarifs', url: 'https://www.stcl.fr/un-titre-pour-chacun-2/', quoi: 'Les prix et les gratuités.' }
   ] }
 ];
 if (typeof module !== 'undefined') { module.exports = { SITES_DE_SUIVI: SITES_DE_SUIVI }; }

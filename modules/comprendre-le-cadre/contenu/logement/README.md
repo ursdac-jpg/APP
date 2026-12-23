@@ -42,6 +42,7 @@ La fiche « sans hébergement » a été écrite le 2026-09-04 à la demande de 
 | `logement-aide-avance-loca-pass` | L’avance Loca-Pass : un prêt sans intérêt pour le dépôt de garantie |
 | `logement-aide-pret-a-taux-zero-ptz` | Acheter ou construire sa résidence principale : le prêt à taux zéro (PTZ) |
 | `logement-aide-maprimerenov-renovation-ampleur` | MaPrimeRénov’ rénovation d’ampleur : taux, plafonds de revenus et démarche |
+| `logement-preavis-quitter-son-logement` | Quitter son logement : préavis de trois mois ou d’un mois (ajoutée le 2026-12-23) |
 
 ## Section « à qui s'adresser »
 
