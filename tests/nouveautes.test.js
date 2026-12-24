@@ -443,7 +443,8 @@ test('consigne 426 : texte complet d\'un changement sans fiche (« Lire plus d\'
   assert.strictEqual(M._comprendreLeCadreRenduCarteChangement(c, '2026-11-17').indexOf('data-cc-lire-detail'), -1, 'hors page Nouveautés : pas de bouton');
   assert.strictEqual(M._comprendreLeCadreRenduCarteChangement(Object.assign({}, c, { detail: [] }), '2026-11-17', '', true).indexOf('data-cc-lire-detail'), -1, 'sans texte complet : pas de bouton');
   const avecFiche = M._comprendreLeCadreRenduCarteChangement(Object.assign({}, c, { ficheLiee: { rayon: 'emploi', id: 'emploi-arret-maladie' } }), '2026-11-17', '', true);
-  assert.ok(avecFiche.indexOf('data-cc-fiche-liee') !== -1 && avecFiche.indexOf('data-cc-lire-detail') === -1, 'la fiche liée passe avant le texte complet');
+  assert.ok(avecFiche.indexOf('data-cc-lire-detail') !== -1 && avecFiche.indexOf('data-cc-fiche-liee') > avecFiche.indexOf('data-cc-lire-detail'), 'consigne 1060 : le texte complet, puis la fiche liée');
+  assert.strictEqual(avecFiche.indexOf('ce bouton deviendra'), -1, 'la fiche existe déjà : pas de phrase qui l’annonce pour plus tard');
 });
 test('consigne 438 : Signaler et Replier au pied de chaque texte lu sur place (à venir compris)', () => {
   const cc = fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-le-cadre', 'index.js'), 'utf8');

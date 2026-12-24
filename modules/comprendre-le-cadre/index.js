@@ -1702,7 +1702,7 @@ function _comprendreLeCadreBrancherReplier(conteneur, boutonOuvrir) {
   });
 }
 
-// Second niveau de lecture d’un changement officiel (consigne 849) : la fiche liée, sinon son texte complet. Un seul rendu pour la carte
+// Second niveau de lecture d’un changement officiel (consignes 849 et 1060) : son texte complet, puis la fiche liée. Un seul rendu pour la carte
 // (page « Nouveautés » et « Récemment ») et pour la vue « Par trimestre » ; brancher avec comprendreLeCadreBrancherElements().
 function _comprendreLeCadreRenduSecondNiveau(c, futur) {
   var statut = _comprendreLeCadreStatut(c).code, attente = statut === 'discussion', abandon = statut === 'abandonne';
@@ -1715,14 +1715,14 @@ function _comprendreLeCadreRenduSecondNiveau(c, futur) {
         '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-detail="1" aria-expanded="false"><span>Lire plus d’informations</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
         '<div data-cc-detail-corps hidden>' + bandeau +
           '<div class="comprendre-le-cadre-avenir-texte">' + _comprendreLeCadreRenduDetail(c.detail) + '</div>' +
-          (futur && !attente && !abandon ? '<div class="comprendre-le-cadre-avenir-pied"><i class="bi bi-info-circle" aria-hidden="true"></i> Quand ce texte sera acté, il pourra devenir une fiche de « Comprendre le cadre », et ce bouton deviendra « Lire la fiche en entier ».</div>' : '') +
+          (futur && !attente && !abandon && !c.ficheLiee ? '<div class="comprendre-le-cadre-avenir-pied"><i class="bi bi-info-circle" aria-hidden="true"></i> Quand ce texte sera acté, il pourra devenir une fiche de « Comprendre le cadre », et ce bouton deviendra « Lire la fiche en entier ».</div>' : '') +
           _comprendreLeCadreRenduBoutonSignaler('Changement « ' + String(c.titre || '').split('**').join('').slice(0, 80) + ' » (nouveautés)', 'Un montant, une date ou un texte qui a changé ? Dites-le nous : cela aide les autres.') +
           _comprendreLeCadreBoutonReplierHtml('Replier la fiche') +
         '</div></div>'
     : '';
   if (!c.ficheLiee) { return detail; }
-  // Une mesure en discussion explique d’abord ce qui est proposé ; la fiche liée, elle, dit la règle d’aujourd’hui.
-  return (attente || abandon ? detail : '') +
+  // Les deux se montrent (consigne 1060) : le détail dit ce qui change, la fiche liée la règle complète. Avant, la fiche cachait le détail.
+  return detail +
     '<div class="mt-2" data-cc-fiche-liee="' + c.ficheLiee.rayon + '/' + c.ficheLiee.id + '">' +
       '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-fiche-liee="1" aria-expanded="false"><span>' + (attente || (abandon && !/^oui/i.test(_comprendreLeCadreChampBloc(c, 'Archive') || '')) ? 'Lire la règle d’aujourd’hui' : 'Lire la fiche en entier') + '</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
       '<div data-cc-fiche-liee-corps hidden></div></div>';
