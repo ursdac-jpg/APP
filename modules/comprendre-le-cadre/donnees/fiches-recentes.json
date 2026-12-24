@@ -1,5 +1,12 @@
 [
  {
+  "id": "sante-puma-c2s-et-medecin-traitant",
+  "rayon": "sante",
+  "titre": "Être couvert pour ses frais de santé : la Puma, la C2S et le médecin traitant",
+  "date": "2026-12-25",
+  "ajoutee": ""
+ },
+ {
   "id": "budget-saisie-sur-salaire",
   "rayon": "budget",
   "titre": "Un créancier saisit une partie de mon salaire : ce qui peut être prélevé, ce qui est protégé",
@@ -1139,13 +1146,6 @@
   "titre": "Voir un psychologue avec l’Assurance maladie : « Mon soutien psy »",
   "date": "2026-12-15",
   "ajoutee": "2026-11-09"
- },
- {
-  "id": "sante-puma-c2s-et-medecin-traitant",
-  "rayon": "sante",
-  "titre": "Être couvert pour ses frais de santé : la Puma, la C2S et le médecin traitant",
-  "date": "2026-12-15",
-  "ajoutee": ""
  },
  {
   "id": "seniors-aide-retraite-anticipee-handicap-travail",

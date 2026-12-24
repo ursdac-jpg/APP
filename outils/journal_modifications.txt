@@ -7403,3 +7403,4 @@
 2026-12-23 18:16 | cadre | logement-preavis-quitter-son-logement | ajoutée | Nouvelle fiche : le préavis pour quitter son logement
 2026-12-24 11:05 | cadre | budget-saisie-sur-salaire | modifiée | Barème de la saisie sur salaire au 1er janvier 2027
 2026-12-24 20:40 | cadre | former-periode-de-reconversion | ajoutée | Nouvelle fiche : la période de reconversion
+2026-12-25 00:36 | cadre | sante-puma-c2s-et-medecin-traitant | modifiée | Ajout : au chômage, les frais de santé restent remboursés

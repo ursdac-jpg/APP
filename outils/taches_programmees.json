@@ -2921,6 +2921,38 @@
         ],
         "nouveaute": "Non : mise à jour d'une fiche"
       }
+    },
+    {
+      "id": "decret-participation-puma",
+      "titre": "À confirmer : la participation payante à la Puma (décret attendu)",
+      "date": "2027-03-24",
+      "estimee": true,
+      "pourquoi": "La loi de financement de la Sécurité sociale pour 2026 (article L. 160-1-1) crée une participation payante pour certaines personnes sans activité, qui ne paient pas la CSG à cause d'une convention internationale. Le 24/12/2026, aucun décret n'était paru : ni montant ni date.",
+      "quoi": "Chercher le décret sur Légifrance (article L. 160-1-1) et relire la page Service-Public. S'il est paru : dire à Denis qui est concerné, combien et à partir de quand, et proposer d'ajouter une ligne à la fiche sur la Puma et au Lexique.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/sante/sante-puma-c2s-et-medecin-traitant.md",
+        "data/lexique.js (mot « Puma »)"
+      ],
+      "sources": [
+        {
+          "nom": "Service Public : qu'est-ce que la protection universelle maladie ?",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34308"
+        },
+        {
+          "nom": "Légifrance : Code de la sécurité sociale, bénéficiaires (article L. 160-1-1)",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000031668675"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-24",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "La fiche sur la Puma, la C2S et le médecin traitant",
+          "Le mot « Puma » du Lexique"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
+      }
     }
   ]
 }

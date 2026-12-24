@@ -439,6 +439,7 @@ service-public-cpf-fpe | https://www.service-public.gouv.fr/particuliers/vosdroi
 service-public-mva | https://www.service-public.gouv.fr/particuliers/vosdroits/F12903 | 2026-11-03 | national
 service-public-cheque-energie | https://www.service-public.gouv.fr/particuliers/vosdroits/F33667 | 2026-11-03 | national
 service-public-puma | https://www.service-public.gouv.fr/particuliers/vosdroits/F34306 | 2026-11-03 | national
+service-public-puma-chomage | https://www.service-public.gouv.fr/particuliers/vosdroits/F13905 | 2026-12-25 | national
 service-public-c2s | https://www.service-public.gouv.fr/particuliers/vosdroits/F10027 | 2026-11-03 | national
 service-public-medecin-traitant | https://www.service-public.gouv.fr/particuliers/vosdroits/F163 | 2026-11-03 | national
 service-public-aspa | https://www.service-public.gouv.fr/particuliers/vosdroits/F16871 | 2026-11-03 | national

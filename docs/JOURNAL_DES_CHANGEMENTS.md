@@ -205,6 +205,7 @@
 2026-12-08 | CV sans assistant, Candidature express, Bien utiliser l’IA, Candidater | les étapes du haut sont cliquables ; corrections et réponse gardées en revenant en arrière | à condenser
 2026-12-08 | Téléphone | derniers boutons sur une ligne, et messages raccourcis quand la fin n’apportait rien (téléphone seulement) | interne
 2026-12-08 | À partir de mon récit | les étapes du haut sont cliquables ; revenir en arrière ne bloque plus et ne fait plus rien perdre, et ce que vous corrigez après coup est bien reporté dans votre CV | à condenser
+- 2026-12-25 : Comprendre le cadre, « Santé » : la fiche sur la Puma précise qu’au chômage, même sans allocation, les frais de santé restent remboursés.
 - 2026-12-16 : « Explorer les métiers », interprétation d’un chemin : l’assistant dit les bons choix retrouvés par chaque métier, et ne parle plus du niveau d’études quand il suffit | fait le 2026-12-16
 - 2026-12-16 : « Ma lecture » (Explorer les métiers) : la deuxième partie apporte du neuf au lieu de redire la première, et les compétences sont listées en quelques mots | à condenser
 - 2026-12-14 : Nouveautés : les boutons gardent leur icône et le contour de leur couleur ; les anciennes mesures abandonnées restent accessibles à chaque visite.
