@@ -7401,3 +7401,4 @@
 2026-12-23 18:16 | cadre | jeunes-aide-haute-vienne-departement | ajoutée | Nouvelle fiche : les aides du Département de la Haute-Vienne aux jeunes
 2026-12-23 18:16 | cadre | jeunes-aide-cheque-sport-dordogne | ajoutée | Nouvelle fiche : le chèque-sport en Dordogne
 2026-12-23 18:16 | cadre | logement-preavis-quitter-son-logement | ajoutée | Nouvelle fiche : le préavis pour quitter son logement
+2026-12-24 11:05 | cadre | budget-saisie-sur-salaire | modifiée | Barème de la saisie sur salaire au 1er janvier 2027

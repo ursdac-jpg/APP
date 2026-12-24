@@ -2976,7 +2976,7 @@ var LEXIQUE_FICHES = [
     variantesRecherche: ['saisie des rémunérations', 'prélèvement sur mon salaire', 'fraction insaisissable', 'un créancier prend sur ma paie'],
     corps: "Une saisie sur salaire, ou saisie des rémunérations, permet à un créancier muni d'un titre exécutoire de se faire payer une dette en prélevant une partie du salaire directement chez l'employeur. La loi fixe un barème : seule une fraction du salaire est saisissable, et une part, la fraction insaisissable, est toujours laissée à la personne pour vivre. La procédure passe désormais par un commissaire de justice et non plus par le tribunal. On peut demander des délais ou contester le montant.",
     detailsAJour: {
-      verifieLe: '2026-12-02',
+      verifieLe: '2026-12-24',
       source: { nom: 'Service-public.gouv.fr (fiche F115)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F115' },
       lignes: [
         { libelle: 'Procédure par un commissaire de justice', valeur: 'depuis le 1er juillet 2025', categorie: 'date', peutChanger: false }

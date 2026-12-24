@@ -2041,7 +2041,7 @@
           "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/moderniser_fonctionnement_titre_restaurant_17e"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-24",
       "creee_le": "2026-12-16",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -2827,6 +2827,58 @@
         {
           "nom": "Source indiquée",
           "url": "https://presse.economie.gouv.fr/commerces-victimes-des-violences-urbaines-le-guichet-national-daide-est-ouvert/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-24",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261224-102",
+      "titre": "Catastrophe naturelle : de nouvelles communes du 87 ou du 24 ?",
+      "date": "2027-01-29",
+      "estimee": false,
+      "pourquoi": "Les arrêtés paraissent au fil de l’eau et les assurés n’ont que 30 jours pour déclarer. Dernier relevé : arrêté du 18/12/2026, paru le 24/12.",
+      "quoi": "Chercher au Journal officiel les arrêtés « catastrophe naturelle » parus depuis le dernier relevé, relever les communes du 87 et du 24, écrire une carte avec la date limite. Puis reprogrammer dans un mois.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333032"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-24",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
+    },
+    {
+      "id": "perso-20261224-103",
+      "titre": "Titres-restaurant : les décrets sur les plafonds sont-ils parus ?",
+      "date": "2027-10-01",
+      "estimee": true,
+      "pourquoi": "La loi n° 2026-1238 renvoie à des décrets pour les montants des plafonds (à partir de 2028) et les produits écartés.",
+      "quoi": "Chercher les décrets au Journal officiel, compléter la carte et « Chiffres ». Sinon reprogrammer en décembre 2027.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055332798"
         }
       ],
       "faite": null,

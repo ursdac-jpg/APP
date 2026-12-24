@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-24 | Droits et règles | Journal officiel du 24/12 : titres-restaurant publiés, saisie sur salaire 2027, catastrophe naturelle (87 et 24), violences, mariage | interne
 2026-12-24 | Reprendre mon CV | la ville, le courriel d'une photo et les titres d'un CV Word sont mieux lus ; une compétence seule prend toute la largeur | à condenser
 2026-12-24 | CV | l'adresse électronique n'est plus coupée en deux, et un modèle ne garde plus les missions retirées pour le modèle précédent | à condenser
 2026-12-24 | CV | sans catégorie cochée, le CV écrit « Permis de conduire » (plus jamais « Permis B » ni « Permis oui ») | à condenser

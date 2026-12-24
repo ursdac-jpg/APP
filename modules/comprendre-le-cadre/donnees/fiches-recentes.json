@@ -1,5 +1,12 @@
 [
  {
+  "id": "budget-saisie-sur-salaire",
+  "rayon": "budget",
+  "titre": "Un créancier saisit une partie de mon salaire : ce qui peut être prélevé, ce qui est protégé",
+  "date": "2026-12-24",
+  "ajoutee": ""
+ },
+ {
   "id": "budget-aide-allocation-chomage",
   "rayon": "budget",
   "titre": "L'allocation chômage (ARE)",
