@@ -859,3 +859,5 @@ cd24-cheque-sport | https://www.dordogne.fr/a-votre-service/sport-pour-tous-et-p
 service-public-preavis-locataire | https://www.service-public.gouv.fr/particuliers/vosdroits/F1168 | 2026-12-23 | national
 legifrance-decret-zones-tendues-2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054761859 | 2026-12-23 | national
 region-na-budget-2027 | https://www.nouvelle-aquitaine.fr/linstitution/le-budget | 2026-12-23 | national
+presse-eco-aide-commerces-degrades | https://presse.economie.gouv.fr/commerces-victimes-des-violences-urbaines-le-guichet-national-daide-est-ouvert/ | 2026-12-24 | national
+cci-aide-commerces-degrades | https://www.cci.fr/actualites/commerces-degrades-lors-des-violences-urbaines-comment-beneficier-de-laide-exceptionnelle-de-letat | 2026-12-24 | national

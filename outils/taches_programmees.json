@@ -2812,6 +2812,32 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "perso-20261224-101",
+      "titre": "Aides fermées au 31 décembre : le dire, ou noter une prolongation",
+      "date": "2027-01-02",
+      "estimee": false,
+      "pourquoi": "Deux aides ferment le 31/12/2026 : les commerces abîmés pendant les manifestations et les 100 euros de Haute-Vienne pour les jeunes nés en 2008.",
+      "quoi": "Chercher une prolongation sur les pages officielles. Sinon, écrire dans les deux cartes et dans la fiche jeunes-aide-haute-vienne-departement que la demande est fermée.",
+      "fichiers": [
+        "à préciser avec Claude"
+      ],
+      "sources": [
+        {
+          "nom": "Source indiquée",
+          "url": "https://presse.economie.gouv.fr/commerces-victimes-des-violences-urbaines-le-guichet-national-daide-est-ouvert/"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-24",
+      "miseAJour": {
+        "module": "à préciser avec Denis",
+        "rubriques": [
+          "à déterminer d'après « Quoi relever »"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
+      }
     }
   ]
 }
