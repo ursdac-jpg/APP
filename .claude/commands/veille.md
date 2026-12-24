@@ -10,6 +10,8 @@ Reprise de la **veille légale** par le chemin rapide de l'outil de veille (ongl
 
 **Le lundi matin** (consigne 732, 07/12/2026) : quand Denis colle la veille hebdomadaire de Perplexity, ne te contente pas de la trier : fais aussi la veille de la semaine toi-même et recoupe avec ChatGPT sans compte, puis réunis les trois avant de déposer. Les autres tâches en retard passent après, si le temps le permet.
 
+**La parole du terrain, chaque lundi** (consigne 1058, 24/12/2026) : lis aussi ces trois sources, toutes ouvertes à la lecture sans compte : [Le Labo des CIP](https://lelabodescip.fr/la-veille-du-labo/) (veille hebdomadaire pour les conseillers), [Changer de cap](https://changerdecap.net/category/actualites/) (témoignages sur le RSA et la Caf) et [MNCP](https://www.mncp.fr/) (chômeurs et précaires). Elles servent d’alerte, jamais de preuve : rien n’entre dans l’application sans un texte officiel. Changer de cap et le MNCP défendent des positions : n’en garde que les faits à vérifier. Elles restent hors de la liste publique « En discussion » (`data/sitesSuivi.js`).
+
 Fais, dans l'ordre :
 
 1. Lis `CLAUDE.md`, `docs/ETAT_DES_CHANTIERS.md` (partie 0), puis `git log -5` et `git status`. Ne fais jamais `git add -A`, aucun `push`, jamais `git stash`.
