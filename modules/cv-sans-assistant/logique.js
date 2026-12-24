@@ -14,6 +14,7 @@ var _csaDeps = {};
 if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
   try {
     _csaDeps.detecterCoordonneesSensibles = require('../../data/metiers.js').detecterCoordonneesSensibles;
+    _csaDeps.communeDepuisDetection = require('../../data/metiers.js').communeDepuisDetection;
     var _csaDates = require('../cv-core/dates.js');
     ['separerDatesDuTitre', 'normaliserDateImport', 'formaterDateCourte', 'estMentionEnCours', 'dateFinImportee'].forEach(function (n) { _csaDeps[n] = _csaDates[n]; });
     _csaDeps.detecterPermisDansTexte = require('../cv-core/identiteFormat.js').detecterPermisDansTexte;
@@ -459,7 +460,8 @@ function csaLireIdentite(lignes, F) {
     if (c.tel && !id.telephone) { id.telephone = c.tel; r = r.replace(c.tel, ' '); }
     if (c.mail && !id.email) { id.email = c.mail; r = r.replace(c.mail, ' '); }
     if (c.reseau && !id.lien) { id.lien = c.reseau; r = r.replace(c.reseau, ' '); }
-    if (c.cpv && !id.codePostal) { var p = c.cpv.split(/\s+/); id.codePostal = p[0]; id.ville = p.slice(1).join(' '); r = r.replace(c.cpv, ' '); }
+    var lieu = (c.cpv && !id.codePostal) ? _csa('communeDepuisDetection')(c.cpv) : null;
+    if (lieu) { id.codePostal = lieu.codePostal; id.ville = lieu.ville; r = r.replace(c.cpv, ' '); }
     r = csaRetirerBords(r); if (r) { restes.push(r); }
   });
   var suite = [];

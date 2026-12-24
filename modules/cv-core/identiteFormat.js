@@ -80,6 +80,13 @@ function detecterPermisDansTexte(texte) {
   return { possede: true, categories: categories, vehicule: vehicule };
 }
 
+// Le permis tel qu'il s'écrit sur un CV ou dans un texte : « Permis B, A », ou « Permis de conduire » quand aucune catégorie n'est cochée.
+// Source unique : une catégorie n'est jamais supposée (défaut du 24/12/2026 : « Permis B » écrit sans que la personne l'ait dit).
+function libellePermis(categories, separateur) {
+  var l = (Array.isArray(categories) ? categories : [categories]).filter(Boolean);
+  return 'Permis ' + (l.length ? l.join(separateur || ', ') : 'de conduire');
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { formaterTelephone: formaterTelephone, formaterNom: formaterNom, formaterPrenom: formaterPrenom, inverserNomPrenom: inverserNomPrenom, nomFichierCV: nomFichierCV, detecterPermisDansTexte: detecterPermisDansTexte };
+  module.exports = { libellePermis: libellePermis, formaterTelephone: formaterTelephone, formaterNom: formaterNom, formaterPrenom: formaterPrenom, inverserNomPrenom: inverserNomPrenom, nomFichierCV: nomFichierCV, detecterPermisDansTexte: detecterPermisDansTexte };
 }

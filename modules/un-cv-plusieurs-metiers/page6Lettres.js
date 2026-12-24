@@ -184,7 +184,10 @@ var UCPM_DESCRIPTIONS_MODELES_LETTRE = {
   g1: 'Votre nom et un filet dans la couleur de votre CV.',
   g2: 'Vos informations dans une colonne de la couleur de votre CV, pleine hauteur.',
   g3: 'Votre nom et vos informations dans un bandeau de la couleur de votre CV.',
-  g4: 'Grand titre, puis vos informations personnelles à côté de la lettre.'
+  g4: 'Grand titre, puis vos informations personnelles à côté de la lettre.',
+  g5: 'Votre nom en très grand, le nom de famille dans la couleur de votre CV.',
+  g6: 'Comme un journal : votre nom en titre, un double trait et une grande première lettre.',
+  g7: 'Le poste visé écrit en grand, tout le reste reste calme.'
 };
 var _ucpmP6MinuteurModeles = null;
 var _ucpmP6JetonModeles = 0;

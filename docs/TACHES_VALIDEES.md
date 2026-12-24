@@ -16,9 +16,13 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
+## [CLOS - 2026-12-24, validé par Denis] `[effort : moyen]` Fiches d’entretien en schémas et trois lettres de plus (consigne 1045)
+
+Fiches « Une question, une petite carte », « Me présenter en cinq temps », « Le jour J » (commit `14a4ae94`) ; lettres « Le grand nom », « La une », « L’objet en titre » (commit `9077a7b9`). « Oui, tout est bon » le 24/12/2026. Suites notées à part : consignes 1051 et 1052.
+
 ## [CLOS - 2026-12-24, validé par Denis] `[effort : moyen]` Mini CV A5 : cinq modèles de plus, debout et couché (consigne 1050)
 
-Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée, en PDF seulement (`modules/cv-pdf-html/cvPdfModelesA5Idees.js`). Commit `595ed96c`. « Ils me vont » le 24/12/2026. Pas encore imprimés sur papier ; mise en ligne sur demande de Denis.
+Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée, en PDF seulement (`modules/cv-pdf-html/cvPdfModelesA5Idees.js`). Commit `595ed96c`. « Ils me vont » le 24/12/2026. Pas encore imprimés sur papier. En ligne le 24/12/2026.
 
 ## [CLOS le 21/12/2026, validé par Denis] `[effort : moyen]` Films : parler des petites flèches (consigne 1017, 20/12/2026)
 

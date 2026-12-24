@@ -2090,13 +2090,13 @@ Denis demande d'ajouter à la liste des choses à faire :
 - des **modèles de lettres de motivation** ;
 - des **fiches de préparation à l'entretien** faites pour mieux comprendre quoi dire et comment le présenter, en **cartes mentales** (« mind map ») ou sous d'autres formes visuelles, « pas juste un texte qui défile ».
 
-STATUT (23/12/2026) : audit fait et maquette prête (`docs/MAQUETTE_LETTRES_ET_FICHES_ENTRETIEN_2026-12-23.html` : six lettres, cinq schémas d'entretien), EN ATTENTE du choix de Denis. Rien n'est codé. À savoir : cinq mises en page de lettre existent déjà (`modules/lettre-core/destinataireLettreCo.js`) ; le PDF de la lettre et de la fiche est le Word affiché puis imprimé (les lettres 3 et 5 demandent donc une nouvelle voie de rendu).
+STATUT (23/12/2026) : audit fait et maquette prête (`docs/MAQUETTE_LETTRES_ET_FICHES_ENTRETIEN_2026-12-23.html` : six lettres, cinq schémas d'entretien), Choix de Denis le 24/12/2026 (« Suivre votre conseil ») : d’abord les fiches B2 (une question, une petite carte), B3 (me présenter en cinq temps) et B4 (le jour J), puis les lettres 1 (le grand nom), 4 (l’objet en titre) et 2 (la une) ; la demande à l’assistant en ligne ne change pas. Les autres propositions ne sont pas retenues pour l’instant. Les trois fiches sont codées le 24/12/2026 (modules/entretien-editor/schemasEntretien.js), à relire par Denis, en particulier les phrases du « jour J » ; les trois lettres sont codées le 24/12/2026 (gabarits g5 à g7 de `gabaritsLettre.js`), PDF vérifié ; les fichiers Word ont été ouverts par Denis le 24/12/2026 (« Oui, tout est bon ») : TÂCHE FERMÉE. Pas encore mis en ligne. À savoir : cinq mises en page de lettre existent déjà (`modules/lettre-core/destinataireLettreCo.js`) ; le PDF de la lettre et de la fiche est le Word affiché puis imprimé (les lettres 3 et 5 demandent donc une nouvelle voie de rendu).
 
 ## Consigne 1046 (23/12/2026) : veille du 23 (voté, discuté, écarté, proposé) et tâches programmées
 
 Denis demande de regarder ce qui a été voté, discuté, écarté ou proposé qui peut intéresser le public, de faire les fiches nécessaires, de traiter les tâches programmées et d’en programmer d’autres.
 
-STATUT : fait le 23/12/2026 (huit cartes nouvelles ou refaites, fiches mises à jour, tâche de l’arrêté France compétences close, cinq vérifications programmées et un retour le 28/12). Pas en ligne tant que Denis ne l’a pas demandé.
+STATUT : fait le 23/12/2026 (huit cartes nouvelles ou refaites, fiches mises à jour, tâche de l’arrêté France compétences close, cinq vérifications programmées et un retour le 28/12). Mis en ligne le 24/12/2026.
 
 ## Consigne 1047 (23/12/2026) : phrase d’aide quand la lettre reste bloquée
 
@@ -2108,16 +2108,34 @@ STATUT : fait le 23/12/2026. La demande à l’assistant n’est pas modifiée. 
 
 Denis demande s’il reste des informations utiles au public et d’autres sources à regarder.
 
-STATUT : fait le 23/12/2026 (page « Ce qui change en janvier 2027 » de Service Public, info.gouv, Caf, ameli, réseau de Limoges : quatre cartes, une fiche à jour, trois vérifications programmées). Pas en ligne tant que Denis ne l’a pas demandé.
+STATUT : fait le 23/12/2026 (page « Ce qui change en janvier 2027 » de Service Public, info.gouv, Caf, ameli, réseau de Limoges : quatre cartes, une fiche à jour, trois vérifications programmées). Mis en ligne le 24/12/2026.
 
 ## Consigne 1049 (23/12/2026) : ajouter les sources utilisées, et chercher ce qui est propre au 87, au 24 et à la Nouvelle-Aquitaine
 
 Les sites où les informations ont été trouvées vont dans la bonne liste (« En discussion »). Ce qui ne vaut que dans les deux départements ou dans la région est recherché, mis dans les sources, vérifié régulièrement, avec des tâches de veille programmées.
 
-STATUT : fait le 23/12/2026 (neuf sites ajoutés, trois fiches, deux cartes, cinq vérifications programmées). Aucune loi propre au 87 ou au 24 trouvée : les différences sont les aides des Départements et de la Région. Pas en ligne tant que Denis ne l’a pas demandé.
+STATUT : fait le 23/12/2026 (neuf sites ajoutés, trois fiches, deux cartes, cinq vérifications programmées). Aucune loi propre au 87 ou au 24 trouvée : les différences sont les aides des Départements et de la Région. Mis en ligne le 24/12/2026.
 
 ## Consigne 1050 (24/12/2026) : des modèles de CV en A5, debout et couché
 
 « On n’a pas enrichi les modèles A5, donc peut-être pour en faire aussi A5 » puis « Oui, maquette A5 » : cinq des derniers modèles (Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée), en A5 debout et couché, en PDF seulement, en maquette avant tout code.
 
-STATUT : maquette faite le 24/12/2026 (docs/MAQUETTE_A5_CINQ_MODELES_2026-12-24.html). « Garder les cinq » : les cinq sont codés dans le Mini CV le 24/12/2026. Acceptés par Denis le 24/12/2026 (« Ils me vont ») : TÂCHE FERMÉE. Pas en ligne tant que Denis ne l’a pas demandé.
+STATUT : maquette faite le 24/12/2026 (docs/MAQUETTE_A5_CINQ_MODELES_2026-12-24.html). « Garder les cinq » : les cinq sont codés dans le Mini CV le 24/12/2026. Acceptés par Denis le 24/12/2026 (« Ils me vont ») : TÂCHE FERMÉE. Mis en ligne le 24/12/2026.
+
+## Consigne 1051 (24/12/2026) : à faire ensuite, rendre le document « Mes compétences » plus agréable à lire
+
+Denis : le document est aujourd’hui une simple feuille A4 avec peu de mise en page ; il demande un rendu plus simple à lire et plus intéressant, dans la continuité des fiches d’entretien.
+
+STATUT (24/12/2026) : noté. Après les lettres et les fiches (consigne 1045), sauf si Denis le fait passer avant : regarder le document actuel, puis maquette avant tout code.
+
+## Consigne 1052 (24/12/2026) : plus de variété pour les fiches d’entretien et les lettres
+
+Denis : pour les fiches d’entretien, d’autres présentations et des phrases plus simples à mémoriser ; pour la lettre de motivation, davantage de présentations.
+
+STATUT (24/12/2026) : noté. Après les trois fiches et les trois lettres choisies (consigne 1045) : maquette avant tout code. Des phrases vraiment courtes demandent sans doute de modifier la demande à l’assistant en ligne : à soumettre à Denis avant d’y toucher.
+
+## Consigne 1053 (24/12/2026) : regarder ce qui a bougé depuis la veille
+
+Denis : vérifier, même tôt dans la journée, si des choses ont bougé depuis hier.
+
+STATUT : fait le 24/12/2026. Rien de nouveau depuis le 23/12 sur les pages consultées. Trouvé en plus : l’aide aux commerces abîmés pendant les manifestations, absente de l’application, qui ferme le 31/12 (carte ajoutée). Journal officiel du jour non lu (Chrome non connecté). Pas en ligne tant que Denis ne l’a pas demandé.

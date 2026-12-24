@@ -2396,3 +2396,7 @@ Règle : pour une carte qui annonce la fin d’un droit, rechercher à chaque ve
 - Cause : la mise en forme en blocs ne s’applique qu’aux fiches avec « ## En bref », qui entrent aussi dans « Les aides ».
 - Règle : une fiche qui n’est pas une aide s’écrit avec des titres en gras, sans « ## » ni « > » ; toute nouvelle fiche se regarde à l’écran avant d’être enregistrée.
 
+## 9.323 Interligne resserré sur un très grand nom : les lignes se chevauchent dans le PDF de la lettre (24/12/2026)
+- Symptôme : sur « Le grand nom », le prénom et le nom se superposaient.
+- Cause : le PDF de la lettre est le Word affiché par docx-preview, qui ne calcule pas un interligne inférieur à 1 comme Word.
+- Règle : pour le grand texte d’une lettre, garder l’interligne normal et regarder la page produite. Ouvrir Word automatiquement sur ce poste reste bloqué sans fin : faire ouvrir le fichier par Denis.

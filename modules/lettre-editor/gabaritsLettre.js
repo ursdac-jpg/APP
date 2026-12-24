@@ -3,6 +3,7 @@
 // ------------------------------------------------------------
 // Gabarits Word de la lettre (lot D du chantier lettre, maquette docs/MAQUETTE_LETTRE_GABARITS_2026-10-24.html) : g1 « En-tete et filet »,
 // g2 « Colonne coloree », g3 « Bandeau colore », g4 « Titre et informations ». Le gabarit g0 (« Sobre ») reste dans exportDocxNatifLettre.js.
+// Consigne 1045 (24/12/2026) : g5 « Le grand nom », g6 « La une », g7 « L'objet en titre » (maquette docs/MAQUETTE_LETTRES_ET_FICHES_ENTRETIEN_2026-12-23.html).
 // Decisions de Denis (24/10/2026) : destinataire a droite ; petites icones = petits carres de couleur avec une lettre (A, T, @) ; en g1, avec ou
 // sans icones, coordonnees en colonne ou en ligne sous le filet. Le Word s'aligne sur le PDF ; la colonne coloree (g2) ne couvre que la premiere
 // page d'une lettre de plusieurs pages : message « PDF conseille » (voir GABARITS_LETTRE_CO.wordFidele).
@@ -158,6 +159,87 @@ function _dnlConstruireGabarit(docx, objetLettre, opts) {
       width: { size: 11906, type: WidthType.DXA }, columnWidths: [11906], borders: SANS_BORDURES,
       rows: [ new TableRow({ children: [ cellule(sousBandeau, 11906, { marges: { top: 500, bottom: 0, left: 1100, right: 1100 } }) ] }) ]
     }));
+  } else if (gabarit === 'g5' || gabarit === 'g6' || gabarit === 'g7') {
+    // Largeur utile : page A4 ou A5 moins les marges de 1100.
+    var LARGEUR = opts.formatPage === 'A5' ? 6191 : 9706;
+    var AFFICHE = 'Segoe UI';
+    var trait = function (taille, couleur) { return { style: BorderStyle.SINGLE, size: taille, color: couleur }; };
+    var valeurs = contacts.map(function (c) { return run(c.val, { police: AFFICHE, taille: 18, italique: !!c.manque, couleur: c.manque ? GRIS_PLACEHOLDER : TEXTE }); });
+    var rangee = function (cellules, largeurs, bordures) {
+      return new Table({ width: { size: LARGEUR, type: WidthType.DXA }, columnWidths: largeurs, borders: Object.assign({}, SANS_BORDURES, bordures || {}), rows: [ new TableRow({ children: cellules }) ] });
+    };
+    var objetEtCorps = paraObjetEtCorps();
+    // Coordonnées longues : sur deux lignes, pour ne jamais couper un e-mail au milieu.
+    var coordLongues = contacts.reduce(function (n, c) { return n + c.val.length; }, 0) > 80;
+    var groupesCoord = !coordLongues ? [valeurs] : [valeurs.slice(0, 1), valeurs.slice(1)];
+    var reunir = function (groupe) {
+      var runs = [];
+      groupe.forEach(function (v, i) { if (i) { runs.push(run('  ·  ', { police: AFFICHE, taille: 18 })); } runs.push(v); });
+      return runs;
+    };
+    if (gabarit === 'g5') {
+      // Prénom en noir, nom de famille en couleur, en très grand ; un nom long est écrit plus petit.
+      var long = Math.max(prenom.length, nom.length, 10);
+      var tailleNom = Math.max(56, Math.round((opts.formatPage === 'A5' ? 72 : 108) * 11 / Math.max(11, long)));
+      var lignesNom = nomAbsent ? [[nomComplet, GRIS_PLACEHOLDER]] : [[prenom, TEXTE], [nom, ACCENT]].filter(function (l) { return l[0]; });
+      lignesNom.forEach(function (l) { corps.push(new Paragraph({ spacing: { before: 0, after: 0 }, children: [ run(l[0].toUpperCase(), { gras: true, taille: tailleNom, police: AFFICHE, couleur: l[1] }) ] })); });
+      corps.push(para([run('')], { apres: 80 }));
+      if (coordLongues) {
+        corps.push(rangee([cellule(groupesCoord.map(function (g) { return para(reunir(g)); }), LARGEUR, { marges: { top: 120, bottom: 0, left: 0, right: 0 }, bordures: { top: trait(12, TEXTE) } })], [LARGEUR]));
+      } else {
+        var parts = contacts.length;
+        var largeurs = contacts.map(function () { return Math.floor(LARGEUR / parts); });
+        corps.push(rangee(valeurs.map(function (v, i) {
+          return cellule([para([v], { alignement: i === 0 ? AlignmentType.LEFT : i === parts - 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })], largeurs[i], { marges: { top: 120, bottom: 0, left: 0, right: 0 }, bordures: { top: trait(12, TEXTE) } });
+        }), largeurs));
+      }
+      corps.push(para([run('')], { apres: 200 }));
+      lignesDestinataire(AlignmentType.RIGHT).forEach(function (l) { corps.push(l); });
+      corps.push(paraDate(AlignmentType.RIGHT));
+      objetEtCorps.forEach(function (l) { corps.push(l); });
+    } else if (gabarit === 'g6') {
+      // En-tête de journal : nom en titre, double trait, l'objet en grand titre, grande première lettre.
+      // Un nom long est écrit plus petit, pour tenir sur une ligne.
+      var tailleTitreNom = Math.min(72, Math.max(40, Math.round(72 * 22 / Math.max(1, nomComplet.length))));
+      corps.push(para([run(nomComplet, { gras: true, taille: opts.formatPage === 'A5' ? Math.round(tailleTitreNom * 0.7) : tailleTitreNom, couleur: nomAbsent ? GRIS_PLACEHOLDER : TEXTE })], { alignement: AlignmentType.CENTER, apres: 80 }));
+      var tiers = Math.floor(LARGEUR / 3);
+      var mention = function (texte, alignement) {
+        return cellule([para([run(String(texte || '').toUpperCase(), { gras: true, taille: 16, police: AFFICHE })], { alignement: alignement, apres: 0 })], tiers, { marges: { top: 90, bottom: 90, left: 0, right: 0 }, bordures: { top: trait(32, TEXTE), bottom: trait(8, TEXTE) } });
+      };
+      corps.push(rangee([mention('Candidature', AlignmentType.LEFT), mention(poste, AlignmentType.CENTER), mention(objetLettre.date, AlignmentType.RIGHT)], [tiers, tiers, tiers]));
+      groupesCoord.forEach(function (g, i) {
+        var dernier = i === groupesCoord.length - 1;
+        corps.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: i ? 0 : 120, after: dernier ? 360 : 20 }, border: dernier ? { bottom: Object.assign({ space: 6 }, trait(12, ACCENT)) } : undefined, children: reunir(g) }));
+      });
+      lignesDestinataire(AlignmentType.RIGHT).forEach(function (l) { corps.push(l); });
+      corps.push(para([run('')], { apres: ESP.date }));
+      if (objetLettre.objet) {
+        // Une case avec un bord gauche : le trait tient au même endroit dans Word et dans le PDF.
+        corps.push(rangee([cellule([para([run(objetLettre.objet, { gras: true, taille: opts.formatPage === 'A5' ? 26 : 30 })], { apres: 0 })], LARGEUR, { marges: { top: 40, bottom: 40, left: 220, right: 0 }, bordures: { left: trait(36, ACCENT) } })], [LARGEUR]));
+        corps.push(para([run('')], { apres: Math.round(ESP.objet * 0.5) }));
+      }
+      _dnlParagraphesCorps(docx, objetLettre, { POLICE: POLICE, TEXTE: TEXTE, TAILLE_CORPS: TAILLE_CORPS, ESP: ESP, initiale: ACCENT }).forEach(function (l) { corps.push(l); });
+    } else {
+      // L'objet en titre : coordonnées discrètes en haut, puis le poste visé en grand et une barrette de couleur.
+      var moitie = Math.floor(LARGEUR / 2);
+      var gauche7 = [ para([run(nomComplet, { gras: true, taille: 26, police: AFFICHE, couleur: nomAbsent ? GRIS_PLACEHOLDER : TEXTE })], { apres: 20 }) ];
+      var droite7 = [];
+      contacts.forEach(function (c, i) {
+        var cible = c.lib === 'Adresse' ? gauche7 : droite7;
+        cible.push(para([valeurs[i]], { alignement: c.lib === 'Adresse' ? AlignmentType.LEFT : AlignmentType.RIGHT }));
+      });
+      corps.push(rangee([cellule(gauche7, moitie), cellule(droite7, moitie)], [moitie, moitie]));
+      corps.push(para([run('')], { apres: 240 }));
+      lignesDestinataire(AlignmentType.RIGHT).forEach(function (l) { corps.push(l); });
+      var titre = objetLettre.objet || poste;
+      if (titre) {
+        var tailleTitre = titre.length > 90 ? 40 : titre.length > 55 ? 48 : 56;
+        corps.push(para([run(titre, { gras: true, taille: opts.formatPage === 'A5' ? tailleTitre - 12 : tailleTitre, police: AFFICHE, couleur: ACCENT })], { avant: 420, apres: 100 }));
+        corps.push(new Paragraph({ spacing: { before: 0, after: 300, line: 20 }, indent: { right: LARGEUR - 1350 }, border: { bottom: Object.assign({ space: 0 }, trait(48, ACCENT)) }, children: [ new TextRun({ text: '', size: 2 }) ] }));
+      }
+      corps.push(para([run(objetLettre.date || '', { police: AFFICHE, taille: 18, couleur: GRIS })], { apres: ESP.date }));
+      _dnlParagraphesCorps(docx, objetLettre, { POLICE: POLICE, TEXTE: TEXTE, TAILLE_CORPS: TAILLE_CORPS, ESP: ESP }).forEach(function (l) { corps.push(l); });
+    }
   } else {
     // g4 : grand titre (nom et poste) puis colonne « Informations personnelles » a gauche, lettre a droite.
     corps.push(para([run(nomComplet, { gras: true, taille: 68, couleur: nomAbsent ? GRIS_PLACEHOLDER : ACCENT })], { apres: 40 }));

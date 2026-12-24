@@ -113,22 +113,17 @@ function _mcPanRedessiner() { if (_mcPan.rerender && _mcPan.brouillon && documen
 function _mcPanSuggestions(b) {
   if (b.poste.trim().length < 3 || typeof rechercherMetiersPourAjout !== 'function') { return []; }
   var vus = {}, r = [], max = MC_PAN_NB_PROPOSES + 2;
-  // 1) la recherche de la barre de l'accueil, 2) pour compléter, les noms du répertoire qui commencent par ce qui est tapé, puis ceux dont chaque mot commence ainsi (comme la maquette).
+  // 1) la recherche de la barre de l'accueil, 2) pour compléter, le répertoire du ROME par la même recherche que « Votre objectif » (formes au féminin comprises).
   (rechercherMetiersPourAjout(b.poste, false) || []).forEach(function (m) {
     var cle = mcNormaliser(m && m.nom);
     if (m && m.rome && m.nom && !vus[cle]) { vus[cle] = true; r.push({ code: m.rome, nom: m.nom }); }
   });
-  if (r.length < max && typeof REPERTOIRE_ROME !== 'undefined' && REPERTOIRE_ROME && REPERTOIRE_ROME.metiers && typeof mcNormaliser === 'function') {
-    var q = mcNormaliser(b.poste), mots = q.split(' ').filter(Boolean), debut = [], contient = [];
-    REPERTOIRE_ROME.metiers.forEach(function (l) {
-      var n = mcNormaliser(l[0]);
-      if (vus[n]) { return; }
-      if (n.indexOf(q) === 0) { vus[n] = true; debut.push({ code: l[1], nom: l[0] }); return; }
-      var mn = n.split(' ');
-      if (mots.every(function (w) { return mn.some(function (x) { return x.indexOf(w) === 0; }); })) { vus[n] = true; contient.push({ code: l[1], nom: l[0] }); }
+  if (r.length < max && typeof rechercherDansRepertoireElargi === 'function') {
+    var noms = r.map(function (x) { return x.nom; });
+    (rechercherDansRepertoireElargi(b.poste, noms, max - r.length) || []).forEach(function (m) {
+      var cle = mcNormaliser(m.nom);
+      if (m.rome && !vus[cle]) { vus[cle] = true; r.push({ code: m.rome, nom: m.nom }); }
     });
-    var tri = function (x, y) { return x.nom.length - y.nom.length; };
-    r = r.concat(debut.sort(tri), contient.sort(tri));
   }
   return r.slice(0, max);
 }

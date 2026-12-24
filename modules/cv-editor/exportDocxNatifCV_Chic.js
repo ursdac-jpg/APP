@@ -78,7 +78,7 @@ function _dnConstruireChic(docx, objetCV, opts) {
     if (identite.telephone) { sidebar.push(texte(identite.telephone)); }
     if (identite.email) { sidebar.push(texte(identite.email)); }
     if (identite.adresse) { sidebar.push(texte(identite.adresse + (identite.ville ? ' ' + identite.ville : ''), { after: 100 })); }
-    if (permis.possede) { sidebar.push(texte('Permis ' + (permis.categories || []).join('/'), { after: 100 })); }
+    if (permis.possede) { sidebar.push(texte(libellePermis(permis.categories, '/'), { after: 100 })); }
   }
   var savoirFaire = (objetCV.competences && objetCV.competences.savoirFaire) || [];
   var savoirEtre = (objetCV.competences && objetCV.competences.savoirEtre) || [];

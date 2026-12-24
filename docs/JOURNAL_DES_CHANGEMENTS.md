@@ -14,7 +14,12 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-24 | Reprendre mon CV | la ville, le courriel d'une photo et les titres d'un CV Word sont mieux lus ; une compétence seule prend toute la largeur | à condenser
+2026-12-24 | CV | l'adresse électronique n'est plus coupée en deux, et un modèle ne garde plus les missions retirées pour le modèle précédent | à condenser
+2026-12-24 | CV | sans catégorie cochée, le CV écrit « Permis de conduire » (plus jamais « Permis B » ni « Permis oui ») | à condenser
+2026-12-24 | Fiche d’entretien | Trois schémas sous la fiche (une question, une carte ; me présenter en cinq temps ; le jour J), aussi en PDF | fait le 2026-12-24
 2026-12-24 | Droits et règles | Commerces abîmés pendant les manifestations : aide de 1 000 à 10 000 euros à demander avant le 31 décembre | interne
+2026-12-24 | Créer un CV, ajouter une expérience | un métier écrit au féminin (caissière, vendeuse, serveuse) propose maintenant des métiers | à condenser
 2026-12-24 | CV | Cinq modèles de plus en A5, debout et couché (Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée), en PDF seulement | fait le 2026-12-24
 2026-12-24 | Introduction et Confidentialité | Deux phrases sur vos informations sont précisées, dont la reprise possible après « J’ai fini » tant que l’onglet reste ouvert. | à condenser
 2026-12-24 | Confidentialité | La fenêtre dit que l'application compte ce qui est utilisé, sans savoir qui vous êtes, et demande de ne pas écrire de nom dans la recherche. | à condenser
@@ -999,3 +1004,4 @@
 - 2026-12-23 : CV : cinq autres modèles « PDF seulement » (Magazine, Strates, Cadran, Ticket de caisse, Carte de menu).
 - 2026-12-23 : CV : quatre autres modèles « PDF seulement » (Billet de voyage, Plan technique, Classeur, Planning).
 - 2026-12-23 : CV : cinq modèles illustrés « PDF seulement » (L'arbre, Le sentier, Nuit étoilée, Carnet collé, Années 70).
+- 2026-12-24 : Lettre : trois présentations de plus (Le grand nom, La une, L’objet en titre), en PDF et en Word.

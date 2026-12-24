@@ -241,7 +241,7 @@ function _pdfMqCoordonnees(objetCV, composition, opts, ed) {
   var permis = objetCV.permis || {};
   var villeCodePostal = [_pdfFormaterVille(identite.ville), identite.codePostal].filter(Boolean).join(', ');
   var permisTexte = (permis.possede && !(composition && composition.permisMasque))
-    ? ('Permis ' + ((permis.categories || []).join(', ') || 'B') + (permis.vehicule ? ' (véhiculé)' : ''))
+    ? (libellePermis(permis.categories, ', ') + (permis.vehicule ? ' (véhiculé)' : ''))
     : '';
   var iconesCoord = !!opts.iconesCoordonnees;
   var gras = opts.coordGras || {};   // « Telephone en gras », « E-mail en gras » (carte « En-tete de CV », retour Denis 2026-10-01)
@@ -754,6 +754,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   // (column-count) sortaient le texte de sa place dans le Word (l'extracteur ne sait pas lire les fragments de colonnes).
   function pillsEnDeuxColonnes(liste, famille) {
     var vraies = liste.filter(function (x) { return retirees.indexOf(x) === -1; });
+    if (vraies.length < 2) { return '<div>' + pills(vraies, famille) + '</div>'; }   // une seule : elle prend toute la largeur
     var moitie = Math.ceil(vraies.length / 2);
     return '<div>' + pills(vraies.slice(0, moitie), famille) + '</div><div>' + pills(vraies.slice(moitie), famille) + '</div>';
   }
@@ -1581,7 +1582,8 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
       (coordonneesAPart ? '<div class="bande-coord" style="margin:0 ' + pad + '">' + coordBande().replace(/<div>/g, '<span>').replace(/<\/div>/g, '</span>') + '</div>' : '') +
       (bandeauCles ? '<div class="bande-cles" style="margin:6px ' + pad + ' 0">' + pills(competencesCles) + '</div>' : '');
   } else {
-    tete = '<div class="' + teteCls + '" style="padding:' + pad + ' ' + pad + ' 9px' + (colVague ? ';grid-template-columns:' + (colVagueDroite ? '1.15fr 1fr ' + r2(colVagueMm - marge - 3.5) + 'mm' : r2(colVagueMm - marge - 3.5) + 'mm 1fr 1.3fr') : '') + '">' +
+    // Sans phrase d'accroche, pas de troisième colonne vide : le nom et les coordonnées prennent la place (adresse électronique coupée en deux, 24/12/2026).
+    tete = '<div class="' + teteCls + '" style="padding:' + pad + ' ' + pad + ' 9px' + (colVague ? ';grid-template-columns:' + (colVagueDroite ? '1.15fr 1fr ' + r2(colVagueMm - marge - 3.5) + 'mm' : r2(colVagueMm - marge - 3.5) + 'mm 1fr 1.3fr') : ((!accroche && !photoMed && !enteteLibre) ? ';grid-template-columns:1.4fr 1fr' : '')) + '">' +
     (photoMed ? photo : '') + '<div>' + (photoMed ? '' : photo) + '<div class="nom">' + (nomVert ? '' : ed('nom', nomComplet)) + '</div>' + (coordonneesAPart ? '' : '<div class="coord">' + coordHtml + '</div>') + '</div>' +
     blocMetierAccroche + '</div>' + trait +
     (coordonneesAPart ? '<div class="bande-coord" style="margin:0 ' + pad + '">' + coordBande().replace(/<div>/g, '<span>').replace(/<\/div>/g, '</span>') + '</div>' : '') +
@@ -2131,6 +2133,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .cv ul { margin: 2px 0 0 0; padding-left: 16px; }' +
 '  .cv .liste-2col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; }  .cv .liste-2col > div { break-inside: avoid; }' +
 '  .cv .pills-2col, .cv .pills-auto { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }  .cv .pills-2col .pill, .cv .pills-auto .pill { display: block; margin: 0 0 4px 0; }' +
+'  .cv .pills-2col > div:only-child, .cv .pills-auto > div:only-child { grid-column: 1 / -1; }' +
 '  .cv .pills-1col .pill { display: block; width: max-content; max-width: 100%; margin: 0 0 4px 0; }  .cv .pills-1col .pill.texte::after { content: ""; }' +
 '  .cv .pills-puces .pill.texte::after { content: ""; }  .cv .pills-puces .pill.texte::before { content: var(--puce, "\\2022 "); }' +
 // TACHE (P10, retour Denis 2026-09-28) : "Competences en action" force 2 colonnes en Mixte (voir blocThemes) -- classe
@@ -2404,6 +2407,8 @@ cssPuces +
 '  .cv .coord div::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--cv); opacity: .8; }' +
 // Retour de Denis (2026-10-10) : un courriel long ne doit pas laisser le carré seul sur sa ligne ni dépasser de la colonne : il se coupe à la largeur, à côté du carré.
 '  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: normal; overflow-wrap: anywhere; }' +
+// En-tête en colonnes : la colonne des coordonnées s'élargit jusqu'à la longueur de l'adresse électronique ; « break-word » ne la coupe que si la page ne suffit pas (24/12/2026).
+'  .cv .tete .coord [data-ed="co:email"], .cv-rect .rc-haut .coord [data-ed="co:email"] { overflow-wrap: break-word; }' +
 '  .cv .metier { font-size: calc(19px * var(--kh, 1)); text-transform: uppercase; color: var(--cv); text-align: center; padding-top: 6px; line-height: 1.15; letter-spacing: .01em; }' +
 '  .cv .accroche { font-style: italic; font-size: calc(11px * var(--kh, 1)); line-height: 1.4; }' +
 // Barre verticale a gauche du texte de profil : facultative (retour Denis 2026-10-19), absente par defaut, a la couleur d'accent du CV (decision de Denis, 2026-10-19) ; les modeles qui la retirent d'eux-memes gardent leur regle plus bas.
@@ -2438,6 +2443,7 @@ cssPuces +
 '  .cv ul { margin: 2px 0 0 0; padding-left: 16px; }' +
 '  .cv .liste-2col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: start; }  .cv .liste-2col > div { break-inside: avoid; }' +
 '  .cv .pills-2col, .cv .pills-auto { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }  .cv .pills-2col .pill, .cv .pills-auto .pill { display: block; margin: 0 0 4px 0; }' +
+'  .cv .pills-2col > div:only-child, .cv .pills-auto > div:only-child { grid-column: 1 / -1; }' +
 '  .cv .pills-1col .pill { display: block; width: max-content; max-width: 100%; margin: 0 0 4px 0; }  .cv .pills-1col .pill.texte::after { content: ""; }' +
 '  .cv .pills-puces .pill.texte::after { content: ""; }  .cv .pills-puces .pill.texte::before { content: var(--puce, "\\2022 "); }' +
 // TACHE (P10, retour Denis 2026-09-28) : "Competences en action" force 2 colonnes en Mixte (voir blocThemes) -- classe

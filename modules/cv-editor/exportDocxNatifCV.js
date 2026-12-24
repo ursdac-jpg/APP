@@ -153,7 +153,7 @@ function _dnConstruireDeuxColonnes(docx, objetCV, opts) {
     if (identite.adresse) { contenuSidebar.push(texteSidebarLigne(identite.adresse + (identite.ville ? ' ' + identite.ville : ''), { after: 100 })); }
     if (permis.possede) {
       var texteVehicule = permis.vehicule ? ' - véhicule personnel' : '';
-      contenuSidebar.push(texteSidebarLigne('Permis ' + _dnTexteJoint(permis.categories) + texteVehicule, { after: 100 }));
+      contenuSidebar.push(texteSidebarLigne(libellePermis(permis.categories) + texteVehicule, { after: 100 }));
     }
   }
   var formations = _dnListe(objetCV.formations);
@@ -466,7 +466,7 @@ function _dnConstruireUneColonne(docx, objetCV, opts) {
       children: [ new TextRun({ text: objetCV.objectifProfessionnel, bold: true, italics: !!opts.objectifItalique, color: SECONDAIRE, size: 21, font: 'Calibri' }) ] }));
   }
   var ligneCoordonnees = [identite.telephone, identite.email, [identite.adresse, identite.ville].filter(Boolean).join(' ')].filter(Boolean);
-  if (permis.possede) { ligneCoordonnees.push('Permis ' + _dnTexteJoint(permis.categories) + (permis.vehicule ? ' - véhicule personnel' : '')); }
+  if (permis.possede) { ligneCoordonnees.push(libellePermis(permis.categories) + (permis.vehicule ? ' - véhicule personnel' : '')); }
   if (ligneCoordonnees.length) {
     enfants.push(new Paragraph({ alignment: opts.centrerEntete ? AlignmentType.CENTER : undefined,
       border: opts.soulignerTitres ? undefined : { bottom: { color: SECONDAIRE, space: 6, style: BorderStyle.SINGLE, size: 6 } },

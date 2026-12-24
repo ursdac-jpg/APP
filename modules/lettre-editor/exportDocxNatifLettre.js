@@ -36,14 +36,22 @@ var ESPACES_LETTRE = {
 };
 
 // Paragraphes du corps de la lettre (un paragraphe Word par paragraphe separe par une ligne vide) : source unique pour le Sobre et les gabarits.
-// ctx : { POLICE, TEXTE, TAILLE_CORPS, ESP }.
+// ctx : { POLICE, TEXTE, TAILLE_CORPS, ESP } ; ctx.initiale (couleur) : grande première lettre du premier vrai paragraphe (gabarit « La une »).
 function _dnlParagraphesCorps(docx, objetLettre, ctx) {
   var interligne = ctx.ESP.interligne ? { line: ctx.ESP.interligne } : {};
-  return (objetLettre.texte || '').split(/\n{2,}/).filter(function (p) { return p.trim(); }).map(function (p) {
-    return new docx.Paragraph({
-      spacing: Object.assign({ after: ctx.ESP.para }, interligne), alignment: docx.AlignmentType.JUSTIFIED,
-      children: [ new docx.TextRun({ text: p.trim(), size: ctx.TAILLE_CORPS, color: ctx.TEXTE, font: ctx.POLICE }) ]
-    });
+  var paragraphes = (objetLettre.texte || '').split(/\n{2,}/).filter(function (p) { return p.trim(); });
+  // La grande initiale va au premier paragraphe de texte, jamais à « Madame, Monsieur, ».
+  var iInitiale = -1;
+  if (ctx.initiale) { paragraphes.some(function (p, i) { if (p.trim().length > 60) { iInitiale = i; return true; } return false; }); }
+  return paragraphes.map(function (p, i) {
+    var texte = p.trim();
+    var runs = [];
+    if (i === iInitiale) {
+      runs.push(new docx.TextRun({ text: texte.charAt(0), bold: true, size: ctx.TAILLE_CORPS * 2 + 6, color: ctx.initiale, font: ctx.POLICE }));
+      texte = texte.slice(1);
+    }
+    runs.push(new docx.TextRun({ text: texte, size: ctx.TAILLE_CORPS, color: ctx.TEXTE, font: ctx.POLICE }));
+    return new docx.Paragraph({ spacing: Object.assign({ after: ctx.ESP.para }, interligne), alignment: docx.AlignmentType.JUSTIFIED, children: runs });
   });
 }
 

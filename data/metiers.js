@@ -2842,10 +2842,22 @@ function lireFichierCV(fichier) {
     return promesseMammoth.then(function () {
       return fichier.arrayBuffer();
     }).then(function (donnees) {
-      return window.mammoth.extractRawText({ arrayBuffer: donnees });
-    }).then(function (resultat) { return resultat.value; });
+      // Par le HTML, et non le texte brut : celui-ci ignore les retours à la ligne faits dans un paragraphe et colle les mots.
+      return window.mammoth.convertToHtml({ arrayBuffer: donnees }, { ignoreEmptyParagraphs: false, convertImage: window.mammoth.images.imgElement(function () { return Promise.resolve({ src: '' }); }) });
+    }).then(function (resultat) { return texteDepuisHtmlWord(resultat.value); });
   }
   return Promise.reject(new Error('Format non pris en charge. Utilisez un fichier PDF, DOCX ou TXT.'));
+}
+
+// Le texte d'un CV Word à partir du HTML de sa lecture : un paragraphe, puis une ligne vide ; un retour à la ligne (Maj+Entrée) reste un retour à la ligne.
+function texteDepuisHtmlWord(html) {
+  var entites = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&amp;': '&' };
+  return String(html || '')
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/(<li>(?:(?!<\/li>|<[uo]l>)[\s\S])*)<[uo]l>/g, '$1\n\n')   // une liste dans une liste commence à la ligne
+    .replace(/<\/(?:p|h[1-6]|li|pre)>/g, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&(?:lt|gt|quot|#39|amp);/g, function (e) { return entites[e]; });
 }
 
 function fermerFenetreCV() {
@@ -2995,7 +3007,10 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
   // repris ici, memes precautions que le reste de cette fonction (mieux
   // vaut ne rien detecter qu'une valeur fausse). Plage 01000-98999 exclut
   // les faux codes (00000, 99000+) sans exclure les DOM (971xx-988xx).
-  var regexCodePostalVille = /\b(?:0[1-9]|[1-9]\d)\d{3}[ \t]+[A-ZÀ-Ý][a-zà-ÿ'’]+(?:[ \t-][A-ZÀ-Ý][a-zà-ÿ'’]+)*\b/g;
+  // Jamais le mot d'à côté pris pour une ville : « Limoges, 87000 Permis de conduire » (24/12/2026).
+  var regexCodePostalVille = /\b(?:0[1-9]|[1-9]\d)\d{3}[ \t]+(?!(?:Permis|Tél|Téléphone|Portable|Mobile|Mail|Courriel|Email|Adresse|Véhicule|Titulaire|Date|Nationalité)(?![a-zà-ÿ]))[A-ZÀ-Ý][a-zà-ÿ'’]+(?:[ \t-][A-ZÀ-Ý][a-zà-ÿ'’]+)*\b/g;
+  // La forme « Ville, 87000 », fréquente sur les CV : repérée elle aussi, pour être surlignée et retirée comme l'autre.
+  var regexVilleCodePostal = /(?<![A-Za-zà-ÿ])(?:[A-ZÀ-Ý]{2,}(?:[ -][A-ZÀ-Ý]{2,})*|[A-ZÀ-Ý][a-zà-ÿ'’]+(?:[ -](?:[A-ZÀ-Ý][a-zà-ÿ'’]+|de|sur|sous|en|la|le|les|lès))*)[ \t]*,[ \t]*(?:0[1-9]|[1-9]\d)\d{3}(?!\d)(?![ \t]+(?!(?:Permis|Tél|Téléphone|Portable|Mobile|Mail|Courriel|Email|Adresse|Véhicule|Titulaire|Date|Nationalité)(?![a-zà-ÿ]))[A-ZÀ-Ý][a-zà-ÿ])/g;
   var regexReseau = /(?:https?:\/\/)?(?:[a-zA-Z0-9-]+\.)?(?:linkedin\.com\/(?:in|pub)\/[a-zA-Z0-9\-_%]+|github\.com\/[a-zA-Z0-9\-_]+)\/?/gi;
   var regexUrl = /(?:https?:\/\/[^\s,;()<>]+)|(?:\bwww\.[^\s,;()<>]+)/g;
   // TACHE (correctif, verifie en navigateur, 2026-08-22) : lookbehind
@@ -3025,7 +3040,7 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
     return emails.every(function (e) { return e.indexOf(s) === -1 && s.indexOf(e) === -1; });
   });
   emails = emails.concat(emailsSansArobase);
-  var codesPostauxVilles = dedupe(texte.match(regexCodePostalVille) || []);
+  var codesPostauxVilles = dedupe((texte.match(regexCodePostalVille) || []).concat(texte.match(regexVilleCodePostal) || []));
   var reseaux = dedupe(texte.match(regexReseau) || []);
   var texteSansReseaux = reseaux.reduce(function (t, r) { return t.split(r).join(' '); }, texte);
   var urls = dedupe(texteSansReseaux.match(regexUrl) || []);
@@ -3070,6 +3085,14 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
     ages.map(function (v) { return { valeur: v, icone: '🎂' }; }),
     noms.map(function (v) { return { valeur: v, icone: '🪪' }; })
   );
+}
+
+// Un lieu repéré s'écrit « 87000 Limoges » ou « Limoges, 87000 » : la seule lecture de ces deux formes.
+function communeDepuisDetection(valeur) {
+  var m = /^(\d{5})[ \t]+(.+)$/.exec(String(valeur || ''));
+  if (m) { return { codePostal: m[1], ville: m[2].trim() }; }
+  m = /^(.+?)[ \t]*,[ \t]*(\d{5})$/.exec(String(valeur || ''));
+  return m ? { codePostal: m[2], ville: m[1].trim() } : null;
 }
 
 function _motEntier(mot, drapeaux) {
@@ -3126,13 +3149,9 @@ function extraireIdentiteCapteeDepuisTexte(texte) {
   if (emails.length) { valeurs.email = _emailNormalise(emails[0].valeur); if (emails.length > 1) { plusieurs.email = true; } }
   var lieux = trouves.filter(function (x) { return x.icone === '\uD83D\uDCCD'; });
   if (lieux.length) {
-    var m = /^(\d{5})[ \t]+(.+)$/.exec(lieux[0].valeur);
-    if (m) { valeurs.codePostal = m[1]; valeurs.ville = m[2].trim(); }
+    var commune = communeDepuisDetection(lieux[0].valeur);
+    if (commune) { valeurs.codePostal = commune.codePostal; valeurs.ville = commune.ville; }
     if (lieux.length > 1) { plusieurs.ville = true; }
-  } else {
-    // forme « Ville, 24100 » (frequente sur les CV) : la detection partagee ne connait que « 24100 Ville »
-    var inverse = /(?<![A-Za-zà-ÿ])([A-ZÀ-Ý][A-Za-zà-ÿ'’-]+(?:[ \t-][A-ZÀ-Ý][A-Za-zà-ÿ'’-]+)*)[ \t]*,[ \t]*((?:0[1-9]|[1-9]\d)\d{3})(?!\d)/.exec(t);
-    if (inverse) { valeurs.ville = inverse[1].trim(); valeurs.codePostal = inverse[2]; }
   }
   var rues = trouves.filter(function (x) { return x.icone === '\uD83C\uDFE0'; });
   if (rues.length) { valeurs.adresse = rues[0].valeur; if (rues.length > 1) { plusieurs.adresse = true; } }
@@ -4290,7 +4309,7 @@ function extraireTexteParOCR(img, onProgression) {
         }
       }
     }).then(function (resultat) {
-      return (resultat && resultat.data && resultat.data.text) || '';
+      return recollerCourriels((resultat && resultat.data && resultat.data.text) || '');
     });
   }
   // TACHE (retour de test de Denis, 2026-09-29) : deuxieme lecture sur l'image
@@ -4308,6 +4327,14 @@ function extraireTexteParOCR(img, onProgression) {
       }).catch(function () { return texteStandard; });
     });
   });
+}
+
+// La lecture d'une image glisse parfois un espace après un point dans un courriel (« camille. martin@… ») : sans recollage,
+// l'application retenait « martin@… » et ne retrouvait plus le nom (24/12/2026).
+function recollerCourriels(texte) {
+  return String(texte || '')
+    .replace(/([a-z0-9_-]+)\.[ \t]+(?=[a-z0-9._-]+@)/g, '$1.')
+    .replace(/(@[a-z0-9-]+)\.[ \t]+(?=(?:fr|com|net|org)(?![a-z]))/g, '$1.');
 }
 
 // Copie de l'image en noir pur / blanc pur (seuil de luminosite), pour la
@@ -5562,8 +5589,8 @@ function _coLettreDetecterCoordonneesDepuisCV(texte) {
   if (!dossier.identite.codePostal && !dossier.identite.ville) {
     var cpVille = trouves.filter(function (t) { return t.icone === '📍'; })[0];
     if (cpVille) {
-      var m = /^(\d{5})\s+(.+)$/.exec(cpVille.valeur);
-      if (m) { dossier.identite.codePostal = m[1]; dossier.identite.ville = m[2]; }
+      var m = communeDepuisDetection(cpVille.valeur);
+      if (m) { dossier.identite.codePostal = m.codePostal; dossier.identite.ville = m.ville; }
     }
   }
 }
@@ -12774,6 +12801,9 @@ function pageIntroAideDecision() {
    echapperAttribut(), qui vit dans js/app.js et depend du DOM. */
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
+    communeDepuisDetection: communeDepuisDetection,
+    texteDepuisHtmlWord: texteDepuisHtmlWord,
+    recollerCourriels: recollerCourriels,
     baseMetiers: baseMetiers,
     facteurInformation: facteurInformation,
     competencesProches: competencesProches,

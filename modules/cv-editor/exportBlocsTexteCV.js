@@ -28,7 +28,7 @@ function genererBlocsTexteCV(objetCV) {
   if (objetCV.objectifProfessionnel) { ligne(objetCV.objectifProfessionnel); }
 
   var coordonnees = [identite.telephone, identite.email, [identite.adresse, identite.ville].filter(Boolean).join(' ')].filter(Boolean);
-  if (permis.possede) { coordonnees.push('Permis ' + _dnTexteJoint(permis.categories) + (permis.vehicule ? ' - véhicule personnel' : '')); }
+  if (permis.possede) { coordonnees.push(libellePermis(permis.categories) + (permis.vehicule ? ' - véhicule personnel' : '')); }
   if (coordonnees.length) { ligne(coordonnees.join(' · ')); }
 
   var texteProfil = _dnTexteProfil(objetCV);

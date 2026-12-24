@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { formaterTelephone, formaterNom, formaterPrenom, inverserNomPrenom } = require('../modules/cv-core/identiteFormat.js');
+const { formaterTelephone, formaterNom, formaterPrenom, inverserNomPrenom, libellePermis } = require('../modules/cv-core/identiteFormat.js');
 
 // Retour Denis 2026-10-01 : un point toutes les deux chiffres, partout ; le nom en majuscules, le prénom avec une majuscule ; une flèche pour les inverser.
 
@@ -80,4 +80,11 @@ test('permis : sans permis, permis en cours, texte sans permis', () => {
   assert.equal(detecterPermisDansTexte('Sans permis').possede, false);
   assert.equal(detecterPermisDansTexte('Permis B en cours de préparation'), null);
   assert.equal(detecterPermisDansTexte('Aucune mention ici. Un contrôle qualité ayant permis de gagner du temps.'), null);
+});
+
+test('permis : sans catégorie cochée, jamais « B » supposé', () => {
+  assert.equal(libellePermis([]), 'Permis de conduire');
+  assert.equal(libellePermis(undefined), 'Permis de conduire');
+  assert.equal(libellePermis(['B']), 'Permis B');
+  assert.equal(libellePermis(['A', 'B'], '/'), 'Permis A/B');
 });

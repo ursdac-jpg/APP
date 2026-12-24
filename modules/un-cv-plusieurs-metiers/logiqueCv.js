@@ -55,7 +55,7 @@ function ucpmConstruireProfilValide(d) {
   if (fl.length) { l.push('Formations : ' + fl.join(' ; ') + '.'); }
   var autres = [];
   if (Array.isArray(d.engagements) && d.engagements.length) { autres.push('Engagement : ' + d.engagements.map(function (e) { return String((e && e.texte) || e || '').trim(); }).filter(Boolean).join(' ; ')); }
-  if (d.permis && d.permis.possede === true) { autres.push('Permis ' + ((d.permis.categories || []).join(', ') || 'B')); }
+  if (d.permis && d.permis.possede === true) { var lp = typeof libellePermis === 'function' ? libellePermis : require('../cv-core/identiteFormat.js').libellePermis; autres.push(lp(d.permis.categories)); }
   if (Array.isArray(d.langues) && d.langues.length) { autres.push('Langues : ' + d.langues.map(function (x) { return x.langue + (x.niveau ? ' (' + x.niveau + ')' : ''); }).join(', ')); }
   if (Array.isArray(d.loisirs) && d.loisirs.length) { autres.push('Loisirs : ' + d.loisirs.join(', ')); }
   if (autres.length) { l.push(autres.join('. ') + '.'); }

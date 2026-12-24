@@ -771,7 +771,7 @@ Object.assign(_PDF_COMPLET_IDEES, {
       var item = S + '.cpm-r-exp > .item';
       // « flow-root » : sans lui, la marge du haut du billet sortait de la page et ajoutait une page blanche au PDF.
       return '.cv.cpm-embarquement { display: flow-root; }' +
-        S + '.cpm-tete { display: grid; grid-template-columns: minmax(0, 1fr) 210px; margin: 28px 30px 0; padding: 0; border: 2px solid var(--cv); border-radius: 20px; overflow: hidden; background: none; }' +
+        S + '.cpm-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, min-content); margin: 28px 30px 0; padding: 0; border: 2px solid var(--cv); border-radius: 20px; overflow: hidden; background: none; }' +
         S + '.cpm-princ { padding-bottom: 11px; min-width: 0; }' +
         S + '.cpm-bandeau { display: flex; justify-content: space-between; gap: 10px; background: var(--cv); color: #fff; padding: 7px 22px; font-size: 13px; font-weight: 700; text-transform: uppercase; }' +
         S + '.cpm-qui { display: flex; align-items: center; gap: 14px; margin: 10px 22px 0; }' +
@@ -781,7 +781,7 @@ Object.assign(_PDF_COMPLET_IDEES, {
         S + '.cpm-tete .metier { margin: 0 22px; color: var(--cv); font-size: calc(24px * var(--kh, 1)); font-weight: 700; line-height: 1.15; }' +
         S + '.cpm-def { margin: 0 22px; }' +
         S + '.cpm-talon { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px; border-left: 3px dashed var(--cv); background: ' + _pdfIdeeTeinte(9) + '; }' +
-        S + '.cpm-talon .cpm-lbl { margin: 0; } ' + S + '.cpm-talon .coord { margin: 0; line-height: 1.6; word-break: break-word; font-weight: 700; } ' + S + '.cpm-talon .coord div::before { display: none; } ' + S + '.cpm-talon .coord div { margin-bottom: 7px; }' +
+        S + '.cpm-talon .cpm-lbl { margin: 0; } ' + S + '.cpm-talon .coord { margin: 0; line-height: 1.6; word-break: break-word; font-weight: 700; } ' + S + '.cpm-talon .coord div::before { display: none; } ' + S + '.cpm-talon .coord [data-ed="co:email"] { overflow-wrap: break-word; } ' + S + '.cpm-talon .coord div { margin-bottom: 7px; }' +
         S + '.cpm-code { display: block; margin-top: auto; height: 46px; background: repeating-linear-gradient(90deg, #111 0 3px, transparent 3px 5px, #111 5px 6px, transparent 6px 10px); }' +
         _pdfIdeeCssGrille(S, 3, '16px', '30px') +
         S + 'h2 { border: 0; margin: 11px 0 7px; font-size: 14px; text-transform: uppercase; color: var(--cv); }' +

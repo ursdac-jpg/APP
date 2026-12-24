@@ -124,3 +124,11 @@ test('numéros d’identification : repérés et proposés au retrait', () => {
   const d = detecterCoordonneesSensibles('Attestation. N° de sécurité sociale : 2 85 05 24 123 456 78. Embauche du 01/02/2021 au 30/06/2025.');
   assert.deepEqual(d.filter((x) => x.icone === '🔢').map((x) => x.valeur), ['2 85 05 24 123 456 78']);
 });
+
+test('adresse : « Ville, 87000 » repérée, et le mot d’à côté jamais pris pour une ville', () => {
+  const t = detecterCoordonneesSensibles('Camille MARTIN 06.12.34.56.78 Limoges, 87000 Permis de conduire');
+  assert.deepEqual(valeurs(t, '📍'), ['Limoges, 87000']);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('87000 Permis B'), '📍'), []);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('Saint-Junien, 87200'), '📍'), ['Saint-Junien, 87200']);
+  assert.deepEqual(valeurs(detecterCoordonneesSensibles('87000 Limoges'), '📍'), ['87000 Limoges']);
+});

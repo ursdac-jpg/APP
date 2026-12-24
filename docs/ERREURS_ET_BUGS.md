@@ -1,5 +1,32 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 2026-12-24 : « Reprendre mon CV », trois lectures fausses (corrigées)
+
+- « Limoges, 87000 Permis de conduire » : la ville retenue était « Permis », et « Limoges » partait chez l'assistant. Les deux formes « 87000 Limoges » et « Limoges, 87000 » sont repérées, lues par `communeDepuisDetection` seule.
+- CV Word : un retour à la ligne dans un paragraphe collait les mots (« COMPÉTENCESCOMPORTEMENTALES ») ; la lecture passe par le HTML (`texteDepuisHtmlWord`).
+- CV en photo : « camille. martin@… » donnait le courriel « martin@… » et perdait le nom ; la lecture d'image recolle les courriels (`recollerCourriels`).
+
+## 2026-12-24 : missions absentes après un changement de modèle, adresse électronique coupée (corrigés)
+
+- Symptôme 1 : après un modèle très encombré (« Magazine »), le modèle suivant ne montrait qu'une mission alors que la page était à moitié vide.
+- Cause : la réduction automatique du dessin précédent n'était remise à zéro qu'après avoir dessiné (`_pdfRafraichir`).
+- Règle : toute réduction automatique s'efface AVANT de dessiner.
+- Symptôme 2 : « prenom.nom@exemple. / fr » sur deux lignes, 3 ouvertures sur 14 avec un CV fait à la main.
+- Cause : sans phrase d'accroche, l'en-tête gardait une troisième colonne vide ; « overflow-wrap: anywhere » laissait la colonne écraser l'adresse.
+- Règle : dans une grille, l'adresse électronique est en « break-word » ; vérifier les modèles AVEC et SANS accroche.
+
+## 2026-12-24 : « Permis B » écrit sur un CV sans que la personne l'ait dit (corrigé)
+
+- Symptôme : permis coché sans catégorie, le PDF, le Mini CV et « Un CV, plusieurs métiers » écrivaient « Permis B » ; le texte copié écrivait « Permis oui », le Word « Permis » suivi de rien.
+- Cause : dix-huit écritures séparées, chacune avec sa valeur de repli.
+- Règle : une seule écriture (`libellePermis`, `modules/cv-core/identiteFormat.js`) ; une information absente n'est jamais supposée.
+
+## 2026-12-24 : « caissière » ou « vendeuse » ne proposaient aucun métier (corrigé)
+
+- Symptôme : à l'ajout d'une expérience, un intitulé au féminin affichait « Aucun métier ne ressemble à ce que vous avez écrit ».
+- Cause : la fenêtre fouillait le répertoire du ROME avec sa propre comparaison (début de mot), sans les formes au féminin que la page « Votre objectif » connaît déjà.
+- Règle : une seule recherche de métier (`rechercherDansRepertoireElargi`) ; jamais une comparaison réécrite dans une fenêtre.
+
 ## Confidentialité : une promesse contredite par le comptage des usages (24/12/2026, corrigé)
 
 - **Symptôme** : la fenêtre disait « Rien d'autre n'est jamais envoyé automatiquement » alors que l'application compte les usages (dont les mots tapés dans la recherche).

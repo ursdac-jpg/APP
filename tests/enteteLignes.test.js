@@ -16,7 +16,7 @@ ctx.document = {
 };
 vm.createContext(ctx);
 [
-  'data/metiers.js', 'modules/cv-core/dates.js', 'modules/cv-core/certifications.js', 'modules/cv-core/extraireDonneesCV.js', 'modules/cv-core/normaliserDonneesCV.js',
+  'data/metiers.js', 'modules/cv-core/identiteFormat.js', 'modules/cv-core/dates.js', 'modules/cv-core/certifications.js', 'modules/cv-core/extraireDonneesCV.js', 'modules/cv-core/normaliserDonneesCV.js',
   'modules/cv-editor/formatA5CV.js',
   'modules/cv-composeur/composeurProfil.js', 'modules/cv-composeur/composeurComposants.js', 'modules/cv-composeur/composeurRegles.js',
   'modules/cv-composeur/composeurDedoublonnage.js', 'modules/cv-composeur/composeurComposition.js', 'modules/cv-composeur/composeurStrategies.js',

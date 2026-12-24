@@ -117,7 +117,7 @@ function _dnConstruireImpact(docx, objetCV, opts) {
     if (identite.telephone) { sidebar.push(texteSidebar(identite.telephone)); }
     if (identite.email) { sidebar.push(texteSidebar(identite.email)); }
     if (identite.adresse) { sidebar.push(texteSidebar(identite.adresse + (identite.ville ? ' ' + identite.ville : ''), { after: 100 })); }
-    if (permis.possede) { sidebar.push(texteSidebar('Permis ' + _dnTexteJoint(permis.categories) + (permis.vehicule ? ' - véhicule personnel' : ''), { after: 100 })); }
+    if (permis.possede) { sidebar.push(texteSidebar(libellePermis(permis.categories) + (permis.vehicule ? ' - véhicule personnel' : ''), { after: 100 })); }
   }
   var formations = _dnListe(objetCV.formations);
   if (formations.length) {
@@ -236,7 +236,7 @@ function _dnConstruireDispo(docx, objetCV, opts) {
   // en premier pour du saisonnier/hotellerie -- disponibilite, permis/
   // vehicule, langues -- uniquement ce qui est reellement renseigne. ----
   var badgesDispo = [];
-  if (permis.possede) { badgesDispo.push('Permis ' + _dnTexteJoint(permis.categories) + (permis.vehicule ? ' + véhicule' : '')); }
+  if (permis.possede) { badgesDispo.push(libellePermis(permis.categories) + (permis.vehicule ? ' + véhicule' : '')); }
   var langues = _dnListe(objetCV.langues);
   if (langues.length) { badgesDispo.push(langues.map(function (l) { return l.langue; }).join(', ')); }
   if (identite.telephone) { badgesDispo.push(identite.telephone); }
@@ -358,7 +358,7 @@ function _dnConstruireCreatif(docx, objetCV, opts) {
     if (identite.telephone) { sidebar.push(texteSidebar(identite.telephone)); }
     if (identite.email) { sidebar.push(texteSidebar(identite.email)); }
     if (identite.adresse) { sidebar.push(texteSidebar(identite.adresse + (identite.ville ? ' ' + identite.ville : ''), { after: 100 })); }
-    if (permis.possede) { sidebar.push(texteSidebar('Permis ' + _dnTexteJoint(permis.categories), { after: 100 })); }
+    if (permis.possede) { sidebar.push(texteSidebar(libellePermis(permis.categories), { after: 100 })); }
   }
   var savoirFaire = _dnListe(objetCV.competences && objetCV.competences.savoirFaire);
   if (savoirFaire.length) { sidebar.push(titreSidebar('Compétences')); sidebar.push(_dnTexteGrasColore(docx, savoirFaire, PRIMAIRE)); }

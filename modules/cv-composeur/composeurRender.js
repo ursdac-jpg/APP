@@ -161,7 +161,7 @@ function _projetxxlConstruireEnTete(docx, objetCV, theme, PRIMAIRE, TEXTE, taill
     // vivre dans l'en-tete, pas dans contenuRetenu).
     if (permis.possede && !theme.bandeauDisponibilite && !theme.permisMasque) {
       var suffixeVehicule = permis.vehicule ? ' + véhicule' : '';
-      bloc.push(ligneContact('Permis ' + (permis.categories || []).join('/') + suffixeVehicule, '🚗', couleurContact));
+      bloc.push(ligneContact(libellePermis(permis.categories, '/') + suffixeVehicule, '🚗', couleurContact));
     }
     if (!bloc.length) { bloc.push(new Paragraph({ children: [] })); } // filet de securite, jamais une cellule Word sans aucun enfant
     return bloc;
@@ -918,7 +918,7 @@ function composeurConstruireDocument(docx, objetCV, composition, theme) {
       });
       if (permisA5.possede && !theme.permisMasque) {
         bloc.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 },
-          children: [ new TextRun({ text: 'Permis ' + (permisA5.categories || []).join('/') + (permisA5.vehicule ? ' + véhicule' : ''), size: TAILLE_CORPS_A5, color: SECONDAIRE, font: theme.police.corps }) ] }));
+          children: [ new TextRun({ text: libellePermis(permisA5.categories, '/') + (permisA5.vehicule ? ' + véhicule' : ''), size: TAILLE_CORPS_A5, color: SECONDAIRE, font: theme.police.corps }) ] }));
       }
       if (!bloc.length) { bloc.push(new Paragraph({ children: [] })); }
       return bloc;
@@ -951,7 +951,7 @@ function composeurConstruireDocument(docx, objetCV, composition, theme) {
       });
       if (permisA5.possede && !theme.permisMasque) {
         bloc.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 },
-          children: [ new TextRun({ text: 'Permis ' + (permisA5.categories || []).join('/') + (permisA5.vehicule ? ' + véhicule' : ''), size: TAILLE_CORPS_A5, color: SECONDAIRE, font: theme.police.corps }) ] }));
+          children: [ new TextRun({ text: libellePermis(permisA5.categories, '/') + (permisA5.vehicule ? ' + véhicule' : ''), size: TAILLE_CORPS_A5, color: SECONDAIRE, font: theme.police.corps }) ] }));
       }
       if (!bloc.length) { bloc.push(new Paragraph({ children: [] })); }
       return bloc;
@@ -1953,7 +1953,7 @@ function composeurConstruireDocument(docx, objetCV, composition, theme) {
     // Lot moteur sous-lot 4 : le bandeau de disponibilite reprend permis +
     // langues -- il faut respecter le masquage decide dans "Ce qui s'affiche".
     if (permisBandeau.possede && !(theme.rubriquesMasquees && theme.rubriquesMasquees.permis)) {
-      badgesDisponibilite.push('Permis ' + (permisBandeau.categories || []).join('/') + (permisBandeau.vehicule ? ' + véhicule' : ''));
+      badgesDisponibilite.push(libellePermis(permisBandeau.categories, '/') + (permisBandeau.vehicule ? ' + véhicule' : ''));
     }
     var villeCPBandeau = [_formaterVille(identiteBandeau.ville), identiteBandeau.codePostal ? '(' + identiteBandeau.codePostal + ')' : ''].filter(Boolean).join(' ');
     if (villeCPBandeau) { badgesDisponibilite.push(villeCPBandeau); }

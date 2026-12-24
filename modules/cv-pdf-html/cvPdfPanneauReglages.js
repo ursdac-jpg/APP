@@ -2493,6 +2493,8 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  _cvPdfRubriquePleineLargeurAuto = null;' +
 '  _cvPdfCompProDroiteAuto = false;' +
 '  _cvPdfPersoGaucheAuto = false;' +
+// Les reductions automatiques du dessin precedent sont effacees AVANT de dessiner : sinon le modele suivant gardait une seule mission alors qu'il y avait de la place (24/12/2026).
+'  _cvPdfMissionsAuto = {}; _cvPdfCompCoupe = 0; _cvPdfReservesAuto = [];' +
 '  var opts = _pdfLireOptions();' +
 '  var resultat = _pdfConstruireResultatCourant(format, opts);' +
 '  resultat = _pdfRaccourcirAutomatiquement(format, resultat);' +

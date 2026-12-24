@@ -12565,7 +12565,7 @@ function revelationProfilEnBref() {
   var p = dossier.permis || {};
   if (p.possede === false) { ajouter('Permis', 'Pas de permis'); }
   else if (p.possede === true) {
-    var cats = (p.categories && p.categories.length) ? p.categories.join(', ') : 'oui';
+    var cats = (p.categories && p.categories.length) ? p.categories.join(', ') : 'Oui';
     ajouter('Permis', cats + (p.vehicule === true ? ', avec véhicule' : (p.vehicule === false ? ', sans véhicule' : '')));
   }
 
@@ -18941,7 +18941,10 @@ function _miniatureGabaritLettre(id, couleur) {
     g1: '<rect x="6" y="6" width="22" height="4" fill="' + c + '"/><rect x="30" y="5" width="1" height="12" fill="' + c + '"/><rect x="34" y="7" width="20" height="2" fill="#555"/><rect x="6" y="19" width="48" height="1" fill="' + c + '"/><rect x="6" y="23" width="12" height="2" fill="' + c + '"/>' + lignes(6, 34, 48, 8),
     g2: '<rect x="0.5" y="0.5" width="19" height="80" fill="' + c + '"/><rect x="3" y="6" width="13" height="3" fill="#fff"/><rect x="3" y="14" width="13" height="2" fill="#ffffff99"/>' + lignes(25, 10, 30, 12),
     g3: '<rect x="0.5" y="0.5" width="59" height="19" fill="' + c + '"/><rect x="6" y="6" width="22" height="3" fill="#fff"/><rect x="6" y="12" width="30" height="1.5" fill="#ffffffaa"/>' + lignes(6, 28, 48, 10),
-    g4: '<rect x="6" y="6" width="28" height="4" fill="' + c + '"/><rect x="6" y="12" width="16" height="2" fill="' + c + '"/><rect x="6" y="19" width="14" height="1" fill="' + c + '"/>' + lignes(6, 22, 12, 5) + lignes(24, 24, 30, 10)
+    g4: '<rect x="6" y="6" width="28" height="4" fill="' + c + '"/><rect x="6" y="12" width="16" height="2" fill="' + c + '"/><rect x="6" y="19" width="14" height="1" fill="' + c + '"/>' + lignes(6, 22, 12, 5) + lignes(24, 24, 30, 10),
+    g5: '<rect x="6" y="6" width="34" height="7" fill="#111827"/><rect x="6" y="15" width="40" height="7" fill="' + c + '"/><rect x="6" y="26" width="48" height="1" fill="#111827"/><rect x="36" y="31" width="18" height="2" fill="#555"/>' + lignes(6, 40, 48, 7),
+    g6: '<rect x="12" y="5" width="36" height="5" fill="#111827"/><rect x="6" y="13" width="48" height="2" fill="#111827"/><rect x="6" y="19" width="48" height="0.8" fill="#111827"/><rect x="6" y="24" width="48" height="1" fill="' + c + '"/><rect x="36" y="29" width="18" height="2" fill="#555"/><rect x="6" y="36" width="2" height="8" fill="' + c + '"/><rect x="11" y="38" width="36" height="4" fill="#111827"/><rect x="6" y="49" width="6" height="7" fill="' + c + '"/>' + lignes(14, 50, 40, 2) + lignes(6, 60, 48, 3),
+    g7: '<rect x="6" y="6" width="18" height="3" fill="#111827"/><rect x="38" y="6" width="16" height="2" fill="#9ca3af"/><rect x="36" y="15" width="18" height="2" fill="#555"/><rect x="6" y="23" width="46" height="6" fill="' + c + '"/><rect x="6" y="31" width="30" height="6" fill="' + c + '"/><rect x="6" y="41" width="10" height="3" fill="' + c + '"/>' + lignes(6, 49, 48, 5)
   }[id] || '';
   return '<svg viewBox="0 0 60 81" width="54" height="73" aria-hidden="true">' + fond + corps + '</svg>';
 }
@@ -19389,9 +19392,9 @@ function construireContenuExportDocument(type) {
     // Lettre : l'apercu s'ouvre en cliquant dessus (page « La mise en page »), seuls le Word et le texte se recuperent ici (decision 68).
     lettre: [{ id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }],
     // Fiche d'entretien (25/10/2026, retour Denis) : a l'etape « Exporter », en Word ou en PDF (ou en texte) ; plus d'« Aperçu » ici (il est dans la mise en page).
-    entretien: [{ id: 'pdf-entretien', label: 'Enregistrer en PDF' }, { id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }]
+    entretien: [{ id: 'pdf-entretien', label: 'Enregistrer en PDF' }, { id: 'pdf-schemas', label: 'Les schémas en PDF' }, { id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }]
   };
-  var iconesFormatsExport = { docx: '&#128190;', 'texte-blocs': '&#128203;', autre: '&#128193;', apercu: '&#128269;', 'pdf-entretien': '&#128196;' };
+  var iconesFormatsExport = { docx: '&#128190;', 'texte-blocs': '&#128203;', autre: '&#128193;', apercu: '&#128269;', 'pdf-entretien': '&#128196;', 'pdf-schemas': '&#128506;&#65039;' };
   var styleExport = '<style>' +
     '.export-jetons{display:flex;flex-wrap:wrap;gap:.4rem;}' +
     '.export-jetons > .pastille-selection{font-size:.9rem;font-weight:600;cursor:pointer;padding:.45rem .95rem;' +
@@ -28087,6 +28090,8 @@ function pageResultats() {
           // TACHE (retour utilisateur 2026-09-16) : masques tant que le 2e
           // passage IA (juste au-dessus) n'est pas valide -- jamais visibles
           // avant, pour ne pas laisser croire que le CV est deja pret.
+          // Fiche d'entretien vue d'un coup d'œil (consigne 1045, modules/entretien-editor/schemasEntretien.js).
+          ((docActif === 'entretien' && !essaiModeles && typeof seHtmlBloc === 'function') ? seHtmlBloc(dossier) : '') +
           ((!secondPasseIARequise || secondPasseIAValidee)
             // Lettre (demande de Denis, 24/10/2026) : la mise en page n'apparait qu'une fois l'identite verifiee et enregistree dans le rectangle ci-dessus.
             ? (essaiModeles || (typeof mgMasquerExporterVerrouille === 'function' && mgMasquerExporterVerrouille(docActif)) ? rectMiseEnPage : (docActif === 'lettre' && bandeauCoordonneesManquantes) ? '' : (docActif === 'cv' || docActif === 'lettre' || docActif === 'entretien') ? ((!exportVerrouille && _rectDocOuvert === 'exporter') ? rectExporter : rectMiseEnPage) : rectMiseEnPage + rectExporter)
@@ -35115,6 +35120,7 @@ function brancherEvenementsResultats() {
   });
   // Point 15, etape 7 (01/11/2026) : « Modifier le texte » de la fiche d'entretien et de la lettre n'ouvre plus de fenetre : la zone de modification s'ouvre a sa place, sous le bouton
   // (Enregistrer / Annuler), le reste de la page reste sous les yeux. Memes champs, memes enregistrements qu'avant.
+  if (typeof seBrancher === 'function') { seBrancher(dossier); }
   var btnModifierEntretien = document.getElementById('btnModifierEntretien');
   if (btnModifierEntretien) {
     btnModifierEntretien.addEventListener('click', function () {
@@ -35214,6 +35220,23 @@ function brancherEvenementsResultats() {
           trackEvenement('erreur_generation_document', { type: 'pdf', document: 'entretien' });
           var msgPdfEntretien = document.getElementById('messageTelechargerWord');
           if (msgPdfEntretien) { msgPdfEntretien.style.display = 'block'; msgPdfEntretien.textContent = 'Le PDF n’a pas pu être préparé (' + (erreur && erreur.message ? erreur.message : 'erreur') + '). Vous pouvez télécharger le Word ou copier le texte.'; }
+        });
+        return;
+      }
+      if (format === 'pdf-schemas') {
+        var boutonSchemas = this;
+        var texteAvantSchemas = boutonSchemas.innerHTML;
+        boutonSchemas.disabled = true;
+        boutonSchemas.textContent = 'Préparation du PDF…';
+        imprimerLettrePdf(function () { return Promise.resolve(seHtmlImpression(dossier)); }, 'schémas d’entretien').then(function () {
+          boutonSchemas.disabled = false; boutonSchemas.innerHTML = texteAvantSchemas;
+          marquerDocumentEnregistre('entretien');
+          trackEvenement('entretien_telecharge', { format: 'pdf-schemas' });
+        }).catch(function () {
+          boutonSchemas.disabled = false; boutonSchemas.innerHTML = texteAvantSchemas;
+          trackEvenement('erreur_generation_document', { type: 'pdf', document: 'entretien' });
+          var msgSchemas = document.getElementById('messageTelechargerWord');
+          if (msgSchemas) { msgSchemas.style.display = 'block'; msgSchemas.textContent = 'Le PDF des schémas n’a pas pu être préparé. Vous pouvez réessayer ou télécharger la fiche en Word.'; }
         });
         return;
       }
@@ -35793,7 +35816,7 @@ function texteProfil(type, sectionsSeulement) {
   var langues = dossier.langues.map(function (l) { return l.langue + ' (' + l.niveau + ')'; }).join(', ');
   var permis = '';
   if (dossier.permis.possede === true) {
-    permis = 'Permis ' + (dossier.permis.categories.length ? dossier.permis.categories.join(', ') : 'oui');
+    permis = libellePermis(dossier.permis.categories);
     if (dossier.permis.vehicule === true) { permis += ', véhicule personnel'; }
     else if (dossier.permis.vehicule === false) { permis += ', sans véhicule'; }
   } else if (dossier.permis.possede === false) {
@@ -39916,7 +39939,7 @@ function genererCSVCanva(inclureIdentite) {
     var certificationsTxt = donnees.certifications.join(', ');
     var languesTxt = donnees.langues.map(function (l) { return l.langue + ' (' + l.niveau + ')'; }).join(', ');
     var permisTxt = donnees.permis.possede
-      ? ('Permis ' + donnees.permis.categories.join(', ') + (donnees.permis.vehicule ? ' - vehicule personnel' : ''))
+      ? (libellePermis(donnees.permis.categories) + (donnees.permis.vehicule ? ' - véhicule personnel' : ''))
       : '';
     var contratTxt = donnees.contrat.join(', ');
     var tempsTravailTxt = donnees.tempsTravail.join(', ');

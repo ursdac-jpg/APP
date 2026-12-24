@@ -275,7 +275,7 @@ function _pdfA5NomCoordPermis(objetCV, iconesCoordonnees) {
   ].filter(function (l) { return l.texte; })
     .map(function (l) { return '<p class="coord-a5">' + (iconesCoordonnees ? _pdfIconeSvg(l.icone) : '') + _pdfEscaperHtml(l.texte) + '</p>'; }).join('');
   var permisHtml = permis.possede
-    ? '<p class="coord-a5">' + (iconesCoordonnees ? _pdfIconeSvg('permis') : '') + 'Permis ' + _pdfEscaperHtml((permis.categories || []).join('/') || 'B') + (permis.vehicule ? ' + véhicule' : '') + '</p>'
+    ? '<p class="coord-a5">' + (iconesCoordonnees ? _pdfIconeSvg('permis') : '') + _pdfEscaperHtml(libellePermis(permis.categories, '/')) + (permis.vehicule ? ' + véhicule' : '') + '</p>'
     : '';
   return nomHtml + coordHtml + permisHtml;
 }
