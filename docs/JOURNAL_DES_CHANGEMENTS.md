@@ -1043,3 +1043,4 @@
 - 2026-12-24 : « Analyser ma candidature », « Point sur ma situation » et « Un regard sur mon CV » : avant d’imprimer, on choisit la présentation (dont « L’essentiel d’abord »), le papier et la couleur, avec un aperçu dans la page.
 - 2026-12-24 : « Ma fiche de chiffres » et la « Vue d’ensemble » s’impriment de nouveau avec leur contenu.
 - 2026-12-24 : « Les mots de mon CV », « Ma fiche de chiffres » et la « Vue d’ensemble » des chiffres : présentation, papier et couleur au choix, avec aperçu, avant d’imprimer.
+- 2026-12-24 : Comprendre le cadre, « Se former » : nouvelle fiche sur la période de reconversion (changer de poste ou de métier avec l’accord de l’employeur).

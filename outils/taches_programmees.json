@@ -2890,6 +2890,37 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : le chiffre ou la règle apparaît tout seul dans « Droits et règles » ou « Chiffres » (consigne 852)."
       }
+    },
+    {
+      "id": "relire-fiche-periode-de-reconversion",
+      "titre": "Relire la fiche « La période de reconversion »",
+      "date": "2027-06-24",
+      "estimee": false,
+      "pourquoi": "Dispositif récent (1er février 2026) : ses règles peuvent être précisées ou changées.",
+      "quoi": "Ouvrir les deux pages officielles : durées, contrat, salaire, compte formation et délais sont-ils les mêmes ? Mettre la fiche à jour si besoin et sa date de vérification.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/former/former-periode-de-reconversion.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service Public : Pro-A ou période de reconversion",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F13516"
+        },
+        {
+          "nom": "Ministère du Travail : la période de reconversion",
+          "url": "https://travail-emploi.gouv.fr/la-periode-de-reconversion"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-24",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "La fiche « La période de reconversion »",
+          "Le mot « Période de reconversion » du Lexique si un montant ou un délai change"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
+      }
     }
   ]
 }

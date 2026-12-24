@@ -67,6 +67,8 @@ Remplir les conditions **ne suffit pas toujours** : chaque Transitions Pro dispo
 
 > **Comment présenter votre demande :** Auprès de Transitions Pro de votre région, vous pouvez expliquer que vous voulez changer de métier avec une formation longue et demander quelles sont les priorités de l’année.
 
+[La période de reconversion](fiche:former/former-periode-de-reconversion)
+
 [Les points de pénibilité](fiche:former/former-points-de-penibilite-c2p)
 
 [La validation des acquis de l’expérience](fiche:former/former-validation-des-acquis-vae)

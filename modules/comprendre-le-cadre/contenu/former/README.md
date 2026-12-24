@@ -33,7 +33,7 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
      404) : à réintégrer si une adresse vérifiable est retrouvée (matière dans
      `docs/NOTES_RESSOURCES_2026-09-08.md` § 4ter) ;
 
-## Les 13 fiches
+## Les 15 fiches
 
 | id | titre |
 |---|---|
@@ -51,11 +51,12 @@ France Travail, France VAE, Transitions Pro, France compétences), consignée da
 | `former-passeport-de-prevention-formations-securite` | Mon Passeport Prévention : garder la trace de ses formations en sécurité au travail |
 | `former-aide-fonds-social-formation` | Fonds social formation de la Région : suspendu pour le moment |
 | `former-aide-remuneration-stagiaire-formation-professionnelle` | Être rémunéré pendant une formation : le barème des stagiaires de la formation professionnelle |
+| `former-periode-de-reconversion` | La période de reconversion : changer de poste ou de métier avec l’accord de votre employeur (ajoutée le 2026-12-24) |
 
 ## Reste à collecter (noté dans `former.collecte.md`)
 
 Financer une formation quand on est demandeur d'emploi (aide individuelle à la formation, actions
-conventionnées, programme régional) ; la « période de reconversion » (loi 2025, à revérifier) ; la
+conventionnées, programme régional) ; la
 reconversion ou promotion par alternance (Pro-A, plutôt avec le rayon emploi) ; l'apprentissage
 (aucune fiche nulle part aujourd'hui, ni ici ni au rayon Jeunes, à trancher).
 

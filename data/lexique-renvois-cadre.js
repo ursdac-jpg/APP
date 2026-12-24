@@ -468,6 +468,11 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "former-conseil-en-evolution-professionnelle",
       "rayon": "former",
       "titre": "Le conseil en évolution professionnelle : un accompagnement gratuit pour faire le point"
+    },
+    {
+      "ficheId": "former-periode-de-reconversion",
+      "rayon": "former",
+      "titre": "La période de reconversion : changer de poste ou de métier avec l’accord de votre employeur"
     }
   ],
   "cesu": [
@@ -699,6 +704,11 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "former-compte-personnel-de-formation",
       "rayon": "former",
       "titre": "Le compte personnel de formation (CPF) : comment ça marche ?"
+    },
+    {
+      "ficheId": "former-periode-de-reconversion",
+      "rayon": "former",
+      "titre": "La période de reconversion : changer de poste ou de métier avec l’accord de votre employeur"
     },
     {
       "ficheId": "francais-se-former-pour-le-travail",
@@ -1585,6 +1595,11 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "emploi-alternance-aides-employeur",
       "rayon": "emploi",
       "titre": "Alternance : les aides que touche votre employeur quand il vous embauche"
+    },
+    {
+      "ficheId": "former-periode-de-reconversion",
+      "rayon": "former",
+      "titre": "La période de reconversion : changer de poste ou de métier avec l’accord de votre employeur"
     }
   ],
   "orientation": [
@@ -1656,6 +1671,13 @@ var LEXIQUE_RENVOIS_CADRE = {
       "ficheId": "handicap-pension-invalidite",
       "rayon": "handicap",
       "titre": "La pension d’invalidité : qui la demande, comment, selon quels critères"
+    }
+  ],
+  "periode-de-reconversion": [
+    {
+      "ficheId": "former-periode-de-reconversion",
+      "rayon": "former",
+      "titre": "La période de reconversion : changer de poste ou de métier avec l’accord de votre employeur"
     }
   ],
   "periode-essai": [
