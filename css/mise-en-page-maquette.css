@@ -322,6 +322,7 @@
 .mep-mq .plein-corps { display: grid; grid-template-columns: 300px 1fr; flex: 1; min-height: 0; }
 .mep-mq .plein-outils { border-right: 1px solid var(--border); background: var(--bg-card); padding: 0.7875rem; overflow: auto; display: flex; flex-direction: column; gap: 0.4813rem; }
 .mep-mq .plein-outils .t { border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); border-radius: 9px; padding: 0.35rem 0.525rem; text-align: left; font-weight: 600; font-size: 0.875rem; }
+.mep-mq .plein-outils #mqNoteComplet { grid-column: 1 / -1; }
 .mep-mq .plein-outils .t.on { border-color: var(--accent); background: var(--accent-bg-subtle); color: var(--accent-texte); }
 .mep-mq .plein-outils details { border: 1px solid var(--border); border-radius: 10px; padding: 0.3937rem 0.6125rem; font-size: 0.875rem; background: var(--bg-subtle); }
 .mep-mq .plein-outils details summary { cursor: pointer; font-weight: 600; color: var(--text-strong); }
@@ -1470,10 +1471,19 @@
 .mep-mq .ms-seg { display: inline-flex; flex: none; border: 2px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
 .mep-mq .ms-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-height: 44px; min-width: 42px; padding: 0.3rem 0.65rem; border: 0; background: var(--bg-card); color: var(--text-strong); font-weight: 700; cursor: pointer; }
 .mep-mq .ms-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+/* Icône « Complet » : les feuilles empilées sont remplies de la couleur du bouton, pour que celle de devant garde ses lignes visibles. */
+.mep-mq .ms-seg svg .f { fill: var(--bg-card); }
+.mep-mq .ms-seg button[aria-pressed="true"] svg .f { fill: var(--accent); }
 .mep-mq .ms-seg button:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
 .mep-mq .ms-seg svg, .mep-mq .ms-ico-aide svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .mep-mq .ms-ico-aide svg { vertical-align: -0.3rem; }
 .mep-mq .ms-note-a5 { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--text); }
+
+/* Modèle fait pour le CV « Complet » (consigne 1020) : son nom, puis les boutons. */
+.mep-mq .ms-defile .ms-vig.ms-vig-complet { flex: 0 0 6rem; }
+.mep-mq .vign .ms-pdf-seul, .mep-mq .ms-vig .ms-pdf-seul { display: block; font-size: 0.7rem; line-height: 1.2; color: var(--text-muted); }
+/* Le dégradé ne s'applique pas à ces modèles : son bouton est masqué tant que l'un d'eux est choisi. */
+.mep-mq:has(#msModeles button[data-mep-modele-complet][aria-pressed="true"]:not([data-mep-modele-complet=""])) #msDegrade { display: none !important; }
 
 /* « Un ou deux par feuille » (20/12/2026) : deux dessins côte à côte, à droite de la ligne du format. */
 .mep-mq .ms-seg button.ms-parf { min-width: 46px; padding-left: 4px; padding-right: 4px; }
@@ -1510,7 +1520,7 @@
   .mep-mq.mep-simple .mep-2col-reglages { display: contents; }
   .mep-mq.mep-simple .mep-2col-reglages > .ms-haut { order: 1; }
   .mep-mq.mep-simple .mep-2col-apercu { order: 2; }
-  .mep-mq.mep-simple .mep-2col-reglages > .ms-choix, .mep-mq.mep-simple .mep-2col-reglages > .ms-couleur, .mep-mq.mep-simple .mep-2col-reglages > .ms-presentation, .mep-mq.mep-simple .mep-2col-reglages > .ms-bas, .mep-mq.mep-simple .mep-2col-reglages > .ms-formes-simple, .mep-mq.mep-simple .mep-2col-reglages > .bloc-valider-mep { order: 3; }
+  .mep-mq.mep-simple .mep-2col-reglages > .ms-choix, .mep-mq.mep-simple .mep-2col-reglages > .ms-couleur, .mep-mq.mep-simple .mep-2col-reglages > .ms-presentation, .mep-mq.mep-simple .mep-2col-reglages > .ms-bas, .mep-mq.mep-simple .mep-2col-reglages > .ms-formes-simple,.mep-mq.mep-simple .mep-2col-reglages > .bloc-valider-mep { order: 3; }
 }
 .mep-mq .ms-vig .vign-nom { font-size: 0.78rem; overflow-wrap: anywhere; hyphens: auto; }
 

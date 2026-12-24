@@ -13,6 +13,7 @@
      decorsPremierePage: [ Forme ]   // uniquement page 1 (s'ajoutent aux decorsPage)
      decorsSuivantes:    [ Forme ]   // uniquement pages 2 et suivantes (s'ajoutent aux decorsPage)
      flux: [ Paragraphe | Tableau ]
+     sections:           [ Plan ]    // facultatif : les pages suivantes, deja decoupees (CV « Complet ») ; chacune devient une section Word d'une page, avec ses marges et ses decors
    }
    Voir wordXml.js pour Forme, Paragraphe, Tableau. Aucun texte dans une forme (regle ATS, verifiee par validerPlan).
    ============================================================ */
@@ -59,6 +60,7 @@ var WordPaquet = (function () {
       });
     }
     verifierBlocs(plan.flux, 'flux');
+    (plan.sections || []).forEach(function (s, i) { validerPlan(s).forEach(function (e) { erreurs.push('sections[' + i + '] : ' + e); }); });
     return erreurs;
   }
 
@@ -109,8 +111,10 @@ var WordPaquet = (function () {
 
     // Corps du document.
     ctx.partie = 'document';
-    var blocs = X.xmlBlocs(plan.flux, ctx);
-    blocs += X.xmlParagrapheMinuscule();   // Word exige un paragraphe apres un tableau final
+    var parties = [plan].concat(plan.sections || []);
+    var enPages = parties.length > 1;
+    var blocs = enPages ? '' : X.xmlBlocs(plan.flux, ctx);
+    if (!enPages) { blocs += X.xmlParagrapheMinuscule(); }   // Word exige un paragraphe apres un tableau final
 
     // En-tetes (decors repetes) : 'default' pour toutes les pages, 'first' si la page 1 a des decors en plus.
     var refs = [];
@@ -119,7 +123,22 @@ var WordPaquet = (function () {
     var decorsPremiere = plan.decorsPremierePage || [];
     var decorsSuivantes = plan.decorsSuivantes || [];
     var entetes = [];
-    if (decorsPage.length || decorsPremiere.length || decorsSuivantes.length) {
+    var sectPr = '';
+    if (enPages) {
+      // Une section par page. CHAQUE section a son en-tete, meme vide : sans cela Word reprend celui de la page precedente (la colonne coloree reapparaitrait).
+      parties.forEach(function (partie, i) {
+        var nom = 'header' + (i + 1), idEnt = 'rIdEnt' + (i + 1);
+        ctx.partie = nom;
+        entetes.push({ nom: nom + '.xml', partie: nom, xml: xmlEntete((partie.decorsPage || []).concat(partie.decorsPremierePage || []), ctx) });
+        relsDoc.push({ id: idEnt, type: TYPE_REL + 'header', cible: nom + '.xml' });
+        ctx.partie = 'document';
+        blocs += X.xmlBlocs(partie.flux, ctx);
+        var section = X.xmlSection(partie.page, [{ type: 'default', id: idEnt }]);
+        if (i < parties.length - 1) {
+          blocs += '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr>' + section + '</w:pPr></w:p>';
+        } else { blocs += X.xmlParagrapheMinuscule(); sectPr = section; }
+      });
+    } else if (decorsPage.length || decorsPremiere.length || decorsSuivantes.length) {
       // en-tete par defaut : pages 2 et suivantes (ou toutes les pages s'il n'y a pas de decor propre a la premiere)
       ctx.partie = 'header1';
       entetes.push({ nom: 'header1.xml', partie: 'header1', xml: xmlEntete(decorsPage.concat(decorsSuivantes), ctx) });
@@ -132,7 +151,7 @@ var WordPaquet = (function () {
         relsDoc.push({ id: 'rIdEnt2', type: TYPE_REL + 'header', cible: 'header2.xml' });
       }
     }
-    var sectPr = X.xmlSection(plan.page, refs);
+    if (!enPages) { sectPr = X.xmlSection(plan.page, refs); }
     var document = ENTETE_XML + '<w:document ' + X.NS_RACINE + '><w:body>' + blocs + sectPr + '</w:body></w:document>';
 
     // Relations du document.

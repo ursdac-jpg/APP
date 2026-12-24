@@ -8,22 +8,24 @@
    ============================================================ */
 
 var _buiaP = (typeof module !== 'undefined' && module.exports && typeof require === 'function')
-  ? Object.assign({}, require('./comprendreLogique.js'), require('./modelesLogique.js'))
-  : { buiaDateFrancaise: buiaDateFrancaise, _buiaNorm: _buiaNorm };
+  ? Object.assign({}, require('./comprendreLogique.js'), require('./modelesLogique.js'), { detecterIdentifiants: require('../../data/metiers.js').detecterIdentifiants })
+  : { buiaDateFrancaise: buiaDateFrancaise, _buiaNorm: _buiaNorm, detecterIdentifiants: detecterIdentifiants };
 
 // ---------------- Masquage ----------------
 var BUIA_MASQUE_COURRIEL = '[courriel masqué]';
 var BUIA_MASQUE_IBAN = '[IBAN masqué]';
 var BUIA_MASQUE_TELEPHONE = '[numéro masqué]';
 
-// Remplace les courriels, les IBAN et les numéros de téléphone français. Jamais les noms ni les adresses : la personne les masque elle-même.
+// Remplace les courriels, les IBAN, les numéros d'identification (sécurité sociale, allocataire...) et les numéros de téléphone français. Jamais les noms ni les adresses : la personne les masque elle-même.
 // Retour : { texte, courriels, iban, telephones, total }. L'ordre compte : un IBAN contient des chiffres que le téléphone prendrait pour lui.
 function buiaMasquer(texte) {
   var t = String(texte === undefined || texte === null ? '' : texte), n = { courriels: 0, iban: 0, telephones: 0 };
   t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function () { n.courriels++; return BUIA_MASQUE_COURRIEL; });
   t = t.replace(/\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b/g, function () { n.iban++; return BUIA_MASQUE_IBAN; });
+  var identifiants = _buiaP.detecterIdentifiants(t);
+  identifiants.forEach(function (v) { t = t.split(v).join(BUIA_MASQUE_TELEPHONE); });
   t = t.replace(/(?:\+33 ?\(?0?\)? ?|0033 ?|\b0)[1-9](?:[ .-]?\d{2}){4}\b/g, function () { n.telephones++; return BUIA_MASQUE_TELEPHONE; });
-  return { texte: t, courriels: n.courriels, iban: n.iban, telephones: n.telephones, total: n.courriels + n.iban + n.telephones };
+  return { texte: t, courriels: n.courriels, iban: n.iban, telephones: n.telephones, total: n.courriels + n.iban + n.telephones + identifiants.length };
 }
 // Le message sous le papier, après le masquage.
 function buiaMessageMasquage(resultat) {

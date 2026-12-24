@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : modèles de CV à choisir (PDF seulement)</title>
+<!--
+  Maquette du 22/12/2026 (consigne 1036). Six modèles A4 sobres, chacun sur une idée de mise en page. PDF seulement. Rien n'est codé dans l'application.
+  Le texte reste du vrai texte, posé sur le dessin, dans l'ordre de lecture. Camille Martin est un personnage fictif.
+-->
+<style>
+  :root { --bg:#eef1f6; --carte:#fff; --texte:#1c2433; --doux:#5b6678; --bord:#cfd6e4; --bouton:#0d6efd; --fond-bt:#eaf2ff; --note:#fff3cd; --accent:#0b6e8a; }
+  body.sombre { --bg:#12161f; --carte:#1b2130; --texte:#e8ecf4; --doux:#a3adc0; --bord:#344057; --bouton:#6ea8fe; --fond-bt:#1e2d4a; --note:#3a3118; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--texte); line-height:1.5; }
+  main { max-width:1180px; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.4rem; margin:.3rem 0; } h2 { font-size:1.15rem; margin:1.6rem 0 .4rem; border-bottom:2px solid var(--bord); padding-bottom:.3rem; }
+  h3 { font-size:1.05rem; margin:.2rem 0; }
+  p { margin:.3rem 0 .6rem; } .doux { color:var(--doux); }
+  button { font:inherit; cursor:pointer; color:inherit; }
+  .barre { position:sticky; top:0; z-index:5; background:var(--bg); padding:.5rem 0; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--bord); }
+  .btn { border:1px solid var(--bord); background:var(--carte); border-radius:8px; padding:.35rem .85rem; }
+  .btn:hover { border-color:var(--bouton); }
+  .btn.fort { background:var(--bouton); color:#fff; border-color:var(--bouton); font-weight:600; }
+  .puces { display:flex; gap:.4rem; align-items:center; }
+  .puce { width:30px; height:30px; border-radius:50%; border:3px solid var(--carte); box-shadow:0 0 0 1px var(--bord); }
+  .puce[aria-pressed="true"] { box-shadow:0 0 0 3px var(--texte); }
+  .note { background:var(--note); border-radius:8px; padding:.6rem .8rem; margin:.6rem 0; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr)); gap:1.6rem; }
+  .fiche { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:1rem; display:flex; flex-direction:column; gap:.6rem; }
+  .fiche .nomtag { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; flex-wrap:wrap; }
+  .tag { font-size:.8rem; border:1px solid var(--bord); border-radius:999px; padding:.05rem .6rem; color:var(--doux); }
+  .cadre { position:relative; width:100%; overflow:hidden; border:1px solid var(--bord); border-radius:6px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:zoom-in; }
+  .cadre .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .fiche ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } .fiche li { margin:.15rem 0; }
+  .choix { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
+  .choix button { border:2px solid var(--bord); background:var(--carte); border-radius:10px; padding:.3rem .8rem; font-weight:600; }
+  .choix button[aria-pressed="true"] { border-color:var(--bouton); background:var(--fond-bt); color:var(--bouton); }
+  .fiche textarea { width:100%; min-height:2.6rem; border:1px solid var(--bord); border-radius:8px; background:var(--bg); color:var(--texte); padding:.4rem .6rem; font:inherit; }
+  table { border-collapse:collapse; width:100%; background:var(--carte); } th, td { border:1px solid var(--bord); padding:.4rem .6rem; text-align:left; vertical-align:top; } th { background:var(--fond-bt); }
+  .tableau { overflow-x:auto; }
+  #voile { position:fixed; inset:0; background:rgba(10,14,22,.86); z-index:20; overflow:auto; display:none; padding:2.6rem 1rem 1rem; }
+  #voile.ouvert { display:block; }
+  #voile .fermer { position:fixed; top:.6rem; right:.8rem; z-index:21; }
+  #voile .page { margin:0 auto; position:relative; background:#fff; box-shadow:0 4px 30px rgba(0,0,0,.5); overflow:hidden; }
+  #voile .page .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #retour { margin-top:.6rem; white-space:pre-wrap; font-family:Consolas,monospace; font-size:.85rem; background:var(--carte); border:1px dashed var(--bord); border-radius:8px; padding:.6rem; display:none; }
+
+  /* ====== LES FEUILLES (794 x 1123 px = A4) ====== */
+  .feuille { width:794px; height:1123px; overflow:hidden; position:relative; background:#fff; color:#1d1d1f; font-family:"Segoe UI",Arial,sans-serif; font-size:13px; line-height:1.4; }
+  .feuille ul { margin:.25rem 0 0; padding-left:1.05em; } .feuille li { margin:2px 0; }
+  .dessin { position:absolute; left:0; top:0; width:794px; height:1123px; }
+  .pose { position:absolute; box-sizing:border-box; }
+  .feuille h4 { margin:0; font-size:15px; line-height:1.25; }
+
+  /* 1. Le cadran */
+  .cd .nom { font:300 54px/1 "Segoe UI Light","Segoe UI",sans-serif; letter-spacing:-1px; } .cd .nom b { font-weight:800; } .cd .met { font-size:18px; font-weight:700; color:var(--accent); margin-top:6px; }
+  .cd .prof { font-size:14px; color:#444; } .cd .contact { text-align:right; line-height:1.7; }
+  .cd .an { font-weight:800; font-size:12px; letter-spacing:.1em; color:var(--accent); } .cd .qui { color:#666; font-size:12.5px; }
+  .cd .xp { border-top:4px solid var(--c); padding-top:7px; }
+  .cd .centre { text-align:center; line-height:1.1; font-size:14px; color:#555; } .cd .centre b { display:block; font-size:54px; color:#1d1d1f; font-weight:800; letter-spacing:-2px; }
+  .cd .rep { font-size:11.5px; font-weight:700; color:#666; text-align:center; }
+  .cd .k { font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid #d5d8de; padding-bottom:4px; margin-bottom:7px; }
+  .cd .bas { font-size:13px; line-height:1.6; }
+
+  /* 2. Les strates */
+  .st2 { color:#1d1d1f; }
+  .st2 .nom { font:700 50px/1 Cambria,Georgia,serif; } .st2 .met { font-size:18px; letter-spacing:.24em; text-transform:uppercase; margin-top:8px; color:var(--accent); font-weight:700; }
+  .st2 .prof { font:italic 14.5px Cambria,Georgia,serif; } .st2 .contact { text-align:right; line-height:1.7; }
+  .st2 .couche { display:grid; grid-template-columns:262px 1fr; gap:22px; font-size:14px; } .st2 .couche h4 { font:700 20px/1.2 Cambria,Georgia,serif; }
+  .st2 .couche .an { font-weight:800; font-size:11.5px; letter-spacing:.14em; margin-bottom:4px; color:var(--accent); } .st2 .couche ul { margin:14px 0 0; }
+  .st2 .repere { font:700 13px Cambria,Georgia,serif; text-align:right; }
+  .st2 .k { font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; margin-bottom:5px; color:var(--accent); }
+  .st2 .socle { display:grid; grid-template-columns:1fr 1fr; column-gap:22px; } .st2 .socle .k { grid-column:1/3; }
+
+  /* 3. La table des éléments */
+  .el { padding:36px; font-family:"Bahnschrift","Segoe UI",sans-serif; }
+  .el .entete { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; }
+  .el .nom { font-size:58px; line-height:1; font-weight:700; text-transform:uppercase; letter-spacing:1px; } .el .met { font-size:20px; color:var(--accent); margin-top:6px; } .el .contact { text-align:right; line-height:1.7; font-size:13px; }
+  .el .mono { width:92px; height:92px; flex:none; background:var(--accent); color:#fff; font-size:48px; line-height:92px; font-weight:700; text-align:center; position:relative; } .el .mono small { position:absolute; left:8px; top:6px; font-size:12px; line-height:1; } .el .qui-nom { flex:1; }
+  .el .xp { background:color-mix(in srgb,var(--accent) 6%,#fff); } .el .co .num span { background:var(--accent); color:#fff; min-width:20px; text-align:center; padding:1px 4px; }
+  .el .prof { font-size:15px; margin:14px 0 0; padding-top:12px; border-top:3px solid #1d1d1f; }
+  .el .k { font-size:12px; letter-spacing:.22em; text-transform:uppercase; margin:20px 0 7px; font-weight:700; }
+  .el .g6 { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .el .case { border:1.5px solid #c3c8d1; padding:10px 12px; display:flex; flex-direction:column; grid-column:span 2; min-width:0; }
+  .el .num { display:flex; justify-content:space-between; font-size:11px; font-weight:700; letter-spacing:.06em; color:#666; }
+  .el .xp { min-height:282px; border-top:6px solid var(--accent); font-family:"Segoe UI",sans-serif; font-size:13px; } .el .xp h4 { font-size:18px; line-height:1.2; } .el .xp .qui { font-size:12px; color:#666; margin:2px 0 6px; }
+  .el .an { font-family:"Bahnschrift","Segoe UI",sans-serif; font-size:60px; line-height:1.1; font-weight:700; margin:6px 0 8px; color:var(--accent); }
+  .el .co { min-height:84px; justify-content:space-between; } .el .co .lib { font-size:18px; line-height:1.15; font-weight:700; }
+  .el .fo { grid-column:span 3; min-height:128px; border-top:6px solid #1d1d1f; font-family:"Segoe UI",sans-serif; } .el .fo .an { font-size:44px; margin:2px 0 4px; color:#1d1d1f; }
+  .el .au { min-height:108px; justify-content:space-between; font-family:"Segoe UI",sans-serif; font-weight:700; font-size:16px; } .el .au .gros { font-family:"Bahnschrift",sans-serif; font-size:44px; line-height:1; color:var(--accent); }
+
+  /* 4. Le dictionnaire */
+  .di { background:#fdfcf8; color:#1c1a17; font-family:Cambria,Georgia,"Times New Roman",serif; font-size:14.5px; display:flex; flex-direction:column; }
+  .di .haut { position:relative; overflow:hidden; background:var(--accent); color:#fff; padding:28px 48px 30px; }
+  .di .lettre { position:absolute; right:6px; top:-74px; font-size:390px; line-height:1; font-weight:700; opacity:.13; }
+  .di .courant { position:relative; display:flex; justify-content:space-between; font-weight:700; border-bottom:1px solid rgba(255,255,255,.7); padding-bottom:5px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
+  .di .mot { position:relative; font-size:78px; line-height:1; font-weight:700; letter-spacing:-2px; margin-top:28px; }
+  .di .nature { position:relative; font-size:15px; margin-top:12px; } .di .def { position:relative; font-size:21px; line-height:1.45; margin-top:16px; }
+  .di .corps { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; padding:6px 48px; }
+  .di .sens { display:grid; grid-template-columns:78px 250px 1fr; gap:18px; padding:20px 0; border-bottom:1px solid #cfc8b8; } .di .sens:last-child { border-bottom:0; }
+  .di .sens .n { font-size:74px; line-height:.9; font-weight:700; color:var(--accent); } .di .sens b { font-size:20px; line-height:1.2; display:block; margin-bottom:3px; } .di .sens i { color:#5d584f; }
+  .di .sens ul { list-style:none; padding:0; margin:0; font-size:15.5px; line-height:1.5; } .di .sens li::before { content:"◊ "; color:var(--accent); }
+  .di .pied { background:color-mix(in srgb,var(--accent) 13%,#fdfcf8); border-top:4px solid var(--accent); padding:20px 48px 26px; display:grid; grid-template-columns:1fr 1fr; gap:16px 36px; line-height:1.5; }
+  .di .k { font-variant:small-caps; font-size:19px; letter-spacing:.08em; color:color-mix(in srgb,var(--accent) 80%,#000); font-weight:700; }
+
+  /* 5. Face A, face B */
+  .fa { padding:48px 52px 0; color:#161413; }
+  .fa .entete { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; border-bottom:6px solid #161413; padding-bottom:16px; }
+  .fa .nom { font-size:62px; line-height:.95; font-weight:900; letter-spacing:-1.8px; text-transform:uppercase; } .fa .met { font-size:17px; letter-spacing:.3em; text-transform:uppercase; margin-top:10px; color:var(--accent); font-weight:600; }
+  .fa .contact { text-align:right; font-size:13px; line-height:1.7; } .fa .prof { font-size:15px; margin:16px 0 0; }
+  .fa .son { display:block; margin-top:22px; }
+  .fa .face { display:flex; justify-content:space-between; font-size:12px; font-weight:800; letter-spacing:.28em; text-transform:uppercase; border-bottom:2px solid #161413; padding-bottom:6px; margin-top:26px; }
+  .fa .piste { display:grid; grid-template-columns:64px 270px 1fr 110px; gap:16px; padding:18px 0; border-bottom:1px solid #d3d3d8; font-size:13.5px; }
+  .fa .piste .n { font-size:34px; line-height:1; font-weight:900; color:var(--accent); } .fa .piste h4 { font-size:19px; } .fa .piste .qui { color:#666; font-size:12.5px; margin-top:2px; } .fa .piste .d { font-weight:700; font-size:12.5px; text-align:right; } .fa .piste ul { list-style:none; padding:0; margin:0; }
+  .fa .faceb { display:grid; grid-template-columns:1fr 1fr; column-gap:34px; }
+  .fa .ligne { display:grid; grid-template-columns:40px 1fr; padding:13px 0; border-bottom:1px solid #d3d3d8; font-size:13.5px; } .fa .ligne .n { color:var(--accent); font-weight:900; font-size:17px; }
+
+  /* 6. La galerie */
+  .ga .nom { font:200 56px/1.05 "Segoe UI Light","Segoe UI",sans-serif; letter-spacing:.1em; text-transform:uppercase; } .ga .met { font-size:14px; letter-spacing:.34em; text-transform:uppercase; color:var(--accent); margin-top:8px; font-weight:700; }
+  .ga .prof { font:italic 16px Cambria,Georgia,serif; color:#333; line-height:1.5; }
+  .ga .cadre2 { border:1.5px solid #1d1d1f; box-shadow:0 0 0 8px #fff,0 0 0 9px #c9c9c4; padding:18px 24px; font-size:13.5px; }
+  .ga .cadre2 h4 { font:600 19px "Segoe UI",sans-serif; } .ga .cadre2 .qui { font:italic 13.5px Cambria,Georgia,serif; color:#555; margin-bottom:6px; } .ga .cadre2 ul { list-style:none; padding:0; border-top:1px solid #ccc; margin:0; padding-top:7px; }
+  .ga .cartel { font-size:12.5px; line-height:1.6; color:#555; border-top:2px solid var(--accent); padding-top:7px; } .ga .cartel b { display:block; font-size:13px; letter-spacing:.16em; color:#1d1d1f; }
+  .ga .k { font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; font-weight:700; border-top:1px solid #1d1d1f; padding-top:7px; margin-bottom:6px; }
+  .ga .bas { font-size:12.8px; line-height:1.6; }
+  /* 7. Les grandes durées */
+  .gd .nom { font-size:52px; line-height:1; font-weight:800; letter-spacing:-1.4px; } .gd .met { font-size:19px; color:var(--accent); font-weight:600; margin-top:6px; }
+  .gd .contact { text-align:right; line-height:1.7; } .gd .prof { font-size:14.5px; color:#444; }
+  .gd .total { display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; border-bottom:4px solid #1d1d1f; padding-bottom:7px; }
+  .gd .rang { display:grid; grid-template-columns:200px 1fr; gap:26px; padding:20px 0 18px; border-bottom:1px solid #d3d3d8; min-height:214px; }
+  .gd .chiffre { font:200 112px/.9 "Segoe UI Light","Segoe UI",sans-serif; color:var(--accent); letter-spacing:-5px; } .gd .unite { font-size:14px; font-weight:700; margin-top:6px; }
+  .gd .jauge { height:5px; background:#e6e8ee; margin-top:9px; } .gd .jauge i { display:block; height:5px; background:var(--accent); }
+  .gd .rang h4 { font-size:20px; } .gd .rang .qui { color:#666; font-size:13px; margin:2px 0 7px; } .gd .rang ul { font-size:14px; line-height:1.55; }
+  .gd .k { font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .gd .bas { line-height:1.6; }
+
+  /* 8. La couverture de magazine */
+  .mg .bandeau { display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; border-bottom:1px solid #1d1d1f; padding-bottom:7px; }
+  .mg .titre { font-family:"Bahnschrift","Arial Narrow",sans-serif; font-stretch:condensed; font-weight:700; text-transform:uppercase; }
+  .mg .prenom { font-size:44px; line-height:1; letter-spacing:.34em; } .mg .famille { font-size:218px; line-height:.92; letter-spacing:-2px; white-space:nowrap; }
+  .mg .met { font-family:"Bahnschrift",sans-serif; font-size:34px; line-height:1.1; font-weight:700; color:var(--accent); border-top:5px solid var(--accent); padding-top:10px; }
+  .mg .prof { font:italic 19px/1.45 Cambria,Georgia,serif; } .mg .contact { font-size:13px; line-height:1.8; border-top:1px solid #1d1d1f; padding-top:8px; }
+  .mg .photo { height:452px; background:#e4e6ea; position:relative; overflow:hidden; } .mg .photo i { position:absolute; display:block; background:#b9bec8; } .mg .photo .t { width:128px; height:128px; border-radius:50%; left:106px; top:112px; } .mg .photo .b { width:270px; height:210px; border-radius:135px 135px 0 0; left:35px; bottom:0; } .mg .photo span { position:absolute; left:14px; top:12px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#666; }
+  .mg .bloc { height:452px; border:1.5px solid #1d1d1f; padding:14px 28px; box-shadow:8px 8px 0 color-mix(in srgb,var(--accent) 22%,#fff); } .mg .sept { font:200 150px/.9 "Segoe UI Light","Segoe UI",sans-serif; color:var(--accent); letter-spacing:-8px; } .mg .ans { font-family:"Bahnschrift",sans-serif; font-size:23px; font-weight:700; text-transform:uppercase; } .mg .atouts { margin-top:14px; border-top:1px solid #1d1d1f; padding-top:10px; font:600 16px/1.6 "Segoe UI",sans-serif; }
+  .mg .k { font-family:"Bahnschrift",sans-serif; font-size:13px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; border-top:4px solid #1d1d1f; padding-top:6px; margin-bottom:7px; }
+  .mg .col h4 { font-size:16px; } .mg .col .an { font-weight:800; font-size:12px; color:var(--accent); letter-spacing:.08em; } .mg .col .qui { color:#666; font-size:12.5px; margin-bottom:2px; }
+  .mg .bas { font-size:12.8px; line-height:1.55; }
+</style>
+</head>
+<body>
+<main>
+  <div class="barre">
+    <strong>Maquette : modèles à choisir</strong>
+    <span class="puces" role="group" aria-label="Couleur du CV" id="puces"></span>
+    <button class="btn" id="btSombre" type="button">Mode sombre de la page</button>
+  </div>
+  <h1>Deux nouvelles idées et quatre modèles revus</h1>
+  <p>Les nouveaux sont en tête. Le cadran et la page du dictionnaire, déjà gardés, ne sont plus dans la liste. <b>PDF seulement</b>. Cliquez sur un modèle pour le voir en grand, changez la couleur en haut.</p>
+  <div class="note">Le contenu est celui de Camille Martin (personnage fictif). Ces modèles sont faits pour être remis en main propre ou envoyés par courriel : sur un site de candidature, un modèle simple reste préférable. La place des éléments sera ajustée au codage selon la longueur des textes.</div>
+  <div class="grille" id="grille"></div>
+  <h2>Vos réponses (je les récupère en collant le texte)</h2>
+  <p>Pour chaque modèle : « Je garde », « J'écarte » ou « À revoir », avec si vous voulez un mot. Puis le bouton ci-dessous copie votre choix.</p>
+  <button class="btn fort" id="btCopier" type="button">Copier mon choix</button>
+  <div id="retour" role="status"></div>
+</main>
+
+<div id="voile" role="dialog" aria-label="Le modèle en grand"><button class="btn fort fermer" id="btFermer" type="button">Fermer</button><div class="page" id="page"></div></div>
+
+<script>
+(function () {
+  var D = {
+    nom: 'Camille MARTIN', m: 'Agent polyvalent', tel: '06.00.00.00.00', mail: 'camille@exemple.fr', ville: 'Limoges, 87000',
+    prof: 'Exemple de phrase d’accroche : une personne sérieuse, à l’écoute et organisée.',
+    exp: [
+      { d: '2022 - 2024', an: '2022', fin: '2024', t: 'Agent polyvalent', o: 'Entreprise exemple, Limoges', duree: '2 ans et 6 mois', l: ['Accueillir le public.', 'Tenir la caisse.', 'Ranger les rayons.', 'Rédiger des comptes rendus.'] },
+      { d: '2019 - 2021', an: '2019', fin: '2021', t: 'Employée de restauration', o: 'Restaurant exemple', duree: '3 ans', l: ['Servir en salle.', 'Préparer les commandes.', 'Nettoyer la salle.'] },
+      { d: '2017 - 2018', an: '2017', fin: '2018', t: 'Aide à domicile', o: 'Association exemple, Limoges', duree: '1 an et 8 mois', l: ['Aider aux courses.', 'Accompagner les sorties.'] }
+    ],
+    form: [ { an: '2021', t: 'CAP Employé polyvalent', o: 'Centre de formation exemple' }, { an: '2016', t: 'Brevet des collèges', o: 'Collège exemple' } ],
+    comp: ['Sens du contact', 'Ponctualité', 'Autonomie', 'Organisation', 'Rigueur', 'Travail en équipe'],
+    lang: 'Anglais : niveau B1', int: ['Course à pied', 'Cuisine']
+  };
+  function lis(e) { return '<ul>' + e.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function mix(p, c) { return 'color-mix(in srgb,var(--accent) ' + p + '%,' + c + ')'; }
+  function svg(x) { return '<svg class="dessin" viewBox="0 0 794 1123" aria-hidden="true">' + x + '</svg>'; }
+  function forme(tag, attrs, fill, extra) { return '<' + tag + ' ' + attrs + ' style="fill:' + (fill || 'none') + ';' + (extra || '') + '"/>'; }
+  function rond(x, y, r, f, e) { return forme('circle', 'cx="' + x + '" cy="' + y + '" r="' + r + '"', f, e); }
+  function rect(x, y, w, h, f, e) { return forme('rect', 'x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"', f, e); }
+  function chemin(d, f, e) { return forme('path', 'd="' + d + '"', f, e); }
+  function trait(d, c, l, e) { return chemin(d, 'none', 'stroke:' + c + ';stroke-width:' + l + ';' + (e || '')); }
+  function pose(x, y, w, contenu, style, classe) { return '<div class="pose ' + (classe || '') + '" style="left:' + x + 'px;top:' + y + 'px;' + (w ? 'width:' + w + 'px;' : '') + (style || '') + '">' + contenu + '</div>'; }
+  var contact = D.tel + '<br>' + D.mail + '<br>' + D.ville;
+  var durees = ['2 ans et 6 mois', '3 ans', '1 an et 8 mois'];
+  function xp(e) { return '<h4>' + e.t + '</h4><div class="qui">' + e.o + '</div>' + lis(e); }
+
+  function secteur(cx, cy, r1, r2, a1, a2) {
+    function p(r, a) { var t = (a - 90) * Math.PI / 180; return (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cy + r * Math.sin(t)).toFixed(1); }
+    var g = a2 - a1 > 180 ? 1 : 0;
+    return 'M' + p(r2, a1) + ' A' + r2 + ' ' + r2 + ' 0 ' + g + ' 1 ' + p(r2, a2) + ' L' + p(r1, a2) + ' A' + r1 + ' ' + r1 + ' 0 ' + g + ' 0 ' + p(r1, a1) + 'Z';
+  }
+  function cadran() {
+    var cx = 397, cy = 530, s = rond(cx, cy, 186, 'none', 'stroke:#d5d8de;stroke-width:1;') + chemin(secteur(cx, cy, 112, 158, 0, 359.9), '#eef0f4');
+    for (var i = 0; i < 120; i++) { var a = i * 3 * Math.PI / 180, l = i % 12 ? 4 : 11; s += trait('M' + (cx + 166 * Math.sin(a)).toFixed(1) + ' ' + (cy - 166 * Math.cos(a)).toFixed(1) + ' L' + (cx + (166 + l) * Math.sin(a)).toFixed(1) + ' ' + (cy - (166 + l) * Math.cos(a)).toFixed(1), i % 12 ? '#c3c8d1' : '#1d1d1f', i % 12 ? 1 : 2); }
+    s += chemin(secteur(cx, cy, 112, 158, 220, 310), 'var(--accent)') + chemin(secteur(cx, cy, 112, 158, 108, 214), mix(65, '#ffffff')) + chemin(secteur(cx, cy, 112, 158, 36, 101), mix(38, '#ffffff'));
+    [0, 180].forEach(function (a) { var t = (a - 90) * Math.PI / 180; s += rond(cx + 98 * Math.cos(t), cy + 98 * Math.sin(t), 6, '#1d1d1f'); });
+    s += trait('M254 556 L214 556', '#1d1d1f', 1.5) + trait('M535 476 L566 440 L584 440', '#1d1d1f', 1.5) + trait('M450 674 L476 700 L584 700', '#1d1d1f', 1.5);
+    s += rect(40, 196, 714, 1, '#1d1d1f');
+    return svg(s);
+  }
+
+  function ondeSon() { var o = '', g = 7; for (var i = 0; i < 115; i++) { g = (g * 16807) % 2147483647; var h = 4 + (g % 1000) / 1000 * 24 * (0.35 + 0.65 * Math.abs(Math.sin(i / 11))); o += rect(i * 6, ((30 - h) / 2).toFixed(1), 2.5, h.toFixed(1), i < 72 ? 'var(--accent)' : '#c9ccd4'); } return '<svg class="son" viewBox="0 0 690 30" width="690" height="30" aria-hidden="true">' + o + '</svg>'; }
+  function accrochage() { var s = ''; [[266, 250, 266], [523, 484, 500], [246, 726, 742]].forEach(function (c) { s += trait('M' + (c[0] - 70) + ' ' + (c[2] - 9) + ' L' + c[0] + ' ' + c[1] + ' L' + (c[0] + 70) + ' ' + (c[2] - 9), '#1d1d1f', 1) + rond(c[0], c[1], 4.5, 'var(--accent)'); }); return svg(s); }
+  function onde(y) { return trait('M40 ' + y + ' C190 ' + (y - 9) + ' 300 ' + (y + 9) + ' 440 ' + y + ' C570 ' + (y - 8) + ' 660 ' + (y + 7) + ' 754 ' + y, '#1d1d1f', 1.4); }
+  function strates() {
+    var s = '', y = 268;
+    [[220, 'var(--accent)'], [264, mix(65, '#ffffff')], [146, mix(38, '#ffffff')]].forEach(function (c, i) { s += rect(138, y, 616, c[0], mix([12, 8, 4][i], '#ffffff')) + rect(116, y, 22, c[0], c[1]) + onde(y); y += c[0]; });
+    s += onde(y) + rect(40, y + 9, 714, 3, '#1d1d1f') + rect(40, 1010, 714, 1, '#1d1d1f') + rect(40, 226, 714, 1, '#c3c8d1');
+    return svg(s);
+  }
+
+  var chiffres = [['2', 'ans et 6 mois', 83], ['3', 'ans', 100], ['1', 'an et 8 mois', 56]];
+  function couverture(photo) {
+    var tete = pose(40, 30, 714, '<span>Curriculum vitae</span><span>Limoges</span>', '', 'bandeau') +
+      pose(40, 62, 714, '<div class="prenom">Camille</div><div class="famille">Martin</div>', '', 'titre') +
+      pose(40, 328, 330, '<div class="met">' + D.m + '</div><p class="prof" style="margin:14px 0 22px">' + D.prof + '</p><div class="contact">' + contact + '</div>');
+    var droite = photo ? pose(414, 328, 340, '<i class="t"></i><i class="b"></i><span>Votre photo</span>', '', 'photo')
+      : pose(414, 328, 340, '<div class="sept">7</div><div class="ans">ans et 2 mois d’expérience</div><div class="atouts">' + D.comp.join('<br>') + '</div>', '', 'bloc');
+    return '<div class="feuille mg">' + tete + droite +
+      D.exp.map(function (e, i) { return pose([40, 286, 532][i], 810, 222, '<div class="an">' + e.d + '</div>' + xp(e), '', 'col'); }).join('') +
+      pose(40, 800, 714, '', 'border-top:4px solid #1d1d1f', '') +
+      pose(40, 980, 222, '<div class="k">Formation</div>' + D.form.map(function (f) { return '<b>' + f.an + '</b> ' + f.t + '<br>' + f.o; }).join('<br>'), '', 'bas') +
+      pose(286, 980, 222, '<div class="k">' + (photo ? 'Compétences' : 'Langues') + '</div>' + (photo ? D.comp.join(' · ') : D.lang), '', 'bas') +
+      pose(532, 980, 222, photo ? '<div class="k">Langues et loisirs</div>' + D.lang + '<br>' + D.int.join(', ') : '<div class="k">Centres d’intérêt</div>' + D.int.join(', '), '', 'bas') + '</div>';
+  }
+
+  var MODELES = [
+    { id: 'durees', nom: 'Les grandes durées (nouveau)', pour: 'Tous les métiers, surtout quand l’expérience est le point fort',
+      idee: 'La durée de chaque expérience est écrite en très grand : le recruteur voit d’abord le temps passé à travailler. Un petit trait compare les durées.',
+      attention: ['À éviter si les expériences sont très courtes : de petits chiffres répétés ne mettent pas en valeur.'],
+      html: function () { return '<div class="feuille gd">' +
+        pose(40, 40, 480, '<div class="nom">Camille MARTIN</div><div class="met">' + D.m + '</div>') +
+        pose(554, 46, 200, contact, '', 'contact') + pose(40, 150, 714, D.prof, '', 'prof') +
+        pose(40, 214, 714, '<span>Mon expérience</span><span>7 ans et 2 mois au total</span>', '', 'total') +
+        pose(40, 242, 714, D.exp.map(function (e, i) { var c = chiffres[i]; return '<div class="rang"><div><div class="chiffre">' + c[0] + '</div><div class="unite">' + c[1] + '</div><div class="jauge"><i style="width:' + c[2] + '%"></i></div></div><div><h4>' + e.t + '</h4><div class="qui">' + e.o + ' · ' + e.d + '</div>' + lis(e) + '</div></div>'; }).join('')) +
+        pose(40, 918, 280, '<div class="k">Formation</div>' + D.form.map(function (f) { return '<b>' + f.an + '</b> ' + f.t + '<br>' + f.o; }).join('<br>'), '', 'bas') +
+        pose(350, 918, 180, '<div class="k">Compétences</div>' + D.comp.join('<br>'), '', 'bas') +
+        pose(566, 918, 188, '<div class="k">Langues</div>' + D.lang + '<div class="k" style="margin-top:14px">Centres d’intérêt</div>' + D.int.join(', '), '', 'bas') + '</div>'; } },
+
+    { id: 'magphoto', nom: 'La couverture de magazine, avec photo (nouveau)', pour: 'Accueil, vente, coiffure, restauration, événementiel',
+      idee: 'Le nom de famille en très grandes lettres, comme un titre de magazine, une grande photo à droite et le métier en accroche.',
+      attention: ['La photo doit être nette et de bonne qualité : elle prend une grande place.', 'La taille du nom s’ajustera à sa longueur.'],
+      html: function () { return couverture(true); } },
+
+    { id: 'magsans', nom: 'La couverture de magazine, sans photo (nouveau)', pour: 'Les mêmes métiers, pour les personnes qui ne veulent pas de photo',
+      idee: 'À la place de la photo, un encadré avec le nombre d’années d’expérience et les compétences.',
+      attention: ['La taille du nom s’ajustera à sa longueur.'],
+      html: function () { return couverture(false); } },
+
+    { id: 'cadran', nom: 'Le cadran', pour: 'Industrie, maintenance, logistique, métiers à horaires',
+      idee: 'Le parcours est un cadran : chaque expérience occupe un arc aussi long que sa durée, avec son texte relié par un trait. Au centre, le nombre d’années.',
+      attention: ['Trois ou quatre expériences autour du cadran ; au-delà, les plus anciennes sont regroupées en dessous.'],
+      html: function () { return '<div class="feuille cd">' + cadran() +
+        pose(40, 40, 470, '<div class="nom">Camille <b>MARTIN</b></div><div class="met">' + D.m + '</div>') +
+        pose(554, 46, 200, contact, '', 'contact') + pose(40, 152, 714, D.prof, '', 'prof') +
+        pose(322, 488, 150, '<b>7 ans</b>d’expérience', '', 'centre') +
+        pose(367, 312, 60, '2016', '', 'rep') +
+        pose(34, 520, 176, '<div class="an">' + D.exp[0].d + '</div>' + xp(D.exp[0]), '--c:var(--accent)', 'xp') +
+        pose(584, 334, 176, '<div class="an">' + D.exp[2].d + '</div>' + xp(D.exp[2]), '--c:' + mix(38, '#ffffff'), 'xp') +
+        pose(584, 660, 176, '<div class="an">' + D.exp[1].d + '</div>' + xp(D.exp[1]), '--c:' + mix(65, '#ffffff'), 'xp') +
+        pose(40, 856, 206, '<div class="k">Compétences</div>' + D.comp.join('<br>'), '', 'bas') +
+        pose(292, 856, 222, '<div class="k">Formation (points noirs)</div>' + D.form.map(function (f) { return '<b>' + f.an + '</b> ' + f.t + '<br><span class="qui">' + f.o + '</span>'; }).join('<br>'), '', 'bas') +
+        pose(562, 856, 192, '<div class="k">Langues</div>' + D.lang + '<div class="k" style="margin-top:14px">Centres d’intérêt</div>' + D.int.join(', '), '', 'bas') + '</div>'; } },
+
+    { id: 'strates', nom: 'Les strates, version claire', pour: 'Bâtiment, travaux publics, espaces verts, environnement',
+      idee: 'Des étages empilés : la barre de gauche est plus haute quand l’expérience a duré plus longtemps. La plus récente en haut, la formation sert de socle.',
+      attention: ['Une expérience très courte garde une hauteur minimale pour rester lisible.'],
+      html: function () { function c(y, i) { var e = D.exp[i]; return pose(166, y, 588, '<div><div class="an">' + e.d + '</div><h4>' + e.t + '</h4><div>' + e.o + '</div></div>' + lis(e), '', 'couche'); } return '<div class="feuille st2">' + strates() +
+        pose(40, 40, 470, '<div class="nom">Camille MARTIN</div><div class="met">' + D.m + '</div>') +
+        pose(554, 46, 200, contact, '', 'contact') + pose(40, 178, 714, D.prof, '', 'prof') +
+        c(286, 0) + c(506, 1) + c(770, 2) +
+        [['2024', 274], ['2022', 494], ['2019', 758], ['2017', 892]].map(function (a) { return pose(40, a[1], 62, a[0], '', 'repere'); }).join('') +
+        pose(166, 932, 588, '<div class="k">Le socle : ma formation</div>' + D.form.map(function (f) { return '<div><b>' + f.an + '</b> ' + f.t + '<br>' + f.o + '</div>'; }).join(''), '', 'socle') +
+        pose(40, 1026, 330, '<div class="k">Compétences</div>' + D.comp.join(' · ')) +
+        pose(420, 1026, 150, '<div class="k">Langues</div>' + D.lang) +
+        pose(600, 1026, 154, '<div class="k">Centres d’intérêt</div>' + D.int.join(', ')) + '</div>'; } },
+
+    { id: 'elements', nom: 'La table des éléments, version claire', pour: 'Laboratoire, industrie, qualité, numérique',
+      idee: 'Des cases fines sur fond blanc, comme une table de chimie. La couleur ne sert qu’aux années et à un trait en haut des cases.',
+      attention: ['Trois expériences sur la première page ; les suivantes continuent sur une deuxième page.'],
+      html: function () { return '<div class="feuille el"><div class="entete"><div class="mono"><small>1</small>Cm</div><div class="qui-nom"><div class="nom">Camille Martin</div><div class="met">' + D.m + '</div></div><div class="contact">' + contact + '</div></div><div class="prof">' + D.prof + '</div>' +
+        '<div class="k">Expériences</div><div class="g6">' + D.exp.map(function (e, i) { return '<div class="case xp"><div class="num"><span>' + e.d + '</span><span>' + durees[i] + '</span></div><div class="an">' + e.an + '</div>' + xp(e) + '</div>'; }).join('') + '</div>' +
+        '<div class="k">Compétences</div><div class="g6">' + D.comp.map(function (x, i) { return '<div class="case co"><div class="num"><span>' + (i + 1) + '</span></div><div class="lib">' + x + '</div></div>'; }).join('') + '</div>' +
+        '<div class="k">Formation</div><div class="g6">' + D.form.map(function (f) { return '<div class="case fo"><div class="an">' + f.an + '</div><h4>' + f.t + '</h4><div>' + f.o + '</div></div>'; }).join('') + '</div>' +
+        '<div class="k">Langues et centres d’intérêt</div><div class="g6"><div class="case au"><div class="gros">B1</div>' + D.lang + '</div>' + D.int.map(function (x) { return '<div class="case au"><div class="num"><span>J’aime</span></div>' + x + '</div>'; }).join('') + '</div></div>'; } },
+
+    { id: 'dico', nom: 'La page du dictionnaire, revue', pour: 'Accueil, secrétariat, médiathèque, métiers de la langue',
+      idee: 'Votre nom est le mot défini, en très grand sur un aplat de couleur. Les trois expériences sont les trois sens du mot, numérotés en grand.',
+      attention: ['Trois expériences sur la première page ; les suivantes continuent sur une deuxième page.'],
+      html: function () { return '<div class="feuille di">' +
+        '<div class="haut"><div class="lettre">M</div><div class="courant"><span>MARTIN</span><span>' + D.m + '</span><span>1</span></div>' +
+        '<div class="mot">Camille MARTIN</div>' +
+        '<div class="nature"><i>nom propre.</i> ' + D.ville + ' · ' + D.tel + ' · ' + D.mail + '</div>' +
+        '<div class="def"><b>' + D.m + '.</b> ' + D.prof + '</div></div>' +
+        '<div class="corps">' + D.exp.map(function (e, i) { return '<div class="sens"><span class="n">' + (i + 1) + '</span><div><b>' + e.t + '</b><i>' + e.o + '</i><br>' + e.d + '</div>' + lis(e) + '</div>'; }).join('') + '</div>' +
+        '<div class="pied"><div><div class="k">Synonymes</div>' + D.comp.join(', ') + '.</div>' +
+        '<div><div class="k">Origine du mot : la formation</div>' + D.form.map(function (f) { return '<div><b>' + f.an + '.</b> ' + f.t + ', <i>' + f.o + '</i>.</div>'; }).join('') + '</div>' +
+        '<div><div class="k">Langues</div>' + D.lang + '.</div><div><div class="k">Voir aussi</div>' + D.int.join(', ') + '.</div></div></div>'; } },
+
+    { id: 'faces', nom: 'Face A, face B, version claire', pour: 'Restauration, commerce, événementiel, culture, son',
+      idee: 'La liste des titres d’un album : face A, les expériences avec leur durée ; face B, la formation et les atouts. Une onde sonore sous le nom, sans fond de couleur.',
+      attention: ['Trois ou quatre expériences sur la première page.'],
+      html: function () { function ligne(n, c) { return '<div class="ligne"><span class="n">B' + n + '</span><div>' + c + '</div></div>'; } return '<div class="feuille fa"><div class="entete"><div><div class="nom">Camille<br>Martin</div><div class="met">' + D.m + '</div></div><div class="contact">' + contact + '</div></div><div class="prof">' + D.prof + '</div>' + ondeSon() +
+        '<div class="face"><span>Face A · Expériences</span><span>Durée totale : 7 ans et 2 mois</span></div>' + D.exp.map(function (e, i) { return '<div class="piste"><span class="n">A' + (i + 1) + '</span><div><h4>' + e.t + '</h4><div class="qui">' + e.o + '<br>' + e.d + '</div></div>' + lis(e) + '<span class="d">' + durees[i] + '</span></div>'; }).join('') +
+        '<div class="face"><span>Face B · Mes atouts</span></div><div class="faceb">' + D.form.map(function (f, i) { return ligne(i + 1, '<b>' + f.t + '</b><br>' + f.an + ', ' + f.o); }).join('') + ligne(3, '<b>Compétences</b><br>' + D.comp.join(', ')) + ligne(4, '<b>Langues</b><br>' + D.lang) + ligne(5, '<b>Centres d’intérêt</b><br>' + D.int.join(', ')) + '</div></div>'; } },
+
+    { id: 'galerie', nom: 'La salle d’exposition, version claire', pour: 'Artisanat, décoration, mode, métiers d’art, vente',
+      idee: 'Un mur de musée : chaque expérience est un cadre accroché à son clou, avec à côté son étiquette de date et de durée.',
+      attention: ['Très aéré : il porte trois expériences par page, pas davantage.'],
+      html: function () { function cadre(x, y, w, h, i) { var e = D.exp[i]; return pose(x, y, w, xp(e), 'height:' + h + 'px', 'cadre2'); } function cartel(x, y, i) { return pose(x, y, 180, '<b>N° ' + (i + 1) + '</b>' + D.exp[i].d + '<br>' + durees[i], '', 'cartel'); } return '<div class="feuille ga">' + accrochage() +
+        pose(56, 46, 682, '<div class="nom">Camille Martin</div><div class="met">' + D.m + '</div>') +
+        pose(56, 168, 440, D.prof, '', 'prof') + pose(554, 174, 184, contact, 'text-align:right;line-height:1.7', '') +
+        cadre(66, 266, 400, 196, 0) + cartel(520, 266, 0) +
+        cadre(318, 500, 410, 204, 1) + cartel(66, 500, 1) +
+        cadre(66, 742, 360, 140, 2) + cartel(480, 742, 2) +
+        pose(56, 926, 214, '<div class="k">Formation</div>' + D.form.map(function (f) { return '<b>' + f.an + '</b> ' + f.t + '<br>' + f.o; }).join('<br>'), '', 'bas') +
+        pose(300, 926, 214, '<div class="k">Compétences</div>' + D.comp.join('<br>'), '', 'bas') +
+        pose(544, 926, 194, '<div class="k">Langues</div>' + D.lang + '<div class="k" style="margin-top:14px">Centres d’intérêt</div>' + D.int.join(', '), '', 'bas') + '</div>'; } }
+  ];
+  /* Le cadran et la page du dictionnaire sont déjà gardés : ils ne sont plus proposés au choix. */
+  MODELES = MODELES.filter(function (m) { return m.id !== 'cadran' && m.id !== 'dico'; });
+
+  var COULEURS = [['#0b6e8a', 'Bleu canard'], ['#2f7d4f', 'Vert'], ['#7a3b69', 'Prune'], ['#c2571a', 'Orange brûlé'], ['#1f3a6e', 'Bleu nuit'], ['#b3261e', 'Rouge']];
+  var racine = document.documentElement;
+  var puces = document.getElementById('puces');
+  COULEURS.forEach(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'puce'; b.style.background = c[0]; b.title = c[1]; b.setAttribute('aria-label', c[1]); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { racine.style.setProperty('--accent', c[0]); Array.prototype.forEach.call(puces.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+    puces.appendChild(b);
+  });
+
+  var etat = {};
+  var grille = document.getElementById('grille');
+  MODELES.forEach(function (m) {
+    etat[m.id] = { choix: '', mot: '' };
+    var f = document.createElement('section'); f.className = 'fiche';
+    f.innerHTML = '<div class="nomtag"><h3>' + m.nom + '</h3><span class="tag">PDF seulement</span></div><p class="doux"><b>Pour :</b> ' + m.pour + '</p>' +
+      '<div class="cadre" data-id="' + m.id + '" title="Voir en grand">' + m.html() + '</div>' +
+      '<p><b>L’idée.</b> ' + m.idee + '</p>' +
+      '<div><b>À savoir</b><ul>' + m.attention.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="choix" role="group" aria-label="Mon choix pour ' + m.nom + '"><button type="button" data-c="Je garde" aria-pressed="false">Je garde</button><button type="button" data-c="J’écarte" aria-pressed="false">J’écarte</button><button type="button" data-c="À revoir" aria-pressed="false">À revoir</button></div>' +
+      '<textarea placeholder="Un mot si vous voulez (couleur, police, ce que vous changeriez)" aria-label="Un mot sur ' + m.nom + '"></textarea>';
+    grille.appendChild(f);
+    f.querySelectorAll('.choix button').forEach(function (b) { b.addEventListener('click', function () { etat[m.id].choix = b.getAttribute('data-c'); f.querySelectorAll('.choix button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
+    f.querySelector('textarea').addEventListener('input', function (e) { etat[m.id].mot = e.target.value; });
+    f.querySelector('.cadre').addEventListener('click', function () { ouvrir(m); });
+  });
+
+  function ajuster() {
+    document.querySelectorAll('.cadre').forEach(function (c) {
+      var s = c.clientWidth / 794, fe = c.querySelector('.feuille'); fe.style.transform = 'scale(' + s + ')'; c.style.height = (1123 * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', function () { ajuster(); ajusterGrand(); });
+  var voile = document.getElementById('voile'), page = document.getElementById('page'), courant = null;
+  function ajusterGrand() {
+    if (!courant) { return; }
+    var s = Math.min(1.3, (voile.clientWidth - 32) / 794); page.style.width = (794 * s) + 'px'; page.style.height = (1123 * s) + 'px';
+    var fe = page.querySelector('.feuille'); if (fe) { fe.style.transform = 'scale(' + s + ')'; }
+  }
+  function ouvrir(m) { courant = m; page.innerHTML = m.html(); voile.classList.add('ouvert'); voile.scrollTop = 0; ajusterGrand(); document.getElementById('btFermer').focus(); }
+  function fermer() { courant = null; voile.classList.remove('ouvert'); page.innerHTML = ''; }
+  document.getElementById('btFermer').addEventListener('click', fermer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); } });
+  document.getElementById('btSombre').addEventListener('click', function () { document.body.classList.toggle('sombre'); });
+
+  document.getElementById('btCopier').addEventListener('click', function () {
+    var t = 'Mon choix sur les modèles à choisir :\n' + MODELES.map(function (m) { var e = etat[m.id]; return '- ' + m.nom + ' : ' + (e.choix || 'pas de choix') + (e.mot ? ' (' + e.mot + ')' : ''); }).join('\n');
+    var r = document.getElementById('retour'); r.style.display = 'block'; r.textContent = t;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { r.textContent = t + '\n\n(Copié : collez-le dans la conversation.)'; }, function () {}); }
+  });
+  ajuster();
+  document.fonts && document.fonts.ready.then(ajuster);
+})();
+</script>
+</body>
+</html>

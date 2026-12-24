@@ -1813,7 +1813,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // TACHE (P10, retour Denis 2026-09-28) : valeur EFFECTIVE transmise au gabarit --
 // null (jamais touche) suit le mode de presentation (actif par defaut en Mixte),
 // sinon le choix explicite de la personne prime toujours.
-'    afficherMissionsFormation: !!_cvPdfAfficherMissionsFormation,' +
+'    afficherMissionsFormation: _pdfMissionsFormationAffichees(),' +
 '    espacementFormations: _cvPdfEspacementFormations,' +
 '    barresFines: _cvPdfBarresFines,' +
 '    competencesProfessionnellesMax: _cvPdfCompetencesProMax,' +
@@ -1995,8 +1995,17 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  opts.enteteLibre = _cvPdfEnteteLibreMq;' +
 '  opts.textesEdites = _cvPdfTextesEditesMq;' +
 '  Object.keys(_cvPdfChoixMq).forEach(function (k) { opts[k] = _cvPdfChoixMq[k]; });' +
+// CV « Complet » (consigne 1020) : un modèle fait pour lui peut remplacer celui du CV d'une page, qui reste mémorisé tel quel.
+'  if (_pdfModeleCompletPose(document.getElementById("regFormatCV").value) && window.parent._pdfModeleCompletConnu(_cvPdfModeleComplet)) {' +
+'    opts.gabaritMaquette = "complet-" + _cvPdfModeleComplet; opts.gabaritCreatif = "";' +
+'  }' +
 '  return opts;' +
 '}' +
+'var _cvPdfModeleComplet = "";' +
+// Un modèle du CV complet se pose sur « A4 complet » ; ceux qui sont « PDF seulement » se posent aussi sur « A4 une page » (consigne 1030).
+'function _pdfModeleCompletPose(format) { return !!_cvPdfModeleComplet && (format === "A4-integral" || (format === "A4-detaille" && window.parent._pdfModeleSeulementPdf(_cvPdfModeleComplet))); }' +
+'function _pdfModeleCompletCourant() { return _cvPdfModeleComplet; }' +
+'function _pdfChoisirModeleComplet(id) { var v = id || ""; if (v === _cvPdfModeleComplet) { return; } _cvPdfModeleComplet = v; _pdfRafraichir(); if (document.getElementById("regFormatCV").value === "A4-detaille") { _pdfResserrerSiDepasse(true); } _pdfPersisterReglages(); }' +
 // TACHE (extension Essentiel/Integral/A5) : bascule l'affichage des
 // sections de reglages selon le format choisi -- certains reglages n'ont
 // aucun sens hors A4 (colonnes 1/2, formes diagonales, bandeau
@@ -2132,6 +2141,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  try { if (typeof window.parent._enteteApercuPoser === "function") { window.parent._enteteApercuPoser(document.querySelector("#conteneurPage .page-a4")); } } catch (e) { /* un plus */ }' +
 // Hauteur FINALE de l\'en-tete libre (elle grandit apres le rendu, jusqu\'a ~55 px) : sans cela, toutes les mesures « le CV tient-il sur une page ? » des
 // boucles automatiques (missions raccourcies, competences retirees, colonnes) lisaient un CV plus court que celui affiche, qui debordait alors de la page.
+'  try { var pgBas = document.querySelector("#conteneurPage .page-a4"), teteBas = pgBas && pgBas.querySelector(".tete"); if (teteBas) { pgBas.style.setProperty("--tete-bas", Math.round(teteBas.getBoundingClientRect().bottom - pgBas.getBoundingClientRect().top) + "px"); } } catch (e) { /* un plus : la colonne garde son dégradé */ }' +
 '  try { var cvMesure = document.querySelector("#conteneurPage .cv"); if (cvMesure && typeof window.parent._pdfMqApresRendu === "function") { window.parent._pdfMqApresRendu(cvMesure); } } catch (e) { /* un plus */ }' +
 '}' +
 // Poignees rondes sur l'apercu (cvPdfPoigneesCv.js, cote parent) : epaisseur du bandeau et largeur de la colonne, visibles seulement quand le panneau Bandeau ou Colonne est ouvert. Un plus : toute erreur est ignoree.
@@ -2197,6 +2207,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '}' +
 'function _pdfPoserComposition() {' +
 '  try {' +
+'    if (_pdfModeleCompletPose(document.getElementById("regFormatCV").value)) { return; }' +
 '    if (typeof window.parent._compoPoser !== "function") { return; }' +
 '    var page = document.querySelector("#conteneurPage .page-a4");' +
 '    if (page) { window.parent._compoPoser(page, (typeof window.parent._mepCompositionAutorisee === "function") ? window.parent._mepCompositionAutorisee(_cvPdfComposition) : _cvPdfComposition, _cvPdfCompositionTrait); }' +
@@ -2233,6 +2244,24 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // (10) ni « Resume » (1). Le nombre de missions par defaut (ou choisi avec − / +) est un MAXIMUM.
 // LIM-4 : nombre de missions montrees par defaut par experience (2 si le CV compte 3 experiences ou plus, sinon 3) ; regle unique
 // dans modules/cv-core/normaliserDonneesCV.js, jamais un chiffre ecrit ici.
+// CV « Complet » (consigne 1020, 20/12/2026) : le CV peut avoir plusieurs pages. Les pages 2 et suivantes ont une marge en haut, un rappel du nom et du metier en haut, le numero de page en bas
+// (zones de marge de l'impression : Chrome et Edge recents ; ailleurs elles manquent, rien ne casse), et une experience n'est jamais coupee entre deux pages. La page 1 reste pleine page, sans rappel.
+'function _pdfCssPagesSuivantes() {' +
+'  var d = (window.parent && window.parent.dossier) || {};' +
+'  var ident = d.identite || {};' +
+'  var nom = ((ident.prenom || "") + " " + (ident.nom || "")).replace(/\\s+/g, " ").trim();' +
+'  var metier = d.titreCV || d.metierCible || "";' +
+'  var q = String.fromCharCode(39), bs = String.fromCharCode(92);' +
+'  var texte = function (t) { return q + String(t).split(q).join("").split(bs).join("").replace(/\\s+/g, " ").trim() + q; };' +
+'  var police = "font: 700 9pt Arial, Helvetica, sans-serif; color: #444;";' +
+'  var haut = "vertical-align: bottom; padding-bottom: 3mm;";' +
+'  return " @page { margin: 16mm 0 12mm 0;" +' +
+'    " @top-left { content: " + texte(nom) + "; " + police + " " + haut + " padding-left: 14mm; }" +' +
+'    " @top-right { content: " + texte(metier) + "; " + police + " " + haut + " padding-right: 14mm; }" +' +
+'    " @bottom-right { content: counter(page) " + q + " / " + q + " counter(pages); font: 8pt Arial, Helvetica, sans-serif; color: #666; padding-right: 14mm; } }" +' +
+'    " @page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } }" +' +
+'    " .item { break-inside: avoid; page-break-inside: avoid; }";' +
+'}' +
 'function _pdfMissionsDefautNb() {' +
 '  var n = ((typeof window.parent._mepListeExperiencesMoteur === "function") ? window.parent._mepListeExperiencesMoteur() : (window.parent._mepExperiencesMoteur || [])).length;' +
 '  return (typeof window.parent._cvMissionsParDefaut === "function") ? window.parent._cvMissionsParDefaut(n) : 3;' +
@@ -2360,6 +2389,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // la page tient toujours (meme cible que « Mise en page »). Jamais si la personne a personnalise l'ordre (Personnaliser) ou refuse (compProDroite false).
 'function _pdfEssayerCompProDroite(format, resultat) {' +
 '  if (["A4-detaille", "A4-integral", "A4-essentiel"].indexOf(format) === -1) { return resultat; }' +
+'  if (_pdfModeleCompletPose(format)) { return resultat; }' +
 '  if (_cvPdfChoixMq.compProDroite === false) { return resultat; }' +
 '  if (_pdfLireOptions().organisationPerso || _cvPdfChoixMq.ordreColonnes || _cvPdfOrdrePersoRubriques) { return resultat; }' +
 '  _pdfInjecterResultat(resultat);' +
@@ -2381,6 +2411,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '}' +
 'function _pdfEquilibrerColonnes(format, resultat) {' +
 '  if (["A4-detaille", "A4-integral", "A4-essentiel"].indexOf(format) === -1) { return resultat; }' +
+'  if (_pdfModeleCompletPose(format)) { return resultat; }' +
 '  if (_cvPdfCompProDroiteAuto) { return resultat; }' +
 '  _pdfInjecterResultat(resultat);' +
 '  var corps = document.querySelector("#conteneurPage .corps.deux");' +
@@ -2476,7 +2507,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  _pdfPoserComposition();' +
 '  _pdfPoserFormesDeco();' +
 '  setTimeout(function () { if (window.parent && typeof window.parent._mepMajInfoPage === "function") { window.parent._mepMajInfoPage(); } }, 0);' +
-'  document.getElementById("stylePage").textContent = "@page { size: " + resultat.largeurPage + " " + resultat.hauteurPage + "; margin: 0; }";' +
+'  document.getElementById("stylePage").textContent = "@page { size: " + resultat.largeurPage + " " + resultat.hauteurPage + "; margin: 0; }" + ((format === "A4-integral") ? _pdfCssPagesSuivantes() : "");' +
 '  document.getElementById("valeurEchelle").textContent = Math.round(_cvPdfEchelle * 11 * 10) / 10;' +
 '  document.getElementById("regEchelle").value = Math.round(_cvPdfEchelle * 11 * 10) / 10;' +
 '  document.getElementById("valeurEchelleA5").textContent = Math.round(_cvPdfEchelle * 11 * 10) / 10;' +
@@ -2522,6 +2553,17 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // pouvoir cibler des elements qui portent deja le bon contenu edite,
 // jamais le contenu "frais" genere depuis dossier/opts un instant avant
 // de le remplacer sous les yeux de la personne (flash visuel).
+// CV « Complet » (consigne 1020) : le CV est découpé en feuilles (fin de page prévue, « 1 sur 3 » en bas) EN DERNIER, une fois la hauteur finale de l'en-tete connue : sinon le bas de page serait mesuré sur un en-tete encore trop petit.
+// Si la page n'a pas la forme attendue, le CV reste d'un seul tenant et garde le réglage d'impression de _pdfCssPagesSuivantes (posé plus haut).
+'  window.__completPagine = false;' +
+'  try {' +
+'    if (format === "A4-integral" && typeof window.parent._pdfCompletPaginer === "function") {' +
+'      window.__completPagine = !!window.parent._pdfCompletPaginer(document.getElementById("conteneurPage"));' +
+'      if (window.__completPagine) { document.getElementById("stylePage").textContent = "@page { size: " + resultat.largeurPage + " " + resultat.hauteurPage + "; margin: 0; }"; }' +
+'    }' +
+'  } catch (errPages) { /* le CV reste d\'un seul tenant */ }' +
+// Les formes se placent en fonction de la hauteur de la page : posées avant le découpage, elles tombaient trop bas (mesuré sur la feuille d'un seul tenant).
+'  if (window.__completPagine) { _pdfPoserFormesDeco(); }' +
 '  _pdfAssignerIdentifiantsEdition();' +
 '  _pdfReappliquerTextesEdites();' +
 '  if (window.__cvPdfModeGrandApercu) {' +
@@ -5447,8 +5489,13 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 'function _pdfActiverMissionsFormation() {' +
 '  _cvPdfAfficherMissionsFormation = true;' +
 '}' +
+// Missions des formations et certifications : sans choix de la personne (null), le CV « Complet » les montre (tout ce qui a ete fait), le CV d'une page non.
+'function _pdfMissionsFormationAffichees() {' +
+'  if (_cvPdfAfficherMissionsFormation === null) { return document.getElementById("regFormatCV").value === "A4-integral"; }' +
+'  return !!_cvPdfAfficherMissionsFormation;' +
+'}' +
 'function _pdfBasculerAfficherMissionsFormation() {' +
-'  var effectif = !!_cvPdfAfficherMissionsFormation;' +
+'  var effectif = _pdfMissionsFormationAffichees();' +
 '  _cvPdfAfficherMissionsFormation = !effectif;' +
 '  _pdfRafraichir();' +
 // Afficher ces missions allonge le CV : meme resserrement leger que apres un changement d'organisation, seulement si la page deborde (consigne 414).
@@ -5758,6 +5805,9 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  Array.prototype.forEach.call(document.querySelectorAll(".panneau-reglages select, .panneau-reglages input[type=checkbox], .panneau-reglages input[type=color]"), function (el) {' +
 '    etat[el.id] = (el.type === "checkbox") ? el.checked : el.value;' +
 '  });' +
+// La largeur de colonne est un curseur (ni liste ni case) : sans elle, le Word et un apercu rouvert repartaient de 35 % au lieu de la largeur affichee (21/12/2026).
+'  var largeurCol = document.getElementById("regLargeurColonneGauche");' +
+'  if (largeurCol) { etat.regLargeurColonneGauche = largeurCol.value; }' +
 '  return etat;' +
 '}' +
 'function _pdfAppliquerEtat(etat) {' +
@@ -5882,10 +5932,12 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  etat.missionsParFormation = _cvPdfFormationsMissionsParItem;' +
 '  etat.missionsChoisiesFormation = _cvPdfFormationsMissionsChoisies;' +
 '  etat.texteParFormation = _cvPdfFormationsTexteParItem;' +
+'  etat.modeleComplet = _cvPdfModeleComplet;' +
 '  return etat;' +
 '}' +
 'function _pdfAppliquerEtatPersistant(etat) {' +
 '  _pdfAppliquerEtat(etat);' +
+'  _cvPdfModeleComplet = etat.modeleComplet || "";' +
 '  _cvPdfOrdrePersonnalise = etat.ordrePersonnalise || null;' +
 '  _cvPdfCreatifVariante = etat.creatifVariante || null;' +
 '  _cvPdfSobreVariante = _pdfMigrerVarianteSobre(etat.sobreVariante);' +

@@ -509,6 +509,7 @@ En plus, l'outil WebFetch lui-même renvoie régulièrement le **contenu d'une p
 
 ### 9.53 Plusieurs sessions dans le même dossier : jamais `git commit -a`, toujours `git add <fichier>` (2026-10-19)
 - **Symptôme** : un commit de documentation fait avec `git commit -am` a emporté les modifications non commitées d'une autre session (Lexique, module Comprendre les chiffres, outil de veille, tests) sous un faux message. **Cause** : `-a` valide tout ce qui est modifié dans le dossier, pas seulement le fichier de la session ; deux sessions travaillaient en même temps dans le même dépôt. **Règle** : dès qu'une autre session est liée ou active, ne jamais utiliser `commit -a` ni `add -A` ; ajouter seulement les fichiers de sa propre tâche, puis vérifier `git show --stat HEAD` avant de poursuivre. Réparation faite le jour même : `git reset --mixed HEAD~1` (rien perdu, rien poussé) puis nouveau commit du seul fichier concerné.
+- **Rechute le 20/12/2026 (deux fois)** : `git add docs/video_presentation/court` a emporté un scénario d'une autre conversation, puis un fichier partagé (`CONSIGNES_DE_DENIS_A_SUIVRE.md`) a été enregistré en entier avec un paragraphe que l'autre conversation n'avait pas encore validé. **Règle ajoutée** : avant d'enregistrer un fichier partagé (consignes, journal, état des chantiers), lancer `git diff <fichier>` et ne garder que ses propres lignes ; sinon, préparer seulement ses lignes (`git add -p`).
 
 ### 9.54 Un bouton « adopté » dans la barre du bas ne doit jamais ne rien faire, et une suggestion qui ajoute du contenu doit être mesurée (2026-10-19)
 - **Symptôme** : (1) dans « Un CV, plusieurs métiers », « Mettre à jour et continuer » (barre du bas) ne faisait rien : il revalidait la relecture déjà validée et redessinait le même écran. (2) Une suggestion de mise en page « Ajouter 5 compétences » était proposée alors que le CV débordait la page : les suggestions d'équilibre n'étaient pas mesurées comme les autres.
@@ -2320,3 +2321,78 @@ Rappel de 9.304 (20/12/2026) : six nouveaux modèles de Mini CV annoncés après
 - Symptôme : le bouton « un par feuille » montre une feuille à moitié remplie, comme Denis l'avait demandé ; le PDF sortait en petite page A5.
 - Cause : seul l'écran avait été fait ; le fichier produit par ce choix n'avait pas été ouvert.
 - Règle : pour tout choix d'impression, ouvrir le PDF et le Word de chaque valeur et les comparer au dessin du bouton.
+
+## 9.310 Une remarque sur « l’icône » prise pour une remarque sur le CV (20/12/2026)
+
+- Symptôme : Denis écrit que, en choisissant « Complet », « la première page est toute blanche » et que « ça ne reproduit pas le même modèle ». J’ai répondu deux fois sur le CV (modèle, page 1) alors qu’il parlait de l’icône de la maquette : feuille de devant blanche et sans lignes une fois le bouton bleu, différente de celle de « Une page ».
+- Cause : je n’ai pas regardé ce qu’il montrait (l’écran de droite) avant de répondre ; il a dû me renvoyer une capture.
+- Règle : quand Denis parle d’une « icône », d’un « bouton » ou d’une « page » sans autre précision, regarder d’abord l’élément à l’écran (maquette ou application) et reformuler en une phrase ce que je comprends avant de répondre ou de coder. Un bouton sélectionné doit se vérifier dans ses deux états (choisi, non choisi).
+
+## 9.311 Associer des valeurs à des noms par leur position, et écrire une phrase dans une case prévue pour un nombre (21/12/2026)
+
+- Symptôme : un essai de fichier des foyers sans voiture donnait à la Dordogne la valeur d’un autre département ; la carte des loyers affichait des montants qui se chevauchaient.
+- Cause : les noms du fichier modèle rangent la Corse après le Finistère, pas après la Corrèze ; avec moins de cinq lignes, l’écran montre les valeurs en grandes tuiles étroites.
+- Règle : associer un département par son nom ou son code officiel, jamais par son rang, puis comparer deux ou trois valeurs à la page de la source ; dans une ligne de chiffres, valeur courte, et regarder la carte à l’écran.
+
+## 9.312 Changer la structure de la page du CV sans rouvrir le Word (21/12/2026)
+
+- Symptôme : le CV « Complet », découpé en pages, donnait un Word qui s'arrêtait à la première page ; tous les tests étaient verts.
+- Cause : le Word se fabrique à partir de la même page que l'aperçu, mais aucun test automatique ne le lit ; seuls l'écran et le PDF avaient été contrôlés.
+- Règle : tout changement de la page du CV se contrôle sur les trois sorties (écran, PDF, Word ouvert dans Word), sur les 40 modèles, en comptant les pages et les missions.
+
+## 9.313 Un nouveau modèle de CV bâti sur le gabarit commun hérite des réglages du modèle précédent (21/12/2026)
+
+- Symptôme : sur « Bandeau », le nom s’écrivait en noir sur le bleu après certains modèles ; dans le Word, les coordonnées se collaient les unes aux autres.
+- Cause : la couleur d’écriture venait du réglage du modèle d’une page (colonne pâle) ; le Word ne garde pas l’écart entre des éléments posés « à la suite » (inline-block).
+- Règle : un nouveau modèle neutralise les réglages d’habillage hérités et se vérifie après CHACUN des autres modèles ; pour le Word, ranger les éléments côte à côte en colonnes (grid), jamais à la suite.
+
+## 9.314 Un même nom global dans deux fichiers chargés par la page : le second écrase le premier sans aucune erreur (21/12/2026)
+
+- Symptôme : sur les nouveaux modèles de CV complet, le pied de page et la hauteur des feuilles n’avaient plus aucune mise en forme ; aucune erreur, tous les tests verts.
+- Cause : le fichier des modèles déclarait `_PDF_COMPLET_CSS`, déjà utilisé par le fichier du découpage en pages.
+- Règle : avant de nommer une variable ou une fonction globale, la chercher dans tout le dépôt ; un test compare les noms des deux fichiers.
+
+## 9.315 Ce que le Word ne reprend pas : décors ::before posés derrière, traits en ::after, texte seul centré ou poussé par une disposition souple (21/12/2026)
+
+- Symptôme : traits des titres absents, ruban plus court que son titre, métier écrit en blanc sur blanc.
+- Cause : le Word est reconstruit à partir des positions mesurées sur la page ; certaines écritures n’y sont pas lues, et deux textes à la même hauteur sont réunis en une ligne.
+- Règle : traits en vrais éléments, rubans en bloc à la largeur du texte, texte à droite par `text-align` ; chaque nouveau modèle s’ouvre dans Word avant d’être annoncé.
+
+## 9.316 Nouveau type de rendu (CV en plusieurs pages) : le vérifier dans CHAQUE endroit qui montre le CV et pour CHAQUE réglage (21/12/2026)
+
+- Symptôme : le PDF avait toutes les pages, mais « Voir en grand » n’en montrait qu’une, le petit aperçu coupait parfois la deuxième, et 80 réglages restaient cliquables sans rien faire.
+- Cause : seul le chemin d’enregistrement avait été vérifié. Le grand aperçu écrit sa propre feuille, l’aperçu garde la hauteur calculée à l’ouverture.
+- Règle : lister tous les endroits qui montrent le document (petit aperçu, grand aperçu, enregistrement, Word) et actionner chaque réglage sur le nouveau rendu avant de l’annoncer.
+
+## 9.317 Un modèle « à part » (CV complet) ne retire pas un privilège sans l’accord de Denis (21/12/2026)
+
+- Symptôme : les formes et compositions étaient masquées sur les dix modèles du CV complet ; Denis : « il ne doit pas faire exception ».
+- Cause : décision prise seul pour éviter des formes sur du texte, sans la demander ; les formes ont ensuite montré deux pièges (pied de page « Page 1 sur 3 » qui bloquait tous les coins, calque posé avant le découpage en pages donc trop bas).
+- Règle : un nouveau type de CV a les mêmes options que les autres ; si une option pose problème, adapter la règle (ici le pied de page est ignoré par les compositions) au lieu de la retirer.
+
+## 9.318 « Plus riche » pris pour « plus dessiné » : des modèles de CV enfantins (22/12/2026)
+
+- Symptôme : modèle illustré « Ma ville » jugé beaucoup trop graphique et enfantin.
+- Cause : la demande de fantaisie a été comprise comme des paysages et des objets dessinés, alors que les modèles aimés reposent sur la typographie et la construction.
+- Règle : pour un CV, la richesse vient d’une idée de mise en page, avec une couleur d’accent ; aucun décor de livre pour enfants. Comparer chaque nouvelle proposition aux cinq modèles du 21/12 avant de la montrer.
+
+### 9.319 Un article de loi lu sans suivre ses renvois (22/12/2026)
+Symptôme : une carte annonçait que les aides au logement n'étaient pas touchées par la condition d'un an de résidence. C'est faux.
+Cause : seul l'article voté avait été lu. Il modifie la règle des prestations familiales, et la règle des aides au logement renvoie à celle-ci.
+Règle : avant d'écrire qu'une mesure « ne concerne pas » une aide, chercher qui renvoie à l'article modifié et recouper avec un résumé officiel (Vie publique).
+
+### 9.320 Une date de fin laissée « acquise » alors que les associations la contestaient (23/12/2026)
+Symptôme : la fiche AAH et ASS annonçait la fin du cumul au 31 décembre, alors qu’un an de plus avait été annoncé le 17/12. Les veilles des 21 et 22/12 ne l’ont pas vu.
+Cause : la page officielle n’avait pas changé, et la recherche ne portait que sur les textes publiés.
+Règle : pour une carte qui annonce la fin d’un droit, rechercher à chaque veille les annonces récentes (associations du public concerné, presse) jusqu’à la date de fin, pas seulement la page officielle et le Journal officiel.
+
+## 9.321 Un dessin de fond ou un effet sur un bloc de texte fausse le CV et son PDF (23/12/2026)
+- Symptôme : sur le modèle à fond de nuit, le texte clair ressortait sombre ; sur le carnet, le nom était lu après le reste (ou plus du tout) par les logiciels de tri.
+- Cause : la protection de lisibilité (`cvPdfLisibilite.js`) ne voit pas un dessin posé derrière (voir aussi 9.256) ; dans le PDF, une ombre (`filter`) change le texte en image, et un découpage (`clip-path`) fait écrire le bloc après les autres.
+- Règle : sous un dessin, donner à la page une couleur de fond unie qui dit si elle est claire ou foncée ; ne jamais mettre `filter` ni `clip-path` sur un bloc qui contient du texte (dessiner la forme en image de fond). Vérifier avec `verifierLecturePdf.js`.
+
+## 9.322 Les intertitres « ## » d’une fiche ne s’affichent que dans une fiche d’aide (23/12/2026)
+- Symptôme : une fiche de droit écrite avec des « ## » et des « > » montrait ces signes à l’écran, alors que tous les tests étaient verts.
+- Cause : la mise en forme en blocs ne s’applique qu’aux fiches avec « ## En bref », qui entrent aussi dans « Les aides ».
+- Règle : une fiche qui n’est pas une aide s’écrit avec des titres en gras, sans « ## » ni « > » ; toute nouvelle fiche se regarde à l’écran avant d’être enregistrée.
+

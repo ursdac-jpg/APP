@@ -202,20 +202,55 @@ function _formesDecoCoinsLibres(id, ctx) {
   ['hg', 'hd', 'bg', 'bd'].forEach(function (coin) {
     var f = _formesDecoCompoSurCoin(id, coin, ctx); if (!f) { sortie[coin] = false; return; }
     var b = _formesDecoBoiteCompo(f, ctx), libre = true;
-    interdits.forEach(function (z) { if (z && z.w > 0 && z.h > 0 && b.x < z.x + z.w + 6 && b.x + b.w + 6 > z.x && b.y < z.y + z.h + 6 && b.y + b.h + 6 > z.y) { libre = false; } });
+    interdits.forEach(function (z) { if (z && !z.pied && z.w > 0 && z.h > 0 && b.x < z.x + z.w + 6 && b.x + b.w + 6 > z.x && b.y < z.y + z.h + 6 && b.y + b.h + 6 > z.y) { libre = false; } });
     sortie[coin] = libre;
   });
   return sortie;
 }
+// La partie de la boîte qui est dans la page est-elle surtout (40 % et plus) sur du foncé ?
+function _formesDecoDansLeFonce(b, ctx) {
+  var sombres = (ctx && ctx.sombres) || [], pageL = (ctx && ctx.pageL) || _FORMES_DECO.PAGE_L, pageH = (ctx && ctx.pageH) || _FORMES_DECO.PAGE_H;
+  var x0 = Math.max(0, b.x), y0 = Math.max(0, b.y), x1 = Math.min(pageL, b.x + b.w), y1 = Math.min(pageH, b.y + b.h);
+  if (!sombres.length || x1 <= x0 || y1 <= y0) { return false; }
+  var couvert = 0;
+  sombres.forEach(function (z) { couvert = Math.max(couvert, Math.max(0, Math.min(x1, z.x + z.w) - Math.max(x0, z.x)) * Math.max(0, Math.min(y1, z.y + z.h) - Math.max(y0, z.y))); });
+  return couvert >= 0.4 * (x1 - x0) * (y1 - y0);
+}
+// Les zones FONCÉES de la page affichée : fond d'un élément (ou premier ton de son dégradé), et aplat posé par « ::before » (colonne colorée du CV complet).
+function _formesDecoZonesSombres(pageEl) {
+  var vue = pageEl.ownerDocument.defaultView, zones = [];
+  var fonce = function (s) {
+    var c = String(s.backgroundColor).match(/[\d.]+/g);
+    if (!c || (c.length > 3 && +c[3] < 0.5)) { c = String(s.backgroundImage).indexOf('gradient') === -1 ? null : (String(s.backgroundImage).match(/rgba?\(([^)]*)\)/) || [0, ''])[1].match(/[\d.]+/g); }
+    if (c && /^color\(/.test(String(s.backgroundColor))) { c = [c[0] * 255, c[1] * 255, c[2] * 255]; }   // « color(srgb 0.92 0.94 0.96) » : valeurs de 0 à 1
+    return !!c && !(+s.opacity < 0.5) && (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) <= 110;
+  };
+  var ajouter = function (b) { if (b.w > 8 && b.h > 8) { zones.push(b); } };
+  [pageEl].concat(Array.prototype.slice.call(pageEl.querySelectorAll('*'))).forEach(function (e) {
+    if (e.closest('.formes-deco, .forme-deco-edition')) { return; }
+    var boite = _formesDecoBoiteDansPage(pageEl, e), av = vue.getComputedStyle(e, '::before');
+    if (fonce(vue.getComputedStyle(e))) { ajouter(boite); }
+    if (av.content !== 'none' && av.position === 'absolute' && fonce(av)) { ajouter({ x: boite.x + (parseFloat(av.left) || 0), y: boite.y + (parseFloat(av.top) || 0), w: parseFloat(av.width) || 0, h: parseFloat(av.height) || 0 }); }
+  });
+  return zones;
+}
 // Une composition au hasard, dans un coin qui ne couvre aucun texte (rien si aucun coin n'est libre). `rnd` remplacable par un essai.
+var _formesDecoDerniereCompo = '';
 function _formesDecoCompositionAuHasard(ctx, rnd) {
   rnd = rnd || Math.random;
   var paires = [];
   _FORMES_DECO.COMPOSITIONS.forEach(function (C) { var libres = _formesDecoCoinsLibres(C.id, ctx); ['hg', 'hd', 'bg', 'bd'].forEach(function (c) { if (libres[c]) { paires.push([C.id, c]); } }); });
   if (!paires.length) { return []; }
+  // Une composition claire posée sur une zone foncée (`ctx.sombres` : colonne bleu nuit...) ne se voit pas : ces coins ne sont pris qu'à défaut d'autres.
+  var visibles = paires.filter(function (x) { return !_formesDecoDansLeFonce(_formesDecoBoiteCompo(_formesDecoCompoSurCoin(x[0], x[1], ctx), ctx), ctx); });
+  if (visibles.length) { paires = visibles; }
+  // Jamais deux fois de suite la même composition (Denis, 21/12/2026) : la dernière tirée et celle qui est posée (`ctx.eviter`) sont écartées, sauf si aucune autre ne tient.
+  var ecartees = [_formesDecoDerniereCompo, ctx && ctx.eviter], autres = paires.filter(function (x) { return ecartees.indexOf(x[0]) === -1; });
+  if (autres.length) { paires = autres; }
   var p = paires[Math.floor(rnd() * paires.length) % paires.length], f = _formesDecoCompoSurCoin(p[0], p[1], ctx), r = rnd();
   if (r < 0.4) { f.couleur = 'cv'; } else if (r < 0.55) { f.couleur = 'gris'; } else { f.couleur = 'claire'; f.teinte = _FORMES_DECO.TEINTES[Math.floor(rnd() * _FORMES_DECO.TEINTES.length) % _FORMES_DECO.TEINTES.length]; }
   if (rnd() < 0.15) { f.style = 'contour'; }
+  _formesDecoDerniereCompo = p[0];
   return _formesDecoNormaliser([f]);
 }
 // Le mode d'une liste de formes : 'aucune' (liste vide), 'compo' (une composition en fait partie), sinon 'figures'.
@@ -666,7 +701,8 @@ function _formesDecoPoserContours(pageEl, l, ctx) {
   });
 }
 // Pose (ou retire) le calque sur une page : remplace l'ancien. Sans forme, la page est laissee exactement comme elle etait.
-function _formesDecoPoser(pageEl, liste) {
+// `hauteurPage` : pour un CV complet montré d'un seul tenant, les formes se placent sur la hauteur d'une page (la première), pas sur toute la feuille.
+function _formesDecoPoser(pageEl, liste, hauteurPage) {
   if (!pageEl || !pageEl.querySelector) { return; }
   pageEl.__copieVide = null;   // la copie du CV (formes vide et contour) est reprise a chaque pose : la page a pu changer depuis (hauteur de l'en-tete...)
   var ancien = pageEl.querySelector('.formes-deco');
@@ -675,8 +711,10 @@ function _formesDecoPoser(pageEl, liste) {
   if (!l.length) { return; }
   var vue = pageEl.ownerDocument.defaultView;
   if (vue && vue.getComputedStyle(pageEl).position === 'static') { pageEl.style.position = 'relative'; }   // les formes se placent par rapport a la page
-  var ctx = _formesDecoMesurer(pageEl);
+  var ctx = _formesDecoMesurer(pageEl), bornee = !!hauteurPage && hauteurPage < ctx.pageH;
+  if (bornee) { ctx.pageH = hauteurPage; }
   pageEl.insertAdjacentHTML('beforeend', _formesDecoHtml(l, ctx));
+  if (bornee) { var calque = pageEl.querySelector('.formes-deco'); calque.style.bottom = 'auto'; calque.style.height = hauteurPage + 'px'; }
   _formesDecoPoserVides(pageEl, l, ctx);
   _formesDecoPoserContours(pageEl, l, ctx);
 }

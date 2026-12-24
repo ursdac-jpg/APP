@@ -12,6 +12,8 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 ## 0. Photo actuelle - mise à jour 2026-12-07 (chaque chantier porte sa propre date ; les blocs les plus récents sont en tête)
 
+**[EN COURS, 22/12/2026 au soir] Cinq modèles de CV « PDF seulement » (consignes 1030 et 1031) : reprise à lire en premier dans `docs/CHANTIER_MODELES_PDF_SEULEMENT.md`.** Modèles codés dans les trois formats et vérifiés ; l'ordre du texte du PDF est remis en ordre en A4, reste le A5, puis une mention « courriel ou main propre » pour ce qui reste risqué.
+
 **Complément d'information dans « Lire et valider » (13/12/2026, consigne 884) : FAIT.** Denis y dépose ce qu'il trouve, la tournée le vérifie et prépare les fiches (`outils/veilleComplements.js`, `docs/tournee/0-depart.md` point 7). Premier usage réel à faire par Denis.
 
 **La tournée de Claude (outil de veille) : CLOS le 12/12/2026** (consignes 818 à 829). Toute la maintenance passe par le bouton « La tournée » : veille, fiches, chiffres, Lexique, adresses, « Qui fait quoi », tâches programmées ; second message « mise en ligne ». Premier lancement réel à faire par Denis ; ne rouvrir que sur un défaut constaté. Voir `docs/CHANTIER_TOURNEE_DE_CLAUDE_2026-12-12.md`.
@@ -20,7 +22,7 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 ### [CLOS le 20/12/2026, validé par Denis] Boutons de l’accueil qui se rangent et ressortent un par un (consigne 1017) `[effort : haut]`
 
-Codé, testé, mis en ligne et validé par Denis. Ajouts du même jour (consigne 1021 : remplissage bleu avant le rangement, contour retiré), à essayer par Denis, pas encore en ligne. Ne pas rouvrir sauf dysfonctionnement signalé. Seule suite, à part : les films (`docs/TACHES_VALIDEES.md`). Détail : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
+Codé, testé, mis en ligne et validé par Denis. Ajouts du même jour (consigne 1021 : remplissage bleu avant le rangement, contour retiré), en ligne et validés par Denis. Consigne 1023 du 21/12 (haut-parleur visible tant qu’il y a des nouveautés) : en ligne et validée par Denis le 21/12. Ne pas rouvrir sauf dysfonctionnement signalé. Film de présentation retourné et en ligne le 21/12, tâche des films fermée. Détail : `docs/CHANTIER_BOUTONS_ACCUEIL.md`.
 
 ### [CLOS le 20/12/2026, décision de Denis] Changements récents, rangement des mesures et aide aux démarches en ligne (consignes 1010 et 1012)
 

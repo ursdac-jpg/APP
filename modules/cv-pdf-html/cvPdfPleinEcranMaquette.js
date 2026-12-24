@@ -129,7 +129,7 @@ function _mqTexteAideBase() {
     : m.texte ? 'Cliquez dans le CV pour corriger un texte.'
     : m.couleurs ? 'Toutes les zones colorées sont entourées : cliquez sur celle dont vous voulez changer la couleur.'
     : m.rubriques ? 'Prenez une rubrique par sa poignée ⠿ et déposez-la sur une ligne bleue (nouvelle ligne) ou sur une case « à côté » ; tirez ↕ pour régler l’espace au-dessus ; cliquez sur son titre pour sa taille, son interligne et son espace. Elle n’est déposée qu’au relâchement (Échap : on annule).'
-    : 'Vous agissez directement sur le CV. Cliquez sur un fond coloré pour changer sa couleur.';
+    : 'Vous agissez directement sur le CV.' + (_mqCompletAffiche() ? ' Cliquez sur un titre de rubrique pour régler sa taille.' : ' Cliquez sur un fond coloré pour changer sa couleur.');
 }
 
 function _mqEnteteEtat() {
@@ -367,16 +367,26 @@ function _mqBrancher(d, feuille) {
   // remplace) ; un panneau memorise au moment du rendu serait detache et le geste serait perdu (2026-09-26).
   var pan = function () { return _mqPanneau(); };
   // « Photo et frise » : nom et coordonnees sont dans la colonne (pas d'en-tete libre) : l'outil « Regler l'en-tete » n'a rien a regler.
-  _mqOutilDisponible('mqTEntete', !feuille.classList.contains('cv-photo'), 'Sans effet : sur ce modèle, le nom et les coordonnées sont dans la colonne, il n’y a pas d’en-tête à régler.');
+  // Un modèle du CV « Complet » fixe son en-tête et la place de ses rubriques : les outils qui n'y changent rien sont grisés (mesurés sur les dix, 21/12/2026).
+  var complet = _mqCompletAffiche();
+  _mqOutilDisponible('mqTEntete', !complet && !feuille.classList.contains('cv-photo'), complet ? 'Sans effet : ce modèle du CV complet a son propre en-tête.' : 'Sans effet : sur ce modèle, le nom et les coordonnées sont dans la colonne, il n’y a pas d’en-tête à régler.');
   _mqEl('mqTEcarter').style.display = (_mqPlein.mode.entete && feuille.querySelector('.rc-boxes.libre')) ? '' : 'none';
   _mqEl('mqTEntete').innerHTML = feuille.classList.contains('cv-rect') ? '&#10530; R&eacute;gler l&rsquo;en-t&ecirc;te et les rectangles' : '&#10530; R&eacute;gler l&rsquo;en-t&ecirc;te';
   var m = _mqPlein.mode;
+  // Au téléphone rien ne s'affiche au survol : une phrase, en haut des outils, explique les boutons gris.
+  var note = _mqEl('mqNoteComplet'), outils = document.querySelector('#mqPleinRacine .plein-outils');
+  if (note && !complet) { note.remove(); }
+  if (!note && complet && outils) {
+    outils.insertAdjacentHTML('afterbegin', '<p class="ms-note-a5" id="mqNoteComplet">En gris : sans effet sur ce modèle du CV complet. Pour les retrouver, choisissez « Comme mon CV d’une page ».</p>');
+  }
   // Espaces entre rubriques : outils grises (jamais masques) quand ils n'ont rien a faire.
-  _mqOutilDisponible('mqTEspacer', _mqUnitesRubriques(feuille).unites.length > 1, 'Sans effet : ce modèle n’a pas plusieurs rubriques à espacer.');
+  // CV « Complet » : seule une colonne de côté se répartit sur la hauteur de la page ; la partie large, sur plusieurs pages, n'a rien à répartir.
+  var aEspacer = _mqUnitesRubriques(feuille), sansPlace = complet && !aEspacer.deux && feuille.scrollHeight > 1125;
+  _mqOutilDisponible('mqTEspacer', aEspacer.unites.length > 1 && !sansPlace, sansPlace ? 'Sans effet : le CV complet a plusieurs pages, il n’y a pas d’espace à répartir.' : 'Sans effet : ce modèle n’a pas plusieurs rubriques à espacer.');
   _mqOutilDisponible('mqTEspRaz', _mqEspacesActuels().length > 0, 'Aucun espace réglé pour l’instant.');
   // Couleur par zone (2026-09-29) : zones marquees ; le bouton n'existe que si le modele a au moins un fond colore modifiable.
   _mqMarquerZones(feuille);
-  _mqOutilDisponible('mqTCouleurs', !!feuille.querySelector('[data-zc]:not([data-zc="titres"])'), 'Sans effet : ce modèle n’a pas de zone colorée à modifier.');
+  _mqOutilDisponible('mqTCouleurs', !!feuille.querySelector('[data-zc]:not([data-zc="titres"])'), complet ? 'Sur le CV complet, la couleur se change avec « Couleur », dans les réglages.' : 'Sans effet : ce modèle n’a pas de zone colorée à modifier.');
   feuille.addEventListener('click', function (ev) {
     if (!m.couleurs && (m.deplacer || m.retirer || m.retirerRubrique || m.texte || m.entete || m.rubriques)) { return; } // un autre outil est actif : aucun conflit
     var t = ev.target, el = t.closest && t.closest('[data-zc]');
@@ -479,7 +489,7 @@ function _mqBrancher(d, feuille) {
   // En-tete libre : deplacer, elargir, changer la hauteur
   if (m.entete) { _mqBrancherEntete(d, feuille); }
   // Deplacer les rubriques a la souris : le bouton n'existe que pour les modeles a gabarit commun (colonnes ou groupes de rubriques)
-  _mqOutilDisponible('mqTRubriques', _mqUnitesRubriques(feuille).unites.length > 0, 'Sans effet : ce modèle a sa propre disposition, ses rubriques ne se déplacent pas.');
+  _mqOutilDisponible('mqTRubriques', !complet && _mqUnitesRubriques(feuille).unites.length > 0, 'Sans effet : ce modèle a sa propre disposition, ses rubriques ne se déplacent pas.');
   if (m.rubriques) { _mqBrancherRubriques(d, feuille); }
 }
 
@@ -1092,7 +1102,7 @@ function _mqEspacerAuto(portee) {
   _mqPlein.histRub.push(p._pdfMqEtatDisposition());
   var r = _mqEspacerRubriques({ portee: portee, panneau: p, feuille: _mqFeuille, rendre: _mqRendu });
   _mqToast(r
-    ? 'Rubriques espacées (' + r.parties.join(', ') + '). Le CV reste sur une page.' + (r.bloque.length ? ' Une colonne est trop courte pour être étirée davantage.' : '') + (r.fige ? ' La disposition des colonnes est gardée telle qu’elle est (« Disposition automatique » la rend à l’automatique).' : '')
+    ? 'Rubriques espacées (' + r.parties.join(', ') + ').' + (_mqCompletAffiche() && String((dossier.reglagesMiseEnPageCV || {}).format || '') === 'a4-integral' ? '' : ' Le CV reste sur une page.') + (r.bloque.length ? ' Une colonne est trop courte pour être étirée davantage.' : '') + (r.fige ? ' La disposition des colonnes est gardée telle qu’elle est (« Disposition automatique » la rend à l’automatique).' : '')
     : 'Il n’y a pas assez de rubriques à espacer ici.');
 }
 function _mqEspacerRaz() {
@@ -1176,6 +1186,21 @@ function _mqRetirerAncienApresDessin(ancien, jeton) {
   setTimeout(retirer, 900);   // onglet en arriere-plan : les images d'ecran ne tombent pas, on retire quand meme
 }
 
+// Découpe le CV « Complet » en feuilles dans le grand aperçu ouvert en simple lecture. Renvoie false (rien n'a changé) dans tous les autres cas.
+function _mqDecouperEnLecture(d) {
+  var racine = _mqEl('mqPleinRacine');
+  if (!racine || !racine.classList.contains('mq-lecture') || typeof _pdfCompletPaginer !== 'function') { return false; }
+  if (String((dossier.reglagesMiseEnPageCV || {}).format || '') !== 'a4-integral') { return false; }
+  try {
+    if (!_pdfCompletPaginer(d.body)) { return false; }
+  } catch (e) { return false; }
+  var st = d.createElement('style'); st.textContent = '.page-a4.cplt { margin: 0 auto 18px !important; }'; d.head.appendChild(st);
+  return true;
+}
+
+// Un modèle fait pour le CV « Complet » est-il affiché ? (« Comme mon CV d’une page » garde le modèle du CV d'une page, avec tous ses outils.)
+function _mqCompletAffiche() { return typeof _mepCompletAffiche === 'function' && _mepCompletAffiche(); }
+
 // Ecrit la feuille dans l'iframe du plein ecran, a partir du rendu courant du panneau.
 function _mqRendu() {
   var w = _mqPanneau(), f = _mqEl('mqFrame'); if (!w || !f) { return; }
@@ -1204,12 +1229,25 @@ function _mqRendu() {
   try { if (typeof _compoPoser === 'function' && typeof _mepComposition === 'function') { _compoPoser(feuille, _mepCompositionAutorisee(_mepComposition()), _mepCompositionTrait()); } } catch (e) { /* un plus : jamais bloquer le grand apercu */ }
   try { if (typeof _decorPoser === 'function' && typeof _mepDecor === 'function' && !_mepComposition()) { _decorPoser(feuille, _mepDecorAutorise(_mepDecor())); } } catch (e) { /* un plus : jamais bloquer le grand apercu */ }
   try { if (typeof _croisementPoser === 'function' && typeof _mepCroisement === 'function' && !_mepComposition()) { _croisementPoser(feuille, _mepCroisementAutorise(_mepCroisement())); } } catch (e) { /* un plus : jamais bloquer le grand apercu */ }
-  try { if (typeof _formesDecoPoser === 'function' && typeof _mepFormesDeco === 'function') { _formesDecoPoser(feuille, _mepFormesDeco()); } } catch (e) { /* un plus : jamais bloquer le grand apercu */ }
+  // CV « Complet » en simple lecture : découpé en feuilles, comme le petit aperçu et le PDF (avant le 21/12/2026, il était montré d'un seul tenant). Avec les outils de retouche,
+  // la feuille reste d'un seul tenant : ils agissent sur elle.
+  var decoupe = _mqDecouperEnLecture(d);
+  // Les formes se posent après le découpage, sur la première page ; CV complet d'un seul tenant (outils de retouche) : sur la hauteur de la première page.
+  try { if (typeof _formesDecoPoser === 'function' && typeof _mepFormesDeco === 'function') { _formesDecoPoser(decoupe ? d.querySelector('.page-a4') : feuille, _mepFormesDeco(), String((dossier.reglagesMiseEnPageCV || {}).format || '') === 'a4-integral' ? 1122 : 0); } } catch (e) { /* un plus : jamais bloquer le grand apercu */ }
+  if (decoupe) {
+    _mqEl('mqPage').textContent = '';
+    f.style.height = (d.body.scrollHeight + 30) + 'px';
+    _mqAjusterEchelle();
+    _mqRetirerAncienApresDessin(echange.ancien, echange.jeton);
+    return;
+  }
   var h = feuille.scrollHeight, pages = h > 1125 ? 2 : 1;
-  if (pages === 2) {
+  // CV « Complet » avec les outils : le vrai nombre de pages est celui du petit aperçu, découpé ; la ligne « fin de la page 1 » d'une feuille d'un seul tenant serait fausse.
+  var feuilles = String((dossier.reglagesMiseEnPageCV || {}).format || '') === 'a4-integral' && typeof _cvPagesA4 === 'function' ? _cvPagesA4(w.document).length : 0;
+  if (pages === 2 && !feuilles) {
     var mp = d.createElement('div'); mp.className = 'marque-page'; mp.style.top = '1123px'; mp.innerHTML = '<span>fin de la page 1 (estimation)</span>'; feuille.appendChild(mp);
   }
-  _mqEl('mqPage').textContent = pages === 1 ? 'Estimation : le CV tient sur 1 page' : 'Estimation : le CV occupe environ 2 pages';
+  _mqEl('mqPage').textContent = feuilles > 1 ? 'CV complet : ' + feuilles + ' pages, montrées ici à la suite' : (pages === 1 || feuilles === 1 ? 'Estimation : le CV tient sur 1 page' : 'Estimation : le CV occupe environ 2 pages');
   f.style.height = (h + 30) + 'px';
   _mqAjusterEchelle();
   _mqBrancher(d, feuille);
@@ -1547,7 +1585,7 @@ function ouvrirPleinEcranMaquette(cible, options) {
   document.body.appendChild(racine);
 
   _mqEl('mqRetour').onclick = fermerPleinEcranMaquette;
-  _mqEl('mqPlusOptions').onclick = function () { racine.classList.remove('mq-lecture'); _mqEl('mqRetour').innerHTML = '&larr; Revenir aux r&eacute;glages'; _mqEl('mqHint').textContent = _mqTexteAide(); _mqAjusterEchelle(); };
+  _mqEl('mqPlusOptions').onclick = function () { racine.classList.remove('mq-lecture'); _mqEl('mqRetour').innerHTML = '&larr; Revenir aux r&eacute;glages'; _mqEl('mqHint').textContent = _mqTexteAide(); _mqRendu(); };
   // Téléphone seulement (le bouton est masqué ailleurs par la feuille de style) : bascule entre la page entière et la page agrandie à 150 %.
   _mqEl('mqAgrandir').onclick = function () {
     _mqPlein.agrandi = !_mqPlein.agrandi;

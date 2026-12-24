@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr" data-route="resultats">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : faire relire ma lettre</title>
+<link rel="stylesheet" href="../vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/mise-en-page-maquette.css">
+<style>
+  body { padding-bottom: 90px; }
+  .maq-page { max-width: 1010px; margin: 0 auto; padding: 16px 12px; }
+  .maq-rangee { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .maq-aide { font-size: .88rem; color: var(--text-muted, #6c757d); margin: .5rem 0 0; }
+  .maq-bloc { margin-top: 1rem; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1rem; }
+  .maq-etape { font-weight: 700; margin: 1rem 0 .5rem; }
+  .maq-lettre { border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.3rem; white-space: pre-line; font-family: Georgia, serif; line-height: 1.55; }
+  .maq-note { margin: .6rem 0; border: 1px solid var(--border); border-radius: 8px; padding: .7rem .9rem; font-size: .92rem; }
+  .maq-bas { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 12px 20px; background: var(--bg-card, #fff); border-top: 1px solid var(--border); z-index: 5; }
+  .carte-version-lettre { flex: 1 1 190px; max-width: 250px; }
+  /* Panneau de la maquette (pas dans l'application) */
+  #reglages { position: fixed; right: 12px; bottom: 80px; z-index: 20; width: 250px; background: #222; color: #fff; border-radius: 10px; padding: 8px 12px; font: 13px/1.4 system-ui, sans-serif; }
+  #reglages summary { cursor: pointer; font-weight: 700; }
+  #reglages label { display: block; margin-top: 8px; }
+  #reglages select { width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="maq-page">
+  <h1 class="text-center">📄 Ma lettre de motivation rapide</h1>
+
+  <!-- Emplacement B : sur l'écran « Réponse bien reçue », avant de voir la lettre -->
+  <div id="ecranB" hidden>
+    <div class="assistant-rect ouvert">
+      <div class="assistant-rect-tete" style="cursor:default;"><span class="assistant-rect-ico" aria-hidden="true">📥</span><span class="assistant-rect-titre">Importer la réponse</span></div>
+      <div class="assistant-rect-corps">
+        <div class="fc"><div class="fc-etat fc-recu" role="status"><div class="fc-grand">✓ Réponse bien reçue</div><ul class="fc-verifs"><li>✓ La réponse est complète.</li></ul></div></div>
+        <div id="ancreB"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emplacement A : sur la page de la lettre, sous les versions -->
+  <div id="ecranA">
+    <div class="assistant-rect ouvert">
+      <div class="assistant-rect-tete" style="cursor:default;"><span class="assistant-rect-ico" aria-hidden="true">📰</span><span class="assistant-rect-titre">La mise en page</span></div>
+      <div class="assistant-rect-corps">
+        <div class="mb-3">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:0.6rem;">✉️ Versions proposées</h3>
+          <div id="cartes" style="display:flex;gap:0.75rem;flex-wrap:wrap;"></div>
+          <div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--border);">
+            <div class="maq-rangee">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="btnModifier">✏️ Modifier le texte</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="btnRelire" aria-expanded="false">🔎 Faire relire ma lettre</button>
+            </div>
+            <p class="maq-aide" id="aideRelire">ChatGPT vous pose trois questions, puis réécrit votre lettre. Rien n’est effacé.</p>
+            <div id="edition" class="mt-3" hidden><textarea class="form-control" rows="9" id="zoneEdition"></textarea></div>
+            <div id="ancreA"></div>
+          </div>
+        </div>
+        <h3 style="font-size:0.95rem;font-weight:700;">Aperçu <span class="maq-aide">(simplifié dans la maquette)</span></h3>
+        <div class="maq-lettre" id="apercu"></div>
+        <p class="maq-aide" id="mots"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Le bloc qui s'ouvre dans la page -->
+<div id="bloc" class="maq-bloc" hidden>
+  <h3 style="font-size:1.05rem;font-weight:700;">🔎 Faire relire ma lettre</h3>
+  <p>ChatGPT relit <strong id="nomVersion">la version 1</strong>, vous dit ce qui est bien, puis vous pose <strong>trois questions</strong> sur votre travail. Avec vos réponses, il réécrit la lettre.</p>
+  <p class="maq-aide">Votre lettre actuelle est gardée. La nouvelle s’ajoute à côté, vous choisissez.</p>
+
+  <div id="etapes">
+    <div class="maq-etape">1. Envoyer la demande</div>
+    <button type="button" class="btn btn-primary" id="btnAller">Aller sur ChatGPT →</button>
+    <p class="maq-aide" id="suiteAller">L’application copie la demande pour vous. Sur ChatGPT, collez-la puis envoyez.</p>
+
+    <div class="maq-etape">2. Répondre à ChatGPT</div>
+    <p style="margin-bottom:.4rem;">Répondez avec vos mots, même en quelques mots. Si vous ne savez pas, écrivez « je ne sais pas ».</p>
+    <div class="maq-note">
+      <strong>Exemple de questions et de réponses</strong>
+      <p style="margin:.4rem 0 0;">Quels produits ou matériels utilisiez-vous le plus souvent ?<br><em>« le chariot, les lavettes de couleur, une couleur pour les toilettes et une autre pour le reste »</em></p>
+      <p style="margin:.4rem 0 0;">Comment faisiez-vous pour nettoyer une chambre ?<br><em>« je vidais la poubelle, je fesais le lit propre, je désinfectais les poignées et le sol en dernier »</em></p>
+    </div>
+    <p class="maq-aide">Les fautes ne comptent pas : ChatGPT les corrige dans la lettre.</p>
+
+    <div class="maq-etape">3. Rapporter la lettre</div>
+    <p style="margin-bottom:.4rem;">Quand ChatGPT a écrit la lettre, copiez <strong>toute</strong> sa dernière réponse et revenez ici.</p>
+    <div class="fc">
+      <div class="fc-bande" id="bande" hidden><p>Vous revenez de <strong>ChatGPT</strong>. Sa réponse est copiée : cliquez sur « Coller la réponse ».</p></div>
+      <div class="fc-action">
+        <button type="button" class="fc-gros" id="btnColler" disabled>📋 Coller la réponse <span class="fc-auto nom-large">(opération automatique)</span></button>
+        <div class="fc-sous" id="sous">D’abord l’étape 1.</div>
+      </div>
+    </div>
+    <div class="fc-averifier" role="alert" id="erreur" hidden><span aria-hidden="true">✋</span> <span><strong>Ce n’est pas encore la lettre.</strong> Vous avez peut-être copié les questions. Retournez sur ChatGPT, répondez-lui, puis copiez la lettre qu’il écrit.</span></div>
+    <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="btnFermer">Fermer sans relire</button>
+  </div>
+
+  <div id="recu" class="fc" hidden>
+    <div class="fc-etat fc-recu" role="status"><div class="fc-grand">✓ Nouvelle lettre reçue</div><ul class="fc-verifs"><li>✓ Elle est ajoutée dans « Versions proposées » et sélectionnée.</li></ul></div>
+    <div class="fc-averifier" role="alert" id="alerte" hidden><span aria-hidden="true">✋</span> <span><strong>La demande de rencontre a disparu.</strong> Ajoutez-la avec « Modifier le texte », ou gardez votre première lettre.</span></div>
+    <div class="fc-averifier" role="note"><span aria-hidden="true">🔍</span> <span><strong>À vérifier :</strong> tout ce qui est écrit doit être vrai. Comparez avec votre première lettre et gardez celle qui vous ressemble.</span></div>
+  </div>
+</div>
+
+<div class="maq-bas">
+  <button type="button" class="btn btn-outline-primary">← Retour</button>
+  <button type="button" class="btn btn-outline-primary">⌂ Accueil</button>
+  <button type="button" class="btn btn-primary" id="btnBas">Valider la lettre →</button>
+</div>
+
+<details id="reglages" open>
+  <summary>Réglages de la maquette</summary>
+  <label>Où placer le bouton
+    <select id="rPlace"><option value="A">A. Sous les versions (conseillé)</option><option value="B">B. Juste après le collage</option></select>
+  </label>
+  <label>Ce que la personne colle
+    <select id="rCas"><option value="ok">La nouvelle lettre</option><option value="questions">Les questions, par erreur</option><option value="sans">Une lettre sans demande de rencontre</option></select>
+  </label>
+  <label>Couleurs
+    <select id="rTheme"><option value="">Clair</option><option value="sombre">Sombre</option></select>
+  </label>
+  <label><button type="button" id="rZero" style="width:100%">Recommencer</button></label>
+</details>
+
+<script>
+// Textes réels : lettres, questions et réponse de ChatGPT sans compte, essais du 23/12/2026 (personne et réponses fictives).
+var LETTRES = [
+  { nom: 'Version 1', axe: 'Un moment à l’EHPAD', texte: "Madame, Monsieur,\n\nUne fois à l’EHPAD, une dame pleurait parce que sa chambre sentait mauvais. J’ai tout nettoyé et aéré, et après elle m’a dit merci. Je souhaite retrouver ce travail concret chez Nettoyage Plus, comme agent d’entretien dans vos bureaux à Limoges.\n\nDe 2019 à 2023, à l’EHPAD Les Tilleuls à Limoges, j’entretenais les chambres et les couloirs et je triais le linge. Une chambre propre et agréable compte beaucoup pour les personnes qui y vivent. J’ai aussi travaillé chez des particuliers, où je faisais le ménage et le repassage. Je connais donc le travail d’entretien dans différents lieux.\n\nLe poste proposé en CDI à 25 heures m’intéresse. J’ai envie d’apprendre les habitudes de nettoyage propres à vos bureaux et de trouver ma place dans votre équipe. Je souhaite garder ce travail dans la durée.\n\nJe serais heureuse de pouvoir vous rencontrer pour vous parler de ma candidature. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées." },
+  { nom: 'Version 2', axe: 'L’entretien chez des particuliers et en EHPAD', texte: "Madame, Monsieur,\n\nJ’ai travaillé dans l’entretien chez des particuliers et en EHPAD. Aujourd’hui, j’ai envie de poursuivre ce métier dans des bureaux et de rejoindre Nettoyage Plus à Limoges comme agent d’entretien.\n\nDe 2019 à 2023, à l’EHPAD Les Tilleuls, j’entretenais les chambres et les couloirs et je triais le linge. J’ai aussi fait le ménage et le repassage chez des particuliers pendant deux ans.\n\nJe serais contente de venir vous rencontrer pour échanger sur le poste. Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées." }
+];
+var RELUE = "Madame, Monsieur,\n\nJe vous adresse ma candidature pour le poste d’agent d’entretien au sein de Nettoyage Plus, à Limoges.\n\nDe 2019 à 2023, j’ai travaillé comme agente de service à l’EHPAD Les Tilleuls, à Limoges. J’entretenais les chambres et les couloirs et je triais le linge. Pour le nettoyage, j’utilisais un chariot, des lavettes de différentes couleurs : une pour les toilettes et une autre pour le reste, ainsi qu’un produit désinfectant. Dans les chambres, je vidais la poubelle, je faisais le lit avec du linge propre, je désinfectais les poignées et je nettoyais le sol en dernier.\n\nUne fois, à l’EHPAD, une dame pleurait parce que sa chambre sentait mauvais. J’ai tout nettoyé et aéré. Après, elle m’a dit merci.\n\nDe 2017 à 2019, j’ai également travaillé comme femme de ménage chez des particuliers, à Limoges, où je faisais le ménage et le repassage.\n\nJe serais heureuse de pouvoir vous rencontrer afin de vous présenter ma candidature et mon parcours.\n\nJe vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.";
+
+var versions, choisie;
+function $(id) { return document.getElementById(id); }
+
+function dessiner() {
+  $('cartes').innerHTML = '';
+  versions.forEach(function (v, i) {
+    var c = document.createElement('div');
+    c.className = 'carte-version-lettre' + (i === choisie ? ' carte-version-lettre-active' : '');
+    c.setAttribute('role', 'button'); c.tabIndex = 0;
+    c.innerHTML = '<div class="fw-bold small mb-1"></div><div class="axe-version-lettre"></div><div class="small text-muted"></div>';
+    c.children[0].textContent = v.nom + (i === choisie ? ' - sélectionnée' : '');
+    c.children[1].textContent = 'Axe principal : ' + v.axe;
+    c.children[2].textContent = v.texte.replace(/\s+/g, ' ').slice(0, 85) + '…';
+    c.onclick = function () { choisie = i; dessiner(); };
+    c.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.onclick(); } };
+    $('cartes').appendChild(c);
+  });
+  var t = versions[choisie].texte;
+  $('apercu').textContent = t;
+  $('zoneEdition').value = t;
+  $('nomVersion').textContent = versions[choisie].relue ? 'la version choisie' : 'la ' + versions[choisie].nom.toLowerCase();
+  $('mots').textContent = t.trim().split(/\s+/).length + ' mots';
+}
+
+function placer() {
+  var b = $('rPlace').value === 'B';
+  $('ecranA').hidden = b; $('ecranB').hidden = !b;
+  $('btnBas').textContent = b ? 'Voir ma lettre →' : 'Valider la lettre →';
+  var bloc = $('bloc');
+  if (b) { $('ancreB').appendChild(bloc); bloc.hidden = false; $('btnFermer').hidden = true; }
+  else { $('ancreA').appendChild(bloc); bloc.hidden = $('btnRelire').getAttribute('aria-expanded') !== 'true'; $('btnFermer').hidden = false; }
+}
+
+function ouvrir(oui) {
+  $('btnRelire').setAttribute('aria-expanded', oui ? 'true' : 'false');
+  $('bloc').hidden = !oui;
+}
+
+function zero() {
+  versions = LETTRES.slice(); choisie = 0;
+  $('etapes').hidden = false; $('recu').hidden = true; $('bande').hidden = true; $('erreur').hidden = true; $('alerte').hidden = true;
+  $('btnColler').disabled = true; $('sous').textContent = 'D’abord l’étape 1.';
+  $('suiteAller').textContent = 'L’application copie la demande pour vous. Sur ChatGPT, collez-la puis envoyez.';
+  $('btnRelire').disabled = false; $('edition').hidden = true;
+  ouvrir(false); placer(); dessiner();
+}
+
+$('btnRelire').onclick = function () {
+  var oui = this.getAttribute('aria-expanded') !== 'true';
+  if (oui && !$('recu').hidden) { $('erreur').hidden = true; $('etapes').hidden = false; $('recu').hidden = true; $('bande').hidden = true; $('btnColler').disabled = true; $('sous').textContent = 'D’abord l’étape 1.'; }
+  ouvrir(oui);
+};
+$('btnFermer').onclick = function () { ouvrir(false); $('btnRelire').focus(); };
+$('btnAller').onclick = function () {
+  $('suiteAller').textContent = '✓ ChatGPT est ouvert dans un autre onglet (simulé ici). Copiez toute sa réponse, puis revenez.';
+  $('bande').hidden = false; $('btnColler').disabled = false; $('sous').textContent = 'Un seul clic : la réponse est collée et lue.';
+};
+$('btnColler').onclick = function () {
+  var cas = $('rCas').value;
+  if (cas === 'questions') { $('erreur').hidden = false; return; }
+  var texte = cas === 'sans' ? RELUE.replace(/\n\nJe serais heureuse[^\n]*/, '') : RELUE;
+  versions = LETTRES.concat([{ nom: 'Version relue', axe: 'Avec vos réponses', texte: texte, relue: true }]);
+  choisie = versions.length - 1;
+  $('erreur').hidden = true; $('alerte').hidden = cas !== 'sans';
+  $('etapes').hidden = true; $('recu').hidden = false; dessiner();
+};
+$('rCas').onchange = function () { $('erreur').hidden = true; };
+$('btnModifier').onclick = function () { $('edition').hidden = !$('edition').hidden; };
+$('zoneEdition').oninput = function () { versions[choisie] = Object.assign({}, versions[choisie], { texte: this.value }); $('apercu').textContent = this.value; };
+$('rPlace').onchange = placer;
+$('rTheme').onchange = function () { if (this.value) { document.documentElement.setAttribute('data-theme', this.value); } else { document.documentElement.removeAttribute('data-theme'); } };
+$('rZero').onclick = zero;
+if (window.innerWidth < 700) { $('reglages').open = false; }
+zero();
+</script>
+</body>
+</html>

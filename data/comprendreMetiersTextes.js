@@ -84,6 +84,15 @@ var SIGLES_METIERS = [
   { sigle: 'PE', signification: 'Professeur ou professeure des écoles', fiches: ['Professeur des écoles'] }
 ];
 
+// Des mots de tous les jours que le répertoire officiel ne relie pas au métier attendu : lus par la recherche de « Chercher un métier »,
+// dans cet ordre (23/12/2026 : « auxiliaire de vie » et « aide à domicile » ne menaient pas à l'aide aux personnes).
+var NOMS_COURANTS_METIERS = [
+  { nom: 'Auxiliaire de vie', fiches: ['Assistant de vie dépendance', 'Accompagnant éducatif et social (AES)', 'Employé de ménage à domicile'] },
+  { nom: 'Aide à domicile', fiches: ['Assistant de vie dépendance', 'Accompagnant éducatif et social (AES)', 'Employé de ménage à domicile'] },
+  { nom: 'Femme de ménage', fiches: ['Employé de ménage à domicile', "Agent d'entretien"] },
+  { nom: 'Homme de ménage', fiches: ['Employé de ménage à domicile', "Agent d'entretien"] }
+];
+
 // Une phrase par famille de choix de l'entrée « Par actions ». Clé = libellé de la catégorie dans les catalogues.
 var EXPLICATIONS_CHOIX_METIERS = {
   'Personnes': 'Les personnes avec qui vous aimeriez être en contact dans votre travail : un public, des collègues, des personnes à accompagner.',
@@ -106,12 +115,14 @@ var EXPLICATIONS_CHOIX_METIERS = {
 if (typeof window !== 'undefined') {
   window.TEXTES_LETTRES_RIASEC = TEXTES_LETTRES_RIASEC;
   window.SIGLES_METIERS = SIGLES_METIERS;
+  window.NOMS_COURANTS_METIERS = NOMS_COURANTS_METIERS;
   window.EXPLICATIONS_CHOIX_METIERS = EXPLICATIONS_CHOIX_METIERS;
 }
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     TEXTES_LETTRES_RIASEC: TEXTES_LETTRES_RIASEC,
     SIGLES_METIERS: SIGLES_METIERS,
+    NOMS_COURANTS_METIERS: NOMS_COURANTS_METIERS,
     EXPLICATIONS_CHOIX_METIERS: EXPLICATIONS_CHOIX_METIERS
   };
 }

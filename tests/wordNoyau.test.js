@@ -266,3 +266,23 @@ test('xml : un decor a position invalide ne laisse aucun NaN dans le XML', () =>
   assert.ok(!/NaN|Infinity|undefined/.test(xml), 'aucune valeur non numerique dans le XML');
   assert.ok(xml.includes('<wp:posOffset>0</wp:posOffset>'));
 });
+
+test('paquet : un CV « Complet » donne une page Word par feuille, chacune avec ses marges et son propre en-tete, sans perdre de texte', async () => {
+  const page = (texte, gauche, decors) => ({ version: 1, page: { largeurPx: 794, hauteurPx: 1123, margesPx: { haut: 20, bas: 12, gauche, droite: 30 } }, decorsPage: decors, flux: [par([run(texte)])] });
+  const bande = { genre: 'rect', xPx: 0, yPx: 0, lPx: 52, hPx: 1123, remplissage: { genre: 'uni', couleur: '1F2B48' } };
+  const plan = page('Premier poste', 40, [bande]);
+  plan.sections = [page('Deuxieme poste', 70, []), page('Troisieme poste', 70, [])];
+  const zip = await JSZip.loadAsync(await P.ecrireDocx(plan, JSZip));
+  const doc = await zip.file('word/document.xml').async('string');
+  verifierXml(doc);
+  ['Premier poste', 'Deuxieme poste', 'Troisieme poste'].forEach((t) => assert.ok(doc.includes(t), 'texte absent : ' + t));
+  assert.ok(doc.indexOf('Premier') < doc.indexOf('Deuxieme') && doc.indexOf('Deuxieme') < doc.indexOf('Troisieme'), 'ordre de lecture');
+  assert.strictEqual((doc.match(/<w:sectPr>/g) || []).length, 3, 'une section par feuille');
+  // un en-tete par page, meme vide : sinon Word repete le decor de la page precedente
+  assert.strictEqual((doc.match(/<w:headerReference /g) || []).length, 3);
+  for (const n of [1, 2, 3]) { verifierXml(await zip.file('word/header' + n + '.xml').async('string')); }
+  assert.ok(!(await zip.file('word/header2.xml').async('string')).includes('1F2B48'));
+  // une erreur dans une feuille suivante est signalee comme dans la premiere
+  const faux = page('x', 40, []); faux.sections = [{ version: 1, flux: [] }];
+  assert.ok(P.validerPlan(faux).some((e) => e.startsWith('sections[0]')));
+});

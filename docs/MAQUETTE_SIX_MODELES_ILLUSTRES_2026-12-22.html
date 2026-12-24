@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : six modèles de CV illustrés, riches et fantaisistes (PDF seulement)</title>
+<!--
+  Maquette du 22/12/2026 (consigne 1034). Six modèles A4 illustrés : grands dessins tracés, paysages, collage. PDF seulement. Rien n'est codé dans l'application.
+  Le texte reste du vrai texte, posé sur le dessin, dans l'ordre de lecture. Camille Martin est un personnage fictif.
+-->
+<style>
+  :root { --bg:#eef1f6; --carte:#fff; --texte:#1c2433; --doux:#5b6678; --bord:#cfd6e4; --bouton:#0d6efd; --fond-bt:#eaf2ff; --note:#fff3cd; --accent:#0b6e8a; }
+  body.sombre { --bg:#12161f; --carte:#1b2130; --texte:#e8ecf4; --doux:#a3adc0; --bord:#344057; --bouton:#6ea8fe; --fond-bt:#1e2d4a; --note:#3a3118; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--texte); line-height:1.5; }
+  main { max-width:1180px; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.4rem; margin:.3rem 0; } h2 { font-size:1.15rem; margin:1.6rem 0 .4rem; border-bottom:2px solid var(--bord); padding-bottom:.3rem; }
+  h3 { font-size:1.05rem; margin:.2rem 0; }
+  p { margin:.3rem 0 .6rem; } .doux { color:var(--doux); }
+  button { font:inherit; cursor:pointer; color:inherit; }
+  .barre { position:sticky; top:0; z-index:5; background:var(--bg); padding:.5rem 0; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--bord); }
+  .btn { border:1px solid var(--bord); background:var(--carte); border-radius:8px; padding:.35rem .85rem; }
+  .btn:hover { border-color:var(--bouton); }
+  .btn.fort { background:var(--bouton); color:#fff; border-color:var(--bouton); font-weight:600; }
+  .puces { display:flex; gap:.4rem; align-items:center; }
+  .puce { width:30px; height:30px; border-radius:50%; border:3px solid var(--carte); box-shadow:0 0 0 1px var(--bord); }
+  .puce[aria-pressed="true"] { box-shadow:0 0 0 3px var(--texte); }
+  .note { background:var(--note); border-radius:8px; padding:.6rem .8rem; margin:.6rem 0; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr)); gap:1.6rem; }
+  .fiche { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:1rem; display:flex; flex-direction:column; gap:.6rem; }
+  .fiche .nomtag { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; flex-wrap:wrap; }
+  .tag { font-size:.8rem; border:1px solid var(--bord); border-radius:999px; padding:.05rem .6rem; color:var(--doux); }
+  .cadre { position:relative; width:100%; overflow:hidden; border:1px solid var(--bord); border-radius:6px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:zoom-in; }
+  .cadre .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .fiche ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } .fiche li { margin:.15rem 0; }
+  .choix { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
+  .choix button { border:2px solid var(--bord); background:var(--carte); border-radius:10px; padding:.3rem .8rem; font-weight:600; }
+  .choix button[aria-pressed="true"] { border-color:var(--bouton); background:var(--fond-bt); color:var(--bouton); }
+  .fiche textarea { width:100%; min-height:2.6rem; border:1px solid var(--bord); border-radius:8px; background:var(--bg); color:var(--texte); padding:.4rem .6rem; font:inherit; }
+  table { border-collapse:collapse; width:100%; background:var(--carte); } th, td { border:1px solid var(--bord); padding:.4rem .6rem; text-align:left; vertical-align:top; } th { background:var(--fond-bt); }
+  .tableau { overflow-x:auto; }
+  #voile { position:fixed; inset:0; background:rgba(10,14,22,.86); z-index:20; overflow:auto; display:none; padding:2.6rem 1rem 1rem; }
+  #voile.ouvert { display:block; }
+  #voile .fermer { position:fixed; top:.6rem; right:.8rem; z-index:21; }
+  #voile .page { margin:0 auto; position:relative; background:#fff; box-shadow:0 4px 30px rgba(0,0,0,.5); overflow:hidden; }
+  #voile .page .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #retour { margin-top:.6rem; white-space:pre-wrap; font-family:Consolas,monospace; font-size:.85rem; background:var(--carte); border:1px dashed var(--bord); border-radius:8px; padding:.6rem; display:none; }
+
+  /* ====== LES FEUILLES (794 x 1123 px = A4) ====== */
+  .feuille { width:794px; height:1123px; overflow:hidden; position:relative; background:#fff; color:#1d1d1f; font-family:"Segoe UI",Arial,sans-serif; font-size:13px; line-height:1.4; }
+  .feuille ul { margin:.25rem 0 0; padding-left:1.05em; } .feuille li { margin:2px 0; }
+
+  /* Commun : le dessin au fond, le texte posé par-dessus */
+  .dessin { position:absolute; left:0; top:0; width:794px; height:1123px; }
+  .pose { position:absolute; box-sizing:border-box; }
+  .feuille .pose h4 { margin:0; font-size:15px; line-height:1.25; } .feuille .pose h3 { margin:0 0 5px; font-size:15px; } .feuille .pose p { margin:4px 0; }
+  .feuille .pose ul { margin:.2rem 0 0; }
+
+  /* 1. L'arbre */
+  .ar { color:#2a2118; }
+  .ar .nom { font:800 46px/1 Georgia,serif; } .ar .met { font-size:21px; font-weight:700; color:var(--accent); margin-top:6px; } .ar .prof { font-style:italic; font-size:14px; }
+  .ar .contact { background:#fff; border-radius:28px 4px 28px 4px; padding:14px 18px; font-size:13.5px; line-height:1.65; border:2px solid color-mix(in srgb,var(--accent) 45%,#6fa339); }
+  .ar .carte { background:#fff; border-radius:18px; padding:12px 16px 12px 20px; box-shadow:0 6px 18px rgba(60,40,20,.18); border-top:5px solid var(--accent); }
+  .ar .fruit { position:absolute; left:-30px; top:14px; width:52px; height:52px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; border:3px solid #fbf8ef; }
+  .ar .fruit.d { left:auto; right:-30px; } .ar .carte.g { padding-right:28px; }
+  .ar .qui { color:#7a5a3a; font-weight:600; font-size:13px; }
+  .ar .titre-f { text-align:center; background:#2f4a25; color:#fff; border-radius:999px; padding:6px 0; font-weight:700; font-size:14px; }
+  .ar .pomme { background:#fff; border:2.5px solid var(--accent); border-radius:999px; padding:5px 13px; font-weight:700; font-size:13.5px; white-space:nowrap; box-shadow:0 3px 8px rgba(30,40,10,.25); }
+  .ar .terre { color:#fff8ee; font-size:13.5px; } .ar .terre h3 { color:#ffe2b8; }
+  .ar .etiq { background:#fff8ee; border-radius:999px; text-align:center; padding:6px 10px; font-size:13.5px; font-weight:600; }
+
+  /* 2. La ville */
+  .vi { color:#1b2236; }
+  .vi .nom { font:900 50px/.98 "Segoe UI Black","Segoe UI",sans-serif; text-transform:uppercase; } .vi .met { display:inline-block; margin-top:8px; background:#1b2236; color:#fff; padding:3px 12px; font-weight:700; font-size:17px; border-radius:6px; }
+  .vi .prof { font-size:14px; font-weight:600; }
+  .vi .poteau::before { content:""; position:absolute; left:104px; top:0; width:7px; height:150px; background:#8a909c; border-radius:4px; }
+  .vi .pan { position:relative; background:var(--accent); color:#fff; font-weight:700; font-size:13.5px; padding:8px 22px 8px 14px; margin-bottom:10px; clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%); }
+  .vi .pan.b { background:color-mix(in srgb,var(--accent) 60%,#111); clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%); padding:8px 8px 8px 22px; font-size:13px; }
+  .vi .fanion { color:#fff; text-align:center; font-weight:800; font-size:13.5px; line-height:1.2; height:46px; display:flex; align-items:center; justify-content:center; padding:0 6px; text-shadow:0 1px 3px rgba(0,0,0,.45); }
+  .vi .ens { text-align:center; color:#fff; font-weight:900; font-size:19px; line-height:30px; letter-spacing:.5px; }
+  .vi .facade { font-size:13px; } .vi .facade h4 { font-size:14.5px; }
+  .vi .qui { color:#5b6678; font-weight:600; font-size:12.5px; }
+
+  /* 3. Le sentier */
+  .se { color:#22301f; }
+  .se .nom { font:800 46px/1 "Segoe UI",sans-serif; } .se .met { font-size:21px; font-weight:700; color:color-mix(in srgb,var(--accent) 75%,#000); margin-top:6px; } .se .prof { font-size:14px; }
+  .se .contact { text-align:right; font-size:13.5px; line-height:1.65; font-weight:600; }
+  .se .sommet { background:#fff; border-radius:12px; padding:6px 12px; font-size:13px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,.18); } .se .sommet b { font-size:16px; color:#b3371f; }
+  .se .carte { background:rgba(255,253,246,.97); border-radius:14px; padding:10px 14px; box-shadow:0 6px 16px rgba(20,40,20,.28); border-left:6px solid var(--accent); font-size:13px; }
+  .se .an { font-weight:900; color:#b3541e; font-size:17px; } .se .qui { color:#5c6b52; font-weight:600; }
+  .se .sac { font-size:13.5px; line-height:1.5; } .se .sac h3 { color:#8a4b22; font-size:16px; } .se .sac .sep { border-top:2px dashed #c9a57e; margin-top:5px; padding-top:4px; font-size:12px; }
+
+  /* 4. La nuit */
+  .et { color:#eef1ff; }
+  .et .nom { font:800 54px/.98 "Segoe UI",sans-serif; text-shadow:0 0 22px color-mix(in srgb,var(--accent) 60%,#8fb4ff); } .et .met { font-size:21px; font-weight:700; color:#ffd66b; margin-top:8px; }
+  .et .prof { font-style:italic; font-size:15px; } .et .contact { font-size:13.5px; font-weight:600; color:#c8d2ff; white-space:pre; }
+  .et .ex { font-size:13.5px; } .et .ex h4 { font-size:17px; } .et .an { color:#ffd66b; font-weight:800; font-size:15px; } .et .qui { color:#b9c3ee; font-weight:600; font-size:13px; }
+  .et .titre-c { font-weight:800; font-size:16px; color:#ffd66b; } .et .astre { font-weight:700; font-size:14.5px; white-space:nowrap; text-shadow:0 0 6px #000; }
+  .et .aussi { font-size:13.5px; border:1.5px solid rgba(255,255,255,.4); border-radius:14px; padding:10px 14px; background:rgba(8,12,34,.6); } .et .aussi h3 { color:#ffd66b; }
+
+  /* 5. Le carnet */
+  .ca { color:#2b2a27; }
+  .ca .main, .ca h3, .ca .met, .ca .leg { font-family:"Segoe Print","Comic Sans MS",cursive; }
+  .ca .dechire { background:#fff; padding:14px 26px 12px; filter:drop-shadow(0 4px 6px rgba(60,40,10,.3)); clip-path:polygon(0 6%,6% 0,13% 5%,21% 1%,30% 6%,41% 0,52% 4%,63% 1%,72% 6%,83% 0,91% 5%,100% 2%,98% 28%,100% 52%,97% 74%,100% 96%,92% 100%,82% 95%,71% 100%,60% 94%,48% 100%,37% 95%,26% 99%,15% 94%,6% 100%,0 95%,2% 70%,0 48%,3% 24%); }
+  .ca .nom { font:900 40px/1.05 "Segoe UI Black","Segoe UI",sans-serif; } .ca .met { font-size:21px; color:var(--accent); }
+  .ca .scotch { height:26px; background:color-mix(in srgb,var(--accent) 35%,transparent); border-left:3px dashed rgba(255,255,255,.7); border-right:3px dashed rgba(255,255,255,.7); }
+  .ca .prof { font-size:14px; }
+  .ca .polaroid { background:#fff; padding:10px 10px 6px; box-shadow:0 6px 14px rgba(60,40,10,.3); }
+  .ca .vue { position:relative; height:128px; overflow:hidden; background:linear-gradient(#bfe3f5,#fdf0d5); } .ca .vue i { position:absolute; display:block; border-radius:50%; }
+  .ca .vue .soleil { width:34px; height:34px; background:#ffb347; right:22px; top:18px; } .ca .vue .colline { width:200px; height:110px; left:-60px; bottom:-62px; background:color-mix(in srgb,var(--accent) 55%,#5d8f4a); } .ca .vue .colline.b { left:54px; bottom:-72px; background:color-mix(in srgb,var(--accent) 40%,#2f5f37); }
+  .ca .leg { text-align:center; font-size:13px; margin-top:3px; }
+  .ca .etiquette { background:#fff; border:2px solid var(--accent); border-radius:6px; padding:6px 10px; font-weight:700; font-size:13px; box-shadow:3px 3px 0 color-mix(in srgb,var(--accent) 30%,#fff); }
+  .ca .fiche-c { background:#fffef9 repeating-linear-gradient(transparent 0 20px,#e9eef4 20px 21px); border-top:4px solid #d9534f; padding:10px 18px; box-shadow:0 5px 12px rgba(60,40,10,.22); font-size:13px; }
+  .ca .ruban { position:absolute; width:84px; height:20px; left:160px; top:-14px; transform:rotate(-3deg); } .ca .an { float:right; font:700 14px "Segoe Print",cursive; color:var(--accent); } .ca .qui { color:#6a655a; font-weight:600; }
+  .ca .postit { background:#ffe978; padding:22px 16px 14px; box-shadow:0 10px 18px rgba(60,40,10,.25); font-size:14px; line-height:1.75; }
+  .ca .punaise { position:absolute; left:94px; top:-10px; width:20px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#ff9a8b,#c0392b); box-shadow:0 4px 6px rgba(0,0,0,.35); }
+  .ca .tampon { height:200px; border-radius:50%; border:4px double var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; text-align:center; padding:18px; font-size:13.5px; line-height:1.35; outline:2px dashed var(--accent); outline-offset:6px; }
+  .ca .tampon b { font-size:24px; } .ca .tampon.petit { height:156px; font-size:12.5px; border-color:#b3371f; color:#b3371f; outline-color:#b3371f; }
+  .ca .billet { display:grid; grid-template-columns:1fr 1fr; gap:14px; background:color-mix(in srgb,var(--accent) 14%,#fff); padding:14px 24px; font-size:14px; border:2px solid var(--accent); -webkit-mask:radial-gradient(circle 12px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat; }
+
+  /* 6. Années soixante-dix */
+  .re { color:#3a2418; }
+  .re .nom { font:900 62px/.95 "Cooper Black","Segoe UI Black",Georgia,serif; text-shadow:4px 4px 0 #e8a92b; } .re .met { display:inline-block; margin-top:12px; background:#3a2418; color:#fbf1df; border-radius:999px; padding:5px 18px; font-weight:700; font-size:17px; }
+  .re .prof { font-size:14px; font-weight:600; }
+  .re .pastilles span { display:inline-block; border:2px solid #3a2418; border-radius:999px; padding:3px 12px; margin:0 6px 6px 0; font-size:13px; font-weight:700; background:#fff8ea; }
+  .re .carte { background:#fff8ea; border:3px solid #3a2418; border-radius:26px; padding:9px 18px 9px 74px; box-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 80%,#000); font-size:13px; }
+  .re .carte.c1 { box-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 45%,#e07a2f); } .re .carte.c2 { box-shadow:6px 6px 0 #e8a92b; }
+  .re .num { position:absolute; left:14px; top:14px; font:900 34px "Cooper Black","Segoe UI Black",serif; color:var(--accent); }
+  .re .an { font-weight:800; color:#a5451f; } .re .qui { color:#7a5a48; font-weight:600; }
+  .re .coeur { text-align:center; font:900 17px/1.15 "Cooper Black","Segoe UI Black",serif; }
+  .re .petale { text-align:center; color:#fff; font-weight:800; font-size:13px; line-height:1.2; min-height:36px; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+  .re .petale.fonce { color:#3a2418; text-shadow:none; }
+  .re .boite { border:3px dashed #3a2418; border-radius:20px; padding:12px 18px; font-size:14px; background:#fff8ea; } .re .boite h3 { font-size:15px; color:#a5451f; margin:4px 0 2px; }
+  .re .gros { font:900 26px "Cooper Black","Segoe UI Black",serif; color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="barre">
+    <strong>Maquette : six modèles illustrés</strong>
+    <span class="puces" role="group" aria-label="Couleur du CV" id="puces"></span>
+    <button class="btn" id="btSombre" type="button">Mode sombre de la page</button>
+  </div>
+  <h1>Six modèles riches en dessins, pour sortir de l’ordinaire</h1>
+  <p>Cette fois la page entière est une image : paysages, dessins, collage. <b>PDF seulement</b>. Cliquez sur un modèle pour le voir en grand, changez la couleur en haut.</p>
+  <div class="note">Le contenu est celui de Camille Martin (personnage fictif). Ces modèles sont faits pour être remis en main propre ou envoyés par courriel : sur un site de candidature, un modèle simple reste préférable. La place des éléments sera ajustée au codage selon la longueur des textes.</div>
+  <div class="grille" id="grille"></div>
+  <h2>Vos réponses (je les récupère en collant le texte)</h2>
+  <p>Pour chaque modèle : « Je garde », « J'écarte » ou « À revoir », avec si vous voulez un mot. Puis le bouton ci-dessous copie votre choix.</p>
+  <button class="btn fort" id="btCopier" type="button">Copier mon choix</button>
+  <div id="retour" role="status"></div>
+</main>
+
+<div id="voile" role="dialog" aria-label="Le modèle en grand"><button class="btn fort fermer" id="btFermer" type="button">Fermer</button><div class="page" id="page"></div></div>
+
+<script>
+(function () {
+  var D = {
+    nom: 'Camille MARTIN', m: 'Agent polyvalent', tel: '06.00.00.00.00', mail: 'camille@exemple.fr', ville: 'Limoges, 87000',
+    prof: 'Exemple de phrase d’accroche : une personne sérieuse, à l’écoute et organisée.',
+    exp: [
+      { d: '2022 - 2024', an: '2022', fin: '2024', t: 'Agent polyvalent', o: 'Entreprise exemple, Limoges', duree: '2 ans et 6 mois', l: ['Accueillir le public.', 'Tenir la caisse.', 'Ranger les rayons.', 'Rédiger des comptes rendus.'] },
+      { d: '2019 - 2021', an: '2019', fin: '2021', t: 'Employée de restauration', o: 'Restaurant exemple', duree: '3 ans', l: ['Servir en salle.', 'Préparer les commandes.', 'Nettoyer la salle.'] },
+      { d: '2017 - 2018', an: '2017', fin: '2018', t: 'Aide à domicile', o: 'Association exemple, Limoges', duree: '1 an et 8 mois', l: ['Aider aux courses.', 'Accompagner les sorties.'] }
+    ],
+    form: [ { an: '2021', t: 'CAP Employé polyvalent', o: 'Centre de formation exemple' }, { an: '2016', t: 'Brevet des collèges', o: 'Collège exemple' } ],
+    comp: ['Sens du contact', 'Ponctualité', 'Autonomie', 'Organisation', 'Rigueur', 'Travail en équipe'],
+    lang: 'Anglais : niveau B1', int: ['Course à pied', 'Cuisine']
+  };
+  function lis(e) { return '<ul>' + e.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function pastilles(c) { return c.map(function (x) { return '<span class="p">' + x + '</span>'; }).join(''); }
+
+  function tous(f) { return D.exp.map(f).join(''); }
+  var contact = D.tel + ' · ' + D.mail + ' · ' + D.ville;
+  // Outils de dessin : tout est tracé en SVG (net à l'impression), le texte reste du vrai texte posé par-dessus.
+  function mix(p, c) { return 'color-mix(in srgb,var(--accent) ' + p + '%,' + c + ')'; }
+  function hasard(g) { return function () { g = (g * 16807) % 2147483647; return g / 2147483647; }; }
+  function svg(x) { return '<svg class="dessin" viewBox="0 0 794 1123" aria-hidden="true">' + x + '</svg>'; }
+  function forme(tag, attrs, fill, extra) { return '<' + tag + ' ' + attrs + ' style="fill:' + (fill || 'none') + ';' + (extra || '') + '"/>'; }
+  function rond(x, y, r, f, e) { return forme('circle', 'cx="' + x + '" cy="' + y + '" r="' + r + '"', f, e); }
+  function rect(x, y, w, h, f, rx, e) { return forme('rect', 'x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"', f, e); }
+  function poly(pts, f, e) { return forme('polygon', 'points="' + pts + '"', f, e); }
+  function chemin(d, f, e) { return forme('path', 'd="' + d + '"', f, e); }
+  function trait(d, c, l, e) { return chemin(d, 'none', 'stroke:' + c + ';stroke-width:' + l + ';stroke-linecap:round;' + (e || '')); }
+  function etoile(x, y, r1, r2, n, f, e) { var p = []; for (var i = 0; i < n * 2; i++) { var a = Math.PI * i / n - Math.PI / 2, r = i % 2 ? r2 : r1; p.push((x + r * Math.cos(a)).toFixed(1) + ',' + (y + r * Math.sin(a)).toFixed(1)); } return poly(p.join(' '), f, e); }
+  function pose(x, y, w, contenu, style, classe) { return '<div class="pose ' + (classe || '') + '" style="left:' + x + 'px;top:' + y + 'px;' + (w ? 'width:' + w + 'px;' : '') + (style || '') + '">' + contenu + '</div>'; }
+  var contact = D.tel + '<br>' + D.mail + '<br>' + D.ville;
+  function xp(e, extra) { return (extra || '') + '<h4>' + e.t + '</h4><div class="qui">' + e.o + '</div>' + lis(e); }
+
+  function dessinArbre() {
+    var s = rect(0, 0, 794, 1123, '#fbf8ef') + rond(690, 250, 62, '#ffd66b', 'opacity:.55');
+    s += chemin('M0 938 C150 912 260 958 400 940 C560 918 680 950 794 928 L794 1123 L0 1123Z', '#6f4a31') + chemin('M0 938 C150 912 260 958 400 940 C560 918 680 950 794 928 L794 946 C680 968 560 936 400 958 C260 976 150 930 0 956Z', mix(35, '#7aa53a'));
+    ['M398 950 C385 1000 300 1010 215 1070', 'M398 950 C420 1005 500 1010 590 1075', 'M395 960 C400 1020 360 1060 350 1120', 'M402 960 C420 1030 455 1060 468 1120', 'M310 1022 C270 1040 240 1055 150 1052', 'M500 1024 C540 1046 600 1040 668 1056'].forEach(function (d, i) { s += trait(d, '#c9a57e', i < 4 ? 8 : 4); });
+    s += chemin('M372 952 C388 830 376 700 386 560 C388 480 372 440 336 396 L356 384 C384 414 396 434 399 462 C404 418 420 392 456 362 L470 378 C432 414 414 452 414 530 C412 690 404 830 428 952Z', '#6d4a33');
+    s += trait('M408 615 C430 570 450 548 490 540', '#6d4a33', 17) + trait('M386 730 C360 690 330 668 300 662', '#6d4a33', 16) + trait('M410 865 C438 815 460 800 490 795', '#6d4a33', 14);
+    var alea = hasard(7), zones = [[397, 335, 145], [250, 378, 95], [548, 378, 95], [318, 270, 92], [478, 270, 92]], teintes = [mix(85, '#1d4d2b'), mix(45, '#6fa339'), mix(60, '#ffffff'), mix(25, '#4f8f34'), mix(30, '#c3d96b')];
+    for (var i = 0; i < 420; i++) { var z = zones[i % 5], a = alea() * 6.283, r = Math.sqrt(alea()) * z[2], x = z[0] + r * Math.cos(a), y = z[1] + r * Math.sin(a) * .85; s += forme('ellipse', 'cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="19" ry="10" transform="rotate(' + Math.round(alea() * 180) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"', teintes[Math.floor(alea() * 5)], 'opacity:.9'); }
+    [[62, 930], [120, 940], [690, 936], [746, 924], [250, 946], [560, 934]].forEach(function (p, k) { s += trait('M' + p[0] + ' ' + p[1] + ' l0 -22', '#4f8f34', 3); for (var j = 0; j < 5; j++) { var b = j * 1.2566; s += rond(p[0] + 8 * Math.cos(b), p[1] - 26 + 8 * Math.sin(b), 6, k % 2 ? '#f2a93b' : mix(70, '#ff7a9c')); } s += rond(p[0], p[1] - 26, 4.5, '#ffe27a'); });
+    return svg(s);
+  }
+
+  function dessinVille() {
+    var s = '<defs><linearGradient id="cielv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + mix(30, '#ffffff') + '"/><stop offset=".55" style="stop-color:#fde7cf"/><stop offset="1" style="stop-color:#f9c9a3"/></linearGradient></defs>' + rect(0, 0, 794, 800, 'url(#cielv)') + rect(0, 800, 794, 323, '#fffdf8');
+    s += rond(468, 80, 42, '#ffc53d') + rond(468, 80, 58, 'none', 'stroke:#ffc53d;stroke-width:3;stroke-dasharray:4 12;');
+    function nuage(x, y) { return rond(x, y, 17, '#fff') + rond(x + 21, y - 9, 23, '#fff') + rond(x + 45, y, 16, '#fff') + rect(x, y, 45, 17, '#fff'); }
+    s += nuage(330, 40) + nuage(690, 200) + nuage(30, 340) + nuage(300, 322);
+    function vitres(x, y, w, h, g, px, py, l, ha) { var al = hasard(g), o = ''; for (var yy = y; yy + ha <= y + h; yy += py) { for (var xx = x; xx + l <= x + w; xx += px) { o += rect(xx, yy, l, ha, al() > .6 ? '#ffd66b' : '#ffffff', 2, 'opacity:.9'); } } return o; }
+    /* Deux rangées de toits au loin, avec clocher, coupole et cheminées */
+    var loin = mix(22, '#f3d9c6'), pres = mix(38, '#e9c3ad');
+    [[0, 470, 62], [66, 520, 48], [200, 430, 54], [262, 500, 70], [470, 446, 50], [640, 486, 58], [712, 428, 82]].forEach(function (b, i) { s += rect(b[0], b[1], b[2], 800 - b[1], loin) + vitres(b[0] + 8, b[1] + 12, b[2] - 12, 90, 50 + i, 15, 18, 7, 9); });
+    s += rect(560, 470, 66, 330, loin) + chemin('M556 470 C556 414 630 414 630 470Z', loin) + rect(590, 406, 6, 22, loin);
+    [[20, 640, 80], [104, 596, 60], [330, 610, 74], [468, 580, 66], [690, 620, 90]].forEach(function (b, i) { s += rect(b[0], b[1], b[2], 800 - b[1], pres) + poly((b[0] - 4) + ',' + b[1] + ' ' + (b[0] + b[2] / 2) + ',' + (b[1] - 30) + ' ' + (b[0] + b[2] + 4) + ',' + b[1], pres) + rect(b[0] + b[2] - 18, b[1] - 36, 9, 24, pres); });
+    s += trait('M700 392 q9 -10 18 0 q9 -10 18 0', '#5b4a55', 2) + trait('M250 372 q7 -8 14 0 q7 -8 14 0', '#5b4a55', 2) + trait('M286 392 q5 -6 10 0 q5 -6 10 0', '#5b4a55', 2);
+    /* La guirlande des compétences */
+    s += trait('M0 222 Q397 262 794 222', '#4a3b35', 2.5);
+    var tf = [mix(100, '#000'), mix(55, '#c2571a'), mix(70, '#2f8f6b'), mix(45, '#b8327a'), mix(60, '#a86f00'), mix(80, '#3a3fb0')];
+    [[80, 229], [207, 237], [334, 241], [461, 241], [588, 237], [715, 229]].forEach(function (p, i) { s += poly((p[0] - 57) + ',' + p[1] + ' ' + (p[0] + 57) + ',' + p[1] + ' ' + (p[0] + 57) + ',' + (p[1] + 62) + ' ' + p[0] + ',' + (p[1] + 49) + ' ' + (p[0] - 57) + ',' + (p[1] + 62), tf[i]) + rond(p[0] - 46, p[1], 4, '#4a3b35') + rond(p[0] + 46, p[1], 4, '#4a3b35'); });
+    /* Les trois bâtiments : un par expérience, le texte est sur la façade */
+    function vitrine(x) { return rect(x + 8, 516, 216, 198, '#fffdf8', 8, 'stroke:#3a2a22;stroke-width:2.5;'); }
+    function enseigne(x, c) { return rect(x + 36, 480, 160, 30, c, 15, 'stroke:#fff;stroke-width:2;'); }
+    function store(x, c) { var o = ''; for (var i = 0; i < 8; i++) { var xx = x + 8 + i * 27; o += rect(xx, 718, 27, 18, i % 2 ? '#fff' : c) + chemin('M' + xx + ' 736 a13.5 10 0 0 0 27 0Z', i % 2 ? '#fff' : c); } return o; }
+    /* 1 : la maison */
+    var b1 = mix(30, '#c2673a'), t1 = mix(20, '#8a2f1c');
+    s += rect(180, 388, 22, 52, t1) + poly('22,452 150,376 278,452', t1) + rect(34, 450, 232, 340, b1) + rond(150, 426, 16, '#ffd66b', 'stroke:#fff;stroke-width:4;') + trait('M150 410 L150 442 M134 426 L166 426', '#fff', 2);
+    s += rect(34, 450, 232, 9, '#000', 0, 'opacity:.18') + rect(126, 726, 48, 64, '#5b3a22', 22) + rond(164, 760, 3, '#ffd66b') + vitres(50, 728, 62, 40, 4, 34, 46, 26, 34) + vitres(190, 728, 62, 40, 8, 34, 46, 26, 34);
+    [46, 190].forEach(function (x) { s += rect(x, 766, 66, 10, '#5b3a22') + rond(x + 12, 764, 8, '#4f9a4a') + rond(x + 30, 762, 9, '#e0546a') + rond(x + 50, 764, 8, '#4f9a4a'); });
+    s += vitrine(34) + enseigne(34, t1);
+    /* 2 : l'immeuble avec son restaurant */
+    var b2 = mix(75, '#27407a'), t2 = mix(50, '#141c3a');
+    s += rect(281, 354, 232, 436, b2) + rect(273, 346, 248, 16, t2, 4) + rect(318, 328, 54, 20, t2) + trait('M470 346 L470 312 M458 322 L482 322 M462 334 L478 334', '#3b4256', 3);
+    s += vitres(299, 374, 196, 98, 11, 34, 34, 22, 24) + store(281, mix(40, '#c2452d')) + vitres(297, 752, 76, 34, 21, 40, 40, 34, 32) + rect(400, 750, 38, 40, t2, 4) + vitres(446, 752, 50, 34, 5, 40, 40, 34, 32);
+    s += vitrine(281) + enseigne(281, t2);
+    /* 3 : la boutique */
+    var b3 = mix(100, '#000'), t3 = mix(62, '#000');
+    s += rect(528, 398, 232, 392, b3) + rect(520, 390, 248, 14, t3, 4) + rect(556, 366, 176, 26, t3, 5) + rond(580, 379, 5, '#ffd66b') + rond(644, 379, 5, '#ffd66b') + rond(708, 379, 5, '#ffd66b');
+    s += vitres(546, 414, 196, 60, 23, 34, 34, 22, 24) + store(528, mix(45, '#e0a000')) + rect(622, 750, 44, 40, '#10222c', 4) + rect(544, 752, 66, 32, '#dff1ff', 3) + rect(678, 752, 66, 32, '#dff1ff', 3);
+    s += vitrine(528) + enseigne(528, t3);
+    function arbre(x, y, r) { return rect(x - 4, y, 8, 790 - y, '#7a5a3a') + rond(x, y - 6, r, '#4f9a4a') + rond(x - r * .55, y + 6, r * .7, '#62ad55') + rond(x + r * .55, y + 6, r * .7, '#3f8a3f'); }
+    s += arbre(12, 752, 24) + arbre(782, 746, 27);
+    [274, 521].forEach(function (x) { s += trait('M' + x + ' 790 L' + x + ' 724', '#2b2f3d', 4) + rond(x, 716, 9, '#ffd66b', 'stroke:#2b2f3d;stroke-width:2.5;') + rond(x, 716, 18, '#ffd66b', 'opacity:.25'); });
+    /* La rue : trottoir, passage piéton, autobus, vélo, voiture */
+    s += rect(0, 790, 794, 14, '#cfc6bd') + rect(0, 804, 794, 50, '#3b4256') + trait('M10 829 L794 829', '#fff', 3, 'stroke-dasharray:24 20;');
+    for (var z = 0; z < 6; z++) { s += rect(366 + z * 16, 807, 9, 44, '#fff', 0, 'opacity:.85'); }
+    s += rect(70, 798, 150, 44, '#ffc53d', 10) + vitres(80, 804, 132, 18, 2, 27, 30, 22, 18) + rect(70, 828, 150, 5, '#c2452d') + rond(100, 843, 10, '#15171f') + rond(188, 843, 10, '#15171f') + rond(100, 843, 4, '#fff') + rond(188, 843, 4, '#fff');
+    s += rect(586, 818, 66, 22, '#c2452d', 7) + rect(600, 806, 34, 16, '#c2452d', 7) + rect(605, 809, 24, 11, '#dff1ff', 3) + rond(600, 841, 8, '#15171f') + rond(638, 841, 8, '#15171f');
+    s += rond(486, 836, 12, 'none', 'stroke:#fff;stroke-width:2.5;') + rond(522, 836, 12, 'none', 'stroke:#fff;stroke-width:2.5;') + trait('M486 836 L498 816 L516 816 L522 836 M498 816 L506 836 L516 816 M492 814 L502 814 M514 810 L522 810', '#ffd66b', 2.5);
+    s += rect(0, 854, 794, 8, '#7aa53a') + trait('M0 862 C130 876 260 854 397 868 C540 882 660 856 794 868', mix(45, '#7fc4e8'), 10);
+    /* L'école */
+    var te = mix(70, '#7a2d1b');
+    s += trait('M352 912 L352 880', '#3b4256', 3) + poly('352,880 384,889 352,898', 'var(--accent)') + poly('28,936 230,886 432,936', te) + rect(40, 934, 380, 166, '#fff', 4, 'stroke:' + te + ';stroke-width:3;') + rond(230, 916, 15, '#fff', 'stroke:' + te + ';stroke-width:3;') + trait('M230 906 L230 916 L237 920', '#1b2236', 2.5);
+    [58, 392].forEach(function (x) { s += rect(x, 1060, 10, 40, te, 0, 'opacity:.25'); });
+    /* Le kiosque */
+    s += rect(456, 926, 292, 174, mix(9, '#ffffff'), 10, 'stroke:var(--accent);stroke-width:3;') + chemin('M444 926 C480 884 724 884 760 926Z', 'var(--accent)') + rond(602, 890, 8, '#ffc53d');
+    for (var k = 0; k < 11; k++) { s += chemin('M' + (444 + k * 28.7).toFixed(1) + ' 926 a14.35 11 0 0 0 28.7 0Z', k % 2 ? mix(30, '#ffffff') : 'var(--accent)'); }
+    return svg(s);
+  }
+
+  function dessinSentier() {
+    var s = '<defs><linearGradient id="ciels" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + mix(28, '#ffffff') + '"/><stop offset="1" style="stop-color:#fdf0dc"/></linearGradient></defs>' + rect(0, 0, 794, 1123, 'url(#ciels)');
+    s += rond(262, 270, 46, '#ffb347') + rond(262, 270, 64, '#ffb347', 'opacity:.25');
+    s += poly('0,520 130,338 262,474 392,304 522,452 612,252 794,492 794,1123 0,1123', mix(38, '#ffffff')) + poly('612,252 578,297 598,292 612,308 628,292 648,298', '#fff') + poly('392,304 364,340 382,334 394,348 408,336 424,340', '#fff');
+    s += poly('0,646 170,470 300,602 462,442 620,592 722,500 794,562 794,1123 0,1123', mix(62, '#cfe0d0'));
+    s += chemin('M0 752 C140 690 250 790 420 742 C580 696 690 742 794 706 L794 1123 L0 1123Z', mix(45, '#5d8f4a'));
+    s += chemin('M0 928 C160 878 300 960 470 930 C620 902 700 940 794 906 L794 1123 L0 1123Z', mix(50, '#2f5f37'));
+    function pin(x, y, h) { return rect(x - 3, y - 8, 6, 14, '#5b3a22') + poly((x - h * .34) + ',' + (y - 6) + ' ' + x + ',' + (y - h) + ' ' + (x + h * .34) + ',' + (y - 6), mix(40, '#1f4d2b')) + poly((x - h * .26) + ',' + (y - h * .34) + ' ' + x + ',' + (y - h * 1.18) + ' ' + (x + h * .26) + ',' + (y - h * .34), mix(30, '#2c6b38')); }
+    [[24, 760, 44], [56, 776, 56], [760, 720, 60], [736, 744, 42], [330, 748, 38], [308, 935, 40], [775, 915, 70], [738, 930, 52], [18, 940, 58], [760, 1060, 80], [715, 1090, 58], [660, 1105, 44]].forEach(function (p) { s += pin(p[0], p[1], p[2]); });
+    var piste = 'M96 1123 C210 1040 432 1056 400 962 C372 880 236 870 330 800 C420 736 560 706 458 640 C380 590 420 520 500 470 C570 428 590 340 612 254';
+    s += trait(piste, '#fff6e0', 20, 'opacity:.85;') + trait(piste, '#b3541e', 7, 'stroke-dasharray:1 17;');
+    function drapeau(x, y, c) { return trait('M' + x + ' ' + y + ' L' + x + ' ' + (y - 46), '#3b2a1d', 4) + poly(x + ',' + (y - 46) + ' ' + (x + 30) + ',' + (y - 36) + ' ' + x + ',' + (y - 26), c) + rond(x, y, 7, '#fff', 'stroke:#3b2a1d;stroke-width:3;'); }
+    s += drapeau(400, 962, mix(60, '#ffffff')) + drapeau(330, 800, mix(80, '#e0702a')) + drapeau(458, 640, 'var(--accent)') + drapeau(612, 254, '#d9402b');
+    var sac = mix(55, '#8a4b22');
+    s += chemin('M110 410 C110 370 220 370 220 410', 'none', 'stroke:' + sac + ';stroke-width:14;') + rect(38, 408, 256, 290, sac, 46) + rect(50, 396, 232, 66, mix(45, '#5d2f12'), 30) + rect(146, 440, 40, 40, '#e8c48a', 7) + rect(58, 480, 216, 204, '#fffaf0', 18);
+    s += rect(40, 962, 282, 134, '#fffaf0', 16) + poly('334,1092 376,1016 418,1092', '#e0702a') + poly('376,1016 362,1092 390,1092', '#7a2d1b') + trait('M376 1016 L376 1002', '#3b2a1d', 3) + poly('376,1002 394,1007 376,1012', 'var(--accent)');
+    return svg(s);
+  }
+
+  function dessinCiel() {
+    var s = '<defs><linearGradient id="nuit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#080c22"/><stop offset="1" style="stop-color:' + mix(48, '#0b1030') + '"/></linearGradient><radialGradient id="astre" cx=".35" cy=".3" r=".8"><stop offset="0" style="stop-color:#ffe9b0"/><stop offset=".55" style="stop-color:#e8894a"/><stop offset="1" style="stop-color:#7a2d5e"/></radialGradient></defs>' + rect(0, 0, 794, 1123, 'url(#nuit)');
+    var al = hasard(41); for (var i = 0; i < 330; i++) { s += rond((al() * 794).toFixed(1), (al() * 1123).toFixed(1), (al() * 1.5 + .4).toFixed(1), '#fff', 'opacity:' + (al() * .7 + .25).toFixed(2)); }
+    for (var j = 0; j < 14; j++) { s += etoile(al() * 770 + 12, al() * 1090 + 12, 8, 2, 4, '#fff', 'opacity:.8'); }
+    s += forme('ellipse', 'cx="668" cy="138" rx="150" ry="36" transform="rotate(-18 668 138)"', 'none', 'stroke:' + mix(40, '#ffffff') + ';stroke-width:9;opacity:.5;') + rond(668, 138, 86, 'url(#astre)') + trait('M525 184 C600 190 760 140 812 92', mix(40, '#ffffff'), 9, 'opacity:.9;');
+    s += trait('M76 368 L90 566 L76 764', '#ffd66b', 2.5, 'stroke-dasharray:3 9;');
+    [[76, 368], [90, 566], [76, 764]].forEach(function (p) { s += rond(p[0], p[1], 36, '#ffd66b', 'opacity:.13') + etoile(p[0], p[1], 30, 9, 8, '#ffd66b') + rond(p[0], p[1], 9, '#fff'); });
+    var c = [[512, 392], [668, 350], [722, 470], [590, 532], [700, 622], [546, 668]];
+    s += trait('M' + c.map(function (p) { return p.join(' '); }).join(' L') + ' M590 532 L512 392 M590 532 L722 470', mix(45, '#ffffff'), 1.6, 'opacity:.75;');
+    c.forEach(function (p) { s += rond(p[0], p[1], 17, mix(55, '#ffffff'), 'opacity:.18') + etoile(p[0], p[1], 12, 4, 6, '#fff'); });
+    s += rond(84, 972, 40, '#e9e4d0') + rond(70, 960, 9, '#c9c2a8') + rond(98, 984, 6, '#c9c2a8') + rond(92, 952, 4, '#c9c2a8') + rond(440, 972, 40, mix(50, '#ffffff')) + rond(454, 960, 34, mix(35, '#0b1030'));
+    s += chemin('M0 1070 C200 1010 590 1010 794 1070 L794 1123 L0 1123Z', mix(35, '#05081a'));
+    return svg(s);
+  }
+
+  function dessinCarnet() {
+    var s = rect(0, 0, 794, 1123, '#c9ac82'); var al = hasard(99);
+    for (var i = 0; i < 700; i++) { s += rond((al() * 794).toFixed(0), (al() * 1123).toFixed(0), (al() * 1.6).toFixed(1), '#8a6a42', 'opacity:.35'); }
+    s += rect(48, 26, 724, 1072, '#000', 10, 'opacity:.18') + rect(40, 18, 724, 1072, '#fffdf6', 10);
+    for (var y = 62; y < 1070; y += 26) { s += trait('M58 ' + y + ' L750 ' + y, '#cfe0ee', 1); }
+    for (var x = 84; x < 750; x += 26) { s += trait('M' + x + ' 30 L' + x + ' 1078', '#e3edf6', 1); }
+    for (var r = 56; r < 1070; r += 44) { s += rond(56, r, 7, '#8a6a42') + trait('M58 ' + r + ' C20 ' + (r - 18) + ' 12 ' + (r + 8) + ' 40 ' + (r + 10), '#7d8796', 5); }
+    s += trait('M466 214 C500 250 520 258 548 252 M548 252 L534 242 M548 252 L536 263', 'var(--accent)', 3) + etoile(724, 874, 20, 8, 5, '#f2c12e') + etoile(690, 902, 11, 4, 5, mix(60, '#ff7a9c')) + trait('M96 858 C130 842 150 878 184 858 C216 840 236 876 270 858', mix(70, '#f2a93b'), 3);
+    return svg(s);
+  }
+
+  function dessinRetro() {
+    var s = rect(0, 0, 794, 1123, '#fbf1df');
+    var arcs = [[430, mix(100, '#000')], [372, mix(45, '#e07a2f')], [314, '#e8a92b'], [256, mix(30, '#c2452d')], [198, '#fbf1df'], [168, mix(70, '#e8a92b')]];
+    arcs.forEach(function (a) { s += rond(794, 0, a[0], a[1]); });
+    for (var i = 0; i < 16; i++) { var a1 = Math.PI / 2 + i * Math.PI / 30, a2 = a1 + Math.PI / 62; s += poly('794,0 ' + (794 + 150 * Math.cos(a1)).toFixed(0) + ',' + (150 * Math.sin(a1)).toFixed(0) + ' ' + (794 + 150 * Math.cos(a2)).toFixed(0) + ',' + (150 * Math.sin(a2)).toFixed(0), '#fbf1df', 'opacity:.6'); }
+    var cx = 614, cy = 588, pet = [mix(100, '#000'), mix(45, '#e07a2f'), '#e8a92b', mix(30, '#c2452d'), mix(60, '#2f8f6b'), mix(55, '#7a3b8f')];
+    for (var k = 0; k < 6; k++) { var b = k * Math.PI / 3 - Math.PI / 2; s += rond((cx + 106 * Math.cos(b)).toFixed(0), (cy + 106 * Math.sin(b)).toFixed(0), 60, pet[k]); }
+    s += rond(cx, cy, 56, '#fbf1df', 'stroke:#3a2418;stroke-width:4;');
+    [[118, 948], [516, 948]].forEach(function (p) { s += rond(p[0], p[1], 74, '#241a15'); [62, 52, 42].forEach(function (r) { s += rond(p[0], p[1], r, 'none', 'stroke:#6b5a50;stroke-width:1.2;'); }); s += rond(p[0], p[1], 32, mix(60, '#e07a2f')) + rond(p[0], p[1] + 20, 3.5, '#fbf1df'); });
+    [[1040, mix(30, '#c2452d')], [1062, '#e8a92b'], [1084, mix(45, '#e07a2f')], [1104, mix(100, '#000')]].forEach(function (v) { var y = v[0]; s += chemin('M0 ' + y + ' C132 ' + (y - 30) + ' 264 ' + (y + 30) + ' 397 ' + y + ' C530 ' + (y - 30) + ' 662 ' + (y + 30) + ' 794 ' + y + ' L794 1123 L0 1123Z', v[1]); });
+    return svg(s);
+  }
+
+  var MODELES = [
+    { id: 'arbre', nom: 'L’arbre du parcours', pour: 'Aide à la personne, petite enfance, espaces verts, nature',
+      idee: 'Votre parcours est un arbre : les compétences dans le feuillage, une branche pour chaque expérience, la formation dans les racines.',
+      attention: ['Le dessin laisse de la place à trois ou quatre expériences ; au-delà, la suite passe sur une deuxième page plus simple.'],
+      html: function () { return '<div class="feuille ar">' + dessinArbre() +
+        pose(40, 34, 470, '<div class="nom">Camille MARTIN</div><div class="met">' + D.m + '</div><p class="prof">' + D.prof + '</p>') +
+        pose(548, 40, 210, contact, '', 'contact') +
+        pose(470, 500, 290, '<span class="fruit">' + D.exp[0].an + '</span>' + xp(D.exp[0]), '', 'carte') +
+        pose(34, 606, 292, '<span class="fruit d">' + D.exp[1].an + '</span>' + xp(D.exp[1]), '', 'carte g') +
+        pose(470, 764, 290, '<span class="fruit">' + D.exp[2].an + '</span>' + xp(D.exp[2]), '', 'carte') +
+        pose(316, 312, 168, 'Mes compétences', '', 'titre-f') +
+        [[150, 372], [252, 262], [430, 232], [520, 344], [214, 440], [440, 420]].map(function (p, i) { return pose(p[0], p[1], 0, D.comp[i], '', 'pomme'); }).join('') +
+        pose(34, 962, 250, '<h3>Mes racines : ma formation</h3><b>' + D.form[0].an + '</b> ' + D.form[0].t + '<br>' + D.form[0].o, '', 'terre') +
+        pose(512, 962, 248, '<b>' + D.form[1].an + '</b> ' + D.form[1].t + '<br>' + D.form[1].o, 'margin-top:24px', 'terre') +
+        pose(212, 1074, 370, D.lang + ' · ' + D.int.join(', '), '', 'etiq') + '</div>'; } },
+
+    { id: 'ville', nom: 'Ma ville, mes années', pour: 'Bâtiment, propreté, transport, livraison, commerce de quartier',
+      idee: 'Chaque expérience est un bâtiment qui porte votre texte sur sa façade : plus elle a duré, plus il est haut. Les compétences pendent en guirlande au-dessus de la rue, la formation a son école, les langues et les loisirs ont leur kiosque.',
+      attention: ['La hauteur des bâtiments suit les dates saisies : sans dates, ils ont tous la même taille.', 'Le dessin prévoit trois expériences de quatre missions au plus ; au-delà, la suite passe sur une deuxième page plus simple.'],
+      html: function () { function bat(x, e) { return pose(x + 36, 480, 160, e.d, '', 'ens') + pose(x + 16, 524, 202, xp(e), '', 'facade'); } return '<div class="feuille vi">' + dessinVille() +
+        pose(40, 32, 400, '<div class="nom">Camille<br>MARTIN</div><div class="met">' + D.m + '</div>') +
+        pose(40, 168, 470, D.prof, '', 'prof') +
+        pose(544, 34, 216, '<div class="pan">' + D.tel + '</div><div class="pan b">' + D.mail + '</div><div class="pan">' + D.ville + '</div>', '', 'poteau') +
+        [[80, 229], [207, 237], [334, 241], [461, 241], [588, 237], [715, 229]].map(function (p, i) { return pose(p[0] - 56, p[1] + 3, 112, D.comp[i], '', 'fanion'); }).join('') +
+        bat(528, D.exp[0]) + bat(281, D.exp[1]) + bat(34, D.exp[2]) +
+        pose(64, 940, 336, '<h3>Mon école : ma formation</h3>' + D.form.map(function (f) { return '<p><b>' + f.an + '</b> ' + f.t + '<br><span class="qui">' + f.o + '</span></p>'; }).join('')) +
+        pose(478, 946, 256, '<h3>Langues</h3><p>' + D.lang + '</p><h3>Centres d’intérêt</h3><p>' + D.int.join(', ') + '</p>') + '</div>'; } },
+
+    { id: 'sentier', nom: 'Le sentier de montagne', pour: 'Animation, saisons, sport, environnement, reconversion',
+      idee: 'Un paysage entier : le chemin monte d’étape en étape, chaque drapeau est une expérience, les atouts sont dans le sac à dos et, au sommet, l’employeur : « votre équipe ».',
+      attention: ['Beaucoup de couleur : à l’impression en noir et blanc, le paysage devient gris mais le texte reste lisible dans ses cartes.'],
+      html: function () { return '<div class="feuille se">' + dessinSentier() +
+        pose(40, 34, 430, '<div class="nom">Camille MARTIN</div><div class="met">' + D.m + '</div><p class="prof">' + D.prof + '</p>') +
+        pose(554, 40, 200, contact, '', 'contact') +
+        pose(420, 190, 182, 'Prochain sommet :<br><b>votre équipe</b>', '', 'sommet') +
+        pose(486, 540, 272, '<div class="an">' + D.exp[0].d + '</div>' + xp(D.exp[0]), '', 'carte') +
+        pose(40, 708, 262, '<div class="an">' + D.exp[1].d + '</div>' + xp(D.exp[1]), '', 'carte') +
+        pose(442, 858, 288, '<div class="an">' + D.exp[2].d + '</div>' + xp(D.exp[2]), '', 'carte') +
+        pose(72, 490, 190, '<h3>Dans mon sac</h3>' + D.comp.map(function (c) { return '<div>✓ ' + c + '</div>'; }).join('') + '<div class="sep">' + D.lang + '<br>' + D.int.join(', ') + '</div>', '', 'sac') +
+        pose(56, 976, 252, '<h3>Mon camp de base : ma formation</h3>' + D.form.map(function (f) { return '<p><b>' + f.an + '</b> ' + f.t + '</p>'; }).join('')) + '</div>'; } },
+
+    { id: 'etoiles', nom: 'La nuit étoilée', pour: 'Sécurité, métiers de nuit, numérique, culture',
+      idee: 'Un ciel profond avec une planète : les expériences sont trois grandes étoiles reliées, les compétences dessinent leur constellation.',
+      attention: ['Page très foncée : elle demande beaucoup d’encre. À réserver à l’envoi par courriel, ou à une imprimante couleur.'],
+      html: function () { function ex(y, e) { return pose(136, y, 330, '<div class="an">' + e.d + '</div>' + xp(e), '', 'ex'); } return '<div class="feuille et">' + dessinCiel() +
+        pose(40, 40, 520, '<div class="nom">Camille<br>MARTIN</div><div class="met">' + D.m + '</div>') +
+        pose(40, 210, 500, D.prof, '', 'prof') +
+        pose(40, 262, 700, D.tel + '  ·  ' + D.mail + '  ·  ' + D.ville, '', 'contact') +
+        ex(330, D.exp[0]) + ex(528, D.exp[1]) + ex(726, D.exp[2]) +
+        pose(500, 318, 260, 'Mes compétences', '', 'titre-c') +
+        [[462, 406], [690, 362], [640, 486], [500, 546], [636, 634], [486, 682]].map(function (p, i) { return pose(p[0], p[1], 0, D.comp[i], '', 'astre'); }).join('') +
+        pose(136, 948, 240, '<b>' + D.form[0].an + '</b> · ' + D.form[0].t + '<br><span class="qui">' + D.form[0].o + '</span>') +
+        pose(492, 948, 250, '<b>' + D.form[1].an + '</b> · ' + D.form[1].t + '<br><span class="qui">' + D.form[1].o + '</span>') +
+        pose(500, 742, 250, '<h3>Aussi</h3>' + D.lang + '<br>' + D.int.join(', '), '', 'aussi') + '</div>'; } },
+
+    { id: 'carnet', nom: 'Le carnet de collage', pour: 'Vente, artisanat, fleuriste, coiffure, métiers créatifs',
+      idee: 'Un carnet à spirale rempli à la main : papier déchiré, rubans adhésifs, fiches épinglées, pense-bête, tampons et ticket.',
+      attention: ['Les titres « écrits à la main » utilisent une police présente sur les ordinateurs Windows ; ailleurs une autre police la remplace.'],
+      html: function () { function fiche(y, e, ang, c) { return pose(82, y, 420, '<span class="ruban" style="background:' + c + '"></span><div class="an">' + e.d + '</div>' + xp(e), 'transform:rotate(' + ang + 'deg)', 'fiche-c'); } return '<div class="feuille ca">' + dessinCarnet() +
+        pose(78, 46, 440, '<div class="nom">Camille MARTIN</div><div class="met">' + D.m + '</div>', 'transform:rotate(-1.6deg)', 'dechire') +
+        pose(52, 36, 96, '', 'transform:rotate(-34deg)', 'scotch') + pose(468, 46, 96, '', 'transform:rotate(28deg)', 'scotch') +
+        pose(84, 176, 420, D.prof, 'transform:rotate(.6deg)', 'main prof') +
+        pose(566, 44, 170, '<div class="vue"><i class="soleil"></i><i class="colline"></i><i class="colline b"></i></div><div class="leg">' + D.ville + '</div>', 'transform:rotate(3.5deg)', 'polaroid') +
+        pose(548, 252, 200, D.tel + '<br>' + D.mail, 'transform:rotate(-2deg)', 'etiquette') +
+        fiche(268, D.exp[0], -1, mix(40, 'transparent')) + fiche(468, D.exp[1], 1.1, 'rgba(242,193,46,.6)') + fiche(648, D.exp[2], -.6, 'rgba(232,110,140,.45)') +
+        pose(536, 330, 208, '<span class="punaise"></span><h3>Mes compétences</h3>' + D.comp.map(function (c) { return '<div>• ' + c + '</div>'; }).join(''), 'transform:rotate(2.2deg)', 'postit') +
+        pose(540, 612, 200, '<div><b>' + D.form[0].an + '</b><br>' + D.form[0].t + '<br><small>' + D.form[0].o + '</small></div>', 'transform:rotate(-7deg)', 'tampon') +
+        pose(560, 874, 156, '<div><b>' + D.form[1].an + '</b><br>' + D.form[1].t + '</div>', 'transform:rotate(9deg)', 'tampon petit') +
+        pose(84, 884, 430, '<div><h3>Langues</h3>' + D.lang + '</div><div><h3>J’aime aussi</h3>' + D.int.join(', ') + '</div>', 'transform:rotate(-1.2deg)', 'billet') + '</div>'; } },
+
+    { id: 'retro', nom: 'Les années soixante-dix', pour: 'Restauration, bar, accueil, animation, événementiel',
+      idee: 'Grandes arches colorées, fleur des compétences, disques vinyles pour la formation et vagues en bas de page.',
+      attention: ['Très joyeux : à choisir quand le métier s’y prête. Les couleurs chaudes s’accordent avec la couleur choisie.'],
+      html: function () { return '<div class="feuille re">' + dessinRetro() +
+        pose(40, 40, 470, '<div class="nom">Camille<br>MARTIN</div><div class="met">' + D.m + '</div>') +
+        pose(40, 236, 440, D.prof, '', 'prof') +
+        pose(40, 300, 470, '<span>' + D.tel + '</span><span>' + D.mail + '</span><span>' + D.ville + '</span>', '', 'pastilles') +
+        D.exp.map(function (e, i) { return pose([40, 58, 40][i], [378, 540, 690][i], 372, '<span class="num">0' + (i + 1) + '</span><div class="an">' + e.d + '</div>' + xp(e), '', 'carte c' + i); }).join('') +
+        pose(558, 568, 112, 'Mes<br>atouts', '', 'coeur') +
+        D.comp.map(function (c, k) { var b = k * Math.PI / 3 - Math.PI / 2; return pose(Math.round(614 + 106 * Math.cos(b)) - 52, Math.round(588 + 106 * Math.sin(b)) - 18, 104, c, '', 'petale' + (k === 2 ? ' fonce' : '')); }).join('') +
+        pose(458, 752, 300, '<h3>Langues</h3>' + D.lang + '<h3>Centres d’intérêt</h3>' + D.int.join(', '), '', 'boite') +
+        pose(204, 910, 210, '<b class="gros">' + D.form[0].an + '</b><br>' + D.form[0].t + '<br><span class="qui">' + D.form[0].o + '</span>') +
+        pose(602, 910, 160, '<b class="gros">' + D.form[1].an + '</b><br>' + D.form[1].t + '<br><span class="qui">' + D.form[1].o + '</span>') + '</div>'; } }
+  ];
+
+  var COULEURS = [['#0b6e8a', 'Bleu canard'], ['#2f7d4f', 'Vert'], ['#7a3b69', 'Prune'], ['#c2571a', 'Orange brûlé'], ['#1f3a6e', 'Bleu nuit'], ['#b3261e', 'Rouge']];
+  var racine = document.documentElement;
+  var puces = document.getElementById('puces');
+  COULEURS.forEach(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'puce'; b.style.background = c[0]; b.title = c[1]; b.setAttribute('aria-label', c[1]); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { racine.style.setProperty('--accent', c[0]); Array.prototype.forEach.call(puces.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+    puces.appendChild(b);
+  });
+
+  var etat = {};
+  var grille = document.getElementById('grille');
+  MODELES.forEach(function (m) {
+    etat[m.id] = { choix: '', mot: '' };
+    var f = document.createElement('section'); f.className = 'fiche';
+    f.innerHTML = '<div class="nomtag"><h3>' + m.nom + '</h3><span class="tag">PDF seulement</span></div><p class="doux"><b>Pour :</b> ' + m.pour + '</p>' +
+      '<div class="cadre" data-id="' + m.id + '" title="Voir en grand">' + m.html() + '</div>' +
+      '<p><b>L’idée.</b> ' + m.idee + '</p>' +
+      '<div><b>À savoir</b><ul>' + m.attention.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="choix" role="group" aria-label="Mon choix pour ' + m.nom + '"><button type="button" data-c="Je garde" aria-pressed="false">Je garde</button><button type="button" data-c="J’écarte" aria-pressed="false">J’écarte</button><button type="button" data-c="À revoir" aria-pressed="false">À revoir</button></div>' +
+      '<textarea placeholder="Un mot si vous voulez (couleur, police, ce que vous changeriez)" aria-label="Un mot sur ' + m.nom + '"></textarea>';
+    grille.appendChild(f);
+    f.querySelectorAll('.choix button').forEach(function (b) { b.addEventListener('click', function () { etat[m.id].choix = b.getAttribute('data-c'); f.querySelectorAll('.choix button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
+    f.querySelector('textarea').addEventListener('input', function (e) { etat[m.id].mot = e.target.value; });
+    f.querySelector('.cadre').addEventListener('click', function () { ouvrir(m); });
+  });
+
+  function ajuster() {
+    document.querySelectorAll('.cadre').forEach(function (c) {
+      var s = c.clientWidth / 794, fe = c.querySelector('.feuille'); fe.style.transform = 'scale(' + s + ')'; c.style.height = (1123 * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', function () { ajuster(); ajusterGrand(); });
+  var voile = document.getElementById('voile'), page = document.getElementById('page'), courant = null;
+  function ajusterGrand() {
+    if (!courant) { return; }
+    var s = Math.min(1.3, (voile.clientWidth - 32) / 794); page.style.width = (794 * s) + 'px'; page.style.height = (1123 * s) + 'px';
+    var fe = page.querySelector('.feuille'); if (fe) { fe.style.transform = 'scale(' + s + ')'; }
+  }
+  function ouvrir(m) { courant = m; page.innerHTML = m.html(); voile.classList.add('ouvert'); voile.scrollTop = 0; ajusterGrand(); document.getElementById('btFermer').focus(); }
+  function fermer() { courant = null; voile.classList.remove('ouvert'); page.innerHTML = ''; }
+  document.getElementById('btFermer').addEventListener('click', fermer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); } });
+  document.getElementById('btSombre').addEventListener('click', function () { document.body.classList.toggle('sombre'); });
+
+  document.getElementById('btCopier').addEventListener('click', function () {
+    var t = 'Mon choix sur les six modèles illustrés :\n' + MODELES.map(function (m) { var e = etat[m.id]; return '- ' + m.nom + ' : ' + (e.choix || 'pas de choix') + (e.mot ? ' (' + e.mot + ')' : ''); }).join('\n');
+    var r = document.getElementById('retour'); r.style.display = 'block'; r.textContent = t;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { r.textContent = t + '\n\n(Copié : collez-le dans la conversation.)'; }, function () {}); }
+  });
+  ajuster();
+  document.fonts && document.fonts.ready.then(ajuster);
+})();
+</script>
+</body>
+</html>

@@ -14,13 +14,56 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-24 | CV | Cinq modèles de plus en A5, debout et couché (Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée), en PDF seulement | fait le 2026-12-24
+2026-12-24 | Introduction et Confidentialité | Deux phrases sur vos informations sont précisées, dont la reprise possible après « J’ai fini » tant que l’onglet reste ouvert. | à condenser
+2026-12-24 | Confidentialité | La fenêtre dit que l'application compte ce qui est utilisé, sans savoir qui vous êtes, et demande de ne pas écrire de nom dans la recherche. | à condenser
+2026-12-24 | Candidature express | Quand le téléphone ou le courriel sont déjà trouvés, le message demande seulement de compléter les coordonnées. | à condenser
+2026-12-24 | Vie privée | Après « J’ai fini » ou « Tout effacer », la session mise de côté disparaît à la fermeture de l’onglet ; les anciennes sont effacées. | à condenser
+2026-12-24 | Recherche | « Femme de ménage » propose d’abord le ménage à domicile, à l’accueil comme dans « Chercher un métier ». | à condenser
+2026-12-24 | CV | Le Billet de voyage n’ajoute plus de page blanche au PDF, et le Mini CV « Classique » reste lisible sur une colonne foncée | à condenser
+2026-12-24 | Comparer mes pistes | Dans « Ce que vous retenez », chaque point à vérifier dit de quelle piste il s’agit | à condenser
+2026-12-24 | Comparer mes pistes | Une condition (« pas de travail de nuit ») ne prend plus la place d’une piste et reste gardée dans la demande | à condenser
+2026-12-24 | Comparer mes pistes | L’écran qui fait lire votre récit dit que les pistes déjà ajoutées sont gardées, et propose de continuer avec elles seules | à condenser
+2026-12-23 | Explorer les métiers | « Auxiliaire de vie » et « aide à domicile » mènent d’abord aux métiers d’aide aux personnes | à condenser
+2026-12-23 | Documents déposés et « Bien utiliser l’IA » | Les numéros de sécurité sociale, d’allocataire et autres identifiants sont repérés et masqués | à condenser
 2026-12-23 | Droits, aides et sites suivis | Haute-Vienne (aides aux jeunes, dont 100 euros avant le 31 décembre), Dordogne (chèque-sport), préavis du locataire, budget 2027 de la Région ; neuf sites ajoutés sous « En discussion » | interne
+2026-12-23 | Découvrir mes compétences | Une réponse de l’assistant copiée par son bouton « Copier le code » est acceptée ; « écrit par moi » n’apparaît que sur une phrase que vous avez changée | à condenser
+2026-12-23 | Documents déposés | Votre nom, déjà connu par votre CV, est aussi repéré dans les autres documents déposés (lettre de recommandation par exemple) | à condenser
+2026-12-23 | Mes Repères | Un frein écrit autrement par l’assistant (la garde d’enfant par exemple) n’est plus perdu : ses aides s’affichent | à condenser
+2026-12-23 | Boîte à outils | Carnet : la page dit comment garder ses notes ; Repères : titres lisibles avant l’envoi ; Lexique : « C.D.I. » et « fiche de paye » sont trouvés | à condenser
 2026-12-23 | Droits et règles | quatre cartes de plus (présidentielle avancée aux 11 et 25 avril, ancienne carte d’invalidité, DPE des logements chauffés à l’électricité, tarifs du courrier) et fiche de la carte mobilité inclusion à jour | interne
+2026-12-23 | Outils d’analyse | Corrections : phrase « pas d’offre saisie » qui restait affichée, accord de « complétée », double point dans les changements proposés | interne
+2026-12-23 | Ma lettre de motivation | Sur l’écran où l’on colle la réponse, une phrase dit quoi demander quand l’assistant ne rend pas la lettre | à condenser
+2026-12-23 | Me préparer à candidater | Corrections : numéro de téléphone non répété sur une fiche employeur, « Afficher le dernier », phrase de la page de présentation de l’entretien | interne
 2026-12-23 | Droits et règles | huit cartes (AAH et ASS un an de plus annoncé, forfaits à l’hôpital, émeutes, document d’assurance chômage, avocat pour l’enfant, protection des enfants, information des victimes, dossier médical au travail) et fiches mises à jour, dont le chèque énergie (site fermé avant la date limite) | interne
+2026-12-23 | M'entraîner à l'entretien | La page du choix de l'assistant ne demande plus de joindre un fichier téléchargé quand le CV a été collé en texte | interne
+2026-12-23 | Mes documents | La demande envoyée à l'assistant écrit « candidature spontanée » et « immersion (PMSMP) » en toutes lettres ; une faute d'accord corrigée sur la page « Créer un nouveau CV » | interne
+2026-12-22 | Employeurs près de chez moi | 59 entreprises de Haute-Vienne ajoutées, et 12 fiches existantes complétées avec leur adresse dans le 87 | à condenser
+2026-12-22 | Mon CV, la mise en page | Le film « Modèle, couleur, formes » (ordinateur et téléphone) montre les quinze modèles du CV complet | à condenser
+2026-12-22 | Mon CV, exporter | Pour Une de journal, Bento, Affiche et Rivière, le bloc « Exporter » conseille d'envoyer le CV par courriel ou en main propre ; le texte de leur PDF est aussi mieux lu par les logiciels de tri | à condenser
+2026-12-22 | Mon CV, la mise en page | Les modèles PDF seulement impriment mieux : plus de page blanche en A4 une page (Bento, Plan de métro), téléphone et courriel présents sur l'Affiche A5, adresse courriel entière sur le Journal A5 | à condenser
+2026-12-22 | Mini CV | Les expériences et les formations ne disparaissent plus du Mini CV quand on vient d'un modèle de CV à deux colonnes | à condenser
+2026-12-22 | Mon CV, la mise en page | Cinq nouveaux modèles faits pour le PDF seulement, Une de journal, Bento, Affiche, Rivière et Plan de métro, en CV complet, en une page et en Mini CV A5 (le bloc « Exporter » ne propose pas le Word pour eux) | à condenser
+2026-12-21 | Mon CV, la mise en page | Une seule liste de modèles par format : en « Complet », « Les modèles » montre ceux du CV complet ; le libellé devient « Une page » | à condenser
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : figures et compositions au hasard sur les dix modèles, comme sur les autres CV | à condenser
+2026-12-21 | Mon CV, la mise en page | Formes : la même composition ne sort plus deux fois de suite au tirage au hasard | à condenser
+2026-12-21 | Mon CV, la mise en page | CV « Complet », retouche dans « Voir en grand » : les outils sans effet sont grisés avec la raison, et le nombre de pages affiché est le vrai | à condenser
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : toutes les pages se voient à l’écran (petit aperçu et « Voir en grand »), chaque modèle a sa petite image, les réglages sans effet sont grisés avec la raison, et le film du choix simple est refait | à condenser
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : huit autres modèles faits pour lui (Filet, Frise, Marge, Cartes, Nom debout, Numéros, Tableau, Oblique), dix en tout, à l’écran, en PDF et en Word | à condenser
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : deux modèles faits pour lui, « Bandeau » et « Colonne », à choisir sous la couleur (« Comme ma page » garde le modèle du CV d’une page) ; le pied dit « Page 1 sur 3 » | à condenser
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : toutes les compétences et les missions des formations et certifications sont là ; une colonne trop longue continue dans la partie large, rien n’est perdu | à condenser
+2026-12-21 | Mon CV, le Word | CV « Complet » : le Word a toutes les pages, comme le PDF ; sur trois modèles, le Word ressemble de nouveau à l’aperçu, et la largeur de colonne choisie est gardée | à condenser
 2026-12-21 | Comprendre les chiffres, Nouveautés | « Chiffres : ce qui bouge » passe de 9 à 23 fiches ; nouveaux repères en Dordogne et Haute-Vienne : foyers sans voiture, RSA et prime d’activité, loyers demandés dans les villes. | fait le 2026-12-21
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : quand la page 1 est claire, les pages suivantes ont une présentation épurée (nom et rubrique sur un filet de couleur, numéro de page entre deux traits) | à condenser
 2026-12-21 | Introduction, vidéo de présentation | Elle montre les boutons du haut qui se rangent et reviennent avec la petite flèche, et ne dit plus qu’ils sont sur toutes les pages | fait le 2026-12-21
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : le texte de présentation devient une rubrique « Profil » ; une expérience trop longue est coupée proprement, avec « suite » et une mention en bas de page ; une adresse électronique trop longue passe à la ligne avant le « @ » | à condenser
 2026-12-21 | Droits et règles, Comprendre le cadre | Huit changements ajoutés (marchés publics des artisans, accompagnement de France Travail, APA à domicile, factures électroniques, code APE, TVA, documents de séjour, Parcoursup 2027) et trois fiches mises à jour | à condenser
+2026-12-21 | Mon CV, la mise en page | Sur certains modèles à colonne colorée, le titre et la phrase d’accroche ne sont plus imprimés deux fois dans le PDF | interne
+2026-12-21 | Mon CV, la mise en page | CV « Complet » : les modèles à colonnes, en frise, avec photo ou en rectangles sont aussi découpés en pages ; la colonne colorée devient une fine bande à partir de la page 2 ; plus de ligne droite entre un bandeau uni et la colonne | à condenser
 2026-12-21 | Accueil et toutes les pages, haut-parleur | Il reste visible tant qu’il y a des nouveautés à voir, et sur la page des nouveautés jusqu’à ce qu’on la quitte ; ce qu’il recouvrait se pousse sur le côté | fait le 2026-12-21
+2026-12-20 | Mon CV, la mise en page | Le CV « Complet » est découpé en vraies pages : une expérience n’est jamais coupée, « Mon parcours professionnel, suite » reprend en haut de la page suivante sous un bandeau avec le nom et le métier, « 1 sur 3 » en bas de chaque page ; « Mes compétences » et « Mon parcours professionnel » comme titres ; une seule colonne | fait le 2026-12-20
+2026-12-20 | Mon CV, la mise en page | En A4, deux choix en icônes : « Une page » et « Complet » (toutes les missions, sur autant de pages qu’il faut, avec rappel du nom en haut des pages suivantes et numéro de page) ; « A4 essentiel » et « A4 intégral » de « Plus d’options » sont remplacés | fait le 2026-12-20
+2026-12-20 | Mon CV, voir nos modèles | Une phrase dit qu’on peut aussi faire un mini CV au format A5 et où cliquer pour le voir et le garder | fait le 2026-12-20
 2026-12-20 | Accueil, boutons du haut | Ils se remplissent de bleu dans les 5 dernières secondes, vers le côté où ils partent (la souris posée arrête le compte), et un bouton sorti seul ne paraît plus grossi | fait le 2026-12-20
 2026-12-20 | Mon CV, film « Modèle, couleur, formes » | Il montre le choix A4 ou A5, portrait ou paysage, un ou deux CV par feuille ; sur cette ligne, « Plus d’options » est à côté et la phrase sur les boutons gris est retirée | fait le 2026-12-20
 2026-12-20 | Accueil, boutons du haut | Ils se rangent seuls derrière les flèches, sortent un par un quand ils ont quelque chose à dire, l’ampoule vient après un moment sans action, et la page ne bouge plus | fait le 2026-12-20
@@ -913,8 +956,8 @@
 - 2026-12-18 : « Créer un nouveau CV » : après une réinitialisation, la page de l'assistant ne reprend plus les propositions de l'ancien CV.
 - 2026-12-18 : « M'entraîner à l'entretien » : l'assistant ne reçoit plus de qualités par défaut que la personne n'a pas choisies.
 - 2026-12-20 | Comprendre le cadre, « Les aides » | nouvelle fiche « Se faire aider gratuitement pour les démarches en ligne », avec un besoin « Me faire aider pour une démarche en ligne » dans « Les aides » | interne
-- 2026-12-20 | Nouveautés, « Droits et règles » | dans « À venir » et « En discussion », les cartes « Nouveau » sont toujours en tête ; la légende explique « Voté » et « Confirmé » | fait
 - 2026-12-20 | Comprendre le cadre, « Ce qui a changé récemment » | un groupe « Nouveau » se lit d'abord, puis « À venir », puis les mois | fait
+- 2026-12-20 | Nouveautés, « Droits et règles » | dans « À venir » et « En discussion », les cartes « Nouveau » sont toujours en tête ; la légende explique « Voté » et « Confirmé » | fait
 - 2026-12-20 | Nouveautés, « Droits et règles » | chaque mesure se range dans le bon onglet : abandonnée hors d’« En discussion », « Nouveau » une semaine quand elle commence à s’appliquer, votée sans date dans « À venir » ; règles écrites sous les onglets | fait le 2026-12-20
 - 2026-12-19 : recherche de l'accueil : un sigle court (RSA, ATS) fait sortir d'abord le bon résultat.
 - 2026-12-19 : « Créer un nouveau CV » : le métier choisi s'affiche sous le nom que la personne a cliqué, et le conseil sur le nombre de missions est le même partout.
@@ -950,3 +993,8 @@
 - 2026-12-20 : Mini CV (A5), « un par feuille » : le PDF et le Word sortent sur une feuille A4, le mini CV sur une moitié avec le trait de coupe.
 - 2026-12-22 : Droits et règles : budget 2027, cinq cartes nouvelles (compte formation, minimum vieillesse, livreurs et VTC, prime de partage de la valeur, pourboires), recours devant le Conseil constitutionnel signalés, et aides au logement corrigées pour les personnes étrangères.
 - 2026-12-22 : Droits et règles : L’Express Éducation rejoint les sites à suivre pour ce qui se discute.
+- 2026-12-23 : CV : cinq nouveaux modèles « PDF seulement » (Grandes durées, Dictionnaire, Table des éléments, Face A / face B, Salle d’exposition), liste « voir tous » du CV complet rangée en deux familles, et le dé ne favorise pas les modèles sans Word.
+- 2026-12-23 : Lettre : bouton « Faire relire ma lettre » sous les versions (trois questions sur ChatGPT, la lettre réécrite s'ajoute, la première est gardée) ; une version corrigée à la main garde son « Axe principal ».
+- 2026-12-23 : CV : cinq autres modèles « PDF seulement » (Magazine, Strates, Cadran, Ticket de caisse, Carte de menu).
+- 2026-12-23 : CV : quatre autres modèles « PDF seulement » (Billet de voyage, Plan technique, Classeur, Planning).
+- 2026-12-23 : CV : cinq modèles illustrés « PDF seulement » (L'arbre, Le sentier, Nuit étoilée, Carnet collé, Années 70).

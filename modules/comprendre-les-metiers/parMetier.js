@@ -56,7 +56,7 @@ function _cmpIndexerSigles() {
 }
 
 // Résultats de la recherche : [{ fiche, rang, raison }], une seule ligne par métier (la meilleure raison).
-//   rang 0 sigle exact · 1 le nom commence par le texte · 2 le nom contient les mots · 3 un autre nom · 4 sigle commencé
+//   rang 0 sigle exact · 0,8 mot de tous les jours · 1 le nom commence par le texte · 2 le nom contient les mots · 3 un autre nom · 4 sigle commencé
 function cmpRechercher(texte) {
   var q = _cmpNorm(texte);
   if (q.length < 2) { return []; }
@@ -88,13 +88,18 @@ function cmpRechercher(texte) {
   // Un sigle tapé en entier (AS, ES, VRP…) ne montre que ses métiers : « as » ne doit pas noyer le résultat sous « assurance », « assistant »…
   var sigleExact = ordre.some(function (c) { return res[c].rang < 1; });
   if (sigleExact) { return ordre.map(function (c) { return res[c]; }).sort(function (a, b) { return a.rang - b.rang || a.fiche.nom.localeCompare(b.fiche.nom, 'fr'); }); }
-  // 2. Nom du métier
+  // 2. Mots de tous les jours (avant les noms qui les contiennent seulement, comme « Responsable de secteur d'aide à domicile »)
+  (typeof NOMS_COURANTS_METIERS !== 'undefined' ? NOMS_COURANTS_METIERS : []).forEach(function (n) {
+    if (q.length < 8 || q.indexOf(' ') === -1 || _cmpNorm(n.nom).indexOf(q) !== 0) { return; }
+    n.fiches.forEach(function (nomFiche, i) { poser(_cmpFicheParNom(nomFiche), 0.8 + i / 100, 'Autre nom : ' + n.nom); });
+  });
+  // 3. Nom du métier
   base.forEach(function (m) {
     var n = _cmpNorm(m.nom);
     if (q.length > 3 && variantes.some(function (v) { return n.indexOf(v) === 0; })) { poser(m, 1, 'Nom du métier'); }
     else if (_cmpContientMots(n, variantes)) { poser(m, 2, 'Nom du métier'); }
   });
-  // 3. Autres noms (répertoire du ROME, déjà chargé quand la vue demande la recherche)
+  // 4. Autres noms (répertoire du ROME, déjà chargé quand la vue demande la recherche)
   if (typeof rechercherDansRepertoireElargi === 'function') {
     rechercherDansRepertoireElargi(texte, [], 80).forEach(function (a) {
       var f = (typeof ficheParCodeRome === 'function') ? ficheParCodeRome(a.rome) : null;

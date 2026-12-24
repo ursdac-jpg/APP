@@ -32,3 +32,9 @@ test('bord bas de la forme à une abscisse donnée (sert à garder la photo en m
   assert.strictEqual(m._texteHorsBordBas('inset(8px 28px 6px round 16px)', 800, 200, 100), 194);
   assert.strictEqual(m._texteHorsBordBas('circle(5%)', 100, 100, 50), -1);
 });
+
+test('la copie du texte à deux tons garde le même rangement à l’impression que l’en-tête', () => {
+  // Forcer « display: block » à l'impression décalait la copie sur un en-tête en colonnes : texte écrit deux fois dans le PDF (21/12/2026).
+  const gabarit = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'modules', 'cv-pdf-html', 'cvPdfTemplateMaquette.js'), 'utf8');
+  assert.ok(!/\.tete-hors\s*\{\s*display\s*:/.test(gabarit));
+});

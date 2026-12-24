@@ -17,7 +17,24 @@ var WordExtracteur = (function () {
   var CLASSES_IGNOREES = /(^|\s)(ctl-exp|poi-l|poi-h|poi-b|x|rc-poignee|marque-page|formes-deco|forme-deco-edition|poignees-cv|tete-hors)(\s|$)/;   // `formes-deco` : le calque des formes decoratives (cvPdfFormesDeco.js) n'est pas reproduit dans Word
   var BALISES_IGNOREES = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, BUTTON: 1, TEMPLATE: 1 };
 
+  // CV « Complet » (consigne 1020) : la page est déjà découpée en feuilles. Chaque feuille est lue à part et devient une page du Word (plan.sections) ;
+  // ne lire que la première faisait disparaître toutes les expériences suivantes.
   function extraire(doc, options) {
+    var opts = options || {};
+    var feuilles = opts.racine ? [] : Array.prototype.slice.call(doc.querySelectorAll('.page-a4.cplt'));
+    if (feuilles.length < 2) { return extraireFeuille(doc, opts); }
+    var lues = feuilles.map(function (f) { return extraireFeuille(doc, Object.assign({}, opts, { racine: f })); });
+    var tout = lues[0];
+    tout.plan.sections = lues.slice(1).map(function (l) { return l.plan; });
+    lues.slice(1).forEach(function (l) {
+      tout.mots = tout.mots.concat(l.mots);
+      tout.imagesEnAttente = tout.imagesEnAttente.concat(l.imagesEnAttente);
+      l.avertissements.forEach(function (a) { if (tout.avertissements.indexOf(a) === -1) { tout.avertissements.push(a); } });
+    });
+    return tout;
+  }
+
+  function extraireFeuille(doc, options) {
     var opts = options || {};
     var win = doc.defaultView;
     // « Remplir la page » (Mini CV A5, 2 exemplaires cote a cote ou empiles sur une feuille A4, cvPdfTemplateA5.js) : la vraie racine
@@ -381,7 +398,7 @@ var WordExtracteur = (function () {
       var pseudos = el.classList && el.classList.contains('feuille-a4-remplie') ? [] : ['::before', '::after'];
       pseudos.forEach(function (pseudo) {
         var p = cs(el, pseudo);
-        if (!p || p.content === 'none' || p.content === 'normal') { return; }
+        if (!p || p.content === 'none' || p.content === 'normal' || p.display === 'none') { return; }   // display:none : la page cache ce point (formations de « Photo et frise »)
         if (p.position !== 'absolute') { return; }
         var hasFond = couleurHex(p.backgroundColor, true) !== null || (p.backgroundImage && p.backgroundImage !== 'none');
         if (!hasFond) { return; }
@@ -1352,6 +1369,20 @@ var WordExtracteur = (function () {
         }
       });
     })(blocsRacine);
+    // Un en-tete place a la page (cadre) ne doit pas rester DANS une case de tableau : Word lui reservait alors sa place une seconde fois, et tout le corps
+    // descendait (modele « Frise » sobre : grand blanc sous l'en-tete, bas de page deborde, 21/12/2026). Il sort avant le tableau ; sa position ne change pas.
+    (function sortirCadresDesCases(flux) {
+      for (var i = 0; i < flux.length; i++) {
+        if (flux[i].genre !== 'tableau') { continue; }
+        var sortis = [];
+        flux[i].lignes.forEach(function (l) {
+          l.cellules.forEach(function (c) {
+            c.blocs = c.blocs.filter(function (bb) { if (bb.genre === 'paragraphe' && bb.cadre) { bb.cadre.wrap = 'none'; sortis.push(bb); return false; } return true; });
+          });
+        });
+        if (sortis.length) { flux.splice.apply(flux, [i, 0].concat(sortis)); i += sortis.length; }
+      }
+    })(plan.flux);
     // decors : la page 1 en reçoit la partie visible ; un decor haut (colonne, cadre) est repete sur les pages suivantes
     var HAUTEUR_A4 = HAUTEUR_PAGE_PX; // nom garde (repris ailleurs dans ce bloc), valeur desormais celle de la page reelle
     // TACHE (2026-09-29, « le petit coin de la frise n'apparait pas dans le Word ») : les formes sont EMISES dans cet ordre, et Word empile dans l'ordre d'emission.

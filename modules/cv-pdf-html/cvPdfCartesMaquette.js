@@ -243,6 +243,79 @@ function _mepGriserSansEffetA5() {
   // Au téléphone rien ne s'affiche au survol : une phrase explique les boutons gris, en haut de « Plus d'options » (le mode simple a la sienne).
   if (!zone.closest('.mep-simple') && !zone.querySelector('.ms-note-a5')) { zone.insertAdjacentHTML('afterbegin', '<p class="ms-note-a5">En gris : seulement pour le CV A4.</p>'); }
 }
+// CV « Complet » avec un de ses modèles (consigne 1020) : ce modèle fixe la disposition. Les réglages qui n'en changent aucun des dix sont GRISÉS
+// (mesure du 21/12/2026 : chaque réglage actionné sur les dix). Ce qui agit reste actif : couleurs, contenu (expériences, missions, dates, lieux),
+// photo, rubriques, taille du texte ; choisir un modèle du CV d'une page revient à « Comme mon CV d’une page ».
+var _MEP_SANS_EFFET_COMPLET = [
+  '[data-mep-degrade-simple]',
+  // Organisation et en-tête
+  '[data-mep-cote]', '[data-mep-dates-alignees]', '[data-mep-dates-adapter]', '[data-mep-org-formgauche]', '[data-mep-org-formpleine]', '[data-mep-org-icones]',
+  '[data-mep-org-pastilles]', '[data-mep-org-couleursliees]', '[data-mep-org-reduire]', '[data-mep-coord-ligne]', '[data-mep-barre-profil]',
+  // Expériences et formations
+  '[data-mep-position-dates]', '[data-mep-missionspro]', '[data-mep-form-ligne]', '[data-mep-liste-2col]',
+  // Texte, puces, titres
+  '[data-mep-marge-mm]', '[data-mep-stylecomp]', '[data-mep-formepuce]', '[data-mep-titrescasse]', '[data-mep-titresesp]', '[data-mep-sepexp]',
+  '[data-mep-fondcolonnes]', '[data-mep-sepcol-simple]', '[data-mep-puce-rub]', '[data-mep-puces-memes]',
+  // Colonnes et décors
+  '[data-mep-colonnesinv]', '[data-mep-largeurgauche]', '[data-mep-formecolonnes]', '[data-mep-bandeau]', '[data-mep-coordapart]', '[data-mep-anneauphoto]',
+  '[data-mep-lectureguidee]', '[data-mep-coulpuces]', '[data-mep-coulcomp]', '[data-mep-bandeaucompcles]', '[data-mep-formatexp]', '[data-mep-styletitres]',
+  '[data-mep-bordures]', '[data-mep-coinsarrondis]', '[data-mep-fondeffet]',
+  // « Mise en page » fait tenir sur une page : sans objet ici, le CV complet n'a pas de limite de pages.
+  '#btnMepMiseEnPage'
+];
+// Dans « Plus d'options », choisir un modèle du CV d'une page (dé, galerie, allure) quitte le modèle du CV complet, comme le dé et la galerie du choix simple :
+// sinon le clic ne changeait rien à l'écran (mesuré le 21/12/2026).
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('.mep-2col-reglages [data-mep-allure], .mep-2col-reglages [data-mep-galerie-creatif], .mep-2col-reglages [data-mep-galerie-sobre], #btnMepDe');
+    if (!b || b.disabled || typeof _mepCompletAffiche !== 'function' || !_mepCompletAffiche()) { return; }
+    _mepChoisirModeleComplet('');
+  }, true);
+}
+// L'inverse de _mepGriserElement pour un réglage grisé par le CV complet.
+function _mepRendreElement(el) {
+  el.removeAttribute('data-sans-effet'); el.disabled = false; el.title = el.getAttribute('data-titre-avant') || ''; el.removeAttribute('data-titre-avant');
+  var boite = el.closest('label, .rad, .champ, .ck, .case') || el;
+  boite.classList.remove('sans-objet'); boite.style.opacity = ''; boite.style.cursor = '';
+}
+// Grise quand un modèle du CV complet est affiché, et REND les réglages dès qu’on revient à « Comme mon CV d’une page » (le panneau n'est pas reconstruit).
+function _mepGriserSansEffetComplet() {
+  var actif = !_mepFormatA5() && typeof _mepCompletAffiche === 'function' && _mepCompletAffiche();
+  // Le bouton « Mise en page » du choix simple : même raison que dans « Plus d'options ». (Le « Dégradé » du choix simple : voir _mepMajBoutonDegradeSimple.)
+  var mep = document.getElementById('msMep');
+  if (mep && actif && !mep.disabled) {
+    mep.setAttribute('data-titre-avant', mep.title);
+    _mepGriserElement(mep, 'Sans effet : le CV complet n’a pas de limite de pages'); mep.setAttribute('data-sans-effet', 'complet');
+  } else if (mep && !actif && mep.getAttribute('data-sans-effet') === 'complet') { _mepRendreElement(mep); }
+  var zone = document.querySelector('.mep-2col-reglages');
+  if (!zone) { return; }
+  var note = zone.querySelector('.ms-note-complet');
+  if (!actif) {
+    Array.prototype.forEach.call(zone.querySelectorAll('[data-sans-effet="complet"]'), _mepRendreElement);
+    if (note) { note.remove(); }
+    return;
+  }
+  var modele = _PDF_MODELES_COMPLET.filter(function (m) { return m.id === _mepModeleCompletCourant(); })[0];
+  var nom = modele ? modele.nom : '';
+  _MEP_SANS_EFFET_COMPLET.forEach(function (sel) {
+    Array.prototype.forEach.call(zone.querySelectorAll(sel), function (el) {
+      if (el.disabled || el.getAttribute('data-sans-effet')) { return; }
+      var titre = el.title;
+      _mepGriserElement(el, 'Sans effet : le modèle « ' + nom + ' » du CV complet a sa propre présentation');
+      el.setAttribute('data-sans-effet', 'complet'); el.setAttribute('data-titre-avant', titre);
+    });
+  });
+  // La phrase n'a de sens que dans « Plus d'options » : le choix simple occupe la même zone, avec rien de gris à expliquer.
+  if (zone.closest('.mep-simple')) { if (note) { note.remove(); } return; }
+  var phrase = 'En gris : sans effet sur le modèle « ' + nom + ' » du CV complet.';
+  if (!note) {
+    zone.insertAdjacentHTML('afterbegin', '<div class="ms-note-a5 ms-note-complet"><span></span> <button type="button" class="mep-btn">Revenir à « Comme mon CV d’une page »</button></div>');
+    note = zone.querySelector('.ms-note-complet');
+    note.querySelector('button').onclick = function () { _mepChoisirModeleComplet(''); };
+  }
+  note.querySelector('span').textContent = phrase;
+}
+
 // TACHE (Denis, 2026-09-29, inventaire « bouton x modele ») : cle du modele actif = celle de l'inventaire (scripts/word/matrice_options.js) :
 // « standard », « sobre:<variante> », « creatif:<id> ».
 function _mepCleModeleActif() {
@@ -256,6 +329,7 @@ function _mepCleModeleActif() {
 // Griser, sur le modele ACTIF, les reglages qui ne changent rien au CV (liste mesuree : cvPdfOptionsParModele.js, genere par l'inventaire).
 function _mepGriserSansEffetModele() {
   if (_mepFormatA5() || typeof _MEP_SANS_EFFET_PAR_MODELE === 'undefined') { return; }
+  if (typeof _mepCompletAffiche === 'function' && _mepCompletAffiche()) { return; }   // un modèle du CV complet : voir _mepGriserSansEffetComplet
   var cle = _mepCleModeleActif(), liste = cle && _MEP_SANS_EFFET_PAR_MODELE[cle];
   if (!liste || !liste.length) { return; }
   liste.forEach(function (id) {
@@ -2325,12 +2399,12 @@ function _htmlSecFormatMiseEnPage() {
   _assurerReglagesMiseEnPageCV();
   var c = dossier.reglagesMiseEnPageCV || {};
   var fmt = _MEP_FORMATS.some(function (f) { return f[0] === c.format; }) ? c.format : 'a4-detaille';
-  var nomsFormats = { 'a4-detaille': 'A4', 'a4-integral': 'A4 complet', 'a4-essentiel': 'A4 essentiel', 'a5-portrait': 'Mini CV A5 portrait', 'a5-paysage': 'Mini CV A5 paysage' };
+  var nomsFormats = { 'a4-detaille': 'A4 une page', 'a4-integral': 'A4 complet', 'a4-essentiel': 'A4 une page', 'a5-portrait': 'Mini CV A5 portrait', 'a5-paysage': 'Mini CV A5 paysage' };
   var phrasesFormats = {
-    'a4-detaille': 'Une page, tout le n&eacute;cessaire.', 'a4-integral': 'Plusieurs pages, tout le contenu.', 'a4-essentiel': 'Une page resserr&eacute;e : l&rsquo;essentiel.',
+    'a4-detaille': 'Pour un premier envoi : une page, l&rsquo;essentiel.', 'a4-integral': 'Tout ce que vous avez fait, sur autant de pages qu&rsquo;il faut.', 'a4-essentiel': 'Une page resserr&eacute;e : l&rsquo;essentiel.',
     'a5-portrait': 'Demi-page &agrave; la verticale, version poche.', 'a5-paysage': 'Demi-page &agrave; l&rsquo;horizontale.'
   };
-  var tuiles = ['a4-detaille', 'a4-integral', 'a4-essentiel', 'a5-portrait', 'a5-paysage'].map(function (id) {
+  var tuiles = ['a4-detaille', 'a4-integral', 'a5-portrait', 'a5-paysage'].map(function (id) {
     return '<button type="button" class="fmt-tuile' + (fmt === id ? ' on' : '') + '" data-mep-format-simple="' + id + '"><b>' + nomsFormats[id] + '</b><span>' + phrasesFormats[id] + '</span></button>';
   }).join('');
   return '<details class="mep-carte" id="cFormat"' + (_mepCarteOuverte('cFormat', false) ? ' open' : '') + '>' +

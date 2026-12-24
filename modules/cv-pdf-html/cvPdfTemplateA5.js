@@ -111,6 +111,9 @@ function _pdfA5ExperiencesReglees(objetCV, opts) {
 // `presentation` (facultatif, cvPdfModelesA5.js) : { titres, listes, deuxLignes, pratique } pour les modèles du Mini CV ; sans lui, rendu « Classique » inchangé.
 // « Compétences » sur le Mini CV (20/12/2026) : les phrases du A4 « Par compétences » (sans la réserve ni celles retirées par la personne), 5 au plus sur une demi-feuille.
 var _PDF_A5_MAXI_ACTIONS = 5;
+function _pdfA5TeteItem(titreHtml, datesHtml) {
+  return '<div class="tete-item-a5"><strong>' + titreHtml + '</strong><i></i>' + (datesHtml ? '<span class="dates-a5">' + datesHtml + '</span>' : '') + '</div>';
+}
 function _pdfA5Actions(composition, opts) {
   if (!opts || opts.modePresentation !== 'C') { return []; }
   var retirees = opts.competencesRetirees || [], textes = [];
@@ -151,6 +154,11 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
       var titreHtml = [_pdfSpanStylePartie(e.poste, stylePoste), _pdfLigneEntrepriseLieu(e.entreprise, e.lieu, styleEntreprise, oe.afficherLieu, oe.styleLieu)].filter(Boolean).join(' - ');
       var datesHtml = periode ? _pdfSpanStylePartie(periode, styleDates) : '';
       // Modèles du Mini CV : le poste, puis en dessous l'entreprise et les dates (sauf si une position des dates est choisie).
+      // « datesAPart » (modèles du Mini CV qui posent les dates à part : au bout d'un pointillé, ou à gauche d'un fil).
+      if (presentation && presentation.datesAPart && !oe.positionDates) {
+        var entrepriseSeule = _pdfLigneEntrepriseLieu(e.entreprise, e.lieu, styleEntreprise, oe.afficherLieu, oe.styleLieu);
+        return '<div class="item-a5">' + _pdfA5TeteItem(_pdfSpanStylePartie(e.poste, stylePoste), datesHtml) + (entrepriseSeule ? '<span class="item-a5-secondaire">' + entrepriseSeule + '</span>' : '') + _pdfLignesMissions(e.missions) + '</div>';
+      }
       if (presentation && presentation.deuxLignes && !oe.positionDates) {
         var sousTitre = [_pdfLigneEntrepriseLieu(e.entreprise, e.lieu, styleEntreprise, oe.afficherLieu, oe.styleLieu), datesHtml].filter(Boolean).join(' · ');
         return '<div class="item-a5"><strong>' + _pdfSpanStylePartie(e.poste, stylePoste) + '</strong>' + (sousTitre ? '<span class="item-a5-secondaire">' + sousTitre + '</span>' : '') + _pdfLignesMissions(e.missions) + '</div>';
@@ -167,7 +175,7 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
     corpsHtml = enListe((presentation && presentation.autres) || []);
   } else if (cle === 'atouts') {
     corpsHtml = enListe((compositionA5.atouts || []).map(_pdfA5TexteItem).filter(Boolean));
-  } else if (cle === 'competences' && presentation && presentation.listes && styleCompetences !== 'texte') {
+  } else if (cle === 'competences' && presentation && presentation.listes && (styleCompetences !== 'texte' || presentation.competencesEnListe)) {
     corpsHtml = enListe((compositionA5.competences || []).map(_pdfA5TexteItem).filter(Boolean));
   } else if (cle === 'competences') {
     corpsHtml = (styleCompetences === 'texte')
@@ -184,6 +192,7 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
       // Une seule mission par défaut ; toutes celles gardées quand la personne a réglé cette formation.
       var missions = _pdfDecouperMissions(f.missions);
       if (!f.__missionsReglees) { missions = missions.slice(0, 1); }
+      if (presentation && presentation.datesAPart && (diplomeTexte || f.annee)) { ligne = _pdfA5TeteItem(_pdfSpanStylePartie(diplomeTexte, stylePoste), f.annee ? _pdfSpanStylePartie(f.annee, styleDates) : ''); }
       return '<div class="item-a5">' + (diplomeTexte || f.annee ? ligne : '') +
         missions.map(function (m) { return '<div class="item-a5-secondaire">' + _pdfEscaperHtml(m) + '</div>'; }).join('') + '</div>';
     }).join('');
@@ -326,6 +335,8 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
   var composition = compositionA5 || {};
   _pdfMoisAffiches = !!opts.moisAffiches;
   _pdfIntitulesPerso = (opts.intitulesPerso && typeof opts.intitulesPerso === 'object') ? opts.intitulesPerso : {};
+  if (typeof _pdfModeleCompletActif !== 'undefined') { _pdfModeleCompletActif = false; }
+  if (typeof _pdfFormatCompletActif !== 'undefined') { _pdfFormatCompletActif = false; }   // les titres du CV « Complet » ne servent jamais au Mini CV
   _pdfA5OptionsExp = { afficherLieu: opts.afficherLieu, styleLieu: opts.styleLieu, positionDates: opts.positionDatesChoisie ? ((opts.positionDates === 'apres' ? 'droite' : opts.positionDates) || 'droite') : '' };
   var manuelExpA5 = _pdfA5ReglageManuelExperiences(opts);
   if (manuelExpA5 && objetCV && (objetCV.experiences || []).length && typeof _pdfPreparerContenuExperiences === 'function') {
@@ -395,6 +406,11 @@ function _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options) {
   var couleurFondCompetencesA5 = opts.couleurFondCompetences || '#e9e9e9';
   var couleurTextePucesA5 = opts.couleurTextePuces || '#1b1b1b';
   var texteFondNoir = opts.texteFondColonnes === 'noir';
+  // « Texte noir » vient parfois d'un modèle A4 à colonne claire : sur une couleur foncée il serait illisible, le blanc reprend alors.
+  if (texteFondNoir && typeof _pdfRatioContraste === 'function') {
+    var contrasteNoir = _pdfRatioContraste(couleurDebut, '#1b1b1b');
+    if (contrasteNoir !== null && contrasteNoir < 4.5) { texteFondNoir = false; }
+  }
   var texteFond = texteFondNoir ? '#1b1b1b' : '#fff';
   var fondColonnesA5 = opts.fondColonnesA5 || 'droite';
   // TACHE (retour utilisateur : "le bouton Mise en page doit aussi

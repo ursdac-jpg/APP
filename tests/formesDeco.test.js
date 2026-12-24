@@ -335,3 +335,36 @@ test('compositions : le tirage évite le texte, le mode se déduit de la liste, 
   assert.strictEqual(m._formesDecoMode([{ forme: 'rond' }]), 'figures');
   assert.strictEqual(m._formesDecoMode([{ forme: 'c_cercles' }]), 'compo');
 });
+
+test('compositions : jamais deux fois de suite la même, ni celle qui est posée ; une seule possible reste proposée', () => {
+  let graine = 5; const rnd = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
+  const ctx = { pageL: 794, pageH: 1123, interdits: [] };
+  let avant = '';
+  for (let i = 0; i < 500; i++) {
+    const id = m._formesDecoCompositionAuHasard(ctx, rnd)[0].forme;
+    assert.notEqual(id, avant);
+    avant = id;
+  }
+  const posee = D.COMPOSITIONS[3].id;
+  for (let i = 0; i < 500; i++) { assert.notEqual(m._formesDecoCompositionAuHasard(Object.assign({ eviter: posee }, ctx), rnd)[0].forme, posee); }
+  // rnd toujours nul : la première possible, puis une autre
+  const a = m._formesDecoCompositionAuHasard(ctx, () => 0)[0].forme;
+  assert.notEqual(m._formesDecoCompositionAuHasard(ctx, () => 0)[0].forme, a);
+});
+
+test('compositions : un coin foncé n’est pris qu’à défaut, et le pied de page ne bloque pas une composition', () => {
+  let graine = 7; const rnd = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
+  const colonne = { x: 0, y: 0, w: 230, h: 1123 };
+  const ctx = { pageL: 794, pageH: 1123, interdits: [], sombres: [colonne] };
+  for (let i = 0; i < 300; i++) {
+    const f = m._formesDecoCompositionAuHasard(ctx, rnd)[0];
+    assert.ok(f.fx > 0.2, 'composition posée dans la colonne foncée : ' + f.forme);
+  }
+  // tout est foncé : une composition est quand même proposée
+  assert.equal(m._formesDecoCompositionAuHasard({ pageL: 794, pageH: 1123, interdits: [], sombres: [{ x: 0, y: 0, w: 794, h: 1123 }] }, rnd).length, 1);
+  const id = D.COMPOSITIONS[0].id, pied = { x: 674, y: 1083, w: 70, h: 20 };
+  const sans = m._formesDecoCoinsLibres(id, { pageL: 794, pageH: 1123, interdits: [pied] });
+  const avec = m._formesDecoCoinsLibres(id, { pageL: 794, pageH: 1123, interdits: [Object.assign({ pied: true }, pied)] });
+  assert.equal(avec.bd, true);
+  assert.equal(sans.bd, false);
+});

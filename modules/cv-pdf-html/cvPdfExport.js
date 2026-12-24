@@ -66,6 +66,8 @@ function _pdfInlineAjusterEchelle(iframe, scaleWrap, conteneurVisible) {
   // (bas de la derniere page + la marge de 24 px), sinon le CV d'une page serait reduit comme s'il en faisait quatre.
   var pagesCV = estA5 ? iframe.contentDocument.querySelectorAll('#conteneurPage .page-a5')
     : (typeof _cvPagesA4 === 'function') ? _cvPagesA4(iframe.contentDocument) : iframe.contentDocument.querySelectorAll('.page-a4');
+  // Le nombre de feuilles au moment de cette mise à l'échelle : s'il change ensuite (CV « Complet »), l'écran « La mise en page » relance ce calcul (_mepMajInfoPage).
+  iframe.__feuillesMesurees = pagesCV.length;
   if (pagesCV.length) {
     var dernierePage = pagesCV[pagesCV.length - 1];
     var basUtile = dernierePage.getBoundingClientRect().bottom + (iframe.contentWindow.pageYOffset || 0) + 6;

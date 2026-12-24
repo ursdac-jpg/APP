@@ -414,11 +414,20 @@ function _regardExterieurResoudreReperesConcernes(liste) {
   return ids;
 }
 
+// Un assistant écrit parfois le code autrement (« garde_enfants » au lieu de « gardeEnfants ») : on revient au code de la
+// liste fermée. Sans cela le frein disparaissait sans rien dire, avec ses ressources (essai réel du 23/12/2026).
+function _regardExterieurCodeFrein(brut) {
+  if (typeof brut !== 'string') { return ''; }
+  function cle(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, ''); }
+  var voulu = cle(brut);
+  return Object.keys(_REGARD_EXTERIEUR_FREINS_LABELS).filter(function (c) { return cle(c) === voulu; })[0] || '';
+}
+
 function _regardExterieurNormaliserFreinsIdentifies(liste) {
   if (!Array.isArray(liste)) { return []; }
   return liste.map(function (item) {
     if (!item || typeof item !== 'object') { return null; }
-    var code = typeof item.code === 'string' ? item.code.trim() : '';
+    var code = _regardExterieurCodeFrein(item.code);
     if (!_REGARD_EXTERIEUR_FREINS_LABELS[code]) { return null; }
     var justification = normaliserTexteIA(item.justification);
     if (!justification) { return null; }
@@ -434,7 +443,7 @@ function _regardExterieurNormaliserFreinsIdentifiesDelta(liste) {
   if (!Array.isArray(liste)) { return []; }
   return liste.map(function (item) {
     if (!item || typeof item !== 'object') { return null; }
-    var code = typeof item.code === 'string' ? item.code.trim() : '';
+    var code = _regardExterieurCodeFrein(item.code);
     if (!_REGARD_EXTERIEUR_FREINS_LABELS[code]) { return null; }
     var action = item.action === 'ajouter' || item.action === 'invalide' ? item.action : null;
     if (!action) { return null; }
@@ -2361,7 +2370,7 @@ function regardExterieurLancerDeuxiemeRegard() {
 // reperesAppliquerNettoyageIA()).
 function _regardExterieurRenduConfirmationImport(nombreNettoyes, incertains) {
   var noteNettoyage = nombreNettoyes
-    ? '<p class="text-muted small">&#9999;&#65039; ' + nombreNettoyes + ' Repère' + (nombreNettoyes > 1 ? 's ont' : ' a') + ' été mis à jour automatiquement (titre + texte nettoyés par l\'assistant). Le texte d\'origine que vous aviez écrit n\'est pas conservé, sauf pour ceux ci-dessous.</p>'
+    ? '<p class="text-muted small">&#9999;&#65039; ' + nombreNettoyes + ' Repère' + (nombreNettoyes > 1 ? 's ont' : ' a') + ' été mis à jour automatiquement (titre + texte nettoyés par l\'assistant). Le texte d\'origine que vous aviez écrit n\'est pas conservé' + ((incertains || []).length ? ', sauf pour ceux ci-dessous' : '') + '.</p>'
     : '';
   var blocsIncertains = (incertains || []).map(function (inc) {
     return '<div class="reperes-bloc-verification">' +

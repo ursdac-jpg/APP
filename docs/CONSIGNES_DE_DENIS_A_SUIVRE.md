@@ -1911,12 +1911,213 @@ Une phrase dans les modules concernés (« on peut aussi faire des CV au format 
 
 En A4, le panneau rapide n'offre pas de choix comme en A5. À trancher ensemble : portrait seulement, ou aussi paysage ? Et un CV détaillé, à apporter à l'entretien ou à une deuxième étape de recrutement (pas pour un premier envoi), sans limite de missions, sur 2 ou 3 pages, avec une présentation différente du CV d'une page. Prévu depuis longtemps, jamais développé au niveau du A4 d'une page.
 
+**Décisions du 20/12/2026 (Denis)** : pas de A4 paysage (A4 debout seulement). Le choix du A4 porte sur « une page » ou « détaillé ». Le CV détaillé : une dizaine de modèles faits pour 2 ou 3 pages (pas les 38 modèles actuels), 3 pages au plus, toutes les missions par défaut (la personne retire ce qu’elle veut). À faire : maquette avec questions avant tout code (forme des pages 2 et 3 à choisir). Constat de l’audit : le « A4 complet » actuel reste sur une page tant que le niveau de détail « Complet » n’est pas aussi choisi, et il coupe une expérience entre deux pages.
+
+**Principe précisé par Denis (20/12/2026, remplace l’idée « complément du CV d’une page »)** : le CV d’une page reste LE CV d’envoi (jamais plus d’une page, lisible, qui parle au recruteur). Le CV « détaillé » (nom à revoir, Denis penche pour « complet ») n’est PAS une suite ni un complément : c’est un CV autonome avec toutes les expériences, toutes les compétences, tout ce que la personne a fait. Trois usages : (1) à apporter à l’entretien, où elle n’est plus en concurrence avec des centaines de CV ; (2) nourrir son fil argumentatif et la discussion ; (3) retrouver ses compétences et éléments clés pour faire des CV vers d’autres métiers accessibles. Le travail porte surtout sur le CV d’une page ; ce CV complet est un plus. La maquette avec « page 1 = résumé » (forme C) est donc écartée : elle mélange les deux.
+
+**Décisions de Denis, même jour** : le CV s’appelle « Complet » dans le panneau rapide ; rangement : compétences d’abord (tout ce que la personne sait faire), puis toutes les expériences avec toutes les missions, puis formations et le reste ; pas de limite fixe de pages (la décision « 3 pages au plus » est abandonnée), mais jamais de page vide ; une dizaine de modèles faits pour ce document. Titres choisis : « Mes compétences » pour le bloc des compétences (page 1), « Mon parcours professionnel » pour les expériences. Décidés le 20/12/2026 : les anciens « A4 essentiel » et « A4 intégral » de « Plus d’options » sont fusionnés dans le nouveau « Complet » (recommandation suivie) ; les options du A4 (« Une page », « Complet ») s’affichent sous forme d’icônes, exactement comme celles du A5 quand on choisit A5 (à dessiner dans la maquette avant tout code). Méthode des pages suivantes : essayer d’abord le navigateur (audit `docs/AUDIT_CV_COMPLET_2026-12-20.md`).
+
+STATUT (20/12/2026) : étape 1 codée, à essayer par Denis : icônes « Une page » / « Complet » dans le panneau rapide (icône validée), « Complet » pose toutes les missions, pages suivantes avec marge, rappel du nom et du métier, numéro de page, expérience jamais coupée. Les modèles à colonne colorée gardent leur colonne vide en page 2 (à regarder avec Denis). Reste : la dizaine de modèles faits pour ce document, « Mes compétences » / « Mon parcours professionnel » en titres, Word, film du panneau rapide à retourner.
+
+**Retour de Denis après essai (20/12/2026)** : la coupe d’une page à l’autre est « brutale » : une expérience commence en page 1 et continue en page 2 à l’aperçu ; il veut anticiper la fin de page, un bas de page « 1 sur 2 », « 1 sur 3 », et commencer la page suivante par une rubrique ou un paragraphe complet, avec en haut un repère visuel de continuité, joli, pas une simple ligne sur fond blanc. Le modèle montré dans la maquette lui plaît beaucoup plus que le modèle actuel du Complet (titre « Mon parcours professionnel » bien visible, la personne présentée, un « profil » et non une phrase d’accroche) ; le modèle actuel peut rester pour ceux à qui il convient. Conséquence à décider : le CV Complet a son propre moteur de pages (feuilles découpées par nous, aperçu identique au PDF) et ses modèles à lui, en plus de l’essai déjà codé.
+
+**Choix de Denis sur la maquette des pages (20/12/2026)** : il aime les allures A (bandeau) et B (colonne) ; à terme il veut les trois (A, B, C), A et B d’abord, chacune étant un point de départ et non une fusion. « Mon parcours professionnel » doit commencer dès la page 1 (une page 1 remplie au tiers ou à moitié le gêne). Une expérience n’est coupée que si nécessaire ; si elle l’est, repère propre : « suite » en haut de la page suivante et mention en bas de la page, comme dans la maquette (bascule « Elle est coupée proprement »). Pas encore tranché : « 1 sur 3 » ou « Page 1 sur 3 », garder ou non les modèles actuels du Complet.
+
+STATUT moteur de pages (20/12/2026) : codé pour tous les modèles, en une colonne (cvPdfCompletPages.js) : fin de page prévue, expérience jamais coupée, rubrique qui continue = titre + « suite », bandeau nom et métier en haut des pages suivantes, « 1 sur N » en bas, titres « Mes compétences » / « Mon parcours professionnel ». Reste : allure B (colonne qui devient une fine bande), allure C, coupe propre d’une expérience trop longue (avec « suite » et mention en bas de page), « Profil » à la place de la phrase d’accroche, Word, film.
+STATUT (21/12/2026, reprise après la pause) : allure Colonne codée (fine bande, initiales, numéro) ; frises, « Photo » et « Rectangles » découpés aussi ; plus de dépassement en bas de page ; pied « 1 sur 2 » lisible sur les colonnes colorées, absent quand le CV tient sur une feuille ; plus de ligne droite entre bandeau uni et colonne. Contrôlé sur les 40 modèles (7 expériences de 8 missions). Puis, le même jour (« Continue ») : coupure propre codée (expérience plus longue qu'une page, ou blanc de plus d'un tiers de page : au moins deux missions de chaque côté, « , suite » et « La suite de cette expérience est page suivante ») ; rubrique « Profil » à la place de la phrase d'accroche dans l'en-tête ; adresse électronique coupée avant le « @ ». Contrôlé sur les 40 modèles avec des expériences de 3 à 75 missions : aucune perdue ni doublée. Allure C codée le 21/12/2026 (« Passe à l'allure C ») : choisie d'après le modèle, sans bouton : colonne colorée = B (8 modèles), grand aplat de couleur = A (14), page claire = C (18). La page 1 et les titres restent ceux du modèle. RESTE : découpage en pages du Word, film du panneau rapide ; à voir par Denis : blanc dans l'en-tête de quelques modèles à colonne, « Profil » placé sous « Compétences » sur les deux modèles « Rectangles ».
+
+STATUT Word (21/12/2026, « Passe au Word ») : le Word « Complet » a une page par feuille (il s’arrêtait à la première depuis le découpage, jamais mis en ligne). Contrôlé dans Word sur les 40 modèles : « Complet » et « Une page » ont le même nombre de pages que l’aperçu, les mêmes missions, aucun mot coupé. Corrigés au passage : largeur de colonne non mémorisée, « Frise » sobre, points de « Photo et frise ». RESTE : film du panneau rapide.
+
+STATUT vérification avant le film (21/12/2026, « est-ce que tout est fait ? ») : corrigés, des manques par rapport aux décisions du 20/12 : « Complet » limité à 10 compétences de chaque sorte ; missions des formations et certifications non affichées ; trois modèles en frise sans les titres « Mes compétences » / « Mon parcours professionnel » ; avec beaucoup de compétences, la colonne étroite dépassait et le bas était perdu (elle passe maintenant dans la partie large). Contrôlé sur les 40 modèles, écran et Word. RESTE : la petite dizaine de modèles faits exprès (question de Denis du 21/12 : « au moins une petite dizaine, différents d’une à l’autre » ; maquette faite le 21/12, `docs/MAQUETTE_CV_COMPLET_DIX_MODELES_2026-12-21.html`, tri de Denis le 21/12 : « Garder les dix » ; rien de codé), « 1 sur 3 » ou « Page 1 sur 3 », puis le film du panneau rapide.
+
+STATUT modèles (21/12/2026, « Garder les dix », puis « Commencer ») : « Bandeau » et « Colonne » codés (écran, PDF, Word), choix « Modèle du CV complet » dans le panneau rapide, pied « Page 1 sur 3 » ; les rubriques courtes ne sont plus partagées entre deux pages. À essayer par Denis. RESTE : les huit autres (Filet, Frise, Marge, Cartes, Nom debout, Numéros, Tableau, Oblique) ; dans « Plus d’options », masquer les réglages de disposition sans effet sur ces modèles ; les petites images de la galerie ; le film.
+
+STATUT les dix (21/12/2026, « Faire les huit ») : les dix modèles sont codés (écran, PDF, Word ouvert dans Word), à essayer par Denis. Choix faits par Claude, à confirmer : la photo, quand il y en a une, reste sur tous les modèles ; la couleur est celle de la personne et non celle de la maquette ; les réglages d’allure du CV d’une page ne s’appliquent pas à ces modèles. RESTE : dans « Plus d’options », masquer ou signaler les réglages sans effet sur ces modèles ; les petites images de la galerie ; le film.
+
+STATUT (21/12/2026, suite) : « Faire la suite » fait. Petites images des dix modèles (data/miniatures/complet_*.json) ; « Voir en grand » découpe le CV complet en pages en simple lecture (avec les outils de retouche, la feuille reste d’un seul tenant) ; le petit aperçu reprend la bonne hauteur quand le nombre de pages change ; dans « Plus d’options », les réglages mesurés sans effet sur les dix modèles sont grisés (avec « Revenir à Comme ma page »), et choisir un modèle d’une page ou le dé quitte le modèle complet ; film du choix simple refait.
+
+STATUT (21/12/2026, outils) : à la demande de Denis (« Vérifier les outils »), chaque outil de retouche de « Voir en grand » essayé sur les dix modèles. Fonctionnent : modifier le texte, déplacer expériences et missions, réglage d’une rubrique par son titre, retraits et annulations. Grisés car sans effet : « Régler l’en-tête », « Régler le corps du CV », « Modifier les couleurs » et « Espacer les rubriques » (gardé sur Colonne et Numéros, où il répartit la colonne de côté).
+
 ## Consigne 1021 (20/12/2026) : les boutons se remplissent de bleu avant de se ranger
 
 Demande de Denis : pendant le compte à rebours, le bouton (Introduction, carnet, les quatre boutons) devient bleu clair peu à peu ; une fois plein, il se range et la flèche devient bleue. « Est-ce possible ? Montre-moi d’abord la maquette et donne-moi ton avis. »
 
-STATUT : codé le 20/12/2026, à essayer par Denis. Maquette : `docs/MAQUETTE_REMPLISSAGE_BOUTONS_2026-12-20.html`.
+STATUT : **CLOS le 20/12/2026, validé par Denis.** Maquette : `docs/MAQUETTE_REMPLISSAGE_BOUTONS_2026-12-20.html`.
 
 Choix (20/12/2026) : les **5 dernières secondes**. Demande ajoutée : le bleu avance vers le côté où le bouton part (de gauche à droite pour ceux de droite, de droite à gauche pour ceux de gauche) ; ajouté à la maquette.
 
-Codé le 20/12/2026, couleur douce. Ajout de Denis : un bouton sorti seul garde la même taille et le même aspect (contour retiré). Reste l’essai de Denis.
+Codé le 20/12/2026, couleur douce. Ajout de Denis : un bouton sorti seul garde la même taille et le même aspect (contour retiré). Mis en ligne et validé par Denis le 20/12/2026 : CLOS.
+
+## Consigne 1022 (20/12/2026) : « Nouveau » toujours en haut, « Voté » et « Confirmé » dans la légende
+
+Demande de Denis : tout ce qui porte la marque « Nouveau » doit se lire **en haut**, jamais mélangé avec des cartes qui ne l'ont pas ; **règle absolue pour la suite**. « Voté » et « Confirmé » restent deux mots, mais **les deux doivent figurer dans la légende** « Comprendre les cartes ».
+
+STATUT : fait le 20/12/2026, mis en ligne le même jour. Onglets « À venir » et « En discussion » de « Nouveautés » et zone « En discussion » de « Tout » : `nvNouveauxDabord` (`modules/nouveautes/logique.js`) ; vue « Ce qui a changé récemment » de Comprendre le cadre : un groupe « Nouveau » d'abord, puis « À venir », puis les mois. Un test de garde (`tests/nouveautes.test.js`) échoue si une liste qui dessine la marque n'y passe plus. Légende : « Voté » (adopté par le Parlement, pas encore publié au Journal officiel) et « Confirmé » (publié, officiel). Contrôlé à l'écran : aucune liste ne mélange.
+
+## Consigne 1023 (21/12/2026) : le haut-parleur reste visible tant qu'il y a des nouveautés, et sur la page des nouveautés
+
+Demande de Denis : le haut-parleur se cachait en ouvrant les Nouveautés. Il doit rester visible tant que tout n'a pas été vu, et même tout vu tant que la personne n'a pas quitté la page. Il ne se cache que s'il n'y a plus de nouveautés ou si la personne le cache elle-même.
+
+STATUT : **CLOS le 21/12/2026, en ligne et validé par Denis.** Il reste visible sur toutes les pages (sauf le diaporama, qui occupe l'écran) ; ce qui se trouvait sous lui (bouton « Revoir la présentation », début de certains titres) se pousse sur le côté, jamais vers le bas. Remplace la règle « le haut-parleur ne reste que sur l'accueil » de la consigne 1017.
+
+## Consigne 1024 (21/12/2026) : veille de Perplexity et de la semaine, tâches du jour, dix changements pour les indépendants, Chrome si une page est fermée aux robots
+
+Demande de Denis : voir ce qui, dans la veille de Perplexity et dans une liste de dix changements 2027 pour les entrepreneurs, mérite une fiche ; faire les tâches programmées du jour. Puis : si une page est fermée aux robots, utiliser son Chrome (accord donné).
+
+STATUT : fait et mis en ligne le 21/12/2026. Sept changements ajoutés (France Travail « Essentiel » et « Intensif », APA à domicile, factures électroniques, code APE, fin du régime simplifié de TVA, documents de séjour et Assurance maladie, Parcoursup 2027), carte des plateformes complétée par le décret paru, trois fiches mises à jour. Tâche « budget 2027 » reportée au 30/12 (voté, pas encore publié). Une date de Perplexity corrigée : le 18 janvier 2027 n’est pas une date nationale trouvée.
+
+## Consigne 1025 (21/12/2026) : pas de confirmation officielle, une vérification programmée (à chaque fois) ; les informations utiles aux autres entrepreneurs se publient aussi
+
+Demande de Denis : dès qu’une information utile ne peut pas être confirmée par un texte officiel, programmer une vérification (24 heures, 48 heures, ou à la date connue) pour garder la trace et savoir quoi chercher. Et publier aussi ce qui est utile aux entrepreneurs, pas seulement aux micro-entrepreneurs.
+
+STATUT : fait et mis en ligne le 21/12/2026. Règle écrite dans `docs/VERIFICATIONS_A_DATE_FIXE.md`, la tournée (passage B) et la veille ; deux vérifications programmées (pacte Papin au 30/12, date France Travail au 11/01/2027). Ajouté pour les entrepreneurs : marchés publics de travaux jusqu’à 140 000 € en 2027, et code APE et convention collective (confirmé sur Service-Public).
+
+## Consigne 1026 (21/12/2026) : enrichir « Chiffres : ce qui bouge » et programmer la vérification de chaque chiffre
+
+Demande de Denis : « Oui, les deux » (montrer dans « ce qui bouge » les chiffres déjà présents dans le module, puis ajouter loyers, foyers sans voiture, RSA et prime d’activité pour la Dordogne et la Haute-Vienne). En cours de route : lancer des vérifications régulières pour les chiffres mis à jour, comme pour les sujets « En discussion » des droits et règles.
+
+STATUT : fait et mis en ligne le 21/12/2026 (envoi d83f38b1). 23 fiches au lieu de 9 ; quatre fichiers de données nouveaux ; vérifications programmées (loyers « à confirmer » au 08/01/2027, Europe, secteurs, RSA, salaires, prime d’activité ; voiture rattachée au recensement 2024) ; un test refuse un chiffre sans vérification prévue. Non repris dans « ce qui bouge » : les écarts entre zones d’emploi (une explication dans le module, pas un chiffre qui bouge).
+
+## Consigne 1027 (21/12/2026) : au tirage au hasard, jamais deux fois de suite la même composition
+
+Demande de Denis : « est-ce qu’on peut s’assurer que je n’aurai pas 2 fois d’affilée la même composition ? »
+
+STATUT (21/12/2026) : fait. La dernière composition tirée et celle qui est posée sont écartées du tirage suivant (sauf si aucune autre ne tient sans couvrir le texte). Constaté au passage et dit à Denis : les formes ne vont pas sur les dix modèles faits pour le CV complet, seulement sur « Comme ma page » (première page).
+
+## Consigne 1028 (21/12/2026) : les formes et les compositions aussi sur les dix modèles du CV complet
+
+Demande de Denis : « je veux qu’on rajoute les formes géométriques et aussi les compositions ; le CV complet ne doit pas faire exception, je veux retrouver ces options sur tous les modèles. »
+
+STATUT (21/12/2026) : fait. Mêmes boutons que les autres CV (aucune, figures, composition, deux dés), sur la première page, au petit aperçu, au grand aperçu (lecture et outils) et à l’impression. Le pied « Page 1 sur 3 » ne bloque plus les compositions (une figure l’évite toujours) ; une composition évite les zones foncées (colonne bleu nuit) quand un coin clair existe ; sans coin libre, la composition de secours n’est plus toujours la même. Corrigé au passage : après un changement de modèle, la forme était posée trop bas (calque posé avant le découpage en pages). Reste vrai comme pour tous les CV : le Word ne reproduit pas les formes (avertissement existant).
+
+## Consigne 1029 (21/12/2026) : une seule liste de modèles par format
+
+Demande de Denis : « on n’aura pas des listes à deux endroits différents ». Les 40 modèles d’une page et les 10 modèles du CV complet ne doivent plus former deux listes. Choix de Denis : une liste par format. En « Complet », la liste est celle des modèles faits pour plusieurs pages (on pourra en ajouter), en « Une page » les 40, en A5 les dix du Mini CV. Le libellé « Une page : pour un premier envoi » devient « Une page ». Denis évoque aussi d’ajouter des modèles pour le CV complet et le Mini CV (A5), et pour l’A4 d’une page seulement s’ils sont nettement différents (décision du 11/10/2026 : on enrichit l’un de deux modèles proches, jamais de fusion).
+
+STATUT (21/12/2026) : maquette faite, docs/MAQUETTE_LISTE_UNIQUE_DES_MODELES_2026-12-21.html, vraies petites images. À trancher avec Denis avant de coder : la vignette « Comme mon CV d’une page » à la fin de la liste du CV complet, le dé qui tire dans la liste affichée, la galerie de « Plus d’options » inchangée. Rien n’est codé.
+
+STATUT (21/12/2026, suite) : Denis garde la vignette « Comme mon CV d’une page » à la fin de la liste du CV complet. Fait : en « Complet », le bouton « Les modèles » devient « Les modèles du CV complet (10) » (dix modèles, puis cette vignette) ; la rangée du bas disparaît ; le dé tire dans la liste affichée ; « Une page : pour un premier envoi » devient « Une page » ; « Plus d’options » inchangé. Le film du choix simple est refait (ordinateur et téléphone).
+
+## Consigne 1030 (21/12/2026) : cinq modèles de CV très différents, pour le PDF seulement
+
+Demande de Denis : des modèles très innovants, très différents de tout ce qui existe, pour A4 une page, A4 complet et A5. Précision de Denis : ils sont **uniquement en PDF**, avec toute la richesse du PDF ; on ne les adapte jamais pour le Word et on ne bride rien pour qu'ils s'y convertissent (le Word ne les propose simplement pas). Les modèles proches des 40 existants restent interdits (décision du 11/10/2026).
+
+STATUT (21/12/2026) : maquette faite, docs/MAQUETTE_CINQ_MODELES_PDF_TRES_DIFFERENTS_2026-12-21.html (Une de journal, Rivière, Bento, Affiche, Plan de métro, avec choix de couleur et choix « Je garde / J’écarte / À revoir »). Rien n'est codé dans l'application. À faire après le choix de Denis : décliner les modèles gardés en A4 une page, puis complet, puis A5, et les cacher dans la liste du Word.
+
+STATUT (21/12/2026, suite) : Denis garde les cinq (Une de journal, Rivière, Bento, Affiche, Plan de métro). Audit du code fait : A4 une page, A4 complet et A5 sont trois chaînes de rendu séparées (cvPdfTemplateMaquette.js + cvPdfCompletModeles.js + cvPdfTemplateA5.js). Le Word est extrait du même rendu : il faut un interrupteur « PDF seulement » qui masque le bouton Word. Plan en phases proposé à Denis, en attente de son feu vert.
+
+STATUT (21/12/2026, phase 1a) : Une de journal, Bento et Affiche sont codés dans la liste du CV complet (13 modèles, mention « PDF seulement » sous la petite image). Pour eux le bloc « Exporter » ne propose pas le Word et le dit. Petites images fabriquées par le banc. Phase 1b faite (21/12/2026) : les trois sont aussi proposés en A4 une page (liste « Les modèles », dé compris), resserrés pour tenir sur une page. Phase 2 faite (21/12/2026) : Rivière (cartes de part et d'autre d'une rivière qui se répète à chaque page) et Plan de métro (une ligne par rubrique, stations par rangées de trois) sont codés en CV complet et en A4 une page, en CSS sur les rubriques existantes (le découpage en pages n'a pas changé). Phase 3 faite (22/12/2026) : les cinq sont aussi dans la liste du Mini CV A5, debout et couché (cvPdfModelesA5.js), avec la mention « PDF seulement » et sans Word. Un défaut plus ancien est corrigé au passage (expériences disparues du Mini CV après un modèle Créatif). Consigne 1030 terminée côté code ; reste à Denis de tout essayer à l'écran.
+
+## Consigne 1031 (22/12/2026) : le dé, les figures et les compositions tirés selon le CV, pas au hasard pur
+
+Demande de Denis : quand la personne demande un tirage au hasard (figures géométriques, compositions, et le dé des modèles), le résultat ne doit pas être 100 % aléatoire ni hors de propos. Il doit rester varié, mais aller dans le sens du CV, de façon à le mettre en valeur au point que la personne ait du mal à choisir. Pistes citées par Claude, à valider : pondérer le tirage selon le nombre d'expériences, la longueur des textes, la présence d'une photo, le métier visé et la couleur choisie ; écarter d'office les figures et compositions qui conviennent mal à ce CV.
+
+STATUT (22/12/2026) : noté seulement. À traiter EN DEUXIÈME TEMPS, après la vérification de lecture des PDF des cinq modèles (consigne 1030). Avant de coder : auditer le tirage actuel (dé, figures, compositions), maquette et questions à Denis.
+
+STATUT (22/12/2026, consigne 1030, vérification de lecture) : faite, rapport dans docs/VERIFICATION_LECTURE_PDF_2026-12-22.md, outil scripts/rendu/verifierLecturePdf.js. Aucune information ne se perd ; trois défauts réels corrigés (Affiche A5 sans coordonnées, courriel coupé sur le Journal A5, page blanche en A4 une page pour Bento et Plan de métro). Reste un risque moyen sur Journal, Bento, Affiche et Rivière (titres espacés, titres séparés de leur contenu, nom pas en tête pour Bento et Affiche) : Denis a demandé zéro changement d'apparence ; suite proposée = remettre l'ordre du texte sans toucher au dessin, puis une mention « envoyer par courriel ou en main propre » pour ce qui reste risqué. En attente de l'accord de Denis.
+
+## Consigne 1032 (22/12/2026) : finir le reste du chantier des modèles, proposer d'autres modèles, vérifier la récolte du 87
+
+Demande de Denis : reprendre et faire tout ce qui n'a pas pu être fini (passation docs/CHANTIER_MODELES_PDF_SEULEMENT.md) ; lui proposer davantage de modèles de CV ; faire vérifier dans une séance à part si les informations de outils/verification/recolte-87.json ont été intégrées et utilisées, et s'il faudra garder ce fichier.
+
+STATUT (22/12/2026) : séance à part lancée pour la récolte du 87 ; ordre du texte, petites images et mention « courriel ou main propre » faits ; maquette de six nouveaux modèles prête, à choisir ; films du choix simple refaits et installés. Récolte du 87 vérifiée : Denis a décidé le 22/12/2026 de la sauvegarder avec Git (`outils/verification/recolte-87.json`).
+
+## Consigne 1033 (22/12/2026) : repérer les 150 entreprises utiles du 87
+
+Sur la récolte du 87, repérer sur la carte les grandes entreprises jamais cherchées des activités utiles (commerce de gros, propreté, sécurité, intérim, garages, magasins, industrie, hôtels et restaurants) et ajouter les fiches vérifiées.
+STATUT : FAIT le 22/12/2026. 130 noms cherchés sur la carte (et non 150 : des doublons étaient comptés), 59 fiches ajoutées et 12 fiches complétées. Écartés : introuvables, définitivement fermés, sans numéro, organismes publics ou associations, numéros nationaux sans lien net avec l'adresse, déjà dans l'application.
+
+## Consigne 1034 (22/12/2026) : six modèles gardés, et d'autres plus riches et plus fantaisistes
+
+Denis garde les six de la maquette par métier (Ticket de caisse, Carte d'embarquement, Plan technique, Carte de menu, Classeur à onglets, Planning des années). Il veut en plus des modèles avec davantage d'éléments graphiques, fantaisistes, hors du commun, dans l'esprit des cinq premiers.
+STATUT : maquette des six modèles illustrés prête (`docs/MAQUETTE_SIX_MODELES_ILLUSTRES_2026-12-22.html`), à choisir. Les six gardés restent à coder.
+
+## Consigne 1035 (22/12/2026) : choix sur les six modèles illustrés
+
+Denis garde : L'arbre du parcours, Le sentier de montagne, La nuit étoilée, Le carnet de collage, Les années soixante-dix. « Ma ville, mes années » : à revoir (sans précision).
+STATUT : « Ma ville, mes années » redessiné dans la maquette (texte sur la façade des bâtiments, compétences en guirlande, école et kiosque), à confirmer par Denis. Les modèles gardés restent à coder (PDF seulement).
+
+## Consigne 1036 (22/12/2026) : moins enfantin, et de nouveaux modèles au niveau des cinq de la veille
+
+« Ma ville, mes années » est trop graphique et trop enfantin : à simplifier. Proposer d'autres modèles, très différents de ceux de l'application, comparables aux cinq du 21/12 (Une de journal, Bento, Affiche, Rivière, Plan de métro).
+Repère pour la suite : un modèle repose sur une idée de mise en page (typographie, construction), pas sur un décor dessiné ; une couleur d'accent ; rien qui rappelle un livre pour enfants.
+STATUT : maquette des sept modèles sobres prête (`docs/MAQUETTE_SEPT_MODELES_SOBRES_2026-12-22.html`), à choisir.
+
+## Consigne 1037 (22/12/2026) : choix sur les sept modèles sobres
+
+Denis garde : Le cadran, Les strates, Face A / face B, La salle d'exposition. À revoir : Ma ville en version calme, La table des éléments, La page du dictionnaire (sans précision).
+STATUT : table et dictionnaire redessinés, à confirmer. « Ma ville » : deux fois à revoir, Claude conseille de l'abandonner, à décider par Denis. Les modèles gardés restent à coder.
+
+## Consigne 1038 (22/12/2026) : « Ma ville, mes années » abandonné
+
+Denis abandonne ce modèle, dans toutes ses versions. Il est retiré de la maquette des modèles sobres ; la version illustrée reste seulement comme trace dans l'autre maquette, à ne pas coder.
+STATUT : FAIT le 22/12/2026.
+
+## Consigne 1039 (22/12/2026) : ni trop de couleur ni décor inutile, mais pas un CV ordinaire
+
+Choix : Le cadran et La page du dictionnaire gardés ; Les strates, La table des éléments, Face A / face B, La salle d'exposition à revoir (trop de couleur, décor inutile). Il faut un peu de graphisme et de design, sans rien d'enfantin ni qui prenne de la place : agréable à lire et pas le CV de tout le monde.
+STATUT : les quatre redessinés sur fond blanc avec une touche discrète chacun, à choisir.
+
+## Consigne 1040 (22/12/2026) : chercher sur Internet des modèles réussis
+
+Plutôt que de tout inventer, chercher des modèles réussis que l'application n'a pas, les proposer et dire s'ils sont faisables.
+STATUT : recherche du 22/12/2026, propositions données dans la conversation, à choisir avant toute maquette.
+
+## Consigne 1042 (22/12/2026) : revoir tout le budget voté, l'article sur le compte formation et la rubrique « En discussion »
+
+« Est-ce que tu peux aller regarder à nouveau tout ce qui est voté dans le cadre de loi pour le budget ? [...] j'ai un article [...] qui parle de CPF [...]. Est-ce qu'il y a des choses qui pourraient nous être utiles et faire les fiches nécessaires ? Et tu regardes par la même occasion tout ce qui est en termes de rubrique en discussion. »
+STATUT : fait le 22/12/2026. Cinq cartes créées, huit complétées, deux fiches mises à jour, vérifications programmées. Aucun sujet « En discussion » n'a changé de statut.
+
+## Consigne 1041 (22/12/2026) : dessiner les deux idées repérées sur Internet
+
+« Les grandes durées » et « La couverture de magazine » (avec et sans photo).
+STATUT : dessinés dans la maquette `docs/MAQUETTE_SEPT_MODELES_SOBRES_2026-12-22.html` (devenue la page « modèles à choisir » : les nouveaux puis les quatre revus), à choisir.
+
+## Consigne 1043 (23/12/2026) : tous les modèles de la page à choisir sont gardés
+
+Les grandes durées, la couverture de magazine (avec et sans photo), les strates, la table des éléments, Face A / face B, la salle d'exposition. Avec le cadran et la page du dictionnaire (déjà gardés), les six modèles par métier et les cinq illustrés : 19 modèles gardés.
+STATUT : plan validé par Denis (« Oui, groupe 1 », 23/12/2026). Étape 0, groupes 1 à 3 codés et acceptés (« Oui, groupe 4 »). Groupe 4 (arbre, sentier, nuit étoilée, carnet, années soixante-dix) codé et accepté le 23/12 (« Oui, ils me vont »), annoncé sur la page Nouveautés.
+
+## Consigne 1044 (23/12/2026) : relecture de la lettre gardée, essayer avis et questions
+
+La seconde relecture par l’assistant en ligne est gardée. À essayer : l’assistant lit la lettre, donne un avis et dit concrètement quelle information apporter pour l’améliorer. Exigence : la lettre relue ne doit pas être inférieure à la première et doit avoir une meilleure note ; 18 est l’idéal, 1,5 à 3 points de plus est déjà bien. Renforcer la demande et refaire des essais avant de coder.
+
+STATUT : FAIT (23/12/2026), codé après validation de la maquette. Reste à essayer par Denis avec le vrai ChatGPT. Carnet : `docs/CHANTIER_VERIFICATION_GENERALE_2026-12-23.md`.
+
+## Consigne 1045 (23/12/2026) : à faire ensuite, modèles de lettres et fiches d'entretien visuelles
+
+Denis demande d'ajouter à la liste des choses à faire :
+- des **modèles de lettres de motivation** ;
+- des **fiches de préparation à l'entretien** faites pour mieux comprendre quoi dire et comment le présenter, en **cartes mentales** (« mind map ») ou sous d'autres formes visuelles, « pas juste un texte qui défile ».
+
+STATUT (23/12/2026) : audit fait et maquette prête (`docs/MAQUETTE_LETTRES_ET_FICHES_ENTRETIEN_2026-12-23.html` : six lettres, cinq schémas d'entretien), EN ATTENTE du choix de Denis. Rien n'est codé. À savoir : cinq mises en page de lettre existent déjà (`modules/lettre-core/destinataireLettreCo.js`) ; le PDF de la lettre et de la fiche est le Word affiché puis imprimé (les lettres 3 et 5 demandent donc une nouvelle voie de rendu).
+
+## Consigne 1046 (23/12/2026) : veille du 23 (voté, discuté, écarté, proposé) et tâches programmées
+
+Denis demande de regarder ce qui a été voté, discuté, écarté ou proposé qui peut intéresser le public, de faire les fiches nécessaires, de traiter les tâches programmées et d’en programmer d’autres.
+
+STATUT : fait le 23/12/2026 (huit cartes nouvelles ou refaites, fiches mises à jour, tâche de l’arrêté France compétences close, cinq vérifications programmées et un retour le 28/12). Pas en ligne tant que Denis ne l’a pas demandé.
+
+## Consigne 1047 (23/12/2026) : phrase d’aide quand la lettre reste bloquée
+
+Denis : « Oui, ajoutez-la » (la phrase d’aide sur l’écran où l’on colle la lettre).
+
+STATUT : fait le 23/12/2026. La demande à l’assistant n’est pas modifiée. Pas encore essayé avec une vraie personne.
+
+## Consigne 1048 (23/12/2026) : y a-t-il d’autres informations et d’autres sources à publier ?
+
+Denis demande s’il reste des informations utiles au public et d’autres sources à regarder.
+
+STATUT : fait le 23/12/2026 (page « Ce qui change en janvier 2027 » de Service Public, info.gouv, Caf, ameli, réseau de Limoges : quatre cartes, une fiche à jour, trois vérifications programmées). Pas en ligne tant que Denis ne l’a pas demandé.
+
+## Consigne 1049 (23/12/2026) : ajouter les sources utilisées, et chercher ce qui est propre au 87, au 24 et à la Nouvelle-Aquitaine
+
+Les sites où les informations ont été trouvées vont dans la bonne liste (« En discussion »). Ce qui ne vaut que dans les deux départements ou dans la région est recherché, mis dans les sources, vérifié régulièrement, avec des tâches de veille programmées.
+
+STATUT : fait le 23/12/2026 (neuf sites ajoutés, trois fiches, deux cartes, cinq vérifications programmées). Aucune loi propre au 87 ou au 24 trouvée : les différences sont les aides des Départements et de la Région. Pas en ligne tant que Denis ne l’a pas demandé.
+
+## Consigne 1050 (24/12/2026) : des modèles de CV en A5, debout et couché
+
+« On n’a pas enrichi les modèles A5, donc peut-être pour en faire aussi A5 » puis « Oui, maquette A5 » : cinq des derniers modèles (Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée), en A5 debout et couché, en PDF seulement, en maquette avant tout code.
+
+STATUT : maquette faite le 24/12/2026 (docs/MAQUETTE_A5_CINQ_MODELES_2026-12-24.html). « Garder les cinq » : les cinq sont codés dans le Mini CV le 24/12/2026. Acceptés par Denis le 24/12/2026 (« Ils me vont ») : TÂCHE FERMÉE. Pas en ligne tant que Denis ne l’a pas demandé.

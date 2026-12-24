@@ -1,4 +1,242 @@
 {
+ "complet:affiche": {
+  "html": "6b7cebc8:7435",
+  "css": "2e738bdc:24469",
+  "xml": "3bc091ce:40035",
+  "pages": 2,
+  "couverture": 18
+ },
+ "complet:arbre": {
+  "html": "2b6393b0:76531",
+  "css": "6942e098:27155",
+  "xml": "3ca44550:60748",
+  "pages": 2,
+  "couverture": 27
+ },
+ "complet:bandeau": {
+  "html": "6be80ab0:8116",
+  "css": "486deecc:22240",
+  "xml": "507b8b90:44382",
+  "pages": 2,
+  "couverture": 15
+ },
+ "complet:bento": {
+  "html": "4512acd0:8169",
+  "css": "6dea8800:24951",
+  "xml": "ad44ddd0:64042",
+  "pages": 2,
+  "couverture": 100
+ },
+ "complet:cadran": {
+  "html": "797f7828:17353",
+  "css": "2ddd00f4:25702",
+  "xml": "5caf6aa0:53892",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:carnet": {
+  "html": "499ebbb2:9236",
+  "css": "1420d7b8:29746",
+  "xml": "6164d460:48945",
+  "pages": 1,
+  "couverture": 93
+ },
+ "complet:cartes": {
+  "html": "5beadf8c:8115",
+  "css": "85da77c8:23018",
+  "xml": "3a5fa6a8:59425",
+  "pages": 2,
+  "couverture": 0
+ },
+ "complet:classeur": {
+  "html": "6c394fe2:8832",
+  "css": "73e3e2c0:24884",
+  "xml": "f3d579f8:84273",
+  "pages": 2,
+  "couverture": 0
+ },
+ "complet:colonne": {
+  "html": "922ebbc0:8765",
+  "css": "36ad708c:22894",
+  "xml": "520ed00:35083",
+  "pages": 1,
+  "couverture": 30
+ },
+ "complet:debout": {
+  "html": "3eaf9050:8173",
+  "css": "551d8b2b:22812",
+  "xml": "2b017df0:46993",
+  "pages": 2,
+  "couverture": 10
+ },
+ "complet:dictionnaire": {
+  "html": "d5084214:9019",
+  "css": "a8548654:26298",
+  "xml": "3ce5ad9c:61515",
+  "pages": 2,
+  "couverture": 20
+ },
+ "complet:durees": {
+  "html": "7d58b172:9439",
+  "css": "a7d93810:24553",
+  "xml": "53cda692:53734",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:elements": {
+  "html": "d5961230:9129",
+  "css": "83e9b17c:26862",
+  "xml": "30c85c8c:66959",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:embarquement": {
+  "html": "cb3d9b18:9179",
+  "css": "c8b373df:26167",
+  "xml": "accc99f8:55851",
+  "pages": 1,
+  "couverture": 3
+ },
+ "complet:etoiles": {
+  "html": "210c71aa:37818",
+  "css": "609a7f3f:26513",
+  "xml": "e8f81730:40189",
+  "pages": 1,
+  "couverture": 5
+ },
+ "complet:faces": {
+  "html": "d1425f98:18434",
+  "css": "b41ea80b:26485",
+  "xml": "a0b7773c:58063",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:filet": {
+  "html": "af705548:8407",
+  "css": "8459f54b:23462",
+  "xml": "73dd3354:74007",
+  "pages": 2,
+  "couverture": 0
+ },
+ "complet:frise": {
+  "html": "26356f78:8140",
+  "css": "7746c78c:23100",
+  "xml": "822d7512:48749",
+  "pages": 2,
+  "couverture": 0
+ },
+ "complet:galerie": {
+  "html": "5d0f1b1c:9210",
+  "css": "fe47124:25840",
+  "xml": "37693dfa:46060",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:journal": {
+  "html": "81f61a48:7522",
+  "css": "6ac2e454:24761",
+  "xml": "2e459538:49354",
+  "pages": 2,
+  "couverture": 0
+ },
+ "complet:magazine": {
+  "html": "fe6a58ba:9130",
+  "css": "582fa1b8:25711",
+  "xml": "67dc40f8:45169",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:marge": {
+  "html": "eb485664:8876",
+  "css": "b70d128:23154",
+  "xml": "16906e2a:45083",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:menu": {
+  "html": "ba64f238:8133",
+  "css": "749dabb:24733",
+  "xml": "111c4582:37007",
+  "pages": 2,
+  "couverture": 0
+ },
+ "complet:metro": {
+  "html": "be46ed6c:8170",
+  "css": "6775487:26215",
+  "xml": "33a6047c:77880",
+  "pages": 2,
+  "couverture": 1
+ },
+ "complet:numeros": {
+  "html": "dce7fca8:8949",
+  "css": "2d395f7f:23991",
+  "xml": "a8b54310:43706",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:oblique": {
+  "html": "5363714e:8142",
+  "css": "63439cbc:22959",
+  "xml": "99dea32:52421",
+  "pages": 2,
+  "couverture": 23
+ },
+ "complet:plan": {
+  "html": "a0bc4770:7795",
+  "css": "bb7dbd90:24933",
+  "xml": "d4ac9958:76063",
+  "pages": 2,
+  "couverture": 6
+ },
+ "complet:planning": {
+  "html": "1858b57a:9458",
+  "css": "ffcbc1f8:24572",
+  "xml": "2fdd4ec8:55758",
+  "pages": 1,
+  "couverture": 10
+ },
+ "complet:retro": {
+  "html": "26064552:11576",
+  "css": "743251c8:27264",
+  "xml": "11d810:51773",
+  "pages": 1,
+  "couverture": 32
+ },
+ "complet:riviere": {
+  "html": "2b318cca:8174",
+  "css": "6b311b14:26252",
+  "xml": "c04f29a0:77412",
+  "pages": 2,
+  "couverture": 100
+ },
+ "complet:sentier": {
+  "html": "3c380854:13556",
+  "css": "168bf3c4:25936",
+  "xml": "8389f7f0:51705",
+  "pages": 2,
+  "couverture": 1
+ },
+ "complet:strates": {
+  "html": "4d580e9a:9263",
+  "css": "ca449fc0:25822",
+  "xml": "fc0da1b0:37884",
+  "pages": 1,
+  "couverture": 0
+ },
+ "complet:tableau": {
+  "html": "87ccda98:8153",
+  "css": "58829c5c:23794",
+  "xml": "c353b50c:74065",
+  "pages": 2,
+  "couverture": 47
+ },
+ "complet:ticket": {
+  "html": "5bc3e8f8:9026",
+  "css": "9ef7cf58:25331",
+  "xml": "4166db8c:34905",
+  "pages": 1,
+  "couverture": 0
+ },
  "creatif:bandeauVertical": {
   "html": "5e44d42:10310",
   "css": "6c0115b8:15470",

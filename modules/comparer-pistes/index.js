@@ -1233,7 +1233,9 @@ function ouvrirComparerPistes() {
     if (etat.detectionFaite && etat._detectionPistes) {
       etat._detectionPistes.forEach(function (p) { ajouter(p.nom, 'recit', p.etiquette, p.extrait); });
     }
-    etat.pistes = sortie;
+    // Une condition (« pas de travail de nuit ») n'est pas une piste : elle passe après les vraies, pour ne pas leur prendre une des trois places (24/12/2026).
+    etat.pistes = sortie.filter(function (p) { return p.etiquette !== 'frein_ou_etape'; })
+      .concat(sortie.filter(function (p) { return p.etiquette === 'frein_ou_etape'; }));
     ecran0RangerEnTrop();
     ecran0NoterNommees();
   }
@@ -1277,6 +1279,11 @@ function ouvrirComparerPistes() {
 
   function ecran0bisPistesAffichees() {
     return etat.pistes.slice(0, 3);
+  }
+
+  // Toutes les conditions signalées, y compris celles restées de côté : la demande de comparaison et le récapitulatif les gardent.
+  function ecran0bisFreins() {
+    return etat.pistes.concat(etat.pistesReserve || []).filter(function (p) { return p.etiquette === 'frein_ou_etape' && (p.nom || '').trim(); });
   }
 
   function ecran0bisFormeCourante() {
@@ -1365,10 +1372,12 @@ function ouvrirComparerPistes() {
   function ecran0bisHTML() {
     // Etape "detection" : la personne colle le resultat du prompt 0.
     if (ecran0bisBesoinDetection()) {
+      // Des pistes peuvent déjà être là (fiche métier, « Je nomme ») : le texte dit alors qu'elles sont gardées (23/12/2026).
+      var dejaLa = (etat.pistes || []).concat(etat.pistesNommees || []).some(function (p) { return (p.nom || '').trim(); });
       return '<div class="bilan-preparer">' +
-        '<p class="text-muted small" style="margin-bottom:1rem;">Vous n’avez rien catégorisé. Un assistant en ligne lit ce que vous avez dit et en tire des pistes, que vous validez ensuite.</p>' +
+        '<p class="text-muted small" style="margin-bottom:1rem;">' + (dejaLa ? 'Vos pistes déjà ajoutées sont gardées. ' : '') + 'Un assistant en ligne lit ce que vous avez raconté et ' + (dejaLa ? 'y ajoute les autres pistes qu’il trouve' : 'en tire des pistes') + ', que vous validez ensuite.</p>' +
         envoiIAHTML('detection') +
-        '<p class="preparer-detail" style="margin-top:1rem;">L’assistant ne renvoie rien d’utilisable ? <button type="button" class="btn btn-outline-secondary btn-sm" data-cp-sauter-detection>Nommer mes pistes moi-même</button></p>' +
+        '<p class="preparer-detail" style="margin-top:1rem;">' + (dejaLa ? 'Vos pistes vous suffisent ?' : 'L’assistant ne renvoie rien d’utilisable ?') + ' <button type="button" class="btn btn-outline-secondary btn-sm" data-cp-sauter-detection>' + (dejaLa ? 'Continuer avec mes pistes seulement' : 'Nommer mes pistes moi-même') + '</button></p>' +
         '</div>';
     }
 
@@ -1379,7 +1388,7 @@ function ouvrirComparerPistes() {
     // Etape "etiquettes" : la liste des pistes comprises.
     ecran0bisConstruirePistes();
     var pistes = ecran0bisPistesAffichees();
-    var enReserve = (etat.pistesReserve || []).filter(function (p) { return (p.nom || '').trim(); }).length;
+    var enReserve = (etat.pistesReserve || []).filter(function (p) { return (p.nom || '').trim() && p.etiquette !== 'frein_ou_etape'; }).length;
     var enTrop = (etat.pistes.length - pistes.length) + enReserve;
 
     var listeHTML = pistes.map(function (p, i) {
@@ -1420,6 +1429,11 @@ function ouvrirComparerPistes() {
       (enTrop > 0
         ? '<p class="preparer-detail">Vous avez ' + (pistes.length + enTrop) + ' pistes en tout. On en regarde ' + pistes.length + ' ici. Pour changer lesquelles, revenez à l’étape précédente. L’application n’élimine jamais une piste.</p>'
         : '') +
+      (function () {
+        var notees = ecran0bisFreins().filter(function (f) { return pistes.indexOf(f) === -1; });
+        return notees.length ? '<p class="preparer-detail">Gardé comme condition (ce n’est pas une piste) : ' +
+          notees.map(function (f) { return echapperTexte(f.nom); }).join(' ; ') + '.</p>' : '';
+      })() +
       ecran0bisBoiteCommentOnRegarde() +
       ecran0bisBlocBHTML() +
       (situationDetection === 'la' ? htmlBoutonNouvelleDemande() : '') +
@@ -1645,7 +1659,7 @@ function ouvrirComparerPistes() {
       if (p.extrait && p.source === 'nommee') { t += ' - ce qui attire la personne : ' + p.extrait; }
       return t;
     });
-    var freins = ecran0bisPistesAffichees().filter(function (p) { return p.etiquette === 'frein_ou_etape'; });
+    var freins = ecran0bisFreins();
     if (freins.length) {
       lignes.push('Conditions signalées par la personne (pas des pistes) : ' +
         freins.map(function (p) { return p.nom; }).join(' ; ') + '.');
@@ -2740,14 +2754,18 @@ function ouvrirComparerPistes() {
           pts.push((COMPARER_ELEMENT_LABELS[l.element] || l.element) + ' pour « ' + p.nom + ' » : à préciser.');
         }
       });
-      (p.incertitudes || []).forEach(function (t) { pts.push(t); });
+      // « Coût non trouvé » seul ne dit pas de quelle piste il s'agit ; une remarque commune à plusieurs pistes reste écrite une fois (24/12/2026).
+      (p.incertitudes || []).forEach(function (t) {
+        var commune = etat.dossiersCollecte.pistes.filter(function (x) { return (x.incertitudes || []).indexOf(t) !== -1; }).length > 1;
+        pts.push(commune || !p.nom ? t : p.nom + ' : ' + t);
+      });
     });
     if (etat.frise) {
       (etat.frise.conditions_a_reunir || []).forEach(function (c) { pts.push(c.libelle + (c.regle ? ' - ' + c.regle : '')); });
       (etat.frise.impact_sur_les_droits || []).forEach(function (c) { pts.push('Impact sur ' + c.libelle + (c.regle ? ' : ' + c.regle : '')); });
       (etat.frise.questions_conseiller || []).forEach(function (q) { pts.push(q); });
     }
-    ecran0bisPistesAffichees().filter(function (p) { return p.etiquette === 'frein_ou_etape'; }).forEach(function (p) {
+    ecran0bisFreins().forEach(function (p) {
       var code = comparerNomVersCodeFrein(p.nom);
       pts.push('Frein « ' + p.nom + ' »' + (code ? ' : voir les ressources du répertoire de l’application' : ' : à noter'));
     });

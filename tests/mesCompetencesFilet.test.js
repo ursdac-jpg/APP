@@ -114,3 +114,13 @@ test('le détail des constats donne la ligne concernée (rang dans la réponse)'
 test('le filet est une source unique : le banc d’essai importe le même objet', () => {
   assert.equal(require('../scripts/essaiMesCompetences/verifier.js'), F);
 });
+
+test('une réponse copiée sans le cadre « ```json » est lue comme la même réponse avec le cadre', () => {
+  const texte = lire('01_chatgpt.txt');
+  const nu = texte.match(/```json\r?\n([\s\S]*?)\r?\n```/)[1];
+  const avec = F.filtrerReponse(texte, docs('logistique_cv_seul'));
+  const sans = F.filtrerReponse(nu, docs('logistique_cv_seul'));
+  assert.equal(sans.ok, true);
+  assert.deepEqual(sans.ecartees, avec.ecartees);
+  assert.equal(F.filtrerReponse('{ "autre": 1 }', docs('logistique_cv_seul')).ok, false);
+});

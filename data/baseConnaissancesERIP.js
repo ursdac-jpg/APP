@@ -181,8 +181,13 @@ function rangFicheLexiqueERIP(f, q) {
   return libellesCorrespondentParMots(motsRechercheERIP(q), [f.titre].concat(variantes)) ? 3 : 9;
 }
 
+// Saisie mise en forme pour la recherche : « C.D.I. » vaut « cdi », « fiche de paye » vaut « fiche de paie » (23/12/2026).
+function requeteRechercheERIP(texte) {
+  return normaliserTexte(String(texte || '')).replace(/\b(?:[a-z]\.){2,}[a-z]?/g, function (sigle) { return sigle.replace(/\./g, ''); }).replace(/\bde paye\b/g, 'de paie').trim();
+}
+
 function rechercherBaseConnaissances(texte) {
-  var q = normaliserTexte(String(texte || '')).trim();
+  var q = requeteRechercheERIP(texte);
   if (!q || q.length < 2) { return []; }
   function correspond(libelle) { return contientRechercheERIP(normaliserTexte(libelle || ''), q); }
   var motsTapes = motsRechercheERIP(q);

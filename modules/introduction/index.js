@@ -238,7 +238,7 @@ function pageIntroduction() {
       '</ul></div>' +
 
     '<div class="cv-section"><h4>&#128274; Vos informations</h4>' +
-      '<p>Ce que vous écrivez reste sur votre appareil, tant que la page est ouverte. Quand vous fermez ou rechargez la page, tout disparaît : l’application ne garde rien de façon permanente.</p>' +
+      '<p>Vos documents restent sur votre appareil, tant que la page est ouverte. Quand vous fermez ou rechargez la page, ils disparaissent : l’application ne garde rien de façon permanente.</p>' +
       '<p>Pour retrouver votre travail plus tard, la <strong>disquette</strong> en haut à gauche l’enregistre dans un fichier, chez vous. Vous choisissez où.</p>' +
       '<p>Si vous utilisez un assistant en ligne, c’est vous qui copiez ce qu’il reçoit. Des outils vous permettent de masquer votre nom, votre téléphone et votre e-mail avant de l’envoyer.</p>' +
       '<div class="ip-pied" style="justify-content:flex-start;margin:.8rem 0 0"><button type="button" class="btn btn-outline-primary btn-sm" id="btnIntroConfidentialite"><i class="bi bi-shield-check" aria-hidden="true"></i> Confidentialité de vos données</button></div></div>' +

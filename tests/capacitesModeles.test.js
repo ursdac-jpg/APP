@@ -10,7 +10,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const racine = path.join(__dirname, '..');
-const registre = JSON.parse(fs.readFileSync(path.join(racine, 'scripts', 'rendu', 'registre.json'), 'utf8'));
+// Les modèles du CV « Complet » (« complet:… ») sont au registre pour leurs petites images ; ils n'ont ni bandeau ni colonne au choix, donc pas de ligne dans la table.
+const registre = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(racine, 'scripts', 'rendu', 'registre.json'), 'utf8'))).filter(([cle]) => !cle.startsWith('complet:')));
 const source = fs.readFileSync(path.join(racine, 'modules', 'cv-pdf-html', 'cvPdfCapacitesModeles.js'), 'utf8');
 const contexte = {};
 vm.createContext(contexte);

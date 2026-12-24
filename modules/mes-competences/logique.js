@@ -344,7 +344,8 @@ function mesCompDocumentFinal(etat, options) {
       return {
         libelle: l.libelle,
         pourLeCV: (l.geste === 'part' && _mesCompTexte(l.texteCorrige).trim()) ? _mesCompTexte(l.texteCorrige).trim() : l.pourLeCV,
-        ecritParMoi: l.geste === 'part' && !!_mesCompTexte(l.texteCorrige).trim(),
+        // La case est préremplie avec la phrase de l'assistant : « écrit par moi » seulement si la personne l'a changée.
+        ecritParMoi: l.geste === 'part' && !!_mesCompTexte(l.texteCorrige).trim() && _mesCompTexte(l.texteCorrige).trim() !== _mesCompTexte(l.pourLeCV).trim(),
         confirmation: l.confirmation,
         preuves: (l.preuves || []).map(function (p) { return { source: MESCOMP_SOURCES[p.typeDocument] || 'Mes documents', extrait: p.extrait }; }),
         pourLOral: l.pourLOral

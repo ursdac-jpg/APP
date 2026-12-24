@@ -5,6 +5,7 @@ A_envoyer_sur_GitHub/
 
 # Sorties temporaires du banc de rendu des CV (scripts/rendu/) : seuls les fichiers copies ailleurs sont suivis
 scripts/rendu/sortie/
+scripts/rendu/sortie_lecture_pdf/
 
 # Dernier resultat du controle automatique du sas des employeurs (outil de veille, poste de Denis) : jamais envoye sur GitHub
 outils/controles/

@@ -83,10 +83,15 @@ function _pdfFinDegradeBornee(hexDebut, hexFin) {
   if (dF * dS <= 0) { return souple; }   // le modèle va dans l'autre sens que la teinte souple (ou n'a pas de dégradé) : on suit la teinte souple
   return Math.abs(dF) <= Math.abs(dS) ? hexFin : souple;
 }
+// CV « Complet » (décision de Denis 20/12/2026, consigne 1020) : ses deux grandes rubriques portent ses propres titres. Un intitulé choisi par la personne reste prioritaire.
+var _PDF_LIBELLES_MODELE_COMPLET = { 'Compétences comportementales': 'Mes qualités' };   // titres de la maquette des modeles « Complet »
+var _pdfModeleCompletActif = false;
+var _PDF_LIBELLES_COMPLET = { 'Expérience professionnelle': 'Mon parcours professionnel', 'Compétences professionnelles': 'Mes compétences' };
+var _pdfFormatCompletActif = false;
 function _pdfLibelle(origine) {
   var v = _pdfIntitulesPerso && _pdfIntitulesPerso[origine];
   v = (typeof v === 'string') ? v.replace(/\s+/g, ' ').trim() : '';
-  return v ? v.slice(0, 40) : (_PDF_LIBELLES_DEFAUT[origine] || origine);
+  return v ? v.slice(0, 40) : ((_pdfModeleCompletActif && _PDF_LIBELLES_MODELE_COMPLET[origine]) || (_pdfFormatCompletActif && _PDF_LIBELLES_COMPLET[origine]) || _PDF_LIBELLES_DEFAUT[origine] || origine);
 }
 // Stage (décision de Denis 2026-10-03) : une expérience est un stage quand la personne l'a coché (dossier.experiences[i].stage = true / false), sinon quand son poste le dit
 // déjà (« Stage ... », « Stagiaire ... » : reconnu dans le CV d'origine). Le CV écrit alors « (stage) » après le poste, sauf si le poste le dit déjà.
@@ -248,6 +253,8 @@ function _pdfMqCoordonnees(objetCV, composition, opts, ed) {
     { texte: (identite.lien && opts.afficherLien !== false) ? String(identite.lien).replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '') : '', icone: 'lien' }
   ].filter(function (l) { return l.texte; }).map(function (l) {
     var texteCoord = ed ? ed('co:' + l.icone, l.texte) : _pdfEscaperHtml(l.texte);
+    // Une adresse trop longue pour sa colonne passe à la ligne avant le « @ », jamais au milieu d'un mot (21/12/2026).
+    if (l.icone === 'email') { texteCoord = texteCoord.replace('@', '<wbr>@'); }
     if ((l.icone === 'telephone' && gras.telephone) || (l.icone === 'email' && gras.email)) { texteCoord = '<b>' + texteCoord + '</b>'; }
     return '<div>' + (iconesCoord ? _pdfIconeSvg(l.icone) : '') + texteCoord + '</div>';
   }).join('');
@@ -281,7 +288,12 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   _pdfDatesParRub = (opts && opts.datesParRubrique) || {};
   gabarit = gabarit || '';
   opts = opts || {};
+  // Modele fait pour le CV « Complet » (cvPdfCompletModeles.js) : le contenu est prepare ici comme pour le Standard, la disposition est la sienne.
+  var modeleComplet = /^complet-/.test(gabarit) ? gabarit.slice(8) : '';
+  if (modeleComplet) { gabarit = ''; opts = _pdfCompletModeleOptions(opts, modeleComplet); }
+  _pdfModeleCompletActif = !!modeleComplet;
   _pdfIntitulesPerso = (opts.intitulesPerso && typeof opts.intitulesPerso === 'object') ? opts.intitulesPerso : {};
+  _pdfFormatCompletActif = !!(composition && composition.formatPage === 'A4-integral');
   var identite = objetCV.identite || {};
   var contenu = _pdfPreparerContenuExperiences((composition && composition.contenuRetenu) || {}, objetCV, opts);
   // TACHE (chantier "Experience personnelle", 2026-09-27) : meme principe que
@@ -1750,7 +1762,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .cv-rect .coord { font-size: calc(12px * var(--k, 1) * var(--kh, 1)); line-height: 1.55; word-break: break-word; }' +
 '  .cv .coord div::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--cv); opacity: .8; }' +
 // Retour de Denis (2026-10-10) : un courriel long ne doit pas laisser le carré seul sur sa ligne ni dépasser de la colonne : il se coupe à la largeur, à côté du carré.
-'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: break-all; }' +
+'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: normal; overflow-wrap: anywhere; }' +
 '  .cv.sans-icoc .coord div::before { display: none; }' +
 '  .cv .icone-ligne { width: 0.85em; height: 0.85em; vertical-align: -0.1em; margin-right: 0.32em; flex-shrink: 0; }' +
 '  .cv-rect .rc-ico .icone-ligne { width: 1.1em; height: 1.1em; margin: 0 8px 0 0; vertical-align: -0.2em; }' +
@@ -1999,7 +2011,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .cv-photo .coord { margin: 0; font-size: calc(11.5px * var(--k, 1) * var(--kh, 1)); line-height: 1.7; word-break: break-word; }' +
 '  .cv .coord div::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--ph-a, var(--cv)); opacity: .8; }' +
 // Retour de Denis (2026-10-10) : un courriel long ne doit pas laisser le carré seul sur sa ligne ni dépasser de la colonne : il se coupe à la largeur, à côté du carré.
-'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: break-all; }' +
+'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: normal; overflow-wrap: anywhere; }' +
 '  .cv.sans-icoc .coord div::before { display: none; }' +
 '  .cv .icone-ligne { width: 0.85em; height: 0.85em; vertical-align: -0.1em; margin-right: 0.32em; flex-shrink: 0; }' +
 '  .cv-photo .ph-main { padding: 26px 24px 22px 22px; }' +
@@ -2053,7 +2065,8 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
         nomComplet: nomComplet, largeurPage: '210mm', hauteurPage: '297mm'
       };
     }
-    var frHt = function (t, ico) { return '<div class="fr-h">' + ((icones && ico) ? '<span class="fr-ico">' + _pdfIconeSvg(ico) + '</span>' : '') + t + '</div>'; };
+    // meme nom de rubrique que les autres modeles (nom choisi par la personne, titres du CV « Complet »)
+    var frHt = function (t, ico) { return '<div class="fr-h">' + ((icones && ico) ? '<span class="fr-ico">' + _pdfIconeSvg(ico) + '</span>' : '') + _pdfEscaperHtml(_pdfLibelle(t)) + '</div>'; };
     var secExpFr = itemsExpFr ? frHt(_PDF_INTITULES.experience, 'experience') + '<div class="fr-frise">' + itemsExpFr + '</div>' : '';
     var secFormFr = itemsFormFr ? frHt(_PDF_INTITULES.formations, 'formations') + '<div class="fr-frise">' + itemsFormFr + '</div>' : '';
     var mainFr = enteteFr +
@@ -2078,7 +2091,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .cv-frise .fr-lat .coord { margin: 0 0 6px; font-size: calc(11.5px * var(--k, 1) * var(--kh, 1)); line-height: 1.7; color: #14202e; word-break: break-word; }' +
 '  .cv .coord div::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--cv); opacity: .8; }' +
 // Retour de Denis (2026-10-10) : un courriel long ne doit pas laisser le carré seul sur sa ligne ni dépasser de la colonne : il se coupe à la largeur, à côté du carré.
-'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: break-all; }' +
+'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: normal; overflow-wrap: anywhere; }' +
 '  .cv.sans-icoc .coord div::before { display: none; }' +
 '  .cv .icone-ligne { width: 0.85em; height: 0.85em; vertical-align: -0.1em; margin-right: 0.32em; flex-shrink: 0; }' +
 '  .cv-frise .fr-lat h3 { font-size: calc(var(--tt, 13px) * 1.15); color: #5f7288; margin: 18px 0 6px; font-weight: 700; overflow-wrap: break-word; }' +
@@ -2190,7 +2203,7 @@ cssPuces +
         ('  .cv { --clip-bandeau: ' + clipTexte + '; --hors: ' + couleurHors + '; --hors-actif: 1; }' +
          '  .cv .tete-hors { background: none !important; box-shadow: none !important; pointer-events: none; user-select: none; z-index: 4; }  .cv .tete-hors::before { display: none !important; }' +
          '  .cv .tete-hors, .cv .tete-hors * { color: var(--hors) !important; pointer-events: none !important; }  .cv .tete-hors .coord div::before { background: var(--hors) !important; }  .cv .tete-hors .accroche { border-left-color: var(--hors) !important; }' +
-         '  @media print { .cv .tete-hors { display: block; } }') : '') + _pdfCssCouleursZones(opts.couleursZones, opts.zonesLiees) + _pdfCssTypoCommune(opts),
+         '') : '') + _pdfCssCouleursZones(opts.couleursZones, opts.zonesLiees) + _pdfCssTypoCommune(opts),
       pageHtml: '<div class="' + classesFr.join(' ') + '">' + (g === 'sobre-frise' ? '' : '<div class="fr-coin"></div><div class="fr-coin2"></div>') + '<div class="fr-grille"><aside class="fr-lat">' + latFr + '</aside><main class="fr-main">' + mainFr + '</main></div></div>',
       nomComplet: nomComplet, largeurPage: '210mm', hauteurPage: '297mm'
     };
@@ -2390,7 +2403,7 @@ cssPuces +
 '  .cv .coord { margin-top: 8px; font-size: calc(11.5px * var(--kh, 1)); line-height: 1.7; }' +
 '  .cv .coord div::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--cv); opacity: .8; }' +
 // Retour de Denis (2026-10-10) : un courriel long ne doit pas laisser le carré seul sur sa ligne ni dépasser de la colonne : il se coupe à la largeur, à côté du carré.
-'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: break-all; }' +
+'  .cv .coord div { overflow-wrap: anywhere; } .cv .coord [data-ed="co:email"] { word-break: normal; overflow-wrap: anywhere; }' +
 '  .cv .metier { font-size: calc(19px * var(--kh, 1)); text-transform: uppercase; color: var(--cv); text-align: center; padding-top: 6px; line-height: 1.15; letter-spacing: .01em; }' +
 '  .cv .accroche { font-style: italic; font-size: calc(11px * var(--kh, 1)); line-height: 1.4; }' +
 // Barre verticale a gauche du texte de profil : facultative (retour Denis 2026-10-19), absente par defaut, a la couleur d'accent du CV (decision de Denis, 2026-10-19) ; les modeles qui la retirent d'eux-memes gardent leur regle plus bas.
@@ -2515,8 +2528,11 @@ cssPuces +
 // Colonne de page ET bandeau : le bandeau prend la tranche du haut du MEME dégradé que la colonne (même hauteur de page), donc même couleur au croisement, sans ligne de séparation (consigne 811).
 (['g', 'd'].map(function (c) {
   var p = '.cv.degr.col-vague-' + c, g = 'linear-gradient(' + (degradeInverse ? '0deg' : '180deg') + ', var(--cv), var(--cv2)) 0 0 / 100% 297mm no-repeat';
+  // Bandeau d'une seule couleur (« Couleur unie ») au-dessus d'une colonne en dégradé : la colonne reste de la même couleur que le bandeau jusqu'au bas du bandeau, PUIS le dégradé commence
+  // (retour de Denis 20/12/2026 : une ligne droite apparaissait au croisement). --tete-bas (hauteur du bandeau) est posé après le rendu par _pdfInjecterResultat (cvPdfPanneauReglages.js).
+  var colSansRupture = degradeInverse ? '' : '  ' + p + ':has(.tete-plat)::before { background: linear-gradient(180deg, var(--cv) 0, var(--cv) var(--tete-bas, 0px), var(--cv2) 297mm); }';
   return '  ' + p + ' .tete-fond:not(.tete-plat):not(.tete-diag):not(.tete-vague) { background: ' + g + '; }' +
-    '  ' + p + ' .tete-diag::before, ' + p + ' .tete-vague:not(.tete-plat)::before { background: ' + g + '; }';
+    '  ' + p + ' .tete-diag::before, ' + p + ' .tete-vague:not(.tete-plat)::before { background: ' + g + '; }' + colSansRupture;
 }).join('')) +
 '  .cv .tete-2c { grid-template-columns: 1fr 1.7fr; }' +
 '  .cv .tete-fond .nom, .cv .tete-fond .metier, .cv .tete-fond { color: ' + texteSurBandeau + '; }' +
@@ -2573,7 +2589,7 @@ cssPuces +
     (enteteEmpile ? '  .cv .tete-hors-colonne[data-disp="5"] * { visibility: visible !important; }' : '') +
     '  .cv .tete-hors-colonne * { visibility: hidden; }  .cv.col-vague-g .tete-hors-colonne .nom, .cv.col-vague-g .tete-hors-colonne .coord, .cv.col-vague-g .tete-hors-colonne .coord *, .cv.col-vague-d .tete-hors-colonne .accroche, .cv.col-vague-d .tete-hors-colonne .accroche *, .cv .tete-hors-colonne .metier, .cv .tete-hors-colonne .metier * { visibility: visible; }' +
     '  .cv.col-vague-g .tete-hors-colonne .blc[data-bl-h="nom"] *, .cv.col-vague-g .tete-hors-colonne .blc[data-bl-h="coord"] *, .cv.col-vague-d .tete-hors-colonne .blc[data-bl-h="accroche"] *, .cv .tete-hors-colonne .blc[data-bl-h="metier"] * { visibility: visible; }' +
-    '  @media print { .cv .tete-hors { display: block; } }') : '') +
+    '') : '') +
 (bandeauVide ? '  .cv .tete-vide, .cv .tete-vide .nom, .cv .tete-vide .metier { color: #1f2933; }  .cv .tete-vide .coord div::before { background: #1f2933; }  .cv .tete-vide .accroche { border-left-color: var(--cv); }' : '') +
 '  .cv.col-vague-g, .cv.col-vague-d { isolation: isolate; }' +
 '  .cv.col-vague-g::before, .cv.col-vague-d::before { content: ""; position: absolute; top: 0; bottom: 0; width: ' + (colVague ? r2(colVagueMm - colFondRentre) : colVagueMm) + 'mm; background: var(--col, var(--cv)); z-index: -1; }' +
@@ -2708,6 +2724,15 @@ cssPuces +
   var bandeNom = nomVert ? '<div class="bande-nom-vert"><span>' + ed('nom', nomComplet) + '</span></div>' : '';
   // Aucune teinte sur toute la page (decision de Denis, 2026-10-11 : une page entierement colorée coute de l'encre, photocopie en gris) : seules une colonne, un bandeau ou un coin se colorent.
   var pageHtml = '<div class="' + classes.join(' ') + '">' + (coinCouleur ? '<div class="coin-couleur"></div>' : '') + bandeNom + tete + bandeInfosHaut + corps + bandeInfosBas + '</div>';
+  if (modeleComplet) {
+    var rendu = _pdfCompletModeleAssembler(modeleComplet, {
+      classes: classes, corps: corps, photo: photo, nomComplet: nomComplet, metier: metier, accroche: accroche, coordHtml: coordHtml, ed: ed, titreH2: titreH2,
+      compHaut: compHaut, formAvant: formAvant, texteSurCouleur: texteSurBandeau, echapper: _pdfEscaperHtml, intitulesPerso: _pdfIntitulesPerso,
+      periodes: _pdfCompletPeriodes(contenu.experiences || [], objetCV.experiences || [], function (e) { return _pdfFormaterPeriode(e.dateDebut, e.dateFin, 'exp'); }, opts.afficherDuree !== false),
+      blocs: { pro: blocPro, comp: blocComp, exp: blocExperiences, form: blocForm, certifs: blocCertifs, engagements: blocEngagements, logi: blocLogi, langues: blocLangues, centres: blocCentres, infos: blocInfos }
+    });
+    css += rendu.css; pageHtml = rendu.pageHtml;
+  }
   return { css: css + _pdfCssCouleursZones(opts.couleursZones, opts.zonesLiees) + _pdfCssTypoCommune(opts), pageHtml: pageHtml, nomComplet: nomComplet, largeurPage: largeurPage, hauteurPage: hauteurPage };
 }
 

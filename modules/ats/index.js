@@ -803,7 +803,7 @@ function _atsBlocChangements(liste) {
     '<p style="color:var(--text-muted);font-size:.9rem;">Des changements précis, à faire vous-même. Ils ne garantissent rien : ils rapprochent le vocabulaire de votre CV de celui de la référence. On garde le sens et la vérité de ce que vous avez fait.</p>' +
     '<ol style="padding-left:1.2rem;">' +
     liste.map(function (c) {
-      return '<li style="margin:.4rem 0;">Dans « ' + echapperAttribut(c.experienceConcernee || 'votre expérience') + ' », écrire <strong>« ' + echapperAttribut(c.motReference) + ' »</strong> là où vous avez mis « ' + echapperAttribut(c.phraseCV) + ' »' + (c.condition ? ', ' + echapperAttribut(c.condition) : '') + '.</li>';
+      return '<li style="margin:.4rem 0;">Dans « ' + echapperAttribut(c.experienceConcernee || 'votre expérience') + ' », écrire <strong>« ' + echapperAttribut(c.motReference) + ' »</strong> là où vous avez mis « ' + echapperAttribut(c.phraseCV) + ' »' + (c.condition ? ', ' + echapperAttribut(c.condition.replace(/[\s.]+$/, '')) : '') + '.</li>';
     }).join('') +
     '</ol>' +
     _atsBoutonRepere('changements prioritaires') +

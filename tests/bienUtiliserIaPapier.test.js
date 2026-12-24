@@ -352,3 +352,12 @@ test('branchement : les scripts du chemin 2 sont chargés dans l\'ordre (donnée
     assert.ok(!/\(\?<[=!]/.test(src), f + ' : pas d\'expression « lookbehind » (refusée par d\'anciens navigateurs)');
   });
 });
+
+test('masquage : numéro de sécurité sociale, d’allocataire et identifiants annoncés ; montants, dates et années gardés', () => {
+  const t = 'N° de sécurité sociale : 2 85 05 24 123 456 78. Allocataire n° 1234567 B. Identifiant France Travail : 1234567A. Vu aussi 185052412345678.';
+  const r = P.buiaMasquer(t);
+  assert.equal(r.total, 4);
+  assert.doesNotMatch(r.texte, /\d{4}/);
+  const garde = 'Trop-perçu de 342,50 euros pour 2019 2020 2021, dossier 4512, avant le 5 janvier 2027.';
+  assert.equal(P.buiaMasquer(garde).texte, garde);
+});

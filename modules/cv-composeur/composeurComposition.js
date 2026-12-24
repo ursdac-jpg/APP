@@ -453,10 +453,9 @@ function composeurComposer(objetCV, profil, decisions, variantesChoisies, format
   // des 16 modeles classiques, qui reference le nom original ailleurs).
   // Mode fidele (voie 3 de « Reprendre mon CV ») : aucun plafond, tout ce que la personne a ecrit est place.
   var modeFidele = !!(objetCV && objetCV.meta && objetCV.meta.modeFidele);
-  var capacites = modeFidele
+  // CV « Complet » (decision de Denis, 20/12/2026) : TOUTES les competences, comme le mode fidele. L'ancienne limite de 10 datait du « CV Integral » sur 2 pages.
+  var capacites = (modeFidele || estFormatIntegral)
     ? { competences: 99, competencesPersonnelles: 99 }
-    : estFormatIntegral
-    ? { competences: 10, competencesPersonnelles: 10 }
     : formatEssentiel
       ? ((typeof CAPACITES_A4_ESSENTIEL_CV !== 'undefined') ? CAPACITES_A4_ESSENTIEL_CV : {})
       : COMPOSEUR_CAPACITES_A4_DETAILLE_CV;

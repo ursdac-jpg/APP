@@ -2951,6 +2951,18 @@ function _detecterNomEnTete(texte) {
   return estMetier ? [] : [trouve[0]];
 }
 
+// Les numéros qui désignent la personne auprès d'une administration : sécurité sociale (13 ou 15 chiffres), puis tout numéro
+// annoncé par son nom (allocataire, identifiant, numéro fiscal, matricule...). Une référence de dossier sans ces mots reste.
+// Brique commune : le repérage ci-dessous et le masquage de « Bien utiliser l'IA » s'en servent (23/12/2026).
+function detecterIdentifiants(texte) {
+  var t = String(texte || '');
+  var trouves = t.match(/(?<!\d)[12] ?\d{2} ?(?:0[1-9]|1[0-2]|[2-9]\d) ?(?:\d{2}|2[AB]) ?\d{3} ?\d{3}(?: ?\d{2})?(?!\d)/g) || [];
+  var annonce = /(?:allocataire|s[ée]curit[ée] sociale|identifiant|matricule|num[ée]ro fiscal|demandeur d['’]emploi)[^\d\n]{0,30}?(\d(?:[ .]?\d){5,14}(?: ?[A-Z](?![A-Za-zÀ-ÿ]))?)/gi;
+  var m;
+  while ((m = annonce.exec(t)) !== null) { trouves.push(m[1]); }
+  return trouves.filter(function (v, i, a) { return a.indexOf(v) === i && !a.some(function (w) { return w !== v && w.indexOf(v) !== -1; }); });
+}
+
 function detecterCoordonneesSensibles(texte, nomsConfirmes) {
   var regexTelephone = /(?<!\d)0[1-9](?:[\s.\-]?\d{2}){4}(?!\d)|(?:\+33|00[\s.\-]?33)[\s.\-]?(?:\(0\)[\s.\-]?)?[1-9](?:[\s.\-]?\d{2}){4}/g;
   // TACHE (retour utilisateur 2026-09-17, bug reel confirme : "sophie.martin@email.frPermis"
@@ -3041,13 +3053,14 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
     }
   });
   var nomsEncorePresents = (nomsConfirmes || []).filter(function (nom) {
-    return texte.indexOf(nom) !== -1;
+    return _motEntier(nom).test(texte);
   });
   var noms = dedupe((texte.match(regexNom) || []).concat(nomsDepuisEmail).concat(nomsEncorePresents));
   // Le nom en tête n'est ajouté que s'il n'est pas déjà repéré par une des règles ci-dessus (jamais deux pastilles pour le même nom).
   _detecterNomEnTete(texte).forEach(function (nom) { if (!noms.some(function (x) { return x.toLowerCase().indexOf(nom.toLowerCase()) !== -1; })) { noms.push(nom); } });
 
   return [].concat(
+    detecterIdentifiants(texte).map(function (v) { return { valeur: v, icone: '🔢' }; }),
     telephones.map(function (v) { return { valeur: v, icone: '📞' }; }),
     emails.map(function (v) { return { valeur: v, icone: '📧' }; }),
     dedupe(_detecterRues(texte)).map(function (v) { return { valeur: v, icone: '🏠' }; }),
@@ -3057,6 +3070,34 @@ function detecterCoordonneesSensibles(texte, nomsConfirmes) {
     ages.map(function (v) { return { valeur: v, icone: '🎂' }; }),
     noms.map(function (v) { return { valeur: v, icone: '🪪' }; })
   );
+}
+
+function _motEntier(mot, drapeaux) {
+  return new RegExp('(?<![A-Za-zÀ-ÿ])' + String(mot).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-zÀ-ÿ])', drapeaux || '');
+}
+
+// Le prénom et le nom déjà connus de la personne (saisis, ou lus sur son CV), quand ils restent écrits dans un texte à relire,
+// en dehors de ce qui est déjà repéré : « Mme Morel » dans une lettre de recommandation (essai réel du 23/12/2026 : le nom
+// partait chez l'assistant). Mot entier et majuscule exigés : la couleur « rose » n'est pas « Rose ».
+function nomsDeLaPersonneDans(texte, connus) {
+  var reste = String(texte || '');
+  detecterCoordonneesSensibles(reste).forEach(function (d) { reste = reste.split(d.valeur).join(' '); });
+  var noms = [];
+  (connus || []).forEach(function (connu) {
+    var mot = String(connu || '').trim();
+    if (mot.length < 2) { return; }
+    var majuscule = mot.charAt(0).toUpperCase();
+    [majuscule + mot.slice(1), majuscule + mot.slice(1).toLowerCase(), mot.toUpperCase()].forEach(function (forme) {
+      if (noms.indexOf(forme) === -1 && _motEntier(forme).test(reste)) { noms.push(forme); }
+    });
+  });
+  return noms;
+}
+
+// Retire un élément repéré. Un nom se retire en mot entier, jamais à l'intérieur d'un autre mot.
+function retirerDetection(texte, detection) {
+  if (detection.icone === '🪪') { return texte.replace(_motEntier(detection.valeur, 'g'), ''); }
+  return texte.split(detection.valeur).join('');
 }
 
 // TACHE (R2 + R15, decision Denis 2026-09-29) : identite CAPTEE dans le CV a la
@@ -3545,6 +3586,9 @@ function cablerVerificationDocument(cfg) {
     // croisement avec l'e-mail, pour toute la duree de cette session
     // d'edition -- voir afficherDetectionCoordonnees()/detecterCoordonneesSensibles().
     var nomsConfirmes = (typeof cfg.nomsInitiaux === 'function' && typeof cfg.texteInitial === 'string') ? cfg.nomsInitiaux(cfg.texteInitial) : [];
+    var identiteSaisie = (typeof dossier !== 'undefined' && dossier.identite) || {};
+    var identiteLue = (_identiteCaptee && _identiteCaptee.suggestionNom) || {};
+    nomsConfirmes = nomsConfirmes.concat(nomsDeLaPersonneDans(cfg.texteInitial, [identiteSaisie.prenom, identiteSaisie.nom, identiteLue.prenom, identiteLue.nom]));
     function rafraichirSurbrillance() {
       if (surbrillance) { surbrillance.innerHTML = construireHTMLSurbrillanceDetection(champ.value, nomsConfirmes); }
     }
@@ -3618,7 +3662,7 @@ function cablerVerificationDocument(cfg) {
       zoneDetection.addEventListener('click', function (evenement) {
         var boutonTout = evenement.target.closest('[data-retirer-toutes-detections]');
         if (boutonTout) {
-          (zoneDetection._detections || []).forEach(function (d) { champ.value = champ.value.split(d.valeur).join(''); });
+          (zoneDetection._detections || []).forEach(function (d) { champ.value = retirerDetection(champ.value, d); });
           champ.value = nettoyerApresRetrait(champ.value);
           zoneDetection._nbRetirees = (zoneDetection._nbRetirees || 0) + (zoneDetection._detections || []).length;
           afficherDetectionCoordonnees(champ.value, nomsConfirmes);
@@ -3631,7 +3675,7 @@ function cablerVerificationDocument(cfg) {
         var indice = Number(bouton.getAttribute('data-retirer-detection'));
         var detection = zoneDetection._detections && zoneDetection._detections[indice];
         if (!detection) { return; }
-        champ.value = champ.value.split(detection.valeur).join('');
+        champ.value = retirerDetection(champ.value, detection);
         champ.value = nettoyerApresRetrait(champ.value);
         zoneDetection._nbRetirees = (zoneDetection._nbRetirees || 0) + 1;
         afficherDetectionCoordonnees(champ.value, nomsConfirmes);
@@ -4597,7 +4641,10 @@ function _prepaEntretienRendreChoixAssistant() {
   if (!retourReponseMasqueLesAssistants(retour)) { html +=
     '<div class="cv-section prepa-entretien-etape-choix-ia">' +
     '<h4>&#128172; Choisissez votre assistant</h4>' +
-    '<p class="text-muted small mb-2">Vous n’aurez qu’à faire Ctrl+V, puis glisser le fichier téléchargé à l’étape précédente dans la conversation.</p>' +
+    // Un fichier n'est téléchargé que pour une photo ou un scan masqué (vérification du 23/12/2026) : ne l'annoncer que dans ce cas.
+    '<p class="text-muted small mb-2">' + ([_prepaEntretienDocumentCv, _prepaEntretienDocumentLettre].some(function (d) { return d && d.type === 'image'; })
+      ? 'Vous n’aurez qu’à faire Ctrl+V, puis glisser le fichier téléchargé à l’étape précédente dans la conversation.'
+      : 'Vous n’aurez qu’à faire Ctrl+V dans la conversation.') + '</p>' +
     htmlAideModeVocalAssistant() +
     htmlChoixAssistantBilanCorps({
       idErreur: 'prepaEntretienErreurChoixIA', attrAssistant: 'data-assistant-prepa-entretien',
@@ -5619,14 +5666,7 @@ function _coLettreMajCta() {
     raison.textContent = etat.bloque ? '⚠️ ' + etat.phrase : (_approfondiViaEncart ? 'Vous pouvez voir la synthèse (bouton en bas).' : 'Vous pouvez choisir votre assistant (bouton en bas).');
     raison.style.color = etat.bloque ? 'var(--warning-strong)' : '';
   }
-  // Message « sans offre » (carte offre) : visible tant que ni le texte ni le lien de l'offre ne sont saisis.
-  var messageSansOffre = document.getElementById('messageSansOffreLettreCo');
-  if (messageSansOffre) {
-    var rc = dossier.rechercheCandidature || {};
-    var sansOffre = !aUneOffreLettreCo(rc);
-    messageSansOffre.hidden = !sansOffre;
-    messageSansOffre.textContent = sansOffre ? messageSansOffreLettreCo(rc.entreprise) : '';
-  }
+  majMessageSansOffre();
 }
 
 // ----- Etape (g) (24/10/2026) : panneau « Vos appuis » (lettres de recommandation), pour les six cartes. Decisions de Denis : plusieurs lettres
@@ -8801,7 +8841,7 @@ function _creerCvSectionVoies(voieEngagee, fait) {
     return _creerCvVoiePresentation(v.id, depart);
   }).join('');
   return _introBlocSection('&#129517; Trois chemins, chacun avec sa spécificité',
-    '<p class="mb-2">Choisissez celle qui correspond à votre situation. ' +
+    '<p class="mb-2">Choisissez celui qui correspond à votre situation. ' +
     (voieEngagee ? 'Vous pouvez revoir chaque présentation sans rien changer à votre CV.' : 'Chaque bouton vous mène <strong>directement</strong> dans le chemin.') + '</p>' + blocs);
 }
 // Départ direct de la voie « À partir de mon récit » : une seule fonction pour le bouton de la page commune (page blanche) et le bouton de la page propre de la voie.
@@ -11038,7 +11078,10 @@ function _coLettreRendreReponse() {
   var contenuHTML =
     htmlRecopierMessage +
     // Fenetre unique « Collez la reponse » (dette B.17, etape C, 2026-10-28) : voir htmlCollageUniquePage() (js/app.js).
-    htmlCollageUniquePage('LettreV1');
+    htmlCollageUniquePage('LettreV1') +
+    // Vérification du 23/12/2026 : l'assistant a déjà bloqué après la validation des paragraphes, sans rendre la lettre ; la redemander le débloque.
+    '<p class="small mt-3 mb-0" id="aideLettreNonRendue"><strong>L’assistant ne vous rend pas la lettre ?</strong> Écrivez-lui, dans la même conversation : ' +
+    '« Écrivez-moi la lettre complète maintenant, avec le bloc à copier. » Puis relisez-la : des phrases peuvent avoir changé.</p>';
 
   app.innerHTML = '<div class="page-catalogue-contenu co-lettre-parcours">' +
     barreEtapesModule(CO_LETTRE_NAV_ETAPES, 2, { routeParIndex: _coLettreRouteEtape, aRevoir: _coLettreEtapeARevoir }) + _coLettreBandePresentation() +
@@ -12040,7 +12083,7 @@ function _prepaEntretienRendreIntro() {
         _introBlocSection('&#128683; Ce que cette partie ne fait pas',
           '<ul class="mb-0" style="padding-left:1.25rem;">' +
           '<li>Ce n’est pas un texte à réciter : le jour de l’entretien, vous parlez avec vos propres mots.</li>' +
-          '<li>Ce n’est pas une simulation notée : personne ne joue un faux recruteur qui vous juge.</li>' +
+          '<li>Ce n’est pas un examen : l’assistant joue le recruteur pour vous faire répéter, personne ne vous juge.</li>' +
           '<li>Elle ne vous met aucune note et ne porte aucun avis sur vous.</li>' +
           '<li>Elle ne corrige pas votre CV.</li>' +
           '</ul>') +
@@ -12761,6 +12804,8 @@ if (typeof module !== "undefined" && module.exports) {
     _reformulerCvFusionnerFormations: _reformulerCvFusionnerFormations,
     _reformulerCvFusionnerListeTextes: _reformulerCvFusionnerListeTextes,
     detecterCoordonneesSensibles: detecterCoordonneesSensibles,
+    detecterIdentifiants: detecterIdentifiants,
+    nomsDeLaPersonneDans: nomsDeLaPersonneDans, retirerDetection: retirerDetection,
     fusionnerLecturesOCR: fusionnerLecturesOCR,
     extraireIdentiteCapteeDepuisTexte: extraireIdentiteCapteeDepuisTexte,
     emailDepuisTexteSansArobase: emailDepuisTexteSansArobase, detecterCoordonneesSensibles: detecterCoordonneesSensibles,

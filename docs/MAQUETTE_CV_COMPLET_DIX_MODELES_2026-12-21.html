@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : dix modèles de CV complet</title>
+<!--
+  Maquette du 21/12/2026 (consigne 1020). Denis veut « au moins une petite dizaine » de modèles de CV complet, bien différents les uns des autres.
+  Les pages sont découpées pour de vrai (même règle que l'application : une expérience reste entière, sauf si elle est trop longue ou laisse un grand blanc).
+  Rien n'est codé dans l'application. Camille Martin est un personnage fictif.
+-->
+<style>
+  :root { --bg:#eef1f6; --carte:#fff; --texte:#1c2433; --doux:#5b6678; --bord:#cfd6e4; --bouton:#0d6efd; --note:#fff3cd; --oui:#1d7a46; --bof:#9a6b00; --non:#a3282f; }
+  body.sombre { --bg:#12161f; --carte:#1b2130; --texte:#e8ecf4; --doux:#a3adc0; --bord:#344057; --note:#3a3118; --oui:#4cc38a; --bof:#e0b040; --non:#f0848a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--texte); line-height:1.5; }
+  main { max-width:1360px; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.45rem; margin:.3rem 0; } h2 { font-size:1.15rem; margin:1.6rem 0 .4rem; border-bottom:2px solid var(--bord); padding-bottom:.3rem; }
+  p { margin:.3rem 0 .6rem; } .doux { color:var(--doux); }
+  .carte { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:.8rem 1rem; margin:.6rem 0; }
+  .note { background:var(--note); border-radius:8px; padding:.6rem .8rem; }
+  button { font:inherit; cursor:pointer; }
+  .btn { border:1px solid var(--bord); background:var(--carte); color:var(--texte); border-radius:8px; padding:.35rem .8rem; }
+  .reglages { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--bord); padding:.4rem 0; }
+  .reglages > summary { cursor:pointer; font-weight:700; }
+  .lignes { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; align-items:center; margin-top:.4rem; }
+  .seg { display:inline-flex; border:1px solid var(--bord); border-radius:10px; overflow:hidden; }
+  .seg button { border:0; background:var(--carte); color:var(--texte); padding:.35rem .8rem; }
+  .seg button[aria-pressed="true"] { background:var(--bouton); color:#fff; font-weight:700; }
+  .pastille { width:28px; height:28px; border-radius:50%; border:3px solid transparent; padding:0; vertical-align:middle; }
+  .pastille[aria-pressed="true"] { border-color:var(--texte); }
+  .galerie { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; margin-top:.8rem; }
+  .vignette { background:var(--carte); border:2px solid var(--bord); border-radius:10px; padding:6px; text-align:center; color:var(--texte); }
+  .vignette[aria-pressed="true"] { border-color:var(--bouton); box-shadow:0 0 0 2px var(--bouton); }
+  .vignette .nomm { font-weight:700; margin-top:4px; }
+  .vignette .etatm { font-size:.82rem; min-height:1.3em; font-weight:700; }
+  .cadre { position:relative; overflow:hidden; background:#fff; margin:0 auto; box-shadow:0 1px 6px rgba(0,0,0,.25); }
+  .cadre > .feuille { transform-origin:0 0; }
+  .petit { width:222px; height:314px; } .petit > .feuille { transform:scale(.2796); }
+  .grand { width:437px; height:618px; } .grand > .feuille { transform:scale(.5504); }
+  .pages { display:flex; flex-wrap:wrap; gap:16px; margin:.6rem 0; }
+  .legende { font-size:.82rem; color:var(--doux); text-align:center; }
+  .tri { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+  .tri button[aria-pressed="true"] { color:#fff; font-weight:700; }
+  .tri button[data-v="oui"][aria-pressed="true"] { background:#1d7a46; } .tri button[data-v="bof"][aria-pressed="true"] { background:#9a6b00; } .tri button[data-v="non"][aria-pressed="true"] { background:#a3282f; }
+  textarea { width:100%; font:inherit; background:var(--carte); color:var(--texte); border:1px solid var(--bord); border-radius:8px; padding:.4rem .6rem; }
+  #mesure { position:absolute; left:-10000px; top:0; visibility:hidden; }
+
+  /* ===== La feuille A4 réelle : 794 x 1123 pixels ===== */
+  .feuille { --acc:#1f4e79; --pale:color-mix(in srgb, var(--acc) 10%, #fff); width:794px; height:1123px; background:#fff; color:#1d2433; font-family:"Segoe UI",Arial,sans-serif; font-size:12.5px; line-height:1.4; position:relative; overflow:hidden; text-align:left; }
+  .feuille h3, .feuille h4, .feuille p, .feuille ul { margin:0; padding:0; }
+  .zone { position:absolute; left:44px; right:44px; top:44px; bottom:56px; overflow:hidden; display:flow-root; }
+  .pied { position:absolute; left:44px; right:44px; bottom:22px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#667; border-top:1px solid #d5dbe6; padding-top:6px; }
+  .pied b { color:var(--acc); }
+  .rub { margin-bottom:6px; display:flow-root; }
+  .rub > h3 { color:var(--acc); text-transform:uppercase; letter-spacing:.06em; font-size:14px; font-weight:800; margin:12px 0 8px; }
+  .rub > h3 .num { display:none; }
+  .rub > h3 em { font-weight:400; font-style:italic; text-transform:none; letter-spacing:0; font-size:12px; margin-left:4px; }
+  .corps { display:flow-root; }
+  .exp { margin-bottom:11px; position:relative; display:flow-root; }
+  .exp .titre { font-weight:700; font-size:13.5px; }
+  .exp .dates { float:right; font-weight:700; color:#48536a; margin-left:10px; }
+  .exp .lieu { color:var(--acc); font-style:italic; }
+  .exp ul { margin:2px 0 0 17px; }
+  .exp .renvoi { margin:4px 0 0 17px; font-size:11.5px; font-style:italic; color:var(--acc); }
+  .exp em.s { font-weight:400; font-style:italic; font-size:12px; color:var(--acc); }
+  .comp { margin-bottom:8px; }
+  .comp .fam { font-weight:700; margin:2px 0 4px; }
+  .comp ul { list-style:none; display:flex; flex-wrap:wrap; gap:5px; }
+  .comp li { background:var(--pale); border-radius:11px; padding:1px 9px; font-size:12px; }
+  .ligne { display:flex; justify-content:space-between; gap:12px; margin-bottom:4px; }
+  .ligne span:last-child { white-space:nowrap; color:#48536a; }
+  .liste-simple { list-style:none; display:flex; flex-wrap:wrap; gap:2px 22px; }
+  .nom { font-weight:800; line-height:1.1; }
+  .photo { width:96px; height:96px; border-radius:50%; background:#cdd6e4; position:relative; overflow:hidden; flex:0 0 auto; }
+  .photo::before { content:""; position:absolute; left:32px; top:19px; width:32px; height:32px; border-radius:50%; background:#9aa7bd; }
+  .photo::after { content:""; position:absolute; left:16px; top:58px; width:64px; height:62px; border-radius:50%; background:#9aa7bd; }
+
+  /* 1. Bandeau */
+  .m-bandeau .tete { position:absolute; left:0; right:0; top:0; height:170px; background:var(--acc); color:#fff; display:flex; align-items:center; gap:22px; padding:0 44px; }
+  .m-bandeau .tete .nom { font-size:34px; } .m-bandeau .metier { font-size:17px; margin:4px 0 8px; }
+  .m-bandeau.p1 .zone { top:178px; }
+  .m-bandeau .haut { position:absolute; left:0; right:0; top:0; height:62px; background:var(--acc); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:0 44px; font-size:13px; }
+  .m-bandeau .haut b { font-size:17px; }
+  .m-bandeau.pn .zone { top:70px; }
+  .m-bandeau .rub > h3 { border-bottom:2px solid var(--acc); padding-bottom:3px; }
+
+  /* 2. Colonne */
+  .m-colonne .col { position:absolute; left:0; top:0; bottom:0; width:232px; background:var(--acc); color:#fff; padding:34px 20px; }
+  .m-colonne .col .photo { margin:0 auto 16px; border:3px solid rgba(255,255,255,.7); }
+  .m-colonne .col h4 { margin:18px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.08em; border-bottom:1px solid rgba(255,255,255,.55); padding-bottom:3px; }
+  .m-colonne .col p { margin:2px 0; overflow-wrap:anywhere; }
+  .m-colonne.p1 .zone { left:262px; right:34px; top:30px; }
+  .m-colonne.p1 .pied { left:262px; right:34px; }
+  .m-colonne .entete .nom { font-size:30px; color:var(--acc); } .m-colonne .entete .metier { font-size:16px; color:#48536a; }
+  .m-colonne .bande { position:absolute; left:0; top:0; bottom:0; width:46px; background:var(--acc); color:#fff; text-align:center; font-weight:800; }
+  .m-colonne .bande .ini { margin:28px auto 0; width:34px; height:34px; line-height:30px; border:2px solid #fff; border-radius:50%; font-size:13px; }
+  .m-colonne .bande .n { position:absolute; bottom:24px; left:0; right:0; }
+  .m-colonne .rappel { position:absolute; left:84px; right:44px; top:24px; display:flex; justify-content:space-between; font-size:12px; color:#667; border-bottom:1px solid #d5dbe6; padding-bottom:5px; }
+  .m-colonne .rappel b { color:var(--acc); }
+  .m-colonne.pn .zone { left:84px; top:54px; } .m-colonne.pn .pied { left:84px; }
+  .m-colonne .rub > h3 { border-bottom:1px solid var(--acc); padding-bottom:3px; }
+
+  /* 3. Filet */
+  .m-filet { font-family:Georgia,"Times New Roman",serif; }
+  .m-filet .entete { text-align:center; border-bottom:1px solid var(--acc); padding-bottom:12px; }
+  .m-filet .entete .nom { font-size:34px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
+  .m-filet .entete .metier { font-size:15px; font-style:italic; color:var(--acc); margin:4px 0; }
+  .m-filet .zone { left:66px; right:66px; }
+  .m-filet .rub > h3 { display:flex; align-items:center; gap:14px; justify-content:center; font-weight:400; letter-spacing:.2em; font-size:13px; }
+  .m-filet .rub > h3::before, .m-filet .rub > h3::after { content:""; flex:1; height:1px; background:#cfd6e4; }
+  .m-filet .comp { text-align:center; } .m-filet .comp ul { justify-content:center; gap:2px 0; }
+  .m-filet .comp li { background:none; border-radius:0; padding:0 10px; border-right:1px solid var(--acc); } .m-filet .comp li:last-child { border-right:0; }
+  .m-filet .haut { position:absolute; left:66px; right:66px; top:30px; display:flex; justify-content:space-between; border-bottom:1px solid var(--acc); padding-bottom:6px; font-style:italic; }
+  .m-filet.pn .zone { top:60px; } .m-filet .pied { left:66px; right:66px; justify-content:center; gap:14px; }
+
+  /* 4. Frise */
+  .m-frise .entete { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:5px solid var(--acc); padding-bottom:10px; }
+  .m-frise .entete .nom { font-size:32px; } .m-frise .entete .metier { font-size:17px; color:var(--acc); } .m-frise .entete .contact { text-align:right; font-size:12px; }
+  .m-frise .rub > h3 { margin-left:112px; }
+  .m-frise .exp { display:grid; grid-template-columns:96px 1fr; column-gap:32px; margin:0; }
+  .m-frise .exp .dates { float:none; margin:0; text-align:right; color:var(--acc); }
+  .m-frise .exp .ecorps { border-left:2px solid var(--acc); padding:0 0 12px 18px; margin-left:-18px; position:relative; }
+  .m-frise .exp .ecorps::before { content:""; position:absolute; left:-7px; top:4px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid var(--acc); box-sizing:border-box; }
+  .m-frise .rub:not(.parcours) .corps { margin-left:112px; }
+  .m-frise .haut { position:absolute; left:44px; right:44px; top:24px; display:flex; justify-content:space-between; border-bottom:3px solid var(--acc); padding-bottom:5px; font-weight:700; }
+  .m-frise.pn .zone { top:56px; }
+
+  /* 5. Marge : les titres à gauche */
+  .m-marge .entete { padding-left:170px; padding-bottom:14px; border-bottom:1px solid #cfd6e4; }
+  .m-marge .entete .nom { font-size:38px; font-weight:300; } .m-marge .entete .nom b { font-weight:800; } .m-marge .entete .metier { font-size:17px; color:var(--acc); font-weight:700; }
+  .m-marge .rub { display:grid; grid-template-columns:150px 1fr; column-gap:20px; border-bottom:1px solid #e2e6ee; padding:10px 0 4px; margin:0; }
+  .m-marge .rub > h3 { margin:0; text-align:right; font-size:13px; line-height:1.3; letter-spacing:.04em; }
+  .m-marge .rub > h3 em { display:block; margin:2px 0 0; }
+  .m-marge .comp ul { display:grid; grid-template-columns:1fr 1fr; gap:1px 18px; } .m-marge .comp li { background:none; padding:0; border-radius:0; }
+  .m-marge .haut { position:absolute; left:214px; right:44px; top:26px; display:flex; justify-content:space-between; font-size:12px; color:#667; border-bottom:1px solid #cfd6e4; padding-bottom:5px; }
+  .m-marge .haut b { color:var(--acc); } .m-marge.pn .zone { top:54px; }
+  .m-marge .repere { position:absolute; left:44px; top:20px; width:150px; text-align:right; font-weight:800; font-size:22px; color:var(--acc); }
+
+  /* 6. Cartes */
+  .m-cartes { background:#f3f5f9; }
+  .m-cartes .entete { background:#fff; border-radius:14px; padding:18px 22px; border-left:10px solid var(--acc); display:flex; gap:18px; align-items:center; }
+  .m-cartes .entete .nom { font-size:30px; } .m-cartes .entete .metier { font-size:16px; color:var(--acc); font-weight:700; }
+  .m-cartes .zone { left:30px; right:30px; top:30px; }
+  .m-cartes .rub > h3 { margin:12px 0 7px 4px; }
+  .m-cartes .exp, .m-cartes .rub:not(.parcours) .corps { background:#fff; border-radius:12px; padding:10px 16px; }
+  .m-cartes .exp { border-top:5px solid var(--acc); margin-bottom:9px; }
+  .m-cartes .haut { position:absolute; left:30px; right:30px; top:20px; background:#fff; border-radius:10px; padding:8px 16px; display:flex; justify-content:space-between; }
+  .m-cartes .haut b { color:var(--acc); } .m-cartes.pn .zone { top:66px; } .m-cartes .pied { left:30px; right:30px; }
+
+  /* 7. Nom debout */
+  .m-debout .lisere { position:absolute; left:0; top:0; bottom:0; width:74px; background:var(--acc); color:#fff; }
+  .m-debout .lisere span { position:absolute; left:37px; top:50%; transform:translate(-50%,-50%) rotate(-90deg); white-space:nowrap; font-size:30px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  .m-debout .lisere i { position:absolute; left:20px; width:34px; height:6px; background:#fff; bottom:34px; }
+  .m-debout .zone { left:108px; } .m-debout .pied { left:108px; }
+  .m-debout .entete .metier { font-size:28px; font-weight:800; line-height:1.15; color:var(--acc); } .m-debout .entete { padding-bottom:6px; }
+  .m-debout .rub > h3 { background:var(--pale); padding:4px 10px; border-left:6px solid var(--acc); }
+
+  /* 8. Numéros : rubriques numérotées, colonne claire à droite */
+  .m-numeros .entete { display:flex; gap:18px; align-items:center; }
+  .m-numeros .mono { width:88px; height:88px; background:var(--acc); color:#fff; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .m-numeros .entete .nom { font-size:30px; } .m-numeros .entete .metier { font-size:16px; color:var(--acc); font-weight:700; }
+  .m-numeros .col { position:absolute; right:0; top:160px; bottom:0; width:220px; background:var(--pale); padding:14px 20px; }
+  .m-numeros .col h4 { margin:14px 0 5px; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--acc); }
+  .m-numeros .col p { margin:2px 0; overflow-wrap:anywhere; }
+  .m-numeros.p1 .zone { right:240px; } .m-numeros.p1 .pied { right:240px; }
+  .m-numeros .rub > h3 { display:flex; align-items:center; gap:9px; }
+  .m-numeros .rub > h3 .num { display:flex; width:24px; height:24px; background:var(--acc); color:#fff; align-items:center; justify-content:center; font-size:13px; letter-spacing:0; }
+  .m-numeros .coin { position:absolute; right:0; top:0; width:74px; height:74px; background:var(--acc); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; }
+  .m-numeros .rappel { position:absolute; left:44px; top:24px; color:#667; font-size:12px; } .m-numeros .rappel b { color:var(--acc); }
+  .m-numeros.pn .zone { top:82px; }
+
+  /* 9. Tableau */
+  .m-tableau .entete { border:2px solid var(--acc); display:grid; grid-template-columns:1.3fr 1fr; }
+  .m-tableau .entete > div { padding:14px 18px; } .m-tableau .entete > div:first-child { background:var(--acc); color:#fff; }
+  .m-tableau .entete .nom { font-size:28px; } .m-tableau .entete .metier { font-size:15px; }
+  .m-tableau .rub > h3 { background:var(--acc); color:#fff; padding:4px 10px; margin-bottom:0; }
+  .m-tableau .comp { margin:0; } .m-tableau .comp .fam { background:var(--pale); margin:0; padding:3px 10px; border:1px solid #c9d2e2; border-top:0; }
+  .m-tableau .comp ul { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-left:1px solid #c9d2e2; }
+  .m-tableau .comp li { background:none; border-radius:0; padding:2px 8px; border-right:1px solid #c9d2e2; border-bottom:1px solid #c9d2e2; }
+  .m-tableau .exp { display:grid; grid-template-columns:118px 1fr; margin:0; border:1px solid #c9d2e2; border-top:0; }
+  .m-tableau .exp .dates { float:none; margin:0; background:var(--pale); padding:7px 10px; color:var(--acc); }
+  .m-tableau .exp .ecorps { padding:6px 12px 8px; }
+  .m-tableau .rub:not(.parcours):not(.competences) .corps { border:1px solid #c9d2e2; border-top:0; padding:6px 10px; }
+  .m-tableau .haut { position:absolute; left:44px; right:44px; top:24px; display:flex; justify-content:space-between; background:var(--pale); border:1px solid var(--acc); padding:6px 12px; }
+  .m-tableau .haut b { color:var(--acc); } .m-tableau.pn .zone { top:62px; }
+
+  /* 10. Oblique */
+  .m-oblique .forme { position:absolute; left:0; right:0; top:0; height:215px; background:var(--acc); clip-path:polygon(0 0,100% 0,100% 62%,0 100%); }
+  .m-oblique .entete { position:absolute; left:44px; right:44px; top:30px; color:#fff; display:flex; justify-content:space-between; gap:20px; }
+  .m-oblique .entete .nom { font-size:36px; } .m-oblique .entete .metier { font-size:17px; } .m-oblique .entete .contact { text-align:right; font-size:12px; }
+  .m-oblique.p1 .zone { top:218px; }
+  .m-oblique .rub > h3 { display:inline-block; background:var(--acc); color:#fff; padding:4px 26px 4px 12px; clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%); }
+  .m-oblique .coinb { position:absolute; left:0; top:0; width:330px; height:64px; background:var(--acc); clip-path:polygon(0 0,100% 0,82% 100%,0 100%); color:#fff; padding:18px 44px; font-weight:800; font-size:17px; }
+  .m-oblique .rappel { position:absolute; right:44px; top:24px; color:#667; font-size:12px; }
+  .m-oblique.pn .zone { top:76px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Maquette : dix modèles de CV complet</h1>
+  <p class="doux">Cliquez sur un modèle pour voir toutes ses pages, puis dites « Je garde », « À retoucher » ou « J’écarte ». Les pages sont découpées comme le fera l’application.</p>
+  <p class="note">Les dix sont réalisables en PDF. En Word, les formes en biais, les cartes arrondies et le nom écrit à la verticale seront proches, sans être identiques au millimètre.</p>
+
+  <details class="reglages" open>
+    <summary>Réglages de la maquette (cliquer pour replier)</summary>
+    <div class="lignes">
+      <span><b>Contenu :</b> <span class="seg" id="segQte"><button type="button" data-q="peu">Peu rempli</button><button type="button" data-q="moyen">Moyen</button><button type="button" data-q="plein">Très rempli</button></span></span>
+      <span><b>Couleur :</b> <span id="couleurs"></span></span>
+      <span><b>Bas de page :</b> <span class="seg" id="segPied"><button type="button" data-p="court">1 sur 3</button><button type="button" data-p="long">Page 1 sur 3</button></span></span>
+      <button type="button" class="btn" id="btnTheme">Clair / sombre</button>
+    </div>
+  </details>
+
+  <div class="galerie" id="galerie"></div>
+
+  <h2 id="titreDetail"></h2>
+  <p class="doux" id="descDetail"></p>
+  <div class="pages" id="pages"></div>
+  <div class="carte">
+    <div class="tri" id="tri">
+      <b>Votre avis sur ce modèle :</b>
+      <button type="button" class="btn" data-v="oui">Je garde</button>
+      <button type="button" class="btn" data-v="bof">À retoucher</button>
+      <button type="button" class="btn" data-v="non">J’écarte</button>
+      <button type="button" class="btn" id="btnSuivant">Modèle suivant</button>
+    </div>
+    <p style="margin-top:.6rem"><label for="noteModele">Ce qui vous gêne ou vous plaît (à compléter si vous voulez) :</label></p>
+    <textarea id="noteModele" rows="2"></textarea>
+  </div>
+
+  <h2>Mon choix, à me renvoyer</h2>
+  <div class="carte">
+    <p id="compteur"></p>
+    <textarea id="resume" rows="8" readonly></textarea>
+    <p><button type="button" class="btn" id="btnCopier">Copier mon choix</button> <span id="copie" class="doux" role="status"></span></p>
+  </div>
+
+  <h2>Deux questions</h2>
+  <div class="carte">
+    <p><strong>1. Dans « Complet », que proposer à côté de ces nouveaux modèles ?</strong></p>
+    <ul>
+      <li><strong>(Recommandé) Les nouveaux d’abord, vos modèles actuels en dessous.</strong> Apport : rien n’est retiré et les vrais modèles complets se voient en premier. Risque : la liste est longue.</li>
+      <li><strong>Seulement les nouveaux.</strong> Apport : un choix court et clair. Risque : une personne perd le modèle assorti à son CV d’une page.</li>
+    </ul>
+    <p><strong>2. Le bas de page :</strong> « 1 sur 3 » ou « Page 1 sur 3 » ? Essayez les deux avec le bouton des réglages. <span class="doux">Recommandation : « Page 1 sur 3 », plus clair à lire ; il prend un peu plus de place.</span></p>
+  </div>
+</main>
+<div id="mesure"></div>
+
+<script>
+var NOM = 'Camille MARTIN', METIER = 'Agent polyvalent', INI = 'CM';
+var CONTACT = ['06 00 00 00 00', 'camille@exemple.fr', 'Limoges (87000)', 'Permis B'];
+var MISSIONS = ['Accueillir et orienter le public', 'Tenir la caisse et contrôler les encaissements', 'Ranger et réapprovisionner les rayons', 'Préparer les commandes des clients', 'Nettoyer et entretenir les locaux',
+  'Former les nouveaux arrivants', 'Suivre les stocks et signaler les ruptures', 'Répondre au téléphone et noter les demandes', 'Réceptionner et contrôler les livraisons', 'Appliquer les règles d’hygiène',
+  'Fermer le magasin en fin de journée', 'Tenir à jour le cahier de liaison', 'Conseiller les clients', 'Organiser les tournées de livraison', 'Contrôler les dates limites', 'Établir les bons de commande'];
+var EXPS = [['Agent polyvalent', 'Entreprise exemple, Limoges', '2023 à 2025'], ['Employée de restauration', 'Restaurant exemple, Limoges', '2021 à 2023'], ['Vendeuse', 'Boutique exemple, Panazol', '2019 à 2021'],
+  ['Aide à domicile', 'Association exemple, Couzeix', '2018 à 2019'], ['Agent d’entretien', 'Société exemple, Limoges', '2016 à 2018'], ['Préparatrice de commandes', 'Entrepôt exemple, Feytiat', '2015 à 2016'],
+  ['Animatrice périscolaire', 'Mairie exemple, Isle', '2014 à 2015'], ['Hôtesse de caisse', 'Magasin exemple, Limoges', '2013 à 2014'], ['Serveuse saisonnière', 'Café exemple, Oléron', '2012']];
+var FAIRE = ['Tenir une caisse', 'Accueillir le public', 'Préparer des commandes', 'Réapprovisionner les rayons', 'Suivre les stocks', 'Entretenir les locaux', 'Prendre des messages', 'Encaisser et rendre la monnaie',
+  'Réceptionner des livraisons', 'Contrôler des dates', 'Servir en salle', 'Dresser une table', 'Faire des courses', 'Aider aux repas', 'Accompagner des sorties', 'Animer un atelier', 'Surveiller des enfants',
+  'Emballer des colis', 'Étiqueter des produits', 'Présenter une vitrine', 'Utiliser un transpalette', 'Saisir des données', 'Classer des documents', 'Fermer un magasin'];
+var QUALITES = ['Sens du contact', 'Rigueur', 'Ponctualité', 'Travail en équipe', 'Autonomie', 'Organisation', 'Patience', 'Discrétion'];
+var FORMATIONS = [['CAP Employé polyvalent', 'Centre de formation exemple', '2021'], ['Attestation hygiène alimentaire', 'Organisme exemple', '2021'], ['Brevet des collèges', 'Collège exemple', '2012']];
+var LANGUES = ['Anglais, niveau B1', 'Espagnol, niveau A2'];
+var LOISIRS = ['Course à pied', 'Cuisine', 'Jardinage', 'Bénévolat à la banque alimentaire'];
+var QTE = { peu: { exps: 3, miss: [4, 3, 3], faire: 8, qual: 4, form: 2, lang: 1, loi: 2 },
+  moyen: { exps: 6, miss: [6, 5, 5, 4, 5, 4], faire: 14, qual: 6, form: 3, lang: 2, loi: 3 },
+  plein: { exps: 9, miss: [10, 8, 16, 7, 7, 6, 7, 6, 5], faire: 24, qual: 8, form: 3, lang: 2, loi: 4 } };
+
+var MODELES = [
+  { id: 'bandeau', nom: 'Bandeau', acc: '#1f4e79', desc: 'Un grand bandeau de couleur en première page, un bandeau fin ensuite.' },
+  { id: 'colonne', nom: 'Colonne', acc: '#22405c', desc: 'Une colonne foncée à gauche, puis une fine bande avec vos initiales.', cote: true },
+  { id: 'filet', nom: 'Filet', acc: '#7a2f45', desc: 'Très sobre, centré, lettres classiques, de simples traits.' },
+  { id: 'frise', nom: 'Frise', acc: '#2f6b4f', desc: 'Les années à gauche, un fil qui relie les expériences d’une page à l’autre.' },
+  { id: 'marge', nom: 'Marge', acc: '#a2541c', desc: 'Les titres sont rangés à gauche, le contenu à droite : on trouve tout d’un coup d’œil.' },
+  { id: 'cartes', nom: 'Cartes', acc: '#4b3f8f', desc: 'Chaque expérience a sa carte, sur un fond gris très clair.' },
+  { id: 'debout', nom: 'Nom debout', acc: '#0f5e68', desc: 'Votre nom écrit à la verticale sur le bord, sur toutes les pages.' },
+  { id: 'numeros', nom: 'Numéros', acc: '#9c2a2a', desc: 'Des rubriques numérotées, vos initiales en grand, une colonne claire à droite.', cote: true },
+  { id: 'tableau', nom: 'Tableau', acc: '#334155', desc: 'Tout est rangé dans des cases : pratique à feuilleter pendant un entretien.' },
+  { id: 'oblique', nom: 'Oblique', acc: '#1d5fa8', desc: 'Une forme en biais en haut et des titres en rubans.' }
+];
+var COULEURS = [['', 'Celle du modèle'], ['#1f4e79', 'Bleu'], ['#2f6b4f', 'Vert'], ['#7a2f45', 'Bordeaux'], ['#4b3f8f', 'Violet'], ['#334155', 'Ardoise']];
+
+var etat = { q: 'moyen', c: '', p: 'court', m: 0 };
+var avis = {}, notes = {};
+try { avis = JSON.parse(localStorage.getItem('maqComplet10Avis') || '{}'); notes = JSON.parse(localStorage.getItem('maqComplet10Notes') || '{}'); } catch (e) { avis = {}; notes = {}; }
+function garder() { try { localStorage.setItem('maqComplet10Avis', JSON.stringify(avis)); localStorage.setItem('maqComplet10Notes', JSON.stringify(notes)); } catch (e) { /* mémoire du navigateur fermée */ } }
+
+function creer(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+function ul(liste) { return '<ul>' + liste.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+function ps(liste) { return liste.map(function (x) { return '<p>' + x + '</p>'; }).join(''); }
+
+function colonne(m, d) {
+  return (m.id === 'colonne' ? '<div class="photo"></div>' : '') + '<h4>Contact</h4>' + ps(CONTACT) + '<h4>Mes qualités</h4>' + ps(d.qual) + '<h4>Langues</h4>' + ps(d.lang) + '<h4>Centres d’intérêt</h4>' + ps(d.loi);
+}
+function page1(m, d) {
+  var c = CONTACT.join(' · ');
+  var nom = '<div class="nom">' + NOM + '</div><div class="metier">' + METIER + '</div>';
+  var h = { bandeau: '<div class="tete"><div class="photo"></div><div>' + nom + '<div>' + c + '</div></div></div>', colonne: '<div class="col">' + colonne(m, d) + '</div>', numeros: '<div class="col">' + colonne(m, d) + '</div>',
+    debout: '<div class="lisere"><span>' + NOM + '</span><i></i></div>', oblique: '<div class="forme"></div><div class="entete"><div>' + nom + '</div><div class="contact">' + CONTACT.join('<br>') + '</div></div>' };
+  var haut = { colonne: '<div class="entete">' + nom + '</div>', numeros: '<div class="entete"><div class="mono">' + INI + '</div><div>' + nom + '</div></div>',
+    filet: '<div class="entete">' + nom + '<div>' + c + '</div></div>', frise: '<div class="entete"><div>' + nom + '</div><div class="contact">' + CONTACT.join('<br>') + '</div></div>',
+    marge: '<div class="entete"><div class="nom">Camille <b>MARTIN</b></div><div class="metier">' + METIER + '</div><div>' + c + '</div></div>',
+    cartes: '<div class="entete"><div class="photo"></div><div>' + nom + '<div>' + c + '</div></div></div>',
+    debout: '<div class="entete"><div class="metier">' + METIER + '</div><div>' + c + '</div></div>',
+    tableau: '<div class="entete"><div>' + nom + '</div><div>' + CONTACT.join('<br>') + '</div></div>' };
+  var f = creer('<div class="feuille m-' + m.id + ' p1">' + (h[m.id] || '') + '<div class="zone">' + (haut[m.id] || '') + '</div></div>');
+  return f;
+}
+function pageSuite(m, n) {
+  var rappel = '<b>' + NOM + '</b><span>' + METIER + '</span>';
+  var h = { bandeau: '<div class="haut">' + rappel + '</div>', colonne: '<div class="bande"><div class="ini">' + INI + '</div><div class="n">' + n + '</div></div><div class="rappel">' + rappel + '</div>',
+    filet: '<div class="haut">' + rappel + '</div>', frise: '<div class="haut">' + rappel + '</div>', marge: '<div class="repere">' + INI + '</div><div class="haut">' + rappel + '</div>',
+    cartes: '<div class="haut">' + rappel + '</div>', debout: '<div class="lisere"><span>' + NOM + '</span><i></i></div>',
+    numeros: '<div class="coin">' + INI + '</div><div class="rappel"><b>' + NOM + '</b>, ' + METIER + '</div>', tableau: '<div class="haut">' + rappel + '</div>',
+    oblique: '<div class="coinb">' + NOM + '</div><div class="rappel">' + METIER + '</div>' };
+  return creer('<div class="feuille m-' + m.id + ' pn">' + h[m.id] + '<div class="zone"></div></div>');
+}
+
+function contenu(m, d) {
+  var profil = 'Agent polyvalent avec une solide expérience en commerce de proximité, en restauration et en services. Sérieuse, ponctuelle et à l’écoute, j’apprécie le contact avec le public et le travail bien fait.';
+  var exps = EXPS.slice(0, d.n).map(function (e, i) {
+    var liste = []; for (var k = 0; k < d.miss[i]; k++) { liste.push(MISSIONS[(i * 3 + k) % MISSIONS.length]); }
+    return creer('<div class="exp"><div class="dates">' + e[2] + '</div><div class="ecorps"><div class="titre">' + e[0] + '</div><div class="lieu">' + e[1] + '</div>' + ul(liste) + '</div></div>');
+  });
+  var comps = [creer('<div class="comp"><div class="fam">Savoir-faire</div>' + ul(d.faire) + '</div>')];
+  if (!m.cote) { comps.push(creer('<div class="comp"><div class="fam">Mes qualités</div>' + ul(d.qual) + '</div>')); }
+  var rubs = [
+    { cle: 'profil', titre: 'Profil', items: [creer('<p>' + profil + '</p>')] },
+    { cle: 'competences', titre: 'Mes compétences', items: comps },
+    { cle: 'parcours', titre: 'Mon parcours professionnel', items: exps },
+    { cle: 'formations', titre: 'Formations', items: FORMATIONS.slice(0, d.form).map(function (f) { return creer('<div class="ligne"><span><b>' + f[0] + '</b>, ' + f[1] + '</span><span>' + f[2] + '</span></div>'); }) }
+  ];
+  if (!m.cote) {
+    rubs.push({ cle: 'langues', titre: 'Langues', items: [creer('<ul class="liste-simple">' + d.lang.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>')] });
+    rubs.push({ cle: 'interets', titre: 'Centres d’intérêt', items: [creer('<ul class="liste-simple">' + d.loi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>')] });
+  }
+  return rubs;
+}
+
+/* Le découpage en pages : même règle que dans l'application. */
+function paginer(m) {
+  var q = QTE[etat.q], d = { n: q.exps, miss: q.miss, faire: FAIRE.slice(0, q.faire), qual: QUALITES.slice(0, q.qual), form: q.form, lang: LANGUES.slice(0, q.lang), loi: LOISIRS.slice(0, q.loi) };
+  var banc = document.getElementById('mesure'); banc.textContent = '';
+  var pages = [page1(m, d)]; banc.appendChild(pages[0]);
+  var zone = pages[0].querySelector('.zone');
+  function deborde() { return zone.scrollHeight > zone.clientHeight + 0.5; }
+  function nouvellePage() { var p = pageSuite(m, pages.length + 1); pages.push(p); banc.appendChild(p); zone = p.querySelector('.zone'); }
+  function section(r, suite, num) { return creer('<section class="rub ' + r.cle + '"><h3><span class="num">' + num + '</span><span class="t">' + r.titre + '</span>' + (suite ? ' <em>(suite)</em>' : '') + '</h3><div class="corps"></div></section>'); }
+  function couper(exp) {
+    var liste = exp.querySelector('ul'); if (!liste || liste.children.length < 4) { return null; }
+    var renvoi = creer('<div class="renvoi">La suite de cette expérience est page suivante</div>'); liste.parentNode.appendChild(renvoi);
+    var reste = [];
+    while (liste.children.length > 2 && (reste.length < 2 || deborde())) { reste.unshift(liste.removeChild(liste.lastElementChild)); }
+    if (reste.length < 2 || deborde()) { reste.forEach(function (li) { liste.appendChild(li); }); renvoi.remove(); return null; }
+    var suite = exp.cloneNode(true); suite.querySelector('.renvoi').remove();
+    suite.querySelector('.titre').insertAdjacentHTML('beforeend', ' <em class="s">(suite)</em>');
+    var l2 = suite.querySelector('ul'); l2.textContent = ''; reste.forEach(function (li) { l2.appendChild(li); });
+    return suite;
+  }
+  contenu(m, d).forEach(function (r, i) {
+    var sec = section(r, false, i + 1); zone.appendChild(sec);
+    var corps = sec.querySelector('.corps'), items = r.items.slice(), dejaPose = false;
+    while (items.length) {
+      var item = items[0]; corps.appendChild(item);
+      if (!deborde()) { items.shift(); dejaPose = true; continue; }
+      corps.removeChild(item);
+      var seul = corps.children.length === 0 && zone.children.length === 1;
+      var libre = zone.clientHeight - sec.offsetTop - sec.offsetHeight; // place encore libre sur la page
+      if (item.classList.contains('exp') && (seul || libre > 370)) {
+        corps.appendChild(item);
+        var suite = couper(item);
+        if (suite) { items[0] = suite; dejaPose = true; nouvellePage(); sec = section(r, true, i + 1); zone.appendChild(sec); corps = sec.querySelector('.corps'); continue; }
+        corps.removeChild(item);
+      }
+      if (seul) { corps.appendChild(item); items.shift(); dejaPose = true; continue; }
+      if (!corps.children.length) { sec.remove(); }
+      nouvellePage(); sec = section(r, dejaPose, i + 1); zone.appendChild(sec); corps = sec.querySelector('.corps');
+    }
+  });
+  var total = pages.length;
+  pages.forEach(function (p, i) {
+    if (total < 2) { return; }
+    p.appendChild(creer('<div class="pied"><span><b>' + NOM + '</b></span><span>' + (etat.p === 'long' ? 'Page ' : '') + (i + 1) + ' sur ' + total + '</span></div>'));
+  });
+  var couleur = etat.c || m.acc;
+  pages.forEach(function (p) { p.style.setProperty('--acc', couleur); });
+  return pages;
+}
+function cadre(page, classe) { var c = creer('<div class="cadre ' + classe + '"></div>'); c.appendChild(page); return c; }
+
+var MOTS = { oui: 'Je garde', bof: 'À retoucher', non: 'J’écarte' };
+function galerie() {
+  var g = document.getElementById('galerie'); g.textContent = '';
+  MODELES.forEach(function (m, i) {
+    var pages = paginer(m);
+    var v = creer('<button type="button" class="vignette" aria-pressed="' + (i === etat.m) + '" data-i="' + i + '"></button>');
+    v.appendChild(cadre(pages[0], 'petit'));
+    v.appendChild(creer('<div class="nomm">' + (i + 1) + '. ' + m.nom + ' <span class="doux">· ' + pages.length + ' page' + (pages.length > 1 ? 's' : '') + '</span></div>'));
+    var e = creer('<div class="etatm"></div>'); if (avis[m.id]) { e.textContent = MOTS[avis[m.id]]; e.style.color = 'var(--' + avis[m.id] + ')'; }
+    v.appendChild(e);
+    v.onclick = function () { etat.m = i; dessiner(); document.getElementById('titreDetail').scrollIntoView({ behavior: 'smooth' }); };
+    g.appendChild(v);
+  });
+}
+function detail() {
+  var m = MODELES[etat.m], pages = paginer(m);
+  document.getElementById('titreDetail').textContent = (etat.m + 1) + '. ' + m.nom;
+  document.getElementById('descDetail').textContent = m.desc;
+  var z = document.getElementById('pages'); z.textContent = '';
+  pages.forEach(function (p, i) { var b = document.createElement('div'); b.appendChild(cadre(p, 'grand')); b.appendChild(creer('<div class="legende">Page ' + (i + 1) + '</div>')); z.appendChild(b); });
+  document.querySelectorAll('#tri button[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(avis[m.id] === b.dataset.v)); });
+  document.getElementById('noteModele').value = notes[m.id] || '';
+}
+function resumer() {
+  var gardes = MODELES.filter(function (m) { return avis[m.id] === 'oui'; }).length, restants = MODELES.filter(function (m) { return !avis[m.id]; }).length;
+  document.getElementById('compteur').textContent = gardes + ' modèle' + (gardes > 1 ? 's gardés' : ' gardé') + ' sur ' + MODELES.length + ' · ' + restants + ' encore sans avis';
+  document.getElementById('resume').value = 'Mon avis sur les modèles de CV complet :\n' + MODELES.map(function (m, i) { return (i + 1) + '. ' + m.nom + ' : ' + (avis[m.id] ? MOTS[avis[m.id]] : 'sans avis') + (notes[m.id] ? ' (' + notes[m.id] + ')' : ''); }).join('\n');
+}
+function boutons() {
+  document.querySelectorAll('#segQte button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.q === etat.q)); });
+  document.querySelectorAll('#segPied button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === etat.p)); });
+  document.querySelectorAll('.pastille').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.c === etat.c)); });
+}
+function dessiner() { boutons(); galerie(); detail(); resumer(); document.getElementById('mesure').textContent = ''; }
+
+COULEURS.forEach(function (c) {
+  var b = creer('<button type="button" class="pastille" data-c="' + c[0] + '" title="' + c[1] + '" aria-label="' + c[1] + '"></button>');
+  b.style.background = c[0] || 'conic-gradient(#1f4e79,#2f6b4f,#a2541c,#7a2f45,#4b3f8f,#1f4e79)';
+  b.onclick = function () { etat.c = c[0]; dessiner(); };
+  document.getElementById('couleurs').appendChild(b);
+});
+document.querySelectorAll('#segQte button').forEach(function (b) { b.onclick = function () { etat.q = b.dataset.q; dessiner(); }; });
+document.querySelectorAll('#segPied button').forEach(function (b) { b.onclick = function () { etat.p = b.dataset.p; dessiner(); }; });
+document.querySelectorAll('#tri button[data-v]').forEach(function (b) {
+  b.onclick = function () { var id = MODELES[etat.m].id; if (avis[id] === b.dataset.v) { delete avis[id]; } else { avis[id] = b.dataset.v; } garder(); dessiner(); };
+});
+document.getElementById('btnSuivant').onclick = function () { etat.m = (etat.m + 1) % MODELES.length; dessiner(); document.getElementById('titreDetail').scrollIntoView({ behavior: 'smooth' }); };
+document.getElementById('noteModele').oninput = function () { notes[MODELES[etat.m].id] = this.value.trim(); garder(); resumer(); };
+document.getElementById('btnTheme').onclick = function () { document.body.classList.toggle('sombre'); };
+document.getElementById('btnCopier').onclick = function () {
+  var r = document.getElementById('resume'), dit = document.getElementById('copie');
+  var secours = function () { r.select(); document.execCommand('copy'); dit.textContent = 'Copié. Collez-le dans la conversation avec Ctrl + V.'; };
+  if (navigator.clipboard) { navigator.clipboard.writeText(r.value).then(function () { dit.textContent = 'Copié. Collez-le dans la conversation avec Ctrl + V.'; }, secours); } else { secours(); }
+};
+dessiner();
+</script>
+</body>
+</html>

@@ -71,4 +71,10 @@ Tests Node tous verts ; dans le navigateur, ordinateur et 375 px : ordre et dél
 
 - Les 5 dernières secondes, les boutons se remplissent de bleu (couleur douce) vers le côté où ils partent ; le compte à rebours s'arrête tant que la souris est sur un bouton du groupe, qu'un panneau est ouvert ou que le message de lecture confortable occupe la place. Rien sur les appareils qui limitent les animations.
 - Un bouton sorti seul n'a plus de contour ajouté : même taille et même aspect qu'avec les autres.
-- Vérifié au navigateur (ordinateur, 375 px, mode sombre, souris posée). Reste l'essai de Denis.
+- Vérifié au navigateur (ordinateur, 375 px, mode sombre, souris posée). Mis en ligne et validé par Denis le 20/12/2026.
+
+## Consigne 1023 (21/12/2026) : le haut-parleur ne se cache plus pendant qu'on lit les nouveautés
+
+- Règle : visible sur toutes les pages tant que le chiffre n'est pas à zéro, et sur la page des nouveautés même à zéro ; rangé par la personne, il ne revient pas. Remplace « seulement sur l'accueil ».
+- Sur les pages, les éléments qu'il recouvrait se poussent sur le côté (css/style.css). Toute nouvelle page dont le haut à gauche est occupé doit entrer dans cette règle.
+- Vérifié au navigateur : 72 pages sans recouvrement (ordinateur et 375 px), trajet accueil, nouveautés, accueil. Non vérifié : les pages qui demandent un CV déjà rempli. Mis en ligne et validé par Denis le 21/12/2026.

@@ -1,7 +1,7 @@
 /* Film « Modèle, couleur, formes » (clé de geste : choix-simple-cv), en haut du panneau « La mise en page » quand il est en MODE SIMPLE (consignes 762 et 775, décision de Denis du 10/12/2026 :
    un nom bien distinct de « Voir les réglages du CV », qui reste le film de « Plus d'options »). Même fabrication que les autres films : voix Kokoro, frise de repères (un passage = un repère, `cle` de 40 signes au plus).
    Les passages suivent l'ORDRE DE L'ÉCRAN, de haut en bas : le CV déjà rempli, le dé, la mise en page, les quatre boutons de formes, voir en grand, la présentation des expériences, les modèles, la couleur,
-   les formes géométriques, le résumé, la feuille (A4 ou A5), plus d'options, valider.
+   les formes géométriques, le résumé, la feuille (A4 ou A5), la longueur (une page ou complet, consigne 1020), plus d'options, valider.
    Règles de voix : aucun chiffre ni nombre de modèles (il change), jamais le mot « IA », « votre texte ne change jamais » dit une seule fois, mots simples, pas de « on », pas de félicitations.
    Hasard : la graine est fixée DANS LE NAVIGATEUR DE TOURNAGE seulement, pour que le dé donne de beaux résultats. Ne rien cliquer avant le premier dé. */
 const { dormir } = require('../lib');
@@ -22,6 +22,7 @@ module.exports = {
     { id: 's9', cle: 'Les formes géométriques', voix: 'Les formes géométriques : des figures ou une composition, leur couleur, des coins. Sur le CV, vous pouvez déplacer une forme, la tourner, l’agrandir ou la retirer. Une forme qui dépasse de la page reste coupée : le CV garde une seule page.', sous_titre: 'Formes : figures ou composition, couleur, coins. Déplacez, tournez, retirez.' },
     { id: 's10', cle: 'Le résumé du CV', voix: 'Le résumé du CV rappelle ce qui est affiché, et si le CV tient bien sur une page. Le fichier enregistré sera identique à l’aperçu.', sous_titre: 'Résumé : ce qui est affiché, et le nombre de pages.' },
     { id: 'sf', cle: 'La feuille : A4 ou A5', voix: 'En bas, choisissez la taille de la feuille : A4, la feuille habituelle, ou A5, la moitié, pour un mini CV à donner en main propre. En A5, choisissez la feuille debout ou couchée, puis un ou deux CV par feuille. Avec deux, il ne reste qu’à couper. Les boutons en gris ne servent qu’au CV en A4.', sous_titre: 'La feuille : A4, ou A5 pour un mini CV. Un ou deux par feuille.' },
+    { id: 'sg', cle: 'Une page, ou complet', voix: 'Juste à côté, deux boutons choisissent la longueur. Une page : un CV d’une seule feuille. Complet : tout votre parcours, sur plusieurs pages. Avec Complet, la liste des modèles devient celle du CV complet : faites glisser les petites images, puis choisissez-en une.', sous_titre: 'Une page, ou Complet : tout votre parcours, avec ses propres modèles.' },
     { id: 's11', cle: 'Plus d’options', voix: 'Pour aller plus loin, plus d’options ouvre tous les réglages détaillés : en-tête, compétences, expériences, police, format. Le film de ces réglages se trouve en haut de ce panneau.', sous_titre: 'Plus d’options : tous les réglages détaillés.' },
     { id: 's12', cle: 'Valider le CV', voix: 'Quand votre CV vous plaît, validez-le avec le bouton du bas de l’écran.', sous_titre: 'Quand votre CV vous plaît : Valider le CV.' }
   ],
@@ -142,6 +143,31 @@ module.exports = {
     // retour au CV en A4 : la suite du film montre le CV de départ
     await vers('#msFormat', 330);
     await o.cliquer(feuille('[data-mep-format-simple^="a4"]'), 650); await dormir(1.2);
+    // « Une page » ou « Complet » (consigne 1020), puis les modèles faits pour le CV complet ; on revient à « Une page » pour la suite.
+    await o.bloc('sg');
+    const longueur = (n) => feuille('[aria-label="Longueur du CV A4"] button').nth(n);
+    await vers('#msFormat', 330);
+    await o.survol(longueur(0), 650); await dormir(1.0);
+    await o.cliquer(longueur(1), 700); await dormir(2.0); await voirCV();
+    // « Les modèles » devient la liste du CV complet : on l'ouvre (une liste par format, consigne 1029).
+    const modeles = p.locator('#msModeles > summary');
+    await vers('#msModeles', 180); await o.cliquer(modeles, 700); await dormir(2.0);   // les petites images se dessinent à la demande
+    const rangee = await p.locator('#msDefile').boundingBox(); const yr = rangee.y + rangee.height / 2;
+    await o.glisser(rangee.x + rangee.width * 0.85, yr, rangee.x + rangee.width * 0.25, yr, 900); await dormir(1.2);
+    const choisi = p.locator('#msDefile [data-mep-modele-complet="oblique"]');
+    await choisi.scrollIntoViewIfNeeded(); await dormir(0.8);
+    await o.cliquer(choisi, 700); await dormir(2.2); await voirCV();
+    // L'aperçu à côté des boutons montre la première page : « Voir en grand » montre les suivantes.
+    await vers('#msGrand', 140);
+    await o.cliquer(p.locator('#msGrand'), 700); await dormir(1.6);
+    await p.mouse.move(o.tel ? 195 : 640, 420); o.mx = o.tel ? 195 : 640; o.my = 420;
+    for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 140); await dormir(0.12); }
+    await dormir(1.6);
+    await o.cliquer(p.locator('#mqRetour'), 700); await dormir(1.0);
+    await vers('#msModeles', 180); await o.cliquer(modeles, 650); await dormir(0.8);   // la liste se referme, comme avant ce passage
+    await vers('#msFormat', 330);
+    await o.cliquer(longueur(0), 650); await dormir(1.2);
+    await o.finDeVoix(0.3);
     await o.bloc('s11');
     await o.survol(p.locator('#msOptionsLigne:visible, #msOptions:visible').first(), 700); await dormir(0.8);
     await o.finDeVoix(0.3);

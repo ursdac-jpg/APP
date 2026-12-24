@@ -215,6 +215,9 @@ test('le document ne contient que les lignes gardées, jamais une ligne « à pr
   const corrigee = doc.sections[0].lignes.filter((l) => l.libelle === e.lignes[2].libelle)[0];
   assert.equal(corrigee.pourLeCV, 'Ma phrase à moi');
   assert.equal(corrigee.ecritParMoi, true);
+  // « En partie exact » sans rien changer à la phrase proposée : pas de mention « écrit par moi ».
+  const inchangee = L.mesCompDocumentFinal(L.mesCompBasculerGeste(etatPremierPassage('01_chatgpt.txt', 'logistique_cv_seul'), 'c1', 'part'));
+  assert.equal(inchangee.sections[0].lignes[0].ecritParMoi, false);
 });
 
 test('le texte du document suit les cases « phrases de mes documents » et « phrases pour l’oral », et le nom est facultatif', () => {

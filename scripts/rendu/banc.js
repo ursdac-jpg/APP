@@ -11,6 +11,8 @@
      window.__rendu.lancer('regenerer');   // ecrit scripts/rendu/sortie/registre.json (a copier ensuite dans scripts/rendu/)
      window.__rendu.etat                   // { fait, total, termine, ecarts, sansReference }
    Option : lancer('regenerer', { rendus: true }) ecrit aussi sortie/<famille>_<id>.json ({ cle, nom, hash, html, css }) : les miniatures de la galerie (a copier dans data/miniatures/).
+   Option : lancer('regenerer', { rendus: true, famille: 'complet' }) ne refait que les modeles du CV « Complet » (cle complet:<id>, miniature = la premiere page) : le registre ecrit garde les autres
+   entrees telles quelles, et la table des capacites n'est pas touchee (ces modeles n'ont ni option de bandeau ni option de colonne).
    ============================================================ */
 (function () {
   var PHOTO_FIXE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAACJUlEQVR42s3Wd04bQRTH8d+NcqucJycgIZ1iesd0ts72Bth0TDGYjkmPstL8g7I22ZktGel7gI80evMeeqTfPdKv19LPN9KPXun7W+nbO/nre/nLB/nxo9z+JLc/Kw99yn2/cjeg3A4qNxX1uqJeDamXw2prRG2Nqhdj2vm41pzQzia10yntZFo/ntEbs3pjTj+a1w+r5KBK9hfI3iLZXSI7y2R7xaivGvU1o7ZubEnGpmxuKGakmqFmBrrpQygNsXwIpSGWB6E0huVCKI1pORBKY1k2hNLYlgWhNI5tQiiNaxsQSuPZBHlpXrx8lV3j2zoyamJHMm5NEIO4NR0pT+PQhI6GgjQ0Vk3kqMjxpZKxajYcBcVpaEyaTUcGx0wxgZg0W44EvglnATFoau46CtXQ0mtq7ho4/uLiNHV3FRybgQnEpNl2V8Cxp5hATJqdGMS3NQvS7LrL4NvhKUGsmj1vCdwXRRGafW8RGe+bvF6Kag68BeR1bXFMeFJz6FVR3O3HoTny5iGUpuHPQSjNsT8LoTQnMUgozak/A6E0Z/40hNI0gylk1/z1K2bRNINJ8GlS7jJWzXkwAVYNx8WYXnMRjCO9hoPytDSaVjCGcjS0f2oug1GUpqE9r7kKR1CmhvaM5joGlayhddPchMPIfabSgTprbsMhlK+hddTchRVk//346qi5jwbxXzS0pOYhGkC3PVUCKKlpR/3otjVLACU1j1HfH4AyAhyTwZg7AAAAAElFTkSuQmCC';
@@ -46,6 +48,7 @@
     var l = [];
     _MEP_GALERIE_CREATIF.forEach(function (m) { l.push({ cle: 'creatif:' + m[0], id: m[0], sobre: false, nom: m[1] }); });
     _MEP_GALERIE_SOBRE.forEach(function (m) { l.push({ cle: 'sobre:' + m[0], id: m[0], sobre: true, nom: m[2] }); });
+    _PDF_MODELES_COMPLET.forEach(function (m) { l.push({ cle: 'complet:' + m.id, id: m.id, complet: true, sobre: false, nom: m.nom }); });
     return l;
   }
 
@@ -117,7 +120,10 @@
       for (var i = 0; i < 100 && !iframe.contentDocument.querySelector('#conteneurPage .cv'); i++) { await attente(100); }
       await attente(1200);
       var w = iframe.contentWindow;
-      if (modele.standard) { /* Standard : la base libre, aucun modele a choisir */ } else if (modele.sobre) { w._pdfChoisirVarianteSobre(modele.id); } else { w._pdfChoisirModeleCreatif(modele.id); }
+      if (modele.complet) {
+        var format = w.document.getElementById('regFormatCV'); format.value = 'A4-integral'; format.dispatchEvent(new Event('change', { bubbles: true }));
+        await attente(600); w._pdfChoisirModeleComplet(modele.id);
+      } else if (modele.standard) { /* Standard : la base libre, aucun modele a choisir */ } else if (modele.sobre) { w._pdfChoisirVarianteSobre(modele.id); } else { w._pdfChoisirModeleCreatif(modele.id); }
       await attente(1800);
       if (reglages) {
         // `choixMq` : choix de la carte d'ambiance gardes par l'apercu (_pdfMqChoix), ex. { couleurColonne: '#e6e1d6', couleurSecondaire: '#d4974f' }
@@ -135,7 +141,9 @@
       var d = w.document;
       var conteneur = d.getElementById('conteneurPage');
       var html = conteneur.innerHTML;
-      var css = ['styleCv', 'stylePage'].map(function (s) { var e = d.getElementById(s); return e ? e.textContent : ''; }).join('\n');
+      var css = ['styleCv', 'stylePage', 'styleComplet'].map(function (s) { var e = d.getElementById(s); return e ? e.textContent : ''; }).join('\n');
+      // CV « Complet » : l'image de la galerie montre la premiere page seulement.
+      if (modele.complet) { var p1 = conteneur.querySelector('.page-a4.cplt'); if (!p1 || !p1.classList.contains('cpm-' + modele.id)) { throw new Error('modele complet non pose'); } html = p1.outerHTML; }
       var res = { html: html, css: css, nbPages: d.querySelectorAll('.page-a4').length, couverture: mesurerCouverture(w, d), signature: mesurerSignature(w, d) };
       // Bord de la colonne (modeles Creatif a colonne coloree, classe `bord-choix`) : 'droit' ou 'vallonne' = le bord du modele tel qu'il arrive ; null = pas de choix pour ce modele.
       var cvBord = d.querySelector('#conteneurPage .cv'), caseBord = d.getElementById('regColonneBordDroit');
@@ -165,7 +173,7 @@
     if ((DOSSIER_DEFAUT.identite && DOSSIER_DEFAUT.identite.nom) || (DOSSIER_DEFAUT.experiences || []).length) { etat.avertissement = 'le dossier n etait pas vide au chargement du script : recharger la page, vider le stockage, puis recharger le script'; }
     var ref = null;
     if (mode === 'verifier') { ref = await (await fetch('/scripts/rendu/registre.json?' + Date.now())).json(); }
-    var modeles = liste(); etat.total = modeles.length;
+    var modeles = liste().filter(function (x) { return !opts.famille || (opts.famille === 'complet') === !!x.complet; }); etat.total = modeles.length;
     for (var k = 0; k < modeles.length; k++) {
       var m = modeles[k];
       try {
@@ -174,8 +182,7 @@
         if (r.bord) { etat.res[m.cle].bord = r.bord; }
         if (r.bandeau) { etat.res[m.cle].bandeau = r.bandeau; }
         // CAPACITES du modele (bandeau, colonne, formes de bord, arche) : mesurees ici sur le rendu de base, ecrites dans capacites.json (brique B.39).
-        var cap = await mesurerCapacites(m, r);
-        etat.capacites[m.cle] = cap;
+        if (!m.complet) { etat.capacites[m.cle] = await mesurerCapacites(m, r); }
         if (r.couverture > PLAFOND_COUVERTURE) { etat.tropColores.push(m.cle + ' (' + r.couverture + ' %)'); }
         if (opts.rendus) {
           // Miniature de la galerie : prete a etre montree dans un compartiment etanche (css converti par la fonction deja utilisee par le module Un CV, plusieurs metiers),
@@ -192,12 +199,14 @@
         var d = ['html', 'css', 'xml', 'pages', 'couverture', 'bord', 'bandeau'].filter(function (f) { return etat.res[c][f] !== ref[c][f]; });
         if (d.length) { etat.ecarts.push(c + ' [' + d.join(', ') + ']'); }
       });
-      Object.keys(ref).forEach(function (c) { if (!(c in etat.res)) { etat.ecarts.push(c + ' [absent du rendu]'); } });
+      Object.keys(ref).forEach(function (c) { if (!(c in etat.res) && (!opts.famille || (opts.famille === 'complet') === (c.indexOf('complet:') === 0))) { etat.ecarts.push(c + ' [absent du rendu]'); } });
       var refCap = await (await fetch('/scripts/rendu/capacites.json?' + Date.now())).json();
       Object.keys(etat.capacites).forEach(function (c) { if (JSON.stringify(etat.capacites[c]) !== JSON.stringify(refCap[c])) { etat.ecarts.push(c + ' [capacites]'); } });
     } else if (mode === 'regenerer') {
-      var tri = {}; Object.keys(etat.res).sort().forEach(function (c) { tri[c] = etat.res[c]; });
+      var tout = opts.famille ? Object.assign(await (await fetch('/scripts/rendu/registre.json?' + Date.now())).json(), etat.res) : etat.res;
+      var tri = {}; Object.keys(tout).sort().forEach(function (c) { tri[c] = tout[c]; });
       await envoyer('registre.json', JSON.stringify(tri, null, 1));
+      if (opts.famille) { etat.termine = true; return etat; }
       // Le Standard n'est pas dans la galerie : ses capacites sont mesurees a part et rejoignent la table.
       try { etat.capacites.standard = await mesurerCapacites({ cle: 'standard', id: 'standard', standard: true, sobre: false, nom: 'Standard' }); } catch (e) { etat.erreurs.push('standard : ' + e.message); }
       var triCap = {}; Object.keys(etat.capacites).sort().forEach(function (c) { triCap[c] = etat.capacites[c]; });
@@ -261,7 +270,7 @@
   // Plus de miniatures de variantes (decision 2026-10-20) : les vignettes montrent l'allure de base ; les formes de bandeau et de colonne se voient sur l'apercu.
   async function capacites(mode) {
     var etat = window.__rendu.etatCapacites = { mode: mode, fait: 0, total: 0, termine: false, res: {}, ecarts: [], erreurs: [] };
-    var modeles = [{ cle: 'standard', id: 'standard', standard: true, sobre: false, nom: 'Standard' }].concat(liste()); etat.total = modeles.length;
+    var modeles = [{ cle: 'standard', id: 'standard', standard: true, sobre: false, nom: 'Standard' }].concat(liste().filter(function (x) { return !x.complet; })); etat.total = modeles.length;
     for (var k = 0; k < modeles.length; k++) {
       try { etat.res[modeles[k].cle] = await mesurerCapacites(modeles[k]); } catch (e) { etat.erreurs.push(modeles[k].cle + ' : ' + e.message); }
       etat.fait++;

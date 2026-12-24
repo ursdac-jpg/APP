@@ -3629,6 +3629,15 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
    lettre) mais sans aucune regle CSS associee -- s'affichait donc en texte
    brut sans aucune mise en forme. Cartes carrees cliquables, la version
    active nettement mise en evidence. */
+/* « Faire relire ma lettre » (consigne 1044) : bloc dans la page, modules/lettre-relecture/. */
+.relecture-aide { color: var(--text-muted); font-size: 0.88rem; margin: 0.5rem 0 0; }
+.relecture-bloc { margin-top: 1rem; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1rem; }
+.relecture-bloc h3 { font-size: 1.05rem; font-weight: 700; }
+.relecture-etape { font-weight: 700; margin: 1.2rem 0 0.5rem; }
+.relecture-note { margin: 0.6rem 0; border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.92rem; }
+.relecture-note p { margin: 0.4rem 0 0; }
+/* Dans ce bloc, l'étape 3 porte déjà le titre, et la relecture ne propose que ChatGPT. */
+.relecture-bloc .fc-titre, .relecture-bloc .fc-pied [data-fc="changer"] { display: none; }
 .carte-version-lettre {
   border: 2px solid var(--border-strong); border-radius: 0.8rem; padding: 0.8rem 1rem;
   cursor: pointer; background: var(--bg-subtle); flex: 1 1 200px; min-width: 180px; max-width: 260px;

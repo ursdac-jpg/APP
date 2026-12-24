@@ -350,7 +350,7 @@ function _carnetRenduIntro() {
     '<div class="cv-section" style="margin-bottom:1rem;">' +
     '<h4>&#127919; À quoi ça sert</h4>' +
     '<p>Garder une trace de ce qui compte pour vous, sans avoir à savoir tout de suite ce que vous en ferez : une idée, un souvenir de travail, une phrase entendue, un numéro, une offre repérée, une chose à ne pas oublier.</p>' +
-    '<p class="mb-0">Vous écrivez maintenant. Vous verrez plus tard ce que vous voulez en faire, ou rien du tout. Une note peut rester là aussi longtemps que vous voulez.</p>' +
+    '<p class="mb-0">Vous écrivez maintenant. Vous verrez plus tard ce que vous voulez en faire, ou rien du tout. Pour la retrouver une autre fois, enregistrez votre session avec la disquette.</p>' +
     '</div>' +
 
     '<div class="cv-section" style="margin-bottom:1rem;">' +
@@ -437,7 +437,7 @@ function _carnetRenduEcran() {
     // TACHE (refonte 2026-09-09) : ligne calme, sans aucun compteur
     // (doctrine principe 6 : jamais montrer le Carnet comme un espace « a
     // vider »). Rappelle juste ce qu'est l'espace.
-    '<p class="carnet-ligne-calme">Vos notes sont gardées ici aussi longtemps que vous voulez. Rien à trier, rien à finir.</p>' +
+    '<p class="carnet-ligne-calme">Rien à trier, rien à finir. Vos notes restent tant que la page est ouverte : pour les retrouver une autre fois, enregistrez votre session avec la disquette.</p>' +
     _carnetRenduAstuceDictee() +
     _carnetRenduCapture('carnetTexteNouveau', 'btnCarnetGarder') +
     '<div id="carnetListeConteneur">' + _carnetRenduListe() + '</div>' +

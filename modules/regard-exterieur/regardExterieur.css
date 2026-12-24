@@ -283,7 +283,7 @@
    (.is-editing plus bas) : le titre + le texte ont besoin de place. */
 .regard-exterieur-selection-liste {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 0.5rem;
   max-height: 55vh;
   overflow-y: auto;
@@ -343,9 +343,7 @@
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--text-strong);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere; /* 23/12/2026 : coupé, le titre ne disait plus quel Repère on coche */
 }
 .regard-exterieur-selection-meta {
   font-size: 0.78rem;

@@ -201,7 +201,7 @@ function _lexiqueFichesParRegistre(registre) {
 // deja la fonction utilisee par la recherche existante d'ERIP -- pas
 // reinventee ici.
 function _lexiqueRechercher(texte) {
-  var cible = normaliserTexte(texte);
+  var cible = typeof requeteRechercheERIP === 'function' ? requeteRechercheERIP(texte) : normaliserTexte(texte);
   if (!cible) { return []; }
   // Consigne 100 : meme classement que la barre de l'accueil (rangFicheLexiqueERIP, data/baseConnaissancesERIP.js, charge avant ce module) :
   // le mot exact d'abord, puis le titre, les variantes, enfin la recherche par mots (« difference cdd interim »).

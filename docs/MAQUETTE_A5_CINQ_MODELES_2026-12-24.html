@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : cinq modèles de CV en A5, debout et couché</title>
+<!--
+  Maquette du 24/12/2026 (consigne 1050). Cinq modèles déjà gardés en A4, redessinés pour le Mini CV A5 (portrait 148 x 210 mm et paysage). PDF seulement.
+  Le contenu est celui que le Mini CV montre aujourd'hui : deux expériences, deux missions chacune. Camille Martin est un personnage fictif. Rien n'est codé dans l'application.
+-->
+<style>
+  :root { --bg:#eef1f6; --carte:#fff; --texte:#1c2433; --doux:#5b6678; --bord:#cfd6e4; --bouton:#0d6efd; --fond-bt:#eaf2ff; --note:#fff3cd; --accent:#0b6e8a; }
+  body.sombre { --bg:#12161f; --carte:#1b2130; --texte:#e8ecf4; --doux:#a3adc0; --bord:#344057; --bouton:#6ea8fe; --fond-bt:#1e2d4a; --note:#3a3118; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--texte); line-height:1.5; }
+  main { max-width:1180px; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.4rem; margin:.3rem 0; } h2 { font-size:1.15rem; margin:1.6rem 0 .4rem; border-bottom:2px solid var(--bord); padding-bottom:.3rem; }
+  p { margin:.3rem 0 .6rem; } .doux { color:var(--doux); }
+  button { font:inherit; cursor:pointer; color:inherit; }
+  .barre { position:sticky; top:0; z-index:5; background:var(--bg); padding:.5rem 0; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--bord); }
+  .btn { border:1px solid var(--bord); background:var(--carte); border-radius:8px; padding:.35rem .85rem; }
+  .btn:hover { border-color:var(--bouton); }
+  .btn.fort { background:var(--bouton); color:#fff; border-color:var(--bouton); font-weight:600; }
+  .puces { display:flex; gap:.4rem; align-items:center; }
+  .puce { width:30px; height:30px; border-radius:50%; border:3px solid var(--carte); box-shadow:0 0 0 1px var(--bord); }
+  .puce[aria-pressed="true"] { box-shadow:0 0 0 3px var(--texte); }
+  .note { background:var(--note); border-radius:8px; padding:.6rem .8rem; margin:.6rem 0; }
+  .fiche { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:1rem; margin-top:1.4rem; }
+  .fiche h3 { font-size:1.15rem; margin:0 0 .2rem; }
+  .deux { display:grid; grid-template-columns:minmax(0,559fr) minmax(0,794fr); gap:1rem; align-items:start; margin:.6rem 0; }
+  @media (max-width:640px) { .deux { grid-template-columns:1fr; } }
+  .leg { text-align:center; font-size:.85rem; color:var(--doux); margin-bottom:.2rem; }
+  .cadre { position:relative; width:100%; overflow:hidden; border:1px solid var(--bord); background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:zoom-in; }
+  .cadre .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .choix { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; margin:.5rem 0; }
+  .choix button { border:2px solid var(--bord); background:var(--carte); border-radius:10px; padding:.3rem .8rem; font-weight:600; }
+  .choix button[aria-pressed="true"] { border-color:var(--bouton); background:var(--fond-bt); color:var(--bouton); }
+  .fiche textarea { width:100%; min-height:2.6rem; border:1px solid var(--bord); border-radius:8px; background:var(--bg); color:var(--texte); padding:.4rem .6rem; font:inherit; }
+  #voile { position:fixed; inset:0; background:rgba(10,14,22,.86); z-index:20; overflow:auto; display:none; padding:3rem 1rem 1rem; }
+  #voile.ouvert { display:block; }
+  #voile .fermer { position:fixed; top:.6rem; right:.8rem; z-index:21; }
+  #voile .page { margin:0 auto; position:relative; background:#fff; box-shadow:0 4px 30px rgba(0,0,0,.5); overflow:hidden; }
+  #voile .page .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #retour { margin-top:.6rem; white-space:pre-wrap; font-family:Consolas,monospace; font-size:.85rem; background:var(--carte); border:1px dashed var(--bord); border-radius:8px; padding:.6rem; display:none; }
+
+  /* ====== LES FEUILLES : A5 debout 559 x 794, couché 794 x 559 ====== */
+  .feuille { width:559px; height:794px; overflow:hidden; position:relative; background:#fff; color:#1d1d1f; font-family:"Segoe UI",Arial,sans-serif; font-size:12.5px; line-height:1.4; isolation:isolate; }
+  .feuille.couche { width:794px; height:559px; }
+  .ti.couche, .me.couche, .bi.couche, .re.couche, .et.couche { font-size:13px; }
+  .feuille ul { margin:2px 0 0; padding-left:1.1em; } .feuille li { margin:0; }
+  .feuille h4 { margin:0; font-size:13.5px; line-height:1.25; }
+  .feuille p { margin:0; }
+  .photo { display:block; flex:none; width:58px; height:58px; border-radius:50%; background:#dfe3ec; overflow:hidden; }
+  .photo svg { display:block; width:100%; height:100%; fill:#9aa6ba; }
+  .fond { position:absolute; left:0; top:0; z-index:-1; }
+  .ligne-pts { display:flex; align-items:baseline; gap:5px; } .ligne-pts i { flex:1; border-bottom:1.5px dotted currentColor; opacity:.45; } .ligne-pts b:first-child { min-width:0; }
+
+  /* 1. Ticket de caisse */
+  .ti { background:#e9e6df; font-family:Consolas,"Courier New",monospace; }
+  .ti .rouleau { position:absolute; background:#fffdf8; box-shadow:0 6px 20px rgba(0,0,0,.18); }
+  .ti.debout .rouleau { left:62px; top:18px; width:435px; height:756px; padding:20px 30px; }
+  .ti.couche .rouleau { left:18px; top:18px; width:758px; height:523px; padding:18px 26px; display:grid; grid-template-columns:232px 1fr; column-gap:24px; }
+  .ti .talon { border-right:2px dashed #555; padding-right:22px; display:flex; flex-direction:column; }
+  .ti .centre { text-align:center; } .ti .nom { font-size:27px; font-weight:700; text-transform:uppercase; line-height:1.1; } .ti .met { font-weight:700; text-transform:uppercase; margin-top:3px; }
+  .ti .sep { border-top:2px dashed #555; margin:9px 0; } .ti .t { font-weight:700; text-transform:uppercase; color:var(--accent); margin:0 0 4px; }
+  .ti .x { margin-bottom:7px; } .ti .x .m { padding-left:14px; }
+  .ti .code { height:38px; margin:10px 24px 4px; background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px); }
+
+  /* 2. Carte de menu */
+  .me { background:#fbf7ec; font-family:Georgia,"Times New Roman",serif; text-align:center; }
+  .me .bord { position:absolute; left:16px; top:16px; right:16px; bottom:16px; border:1.5px solid var(--accent); outline:1.5px solid var(--accent); outline-offset:4px; }
+  .me .in { position:absolute; left:34px; top:30px; right:34px; bottom:30px; }
+  .me.couche .in { display:grid; grid-template-columns:1fr 1fr; column-gap:52px; left:36px; right:36px; }
+  .me .pli { position:absolute; left:397px; top:20px; bottom:20px; width:0; border-left:1px solid #d8cfb8; box-shadow:0 0 14px 6px rgba(120,100,60,.10); }
+  .me .photo { margin:0 auto 6px; }
+  .me .nom { font-size:27px; font-weight:700; text-transform:uppercase; line-height:1.12; } .me .met { font-style:italic; font-size:15px; color:var(--accent); margin-top:2px; }
+  .me .t { display:flex; align-items:center; gap:9px; text-transform:uppercase; font-weight:700; letter-spacing:.09em; font-size:12.5px; color:var(--accent); margin:13px 0 6px; }
+  .me .t::before, .me .t::after { content:""; flex:1; border-bottom:1px solid var(--accent); }
+  .me .x { text-align:left; margin-bottom:8px; } .me .x em { display:block; }
+  .me .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  /* 3. Billet de voyage */
+  .bi .billet { border:2px solid var(--accent); border-radius:18px; overflow:hidden; }
+  .bi .bandeau { display:flex; justify-content:space-between; gap:8px; background:var(--accent); color:#fff; padding:6px 18px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .bi .qui { display:flex; align-items:center; gap:12px; } .bi .nom { font-size:27px; font-weight:800; line-height:1.05; }
+  .bi .lbl { font-size:9.5px; font-weight:700; text-transform:uppercase; color:#5b6678; margin-top:5px; } .bi .met { font-size:19px; font-weight:700; color:var(--accent); line-height:1.15; }
+  .bi .code { height:34px; background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 5px,#111 5px 6px,transparent 6px 10px); }
+  .bi .t { font-size:13px; font-weight:800; text-transform:uppercase; color:var(--accent); margin:0 0 7px; }
+  .bi .etape { position:relative; padding:0 0 9px 118px; } .bi .etape .an { position:absolute; left:0; top:0; width:88px; text-align:right; font-weight:800; }
+  .bi .etape::before { content:""; position:absolute; left:100px; top:6px; bottom:-4px; border-left:3px dashed var(--accent); } .bi .etape:last-child::before { bottom:12px; }
+  .bi .etape::after { content:""; position:absolute; left:94px; top:2px; width:15px; height:15px; border-radius:50%; background:#fff; border:4px solid var(--accent); }
+  .bi .cases { display:grid; gap:9px; } .bi .case { border:2px solid var(--accent); border-radius:12px; padding:7px 10px; }
+  .bi.couche .principal { position:absolute; left:18px; top:18px; width:574px; height:523px; }
+  .bi.couche .principal .billet { position:relative; height:523px; }
+  .bi.couche .talon { position:absolute; left:604px; top:18px; width:172px; height:523px; border:2px solid var(--accent); border-radius:18px; padding:16px 14px; display:flex; flex-direction:column; gap:8px; background:color-mix(in srgb,var(--accent) 9%,#fff); }
+  .bi.couche .perfo { position:absolute; left:597px; top:26px; bottom:26px; border-left:3px dashed var(--accent); }
+
+  /* 4. Années 70 */
+  .re { background:#fbf1df; color:#3a2418; }
+  .re .nom { font:900 36px/1 "Cooper Black","Segoe UI Black",Georgia,serif; text-shadow:3px 3px 0 #e8a92b; } .re .met { display:inline-block; margin-top:7px; background:#3a2418; color:#fbf1df; border-radius:999px; padding:2px 14px; font-weight:700; font-size:13.5px; }
+  .re .pastilles span { display:inline-block; border:2px solid #3a2418; border-radius:999px; padding:1px 9px; margin:0 5px 4px 0; font-weight:700; font-size:10.5px; background:#fff8ea; }
+  .re .t { font:900 14px "Cooper Black","Segoe UI Black",serif; color:#a5451f; margin:0 0 7px; text-transform:uppercase; }
+  .re .carte { position:relative; background:#fff8ea; border:3px solid #3a2418; border-radius:20px; padding:8px 14px 9px 56px; box-shadow:5px 5px 0 var(--accent); margin-bottom:12px; }
+  .re .carte.b { box-shadow:5px 5px 0 color-mix(in srgb,var(--accent) 45%,#e07a2f); }
+  .re .num { position:absolute; left:11px; top:9px; font:900 25px "Cooper Black","Segoe UI Black",serif; color:var(--accent); }
+  .re .an { font-weight:800; color:#a5451f; }
+  .re .ronds { display:flex; flex-wrap:wrap; justify-content:center; gap:0 2px; }
+  .re .ronds span { display:flex; align-items:center; justify-content:center; width:74px; height:74px; margin:-3px 0; border-radius:50%; padding:3px; text-align:center; color:#fff; font-weight:800; font-size:9.5px; line-height:1.15; background:var(--accent); }
+  .re .ronds span:nth-child(2) { background:color-mix(in srgb,var(--accent) 45%,#e07a2f); } .re .ronds span:nth-child(3) { background:#e8a92b; color:#3a2418; } .re .ronds span:nth-child(4) { background:color-mix(in srgb,var(--accent) 30%,#c2452d); } .re .ronds span:nth-child(5) { background:color-mix(in srgb,var(--accent) 55%,#2f8f6b); }
+  .re .disque { position:relative; padding-left:42px; min-height:34px; margin-bottom:9px; } .re .disque::before { content:""; position:absolute; left:0; top:1px; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle,#fbf1df 0 2px,#c2702f 3px 7px,#241a15 8px 10px,#5a4a42 11px,#241a15 12px 16px); }
+
+  /* 5. Nuit étoilée */
+  .et { background:linear-gradient(135deg,#080c22,color-mix(in srgb,var(--accent) 48%,#0b1030)); color:#eef1ff; }
+  .et .nom { font-size:34px; font-weight:800; line-height:.98; text-shadow:0 0 18px color-mix(in srgb,var(--accent) 60%,#8fb4ff); } .et .met { font-size:15px; font-weight:700; color:#ffd66b; margin-top:5px; }
+  .et .coord { color:#c8d2ff; font-weight:600; font-size:11.5px; }
+  .et .t { font-size:14px; font-weight:800; color:#ffd66b; margin:0 0 8px; text-transform:uppercase; }
+  .et .x { position:relative; padding:0 0 18px 38px; } .et .x::before { content:""; position:absolute; left:0; top:0; width:25px; height:25px; background:#ffd66b; clip-path:polygon(50% 0,60% 35%,85% 15%,65% 40%,100% 50%,65% 60%,85% 85%,60% 65%,50% 100%,40% 65%,15% 85%,35% 60%,0 50%,35% 40%,15% 15%,40% 35%); }
+  .et .x::after { content:""; position:absolute; left:12px; top:29px; bottom:3px; border-left:2px dotted #ffd66b; }
+  .et .an { color:#ffd66b; font-weight:800; } .et .qui { color:#b9c3ee; font-weight:600; }
+  .et .astre { font-weight:700; margin-bottom:10px; } .et .astre::before { content:"✦ "; color:#ffd66b; } .et .astre:nth-of-type(even) { padding-left:28px; }
+  .et .lune { position:relative; padding-left:30px; margin-bottom:12px; } .et .lune::before { content:""; position:absolute; left:0; top:1px; width:19px; height:19px; border-radius:50%; background:#e9e4d0; box-shadow:inset -5px -4px 0 #c9c2a8; }
+  .et .boite { border:1.5px solid rgba(255,255,255,.4); border-radius:12px; padding:7px 11px; background:rgba(8,12,34,.6); }
+  /* Le texte remplit la page : un peu plus grand là où il restait du vide. */
+  .me.debout { font-size:14px; } .me.debout h4 { font-size:15px; } .me.debout .nom { font-size:31px; } .me.debout .met { font-size:17px; } .me.debout .t { margin:22px 0 10px; font-size:13.5px; } .me.debout .x { margin-bottom:13px; }
+  .me.couche { font-size:14px; } .me.couche h4 { font-size:14.5px; } .me.couche .in { align-items:center; } .me.couche .t { margin:18px 0 8px; }
+  .ti.couche { font-size:14px; } .ti.couche .sep { margin:11px 0; }
+  .et.debout { font-size:13.5px; } .et.debout h4 { font-size:14.5px; } .et.debout .x { padding-bottom:24px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="barre">
+    <strong>Maquette : cinq modèles en A5</strong>
+    <span class="puces" role="group" aria-label="Couleur du CV" id="puces"></span>
+    <button class="btn" id="btSombre" type="button">Mode sombre de la page</button>
+  </div>
+  <h1>Cinq modèles que vous aimez, en petit format</h1>
+  <p>Chaque modèle est montré <b>debout</b> et <b>couché</b>. Cliquez sur une page pour la voir en grand, changez la couleur en haut.</p>
+  <div class="note">Le contenu est celui que le Mini CV montre aujourd’hui : <b>deux expériences, deux missions chacune</b>. Camille Martin est un personnage fictif. Ces modèles seront en <b>PDF seulement</b>, comme en A4.</div>
+  <div id="liste"></div>
+  <h2>Vos réponses (je les récupère en collant le texte)</h2>
+  <p>Pour chaque modèle : « Je garde », « J’écarte » ou « À revoir », avec si vous voulez un mot. Puis le bouton ci-dessous copie votre choix.</p>
+  <button class="btn fort" id="btCopier" type="button">Copier mon choix</button>
+  <div id="retour" role="status"></div>
+</main>
+
+<div id="voile" role="dialog" aria-label="La page en grand"><button class="btn fort fermer" id="btFermer" type="button">Fermer</button><div class="page" id="page"></div></div>
+
+<script>
+(function () {
+  var D = {
+    nom: 'Camille MARTIN', m: 'Agent polyvalent', tel: '06.00.00.00.00', mail: 'camille@exemple.fr', ville: 'Limoges (87000)',
+    exp: [
+      { d: '2022 - 2024', t: 'Agent polyvalent', o: 'Entreprise exemple, Limoges', l: ['Accueillir le public.', 'Tenir la caisse.'] },
+      { d: '2019 - 2021', t: 'Employée de restauration', o: 'Restaurant exemple, Limoges', l: ['Servir en salle.', 'Préparer les commandes.'] }
+    ],
+    form: [ { an: '2021', t: 'CAP Employé polyvalent', o: 'Accueil.' }, { an: '2016', t: 'Brevet des collèges', o: '' } ],
+    comp: ['Sens du contact', 'Ponctualité'], atouts: ['Autonomie', 'Organisation', 'Rigueur'], lang: 'Anglais : niveau B1'
+  };
+  var photo = '<span class="photo" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="23" r="11"/><path d="M8 60c0-16 10-23 22-23s22 7 22 23z"/></svg></span>';
+  function lis(e) { return '<ul>' + e.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function liste(a) { return a.map(function (x) { return '<div>' + x + '</div>'; }).join(''); }
+  var contact = [D.tel, D.mail, D.ville];
+  function feuille(classe, sens, contenu) { return '<div class="feuille ' + classe + ' ' + sens + '">' + contenu + '</div>'; }
+  function pose(x, y, w, contenu, style) { return '<div style="position:absolute;left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;' + (style || '') + '">' + contenu + '</div>'; }
+
+  /* ---------- 1. Ticket ---------- */
+  function tiExp() { return D.exp.map(function (e) { return '<div class="x"><div class="ligne-pts"><b>' + e.t + '</b><i></i><span>' + e.d + '</span></div><div>' + e.o + '</div><div class="m">' + liste(e.l) + '</div></div>'; }).join(''); }
+  function tiForm() { return D.form.map(function (f) { return '<div class="ligne-pts"><b>' + f.t + '</b><i></i><span>' + f.an + '</span></div>' + (f.o ? '<div style="padding-left:14px">' + f.o + '</div>' : ''); }).join(''); }
+  function tiTete() { return '<div class="centre"><div style="display:flex;justify-content:center;margin-bottom:5px">' + photo + '</div><div class="nom">Camille<br>MARTIN</div><div class="met">' + D.m + '</div>' + liste(contact) + '</div>'; }
+  function tiAtouts() { return '<p class="t">Compétences</p>' + liste(D.comp) + '<div class="sep"></div><p class="t">Qualités</p>' + liste(D.atouts) + '<div class="sep"></div><p class="t">Langues</p>' + D.lang; }
+  var tiFin = '<div class="code"></div><div class="centre" style="font-weight:700">MERCI DE VOTRE LECTURE</div>';
+  function ticket(sens) {
+    if (sens === 'debout') {
+      return feuille('ti', sens, '<div class="rouleau">' + tiTete() + '<div class="sep"></div><p class="t">Expériences</p>' + tiExp() + '<div class="sep"></div><p class="t">Formations</p>' + tiForm() +
+        '<div class="sep"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><p class="t">Compétences</p>' + liste(D.comp) + '<p class="t" style="margin-top:7px">Langues</p>' + D.lang + '</div><div><p class="t">Qualités</p>' + liste(D.atouts) + '</div></div>' + tiFin + '</div>');
+    }
+    return feuille('ti', sens, '<div class="rouleau"><div class="talon">' + tiTete() + '<div class="sep"></div>' + tiAtouts() + '</div><div><p class="t" style="margin-top:6px">Expériences</p>' + tiExp() + '<div class="sep"></div><p class="t">Formations</p>' + tiForm() + '<div style="margin-top:34px">' + tiFin + '</div></div></div>');
+  }
+
+  /* ---------- 2. Menu ---------- */
+  function meExp() { return D.exp.map(function (e) { return '<div class="x"><div class="ligne-pts"><h4>' + e.t + '</h4><i></i><span>' + e.d + '</span></div><em>' + e.o + '</em>' + e.l.join(' ') + '</div>'; }).join(''); }
+  function meForm() { return D.form.map(function (f) { return '<div class="x" style="margin-bottom:4px"><div class="ligne-pts"><b>' + f.t + '</b><i></i><span>' + f.an + '</span></div>' + (f.o ? '<em>' + f.o + '</em>' : '') + '</div>'; }).join(''); }
+  function meTete() { return photo + '<div class="nom">' + D.nom + '</div><div class="met">' + D.m + '</div><p style="margin-top:6px">' + contact.join(' · ') + '</p>'; }
+  function meBas() { return '<div class="cols"><div><p class="t">Compétences</p>' + liste(D.comp) + '</div><div><p class="t">Qualités</p>' + liste(D.atouts) + '</div></div><p class="t">Langues</p>' + D.lang; }
+  function menu(sens) {
+    if (sens === 'debout') { return feuille('me', sens, '<div class="bord"></div><div class="in">' + meTete() + '<p class="t">Expériences professionnelles</p>' + meExp() + '<p class="t">Formations</p>' + meForm() + meBas() + '</div>'); }
+    return feuille('me', sens, '<div class="bord"></div><div class="pli"></div><div class="in"><div style="padding-top:8px">' + meTete() + meBas() + '</div><div><p class="t" style="margin-top:14px">Expériences professionnelles</p>' + meExp() + '<p class="t">Formations</p>' + meForm() + '</div></div>');
+  }
+
+  /* ---------- 3. Billet ---------- */
+  function biEtapes() { return D.exp.map(function (e) { return '<div class="etape"><span class="an">' + e.d + '</span><h4>' + e.t + '</h4><div style="color:#5b6678;font-weight:600">' + e.o + '</div>' + lis(e) + '</div>'; }).join(''); }
+  function biCaseForm() { return '<div class="case"><p class="t">Formations</p>' + D.form.map(function (f) { return '<div><b>' + f.t + '</b> · ' + f.an + (f.o ? ' · ' + f.o : '') + '</div>'; }).join('') + '</div>'; }
+  function biCase(t, c) { return '<div class="case"><p class="t">' + t + '</p>' + c + '</div>'; }
+  function billet(sens) {
+    var qui = '<div class="qui">' + photo + '<div class="nom">' + D.nom + '</div></div><div class="lbl">Destination</div><div class="met">' + D.m + '</div>';
+    if (sens === 'debout') {
+      return feuille('bi', sens, pose(20, 20, 519, '<div class="billet"><div class="bandeau"><span>Curriculum vitae</span><span>Embarquement immédiat</span></div><div style="padding:11px 18px 12px">' + qui + '</div>' +
+        '<div style="border-top:3px dashed var(--accent);padding:9px 18px;display:grid;grid-template-columns:1fr 190px;gap:14px;background:color-mix(in srgb,var(--accent) 9%,#fff)"><div style="font-weight:700">' + liste(contact) + '</div><div class="code" style="align-self:center"></div></div></div>') +
+        pose(24, 262, 511, '<p class="t">Mes escales</p>' + biEtapes()) +
+        pose(20, 508, 519, '<div class="cases" style="grid-template-columns:1fr">' + biCaseForm() + '</div><div class="cases" style="grid-template-columns:1fr 1fr;margin-top:9px">' + biCase('Compétences', liste(D.comp)) + biCase('Qualités', liste(D.atouts)) + '</div><div class="cases" style="margin-top:9px">' + biCase('Langues', D.lang) + '</div>'));
+    }
+    return feuille('bi', sens, '<div class="principal"><div class="billet"><div class="bandeau"><span>Curriculum vitae</span><span>Embarquement immédiat</span></div><div style="padding:10px 20px">' + qui + '</div>' +
+      '<div style="border-top:2px solid var(--accent);padding:11px 20px 0"><p class="t">Mes escales</p>' + biEtapes() + '</div>' +
+      pose(20, 394, 532, '<div class="cases" style="grid-template-columns:1.35fr 1fr 1fr">' + biCaseForm() + biCase('Compétences', liste(D.comp)) + biCase('Qualités', liste(D.atouts)) + '</div>') + '</div></div>' +
+      '<div class="perfo"></div><div class="talon">' + photo + '<div class="lbl">Passager</div><h4>' + D.nom + '</h4><div class="lbl">Me contacter</div><div style="font-weight:700;word-break:break-word">' + liste(contact) + '</div><div class="lbl">Langues</div><div style="font-weight:700">' + D.lang + '</div><div class="code" style="margin-top:auto"></div></div>');
+  }
+
+  /* ---------- 4. Années 70 ---------- */
+  function mix(p, c) { return 'color-mix(in srgb,var(--accent) ' + p + '%,' + c + ')'; }
+  function rond(x, y, r, f, e) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:' + f + ';' + (e || '') + '"/>'; }
+  function svg(w, h, x) { return '<svg class="fond" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + x + '</svg>'; }
+  function reFond(w, h) {
+    var s = '';
+    [[210, 'var(--accent)'], [180, mix(45, '#e07a2f')], [150, '#e8a92b'], [120, mix(30, '#c2452d')], [90, '#fbf1df'], [74, mix(70, '#e8a92b')]].forEach(function (a) { s += rond(w, 0, a[0], a[1]); });
+    [[h - 26, mix(30, '#c2452d')], [h - 19, '#e8a92b'], [h - 12, mix(45, '#e07a2f')], [h - 5, 'var(--accent)']].forEach(function (v) { var y = v[0], q = w / 6; s += '<path d="M0 ' + y + ' C' + q + ' ' + (y - 8) + ' ' + (2 * q) + ' ' + (y + 8) + ' ' + (3 * q) + ' ' + y + ' C' + (4 * q) + ' ' + (y - 8) + ' ' + (5 * q) + ' ' + (y + 8) + ' ' + w + ' ' + y + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" style="fill:' + v[1] + '"/>'; });
+    return svg(w, h, s);
+  }
+  function reCarte(e, i) { return '<div class="carte ' + (i ? 'b' : '') + '"><span class="num">0' + (i + 1) + '</span><div class="an">' + e.d + '</div><h4>' + e.t + '</h4><div style="color:#7a5a48;font-weight:600">' + e.o + '</div>' + lis(e) + '</div>'; }
+  function reTete() { return '<div style="display:flex;gap:12px;align-items:center">' + photo + '<div><div class="nom">Camille<br>MARTIN</div></div></div><div class="met">' + D.m + '</div>'; }
+  var reRonds = '<p class="t" style="text-align:center">Mes atouts</p><div class="ronds">' + D.comp.concat(D.atouts).map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>';
+  function reForm() { return '<p class="t">Formations</p>' + D.form.map(function (f) { return '<div class="disque"><span class="an">' + f.an + '</span><br><b>' + f.t + '</b>' + (f.o ? '<br>' + f.o : '') + '</div>'; }).join(''); }
+  function retro(sens) {
+    var pastilles = '<div class="pastilles">' + contact.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '<span>' + D.lang + '</span></div>';
+    if (sens === 'debout') {
+      return feuille('re', sens, reFond(559, 794) + pose(28, 26, 360, reTete()) + pose(28, 178, 480, pastilles) +
+        pose(28, 232, 498, '<p class="t">Mon expérience</p>' + D.exp.map(reCarte).join('')) +
+        pose(28, 540, 246, reRonds) + pose(300, 540, 232, reForm()));
+    }
+    return feuille('re', sens, reFond(794, 559) + pose(30, 22, 400, reTete()) + pose(30, 170, 560, pastilles) +
+      pose(30, 204, 360, reCarte(D.exp[0], 0)) + pose(406, 204, 356, reCarte(D.exp[1], 1)) +
+      pose(30, 372, 420, '<p class="t">Mes atouts</p><div class="ronds" style="justify-content:flex-start">' + D.comp.concat(D.atouts).map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>') + pose(470, 372, 290, reForm()));
+  }
+
+  /* ---------- 5. Nuit étoilée ---------- */
+  function etFond(w, h, px, py) {
+    var g = 41, al = function () { g = (g * 16807) % 2147483647; return g / 2147483647; }, s = '';
+    for (var i = 0; i < 190; i++) { s += rond((al() * w).toFixed(1), (al() * h).toFixed(1), (al() * 1.1 + .35).toFixed(1), '#fff', 'opacity:' + (al() * .45 + .2).toFixed(2)); }
+    s += '<ellipse cx="' + px + '" cy="' + py + '" rx="94" ry="22" transform="rotate(-18 ' + px + ' ' + py + ')" style="fill:none;stroke:' + mix(40, '#ffffff') + ';stroke-width:6;opacity:.5"/>';
+    s += rond(px, py, 52, '#7a2d5e') + rond(px - 6, py - 6, 43, '#b4534f') + rond(px - 13, py - 13, 31, '#e8894a') + rond(px - 19, py - 19, 16, '#ffd9a0');
+    s += '<path d="M' + (px - 91) + ' ' + (py + 29) + ' C' + (px - 43) + ' ' + (py + 33) + ' ' + (px + 58) + ' ' + (py + 1) + ' ' + (px + 91) + ' ' + (py - 29) + '" style="fill:none;stroke:' + mix(40, '#ffffff') + ';stroke-width:6;stroke-linecap:round;opacity:.9"/>';
+    return svg(w, h, s);
+  }
+  function etExp() { return D.exp.map(function (e) { return '<div class="x"><div class="an">' + e.d + '</div><h4>' + e.t + '</h4><div class="qui">' + e.o + '</div>' + lis(e) + '</div>'; }).join(''); }
+  function etForm() { return D.form.map(function (f) { return '<div class="lune"><b>' + f.t + '</b> · ' + f.an + (f.o ? '<br><span class="qui">' + f.o + '</span>' : '') + '</div>'; }).join(''); }
+  function etAstres() { return '<p class="t">Compétences</p>' + D.comp.map(function (c) { return '<div class="astre">' + c + '</div>'; }).join('') + '<p class="t" style="margin-top:12px">Qualités</p>' + D.atouts.map(function (c) { return '<div class="astre">' + c + '</div>'; }).join(''); }
+  function etTete() { return '<div style="display:flex;gap:12px;align-items:center">' + photo + '<div><div class="nom">Camille<br>MARTIN</div><div class="met">' + D.m + '</div></div></div><p class="coord" style="margin-top:9px">' + contact.join('  ·  ') + '</p>'; }
+  function etoiles(sens) {
+    if (sens === 'debout') {
+      return feuille('et', sens, etFond(559, 794, 470, 82) + pose(28, 30, 380, etTete()) +
+        pose(28, 200, 300, '<p class="t">Mon expérience</p>' + etExp()) + pose(348, 200, 184, etAstres() + '<div class="boite" style="margin-top:14px"><p class="t" style="margin-bottom:3px">Langues</p>' + D.lang + '</div>') +
+        pose(28, 566, 440, '<p class="t">Mes formations</p>' + etForm()));
+    }
+    return feuille('et', sens, etFond(794, 559, 704, 80) + pose(28, 24, 560, etTete()) +
+      pose(28, 196, 250, '<p class="t">Mon expérience</p><div class="x"><div class="an">' + D.exp[0].d + '</div><h4>' + D.exp[0].t + '</h4><div class="qui">' + D.exp[0].o + '</div>' + lis(D.exp[0]) + '</div><div class="x"><div class="an">' + D.exp[1].d + '</div><h4>' + D.exp[1].t + '</h4><div class="qui">' + D.exp[1].o + '</div>' + lis(D.exp[1]) + '</div>') +
+      pose(304, 196, 250, '<p class="t">Mes formations</p>' + etForm() + '<div class="boite" style="margin-top:16px"><p class="t" style="margin-bottom:3px">Langues</p>' + D.lang + '</div>') + pose(580, 196, 186, etAstres()));
+  }
+
+  var MODELES = [
+    { id: 'ticket', nom: 'Ticket de caisse', f: ticket, savoir: 'Très lisible et économe en encre. Couché, la partie gauche fait comme un talon.' },
+    { id: 'menu', nom: 'Carte de menu', f: menu, savoir: 'Le format A5 est celui d’un vrai menu. Couché, il ressemble à un menu ouvert, avec son pli.' },
+    { id: 'billet', nom: 'Billet de voyage', f: billet, savoir: 'Couché, c’est une vraie carte d’embarquement, avec son talon. Le trait en pointillés est seulement imprimé.' },
+    { id: 'retro', nom: 'Années 70', f: retro, savoir: 'Coloré et joyeux : plutôt pour la restauration, l’accueil, l’animation.' },
+    { id: 'etoiles', nom: 'Nuit étoilée', f: etoiles, savoir: 'Page très foncée : si vous en imprimez beaucoup pour les distribuer, cela coûte de l’encre.' }
+  ];
+
+  var COULEURS = [['#0b6e8a', 'Bleu canard'], ['#2f7d4f', 'Vert'], ['#7a3b69', 'Prune'], ['#c2571a', 'Orange brûlé'], ['#1f3a6e', 'Bleu nuit'], ['#b3261e', 'Rouge']];
+  var racine = document.documentElement, puces = document.getElementById('puces');
+  COULEURS.forEach(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'puce'; b.style.background = c[0]; b.title = c[1]; b.setAttribute('aria-label', c[1]); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { racine.style.setProperty('--accent', c[0]); Array.prototype.forEach.call(puces.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+    puces.appendChild(b);
+  });
+
+  var etat = {}, liste_ = document.getElementById('liste');
+  MODELES.forEach(function (m) {
+    etat[m.id] = { choix: '', mot: '' };
+    var f = document.createElement('section'); f.className = 'fiche';
+    f.innerHTML = '<h3>' + m.nom + '</h3><p class="doux">' + m.savoir + '</p><div class="deux"><div><div class="leg">Debout</div><div class="cadre" data-sens="debout" title="Voir en grand">' + m.f('debout') + '</div></div><div><div class="leg">Couché</div><div class="cadre" data-sens="couche" title="Voir en grand">' + m.f('couche') + '</div></div></div>' +
+      '<div class="choix" role="group" aria-label="Mon choix pour ' + m.nom + '"><button type="button" data-c="Je garde" aria-pressed="false">Je garde</button><button type="button" data-c="J’écarte" aria-pressed="false">J’écarte</button><button type="button" data-c="À revoir" aria-pressed="false">À revoir</button></div>' +
+      '<textarea placeholder="Un mot si vous voulez (debout ou couché, ce que vous changeriez)" aria-label="Un mot sur ' + m.nom + '"></textarea>';
+    liste_.appendChild(f);
+    f.querySelectorAll('.choix button').forEach(function (b) { b.addEventListener('click', function () { etat[m.id].choix = b.getAttribute('data-c'); f.querySelectorAll('.choix button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
+    f.querySelector('textarea').addEventListener('input', function (e) { etat[m.id].mot = e.target.value; });
+    f.querySelectorAll('.cadre').forEach(function (c) { c.addEventListener('click', function () { ouvrir(m, c.getAttribute('data-sens')); }); });
+  });
+
+  function large(sens) { return sens === 'couche' ? 794 : 559; }
+  function haut(sens) { return sens === 'couche' ? 559 : 794; }
+  function ajuster() {
+    document.querySelectorAll('.cadre').forEach(function (c) {
+      var sens = c.getAttribute('data-sens'), s = c.clientWidth / large(sens), fe = c.querySelector('.feuille'); fe.style.transform = 'scale(' + s + ')'; c.style.height = (haut(sens) * s) + 'px';
+    });
+  }
+  var voile = document.getElementById('voile'), page = document.getElementById('page'), courant = null;
+  function ajusterGrand() {
+    if (!courant) { return; }
+    var s = Math.min(1.45, (voile.clientWidth - 32) / large(courant.sens)); page.style.width = (large(courant.sens) * s) + 'px'; page.style.height = (haut(courant.sens) * s) + 'px';
+    var fe = page.querySelector('.feuille'); if (fe) { fe.style.transform = 'scale(' + s + ')'; }
+  }
+  function ouvrir(m, sens) { courant = { m: m, sens: sens }; page.innerHTML = m.f(sens); voile.classList.add('ouvert'); voile.scrollTop = 0; ajusterGrand(); document.getElementById('btFermer').focus(); }
+  function fermer() { courant = null; voile.classList.remove('ouvert'); page.innerHTML = ''; }
+  window.addEventListener('resize', function () { ajuster(); ajusterGrand(); });
+  document.getElementById('btFermer').addEventListener('click', fermer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); } });
+  document.getElementById('btSombre').addEventListener('click', function () { document.body.classList.toggle('sombre'); });
+  document.getElementById('btCopier').addEventListener('click', function () {
+    var t = 'Mon choix sur les cinq modèles A5 :\n' + MODELES.map(function (m) { var e = etat[m.id]; return '- ' + m.nom + ' : ' + (e.choix || 'pas de choix') + (e.mot ? ' (' + e.mot + ')' : ''); }).join('\n');
+    var r = document.getElementById('retour'); r.style.display = 'block'; r.textContent = t;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { r.textContent = t + '\n\n(Copié : collez-le dans la conversation.)'; }, function () {}); }
+  });
+  ajuster();
+  if (document.fonts) { document.fonts.ready.then(ajuster); }
+})();
+</script>
+</body>
+</html>

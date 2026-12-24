@@ -16,11 +16,15 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
-## [À FAIRE] `[effort : moyen]` Films : parler des petites flèches au prochain tournage (consigne 1017, 20/12/2026)
+## [CLOS - 2026-12-24, validé par Denis] `[effort : moyen]` Mini CV A5 : cinq modèles de plus, debout et couché (consigne 1050)
 
-Les boutons du haut se rangent maintenant derrière les flèches. Les films existants les montrent toujours sortis et n'en parlent pas : rien n'y est faux au point de les refaire tout de suite. Au prochain tournage : ajouter une phrase au passage « Les boutons du haut » du film d'introduction (`scenarios/module-introduction.js`, i5) et à celui de l'aide. Les lanceurs de films gardent les boutons sortis pendant le tournage.
+Ticket de caisse, Carte de menu, Billet de voyage, Années 70, Nuit étoilée, en PDF seulement (`modules/cv-pdf-html/cvPdfModelesA5Idees.js`). Commit `595ed96c`. « Ils me vont » le 24/12/2026. Pas encore imprimés sur papier ; mise en ligne sur demande de Denis.
 
-**Fait le 21/12/2026** : film de présentation retourné (passages i5 et i15, geste sur la flèche de gauche), à regarder par Denis. La phrase à ajouter au film de l’aide reste en réserve.
+## [CLOS le 21/12/2026, validé par Denis] `[effort : moyen]` Films : parler des petites flèches (consigne 1017, 20/12/2026)
+
+Les boutons du haut se rangent maintenant derrière les flèches. Les films existants les montrent toujours sortis et n'en parlent pas. Vérifié le 21/12 : le film de présentation (`videos/modules/introduction.mp4`, passage i5) dit « sur toutes les pages », ce qui n'est plus exact ; les films de l'aide, des réglages et de la disquette s'ouvrent depuis le bouton lui-même et peuvent attendre. Au prochain tournage : ajouter une phrase au passage « Les boutons du haut » du film d'introduction (`scenarios/module-introduction.js`, i5) et à celui de l'aide. Les lanceurs de films gardent les boutons sortis pendant le tournage.
+
+**Fait le 21/12/2026** : film de présentation retourné (passages i5 et i15, geste sur la flèche de gauche), mis en ligne et tâche fermée par Denis. La phrase à ajouter au film de l’aide reste en réserve, à glisser seulement si ce film est retourné un jour pour une autre raison.
 
 ## [EN COURS - lancé le 2026-12-16, suivi dans `docs/SUIVI_VERIFICATION_PROMPTS.md`] `[effort : haut]` Vérification approfondie de tous les prompts de l'application (consignes 967 et 968)
 
@@ -851,6 +855,7 @@ Idée soulevée par Denis le 2026-08-27, née de la discussion sur l'élargissem
   - **Forme de la disquette confirmée telle quelle** : Denis a hésité en la trouvant "pleine", puis a choisi de la garder ainsi volontairement - sa forme différente des 4 autres icônes (elle seule est une pilule avec un mot) l'aide déjà à se différencier, pas besoin d'y retoucher.
 - [CLOS - 2026-08-28 (`8008179`), testé en navigateur] Titre du panneau disquette : `#panneauSessionTransfert` (`index.html`) affiche désormais "💾 Sauvegarder ma session" + le texte validé ("Cette application ne garde rien automatiquement : exportez un fichier pour ne pas perdre votre travail. Vous pourrez aussi vous en servir pour reprendre votre session sur un autre appareil, si besoin."). L'`aria-label`/`title` du bouton reste "Sauvegarder ma session / changer d'appareil" (les deux fonctions, toujours exact).
 
+- [CLOS - 2026-12-24, testé en navigateur] « Confidentialité de vos données » : la phrase « Rien d'autre n'est jamais envoyé automatiquement » est retirée (l'application compte les usages, dont les mots de la recherche) ; ajout validé par Denis : « L'application compte, sans savoir qui vous êtes, ce qui est utilisé (pages, boutons, mots tapés dans la recherche, erreurs), pour s'améliorer. N'écrivez pas de nom dans la recherche. » Le texte du 28/08 ci-dessous vaut pour le reste.
 - [CLOS - 2026-08-28 (`8008179`), testé en navigateur] Texte de "Confidentialité de vos données" : `ouvrirModaleConfidentialite()` (`js/app.js`) remplacé en entier par la version validée mot pour mot. **Raisonnement conservé ci-dessous** (à ne pas perdre si retouché un jour). Texte appliqué :
   > Les informations que vous renseignez sont utilisées uniquement pour personnaliser votre accompagnement. Elles permettent de construire vos documents de candidature et d'utiliser les différents outils de l'application.
   >

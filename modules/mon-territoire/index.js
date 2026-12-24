@@ -702,7 +702,7 @@ function _mtRenduListe() {
         return '<button type="button" class="btn btn-sm ' + (_mtEtat.nature === f[0] ? 'btn-primary' : 'btn-outline-primary') + '" data-mt-nature="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
     : '';
   var suite = p.restants > 0
-    ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-suivants>Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivants (' + p.restants + ' restants)</button></div>'
+    ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-suivants>' + (p.restants === 1 ? 'Afficher le dernier' : 'Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivants (' + p.restants + ' restants)') + '</button></div>'
     : '';
   return _mtTitre(a.icone, _mtLibelleSecteur(cle) + (c ? ', autour de ' + c.nom : ', ' + _mtDepInfo().en)) + filtres +
     (noms.length ? _mtBandeauCommunes('secteur', noms, choix) : '') +
@@ -745,7 +745,7 @@ function _mtRenduProspection() {
   var liste = mtTrierAlphabetique(visibles.filter(function (e) { return !cle || e.secteur === cle; }));
   var p = mtPaginer(liste, _mtEtat.nbAffiches);
   var suite = p.restants > 0
-    ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-suivants>Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivants (' + p.restants + ' restants)</button></div>'
+    ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-suivants>' + (p.restants === 1 ? 'Afficher le dernier' : 'Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivants (' + p.restants + ' restants)') + '</button></div>'
     : '';
   var corps;
   if (!toutes.length) { corps = _mtEncart('bi-info-circle', 'Cette rubrique n’a pas encore de liste pour votre département.'); }
@@ -851,7 +851,7 @@ function _mtRenduSiae() {
   var tous = (_mtToutVoir(choix) || !noms.length) ? toutes : (choix.length ? toutes.filter(function (l) { return _mtDansChoix(l.commune, choix); }) : []);
   var p = mtPaginer(tous, _mtEtat.nbAffiches);
   var suite = p.restants > 0
-    ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-suivants>Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivantes (' + p.restants + ' restantes)</button></div>' : '';
+    ? '<div class="text-center my-2"><button type="button" class="btn btn-outline-secondary" data-mt-suivants>' + (p.restants === 1 ? 'Afficher la dernière' : 'Afficher les ' + Math.min(MT_PAGE_TAILLE, p.restants) + ' suivantes (' + p.restants + ' restantes)') + '</button></div>' : '';
   var liste = toutes.length
     ? '<h2 class="h5 fw-bold text-uppercase text-muted mt-4">Les structures d’insertion ' + _mtEsc(_mtDepInfo().en) + '</h2>' + (noms.length ? _mtBandeauCommunes('siae', noms, choix) : '') +
       (!noms.length || choix.length
@@ -1086,7 +1086,8 @@ function _mtRenduFiche() {
     : fraicheur === 'a-reverifier' ? 'Vérifié le ' + _mtDateFr(e.date) + ' : à revérifier' + (mtNumeros(e) === 'aucun' ? '' : ', appelez avant de vous déplacer') : 'Pas encore vérifié';
   var pastilles = e.nature === 'interim' ? '<span class="badge rounded-pill text-bg-light me-1">Inscription à l’agence</span>' : e.modesListe.map(function (m) { return '<span class="badge rounded-pill text-bg-light me-1">' + _mtEsc(MT_MODES[m] || m) + '</span>'; }).join('');
   var infos = '<span class="d-block"><i class="bi bi-building"></i> ' + _mtNatureLibelle(e) + (e.nature === 'interim' ? '' : ' · ' + _mtEsc(_mtLibelleSecteur(e.secteur))) + '</span>' + lieux +
-    (e.telephone ? '<span class="d-block"><i class="bi bi-telephone"></i> <strong>' + (e.nature === 'interim' ? 'Téléphone de l’agence' : (e.telephoneUnMagasin ? 'Numéro d’un des magasins de l’enseigne' : telsMagasins ? 'Numéro général de l’enseigne' : e.nature === 'local' ? 'Téléphone' : 'Téléphone du standard')) + '</strong> : ' + mtTelephoneAffiche(e.telephone) + '</span>' : '') +
+    // Le même numéro n'est pas écrit deux fois : s'il figure déjà sous une commune, la ligne générale est omise (23/12/2026).
+    (e.telephone && !e.etablissementsListe.some(function (x) { return x.telephone && mtTelephoneAffiche(x.telephone) === mtTelephoneAffiche(e.telephone); }) ? '<span class="d-block"><i class="bi bi-telephone"></i> <strong>' + (e.nature === 'interim' ? 'Téléphone de l’agence' : (e.telephoneUnMagasin ? 'Numéro d’un des magasins de l’enseigne' : telsMagasins ? 'Numéro général de l’enseigne' : e.nature === 'local' ? 'Téléphone' : 'Téléphone du standard')) + '</strong> : ' + mtTelephoneAffiche(e.telephone) + '</span>' : '') +
     '<span class="d-block"><i class="bi bi-clock-history"></i> ' + _mtEsc(verifie) + '</span>';
   var actions = '';
   if (aff.site) { actions += _mtBoutonLienExterne(e.site, 'Voir le site') + ' '; }

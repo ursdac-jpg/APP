@@ -57,6 +57,14 @@ test('bords : la miniature de base dit son bord de départ, et les modèles à c
     assert.strictEqual(d.bandeau, registre[c].bandeau || undefined, c + ' : la miniature ne dit pas son bord de bandeau');
     if (registre[c].bord) { assert.ok(['droit', 'vallonne'].includes(registre[c].bord), c + ' : bord inconnu'); }
     if (registre[c].bandeau) { assert.ok(['droit', 'arrondi', 'vallonne', 'pointe', 'diagonale', 'coin', 'demiovale', 'vague2', 'creneaux', 'carte', 'pilule', 'ruban', 'rubanCourt', 'contour', 'contourRond', 'filets'].includes(registre[c].bandeau), c + ' : bord de bandeau inconnu'); }
-    assert.ok(capacites[c], c + ' : absent de la table des capacités (régénérer avec le banc)');
+    // Les modèles du CV « Complet » n'ont ni option de bandeau ni option de colonne : ils ne sont pas dans la table des capacités.
+    if (c.indexOf('complet:') !== 0) { assert.ok(capacites[c], c + ' : absent de la table des capacités (régénérer avec le banc)'); }
   });
+});
+
+test('chaque modèle du CV « Complet » a sa petite image', () => {
+  const modeles = require('../modules/cv-pdf-html/cvPdfCompletModeles.js')._PDF_MODELES_COMPLET;
+  const sans = modeles.filter((m) => !(('complet:' + m.id) in registre)).map((m) => m.id);
+  assert.deepStrictEqual(sans, [], 'sans image (lancer : node scripts/rendu/lancerBanc.js regenerer complet) : ' + sans.join(', '));
+  assert.strictEqual(Object.keys(registre).filter((c) => c.indexOf('complet:') === 0).length, modeles.length);
 });

@@ -1310,7 +1310,7 @@ function rendreResultatsRechercheERIP(texte) {
   groupes.forEach(function (g) { if (g.type === 'metier') { g.resultats.forEach(function (m) { idsMetiersExacts[m.id] = true; }); } });
   var metiersSuggeres = rechercherMetiersDepuisTexte(texte, 5).filter(function (m) { return !idsMetiersExacts[m.id]; });
   if (metiersSuggeres.length) {
-    groupes.push({ categorie: 'Metiers qui pourraient vous correspondre', icone: '🎯', resultats: metiersSuggeres, type: 'metier_suggere' });
+    groupes.push({ categorie: 'Métiers qui pourraient vous correspondre', icone: '🎯', resultats: metiersSuggeres, type: 'metier_suggere' });
   }
 
   // TACHE (retour utilisateur : "je veux savoir si la barre de recherche
@@ -1549,7 +1549,7 @@ function _candJetons(groupe, options, actuel) {
 function _candBloc(ico, titre, ok, corps) {
   return '<div class="cand-bloc">' +
     '<div class="cand-bloc-tete"><span class="cand-bloc-ico">' + ico + '</span>' + titre +
-    '<span class="cand-bloc-badge' + (ok ? ' ok' : '') + '">' + (ok ? 'complété' : 'à compléter') + '</span></div>' +
+    '<span class="cand-bloc-badge' + (ok ? ' ok' : '') + '">' + (ok ? (titre === 'Votre cible' ? 'complétée' : 'complété') : 'à compléter') + '</span></div>' +
     '<div class="cand-bloc-corps">' + corps + '</div></div>';
 }
 function _candEncart(cls, ico, corps) {
@@ -1639,7 +1639,7 @@ function _candActualiserEtat() {
   var blocs = document.querySelectorAll('.cand-bloc');
   if (blocs[1]) {
     var badge = blocs[1].querySelector('.cand-bloc-badge');
-    if (badge) { badge.classList.toggle('ok', e.b2ok); badge.textContent = e.b2ok ? 'complété' : 'à compléter'; }
+    if (badge) { badge.classList.toggle('ok', e.b2ok); badge.textContent = e.b2ok ? 'complétée' : 'à compléter'; }
   }
   var etapes = document.querySelectorAll('.cand-prog .cand-etape');
   if (etapes[1]) { etapes[1].classList.toggle('ok', e.b2ok); }
@@ -5185,13 +5185,14 @@ function ouvrirModaleConfidentialite() {
       // TACHE (texte valide mot pour mot par Denis le 2026-08-27, repris a
       // 100% ici -- voir docs/TACHES_VALIDEES.md pour le raisonnement) :
       // formulation volontairement generique ("les differents outils de
-      // l'application"), plus d'enumeration de modules a maintenir ; une
-      // seule promesse "rien d'autre n'est jamais envoye automatiquement" ;
+      // l'application"), plus d'enumeration de modules a maintenir ;
       // "pas obligatoire" retire volontairement ; navigation privee
       // conseillee uniquement pour un ordinateur public, sans detail.
       '<p>Les informations que vous renseignez sont utilisées uniquement pour personnaliser votre accompagnement. Elles permettent de construire vos documents de candidature et d’utiliser les différents outils de l’application.</p>' +
-      '<p>Vos informations restent disponibles tant que cette page reste ouverte. Elles ne sont pas enregistrées de manière permanente par l’application et disparaissent lorsque vous fermez ou rechargez la page.</p>' +
-      '<p>Des outils vous permettent de masquer vous-même les informations sensibles (nom, téléphone, e-mail) avant de les envoyer à un assistant, si vous le souhaitez. Rien d’autre n’est jamais envoyé automatiquement.</p>' +
+      '<p>Vos informations restent disponibles tant que cette page reste ouverte. Elles ne sont pas enregistrées de manière permanente par l’application et disparaissent lorsque vous fermez ou rechargez la page. Après « J’ai fini », le bouton « Restaurer » permet de les reprendre tant que l’onglet reste ouvert.</p>' +
+      '<p>Des outils vous permettent de masquer vous-même les informations sensibles (nom, téléphone, e-mail) avant de les envoyer à un assistant, si vous le souhaitez.</p>' +
+      // Décision de Denis du 24/12/2026 : l'application compte les usages (voir trackEvenement), la fenêtre le dit ; « Rien d'autre n'est jamais envoyé automatiquement » est retiré.
+      '<p>L’application compte, sans savoir qui vous êtes, ce qui est utilisé (pages, boutons, mots tapés dans la recherche, erreurs), pour s’améliorer. N’écrivez pas de nom dans la recherche.</p>' +
       // Ajout du 2026-10-27 (demande de Denis) : le RGPD quitte le formulaire « Partager une information » et vit ici, a un seul endroit.
       '<p>Si vous utilisez « Partager une information » ou « Signaler un problème », ce que vous écrivez est envoyé à l’équipe de l’application par un formulaire (Google Forms), uniquement lorsque vous cliquez sur « Envoyer ». Ces informations sont traitées dans le respect du Règlement général sur la protection des données (RGPD) : elles servent seulement à vérifier et à améliorer l’application, ne sont cédées à aucun tiers et ne sont jamais utilisées à des fins commerciales. N’y écrivez pas de mot de passe.</p>' +
       '<p>&#128373;&#65039; Si vous utilisez cette application sur un ordinateur public, nous vous conseillons de l’ouvrir en navigation privée.</p>' +
@@ -6076,8 +6077,19 @@ function cablerSaisieEntrepriseDansDossier(zone, apresSaisie) {
     if (zone.querySelector('#ciblageTypeStructure')) {
       dossier.rechercheCandidature.typeStructure = (ciblage.typeStructure === 'Autre' && ciblage.typeStructureAutre) ? ciblage.typeStructureAutre : ciblage.typeStructure;
     }
+    majMessageSansOffre();
     if (typeof apresSaisie === 'function') { apresSaisie(); }
   });
+}
+// Message « sans offre » (carte offre) : visible tant que ni le texte ni le lien de l'offre ne sont saisis.
+// Une seule mise a jour pour toutes les pages qui le montrent (23/12/2026 : il restait affiche apres la saisie).
+function majMessageSansOffre() {
+  var message = document.getElementById('messageSansOffreLettreCo');
+  if (!message) { return; }
+  var rc = dossier.rechercheCandidature || {};
+  var sansOffre = !aUneOffreLettreCo(rc);
+  message.hidden = !sansOffre;
+  message.textContent = sansOffre ? messageSansOffreLettreCo(rc.entreprise) : '';
 }
 function wirePanneauCandidaturePartage(rerender, options) {
   options = options || {};
@@ -14222,7 +14234,7 @@ function blocFormations() {
 // Mots du quotidien qui ne figurent pas tels quels dans nos métiers ni dans le ROME -> intitulé officiel le plus proche (liste courte,
 // à compléter au fil des retours ; jamais une équivalence douteuse). Clés écrites sans accent.
 var ALIAS_METIERS_COURANTS = {
-  'femme de menage': "agent d'entretien", 'homme de menage': "agent d'entretien", 'agent de menage': "agent d'entretien", 'menagere': "agent d'entretien",
+  'femme de menage': ['employe de menage', "agent d'entretien"], 'homme de menage': ['employe de menage', "agent d'entretien"], 'agent de menage': ["agent d'entretien", 'employe de menage'], 'menagere': ['employe de menage', "agent d'entretien"],
   'aide menagere': 'aide a domicile', 'nounou': "garde d'enfant", "gardienne d'enfants": "garde d'enfant", 'gardienne d enfants': "garde d'enfant"
 };
 // Formes du texte tapé à rechercher : tel quel, au masculin (« éducatrice spécialisée » -> « educateur specialise », « hôtesse » -> « hote »)
@@ -14240,7 +14252,7 @@ function variantesRechercheMetier(texte) {
   }).join(' ');
   ajouter(compl);
   [q, compl].forEach(function (v) { if (typeof _nomMetierAuMasculin === 'function') { ajouter(_nomMetierAuMasculin(v)); } });
-  Object.keys(ALIAS_METIERS_COURANTS).forEach(function (cle) { if (q.indexOf(normaliserTexte(cle)) === 0) { ajouter(ALIAS_METIERS_COURANTS[cle]); } });
+  Object.keys(ALIAS_METIERS_COURANTS).forEach(function (cle) { if (q.indexOf(normaliserTexte(cle)) === 0) { [].concat(ALIAS_METIERS_COURANTS[cle]).forEach(ajouter); } });
   return liste;
 }
 function rechercherMetiersPourAjout(texte, inclureConceptuel) {
@@ -15071,6 +15083,26 @@ function _phraseLimitesWordCv() {
   }
   return (typeof phraseLimitesWord === 'function') ? phraseLimitesWord(pr) : '';
 }
+// Un modele « PDF seulement » (consigne 1030) n'existe pas en Word : le bloc « Exporter » ne propose pas le Word et le dit, au lieu de donner un fichier qui ne lui ressemblerait pas.
+var _TEXTE_SANS_WORD = 'Ce modèle est fait pour le PDF : il n’existe pas en Word. Pour un fichier Word, choisissez un autre modèle.';
+var _TEXTE_LECTURE_FRAGILE = 'Conseil : envoyez ce CV par courriel, ou remettez-le en main propre. Sur un site de candidature, certains logiciels qui trient les CV lisent mal ce modèle très dessiné : là, choisissez plutôt un modèle simple.';
+// Le modèle « PDF seulement » affiché est-il de ceux que les logiciels de tri lisent mal ?
+function _cvLectureFragileAffiche() {
+  try {
+    if (!_cvSeulementPdfAffiche() || typeof _pdfModeleLectureFragile !== 'function') { return false; }
+    var rm = dossier.reglagesMiseEnPageCV || {};
+    return _pdfModeleLectureFragile(String(rm.format || '').indexOf('a5') === 0 ? _pdfModeleA5(rm.modeleA5).id : _mepModeleCompletCourant());
+  } catch (e) { return false; }
+}
+function _cvSeulementPdfAffiche() {
+  try {
+    // Mini CV (A5) : le modèle choisi dans « modeleA5 ».
+    var rm = dossier.reglagesMiseEnPageCV || {};
+    if (String(rm.format || '').indexOf('a5') === 0) { return typeof _pdfModeleA5SeulementPdf === 'function' && _pdfModeleA5SeulementPdf(_pdfModeleA5(rm.modeleA5).id); }
+    var id = _mepModeleCompletCourant();
+    return !!id && typeof _pdfModeleSeulementPdf === 'function' && _pdfModeleSeulementPdf(id) && _mepCompletAffiche();
+  } catch (e) { return false; }
+}
 // Style des boutons d'export (CV et lettre) : une seule definition.
 function _styleExportDocument() {
   return '<style>' +
@@ -15133,7 +15165,7 @@ function contenuExportLettre() {
     '</div>' +
     // 31/10/2026 (consigne 83 b, Denis) : deux lettres sont proposees, la personne peut reprendre l'autre meme apres avoir valide (les cartes de version sont dans la mise en page).
     (((dossier.ia && dossier.ia.lettre && dossier.ia.lettre.versions) || []).length > 1
-      ? '<p class="small mb-2 mt-2">Vous préférez l’autre lettre ? Les deux versions sont toujours là : revenez à la mise en page et choisissez l’autre en un clic. <button type="button" class="btn btn-outline-secondary btn-sm" onclick="retourModifierLettre()">&#8592; Choisir l’autre version</button></p>'
+      ? '<p class="small mb-2 mt-2">Vous préférez une autre version ? Elles sont toutes là : revenez à la mise en page et choisissez-en une en un clic. <button type="button" class="btn btn-outline-secondary btn-sm" onclick="retourModifierLettre()">&#8592; Choisir une autre version</button></p>'
       : '') +
     '<p class="expo-aide-copie" style="border-left:3px solid var(--accent);padding:.5rem .7rem;background:var(--accent-bg-subtle);border-radius:6px;">' +
     'Pour le PDF : dans la fenêtre qui s’ouvre, choisissez <b>« Enregistrer au format PDF »</b>, puis <b>« Enregistrer »</b>.</p>' +
@@ -15296,16 +15328,18 @@ function contenuRectangleExporter(docActif) {
     ? '<p id="avertissementLimitesWord" class="expo-aide-copie" role="note" style="border-left:3px solid var(--warning);padding:.55rem .75rem;background:var(--bg-subtle);border-radius:6px;color:var(--text-strong);">' +
       '&#9888;&#65039; ' + echapperAttribut(texteLimitesWord) + '</p>'
     : '';
+  var seulementPdf = _cvSeulementPdfAffiche();
   return style +
     '<p class="assistant-aide">Votre CV est prêt. Imprimable en A4 ou en Mini CV (A5) selon ce que vous avez choisi dans « La mise en page ». Choisissez maintenant le format du fichier.</p>' +
     '<div class="expo-grille">' +
-    '<button type="button" class="expo-btn expo-btn-principal' + (dejaFait ? ' expo-btn-fait' : '') + '" data-format-export="docx">&#128209; ' + libelleWord + '</button>' +
+    (seulementPdf ? '' : '<button type="button" class="expo-btn expo-btn-principal' + (dejaFait ? ' expo-btn-fait' : '') + '" data-format-export="docx">&#128209; ' + libelleWord + '</button>') +
     '<button type="button" class="expo-btn expo-btn-principal' + (dejaFait ? ' expo-btn-fait' : '') + '" data-format-export="pdf-imprimer">&#128196; ' + libelleBoutonExportPdf + (texteLimitesWord ? ' <small>(conseillé)</small>' : '') + '</button>' +
     '<button type="button" class="expo-btn" data-expo="copier">&#128203; Copier le texte</button>' +
-    '</div>' + htmlLimitesWord +
+    '</div>' + (seulementPdf ? '<p id="noteSansWord" class="expo-aide-copie" role="note" style="border-left:3px solid var(--accent);padding:.55rem .75rem;background:var(--bg-subtle);border-radius:6px;color:var(--text-strong);">' + _TEXTE_SANS_WORD + '</p>' : htmlLimitesWord) +
+    (_cvLectureFragileAffiche() ? '<p id="noteLecturePdf" class="expo-aide-copie" role="note" style="border-left:3px solid var(--warning);padding:.55rem .75rem;background:var(--bg-subtle);border-radius:6px;color:var(--text-strong);">&#128236; ' + _TEXTE_LECTURE_FRAGILE + '</p>' : '') +
     '<p class="expo-aide-copie" style="border-left:3px solid var(--accent);padding:.5rem .7rem;background:var(--accent-bg-subtle);border-radius:6px;">' +
     'Pour le PDF : dans la fen&ecirc;tre qui s\'ouvre, choisissez <b>&laquo;&nbsp;Enregistrer au format PDF&nbsp;&raquo;</b>, puis <b>&laquo;&nbsp;Enregistrer&nbsp;&raquo;</b>.</p>' +
-    '<p class="expo-aide-copie">Pour Word : des <b>lignes pointillées</b> peuvent apparaître à l\'écran autour des blocs. Ce sont des repères d\'affichage de Word : elles ne s\'impriment pas et ne sont pas dans le PDF. Pour les masquer, cliquez dans un bloc, puis onglet <b>&laquo;&nbsp;Disposition&nbsp;&raquo;</b>, bouton <b>&laquo;&nbsp;Afficher le quadrillage&nbsp;&raquo;</b>.</p>' +
+    (seulementPdf ? '' : '<p class="expo-aide-copie">Pour Word : des <b>lignes pointillées</b> peuvent apparaître à l\'écran autour des blocs. Ce sont des repères d\'affichage de Word : elles ne s\'impriment pas et ne sont pas dans le PDF. Pour les masquer, cliquez dans un bloc, puis onglet <b>&laquo;&nbsp;Disposition&nbsp;&raquo;</b>, bouton <b>&laquo;&nbsp;Afficher le quadrillage&nbsp;&raquo;</b>.</p>') +
     '<p class="expo-aide-copie">« Copier le texte » : pour remplir un autre modèle de CV, sur Canva ou n\'importe quelle autre plateforme, sans rien ressaisir.</p>' +
     '<div class="expo-secondaires">' +
     '<button type="button" class="expo-sec" data-format-export="csv-canva">&#127912; Envoyer vers Canva <small>(le remplissage avec le fichier fourni est une fonction payante de Canva)</small></button>' +
@@ -16771,13 +16805,13 @@ function blocERIP(config) {
   // que sur les blocs de pageProjet -- il remplace alors le compteur X/Y
   // (rouge/orange, pulsant) par un tag + une pastille d'etat calme
   // ("a completer" -> "complete"), et pose un filet gauche accent (recommande)
-  // ou gris (facultatif). config.accordNiveau ('e' ou 'es') accorde « recommandé » avec le titre du bloc (29/10/2026, audit D32). Toutes les autres pages (aucun config.niveau) sont
+  // ou gris (facultatif). config.accordNiveau ('e', 's' ou 'es') accorde « complété » avec le titre du bloc (23/12/2026). Toutes les autres pages (aucun config.niveau) sont
   // strictement inchangees.
   // Consigne 371 (15/11/2026) : plus d'etiquette « recommande » / « facultatif » : tous les
   // rectangles se ressemblent, seule la pastille d'etat (« a completer » / « complete ») change.
   var htmlTagNiveau = '';
   var htmlEtatNiveau = config.niveau
-    ? '<span class="bloc-erip-badge-etat' + (blocComplet ? ' complet' : '') + '">' + (blocComplet ? 'complété' : 'à compléter') + '</span>'
+    ? '<span class="bloc-erip-badge-etat' + (blocComplet ? ' complet' : '') + '">' + (blocComplet ? 'complété' + (config.accordNiveau || '') : 'à compléter') + '</span>'
     : '';
   var htmlCompteurOuEtat = config.niveau
     ? htmlTagNiveau + htmlEtatNiveau
@@ -17452,7 +17486,7 @@ function resumeOnEditerExperiencesPerso(idx) {
   }
 }
 var CONFIG_BLOC_PARCOURS = {
-  id: 'parcours', icone: '&#127891;', titre: 'Formations et diplômes', accordNiveau: 'es',
+  id: 'parcours', icone: '&#127891;', titre: 'Formations et diplômes', accordNiveau: 's',
   introBloc: 'Le niveau le plus élevé que vous avez atteint, avec ou sans diplôme.',
   niveau: 'recommande', // TACHE 3.12 : voir CONFIG_BLOC_VOUS
   masquerReset: true, sansResumeBloc: true, blocMultiOuvert: true, sousSectionsPlates: true, // TACHE 5bis : voir CONFIG_BLOC_VOUS
@@ -19167,7 +19201,8 @@ function cablerDestinataireLettre() {
 function enregistrerTexteLettreModifie(nouvelObjet, nouveauTexte) {
   var i = dossier.ia.lettre.versionActive || 0;
   var texteCourtExistant = (dossier.ia.lettre.versions[i] || {}).texteCourt || '';
-  dossier.ia.lettre.versions[i] = { objet: nouvelObjet, texte: nouveauTexte, texteCourt: texteCourtExistant };
+  var angleExistant = (dossier.ia.lettre.versions[i] || {}).angle || '';   // la correction garde la ligne « Axe principal » de la carte
+  dossier.ia.lettre.versions[i] = { angle: angleExistant, objet: nouvelObjet, texte: nouveauTexte, texteCourt: texteCourtExistant };
   dossier.ia.lettre.lettre = { objet: nouvelObjet, texte: nouveauTexte, texteCourt: texteCourtExistant };
 }
 
@@ -19368,7 +19403,7 @@ function construireContenuExportDocument(type) {
     'padding:.7rem .95rem;margin-top:.6rem;font-size:.88rem;color:var(--text-strong);}' +
     '#messageTelechargerWord{color:var(--warning);}' +
     '</style>';
-  var listeFormatsExport = (formatsParTypeExport[type] || []).map(function (f) {
+  var listeFormatsExport = (formatsParTypeExport[type] || []).filter(function (f) { return !(f.id === 'docx' && type === 'cv' && _cvSeulementPdfAffiche()); }).map(function (f) {
     var classeIncitation = f.id === 'docx' ? ' pastille-export-docx-incitation' : '';
     var libelleDocx = (f.id === 'docx' && type === 'cv' && etatApercuInline.cv.ongletApercu === 'pdf')
       ? 'Enregistrer en PDF' : f.label;
@@ -19755,9 +19790,11 @@ function construireContenuApercuFinalisation(docActif, opts) {
           // cartes sont affichees ; sans cartes (1 seule version), pas de
           // filet inutile au-dessus d'un bloc qui commence deja par lui.
           '<div style="' + (blocCartesVersions ? 'margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--border);' : '') + '">' +
-          '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnModifierVersionLettre">&#9999;&#65039; Modifier le texte</button>' +
+          '<button type="button" class="btn btn-outline-secondary btn-sm me-2" id="btnModifierVersionLettre">&#9999;&#65039; Modifier le texte</button>' +
+          htmlRelectureBouton() +
           // Point 15, etape 7 (01/11/2026) : plus de fenetre, la version se modifie ici, a sa place (zone remplie au clic).
           '<div id="editionLettreSurPlace" class="mt-3" hidden></div>' +
+          htmlRelectureBloc() +
           '</div>' +
           '</div>';
       }
@@ -20336,7 +20373,7 @@ function _mepMiniMontrer(el, d) {
   racine.innerHTML = '<style>:host{all:initial;display:block;position:relative;overflow:hidden;}.mini-ech{position:absolute;top:0;left:0;width:794px;transform-origin:0 0;transform:scale(' + (largeur / 794) + ');}.mini-ech *{pointer-events:none;}' + d.css + '</style>' +
     '<div class="mini-ech">' + d.html + '</div>';
   // Formes decoratives choisies par la personne : posees sur la miniature comme sur le CV (cvPdfFormesDeco.js, une seule regle).
-  try { if (typeof _formesDecoPoser === 'function') { _formesDecoPoser(racine.querySelector('.page-a4, .page-a5'), _mepFormesDeco()); } } catch (e) { /* un plus : jamais bloquer la galerie */ }
+  try { if (typeof _formesDecoPoser === 'function' && String(el.getAttribute('data-mini-reel')).indexOf('complet:') !== 0) { _formesDecoPoser(racine.querySelector('.page-a4, .page-a5'), _mepFormesDeco()); } } catch (e) { /* un plus : jamais bloquer la galerie */ }
   return true;
 }
 function _mepMiniaturesReelles() {
@@ -20898,6 +20935,20 @@ function _mepRendreVidesVisibles() {
 function _mepPageA5Affichee() {
   try { return !!document.querySelector('#zonePdfInlineCV iframe').contentDocument.querySelector('#conteneurPage .page-a5'); } catch (e) { return false; }
 }
+// Changement de modèle du CV complet : même règle que d'un modèle à l'autre pour le CV d'une page. Choix simple : les formes restent (tirées à nouveau seulement si elles tombent
+// sur la photo ou le nom) ; « Plus d'options » : sans « Garder mes formes », elles sont retirées.
+function _mepSuivreFormesComplet() {
+  var cle = 'complet:' + _mepModeleCompletCourant();
+  if (_mepModeleVuDossier !== dossier) { _mepModeleVuDossier = dossier; _mepModeleVu = null; }
+  var change = !!_mepModeleVu && _mepModeleVu !== cle;
+  _mepModeleVu = cle;
+  if (!change || !_mepFormesDeco().length) { return; }
+  _mepRendreVidesVisibles();
+  if (_mepGarderFormes()) { return; }
+  if (!_mepModeSimple()) { _mepFormeDecoCourante = 0; _mepNoterGenreFormes(_mepFormesDeco()); _mepAppelerIframePdf('_pdfDefinirFormesDeco', []); }
+  else if (_mepFormesSurPhotoOuNom() && typeof window._mepRedessinerFormesTirage === 'function') { window._mepRedessinerFormesTirage(); }
+  _mepRafraichirPanneauxFormes();
+}
 function _mepMajOngletsApercu(essai) {
   var barreHote = document.getElementById('mepOngletsApercu');
   Array.prototype.forEach.call(document.querySelectorAll('#mepPanneauxForme'), function (x) { x.remove(); });
@@ -20905,6 +20956,8 @@ function _mepMajOngletsApercu(essai) {
   if (!_mepRedimBranche) { _mepRedimBranche = true; window.addEventListener('resize', function () { _mepMajOngletsApercu(); }); }
   barreHote.innerHTML = '';
   if (!_cvEcranUniqueMiseEnPage()) { return; }
+  // Un modèle du CV « Complet » fixe son en-tête : ni bandeau, ni en-tête à choisir (consigne 1020). Les formes, elles, suivent comme sur les autres CV (consigne 1028).
+  if (_mepCompletAffiche()) { _mepMajBoutonDegradeSimple(); _mepSuivreFormesComplet(); _mepRafraichirPoignees(); return; }
   // Mini CV (A5) : ni bandeau, ni colonne, ni en-tête à choisir ; seules les formes décoratives sont proposées (demande de Denis, 20/12/2026).
   var a5 = _mepFormatA5();
   if (a5) { _mepMajBoutonDegradeSimple(); }
@@ -21418,8 +21471,13 @@ var _MS_ICO_FORMES = {   // meme famille d'images que le de et l'equerre : des e
 };
 // Un tirage au sort du genre voulu (figures : 2 a 4 ; composition : une, dans un coin libre). Aucun coin libre : la composition est posee en bas a droite malgre le texte (avertissement dans la carte, jamais une interdiction).
 function _mepTirerFormes(genre) {
+  var avant = _mepFormesDeco().map(function (f) { return f.forme; });
   var l = window._mepTirageFormesChoisi ? window._mepTirageFormesChoisi(genre) : null;
-  if (genre === 'compo' && l && !l.length) { _mepDefinirFormesDeco([_formesDecoCompoSurCoin(_FORMES_DECO.COMPOSITIONS[0].id, 'bd', window._mepContexteFormes ? window._mepContexteFormes() : {})]); }
+  // Aucun coin sans texte : une composition est posée en bas à droite, jamais la même que celle d'avant.
+  if (genre === 'compo' && l && !l.length) {
+    var autres = _FORMES_DECO.COMPOSITIONS.filter(function (c) { return avant.indexOf(c.id) === -1; });
+    _mepDefinirFormesDeco([_formesDecoCompoSurCoin(autres[Math.floor(Math.random() * autres.length)].id, 'bd', window._mepContexteFormes ? window._mepContexteFormes() : {})]);
+  }
 }
 // La deuxieme rangee de boutons du mode simple (sous le de, la mise en page et le retour) : Aucune forme, Figures, Composition ; et, des qu'il y a des formes, un quatrieme bouton aux deux des qui en tire d'autres du meme genre
 // (consigne 772, retour de Denis 09/12/2026). Les explications sont dans l'ampoule. Refaite a chaque changement des formes (_mepRafraichirPanneauxFormes).
@@ -22071,13 +22129,13 @@ function _htmlStyleSectionsMiseEnPage() {
 }
 
 var _MEP_FORMATS = [
-  ['a4-detaille', 'A4 Détaillé'], ['a4-essentiel', 'A4 Essentiel'], ['a4-integral', 'A4 Intégral'],
+  ['a4-detaille', 'A4 Une page'], ['a4-integral', 'A4 Complet'],
   ['a5-portrait', 'Mini CV A5 Portrait'], ['a5-paysage', 'Mini CV A5 Paysage']
 ];
 var _MEP_FORMATS_INFO = {
   'a4-detaille': 'Une page A4, tout le nécessaire, un bon niveau de détail.',
-  'a4-essentiel': 'Version resserrée : l\'essentiel, moins de détails par ligne.',
-  'a4-integral': 'Jusqu\'à 2 pages, tout le contenu, aucune limite de rubriques.',
+  'a4-essentiel': 'Une page A4, version resserrée : l\'essentiel, moins de détails par ligne.',
+  'a4-integral': 'Tout ce que vous avez fait, sur autant de pages qu\'il faut, avec toutes les missions.',
   'a5-portrait': 'Demi-page A5 à la verticale. Version « poche ».',
   'a5-paysage': 'Demi-page A5 à l\'horizontale. Même usage, autre allure.'
 };
@@ -22832,7 +22890,8 @@ function _mepEtatFormations() {
   // fidele a ce qui sera reellement rendu sur le CV.
   if (pr && typeof pr === 'object' && Object.keys(pr).length) {
     return {
-      afficherMissions: !!pr.afficherMissionsFormation,
+      // sans choix : le CV « Complet » montre les missions (meme regle que la page, _pdfMissionsFormationAffichees)
+      afficherMissions: (typeof pr.afficherMissionsFormation === 'boolean') ? pr.afficherMissionsFormation : pr.regFormatCV === 'A4-integral',
       espacement: (typeof pr.espacementFormations === 'number') ? pr.espacementFormations : 4,
       // TACHE (chantier "Formations", 2026-09-28) : meme convention que
       // _mepEtatExperiencePerso() -- tout/choisies/missionsParItem.
@@ -22849,7 +22908,7 @@ function _mepEtatFormations() {
   try {
     var w = document.querySelector('#zonePdfInlineCV iframe').contentWindow;
     return {
-      afficherMissions: !!w._cvPdfAfficherMissionsFormation,
+      afficherMissions: (typeof w._pdfMissionsFormationAffichees === 'function') ? w._pdfMissionsFormationAffichees() : !!w._cvPdfAfficherMissionsFormation,
       espacement: (typeof w._cvPdfEspacementFormations === 'number') ? w._cvPdfEspacementFormations : 4,
       tout: w._cvPdfFormationsTout || 'toutes',
       choisies: w._cvPdfFormationsChoisies,
@@ -22966,7 +23025,7 @@ function _htmlReglagesA5MiseEnPage(c) {
   var sens = (c.format === 'a5-paysage') ? 'paysage' : 'portrait';
   var vignettes = _PDF_MODELES_A5.map(function (m) {
     return '<button type="button" class="vign' + (modele === m.id ? ' on' : '') + '" data-mep-modelea5="' + m.id + '" aria-pressed="' + (modele === m.id) + '">' +
-      '<div class="mini mini-a5 ' + sens + '" data-mini-reel="a5:' + sens + ':' + m.id + '" aria-hidden="true"></div><span class="vign-nom">' + m.nom + '</span></button>';
+      '<div class="mini mini-a5 ' + sens + '" data-mini-reel="a5:' + sens + ':' + m.id + '" aria-hidden="true"></div><span class="vign-nom">' + m.nom + '</span>' + (m.pdfSeulement ? '<span class="ms-pdf-seul">PDF seulement</span>' : '') + '</button>';
   }).join('');
   var ajout = function (attr, cle, libelle) {
     return '<div class="champ"><label>' + libelle + '</label>' + _mepSegMq(attr, [['1', 'Oui'], ['0', 'Non']], c[cle] ? '1' : '0') + '</div>';
@@ -23677,7 +23736,7 @@ function _mepGroupesModelesSimple() {
   return groupes.filter(function (g) { return g[1].length; });
 }
 function _htmlSimpleVignette(m, actuelCle) {
-  var on = (m.cle === 'defaut') ? (_mepAllureActuelle() === 'defaut') : (m.cle === actuelCle);
+  var on = !_mepCompletAffiche() && ((m.cle === 'defaut') ? (_mepAllureActuelle() === 'defaut') : (m.cle === actuelCle));
   var mini = (m.cle === 'defaut') ? '<div class="mini ms-mini-standard" aria-hidden="true"></div>' : '<div class="mini" data-mini-reel="' + m.cle + '" aria-hidden="true"></div>';
   return '<button type="button" class="vign ms-vig' + (on ? ' on' : '') + '" data-ms-modele="' + m.cle + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + mini +
     '<span class="vign-nom">' + (on ? '&#10003; ' : '') + m.nom + '</span></button>';
@@ -23686,6 +23745,26 @@ function _htmlSimpleVignette(m, actuelCle) {
 // Les boutons portent data-mep-format-simple : ils sont câblés par le même gestionnaire que les tuiles de la carte « Format » (aucune logique recopiée).
 // En A5, ce qui n'agit pas sur le Mini CV est grisé et désactivé (consigne 1011), jamais retiré : la page ne bouge pas quand on change de format.
 var _msDernierA4 = 'a4-detaille', _msDernierA5 = 'a5-portrait', _msSacA5 = [];
+// CV « Complet » (consigne 1020) : toutes les missions de toutes les expériences, sans raccourcissement automatique. Passer à « Une page » rend la main à l'ajustement automatique,
+// mais seulement si c'est ce choix-ci qui avait posé le réglage (jamais un niveau de détail choisi à la main par la personne).
+var _mepMissionsCompletesPosees = false;
+function _mepMissionsCompletes(actif, etaitComplet) {
+  try {
+    var w = document.querySelector('#zonePdfInlineCV iframe').contentWindow;
+    if (!w || !_cvEcranUniqueMiseEnPage()) { return; }
+    if (actif) {
+      var max = 1;
+      _mepListeExperiencesMoteur().forEach(function (e) { max = Math.max(max, _pdfDecouperMissions(e.missions || '').length); });
+      w._cvPdfMissionsGlobal = max;
+      _mepMissionsCompletesPosees = true;
+      if (typeof w._pdfRafraichir === 'function') { w._pdfRafraichir(); }
+    } else if (etaitComplet && _mepMissionsCompletesPosees) {
+      w._cvPdfMissionsGlobal = null;
+      _mepMissionsCompletesPosees = false;
+      if (typeof w._pdfRafraichir === 'function') { w._pdfRafraichir(); }
+    }
+  } catch (e) { /* le panneau n'est pas prêt : le réglage se posera au prochain choix */ }
+}
 var _MS_RAISON_A4 = 'Seulement pour le CV A4';
 var _MS_ICO_FEUILLE = (function () {
   var svg = function (c) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + c + '</svg>'; };
@@ -23693,7 +23772,10 @@ var _MS_ICO_FEUILLE = (function () {
     a4: svg('<rect x="5" y="2" width="14" height="20" rx="1.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="16" y2="15"/>'),
     a5: svg('<rect x="5" y="2" width="14" height="10" rx="1.5"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M5 15v5.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V15" stroke-dasharray="2.5 3"/>'),
     portrait: svg('<rect x="6" y="2.5" width="12" height="19" rx="1.5"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/>'),
-    paysage: svg('<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><line x1="6" y1="10" x2="18" y2="10"/><line x1="6" y1="14" x2="14" y2="14"/>')
+    paysage: svg('<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><line x1="6" y1="10" x2="18" y2="10"/><line x1="6" y1="14" x2="14" y2="14"/>'),
+    // CV A4 : « Une page » (une feuille) et « Complet » (la même feuille devant, d'autres feuilles derrière) ; validé par Denis le 20/12/2026 (consigne 1020).
+    unePage: svg('<rect x="5" y="2" width="14" height="20" rx="1.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/>'),
+    complet: svg('<rect class="f" x="10.5" y="1.5" width="11" height="15" rx="1.5" stroke-opacity=".45"/><rect class="f" x="7" y="3.8" width="11" height="15" rx="1.5" stroke-opacity=".7"/><rect class="f" x="3" y="6.5" width="11" height="15.5" rx="1.5"/><line x1="5.5" y1="11" x2="11.5" y2="11"/><line x1="5.5" y1="14" x2="11.5" y2="14"/><line x1="5.5" y1="17" x2="9" y2="17"/>')
   };
 })();
 // « Un ou deux par feuille » (maquette choisie par Denis, 20/12/2026) : une feuille A4 à moitié remplie (un CV) ou remplie (deux CV à couper).
@@ -23719,6 +23801,12 @@ function _htmlSimpleChoixFormat(id) {
   var h = '<div class="ms-format" id="' + (id || 'msFormat') + '"><span class="ms-seg" role="group" aria-label="Format de la feuille">' +
     b(_msDernierA4, !a5, _MS_ICO_FEUILLE.a4 + 'A4', 'Feuille A4, la feuille habituelle') +
     b(_msDernierA5, a5, _MS_ICO_FEUILLE.a5 + 'A5', 'Feuille A5, la moitié d’une A4') + '</span>';
+  if (!a5 && !id) {   // panneau rapide seulement : « Plus d'options » a toutes ses tuiles dans la carte « Format »
+    var complet = f === 'a4-integral';
+    h += '<span class="ms-seg" role="group" aria-label="Longueur du CV A4">' +
+      b('a4-detaille', !complet, _MS_ICO_FEUILLE.unePage, 'Une page') +
+      b('a4-integral', complet, _MS_ICO_FEUILLE.complet, 'Complet : tout ce que vous avez fait, sur plusieurs pages') + '</span>';
+  }
   if (a5) {
     h += '<span class="ms-seg" role="group" aria-label="Sens de la feuille">' +
       b('a5-portrait', f !== 'a5-paysage', _MS_ICO_FEUILLE.portrait, 'Portrait, feuille debout') +
@@ -23731,12 +23819,64 @@ function _htmlSimpleChoixFormat(id) {
   }
   return h + '</div>';
 }
+// Modèle fait pour le CV « Complet » (consigne 1020) : '' = le même que le CV d'une page. La liste est dans cvPdfCompletModeles.js.
+function _mepModeleCompletCourant() {
+  try { var w = document.querySelector('#zonePdfInlineCV iframe').contentWindow; if (typeof w._pdfModeleCompletCourant === 'function') { return w._pdfModeleCompletCourant(); } } catch (e) { /* aperçu pas prêt */ }
+  return (dossier.pdfReglages && dossier.pdfReglages.modeleComplet) || '';
+}
+// Un modèle fait pour le CV complet est affiché : sur « A4 complet », et, pour les modèles « PDF seulement », aussi sur « A4 une page » (consigne 1030).
+function _mepCompletAffiche() {
+  var id = _mepModeleCompletCourant(), f = String((dossier.reglagesMiseEnPageCV || {}).format || '');
+  return !!id && (f === 'a4-integral' || (f === 'a4-detaille' && typeof _pdfModeleSeulementPdf === 'function' && _pdfModeleSeulementPdf(id)));
+}
+// Une liste de modèles par format (consigne 1029) : en « Complet », le bouton « Les modèles » montre ceux du CV complet, puis « Comme mon CV d'une page ».
+var _MS_LIB_COMME_PAGE = 'Comme mon CV d’une page';
+function _msCompletListe() { return !_mepFormatA5() && String((dossier.reglagesMiseEnPageCV || {}).format || '') === 'a4-integral' && typeof _PDF_MODELES_COMPLET !== 'undefined'; }
+// Les modèles « PDF seulement » se montrent aussi dans la liste de « Une page » (seulementPdf = true : eux seuls, sans « Comme mon CV d'une page »).
+// familles = true (liste entière, « voir tous ») : deux titres, les modèles aussi en Word puis les « PDF seulement ».
+function _htmlSimpleVignettesComplet(seulementPdf, familles) {
+  var actuel = _mepModeleCompletCourant();
+  // Chaque choix porte la petite image de sa première page (data/miniatures/complet_*.json) ; « Comme mon CV d'une page » porte celle du modèle du CV d'une page.
+  var vignette = function (id, nom, cle, pdfSeul) {
+    var on = actuel === id;
+    var mini = cle ? '<div class="mini" data-mini-reel="' + cle + '" aria-hidden="true"></div>' : '<div class="mini ms-mini-standard" aria-hidden="true"></div>';
+    return '<button type="button" class="vign ms-vig ms-vig-complet' + (on ? ' on' : '') + '" data-mep-modele-complet="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + mini +
+      '<span class="vign-nom">' + (on ? '&#10003; ' : '') + nom + '</span>' + (pdfSeul ? '<span class="ms-pdf-seul">PDF seulement</span>' : '') + '</button>';
+  };
+  var page = _mepAllureActuelle() === 'defaut' ? '' : _mepCleModeleActuel();
+  if (seulementPdf) { return _PDF_MODELES_COMPLET.filter(function (m) { return m.pdfSeulement === true; }).map(function (m) { return vignette(m.id, m.nom, 'complet:' + m.id, true); }).join(''); }
+  var tuiles = function (liste) { return liste.map(function (m) { return vignette(m.id, m.nom, 'complet:' + m.id, m.pdfSeulement === true); }).join(''); };
+  if (familles) {
+    var famille = function (titre, contenu) { return '<h5 class="ms-famille">' + titre + '</h5><div class="ms-grille">' + contenu + '</div>'; };
+    return famille('PDF et Word', tuiles(_PDF_MODELES_COMPLET.filter(function (m) { return !m.pdfSeulement; })) + vignette('', _MS_LIB_COMME_PAGE, page)) +
+      famille('PDF seulement', tuiles(_PDF_MODELES_COMPLET.filter(function (m) { return m.pdfSeulement === true; })));
+  }
+  return tuiles(_PDF_MODELES_COMPLET) + vignette('', _MS_LIB_COMME_PAGE, page);
+}
+function _mepChoisirModeleComplet(id) {
+  _mepAppelerIframePdf('_pdfChoisirModeleComplet', id);
+  document.querySelectorAll('[data-mep-modele-complet]').forEach(function (b) {
+    var on = b.getAttribute('data-mep-modele-complet') === id;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var nom = b.querySelector('.vign-nom');
+    if (nom) { var t = nom.textContent.replace(/^✓\s*/, ''); nom.textContent = on ? '✓ ' + t : t; }
+  });
+  _msMontrerModeleComplet();
+  _msMajTuileActive();
+  _mepMajOngletsApercu();   // les réglages au-dessus de l'aperçu (bandeau, en-tête, formes) reviennent ou s'effacent
+}
+// La liste des modèles du CV complet montre toujours celui qui est choisi (elle ne bouge pas s'il est déjà en entier à l'écran).
+function _msMontrerModeleComplet() {
+  var def = document.getElementById('msDefile'), b = def && def.querySelector('.ms-vig.on');
+  if (!b || (b.offsetLeft >= def.scrollLeft && b.offsetLeft + b.offsetWidth <= def.scrollLeft + def.clientWidth)) { return; }
+  def.scrollLeft = Math.max(0, b.offsetLeft - (def.clientWidth - b.offsetWidth) / 2);
+}
 // Les dix modèles du Mini CV (le « Classique » d'avant reste dans « Plus d'options »).
 function _mepModelesA5Simples() { return _PDF_MODELES_A5.filter(function (m) { return m.id !== 'classique'; }); }
 function _htmlSimpleVignetteA5(m) {
   var c = dossier.reglagesMiseEnPageCV || {}, on = _pdfModeleA5(c.modeleA5).id === m.id, sens = c.format === 'a5-paysage' ? 'paysage' : 'portrait';
   return '<button type="button" class="vign ms-vig ms-vig-a5 ' + sens + (on ? ' on' : '') + '" data-ms-modelea5="' + m.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-    '<div class="mini mini-a5 ' + sens + '" data-mini-reel="a5:' + sens + ':' + m.id + '" aria-hidden="true"></div><span class="vign-nom">' + (on ? '&#10003; ' : '') + m.nom + '</span></button>';
+    '<div class="mini mini-a5 ' + sens + '" data-mini-reel="a5:' + sens + ':' + m.id + '" aria-hidden="true"></div><span class="vign-nom">' + (on ? '&#10003; ' : '') + m.nom + '</span>' + (m.pdfSeulement ? '<span class="ms-pdf-seul">PDF seulement</span>' : '') + '</button>';
 }
 // Haut du mode simple : le titre et la petite ampoule d'aide (infobulle), le message du premier modele, puis les trois boutons a icone seule sur UNE ligne (de, equerre, retour).
 function _htmlSimpleHaut() {
@@ -23784,7 +23924,8 @@ function _mepMajBoutonDegradeSimple() {
   var sobre = !!(dossier.reglagesMiseEnPageCV && dossier.reglagesMiseEnPageCV.allure === 'sobre');
   // Sans colonne ni bandeau de couleur (ou en Sobre), il n'y a rien à dégrader : les trois boutons restent visibles mais grisés (Denis, 11/12/2026).
   var a5 = _mepFormatA5();
-  var sansObjet = a5 ? !_mepDegradeA5Possible() : (!s || sobre || (!s.colonne && !s.bandeau && !s.coin));
+  var complet = !a5 && _mepCompletAffiche();   // un modèle du CV « Complet » fixe ses fonds
+  var sansObjet = a5 ? !_mepDegradeA5Possible() : (complet || !s || sobre || (!s.colonne && !s.bandeau && !s.coin));
   var actif = !sansObjet && (a5 ? !!_mepEtatChoixMq().degradeA5 : _mepDegradeMontre(s));
   var vertical = a5 ? _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id === 'colonne' || _pdfModeleA5((dossier.reglagesMiseEnPageCV || {}).modeleA5).id === 'vague' : !!(s && (s.colonne || !s.bandeau));   // colonne (avec ou sans bandeau) : de haut en bas ; bandeau seul : de gauche à droite
   var inverse = false;
@@ -23794,7 +23935,7 @@ function _mepMajBoutonDegradeSimple() {
     inverse = a5 ? _mepEtatChoixMq().degradeA5 === 'clair-fonce' : !!(sel && sel.value === 'clair-fonce');
   } catch (e) { inverse = false; }
   zone.setAttribute('data-axe', vertical ? 'v' : 'h');
-  var titreSens = sansObjet ? 'Ce modèle n’a ni bandeau ni colonne de couleur' : (sobre && !a5 ? 'Sans objet en mode Sobre' : '');
+  var titreSens = complet ? 'Sans effet : ce modèle du CV complet a sa propre présentation' : sansObjet ? 'Ce modèle n’a ni bandeau ni colonne de couleur' : (sobre && !a5 ? 'Sans objet en mode Sobre' : '');
   var bd = zone.querySelector('[data-mep-degrade-simple]');
   bd.setAttribute('aria-pressed', actif ? 'true' : 'false');
   bd.disabled = sansObjet;
@@ -23816,20 +23957,25 @@ function _htmlSimpleChoix() {
   var actuelCle = _mepCleModeleActuel();
   var groupes = _mepGroupesModelesSimple();
   var total = 0; groupes.forEach(function (g) { total += g[1].length; });
-  var a5 = _mepFormatA5();
+  var a5 = _mepFormatA5(), complet = _msCompletListe();
   if (a5) { total = _mepModelesA5Simples().length; }
-  var corps = a5
+  if (complet) { total = _PDF_MODELES_COMPLET.length; }
+  var pdfSeul = (!a5 && !complet && typeof _PDF_MODELES_COMPLET !== 'undefined') ? _htmlSimpleVignettesComplet(true) : '';
+  if (pdfSeul) { total += _PDF_MODELES_COMPLET.filter(function (m) { return m.pdfSeulement === true; }).length; }
+  var corps = complet
+    ? '<div' + (_msVoirTous ? '' : ' class="ms-defile" id="msDefile"') + ' role="group" aria-label="Mod&egrave;les du CV complet">' + _htmlSimpleVignettesComplet(false, _msVoirTous) + '</div>'
+    : a5
     ? '<div class="' + (_msVoirTous ? 'ms-grille' : 'ms-defile') + '"' + (_msVoirTous ? '' : ' id="msDefile"') + '>' + _mepModelesA5Simples().map(_htmlSimpleVignetteA5).join('') + '</div>'
     : _msVoirTous
-    ? groupes.map(function (g) { return '<h5 class="ms-famille">' + g[0] + '</h5><div class="ms-grille">' + g[1].map(function (m) { return _htmlSimpleVignette(m, actuelCle); }).join('') + '</div>'; }).join('')
-    : '<div class="ms-defile" id="msDefile">' + groupes.map(function (g) { return g[1].map(function (m) { return _htmlSimpleVignette(m, actuelCle); }).join(''); }).join('') + '</div>';
+    ? groupes.map(function (g) { return '<h5 class="ms-famille">' + g[0] + '</h5><div class="ms-grille">' + g[1].map(function (m) { return _htmlSimpleVignette(m, actuelCle); }).join('') + '</div>'; }).join('') + (pdfSeul ? '<h5 class="ms-famille">PDF seulement</h5><div class="ms-grille">' + pdfSeul + '</div>' : '')
+    : '<div class="ms-defile" id="msDefile">' + groupes.map(function (g) { return g[1].map(function (m) { return _htmlSimpleVignette(m, actuelCle); }).join(''); }).join('') + pdfSeul + '</div>';
   _assurerReglagesMiseEnPageCV();
   var accent = _mepAccentAffiche(dossier.reglagesMiseEnPageCV || {});
   var pastilles = _MEP_COULEURS_SIMPLES.map(function (hexBase) {
     return '<button type="button" class="sw' + (accent === hexBase ? ' on' : '') + '" title="Couleur" aria-label="Couleur" data-mep-base="' + hexBase + '|' + _mepCouleurClaireAuto(hexBase) + '" style="background:' + hexBase + '"></button>';
   }).join('');
   // Les modeles derriere un gros bouton, comme « Couleur » : fermes au depart, la personne les ouvre pour faire defiler et choisir (retour de Denis, 09/12/2026)
-  return '<details class="ms-choix ms-repli" id="msModeles"' + (_msModelesOuvert ? ' open' : '') + '><summary class="ms-repli-bt"><span aria-hidden="true">&#128444;&#65039;</span> Les mod&egrave;les (' + total + ') <svg class="ms-repli-fleche" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ms-carte">' +
+  return '<details class="ms-choix ms-repli" id="msModeles"' + (complet ? ' data-complet="1"' : '') + (_msModelesOuvert ? ' open' : '') + '><summary class="ms-repli-bt"><span aria-hidden="true">&#128444;&#65039;</span> ' + (complet ? 'Les mod&egrave;les du CV complet' : 'Les mod&egrave;les') + ' (' + total + ') <svg class="ms-repli-fleche" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ms-carte">' +
     (_msVoirTous ? '<div class="ms-carte-tete"><button type="button" class="ms-bt ms-petit-haut" id="msTousHaut">Revenir au d&eacute;fil&eacute;</button></div>' : '') +
     (_msVoirTous ? '' : '<p class="ms-aide">Faites glisser pour voir les autres.</p>') +
     corps +
@@ -23882,13 +24028,26 @@ var _msResumeOuvert = false;
 var _msIntroOuvert = false;
 // Le CV (iframe) se rafraichit APRES la reconstruction du panneau (annulation, premier tirage) : la tuile « choisie » du defile suit donc le CV reellement affiche,
 // sans reconstruire le panneau. Appelee a chaque rafraichissement du CV (_mepMajInfoPage).
+// La petite image de « Comme mon CV d’une page » (CV complet) suit le modèle du CV d'une page.
+function _msMajMiniPage() {
+  var mini = document.querySelector('[data-mep-modele-complet=""] .mini');
+  if (!mini) { return; }
+  var cle = _mepAllureActuelle() === 'defaut' ? '' : _mepCleModeleActuel();
+  if ((mini.getAttribute('data-mini-reel') || '') === cle) { return; }
+  var neuve = document.createElement('div');   // un nouvel élément : le dessin d'avant est dans un compartiment étanche, qui ne se retire pas
+  neuve.className = cle ? 'mini' : 'mini ms-mini-standard'; neuve.setAttribute('aria-hidden', 'true');
+  if (cle) { neuve.setAttribute('data-mini-reel', cle); }
+  mini.parentNode.replaceChild(neuve, mini);
+  _mepRedessinerMiniatures();
+}
 function _msMajTuileActive() {
+  _msMajMiniPage();
   var vigs = document.querySelectorAll('.ms-vig[data-ms-modele]');   // seulement les modeles : les vignettes de formes ont leur propre carte
   if (!vigs.length) { return; }
   var cle = _mepCleModeleActuel(), allure = _mepAllureActuelle();
   vigs.forEach(function (b) {
     var m = b.getAttribute('data-ms-modele');
-    var on = (m === 'defaut') ? (allure === 'defaut') : (m === cle);
+    var on = !_mepCompletAffiche() && ((m === 'defaut') ? (allure === 'defaut') : (m === cle));
     if (b.classList.contains('on') === on) { return; }
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     var nom = b.querySelector('.vign-nom');
@@ -24109,11 +24268,17 @@ function _mepMajInfoPage() {
   _mepAjusterApercuA5();   // Mini CV : la taille du texte suit le réglage « Mise en page » (y compris après « Annuler »)
   if (typeof _mepGriserSansEffetA5 === 'function') { _mepGriserSansEffetA5(); }
   if (typeof _mepGriserSansEffetModele === 'function') { _mepGriserSansEffetModele(); }
+  if (typeof _mepGriserSansEffetComplet === 'function') { _mepGriserSansEffetComplet(); }
   if (typeof _mepGriserDependances === 'function') { _mepGriserDependances(); }
   var d;
   try { d = document.querySelector('#zonePdfInlineCV iframe').contentDocument; } catch (e) { return; }
   var pagesA4 = d ? _cvPagesA4(d) : [];
   if (!pagesA4.length) { return; }
+  // Une feuille de plus ou de moins qu'à la dernière mise à l'échelle (autre modèle du CV complet) : le petit aperçu reprend la bonne hauteur, sinon les pages suivantes restaient coupées.
+  var apercu = window._pdfInlineDerniersElements;
+  if (apercu && apercu.iframe && apercu.iframe.isConnected && apercu.iframe.__feuillesMesurees !== undefined && apercu.iframe.__feuillesMesurees !== pagesA4.length) {
+    _pdfInlineAjusterEchelle(apercu.iframe, apercu.scaleWrap, apercu.conteneurVisible);
+  }
   var pages = pagesA4.length > 1 ? pagesA4.length : (pagesA4[0].scrollHeight > 1125 ? 2 : 1);
   // Meme repere que l'apercu en plein ecran : quand le CV depasse une page, une ligne pointillee montre ou la page 1 se termine a l'impression
   // (2026-09-26, demande de Denis) ; rien n'est affiche quand le CV tient sur une page.
@@ -24685,6 +24850,7 @@ function _wireCarteSimpleMiseEnPage() {
     b.addEventListener('click', function () {
       _assurerReglagesMiseEnPageCV();
       var c = dossier.reglagesMiseEnPageCV;
+      var formatAvant = c.format;
       c.format = this.getAttribute('data-mep-format') || this.getAttribute('data-mep-format-simple');
       // Le message de « Mise en page » parlait de l'autre format : il est effacé.
       _mepDernierMessageMEP = ''; _mepSuggestions = []; _mepSuggestionsOuvert = false;
@@ -24695,6 +24861,8 @@ function _wireCarteSimpleMiseEnPage() {
           var w = (typeof traduireVersRegPdf === 'function') ? traduireVersRegPdf(c).regFormatCV : null;
           if (sel && w && sel.value !== w) { sel.value = w; sel.dispatchEvent(new Event('change', { bubbles: true })); }
         } catch (e) { /* */ }
+        // Après le changement de format (un retour du A5 remet le niveau de détail à zéro) : « Complet » montre toutes les missions.
+        _mepMissionsCompletes(c.format === 'a4-integral', formatAvant === 'a4-integral');
       } else if (etatApercuInline && etatApercuInline.cv && typeof traduireVersEtatWord === 'function') {
         var wo = traduireVersEtatWord(c);
         etatApercuInline.cv.formatPage = wo.formatPage;
@@ -25036,10 +25204,12 @@ function _wireCarteSimpleMiseEnPage() {
         var noeudTexte = marcheurTexte.currentNode;
         if (!/\S/.test(noeudTexte.nodeValue) || !noeudTexte.parentElement || /^(STYLE|SCRIPT)$/.test(noeudTexte.parentElement.tagName)) { continue; }
         var plageTexte = w.document.createRange(); plageTexte.selectNodeContents(noeudTexte);
-        Array.prototype.forEach.call(plageTexte.getClientRects(), function (r) { if (r.width > 0 && r.height > 0) { interdits.push({ x: (r.left - pr.left) / k - 4, y: (r.top - pr.top) / k - 4, w: r.width / k + 8, h: r.height / k + 8 }); } });
+        // Le pied « Page 1 sur 3 » du CV complet : une composition, claire, peut passer par-dessus (sinon aucune ne tiendrait sur plusieurs modèles) ; une figure l'évite.
+        var pied = !!noeudTexte.parentElement.closest('.cplt-pied');
+        Array.prototype.forEach.call(plageTexte.getClientRects(), function (r) { if (r.width > 0 && r.height > 0) { interdits.push({ x: (r.left - pr.left) / k - 4, y: (r.top - pr.top) / k - 4, w: r.width / k + 8, h: r.height / k + 8, pied: pied }); } });
       }
       (window._mepInterditsDecor || []).forEach(function (z) { interdits.push(z); });   // le decor ajoute (equerre, ruban, quarts de cercle) : les formes libres s'en tiennent a distance
-      return { pageL: page.offsetWidth, pageH: page.offsetHeight, interdits: interdits, colores: _formesDecoZonesColorees(page) };
+      return { pageL: page.offsetWidth, pageH: page.offsetHeight, interdits: interdits, colores: _formesDecoZonesColorees(page), sombres: _formesDecoZonesSombres(page) };
     } catch (e) { return null; }
   }
   window._mepContexteFormes = function () { try { return _mepContexteFormesDe(document.querySelector('#zonePdfInlineCV iframe').contentWindow); } catch (e) { return null; } };
@@ -25050,6 +25220,8 @@ function _wireCarteSimpleMiseEnPage() {
     try {
       if (typeof _formesDecoAuHasard !== 'function') { return null; }
       var ctx = _mepContexteFormesDe(w); if (!ctx) { return null; }
+      // la composition deja posee (tiree ou choisie dans le catalogue) ne doit pas ressortir au tirage suivant
+      _mepFormesDeco().forEach(function (f) { if (_formesDecoTrouver(_FORMES_DECO.FORMES, f.forme).compo) { ctx.eviter = f.forme; } });
       var liste = mode === 'figures' ? _formesDecoAuHasard(ctx) : (mode === 'compo' ? _formesDecoCompositionAuHasard(ctx) : _formesDecoTirage(ctx));
       _mepFormeDecoCourante = 0;
       if (liste && liste.length) { _mepNoterGenreFormes(liste); }
@@ -25330,6 +25502,8 @@ function _wireCarteSimpleMiseEnPage() {
     _mepPousserHistorique('styleTitres');
     _assurerReglagesMiseEnPageCV();
     dossier.reglagesMiseEnPageCV.styleTitres = v;
+    // Choix fait par la personne : les modèles du Mini CV qui ont leurs propres titres le suivent alors.
+    dossier.reglagesMiseEnPageCV._titresChoisis = true;
     if (_cvEcranUniqueMiseEnPage()) {
       try {
         var d = document.querySelector('#zonePdfInlineCV iframe').contentDocument;
@@ -25664,6 +25838,7 @@ function _wireCarteSimpleMiseEnPage() {
     _msSacA5 = tirage.sac;
     _mepPousserHistorique('modeleA5');
     delete dossier.reglagesMiseEnPageCV._couleurChoisie;
+    delete dossier.reglagesMiseEnPageCV._titresChoisis;
     _mepFormesARedessiner = true;   // comme le dé de l'A4 : d'autres formes du genre choisi (aucune si la personne n'en veut pas)
     _mepReglageMoteur('modeleA5', tirage.cle, null, 'regModeleA5', {});
   };
@@ -25676,6 +25851,7 @@ function _wireCarteSimpleMiseEnPage() {
     var largeurGardee = _mepLargeurAConserver();
     var lotLocal = !_mepLotActif; if (lotLocal) { _mepLotDebut(); }   // le modele puis la largeur : UN seul redessin du CV au lieu de trois
     try {
+      if (_mepModeleCompletCourant()) { _mepChoisirModeleComplet(''); }   // choisir un modele de la galerie : le CV complet le suit
       _mepClicMoteur(null, (creatif ? 'pdfChoisirCreatif_' : 'pdfChoisirSobre_') + p[1]);
       _mepAppliquerLargeurApresModele(largeurGardee, !creatif);
     } finally { if (lotLocal) { _mepLotFin(); } }
@@ -25743,6 +25919,9 @@ function _wireCarteSimpleMiseEnPage() {
   document.querySelectorAll('[data-ms-modele]').forEach(function (b) {
     b.addEventListener('click', function () { premierModeleVu(); choisirModeleParCle(this.getAttribute('data-ms-modele')); });
   });
+  document.querySelectorAll('[data-mep-modele-complet]').forEach(function (b) {
+    b.addEventListener('click', function () { _mepChoisirModeleComplet(this.getAttribute('data-mep-modele-complet')); });
+  });
   document.querySelectorAll('[data-mep-parfeuille]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (this.getAttribute('aria-pressed') === 'true') { return; }
@@ -25759,6 +25938,17 @@ function _wireCarteSimpleMiseEnPage() {
     msDe.addEventListener('click', function () {
       premierModeleVu(); _mepGuideArreter();
       if (_mepFormatA5()) { tirerModeleA5(); return; }
+      // En « Complet », le dé tire dans la liste affichée : un autre modèle du CV complet (consigne 1029).
+      if (_msCompletListe()) {
+        var autreComplet = _pdfTirerModeleComplet(_mepModeleCompletCourant());
+        if (autreComplet) { _mepChoisirModeleComplet(autreComplet); }
+        return;
+      }
+      // En « Une page », les modèles « PDF seulement » font partie de la liste : le dé peut aussi en tirer un (consigne 1030), sans que leur nombre les favorise.
+      if (typeof _pdfTirerModeleComplet === 'function' && Math.random() < _PDF_PART_PDF_DE_UNE_PAGE) {
+        var autrePdf = _pdfTirerModeleComplet(_mepModeleCompletCourant(), null, true);
+        if (autrePdf) { _mepChoisirModeleComplet(autrePdf); return; }
+      }
       var cle = _mepTirerCleModeleTous();   // tire parmi TOUS les modeles (sans le Standard), sans repeter, jamais le modele actuel
       if (cle) { _mepLotDebut(); try { choisirModeleParCle(cle, true); tirerCombinaisonsAuHasard(); } finally { _mepLotFin(); } }   // le modele, puis bandeau, colonne, formes : comme le de du panneau complet
     });
@@ -25833,6 +26023,8 @@ function _wireCarteSimpleMiseEnPage() {
       } else { msDefile.scrollLeft = msCible; }
     }
   }
+
+  _msMontrerModeleComplet();
 
   // --- Carte "Experiences professionnelles" (phase 5.4) : appelle
   // directement les fonctions de l'iframe (memes fonctions que celles
@@ -27739,8 +27931,8 @@ function pageResultats() {
   var bandeauCoordonneesManquantes = (cmaCoord ? cmaCoordFormulaire : (docActif !== 'entretien' && !identiteDejaVerifiee && (identiteEntierementVide() || !identitePeutEtreEnregistree() || identiteAVerifier || _coordonneesRectangleOuvert) && !dossier.identiteEnregistree))
     ? '<div class="cv-section" id="rectangleCoordonneesDocuments" style="border-left:3px solid var(--warning-border);background:var(--warning-bg-subtle);">' +
       '<p class="mb-2" style="color:var(--warning-strong);"><strong>&#9888;&#65039; ' +
-      (cmaCoord ? (identitePeutEtreEnregistree() ? 'Vérifiez et corrigez vos coordonnées.' : 'Il manque vos coordonnées.') : identiteAVerifier ? 'Vos coordonnées ont été repérées dans votre CV.' : (docActif === 'entretien' ? 'Il manque votre nom pour l’en-tête de la fiche.' : 'Il manque vos coordonnées.')) + '</strong> ' +
-      (cmaCoord ? (identitePeutEtreEnregistree() ? 'Corrigez ce qui doit l’être, puis enregistrez.' : 'Vous n’avez peut-être copié que le corps de votre CV : l’application ne peut pas inventer vos coordonnées. Remplissez les cadres orange.') : docActif === 'entretien' ? 'Vous pouvez compléter vos coordonnées, ou télécharger la fiche sans.' : (docActif === 'lettre' ? 'Vérifiez-les et enregistrez-les : la mise en page de votre lettre s’affiche ensuite.' : (identiteAVerifier ? 'Vérifiez-les et enregistrez-les pour continuer.' : 'Sans elles, votre CV ne pourra pas être finalisé.'))) + '</p>' +
+      (cmaCoord ? (identitePeutEtreEnregistree() ? 'Vérifiez et corrigez vos coordonnées.' : identiteEntierementVide() ? 'Il manque vos coordonnées.' : 'Il reste à compléter vos coordonnées.') : identiteAVerifier ? 'Vos coordonnées ont été repérées dans votre CV.' : (docActif === 'entretien' ? 'Il manque votre nom pour l’en-tête de la fiche.' : 'Il manque vos coordonnées.')) + '</strong> ' +
+      (cmaCoord ? (identitePeutEtreEnregistree() ? 'Corrigez ce qui doit l’être, puis enregistrez.' : identiteEntierementVide() ? 'Vous n’avez peut-être copié que le corps de votre CV : l’application ne peut pas inventer vos coordonnées. Remplissez les cadres orange.' : 'Il faut au moins le prénom, le nom et un téléphone ou un courriel. Remplissez les cadres orange, puis enregistrez.') : docActif === 'entretien' ? 'Vous pouvez compléter vos coordonnées, ou télécharger la fiche sans.' : (docActif === 'lettre' ? 'Vérifiez-les et enregistrez-les : la mise en page de votre lettre s’affiche ensuite.' : (identiteAVerifier ? 'Vérifiez-les et enregistrez-les pour continuer.' : 'Sans elles, votre CV ne pourra pas être finalisé.'))) + '</p>' +
       (_coordonneesRectangleOuvert || identiteAVerifier || cmaCoord
         ? '<div id="zoneIdentiteChamps">' + contenuIdentiteChamps() + '</div>'
         : '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnOuvrirCoordonneesDocuments">&#8594; Compléter mes coordonnées</button>') +
@@ -34953,6 +35145,7 @@ function brancherEvenementsResultats() {
       });
     });
   }
+  brancherRelectureLettre();
   var btnModifierVersionLettre = document.getElementById('btnModifierVersionLettre');
   if (btnModifierVersionLettre) {
     btnModifierVersionLettre.addEventListener('click', function () {
@@ -35089,6 +35282,10 @@ function brancherEvenementsResultats() {
             if (btnFermerPdf) { btnFermerPdf.click(); }
           }
         }
+      } else if (format === 'docx' && type === 'cv' && _cvSeulementPdfAffiche()) {
+        // Modele « PDF seulement » : jamais de fichier Word (consigne 1030).
+        var msgSansWord = document.getElementById('messageTelechargerWord');
+        if (msgSansWord) { msgSansWord.style.display = 'block'; msgSansWord.textContent = _TEXTE_SANS_WORD; }
       } else if (format === 'docx') {
         // TACHE (2026-09-27) : ce bouton telecharge desormais TOUJOURS le Word (le PDF a son propre
         // bouton "pdf-imprimer" ci-dessus) -- plus de branche conditionnelle sur l'onglet choisi en amont.
@@ -35677,7 +35874,9 @@ function texteProfil(type, sectionsSeulement) {
       candidature += '- Mode CV GÉNÉRAL : rédigez un CV polyvalent, adaptable à plusieurs employeurs/métiers proches.\n';
     }
   }
-  candidature += '- Objectif : ' + (objectifPourPrompts() || 'non défini') + '\n';
+  // Les clés internes sans accent ou abrégées s'écrivent en français (vérification du 23/12/2026) ; les autres sont déjà des mots.
+  var objectifEcrit = objectifPourPrompts();
+  candidature += '- Objectif : ' + ({ spontanee: 'candidature spontanée', pmsmp: 'immersion (PMSMP)' }[objectifEcrit] || objectifEcrit || 'non défini') + '\n';
   if (ligneDirectriceSituation()) { candidature += '- Ce que cette situation demande de mettre en avant : ' + ligneDirectriceSituation() + '\n'; }
   // TACHE 36 (context engineering, chantier 2 recadre : contradiction
   // avaree) : informations saisies via le parcours autonome "Preparer un
@@ -36262,6 +36461,8 @@ var FICHIERS_PROMPTS_EXTERNES = {
   // Repli integral aussi embarque dans modules/regard-recruteur/promptBuilder.js.
   'regard-recruteur': 'prompts/regard-recruteur.md',
   mesCompetences: 'prompts/mes-competences.md',
+  // « Faire relire ma lettre » (consigne 1044, 23/12/2026) : voir modules/lettre-relecture/.
+  'lettre-relecture': 'prompts/lettre-relecture.md',
   // Module « Un CV, plusieurs métiers » (2026-10-10) : quatre prompts propres au module, testés sur de vrais assistants (voir docs/essais_prompts_ucpm/).
   'ucpm-metiers': 'prompts/ucpm-metiers.md',
   'ucpm-accroches': 'prompts/ucpm-accroches.md',
@@ -36286,6 +36487,7 @@ var promptsExternesCharges = {
   'comparer-situations': null, 'comparer-aller-plus-loin': null,
   'regard-recruteur': null,
   mesCompetences: null,
+  'lettre-relecture': null,
   'ucpm-metiers': null, 'ucpm-accroches': null, 'ucpm-lettres': null, 'ucpm-offres': null,
   'ma-synthese': null, 'interpretation-chemin-metier': null, 'interpretation-chemin-actions': null, 'interpretation-chemin-q': null, 'ce-qui-revient': null, 'mon-plan': null
 };
@@ -40815,8 +41017,9 @@ var POLICES_APERCU_DISPONIBLES = [
 // ici). Meme technique de copie (avec repli) que celle deja utilisee dans
 // les popups existantes (ouvrirAideIA), juste factorisee car desormais
 // appelee depuis plusieurs endroits de la page principale.
-function copierTexteVersPressePapier(texte, boutonPourFeedback) {
+function copierTexteVersPressePapier(texte, boutonPourFeedback, ensuite) {
   function feedback() {
+    if (ensuite) { ensuite(); }
     if (!boutonPourFeedback) { return; }
     var t = boutonPourFeedback.textContent;
     boutonPourFeedback.textContent = 'Copié !';
@@ -42984,25 +43187,27 @@ function recommencer() {
 // TÂCHE 27 : Reinitialiser / Restaurer la derniere session
 // ============================================================
 
-// Stockage de la sauvegarde : navigateur (survit au rechargement) avec repli
-// en memoire si le stockage est indisponible (navigation privee, etc.).
+// Stockage de la sauvegarde : l'onglet seulement (survit au rechargement, disparait a la fermeture), avec repli en memoire si le
+// stockage est indisponible. Jamais localStorage : sur un poste partage, la personne suivante retrouvait le CV et le nom de la
+// precedente par « Restaurer », et la page « Confidentialite » promet que tout disparait a la fermeture (24/12/2026).
 var CLE_SESSION = 'aps_session_sauvegarde';
 var sauvegardeMemoire = null;
+try { localStorage.removeItem(CLE_SESSION); } catch (e) { /* les anciennes sauvegardes durables sont effacees */ }
 
 function ecrireSauvegarde(obj) {
   sauvegardeMemoire = obj;
-  try { localStorage.setItem(CLE_SESSION, JSON.stringify(obj)); } catch (e) { /* repli memoire */ }
+  try { sessionStorage.setItem(CLE_SESSION, JSON.stringify(obj)); } catch (e) { /* repli memoire */ }
 }
 function lireSauvegarde() {
   try {
-    var s = localStorage.getItem(CLE_SESSION);
+    var s = sessionStorage.getItem(CLE_SESSION);
     if (s) { return JSON.parse(s); }
   } catch (e) { /* repli memoire */ }
   return sauvegardeMemoire;
 }
 function effacerSauvegarde() {
   sauvegardeMemoire = null;
-  try { localStorage.removeItem(CLE_SESSION); } catch (e) { /* rien */ }
+  try { sessionStorage.removeItem(CLE_SESSION); } catch (e) { /* rien */ }
 }
 function sauvegardeExiste() { return lireSauvegarde() !== null; }
 
@@ -43035,9 +43240,9 @@ function _htmlEncartVersApprofondi(docActif, deepLettreEnCours, venantDeEntretie
   if (docActif === 'entretien' && !(dossier.ia && dossier.ia.entretien && dossier.ia.entretien.presentation)) { return ''; }
   var estLettre = (docActif === 'lettre');
   return '<div class="encart-approfondir" id="encartVersApprofondi">' +
-    '<p class="encart-approfondir-titre"><i class="bi bi-chat-dots" aria-hidden="true"></i> ' + (estLettre ? 'Pas encore satisfait de ces deux lettres ?' : 'Envie d’aller plus loin que cette fiche ?') + '</p>' +
+    '<p class="encart-approfondir-titre"><i class="bi bi-chat-dots" aria-hidden="true"></i> ' + (estLettre ? 'Pas encore satisfait de ces lettres ?' : 'Envie d’aller plus loin que cette fiche ?') + '</p>' +
     '<p class="mb-2">' + (estLettre
-      ? 'Ces deux lettres ont été écrites en une seule fois, à partir des informations de votre CV. Vous pouvez les modifier. Si elles ne vous conviennent toujours pas, vous pouvez aussi écrire votre lettre <strong>par un échange approfondi avec l’assistant</strong> : il vous pose des questions, vous choisissez le ton et les points forts, et il vous aide à trouver <strong>des exemples concrets</strong> à mettre dedans.'
+      ? 'Les deux premières lettres ont été écrites en une seule fois, à partir des informations de votre CV. Vous pouvez les modifier. Si elles ne vous conviennent toujours pas, vous pouvez aussi écrire votre lettre <strong>par un échange approfondi avec l’assistant</strong> : il vous pose des questions, vous choisissez le ton et les points forts, et il vous aide à trouver <strong>des exemples concrets</strong> à mettre dedans.'
       : 'Cette fiche a été préparée en une seule fois, à partir des informations de votre CV : c’est une base de réflexion. Dans la version approfondie, vous <strong>vous entraînez en échangeant avec l’assistant</strong> : il vous pose des <strong>questions plus pertinentes et plus pointues</strong>, vous fait répondre, vous donne des <strong>stratégies pour vous présenter</strong> et pour aborder les points délicats. Il s’appuie sur votre CV, votre lettre de motivation et, si vous en avez, une lettre de recommandation.') + '</p>' +
     '<button type="button" class="btn btn-outline-primary" onclick="' + (estLettre ? 'ouvrirLettreApprofondieDepuisRapide()' : 'ouvrirEntretienApprofondiDepuisRapide()') + '">' +
     (estLettre ? '&#9993; Ma lettre de motivation' : '&#127908; M’entraîner à l’entretien') + ' &#8594;</button>' +
@@ -43371,7 +43576,7 @@ function restaurerSession() {
 // TACHE (retour utilisateur : "je perds mes donnees en changeant de PC,
 // meme avec OneDrive en synchro") : OneDrive synchronise les FICHIERS du
 // projet (js/app.js, index.html...), jamais le localStorage du navigateur
-// -- c'est pourtant la que vit "dossier" (voir CLE_SESSION plus haut). Sans
+// -- la sauvegarde de secours reste dans l'onglet (voir CLE_SESSION plus haut). Sans
 // fichier a synchroniser, rien ne peut voyager d'un appareil a l'autre.
 // Solution : memes donnees que sauvegarderSession()/restaurerSession()
 // ci-dessus, mais dans un vrai fichier .json que la personne deplace
@@ -43582,7 +43787,7 @@ function terminerParcoursSansFenetre() {
   recommencer();
   // On ne redemarre que si la sauvegarde de secours est bien ecrite dans le navigateur : sinon elle serait perdue avec la page.
   var ecrite = false;
-  try { ecrite = localStorage.getItem(CLE_SESSION) === JSON.stringify(sauvegarde); } catch (e) { /* stockage indisponible */ }
+  try { ecrite = sessionStorage.getItem(CLE_SESSION) === JSON.stringify(sauvegarde); } catch (e) { /* stockage indisponible */ }
   if (ecrite) { redemarrerPageVierge(); }
 }
 

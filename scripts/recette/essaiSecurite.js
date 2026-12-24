@@ -293,7 +293,7 @@ async function visiterRoutes(o, saisir) {
     const cles8 = [...new Set([...connues, ...cles])];
     const modes = [['session sauvegardée piégée', (i, k) => (k === 'aps_session_sauvegarde' && session ? JSON.stringify(pieger(session, false, { n: 0 })) : JSON.stringify({ code: PAYLOADS[i % PAYLOADS.length], nom: PAYLOADS[(i + 3) % PAYLOADS.length] }))], ['codes piégés', (i) => JSON.stringify({ theme: PAYLOADS[i % PAYLOADS.length], accent: PAYLOADS[(i + 1) % PAYLOADS.length], taille: { a: 1 }, police: [1], dossier: PAYLOADS[(i + 2) % PAYLOADS.length] })], ['texte quelconque', () => 'pas du JSON {{{'], ['valeurs de mauvais type', () => '123456'], ['très long', () => '{"a":"' + 'z'.repeat(5e6) + '"}']];
     for (const [nomMode, fab] of modes) {
-      await o.p.evaluate(({ cles8, valeurs }) => { cles8.forEach((k, i) => { try { localStorage.setItem(k, valeurs[i]); } catch (e) { /* quota */ } }); }, { cles8, valeurs: cles8.map((k, i) => fab(i, k)) });
+      await o.p.evaluate(({ cles8, valeurs }) => { cles8.forEach((k, i) => { try { localStorage.setItem(k, valeurs[i]); if (k === 'aps_session_sauvegarde') { sessionStorage.setItem(k, valeurs[i]); } } catch (e) { /* quota */ } }); }, { cles8, valeurs: cles8.map((k, i) => fab(i, k)) });
       const avant = o.erreurs.length;
       await o.p.goto('http://app.local/index.html'); await o.p.waitForTimeout(2200); await o.p.evaluate(SCRIPT_BALAYAGE).catch(() => {});
       const bal = await o.p.evaluate(() => window.__balayer()).catch(() => ['page illisible']);
@@ -302,7 +302,7 @@ async function visiterRoutes(o, saisir) {
       if (bal.length) { echecs.push('code : ' + bal.join(', ')); }
       if (t.trim().length < 20) { echecs.push('accueil vide ou absent'); }
       noter('T8 stockage piégé : ' + nomMode + ' (' + cles8.length + ' clés)', echecs.length ? 'ECART' : 'ok', (echecs.length ? echecs.join(' ; ') + ' | ' : '') + 'erreurs JS au chargement : ' + (o.erreurs.length - avant) + (o.erreurs.length - avant ? ' (' + o.erreurs[avant].slice(0, 80) + ')' : ''));
-      await o.p.evaluate(() => { try { localStorage.clear(); } catch (e) { /* rien */ } });
+      await o.p.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* rien */ } });
     }
     await o.b.close();
   }

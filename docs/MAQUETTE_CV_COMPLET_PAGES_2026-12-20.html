@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les pages du CV Complet</title>
+<!--
+  Maquette du 20/12/2026 (consigne 1020). Le CV Complet aura son propre moteur de pages : feuilles découpées par l'application, aperçu identique au PDF.
+  Ce que Denis demande : fin de page anticipée (jamais une expérience coupée), « 1 sur 3 » en bas de chaque page, la page suivante commence par une rubrique complète,
+  un haut de page soigné qui montre la continuité, titre « Mon parcours professionnel » bien visible, « Profil » à la place de la phrase d'accroche.
+  Rien n'est codé. Le texte est un exemple (Camille Martin est un personnage fictif).
+-->
+<style>
+  :root { --bg:#f4f6fa; --carte:#fff; --texte:#1c2433; --doux:#5b6678; --bord:#cfd6e4; --bleu:#0d6efd; --alerte:#fff3cd; --acc:#1f4e79; }
+  body.sombre { --bg:#12161f; --carte:#1b2130; --texte:#e8ecf4; --doux:#a3adc0; --bord:#344057; --alerte:#3a3118; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--texte); line-height:1.5; }
+  main { max-width:1240px; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.5rem; margin:.4rem 0; } h2 { font-size:1.2rem; margin:1.8rem 0 .4rem; border-bottom:2px solid var(--bord); padding-bottom:.3rem; }
+  p { margin:.3rem 0 .6rem; } .doux { color:var(--doux); }
+  .carte { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:1rem; margin:.6rem 0; }
+  .note { background:var(--alerte); border-radius:8px; padding:.6rem .8rem; }
+  .theme { position:fixed; right:.8rem; top:.8rem; z-index:5; border:1px solid var(--bord); background:var(--carte); color:var(--texte); border-radius:8px; padding:.4rem .7rem; cursor:pointer; }
+  .barre-choix { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:center; position:sticky; top:0; z-index:4; background:var(--bg); padding:.5rem 0; border-bottom:1px solid var(--bord); }
+  .seg { display:inline-flex; border:1px solid var(--bord); border-radius:10px; overflow:hidden; }
+  .seg button { border:0; background:var(--carte); color:var(--texte); padding:.45rem .9rem; font-size:.95rem; cursor:pointer; }
+  .seg button.actif { background:var(--bleu); color:#fff; font-weight:700; }
+  .pastille { width:30px; height:30px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; }
+  .pastille.actif { border-color:var(--texte); }
+  .rangee { display:flex; gap:18px; flex-wrap:wrap; margin:.8rem 0; align-items:flex-start; }
+  .cadre-page { width:372px; height:526px; position:relative; box-shadow:0 2px 10px rgba(0,0,0,.25); background:#fff; overflow:hidden; flex:0 0 auto; }
+  .cadre-page > .feuille { transform:scale(.4685); transform-origin:0 0; }
+  .legende-page { width:372px; font-size:.82rem; color:var(--doux); margin-top:.25rem; }
+
+  /* La feuille A4 réelle : 794 x 1123 pixels (96 par pouce) */
+  .feuille { width:794px; height:1123px; background:#fff; color:#1d2433; font-family:"Segoe UI",Arial,sans-serif; font-size:13px; line-height:1.4; position:relative; overflow:hidden; }
+  .feuille h3 { margin:0; }
+  .pied { position:absolute; left:44px; right:44px; bottom:24px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#667; border-top:1px solid #d5dbe6; padding-top:6px; }
+  .pied b { color:var(--acc); font-weight:700; }
+  .titre-rub { color:var(--acc); text-transform:uppercase; letter-spacing:.06em; font-weight:800; font-size:13.5px; border-bottom:2px solid var(--acc); padding-bottom:3px; margin:20px 0 10px; }
+  .titre-rub.grand { font-size:17px; border-bottom-width:3px; margin-top:6px; }
+  .pastilles { display:flex; flex-wrap:wrap; gap:5px; margin:3px 0 10px; }
+  .pastilles i { font-style:normal; background:color-mix(in srgb, var(--acc) 12%, #fff); border-radius:12px; padding:1px 9px; font-size:12px; }
+  .fam { font-weight:700; font-size:12.5px; margin-top:6px; }
+  .exp { margin-bottom:13px; }
+  .exp .l1 { display:flex; justify-content:space-between; font-weight:700; font-size:13.5px; }
+  .exp .l2 { color:var(--acc); font-style:italic; margin:0 0 2px; }
+  .exp ul { margin:2px 0 0 18px; padding:0; } .exp li { margin:1px 0; }
+  .exp .suite { font-weight:400; font-style:italic; color:var(--acc); font-size:12px; border:1px solid var(--acc); border-radius:10px; padding:0 7px; margin-left:6px; }
+  .exp.reprise { border-left:3px solid var(--acc); padding-left:10px; margin-left:-13px; }
+  .exp .renvoi { margin:5px 0 0 18px; font-size:11.5px; font-style:italic; color:var(--acc); }
+  .exp.coupee { border-bottom:1px dashed var(--acc); padding-bottom:6px; }
+  .ligne2 { display:flex; justify-content:space-between; }
+  .photo { width:92px; height:92px; border-radius:50%; background:#cdd6e4; position:relative; overflow:hidden; flex:0 0 auto; }
+  .photo:before { content:""; position:absolute; left:30px; top:18px; width:32px; height:32px; border-radius:50%; background:#9aa7bd; }
+  .photo:after { content:""; position:absolute; left:14px; top:56px; width:64px; height:60px; border-radius:50%; background:#9aa7bd; }
+
+  /* Allure A : bandeau */
+  .A .haut1 { background:var(--acc); color:#fff; height:178px; padding:30px 44px; display:flex; gap:24px; align-items:center; }
+  .A .haut1 .nom { font-size:32px; font-weight:800; line-height:1.1; } .A .haut1 .metier { font-size:17px; opacity:.92; margin:4px 0 8px; } .A .haut1 .contact { font-size:12.5px; opacity:.95; }
+  .A .corps { padding:8px 44px 0; }
+  .A .hautN { background:var(--acc); color:#fff; height:68px; padding:0 44px; display:flex; justify-content:space-between; align-items:center; }
+  .A .hautN b { font-size:17px; } .A .hautN span { font-size:13px; opacity:.92; }
+  .A .corpsN { padding:6px 44px 0; }
+  .A .photo { border:3px solid rgba(255,255,255,.7); }
+
+  /* Allure B : colonne, avec une fine bande qui continue sur les pages suivantes */
+  .B .col1 { position:absolute; left:0; top:0; bottom:0; width:240px; background:var(--acc); color:#fff; padding:36px 22px; }
+  .B .col1 .photo { margin:0 auto 18px; border:3px solid rgba(255,255,255,.7); }
+  .B .col1 h4 { margin:18px 0 6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.07em; border-bottom:1px solid rgba(255,255,255,.5); padding-bottom:3px; }
+  .B .col1 p { margin:2px 0; font-size:12.5px; }
+  .B .main1 { position:absolute; left:240px; right:0; top:0; bottom:0; padding:30px 40px 0 36px; }
+  .B .main1 .nom { font-size:30px; font-weight:800; color:var(--acc); line-height:1.1; } .B .main1 .metier { font-size:16px; color:#455; margin:3px 0 4px; }
+  .B .bande { position:absolute; left:0; top:0; bottom:0; width:52px; background:var(--acc); color:#fff; text-align:center; }
+  .B .bande .mono { margin-top:30px; font-weight:800; font-size:17px; letter-spacing:.04em; border:2px solid #fff; border-radius:50%; width:38px; height:38px; line-height:34px; margin-left:auto; margin-right:auto; }
+  .B .bande .num { position:absolute; bottom:26px; left:0; right:0; font-size:13px; font-weight:700; }
+  .B .mainN { position:absolute; left:52px; right:0; top:0; bottom:0; padding:26px 44px 0 40px; }
+  .B .rappel { display:flex; justify-content:space-between; font-size:12px; color:#667; border-bottom:1px solid #d5dbe6; padding-bottom:5px; margin-bottom:6px; }
+  .B .rappel b { color:var(--acc); }
+  .B .pied { left:92px; }
+  .B.p1 .pied { left:280px; }
+
+  /* Allure C : épurée */
+  .C .haut1 { padding:40px 52px 14px; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid var(--acc); margin:0 52px; padding-left:0; padding-right:0; }
+  .C .haut1 .nom { font-size:36px; font-weight:300; letter-spacing:.02em; line-height:1.1; color:#1d2433; } .C .haut1 .nom b { font-weight:800; }
+  .C .haut1 .metier { font-size:17px; color:var(--acc); margin:4px 0 6px; font-weight:600; } .C .haut1 .contact { font-size:12.5px; color:#556; }
+  .C .corps { padding:2px 52px 0; }
+  .C .hautN { margin:30px 52px 0; padding-bottom:7px; border-bottom:3px solid var(--acc); display:flex; justify-content:space-between; align-items:baseline; }
+  .C .hautN b { font-size:15px; } .C .hautN span { font-size:12px; color:var(--acc); font-weight:700; text-transform:uppercase; letter-spacing:.07em; }
+  .C .corpsN { padding:4px 52px 0; }
+  .C .pied { left:52px; right:52px; justify-content:center; gap:14px; border-top:0; }
+  .C .pied:before, .C .pied:after { content:""; flex:1; height:1px; background:#d5dbe6; }
+  .C .titre-rub { border-bottom:0; position:relative; padding-bottom:0; }
+  .C .titre-rub:after { content:""; display:block; width:46px; height:3px; background:var(--acc); margin-top:3px; }
+  .C .titre-rub.grand { font-size:19px; }
+  ul.q { margin:6px 0 0; padding:0 0 0 20px; } ul.q li { margin:3px 0; }
+</style>
+</head>
+<body>
+<button class="theme" type="button" onclick="document.body.classList.toggle('sombre')">Clair / sombre</button>
+<main>
+<h1>Maquette : les pages du CV Complet</h1>
+<p class="doux">Des feuilles A4 dessinées à la vraie taille puis réduites. Choisissez une allure et une couleur : les trois pages changent. Dans l’application, l’aperçu montrera exactement ces feuilles, et le PDF aussi. Rien n’est codé.</p>
+
+<div class="carte note"><strong>Ce que la maquette règle :</strong> la fin de page est prévue (une expérience n’est jamais coupée), chaque page porte « 1 sur 3 » en bas, la page suivante commence par une rubrique complète sous un haut de page soigné, « Mon parcours professionnel » se voit bien, et « Profil » remplace la phrase d’accroche.</div>
+
+<div class="barre-choix">
+  <span><b>Allure :</b> <span class="seg" id="segAllure"><button type="button" class="actif" data-a="A">A. Bandeau</button><button type="button" data-a="B">B. Colonne</button><button type="button" data-a="C">C. Épurée</button></span></span>
+  <span><b>Couleur :</b> <button class="pastille actif" style="background:#1f4e79" data-c="#1f4e79" title="Bleu" aria-label="Bleu"></button><button class="pastille" style="background:#2f6b4f" data-c="#2f6b4f" title="Vert" aria-label="Vert"></button><button class="pastille" style="background:#7a2e3d" data-c="#7a2e3d" title="Bordeaux" aria-label="Bordeaux"></button><button class="pastille" style="background:#2f3b52" data-c="#2f3b52" title="Ardoise" aria-label="Ardoise"></button></span>
+  <span><b>Si une expérience est trop longue :</b> <span class="seg" id="segCoupe"><button type="button" class="actif" data-k="0">Elle passe entière</button><button type="button" data-k="1">Elle est coupée proprement</button></span></span>
+  <span class="doux" id="descAllure"></span>
+</div>
+
+<div class="rangee" id="pages"></div>
+
+<h2>Questions pour vous</h2>
+<div class="carte">
+  <ol>
+    <li><strong>Quelle allure</strong> vous plaît le plus : A (bandeau), B (colonne avec une fine bande qui continue), C (épurée) ? Ou un mélange ?</li>
+    <li><strong>Le début des expériences :</strong> ici « Mon parcours professionnel » commence en page 1 dès qu’il y a de la place, avec seulement des expériences entières. Préférez-vous cela, ou que les expériences commencent toujours sur une nouvelle page, en page 2 ?</li>
+    <li><strong>Le bas de page :</strong> « 1 sur 3 » comme dessiné, ou « Page 1 sur 3 » ?</li>
+    <li><strong>Le haut des pages suivantes :</strong> le nom, le métier et le titre de la rubrique (avec « suite » quand elle continue) vous conviennent-ils ?</li>
+    <li><strong>Les modèles actuels du CV Complet</strong> (ceux de l’étape 1) : on les garde à côté de ces nouvelles allures, ou on les retire pour ne garder que celles-ci ?</li>
+  </ol>
+</div>
+</main>
+
+<script>
+var D = {
+  nom: 'Camille MARTIN', metier: 'Agent polyvalent', adresse: 'Limoges (87000)', tel: '06 00 00 00 00', mail: 'camille@exemple.fr',
+  profil: 'Agent polyvalent avec sept ans d’expérience en commerce de proximité et en restauration. Sérieuse, ponctuelle et à l’écoute, j’aime le contact avec le public et le travail bien rangé. Je sais tenir une caisse, préparer des commandes et former les nouveaux arrivants.',
+  familles: [
+    ['Savoir-faire', ['Tenir une caisse', 'Accueillir et orienter le public', 'Préparer des commandes', 'Ranger et réapprovisionner les rayons', 'Suivre les stocks', 'Nettoyer et entretenir les locaux', 'Former les nouveaux arrivants', 'Répondre au téléphone']],
+    ['Qualités', ['Sens du contact', 'Rigueur', 'Ponctualité', 'Travail en équipe', 'Autonomie', 'Organisation']],
+    ['Savoirs', ['Règles d’hygiène', 'Sécurité des personnes', 'Logiciel de caisse', 'Gestion simple des stocks']]
+  ],
+  langues: 'Anglais, niveau B1', loisirs: 'Course à pied, cuisine',
+  formations: [['CAP Employé polyvalent', 'Centre de formation exemple', '2021'], ['Brevet des collèges', 'Collège exemple', '2016']],
+  miss: ['Accueillir et orienter le public', 'Tenir la caisse et contrôler les encaissements', 'Ranger et réapprovisionner les rayons', 'Préparer les commandes des clients', 'Nettoyer et entretenir les locaux', 'Former les nouvelles personnes arrivées', 'Suivre les stocks et signaler les manques', 'Répondre au téléphone et prendre des messages'],
+  exps: [['Agent polyvalent', 'Entreprise exemple, Limoges', '2022 à 2024'], ['Employée de restauration', 'Restaurant exemple, Limoges', '2021 à 2022'], ['Vendeuse', 'Boutique exemple, Limoges', '2020 à 2021'], ['Aide à domicile', 'Association exemple, Limoges', '2019 à 2020'], ['Employée de rayon', 'Magasin exemple, Limoges', '2018 à 2019'], ['Hôtesse de caisse', 'Supermarché exemple, Limoges', '2017 à 2018'], ['Équipière polyvalente', 'Snack exemple, Limoges', '2016 à 2017'], ['Livreuse', 'Société exemple, Limoges', '2015 à 2016'], ['Stagiaire en magasin', 'Magasin exemple, Limoges', '2014 à 2015']]
+};
+var NB = 3;
+function pasteil(l) { return '<div class="pastilles">' + l.map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</div>'; }
+function competences(tout) {
+  return D.familles.map(function (f) { return '<div class="fam">' + f[0] + '</div>' + pasteil(f[1]); }).join('');
+}
+function exp(i) {
+  var e = D.exps[i];
+  return '<div class="exp"><div class="l1"><span>' + e[0] + '</span><span>' + e[2] + '</span></div><p class="l2">' + e[1] + '</p><ul>' + D.miss.slice(0, 6).map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul></div>';
+}
+var COUPE = false;
+function expPartie(i, de, a, suite) {
+  var e = D.exps[i];
+  var tete = '<div class="l1"><span>' + e[0] + (suite ? ' <em class="suite">suite</em>' : '') + '</span><span>' + e[2] + '</span></div><p class="l2">' + e[1] + '</p>';
+  return '<div class="exp' + (suite ? ' reprise' : ' coupee') + '">' + tete + '<ul>' + D.miss.slice(de, a).map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>' + (suite ? '' : '<div class="renvoi">La suite de cette expérience est page suivante</div>') + '</div>';
+}
+function p1Exps() { return COUPE ? expsDe(0, 2) + expPartie(2, 0, 3, false) : expsDe(0, 3); }
+function p2Exps() { return COUPE ? expPartie(2, 3, 6, true) + expsDe(3, 7) : expsDe(3, 8); }
+function p3Exps() { return COUPE ? expsDe(7, 9) : expsDe(8, 9); }
+function expsDe(a, b) { var h = ''; for (var i = a; i < b; i++) { h += exp(i); } return h; }
+function pied(n) { return '<div class="pied"><span><b>' + D.nom + '</b></span><span>' + n + ' sur ' + NB + '</span></div>'; }
+function fin() {
+  return '<div class="titre-rub">Formations</div>' + D.formations.map(function (f) { return '<div class="ligne2"><span><b>' + f[0] + '</b>, ' + f[1] + '</span><span>' + f[2] + '</span></div>'; }).join('') +
+    '<div class="titre-rub">Langues</div><div>' + D.langues + '</div><div class="titre-rub">Centres d’intérêt</div><div>' + D.loisirs + '</div>';
+}
+var ALLURES = {
+  A: { desc: 'Un grand bandeau de couleur en page 1, un bandeau plus fin en haut des pages suivantes.', pages: function () {
+    var h1 = '<div class="feuille A"><div class="haut1"><div class="photo"></div><div><div class="nom">' + D.nom + '</div><div class="metier">' + D.metier + '</div><div class="contact">' + D.tel + ' · ' + D.mail + ' · ' + D.adresse + '</div></div></div>' +
+      '<div class="corps"><div class="titre-rub">Profil</div><p>' + D.profil + '</p><div class="titre-rub">Mes compétences</div>' + competences() + '<div class="titre-rub grand">Mon parcours professionnel</div>' + p1Exps() + '</div>' + pied(1) + '</div>';
+    var h2 = '<div class="feuille A"><div class="hautN"><b>' + D.nom + '</b><span>' + D.metier + ' · ' + D.tel + '</span></div><div class="corpsN"><div class="titre-rub grand">Mon parcours professionnel, suite</div>' + p2Exps() + '</div>' + pied(2) + '</div>';
+    var h3 = '<div class="feuille A"><div class="hautN"><b>' + D.nom + '</b><span>' + D.metier + ' · ' + D.tel + '</span></div><div class="corpsN"><div class="titre-rub grand">Mon parcours professionnel, suite</div>' + p3Exps() + fin() + '</div>' + pied(3) + '</div>';
+    return [h1, h2, h3]; } },
+  B: { desc: 'Colonne de couleur en page 1 ; sur les pages suivantes, une fine bande de couleur avec les initiales et le numéro de page.', pages: function () {
+    var h1 = '<div class="feuille B p1"><div class="col1"><div class="photo"></div><h4>Contact</h4><p>' + D.tel + '</p><p>' + D.mail + '</p><p>' + D.adresse + '</p><h4>Langues</h4><p>' + D.langues + '</p><h4>Centres d’intérêt</h4><p>' + D.loisirs + '</p></div>' +
+      '<div class="main1"><div class="nom">' + D.nom + '</div><div class="metier">' + D.metier + '</div><div class="titre-rub">Profil</div><p>' + D.profil + '</p><div class="titre-rub">Mes compétences</div>' + competences() + '<div class="titre-rub grand">Mon parcours professionnel</div>' + p1Exps() + '</div>' + pied(1) + '</div>';
+    var bande = function (n) { return '<div class="bande"><div class="mono">CM</div><div class="num">' + n + '</div></div>'; };
+    var h2 = '<div class="feuille B">' + bande(2) + '<div class="mainN"><div class="rappel"><b>' + D.nom + '</b><span>' + D.metier + '</span></div><div class="titre-rub grand">Mon parcours professionnel, suite</div>' + p2Exps() + '</div>' + pied(2) + '</div>';
+    var h3 = '<div class="feuille B">' + bande(3) + '<div class="mainN"><div class="rappel"><b>' + D.nom + '</b><span>' + D.metier + '</span></div><div class="titre-rub grand">Mon parcours professionnel, suite</div>' + p3Exps() + fin() + '</div>' + pied(3) + '</div>';
+    return [h1, h2, h3]; } },
+  C: { desc: 'Sobre : beaucoup de blanc, un filet de couleur, le numéro de page au centre entre deux traits.', pages: function () {
+    var h1 = '<div class="feuille C"><div class="haut1"><div><div class="nom"><b>Camille</b> Martin</div><div class="metier">' + D.metier + '</div><div class="contact">' + D.tel + ' · ' + D.mail + ' · ' + D.adresse + '</div></div><div class="photo"></div></div>' +
+      '<div class="corps"><div class="titre-rub">Profil</div><p>' + D.profil + '</p><div class="titre-rub">Mes compétences</div>' + competences() + '<div class="titre-rub grand">Mon parcours professionnel</div>' + p1Exps() + '</div>' + pied(1) + '</div>';
+    var h2 = '<div class="feuille C"><div class="hautN"><b>' + D.nom + ', ' + D.metier + '</b><span>Mon parcours professionnel</span></div><div class="corpsN"><div class="titre-rub grand">Mon parcours professionnel, suite</div>' + p2Exps() + '</div>' + pied(2) + '</div>';
+    var h3 = '<div class="feuille C"><div class="hautN"><b>' + D.nom + ', ' + D.metier + '</b><span>Mon parcours professionnel, suite</span></div><div class="corpsN"><div class="titre-rub grand">Mon parcours professionnel, suite</div>' + p3Exps() + fin() + '</div>' + pied(3) + '</div>';
+    return [h1, h2, h3]; } }
+};
+var etat = { a: 'A', c: '#1f4e79' };
+var LEG = ['Page 1 : la personne, son profil, ses compétences, puis les premières expériences', 'Page 2 : la suite (ou la reprise d’une expérience coupée, avec « suite »)', 'Page 3 : la fin, puis formations, langues, centres d’intérêt'];
+function dessiner() {
+  document.documentElement.style.setProperty('--acc', etat.c);
+  var al = ALLURES[etat.a]; document.getElementById('descAllure').textContent = al.desc;
+  document.getElementById('pages').innerHTML = al.pages().map(function (h, i) { return '<div><div class="cadre-page">' + h + '</div><div class="legende-page">' + LEG[i] + '</div></div>'; }).join('');
+}
+document.querySelectorAll('#segAllure button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segAllure button').forEach(function (x) { x.classList.remove('actif'); }); b.classList.add('actif'); etat.a = b.getAttribute('data-a'); dessiner(); }; });
+document.querySelectorAll('.pastille').forEach(function (b) { b.onclick = function () { document.querySelectorAll('.pastille').forEach(function (x) { x.classList.remove('actif'); }); b.classList.add('actif'); etat.c = b.getAttribute('data-c'); dessiner(); }; });
+document.querySelectorAll('#segCoupe button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segCoupe button').forEach(function (x) { x.classList.remove('actif'); }); b.classList.add('actif'); COUPE = b.getAttribute('data-k') === '1'; dessiner(); }; });
+dessiner();
+</script>
+</body>
+</html>

@@ -83,3 +83,15 @@ test('freins : niveau vital sur faim / logement / violences / sante / addiction'
   const vitaux = clesFichier.filter((cle) => FREINS_REPERTOIRE[cle].niveau === 'vital').sort();
   assert.deepEqual(vitaux, ['addiction', 'alimentaire', 'hebergement', 'sante', 'violences']);
 });
+
+test('un code de frein écrit autrement par l’assistant est reconnu', () => {
+  const source = moduleTexte.split('function _regardExterieurCodeFrein(brut) {')[1].split(/\r?\n}\r?\n/)[0];
+  const labels = Object.fromEntries(codesLabels.map((c) => [c, c]));
+  const reconnaitre = new Function('_REGARD_EXTERIEUR_FREINS_LABELS', 'brut', source).bind(null, labels);
+  assert.equal(reconnaitre('garde_enfants'), 'gardeEnfants');
+  assert.equal(reconnaitre('Garde d’enfants'), '');
+  assert.equal(reconnaitre(' Hébergement '), 'hebergement');
+  assert.equal(reconnaitre('endettement_administratif'), 'endettementAdministratif');
+  assert.equal(reconnaitre('inconnu'), '');
+  assert.equal(reconnaitre(undefined), '');
+});

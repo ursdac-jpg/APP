@@ -27,6 +27,12 @@ var _mgRendus = {};                   // id d'un modèle gardé -> le rendu de s
 var _mgMinuteurEssai = null;          // pendant l'essai : surveille le style affiché pour tenir à jour « Gardé » / « Garder ce modèle »
 var _mgSigAffichee = '';
 
+// La phrase qui dit que le mini CV (A5) existe aussi, reprise partout où l'on invite à regarder nos modèles (une seule source, consigne 1019). `dansEssai` : on est déjà sur le CV d'exemple.
+function mgPhraseA5(dansEssai) {
+  return 'Vous pouvez aussi faire un <strong>mini CV au format A5</strong>, une demi-feuille à donner en main propre : ' +
+    (dansEssai ? 'cliquez sur « A5 », à côté de « A4 ».' : 'dans l’essai, cliquez sur « A5 », à côté de « A4 ».');
+}
+
 /* ---------- Mémoire (disquette) ---------- */
 function mgExporterEtatPourSauvegarde() { return _mgListe.length ? { liste: JSON.parse(JSON.stringify(_mgListe)) } : null; }
 function mgRestaurerEtatDepuisSauvegarde(etat) { _mgListe = mgNormaliserListe(etat && etat.liste); }
@@ -87,7 +93,8 @@ function _mgChoisiCourant() {
 }
 // « Récupérer votre CV » (Reformuler) : les modèles gardés en petites vignettes, un clic en choisit un (celui où le texte de la personne apparaîtra) ; sans modèle gardé, de quoi en regarder.
 function _mgHtmlChoixSortie(invitation) {
-  var entete = invitation ? '' : '<p class="mb-2"><strong>Quel modèle vous plaît ?</strong> Regardez-en dès maintenant et gardez-en <strong>jusqu’à ' + MG_MAX + '</strong> : vous les retrouverez avec votre vrai texte. Vous pouvez aussi choisir plus tard.</p>';
+  var entete = invitation ? '' : '<p class="mb-2"><strong>Quel modèle vous plaît ?</strong> Regardez-en dès maintenant et gardez-en <strong>jusqu’à ' + MG_MAX + '</strong> : vous les retrouverez avec votre vrai texte. Vous pouvez aussi choisir plus tard.</p>' +
+    '<p class="small mb-2" style="color:var(--text-muted);">' + mgPhraseA5(false) + '</p>';
   if (!_mgListe.length) {
     return '<div id="blocMgVoirModeles" style="margin-top:.6rem;">' + entete +
       (invitation ? '' : '<p class="small mb-2" style="color:var(--text-muted);">Aucun modèle gardé pour l’instant.</p>') +
@@ -123,6 +130,7 @@ function mgHtmlInvitation() {
   return '<div class="cv-section text-center" id="mgInvitation" style="margin-top:1rem;">' +
     '<h2 style="font-size:1.1rem;">Envie de voir nos modèles de CV ? <span class="small" style="font-weight:400;color:var(--text-muted);">(si vous voulez)</span></h2>' +
     '<p class="small mb-2" style="color:var(--text-muted);">Regardez ce que donnera votre CV <strong>avant de choisir une voie</strong>, même sans avoir déposé de CV. Gardez jusqu’à ' + MG_MAX + ' modèles : vous les retrouverez, avec votre texte, à la fin du parcours. Ce n’est pas une étape : vous pouvez aussi enchaîner directement.</p>' +
+    '<p class="small mb-2" style="color:var(--text-muted);">' + mgPhraseA5(false) + '</p>' +
     _mgHtmlChoixSortie(true) + '</div>';
 }
 // Les boutons de ce bloc (chaque { id, action }) et le dessin des petites images une fois le bloc posé dans la page.
@@ -150,6 +158,7 @@ function mgHtmlBlocIntro(sortie) {
   return '<div class="cv-section text-center" id="blocMgVoirModeles" style="margin-top:1rem;">' +
     '<h2 style="font-size:1.1rem;"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Voir nos modèles de CV</h2>' +
     '<p class="small mb-2" style="color:var(--text-muted);">Regardez ce que donnera votre CV, avant de remplir quoi que ce soit. <strong>Gardez jusqu’à ' + MG_MAX + ' modèles</strong> : vous les retrouverez, avec votre texte, au moment de choisir la mise en page.</p>' +
+    '<p class="small mb-2" style="color:var(--text-muted);">' + mgPhraseA5(false) + '</p>' +
     // Petit film « Voir quelques modèles de CV » (05/12/2026, consigne 720) : ce qui existe, avant de cliquer sur « Regarder nos modèles » (le film « Voir comment choisir un modèle » reste dans l'essai).
     (typeof htmlVideoGeste === 'function' ? '<div style="max-width:720px;margin:.6rem auto;text-align:left;">' + htmlVideoGeste('richesse-modeles') + '</div>' : '') +
     garde +
@@ -237,7 +246,7 @@ function mgSurNavigation(route) {
 
 function mgHtmlBandeauEssai() {
   return '<div class="cv-section" id="mgBandeauEssai" role="note" style="border-left:4px solid var(--warning-border);background:var(--warning-bg-subtle);">' +
-    '<p class="mb-0" style="color:var(--warning-strong);"><strong><i class="bi bi-clipboard-check" aria-hidden="true"></i> Ceci est un CV d’exemple.</strong> Vos informations ne sont pas encore remplies : vous voyez simplement nos modèles. Gardez ceux qui vous plaisent (jusqu’à ' + MG_MAX + '), vous les retrouverez avec votre texte.</p></div>' +
+    '<p class="mb-0" style="color:var(--warning-strong);"><strong><i class="bi bi-clipboard-check" aria-hidden="true"></i> Ceci est un CV d’exemple.</strong> Vos informations ne sont pas encore remplies : vous voyez simplement nos modèles. Gardez ceux qui vous plaisent (jusqu’à ' + MG_MAX + '), vous les retrouverez avec votre texte. ' + mgPhraseA5(true) + '</p></div>' +
     (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('modele') : '');
 }
 function mgBarreEssai() {

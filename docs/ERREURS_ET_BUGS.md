@@ -1,5 +1,54 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## Confidentialité : une promesse contredite par le comptage des usages (24/12/2026, corrigé)
+
+- **Symptôme** : la fenêtre disait « Rien d'autre n'est jamais envoyé automatiquement » alors que l'application compte les usages (dont les mots tapés dans la recherche).
+- **Cause** : le suivi d'usage a changé après la validation du texte, sans relire les promesses affichées.
+- **Règle** : tout nouvel envoi (mesure, formulaire, service extérieur) se compare aux phrases de « Confidentialité » et de « Introduction ».
+
+## 2026-12-24 : la session terminée restait dans le navigateur, même après fermeture
+
+- Symptôme : après « J’ai fini » ou « Tout effacer », nom, CV et lettres restaient sur l’appareil ; « Restaurer » les redonnait à la personne suivante d’un poste partagé.
+- Cause : la sauvegarde de secours était écrite dans le stockage durable du navigateur, contrairement à ce que dit la page « Confidentialité ».
+- Correction : la sauvegarde reste dans l’onglet (`sessionStorage`) ; les anciennes sont effacées au chargement.
+- Règle : aucune donnée personnelle dans le stockage durable.
+
+## 2026-12-24 : « femme de ménage » ne montrait pas le ménage à domicile à l’accueil
+
+- Symptôme : la recherche de l’accueil montrait des agents d’entretien (ascenseurs, voirie, piscines), pas « Employé de ménage à domicile » ; le titre « Metiers qui pourraient vous correspondre » était sans accent.
+- Cause : le mot du quotidien ne menait qu’à « agent d’entretien ».
+- Correction : `ALIAS_METIERS_COURANTS` accepte plusieurs intitulés ; « Femme de ménage » et « Homme de ménage » ajoutés à `NOMS_COURANTS_METIERS`.
+
+## 24/12/2026 : une condition prenait la place d’une piste puis disparaissait (corrigé)
+
+**Symptômes** : « Ne pas travailler la nuit » était comptée parmi les pistes (« 4 pistes en tout ») ; en quatrième position, elle n’arrivait plus dans la demande de comparaison.
+**Cause** : les trois places étaient données dans l’ordre d’arrivée, sans regarder l’étiquette ; les conditions n’étaient lues que parmi les trois.
+**Règle** : une condition (`frein_ou_etape`) n’est pas une piste : elle passe après, et se lit aussi parmi les pistes de côté (`ecran0bisFreins`).
+
+## 23/12/2026 : « aide à domicile » ne menait qu’au ménage (corrigé)
+
+**Symptômes** : « Chercher un métier » proposait, pour « aide à domicile », un poste de responsable et l’employé de ménage, jamais l’aide aux personnes âgées ; la présentation annonçait que « auxiliaire de vie » et « aide à domicile » menaient au même métier.
+**Cause** : le répertoire officiel range « Aide à domicile » avec le ménage et n’a pas « Auxiliaire de vie » seul.
+**Règle** : quand une présentation cite des exemples de recherche, les taper. Les mots de tous les jours vont dans `NOMS_COURANTS_METIERS` (data/comprendreMetiersTextes.js).
+
+## 23/12/2026 : numéros de sécurité sociale et d’allocataire jamais masqués (corrigé)
+
+**Symptômes** : « Masquer les numéros et courriels » laissait « Allocataire n° 1234567 B » ; aucun dépôt de document ne proposait de retirer un numéro de sécurité sociale.
+**Cause** : les règles ne connaissaient que téléphone, courriel et IBAN.
+**Règle** : une seule fonction, `detecterIdentifiants` (data/metiers.js), pour le repérage et le masquage.
+
+## 23/12/2026 : le nom de la personne partait dans une lettre de recommandation (corrigé)
+
+**Symptômes** : après « Retirer toutes les informations sensibles », « Mme Morel » restait dans le message copié pour l’assistant.
+**Cause** : le repérage travaille document par document ; un nom de famille seul, sans prénom ni courriel à côté, n’était pas reconnu.
+**Règle** : ce que l’application sait déjà de la personne (nom, prénom saisis ou lus sur le CV) se cherche dans tout document déposé ensuite (`nomsDeLaPersonneDans`). Reste non couvert : un document déposé AVANT le CV.
+
+## 23/12/2026 : un frein signalé par l’assistant disparaissait (corrigé)
+
+**Symptômes** : « Aller plus loin » : la garde d’enfant était signalée par l’assistant, aucune ressource ne s’affichait.
+**Cause** : code écrit `garde_enfants` au lieu de `gardeEnfants`, rejeté sans rien dire.
+**Règle** : un code de liste fermée venant d’un assistant se compare sans tenir compte des majuscules, accents, tirets et espaces.
+
 ## 20/12/2026 : en Mini CV (A5), la pastille « Couleur » restait bleue (corrigé)
 
 **Symptômes** : le CV arrivait violet ou vert avec le modèle choisi ou le dé, la pastille à côté de « Couleur » ne changeait pas.
@@ -618,3 +667,57 @@ Symptôme : la fin de l’aide au permis de France Travail et le plafond du chô
 Symptômes : côte à côte, celui de gauche écrit bien plus petit (modèles Épuré, Ovales) ; dans Word, colonne de couleur et nom invisibles (Colonne), second exemplaire remonté sur le premier (Rectangles couché), ronds à cheval sur la ligne de coupe (Ovales), petit carré blanc des ciseaux, fond gris perdu à un par feuille (Cartes).
 Causes : la ligne côte à côte donnait à chacun la hauteur du voisin pendant l'ajustement du texte ; l'export Word prenait la mini page pour un bloc ordinaire (fond posé par-dessus les formes, formes non coupées au bord, rangée sans hauteur, faux élément des ciseaux exporté).
 Corrigé : `align-items: flex-start` (cvPdfTemplateA5.js) et règles propres à la mini page (wordExtracteur.js). Vérifié sur les 17 modèles, debout et couché, un et deux par feuille, avec et sans photo, fichiers ouverts dans Word et regardés.
+
+## 21/12/2026 : modèle à colonne colorée, texte écrit deux fois dans le PDF
+
+Symptôme : sur « Colonne » (Créatif), le titre et la phrase d’accroche réapparaissaient plus bas dans le PDF, pas à l’écran.
+Cause : la copie qui sert au texte à deux tons était forcée en « display: block » à l’impression, alors que l’en-tête est rangé en colonnes.
+Corrigé : règle retirée (cvPdfTemplateMaquette.js, deux endroits) ; test de garde dans tests/texteHors.test.js. Règle : tout changement d’en-tête se contrôle aussi sur le PDF, pas seulement à l’écran.
+
+## 21/12/2026 : Word du CV « Complet » réduit à la première page
+
+Symptôme : le fichier Word ne contenait que les premières expériences (jamais mis en ligne).
+Cause : le découpage en pages ajouté la veille crée plusieurs feuilles, et l'export Word ne lisait que la première.
+Corrigé : une page Word par feuille (wordExtracteur.js, wordPaquet.js) ; contrôlé sur les 40 modèles, fichiers ouverts dans Word.
+
+## 21/12/2026 : Word différent de l'aperçu sur trois modèles (défauts plus anciens)
+
+Symptômes : modèle « Colonne » (Créatif), métier coupé (« POLYVALEN / T ») ; « Frise » (Sobre), grand blanc sous l'en-tête ; « Photo et frise », points de frise posés sur les formations.
+Causes : la largeur de colonne (curseur) n'était pas mémorisée, le Word et un aperçu rouvert repartaient de 35 % ; l'en-tête placé à la page restait dans une case de tableau et sa place comptait deux fois ; le Word dessinait un point que la page cache.
+Corrigé : largeur mémorisée (cvPdfPanneauReglages.js) ; en-tête sorti du tableau et points cachés ignorés (wordExtracteur.js).
+
+## 21/12/2026 : CV « Complet » incomplet
+
+Symptômes : 10 compétences affichées sur 24 ; missions des formations et certifications absentes ; avec beaucoup de compétences, le bas de la colonne étroite coupé (jamais mis en ligne).
+Cause : limite héritée de l’ancien « CV Intégral » sur 2 pages ; option pensée pour le CV d’une page ; seule la partie large était découpée en pages.
+Corrigé : plus de limite (composeurComposition.js), missions montrées par défaut (cvPdfPanneauReglages.js), trop-plein de la colonne reporté dans la partie large (cvPdfCompletPages.js). Règle : un CV « complet » se contrôle avec un dossier très rempli, tout élément saisi recherché sur la page.
+
+## 22/12/2026 : Mini CV, expériences et formations disparues après un modèle Créatif
+
+Symptômes : après avoir choisi un modèle Créatif (« Colonne à vague ») en A4, puis le Mini CV, les modèles A5 à une seule zone (Cartes, Épuré, Rectangles...) n'affichaient plus ni les expériences ni les formations.
+Cause : l'ordre des rubriques gardé du modèle A4 range expériences et formations dans la zone « droite » ; un modèle A5 à une seule zone n'a pas de zone « droite », elles n'étaient donc posées nulle part.
+Corrigé : pour un modèle à une seule zone, l'ordre de « droite » est ajouté à « gauche » (_pdfA5OrdreZones, cvPdfModelesA5.js), test dans modelesMiniCv.test.js. Règle : un réglage gardé d'un modèle à l'autre se contrôle sur un modèle à une zone ET sur un modèle à deux zones.
+
+## 22/12/2026 : modèles PDF seulement, coordonnées absentes, adresse coupée et page blanche
+
+Symptômes : en A5, l'Affiche n'avait ni téléphone ni courriel ; en A5 debout, l'adresse courriel du Journal était coupée en deux ; en A4 une page, Bento et Plan de métro imprimaient une 2e page blanche.
+Causes : coordonnées oubliées dans l'en-tête sur mesure de l'Affiche A5 ; colonne trop étroite ; marge du haut de l'en-tête qui sortait de la page (fusion des marges) et la poussait de 26 et 34 px.
+Corrigé : cvPdfModelesA5.js et cvPdfCompletModeles.js. Trouvé par la vérification de lecture des PDF (scripts/rendu/verifierLecturePdf.js). Règle : tout en-tête dessiné sur mesure se contrôle sur le texte extrait du PDF (coordonnées présentes) et sur le nombre de pages imprimées.
+
+## 24/12/2026 : Mini CV « Classique », texte noir illisible sur une colonne foncée
+
+Symptômes : après un modèle A4, le Mini CV « Classique » montrait une colonne bleu nuit avec un texte presque noir (vu pendant la préparation d'une maquette, pas à chaque fois).
+Cause : le réglage « texte noir » gardé d'un modèle A4 à colonne claire s'appliquait à la couleur foncée du Mini CV.
+Corrigé : `cvPdfTemplateA5.js` ne garde le noir que s'il se lit sur la couleur (contraste d'au moins 4,5), sinon le texte est blanc.
+
+## 24/12/2026 : CV « Billet de voyage », une page blanche en plus dans le PDF
+
+Symptômes : en « une page », le PDF du Billet de voyage comptait une deuxième page vide, et le billet touchait le haut de la feuille.
+Cause : la marge du haut du billet sortait de la page (fusion des marges) et la poussait.
+Corrigé : `display: flow-root` sur la page de ce modèle (cvPdfCompletModelesIdees.js). Même piège que le 22/12 (Bento, Plan de métro) : un en-tête avec une marge haute se contrôle sur le nombre de pages du PDF.
+
+## 24/12/2026 : Mini CV, une deuxième page dans le PDF pour moins d'un pixel
+
+Symptômes : certains Mini CV bien remplis donnaient un PDF de deux pages, alors que la feuille paraissait entière à l'écran.
+Cause : l'ajustement du texte tolérait un dépassement d'un pixel ; à l'impression, moins d'un pixel suffit à passer à la page suivante.
+Corrigé : `_pdfA5AjusterALaPage` mesure la hauteur au dixième de pixel (tolérance 0,25). Règle : un ajustement à la feuille se contrôle sur le nombre de pages du PDF, pas seulement à l'écran.

@@ -1,6 +1,7 @@
 /* Lance le banc de rendu des modèles de CV (scripts/rendu/banc.js) dans le navigateur de test, SANS serveur de développement.
    Utilisation : node scripts/rendu/lancerBanc.js verifier      (compare au registre : liste les écarts)
                  node scripts/rendu/lancerBanc.js regenerer     (écrit registre.json, capacités et les miniatures dans scripts/rendu/sortie/)
+                 node scripts/rendu/lancerBanc.js regenerer complet   (seulement les modèles du CV « Complet » : registre.json et leurs miniatures)
    Les écritures que le banc demande à `/__ecrire/` (serveur_dev.py) sont reçues ici et déposées dans scripts/rendu/sortie/.
    Après « regenerer » : copier sortie/registre.json dans scripts/rendu/, les sortie/<famille>_<id>.json dans data/miniatures/ (voir docs/PLAN_BANC_ET_MINIATURES_2026-10-11.md). */
 const fs = require('fs');
@@ -19,7 +20,8 @@ const { ouvrirPage } = require('../parcours/protocole/outils.js');
     await route.fulfill({ status: 200, body: 'ok' });
   });
   await p.evaluate(fs.readFileSync(path.join(__dirname, 'banc.js'), 'utf8'));
-  await p.evaluate(({ mode }) => { window.__rendu.lancer(mode, mode === 'regenerer' ? { rendus: true } : {}); }, { mode });
+  const famille = process.argv[3] === 'complet' ? 'complet' : '';
+  await p.evaluate(({ mode, famille }) => { window.__rendu.lancer(mode, mode === 'regenerer' ? { rendus: true, famille } : { famille }); }, { mode, famille });
   let etat = null;
   for (let i = 0; i < 400; i++) {
     await p.waitForTimeout(2000);

@@ -41,6 +41,14 @@ function extraireJson(texte) {
   if (!dernier) {
     const ouvert = s.lastIndexOf('```json');
     if (ouvert >= 0) { return { json: null, avant: s.slice(0, ouvert), coupe: true, brut: s.slice(ouvert + 7) }; }
+    /* Sans le cadre « ```json » (bouton « Copier le code » de l'assistant, ou réponse écrite sans cadre) : l'objet entier est
+       accepté s'il porte bien la liste des compétences. Essai réel du 23/12/2026 : une bonne réponse était refusée. */
+    const debut = s.indexOf('{'), fin = s.lastIndexOf('}');
+    if (debut >= 0 && fin > debut) {
+      let nu = null;
+      try { nu = JSON.parse(s.slice(debut, fin + 1)); } catch (e) { nu = null; }
+      if (nu && (Array.isArray(nu.competences) || nu.analyseImpossible)) { return { json: nu, avant: s.slice(0, debut), coupe: false, brut: s.slice(debut, fin + 1) }; }
+    }
     return { json: null, avant: s, coupe: false, brut: '' };
   }
   let json = null;

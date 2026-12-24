@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : modèles de lettres et fiches d’entretien en schémas</title>
+<!--
+  Maquette du 23/12/2026 (consigne 1045). Rien n'est codé dans l'application.
+  Camille Martin, la résidence et les textes sont fictifs. Les fiches reprennent exactement les quatre
+  informations que la réponse de l'assistant en ligne donne aujourd'hui : presentation, pointsAPreparer,
+  questionsAnticipees (question, pistes, amorce) et questionsDuCandidat.
+-->
+<style>
+  :root { --bg:#f0f4fa; --carte:#fff; --doux-fond:#f8fafc; --texte:#0b1a33; --doux:#4a5b6e; --bord:#d5dbe4; --bouton:#0d6efd; --fond-bt:#eef2fd; --note:#fff6d8; --ok:#1f7a45; --moyen:#8a5a00;
+    --b1:#1f5fbf; --b2:#8e2a3a; --b3:#2e7d4f; --b4:#6a4a9c; }
+  body.sombre { --bg:#12161f; --carte:#1b212c; --doux-fond:#222834; --texte:#e8edf5; --doux:#a8b3c4; --bord:#3d4759; --bouton:#6ea8fe; --fond-bt:#1e2940; --note:#3a3118; --ok:#6fd39a; --moyen:#f0c268;
+    --b1:#7fb0ff; --b2:#f08a9b; --b3:#74d39c; --b4:#bb9cf0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--texte); line-height:1.5; }
+  main { max-width:1180px; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.4rem; margin:.4rem 0; }
+  h2 { font-size:1.25rem; margin:2rem 0 .4rem; border-bottom:2px solid var(--bord); padding-bottom:.3rem; }
+  h3 { font-size:1.08rem; margin:.2rem 0; }
+  p { margin:.3rem 0 .6rem; } .doux { color:var(--doux); }
+  button { font:inherit; cursor:pointer; color:inherit; }
+  a { color:var(--bouton); }
+  .barre { position:sticky; top:0; z-index:8; background:var(--bg); padding:.5rem 0; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--bord); }
+  .btn { border:1px solid var(--bord); background:var(--carte); border-radius:8px; padding:.35rem .85rem; color:var(--texte); text-decoration:none; }
+  .btn:hover { border-color:var(--bouton); }
+  .btn.fort { background:var(--bouton); color:#fff; border-color:var(--bouton); font-weight:600; }
+  body.sombre .btn.fort { color:#0b1220; }
+  .btn[aria-pressed="true"] { border-color:var(--bouton); background:var(--fond-bt); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .puces { display:flex; gap:.35rem; align-items:center; flex-wrap:wrap; }
+  .puce { width:28px; height:28px; border-radius:50%; border:3px solid var(--carte); box-shadow:0 0 0 1px var(--bord); }
+  .puce[aria-pressed="true"] { box-shadow:0 0 0 3px var(--texte); }
+  .note { background:var(--note); border-radius:8px; padding:.6rem .8rem; margin:.6rem 0; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr)); gap:1.6rem; }
+  .fiche { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:1rem; display:flex; flex-direction:column; gap:.55rem; min-width:0; }
+  .fiche.large { margin-top:1.4rem; }
+  .entete-fiche { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; flex-wrap:wrap; }
+  .tags { display:flex; gap:.35rem; flex-wrap:wrap; }
+  .tag { font-size:.8rem; border:1px solid var(--bord); border-radius:999px; padding:.05rem .6rem; color:var(--doux); white-space:nowrap; }
+  .tag.ok { color:var(--ok); border-color:currentColor; }
+  .tag.moyen { color:var(--moyen); border-color:currentColor; }
+  .reco { font-size:.8rem; border-radius:999px; padding:.05rem .6rem; background:var(--bouton); color:#fff; }
+  body.sombre .reco { color:#0b1220; }
+  .choix { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; margin-top:.3rem; }
+  .choix button { border:2px solid var(--bord); background:var(--carte); border-radius:10px; padding:.3rem .8rem; font-weight:600; }
+  .choix button[aria-pressed="true"] { border-color:var(--bouton); background:var(--fond-bt); color:var(--bouton); }
+  .fiche textarea { width:100%; min-height:2.5rem; border:1px solid var(--bord); border-radius:8px; background:var(--bg); color:var(--texte); padding:.4rem .6rem; font:inherit; }
+  .verdict { border-left:4px solid var(--bouton); background:var(--doux-fond); border-radius:0 8px 8px 0; padding:.45rem .7rem; font-size:.93rem; }
+  table { border-collapse:collapse; width:100%; background:var(--carte); font-size:.93rem; } th, td { border:1px solid var(--bord); padding:.4rem .6rem; text-align:left; vertical-align:top; } th { background:var(--fond-bt); }
+  .defile { overflow-x:auto; }
+  #retour { display:none; white-space:pre-wrap; background:var(--carte); border:1px solid var(--bord); border-radius:8px; padding:.6rem .8rem; margin-top:.6rem; }
+
+  /* ---------- Feuilles A4 (toujours blanches, comme le papier) ---------- */
+  .cadre { position:relative; width:100%; overflow:hidden; border:1px solid var(--bord); border-radius:6px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:zoom-in; }
+  .cadre .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .feuille { width:794px; height:1123px; background:#fff; color:#1a1a1a; overflow:hidden; position:relative; font-family:Georgia,"Times New Roman",serif; font-size:14.5px; line-height:1.55; text-align:left; --cv:#2c4a7a; }
+  .corps { white-space:pre-line; }
+  .objet { font-weight:700; margin:0 0 18px; }
+  .objet span { color:var(--cv); }
+  .dest { text-align:right; line-height:1.45; }
+  .san { font-family:"Segoe UI",Arial,sans-serif; }
+
+  /* 1. Grand nom */
+  .l-grand { padding:56px 70px; }
+  .l-grand .nom { font-family:"Segoe UI",Arial,sans-serif; font-weight:800; font-size:76px; line-height:.95; text-transform:uppercase; letter-spacing:-.01em; }
+  .l-grand .nom b { display:block; color:var(--cv); }
+  .l-grand .coord { font-family:"Segoe UI",Arial,sans-serif; font-size:13px; border-top:2px solid #1a1a1a; margin-top:18px; padding-top:8px; display:flex; justify-content:space-between; gap:10px; }
+  .l-grand .dest { margin:28px 0 6px; } .l-grand .date { text-align:right; margin-bottom:26px; }
+
+  /* 2. La une */
+  .l-une { padding:44px 64px; }
+  .l-une .titre { text-align:center; font-size:50px; line-height:1.1; font-weight:700; }
+  .l-une .filet { border-top:4px solid #1a1a1a; border-bottom:1px solid #1a1a1a; margin-top:10px; padding:6px 0; display:flex; justify-content:space-between; font-family:"Segoe UI",Arial,sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
+  .l-une .coord { text-align:center; font-family:"Segoe UI",Arial,sans-serif; font-size:12.5px; padding:8px 0; border-bottom:2px solid var(--cv); }
+  .l-une .dest { margin:26px 0 22px; }
+  .l-une .objet { font-size:21px; line-height:1.3; border-left:5px solid var(--cv); padding-left:14px; }
+  .l-une .corps .lettrine { float:left; font-size:56px; line-height:.95; padding:3px 8px 0 0; color:var(--cv); font-weight:700; }
+
+  /* 3. La marge */
+  .l-marge .rail { position:absolute; left:0; top:0; bottom:0; width:150px; border-right:3px solid var(--cv); }
+  .l-marge .vertical { position:absolute; left:34px; bottom:218px; transform-origin:left top; transform:rotate(-90deg) translateY(0); white-space:nowrap; font-family:"Segoe UI",Arial,sans-serif; font-weight:800; font-size:66px; line-height:1; text-transform:uppercase; color:var(--cv); }
+  .l-marge .coord { position:absolute; left:22px; bottom:44px; width:118px; font-family:"Segoe UI",Arial,sans-serif; font-size:11.5px; line-height:1.5; overflow-wrap:anywhere; }
+  .l-marge .coord b { display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--cv); margin-top:8px; }
+  .l-marge .texte { padding:62px 60px 40px 196px; }
+  .l-marge .dest { text-align:left; margin-bottom:22px; } .l-marge .date { margin-bottom:30px; }
+
+  /* 4. L'objet en titre */
+  .l-objet { padding:52px 72px; }
+  .l-objet .haut { display:flex; justify-content:space-between; gap:20px; font-family:"Segoe UI",Arial,sans-serif; font-size:12.5px; line-height:1.5; }
+  .l-objet .haut b { font-size:17px; display:block; }
+  .l-objet .dest { margin-top:30px; }
+  .l-objet .grandtitre { font-family:"Segoe UI",Arial,sans-serif; font-weight:800; font-size:40px; line-height:1.12; color:var(--cv); margin:30px 0 14px; letter-spacing:-.01em; }
+  .l-objet .barrette { width:90px; height:7px; background:var(--cv); margin-bottom:26px; }
+  .l-objet .date { margin-bottom:18px; font-size:13px; color:#555; }
+
+  /* 5. La page du dictionnaire */
+  .l-dico { padding:42px 92px 40px 68px; }
+  .l-dico .guides { display:flex; justify-content:space-between; border-bottom:1px solid #1a1a1a; padding-bottom:5px; font-family:"Segoe UI",Arial,sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .l-dico .vedette { font-size:44px; font-weight:700; margin-top:24px; line-height:1.1; }
+  .l-dico .def { font-style:italic; color:var(--cv); font-size:18px; }
+  .l-dico .coord { font-family:"Segoe UI",Arial,sans-serif; font-size:12.5px; margin-top:8px; }
+  .l-dico .dest { margin:26px 0 8px; } .l-dico .date { text-align:right; margin-bottom:22px; }
+  .l-dico .onglet { position:absolute; right:0; top:210px; width:44px; height:130px; background:var(--cv); color:#fff; border-radius:10px 0 0 10px; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; }
+
+  /* 6. La salle d'exposition */
+  .l-salle { padding:70px 76px 40px; }
+  .l-salle .nom { font-family:"Segoe UI",Arial,sans-serif; font-weight:300; font-size:56px; line-height:1.05; letter-spacing:.02em; }
+  .l-salle .cartels { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin:34px 0 40px; font-family:"Segoe UI",Arial,sans-serif; font-size:12.5px; line-height:1.55; }
+  .l-salle .cartel { border-top:3px solid var(--cv); padding-top:8px; }
+  .l-salle .cartel > b:first-child { display:block; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--cv); margin-bottom:4px; }
+
+  /* La lettre longue se resserre, comme dans l'application */
+  .feuille.longue { font-size:13.4px; line-height:1.45; }
+
+  #voile { display:none; position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.72); overflow:auto; padding:3.4rem 1rem 1rem; }
+  #voile.ouvert { display:block; }
+  #voile .page { margin:0 auto; position:relative; overflow:hidden; background:#fff; }
+  #voile .page .feuille { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #voile .fermer { position:fixed; top:.7rem; right:1rem; }
+
+  /* ---------- Schémas à l'écran (suivent le mode sombre) ---------- */
+  .demo { container-type:inline-size; border:1px dashed var(--bord); border-radius:12px; padding:.9rem; background:var(--doux-fond); }
+  .demo.etroit { max-width:390px; margin:0 auto; width:100%; }
+  .outils { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:.7rem; }
+  .relie { position:relative; }
+  .relie > svg.liens { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .relie > :not(svg) { position:relative; }
+
+  /* Carte mentale */
+  .cm { display:grid; grid-template-columns:1fr auto 1fr; gap:1.4rem 3.4rem; align-items:center; }
+  .cm-centre { grid-column:2; grid-row:1 / span 2; width:150px; height:150px; border-radius:50%; background:var(--carte); border:4px solid var(--bouton); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-weight:800; line-height:1.2; padding:.6rem; }
+  .cm-centre small { font-weight:400; color:var(--doux); margin-top:.3rem; }
+  .cm-br { --c:var(--b1); }
+  .cm-br.g { grid-column:1; justify-self:end; text-align:right; } .cm-br.d { grid-column:3; justify-self:start; }
+  .cm-titre { display:inline-flex; gap:.4rem; align-items:center; background:var(--carte); border:3px solid var(--c); border-radius:999px; padding:.3rem .9rem; font-weight:700; color:var(--texte); }
+  .cm-titre[aria-expanded="true"] { background:var(--c); color:var(--carte); }
+  .cm-feuilles { list-style:none; margin:.45rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.3rem; }
+  .cm-br.g .cm-feuilles { justify-content:flex-end; }
+  .cm-feuilles li { background:var(--carte); border:1px solid var(--bord); border-bottom:3px solid var(--c); border-radius:8px; padding:.1rem .5rem; font-size:.9rem; }
+  .cm-detail { margin-top:1rem; background:var(--carte); border:1px solid var(--bord); border-left:5px solid var(--bouton); border-radius:10px; padding:.7rem .9rem; }
+  .cm-detail ol, .cm-detail ul { margin:.3rem 0; padding-left:1.3rem; } .cm-detail li { margin:.25rem 0; }
+  @container (max-width:700px) {
+    .cm { grid-template-columns:1fr; gap:.8rem; }
+    .cm > .cm-centre { grid-column:1; grid-row:auto; justify-self:start; width:auto; height:auto; border-radius:14px; }
+    .cm > .cm-br { grid-column:1; justify-self:start; text-align:left; margin-left:1rem; border-left:4px solid var(--c); padding-left:.6rem; }
+    .cm > .cm-br .cm-feuilles { justify-content:flex-start; }
+    .cm > svg.liens { display:none; }
+  }
+
+  /* Une question, une carte */
+  .qc { display:grid; grid-template-columns:1fr 1.5fr 1fr; gap:1.2rem 2.4rem; align-items:center; min-height:250px; }
+  .qc-q { grid-column:2; grid-row:1; background:var(--carte); border:4px solid var(--bouton); border-radius:18px; padding:1rem; text-align:center; font-size:1.2rem; font-weight:700; line-height:1.35; }
+  .qc-num { display:block; font-size:.85rem; font-weight:600; color:var(--doux); margin-bottom:.3rem; }
+  .qc-p { background:var(--carte); border:2px solid var(--b3); border-radius:999px; padding:.45rem .8rem; text-align:center; font-weight:600; }
+  .qc-p.p0 { grid-column:1; grid-row:1; } .qc-p.p1 { grid-column:3; grid-row:1; } .qc-p.p2 { grid-column:2; grid-row:2; justify-self:center; }
+  .qc-amorce { margin:.9rem auto 0; max-width:520px; background:var(--fond-bt); border-radius:14px; padding:.55rem .9rem; text-align:center; }
+  .qc.cache .qc-p { visibility:hidden; }
+  @container (max-width:640px) {
+    .qc { grid-template-columns:1fr; gap:.5rem; min-height:0; }
+    .qc > .qc-q, .qc > .qc-p { grid-column:1; grid-row:auto; }
+    .qc > .qc-p { margin-left:1.2rem; text-align:left; border-radius:12px; justify-self:stretch; }
+    .qc > svg.liens { display:none; }
+  }
+  .points { display:flex; gap:.3rem; justify-content:center; flex-wrap:wrap; margin-top:.6rem; }
+  .points button { width:30px; height:30px; border-radius:50%; border:2px solid var(--bord); background:var(--carte); font-size:.8rem; font-weight:700; }
+  .points button[aria-current="true"] { background:var(--bouton); border-color:var(--bouton); color:#fff; }
+  body.sombre .points button[aria-current="true"] { color:#0b1220; }
+
+  /* Me présenter en cinq temps */
+  .temps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:.6rem; }
+  .temps li { position:relative; text-align:center; }
+  .temps li:not(:last-child)::after { content:""; position:absolute; top:22px; left:calc(50% + 28px); right:calc(-50% + 18px); border-top:4px solid var(--b1); }
+  .temps .rond { width:46px; height:46px; margin:0 auto .5rem; border-radius:50%; background:var(--b1); color:var(--carte); display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:800; }
+  .temps .role { font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--doux); }
+  .temps button { width:100%; background:var(--carte); border:2px solid var(--bord); border-radius:10px; padding:.45rem; font-weight:700; min-height:4.2rem; }
+  .temps button.cachee { color:var(--doux); border-style:dashed; font-weight:400; }
+  @container (max-width:640px) {
+    .temps { grid-template-columns:1fr; gap:.7rem; }
+    .temps li { display:grid; grid-template-columns:46px 1fr; gap:.2rem .7rem; text-align:left; align-items:center; }
+    .temps .rond { grid-row:span 2; margin:0; }
+    .temps li:not(:last-child)::after { top:auto; bottom:-.65rem; left:21px; right:auto; height:.6rem; border-top:0; border-left:4px solid var(--b1); }
+  }
+
+  /* Le jour J */
+  .jour { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; counter-reset:j; }
+  .jour li { counter-increment:j; background:var(--carte); border:1px solid var(--bord); border-top:5px solid var(--b4); border-radius:12px; padding:.7rem; text-align:center; }
+  .jour .ico { font-size:2.1rem; line-height:1.2; }
+  .jour b { display:block; } .jour b::before { content:counter(j) ". "; color:var(--b4); }
+  .jour em { display:block; font-style:normal; margin-top:.35rem; background:var(--fond-bt); border-radius:10px; padding:.3rem .5rem; font-size:.92rem; }
+  @container (max-width:640px) { .jour { grid-template-columns:1fr; } .jour li { display:grid; grid-template-columns:3rem 1fr; text-align:left; gap:0 .6rem; } .jour .ico { grid-row:span 3; } }
+
+  /* La fiche à emporter (papier) */
+  .f-poche { font-family:"Segoe UI",Arial,sans-serif; font-size:14px; line-height:1.38; padding:34px 36px; --cv:#1f5fbf; }
+  .f-poche header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:4px solid var(--cv); padding-bottom:7px; }
+  .f-poche header b { font-size:25px; }
+  .f-poche h4 { margin:14px 0 7px; font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--cv); }
+  .f-poche .ch { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .f-poche .ch div { border:2px solid var(--cv); border-radius:10px; padding:6px; text-align:center; font-weight:700; }
+  .f-poche .ch span { display:block; font-size:10.5px; font-weight:400; color:#555; }
+  .f-poche .qs { columns:2; column-gap:22px; }
+  .f-poche .q { break-inside:avoid; margin-bottom:9px; border-left:4px solid var(--cv); padding-left:8px; }
+  .f-poche .q b { display:block; }
+  .f-poche .q span { display:inline-block; background:#eef2fb; border-radius:999px; padding:0 8px; margin:3px 3px 0 0; font-size:12.5px; }
+  .f-poche .mq { border:2px solid var(--cv); border-radius:12px; padding:2px 14px 8px; margin-top:8px; }
+  .f-poche .mq ul { margin:0; padding-left:18px; columns:2; column-gap:22px; }
+  .f-poche footer { margin-top:10px; font-size:12px; color:#555; }
+</style>
+</head>
+<body>
+<main>
+  <div class="barre">
+    <strong>Maquette à choisir</strong>
+    <a class="btn" href="#lettres">Les lettres</a>
+    <a class="btn" href="#fiches">Les fiches d’entretien</a>
+    <a class="btn" href="#reponses">Mon choix</a>
+    <button class="btn" id="btSombre" type="button" aria-pressed="false">Mode sombre</button>
+  </div>
+
+  <h1>Modèles de lettres et fiches d’entretien en schémas</h1>
+  <p>Rien n’est codé dans l’application. Sous chaque proposition : <b>Je garde</b>, <b>J’écarte</b> ou <b>À revoir</b>. À la fin, le bouton « Copier mon choix » : vous collez le texte dans la conversation.</p>
+  <div class="note"><b>Déjà dans l’application aujourd’hui</b> : cinq mises en page de lettre (Sobre, En-tête et filet, Colonne colorée, Bandeau coloré, Titre et informations), douze couleurs et un bouton pour reprendre la couleur du CV. La fiche d’entretien, elle, n’a qu’une seule présentation : des titres et des listes à puces.</div>
+
+  <h2 id="lettres">A. Six nouveaux modèles de lettre</h2>
+  <div class="barre" style="position:static;border:0">
+    <span>Couleur :</span><span class="puces" role="group" aria-label="Couleur des lettres" id="puces"></span>
+    <button class="btn" id="btLongue" type="button" aria-pressed="false">Essayer avec une lettre longue</button>
+  </div>
+  <p class="doux">Cliquez sur une lettre pour la voir en grand. Camille Martin est une personne inventée.</p>
+  <div class="grille" id="grilleLettres"></div>
+
+  <h2 id="fiches">B. Cinq façons de voir l’entretien d’un coup d’œil</h2>
+  <p>Toutes reprennent <b>les informations que la fiche contient déjà</b>. La fiche en texte et le Word restent disponibles : ces schémas s’ajoutent, ils ne remplacent rien.</p>
+  <div class="note">Essayez les boutons : tout fonctionne. « Voir comme sur un téléphone » montre ce que devient le schéma sur un petit écran.</div>
+  <div id="listeFiches"></div>
+
+  <h2>Verdict de faisabilité et volume de travail</h2>
+  <div class="defile"><table>
+    <thead><tr><th>Proposition</th><th>Faisable ?</th><th>Volume</th><th>Effort conseillé</th></tr></thead>
+    <tbody>
+      <tr><td>Lettres 1, 4 et 6 (Grand nom, Objet en titre, Salle d’exposition)</td><td>Oui, avec le même fonctionnement qu’aujourd’hui (PDF et Word)</td><td>Petit lot par lettre</td><td>moyen</td></tr>
+      <tr><td>Lettre 2 (La une)</td><td>Oui. Le Word aura la même allure, sans la grande première lettre. Le double trait est à vérifier à l’aperçu</td><td>Petit lot</td><td>moyen</td></tr>
+      <tr><td>Lettres 3 et 5 (La marge, Dictionnaire)</td><td>Oui, mais <b>en PDF seulement</b>, comme vos derniers CV. L’application ne sait pas encore fabriquer une lettre autrement que par le Word</td><td>Un gros lot préparatoire, une seule fois, puis un petit lot par lettre</td><td>haut</td></tr>
+      <tr><td>Fiches B1 à B3 (carte mentale, question, cinq temps)</td><td>Oui, sans modifier la demande faite à l’assistant en ligne</td><td>Un lot moyen pour la première (écran, PDF), puis un petit lot chacune</td><td>haut pour la première, puis moyen</td></tr>
+      <tr><td>Fiche B1 « avec des mots-clés courts »</td><td>Oui, à condition de modifier la demande à l’assistant et de la réessayer avec ChatGPT</td><td>Un lot moyen en plus</td><td>haut</td></tr>
+      <tr><td>Fiche B4 (Le jour J)</td><td>Oui : texte fixe écrit dans l’application, que vous relisez</td><td>Petit lot</td><td>moyen</td></tr>
+      <tr><td>Fiche B5 (à emporter)</td><td>Oui, en PDF. Si les réponses sont très longues, elle passera sur deux pages</td><td>Lot moyen</td><td>moyen</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Mon conseil pour commencer</b> : les fiches B2, B3 et B4 (les plus utiles pour quelqu’un qui stresse, et sans toucher à la demande), puis les lettres 1, 4 et 2. Les lettres 3 et 5 seulement si elles vous plaisent vraiment, car elles demandent le gros lot préparatoire.</div>
+
+  <h2 id="reponses">Mon choix</h2>
+  <div class="fiche">
+    <p><b>Une question en plus.</b> Pour une carte mentale vraiment complète, l’assistant en ligne devrait aussi donner un titre de deux ou trois mots à chaque question et à chaque point. Faut-il modifier la demande ?</p>
+    <div class="choix" role="group" aria-label="Modifier la demande" id="qDemande">
+      <button type="button" data-c="Oui" aria-pressed="false">Oui, puis l’essayer</button>
+      <button type="button" data-c="Non" aria-pressed="false">Non, on garde la demande actuelle</button>
+    </div>
+    <p style="margin-top:.8rem"><button class="btn fort" id="btCopier" type="button">Copier mon choix</button> <button class="btn" id="btEffacer" type="button">Tout effacer</button></p>
+    <div id="retour" role="status"></div>
+  </div>
+</main>
+
+<div id="voile" role="dialog" aria-label="La page en grand"><button class="btn fort fermer" id="btFermer" type="button">Fermer</button><div class="page" id="page"></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var CLE = 'maquette-lettres-fiches-2026-12-23';
+  var etat = {};
+  try { etat = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { etat = {}; }
+  function noter(id, champ, valeur) { etat[id] = etat[id] || {}; etat[id][champ] = valeur; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function tous(racine, sel) { return Array.prototype.slice.call(racine.querySelectorAll(sel)); }
+
+  // ---------- Données des lettres ----------
+  var P = {
+    a: 'Dans une maison de retraite, une chambre propre compte beaucoup : la personne qui y vit se sent respectée. C’est ce que j’ai appris en six ans d’entretien des locaux, et c’est ce qui me donne envie de rejoindre votre résidence.',
+    b: 'Aux Jardins de l’Aurence, j’assurais chaque matin l’entretien de douze chambres et des parties communes. J’appliquais le code couleur des lavettes, je désinfectais les poignées et les rampes, et je prévenais l’équipe soignante quand quelque chose me paraissait inhabituel.',
+    c: 'Je sais m’organiser quand les priorités changent, et je travaille aussi bien en équipe qu’en autonomie. Je peux commencer dès janvier, y compris le matin tôt ou le week-end.',
+    l1: 'Avant cela, en restauration collective, j’ai appris à respecter les règles d’hygiène à la lettre : lavage des mains, tenue, traçabilité des nettoyages. Ces habitudes ne m’ont plus quittée, et elles sont utiles dans un lieu où vivent des personnes fragiles.',
+    l2: 'Les résidents me parlaient souvent pendant que je faisais leur chambre. Je prenais le temps de répondre sans retarder mon travail, et je transmettais à l’équipe ce qui devait l’être. J’ai aussi accompagné deux nouvelles collègues pendant leur première semaine.',
+    d: 'Ce serait un plaisir de vous rencontrer pour vous expliquer ce que je peux apporter à votre équipe.',
+    f: 'Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.'
+  };
+  var longue = false;
+  function corps(lettrine) {
+    var par = longue ? [P.a, P.b, P.l1, P.l2, P.c, P.d, P.f] : [P.a, P.b, P.c, P.d, P.f];
+    var texte = 'Madame, Monsieur,\n\n' + par.join('\n\n') + '\n\nCamille Martin';
+    if (lettrine) { texte = texte.replace('\n\nDans', '\n\n<span class="lettrine">D</span>ans'); }
+    return '<div class="corps">' + texte + '</div>';
+  }
+  var DEST = '<b>Résidence Les Tilleuls</b><br>À l’attention de la direction<br>12 rue des Charmes<br>87000 Limoges';
+  var OBJ = 'Candidature au poste d’agent polyvalent';
+  var DATE = 'Limoges, le 23 décembre 2026';
+  var TEL = '06.00.00.00.00', MAIL = 'camille.martin@exemple.fr', ADR = '87000 Limoges';
+  function objet() { return '<p class="objet"><span>Objet :</span> ' + OBJ + '</p>'; }
+
+  var LETTRES = [
+    { id: 'L1', nom: '1. Le grand nom', word: true, assorti: 'Affiche',
+      idee: 'Le nom en très grand, le prénom en noir et le nom de famille en couleur. On sait tout de suite qui écrit.',
+      attention: 'Un nom très long est écrit un peu plus petit.',
+      html: function () { return '<div class="feuille l-grand"><div class="nom">Camille<b>Martin</b></div><div class="coord"><span>' + ADR + '</span><span>' + TEL + '</span><span>' + MAIL + '</span></div><div class="dest">' + DEST + '</div><div class="date">' + DATE + '</div>' + objet() + corps() + '</div>'; } },
+    { id: 'L2', nom: '2. La une', word: true, assorti: 'Une de journal',
+      idee: 'Un en-tête de journal : le nom en titre, un double trait, l’objet comme un grand titre et une grande première lettre.',
+      attention: 'En Word, la grande première lettre n’y est pas.',
+      html: function () { return '<div class="feuille l-une"><div class="titre">Camille Martin</div><div class="filet"><span>Candidature</span><span>Agent polyvalent</span><span>23 décembre 2026</span></div><div class="coord">' + ADR + ' &nbsp;·&nbsp; ' + TEL + ' &nbsp;·&nbsp; ' + MAIL + '</div><div class="dest">' + DEST + '</div><p class="objet">' + OBJ + '</p>' + corps(true) + '</div>'; } },
+    { id: 'L3', nom: '3. La marge', word: false, assorti: 'aucun en particulier',
+      idee: 'Le nom écrit debout dans une large marge, les coordonnées en bas. Le texte a de l’air.',
+      attention: 'PDF seulement. Le nom se lit en tournant un peu la tête : c’est voulu, à vous de juger.',
+      html: function () { return '<div class="feuille l-marge"><div class="rail"></div><div class="vertical">Camille Martin</div><div class="coord"><b>Adresse</b>' + ADR + '<b>Téléphone</b>' + TEL + '<b>Courriel</b>camille.martin<wbr>@exemple.fr</div><div class="texte"><div class="dest">' + DEST + '</div><div class="date">' + DATE + '</div>' + objet() + corps() + '</div></div>'; } },
+    { id: 'L4', nom: '4. L’objet en titre', word: true, assorti: 'Grandes durées, Cadran',
+      idee: 'La personne qui recrute voit d’abord le poste visé, écrit en grand. Le reste est très calme.',
+      attention: 'Un intitulé de poste très long prend deux ou trois lignes.',
+      html: function () { return '<div class="feuille l-objet"><div class="haut"><div><b>Camille Martin</b>' + ADR + '</div><div style="text-align:right">' + TEL + '<br>' + MAIL + '</div></div><div class="dest">' + DEST + '</div><div class="grandtitre">' + OBJ + '</div><div class="barrette"></div><div class="date">' + DATE + '</div>' + corps() + '</div>'; } },
+    { id: 'L5', nom: '5. La page du dictionnaire', word: false, assorti: 'Dictionnaire',
+      idee: 'La lettre assortie au CV Dictionnaire : le nom en mot d’entrée, le métier en italique, un onglet de couleur sur le bord.',
+      attention: 'PDF seulement. Surtout intéressante envoyée avec le CV Dictionnaire.',
+      html: function () { return '<div class="feuille l-dico"><div class="guides"><span>Lettre</span><span>Motivation</span></div><div class="vedette">Martin, Camille</div><div class="def">agent polyvalent</div><div class="coord">' + ADR + ' &nbsp;·&nbsp; ' + TEL + ' &nbsp;·&nbsp; ' + MAIL + '</div><div class="onglet">M</div><div class="dest">' + DEST + '</div><div class="date">' + DATE + '</div>' + objet() + corps() + '</div>'; } },
+    { id: 'L6', nom: '6. La salle d’exposition', word: true, assorti: 'Salle d’exposition',
+      idee: 'Beaucoup de blanc, un nom fin et deux petits cartels, comme au musée : « De » et « Pour ».',
+      attention: 'La plus discrète des six.',
+      html: function () { return '<div class="feuille l-salle"><div class="nom">Camille Martin</div><div class="cartels"><div class="cartel"><b>De</b>' + ADR + '<br>' + TEL + '<br>' + MAIL + '</div><div class="cartel"><b>Pour</b>' + DEST + '</div></div><div style="margin-bottom:16px">' + DATE + '</div>' + objet() + corps() + '</div>'; } }
+  ];
+
+  function choixHtml(id, nom) {
+    return '<div class="choix" role="group" aria-label="Mon choix pour ' + nom + '" data-choix="' + id + '">' +
+      ['Je garde', 'J’écarte', 'À revoir'].map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="false">' + c + '</button>'; }).join('') +
+      '</div><textarea data-mot="' + id + '" placeholder="Un mot si vous voulez (ce que vous changeriez)" aria-label="Un mot sur ' + nom + '"></textarea>';
+  }
+
+  LETTRES.forEach(function (m) {
+    var f = document.createElement('section'); f.className = 'fiche';
+    f.innerHTML = '<div class="entete-fiche"><h3>' + m.nom + '</h3><span class="tags">' + (m.word ? '<span class="tag ok">PDF et Word</span>' : '<span class="tag moyen">PDF seulement</span>') + '</span></div>' +
+      '<div class="cadre" data-id="' + m.id + '" role="button" tabindex="0" aria-label="Voir en grand : ' + m.nom + '"></div>' +
+      '<p><b>L’idée.</b> ' + m.idee + '</p><p class="doux"><b>À savoir.</b> ' + m.attention + ' <b>CV assorti :</b> ' + m.assorti + '.</p>' + choixHtml(m.id, m.nom);
+    $('grilleLettres').appendChild(f);
+    var cadre = f.querySelector('.cadre');
+    cadre.addEventListener('click', function () { ouvrir(m.html); });
+    cadre.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(m.html); } });
+  });
+
+  var COULEURS = [['Bleu', '1F5FBF'], ['Marine', '0B3D6E'], ['Vert', '2E7D4F'], ['Bordeaux', '8E2A3A'], ['Orange', 'C8641A'], ['Gris', '4A5565'], ['Violet', '4B3F72'], ['Turquoise', '1F7A72'], ['Ocre', '8A6A1E'], ['Prune', '5C2A5E'], ['Brun', '7A3B1E'], ['Olive', '4F5B23']];
+  var couleur = '1F5FBF';
+  function dessinerLettres() {
+    LETTRES.forEach(function (m) {
+      var c = document.querySelector('.cadre[data-id="' + m.id + '"]');
+      c.innerHTML = m.html();
+      var fe = c.querySelector('.feuille');
+      fe.style.setProperty('--cv', '#' + couleur);
+      if (longue) { fe.classList.add('longue'); }
+    });
+    ajuster();
+  }
+  COULEURS.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'puce'; b.style.background = '#' + c[1]; b.title = c[0];
+    b.setAttribute('aria-label', c[0]); b.setAttribute('aria-pressed', c[1] === couleur ? 'true' : 'false');
+    b.addEventListener('click', function () { couleur = c[1]; tous($('puces'), '.puce').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); dessinerLettres(); });
+    $('puces').appendChild(b);
+  });
+  $('btLongue').addEventListener('click', function () { longue = !longue; this.setAttribute('aria-pressed', longue); this.textContent = longue ? 'Revenir à la lettre courte' : 'Essayer avec une lettre longue'; dessinerLettres(); });
+
+  // ---------- Données de la fiche (mêmes champs que la réponse de l'assistant) ----------
+  var PRES = [
+    { role: 'Qui je suis', idee: 'Agent d’entretien depuis six ans' },
+    { role: 'Le plus proche', idee: 'Les chambres en maison de retraite' },
+    { role: 'Ma qualité', idee: 'La rigueur : le code couleur des lavettes' },
+    { role: 'Pourquoi ce poste', idee: 'Être utile près des résidents' },
+    { role: 'La suite', idee: 'Me former à l’hygiène' }
+  ];
+  var POINTS = [
+    ['Rigueur', 'Parlez de votre rigueur avec une preuve : le code couleur des lavettes.'],
+    ['Équipe', 'Montrez que vous travaillez en équipe : les transmissions à l’équipe soignante.'],
+    ['Résidents', 'Dites ce que vous apporte le contact avec les personnes âgées.'],
+    ['Disponible', 'Dites que vous êtes disponible dès janvier, matins et week-ends compris.'],
+    ['Période sans emploi', 'En 2023, expliquez simplement la période sans emploi, puis ce qui motive la reprise.'],
+    ['Question déplacée', 'Question sur la vie privée : répondez calmement que cela ne change rien à votre travail.'],
+    ['Jour J', 'Arrivez dix minutes en avance avec votre CV imprimé.'],
+    ['Salaire', 'Renseignez-vous sur la grille avant et donnez une fourchette.'],
+    ['Appeler avant', 'Appelez avant l’entretien avec trois questions sur le poste.'],
+    ['Remercier', 'Envoyez un court message de remerciement le soir même.']
+  ];
+  var QUESTIONS = [
+    ['Cas pratique', 'Cas pratique : un résident refuse que vous entriez dans sa chambre. Que faites-vous ?', ['rester calme', 'revenir plus tard', 'prévenir l’équipe'], 'D’abord, je l’écoute et...'],
+    ['Pourquoi ici', 'Pourquoi ce poste dans notre résidence ?', ['les résidents', 'la proximité', 'mon expérience'], 'Ce qui m’attire, c’est...'],
+    ['Qualités, défauts', 'Quelles sont vos qualités et vos défauts ?', ['rigueur : les lavettes', 'discrétion', 'défaut : je demande peu d’aide'], 'On peut compter sur moi...'],
+    ['Difficulté', 'Racontez une situation difficile que vous avez gérée.', ['la situation', 'ce que j’ai fait', 'le résultat'], 'Un matin, à la résidence...'],
+    ['L’avenir', 'Comment voyez-vous les deux ou trois prochaines années ?', ['me former', 'rester dans l’équipe'], 'J’ai envie de progresser en...'],
+    ['Pourquoi moi', 'Pourquoi vous plutôt qu’une autre personne ?', ['six ans de métier', 'fiable le week-end'], 'Je peux vous apporter...'],
+    ['2023', 'Vous n’avez pas travaillé en 2023 : pouvez-vous en dire plus ?', ['nommer la période', 'ce que j’ai fait', 'pourquoi je reprends'], 'Pendant cette période, j’ai...'],
+    ['La résidence', 'Que savez-vous de notre structure ?', ['son public', 'sa taille', 'relire l’offre'], 'J’ai lu que...'],
+    ['Salaire', 'Quelles sont vos prétentions salariales ?', ['la grille', 'une fourchette', 'les horaires'], 'Je m’en remets à...'],
+    ['Autres pistes', 'Avez-vous d’autres candidatures en cours ?', ['oui, même domaine', 'ce poste m’intéresse'], 'Oui, et celle-ci...']
+  ];
+  var MIENNES = [
+    ['Ouverture du poste', 'Pourquoi ce poste est-il ouvert ?'],
+    ['Une journée', 'À quoi ressemble une journée habituelle ?'],
+    ['L’équipe', 'Combien de personnes dans l’équipe ?'],
+    ['La suite', 'Quand aurai-je une réponse ?']
+  ];
+  var JOUR = [
+    ['🕙', 'Arriver dix minutes avant', 'Repérez le trajet la veille.', ''],
+    ['📁', 'Apporter ses papiers', 'Deux CV imprimés, l’offre, vos questions.', ''],
+    ['🔕', 'Éteindre son téléphone', 'Avant d’entrer dans le bâtiment.', ''],
+    ['👋', 'Dire bonjour et son nom', 'Serrez la main seulement si on vous la tend.', '« Bonjour, je suis Camille Martin, nous avons rendez-vous. »'],
+    ['🪑', 'S’asseoir quand on vous le propose', 'Posez les deux pieds au sol, respirez.', '« Merci. »'],
+    ['✉️', 'Remercier et demander la suite', 'Puis un court message le soir.', '« Merci de m’avoir reçu. Quand aurai-je une réponse ? »']
+  ];
+
+  // ---------- Traits entre les bulles ----------
+  function relier(zone) {
+    var svg = zone.querySelector(':scope > svg.liens'); if (!svg) { return; }
+    var base = zone.getBoundingClientRect(), centre = zone.querySelector('[data-centre]').getBoundingClientRect();
+    var cx = centre.left + centre.width / 2 - base.left, cy = centre.top + centre.height / 2 - base.top;
+    svg.innerHTML = tous(zone, '[data-relie]').map(function (n) {
+      if (getComputedStyle(n).visibility === 'hidden') { return ''; }
+      var r = n.getBoundingClientRect(), x = r.left + r.width / 2 - base.left, y = r.top + r.height / 2 - base.top;
+      return '<path d="M' + cx + ' ' + cy + ' C' + (cx + x) / 2 + ' ' + cy + ',' + (cx + x) / 2 + ' ' + y + ',' + x + ' ' + y + '" fill="none" stroke="' + (n.getAttribute('data-relie') || 'currentColor') + '" stroke-width="4" stroke-linecap="round"/>';
+    }).join('');
+  }
+  function relierTout() { tous(document, '.relie').forEach(relier); }
+
+  // ---------- B1. La carte mentale ----------
+  var motsCourts = false, branche = '';
+  function feuilles(liste) { return '<ul class="cm-feuilles">' + liste.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
+  function brancheHtml(id, cote, coul, titre, contenu) {
+    return '<div class="cm-br ' + cote + '" style="--c:var(' + coul + ')"><button type="button" class="cm-titre" data-br="' + id + '" data-relie="var(' + coul + ')" aria-expanded="' + (branche === id) + '">' + titre + '</button>' + contenu + '</div>';
+  }
+  function dessinerCarte(zone) {
+    var compte = function (n, mot) { return feuilles([n + ' ' + mot]); };
+    zone.innerHTML = '<div class="relie cm"><svg class="liens" aria-hidden="true"></svg>' +
+      '<div class="cm-centre" data-centre>Mon entretien<small>Agent polyvalent</small></div>' +
+      brancheHtml('pres', 'g', '--b1', '🪜 Me présenter', feuilles(motsCourts ? ['six ans', 'les chambres', 'la rigueur', 'les résidents', 'me former'] : PRES.map(function (p) { return p.idee; }))) +
+      brancheHtml('qest', 'd', '--b2', '❓ Leurs questions', motsCourts ? feuilles(QUESTIONS.map(function (q) { return q[0]; })) : compte(QUESTIONS.length, 'questions : touchez pour les voir')) +
+      brancheHtml('pts', 'g', '--b3', '📌 À ne pas oublier', motsCourts ? feuilles(POINTS.map(function (p) { return p[0]; })) : compte(POINTS.length, 'points : touchez pour les voir')) +
+      brancheHtml('mien', 'd', '--b4', '💬 Mes questions', motsCourts ? feuilles(MIENNES.map(function (q) { return q[0]; })) : compte(MIENNES.length, 'questions : touchez pour les voir')) +
+      '</div>' + (branche ? '<div class="cm-detail">' + detail() + '</div>' : '');
+    tous(zone, '[data-br]').forEach(function (b) { b.addEventListener('click', function () { branche = branche === b.getAttribute('data-br') ? '' : b.getAttribute('data-br'); dessinerCarte(zone); var n = zone.querySelector('[data-br="' + b.getAttribute('data-br') + '"]'); n.focus({ preventScroll: true }); }); });
+    relier(zone.querySelector('.relie'));
+  }
+  function detail() {
+    var li = function (t) { return '<li>' + t + '</li>'; };
+    if (branche === 'pres') { return '<b>Me présenter, dans cet ordre</b><ol>' + PRES.map(function (p) { return li(p.role + ' : ' + p.idee); }).join('') + '</ol>'; }
+    if (branche === 'qest') { return '<b>Les questions qu’on peut me poser</b><ol>' + QUESTIONS.map(function (q) { return li(q[1] + ' <span class="doux">(' + q[2].join(', ') + ')</span>'); }).join('') + '</ol>'; }
+    if (branche === 'pts') { return '<b>À ne pas oublier</b><ul>' + POINTS.map(function (p) { return li(p[1]); }).join('') + '</ul>'; }
+    return '<b>Les questions que je pose à la fin</b><ul>' + MIENNES.map(function (q) { return li(q[1]); }).join('') + '</ul>';
+  }
+
+  // ---------- B2. Une question, une carte ----------
+  var nq = 0, cache = false;
+  function dessinerQuestion(zone) {
+    var q = QUESTIONS[nq];
+    zone.innerHTML = '<div class="relie qc' + (cache ? ' cache' : '') + '"><svg class="liens" aria-hidden="true"></svg>' +
+      '<div class="qc-q" data-centre><span class="qc-num">Question ' + (nq + 1) + ' sur ' + QUESTIONS.length + '</span>' + q[1] + '</div>' +
+      q[2].map(function (p, i) { return '<div class="qc-p p' + i + '" data-relie="var(--b3)">' + p + '</div>'; }).join('') + '</div>' +
+      (cache ? '<div class="qc-amorce">Répondez à voix haute, puis touchez « Voir mes repères ».</div>' : '<div class="qc-amorce">💬 Pour commencer : <b>« ' + q[3] + ' »</b></div>') +
+      '<div class="outils" style="justify-content:center;margin:.7rem 0 0"><button type="button" class="btn" data-a="prec"' + (nq === 0 ? ' disabled' : '') + '>← Question précédente</button>' +
+      '<button type="button" class="btn" data-a="cache" aria-pressed="' + cache + '">' + (cache ? 'Voir mes repères' : 'M’entraîner : cacher les repères') + '</button>' +
+      '<button type="button" class="btn fort" data-a="suiv"' + (nq === QUESTIONS.length - 1 ? ' disabled' : '') + '>Question suivante →</button></div>' +
+      '<div class="points">' + QUESTIONS.map(function (x, i) { return '<button type="button" data-n="' + i + '" aria-label="Question ' + (i + 1) + '" aria-current="' + (i === nq) + '">' + (i + 1) + '</button>'; }).join('') + '</div>';
+    tous(zone, '[data-a]').forEach(function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-a'); if (a === 'cache') { cache = !cache; } else { nq += a === 'suiv' ? 1 : -1; } dessinerQuestion(zone); var n = zone.querySelector('[data-a="' + a + '"]'); if (n && !n.disabled) { n.focus({ preventScroll: true }); } }); });
+    tous(zone, '[data-n]').forEach(function (b) { b.addEventListener('click', function () { nq = +b.getAttribute('data-n'); dessinerQuestion(zone); }); });
+    relier(zone.querySelector('.relie'));
+  }
+
+  // ---------- B3. Me présenter en cinq temps ----------
+  var vues = [true, true, true, true, true];
+  function dessinerTemps(zone) {
+    var toutVu = vues.every(function (v) { return v; });
+    zone.innerHTML = '<div class="outils"><button type="button" class="btn" data-a="tout">' + (toutVu ? 'M’entraîner : cacher les idées' : 'Tout montrer') + '</button><span class="doux">Touchez une case pour la cacher ou la revoir.</span></div>' +
+      '<ol class="temps">' + PRES.map(function (p, i) { return '<li><span class="rond">' + (i + 1) + '</span><span class="role">' + p.role + '</span><button type="button" data-n="' + i + '" class="' + (vues[i] ? '' : 'cachee') + '">' + (vues[i] ? p.idee : 'Vous vous en souvenez ?') + '</button></li>'; }).join('') + '</ol>';
+    zone.querySelector('[data-a]').addEventListener('click', function () { vues = vues.map(function () { return !toutVu; }); dessinerTemps(zone); });
+    tous(zone, '[data-n]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-n'); vues[i] = !vues[i]; dessinerTemps(zone); zone.querySelector('[data-n="' + i + '"]').focus({ preventScroll: true }); }); });
+  }
+
+  // ---------- B4. Le jour J ----------
+  function dessinerJour(zone) {
+    zone.innerHTML = '<ol class="jour">' + JOUR.map(function (j) { return '<li><span class="ico" aria-hidden="true">' + j[0] + '</span><b>' + j[1] + '</b><span>' + j[2] + (j[3] ? '<em>' + j[3] + '</em>' : '') + '</span></li>'; }).join('') + '</ol>';
+  }
+
+  // ---------- B5. La fiche à emporter ----------
+  function poche() {
+    return '<div class="feuille f-poche"><header><b>Mon entretien</b><span>Camille Martin · Agent polyvalent · Résidence Les Tilleuls</span></header>' +
+      '<h4>Me présenter</h4><div class="ch">' + PRES.map(function (p, i) { return '<div><span>' + (i + 1) + '. ' + p.role + '</span>' + p.idee + '</div>'; }).join('') + '</div>' +
+      '<h4>Leurs questions et mes repères</h4><div class="qs">' + QUESTIONS.map(function (q) { return '<div class="q"><b>' + q[1] + '</b>' + q[2].map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>'; }).join('') + '</div>' +
+      '<h4>À ne pas oublier</h4><div class="mq"><ul>' + POINTS.map(function (p) { return '<li>' + p[1] + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="mq"><h4>Mes questions à la fin</h4><ul>' + MIENNES.map(function (q) { return '<li>' + q[1] + '</li>'; }).join('') + '</ul></div>' +
+      '<footer>Gardez cette page avec vous.</footer></div>';
+  }
+  function dessinerPoche(zone) {
+    zone.innerHTML = '<div style="max-width:520px;margin:0 auto"><div class="cadre" role="button" tabindex="0" aria-label="Voir la fiche en grand">' + poche() + '</div></div>';
+    var c = zone.querySelector('.cadre');
+    c.addEventListener('click', function () { ouvrir(poche); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(poche); } });
+    ajuster();
+  }
+
+  var FICHES = [
+    { id: 'B1', nom: 'B1. La carte mentale de tout l’entretien', dessin: dessinerCarte, tel: true,
+      idee: 'Au centre, le poste. Quatre branches. Un coup d’œil montre ce qu’il y a à préparer ; on touche une branche pour lire.',
+      verdict: 'Aujourd’hui, seules les idées pour se présenter sont assez courtes pour tenir dans la carte. Les autres branches disent combien il y en a. Le bouton « avec des mots-clés courts » montre ce que la carte deviendrait en modifiant la demande à l’assistant.',
+      outils: '<button type="button" class="btn" id="btMots" aria-pressed="false">Avec des mots-clés courts (demande à modifier)</button>' },
+    { id: 'B2', nom: 'B2. Une question, une petite carte', dessin: dessinerQuestion, tel: true, reco: true,
+      idee: 'Une seule question à l’écran, ses repères autour, et une façon de commencer. On peut cacher les repères pour s’entraîner seul.',
+      verdict: 'Faisable tel quel : la fiche donne déjà, pour chaque question, deux ou trois repères et un début de phrase.' },
+    { id: 'B3', nom: 'B3. Me présenter en cinq temps', dessin: dessinerTemps, tel: true, reco: true,
+      idee: 'La question la plus redoutée, « Présentez-vous », devient un chemin en cinq pas, à retenir dans l’ordre.',
+      verdict: 'Faisable tel quel. Le nom des cinq pas (« Qui je suis », « Ma qualité »...) suit l’ordre prévu par la demande : si la réponse donne quatre ou six idées, les pas sont simplement numérotés.' },
+    { id: 'B4', nom: 'B4. Le jour J : comment me présenter', dessin: dessinerJour, tel: true, reco: true,
+      idee: 'Six gestes en images, avec la phrase à dire. La même page pour tout le monde.',
+      verdict: 'Faisable : texte écrit dans l’application, sans l’assistant. Chaque phrase est à relire et à valider par vous.' },
+    { id: 'B5', nom: 'B5. La fiche à emporter', dessin: dessinerPoche, tel: false,
+      idee: 'Une page imprimée à relire dans le bus : les cinq temps en haut, les questions avec leurs repères, les points à ne pas oublier et mes questions en bas.',
+      verdict: 'Faisable en PDF. Ici tout tient sur une page ; avec les longues phrases que donne parfois l’assistant, elle passera sur deux pages.' }
+  ];
+  FICHES.forEach(function (m) {
+    var f = document.createElement('section'); f.className = 'fiche large';
+    f.innerHTML = '<div class="entete-fiche"><h3>' + m.nom + '</h3>' + (m.reco ? '<span class="reco">Recommandé pour commencer</span>' : '') + '</div>' +
+      '<p>' + m.idee + '</p><div class="outils">' + (m.tel ? '<button type="button" class="btn" data-tel aria-pressed="false">Voir comme sur un téléphone</button>' : '') + (m.outils || '') + '</div>' +
+      '<div class="demo"></div><div class="verdict">' + m.verdict + '</div>' + choixHtml(m.id, m.nom);
+    $('listeFiches').appendChild(f);
+    var demo = f.querySelector('.demo');
+    m.zone = demo;
+    m.dessin(demo);
+    var bt = f.querySelector('[data-tel]');
+    if (bt) { bt.addEventListener('click', function () { var oui = demo.classList.toggle('etroit'); bt.setAttribute('aria-pressed', oui); bt.textContent = oui ? 'Revenir à l’écran d’ordinateur' : 'Voir comme sur un téléphone'; relierTout(); }); }
+  });
+  $('btMots').addEventListener('click', function () { motsCourts = !motsCourts; this.setAttribute('aria-pressed', motsCourts); dessinerCarte(FICHES[0].zone); });
+
+  // ---------- Affichage en grand et mise à l'échelle ----------
+  function ajuster() {
+    tous(document, '.cadre').forEach(function (c) {
+      var s = c.clientWidth / 794, fe = c.querySelector('.feuille');
+      if (fe) { fe.style.transform = 'scale(' + s + ')'; c.style.height = (1123 * s) + 'px'; }
+    });
+  }
+  var voile = $('voile'), page = $('page'), courant = null, declencheur = null;
+  function ajusterGrand() {
+    if (!courant) { return; }
+    var s = Math.min(1.25, (voile.clientWidth - 32) / 794);
+    page.style.width = (794 * s) + 'px'; page.style.height = (1123 * s) + 'px';
+    var fe = page.querySelector('.feuille'); if (fe) { fe.style.transform = 'scale(' + s + ')'; }
+  }
+  function ouvrir(html) {
+    courant = html; declencheur = document.activeElement; page.innerHTML = html();
+    var fe = page.querySelector('.feuille');
+    if (!fe.classList.contains('f-poche')) { fe.style.setProperty('--cv', '#' + couleur); if (longue) { fe.classList.add('longue'); } }
+    voile.classList.add('ouvert'); voile.scrollTop = 0; ajusterGrand(); $('btFermer').focus();
+  }
+  function fermer() { courant = null; voile.classList.remove('ouvert'); page.innerHTML = ''; if (declencheur) { declencheur.focus({ preventScroll: true }); } }
+  $('btFermer').addEventListener('click', fermer);
+  voile.addEventListener('click', function (e) { if (e.target === voile) { fermer(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && courant) { fermer(); } });
+  window.addEventListener('resize', function () { ajuster(); ajusterGrand(); relierTout(); });
+  $('btSombre').addEventListener('click', function () { var oui = document.body.classList.toggle('sombre'); this.setAttribute('aria-pressed', oui); this.textContent = oui ? 'Mode clair' : 'Mode sombre'; });
+
+  // ---------- Choix ----------
+  function montrerChoix() {
+    tous(document, '[data-choix]').forEach(function (g) {
+      var c = (etat[g.getAttribute('data-choix')] || {}).choix;
+      tous(g, 'button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-c') === c ? 'true' : 'false'); });
+    });
+    tous(document, '[data-mot]').forEach(function (t) { t.value = (etat[t.getAttribute('data-mot')] || {}).mot || ''; });
+    tous($('qDemande'), 'button').forEach(function (b) { b.setAttribute('aria-pressed', (etat.demande || {}).choix === b.getAttribute('data-c') ? 'true' : 'false'); });
+  }
+  tous(document, '[data-choix] button').forEach(function (b) { b.addEventListener('click', function () { noter(b.parentNode.getAttribute('data-choix'), 'choix', b.getAttribute('data-c')); montrerChoix(); }); });
+  tous(document, '[data-mot]').forEach(function (t) { t.addEventListener('input', function () { noter(t.getAttribute('data-mot'), 'mot', t.value); }); });
+  tous($('qDemande'), 'button').forEach(function (b) { b.addEventListener('click', function () { noter('demande', 'choix', b.getAttribute('data-c')); montrerChoix(); }); });
+  $('btEffacer').addEventListener('click', function () { etat = {}; try { localStorage.removeItem(CLE); } catch (e) {} montrerChoix(); $('retour').style.display = 'none'; });
+  $('btCopier').addEventListener('click', function () {
+    var ligne = function (m) { var e = etat[m.id] || {}; return '- ' + m.nom + ' : ' + (e.choix || 'pas de choix') + (e.mot ? ' (' + e.mot + ')' : ''); };
+    var t = 'Mon choix sur les lettres et les fiches d’entretien :\n' + LETTRES.map(ligne).join('\n') + '\n' + FICHES.map(ligne).join('\n') +
+      '\nModifier la demande pour des mots-clés courts : ' + ((etat.demande || {}).choix || 'pas de choix');
+    var r = $('retour'); r.style.display = 'block'; r.textContent = t;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { r.textContent = t + '\n\n(Copié : collez-le dans la conversation.)'; }, function () { r.textContent = t + '\n\n(Sélectionnez ce texte pour le copier.)'; }); }
+  });
+
+  dessinerLettres();
+  montrerChoix();
+  relierTout();
+  if (document.fonts) { document.fonts.ready.then(function () { ajuster(); relierTout(); }); }
+})();
+</script>
+</body>
+</html>

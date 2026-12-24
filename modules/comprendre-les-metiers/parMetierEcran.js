@@ -124,7 +124,7 @@ function _pmSuggestions(D, S) {
       if (i === undefined || liste.indexOf(i) !== -1) { return; }
       liste.push(i);
       if (x.rang < 1) { tri[i] = -1; } else { var n = D.m[i].n; tri[i] = n.indexOf(qn) === 0 ? 0 : ((' ' + n).indexOf(' ' + qn) !== -1 ? 1 : 2); }
-      if (x.rang >= 3 || x.rang === 0 || x.rang === 0.5) { raisons[i] = x.raison; }
+      if (x.rang >= 3 || x.rang < 1) { raisons[i] = x.raison; }
     });
     // Un sigle exact d'abord, puis les noms qui commencent par ce qui est tapé, puis ceux qui le contiennent (ordre alphabétique conservé dans chaque groupe).
     liste = liste.map(function (i, k) { return { i: i, k: k }; }).sort(function (a, b) { return tri[a.i] - tri[b.i] || a.k - b.k; }).map(function (o) { return o.i; });

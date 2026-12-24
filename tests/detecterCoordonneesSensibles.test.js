@@ -102,3 +102,25 @@ test('nom en première ligne repéré, jamais un intitulé de métier', () => {
   assert.deepEqual(valeurs(detecterCoordonneesSensibles('Agent POLYVALENT\nJulie MARTEAU'), '🪪'), []);
   assert.deepEqual(valeurs(detecterCoordonneesSensibles('AIDE À DOMICILE\nJulie MARTEAU'), '🪪'), []);
 });
+
+const { nomsDeLaPersonneDans, retirerDetection } = require('../data/metiers.js');
+
+test('le nom deja connu de la personne est repere dans un autre document', () => {
+  const texte = 'J’atteste que Mme Morel a travaillé chez nous. MOREL était à l’heure.';
+  assert.deepEqual(nomsDeLaPersonneDans(texte, ['Sandrine', 'Morel', undefined, '']), ['Morel', 'MOREL']);
+});
+
+test('nom connu : mot entier et majuscule exiges', () => {
+  assert.deepEqual(nomsDeLaPersonneDans('Une robe rose chez Morellet.', ['rose', 'morel']), []);
+  assert.equal(retirerDetection('Ali travaillait au rayon Alimentation.', { icone: '🪪', valeur: 'Ali' }), ' travaillait au rayon Alimentation.');
+});
+
+test('nom connu : pas de pastille en double quand il est deja repere avec le prenom', () => {
+  const texte = 'Sandrine MOREL\nEmployée libre-service';
+  assert.deepEqual(nomsDeLaPersonneDans(texte, ['Sandrine', 'Morel']), []);
+});
+
+test('numéros d’identification : repérés et proposés au retrait', () => {
+  const d = detecterCoordonneesSensibles('Attestation. N° de sécurité sociale : 2 85 05 24 123 456 78. Embauche du 01/02/2021 au 30/06/2025.');
+  assert.deepEqual(d.filter((x) => x.icone === '🔢').map((x) => x.valeur), ['2 85 05 24 123 456 78']);
+});
