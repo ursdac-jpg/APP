@@ -221,15 +221,6 @@ function ucpmCiblesPreparation(entreesCochees, ids) {
 // Le mode général ne prend pas plus de six métiers par demande ; au-delà, la réponse risque d'être coupée.
 function ucpmPreparationTropDeMetiers(nbMetiers, mode) { return mode !== 'approfondi' && nbMetiers > UCPM_PREP_MAX_METIERS_GENERAL; }
 
-// Estimation grossière du nombre de signes d'une feuille (pour les essais et un premier avis ; la vraie mesure se fait à l'écran).
-function ucpmSignesPreparation(prep) {
-  if (!prep) { return 0; }
-  var n = 0;
-  (prep.questions || []).forEach(function (q) { n += String(q.question).length + String(q.attente).length + String(q.piste).length + String(q.relance || '').length + 60; });
-  (prep.aMettreEnAvant || []).forEach(function (a) { n += String(a).length + 4; });
-  return n;
-}
-
 // ---------------- Feuille imprimable (A4) ----------------
 // Une préparation = une ou deux feuilles A4 (décision de Denis, D7 : le mode général tient sur une page, l'approfondi peut en prendre deux, corps de 10 points au moins).
 // Les blocs (en-tête, chaque question, « à mettre en avant », conseils) sont mesurés à l'écran (page8Entretiens.js) puis répartis par ucpmRepartirBlocs : jamais une question coupée entre deux pages.
@@ -323,6 +314,6 @@ if (typeof module !== 'undefined' && module.exports) {
     ucpmBlocMetiersPreparation: ucpmBlocMetiersPreparation, ucpmConstruirePromptPreparation: ucpmConstruirePromptPreparation, ucpmLireReponsePreparation: ucpmLireReponsePreparation,
     ucpmCssPreparation: ucpmCssPreparation, ucpmBlocsHtmlPreparation: ucpmBlocsHtmlPreparation, ucpmHtmlPagePreparation: ucpmHtmlPagePreparation, ucpmListeBlocsPreparation: ucpmListeBlocsPreparation, ucpmRepartirBlocs: ucpmRepartirBlocs,
     UCPM_PREP_TAILLES_PT: UCPM_PREP_TAILLES_PT, UCPM_PREP_HAUTEUR_MM: UCPM_PREP_HAUTEUR_MM, UCPM_PREP_MARGE_MM: UCPM_PREP_MARGE_MM, UCPM_PREP_LARGEUR_MM: UCPM_PREP_LARGEUR_MM, UCPM_PREP_MARGE_LATERALE_MM: UCPM_PREP_MARGE_LATERALE_MM,
-    ucpmFusionnerPreparations: ucpmFusionnerPreparations, ucpmCiblesPreparation: ucpmCiblesPreparation, ucpmPreparationTropDeMetiers: ucpmPreparationTropDeMetiers, ucpmSignesPreparation: ucpmSignesPreparation
+    ucpmFusionnerPreparations: ucpmFusionnerPreparations, ucpmCiblesPreparation: ucpmCiblesPreparation, ucpmPreparationTropDeMetiers: ucpmPreparationTropDeMetiers
   };
 }

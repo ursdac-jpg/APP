@@ -186,7 +186,9 @@ function pmcScorer(D, S, r) {
 function pmcCalculer(D, S) {
   var avec = pmcNbChoix(S) > 0, out = [];
   D.m.forEach(function (r, idx) { out.push({ i: idx, sc: pmcScorer(D, S, r) }); });
-  if (avec) { out.sort(function (a, b) { return b.sc.qualite - a.sc.qualite || b.sc.coeur - a.sc.coeur || b.sc.rappel - a.sc.rappel || a.i - b.i; }); }
+  // À pourcentage affiché égal, les métiers où l'on recrute souvent passent devant (avec peu de choix, beaucoup sont à égalité : un métier rare ne doit pas arriver en tête).
+  var recrute = function (o) { var r = D.m[o.i]; return (typeof cmrRecrute === 'function' && cmrRecrute(r.fiche && r.fiche.id, r.code)) ? 1 : 0; };
+  if (avec) { out.sort(function (a, b) { return b.sc.pct - a.sc.pct || recrute(b) - recrute(a) || b.sc.qualite - a.sc.qualite || b.sc.coeur - a.sc.coeur || b.sc.rappel - a.sc.rappel || a.i - b.i; }); }
   return { tous: out, avec: avec, retenus: avec ? out.filter(function (o) { return o.sc.qualite >= S.seuil; }) : out };
 }
 

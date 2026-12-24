@@ -1,5 +1,7 @@
 # Plan de ce qui reste à faire pour « Explorer les métiers » (écrit le 19/11/2026, consigne 485)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 > Photo de départ : étape A (synthèse et lecture), étape B (« Mon parcours ») et les six vidéos du module sont codées et vérifiées. Le module est OUVERT au public depuis le 19/11/2026 (`CMV_OUVERT = true`, voir le paragraphe 4). Ce plan dit quoi faire, dans quel ordre, et ce qui revient à Denis. L'état vivant des chantiers reste `docs/ETAT_DES_CHANTIERS.md`.
 
 ## 1. Les essais réels de Denis (rien d'autre ne peut les remplacer)

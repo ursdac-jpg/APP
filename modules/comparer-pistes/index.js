@@ -2325,7 +2325,12 @@ function ouvrirComparerPistes() {
     var srcs = d.valeurs.filter(function (v) { return v.ligne && v.ligne.source && v.ligne.source.nom; });
 
     var q = d.dim.question;
-    if (d.avecNb < 2) {
+    var chiffrees = d.valeurs.filter(function (v) { return v.nb; });
+    var memesValeurs = chiffrees.length > 1 && chiffrees.every(function (v) { return v.nb.min === chiffrees[0].nb.min && v.nb.max === chiffrees[0].nb.max; });
+    if (memesValeurs) {
+      // Pas d'écart à commenter quand les pistes affichent la même valeur.
+      q = 'Sur ce point, vos pistes affichent la même valeur : vous convient-elle ?';
+    } else if (d.avecNb < 2) {
       q = 'Sur ce point, la dimension ne distingue pas vos pistes (une seule valeur chiffrée). ' + q;
     }
 
@@ -2602,7 +2607,7 @@ function ouvrirComparerPistes() {
       : '';
 
     return '<div class="cp-frise">' + rang('aujourdhui', 'Aujourd’hui') + rang('pendant', 'Pendant') + rang('apres', 'Après') + '</div>' +
-      '<div class="cp-info-encart"><strong>Vient de :</strong> le prompt « dans le temps ». Une colonne par piste, jamais fusionnées, aucune n’est présentée comme préférable.</div>' +
+      '<div class="cp-info-encart"><strong>Vient de :</strong> la réponse de l’assistant à la demande « dans le temps ». Une colonne par piste, jamais fusionnées, aucune n’est présentée comme préférable.</div>' +
       condHTML +
       (etat.frise.incertitudes && etat.frise.incertitudes.length
         ? '<p class="srcline manque">À vérifier : ' + etat.frise.incertitudes.map(echapperTexte).join(' ; ') + '</p>' : '') +
@@ -3289,7 +3294,9 @@ function comparerExtraireNombres(valeur) {
 // elle compte comme non placee et part chez l'assistant pour etre chiffree (30/10/2026, consigne 31 : defaut trouve en preparant le message d'affinage).
 function comparerUniteIncoherente(ligne) {
   if (!ligne || ligne.valeur === null || ligne.valeur === undefined) { return false; }
-  var v = String(ligne.valeur).toLowerCase(), u = String(ligne.unite || '').toLowerCase();
+  // Unité non précisée par l'assistant : celle de l'échelle fait foi (« 1 an » sans unité était placé comme 1 mois, 24/12/2026).
+  var echelle = COMPARER_DIMENSIONS_REGLETTE.filter(function (d) { return d.element === ligne.element; })[0];
+  var v = String(ligne.valeur).toLowerCase(), u = String(ligne.unite || (echelle && echelle.unite) || '').toLowerCase();
   var an = /(^|[^a-zà-ÿ])(ans?|ann[ée]es?)([^a-zà-ÿ]|$)/.test(v);
   if (u === 'mois') { return an; }
   if (u === 'semaines') { return an || /(^|[^a-zà-ÿ])mois([^a-zà-ÿ]|$)/.test(v); }

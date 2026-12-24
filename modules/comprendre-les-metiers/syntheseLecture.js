@@ -466,9 +466,9 @@ function _synHtmlLecture(etat) {
   if (l.questions.length) { h += _synBlocLecturePartie(10, 'bi-chat-dots', 'Ce dont j’aimerais parler avec la personne qui m’accompagne', _synListe(l.questions)); }
   h += '<div class="cml-bloc cml-bloc-synthese"><h2><i class="bi bi-briefcase" aria-hidden="true"></i> Et maintenant ?</h2><div class="boutons-ligne">' +
     '<button type="button" class="btn btn-primary" style="min-height:46px" data-cml="aller" data-vue="lecture-offres"><i class="bi bi-search" aria-hidden="true"></i> Chercher des offres</button>' +
-    '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="synDemander"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Refaire une lecture</button>' + (typeof synBoutonImprimer === 'function' ? synBoutonImprimer() : '') +
+    '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="synDemander"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Refaire une lecture</button>' +
     '<button type="button" class="btn btn-outline-secondary" style="min-height:46px" data-cml="aller" data-vue="synthese">Retour à ma synthèse</button></div>' +
-    '<p class="cml-note mt-2 mb-0">Cette lecture n’est pas gardée dans la disquette : elle disparaît quand vous quittez la page. Pour la garder, imprimez-la ou enregistrez-la en PDF : elle est reprise dans la feuille.</p></div>';
+    '<p class="cml-note mt-2 mb-0">Cette lecture n’est pas gardée dans la disquette : elle disparaît quand vous quittez la page. Pour la garder, imprimez-la ou enregistrez-la en PDF : elle est reprise dans la feuille.</p></div>' + (typeof synHtmlMiseEnPage === 'function' ? synHtmlMiseEnPage() : '');
   return h;
 }
 

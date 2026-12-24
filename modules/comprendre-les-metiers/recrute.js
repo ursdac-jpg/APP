@@ -342,6 +342,23 @@ function cmvCorpsPresentationRecrute() {
     _introBlocEncart('&#8505;&#65039;', 'Un métier qui recrute beaucoup n’est pas forcément un métier fait pour vous. Si vous hésitez, les trois autres chemins sont là pour y voir clair.');
 }
 
+// Le métier fait-il partie de ceux où l'on recrute souvent (enquête, ou commerce et logistique) ? Sert seulement à départager deux métiers au même pourcentage.
+// Reconnu par sa fiche ou par son code ROME (deux fiches peuvent porter le même code).
+var _cmrRecrutes = null;
+function cmrRecrute(id, rome) {
+  if (!_cmrRecrutes) {
+    _cmrRecrutes = {};
+    var tous = CMR_FAMILLE_COMMERCE.slice();
+    Object.keys(CMR_FICHES_ENQUETE).forEach(function (k) { tous = tous.concat(CMR_FICHES_ENQUETE[k]); });
+    tous.forEach(function (i) {
+      _cmrRecrutes[i] = true;
+      var f = _cmrFiche(i);
+      if (f && f.rome) { _cmrRecrutes[f.rome] = true; }
+    });
+  }
+  return !!((id && _cmrRecrutes[id]) || (rome && _cmrRecrutes[rome]));
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { CMR_FICHES_ENQUETE: CMR_FICHES_ENQUETE };
 }

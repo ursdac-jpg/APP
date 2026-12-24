@@ -367,6 +367,8 @@ test('comparerLignesAChiffrer : garde les valeurs en mots, jamais les lignes dej
 });
 
 test('comparerUniteIncoherente : « 3 ans » sur une echelle en mois reste a chiffrer, jamais lu comme 3', () => {
+  assert.equal(cp.comparerUniteIncoherente({ element: 'duree_formation', valeur: '1 an', unite: null }), true);
+  assert.equal(cp.comparerUniteIncoherente({ element: 'duree_formation', valeur: '9 mois', unite: null }), false);
   assert.equal(cp.comparerUniteIncoherente({ valeur: '3 ans', unite: 'mois' }), true);
   assert.equal(cp.comparerUniteIncoherente({ valeur: '2 années', unite: 'mois' }), true);
   assert.equal(cp.comparerUniteIncoherente({ valeur: '12', unite: 'mois' }), false);

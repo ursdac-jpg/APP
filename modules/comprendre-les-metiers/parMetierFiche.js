@@ -455,11 +455,16 @@ function pmfRetourVoyage() {
   _pmfVoyage = [];
   return false;
 }
-function pmfFinVoyage() { _pmfVoyage = []; }
-// Appelée par naviguerVers (js/app.js) : sortir de la fiche et des pages du module met fin au voyage.
+// Un autre métier choisi dans la liste du secteur prend la place de la fiche d'où l'on venait : le voyage (et « Revenir à mes résultats ») continue.
+function pmfRemplacerFiche(nom) {
+  var der = _pmfVoyage[_pmfVoyage.length - 1];
+  if (der && der.page === 'fiche') { der.nom = nom; }
+}
+// Appelée par naviguerVers (js/app.js) : sortir de la fiche et des pages du module met fin au voyage. La liste des métiers du secteur en fait partie.
 function pmfSurNavigation(route) {
-  if (route !== 'fiche-metier' && route !== CMV_ROUTE) { _cmvVueOrigineFiche = null; }
-  if (_pmfVoyage.length && route !== 'fiche-metier' && route !== CMV_ROUTE) { _pmfVoyage = []; }
+  if (route === 'fiche-metier' || route === CMV_ROUTE || route === 'metiers-du-secteur') { return; }
+  _cmvVueOrigineFiche = null;
+  _pmfVoyage = [];
 }
 
 /* ---------------- Pages « compétence » et « secteur » ---------------- */

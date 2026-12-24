@@ -456,7 +456,7 @@ function _ctDepotCfg(champ) {
   if (!present) {
     if (champ === 'cv') {
       if (typeof cvDisponible === 'function' && cvDisponible()) {
-        texteApp = (dossier.experiences && dossier.experiences.length && typeof texteProfilEffectif === 'function') ? texteProfilEffectif('cv') : (dossier.cvTexte || '');
+        texteApp = (dossier.experiences && dossier.experiences.length && typeof texteCvDuDossier === 'function') ? texteCvDuDossier() : (dossier.cvTexte || '');
       }
     } else {
       var lecteurs = ctLecteursParDefaut();
@@ -1375,46 +1375,17 @@ function ctHtmlDocumentImprimableEntretienAvance(entretienAvance) {
     '</body></html>';
 }
 
-// Panneau plein ecran leger (jamais le moteur PDF de cv-pdf-html/,
-// disproportionne pour un rapport texte) -- meme principe "aperçu avant
-// impression, jamais une impression directe" que ouvrirGrandApercuPdf()
-// (js/app.js), en beaucoup plus simple : iframe + srcdoc (ecriture
-// synchrone, pas de contentDocument.write), bouton Imprimer qui appelle
-// iframe.contentWindow.print() -- jamais window.print() sur la page
-// hote, qui imprimerait toute l'appli.
-function ctOuvrirApercuImpressionEntretienAvance(entretienAvance) {
-  var panneau = document.getElementById('ctPanneauApercuImpression');
-  if (!panneau) {
-    panneau = document.createElement('div');
-    panneau.id = 'ctPanneauApercuImpression';
-    panneau.style.cssText = 'position:fixed;inset:0;background:#e9e9e9;z-index:99999;display:flex;flex-direction:column;font-family:"Segoe UI",Roboto,system-ui,sans-serif;';
-    panneau.innerHTML =
-      '<div style="flex-shrink:0;padding:0.5rem 1rem;background:#111827;display:flex;align-items:center;justify-content:flex-end;gap:0.6rem;">' +
-      '<span style="color:#FFFFFF;margin-right:auto;font-weight:600;font-size:0.9rem;">Aperçu avant impression</span>' +
-      '<button type="button" id="btnImprimerApercuEntretienAvance" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;' +
-      'background:#0d6efd;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#128424; Imprimer</button>' +
-      '<button type="button" id="btnFermerApercuImpressionEntretienAvance" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;' +
-      'background:#374151;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">✕ Fermer</button>' +
-      '</div>' +
-      '<iframe id="iframeApercuImpressionEntretienAvance" title="Aperçu avant impression - Mon entretien avancé" style="flex:1;width:100%;border:none;background:#FFFFFF;"></iframe>';
-    document.body.appendChild(panneau);
-
-    document.getElementById('btnFermerApercuImpressionEntretienAvance').addEventListener('click', function () { panneau.remove(); });
-    document.getElementById('btnImprimerApercuEntretienAvance').addEventListener('click', function () {
-      var iframe = document.getElementById('iframeApercuImpressionEntretienAvance');
-      if (iframe && iframe.contentWindow) { iframe.contentWindow.print(); }
-    });
-  }
-  document.getElementById('iframeApercuImpressionEntretienAvance').srcdoc = ctHtmlDocumentImprimableEntretienAvance(entretienAvance);
-  if (typeof trackEvenement === 'function') { trackEvenement('coherence_transversale_entretien_avance_apercu_impression'); }
-}
-
 // TACHE (retour utilisateur, 2026-08-25, DECISION DE DENIS) : les 5
 // rubriques repliees par defaut, meme motif "texte descriptif + Cliquez
 // pour en savoir plus" que "Détail des questions posées" (deja en place)
 // -- jamais un contenu affiche d'emblee, jamais une rubrique qui deroge
 // au motif des autres. Rien de modifiable ici : ni les recommandations,
 // ni le detail par question, uniquement consultable puis imprimable.
+function ctConfigMiseEnPageEntretienAvance(entretienAvance) {
+  return paConfig(entretienAvance.resultat, function () { return ctHtmlDocumentImprimableEntretienAvance(entretienAvance); }, function () {
+    if (typeof trackEvenement === 'function') { trackEvenement('coherence_transversale_entretien_avance_apercu_impression'); }
+  });
+}
 function ctHtmlRapportEntretienAvance(entretienAvance) {
   var resultat = entretienAvance.resultat;
   var htmlPointsForts = resultat.pointsForts.length
@@ -1448,7 +1419,7 @@ function ctHtmlRapportEntretienAvance(entretienAvance) {
     '<div class="text-center"><h1><i class="bi bi-check2-circle"></i> Cohérence de mon dossier</h1><p class="sousTitre"><strong>Aller plus loin : mon entretien</strong></p>' +
     '<div class="d-flex flex-wrap justify-content-center gap-2 mt-2">' +
     '<button type="button" id="ctBoutonRetourRapportPrincipal" class="btn btn-outline-secondary btn-sm">&#11013; Retour au rapport</button>' +
-    '<button type="button" id="ctBoutonApercuImpressionEntretienAvance" class="btn btn-outline-primary btn-sm' + classePulseApercu + '">&#128424; Aperçu avant impression</button>' +
+    '<button type="button" id="ctBoutonApercuImpressionEntretienAvance" class="btn btn-outline-primary btn-sm' + classePulseApercu + '">&#128424; Imprimer ou enregistrer</button>' +
     '</div>' +
     '</div>' +
     htmlRetourReponseResultat(ctEntretienAnterieur() ? 'perimee' : '', 'ctVerifierRecommandationsAvantEntretienAvance()') +
@@ -1470,6 +1441,9 @@ function ctHtmlRapportEntretienAvance(entretienAvance) {
     '<div class="cv-section" style="margin-bottom:1rem;"><details>' +
     ctHtmlEnTeteAccordeon('&#128161;', 'Recommandations', 'Des conseils à garder pour la suite - à consulter ou à imprimer, pas de correction automatique ici.') +
     '<div class="mt-2">' + htmlRecommandations + '</div></details></div>' +
+    // La personne choisit la presentation, le papier et la couleur avant d'imprimer (consigne 1052) : meme choix que la fiche rapide.
+    '<div class="cv-section" id="ctMiseEnPageEntretienAvance" style="margin-bottom:1rem;"><h4>La mise en page</h4>' +
+    peHtmlReglages(ctConfigMiseEnPageEntretienAvance(entretienAvance)) + '</div>' +
     // TACHE (retour utilisateur, 2026-08-25, DECISION DE DENIS : "refaire
     // ou reanalyser... avec les memes informations, la personne va pouvoir
     // mieux se presenter et voir si ca change la synthese") : reutilise le
@@ -1583,18 +1557,6 @@ var _ctVoirIntro = false;
 var _ctRetourAccueil = false;
 function ctRetour() { _ctVoirIntro = false; _ctRetourAccueil = true; pageCoherenceTransversale(); }
 function ctFermerDetourIntro() { _ctVoirIntro = false; pageCoherenceTransversale(); }
-// TACHE (RC-03, correctif "Retour" confondu avec "Accueil", audit
-// 2026-09-04) : "Retour" depuis "Choisissez votre assistant" et depuis le
-// rapport principal (ctHtmlEtapeChoixIA/ctHtmlRapport) passait encore
-// precedent='cv' sans onclickPrecedent -- Retour = Accueil, mot pour mot.
-// L'ecran precedent reel de ces 2 etapes est la presentation du module.
-// TACHE (correctif boucle Retour, 2026-09-09) : ces 2 "Retour" appellent
-// desormais ctRetour() (presentation en mode NORMAL), plus
-// ctRevenirALaPresentation() (detour) qui bouclait avec le "Retour" de la
-// presentation. ctRevenirALaPresentation() n'est plus cablee nulle part --
-// gardee comme reference du mecanisme detour (_ctVoirIntro = true), a
-// n'utiliser QUE pour un bouton "Revoir la presentation", jamais un "Retour".
-function ctRevenirALaPresentation() { _ctVoirIntro = true; pageCoherenceTransversale(); }
 // « Reprendre » : retour au dernier ecran de travail. Sans dossier ni diagnostic, c'est l'ecran de collecte (documents deja deposes).
 function ctRepriseContinuer() {
   if (!ctObtenirDossier() && !ctObtenirDiagnostic()) { _ctEnCollecte = true; }
@@ -2029,8 +1991,7 @@ function ctActualiserBoutonRelancer(pulserEntretienAvanceSiActif) {
 // pas me retrouver sur la page Action, ce n'est pas possible") : jamais
 // naviguerVers('resultats') (parcours complet, 3 versions de lettre,
 // barre de navigation totalement differente -- desorientant pour qui n'a
-// jamais fait ce parcours). Fenetre dediee et legere, meme famille que
-// ctOuvrirApercuImpressionEntretienAvance() : imprimer + copier le
+// jamais fait ce parcours). Fenetre dediee et legere : imprimer + copier le
 // texte, plus un formulaire pour les coordonnees (expediteur ET
 // destinataire), jamais construites ailleurs pour une lettre deposee
 // seulement via ce module.
@@ -2186,7 +2147,7 @@ function ctBasculerModeCourtLettre() {
   if (typeof trackEvenement === 'function') { trackEvenement('coherence_transversale_lettre_version_courte', { actif: _ctApercuLettreModeCourtActif }); }
 }
 
-// Panneau plein ecran leger, meme shell que ctOuvrirApercuImpressionEntretienAvance() --
+// Panneau plein ecran leger --
 // mais avec un vrai formulaire (pas seulement une lecture) pour les
 // coordonnees, mis a jour en direct dans l'apercu a chaque saisie.
 var _ctApercuLettreTexteActuel = '';
@@ -2521,7 +2482,8 @@ function ctBrancherEvenements(diagnostic, dossierExistant, entretienAvance) {
     if (entretienAvance && entretienAvance.statut !== 'complete') { brancherRetourReponse({ garder: ctVoirEntretienAvance }); ctBrancherEntretienAvanceImportIA(); return; }
     if (entretienAvance && entretienAvance.statut === 'complete' && !_ctAfficherRapportPrincipal) {
       var btnApercuImpression = document.getElementById('ctBoutonApercuImpressionEntretienAvance');
-      if (btnApercuImpression) { btnApercuImpression.addEventListener('click', function () { ctOuvrirApercuImpressionEntretienAvance(entretienAvance); }); }
+      if (btnApercuImpression) { btnApercuImpression.addEventListener('click', function () { document.getElementById('ctMiseEnPageEntretienAvance').scrollIntoView({ behavior: 'smooth' }); }); }
+      peBrancher(ctConfigMiseEnPageEntretienAvance(entretienAvance));
       var btnRetourRapportPrincipal = document.getElementById('ctBoutonRetourRapportPrincipal');
       if (btnRetourRapportPrincipal) { btnRetourRapportPrincipal.addEventListener('click', ctRevenirAuRapportPrincipal); }
       var btnRefaireEntretienAvance = document.getElementById('ctBoutonRefaireEntretienAvance');

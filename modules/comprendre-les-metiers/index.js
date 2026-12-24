@@ -485,6 +485,7 @@ function cmvRendre() {
   var racine = document.getElementById('cmlRacine');
   if (racine) { racine.addEventListener('click', _cmvClic); racine.addEventListener('input', _cmvSaisie); }
   if (typeof def.cabler === 'function') { def.cabler(etat); }
+  if (typeof synBrancherMiseEnPage === 'function') { synBrancherMiseEnPage(); }
   if (typeof reperesBrancherBoutonAncre === 'function' && racine && racine.querySelector('[data-repere-trigger]')) { reperesBrancherBoutonAncre(); }
   if (typeof trackEvenement === 'function') { trackEvenement('comprendre_metiers_vue', { vue: etat.vue }); }
 }

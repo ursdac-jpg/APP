@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : le document « Mes compétences »</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#e9edf3; color:#1b1f27; }
+  #panneau { position:sticky; top:0; z-index:5; background:#fff; border-bottom:2px solid #c9d1de; padding:10px 16px; }
+  #panneau h1 { font-size:18px; margin:0 0 6px; }
+  #panneau .rangee { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+  button { font:600 14px "Segoe UI",system-ui,sans-serif; border:2px solid #0b4fb3; background:#fff; color:#0b4fb3; border-radius:8px; padding:7px 12px; cursor:pointer; min-height:40px; }
+  button[aria-pressed="true"] { background:#0b4fb3; color:#fff; }
+  label { font-size:14px; margin-right:10px; cursor:pointer; }
+  #fermer { position:absolute; top:8px; right:10px; border-color:#888; color:#444; }
+  #rouvrir { position:fixed; top:8px; right:10px; z-index:6; display:none; }
+  #idee { max-width:860px; font-size:14px; line-height:1.45; margin:8px 0 0; }
+  #compte { font-size:13px; font-weight:700; color:#444; }
+  #zone { padding:18px 8px 60px; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .page { width:794px; height:1123px; background:#fff; color:#1b1b1b; position:relative; overflow:hidden; padding:52px 54px 60px; box-shadow:0 2px 14px rgba(0,0,0,.18); -webkit-print-color-adjust:exact; print-color-adjust:exact; flex:none; }
+  .numero { position:absolute; right:54px; bottom:24px; font-size:11px; color:#666; }
+  .pied { font-size:11px; color:#666; margin-top:16px; }
+  .entete { margin-bottom:16px; }
+  .entete h2 { font:800 36px/1.1 "Segoe UI",sans-serif; margin:0; letter-spacing:-.01em; }
+  .entete .qui { font-size:16px; font-weight:700; margin-top:4px; }
+  .entete .note { font-size:12px; color:#555; }
+  svg.pic { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .f-savoirFaire { --c:#0b4fb3; --p:#e8f0fc; } .f-savoirs { --c:#5b3599; --p:#f0eafa; } .f-savoirEtre { --c:#1b6e43; --p:#e6f4ec; } .f-envies { --c:#9a4f00; --p:#fdf0e1; }
+  .famille { display:flex; align-items:center; gap:8px; color:#fff; background:var(--c); border-radius:8px; padding:7px 12px; font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:.05em; margin:14px 0 8px; }
+  .sceau { display:inline-block; font:700 10.5px/1.2 "Segoe UI",sans-serif; color:#1b6e43; border:1.5px solid #1b6e43; border-radius:20px; padding:2px 8px; background:#fff; }
+  .preuve { font:italic 11.5px/1.4 Georgia,serif; color:#555; margin-top:6px; }
+
+  /* 1. Les cartes */
+  .paire { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .carte { border:1.5px solid var(--c); border-top:6px solid var(--c); border-radius:10px; padding:10px 12px; }
+  .carte h4 { margin:0 0 6px; font-size:15px; line-height:1.25; }
+  .bulle { position:relative; background:var(--p); border-radius:10px; padding:8px 10px; margin-top:8px; font:14px/1.4 Georgia,serif; }
+  .bulle b { display:block; font:800 10px "Segoe UI",sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--c); margin-bottom:3px; }
+  .surcv { font-size:12px; line-height:1.4; margin-top:8px; }
+  .surcv b { color:var(--c); }
+
+  /* 2. L'essentiel d'abord */
+  .colonnes { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:start; }
+  .colonne .famille { margin-top:0; font-size:12px; min-height:52px; }
+  .etiq { background:var(--p); border-left:5px solid var(--c); border-radius:6px; padding:9px 10px; margin-bottom:8px; font-weight:700; font-size:14.5px; line-height:1.3; }
+  .etiq .sceau { margin-top:6px; }
+  .envielignes { display:flex; flex-wrap:wrap; gap:8px; }
+  .retenir { border:2.5px solid #1b1f27; border-radius:12px; padding:14px 16px; margin-top:18px; }
+  .retenir h3 { margin:0 0 8px; font-size:17px; }
+  .retenir li { font:16px/1.45 Georgia,serif; margin-bottom:8px; }
+  .detail { border-bottom:1px solid #d5d9e0; padding:5px 0 5px 12px; border-left:4px solid var(--c); }
+  .detail h4 { margin:0; font-size:14px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .detail p { margin:2px 0 0; font-size:12px; line-height:1.35; }
+  .detail p.dire { font-family:Georgia,serif; font-size:13px; }
+  .detail .preuve { margin-top:2px; font-size:11px; }
+
+  /* 3. Le tableau */
+  .ligneT { display:grid; grid-template-columns:var(--cols); border:1px solid #b9c0cc; border-top:none; }
+  .ligneT > div { padding:8px 10px; border-left:1px solid #b9c0cc; font-size:12.5px; line-height:1.4; }
+  .ligneT > div:first-child { border-left:none; background:var(--p); }
+  .ligneT h4 { margin:0 0 3px; font-size:13.5px; line-height:1.25; }
+  .ligneT .dire { font-family:Georgia,serif; font-size:14px; }
+  .teteT { display:grid; grid-template-columns:var(--cols); background:var(--c); color:#fff; border-radius:8px 8px 0 0; margin-top:14px; font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .teteT > div { padding:7px 10px; display:flex; gap:8px; align-items:center; }
+
+  /* 4. Les cartes à découper */
+  .decoupe { display:grid; grid-template-columns:1fr 1fr; margin:0 -14px; }
+  .jeton { height:246px; border:1.5px dashed #8a93a3; padding:8px; }
+  .jeton .in { height:100%; border-radius:12px; border:3px solid var(--c); padding:12px 14px; display:flex; flex-direction:column; overflow:hidden; }
+  .jeton .fam { display:flex; gap:6px; align-items:center; color:var(--c); font-weight:800; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; }
+  .jeton h4 { margin:10px 0 10px; font-size:19px; line-height:1.2; }
+  .jeton .dire { font:15px/1.4 Georgia,serif; }
+  .jeton .sceau { margin-top:auto; align-self:flex-start; }
+
+  body.sans-preuves .preuve, body.sans-preuves .col-preuve { display:none; }
+  body.sans-oral .oral, body.sans-oral .col-oral { display:none; }
+
+  @media print {
+    @page { size:A4; margin:0; }
+    body { background:#fff; }
+    #panneau, #rouvrir { display:none !important; }
+    #zone { padding:0; gap:0; display:block; zoom:1 !important; }
+    .page { box-shadow:none; margin:0; break-after:page; height:1122px; }
+  }
+</style>
+</head>
+<body>
+<div id="panneau">
+  <button type="button" id="fermer" aria-label="Fermer les réglages">&#10005;</button>
+  <h1>Le document « Mes compétences » : quatre présentations</h1>
+  <div class="rangee" id="choix"></div>
+  <p id="idee"></p>
+  <div class="rangee">
+    <label><input type="checkbox" id="cPreuves" checked> Montrer les phrases de mes documents</label>
+    <label><input type="checkbox" id="cOral" checked> Montrer les phrases pour l’oral</label>
+  </div>
+  <div class="rangee">
+    <button type="button" id="court" aria-pressed="true">Exemple court</button>
+    <button type="button" id="long" aria-pressed="false">Exemple long</button>
+    <button type="button" id="pdf">Voir en PDF</button>
+    <span id="compte" role="status"></span>
+  </div>
+</div>
+<button type="button" id="rouvrir">Réglages</button>
+<div id="zone"></div>
+<script>
+'use strict';
+function L(famille, libelle, source, extrait, cv, oral, confirme) { return { famille: famille, libelle: libelle, source: source, extrait: extrait, cv: cv, oral: oral, confirme: !!confirme }; }
+var RECO = 'Ma lettre de recommandation', CV = 'Mon CV', LM = 'Ma lettre de motivation';
+var COURT = [
+  L('savoirFaire', 'Entretenir des chambres et des parties communes', CV, 'Entretien quotidien de 12 chambres et des parties communes', 'Entretien de 12 chambres et des parties communes chaque matin', 'Chaque matin, j’entretenais douze chambres et les parties communes.', true),
+  L('savoirFaire', 'Appliquer les règles d’hygiène', CV, 'Application du code couleur des lavettes et désinfection des points de contact', 'Code couleur des lavettes, désinfection des poignées et des rampes', 'Je change de lavette selon la zone et je désinfecte ce que tout le monde touche.'),
+  L('savoirFaire', 'Signaler ce qui est inhabituel', LM, 'je prévenais l’équipe soignante quand quelque chose me paraissait inhabituel', 'Lien avec l’équipe soignante pour signaler l’inhabituel', 'Quand quelque chose me semblait anormal, je prévenais tout de suite l’équipe soignante.'),
+  L('savoirFaire', 'Réorganiser sa matinée', RECO, 'sait adapter son planning quand un service a un imprévu', 'Adaptation du planning en cas d’imprévu', 'Quand il y avait un imprévu, je changeais l’ordre de mes tâches sans rien oublier.', true),
+  L('savoirs', 'Les produits d’entretien et leur dosage', CV, 'Connaissance des produits et de leur dosage', 'Dosage des produits d’entretien', 'Je sais quel produit prendre et en quelle quantité.'),
+  L('savoirs', 'Le bio-nettoyage en établissement de santé', CV, 'Formation bio-nettoyage, 2023', 'Formation au bio-nettoyage (2023)', 'J’ai suivi une formation au bio-nettoyage en 2023.'),
+  L('savoirEtre', 'Discrétion', RECO, 'respecte l’intimité des résidents', 'Respect de l’intimité des résidents', 'Je frappe avant d’entrer et je reste discrète sur ce que je vois.', true),
+  L('savoirEtre', 'Régularité', RECO, 'toujours à l’heure, travail régulier', 'Ponctualité et régularité', 'On peut compter sur moi : je suis à l’heure et je termine mon travail.', true),
+  L('savoirEtre', 'Goût du travail en équipe', LM, 'je travaille aussi bien en équipe qu’en autonomie', 'À l’aise en équipe comme seule', 'J’aime travailler avec les autres, et je sais aussi avancer seule.')
+];
+var LONG = COURT.concat([
+  L('savoirFaire', 'Trier et évacuer les déchets', CV, 'Tri et évacuation des déchets', 'Tri et évacuation des déchets', 'Je trie les déchets et je les sors aux bons endroits.'),
+  L('savoirFaire', 'Préparer son chariot', CV, 'Préparation et réassort du chariot de ménage', 'Préparation et réassort du chariot', 'Avant de commencer, je vérifie que rien ne manque sur mon chariot.'),
+  L('savoirFaire', 'Accueillir une nouvelle collègue', RECO, 'a montré le travail aux nouvelles arrivantes', 'Accompagnement des personnes qui arrivent', 'Quand quelqu’un arrivait, je lui montrais comment nous travaillions.', true),
+  L('savoirs', 'Les consignes en cas d’épidémie', CV, 'Protocole renforcé pendant les épidémies', 'Protocole renforcé en période d’épidémie', 'Je connais les gestes en plus à faire en période d’épidémie.'),
+  L('savoirs', 'La lecture d’un plan de nettoyage', CV, 'Suivi du plan de nettoyage et de la feuille de passage', 'Suivi du plan de nettoyage', 'Je lis le plan et je note mon passage.'),
+  L('savoirEtre', 'Patience', LM, 'j’aime prendre le temps avec les personnes âgées', 'Patiente avec les personnes âgées', 'Je sais prendre le temps avec les personnes âgées.'),
+  L('savoirEtre', 'Sens de l’organisation', LM, 'je sais m’organiser quand les priorités changent', 'Organisation quand les priorités changent', 'Quand les priorités changent, je me réorganise.'),
+  L('savoirEtre', 'Soin du travail bien fait', RECO, 'les chambres sont toujours impeccables', 'Travail soigné', 'Je repasse toujours un coup d’œil avant de quitter une chambre.', true)
+]);
+var ENVIES = [{ libelle: 'Travailler auprès de personnes âgées', extrait: 'rejoindre votre résidence me donne envie' }, { libelle: 'Faire partie d’une équipe stable', extrait: 'une équipe où l’on se connaît' }];
+var FAMILLES = [
+  { id: 'savoirFaire', titre: 'Ce que je sais faire', pic: '<path d="M14.5 5.5a4 4 0 0 0-5.3 5.3L3 17l4 4 6.2-6.2a4 4 0 0 0 5.3-5.3l-2.8 2.8-3-3z"/>' },
+  { id: 'savoirs', titre: 'Ce que je connais', pic: '<path d="M3 5c3-1 6-.6 9 1.4C15 4.4 18 4 21 5v13c-3-1-6-.6-9 1.4C9 17.4 6 17 3 18z"/><path d="M12 6.4v13"/>' },
+  { id: 'savoirEtre', titre: 'Ma façon de travailler', pic: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>' }
+];
+var PIC_ENVIES = '<path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5"/>';
+function pic(f) { return '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true">' + f + '</svg>'; }
+function bandeau(f) { return '<div class="famille f-' + f.id + '">' + pic(f.pic) + '<span>' + f.titre + '</span></div>'; }
+var F_ENVIES = { id: 'envies', titre: 'Ce qui me donne envie', pic: PIC_ENVIES };
+function sceau(l) { return l.confirme ? '<span class="sceau">&#10003; confirmé par une recommandation</span>' : ''; }
+function preuve(l) { return '<div class="preuve">' + l.source + ' : « ' + l.extrait + ' »</div>'; }
+var ENTETE = '<div class="entete"><h2>Mes compétences</h2><div class="qui">Camille Martin</div><div class="note">Relevées dans mes documents, relues et gardées par moi.</div></div>';
+var PIED = '<div class="pied">Document établi le 24/12/2026 à partir de mes documents.</div>';
+function deGroupe(lignes, id) { return lignes.filter(function (l) { return l.famille === id; }); }
+function parDeux(t) { var r = []; for (var i = 0; i < t.length; i += 2) { r.push(t.slice(i, i + 2)); } return r; }
+function blocEnvies() { return [{ h: bandeau(F_ENVIES), colle: true }].concat(ENVIES.map(function (e) { return { h: '<div class="detail f-envies"><h4>' + e.libelle + '</h4><div class="preuve">Ma lettre de motivation : « ' + e.extrait + ' »</div></div>' }; })); }
+
+// Chaque présentation rend une suite de blocs ; colle : reste sur la même page que le bloc suivant ; saut : commence une page.
+var PRESENTATIONS = [
+  { nom: '1. Les cartes', idee: '<b>Une compétence = une carte.</b> La phrase à dire à l’entretien est mise en avant dans un cadre de couleur ; la phrase pour le CV et la phrase d’origine sont plus petites. Une couleur et un dessin par famille.',
+    blocs: function (lignes) {
+      var b = [{ h: ENTETE, colle: true }];
+      FAMILLES.forEach(function (f) {
+        b.push({ h: bandeau(f), colle: true });
+        parDeux(deGroupe(lignes, f.id)).forEach(function (p) {
+          b.push({ h: '<div class="paire f-' + f.id + '">' + p.map(function (l) {
+            return '<div class="carte"><h4>' + l.libelle + '</h4>' + sceau(l) + '<div class="bulle oral"><b>Je peux dire</b>' + l.oral + '</div><div class="surcv"><b>Sur mon CV :</b> ' + l.cv + '</div>' + preuve(l) + '</div>';
+          }).join('') + '</div>' });
+        });
+      });
+      return b.concat(blocEnvies(), [{ h: PIED }]);
+    } },
+  { nom: '2. L’essentiel d’abord (Recommandé)', idee: '<b>La première page se lit d’un coup d’œil :</b> les trois familles côte à côte, puis trois phrases à retenir (les premières confirmées par une autre personne). Le détail de chaque compétence vient ensuite. C’est la page à relire avant un rendez-vous.',
+    blocs: function (lignes) {
+      var cols = '<div class="colonnes">' + FAMILLES.map(function (f) {
+        return '<div class="colonne f-' + f.id + '">' + bandeau(f) + deGroupe(lignes, f.id).map(function (l) { return '<div class="etiq">' + l.libelle + (l.confirme ? '<br><span class="sceau">&#10003; confirmé</span>' : '') + '</div>'; }).join('') + '</div>';
+      }).join('') + '</div>';
+      var envies = '<div class="f-envies">' + bandeau(F_ENVIES) + '<div class="envielignes">' + ENVIES.map(function (e) { return '<div class="etiq">' + e.libelle + '</div>'; }).join('') + '</div></div>';
+      var trois = lignes.filter(function (l) { return l.confirme; }).slice(0, 3);
+      var retenir = '<div class="retenir oral"><h3>Trois phrases à retenir</h3><ol>' + trois.map(function (l) { return '<li>' + l.oral + '</li>'; }).join('') + '</ol></div>';
+      var b = [{ h: ENTETE, colle: true }, { h: cols }, { h: envies }, { h: retenir }];
+      FAMILLES.forEach(function (f, i) {
+        b.push({ h: bandeau(f), colle: true, saut: i === 0 });
+        deGroupe(lignes, f.id).forEach(function (l) {
+          b.push({ h: '<div class="detail f-' + f.id + '"><h4>' + l.libelle + ' ' + sceau(l) + '</h4><p class="dire oral">À l’oral : « ' + l.oral + ' »</p><p>Sur mon CV : ' + l.cv + '</p>' + preuve(l) + '</div>' });
+        });
+      });
+      return b.concat([{ h: PIED }]);
+    } },
+  { nom: '3. Le tableau', idee: '<b>Trois colonnes, toujours dans le même ordre :</b> ce que je sais, ce que je peux dire, où cela se voit dans mes documents. On suit une ligne du doigt. Les colonnes disparaissent quand vous décochez une case.',
+    blocs: function (lignes) {
+      var oral = document.getElementById('cOral').checked, pr = document.getElementById('cPreuves').checked;
+      var cols = '--cols:' + ['1.15fr', oral ? '1.45fr' : '', pr ? '1.1fr' : ''].filter(Boolean).join(' ');
+      var b = [{ h: ENTETE, colle: true }];
+      FAMILLES.forEach(function (f) {
+        b.push({ h: '<div class="teteT f-' + f.id + '" style="' + cols + '"><div>' + pic(f.pic) + f.titre + '</div>' + (oral ? '<div>Je peux dire</div>' : '') + (pr ? '<div>Dans mes documents</div>' : '') + '</div>', colle: true });
+        deGroupe(lignes, f.id).forEach(function (l) {
+          b.push({ h: '<div class="ligneT f-' + f.id + '" style="' + cols + '"><div><h4>' + l.libelle + '</h4>' + sceau(l) + '<div style="margin-top:4px">Sur mon CV : ' + l.cv + '</div></div>' +
+            (oral ? '<div class="dire">' + l.oral + '</div>' : '') + (pr ? '<div>' + preuve(l) + '</div>' : '') + '</div>' });
+        });
+      });
+      return b.concat(blocEnvies(), [{ h: PIED }]);
+    } },
+  { nom: '4. Les cartes à découper', idee: '<b>Pour s’entraîner :</b> huit cartes par page, à découper sur les pointillés. Une carte en main, on lit le titre, on essaie de dire la phrase, puis on vérifie. Ce serait un bouton en plus, à côté du document choisi (comme « Les schémas en PDF » de la fiche d’entretien).',
+    blocs: function (lignes) {
+      var toutes = [];
+      FAMILLES.forEach(function (f) { deGroupe(lignes, f.id).forEach(function (l) { toutes.push({ f: f, l: l }); }); });
+      return parDeux(toutes).map(function (p) {
+        return { h: '<div class="decoupe">' + p.map(function (x) {
+          return '<div class="jeton f-' + x.f.id + '"><div class="in"><div class="fam">' + pic(x.f.pic) + x.f.titre + '</div><h4>' + x.l.libelle + '</h4><div class="dire oral">« ' + x.l.oral + ' »</div>' + (x.l.confirme ? '<span class="sceau">&#10003; confirmé</span>' : '') + '</div></div>';
+        }).join('') + '</div>' };
+      });
+    } }
+];
+
+var courant = 1, jeu = COURT;
+var zone = document.getElementById('zone');
+function nouvellePage() { var p = document.createElement('div'); p.className = 'page'; zone.appendChild(p); return p; }
+function deborde(p) { var d = p.lastElementChild; return d && (d.offsetTop + d.offsetHeight) > p.clientHeight - 52; }
+function dessiner() {
+  zone.style.zoom = 1;
+  zone.innerHTML = '';
+  var blocs = PRESENTATIONS[courant].blocs(jeu), page = nouvellePage(), groupe = [];
+  blocs.forEach(function (b) {
+    groupe.push(b);
+    if (b.colle) { return; }
+    if (groupe[0].saut && page.children.length) { page = nouvellePage(); }
+    var poses = groupe.map(function (g) { var d = document.createElement('div'); d.innerHTML = g.h; d.style.display = 'flow-root'; page.appendChild(d); return d; });
+    if (deborde(page) && page.children.length > poses.length) {
+      page = nouvellePage();
+      poses.forEach(function (d) { page.appendChild(d); });
+    }
+    groupe = [];
+  });
+  var pages = zone.querySelectorAll('.page');
+  if (pages.length > 1) { Array.prototype.forEach.call(pages, function (p, i) { p.insertAdjacentHTML('beforeend', '<div class="numero">Page ' + (i + 1) + ' sur ' + pages.length + '</div>'); }); }
+  document.getElementById('compte').textContent = jeu.length + ' compétences, ' + pages.length + (pages.length > 1 ? ' pages' : ' page');
+  document.getElementById('idee').innerHTML = PRESENTATIONS[courant].idee;
+  Array.prototype.forEach.call(document.querySelectorAll('#choix button'), function (x, i) { x.setAttribute('aria-pressed', i === courant ? 'true' : 'false'); });
+  ajuster();
+}
+function ajuster() { zone.style.zoom = Math.min(1, (window.innerWidth - 24) / 794); }
+document.getElementById('choix').innerHTML = PRESENTATIONS.map(function (p, i) { return '<button type="button" data-i="' + i + '">' + p.nom + '</button>'; }).join('');
+document.getElementById('choix').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { courant = Number(b.getAttribute('data-i')); dessiner(); } });
+['cPreuves', 'cOral'].forEach(function (id) {
+  document.getElementById(id).addEventListener('change', function () {
+    document.body.classList.toggle('sans-preuves', !document.getElementById('cPreuves').checked);
+    document.body.classList.toggle('sans-oral', !document.getElementById('cOral').checked);
+    dessiner();
+  });
+});
+function choisirJeu(j) { jeu = j; document.getElementById('court').setAttribute('aria-pressed', j === COURT); document.getElementById('long').setAttribute('aria-pressed', j === LONG); dessiner(); }
+document.getElementById('court').addEventListener('click', function () { choisirJeu(COURT); });
+document.getElementById('long').addEventListener('click', function () { choisirJeu(LONG); });
+document.getElementById('pdf').addEventListener('click', function () { window.print(); });
+document.getElementById('fermer').addEventListener('click', function () { document.getElementById('panneau').style.display = 'none'; document.getElementById('rouvrir').style.display = 'block'; });
+document.getElementById('rouvrir').addEventListener('click', function () { document.getElementById('panneau').style.display = ''; document.getElementById('rouvrir').style.display = 'none'; });
+window.addEventListener('resize', ajuster);
+dessiner();
+</script>
+</body>
+</html>

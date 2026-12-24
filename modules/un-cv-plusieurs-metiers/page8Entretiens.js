@@ -303,32 +303,60 @@ function _ucpmP8HtmlLecture(etat) {
     _ucpmP8HtmlPerimees(etat) + _ucpmP8HtmlSelecteur(etat, avec) +
     (courante
       ? '<div class="cv-section"><p class="mb-1"><strong>' + _ucpmEsc(ucpmLibelleCv(etat, courante)) + '</strong></p>' +
-        '<p class="small mb-2" style="color:var(--text-muted);">' + _ucpmEsc(etiquette) + ' &#183; <span id="ucpmP8NbPages">mise en page en cours</span></p>' +
-        '<div data-ucpm-p8-apercu="' + courante.id + '" role="img" aria-label="Aperçu de la feuille de préparation" style="border:1px solid var(--border);border-radius:6px;background:var(--bg-subtle);overflow:hidden;min-height:8rem;"></div>' +
-        '<div class="d-flex flex-wrap gap-2 mt-3"><button type="button" class="btn btn-primary" data-ucpm-p8-tel="un" data-ucpm-p8-tel-id="' + courante.id + '">Enregistrer cette préparation en PDF</button>' +
-        (p.mode === 'general' ? '<button type="button" class="btn btn-outline-primary" data-ucpm-p8-approfondir="' + courante.id + '">Une préparation approfondie pour ce métier</button>' : '') + '</div></div>'
+        '<p class="small mb-2" style="color:var(--text-muted);">' + _ucpmEsc(etiquette) + '<span id="ucpmP8NbPages"></span></p>' +
+        peHtmlReglages(ucpmConfigMiseEnPagePrep(etat)) +
+        (p.mode === 'general' ? '<div class="mt-2"><button type="button" class="btn btn-outline-primary" data-ucpm-p8-approfondir="' + courante.id + '">Une préparation approfondie pour ce métier</button></div>' : '') + '</div>'
       : '') +
     '<div class="cv-section"><div class="d-flex flex-wrap gap-2">' +
-    (avec.length > 1 ? '<button type="button" class="btn btn-primary" data-ucpm-p8-tel="toutes">Enregistrer toutes mes préparations en un seul PDF</button>' : '') +
+    (avec.length > 1 ? '<button type="button" class="btn btn-primary" data-ucpm-p8-tel="toutes"' + (_ucpmP8ChoixComplet(etat) ? '' : ' disabled') + '>Enregistrer toutes mes préparations en un seul PDF</button>' : '') +
     '<button type="button" class="btn btn-outline-secondary" id="btnUcpmP8Autre">Faire une autre préparation</button></div>' +
     _ucpmP8HtmlContenuPdf(etat) + '</div>';
 }
 
-// Montre les pages d'un métier dans un compartiment étanche, réduites à la largeur de l'écran.
-function _ucpmP8RendreApercu(etat, e) {
-  var cont = document.querySelector('[data-ucpm-p8-apercu="' + e.id + '"]');
-  if (!cont) { return; }
-  var r;
-  try { r = _ucpmP8Pages(etat, e); } catch (err) { cont.textContent = 'L’aperçu n’a pas pu être préparé.'; return; }
-  var ombre = cont.shadowRoot || cont.attachShadow({ mode: 'open' });
-  var largeurPage = _ucpmP8MmEnPx(UCPM_PREP_LARGEUR_MM), hauteurPage = _ucpmP8MmEnPx(UCPM_PREP_HAUTEUR_MM);
-  ombre.innerHTML = '<style>' + ucpmCssPreparation() + '#cadre{width:' + largeurPage + 'px;transform-origin:top left;}.page{margin:0 0 12px 0;box-shadow:0 1px 6px rgba(0,0,0,.25);}</style><div id="cadre">' +
-    r.pages.map(function (h) { return '<div class="page">' + h + '</div>'; }).join('') + '</div>';
-  var echelle = Math.min(1, (cont.clientWidth || largeurPage) / largeurPage);
-  ombre.getElementById('cadre').style.transform = 'scale(' + echelle + ')';
-  cont.style.height = Math.ceil((r.pages.length * (hauteurPage + 12)) * echelle) + 'px';
-  var nb = document.getElementById('ucpmP8NbPages');
-  if (nb) { nb.textContent = r.pages.length > 1 ? 'cette feuille occupe ' + r.pages.length + ' pages A4' : 'cette feuille tient sur une page A4'; }
+// ---------------- La mise en page : présentation, papier, couleur (consigne 1052), un même choix pour tous les métiers ----------------
+
+function _ucpmP8ChoixComplet(etat) {
+  var c = peChoix(etat, { cle: 'p8MiseEnPage', liste: UCPM_PRESENTATIONS });
+  return !!(c.presentation && c.format);
+}
+
+function _ucpmP8Fiche(etat, e) {
+  var p = _ucpmP8Prep(etat, e.id);
+  return { metier: _ucpmP6Titre(etat, e), etiquette: ucpmEtiquetteObjectif(e.objectif), niveauTitre: p.mode === 'approfondi' ? _ucpmP8NiveauTitre(p.niveau) : '', prep: p };
+}
+
+// Le document des métiers demandés. « La feuille complète » en A4 garde ses pages mesurées ; impression : chaque page dans son compartiment.
+function _ucpmP8Document(etat, cibles, choix, titre, pourImprimer) {
+  var options = peOptions(choix);
+  if (choix.presentation === 'complet' && choix.format === 'A4') {
+    var css = ucpmCssPreparation() + ucpmCssCouleurPreparation(options.palette);
+    var pages = [];
+    cibles.forEach(function (e) { pages = pages.concat(_ucpmP8Pages(etat, e).pages); });
+    if (pourImprimer) { return ucpmDocumentImpression(titre, pages.map(function (h) { return { css: css, html: h }; })); }
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + ucpmEchapperHtml(titre) + '</title><style>body{margin:0}' + css + '.page{margin:0 0 12px;border-bottom:1px solid #bbb}</style></head><body>' +
+      pages.map(function (h) { return '<div class="page">' + h + '</div>'; }).join('') + '</body></html>';
+  }
+  return ucpmHtmlDocumentPreparations(titre, cibles.map(function (e) { return _ucpmP8Fiche(etat, e); }), choix.presentation, options);
+}
+
+function ucpmConfigMiseEnPagePrep(etat) {
+  var courante = function () { return _ucpmP8AvecPrep(etat).filter(function (e) { return e.id === etat.p8Sel; })[0]; };
+  return {
+    cle: 'p8MiseEnPage', liste: UCPM_PRESENTATIONS, word: null, question: 'Comment présenter vos préparations ?', objet: 'feuille',
+    bouton: 'Enregistrer cette préparation en PDF',
+    depot: function () { return etat; },
+    marge: function (c) { return c.presentation === 'complet' && c.format === 'A4' ? 0 : (c.format === 'A5' ? 34 : 49); },
+    html: function (d, c) { return _ucpmP8Document(etat, [courante()], c, 'Aperçu', false); },
+    imprimer: function () { ucpmTelechargerPreparations(etat, etat.p8Sel); },
+    suite: function (c, complet) {
+      var toutes = document.querySelector('[data-ucpm-p8-tel="toutes"]');
+      if (toutes) { toutes.disabled = !complet; }
+      var nb = document.getElementById('ucpmP8NbPages');
+      if (!nb) { return; }
+      var n = complet && c.presentation === 'complet' && c.format === 'A4' ? _ucpmP8Pages(etat, courante()).pages.length : 0;
+      nb.textContent = !n ? '' : ' · ' + (n > 1 ? 'cette feuille occupe ' + n + ' pages A4' : 'cette feuille tient sur une page A4');
+    }
+  };
 }
 
 // ---------------- Téléchargement ----------------
@@ -338,14 +366,21 @@ function ucpmTelechargerPreparations(etat, id) {
   if (_ucpmUi8.occupe) { return; }
   var cibles = id ? _ucpmP8AvecPrep(etat).filter(function (e) { return e.id === id; }) : _ucpmP8AvecPrep(etat);
   if (!cibles.length) { return; }
+  // Rien n'est imprimé sans choix : depuis la page 7, on mène à « la mise en page ».
+  if (!_ucpmP8ChoixComplet(etat)) {
+    etat.p8Vue = 'lecture'; etat.p8Sel = cibles[0].id;
+    if (typeof afficherToast === 'function') { afficherToast('Choisissez d’abord la présentation et le papier.', 6000); }
+    ucpmAllerPage(8);
+    setTimeout(function () { var z = document.getElementById('peReglages'); if (z) { z.scrollIntoView({ behavior: 'smooth' }); } }, 300);
+    return;
+  }
+  var choix = peChoix(etat, { cle: 'p8MiseEnPage', liste: UCPM_PRESENTATIONS });
   _ucpmUi8.occupe = true;
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ucpm-p8-tel], [data-ucpm-p8-tel-p7]'), function (b) { b.disabled = true; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ucpm-p8-tel], [data-ucpm-p8-tel-p7], [data-pe-imprimer]'), function (b) { b.disabled = true; });
   var titre = id ? _ucpmP6Titre(etat, cibles[0]) : '';
   Promise.resolve().then(function () {
-    var feuilles = [];
-    cibles.forEach(function (e) { _ucpmP8Pages(etat, e).pages.forEach(function (h) { feuilles.push({ css: ucpmCssPreparation(), html: h }); }); });
     var nom = ucpmNomFichierPdf(id ? 'preparation' : 'preparations', titre, ucpmDossierVrai().identite);
-    return ucpmImprimerDocument(nom, ucpmDocumentImpression(nom, feuilles));
+    return ucpmImprimerDocument(nom, _ucpmP8Document(etat, cibles, choix, nom, true));
   }).then(function () {
     etat.p8Telecharge = true;
     if (typeof trackEvenement === 'function') { trackEvenement('ucpm_telechargement', { type: id ? 'preparation' : 'preparations' }); }
@@ -409,7 +444,7 @@ ucpmEnregistrerPage(8, {
       var autre = document.getElementById('btnUcpmP8Autre');
       if (autre) { autre.addEventListener('click', function () { etat.p8Vue = 'choix'; ucpmRendrePage(); }); }
       var courante = _ucpmP8AvecPrep(etat).filter(function (e) { return e.id === etat.p8Sel; })[0];
-      if (courante) { setTimeout(function () { if (pageActuelle === 'un-cv-plusieurs-metiers' && etat.page === 8 && etat.p8Vue === 'lecture') { _ucpmP8RendreApercu(etat, courante); } }, 0); }
+      if (courante) { peBrancher(ucpmConfigMiseEnPagePrep(etat)); }
       return;
     }
     var g = document.getElementById('btnUcpmP8General');

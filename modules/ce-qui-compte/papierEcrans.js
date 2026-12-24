@@ -146,20 +146,19 @@ function cqcpmHtmlPapier() {
       '<span>' + (joint ? 'Il apparaît dans « Ma synthèse ». Pour le retirer, ouvrez « Ma synthèse » dans « Explorer les métiers » : c’est là que vous décidez.'
         : 'Dans « Explorer les métiers », à l’étape « Ma synthèse », vous pouvez joindre ce papier : les pistes de métiers pourront alors tenir compte de ce qui compte pour vous. C’est votre choix, il n’est jamais obligatoire, et rien n’est joint sans que vous le décidiez.') + '</span></div></div>';
   }
-  h += (typeof htmlRappelSauvegarde === 'function' ? htmlRappelSauvegarde() : '') +
-    '<div class="cqcpm-actions"><button type="button" class="btn btn-outline-primary" data-cqcpm-act="papier-imprimer"><i class="bi bi-printer" aria-hidden="true"></i> Imprimer ou enregistrer en PDF</button>' +
-    '<button type="button" class="btn btn-outline-secondary" data-cqcpm-act="papier-preparer">Le refaire avec d’autres cartes</button>' +
+  h += (typeof htmlRappelSauvegarde === 'function' ? htmlRappelSauvegarde() : '') + pfHtmlBloc(cqcpmConfigMiseEnPagePapier(), 'cqcpm-bloc') +
+    '<div class="cqcpm-actions"><button type="button" class="btn btn-outline-secondary" data-cqcpm-act="papier-preparer">Le refaire avec d’autres cartes</button>' +
     '<button type="button" class="btn btn-outline-secondary" data-cqcpm-act="papier-effacer"><i class="bi bi-trash" aria-hidden="true"></i> Effacer ce papier</button></div>' +
     '<div class="cqcpm-aide"><i class="bi bi-floppy" aria-hidden="true"></i><span>Ce papier part avec votre sauvegarde personnelle (la disquette), comme vos cartes gardées. Il n’est jamais enregistré ailleurs. « Imprimer ou enregistrer en PDF » ouvre la fenêtre d’impression de votre appareil.</span></div>';
   return h;
 }
 
-function cqcpmImprimerPapier() {
-  var html = cqcpmHtmlDocumentPapier(cqcpmEtat());
-  if (!html) { if (typeof afficherToast === 'function') { afficherToast('Rien à imprimer pour l’instant : vous n’avez pas de papier.', 5000); } return; }
-  if (typeof ucpmImprimerDocument !== 'function') { if (typeof afficherToast === 'function') { afficherToast('L’impression n’est pas disponible pour le moment.', 5000); } return; }
-  ucpmImprimerDocument('ce-qui-revient-dans-mes-cartes', html);
-  if (typeof trackEvenement === 'function') { trackEvenement('ce_qui_compte_papier_imprime'); }
+function cqcpmConfigMiseEnPagePapier() {
+  return pfConfig({
+    cle: 'miseEnPagePapier', depot: cqcpmEtat, fichier: 'ce-qui-revient-dans-mes-cartes',
+    source: function () { return cqcpmHtmlDocumentPapier(cqcpmEtat()); },
+    apres: function () { if (typeof trackEvenement === 'function') { trackEvenement('ce_qui_compte_papier_imprime'); } }
+  });
 }
 function cqcpmConfirmerEffacerPapier() {
   var faire = function () { cqcpmEffacerPapier(cqcpmEtat()); cqcpmAllerVue('accueil'); };
@@ -187,7 +186,6 @@ function cqcpmClicPapier(act, b) {
     cqcpmAllerVue('papier-assistant');
     return true;
   }
-  if (act === 'papier-imprimer') { cqcpmImprimerPapier(); return true; }
   if (act === 'papier-effacer') { cqcpmConfirmerEffacerPapier(); return true; }
   return false;
 }

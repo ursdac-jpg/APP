@@ -119,12 +119,27 @@ function synHtmlFeuille(etat) {
   return '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Ma synthèse : Explorer les métiers</title><style>' + SYN_CSS_FEUILLE + '</style></head><body>' + h + '</body></html>';
 }
 
-// Le bouton « Imprimer ou enregistrer en PDF » (page de synthèse et page de lecture).
-function synBoutonImprimer() {
-  return '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="synImprimer"><i class="bi bi-printer" aria-hidden="true"></i> Imprimer ou enregistrer en PDF</button>';
+// « La mise en page » (page de synthèse et page de lecture) : présentation, papier et couleur au choix (consigne 1052, presentationsFeuilles.js).
+// « L'essentiel d'abord » : le métier retenu, ce que j'aime, les noms des pistes et ce qui est à vérifier, mes démarches, mes questions.
+function synPartiesEssentielles(parties) {
+  var garder = function (mot, titre) {
+    var p = parties.filter(function (x) { return x.titre.indexOf(mot) !== -1; })[0];
+    return p && p.corps !== '<p>Pas encore fait.</p>' ? { titre: titre, corps: p.corps } : null;
+  };
+  var l = synEtat().lecture;
+  var pistes = l && l.pistes.length ? { titre: 'Des pistes à regarder', corps: l.pistes.map(function (p, i) {
+    return '<div class="piste"><b>' + (i + 1) + '. ' + _synF(p.metier) + '</b>' + (p.verifier ? _synFParas(p.verifier, 'À vérifier : ') : '') + '</div>';
+  }).join('') } : null;
+  return [garder('Le métier que j’ai retenu', 'Le métier que j’ai retenu'), garder('Ce que j’aime faire', 'Ce que j’aime faire'), pistes,
+    garder('Valider mon projet', 'Mes prochaines démarches'), garder('aimerais parler', 'Pour en parler avec la personne qui m’accompagne')].filter(Boolean);
 }
-cmvEnregistrerAction('synImprimer', function () {
-  if (typeof ucpmImprimerDocument !== 'function') { if (typeof afficherToast === 'function') { afficherToast('L’impression n’est pas disponible pour le moment.', 5000); } return false; }
-  ucpmImprimerDocument('ma-synthese-explorer-les-metiers', synHtmlFeuille(cmvEtat()));
-  return false;
-});
+function synConfigMiseEnPage() {
+  return pfConfig({
+    cle: 'miseEnPage', depot: synEtat, fichier: 'ma-synthese-explorer-les-metiers', essentiel: synPartiesEssentielles,
+    liste: [{ id: 'essentiel', nom: 'L’essentiel d’abord', idee: 'Mon métier, mes pistes et mes démarches.', mini: 'chemin' }, PF_PRESENTATIONS[0], PF_PRESENTATIONS[2], PF_SIMPLE],
+    source: function () { return synHtmlFeuille(cmvEtat()); }
+  });
+}
+function synHtmlMiseEnPage() { return pfHtmlBloc(synConfigMiseEnPage(), 'cml-bloc'); }
+// Appelée après chaque dessin du module : sans le bloc sur la page, elle ne fait rien.
+function synBrancherMiseEnPage() { peBrancher(synConfigMiseEnPage()); }

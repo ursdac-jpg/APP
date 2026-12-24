@@ -24,6 +24,7 @@ Réécris la lettre. Les seules sources autorisées sont ce qu'elle a dit d'elle
 - Ne dis pas que le contrat, les heures ou les horaires conviennent.
 - De ses réponses, prends les faits précis, avec ses mots, fautes corrigées, sans les embellir. Une réponse vague ou « je ne sais pas » n'ajoute rien.
 - Le moment raconté reste.
+- Garde les faits de sa lettre actuelle qui sont utiles pour ce poste et qui viennent de ce qu'elle a dit d'elle (gestes, matériel, règles suivies) : ses réponses les complètent, elles ne les remplacent pas.
 - Genre : suis les « Consignes de rédaction » ; si le genre n'est pas précisé, aucun adjectif ni participe accordé.
 - La lettre finit toujours par une demande de rencontre. Aucun tiret long.
 Réponds alors uniquement avec un bloc de code JSON au même format que « SA LETTRE ACTUELLE ».

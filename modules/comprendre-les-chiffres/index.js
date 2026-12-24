@@ -2619,7 +2619,7 @@ function _comprendreLesChiffresRenduVueEnsemble() {
     html += '<div class="comprendre-les-chiffres-carte-teinte">' +
       '<h3 class="mt-0">La lecture du territoire</h3>' +
       '<p class="comprendre-les-chiffres-note">Texte de synthèse, mis à jour chaque trimestre' +
-      (d.periode ? ', daté du <b>' + _comprendreLesChiffresEchappe(d.periode) + '</b>' : '') +
+      (d.periode ? ', pour la période <b>' + _comprendreLesChiffresEchappe(d.periode) + '</b>' : '') +
       '. Il relie les chiffres entre eux avec prudence : il décrit, il ne prédit rien et ne juge aucun projet.</p>' +
       _comprendreLesChiffresRenduTexteLibre(lectureTerr) +
       '</div>';
@@ -2642,7 +2642,8 @@ function _comprendreLesChiffresRenduVueEnsemble() {
         '<span class="comprendre-les-chiffres-depli-desc">Toutes les valeurs sur une grille, sans rien dérouler.</span></summary>' +
         '<div class="comprendre-les-chiffres-depli-corps">' +
         '<div class="comprendre-les-chiffres-tab-scroll"><table class="comprendre-les-chiffres-synthese">' +
-        '<tr><th>Indicateur</th><th>' + _comprendreLesChiffresEchappe(_comprendreLesChiffresLibelleNiveauCourt()) + '</th><th>Tendance</th><th>N.-Aquitaine</th><th>France</th></tr>' +
+        '<tr><th>Indicateur</th><th>' + _comprendreLesChiffresEchappe(_comprendreLesChiffresLibelleNiveauCourt()) + '</th><th>Tendance</th>' +
+        (_comprendreLesChiffresTerritoireDuNiveau() === 'na' ? '' : '<th>N.-Aquitaine</th>') + (_comprendreLesChiffresTerritoireDuNiveau() === 'fr' ? '' : '<th>France</th>') + '</tr>' +
         lignes.join('') +
         '</table></div>' +
         '<p class="comprendre-les-chiffres-note">Les valeurs régionales et nationales manquantes le sont parce que la source ne les publie pas au même niveau.</p>' +
@@ -2650,7 +2651,7 @@ function _comprendreLesChiffresRenduVueEnsemble() {
     }
   }
 
-  html += '<div class="btn-rangee"><button type="button" class="btn btn-outline-secondary" data-comprendre-les-chiffres-imprimer>' +
+  html += '<div class="btn-rangee"><button type="button" class="btn btn-outline-secondary" data-comprendre-les-chiffres-imprimer data-cc-mise-bouton="vue" aria-expanded="false">' +
     '<i class="bi bi-printer"></i> Imprimer la vue d’ensemble</button></div>';
   return html;
 }
@@ -2678,8 +2679,8 @@ function _comprendreLesChiffresLignesSynthese(d) {
     return '<tr><td>' + _comprendreLesChiffresEchappe(carte.q.replace(/\s*\?$/, '')) + '</td>' +
       '<td><span class="chiffre">' + _comprendreLesChiffresEchappe(e.valeur) + '</span></td>' +
       '<td>' + (tend ? tend.fleche + ' ' + tend.mot : 'Non comparé') + '</td>' +
-      '<td>' + (carte.comparerTerr ? meme(na) : 'Non comparé') + '</td>' +
-      '<td>' + (carte.comparerTerr ? meme(fr) : 'Non comparé') + '</td></tr>';
+      (terr === 'na' ? '' : '<td>' + (carte.comparerTerr ? meme(na) : 'Non comparé') + '</td>') +
+      (terr === 'fr' ? '' : '<td>' + (carte.comparerTerr ? meme(fr) : 'Non comparé') + '</td>') + '</tr>';
   });
 }
 
@@ -3685,7 +3686,6 @@ function _comprendreLesChiffresRenduMethode() {
 // Tout vient de portrait-chiffres.md (fiches par département) ; la prose du portrait reste en dessous.
 // Un chiffre absent, ou un fichier sans vraie date, et la ligne (puis la carte) n'est pas affichée.
 function _comprendreLesChiffresPortraitPourcent(n) { return String(n).replace('.', ',') + ' %'; }
-function _comprendreLesChiffresPortraitNombre(n) { return String(n).replace('.', ',') + ' pour 100 000 habitants'; }
 var COMPRENDRE_LES_CHIFFRES_PORTRAIT_CHIFFRES_CARTES = [
   { id: 'portrait-age', q: 'Quel âge ont les habitants ?',
     note: 'Population au 1er janvier {fin}. Le département choisi est situé face aux départements où la part est la plus haute et la plus basse, en Nouvelle-Aquitaine et en France métropolitaine.',
@@ -4047,12 +4047,6 @@ function _comprendreLesChiffresRenduNiveaux() {
     '<p class="comprendre-les-chiffres-section-intro mb-1">À quel niveau voulez-vous lire les chiffres ?</p>' +
     '<div class="comprendre-les-chiffres-niveaux">' + boutons + '</div>' +
     '<p class="comprendre-les-chiffres-section-intro">Vous lisez les chiffres pour : <strong>' + _comprendreLesChiffresLibelleNiveau() + '</strong>. Tout ce qui suit s’adapte à ce choix.</p>';
-}
-
-function _comprendreLesChiffresRenduAVenir(quoi) {
-  return '<div class="comprendre-les-chiffres-encart small mb-4">' +
-    '<i class="bi bi-hammer"></i> ' + quoi + ' : cette rubrique se branche dans un prochain temps du chantier.' +
-    '</div>';
 }
 
 // ============================================================
@@ -5300,7 +5294,7 @@ function _comprendreLesChiffresMaFichePropres(carte, selecteur) {
   return [].filter.call(carte.querySelectorAll(selecteur), function (el) { return el.closest('.comprendre-les-chiffres-indic') === carte; });
 }
 
-// Le résumé d'une carte faite de lignes (portrait du territoire) : « Titre du groupe : ligne valeur ; ligne valeur. » ; vide si la carte n'a pas de lignes.
+// Les lignes d'une carte qui en a (portrait du territoire), groupe par groupe : [{ titre, lignes }] ; vide si la carte n'a pas de lignes.
 function _comprendreLesChiffresMaFicheResumeGroupes(carte) {
   var groupes = _comprendreLesChiffresMaFichePropres(carte, '.comprendre-les-chiffres-vues-groupe').filter(function (g) {
     var panneau = g.closest('[data-comprendre-les-chiffres-panneau]');
@@ -5313,9 +5307,9 @@ function _comprendreLesChiffresMaFicheResumeGroupes(carte) {
       var lib = l.querySelector('.comprendre-les-chiffres-ligne-lib'), val = l.querySelector('.comprendre-les-chiffres-ligne-val');
       return lib && val ? _comprendreLesChiffresMaFicheNet(lib.textContent) + ' ' + _comprendreLesChiffresMaFicheNet(val.textContent) : '';
     }).filter(Boolean);
-    if (lignes.length) { morceaux.push((titre ? _comprendreLesChiffresMaFicheNet(titre.textContent) + ' : ' : '') + lignes.join(' ; ')); }
+    if (lignes.length) { morceaux.push({ titre: titre ? _comprendreLesChiffresMaFicheNet(titre.textContent) : '', lignes: lignes }); }
   });
-  return morceaux.join('. ');
+  return morceaux;
 }
 
 // Ce que la fiche retient d'une carte : sa question, son chiffre (avec la flèche en toutes lettres), sa source.
@@ -5323,10 +5317,11 @@ function _comprendreLesChiffresMaFicheDepuisCarte(carte) {
   var q = _comprendreLesChiffresMaFichePropres(carte, '.comprendre-les-chiffres-indic-q')[0];
   var v = _comprendreLesChiffresMaFichePropres(carte, '.comprendre-les-chiffres-indic-valeur')[0];
   // Une carte du portrait n'a pas de « grand chiffre » : elle compare des lignes. La fiche retient alors ses lignes, groupe par groupe (consigne 146, A4b).
-  var resume = v ? '' : _comprendreLesChiffresMaFicheResumeGroupes(carte);
+  var groupes = v ? [] : _comprendreLesChiffresMaFicheResumeGroupes(carte);
+  var resume = groupes.map(function (g) { return (g.titre ? g.titre + ' : ' : '') + g.lignes.join(' ; '); }).join('. ');
   if (!q || (!resume && (!v || !_comprendreLesChiffresMaFicheNet(v.textContent)))) { return null; }
   var t = _comprendreLesChiffresMaFichePropres(carte, '.comprendre-les-chiffres-tendance')[0];
-  var tendance = t ? _comprendreLesChiffresMaFicheNet(t.textContent).replace(/^[^A-Za-zÀ-ÿ0-9]+/, '') : '';
+  var tendance = t ? _comprendreLesChiffresMaFicheNet(t.textContent).replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').replace(/\.$/, '') : '';
   var sources = [];
   _comprendreLesChiffresMaFichePropres(carte, '.comprendre-les-chiffres-source').forEach(function (s) {
     // la ligne de source porte maintenant le lien « Ouvrir la page » ET le bouton « Ajouter à ma fiche » : on les retire tous les deux
@@ -5348,6 +5343,7 @@ function _comprendreLesChiffresMaFicheDepuisCarte(carte) {
   return {
     cle: territoire + '|' + question, q: question, territoire: territoire,
     valeur: resume || (_comprendreLesChiffresMaFicheNet(v.textContent) + (tendance ? ' (' + tendance + ')' : '')),
+    groupes: groupes,
     source: sources.slice(0, 2).join(' ; ')
   };
 }
@@ -5406,16 +5402,127 @@ function _comprendreLesChiffresMaFicheTexte(choix, dateIso) {
   return l.join('\n');
 }
 
-// La page imprimée (consigne 129) : un seul bloc propre, noir sur blanc, avec la date du jour, chaque chiffre suivi de sa source.
-// Construite à l'impression puis retirée : le reste de l'application n'est pas imprimé (pas de pages blanches).
+// La feuille imprimée (consignes 129 et 1054) : un document à part, avec la date du jour, chaque chiffre suivi de sa source.
+// Sa mise en page est au choix de la personne (presentationsFeuilles.js).
 function _comprendreLesChiffresMaFicheImpressionHTML(choix, dateIso) {
   var e = _comprendreLesChiffresEchappe, d = _comprendreLesChiffresDateEnClair(dateIso);
-  return '<h1>Ma fiche de chiffres</h1>' +
-    (d ? '<p class="imp-date">Établie le ' + e(d) + '</p>' : '') +
-    '<p class="imp-intro">Chiffres officiels, avec leur source. Ils décrivent un territoire, pas une personne.</p>' +
-    '<ol>' + (choix || []).map(function (x) {
-      return '<li><strong>' + e(x.territoire) + ' : ' + e(x.q) + '</strong> ' + e(x.valeur) + (x.source ? '<span class="imp-src">Source : ' + e(x.source) + '</span>' : '') + '</li>';
-    }).join('') + '</ol>';
+  return pfFeuille({
+    titre: 'Ma fiche de chiffres',
+    debut: '<p class="note">' + (d ? 'Établie le ' + e(d) + '. ' : '') + 'Chiffres officiels, avec leur source. Ils décrivent un territoire, pas une personne.</p>',
+    parties: (choix || []).map(function (x) {
+      var valeur = x.groupes && x.groupes.length
+        ? x.groupes.map(function (g) { return (g.titre ? '<p class="src">' + e(g.titre) + '</p>' : '') + '<p class="val">' + g.lignes.map(e).join('<br>') + '</p>'; }).join('')
+        : '<p class="val">' + e(x.valeur) + '</p>';
+      return { titre: e(x.q), corps: valeur + '<p class="src">' + e(x.territoire) + (x.source ? ' · Source : ' + e(x.source) + '.' : '') + '</p>' };
+    }),
+    pied: 'Un chiffre situe, il ne décide de rien et ne classe personne.'
+  });
+}
+
+// ---------- La mise en page au choix (consigne 1054) ----------
+// Un seul bloc ouvert à la fois sur la page (les identifiants du choix sont communs). Un second appui sur le même bouton le referme.
+function _comprendreLesChiffresMiseEnPage(qui, repere) {
+  var ouvert = document.querySelector('[data-cc-mise]');
+  var meme = !!ouvert && ouvert.getAttribute('data-cc-mise') === qui;
+  if (ouvert) { ouvert.parentNode.removeChild(ouvert); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cc-mise-bouton]'), function (b) {
+    b.setAttribute('aria-expanded', String(!meme && b.getAttribute('data-cc-mise-bouton') === qui));
+  });
+  if (meme || !repere || typeof pfConfig !== 'function') { return; }
+  var cfg = qui === 'vue' ? _comprendreLesChiffresConfigVue(repere) : _comprendreLesChiffresConfigFiche();
+  repere.insertAdjacentHTML('afterend', '<div data-cc-mise="' + qui + '">' + pfHtmlBloc(cfg, 'cv-section') + '</div>');
+  peBrancher(cfg);
+}
+
+function _comprendreLesChiffresConfigFiche() {
+  return pfConfig({
+    cle: 'miseEnPageFiche', depot: function () { return _comprendreLesChiffresEtat; }, fichier: 'ma-fiche-de-chiffres', styles: PF_CSS_AIDE,
+    source: function () { return _comprendreLesChiffresMaFicheImpressionHTML(_comprendreLesChiffresMaFicheChoix, new Date().toISOString().slice(0, 10)); },
+    apres: function () { if (typeof trackEvenement === 'function') { trackEvenement('comprendre_les_chiffres_fiche_impression'); } }
+  });
+}
+
+// Les blocs de la vue d'ensemble, tels qu'ils sont à l'écran : du garde-fou jusqu'au bouton d'impression.
+function _comprendreLesChiffresBlocsVue(rangee) {
+  var blocs = [], el = rangee;
+  while ((el = el.previousElementSibling)) {
+    blocs.unshift(el);
+    if (el.classList.contains('comprendre-les-chiffres-encart-gardefou')) { break; }
+  }
+  return blocs;
+}
+
+// Le contenu d'un bloc de l'écran, pour le papier : sans les boutons ni les barres, les barres remplacées par des lignes écrites.
+function _comprendreLesChiffresPourPapier(bloc) {
+  var c = bloc.cloneNode(true);
+  var tous = function (sel, fait) { Array.prototype.forEach.call(c.querySelectorAll(sel), fait); };
+  var changer = function (el, balise, classe, html) {
+    var n = document.createElement(balise);
+    if (classe) { n.className = classe; }
+    n.innerHTML = html;
+    el.parentNode.replaceChild(n, el);
+  };
+  tous('.comprendre-les-chiffres-bascule-lecture, .comprendre-les-chiffres-vues-ordre, .comprendre-les-chiffres-vues-liste, .comprendre-les-chiffres-note + button, button, svg, i, h3', function (x) { if (x.parentNode) { x.parentNode.removeChild(x); } });
+  tous('[hidden]', function (x) { x.removeAttribute('hidden'); });
+  [['.comprendre-les-chiffres-ligne', '-lib', '-val', '.comprendre-les-chiffres-ligne'], ['.comprendre-les-chiffres-zone-ligne', '-nom', '-valeur', '.comprendre-les-chiffres-zone']].forEach(function (l) {
+    tous(l[0], function (ligne) {
+      var lib = ligne.querySelector(l[3] + l[1]), val = ligne.querySelector(l[3] + l[2]);
+      if (lib && val) { changer(ligne, 'p', 'ligne', lib.innerHTML + ' : <b>' + val.innerHTML + '</b>'); }
+    });
+  });
+  tous('.comprendre-les-chiffres-zone-explication-titre', function (x) { x.className = 'sous'; });
+  tous('summary', function (x) { changer(x, 'p', 'sous', x.innerHTML); });
+  tous('details', function (x) { changer(x, 'div', '', x.innerHTML); });
+  tous('a', function (a) { changer(a, 'span', 'src', 'Source : ' + a.innerHTML.trim() + '. '); });
+  tous('*', function (x) {
+    Array.prototype.slice.call(x.attributes).forEach(function (at) { if (!(at.name === 'class' && /^(ligne|src|sous)$/.test(at.value))) { x.removeAttribute(at.name); } });
+  });
+  return c.innerHTML;
+}
+
+function _comprendreLesChiffresFeuilleVue(rangee) {
+  var e = _comprendreLesChiffresEchappe, lecture = [], tableau = [], ecarts = [];
+  _comprendreLesChiffresBlocsVue(rangee).forEach(function (bloc) {
+    if (bloc.classList.contains('comprendre-les-chiffres-zones')) {
+      var titre = bloc.querySelector('h3');
+      ecarts.push({ titre: e(titre ? titre.textContent.trim() : 'Les écarts'), corps: _comprendreLesChiffresPourPapier(bloc) });
+    } else if (bloc.classList.contains('comprendre-les-chiffres-carte-teinte')) {
+      var d = _comprendreLesChiffresDigest, copie = bloc.cloneNode(true);
+      Array.prototype.forEach.call(copie.querySelectorAll('.comprendre-les-chiffres-note'), function (n) { n.parentNode.removeChild(n); });
+      lecture.push({ titre: 'La lecture du territoire', corps: (d && d.periode ? '<p class="src">Texte de synthèse pour la période ' + e(d.periode) + '.</p>' : '') + _comprendreLesChiffresPourPapier(copie) });
+    } else {
+      var table = bloc.querySelector('table');
+      if (table) {
+        var boite = document.createElement('div');
+        boite.appendChild(table.cloneNode(true));
+        tableau.push({ titre: 'Tableau de synthèse', corps: _comprendreLesChiffresPourPapier(boite) });
+      }
+    }
+  });
+  return pfFeuille({
+    titre: 'La vue d’ensemble : ' + e(_comprendreLesChiffresLibelleNiveauCourt()),
+    debut: '<p class="note">Ces chiffres décrivent un territoire, ils ne concluent rien sur un projet.</p>',
+    parties: lecture.concat(tableau, ecarts),
+    pied: 'Feuille préparée le ' + e(_comprendreLesChiffresDateEnClair(new Date().toISOString().slice(0, 10))) + '.'
+  });
+}
+
+// Quand la vue d'ensemble a des écarts (la feuille devient longue), « L'essentiel d'abord » les laisse de côté.
+function _comprendreLesChiffresConfigVue(rangee) {
+  var avecEcarts = _comprendreLesChiffresBlocsVue(rangee).some(function (b) { return b.classList.contains('comprendre-les-chiffres-zones'); });
+  return pfConfig({
+    cle: 'miseEnPageVue', depot: function () { return _comprendreLesChiffresEtat; }, fichier: 'vue-d-ensemble', styles: PF_CSS_AIDE,
+    source: function () { return _comprendreLesChiffresFeuilleVue(rangee); },
+    liste: avecEcarts ? pfListeAvis('La lecture du territoire et le tableau, sans les écarts.') : PF_PRESENTATIONS,
+    essentiel: function (parties) {
+      var gardees = parties.filter(function (x) { return x.titre === 'La lecture du territoire' || x.titre === 'Tableau de synthèse'; });
+      if (gardees.length) {
+        var fin = gardees[gardees.length - 1];
+        gardees[gardees.length - 1] = { titre: fin.titre, corps: fin.corps + '<p class="src">Les écarts entre territoires ne sont pas sur cette feuille.</p>' };
+      }
+      return gardees;
+    }
+  });
 }
 
 // Le bouton d'accès rapide (« Ma fiche (3) ») : visible dès qu'un chiffre est choisi, mène à la rubrique.
@@ -5448,15 +5555,18 @@ function _comprendreLesChiffresMaFicheActionsHTML() {
   if (!_comprendreLesChiffresMaFicheChoix.length) { return ''; }
   return '<div class="comprendre-les-chiffres-fiche-actions d-flex flex-wrap gap-2 mt-2">' +
     '<button type="button" class="comprendre-les-chiffres-fiche-bouton" data-comprendre-les-chiffres-fiche-action="copier"><i class="bi bi-clipboard"></i> Copier le texte</button>' +
-    '<button type="button" class="comprendre-les-chiffres-fiche-bouton" data-comprendre-les-chiffres-fiche-action="imprimer"><i class="bi bi-printer"></i> Imprimer</button>' +
+    '<button type="button" class="comprendre-les-chiffres-fiche-bouton" data-comprendre-les-chiffres-fiche-action="imprimer" data-cc-mise-bouton="fiche" aria-expanded="false"><i class="bi bi-printer"></i> Imprimer</button>' +
     '<button type="button" class="comprendre-les-chiffres-fiche-bouton" data-comprendre-les-chiffres-fiche-action="vider"><i class="bi bi-trash"></i> Vider la fiche</button></div>';
 }
 
 function _comprendreLesChiffresMaFicheDessiner() {
   var zone = document.getElementById('comprendreLesChiffresFicheCorps');
   if (!zone) { return; }
+  var miseEnPage = !!zone.querySelector('[data-cc-mise]');
   zone.innerHTML = _comprendreLesChiffresMaFicheListeHTML() + _comprendreLesChiffresMaFicheActionsHTML();
   _comprendreLesChiffresMaFicheBrancherZone(zone);
+  // La mise en page ouverte le reste, avec la liste à jour.
+  if (miseEnPage) { _comprendreLesChiffresMiseEnPage('fiche', zone.querySelector('.comprendre-les-chiffres-fiche-actions')); }
 }
 
 function _comprendreLesChiffresMaFicheBrancherZone(zone) {
@@ -5483,20 +5593,7 @@ function _comprendreLesChiffresMaFicheBrancherZone(zone) {
         setTimeout(function () { btn.innerHTML = avant; }, 2000);
         if (typeof trackEvenement === 'function') { trackEvenement('comprendre_les_chiffres_fiche_copie'); }
       } else if (action === 'imprimer') {
-        // Seule la fiche sort sur le papier : un bloc d'impression dédié est posé, le reste de la page est masqué (feuille de style du module), puis tout est retiré.
-        var page = document.createElement('div');
-        page.id = 'impression-fiche-chiffres';
-        page.innerHTML = _comprendreLesChiffresMaFicheImpressionHTML(_comprendreLesChiffresMaFicheChoix, new Date().toISOString().slice(0, 10));
-        document.body.appendChild(page);
-        document.body.classList.add('imprimer-fiche-chiffres');
-        var fin = function () {
-          document.body.classList.remove('imprimer-fiche-chiffres');
-          if (page.parentNode) { page.parentNode.removeChild(page); }
-          window.removeEventListener('afterprint', fin);
-        };
-        window.addEventListener('afterprint', fin);
-        window.print();
-        fin();
+        _comprendreLesChiffresMiseEnPage('fiche', zone.querySelector('.comprendre-les-chiffres-fiche-actions'));
       }
     });
   });
@@ -5635,7 +5732,7 @@ function _comprendreLesChiffresBrancherAccueil() {
   });
   if (document.getElementById('comprendreLesChiffresCroiser')) { _comprendreLesChiffresCroiserMaj(); }
   var btnImp = document.querySelector('[data-comprendre-les-chiffres-imprimer]');
-  if (btnImp) { btnImp.addEventListener('click', function () { window.print(); }); }
+  if (btnImp) { btnImp.addEventListener('click', function () { _comprendreLesChiffresMiseEnPage('vue', btnImp.closest('.btn-rangee')); }); }
   document.querySelectorAll('[data-comprendre-les-chiffres-vers]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cible = document.getElementById(this.getAttribute('data-comprendre-les-chiffres-vers'));
@@ -6062,7 +6159,6 @@ var COMPRENDRE_LES_CHIFFRES_SUJETS_FICHES = { prix: 'Prix', salaires: 'Salaires'
 // Jour où chaque fiche a été ouverte au public. Une fiche dont les données sont plus récentes que ce jour devient « Fiche mise à jour ».
 var COMPRENDRE_LES_CHIFFRES_AJOUTEE_FICHES = '2026-11-17';
 
-function _clnNbsp(t) { return String(t).replace(/ %/g, ' %'); }
 function _clnSigne(v, dec) {
   var s = _comprendreLesChiffresFormatDecimal(Math.abs(v), dec);
   return (v > 0 ? '+' : (v < 0 ? '-' : '')) + s + ' %';

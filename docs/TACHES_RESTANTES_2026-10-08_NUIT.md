@@ -1,5 +1,7 @@
 # Plan de la nuit du 2026-10-08 (mode Nuit, `[effort : moyen]`, délégation de Denis)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 **Verdict : APTE AU MODE NUIT pour les cases ci-dessous** (décisions toutes tranchées par Denis). **NON APTE** pour ce qui figure en fin de fichier.
 Règles : un commit par case cochée, `npm test` à chaque fois, essais de parcours avec la fenêtre à 738 x 698 (`resize_window`, page rechargée, ne pas la redimensionner pendant l'essai), aucun `push`, aucune commande destructive. Au réveil : compte-rendu fait / bloqué / pourquoi, avec le hash de départ `567cd8f8`.
 

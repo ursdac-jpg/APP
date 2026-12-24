@@ -110,6 +110,30 @@ function _texteHorsCheminComplement(clip, w, h, dx, dy) {
 
 // ---- Partie qui touche a la page (navigateur) ----
 var _TEXTE_HORS_NETTOYER = '.poi-l, .poi-h, .poi-b, .x, .rc-poignee, .ctl-exp, .poignees-cv';
+// Les textes de la copie qui restent ENTIEREMENT dans la couleur ne se voient pas, mais seraient quand meme ecrits une seconde fois dans le fichier PDF (lu par les
+// logiciels de tri des candidatures). Ils sont retires de la copie ; un texte qui depasse, meme un peu, la garde. `chemin` : decoupe de la copie, dans son repere ;
+// `cheminColonne` : decoupe de l'enveloppe, dans le repere de la page (decalage gauche, haut).
+function _texteHorsElaguer(copie, chemin, cheminColonne, gauche, haut) {
+  var doc = copie.ownerDocument, ctx = doc.createElement('canvas').getContext('2d'), P = doc.defaultView.Path2D;
+  var cadre = copie.getBoundingClientRect(), echelle = copie.offsetWidth ? cadre.width / copie.offsetWidth : 1;
+  if (!ctx || !P || !echelle) { return; }
+  var decoupe = new P(chemin), colonne = cheminColonne ? new P(cheminColonne) : null;
+  var seVoit = function (x, y) { return ctx.isPointInPath(decoupe, x, y, 'evenodd') && (!colonne || ctx.isPointInPath(colonne, x + gauche, y + haut, 'evenodd')); };
+  var dehors = function (r) {
+    var x1 = (r.left - cadre.left) / echelle + 1, x2 = (r.right - cadre.left) / echelle - 1, y1 = (r.top - cadre.top) / echelle + 2, y2 = (r.bottom - cadre.top) / echelle - 2;
+    var pas = Math.max(1, (x2 - x1) / Math.ceil((x2 - x1) / 4 || 1));
+    for (var x = x1; x <= x2 + 0.1; x += pas) { if (seVoit(x, y1) || seVoit(x, (y1 + y2) / 2) || seVoit(x, y2)) { return true; } }
+    return false;
+  };
+  Array.prototype.forEach.call(copie.querySelectorAll('*'), function (e) {
+    var direct = Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+    if (!direct) { return; }
+    var zone = doc.createRange(); zone.selectNodeContents(e);
+    if (!Array.prototype.some.call(zone.getClientRects(), function (r) { return r.width > 2 && r.height > 4 && dehors(r); })) {
+      e.style.visibility = 'hidden'; e.setAttribute('data-th-cache', '1');
+    }
+  });
+}
 // Pose (ou retire) la copie du texte hors forme sur la page donnee. Rien a faire sans en-tete colore, sans forme connue, ou quand le choix est « ne rien changer » : la page n'est alors pas modifiee.
 function _texteHorsPoser(pageEl) {
   if (!pageEl || !pageEl.querySelectorAll) { return; }
@@ -160,9 +184,10 @@ function _texteHorsPoser(pageEl) {
     env.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;margin:0;pointer-events:none;z-index:4;clip-path:path(evenodd, "' + cheminColonne + '");';
     env.appendChild(copie);
     tete.parentNode.insertBefore(env, tete.nextSibling);
-    return;
+  } else {
+    tete.parentNode.insertBefore(copie, tete.nextSibling);
   }
-  tete.parentNode.insertBefore(copie, tete.nextSibling);
+  try { _texteHorsElaguer(copie, chemin, cheminColonne, tete.offsetLeft, tete.offsetTop); } catch (e) { /* un plus : sans lui, la copie reste entiere */ }
 }
 // Pendant un geste sur un bloc de l'en-tete (deplacer, elargir, agrandir), la copie suit EN DIRECT : memes positions, memes largeurs, meme hauteur.
 function _texteHorsSuivre(tete) {
@@ -170,6 +195,8 @@ function _texteHorsSuivre(tete) {
   if (suite && suite.classList.contains('tete-hors-env')) { suite = suite.firstElementChild; }
   if (!suite || !suite.classList.contains('tete-hors')) { return; }
   var copie = suite;
+  // Pendant le geste, un texte retire peut sortir de la couleur : il revient, le prochain rendu le retire de nouveau s'il le faut.
+  Array.prototype.forEach.call(copie.querySelectorAll('[data-th-cache]'), function (e) { e.style.visibility = ''; e.removeAttribute('data-th-cache'); });
   Array.prototype.forEach.call(tete.querySelectorAll('.blc[data-bl]'), function (b) {
     var c = copie.querySelector('[data-bl-h="' + b.getAttribute('data-bl') + '"]');
     if (c) { c.style.cssText = b.style.cssText; }

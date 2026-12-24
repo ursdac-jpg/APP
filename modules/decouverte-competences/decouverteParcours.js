@@ -32,27 +32,6 @@
    absente du parcours si rien ne la déclenche.
    ============================================================ */
 
-// TACHE (retour utilisateur : preuve directe via export JSON du dossier --
-// "objectifProfessionnel" valait exactement "Restauration", tapé tel quel
-// dans "métier précis" alors que c'est un secteur du référentiel, pas un
-// poste précis) : jamais un bug à proprement parler -- "métier précis"
-// reprend le texte tel quel comme titre, correct pour un vrai poste
-// ("Plaquiste"), mais trompeur pour un secteur générique. Détecte si le
-// texte saisi correspond exactement (après normalisation) à un secteur
-// connu de secteursDisponibles() (app.js, déjà utilisée pour le mode
-// "domaine", jamais dupliquée ici) -- si oui, applique le même préfixe
-// "Profil polyvalent —" que ce mode, sans que la personne ait besoin de
-// deviner la bonne case à cocher entre "métier précis" et "domaine".
-function construireTitreDepuisMetierOuSecteur(texte) {
-  if (!texte) { return texte; }
-  var secteurs = (typeof secteursDisponibles === 'function') ? secteursDisponibles() : [];
-  var correspond = secteurs.some(function (s) {
-    return (typeof normaliserTexte === 'function' ? normaliserTexte(s.nom) : s.nom.toLowerCase()) ===
-      (typeof normaliserTexte === 'function' ? normaliserTexte(texte) : texte.toLowerCase());
-  });
-  return correspond ? ('Profil polyvalent - ' + texte) : texte;
-}
-
 // TACHE (retour Denis, 2026-08-31) : barre d'etapes visuelle du module.
 // Les 8 etapes techniques actuelles (afficherEtape 1..8) sont regroupees
 // en 5 reperes lisibles -- alignes sur la proposition de parcours
@@ -880,16 +859,6 @@ function ouvrirDecouverteCompetences() {
   // ------------------------------------------------------------
   // Étape 1 — Ce que la personne recherche
   // ------------------------------------------------------------
-  // TACHE (retour utilisateur : "le parcours j'ai un CV / j'ai pas de CV
-  // est le même, c'est un doublon ?") : confirmé -- cette branche n'avait
-  // jamais été construite (l'import d'un CV existant restait à faire,
-  // jamais un vrai doublon voulu). Remplacée par une question qui, elle,
-  // a un effet réel : réutilise dossier.objectif/dossier.secteurCible,
-  // déjà utilisés par le parcours classique (pageObjectif(), app.js) --
-  // même vocabulaire, jamais un nouveau concept.
-  function capitaliserPremiereLettre(texte) {
-    return texte ? texte.charAt(0).toUpperCase() + texte.slice(1) : texte;
-  }
 
   // TACHE (retour Denis, 2026-09-18, point 1 de sa liste de corrections) :
   // remplace entierement l'ancien systeme maison (metier precis / domaine /

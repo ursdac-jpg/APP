@@ -92,6 +92,8 @@ function _lesAidesRenduResultats() {
 }
 
 // Les trois temps : la situation, le besoin précis, puis les questions « Pour affiner » qui n’apparaissent que si elles changent la liste.
+// Le nombre écrit à côté d'une réponse : celui des aides affichées si la personne la choisit, y compris celles ouvertes à tous.
+function _lesAidesCompte(n) { return '<span class="la-n">' + n + (n > 1 ? ' aides' : ' aide') + '</span>'; }
 function _lesAidesRenduEntonnoir() {
   var e = _lesAidesEtat;
   var jeton = function (attr, valeur, actif, contenu) {
@@ -111,7 +113,7 @@ function _lesAidesRenduEntonnoir() {
   var q = lesAidesQuestions(_lesAidesPool(), e.reponses, _lesAidesAgeChoisi(), _lesAidesReglages(), _lesAidesCoherence());
   var groupes = q.familles.map(function (f) {
     return '<div class="la-groupe"><p class="la-groupe-titre">' + _lesAidesEchapper(f.titre) + '</p><div class="la-jetons">' + f.reponses.map(function (r) {
-      return jeton('data-aides-rep', f.famille + ':' + r.code, r.actif, _lesAidesEchapper(r.texte) + ' <span class="la-n">' + r.n + '</span>');
+      return jeton('data-aides-rep', f.famille + ':' + r.code, r.actif, _lesAidesEchapper(r.texte) + ' ' + _lesAidesCompte(r.n));
     }).join('') + '</div></div>';
   });
   if (q.rapide) {
@@ -119,12 +121,12 @@ function _lesAidesRenduEntonnoir() {
   }
   if (q.ages.length) {
     groupes.push('<div class="la-groupe"><p class="la-groupe-titre">Mon âge</p><div class="la-jetons">' + q.ages.map(function (a) {
-      return jeton('data-aides-age', a.i, a.actif, _lesAidesEchapper(a.texte) + ' <span class="la-n">' + a.n + '</span>');
+      return jeton('data-aides-age', a.i, a.actif, _lesAidesEchapper(a.texte) + ' ' + _lesAidesCompte(a.n));
     }).join('') + '</div></div>');
   }
   if (!groupes.length) { return html; }
   var dejaRepondu = e.rapide || e.age !== null || Object.keys(e.reponses).some(function (f) { return e.reponses[f].length; });
-  return html + '<div id="lesAidesAffiner"><p class="la-etape">3. Pour affiner</p><p class="la-aide-etape">À compléter si vous le souhaitez. Les chiffres indiquent le nombre d’aides selon vos choix.</p>' + groupes.join('') +
+  return html + '<div id="lesAidesAffiner"><p class="la-etape">3. Pour affiner</p><p class="la-aide-etape">À compléter si vous le souhaitez. À côté de chaque réponse : le nombre d’aides affichées si vous la choisissez, y compris celles ouvertes à tous.</p>' + groupes.join('') +
     (dejaRepondu ? '<div class="la-jetons"><button type="button" class="btn btn-sm la-effacer" data-aides-raz><i class="bi bi-x-circle" aria-hidden="true"></i> Effacer mes choix</button></div>' : '') + '</div>';
 }
 
@@ -279,8 +281,8 @@ function pageLesAides() {
   var annuaire = (typeof mtOuvert === 'function' && mtOuvert());
   app.innerHTML =
     (typeof barreRepereNavigation === 'function' ? barreRepereNavigation([{ label: 'Les aides' }], 0) : '') +
-    '<div class="la-page">' +
-      (typeof htmlBoutonRevoirModule === 'function' ? htmlBoutonRevoirModule('btnLesAidesRevoirIntro', 'bi-life-preserver', 'Revoir la présentation', false) : '') +
+    (typeof htmlBoutonRevoirModule === 'function' ? htmlBoutonRevoirModule('btnLesAidesRevoirIntro', 'bi-life-preserver', 'Revoir la présentation', false) : '') +
+    '<div class="la-page' + (_lesAidesEtat.texte.trim() ? ' la-avec-texte' : '') + '">' +
       '<div class="text-center mb-3"><h1><i class="bi bi-life-preserver" aria-hidden="true"></i> Les aides</h1>' +
       '<p class="mb-0">Dites ce dont vous avez besoin, avec vos mots.</p></div>' +
       '<div class="la-jetons la-departement mb-3" id="lesAidesDepartement">' + _lesAidesRenduDepartement() + '</div>' +
@@ -310,6 +312,7 @@ function pageLesAides() {
   var champ = document.getElementById('lesAidesRecherche');
   champ.addEventListener('input', function () {
     _lesAidesEtat.texte = champ.value;
+    app.querySelector('.la-page').classList.toggle('la-avec-texte', !!champ.value.trim());
     document.getElementById('lesAidesResultats').innerHTML = _lesAidesRenduResultats();
   });
   // Préchargement : dès que le pointeur, le doigt ou le clavier arrive sur une carte, CETTE fiche est lue en arrière-plan, pour qu'elle s'ouvre sans attente (consignes 960 et 965).

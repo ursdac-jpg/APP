@@ -1986,7 +1986,7 @@ var _regardExterieurAnalyseDejaVue = false;
 // pour cet usage precis (voir regardExterieurLancerDeuxiemeRegard()).
 function _regardExterieurRenduSelection(candidats, avecModifier, decoches) {
   var modifier = avecModifier !== false;
-  return '<p class="text-muted small mb-3">Choisissez les Repères à envoyer pour ce Regard Extérieur - tous sont cochés par défaut, décochez ceux que vous préférez garder pour plus tard.</p>' +
+  return '<p class="text-muted small mb-3">Choisissez les Repères à envoyer pour ce ' + (modifier ? 'Regard extérieur' : 'Deuxième Regard') + '. Tous sont cochés par défaut : décochez ceux que vous préférez garder pour plus tard.</p>' +
     '<div class="regard-exterieur-selection-liste">' +
     candidats.map(function (r) {
       var idCase = 'regardExterieurSelCase' + r.id;
@@ -2966,6 +2966,10 @@ function regardExterieurRenduFicheFrein(code, options) {
 // window.print() sur la page hôte (même patron que
 // modules/coherence-transversale/ui.js). Remis en forme comme un document
 // à emmener chez un conseiller.
+// Sur papier : ni bouton ni phrase qui ne vaut qu'à l'écran ; l'adresse du site s'écrit en clair.
+var _REGARD_EXTERIEUR_CSS_PAPIER = '.regard-exterieur-frein-structures,.regard-exterieur-avertissement-lien,.bouton-externe-note,.bouton-externe i,.regard-exterieur-piste .text-muted,.regard-exterieur-piste-invite,.regard-exterieur-piste:has(.bouton-externe) .regard-exterieur-piste-titre{display:none;}' +
+  '.bouton-externe::after{content:" : " attr(href);overflow-wrap:anywhere;}';
+
 function _regardExterieurHtmlPointSituation(rapport) {
   var c = (rapport && rapport.contenu) || {};
   var ve = c.vueEnsemble || {};
@@ -3039,6 +3043,7 @@ function _regardExterieurHtmlPointSituation(rapport) {
     'a{color:#1D4ED8;}' +
     '.detresse{border:1px solid #F0C36D;background:#FFF7E6;border-radius:8px;padding:0.8rem 1rem;margin:1rem 0 1.5rem;}' +
     '.detresse .num{font-size:1.5rem;font-weight:700;color:#B45309;margin:0 0 0.3rem;}' +
+    _REGARD_EXTERIEUR_CSS_PAPIER +
     '@media print{body{margin:0;padding:1rem;}a{color:#1F2937;}}' +
     '</style></head><body>' +
     '<h1>&#128221; Point sur ma situation</h1>' +
@@ -3047,42 +3052,55 @@ function _regardExterieurHtmlPointSituation(rapport) {
     '</body></html>';
 }
 
-// Panneau plein écran léger (même patron que
-// ctOuvrirApercuImpressionEntretienAvance, modules/coherence-transversale/ui.js) :
-// iframe + srcdoc (écriture synchrone), bouton Imprimer qui appelle
-// iframe.contentWindow.print() -- jamais window.print() sur la page hôte,
-// qui imprimerait toute l'appli.
-function _regardExterieurOuvrirApercuPointSituation(rapport) {
-  var panneau = document.getElementById('regardExterieurApercuPointSituation');
-  if (!panneau) {
-    panneau = document.createElement('div');
-    panneau.id = 'regardExterieurApercuPointSituation';
-    panneau.style.cssText = 'position:fixed;inset:0;background:#e9e9e9;z-index:99999;display:flex;flex-direction:column;font-family:"Segoe UI",Roboto,system-ui,sans-serif;';
-    panneau.innerHTML =
-      '<div style="flex-shrink:0;padding:0.5rem 1rem;background:#111827;display:flex;align-items:center;justify-content:flex-end;gap:0.6rem;">' +
-      '<span style="color:#FFFFFF;margin-right:auto;font-weight:600;font-size:0.9rem;">Aperçu avant impression</span>' +
-      '<button type="button" id="btnImprimerPointSituation" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;background:#0d6efd;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#128424; Imprimer</button>' +
-      '<button type="button" id="btnFermerPointSituation" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;background:#374151;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#10005; Fermer</button>' +
-      '</div>' +
-      '<iframe id="iframePointSituation" title="Aperçu avant impression - Point sur ma situation" style="flex:1;width:100%;border:none;background:#FFFFFF;"></iframe>';
-    document.body.appendChild(panneau);
-    document.getElementById('btnFermerPointSituation').addEventListener('click', function () { panneau.remove(); });
-    document.getElementById('btnImprimerPointSituation').addEventListener('click', function () {
-      var iframe = document.getElementById('iframePointSituation');
-      if (iframe && iframe.contentWindow) { iframe.contentWindow.print(); }
-    });
-  }
-  document.getElementById('iframePointSituation').srcdoc = _regardExterieurHtmlPointSituation(rapport);
+// « La mise en page » du « Point sur ma situation ». « L'essentiel d'abord » : ce qui ressort, les freins avec qui
+// peut aider (et le numéro d'urgence s'il y en a un), les questions pour le rendez-vous.
+var _regardExterieurMiseEnPage = {};
+
+function _regardExterieurEssentiel(rapport, parties) {
+  var c = (rapport && rapport.contenu) || {};
+  var ve = c.vueEnsemble || {};
+  var rc = rapport.reperesConcernes || [];
+  var freins = rapport.type === 'aller-plus-loin' ? _regardExterieurFreinsDepuisDelta(c.freinsIdentifiesDelta) : (c.freinsIdentifies || []);
+  function clair(t) { return _regardExterieurTexteClarifie(t, rc); }
+  function para(t) { return t ? '<p>' + clair(t) + '</p>' : ''; }
+  var freinsHtml = freins.map(function (f) {
+    var fiche = _regardExterieurFicheFrein(f.code) || {};
+    var titre = fiche.titre || _REGARD_EXTERIEUR_FREINS_LABELS[f.code] || f.code;
+    var urgence = (fiche.niveau === 'vital' && fiche.urgence && fiche.urgence.numero)
+      ? '<p><strong>' + echapperAttribut(fiche.urgence.numero) + '</strong> - ' + echapperAttribut(fiche.urgence.libelle) + '</p>' : '';
+    return '<div class="frein"><h3>' + echapperAttribut(titre) + '</h3>' + urgence + pfListe((fiche.quiVoir || []).map(echapperAttribut)) + '</div>';
+  }).join('');
+  var questions = (ve.questionsConcretes || []).filter(function (x) { return x && String(x).trim(); }).map(clair);
+  var sortie = [
+    { titre: 'Ce qui ressort', corps: para(ve.ceQuiRevient) + para(ve.ceQuiAEvolue) },
+    { titre: 'Ce qui peut me freiner, et qui peut m’aider', corps: freinsHtml },
+    { titre: 'Mes questions pour le rendez-vous', corps: para(ve.deQuoiParlerAvecVotreCIP) + pfListe(questions, true) }
+  ].filter(function (x) { return x.corps; });
+  return sortie.length ? sortie : parties;
 }
 
-// TACHE (chantier "répertoire des freins", étape 7) : façade publique --
-// "Point sur ma situation" depuis une carte de "Mes rapports"
-// (modules/reperes/index.js) ou la fenêtre "Voir mon analyse". Ouvre
-// l'aperçu avant impression du rapport complet. Renvoie false si le
-// rapport est vide/absent.
-function regardExterieurOuvrirPointSituation(rapport) {
-  if (!rapport || !rapport.contenu) { return false; }
-  _regardExterieurOuvrirApercuPointSituation(rapport);
+function _regardExterieurConfigMiseEnPage(rapport) {
+  return pfConfig({
+    cle: 'miseEnPage', depot: function () { return _regardExterieurMiseEnPage; }, fichier: 'point-sur-ma-situation',
+    styles: PF_CSS_AVIS + _REGARD_EXTERIEUR_CSS_PAPIER,
+    source: function () { return _regardExterieurHtmlPointSituation(rapport); },
+    liste: pfListeAvis('Ce qui ressort, qui peut aider, mes questions.'),
+    essentiel: function (parties) { return _regardExterieurEssentiel(rapport, parties); }
+  });
+}
+
+// Façade publique -- « Point sur ma situation » depuis une carte de « Mes rapports » (modules/reperes/index.js) :
+// ouvre « La mise en page » sous « repere » ; un deuxième appui la referme. Un seul choix ouvert à la fois.
+// Renvoie true quand le bloc vient de s'ouvrir.
+function regardExterieurOuvrirPointSituation(rapport, repere) {
+  if (!rapport || !rapport.contenu || !repere) { return false; }
+  var ouvert = document.querySelector('[data-point-situation]');
+  var memeRapport = !!ouvert && ouvert.getAttribute('data-point-situation') === String(rapport.id);
+  if (ouvert) { ouvert.remove(); }
+  if (memeRapport) { return false; }
+  var cfg = _regardExterieurConfigMiseEnPage(rapport);
+  repere.insertAdjacentHTML('afterend', '<div data-point-situation="' + echapperAttribut(String(rapport.id)) + '">' + pfHtmlBloc(cfg, 'cv-section') + '</div>');
+  peBrancher(cfg);
   if (typeof trackEvenement === 'function') {
     trackEvenement('regard_exterieur_point_situation', { type: rapport.type || '1ere' });
   }

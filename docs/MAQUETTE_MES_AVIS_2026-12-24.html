@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les avis sur la candidature</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#f4f6fa; color:#111827; padding:16px 10px 60px; }
+  .page { max-width:1000px; margin:0 auto; }
+  .note { font-size:13px; color:#555; margin:0 0 10px; }
+  h1 { text-align:center; font-size:25px; margin:8px 0 2px; } .sous { text-align:center; margin:0 0 10px; font-weight:700; }
+  .hauts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
+  button { font:inherit; cursor:pointer; }
+  .bouton { border:1px solid #0d6efd; background:#fff; color:#0d6efd; border-radius:8px; padding:6px 14px; }
+  .bloc { background:#fff; border:1px solid #d9dee8; border-radius:14px; margin-bottom:12px; }
+  details.bloc summary { padding:12px 18px; font-weight:700; cursor:pointer; } details.bloc summary small { display:block; font-weight:400; color:#6b7280; }
+  .bloc > h2 { font-size:17px; margin:0; padding:14px 18px; border-bottom:1px solid #e5e7eb; }
+  .corps { padding:6px 18px 18px; }
+  h3 { font-size:15.5px; margin:16px 0 8px; }
+  h3 span { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#0d6efd; color:#fff; font-size:14px; margin-right:8px; }
+  .choix { display:flex; flex-wrap:wrap; gap:10px; }
+  .mc { width:11rem; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px; border:2px solid #d9dee8; border-radius:10px; background:#fff; color:#111827; }
+  .mc span { font-size:12.5px; line-height:1.3; color:#6b7280; }
+  .mc[aria-pressed="true"], .format[aria-pressed="true"] { border-color:#0d6efd; background:#eef5ff; }
+  .format { border:2px solid #d9dee8; background:#fff; border-radius:10px; padding:9px 16px; text-align:left; min-height:48px; }
+  .format b { display:block; } .format small { color:#6b7280; }
+  .pastille { width:36px; height:36px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #c9d1de; }
+  .pastille[aria-pressed="true"] { box-shadow:0 0 0 3px #0d6efd; }
+  .parties { background:conic-gradient(#0b4fb3 0 25%, #5b3599 0 50%, #1b6e43 0 75%, #9a4f00 0); }
+  #legende { font-size:13px; color:#6b7280; margin-top:6px; }
+  #apercu { margin-top:16px; background:#7b818c; border-radius:10px; padding:14px; min-height:150px; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+  #apercu p { color:#fff; text-align:center; margin:auto; }
+  #porte { overflow:auto; background:#fff; } #porte iframe { display:block; border:0; transform-origin:top left; }
+  .gros { margin-top:14px; border:2px solid #0d6efd; background:#0d6efd; color:#fff; border-radius:999px; padding:10px 22px; font-weight:600; }
+  .gros:disabled { opacity:.45; cursor:not-allowed; }
+  @media (max-width:576px) { .mc { width:calc(50% - 5px); } }
+  .onglets { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px; }
+  .onglets button[aria-pressed="true"] { background:#0d6efd; color:#fff; }
+  .ou { text-align:center; color:#6b7280; font-size:13px; margin:0 0 10px; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="note">Maquette avec des exemples inventés. L’aperçu est le vrai dessin ; le bouton « Imprimer » ne fait rien ici.</p>
+<h1>Les avis sur la candidature</h1><p class="sous">Touchez un document pour voir sa mise en page</p>
+<div class="onglets" id="onglets"></div>
+<p class="ou" id="ou"></p>
+<div class="bloc" id="mise">
+  <h2>La mise en page</h2>
+  <div class="corps">
+    <h3><span>1</span>Comment présenter votre feuille ?</h3>
+    <div class="choix" id="choixP"></div>
+    <h3><span>2</span>Sur quel papier ?</h3>
+    <div class="choix">
+      <button type="button" class="format" data-format="A4" aria-pressed="false"><b>A4</b><small>La feuille habituelle</small></button>
+      <button type="button" class="format" data-format="A5" aria-pressed="false"><b>A5</b><small>Petit, à glisser dans la poche. Rien n’est coupé : plus de pages.</small></button>
+    </div>
+    <h3><span>3</span>En quelle couleur ?</h3>
+    <div class="choix" id="choixC"></div>
+    <div id="legende"></div>
+    <div id="apercu"></div>
+    <button type="button" class="gros" id="bImprimer" disabled>Imprimer ou enregistrer en PDF</button>
+  </div>
+</div>
+</div>
+<script src="../modules/cv-editor/coloriationDocxNatifCV.js"></script>
+<script src="../modules/entretien-editor/normaliserDonneesEntretien.js"></script>
+<script src="../modules/entretien-editor/schemasEntretien.js"></script>
+<script src="../modules/entretien-editor/presentationsEntretien.js"></script>
+<script>
+'use strict';
+var FEUILLES = {"bilan": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Analyser ma candidature - synthèse<\/title><style>body{font-family:\"Segoe UI\",Arial,sans-serif;color:#1F2937;max-width:760px;margin:2rem auto;padding:0 1.5rem;line-height:1.55;}h1{font-size:1.6rem;margin-bottom:0.15rem;}h2{font-size:1.2rem;margin-top:2rem;border-bottom:2px solid #E5E7EB;padding-bottom:0.25rem;}h3{font-size:1rem;margin:1rem 0 0.25rem;}.niv{font-weight:400;color:#4B5563;}.lbl{margin:0.6rem 0 0.1rem;color:#4B5563;font-weight:600;font-size:0.9rem;}p{margin:0.35rem 0;}ul{margin:0.3rem 0 0.8rem;padding-left:1.3rem;}.muted{color:#6B7280;font-style:italic;}.item{margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid #EEF0F2;}@media print{body{margin:0;padding:1rem;}}<\/style><\/head><body><h1>&#128202; Analyser ma candidature - synthèse<\/h1><p class=\"muted\">Document à relire au calme ou à emmener à un rendez-vous d’accompagnement &middot; 24/12/2026. Votre CV a été anonymisé avant l’analyse : vos coordonnées ne sont pas prises en compte ici.<\/p><h2>Synthèse<\/h2><p><strong>Statut : À ajuster<\/strong><\/p><p>Votre candidature est sérieuse et claire. Deux points méritent d’être ajustés avant l’envoi : le métier visé en haut du CV, et l’année sans activité à expliquer en une phrase.<\/p><h2>Première lecture du recruteur<\/h2><p>Un recruteur voit une personne fiable, qui connaît le travail d’entretien.<\/p><h3>Première impression<\/h3><p>CV net, lisible en quelques secondes.<\/p><h3>Ce qui donne envie<\/h3><p>La régularité et le sens du service.<\/p><h3>Ce qui peut freiner<\/h3><p>Le métier visé reste à deviner.<\/p><h2>Analyse par dimension<\/h2><div class=\"item\"><h3>Adéquation avec le poste <span class=\"niv\">(Convaincant)<\/span><\/h3><p class=\"lbl\">Points forts<\/p><ul><li>Vos expériences sont datées et faciles à suivre.<\/li><\/ul><p class=\"lbl\">À renforcer<\/p><ul><li>Le métier visé n’apparaît pas en haut du CV.<\/li><\/ul><\/div><div class=\"item\"><h3>Crédibilité <span class=\"niv\">(À renforcer)<\/span><\/h3><p class=\"lbl\">Points forts<\/p><ul><li>Les tâches sont concrètes.<\/li><\/ul><p class=\"lbl\">À renforcer<\/p><ul><li>Aucun chiffre ne montre ce que vous avez fait.<\/li><\/ul><p class=\"lbl\">Risques<\/p><ul><li>Le recruteur peut ne pas voir votre autonomie.<\/li><\/ul><\/div><div class=\"item\"><h3>Risques et signaux d'alerte <span class=\"niv\">(Très convaincant)<\/span><\/h3><p class=\"lbl\">Points forts<\/p><ul><li>Le ton est simple et honnête.<\/li><li>Aucune faute gênante.<\/li><\/ul><\/div><div class=\"item\"><h3>Impact / valeur démontrée <span class=\"niv\">(Prioritaire)<\/span><\/h3><p class=\"lbl\">À renforcer<\/p><ul><li>Une année sans activité n’est pas expliquée.<\/li><\/ul><p class=\"lbl\">Incohérences relevées<\/p><ul><li>La lettre parle d’une formation absente du CV.<\/li><\/ul><\/div><h2>Recommandations<\/h2><h3>Priorité critique<\/h3><ul><li>Écrire le métier visé tout en haut du CV.<\/li><\/ul><h3>Priorité haute<\/h3><ul><li>Expliquer l’année 2024 en une phrase simple.<br><em>Passage : « 2023 - 2025 »<\/em><\/li><li>Ajouter un chiffre : nombre de chambres entretenues par jour.<\/li><\/ul><h3>Priorité moyenne<\/h3><ul><li>Retirer la rubrique « Loisirs » si la place manque.<\/li><\/ul><\/body><\/html>", "point": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Point sur ma situation<\/title><style>body{font-family:\"Segoe UI\",Arial,sans-serif;color:#1F2937;max-width:760px;margin:2rem auto;padding:0 1.5rem;line-height:1.55;}h1{font-size:1.6rem;margin-bottom:0.15rem;}h2{font-size:1.2rem;margin-top:2rem;border-bottom:2px solid #E5E7EB;padding-bottom:0.25rem;}h3{font-size:1rem;margin:1rem 0 0.25rem;}p{margin:0.35rem 0;}ul{margin:0.3rem 0 0.8rem;padding-left:1.3rem;}.muted{color:#6B7280;font-style:italic;}.item,.frein{margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid #EEF0F2;}.just{color:#4B5563;}a{color:#1D4ED8;}.detresse{border:1px solid #F0C36D;background:#FFF7E6;border-radius:8px;padding:0.8rem 1rem;margin:1rem 0 1.5rem;}.detresse .num{font-size:1.5rem;font-weight:700;color:#B45309;margin:0 0 0.3rem;}.regard-exterieur-frein-structures,.regard-exterieur-avertissement-lien,.bouton-externe-note,.bouton-externe i,.regard-exterieur-piste .text-muted,.regard-exterieur-piste-invite,.regard-exterieur-piste:has(.bouton-externe) .regard-exterieur-piste-titre{display:none;}.bouton-externe::after{content:\" : \" attr(href);overflow-wrap:anywhere;}@media print{body{margin:0;padding:1rem;}a{color:#1F2937;}}<\/style><\/head><body><h1>&#128221; Point sur ma situation<\/h1><p class=\"muted\">Document à relire ou à emmener à un rendez-vous d’accompagnement &middot; 24/12/2026.<\/p><h2>Ce que j’ai partagé<\/h2><div class=\"item\"><h3>Mes horaires<\/h3><p>Je ne peux pas commencer avant 8 heures à cause de l’école.<\/p><\/div><div class=\"item\"><h3>Ce qui m’inquiète<\/h3><p>Je n’ai pas travaillé depuis un an.<\/p><\/div><h2>Ce qui ressort<\/h2><p>Les horaires et le transport reviennent souvent dans ce que vous écrivez.<\/p><p>Vous parlez maintenant d’un métier précis.<\/p><h3>Des questions à me poser<\/h3><ul><li>Quels horaires puis-je vraiment tenir ?<\/li><li>Jusqu’où puis-je me déplacer ?<\/li><\/ul><h2>Ce qui peut me freiner<\/h2><div class=\"frein\"><h3>Se déplacer<\/h3><p class=\"just\"><em>Vous dites ne pas avoir de voiture.<\/em><\/p><p class=\"mb-2\">Aller sur un lieu de travail, de formation ou de rendez-vous est difficile aujourd'hui : pas de permis, pas de véhicule, coût des transports, ou vous habitez loin de tout.<\/p><p class=\"mb-2\"><strong>Comment on peut le lever :<\/strong> Il existe des aides au financement du permis, des locations ou prêts de véhicule à petit prix, des garages solidaires, et des aides aux frais de transport le temps d'une formation ou d'une reprise d'emploi. Ces aides dépendent souvent du territoire.<\/p><p class=\"mb-1\"><strong>Questions à se poser :<\/strong><\/p><ul class=\"regard-exterieur-liste\"><li>Le trajet bloque-t-il tous les emplois visés, ou seulement certains ?<\/li><li>Une solution provisoire (covoiturage, aide au carburant) suffirait-elle pour démarrer ?<\/li><\/ul><p class=\"mb-1\"><strong>Qui peut vous aider :<\/strong><\/p><ul class=\"regard-exterieur-liste\"><li>Votre conseiller France Travail ou Mission Locale (aides à la mobilité de votre territoire)<\/li><li>L'assistante sociale de secteur, rendez-vous via la mairie<\/li><\/ul><p class=\"text-muted small mt-2 mb-1\">Ressources à consulter :<\/p><div class=\"regard-exterieur-piste\"><p class=\"regard-exterieur-piste-titre\">Solidarauto<\/p><p class=\"regard-exterieur-piste-invite\">Rendez-vous sur le site de cet organisme :<\/p><p class=\"mb-2\"><span class=\"bouton-externe-bloc\"><a class=\"btn btn-outline-primary bouton-externe\" href=\"https://solidarauto.org\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"bi bi-box-arrow-up-right\" aria-hidden=\"true\"><\/i> Solidarauto<\/a><span class=\"bouton-externe-note\">Vous quittez l’application<\/span><\/span><\/p><p class=\"regard-exterieur-piste-motscles\">&#128161; <strong>Mots-clés à chercher :<\/strong> garage solidaire, réparation à prix réduit<\/p><p class=\"text-muted small\">Tapez ces mots-clés dans votre moteur de recherche (Google...) pour trouver des informations à ce sujet.<\/p><\/div><div class=\"regard-exterieur-piste\"><p class=\"regard-exterieur-piste-titre\">service-public.fr<\/p><p class=\"regard-exterieur-piste-invite\">Rendez-vous sur le site de cet organisme :<\/p><p class=\"mb-2\"><span class=\"bouton-externe-bloc\"><a class=\"btn btn-outline-primary bouton-externe\" href=\"https://www.service-public.gouv.fr\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"bi bi-box-arrow-up-right\" aria-hidden=\"true\"><\/i> service-public.fr<\/a><span class=\"bouton-externe-note\">Vous quittez l’application<\/span><\/span><\/p><p class=\"regard-exterieur-piste-motscles\">&#128161; <strong>Mots-clés à chercher :<\/strong> aide à la mobilité, microcrédit personnel<\/p><p class=\"text-muted small\">Tapez ces mots-clés dans votre moteur de recherche (Google...) pour trouver des informations à ce sujet.<\/p><\/div><p class=\"regard-exterieur-avertissement-lien text-muted small mt-2 mb-0\">&#8599; En cliquant sur un lien, vous quittez cette application : le site s'ouvre dans un nouvel onglet, vous pouvez revenir ici à tout moment pour reprendre exactement où vous en étiez.<\/p><p class=\"regard-exterieur-frein-structures mt-3 mb-0\"><button type=\"button\" class=\"btn-garder-repere\" data-frein-structures-locales=\"Se déplacer\">&#128205; Des structures près de chez vous<\/button><\/p><\/div><div class=\"frein\"><h3>Faire garder ses enfants<\/h3><p class=\"just\"><em>Vous parlez de l’école le matin.<\/em><\/p><p class=\"mb-2\">Le manque d'un mode de garde limite aujourd'hui vos disponibilités pour travailler, vous former, ou aller à des rendez-vous.<\/p><p class=\"mb-2\"><strong>Comment on peut le lever :<\/strong> Le site monenfant.fr recense les modes de garde par commune. La CAF propose des aides financières selon les revenus. Certaines formations et reprises d'emploi ouvrent droit à une aide à la garde.<\/p><p class=\"mb-1\"><strong>Questions à se poser :<\/strong><\/p><ul class=\"regard-exterieur-liste\"><li>Le besoin est-il ponctuel (le temps d'une formation) ou durable ?<\/li><li>Une aide financière changerait-elle ce qui est possible pour vous ?<\/li><\/ul><p class=\"mb-1\"><strong>Qui peut vous aider :<\/strong><\/p><ul class=\"regard-exterieur-liste\"><li>La CAF de votre département (aides à la garde)<\/li><li>Le service petite enfance de votre mairie<\/li><\/ul><p class=\"text-muted small mt-2 mb-1\">Ressources à consulter :<\/p><div class=\"regard-exterieur-piste\"><p class=\"regard-exterieur-piste-titre\">monenfant.fr<\/p><p class=\"regard-exterieur-piste-invite\">Rendez-vous sur le site de cet organisme :<\/p><p class=\"mb-2\"><span class=\"bouton-externe-bloc\"><a class=\"btn btn-outline-primary bouton-externe\" href=\"https://monenfant.fr\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"bi bi-box-arrow-up-right\" aria-hidden=\"true\"><\/i> monenfant.fr<\/a><span class=\"bouton-externe-note\">Vous quittez l’application<\/span><\/span><\/p><p class=\"regard-exterieur-piste-motscles\">&#128161; <strong>Mots-clés à chercher :<\/strong> mode de garde, par commune<\/p><p class=\"text-muted small\">Tapez ces mots-clés dans votre moteur de recherche (Google...) pour trouver des informations à ce sujet.<\/p><\/div><div class=\"regard-exterieur-piste\"><p class=\"regard-exterieur-piste-titre\">CAF<\/p><p class=\"regard-exterieur-piste-invite\">Rendez-vous sur le site de cet organisme :<\/p><p class=\"mb-2\"><span class=\"bouton-externe-bloc\"><a class=\"btn btn-outline-primary bouton-externe\" href=\"https://www.caf.fr\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"bi bi-box-arrow-up-right\" aria-hidden=\"true\"><\/i> CAF<\/a><span class=\"bouton-externe-note\">Vous quittez l’application<\/span><\/span><\/p><p class=\"regard-exterieur-piste-motscles\">&#128161; <strong>Mots-clés à chercher :<\/strong> aides à la garde, complément mode de garde<\/p><p class=\"text-muted small\">Tapez ces mots-clés dans votre moteur de recherche (Google...) pour trouver des informations à ce sujet.<\/p><\/div><p class=\"regard-exterieur-avertissement-lien text-muted small mt-2 mb-0\">&#8599; En cliquant sur un lien, vous quittez cette application : le site s'ouvre dans un nouvel onglet, vous pouvez revenir ici à tout moment pour reprendre exactement où vous en étiez.<\/p><p class=\"regard-exterieur-frein-structures mt-3 mb-0\"><button type=\"button\" class=\"btn-garder-repere\" data-frein-structures-locales=\"Faire garder ses enfants\">&#128205; Des structures près de chez vous<\/button><\/p><\/div><h2>Mes questions pour le rendez-vous<\/h2><p>De la garde de votre enfant le matin et des aides au transport.<\/p><h3>Questions concrètes à poser<\/h3><ul><li>Existe-t-il une aide pour passer le permis ?<\/li><li>Qui peut garder mon enfant tôt le matin ?<\/li><\/ul><\/body><\/html>", "regard": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Un regard sur mon CV : ma fiche<\/title><style>@page{size:A4;margin:16mm}body{font-family:\"Segoe UI\",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#1F2937;margin:0}h1{font-size:17pt;margin:0 0 6px}h2{font-size:13pt;margin:16px 0 4px;border-bottom:2px solid #E5E7EB;break-after:avoid}h3{font-size:11pt;margin:8px 0 2px;break-after:avoid}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}li{margin:0 0 7px;break-inside:avoid}.ligne{display:inline-block;width:65%;border-bottom:1px solid #9CA3AF}.pied{margin-top:14px;font-size:9pt;color:#4B5563}<\/style><\/head><body><h1>Un regard sur mon CV : ma fiche<\/h1><p>Votre CV se lit facilement.<\/p><h2>Vos questions d’entretien à préparer<\/h2><h3>Questions générales<\/h3><ul><li><strong>Parlez-moi de vos défauts.<\/strong><br>Ce que le recruteur cherche : Pas la liste de vos défauts. Il regarde si vous savez vous connaître, et si vous avez trouvé des façons de faire avec.<br>Comment y répondre : Choisir un point réel, sans gravité pour le poste, et dire ce que vous mettez en place pour le gérer.<br><em>Ma réponse :<\/em> Je suis sérieux et ponctuel.<\/li><li><strong>Pourquoi vous, et pas quelqu’un d’autre ?<\/strong><br>Ce que le recruteur cherche : Si vous avez compris le poste, et ce que vous apportez de concret.<br>Comment y répondre : Deux ou trois éléments de votre parcours qui répondent directement à ce que l’offre demande.<br><em>Ma réponse :<\/em> <span class=\"ligne\"><\/span><\/li><li><strong>Parlez-moi de l’expérience qui vous a le plus marqué.<\/strong><br>Ce que le recruteur cherche : Ce qui compte pour vous dans le travail, et votre façon de raconter une situation concrète.<br>Comment y répondre : Une situation précise : le contexte, ce que vous avez fait, ce que ça a donné, ce que vous en gardez.<br><em>Ma réponse :<\/em> <span class=\"ligne\"><\/span><\/li><li><strong>Avez-vous déjà géré une situation de tension ou de conflit ?<\/strong><br>Ce que le recruteur cherche : Votre sang-froid, votre façon d’écouter, et si vous cherchez une solution plutôt qu’un coupable.<br>Comment y répondre : Un exemple réel et factuel. Si vous n’en avez pas vécu, le dire, et expliquer comment vous vous y prendriez.<br><em>Ma réponse :<\/em> <span class=\"ligne\"><\/span><\/li><li><strong>Quelles sont vos qualités ?<\/strong><br>Ce que le recruteur cherche : Des qualités utiles pour CE poste, et si vous pouvez les illustrer. Sur cette question, un recruteur regarde parfois votre CV pour voir si vous récitez ce qui y est écrit : mieux vaut un exemple vécu que la liste de votre rubrique « qualités ».<br>Comment y répondre : Deux ou trois qualités, chacune avec un exemple court tiré de votre parcours.<br><em>Ma réponse :<\/em> <span class=\"ligne\"><\/span><\/li><\/ul><h3>Questions liées à votre CV<\/h3><ul><li><strong>Qu’avez-vous fait pendant l’année 2024 ?<\/strong><br>Ce que le recruteur cherche : comprendre la coupure<br>Comment y répondre : Dire simplement ce que vous avez fait.<br><em>Ma réponse :<\/em> <span class=\"ligne\"><\/span><\/li><li><strong>Pourquoi ce métier ?<\/strong><br>Ce que le recruteur cherche : votre motivation<br><em>Ma réponse :<\/em> <span class=\"ligne\"><\/span><\/li><\/ul><h2>À retenir pour votre prochain CV<\/h2><ul><li>Mettre le métier visé en titre.<\/li><li>Raccourcir la rubrique des loisirs.<\/li><li>Aligner les dates à droite.<\/li><\/ul><h2>Vos coordonnées sur le CV que vous enverrez<\/h2><ul><li>Nom et prénom, code postal et ville, téléphone, e-mail.<\/li><li>L’adresse complète : seulement si c’est un atout. Sinon, code postal et ville suffisent.<\/li><\/ul><p>Le jour de l’entretien : une tenue sobre et adaptée au métier visé va dans le même sens que ce que dit votre CV.<\/p><div class=\"pied\">Fiche préparée le 24/12/2026.<\/div><\/body><\/html>"};
+var DOCS = [
+  { id: 'bilan', nom: 'Analyser ma candidature', ou: 'Sur la page du rapport, à la place du bouton « Imprimer une fiche résumé » et de sa fenêtre.' },
+  { id: 'point', nom: 'Point sur ma situation', ou: 'Dans « Mes repères », sous le rapport, quand on touche « Point sur ma situation ». La fenêtre d’aperçu disparaît.' },
+  { id: 'regard', nom: 'Un regard sur mon CV', ou: 'Sur la dernière page, à la place du bouton « Imprimer mes conseils ». « Télécharger » et « Copier » restent.' }
+];
+var COUL = { id: 'couleurs', nom: 'Une couleur par partie', idee: 'Chaque partie a son bandeau : on se repère vite.', mini: 'antiseche' };
+var CADRE = { id: 'cartes', nom: 'Chaque partie dans son cadre', idee: 'Une partie à la fois, l’une après l’autre.', mini: 'cartes' };
+var GRAND = { id: 'grand', nom: 'En grands caractères', idee: 'Tout, en grosses lettres.', mini: 'grand' };
+var SIMPLE = { id: 'simple', nom: 'La feuille simple', idee: 'Noir sur blanc, comme aujourd’hui.', mini: 'fiche' };
+var ESSENTIEL = { id: 'essentiel', nom: 'L’essentiel d’abord', idee: 'Ce qu’il faut retenir et faire.', mini: 'chemin' };
+var IDEES = { bilan: 'Ce que je change, et ce qui est déjà réussi.', point: 'Ce qui ressort, qui peut aider, mes questions.', regard: 'Les questions à préparer, et mon prochain CV.' };
+var LISTES = { bilan: [ESSENTIEL, COUL, GRAND, SIMPLE], point: [ESSENTIEL, COUL, GRAND, SIMPLE], regard: [ESSENTIEL, COUL, GRAND, SIMPLE] };
+var choix = { doc: 'bilan', p: '', f: '', c: 'parties' };
+var COULEURS = ['bleu', 'vert', 'violet', 'orange'];
+
+// La feuille d'aujourd'hui découpée en titre, parties (un titre et son contenu) et pied.
+function decouper(html) {
+  var d = new DOMParser().parseFromString(html, 'text/html'), t = { titre: '', note: '', parties: [], pied: '' };
+  Array.prototype.forEach.call(d.body.children, function (el) {
+    if (el.tagName === 'H1') { t.titre = el.innerHTML; }
+    else if (el.tagName === 'H2') { t.parties.push({ titre: el.innerHTML, corps: '' }); }
+    else if (el.classList.contains('pied')) { t.pied = el.innerHTML; }
+    else if (!t.parties.length) { t.note += el.outerHTML; }
+    else { t.parties[t.parties.length - 1].corps += el.outerHTML; }
+  });
+  return t;
+}
+var CSS_FEUILLES = '.note,.muted{font-size:9.5pt;color:#444}p{margin:4px 0}ul,ol{margin:4px 0;padding-left:20px}li{margin:4px 0;break-inside:avoid}h3{font-size:11pt;margin:9px 0 2px;color:var(--c,#1b1b1b);break-after:avoid}' +
+  '.lbl{font-weight:700;margin:6px 0 1px;break-after:avoid}.niv{font-weight:400;color:#444}.just{font-style:italic}' +
+  '.item,.frein{border:1.5px solid var(--c);border-radius:9px;padding:2px 10px 6px;margin:7px 0}.item{break-inside:avoid}' +
+  '.detresse{border:2px solid #b45309;border-radius:9px;padding:6px 10px;margin:8px 0}.detresse .num{font-size:16pt;font-weight:800;margin:0}' +
+  '.ligne{display:inline-block;width:65%;border-bottom:1px solid #9ca3af}' +
+  'ul.cocher-texte{list-style:none;padding-left:0}ul.cocher-texte li{padding-left:1.7rem;text-indent:-1.7rem}ul.cocher-texte li:before{content:"☐";display:inline-block;width:1.7rem;text-indent:0;font-size:1.15em;color:var(--c)}' +
+  '.regard-exterieur-frein-structures,.regard-exterieur-avertissement-lien,.bouton-externe-note,.bouton-externe i,.regard-exterieur-piste .text-muted,.regard-exterieur-piste-invite,.regard-exterieur-piste:has(.bouton-externe) .regard-exterieur-piste-titre,p.text-muted{display:none}.bouton-externe::after{content:" : " attr(href);overflow-wrap:anywhere}' +
+  '.grand{font-size:14.5pt}.grand h3{font-size:14pt}.grand .muted{font-size:11.5pt}.grand li{margin:7px 0}';
+// La feuille d'aujourd'hui découpée en titre, début, parties et pied (le titre perd son petit dessin).
+function decouper(html) {
+  var d = new DOMParser().parseFromString(html, 'text/html'), t = { titre: '', note: '', parties: [], pied: '' };
+  Array.prototype.forEach.call(d.body.children, function (el) {
+    if (el.tagName === 'H1') { t.titre = el.textContent.replace(/^[^A-Za-zÀ-ÿ]+/, ''); }
+    else if (el.tagName === 'H2') { t.parties.push({ titre: el.textContent, corps: '' }); }
+    else if (el.classList.contains('pied')) { t.pied = el.innerHTML; }
+    else if (!t.parties.length) { t.note += el.outerHTML; }
+    else { t.parties[t.parties.length - 1].corps += el.outerHTML; }
+  });
+  return t;
+}
+function essentiel(doc, t) {
+  var boite = function (mot) { var x = t.parties.filter(function (q) { return q.titre.indexOf(mot) !== -1; })[0]; var d = document.createElement('div'); d.innerHTML = x ? x.corps : ''; return d; };
+  var tous = function (racine, sel) { return Array.prototype.slice.call(racine.querySelectorAll(sel)); };
+  var liste = function (textes, cocher) { return textes.length ? '<ul' + (cocher ? ' class="cocher-texte"' : '') + '>' + textes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; };
+  var sortie = [], ajouter = function (titre, corps) { if (corps) { sortie.push({ titre: titre, corps: corps }); } };
+  if (doc === 'bilan') {
+    ajouter('Où en est ma candidature', boite('Synthèse').innerHTML);
+    var reco = boite('Recommandations'), aFaire = [];
+    tous(reco, 'h3').forEach(function (h) { if (/critique|haute/.test(h.textContent)) { aFaire = aFaire.concat(tous(h.nextElementSibling, 'li').map(function (li) { return li.innerHTML; })); } });
+    ajouter('Ce que je change avant d’envoyer', liste(aFaire, true));
+    var forts = [];
+    tous(boite('dimension'), '.lbl').forEach(function (l) { if (l.textContent === 'Points forts') { forts = forts.concat(tous(l.nextElementSibling, 'li').map(function (li) { return li.innerHTML; })); } });
+    ajouter('Ce qui est déjà réussi', liste(forts));
+  } else if (doc === 'point') {
+    ajouter('Ce qui ressort', tous(boite('ressort'), ':scope > p').map(function (p) { return p.outerHTML; }).join(''));
+    ajouter('Ce qui peut me freiner, et qui peut m’aider', tous(boite('freiner'), '.frein').map(function (f) {
+      var qui = tous(f, 'p').filter(function (p) { return p.textContent.indexOf('Qui peut vous aider') === 0; })[0];
+      return '<div class="frein">' + f.querySelector('h3').outerHTML + (qui && qui.nextElementSibling ? qui.nextElementSibling.outerHTML : '') + '</div>';
+    }).join(''));
+    var rdv = boite('rendez-vous');
+    ajouter('Mes questions pour le rendez-vous', tous(rdv, ':scope > p').map(function (p) { return p.outerHTML; }).join('') + liste(tous(rdv, 'li').map(function (li) { return li.innerHTML; }), true));
+  } else {
+    ajouter('Les questions à préparer', liste(tous(boite('entretien'), 'li').map(function (li) {
+      var ligne = li.querySelector('.ligne'), rep = li.innerHTML.split('<em>Ma réponse :</em>')[1] || '';
+      return li.querySelector('strong').outerHTML + '<br><em>Ma réponse :</em>' + (ligne ? ' <span class="ligne"></span>' : rep);
+    })));
+    ajouter('À retenir pour mon prochain CV', liste(tous(boite('retenir'), 'li').map(function (li) { return li.innerHTML; }), true));
+  }
+  return sortie;
+}
+function documentDe(id, p, f, c) {
+  var source = FEUILLES[id], a5 = f === 'A5';
+  var palette = c === 'parties' ? null : PALETTES_COULEURS_CV[c];
+  if (p === 'simple') {
+    var teinte = palette ? 'h1,h2,h3{color:#' + String(palette.primaire).replace('#', '') + ';border-color:#' + String(palette.primaire).replace('#', '') + '}' : '';
+    return source.replace('</style>', '@page{size:' + f + ';margin:' + (a5 ? 9 : 16) + 'mm}' + (a5 ? 'body{font-size:9pt}' : '') + teinte + '</style>');
+  }
+  var t = decouper(source);
+  var parties = p === 'essentiel' ? essentiel(id, t) : t.parties;
+  // La date et la phrase d'introduction restent en haut ; le numéro d'urgence, s'il y est, reste visible partout.
+  var corps = parties.map(function (x, i) {
+    var couleur = COULEURS[i % COULEURS.length];
+    return '<div class="' + couleur + '"><div class="bandeau ' + couleur + '"><span>' + x.titre + '</span></div>' + x.corps + '</div>';
+  }).join('');
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Ma feuille</title><style>' + PE_CSS + CSS_FEUILLES + (a5 ? PE_CSS_A5 + '.grand{font-size:12pt}' : '') + peCssCouleur(palette) + '</style></head><body>' +
+    '<div class="' + (p === 'grand' ? 'grand' : '') + '"><div class="tete"><h1>' + t.titre + '</h1></div>' + t.note + corps + '<p class="pied">' + t.pied + '</p></div></body></html>';
+}
+var SECOURS = { parties: 'Une couleur par partie', bleu: '', vert: '', noir: '', gris: '', turquoise: '', bleuMarine: '' };
+document.getElementById('choixC').innerHTML = Object.keys(SECOURS).map(function (id) {
+  var pal = PALETTES_COULEURS_CV[id], nom = pal ? _peNomPalette(id) : SECOURS[id];
+  return '<button type="button" class="pastille' + (pal ? '' : ' parties') + '" data-c="' + id + '" title="' + nom + '" aria-label="' + nom + '"' + (pal ? ' style="background:#' + String(pal.primaire).replace('#', '') + '"' : '') + '></button>';
+}).join('');
+var apercu = document.getElementById('apercu');
+function dessiner() {
+  document.getElementById('onglets').innerHTML = DOCS.map(function (d) { return '<button type="button" class="bouton" data-doc="' + d.id + '" aria-pressed="' + (d.id === choix.doc) + '">' + d.nom + '</button>'; }).join('');
+  document.getElementById('ou').textContent = DOCS.filter(function (d) { return d.id === choix.doc; })[0].ou;
+  document.getElementById('choixP').innerHTML = LISTES[choix.doc].map(function (p) { return '<button type="button" class="mc" data-p="' + p.id + '" aria-pressed="' + (p.id === choix.p) + '">' + _peMiniature(p.mini) + '<b>' + p.nom + '</b><span>' + (p.id === 'essentiel' ? IDEES[choix.doc] : p.idee) + '</span></button>'; }).join('');
+  [['data-format', choix.f], ['data-c', choix.c]].forEach(function (x) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + x[0] + ']'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(x[0]) === x[1]); });
+  });
+  document.getElementById('legende').textContent = choix.c !== 'parties' ? _peNomPalette(choix.c) : (choix.p === 'simple' ? 'Noir sur blanc' : SECOURS.parties);
+  var complet = !!(choix.p && choix.f);
+  document.getElementById('bImprimer').disabled = !complet;
+  if (!complet) { apercu.innerHTML = '<p>Choisissez une présentation et un papier : votre feuille apparaîtra ici.</p>'; return; }
+  var large = choix.f === 'A5' ? 559 : 794, marge = choix.f === 'A5' ? 34 : (choix.p === 'simple' ? 60 : 49);
+  apercu.innerHTML = '<div id="porte"><iframe title="Aperçu"></iframe></div>';
+  var cadre = apercu.querySelector('iframe'), porte = document.getElementById('porte');
+  cadre.onload = function () {
+    var haut = cadre.contentDocument.body.scrollHeight + 16, k = Math.min(1, (apercu.clientWidth - 28) / large);
+    cadre.style.height = haut + 'px'; cadre.style.transform = 'scale(' + k + ')';
+    porte.style.width = (large * k) + 'px'; porte.style.height = Math.min(haut * k, 620) + 'px'; porte.style.overflowX = 'hidden';
+  };
+  cadre.style.width = large + 'px';
+  cadre.srcdoc = documentDe(choix.doc, choix.p, choix.f, choix.c).replace('</style>', '@media screen{html{background:#fff}body{margin:0;padding:' + marge + 'px}}</style>');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) { return; }
+  if (b.hasAttribute('data-doc')) { choix = { doc: b.getAttribute('data-doc'), p: '', f: '', c: 'parties' }; }
+  else if (b.hasAttribute('data-p')) { choix.p = b.getAttribute('data-p'); }
+  else if (b.hasAttribute('data-format')) { choix.f = b.getAttribute('data-format'); }
+  else if (b.hasAttribute('data-c')) { choix.c = b.getAttribute('data-c'); }
+  else { return; }
+  dessiner();
+});
+window.addEventListener('resize', dessiner);
+dessiner();
+</script>
+</body>
+</html>

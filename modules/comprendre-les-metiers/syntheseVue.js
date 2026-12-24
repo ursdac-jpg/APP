@@ -400,8 +400,8 @@ function _synBlocGarder(etat) {
         '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="synGarder"><i class="bi bi-x-circle" aria-hidden="true"></i> Ne plus garder ma synthèse</button></div>'
       : '<div><button type="button" class="btn btn-primary" style="min-height:46px" data-cml="synGarder"><i class="bi bi-save" aria-hidden="true"></i> Garder ma synthèse</button></div>') +
     (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('disquette') : '') +
-    (typeof synBoutonImprimer === 'function' ? '<p class="mt-3 mb-1">Ou sur papier : une feuille plus complète que cette page, à relire avec un conseiller.</p><div>' + synBoutonImprimer() + '</div>' : '') +
-    '</div>';
+    (typeof synHtmlMiseEnPage === 'function' ? '<p class="mt-3 mb-1">Ou sur papier : une feuille plus complète que cette page, à relire avec un conseiller.</p>' : '') +
+    '</div>' + (typeof synHtmlMiseEnPage === 'function' ? synHtmlMiseEnPage() : '');
 }
 
 // Nombre de passages dont la personne a un résultat (le passage 1 compte quand un métier y est retenu).

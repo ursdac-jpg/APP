@@ -1,5 +1,7 @@
 # À garder pour le prochain chantier (liste de Denis du 2026-09-30, à ne pas oublier)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Décision de Denis (2026-09-30) : tout ce qui n'est pas fait ou ne sera pas fait la nuit du 2026-09-30 au 2026-10-01 **se garde et se traite bientôt, dans le prochain chantier**. Cette liste est la mémoire de ces points : elle ne doit jamais être supprimée ni vidée sans que Denis le dise. Quand un point est traité, le cocher ici avec la date et le commit, sans l'effacer.
 
 Liés : `docs/PLAN_MODE_NUIT_2026-09-30.md` (ce qui est fait la nuit), `docs/TACHES_RESTANTES_2026-09-30_NUIT.md`, `docs/PASSATION_2026-09-30_FIN_DE_JOURNEE.md`, `docs/ETAT_DES_CHANTIERS.md` (partie 0).

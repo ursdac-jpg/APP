@@ -319,19 +319,6 @@ var COMPOSEUR_THEMES_DISPONIBLES = {
   projetxxl: COMPOSEUR_THEME_PROJETXXL
 };
 
-// TACHE (retour utilisateur : "je veux intégrer les palettes de
-// couleurs... dans ce modèle") : réutilise PALETTES_COULEURS_CV_BASE
-// (coloriationDocxNatifCV.js, déjà utilisée par les 16 modèles
-// classiques) -- jamais une nouvelle palette inventée pour le Composeur.
-// Une couleur personnalise uniquement l'accent principal (couleurs.
-// primaire) d'un thème déjà choisi : elle ne change jamais son identité
-// structurelle (styleTitres, icônes, bordures) -- seul le Theme Engine
-// décide de la forme, la couleur reste une simple teinte par-dessus,
-// cohérent avec le test d'architecture posé à la conception (§0).
-function composeurCouleursDisponibles() {
-  return (typeof PALETTES_COULEURS_CV_BASE !== 'undefined') ? PALETTES_COULEURS_CV_BASE : {};
-}
-
 // TACHE (retour utilisateur : "je n'ai pas les nuances que j'ai dans les
 // autres modèles, je veux 6 couleurs et 10 nuances par couleur, uniformisé
 // pour tous les modèles") : PALETTES_COULEURS_CV (coloriationDocxNatifCV.js)

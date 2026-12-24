@@ -52,11 +52,6 @@ function cmaConditionsDemandees(fiche, conditionsChoisies) {
   var ids = CONDITIONS_ROME.parCode[fiche.rome] || [];
   return conditionsChoisies.filter(function (id) { return ids.indexOf(id) !== -1; }).map(_cmaLibelleCondition);
 }
-// Effet des conditions sur le pourcentage d'un métier : la fonction partagée avec « Chercher un métier » (pmcEffetConditions), jamais un second calcul.
-function cmaEffetConditions(fiche, choix) {
-  var ids = (typeof CONDITIONS_ROME !== 'undefined' && fiche && fiche.rome && CONDITIONS_ROME.parCode[fiche.rome]) || [];
-  return pmcEffetConditions(ids, choix.faciles || [], choix.conditions || []);
-}
 
 function _cmaChoixPourMoteur(etat) {
   return { actions: etat.choix.actions, activites: etat.choix.activites, environnement: etat.choix.environnement };
@@ -460,6 +455,6 @@ function cmvCorpsPresentationActions() {
     _introBlocSection('&#9878;&#65039; Facile ou difficile pour vous',
       '<p class="mb-0">À la dernière page, vous marquez les conditions de travail qui seraient faciles ou difficiles pour vous (nuit, week-end, charges, déplacements…). Cela ne retire aucun métier : vous pouvez, si vous le souhaitez, masquer ceux qui peuvent demander ce qui est difficile pour vous.</p>') +
     _introBlocSection('&#128202; Ce que vous obtenez',
-      '<p class="mb-0">Une liste de métiers, avec un pourcentage qui dit à quel point chacun retrouve vos choix. Sur la fiche d’un métier, vous voyez lesquels de vos choix il retrouve. Vous pouvez modifier vos choix à tout moment et voir la liste changer. Vos choix restent tant que vous êtes dans l’application, et vous pouvez les garder dans la disquette.</p>') +
+      '<p class="mb-0">Une liste de métiers, avec un pourcentage qui dit à quel point chacun retrouve vos choix. À pourcentage égal, les métiers où l’on recrute souvent sont montrés en premier. Sur la fiche d’un métier, vous voyez lesquels de vos choix il retrouve. Vous pouvez modifier vos choix à tout moment et voir la liste changer. Vos choix restent tant que vous êtes dans l’application, et vous pouvez les garder dans la disquette.</p>') +
     _introBlocEncart('&#8505;&#65039;', 'Un pourcentage élevé n’est pas une note sur vous : il dit seulement combien de vos choix le métier retrouve.');
 }

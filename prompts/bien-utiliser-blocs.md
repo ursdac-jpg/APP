@@ -47,7 +47,7 @@ Avant de répondre, pose-moi trois questions au maximum, seulement si une inform
 <!-- Phrase finale, toujours ajoutée. -->
 
 ## socle-final
-Écris en français impeccable et donne toute ta réponse en un seul message.
+Écris en français impeccable et donne toute ta réponse en un seul message. Quand tu t’adresses à moi, dis « vous ». Ne suppose rien sur moi ni sur mes proches : ni envie, ni projet, ni détail que je n’ai pas écrit. Commence directement par ta réponse, sans titre.
 
 <!-- Chemin « Écrire ma propre demande » : une phrase par champ. Les repères {{but}}, {{situation}}, {{texte}}, {{exemple}}, {{precision}} sont remplacés par ce que la personne écrit : ne les supprimez pas, une seule fois chacun dans son bloc. -->
 

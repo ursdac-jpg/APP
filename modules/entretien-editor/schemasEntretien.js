@@ -164,48 +164,9 @@ function seBrancher(dossierSource) {
   if (!seRedimension) { seRedimension = true; window.addEventListener('resize', seRelier); }
 }
 
-// Le document à imprimer (PDF) : les trois vues mises à plat, sur fond blanc.
-function seHtmlImpression(dossierSource) {
-  var d = normaliserDonneesEntretien(dossierSource);
-  var idees = seIdees(d.presentation);
-  var sousTitre = [d.metierVise, d.entreprise].filter(Boolean).map(seEchapper).join(' · ');
-  var nom = seEchapper(seNom(d));
-  var questions = d.questionsAnticipees || [];
-  var css = '@page{size:A4;margin:14mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-    'html,body{margin:0;padding:0;background:#fff;color:#0b1a33;font:12.5pt/1.4 "Segoe UI",Arial,sans-serif}' +
-    'header{border-bottom:4px solid #1f5fbf;padding-bottom:6px;margin-bottom:14px}header b{font-size:21pt;display:block}' +
-    'h2{font-size:12pt;text-transform:uppercase;letter-spacing:.08em;color:#1f5fbf;margin:16px 0 9px}' +
-    'ol{list-style:none;margin:0;padding:0}' +
-    '.pas li{display:flex;gap:11px;align-items:center;break-inside:avoid;margin-bottom:7px}' +
-    '.rond{flex:0 0 30px;height:30px;border-radius:50%;background:#1f5fbf;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}' +
-    '.pas small{display:block;color:#4a5b6e;text-transform:uppercase;font-size:8.5pt;letter-spacing:.06em}' +
-    '.jour{display:grid;grid-template-columns:1fr 1fr;gap:9px}.jour li{border:1.5px solid #cfd6e0;border-top:4px solid #6a4a9c;border-radius:9px;padding:7px 10px;break-inside:avoid}' +
-    '.jour b{display:block}.jour em{display:block;font-style:normal;background:#eef2fd;border-radius:7px;padding:3px 8px;margin-top:5px}' +
-    '.questions{break-before:page}.carte{border:1.5px solid #cfd6e0;border-left:5px solid #2e7d4f;border-radius:9px;padding:8px 12px;margin-bottom:9px;break-inside:avoid}' +
-    '.carte b{display:block}.pistes span{display:inline-block;border:1.5px solid #2e7d4f;border-radius:12px;padding:1px 10px;margin:5px 6px 0 0}.carte p{margin:5px 0 0;color:#4a5b6e}';
-  var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mon entretien</title><style>' + css + '</style></head><body>' +
-    '<header><b>Mon entretien</b>' + sousTitre + '</header>';
-  if (seTempsPossible(idees)) {
-    html += '<h2>Me présenter</h2><ol class="pas">' + idees.map(function (idee, k) {
-      return '<li><span class="rond">' + (k + 1) + '</span><span>' + (idees.length === 5 ? '<small>' + SE_ROLES[k] + '</small>' : '') + seEchapper(idee) + '</span></li>';
-    }).join('') + '</ol>';
-  }
-  html += '<h2>Le jour J</h2><ol class="jour">' + SE_JOUR.map(function (j) {
-    return '<li><b><span aria-hidden="true">' + j[0] + '</span> ' + j[1] + '</b>' + j[2] + (j[3] ? '<em>' + j[3].replace('{nom}', function () { return nom; }) + '</em>' : '') + '</li>';
-  }).join('') + '</ol>';
-  if (questions.length) {
-    html += '<div class="questions"><h2>Leurs questions et mes repères</h2>' + questions.map(function (q, k) {
-      var pistes = (q.pistes || []).filter(Boolean);
-      return '<div class="carte"><b>' + (k + 1) + '. ' + seEchapper(q.question) + '</b>' +
-        (pistes.length ? '<div class="pistes">' + pistes.map(function (p) { return '<span>' + seEchapper(p) + '</span>'; }).join('') + '</div>' : '') +
-        (q.amorce ? '<p>Pour commencer : « ' + seEchapper(q.amorce) + ' »</p>' : '') + '</div>';
-    }).join('') + '</div>';
-  }
-  return html + '</body></html>';
-}
-
 // Export CommonJS protégé (tests/schemasEntretien.test.js), sans effet dans le navigateur.
 if (typeof module !== 'undefined') {
   var normaliserDonneesEntretien = require('./normaliserDonneesEntretien.js').normaliserDonneesEntretien;
-  module.exports = { seIdees: seIdees, seVues: seVues, seHtmlQuestion: seHtmlQuestion, seHtmlTemps: seHtmlTemps, seHtmlJour: seHtmlJour, seHtmlBloc: seHtmlBloc, seHtmlImpression: seHtmlImpression };
+  module.exports = { seIdees: seIdees, seVues: seVues, seHtmlQuestion: seHtmlQuestion, seHtmlTemps: seHtmlTemps, seHtmlJour: seHtmlJour, seHtmlBloc: seHtmlBloc,
+    seEchapper: seEchapper, seNom: seNom, SE_JOUR: SE_JOUR };
 }

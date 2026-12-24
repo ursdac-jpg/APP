@@ -866,13 +866,13 @@ function _atsRendreEmporter() {
     '<div class="d-flex gap-2 flex-wrap">' +
     '<button type="button" class="btn btn-primary btn-sm" id="btnAtsCopierFiche">&#128203; Copier ma fiche</button>' +
     '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsEnregistrerFiche">&#128190; Enregistrer en fichier</button>' +
-    '<button type="button" class="btn btn-outline-secondary btn-sm" id="btnAtsImprimerFiche">&#128424;&#65039; Imprimer</button>' +
     '</div>' +
     // Retour Denis 2026-09-30 (C12) : « Fiche copiee » ne disait ni ou, ni comment la retrouver.
-    '<p id="atsFicheMessage" style="color:var(--text-muted);font-size:.85rem;margin-top:.4rem;">« Copier ma fiche » place le texte dans votre presse-papiers : rien n’est enregistré dans l’application. Collez-le ensuite (Ctrl+V) dans un mail ou un document pour le garder. « Enregistrer en fichier » crée un fichier texte dans le dossier Téléchargements de votre ordinateur. « Imprimer » en fait une copie papier ou un fichier PDF.</p>' +
+    '<p id="atsFicheMessage" style="color:var(--text-muted);font-size:.85rem;margin-top:.4rem;">« Copier ma fiche » place le texte dans votre presse-papiers : rien n’est enregistré dans l’application. Collez-le ensuite (Ctrl+V) dans un mail ou un document pour le garder. « Enregistrer en fichier » crée un fichier texte dans le dossier Téléchargements de votre ordinateur. Pour une copie papier ou un fichier PDF, utilisez « La mise en page », plus bas.</p>' +
     '</div>' +
 
     _atsBlocQuestionsConseiller(r) +
+    (typeof pfHtmlBloc === 'function' ? pfHtmlBloc(_atsConfigMiseEnPage(), 'cv-section') : '') +
     htmlRappelSauvegarde() +   // brique commune (consigne 49)
 
     '<div class="cv-section">' +
@@ -929,20 +929,22 @@ function _atsBlocQuestionsConseiller(r) {
   return '<div class="cv-section">' +
     '<p class="mb-1"><strong>&#128172; Ce dont j’aimerais parler avec la personne qui m’accompagne</strong></p>' +
     '<ul style="padding-left:1.2rem;">' + qs.map(function (q) { return '<li>' + echapperAttribut(q) + '</li>'; }).join('') + '</ul>' +
-    '<p style="color:var(--text-muted);font-size:.85rem;margin-bottom:0;">Ces sujets se copient avec la fiche.</p>' +
+    '<p style="color:var(--text-muted);font-size:.85rem;margin-bottom:0;">Ces sujets se copient et s’impriment avec la fiche.</p>' +
     '</div>';
 }
 
 function _atsBrancherEmporter() {
   Array.prototype.forEach.call(document.querySelectorAll('[data-ats-fiche-mot]'), function (cb) {
-    cb.addEventListener('change', function () { _atsEtat.fiche[cb.getAttribute('data-ats-fiche-mot')] = cb.checked; });
+    cb.addEventListener('change', function () {
+      _atsEtat.fiche[cb.getAttribute('data-ats-fiche-mot')] = cb.checked;
+      if (typeof peRafraichir === 'function' && typeof pfConfig === 'function') { peRafraichir(_atsConfigMiseEnPage()); }   // l'aperçu suit les mots cochés
+    });
   });
+  if (typeof pfConfig === 'function') { peBrancher(_atsConfigMiseEnPage()); }
   var cop = document.getElementById('btnAtsCopierFiche');
   if (cop) { cop.addEventListener('click', _atsCopierFiche); }
   var enr = document.getElementById('btnAtsEnregistrerFiche');
   if (enr) { enr.addEventListener('click', _atsEnregistrerFiche); }
-  var imp = document.getElementById('btnAtsImprimerFiche');
-  if (imp) { imp.addEventListener('click', _atsImprimerFiche); }
   var ed = document.getElementById('btnAtsEditeurCV');
   // TACHE (retour Denis 2026-09-27, P1) : l'ancienne fenetre "Atelier CV"
   // (ouvrirAtelierCV/htmlAtelierCV) gardait son propre choix Word/PDF perime
@@ -996,7 +998,7 @@ function _atsMessageFiche(html, ok) {
 
 function _atsCopierFiche() {
   var texte = _atsFicheTexte();
-  var pasCopie = '&#9888;&#65039; La copie n’a pas pu se faire automatiquement. Utilisez « Imprimer » pour garder une copie de votre fiche.';
+  var pasCopie = '&#9888;&#65039; La copie n’a pas pu se faire automatiquement. Utilisez « La mise en page », plus bas, pour garder une copie de votre fiche.';
   if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(texte).then(function () {
       if (typeof afficherToast === 'function') { afficherToast('Fiche copiée dans le presse-papiers.'); }
@@ -1023,30 +1025,32 @@ function _atsEnregistrerFiche() {
   }
 }
 
-// Impression de la fiche seule (retour Denis 2026-09-30, C13 : window.print() sur la page de l'application donnait des pages blanches).
-// La fiche est ecrite dans un cadre invisible, puis imprimee : elle peut aussi etre enregistree en PDF depuis la fenetre d'impression.
-function _atsImprimerFiche() {
-  var lignes = _atsFicheTexte().split('\n');
-  var corps = lignes.map(function (l, i) {
-    if (!l) { return '<div style="height:.6rem"></div>'; }
-    if (i === 0) { return '<h1 style="font-size:1.4rem;margin:0 0 .6rem;">' + echapperAttribut(l) + '</h1>'; }
-    return '<p style="margin:.15rem 0;">' + echapperAttribut(l) + '</p>';
-  }).join('');
-  var ancien = document.getElementById('atsCadreImpression');
-  if (ancien) { ancien.remove(); }
-  var cadre = document.createElement('iframe');
-  cadre.id = 'atsCadreImpression';
-  cadre.setAttribute('aria-hidden', 'true');
-  cadre.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-  document.body.appendChild(cadre);
-  var doc = cadre.contentWindow.document;
-  doc.open();
-  doc.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Aide-mémoire : les mots de mon CV</title>' +
-    '<style>body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:12pt;color:#111;margin:2cm;line-height:1.45}</style></head><body>' + corps + '</body></html>');
-  doc.close();
-  setTimeout(function () {
-    try { cadre.contentWindow.focus(); cadre.contentWindow.print(); } catch (e) { _atsMessageFiche('&#9888;&#65039; L’impression n’a pas pu s’ouvrir. Copiez la fiche, puis collez-la dans un document.', false); }
-  }, 150);
+// La feuille à imprimer : les mêmes parties que la fiche copiée, mises en page au choix (consigne 1054, presentationsFeuilles.js).
+// Elle est écrite dans un document à part (retour Denis 2026-09-30, C13 : imprimer la page de l'application donnait des pages blanches).
+function _atsHtmlFeuille() {
+  var r = _atsEtat.resultat || {}, e = echapperAttribut, parties = [];
+  var choisis = Object.keys(_atsEtat.fiche).filter(function (k) { return _atsEtat.fiche[k]; });
+  if (choisis.length) {
+    parties.push({ titre: 'Mots à reprendre dans mon CV', corps: '<ul class="cocher-texte">' + choisis.map(function (m) { return '<li>☐ ' + e(m) + '</li>'; }).join('') + '</ul>' });
+  }
+  if (Array.isArray(r.changementsPrioritaires) && r.changementsPrioritaires.length) {
+    parties.push({ titre: 'Changements précis', corps: r.changementsPrioritaires.map(function (c) {
+      var exp = c.experienceConcernee || '', condition = String(c.condition || '').trim();
+      var avant = c.phraseCV ? 'Au lieu de « ' + e(c.phraseCV) + ' »' + (exp ? ' (' + e(exp) + ')' : '') : (exp ? 'Pour mon expérience « ' + e(exp) + ' »' : '');
+      if (condition) { condition = condition.charAt(0).toUpperCase() + condition.slice(1) + (/[.!?…]$/.test(condition) ? '' : '.'); }
+      return '<div class="avant">' + (avant ? '<p>' + avant + '</p>' : '') + '<p class="apres">J’écris « <b>' + e(c.motReference) + '</b> »</p>' + (condition ? '<p class="src">' + e(condition) + '</p>' : '') + '</div>';
+    }).join('') });
+  }
+  var qs = _atsQuestionsConseiller(r);
+  if (qs.length) {
+    parties.push({ titre: 'Ce dont j’aimerais parler avec la personne qui m’accompagne', corps: '<ul>' + qs.map(function (q) { return '<li>' + e(q) + '</li>'; }).join('') + '</ul>' });
+  }
+  return pfFeuille({ titre: 'Aide-mémoire : les mots de mon CV', debut: parties.length ? '' : '<p>Cochez les mots que vous voulez retenir : ils apparaîtront ici.</p>',
+    parties: parties, pied: 'Il n’est pas nécessaire de tous les utiliser.' });
+}
+
+function _atsConfigMiseEnPage() {
+  return pfConfig({ cle: 'miseEnPageMots', depot: function () { return _atsEtat; }, source: _atsHtmlFeuille, fichier: 'aide-memoire-mots-du-cv', styles: PF_CSS_AIDE });
 }
 
 // ============================================================

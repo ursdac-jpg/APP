@@ -300,19 +300,20 @@ function _mplHtmlPlan() {
         : 'Dans « Explorer les métiers », à l’étape « Ma synthèse », vous pouvez joindre ce plan : il figurera sur la feuille imprimée. Il n’est jamais envoyé à l’assistant. C’est votre choix, jamais une obligation.') + '</span></div></div>';
   }
   h += (typeof htmlRappelSauvegarde === 'function' ? htmlRappelSauvegarde() : '') +
-    '<div class="cqcpm-actions"><button type="button" class="btn btn-outline-primary" data-mpl-act="imprimer"><i class="bi bi-printer" aria-hidden="true"></i> Imprimer ou enregistrer en PDF</button>' +
-    '<button type="button" class="btn btn-outline-secondary" data-mpl-act="refaire">Le refaire</button>' +
+    pfHtmlBloc(mplConfigMiseEnPage(), 'cqcpm-bloc') +
+    '<div class="cqcpm-actions"><button type="button" class="btn btn-outline-secondary" data-mpl-act="refaire">Le refaire</button>' +
     '<button type="button" class="btn btn-outline-secondary" data-mpl-act="effacer"><i class="bi bi-trash" aria-hidden="true"></i> Effacer ce plan</button></div>' +
     _mplAide('bi-floppy', 'Ce plan part avec votre sauvegarde personnelle (la disquette), avec ce que vous avez coché. Il n’est jamais enregistré ailleurs. « Imprimer ou enregistrer en PDF » ouvre la fenêtre d’impression de votre appareil.');
   return h;
 }
 
-function mplImprimer() {
-  var html = mplHtmlDocument(mplEtat(), typeof SYN_CSS_FEUILLE === 'string' ? SYN_CSS_FEUILLE : '');
-  if (!html) { if (typeof afficherToast === 'function') { afficherToast('Rien à imprimer pour l’instant : vous n’avez pas de plan.', 5000); } return; }
-  if (typeof ucpmImprimerDocument !== 'function') { if (typeof afficherToast === 'function') { afficherToast('L’impression n’est pas disponible pour le moment.', 5000); } return; }
-  ucpmImprimerDocument('mon-plan', html);
-  if (typeof trackEvenement === 'function') { trackEvenement('mon_plan_imprime'); }
+// « La mise en page » : présentation, papier et couleur au choix (consigne 1052, presentationsFeuilles.js).
+function mplConfigMiseEnPage() {
+  return pfConfig({
+    cle: 'miseEnPage', depot: mplEtat, fichier: 'mon-plan',
+    source: function () { return mplHtmlDocument(mplEtat(), typeof SYN_CSS_FEUILLE === 'string' ? SYN_CSS_FEUILLE : ''); },
+    apres: function () { if (typeof trackEvenement === 'function') { trackEvenement('mon_plan_imprime'); } }
+  });
 }
 function _mplConfirmerEffacer() {
   var faire = function () { mplEffacerPlan(mplEtat()); _mplUi.vue = 'preparer'; mplRendre(); };
@@ -333,7 +334,6 @@ function _mplClic(ev) {
   if (act === 'retour') { mplRetourBarre(); return; }
   if (act === 'aller') { if (typeof naviguerVers === 'function') { naviguerVers(v); } return; }
   if (act === 'refaire') { mplAllerVue('preparer'); return; }
-  if (act === 'imprimer') { mplImprimer(); return; }
   if (act === 'effacer') { _mplConfirmerEffacer(); return; }
 }
 function _mplChange(ev) {
@@ -399,5 +399,6 @@ function mplRendre() {
   if (ui.vue === 'assistant') { ucpmPassageCabler(etat, MPL_PASSAGE, _mplConfigPassage(etat)); }
   var racine = document.getElementById('mplRacine');
   if (racine) { racine.addEventListener('click', _mplClic); racine.addEventListener('change', _mplChange); racine.addEventListener('input', _mplSaisie); racine.addEventListener('keydown', _mplTouche); }
+  if (ui.vue === 'plan') { peBrancher(mplConfigMiseEnPage()); }
   if (typeof trackEvenement === 'function') { trackEvenement('mon_plan_vue', { vue: ui.vue }); }
 }

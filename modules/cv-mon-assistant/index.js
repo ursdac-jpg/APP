@@ -900,7 +900,6 @@ function cmaBrancherPageLettre() {
 function cmaLettreRecue() { return !!(typeof dossier !== 'undefined' && dossier && dossier._cmaLettreRecue && typeof lettreDejaImportee === 'function' && lettreDejaImportee('lettre')); }
 
 /* ---------- « Vos informations » (filet de secours, bouton « Corriger à la main ») : barre du bas ---------- */
-function cmaBarreEtapesInfos() { return ''; }
 // Sans aucune modification de la personne, rien n'est à vérifier : « Revenir aux modèles de CV » est toujours possible (consigne 653). Une fois quelque chose modifié,
 // le bouton devient « Valider mes corrections » et reste bloqué tant que les informations ne sont pas valables.
 function _cmaEmpreinteDossier() {

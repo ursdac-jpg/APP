@@ -43,7 +43,7 @@ test('titres : reconnus sans accent, sans espace ni ponctuation ; un titre incon
   assert.strictEqual(L.csaTypeTitre('CE QUE JE SAIS FAIRE').rub, 'aclasser');
   assert.strictEqual(L.csaTypeTitre('Camille RIVIÈRE'), null);
   assert.strictEqual(L.csaTypeTitre('- Formation de deux nouvelles collègues'), null);
-  assert.strictEqual(L.csaTypeTitre('06 12 34 56 78'), null);
+  assert.strictEqual(L.csaTypeTitre('06.12.34.56.78'), null);
 });
 
 test('CV rangé (A) : chaque bloc est classé tout seul, par titre ou par contenu', () => {
@@ -64,7 +64,7 @@ test('CV en désordre (B) : ce qui est sûr est classé, le reste est « à clas
 test('fiches de A : identité, titre, accroche, expériences et formations lues', () => {
   const F = L.csaConstruireFiches(L.csaDecouper(CV_A));
   assert.deepStrictEqual({ nom: F.identite.nom, prenom: F.identite.prenom, tel: F.identite.telephone, mail: F.identite.email, cp: F.identite.codePostal, ville: F.identite.ville, adr: F.identite.adresse },
-    { nom: 'RIVIÈRE', prenom: 'Camille', tel: '06 12 34 56 78', mail: 'camille.riviere@email.fr', cp: '24100', ville: 'Bergerac', adr: '12 rue des Tilleuls' });
+    { nom: 'RIVIÈRE', prenom: 'Camille', tel: '06.12.34.56.78', mail: 'camille.riviere@email.fr', cp: '24100', ville: 'Bergerac', adr: '12 rue des Tilleuls' });
   assert.strictEqual(F.titre, 'Chargée de clientèle');
   assert.ok(F.accroche.indexOf('Conseillère clientèle expérimentée') === 0);
   assert.strictEqual(F.identite.permis, 'Permis B, véhicule personnel');
@@ -128,7 +128,7 @@ test('rien ne se perd : toutes les lignes utiles du CV A se retrouvent dans les 
 test('décisions pour la fiche du CV : au format de fusionnerDonnees, dates et permis écrits comme l\'import', () => {
   const D = L.csaVersDecisions(L.csaConstruireFiches(L.csaDecouper(CV_A)));
   assert.strictEqual(D.identite.champsAAppliquer.nom, 'RIVIÈRE');
-  assert.strictEqual(D.identite.champsAAppliquer.telephone, '06 12 34 56 78');
+  assert.strictEqual(D.identite.champsAAppliquer.telephone, '06.12.34.56.78');
   assert.deepStrictEqual(D.presentation.champsAAppliquer.titre, 'Chargée de clientèle');
   const e0 = D.experiences.elementsAAjouter[0];
   assert.deepStrictEqual({ d: e0.dateDebut, f: e0.dateFin, s: e0.stage, n: e0.missions.length }, { d: '2019-03', f: '2024-06', s: null, n: 4 });
@@ -287,4 +287,13 @@ test('csaIntitulesDOrigine : seuls les titres du CV d’origine différents de l
   assert.deepStrictEqual(r, { 'Compétences comportementales': 'Savoir-être', 'Formations': 'Mon parcours scolaire', 'Informations complémentaires': 'Qui je suis' });
   assert.deepStrictEqual(L.csaIntitulesDOrigine({ autres: 'x'.repeat(41) }, defauts), {});
   assert.deepStrictEqual(L.csaIntitulesDOrigine({}, defauts), {});
+});
+
+// Les titres précédés de « Mes » ou « Mon », comme en écrivent certains modèles de l'application (24/12/2026).
+test('titres : « Mes compétences » et « Mon parcours professionnel » sont reconnus', () => {
+  const { csaTypeTitre } = require('../modules/cv-sans-assistant/logique.js');
+  assert.deepEqual(csaTypeTitre('MES COMPÉTENCES'), { rub: 'competences' });
+  assert.deepEqual(csaTypeTitre('MON PARCOURS PROFESSIONNEL'), { rub: 'experience' });
+  assert.deepEqual(csaTypeTitre('Compétences en action'), { rub: 'competences' });
+  assert.deepEqual(csaTypeTitre('MES PETITS SECRETS'), { rub: 'aclasser' });
 });

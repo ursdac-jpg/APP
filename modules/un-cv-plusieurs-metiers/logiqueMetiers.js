@@ -174,7 +174,12 @@ function ucpmNomMetier(entree, sexe) {
   // les mots communs de la fin (au moins un) : « d'entretien » ; sinon on réunit les deux formes en entier
   var queue = c ? ' ' + mm.slice(mm.length - c).join(' ') : '';
   var teteM = mm.slice(0, mm.length - c).join(' '), teteF = ff.slice(0, ff.length - c).join(' ');
-  if (!c) { return m + ' / ' + f; }
+  if (!c) {
+    // Mots communs du début : « Secrétaire médical / médicale », sans répéter « Secrétaire ».
+    var d = 0;
+    while (d < mm.length - 1 && d < ff.length - 1 && mm[d] === ff[d]) { d++; }
+    return m + ' / ' + ff.slice(d).join(' ');
+  }
   return teteM + ' / ' + teteF + queue;
 }
 

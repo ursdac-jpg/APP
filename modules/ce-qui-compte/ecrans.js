@@ -231,24 +231,24 @@ function cqcpmHtmlResultat(carte) {
     (gardee
       ? '<button type="button" class="btn btn-outline-secondary" data-cqcpm-act="ne-plus-garder"><i class="bi bi-x-circle" aria-hidden="true"></i> Ne plus garder ce résultat</button>'
       : '<button type="button" class="btn btn-primary"' + (r.vide ? ' disabled' : '') + ' data-cqcpm-act="garder"><i class="bi bi-floppy" aria-hidden="true"></i> Garder mon résultat</button>') +
-    '<button type="button" class="btn btn-outline-primary" data-cqcpm-act="imprimer"' + (r.vide ? ' disabled' : '') + '><i class="bi bi-printer" aria-hidden="true"></i> Imprimer ou enregistrer en PDF</button>' +
     '<button type="button" class="btn btn-outline-secondary" data-cqcpm-act="modifier">Modifier mes réponses</button>' +
     '<button type="button" class="btn btn-outline-secondary" data-cqcpm-act="retour-espace"><i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à l’espace</button></div>' +
     (r.vide
       ? '<p class="cqcpm-note">Rien à garder pour l’instant : répondez à au moins une question.</p>'
-      : '<div class="cqcpm-aide"><i class="bi bi-info-circle" aria-hidden="true"></i><span>« Imprimer ou enregistrer en PDF » ouvre la fenêtre d’impression de votre appareil : choisissez votre imprimante, ou « Enregistrer en PDF ». Rien n’est envoyé ailleurs.</span></div>');
+      : '<div class="cqcpm-aide"><i class="bi bi-info-circle" aria-hidden="true"></i><span>« Imprimer ou enregistrer en PDF » ouvre la fenêtre d’impression de votre appareil : choisissez votre imprimante, ou « Enregistrer en PDF ». Rien n’est envoyé ailleurs.</span></div>' + pfHtmlBloc(cqcpmConfigMiseEnPage([carte.id]), 'cqcpm-bloc'));
   return h;
 }
 
 // ---------------------------------------------------------------- Actions
 
-// Imprimer ou enregistrer en PDF (demande 5 de la consigne 566) : le document est construit par document.js, l'impression est le composant commun.
-function cqcpmImprimer(ids) {
-  var html = cqcpmHtmlDocument(cqcpmEtat(), ids);
-  if (!html) { if (typeof afficherToast === 'function') { afficherToast('Rien à imprimer pour l’instant : répondez d’abord à une question.', 5000); } return; }
-  if (typeof ucpmImprimerDocument !== 'function') { if (typeof afficherToast === 'function') { afficherToast('L’impression n’est pas disponible pour le moment.', 5000); } return; }
-  ucpmImprimerDocument('ce-qui-compte-pour-moi', html);
-  if (typeof trackEvenement === 'function') { trackEvenement('ce_qui_compte_imprime', { nb: ids.length }); }
+// « La mise en page » (consignes 566 et 1052) : le document est construit par document.js, la présentation, le papier et la couleur
+// se choisissent dans le bloc commun (presentationsFeuilles.js). « ids » : la carte affichée, ou toutes les cartes gardées.
+function cqcpmConfigMiseEnPage(ids) {
+  return pfConfig({
+    cle: 'miseEnPageCartes', depot: cqcpmEtat, fichier: 'ce-qui-compte-pour-moi',
+    source: function () { return cqcpmHtmlDocument(cqcpmEtat(), ids); },
+    apres: function () { if (typeof trackEvenement === 'function') { trackEvenement('ce_qui_compte_imprime', { nb: ids.length }); } }
+  });
 }
 
 function _cqcpmCarteCourante() { return _cqcpmUi.carte ? cqcpmCarte(_cqcpmUi.carte) : null; }
@@ -293,7 +293,6 @@ function cqcpmClic(ev) {
   if (act === 'relire') { cqcpmAllerCarte(v, cqcpmCarte(v).ecrans.length + 1); return; }
   if (act === 'effacer') { cqcpmConfirmerEffacerCarte(v); return; }
   if (act === 'tout-effacer') { cqcpmConfirmerToutEffacer(); return; }
-  if (act === 'imprimer-tout') { cqcpmImprimer(cqcpmIdsADocumenter(etat)); return; }
   if (act === 'urgences') {
     if (typeof lexiqueOuvrirFiche === 'function') { lexiqueOuvrirFiche('urgence-numeros', null, CQCPM_NOM, CQCPM_ROUTE, function () { naviguerVers(CQCPM_ROUTE); }); }
     return;
@@ -303,7 +302,6 @@ function cqcpmClic(ev) {
   if (!carte) { return; }
 
   if (act === 'passer') { cqcpmContinuerBarre(); return; }   // « Je ne sais pas pour l'instant » : on continue sans rien écrire
-  if (act === 'imprimer') { cqcpmImprimer([carte.id]); return; }
   if (act === 'garder') { cqcpmGarder(etat, carte.id); if (typeof trackEvenement === 'function') { trackEvenement('ce_qui_compte_carte_gardee', { carte: carte.id }); } cqcpmRendre(); return; }
   if (act === 'ne-plus-garder') { cqcpmNePlusGarder(etat, carte.id); cqcpmRendre(); return; }
   if (act === 'modifier') { _cqcpmUi.ecran = 1; cqcpmRendre(); return; }

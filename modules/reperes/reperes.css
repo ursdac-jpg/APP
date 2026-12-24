@@ -79,23 +79,7 @@
   padding: 7px 10px;
 }
 .reperes-confirmation.is-visible { display: block; }
-.reperes-entete-ecran {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-/* Sur un ecran large, le bouton « + Garder une reflexion » (a droite de cette ligne) passait sous le bouton rond du Carnet (position:fixed, right:20px, jusqu'a 58px) : meme reserve de 90px
-   que la ligne de recherche (.reperes-recherche-ligne). Sur mobile les boutons flottants sont ailleurs (voir css/style.css) : rien a reserver. */
-@media (min-width: 769px) {
-  .reperes-entete-ecran { padding-right: 90px; }
-}
-.reperes-entete-ecran h1 {
-  flex: 1;
-  text-align: center;
-}
+/* En-tête : « Revoir la présentation », titre, puis boutons, comme dans tous les modules (.entete-actions, css/style.css). */
 /* TACHE (retour utilisateur, decision revenue le 2026-09-18) : ce bouton
    avait ete agrandi ("le bouton Garder une reflexion, tres important,
    il faut qu'il soit bien visible") au-dela du Bootstrap .btn-sm par
@@ -133,7 +117,7 @@
    "Mes rapports" sur sa propre ligne, le bandeau "Nouveau rapport" juste
    en dessous (jamais côte à côte, conflit visuel signalé par Denis), la
    phrase d'explication encore en dessous. */
-.reperes-entete-rapports { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin: 14px 0; }
+.reperes-entete-rapports { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin: 0 auto 18px; max-width: 52rem; text-align: center; }
 .reperes-bouton-rapports {
   background: var(--success-bg-subtle); color: var(--success-strong); border: 1px solid var(--success);
   border-radius: 999px; padding: 0.55rem 1.1rem; font-weight: 700; white-space: nowrap;
@@ -149,11 +133,10 @@
    que la colonne d'icones persistantes (Carnet/Journal, position:fixed,
    right:20px, jusqu'a 58px de large) ne recouvre la barre de recherche
    sur un ecran large. */
-.reperes-recherche-ligne { display: flex; justify-content: flex-end; margin-bottom: 10px; padding-right: 90px; }
+.reperes-recherche-ligne { display: flex; justify-content: center; margin: 0 0 10px; }
 /* Le texte d'aide « Rechercher dans mes Repères » (262 px avec l'icône) etait coupe dans un champ de 260 px, et de 253 px sur mobile : champ un peu plus large, jusqu'a la largeur de la ligne. */
-.reperes-recherche-ligne .reperes-rapports-recherche-champ { flex: 0 1 300px; }
+.reperes-recherche-ligne .reperes-rapports-recherche-champ { flex: 0 1 26rem; margin: 0; }
 @media (max-width: 768px) {
-  .reperes-recherche-ligne { padding-right: 0; }
   .reperes-recherche-ligne .reperes-rapports-recherche-champ { flex: 1 1 100%; }
 }
 
@@ -266,35 +249,37 @@
 /* ---- Étape 4 : consultation ---- */
 .reperes-filtre {
   display: flex;
-  background: var(--bg-subtle);
-  border-radius: 999px;
-  padding: 3px;
-  margin: 14px 0 18px;
-  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
 }
 .reperes-filtre button {
-  flex: 1;
-  background: none;
-  border: none;
-  padding: 12px 8px;
-  font-size: 1rem;
-  color: var(--text-muted);
-  border-radius: 999px;
-  cursor: pointer;
+  flex: 0 1 15rem;
   min-height: 48px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--text-strong);
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
 }
 .reperes-filtre button.is-active {
-  background: var(--bg-card);
-  color: var(--text-strong);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+  background: var(--accent-bg-subtle);
+  border-color: var(--accent);
+  font-weight: 700;
 }
 /* TACHE (retour utilisateur, 2026-08-26) : 1-2 lignes sous les onglets,
    pour que la personne comprenne "qui/quoi/comment" sans avoir a deviner. */
 .reperes-filtre-explication {
-  font-size: 0.88rem;
+  max-width: 52rem;
+  margin: 0 auto 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
   color: var(--text-muted);
-  margin: 0 2px 16px;
 }
 /* TACHE (retour utilisateur, 2026-08-26) : legende repliee des 3
    boutons d'un Repere analyse -- petite, discrete, une seule fois pour
@@ -338,35 +323,34 @@
    1 seule colonne sur mobile (rien de lisible dans 4 colonnes à 320px). */
 .reperes-colonnes {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
   align-items: start;
+  max-width: 62rem;
+  margin: 0 auto;
 }
-@media (max-width: 900px) {
-  .reperes-colonnes { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
+@media (max-width: 700px) {
   .reperes-colonnes { grid-template-columns: minmax(0, 1fr); }   /* minmax(0, ...) : la colonne ne depasse plus de l'ecran (387 px sur 375) quand son contenu est plus large que la piste */
 }
 .reperes-colonne {
   min-width: 0;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 0.8rem;
-  padding: 10px;
+  border-radius: 14px;
+  padding: 18px;
 }
 .reperes-colonne-titre-ligne {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
 }
 .reperes-colonne-titre {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
@@ -395,7 +379,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 0.8rem;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
   overflow: hidden;
 }
 .reperes-item-head {
@@ -621,13 +605,9 @@
 /* ---- Bouton et explication de Regard extérieur, insérés par
    modules/regard-exterieur/index.js dans #reperesZoneRegardExterieur ---- */
 #reperesZoneRegardExterieur .btn { min-height: 48px; font-size: 1.05rem; }
-/* TACHE (retour utilisateur, 2026-08-25) : elargi de 480px (fixe) a une
-   largeur relative -- la zone remontee en haut de page (voir plus haut)
-   se retrouve desormais a la meme hauteur que les icones persistantes
-   Carnet/Journal (position:fixed, right:20px, jusqu'a 58px de large).
-   90px reserves a droite : assez pour ne jamais passer dessous, sans
-   fixer une largeur en dur qui gaspillerait l'espace sur un grand ecran. */
-#reperesZoneRegardExterieur .reperes-regard-exterieur-explication { font-size: 1rem; max-width: calc(100% - 90px); }
+/* Sous les boutons de l'en-tête, centré comme eux (24/12/2026). */
+#reperesZoneRegardExterieur:not(:empty) { text-align: center; margin: 0 auto 1.2rem; max-width: 40rem; }
+#reperesZoneRegardExterieur .reperes-regard-exterieur-explication { font-size: 1rem; margin: .5rem 0 0; }
 
 /* ---- Chantier « Journal de parcours » (docs/CHANTIER_JOURNAL_DE_PARCOURS.md) ----
    Bouton et panneau entièrement possédés et stylés par Repères -- même
@@ -948,16 +928,6 @@
   color: var(--text-muted);
 }
 
-/* Bouton "Revoir la presentation" de l'ecran principal : depuis le
-   chantier "bouton presentation" (2026-09-01) il porte aussi la classe
-   partagee .btn-revoir-module (css/style.css) qui fournit sa forme
-   (pilule a contour accent). Ici, seul le decalage propre a la ligne
-   d'en-tete de Reperes -- sans lui, ce bouton (1er enfant de
-   .reperes-entete-ecran) demarre pile sous les 3 icones fixes du coin. */
-.reperes-entete-ecran .bouton-revoir-explication { margin-left: 150px; }
-@media (max-width: 768px) {
-  .reperes-entete-ecran .bouton-revoir-explication { margin-left: 0; }
-}
 
 /* TACHE (chantier "répertoire des freins", étape 5, 2026-08-28) : un Repère
    né d'un frein affiche, en tête de son corps, la fiche du frein
@@ -1043,6 +1013,6 @@
 
 /* Téléphone (consigne 737, 07/12/2026) : les trois onglets tiennent sur une ligne chacun. */
 @media (max-width: 480px) {
-  /* Consigne 739 : chaque onglet prend la largeur de son nom (« Deuxième Regard » passait sur deux lignes avec trois parts égales). */
-  .reperes-filtre button { flex: 1 1 auto; white-space: nowrap; padding-left: .3rem; padding-right: .3rem; font-size: .85rem; }
+  /* Consigne 739, puis 24/12/2026 : un onglet par ligne, sur toute la largeur. */
+  .reperes-filtre button { flex: 1 1 100%; }
 }

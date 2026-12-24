@@ -477,11 +477,6 @@ function _croisementCalculer(o, m) {
   var bande = { fill: m.bandeauHex, texte: true, forme: { x: 0, y: 0, w: P, h: H } }, colonne = { fill: coulCol, texte: true, forme: { x: 0, y: 0, w: W, h: PH } };
   return { style: style, zones: zones, zonesTexte: colonneDevant ? [bande, colonne] : [colonne, bande], coin: coin };
 }
-function _croisementNettoyer(pageEl) {
-  var doc = pageEl.ownerDocument;
-  Array.prototype.forEach.call(pageEl.querySelectorAll(':scope > .croi-z'), function (z) { z.remove(); });
-  Array.prototype.forEach.call(doc.querySelectorAll('style[data-croi]'), function (st) { st.remove(); });
-}
 // Mesures de la page pour le croisement, ou null quand le CV ne s'y prete pas (une colonne, colonne a droite, colonne non dessinee, bandeau sans fond propre).
 function _croisementMesurer(pageEl) {
   var tete = pageEl.querySelector('.tete');

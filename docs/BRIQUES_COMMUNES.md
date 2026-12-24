@@ -1022,7 +1022,7 @@ UNE source du format de `contenu/en-attente.txt` (logique.js) : l'application et
 
 ### B.60 - Ma fiche de chiffres (`_comprendreLesChiffresInstallerBoutonsFiche`, `_comprendreLesChiffresRenduFiche`, `modules/comprendre-les-chiffres/index.js`) (2026-11-06)
 - **Source unique** : la section « MA FICHE DE CHIFFRES » de `modules/comprendre-les-chiffres/index.js` (consigne 121). Le bouton « Ajouter à ma fiche » est POSÉ APRÈS LE RENDU sur toute carte `.comprendre-les-chiffres-indic` qui a une question (`-indic-q`) et un chiffre (`-indic-valeur`) : aucune carte n'est modifiée une à une, une carte nouvelle l'a donc d'office. La fiche retient la question, le chiffre (avec la flèche en toutes lettres), le territoire lu et la source de la carte (jamais celle d'une carte imbriquée : `_comprendreLesChiffresMaFichePropres`).
-- **Règles** : rien n'est enregistré sur l'appareil (poste partagé, `_comprendreLesChiffresMaFicheChoix` vit le temps de la page) ; la fiche se copie (`copierTexteVersPressePapier` de `js/app.js`) ou s'imprime (feuille de style `body.imprimer-fiche-chiffres`, seule la fiche sort) ; un chiffre ne décide de rien et ne classe personne.
+- **Règles** : rien n'est enregistré sur l'appareil (poste partagé, `_comprendreLesChiffresMaFicheChoix` vit le temps de la page) ; la fiche se copie (`copierTexteVersPressePapier` de `js/app.js`) ou s'imprime (feuille de style `body.imprimer-fiche-chiffres`, seule la fiche sort) ; un chiffre ne décide de rien et ne classe personne. L’impression passe par le choix de mise en page (consigne 1054), sur un document à part : plus jamais `window.print()` sur la page.
 - **Pour qu'une carte entre dans la fiche** : lui donner un grand chiffre `.comprendre-les-chiffres-indic-valeur` et sa source (`.comprendre-les-chiffres-source`, ou un lien « Source : ... »).
 - **Tests** : `tests/comprendreLesChiffresLogique.test.js` (texte copié). Recherche : `COMPRENDRE_LES_CHIFFRES_FICHE_BLOC` lu par `data/baseConnaissancesERIP.js`.
 
@@ -1222,3 +1222,15 @@ UNE source du format de `contenu/en-attente.txt` (logique.js) : l'application et
 **Bouton « Revenir à » (16/12/2026)** : source unique `definirRetourModuleExterne` (`js/app.js`). Toute sortie d'une page vers une autre partie le pose AVANT de changer de page ; il garde les points de départ précédents, et « toute sortie des Nouveautés » passe par `_nvPoserRetour`.
 
 **Filet à la réception d’une réponse (19/12/2026)** : source unique `modules/cv-core/filetInventions.js` (savoirs du métier non montrés, durées, accords au masculin). Branché dans `analyserReponseIACV` et dans `brancherCollageUniquePage` (js/app.js). Un nouvel écran de collage qui rédige au nom de la personne passe `redaction: true`.
+
+### En-tête commun des pages de module (24/12/2026)
+
+Ordre voulu, identique partout : « Revoir la présentation » (`htmlBoutonRevoirModule` ou `htmlBandeRepriseModule`), titre et phrase dans un même bloc, boutons propres au module dans `.entete-actions`, puis la barre d'étapes et « Vous êtes ici ». Les écrans peuvent continuer à écrire la barre avant le titre : `ordonnerEnteteModule()` (`js/app.js`) la replace avant l'affichage. La place du bouton est réglée une seule fois dans `css/style.css` (« En-tête commun »). Un nouveau module n'ajoute aucune marge à lui et ne met jamais un bouton sur la ligne du titre.
+
+## Choix de mise en page avant d’imprimer (présentation, papier, couleur, aperçu)
+
+Source unique : `modules/entretien-editor/presentationsEntretien.js` (`peHtmlReglages(config)`, `peBrancher(config)`, `peChoix`). Utilisé par la fiche d’entretien (config par défaut) et « Mon entretien avancé » (`modules/coherence-transversale/presentationsAvance.js`) et les préparations de « Un CV, plusieurs métiers » (`presentationsPreparation.js`, choix gardé dans le travail du module par `depot`). « Ma synthèse », « Mon plan » et « Ce qui compte pour moi » passent par `presentationsFeuilles.js` (`pfConfig`, `pfHtmlBloc`) : la feuille du module est découpée par titres et redessinée, son contenu n’est jamais réécrit. Pour un nouveau document : écrire une config, ne pas recopier les boutons ni l’aperçu.
+
+Les avis sur la candidature l’utilisent aussi depuis le 24/12/2026 (consigne 1054) : `pfConfig` avec `pfListeAvis`, `PF_CSS_AVIS` et `pfListe` pour « L’essentiel d’abord » (rapport du Bilan dans `js/app.js`, « Point sur ma situation » dans `modules/regard-exterieur/`, fiche d’« Un regard sur mon CV »).
+
+Les aide-mémoire aussi (consigne 1054) : « Les mots de mon CV » (`modules/ats/index.js`), « Ma fiche de chiffres » et la vue d’ensemble (`modules/comprendre-les-chiffres/index.js`). La feuille de départ d’un aide-mémoire se construit avec `pfFeuille({ titre, debut, parties, pied })` et `PF_CSS_AIDE` (`presentationsFeuilles.js`). Un seul bloc de choix à la fois sur une page (identifiants communs).

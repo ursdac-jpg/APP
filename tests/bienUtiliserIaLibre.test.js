@@ -209,3 +209,11 @@ test('questions d’aide : elles n’entrent jamais dans la demande construite (
   const ui = fs.readFileSync(path.join(__dirname, '..', 'modules', 'bien-utiliser-ia', 'libreUi.js'), 'utf8');
   assert.match(ui, /buiaLibreAideQuestions\(id\)/);
 });
+
+test('le verbe saisi avec une majuscule reprend sa minuscule après « Aide-moi à », un nom reste tel quel', () => {
+  const s = L.buiaLibreSaisieVide();
+  s.but = 'Écrire un mot à l’école';
+  assert.ok(assembler(s).texte.startsWith('Aide-moi à écrire un mot à l’école.'));
+  s.but = 'Limoges Habitat : demander un rendez-vous';
+  assert.ok(assembler(s).texte.startsWith('Aide-moi à Limoges Habitat'));
+});

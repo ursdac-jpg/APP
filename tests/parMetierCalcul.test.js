@@ -275,7 +275,7 @@ test('« Partir de vos envies » : page des conditions facile / difficile, même
   const fs = require('fs'), path = require('path');
   const lire = (f) => fs.readFileSync(path.join(__dirname, '..', 'modules', 'comprendre-les-metiers', f), 'utf8');
   const actions = lire('parActions.js'), index = lire('index.js'), garder = lire('garder.js');
-  assert.ok(/pmcAjusterListeConditions\(/.test(actions) && /pmcEffetConditions\(/.test(actions), 'les deux chemins passent par la fonction partagée');
+  assert.ok(/pmcAjusterListeConditions\(/.test(actions) && /pmcEffetConditions\(/.test(lire('parMetierCalcul.js')), 'les deux chemins passent par la fonction partagée');
   assert.ok(!/etat\.choix\.conditions\.length\)\s*\{\s*return/.test(actions), 'pas de second calcul');
   assert.ok(/faciles: \[\]/.test(index) && /faciles:/.test(garder), 'facile est gardé dans l’état et dans la disquette');
   assert.ok(/Facile<\/button>/.test(index) && /Difficile<\/button>/.test(index) && /cmvLigneFacDif\(/.test(actions), 'deux boutons par condition, dans la brique partagée');

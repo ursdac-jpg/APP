@@ -21,16 +21,12 @@ test('les vues proposées suivent ce que la fiche contient', () => {
   assert.strictEqual(se.seVues({ presentation: 'a ; b ; c ; d', questionsAnticipees: [] })[0].nom, 'Me présenter, pas à pas');
 });
 
-test('pas de bloc sans fiche ; le bloc et le PDF échappent le texte et gardent le nom', () => {
+test('pas de bloc sans fiche ; le bloc échappe le texte', () => {
   assert.strictEqual(se.seHtmlBloc({}), '');
   const bloc = se.seHtmlBloc(dossier);
   assert.ok(bloc.indexOf('Pourquoi &lt;ce&gt; poste ?') !== -1);
   assert.ok(bloc.indexOf('Me présenter en cinq temps') !== -1);
-  const pdf = se.seHtmlImpression(dossier);
-  assert.ok(pdf.indexOf('je m’appelle Camille Martin') !== -1);
-  assert.ok(pdf.indexOf('Ancienne question ?') !== -1);
-  assert.ok(pdf.indexOf('<ce>') === -1);
-  assert.ok(!/[–—]/.test(pdf + bloc), 'aucun tiret long');
+  assert.ok(!/[–—]/.test(bloc), 'aucun tiret long');
 });
 
 test('sans nom connu, la phrase du jour J reste à compléter par la personne', () => {

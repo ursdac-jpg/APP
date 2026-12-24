@@ -182,6 +182,7 @@ function regardRecruteurEtatNeuf() {
 }
 
 var _regardRecruteurEtat = null;
+var _rrMiseEnPage = {};   // le choix de « La mise en page » de la fiche, le temps de la visite
 var _regardRecruteurRenduVue = null;
 var _regardRecruteurDetourPresentation = false;
 // TACHE (retour Denis 2026-09-19, point 1 -- bouton "Masquer mes images" trop
@@ -1320,11 +1321,12 @@ function ouvrirRegardRecruteur() {
 
       '<div class="rr-encart"><span>&#128084;</span><span>Le jour de l’entretien : une tenue sobre et adaptée au métier visé va dans le même sens que ce que dit votre CV. Rien d’obligatoire, juste de la cohérence.</span></div>' +
 
+      pfHtmlBloc(_rrConfigMiseEnPage(), 'rr-carte') +
+
       '<div class="rr-carte rr-garder">' +
       '<h3>&#128190; Garder ces conseils</h3>' +
-      '<p class="rr-detail">Aucun compte, rien n’est conservé automatiquement : imprimez, téléchargez ou copiez si vous voulez garder cette fiche.</p>' +
+      '<p class="rr-detail">Aucun compte, rien n’est conservé automatiquement. Pour imprimer, utilisez « La mise en page » ci-dessus ; vous pouvez aussi télécharger ou copier cette fiche.</p>' +
       '<div class="rr-boutons">' +
-      '<button type="button" class="btn btn-primary btn-sm" id="rrBtnImprimer">&#128424;&#65039; Imprimer mes conseils</button>' +
       '<button type="button" class="btn btn-outline-secondary btn-sm" id="rrBtnTelecharger">&#128190; Télécharger (.doc)</button>' +
       '<button type="button" class="btn btn-outline-secondary btn-sm" id="rrBtnCopier">&#128203; Copier le texte (pour un e-mail)</button>' +
       '</div>' +
@@ -1377,6 +1379,57 @@ function ouvrirRegardRecruteur() {
     return lignes.join('\n');
   }
 
+  // La fiche sur papier : le contenu de la page, sans la barre, les boutons ni les encadrés de l'écran.
+  function _rrHtmlFeuille() {
+    var r = etat.rapport || {};
+    var question = function (q, cherche, repondre, cle) {
+      var rep = etat.reponsesQuestions[cle];
+      return '<li><strong>' + _rrEchapTexte(q) + '</strong>' +
+        (cherche ? '<br>Ce que le recruteur cherche : ' + _rrEchapTexte(cherche) : '') +
+        (repondre ? '<br>Comment y répondre : ' + _rrEchapTexte(repondre) : '') +
+        '<br><em>Ma réponse :</em> ' + (rep ? _rrEchapTexte(rep) : '<span class="ligne"></span>') + '</li>';
+    };
+    var qCv = r.questionsLieesAuCv || [], aRetenir = r.pointsARetenir || [];
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Un regard sur mon CV : ma fiche</title><style>' +
+      '@page{size:A4;margin:16mm}body{font-family:"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#1F2937;margin:0}' +
+      'h1{font-size:17pt;margin:0 0 6px}h2{font-size:13pt;margin:16px 0 4px;border-bottom:2px solid #E5E7EB;break-after:avoid}h3{font-size:11pt;margin:8px 0 2px;break-after:avoid}' +
+      'p{margin:4px 0}ul{margin:4px 0;padding-left:20px}li{margin:0 0 7px;break-inside:avoid}.ligne{display:inline-block;width:65%;border-bottom:1px solid #9CA3AF}' +
+      '.pied{margin-top:14px;font-size:9pt;color:#4B5563}</style></head><body>' +
+      '<h1>Un regard sur mon CV : ma fiche</h1>' + (r.syntheseOuverture ? '<p>' + _rrEchapTexte(r.syntheseOuverture) + '</p>' : '') +
+      '<h2>Vos questions d’entretien à préparer</h2><h3>Questions générales</h3><ul>' +
+      RR_QUESTIONS_GENERALES.map(function (o, i) { return question(o.q, o.cherche, o.repondre, 'g' + i); }).join('') + '</ul>' +
+      (qCv.length ? '<h3>Questions liées à votre CV</h3><ul>' + qCv.map(function (q, i) { return question(q.question, q.ceQueLeRecruteurCherche, q.commentYRepondre, 'cv' + i); }).join('') + '</ul>' : '') +
+      (aRetenir.length ? '<h2>À retenir pour votre prochain CV</h2><ul>' + aRetenir.map(function (p) { return '<li>' + _rrEchapTexte(p) + '</li>'; }).join('') + '</ul>' : '') +
+      '<h2>Vos coordonnées sur le CV que vous enverrez</h2><ul><li>Nom et prénom, code postal et ville, téléphone, e-mail.</li>' +
+      '<li>L’adresse complète : seulement si c’est un atout. Sinon, code postal et ville suffisent.</li></ul>' +
+      '<p>Le jour de l’entretien : une tenue sobre et adaptée au métier visé va dans le même sens que ce que dit votre CV.</p>' +
+      '<div class="pied">Fiche préparée le ' + new Date().toLocaleDateString('fr-FR') + '.</div></body></html>';
+  }
+
+  // « L'essentiel d'abord » : les questions à préparer (avec la place de répondre) et le prochain CV.
+  function _rrEssentiel(parties) {
+    var r = etat.rapport || {};
+    var question = function (q, cle) {
+      var rep = etat.reponsesQuestions[cle];
+      return '<strong>' + _rrEchapTexte(q) + '</strong><br><em>Ma réponse :</em> ' + (rep ? _rrEchapTexte(rep) : '<span class="ligne"></span>');
+    };
+    var questions = RR_QUESTIONS_GENERALES.map(function (o, i) { return question(o.q, 'g' + i); })
+      .concat((r.questionsLieesAuCv || []).map(function (q, i) { return question(q.question, 'cv' + i); }));
+    var sortie = [
+      { titre: 'Les questions à préparer', corps: pfListe(questions) },
+      { titre: 'À retenir pour mon prochain CV', corps: pfListe((r.pointsARetenir || []).map(_rrEchapTexte), true) }
+    ].filter(function (x) { return x.corps; });
+    return sortie.length ? sortie : parties;
+  }
+
+  function _rrConfigMiseEnPage() {
+    return pfConfig({
+      cle: 'miseEnPage', depot: function () { return _rrMiseEnPage; }, fichier: 'regard-sur-mon-cv-ma-fiche', styles: PF_CSS_AVIS,
+      source: _rrHtmlFeuille, liste: pfListeAvis('Les questions à préparer, et mon prochain CV.'), essentiel: _rrEssentiel,
+      apres: function () { _rrTrack('regard_recruteur_fiche_imprimee'); }
+    });
+  }
+
   function vueFicheBrancher() {
     var z = document.getElementById('rrContenu');
     if (!z) { return; }
@@ -1385,13 +1438,7 @@ function ouvrirRegardRecruteur() {
     });
     if (typeof reperesBrancherBoutonAncre === 'function') { reperesBrancherBoutonAncre(); }
 
-    var btnImprimer = document.getElementById('rrBtnImprimer');
-    if (btnImprimer) {
-      btnImprimer.addEventListener('click', function () {
-        _rrTrack('regard_recruteur_fiche_imprimee');
-        window.print();
-      });
-    }
+    peBrancher(_rrConfigMiseEnPage());
     var btnCopier = document.getElementById('rrBtnCopier');
     if (btnCopier && typeof copierTexteVersPressePapier === 'function') {
       btnCopier.addEventListener('click', function () {

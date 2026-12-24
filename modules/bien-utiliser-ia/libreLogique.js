@@ -94,6 +94,8 @@ function buiaLibreAssembler(blocs, saisie, ctx) {
   _buiaL.BUIA_LIBRE_CHAMPS.forEach(function (c) {
     var v = _buiaLVal(c, s[c.id]);
     if (c.requis && !v) { manque.push(c.court); v = c.vide; }
+    // « Aide-moi à {{but}} » : un verbe saisi avec une majuscule (« Écrire ») reprend sa minuscule dans la phrase.
+    if (c.id === 'but') { v = v.replace(/^[A-ZÀ-Ý](?=[a-zà-ÿ]*(?:er|ir|re)(?![a-zà-ÿ]))/, function (l) { return l.toLowerCase(); }); }
     valeurs[c.repere] = v;
   });
   function remplir(t, map) { return t.replace(/\{\{(\w+)\}\}/g, function (m, nom) { return Object.prototype.hasOwnProperty.call(map, nom) ? map[nom] : m; }); }

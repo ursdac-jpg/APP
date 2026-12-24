@@ -552,7 +552,9 @@ function cmlEntree2Reclasser(liste, profil, src) {
     retenues.push(copie);
   });
   retenues.sort(function (a, b) {
-    return (b.score - a.score) || (b.scoreExact - a.scoreExact) || (b.choixRetrouves - a.choixRetrouves) ||
+    // À pourcentage affiché égal, les métiers où l'on recrute souvent passent devant.
+    var rec = typeof cmrRecrute === 'function' ? (cmrRecrute(b.id, b.rome) ? 1 : 0) - (cmrRecrute(a.id, a.rome) ? 1 : 0) : 0;
+    return (b.score - a.score) || rec || (b.scoreExact - a.scoreExact) || (b.choixRetrouves - a.choixRetrouves) ||
       ((b._moteur || 0) - (a._moteur || 0)) || ((a._taille || 99) - (b._taille || 99)) || String(a.nom || '').localeCompare(String(b.nom || ''), 'fr');
   });
   retenues.forEach(function (m) { delete m._taille; delete m._moteur; });

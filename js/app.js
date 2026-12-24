@@ -2716,18 +2716,6 @@ function blocPastillesAvecDatesEtDetail(config, liste) {
   }).join('') + '</div>';
 }
 
-// Composant generique "Oui/Non + pastilles", reutilisable pour Loisirs,
-// Engagements et Experiences et savoir-faire personnels (etapes 4/5/6).
-// config = { cle, titre, question, catalogue, avecDetail, champValeur }
-// TACHE (refonte Mon projet, Etape C) : versions "contenu pur" (sans
-// enveloppe carte/titre/liste-a-puces, la liste passe dans le resume du
-// bloc) des composants catalogue generiques (TACHE 3), reutilisables pour
-// tous les blocs (Parcours ici, Complements a l'etape F).
-function contenuCatalogueDirect(config) {
-  return '<div class="mt-2"><button class="btn btn-outline-primary btn-sm" data-catalogue-ajouter="' +
-    config.cle + '">&#10133; ' + (config.labelAjouter || 'Ajouter') + '</button></div>';
-}
-
 // TACHE (retour utilisateur : "on répond Oui, on ne voit jamais la liste
 // de ce qu'on a déjà ajouté dans ce bandeau -- seulement dans le résumé
 // tout en haut... et rien ne referme le bandeau une fois qu'on a fini")
@@ -2860,44 +2848,6 @@ function contenuCatalogueOuiNon(config) {
       '';
   }
   return html;
-}
-
-function blocCatalogueOuiNon(config) {
-  var actif = !!(dossier.catalogueActif && dossier.catalogueActif[config.cle]);
-  var liste = dossier[config.cle] || [];
-  var choixOui = actif ? 'btn-primary' : 'btn-outline-primary';
-  var choixNon = !actif ? 'btn-primary' : 'btn-outline-primary';
-  var html = '<div class="cv-section mt-4"><h5>' + config.titre + '</h5>' +
-    '<p class="mb-2">' + config.question + '</p>' +
-    '<button class="btn btn-sm ' + choixOui + ' me-2" data-catalogue-oui="' + config.cle + '">Oui</button>' +
-    '<button class="btn btn-sm ' + choixNon + '" data-catalogue-non="' + config.cle + '">Non</button>';
-  if (actif) {
-    if (liste.length) {
-      // TACHE (retour utilisateur : dates pour Expériences personnelles/
-      // Engagements) : avecDates prioritaire sur avecDetail seul --
-      // Certifications/Loisirs (ni l'un ni l'autre) gardent
-      // blocPastillesSimples, strictement inchangé.
-      html += config.avecDates ? blocPastillesAvecDatesEtDetail(config, liste)
-        : (config.avecDetail ? blocPastillesAvecDetail(config, liste) : blocPastillesSimples(config, liste));
-    }
-    html += '<div class="mt-2"><button class="btn btn-primary btn-sm" data-catalogue-ajouter="' + config.cle + '">+ Ajouter</button></div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-// TACHE (migration Design System, chantier "Fenetre ERIP", 2e migration) :
-// devient une recette qui appelle la primitive ouvrirFenetreERIP() -- ne
-// construit plus son propre overlay. Comportement strictement preserve :
-// fermeture INCONDITIONNELLE au clic sur "Valider", callback onValider()
-// declenche UNIQUEMENT si au moins un element a ete choisi (case cochee
-// ou saisie libre) -- jamais l'inverse. L'ancien appel a
-// fermerFenetreCatalogue() en tout debut de fonction (qui fermait une
-// eventuelle fenetre catalogue deja ouverte avant d'en ouvrir une
-// nouvelle) n'a plus lieu d'etre : ouvrirFenetreERIP() applique deja cette
-// regle pour TOUTE fenetre ERIP, plus besoin de la repeter ici.
-function fermerFenetreCatalogue() {
-  fermerFenetreERIP();
 }
 
 // Fenetre de selection : catalogue groupe par categories (cases a cocher pour
@@ -3445,21 +3395,6 @@ function completOuiNonAvecContenu(cle) {
   return reponse === false;
 }
 
-// Etape 8 : variante directe du composant catalogue, sans bascule Oui/Non
-// (bouton "Ajouter" toujours visible). Utilisee pour les Certifications.
-function blocCatalogueDirect(config) {
-  var liste = dossier[config.cle] || [];
-  var html = '<div class="cv-section mt-4"><h5>' + config.titre + '</h5>';
-  if (liste.length) { html += blocPastillesSimples(config, liste); }
-  html += '<div class="mt-2"><button class="btn btn-outline-primary btn-sm" data-catalogue-ajouter="' +
-    config.cle + '">&#10133; ' + (config.labelAjouter || 'Ajouter') + '</button></div></div>';
-  return html;
-}
-
-function wireCatalogueDirect(config, rerender) {
-  wireCatalogueAjouterEtRetrait(config, rerender);
-}
-
 /* ------------------------------------------------------------
    3. FONCTIONS UTILITAIRES DE PROFIL
    ------------------------------------------------------------ */
@@ -3787,30 +3722,6 @@ function wireListeTexteLibre(cle, liste, ajouterFn, retirerFn, rerender) {
 // TACHE (etape 7, nettoyage) : construireMessageAime() retiree -- l'accordeon
 // "Ce que vous aimez" qui l'utilisait a ete supprime de "Votre profil" en
 // 5bis lot 1 (MAQUETTE_VOTRE_PROFIL v9). Aucun autre appelant.
-
-// Message competences detectees en cours de parcours (toutes, en gras)
-// TACHE (retour utilisateur) : passe en accordeon (replie par defaut,
-// reutilise blocAccordeon()/wireAccordeon() deja existants) -- icone
-// commune aux 4 pages concernees (Experience/
-// Ce que vous faisiez/Environnement/Attentes), differente de celle de la
-// page Potentiel (voir pageRevelation()), + compteur visible sans avoir a
-// deplier.
-function afficherCompetencesDetectees(etape) {
-  var comps = deduireCompetences();
-  if (comps.length === 0) { return ''; }
-  // TACHE (retour utilisateur : "je les veux en couleur, une couleur qui
-  // les met en valeur") : vert #198754, déjà la couleur "succès/complet"
-  // utilisée ailleurs dans l'app (bordures de blocs terminés, badges) --
-  // cohérent avec le ✔ qui précède chaque compétence.
-  var liste = '<strong style="color:var(--success);">' + comps.map(function (c) { return '&#10004; ' + c; }).join(' &middot; ') + '</strong>';
-  var intro;
-  if (etape === 'activites') { intro = 'L’assistant commence à mieux vous connaître.'; }
-  else if (etape === 'actions') { intro = 'Grâce à vos réponses, votre profil s’enrichit.'; }
-  else { intro = 'Votre profil se précise.'; }
-  return blocAccordeon('competences-detectees-' + etape,
-    '&#129513; Compétences déjà identifiées <span class="badge bg-primary ms-1">' + comps.length + '</span>',
-    intro, liste, true);
-}
 
 /* ------------------------------------------------------------
    4. NAVIGATION CLIQUABLE
@@ -5167,16 +5078,6 @@ function ouvrirFenetreERIP(config) {
   return overlay;
 }
 
-// TACHE 42 : petite fenetre d'information, accueil uniquement.
-// TACHE (migration Design System, chantier "Fenetre ERIP", 1ere migration) :
-// devient une simple RECETTE qui appelle la primitive ouvrirFenetreERIP()
-// ci-dessus -- ne construit plus son propre overlay. C'est cette fenetre
-// qui avait introduit l'animation d'ouverture/fermeture, desormais
-// generalisee a toutes les fenetres ERIP par la primitive elle-meme.
-function fermerModaleConfidentialite() {
-  fermerFenetreERIP();
-}
-
 function ouvrirModaleConfidentialite() {
   ouvrirFenetreERIP({
     titre: '<i class="bi bi-shield-check titre-icone-accent"></i> Confidentialité de vos données',
@@ -5713,16 +5614,6 @@ function pageChoixCV() {
       }
     });
   }
-}
-
-// TACHE 34 : memorisation visuelle du dernier choix effectue sur un ecran a
-// carte unique (un seul choix a la fois, remplace automatiquement par le
-// suivant). Reutilise la classe "active-card" existante (meme bleu que les
-// ecrans a selection multiple). Generique : utilisable sur n'importe quel
-// ecran comparant une valeur memorisee (ex. dossier.objectif) a la valeur
-// d'une carte.
-function classeMemoriseSi(valeurMemorisee, valeurCarte) {
-  return valeurMemorisee === valeurCarte ? ' active-card' : '';
 }
 
 // TACHE (posture prioritaire pour profil reconversion/debutant,
@@ -6383,76 +6274,6 @@ function invitationCartesObjectif(dejaChoisi) {
 // Ancien nom (« Votre objectif », une seule fois par session) : meme appel que les autres ecrans.
 function pulseObjectifUneFois() { invitationCartesObjectif(); }
 
-// Fabrique une page a cartes multi-selection (activites, actions, environnement, valeurs)
-function pageCartes(config) {
-  var selected = dossier[config.champ] || [];
-  var limiteAtteinte = config.max && selected.length >= config.max;
-  var boutonEffacer = selected.length
-    ? '<div class="text-center mb-3"><button class="btn btn-outline-danger btn-effacer" data-effacer="' + config.champ + '">&#10227; Tout désélectionner</button></div>'
-    : '';
-  var messageLimite = limiteAtteinte
-    ? '<div class="message-limite">&#9888;&#65039; Vous avez atteint le maximum de ' + config.max + ' choix. Désélectionnez-en un pour en choisir un autre.</div>'
-    : '';
-  var html = afficherProgression(config.etape) +
-    '<div class="text-center"><h1>' + config.titre + '</h1><p class="sousTitre">' + config.sousTitre + '</p></div>' +
-    afficherCompetencesDetectees(config.etape) + messageLimite + boutonEffacer;
-  function carteHTML(item) {
-    var estSelectionne = selected.indexOf(item.id) !== -1;
-    var classes = 'carte' + (estSelectionne ? ' active-card' : '') +
-      (limiteAtteinte && !estSelectionne ? ' carte-desactivee' : '');
-    return '<div class="' + classes + '" data-type="' + config.champ + '" data-value="' + item.id + '">' +
-      '<span class="icone-grille-cat">' + item.icon + '</span><h5>' + item.label + '</h5></div>';
-  }
-  // Si les items portent une categorie, on affiche des colonnes (une par groupe),
-  // 2 cartes par ligne. Sinon (toutes les autres questions), affichage plat identique a avant.
-  var aCategories = config.data.some(function (it) { return it.categorie; });
-  if (aCategories) {
-    var ordre = [];
-    var groupes = {};
-    config.data.forEach(function (it) {
-      var c = it.categorie || 'Autres';
-      if (!groupes[c]) { groupes[c] = []; ordre.push(c); }
-      groupes[c].push(it);
-    });
-    html += '<div class="colonnes-cat">';
-    ordre.forEach(function (c) {
-      html += '<div class="colonne-cat"><h4 class="categorie-titre">' + c + '</h4><div class="grille-cat">';
-      groupes[c].forEach(function (item) { html += carteHTML(item); });
-      html += '</div></div>';
-    });
-    html += '</div>';
-  } else {
-    html += '<div class="objectifs">';
-    config.data.forEach(function (item) { html += carteHTML(item); });
-    html += '</div>';
-  }
-  if (config.apresHTML) { html += config.apresHTML(); }
-  html += barreNavigation(config.precedent, config.suivant, config.labelSuivant);
-  app.innerHTML = html;
-  document.querySelectorAll('[data-type="' + config.champ + '"]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      var val = this.dataset.value;
-      var idx = dossier[config.champ].indexOf(val);
-      if (idx === -1) {
-        // Ajout bloque si la limite est atteinte (desactivation uniquement pour cette question)
-        if (config.max && dossier[config.champ].length >= config.max) { return; }
-        dossier[config.champ].push(val);
-      } else {
-        dossier[config.champ].splice(idx, 1);
-      }
-      pageCartes(config);
-    });
-  });
-  if (config.apresInit) { config.apresInit(); }
-  var btnEffacer = document.querySelector('[data-effacer="' + config.champ + '"]');
-  if (btnEffacer) {
-    btnEffacer.addEventListener('click', function () {
-      dossier[config.champ] = [];
-      pageCartes(config);
-    });
-  }
-}
-
 // Retrouve un item complet {id,label,icon,...} a partir de son id, dans un
 // catalogue donne (tableau de groupes {categorie, icone, items}).
 // TACHE (fusion "Votre parcours", etape 4, 2026-09-02) : conservee ici apres
@@ -6567,23 +6388,6 @@ function contenuPastillesChamp(champ, options) {
 // a fermer.
 function contenuContrat() {
   return contenuPastillesChamp('contrat', CONTRATS);
-}
-
-function contenuAccepte() {
-  // Brique commune htmlJetons() (etape 6). data-champ="accepte" / data-val
-  // inchanges (wireContratTemps) ; la 3e option "Aucune de ces propositions"
-  // (exclusive des 2 autres, jamais ajoutee a dossier.accepte -- simple
-  // indicateur a part) passe par `extra` avec son attribut data-accepte-aucune.
-  return htmlJetons({
-    champ: 'accepte',
-    options: ACCEPTE.map(function (o) { return { val: o.id, label: o.label }; }),
-    multiple: true,
-    extra: [{
-      label: 'Aucune de ces propositions',
-      attr: 'data-accepte-aucune="1"',
-      actif: !!dossier.accepteAucune
-    }]
-  });
 }
 
 // TACHE (nettoyage code mort, passe convergence Bilan) : blocTypeContratTemps()
@@ -6900,32 +6704,6 @@ function pageVotreParcours() {
 // ("Cliquez sur un metier pour ouvrir sa fiche France Travail dans un
 // nouvel onglet") correspondait au panneau que l'utilisateur ne souhaite
 // pas voir.
-
-// Métiers proches d'un métier cible (partagent des compétences),
-// pour faire découvrir des opportunités quand la personne n'a rien choisi.
-function metiersProchesDe(nom) {
-  var fiche = metierParNom(nom);
-  if (!fiche) { return []; }
-  var profil = {
-    activites: fiche.activites, actions: fiche.actions, environnement: fiche.environnement,
-    savoirFaire: fiche.savoirFaire, savoirEtre: fiche.savoirEtre, savoirs: fiche.savoirs
-  };
-  return rechercherMetiers(profil, 6).filter(function (m) { return m.nom !== fiche.nom; }).slice(0, 5);
-}
-
-// Choix des métiers affichés sur la page Potentiel.
-// Si la personne n'a rien choisi mais vise un métier (offre ou saisi),
-// on propose des métiers proches pour ouvrir des pistes.
-function metiersRevelation() {
-  if (!rienEteChoisi()) { return metiersPourAffichage(); }
-  var actif = detailsObjectifDossier(dossier.objectif) || {};
-  var cible = actif.poste || dossier.metierCible || (dossier.metiersAjoutes[0] || '');
-  if (cible) {
-    var proches = metiersProchesDe(cible);
-    if (proches.length) { return proches; }
-  }
-  return metiersPourAffichage();
-}
 
 // Bloc de détails selon l'objectif (offre, stage (de formation ou d’immersion), alternance, formation).
 // Ces informations alimentent le prompt IA (CV, lettre, entretien).
@@ -8144,7 +7922,7 @@ function cvDisponible() {
 // ouvrirFenetreExperiences()/ouvrirFenetreModifierExperienceUnique() sont
 // desormais liste-aware, capables d'afficher/editer les 2 tableaux).
 function dossierAStructureExperiences() {
-  return dossier.modeCreation !== 'pret' && ((dossier.experiences.length > 0) || (dossier.experiencesPerso.length > 0));
+  return dossier.modeCreation !== 'pret' && ((dossier.experiences.length > 0) || (dossier.experiencesPerso.length > 0) || dossier.cvOrganise === true);
 }
 
 function informationsCandidatureSuffisantes() {
@@ -8193,20 +7971,6 @@ function autresSectionsG(groupe, oCourant) {
     return o !== oCourant && sectionGRenseignee(groupe, groupe.cle[o]);
   });
 }
-// Vide uniquement la section courante (apres confirmation).
-function supprimerSectionG(groupe, oCourant) {
-  confirmerAction(
-    'Supprimer cette section ?',
-    'Supprimer toutes les informations de cette section ?',
-    'Supprimer', 'btn-danger',
-    function () {
-      var s = dossier[groupe.cle[oCourant]];
-      groupe.champs.forEach(function (f) { s[f] = ''; });
-      if (groupe.viderDispo && Array.isArray(s.dispo)) { s.dispo = []; }
-      pageRevelation();
-    }
-  );
-}
 // Fenetre d'import : copie les champs (pas la disponibilite) d'une autre section
 // vers la section courante, sans reference partagee.
 function ouvrirImportG(groupe, oCourant) {
@@ -8244,7 +8008,6 @@ function ouvrirImportG(groupe, oCourant) {
 
 // Adaptateurs immersion : memes noms qu'avant, delegant au systeme generique.
 function autresSectionsRenseignees(o) { return autresSectionsG(GROUPE_IMMERSION, o); }
-function supprimerSectionDetails(o) { supprimerSectionG(GROUPE_IMMERSION, o); }
 function ouvrirImportDetails(o) { ouvrirImportG(GROUPE_IMMERSION, o); }
 
 function wireObjectifDetails(rerender) {
@@ -9992,32 +9755,6 @@ function pastilleMetierCandidatHTML(nom) {
     '</span>';
 }
 
-// TACHE (retour utilisateur : integrer ce message dans le bandeau "Domaine
-// cible"/"Métier cible" plutot qu'un bandeau separe redondant plus bas sur
-// la page) : contenu seul (sans le wrapper .banniere-je-postule), reutilise
-// par banniereDomaineCible()/banniereMetierCible() ci-dessous, qui
-// l'enveloppent elles-memes dans le meme style visuel qu'avant.
-function banniereJePostuleContenu() {
-  if (dossier.metierCible) {
-    // TACHE (retour utilisateur : retirer les couleurs bleu/jaune) : le
-    // candidat ne doit jamais voir si son metier est "reconnu" ou non par le
-    // referentiel -- meme bandeau, quelle que soit l'origine du metier.
-    return '<div class="banniere-je-postule-titre">&#128640; Votre candidature est prête</div>' +
-      '<p class="mb-1">Votre candidature sera automatiquement personnalisée pour le métier sélectionné : ' +
-      '<strong>' + dossier.metierCible + '</strong>.</p>' +
-      '<p class="mb-0">Votre CV, votre lettre de motivation et votre préparation à l’entretien seront adaptés ' +
-      'afin de mettre en valeur les compétences, les qualités et les attentes spécifiques de ce métier.</p>';
-  }
-  if (dossier.secteurCible) {
-    return '<div class="banniere-je-postule-titre">&#128640; Votre candidature est prête</div>' +
-      '<p class="mb-1">Votre candidature sera automatiquement personnalisée pour le secteur sélectionné : ' +
-      '<strong>' + echapperAttribut(dossier.secteurCible) + '</strong> (pas un métier précis, utile par exemple ' +
-      'pour postuler auprès d’agences d’intérim, sur plusieurs métiers).</p>' +
-      '<p class="mb-0">Votre CV, votre lettre de motivation et votre préparation à l’entretien seront adaptés ' +
-      'afin de mettre en valeur les compétences, les qualités et les attentes spécifiques de ce secteur.</p>';
-  }
-  return '';
-}
 // TACHE (avertissement metier cible) : si la personne clique sur "Passer a
 // l'action" (page Potentiel) sans avoir renseigne de metier ni de secteur
 // cible, un avertissement propose de choisir un metier maintenant (retour en
@@ -11027,6 +10764,7 @@ function pageMetiersDuSecteur() {
       var fl = _secteurListeFlags;
       _ficheMetierNom = nomChoisi; _ficheMetierCandidater = fl.c; _ficheMetierChoix = fl.ch; _ficheMetierRerender = fl.re; _ficheMetierDepuisCandidater = false;
       _secteurListeSans = nomChoisi;
+      if (typeof pmfRemplacerFiche === 'function') { pmfRemplacerFiche(nomChoisi); }
       while (pileAvant.length && (pileAvant[pileAvant.length - 1] === 'fiche-metier' || pileAvant[pileAvant.length - 1] === 'metiers-du-secteur')) { pileAvant.pop(); }
       naviguerVers('fiche-metier');
     } else {
@@ -11461,53 +11199,6 @@ function contenuMetiersQuiRecrutent() {
   if (!noms.length) { return intro + '<p class="text-muted small mb-0">Aucun métier disponible avec ces critères pour le moment.</p>' + pourquoi; }
   return intro + _cmLignesMetiersHTML(noms) + pourquoi;
 }
-// Sous-section 3 : "Ajouter un metier" -- moteur de recherche intelligent
-// (rechercherMetiersPourAjout, meme moteur que la barre de recherche ERIP).
-// Seule la zone de resultats se rafraichit a la frappe (pas toute la page),
-// pour ne jamais perdre le focus du champ.
-function contenuAjouterMetier() {
-  return '<p class="mb-2">Recherchez un métier, une compétence, une valeur, ou décrivez ce que vous cherchez :</p>' +
-    '<input type="text" class="form-control form-control-sm mb-2" id="rechercheAjoutMetierInput" placeholder="Ex : boulanger, travailler dehors, autonomie...">' +
-    '<div id="resultatsAjoutMetier"></div>';
-}
-function wireAjouterMetier(rerender) {
-  var input = document.getElementById('rechercheAjoutMetierInput');
-  var zoneResultats = document.getElementById('resultatsAjoutMetier');
-  if (!input || !zoneResultats) { return; }
-
-  // TACHE (correction, intuitivite) : ajout au clic direct sur un resultat
-  // (comme la barre de recherche de l'accueil), pas de bouton "Ajouter"
-  // separe -- avec le lien fiche ROME sur chaque resultat.
-  function rafraichirResultats() {
-    var texte = input.value;
-    var resultats = rechercherMetiersPourAjout(texte);
-    zoneResultats.innerHTML = resultats.length
-      ? resultats.map(function (m) {
-          var lienRome = m.rome
-            ? '<a href="' + lienFicheROME(m) + '" target="_blank" rel="noopener" class="ms-2" title="Voir la fiche ROME">&#128279;</a>'
-            : '';
-          return '<div class="option-metier-ajout" data-metier-ajout-direct="' + echapperAttribut(m.nom) + '">' +
-            '<span>&#10133; ' + m.nom + '</span>' + lienRome + '</div>';
-        }).join('')
-      : (normaliserTexte(texte).trim().length >= 2 ? '<p class="text-muted small">Aucun métier trouvé.</p>' : '');
-    zoneResultats.querySelectorAll('[data-metier-ajout-direct]').forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        if (e.target.closest('a')) { return; } // clic sur le trombone ROME : ne pas ajouter
-        var nom = this.dataset.metierAjoutDirect;
-        if (dossier.metiersAjoutes.indexOf(nom) === -1) { dossier.metiersAjoutes.push(nom); }
-        var idxExclu = dossier.metiersExclus.indexOf(nom);
-        if (idxExclu !== -1) { dossier.metiersExclus.splice(idxExclu, 1); }
-        invaliderCacheMetiersRecommandes();
-        // TACHE (correction bug, doublon Metiers recommandes / Autres pistes) :
-        // resynchronise le cache des pistes avec le NOUVEAU tirage de
-        // metiersRecommandes() (pas seulement le metier ajoute).
-        resynchroniserPistesCache();
-        rerender();
-      });
-    });
-  }
-  input.addEventListener('input', rafraichirResultats);
-}
 
 // TACHE (refonte Potentiel, Etape B) : configuration reelle du bloc "Metiers
 // recommandes". Resume = liste des metiers recommandes (compteur personnalise,
@@ -11834,17 +11525,6 @@ function wireCompetencesCliquablesGlobal(rerender) {
       ouvrirDescriptifCompetence(nom, rerender);
     });
   });
-}
-
-// TACHE (refonte parcours guide, sous-etape 4.2) : contenuListeCompetences()
-// (liste plate de pastilles cliquables, sans retrait) a ete remplacee par
-// contenuCompetencesProfilFamille() plus bas -- CONFIG_BLOC_PROFIL etait son
-// unique appelant.
-function resumeProfil() {
-  var se = savoirEtreActuels().map(function (c) { return { label: c, classe: 'bg-success' }; });
-  var sf = savoirFaireActuels().map(function (c) { return { label: c, classe: 'bg-primary' }; });
-  var sv = obtenirSavoirs().map(function (c) { return { label: c, classe: 'bg-info' }; });
-  return se.concat(sf).concat(sv);
 }
 
 // TACHE (refonte parcours guide, etape 4, sous-etape 4.2, maquette
@@ -12362,19 +12042,6 @@ var CONFIG_BLOC_COMPETENCES_CV = {
 var _pistesCache = null;
 function invaliderCachePistes() { _pistesCache = null; }
 
-// TACHE (correction bug, doublon Metiers recommandes / Autres pistes) :
-// chaque fois que metiersRecommandes() est recalculee entierement (nouveau
-// tirage aleatoire ou nouvelle exclusion en masse), purge du cache des
-// pistes tout metier qui viendrait desormais chevaucher les recommandes --
-// pas seulement le metier explicitement ajoute/retire, car un nouveau tirage
-// peut faire apparaitre n'importe quel autre metier deja present cote pistes.
-function resynchroniserPistesCache() {
-  if (_pistesCache) {
-    var recommandes = metiersRecommandes();
-    _pistesCache = _pistesCache.filter(function (nom) { return recommandes.indexOf(nom) === -1; });
-  }
-}
-
 // TACHE (chantier "Candidater depuis la recherche + secteurs", sous-lot 1,
 // 2026-09-04) : les 2 listes "connaissance generale" (metiers saisonniers /
 // alimentaires, metiers qui recrutent generalement) filtraient jusqu'ici sur
@@ -12438,9 +12105,6 @@ function contenuMetiersSaisonnierAlimentaire() {
     _cmBoutonModule('saisonniers', '', 'Comprendre ces métiers', 'bi-compass') + '</div>';
   if (!noms.length) { return intro + '<p class="text-muted small mb-0">Aucun métier disponible avec ces critères pour le moment.</p>' + comprendre; }
   return intro + _cmLignesMetiersHTML(noms) + comprendre;
-}
-function resumePistes() {
-  return pistesRecommandees().map(function (nom) { return { label: nom }; });
 }
 function resumeOnSuppressionPistes(idx) {
   var noms = pistesRecommandees();
@@ -13689,12 +13353,6 @@ function contenuMobilite(options) {
   return html;
 }
 
-// Conservee pour compatibilite (plus appelee par pageProjet depuis l'Etape B).
-function blocMobilite() {
-  return '<div class="cv-section mt-4' + (doitMettreEnEvidence('mobilite') ? ' a-completer' : '') + '" id="blocMobiliteCible"><h5>&#128663; Mobilite</h5>' +
-    contenuMobilite() + '</div>';
-}
-
 // TACHE (Tache 1 : formations en tableau) : formulaire d'AJOUT (plus une
 // selection unique). Le niveau choisi par pastille + l'intitule + l'annee
 // forment un brouillon (brouillonFormationEnCours, jamais ecrit directement
@@ -14201,18 +13859,6 @@ function contenuFormations() {
     'Renseignez l\'intitulé exact et l\'année d\'obtention pour valider.</p></div>';
 }
 
-// Conservee pour compatibilite (plus appelee par pageProjet depuis l'Etape C).
-function blocFormations() {
-  var formHtml = dossier.formations.map(function (f, i) {
-    var label = libelleFormation(f) + (f.annee ? ' (' + f.annee + ')' : '');
-    return '<div class="cv-item"><div><strong>' + label + '</strong>' +
-      '</div><span class="remove-item" data-index="' + i + '" data-type="form">&#10005;</span></div>';
-  }).join('');
-  return '<div class="cv-section mt-4' + (doitMettreEnEvidence('formation') ? ' a-completer' : '') + '" id="blocFormationCible"><h5>&#127891; Formations et diplomes</h5>' +
-    (formHtml || '<p class="text-muted">Aucune formation.</p>') +
-    contenuFormations() + '</div>';
-}
-
 // Liste des metiers recommandes (saisis d'abord, puis moteur), max 10
 // TACHE (refonte Potentiel, Etape B) : un seul moteur de recherche intelligent
 // utilise partout dans l'application (demande explicite). Combine la
@@ -14296,30 +13942,6 @@ function metiersRecommandes() {
   return _metiersRecommandesCache;
 }
 function invaliderCacheMetiersRecommandes() { _metiersRecommandesCache = null; }
-
-// Bloc metiers recommandes : selectionnables un a la fois pour cibler le CV
-function blocMetiersRecommandes() {
-  var liste = metiersRecommandes();
-  if (liste.length === 0) { return ''; }
-  var chips = liste.map(function (nom) {
-    var fiche = metierParNom(nom);
-    var actif = dossier.metierCible === nom ? 'metier-actif' : '';
-    var lien = fiche
-      ? '<a href="' + lienFicheROME(fiche) + '" target="_blank" rel="noopener" class="rome-link" title="Fiche France Travail (ROME ' + fiche.rome + ')">&#128279;</a>'
-      : '';
-    return '<span class="metier-chip ' + actif + '" data-metier-cible="' + nom + '">' + nom + ' ' + lien + '</span>';
-  }).join('');
-  return '<div class="mt-4' + (doitMettreEnEvidence('metier') ? ' a-completer' : '') + '" id="blocMetiersRecommandes"><h4>&#128188; Métiers recommandés pour vous</h4>' +
-    '<p class="text-muted small">Choisissez un metier ci-dessous pour personnaliser votre CV a ce poste. ' +
-    'Une fois votre CV realise, revenez sur cette page pour selectionner un autre metier et generer un nouveau CV cible. ' +
-    'Cliquez sur le lien pour voir la fiche France Travail.</p>' +
-    '<div class="metiers-chips">' + chips + '</div>' +
-    (dossier.metierCible
-      ? '<p class="mt-2 small text-success">Metier vise pour le CV : <strong>' + dossier.metierCible + '</strong></p>'
-      : '<p class="mt-2 small"><strong>Si vous ne choisissez pas de metier precis, votre CV sera general, ' +
-        'oriente vers les metiers recommandes ci-dessus.</strong></p>') +
-    '</div>';
-}
 
 // NOTE (nettoyage code mort, 2026-09-10) : blocTypeCV() (choix « CV general /
 // CV specifique ») + blocPersonnaliserCandidature() + la var
@@ -14669,16 +14291,6 @@ function bilanEntrerPreparation(cvDejaRelu) {
     ? { relectureFaite: true, situationTouchee: false, cvTexte: cvDejaRelu }
     : { relectureFaite: false, situationTouchee: false, cvTexte: null };
   naviguerVers('bilan');
-}
-
-function bilanViderCachesUI() {
-  _bilanStatutsCorrection = {};
-  _bilanPropositionsParRecommandation = {};
-  bilanReinitialiserEtatBilan();
-  // TACHE (bloc 3.2 / DEC-2) : l'avancement persiste des corrections se
-  // remet a zero EXACTEMENT quand le cache d'interface le fait (nouvelle
-  // analyse) -- jamais un etat de progression rattache a un ancien diagnostic.
-  dossier.bilanAvancementCorrection = {};
 }
 
 // TACHE (bloc 3.2 / DEC-2) : miroir persiste d'une ecriture de
@@ -15270,7 +14882,11 @@ function construireFeuilleLettreGabarit() {
 // Ouvre la boite d'impression du navigateur sur ce document (iframe cachee, comme le PDF du CV) ; le nom propose est « NOM_lettre-de-motivation ».
 // PDF de la fiche d'entretien : meme principe que la lettre (le Word natif de la fiche affiche par docx-preview, puis la boite d'impression du navigateur).
 function construireHtmlImpressionEntretien() {
+  // La présentation choisie (consigne 1057) ; « La fiche simple » passe par le Word, comme avant.
+  var choix = typeof peChoix === 'function' ? peChoix(dossier) : null;
+  if (choix && choix.presentation && choix.presentation !== 'fiche') { return Promise.resolve(peHtmlDocument(dossier, choix.presentation, peOptions(choix))); }
   var etat = etatApercuInline.entretien || {};
+  if (choix) { etat.couleur = choix.couleur === 'parties' ? null : choix.couleur; }
   return genererDocxNatifEntretienFormat(etat.modele || 'clair', etat.couleur || null, etat.formatPage || 'A4').then(sectionsLettreDepuisDocx).then(function (rendu) {
     return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche d’entretien</title><style>' + rendu.styles +
       '\n@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' + CSS_IMPRESSION_LETTRE_DOCX +
@@ -15544,16 +15160,6 @@ function wireRectangleRelectureIA(rerender) {
 // Le prompt cv.md ne demande plus, dans la première réponse, les missions des formations, des certifications ni des loisirs. Il fait écrire à l'assistant, après le bloc,
 // la question « Voulez-vous le complément de CV ? » ; si la personne répond oui, il renvoie un second bloc limité à ces trois clés. Cette zone le reçoit et le FUSIONNE
 // avec ce qui est déjà reçu (jamais rien d'écrasé : une entrée de même intitulé est remplacée, les autres sont ajoutées).
-function _complementFusionnerListe(actuelle, nouvelle, cle) {
-  var liste = Array.isArray(actuelle) ? actuelle.slice() : [];
-  var norm = function (t) { return (typeof normaliserTexte === 'function') ? normaliserTexte(t || '') : String(t || '').toLowerCase().trim(); };
-  (nouvelle || []).forEach(function (n) {
-    var i = -1;
-    liste.forEach(function (e, k) { if (i === -1 && e && n && norm(e[cle]) === norm(n[cle])) { i = k; } });
-    if (i === -1) { liste.push(n); } else { liste[i] = n; }
-  });
-  return liste;
-}
 // Clés du complément de CV (second message) : listes d'objets rangées par une clé d'identité, objets entiers, couleurs.
 var COMPLEMENT_CV_LISTES = [
   { cle: 'formationsAvecMissions', id: 'intitule', libelle: ['formation', 'formations'], norm: function (v) { return normaliserFormationsAvecMissionsIA(v); } },
@@ -15697,32 +15303,6 @@ function complementCVImportable() {
 function complementCVAjoutable() {
   if (complementCVImportable()) { return true; }
   return !!(typeof dossier !== 'undefined' && dossier && !dossier._origineReformuler && !dossier.complementCVAjoute && typeof reponseIAImportee === 'function' && reponseIAImportee('cv'));
-}
-// Libellé du bouton « Continuer » : tant que le complément proposé n'est pas ajouté, il le dit clairement (décision de Denis, 2026-10-10).
-function libelleContinuerComplementCV(libelleHabituel) {
-  return complementCVEnAttente() ? '<span class="nom-tel">Sans le complément</span><span class="nom-large">Continuer sans le complément</span> &#8594;' : libelleHabituel;
-}
-function htmlBanniereComplementCV() {
-  if (!complementCVEnAttente()) { return ''; }
-  // Bandeau d'étape (retour Denis 2026-10-19) : la personne voit que c'est la 2e partie de la réponse de l'assistant, pas la même étape.
-  // Les explications, les étapes et le collage sont dans la fenêtre commune (mode complément, dette B.17, 2026-10-28).
-  return '<div class="complement-cv-banniere" role="note"><p class="complement-cv-etape">&Eacute;tape 2 sur 2 : le compl&eacute;ment</p>' +
-    htmlCollageUniquePage('ComplementBandeau') + '</div>';
-}
-// Affiche la bannière en haut d'une page déjà dessinée (page Vos documents, où la personne atterrit après l'import).
-function injecterBanniereComplementCV(rerender) {
-  if (!complementCVEnAttente()) { return; }
-  var app = document.getElementById('app');
-  if (!app || app.querySelector('.complement-cv-banniere')) { return; }
-  var div = document.createElement('div');
-  div.innerHTML = htmlBanniereComplementCV();
-  if (div.firstChild) {
-    var banniere = div.firstChild;
-    app.insertBefore(banniere, app.firstChild);
-    wireComplementCV(rerender || pageResultats);
-    // La personne atterrit parfois plus bas dans la page : on l'amène sur la consigne, jamais à côté sans la voir.
-    setTimeout(function () { try { banniere.scrollIntoView({ block: 'start' }); } catch (e) { /* rien */ } }, 150);
-  }
 }
 // ---------------- Écran « Étape 2 sur 2 : le complément » (retour Denis 2026-10-19) ----------------
 // Après la 1re partie, AVANT la page de création du CV : la personne choisit d'importer la 2e partie ou de passer. Passer reste toujours possible plus tard (bouton
@@ -16358,14 +15938,6 @@ function stylePastilleInline(actif) {
       ? 'background:var(--accent);color:#fff;border:2px solid var(--accent);'
       : 'background:var(--bg-subtle);color:var(--text-strong);border:2px solid var(--border);');
 }
-function pastillesSelection(champ, options, valeurActuelle) {
-  return options.map(function (opt) {
-    var actif = (opt.valeur === valeurActuelle);
-    return '<button type="button" class="pastille-selection" data-pastille-champ="' + champ + '" ' +
-      'data-pastille-valeur="' + opt.valeur + '" aria-pressed="' + actif + '" style="' + stylePastilleInline(actif) + '">' +
-      opt.label + '</button>';
-  }).join('');
-}
 
 // TACHE (page Action, "champs standardises") : uniformise les champs texte
 // de la page (hauteur/police), majuscule automatique en premiere position,
@@ -16432,56 +16004,6 @@ function activerChampsStandardises(racine) {
   Array.prototype.slice.call(racine.querySelectorAll('textarea')).forEach(function (zone) {
     zone.style.cssText += 'font-size:1rem;padding:0.5rem 0.75rem;';
   });
-}
-
-// id : identifiant unique du bloc ; titre : affiche en gras, toujours visible ;
-// texteIntro : court texte d'invitation, toujours visible sous le titre ;
-// contenuHTML : contenu affiche uniquement lorsque le bloc est ouvert.
-function blocAccordeon(id, titre, texteIntro, contenuHTML, purementInformatif, actionsHeader) {
-  var ouvert = !!etatAccordeon[id];
-  // TACHE (retour utilisateur : "un grand V vert bien visible + la
-  // pyramide refermée un peu transparente/grise, pour ne pas inciter à y
-  // revenir") : une etape explicitement refermee (jamais "jamais
-  // ouverte", voir etatAccordeon[id] === false plutot que undefined) a
-  // forcement deja ete visitee -- soit manuellement, soit automatiquement
-  // en ouvrant l'etape suivante (voir wireAccordeon). "ressources" est
-  // volontairement exclue : ce n'est pas une etape a "terminer".
-  // TACHE (retour utilisateur : "pas normal d'avoir ce message ici, rien
-  // a modifier, c'est juste a titre informatif") : certains accordeons
-  // (Compétences déjà identifiées, Ce qui fait votre valeur) ne sont
-  // que des syntheses generees automatiquement, sans aucune saisie
-  // possible a l'interieur -- "Déjà validé · cliquez pour modifier" y est
-  // trompeur (rien a modifier). purementInformatif=true les exclut du
-  // badge ET du fond vert, qui gardent leur sens sur les vraies etapes
-  // editables (Adaptation au métier, Informations transmises à l’assistant...).
-  var dejaFermee = (!purementInformatif && id !== 'ressources' && etatAccordeon[id] === false);
-  // TACHE (retour utilisateur : "je ferme juste la pyramide sans avoir
-  // continué, et elle affiche 'déjà validé' -- c'est faux") : deux cas
-  // desormais distingues -- "valide" (fermee ET reellement validee via un
-  // clic sur Continuer, voir avancerEtape()) vs "enAttente" (fermee sans
-  // jamais avoir ete validee -- la personne s'est juste arretee ici, par
-  // exemple bloquee ou en pause). Chacun son badge et son fond.
-  var valide = dejaFermee && !!etatAccordeonValide[id];
-  var enAttente = dejaFermee && !valide;
-  var badgeValide = valide
-    ? '<span class="accordeon-badge-valide">&#9989; Déjà validé &middot; cliquez pour modifier</span>'
-    : (enAttente ? '<span class="accordeon-badge-attente">&#128205; Vous êtes ici &middot; continuez à compléter</span>' : '');
-  var classeEtat = valide ? ' accordeon-deja-visitee' : (enAttente ? ' accordeon-en-attente' : '');
-  return '<div class="accordeon' + (ouvert ? ' ouvert' : '') + classeEtat + '">' +
-    // TACHE (retour utilisateur : bouton "Reprendre les choix", en haut a
-    // droite) : rendu en DEHORS du bouton d'entete ci-dessous -- un <button>
-    // ne peut pas en contenir un autre en HTML valide (le navigateur le
-    // sortirait de force, cassant la mise en page). Positionne en absolu
-    // dans le coin superieur droit via .accordeon-actions-coin (style.css),
-    // .accordeon etant deja en position:relative.
-    (actionsHeader ? '<div class="accordeon-actions-coin">' + actionsHeader + '</div>' : '') +
-    '<button type="button" class="accordeon-entete" data-accordeon="' + id + '">' +
-    '<span class="accordeon-titre-groupe"><strong>' + titre + '</strong>' + badgeValide + '</span>' +
-    '<span class="accordeon-fleche">' + (ouvert ? '&#9650;' : '&#9660;') + '</span>' +
-    '</button>' +
-    (texteIntro ? '<p class="text-muted small accordeon-intro">' + texteIntro + '</p>' : '') +
-    (ouvert ? '<div class="accordeon-corps">' + contenuHTML + '</div>' : '') +
-    '</div>';
 }
 
 // Cablage generique : a appeler apres le rendu de la page contenant un ou
@@ -18396,57 +17918,6 @@ function boutonReprendrePreferencesHTML(docActif) {
     '</button>';
 }
 
-// TACHE (redesign section "Expérience professionnelle", retour utilisateur :
-// cohérence graphique/fonctionnelle entre les 3 parcours qui atterrissent sur
-// pageResultats() -- nouveau/maj/Découverte, tous via naviguerVers('resultats'))
-// : une expérience (saisie a la main OU fusionnee depuis un import CV valide,
-// meme tableau dossier.experiences dans les deux cas) s'affiche desormais en
-// carte verte avec la croix de suppression a GAUCHE (avant le poste) et le
-// bouton Modifier a DROITE -- un seul rendu partage entre la page principale
-// et la liste vivante de la fenetre d'ajout ci-dessous, jamais duplique.
-// TACHE (chantier "editeur unique experiences/experiencesPerso", 2026-08-22,
-// DECISION DE DENIS) : e.poste (dossier.experiences) OU e.intitule
-// (dossier.experiencesPerso) -- meme carte, jamais 2 rendus.
-// entreprise/lieu restent absents pour experiencesPerso (filtres naturellement).
-function texteCarteExperience(e) {
-  var titre = e.poste || e.intitule || '';
-  var sousTitre = [e.entreprise, e.lieu ? '(' + e.lieu + ')' : ''].filter(Boolean).join(' ');
-  var ligneDate = e.dateDebut ? ('<br><small>' + e.dateDebut + ' &rarr; ' + (e.dateFin || 'En cours') + '</small>') : '';
-  return '<strong>' + titre + '</strong>' + (sousTitre ? ' - ' + sousTitre : '') + ligneDate +
-    (e.missions ? '<br><small class="text-muted">' + e.missions + '</small>' : '');
-}
-// contexte : 'page' (carte de la page principale -- croix cablee par
-// wireRemoveItems() deja existante, Modifier ouvre l'editeur d'experiences
-// EN LIGNE du parcours guide pre-positionne sur cette experience
-// (ouvrirFenetreExperienceProInline), toujours dossier.experiences) ou
-// 'modale' (carte de la liste en haut de la fenetre d'ajout -- croix et
-// Modifier cables par cablerFenetreExperiences()).
-// TACHE (chantier "editeur unique experiences/experiencesPerso", 2026-08-22,
-// DECISION DE DENIS, verification d'architecture prealable faite) : `liste`
-// optionnel, defaut 'experiences' (retrocompatible, le contexte 'page' ne le
-// fournit jamais). Contexte 'modale' porte desormais liste+index dans 2
-// attributs distincts (jamais l'index seul) -- sans ca, une carte
-// experiences[0] et une carte experiencesPerso[0] partageraient le meme id,
-// meme piege deja identifie et corrige pour le selecteur du Parcours 3.
-function construireCarteExperience(e, i, contexte, liste) {
-  liste = liste || 'experiences';
-  var attrCroix = (contexte === 'modale')
-    ? ' data-retirer-exp-modale-liste="' + liste + '" data-retirer-exp-modale-index="' + i + '"'
-    : ' data-index="' + i + '" data-type="exp"';
-  var attrModifier = (contexte === 'modale')
-    ? ' data-modifier-exp-modale-liste="' + liste + '" data-modifier-exp-modale-index="' + i + '"'
-    : ' data-modifier-exp-page="' + i + '"';
-  // TACHE (Vague 1, point 7 -- terminologie, A-014/EX-31) : "Modifier" seul
-  // etait le seul des 3 boutons d'action sur une experience a rester
-  // generique -- "Ajoutez vos expériences" (pageResultats()) et le titre
-  // "Modifier cette expérience" de la fenetre ouverte par ce bouton
-  // (ouvrirFenetreModifierExperienceUnique()) le sont deja tous les deux.
-  // La croix de suppression garde son title/aria-label explicite pour la
-  // meme raison (elle etait muette jusqu'ici, aucun texte du tout).
-  return '<div class="cv-item cv-item-ajoutee"><div><span class="remove-item me-2" title="Supprimer cette expérience" aria-label="Supprimer cette expérience"' + attrCroix + '>&#10005;</span>' +
-    texteCarteExperience(e) + '</div>' +
-    '<button type="button" class="btn btn-sm btn-outline-success ms-2"' + attrModifier + '><i class="bi bi-pencil-square"></i> Modifier cette expérience</button></div>';
-}
 // TACHE (chantier "editeur unique experiences/experiencesPerso", 2026-08-22,
 // DECISION DE DENIS) : `liste` optionnel, defaut 'experiences' (comportement
 // 100% inchange pour ouvrirFenetreModifierExperienceUnique() sur une
@@ -18503,13 +17974,6 @@ function lireChampsFormulaireExperience(liste) {
     missions: document.getElementById('expMissions').value.trim()
   };
 }
-// TACHE (retour utilisateur, fenetre experiences) : Poste + Annee de debut
-// lus DIRECTEMENT dans le DOM (pas depuis dossier.experiences) -- reflete
-// donc aussi un brouillon en cours de saisie, jamais encore ajoute/enregistre.
-function brouillonExperienceEstValide() {
-  var champPoste = document.getElementById('expPoste');
-  return !!(champPoste && champPoste.value.trim() && lireValeurAnnee('expDateDebut'));
-}
 function cablerMajusculeAutoMissions(champ) {
   if (!champ) { return; }
   champ.addEventListener('input', function () {
@@ -18549,223 +18013,6 @@ var _afficherFormulaireAjoutExperience = null;
 // present) pour ne jamais ramener de force sur cette page si la personne
 // a navigue ailleurs pendant ces 15 secondes.
 var _pulseExperiencesJusquA = null;
-// TACHE (chantier "editeur unique experiences/experiencesPerso", 2026-08-22,
-// DECISION DE DENIS -- "une seule regle metier, un seul editeur, le meme
-// principe liste+index de bout en bout") : combine desormais
-// dossier.experiences ET dossier.experiencesPerso dans la MEME fenetre --
-// jamais 2 editeurs distincts. Ordre : chaque liste garde son ordre interne
-// (jamais de tri/interclassement par date -- validé avec Denis), le bloc
-// "experiences" precede toujours le bloc "experiencesPerso". Sous-titres de
-// section affiches SEULEMENT si les 2 listes ont du contenu (decision de
-// Denis : interface legere pour le cas courant, une seule liste utilisee).
-function construireContenuFenetreExperiences() {
-  var enEdition = (_indexExperienceEnEditionFenetre !== null);
-  function carteSiPasEnEdition(e, i, liste) {
-    if (enEdition && _indexExperienceEnEditionFenetre.liste === liste && _indexExperienceEnEditionFenetre.index === i) { return ''; }
-    return construireCarteExperience(e, i, 'modale', liste);
-  }
-  var cartesPro = (dossier.experiences || []).map(function (e, i) { return carteSiPasEnEdition(e, i, 'experiences'); }).join('');
-  var cartesPerso = (dossier.experiencesPerso || []).map(function (e, i) { return carteSiPasEnEdition(e, i, 'experiencesPerso'); }).join('');
-  var afficherSousTitres = (dossier.experiences || []).length > 0 && (dossier.experiencesPerso || []).length > 0;
-  var listeHtml =
-    (afficherSousTitres && cartesPro ? '<p class="small fw-bold text-muted mb-1 mt-2">&#128188; Expériences professionnelles</p>' : '') +
-    (cartesPro ? '<div class="mb-2">' + cartesPro + '</div>' : '') +
-    (afficherSousTitres && cartesPerso ? '<p class="small fw-bold text-muted mb-1 mt-2">&#128587; Expériences personnelles</p>' : '') +
-    (cartesPerso ? '<div class="mb-2">' + cartesPerso + '</div>' : '');
-
-  var listeEnCours = enEdition ? _indexExperienceEnEditionFenetre.liste : _afficherFormulaireAjoutExperience;
-  var valeursForm = enEdition
-    ? (_indexExperienceEnEditionFenetre.liste === 'experiencesPerso' ? dossier.experiencesPerso[_indexExperienceEnEditionFenetre.index] : dossier.experiences[_indexExperienceEnEditionFenetre.index])
-    : {};
-  // TACHE (retour utilisateur : "j'ai terminé, je valide" actif meme quand
-  // rien n'a ete renseigne, trompeur") : "rien a renseigner" -- desormais
-  // les 2 listes combinees, aucune experience nulle part ET le brouillon en
-  // cours (titre + annee de debut) pas encore rempli -- propose une action
-  // neutre a la place, jamais un bouton de validation vide de sens.
-  var totalExperiences = (dossier.experiences || []).length + (dossier.experiencesPerso || []).length;
-  var titreBrouillon = valeursForm.poste || valeursForm.intitule;
-  var rienARenseigner = totalExperiences === 0 && !(titreBrouillon && valeursForm.dateDebut);
-  // TACHE (point 10, stabilisation Bilan priorite 3, 2026-08-22, revu sur
-  // retour de Denis) : formulaire affiche SEULEMENT si edition en cours ou
-  // ajout explicitement demande -- meme la toute premiere experience reste
-  // derriere le bouton, liste vide ou non.
-  var afficherFormulaire = enEdition || !!_afficherFormulaireAjoutExperience;
-  var pied = '<hr class="my-4">' +
-    '<div class="text-end"><button type="button" class="btn ' + (rienARenseigner ? 'btn-outline-secondary' : 'btn-success') + '" id="btnTermineExperiences">' +
-    (rienARenseigner ? '&#128075; Je n’ai rien à renseigner' : '&#9989; J’ai terminé, je valide mes expériences') + '</button></div>';
-  var corpsListe = listeHtml || '<p class="text-muted small fst-italic">Aucune expérience ajoutée pour l’instant.</p>';
-
-  if (!afficherFormulaire) {
-    return corpsListe +
-      // TACHE (chantier "editeur unique", 2026-08-22, DECISION DE DENIS) :
-      // 2 boutons distincts (jamais une boite de dialogue intermediaire,
-      // "beaucoup plus clairs") -- la personne choisit la nature de
-      // l'experience AVANT de commencer a la remplir, jamais un choix
-      // ambigu a poser au milieu du formulaire.
-      '<div class="text-center d-flex gap-2 justify-content-center flex-wrap">' +
-      '<button type="button" class="btn btn-outline-primary btn-sm" id="btnAfficherAjoutExpFenetrePro">&#10133; Ajouter une expérience professionnelle</button>' +
-      '<button type="button" class="btn btn-outline-primary btn-sm" id="btnAfficherAjoutExpFenetrePerso">&#10133; Ajouter une expérience personnelle</button>' +
-      '</div>' + pied;
-  }
-  return corpsListe +
-    (enEdition ? '<p class="small text-muted mb-1">Modification de l’expérience sélectionnée :</p>' : '') +
-    construireChampsFormulaireExperience(valeursForm, listeEnCours) +
-    '<div class="d-flex gap-2 mt-2">' +
-    // TACHE (retour utilisateur : "+ Ajouter" trop neutre, ne dit pas
-    // qu'on pourra en ajouter d'autres ensuite) : libelle plus explicite,
-    // pulse des que le titre + Annee de debut sont remplis (voir
-    // brouillonExperienceEstValide()/majPulseEtBoutonTermine() -- cablage
-    // dans cablerFenetreExperiences()).
-    '<button class="btn btn-primary btn-sm' + ((!enEdition && titreBrouillon && valeursForm.dateDebut) ? ' pulse-ajouter-attention' : '') + '" id="btnValiderExpFenetre">' +
-    (enEdition ? 'Enregistrer la modification' : 'J’ajoute cette expérience') + '</button>' +
-    // TACHE (point 10) : "Annuler" desormais toujours disponible des que le
-    // formulaire est affiche (edition OU ajout, liste vide ou non) -- seul
-    // moyen de revenir a l'etat replie sans ajouter.
-    '<button class="btn btn-outline-secondary btn-sm" id="btnAnnulerEditionExpFenetre">Annuler</button>' +
-    '</div>' + pied;
-}
-// TACHE (retour utilisateur) : mise a jour EN DIRECT (sans rerender complet,
-// qui casserait la frappe en cours) du bouton "+Ajouter"/"Terminé" a chaque
-// caractere tape -- appelee par les ecouteurs input/change ci-dessous.
-function majPulseEtBoutonTermine() {
-  var valide = brouillonExperienceEstValide();
-  var btnAjouter = document.getElementById('btnValiderExpFenetre');
-  if (btnAjouter && _indexExperienceEnEditionFenetre === null) {
-    btnAjouter.classList.toggle('pulse-ajouter-attention', valide);
-  }
-  var btnTermine = document.getElementById('btnTermineExperiences');
-  if (btnTermine) {
-    var totalExperiences = (dossier.experiences || []).length + (dossier.experiencesPerso || []).length;
-    var rienARenseigner = totalExperiences === 0 && !valide;
-    btnTermine.className = 'btn ' + (rienARenseigner ? 'btn-outline-secondary' : 'btn-success');
-    btnTermine.innerHTML = rienARenseigner ? '&#128075; Je n’ai rien à renseigner' : '&#9989; J’ai terminé, je valide mes expériences';
-  }
-}
-// TACHE (Atelier CV, Phase 4, 2026-08-22) : callbacks optionnels --
-// permet la reutilisation dans 2 contextes (page Action ET sous-ecran
-// interne de l'Atelier CV) sans forker cette fonction, meme patron que
-// construireBoutonsFormatPage(type, idSuffixe, apresChangement). Sans
-// argument (tous les appelants existants), comportement 100% identique
-// a avant : chaque modification rappelle pageResultats(), "Termine" ferme
-// la fenetre puis rappelle pageResultats().
-function cablerFenetreExperiences(apresChangement, onTerminer) {
-  apresChangement = apresChangement || pageResultats;
-  onTerminer = onTerminer || function () { fermerFenetreERIP(); pageResultats(); };
-  var racine = document.getElementById('fenetreERIP');
-  if (!racine) { return; }
-  activerChampsStandardises(racine);
-  cablerMajusculeAutoMissions(document.getElementById('expMissions'));
-  var champPoste = document.getElementById('expPoste');
-  if (champPoste) { champPoste.focus(); champPoste.addEventListener('input', majPulseEtBoutonTermine); }
-  var champDateDebutModale = document.getElementById('expDateDebutAnnee');
-  if (champDateDebutModale) { champDateDebutModale.addEventListener('change', majPulseEtBoutonTermine); }
-  // TACHE (chantier "editeur unique experiences/experiencesPerso", 2026-08-22,
-  // DECISION DE DENIS) : cle DOM et tableau cible determines par liste+index
-  // (2 attributs distincts, jamais l'index seul -- voir construireCarteExperience()).
-  function tableauPourListe(liste) { return liste === 'experiencesPerso' ? dossier.experiencesPerso : dossier.experiences; }
-  racine.querySelectorAll('[data-modifier-exp-modale-index]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      _indexExperienceEnEditionFenetre = { liste: this.dataset.modifierExpModaleListe, index: parseInt(this.dataset.modifierExpModaleIndex, 10) };
-      rafraichirFenetreExperiences(apresChangement, onTerminer);
-    });
-  });
-  racine.querySelectorAll('[data-retirer-exp-modale-index]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      var liste = this.dataset.retirerExpModaleListe;
-      var idx = parseInt(this.dataset.retirerExpModaleIndex, 10);
-      tableauPourListe(liste).splice(idx, 1);
-      if (_indexExperienceEnEditionFenetre && _indexExperienceEnEditionFenetre.liste === liste && _indexExperienceEnEditionFenetre.index === idx) { _indexExperienceEnEditionFenetre = null; }
-      rafraichirFenetreExperiences(apresChangement, onTerminer);
-      apresChangement();
-    });
-  });
-  var btnAnnuler = document.getElementById('btnAnnulerEditionExpFenetre');
-  if (btnAnnuler) {
-    btnAnnuler.addEventListener('click', function () {
-      _indexExperienceEnEditionFenetre = null;
-      _afficherFormulaireAjoutExperience = null;
-      rafraichirFenetreExperiences(apresChangement, onTerminer);
-    });
-  }
-  // TACHE (chantier "editeur unique", 2026-08-22, DECISION DE DENIS) : 2
-  // boutons d'ajout distincts (professionnelle/personnelle) -- la personne
-  // choisit la liste AVANT d'ouvrir le formulaire, jamais une bascule au
-  // milieu de la saisie.
-  var btnAfficherAjoutPro = document.getElementById('btnAfficherAjoutExpFenetrePro');
-  if (btnAfficherAjoutPro) {
-    btnAfficherAjoutPro.addEventListener('click', function () {
-      _afficherFormulaireAjoutExperience = 'experiences';
-      rafraichirFenetreExperiences(apresChangement, onTerminer);
-    });
-  }
-  var btnAfficherAjoutPerso = document.getElementById('btnAfficherAjoutExpFenetrePerso');
-  if (btnAfficherAjoutPerso) {
-    btnAfficherAjoutPerso.addEventListener('click', function () {
-      _afficherFormulaireAjoutExperience = 'experiencesPerso';
-      rafraichirFenetreExperiences(apresChangement, onTerminer);
-    });
-  }
-  var btnValider = document.getElementById('btnValiderExpFenetre');
-  if (btnValider) {
-    btnValider.addEventListener('click', function () {
-      var listeActive = _indexExperienceEnEditionFenetre ? _indexExperienceEnEditionFenetre.liste : _afficherFormulaireAjoutExperience;
-      var valeurs = lireChampsFormulaireExperience(listeActive);
-      var titreSaisi = listeActive === 'experiencesPerso' ? valeurs.intitule : valeurs.poste;
-      if (!titreSaisi || !valeurs.dateDebut) {
-        alert('Remplissez au moins le ' + (listeActive === 'experiencesPerso' ? 'intitulé' : 'poste') + ' et l\'année de début.');
-        return;
-      }
-      var tableau = tableauPourListe(listeActive);
-      if (_indexExperienceEnEditionFenetre !== null) { tableau[_indexExperienceEnEditionFenetre.index] = valeurs; }
-      else { tableau.push(valeurs); }
-      _indexExperienceEnEditionFenetre = null;
-      // TACHE (point 10, revu sur retour de Denis, 2026-08-22) : le
-      // formulaire se referme apres chaque ajout -- un clic explicite sur
-      // un des 2 boutons d'ajout est desormais necessaire pour chaque
-      // nouvelle entree, jamais un formulaire qui reste ouvert en continu.
-      _afficherFormulaireAjoutExperience = null;
-      rafraichirFenetreExperiences(apresChangement, onTerminer);
-      apresChangement();
-    });
-  }
-  var btnTermine = document.getElementById('btnTermineExperiences');
-  if (btnTermine) {
-    btnTermine.addEventListener('click', function () {
-      // TACHE (retour utilisateur : "je remplis une expérience, je ne
-      // clique pas sur Ajouter, je clique directement sur Terminé -- elle
-      // disparaît") : le brouillon en cours (ajout OU modification), s'il
-      // est valide (titre + Annee de debut), est enregistre au meme titre
-      // que si "J'ajoute cette expérience"/"Enregistrer la modification"
-      // avait ete cliqué -- jamais perdu silencieusement.
-      if (brouillonExperienceEstValide()) {
-        var listeActive = _indexExperienceEnEditionFenetre ? _indexExperienceEnEditionFenetre.liste : _afficherFormulaireAjoutExperience;
-        if (listeActive) {
-          var valeurs = lireChampsFormulaireExperience(listeActive);
-          var tableau = tableauPourListe(listeActive);
-          if (_indexExperienceEnEditionFenetre !== null) { tableau[_indexExperienceEnEditionFenetre.index] = valeurs; }
-          else { tableau.push(valeurs); }
-        }
-      }
-      onTerminer();
-    });
-  }
-}
-function rafraichirFenetreExperiences(apresChangement, onTerminer) {
-  var corps = document.querySelector('#fenetreERIP .fenetre-erip-corps');
-  if (!corps) { return; }
-  corps.innerHTML = construireContenuFenetreExperiences();
-  cablerFenetreExperiences(apresChangement, onTerminer);
-}
-// TACHE (chantier "editeur unique experiences/experiencesPerso", 2026-08-22,
-// DECISION DE DENIS -- "il n'existe plus deux editeurs differents des
-// experiences dans l'application") : titre generalise, la fenetre montre
-// desormais dossier.experiences ET dossier.experiencesPerso ensemble.
-function ouvrirFenetreExperiences() {
-  _indexExperienceEnEditionFenetre = null;
-  _afficherFormulaireAjoutExperience = null;
-  ouvrirFenetreERIP({ titre: '&#128188; Vos expériences', taille: 'large', contenuHTML: construireContenuFenetreExperiences() });
-  cablerFenetreExperiences();
-}
 // Petite fenetre distincte, ouverte depuis la croix... non, depuis le bouton
 // Modifier d'UNE carte de la page principale -- ne touche que cette seule
 // experience, jamais la liste entiere (contrairement a ouvrirFenetreExperiences()).
@@ -18849,28 +18096,6 @@ function ecouterIdentiteFormat() {
     var f = formaterTelephone(c.value);
     if (f !== c.value) { c.value = f; c.dispatchEvent(new Event('input', { bubbles: true })); c.dispatchEvent(new Event('change', { bubbles: true })); }
   });
-}
-function construireChampsIdentiteFenetre() {
-  var id = dossier.identite;
-  return '<div class="row g-2 align-items-end ligne-prenom-nom">' + champsPrenomNomHTML('identitePrenom', 'identiteNom', id.prenom, id.nom) + '</div>' + notePrenomNomHTML() +
-    '<div class="row g-2 mt-1"><div class="col-md-6"><input type="tel" class="form-control form-control-sm" id="identiteTelephone" placeholder="Téléphone : 06.12.34.56.78" value="' + echapperAttribut(formaterTelephone(id.telephone || '')) + '"></div>' +
-    '<div class="col-md-6"><input type="email" class="form-control form-control-sm" id="identiteEmail" placeholder="Email" value="' + echapperAttribut(id.email || '') + '"></div></div>' +
-    '<div class="row g-2 mt-1"><div class="col-md-8"><input type="text" class="form-control form-control-sm" id="identiteAdresse" placeholder="Adresse" value="' + echapperAttribut(id.adresse || '') + '"></div>' +
-    '<div class="col-md-4"><input type="text" class="form-control form-control-sm" id="identiteCodePostal" placeholder="Code postal" value="' + echapperAttribut(id.codePostal || '') + '"></div></div>' +
-    '<div class="row g-2 mt-1"><div class="col-12"><input type="text" class="form-control form-control-sm" id="identiteVille" placeholder="Ville" value="' + echapperAttribut(id.ville || '') + '"></div></div>' +
-    '<div class="row g-2 mt-1"><div class="col-12"><input type="text" class="form-control form-control-sm" id="identiteLien" placeholder="Lien LinkedIn ou site personnel (à compléter)" value="' + echapperAttribut(id.lien || '') + '"></div></div>';
-}
-function lireChampsIdentiteFenetre() {
-  return {
-    prenom: document.getElementById('identitePrenom').value.trim(),
-    nom: document.getElementById('identiteNom').value.trim(),
-    telephone: document.getElementById('identiteTelephone').value.trim(),
-    email: document.getElementById('identiteEmail').value.trim(),
-    adresse: document.getElementById('identiteAdresse').value.trim(),
-    codePostal: document.getElementById('identiteCodePostal').value.trim(),
-    ville: document.getElementById('identiteVille').value.trim(),
-    lien: (document.getElementById('identiteLien') ? document.getElementById('identiteLien').value.trim() : '')
-  };
 }
 // TACHE (Phase 3, etape 2 -- choix Word/PDF, 2026-08-22) : extraites du
 // meme bloc que ci-dessous (choix Word/PDF de pageResultats()), pur
@@ -18958,7 +18183,7 @@ function htmlGabaritCouleurLettre() {
   var galerie = GABARITS_LETTRE_CO.map(function (g) {
     var actif = g.id === gab.id;
     return '<button type="button" data-gabarit-lettre="' + g.id + '" aria-pressed="' + (actif ? 'true' : 'false') + '" ' +
-      'style="border:2px solid ' + (actif ? 'var(--accent)' : 'var(--border)') + ';background:' + (actif ? 'var(--accent-bg-subtle)' : 'var(--bg-card)') + ';border-radius:10px;padding:0.3rem;text-align:center;font-size:0.875rem;font-weight:600;cursor:pointer;width:112px;">' +
+      'style="border:2px solid ' + (actif ? 'var(--accent)' : 'var(--border)') + ';background:' + (actif ? 'var(--accent-bg-subtle)' : 'var(--bg-card)') + ';color:var(--text-strong);border-radius:10px;padding:0.3rem;text-align:center;font-size:0.875rem;font-weight:600;cursor:pointer;width:112px;">' +
       _miniatureGabaritLettre(g.id, couleurLettreEffectiveCo(g.id, ld.couleur, cvCouleur)) + '<div>' + g.nom + '</div></button>';
   }).join('');
   var COULEURS = (typeof COULEURS_LETTRE_CO !== 'undefined') ? COULEURS_LETTRE_CO : [['Bleu', '1F5FBF'], ['Marine', '0B3D6E'], ['Vert', '2E7D4F'], ['Bordeaux', '8E2A3A'], ['Orange', 'C8641A'], ['Gris', '4A5565']];
@@ -19391,10 +18616,12 @@ function construireContenuExportDocument(type) {
     cv: [{ id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }, { id: 'autre', label: 'Autre' }],
     // Lettre : l'apercu s'ouvre en cliquant dessus (page « La mise en page »), seuls le Word et le texte se recuperent ici (decision 68).
     lettre: [{ id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }],
-    // Fiche d'entretien (25/10/2026, retour Denis) : a l'etape « Exporter », en Word ou en PDF (ou en texte) ; plus d'« Aperçu » ici (il est dans la mise en page).
-    entretien: [{ id: 'pdf-entretien', label: 'Enregistrer en PDF' }, { id: 'pdf-schemas', label: 'Les schémas en PDF' }, { id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }]
+    // Fiche d'entretien (25/10/2026, retour Denis) : a l'etape « Exporter », en PDF (ou en texte) ; plus d'« Aperçu » ici (il est dans la mise en page).
+    // Consigne 1057 : le Word n'existe que pour « La fiche simple » ; les autres presentations sont en PDF seulement.
+    entretien: [{ id: 'pdf-entretien', label: 'Enregistrer en PDF' }, { id: 'docx', label: 'Télécharger en Word' }, { id: 'texte-blocs', label: 'Copier le texte' }]
   };
-  var iconesFormatsExport = { docx: '&#128190;', 'texte-blocs': '&#128203;', autre: '&#128193;', apercu: '&#128269;', 'pdf-entretien': '&#128196;', 'pdf-schemas': '&#128506;&#65039;' };
+  var iconesFormatsExport = { docx: '&#128190;', 'texte-blocs': '&#128203;', autre: '&#128193;', apercu: '&#128269;', 'pdf-entretien': '&#128196;' };
+  var choixFiche = (type === 'entretien' && typeof peChoix === 'function') ? peChoix(dossier) : null;
   var styleExport = '<style>' +
     '.export-jetons{display:flex;flex-wrap:wrap;gap:.4rem;}' +
     '.export-jetons > .pastille-selection{font-size:.9rem;font-weight:600;cursor:pointer;padding:.45rem .95rem;' +
@@ -19406,11 +18633,12 @@ function construireContenuExportDocument(type) {
     'padding:.7rem .95rem;margin-top:.6rem;font-size:.88rem;color:var(--text-strong);}' +
     '#messageTelechargerWord{color:var(--warning);}' +
     '</style>';
-  var listeFormatsExport = (formatsParTypeExport[type] || []).filter(function (f) { return !(f.id === 'docx' && type === 'cv' && _cvSeulementPdfAffiche()); }).map(function (f) {
+  var listeFormatsExport = (formatsParTypeExport[type] || []).filter(function (f) { return !(f.id === 'docx' && type === 'cv' && _cvSeulementPdfAffiche()) && !(f.id === 'docx' && choixFiche && choixFiche.presentation !== 'fiche'); }).map(function (f) {
     var classeIncitation = f.id === 'docx' ? ' pastille-export-docx-incitation' : '';
     var libelleDocx = (f.id === 'docx' && type === 'cv' && etatApercuInline.cv.ongletApercu === 'pdf')
       ? 'Enregistrer en PDF' : f.label;
-    return '<button type="button" class="pastille-selection' + classeIncitation + '" data-format-export="' + f.id + '">' +
+    var pasEncoreChoisi = f.id === 'pdf-entretien' && choixFiche && !(choixFiche.presentation && choixFiche.format);
+    return '<button type="button" class="pastille-selection' + classeIncitation + '" data-format-export="' + f.id + '"' + (pasEncoreChoisi ? ' disabled style="opacity:.5;cursor:not-allowed;"' : '') + '>' +
       (iconesFormatsExport[f.id] || '') + ' ' + libelleDocx + '</button>';
   }).join('');
   var rappelPdfExporter = (type === 'cv' && etatApercuInline.cv.ongletApercu === 'pdf')
@@ -19419,6 +18647,7 @@ function construireContenuExportDocument(type) {
       '</div>'
     : '';
   return styleExport +
+    (choixFiche ? '<p class="mb-2" id="peResume">' + peResume(dossier) + '</p>' : '') +
     '<div class="export-jetons">' +
     (listeFormatsExport || '<span class="text-muted small">Aucun format disponible pour le moment.</span>') +
     '</div>' +
@@ -19711,12 +18940,8 @@ function construireContenuApercuFinalisation(docActif, opts) {
         // (ex. "Modifier le texte" juste au-dessus), plutot qu'un gabarit
         // "pleine largeur" qui pesait trop lourd dans une colonne etroite.
         (docActif === 'lettre' ? htmlCoordonneesDestinataireLettre() : '') +
-        // Lettre : l'apercu se ferme/ouvre en cliquant dessus, « Télécharger » vit dans « Exporter » (decision 68) ; seul l'entretien garde ces 2 boutons.
-        (docActif === 'entretien'
-          ? '<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:0.5rem;">' +
-            '<button type="button" id="btnOuvrirGrandApercu" class="btn btn-primary btn-sm">&#128196; Aper&ccedil;u &agrave; taille r&eacute;elle</button>' +
-            '</div>'   // 25/10/2026 (retour Denis) : le telechargement (Word ou PDF) n'existe qu'a l'etape « Exporter », une fois la fiche validee
-          : '') +
+        // Lettre : l'apercu se ferme/ouvre en cliquant dessus, « Télécharger » vit dans « Exporter » (decision 68). La fiche d'entretien a sa
+        // propre mise en page (peHtmlReglages, modules/entretien-editor/presentationsEntretien.js).
         '</div>';
 
       var styleBoutonsFormatPage = styleBoutonsFormatPageAccordeon();
@@ -19924,6 +19149,11 @@ function construireContenuApercuFinalisation(docActif, opts) {
           }
           // Lettre : meme disposition que le CV (decision 68 du cahier lettre).
           if (docActif === 'lettre') { return htmlMiseEnPageLettre(colonneGauche); }
+          // Fiche d'entretien (consigne 1057) : la personne choisit la presentation, le papier et la couleur, avec un apercu.
+          if (docActif === 'entretien') {
+            return peHtmlReglages() +
+              '<div data-barre-bas-zone style="display:none;"><button type="button" class="btn btn-primary" id="btnContinuerApercu" data-barre-bas="1" data-barre-bas-masque="1" data-barre-bas-libelle="Continuer &#8594;">Continuer &#8594;</button></div>';
+          }
           var ongletApercu = etatApercuInline.cv.ongletApercu || 'word';
           var bascule = (docActif !== 'cv') ? '' :
             '<div class="d-flex gap-2 mb-3">' +
@@ -20255,14 +19485,6 @@ function _mepRefaireMiseEnPage() {
   _mepPileUndo.push(_mepInstantaneMiseEnPage());
   _mepAppliquerInstantaneMiseEnPage(_mepPileRedo.pop());
   _mepHistoCle = null;
-}
-
-// Paire de boutons Annuler / Refaire (niveaux "Je debute" et "Reprendre la main").
-function _htmlAnnulerRefaireMiseEnPage() {
-  return '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">' +
-    '<button type="button" class="mep-lien mep-lien-bouton" id="btnMepAnnuler"' + (_mepPileUndo.length ? '' : ' disabled') + '>&#8617; Annuler</button>' +
-    '<button type="button" class="mep-lien mep-lien-bouton" id="btnMepRefaire"' + (_mepPileRedo.length ? '' : ' disabled') + '>Refaire &#8618;</button>' +
-    '</div>';
 }
 
 // TACHE (nettoyage B.7, 2026-09-29) : l'interrupteur 3 niveaux (Simple / Je debute / Je veux tout regler) et le
@@ -20600,7 +19822,6 @@ function _mepFormesProposees(kind, cle) {
   }
   return l;
 }
-function _mepMiniMontrerVignette(el, d) { _mepMiniMontrer(el, d); }
 function _mepNomForme(kind, forme) {
   var def = _MEP_FORMES[kind] && _MEP_FORMES[kind].formes && _MEP_FORMES[kind].formes.filter(function (x) { return x[0] === forme; })[0];
   return def ? def[1] : '';
@@ -21942,12 +21163,6 @@ function _mepApresPremierModele() {
   try { _assurerReglagesMiseEnPageCV(); _mepSyncMiroirAllure(); _mepSyncColonnesDepuisMoteur(); } catch (e) { /* panneau pas pret */ }
   _mepDemanderRebuild();
 }
-function _mepTirerModeleTous() {
-  var cle = _mepTirerCleModeleTous();
-  if (!cle) { return null; }
-  var p = cle.split(':');
-  return _mepClicMoteur(null, (p[0] === 'creatif' ? 'pdfChoisirCreatif_' : 'pdfChoisirSobre_') + p[1]) ? cle : null;
-}
 function _mepClicMoteur(idParent, idIframe) {
   var b = idParent && document.getElementById(idParent);
   if (b) { b.click(); return true; }
@@ -22749,16 +21964,33 @@ function _mepDemanderRebuild() {
     if (typeof _mepRerendre === 'function') { _mepRerendre(); }
   }, 30);
 }
+// « Mise en page » sur un CV complet : le calcul fige la page plusieurs secondes. Le message d'attente s'affiche d'abord, le calcul part juste après.
+var _mepAttenteMiseEnPage = false;
+function _mepLancerMiseEnPageAnnoncee() {
+  if (_mepAttenteMiseEnPage) { return; }
+  _mepAttenteMiseEnPage = true;
+  if (typeof afficherToast === 'function') { afficherToast('Mise en page en cours… quelques secondes.', 30000); }
+  setTimeout(function () {
+    _mepSuggPulseArreter(); _mepSuggPulseAttendu = true;   // les suggestions qui suivront ce clic feront pulser leur bouton
+    _mepPousserHistorique('miseEnPage');
+    _mepDernierMessageMEP = '';
+    _mepSuggestions = []; _mepSuggestionsOuvert = false; _mepSuggestionAppliquee = -1; _mepSuggAppliquees = [];
+    _mepConserverApercuPendant(15000);   // le calcul peut durer plusieurs secondes ; le message arrive ensuite
+    _mepClicMoteur('btnMiseEnFormeUltimeXXL', 'btnMiseEnPage');
+    // Le calcul est differe (parfois plus de 10 s sur un long CV) : le panneau (iframe) envoie lui-meme son message ici quand il a fini
+    // (_mepMessageMEPRecu), meme si l'iframe a ete reconstruite entre-temps.
+    _mepDemanderRebuild();
+  }, 350);   // le temps que le message soit entièrement affiché avant que la page se fige
+}
+function _mepFinAttenteMiseEnPage() {
+  if (!_mepAttenteMiseEnPage) { return; }
+  _mepAttenteMiseEnPage = false;
+  if (typeof _fermerToastEphemere === 'function') { _fermerToastEphemere(); }
+}
 function _mepMessageMEPRecu(texte) {
+  if (_mepAttenteMiseEnPage) { setTimeout(_mepFinAttenteMiseEnPage, 150); }
   _mepDernierMessageMEP = String(texte || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]*>/g, '');
   _mepDemanderRebuild();
-}
-function _mepLireMessageMiseEnPageIframe() {
-  try {
-    var el = document.querySelector('#zonePdfInlineCV iframe').contentDocument.getElementById('messageMiseEnPage');
-    if (!el || !el.classList.contains('visible')) { return ''; }
-    return String(el.innerText || '').replace(/^[^:]*Mise en page\s*:\s*/, '').trim();
-  } catch (e) { return ''; }
 }
 var _MEP_NOMS_GROUPES_ORGANISATION = { comp: 'Comp&eacute;tences (pro et comportementales)', exp: 'Exp&eacute;riences professionnelles', form: 'Formations', bas: 'Logiciels et centres d\'int&eacute;r&ecirc;t' };
 // TACHE (Denis, 2026-09-25, tranche 2) : le modele affiche est-il un modele de la maquette
@@ -22957,35 +22189,6 @@ function _mepEtatExperiencePerso() {
 }
 // (_htmlSecExperiencePersoMiseEnPage : voir modules/cv-pdf-html/cvPdfCartesMaquette.js)
 
-// TACHE (phase 5.3, carte "Elements supplementaires" de la maquette,
-// cSupp -- docs/MAQUETTE_MISE_EN_PAGE_PDF_2026-09-21.html lignes 621-640) :
-// compteurs "combien en afficher" (nouveau reglage, voir
-// _cvPdfCompetencesProMax/ComportementalesMax, cvPdfPanneauReglages.js)
-// + 3 rubriques a afficher/masquer (Logiciels, Langues, Certifications --
-// sous-ensemble de _MEP_RUBRIQUES_MASQUABLES deja existant, MEME
-// mecanisme Afficher/Masquer deja cable, jamais un 2e systeme). "Choisir"
-// une competence precise (comme "Vos experiences et leurs missions") et
-// le message "N competences n'ont pas ete proposees" : PAS ENCORE
-// construits -- demandent le pool BRUT avant plafonnage, qui n'est pas
-// disponible tel quel a ce niveau (compose profondement dans
-// composeurComposition.js, unifierEtPlafonnerCompetences) -- reste a
-// faire, note dans le cahier, pas invente a la va-vite.
-function _mepEtatSupplementaires() {
-  var pr = dossier.pdfReglages;
-  if (pr && typeof pr === 'object' && Object.keys(pr).length) {
-    return {
-      pro: (typeof pr.competencesProMax === 'number') ? pr.competencesProMax : 8,
-      comportementales: (typeof pr.competencesComportementalesMax === 'number') ? pr.competencesComportementalesMax : 6
-    };
-  }
-  try {
-    var w = document.querySelector('#zonePdfInlineCV iframe').contentWindow;
-    return {
-      pro: (typeof w._cvPdfCompetencesProMax === 'number') ? w._cvPdfCompetencesProMax : 8,
-      comportementales: (typeof w._cvPdfCompetencesComportementalesMax === 'number') ? w._cvPdfCompetencesComportementalesMax : 6
-    };
-  } catch (e) { return { pro: 8, comportementales: 6 }; }
-}
 // (_htmlSecSupplementairesMiseEnPage : voir modules/cv-pdf-html/cvPdfCartesMaquette.js, tranche 3)
 
 // TACHE (phase 5.3, carte "Reglages avances" de la maquette, cAvance --
@@ -23282,13 +22485,6 @@ function _htmlAutresCouleursAmbiance(allure) {
     '<p class="sous-aide">&laquo;&nbsp;Automatique&nbsp;&raquo; met du blanc sur un fond fonc&eacute; et du noir sur un fond clair : jamais de texte illisible.</p>' +
     _htmlDuoMiseEnPage('mep-textefond', [['auto', 'Automatique'], ['blanc', 'Blanc'], ['noir', 'Noir']], c._texteAuto === true ? 'auto' : s.texte) + '</div>';
   return '<div class="autres-coul"><p class="titre-coul-amb">Autres couleurs de votre CV</p>' + rangees + '</div>';
-}
-// Couleur du texte selon le fond (luminance, comme la maquette) : 'blanc' sur fond fonce, 'noir' sur fond clair. Un degrade est juge sur la MOYENNE de ses deux couleurs.
-function _mepLuminance(hex) {
-  var m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
-  if (!m) { return 0; }
-  var n = parseInt(m[1], 16);
-  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 }
 function _mepTexteSelonFond(hex, hexFin) {
   // Le texte (blanc ou noir) qui reste le plus lisible sur le fond, et sur sa deuxieme couleur s'il y en a une : on compare le PIRE contraste de chacun.
@@ -23627,20 +22823,6 @@ function _htmlSecAfficheMiseEnPage(masquerChampsSimplifies) {
     '</div></details>';
 }
 
-// TACHE (Denis, 2026-09-23, question posee/tranchee : "les garder, ranges
-// a part... a une condition tres importante, qu'ils n'interferent pas et
-// qu'ils ne soient pas integres dans le mode aleatoire") : simple
-// separateur visuel + texte d'avertissement, avant les reglages PDF reels
-// qui n'ont aucune place dans les 8 blocs de la maquette. Jamais une
-// carte de plus a cocher/decocher -- juste un texte, pour que la
-// frontiere soit evidente en scrollant.
-function _htmlSecSeparateurSupplementairesMiseEnPage() {
-  // TACHE (Denis, 2026-09-25) : « Reglages supplementaires » = une vraie rubrique repliable (meme
-  // structure qu'une carte de la maquette), fermee par defaut, qui range les options de
-  // l'application absentes de la maquette. Ouverture : _htmlSecRegSupplementairesMiseEnPage().
-  return '';
-}
-
 // Bouton « Options supplementaires » en bas d'une carte (lot N2, decision Denis 2026-10-04) : ouvre « Reglages supplementaires » sur la partie qui porte le nom de la carte.
 // Meme classe que les autres boutons secondaires des panneaux (btn-miss), aucun style nouveau.
 // `enLigne` (optionnel) : renvoie seulement le bouton, sans son pied encadre, pour le ranger sur une ligne avec un autre bouton (carte « Couleurs »).
@@ -23700,21 +22882,6 @@ function _htmlSecRegSupplementairesMiseEnPage() {
     (typeof htmlVideoGeste === 'function' ? htmlVideoGeste('rubriques') : '') +
     '<p class="sous-aide" style="margin:0 0 0.5rem;">Ces r&eacute;glages n\'ont pas de place dans les cartes ci-dessus. Chaque partie porte le nom de sa carte ; &laquo;&nbsp;Au hasard&nbsp;&raquo; ne les touche jamais.</p>' +
     _htmlStyleSectionsMiseEnPage() + htmlSections +
-    '</div></details>';
-}
-
-function _htmlSecReprendreMiseEnPage() {
-  var libelleDe = _mepLibelleDe();
-  return _htmlStyleSectionsMiseEnPage() +
-    '<details class="mep-section">' + _mepEnteteCarte('reprendre', 'Reprendre la main', 'Style au hasard, mise en page, annuler') + '<div class="mep-section-corps">' +
-    '<div class="mep-simple-macros">' +
-    '<button type="button" class="mep-simple-macro" id="btnMepDe"><span class="m-ico">&#127922;</span>' +
-    '<span><b>' + libelleDe.titre + '</b><span>' + libelleDe.sous + '</span></span></button>' +
-    '<button type="button" class="mep-simple-macro' + (_mepPulseActif() ? ' pulse-mep' : '') + '" id="btnMepMiseEnPage" title="' + echapperAttribut(_resumeMiseEnPageActuelle()) + '"><span class="m-ico">&#128240;</span>' +
-    '<span><b>Mise en page</b><span>R&eacute;organise le CV pour tenir sur une page.</span></span></button>' +
-    '</div>' +
-    _htmlAnnulerRefaireMiseEnPage() +
-    '<div><button type="button" class="mep-lien mep-lien-bouton" id="btnMepRevenirDefaut">Revenir au mod&egrave;le de d&eacute;part</button></div>' +
     '</div></details>';
 }
 
@@ -27063,15 +26230,7 @@ function _wireCarteSimpleMiseEnPage() {
       _mepMiseEnPageNoterClic();
       _mepPulseArreter();
       if (_mepFormatA5()) { _mepMiseEnPageA5(); setTimeout(rerendre, 30); return; }
-      _mepSuggPulseArreter(); _mepSuggPulseAttendu = true;   // les suggestions qui suivront ce clic feront pulser leur bouton
-      _mepPousserHistorique('miseEnPage');
-      _mepDernierMessageMEP = '';
-      _mepSuggestions = []; _mepSuggestionsOuvert = false; _mepSuggestionAppliquee = -1; _mepSuggAppliquees = [];
-      _mepConserverApercuPendant(15000);   // le calcul peut durer plusieurs secondes ; le message arrive ensuite
-      _mepClicMoteur('btnMiseEnFormeUltimeXXL', 'btnMiseEnPage');
-      // Le calcul est differe (parfois plus de 10 s sur un long CV) : le panneau (iframe) envoie lui-meme son message ici quand il a fini
-      // (_mepMessageMEPRecu), meme si l'iframe a ete reconstruite entre-temps.
-      _mepDemanderRebuild();
+      _mepLancerMiseEnPageAnnoncee();
     });
   }
 
@@ -27345,81 +26504,6 @@ function pageResultats() {
     return '<span style="font-size:1.25rem;">' + html + '</span>';
   }
 
-  // TACHE (refonte page Action, "ligne unique") : les 6 etapes du parcours
-  // (adaptation-metier, infos-ia, choix-ia, import-ia, apercu-document,
-  // exporter-document) tenaient auparavant chacune dans un gros accordeon
-  // empile verticalement (blocAccordeon()) -- design valide avec
-  // l'utilisateur pour remplacer cet empilement par une seule ligne de
-  // pastilles compactes (icone + tres court libelle) reliees par des
-  // chevrons, le contenu de l'etape ouverte s'affichant seul en dessous.
-  // blocAccordeon()/wireAccordeon() ne sont PAS modifies (toujours utilises
-  // tels quels par pageRevelation()/pageSelectionCatalogue()) -- ces 3
-  // fonctions sont locales a pageResultats() et reutilisent la meme source
-  // de verite (etatAccordeon/etatAccordeonValide) et le meme mecanisme de
-  // clic (data-accordeon, cable par le wireAccordeon(pageResultats)
-  // existant plus bas).
-  function pastilleEtapeAction(id, icone, labelCourt) {
-    var validee = !!etatAccordeonValide[id];
-    // TACHE (retour utilisateur : "quand on clique sur une etape deja
-    // validee pour la revoir, on veut visuellement voir ou on est, pas
-    // seulement lire le titre") : etat "ouverte" distinct du vert/jaune
-    // (qui indiquent un STATUT -- valide ou pas -- pas si le panneau est
-    // actuellement affiche). Un halo bleu (couleur neutre, jamais confondue
-    // avec le vert/jaune) se rajoute PAR-DESSUS la couleur de statut
-    // existante, plus un petit chevron vers le bas dans la pastille --
-    // meme logique que les cartes "Sélectionné" ailleurs sur cette page.
-    var ouverte = !!etatAccordeon[id];
-    return '<button type="button" class="pastille-etape-action ' +
-      (validee ? 'pastille-etape-action-validee' : 'pastille-etape-action-courante') +
-      (ouverte ? ' pastille-etape-action-ouverte' : '') +
-      '" data-accordeon="' + id + '">' +
-      '<span class="pastille-etape-action-icone">' + icone + '</span>' +
-      '<span class="pastille-etape-action-label">' + labelCourt + '</span>' +
-      (ouverte ? '<span class="pastille-etape-action-caret" aria-hidden="true">&#9660;</span>' : '') +
-      '</button>';
-  }
-  function chevronEtapeAction(pulse) {
-    return '<span class="chevron-etape-action' + (pulse ? ' chevron-pulse' : '') + '" aria-hidden="true">' +
-      '<i class="bi bi-chevron-double-right"></i></span>';
-  }
-  // etapes : tableau ordonne, DEJA filtre aux seules etapes atteintes
-  // (etapeAtteinte()) -- une etape non atteinte n'a droit a aucune pastille
-  // ni aucun chevron reserve a l'avance.
-  function ligneEtapesAction(etapes) {
-    if (!etapes.length) { return ''; }
-    // Le chevron qui pulse est celui qui précède la première étape atteinte
-    // pas encore validée -- jamais plus d'une a la fois, le parcours etant
-    // strictement lineaire (avancerEtape()).
-    var indexCourante = -1;
-    etapes.forEach(function (e, i) { if (indexCourante === -1 && !etatAccordeonValide[e.id]) { indexCourante = i; } });
-    var html = etapes.map(function (e, i) {
-      return (i > 0 ? chevronEtapeAction(i === indexCourante) : '') + pastilleEtapeAction(e.id, e.icone, e.labelCourt);
-    }).join('');
-    // TACHE (retour utilisateur : "plutot qu'une phrase, une pastille verte
-    // + une pastille jaune, pour bien faire comprendre que vert = deja vu,
-    // jaune = c'est ici que vous en etes") : legende visuelle -- reprend les
-    // 2 memes couleurs que les vraies pastilles au-dessus (jamais de
-    // nouvelle couleur), avec un texte court a cote de chacune plutot
-    // qu'une seule phrase a lire.
-    // TACHE (retour utilisateur : "sur la toute 1ere etape, une seule
-    // pastille jaune est affichee, mais la legende parle quand meme de vert
-    // -- perturbant pour un public en fragilite numerique, qui associe
-    // alors une couleur a rien de visible") : l'item vert de la legende ne
-    // s'affiche desormais que s'il existe reellement au moins une pastille
-    // verte sur CETTE ligne -- coherence stricte entre legende et ce qui
-    // est visible au-dessus. L'item jaune reste, lui, toujours affiche (la
-    // pastille "en cours" existe systematiquement des qu'une ligne a au
-    // moins une etape).
-    var auMoinsUneEtapeValidee = etapes.some(function (e) { return !!etatAccordeonValide[e.id]; });
-    var legende = '<div class="legende-etapes-action">' +
-      (auMoinsUneEtapeValidee
-        ? '<span class="legende-etapes-item"><span class="legende-etapes-pastille legende-etapes-pastille-validee"></span>' +
-          'Déjà validé, vous pouvez revoir ou modifier</span>'
-        : '') +
-      '<span class="legende-etapes-item"><span class="legende-etapes-pastille legende-etapes-pastille-courante"></span>' +
-      'Vous êtes ici</span></div>';
-    return '<div class="ligne-etapes-action">' + html + '</div>' + legende;
-  }
   // Meme signature que blocAccordeon() (id, titre, texteIntro, contenuHTML,
   // purementInformatif, actionsHeader) -- purementInformatif n'a aucun sens
   // ici (aucune des 6 etapes du parcours n'est purement informative), gardee
@@ -27445,15 +26529,6 @@ function pageResultats() {
     '.mini-anim-etape{width:2.5rem;height:2.5rem;border-radius:50%;background:#0d6efd;color:#fff;' +
     'display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;' +
     'animation:pulseEtapeIA 1.8s ease-in-out 6;margin:0 auto;}</style>';
-  function miniAnimationEtapes(etapes) {
-    return '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:0.4rem;margin:0.5rem 0 1rem;">' +
-      etapes.map(function (texte, i) {
-        var bloc = '<div style="text-align:center;width:110px;">' +
-          '<div class="mini-anim-etape" style="animation-delay:' + (i * 0.5) + 's;">' + (i + 1) + '</div>' +
-          '<div class="small text-muted mt-1">' + texte + '</div></div>';
-        return bloc + (i < etapes.length - 1 ? '<div style="font-size:1.4rem;color:#9CA3AF;padding-top:0.4rem;">&#8594;</div>' : '');
-      }).join('') + '</div>';
-  }
 
   // Le selecteur CV / Lettre / Entretien et ses cartes ont ete supprimes le 31/10/2026 : il etait masque en permanence (voir plus haut).
   var modePret = (dossier.modeCreation === 'pret');
@@ -27803,7 +26878,7 @@ function pageResultats() {
     ? ''   // phrase supprimée (retour Denis 2026-10-03)
     : docActif === 'lettre'
     ? 'Choisissez la version du texte et le format ; l\'aperçu se met à jour automatiquement.'
-    : 'Votre préparation est déjà mise en page. Vous pouvez choisir une couleur si vous le souhaitez ; l\'aperçu se met à jour automatiquement.';
+    : 'Choisissez comment votre fiche sera imprimée. L\'aperçu montre ce que vous enregistrerez.';
   // TACHE (Denis, 2026-09-25, cadre commun) : en CV PDF, l'icone de la tete est
   // le rond a engrenage de la maquette et la phrase d'introduction est portee
   // par l'en-tete du panneau (construireMiseEnPageCV, avec le bouton Aide) :
@@ -28173,7 +27248,9 @@ function _afficherEncartCvSansAssistant() {
   var cible = app.querySelector('.barre-etapes-bilan, .progression-etapes, .barre-etapes-module, .module-etapes');
   if (!cible) { return; }
   var accrocheVide = !(dossier.ia && dossier.ia.cv && dossier.ia.cv.profil);
-  cible.insertAdjacentHTML('afterend',
+  // Après la barre entière (repères et « Étape x sur y »), jamais au milieu.
+  var cadreBarre = cible.closest('.barre-etapes-cadre');
+  (cadreBarre || cible).insertAdjacentHTML(cadreBarre ? 'beforeend' : 'afterend',
     '<div class="cv-section" id="encartCvSansAssistant" role="note"><p class="mb-1"><strong>&#9997;&#65039; Vous avez fait votre CV à la main : vos textes sont exactement les vôtres.</strong></p>' +
     (accrocheVide ? '<p class="mb-1">Il n’y a pas de phrase d’accroche toute faite. Vous pouvez en écrire une dans « La mise en page » (titre et phrase d’accroche), ou vous en passer.</p>' : '') +
     '<details class="small"><summary>Voir ce que l’assistant en ligne aurait pu ajouter</summary>' +
@@ -28538,10 +27615,33 @@ function _barreEtapesCadrer(b) {
   }
   _barreEtapesBords(b);
 }
+// En-tête commun à tous les modules (demande de Denis, 24/12/2026) : « Revoir la présentation », puis le titre seul, puis les boutons du module, puis les repères de chemin
+// (barre d'étapes et « Vous êtes ici »). Les écrans les dessinent avant le titre : ils sont replacés ici, avant l'affichage (observateur), donc rien ne bouge à l'écran.
+function ordonnerEnteteModule() {
+  var racine = document.getElementById('app');
+  if (!racine) { return; }
+  var chemins = racine.querySelectorAll(':scope > .nav-fil, :scope > .barre-etapes-cadre, :scope > .page-catalogue-contenu > .nav-fil, :scope > .page-catalogue-contenu > .barre-etapes-cadre');
+  Array.prototype.forEach.call(chemins, function (chemin) {
+    // Parcours du CV (« Vos documents »...) : la barre est posée avant la page, elle la rejoint sous son titre.
+    var parent = chemin.parentNode === racine ? (racine.querySelector(':scope > .page-catalogue-contenu') || racine) : chemin.parentNode;
+    var titre = parent.querySelector('h1');
+    // Déjà placé (la marque évite aussi que deux chemins se repoussent sans fin).
+    if (!titre || chemin.classList.contains('sous-titre-module')) { return; }
+    var bloc = titre, cadre = titre.parentNode;
+    if (cadre !== parent && Array.prototype.every.call(cadre.children, function (e) { return /^(H1|P)$/.test(e.tagName); })) { bloc = cadre; }
+    var apres = bloc;
+    while (apres.nextElementSibling && apres.nextElementSibling.tagName === 'P') { apres = apres.nextElementSibling; }
+    if (apres.nextElementSibling !== chemin) { apres.parentNode.insertBefore(chemin, apres.nextSibling); }
+    chemin.classList.add('sous-titre-module');
+    // Sans « Revoir la présentation » au-dessus, le titre garde la même place : sous les boutons ronds du coin.
+    if (!racine.querySelector('.btn-revoir-module')) { bloc.classList.add('titre-sans-retour'); }
+  });
+}
 (function () {
   if (typeof document === 'undefined' || typeof MutationObserver !== 'function' || typeof ResizeObserver !== 'function') { return; }
   var tailles = new ResizeObserver(function (liste) { liste.forEach(function (x) { _barreEtapesCadrer(x.target); }); });
   function suivre() {
+    ordonnerEnteteModule();
     Array.prototype.forEach.call(document.querySelectorAll('.barre-etapes-bilan'), function (b) {
       if (b._suivie) { return; }
       b._suivie = true;
@@ -29089,7 +28189,7 @@ function htmlBilanPreparer() {
   // un autre. Voir obtenirOuDeposerTexteCV() (data/metiers.js) pour le
   // meme garde-fou cote depot.
   if (!etat.cvTexte && !etat.forcerNouveauDepotCv && typeof cvDisponible === 'function' && cvDisponible()) {
-    var texteCvExistant = (typeof texteProfilEffectif === 'function') ? texteProfilEffectif('cv') : '';
+    var texteCvExistant = (typeof texteCvDuDossier === 'function') ? texteCvDuDossier() : '';
     if (texteCvExistant) { etat.cvTexte = texteCvExistant; }
   }
   var cvPresent = !!etat.cvTexte;
@@ -29538,6 +28638,10 @@ function bilanValiderOrganisationImport() {
   var decisions = lireDecisionsValidationImport(resultatComparaison, SPECIFICATION_IMPORT);
   var reponsesNonAppliquees = _bilanAppliquerPassagesSurDecisions(decisions);
   fusionnerDonnees(dossier, decisions, SPECIFICATION_IMPORT);
+  // La personne vient de ranger ce CV en rubriques : il l'est, quel que soit le parcours d'avant (mode « prêt ») et même sans aucune expérience.
+  // Sans cela, la page reproposait « Organiser mon CV » sans fin (24/12/2026).
+  if (dossier.modeCreation === 'pret') { dossier.modeCreation = 'maj'; }
+  dossier.cvOrganise = true;
   if (reponsesNonAppliquees.length) { dossier.informationsNonClassees = (dossier.informationsNonClassees || []).concat(reponsesNonAppliquees); }
   if (typeof passagesRetirerDePage === 'function') { passagesRetirerDePage(); }
   dossier.imports.courant = null;
@@ -31034,31 +30138,39 @@ function bilanFicheSyntheseHtml(diagnostic) {
     '</body></html>';
 }
 
-// Panneau plein ecran leger (meme patron que
-// _regardExterieurOuvrirApercuPointSituation) : iframe + srcdoc, bouton
-// Imprimer qui appelle iframe.contentWindow.print().
-function bilanOuvrirApercuFicheSynthese(diagnostic) {
-  var panneau = document.getElementById('bilanApercuFicheSynthese');
-  if (!panneau) {
-    panneau = document.createElement('div');
-    panneau.id = 'bilanApercuFicheSynthese';
-    panneau.style.cssText = 'position:fixed;inset:0;background:#e9e9e9;z-index:99999;display:flex;flex-direction:column;font-family:"Segoe UI",Roboto,system-ui,sans-serif;';
-    panneau.innerHTML =
-      '<div style="flex-shrink:0;padding:0.5rem 1rem;background:#111827;display:flex;align-items:center;justify-content:flex-end;gap:0.6rem;">' +
-      '<span style="color:#FFFFFF;margin-right:auto;font-weight:600;font-size:0.9rem;">Aperçu avant impression</span>' +
-      '<button type="button" id="btnImprimerFicheSynthese" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;background:#0d6efd;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#128424; Imprimer</button>' +
-      '<button type="button" id="btnFermerFicheSynthese" style="font-size:0.95rem;font-weight:700;padding:0.5rem 1.2rem;background:#374151;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer;">&#10005; Fermer</button>' +
-      '</div>' +
-      '<iframe id="iframeFicheSynthese" title="Aperçu avant impression - fiche résumé du bilan" style="flex:1;width:100%;border:none;background:#FFFFFF;"></iframe>';
-    document.body.appendChild(panneau);
-    document.getElementById('btnFermerFicheSynthese').addEventListener('click', function () { panneau.remove(); });
-    document.getElementById('btnImprimerFicheSynthese').addEventListener('click', function () {
-      var iframe = document.getElementById('iframeFicheSynthese');
-      if (iframe && iframe.contentWindow) { iframe.contentWindow.print(); }
-    });
-  }
-  document.getElementById('iframeFicheSynthese').srcdoc = bilanFicheSyntheseHtml(diagnostic);
-  if (typeof trackEvenement === 'function') { trackEvenement('bilan_fiche_synthese_ouverte'); }
+// La fiche résumé au choix (« La mise en page » du rapport). « L'essentiel d'abord » : où en est la candidature,
+// ce qui reste à changer (hors points mis de côté) et ce qui est déjà réussi.
+var _bilanMiseEnPage = {};
+
+function bilanEssentielFiche(diagnostic, parties) {
+  var resultat = (diagnostic && diagnostic.resultat) || {};
+  var sg = resultat.syntheseGenerale || {};
+  function esc(t) { return echapperAttribut(t == null ? '' : String(t)); }
+  var statut = (BILAN_COULEURS_STATUT_PREPARATION[sg.statutPreparation] || {}).label || '';
+  var situation = (statut ? '<p><strong>Statut : ' + esc(statut) + '</strong></p>' : '') + (sg.resumeNarratif ? '<p>' + esc(sg.resumeNarratif) + '</p>' : '');
+  var recos = bilanRecommandationsTriees(resultat).filter(function (r) { return !bilanEtatIgnore('reco:' + r.id); });
+  var urgentes = recos.filter(function (r) { return r.priorite === 'critique' || r.priorite === 'haute'; });
+  var aFaire = (urgentes.length ? urgentes : recos).map(function (r) {
+    return esc(r.contenu) + (r.extraitConcerne ? '<br><em>Passage : « ' + esc(r.extraitConcerne) + ' »</em>' : '');
+  });
+  var forts = [];
+  (resultat.axes || []).forEach(function (axe) { (axe.pointsForts || []).forEach(function (x) { if (x && String(x).trim()) { forts.push(esc(x)); } }); });
+  var sortie = [
+    { titre: 'Où en est ma candidature', corps: situation },
+    { titre: 'Ce que je change avant d’envoyer', corps: pfListe(aFaire, true) },
+    { titre: 'Ce qui est déjà réussi', corps: pfListe(forts) }
+  ].filter(function (x) { return x.corps; });
+  return sortie.length ? sortie : parties;
+}
+
+function bilanConfigMiseEnPage(diagnostic) {
+  return pfConfig({
+    cle: 'miseEnPage', depot: function () { return _bilanMiseEnPage; }, fichier: 'analyser-ma-candidature', styles: PF_CSS_AVIS,
+    source: function () { return bilanFicheSyntheseHtml(diagnostic); },
+    liste: pfListeAvis('Ce que je change, et ce qui est déjà réussi.'),
+    essentiel: function (parties) { return bilanEssentielFiche(diagnostic, parties); },
+    apres: function () { if (typeof trackEvenement === 'function') { trackEvenement('bilan_fiche_synthese_ouverte'); } }
+  });
 }
 
 // ---------- Mini-formations pour appuyer la candidature ----------
@@ -31532,15 +30644,8 @@ function htmlBilanRapport(diagnostic) {
   }
 
   // TACHE (amelioration D9 (c), 2026-08-30) : fiche de synthese imprimable
-  // du bilan (voir bilanOuvrirApercuFicheSynthese).
-  // TACHE (retour Denis, 2026-08-30, R17) : le bouton doit se LIRE comme un
-  // bouton (avant : btn-outline-secondary btn-sm sur fond clair -> a peine
-  // visible). Contour bleu (btn-outline-primary), taille normale. Reste une
-  // action secondaire, jamais la plus importante.
-  var htmlFicheSynthese = '<div class="cv-section" style="margin-bottom:1rem;text-align:center;">' +
-    '<button type="button" class="btn btn-outline-primary" id="btnBilanFicheSynthese">&#128424;&#65039; Imprimer une fiche résumé</button>' +
-    '<p class="small text-muted mb-0 mt-1">Un document à relire au calme, ou à emmener à un rendez-vous d’accompagnement.</p>' +
-    '</div>';
+  // du bilan (voir bilanConfigMiseEnPage : la mise en page se choisit dans la page).
+  var htmlFicheSynthese = pfHtmlBloc(bilanConfigMiseEnPage(diagnostic), 'cv-section', 'Une fiche résumé à relire au calme, ou à emmener à un rendez-vous d’accompagnement.');
 
   // TACHE (retour utilisateur, 2026-08-25, DECISION DE DENIS -- disquette) :
   // ce module garde son diagnostic hors de `dossier` (voir
@@ -32815,9 +31920,6 @@ function bilanAssistanceExcluesEnAttente() {
     return !_bilanPropositionsParRecommandation[c.recommandation.id];
   });
 }
-function bilanAssistanceIdsExcluesEnAttente() {
-  return bilanAssistanceExcluesEnAttente().map(function (c) { return c.recommandation.id; });
-}
 // TACHE (meme correctif) : renomme depuis bilanAssistanceIdsGenerationEnAttente
 // -- retourne desormais les objets `c` (famille1 + exclues) directement,
 // plus une simple liste d'ids : chaque occurrence porte sa propre
@@ -33521,19 +32623,6 @@ function bilanDeclencherActionCorrection(reco) {
   pageBilanCandidature();
 }
 
-// Surlignage temporaire (5s), reutilise la classe CSS existante
-// .bloc-erip-clignote-leger (jusqu'ici declenchee seulement au survol
-// d'un bouton "Continuer" desactive, voir barreNavigation()) -- jamais
-// de nouvelle classe, jamais touche a blocsAMettreEnEvidence (reserve a
-// la logique de completude, sans rapport avec ce declenchement).
-function bilanSurlignerBloc(blocId) {
-  var el = document.getElementById(blocId);
-  if (!el) { return; }
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  el.classList.add('bloc-erip-clignote-leger');
-  setTimeout(function () { el.classList.remove('bloc-erip-clignote-leger'); }, 5000);
-}
-
 // TACHE (chantier "continuite Diagnostic -> Correction", brique 4) :
 // petit bouton "Quitter", identique dans les methodes restantes --
 // une seule fonction plutot que plusieurs copies du meme HTML.
@@ -34210,10 +33299,7 @@ function brancherEvenementsBilanCandidature(diagnostic) {
     // travailler" intermediaire. RC-08 preserve : htmlBilanRapport n'appelle
     // qu'une fonction opaque, ne nomme jamais un mode.
     brancherEvenementsAgirChoix();
-    var btnFicheSynthese = document.getElementById('btnBilanFicheSynthese');
-    if (btnFicheSynthese) {
-      btnFicheSynthese.addEventListener('click', function () { bilanOuvrirApercuFicheSynthese(diagnostic); });
-    }
+    peBrancher(bilanConfigMiseEnPage(diagnostic));   // « La mise en page » de la fiche résumé
     // TACHE (retour Denis, 2026-08-31) : ligne "Ouvrir mon CV ici" du
     // rapport -- meme cablage partage que le bloc de fin de parcours.
     brancherEvenementsBilanFinaliserCVBloc();
@@ -34346,7 +33432,7 @@ function bilanImporterReponseDiagnostic(texte, controleur) {
     trackEvenement('bilan_diagnostic_importe');
     // TACHE (deploiement V3, 2026-08-24, decision de Denis) : le Prompt 1
     // est desormais fusionne (diagnostic + extraction, 2 blocs JSON
-    // separes par marqueurs, voir prompts/bilan-v1-extraction-prototype.md).
+    // separes par marqueurs ; prompt fusionne abandonne ensuite).
     // Le diagnostic est deja importe ci-dessus, sans aucun changement
     // (bilanSoumettreReponseDiagnostic/extraireBlocJSONDepuisTexte
     // capturent toujours le 1er bloc ```json```, meme si un 2e bloc
@@ -35219,24 +34305,7 @@ function brancherEvenementsResultats() {
           boutonPdfEntretien.disabled = false; boutonPdfEntretien.innerHTML = texteAvantPdfEntretien;
           trackEvenement('erreur_generation_document', { type: 'pdf', document: 'entretien' });
           var msgPdfEntretien = document.getElementById('messageTelechargerWord');
-          if (msgPdfEntretien) { msgPdfEntretien.style.display = 'block'; msgPdfEntretien.textContent = 'Le PDF n’a pas pu être préparé (' + (erreur && erreur.message ? erreur.message : 'erreur') + '). Vous pouvez télécharger le Word ou copier le texte.'; }
-        });
-        return;
-      }
-      if (format === 'pdf-schemas') {
-        var boutonSchemas = this;
-        var texteAvantSchemas = boutonSchemas.innerHTML;
-        boutonSchemas.disabled = true;
-        boutonSchemas.textContent = 'Préparation du PDF…';
-        imprimerLettrePdf(function () { return Promise.resolve(seHtmlImpression(dossier)); }, 'schémas d’entretien').then(function () {
-          boutonSchemas.disabled = false; boutonSchemas.innerHTML = texteAvantSchemas;
-          marquerDocumentEnregistre('entretien');
-          trackEvenement('entretien_telecharge', { format: 'pdf-schemas' });
-        }).catch(function () {
-          boutonSchemas.disabled = false; boutonSchemas.innerHTML = texteAvantSchemas;
-          trackEvenement('erreur_generation_document', { type: 'pdf', document: 'entretien' });
-          var msgSchemas = document.getElementById('messageTelechargerWord');
-          if (msgSchemas) { msgSchemas.style.display = 'block'; msgSchemas.textContent = 'Le PDF des schémas n’a pas pu être préparé. Vous pouvez réessayer ou télécharger la fiche en Word.'; }
+          if (msgPdfEntretien) { msgPdfEntretien.style.display = 'block'; msgPdfEntretien.textContent = 'Le PDF n’a pas pu être préparé (' + (erreur && erreur.message ? erreur.message : 'erreur') + '). Vous pouvez réessayer ou copier le texte.'; }
         });
         return;
       }
@@ -35476,22 +34545,6 @@ var ASSISTANTS_IA = [
 //   window.open() se declenche reellement (voir chantier "ecran tampon
 //   avant l’assistant")
 // ============================================================
-// TACHE (migration Design System, chantier "Fenetre ERIP", 5e migration) :
-// devient une recette qui appelle la primitive ouvrirFenetreERIP() -- ne
-// construit plus son propre overlay. Point de vigilance propre a cette
-// migration : la fermeture peut desormais intervenir de facon ASYNCHRONE
-// (apres resolution de la promesse de copie presse-papiers, ou apres son
-// repli synchrone execCommand('copy')) -- jamais uniquement en reaction
-// immediate a un clic, contrairement a toutes les fenetres migrees jusqu'ici.
-// L'ORDRE exact des operations est preserve au caractere pres sur les deux
-// chemins : copier -> FERMER la fenetre -> appeler onApresValidation().
-// TACHE (chantier "ecran tampon avant l’assistant") : window.open() ne fait plus
-// partie de cette sequence -- l'ouverture reelle de l'assistant est
-// repoussee jusqu'a l'etape Importer (voir onApresValidation, appele avec
-// urlAssistant/nomAssistant en argument).
-function fermerFenetreAssistantIA() {
-  fermerFenetreERIP();
-}
 
 // TACHE 3 (composant generique, etapes parametrables) : etapes du mode
 // "texte" (document deja lu, contenu textuel copie avec le prompt) --
@@ -36373,6 +35426,15 @@ function texteProfil(type, sectionsSeulement) {
 // aussi bien pour l'apercu affiche que pour ce qui est reellement copie
 // vers l'assistant -- pour ne jamais montrer un aperçu different de ce
 // qui est envoye.
+// Le CV tel que les outils d'analyse le lisent : le parcours seul, sans les consignes de rédaction destinées à fabriquer un CV (24/12/2026 : la personne
+// devait « relire » des consignes, et l'analyse les jugeait comme son CV). Un texte corrigé à la main reste prioritaire.
+function texteCvDuDossier() {
+  if (typeof dossier.profilTexteManuel === 'string' && dossier.profilTexteManuel.trim() !== '') { return dossier.profilTexteManuel; }
+  var corps = texteProfil('cv', ['PROFIL DU CANDIDAT', 'CV / LETTRE DÉPOSÉS PAR LA PERSONNE (à utiliser comme profil du candidat)', 'COMPÉTENCES ET ATOUTS', 'INFORMATIONS COMPLÉMENTAIRES']).replace(/^- [^\n]*: non renseigné\r?\n/gm, '').trim();
+  var titre = String(dossier.titreCV || dossier.metierCible || '').trim();
+  return corps && titre ? 'TITRE DU CV : ' + titre + '\n\n' + corps : corps;
+}
+
 function texteProfilEffectif(type) {
   if (typeof dossier.profilTexteManuel === 'string' && dossier.profilTexteManuel.trim() !== '') {
     return dossier.profilTexteManuel;
@@ -36582,7 +35644,7 @@ function promptParDefaut(type) {
     // niveau optionnel) : prompts longs et structurés -- même principe que
     // decouverte/lettre-v1 juste en dessous, pas raisonnable de les
     // dupliquer ici comme texte de secours.
-    return 'Le prompt n\'a pas pu être chargé pour le moment. Vérifiez votre connexion et réessayez, ou ' +
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
       'signalez ce problème si cela persiste.';
   }
   if (type === 'decouverte') {
@@ -36590,7 +35652,7 @@ function promptParDefaut(type) {
     // long et structuré (voir prompts/decouverte-competences.md) -- même
     // principe que lettre-v1 ci-dessous, pas raisonnable de le dupliquer
     // ici comme texte de secours.
-    return 'Le prompt n\'a pas pu être chargé pour le moment. Vérifiez votre connexion et réessayez, ou ' +
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
       'signalez ce problème si cela persiste.';
   }
   if (type === 'lettre-co') {
@@ -36598,20 +35660,20 @@ function promptParDefaut(type) {
     // de co-construction) -- comme decouverte / regard-exterieur, pas
     // raisonnable de le reproduire integralement ici comme texte de
     // secours. Message clair invitant a reessayer.
-    return 'Le prompt n\'a pas pu etre charge pour le moment. Verifiez votre connexion et reessayez, ou ' +
-      'signalez ce probleme si cela persiste.';
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
+      'signalez ce problème si cela persiste.';
   }
   if (type === 'reformuler-cv') {
     // TACHE (chantier « Reformuler et presenter mon CV », etape 4) : prompt
     // long et structure (voir prompts/reformuler-cv.md) -- meme principe que
     // decouverte/lettre-v1, pas raisonnable de le dupliquer ici. Message
     // clair invitant a reessayer.
-    return 'Le prompt n\'a pas pu etre charge pour le moment. Verifiez votre connexion et reessayez, ou ' +
-      'signalez ce probleme si cela persiste.';
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
+      'signalez ce problème si cela persiste.';
   }
   if (type === 'extraction-cv-preambule' || type === 'extraction-cv-lettre') {
-    return 'Le prompt n\'a pas pu etre charge pour le moment. Verifiez votre connexion et reessayez, ou ' +
-      'signalez ce probleme si cela persiste.';
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
+      'signalez ce problème si cela persiste.';
   }
   if (type === 'extraction-cv') {
     // TACHE 5 (moteur d'import) : texte de secours aligne sur
@@ -36646,7 +35708,7 @@ function promptParDefaut(type) {
   // fichier) avant meme ce chantier -- meme classe de bug que celle deja
   // documentee pour 'cv' plus bas. Meme choix applique : ne plus dupliquer.
   if (type === 'lettre') {
-    return 'Le prompt n\'a pas pu être chargé pour le moment. Vérifiez votre connexion et réessayez, ou ' +
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
       'signalez ce problème si cela persiste.';
   }
   // TACHE (garde-fou dictee vocale + "toujours en francais", retour
@@ -36663,7 +35725,7 @@ function promptParDefaut(type) {
   // chargement devient visible plutot qu'un contenu degrade et perime
   // genere silencieusement.
   if (type === 'entretien' || type === 'entretien-accueil') {
-    return 'Le prompt n\'a pas pu être chargé pour le moment. Vérifiez votre connexion et réessayez, ou ' +
+    return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
       'signalez ce problème si cela persiste.';
   }
   // TACHE (retour utilisateur : "le prompt de secours périmé dans
@@ -36683,7 +35745,7 @@ function promptParDefaut(type) {
   // dupliqués ici". Un échec de chargement devient ainsi visible pour la
   // personne (message clair, elle peut réessayer) plutôt qu'un CV généré
   // silencieusement en version dégradée sans que personne ne le sache.
-  return 'Le prompt n\'a pas pu être chargé pour le moment. Vérifiez votre connexion et réessayez, ou ' +
+  return 'Le texte préparé pour l\'assistant n\'a pas pu être chargé. Vérifiez votre connexion et réessayez, ou ' +
     'signalez ce problème si cela persiste.';
 }
 
@@ -36774,9 +35836,6 @@ function trouverEntreeExperienceIA(liste, poste, entreprise) {
 }
 function creerBrouillonChoixIACV(valeursIA) {
   var reco = valeursIA.recommandations || {};
-  function versListe(items, mapper) {
-    return (items || []).map(function (it) { var o = mapper(it); o.garder = true; return o; });
-  }
   // TACHE (correction bug : "je decoche puis je ne retrouve plus jamais
   // l'element decoche, meme en rouvrant cet ecran") : variante de versListe()
   // qui ne perd JAMAIS un element du pool complet propose par l’assistant --
@@ -37933,13 +36992,6 @@ function normaliserAccrochesCourtesIA(brut) {
   return (Array.isArray(brut) ? brut : []).map(function (t) { return normaliserTexteIA(typeof t === 'string' ? t : ''); });
 }
 
-function normaliserObjetRecommandationIA(brut, champs) {
-  var b = (brut && typeof brut === 'object') ? brut : {};
-  var e = {};
-  champs.forEach(function (c) { e[c] = normaliserTexteIA(b[c]); });
-  return e;
-}
-
 // TACHE (cv.md, point 13) : experiencePersonnelleAMettreEnAvant -- meme
 // esprit que normaliserObjetRecommandationIA, avec un champ liste
 // (missions) en plus des champs texte.
@@ -38076,22 +37128,6 @@ function normaliserRegroupementExperiencesIA(brut) {
     experiencesRetenues: normaliserExperiencesRetenuesIA(b.experiencesRetenues),
     groupes: groupesBrut.map(normaliserGroupeExperiencesIA).filter(function (g) { return g !== null; })
   };
-}
-
-// TACHE (retour utilisateur : "récupérer la couleur dominante de
-// l'entreprise") : validation stricte d'un hex avant de l'accepter --
-// l’assistant reste un texte libre, jamais garanti de respecter le format
-// demandé (pourrait renvoyer "vert turquoise" au lieu de "#00A19A"
-// malgré la consigne). Un hex mal formé casserait <input type="color">
-// (silencieusement ignoré par le navigateur, valeur vide) et la
-// génération du CV (theme.couleurs.primaire attend un hex utilisable
-// tel quel, jamais validé plus loin) -- mieux vaut ignorer une valeur
-// invalide que de laisser passer un texte qui n'est pas une couleur.
-function normaliserCouleurHexIA(brut) {
-  var texte = normaliserTexteIA(brut);
-  if (!texte) { return null; }
-  var m = /^#?([0-9a-f]{6})$/i.exec(texte.trim());
-  return m ? ('#' + m[1].toUpperCase()) : null;
 }
 
 // TACHE (chantier refonte mise en page PDF, phase 3.8(b), Denis 2026-09-22) :
@@ -41141,19 +40177,6 @@ function exporterDocumentEnDocx(corpsRendu, styleCss, nomFichier, boutonPourFeed
   });
 }
 
-// TACHE (retour utilisateur : "le contenu doit être identique pour tous
-// les modèles, juste la forme qui change") : cette fonction recommandait
-// un MODELE selon le volume de contenu (capacites qui variaient d'un
-// modele a l'autre) -- desormais sans objet, puisque tous les modeles
-// partagent le meme jeu de capacites (CAPACITES_A4_DETAILLE_CV). Repli
-// neutre (aucune recommandation) plutot que suppression : les appelants
-// géraient déjà l'absence de valeur (etatApercuInline.cv.modele || 'moderne').
-// Le VRAI levier pour adapter le volume de contenu est desormais le choix
-// Essentiel/Détaillé (formatPage), pas le modele.
-function choisirModeleRecommandeCV(metasParModele) {
-  return null;
-}
-
 function chargerApercuCVInline(modele) {
   var zone = document.getElementById('zoneApercuInlineCV');
   if (!zone) { return; }
@@ -41236,6 +40259,8 @@ function chargerApercuEntretienInline(modele) {
   var zone = document.getElementById('zoneApercuInlineEntretien');
   if (!zone) { return; }
   etatApercuInline.entretien.modele = modele;
+  // Le Word n'est dessiné que si la personne a choisi « La fiche simple » ; sinon peRafraichir() montre la présentation choisie (consigne 1057).
+  if (typeof peRafraichir === 'function' && !peRafraichir()) { return; }
 
   if (typeof _rafraichirApercuDocx === 'function') {
     return _rafraichirApercuDocx('entretien', modele, zone, document.getElementById('messageApercuInlineEntretien'), true, etatApercuInline.entretien.couleur, etatApercuInline.entretien.formatPage);
@@ -42601,17 +41626,8 @@ function initialiserApercuInlineSiOuvert() {
       cablerTexteACollerLettre();
       chargerApercuLettreInline(modele);
     });
-  } else if (type === 'entretien' && document.getElementById('zoneApercuInlineEntretien')) {
-    Promise.all(MODELES_ENTRETIEN_DISPONIBLES.map(function (m) { return obtenirMetaModeleType('entretien', m.id); })).then(function (metas) {
-      var carrousel = document.getElementById('grilleModelesEntretien');
-      if (!carrousel) { return; }
-      var metasParModele = {};
-      MODELES_ENTRETIEN_DISPONIBLES.forEach(function (m, i) { metasParModele[m.id] = metas[i]; });
-      var modele = etatApercuInline.entretien.modele || 'clair';
-      construireCarrouselModeles('entretien', 'Entretien', MODELES_ENTRETIEN_DISPONIBLES, modele, metasParModele);
-      construireBoutonsFormatPage('entretien', 'Entretien');
-      chargerApercuEntretienInline(modele);
-    });
+  } else if (type === 'entretien' && document.getElementById('peReglages')) {
+    peBrancher();
   }
 }
 
@@ -42643,9 +41659,6 @@ function obtenirMetaModeleType(type, idModele) {
     .then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (meta) { cacheMetaModelesCV[cle] = meta; return meta; })
     .catch(function () { return {}; });
-}
-function obtenirMetaModele(idModele) {
-  return obtenirMetaModeleType('cv', idModele);
 }
 
 // Genere une miniature SVG generique a partir des SEULES metadonnees deja
@@ -42693,10 +41706,6 @@ function genererCartesSelecteurModeles(modeles, modeleActif, metasParModele) {
       '<div class="carte-modele-cv-nom">' + m.nom + '</div>' +
       '</div>';
   }).join('');
-}
-// Conservee pour compatibilite (appelee ailleurs specifiquement pour le CV).
-function genererCartesSelecteurCV(modeleActif, metasParModele) {
-  return genererCartesSelecteurModeles(MODELES_CV_DISPONIBLES, modeleActif, metasParModele);
 }
 
 // TACHE (retour utilisateur : selecteur en vignettes, etendu a Lettre et
@@ -42983,10 +41992,6 @@ function construireBoutonsFormatPage(type, idSuffixe, apresChangement) {
       if (type === 'cv') { declencherOptimisationAutomatiqueXXLSiPossible(); }
     });
   });
-}
-
-function construireCarrouselModelesCV(modeleActif, metasParModele) {
-  construireCarrouselModeles('cv', 'CV', MODELES_CV_DISPONIBLES, modeleActif, metasParModele);
 }
 
 // TACHE (retour utilisateur : retrait vieux systeme de popup) : la popup
@@ -43545,18 +42550,6 @@ function restaurerAccordeonsDepuisSauvegarde(acc) {
   ['cv', 'lettre', 'entretien'].forEach(function (t) {
     if (!_relectureIAValideeParType[t] && typeof _dossierIaContientDesChoix === 'function' && _dossierIaContientDesChoix(t)) { _relectureIAValideeParType[t] = true; }
   });
-}
-
-function reinitialiserSession() {
-  confirmerAction(
-    'Réinitialiser la session ?',
-    'Vous allez supprimer toutes les informations actuellement saisies. Vous pourrez toutefois restaurer cette session tant que vous n\'aurez pas commencé une nouvelle.',
-    'Réinitialiser', 'btn-danger',
-    function () {
-      ecrireSauvegarde(sauvegarderSession());   // sauvegarde AVANT suppression
-      recommencer();                             // vide la session et revient au 1er ecran
-    }
-  );
 }
 
 function restaurerSession() {
@@ -45536,11 +44529,6 @@ function detecterFenetreAideActive() {
   return null;
 }
 
-function contenuAideItem(item) {
-  return '<div class="aide-item"><span class="aide-item-icone">' + item.icone + '</span>' +
-    '<div><strong>' + item.titre + '</strong><p class="small text-muted mb-0">' + aideTexte(item) + '</p></div></div>';
-}
-
 // ============================================================
 // « Explication rapide » de l'ampoule sur l'ACCUEIL (maquette validee par Denis le 29/10/2026 : docs/MAQUETTE_AIDE_EXPLICATION_RAPIDE_2026-10-29.html, consigne 48).
 // Quatre blocs delimites (boutons du haut, recherche, six cartes, bas de page), dans l'ordre de l'ecran. Chaque outil est un bouton : il ferme la fenetre puis declenche le VRAI bouton
@@ -46019,42 +45007,6 @@ function initBoutonSessionTransfert() {
     btnImporter.addEventListener('click', function () { inputImporter.click(); });
     inputImporter.addEventListener('change', function () { panneau.hidden = true; importerSessionFichierSelectionne(this); });
   }
-}
-
-// TACHE (retour utilisateur : "voir en meme temps la barre de navigation
-// en haut et Continuer en bas") : .progression est desormais fixee en haut
-// de l'ecran (css/style.css) -- sa hauteur reelle varie (1 a 3 lignes
-// selon la largeur d'ecran et le nombre d'etapes deja visitees, liens vs
-// texte simple). #app compense via padding-top: var(--hauteur-progression),
-// recalculee ici a chaque rendu de page (MutationObserver sur #app) et au
-// redimensionnement -- jamais une valeur fixe en dur, qui se
-// desynchroniserait des le premier changement de largeur d'ecran ou
-// d'etape franchie.
-// TACHE (regard critique final du module Regard exterieur, generalise
-// pour le module Carnet) : utilitaire transversal -- positionne une
-// icone persistante juste en dessous du plus bas entre une icone de
-// reference (son "voisin" immediat dans la colonne) et le <h1> reel de
-// la page courante. Remplace une valeur fixe en pixels, qui recasse au
-// premier titre plus long ou plus court. Chaque bouton ne connait que
-// son voisin immediat, jamais la liste complete des icones existantes.
-// TACHE (finitions module Carnet) : appliquee aussi sur mobile depuis
-// que deux icones persistantes (#btnJournalParcours, #btnCarnet)
-// peuvent coexister au meme endroit -- la regle CSS statique
-// (--hauteur-progression) suffisait tant qu'une seule existait, elle
-// les superposait exactement l'une sur l'autre des qu'une deuxieme est
-// apparue (verifie en navigateur, resolution mobile). #app ayant deja
-// son padding-top pilote par --hauteur-progression, le <h1> mesure ici
-// est deja repousse sous la barre de progression le cas echeant : ce
-// calcul reste correct que la page en ait une ou non, jamais besoin de
-// la re-mesurer separement.
-function positionnerIconePersistante(idBouton, idBoutonReference) {
-  var bouton = document.getElementById(idBouton);
-  if (!bouton || bouton.hidden) { return; }
-  var reference = idBoutonReference ? document.getElementById(idBoutonReference) : null;
-  var basReference = reference ? reference.getBoundingClientRect().bottom : 0;
-  var h1 = document.querySelector('#app h1');
-  var basTitre = h1 ? h1.getBoundingClientRect().bottom : 0;
-  bouton.style.top = (Math.max(basReference, basTitre) + 12) + 'px';
 }
 
 // DEMO A MONTRER A DENIS (2026-09-12) : bouton "colle" a la personne

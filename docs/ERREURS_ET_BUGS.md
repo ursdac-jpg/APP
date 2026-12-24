@@ -1,5 +1,17 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 24/12/2026 : impressions blanches dans toute l’application (corrigé)
+
+- Symptôme : « Ma fiche de chiffres » sortait en une page blanche, « Imprimer la vue d’ensemble » en 34 pages blanches ; pareil avec Ctrl+P sur n’importe quelle page.
+- Cause : `regard-recruteur.css`, chargée par toute l’application depuis le 08/09/2026, masquait `body *` à l’impression.
+- Règle : une règle d’impression dit toujours sur quelle page elle s’applique (essai `tests/impressionPage.test.js`) ; une impression se vérifie dans le PDF, avec du texte visible.
+
+## 24/12/2026 : des morceaux d’écran imprimés sur les fiches d’avis (corrigé)
+
+- Symptôme : « Point sur ma situation » sortait sur 3 pages avec « Vous quittez l’application », « En cliquant sur un lien… » et un bouton ; la fiche d’« Un regard sur mon CV » sortait sans titre, avec des ronds blancs et l’encadré de sauvegarde.
+- Cause : le papier reprenait tel quel le dessin de l’écran (fiche d’un frein reprise entière ; `window.print()` sur la page).
+- Règle : une feuille à imprimer a son propre document ; vérifier le PDF sorti, jamais seulement l’aperçu à l’écran.
+
 ## 2026-12-24 : « Reprendre mon CV », trois lectures fausses (corrigées)
 
 - « Limoges, 87000 Permis de conduire » : la ville retenue était « Permis », et « Limoges » partait chez l'assistant. Les deux formes « 87000 Limoges » et « Limoges, 87000 » sont repérées, lues par `communeDepuisDetection` seule.
@@ -748,3 +760,33 @@ Corrigé : `display: flow-root` sur la page de ce modèle (cvPdfCompletModelesId
 Symptômes : certains Mini CV bien remplis donnaient un PDF de deux pages, alors que la feuille paraissait entière à l'écran.
 Cause : l'ajustement du texte tolérait un dépassement d'un pixel ; à l'impression, moins d'un pixel suffit à passer à la page suivante.
 Corrigé : `_pdfA5AjusterALaPage` mesure la hauteur au dixième de pixel (tolérance 0,25). Règle : un ajustement à la feuille se contrôle sur le nombre de pages du PDF, pas seulement à l'écran.
+
+## 24/12/2026 : Analyser ma candidature, consignes affichées à la place du CV, et « Organiser mon CV » sans fin
+
+Symptômes : avec un CV créé dans l'application, le texte « à relire » montrait des consignes de rédaction (accord au féminin, liste des secteurs) et le bilan les analysait avec le CV. Après « Organiser mon CV », le même bouton revenait (personne passée par « J'ai déjà un CV », ou CV sans expérience).
+Cause : les outils d'analyse lisaient `texteProfilEffectif('cv')`, prévu pour fabriquer un CV ; la condition « CV rangé » exigeait une expérience et un mode autre que « prêt ».
+Corrigé : `texteCvDuDossier()` (parcours seul, avec le titre) pour le Bilan, la Cohérence et la version rapide ; le rangement validé marque `dossier.cvOrganise`. Règle : un texte montré ou analysé comme « votre CV » ne contient aucune consigne.
+
+## 24/12/2026 : Comparer mes pistes, « 1 an » placé comme 1 mois
+
+Cause : quand la réponse ne précise pas l'unité, seule celle de la ligne était contrôlée. Corrigé : l'unité de l'échelle fait foi (`comparerUniteIncoherente`). Au passage : question sur un « écart » quand les valeurs sont égales, et le mot « prompt » (avec des messages sans accents) affiché à l'écran.
+
+## 24/12/2026 : « Qui fait quoi » bloqué sur « Chargement... », et « Regard Extérieur » absent après « Je commence »
+
+« Qui fait quoi » : ouvert pendant le préchargement fait par l'accueil, la page n'était jamais redessinée (`_mtCharger` ignorait le deuxième demandeur). Corrigé : tous les demandeurs attendent dans une liste. Mes Repères : le bouton du Regard extérieur n'était posé qu'à un changement de page ; il l'est maintenant aussi à l'affichage de l'écran. Règle : une fonction « déjà en cours » garde la demande, elle ne l'abandonne jamais.
+
+## 24/12/2026 : lettre, noms des modèles illisibles en mode sombre
+
+Les cartes de modèle sont des boutons sans couleur de texte : le navigateur écrivait les noms en noir sur fond foncé. Corrigé dans `htmlGabaritCouleurLettre` (couleur du thème). Règle : un `<button>` à fond de thème écrit en `style` précise toujours sa couleur de texte.
+
+## 24/12/2026 : « Mise en page », page figée plusieurs secondes sans rien dire
+
+Le calcul du CV complet bloque la page 3 à 8 secondes : la personne pouvait croire le clic perdu. Corrigé : message d’attente affiché avant le calcul, double clic ignoré (`_mepLancerMiseEnPageAnnoncee`). Le calcul lui-même reste aussi long.
+
+## 24/12/2026 : en-tête écrit deux fois dans le PDF
+
+Sur onze modèles à bandeau de couleur, la copie du texte posée par-dessus la forme était imprimée en entier : nom et courriel lus deux fois par un logiciel. Corrigé dans `cvPdfTexteHors.js` : la copie cache le texte entièrement dans la forme. Règle : tout calque qui recopie du texte se vérifie avec `pdftotext`, pas seulement à l’œil.
+
+## 24/12/2026 : CV en photo, métier sur un bandeau devenu illisible
+
+La lecture de contrôle passe en noir et blanc : le texte blanc sur couleur restait blanc sur noir, et le métier posé à côté des coordonnées était mélangé à elles. Corrigé : zones foncées inversées, lecture « en une seule colonne ».

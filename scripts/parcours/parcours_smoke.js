@@ -4896,13 +4896,18 @@
       await colle('UcpmPrepGen', reponse); await attente(700);
       cas('ucpm p8 : la réponse est lue, les trois préparations sont gardées (mode général) et la page passe à la lecture', etat.p8Vue === 'lecture' && Object.keys(etat.preparations).length === 3 && etat.preparations.g1.mode === 'general' && etat.preparations.g1.niveau === '');
       cas('ucpm p8 : les repères « délicate » suivent le sujet', etat.preparations.g1.questions[1].delicate === true && etat.preparations.g1.questions[0].delicate === false && etat.preparations.d1.questions[1].delicate === true);
-      cas('ucpm p8 : la lecture montre le sélecteur, l’aperçu de la feuille et le nombre de pages', document.querySelectorAll('[data-ucpm-p8-sel]').length === 3 && !!$('[data-ucpm-p8-apercu]') && !!$('[data-ucpm-p8-apercu]').shadowRoot && !!$('[data-ucpm-p8-apercu]').shadowRoot.querySelector('.prep') && /tient sur une page A4/.test(texte($('#ucpmP8NbPages'))));
-      var ombre = $('[data-ucpm-p8-apercu]').shadowRoot;
+      var apercu = function () { return $('#peApercu iframe').contentDocument.body; };
+      cas('ucpm p8 : la lecture montre le sélecteur et la mise en page, rien de coché d’avance, boutons d’enregistrement fermés', document.querySelectorAll('[data-ucpm-p8-sel]').length === 3 && document.querySelectorAll('[data-pe-presentation]').length === 4 && $('[data-pe-imprimer]').disabled && $('[data-ucpm-p8-tel="toutes"]').disabled && !$('#peReglages [data-pe-presentation][aria-pressed="true"]') && !$('#peReglages [data-pe-format][aria-pressed="true"]'));
+      $('[data-pe-presentation="essentiel"]').click(); $('[data-pe-format="A4"]').click(); await attente(900);
+      cas('ucpm p8 : « L’essentiel à relire » montre les questions, les pistes et le jour J, et ouvre l’enregistrement', /Je mets en avant/.test(apercu().textContent) && /Le jour J/.test(apercu().textContent) && /QUESTION DÉLICATE/.test(apercu().textContent) && !$('[data-pe-imprimer]').disabled && !$('[data-ucpm-p8-tel="toutes"]').disabled);
+      $('[data-pe-presentation="complet"]').click(); await attente(900);
+      cas('ucpm p8 : « La feuille complète » en A4 annonce le nombre de pages', /tient sur une page A4/.test(texte($('#ucpmP8NbPages'))));
+      var ombre = apercu();
       cas('ucpm p8 : la feuille contient l’en-tête, les questions numérotées, l’étiquette délicate, ce qu’il faut mettre en avant et les conseils', /Préparer mon entretien : Agent d’entretien des bâtiments/.test(ombre.textContent) && /1\.Présentez-vous/.test(ombre.textContent) && /QUESTION DÉLICATE/.test(ombre.textContent) && /Ce que vous pouvez mettre en avant/.test(ombre.textContent) && /Savoir-être, attitude et comportement/.test(ombre.textContent) && /Il est normal d’hésiter/.test(ombre.textContent));
       var page = ombre.querySelector('.prep');
       cas('ucpm p8 : la feuille générale tient dans la page (rien de coupé), corps de 11 points', page.scrollHeight <= page.clientHeight + 1 && /font-size:11pt/.test(page.getAttribute('style')), page.scrollHeight + ' / ' + page.clientHeight);
       $('[data-ucpm-p8-sel="d1"]').click(); await attente(900);
-      cas('ucpm p8 : le sélecteur change de feuille', etat.p8Sel === 'd1' && /Peintre applicatrice/.test($('[data-ucpm-p8-apercu]').shadowRoot.textContent));
+      cas('ucpm p8 : le sélecteur change de feuille', etat.p8Sel === 'd1' && /Peintre applicatrice/.test(apercu().textContent));
       // Mise en page : une longue feuille approfondie passe sur deux pages, sans question coupée, corps de 10 points au moins
       var longues = []; for (var i = 1; i <= 12; i++) { longues.push({ question: 'Question numéro ' + i + ' : ' + Array(14).fill('mot').join(' ') + ' ?', sujet: 'competences', delicate: i % 4 === 0, attente: Array(12).fill('attente').join(' '), piste: Array(25).fill('piste').join(' '), relance: Array(10).fill('relance').join(' ') }); }
       var blocsLongs = ucpmBlocsHtmlPreparation({ metier: 'Gardienne d’immeuble', etiquette: 'Offre d’emploi', niveauTitre: 'Exigeant', prep: { questions: longues, aMettreEnAvant: ['Un.', 'Deux.', 'Trois.', 'Quatre.'] } });
@@ -4920,7 +4925,7 @@
       $('[data-ucpm-p8-tel="toutes"]').click(); await attente(2500);
       var toutes = impressions[impressions.length - 1];
       cas('ucpm p8 : « toutes mes préparations » donne un seul PDF « NOM_preparations », une feuille par métier, sans CV ni lettre', !!toutes && toutes.titre === 'MARTIN_preparations' && (toutes.html.match(/class="ucpm-feuille"/g) || []).length === 3 && !/ucpm-lettre|Madame, Monsieur/.test(toutes.html), toutes && toutes.titre);
-      $('[data-ucpm-p8-tel="un"]').click(); await attente(2000);
+      $('[data-pe-imprimer]').click(); await attente(2000);
       var une = impressions[impressions.length - 1];
       cas('ucpm p8 : une seule préparation se télécharge à part, nommée d’après le métier', !!une && /^peintre-applicatrice_MARTIN_preparation$/.test(une.titre) && (une.html.match(/class="ucpm-feuille"/g) || []).length === 1, une && une.titre);
       // Approfondie
@@ -4944,11 +4949,15 @@
       var rep2 = '```json\n' + JSON.stringify([{ id: 1, metier: 'C', questions: [q('Votre habilitation en détail ?', 'competences', false, 'Et qu’est-ce qui le prouve ?'), q('Pourquoi chez nous ?', 'entreprise', true, 'Qu’avez-vous repéré ?')], aMettreEnAvant: ['BS.'] }]) + '\n```';
       await colle('UcpmPrepApp', rep2); await attente(700);
       cas('ucpm p8 : l’approfondie remplace la générale du même métier, les autres ne bougent pas', etat.preparations.d2.mode === 'approfondi' && etat.preparations.d2.niveau === 'exigeant' && etat.preparations.d2.questions.length === 2 && etat.preparations.g1.mode === 'general' && etat.preparations.d1.questions.length === 2);
-      cas('ucpm p8 : la feuille approfondie porte le niveau et la relance du recruteur', etat.p8Sel === 'd2' && /niveau exigeant/.test($('[data-ucpm-p8-apercu]').shadowRoot.textContent) && /Il peut relancer : Et qu’est-ce qui le prouve/.test($('[data-ucpm-p8-apercu]').shadowRoot.textContent));
+      cas('ucpm p8 : la feuille approfondie porte le niveau et la relance du recruteur', etat.p8Sel === 'd2' && /niveau exigeant/.test(apercu().textContent) && /Il peut relancer : Et qu’est-ce qui le prouve/.test(apercu().textContent));
       // Péremption
       cas('ucpm p8 : rien n’est signalé tant que rien ne change', !_ucpmP8Perimees(etat).length && !/ne correspond peut-être plus/.test(texte($('#contenuPageUcpm'))));
       etat.cvs.g1.accroche = 'Une autre accroche.'; ucpmRendrePage(); await attente(600);
       cas('ucpm p8 : une accroche changée depuis la demande signale la préparation, sans rien effacer', _ucpmP8Perimees(etat).map(function (e) { return e.id; }).join() === 'g1' && /ne correspond peut-être plus/.test(texte($('#contenuPageUcpm'))) && etat.preparations.g1.questions.length === 3);
+      var choisi = etat.p8MiseEnPage; etat.p8MiseEnPage = null; ucpmAllerPage(7); await attente(1800); impressions.length = 0;
+      $('[data-ucpm-p8-tel-p7="toutes"]').click(); await attente(1500);
+      cas('ucpm p8 : depuis la page 7 sans choix, rien n’est imprimé et on arrive à la mise en page', impressions.length === 0 && etat.page === 8 && !!$('#peReglages'));
+      etat.p8MiseEnPage = choisi;
       // Page 7
       ucpmAllerPage(7); await attente(1800);
       cas('ucpm p8 : la page 7 propose le Document 3 (voir mes préparations) et un bouton par métier qui a une préparation', /Document 3/.test(texte($('#contenuPageUcpm'))) && /Voir mes préparations/.test(texte($('#btnUcpmP7Entretiens'))) && document.querySelectorAll('[data-ucpm-p8-tel-p7]').length === 4);
@@ -9014,6 +9023,7 @@
   // ---------------- Fiche d'entretien : le telechargement n'existe qu'a l'etape « Exporter » (retour Denis 25/10/2026) ----------------
   async function parcoursExportFiche() {
     var sauve = { mode: dossier.modeCreation, doc: dossier.dernierDocumentPrepare, fini: dossier.entretienTermine, ia: dossier.ia && dossier.ia.entretien, rect: _rectDocOuvert };
+    var sauveMiseEnPage = dossier.miseEnPageEntretien;
     try {
       dossier.modeCreation = 'pret'; dossier.dernierDocumentPrepare = 'entretien'; dossier.cvTermine = true; dossier.lettreTerminee = true; dossier.identiteEnregistree = true;
       dossier.ia = dossier.ia || {}; dossier.ia.entretien = { presentation: 'Je suis Camille, agent de sécurité.', pointsAPreparer: [], questionsAnticipees: [{ question: 'Parlez-moi de vous', pistes: ['Parcours'], amorce: 'Je suis' }], questionsDuCandidat: ['Quelles missions ?'] };
@@ -9024,12 +9034,25 @@
       $('#btnOuvrirGrandApercu').click(); await attente(3500);
       cas('fiche : aucun bouton « Télécharger » dans l’aperçu à taille réelle', !$('#apercu-docx-btn-telecharger') && !!$('#apercu-docx-btn-fermer'), 'bouton présent');
       if ($('#apercu-docx-btn-fermer')) { $('#apercu-docx-btn-fermer').click(); await attente(500); }
-      dossier.entretienTermine = true; _rectDocOuvert = 'exporter'; pageResultats(); await attente(1500);
-      var formats = [].map.call(document.querySelectorAll('[data-format-export]'), function (b) { return b.dataset.formatExport; });
-      cas('fiche : à l’étape « Exporter », le PDF et le Word sont proposés', formats.indexOf('pdf-entretien') >= 0 && formats.indexOf('docx') >= 0, formats.join(','));
+      // Consigne 1057 : rien n'est imprimé sans le choix de la personne ; le Word n'existe qu'avec « La fiche simple ».
+      var proposes = async function () {
+        dossier.entretienTermine = true; _rectDocOuvert = 'exporter'; pageResultats(); await attente(1500);
+        return [].map.call(document.querySelectorAll('[data-format-export]'), function (b) { return b.dataset.formatExport + (b.disabled ? ' grisé' : ''); }).join(',');
+      };
+      dossier.miseEnPageEntretien = null;
+      var sansChoix = await proposes();
+      cas('fiche : sans choix, le PDF attend et le Word n’est pas proposé', sansChoix === 'pdf-entretien grisé,texte-blocs', sansChoix);
+      dossier.miseEnPageEntretien = { presentation: 'chemin', format: 'A4', couleur: 'parties' };
+      var chemin = await proposes();
+      cas('fiche : une présentation élaborée est en PDF seulement', chemin === 'pdf-entretien,texte-blocs', chemin);
+      var htmlChemin = await construireHtmlImpressionEntretien();
+      cas('fiche : le PDF suit la présentation choisie', /Mon entretien/.test(htmlChemin) && /Parlez-moi de vous/.test(htmlChemin), 'rendu vide');
+      dossier.miseEnPageEntretien = { presentation: 'fiche', format: 'A4', couleur: 'parties' };
+      var formats = await proposes();
+      cas('fiche : avec « La fiche simple », le PDF et le Word sont proposés', formats === 'pdf-entretien,docx,texte-blocs', formats);
       var html = await construireHtmlImpressionEntretien();
       cas('fiche : le PDF est construit à partir de la fiche (pages et texte)', /<section/.test(html) && /Camille/.test(html), 'rendu vide');
-    } finally { dossier.modeCreation = sauve.mode; dossier.dernierDocumentPrepare = sauve.doc; dossier.entretienTermine = sauve.fini; if (dossier.ia) { dossier.ia.entretien = sauve.ia; } _rectDocOuvert = sauve.rect; }
+    } finally { dossier.modeCreation = sauve.mode; dossier.dernierDocumentPrepare = sauve.doc; dossier.entretienTermine = sauve.fini; if (dossier.ia) { dossier.ia.entretien = sauve.ia; } _rectDocOuvert = sauve.rect; dossier.miseEnPageEntretien = sauveMiseEnPage; }
   }
 
   // ---------------- « Vérifier le texte » : un bouton retire d'un coup tout ce qui est en jaune (retour Denis 25/10/2026) ----------------

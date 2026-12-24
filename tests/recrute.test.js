@@ -142,3 +142,14 @@ test('textes du chemin : pas de tiret long, pas de « IA », pas de durée, pas 
   assert.ok(!/\b\d+ ?(minutes?|min|heures?)\b/i.test(textes), 'durée annoncée');
   assert.ok(!/[«\s’']on (peut|a|sait|doit|attend|va|voit)\b/i.test(textes), 'formule en « on »');
 });
+
+// À pourcentage égal, les métiers où l'on recrute souvent passent devant (24/12/2026).
+test('cmrRecrute : reconnaît un métier de l’enquête ou du commerce, pas un métier rare', () => {
+  const code = recrute.slice(recrute.indexOf('var _cmrRecrutes'), recrute.indexOf('if (typeof module'));
+  const cmrRecrute = new Function('CMR_FICHES_ENQUETE', 'CMR_FAMILLE_COMMERCE', '_cmrFiche', code + '; return cmrRecrute;')(
+    extraire('CMR_FICHES_ENQUETE'), extraire('CMR_FAMILLE_COMMERCE'), () => null);
+  assert.equal(cmrRecrute('advf'), true);
+  assert.equal(cmrRecrute('hote_caisse'), true);
+  assert.equal(cmrRecrute('courtier_bateau'), false);
+  assert.equal(cmrRecrute(undefined, undefined), false);
+});

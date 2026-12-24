@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : la fiche de l’entretien avancé</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#f4f6fa; color:#111827; padding:16px 10px 60px; }
+  .page { max-width:1000px; margin:0 auto; }
+  .note { font-size:13px; color:#555; margin:0 0 10px; }
+  h1 { text-align:center; font-size:25px; margin:8px 0 2px; } .sous { text-align:center; margin:0 0 10px; font-weight:700; }
+  .hauts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
+  button { font:inherit; cursor:pointer; }
+  .bouton { border:1px solid #0d6efd; background:#fff; color:#0d6efd; border-radius:8px; padding:6px 14px; }
+  .bloc { background:#fff; border:1px solid #d9dee8; border-radius:14px; margin-bottom:12px; }
+  details.bloc summary { padding:12px 18px; font-weight:700; cursor:pointer; } details.bloc summary small { display:block; font-weight:400; color:#6b7280; }
+  .bloc > h2 { font-size:17px; margin:0; padding:14px 18px; border-bottom:1px solid #e5e7eb; }
+  .corps { padding:6px 18px 18px; }
+  h3 { font-size:15.5px; margin:16px 0 8px; }
+  h3 span { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#0d6efd; color:#fff; font-size:14px; margin-right:8px; }
+  .choix { display:flex; flex-wrap:wrap; gap:10px; }
+  .mc { width:11rem; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px; border:2px solid #d9dee8; border-radius:10px; background:#fff; color:#111827; }
+  .mc span { font-size:12.5px; line-height:1.3; color:#6b7280; }
+  .mc[aria-pressed="true"], .format[aria-pressed="true"] { border-color:#0d6efd; background:#eef5ff; }
+  .format { border:2px solid #d9dee8; background:#fff; border-radius:10px; padding:9px 16px; text-align:left; min-height:48px; }
+  .format b { display:block; } .format small { color:#6b7280; }
+  .pastille { width:36px; height:36px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #c9d1de; }
+  .pastille[aria-pressed="true"] { box-shadow:0 0 0 3px #0d6efd; }
+  .parties { background:conic-gradient(#0b4fb3 0 25%, #5b3599 0 50%, #1b6e43 0 75%, #9a4f00 0); }
+  #legende { font-size:13px; color:#6b7280; margin-top:6px; }
+  #apercu { margin-top:16px; background:#7b818c; border-radius:10px; padding:14px; min-height:150px; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+  #apercu p { color:#fff; text-align:center; margin:auto; }
+  #porte { overflow:auto; background:#fff; } #porte iframe { display:block; border:0; transform-origin:top left; }
+  .gros { margin-top:14px; border:2px solid #0d6efd; background:#0d6efd; color:#fff; border-radius:999px; padding:10px 22px; font-weight:600; }
+  .gros:disabled { opacity:.45; cursor:not-allowed; }
+  @media (max-width:576px) { .mc { width:calc(50% - 5px); } }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="note">Maquette avec un exemple inventé. L’aperçu est le vrai dessin ; le bouton « Imprimer » ne fait rien ici.</p>
+<h1>Cohérence de mon dossier</h1><p class="sous">Aller plus loin : mon entretien</p>
+<div class="hauts"><button type="button" class="bouton">⬅ Retour au rapport</button><button type="button" class="bouton" onclick="document.getElementById('mise').scrollIntoView({behavior:'smooth'})">🖨 Imprimer ou enregistrer</button></div>
+<div id="rubriques"></div>
+<div class="bloc" id="mise">
+  <h2>La mise en page</h2>
+  <div class="corps">
+    <h3><span>1</span>Comment présenter votre entretien ?</h3>
+    <div class="choix" id="choixP"></div>
+    <h3><span>2</span>Sur quel papier ?</h3>
+    <div class="choix">
+      <button type="button" class="format" data-format="A4" aria-pressed="false"><b>A4</b><small>La feuille habituelle</small></button>
+      <button type="button" class="format" data-format="A5" aria-pressed="false"><b>A5</b><small>Petit, à glisser dans la poche. Rien n’est coupé : plus de pages.</small></button>
+    </div>
+    <h3><span>3</span>En quelle couleur ?</h3>
+    <div class="choix" id="choixC"></div>
+    <div id="legende"></div>
+    <div id="apercu"></div>
+    <button type="button" class="gros" id="bImprimer" disabled>Imprimer ou enregistrer en PDF</button>
+  </div>
+</div>
+</div>
+<script src="../modules/cv-editor/coloriationDocxNatifCV.js"></script>
+<script src="../modules/entretien-editor/normaliserDonneesEntretien.js"></script>
+<script src="../modules/entretien-editor/schemasEntretien.js"></script>
+<script src="../modules/entretien-editor/presentationsEntretien.js"></script>
+<script>
+'use strict';
+var R = {"synthese":"Vous avez répondu avec calme et avec des exemples tirés de votre travail. Vos huit mois sans emploi sont expliqués simplement. Il reste à dire plus clairement pourquoi cette résidence vous intéresse, et à terminer vos réponses par ce que vous apportez.","pointsForts":["Vous donnez un exemple précis : les douze chambres chaque matin.","Vous restez calme face au cas du résident qui refuse.","Vous expliquez vos huit mois sans emploi sans vous justifier trop longtemps."],"axesAmelioration":["Dire ce qui vous plaît dans cette résidence.","Terminer chaque réponse par ce que vous apportez.","Parler de la désinfection des points de contact."],"recommandations":["Préparer une phrase sur la résidence et la redire à voix haute.","Revoir le code couleur des lavettes avant l’entretien.","Noter vos horaires possibles sur un papier."],"parQuestion":[{"question":"Pouvez-vous vous présenter ?","resumeReponse":"Six ans dans l’entretien des locaux, le soin et la discrétion.","attentesEmployeur":"Savoir si vous allez à l’essentiel et si votre parcours correspond au poste."},{"question":"Un résident refuse que vous entriez dans sa chambre. Que faites-vous ?","resumeReponse":"Vous le rassurez, proposez de revenir et prévenez l’équipe.","attentesEmployeur":"Le respect de la personne et le réflexe de prévenir."},{"question":"Pourquoi voulez-vous travailler chez nous ?","resumeReponse":"La proximité de votre domicile.","attentesEmployeur":"Une vraie envie de travailler auprès des résidents, pas seulement près de chez vous."},{"question":"Qu’avez-vous fait pendant ces huit mois ?","resumeReponse":"La garde de votre mère, aujourd’hui organisée.","attentesEmployeur":"Être sûr que vous êtes disponible maintenant."},{"question":"Êtes-vous disponible le week-end ?","resumeReponse":"Un week-end sur deux.","attentesEmployeur":"La fiabilité pour le planning."}]};
+var ACTUEL = "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Mon entretien avancé<\/title><style>body{font-family:\"Segoe UI\",Arial,sans-serif;color:#1F2937;max-width:760px;margin:2rem auto;padding:0 1.5rem;line-height:1.5;}h1{font-size:1.6rem;margin-bottom:0.25rem;}h2{font-size:1.15rem;margin-top:2rem;border-bottom:2px solid #E5E7EB;padding-bottom:0.25rem;}h3{font-size:1rem;margin-bottom:0.25rem;}.muted{color:#6B7280;font-style:italic;}.question{margin-bottom:1.1rem;padding-bottom:0.75rem;border-bottom:1px solid #E5E7EB;}.attentes{color:#4B5563;}ul{margin:0.25rem 0 0.75rem 0;padding-left:1.3rem;}@media print{body{margin:0;padding:1rem;}}<\/style><\/head><body><h1>🎯 Mon entretien avancé<\/h1><p class=\"muted\">Document généré à partir de votre entretien de préparation avancé.<\/p><h2>Synthèse<\/h2><p>Vous avez répondu avec calme et avec des exemples tirés de votre travail. Vos huit mois sans emploi sont expliqués simplement. Il reste à dire plus clairement pourquoi cette résidence vous intéresse, et à terminer vos réponses par ce que vous apportez.<\/p><h2>Points forts<\/h2><ul><li>Vous donnez un exemple précis : les douze chambres chaque matin.<\/li><li>Vous restez calme face au cas du résident qui refuse.<\/li><li>Vous expliquez vos huit mois sans emploi sans vous justifier trop longtemps.<\/li><\/ul><h2>Axes d’amélioration<\/h2><ul><li>Dire ce qui vous plaît dans cette résidence.<\/li><li>Terminer chaque réponse par ce que vous apportez.<\/li><li>Parler de la désinfection des points de contact.<\/li><\/ul><h2>Détail des questions posées<\/h2><div class=\"question\"><h3>1. Pouvez-vous vous présenter ?<\/h3><p><strong>Votre réponse (résumé) :<\/strong> Six ans dans l’entretien des locaux, le soin et la discrétion.<\/p><p class=\"attentes\"><strong>Ce que le recruteur cherche à évaluer :<\/strong> Savoir si vous allez à l’essentiel et si votre parcours correspond au poste.<\/p><\/div><div class=\"question\"><h3>2. Un résident refuse que vous entriez dans sa chambre. Que faites-vous ?<\/h3><p><strong>Votre réponse (résumé) :<\/strong> Vous le rassurez, proposez de revenir et prévenez l’équipe.<\/p><p class=\"attentes\"><strong>Ce que le recruteur cherche à évaluer :<\/strong> Le respect de la personne et le réflexe de prévenir.<\/p><\/div><div class=\"question\"><h3>3. Pourquoi voulez-vous travailler chez nous ?<\/h3><p><strong>Votre réponse (résumé) :<\/strong> La proximité de votre domicile.<\/p><p class=\"attentes\"><strong>Ce que le recruteur cherche à évaluer :<\/strong> Une vraie envie de travailler auprès des résidents, pas seulement près de chez vous.<\/p><\/div><div class=\"question\"><h3>4. Qu’avez-vous fait pendant ces huit mois ?<\/h3><p><strong>Votre réponse (résumé) :<\/strong> La garde de votre mère, aujourd’hui organisée.<\/p><p class=\"attentes\"><strong>Ce que le recruteur cherche à évaluer :<\/strong> Être sûr que vous êtes disponible maintenant.<\/p><\/div><div class=\"question\"><h3>5. Êtes-vous disponible le week-end ?<\/h3><p><strong>Votre réponse (résumé) :<\/strong> Un week-end sur deux.<\/p><p class=\"attentes\"><strong>Ce que le recruteur cherche à évaluer :<\/strong> La fiabilité pour le planning.<\/p><\/div><h2>Recommandations<\/h2><ul><li>Préparer une phrase sur la résidence et la redire à voix haute.<\/li><li>Revoir le code couleur des lavettes avant l’entretien.<\/li><li>Noter vos horaires possibles sur un papier.<\/li><\/ul><\/body><\/html>";
+var E = seEchapper;
+function puce(l) { return '<ul>' + l.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ul>'; }
+function tete() { return '<div class="tete"><h1>Après mon entraînement</h1><p>Camille Martin · Agent de service hospitalier</p></div>'; }
+function progres(grand) {
+  var bloc = function (c, picto, titre, corps) { return '<div class="' + c + '">' + _peBandeau(c, picto, titre) + corps + '</div>'; };
+  var garder = bloc('vert', 'parole', 'Je garde', _pePoints(R.pointsForts));
+  var travailler = bloc('orange', 'liste', 'Je travaille', _pePoints(R.axesAmelioration));
+  return '<div class="' + (grand ? 'grand' : '') + '">' + tete() + '<p class="resume">' + E(R.synthese) + '</p>' +
+    (grand ? garder + travailler : '<div class="moitie">' + garder + travailler + '</div>') +
+    bloc('bleu', 'porte', 'Mes prochains gestes', _peCocher(R.recommandations)) +
+    bloc('violet', 'question', 'Ce que le recruteur veut savoir', R.parQuestion.map(function (q, i) {
+      return '<div class="q violet"><strong>' + (i + 1) + '. ' + E(q.question) + '</strong>' + E(q.attentesEmployeur) + '</div>';
+    }).join('')) + '</div>';
+}
+function cartes() {
+  var lignes = '<div class="ecrire"><b>Ma nouvelle réponse :</b><i></i><i></i><i></i></div>';
+  return '<div class="jetons une">' + R.parQuestion.map(function (q, i) {
+    return '<div class="jeton vert"><div><div class="quoi">Question ' + (i + 1) + '</div><strong>' + E(q.question) + '</strong>' +
+      '<div class="dit"><b>Ce qu’ils cherchent :</b> ' + E(q.attentesEmployeur) + '</div><div class="dit"><b>Votre réponse :</b> ' + E(q.resumeReponse) + '</div>' + lignes + '</div></div>';
+  }).join('') + '</div>';
+}
+var CSS_PLUS = '.resume{font-size:12.5pt;margin:0 0 6px}.moitie{display:grid;grid-template-columns:1fr 1fr;gap:14px}.moitie ul{margin:0;padding-left:18px}.moitie li{margin-bottom:6px}' +
+  '.grand li{font-size:14pt;margin-bottom:9px}.grand .q{font-size:13.5pt}.grand .resume{font-size:15pt}' +
+  '.jetons.une{display:block}.jetons.une .jeton{margin-bottom:8px}.jetons.une .jeton>div{min-height:0}.dit{font-size:10.5pt}.ecrire{margin-top:2px;font-size:10pt}.ecrire i{display:block;border-bottom:1.5px dotted #6b7280;height:21px}';
+var PRES = [
+  { id: 'progres', nom: 'Je garde, je travaille', idee: 'L’essentiel d’abord, puis mes prochains gestes.', mini: _peMiniature('antiseche') },
+  { id: 'cartes', nom: 'Les cartes d’entraînement', idee: 'Une question par carte, avec la place pour écrire mieux.', mini: _peMiniature('cartes') },
+  { id: 'grand', nom: 'En grands caractères', idee: 'Le même, en grosses lettres.', mini: _peMiniature('grand') },
+  { id: 'complet', nom: 'Le compte rendu complet', idee: 'Tout, comme aujourd’hui.', mini: _peMiniature('fiche') }
+];
+var SECOURS = { parties: 'Une couleur par partie', bleu: '', vert: '', noir: '', gris: '', turquoise: '', bleuMarine: '' };
+var choix = { p: '', f: '', c: 'parties' };
+function documentDe(p, f, c) {
+  var palette = c === 'parties' ? null : PALETTES_COULEURS_CV[c];
+  var a5 = f === 'A5';
+  if (p === 'complet') {
+    var teinte = palette ? 'h2{border-bottom-color:#' + String(palette.primaire).replace('#', '') + ';color:#' + String(palette.primaire).replace('#', '') + '}' : '';
+    return ACTUEL.replace('</style>', '@page{size:' + f + ';margin:' + (a5 ? 9 : 13) + 'mm}body{margin:0;max-width:none;padding:0' + (a5 ? ';font-size:9.5pt' : '') + '}' + teinte + '</style>');
+  }
+  var corps = p === 'cartes' ? cartes() : progres(p === 'grand');
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Après mon entraînement</title><style>' + PE_CSS + (a5 ? PE_CSS_A5 + '.moitie{display:block}' : '') + CSS_PLUS + (a5 ? '.resume,.dit{font-size:9.5pt}' : '') + peCssCouleur(palette) + '</style></head><body>' + corps +
+    '<p class="pied">Fiche établie le 24/12/2026.</p></body></html>';
+}
+document.getElementById('rubriques').innerHTML = [['🔍', 'Synthèse', 'Un retour global sur l’entretien.'], ['🟢', 'Points forts', 'Ce que vous avez bien exprimé.'], ['🟡', 'Axes d’amélioration', 'Ce que vous pourriez retravailler.'], ['💬', 'Détail des questions posées (' + R.parQuestion.length + ')', 'Vos réponses et ce que le recruteur cherche.'], ['💡', 'Recommandations', 'Des conseils à garder.']].map(function (r) {
+  return '<details class="bloc"><summary>' + r[0] + ' ' + r[1] + '<small>' + r[2] + '</small></summary></details>';
+}).join('');
+document.getElementById('choixP').innerHTML = PRES.map(function (p) { return '<button type="button" class="mc" data-p="' + p.id + '" aria-pressed="false">' + p.mini + '<b>' + p.nom + '</b><span>' + p.idee + '</span></button>'; }).join('');
+document.getElementById('choixC').innerHTML = Object.keys(SECOURS).map(function (id) {
+  var pal = PALETTES_COULEURS_CV[id], nom = pal ? _peNomPalette(id) : SECOURS[id];
+  return '<button type="button" class="pastille' + (pal ? '' : ' parties') + '" data-c="' + id + '" title="' + nom + '" aria-label="' + nom + '"' + (pal ? ' style="background:#' + String(pal.primaire).replace('#', '') + '"' : '') + '></button>';
+}).join('');
+var apercu = document.getElementById('apercu');
+function dessiner() {
+  [['data-p', choix.p], ['data-format', choix.f], ['data-c', choix.c]].forEach(function (x) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + x[0] + ']'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(x[0]) === x[1]); });
+  });
+  document.getElementById('legende').textContent = choix.c === 'parties' ? SECOURS.parties : _peNomPalette(choix.c);
+  var complet = !!(choix.p && choix.f);
+  document.getElementById('bImprimer').disabled = !complet;
+  if (!complet) { apercu.innerHTML = '<p>Choisissez une présentation et un papier : votre fiche apparaîtra ici.</p>'; return; }
+  var large = choix.f === 'A5' ? 559 : 794, marge = choix.f === 'A5' ? 34 : 49;
+  apercu.innerHTML = '<div id="porte"><iframe title="Aperçu"></iframe></div>';
+  var cadre = apercu.querySelector('iframe'), porte = document.getElementById('porte');
+  cadre.onload = function () {
+    var haut = cadre.contentDocument.body.scrollHeight + 16, k = Math.min(1, (apercu.clientWidth - 28) / large);
+    cadre.style.height = haut + 'px'; cadre.style.transform = 'scale(' + k + ')';
+    porte.style.width = (large * k) + 'px'; porte.style.height = Math.min(haut * k, 620) + 'px'; porte.style.overflowX = 'hidden';
+  };
+  cadre.style.width = large + 'px';
+  cadre.srcdoc = documentDe(choix.p, choix.f, choix.c).replace('</style>', '@media screen{html{background:#fff}body{margin:0;padding:' + marge + 'px}}</style>');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) { return; }
+  if (b.hasAttribute('data-p')) { choix.p = b.getAttribute('data-p'); }
+  else if (b.hasAttribute('data-format')) { choix.f = b.getAttribute('data-format'); }
+  else if (b.hasAttribute('data-c')) { choix.c = b.getAttribute('data-c'); }
+  else { return; }
+  dessiner();
+});
+window.addEventListener('resize', dessiner);
+dessiner();
+</script>
+</body>
+</html>

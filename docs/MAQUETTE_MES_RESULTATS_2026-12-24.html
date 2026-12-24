@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : mes résultats</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#f4f6fa; color:#111827; padding:16px 10px 60px; }
+  .page { max-width:1000px; margin:0 auto; }
+  .note { font-size:13px; color:#555; margin:0 0 10px; }
+  h1 { text-align:center; font-size:25px; margin:8px 0 2px; } .sous { text-align:center; margin:0 0 10px; font-weight:700; }
+  .hauts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
+  button { font:inherit; cursor:pointer; }
+  .bouton { border:1px solid #0d6efd; background:#fff; color:#0d6efd; border-radius:8px; padding:6px 14px; }
+  .bloc { background:#fff; border:1px solid #d9dee8; border-radius:14px; margin-bottom:12px; }
+  details.bloc summary { padding:12px 18px; font-weight:700; cursor:pointer; } details.bloc summary small { display:block; font-weight:400; color:#6b7280; }
+  .bloc > h2 { font-size:17px; margin:0; padding:14px 18px; border-bottom:1px solid #e5e7eb; }
+  .corps { padding:6px 18px 18px; }
+  h3 { font-size:15.5px; margin:16px 0 8px; }
+  h3 span { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#0d6efd; color:#fff; font-size:14px; margin-right:8px; }
+  .choix { display:flex; flex-wrap:wrap; gap:10px; }
+  .mc { width:11rem; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px; border:2px solid #d9dee8; border-radius:10px; background:#fff; color:#111827; }
+  .mc span { font-size:12.5px; line-height:1.3; color:#6b7280; }
+  .mc[aria-pressed="true"], .format[aria-pressed="true"] { border-color:#0d6efd; background:#eef5ff; }
+  .format { border:2px solid #d9dee8; background:#fff; border-radius:10px; padding:9px 16px; text-align:left; min-height:48px; }
+  .format b { display:block; } .format small { color:#6b7280; }
+  .pastille { width:36px; height:36px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #c9d1de; }
+  .pastille[aria-pressed="true"] { box-shadow:0 0 0 3px #0d6efd; }
+  .parties { background:conic-gradient(#0b4fb3 0 25%, #5b3599 0 50%, #1b6e43 0 75%, #9a4f00 0); }
+  #legende { font-size:13px; color:#6b7280; margin-top:6px; }
+  #apercu { margin-top:16px; background:#7b818c; border-radius:10px; padding:14px; min-height:150px; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+  #apercu p { color:#fff; text-align:center; margin:auto; }
+  #porte { overflow:auto; background:#fff; } #porte iframe { display:block; border:0; transform-origin:top left; }
+  .gros { margin-top:14px; border:2px solid #0d6efd; background:#0d6efd; color:#fff; border-radius:999px; padding:10px 22px; font-weight:600; }
+  .gros:disabled { opacity:.45; cursor:not-allowed; }
+  @media (max-width:576px) { .mc { width:calc(50% - 5px); } }
+  .onglets { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px; }
+  .onglets button[aria-pressed="true"] { background:#0d6efd; color:#fff; }
+  .ou { text-align:center; color:#6b7280; font-size:13px; margin:0 0 10px; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="note">Maquette avec des exemples inventés. L’aperçu est le vrai dessin ; le bouton « Imprimer » ne fait rien ici.</p>
+<h1>Mes résultats</h1><p class="sous">Choisissez un document pour voir sa mise en page</p>
+<div class="onglets" id="onglets"></div>
+<p class="ou" id="ou"></p>
+<div class="bloc" id="mise">
+  <h2>La mise en page</h2>
+  <div class="corps">
+    <h3><span>1</span>Comment présenter votre feuille ?</h3>
+    <div class="choix" id="choixP"></div>
+    <h3><span>2</span>Sur quel papier ?</h3>
+    <div class="choix">
+      <button type="button" class="format" data-format="A4" aria-pressed="false"><b>A4</b><small>La feuille habituelle</small></button>
+      <button type="button" class="format" data-format="A5" aria-pressed="false"><b>A5</b><small>Petit, à glisser dans la poche. Rien n’est coupé : plus de pages.</small></button>
+    </div>
+    <h3><span>3</span>En quelle couleur ?</h3>
+    <div class="choix" id="choixC"></div>
+    <div id="legende"></div>
+    <div id="apercu"></div>
+    <button type="button" class="gros" id="bImprimer" disabled>Imprimer ou enregistrer en PDF</button>
+  </div>
+</div>
+</div>
+<script src="../modules/cv-editor/coloriationDocxNatifCV.js"></script>
+<script src="../modules/entretien-editor/normaliserDonneesEntretien.js"></script>
+<script src="../modules/entretien-editor/schemasEntretien.js"></script>
+<script src="../modules/entretien-editor/presentationsEntretien.js"></script>
+<script>
+'use strict';
+var FEUILLES = {"syn": "<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Ma synthèse : Explorer les métiers<\/title><style>@page{size:A4;margin:16mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:19pt;margin:0 0 .2rem}h2{font-size:13pt;margin:1.1rem 0 .3rem;padding-bottom:.15rem;border-bottom:1.5px solid #000;break-after:avoid}h3{font-size:11pt;margin:.6rem 0 .15rem;break-after:avoid}p{margin:.25rem 0}ul,ol{margin:.25rem 0 .25rem 1.2rem;padding:0}li{margin:.12rem 0}.note{font-size:9.5pt;color:#333}.piste{border:1px solid #000;padding:.4rem .6rem;margin:.4rem 0;break-inside:avoid}.piste b{font-size:11.5pt}.pied{margin-top:1.2rem;border-top:1px solid #000;padding-top:.3rem;font-size:9pt;color:#333}<\/style><\/head><body><h1>Ma synthèse : Explorer les métiers<\/h1><p class=\"note\">Établie le 24 décembre 2026. Document personnel : des pistes de réflexion, ni une note, ni un diagnostic, ni une solution.<\/p><h2>1. Le métier que j’ai retenu<\/h2><p><b>Agent / Agente de service hospitalier<\/b> (Santé). Niveau d’accès : sans diplôme exigé.<\/p><p>Principales compétences demandées : Nettoyer les locaux, Respecter les règles d’hygiène, Trier le linge.<\/p><p>Compétences que j’ai choisies : Travailler en équipe, Nettoyer les locaux. Part de ces compétences retrouvée dans ce métier : 67 % (ce n’est pas une note).<\/p><p>Métiers proches : Agent d’entretien des locaux, Agent de blanchisserie.<\/p><h2>2. Ce que j’aime faire<\/h2><ul><li><b>Ce que j’aime :<\/b> aider les personnes, rendre un lieu propre<\/li><li><b>Où je me sens bien :<\/b> en équipe, avec des horaires réguliers<\/li><li><b>Je ferais facilement :<\/b> ranger, nettoyer<\/li><li><b>Ce qui serait difficile :<\/b> travailler la nuit<\/li><li><b>Ce que j’évite :<\/b> le travail en hauteur<\/li><\/ul><p>Métiers qui retrouvent le plus de mes choix : Agent de service hospitalier (72 %) ; Aide à domicile (64 %).<\/p><h2>3. Mes six lettres<\/h2><p>Pas encore fait.<\/p><h2>4. Ce que mes passages ont en commun<\/h2><p>Métiers qui reviennent dans plusieurs passages : Agent de service hospitalier.<\/p><p>Compétences qui ressortent : Nettoyer les locaux.<\/p><h2>5. Mon parcours et mes compétences<\/h2><p>Parcours pas encore ajouté.<\/p><h2>6. Ma situation<\/h2><p>En recherche d’emploi depuis quelques mois.<\/p><p><b>Dans mes mots :<\/b> « Je voudrais un travail utile, près de chez moi. »<\/p><h2>7. La lecture de l’assistant en ligne<\/h2><p class=\"note\">Reçue le 24/12/2026. Une lecture à relire avec un conseiller : des pistes de réflexion, à confirmer ou à changer. Texte écrit par l’assistant en ligne à partir de mes résultats : il s’adresse à moi, c’est pourquoi il dit « vous ».<\/p><h3>Ce que disent mes résultats<\/h3><ul><li>Vous citez souvent l’aide aux personnes et la propreté des lieux.<\/li><\/ul><h3>Ce qui converge<\/h3><p>Les métiers de l’entretien en établissement reviennent dans plusieurs résultats.<\/p><h3>Ce que mes résultats n’ont pas pu relever<\/h3><ul><li>Les horaires qui vous conviennent le week-end ne sont pas connus.<\/li><\/ul><h3>Une direction<\/h3><p>Regarder les métiers d’entretien auprès de personnes.<\/p><h3>Des pistes à regarder<\/h3><div class=\"piste\"><b>1. Agent de service hospitalier<\/b><p class=\"note\">Nouvelle piste proposée par l’assistant<\/p><p>Va dans le sens des résultats : Vous aimez aider et rendre un lieu propre.<\/p><p>À vérifier : Les horaires du week-end.<\/p><\/div><div class=\"piste\"><b>2. Agent de blanchisserie<\/b><p class=\"note\">Nouvelle piste proposée par l’assistant<\/p><p>Va dans le sens des résultats : Vous aimez un travail régulier.<\/p><p>À vérifier : La chaleur et le travail debout.<\/p><\/div><h3>Ce que mon expérience apporte<\/h3><p><b>Transférables :<\/b> le soin du travail fait.<\/p><p><b>Transversales :<\/b> la ponctualité.<\/p><h3>Rencontrer, essayer<\/h3><ul><li>Demander une courte immersion dans une résidence.<\/li><\/ul><h2>8. Valider mon projet<\/h2><ul><li>☐ Je compare mes compétences à celles attendues pour ce métier<\/li><li>☐ Je regarde les offres près de chez moi (Haute-Vienne) et mes contraintes (horaires, déplacements)<\/li><li>☐ Je rencontre un professionnel du métier<\/li><li>☐ Je fais une ou deux immersions courtes (Immersion facilitée : immersion-facile.beta.gouv.fr)<\/li><li>☐ Je me demande : est-ce que je me vois exercer ce métier ?<\/li><\/ul><h2>9. Ce dont j’aimerais parler avec la personne qui m’accompagne<\/h2><ul><li>J’aimerais parler des formations près de chez moi.<\/li><li>J’aimerais parler d’une immersion.<\/li><\/ul><div class=\"pied\">Rien n’a été envoyé : cette feuille est produite sur l’appareil de la personne. Les lettres et les conditions de travail des métiers sont approximatives. Sources : base des métiers (ROME de France Travail).<\/div><\/body><\/html>", "plan": "<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Mon plan pour les quatre semaines qui viennent<\/title><style>@page{size:A4;margin:16mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:19pt;margin:0 0 .2rem}h2{font-size:13pt;margin:1.1rem 0 .3rem;padding-bottom:.15rem;border-bottom:1.5px solid #000;break-after:avoid}h3{font-size:11pt;margin:.6rem 0 .15rem;break-after:avoid}p{margin:.25rem 0}ul,ol{margin:.25rem 0 .25rem 1.2rem;padding:0}li{margin:.12rem 0}.note{font-size:9.5pt;color:#333}.piste{border:1px solid #000;padding:.4rem .6rem;margin:.4rem 0;break-inside:avoid}.piste b{font-size:11.5pt}.pied{margin-top:1.2rem;border-top:1px solid #000;padding-top:.3rem;font-size:9pt;color:#333}.case{display:inline-block;width:.9em;height:.9em;border:1px solid #000;margin-right:.45rem;vertical-align:-.1em;text-align:center;line-height:.9em;font-size:.8em}ul.actions{list-style:none;padding-left:0}h2,h3{break-after:avoid}<\/style><\/head><body><h1>Mon plan pour les quatre semaines qui viennent<\/h1><p class=\"note\">Établi le 24 décembre 2026, à partir de ce que j’ai écrit. Ce plan reprend ce que j’ai écrit. Ce n’est ni un profil, ni un diagnostic, ni une obligation : je peux le changer ou le refaire quand je veux.<\/p><h2>Ce que j’ai indiqué<\/h2><p>Vous avez indiqué viser un emploi d’agent de service près de chez vous.<\/p><h2>Mes priorités<\/h2><ol><li>Voir le métier de près<\/li><li>Trouver comment me déplacer<\/li><\/ol><h2>Semaine 1<\/h2><ul class=\"actions\"><li><span class=\"case\"><\/span>Lire la fiche du métier<\/li><li><span class=\"case\"><\/span>Noter trois choses que je sais faire<\/li><\/ul><h2>Semaine 2<\/h2><ul class=\"actions\"><li><span class=\"case\"><\/span>Appeler une résidence près de chez moi<\/li><li><span class=\"case\"><\/span>Demander les horaires de bus<\/li><\/ul><h2>Semaine 3<\/h2><ul class=\"actions\"><li><span class=\"case\"><\/span>Demander une courte immersion<\/li><\/ul><h2>Semaine 4<\/h2><ul class=\"actions\"><li><span class=\"case\"><\/span>Mettre mon CV à jour<\/li><li><span class=\"case\"><\/span>Faire le point avec mon conseiller<\/li><\/ul><h2>Si quelque chose me freine<\/h2><p>Si je n’ai pas de voiture, alors je demande les aides au transport.<\/p><h2>Mon point de la semaine<\/h2><ul><li>Qu’est-ce qui a avancé cette semaine, même un peu ?<\/li><li>Qu’est-ce qui a freiné mes démarches ?<\/li><li>Qu’est-ce que je garde pour la semaine prochaine ?<\/li><\/ul><h2>Ce dont j’aimerais parler avec la personne qui m’accompagne<\/h2><ul><li>J’aimerais parler des aides pour me déplacer.<\/li><\/ul><div class=\"pied\">Rien n’a été envoyé : ce document est produit sur l’appareil de la personne.<\/div><\/body><\/html>", "compte": "<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Ce qui revient dans mes cartes<\/title><style>@page{size:A4;margin:16mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:19pt;margin:0 0 .2rem}h2{font-size:13pt;margin:1.1rem 0 .3rem;padding-bottom:.15rem;border-bottom:1.5px solid #000;break-after:avoid}h3{font-size:11pt;margin:.6rem 0 .15rem;break-after:avoid}p{margin:.25rem 0}ul,ol{margin:.25rem 0 .25rem 1.2rem;padding:0}li{margin:.12rem 0}.note{font-size:9.5pt;color:#333}.piste{border:1px solid #000;padding:.4rem .6rem;margin:.4rem 0;break-inside:avoid}.piste b{font-size:11.5pt}.pied{margin-top:1.2rem;border-top:1px solid #000;padding-top:.3rem;font-size:9pt;color:#333}.carte{margin:0 0 .6rem}.carte h2{break-after:avoid}.col{border:1px solid #000;padding:.3rem .6rem;margin:.3rem 0;break-inside:avoid}.col b{display:block}<\/style><\/head><body><h1>Ce qui revient dans mes cartes<\/h1><p class=\"note\">Établi le 24/12/2026, à partir de 3 cartes. Ce papier reprend ce que vous avez écrit ce jour-là. Ce n’est ni une note, ni un profil, ni un diagnostic, et il ne dit pas quel métier vous convient.<\/p><h2>En quelques mots<\/h2><p>Vous aimez aider et voir le résultat de votre travail. Des horaires réguliers comptent pour vous.<\/p><h2>Ce qui revient<\/h2><ul><li>être utile aux personnes<\/li><li>un lieu propre et rangé<\/li><li>une équipe où l’on se parle<\/li><\/ul><h2>Ce qui compte beaucoup<\/h2><ul><li>des horaires réguliers<\/li><li>un travail près de chez moi<\/li><\/ul><h2>Ce qui peut tirer dans deux directions<\/h2><p>Vous cherchez de la régularité, et vous acceptez aussi de changer d’équipe.<\/p><h2>Ce qui pourrait être précisé<\/h2><p>Les horaires du week-end qui vous conviennent.<\/p><h2>Questions à se poser en regardant des métiers<\/h2><ul><li>Quels sont les horaires de ce métier ?<\/li><li>Travaille-t-on seul ou en équipe ?<\/li><\/ul><div class=\"pied\">Rien n’a été envoyé : ce document est produit sur l’appareil de la personne.<\/div><\/body><\/html>"};
+var DOCS = [
+  { id: 'syn', nom: 'Ma synthèse', ou: 'Dans « Explorer les métiers », à la place du bouton « Imprimer » de « Ma synthèse ».' },
+  { id: 'plan', nom: 'Mon plan', ou: 'Dans « Mon plan », à la place du bouton « Imprimer ».' },
+  { id: 'compte', nom: 'Ce qui compte pour moi', ou: 'Sur « Ce qui revient dans mes cartes », à la place du bouton « Imprimer ». Les cartes imprimées une à une auraient le même choix.' }
+];
+var COUL = { id: 'couleurs', nom: 'Une couleur par partie', idee: 'Chaque partie a son bandeau : on se repère vite.', mini: 'antiseche' };
+var CADRE = { id: 'cartes', nom: 'Chaque partie dans son cadre', idee: 'Une partie à la fois, l’une après l’autre.', mini: 'cartes' };
+var GRAND = { id: 'grand', nom: 'En grands caractères', idee: 'Tout, en grosses lettres.', mini: 'grand' };
+var SIMPLE = { id: 'simple', nom: 'La feuille simple', idee: 'Noir sur blanc, comme aujourd’hui.', mini: 'fiche' };
+var ESSENTIEL = { id: 'essentiel', nom: 'L’essentiel d’abord', idee: 'Mon métier, mes pistes et mes démarches.', mini: 'chemin' };
+var LISTES = { syn: [ESSENTIEL, COUL, GRAND, SIMPLE], plan: [COUL, CADRE, GRAND, SIMPLE], compte: [COUL, CADRE, GRAND, SIMPLE] };
+var choix = { doc: 'syn', p: '', f: '', c: 'parties' };
+var COULEURS = ['bleu', 'vert', 'violet', 'orange'];
+
+// La feuille d'aujourd'hui découpée en titre, parties (un titre et son contenu) et pied.
+function decouper(html) {
+  var d = new DOMParser().parseFromString(html, 'text/html'), t = { titre: '', note: '', parties: [], pied: '' };
+  Array.prototype.forEach.call(d.body.children, function (el) {
+    if (el.tagName === 'H1') { t.titre = el.innerHTML; }
+    else if (el.tagName === 'H2') { t.parties.push({ titre: el.innerHTML, corps: '' }); }
+    else if (el.classList.contains('pied')) { t.pied = el.innerHTML; }
+    else if (!t.parties.length) { t.note += el.outerHTML; }
+    else { t.parties[t.parties.length - 1].corps += el.outerHTML; }
+  });
+  return t;
+}
+var CSS_FEUILLES = '.note{font-size:9.5pt;color:#444}p{margin:4px 0}ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}h3{font-size:11pt;margin:9px 0 2px;color:var(--c);break-after:avoid}' +
+  '.piste{border:1.5px solid var(--c);border-radius:9px;padding:6px 10px;margin:7px 0;break-inside:avoid}.case{display:inline-block;width:1.1em;height:1.1em;border:2px solid var(--c);border-radius:3px;margin-right:.5rem;vertical-align:-.2em;text-align:center;line-height:1em}ul.actions,ul.cocher-texte{list-style:none;padding-left:0}' +
+  '.col{border:1.5px solid var(--c);border-radius:9px;padding:5px 10px;margin:6px 0;break-inside:avoid}.col b{display:block}' +
+  '.cadre{border:2.5px solid var(--c);border-radius:13px;padding:9px 14px;margin-bottom:11px;break-inside:avoid}.cadre>h2{margin:0 0 6px;font:800 13pt/1.2 "Segoe UI",Arial,sans-serif;color:var(--c)}' +
+  '.semaines{display:grid;grid-template-columns:1fr 1fr;gap:0 11px}.cadre{margin-bottom:9px}.cadre{padding:7px 13px}' +
+  '.grand{font-size:14.5pt}.grand h3{font-size:14pt}.grand .note{font-size:11.5pt}.grand li{margin:7px 0}';
+function cases(h) { return h.replace(/<ul>(<li>☐)/g, '<ul class="cocher-texte">$1'); }
+function essentiel(t) {
+  var partie = function (mot) { return t.parties.filter(function (x) { return x.titre.indexOf(mot) !== -1; })[0]; };
+  var tmp = document.createElement('div');
+  var pistes = t.parties.map(function (x) { return x.corps; }).join('');
+  tmp.innerHTML = pistes;
+  var noms = Array.prototype.map.call(tmp.querySelectorAll('.piste'), function (p) {
+    var verifier = Array.prototype.filter.call(p.querySelectorAll('p'), function (q) { return q.textContent.indexOf('À vérifier') === 0; })[0];
+    return '<div class="piste">' + p.querySelector('b').outerHTML + (verifier ? verifier.outerHTML : '') + '</div>';
+  }).join('');
+  var choisies = [['Le métier que j’ai retenu', 'Le métier que j’ai retenu'], ['Ce que j’aime faire', 'Ce que j’aime faire']].map(function (m) { var p = partie(m[0]); return p ? { titre: m[1], corps: p.corps } : null; });
+  if (noms) { choisies.push({ titre: 'Des pistes à regarder', corps: noms }); }
+  [['Valider mon projet', 'Mes prochaines démarches'], ['aimerais parler', 'Pour en parler avec la personne qui m’accompagne']].forEach(function (m) { var p = partie(m[0]); if (p) { choisies.push({ titre: m[1], corps: p.corps }); } });
+  return choisies.filter(Boolean);
+}
+function documentDe(id, p, f, c) {
+  var source = FEUILLES[id], a5 = f === 'A5';
+  var palette = c === 'parties' ? null : PALETTES_COULEURS_CV[c];
+  if (p === 'simple') {
+    var teinte = palette ? 'h1,h2,h3{color:#' + String(palette.primaire).replace('#', '') + ';border-color:#' + String(palette.primaire).replace('#', '') + '}' : '';
+    return source.replace('</style>', '@page{size:' + f + ';margin:' + (a5 ? 9 : 16) + 'mm}' + (a5 ? 'body{font-size:9pt}' : '') + teinte + '</style>');
+  }
+  var t = decouper(source);
+  var parties = p === 'essentiel' ? essentiel(t) : t.parties;
+  var corps = parties.map(function (x, i) {
+    var couleur = COULEURS[i % COULEURS.length];
+    if (p === 'cartes') { return '<section class="cadre ' + couleur + '"><h2>' + x.titre + '</h2>' + cases(x.corps) + '</section>'; }
+    return '<div class="' + couleur + '"><div class="bandeau ' + couleur + '"><span>' + x.titre + '</span></div>' + cases(x.corps) + '</div>';
+  }).join('');
+  // En cadres, les quatre semaines du plan se lisent côte à côte, deux par deux.
+  if (p === 'cartes') { corps = corps.replace(/(<section class="cadre [a-z]+"><h2>Semaine \d[\s\S]*?<\/section>)+/, function (m) { return '<div class="semaines">' + m + '</div>'; }); }
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Ma feuille</title><style>' + PE_CSS + CSS_FEUILLES + (a5 ? PE_CSS_A5 + '.grand{font-size:12pt}.semaines{display:block}' : '') + peCssCouleur(palette) + '</style></head><body>' +
+    '<div class="' + (p === 'grand' ? 'grand' : '') + '"><div class="tete"><h1>' + t.titre + '</h1></div>' + t.note + corps + '<p class="pied">' + t.pied + '</p></div></body></html>';
+}
+var SECOURS = { parties: 'Une couleur par partie', bleu: '', vert: '', noir: '', gris: '', turquoise: '', bleuMarine: '' };
+document.getElementById('choixC').innerHTML = Object.keys(SECOURS).map(function (id) {
+  var pal = PALETTES_COULEURS_CV[id], nom = pal ? _peNomPalette(id) : SECOURS[id];
+  return '<button type="button" class="pastille' + (pal ? '' : ' parties') + '" data-c="' + id + '" title="' + nom + '" aria-label="' + nom + '"' + (pal ? ' style="background:#' + String(pal.primaire).replace('#', '') + '"' : '') + '></button>';
+}).join('');
+var apercu = document.getElementById('apercu');
+function dessiner() {
+  document.getElementById('onglets').innerHTML = DOCS.map(function (d) { return '<button type="button" class="bouton" data-doc="' + d.id + '" aria-pressed="' + (d.id === choix.doc) + '">' + d.nom + '</button>'; }).join('');
+  document.getElementById('ou').textContent = DOCS.filter(function (d) { return d.id === choix.doc; })[0].ou;
+  document.getElementById('choixP').innerHTML = LISTES[choix.doc].map(function (p) { return '<button type="button" class="mc" data-p="' + p.id + '" aria-pressed="' + (p.id === choix.p) + '">' + _peMiniature(p.mini) + '<b>' + p.nom + '</b><span>' + p.idee + '</span></button>'; }).join('');
+  [['data-format', choix.f], ['data-c', choix.c]].forEach(function (x) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + x[0] + ']'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(x[0]) === x[1]); });
+  });
+  document.getElementById('legende').textContent = choix.c !== 'parties' ? _peNomPalette(choix.c) : (choix.p === 'simple' ? 'Noir sur blanc' : SECOURS.parties);
+  var complet = !!(choix.p && choix.f);
+  document.getElementById('bImprimer').disabled = !complet;
+  if (!complet) { apercu.innerHTML = '<p>Choisissez une présentation et un papier : votre feuille apparaîtra ici.</p>'; return; }
+  var large = choix.f === 'A5' ? 559 : 794, marge = choix.f === 'A5' ? 34 : (choix.p === 'simple' ? 60 : 49);
+  apercu.innerHTML = '<div id="porte"><iframe title="Aperçu"></iframe></div>';
+  var cadre = apercu.querySelector('iframe'), porte = document.getElementById('porte');
+  cadre.onload = function () {
+    var haut = cadre.contentDocument.body.scrollHeight + 16, k = Math.min(1, (apercu.clientWidth - 28) / large);
+    cadre.style.height = haut + 'px'; cadre.style.transform = 'scale(' + k + ')';
+    porte.style.width = (large * k) + 'px'; porte.style.height = Math.min(haut * k, 620) + 'px'; porte.style.overflowX = 'hidden';
+  };
+  cadre.style.width = large + 'px';
+  cadre.srcdoc = documentDe(choix.doc, choix.p, choix.f, choix.c).replace('</style>', '@media screen{html{background:#fff}body{margin:0;padding:' + marge + 'px}}</style>');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) { return; }
+  if (b.hasAttribute('data-doc')) { choix = { doc: b.getAttribute('data-doc'), p: '', f: '', c: 'parties' }; }
+  else if (b.hasAttribute('data-p')) { choix.p = b.getAttribute('data-p'); }
+  else if (b.hasAttribute('data-format')) { choix.f = b.getAttribute('data-format'); }
+  else if (b.hasAttribute('data-c')) { choix.c = b.getAttribute('data-c'); }
+  else { return; }
+  dessiner();
+});
+window.addEventListener('resize', dessiner);
+dessiner();
+</script>
+</body>
+</html>

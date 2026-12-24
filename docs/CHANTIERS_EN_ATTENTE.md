@@ -1,5 +1,7 @@
 # Chantiers en attente — contexte complet pour reprise (par une autre IA ou une autre session)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Document rédigé le 2026-08-03, juste après un chantier de refonte de la page "Mon projet" (harmonisation Loisirs/Engagements/Certifications/Expérience-savoir-être, Formation et diplôme restructurée, commit `ee8a21f`). Objectif de ce fichier : donner à quiconque reprend ce travail (humain ou IA, dans une autre fenêtre/un autre outil) tout le contexte nécessaire pour coder correctement, sans avoir à retracer l'historique de la conversation d'origine.
 
 **Application** : assistant de parcours professionnel / CV (candidat), fichier principal `js/app.js` (~20 000 lignes, tout en JS global chargé via balises `<script>` classiques dans `index.html`, aucun bundler/module ES). Serveur de dev : `serveur_dev.py` (voir `.claude/launch.json`), Cache-Control no-cache — toujours recharger la page après une modif de fichier JS déjà chargé.

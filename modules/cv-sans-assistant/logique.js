@@ -18,6 +18,7 @@ if (typeof module !== 'undefined' && module.exports && typeof require === 'funct
     var _csaDates = require('../cv-core/dates.js');
     ['separerDatesDuTitre', 'normaliserDateImport', 'formaterDateCourte', 'estMentionEnCours', 'dateFinImportee'].forEach(function (n) { _csaDeps[n] = _csaDates[n]; });
     _csaDeps.detecterPermisDansTexte = require('../cv-core/identiteFormat.js').detecterPermisDansTexte;
+    _csaDeps.formaterTelephone = require('../cv-core/identiteFormat.js').formaterTelephone;
   } catch (e) { /* chargement partiel : les fonctions qui en dépendent le diront */ }
 }
 function _csa(nom) {
@@ -82,7 +83,7 @@ function csaCases(l) { return String(l).split('\t').map(function (x) { return x.
 var CSA_TITRES = {
   experience: ['experience', 'experiences', 'experience professionnelle', 'experiences professionnelles', 'mon experience', 'parcours', 'mon parcours', 'parcours professionnel', 'emploi', 'emplois', 'historique professionnel'],
   formation: ['formation', 'formations', 'formation et diplomes', 'formations et diplomes', 'diplome', 'diplomes', 'diplomes et formations', 'etudes', 'etudes et diplomes', 'ecole et diplomes', 'cursus', 'cursus scolaire', 'parcours scolaire et diplomes'],
-  competences: ['competence', 'competences', 'competences cles', 'competences professionnelles', 'savoir faire', 'aptitudes'],
+  competences: ['competence', 'competences', 'competences cles', 'competences professionnelles', 'competences en action', 'savoirs', 'savoir faire', 'aptitudes'],
   qualites: ['savoir etre', 'qualites', 'qualites personnelles', 'qualites professionnelles', 'atouts', 'competences comportementales', 'points forts'],
   logiciels: ['logiciel', 'logiciels', 'logiciels et outils', 'outils', 'outils informatiques', 'informatique', 'bureautique', 'competences informatiques'],
   certifications: ['certification', 'certifications', 'certificat', 'certificats', 'habilitation', 'habilitations', 'habilitations et certifications', 'attestations', 'attestation'],
@@ -109,7 +110,7 @@ function csaCapsTitre(t) {
 function csaTypeTitre(t) {
   var s = String(t).trim(), lettresEspacees = /^(?:\S ){3,}\S(?: \S)*$/.test(s);
   if (!s || /\d/.test(s) || /^[-•*•]/.test(s) || (!lettresEspacees && s.split(/\s+/).length > 6)) { return null; }
-  var rub = _csaIndexTitres()[csaCompacter(s)];
+  var index = _csaIndexTitres(), rub = index[csaCompacter(s)] || index[csaCompacter(s.replace(/^(mes|mon|ma)\s+/i, ''))];   // « Mes compétences », « Mon parcours professionnel »
   if (rub) { return { rub: rub }; }
   return csaCapsTitre(s) ? { rub: 'aclasser' } : null;
 }
@@ -457,7 +458,7 @@ function csaLireIdentite(lignes, F) {
     var propre = csaSansPuce(csaCases(l).join(' '));
     if (CSA_RE.permis.test(csaSansAccent(propre)) && !csaLigneContact(propre)) { id.permis = (id.permis ? id.permis + ', ' : '') + csaRetirerBords(propre); return; }
     var c = csaCoordonnees(propre), r = propre;
-    if (c.tel && !id.telephone) { id.telephone = c.tel; r = r.replace(c.tel, ' '); }
+    if (c.tel && !id.telephone) { id.telephone = _csa('formaterTelephone')(c.tel); r = r.replace(c.tel, ' '); }
     if (c.mail && !id.email) { id.email = c.mail; r = r.replace(c.mail, ' '); }
     if (c.reseau && !id.lien) { id.lien = c.reseau; r = r.replace(c.reseau, ' '); }
     var lieu = (c.cpv && !id.codePostal) ? _csa('communeDepuisDetection')(c.cpv) : null;

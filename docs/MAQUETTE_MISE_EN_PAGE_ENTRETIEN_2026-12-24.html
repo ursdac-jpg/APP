@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : choisir la mise en page de la fiche d’entretien</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#f4f6fa; color:#111827; padding:16px 10px 60px; }
+  .bloc { max-width:1000px; margin:0 auto 14px; background:#fff; border:1px solid #d9dee8; border-radius:14px; }
+  .bloc > h2 { font-size:17px; margin:0; padding:14px 18px; border-bottom:1px solid #e5e7eb; }
+  .corps { padding:14px 18px 18px; }
+  .note-maquette { max-width:1000px; margin:0 auto 12px; font-size:13px; color:#555; }
+  h3 { font-size:15.5px; margin:18px 0 8px; } h3:first-child { margin-top:0; }
+  h3 span { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#0d6efd; color:#fff; font-size:14px; margin-right:8px; }
+  .choix { display:flex; flex-wrap:wrap; gap:10px; }
+  button { font:inherit; cursor:pointer; }
+  .mc-choix-bouton { width:11rem; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px; border:2px solid #d9dee8; border-radius:10px; background:#fff; color:#111827; }
+  .mc-choix-bouton span { font-size:12.5px; line-height:1.3; color:#6b7280; }
+  .mc-choix-bouton[aria-pressed="true"], .format[aria-pressed="true"] { border-color:#0d6efd; background:#eef5ff; }
+  .format { border:2px solid #d9dee8; background:#fff; border-radius:10px; padding:9px 16px; text-align:left; min-height:48px; }
+  .format b { display:block; font-size:14.5px; } .format small { color:#6b7280; }
+  .pastille { width:36px; height:36px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #c9d1de; }
+  .pastille[aria-pressed="true"] { box-shadow:0 0 0 3px #0d6efd; }
+  .parties { background:conic-gradient(#0b4fb3 0 25%, #5b3599 0 50%, #1b6e43 0 75%, #9a4f00 0); }
+  #legendeCouleur { font-size:13px; color:#6b7280; margin-top:6px; }
+  #apercu { margin-top:18px; background:#7b818c; border-radius:10px; padding:14px; min-height:150px; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+  #apercu p { color:#fff; text-align:center; margin:auto; font-size:15px; }
+  #cadre { background:#fff; border:0; display:block; transform-origin:top left; }
+  #porte { overflow:hidden; }
+  .gros { border:2px solid #0d6efd; background:#0d6efd; color:#fff; border-radius:999px; padding:9px 20px; font-weight:600; }
+  .autre { border:1px solid #0d6efd; background:#fff; color:#0d6efd; border-radius:999px; padding:9px 18px; font-weight:600; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .rangee { display:flex; flex-wrap:wrap; gap:8px; }
+  #resume { margin:0 0 10px; font-size:14.5px; }
+</style>
+</head>
+<body>
+<p class="note-maquette">Maquette : la partie « La mise en page » de la fiche d’entretien, avec un exemple inventé. L’aperçu est le vrai dessin. Les boutons « Enregistrer » ne font rien ici.</p>
+<div class="bloc">
+  <h2>La mise en page</h2>
+  <div class="corps">
+    <h3><span>1</span>Comment présenter votre fiche ?</h3>
+    <div class="choix" id="choixPresentation"></div>
+    <h3><span>2</span>Sur quel papier ?</h3>
+    <div class="choix">
+      <button type="button" class="format" data-format="A4" aria-pressed="false"><b>A4</b><small>La feuille habituelle</small></button>
+      <button type="button" class="format" data-format="A5" aria-pressed="false"><b>A5</b><small>Petit, à glisser dans la poche. Rien n’est coupé : plus de pages.</small></button>
+    </div>
+    <h3><span>3</span>En quelle couleur ?</h3>
+    <div class="choix" id="choixCouleur"></div>
+    <div id="legendeCouleur"></div>
+    <div id="apercu"></div>
+  </div>
+</div>
+<div class="bloc">
+  <h2>Exporter</h2>
+  <div class="corps">
+    <p id="resume"></p>
+    <div class="rangee"><button type="button" class="gros" id="bPdf">Enregistrer en PDF</button><button type="button" class="autre">Télécharger en Word</button><button type="button" class="autre">Copier le texte</button></div>
+  </div>
+</div>
+<script src="../modules/cv-editor/coloriationDocxNatifCV.js"></script>
+<script src="../modules/entretien-editor/normaliserDonneesEntretien.js"></script>
+<script src="../modules/entretien-editor/schemasEntretien.js"></script>
+<script src="../modules/entretien-editor/presentationsEntretien.js"></script>
+<script>
+'use strict';
+var DOSSIER = {"identite": {"civilite": "Madame", "prenom": "Camille", "nom": "Martin"}, "metierCible": "Agent de service hospitalier", "rechercheCandidature": {"entreprise": "Résidence Les Tilleuls"}, "ia": {"entretien": {"presentation": "six ans dans l’entretien des locaux ; douze chambres et les parties communes chaque matin ; le soin et la discrétion ; travailler auprès de personnes âgées ; me former au bio-nettoyage", "pointsAPreparer": ["Mettre en avant la régularité, avec la lettre de recommandation comme preuve.", "Raconter un imprévu : comment vous avez changé l’ordre de vos tâches.", "Expliquer les huit mois sans emploi : la garde de votre mère, aujourd’hui organisée.", "Dire vos horaires possibles, y compris un week-end sur deux.", "Si on vous demande si vous voulez des enfants : vous n’êtes pas obligée de répondre.", "Salaire : partir du Smic et demander les primes prévues.", "Arriver dix minutes avant, avec deux CV imprimés.", "Après l’entretien, envoyer un court message de remerciement.", "Revoir le code couleur des lavettes et la désinfection des points de contact.", "Préparer une phrase simple sur ce qui vous plaît dans cette résidence."], "questionsAnticipees": [{"question": "Cas pratique : un résident refuse que vous entriez dans sa chambre. Que faites-vous ?", "pistes": ["rester calme", "proposer de revenir", "prévenir l’équipe"], "amorce": "D’abord, je le rassure..."}, {"question": "Pouvez-vous vous présenter ?", "pistes": ["six ans d’entretien", "les chambres", "me former"], "amorce": "Depuis six ans, je..."}, {"question": "Pourquoi voulez-vous travailler chez nous ?", "pistes": ["les résidents", "la proximité", "une équipe stable"], "amorce": "Ce qui m’attire, c’est..."}, {"question": "Quelle est votre principale qualité ?", "pistes": ["régularité", "à l’heure"], "amorce": "On peut compter sur moi..."}, {"question": "Quel est votre point à améliorer ?", "pistes": ["demander de l’aide", "ce que vous faites"], "amorce": "J’apprends à..."}, {"question": "Qu’avez-vous fait pendant ces huit mois ?", "pistes": ["ma mère", "organisation réglée"], "amorce": "J’ai aidé un proche..."}, {"question": "Comment réagissez-vous à une remarque ?", "pistes": ["écouter", "corriger", "remercier"], "amorce": "J’écoute, puis je..."}, {"question": "Êtes-vous disponible le week-end ?", "pistes": ["un sur deux", "prévenir tôt"], "amorce": "Oui, je peux..."}, {"question": "Avez-vous des questions ?", "pistes": ["l’équipe", "la suite"], "amorce": "Oui, j’aimerais savoir..."}], "questionsDuCandidat": ["Comment se passe une matinée type ?", "Avec qui vais-je travailler les premiers jours ?", "Y a-t-il une formation au bio-nettoyage ?", "Quels sont les horaires du service ?", "Quand aurai-je une réponse ?"]}}};
+var COULEURS = [['parties', 'Une couleur par partie'], ['bleu', 'Bleu'], ['vert', 'Vert'], ['noir', 'Noir'], ['gris', 'Gris'], ['canard', 'Bleu canard'], ['marine', 'Bleu marine']];
+var SECOURS = { bleu: ['2563EB', 'EAF1FE'], vert: ['15803D', 'E8F5EC'], noir: ['1B1B1B', 'EFEFEF'], gris: ['4B5563', 'F0F1F3'], canard: ['0E7490', 'E6F4F7'], marine: ['1F3A5F', 'E9EEF5'] };
+var choix = { presentation: '', format: '', couleur: 'parties' };
+var apercu = document.getElementById('apercu');
+document.getElementById('choixPresentation').innerHTML = PE_PRESENTATIONS.map(function (p) {
+  return '<button type="button" class="mc-choix-bouton" data-presentation="' + p.id + '" aria-pressed="false">' + _peMiniature(p.id) + '<b>' + p.nom + '</b><span>' + p.idee + '</span></button>';
+}).join('');
+document.getElementById('choixCouleur').innerHTML = COULEURS.map(function (c) {
+  var fond = c[0] === 'parties' ? '' : 'style="background:#' + SECOURS[c[0]][0] + '"';
+  return '<button type="button" class="pastille' + (c[0] === 'parties' ? ' parties' : '') + '" data-couleur="' + c[0] + '" ' + fond + ' title="' + c[1] + '" aria-label="' + c[1] + '"></button>';
+}).join('');
+function nomDe(liste, id) { return liste.filter(function (x) { return x[0] === id; })[0][1]; }
+function dessiner() {
+  var p = choix.presentation, fiche = p === 'fiche';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-presentation]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-presentation') === p); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-format]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-format') === choix.format); });
+  // La fiche simple garde ses six couleurs d'aujourd'hui : pas de couleur par partie pour elle.
+  document.querySelector('[data-couleur="parties"]').style.display = fiche ? 'none' : '';
+  var couleur = (fiche && choix.couleur === 'parties') ? 'bleu' : choix.couleur;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-couleur]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-couleur') === couleur); });
+  document.getElementById('legendeCouleur').textContent = nomDe(COULEURS, couleur);
+  var complet = !!(p && choix.format);
+  document.getElementById('bPdf').disabled = !complet;
+  var nomP = p ? PE_PRESENTATIONS.filter(function (x) { return x.id === p; })[0].nom : '';
+  document.getElementById('resume').innerHTML = complet ? 'Votre PDF : <b>' + nomP + '</b>, papier <b>' + choix.format + '</b>, ' + nomDe(COULEURS, couleur).toLowerCase() + '.' : 'Choisissez d’abord la présentation et le papier.';
+  if (!complet) { apercu.innerHTML = '<p>' + (p ? 'Choisissez le papier pour voir votre fiche.' : 'Choisissez une présentation et un papier : votre fiche apparaîtra ici.') + '</p>'; return; }
+  if (fiche) { apercu.innerHTML = '<p>Ici, l’aperçu d’aujourd’hui (celui du Word), dans la couleur choisie.</p>'; return; }
+  var html = peHtmlDocument(DOSSIER, p, { format: choix.format, date: '24/12/2026', palette: couleur === 'parties' ? null : { primaire: SECOURS[couleur][0], teinte: SECOURS[couleur][1] } });
+  var large = choix.format === 'A5' ? 559 : 794, marge = choix.format === 'A5' ? 34 : 49;
+  apercu.innerHTML = '<div id="porte"><iframe id="cadre" title="Aperçu de la fiche"></iframe></div>';
+  var cadre = document.getElementById('cadre'), porte = document.getElementById('porte');
+  cadre.onload = function () {
+    var haut = cadre.contentDocument.documentElement.scrollHeight, k = Math.min(1, (apercu.clientWidth - 28) / large);
+    cadre.style.height = haut + 'px'; cadre.style.transform = 'scale(' + k + ')';
+    porte.style.width = (large * k) + 'px'; porte.style.height = Math.min(haut * k, 620) + 'px'; porte.style.overflow = 'auto';
+  };
+  cadre.style.width = large + 'px';
+  cadre.srcdoc = html.replace('</style>', '@media screen{html{background:#fff}body{padding:' + marge + 'px}}</style>');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) { return; }
+  if (b.getAttribute('data-presentation')) { choix.presentation = b.getAttribute('data-presentation'); dessiner(); }
+  if (b.getAttribute('data-format')) { choix.format = b.getAttribute('data-format'); dessiner(); }
+  if (b.getAttribute('data-couleur')) { choix.couleur = b.getAttribute('data-couleur'); dessiner(); }
+});
+window.addEventListener('resize', dessiner);
+dessiner();
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Ce qui reste à faire : liste vérifiée et analysée le 12/12/2026
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Faite à partir du dépôt (historique Git, code, fichiers de suivi), pas de la mémoire. C'est la seule liste à jour. Elle prime sur les états du registre `docs/CONSIGNES_DE_DENIS_A_SUIVRE.md`.
 
 ## 1. Décision de Denis du 12/12/2026 : ce qui est clos

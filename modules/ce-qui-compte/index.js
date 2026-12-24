@@ -169,10 +169,10 @@ function _cqcpmHtmlAccueil() {
   h += '<div class="cqcpm-bas"><button type="button" class="btn btn-outline-primary" data-cqcpm-act="voir-gardees"><i class="bi bi-floppy" aria-hidden="true"></i> Ce que j’ai gardé' + (n ? ' (' + n + ')' : '') + '</button></div>';
   return h;
 }
-// Avertissement au-dessus de « Tout imprimer » : la feuille reprend TOUTES les cartes gardées, y compris la plus personnelle (celle dont la case de lecture n'est pas cochée d'avance). Écrit en ligne, sans fenêtre.
+// Avertissement au-dessus de la mise en page : la feuille reprend TOUTES les cartes gardées, y compris la plus personnelle (celle dont la case de lecture n'est pas cochée d'avance). Écrit en ligne, sans fenêtre.
 function _cqcpmHtmlAvertImpression(gardees) {
   var perso = gardees.filter(function (g) { var c = cqcpmCarte(g.id); return c && c.envoiParDefaut === false; }).map(function (g) { return '« ' + _cqcpmEsc(cqcpmCarte(g.id).nom) + ' »'; });
-  var txt = 'Attention : « Tout imprimer » met toutes les cartes gardées sur la même feuille' + (perso.length ? ', y compris ' + perso.join(' et ') + ', qui est très personnelle' : '') + '. Relisez la feuille avant de la montrer ou de la remettre à quelqu’un. Pour ne donner qu’une carte, imprimez-la depuis son résultat.';
+  var txt = 'Attention : la feuille ci-dessous réunit toutes les cartes gardées' + (perso.length ? ', y compris ' + perso.join(' et ') + ', qui est très personnelle' : '') + '. Relisez la feuille avant de la montrer ou de la remettre à quelqu’un. Pour ne donner qu’une carte, imprimez-la depuis son résultat.';
   return '<p class="cqcpm-note cqcpm-avert-impression"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> ' + txt + '</p>';
 }
 function _cqcpmHtmlGardees() {
@@ -187,7 +187,7 @@ function _cqcpmHtmlGardees() {
       '<p>' + _cqcpmEsc(cqcpmApercu(g.id, etat.gardees[g.id].reponses, etat)) + '</p></div>' +
       '<button type="button" class="btn btn-outline-primary btn-sm" data-cqcpm-act="relire" data-v="' + g.id + '">Relire</button>' +
       '<button type="button" class="btn btn-outline-secondary btn-sm" data-cqcpm-act="effacer" data-v="' + g.id + '"><i class="bi bi-trash" aria-hidden="true"></i> Effacer</button></div>';
-  }).join('') + '</div>' + (typeof htmlRappelSauvegarde === 'function' ? htmlRappelSauvegarde() : '') + _cqcpmHtmlAvertImpression(l) + '<div class="cqcpm-actions"><button type="button" class="btn btn-outline-primary" data-cqcpm-act="imprimer-tout"><i class="bi bi-printer" aria-hidden="true"></i> Tout imprimer ou enregistrer en PDF</button>' +
+  }).join('') + '</div>' + (typeof htmlRappelSauvegarde === 'function' ? htmlRappelSauvegarde() : '') + _cqcpmHtmlAvertImpression(l) + '' + pfHtmlBloc(cqcpmConfigMiseEnPage(cqcpmIdsADocumenter(etat)), 'cqcpm-bloc') + '<div class="cqcpm-actions">' +
       '<button type="button" class="btn btn-outline-danger" data-cqcpm-act="tout-effacer"><i class="bi bi-trash" aria-hidden="true"></i> Tout effacer</button></div>';
   return h;
 }
@@ -229,6 +229,8 @@ function cqcpmRendre() {
   _cqcpmVueRendue = cle;
   window.scrollTo(0, (arrivee || nouvelle) ? 0 : scrollPrecedent);
   if (ui.vue === 'papier-assistant' && typeof cqcpmCablerPapierAssistant === 'function') { cqcpmCablerPapierAssistant(); }
+  // « La mise en page » : une seule par écran (papier, cartes gardées ou résultat d'une carte) ; sans le bloc, peBrancher ne fait rien.
+  peBrancher(ui.vue === 'papier' ? cqcpmConfigMiseEnPagePapier() : cqcpmConfigMiseEnPage(ui.vue === 'gardees' ? cqcpmIdsADocumenter(etat) : [ui.carte]));
   var btnRevoir = document.getElementById('btnCqcpmRevoir');
   if (btnRevoir) { btnRevoir.addEventListener('click', function () { cqcpmRetourVersPresentation(true); }); }
   var racine = document.getElementById('cqcpmRacine');

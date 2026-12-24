@@ -12,6 +12,7 @@ const assert = require('node:assert/strict');
 // pas exhaustif sur les 2900+ lignes du fichier (essentiellement du
 // rendu HTML et du branchement DOM).
 require('./_domStub').installerStubDom();
+global.pfFeuille = require('../modules/entretien-editor/presentationsFeuilles.js').pfFeuille;
 
 const {
   _comprendreLesChiffresParserZonesEmploi,
@@ -541,9 +542,9 @@ test("Ma fiche de chiffres : la page imprimée porte le titre, la date, chaque c
   ], '2026-11-06');
   assert.match(html, /<h1>Ma fiche de chiffres<\/h1>/);
   assert.match(html, /Établie le 6 novembre 2026/);
-  assert.match(html, /la Dordogne : Quel est le niveau de vie \?<\/strong> 24 150 €<span class="imp-src">Source : Insee, Filosofi 2023/);
+  assert.match(html, /<h2>Quel est le niveau de vie \?<\/h2><p class="val">24 150 €<\/p><p class="src">la Dordogne · Source : Insee, Filosofi 2023\.<\/p>/);
   assert.ok(!html.includes('<b>'), 'le texte est échappé');
-  assert.equal((html.match(/<li>/g) || []).length, 2);
+  assert.equal((html.match(/<h2>/g) || []).length, 2);
   assert.ok(!/[–—]/.test(html));
 });
 

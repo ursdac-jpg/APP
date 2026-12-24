@@ -15,6 +15,7 @@
 function ctLecteursParDefaut() {
   return {
     lireCv: function () {
+      if (typeof texteCvDuDossier === 'function') { return texteCvDuDossier() || ''; }
       return typeof texteProfilEffectif === 'function' ? (texteProfilEffectif('cv') || '') : '';
     },
     lireEntrepriseCiblee: function () {

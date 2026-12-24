@@ -159,7 +159,6 @@ function intDemande(cle, etat) {
   var m = _intModele(cle);
   return m ? intConstruireDemande(m, synDonneesPourLecture(etat, true), _intCle(cle)) : null;
 }
-function intDemandeMetier(etat) { return intDemande('metier', etat); }
 // Le chemin a-t-il quelque chose à interpréter ?
 function _intSources(cle, etat) {
   var d = synDonneesPourLecture(etat, true), q = etat.q && etat.q.resultat && etat.q.resultat.calcul;
@@ -167,7 +166,6 @@ function _intSources(cle, etat) {
   if (cle === 'q') { return !!(d.p3 && q && q.etat !== 'peu_reponses' && !q.peuDeLignes); }
   return !!(d.p1 || d.p1liste);
 }
-function _intSourcesMetier(etat) { return _intSources('metier', etat); }
 
 function _intChargerFiches() {
   if (typeof pmCharger !== 'function' || (typeof _pmD !== 'undefined' && _pmD)) { return; }

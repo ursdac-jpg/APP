@@ -1,5 +1,7 @@
 # Questions de Denis en attente de réponse (notées le 2026-10-03, avant compactage de la session)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Ces questions ont été posées par Denis à la fin de la séance du 2026-10-02 / 03. **Aucune n'a encore reçu de réponse ni de code.** Mode A : réponse en `[détaillé]`, avec recommandation, puis maquette AVANT tout code. Ne rien coder sans son feu vert.
 
 ## 1. « Quelles fonctions manquent, quels boutons ajouter, enlever, quelles fonctions en double ? »

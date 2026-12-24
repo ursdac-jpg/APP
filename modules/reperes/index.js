@@ -768,13 +768,25 @@ var _REPERES_RAPPORT_BADGES = {
 // icône 📁 dans la phrase (même icône que le bouton, pour que la personne
 // fasse le lien visuellement). Bandeau placé SOUS le bouton, jamais dessus
 // (signalé par Denis : conflit visuel avec un autre élément à cet endroit).
+// Le bouton « Mes rapports » vit dans l'en-tête, à côté de « Garder une réflexion » : redessiné (et branché) à chaque rafraîchissement de la page.
+function _reperesMajBoutonRapports() {
+  var place = document.getElementById('reperesActionRapports');
+  if (!place) { return; }
+  var rapports = typeof regardExterieurTousLesRapports === 'function' ? regardExterieurTousLesRapports() : [];
+  var nouveau = rapports.some(function (r) { return !r.dejaVu; });
+  place.innerHTML = rapports.length && _reperesModeAffichage !== 'regard'
+    ? '<button type="button" class="btn reperes-bouton-rapports' + (nouveau ? ' reperes-analyse-pulse' : '') + '" data-repere-ouvrir-rapports>&#128193; Mes rapports</button>'
+    : '';
+  var bouton = place.querySelector('button');
+  if (bouton) { bouton.addEventListener('click', _reperesOuvrirRapports); }
+}
+
 function _reperesRenduEnteteRapports() {
   if (typeof regardExterieurTousLesRapports !== 'function') { return ''; }
   var rapports = regardExterieurTousLesRapports();
   if (!rapports.length) { return ''; }
   var nouveauxNonVus = rapports.some(function (r) { return !r.dejaVu; });
   return '<div class="reperes-entete-rapports">' +
-    '<button type="button" class="btn reperes-bouton-rapports' + (nouveauxNonVus ? ' reperes-analyse-pulse' : '') + '" data-repere-ouvrir-rapports>&#128193; Mes rapports</button>' +
     (nouveauxNonVus
       ? '<div class="reperes-bandeau-notif"><span class="reperes-bandeau-notif-ic">&#128276;</span><div><strong>Nouveau rapport disponible</strong><p>Un assistant vient de répondre - cliquez sur « &#128193; Mes rapports » pour le consulter.</p></div></div>'
       : '') +
@@ -935,7 +947,7 @@ function _reperesRenduUnRapport(r) {
     // sur ma situation" -- apercu avant impression de TOUT le rapport, remis
     // en forme comme un document a emmener chez un conseiller (facade
     // regardExterieurOuvrirPointSituation, modules/regard-exterieur/index.js).
-    '<button type="button" class="btn btn-outline-primary btn-sm" data-repere-rapport-point-situation="' + r.id + '">&#128221; Point sur ma situation</button>' +
+    '<button type="button" class="btn btn-outline-primary btn-sm" data-repere-rapport-point-situation="' + r.id + '" aria-expanded="false">&#128221; Point sur ma situation</button>' +
     '<button type="button" class="btn btn-outline-danger btn-sm" data-repere-rapport-supprimer="' + r.id + '">Supprimer ce rapport</button>' +
     '</div>' +
     '</div>' +
@@ -1046,7 +1058,7 @@ function _reperesBrancherEvenementsSuppressionRapport(racine) {
 
 // TACHE (chantier "repertoire des freins", etape 7, 2026-08-28) : bouton
 // "Point sur ma situation" dans le bas de chaque carte de rapport ->
-// apercu avant impression de TOUT le rapport (facade de Regard exterieur,
+// « La mise en page » de TOUT le rapport, sous les boutons de la carte (facade de Regard exterieur,
 // jamais un acces direct au rendu du rapport depuis ce module).
 function _reperesBrancherEvenementsPointSituationRapport(racine) {
   racine.querySelectorAll('[data-repere-rapport-point-situation]').forEach(function (btn) {
@@ -1056,7 +1068,8 @@ function _reperesBrancherEvenementsPointSituationRapport(racine) {
       var rapport = (typeof regardExterieurTousLesRapports === 'function' ? regardExterieurTousLesRapports() : [])
         .filter(function (r) { return r.id === id; })[0];
       if (rapport && typeof regardExterieurOuvrirPointSituation === 'function') {
-        regardExterieurOuvrirPointSituation(rapport);
+        var ouvert = regardExterieurOuvrirPointSituation(rapport, btn.closest('.reperes-rapport-bas'));
+        racine.querySelectorAll('[data-repere-rapport-point-situation]').forEach(function (b) { b.setAttribute('aria-expanded', String(ouvert && b === btn)); });
       }
     });
   });
@@ -1517,14 +1530,18 @@ function _reperesRenduAccueil() {
 }
 
 function _reperesRenduEcran() {
-  return '<div class="page-catalogue-contenu">' +
+  return '<div class="page-catalogue-contenu reperes-page">' +
     '<div class="reperes-entete-ecran">' +
-      '<button type="button" class="bouton-revoir-explication btn-revoir-module" data-repere-revoir-explication><i class="bi bi-bookmark-star"></i> Revoir la présentation</button>' +
-      '<h1 style="margin:0;"><i class="bi bi-bookmark-star"></i> Mes Repères</h1>' +
-      '<button type="button" class="btn btn-primary btn-sm" data-repere-trigger="reperesPickerLibre" ' +
-        'aria-expanded="false" aria-controls="reperesPickerLibre">+ <i class="bi bi-bookmark-star"></i> Garder une réflexion</button>' +
+      '<div class="bloc-revoir-module"><button type="button" class="bouton-revoir-explication btn-revoir-module" data-repere-revoir-explication><i class="bi bi-bookmark-star"></i> Revoir la présentation</button></div>' +
+      '<div class="text-center"><h1><i class="bi bi-bookmark-star"></i> Mes Repères</h1>' +
+      '<p class="sousTitre">Les réflexions que vous avez choisi de garder, pour les retrouver quand vous en aurez besoin.</p></div>' +
+      '<div class="entete-actions">' +
+        '<button type="button" class="btn btn-primary" data-repere-trigger="reperesPickerLibre" ' +
+          'aria-expanded="false" aria-controls="reperesPickerLibre">+ <i class="bi bi-bookmark-star"></i> Garder une réflexion</button>' +
+        // « Mes rapports » : rempli par _reperesMajBoutonRapports() (il n'apparaît qu'après un premier rapport).
+        '<span id="reperesActionRapports"></span>' +
+      '</div>' +
     '</div>' +
-    '<p class="sousTitre">Les réflexions que vous avez choisi de garder, pour les retrouver quand vous en aurez besoin.</p>' +
     // TACHE (implémentation Regard extérieur, étape 1/5, voir
     // modules/regard-exterieur/ARCHITECTURE_TECHNIQUE.md) : ancre
     // générique et vide, sur le même patron que #app -- ce fichier ne
@@ -1942,6 +1959,7 @@ function _reperesRafraichirListe() {
   var conteneur = document.getElementById('reperesListeConteneur');
   if (!conteneur) { return; }
   conteneur.innerHTML = _reperesRenduContenuPrincipal();
+  _reperesMajBoutonRapports();
   // Le bouton de départ d'un Regard extérieur n'a pas sa place pendant son déroulé.
   var zoneRegard = document.getElementById('reperesZoneRegardExterieur');
   if (zoneRegard) { zoneRegard.style.display = _reperesModeAffichage === 'regard' ? 'none' : ''; }
@@ -2202,9 +2220,6 @@ function _reperesBrancherEvenementsListe() {
       _reperesRafraichirListe();
     });
   });
-  document.querySelectorAll('[data-repere-ouvrir-rapports]').forEach(function (btn) {
-    btn.addEventListener('click', _reperesOuvrirRapports);
-  });
   var btnAnnulerSuppression = document.querySelector('[data-reperes-annuler-suppression]');
   if (btnAnnulerSuppression) { btnAnnulerSuppression.addEventListener('click', _reperesAnnulerDerniereSuppression); }
   _reperesBrancherRechercheReperes();
@@ -2338,6 +2353,9 @@ function pageReperes() {
     return;
   }
   app.innerHTML = _reperesRenduEcran();
+  _reperesMajBoutonRapports();
+  // Le bouton « Demander un Regard Extérieur » : posé ici aussi, sinon il manquait après « Je commence » (aucun changement de page à ce moment-là).
+  if (typeof regardExterieurApresNavigation === 'function') { regardExterieurApresNavigation('reperes'); }
   _reperesSynchroniserHistorique(false, false, parcoursRepris && typeof regardExterieurParcoursInstantane === 'function' ? regardExterieurParcoursInstantane() : null);
   _reperesBrancherEvenementsPickers();
   if (parcoursRepris) {

@@ -71,12 +71,6 @@ function _mgLibelle(m) {
 }
 function _mgCouleur(m) { return (m.style && ((m.style.pdf && m.style.pdf.regCouleurDebut) || (m.style.mep && m.style.mep.accent))) || '#2f6690'; }
 
-// Même rafraîchissement que les réglages de « La mise en page » : l'aperçu est conservé quand c'est possible.
-function _mgRerendre() {
-  if (typeof _mepConserverApercuPendant === 'function') { _mepConserverApercuPendant(3000); }
-  if (typeof _mepRerendre === 'function') { _mepRerendre(); } else { pageResultats(); }
-}
-
 /* ---------- 1. L'introduction de « Créer un nouveau CV » ---------- */
 function _mgPuces(avecRetirer) {
   return '<div class="d-flex flex-wrap gap-2 justify-content-center my-2">' + _mgListe.map(function (m, i) {

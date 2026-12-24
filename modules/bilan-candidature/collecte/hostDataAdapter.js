@@ -66,7 +66,7 @@ function bilanLecteursParDefaut() {
     // (voir memoire de session). Simple ajout en fin de texte, jamais une
     // reecriture de texteProfil().
     lireCv: function () {
-      var texteBase = typeof texteProfilEffectif === 'function' ? (texteProfilEffectif('cv') || '') : '';
+      var texteBase = typeof texteCvDuDossier === 'function' ? (texteCvDuDossier() || '') : (typeof texteProfilEffectif === 'function' ? (texteProfilEffectif('cv') || '') : '');
       var accrocheExistante = (typeof dossier !== 'undefined' && dossier.ia && dossier.ia.cv && dossier.ia.cv.profil) || '';
       if (!accrocheExistante) { return texteBase; }
       return texteBase + '\n\nPHRASE D’ACCROCHE DÉJÀ PRÉSENTE SUR CE CV (à évaluer comme le reste, notamment pour la dimension personnalisation) :\n' + accrocheExistante;

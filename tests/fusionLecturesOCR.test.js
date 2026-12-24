@@ -64,3 +64,19 @@ test('fusionnerLecturesOCR : rien de plus dans la seconde lecture => texte incha
   assert.equal(fusionnerLecturesOCR('', '').texte, '');
   assert.equal(fusionnerLecturesOCR(null, undefined).texte, '');
 });
+
+// Texte blanc sur fond de couleur : la zone foncée est inversée, la page blanche ne bouge pas (24/12/2026).
+test('inverserZonesFoncees : un bandeau foncé devient clair, le texte blanc devient noir', () => {
+  const { inverserZonesFoncees } = require('../data/metiers.js');
+  const L = 120, H = 120, a = new Uint8ClampedArray(L * H * 4).fill(255);
+  const poser = (x, y, v) => { const k = (y * L + x) * 4; a[k] = a[k + 1] = a[k + 2] = v; };
+  for (let y = 0; y < 48; y++) { for (let x = 0; x < L; x++) { poser(x, y, 0); } }   // bandeau
+  poser(20, 20, 255);   // un point de texte blanc dans le bandeau
+  poser(20, 100, 0);    // un point de texte noir sur la page
+  inverserZonesFoncees(a, L, H);
+  const lire = (x, y) => a[(y * L + x) * 4];
+  assert.equal(lire(60, 10), 255);
+  assert.equal(lire(20, 20), 0);
+  assert.equal(lire(20, 100), 0);
+  assert.equal(lire(60, 100), 255);
+});

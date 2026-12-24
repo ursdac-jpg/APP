@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les fiches d’entretien par métier</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#f4f6fa; color:#111827; padding:16px 10px 60px; }
+  .page { max-width:1000px; margin:0 auto; }
+  .note { font-size:13px; color:#555; margin:0 0 10px; }
+  h1 { text-align:center; font-size:25px; margin:8px 0 2px; } .sous { text-align:center; margin:0 0 10px; font-weight:700; }
+  .hauts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
+  button { font:inherit; cursor:pointer; }
+  .bouton { border:1px solid #0d6efd; background:#fff; color:#0d6efd; border-radius:8px; padding:6px 14px; }
+  .bloc { background:#fff; border:1px solid #d9dee8; border-radius:14px; margin-bottom:12px; }
+  details.bloc summary { padding:12px 18px; font-weight:700; cursor:pointer; } details.bloc summary small { display:block; font-weight:400; color:#6b7280; }
+  .bloc > h2 { font-size:17px; margin:0; padding:14px 18px; border-bottom:1px solid #e5e7eb; }
+  .corps { padding:6px 18px 18px; }
+  h3 { font-size:15.5px; margin:16px 0 8px; }
+  h3 span { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#0d6efd; color:#fff; font-size:14px; margin-right:8px; }
+  .choix { display:flex; flex-wrap:wrap; gap:10px; }
+  .mc { width:11rem; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px; border:2px solid #d9dee8; border-radius:10px; background:#fff; color:#111827; }
+  .mc span { font-size:12.5px; line-height:1.3; color:#6b7280; }
+  .mc[aria-pressed="true"], .format[aria-pressed="true"] { border-color:#0d6efd; background:#eef5ff; }
+  .format { border:2px solid #d9dee8; background:#fff; border-radius:10px; padding:9px 16px; text-align:left; min-height:48px; }
+  .format b { display:block; } .format small { color:#6b7280; }
+  .pastille { width:36px; height:36px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #c9d1de; }
+  .pastille[aria-pressed="true"] { box-shadow:0 0 0 3px #0d6efd; }
+  .parties { background:conic-gradient(#0b4fb3 0 25%, #5b3599 0 50%, #1b6e43 0 75%, #9a4f00 0); }
+  #legende { font-size:13px; color:#6b7280; margin-top:6px; }
+  #apercu { margin-top:16px; background:#7b818c; border-radius:10px; padding:14px; min-height:150px; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+  #apercu p { color:#fff; text-align:center; margin:auto; }
+  #porte { overflow:auto; background:#fff; } #porte iframe { display:block; border:0; transform-origin:top left; }
+  .gros { margin-top:14px; border:2px solid #0d6efd; background:#0d6efd; color:#fff; border-radius:999px; padding:10px 22px; font-weight:600; }
+  .gros:disabled { opacity:.45; cursor:not-allowed; }
+  @media (max-width:576px) { .mc { width:calc(50% - 5px); } }
+  .metiers { display:flex; gap:8px; margin-bottom:12px; }
+  .metiers button[aria-pressed="true"] { background:#0d6efd; color:#fff; }
+  .second { margin:14px 0 0 8px; }
+  .bloc.intro { padding:12px 18px; } .intro p { margin:0 0 4px; } .intro small, .dans { color:#6b7280; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="note">Maquette avec un exemple inventé (deux métiers). L’aperçu est le vrai dessin ; les boutons « Enregistrer » ne font rien ici.</p>
+<h1>Un CV, plusieurs métiers</h1><p class="sous">Préparer mes entretiens</p>
+<div class="bloc intro"><p>Voici une feuille par métier. Elle est <strong>pour vous</strong> : vous la gardez pour vous préparer, vous ne l’envoyez pas à l’employeur.</p><small>Les questions marquées « question délicate » sont celles où l’on hésite le plus souvent : relisez bien leurs pistes.</small></div>
+<div class="metiers" id="metiers"></div>
+<div class="bloc" id="mise">
+  <h2 id="titreCv">CV 1</h2>
+  <div class="corps">
+    <h3><span>1</span>Comment présenter vos préparations ?</h3>
+    <div class="choix" id="choixP"></div>
+    <h3><span>2</span>Sur quel papier ?</h3>
+    <div class="choix">
+      <button type="button" class="format" data-format="A4" aria-pressed="false"><b>A4</b><small>La feuille habituelle</small></button>
+      <button type="button" class="format" data-format="A5" aria-pressed="false"><b>A5</b><small>Petit, à glisser dans la poche. Rien n’est coupé : plus de pages.</small></button>
+    </div>
+    <h3><span>3</span>En quelle couleur ?</h3>
+    <div class="choix" id="choixC"></div>
+    <div id="legende"></div>
+    <div id="apercu"></div>
+    <button type="button" class="gros" data-enregistrer disabled>Enregistrer cette préparation en PDF</button>
+    <button type="button" class="bouton second">Une préparation approfondie pour ce métier</button>
+  </div>
+</div>
+<div class="bloc"><div class="corps" style="padding-top:2px">
+  <button type="button" class="gros" data-enregistrer disabled>Enregistrer toutes mes préparations en un seul PDF</button>
+  <button type="button" class="bouton second">Faire une autre préparation</button>
+  <p class="dans">Dans le PDF : CV 1 ; CV 2. Même présentation, même papier et même couleur pour les deux.</p>
+</div></div>
+</div>
+<script src="../modules/cv-editor/coloriationDocxNatifCV.js"></script>
+<script src="../modules/entretien-editor/normaliserDonneesEntretien.js"></script>
+<script src="../modules/entretien-editor/schemasEntretien.js"></script>
+<script src="../modules/entretien-editor/presentationsEntretien.js"></script>
+<script src="../modules/un-cv-plusieurs-metiers/logiqueCv.js"></script>
+<script src="../modules/un-cv-plusieurs-metiers/logiqueDocuments.js"></script>
+<script src="../modules/un-cv-plusieurs-metiers/logiquePreparation.js"></script>
+<script>
+'use strict';
+var EX = {"entrees":[{"id":"g1","masculin":"Agent de service hospitalier","feminin":"Agente de service hospitalier","retrouveDansLeCV":"","source":"assistant","coche":true,"objectif":null},{"id":"g2","masculin":"Agent d’entretien des locaux","feminin":"Agente d’entretien des locaux","retrouveDansLeCV":"","source":"assistant","coche":true,"objectif":null}],"preparations":{"g1":{"mode":"general","niveau":"","aMettreEnAvant":["Six ans d’entretien des locaux, avec le soin et la discrétion.","Vous avez déjà travaillé avec des protocoles d’hygiène.","Vous savez travailler en équipe et prévenir en cas de difficulté."],"questions":[{"question":"Parlez-moi de votre parcours.","sujet":"parcours","delicate":false,"attente":"Voir si vous allez à l’essentiel et si votre parcours correspond au poste.","piste":"Deux phrases : ce que vous avez fait, puis ce qui vous amène ici.","relance":""},{"question":"Qu’avez-vous fait pendant les huit mois sans emploi ?","sujet":"delicat","delicate":true,"attente":"Être sûr que vous êtes disponible maintenant.","piste":"Dites simplement la raison, puis que c’est organisé.","relance":""},{"question":"Pourquoi ce métier en établissement de santé ?","sujet":"changement","delicate":true,"attente":"Une vraie envie d’aider, pas seulement un emploi près de chez vous.","piste":"Partez d’un moment où votre propreté a compté pour quelqu’un.","relance":""},{"question":"Comment réagissez-vous si un résident refuse que vous entriez ?","sujet":"situation","delicate":false,"attente":"Le respect de la personne et le réflexe de prévenir.","piste":"Rassurer, proposer de revenir, prévenir l’équipe.","relance":""},{"question":"Êtes-vous disponible un week-end sur deux ?","sujet":"pratique","delicate":false,"attente":"La fiabilité pour le planning.","piste":"Répondez clairement et dites ce qui est possible.","relance":""}]},"g2":{"mode":"general","niveau":"","aMettreEnAvant":["Vous connaissez le code couleur des lavettes.","Vous travaillez seule avec sérieux."],"questions":[{"question":"Comment organisez-vous une matinée de ménage ?","sujet":"competences","delicate":false,"attente":"Voir si vous avez une méthode.","piste":"Du plus propre au plus sale, avec un exemple de votre dernier poste.","relance":""},{"question":"Que faites-vous s’il manque un produit ?","sujet":"situation","delicate":false,"attente":"Votre réflexe et votre autonomie.","piste":"Prévenir tôt, ne jamais mélanger les produits.","relance":""},{"question":"Pourquoi avez-vous quitté votre dernier poste ?","sujet":"delicat","delicate":true,"attente":"Comprendre sans jugement et vérifier qu’il n’y a pas de conflit.","piste":"Une raison courte et vraie, sans critiquer.","relance":""},{"question":"Avez-vous un moyen de transport pour les horaires tôt le matin ?","sujet":"pratique","delicate":false,"attente":"Être sûr de la ponctualité.","piste":"Dites votre solution, avec l’heure de départ.","relance":""},{"question":"Quelle qualité vous reconnaît-on au travail ?","sujet":"qualites","delicate":true,"attente":"Voir comment vous vous connaissez.","piste":"Une qualité, un exemple.","relance":""}]}}};
+var E = seEchapper;
+var NOMS = ['Agente de service hospitalier', 'Agente d’entretien des locaux'];
+function prep(i) { return EX.preparations[EX.entrees[i].id]; }
+function bloc(c, picto, titre, corps) { return '<div class="' + c + '">' + _peBandeau(c, picto, titre) + corps + '</div>'; }
+function tete(i) { return '<div class="tete"><h1>Mon entretien</h1><p>' + E(NOMS[i]) + ' · Document personnel, à ne pas envoyer</p></div>'; }
+function delicate(q) { return q.delicate ? '<span class="delicate">QUESTION DÉLICATE</span>' : ''; }
+function relance(q) { return q.relance ? '<div class="dit"><b>Il peut relancer :</b> ' + E(q.relance) + '</div>' : ''; }
+function jourJ(grand) {
+  var c = UCPM_CONSEILS_ENTRETIEN;
+  var col = function (t, l) { return '<div><h3>' + t + '</h3>' + _pePoints(l) + '</div>'; };
+  return bloc('orange', 'porte', 'Le jour J', '<div class="' + (grand ? 'jour' : 'jour trois') + '">' + col('Avant', c.avant) + col('Pendant', c.pendant) + col('Après', c.apres) + '</div>');
+}
+function essentiel(i, grand) {
+  var p = prep(i);
+  return '<div class="' + (grand ? 'grand' : '') + '">' + tete(i) +
+    (p.aMettreEnAvant.length ? bloc('bleu', 'parole', 'Je mets en avant', _pePoints(p.aMettreEnAvant)) : '') +
+    bloc('vert', 'question', 'Leurs questions, mes pistes', p.questions.map(function (q, n) {
+      return '<div class="q vert"><strong>' + (n + 1) + '. ' + E(q.question) + delicate(q) + '</strong>' + (q.piste ? E(q.piste) : '') + relance(q) + '</div>';
+    }).join('')) + jourJ(grand) + '<p class="rassure">' + E(UCPM_CONSEILS_ENTRETIEN.rassurance) + '</p></div>';
+}
+function cartes(i) {
+  var lignes = '<div class="ecrire"><b>Ma réponse :</b><i></i><i></i></div>';
+  return tete(i) + '<div class="jetons une">' + prep(i).questions.map(function (q, n) {
+    return '<div class="jeton vert"><div><div class="quoi">Question ' + (n + 1) + delicate(q) + '</div><strong>' + E(q.question) + '</strong>' +
+      (q.attente ? '<div class="dit"><b>Ce qu’ils cherchent :</b> ' + E(q.attente) + '</div>' : '') + (q.piste ? '<div class="dit"><b>Une piste :</b> ' + E(q.piste) + '</div>' : '') + relance(q) + lignes + '</div></div>';
+  }).join('') + '</div>';
+}
+function complet(i) {
+  var blocs = ucpmBlocsHtmlPreparation({ metier: NOMS[i], etiquette: '', niveauTitre: '', prep: prep(i) });
+  return ucpmHtmlPagePreparation(blocs, ucpmListeBlocsPreparation(blocs).map(function (x, n) { return n; }), { premiere: true, taillePt: 11 });
+}
+var CSS_PLUS = '.delicate{display:inline-block;border:1px solid #222;border-radius:3px;font-size:7.5pt;font-weight:800;padding:0 4px;margin-left:7px;letter-spacing:.03em;vertical-align:2px;white-space:nowrap}' +
+  '.dit{font-size:10.5pt;font-weight:400}.q{margin-bottom:8px}.jour h3{font-size:10.5pt;margin:0 0 3px}.jour ul{margin:0 0 6px;padding-left:17px}.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:10pt}' +
+  '.rassure{margin:12px 0 0;font-style:italic;color:#444}.grand .q{margin-bottom:14px}.grand li{font-size:13.5pt}.grand .jour h3{font-size:13.5pt}.grand .dit{font-size:13pt}.grand .q{font-size:13.5pt}.grand .delicate{font-size:10pt}' +
+  '.jetons.une{display:block}.jetons.une .jeton{margin-bottom:4px;padding:3px}.jetons.une .jeton>div{min-height:0;gap:2px;padding:7px 12px}.ecrire{margin-top:2px;font-size:10pt}.ecrire i{display:block;border-bottom:1.5px dotted #6b7280;height:21px}';
+var PRES = [
+  { id: 'essentiel', nom: 'L’essentiel à relire', idee: 'Mes points forts, puis les questions avec une piste.', mini: _peMiniature('chemin') },
+  { id: 'cartes', nom: 'Les cartes d’entraînement', idee: 'Une question par carte, avec la place pour écrire.', mini: _peMiniature('cartes') },
+  { id: 'grand', nom: 'En grands caractères', idee: 'L’essentiel, en grosses lettres.', mini: _peMiniature('grand') },
+  { id: 'complet', nom: 'La feuille complète', idee: 'Tout, comme aujourd’hui.', mini: _peMiniature('fiche') }
+];
+var choix = { p: '', f: '', c: 'parties', cv: 0 };
+function pages(p, f, c, liste) {
+  var palette = c === 'parties' ? null : PALETTES_COULEURS_CV[c];
+  var a5 = f === 'A5';
+  var saut = function (i, html) { return (i ? '<div style="break-before:page"></div>' : '') + html; };
+  if (p === 'complet') {
+    var teinte = palette ? '.prep h1,.prep h2,.prep .conseils h3{color:#' + String(palette.primaire).replace('#', '') + '}.prep h2{border-left-color:currentColor}.prep .sous{border-bottom-color:#' + String(palette.primaire).replace('#', '') + '}' : '';
+    var coule = a5 ? '.prep{width:auto;height:auto;overflow:visible;padding:0;font-size:9.5pt!important}.prep .conseils{display:block}' : '';
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Préparer mon entretien</title><style>@page{size:' + f + ';margin:' + (a5 ? 9 : 0) + 'mm}body{margin:0}' + ucpmCssPreparation() + coule + teinte + '</style></head><body>' +
+      liste.map(function (i, n) { return saut(n, complet(i)); }).join('') + '</body></html>';
+  }
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Préparer mon entretien</title><style>' + PE_CSS + (a5 ? PE_CSS_A5 + '.trois{display:block}' : '') + CSS_PLUS + (a5 ? '.dit{font-size:9pt}' : '') + peCssCouleur(palette) + '</style></head><body>' +
+    liste.map(function (i, n) { return saut(n, p === 'cartes' ? cartes(i) : essentiel(i, p === 'grand')); }).join('') + '</body></html>';
+}
+function documentDe(p, f, c) { return pages(p, f, c, [choix.cv]); }
+document.getElementById('choixP').innerHTML = PRES.map(function (p) { return '<button type="button" class="mc" data-p="' + p.id + '" aria-pressed="false">' + p.mini + '<b>' + p.nom + '</b><span>' + p.idee + '</span></button>'; }).join('');
+var SECOURS = { parties: 'Une couleur par partie', bleu: '', vert: '', noir: '', gris: '', turquoise: '', bleuMarine: '' };
+document.getElementById('choixC').innerHTML = Object.keys(SECOURS).map(function (id) {
+  var pal = PALETTES_COULEURS_CV[id], nom = pal ? _peNomPalette(id) : SECOURS[id];
+  return '<button type="button" class="pastille' + (pal ? '' : ' parties') + '" data-c="' + id + '" title="' + nom + '" aria-label="' + nom + '"' + (pal ? ' style="background:#' + String(pal.primaire).replace('#', '') + '"' : '') + '></button>';
+}).join('');
+var apercu = document.getElementById('apercu');
+function dessiner() {
+  document.getElementById('metiers').innerHTML = [0, 1].map(function (i) { return '<button type="button" class="bouton" data-cv="' + i + '" aria-pressed="' + (i === choix.cv) + '">CV ' + (i + 1) + '</button>'; }).join('');
+  document.getElementById('titreCv').textContent = 'CV ' + (choix.cv + 1) + ' : ' + NOMS[choix.cv];
+  [['data-p', choix.p], ['data-format', choix.f], ['data-c', choix.c]].forEach(function (x) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + x[0] + ']'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(x[0]) === x[1]); });
+  });
+  document.getElementById('legende').textContent = choix.c === 'parties' ? SECOURS.parties : _peNomPalette(choix.c);
+  var complete = !!(choix.p && choix.f);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-enregistrer]'), function (b) { b.disabled = !complete; });
+  if (!complete) { apercu.innerHTML = '<p>Choisissez une présentation et un papier : votre feuille apparaîtra ici.</p>'; return; }
+  var large = choix.f === 'A5' ? 559 : 794, marge = choix.f === 'A5' ? 34 : (choix.p === 'complet' ? 0 : 49);
+  apercu.innerHTML = '<div id="porte"><iframe title="Aperçu"></iframe></div>';
+  var cadre = apercu.querySelector('iframe'), porte = document.getElementById('porte');
+  cadre.onload = function () {
+    var haut = cadre.contentDocument.body.scrollHeight + 16, k = Math.min(1, (apercu.clientWidth - 28) / large);
+    cadre.style.height = haut + 'px'; cadre.style.transform = 'scale(' + k + ')';
+    porte.style.width = (large * k) + 'px'; porte.style.height = Math.min(haut * k, 620) + 'px'; porte.style.overflowX = 'hidden';
+  };
+  cadre.style.width = large + 'px';
+  cadre.srcdoc = documentDe(choix.p, choix.f, choix.c).replace('</style>', '@media screen{html{background:#fff}body{margin:0;padding:' + marge + 'px}}</style>');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) { return; }
+  if (b.hasAttribute('data-p')) { choix.p = b.getAttribute('data-p'); }
+  else if (b.hasAttribute('data-format')) { choix.f = b.getAttribute('data-format'); }
+  else if (b.hasAttribute('data-c')) { choix.c = b.getAttribute('data-c'); }
+  else if (b.hasAttribute('data-cv')) { choix.cv = +b.getAttribute('data-cv'); }
+  else { return; }
+  dessiner();
+});
+window.addEventListener('resize', dessiner);
+dessiner();
+</script>
+</body>
+</html>

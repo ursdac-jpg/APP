@@ -53,8 +53,8 @@ Une note sur 20, les choix essayés un par un, la page d'introduction comparée 
 - [ ] Mesurer (temps de réponse de chaque réglage), puis corriger.
 
 ### Phase 6 `[effort : haut]` : nettoyage du code
-- [ ] Liste de ce qui est inutile, avec la preuve pour chaque élément.
-- [ ] Retrait par petits lots après accord, tests et navigateur entre chaque.
+- [x] Liste de ce qui est inutile, avec la preuve pour chaque élément. **Fait le 24/12** : voir `docs/CODE_RETIRE_2026-12-24.md`.
+- [x] Retrait par petits lots après accord, tests et navigateur entre chaque. **Fait le 24/12** après accord : 113 fonctions, 4 demandes, 1 film ; 47 fonctions gardées pour les tests.
 
 ### Phase 7 `[effort : moyen]` : ménage des tâches (demandé en cours de séance, à la fin)
 - [ ] Pour chaque tâche encore notée à faire (registre des consignes, tâches validées, chantiers, reste à faire) : vérifier dans le code et dans Git si elle est faite, et la marquer close partout où elle figure.
@@ -458,7 +458,33 @@ Les 36 autres films correspondent aux écrans actuels. Non comparés image par i
 
 - 23 scénarios sur 85 s'arrêtent aujourd'hui (boutons renommés, mode simple) : à mettre à jour avant de refilmer.
 - Films du CV : attendre que les modèles de l'autre fenêtre soient enregistrés.
+- Depuis le 24/12, le haut des écrans de module a changé (« Revoir la présentation » au-dessus du titre, barre d'étapes en dessous) : tout film qui montre cette zone est à revoir avant de tourner.
 - `videos/gestes/mise-en-page.mp4` (2,4 Mo) n'est plus lu par l'application : à supprimer au nettoyage du code, avec l'accord de Denis.
+
+## Cinq demandes corrigées et rejouées (24/12/2026, consigne 1064)
+
+Avec l’accord de Denis. ChatGPT sans compte, trois profils inventés par demande (`docs/essais_prompts/cinq/profils.js`), notes lues par Claude, donc indicatives.
+
+| Demande | Avant | Après (trois essais) | Correction | Reste à dire |
+|---|---|---|---|---|
+| Accroches | 15 | 18, 18, 18 | Le type de candidature n’est plus nommé ; « Projet de » réservé à l’alternance, la formation, le stage et l’immersion | Quelques tournures un peu lourdes |
+| Détection des pistes | 15 | 19, 19, 18,5 | Un métier quitté n’est une piste que si la personne veut y revenir | Rien de relevé |
+| Demande libre | 15 | 19, 18, 18 | « vous », rien supposé sur la personne, pas de titre | ChatGPT a situé la personne d’après sa connexion (sorties) ; une phrase de jugement ajoutée (propriétaire) |
+| Courrier | 17 | 19, 18, 19 | La première phrase répond à la question, ou dit que le courrier n’y répond pas | Un essai répond au point 3 au lieu de la première phrase |
+| Entretien (entraînement) | 17 | 18, 18, 18 | Début sans contradiction ; « Pour me présenter » nomme des faits | Séance d’essai courte : une présentation puis le bilan |
+
+Le « titre parasite Écriture » relevé sur la demande libre n’était pas dans la réponse : c’est l’habillage du site ChatGPT.
+
+Restent sous 18, non retouchées : lettres (14 à 17), « Aller plus loin » (16), CV complet (17), Regard extérieur (17).
+
+## Regard extérieur et « Aller plus loin » (24/12/2026, consigne 1065)
+
+Profils inventés dans `docs/essais_prompts/regards/profils.js` (deux avec une contrainte d’horaires due à un enfant, un témoin sans).
+
+- **Regard extérieur, rejoué avant correction** : la garde d’enfant manquait de nouveau sur le cas d’origine (17/20 confirmé), relevée sur l’autre, rien sur le témoin.
+- Corrections : définition de la garde d’enfant précisée ; la vue d’ensemble commence par le frein de stabilité ; « observation solide » et « hypothèse à explorer » remplacés par des mots courants.
+- Après : garde d’enfant relevée à chaque essai (7 sur 7), témoin sans frein, plus d’étiquettes, frein en tête une fois sur deux à la première phrase et l’autre à la deuxième. **18/20**.
+- **« Aller plus loin »** (16) : longueur limitée, étiquettes retirées. Trois essais : 3 600 à 4 100 caractères au lieu de 17 500, rien d’inventé. **18/20**. Un essai résumait une réponse en « je » : la demande impose désormais « vous » (non rejoué).
 
 ## Reste à faire avant les vidéos (au 24/12)
 
@@ -466,25 +492,37 @@ Décision de Denis du 24/12 : les vidéos ferment le chantier. Tout le reste pas
 
 ### 1. Sans accord à demander
 
-- [ ] « Créer un nouveau CV » et « Reprendre mon CV » jusqu'au PDF et au Word, avec les choix de mise en page.
-- [ ] La disquette : enregistrer puis reprendre sa session.
-- [ ] CV déposé en fichier ou en photo ; corrections après l'analyse (« Organiser mon CV », « Modifier moi-même ») ; regard sur un CV en image.
-- [ ] « Aller plus loin » et « dans le temps » des pistes, Deuxième Regard, exercices et « Mes demandes » de « Bien utiliser l'IA », feuille d'entretien, modèles de lettre.
-- [ ] La relecture de la lettre avec le vrai ChatGPT, depuis l'application.
-- [ ] Écrans avec documents en mode sombre et sur téléphone.
-- [ ] Défaut : après « Voir les autres métiers du secteur », « Revenir à mes résultats » disparaît.
-- [ ] Défaut : métier écrit sous deux formes (« Secrétaire médical / Secrétaire médicale »).
-- [ ] Vitesse et clignotements des réglages du CV : mesurer, puis corriger.
+- [x] « Créer un nouveau CV » et « Reprendre mon CV » jusqu'au PDF et au Word, avec les choix de mise en page. **Fait le 24/12** (profil fictif, ordinateur) : PDF d’une page et Word sur six modèles tirés au hasard, en A5 et en CV complet ; un modèle « PDF seulement » ne propose pas le Word, comme voulu.
+- [x] La disquette : enregistrer puis reprendre sa session.
+- [x] CV déposé en fichier ou en photo ; corrections après l'analyse (« Organiser mon CV », « Modifier moi-même ») ; regard sur un CV en image.
+- [x] « Aller plus loin » et « dans le temps » des pistes, Deuxième Regard, exercices et « Mes demandes » de « Bien utiliser l'IA », feuille d'entretien, modèles de lettre. **Fait le 24/12** : les huit modèles de lettre donnent un PDF d’une page et un Word ; les fiches d’entretien tiennent sur une page (« En grands caractères » corrigée : la date partait seule).
+- [x] La relecture de la lettre avec le vrai ChatGPT, depuis l'application. **Fait le 24/12** (profil fictif) : de la demande à la version ajoutée, sans accroc. Note de la lettre relue : 17/20 (fidèle ; elle perd l’hygiène et les stocks, utiles en boulangerie).
+- [x] Écrans avec documents en mode sombre et sur téléphone. **Fait le 24/12** : noms des modèles de lettre illisibles en sombre (corrigé) ; en-tête du parcours CV aligné sur les autres modules ; aucun débordement au téléphone.
+- [x] Défaut : après « Voir les autres métiers du secteur », « Revenir à mes résultats » disparaît. **Corrigé le 24/12** (le voyage continue pendant la liste du secteur).
+- [x] Défaut : métier écrit sous deux formes (« Secrétaire médical / Secrétaire médicale »). **Traité le 24/12** : c'est la règle voulue de « Un CV, plusieurs métiers » tant que le genre n'est pas connu ; le mot commun n'est plus répété (« Secrétaire médical / médicale »).
+- [x] Vitesse et clignotements des réglages du CV : mesurer, puis corriger. **Fait le 24/12** (ordinateur) : modèle, dé, formes, structure, format, couleurs et dégradé en 0,5 s au plus, sans page blanche ni saut. « Mise en page » : 3 à 8 s, maintenant annoncées.
+
+### Relevé pendant les essais (petits points, tous traités le 24/12)
+
+- ~~« Le refaire moi-même » sur un CV en deux colonnes : un seul bloc sur quatre est rangé tout seul.~~ Corrigé le 24/12 : « Mes compétences » et « Mon parcours professionnel » sont reconnus (trois blocs sur quatre ; le dernier réunit deux titres posés côte à côte).
+- ~~Certains modèles écrivent deux fois le texte de l’en-tête dans le fichier PDF.~~ Corrigé le 24/12 : onze modèles concernés sur 73 comparés, images identiques avant et après.
+- ~~Photo d’un CV : un titre centré sur un bandeau de couleur est mal lu.~~ Amélioré le 24/12 : le métier arrive dans la « lecture complémentaire » ; la première ligne lue reste brouillée.
+- ~~Modèle « magazine » en mode simple : rien ne dit que des missions sont raccourcies.~~ Corrigé le 24/12, pour tous les modèles sur une page : la mise en page le dit, avec le bouton « Choisir les missions ».
+- ~~« Mon plan » : un rendez-vous pour une difficulté personnelle a été oublié une fois.~~ Déjà corrigé le 19/12 (consigne 1001), revérifié le 24/12.
+
+- ~~Import d’un Word : des puces « ■ » restent dans le texte.~~ Corrigé le 24/12.
+- ~~Le téléphone est prérempli avec des espaces.~~ Corrigé le 24/12.
 
 ### 2. Décisions de Denis
 
-- [ ] Demandes sous 18 : lettres (14 à 17), accroches (15), demande libre (15), détection des pistes (15), « Aller plus loin » (16), CV complet (17), courrier (17), Regard extérieur (17), entretien (17).
-- [ ] Améliorations : mot proche proposé quand une recherche ne trouve rien ; métiers qui recrutent montrés d'abord ; champs de saisie en mode sombre ; chiffres à côté des réponses dans « Les aides ».
-- [ ] Code inutile : 82 fonctions, 4 fichiers de demandes non chargés, 1 film non lu. Retrait après accord.
+- [x] Demandes sous 18 : **clos le 24/12**. Sept corrigées (accroches, demande libre, détection des pistes, courrier, entretien, Regard extérieur, « Aller plus loin ») ; lettres et CV complet laissés tels quels, sur décision de Denis (consigne 1066).
+- [x] Relecture de lettre : consigne « garde les faits de la lettre actuelle utiles pour ce poste » ajoutée (accord de Denis, 24/12). Trois métiers inventés avec ChatGPT sans compte : vente en boulangerie **18**, préparation de commandes **18**, maison de retraite **17** (lourde : deux redites, et la version courte manquait ; l’application la remplace alors par le début et la fin de la lettre).
+- [x] Améliorations, **faites le 24/12** (consigne 1067) : mot proche proposé dans le Lexique ; métiers qui recrutent devant à pourcentage égal ; champs de saisie en mode sombre (47 champs restaient blancs) ; « 6 aides » écrit à côté des réponses, masqué quand des mots sont tapés dans la recherche.
+- [x] Code inutile : 82 fonctions, 4 fichiers de demandes non chargés, 1 film non lu. Retrait après accord. **Fait le 24/12.**
 - [ ] Texte caché dans le CV : décision à prendre.
 
 ### 3. Pour finir, dans cet ordre
 
-- [ ] Tâches à clore partout.
+- [x] Tâches à clore partout. **Fait le 24/12** : la liste unique de ce qui reste est `docs/RESTE_A_FAIRE_2026-12-24.md`.
 - [ ] Veille : budget et textes du 23/12 et depuis.
 - [ ] Vidéos.

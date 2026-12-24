@@ -240,10 +240,6 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
   return _pdfEnvelopperRubriqueDrag('<div class="rubrique-a5"' + (origineIntitule ? ' data-rub="' + _pdfEscaperHtml(origineIntitule) + '"' : '') + '>' + _pdfTitreH2(icone, titre, iconesActives) + corpsHtml + '</div>', cle);
 }
 
-function _pdfA5ConstruireColonne(cles, compositionA5, iconesActives, styleParties, styleCompetences) {
-  return (cles || []).map(function (cle) { return _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, styleParties, styleCompetences); }).join('');
-}
-
 // ---- Bloc identite : 3 primitives partagees, composees differemment en
 // Portrait (2 zones permutables, SANS objectif dans la zone identite --
 // port de construireZoneIdentiteA5Portrait/construireZoneObjectifA5Portrait,
@@ -684,21 +680,3 @@ function _pdfA5Finaliser(css, pageHtml, orientation, remplirPageA5, nomCompletTi
   return { css: css, pageHtml: pageHtml, nomComplet: nomCompletTitre, largeurPage: largeurPage, hauteurPage: hauteurPage };
 }
 
-// Construit le document HTML COMPLET et autonome (export/impression
-// statique, sans panneau de reglages) -- reutilise _pdfConstruireStyleEtPageA5
-// pour ne jamais dupliquer la logique de rendu, meme convention que
-// construireHtmlPdfA4 (cvPdfTemplateA4.js).
-function construireHtmlPdfA5(objetCV, compositionA5, options) {
-  var resultat = _pdfConstruireStyleEtPageA5(objetCV, compositionA5, options);
-  return '<!DOCTYPE html>' +
-'<html lang="fr"><head><meta charset="UTF-8"><title>' + _pdfEscaperHtml((typeof nomFichierCV === 'function') ? nomFichierCV((typeof dossier !== 'undefined' && dossier) ? dossier : objetCV) : ('CV -- ' + resultat.nomComplet)) + '</title><style>' +
-'  body { margin: 0; background: #e9e9e9; }' +
-'  .barre-outils { padding: 12px 16px; background: #222; color: #fff; display: flex; gap: 12px; align-items: center; font-size: 14px; }' +
-'  .barre-outils button { padding: 8px 14px; border: none; border-radius: 6px; background: #2f6690; color: #fff; cursor: pointer; font-size: 14px; }' +
-resultat.css +
-'  @media print { @page { size: ' + resultat.largeurPage + ' ' + resultat.hauteurPage + '; margin: 0; } body { background: #fff; } .barre-outils { display: none; } }' +
-'</style></head><body>' +
-'<div class="barre-outils"><strong>Aperçu Mini CV A5 (PDF -- nouveau, bêta)</strong><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>' +
-resultat.pageHtml +
-'</body></html>';
-}

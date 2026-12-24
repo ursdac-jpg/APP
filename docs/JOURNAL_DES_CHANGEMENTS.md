@@ -14,6 +14,38 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-24 | Mise en page du CV | quand le CV sur une page ne montre pas toutes les missions, l’écran le dit et propose de les choisir | à condenser
+2026-12-24 | Refaire son CV | les titres « Mes compétences » et « Mon parcours » sont reconnus | à condenser
+2026-12-24 | CV en photo | le métier écrit sur un bandeau de couleur est mieux retrouvé | à condenser
+2026-12-24 | CV en PDF | le texte de l’en-tête n’est écrit qu’une fois dans le fichier | à condenser
+2026-12-24 | Lexique | quand un mot mal écrit ne donne rien, les fiches proches sont proposées | à condenser
+2026-12-24 | Explorer les métiers | à pourcentage égal, les métiers où l’on recrute souvent sont montrés en premier | à condenser
+2026-12-24 | Les aides | à côté de chaque réponse, le nombre est écrit avec le mot « aides » | à condenser
+2026-12-24 | Toute l’application | en mode sombre, les champs de saisie sont sombres eux aussi | à condenser
+2026-12-24 | Mes Repères | le Regard extérieur relève mieux la garde d’enfant ; « Aller plus loin » donne une réponse beaucoup plus courte, en mots de tous les jours | à condenser
+2026-12-24 | Demandes à l’assistant | réponses plus justes pour les accroches, les pistes, la demande libre, le courrier et l’entraînement à l’entretien | à condenser
+2026-12-24 | Relecture de lettre | la lettre relue garde les faits utiles de la première (gestes, matériel, règles suivies) | à condenser
+2026-12-24 | Reprendre mon CV | téléphone écrit avec des points ; les petits carrés d’un fichier Word ne sont plus recopiés dans le texte | à condenser
+2026-12-24 | Fiche d’entretien « En grands caractères » | la date ne part plus seule sur une deuxième feuille | à condenser
+2026-12-24 | Mise en page du CV | un message « Mise en page en cours » s’affiche pendant le calcul ; les messages du bas ne couvrent plus « Retour » ni « Accueil » | à condenser
+2026-12-24 | Un CV, plusieurs métiers | Préparations d’entretien : la personne choisit la présentation (quatre), le papier et la couleur avant d’enregistrer, avec un aperçu | fait le 2026-12-24
+2026-12-24 | Vos documents et parcours du CV | le titre passe en haut, la barre d’étapes en dessous, comme dans les autres modules | à condenser
+2026-12-24 | Lettre de motivation | en mode sombre, les noms des modèles de lettre se lisent de nouveau | à condenser
+2026-12-24 | Cohérence de mon dossier | « Mon entretien avancé » : la personne choisit la présentation (quatre), le papier et la couleur, avec un aperçu, à la place de la fenêtre « Aperçu avant impression » | fait le 2026-12-24
+2026-12-24 | Droits et règles | les cartes qui renvoient vers une fiche montrent aussi leur détail (« Lire plus d’informations ») | à condenser
+2026-12-24 | Explorer les métiers | « Revenir à mes résultats » reste après « Voir les autres métiers du secteur » | à condenser
+2026-12-24 | Un CV, plusieurs métiers | un métier à deux formes s’écrit plus court (« Secrétaire médical / médicale ») | à condenser
+2026-12-24 | Droits et règles | deux cartes sans intérêt pratique pour le public retirées de la page (mariage, information des victimes) | à condenser
+2026-12-24 | Fiche d’entretien | la personne choisit la présentation (quatre nouvelles en PDF, ou la fiche simple), le papier A4 ou A5 et la couleur, avec un aperçu ; le Word reste pour la fiche simple | fait le 2026-12-24
+2026-12-24 | Droits et règles | une nouvelle carte sur les structures d’insertion (ce que l’État regardera à partir de 2027) | à condenser
+2026-12-24 | Tous les modules | « Revoir la présentation » au même endroit partout, titre seul sur sa ligne, boutons en dessous ; « Mes Repères » plus aéré | fait le 2026-12-24
+2026-12-24 | Lettre | trois présentations de plus (Le grand nom, La une, L’objet en titre), en PDF et en Word | à condenser
+2026-12-24 | Analyser ma candidature | le texte du CV à relire ne contient plus que votre parcours ; après « Organiser mon CV », les trois façons de corriger apparaissent toujours | à condenser
+2026-12-24 | Un regard sur mon CV | la consigne de masquage d’une image ne demande plus de la « corriger » | à condenser
+2026-12-24 | Comparer mes pistes | une durée « 1 an » est placée correctement, et deux valeurs égales ne sont plus présentées comme un écart ; le mot « prompt » retiré des écrans | à condenser
+2026-12-24 | Deuxième Regard | l’écran de choix des Repères le nomme bien ainsi | à condenser
+2026-12-24 | Bien utiliser l’IA | un verbe saisi avec une majuscule ne reste plus en majuscule au milieu de la demande | à condenser
+2026-12-24 | Découvrir mes compétences | le document se présente de cinq façons au choix, plus faciles à lire, à l'écran et en PDF | fait le 2026-12-24
 2026-12-24 | Droits et règles | Journal officiel du 24/12 : titres-restaurant publiés, saisie sur salaire 2027, catastrophe naturelle (87 et 24), violences, mariage | interne
 2026-12-24 | Reprendre mon CV | la ville, le courriel d'une photo et les titres d'un CV Word sont mieux lus ; une compétence seule prend toute la largeur | à condenser
 2026-12-24 | CV | l'adresse électronique n'est plus coupée en deux, et un modèle ne garde plus les missions retirées pour le modèle précédent | à condenser
@@ -1005,8 +1037,9 @@
 - 2026-12-23 : CV : cinq autres modèles « PDF seulement » (Magazine, Strates, Cadran, Ticket de caisse, Carte de menu).
 - 2026-12-23 : CV : quatre autres modèles « PDF seulement » (Billet de voyage, Plan technique, Classeur, Planning).
 - 2026-12-23 : CV : cinq modèles illustrés « PDF seulement » (L'arbre, Le sentier, Nuit étoilée, Carnet collé, Années 70).
-- 2026-12-24 : Lettre : trois présentations de plus (Le grand nom, La une, L’objet en titre), en PDF et en Word.
-- 2026-12-24 : Droits et règles : une nouvelle carte sur les structures d’insertion ; deux cartes sans intérêt pratique pour le public retirées.
-- 2026-12-24 : Droits et règles : les cartes qui renvoient vers une fiche montrent aussi leur détail (« Lire plus d’informations »).
+- 2026-12-24 : « Ma synthèse », « Mon plan », « Ce qui compte pour moi » : avant d’imprimer, on choisit la présentation, le papier (A4 ou A5) et la couleur, avec un aperçu dans la page.
 - 2026-12-24 : Droits et règles : la carte sur le projet de loi logement donne la date de son examen au Sénat (13 janvier 2027).
+- 2026-12-24 : « Point sur ma situation » et la fiche d’« Un regard sur mon CV » s’impriment proprement, sans les boutons ni les encadrés de l’écran, avec les adresses des sites écrites en clair.
+- 2026-12-24 : « Analyser ma candidature », « Point sur ma situation » et « Un regard sur mon CV » : avant d’imprimer, on choisit la présentation (dont « L’essentiel d’abord »), le papier et la couleur, avec un aperçu dans la page.
 - 2026-12-24 : « Ma fiche de chiffres » et la « Vue d’ensemble » s’impriment de nouveau avec leur contenu.
+- 2026-12-24 : « Les mots de mon CV », « Ma fiche de chiffres » et la « Vue d’ensemble » des chiffres : présentation, papier et couleur au choix, avec aperçu, avant d’imprimer.

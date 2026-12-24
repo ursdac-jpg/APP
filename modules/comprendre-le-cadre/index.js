@@ -1989,11 +1989,6 @@ function _comprendreLeCadreBrancherCarteDigest() {
 
 // ---- Fonctions pures (testées sous Node : tests/delaisFiches.test.js) ----
 
-function _comprendreLeCadreAujourdhui() {
-  var d = new Date();
-  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-}
-
 // Nombre de mois entiers écoulés entre `dateIso` ('AAAA-MM' ou 'AAAA-MM-JJ') et `aujourdhui` ('AAAA-MM-JJ'), ou null si une date est illisible.
 function _comprendreLeCadreAgeEnMois(dateIso, aujourdhui) {
   var m = String(dateIso || '').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/), a = String(aujourdhui || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);

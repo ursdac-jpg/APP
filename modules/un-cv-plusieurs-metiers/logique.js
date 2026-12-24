@@ -76,6 +76,7 @@ function ucpmEtatInitial() {
     p8Metier: '',        // page 8 : métier de la préparation approfondie
     p8Reglages: null,    // page 8 : réglages de la préparation approfondie (niveau, nombre, sujets, pistes)
     p8Sel: '',           // page 8 : préparation affichée
+    p8MiseEnPage: null,  // page 8 : présentation, papier et couleur choisis pour les préparations (rien n'est choisi d'avance)
     p8Telecharge: false, // page 8 : une préparation a été envoyée à l'impression (le bouton vert de fin apparaît dans la barre du bas)
     p7Telecharge: false, // page 7 : un document a été envoyé à l'impression (la recherche d'offres en direct apparaît alors)
     departementLibre: '' // département ou ville écrits à la main quand « ailleurs » est choisi (recherche d'offres)

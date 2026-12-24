@@ -81,7 +81,7 @@ Le garde-fou initial de `_regardExterieurOuvrirAttente()` vérifiait `document.b
 
 ## Prompts
 
-`prompts/regard-exterieur.md` et `prompts/regard-exterieur-approfondissement.md` — réécrits pour le JSON, mais les règles analytiques (convergence, traçabilité, jamais de recommandation, distinction observation solide/hypothèse/point trop peu étayé...) restent identiques à la version à balises, mot pour mot. `prompts/regard-exterieur-clarification.md` **supprimé** : sa méthode de sélection des questions (le test « la réponse changerait-elle vraiment quelque chose ? », les 4 étapes de tri) a été intégralement reprise dans `regard-exterieur.md`, appliquée séparément à chacune des 4 catégories.
+`prompts/regard-exterieur.md` et `prompts/regard-exterieur-approfondissement.md` — réécrits pour le JSON, mais les règles analytiques (convergence, traçabilité, jamais de recommandation, distinction entre ce qui est sûr, ce qui reste à vérifier et ce qui est trop peu appuyé, dite en mots courants depuis le 24/12/2026...) restent identiques à la version à balises, mot pour mot. `prompts/regard-exterieur-clarification.md` **supprimé** : sa méthode de sélection des questions (le test « la réponse changerait-elle vraiment quelque chose ? », les 4 étapes de tri) a été intégralement reprise dans `regard-exterieur.md`, appliquée séparément à chacune des 4 catégories.
 
 ## Typographie
 

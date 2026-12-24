@@ -96,7 +96,7 @@ if (typeof require !== 'undefined') {
 
 // TACHE (retour au Prompt 1 seul, 2026-08-24 ; ABANDON DEFINITIF de la
 // fusion, 2026-08-30, decision de Denis) : le prompt fusionne
-// (prompts/bilan-v1-extraction-prototype.md) a montre en usage reel qu'il
+// (retire du depot le 24/12/2026) a montre en usage reel qu'il
 // ne produit pas toujours le bloc d'extraction malgre la consigne de
 // format (cas reel : reponse valide mais reduite au seul BLOC_DIAGNOSTIC,
 // aucune trace de BLOC_EXTRACTION_CV) -- risque identifie des la

@@ -1162,20 +1162,7 @@
 .comprendre-les-chiffres-fiche-src { display: block; font-size: .78rem; color: var(--text-muted); }
 .comprendre-les-chiffres-fiche-retirer { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; min-height: 1.9rem; border: 1px solid var(--border-strong); border-radius: var(--radius, .5rem); background: transparent; color: var(--text-muted); font-size: .8rem; cursor: pointer; }
 .comprendre-les-chiffres-fiche-retirer:hover, .comprendre-les-chiffres-fiche-retirer:focus-visible { color: var(--accent); border-color: var(--accent); }
-#impression-fiche-chiffres { display: none; }
 .comprendre-les-chiffres-fiche-acces { display: flex; justify-content: center; margin: 0 0 .6rem; }
-@media print {
-  body.imprimer-fiche-chiffres > *:not(#impression-fiche-chiffres) { display: none !important; }
-  body.imprimer-fiche-chiffres { background: #fff !important; color: #000 !important; }
-  body.imprimer-fiche-chiffres #impression-fiche-chiffres { display: block; color: #000; background: #fff; font: 12pt/1.45 Arial, Helvetica, sans-serif; padding: 0; }
-  #impression-fiche-chiffres h1 { font-size: 20pt; margin: 0 0 .2em; }
-  #impression-fiche-chiffres .imp-date { margin: 0 0 .6em; font-size: 11pt; }
-  #impression-fiche-chiffres .imp-intro { margin: 0 0 1em; font-style: italic; }
-  #impression-fiche-chiffres ol { padding-left: 1.4em; margin: 0; }
-  #impression-fiche-chiffres li { margin: 0 0 .8em; break-inside: avoid; }
-  #impression-fiche-chiffres .imp-src { display: block; font-size: 10pt; color: #333; }
-}
-
 /* ---- Espaces libres réduits (consigne 128, 2026-11-06) ---- */
 .comprendre-les-chiffres-indic { padding: .8rem 1rem; margin: 1.2rem 0; }
 .comprendre-les-chiffres-bascule-lecture { margin: .2rem 0 .4rem; }

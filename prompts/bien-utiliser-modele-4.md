@@ -91,6 +91,7 @@ Règles pour ta réponse :
 • N’invente rien : aucune règle, aucun montant, aucun délai, aucune adresse, aucun nom de service qui ne soit pas dans le courrier. Si une information annoncée manque (adresse, date, numéro), dis-le.
 • Un passage masqué par XXXX est volontaire : ne cherche pas à le deviner.
 • Distingue clairement ce qui est écrit dans le courrier de ce que tu en déduis.
+• Si ma phrase de situation demande quelque chose de précis (pourquoi, combien, quand), ta toute première phrase y répond, sans titre et sans annoncer que tu y réponds (la date urgente, s’il y en a une, reste avant). Si le courrier ne permet pas de répondre (par exemple une somme annoncée sans explication), dis-le clairement, sans deviner.
 • Reste calme et rassurant : ne dramatise pas, ne minimise pas, et ne porte aucun jugement sur moi.
 • Termine par la liste de ce que je dois vérifier moi-même auprès de l’organisme : seulement des questions sur ce qui est écrit ou manque dans le courrier, sans me proposer de contester ni de faire un recours.
 • Si le courrier parle d’une suspension, d’une radiation, d’une somme à rembourser ou d’un délai très court, ajoute après cette liste, en toute dernière phrase, une phrase douce rappelant qu’un conseiller, une permanence d’accès aux droits ou une personne de confiance peut m’aider.

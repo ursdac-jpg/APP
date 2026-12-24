@@ -156,3 +156,22 @@ test('second niveau : texte précis tant que le suivi a moins de 6 mois, phrase 
   assert.ok(/Une durée qui change\./.test(message) && !/15 mois/.test(message) && /data-lexique-suivi="message"/.test(message) && /href="https:\/\/www.service-public.gouv.fr\/x"/.test(message));
   assert.equal(_lexiqueRenduCorpsSecondNiveau({ id: 'sans', corps: 'Texte <b>brut</b>.' }, '2027-06-01'), '<p class="mb-0">Texte &lt;b&gt;brut&lt;/b&gt;.</p>');
 });
+
+// Mot proche proposé quand la recherche ne trouve rien (24/12/2026).
+test('mot proche : une faute de frappe retrouve la fiche, un mot sans voisin ne propose rien', () => {
+  // Fichier sans export : lu comme le navigateur le lit.
+  const code = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'data', 'toleranceOrthographiqueERIP.js'), 'utf8');
+  const tol = new Function(code + '; return { motsProchesERIP: motsProchesERIP, distanceLevenshteinERIP: distanceLevenshteinERIP };')();
+  const avant = { m: global.motsProchesERIP, d: global.distanceLevenshteinERIP };
+  global.motsProchesERIP = tol.motsProchesERIP;
+  global.distanceLevenshteinERIP = tol.distanceLevenshteinERIP;
+  const { _lexiqueFichesProches } = require('../modules/lexique/index.js');
+  const titre = global.LEXIQUE_FICHES[0].titre;
+  const mot = titre.split(' ').sort((a, b) => b.length - a.length)[0];
+  const faute = mot.slice(0, -1) + 'z';
+  assert.ok(_lexiqueFichesProches(faute, 3).some(f => f.titre === titre), 'fiche non proposée pour ' + faute);
+  assert.deepEqual(_lexiqueFichesProches('zzzzzzzz', 3), []);
+  assert.ok(_lexiqueFichesProches(faute, 1).length <= 1);
+  global.motsProchesERIP = avant.m;
+  global.distanceLevenshteinERIP = avant.d;
+});

@@ -28,12 +28,6 @@ function _ucpmP5Assurer(etat) {
   });
 }
 
-function _ucpmP5Numero(etat, id) {
-  var liste = ucpmEntreesCochees(etat);
-  for (var i = 0; i < liste.length; i++) { if (liste[i].id === id) { return i + 1; } }
-  return 0;
-}
-
 // Les CV qui n'ont pas encore leur phrase d'accroche (la référence a déjà la sienne).
 function ucpmCvSansAccroche(etat) {
   var ref = ucpmRefCourante(etat);

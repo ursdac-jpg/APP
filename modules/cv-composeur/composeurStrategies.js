@@ -115,16 +115,6 @@ var COMPOSEUR_REGLE_R005 = {
   }
 };
 
-// TACHE (cohabitation explicite, comme convenu) : R005 n'est PAS ajoutée
-// à COMPOSEUR_REGLES (composeurRegles.js) à ce stade -- composeurAppliquerRegles()
-// continue de fonctionner à l'identique, sans jamais appeler R005. Elle
-// reste appelable isolément (testable, comme R004 l'a été) en attendant
-// que composeurComposition.js (étape 2, suite) soit prêt à la consommer
-// réellement pour construire ordreRubriques/variantesParRubrique du CV.
-function composeurTesterR005(profil) {
-  return COMPOSEUR_REGLE_R005.appliquer(profil);
-}
-
 // TACHE (étape 4, consigne explicite : "une sélection éditoriale, pas une
 // liste des premières compétences disponibles") : R006, signature
 // différente de R004/R005 -- a besoin des compétences BRUTES et du

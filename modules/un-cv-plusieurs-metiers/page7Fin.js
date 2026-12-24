@@ -215,7 +215,7 @@ function _ucpmP7HtmlPreparations(etat) {
     '<p class="mb-2">Une feuille par métier : les questions probables, ce que le recruteur cherche, des pistes pour répondre et des conseils. À garder pour vous.</p>' +
     '<div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" id="btnUcpmP7Entretiens">' + (avec.length ? 'Voir mes préparations' : 'Préparer mes entretiens') + ' &#8594;</button>' +
     boutonsPdf + '</div>' +
-    (avec.length ? '<p class="small mt-2 mb-0" style="color:var(--text-muted);">' + avec.length + ' préparation' + (avec.length > 1 ? 's' : '') + ' : une feuille A4 par métier (deux pour une préparation approfondie qui ne tient pas sur une page).</p>' + _ucpmP8HtmlContenuPdf(etat) : '') + '</div>';
+    (avec.length ? '<p class="small mt-2 mb-0" style="color:var(--text-muted);">' + avec.length + ' préparation' + (avec.length > 1 ? 's' : '') + ' : avant d’enregistrer, vous choisissez la présentation et le papier.</p>' + _ucpmP8HtmlContenuPdf(etat) : '') + '</div>';
 }
 
 // Règle de Retour : une lettre dont ce qui avait été envoyé a changé est signalée avant le téléchargement (rien n'est modifié ici).

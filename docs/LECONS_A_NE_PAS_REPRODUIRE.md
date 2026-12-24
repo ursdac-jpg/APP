@@ -2400,3 +2400,28 @@ Règle : pour une carte qui annonce la fin d’un droit, rechercher à chaque ve
 - Symptôme : sur « Le grand nom », le prénom et le nom se superposaient.
 - Cause : le PDF de la lettre est le Word affiché par docx-preview, qui ne calcule pas un interligne inférieur à 1 comme Word.
 - Règle : pour le grand texte d’une lettre, garder l’interligne normal et regarder la page produite. Ouvrir Word automatiquement sur ce poste reste bloqué sans fin : faire ouvrir le fichier par Denis.
+
+## 9.324 Une carte avec « Fiche liée » n’affiche pas ses lignes « Détail » (24/12/2026)
+- Symptôme : le détail écrit dans une carte « Ce qui a changé » (question à poser, chiffres) restait invisible ; « Lire la fiche en entier » ouvrait la fiche, qui ne parlait pas du changement.
+- Cause : avec une « Fiche liée », seule la fiche s’ouvre (le détail ne reste visible que pour une mesure en discussion ou abandonnée).
+- Règle : le détail et la fiche liée se montrent désormais tous les deux (consigne 1060). Ouvrir toujours la carte à l’écran jusqu’au bout : un détail jamais affiché n’a jamais été relu.
+
+## 9.325 Publier au Journal officiel ne suffit pas pour faire une carte (24/12/2026)
+- Symptôme : deux lois sans effet pratique pour le public mises en carte (devoir conjugal, rangé sous « Garde d’enfant » ; information des victimes) ; Denis les fait retirer.
+- Cause : tout ce qui paraissait au Journal officiel a été retenu puis posé dans la rubrique la plus proche, sans lire les « Écartées » avant d’écrire la carte.
+- Règle : une carte doit changer quelque chose dans la démarche, l’argent, le travail ou les droits pratiques du public. Avant d’écrire une carte, même directement, lire `outils/sas/ecartes.sas.txt`. Une carte retirée ne s’efface pas : elle va dans les « Écartées » avec sa raison.
+
+## 9.326 Contrôler « tous les écrans » sur une liste choisie à la main en oublie (24/12/2026)
+- Symptôme : en-tête commun annoncé posé partout, alors que « Vos documents » et les écrans du parcours CV gardaient la barre d’étapes au-dessus du titre.
+- Cause : la liste des écrans contrôlés était écrite de tête ; ces écrans demandent un dossier rempli et posent leur barre avant la page.
+- Règle : un contrôle « partout » part de la table des écrans (`var routes`), avec un dossier rempli.
+
+## 9.327 « Mes feuilles sur moi » : un nom trop intrusif (24/12/2026)
+- Symptôme : titre d’une maquette jugé intrusif par Denis, « personne ne voudra l’utiliser ».
+- Cause : mon surnom de travail pour ces documents (« feuilles sur soi ») est passé tel quel à l’écran.
+- Règle : un titre visible dit ce que la personne obtient (« Mes résultats »), jamais qu’on écrit sur elle ; un surnom interne ne s’affiche pas.
+
+## 9.328 L’habillage du site de l’assistant pris pour un défaut de la réponse (24/12/2026)
+
+- Symptôme : « titre parasite Écriture » compté contre une demande (15/20). Cause : ce mot est l’en-tête du cadre que ChatGPT dessine autour d’un texte rédigé ; il n’est pas dans la réponse.
+- Règle : avant de noter un défaut de forme, regarder la capture d’écran ou copier la réponse seule, jamais le texte de la page entière.

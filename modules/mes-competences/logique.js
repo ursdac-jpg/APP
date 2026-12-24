@@ -122,7 +122,7 @@ function mesCompEtatInitial() {
   return {
     version: 1, ecran: 'documents', documents: [], niveau: 'auto', lignes: [], envies: [],
     niveauPropose: null, niveauIndices: '', nbEcartees: 0, reponses: {}, prochainId: 1,
-    options: { preuves: true, oral: true, nom: false, nomTexte: '' }, passages: {}, termine: false,
+    options: { preuves: true, oral: true, nom: false, nomTexte: '', presentation: 'essentiel' }, passages: {}, termine: false,
     empreinte: '', empreinteEnvoi: ''
   };
 }
@@ -146,7 +146,8 @@ function mesCompNormaliserEtat(brut) {
   if (brut.reponses && typeof brut.reponses === 'object') { Object.keys(brut.reponses).forEach(function (k) { e.reponses[k] = _mesCompTexte(brut.reponses[k]); }); }
   e.prochainId = typeof brut.prochainId === 'number' && brut.prochainId > 0 ? brut.prochainId : e.lignes.length + 1;
   if (brut.options && typeof brut.options === 'object') {
-    e.options = { preuves: brut.options.preuves !== false, oral: brut.options.oral !== false, nom: !!brut.options.nom, nomTexte: _mesCompTexte(brut.options.nomTexte) };
+    e.options = { preuves: brut.options.preuves !== false, oral: brut.options.oral !== false, nom: !!brut.options.nom, nomTexte: _mesCompTexte(brut.options.nomTexte),
+      presentation: ['essentiel', 'cartes', 'tableau', 'decouper', 'branches'].indexOf(brut.options.presentation) >= 0 ? brut.options.presentation : 'essentiel' };
   }
   e.passages = (brut.passages && typeof brut.passages === 'object') ? JSON.parse(JSON.stringify(brut.passages)) : {};
   e.termine = !!brut.termine;
@@ -358,7 +359,7 @@ function mesCompDocumentFinal(etat, options) {
   });
   return {
     titre: 'Mes compétences', nom: (opt.nom && _mesCompTexte(opt.nomTexte).trim()) ? _mesCompTexte(opt.nomTexte).trim() : '',
-    sections: sections, envies: envies, vide: !sections.length && !envies.length, preuves: !!opt.preuves, oral: !!opt.oral
+    sections: sections, envies: envies, vide: !sections.length && !envies.length, preuves: !!opt.preuves, oral: !!opt.oral, presentation: opt.presentation || 'essentiel'
   };
 }
 // Le même document en texte simple (bouton « Copier le texte »).
@@ -414,14 +415,14 @@ function mesCompBlocsDocument(doc, dateTexte) {
   if (doc.nom) { blocs.push({ t: 'meta', texte: doc.nom }); }
   blocs.push({ t: 'meta', texte: 'Relevées dans mes documents, relues et gardées par moi.' });
   doc.sections.forEach(function (s) {
-    blocs.push({ t: 'section', texte: s.titre });
+    blocs.push({ t: 'section', famille: s.id, texte: s.titre });
     s.lignes.forEach(function (l) {
-      blocs.push({ t: 'ligne', libelle: l.libelle, notes: mesCompNotesLigne(l), pourLeCV: mesCompPourLeCVUtile(l) ? _mesCompTexte(l.pourLeCV).trim() : '',
+      blocs.push({ t: 'ligne', libelle: l.libelle, confirme: l.confirmation === 'confirmee', notes: mesCompNotesLigne(l), pourLeCV: mesCompPourLeCVUtile(l) ? _mesCompTexte(l.pourLeCV).trim() : '',
         preuves: mesCompPreuvesEnPhrase(l.preuves), oral: _mesCompTexte(l.pourLOral).trim() });
     });
   });
   if (doc.envies.length) {
-    blocs.push({ t: 'section', texte: MESCOMP_TITRE_ENVIES });
+    blocs.push({ t: 'section', famille: 'envies', texte: MESCOMP_TITRE_ENVIES });
     doc.envies.forEach(function (x) { blocs.push({ t: 'envie', libelle: x.libelle, preuves: x.preuve && x.preuve.extrait ? mesCompPreuvesEnPhrase([x.preuve]) : '' }); });
   }
   blocs.push({ t: 'pied', texte: 'Document établi le ' + (dateTexte || mesCompDateFr()) + ' à partir de mes documents.' });

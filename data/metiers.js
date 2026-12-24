@@ -4,7 +4,6 @@
    Fichier autonome contenant :
    1. La base des fiches métiers (baseMetiers)
    2. Le moteur de score (rechercherMetiers)
-   3. Le générateur d'affichage Bootstrap (genererHTMLMetiers)
 
    Le vocabulaire (activites, actions, environnement,
    savoirFaire, savoirEtre) est aligné sur les identifiants et
@@ -2410,81 +2409,8 @@ function rechercherMetiers(profil, nombreMax) {
 }
 
 /* ------------------------------------------------------------
-   AFFICHAGE (Bootstrap 5)
-   conteneur.innerHTML = genererHTMLMetiers(metiers);
+   FICHE D'UN MÉTIER (lien, recherche par nom)
    ------------------------------------------------------------ */
-
-function couleurBarre(score) {
-  if (score >= 70) return "bg-success";
-  if (score >= 45) return "bg-info";
-  if (score >= 25) return "bg-warning";
-  return "bg-secondary";
-}
-
-function genererHTMLMetiers(metiers) {
-  if (!metiers || metiers.length === 0) {
-    return '<div class="alert alert-light border">' +
-      "Aucun métier ne ressort pour le moment. " +
-      "Complétez davantage de choix pour affiner les résultats." +
-      "</div>";
-  }
-
-  // TACHE (retour utilisateur 2026-09-13) : "je veux avoir toutes les
-  // recommandations sur deux colonnes, pour optimiser l'espace" -- les
-  // cartes etaient empilees en pleine largeur les unes sous les autres
-  // (grille .pourquoi-metiers-grille, css/style.css, repli 1 colonne sous
-  // 700px).
-  var html = "";
-  metiers.forEach(function (metier) {
-    var raisonsHTML = metier.raisons
-      .slice(0, 4)
-      .map(function (r) { return '<li class="small text-muted">&#10004; ' + r + "</li>"; })
-      .join("");
-
-    html +=
-      '<div class="card mb-3 shadow-sm">' +
-        '<div class="card-body">' +
-          '<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">' +
-            '<h5 class="card-title mb-0">' + metier.nom + "</h5>" +
-            '<a href="' + lienFicheROME(metier) + '" target="_blank" rel="noopener" ' +
-  'class="badge bg-light text-dark border text-decoration-none" ' +
-  'title="Voir la fiche métier sur France Travail">' +
-  metier.secteur + " &middot; ROME " + metier.rome + " &#x1F517;" +
-"</a>" +
-          "</div>" +
-          (metier.sansScore
-            ? '<p class="small text-success mb-2">&#10004; Métier ouvert aux débutants, sans expérience exigée.</p>'
-            : '<div class="progress mb-2" style="height:18px;" role="progressbar" ' +
-              'aria-valuenow="' + metier.score + '" aria-valuemin="0" aria-valuemax="100">' +
-              '<div class="progress-bar ' + couleurBarre(metier.score) + '" ' +
-                'style="width:' + metier.score + '%;">' +
-                metier.score + " % de cohérence" +
-              "</div></div>") +
-          (raisonsHTML
-            ? '<p class="mb-1 fw-semibold small">Pourquoi ce métier ?</p>' +
-              '<ul class="list-unstyled mb-0">' + raisonsHTML + "</ul>"
-            : "") +
-          // TACHE (Contrat d'ancrage ERIP v1, chantier 2 -- docs/CHANTIER_JOURNAL_DE_PARCOURS.md) :
-          // meme mecanisme que sur le Bilan CV. Seul appelant reel de
-          // genererHTMLMetiers() (voir contenuPourquoiMetiers(), js/app.js) --
-          // le point d'insertion reste donc precis, jamais partage avec les
-          // chips compactes (carteMetierResumeHTML()), trop denses pour
-          // porter ce bouton.
-          (typeof reperesBoutonAncre === "function"
-            ? '<div class="mt-2">' + reperesBoutonAncre({ libelle: "Métier suggéré : " + metier.nom }) + "</div>"
-            : "") +
-          // TACHE (retour Denis 2026-09-20) : ce bloc affiche les MEMES
-          // metiers concrets que carteMetierResumeHTML() (deja cablee),
-          // juste dans un rendu plus detaille -- oublie lors du cablage
-          // initial du bouton "Comparer cette piste", pas un doublon voulu.
-          (typeof comparerBoutonPanier === "function"
-            ? '<div class="mt-2">' + comparerBoutonPanier(metier.nom) + "</div>"
-            : "") +
-        "</div>" +
-      "</div>";
-  });
-  return '<div class="pourquoi-metiers-grille">' + html + '</div>';
-}
 
 // Lien direct vers la fiche métier MétierScope (France Travail).
 // Le code ROME suffit, France Travail complète l'adresse tout seul.
@@ -2663,12 +2589,6 @@ function rienEteChoisi() {
     (dossier.loisirs || []).length + (dossier.engagements || []).length +
     (dossier.experiencesPerso || []).length;
   return total === 0 && !dossier.cvAnalyse;
-}
-
-function metiersPourAffichage() {
-  if (rienEteChoisi()) { return rechercherMetiersDebutants(); }
-  var resultats = rechercherMetiers(construireProfil());
-  return resultats.length > 0 ? resultats : rechercherMetiersDebutants();
 }
 
 function chargerScript(url) {
@@ -2857,12 +2777,9 @@ function texteDepuisHtmlWord(html) {
     .replace(/(<li>(?:(?!<\/li>|<[uo]l>)[\s\S])*)<[uo]l>/g, '$1\n\n')   // une liste dans une liste commence à la ligne
     .replace(/<\/(?:p|h[1-6]|li|pre)>/g, '\n\n')
     .replace(/<[^>]+>/g, '')
-    .replace(/&(?:lt|gt|quot|#39|amp);/g, function (e) { return entites[e]; });
-}
-
-function fermerFenetreCV() {
-  var f = document.getElementById('fenetreCV');
-  if (f) { f.remove(); }
+    .replace(/&(?:lt|gt|quot|#39|amp);/g, function (e) { return entites[e]; })
+    // Les carrés de décoration (devant les coordonnées, ou seuls sur leur ligne) ne sont pas du texte : un carré suivi d'un espace reste une puce.
+    .replace(/^[\t ]*[\u25a0\u25aa](?:[\t ]*$|(?=\S))/gm, '');
 }
 
 // Complement tache 8 : le parametre "options" permet de reutiliser exactement cette
@@ -3205,7 +3122,6 @@ function memoriserIdentiteCaptee(texte) {
   if (r) { _identiteCaptee = r; }
   return r;
 }
-function effacerIdentiteCaptee() { _identiteCaptee = null; }
 
 // TACHE (retour Denis 2026-09-26, point 6) : une croix sur chaque pilule
 // detectee, pour l'effacer directement du texte en un clic -- jusqu'ici, la
@@ -3496,9 +3412,9 @@ function htmlVerificationDocument(cfg) {
     '<h3 class="verif-doc-titre">' + echapperAttribut(titrePrincipal) + '</h3>';
 
   var iconePersonne = cfg.mode === 'image' ? ', photo' : '';
-  var roleHTML = '<p class="verif-doc-role"><span class="verif-doc-role-icone">&#128274;</span> Relisez ' +
-    (cfg.titreDocument ? 'ce document (' + echapperAttribut(cfg.titreDocument) + ')' : 'ce document') +
-    ', corrigez-le si besoin, puis masquez ce que vous ne voulez pas envoyer à l’assistant : nom, ' +
+  var roleHTML = '<p class="verif-doc-role"><span class="verif-doc-role-icone">&#128274;</span> ' +
+    (cfg.mode === 'image' ? 'Regardez bien votre image, puis masquez' : 'Relisez ' + (cfg.titreDocument ? 'ce document (' + echapperAttribut(cfg.titreDocument) + ')' : 'ce document') + ', corrigez-le si besoin, puis masquez') +
+    ' ce que vous ne voulez pas envoyer à l’assistant : nom, ' +
     'coordonnées' + iconePersonne + '.' +
     (cfg.mode === 'texte'
       ? ' <strong>L’application ne repère pas tout</strong> (une adresse avec le nom de la rue, un employeur, un proche…) : effacez vous-même, directement dans le texte, ce qui reste de sensible avant d’enregistrer.'
@@ -3563,7 +3479,7 @@ function htmlVerificationDocument(cfg) {
       ? '<div id="verifDocNextPanel" class="verif-doc-next-panel" style="display:none;">' +
         '<p class="fw-bold mb-2">&#128203; Une fois l’assistant ouvert</p>' +
         '<ol class="small ps-3 mb-2">' +
-        '<li>Collez le prompt : appuyez sur <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sur <strong>Entrée</strong>.</li>' +
+        '<li>Collez le texte préparé : appuyez sur <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sur <strong>Entrée</strong>.</li>' +
         '<li>Glissez ce document (téléchargé juste au-dessus) dans la conversation.</li>' +
         '</ol>' +
         '<p class="small mb-2">L’assistant ne peut pas lire votre document sans cette pièce jointe.</p>' +
@@ -3846,7 +3762,7 @@ function _depotPageAbandonner(s) {
 }
 function _depotPageTelAffiche(d) {
   var c = String(d || '').replace(/[^0-9]/g, '');
-  return c.length === 10 ? c.replace(/(\d{2})(?=\d)/g, '$1 ') : String(d || '');
+  return c.length === 10 ? c.replace(/(\d{2})(?=\d)/g, '$1.') : String(d || '');   // un point tous les deux chiffres, comme partout
 }
 var _DEPOT_CHAMPS = [['prenom', 'Prénom'], ['nom', 'Nom'], ['telephone', 'Téléphone'], ['email', 'Courriel'], ['codePostal', 'Code postal'], ['ville', 'Ville']];
 function _depotPageIdentiteVide() { return { civilite: null, nom: '', prenom: '', adresse: '', codePostal: '', telephone: '', email: '', ville: '' }; }
@@ -4301,14 +4217,22 @@ function extraireTexteParOCR(img, onProgression) {
     ? Promise.resolve()
     : chargerScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js');
   // Une lecture d'une image donnee ; debut/fin = tranche de 0 a 100 % de l'avancement.
-  function lire(image, debut, fin) {
-    return window.Tesseract.recognize(image, 'fra', {
+  function lire(image, debut, fin, enColonne) {
+    var options = {
       logger: function (m) {
         if (typeof onProgression === 'function' && m.status === 'recognizing text') {
           onProgression(Math.round(debut + (fin - debut) * (m.progress || 0)));
         }
       }
-    }).then(function (resultat) {
+    };
+    // Lecture de contrôle en « une seule colonne » : elle retrouve un titre posé à côté des coordonnées, sur un bandeau de couleur (24/12/2026).
+    var lecture = !enColonne ? window.Tesseract.recognize(image, 'fra', options)
+      : window.Tesseract.createWorker('fra', 1, options).then(function (lecteur) {
+        return lecteur.setParameters({ tessedit_pageseg_mode: '4' })
+          .then(function () { return lecteur.recognize(image); })
+          .then(function (r) { lecteur.terminate(); return r; }, function (e) { lecteur.terminate(); throw e; });
+      });
+    return lecture.then(function (resultat) {
       return recollerCourriels((resultat && resultat.data && resultat.data.text) || '');
     });
   }
@@ -4322,7 +4246,7 @@ function extraireTexteParOCR(img, onProgression) {
       var noirEtBlanc = null;
       try { noirEtBlanc = imageEnNoirEtBlanc(img); } catch (e) { noirEtBlanc = null; }
       if (!noirEtBlanc) { return texteStandard; }
-      return lire(noirEtBlanc, 50, 100).then(function (texteSeuil) {
+      return lire(noirEtBlanc, 50, 100, true).then(function (texteSeuil) {
         return fusionnerLecturesOCR(texteStandard, texteSeuil).texte;
       }).catch(function () { return texteStandard; });
     });
@@ -4354,8 +4278,45 @@ function imageEnNoirEtBlanc(img, seuil) {
     var v = (a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11) > limite ? 255 : 0;
     a[i] = a[i + 1] = a[i + 2] = v;
   }
+  inverserZonesFoncees(a, largeur, hauteur);
   g.putImageData(donnees, 0, 0);
   return canvas;
+}
+
+// Texte blanc sur un bandeau ou une colonne de couleur : après le seuil, il est blanc sur noir, que la lecture reconnaît mal. Les zones à fond foncé sont
+// inversées (noir sur blanc). Fonction PURE sur les pixels déjà en noir ou blanc (testée en Node). Par petits carrés, en regardant aussi les carrés voisins.
+function inverserZonesFoncees(a, largeur, hauteur) {
+  var cote = Math.max(8, Math.round(largeur / 60)), nx = Math.ceil(largeur / cote), ny = Math.ceil(hauteur / cote);
+  var noirs = new Array(nx * ny), total = new Array(nx * ny), x, y, i, j;
+  for (i = 0; i < nx * ny; i++) { noirs[i] = 0; total[i] = 0; }
+  for (y = 0; y < hauteur; y++) {
+    for (x = 0; x < largeur; x++) {
+      i = Math.floor(y / cote) * nx + Math.floor(x / cote);
+      total[i]++;
+      if (a[(y * largeur + x) * 4] === 0) { noirs[i]++; }
+    }
+  }
+  var fonce = new Array(nx * ny);
+  for (j = 0; j < ny; j++) {
+    for (i = 0; i < nx; i++) {
+      var n = 0, s = 0;
+      for (var dj = -1; dj <= 1; dj++) {
+        for (var di = -1; di <= 1; di++) {
+          if (i + di < 0 || i + di >= nx || j + dj < 0 || j + dj >= ny) { continue; }
+          n += noirs[(j + dj) * nx + i + di]; s += total[(j + dj) * nx + i + di];
+        }
+      }
+      fonce[j * nx + i] = n > s / 2;
+    }
+  }
+  for (y = 0; y < hauteur; y++) {
+    for (x = 0; x < largeur; x++) {
+      if (!fonce[Math.floor(y / cote) * nx + Math.floor(x / cote)]) { continue; }
+      var k = (y * largeur + x) * 4;
+      a[k] = a[k + 1] = a[k + 2] = 255 - a[k];
+    }
+  }
+  return a;
 }
 
 // Fusion de deux lectures OCR du meme document : garde TOUT le texte de la
@@ -4518,26 +4479,6 @@ function initialiserCanvasEditeur(canvas, img, etatPartage, largeurMax, onRectan
 
   redessiner();
   return redessiner;
-}
-
-// TACHE (retour utilisateur : bulles d'aide) : composant generique reutilise
-// pour les 3 textes d'aide de l'etape 2 -- meme principe de fermeture que
-// la fenetre wizard elle-meme (clic sur le fond OU sur la croix).
-// TACHE (migration Design System - Phase 2, chantier "metiers.js", 1ere
-// migration) : devient une recette qui appelle la primitive
-// ouvrirFenetreERIP() (definie dans app.js, chargee et executee bien avant
-// tout clic utilisateur qui pourrait invoquer cette fonction -- aucun
-// probleme d'ordre de chargement entre les deux fichiers). Ne construit
-// plus son propre overlay, sa propre croix, ni sa propre logique de clic
-// exterieur. Contrat public STRICTEMENT inchange : meme signature
-// (titre, texteHTML), aucune valeur de retour avant comme apres.
-// Le titre optionnel (peut etre null) est normalise en chaine vide avant
-// d'etre transmis a la primitive, pour ne jamais afficher le mot "null".
-function ouvrirBulleAide(titre, texteHTML) {
-  ouvrirFenetreERIP({
-    titre: titre || '',
-    contenuHTML: '<p class="mb-0" style="font-size:1.1rem;line-height:1.5;">' + texteHTML + '</p>'
-  });
 }
 
 // Après le retrait d'une information sensible : une ligne qui n'a plus que des séparateurs (« - », « : », « | »...) ne laisse pas de trou dans le texte.
@@ -9115,7 +9056,7 @@ function _prepLEDepotCfg() {
   if (_prepLEEtatDepotVu !== etat) { _prepLEEtatDepotVu = etat; if (typeof reinitialiserDepotCVEnPage === 'function') { reinitialiserDepotCVEnPage('prepLE'); } }
   var texteApp = '';
   if (!(etat.cvTexte) && typeof cvDisponible === 'function' && cvDisponible()) {
-    texteApp = (dossier.experiences && dossier.experiences.length && typeof texteProfilEffectif === 'function') ? texteProfilEffectif('cv') : (dossier.cvTexte || '');
+    texteApp = (dossier.experiences && dossier.experiences.length && typeof texteCvDuDossier === 'function') ? texteCvDuDossier() : (dossier.cvTexte || '');
     texteApp = String(texteApp || '').trim();
   }
   return {
@@ -9878,16 +9819,6 @@ function _decisionsAccepterTout(resultatComparaison, specification) {
   return decisions;
 }
 
-// TACHE (migration Design System - Phase 2, chantier "metiers.js", 2e
-// migration) : devient une recette qui appelle la primitive
-// ouvrirFenetreERIP(). Le selecteur des tuiles, auparavant scope par l'id
-// de la fenetre elle-meme (#choixPreparationAccueil, qui disparait avec la
-// migration), est desormais scope a l'element racine retourne par la
-// primitive -- meme principe que toutes les recettes deja migrees.
-function fermerChoixPreparationAccueil() {
-  fermerFenetreERIP();
-}
-
 // TACHE (retour Denis, 2026-08-31 ; chantier "Reorganisation de la page
 // d'accueil", Bloc 2 -- docs/CHANTIER_ACCUEIL_DECISIONS_2026-08-31.md) :
 // "Retour" depuis la page de presentation d'un module ne mene PAS a
@@ -9904,10 +9835,6 @@ function retourVersCarteAccueil(id) {
   var cartes = ['mesdocuments', 'preparer', 'boiteaoutils', 'analyse', 'informe', 'orientation'];
   if (cartes.indexOf(id) !== -1) { ouvrirCarteAccueil(id); }
 }
-// Compat : anciens appels (modules de la carte "Boite a outils" : Reperes,
-// Carnet, Lexique, Decouverte). Coherence et Bilan ont ete bascules sur
-// retourVersCarteAccueil('analyse') directement.
-function retourVersBoiteAOutils() { retourVersCarteAccueil('boiteaoutils'); }
 
 // Ouvre le panneau d'une carte de l'accueil (fenetre ERIP + sous-cartes).
 // Les 6 cartes ont le MEME panneau, meme "Se tenir informe" et "Vous hesitez
@@ -11203,15 +11130,6 @@ function _coLettreRendreReponse() {
       _coLettreGarderReponse(arrivee);
     }
   });
-}
-
-// TACHE (migration Design System - Phase 2, chantier "metiers.js", 3e
-// migration) : devient une recette qui appelle la primitive
-// ouvrirFenetreERIP(). Contrat public strictement inchange -- appelee
-// depuis demarrerEnvoiIAEntretien() apres une operation asynchrone
-// (copie presse-papiers), sans aucune incidence sur la primitive.
-function fermerRecuperationEntretien() {
-  fermerFenetreERIP();
 }
 
 // TACHE (Preparer un entretien, Etape 5) : fenetre "en attente de votre
@@ -12804,6 +12722,7 @@ if (typeof module !== "undefined" && module.exports) {
     communeDepuisDetection: communeDepuisDetection,
     texteDepuisHtmlWord: texteDepuisHtmlWord,
     recollerCourriels: recollerCourriels,
+    inverserZonesFoncees: inverserZonesFoncees,
     baseMetiers: baseMetiers,
     facteurInformation: facteurInformation,
     competencesProches: competencesProches,

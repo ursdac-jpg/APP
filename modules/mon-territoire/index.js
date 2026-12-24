@@ -107,8 +107,11 @@ function _mtHorsZone() {
 // Chargement des données (une seule fois, aucun appel en ligne : fichiers du site)
 // ------------------------------------------------------------
 
+// Ceux qui attendent la fin du chargement : la page ouverte pendant le préchargement de l'accueil restait sinon sur « Chargement... » (24/12/2026).
+var _mtAttentes = [];
 function _mtCharger(onOk, onErreur) {
   if (_mtDonnees) { onOk(); return; }
+  _mtAttentes.push({ ok: onOk, erreur: onErreur });
   if (_mtChargement === 'en-cours') { return; }
   _mtChargement = 'en-cours';
   var communes = mtDepartementsOuverts().map(function (d) { return fetch(MT_BASE + d.communes).then(function (r) { if (!r.ok) { throw new Error('communes'); } return r.text(); }); });
@@ -133,8 +136,8 @@ function _mtCharger(onOk, onErreur) {
     mtFusionnerMagasins(fiches, mtParserMagasinsGeneres(t[5]));
     _mtDonnees = { releveMagasins: mtDateReleveMagasins(t[5]), employeurs: mtAppliquerVerification('employeurs', mtAppliquerAttente('employeurs', fiches, attente), t[6], t[7]), communes: toutes, lieux: mtAppliquerVerification('lieux', mtAppliquerAttente('lieux', mtParserLieux(t[1]).lignes, attente), t[6], t[7]), offres: mtAppliquerAttente('offres', mtParserOffres(t[2]).lignes, attente), liens: mtLiensDepuisRegistre(t[3]) };
     _mtChargement = 'ok';
-    onOk();
-  }).catch(function () { _mtChargement = 'erreur'; onErreur(); });
+    _mtAttentes.splice(0).forEach(function (a) { a.ok(); });
+  }).catch(function () { _mtChargement = 'erreur'; _mtAttentes.splice(0).forEach(function (a) { a.erreur(); }); });
 }
 
 // Préchargement discret pour la recherche de l'accueil (seulement si le module est ouvert).
@@ -1136,8 +1139,10 @@ function pageMonTerritoire() {
   if (!_mtDonnees) {
     if (_mtChargement === 'erreur') { corps = _mtRenduErreurChargement(); }
     else {
-      corps = '<p class="text-muted text-center mt-4">Chargement...</p>';
-      _mtCharger(function () { pageMonTerritoire(); }, function () { pageMonTerritoire(); });
+      corps = '<p class="text-muted text-center mt-4" data-mt-attente>Chargement...</p>';
+      // Redessinée seulement si la personne attend encore sur cette page.
+      var redessiner = function () { if (document.querySelector('[data-mt-attente]')) { pageMonTerritoire(); } };
+      _mtCharger(redessiner, redessiner);
     }
   } else {
     var e = _mtEtat.ecran;

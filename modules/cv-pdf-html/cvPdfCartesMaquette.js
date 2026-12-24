@@ -163,13 +163,6 @@ function _mepOrdreExperiencesPdf() {
     return document.querySelector('#zonePdfInlineCV iframe').contentDocument.getElementById('regOrdreExperiences').value;
   } catch (e) { return 'date-desc'; }
 }
-// Le modele actif place-t-il lui-meme les dates ? (question posee a l'iframe du CV ; faux si elle n'est pas prete)
-function _mepDatesPlaceesParLeModele() {
-  try {
-    var w = document.querySelector('#zonePdfInlineCV iframe').contentWindow;
-    return typeof w._pdfDatesPlaceesParModele === 'function' ? !!w._pdfDatesPlaceesParModele() : false;
-  } catch (e) { return false; }
-}
 // Le modele actif a-t-il sa propre disposition (Colonne et frise, Photo et frise, Rectangles arrondis) ? Faux si l'iframe n'est pas prete.
 function _mepListes2ColPossibles() {
   try {
@@ -474,13 +467,6 @@ function _mepHtmlDatesContenu(rub, avecPosition) {
 }
 function _mepHtmlDatesRubrique(rub, avecPosition) {
   return '<div style="margin-top:.5rem"><div class="boite-titre-bouton"><h4>Dates</h4>' + _mepHtmlDatesBouton(rub) + '</div>' + _mepHtmlDatesContenu(rub, avecPosition) + '</div>';
-}
-function _mepHtmlPositionDatesRubrique(rub, courant) {
-  var choix = [['droite', '&Agrave; droite'], ['sous', 'Sous le titre'], ['avant', 'Avant le titre'], ['', 'Comme le mod&egrave;le']];
-  return '<div class="boite" style="margin-top:.6rem"><h4>Position des dates</h4>' +
-    choix.map(function (c) {
-      return '<label class="rad"><input type="radio" name="mepDatesRub' + rub + '" data-mep-datesrub="' + rub + ':' + c[0] + '"' + ((courant || '') === c[0] ? ' checked' : '') + '> ' + c[1] + '</label>';
-    }).join('') + '</div>';
 }
 function _mepCkMq(attr, libelle, coche, classe) {
   return '<label class="' + (classe || 'ck') + '"><input type="checkbox" ' + attr + (coche ? ' checked' : '') + '> ' + libelle + '</label>';
@@ -1671,6 +1657,43 @@ function _mepMajAvisBlocVide(cle, aff) {
     setTimeout(function () { var z = document.getElementById(avis.liste); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 500);
   });
 }
+// Mode simple, CV d'une page : quand des missions ne sont pas montrées, le dire sous l'aperçu (24/12/2026). Le réglage n'existe que dans « Plus d'options ».
+function _mepMajAvisMissionsExp() {
+  var apercu = document.getElementById('zonePdfInlineCV');
+  if (!apercu || !apercu.parentNode) { return; }
+  var zone = document.getElementById('mepAvisMissionsExp');
+  var phrase = '';
+  var reglages = dossier.reglagesMiseEnPageCV || {};
+  if (typeof _mepModeSimple === 'function' && _mepModeSimple() && reglages.format === 'a4-detaille' &&
+      !document.getElementById('styleAspectUcpm')) {   // « Voir nos modèles » et « Un CV, plusieurs métiers » masquent ce réglage
+    var experiences = dossier.experiences || [];
+    var etat = _mepEtatExperiences();
+    var nb = etat.missionsGlobal || ((typeof _cvMissionsParDefaut === 'function') ? _cvMissionsParDefaut(experiences.length) : 3);
+    var enTrop = experiences.some(function (e) {
+      var seg = (typeof _pdfDecouperMissions === 'function') ? _pdfDecouperMissions(e.missions || '') : String(e.missions || '').split('\n').filter(function (m) { return m.trim(); });
+      return seg.length > nb;
+    });
+    if (window._mepAutoRaccourcies) { phrase = 'Pour tenir sur une page, des missions ont été raccourcies. Vos textes sont gardés en entier.'; }
+    else if (enTrop) { phrase = 'Sur une page, ce CV montre ' + nb + (nb > 1 ? ' missions' : ' mission') + ' par emploi. Vos autres missions sont gardées.'; }
+  }
+  if (!phrase) { if (zone) { zone.parentNode.removeChild(zone); } return; }
+  if (!zone) {
+    zone = document.createElement('div');
+    zone.id = 'mepAvisMissionsExp';
+    zone.className = 'info-auto';
+    zone.style.cssText = 'margin-top:0.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.8rem;';
+    zone.innerHTML = '<span></span><button type="button" class="mep-btn">Choisir les missions</button>';
+    apercu.parentNode.insertBefore(zone, apercu.nextSibling);
+    zone.querySelector('button').addEventListener('click', function () {
+      _mepCartesOuvertes.cExp = true;
+      _assurerReglagesMiseEnPageCV();
+      dossier.reglagesMiseEnPageCV.optionsOuvertes = true;
+      _mepRerendre();
+      setTimeout(function () { var z = document.querySelector('[data-mep-missions-max]'); if (z && z.scrollIntoView) { z.scrollIntoView({ block: 'center' }); } }, 500);
+    });
+  }
+  zone.querySelector('span').textContent = phrase;
+}
 // Nombre de certifications du dossier, et etat reel de la case « Certifications » (rubrique a part) : explicite (vrai / faux) si la personne a choisi,
 // sinon automatique (des trois certifications).
 function _mepNbCertifications() { return ((typeof dossier !== 'undefined' && dossier.certifications) || []).length; }
@@ -2305,6 +2328,7 @@ function _mepMajInfoAutoMq(pages) {
     texte = complet ? 'Votre CV est complet : format A4, sur plusieurs pages.' : 'Le CV occupe environ 2 pages. Vous pouvez passer en \u00ab R\u00e9sum\u00e9 \u00bb pour tout faire tenir sur une page : aucune exp\u00e9rience ne sera retir\u00e9e.';
   }
   _mepMajAvisMissionsFormation();
+  _mepMajAvisMissionsExp();
   var caseSrc = document.querySelector('[data-mep-src-exp]');
   var aideSrc = document.getElementById('mepSrcAide');
   if (caseSrc && aideSrc) {

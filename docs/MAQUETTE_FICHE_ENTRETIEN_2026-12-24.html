@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : la fiche d’entretien</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:#e9edf3; color:#1b1b1b; }
+  #panneau { position:sticky; top:0; z-index:5; background:#fff; border-bottom:2px solid #c9d1de; padding:10px 16px; }
+  #panneau h1 { font-size:17px; margin:0 40px 6px 0; }
+  #panneau .rangee { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+  button { font:600 14px "Segoe UI",system-ui,sans-serif; border:2px solid #0b4fb3; background:#fff; color:#0b4fb3; border-radius:8px; padding:7px 12px; cursor:pointer; min-height:40px; }
+  button[aria-pressed="true"] { background:#0b4fb3; color:#fff; }
+  #fermer { position:absolute; top:8px; right:10px; border-color:#888; color:#444; }
+  #rouvrir { position:fixed; top:8px; right:10px; z-index:6; display:none; }
+  #idee { max-width:860px; font-size:14px; line-height:1.45; margin:8px 0 0; }
+  #zone { padding:18px 8px 60px; display:flex; flex-direction:column; align-items:center; }
+  .page { width:794px; min-height:1123px; background:#fff; padding:52px 54px; box-shadow:0 2px 14px rgba(0,0,0,.18); -webkit-print-color-adjust:exact; print-color-adjust:exact; flex:none; }
+  h2 { font:800 34px/1.1 "Segoe UI",sans-serif; margin:0; }
+  .sous { font-size:15px; color:#444; margin:4px 0 0; }
+  .tete { border-bottom:4px solid #1b1f27; padding-bottom:10px; margin-bottom:18px; }
+  svg.pic { width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .bleu { --c:#0b4fb3; --p:#e8f0fc; } .violet { --c:#5b3599; --p:#f0eafa; } .vert { --c:#1b6e43; --p:#e6f4ec; } .orange { --c:#9a4f00; --p:#fdf0e1; }
+  .bandeau { display:flex; gap:10px; align-items:center; background:var(--c); color:#fff; border-radius:9px; padding:8px 12px; font-weight:800; text-transform:uppercase; font-size:13.5px; letter-spacing:.05em; margin:14px 0 9px; break-after:avoid; }
+  .puces { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .puces span { background:var(--p); border:1.5px solid var(--c); border-radius:20px; padding:3px 11px; font-weight:700; font-size:13px; }
+  .amorce { font:14px/1.4 Georgia,serif; margin-top:5px; }
+  .dire { background:var(--p); border-radius:9px; padding:8px 12px; font:15px/1.4 Georgia,serif; margin-top:6px; }
+  .pas { list-style:none; margin:0; padding:0; }
+  .pas li { display:flex; gap:10px; align-items:center; margin-bottom:6px; break-inside:avoid; font-weight:700; font-size:14.5px; }
+  .pas b { flex:0 0 27px; height:27px; border-radius:50%; background:var(--c); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .cocher { list-style:none; margin:0; padding:0; }
+  .cocher li { display:flex; gap:10px; margin-bottom:7px; font-size:14px; line-height:1.4; break-inside:avoid; }
+  .cocher li::before { content:""; flex:0 0 17px; height:17px; border:2px solid var(--c); border-radius:4px; margin-top:1px; }
+  .pied { font-size:11px; color:#666; margin-top:18px; }
+
+  /* A. Le chemin */
+  .etape { display:flex; gap:14px; }
+  .borne { flex:0 0 46px; display:flex; flex-direction:column; align-items:center; }
+  .borne .rond { width:46px; height:46px; border-radius:50%; background:var(--c); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .borne .fil { flex:1; width:4px; background:#c9d1de; margin:4px 0; }
+  .etape:last-of-type .fil { display:none; }
+  .corps { flex:1; min-width:0; padding-bottom:18px; }
+  .etape h3 { margin:0 0 8px; font:800 21px/1.2 "Segoe UI",sans-serif; color:var(--c); padding-top:8px; break-after:avoid; }
+  .q { border-left:5px solid var(--c); padding:3px 0 3px 12px; margin-bottom:11px; break-inside:avoid; }
+  .q > strong { font-size:14.5px; }
+
+  /* B. L'antisèche */
+  .deux { display:grid; grid-template-columns:5fr 7fr; gap:16px; align-items:start; }
+  .anti table { width:100%; border-collapse:collapse; font-size:12.5px; line-height:1.35; }
+  .anti td { border:1px solid #c3c9d3; padding:6px 8px; vertical-align:top; }
+  .anti td:first-child { width:54%; } .anti td:last-child { background:#e6f4ec; font-weight:800; }
+  .anti .pas li { font-size:13px; } .anti li { font-size:13px; }
+  .anti ul { margin:0; padding-left:18px; line-height:1.45; }
+  .anti .dire { font-size:13.5px; }
+
+  /* C. Les cartes à découper */
+  .jetons { display:grid; grid-template-columns:1fr 1fr; }
+  .jeton { border:1.5px dashed #8a93a3; padding:6px; display:flex; break-inside:avoid; }
+  .jeton > div { flex:1; min-height:58mm; border:3px solid var(--c); border-radius:12px; padding:11px 13px; display:flex; flex-direction:column; gap:7px; }
+  .jeton .quoi { color:var(--c); font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  .jeton strong { font-size:15px; line-height:1.3; }
+  .jeton .pas li { font-size:12.5px; margin-bottom:3px; } .jeton .pas b { flex-basis:20px; height:20px; font-size:11px; }
+  .jeton ul { margin:0; padding-left:17px; font-size:12.5px; line-height:1.45; }
+  .jeton .amorce { margin-top:auto; }
+
+  /* D. En grands caractères */
+  .grand .bandeau { font-size:18px; padding:11px 14px; }
+  .grand .q { margin-bottom:20px; padding-left:16px; border-left-width:7px; }
+  .grand .q > strong { font-size:21px; line-height:1.3; display:block; }
+  .grand .puces span { font-size:18px; padding:5px 15px; }
+  .grand .amorce, .grand .dire { font-size:19px; }
+  .grand .pas li, .grand .cocher li { font-size:19px; margin-bottom:11px; }
+  .grand .pas b { flex-basis:36px; height:36px; font-size:17px; }
+  .grand .cocher li::before { flex-basis:22px; height:22px; }
+
+  @media print {
+    @page { size:A4; margin:13mm; }
+    body { background:#fff; }
+    #panneau, #rouvrir { display:none !important; }
+    #zone { padding:0; display:block; zoom:1 !important; }
+    .page { width:auto; min-height:0; box-shadow:none; padding:0; }
+  }
+</style>
+</head>
+<body>
+<div id="panneau">
+  <button type="button" id="fermer" aria-label="Fermer les réglages">&#10005;</button>
+  <h1>La fiche d’entretien : quatre présentations au choix, même contenu qu’aujourd’hui</h1>
+  <div class="rangee">
+    <button type="button" data-p="chemin">1. Le chemin (Recommandé)</button>
+    <button type="button" data-p="anti">2. L’antisèche, une page</button>
+    <button type="button" data-p="cartes">3. Les cartes à découper</button>
+    <button type="button" data-p="grand">4. En grands caractères</button>
+  </div>
+  <p id="idee"></p>
+  <div class="rangee">
+    <button type="button" data-j="court">Exemple court</button>
+    <button type="button" data-j="long">Exemple long</button>
+    <button type="button" id="pdf">Voir en PDF</button>
+  </div>
+</div>
+<button type="button" id="rouvrir">Réglages</button>
+<div id="zone"></div>
+<script>
+'use strict';
+function Q(question, pistes, amorce) { return { question: question, pistes: pistes, amorce: amorce }; }
+var COURT = {
+  presentation: ['Six ans dans l’entretien des locaux', 'Douze chambres et les parties communes chaque matin', 'Le soin et la discrétion', 'Travailler auprès de personnes âgées', 'Me former au bio-nettoyage'],
+  points: ['Mettre en avant la régularité, avec la lettre de recommandation comme preuve.', 'Raconter un imprévu : comment vous avez changé l’ordre de vos tâches.', 'Expliquer les huit mois sans emploi : la garde de votre mère, aujourd’hui organisée.', 'Dire vos horaires possibles, y compris un week-end sur deux.', 'Si on vous demande si vous voulez des enfants : vous n’êtes pas obligée de répondre.', 'Salaire : partir du Smic et demander les primes prévues.', 'Revoir le code couleur des lavettes et la désinfection des points de contact.', 'Préparer une phrase simple sur ce qui vous plaît dans cette résidence.'],
+  questions: [
+    Q('Cas pratique : un résident refuse que vous entriez dans sa chambre. Que faites-vous ?', ['rester calme', 'proposer de revenir', 'prévenir l’équipe'], 'D’abord, je le rassure...'),
+    Q('Pouvez-vous vous présenter ?', ['six ans d’entretien', 'les chambres', 'me former'], 'Depuis six ans, je...'),
+    Q('Pourquoi voulez-vous travailler chez nous ?', ['les résidents', 'la proximité', 'une équipe stable'], 'Ce qui m’attire, c’est...'),
+    Q('Quelle est votre principale qualité ?', ['régularité', 'à l’heure'], 'On peut compter sur moi...'),
+    Q('Quel est votre point à améliorer ?', ['demander de l’aide', 'ce que vous faites'], 'J’apprends à...'),
+    Q('Qu’avez-vous fait pendant ces huit mois ?', ['ma mère', 'organisation réglée'], 'J’ai aidé un proche...'),
+    Q('Êtes-vous disponible le week-end ?', ['un sur deux', 'prévenir tôt'], 'Oui, je peux...')
+  ],
+  mes: ['Comment se passe une matinée type ?', 'Avec qui vais-je travailler les premiers jours ?', 'Y a-t-il une formation au bio-nettoyage ?', 'Quand aurai-je une réponse ?']
+};
+var LONG = {
+  presentation: COURT.presentation,
+  points: COURT.points.concat(['Préparer un exemple de travail en équipe.', 'Relire l’offre et noter trois mots importants.', 'Choisir une tenue propre et simple.', 'Prévoir le trajet et un numéro à appeler en cas de retard.']),
+  questions: COURT.questions.concat([
+    Q('Comment réagissez-vous à une remarque ?', ['écouter', 'corriger', 'remercier'], 'J’écoute, puis je...'),
+    Q('Avez-vous déjà travaillé auprès de personnes âgées ?', ['mon stage', 'la patience'], 'Oui, pendant mon stage...'),
+    Q('Que faites-vous si vous finissez plus tôt ?', ['aider', 'demander'], 'Je vais voir...'),
+    Q('Où vous voyez-vous dans deux ans ?', ['me former', 'rester'], 'J’aimerais...'),
+    Q('Avez-vous des questions ?', ['l’équipe', 'la suite'], 'Oui, j’aimerais savoir...')
+  ]),
+  mes: COURT.mes.concat(['Quels sont les horaires du service ?'])
+};
+var BONJOUR = '« Bonjour, je m’appelle Camille Martin, nous avons rendez-vous. »';
+var MERCI = '« Merci pour cet entretien. Quand aurai-je une réponse ? »';
+var JOUR = ['Arriver dix minutes avant : repérez le trajet la veille.', 'Apporter deux CV imprimés, l’offre et vos questions.', 'Éteindre son téléphone avant d’entrer.', 'S’asseoir quand on vous le propose, les deux pieds au sol.'];
+var PICS = {
+  liste: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/>',
+  porte: '<path d="M5 21V4h11v17"/><path d="M3 21h18"/><circle cx="13" cy="12.5" r=".6"/>',
+  parole: '<path d="M4 5h16v11H9l-5 4z"/>',
+  question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+  retour: '<path d="M4 12h13"/><path d="M12 6l6 6-6 6"/>',
+  lettre: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>'
+};
+function pic(n) { return '<svg class="pic" viewBox="0 0 24 24" aria-hidden="true">' + PICS[n] + '</svg>'; }
+var TETE = '<div class="tete"><h2>Mon entretien</h2><p class="sous">Camille Martin · Agent de service hospitalier · Résidence Les Tilleuls</p></div>';
+var PIED = '<p class="pied">Fiche établie le 24/12/2026.</p>';
+function puces(q) { return '<div class="puces">' + q.pistes.map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>'; }
+function question(q, i) { return '<div class="q vert"><strong>' + (i + 1) + '. ' + q.question + '</strong>' + puces(q) + '<div class="amorce">Je commence par : « ' + q.amorce + ' »</div></div>'; }
+function pas(l) { return '<ol class="pas">' + l.map(function (t, i) { return '<li><b>' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join('') + '</ol>'; }
+function cocher(l) { return '<ul class="cocher">' + l.map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ul>'; }
+function points(l) { return '<ul>' + l.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
+function bandeau(couleur, nom, texte) { return '<div class="bandeau ' + couleur + '">' + pic(nom) + texte + '</div>'; }
+
+function etape(couleur, nom, titre, corps) {
+  return '<div class="etape ' + couleur + '"><div class="borne"><div class="rond">' + pic(nom) + '</div><div class="fil"></div></div><div class="corps"><h3>' + titre + '</h3>' + corps + '</div></div>';
+}
+var DESSINS = {
+  chemin: function (d) {
+    return TETE +
+      etape('violet', 'liste', 'Avant : je prépare', cocher(d.points)) +
+      etape('orange', 'porte', 'J’arrive', cocher(JOUR) + '<div class="dire">' + BONJOUR + '</div>') +
+      etape('bleu', 'parole', 'Je me présente', pas(d.presentation)) +
+      etape('vert', 'question', 'Leurs questions', d.questions.map(question).join('')) +
+      etape('bleu', 'parole', 'Mes questions', cocher(d.mes)) +
+      etape('orange', 'lettre', 'Je remercie', '<div class="dire">' + MERCI + '</div><p style="font-size:14px;margin:8px 0 0">Puis un court message le soir.</p>') + PIED;
+  },
+  anti: function (d) {
+    return '<div class="anti">' + TETE + '<div class="deux"><div>' +
+      bandeau('bleu', 'parole', 'Je me présente') + '<div class="bleu">' + pas(d.presentation) + '</div>' +
+      bandeau('violet', 'question', 'Mes questions') + points(d.mes) +
+      bandeau('orange', 'porte', 'Ne pas oublier') + '<div class="orange"><div class="dire">' + BONJOUR + '</div><div class="dire">' + MERCI + '</div></div>' +
+      '</div><div>' + bandeau('vert', 'question', 'Leurs questions, mes mots') + '<table>' +
+      d.questions.map(function (q) { return '<tr><td>' + q.question + '</td><td>' + q.pistes.join(' · ') + '</td></tr>'; }).join('') + '</table></div></div>' + PIED + '</div>';
+  },
+  cartes: function (d) {
+    var cartes = ['<div class="quoi">Pour commencer</div><strong>Je me présente</strong>' + pas(d.presentation)]
+      .concat(d.questions.map(function (q, i) { return '<div class="quoi">Leur question ' + (i + 1) + '</div><strong>' + q.question + '</strong>' + puces(q) + '<div class="amorce">« ' + q.amorce + ' »</div>'; }))
+      .concat(['<div class="quoi">À la fin</div><strong>Mes questions</strong>' + points(d.mes)]);
+    return '<div class="jetons">' + cartes.map(function (c, i) { return '<div class="jeton ' + (i === 0 || i === cartes.length - 1 ? 'bleu' : 'vert') + '"><div>' + c + '</div></div>'; }).join('') + '</div>' + PIED;
+  },
+  grand: function (d) {
+    return '<div class="grand">' + TETE +
+      bandeau('bleu', 'parole', 'Je me présente') + '<div class="bleu">' + pas(d.presentation) + '</div>' +
+      bandeau('vert', 'question', 'Leurs questions') + d.questions.map(question).join('') +
+      bandeau('bleu', 'parole', 'Mes questions') + '<div class="bleu">' + cocher(d.mes) + '</div>' +
+      bandeau('violet', 'liste', 'Ce que je prépare') + '<div class="violet">' + cocher(d.points) + '</div>' +
+      bandeau('orange', 'porte', 'Le jour J') + '<div class="orange">' + cocher(JOUR) + '<div class="dire">' + BONJOUR + '</div><div class="dire">' + MERCI + '</div></div>' + PIED + '</div>';
+  }
+};
+var IDEES = {
+  chemin: '<b>L’entretien du début à la fin :</b> avant, j’arrive, je me présente, leurs questions, les miennes, je remercie. La personne sait ce qui vient après. Tout le contenu est là.',
+  anti: '<b>À relire dans la salle d’attente :</b> tout sur une page, en mots-clés. Sans la liste à préparer ni les débuts de phrases : cela se travaille avant.',
+  cartes: '<b>Pour s’entraîner à deux ou seul :</b> une carte par question, à mélanger et tirer au hasard. Sans la liste à préparer.',
+  grand: '<b>Pour lire sans fatigue ou sans lunettes :</b> tout le contenu en grosses lettres. Plus de pages à imprimer.'
+};
+var choix = 'chemin', jeu = 'court', zone = document.getElementById('zone');
+function ajuster() { zone.style.zoom = Math.min(1, (window.innerWidth - 24) / 794); }
+function dessiner() {
+  zone.innerHTML = '<div class="page">' + DESSINS[choix](jeu === 'long' ? LONG : COURT) + '</div>';
+  document.getElementById('idee').innerHTML = IDEES[choix];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === choix); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-j') === jeu); });
+  ajuster();
+}
+document.getElementById('panneau').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) { return; }
+  if (b.getAttribute('data-p')) { choix = b.getAttribute('data-p'); dessiner(); }
+  if (b.getAttribute('data-j')) { jeu = b.getAttribute('data-j'); dessiner(); }
+});
+document.getElementById('pdf').addEventListener('click', function () { window.print(); });
+document.getElementById('fermer').addEventListener('click', function () { document.getElementById('panneau').style.display = 'none'; document.getElementById('rouvrir').style.display = 'block'; });
+document.getElementById('rouvrir').addEventListener('click', function () { document.getElementById('panneau').style.display = ''; document.getElementById('rouvrir').style.display = 'none'; });
+window.addEventListener('resize', ajuster);
+dessiner();
+</script>
+</body>
+</html>

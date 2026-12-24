@@ -17,13 +17,6 @@ if (typeof require !== 'undefined') {
   var bilanCreerErreurMetier = _bilanUtilTARP.bilanCreerErreurMetier;
 }
 
-function _bilanListeDeChainesTARP(valeur) {
-  if (!Array.isArray(valeur)) { return []; }
-  return valeur
-    .filter(function (v) { return typeof v === 'string' && v.trim().length > 0; })
-    .map(function (v) { return v.trim(); });
-}
-
 // dependances : { extraireJSON } -- injectable, defaut = extraireBlocJSONDepuisTexte (js/app.js).
 // Retourne { titre, accroches }. Leve ReponseIllisible (aucun JSON) ou
 // ReponseIncomplete (ni titre ni accroche exploitable -- rien a proposer).

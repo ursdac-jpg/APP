@@ -1,5 +1,7 @@
 # Plan du reste à faire, vérifié contre git et le code (12/11/2026)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 > Demande de Denis (12/11/2026) : relire tout ce qui est noté « reste à faire », vérifier que ce n'est pas déjà fait (commits et code, pas la mémoire), puis donner la liste réelle, avec le contrôle des régressions, pour finir ce plan et passer à la suite. Ce document remplace, pour le reste à faire, les statuts de `docs/PLAN_DE_REPRISE_SECOND_COMPTE_2026-11-10.md` (qui reste l'historique du 10/11/2026).
 
 ## 1. Méthode et limite

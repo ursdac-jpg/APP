@@ -834,7 +834,6 @@ var WordExtracteur = (function () {
     }
 
     // ---------- structure : lignes a tabulation, tableaux, empilement ----------
-    function cadreZone(ctx, gauche, droite) { return { gauche: gauche, droite: droite }; }
 
     function essayerLigneTabulation(el, blocEls, ctx) {
       if (blocEls.length !== 2) { return null; }

@@ -1,5 +1,7 @@
 # PLAN PRIORITAIRE À LA REPRISE (Comprendre les chiffres, Lexique, boutons)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 > **PLAN PÉRIMÉ, VÉRIFIÉ LE 08/11/2026 contre `git log` et le registre des consignes : tout ce qui dépendait de Claude est FAIT depuis le 07/11/2026.** A13 terminé (consigne 143, commit `7ca39e23`), nom « Ma fiche de chiffres » (146), A4b (146), boutons Appeler et Écrire, dépliants retirés et sélecteur de Mes Repères (146), outil de veille et ses sept fichiers du portrait (146), Lexique B1 et B2 (149), boutons C1 à C8 (147). Les sections 1, 2 et 4 ci-dessous sont gardées pour mémoire : ne pas les lire comme une liste de travail. Restent seulement : les essais de Denis (section 3), le relevé Eurostat de mai 2027, puis accessibilité et découpage de `js/app.js`, en dernier.
 
 

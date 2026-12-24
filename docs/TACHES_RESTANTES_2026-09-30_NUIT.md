@@ -1,5 +1,7 @@
 # Tâches restantes (écrit le 2026-09-30, nuit) : consignes précises, une case par tâche
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Fichier de reprise : **il fait foi, pas la conversation** (un compactage efface la mémoire de la conversation, jamais ce fichier). À lire avec `docs/CORRECTIONS_A_NOTER_2026-09-30_SOIR.md` (journal de la soirée), `docs/CHANTIER_OBJECTIF_AU_DEBUT_ET_FORMATION_2026-09-30.md` (cartes de situation, Formation, lignes directrices) et `docs/PASSATION_2026-09-30_FIN_DE_JOURNEE.md`.
 
 **État du dépôt au moment de l'écriture** : `master`, dernier commit de code `91071b6a`, **sauf une modification de `js/app.js` NON COMMITÉE** (tâche T1 ci-dessous : application automatique des propositions de l'assistant, pas encore testée). `npm test` 1174 verts. Aucun `push` (jamais sans demande de Denis).

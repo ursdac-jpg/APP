@@ -865,12 +865,46 @@ function _lexiqueRenduModeLivre() {
     '</div>';
 }
 
+// Quand rien n'est trouvé : les fiches dont un mot du titre ou d'une variante ressemble à ce qui a été tapé (faute de frappe),
+// trois au plus, les plus proches d'abord. Tous les mots tapés de quatre lettres ou plus doivent trouver un voisin.
+function _lexiqueFichesProches(texte, max) {
+  if (typeof motsProchesERIP !== 'function') { return []; }
+  var decouper = function (s) { return normaliserTexte(s || '').split(/[^a-z0-9]+/).filter(function (m) { return m.length >= 4; }); };
+  var tapes = decouper(texte);
+  if (!tapes.length) { return []; }
+  var proches = [];
+  LEXIQUE_FICHES.forEach(function (fiche, ordre) {
+    var duTitre = decouper(fiche.titre);
+    var mots = duTitre.slice();
+    (fiche.variantesRecherche || []).forEach(function (v) { mots = mots.concat(decouper(v)); });
+    var total = 0, horsTitre = 0;
+    var tous = tapes.every(function (tape) {
+      var ecart = 99, dansTitre = false;
+      mots.forEach(function (m, i) {
+        var d = m === tape ? 0 : (motsProchesERIP(tape, m) ? distanceLevenshteinERIP(tape, m) : 99);
+        if (d < ecart) { ecart = d; dansTitre = i < duTitre.length; } else if (d === ecart && i < duTitre.length) { dansTitre = true; }
+      });
+      total += ecart;
+      if (!dansTitre) { horsTitre++; }
+      return ecart < 99;
+    });
+    if (tous) { proches.push({ f: fiche, total: total, horsTitre: horsTitre, ordre: ordre }); }
+  });
+  return proches.sort(function (a, b) { return a.total - b.total || a.horsTitre - b.horsTitre || a.f.titre.length - b.f.titre.length || a.ordre - b.ordre; })
+    .slice(0, max || 3).map(function (x) { return x.f; });
+}
+
 function _lexiqueRenduResultats(texte) {
   var cible = (texte || '').trim();
   if (cible.length < 2) { return ''; }
   var resultats = _lexiqueRechercher(cible);
   if (!resultats.length) {
-    return '<p class="text-muted small">Aucun résultat pour « ' + echapperAttribut(cible) + ' ».</p>';
+    var proches = _lexiqueFichesProches(cible, 3);
+    return '<p class="text-muted small">Aucun résultat pour « ' + echapperAttribut(cible) + ' ».</p>' +
+      (proches.length ? '<p class="small mb-1">Vous cherchiez peut-être :</p><div class="list-group">' + proches.map(function (f) {
+        return '<button type="button" class="list-group-item list-group-item-action" data-lexique-fiche="' + f.id + '">' +
+          '<strong>' + echapperAttribut(f.titre) + '</strong></button>';
+      }).join('') + '</div>' : '');
   }
   return '<div class="list-group">' +
     resultats.map(function (f) {
@@ -2180,6 +2214,7 @@ function lexiqueOuvrirRecherche(texte) {
 if (typeof module !== 'undefined') {
   module.exports = {
     _lexiqueRechercher: _lexiqueRechercher,
+    _lexiqueFichesProches: _lexiqueFichesProches,
     _lexiqueConstruireIndexRelations: _lexiqueConstruireIndexRelations,
     _lexiqueConstruireIndexCollections: _lexiqueConstruireIndexCollections,
     _lexiqueConstruireIndexSecondNiveau: _lexiqueConstruireIndexSecondNiveau,

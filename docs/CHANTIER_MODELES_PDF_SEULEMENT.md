@@ -1,5 +1,7 @@
 # Chantier : cinq modèles de CV « PDF seulement » (consignes 1030 et 1031)
 
+> **CLOS (relevé du 24/12/2026)** : les modèles gardés sont codés. Reste seulement la consigne 1031 (tirage selon le CV), suivie dans `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Passation écrite le 22/12/2026 au soir, à la demande de Denis (fatigué, reprise possible sur un autre compte). Lire d'abord `docs/VERIFICATION_LECTURE_PDF_2026-12-22.md`.
 
 ## Ce qui est fait (tout sur master, rien envoyé à distance)

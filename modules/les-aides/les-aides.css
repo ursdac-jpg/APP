@@ -38,6 +38,7 @@
 .la-groupe-titre { font-size: var(--t-petit); color: var(--text-muted); margin: 0 0 .35rem; }
 .la-n { display: inline-block; min-width: 1.7em; text-align: center; margin-left: .25rem; padding: 0 .45rem; border-radius: 999px; background: var(--accent-bg-subtle); color: var(--text-strong); border: 2px solid var(--accent); font-size: var(--t-petit); font-weight: 700; }
 .la-jetons .btn-primary .la-n { background: transparent; color: inherit; border-color: currentColor; }
+.la-avec-texte .la-n { display: none; }
 .la-resultat small { display: block; }
 .la-etiq { font-size: var(--t-petit); color: var(--text-muted); margin-top: .25rem; }
 .la-resultat .la-ok { color: var(--accent-texte); font-weight: 600; }

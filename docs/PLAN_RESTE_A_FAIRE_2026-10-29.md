@@ -1,5 +1,7 @@
 # Ce qui reste à faire (état exact, point fait le 29/10/2026, consigne 58)
 
+> **Périmé (24/12/2026)** : la seule liste à jour est `docs/RESTE_A_FAIRE_2026-12-24.md`.
+
 Chaque point a été vérifié dans le code et l'historique Git. Les statuts de `docs/TACHES_VALIDEES.md` sont à jour pour les lots 1, 2, 3, 4a, 5, 6, 7, 8, le décompte et la prospection.
 
 ## Déjà fait, prouvé (à ne jamais refaire)
