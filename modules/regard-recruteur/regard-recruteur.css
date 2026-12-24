@@ -244,8 +244,9 @@
 }
 
 /* ---- Impression de la fiche ---- */
+/* Seulement quand la fiche est à l'écran : cette feuille est chargée par toute l'application (les autres impressions sortaient blanches). */
 @media print {
-  body * { visibility: hidden; }
+  body:where(:has(.regard-recruteur-fiche)) * { visibility: hidden; }
   .regard-recruteur-fiche, .regard-recruteur-fiche * { visibility: visible; }
   .regard-recruteur-fiche { position: absolute; left: 0; top: 0; width: 100%; }
   .regard-recruteur-fiche .rr-pied-actions,

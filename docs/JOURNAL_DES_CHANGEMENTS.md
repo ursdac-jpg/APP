@@ -1009,3 +1009,4 @@
 - 2026-12-24 : Droits et règles : une nouvelle carte sur les structures d’insertion ; deux cartes sans intérêt pratique pour le public retirées.
 - 2026-12-24 : Droits et règles : les cartes qui renvoient vers une fiche montrent aussi leur détail (« Lire plus d’informations »).
 - 2026-12-24 : Droits et règles : la carte sur le projet de loi logement donne la date de son examen au Sénat (13 janvier 2027).
+- 2026-12-24 : « Ma fiche de chiffres » et la « Vue d’ensemble » s’impriment de nouveau avec leur contenu.
