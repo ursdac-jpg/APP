@@ -2611,7 +2611,7 @@
       "date": "2027-02-01",
       "estimee": true,
       "pourquoi": "Dates annoncées par l’Élysée le 23/12/2026 ; le décret doit paraître au plus tard le 31/01/2027.",
-      "quoi": "Vérifier au Journal officiel les dates des deux tours, la limite d’inscription (5 mars) et des procurations, puis mettre la carte à jour.",
+      "quoi": "Vérifier au Journal officiel les dates des deux tours, la limite d’inscription (5 mars) et des procurations, puis mettre la carte à jour. Quand le décret est paru au Journal officiel : ajouter à la carte la ligne « Statut : confirmé le AAAA-MM-JJ » (retirée le 25/12/2026, tant qu’il n’y a que l’annonce).",
       "fichiers": [
         "à préciser avec Claude"
       ],
@@ -3004,6 +3004,32 @@
           "Le mot « Puma » du Lexique"
         ],
         "nouveaute": "Non : mise à jour d'une fiche"
+      }
+    },
+    {
+      "id": "suivre-loi-ecoles-privees-annulation",
+      "titre": "En discussion : écoles supérieures privées, vote des députés",
+      "date": "2027-01-15",
+      "estimee": true,
+      "pourquoi": "Les députés examinent le projet de loi à partir du 13/01/2027 ; la carte décrit le texte sorti de commission le 09/12/2026.",
+      "quoi": "Regarder ce que les députés ont voté (délais, motifs, 10 %, date d’application) et mettre à jour la carte « Écoles supérieures privées : un droit d’annuler son inscription est en débat ». Prévoir la suite (commission mixte paritaire).",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Assemblée nationale, dossier du projet de loi",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/regulation_enseignement_superieur_prive_2026"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-25",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "En discussion : Formation"
+        ],
+        "nouveaute": "Aucune ligne dans les nouveautés de l’application : la carte apparaît toute seule (consigne 852)."
       }
     }
   ]
