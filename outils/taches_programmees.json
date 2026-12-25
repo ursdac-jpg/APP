@@ -2131,11 +2131,11 @@
     },
     {
       "id": "confirmer-pacte-papin",
-      "titre": "À confirmer : pacte Papin (reprise d’entreprise par les salariés) dans le budget 2027",
-      "date": "2026-12-30",
+      "titre": "À confirmer : reprise d’entreprise par les salariés (pacte Papin), loi de finances publiée",
+      "date": "2027-01-22",
       "estimee": true,
-      "pourquoi": "Annoncé dans le projet de budget 2027 (article 10) et relayé sur Reddit. Le 21/12/2026, le budget est adopté mais aucun texte officiel lu ne confirme que la mesure y figure dans sa version finale (consigne 1025).",
-      "quoi": "Dans la loi de finances pour 2027 publiée au Journal officiel : droits d’enregistrement à 0,1 % pour les reprises par les salariés, suramortissement, abattement du dirigeant qui cède. Si c’est confirmé : une carte « Créer son activité » (et la fiche reprise s’il y en a une) ; si la mesure n’y est pas, le noter et fermer la tâche.",
+      "pourquoi": "Annoncé dans le projet de budget 2027 (article 10) et relayé sur Reddit. Le 21/12/2026, le budget est adopté mais aucun texte officiel lu ne confirme que la mesure y figure dans sa version finale (consigne 1025). Point du 25/12/2026 : les trois volets figurent dans le texte voté (T.A. n° 413, article 36 : droits à 0,1 %, abattement de 1 000 000 €, déduction pour investissements). Il reste le Conseil constitutionnel et la publication.",
+      "quoi": "La carte « Reprendre l’entreprise où vous travaillez » est créée en « Voté ». Après la décision du Conseil constitutionnel et la parution de la loi au Journal officiel : vérifier l’article correspondant, passer la carte en « confirmé » avec la date, ou la corriger. Si la loi n’est pas parue, reporter.",
       "fichiers": [
         "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
       ],
@@ -2506,7 +2506,7 @@
       "titre": "À confirmer : taux de la contribution « émeutes » sur les assurances",
       "date": "2026-12-31",
       "estimee": true,
-      "pourquoi": "Le décret est paru le 23/12/2026, mais pas l’arrêté qui fixe le taux (la presse évoque 0,8 %).",
+      "pourquoi": "Le décret est paru le 23/12/2026, mais pas l’arrêté qui fixe le taux (la presse évoque 0,8 %). Point du 25/12/2026 : aucun arrêté au Journal officiel jusqu'au 24/12 (aucun numéro daté du 25/12).",
       "quoi": "Chercher l’arrêté au Journal officiel et mettre le taux dans la carte.",
       "fichiers": [
         "à préciser avec Claude"

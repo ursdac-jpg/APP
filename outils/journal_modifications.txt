@@ -7405,3 +7405,4 @@
 2026-12-24 20:40 | cadre | former-periode-de-reconversion | ajoutée | Nouvelle fiche : la période de reconversion
 2026-12-25 00:36 | cadre | sante-puma-c2s-et-medecin-traitant | modifiée | Ajout : au chômage, les frais de santé restent remboursés
 2026-12-25 11:45 | cadre | budget-aide-rentree-scolaire | modifiée | Plafonds de revenus de la rentrée 2027
+2026-12-25 12:45 | cadre | balayage/2026-12 | modifiée | Carte : reprise d’une entreprise par ses salariés
