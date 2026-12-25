@@ -1049,3 +1049,4 @@
 - 2026-12-24 : « Ma fiche de chiffres » et la « Vue d’ensemble » s’impriment de nouveau avec leur contenu.
 - 2026-12-24 : « Les mots de mon CV », « Ma fiche de chiffres » et la « Vue d’ensemble » des chiffres : présentation, papier et couleur au choix, avec aperçu, avant d’imprimer.
 - 2026-12-24 : Comprendre le cadre, « Se former » : nouvelle fiche sur la période de reconversion (changer de poste ou de métier avec l’accord de l’employeur).
+2026-12-25 | Nouveautés | Le haut-parleur reste affiché tant qu’il y a du nouveau, même après un rafraîchissement ; il ne passe derrière la flèche que si vous rangez vous-même les boutons.

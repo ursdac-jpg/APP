@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-25', origine: 'nous', titre: 'Nouveautés : le haut-parleur restait caché',
+    signale: 'Il pouvait rester derrière la flèche alors qu’il y avait des nouveautés à lire, même après avoir rechargé la page.',
+    corrige: 'Il reste à l’écran tant qu’il y a du nouveau. Il passe derrière la flèche seulement si vous rangez vous-même les boutons.' },
   { date: '2026-12-24', origine: 'nous', titre: 'Impressions : des pages blanches',
     signale: 'Certaines impressions sortaient en pages blanches.',
     corrige: 'Les impressions sortent avec leur contenu.' },

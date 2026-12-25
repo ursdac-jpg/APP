@@ -57,7 +57,11 @@ test('un bouton rangé sort seul seulement s\'il a quelque chose à dire', () =>
   assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3 }), 'sur toutes les pages tant qu\'il y a du nouveau à voir (consigne 1023)');
   assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0 }));
   assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0, adieu: true }), 'tout vu : il reste le temps de se remplir');
-  assert.ok(!L.brDoitSortir(E('range-main', 'range', 'range'), 'btnNouveautes', { nouveautes: 3, adieu: true }), 'après un rangement à la main il ne revient pas');
+  const main = E('range-main', 'range', 'range');
+  assert.ok(L.brDoitSortir(main, 'btnNouveautes', { nouveautes: 3 }), 'rangé à la main avant un rafraîchissement ou sans nouveauté : il ressort dès qu\'il y a du nouveau (consigne 1097)');
+  assert.ok(L.brDoitSortir(main, 'btnNouveautes', { nouveautes: 0, adieu: true }), 'tout vu : il se remplit avant de partir');
+  assert.ok(!L.brDoitSortir(main, 'btnNouveautes', { nouveautes: 3, nvCachees: true }), 'la personne vient de le ranger avec du nouveau : il reste derrière la flèche');
+  assert.ok(!L.brDoitSortir(main, 'btnSessionTransfert', { nouveautes: 3 }), 'les autres boutons restent rangés');
   assert.strictEqual(L.BR_DUREE_ADIEU, 5000);
 });
 

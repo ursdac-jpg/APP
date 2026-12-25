@@ -30,6 +30,7 @@ var _brAmpouleTouchee = false;   // la personne a cliqué dessus : elle ne pulse
 var _brDernierMouvement = 0;
 var _brSouris = '';
 var _brNouveautesAvant = 0;
+var _brNvCachees = false;   // la personne a rangé les boutons alors qu'il y avait du nouveau ; volontairement non enregistré : un rafraîchissement l'oublie
 var _brAdieu = null;       // tout vient d'être vu : { ms, dernier, minuteur } tant que le haut-parleur se remplit
 
 function _brLireSession() {
@@ -94,6 +95,7 @@ function _brSignal(id, b) {
 // Sort (ou rentre) chaque bouton des groupes rangés, et range contre la flèche ceux de gauche qui sont dehors.
 function brPlacerBoutons() {
   var nouveautes = _brNombreNouveautes(), sortisGauche = [];
+  if (!nouveautes) { _brNvCachees = false; }
   _brSuivreAdieu(nouveautes);
   BR_NOMS.forEach(function (nom) {
     BR_GROUPES[nom].boutons.forEach(function (id) {
@@ -101,7 +103,7 @@ function brPlacerBoutons() {
       if (!b) { return; }
       var sortir = brDoitSortir(_brEtat, id, {
         signal: _brSignal(id, b), panneauOuvert: _brPanneauOuvert(id), retenu: b.classList.contains('br-sorti') && _brPointe(b),
-        aide: _brAmpouleDehors, nouveautes: nouveautes, adieu: !!_brAdieu });
+        aide: _brAmpouleDehors, nouveautes: nouveautes, nvCachees: _brNvCachees, adieu: !!_brAdieu });
       _brClasse(b, 'br-sorti', sortir);
       if (sortir && nom === 'gauche') { sortisGauche.push(id); }
     });
@@ -122,7 +124,7 @@ function _brArreterAdieu() {
 function _brSuivreAdieu(nouveautes) {
   var b = document.getElementById('btnNouveautes');
   if (nouveautes > 0) { _brArreterAdieu(); }
-  else if (_brNouveautesAvant > 0 && b && b.classList.contains('br-sorti') && _brEtat.gauche === 'range') {
+  else if (_brNouveautesAvant > 0 && b && b.classList.contains('br-sorti') && brEstRange(_brEtat, 'gauche')) {
     _brArreterAdieu();
     _brAdieu = { ms: 0, dernier: Date.now(), minuteur: setInterval(_brTicAdieu, 100) };
   }
@@ -134,7 +136,7 @@ function _brTicAdieu() {
   var maintenant = Date.now();
   if (!_brPointe(document.getElementById('btnNouveautes'))) { _brAdieu.ms += maintenant - _brAdieu.dernier; }
   _brAdieu.dernier = maintenant;
-  if (_brEtat.gauche === 'range' && _brAdieu.ms < BR_DUREE_ADIEU) { brPeindre(); return; }
+  if (brEstRange(_brEtat, 'gauche') && _brAdieu.ms < BR_DUREE_ADIEU) { brPeindre(); return; }
   _brArreterAdieu();
   _brRangeLe.gauche = maintenant;
   brPlacerBoutons();
@@ -148,7 +150,7 @@ function brPeindre() {
   var accueil = _brSurAccueil(), nouveautes = _brNombreNouveautes();
   var reduit = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   BR_NOMS.forEach(function (nom) {
-    if (accueil && _brEtat[nom] === 'range' && Date.now() - (_brRangeLe[nom] || 0) < BR_DUREE_GLISSE) { return; }
+    if (accueil && brEstRange(_brEtat, nom) && Date.now() - (_brRangeLe[nom] || 0) < BR_DUREE_GLISSE) { return; }
     var part = brPartRemplie(_brEtat, nom, {
       ms: _brTemps(nom), accueil: accueil, premiereVisite: _brPremiereVisite, visite: !!_brAvantVisite, mouvementReduit: reduit });
     BR_GROUPES[nom].boutons.forEach(function (id) {
@@ -282,6 +284,7 @@ function _brSurveillerAmpoule() {
 function brBasculerGroupe(nom) {
   _brEtat = brBasculer(_brEtat, nom);
   _brEcrireSession();
+  if (nom === 'gauche') { _brNvCachees = brEstRange(_brEtat, nom) && _brNombreNouveautes() > 0; }
   if (brEstRange(_brEtat, nom)) {
     if (nom === 'gauche') { _brAmpouleDehors = false; }
     BR_GROUPES[nom].panneaux.forEach(function (id) { var p = document.getElementById(id); if (p) { p.hidden = true; } });
