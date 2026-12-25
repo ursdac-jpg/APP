@@ -2289,3 +2289,12 @@ STATUT (24/12/2026) : close. Faites et vérifiées dans le navigateur. Le mot pr
 > « Oui, ces cinq »
 
 STATUT (24/12/2026) : close. Quatre corrigés et vérifiés dans le navigateur, le cinquième (« Mon plan ») l’était déjà depuis le 19/12. Limites notées dans `docs/RESTE_A_FAIRE_2026-12-24.md`, section 3.
+
+## Consigne 1093 (25/12/2026) : le haut-parleur se range une fois tout vu ; l'ampoule pulse tant que la personne ne bouge pas
+1) Tant qu'il reste des nouveautés non vues, le haut-parleur reste (inchangé). Dès que tout a été vu (dernière entrée ouverte), il se remplit de bleu pendant 5 secondes puis se range seul, même sur la page des nouveautés. Remplace sur ce point la consigne 1023.
+2) L'ampoule sortie après 1 min 30 pulse tant que la personne ne bouge pas ; la souris ou le défilement arrêtent le pulse (elle reste là) ; un clic (ou une frappe) la fait rentrer, comme avant.
+STATUT (25/12/2026) : codé, essayé dans le navigateur (haut-parleur et ampoule), à essayer par Denis. Les 10 secondes d’immobilité avant que l’ampoule se remette à pulser sont un choix de Claude.
+
+## Consigne 1094 (25/12/2026) : reprendre « Problèmes corrigés », avec prudence
+Dire pourquoi l'onglet n'est plus alimenté et proposer les quelques corrections qui méritent d'y figurer, sans décrédibiliser le travail ni mettre Denis en difficulté. Aucun chiffre ni sur le haut-parleur ni sur cet onglet.
+STATUT (25/12/2026) : les 8 lignes validées par Denis et ajoutées, règle inscrite dans `CLAUDE.md`, page reformulée en « les principaux problèmes ». Film laissé tel quel (décision de Denis) : à reprendre seulement s’il doit être retourné pour une autre raison. Envoi demandé : 6 lignes en ligne, les 2 du 25/12 partiront avec leurs corrections.

@@ -4152,7 +4152,7 @@ function _pulsePersistantLiberer(btnId) {
   }
 }
 
-// Pose le pulse `classe` sur `btnId` pour `dureeMs`, sauf si un pulse de
+// Pose le pulse `classe` sur `btnId` pour `dureeMs` (0 : jusqu'a ce qu'on le libere), sauf si un pulse de
 // priorite >= est deja en cours sur un AUTRE bouton. Retourne true si pose.
 function _pulsePersistantDemander(btnId, classe, dureeMs, priorite) {
   var bouton = document.getElementById(btnId);
@@ -4164,7 +4164,7 @@ function _pulsePersistantDemander(btnId, classe, dureeMs, priorite) {
   _pulsePersistantViderTout();
   bouton.classList.add(classe);
   _pulsePersistantActuel = { btnId: btnId, priorite: priorite };
-  _pulsePersistantMinuteur = setTimeout(function () {
+  _pulsePersistantMinuteur = !dureeMs ? null : setTimeout(function () {
     bouton.classList.remove(classe);
     _pulsePersistantMinuteur = null;
     _pulsePersistantActuel = null;
@@ -4172,11 +4172,11 @@ function _pulsePersistantDemander(btnId, classe, dureeMs, priorite) {
   return true;
 }
 
-// L'ampoule pulse 10 s après un long moment sans action (consigne 1017, modules/boutons-repliables), jamais sur la page d'accueil
+// L'ampoule sortie pulse tant que la personne ne bouge pas (consigne 1093, modules/boutons-repliables qui la libère), jamais sur la page d'accueil
 // (consigne 738, Denis, 07/12/2026 : les panneaux de l'accueil guident assez).
 function declencherPulseAide() {
   if (pageActuelle === 'cv') { _pulsePersistantLiberer('btnAide'); return; }
-  _pulsePersistantDemander('btnAide', 'aide-pulse-attention', 10000, 1);
+  _pulsePersistantDemander('btnAide', 'aide-pulse-attention', 0, 1);
 }
 
 // Rappel apres CHAQUE retour reussi de l'assistant (consigne 49, 29/10/2026 ; avant : seulement apres le 2e passage, et seulement dans

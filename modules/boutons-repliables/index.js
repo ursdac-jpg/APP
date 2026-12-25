@@ -6,7 +6,8 @@
    - Un bouton rangé qui clignote, ou dont le panneau est ouvert, sort seul (classe br-sorti), puis repart. La sortie ne dépend d'aucune animation.
    - La flèche de gauche porte le chiffre des Nouveautés tant que le haut-parleur est rangé, et le point rouge quand le son des films est coupé.
    - Les dernières secondes avant de se ranger, les boutons se remplissent de bleu (classe br-remplit) ; le compte à rebours s'arrête tant que la personne est sur l'un d'eux.
-   - L'ampoule sort après un long moment sans action sur une page (jamais sur l'accueil), et repart à l'action suivante.
+   - L'ampoule sort après un long moment sans action sur une page (jamais sur l'accueil). Elle pulse tant que la personne ne bouge pas, et rentre à son premier clic.
+   - Tout vu dans les Nouveautés : le haut-parleur se remplit 5 secondes puis se range.
    ============================================================ */
 
 var _brEtat = brEtatInitial();
@@ -25,6 +26,11 @@ var _brDebutSignal = {};   // identifiant du bouton -> heure du début de son cl
 var _brDerniereAction = 0;
 var _brAmpouleDehors = false;
 var _brAmpouleVue = {};    // page -> l'ampoule y est déjà sortie
+var _brAmpouleTouchee = false;   // la personne a cliqué dessus : elle ne pulse plus
+var _brDernierMouvement = 0;
+var _brSouris = '';
+var _brNouveautesAvant = 0;
+var _brAdieu = null;       // tout vient d'être vu : { ms, dernier, minuteur } tant que le haut-parleur se remplit
 
 function _brLireSession() {
   var texte = null;
@@ -87,14 +93,15 @@ function _brSignal(id, b) {
 
 // Sort (ou rentre) chaque bouton des groupes rangés, et range contre la flèche ceux de gauche qui sont dehors.
 function brPlacerBoutons() {
-  var surNouveautes = _brRoute() === 'nouveautes', nouveautes = _brNombreNouveautes(), sortisGauche = [];
+  var nouveautes = _brNombreNouveautes(), sortisGauche = [];
+  _brSuivreAdieu(nouveautes);
   BR_NOMS.forEach(function (nom) {
     BR_GROUPES[nom].boutons.forEach(function (id) {
       var b = document.getElementById(id);
       if (!b) { return; }
       var sortir = brDoitSortir(_brEtat, id, {
         signal: _brSignal(id, b), panneauOuvert: _brPanneauOuvert(id), retenu: b.classList.contains('br-sorti') && _brPointe(b),
-        aide: _brAmpouleDehors, nouveautes: nouveautes, surNouveautes: surNouveautes });
+        aide: _brAmpouleDehors, nouveautes: nouveautes, adieu: !!_brAdieu });
       _brClasse(b, 'br-sorti', sortir);
       if (sortir && nom === 'gauche') { sortisGauche.push(id); }
     });
@@ -107,9 +114,36 @@ function brPlacerBoutons() {
   _brClasse(document.body, 'br-nv-sorti', sortisGauche.indexOf('btnNouveautes') !== -1);
 }
 
+function _brArreterAdieu() {
+  if (_brAdieu) { clearInterval(_brAdieu.minuteur); _brAdieu = null; }
+}
+
+// Le dernier élément vient d'être vu pendant que le haut-parleur est sorti : il commence à se remplir.
+function _brSuivreAdieu(nouveautes) {
+  var b = document.getElementById('btnNouveautes');
+  if (nouveautes > 0) { _brArreterAdieu(); }
+  else if (_brNouveautesAvant > 0 && b && b.classList.contains('br-sorti') && _brEtat.gauche === 'range') {
+    _brArreterAdieu();
+    _brAdieu = { ms: 0, dernier: Date.now(), minuteur: setInterval(_brTicAdieu, 100) };
+  }
+  _brNouveautesAvant = nouveautes;
+}
+
+// Comme pour les autres boutons, le compte à rebours s'arrête tant que la personne est dessus.
+function _brTicAdieu() {
+  var maintenant = Date.now();
+  if (!_brPointe(document.getElementById('btnNouveautes'))) { _brAdieu.ms += maintenant - _brAdieu.dernier; }
+  _brAdieu.dernier = maintenant;
+  if (_brEtat.gauche === 'range' && _brAdieu.ms < BR_DUREE_ADIEU) { brPeindre(); return; }
+  _brArreterAdieu();
+  _brRangeLe.gauche = maintenant;
+  brPlacerBoutons();
+  setTimeout(brPeindre, BR_DUREE_GLISSE + 50);
+}
+
 function _brTemps(nom) { return Date.now() - _brDepart - (_brPause[nom] || 0); }
 
-// Remplit les boutons qui vont se ranger. Le haut-parleur ne se remplit pas tant qu'il a des nouveautés : il ne part pas.
+// Remplit les boutons qui vont se ranger. Le haut-parleur ne se remplit pas tant qu'il a des nouveautés : il ne part pas. Une fois tout vu, il se remplit à son propre rythme.
 function brPeindre() {
   var accueil = _brSurAccueil(), nouveautes = _brNombreNouveautes();
   var reduit = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -121,6 +155,7 @@ function brPeindre() {
       var b = document.getElementById(id);
       if (!b) { return; }
       var p = (id === 'btnNouveautes' && nouveautes > 0) ? 0 : part;
+      if (id === 'btnNouveautes' && _brAdieu) { p = reduit ? 0 : Math.min(1, _brAdieu.ms / BR_DUREE_ADIEU); }
       if (p > 0) { b.style.setProperty('--br-part', (p * 100).toFixed(1) + '%'); }
       _brClasse(b, 'br-remplit', p > 0);
     });
@@ -197,24 +232,50 @@ function _brRentrerAmpoule() {
   brPlacerBoutons();
 }
 
-// Une action de la personne. La souris qui bouge n'en est pas une : quelqu'un qui cherche la déplace sans rien faire.
-function _brNoterAction(ev) {
-  _brDerniereAction = Date.now();
+// Pose ou retire le pulse de l'ampoule sortie, selon que la personne bouge ou non.
+function _brReglerPulseAmpoule() {
+  if (!_brAmpouleDehors) { return; }
+  var b = document.getElementById('btnAide');
+  if (!b) { return; }
+  var oui = brAmpoulePulse({ dehors: true, touchee: _brAmpouleTouchee, immobile: Date.now() - _brDernierMouvement });
+  if (oui === b.classList.contains('aide-pulse-attention')) { return; }
+  if (oui) { if (typeof declencherPulseAide === 'function') { declencherPulseAide(); } }
+  else if (typeof _pulsePersistantLiberer === 'function') { _pulsePersistantLiberer('btnAide'); }
+}
+
+// Un geste de la personne. La souris qui bouge ou la page qui défile calment l'ampoule ; un clic ou une frappe la font rentrer.
+function _brNoterGeste(ev) {
+  if (ev.type === 'mousemove') {
+    var souris = ev.clientX + ',' + ev.clientY;
+    if (souris === _brSouris) { return; }   // la page a bougé sous une souris immobile : ce n'est pas la personne
+    _brSouris = souris;
+  }
+  var maintenant = Date.now();
+  _brDernierMouvement = maintenant;
+  // La souris qui bouge ne repousse pas la sortie de l'ampoule : quelqu'un qui cherche la déplace sans rien faire.
+  if (ev.type !== 'mousemove' && ev.type !== 'touchmove') { _brDerniereAction = maintenant; }
+  if (!_brAmpouleDehors) { return; }
   // Un geste sur l'ampoule elle-même ne la fait pas partir avant le clic.
-  if (ev && ev.target && ev.target.closest && ev.target.closest('#btnAide')) { return; }
-  _brRentrerAmpoule();
+  if (ev.target && ev.target.closest && ev.target.closest('#btnAide')) {
+    if (ev.type === 'click' || ev.type === 'keydown') { _brAmpouleTouchee = true; }
+    _brReglerPulseAmpoule();
+    return;
+  }
+  if (brGesteAmpoule(ev.type, ev.key) === 'partir') { _brRentrerAmpoule(); } else { _brReglerPulseAmpoule(); }
 }
 
 function _brSurveillerAmpoule() {
   if (_brAbsent()) { _brDerniereAction = Date.now(); return; }
   var page = _brRoute();
-  if (_brAmpouleDehors || !brAmpouleDoitSortir(_brEtat, {
-    inactif: Date.now() - _brDerniereAction, accueil: _brSurAccueil(), dejaSortie: !!_brAmpouleVue[page], absent: false })) { return; }
-  _brAmpouleDehors = true;
-  _brAmpouleVue[page] = true;
-  delete _brDebutSignal.btnAide;
-  if (typeof declencherPulseAide === 'function') { declencherPulseAide(); }
-  brPlacerBoutons();
+  if (!_brAmpouleDehors && brAmpouleDoitSortir(_brEtat, {
+    inactif: Date.now() - _brDerniereAction, accueil: _brSurAccueil(), dejaSortie: !!_brAmpouleVue[page], absent: false })) {
+    _brAmpouleDehors = true;
+    _brAmpouleTouchee = false;
+    _brAmpouleVue[page] = true;
+    delete _brDebutSignal.btnAide;
+    brPlacerBoutons();
+  }
+  _brReglerPulseAmpoule();
 }
 
 // Ranger à la main fait taire le groupe : ni clignotement en cours, ni bouton qui ressort aussitôt.
@@ -290,7 +351,7 @@ function brInitialiser() {
   // Changement de page : quitter l'accueil range tout ; le haut-parleur, lui, reste tant qu'il y a du nouveau à voir.
   observer(document.documentElement, { attributes: true, attributeFilter: ['data-route'] }, function () { _brDerniereAction = Date.now(); _brRentrerAmpoule(); brTic(); brPlacerBoutons(); });
   observer(document.documentElement, { attributes: true, attributeFilter: ['data-son-coupe'] }, brAppliquer);
-  ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input', 'scroll'].forEach(function (n) { document.addEventListener(n, _brNoterAction, { capture: true, passive: true }); });
+  ['pointerdown', 'click', 'keydown', 'wheel', 'touchstart', 'touchmove', 'mousemove', 'input', 'scroll'].forEach(function (n) { document.addEventListener(n, _brNoterGeste, { capture: true, passive: true }); });
   // Revenir dans l'application (après l'assistant en ligne, par exemple) repart de zéro.
   document.addEventListener('visibilitychange', function () { _brDerniereAction = Date.now(); });
   window.addEventListener('focus', function () { _brDerniereAction = Date.now(); });

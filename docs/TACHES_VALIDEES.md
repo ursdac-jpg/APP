@@ -16,6 +16,10 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 ---
 
+## [EN RÉSERVE, décision de Denis du 25/12/2026] `[effort : bas]` Refaire le film « Pourquoi tout est publié » seulement quand il devra être retourné pour une autre raison (consigne 1094)
+
+La page « Problèmes corrigés » dit maintenant « les principaux problèmes ». Le film (`videos/gestes/nouveautes-corriges.mp4`, voix Kokoro), son scénario (`docs/video_presentation/court/scenarios/nouveautes-corriges.js`), son résumé écrit (`data/resumesVideos.js`) et le libellé du bouton (`modules/video-presentation/videoPresentation.js`) disent encore « tous les problèmes » et « tout est publié ». Ne pas le refaire pour cette seule phrase : à reprendre ensemble le jour où ce film devra être retourné (écran changé, par exemple).
+
 ## [CLOS - 2026-12-24, validé par Denis] `[effort : moyen]` Aide-mémoire : la présentation, le papier et la couleur au choix (consigne 1054)
 
 « Les mots de mon CV », « Ma fiche de chiffres » et la vue d’ensemble des chiffres, commit `16acbf52`. Les impressions blanches sont corrigées avant (commit `7816797e`). Dernière ligne de la liste de `docs/CHANTIER_DOCUMENTS_REMIS.md`.

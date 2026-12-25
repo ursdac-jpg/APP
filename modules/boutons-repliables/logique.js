@@ -4,7 +4,8 @@
    Règles de la consigne 1017 (20/12/2026, docs/CHANTIER_BOUTONS_ACCUEIL.md, maquette docs/MAQUETTE_BOUTONS_ACCUEIL_2026-12-20.html) :
    - à l'arrivée tout se voit, puis les groupes se rangent l'un après l'autre (droite, Introduction, gauche), une seule fois par visite ;
    - quitter l'accueil range tout ; un clic sur une flèche passe toujours avant l'automatique ;
-   - le haut-parleur reste visible partout tant qu'il y a des nouveautés à voir, et sur sa page même quand il n'y en a plus (consigne 1023, 21/12/2026) ;
+   - le haut-parleur reste visible partout tant qu'il y a des nouveautés à voir (consigne 1023, 21/12/2026) ; dès que tout est vu, il se remplit 5 secondes puis se range, même sur sa page (consigne 1093, 25/12/2026) ;
+   - l'ampoule sortie pulse tant que la personne ne bouge pas, et rentre à son premier clic (consigne 1093) ;
    - un bouton rangé qui a quelque chose à dire sort seul ;
    - les boutons se posent par-dessus la page et ne la poussent jamais.
    ============================================================ */
@@ -35,6 +36,12 @@ var BR_DUREE_SIGNAL = 11000;
 
 // Sans clic, frappe, défilement ni toucher pendant ce temps, l'ampoule d'aide sort (1 min 30, Denis, 20/12/2026).
 var BR_DELAI_AMPOULE = 90000;
+
+// Tout vu : le haut-parleur se remplit pendant ce temps avant de se ranger.
+var BR_DUREE_ADIEU = BR_DUREE_REMPLISSAGE;
+
+// Temps sans le moindre mouvement avant que l'ampoule sortie se remette à pulser.
+var BR_CALME_AMPOULE = 10000;
 
 // Les quatre états d'un groupe : « attente » (visible, pas encore rangé), « range » (rangé tout seul), « range-main » (rangé par la personne), « sorti-main » (ressorti par la personne).
 var BR_ETATS = ['attente', 'range', 'range-main', 'sorti-main'];
@@ -107,14 +114,14 @@ function brPartRemplie(etat, nom, contexte) {
   return Math.max(0, Math.min(1, part || 0));
 }
 
-// Un bouton d'un groupe rangé doit-il sortir seul ? contexte : { signal, panneauOuvert, retenu (déjà sorti et pointé), aide, nouveautes (nombre non lu), surNouveautes (la personne est sur la page des nouveautés) }.
+// Un bouton d'un groupe rangé doit-il sortir seul ? contexte : { signal, panneauOuvert, retenu (déjà sorti et pointé), aide, nouveautes (nombre non lu), adieu (tout vient d'être vu : le haut-parleur se remplit avant de partir) }.
 function brDoitSortir(etat, id, contexte) {
   var nom = brGroupeDe(id), c = contexte || {};
   if (!nom || !brEstRange(etat, nom) || id === 'btnIntroduction') { return false; }
   if (c.signal || c.panneauOuvert || c.retenu) { return true; }
   if (id === 'btnAide') { return !!c.aide; }
-  // Le haut-parleur reste tant qu'il y a du nouveau à voir, et tant que la personne est sur sa page. Après un rangement à la main, il ne revient pas.
-  if (id === 'btnNouveautes') { return etat[nom] === 'range' && (c.nouveautes > 0 || !!c.surNouveautes); }
+  // Le haut-parleur reste tant qu'il y a du nouveau à voir, puis le temps de se remplir. Après un rangement à la main, il ne revient pas.
+  if (id === 'btnNouveautes') { return etat[nom] === 'range' && (c.nouveautes > 0 || !!c.adieu); }
   return false;
 }
 
@@ -122,6 +129,22 @@ function brDoitSortir(etat, id, contexte) {
 function brAmpouleDoitSortir(etat, contexte) {
   var c = contexte || {};
   return brEstRange(etat, 'gauche') && !c.accueil && !c.dejaSortie && !c.absent && c.inactif >= BR_DELAI_AMPOULE;
+}
+
+// L'ampoule sortie doit-elle pulser ? contexte : { dehors, touchee (la personne a cliqué dessus), immobile (ms sans le moindre mouvement) }.
+function brAmpoulePulse(contexte) {
+  var c = contexte || {};
+  return !!c.dehors && !c.touchee && c.immobile >= BR_CALME_AMPOULE;
+}
+
+// Les touches qui servent seulement à se déplacer dans la page : elles ne sont pas une activité.
+var BR_TOUCHES_DEPLACEMENT = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', 'Shift', 'Control', 'Alt', 'AltGraph', 'Meta'];
+
+// Que veut dire ce geste pour l'ampoule ? « partir » : la personne s'engage (clic, frappe) ; « calmer » : elle bouge seulement (souris, défilement, doigt).
+function brGesteAmpoule(type, touche) {
+  if (type === 'click' || type === 'input') { return 'partir'; }
+  if (type === 'keydown') { return BR_TOUCHES_DEPLACEMENT.indexOf(touche) !== -1 ? 'calmer' : 'partir'; }
+  return 'calmer';
 }
 
 // Places des boutons de gauche sortis seuls : contre la flèche, le haut-parleur d'abord, les suivants à côté. Rend { identifiant: rang }.
@@ -144,7 +167,7 @@ function brLibelleFleche(nom, range, sonCoupe) {
 function brEstClassePulse(nomClasse) { return typeof nomClasse === 'string' && /pulse/i.test(nomClasse); }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { BR_GROUPES: BR_GROUPES, BR_NOMS: BR_NOMS, BR_DELAIS: BR_DELAIS, BR_DUREE_SIGNAL: BR_DUREE_SIGNAL, BR_DELAI_AMPOULE: BR_DELAI_AMPOULE, BR_DUREE_REMPLISSAGE: BR_DUREE_REMPLISSAGE, brPartRemplie: brPartRemplie, brAmpouleDoitSortir: brAmpouleDoitSortir, BR_PANNEAU_DU_BOUTON: BR_PANNEAU_DU_BOUTON,
+  module.exports = { BR_GROUPES: BR_GROUPES, BR_NOMS: BR_NOMS, BR_DELAIS: BR_DELAIS, BR_DUREE_SIGNAL: BR_DUREE_SIGNAL, BR_DELAI_AMPOULE: BR_DELAI_AMPOULE, BR_DUREE_REMPLISSAGE: BR_DUREE_REMPLISSAGE, brPartRemplie: brPartRemplie, brAmpouleDoitSortir: brAmpouleDoitSortir, BR_DUREE_ADIEU: BR_DUREE_ADIEU, BR_CALME_AMPOULE: BR_CALME_AMPOULE, brAmpoulePulse: brAmpoulePulse, brGesteAmpoule: brGesteAmpoule,BR_PANNEAU_DU_BOUTON: BR_PANNEAU_DU_BOUTON,
     brGroupeDe: brGroupeDe, brEtatInitial: brEtatInitial, brLireEtat: brLireEtat, brEcrireEtat: brEcrireEtat, brEstRange: brEstRange, brBasculer: brBasculer,
     brRangerSeul: brRangerSeul, brDoitRanger: brDoitRanger, brDoitSortir: brDoitSortir, brPlaces: brPlaces, brLibelleFleche: brLibelleFleche, brEstClassePulse: brEstClassePulse };
 }

@@ -56,8 +56,25 @@ test('un bouton rangé sort seul seulement s\'il a quelque chose à dire', () =>
   assert.ok(!L.brDoitSortir(L.brEtatInitial(), 'btnSessionTransfert', { signal: true }), 'groupe visible : rien à sortir');
   assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 3 }), 'sur toutes les pages tant qu\'il y a du nouveau à voir (consigne 1023)');
   assert.ok(!L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0 }));
-  assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0, surNouveautes: true }), 'tout vu : il reste tant qu\'on est sur la page des nouveautés');
-  assert.ok(!L.brDoitSortir(E('range-main', 'range', 'range'), 'btnNouveautes', { nouveautes: 3, surNouveautes: true }), 'après un rangement à la main il ne revient pas');
+  assert.ok(L.brDoitSortir(range, 'btnNouveautes', { nouveautes: 0, adieu: true }), 'tout vu : il reste le temps de se remplir');
+  assert.ok(!L.brDoitSortir(E('range-main', 'range', 'range'), 'btnNouveautes', { nouveautes: 3, adieu: true }), 'après un rangement à la main il ne revient pas');
+  assert.strictEqual(L.BR_DUREE_ADIEU, 5000);
+});
+
+test('l\'ampoule sortie pulse tant que la personne ne bouge pas (consigne 1093)', () => {
+  const oui = (c) => L.brAmpoulePulse(Object.assign({ dehors: true, touchee: false, immobile: L.BR_CALME_AMPOULE }, c));
+  assert.ok(oui({}));
+  assert.ok(!oui({ immobile: L.BR_CALME_AMPOULE - 1 }), 'elle vient de bouger');
+  assert.ok(!oui({ dehors: false }), 'rangée : rien à faire pulser');
+  assert.ok(!oui({ touchee: true }), 'elle a cliqué dessus');
+});
+
+test('un clic ou une frappe font rentrer l\'ampoule, un mouvement la calme seulement', () => {
+  ['mousemove', 'scroll', 'wheel', 'touchstart', 'touchmove', 'pointerdown'].forEach((t) => assert.strictEqual(L.brGesteAmpoule(t), 'calmer', t));
+  ['click', 'input'].forEach((t) => assert.strictEqual(L.brGesteAmpoule(t), 'partir', t));
+  assert.strictEqual(L.brGesteAmpoule('keydown', 'a'), 'partir');
+  assert.strictEqual(L.brGesteAmpoule('keydown', 'Enter'), 'partir');
+  assert.strictEqual(L.brGesteAmpoule('keydown', 'PageDown'), 'calmer');
 });
 
 test('l\'ampoule sort après 1 min 30 sans action, hors accueil, une fois par page', () => {

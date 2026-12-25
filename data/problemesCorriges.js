@@ -5,10 +5,28 @@
    - `corrige` : ce qui se passe maintenant ;
    - `origine` : 'personne' (la page affiche « Signalé par un utilisateur ») ou 'nous' (défaut repéré par nous : la page n'affiche rien). Dans le doute, 'nous'.
    Jamais le mot « IA » (dire « l'assistant »), jamais de tiret long. Une correction d'un module encore fermé au public n'est pas listée.
-   Le nombre affiché sur l'entrée compte les corrections que la personne n'a pas encore lues (mémoire du « déjà vu », modules/nouveautes/logique.js).
+   Aucun nombre n'est affiché, ni sur le haut-parleur ni sur l'onglet (consigne 741, rappelée le 25/12/2026) : les corrections se lisent en ouvrant l'entrée.
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-24', origine: 'nous', titre: 'Impressions : des pages blanches',
+    signale: 'Certaines impressions sortaient en pages blanches.',
+    corrige: 'Les impressions sortent avec leur contenu.' },
+  { date: '2026-12-24', origine: 'nous', titre: 'CV : le permis',
+    signale: 'Le CV pouvait écrire « Permis B » alors que la catégorie n’avait pas été précisée.',
+    corrige: 'Seul ce que vous indiquez est écrit. Si vous avez déjà un CV enregistré, relisez la ligne du permis.' },
+  { date: '2026-12-24', origine: 'nous', titre: 'Métiers : les intitulés au féminin',
+    signale: 'Un intitulé comme « caissière » ou « vendeuse » pouvait ne proposer aucun métier.',
+    corrige: 'Il est reconnu.' },
+  { date: '2026-12-24', origine: 'nous', titre: 'Qui fait quoi : page en attente',
+    signale: 'La page pouvait rester sur « Chargement ».',
+    corrige: 'Elle s’affiche.' },
+  { date: '2026-12-22', origine: 'nous', titre: 'Mini CV : expériences absentes',
+    signale: 'Après certains modèles, les expériences et les formations n’apparaissaient plus sur le Mini CV.',
+    corrige: 'Elles s’affichent sur tous les modèles de Mini CV.' },
+  { date: '2026-12-19', origine: 'nous', titre: 'CV : une compétence retirée restait',
+    signale: 'Une compétence que vous aviez retirée pouvait rester sur le CV.',
+    corrige: 'Elle n’y figure plus.' },
   { date: '2026-12-16', origine: 'nous', titre: 'Coller la réponse : le même titre écrit deux fois',
     signale: 'À la lettre rapide et sur d’autres écrans, deux titres avec la même icône se suivaient au moment de coller la réponse.',
     corrige: 'Un seul titre reste affiché.' },

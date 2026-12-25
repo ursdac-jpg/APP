@@ -3990,7 +3990,7 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent); }
   50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
 }
-#btnAide.aide-pulse-attention { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
+#btnAide.aide-pulse-attention { animation: pulseAccentPersistant 1.8s ease-in-out infinite; }
 #btnSessionTransfert.aide-pulse-disquette { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
 #btnSessionTransfert.aide-pulse-disquette-verte { animation: pulseAccentPersistant 1.8s ease-in-out 6; }
 /* TACHE (retour Denis 2026-09-19, point 1 -- module "Un regard sur mon CV") :

@@ -2425,3 +2425,8 @@ Règle : pour une carte qui annonce la fin d’un droit, rechercher à chaque ve
 
 - Symptôme : « titre parasite Écriture » compté contre une demande (15/20). Cause : ce mot est l’en-tête du cadre que ChatGPT dessine autour d’un texte rédigé ; il n’est pas dans la réponse.
 - Règle : avant de noter un défaut de forme, regarder la capture d’écran ou copier la réponse seule, jamais le texte de la page entière.
+
+## 9.329 « Problèmes corrigés » oublié pendant neuf jours (2026-12-25)
+
+Symptôme : aucune ligne dans `data/problemesCorriges.js` après le 16/12, alors que des dizaines de défauts étaient corrigés (Denis l'a vu). Cause probable : la règle n'est écrite que dans `TRAVAILLER_AVEC_DENIS.md` et en tête du fichier, pas dans `CLAUDE.md`, et aucun essai ne la surveille.
+- **Règle** : à chaque correction visible, la ligne (ou la raison de ne pas en mettre) dans le même commit ; en fin de séance, comparer le registre des bugs avec la dernière date du fichier.
