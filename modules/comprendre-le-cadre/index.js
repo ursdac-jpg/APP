@@ -1709,13 +1709,15 @@ function _comprendreLeCadreRenduSecondNiveau(c, futur) {
   var bandeau = attente
     ? '<div class="comprendre-le-cadre-disc-bandeau"><i class="bi bi-chat-dots" aria-hidden="true"></i><div><strong>Rien n’est décidé.</strong> Cette mesure est en discussion : elle peut changer ou être abandonnée. Ne faites aucune démarche sur cette seule base.</div></div>'
     : (abandon ? '<div class="comprendre-le-cadre-disc-bandeau comprendre-le-cadre-disc-bandeau--aban"><i class="bi bi-x-circle" aria-hidden="true"></i><div><strong>Cette mesure a été arrêtée ou annulée.</strong> Elle ne s’applique pas.</div></div>'
-    : (futur ? '<div class="comprendre-le-cadre-avenir-bandeau"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><strong>Cette règle n’est pas encore en vigueur.</strong> Ce texte explique ce qui est annoncé. Il peut changer quand le texte officiel paraîtra : relisez-le à ce moment-là.</div></div>' : ''));
+    : (futur ? '<div class="comprendre-le-cadre-avenir-bandeau"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><strong>Cette règle n’est pas encore en vigueur.</strong> ' + (statut === 'confirme'
+        ? 'Le texte officiel est paru : elle s’appliquera à la date indiquée sur la carte.'
+        : 'Ce texte explique ce qui est annoncé. Il peut changer quand le texte officiel paraîtra : relisez-le à ce moment-là.') + '</div></div>' : ''));
   var detail = c.detail && c.detail.length
     ? '<div class="mt-2" data-cc-detail="1">' +
         '<button type="button" class="comprendre-le-cadre-lire-tout" data-cc-lire-detail="1" aria-expanded="false"><span>Lire plus d’informations</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
         '<div data-cc-detail-corps hidden>' + bandeau +
           '<div class="comprendre-le-cadre-avenir-texte">' + _comprendreLeCadreRenduDetail(c.detail) + '</div>' +
-          (futur && !attente && !abandon && !c.ficheLiee ? '<div class="comprendre-le-cadre-avenir-pied"><i class="bi bi-info-circle" aria-hidden="true"></i> Quand ce texte sera acté, il pourra devenir une fiche de « Comprendre le cadre », et ce bouton deviendra « Lire la fiche en entier ».</div>' : '') +
+          (futur && !attente && !abandon && !c.ficheLiee ? '<div class="comprendre-le-cadre-avenir-pied"><i class="bi bi-info-circle" aria-hidden="true"></i> ' + (statut === 'confirme' ? 'Ce changement' : 'Quand ce texte sera acté, il') + ' pourra devenir une fiche de « Comprendre le cadre », et ce bouton deviendra « Lire la fiche en entier ».</div>' : '') +
           _comprendreLeCadreRenduBoutonSignaler('Changement « ' + String(c.titre || '').split('**').join('').slice(0, 80) + ' » (nouveautés)', 'Un montant, une date ou un texte qui a changé ? Dites-le nous : cela aide les autres.') +
           _comprendreLeCadreBoutonReplierHtml('Replier la fiche') +
         '</div></div>'

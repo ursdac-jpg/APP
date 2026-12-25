@@ -2923,6 +2923,58 @@
       }
     },
     {
+      "id": "relire-fiche-rentree-scolaire-montants-2027",
+      "titre": "Rentrée scolaire : reporter les montants 2027 de l'allocation",
+      "date": "2027-07-15",
+      "estimee": true,
+      "pourquoi": "La fiche affiche les montants de la rentrée 2026 et les plafonds 2027 (arrêté du 18/12/2026). Les montants 2027 et une réforme de l'allocation ne sont pas encore connus.",
+      "quoi": "Relire la page Service-Public et le Journal officiel. Reporter les montants 2027, retirer le rappel des plafonds 2026 et signaler à Denis toute réforme.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/budget/budget-aide-rentree-scolaire.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service Public : allocation de rentrée scolaire",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1878"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-25",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "La fiche « L'allocation de rentrée scolaire »"
+        ],
+        "nouveaute": "Non : mise à jour d'une fiche"
+      }
+    },
+    {
+      "id": "verifier-formulaire-agrement-assistant-maternel",
+      "titre": "Assistant maternel : vérifier le nouveau formulaire d'agrément",
+      "date": "2027-02-02",
+      "estimee": false,
+      "pourquoi": "Un arrêté du 22/12/2026 change le formulaire (Cerfa 13394*06) et la liste des pièces au 1er février 2027.",
+      "quoi": "Vérifier sur Service-Public que le nouveau formulaire est en ligne et que la page reprend la liste des pièces. Corriger la carte si la page dit autre chose.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/balayage/2026-12.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service Public : assistant maternel, l'agrément",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F798"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-25",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "La carte « Assistant maternel : un nouveau dossier d'agrément »"
+        ],
+        "nouveaute": "Non : contrôle d'une carte"
+      }
+    },
+    {
       "id": "decret-participation-puma",
       "titre": "À confirmer : la participation payante à la Puma (décret attendu)",
       "date": "2027-03-24",

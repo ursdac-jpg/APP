@@ -1,5 +1,12 @@
 [
  {
+  "id": "budget-aide-rentree-scolaire",
+  "rayon": "budget",
+  "titre": "L’allocation de rentrée scolaire (ARS)",
+  "date": "2026-12-25",
+  "ajoutee": "2026-12-14"
+ },
+ {
   "id": "sante-puma-c2s-et-medecin-traitant",
   "rayon": "sante",
   "titre": "Être couvert pour ses frais de santé : la Puma, la C2S et le médecin traitant",
@@ -1270,13 +1277,6 @@
   "id": "budget-aide-prime-de-naissance",
   "rayon": "budget",
   "titre": "La prime à la naissance",
-  "date": "2026-12-14",
-  "ajoutee": "2026-12-14"
- },
- {
-  "id": "budget-aide-rentree-scolaire",
-  "rayon": "budget",
-  "titre": "L’allocation de rentrée scolaire (ARS)",
   "date": "2026-12-14",
   "ajoutee": "2026-12-14"
  },

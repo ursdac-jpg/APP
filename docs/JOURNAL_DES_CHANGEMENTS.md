@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-25 | Comprendre le cadre | Rentrée scolaire : plafonds de revenus 2027 ajoutés ; nouvelle carte sur le dossier d'agrément d'assistant maternel au 1er février 2027. Sur une carte « Confirmé », le bandeau ne dit plus que le texte officiel est attendu.
 2026-12-24 | Mise en page du CV | quand le CV sur une page ne montre pas toutes les missions, l’écran le dit et propose de les choisir | à condenser
 2026-12-24 | Refaire son CV | les titres « Mes compétences » et « Mon parcours » sont reconnus | à condenser
 2026-12-24 | CV en photo | le métier écrit sur un bandeau de couleur est mieux retrouvé | à condenser

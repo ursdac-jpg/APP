@@ -618,6 +618,7 @@ service-public-capital-deces | https://www.service-public.gouv.fr/particuliers/v
 service-public-allocations-familiales | https://www.service-public.gouv.fr/particuliers/vosdroits/F13213 | 2026-12-14 | national
 service-public-prime-naissance | https://www.service-public.gouv.fr/particuliers/vosdroits/F2550 | 2026-12-14 | national
 service-public-ars | https://www.service-public.gouv.fr/particuliers/vosdroits/F1878 | 2026-12-14 | national
+legifrance-arrete-2026-12-18-plafonds-prestations | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333481 | 2026-12-25 | national
 service-public-pch | https://www.service-public.gouv.fr/particuliers/vosdroits/F14202 | 2026-12-14 | national
 service-public-asi | https://www.service-public.gouv.fr/particuliers/vosdroits/F16940 | 2026-12-14 | national
 service-public-reversion | https://www.service-public.gouv.fr/particuliers/vosdroits/F13104 | 2026-12-14 | national

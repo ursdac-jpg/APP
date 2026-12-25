@@ -437,6 +437,8 @@ test('consigne 426 : texte complet d\'un changement sans fiche (« Lire plus d\'
   const futur = M._comprendreLeCadreRenduCarteChangement(c, '2026-11-17', '', true);
   assert.ok(futur.indexOf('data-cc-lire-detail') !== -1 && futur.indexOf('Lire plus d’informations') !== -1);
   assert.ok(futur.indexOf('pas encore en vigueur') !== -1, 'bandeau jaune quand la date est dans le futur');
+  const paru = M._comprendreLeCadreRenduCarteChangement(Object.assign({}, c, { blocs: blocs.concat([{ type: 'paragraphe', texte: 'Statut : confirmé le 2026-11-01' }]) }), '2026-11-17', '', true);
+  assert.ok(paru.indexOf('Le texte officiel est paru') !== -1 && paru.indexOf('quand le texte officiel paraîtra') === -1 && paru.indexOf('Quand ce texte sera acté') === -1, 'texte paru : le bandeau ne dit plus qu’il est attendu');
   assert.strictEqual(futur.indexOf('Détail'), -1, 'la ligne « Détail » ne s\'affiche jamais telle quelle');
   const passe = M._comprendreLeCadreRenduCarteChangement(Object.assign({}, c, { date: '2026-06-01' }), '2026-11-17', '', true);
   assert.ok(passe.indexOf('data-cc-lire-detail') !== -1 && passe.indexOf('pas encore en vigueur') === -1, 'règle déjà en vigueur : pas de bandeau');

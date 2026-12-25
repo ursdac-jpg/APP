@@ -5,6 +5,7 @@ collecte_le: 2026-09
 sources:
   - "service-public-aides-permis-de-conduire | Quelles aides pour financer le permis de conduire ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F13609 | 2026-09-06"
   - "service-public-credit-conso-reforme-2026 | Service Public : crédits à la consommation, les règles évoluent pour prévenir le surendettement | https://www.service-public.gouv.fr/particuliers/actualites/A18451 | 2026-11-18"
+  - "legifrance-arrete-2026-12-18-plafonds-prestations | Légifrance : arrêté du 18 décembre 2026 sur les plafonds de ressources de certaines prestations familiales (Journal officiel du 24/12/2026) | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333481 | 2026-12-25"
   - "service-public-calendrier-caf | Service Public : Caf, le calendrier 2027 des versements de prestations est paru | https://www.service-public.gouv.fr/particuliers/actualites/A19160 | 2026-11-27"
   - "service-public-decouvert-solvabilite | Service Public : découverts bancaires, la réglementation change le 20 novembre | https://www.service-public.gouv.fr/particuliers/actualites/A18569 | 2026-11-15"
   - "caf-fausse-aide-1366-novembre-2026 | Caf : attention, aucune nouvelle aide de 1 366 euros n’est versée en novembre 2026 | https://www.caf.fr/allocataires/actualites/actualites-nationales/attention-aucune-nouvelle-aide-de-1-366-euros-n-est-versee-par-la-caf-en-novembre-2026 | 2026-11-16"
