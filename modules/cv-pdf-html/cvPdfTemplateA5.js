@@ -139,7 +139,7 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
   if (cle === 'competences' && actions.length) {
     origineIntitule = (typeof _PDF_INTITULES !== 'undefined') ? _PDF_INTITULES.competencesEnAction : origineIntitule;
     titre = (origineIntitule && typeof _pdfLibelle === 'function') ? _pdfLibelle(origineIntitule) : 'Compétences en action';
-    corpsHtml = enListe(actions);
+    corpsHtml = enListe(actions).replace('class="liste-a5"', 'class="liste-a5 actions-a5"');   // des phrases : un modèle à ronds ou à pastilles les garde en liste
   } else if (cle === 'experiences') {
     corpsHtml = (compositionA5.experiences || []).map(function (e) {
       // En « Compétences », les missions sont déjà dites plus haut : l'expérience tient en une ligne.
@@ -166,7 +166,7 @@ function _pdfA5ConstruireRubrique(cle, compositionA5, iconesActives, stylePartie
       // Position des dates (reglage du panneau) : « sous » le poste, « avant » le poste, « a droite » (au bout de la ligne) ; sans choix, comme avant.
       if (oe.positionDates === 'sous') { return '<div class="item-a5"><strong>' + titreHtml + '</strong>' + (datesHtml ? '<div class="item-a5-secondaire">' + datesHtml + '</div>' : '') + _pdfLignesMissions(e.missions) + '</div>'; }
       if (oe.positionDates === 'avant') { return '<div class="item-a5"><strong>' + (datesHtml ? datesHtml + ' : ' : '') + titreHtml + '</strong>' + _pdfLignesMissions(e.missions) + '</div>'; }
-      if (oe.positionDates === 'droite') { return '<div class="item-a5"><div style="display:flex;justify-content:space-between;gap:6px"><strong>' + titreHtml + '</strong>' + (datesHtml ? '<span style="white-space:nowrap">' + datesHtml + '</span>' : '') + '</div>' + _pdfLignesMissions(e.missions) + '</div>'; }
+      if (oe.positionDates === 'droite') { return '<div class="item-a5"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px"><strong style="flex:1 1 9em;min-width:0">' + titreHtml + '</strong>' + (datesHtml ? '<span style="white-space:nowrap">' + datesHtml + '</span>' : '') + '</div>' + _pdfLignesMissions(e.missions) + '</div>'; }
       return '<div class="item-a5"><strong>' + titreHtml + (datesHtml ? ' : ' + datesHtml : '') + '</strong>' + _pdfLignesMissions(e.missions) + '</div>';
     }).join('');
   } else if (cle === 'pratique') {

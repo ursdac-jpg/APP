@@ -67,7 +67,7 @@ var SECTEURS_DETAIL = [
     explication: "La logistique reçoit, range, prépare et expédie les marchandises ; le transport les conduit d'un point à un autre. On y travaille en entrepôt, par exemple à la préparation de commandes ou à la conduite de chariot, ou sur la route, pour la livraison ou le transport de voyageurs. Les employeurs sont des plateformes logistiques, des transporteurs, des enseignes de distribution et des réseaux de transport en commun. Beaucoup de postes sont accessibles avec une formation courte ou un permis dédié.",
     metiersPhares: [
       'preparateur_commandes', 'cariste', 'chauffeur_livreur', 'chauffeur_routier',
-      'manutentionnaire', 'conducteur_bus', 'livreur_velo', 'agent_tri', 'logisticien'
+      'manutentionnaire', 'conducteur_bus', 'livreur_velo', 'logisticien'
     ]
   },
   {
@@ -105,7 +105,7 @@ var SECTEURS_DETAIL = [
     explication: "Ces métiers font fonctionner une organisation depuis un bureau : accueil, courrier, dossiers, comptabilité, gestion du personnel. Le travail se fait surtout sur ordinateur, assis, en journée, avec de la rigueur et de l'organisation. Les employeurs sont des entreprises de tous secteurs, des administrations, des collectivités et des associations. Une formation en secrétariat, en gestion ou en comptabilité ouvre la plupart de ces postes.",
     metiersPhares: [
       'agent_accueil', 'assistant_administratif', 'comptable', 'assistant_rh',
-      'chef_equipe', 'agent_polyvalent_collectivite'
+      'chef_equipe'
     ]
   },
   {
@@ -207,7 +207,7 @@ var INTITULES_POLYVALENTS = {
   'administration': ["Agent administratif polyvalent", "Secrétaire", "Agent d'accueil", "Standardiste", "Agent de saisie", "Agent de classement et d'archivage"],
   'communication-culture': ["Assistant communication", "Community manager junior", "Assistant événementiel", "Agent technique de l'événementiel", "Monteur de stands", "Agent d'accueil culturel"],
   'animalier': ["Auxiliaire animalier", "Aide en élevage", "Employé de refuge animalier", "Employé de pension pour animaux", "Palefrenier polyvalent", "Employé d'animalerie"],
-  'proprete': ["Agent d'entretien polyvalent", "Agent de nettoyage industriel", "Agent de collecte", "Laveur de vitres", "Agent de tri", "Agent de bionettoyage"],
+  'proprete': ["Agent d'entretien polyvalent", "Agent de nettoyage industriel", "Agent de collecte", "Laveur de vitres", "Agent de tri des déchets", "Agent de bionettoyage"],
   'sport-animation': ["Animateur polyvalent", "Agent d'accueil en centre sportif", "Agent d'entretien d'équipements sportifs", "Équipier de parc de loisirs", "Agent d'accueil en camping", "Agent de location de matériel de loisirs"],
   'numerique': ["Technicien de maintenance informatique", "Technicien support utilisateurs", "Technicien systèmes et réseaux", "Technicien de déploiement informatique", "Développeur web junior", "Intégrateur web junior"],
   'banque-assurance-immobilier': ["Assistant administratif en agence", "Chargé d'accueil en agence", "Assistant immobilier", "Assistant commercial", "Assistant de gestion locative", "Employé de gestion"],

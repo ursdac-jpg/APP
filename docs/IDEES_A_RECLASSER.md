@@ -964,3 +964,12 @@ Denis (07/11/2026) : une personne qui doit écrire à une administration ou à u
 - **Détail de l'énergie dans la carte « Inflation » (Denis, 07/12/2026)** : sous « Énergie », ajouter gaz, électricité, gazole, essence et fioul (comme « dont produits frais » sous l'alimentation), avec un exemple parlant (« ce qui coûtait 100 € il y a un an coûte environ ... ») et un bouton vers la fiche chèque énergie et factures impayées. Source déjà utilisée : résultats définitifs de l'Insee (milieu de mois, pas dans l'estimation provisoire : afficher le mois du détail). Pas de prix en euros au litre ou au kWh tenus à la main (périmés trop vite). Maquette avant code ; bon moment : parution du 11/12/2026.
 
 - **Aides à l'embauche et RQTH (Denis, 15/12/2026).** Faire comprendre aux personnes reconnues travailleur handicapé (et aux alternants, apprentis, contrats aidés) qu'un employeur peut toucher des aides en les embauchant, et expliquer l'obligation d'emploi (grandes entreprises, PME, TPE). Rien n'existe encore côté personne ; côté employeur : fiches `employeurs-aides-a-embauche`, `handicap-obligation-emploi-lourdeur`, `former-se-former-avant-l-embauche` (POEI et POEC), `accompagnement-geiq`. Analyse et recommandation données à Denis le 15/12/2026 ; décision en attente.
+
+## Autres données de France Travail (catalogue lu le 24/12/2026 ; DÉCIDÉ : les trois, dans l’ordre, consigne 1076)
+
+Licence ouverte, à relever par programme (photo rafraîchie par Denis, jamais en direct : la clé ne peut pas être dans l'application).
+0. Fiches métiers (25/12/2026, comparé au paquet ROME du poste) : les types d’entreprises (secteurs NAF) et les secteurs d’activité qui emploient chaque métier sont disponibles sans compte et ne sont pas affichés. **FAIT le 25/12/2026** (partie « Qui emploie ce métier ? », bloc « Salaire et emploi » de la fiche « Au quotidien »).
+1. FAIT (25/12/2026, par domaine de formation). Sortants de formation : accès à l’emploi 6 mois après.
+2. Territoire (département, région) : demandeurs d'emploi, embauches, offres (« Marché du travail ») ; population, établissements et salariés par secteur, dynamisme (« Informations sur un territoire »).
+3. Accès à l'emploi à 6 mois par métier recherché (« Accès à l'emploi des demandeurs d'emploi ») : à présenter avec douceur.
+Demandent un petit serveur (hors de portée d'une application statique) : La Bonne Boîte, Mes évènements emploi, offres en direct (contrat), avis Anotéa.

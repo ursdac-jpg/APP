@@ -92,16 +92,19 @@ function _synBlocPassage2(etat) {
 
 // Le calcul du passage 3 (liste honnête, départage) : UNE seule fonction pour la page et pour la demande à l'assistant (jamais deux calculs).
 function _synCalculP3(c) {
-  var liste = cmlMetiersPourLettres(c.lettresPourMetiers);
+  var liste = gmSansEcartes(cmlMetiersPourLettres(c.lettresPourMetiers), function (x) { return x.metier.nom; });
   // Honnêteté sur les listes courtes (A1c) : peu de métiers ont les deux premières lettres → on le dit, et on ne complète pas par des métiers qui n'en ont qu'une.
   var hon = synListeHonnete(liste, c.lettresPourMetiers, SYN_NB_METIERS_AFFICHES[3]);
   // Départage (A1b, A1d) : les métiers en lice sont ceux qui ont vos lettres exactes ; les réponses de la personne les classent, l'égalité est montrée ensemble.
   var aff = synEtat().aff;
-  var entrees = hon.proches.map(function (x) {
+  // Peu d’offres : à part. Quand tous les métiers aux mêmes lettres en ont peu, ils restent la liste (jamais de liste vide).
+  var sep = cmlSeparerPeuOffres(hon.proches, cmvExerceDeja);
+  var enLice = sep.courants.length ? sep.courants : sep.rares, aPart = sep.courants.length ? sep.rares : [];
+  var entrees = enLice.map(function (x) {
     return { nom: x.metier.nom, rome: x.metier.rome, lettres: x.lettres, secteur: x.metier.secteur, niveau: x.niveau, tags: (typeof CONDITIONS_ROME !== 'undefined' && CONDITIONS_ROME.parCode[x.metier.rome]) || [] };
   });
   var classee = synClasserDepartage(entrees, hon.lettres, aff.reponses, aff.secteurs);
-  return { hon: hon, aff: aff, entrees: entrees, classee: classee };
+  return { hon: hon, aff: aff, entrees: entrees, classee: classee, aPart: aPart, toutesRares: !sep.courants.length && sep.rares.length > 0 };
 }
 
 function _synBlocPassage3(etat) {
@@ -139,6 +142,8 @@ function _synBlocPassage3(etat) {
   } else {
     h += '<p class="cml-note mb-1 mt-2"><b>' + hon.nb + ' métiers</b> ont ' + vosLettres + ' (' + lettresDites + '). Voici les premiers' + (synTexteReponsesDepartage(aff.reponses, aff.secteurs) ? ', dans l’ordre d’après vos réponses' : ', à égalité tant que vous n’avez rien précisé') + '. Retenez celui qui vous attire le plus (un seul) :</p>';
   }
+  if (P3.aPart.length) { h += '<p class="cml-note mb-1">' + cmvNombre(P3.aPart.length) + (P3.aPart.length > 1 ? ' de ces métiers ont peu d’offres : ils sont' : ' de ces métiers a peu d’offres : il est') + ' à part, plus bas.</p>'; }
+  if (P3.toutesRares) { h += '<p class="cml-note mb-1">Tous ces métiers ont peu d’offres chez France Travail (moins de ' + CML_SEUIL_OFFRES + ' en France sur trois mois). Parlez-en avec une personne du métier avant de vous lancer.</p>'; }
   h += _synBlocFiltreFormation(3, ap3.caches);
   h += groupes.montres.map(function (g) {
     var lignes = g.items.map(_synLigneMetierDepartage).join('');
@@ -147,12 +152,13 @@ function _synBlocPassage3(etat) {
       (g.tous.length > g.items.length ? ' Les autres sont dans la liste complète plus bas.' : '') + '</p>' + lignes + '</div>';
   }).join('');
   h += _synBlocAffiner(entrees, aff);
+  h += cmvBlocPeuOffres(P3.aPart, etat, 'syn', function (x) { return _synLigneMetier(3, x.metier.nom, x.metier.rome, '<span class="cml-let">' + cmvLettres(x.lettres) + '</span>', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(x.niveau) + '</span>' + cmvInfosPeuOffres(x.metier)); });
   h += '<details class="cml-depli"><summary>Pourquoi ces métiers, et dans cet ordre ?</summary><div class="corps">' +
     '<p>France Travail donne à chaque métier une ou deux lettres. Un métier est retenu quand <b>ses lettres retombent sur les vôtres, dans le même ordre</b> : sa première lettre compte plus que la seconde, et vos premières lettres comptent plus que les suivantes.</p>' +
     '<p>Pour départager les métiers qui ont les mêmes lettres, l’application regarde, dans cet ordre :</p><ol><li>les lettres exactes ;</li><li>vos réponses aux questions « Affiner mes métiers » : chaque réponse que le métier retrouve compte pour un ;</li><li>si tout est égal, les métiers sont montrés ensemble, « à égalité », sans qu’aucun soit placé avant l’autre.</li></ol>' +
     '<p><b>Le niveau d’études ne joue jamais dans cet ordre.</b> Un métier qui demande plus d’études peut arriver en premier si vos lettres et vos réponses y mènent. L’écart de niveau est regardé ensuite, dans la lecture.</p>' +
     '<p class="mb-0">Les lettres et les conditions de travail des métiers sont approximatives : un métier peut s’exercer autrement selon l’employeur.</p></div></details>' +
-    (classee.length > 1 ? '<details class="cml-depli"><summary>Voir les ' + classee.length + ' métiers qui ont mes lettres, dans l’ordre actuel</summary><div class="corps"><ol class="mb-0">' +
+    (classee.length > 1 ? '<details class="cml-depli"><summary>Voir les ' + classee.length + ' métiers de cette liste, dans l’ordre actuel</summary><div class="corps"><ol class="mb-0">' +
       classee.map(function (x) { return '<li>' + cmvE(x.nom) + ' <span class="cml-note">(' + cmvE(x.secteur) + (x.pts ? ', ' + x.pts + ' réponse' + (x.pts > 1 ? 's' : '') + ' retrouvée' + (x.pts > 1 ? 's' : '') : '') + ')</span></li>'; }).join('') + '</ol></div></details>' : '') +
     '<div style="margin-top:.6rem"><button type="button" class="btn btn-outline-primary" data-cml="aller" data-vue="resultat"><i class="bi bi-hexagon" aria-hidden="true"></i> Revoir mon résultat en détail</button></div>';
   return h + '</div>';
@@ -196,6 +202,7 @@ function _synBlocAffiner(entrees, aff) {
 var SYN_TOP = { p2: 30, p3: 60 };
 var SYN_NOMS_CLES = { activites: 'avec qui ou quoi', actions: 'ce que je fais', environnement: 'où' };
 
+function _synCourantsDAbord(liste) { var sep = cmlSeparerPeuOffres(liste, cmvExerceDeja); return sep.courants.concat(sep.rares); }
 // misDeCote = numéros des passages que la personne a mis de côté (étape 2, consigne 543) : leurs listes sont vides. Sans second argument, rien n'est mis de côté (la page « Ma synthèse » montre tout).
 function _synListesPassages(etat, misDeCote) {
   var cote = Array.isArray(misDeCote) ? misDeCote : [];
@@ -203,7 +210,7 @@ function _synListesPassages(etat, misDeCote) {
   var N = (cote.indexOf(2) === -1 && typeof _cmaNombreChoix === 'function') ? _cmaNombreChoix(etat) : 0;
   var l2 = N > 0 ? _cmaListeMetiers(etat).slice(0, SYN_TOP.p2).map(function (m) { return { nom: m.nom, score: Math.round(m.score || 0) }; }) : [];
   var q = cote.indexOf(3) === -1 ? (etat.q && etat.q.resultat) : null;
-  var l3 = (q && q.calcul.etat !== 'peu_reponses') ? cmlMetiersPourLettres(q.calcul.lettresPourMetiers).slice(0, SYN_TOP.p3).map(function (x) { return { nom: x.metier.nom }; }) : [];
+  var l3 = (q && q.calcul.etat !== 'peu_reponses') ? _synCourantsDAbord(gmSansEcartes(cmlMetiersPourLettres(q.calcul.lettresPourMetiers), function (x) { return x.metier.nom; })).slice(0, SYN_TOP.p3).map(function (x) { return { nom: x.metier.nom }; }) : [];
   var dans = function (liste, r) { return liste.some(function (x) { return synNormaliser(x.nom) === synNormaliser(r.nom); }); };
   if (N > 0 && r2 && !dans(l2, r2)) { l2.push({ nom: r2.nom, score: null }); }
   if (q && r3 && !dans(l3, r3)) { l3.push({ nom: r3.nom }); }

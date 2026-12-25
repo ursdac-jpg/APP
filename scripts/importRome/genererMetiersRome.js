@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { chargerRome, empreinte, libelleSavoirEtre } = require('./lireRome.js');
+const { chargerRome, empreinte, libelleSavoirEtre, texteAcces } = require('./lireRome.js');
 const T = require('./tablesRome.js');
 const TC = require('./tablesCompetences.js');
 const { niveauAcces } = require('./niveauxAcces.js');
@@ -388,7 +388,7 @@ const clesMacros = [];
     const e = {};
     if (f.intro) { e.d = net(f.intro); compte.intro++; }
     if (f.missions.length) { e.m = f.missions.map(net); compte.missions += e.m.length; }
-    if (f.acces) { e.a = net(f.acces); }
+    if (f.accesPhrases) { e.a = f.accesPhrases.map((p) => net(texteAcces(p))).join('\n'); }
     if (f.reglemente) { e.r = 1; compte.reglementes++; }
     // Compétences détaillées regroupées par macro-compétence : [numéro de la macro, nombre de « cœur de métier » (placés en premier), [libellés]], macros classées par poids
     const groupes = {};

@@ -41,7 +41,7 @@ var CATALOGUE_ENVIRONNEMENTS_TRAVAIL = [
     items: [
       { id: 'bureau', label: 'Bureau', icon: '🏢', categorie: 'En intérieur',
         savoirFaire: ['Bureautique', 'Gestion administrative'], savoirEtre: ['Organisation'],
-        savoirs: [], metiers: ['Assistant administratif', 'Comptable / Assistant comptable'] },
+        savoirs: [], metiers: ['Assistant administratif', 'Comptable'] },
       { id: 'usine', label: 'Usine / Atelier / Site industriel', icon: '🏭', categorie: 'En intérieur',
         savoirFaire: ['Technique'], savoirEtre: ['Sécurité', 'Rigueur'],
         savoirs: ['Normes de sécurité industrielle'], metiers: ['Agent de production', 'Opérateur d\'usinage (commande numérique)'] },
@@ -53,10 +53,10 @@ var CATALOGUE_ENVIRONNEMENTS_TRAVAIL = [
         savoirs: [], metiers: ['Aide-soignant', 'Agent de service hospitalier (ASH)'] },
       { id: 'ecole_formation', label: 'École / Centre de formation', icon: '🏫', categorie: 'En intérieur',
         savoirFaire: ['Formation', 'Transmission'], savoirEtre: ['Pédagogie', 'Patience'],
-        savoirs: [], metiers: ['Formateur / Éducateur', 'Animateur'] },
+        savoirs: [], metiers: ['Formateur', 'Animateur'] },
       { id: 'cuisine', label: 'Restaurant / Cuisine', icon: '🍽', categorie: 'En intérieur',
         savoirFaire: ['Cuisine'], savoirEtre: ['Respect des normes'],
-        savoirs: ['Règles d\'hygiène alimentaire (HACCP)'], metiers: ['Cuisinier / Commis de cuisine', 'Serveur en restauration'] },
+        savoirs: ['Règles d\'hygiène alimentaire (HACCP)'], metiers: ['Cuisinier', 'Serveur en restauration'] },
       { id: 'hotel', label: 'Hôtel', icon: '🏨', categorie: 'En intérieur',
         savoirFaire: [], savoirEtre: ['Accueil', 'Sens du service'],
         savoirs: [], metiers: ['Réceptionniste en hôtellerie', 'Employé d\'étage en hôtellerie'] },
@@ -107,10 +107,10 @@ var CATALOGUE_ENVIRONNEMENTS_TRAVAIL = [
         savoirs: [], metiers: ['Ouvrier paysagiste / Jardinier', 'Manœuvre / Aide de chantier'] },
       { id: 'exploitation_agricole', label: 'Exploitation agricole', icon: '🚜', categorie: 'En extérieur',
         savoirFaire: ['Travail manuel'], savoirEtre: ['Endurance', 'Adaptabilité'],
-        savoirs: [], metiers: ['Ouvrier agricole / viticole', 'Conducteur d\'engins agricoles'] },
+        savoirs: [], metiers: ['Ouvrier agricole', 'Conducteur d\'engins agricoles'] },
       { id: 'espaces_verts', label: 'Espaces verts / Nature', icon: '🌲', categorie: 'En extérieur',
         savoirFaire: ['Travail manuel'], savoirEtre: ['Endurance'],
-        savoirs: [], metiers: ['Ouvrier paysagiste / Jardinier', 'Ouvrier horticole / Maraîcher'] },
+        savoirs: [], metiers: ['Ouvrier paysagiste / Jardinier', 'Ouvrier horticole'] },
       { id: 'evenementiel', label: 'Salle de spectacle / Événementiel', icon: '🎭', categorie: 'En extérieur',
         savoirFaire: [], savoirEtre: ['Organisation', 'Adaptabilité', 'Sens du service'],
         savoirs: [], metiers: ['Animateur'] },
@@ -134,7 +134,7 @@ var CATALOGUE_ENVIRONNEMENTS_TRAVAIL = [
         savoirs: ['Code de la route'], metiers: ['Chauffeur routier', 'Chauffeur-livreur'] },
       { id: 'entrepot_logistique', label: 'Entrepôt / Plateforme logistique', icon: '📦', categorie: 'En déplacement',
         savoirFaire: ['Gestion des stocks', 'Logistique'], savoirEtre: ['Rigueur'],
-        savoirs: [], metiers: ['Préparateur de commandes / Magasinier', 'Cariste', 'Manutentionnaire / Agent de quai'] }
+        savoirs: [], metiers: ['Préparateur de commandes', 'Cariste', 'Manutentionnaire / Agent de quai'] }
     ]
   }
 ];

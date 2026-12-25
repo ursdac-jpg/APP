@@ -198,7 +198,7 @@ function _pdfA5Coordonnees(objetCV, ctx) {
   var ville = [_pdfFormaterVille(identite.ville), identite.codePostal ? '(' + identite.codePostal + ')' : ''].filter(Boolean).join(' ');
   var icone = function (n) { return ctx.iconesCoordonnees ? _pdfIconeSvg(n) : ''; };
   return (identite.telephone ? '<p class="coord-a5 tel-a5">' + icone('telephone') + _pdfEscaperHtml(identite.telephone) + '</p>' : '') +
-    (identite.email ? '<p class="coord-a5 mail-a5">' + icone('email') + _pdfEscaperHtml(identite.email) + '</p>' : '') +
+    (identite.email ? '<p class="coord-a5 mail-a5">' + icone('email') + _pdfEscaperHtml(identite.email).replace('@', '@<wbr>') + '</p>' : '') +
     (ville ? '<p class="coord-a5">' + icone('localisation') + _pdfEscaperHtml(ville) + '</p>' : '');
 }
 function _pdfA5Identite(objetCV) { return objetCV.identite || {}; }
@@ -316,7 +316,7 @@ function _pdfA5ModeleConstruire(objetCV, composition, ctx) {
       var ville = [_pdfFormaterVille(identite.ville), identite.codePostal ? '(' + identite.codePostal + ')' : ''].filter(Boolean).join(' ');
       var lignes = (ville ? ['<p class="coord-a5">' + _pdfEscaperHtml(ville) + '</p>'] : []).concat(pratique.map(function (l) { return '<p>' + _pdfEscaperHtml(l) + '</p>'; }));
       interieur += '<div class="bas-a5"><div class="bas-g">' + (identite.telephone ? '<p class="coord-a5 tel-a5">' + _pdfEscaperHtml(identite.telephone) + '</p>' : '') +
-        (identite.email ? '<p class="coord-a5 mail-a5">' + _pdfEscaperHtml(identite.email) + '</p>' : '') + '</div><div class="bas-d">' + lignes.join('') + '</div></div>';
+        (identite.email ? '<p class="coord-a5 mail-a5">' + _pdfEscaperHtml(identite.email).replace('@', '@<wbr>') + '</p>' : '') + '</div><div class="bas-d">' + lignes.join('') + '</div></div>';
     }
   }
 
@@ -436,8 +436,8 @@ function _pdfA5ModelesCss(ctx, cv, bordPoly) {
     P + ' .pied-a5 { padding: 0 ' + mm(9) + ' ' + mm(5) + '; }' +
     P + ' .notes-a5 { border: .4mm dashed #777; border-radius: 2mm; min-height: ' + (paysage ? '9mm' : '14mm') + '; padding: 1.5mm 2.5mm; font-size: .85em; color: #555; }' +
     // Titres choisis par la personne
-    P + '.titres-ruban .corps-a5 h2, ' + P + '.titres-ruban .principal-a5 h2 { background: ' + fdH + '; color: #fff; border: 0; padding: .7mm 6mm .7mm 3mm; width: fit-content; max-width: 100%; clip-path: polygon(0 0, 100% 0, calc(100% - 3mm) 50%, 100% 100%, 0 100%); }' +
-    P + '.titres-pilule .corps-a5 h2, ' + P + '.titres-pilule .principal-a5 h2 { background: ' + clair + '; color: ' + cv + '; border: 0; border-radius: 8mm; padding: .7mm 4mm; width: fit-content; max-width: 100%; }' +
+    P + '.titres-ruban .corps-a5 h2, ' + P + '.titres-ruban .principal-a5 h2 { background: ' + fdH + '; color: #fff; border: 0; letter-spacing: .02em; overflow-wrap: anywhere; padding: .7mm 6mm .7mm 3mm; width: fit-content; max-width: 100%; clip-path: polygon(0 0, 100% 0, calc(100% - 3mm) 50%, 100% 100%, 0 100%); }' +
+    P + '.titres-pilule .corps-a5 h2, ' + P + '.titres-pilule .principal-a5 h2 { background: ' + clair + '; color: ' + cv + '; border: 0; letter-spacing: .02em; overflow-wrap: anywhere; border-radius: 8mm; padding: .7mm 4mm; width: fit-content; max-width: 100%; }' +
     P + '.titres-nus h2 { border-bottom: 0; }' +
     P + '.lecture-guidee-a5 .nom-a5 { color: ' + cv + '; }';
 
@@ -677,8 +677,9 @@ function _pdfA5ModelesCss(ctx, cv, bordPoly) {
       P + ' .droite-a5 .photo-conteneur-a5 { width: ' + (paysage ? '15mm' : '18mm') + '; height: ' + (paysage ? '15mm' : '18mm') + '; }' +
       P + ' .droite-a5 .tel-a5 { font-size: 1.05em; }' +
       P + ' .droite-a5 .mail-a5 { font-size: ' + (paysage ? '1em' : '.84em') + '; }' +
-      P + ' .corps-a5 h2 { font-family: Arial, sans-serif; font-size: .72em; letter-spacing: .16em; border-bottom: .4mm solid ' + cv + '; }' +
-      P + ' .corps-a5.deux-zones > .zg { flex: 1.65; }' +
+      P + ' .corps-a5 h2 { font-family: Arial, sans-serif; font-size: .72em; letter-spacing: .1em; border-bottom: .4mm solid ' + cv + '; }' +
+      P + ' .corps-a5 > .zd h2 { font-size: .66em; letter-spacing: 0; }' + P + '.remplie-a5 .corps-a5 > .zd h2 { font-size: min(.95em, 5.2mm); }' +   // colonne étroite : « MES COMPÉTENCES » doit y tenir en entier
+      P + ' .corps-a5.deux-zones > .zg { flex: 1.45; }' +
       P + ' .corps-a5.deux-zones > .zd { flex: 1; background: ' + _pdfA5Teinte(cv, 0.11) + '; padding: ' + mm(3) + '; align-self: flex-start; }' +
       P + ' .item-a5-secondaire { font-style: italic; color: ' + cv + '; }' +
       P + ' .liste-a5 li::before { background: ' + encreJ + '; }';
@@ -814,6 +815,14 @@ function _pdfA5ModelesCss(ctx, cv, bordPoly) {
     css += P + '.photo-a-cote.avec-photo .tete-a5 { flex-direction: row; gap: ' + mm(6) + '; text-align: left; }';
     css += P + '.photo-a-cote.avec-photo .tete-a5 > .infos-a5 { flex: 0 1 auto; }';
   }
+  // Dernier recours quand la feuille déborde encore au plus petit texte (classe `serre-a5`, posée par _pdfA5AjusterALaPage) : lignes et blancs resserrés,
+  // photo un peu plus petite (« Ticket de caisse » et « Plan de métro » passaient sur 2 pages avec un CV bien rempli, 25/12/2026).
+  css += P + '.serre-a5 p, ' + P + '.serre-a5 li { line-height: 1.14 !important; }' +
+    P + '.serre-a5 h2 { margin-bottom: ' + mm(0.6) + ' !important; }' +
+    P + '.serre-a5 .rubrique-a5 { padding-top: ' + mm(0.8) + ' !important; }' +
+    P + '.serre-a5 .item-a5 { margin-bottom: ' + mm(0.6) + ' !important; }' +
+    P + '.serre-a5 .colonne-a5 { row-gap: ' + mm(1) + ' !important; }' +
+    P + '.serre-a5 .photo-conteneur-a5 { width: 15mm !important; height: 15mm !important; }';
   // Ordre du texte dans le PDF (lecture par les logiciels de tri), sans changer le dessin : même principe que _PDF_COMPLET_ORDRE (cvPdfCompletModeles.js).
   if (_pdfModeleA5SeulementPdf(id)) { css += P + ' .groupe-rubrique { isolation: isolate; }'; }
   if (id === 'bento') {
@@ -852,7 +861,7 @@ function _pdfA5AjusterALaPage(racine) {
   Array.prototype.forEach.call(racine.querySelectorAll('.page-a5.ma5'), function (page) {
     var vue = page.ownerDocument.defaultView;
     page.style.fontSize = '';
-    page.classList.remove('photo-a-cote', 'remplie-a5');
+    page.classList.remove('photo-a-cote', 'remplie-a5', 'serre-a5');
     var vide = agrandir ? _pdfA5PlaceVide(page) : 0;
     if (agrandir) { page.classList.add('remplie-a5'); }
     var maxi = parseFloat(vue.getComputedStyle(page).minHeight);
@@ -876,6 +885,8 @@ function _pdfA5AjusterALaPage(racine) {
       page.style.fontSize = '';
       serrer(11.3);
     }
+    // Toujours trop haut : on resserre les lignes et les blancs, puis on reprend la plus grande taille de texte qui tient.
+    if (depasse()) { page.classList.add('serre-a5'); taille = depart; page.style.fontSize = ''; serrer(11.3); }
     // Place libre : le texte grandit par petits pas, jusqu'à toucher le bas (ou un bord : un mot long ne doit jamais sortir de la feuille).
     var avant = parseFloat(vue.getComputedStyle(page).fontSize), courante = avant;
     if (agrandir && maxi > 0 && !depasse()) {

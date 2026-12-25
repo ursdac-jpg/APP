@@ -157,6 +157,11 @@ test('second niveau : texte précis tant que le suivi a moins de 6 mois, phrase 
   assert.equal(_lexiqueRenduCorpsSecondNiveau({ id: 'sans', corps: 'Texte <b>brut</b>.' }, '2027-06-01'), '<p class="mb-0">Texte &lt;b&gt;brut&lt;/b&gt;.</p>');
 });
 
+test('second niveau : un retour à la ligne ouvre un nouveau paragraphe', () => {
+  const rendu = _lexiqueRenduCorpsSecondNiveau({ id: 'deux', corps: 'Première ligne.\nSeconde ligne.' }, '2026-12-24');
+  assert.equal(rendu, '<p class="mb-1">Première ligne.</p><p class="mb-0">Seconde ligne.</p>');
+});
+
 // Mot proche proposé quand la recherche ne trouve rien (24/12/2026).
 test('mot proche : une faute de frappe retrouve la fiche, un mot sans voisin ne propose rien', () => {
   // Fichier sans export : lu comme le navigateur le lit.

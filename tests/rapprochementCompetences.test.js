@@ -74,7 +74,7 @@ test('profil de cuisinier fait de compétences seules : aucune fiche sans rappor
   const profil = { actions: [], activites: [], environnement: [], savoirs: [],
     savoirFaire: ['Préparation de commandes', 'Gestion de caisse', 'Entraide', 'Rapidité', "Règles d'hygiène", 'Cuisine', 'Service en salle'], savoirEtre: ['Travail en équipe', 'Polyvalence'] };
   const noms = M.rechercherMetiers(profil, 5000).map((m) => m.nom);
-  const rang = noms.indexOf('Cuisinier / Commis de cuisine');
+  const rang = noms.indexOf('Cuisinier');
   assert.ok(rang !== -1 && rang <= 2, 'le Cuisinier doit être dans les 3 premiers, rang trouvé : ' + rang);
   ['Courtier affrètement maritime', 'Pêcheur sous-marin'].forEach((n) => assert.ok(noms.indexOf(n) === -1 || noms.indexOf(n) > rang, n + ' ne doit pas passer devant le Cuisinier'));
 });

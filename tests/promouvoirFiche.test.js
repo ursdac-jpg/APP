@@ -24,7 +24,7 @@ test('promouvoirFiche : la fiche passe du fichier généré au fichier à la mai
   assert.equal(fiche.argumentsCV.length, 0);
   assert.equal(generees.filter((m) => m.rome === 'N4406').length, 0, 'plus dans le fichier généré');
   assert.equal(base.filter((m) => m.rome === 'N4406').length, 1, 'une seule fois dans la base unique');
-  assert.equal(detaillees.length, 136);
+  assert.equal(detaillees.length, 134);
 });
 
 test('promouvoirFiche : retrouve la fiche par code, identifiant ou nom ; refuse une fiche déjà à la main', () => {

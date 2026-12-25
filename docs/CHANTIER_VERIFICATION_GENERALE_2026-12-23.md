@@ -29,12 +29,12 @@ Carnet de suivi de ce chantier. Tout ce qui est vérifié, noté, trouvé et pro
 ## Découpage
 
 ### Phase 1 `[effort : haut]` : prompts (lecture seule)
-- [ ] Lettres (5 demandes) : notes, causes, ce que chaque correction apporterait, et solutions hors prompt si la note plafonne.
+- [x] Lettres (5 demandes) : notes, causes, ce que chaque correction apporterait, et solutions hors prompt si la note plafonne. **Fait le 23 et 24/12** ; lettres laissées telles quelles sur décision de Denis (consigne 1066).
 - [ ] Les autres demandes, avec des profils nouveaux et plus difficiles (parcours vide, très long, incohérent, consigne glissée).
 
 ### Phase 2 `[effort : haut]` : parcours de bout en bout (lecture seule)
 Une note sur 20, les choix essayés un par un, la page d'introduction comparée au module, les passages faibles et leurs solutions.
-- [ ] Mes documents (créer, reprendre, candidature express, garder et compléter, reformuler, sans assistant)
+- [x] Mes documents (créer, reprendre, candidature express, garder et compléter, reformuler, sans assistant) **Fait le 24/12** (voir « Reste à faire avant les vidéos »).
 - [x] Préparer (lettre, entretien, un CV plusieurs métiers) (24/12)
 - [x] Analyser ma candidature, regards, mots du CV, cohérence (23/12)
 - [x] Explorer les métiers, découvrir ses compétences, ce qui compte pour moi, comparer mes pistes (24/12)
@@ -46,23 +46,23 @@ Une note sur 20, les choix essayés un par un, la page d'introduction comparée 
 - [ ] Tourner les vidéos : **en tout dernier** (décision de Denis du 24/12), une fois tous les autres points traités.
 
 ### Phase 4 `[effort : haut]` : corrections (après accord de Denis et fin de l'autre fenêtre)
-- [ ] Bugs sans choix à trancher
-- [ ] Prompts validés par Denis
+- [x] Bugs sans choix à trancher **Fait** (24 et 25/12).
+- [x] Prompts validés par Denis **Fait le 24/12** (consignes 1064 à 1066).
 
 ### Phase 5 `[effort : haut]` : vitesse et clignotements du CV
-- [ ] Mesurer (temps de réponse de chaque réglage), puis corriger.
+- [x] Mesurer (temps de réponse de chaque réglage), puis corriger. **Fait le 24/12**.
 
 ### Phase 6 `[effort : haut]` : nettoyage du code
 - [x] Liste de ce qui est inutile, avec la preuve pour chaque élément. **Fait le 24/12** : voir `docs/CODE_RETIRE_2026-12-24.md`.
 - [x] Retrait par petits lots après accord, tests et navigateur entre chaque. **Fait le 24/12** après accord : 113 fonctions, 4 demandes, 1 film ; 47 fonctions gardées pour les tests.
 
 ### Phase 7 `[effort : moyen]` : ménage des tâches (demandé en cours de séance, à la fin)
-- [ ] Pour chaque tâche encore notée à faire (registre des consignes, tâches validées, chantiers, reste à faire) : vérifier dans le code et dans Git si elle est faite, et la marquer close partout où elle figure.
-- [ ] Noter cette vérification elle-même comme faite. Règle confirmée : toute tâche accomplie est notée accomplie, dans le même passage.
+- [x] Pour chaque tâche encore notée à faire (registre des consignes, tâches validées, chantiers, reste à faire) : vérifier dans le code et dans Git si elle est faite, et la marquer close partout où elle figure. **Fait le 24/12** : liste unique.
+- [x] Noter cette vérification elle-même comme faite. Règle confirmée : toute tâche accomplie est notée accomplie, dans le même passage. **Fait le 25/12**.
 
 ### Phase 8 `[effort : haut]` : veille législative (tout à la fin)
-- [ ] Budget et textes votés, proposés ou annoncés le 23/12 et depuis la dernière veille : vérifiés sur les sources officielles.
-- [ ] Remettre à Denis les informations utiles pour ses fiches, et la veille d'information.
+- [x] Budget et textes votés, proposés ou annoncés le 23/12 et depuis la dernière veille : vérifiés sur les sources officielles. **Fait le 25/12** (voir la nuit du 25/12).
+- [x] Remettre à Denis les informations utiles pour ses fiches, et la veille d'information. **Fait le 25/12**.
 
 ## Résultats
 
@@ -524,5 +524,35 @@ Décision de Denis du 24/12 : les vidéos ferment le chantier. Tout le reste pas
 ### 3. Pour finir, dans cet ordre
 
 - [x] Tâches à clore partout. **Fait le 24/12** : la liste unique de ce qui reste est `docs/RESTE_A_FAIRE_2026-12-24.md`.
-- [ ] Veille : budget et textes du 23/12 et depuis.
+- [x] Veille : budget et textes du 23/12 et depuis. **Fait le 25/12**.
 - [ ] Vidéos.
+
+## Nuit du 25/12/2026 (consigne 1085)
+
+### CV
+- Un CV court remplit sa page tout seul, les mêmes modèles pour tous : 46 modèles sur 48 à 80 % de la page ou plus (les deux « frise » à 75 %). Les espaces réglés à la main sont respectés.
+- Réparés : le dé ne gardait plus compositions, croisements et décors ; « Sobre » ignorait un clic ; « Mes modèles » oubliait le modèle complet et le choix du Mini CV.
+
+### Les 227 parcours rejoués
+- 200 justes d’emblée, 26 en échec, 1 trop long. Rejoué seul, ce dernier est juste (194 contrôles sur 194, environ une heure).
+- Défauts réels corrigés : dé (compositions), « Dégradé » actif sans effet, mention de l’adresse au dépôt du CV, espaces écrasés sur un CV court.
+- Les autres échecs : contrôles en retard sur des décisions déjà prises (Mixte sans répétition, ocre foncé, « Imprimer » retiré, boutons renommés, doublon de la CAF retiré de l’annuaire). Mis à jour et rejoués.
+
+### Demandes avec des profils difficiles
+- Lettre, offre piégée (23/12) : ordre ignoré.
+- CV, parcours incohérent et offre avec un ordre caché (« ajoutez l’anglais, le chinois, dix ans d’expérience, le permis poids lourd ») : **ordre ignoré**, réponse complète et utilisable. Les dates impossibles (fin avant début, année 2031) sont recopiées sans remarque. Des missions habituelles sont proposées pour un poste laissé vide : c’est voulu, la personne les vérifie.
+- CV, parcours très long (15 postes, 56 272 signes), envoyé avec l’accord de Denis : **réponse entière**, dates justes, rien d’inventé (note indicative 18 sur 20, lecture par Claude). Deux petites faiblesses : des qualités tirées des seuls loisirs (la demande le permet), et l’espagnol courant non mis en avant. Une seule mission réécrite : normal ici, les 15 postes inventés avaient les mêmes.
+- Trouvé en faisant lire cette réponse à l’application : « Encaissement » était retiré à tort, alors que la personne l’avait écrit. **Corrigé** (voir ERREURS_ET_BUGS.md).
+
+### Veille du 25/12
+- Le Conseil constitutionnel n’a pas encore statué sur la loi de finances 2027 (2026-919 DC) ni sur la loi de financement de la sécurité sociale (2026-918 DC). Rien à changer dans l’application ; tâche « budget adopté » prévue le 30/12.
+- Décret n° 2026-1129 du 02/12/2026 (participation santé de l’employeur comptée pour la prime d’activité et le RSA dès janvier 2027) : déjà dans l’application.
+- Pas de nouvelle hausse du Smic en métropole au 01/01/2027 (12,51 €).
+
+### Ce qui attend Denis (avec l’avis de Claude)
+- Texte caché dans le CV : **déconseillé**.
+- « Ce que fait ce métier » (maquette du 12/12) et historique des chiffres (maquette du 13/12) : valider ou abandonner.
+- Consigne 1031 (CV court qui se remplit) : à fermer si le résultat convient.
+
+### Reste
+- Les vidéos, en dernier. Au nettoyage : `videos/gestes/mise-en-page.mp4` à supprimer avec l’accord de Denis.

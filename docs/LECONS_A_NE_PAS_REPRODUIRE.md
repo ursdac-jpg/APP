@@ -387,6 +387,7 @@ Coût : Denis a dû rouvrir le sujet de zéro, refaire une maquette (v1, v2, v3)
 1. **Une maquette validée est un engagement de périmètre.** Toute partie d'une maquette validée qui ne sera PAS codée dans le chantier en cours doit faire l'objet d'une **décision explicite de Denis** (« on ne fait pas X maintenant, on le reporte / on l'abandonne »), jamais d'un simple commentaire `// à discuter` ou d'une ligne dans un doc d'architecture. Un `// TODO` dans le code n'est **pas** un canal de décision : Denis ne lit pas le code.
 2. **Un module n'est jamais `[CLOS]` tant qu'une partie de sa maquette validée n'est pas codée OU explicitement retirée par Denis.** Le bon statut est `[EN COURS - avancé, PAS fini]` (cf. 9.23 point 5), avec la liste précise de ce qui reste. Un en-tête de doc qui dit « implémentation complète » alors qu'une voie entière manque est un mensonge par omission qui coûte cher plus tard.
 3. **En fin de chantier, comparer l'écran par écran de la maquette validée à ce qui a été livré**, et lister à Denis ce qui n'a pas été fait, avec la raison. Ne jamais laisser un écart maquette/code se refermer en silence.
+   - **Récidive (25/12/2026)** : l’introduction en mots simples de la maquette « Au quotidien » (trois métiers) n’est pas dans la fiche codée ; la réserve n’était notée que dans le document du chantier, et Denis croyait le texte en place.
 
 Voisin de la Règle 7 section 10 (un audit/une maquette s'applique à la lettre, jamais de libertés silencieuses) et de la Règle 2bis (tracer le parcours réel complet). La différence ici : ce n'est pas une simplification pendant l'implémentation, c'est une **omission de périmètre entière** qui a survécu à la clôture.
 
@@ -1423,6 +1424,7 @@ Format : dans `AskUserQuestion`, le champ `description` de chaque option porte s
 - **Symptôme** : le code de « Analyser ma candidature » (js/app.js, data/metiers.js) s'est retrouvé dans le commit d'une autre session (consigne 261), sans mon message ni mon journal.
 - **Cause** : deux sessions éditent les mêmes fichiers dans le même dossier ; la seconde a commité les fichiers entiers.
 - **Règle** : avant de préparer un commit sur un fichier partagé, relire `git status` et `git log -3` (le travail a peut-être déjà été embarqué) ; dans ce cas, ne commiter que le reste (essai, documents) et le dire dans le message. Ne jamais réinitialiser ni mettre de côté l'arbre de travail partagé.
+- **Récidive (24/12/2026)** : en notant la consigne 1070, le commit `f7f849bb` a emporté une ligne du registre modifiée au même moment par une autre session. Cause : `git status` propre en début de séance, fichier non relu avant `git add`. **Règle** : lire `git diff` de chaque fichier partagé juste avant de le préparer, même si le dépôt était propre au départ.
 
 ## 9.155 Contenu nouveau codé dans la fenêtre existante alors que Denis veut l’information sur la page (2026-11-13, consigne 271)
 
@@ -1580,6 +1582,7 @@ Format : dans `AskUserQuestion`, le champ `description` de chaque option porte s
 
 - **Symptôme** : une trentaine d'essais en échec après les chantiers de novembre (question « Qui choisit les missions ? », « Continuer » exigeant métier et situation, Regard extérieur en page, onglet Composition...), au point de masquer un vrai défaut (9.181).
 - **Règle** : tout changement de parcours ou d'écran se termine par le rejeu des essais qui le traversent (`scripts/parcours/lancerEssais.js <id>`), et la mise à jour de ces essais dans le même commit. Les essais lourds (mise en page du CV) se jouent à 2 travailleurs au plus : à 4, des délais de rendu les font échouer à tort.
+- **Récidive (25/12/2026)** : sur 227 parcours rejoués d’un coup, 26 étaient en échec, la plupart en retard sur des décisions, et 3 défauts réels s’y cachaient (dé, dégradé, mention d’adresse). **Règle** : rejouer l’ensemble à chaque fin de grand chantier, pas seulement le module touché.
 
 ## 9.183 Une fiche nouvelle publiée par l'outil de veille n'entrait pas au journal : elle manquait dans « Dans les fiches » et dans les Nouveautés (2026-11-16, consigne 416)
 
@@ -1730,6 +1733,8 @@ Format : dans `AskUserQuestion`, le champ `description` de chaque option porte s
 - **Symptôme** : après avoir relancé `scripts/importRome/genererMetiersRome.js` pour ajouter un champ à `data/competencesRome.js`, les quatorze fichiers `data/rome/fiche_*.js`, `docs/ECHANTILLON_METIERS_ROME_2026-11-12.md` et `docs/suivi_rome/empreintes_ROME.json` avaient changé aussi : les fiches publiées contiennent des champs (`mi`, missions) que le générateur actuel ne produit plus tels quels (il écrit `e` à la place).
 - **Cause** : le générateur et les fichiers déjà publiés ne sont plus tout à fait alignés ; tout relancer remplace les fiches par une autre version.
 - **Règle** : après toute régénération, `git status` et `git diff --stat` AVANT de garder quoi que ce soit ; ne garder que le fichier voulu (ici `data/competencesRome.js`, vérifié en comparant les objets : seule la clé `cartes` est nouvelle) et rétablir les autres avec `git checkout -- <fichiers>`. Ne jamais valider une régénération complète sans l'avoir comparée. Écart à éclaircir un jour : pourquoi les fiches publiées ne sortent plus du générateur.
+
+- **Récidive (nuit du 25/12/2026)** : générateur relancé pour une seule valeur (niveau d’accès d’« Angiologue »), sans avoir cherché cette leçon avant ; annulé avec `git checkout` avant tout commit, valeur corrigée seule. Avant de lancer un script de `scripts/importRome/`, `grep` de son nom dans ce fichier.
 
 ## 9.208 Une règle appliquée à « tous les champs texte » touche aussi les adresses internet (2026-11-21, consigne 514)
 - **Symptôme** : le lien LinkedIn saisi « https://… » était enregistré « Https://… » (lien cassé), dans tous les parcours de création du CV.
@@ -2426,7 +2431,63 @@ Règle : pour une carte qui annonce la fin d’un droit, rechercher à chaque ve
 - Symptôme : « titre parasite Écriture » compté contre une demande (15/20). Cause : ce mot est l’en-tête du cadre que ChatGPT dessine autour d’un texte rédigé ; il n’est pas dans la réponse.
 - Règle : avant de noter un défaut de forme, regarder la capture d’écran ou copier la réponse seule, jamais le texte de la page entière.
 
+## Maquette : un bouton restylé s’essaie aussi au survol (2026-12-24)
+- **Symptôme** : au passage de la souris, le texte des boutons d’avis devenait blanc sur fond blanc (maquette « Au quotidien »), vu par Denis.
+- **Cause** : fond blanc fixé sur `.btn-outline-secondary` sans redéfinir `:hover`, qui garde le texte blanc de Bootstrap. Essais faits au clic, sur ordinateur, téléphone et mode sombre, jamais au survol.
+- **Règle** : dès qu’une couleur d’un bouton est changée, fixer texte, fond et bordure au survol et à l’état coché, puis les essayer à la souris en clair et en sombre.
+- **Retour de Denis (24/12/2026)** : un survol seulement un peu teinté ne se voit pas assez ; le fond au survol doit être nettement plus foncé que le repos.
+
+## Import de données : comparer la fiche produite au texte source, en entier (2026-12-24)
+- **Symptôme** : 717 fiches métiers sur 1 923 n’affichaient que la dernière phrase du texte officiel d’accès, pendant des semaines.
+- **Cause** : un champ affecté dans une boucle sur plusieurs lignes, au lieu d’être complété. Les contrôles comptaient les fiches remplies, jamais le contenu.
+- **Règle** : après un import, vérifier par script que chaque phrase de la source se retrouve dans le résultat, et comparer deux ou trois fiches à la page officielle.
+
+## Sources d’une fiche : un seul renvoi, pas un par bloc (2026-12-24)
+- **Symptôme** : le bouton « Fiche de France Travail » revenait sous presque chaque bloc de la maquette ; jugé inutile par Denis.
+- **Cause** : « dire d’où vient chaque information » appliqué bloc par bloc.
+- **Règle** : la source principale une seule fois, dans le premier bloc ; ailleurs, seulement un renvoi vers un organisme différent.
+
+## Un bloc grisé ne doit rien piloter (2026-12-24)
+- **Symptôme** : point 2 (département, ville) grisé sans question, mais le bouton des offres gardait la ville choisie, devenue impossible à changer (vu par Denis).
+- **Cause** : verrou posé sur le bloc sans chercher les autres boutons qui lisent ses valeurs.
+- **Règle** : avant de griser des champs, lister tout ce qui les lit ; un champ qui sert ailleurs reste accessible.
+
+## Un modèle qui rend mal se corrige, il ne s’écarte pas (2026-12-24)
+
+Symptôme : pour les CV courts, Claude a proposé que le dé ne tire que dans 13 modèles sur 48 ; Denis refuse (mêmes modèles pour tous). Cause : le choix du modèle pris pour levier avant d’avoir cherché à corriger la mise en page. Règle : quand un contenu rend mal, essayer d’abord d’adapter la mise en page sur tous les modèles ; une restriction de choix est le dernier recours, et jamais la recommandation.
+
+## Avant d’écrire un bouton, chercher le bouton commun (2026-12-25)
+
+Symptôme : sur la fiche métier, les boutons vers d’autres sites ont été écrits à part, sans la mention « Vous quittez l’application » ; et un bouton placé à l’intérieur d’une ligne déjà choisie (« Voir la question ») a embrouillé Denis. Cause : `boutonExterneHtml` (BRIQUES B.61) non cherché avant d’écrire ; un renvoi ajouté au lieu d’un comportement simple.
+- **Règle** : tout lien vers un autre site passe par `boutonExterneHtml`. Quand un choix produit un effet ailleurs, le dire en une phrase et le faire d’office, sans bouton de renvoi.
+
+## Chercher des mots dans un texte préparé avec JSON.stringify (2026-12-25)
+
+Symptôme : le premier mot de chaque ligne de mission n’était jamais reconnu. Cause : un retour à la ligne devient les deux signes « \n », et la lettre reste collée au mot. Les contrôles existants écrivaient des preuves sur une seule ligne, sans ce cas.
+- **Règle** : avant de découper en mots un texte issu de `JSON.stringify`, remplacer ces signes par des espaces ; et essayer un filtre sur la réponse à un profil complet (plusieurs lignes par poste), pas seulement sur des listes courtes.
+
 ## 9.329 « Problèmes corrigés » oublié pendant neuf jours (2026-12-25)
 
 Symptôme : aucune ligne dans `data/problemesCorriges.js` après le 16/12, alors que des dizaines de défauts étaient corrigés (Denis l'a vu). Cause probable : la règle n'est écrite que dans `TRAVAILLER_AVEC_DENIS.md` et en tête du fichier, pas dans `CLAUDE.md`, et aucun essai ne la surveille.
 - **Règle** : à chaque correction visible, la ligne (ou la raison de ne pas en mettre) dans le même commit ; en fin de séance, comparer le registre des bugs avec la dernière date du fichier.
+
+## 9.330 Un lot enregistré alors que son essai échouait (2026-12-25)
+
+Symptôme : des textes de métiers enregistrés avec une tournure interdite (« devient » suivi de « on »), pourtant repérée par l’essai. Cause : la commande enchaînait `node --test ... | grep ... | head -5 && git commit` ; le code de sortie lu était celui de `head`, pas celui de l’essai.
+- **Règle** : jamais d’enregistrement derrière un essai passé dans un tube. Lancer l’essai seul (sortie dans un fichier) et n’enregistrer que s’il réussit.
+
+## 9.331 Un rangement fait quand il n’y avait rien à cacher retenait le haut-parleur (2026-12-25)
+
+Symptôme : après un rafraîchissement, le haut-parleur restait derrière la flèche avec deux nouveautés. Cause : « après un rangement à la main il ne revient pas » s’appliquait à tout clic sur la flèche, même fait sans aucune nouveauté, et ce choix est gardé tant que l’onglet est ouvert (un rafraîchissement ne l’efface pas).
+- **Règle** : quand un choix de la personne fait taire un signal, vérifier ce qu’elle voyait au moment du choix, et essayer « choisir puis rafraîchir puis nouveau signal ».
+
+## 9.332 Des essais de CV avec un CV d'essai incomplet (2026-12-25)
+
+Symptôme : « tous les modèles essayés » alors que le CV d'essai n'avait ni photo, ni formations, ni langues, ni centres d'intérêt, ni logiciels, ni certifications. Cause : profil repris d'un essai de lettre, sans relire ses rubriques.
+- **Règle** : avant un essai « de tout », lister les rubriques et options du CV d'essai et dire à Denis ce qui n'est pas couvert. Essayer au moins un CV complet et un CV presque vide.
+
+## 9.333 Des textes écrits en série avaient laissé de côté des exigences obligatoires (2026-12-25)
+
+- **Symptôme** : une vingtaine des 1 920 textes de métiers disaient comment entrer dans le métier sans citer une pièce que la fiche officielle rend obligatoire (casier, habilitation, certificat) ; les essais étaient verts.
+- **Cause** : écriture par lots ; les essais ne contrôlent que la forme.
+- **Règle** : après une écriture en série à partir de données, recouper par programme le texte avec la source (diplômes, obligations, chiffres, conditions de travail) avant de dire que c’est fini.

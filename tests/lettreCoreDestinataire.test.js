@@ -131,7 +131,8 @@ test('couleurs de la lettre : douze, d’origine conservées, toutes assez fonc�
 });
 
 test('gabarits de la lettre : cinq, Sobre par défaut ; couleur choisie, sinon celle du CV (hors Sobre), sinon celle du gabarit', () => {
-  assert.equal(D.GABARITS_LETTRE_CO.length, 8);
+  assert.equal(D.GABARITS_LETTRE_CO.length, 12);
+  assert.equal(D.gabaritLettreCo('g10').wordFidele, false);
   assert.equal(D.gabaritLettreCo('inconnu').id, 'g0');
   assert.equal(D.gabaritLettreCo('g3').nom, 'Bandeau coloré');
   assert.equal(D.couleurLettreEffectiveCo('g0', '', '#7A2E8A'), '1A1A1A');          // le Sobre reste neutre

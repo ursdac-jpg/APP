@@ -1,0 +1,46 @@
+{
+ "d": {
+  "modeCreation": "nouveau",
+  "creationSansAssistant": true,
+  "objectif": "spontanee",
+  "metierCible": "Vendeur en boulangerie-pâtisserie",
+  "identiteEnregistree": true,
+  "identite": {
+   "civilite": "Madame",
+   "nom": "Martin",
+   "prenom": "Camille",
+   "codePostal": "87000",
+   "ville": "Limoges",
+   "telephone": "06.12.34.56.78",
+   "email": "camille.martin@exemple.fr",
+   "adresse": ""
+  },
+  "permis": {
+   "possede": true,
+   "categories": [],
+   "vehicule": null
+  },
+  "experiences": [
+   {
+    "poste": "Employée polyvalente en restauration",
+    "entreprise": "La Table du Marché",
+    "lieu": "",
+    "dateDebut": "2021",
+    "dateFin": "2024",
+    "missions": "Assurer la préparation et la vente de produits alimentaires selon les normes d’hygiène\nParticiper aux inventaires et au suivi des stocks\nMaintenir la propreté des équipements et du lieu de travail",
+    "idEtape": "x1"
+   }
+  ],
+  "competencesCV": [
+   "Adaptabilité",
+   "Sens du service"
+  ],
+  "savoirEtreCV": [
+   "Adaptabilité",
+   "Sens du service"
+  ],
+  "savoirsCV": [
+   "Hygiène alimentaire (HACCP)"
+  ]
+ }
+}

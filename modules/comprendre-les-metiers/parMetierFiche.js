@@ -91,6 +91,16 @@ function _pmfBlocConditions(D, r) {
   if (!any) { h += '<p class="note mb-0">La fiche ne cite pas de condition particulière.</p>'; }
   return h + '</div>';
 }
+// Conditions de ce métier que la personne a marquées faciles ou difficiles : lues par le bloc « Au quotidien » de la fiche (modules/au-quotidien).
+function pmfConditionsMarquees(fiche) {
+  var vide = { facile: [], difficile: [] };
+  if (!fiche || !pmfActif()) { return vide; }
+  var D = _pmfD(), idx = _pmfIdxDeNom(D, fiche.nom);
+  if (idx < 0) { return vide; }
+  var S = pmEtat(), duMetier = D.m[idx][6];
+  function lire(choix) { return choix.filter(function (k) { return duMetier.indexOf(k) !== -1; }).map(function (k) { return { id: D.condCles[k], libelle: D.cond[k] }; }); }
+  return { facile: lire(S.fac), difficile: lire(S.dif) };
+}
 function _pmfPastilles(D, t, liste, max) {
   var S = pmEtat();
   return liste.slice(0, max == null ? liste.length : max).map(function (i) {

@@ -1229,10 +1229,13 @@ function ajouterMetiersRepertoireElargiAuxGroupes(texte, groupes) {
     });
   });
   var dejaNoms = groupe ? groupe.resultats.map(function (m) { return m.nom; }) : [];
-  var extra = rechercherDansRepertoireElargi(texte, dejaNoms, 8);
+  var extra = rechercherDansRepertoireElargi(texte, dejaNoms, 60);   // large : les noms d’une même fiche se rangent ensuite sous une seule carte
   if (!extra.length) { return; }
   if (!groupe) { groupe = { categorie: 'Métiers', icone: '💼', resultats: [], type: 'metier' }; groupes.splice(positionGroupeMetiers(groupes), 0, groupe); }
-  groupe.resultats = groupe.resultats.concat(extra);
+  // Une carte par métier (consigne 1100) : au plus huit cartes venues du seul répertoire, comme avant huit intitulés.
+  groupe.resultats = ficheRomeCompleteActive()
+    ? pmcCartesParMetier(groupe.resultats.concat(extra), variantesRechercheMetier(texte), ficheParCodeRome, normaliserTexte, 8)
+    : groupe.resultats.concat(extra.slice(0, 8));
 }
 function positionGroupeMetiers(groupes) {
   var i = 0;
@@ -1250,12 +1253,13 @@ function carteMetierRepertoireElargiHTML(m) {
 
 // CARTE UNIQUE d'un métier dans les résultats de la recherche (consigne 275, bloc C) : la même pour un nom trouvé tel quel, un métier trouvé par le sens et un intitulé du répertoire élargi.
 // Nom, secteur, une petite description (première phrase de la présentation du ROME, chargée à la demande) et un bouton vers la fiche. Ni code ROME, ni « Comparer cette piste » (dans la fiche).
-function carteMetierUniqueHTML(m, libelleBouton, sansSecteur) {
+function carteMetierUniqueHTML(m, libelleBouton, sansSecteur, avecNomsProches) {
   var elargi = m.depuisRepertoireElargi ? ' data-metier-repertoire-domaine="' + echapperAttribut(m.secteur) + '" data-metier-repertoire-rome="' + echapperAttribut(m.rome) + '"' : '';
   return '<div class="carte-resultat-erip carte-resultat-cliquable" data-metier-nom="' + echapperAttribut(m.nom) + '"' + elargi + '>' +
     '<h5>' + echapperAttribut(m.nom) + '</h5>' +
     (m.secteur && !sansSecteur ? '<p class="text-muted small mb-1">' + echapperAttribut(m.secteur) + '</p>' : '') +
     (m.rome ? '<p class="small mb-1 carte-metier-descr" data-descr-rome="' + echapperAttribut(m.rome) + '"></p>' : '') +
+    (avecNomsProches && m.rome ? '<p class="small mb-1 carte-metier-proches" data-noms-rome="' + echapperAttribut(m.rome) + '"></p>' : '') +
     '<button type="button" class="btn btn-sm btn-outline-primary mt-1">' + (libelleBouton || 'Voir la fiche du métier') + '</button>' +
     '</div>';
 }
@@ -1266,6 +1270,17 @@ function remplirDescriptionsCartesMetier(zone) {
       if (!fiche || !fiche.d || !p.isConnected) { return; }
       var phrase = String(fiche.d).split(/(?<=[.!?])\s/)[0];
       p.textContent = phrase.length > 190 ? phrase.slice(0, 187).replace(/\s+\S*$/, '') + '…' : phrase;
+    });
+  });
+  // « Noms proches » : les autres noms rangés dans la même fiche (les deux premiers, puis leur nombre).
+  zone.querySelectorAll('[data-noms-rome]').forEach(function (p) {
+    var code = p.getAttribute('data-noms-rome'), titre = p.closest('[data-metier-nom]').getAttribute('data-metier-nom');
+    chargerFicheRome(code, function (fiche) {
+      if (!fiche || !p.isConnected) { return; }
+      var base = ficheParCodeRome(code);
+      var autres = pmcNomsEmploi([base ? base.nom : ''].concat(fiche.n || []), titre), reste = autres.length - 2;
+      if (!autres.length) { return; }
+      p.innerHTML = '<b>Noms proches :</b> ' + echapperAttribut(autres.slice(0, 2).join(', ')) + (reste > 0 ? ' et ' + reste + (reste > 1 ? ' autres' : ' autre') : '');
     });
   });
 }
@@ -1307,8 +1322,9 @@ function rendreResultatsRechercheERIP(texte) {
   // Les metiers deja trouves par correspondance exacte de leur nom ne sont
   // pas repetes ici (evite les doublons a l'affichage).
   var idsMetiersExacts = {};
-  groupes.forEach(function (g) { if (g.type === 'metier') { g.resultats.forEach(function (m) { idsMetiersExacts[m.id] = true; }); } });
-  var metiersSuggeres = rechercherMetiersDepuisTexte(texte, 5).filter(function (m) { return !idsMetiersExacts[m.id]; });
+  var metiersDejaEnCarte = {};
+  groupes.forEach(function (g) { if (g.type === 'metier') { g.resultats.forEach(function (m) { idsMetiersExacts[m.id] = true; metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)] = true; }); } });
+  var metiersSuggeres = rechercherMetiersDepuisTexte(texte, 5).filter(function (m) { return !idsMetiersExacts[m.id] && !metiersDejaEnCarte[pmcCleMetier(m, ficheParCodeRome)]; });
   if (metiersSuggeres.length) {
     groupes.push({ categorie: 'Métiers qui pourraient vous correspondre', icone: '🎯', resultats: metiersSuggeres, type: 'metier_suggere' });
   }
@@ -1351,7 +1367,7 @@ function rendreResultatsRechercheERIP(texte) {
   zone.innerHTML = groupes.map(function (groupe) {
     var cartes = groupe.resultats.map(function (r, rang) {
       if (groupe.type === 'cadre') { return carteFicheCadreHTML(r, rang); }
-      if (ficheRomeCompleteActive() && (groupe.type === 'metier' || groupe.type === 'metier_suggere')) { return carteMetierUniqueHTML(r); }
+      if (ficheRomeCompleteActive() && (groupe.type === 'metier' || groupe.type === 'metier_suggere')) { return carteMetierUniqueHTML(r, null, false, true); }
       if (groupe.type === 'metier') { return r.depuisRepertoireElargi ? carteMetierRepertoireElargiHTML(r) : carteMetierHTML(r); }
       if (groupe.type === 'secteur') { return carteSecteurHTML(r); }
       if (groupe.type === 'metier_suggere') { return carteMetierSuggereHTML(r); }
@@ -3434,7 +3450,8 @@ function experiencesQuiDemontrent(competenceTexte, listeExperiences) {
 }
 
 // seulementChoix (consigne 410) : ne rend QUE les compétences que les catalogues déduisent des choix (actions, activités, environnement), sans loisirs, sans CV ni filet de secours.
-function deduireCompetences(seulementChoix) {
+// sansLoisirs (consigne 1086) : pour les métiers proposés, un loisir ne compte pas parmi les qualités ; il donne des idées à part (modules/groupes-metiers). Le CV ne change pas.
+function deduireCompetences(seulementChoix, sansLoisirs) {
   var set = {};
   var ordre = [];
   function ajouter(c) { if (!set[c]) { set[c] = true; ordre.push(c); } }
@@ -3455,7 +3472,7 @@ function deduireCompetences(seulementChoix) {
       (dossier.competences && dossier.competences.savoirFaire) || [], (dossier.competences && dossier.competences.savoirEtre) || [], dossier.competencesCV || []
     ).map(normLoisir);
   }
-  (seulementChoix ? [] : (dossier.loisirs || [])).forEach(function (loisir) {
+  (seulementChoix || sansLoisirs ? [] : (dossier.loisirs || [])).forEach(function (loisir) {
     if (!mappingLoisirsCompetences[loisir]) { return; }
     mappingLoisirsCompetences[loisir].forEach(function (c) {
       if (motsAutorisesLoisirs && motsAutorisesLoisirs.indexOf(normLoisir(c)) === -1) { return; }
@@ -3509,8 +3526,8 @@ function construireProfil() {
   preparerRepertoirePourExperience();
   var deduitesChoix = deduireCompetences(true);
   var ecrites = [].concat(dossier.competencesCV || [], (dossier.competences && dossier.competences.savoirFaire) || [], (dossier.competences && dossier.competences.savoirEtre) || []);
-  var sf = _separerCompetencesDeduites(savoirFaireActuels(), ecrites, deduitesChoix);
-  var se = _separerCompetencesDeduites(savoirEtreActuels(), ecrites, deduitesChoix);
+  var sf = _separerCompetencesDeduites(savoirFaireActuels(true), ecrites, deduitesChoix);
+  var se = _separerCompetencesDeduites(savoirEtreActuels(true), ecrites, deduitesChoix);
   return {
     activites: dossier.activites,
     actions: dossier.actions,
@@ -10399,7 +10416,7 @@ function wireRechercheMetierCible(rerender) {
 // calcul independant (metiersRevelation(), lui aussi soumis a un tirage
 // aleatoire separe), qui pourrait afficher un ensemble different.
 function metiersAvecScorePourNoms(noms) {
-  var sansScoreMode = rienEteChoisi();
+  var sansScoreMode = _cmRienDuTout();
   var profil = sansScoreMode ? null : construireProfil();
   return noms.map(function (nom) {
     var fiche = metierParNom(nom);
@@ -10438,11 +10455,16 @@ function metiersAvecScorePourNoms(noms) {
 // de sens qu'AVANT de choisir, pas apres.
 // « À savoir sur ce métier » (décision Denis 12/11/2026) : conditions de travail du ROME (data/conditionsRome.js), seulement affichées, jamais demandées ni comptées dans un score.
 // Les statuts d'emploi possibles (identifiants en « s_ ») sont réunis sur une seule ligne.
+// Les statuts d'emploi possibles d'un métier (« en indépendant », « en intérim »...), lus par « À savoir » et par « Salaire et emploi ».
+function statutsPossiblesMetier(fiche) {
+  if (!fiche || !fiche.rome || typeof CONDITIONS_ROME === 'undefined') { return []; }
+  return (CONDITIONS_ROME.parCode[fiche.rome] || []).filter(function (id) { return id.indexOf('s_') === 0; }).map(function (id) { return CONDITIONS_ROME.libelles[id].replace(/^Possible /, ''); });
+}
 function aSavoirSurLeMetierHTML(fiche, sansTitre) {
   if (!fiche || !fiche.rome || typeof CONDITIONS_ROME === 'undefined') { return ''; }
   var ids = CONDITIONS_ROME.parCode[fiche.rome] || [];
   var phrases = ids.filter(function (id) { return id.indexOf('s_') !== 0; }).slice(0, 6).map(function (id) { return CONDITIONS_ROME.libelles[id]; });
-  var statuts = ids.filter(function (id) { return id.indexOf('s_') === 0; }).map(function (id) { return CONDITIONS_ROME.libelles[id].replace(/^Possible /, ''); });
+  var statuts = statutsPossiblesMetier(fiche);
   if (!phrases.length && !statuts.length) { return ''; }
   return '<div' + (sansTitre ? '' : ' class="mt-3"') + ' data-a-savoir-metier="1">' + (sansTitre ? '' : '<p class="fw-semibold small mb-1">À savoir sur ce métier</p>') +
     (phrases.length ? '<ul class="small mb-1 ps-3">' + phrases.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' : '') +
@@ -10554,7 +10576,7 @@ var _ficheMetierDepuisCandidater = false;   // vrai quand la fiche est ouverte d
 var _retourDeFicheMetier = false;     // vrai juste après « Retour » depuis la fiche : « Votre profil » garde alors ses métiers proposés (ne retire pas son tirage)
 function ouvrirFicheMetierOuCandidater(nom) {
   var fiche = (typeof metierParNom === 'function') ? metierParNom(nom) : null;
-  if (fiche && fiche.rome && ficheRomeCompleteActive()) {
+  if (fiche && ficheRomeCompleteActive()) {
     _ficheMetierNom = nom; _ficheMetierCandidater = true; _ficheMetierChoix = false; _ficheMetierRerender = null; _ficheMetierDepuisCandidater = false;
     naviguerVers('fiche-metier');
     return;
@@ -10580,14 +10602,37 @@ function ficheMetierChoisir() {
 }
 function _fmListe(items) { return '<ul class="fm-liste">' + items.map(function (x) { return '<li>' + echapperAttribut(x) + '</li>'; }).join('') + '</ul>'; }
 function _fmFamilles(l) { return l.map(function (g) { return '<p class="fm-famille">' + echapperAttribut(g.titre) + '</p>' + _fmListe(g.items); }).join(''); }
-// Phrase d'explication commune aux deux fiches (consigne 496) : une fiche métier décrit un métier, et un même métier porte plusieurs noms d'emploi.
-var TEXTE_NOMS_D_EMPLOI = 'Cette fiche décrit un métier. Selon les employeurs, le même métier porte plusieurs noms d’emploi : tous ceux de cette liste correspondent à cette même fiche.';
-// Autres noms du métier : les 8 premiers (les plus courants) puis un bouton qui déplie tous les autres (consigne 263, 13/11/2026). Les noms ne sont pas cliquables : tous restent trouvables par la recherche de l'accueil.
-function _fmNoms(noms) {
-  var visibles = noms.slice(0, 8), autres = noms.slice(8);
-  return _fmListe(visibles) + (autres.length
-    ? '<details class="fm-noms-autres">' + _fmBoutonDetails('Voir les ' + autres.length + (autres.length > 1 ? ' autres noms' : ' autre nom')) + _fmListe(autres) + '</details>'
-    : '');
+// Phrase d'explication de la fenêtre (consignes 496 et 1100) : des noms d'une même fiche ne sont pas tous de vrais synonymes.
+var TEXTE_NOMS_D_EMPLOI = 'France Travail range tous ces noms dans la même fiche. Certains sont des spécialités : lisez bien l’annonce.';
+// Les noms d'un métier sur sa fiche, avec un bouton d'offres pour chacun (consigne 1100, maquette docs/MAQUETTE_AUTRES_NOMS_METIER_2026-12-25.html).
+// Le département est celui de toute la fiche (modules/au-quotidien) ; « Toute la France » reste possible.
+function _fmCodeLieu() { var t = _aqOffresFrance ? null : _aqDepChoisi(); return t ? t[2] : ''; }
+function _fmLienOffres(nom) { return aqLienOffres(String(nom).replace(/\s*\([^)]*\)/g, ''), _fmCodeLieu()); }
+function _fmLigneNom(nom) {
+  var e = echapperAttribut;
+  return '<li><span>' + e(nom) + '</span><a class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer" data-fm-offres="' + e(nom) + '" href="' + e(_fmLienOffres(nom)) + '" aria-label="Voir les offres pour ' + e(nom) + ', sur France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Voir les offres</a></li>';
+}
+// noms[0] est le nom de la fiche ouverte : lui et les cinq suivants d'abord, le reste derrière un bouton.
+function _fmNomsOffres(noms) {
+  var premiers = noms.slice(0, 6), autres = noms.slice(6), code = _fmCodeLieu();
+  var lieux = AQ_TERRITOIRES.map(function (t) { return [t[2], t[0]]; }).concat([['', 'Toute la France']]);
+  return '<p>France Travail range ces noms dans la même fiche que « ' + echapperAttribut(noms[0]) + ' ». Cherchez les offres sous chacun d’eux. Certains sont des spécialités : lisez bien l’annonce.</p>' +
+    '<div class="fm-lieux" role="group" aria-label="Où chercher les offres"><span>Chercher les offres :</span>' + lieux.map(function (l) {
+      return '<button type="button" class="btn btn-sm ' + (code === l[0] ? 'btn-primary' : 'btn-outline-primary') + '" data-fm-lieu="' + l[0] + '" aria-pressed="' + (code === l[0]) + '">' + l[1] + '</button>';
+    }).join('') + '</div>' +
+    '<ul class="fm-noms-liste">' + premiers.map(_fmLigneNom).join('') + '</ul>' +
+    (autres.length
+      ? '<details class="fm-noms-autres">' + _fmBoutonDetails('<span class="fm-plus">Voir les ' + autres.length + (autres.length > 1 ? ' autres noms' : ' autre nom') + '</span><span class="fm-moins">Montrer moins de noms</span>') + '<ul class="fm-noms-liste">' + autres.map(_fmLigneNom).join('') + '</ul></details>'
+      : '') +
+    '<p class="bouton-externe-note">' + BOUTONS_COMMUNS_NOTE_SORTIE + '</p>';
+}
+function fmMajNomsOffres() {
+  var code = _fmCodeLieu();
+  document.querySelectorAll('[data-fm-offres]').forEach(function (a) { a.href = _fmLienOffres(a.getAttribute('data-fm-offres')); });
+  document.querySelectorAll('[data-fm-lieu]').forEach(function (b) {
+    var oui = b.getAttribute('data-fm-lieu') === code;
+    b.classList.toggle('btn-primary', oui); b.classList.toggle('btn-outline-primary', !oui); b.setAttribute('aria-pressed', String(oui));
+  });
 }
 function _fmBoutonDetails(texte) { return '<summary class="btn btn-sm btn-outline-secondary fm-bouton-details">' + texte + '</summary>'; }
 function _fmColonne(titre, aide, classeCouleur, liste) {
@@ -10606,13 +10651,32 @@ function ficheMetierCorpsHTML(fiche, f) {
   var CM = (typeof cmvFicheComplements === 'function') ? cmvFicheComplements(fiche) : { pourquoi: '', sigles: '' };
   // Blocs en plus du module « Explorer les métiers » (vides tant que le module est fermé ou que ses données ne sont pas chargées : la fiche est alors celle d'avant).
   var PF = (typeof pmfBlocsFiche === 'function') ? pmfBlocsFiche(fiche) : { conditions: null, competences: null, proches: null, secteur: null, voyager: null };
+  // Fiche « Au quotidien » (modules/au-quotidien, consigne 1070) : ses cinq blocs remplacent ceux qui disent la même chose. null tant qu'elle est fermée.
+  var AQ = (typeof aqBlocsFiche === 'function') ? aqBlocsFiche(fiche, f, D, PF) : null;
+  // « Les noms de ce métier » (consigne 1100) : juste après la présentation du métier (« Le métier en bref » ou « Ce que fait ce métier »).
+  var titre = String((typeof _ficheMetierNom !== 'undefined' && _ficheMetierNom) || fiche.nom);
+  var noms = pmcNomsEmploi([titre.charAt(0).toUpperCase() + titre.slice(1), fiche.nom].concat(D ? D.noms : []), '');
+  var htmlNoms = (D && noms.length > 1) || CM.sigles ? CM.sigles + (D && noms.length > 1 ? _fmNomsOffres(noms) : '') : '';
+  function poserNoms() { if (htmlNoms) { bloc('Les noms de ce métier', htmlNoms); htmlNoms = ''; } }
   if (CM.pourquoi) { bloc('Pourquoi ce métier est proche de vos choix', CM.pourquoi); }
-  if (D && D.acces) { bloc('Comment y accéder', '<div class="fm-acces">' + e(D.acces) + '</div>'); }
-  if (PF.conditions) { bloc(PF.conditions.titre, PF.conditions.html); }
-  if (D && (D.presentation || D.missions.length)) {
-    bloc('Ce que fait ce métier', (D.presentation ? '<p>' + e(D.presentation) + '</p>' : '') + (D.missions.length ? _fmListe(D.missions) : ''));
+  if (AQ) {
+    bloc('Le métier en bref', AQ.bref);
+    poserNoms();
+    bloc('Comment y accéder', AQ.acces);
+    bloc('Au quotidien', AQ.quotidien);
+    bloc('Salaire et emploi', AQ.emploi);
+    bloc('Évoluer, et les métiers proches', AQ.evoluer);
+    bloc('Ce métier et vous', AQ.bilan);
+    bloc('Votre enquête métier', AQ.enquete);
+    bloc('Demander à l’assistant en ligne', AQ.assistant);
   }
-  if (D && (D.coeur.length || D.autres.length)) {
+  if (!AQ && D && D.acces) { bloc('Comment y accéder', '<div class="fm-acces">' + e(D.acces) + '</div>'); }
+  if (!AQ && PF.conditions) { bloc(PF.conditions.titre, PF.conditions.html); }
+  if (!AQ && D && (D.presentation || D.missions.length)) {
+    bloc('Ce que fait ce métier', (D.presentation ? '<p>' + e(D.presentation) + '</p>' : '') + (D.missions.length ? _fmListe(D.missions) : ''));
+    poserNoms();
+  }
+  if (!AQ && D && (D.coeur.length || D.autres.length)) {
     bloc('Les tâches concrètes', '<p class="fm-aide">Le ROME décrit ' + D.nb + ' tâches pour ce métier, rangées par familles. Les plus importantes d’abord.</p>' + _fmFamilles(D.coeur) +
       (D.autres.length ? '<details class="fm-autres">' + _fmBoutonDetails('Voir les autres tâches') + _fmFamilles(D.autres) + '</details>' : ''));
   }
@@ -10625,19 +10689,19 @@ function ficheMetierCorpsHTML(fiche, f) {
     bloc('Ce que ce métier demande', '<p class="fm-aide">Ce sont les mêmes couleurs que dans « Votre profil ». Ces listes sont là pour vous renseigner : elles ne sont pas à cliquer.</p><div class="fm-colonnes">' + colonnes + '</div>');
   }
   if (PF.candidater) { bloc(PF.candidater.titre, PF.candidater.html); }
-  if (D && D.savoirs.length) {
+  if (!AQ && D && D.savoirs.length) {
     bloc('Outils, techniques et connaissances', '<p class="fm-aide">Ce que les personnes qui font ce métier doivent connaître ou savoir utiliser.</p>' + D.savoirs.map(function (g) {
       var reste = g.items.length - 6;
       return '<p class="fm-famille">' + e(g.titre) + '</p>' + _fmListe(g.items.slice(0, 6)) +
         (reste > 0 ? '<details class="fm-autres">' + _fmBoutonDetails('+ ' + reste + (reste > 1 ? ' autres' : ' autre')) + _fmListe(g.items.slice(6)) + '</details>' : '');
     }).join(''));
   }
-  if ((D && D.noms.length) || CM.sigles) { bloc('Ce métier s’appelle aussi', '<p class="fm-aide">' + TEXTE_NOMS_D_EMPLOI + '</p>' + CM.sigles + (D && D.noms.length ? _fmNoms(D.noms) : '')); }
-  if (PF.proches) { bloc(PF.proches.titre, PF.proches.html); }
-  else if (D && D.proches.length) { bloc('Des métiers proches', '<p class="fm-aide">Une bonne partie de ce que vous savez ferait aussi l’affaire dans ces métiers.</p>' + _fmListe(D.proches)); }
+  poserNoms();   // fiche sans présentation
+  if (!AQ && PF.proches) { bloc(PF.proches.titre, PF.proches.html); }
+  else if (!AQ && D && D.proches.length) { bloc('Des métiers proches', '<p class="fm-aide">Une bonne partie de ce que vous savez ferait aussi l’affaire dans ces métiers.</p>' + _fmListe(D.proches)); }
   if (PF.secteur) { bloc(PF.secteur.titre, PF.secteur.html); }
   if (PF.voyager) { bloc(PF.voyager.titre, PF.voyager.html); }
-  var savoir = aSavoirSurLeMetierHTML(fiche, true);
+  var savoir = AQ ? '' : aSavoirSurLeMetierHTML(fiche, true);
   if (savoir) { bloc('À savoir sur ce métier', savoir); }
   // Tout en bas (demande de Denis, 13/11/2026) : les lettres RIASEC du métier et ce qu'elles veulent dire. Elles décrivent le métier, jamais la personne.
   if (f && f.ri && riasecHTML(f.ri)) { bloc('Le type d’activités de ce métier (RIASEC)', riasecHTML(f.ri)); }
@@ -10660,7 +10724,7 @@ function _chercherMetierResultats(texte) {
   var vus = {}, liste = [];
   groupes.forEach(function (g) {
     if (g.type !== 'metier' && g.type !== 'metier_suggere') { return; }
-    g.resultats.forEach(function (m) { if (!vus[m.nom]) { vus[m.nom] = true; liste.push(m); } });
+    g.resultats.forEach(function (m) { var cle = pmcCleMetier(m, ficheParCodeRome); if (!vus[cle]) { vus[cle] = true; liste.push(m); } });
   });
   return liste.slice(0, 30);
 }
@@ -10680,7 +10744,7 @@ function pageChercherAutreMetier() {
     if (texte.length < 2) { zone.innerHTML = _chercherMetierAideHTML(); return; }
     var liste = _chercherMetierResultats(texte);
     zone.innerHTML = liste.length
-      ? '<div class="grille-resultats-erip">' + liste.map(function (m) { return carteMetierUniqueHTML(m, 'Choisir ce métier'); }).join('') + '</div>'
+      ? '<div class="grille-resultats-erip">' + liste.map(function (m) { return carteMetierUniqueHTML(m, 'Choisir ce métier', false, true); }).join('') + '</div>'
       : '<p class="text-center text-muted mt-3">Aucun métier ne correspond. Essayez un autre mot, ou une partie du nom.</p>';
     remplirDescriptionsCartesMetier(zone);
   }
@@ -10793,6 +10857,7 @@ function pageFicheMetier() {
     ((typeof cmvFicheHaut === 'function') ? cmvFicheHaut(fiche) : '') +
     '<h1 class="fm-titre"><span class="fm-initiale">' + echapperAttribut(aff.charAt(0)) + '</span>' + echapperAttribut(aff.slice(1)) + '</h1>' +
     (fiche.secteur ? '<p class="fm-secteur">' + echapperAttribut(fiche.secteur) + '</p>' : '') +
+    '<p class="fm-commun" id="ficheMetierCommun" hidden></p>' +
     '<div class="fm-actions">' +
     (_ficheMetierCandidater ? '<button type="button" class="btn btn-primary" id="btnFicheCandidater"><i class="bi bi-send" aria-hidden="true"></i> Candidater pour ce métier</button>' : '') +
     (_ficheMetierChoix ? '<button type="button" class="btn btn-primary" id="btnFicheChoisir"><i class="bi bi-check2-circle" aria-hidden="true"></i> Choisir ce métier</button>' : '') +
@@ -10825,6 +10890,14 @@ function pageFicheMetier() {
   var btnChoisir = document.getElementById('btnFicheChoisir');
   if (btnChoisir) { btnChoisir.addEventListener('click', ficheMetierChoisir); }
   if (typeof reperesBrancherBoutonAncre === 'function') { reperesBrancherBoutonAncre(); }
+  // Liste des noms : le choix du lieu change les boutons d'offres (le département choisi vaut pour toute la fiche).
+  document.getElementById('ficheMetierCorps').addEventListener('click', function (ev) {
+    var lieu = ev.target.closest('[data-fm-lieu]');
+    if (!lieu) { return; }
+    var code = lieu.getAttribute('data-fm-lieu');
+    if (code) { aqRetenirDepartement(code); } else { _aqOffresFrance = true; }
+    fmMajNomsOffres();
+  });
   chargerFicheRome(fiche.rome, function (f) {
     if (pageActuelle !== 'fiche-metier' || _ficheMetierNom !== nom) { return; }   // la personne a quitté la page entre-temps
     var dessiner = function () {
@@ -10832,11 +10905,17 @@ function pageFicheMetier() {
       var zone = document.getElementById('ficheMetierCorps');
       if (!zone) { return; }
       zone.innerHTML = ficheMetierCorpsHTML(fiche, f) +
-        (f ? '' : '<p class="small text-muted">La fiche détaillée n’a pas pu être chargée. Vous pouvez la consulter sur France Travail.</p>');
+        (f ? '' : '<p class="small text-muted">' + echapperAttribut(fiche.rome ? 'La fiche détaillée n’a pas pu être chargée. Vous pouvez la consulter sur France Travail.' : (fiche.noteSansFiche || 'France Travail n’a pas de fiche officielle à ce nom.')) + '</p>');
+      // Entrée par un autre nom de la même fiche officielle : le dire en haut (consigne 1090).
+      var commun = document.getElementById('ficheMetierCommun');
+      var phrase = (f && typeof pmcPhraseNomCommun === 'function') ? pmcPhraseNomCommun(nom, fiche.nom, f.n, _nomMetierAuMasculin) : '';
+      if (commun && phrase) { commun.textContent = phrase; commun.hidden = false; }
       // Le fil de voyage dépend des données du module : il se met à jour une fois celles-ci prêtes.
     };
     // Module « Explorer les métiers » (ouvert seulement) : ses données se chargent d'abord (index des compétences), puis la fiche se dessine avec ses blocs en plus.
-    if (typeof cmvOuvert === 'function' && cmvOuvert() && typeof pmCharger === 'function') { pmCharger(function () { dessiner(); }); } else { dessiner(); }
+    var avecModules = function () { if (typeof cmvOuvert === 'function' && cmvOuvert() && typeof pmCharger === 'function') { pmCharger(function () { dessiner(); }); } else { dessiner(); } };
+    // Fiche « Au quotidien » ouverte : ses données (horaires, lieux, personnes...) arrivent d'abord.
+    if (typeof auQuotidienOuvert === 'function' && auQuotidienOuvert()) { aqCharger(avecModules, fiche.rome); } else { avecModules(); }
   });
 }
 function ouvrirDescriptifMetier(nom, rerender) {
@@ -10849,7 +10928,7 @@ function ouvrirDescriptifMetier(nom, rerender) {
   var fiche = metierParNom(nom);
   // Fiche EN PAGE (décision de Denis, 13/11/2026 : « même page ») : tous les accès à la fiche d'un métier mènent à la même page ; la fenêtre ci-dessous ne sert plus
   // que tant que la fiche complète est fermée au public. Le bouton « Choisir ce métier » n'existe que là où le métier se choisit (« Votre objectif »).
-  if (fiche && fiche.rome && ficheRomeCompleteActive()) {
+  if (fiche && ficheRomeCompleteActive()) {
     _ficheMetierNom = nom;
     _ficheMetierCandidater = false;
     _ficheMetierDepuisCandidater = false;
@@ -11039,16 +11118,20 @@ function _cmPanneauA(nom, fiche, groupe, scoreFiche) {
     } else {
       var cm = scoreFiche.communes || {};
       var pct = Math.max(0, Math.min(100, scoreFiche.score || 0));
-      h += '<div class="mc-barre" role="img" aria-label="' + pct + ' pour cent de cohérence avec ce que vous avez indiqué"><span style="width:' + Math.max(pct, 12) + '%">' + pct + ' % de cohérence</span></div>';
+      // Un métier déjà exercé n'a pas à être « évalué » : aucun pourcentage (consigne 1089).
+      var exerce = _cmNomsExerces().indexOf(nom) !== -1;
+      if (exerce) { h += '<p class="mc-sous">Vous avez déjà exercé ce métier : il est proposé en premier.</p>'; }
+      else { h += '<div class="mc-barre" role="img" aria-label="' + pct + ' pour cent de cohérence avec ce que vous avez indiqué"><span style="width:' + Math.max(pct, 12) + '%">' + pct + ' % de cohérence</span></div>'; }
       // Consigne 410 : ce pourcentage est une évaluation, jamais une mesure scientifique (demande de Denis, 16/11/2026).
-      h += '<p class="mc-sous">Ce pourcentage est une évaluation : il compare ce que vous avez indiqué à ce que demande ce métier. Les conditions de travail, l’équipe et bien d’autres choses comptent aussi.' +
-        ((typeof scoreFiche.facteurInformation === 'number' && scoreFiche.facteurInformation < 0.95) ? ' Plus vous indiquez de choix et de compétences, plus il est précis et peut monter.' : '') + '</p>';
+      if (!exerce) { h += '<p class="mc-sous">Ce pourcentage est une évaluation : il compare ce que vous avez indiqué à ce que demande ce métier. Les conditions de travail, l’équipe et bien d’autres choses comptent aussi.' +
+        ((typeof scoreFiche.facteurInformation === 'number' && scoreFiche.facteurInformation < 0.95) ? ' Plus vous indiquez de choix et de compétences, plus il est précis et peut monter.' : '') + '</p>'; }
       var lignes = [];
       [['actions', 'Ce que vous aimez faire'], ['activites', 'Avec qui ou avec quoi vous vous verriez travailler'], ['environnement', 'Où vous vous verriez travailler']].forEach(function (t) {
         var l = (cm[t[0]] || []).map(function (id) { return e(_cmLibelleChoix(t[0], id)); });
         if (l.length) { lignes.push('<li><strong>' + t[1] + ' :</strong> ' + l.join(', ') + '</li>'); }
       });
       if (lignes.length) { h += '<p class="mc-sous">Ce que vous avez indiqué</p><ul>' + lignes.join('') + '</ul>'; }
+      if ((cm.taches || []).length) { h += '<p class="mc-sous">Tâches de ce métier qui rejoignent vos compétences</p><ul>' + cm.taches.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>'; }
       comps = _cmUnique([].concat(cm.savoirFaire || [], cm.savoirEtre || [], cm.savoirs || []));
     }
   } else {
@@ -11093,7 +11176,7 @@ function _cmPanneauB(nom, fiche) {
   }
   return h + '</div>';
 }
-function carteMetierResumeHTML(nom, blocId, index, groupe, scoreFiche) {
+function carteMetierResumeHTML(nom, blocId, index, groupe, scoreFiche, note) {
   var fiche = metierParNom(nom), e = echapperAttribut;
   var a = !!_cmEtat.a[nom], b = !!_cmEtat.b[nom];
   var libA = groupe === 'p' ? 'Proche de votre profil' : 'Même domaine que votre métier';
@@ -11101,27 +11184,29 @@ function carteMetierResumeHTML(nom, blocId, index, groupe, scoreFiche) {
   var ancre = (typeof reperesBoutonAncre === 'function') ? reperesBoutonAncre({ libelle: 'Métier : ' + nom }) : '';
   var panier = (typeof comparerBoutonPanier === 'function') ? comparerBoutonPanier(nom) : '';
   return '<div class="metier-carte' + ((a || b) ? ' metier-carte-large' : '') + '">' +
-    '<div class="metier-carte-haut"><p class="metier-carte-nom">' + e(nom) + '</p>' +
-    '<button type="button" class="metier-carte-suppr" data-metier-resume-suppr="' + blocId + '" data-resume-index="' + index + '" title="Retirer de la liste" aria-label="Retirer ' + e(nom) + ' de la liste"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>' +
+    '<div class="metier-carte-haut"><p class="metier-carte-nom">' + e(nom) + '</p></div>' +
     '<div class="metier-carte-sous-titre">' + (fiche && fiche.secteur ? '<p class="metier-carte-secteur">Secteur : ' + e(fiche.secteur) + '</p>' : '<p class="metier-carte-secteur"></p>') +
     '<a href="' + lienFiche + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary metier-carte-ft" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail</a></div>' +
+    gmLignesCarte(fiche && fiche.rome, fiche ? niveauAccesMetier(fiche) : null, note) +
     '<div class="metier-carte-explique">' +
     '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (a ? ' est-ouvert' : '') + '" data-mc-act="a" data-mc-nom="' + e(nom) + '" aria-expanded="' + a + '">' + libA + ' <i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
-    '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (b ? ' est-ouvert' : '') + '" data-mc-act="b" data-mc-nom="' + e(nom) + '" aria-expanded="' + b + '">Ce que fait ce métier <i class="bi bi-chevron-down" aria-hidden="true"></i></button></div>' +
+    '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (b ? ' est-ouvert' : '') + '" data-mc-act="b" data-mc-nom="' + e(nom) + '" aria-expanded="' + b + '">Ce que fait ce métier <i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
+    gmAccesHTML(fiche && fiche.rome) + '</div>' +
     (a ? _cmPanneauA(nom, fiche, groupe, scoreFiche) : '') + (b ? _cmPanneauB(nom, fiche) : '') +
     '<div class="metier-carte-actions metier-carte-actions3">' +
-    (fiche && fiche.rome ? '<button type="button" class="btn btn-outline-secondary" data-ouvrir-fiche-metier="' + e(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
-    ancre + (panier || '') + '</div></div>';
+    (fiche ? '<button type="button" class="btn btn-outline-secondary" data-ouvrir-fiche-metier="' + e(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
+    ancre + (panier || '') + gmBoutonEcarterHTML(nom) + '</div></div>';
 }
 // Un groupe titré de cartes, six d'abord puis « Voir les autres ».
 function _cmGroupeHTML(titre, aide, noms, groupe, decalage, scores, cle) {
+  var exerces = _cmNomsExerces();
   var h = '<div class="metier-groupe"><h3 class="metier-groupe-titre">' + titre + ' <span class="metier-groupe-nb">' + noms.length + '</span></h3><p class="metier-groupe-aide">' + aide + '</p>';
   if (!noms.length) { return h + '<p class="text-muted small mb-0">Aucun métier dans cette liste pour le moment.</p></div>'; }
   var tout = !!_cmEtat.plus[cle] || noms.length <= _CM_LIMITE;
   var vus = tout ? noms : noms.slice(0, _CM_LIMITE);
   h += '<div class="metier-cartes-grille">' + vus.map(function (nom, i) {
     var f = metierParNom(nom);
-    return carteMetierResumeHTML(nom, 'metiers', decalage + i, groupe, (f && scores[f.nom]) || null);
+    return carteMetierResumeHTML(nom, 'metiers', decalage + i, groupe, (f && scores[f.nom]) || null, exerces.indexOf(nom) !== -1 ? 'Vous avez déjà exercé ce métier.' : '');
   }).join('') + '</div>';
   if (!tout) { h += '<div class="metier-voir-reste"><button type="button" class="btn btn-outline-primary" data-mc-act="plus" data-mc-cle="' + cle + '"><i class="bi bi-chevron-down" aria-hidden="true"></i> Voir les ' + (noms.length - _CM_LIMITE) + ' autres</button></div>'; }
   return h + '</div>';
@@ -11131,7 +11216,7 @@ function _cmLignesMetiersHTML(noms) {
   return '<div class="metier-cartes-grille">' + noms.map(function (nom) {
     var fiche = metierParNom(nom);
     return '<div class="metier-ligne"><span>' + echapperAttribut(nom) + '</span>' +
-      (fiche && fiche.rome ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-ouvrir-fiche-metier="' + echapperAttribut(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche</button>' : '') + '</div>';
+      (fiche ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-ouvrir-fiche-metier="' + echapperAttribut(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche</button>' : '') + '</div>';
   }).join('') + '</div>';
 }
 // Ponts vers le module « Explorer les métiers » (boutons cachés tant qu'il est fermé, voir _cmBoutonModule) : valables sur toutes les pages où ils s'affichent.
@@ -11220,6 +11305,13 @@ function resumeOnSuppressionMetiers(idx) {
     if (i !== -1) { _metiersRecommandesCache.splice(i, 1); }
   }
 }
+// Quelque chose est indiqué, mais moins de trois éléments et aucun métier visé : trop peu pour proposer des métiers. Les loisirs ne comptent pas ici.
+function _cmProfilTropCourt() {
+  if (dossier.metierCible || _cmRienDuTout()) { return false; }
+  var c = dossier.competences || {};
+  return [dossier.actions, dossier.activites, dossier.environnement, dossier.experiences, dossier.experiencesPerso, dossier.engagements, dossier.competencesCV, c.savoirFaire, c.savoirEtre]
+    .reduce(function (total, l) { return total + ((l && l.length) || 0); }, 0) < 3;
+}
 var CONFIG_BLOC_METIERS = {
   id: 'metiers', icone: '&#128188;', // TACHE (5bis passe finale) : mallette (💼) comme MAQUETTE_VOTRE_PROFIL v9
   // TACHE (retour utilisateur : "notre moteur n'a pas vocation à dire aux
@@ -11243,17 +11335,34 @@ var CONFIG_BLOC_METIERS = {
   // combine : les pistes commencent apres les recommandes. resumeOnSuppression
   // aiguille selon l'index. "Jobs saisonniers et alimentaires" devient une
   // sous-section de ce bloc.
-  compteurTexte: function () { return (metiersRecommandes().length + pistesRecommandees().length) + ' métiers'; },
+  compteurTexte: function () { return _cmProfilTropCourt() ? 'à compléter' : (metiersRecommandes().length + pistesRecommandees().length) + ' métiers'; },
   resumeHTML: function () {
     var m = metiersRecommandes(), p = pistesRecommandees();
-    if (!m.length && !p.length) { return ''; }
+    // Consigne 1086 : pas de liste sous trois choix (un loisir seul donnait des métiers sans rapport). Les idées liées aux loisirs restent à part.
+    if (_cmProfilTropCourt()) {
+      return '<p class="mb-2">Il manque encore des éléments pour proposer des métiers qui vous ressemblent : indiquez au moins trois choses (des tâches, des lieux, des compétences ou des expériences).</p>' +
+        gmLoisirsHTML() + gmBlocEcartesHTML();
+    }
+    if (!m.length && !p.length) { return gmLoisirsHTML() + gmBlocEcartesHTML(); }
     var intro = '<p class="small text-muted mb-2">Des pistes pour réfléchir, jamais des métiers « certains ». Touchez « Proche de votre profil » pour comprendre pourquoi un métier est proposé. Si vous changez de métier visé, la partie « même domaine » change aussi.</p>';
     // Pourcentage et éléments en commun, calculés une fois pour les métiers proches du profil (le calcul du classement, sans rien changer).
     var scores = {};
     metiersAvecScorePourNoms(m).forEach(function (f) { scores[f.nom] = f; });
-    return intro +
-      _cmGroupeHTML('Proches de votre profil', 'Ces métiers ressemblent à ce que vous avez indiqué.', m, 'p', 0, scores, 'p') +
-      _cmGroupeHTML('Du même domaine que votre métier visé', 'D’autres métiers voisins du vôtre.', p, 'm', m.length, scores, 'm');
+    // Consigne 1086 : niveau connu = une seule liste rangée par niveau (chaque carte garde le bouton qui dit d'où elle vient) ; sinon, les deux listes comme avant.
+    var niveau = gmNiveauCourant();
+    if (niveau === null) {
+      return intro + gmBlocNiveauHTML() +
+        _cmGroupeHTML('Proches de votre profil', 'Ces métiers ressemblent à ce que vous avez indiqué.', m, 'p', 0, scores, 'p') +
+        _cmGroupeHTML('Du même domaine que votre métier visé', 'D’autres métiers voisins du vôtre.', p, 'm', m.length, scores, 'm') +
+        gmLoisirsHTML() + gmBlocEcartesHTML();
+    }
+    var elements = m.map(function (nom, i) { return { nom: nom, groupe: 'p', index: i }; })
+      .concat(p.map(function (nom, i) { return { nom: nom, groupe: 'm', index: m.length + i }; }));
+    var lire = function (x) { var f = metierParNom(x.nom); return { nom: x.nom, code: f && f.rome, niveau: f ? niveauAccesMetier(f) : null }; };
+    return intro + gmBlocNiveauHTML() + gmGroupesHTML('projet', elements, lire, niveau, function (x, note) {
+      var f = metierParNom(x.nom);
+      return carteMetierResumeHTML(x.nom, 'metiers', x.index, x.groupe, (f && scores[f.nom]) || null, note);
+    }) + gmLoisirsHTML() + gmBlocEcartesHTML();
   },
   resumeOnSuppression: function (idx) {
     var nbM = metiersRecommandes().length;
@@ -11268,8 +11377,10 @@ var CONFIG_BLOC_METIERS = {
   // les metiers actuellement affiches : le bloc redevient vide, et seuls les
   // metiers recherches puis ajoutes manuellement y reapparaissent ensuite.
   onResetTout: function () {
+    // Vider le bloc n'est pas « écarter » : ces métiers restent proposés par les autres chemins (consigne 1086).
+    if (!dossier.metiersVidesProjet) { dossier.metiersVidesProjet = []; }
     metiersRecommandes().concat(pistesRecommandees()).forEach(function (nom) {
-      if (dossier.metiersExclus.indexOf(nom) === -1) { dossier.metiersExclus.push(nom); }
+      if (dossier.metiersVidesProjet.indexOf(nom) === -1) { dossier.metiersVidesProjet.push(nom); }
     });
     dossier.metiersAjoutes = [];
     invaliderCacheMetiersRecommandes();
@@ -11338,13 +11449,13 @@ function fusionnerSansDoublon(listeA, listeB) {
   listeA.concat(listeB).forEach(function (c) { if (!vus[c]) { vus[c] = true; resultat.push(c); } });
   return resultat;
 }
-function savoirEtreActuels() {
-  var deduits = deduireCompetences().filter(function (c) { return categorieReelleCompetence(c) === 'Savoir-etre'; });
+function savoirEtreActuels(sansLoisirs) {
+  var deduits = deduireCompetences(false, sansLoisirs).filter(function (c) { return categorieReelleCompetence(c) === 'Savoir-etre'; });
   var decouverte = (dossier.competences && dossier.competences.savoirEtre) || [];
   return fusionnerSansDoublon(deduits, decouverte);
 }
-function savoirFaireActuels() {
-  var deduits = deduireCompetences().filter(function (c) {
+function savoirFaireActuels(sansLoisirs) {
+  var deduits = deduireCompetences(false, sansLoisirs).filter(function (c) {
     var cat = categorieReelleCompetence(c);
     return cat === 'Savoir-faire' || cat === undefined;
   });
@@ -12055,11 +12166,11 @@ function invaliderCachePistes() { _pistesCache = null; }
 
 function pistesRecommandees() {
   if (_pistesCache) { return _pistesCache; }
-  var tous = rienEteChoisi() ? rechercherMetiersDebutants(15) : rechercherMetiers(construireProfil(), 15);
+  var tous = _cmRienDuTout() ? rechercherMetiersDebutants(15) : rechercherMetiers(construireProfil(), 15);
   var dejaRecommandes = metiersRecommandes();
   var noms = [];
   tous.forEach(function (m) {
-    if (noms.indexOf(m.nom) === -1 && dejaRecommandes.indexOf(m.nom) === -1 && dossier.metiersExclus.indexOf(m.nom) === -1) {
+    if (noms.indexOf(m.nom) === -1 && dejaRecommandes.indexOf(m.nom) === -1 && !_cmRetireDuProjet(m.nom)) {
       noms.push(m.nom);
     }
   });
@@ -13928,15 +14039,45 @@ function rechercherMetiersPourAjout(texte, inclureConceptuel) {
 // Mise en cache pour la duree d'un rendu ; invalidee explicitement quand la
 // page se recharge ou que la liste change reellement.
 var _metiersRecommandesCache = null;
+// Hors des propositions de « Mon projet » : écarté par la personne (partout), ou retiré en vidant ce bloc (ici seulement).
+function _cmRetireDuProjet(nom) { return (dossier.metiersExclus || []).indexOf(nom) !== -1 || (dossier.metiersVidesProjet || []).indexOf(nom) !== -1; }
+// Retire un métier des listes affichées sans les recalculer : les autres restent en place.
+function retirerDesPropositions(nom) {
+  [_metiersRecommandesCache, _pistesCache].forEach(function (liste) {
+    var i = liste ? liste.indexOf(nom) : -1;
+    if (i !== -1) { liste.splice(i, 1); }
+  });
+}
+// Les métiers déjà exercés (lus dans les expériences du CV) : proposés en premier, cinq au plus (consigne 1089).
+function _cmNomsExerces() {
+  if (typeof fichesExercees !== 'function') { return []; }
+  return fichesExercees(dossier.experiences).map(function (f) { return f.nom; });
+}
+var _cmRepertoireAttendu = false;
+// La liste officielle des intitulés arrive après le premier affichage : la liste est alors recalculée, une seule fois.
+function _cmAttendreRepertoire() {
+  if (_cmRepertoireAttendu || !(dossier.experiences || []).length || typeof REPERTOIRE_ROME !== 'undefined' || typeof chargerRepertoireElargi !== 'function') { return; }
+  _cmRepertoireAttendu = true;
+  chargerRepertoireElargi(function () {
+    invaliderCacheMetiersRecommandes();
+    if (pageActuelle === 'revelation') { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); }
+  });
+}
+// Vraiment rien à comparer : ni choix, ni expérience, ni compétence de CV. Sinon la liste « débutants », tirée au sort, ne doit pas remplacer ce que la personne a saisi.
+function _cmRienDuTout() {
+  return rienEteChoisi() && !(dossier.experiences || []).some(function (e) { return e && e.poste; }) && !(dossier.competencesCV || []).length;
+}
 function metiersRecommandes() {
+  _cmAttendreRepertoire();
   if (_metiersRecommandesCache) { return _metiersRecommandesCache; }
   var noms = [];
+  _cmNomsExerces().slice(0, 5).forEach(function (m) { if (noms.indexOf(m) === -1 && !_cmRetireDuProjet(m)) { noms.push(m); } });
   dossier.metiersAjoutes.forEach(function (m) {
-    if (noms.indexOf(m) === -1 && dossier.metiersExclus.indexOf(m) === -1) { noms.push(m); }
+    if (noms.indexOf(m) === -1 && !_cmRetireDuProjet(m)) { noms.push(m); }
   });
-  var moteur = rienEteChoisi() ? rechercherMetiersDebutants(10) : rechercherMetiers(construireProfil(), 10);
+  var moteur = _cmRienDuTout() ? rechercherMetiersDebutants(10) : rechercherMetiers(construireProfil(), 10);
   moteur.forEach(function (m) {
-    if (noms.indexOf(m.nom) === -1 && dossier.metiersExclus.indexOf(m.nom) === -1 && noms.length < 10) { noms.push(m.nom); }
+    if (noms.indexOf(m.nom) === -1 && !_cmRetireDuProjet(m.nom) && noms.length < 10) { noms.push(m.nom); }
   });
   _metiersRecommandesCache = noms.slice(0, 10);
   return _metiersRecommandesCache;
@@ -14784,7 +14925,7 @@ function contenuExportLettre() {
     '<p class="expo-aide-copie" role="note" style="border-left:3px solid var(--warning);padding:.55rem .75rem;background:var(--bg-subtle);border-radius:6px;">' +
     '&#9888;&#65039; Le PDF reproduit exactement l’aperçu : c’est lui qu’il faut envoyer. Le fichier Word peut présenter de petits écarts (polices, espaces) selon l’ordinateur qui l’ouvre' +
     (avecJointes ? ', et il ne contient pas vos lettres de recommandation jointes' : '') + '. Nous vous conseillons le PDF.</p>' +
-    (!gabaritLettreCo((dossier.lettreDestinataire || {}).gabarit).wordFidele ? '<p class="expo-aide-copie" role="note" style="border-left:3px solid var(--warning);padding:.55rem .75rem;background:var(--bg-subtle);border-radius:6px;">&#9888;&#65039; Avec le gabarit choisi, le Word s’écarte du PDF (la colonne colorée ne couvre que la première page) : <strong>il est recommandé d’enregistrer en PDF</strong>.</p>' : '') +
+    (!gabaritLettreCo((dossier.lettreDestinataire || {}).gabarit).wordFidele ? '<p class="expo-aide-copie" role="note" style="border-left:3px solid var(--warning);padding:.55rem .75rem;background:var(--bg-subtle);border-radius:6px;">&#9888;&#65039; Avec le gabarit choisi, le Word s’écarte du PDF (la couleur sur le côté ne couvre que la première page) : <strong>il est recommandé d’enregistrer en PDF</strong>.</p>' : '') +
     carteJoindre +
     '<p id="messageTelechargerWord" class="small mt-2 mb-0" style="display:none;color:var(--warning);"></p>';
 }
@@ -18169,7 +18310,11 @@ function _miniatureGabaritLettre(id, couleur) {
     g4: '<rect x="6" y="6" width="28" height="4" fill="' + c + '"/><rect x="6" y="12" width="16" height="2" fill="' + c + '"/><rect x="6" y="19" width="14" height="1" fill="' + c + '"/>' + lignes(6, 22, 12, 5) + lignes(24, 24, 30, 10),
     g5: '<rect x="6" y="6" width="34" height="7" fill="#111827"/><rect x="6" y="15" width="40" height="7" fill="' + c + '"/><rect x="6" y="26" width="48" height="1" fill="#111827"/><rect x="36" y="31" width="18" height="2" fill="#555"/>' + lignes(6, 40, 48, 7),
     g6: '<rect x="12" y="5" width="36" height="5" fill="#111827"/><rect x="6" y="13" width="48" height="2" fill="#111827"/><rect x="6" y="19" width="48" height="0.8" fill="#111827"/><rect x="6" y="24" width="48" height="1" fill="' + c + '"/><rect x="36" y="29" width="18" height="2" fill="#555"/><rect x="6" y="36" width="2" height="8" fill="' + c + '"/><rect x="11" y="38" width="36" height="4" fill="#111827"/><rect x="6" y="49" width="6" height="7" fill="' + c + '"/>' + lignes(14, 50, 40, 2) + lignes(6, 60, 48, 3),
-    g7: '<rect x="6" y="6" width="18" height="3" fill="#111827"/><rect x="38" y="6" width="16" height="2" fill="#9ca3af"/><rect x="36" y="15" width="18" height="2" fill="#555"/><rect x="6" y="23" width="46" height="6" fill="' + c + '"/><rect x="6" y="31" width="30" height="6" fill="' + c + '"/><rect x="6" y="41" width="10" height="3" fill="' + c + '"/>' + lignes(6, 49, 48, 5)
+    g7: '<rect x="6" y="6" width="18" height="3" fill="#111827"/><rect x="38" y="6" width="16" height="2" fill="#9ca3af"/><rect x="36" y="15" width="18" height="2" fill="#555"/><rect x="6" y="23" width="46" height="6" fill="' + c + '"/><rect x="6" y="31" width="30" height="6" fill="' + c + '"/><rect x="6" y="41" width="10" height="3" fill="' + c + '"/>' + lignes(6, 49, 48, 5),
+    g8: '<rect x="6" y="6" width="12" height="12" fill="' + c + '"/><rect x="21" y="8" width="24" height="3" fill="#111827"/><rect x="21" y="13" width="18" height="2" fill="' + c + '"/><rect x="6" y="21" width="48" height="1" fill="' + c + '"/><rect x="36" y="26" width="18" height="2" fill="#555"/>' + lignes(6, 36, 48, 8),
+    g9: '<rect x="14" y="7" width="32" height="3" fill="#111827"/><rect x="20" y="13" width="20" height="2" fill="' + c + '"/><rect x="25" y="18" width="10" height="1.5" fill="' + c + '"/><rect x="12" y="22" width="36" height="1.5" fill="#9ca3af"/><rect x="36" y="29" width="18" height="2" fill="#555"/>' + lignes(6, 39, 48, 7),
+    g10: '<rect x="4" y="5" width="2" height="70" fill="' + c + '"/><rect x="10" y="7" width="24" height="3" fill="#111827"/><rect x="10" y="13" width="18" height="2" fill="' + c + '"/><rect x="36" y="22" width="18" height="2" fill="#555"/>' + lignes(10, 32, 44, 9),
+    g11: '<rect x="6" y="6" width="18" height="3" fill="#111827"/><rect x="38" y="6" width="16" height="2" fill="#9ca3af"/><rect x="36" y="15" width="18" height="2" fill="#555"/><rect x="6" y="22" width="48" height="8" fill="' + c + '"/><rect x="9" y="25" width="30" height="2" fill="#fff"/>' + lignes(6, 37, 48, 8)
   }[id] || '';
   return '<svg viewBox="0 0 60 81" width="54" height="73" aria-hidden="true">' + fond + corps + '</svg>';
 }
@@ -18183,7 +18328,7 @@ function htmlGabaritCouleurLettre() {
   var galerie = GABARITS_LETTRE_CO.map(function (g) {
     var actif = g.id === gab.id;
     return '<button type="button" data-gabarit-lettre="' + g.id + '" aria-pressed="' + (actif ? 'true' : 'false') + '" ' +
-      'style="border:2px solid ' + (actif ? 'var(--accent)' : 'var(--border)') + ';background:' + (actif ? 'var(--accent-bg-subtle)' : 'var(--bg-card)') + ';color:var(--text-strong);border-radius:10px;padding:0.3rem;text-align:center;font-size:0.875rem;font-weight:600;cursor:pointer;width:112px;">' +
+      'style="border:2px solid ' + (actif ? 'var(--accent)' : 'var(--border)') + ';background:' + (actif ? 'var(--accent-bg-subtle)' : 'var(--bg-card)') + ';color:var(--text-strong);border-radius:10px;padding:0.3rem;text-align:center;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;white-space:normal;line-height:1.25;font-size:0.875rem;font-weight:600;cursor:pointer;">' +
       _miniatureGabaritLettre(g.id, couleurLettreEffectiveCo(g.id, ld.couleur, cvCouleur)) + '<div>' + g.nom + '</div></button>';
   }).join('');
   var COULEURS = (typeof COULEURS_LETTRE_CO !== 'undefined') ? COULEURS_LETTRE_CO : [['Bleu', '1F5FBF'], ['Marine', '0B3D6E'], ['Vert', '2E7D4F'], ['Bordeaux', '8E2A3A'], ['Orange', 'C8641A'], ['Gris', '4A5565']];
@@ -18200,10 +18345,10 @@ function htmlGabaritCouleurLettre() {
       '<button type="button" class="jeton' + (ld.coordLigne ? ' is-actif' : '') + '" data-option-g1="coord-ligne">En ligne sous le filet</button></div>'
     : '';
   var avertWord = !gab.wordFidele
-    ? '<p class="small mb-0 mt-2" id="avertWordGabarit" style="color:var(--warning-strong);">&#9888;&#65039; Avec ce gabarit, le Word peut s’écarter du PDF (la colonne colorée ne couvre que la première page) : <strong>il est recommandé d’enregistrer en PDF</strong>.</p>'
+    ? '<p class="small mb-0 mt-2" id="avertWordGabarit" style="color:var(--warning-strong);">&#9888;&#65039; Avec ce gabarit, le Word peut s’écarter du PDF (la couleur sur le côté ne couvre que la première page) : <strong>il est recommandé d’enregistrer en PDF</strong>.</p>'
     : '';
   return '<div style="' + _styleCarteLettre() + '">' + _titreCarteLettre('&#127912; Gabarit') +
-    '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;">' + galerie + '</div>' + optionsG1 + avertWord + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:0.5rem;">' + galerie + '</div>' + optionsG1 + avertWord + '</div>' +
     '<div style="' + _styleCarteLettre() + '">' + _titreCarteLettre('&#127752; Couleur') +
     '<div style="display:flex;flex-wrap:wrap;gap:0.875rem;align-items:center;">' + pastilles +
     '<button type="button" class="btn btn-outline-secondary btn-sm" data-couleur-lettre="">Par défaut</button></div>' +
@@ -21527,8 +21672,10 @@ function _htmlSecAllureMiseEnPage() {
     '<input type="color" data-mep-accent-auto value="' + accent + '" aria-label="Couleur personnalis&eacute;e"> Personnalis&eacute;e</label>' +
     '</div>';
   // « Degrade » et « Options supplementaires » : a l'interieur de la carte d'ambiance (decision de Denis, 2026-10-08), pour regrouper les options et limiter le nombre de boutons.
-  var htmlDegrade = '<span class="degrade-bloc"><button type="button" class="btn-miss btn-degrade" data-mep-degrade-simple aria-pressed="' + (degradeActif ? 'true' : 'false') + '"' + (allure === 'sobre' ? ' disabled title="Sans objet en mode Sobre (pas de couleurs vives)"' : '') + '><span class="degrade-pastille" aria-hidden="true"></span>D&eacute;grad&eacute;</button>' +
-    _mepAideBtn(allure === 'sobre' ? 'Le d&eacute;grad&eacute; est sans objet en mode Sobre (pas de couleurs vives).' : 'Donne aux bandeaux et aux colonnes de couleur un fond qui passe en douceur d&rsquo;une teinte &agrave; une autre. Cliquez de nouveau pour l&rsquo;enlever.') + '</span>';
+  // Sans colonne, bandeau ni coin de couleur, il n'y a rien a degrader : le bouton est grise avec sa raison (25/12/2026, meme regle qu'en mode simple).
+  var rienADegrader = !_mepFormatA5() && !!_stDeg && !_stDeg.colonne && !_stDeg.bandeau && !_stDeg.coin;
+  var htmlDegrade = '<span class="degrade-bloc"><button type="button" class="btn-miss btn-degrade" data-mep-degrade-simple aria-pressed="' + (degradeActif ? 'true' : 'false') + '"' + (allure === 'sobre' ? ' disabled title="Sans objet en mode Sobre (pas de couleurs vives)"' : (rienADegrader ? ' disabled title="Ce mod\u00e8le n\u2019a ni bandeau ni colonne de couleur"' : '')) + '><span class="degrade-pastille" aria-hidden="true"></span>D&eacute;grad&eacute;</button>' +
+    _mepAideBtn(allure === 'sobre' ? 'Le d&eacute;grad&eacute; est sans objet en mode Sobre (pas de couleurs vives).' : rienADegrader ? 'Ce mod&egrave;le n&rsquo;a ni bandeau ni colonne de couleur : il n&rsquo;y a rien &agrave; d&eacute;grader.' : 'Donne aux bandeaux et aux colonnes de couleur un fond qui passe en douceur d&rsquo;une teinte &agrave; une autre. Cliquez de nouveau pour l&rsquo;enlever.') + '</span>';
   // « Degrade » au meme niveau que « Personnalisee » ; « Options supplementaires » sur la ligne de « Annuler » (decisions de Denis, 2026-10-10).
   htmlSwatches = htmlSwatches.slice(0, -6) + '<span class="ligne-effet-options sans-marge">' + htmlDegrade + '</span></div>';
   var htmlEffetOptions = _htmlBoutonOptionsSupp('couleurs', true);
@@ -23957,6 +24104,8 @@ function _wireCarteSimpleMiseEnPage() {
         window._mepInterditsDecor = dec === 'equerre' ? [{ x: 0, y: 0, w: 460, h: 24 }, { x: 0, y: 0, w: 24, h: 382 }, { x: 334, y: 1099, w: 460, h: 24 }, { x: 770, y: 786, w: 24, h: 337 }] : (dec === 'ruban' ? [{ x: 668, y: 0, w: 76, h: 300 }] : (dec === 'quarts' ? [{ x: 554, y: 0, w: 240, h: 240 }] : []));
       }
     }
+    // La composition, le croisement et le decor sont poses directement dans l'apercu : un redessin les ENREGISTRE (sans lui, ils se perdaient quand aucune forme n'etait tiree). Pendant un lot, il est seulement note.
+    if (ouvre.composition && wTir && typeof wTir._pdfRafraichir === 'function') { wTir._pdfRafraichir(); }
     // formes decoratives : Standard les a deja tirees (et ouvre son panneau) ; Creatif et Sobre les tirent ici, sauf avec « Garder mes formes »
     if (_mepTirageDecorDeja) { ouvre.formes = _mepFormesDeco().length > 0; }
     else if (!_mepGarderFormes() && _mepAllureActuelle() !== 'defaut' && _mepGenreFormes() !== 'aucune') {   // le de ne pose des formes que du genre choisi par la personne (consigne 772)
@@ -24365,6 +24514,7 @@ function _wireCarteSimpleMiseEnPage() {
   // Mesure la page affichee : sa taille et tout ce que les formes proposees doivent eviter (photo, nom, texte, decor). Sert au tirage ET a la carte des formes (coins couverts par du texte).
   function _mepContexteFormesDe(w) {
     try {
+      if (typeof w._pdfRemplirSiDemande === 'function') { w._pdfRemplirSiDemande(); }   // un CV court remplit sa page : les formes se placent autour du texte la ou il sera
       var page = w.document.querySelector('#conteneurPage .page-a4, #conteneurPage .page-a5'); if (!page) { return null; }
       var pr = page.getBoundingClientRect(), k = (page.offsetWidth && pr.width) ? pr.width / page.offsetWidth : 1, interdits = [];
       Array.prototype.forEach.call(page.querySelectorAll('.photo-mq, .nom, .photo-conteneur-a5, .initiales-a5, .nom-a5'), function (e) { var r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0) { interdits.push({ x: (r.left - pr.left) / k - 6, y: (r.top - pr.top) / k - 6, w: r.width / k + 12, h: r.height / k + 12 }); } });
@@ -42040,7 +42190,7 @@ function confirmerRecommencer() {
 function viderContenuCVDossier() {
   dossier = {
     modeCreation: null, objectif: null, activites: [], actions: [], environnement: [],
-    valeurs: [], metiersAjoutes: [], metiersExclus: [], metierCible: null, typeCV: 'general',
+    valeurs: [], metiersAjoutes: [], metiersExclus: [], metiersVidesProjet: [], metierCible: null, typeCV: 'general',
     metiersCandidats: [], secteurCible: null, cvOptimiseActif: false,
     identite: { civilite: null, nom: '', prenom: '', adresse: '', codePostal: '', telephone: '', email: '', ville: '' },
     entretienDirect: { structure: '', poste: '' },
@@ -42200,6 +42350,7 @@ function recommencer() {
   if (typeof cmvReinitialiser === 'function') { cmvReinitialiser(); }
   if (typeof cqcpmReinitialiser === 'function') { cqcpmReinitialiser(); }
   if (typeof mplRestaurerEtatDepuisSauvegarde === 'function') { mplRestaurerEtatDepuisSauvegarde(null); }
+  if (typeof aqReinitialiser === 'function') { aqReinitialiser(); }
   if (typeof buiaRestaurerEtatDepuisSauvegarde === 'function') { buiaRestaurerEtatDepuisSauvegarde(null); }
   if (typeof buiaReinitialiser === 'function') { buiaReinitialiser(); }
   if (typeof cmaReinitialiser === 'function') { cmaReinitialiser(); }
@@ -42438,6 +42589,8 @@ function collecterEtatsModulesPourSauvegarde() {
     // « Ce qui compte pour moi » : seulement les cartes que la personne a gardées (modules/ce-qui-compte/), jamais une réponse de la séance.
     ceQuiCompte: typeof cqcpmExporterEtatPourSauvegarde === 'function' ? cqcpmExporterEtatPourSauvegarde() : null,
     monPlan: typeof mplExporterEtatPourSauvegarde === 'function' ? mplExporterEtatPourSauvegarde() : null,
+    // Fiche métier « Au quotidien » : seulement les avis des métiers pour lesquels la personne a choisi « Garder mes avis ».
+    auQuotidien: typeof aqExporterEtatPourSauvegarde === 'function' ? aqExporterEtatPourSauvegarde() : null,
     bienUtiliserIa: typeof buiaExporterEtatPourSauvegarde === 'function' ? buiaExporterEtatPourSauvegarde() : null,
     // « Candidature express » : documents déposés, offre et réponse à la question de la lettre (modules/cv-mon-assistant), pour y revenir (consigne 663).
     candidatureExpress: typeof cmaExporterEtatPourSauvegarde === 'function' ? cmaExporterEtatPourSauvegarde() : null,
@@ -42488,6 +42641,7 @@ function restaurerEtatsModules(modulesEtat) {
   if (typeof cmvRestaurerEtatDepuisSauvegarde === 'function') { cmvRestaurerEtatDepuisSauvegarde(modulesEtat.comprendreLesMetiers || null); }
   if (typeof cqcpmRestaurerEtatDepuisSauvegarde === 'function') { cqcpmRestaurerEtatDepuisSauvegarde(modulesEtat.ceQuiCompte || null); }
   if (typeof mplRestaurerEtatDepuisSauvegarde === 'function') { mplRestaurerEtatDepuisSauvegarde(modulesEtat.monPlan || null); }
+  if (typeof aqRestaurerEtatDepuisSauvegarde === 'function') { aqRestaurerEtatDepuisSauvegarde(modulesEtat.auQuotidien || null); }
   if (typeof buiaRestaurerEtatDepuisSauvegarde === 'function') { buiaRestaurerEtatDepuisSauvegarde(modulesEtat.bienUtiliserIa || null); }
   if (typeof cmaRestaurerEtatDepuisSauvegarde === 'function') { cmaRestaurerEtatDepuisSauvegarde(modulesEtat.candidatureExpress || null); }
   if (typeof csaRestaurerEtatDepuisSauvegarde === 'function') { csaRestaurerEtatDepuisSauvegarde(modulesEtat.cvSansAssistant || null); }
@@ -42564,6 +42718,7 @@ function restaurerSession() {
       dossier = JSON.parse(JSON.stringify(s.dossier));
       assurerDetailsObjectifs();
       migrerIdsChoixParcours();
+      reporterAnciensNoms(dossier);
       // TACHE (V2 IA, etape 1 : robustesse) : garantit que dossier.ia existe
       // toujours apres une restauration, meme dans le cas limite d'une
       // sauvegarde anterieure a l'ajout de cette structure -- dossier.ia
@@ -42760,6 +42915,7 @@ function importerSessionFichierSelectionne(input) {
         dossier = donnees.dossier;
         assurerDetailsObjectifs();
         migrerIdsChoixParcours();
+        reporterAnciensNoms(dossier);
         if (!dossier.ia) { dossier.ia = creerDossierIAVide(); }
         restaurerEtatsModules(donnees.modulesEtat);
         restaurerDatesModulesDepuisSauvegarde(donnees.datesModules);
@@ -44821,17 +44977,18 @@ function positionnerVisiteGuidee(cible, etape, index) {
   // seul Echap permettait alors de sortir de la visite guidee.
   // Hauteur REELLE de la bulle (mesuree apres avoir ecrit son texte) : une estimation fixe de 170 px la laissait deborder
   // de l'ecran quand le texte de l'etape est long (bouton « Suivant » alors inatteignable sur un ecran de 720 px de haut).
+  // La place de gauche est posée AVANT de mesurer : près du bord droit, la bulle est plus étroite, donc plus haute (bas coupé de 10 px sur téléphone, 25/12/2026).
+  tooltip.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - 332)) + 'px';
   var hauteurTooltipEstimee = Math.max(170, tooltip.offsetHeight || 0);
   var margeEcran = 12;
   var placerAuDessus = (rect.bottom + hauteurTooltipEstimee > window.innerHeight) && (rect.top > hauteurTooltipEstimee);
   if (placerAuDessus) {
-    tooltip.style.bottom = Math.max(margeEcran, Math.min(window.innerHeight - rect.top + 16, window.innerHeight - margeEcran)) + 'px';
+    tooltip.style.bottom = Math.max(margeEcran, Math.min(window.innerHeight - rect.top + 16, window.innerHeight - hauteurTooltipEstimee - margeEcran)) + 'px';
     tooltip.style.top = '';
   } else {
     tooltip.style.top = Math.max(margeEcran, Math.min(rect.bottom + 16, window.innerHeight - hauteurTooltipEstimee - margeEcran)) + 'px';
     tooltip.style.bottom = '';
   }
-  tooltip.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - 332)) + 'px';
 
   var btnPrecedent = document.getElementById('visiteGuideePrecedent');
   if (btnPrecedent) { btnPrecedent.addEventListener('click', function () { afficherEtapeVisiteGuidee(index - 1); }); }

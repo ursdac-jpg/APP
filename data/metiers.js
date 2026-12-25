@@ -42,7 +42,9 @@
 
 const baseMetiersDetaillees = [
   {
-    id: "conseiller_vente", nom: "Conseiller de vente", rome: "D1214", secteur: "Commerce et vente",    activites: ["clients", "collegues", "marchandises", "tissus_vetements"],
+    // Pas de code du ROME (consigne 1090) : la seule fiche proche, D1214, ne décrit que la vente de vêtements et a sa propre page.
+    noteSansFiche: "France Travail n’a pas de fiche officielle au seul nom de « Conseiller de vente » : ce métier change selon ce que vous vendez. Cherchez le nom avec le produit, par exemple « Vendeur en prêt-à-porter » ou « Vendeur en articles de sport ».",
+    id: "conseiller_vente", nom: "Conseiller de vente", secteur: "Commerce et vente",    activites: ["clients", "collegues", "marchandises", "tissus_vetements"],
     actions: ["vendre", "conseiller", "expliquer_presenter", "encaisser"],
     environnement: ["magasin"],
     savoirFaire: ["Merchandising", "Gestion des stocks", "Négociation", "Persuasion", "Conseil"],
@@ -74,12 +76,14 @@ const baseMetiersDetaillees = [
     savoirs: ["Rotation des produits", "Règles d'hygiène"]
   },
   {
-    id: "preparateur_commandes", nom: "Préparateur de commandes / Magasinier", rome: "N1103", secteur: "Transport et logistique",    activites: ["machines", "collegues", "marchandises"],
+    id: "preparateur_commandes", nom: "Préparateur de commandes", rome: "N1103", secteur: "Transport et logistique",    activites: ["machines", "collegues", "marchandises"],
     actions: ["organiser", "transporter", "gerer_stocks_acheter", "manutentionner_emballer"],
     environnement: ["usine"],
     savoirFaire: ["Logistique", "Gestion des stocks", "Conduite", "Planification"],
     savoirEtre: ["Rigueur", "Organisation", "Autonomie", "Respect des délais"],
-    savoirs: ["Logiciels de gestion d'entrepôt"]
+    savoirs: ["Logiciels de gestion d'entrepôt"],
+    // La recherche propose aussi ce métier à qui tape ces mots (consigne 1090 : « Agent de tri » mène d'abord au tri des déchets).
+    aussiPour: "agent de tri"
   },
   {
     id: "cariste", nom: "Cariste", rome: "N1101", secteur: "Transport et logistique",    activites: ["machines", "marchandises"],
@@ -106,7 +110,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Code de la route", "Réglementation des transports"]
   },
   {
-    id: "agent_entretien", nom: "Agent d'entretien", rome: "K2204", secteur: "Propreté et gestion des déchets",    activites: ["outils", "produits_dangereux"],
+    id: "agent_entretien", nom: "Agent d'entretien", rome: "K2205", secteur: "Propreté et gestion des déchets",    activites: ["outils", "produits_dangereux"],
     actions: ["nettoyer", "organiser"],
     environnement: ["bureau", "domicile"],
     savoirFaire: ["Hygiène", "Entretien", "Protection de l'environnement"],
@@ -122,7 +126,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Gestes de premiers secours", "Manutention des personnes"]
   },
   {
-    id: "aide_soignant", nom: "Aide-soignant", rome: "J1501", secteur: "Santé et soins",    activites: ["personnes_agees", "collegues"],
+    id: "aide_soignant", nom: "Aide-soignant", rome: "J1501", secteur: "Santé et soins",    activites: ['patients', 'personnes_agees', 'collegues'],
     actions: ["soigner"],
     environnement: ["sante", "social_creche"],
     savoirFaire: ["Soins", "Hygiène", "Précision"],
@@ -130,7 +134,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Protocoles de soins", "Hygiène hospitalière", "Gestes de premiers secours"]
   },
   {
-    id: "infirmier", nom: "Infirmier", rome: "J1506", secteur: "Santé et soins",    activites: ["personnes_agees", "collegues"],
+    id: "infirmier", nom: "Infirmier", rome: "J1506", secteur: "Santé et soins",    activites: ['patients', 'personnes_agees', 'collegues'],
     actions: ["soigner", "organiser", "analyser"],
     environnement: ["sante"],
     savoirFaire: ["Soins", "Précision", "Planification"],
@@ -146,7 +150,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Développement de l'enfant", "Règles de sécurité"]
   },
   {
-    id: "animateur", nom: "Animateur", rome: "G1202", secteur: "Sport, animation et loisirs",    activites: ["enfants", "collegues", "adolescents"],
+    id: "animateur", nom: "Animateur", rome: "G1203", secteur: "Sport, animation et loisirs",    activites: ["enfants", "collegues", "adolescents"],
     actions: ["former", "creer", "organiser", "encadrer_animer", "organiser_evenement"],
     environnement: ["exterieur", "association"],
     savoirFaire: ["Transmission", "Gestion de projet", "Planification"],
@@ -154,7 +158,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Réglementation ACM", "Techniques d'animation"]
   },
   {
-    id: "formateur", nom: "Formateur / Éducateur", rome: "K2111", secteur: "Éducation et formation",    activites: ["enfants", "collegues", "adolescents", "salaries_professionnels"],
+    id: "formateur", nom: "Formateur", rome: "K2111", secteur: "Éducation et formation",    activites: ["enfants", "collegues", "adolescents", "salaries_professionnels"],
     actions: ["former", "conseiller", "organiser", "expliquer_presenter"],
     environnement: ["bureau"],
     savoirFaire: ["Formation", "Transmission", "Conseil", "Rédaction"],
@@ -170,7 +174,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Hygiène alimentaire (HACCP)", "Techniques de service", "Encaissement"]
   },
   {
-    id: "cuisinier", nom: "Cuisinier / Commis de cuisine", rome: "G1609", secteur: "Hôtellerie, restauration et tourisme",    activites: ["collegues", "machines", "aliments"],
+    id: "cuisinier", nom: "Cuisinier", rome: "G1609", secteur: "Hôtellerie, restauration et tourisme",    activites: ["collegues", "machines", "aliments"],
     actions: ["cuisiner", "organiser"],
     environnement: ["cuisine"],
     savoirFaire: ["Cuisine", "Hygiène", "Précision", "Planification"],
@@ -179,7 +183,7 @@ const baseMetiersDetaillees = [
   },
   {
     id: "agent_production", nom: "Agent de production", rome: "H2906", secteur: "Industrie, production et énergie",    activites: ["machines", "collegues"],
-    actions: ["construire", "analyser", "organiser", "appliquer_consignes_securite", "utiliser_machines_outils"],
+    actions: ['fabriquer', 'analyser', 'organiser', 'appliquer_consignes_securite', 'utiliser_machines_outils'],
     environnement: ["usine"],
     savoirFaire: ["Technique", "Précision", "Maintenance"],
     savoirEtre: ["Rigueur", "Esprit d'équipe", "Respect des normes", "Fiabilité"],
@@ -203,7 +207,7 @@ const baseMetiersDetaillees = [
   },
   {
     id: "macon", nom: "Maçon", rome: "F1703", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "machines", "outils", "materiaux"],
-    actions: ["construire"],
+    actions: ["construire", "reparer"],
     environnement: ["exterieur"],
     savoirFaire: ["Bâtiment", "Lecture de plans", "Travail manuel"],
     savoirEtre: ["Endurance", "Esprit d'équipe", "Sécurité", "Rigueur"],
@@ -242,8 +246,8 @@ const baseMetiersDetaillees = [
     savoirs: ["Végétaux", "Matériel motorisé"]
   },
   {
-    id: "ouvrier_agricole", nom: "Ouvrier agricole / viticole", rome: "A1419", secteur: "Agriculture, nature et espaces verts",    activites: ["collegues", "machines", "outils"],
-    actions: ["transporter", "organiser", "nettoyer"],
+    id: "ouvrier_agricole", nom: "Ouvrier agricole", rome: "A1419", secteur: "Agriculture, nature et espaces verts",    activites: ['collegues', 'machines', 'outils', 'vegetaux'],
+    actions: ['cultiver_entretenir_plantes', 'transporter', 'organiser', 'nettoyer'],
     environnement: ["exterieur"],
     savoirFaire: ["Travail manuel", "Conduite", "Entretien"],
     savoirEtre: ["Endurance", "Adaptabilité", "Esprit d'équipe"],
@@ -266,7 +270,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Outils bureautiques", "Orthographe", "Procédures administratives"]
   },
   {
-    id: "comptable", nom: "Comptable / Assistant comptable", rome: "M1203", secteur: "Administration, gestion et bureau",    activites: ["ordinateur", "documents"],
+    id: "comptable", nom: "Comptable", rome: "M1203", secteur: "Administration, gestion et bureau",    activites: ["ordinateur", "documents"],
     actions: ["analyser", "organiser"],
     environnement: ["bureau"],
     savoirFaire: ["Analyse de données", "Gestion financière", "Bureautique", "Rédaction"],
@@ -274,7 +278,9 @@ const baseMetiersDetaillees = [
     savoirs: ["Comptabilité générale", "Droit fiscal", "Logiciels comptables"]
   },
   {
-    id: "chef_equipe", nom: "Chef d'équipe", rome: "M1302", secteur: "Administration, gestion et bureau",    activites: ["collegues", "machines", "documents"],
+    // Pas de code du ROME (consigne 1099) : aucune fiche officielle ne porte ce seul nom, et celle du dirigeant de petite entreprise a sa propre page.
+    noteSansFiche: "France Travail n’a pas de fiche officielle au seul nom de « Chef d’équipe » : ce rôle change selon le secteur. Cherchez le nom avec le secteur, par exemple « Chef d’équipe logistique » ou « Chef d’équipe en déménagement ».",
+    id: "chef_equipe", nom: "Chef d'équipe", secteur: "Administration, gestion et bureau",    activites: ["collegues", "machines", "documents"],
     actions: ["organiser", "former", "analyser", "piloter_projet", "encadrer_animer"],
     environnement: ["usine", "exterieur"],
     savoirFaire: ["Management", "Gestion de projet", "Planification", "Formation"],
@@ -290,7 +296,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Langages de programmation", "Bases de données", "Méthodes agiles"]
   },
   {
-    id: "employe_polyvalent_restauration", nom: "Employé polyvalent de restauration / Aide de cuisine", rome: "G1603", secteur: "Hôtellerie, restauration et tourisme",    activites: ["clients", "collegues"],
+    id: "employe_polyvalent_restauration", nom: "Employé polyvalent de restauration", rome: "G1603", secteur: "Hôtellerie, restauration et tourisme",    activites: ["clients", "collegues"],
     actions: ["cuisiner", "servir", "nettoyer", "organiser"],
     environnement: ["cuisine"],
     savoirFaire: ["Cuisine", "Hygiène", "Entretien"],
@@ -346,7 +352,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Vinification", "Hygiène alimentaire"]
   },
   {
-    id: "ouvrier_horticole", nom: "Ouvrier horticole / Maraîcher", rome: "A1414", secteur: "Agriculture, nature et espaces verts",    activites: ["collegues", "outils", "vegetaux"],
+    id: "ouvrier_horticole", nom: "Ouvrier horticole", rome: "A1414", secteur: "Agriculture, nature et espaces verts",    activites: ["collegues", "outils", "vegetaux"],
     actions: ["creer", "nettoyer", "organiser", "cultiver_entretenir_plantes"],
     environnement: ["exterieur", "espaces_verts"],
     savoirFaire: ["Travail manuel", "Entretien", "Culture et récolte"],
@@ -354,8 +360,8 @@ const baseMetiersDetaillees = [
     savoirs: ["Végétaux et cycles de culture", "Techniques de plantation"]
   },
   {
-    id: "conducteur_engins_agricoles", nom: "Conducteur d'engins agricoles", rome: "A1101", secteur: "Agriculture, nature et espaces verts",    activites: ["machines", "vehicules"],
-    actions: ["transporter", "reparer"],
+    id: "conducteur_engins_agricoles", nom: "Conducteur d'engins agricoles", rome: "A1101", secteur: "Agriculture, nature et espaces verts",    activites: ['machines', 'vehicules', 'vegetaux'],
+    actions: ['transporter', 'reparer', 'cultiver_entretenir_plantes'],
     environnement: ["exterieur"],
     savoirFaire: ["Conduite", "Maintenance", "Travail manuel"],
     savoirEtre: ["Autonomie", "Rigueur", "Adaptabilité"],
@@ -387,7 +393,7 @@ const baseMetiersDetaillees = [
   },
   {
     id: "soudeur", nom: "Soudeur", rome: "H2913", secteur: "Industrie, production et énergie",    activites: ["machines", "materiaux"],
-    actions: ["construire", "reparer"],
+    actions: ['fabriquer', 'reparer'],
     environnement: ["usine", "exterieur"],
     savoirFaire: ["Technique", "Précision", "Travail manuel", "Lecture de plans"],
     savoirEtre: ["Rigueur", "Autonomie", "Esprit d'équipe"],
@@ -395,14 +401,14 @@ const baseMetiersDetaillees = [
   },
   {
     id: "usineur", nom: "Opérateur d'usinage (commande numérique)", rome: "H2903", secteur: "Industrie, production et énergie",    activites: ["machines"],
-    actions: ["construire", "analyser", "utiliser_machines_outils"],
+    actions: ['fabriquer', 'analyser', 'utiliser_machines_outils'],
     environnement: ["usine"],
     savoirFaire: ["Technique", "Précision", "Lecture de plans"],
     savoirEtre: ["Rigueur", "Autonomie", "Raisonnement logique"],
     savoirs: ["Machines à commande numérique", "Métrologie"]
   },
   {
-    id: "ash", nom: "Agent de service hospitalier (ASH)", rome: "J1301", secteur: "Santé et soins",    activites: ["personnes_agees", "collegues"],
+    id: "ash", nom: "Agent de service hospitalier (ASH)", rome: "J1301", secteur: "Santé et soins",    activites: ['patients', 'personnes_agees', 'collegues'],
     actions: ["nettoyer", "organiser"],
     environnement: ["sante"],
     savoirFaire: ["Hygiène", "Entretien", "Accompagnement"],
@@ -426,7 +432,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Produits d'entretien", "Repassage"]
   },
   {
-    id: "secretaire_medicale", nom: "Secrétaire médicale", rome: "M1609", secteur: "Santé et soins",    activites: ["clients", "ordinateur", "documents"],
+    id: "secretaire_medicale", nom: "Secrétaire médicale", rome: "M1609", secteur: "Santé et soins",    activites: ['patients', 'clients', 'ordinateur', 'documents'],
     actions: ["organiser", "conseiller"],
     environnement: ["sante", "bureau", "cabinet_pharmacie"],
     savoirFaire: ["Bureautique", "Gestion administrative", "Rédaction", "Planification"],
@@ -434,7 +440,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Terminologie médicale", "Logiciels de gestion de cabinet"]
   },
   {
-    id: "ambulancier", nom: "Ambulancier / Auxiliaire ambulancier", rome: "J1305", secteur: "Santé et soins",    activites: ["personnes_agees", "collegues", "vehicules"],
+    id: "ambulancier", nom: "Ambulancier", rome: "J1305", secteur: "Santé et soins",    activites: ['patients', 'personnes_agees', 'collegues', 'vehicules'],
     actions: ["transporter", "soigner", "reagir_urgence"],
     environnement: ["route", "sante"],
     savoirFaire: ["Conduite", "Soins", "Accompagnement"],
@@ -482,7 +488,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Techniques de coiffure", "Colorimétrie", "Hygiène"]
   },
   {
-    id: "manoeuvre_btp", nom: "Manœuvre / Aide de chantier", rome: "F1704", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "outils"],
+    id: "manoeuvre_btp", nom: "Manœuvre / Aide de chantier", rome: "F1704", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "outils", "materiaux"],
     actions: ["construire", "transporter", "nettoyer", "appliquer_consignes_securite"],
     environnement: ["exterieur"],
     savoirFaire: ["Travail manuel", "Bâtiment", "Assemblage"],
@@ -498,7 +504,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Menuiseries et fermetures", "Prise de mesures"]
   },
   {
-    id: "plaquiste", nom: "Plaquiste", rome: "F1604", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "outils"],
+    id: "plaquiste", nom: "Plaquiste", rome: "F1604", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "outils", "materiaux"],
     actions: ["construire"],
     environnement: ["exterieur", "domicile"],
     savoirFaire: ["Bâtiment", "Travail manuel", "Précision", "Lecture de plans"],
@@ -506,7 +512,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Isolation", "Matériaux de construction sèche"]
   },
   {
-    id: "couvreur", nom: "Couvreur", rome: "F1619", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "outils"],
+    id: "couvreur", nom: "Couvreur", rome: "F1619", secteur: "Bâtiment et travaux publics",    activites: ["collegues", "outils", "materiaux"],
     actions: ["construire", "reparer"],
     environnement: ["exterieur"],
     savoirFaire: ["Bâtiment", "Travail manuel", "Lecture de plans"],
@@ -527,7 +533,8 @@ const baseMetiersDetaillees = [
     environnement: ["bureau", "domicile"],
     savoirFaire: ["Réparation", "Maintenance", "Diagnostic", "Travail manuel", "Bâtiment"],
     savoirEtre: ["Autonomie", "Adaptabilité", "Sens du service"],
-    savoirs: ["Électricité de base", "Plomberie de base", "Règles de sécurité"]
+    savoirs: ["Électricité de base", "Plomberie de base", "Règles de sécurité"],
+    synonymes: ["agent polyvalent de collectivité", "agent d’entretien polyvalent des bâtiments"]
   },
   {
     id: "carrossier", nom: "Carrossier-peintre automobile", rome: "I1606", secteur: "Mécanique et automobile",    activites: ["machines", "vehicules", "outils", "produits_dangereux"],
@@ -554,7 +561,7 @@ const baseMetiersDetaillees = [
     savoirs: ["Gestes et postures", "Règles de sécurité"]
   },
   {
-    id: "agent_proprete_urbaine", nom: "Agent de propreté urbaine / Ripeur", rome: "K2307", secteur: "Propreté et gestion des déchets",    activites: ["collegues", "produits_dangereux"],
+    id: "agent_proprete_urbaine", nom: "Agent de propreté urbaine", rome: "K2307", secteur: "Propreté et gestion des déchets",    activites: ["collegues", "produits_dangereux"],
     actions: ["nettoyer", "transporter", "trier_environnement"],
     environnement: ["exterieur"],
     savoirFaire: ["Entretien", "Conduite", "Prévention des risques"],
@@ -571,7 +578,7 @@ const baseMetiersDetaillees = [
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1418/viticulteur-viticultrice
     // ("Vigneron" n'est pas l'intitule ROME officiel mais reste le terme
     // usuel, garde tel quel dans cette base).
-    activites: ['outils', 'vehicules', 'vegetaux'], actions: ['construire'],
+    activites: ['outils', 'vehicules', 'vegetaux'], actions: ['cultiver_entretenir_plantes', 'utiliser_machines_outils'],
     environnement: ['exploitation_agricole', 'exterieur'],
     savoirFaire: ['Travail manuel', 'Technique', 'Entretien', 'Traitement phytosanitaire'], savoirEtre: ['Endurance', 'Autonomie', 'Rigueur', 'Esprit d\'équipe'],
     savoirs: ['Cycle de la vigne', 'Techniques de vinification de base'],
@@ -587,7 +594,7 @@ const baseMetiersDetaillees = [
     // TACHE (chantier competences, enrichissement 2026-09-16) : code ROME
     // corrige, A1401 correspond en realite a "Cueilleur de fruits" (verifie
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1405/arboriculteur-arboricultrice).
-    activites: ['outils', 'vegetaux'], actions: ['construire', 'cultiver_entretenir_plantes'],
+    activites: ['outils', 'vegetaux'], actions: ['cultiver_entretenir_plantes', 'utiliser_machines_outils'],
     environnement: ['exploitation_agricole', 'exterieur', 'espaces_verts'],
     savoirFaire: ['Travail manuel', 'Technique', 'Taille et élagage', 'Traitement phytosanitaire'], savoirEtre: ['Endurance', 'Adaptabilité', 'Autonomie'],
     savoirs: ['Cycle des arbres fruitiers', 'Techniques de taille et de traitement', 'Botanique'],
@@ -602,7 +609,7 @@ const baseMetiersDetaillees = [
     rome: 'A1429', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1429/apiculteur-apicultrice)
-    activites: ['outils'], actions: ['construire'],
+    activites: ['outils', 'abeilles', 'produits'], actions: ['soigner', 'manipuler_produits', 'entretenir_maintenir', 'vendre'],
     environnement: ['exploitation_agricole', 'exterieur'],
     savoirFaire: ['Travail manuel', 'Extraction du miel', 'Manipulation des ruches'], savoirEtre: ['Patience', 'Autonomie', 'Rigueur'],
     savoirs: ['Cycle des abeilles', 'Techniques d\'apiculture de base'],
@@ -618,7 +625,7 @@ const baseMetiersDetaillees = [
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // "Chef / Cheffe de culture responsable d'unite de production agricole",
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1420)
-    activites: ['outils', 'collegues'], actions: ['organiser', 'gerer', 'construire'],
+    activites: ['outils', 'collegues', 'vegetaux'], actions: ['organiser', 'gerer', 'cultiver_entretenir_plantes'],
     environnement: ['exploitation_agricole', 'exterieur'],
     savoirFaire: ['Planification', 'Gestion de projet', 'Technique', 'Diagnostic'], savoirEtre: ['Responsabilité', 'Organisation', 'Leadership'],
     savoirs: ['Cycle de la vigne', 'Encadrement d\'équipe agricole'],
@@ -697,7 +704,7 @@ const baseMetiersDetaillees = [
     rome: 'F1608', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/F1608)
-    activites: ['outils'], actions: ['construire', 'monter'],
+    activites: ['outils', 'materiaux'], actions: ['construire', 'monter'],
     environnement: ['exterieur'],
     savoirFaire: ['Travail manuel', 'Précision', 'Planification'], savoirEtre: ['Rigueur', 'Sens du détail', 'Persévérance'],
     savoirs: ['Techniques de pose de carrelage'],
@@ -820,26 +827,6 @@ const baseMetiersDetaillees = [
     argumentsLettre: ['mettre mes compétences organisationnelles au service de la chaîne logistique'],
     pistesEntretien: ['Décrire une amélioration apportée à un processus logistique.'],
     synonymes: ['gestionnaire logistique'], motsCles: [], conceptsAssocies: [],
-    niveauPertinence: null
-  },
-  {
-    id: 'agent_tri', nom: 'Agent de tri', famille: 'Transport et logistique', secteur: 'Transport et logistique',
-    rome: 'N1103', fap: null,
-    // TACHE (chantier competences, enrichissement 2026-09-16) : aucune fiche
-    // ROME n'existe sous l'intitule "agent de tri" hors dechets -- N1103,
-    // deja present, correspond en realite a "Preparateur / Preparatrice de
-    // commandes" (verifie https://candidat.francetravail.fr/metierscope/fiche-metier/N1103),
-    // la fiche la plus proche du tri/rangement en logistique. Nom du metier
-    // garde tel quel (choix editorial de cette base) ; POINT A CONFIRMER
-    // AVEC DENIS si un renommage est preferable.
-    activites: ['marchandises'], actions: ['controler', 'transporter', 'trier_environnement'],
-    environnement: ['entrepot_logistique'],
-    savoirFaire: ['Gestion des stocks', 'Gestion administrative', 'Manutention'], savoirEtre: ['Rigueur', 'Endurance', 'Réactivité'],
-    savoirs: ['Procédures de tri logistique'],
-    argumentsCV: ['assurer le tri et l\'acheminement des marchandises'],
-    argumentsLettre: ['contribuer à la fluidité d\'une chaîne logistique'],
-    pistesEntretien: ['Décrire une journée type en centre de tri.'],
-    synonymes: [], motsCles: [], conceptsAssocies: [],
     niveauPertinence: null
   },
   {
@@ -1078,7 +1065,7 @@ const baseMetiersDetaillees = [
     rome: 'A1503', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1503/toiletteur-toiletteuse-animaux)
-    activites: ['clients'], actions: ['soigner'],
+    activites: ['animaux_compagnie', 'clients'], actions: ['soigner'],
     environnement: ['magasin'],
     savoirFaire: ['Soins', 'Observation', 'Soins aux animaux'], savoirEtre: ['Patience', 'Empathie', 'Sens du détail', 'Autonomie', 'Adaptabilité'],
     savoirs: ['Techniques de toilettage animalier'],
@@ -1158,7 +1145,7 @@ const baseMetiersDetaillees = [
     rome: 'E1201', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/E1201/photographe-professionnel-photographe-professionnelle)
-    activites: ['appareils_numeriques', 'clients'], actions: ['dessiner', 'creer'],
+    activites: ['appareils_numeriques', 'clients'], actions: ['creer'],
     environnement: ['route', 'evenementiel', 'medias_studio'],
     savoirFaire: ['Expression artistique', 'Gestion administrative', 'Audiovisuel'], savoirEtre: ['Créativité', 'Sens du détail', 'Adaptabilité', 'Autonomie'],
     savoirs: ['Techniques photographiques et retouche d\'image'],
@@ -1417,7 +1404,7 @@ const baseMetiersDetaillees = [
     niveauPertinence: null
   },
   {
-    id: 'agent_collecte_dechets', nom: 'Agent de collecte des dechets', famille: 'Énergie et environnement', secteur: 'Propreté et gestion des déchets',
+    id: 'agent_collecte_dechets', nom: 'Agent de collecte des déchets', famille: 'Énergie et environnement', secteur: 'Propreté et gestion des déchets',
     rome: 'K2303', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // "Equipier / Equipiere de collecte de dechets" (appellation officielle
@@ -1450,27 +1437,6 @@ const baseMetiersDetaillees = [
   },
 
   // ---------- Administration / collectivite ----------
-  {
-    id: 'agent_polyvalent_collectivite', nom: 'Agent polyvalent de collectivite', famille: 'Administration et gestion', secteur: 'Administration, gestion et bureau',
-    rome: 'I1203', fap: null,
-    // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
-    // "Agent / Agente d'entretien du batiment" (appellation exacte "Agent
-    // d'entretien maintenance polyvalent en collectivite"),
-    // https://candidat.francetravail.fr/metierscope -- recherche "agent polyvalent").
-    // ATTENTION Denis : ce ROME classe ce metier chez France Travail dans le
-    // secteur "Maintenance, entretien et nettoyage", pas "Administration,
-    // gestion et bureau" comme ici. Laisse tel quel (choix de classification
-    // deja fait pour cette base), a reconsiderer si besoin.
-    activites: ['documents', 'clients'], actions: ['organiser', 'nettoyer', 'accueillir', 'entretenir_maintenir'],
-    environnement: ['administration', 'exterieur'],
-    savoirFaire: ['Maintenance', 'Réparation', 'Travail manuel', 'Diagnostic', 'Entretien'], savoirEtre: ['Adaptabilité', 'Organisation', 'Sens du service', 'Autonomie', 'Réactivité'],
-    savoirs: ['Fonctionnement des services publics locaux'],
-    argumentsCV: ['assurer des missions polyvalentes au service d\'une collectivité'],
-    argumentsLettre: ['mettre ma polyvalence au service d\'une collectivité locale'],
-    pistesEntretien: ['Décrire la diversité des missions réalisées au sein d\'une collectivité.'],
-    synonymes: [], motsCles: [], conceptsAssocies: [],
-    niveauPertinence: null
-  },
   // TACHE (retour utilisateur : catalogue "Animaux", point 13) : 5
   // nouveaux metiers, prealables indispensables au catalogue -- sans eux,
   // la plupart de ses entrees n'auraient eu aucun metier reel a proposer
@@ -1481,7 +1447,7 @@ const baseMetiersDetaillees = [
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1504/veterinaire
     // -- metier reglemente (diplome d'État + inscription a l'Ordre).
-    activites: ['patients', 'outils'], actions: ['soigner', 'controler'],
+    activites: ['soins_veterinaires', 'animaux_compagnie', 'elevage_ferme', 'outils'], actions: ['soigner', 'controler'],
     environnement: ['sante'],
     savoirFaire: ['Diagnostic', 'Soins', 'Soins aux animaux'], savoirEtre: ['Empathie', 'Rigueur', 'Responsabilité', 'Communication'],
     savoirs: ['Notions médicales de base', 'Pharmacologie'],
@@ -1496,7 +1462,7 @@ const baseMetiersDetaillees = [
     rome: 'A1501', fap: null,
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1501/auxiliaire-veterinaire)
-    activites: ['patients', 'clients'], actions: ['soigner', 'accueillir'],
+    activites: ['soins_veterinaires', 'animaux_compagnie', 'clients'], actions: ['soigner', 'accueillir'],
     environnement: ['sante'],
     savoirFaire: ['Soins', 'Assistance', 'Gestion des stocks'], savoirEtre: ['Empathie', 'Patience', 'Rigueur', 'Réactivité', 'Accueil'],
     savoirs: ['Notions médicales de base', 'Hygiène et asepsie en cabinet vétérinaire'],
@@ -1512,7 +1478,7 @@ const baseMetiersDetaillees = [
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // "Palefrenier soigneur / Palefreniere soigneuse",
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1421/palefrenier-soigneur-palefreniere-soigneuse)
-    activites: ['outils'], actions: ['soigner', 'nettoyer'],
+    activites: ['chevaux', 'outils'], actions: ['soigner', 'nettoyer'],
     environnement: ['exploitation_agricole', 'exterieur'],
     savoirFaire: ['Soins', 'Entretien', 'Soins aux animaux'], savoirEtre: ['Rigueur', 'Endurance', 'Autonomie'],
     savoirs: ['Alimentation et santé du cheval', 'Contention animale'],
@@ -1528,7 +1494,7 @@ const baseMetiersDetaillees = [
     // TACHE (chantier competences, enrichissement 2026-09-16, fiche officielle
     // "Soigneur animalier / Soigneuse animaliere" (parcs, refuges, elevages),
     // https://candidat.francetravail.fr/metierscope/fiche-metier/A1506/soigneur-animalier-soigneuse-animaliere)
-    activites: ['clients', 'outils'], actions: ['soigner', 'nettoyer', 'accueillir'],
+    activites: ['animaux_compagnie', 'clients', 'outils'], actions: ['soigner', 'nettoyer', 'accueillir'],
     environnement: ['espaces_verts', 'exterieur'],
     savoirFaire: ['Soins', 'Entretien', 'Observation'], savoirEtre: ['Empathie', 'Rigueur', 'Patience', 'Persévérance'],
     savoirs: ['Comportement animalier de base'],
@@ -1543,7 +1509,7 @@ const baseMetiersDetaillees = [
     rome: 'K1706', fap: null,
     // TACHE (ajout manuel, verifie) : identifiants reels, confirmes dans
     // les 4 catalogues existants -- pas de mots inventes.
-    activites: ['clients', 'vehicules', 'documents', 'collegues'],
+    activites: ['usagers_public', 'vehicules', 'documents', 'collegues'],
     actions: ['controler', 'accompagner', 'conduire', 'rediger', 'surveiller_securiser'],
     environnement: ['administration', 'exterieur', 'securite_penitentiaire'],
     savoirFaire: ['Intervention', 'Rédaction de procédures', 'Secourisme'],
@@ -1745,10 +1711,15 @@ _romeGenere.fiches.forEach(function (m) {
   m.actions = d.actions; m.activites = d.activites; m.environnement = d.environnement;
 });
 
-// Tri par score decroissant. A scores egaux : ordre alphabetique des noms, sans aucun avantage pour une fiche (consigne 280 : toutes les fiches portent deux descriptions).
+// Nombre d'offres d'emploi d'un métier (data/offresMetiers.js, France Travail) ; 0 quand le chiffre n'existe pas (métier rare).
+var _offresMetiers = (typeof OFFRES_METIERS !== 'undefined') ? OFFRES_METIERS
+  : (typeof require === 'function' ? (function () { try { return require('./offresMetiers.js').OFFRES_METIERS; } catch (e) { return {}; } })() : {});
+function offresDuMetier(m) { return (m && m.rome && _offresMetiers[m.rome]) || 0; }
+
+// Tri par score decroissant. A pourcentage affiché égal : le métier qui a le plus d'offres d'emploi d'abord (consigne 1089 : avec peu d'éléments, beaucoup de
+// métiers sont à égalité et un métier rare ne doit pas arriver en tête) ; puis le pourcentage exact (consigne 410) ; puis le nom. Aucun avantage pour une fiche (consigne 280).
 function comparerMetiersParScore(a, b) {
-  // Consigne 410 : à pourcentage affiché égal, le pourcentage exact (avant arrondi) départage ; puis le nom.
-  return (b.score - a.score) || ((b.scoreExact || 0) - (a.scoreExact || 0)) || String(a.nom || '').localeCompare(String(b.nom || ''), 'fr');
+  return (b.score - a.score) || (offresDuMetier(b) - offresDuMetier(a)) || ((b.scoreExact || 0) - (a.scoreExact || 0)) || String(a.nom || '').localeCompare(String(b.nom || ''), 'fr');
 }
 
 // Fiche de la base pour un code du ROME : la fiche detaillee d'abord, puis la fiche generee, puis la fiche du meme nom (alias).
@@ -1769,6 +1740,30 @@ var _codesRomeIntitulesChoisis = {};
 function enregistrerCodeRomeIntitule(intitule, code) {
   if (intitule && code) { _codesRomeIntitulesChoisis[normaliserTexte(intitule)] = code; }
 }
+// Anciens noms de fiches (normalisés) et leur code du ROME : un métier gardé par la personne sous ce nom se retrouve, même avant le chargement de la liste officielle.
+// « Agent de propreté de locaux » : fiche fondue dans « Agent d'entretien » (qui renvoyait au nettoyage industriel). Les cinq noms doubles ont été raccourcis le 25/12/2026 :
+// « Cuisinier / Commis de cuisine » est devenu « Cuisinier », etc. ; chacun répétait le nom d'une autre fiche.
+var _ANCIENS_NOMS_FICHES = {
+  'agent de proprete de locaux': 'K2205',
+  'cuisinier / commis de cuisine': 'G1609', 'preparateur de commandes / magasinier': 'N1103', 'comptable / assistant comptable': 'M1203',
+  'ouvrier horticole / maraicher': 'A1414', 'ambulancier / auxiliaire ambulancier': 'J1305',
+  // Consigne 1090 (25/12/2026) : noms raccourcis, « Agent de tri » mené vers le tri des déchets, deux fiches de maintenance fondues en une.
+  'formateur / educateur': 'K2111', 'ouvrier agricole / viticole': 'A1419', 'employe polyvalent de restauration / aide de cuisine': 'G1603',
+  'agent de proprete urbaine / ripeur': 'K2307', 'agent de tri': 'K2304', 'agent polyvalent de collectivite': 'I1203'
+};
+
+// Une sauvegarde qui écarte un métier sous son ancien nom continue de l'écarter sous le nouveau (les métiers choisis, eux, restent écrits comme la personne les a gardés).
+function reporterAnciensNoms(d) {
+  ['metiersExclus', 'metiersVidesProjet'].forEach(function (champ) {
+    var liste = d && d[champ];
+    if (!Array.isArray(liste)) { return; }
+    liste.slice().forEach(function (nom) {
+      var code = _ANCIENS_NOMS_FICHES[normaliserTexte(nom)], fiche = code ? ficheParCodeRome(code) : null;
+      if (fiche && liste.indexOf(fiche.nom) === -1) { liste.push(fiche.nom); }
+    });
+  });
+}
+
 function ficheDeIntituleChoisi(intitule) {
   var cle = normaliserTexte(intitule || '');
   var code = _codesRomeIntitulesChoisis[cle];
@@ -1776,7 +1771,7 @@ function ficheDeIntituleChoisi(intitule) {
   if (!code && typeof dossier !== 'undefined' && dossier && dossier.secteurMetierSaisi && dossier.secteurMetierSaisi.rome && normaliserTexte(dossier.secteurMetierSaisi.metier || '') === cle) {
     code = dossier.secteurMetierSaisi.rome;
   }
-  return ficheParCodeRome(code);
+  return ficheParCodeRome(code || _ANCIENS_NOMS_FICHES[cle]);
 }
 
 /* ------------------------------------------------------------
@@ -1832,7 +1827,7 @@ var METIERS_QUI_RECRUTENT_GENERALEMENT = [
   "peintre", "plombier", "electricien", "agent_securite", "ash", "aes", "menage_domicile",
   "secretaire_medicale", "ambulancier", "manoeuvre_btp", "menuisier_poseur", "plaquiste",
   "couvreur", "conducteur_engins_chantier", "conducteur_bus", "manutentionnaire",
-  "charpentier", "carreleur", "chef_chantier", "grutier", "logisticien", "agent_tri",
+  "charpentier", "carreleur", "chef_chantier", "grutier", "logisticien",
   "livreur_velo", "garde_enfants_domicile", "assistant_dentaire", "preparateur_pharmacie",
   "brancardier", "veterinaire", "auxiliaire_veterinaire"
 ];
@@ -2022,25 +2017,35 @@ function niveauAccesMetier(metier) {
   return typeof n === "number" ? n : null;
 }
 
-// Niveau de la personne d'après ses formations saisies (niveauRNCP, sinon le libellé « Bac +2 », « Niveau 5 »...). 2 si rien n'est saisi.
+// Niveau d'une formation saisie (niveauRNCP, sinon le libellé « Bac +2 », « Niveau 5 », « Sans diplôme »...) ; null = la formation ne le dit pas.
+function niveauDUneFormation(f) {
+  if (f && typeof f.niveauRNCP === "number" && f.niveauRNCP >= 1) { return f.niveauRNCP; }
+  if (!f) { return null; }
+  var l = normaliserTexte(f.niveau || "");
+  var m = l.match(/niveau\s*(\d)/);
+  if (m) { return parseInt(m[1], 10); }
+  if (/bac\s*\+\s*5|master|ingenieur|doctorat/.test(l)) { return 7; }
+  if (/bac\s*\+\s*[34]|licence|bachelor/.test(l)) { return 6; }
+  if (/bac\s*\+\s*2|bts|dut/.test(l)) { return 5; }
+  if (/\bbac\b|baccalaureat/.test(l)) { return 4; }
+  if (/cap|bep/.test(l)) { return 3; }
+  if (/sans diplome/.test(l)) { return 2; }
+  return null;
+}
+
+// Niveau de la personne d'après ses formations saisies. 2 si rien n'est saisi.
 function niveauPersonneDepuisFormations(formations) {
-  var meilleur = 2;
+  return niveauConnuDepuisFormations(formations) || 2;
+}
+
+// Le même niveau, mais null quand aucune formation ne l'indique : l'application pose alors la question au lieu de supposer.
+function niveauConnuDepuisFormations(formations) {
+  var meilleur = null;
   (Array.isArray(formations) ? formations : []).forEach(function (f) {
-    var n = null;
-    if (f && typeof f.niveauRNCP === "number" && f.niveauRNCP >= 1) { n = f.niveauRNCP; }
-    else if (f) {
-      var l = normaliserTexte(f.niveau || "");
-      var m = l.match(/niveau\s*(\d)/);
-      if (m) { n = parseInt(m[1], 10); }
-      else if (/bac\s*\+\s*5|master|ingenieur|doctorat/.test(l)) { n = 7; }
-      else if (/bac\s*\+\s*[34]|licence|bachelor/.test(l)) { n = 6; }
-      else if (/bac\s*\+\s*2|bts|dut/.test(l)) { n = 5; }
-      else if (/\bbac\b|baccalaureat/.test(l)) { n = 4; }
-      else if (/cap|bep/.test(l)) { n = 3; }
-    }
-    if (n !== null && n > meilleur) { meilleur = n; }
+    var n = niveauDUneFormation(f);
+    if (n !== null && (meilleur === null || n > meilleur)) { meilleur = n; }
   });
-  return Math.min(meilleur, 8);
+  return meilleur === null ? null : Math.min(Math.max(meilleur, 2), 8);
 }
 
 // Intitulé de poste retrouvé dans le répertoire élargi du ROME (13 800 intitulés, chargé à la demande par l'application) : égalité exacte, ou intitulé du ROME (8 lettres au moins)
@@ -2059,6 +2064,56 @@ function _intituleDuRepertoire(poste) {
   return meilleur ? { code: meilleur.code, secteur: REPERTOIRE_ROME.domaines[meilleur.dom] || '' } : null;
 }
 
+// La fiche d'un poste saisi, au masculin comme au féminin (« Hôtesse de caisse », « Assistante maternelle ») : d'abord le même nom ; sinon le nom de fiche
+// le plus précis contenu dans le poste (« Aide-soignante en EHPAD ») ; sinon le plus proche des noms qui contiennent le poste. Jamais un nom voisin avant le nom exact
+// (« Maçon » était lu « Maçon du paysage », correction du 25/12/2026).
+function _ficheDuPoste(intitule, surSeulement) {
+  var poste = normaliserTexte(intitule || ""), masculin = _nomMetierAuMasculin(intitule || "");
+  var exacte = _metierParNomExact(poste) || _metierParNomExact(masculin);
+  if (exacte && exacte.rome) { return exacte; }
+  // Le même nom dans la liste officielle des intitulés (chargée à la demande) : « Caissière » est une caissière de magasin, pas « Caissier de l'emballage industriel ».
+  var officielle = ficheParCodeRome(_codeRomeAppellationExacte(intitule || ""));
+  if (officielle && officielle.rome) { return officielle; }
+  // Rapprochement par mots entiers seulement (« Secrétaire » n'est pas « Télésecrétaire »).
+  var formes = masculin === poste ? [poste] : [poste, masculin];
+  // Mots du quotidien (« femme de ménage »), table partagée avec la recherche de l'application.
+  if (typeof ALIAS_METIERS_COURANTS !== 'undefined') {
+    Object.keys(ALIAS_METIERS_COURANTS).forEach(function (cle) { if (poste.indexOf(cle) === 0) { formes = formes.concat(ALIAS_METIERS_COURANTS[cle]); } });
+  }
+  var precise = null, proches = [];
+  var contient = function (grand, petit) { return (" " + grand + " ").indexOf(" " + petit + " ") !== -1 || (" " + grand + " ").indexOf(" " + petit + "-") !== -1; };
+  baseMetiers.forEach(function (m) {
+    if (!m.rome) { return; }
+    var nom = normaliserTexte(m.nom);
+    if (nom.length < 5) { return; }
+    formes.forEach(function (p) {
+      if (contient(p, nom) && (!precise || nom.length > normaliserTexte(precise.nom).length)) { precise = m; }
+      if (contient(nom, p)) { proches.push(m); }
+    });
+  });
+  if (precise || surSeulement) { return precise; }
+  // Le plus proche des noms qui contiennent le poste, seulement si presque tous sont de la même grande famille (« Vendeur ») : un intitulé partagé
+  // par des métiers sans rapport (« Agent de service » : hôpital ou navire) ne désigne rien.
+  var familles = {}, forte = "";
+  proches.forEach(function (m) { var f = m.rome.charAt(0); familles[f] = (familles[f] || 0) + 1; if (!forte || familles[f] > familles[forte]) { forte = f; } });
+  if (!forte || familles[forte] < proches.length * 0.8) { return null; }
+  return proches.filter(function (m) { return m.rome.charAt(0) === forte; }).sort(function (a, b) { return a.nom.length - b.nom.length; })[0];
+}
+
+// Les métiers déjà exercés, reconnus sans doute possible (même nom, intitulé officiel, ou nom de fiche contenu dans le poste) : le plus récent d'abord, sans doublon.
+// Sert à les proposer en premier sur « Mon projet » (consigne 1089) : un simple nom voisin (« Vendeuse » pour « Vendeur ambulant ») n'y suffit pas.
+function fichesExercees(experiences) {
+  var fin = function (e) { var a = parseInt((String((e && e.dateFin) || "").match(/(19|20)\d{2}/) || [""])[0], 10); return a || 9999; };
+  var liste = (Array.isArray(experiences) ? experiences : []).filter(function (e) { return e && e.poste; });
+  var rangs = liste.map(function (e, i) { return { e: e, i: i }; }).sort(function (a, b) { return (fin(b.e) - fin(a.e)) || (a.i - b.i); });
+  var vues = [];
+  rangs.forEach(function (x) {
+    var fiche = _ficheDuPoste(x.e.poste, true);
+    if (fiche && vues.indexOf(fiche) === -1) { vues.push(fiche); }
+  });
+  return vues;
+}
+
 // Ce que les expériences de la personne disent de ses domaines : codes du ROME des métiers reconnus dans les intitulés de poste,
 // domaines (3 premiers caractères du code), secteurs et nombre d'années. Un poste est reconnu quand son intitulé est un nom de fiche
 // ou le contient, ou est contenu dans un nom de fiche (5 lettres au moins) : jamais de devinette plus large.
@@ -2073,13 +2128,7 @@ function experienceDepuisPostes(experiences, anneeCourante) {
     if (debut && fin >= debut) { annees += Math.min(fin - debut, 40); }
     var poste = normaliserTexte(e.poste || "");
     if (poste.length < 5) { return; }
-    var meilleur = null, longueur = 0;
-    baseMetiers.forEach(function (m) {
-      if (!m.rome) { return; }
-      var nom = normaliserTexte(m.nom);
-      if (nom.length < 5) { return; }
-      if ((poste === nom || poste.indexOf(nom) !== -1 || nom.indexOf(poste) !== -1) && nom.length > longueur) { meilleur = m; longueur = nom.length; }
-    });
+    var meilleur = _ficheDuPoste(e.poste);
     if (meilleur) {
       if (codes.indexOf(meilleur.rome) === -1) { codes.push(meilleur.rome); }
       var d = meilleur.rome.slice(0, 3);
@@ -2142,6 +2191,53 @@ function _raretePoids(cat, item) {
   return Math.log((f.taille + 1) / ((n || 0) + 1));
 }
 
+/* ------------------------------------------------------------
+   COMPÉTENCES ÉCRITES SUR LE CV (consigne 1089, 25/12/2026) : beaucoup de fiches sont courtes. Ce que la personne a écrit est aussi comparé aux tâches officielles
+   principales du métier (data/motsTaches.js et data/tachesMetiers.js), et le classement garde la meilleure des deux lectures. Rien ne change sans CV.
+   ------------------------------------------------------------ */
+var _motsTaches = (typeof MOTS_TACHES !== 'undefined') ? MOTS_TACHES
+  : (typeof require === 'function' ? (function () { try { return require('./motsTaches.js').MOTS_TACHES; } catch (e) { return {}; } })() : {});
+var _tachesMetiers = (typeof TACHES_METIERS !== 'undefined') ? TACHES_METIERS
+  : (typeof require === 'function' ? (function () { try { return require('./tachesMetiers.js').TACHES_METIERS; } catch (e) { return { taches: [], parCode: {} }; } })() : { taches: [], parCode: {} });
+var _motsTachesPrets = null;
+var _tachesMemo = Object.create(null);
+function _entoure(texte) { return ' ' + normaliserTexte(texte).replace(/[^a-z0-9']+/g, ' ').trim() + ' '; }
+// Les tâches officielles dont parle un texte de CV (mots entiers).
+function tachesDuTexte(texte) {
+  var cle = String(texte);
+  if (_tachesMemo[cle]) { return _tachesMemo[cle]; }
+  if (!_motsTachesPrets) { _motsTachesPrets = Object.keys(_motsTaches).map(function (t) { return { tache: t, mots: _motsTaches[t].map(_entoure) }; }); }
+  var dit = _entoure(texte);
+  return (_tachesMemo[cle] = _motsTachesPrets.filter(function (x) { return x.mots.some(function (m) { return dit.indexOf(m) !== -1; }); }).map(function (x) { return x.tache; }));
+}
+// « Encaisser les achats » n'est pas la compétence « Achats » (acheter) : le mot est retiré avant la comparaison.
+function _sansMotsTrompeurs(texte) { return String(texte).replace(/\b(encaiss\S*|enregistr\S*|emball\S*)( des| les)? achats\b/i, '$1'); }
+// Les compétences écrites sur le CV, comparées aux huit premières tâches officielles du métier (même calcul que pour une liste de la fiche).
+var NB_TACHES_COMPAREES = 8;
+function comparerAuxTaches(cat, profil, fiche) {
+  var taches = fiche && fiche.rome ? _tachesMetiers.parCode[fiche.rome] : null;
+  var vide = { taux: 0, taches: [], trouvees: [] };
+  if (!taches || !Array.isArray(profil) || !profil.length) { return vide; }
+  var poids = profil.map(function (x) { return _raretePoids(cat, x); });
+  var gain = 0, trouvees = [], libelles = [];
+  profil.forEach(function (item, k) {
+    var dites = tachesDuTexte(item);
+    for (var j = 0; dites.length && j < taches.length; j++) {
+      var libelle = _tachesMetiers.taches[taches[j][0]];
+      if (dites.indexOf(libelle) !== -1) {
+        gain += poids[k] / (1 + 0.35 * taches[j][1]);
+        trouvees.push(item);
+        if (libelles.indexOf(libelle) === -1) { libelles.push(libelle); }
+        return;
+      }
+    }
+  });
+  var tries = poids.slice().sort(function (a, b) { return b - a; }).slice(0, Math.min(profil.length, NB_TACHES_COMPAREES));
+  var meilleur = tries.reduce(function (t, x, j) { return t + x / (1 + 0.35 * j); }, 0);
+  var couverture = meilleur > 0 ? Math.min(1, gain / meilleur) : 0;
+  return { taux: 0.6 * couverture + 0.4 * Math.min(1, (trouvees.length / NB_TACHES_COMPAREES) * 2), taches: libelles, trouvees: trouvees };
+}
+
 // Compare une liste du profil à celle du métier avec rareté, rang et précision. Retourne { taux, correspondances, vide }.
 function comparerListesPonderees(cat, listeProfil, listeMetier) {
   // Compétences : les formulations courantes d'un CV sont reliées aux libellés des fiches (consigne 410, data/rapprochementCompetences.js).
@@ -2151,8 +2247,9 @@ function comparerListesPonderees(cat, listeProfil, listeMetier) {
   if (profil.length === 0) { return { taux: 0, correspondances: [], vide: true, nonTrouves: 0 }; }
   if (metier.length === 0) { return { taux: 0, correspondances: [], vide: false, nonTrouves: 0 }; }   // une fiche muette sur ce point ne permet pas de juger : aucun contresens
   var poids = profil.map(function (x) { return _raretePoids(cat, x); });
-  var gain = 0, trouves = 0, correspondances = [], nonReconnus = 0;
-  profil.forEach(function (item, k) {
+  var gain = 0, trouves = 0, correspondances = [], nonReconnus = 0, nonLus = [];
+  profil.forEach(function (brut, k) {
+    var item = correspond_ === correspondCompetence ? _sansMotsTrompeurs(brut) : brut;
     var trouve = false;
     for (var i = 0; i < metier.length; i++) {
       if (correspond_(item, metier[i])) {
@@ -2163,6 +2260,7 @@ function comparerListesPonderees(cat, listeProfil, listeMetier) {
         break;
       }
     }
+    if (!trouve) { nonLus.push(brut); }
     // Un élément ABSENT de la fiche n'est un contresens sûr que si sa formulation est reliée à un libellé de fiche (vocabulaire fermé) : sinon, on ne peut pas juger.
     if (!trouve && correspond_ === correspondCompetence && competencesProches(item).length > 0) { nonReconnus++; }
   });
@@ -2171,7 +2269,7 @@ function comparerListesPonderees(cat, listeProfil, listeMetier) {
   var meilleur = tries.reduce(function (s, p, j) { return s + p / (1 + 0.35 * j); }, 0);
   var couverture = meilleur > 0 ? Math.min(1, gain / meilleur) : 0;
   var precision = Math.min(1, (trouves / metier.length) * 2);
-  return { taux: 0.6 * couverture + 0.4 * precision, correspondances: correspondances, vide: false, nonTrouves: profil.length - trouves, nonTrouvesReconnus: nonReconnus };
+  return { taux: 0.6 * couverture + 0.4 * precision, correspondances: correspondances, vide: false, nonTrouves: profil.length - trouves, nonTrouvesReconnus: nonReconnus, nonLus: nonLus };
 }
 
 var _FACTEUR_ECART_NIVEAU = [1, 0.92, 0.78, 0.6, 0.45];
@@ -2202,12 +2300,12 @@ function _facteurNiveauEtExperience(profil, metier) {
 // Une fiche peut porter DEUX signatures de choix : ses listes d'origine et celles que le générateur déduit du ROME pour le même code (metier.signatureRome).
 // Une personne ne coche pas toujours comme l'une ou l'autre : le classement garde la meilleure des deux (mesuré le 13/11/2026 : fusionner les deux listes en une seule
 // faisait perdre 40 % des personnes qui cochent comme le ROME). Les 1 790 autres fiches n'ont qu'une signature.
-function _brutPourListes(profil, l) {
+function _brutPourListes(profil, l, fiche) {
   var points = 0;
   var poidsUtilise = 0;
   var raisons = [];
   // Ce qui se recoupe, par catégorie (identifiants et libellés de la fiche) : sert à EXPLIQUER le classement à la personne (panneau « Proche de votre profil »).
-  var communes = { activites: [], actions: [], savoirFaire: [], savoirEtre: [], savoirs: [], environnement: [] };
+  var communes = { activites: [], actions: [], savoirFaire: [], savoirEtre: [], savoirs: [], environnement: [], taches: [] };
   var contresens = 0;   // éléments indiqués par la personne qui ne figurent pas dans la fiche (consigne 410)
 
   function ajouter(resultat, poids, formatRaison, cle, compter) {
@@ -2225,8 +2323,16 @@ function _brutPourListes(profil, l) {
   ajouter(comparerListesPonderees("activites", profil.activites, l.activites), PONDERATION.activites,
     function (c) { return "Vous vous verriez travailler " + libelleActivite(c); }, "activites", true);
   ajouter(comparerListesPonderees("actions", profil.actions, l.actions), PONDERATION.actions,
-    function (c) { return "Vous aimez " + normaliserTexte(c); }, "actions", true);
-  ajouter(comparerListesPonderees("savoirFaire", profil.savoirFaire, l.savoirFaire), PONDERATION.savoirFaire,
+    function (c) { return "Vous aimez " + (LIBELLES_RAISON_ACTION[c] || normaliserTexte(c)); }, "actions", true);
+  var direct = comparerListesPonderees("savoirFaire", profil.savoirFaire, l.savoirFaire);
+  var parTaches = fiche ? comparerAuxTaches("savoirFaire", profil.savoirFaire, fiche) : null;
+  if (parTaches && parTaches.trouvees.length) {
+    // La meilleure des deux lectures ; un texte retrouvé dans une tâche n'est pas un contresens.
+    direct.nonTrouvesReconnus = (direct.nonLus || []).filter(function (x) { return parTaches.trouvees.indexOf(x) === -1 && competencesProches(x).length > 0; }).length;
+    direct.taux = Math.max(direct.taux, parTaches.taux);
+    parTaches.taches.forEach(function (t) { if (communes.taches.indexOf(t) === -1) { communes.taches.push(t); raisons.push("Tâche de ce métier : " + t); } });
+  }
+  ajouter(direct, PONDERATION.savoirFaire,
     function (c) { return "Savoir-faire en commun : " + c; }, "savoirFaire", "reconnus");
   ajouter(comparerListesPonderees("savoirEtre", profil.savoirEtre, l.savoirEtre), PONDERATION.savoirEtre,
     function (c) { return "Savoir-être en commun : " + c; }, "savoirEtre", "reconnus");
@@ -2244,8 +2350,8 @@ function _brutPourListes(profil, l) {
       ((rValeurs.vide ? 0 : 1) + (rEnv.vide ? 0 : 1));
     points += tauxVE * PONDERATION.valeursEnvironnement;
     poidsUtilise += PONDERATION.valeursEnvironnement;
-    rEnv.correspondances.forEach(function (c) { raisons.push("Environnement souhaité : " + normaliserTexte(c)); });
-    rValeurs.correspondances.forEach(function (c) { raisons.push("Valeur partagée : " + normaliserTexte(c)); });
+    rEnv.correspondances.forEach(function (c) { raisons.push("Environnement souhaité : " + (LIBELLES_RAISON_LIEU[c] || normaliserTexte(c))); });
+    rValeurs.correspondances.forEach(function (c) { raisons.push("Valeur partagée : " + String(c).toLowerCase()); });
     communes.environnement = rEnv.correspondances.slice();
   }
   // Environnements choisis que la fiche ne cite pas (seulement quand la fiche en cite).
@@ -2308,11 +2414,11 @@ function facteurInformation(profil, pleinDeLaFiche, pleinMax) {
 // Une réduction des fiches courtes a été essayée le 17/11/2026 et abandonnée : voir docs/CALIBRATION_POURCENTAGE_ENTREE_2_2026-11-16.md, section « Mesure du 17/11/2026 ».
 function calculerScoreMetier(profil, metier) {
   var reglages = (profil && profil.reglages) || null;
-  var r = _brutPourListes(profil, metier);
+  var r = _brutPourListes(profil, metier, metier);
   var propre = _brutPropre(metier);
   var rapporte = propre > 0 ? Math.min(100, (r.brut / propre) * 100) : r.brut;
   if (metier.signatureRome) {
-    var r2 = _brutPourListes(profil, metier.signatureRome);
+    var r2 = _brutPourListes(profil, metier.signatureRome, metier);
     var propre2 = _brutPropre(metier.signatureRome);
     var rapporte2 = propre2 > 0 ? Math.min(100, (r2.brut / propre2) * 100) : r2.brut;
     if (rapporte2 > rapporte) { r = r2; rapporte = rapporte2; }
@@ -2334,22 +2440,44 @@ function calculerScoreMetier(profil, metier) {
   return copie;
 }
 
-// Libellés lisibles pour les identifiants d'activités
-function libelleActivite(id) {
-  var libelles = {
-    clients: "avec des clients",
-    machines: "avec des machines",
-    enfants: "avec des enfants",
-    personnes_agees: "avec des personnes âgées",
-    collegues: "en équipe",
-    seul: "de façon autonome",
-    exterieur: "en extérieur",
-    magasin: "en magasin",
-    bureau: "en bureau",
-    deplacement: "en déplacement"
-  };
-  return libelles[id] || normaliserTexte(id);
-}
+// Phrases lisibles des raisons d'un classement (« Vous aimez... », « Vous vous verriez travailler... ») : jamais un identifiant ni un mot sans accent.
+var LIBELLES_RAISON_ACTIVITE = {
+  clients: "avec des clients", collegues: "en équipe", enfants: "avec des enfants", adolescents: "avec des adolescents",
+  personnes_agees: "avec des personnes âgées", patients: "avec des patients", eleves_etudiants: "avec des élèves ou des étudiants",
+  personnes_handicap: "avec des personnes en situation de handicap", personnes_en_difficulte: "avec des personnes en difficulté",
+  familles: "avec des familles", salaries_professionnels: "avec des salariés ou des professionnels",
+  partenaires_fournisseurs: "avec des partenaires ou des fournisseurs", sportifs: "avec des sportifs", usagers_public: "avec un public varié",
+  machines: "avec des machines", ordinateur: "sur un ordinateur", documents: "avec des documents", marchandises: "avec des marchandises",
+  vehicules: "avec des véhicules", outils: "avec des outils", appareils_numeriques: "avec des appareils numériques", produits: "avec des produits",
+  materiaux: "avec des matériaux", tissus_vetements: "avec des tissus et des vêtements", aliments: "avec des aliments",
+  instruments_objets_art: "avec des instruments ou des objets d’art", vegetaux: "avec des plantes",
+  produits_dangereux: "avec des produits chimiques ou dangereux", installations_electriques: "sur des installations électriques",
+  animaux_compagnie: "avec des animaux de compagnie", chevaux: "avec des chevaux", elevage_ferme: "avec des animaux d’élevage",
+  abeilles: "avec des abeilles", soins_veterinaires: "dans les soins aux animaux",
+  seul: "de façon autonome", exterieur: "en extérieur", magasin: "en magasin", bureau: "en bureau", deplacement: "en déplacement"
+};
+var LIBELLES_RAISON_ACTION = {
+  organiser: "organiser et planifier", gerer: "gérer", controler: "contrôler et diagnostiquer", negocier: "négocier", classer: "classer et archiver",
+  communiquer_ecrit: "communiquer par écrit", gerer_stocks_acheter: "gérer des stocks et acheter", piloter_projet: "piloter un projet ou un chantier",
+  appliquer_consignes_securite: "appliquer les règles de sécurité", encadrer_animer: "encadrer ou animer un groupe",
+  organiser_evenement: "organiser des événements", accompagner: "accompagner et aider", expliquer_presenter: "expliquer et présenter à l’oral",
+  encaisser: "tenir une caisse", decouper: "découper", amenager_espace: "aménager un espace", utiliser_machines_outils: "utiliser des machines et des outils",
+  preparer_boissons: "préparer des boissons", reparer: "réparer", entretenir_maintenir: "entretenir et maintenir",
+  trier_environnement: "trier et protéger l’environnement", cultiver_entretenir_plantes: "cultiver et entretenir des plantes",
+  preparer_commandes: "préparer des commandes", manutentionner_emballer: "manutentionner et emballer", surveiller_securiser: "surveiller et sécuriser",
+  reagir_urgence: "réagir à une urgence", manipuler_produits: "manipuler et préparer des produits", rechercher_tester: "rechercher et tester",
+  creer: "créer", rediger: "rédiger", dessiner: "dessiner et photographier"
+};
+var LIBELLES_RAISON_LIEU = {
+  usine: "usine, atelier ou site industriel", sante: "établissement de santé", ecole_formation: "école ou centre de formation",
+  cuisine: "restaurant ou cuisine", hotel: "hôtel", administration: "administration ou collectivité", cabinet_pharmacie: "cabinet médical ou pharmacie",
+  medias_studio: "studio, médias ou édition", social_creche: "établissement social, médico-social ou crèche",
+  securite_penitentiaire: "sécurité ou établissement pénitentiaire", centre_appels: "centre d’appels", domicile: "au domicile des particuliers",
+  teletravail_domicile: "télétravail", exterieur: "extérieur ou chantier", exploitation_agricole: "exploitation agricole", espaces_verts: "espaces verts ou nature",
+  evenementiel: "salle de spectacle ou événementiel", salle_sport: "salle de sport ou de loisirs", aeroport_gare: "aéroport ou gare",
+  route: "route et transport", entrepot_logistique: "entrepôt ou plateforme logistique"
+};
+function libelleActivite(id) { return LIBELLES_RAISON_ACTIVITE[id] || normaliserTexte(id); }
 
 /* ------------------------------------------------------------
    FONCTION PRINCIPALE
@@ -2357,6 +2485,17 @@ function libelleActivite(id) {
               savoirFaire, savoirEtre, savoirs } (champs facultatifs)
    Retourne les 5 meilleurs métiers (score > 0), triés.
    ------------------------------------------------------------ */
+
+// Une même profession n’apparaît qu’une fois dans les propositions (fiche à la main et fiche du répertoire de même nom, sigle ignoré) : la mieux classée reste.
+function unSeulParProfession() {
+  var pris = Object.create(null);
+  return function (m) {
+    var k = normaliserTexte(String(m.nom).replace(/\([^)]*\)/g, '')).replace(/[^a-z0-9]/g, '');
+    if (pris[k]) { return false; }
+    pris[k] = true;
+    return true;
+  };
+}
 
 function rechercherMetiers(profil, nombreMax) {
   var max = nombreMax || 5;
@@ -2400,11 +2539,7 @@ function rechercherMetiers(profil, nombreMax) {
     .filter(function (metier) { return metier.score > 0; })
     .sort(comparerMetiersParScore)
     // Une même profession ne doit apparaître qu'une fois (fiche à la main et fiche du répertoire de même nom, au sigle près : « Assistant de vie aux familles (ADVF) » et « Assistant de vie aux familles ») : la mieux classée reste.
-    .filter(function (metier, i, liste) {
-      function cle(m) { return normaliserTexte(String(m.nom).replace(/\([^)]*\)/g, "")).replace(/[^a-z0-9]/g, ""); }
-      var k = cle(metier);
-      return liste.findIndex(function (autre) { return cle(autre) === k; }) === i;
-    })
+    .filter(unSeulParProfession())
     .slice(0, max);
 }
 
@@ -2459,8 +2594,14 @@ function _codeRomeAppellationExacte(nom) {
 // Passe chaque mot d'un intitule de metier a sa forme masculine (trice/teur, euse/eur, ere/er, ienne/ien, e final apres consonne
 // double ou « nt »/« rt »). Renvoie le texte normalise (sans accents), utilise seulement pour chercher une fiche.
 function _nomMetierAuMasculin(nom) {
+  var apres = false;   // après « de », « en », « aux »... on ne touche plus à rien (« Hôtesse de caisse » -> « hote de caisse », jamais « caiss »)
   return normaliserTexte(nom).split(/\s+/).map(function (mot) {
+    if (apres || /^(de|du|des|en|aux|au|a)$|^d['’]/.test(mot)) { apres = true; return mot; }
+    if (mot === 'hotesse') { return 'hote'; }
+    if (mot === 'maitresse') { return 'maitre'; }
     if (mot.length < 6) { return mot; }
+    if (/elle$/.test(mot)) { return mot.slice(0, -2); }
+    if (/(ye|se|de)e$/.test(mot)) { return mot.slice(0, -1); }
     if (/trice$/.test(mot)) { return mot.replace(/trice$/, 'teur'); }
     if (/euse$/.test(mot)) { return mot.replace(/euse$/, 'eur'); }
     if (/ienne$/.test(mot)) { return mot.replace(/ienne$/, 'ien'); }
@@ -3815,12 +3956,17 @@ function _depotPageHtmlGarde(cfg, s) {
   var suggestion = (s.suggestionNom && !s.champs.nom && !s.champs.prenom)
     ? '<p class="small mb-2">Vous vous appelez peut-être <strong>' + echapperAttribut(s.suggestionNom.prenom + ' ' + s.suggestionNom.nom) + '</strong> ? ' +
       '<button type="button" class="btn btn-sm btn-outline-secondary ms-1" id="depotPageSuggestionNom' + sfx + '">Utiliser ce prénom et ce nom</button></p>' : '';
+  // La rue est repérée dans le CV depuis le 19/12/2026 : la mention le dit, et prévient comme pour les autres champs quand elle remplace l'adresse enregistrée.
+  var mentionAdresse = s.captes.adresse ? '· repérée dans votre CV, à vérifier' : '· à compléter';
+  var ancienneAdresse = String(existant.adresse || '').trim();
+  var adresseRemplacee = ancienneAdresse && s.captes.adresse && _depotPageNormaliser('adresse', ancienneAdresse) !== _depotPageNormaliser('adresse', s.champs.adresse)
+    ? '<span class="small text-muted">Remplace ce qui est enregistré : ' + echapperAttribut(ancienneAdresse) + '</span>' : '';
   return '<div class="depot-garde"><h4>&#127968; Retiré du texte, gardé chez vous</h4>' +
     '<p class="small mb-1">Ce que vous retirez du texte <strong>n’est pas envoyé à l’assistant</strong>. Mais l’application le garde <strong>sur votre appareil</strong> pour <strong>pré-remplir votre CV et votre lettre de motivation</strong>. Vérifiez ces informations : si elles ont changé (nouvelle adresse, nouveau numéro), corrigez-les ici, elles seront reprises telles quelles. <strong>Vous les reverrez une dernière fois juste avant de créer votre CV ou votre lettre.</strong></p>' +
     suggestion +
     '<div class="depot-champs">' + _DEPOT_CHAMPS.map(function (c) { return champHtml(c[0], c[1]); }).join('') +
-    '<div class="depot-champ-large"><label for="depotPageChamp_adresse' + sfx + '">Adresse (rue) <span class="fw-normal">· à compléter, jamais repérée automatiquement</span></label>' +
-    '<input id="depotPageChamp_adresse' + sfx + '" class="form-control" data-depot-champ="adresse" value="' + echapperAttribut(s.champs.adresse) + '" placeholder="Numéro et nom de la rue"></div></div>' +
+    '<div class="depot-champ-large"><label for="depotPageChamp_adresse' + sfx + '">Adresse (rue) <span class="fw-normal">' + mentionAdresse + '</span></label>' +
+    '<input id="depotPageChamp_adresse' + sfx + '" class="form-control" data-depot-champ="adresse" value="' + echapperAttribut(s.champs.adresse) + '" placeholder="Numéro et nom de la rue">' + adresseRemplacee + '</div></div>' +
     '<p class="small text-muted mt-2 mb-0">Rien n’est enregistré dans votre navigateur : ces informations restent dans l’application tant que cette page est ouverte, et partent avec votre sauvegarde (la disquette) si vous en faites une.</p></div>';
 }
 // Nom du document au milieu d'une phrase : « CV » reste tel quel, « Lettre de motivation » devient « lettre de motivation ».
@@ -10399,11 +10545,6 @@ function ouvrirCarteAccueil(id) {
   }
 }
 
-// Compat : "Preparer ma candidature" pointait vers la carte "Me preparer a
-// candidater" (Lettre / Entretien). Encore appele par les crochets de
-// "retour etape 1" du depot Lettre/Entretien.
-function ouvrirChoixPreparationAccueil() { ouvrirCarteAccueil('preparer'); }
-
 // TACHE (integration module Bilan de candidature) : point d'entree unique
 // de l'outil, appele depuis la tuile "Analyser ma candidature" de la
 // Boite a outils -- meme role que ouvrirParcoursEntretien()/ouvrirDepotLettreV1()
@@ -12718,7 +12859,7 @@ function pageIntroAideDecision() {
    _reformulerCvRenduCorpsProposition n'est pas exportee : elle appelle
    echapperAttribut(), qui vit dans js/app.js et depend du DOM. */
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = {
+  module.exports = { tachesDuTexte: tachesDuTexte, offresDuMetier: offresDuMetier, fichesExercees: fichesExercees,
     communeDepuisDetection: communeDepuisDetection,
     texteDepuisHtmlWord: texteDepuisHtmlWord,
     recollerCourriels: recollerCourriels,
@@ -12734,8 +12875,12 @@ if (typeof module !== "undefined" && module.exports) {
     rechercherMetiers: rechercherMetiers,
     niveauAccesMetier: niveauAccesMetier,
     niveauPersonneDepuisFormations: niveauPersonneDepuisFormations,
+    niveauConnuDepuisFormations: niveauConnuDepuisFormations,
     experienceDepuisPostes: experienceDepuisPostes,
     ficheParCodeRome: ficheParCodeRome,
+    metierParNom: metierParNom,
+    unSeulParProfession: unSeulParProfession,
+    reporterAnciensNoms: reporterAnciensNoms,
     enregistrerCodeRomeIntitule: enregistrerCodeRomeIntitule,
     ficheDeIntituleChoisi: ficheDeIntituleChoisi,
     SECTEURS_APP: SECTEURS_APP,

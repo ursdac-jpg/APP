@@ -70,5 +70,8 @@ test('les compétences déduites des choix ne comptent pas dans la quantité et 
 test('le profil de l’application sépare les compétences écrites et celles déduites des choix', () => {
   assert.match(app, /function _separerCompetencesDeduites\(/);
   assert.match(app, /savoirFaireDeduits: sf\.deduites/);
-  assert.match(app, /function deduireCompetences\(seulementChoix\)/);
+  assert.match(app, /function deduireCompetences\(seulementChoix, sansLoisirs\)/);
+  // Consigne 1086 : pour les métiers proposés, un loisir ne compte pas parmi les qualités (il donne des idées à part) ; le CV, lui, ne change pas.
+  assert.match(app, /savoirFaireActuels\(true\), ecrites/);
+  assert.match(app, /savoirEtreActuels\(true\), ecrites/);
 });

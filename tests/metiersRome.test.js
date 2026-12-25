@@ -64,11 +64,11 @@ test('les alias pointent vers une fiche qui existe', () => {
 
 // ---- Branchement dans la base unique (phase 2, consigne 263)
 test('baseMetiers = les fiches détaillées puis toutes les fiches du ROME, chacune avec son niveau', () => {
-  assert.equal(baseMetiersDetaillees.length, 135);
+  assert.equal(baseMetiersDetaillees.length, 133);
   assert.equal(baseMetiers.length, baseMetiersDetaillees.length + METIERS_ROME.length);
   assert.ok(baseMetiersDetaillees.every((m) => m.niveau === 'detaillee'));
-  assert.ok(baseMetiers.slice(0, 135).every((m) => m.niveau === 'detaillee'), 'les fiches détaillées passent toujours en premier');
-  assert.ok(baseMetiers.slice(135).every((m) => m.niveau === 'rome'));
+  assert.ok(baseMetiers.slice(0, 133).every((m) => m.niveau === 'detaillee'), 'les fiches détaillées passent toujours en premier');
+  assert.ok(baseMetiers.slice(133).every((m) => m.niveau === 'rome'));
 });
 
 test('les 139 fiches détaillées restent trouvées dans les 5 premières avec leurs propres choix (zéro régression)', () => {

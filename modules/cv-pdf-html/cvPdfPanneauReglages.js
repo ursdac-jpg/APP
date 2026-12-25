@@ -2005,7 +2005,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // Un modèle du CV complet se pose sur « A4 complet » ; ceux qui sont « PDF seulement » se posent aussi sur « A4 une page » (consigne 1030).
 'function _pdfModeleCompletPose(format) { return !!_cvPdfModeleComplet && (format === "A4-integral" || (format === "A4-detaille" && window.parent._pdfModeleSeulementPdf(_cvPdfModeleComplet))); }' +
 'function _pdfModeleCompletCourant() { return _cvPdfModeleComplet; }' +
-'function _pdfChoisirModeleComplet(id) { var v = id || ""; if (v === _cvPdfModeleComplet) { return; } _cvPdfModeleComplet = v; _pdfRafraichir(); if (document.getElementById("regFormatCV").value === "A4-detaille") { _pdfResserrerSiDepasse(true); } _pdfPersisterReglages(); }' +
+'function _pdfChoisirModeleComplet(id) { var v = id || ""; if (v === _cvPdfModeleComplet) { return; } _pdfRendreCeQueLeCompletAPris(); _cvPdfModeleComplet = v; _pdfRafraichir(); if (document.getElementById("regFormatCV").value === "A4-detaille") { _pdfResserrerSiDepasse(true); } _pdfPersisterReglages(); }' +
 // TACHE (extension Essentiel/Integral/A5) : bascule l'affichage des
 // sections de reglages selon le format choisi -- certains reglages n'ont
 // aucun sens hors A4 (colonnes 1/2, formes diagonales, bandeau
@@ -2398,13 +2398,13 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var pro = document.querySelector("#conteneurPage [data-rub=\\"" + window.parent._PDF_INTITULES.competencesPro + "\\"]");' +
 '  if (!pro || !corps.children[0].contains(pro)) { return resultat; }' +
 '  var cible = HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable();' +
-'  if (_pdfMesurerHauteurPage() > cible + 2) { return resultat; }' +
+'  if (_pdfMesurerHauteurPage() > cible + _PDF_MARGE_PX) { return resultat; }' +
 '  _cvPdfCompProDroiteAuto = true;' +
 '  var essai = _pdfConstruireResultatCourant(format, _pdfLireOptions());' +
 '  _pdfInjecterResultat(essai);' +
 // Gardee a droite si la page tient. Dans ce cas _pdfEquilibrerColonnes() ne touche plus a rien : l'experience personnelle reste dans la colonne de droite,
 // apres les formations (Denis : jamais envoyee en pleine largeur en bas de page).
-'  if (_pdfMesurerHauteurPage() <= cible + 2) { return essai; }' +
+'  if (_pdfMesurerHauteurPage() <= cible + _PDF_MARGE_PX) { return essai; }' +
 '  _cvPdfCompProDroiteAuto = false;' +
 '  _pdfInjecterResultat(resultat);' +
 '  return resultat;' +
@@ -2462,7 +2462,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      dessous.appendChild(lieu);' +
 '      defaire.push(r);' +
 '    });' +
-'    if (!defaire.length || _pdfMesurerHauteurPage() <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2) { return; }' +
+'    if (!defaire.length || _pdfMesurerHauteurPage() <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + _PDF_MARGE_PX) { return; }' +
 '    defaire.forEach(function (r) { r.parent.insertBefore(r.lieu, r.apres); if (r.texte !== null) { r.tiret.nodeValue = r.texte; } r.dessous.remove(); });' +
 '  } catch (e) { /* le CV garde son rendu */ }' +
 '}' +
@@ -2594,6 +2594,17 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // sauvegarderSession()/exporterSessionFichier() (js/app.js), aucune
 // modification necessaire de ces fonctions.
 '  _pdfPersisterReglages();' +
+'  _pdfDemanderRemplissage();' +
+'}' +
+// Fichier Word du mini CV : Word écrit les lignes un peu plus haut que l'écran. Une page pleine au millimètre passait sur une 2e feuille (« bandeau » couché, 25/12/2026) :
+// pour le seul Word (fenêtre cachée de l'export), le texte est resserré jusqu'à 90 % de la feuille. Aucun réglage enregistré n'est changé.
+'function _pdfMargePourWordA5() {' +
+'  var page = document.querySelector("#conteneurPage .page-a5.ma5");' +
+'  if (!page) { return; }' +
+'  var cible = _pdfHauteurCibleA5Px() * 0.9;' +
+// Les mini CV règlent leur texte par la taille de la page (cvPdfModelesA5.js, _pdfA5AjusterALaPage), jamais sous 8,5 pt (11,3 px).
+'  var taille = parseFloat(window.getComputedStyle(page).fontSize);' +
+'  while (taille > 11.3 && _pdfMesurerHauteurPageA5() > cible) { taille = Math.max(11.3, taille - 0.25); page.style.fontSize = taille + "px"; }' +
 '}' +
 // TACHE (retour utilisateur, bug reel confirme : "chevauchement de texte
 // quand je passe de 3 colonnes a 2 colonnes en en-tete") : positionsEntete
@@ -3499,6 +3510,8 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // cvPdfTemplateA4.js), l'en-tete ne bouge jamais.
 'var PX_PAR_MM = 96 / 25.4;' +
 'var HAUTEUR_CIBLE_PX = 297 * PX_PAR_MM;' +
+// Marge admise avant de dire qu'une page est trop haute : 1 point. Avec 2, une feuille de 1124 points passait, et l'impression en faisait une 2e page (25/12/2026).
+'var _PDF_MARGE_PX = 1;' +
 // TACHE (bug trouve en testant) : `.page-a4` porte un `min-height: 297mm`
 // (necessaire pour l'impression -- une page trop courte serait quand meme
 // imprimee en 297mm de haut) -- mesurer directement `getBoundingClientRect()`
@@ -3520,10 +3533,19 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 'function _pdfMesurerHauteurPage() {' +
 '  var page = document.querySelector("#conteneurPage .page-a4");' +
 '  if (!page) { return 0; }' +
-'  var minHeightOriginal = page.style.minHeight;' +
-'  page.style.minHeight = "0";' +
+'  if (page.__remplissage && window.parent && typeof window.parent._cvRemplirSansEffet === "function") { return window.parent._cvRemplirSansEffet(page, function () { return _pdfMesurerPageNue(page); }); }' +
+'  return _pdfMesurerPageNue(page);' +
+'}' +
+'function _pdfNombreDePages() {' +
+'  return Array.prototype.filter.call(document.querySelectorAll("#conteneurPage .page-a4"), function (p) { return !p.closest(".formes-deco, .forme-deco-vide, .vide-copie") && p.getClientRects().length; }).length;' +
+'}' +
+'function _pdfMesurerPageNue(page) {' +
+// Certains modèles donnent aussi à leur grille la hauteur de la feuille (« frise ») : sans la retirer, la page paraît toujours pleine et « Mise en page » n\'agrandit jamais.
+'  var grands = [page].concat(Array.prototype.filter.call(page.querySelectorAll("*"), function (e) { return parseFloat(window.getComputedStyle(e).minHeight) > 780; }));' +
+'  var avant = grands.map(function (e) { return e.style.minHeight; });' +
+'  grands.forEach(function (e) { e.style.minHeight = "0"; });' +
 '  var hauteur = page.getBoundingClientRect().height;' +
-'  page.style.minHeight = minHeightOriginal;' +
+'  grands.forEach(function (e, i) { e.style.minHeight = avant[i]; });' +
 '  return hauteur;' +
 '}' +
 'function _pdfRafraichirEtMesurer() {' +
@@ -3535,6 +3557,48 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // seul le seuil "trop haut" est multiplie par ce nombre de pages ; le
 // seuil "trop vide" reste juge sur 1 page (Integral n'a jamais vocation a
 // pousser artificiellement le contenu a remplir 2 pages completes).
+// UN CV COURT REMPLIT SA PAGE (Denis, 24/12/2026, cvPdfRemplirPage.js). Fait après le dessin, une fois les boucles de mise en page terminées (image suivante, ou
+// 80 ms si l\'aperçu n\'est pas encore visible) ; puis le décor, les formes et les couleurs sont reposés sur la mise en page finale.
+'var _cvPdfRemplirDemande = false;' +
+'function _pdfPageSeule() {' +
+'  var l = Array.prototype.filter.call(document.querySelectorAll("#conteneurPage .page-a4"), function (p) { return !p.closest(".formes-deco, .forme-deco-vide, .vide-copie"); });' +
+'  return l.length === 1 ? l[0] : null;' +
+'}' +
+'function _pdfDemanderRemplissage() {' +
+'  _cvPdfRemplirDemande = true;' +
+'  window.requestAnimationFrame(_pdfRemplirSiDemande);' +
+'  setTimeout(_pdfRemplirSiDemande, 80);' +
+'}' +
+// Rend les réglages du remplissage, ou rien quand la page doit rester telle quelle (la personne a serré les espaces ou réduit le texte).
+'function _pdfRemplirOptions() {' +
+'  var permis = !!(window.parent && typeof window.parent._cvRemplirPermis === "function" && window.parent._cvRemplirPermis({ format: document.getElementById("regFormatCV").value, interligne: _pdfLireTheme("interligne", "normal"), paragraphes: _pdfLireTheme("espacementParas", "normal"), densite: _pdfLireTheme("densite", "normal"), echelle: _cvPdfEchelle, echelleManuelle: _cvPdfEchelleManuelle }));' +
+'  return permis ? { enteteFixe: !!_cvPdfEnteteMin } : null;' +
+'}' +
+'function _pdfRemplirSiDemande() { if (_cvPdfRemplirDemande) { _pdfRemplirMaintenant(); } }' +
+'function _pdfRemplirMaintenant() {' +
+'  _cvPdfRemplirDemande = false;' +
+'  try {' +
+'    var parent = window.parent; if (!parent || typeof parent._cvRemplirPage !== "function") { return; }' +
+'    var page = _pdfPageSeule(); if (!page) { return; }' +
+'    var options = _pdfRemplirOptions();' +
+'    var avait = !!page.__remplissage;' +
+'    if (!options) { parent._cvRemplirVider(page); } else { parent._cvRemplirPage(page, options); }' +
+'    if (!avait && !page.__remplissage) { return; }' +
+'    var tete = page.querySelector(".tete");' +
+'    if (tete) { page.style.setProperty("--tete-bas", Math.round(tete.getBoundingClientRect().bottom - page.getBoundingClientRect().top) + "px"); }' +
+'    var cv = document.querySelector("#conteneurPage .cv");' +
+'    if (cv && typeof parent._pdfMqApresRendu === "function") { parent._pdfMqApresRendu(cv); }' +
+'    _pdfPoserComposition();' +
+'    _pdfPoserFormesDeco();' +
+'    _pdfPoserPoigneesCv();' +
+'  } catch (e) { /* le remplissage est un plus : jamais bloquer le CV */ }' +
+'}' +
+// L\'impression repart d\'une page recalculée ; un texte ajouté à la main qui ferait déborder la page retire le remplissage.
+'window.addEventListener("beforeprint", function () { _pdfRemplirMaintenant(); });' +
+'document.getElementById("conteneurPage").addEventListener("input", function () {' +
+'  var page = _pdfPageSeule();' +
+'  if (page && window.parent && typeof window.parent._cvRemplirDeborde === "function" && window.parent._cvRemplirDeborde(page)) { window.parent._cvRemplirVider(page); }' +
+'});' +
 'function _pdfMaxPagesAcceptable() {' +
 '  return (document.getElementById("regFormatCV").value === "A4-integral") ? 2 : 1;' +
 '}' +
@@ -3823,7 +3887,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      var hauteurCandidate = _pdfRafraichirEtMesurer();' +
 '      var conteneurApres = document.getElementById("conteneurPage");' +
 '      var contenuApres = conteneurApres ? conteneurApres.innerHTML : null;' +
-'      if (hauteurCandidate > hauteurCible + 2 || (contenuAvant !== null && contenuApres !== null && contenuApres === contenuAvant)) {' +
+'      if (hauteurCandidate > hauteurCible + _PDF_MARGE_PX || (contenuAvant !== null && contenuApres !== null && contenuApres === contenuAvant)) {' +
 '        reglages.bonusCapacites[cle] = candidat - 1;' +
 '        _pdfRafraichirEtMesurer();' +
 '        break;' +
@@ -3861,7 +3925,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '    var hauteurCandidate = _pdfRafraichirEtMesurer();' +
 '    var conteneurApres = document.getElementById("conteneurPage");' +
 '    var contenuApres = conteneurApres ? conteneurApres.innerHTML : null;' +
-'    if (hauteurCandidate > hauteurCible + 2 || (contenuAvant !== null && contenuApres !== null && contenuApres === contenuAvant)) {' +
+'    if (hauteurCandidate > hauteurCible + _PDF_MARGE_PX || (contenuAvant !== null && contenuApres !== null && contenuApres === contenuAvant)) {' +
 '      reglages.missionsBonus = candidat - 1;' +
 '      _pdfRafraichirEtMesurer();' +
 '      break;' +
@@ -3892,7 +3956,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var hauteurCandidate = _pdfRafraichirEtMesurer();' +
 '  var conteneurApres = document.getElementById("conteneurPage");' +
 '  var contenuApres = conteneurApres ? conteneurApres.innerHTML : null;' +
-'  if (hauteurCandidate > hauteurCible + 2 || (contenuAvant !== null && contenuApres !== null && contenuApres === contenuAvant)) {' +
+'  if (hauteurCandidate > hauteurCible + _PDF_MARGE_PX || (contenuAvant !== null && contenuApres !== null && contenuApres === contenuAvant)) {' +
 '    checkbox.checked = false;' +
 '    _pdfRafraichirEtMesurer();' +
 '    return [];' +
@@ -4043,10 +4107,11 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var leviers = _pdfLeviersEspaces();' +
 '  var noms = ["interligne", "espParas", "marge", "espForm", "missionsPro", "missionsPerso", "missionsFormations", "styleCompetences", "barresFines"];' +
 '  var progres = true;' +
-'  while (progres && hauteur > cible + 2) {' +
+'  while (progres && hauteur > cible + _PDF_MARGE_PX) {' +
 '    progres = false;' +
-'    for (var k = 0; k < noms.length && hauteur > cible + 2; k++) {' +
-'      if (leviers[noms[k]](-1)) { hauteur = _pdfRafraichirEtMesurer(); progres = true; }' +
+'    for (var k = 0; k < noms.length && hauteur > cible + _PDF_MARGE_PX; k++) {' +
+'      var retour = leviers[noms[k]](-1);' +
+'      if (retour) { if (_cvPdfPrisParComplet && _pdfCompletEnPlace()) { _cvPdfPrisParComplet.retours.push(retour); } hauteur = _pdfRafraichirEtMesurer(); progres = true; }' +
 '    }' +
 '  }' +
 '  return hauteur;' +
@@ -4063,7 +4128,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      var annuler = leviers[noms[k]](1);' +
 '      if (!annuler) { continue; }' +
 '      var apres = _pdfRafraichirEtMesurer();' +
-'      if (apres > HAUTEUR_CIBLE_PX + 2) { annuler(); _pdfRafraichirEtMesurer(); continue; }' +
+'      if (apres > HAUTEUR_CIBLE_PX + _PDF_MARGE_PX) { annuler(); _pdfRafraichirEtMesurer(); continue; }' +
 '      hauteur = apres; progres = true;' +
 '    }' +
 '  }' +
@@ -4454,7 +4519,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '        var hEq = _pdfAjusterPourSuggestion();' +
 '        _pdfRestaurerChangementsSuggestion(avantEq);' +
 '        _pdfAppliquerEtatPersistant(etatSauveEq); window.parent._mepRestaurerParentSuggestion(parentSauveEq);' +
-'        if (hEq > HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2) { return; }' +
+'        if (hEq > HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + _PDF_MARGE_PX) { return; }' +
 '      }' +
 '      c.gain = 0; c.sens = sens; resultat.push(c);' +
 '    });' +
@@ -4471,8 +4536,8 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      var gain = Math.round(ecartPx / 17);' +
 '      var listeCourte = String(candidats[i].id).indexOf("col2-") === 0;' +
 '      if (listeCourte && gain < 1 && ecartPx >= 8) { gain = 1; }' +
-'      var tientApresAjustement = (hFinal < 0) || hFinal <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2;' +
-'      if (gain >= (listeCourte ? 1 : 2) && tientApresAjustement && (sens === "gagner" || h <= HAUTEUR_CIBLE_PX + 2)) { candidats[i].gain = gain; candidats[i].sens = sens; resultat.push(candidats[i]); }' +
+'      var tientApresAjustement = (hFinal < 0) || hFinal <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + _PDF_MARGE_PX;' +
+'      if (gain >= (listeCourte ? 1 : 2) && tientApresAjustement && (sens === "gagner" || h <= HAUTEUR_CIBLE_PX + _PDF_MARGE_PX)) { candidats[i].gain = gain; candidats[i].sens = sens; resultat.push(candidats[i]); }' +
 '    }' +
 '    _pdfRafraichir();' +
 '  } catch (e) { resultat = []; }' +
@@ -4526,11 +4591,13 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '    var t = {}; Array.prototype.forEach.call(r.getClientRects(), function (q) { t[Math.round(q.top)] = 1; });' +
 '    return Object.keys(t).length;' +
 '  }' +
-'  return { nom: lignes(".nom"), metier: lignes(".metier") };' +
+// Coordonnées : dans une colonne étroite (« frise »), elles grossissent avec l\'en-tête et se coupent ; leur hauteur rapportée à la taille du texte dit le nombre de lignes.
+'  var c = document.querySelector("#conteneurPage .coord");' +
+'  return { nom: lignes(".nom"), metier: lignes(".metier"), coord: c ? c.getBoundingClientRect().height / (parseFloat(window.getComputedStyle(c).fontSize) || 12) : 0 };' +
 '}' +
 'function _pdfEnteteGagneUneLigne(avant) {' +
 '  var a = _pdfLignesEntete();' +
-'  return a.nom > avant.nom || a.metier > avant.metier;' +
+'  return a.nom > avant.nom || a.metier > avant.metier || a.coord > avant.coord * 1.12;' +
 '}' +
 // L'agrandissement du CORPS fait aussi grandir l'en-tete (il suit le texte) : apres les deux phases, si le levier d'en-tete a fait gagner une ligne au nom
 // ou au metier par rapport a ce que la taille du texte donnerait seule, on le redescend par pas de 0,05 (jamais sous 1).
@@ -4543,7 +4610,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  while (cible > 1) {' +
 '    _cvPdfEnteteBoost = cible; _pdfRafraichir();' +
 '    var a = _pdfLignesEntete();' +
-'    if (a.nom <= sans.nom && a.metier <= sans.metier) { return; }' +
+'    if (a.nom <= sans.nom && a.metier <= sans.metier && a.coord <= sans.coord * 1.12) { return; }' +
 '    cible = Math.round((cible - 0.05) * 100) / 100;' +
 '  }' +
 '  _cvPdfEnteteBoost = 1; _pdfRafraichir();' +
@@ -4556,7 +4623,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var tete = document.querySelector("#conteneurPage .tete");' +
 '  var haut0 = _pdfMesurerHauteurPage();' +
 // Declenchement : la page DEBORDE (essayer dans tous les cas, c'est la demande de Denis du 2026-10-08), ou l'en-tete pese lourd (20 % ou plus) sur une page deja bien remplie (90 % ou plus).
-'  var deborde = haut0 > HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2;' +
+'  var deborde = haut0 > HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + _PDF_MARGE_PX;' +
 '  if (!deborde && (tete.getBoundingClientRect().height / HAUTEUR_CIBLE_PX < 0.2 || haut0 < HAUTEUR_CIBLE_PX * 0.9)) { return; }' +
 '  cb.checked = true;' +
 '  var haut1 = _pdfRafraichirEtMesurer();' +
@@ -4569,16 +4636,29 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var lignesBase = _pdfLignesEntete();' +
 '  _cvPdfEnteteBoost = 1.15;' +
 '  var h = _pdfRafraichirEtMesurer();' +
-'  if (h > hauteurCible + 2 || _pdfEnteteProblematiqueApresCroissance() || _pdfEnteteGagneUneLigne(lignesBase)) { _cvPdfEnteteBoost = avant; _pdfRafraichirEtMesurer(); }' +
+'  if (h > hauteurCible + _PDF_MARGE_PX || _pdfEnteteProblematiqueApresCroissance() || _pdfEnteteGagneUneLigne(lignesBase)) { _cvPdfEnteteBoost = avant; _pdfRafraichirEtMesurer(); }' +
 '}' +
 // Les deux leviers de PRESENTATION du bouton « Mise en page », extraits tels quels (aucun changement de comportement) pour que les suggestions les reutilisent : jamais recopies.
+// Un modele du CV complet « PDF seulement » est resserre pour tenir sur une page : ce resserrage lui est propre. Ce qu'il prend (taille du texte, en-tete,
+// interlignes, marges, missions a la suite...) est note, puis rendu des qu'on le quitte (essais du 24/12/2026 : apres ce modele, tous les suivants gardaient
+// le texte a 82 %, avec le bas de page vide). Une taille choisie a la main n'est jamais touchee.
+'var _cvPdfPrisParComplet = null;' +
+'function _pdfCompletEnPlace() { var f = document.getElementById("regFormatCV"); return !!f && f.value === "A4-detaille" && _pdfModeleCompletPose(f.value); }' +
+'function _pdfRendreCeQueLeCompletAPris() {' +
+'  var p = _cvPdfPrisParComplet; if (!p) { return; }' +
+'  _cvPdfPrisParComplet = null;' +
+'  for (var i = p.retours.length - 1; i >= 0; i--) { p.retours[i](); }' +
+'  if (!_cvPdfEchelleManuelle) { _cvPdfEchelle = p.echelle; }' +
+'  _cvPdfEnteteBoost = p.enTete;' +
+'}' +
 'function _pdfReduirePourTenir(hauteur, hauteurCible) {' +
+'    if (!_cvPdfPrisParComplet && _pdfCompletEnPlace()) { _cvPdfPrisParComplet = { echelle: _cvPdfEchelle, enTete: _cvPdfEnteteBoost, retours: [] }; }' +
 '    hauteur = _pdfEssayerTasserEspaces(hauteur, hauteurCible);' +
-'    while (_pdfAjusterEchelleEnteteEnsemble(-0.05) && hauteur > hauteurCible + 2) {' +
+'    while (_pdfAjusterEchelleEnteteEnsemble(-0.05) && hauteur > hauteurCible + _PDF_MARGE_PX) {' +
 '      hauteur = _pdfRafraichirEtMesurer();' +
 '    }' +
 '    var plancherEchelle = _pdfPlancherEchelleAuto || _PDF_ECHELLE_MIN;' +
-'    while (_cvPdfEchelle > plancherEchelle && hauteur > hauteurCible + 2) {' +
+'    while (_cvPdfEchelle > plancherEchelle && hauteur > hauteurCible + _PDF_MARGE_PX) {' +
 '      _cvPdfEchelle = Math.max(plancherEchelle, Math.round((_cvPdfEchelle - 0.05) * 100) / 100);' +
 '      hauteur = _pdfRafraichirEtMesurer();' +
 '    }' +
@@ -4593,7 +4673,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      enteteEncoreDisponible = _pdfAjusterEchelleEnteteEnsemble(0.05);' +
 '      if (!enteteEncoreDisponible) { break; }' +
 '      hauteur = _pdfRafraichirEtMesurer();' +
-'      if (hauteur > HAUTEUR_CIBLE_PX + 2 || _pdfEnteteProblematiqueApresCroissance() || _pdfEnteteGagneUneLigne(lignesBaseEntete)) {' +
+'      if (hauteur > HAUTEUR_CIBLE_PX + _PDF_MARGE_PX || _pdfEnteteProblematiqueApresCroissance() || _pdfEnteteGagneUneLigne(lignesBaseEntete)) {' +
 '        _cvPdfEnteteBoost = avantEntete;' +
 '        hauteur = _pdfRafraichirEtMesurer();' +
 '        break;' +
@@ -4612,7 +4692,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      precedenteCorps = _cvPdfEchelle;' +
 '      _cvPdfEchelle = Math.min(_PDF_ECHELLE_MAX, Math.round((_cvPdfEchelle + 0.05) * 100) / 100);' +
 '      hauteur = _pdfRafraichirEtMesurer();' +
-'      if (hauteur > HAUTEUR_CIBLE_PX + 2) { _cvPdfEchelle = precedenteCorps; _pdfRafraichirEtMesurer(); break; }' +
+'      if (hauteur > HAUTEUR_CIBLE_PX + _PDF_MARGE_PX) { _cvPdfEchelle = precedenteCorps; _pdfRafraichirEtMesurer(); break; }' +
 '      if (_cvPdfEchelle >= _PDF_ECHELLE_MAX) { break; }' +
 '    }' +
     // TACHE (retour utilisateur, bug reel confirme en testant avec un CV
@@ -4656,7 +4736,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '    if (document.getElementById("regFormatCV").value.indexOf("A4") !== 0) { return; }' +
 '    var cible = HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable();' +
 '    var h = (dejaRendu && !etaientFines) ? _pdfMesurerHauteurPage() : _pdfRafraichirEtMesurer();' +
-'    if (h > cible + 2) { _pdfReduirePourTenir(h, cible); _pdfCorrigerEnteteSiLigneGagnee(); _pdfRafraichir(); }' +
+'    if (h > cible + _PDF_MARGE_PX) { _pdfReduirePourTenir(h, cible); _pdfCorrigerEnteteSiLigneGagnee(); _pdfRafraichir(); }' +
 '  } catch (e) { /* le CV garde son rendu */ }' +
 '}' +
 'function _pdfAjusterPourSuggestion() {' +
@@ -4664,7 +4744,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '    if (document.getElementById("regFormatCV").value.indexOf("A4") !== 0) { return -1; }' +
 '    var cible = HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable();' +
 '    var h = _pdfRafraichirEtMesurer();' +
-'    if (h > cible + 2) { h = _pdfReduirePourTenir(h, cible); }' +
+'    if (h > cible + _PDF_MARGE_PX) { h = _pdfReduirePourTenir(h, cible); }' +
 '    else if (h < HAUTEUR_CIBLE_PX * 0.82) { h = _pdfAgrandirPourRemplir(h); }' +
 '    else if (h < HAUTEUR_CIBLE_PX * _SEUIL_AERER) { h = _pdfEssayerAererEspaces(h); }' +
 '    _pdfCorrigerEnteteSiLigneGagnee();' +
@@ -4690,6 +4770,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '    _reglagesPdf.missionsBonus = 0;' +
 '  }' +
 '  var avantMEP = _pdfInstantaneMEP();' +
+'  var tailleAvant = { echelle: _cvPdfEchelle, enTete: _cvPdfEnteteBoost || 1, hauteur: _pdfMesurerHauteurPage() };' +
 '  _cvPdfEchelle = 1;' +
 '  _cvPdfEchelleManuelle = false;' +
 // TACHE (retour utilisateur : "les deux [en-tete et corps] grandissent
@@ -4710,7 +4791,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var hauteurCible = HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable();' +
 '  var hauteur = _pdfRafraichirEtMesurer();' +
 '  var message;' +
-'  if (hauteur > hauteurCible + 2) {' +
+'  if (hauteur > hauteurCible + _PDF_MARGE_PX) {' +
 // TACHE (retour utilisateur : "si jamais il faut gagner de la place, on
 // sait par quoi commencer" -- l'en-tete redonne D'ABORD ce qu'il a
 // eventuellement gagne, avant que le corps ne descende sous sa taille
@@ -4719,7 +4800,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 // plus grand) -- aucune verification supplementaire necessaire ici,
 // contrairement a la phase de croissance plus bas.
 '    hauteur = _pdfReduirePourTenir(hauteur, hauteurCible);' +
-'    message = _pdfCompteRenduMEP(avantMEP, hauteur > hauteurCible + 2 ? "depasse" : "tient");' +
+'    message = _pdfCompteRenduMEP(avantMEP, hauteur > hauteurCible + _PDF_MARGE_PX ? "depasse" : "tient");' +
 '  } else if (hauteur < HAUTEUR_CIBLE_PX * 0.82) {' +
 // TACHE (retour utilisateur : "on commence par l'en-tete pour grandir et
 // apres par le corps de texte" + "je prefere avoir les deux qui restent a
@@ -4733,6 +4814,14 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  } else {' +
 '    if (hauteur < HAUTEUR_CIBLE_PX * _SEUIL_AERER) { hauteur = _pdfEssayerAererEspaces(hauteur); }' +
 '    message = _pdfCompteRenduMEP(avantMEP, "deja");' +
+'  }' +
+// La page tenait et le calcul la laisse plus vide (on repart du texte normal) : les tailles d\'avant sont reprises, le bouton ne rapetisse jamais pour rien.
+'  if (tailleAvant.hauteur <= hauteurCible + _PDF_MARGE_PX && (_cvPdfEchelle < tailleAvant.echelle || hauteur < tailleAvant.hauteur - 30)) {' +
+'    var tailleCalculee = { echelle: _cvPdfEchelle, enTete: _cvPdfEnteteBoost };' +
+'    _cvPdfEchelle = tailleAvant.echelle; _cvPdfEnteteBoost = tailleAvant.enTete;' +
+'    var hauteurReprise = _pdfRafraichirEtMesurer();' +
+'    if (hauteurReprise <= hauteurCible + _PDF_MARGE_PX && _pdfNombreDePages() <= _pdfMaxPagesAcceptable()) { hauteur = hauteurReprise; message = _pdfCompteRenduMEP(avantMEP, hauteur < HAUTEUR_CIBLE_PX * 0.82 ? "incomplet" : "deja"); }' +
+'    else { _cvPdfEchelle = tailleCalculee.echelle; _cvPdfEnteteBoost = tailleCalculee.enTete; hauteur = _pdfRafraichirEtMesurer(); }' +
 '  }' +
 '  _pdfCorrigerEnteteSiLigneGagnee();' +
 // Premier affichage seulement : l'en-tete (nom, metier, coordonnees, accroche) est agrandi d'office quand la place le permet, la personne le faisait toujours a la main.
@@ -4791,13 +4880,13 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var hauteurCibleA5 = _pdfHauteurCibleA5Px();' +
 '  var hauteur = _pdfMesurerHauteurPageA5();' +
 '  var message;' +
-'  if (hauteur > hauteurCibleA5 + 2) {' +
-'    while (_cvPdfEchelle > _PDF_ECHELLE_MIN && hauteur > hauteurCibleA5 + 2) {' +
+'  if (hauteur > hauteurCibleA5 + _PDF_MARGE_PX) {' +
+'    while (_cvPdfEchelle > _PDF_ECHELLE_MIN && hauteur > hauteurCibleA5 + _PDF_MARGE_PX) {' +
 '      _cvPdfEchelle = Math.max(_PDF_ECHELLE_MIN, Math.round((_cvPdfEchelle - 0.05) * 100) / 100);' +
 '      _pdfRafraichir();' +
 '      hauteur = _pdfMesurerHauteurPageA5();' +
 '    }' +
-'    message = (hauteur > hauteurCibleA5 + 2)' +
+'    message = (hauteur > hauteurCibleA5 + _PDF_MARGE_PX)' +
 '      ? "Resserré au maximum (taille " + _pdfAfficherTaillePx(_cvPdfEchelle) + "px) mais dépasse encore un peu -- réduisez le contenu."' +
 '      : "Resserré pour tenir (taille " + _pdfAfficherTaillePx(_cvPdfEchelle) + "px).";' +
 '  } else if (hauteur < hauteurCibleA5 * 0.82) {' +
@@ -4806,7 +4895,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '      _cvPdfEchelle = Math.min(_PDF_ECHELLE_MAX, Math.round((_cvPdfEchelle + 0.05) * 100) / 100);' +
 '      _pdfRafraichir();' +
 '      hauteur = _pdfMesurerHauteurPageA5();' +
-'      if (hauteur > hauteurCibleA5 + 2) { _cvPdfEchelle = precedente; _pdfRafraichir(); break; }' +
+'      if (hauteur > hauteurCibleA5 + _PDF_MARGE_PX) { _cvPdfEchelle = precedente; _pdfRafraichir(); break; }' +
 '    }' +
 '    message = (hauteur < hauteurCibleA5 * 0.82)' +
 '      ? "Agrandi au maximum (taille " + _pdfAfficherTaillePx(_cvPdfEchelle) + "px) mais la page reste incomplète -- ajoutez du contenu pour mieux la remplir."' +
@@ -5218,7 +5307,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  try {' +
 '    if (_cvPdfEchelleManuelle || _cvPdfMiseEnPageEnCours) { return; }' +
 '    if (document.getElementById("regFormatCV").value.indexOf("A4") !== 0) { return; }' +
-'    if (_pdfMesurerHauteurPage() <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2) { return; }' +
+'    if (_pdfMesurerHauteurPage() <= HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + _PDF_MARGE_PX) { return; }' +
 '    _cvPdfMiseEnPageEnCours = true;' +
 '    _pdfPlancherEchelleAuto = _PDF_ECHELLE_PLANCHER_INITIAL;' +
 '    try { _pdfActiverEnteteDecale(); _pdfAjusterMiseEnPageCalcul(); } finally { _pdfPlancherEchelleAuto = null; _cvPdfMiseEnPageEnCours = false; }' +
@@ -6193,7 +6282,8 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '    if (_cvPdfExperiencesTout === "toutes" && !_cvPdfExperiencesChoisies) {' +
 '      _cvPdfExperiencesTout = "pertinentes";' +
 '      _cvPdfExperiencesChoisies = [];' +
-'      for (var i = 0; i < Math.min(cap, nb || cap); i++) { _cvPdfExperiencesChoisies.push(i); }' +
+'      var recents = window.parent.composeurIndicesRecents ? window.parent.composeurIndicesRecents(window.parent._mepExperiencesMoteur || [], cap, "experience") : [];' +
+'      for (var i = 0; i < Math.min(cap, nb || cap); i++) { _cvPdfExperiencesChoisies.push(recents.length > i ? recents[i] : i); }' +
 '    }' +
 '    if (_cvPdfMissionsGlobal === null || _cvPdfMissionsGlobal === undefined) { _cvPdfMissionsGlobal = capMissions; }' +
 '  } else if (_cvPdfAvantA5) {' +
@@ -6817,7 +6907,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 'function _pdfMiseEnPageAmeliorable() {' +
 '  var h = _pdfMesurerHauteurPage();' +
 '  if (h <= 50) { return false; }' +
-'  return h > HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + 2 || h < HAUTEUR_CIBLE_PX * 0.9;' +
+'  return h > HAUTEUR_CIBLE_PX * _pdfMaxPagesAcceptable() + _PDF_MARGE_PX || h < HAUTEUR_CIBLE_PX * 0.9;' +
 '}' +
 // TACHE (retour utilisateur : "accordeon, gagner de la place") : chaque
 // h3 de .panneau-reglages replie/deplie le .contenu-accordeon qui le suit

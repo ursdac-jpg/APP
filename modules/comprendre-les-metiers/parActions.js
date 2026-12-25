@@ -73,7 +73,9 @@ var _cmaMemo = { cle: '', liste: [] };
 function _cmaListeMetiers(etat) {
   var choix = _cmaChoixPourMoteur(etat), cle = JSON.stringify(choix);
   if (_cmaMemo.cle !== cle) { _cmaMemo = { cle: cle, liste: cmlEntree2Metiers(choix, 5000) }; }
-  return cmlAppliquerEvites(pmcAjusterListeConditions(_cmaMemo.liste, etat.choix.faciles, etat.choix.conditions, function (m) { return (typeof CONDITIONS_ROME !== 'undefined' && CONDITIONS_ROME.parCode[m.rome]) || []; }, PMC_REGLAGES.unite * cmlPlafondChoix(_cmaNombreChoix(etat)) / 100), _cmaEvites(etat));
+  var liste = cmlAppliquerEvites(pmcAjusterListeConditions(_cmaMemo.liste, etat.choix.faciles, etat.choix.conditions, function (m) { return (typeof CONDITIONS_ROME !== 'undefined' && CONDITIONS_ROME.parCode[m.rome]) || []; }, PMC_REGLAGES.unite * cmlPlafondChoix(_cmaNombreChoix(etat)) / 100), _cmaEvites(etat));
+  // Un métier écarté par la personne n'est plus proposé, ni ici ni dans « Ma synthèse » (consigne 1086).
+  return typeof gmSansEcartes === 'function' ? gmSansEcartes(liste, function (m) { return m.nom; }) : liste;
 }
 
 // Le fil des cinq pages (consignes 479 et 502) : n = la page en cours (1 à 5), 6 = résultats (tout est fait). Une page déjà faite se rouvre d'un clic.
@@ -229,7 +231,7 @@ function _cmaCommunes(m) {
   var c = m.communes || {};
   return (c.activites || []).concat(c.actions || [], c.environnement || []);
 }
-function _cmaCarte(m, etat, N, premier) {
+function _cmaCarte(m, etat, N, premier, note) {
   var pct = Math.max(0, Math.min(100, Math.round(m.score || 0)));
   var nbTrouves = typeof m.choixRetrouves === 'number' ? m.choixRetrouves : _cmaCommunes(m).length;
   var niveau = cmlNiveauDeMetier(m);
@@ -254,7 +256,7 @@ function _cmaCarte(m, etat, N, premier) {
     '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(niveau) + '.</p>' + cond;
   extra += _cmaPourquoi(m, N, nbTrouves, premier);
   if (premier) { extra += _cmaProchesDeLaPremiere(m, etat); }
-  return cmvCarteMetier(m, extra, { premier: premier, etiquette: premier ? 'Première proposition' : '', retenir: 2, aEviter: avant !== null });
+  return cmvCarteMetier(m, extra, { premier: premier, etiquette: premier ? 'Première proposition' : '', retenir: 2, aEviter: avant !== null, proposition: true, note: note });
 }
 // « Pourquoi ce métier » : trois lignes à icône (avec qui ou quoi, ce que vous aimeriez faire, où), les choix retrouvés en pastilles d'accent. La phrase d'introduction n'est écrite que sur la première proposition.
 function _cmaPourquoi(m, N, nbTrouves, premier) {
@@ -285,7 +287,7 @@ cmvEnregistrerAction('proches', function (el, etat) {
   if (!fiche || typeof chargerFicheRome !== 'function') { etat.proches[nom] = []; return; }
   chargerFicheRome(fiche.rome, function (f) {
     var noms = [];
-    if (f && typeof ficheRomeDonnees === 'function') { noms = ficheRomeDonnees(f, fiche).proches; }
+    if (f && typeof ficheRomeDonnees === 'function') { noms = gmSansEcartes(ficheRomeDonnees(f, fiche).proches, function (x) { return x; }); }
     if (_cmvEtat && _cmvEtat.proches[nom] === 'chargement') { _cmvEtat.proches[nom] = noms; if (pageActuelle === CMV_ROUTE && _cmvEtat.vue === 'resultats2') { cmvRendre(); } }
   });
 });
@@ -415,15 +417,23 @@ cmvEnregistrerVue('resultats2', {
       _cmaMessageDirections(etat) +
       (liste.length ? cmvEncart('bi-bar-chart', cmvPluriel(liste.length, 'métier') + (liste.length > 1 ? ' retrouvent' : ' retrouve') + (cmlChoixMinimum(N) < N ? ' au moins ' + cmlChoixMinimum(N) + ' de vos ' + N + ' choix' : ' vos choix') + (egalites > 1 ? ', dont <b>' + cmvPluriel(egalites, 'métier') + '</b> à égalité en tête à ' + pcts[0] + ' %' : '') + '. Ce sont des pistes à explorer, pas une réponse unique.') : '');
     if (!liste.length) {
-      return h + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + (etat.masquerConditions ? ' Montrez de nouveau les métiers masqués ou modifiez vos choix.' : ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.'), true) + cmvLegendeNiveaux(N);
+      return h + gmBlocEcartesHTML() + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + (etat.masquerConditions ? ' Montrez de nouveau les métiers masqués ou modifiez vos choix.' : ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.'), true) + cmvLegendeNiveaux(N);
     }
     var enveloppe = '<div class="cml-niv cml-niv-' + info.niveau + ' cml-niv-cartes">';
-    h += _cmaBlocGrouper(etat);
-    if (vedette.oui) {
-      h += enveloppe + '<div class="metier-cartes-grille">' + _cmaCarte(liste[0], etat, N, true) + '</div>' + _cmaListeAutres(liste.slice(1), etat, N) + '</div>';
+    // Consigne 1086 : niveau connu = les métiers sont rangés par niveau ; sinon la page reste comme avant, avec son bouton « Grouper par niveau d’accès ».
+    var niveau = gmNiveauCourant();
+    var lire = function (m) { return { nom: m.nom, code: m.rome, niveau: cmlNiveauDeMetier(m) }; };
+    var autres = function (reste, titre) {
+      return niveau === null ? _cmaListeAutres(reste, etat, N, titre)
+        : gmGroupesHTML('envies', reste, lire, niveau, function (m, note) { return _cmaCarte(m, etat, N, false, note); });
+    };
+    h += gmBlocNiveauHTML() + (niveau === null ? _cmaBlocGrouper(etat) : '');
+    if (vedette.oui && gmPremiereAccessible(lire(liste[0]), niveau)) {
+      h += enveloppe + '<div class="metier-cartes-grille">' + _cmaCarte(liste[0], etat, N, true) + '</div>' + autres(liste.slice(1)) + '</div>';
     } else {
-      h += cmvEncartSansVedette(N, vedette.raison, egalites) + enveloppe + _cmaListeAutres(liste, etat, N, 'Vos pistes (' + cmvNombre(liste.length) + ')') + '</div>';
+      h += (vedette.oui ? '' : cmvEncartSansVedette(N, vedette.raison, egalites)) + enveloppe + autres(liste, 'Vos pistes (' + cmvNombre(liste.length) + ')') + '</div>';
     }
+    h += gmBlocEcartesHTML();
     h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(N) +
       _cmaBlocChoixLus(etat, liste) +
       (typeof intBloc === 'function' ? intBloc('actions') : '') +

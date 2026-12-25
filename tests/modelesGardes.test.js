@@ -154,3 +154,19 @@ test('Mini CV : un modèle gardé en A5 retient son format, un modèle A4 en sor
   assert.equal(mg.mgAppliquerStyle({ regFormatCV: 'A5-paysage' }, { format: 'a5-paysage' }, a4).mep.format, 'a4-detaille');
   assert.equal(mg.mgAppliquerStyle({}, { format: 'a4-essentiel' }, a4).mep.format, 'a4-essentiel');
 });
+
+test('un modèle complet fait partie du style gardé, et il s’en va avec un style qui n’en a pas', () => {
+  const avec = mg.mgExtraireStyle({ modeleComplet: 'retro', regPolice: 'a' }, {});
+  assert.equal(avec.pdf.modeleComplet, 'retro');
+  assert.equal(mg.mgAppliquerStyle({}, {}, avec).pdf.modeleComplet, 'retro');
+  const sans = mg.mgExtraireStyle({ modeleComplet: '', regPolice: 'a' }, {});
+  assert.ok(!('modeleComplet' in sans.pdf));
+  assert.ok(!('modeleComplet' in mg.mgAppliquerStyle({ modeleComplet: 'retro' }, {}, sans).pdf));
+});
+
+test('les choix faits pour le Mini CV (couleur, titres) suivent le modèle gardé, et s’en vont avec un modèle qui ne les a pas', () => {
+  const avec = mg.mgExtraireStyle({}, { _titresChoisis: true, styleTitres: 'souligne', _pillAvant: 'x' });
+  assert.equal(avec.mep._titresChoisis, true);
+  assert.ok(!('_pillAvant' in avec.mep));
+  assert.ok(!('_titresChoisis' in mg.mgAppliquerStyle({}, { _titresChoisis: true }, mg.mgExtraireStyle({}, { styleTitres: '' })).mep));
+});

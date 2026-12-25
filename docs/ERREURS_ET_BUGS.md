@@ -1,5 +1,76 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 25/12/2026 : modèle « Affiche », profil et compétences cachés par la photo (corrigé)
+
+- Symptôme : la photo ronde (placée à hauteur fixe) recouvrait le haut du texte, selon la longueur du nom, la police ou l’absence d’accroche.
+- Cause : position en points fixes sous un en-tête de hauteur variable.
+- Règle : placer un élément par rapport au bas réel de l’en-tête (--tete-bas) et réserver sa place dans le texte.
+
+## 25/12/2026 : CV d’une page imprimé sur deux, Mini CV en Word sur deux, bulle d’aide coupée (corrigé)
+
+- Symptôme : modèles « Plan de métro » et « Rectangles » (A4), « Années 70 » couché (Mini CV) : 2 feuilles dans le PDF ; « Bandeau » couché : 2 pages dans Word ; bulles de l’accueil coupées de 10 points.
+- Cause : 2 points de tolérance sur la hauteur (l’impression fait une 2e page dès 1,5) ; ronds de compétences trop larges en 4 colonnes ; Word écrit les lignes plus haut que l’écran ; bulle mesurée avant d’être placée à sa largeur.
+- Règle : une tolérance de hauteur de 1 point au plus ; vérifier le nombre de pages du fichier produit (PDF et vrai Word), pas seulement l’écran ; placer un élément avant de le mesurer.
+
+## 25/12/2026 : « Mon Carnet » coupé en « Mon Car… » sur téléphone (corrigé)
+
+- Symptôme : sur un écran de 375 px, le titre dessiné sur la couverture était coupé.
+- Cause : la marge latérale commune des titres sur téléphone s’ajoutait dans la couverture, qui a sa propre place.
+- Règle : un titre placé dans un dessin ne reprend pas les marges communes ; vérifier les titres à 375 px.
+
+## 25/12/2026 : CV complet, page 2 en blanc sur blanc, « Oblique » et adresse électronique (corrigé)
+
+- Symptôme : avec une composition de formes, des missions invisibles en page 2 ; sur « Oblique », les dernières coordonnées sous le biais ; dans une colonne étroite, la puce seule au-dessus de l’adresse.
+- Cause : couleur du texte calculée avant le découpage en feuilles ; bandeau de hauteur fixe ; coupure avant l’arobase insérée dans l’attribut recopiant le texte, pas dans le texte (depuis le 21/12).
+- Règle : après le découpage, revoir les couleurs de chaque feuille ; jamais de hauteur fixe autour d’un texte ; ne pas remplacer dans du HTML sans viser le texte affiché.
+
+## 25/12/2026 : Mini CV, phrases dans les ronds, tiret isolé et adresse coupée (corrigé)
+
+- Symptôme : sur « Années 70 » en « Compétences », les phrases débordaient des ronds ; avec les dates à droite sur « Plan de métro », un tiret restait seul sur sa ligne ; sur « Arche », la dernière lettre de l’adresse électronique passait à la ligne.
+- Cause : style de pastille appliqué à des phrases ; date impossible à renvoyer à la ligne dans une colonne étroite ; aucun point de coupure dans l’adresse.
+- Règle : essayer chaque modèle avec le contenu le plus long (phrases, adresse, colonnes étroites).
+
+## 25/12/2026 : Mini CV, l’emploi le plus récent disparaissait (corrigé)
+
+- Symptôme : avec un parcours saisi du plus ancien au plus récent, le Mini CV montrait les deux emplois les plus anciens ; l’emploi actuel n’y était pas.
+- Cause : à deux endroits (composition du Mini CV, cases cochées d’office au passage en A5), « les deux premiers de la liste » au lieu des deux plus récents.
+- Règle : quand une liste est raccourcie, choisir d’après les dates, jamais d’après l’ordre de saisie ; essayer avec un parcours saisi à l’envers.
+
+## 25/12/2026 : pied de page, adresse électronique et métier mal placés sur le CV (corrigé)
+- Symptôme : avec un décor sur un CV de deux pages, le pied de page remontait sur le texte ; sur les colonnes foncées, la fin de l'adresse électronique sortait en blanc sur blanc ; colonne élargie au maximum, le métier sortait de la feuille.
+- Cause : le décor mettait tous les voisins en position relative ; le bloc des coordonnées dépassait la colonne ; la taille du métier ne dépendait pas de la place.
+- Règle : après un décor ou un réglage de largeur, vérifier les éléments fixés en bas de page et les textes les plus longs (métier, adresse électronique).
+
+## 25/12/2026 : textes rognés par une forme (corrigé)
+
+- Symptôme : sur « Vague marine », « Permis de conduire » en blanc sur blanc et le début d'un intitulé de poste coupé ; titres coupés sur le Mini CV journal.
+- Cause : vague découpée en pourcentage de la hauteur (un grand en-tête fait remonter les creux) ; pastille à bords ronds sur un texte de plusieurs lignes ; grand espacement des lettres dans une colonne étroite.
+- Règle : une forme qui borde du texte se règle en pixels, pas en pourcentage ; vérifier les modèles avec un texte long.
+
+## 25/12/2026 : coordonnées cachées sous le bandeau et « Mise en page » à contresens (corrigé)
+
+- Symptôme : sur le modèle à frise sobre avec un CV court, téléphone, adresse électronique et ville invisibles ; « Mise en page » ramenait le texte de 14 à 11 px et vidait la page ; points « • » en fin de ligne dans les compétences.
+- Cause : la colonne commençait à 112 px quel que soit le bandeau ; la grille de la frise a la hauteur de la feuille, donc la page paraissait toujours pleine à la mesure ; le bouton repartait du texte normal sans comparer avec la taille d'avant.
+- Règle : un bloc placé sous un bandeau se cale sur sa hauteur réelle (`--tete-bas`) ; un contrôle des CV vérifie aussi le texte caché sous un autre bloc, pas seulement le contraste.
+
+## 25/12/2026 : le dé ne posait plus ni composition, ni croisement, ni décor (corrigé)
+
+- Symptôme : sur 32 tirages, aucune composition, aucun décor ne restait sur le CV.
+- Cause : ils sont écrits directement dans l’aperçu ; c’est le redessin déclenché par les formes qui les enregistrait. Depuis le 09/12 (« Aucune forme » = le dé n’en pose pas), plus rien ne les enregistrait.
+- Règle : ce qui est posé dans l’aperçu s’enregistre par le même geste, jamais grâce à un effet de bord.
+
+## 25/12/2026 : « Mes modèles » oubliait une partie du modèle gardé (corrigé)
+
+- Symptôme : un modèle « complet » gardé revenait comme un autre ; sur un Mini CV, le style des titres choisi n’était pas repris.
+- Cause : deux réglages récents (`modeleComplet`, `_titresChoisis`) n’avaient pas été classés comme « style » ; l’essai navigateur le signalait, mais il était lui-même en panne (bouton renommé).
+- Règle : un réglage nouveau se classe dans `modules/cv-modeles-gardes/logique.js` ; un essai navigateur en échec se répare tout de suite, sinon il ne protège plus rien.
+
+## 25/12/2026 : « Sobre » sans effet juste après un dessin du CV (corrigé)
+
+- Symptôme : après des modèles créatifs, un clic sur « Sobre » ne changeait rien ; au second clic, tout allait.
+- Cause : pour ne pas ouvrir le grand aperçu après un geste sur une forme ou une poignée, l’aperçu ignorait TOUS les clics pendant une demi-seconde après chaque dessin, y compris les commandes cachées pressées par le panneau. Le remplissage du CV court (nouveau) redessinait les poignées et ouvrait cette demi-seconde au mauvais moment.
+- Règle : un écouteur qui arrête des clics ne vise que la zone qu’il protège (ici la page du CV), jamais tout le document.
+
 ## 24/12/2026 : impressions blanches dans toute l’application (corrigé)
 
 - Symptôme : « Ma fiche de chiffres » sortait en une page blanche, « Imprimer la vue d’ensemble » en 34 pages blanches ; pareil avec Ctrl+P sur n’importe quelle page.
@@ -790,3 +861,97 @@ Sur onze modèles à bandeau de couleur, la copie du texte posée par-dessus la 
 ## 24/12/2026 : CV en photo, métier sur un bandeau devenu illisible
 
 La lecture de contrôle passe en noir et blanc : le texte blanc sur couleur restait blanc sur noir, et le métier posé à côté des coordonnées était mélangé à elles. Corrigé : zones foncées inversées, lecture « en une seule colonne ».
+
+## 24/12/2026 : couleurs appelées sous un nom qui n’existe pas
+
+Dans « Un CV, plusieurs métiers », la présentation de lettre choisie n’avait aucun contour (`--primary`), et le fond des cartes retombait sur le gris du navigateur (`--bg-surface`), illisible en mode sombre. Même erreur, sans gravité, sur deux cases à cocher, un survol et les contours de « Mes Repères ». Corrigé. Règle : avant d’écrire `var(--nom)`, vérifier que le nom est défini dans `css/style.css`.
+
+## 24/12/2026 : fiche « Conducteur de train », mots répétés dans la première mission
+- Symptôme : « selon les horaires et les règles de sécurité établies et les horaires ».
+- Cause : faute dans le texte officiel du ROME, reprise telle quelle par le générateur des fiches.
+- Correction : à faire dans le générateur avec le chantier « Au quotidien » (les fichiers générés ne se corrigent pas à la main). Pas encore corrigé dans l’application.
+
+## 24/12/2026 : « Comment y accéder » réduit à sa dernière phrase sur 717 fiches métiers
+- Symptôme : Conducteur de train n’affichait que « être véhiculé, permis B », sans la formation obligatoire ni la licence. Vu en préparant la maquette « Au quotidien » (Denis : « il faut développer davantage »).
+- Cause : `scripts/importRome/lireRome.js` écrasait chaque phrase officielle par la suivante. Aucun contrôle ne comparait la fiche au texte source.
+- Correction : toutes les phrases gardées ; `scripts/importRome/completerAccesFiches.js` complète les fiches déjà produites (717), seul le champ « a » change. 10 majuscules sans accent corrigées.
+- Reste à voir : les niveaux d’accès (`niveauxAcces.js`) et les empreintes de veille lisent toujours la seule dernière phrase ; les passer au texte complet changerait des niveaux (135 métiers sans niveau aujourd’hui) : à faire avec relecture.
+
+## 24/12/2026 : après un modèle « PDF seulement », tous les suivants restaient resserrés
+
+Symptôme : après un tirage du dé (ou un choix) tombé sur l’Arbre ou un autre modèle « PDF seulement », les CV suivants gardaient le texte à 82 %, les marges serrées et les missions à la suite, avec le bas de page vide (jusqu’à 18 tirages sur 24). Cause : le resserrage qui fait tenir ce modèle sur une page n’était jamais rendu. Corrigé : ce qui est pris est noté, puis rendu en le quittant. Limite restante : si la page est rechargée pendant qu’un tel modèle est affiché, le resserrage reste. Règle : un ajustement automatique fait pour un modèle ne doit jamais lui survivre.
+
+## 24/12/2026 : le bouton des Nouveautés, sorti seul, recouvre « Retour à la recherche » du Lexique
+- Symptôme : sur une fiche du Lexique, tant que des nouveautés ne sont pas lues, le bouton porte-voix cache le début de « Retour à la recherche » (ordinateur en fenêtre moyenne et téléphone).
+- Cause : un bouton rangé qui a quelque chose à dire sort par-dessus la page (`br-sorti`, chantier du 20/12/2026, qui ne déplace pas la page), à l’endroit où la fiche place son retour.
+- Correction (décision de Denis, 24/12/2026) : ce qui est à sa place passe en dessous. Règle unique dans `css/style.css` : « Retour » du Lexique, fil de parcours d’une fiche métier et bandeau « Votre département » de « Qui fait quoi ». Toutes les pages et une partie des écrans intérieurs passés en revue à 375 px ; un nouvel endroit s’ajoute à la même règle.
+
+## 24/12/2026 : « COMPORTEMENTALES » coupé en deux dans « Éditorial large »
+
+Symptôme : sur un CV court (texte au plus grand), l’intitulé de la colonne étroite passait à la ligne au milieu du mot. Corrigé : la taille de ces intitulés est plafonnée. Les 48 modèles vérifiés : plus aucun mot coupé.
+
+## 25/12/2026 : « Dégradé » actif mais sans effet sur un modèle sans colonne ni bandeau (corrigé)
+- Symptôme : dans la carte d’ambiance, le bouton « Dégradé » se cliquait et rien ne changeait.
+- Cause : la règle « rien à dégrader = grisé » n’existait que pour le bouton du mode simple.
+- Correction : même règle dans la carte d’ambiance, avec la raison écrite.
+
+## 25/12/2026 : « Adresse, jamais repérée automatiquement » alors qu’elle l’est (corrigé)
+- Symptôme : au dépôt d’un CV, la rue était déjà remplie sous la mention « jamais repérée automatiquement ».
+- Cause : la détection de la rue a été ajoutée le 19/12 (consigne 1001) sans relire la phrase de l’écran.
+- Correction : « repérée dans votre CV, à vérifier » ou « à compléter » selon le cas, et « Remplace ce qui est enregistré » comme pour les autres champs.
+
+## 25/12/2026 : le remplissage d’un CV court écrasait les espaces réglés à la main (corrigé avant mise en ligne)
+- Symptôme : « Réduire les espaces » ou le curseur d’espace d’une rubrique ne se voyaient plus sur un CV court.
+- Cause : le remplissage réécrivait ces espaces après le réglage.
+- Correction : « Réduire les espaces » désactive le remplissage ; un espace déjà posé sur une rubrique ou une ligne est gardé.
+
+## 25/12/2026 : un savoir-faire écrit par la personne était retiré de son CV
+- Symptôme : après avoir collé la réponse, « Retiré : Encaissement. Le métier le demande souvent, mais vous ne l’avez pas indiqué », alors que les missions disaient « Encaisser les achats ».
+- Cause : le filtre contre les ajouts de l’assistant comparait les mots à la lettre près (« encaisser » et « encaissement » différaient), et lisait « nencaisser » au début d’une ligne de mission (retour à la ligne du texte préparé pour la comparaison).
+- Correction : le verbe et le nom sont rapprochés, et les retours à la ligne sont lus comme des espaces (`modules/cv-core/filetInventions.js`, deux contrôles ajoutés).
+
+## 25/12/2026 : un métier exercé écrit au féminin n’était pas reconnu, « Maçon » était lu « Maçon du paysage »
+- Symptôme : sur un CV avec « Hôtesse de caisse », « Assistante maternelle » ou « Employée libre-service », aucun métier proposé ne tenait compte de cette expérience ; un maçon était rapproché du paysage.
+- Cause : la lecture de l’expérience ne connaissait que le masculin, et prenait le nom de fiche le plus long parmi ceux qui contenaient le poste, avant le nom exact. La mise au masculin coupait aussi des mots (« caisse » devenait « caiss »).
+- Correction : nom exact d’abord (au féminin aussi), puis liste officielle des intitulés, puis mots entiers ; un intitulé trop large ne désigne rien (`data/metiers.js`, `_ficheDuPoste`, essai dans `tests/pertinenceMetiers.test.js`).
+- Leçon : un essai sur des métiers doit comporter des intitulés écrits au féminin.
+
+## 25/12/2026 : des expériences saisies à la main étaient ignorées, une liste tirée au sort s’affichait
+- Symptôme : sans choix coché et sans CV déposé, « Votre profil » montrait des métiers « débutants » au hasard, quelles que soient les expériences et les compétences saisies.
+- Cause : « rien n’a été choisi » ne regardait ni les expériences ni les compétences de CV (`rienEteChoisi`).
+- Correction : « Votre profil » vérifie aussi ces deux listes (`js/app.js`, `_cmRienDuTout`).
+- Leçon : un essai de propositions saisit un profil comme le ferait la personne, pas en appelant le seul moteur.
+
+## 25/12/2026 : « Agent d’entretien » montrait le métier de nettoyage industriel
+
+- **Symptôme** : sur la fiche « Agent d’entretien » (bureaux, domicile), la description, les tâches et les offres étaient celles du nettoyage en usine.
+- **Cause** : la fiche écrite à la main portait le code K2204 (nettoyage industriel) au lieu de K2205 (propreté de locaux).
+- **Correction** : code K2205 ; l’ancienne fiche « Agent de propreté de locaux » est fondue dans « Agent d’entretien » (son ancien nom la retrouve) ; le nettoyage industriel a sa fiche.
+- **Règle** : quand une fiche à la main reçoit un code, relire la description officielle de ce code avant de s’y fier.
+
+## 25/12/2026 : une carte « Confirmé » à venir annonçait un texte officiel pas encore paru
+
+- **Symptôme** : sous « Lire plus d’informations », une carte dont le texte est publié affichait « Il peut changer quand le texte officiel paraîtra ».
+- **Cause** : un seul bandeau pour toutes les règles à venir, sans regarder le statut de la carte.
+- **Correction** : pour le statut « Confirmé », le bandeau dit que le texte officiel est paru (`modules/comprendre-le-cadre/index.js`, test ajouté).
+- **Règle** : relire à l’écran le détail déplié d’une carte, pas seulement son résumé.
+
+## 25/12/2026 : le haut-parleur restait caché derrière la flèche alors qu’il y avait des nouveautés
+
+- **Symptôme** : après un rafraîchissement forcé, le chiffre 2 sur la flèche de gauche et pas de haut-parleur.
+- **Cause** : un ancien clic sur la flèche (ouvrir puis refermer) était gardé pour tout l’onglet et bloquait la sortie du haut-parleur.
+- **Correction** : seul un rangement fait avec des nouveautés à lire le garde derrière la flèche, et seulement jusqu’au prochain rafraîchissement (`modules/boutons-repliables/`, essais ajoutés).
+
+## 25/12/2026 : la carte de la présidentielle avancée disait « le texte officiel est paru »
+
+- **Symptôme** : carte marquée « Confirmé » avec le bandeau « Le texte officiel est paru », alors que le décret qui fixe les dates n’est pas encore au Journal officiel.
+- **Cause** : statut « confirmé » posé sur une annonce de l’Élysée, puis bandeau des cartes confirmées changé le même jour sans relire les cartes qui portent ce statut.
+- **Correction** : ligne « Statut » retirée de la carte (le bandeau redit « annoncé ») ; la tâche du 01/02/2027 rappelle de la remettre à la parution du décret.
+- **Règle** : « Confirmé » seulement quand le texte est paru ; après un changement de bandeau, relire toutes les cartes du statut concerné.
+
+## 25/12/2026 : des fiches écrites à la main affichaient le contenu d’un autre métier (consigne 1090)
+
+- **Symptôme** : « Animateur » décrivait les ateliers artistiques, « Conseiller de vente » la vente de vêtements, « Agent de tri » le préparateur de commandes ; des noms à deux moitiés (« / Aide de cuisine », « / Ripeur ») couvraient deux métiers.
+- **Cause** : un nom général choisi à la main, rattaché à la fiche officielle la plus proche, dont le contenu est plus étroit que le nom.
+- **Correction** : rattachements refaits, noms raccourcis, anciens noms reconnus (`_ANCIENS_NOMS_FICHES`), phrase sur la fiche quand on y entre par un autre nom.
+- **Règle** : avant de nommer une fiche, lire le libellé officiel du code ; s’il est plus étroit que le nom, renommer ou laisser la fiche sans code.

@@ -85,6 +85,8 @@ Ne jamais inventer une expérience, un fait ou un élément qui ne s'appuie pas 
 
 ## Format de sortie
 
+**Des phrases faites pour être retenues.** La personne relit cette fiche juste avant l'entretien, et lire longtemps la fatigue. Dans `pointsAPreparer`, dans les questions et dans les `questionsDuCandidat` : des phrases de 15 mots au plus, une seule idée par phrase, des mots de tous les jours. Chaque élément de `pointsAPreparer` commence par un titre de 1 à 3 mots suivi de « : », puis tient en deux phrases (deux points peuvent être plus longs : le téléphone à l'entreprise, avec ses trois questions, et les questions déplacées, qui les nomment toutes). Raccourcir ne retire aucun point ni aucune question : les quantités demandées restent les mêmes.
+
 Avant le bloc, écris seulement deux ou trois phrases à la personne : la fiche est prête, il suffit de **copier cette réponse en entier** (bouton « Copier » sous ta réponse), de **retourner sur l'application** et de **la coller** à l'endroit prévu, et un mot d'encouragement. Puis termine IMPÉRATIVEMENT par un bloc de code contenant uniquement du JSON strictement valide, exactement selon ce format, sans aucun texte après le bloc. **Chaque valeur texte tient sur une seule ligne, sans retour à la ligne à l'intérieur des guillemets.** Le format est identique à celui de la version approfondie, pour rester compatible avec l'import :
 
 ```json

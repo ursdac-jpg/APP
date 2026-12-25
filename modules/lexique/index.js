@@ -317,14 +317,21 @@ function _lexiqueEtatSuivi(suivi, aujourdhui, seuilMois) {
   return jours / 30.4375 < (seuilMois || LEXIQUE_SEUIL_MOIS_DETAILS) ? 'ajour' : 'message';
 }
 // Le contenu d'une entree de second niveau pour la personne : tout est echappe, jamais de HTML brut venu des donnees.
+// Un « \n » dans le texte d'un second niveau ouvre un nouveau paragraphe (un texte d'une seule ligne est rendu comme avant).
+function _lexiqueParagraphes(texte, classeFin) {
+  var lignes = String(texte == null ? '' : texte).split('\n');
+  return lignes.map(function (ligne, i) {
+    return '<p class="' + (i === lignes.length - 1 ? classeFin : 'mb-1') + '">' + echapperAttribut(ligne) + '</p>';
+  }).join('');
+}
 function _lexiqueRenduCorpsSecondNiveau(a, aujourdhui) {
   var etat = _lexiqueEtatSuivi(a && a.suivi, aujourdhui || _lexiqueAujourdhui());
-  if (etat === 'absent') { return '<p class="mb-0">' + echapperAttribut(a.corps) + '</p>'; }
+  if (etat === 'absent') { return _lexiqueParagraphes(a.corps, 'mb-0'); }
   if (etat === 'message') {
     return '<p class="mb-2">' + echapperAttribut(a.suivi.phraseGenerale) + '</p>' +
       '<p class="mb-2" data-lexique-suivi="message">' + echapperAttribut(LEXIQUE_MESSAGE_DETAILS_PERIMES) + '</p>' + _lexiqueBoutonSource(a.suivi.source);
   }
-  return '<p class="mb-2">' + echapperAttribut(a.corps) + '</p>' +
+  return _lexiqueParagraphes(a.corps, 'mb-2') +
     '<p class="lexique-fiche-chiffres-pied mb-2" data-lexique-suivi="ajour">Vérifié le ' + echapperAttribut(_lexiqueDateFr(a.suivi.verifieLe)) + '.</p>' + _lexiqueBoutonSource(a.suivi.source);
 }
 // Le HTML du bloc (ou du message general, ou rien) pour une fiche. Tout est echappe : jamais de HTML brut venu des donnees.

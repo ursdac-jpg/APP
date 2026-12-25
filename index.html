@@ -40,6 +40,8 @@
   <!-- Module « Lexique » — voir modules/lexique/ARCHITECTURE_TECHNIQUE.md. Cible ses
        écrans via [id^="lexique"], jamais les classes Bootstrap génériques globalement. -->
   <link rel="stylesheet" href="modules/lexique/lexique.css">
+  <link rel="stylesheet" href="modules/au-quotidien/au-quotidien.css">
+  <link rel="stylesheet" href="modules/groupes-metiers/groupes-metiers.css">
   <!-- Module « Comprendre le cadre », voir modules/comprendre-le-cadre/ARCHITECTURE_TECHNIQUE.md. -->
   <link rel="stylesheet" href="modules/comprendre-le-cadre/comprendre-le-cadre.css">
   <link rel="stylesheet" href="modules/les-aides/les-aides.css">
@@ -309,7 +311,15 @@
   <script src="data/descriptionsEcrites.js" charset="UTF-8"></script>
   <!-- Formulations courantes d'un CV reliees aux libelles des fiches (consigne 410) : avant data/metiers.js -->
   <script src="data/rapprochementCompetences.js" charset="UTF-8"></script>
+  <!-- Nombre d'offres par métier (généré) : départage les métiers au même pourcentage ; avant data/metiers.js -->
+  <script src="data/offresMetiers.js" charset="UTF-8"></script>
+  <!-- Mots d'un CV reliés aux tâches officielles des métiers (consigne 1089) : avant data/metiers.js -->
+  <script src="data/motsTaches.js" charset="UTF-8"></script>
+  <script src="data/tachesMetiers.js" charset="UTF-8"></script>
   <script src="data/metiers.js" charset="UTF-8"></script>
+  <!-- Métiers proposés rangés par niveau (consigne 1086) : liste des métiers réglementés (générée) et loisirs vers métiers -->
+  <script src="data/metiersReglementes.js" charset="UTF-8"></script>
+  <script src="data/loisirsMetiers.js" charset="UTF-8"></script>
   <script src="data/competences.js" charset="UTF-8"></script>
   <script src="data/actionsProfessionnelles.js" charset="UTF-8"></script>
   <script src="data/personnesMaterielsLieux.js" charset="UTF-8"></script>
@@ -441,6 +451,7 @@
   <script src="modules/cv-pdf-html/cvPdfOptionsParModele.js" charset="UTF-8"></script>
   <script src="modules/cv-pdf-html/cvPdfCapacitesModeles.js" charset="UTF-8"></script>
   <script src="modules/cv-pdf-html/cvPdfFormesDeco.js" charset="UTF-8"></script>
+  <script src="modules/cv-pdf-html/cvPdfRemplirPage.js" charset="UTF-8"></script>
   <script src="modules/cv-pdf-html/cvPdfCompositions.js" charset="UTF-8"></script>
   <script src="modules/cv-pdf-html/cvTirageModeles.js" charset="UTF-8"></script>
   <script src="modules/cv-pdf-html/cvPdfPoigneesCv.js" charset="UTF-8"></script>
@@ -509,8 +520,7 @@
        module-decouverte-valorisation-competences.md et
        moteur-ia-raisonnement.md. Système indépendant, même principe
        d'isolation que le Composeur (Bêta) : point de contact unique =
-       la tuile ajoutée dans la Boîte à outils (ouvrirChoixPreparationAccueil,
-       modules/cv-editor/... non, metiers.js) qui appelle
+       la tuile de l’accueil (data/metiers.js) qui appelle
        demarrerDecouverteCompetences() (decouverteMoteur.js), point
        d'entrée UNIQUE du module. Ordre ci-dessous : du plus stable
        (structures de données) au plus mouvant (interface), même
@@ -681,6 +691,8 @@
   <script src="data/questionnaireRiasec.js" charset="UTF-8"></script>
   <script src="data/lettresRiasecRome.js" charset="UTF-8"></script>
   <script src="data/comprendreMetiersTextes.js" charset="UTF-8"></script>
+  <script src="modules/groupes-metiers/logique.js" charset="UTF-8"></script>
+  <script src="modules/groupes-metiers/ecran.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/logique.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/syntheseLogique.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/syntheseParcoursLogique.js" charset="UTF-8"></script>
@@ -700,6 +712,9 @@
   <script src="modules/comprendre-les-metiers/syntheseVue.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/syntheseLecture.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/interpretation.js" charset="UTF-8"></script>
+  <!-- Fiche métier « Au quotidien » (consigne 1070) : fermée au public tant que AU_QUOTIDIEN_OUVERT est faux. -->
+  <script src="modules/au-quotidien/logique.js" charset="UTF-8"></script>
+  <script src="modules/au-quotidien/index.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/interpretationQuestions.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/syntheseFeuille.js" charset="UTF-8"></script>
   <script src="modules/comprendre-les-metiers/syntheseParcours.js" charset="UTF-8"></script>

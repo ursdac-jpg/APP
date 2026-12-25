@@ -16,6 +16,19 @@ test('un savoir que le parcours montre reste', () => {
   assert.strictEqual(r.ecartes.length, 0);
 });
 
+test('un savoir écrit sous forme de verbe dans les missions compte comme montré', () => {
+  const preuves = ['Encaisser les achats', 'Nettoyer le matériel', 'J’ai rangé la réserve', 'Accueillir les clients'];
+  const savoirs = ['Encaissement', 'Techniques de nettoyage', 'Rangement', 'Accueil', 'Soudage'];
+  const r = filetEcarterSavoirs(['Encaissement', 'Nettoyage des locaux', 'Rangement de la réserve', 'Accueil des clients', 'Soudage'], savoirs, preuves);
+  assert.deepStrictEqual(r.ecartes, ['Soudage']);
+});
+
+test('le premier mot d’une ligne de mission est lu, même reçu en JSON', () => {
+  const preuves = [JSON.stringify([{ missions: 'Accueillir les clients\nEncaisser les achats' }])];
+  const r = filetEcarterSavoirs(['Encaissement'], ['Encaissement'], preuves);
+  assert.strictEqual(r.ecartes.length, 0);
+});
+
 test('les éléments sous forme d’objet sont lus par la fonction fournie', () => {
   const r = filetEcarterSavoirs([{ competence: 'Anatomie' }], SAVOIRS, PREUVES, (c) => c.competence);
   assert.strictEqual(r.ecartes.length, 1);

@@ -40,8 +40,56 @@ function pmcDepartementsVoisins(departement, zone) {
 
 // Noms d'emploi d'un métier (champ n des fiches du ROME, les plus courants d'abord) mis au propre pour l'affichage et pour la demande d'offres (consigne 496) :
 // « Aide-soignant / Aide-soignante en gériatrie » devient « Aide-soignant en gériatrie » (même règle que le générateur des fiches), les doublons et le nom du métier lui-même sont retirés.
+// Le fichier du ROME écrit beaucoup de ces noms sans accent sur la majuscule (« Epicier », « Eleveur ») : chaque mot de cette liste est remis avec le sien.
+var PMC_MOTS_A_ACCENTUER = 'éco éhouppeur élagueur écologue énergie échiniculteur éleveur éducateur étalonnier étalagiste émailleur étampeur étainier éventailliste épicier écrivain éditeur éditorialiste étalonneur étiqueteur économe économiste électricien échafaudeur étancheur émissaire éducation équipier écailler échantillonneur évaluateur écorceur étirageur écharneur écailleur éplucheur électrobobinier électro électronicien étireur érodeur étinceleur ébaucheur ébarbeur ébavureur électroplaste étameur électrotechnicien équipementier écoutant éducatif établissement épigraphiste éboueur égoutier écotoxicologue échassier équilibriste écuyer éclairagiste éclusier élingueur'.split(' ');
+function _pmcSansAccent(t) { return String(t || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function pmcAccentuer(t) {
+  return String(t || '').replace(/E[a-z]+/g, function (mot, i, tout) {
+    if (i && /[A-Za-zÀ-ÿ]/.test(tout.charAt(i - 1))) { return mot; }
+    var bon = PMC_MOTS_A_ACCENTUER.filter(function (m) { return _pmcSansAccent(m) === mot.toLowerCase(); })[0];
+    return bon && !/[À-ÿ]/.test(tout.charAt(i + mot.length)) ? bon.charAt(0).toUpperCase() + bon.slice(1) : mot;
+  });
+}
+// Marques du féminin collées au mot (« Conducteur(trice) », « Chef(fe) », « industriel(le) ») retirées : la même forme que dans la recherche. « intermédiaire(s) » reste.
+function pmcSansMarques(t) {
+  return String(t || '').replace(/([A-Za-zÀ-ÿ])\((?:trice|rice|teuse|euse|ère|ière|tive|ive|sse|se|ne|fe|le|ve|e)\)(?=([A-Za-zÀ-ÿ])?)/g, function (tout, avant, apres) { return avant + (apres ? ' ' : ''); });
+}
+
+// Une carte par métier dans la recherche (consigne 1100) : les noms d'une même fiche se rangent sous une seule carte.
+// Une fiche trouvée par son propre nom garde toujours sa carte ; un intitulé du répertoire rejoint la carte de la fiche qu'il ouvre (ficheDuCode).
+// Le titre de la carte est le nom qui colle le mieux au texte tapé (variantes déjà mises en forme de recherche par normaliser).
+function pmcRangNom(nom, variantes, normaliser) {
+  var n = normaliser(nom), meilleur = 4;
+  (variantes || []).forEach(function (v) {
+    var r = n === v ? 0 : (n.indexOf(v) === 0 ? 1 : (n.indexOf(' ' + v) !== -1 || n.indexOf('-' + v) !== -1 ? 2 : (n.indexOf(v) !== -1 ? 3 : 4)));
+    if (r < meilleur) { meilleur = r; }
+  });
+  return meilleur;
+}
+function pmcCleMetier(m, ficheDuCode) {
+  var f = m.depuisRepertoireElargi ? ficheDuCode(m.rome) : m;
+  return f ? 'f:' + f.nom : 'c:' + (m.rome || m.nom);
+}
+// maxAjoutees : nombre de cartes venues du seul répertoire (les fiches trouvées par leur nom sont toujours gardées).
+function pmcCartesParMetier(liste, variantes, ficheDuCode, normaliser, maxAjoutees) {
+  var cartes = [], parCle = {}, ajoutees = 0;
+  (liste || []).forEach(function (m) {
+    var cle = pmcCleMetier(m, ficheDuCode), rang = pmcRangNom(m.nom, variantes, normaliser), c = parCle[cle];
+    if (c) { if (rang < c.rang) { c.m = m; c.rang = rang; } return; }
+    if (m.depuisRepertoireElargi) { if (ajoutees >= (maxAjoutees || Infinity)) { return; } ajoutees++; }
+    parCle[cle] = c = { m: m, rang: rang };
+    cartes.push(c);
+  });
+  // Un métier proposé seulement par ses mots en plus (aussiPour) passe après ceux dont le nom contient le texte tapé (« agent de tri » : le tri des déchets d’abord).
+  var seconds = cartes.filter(function (c) { return c.rang === 4 && c.m.aussiPour; });
+  var autres = cartes.filter(function (c) { return seconds.indexOf(c) === -1; }), dernier = -1;
+  autres.forEach(function (c, i) { if (c.rang < 4) { dernier = i; } });
+  if (seconds.length && dernier >= 0) { Array.prototype.splice.apply(autres, [dernier + 1, 0].concat(seconds)); cartes = autres; }
+  return cartes.map(function (c) { return c.m; });
+}
+
 function pmcNomsEmploi(noms, nomMetier) {
-  var vus = {}, nom = String(nomMetier || '').trim().toLowerCase();
+  var vus = {}, nom = _pmcSansAccent(pmcSansMarques(nomMetier));
   if (nom) { vus[nom] = true; }
   var sortie = [];
   (noms || []).forEach(function (n) {
@@ -51,9 +99,10 @@ function pmcNomsEmploi(noms, nomMetier) {
       while (p < g.length && p < f.length && g[p] === f[p]) { p++; }
       t = g.concat(f.slice(p + (g.length - p))).join(' ');
     }
-    var cle = t.toLowerCase();
+    t = pmcSansMarques(t).trim();
+    var cle = _pmcSansAccent(t);
     if (!t || vus[cle]) { return; }
-    vus[cle] = true; sortie.push(t);
+    vus[cle] = true; sortie.push(pmcAccentuer(t));
   });
   return sortie;
 }
@@ -186,9 +235,9 @@ function pmcScorer(D, S, r) {
 function pmcCalculer(D, S) {
   var avec = pmcNbChoix(S) > 0, out = [];
   D.m.forEach(function (r, idx) { out.push({ i: idx, sc: pmcScorer(D, S, r) }); });
-  // À pourcentage affiché égal, les métiers où l'on recrute souvent passent devant (avec peu de choix, beaucoup sont à égalité : un métier rare ne doit pas arriver en tête).
-  var recrute = function (o) { var r = D.m[o.i]; return (typeof cmrRecrute === 'function' && cmrRecrute(r.fiche && r.fiche.id, r.code)) ? 1 : 0; };
-  if (avec) { out.sort(function (a, b) { return b.sc.pct - a.sc.pct || recrute(b) - recrute(a) || b.sc.qualite - a.sc.qualite || b.sc.coeur - a.sc.coeur || b.sc.rappel - a.sc.rappel || a.i - b.i; }); }
+  // À pourcentage affiché égal, les métiers qui ont le plus d'offres d'emploi passent devant (avec peu de choix, beaucoup sont à égalité : un métier rare ne doit pas arriver en tête).
+  var offres = function (o) { return typeof offresDuMetier === 'function' ? offresDuMetier({ rome: D.m[o.i].code }) : 0; };
+  if (avec) { out.sort(function (a, b) { return b.sc.pct - a.sc.pct || offres(b) - offres(a) || b.sc.qualite - a.sc.qualite || b.sc.coeur - a.sc.coeur || b.sc.rappel - a.sc.rappel || a.i - b.i; }); }
   return { tous: out, avec: avec, retenus: avec ? out.filter(function (o) { return o.sc.qualite >= S.seuil; }) : out };
 }
 
@@ -335,11 +384,23 @@ function pmcSuggestions(D, S, texte, opts) {
   return res;
 }
 
+// La phrase dite en haut d'une fiche quand la personne y est entrée par un autre nom que le sien (consigne 1090) : France Travail ne décrit pas chaque nom à part.
+// Vide si le nom est celui de la fiche (au féminin aussi) ou s'il n'est pas un des noms officiels de cette fiche (nomsRome, champ n) : rien n'est affirmé sans la liste.
+function pmcPhraseNomCommun(nom, nomFiche, nomsRome, auMasculin) {
+  var cle = function (x) { var t = pmcSansMarques(String(x || '')).replace(/\s*\([^)]*\)/g, ''); return auMasculin ? auMasculin(t) : _pmcSansAccent(t); };
+  var c = cle(nom);
+  if (!c || c === cle(nomFiche)) { return ''; }
+  if (!pmcNomsEmploi(nomsRome, '').some(function (n) { return cle(n) === c; })) { return ''; }
+  var dit = String(nom).charAt(0).toUpperCase() + String(nom).slice(1);
+  return '« ' + dit + ' » n’a pas de fiche à part. France Travail le range avec « ' + nomFiche + ' » : ce qui suit vaut pour tous ces métiers. Vérifiez dans l’annonce ce qui est demandé.';
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    pmcPhraseNomCommun: pmcPhraseNomCommun,
     PMC_TYPES: PMC_TYPES, PMC_RANG: PMC_RANG, PMC_NOMS_TYPES: PMC_NOMS_TYPES, PMC_PLAFOND_RAPPEL: PMC_PLAFOND_RAPPEL, PMC_REGLAGES: PMC_REGLAGES, PMC_MOTS_SECTEURS: PMC_MOTS_SECTEURS,
     PMC_NIVEAUX: PMC_NIVEAUX, PMC_LIB_NIVEAU: PMC_LIB_NIVEAU, PMC_ALIAS_NIVEAU: PMC_ALIAS_NIVEAU, PMC_TERRITOIRES: PMC_TERRITOIRES, PMC_NOMS_DEPARTEMENTS: PMC_NOMS_DEPARTEMENTS,
-    pmcDepartementsVoisins: pmcDepartementsVoisins, pmcMessageOffres: pmcMessageOffres, pmcNomsEmploi: pmcNomsEmploi, pmcChoixLus: pmcChoixLus, pmcDirections: pmcDirections, pmcEtatInitial: pmcEtatInitial, pmcNbChoix: pmcNbChoix, pmcNbChoixPourPlafond: pmcNbChoixPourPlafond, pmcPlafond: pmcPlafond, pmcSeuilAffiche: pmcSeuilAffiche, pmcPluriel: pmcPluriel, pmcEstChoisie: pmcEstChoisie,
+    pmcDepartementsVoisins: pmcDepartementsVoisins, pmcMessageOffres: pmcMessageOffres, pmcSansMarques: pmcSansMarques, pmcRangNom: pmcRangNom, pmcCleMetier: pmcCleMetier, pmcCartesParMetier: pmcCartesParMetier, pmcNomsEmploi: pmcNomsEmploi, pmcChoixLus: pmcChoixLus, pmcDirections: pmcDirections, pmcEtatInitial: pmcEtatInitial, pmcNbChoix: pmcNbChoix, pmcNbChoixPourPlafond: pmcNbChoixPourPlafond, pmcPlafond: pmcPlafond, pmcSeuilAffiche: pmcSeuilAffiche, pmcPluriel: pmcPluriel, pmcEstChoisie: pmcEstChoisie,
     pmcEffetConditions: pmcEffetConditions, pmcAjusterListeConditions: pmcAjusterListeConditions, pmcPoidsRarete: pmcPoidsRarete, pmcScorer: pmcScorer, pmcCalculer: pmcCalculer, pmcSimil: pmcSimil, pmcProches: pmcProches, pmcCommunes: pmcCommunes,
     pmcMetiersDuSecteur: pmcMetiersDuSecteur, pmcRepresentatifs: pmcRepresentatifs, pmcSuggestions: pmcSuggestions
   };

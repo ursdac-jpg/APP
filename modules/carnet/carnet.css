@@ -104,7 +104,7 @@
   font-weight: 700;
   color: var(--accent-hover);
   background: color-mix(in srgb, var(--accent) 5%, var(--bg-card));
-  padding-right: 0.4rem;
+  padding: 0 0.4rem 0 0 !important;   /* sans la marge latérale commune des titres sur téléphone, qui coupait « Mon Carnet » */
   max-width: calc(100% - 66px);
   white-space: nowrap;
   overflow: hidden;

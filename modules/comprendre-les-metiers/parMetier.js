@@ -90,7 +90,9 @@ function cmpRechercher(texte) {
   if (sigleExact) { return ordre.map(function (c) { return res[c]; }).sort(function (a, b) { return a.rang - b.rang || a.fiche.nom.localeCompare(b.fiche.nom, 'fr'); }); }
   // 2. Mots de tous les jours (avant les noms qui les contiennent seulement, comme « Responsable de secteur d'aide à domicile »)
   (typeof NOMS_COURANTS_METIERS !== 'undefined' ? NOMS_COURANTS_METIERS : []).forEach(function (n) {
-    if (q.length < 8 || q.indexOf(' ') === -1 || _cmpNorm(n.nom).indexOf(q) !== 0) { return; }
+    // Un mot seul ne compte que s'il est écrit en entier (« cantinière ») ; une suite de mots dès huit lettres (« femme de m… »).
+    var nom = _cmpNorm(n.nom);
+    if (nom !== q && (q.length < 8 || q.indexOf(' ') === -1 || nom.indexOf(q) !== 0)) { return; }
     n.fiches.forEach(function (nomFiche, i) { poser(_cmpFicheParNom(nomFiche), 0.8 + i / 100, 'Autre nom : ' + n.nom); });
   });
   // 3. Nom du métier
@@ -109,8 +111,10 @@ function cmpRechercher(texte) {
       poser(f, 3, 'Autre nom : ' + a.nom);
     });
   }
+  // À raison égale, le métier qui a le plus d'offres d'emploi d'abord (« vendeuse », « secrétaire » sortaient par ordre alphabétique) ; puis le nom.
+  var offres = typeof offresDuMetier === 'function' ? offresDuMetier : function () { return 0; };
   return ordre.map(function (c) { return res[c]; })
-    .sort(function (a, b) { return a.rang - b.rang || a.fiche.nom.localeCompare(b.fiche.nom, 'fr'); });
+    .sort(function (a, b) { return a.rang - b.rang || offres(b.fiche) - offres(a.fiche) || a.fiche.nom.localeCompare(b.fiche.nom, 'fr'); });
 }
 
 // Une ligne de métier (nom, précision, secteur) avec « Voir la fiche » : page « Pourquoi ils recrutent ».

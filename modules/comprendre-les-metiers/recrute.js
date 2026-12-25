@@ -37,7 +37,7 @@ var CMR_FAMILLES_SAISONNIERS = [
   { titre: 'Transformation alimentaire et vente', ids: ['operateur_agroalimentaire', 'operateur_decoupe', 'vendeur_alimentation'] }
 ];
 // Le commerce et la logistique, où des postes reviennent souvent (turnover).
-var CMR_FAMILLE_COMMERCE = ['employe_libre_service', 'hote_caisse', 'merchandiseur', 'conseiller_vente', 'vendeur_alimentation', 'preparateur_commandes', 'manutentionnaire', 'cariste', 'logisticien', 'agent_tri'];
+var CMR_FAMILLE_COMMERCE = ['employe_libre_service', 'hote_caisse', 'merchandiseur', 'conseiller_vente', 'vendeur_alimentation', 'preparateur_commandes', 'manutentionnaire', 'cariste', 'logisticien'];
 function _cmrNom(n) { n = String(n || '').replace(/’/g, '\''); return n.charAt(0).toUpperCase() + n.slice(1); }
 function _cmrFiche(id) { var B = (typeof baseMetiers !== 'undefined') ? baseMetiers : []; for (var i = 0; i < B.length; i++) { if (B[i].id === id) { return B[i]; } } return null; }
 // Des boutons « fiche » (ouvrent la fiche en page : conditions de travail, compétences, candidature).
@@ -340,23 +340,6 @@ function cmvCorpsPresentationRecrute() {
     _introBlocSection('&#128205; Ce que ce chemin ne fait pas encore',
       '<p class="mb-0">Il ne couvre que <b>la Dordogne et la Haute-Vienne</b>. Pour chacun de ces départements, nous n’avons ni les adresses ni les employeurs des départements voisins : seule la demande d’offres les cherche. D’autres départements viendront un par un.</p>') +
     _introBlocEncart('&#8505;&#65039;', 'Un métier qui recrute beaucoup n’est pas forcément un métier fait pour vous. Si vous hésitez, les trois autres chemins sont là pour y voir clair.');
-}
-
-// Le métier fait-il partie de ceux où l'on recrute souvent (enquête, ou commerce et logistique) ? Sert seulement à départager deux métiers au même pourcentage.
-// Reconnu par sa fiche ou par son code ROME (deux fiches peuvent porter le même code).
-var _cmrRecrutes = null;
-function cmrRecrute(id, rome) {
-  if (!_cmrRecrutes) {
-    _cmrRecrutes = {};
-    var tous = CMR_FAMILLE_COMMERCE.slice();
-    Object.keys(CMR_FICHES_ENQUETE).forEach(function (k) { tous = tous.concat(CMR_FICHES_ENQUETE[k]); });
-    tous.forEach(function (i) {
-      _cmrRecrutes[i] = true;
-      var f = _cmrFiche(i);
-      if (f && f.rome) { _cmrRecrutes[f.rome] = true; }
-    });
-  }
-  return !!((id && _cmrRecrutes[id]) || (rome && _cmrRecrutes[rome]));
 }
 
 if (typeof module !== 'undefined' && module.exports) {

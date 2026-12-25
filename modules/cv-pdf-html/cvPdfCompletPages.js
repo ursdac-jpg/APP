@@ -44,6 +44,8 @@ var _PDF_COMPLET_CSS =
   // Une simple ligne centrée : une disposition en colonnes serait lue comme un tableau par le Word, et le texte disparaîtrait.
   '.cplt-pied.cplt-c { display: block; text-align: center; padding-top: 0; border-top: 0; } .cplt-pied.cplt-c b { margin-right: 14px; }' +
   '.cplt-filet { position: absolute; height: 1px; background: #d5dbe6; }' +
+  // Un décor posé sur la page (équerre, ruban...) met ses voisins en « relative » : pied, bande et filet restent à leur place.
+  '.page-a4.cplt > .cplt-pied, .page-a4.cplt > .cplt-bande, .page-a4.cplt > .cplt-filet { position: absolute !important; }' +
   '.cplt-pied b { color: var(--cv, #2f6690); font-weight: 700; }' +
   '.page-a4.cplt .cplt-main-suite { margin: 0 14mm; padding: 0; width: auto; min-width: 0; }' +
   '.cplt-profil { font-size: 12.5px; line-height: 1.55; margin: 0 0 4px; overflow-wrap: break-word; }' +
@@ -440,6 +442,18 @@ function _pdfCompletPaginer(conteneur) {
       return !f || f.lastElementChild && f.lastElementChild.getBoundingClientRect().bottom > p.getBoundingClientRect().top + _PDF_COMPLET_HAUTEUR_PAGE - 24;
     });
     if (depasse) { conteneur.innerHTML = sauvegarde; return false; }
+
+    // Les couleurs de texte calculées avant le découpage (blanc sur la forme ou la colonne de la première feuille) ne valent pas sur les feuilles suivantes :
+    // des missions sortaient blanches sur le papier blanc (forme « L mince », vu le 25/12). On les retire, puis la lisibilité est revue sur le vrai fond.
+    pages.slice(1).forEach(function (p) {
+      if (p.querySelector('.compo-z')) { return; }
+      Array.prototype.forEach.call(p.querySelectorAll('[data-compo-c], [data-compo-p], [data-lisib]'), function (e) {
+        if (e.hasAttribute('data-compo-p')) { e.style.removeProperty('background'); e.removeAttribute('data-compo-p'); }
+        if (e.hasAttribute('data-compo-c') || e.hasAttribute('data-lisib')) { e.style.removeProperty('color'); e.style.removeProperty('-webkit-text-fill-color'); }
+        e.removeAttribute('data-compo-c'); e.removeAttribute('data-lisib'); e.classList.remove('compo-puce');
+      });
+      try { if (typeof _lisibiliteGarder === 'function') { _lisibiliteGarder(p); } } catch (errLisib) { /* le garde-fou de lisibilité est un plus */ }
+    });
 
     // Pieds de page : nom et « 1 sur 3 », sur toutes les pages ; le numéro est aussi dans la fine bande.
     var rPage1 = page.getBoundingClientRect(), rFlux = fluxPage1.getBoundingClientRect();

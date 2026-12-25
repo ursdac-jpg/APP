@@ -3305,6 +3305,15 @@ var LEXIQUE_FICHES = [
     ]
   },
   {
+    id: 'metier-d-avenir', titre: 'Métier d’avenir', titreDeTri: 'Metier d avenir',
+    type: 'terme', univers: 'emploi-recrutement', registres: ['langage-france-travail'],
+    variantesRecherche: ['metier d avenir', 'metier vert ou verdissant', 'metier de la transition ecologique', 'metier qui a de l avenir'],
+    corps: "France Travail appelle « métiers d’avenir » des métiers qui changent avec trois grandes évolutions : l’écologie, le numérique et le changement de la population, en particulier son vieillissement. De nouveaux besoins apparaissent. Ce n’est pas une promesse d’embauche, et un métier sans cette mention n’est pas un métier sans avenir.",
+    relations: [
+      { ficheId: 'metier-en-tension', type: 'voir-aussi' }
+    ]
+  },
+  {
     id: 'metier-en-tension', titre: 'Métier en tension', titreDeTri: 'Metier en tension',
     type: 'terme', univers: 'emploi-recrutement', registres: ['langage-administratif', 'langage-france-travail'],
     variantesRecherche: ['métier qui manque de bras', 'liste des métiers en tension', 'pénurie de candidats', 'ce métier manque de candidats'],
@@ -6785,7 +6794,7 @@ var LEXIQUE_COLLECTIONS = [
     icone: '🧭',
     mode: 'collection',
     fichesOrdonnees: [
-      'riasec', 'sigle-de-metier', 'secteur-d-activite', 'conditions-de-travail', 'savoir-faire', 'savoir-etre', 'savoirs-connaissances', 'competence-transferable', 'competence-transversale', 'zone-d-emploi', 'metier-en-tension', 'turnover', 'emploi-saisonnier', 'projet-professionnel', 'valider-son-projet-professionnel'
+      'riasec', 'sigle-de-metier', 'secteur-d-activite', 'conditions-de-travail', 'savoir-faire', 'savoir-etre', 'savoirs-connaissances', 'competence-transferable', 'competence-transversale', 'zone-d-emploi', 'metier-en-tension', 'metier-d-avenir', 'profession-reglementee', 'turnover', 'emploi-saisonnier', 'projet-professionnel', 'valider-son-projet-professionnel'
     ]
   },
   {
@@ -9686,6 +9695,28 @@ var LEXIQUE_SECOND_NIVEAU = [
     titre: "Précisions",
     fichesEntree: ['profession-reglementee'],
     corps: "Pour exercer une profession réglementée, il faut en principe demander la reconnaissance de ses qualifications professionnelles ou une autorisation d'exercice en France, ce qui revient à faire reconnaître officiellement sa formation ou son expérience. Un ressortissant européen qui souhaite s'installer durablement parle de libre établissement. Certaines professions peuvent aussi être exercées de façon temporaire ou occasionnelle."
+  },
+  {
+    id: 'second-niveau-metier-d-avenir',
+    titre: 'Les trois évolutions',
+    fichesEntree: ['metier-d-avenir'],
+    corps: "L’écologie : France Travail distingue trois sortes de métiers.\nMétier vert : son but est de protéger l’environnement (déchets, eau, nature).\nMétier verdissant : le métier reste le même, avec de nouvelles façons de faire pour moins abîmer l’environnement.\nMétier stratégique : un métier classique, indispensable pour réussir les changements écologiques.\nLe numérique : les logiciels et les machines automatiques créent des emplois et changent des métiers existants.\nLa population : elle change, avec plus de personnes âgées. De nouveaux besoins apparaissent, par exemple dans le soin et l’aide à la personne.",
+    suivi: {
+      verifieLe: '2026-12-24',
+      source: { nom: 'France Travail, les métiers d’avenir', url: 'https://candidat.francetravail.fr/metierscope/metiers-avenir' },
+      phraseGenerale: "France Travail présente les métiers qui changent avec l’écologie, le numérique et la population. La liste évolue : consultez la page officielle."
+    }
+  },
+  {
+    id: 'second-niveau-profession-reglementee-conditions',
+    titre: 'Avant de vous lancer',
+    fichesEntree: ['profession-reglementee'],
+    corps: "Selon le métier, il peut vous être demandé un diplôme, un titre ou une formation précise.\nParfois aussi une autorisation, une licence ou une carte professionnelle.\nParfois un âge minimum, un examen médical ou un casier judiciaire compatible.\nL’expérience seule ne suffit pas. Elle peut aider à obtenir le diplôme par la validation des acquis de l’expérience (VAE), quand ce diplôme le permet.\nVérifiez les conditions de votre métier avant de vous engager dans une formation.",
+    suivi: {
+      verifieLe: '2026-12-24',
+      source: { nom: 'INPI, annuaire des professions réglementées', url: 'https://www.inpi.fr/annuaire-activites-et-professions' },
+      phraseGenerale: "Les conditions d’accès sont fixées métier par métier et peuvent changer : vérifiez-les dans l’annuaire officiel."
+    }
   },
   {
     id: 'second-niveau-radiation',

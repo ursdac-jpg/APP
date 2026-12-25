@@ -387,9 +387,23 @@ function cmlMetiersPourLettres(lettres) {
     if (Math.abs(a.indice - b.indice) > 1e-9) { return b.indice - a.indice; }
     if (a.retrouvees !== b.retrouvees) { return b.retrouvees - a.retrouvees; }
     if (a.ecart !== b.ecart) { return a.ecart - b.ecart; }
-    return a.metier.nom.localeCompare(b.metier.nom, 'fr');
+    var offres = typeof offresDuMetier === 'function' ? offresDuMetier(b.metier) - offresDuMetier(a.metier) : 0;
+    return offres || a.metier.nom.localeCompare(b.metier.nom, 'fr');
   });
+  if (typeof unSeulParProfession === 'function') { var garder = unSeulParProfession(); liste = liste.filter(function (x) { return garder(x.metier); }); }
   return liste;
+}
+
+// Métiers qui ont peu d’offres chez France Travail (moins de CML_SEUIL_OFFRES en France sur trois mois) : montrés à part, jamais retirés.
+// Un métier que la personne a déjà exercé (estExerce) reste dans la liste principale.
+var CML_SEUIL_OFFRES = 100;
+function cmlSeparerPeuOffres(liste, estExerce) {
+  var courants = [], rares = [];
+  liste.forEach(function (x) {
+    var peu = typeof offresDuMetier === 'function' && !x.metier.noteSansFiche && offresDuMetier(x.metier) < CML_SEUIL_OFFRES && !(estExerce && estExerce(x.metier.nom));
+    (peu ? rares : courants).push(x);
+  });
+  return { courants: courants, rares: rares };
 }
 
 /* ------------------------------------------------------------
@@ -552,9 +566,9 @@ function cmlEntree2Reclasser(liste, profil, src) {
     retenues.push(copie);
   });
   retenues.sort(function (a, b) {
-    // À pourcentage affiché égal, les métiers où l'on recrute souvent passent devant.
-    var rec = typeof cmrRecrute === 'function' ? (cmrRecrute(b.id, b.rome) ? 1 : 0) - (cmrRecrute(a.id, a.rome) ? 1 : 0) : 0;
-    return (b.score - a.score) || rec || (b.scoreExact - a.scoreExact) || (b.choixRetrouves - a.choixRetrouves) ||
+    // À pourcentage affiché égal, les métiers qui ont le plus d'offres d'emploi passent devant (consigne 1089).
+    var offres = typeof offresDuMetier === 'function' ? offresDuMetier(b) - offresDuMetier(a) : 0;
+    return (b.score - a.score) || offres || (b.scoreExact - a.scoreExact) || (b.choixRetrouves - a.choixRetrouves) ||
       ((b._moteur || 0) - (a._moteur || 0)) || ((a._taille || 99) - (b._taille || 99)) || String(a.nom || '').localeCompare(String(b.nom || ''), 'fr');
   });
   retenues.forEach(function (m) { delete m._taille; delete m._moteur; });
@@ -750,7 +764,7 @@ if (typeof module !== 'undefined' && module.exports) {
     cmqResultatAGarder: cmqResultatAGarder, cmqNormaliserResultatGarde: cmqNormaliserResultatGarde, cmqCalculDepuisGarde: cmqCalculDepuisGarde,
     CML_LIBELLES_NIVEAU: CML_LIBELLES_NIVEAU, CML_GROUPES_NIVEAU: CML_GROUPES_NIVEAU,
     cmlLibelleNiveauAcces: cmlLibelleNiveauAcces, cmlGroupeNiveau: cmlGroupeNiveau, cmlGrouperParNiveau: cmlGrouperParNiveau, cmlNiveauDeMetier: cmlNiveauDeMetier,
-    cmlIndiceLettres: cmlIndiceLettres, cmlMetiersPourLettres: cmlMetiersPourLettres,
+    cmlIndiceLettres: cmlIndiceLettres, cmlMetiersPourLettres: cmlMetiersPourLettres, cmlSeparerPeuOffres: cmlSeparerPeuOffres,
     CML_MAX_CHOIX: CML_MAX_CHOIX, CML_SEUIL_CHOIX_VARIES: CML_SEUIL_CHOIX_VARIES, CML_REGLAGES_ENTREE_2: CML_REGLAGES_ENTREE_2,
     cmlEntree2NombreChoix: cmlEntree2NombreChoix, cmlEntree2ChoixVaries: cmlEntree2ChoixVaries, cmlEntree2Profil: cmlEntree2Profil, cmlEntree2Metiers: cmlEntree2Metiers, cmlPlafondChoix: cmlPlafondChoix, cmlChoixMinimum: cmlChoixMinimum, CML_MINI_CHOIX_PLAFOND: CML_MINI_CHOIX_PLAFOND, CML_PLAFOND_PAR_NB_CHOIX: CML_PLAFOND_PAR_NB_CHOIX,
     CML_MIN_CHOIX_PISTES: CML_MIN_CHOIX_PISTES, CML_BORNES_NIVEAUX: CML_BORNES_NIVEAUX, CML_NIVEAU_PROPOSITION: CML_NIVEAU_PROPOSITION, CML_MAX_EGALITES_VEDETTE: CML_MAX_EGALITES_VEDETTE, CML_NIVEAUX_PISTES: CML_NIVEAUX_PISTES, CML_BORNES_NIVEAUX_Q: CML_BORNES_NIVEAUX_Q, cmlNiveauQuestionnaire: cmlNiveauQuestionnaire, cmlInfoNiveauQuestionnaire: cmlInfoNiveauQuestionnaire,

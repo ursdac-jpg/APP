@@ -140,6 +140,23 @@ var CAPACITES_A5_PORTRAIT_CV = {
 // savoirFaire+savoirEtre+savoirs en 1 seul pool, trie par recommandations
 // IA puis referentiel metier puis reste du dossier, plafonne) -- jamais
 // une 2e logique de fusion/tri ecrite a la main pour ce format.
+// Le Mini CV ne garde que quelques experiences et formations : les PLUS RECENTES, jamais les premieres saisies (defaut vu le 25/12 : avec un parcours saisi du plus
+// ancien au plus recent, l'emploi actuel disparaissait). Celles qui restent gardent l'ordre de saisie : le reglage d'ordre s'applique ensuite.
+// Les positions (dans l'ordre de saisie) des n elements les plus recents : sert aussi aux cases cochees d'office quand le CV passe en Mini CV.
+function composeurIndicesRecents(liste, n, nomCle) {
+  var l = liste || [];
+  var positions = l.map(function (x, i) { return i; });
+  if (l.length <= n) { return positions; }
+  if (typeof trierDuPlusRecent !== 'function') { return positions.slice(0, n); }
+  var cle = nomCle === 'formation' ? cleChronologiqueFormation : cleChronologiqueExperience;
+  return trierDuPlusRecent(positions, function (i) { return cle(l[i]); }).slice(0, n).sort(function (a, b) { return a - b; });
+}
+
+function _composeurGarderRecentes(liste, n, nomCle) {
+  var l = liste || [];
+  return composeurIndicesRecents(l, n, nomCle).map(function (i) { return l[i]; });
+}
+
 function composeurComposerA5Portrait(objetCV, theme, dossierSource, recommandationsIACV) {
   var optionDebordementA5 = (theme && theme.optionDebordement) || null;
   // TACHE (retour utilisateur : "débordement -- les 2 options doivent
@@ -157,7 +174,7 @@ function composeurComposerA5Portrait(objetCV, theme, dossierSource, recommandati
     : { savoirFaire: ([].concat((objetCV.competences && objetCV.competences.savoirFaire) || [], (objetCV.competences && objetCV.competences.savoirEtre) || [])).slice(0, plafond('competences')) };
   var competencesFinales = poolCompetences.savoirFaire || [];
 
-  var experiencesA5 = (objetCV.experiences || []).slice(0, plafond('experiences')).map(function (e) {
+  var experiencesA5 = _composeurGarderRecentes(objetCV.experiences, plafond('experiences'), 'experience').map(function (e) {
     var copie = {};
     Object.keys(e).forEach(function (k) { copie[k] = e[k]; });
     if (copie.missions) {
@@ -166,7 +183,7 @@ function composeurComposerA5Portrait(objetCV, theme, dossierSource, recommandati
     }
     return copie;
   });
-  var formationsA5 = (objetCV.formations || []).slice(0, plafond('formations'));
+  var formationsA5 = _composeurGarderRecentes(objetCV.formations, plafond('formations'), 'formation');
   // Rubriques masquees par la personne (case « Afficher ... » de la carte « Elements supplementaires ») : meme source que l'A4
   // (theme.rubriquesMasquees, composeurTheme.js). Mini CV A5 : lues ici depuis le 26/09/2026 (avant, ces cases n'avaient aucun effet en A5).
   var masqueesA5 = (theme && theme.rubriquesMasquees) || {};

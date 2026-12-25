@@ -4,6 +4,7 @@
 // Gabarits Word de la lettre (lot D du chantier lettre, maquette docs/MAQUETTE_LETTRE_GABARITS_2026-10-24.html) : g1 « En-tete et filet »,
 // g2 « Colonne coloree », g3 « Bandeau colore », g4 « Titre et informations ». Le gabarit g0 (« Sobre ») reste dans exportDocxNatifLettre.js.
 // Consigne 1045 (24/12/2026) : g5 « Le grand nom », g6 « La une », g7 « L'objet en titre » (maquette docs/MAQUETTE_LETTRES_ET_FICHES_ENTRETIEN_2026-12-23.html).
+// Consigne 1052 (24/12/2026) : g8 « Les initiales », g9 « Centree », g10 « Le fil de couleur », g11 « Le poste en bandeau » (maquette docs/MAQUETTE_LETTRES_NOUVELLES_2026-12-24.html).
 // Decisions de Denis (24/10/2026) : destinataire a droite ; petites icones = petits carres de couleur avec une lettre (A, T, @) ; en g1, avec ou
 // sans icones, coordonnees en colonne ou en ligne sous le filet. Le Word s'aligne sur le PDF ; la colonne coloree (g2) ne couvre que la premiere
 // page d'une lettre de plusieurs pages : message « PDF conseille » (voir GABARITS_LETTRE_CO.wordFidele).
@@ -34,17 +35,17 @@ function _dnlConstruireGabarit(docx, objetLettre, opts) {
 
   function run(texte, o) {
     o = o || {};
-    return new TextRun({ text: texte, bold: !!o.gras, italics: !!o.italique, size: o.taille || TAILLE_ENTETE, color: o.couleur || TEXTE, font: o.police || POLICE, shading: o.fond ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fond } : undefined });
+    return new TextRun({ text: texte, bold: !!o.gras, italics: !!o.italique, size: o.taille || TAILLE_ENTETE, color: o.couleur || TEXTE, font: o.police || POLICE, characterSpacing: o.ecart, shading: o.fond ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fond } : undefined });
   }
   function para(runs, o) {
     o = o || {};
-    return new Paragraph({ alignment: o.alignement, spacing: { before: o.avant || 0, after: o.apres !== undefined ? o.apres : 20 }, shading: o.fondParagraphe ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fondParagraphe } : undefined, children: runs });
+    return new Paragraph({ alignment: o.alignement, spacing: { before: o.avant || 0, after: o.apres !== undefined ? o.apres : 20 }, shading: o.fondParagraphe ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fondParagraphe } : undefined, border: o.bordures, indent: o.retrait, children: runs });
   }
   function cellule(contenu, largeur, o) {
     o = o || {};
     var b = o.bordures || {};
     return new TableCell({
-      width: { size: largeur, type: WidthType.DXA }, margins: o.marges || { top: 0, bottom: 0, left: 0, right: 0 },
+      width: { size: largeur, type: WidthType.DXA }, margins: o.marges || { top: 0, bottom: 0, left: 0, right: 0 }, verticalAlign: o.vertical,
       shading: o.fond ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fond } : undefined,
       borders: { top: b.top || AUCUNE, bottom: b.bottom || AUCUNE, left: b.left || AUCUNE, right: b.right || AUCUNE },
       children: contenu
@@ -159,7 +160,7 @@ function _dnlConstruireGabarit(docx, objetLettre, opts) {
       width: { size: 11906, type: WidthType.DXA }, columnWidths: [11906], borders: SANS_BORDURES,
       rows: [ new TableRow({ children: [ cellule(sousBandeau, 11906, { marges: { top: 500, bottom: 0, left: 1100, right: 1100 } }) ] }) ]
     }));
-  } else if (gabarit === 'g5' || gabarit === 'g6' || gabarit === 'g7') {
+  } else if (/^g(5|6|7|8|9|10|11)$/.test(gabarit)) {
     // Largeur utile : page A4 ou A5 moins les marges de 1100.
     var LARGEUR = opts.formatPage === 'A5' ? 6191 : 9706;
     var AFFICHE = 'Segoe UI';
@@ -219,6 +220,73 @@ function _dnlConstruireGabarit(docx, objetLettre, opts) {
         corps.push(para([run('')], { apres: Math.round(ESP.objet * 0.5) }));
       }
       _dnlParagraphesCorps(docx, objetLettre, { POLICE: POLICE, TEXTE: TEXTE, TAILLE_CORPS: TAILLE_CORPS, ESP: ESP, initiale: ACCENT }).forEach(function (l) { corps.push(l); });
+    } else if (/^g(8|9|10|11)$/.test(gabarit)) {
+      // Les coordonnées en gris sur une ligne (deux si elles sont longues, pour ne jamais couper un e-mail).
+      var coordGrise = function (c, police) { return run(c.val, { police: police, taille: 18, italique: !!c.manque, couleur: c.manque ? GRIS_PLACEHOLDER : GRIS }); };
+      var lignesCoord = function (police) {
+        return (coordLongues ? [contacts.slice(0, 1), contacts.slice(1)] : [contacts]).map(function (groupe) {
+          var runs = [];
+          groupe.forEach(function (c, i) { if (i) { runs.push(run('  ·  ', { police: police, taille: 18, couleur: GRIS })); } runs.push(coordGrise(c, police)); });
+          return runs;
+        });
+      };
+      var couleurNom = nomAbsent ? GRIS_PLACEHOLDER : TEXTE;
+      var suite = lignesDestinataire(AlignmentType.RIGHT).concat([ paraDate(AlignmentType.RIGHT) ]);
+      var petite = opts.formatPage === 'A5';
+      if (gabarit === 'g8') {
+        // Les initiales dans un carré de couleur, à côté du nom.
+        var initiales = (prenom.charAt(0) + nom.charAt(0)).toUpperCase();
+        var centre = docx.VerticalAlign.CENTER;
+        corps.push(rangee([
+          cellule([para([run(initiales, { gras: true, taille: 64, couleur: BLANC, police: AFFICHE })], { alignement: AlignmentType.CENTER, apres: 0 })], 1400, { fond: ACCENT, vertical: centre, marges: { top: 260, bottom: 260, left: 60, right: 60 } }),
+          cellule([ para([run(nomComplet, { gras: true, taille: 44, police: AFFICHE, couleur: couleurNom })], { apres: 40 }), para([run(poste, { taille: 26, police: AFFICHE, couleur: ACCENT })], { apres: 0 }) ], LARGEUR - 1400, { vertical: centre, marges: { top: 0, bottom: 0, left: 320, right: 0 } })
+        ], [1400, LARGEUR - 1400]));
+        lignesCoord(AFFICHE).forEach(function (runs, i) { corps.push(para(runs, { avant: i ? 0 : 140, apres: 20 })); });
+        // Le trait est sur sa propre ligne : posé sous le texte, il le touchait dans le PDF.
+        corps.push(para([run('', { taille: 8 })], { apres: 300, bordures: { bottom: Object.assign({ space: 4 }, trait(12, ACCENT)) } }));
+        corps = corps.concat(suite, objetEtCorps);
+      } else if (gabarit === 'g9') {
+        // Tout l'en-tête au milieu, avec un petit trait de couleur.
+        var bord = Math.round((LARGEUR - 1506) / 2);
+        // Un nom long est écrit plus petit et moins espacé, pour tenir sur une ligne.
+        var nomLong = nomComplet.length > 24;
+        corps.push(para([run(nomComplet.toUpperCase(), { taille: petite || nomLong ? 32 : 40, ecart: nomLong ? 20 : 60, couleur: couleurNom })], { alignement: AlignmentType.CENTER, apres: 60 }));
+        if (poste) { corps.push(para([run(poste, { taille: 24, couleur: ACCENT })], { alignement: AlignmentType.CENTER, apres: 0 })); }
+        corps.push(para([run('', { taille: 8 })], { retrait: { left: bord, right: bord }, apres: 120, bordures: { bottom: Object.assign({ space: 2 }, trait(24, ACCENT)) } }));
+        lignesCoord(POLICE).forEach(function (runs, i, toutes) { corps.push(para(runs, { alignement: AlignmentType.CENTER, apres: i === toutes.length - 1 ? 360 : 20 })); });
+        corps = corps.concat(suite, objetEtCorps);
+      } else if (gabarit === 'g10') {
+        // Un trait de couleur le long de la lettre : une case étroite colorée, sur une ligne aussi haute que la page.
+        marges = petite ? pageMarges(560, 500, 420, 600) : pageMarges(800, 700, 560, 1000);
+        var largeurs10 = petite ? [120, 7251] : [170, 10176];
+        var contenu = [ para([run(nomComplet, { gras: true, taille: 48, police: AFFICHE, couleur: couleurNom })], { apres: 40 }) ];
+        if (poste) { contenu.push(para([run(poste, { taille: 26, police: AFFICHE, couleur: ACCENT })], { apres: 80 })); }
+        lignesCoord(AFFICHE).forEach(function (runs, i, toutes) { contenu.push(para(runs, { apres: i === toutes.length - 1 ? 360 : 20 })); });
+        contenu = contenu.concat(suite, objetEtCorps);
+        corps.push(new Table({
+          width: { size: largeurs10[0] + largeurs10[1], type: WidthType.DXA }, columnWidths: largeurs10, borders: SANS_BORDURES,
+          rows: [ new TableRow({ height: { value: petite ? 10300 : 14800, rule: docx.HeightRule.ATLEAST }, children: [
+            cellule([para([run('', { taille: 2 })])], largeurs10[0], { fond: ACCENT }),
+            cellule(contenu, largeurs10[1], { marges: { top: 0, bottom: 0, left: petite ? 300 : 420, right: 0 } })
+          ] }) ]
+        }));
+        corps.push(new Paragraph({ spacing: { before: 0, after: 0, line: 20 }, children: [ new TextRun({ text: '', size: 2 }) ] }));
+      } else {
+        // Le poste en bandeau : l'objet écrit en blanc dans une bande de couleur, à la place de la ligne « Objet ».
+        var demi = Math.floor(LARGEUR / 2);
+        corps.push(rangee([
+          cellule([ para([run(nomComplet, { gras: true, taille: 36, police: AFFICHE, couleur: couleurNom })], { apres: 0 }) ], demi),
+          cellule(contacts.map(function (c) { return para([coordGrise(c, AFFICHE)], { alignement: AlignmentType.RIGHT }); }), demi)
+        ], [demi, demi]));
+        corps.push(para([run('')], { apres: 240 }));
+        corps = corps.concat(suite);
+        var bandeau11 = objetLettre.objet || poste;
+        if (bandeau11) {
+          corps.push(rangee([ cellule([ para([run(bandeau11, { gras: true, taille: petite ? 24 : 28, couleur: BLANC, police: AFFICHE })], { apres: 0 }) ], LARGEUR, { fond: ACCENT, marges: { top: 160, bottom: 160, left: 260, right: 260 } }) ], [LARGEUR]));
+          corps.push(para([run('')], { apres: ESP.objet }));
+        }
+        _dnlParagraphesCorps(docx, objetLettre, { POLICE: POLICE, TEXTE: TEXTE, TAILLE_CORPS: TAILLE_CORPS, ESP: ESP }).forEach(function (l) { corps.push(l); });
+      }
     } else {
       // L'objet en titre : coordonnées discrètes en haut, puis le poste visé en grand et une barrette de couleur.
       var moitie = Math.floor(LARGEUR / 2);

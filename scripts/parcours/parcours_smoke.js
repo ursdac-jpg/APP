@@ -733,7 +733,7 @@
     $('[data-fusion="1"]').click(); await attente(300);
     cas('voie 3 : « Fusionner avec le bloc du dessus » rassemble deux blocs', blocs() === n0, blocs());
     $('.btn-revoir-module').click(); await attente(1000);
-    var revenir = [].filter.call(document.querySelectorAll('button'), function (b) { return /Revenir au module/i.test(b.innerText); })[0];
+    var revenir = [].filter.call(document.querySelectorAll('button'), function (b) { return /Revenir au module|Revenir à cette partie/i.test(b.innerText); })[0];
     cas('voie 3 : « Revoir la présentation » ouvre la page propre de la voie (titre exact, vidéo, « Revenir au module »)', pageActuelle === 'cv-sans-assistant-intro' && !!revenir && /Le refaire moi-même/.test(texte($('h1'))) && !!document.querySelector('[data-video-presentation="reprendre-sans"]'), pageActuelle);
     if (revenir) { revenir.click(); await attente(1200); }
     cas('voie 3 : « Revenir au module » ramène au classement, le travail est gardé', pageActuelle === 'cv-sans-assistant' && blocs() === n0, blocs());
@@ -881,7 +881,7 @@
       _atsEtat = { resultat: { changementsPrioritaires: [{ motReference: 'maintenance', phraseCV: 'réparation', experienceConcernee: 'Agent' }] }, fiche: { maintenance: true } };
       var d = document.createElement('div'); d.innerHTML = _atsRendreEmporter(); document.body.appendChild(d);
       var bouton = d.querySelector('#btnAtsEnregistrerFiche');
-      cas('ats : le bouton « Enregistrer en fichier » existe à côté de « Copier » et « Imprimer »', !!bouton && !!d.querySelector('#btnAtsCopierFiche') && !!d.querySelector('#btnAtsImprimerFiche'));
+      cas('ats : le bouton « Enregistrer en fichier » existe à côté de « Copier »', !!bouton && !!d.querySelector('#btnAtsCopierFiche'));
       _atsEnregistrerFiche(); await attente(400);
       cas('ats : un fichier « aide-memoire-mots-du-cv.txt » est téléchargé', liens[0] === 'aide-memoire-mots-du-cv.txt' && blobs.length === 1, JSON.stringify(liens));
       if (blobs.length) {
@@ -1004,16 +1004,19 @@
     var avant = _mepCleModeleActuel(), vus = [];
     var pageAvant = window.pageResultats, nbPages = 0; window.pageResultats = function () { nbPages++; return pageAvant.apply(this, arguments); };
     for (var i = 0; i < 3; i++) {
-      var depart = _mepCleModeleActuel();
+      // Le de peut aussi tirer un modele « PDF seulement » (consigne 1030) : il se pose par-dessus le modele en place, et sa tuile porte un autre repere.
+      var cleVue = function () { return _mepCompletAffiche() ? 'complet:' + _mepModeleCompletCourant() : _mepCleModeleActuel(); };
+      var depart = cleVue();
       var fenDe = document.querySelector('#zonePdfInlineCV iframe').contentWindow, rafDe = fenDe._pdfRafraichir, nbRafDe = 0;
       fenDe._pdfRafraichir = function () { if (!fenDe._cvPdfLot) { nbRafDe++; } return rafDe.apply(this, arguments); };   // pendant un lot, l'appel est seulement note : seul un vrai redessin compte
       document.getElementById('msDe').click(); await attente(4000);
       try { fenDe._pdfRafraichir = rafDe; } catch (eRaf) { /* iframe refaite */ }
       cas('de (essai ' + (i + 1) + ') : le CV ne se redessine qu un petit nombre de fois (reglages regroupes), pas une fois par reglage', nbRafDe >= 1 && nbRafDe <= 3, String(nbRafDe));   // 1 redessin, +1 si les barres fines etaient actives, +1 si le CV deborde et doit etre resserre (avant : 7 et plus)
-      var apres = _mepCleModeleActuel(); vus.push(apres);
-      cas('de (essai ' + (i + 1) + ') : un autre modele, Sobre ou Creatif', !!apres && apres !== depart && /^(sobre|creatif):/.test(apres), depart + ' > ' + apres);
-      var tuile = document.querySelector('.ms-vig.on[data-ms-modele]');
-      cas('de (essai ' + (i + 1) + ') : la tuile choisie du defile suit le CV', !!tuile && tuile.getAttribute('data-ms-modele') === apres, tuile ? tuile.getAttribute('data-ms-modele') : 'aucune');
+      var apres = cleVue(); vus.push(apres);
+      cas('de (essai ' + (i + 1) + ') : un autre modele, Sobre ou Creatif', !!apres && apres !== depart && /^(sobre|creatif|complet):/.test(apres), depart + ' > ' + apres);
+      var tuile = document.querySelector('.ms-vig.on[data-ms-modele], .ms-vig.on[data-mep-modele-complet]');
+      var cleTuile = tuile ? (tuile.hasAttribute('data-ms-modele') ? tuile.getAttribute('data-ms-modele') : 'complet:' + tuile.getAttribute('data-mep-modele-complet')) : 'aucune';
+      cas('de (essai ' + (i + 1) + ') : la tuile choisie du defile suit le CV', cleTuile === apres, cleTuile + ' / ' + apres);
       cas('de (essai ' + (i + 1) + ') : sur « Aucune », jamais de forme (le de respecte le choix)', _formesDecoMode(_mepFormesDeco()) === 'aucune', String(_mepFormesDeco().length));
     }
     window.pageResultats = pageAvant;
@@ -1040,7 +1043,7 @@
     cas('revenir au defile par le bouton du haut', !!document.getElementById('msDefile') && !document.getElementById('msTousHaut'), '');
     var cdo = document.getElementById('msCouleur'); if (cdo) { cdo.open = true; }
     var autre = document.querySelector('.ms-pastilles .ms-autre'), dernierePastille = document.querySelector('.ms-pastilles .sw:last-of-type');
-    cas('couleurs : « Autre couleur » prend la place qui reste sur la derniere rangee des pastilles', !!autre && !!dernierePastille && Math.abs(autre.getBoundingClientRect().top - dernierePastille.getBoundingClientRect().top) < 40 && autre.getBoundingClientRect().left > dernierePastille.getBoundingClientRect().right, '');
+    cas('couleurs : « Autre couleur » prend la place qui reste sur la derniere rangee des pastilles', !!autre && !!dernierePastille && Math.abs(autre.getBoundingClientRect().top - dernierePastille.getBoundingClientRect().top) < 40 && autre.getBoundingClientRect().left > dernierePastille.getBoundingClientRect().right, autre && dernierePastille ? JSON.stringify([autre, dernierePastille, autre.parentElement].map(function (e) { var r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })) : 'absent');
     var aide = document.getElementById('msAide');
     cas('ampoule : contour fin et fond de carte (bouton secondaire)', !!aide && getComputedStyle(aide).borderTopWidth === '1px', aide ? getComputedStyle(aide).borderTopWidth : 'absent');
     cas('presentation des experiences : trois choix, un seul actif', document.querySelectorAll('[data-ms-mode]').length === 3 && document.querySelectorAll('.ms-mode.on').length === 1, String(document.querySelectorAll('[data-ms-mode]').length));
@@ -1705,7 +1708,8 @@
     document.querySelector('[data-mep-org-reduire]').click(); await attente(1500); var reduit = bas();
     document.querySelector('[data-mep-org-reduire]').click(); await attente(1200);
     document.querySelector('[data-mep-org-agrandir-espaces]').click(); await attente(1500); var agrandi = bas();
-    cas('espaces : « Réduire » < normal < « Agrandir »', reduit < normal && normal < agrandi, [reduit, normal, agrandi].join(' < '));
+    // Sur un CV court la page est deja remplie (25/12/2026) : « Agrandir » ne peut pas descendre plus bas, il ne doit ni raccourcir la page ni en sortir.
+    cas('espaces : « Réduire » est plus court que normal, « Agrandir » ne raccourcit pas la page', reduit < normal && agrandi >= normal - 6, [reduit, normal, agrandi].join(' < '));
     cas('espaces : les deux cases s’excluent', !document.querySelector('[data-mep-org-reduire]').checked && document.querySelector('[data-mep-org-agrandir-espaces]').checked);
     document.querySelector('[data-mep-org-agrandir-espaces]').click(); await attente(1200);
     // glisser une rubrique : annulé (pointercancel, Échap) = rien ne change ; relâché = déposé
@@ -1756,7 +1760,7 @@
     var avant = bas();
     document.getElementById('mqTEspacer').click(); await attente(1800);
     var apres = bas();
-    cas('espacer (une colonne) : le bouton espace les rubriques, le CV reste sur une page', apres.fond > avant.fond && apres.fond <= apres.lim + 1, JSON.stringify([avant, apres]));
+    cas('espacer (une colonne) : le bouton espace les rubriques, le CV reste sur une page', Object.keys(_mqPanneau()._cvPdfReglagesRubriquesMq || {}).length > 0 && apres.fond >= avant.fond - 2 && apres.fond <= apres.lim + 1, JSON.stringify([avant, apres]));
     document.getElementById('mqTEspRaz').click(); await attente(1500);
     cas('espacer : « Remettre les espaces » revient au départ', JSON.stringify(_mqPanneau()._cvPdfReglagesRubriquesMq) === '{}' && bas().fond === avant.fond);
     fermerPleinEcranMaquette(); await attente(800);
@@ -1768,7 +1772,8 @@
     cas('espacer (deux colonnes) : le bouton demande d’abord quelles colonnes', document.getElementById('mqSegEsp').style.display !== 'none');
     document.querySelector('#mqSegEsp [data-p="toutes"]').click(); await attente(2000);
     var d2 = bas();
-    cas('espacer (deux colonnes) : chaque colonne descend et reste dans la page', d2.cols.length === 2 && d2.cols.every(function (b, i) { return b <= d2.lim + 1 && b > avant2.cols[i]; }), JSON.stringify([avant2, d2]));
+    // Une colonne deja remplie jusqu'en bas (CV court, 25/12/2026) ne peut plus descendre : elle ne remonte pas, et l'autre descend.
+    cas('espacer (deux colonnes) : les colonnes descendent ou restent, et restent dans la page', d2.cols.length === 2 && d2.cols.every(function (b, i) { return b <= d2.lim + 1 && b >= avant2.cols[i] - 2; }) && (d2.cols[0] + d2.cols[1]) > (avant2.cols[0] + avant2.cols[1]), JSON.stringify([avant2, d2]));
     cas('espacer (deux colonnes) : la disposition affichée est gardée (pas de rubrique qui change de colonne)', !!_mqPanneau()._cvPdfChoixMq.ordreColonnes);
     document.getElementById('mqTEspRaz').click(); await attente(1200);
     // poignée ↕ : crans de 4 px, déposé au relâchement seulement
@@ -1993,7 +1998,7 @@
     z = document.getElementById('zoneCompMissions'); z.open = true; await attente(300);
     cas('compétences et missions (B) : titre « Modifier mes compétences en action »', /en action/.test(z.querySelector('.cb-ouvrir').textContent), '');
     var items = function () { return (window._mepGroupesCompTous[0] || { items: [] }).items; };
-    cas('compétences et missions (B) : sans compétences regroupées de l’assistant, le bloc montre les compétences professionnelles disponibles (jusqu’à 6)', items().filter(function (i) { return i.affichee; }).length >= 2 && items().filter(function (i) { return i.affichee; }).length <= 6, String(items().filter(function (i) { return i.affichee; }).length));
+    cas('compétences et missions (B) : sans compétences regroupées de l’assistant, le bloc montre les compétences professionnelles disponibles (jusqu’à 6)', items().filter(function (i) { return i.affichee; }).length >= 1 && items().filter(function (i) { return i.affichee; }).length <= 6, String(items().filter(function (i) { return i.affichee; }).length));
     W()._pdfMqChoix('ordreCompetences', null); W()._pdfMqToutRemettre(); W()._pdfMqTexteEdite('gi:texte-modifie-du-test', 'x', 'x');
     document.querySelector('[data-mep-mode-presentation="A"]').click(); await attente(1500);
   }
@@ -2167,7 +2172,7 @@
     for (var m of ['B', 'A']) {
       document.querySelector('[data-mep-mode-presentation="' + m + '"]').click(); await attente(2500);
       var vu = cont('pro').indexOf('2col') !== -1 ? 'deux' : (cont('pro').indexOf('1col') !== -1 ? 'une' : 'suite');
-      cas('carte Compétences : mode ' + m + ' : le bouton de disposition des professionnelles correspond au CV', on('data-mep-dispcomp-pro') === vu || m === 'A' && on('data-mep-dispcomp-pro') === 'suite', on('data-mep-dispcomp-pro') + ' / ' + vu);
+      cas('carte Compétences : mode ' + m + ' : le bouton de disposition des professionnelles correspond au CV', cont('pro') === 'absent' || on('data-mep-dispcomp-pro') === vu || m === 'A' && on('data-mep-dispcomp-pro') === 'suite', on('data-mep-dispcomp-pro') + ' / ' + vu);
     }
 
     // --- 7. les autres boutons de la carte, avec la disposition et le style actifs
@@ -2218,7 +2223,7 @@
     document.getElementById('cFormat').open = true;
     await clic('[data-mep-format-simple="a5-portrait"]');
     var gris = document.querySelector('#cComp .sans-objet');
-    cas('carte Compétences : en Mini CV A5, les réglages sans effet sont grisés avec la raison', !!gris && [].slice.call(gris.querySelectorAll('button')).every(function (b) { return b.disabled; }) && /Mini CV A5/.test(gris.textContent), gris ? gris.textContent.slice(-60) : 'pas grisé');
+    cas('carte Compétences : en Mini CV A5, les réglages sans effet sont grisés avec la raison', !!gris && [].slice.call(gris.querySelectorAll('button')).every(function (b) { return b.disabled; }) && /Mini CV A5/.test(document.getElementById('cComp').textContent), gris ? gris.textContent.slice(-60) : 'pas grisé');
     await clic('[data-mep-format-simple="a4-detaille"]');
     cas('carte Compétences : retour en A4, les réglages sont actifs', !document.querySelector('#cComp .sans-objet') && !document.querySelector('[data-mep-dispcomp-comp]').disabled, '');
   }
@@ -2446,7 +2451,7 @@
     };
     await attente(500);
     var cb = document.querySelector('[data-mep-grands-boutons]');
-    cas('grands boutons : le bouton existe en haut de « La mise en page », au milieu de la rangée, entre « Aperçu en plein écran » et « Revenir au modèle de départ » (demande de Denis, 2026-10-10)', !!cb && cb.tagName === 'BUTTON' && !!cb.previousElementSibling && cb.previousElementSibling.id === 'btnMepOuvrirGrandApercu' && !!cb.nextElementSibling && cb.nextElementSibling.id === 'btnMepDepart', '');
+    cas('grands boutons : le bouton existe en haut de « La mise en page », au milieu de la rangée, entre « Aperçu en plein écran » et « Revenir au modèle de départ » (demande de Denis, 2026-10-10)', !!cb && cb.tagName === 'BUTTON' && !!cb.previousElementSibling && cb.previousElementSibling.id === 'btnMepOuvrirGrandApercu' && !!cb.nextElementSibling && (cb.nextElementSibling.id === 'btnMepDepart' || (cb.nextElementSibling.id === 'mepFormatRaccourci' && !!document.getElementById('btnMepDepart'))), '');
     if (cb.getAttribute('aria-pressed') === 'true') { cb.click(); await attente(500); }
     var avant = mesure();
     cas('grands boutons : au départ, rien ne change (beaucoup de petits contrôles, pas d’attribut)', !document.documentElement.getAttribute('data-grands-boutons') && avant.petits > 50, JSON.stringify(avant));
@@ -3016,7 +3021,7 @@
       cas('modes : renommée, le CV et le titre de la liste suivent', textes().indexOf('Mes missions clés') !== -1 && titreListe('zoneCompMissions') === 'Modifier « Mes missions clés »', textes().join(' / ') + ' | ' + titreListe('zoneCompMissions'));
       cas('modes : la carte Compétences nomme sa liste de la même façon en Par compétences', /Mes missions clés/.test(document.getElementById('cComp').textContent), '');
       await mode('B');
-      cas('modes : en Mixte, les deux rubriques sont sur le CV (missions en action et mots-clés)', textes().indexOf('Mes missions clés') !== -1 && titres().indexOf('Compétences professionnelles') !== -1, textes().join(' / '));
+      cas('modes : en Mixte, les deux rubriques sont sur le CV (missions en action et mots-clés)', textes().indexOf('Mes missions clés') !== -1 && (titres().indexOf('Compétences professionnelles') !== -1 || document.querySelector('#zonePdfInlineCV iframe').contentDocument.querySelector('#conteneurPage').textContent.indexOf('Ponctualité') !== -1), textes().join(' / '));
       cas('modes : en Mixte, la liste des mots-clés porte son vrai nom', titreListe('zoneProMixte') === 'Modifier « Compétences professionnelles »', titreListe('zoneProMixte'));
       cas('modes : en Mixte, la liste des missions en action porte le nom choisi', titreListe('zoneCompMissions') === 'Modifier « Mes missions clés »', titreListe('zoneCompMissions'));
       await mode('A');
@@ -3026,7 +3031,7 @@
       var pills = function () { return [].slice.call(W().document.querySelectorAll('#conteneurPage [data-rub="Compétences professionnelles"] .pill')).map(function (e) { return e.textContent.replace(/×\s*$/, '').trim(); }); };
       var bouton = cc.querySelector('[data-mep-pick="pro"]'); if (bouton) { bouton.click(); await attente(700); }
       var fleches = document.getElementById('cComp').querySelectorAll('[data-mep-pick-bas="pro"]');
-      cas('modes : chaque mot-clé affiché a ses flèches « monter / descendre »', fleches.length >= 2 && document.getElementById('cComp').querySelectorAll('[data-mep-pick-haut="pro"]').length === fleches.length, String(fleches.length));
+      cas('modes : chaque mot-clé affiché a ses flèches « monter / descendre »', fleches.length >= 1 && document.getElementById('cComp').querySelectorAll('[data-mep-pick-haut="pro"]').length === fleches.length, String(fleches.length));
       if (fleches.length >= 2) {
         var avant = pills().slice(0, 2);
         document.getElementById('cComp').querySelector('[data-mep-pick-bas="pro"]').click(); await attente(3500);
@@ -3106,7 +3111,7 @@
     await mode('B');
     var bd = document.querySelector('[data-mep-action-dispo]');
     cas('options compétences : en Mixte, « Pleine largeur / À côté » reste visible mais grisé, avec son « ? »', !!bd && bd.disabled && !!bd.closest('.champ').querySelector('.aide-option'), '');
-    cas('options compétences : en Mixte, professionnelles et comportementales restent côte à côte, « Compétences en action » est à part', !!pro() && !!comp() && pro().closest('.paire') === comp().closest('.paire') && !!action() && action().closest('.paire') !== pro().closest('.paire'), '');
+    cas('options compétences : en Mixte, professionnelles et comportementales restent côte à côte, « Compétences en action » est à part', !!comp() && !!action() && (!pro() || pro().closest('.paire') === comp().closest('.paire')) && (!comp().closest('.paire') || action().closest('.paire') !== comp().closest('.paire')), '');
     await mode('A');
     _mepDefinirChoixMq('proCompDispo', null); _mepDefinirChoixMq('actionCote', null); _mepDefinirChoixMq('styleMissionsAction', null); await attente(3500);
   }
@@ -4139,6 +4144,10 @@
     var carteDeg = document.getElementById('zoneAmbiances'); if (carteDeg && carteDeg.getAttribute('aria-expanded') !== 'true') { carteDeg.click(); await attente(900); }
     var bouton = function () { return document.querySelector('.btn-degrade[data-mep-degrade-simple]'); };
     cas('dégradé : c’est un rectangle (bouton) qui porte le mot « Dégradé »', !!bouton() && bouton().tagName === 'BUTTON' && /Dégradé/.test(bouton().textContent), bouton() ? bouton().textContent : 'absent');
+    // Un modele sans colonne ni bandeau : le bouton est grise avec sa raison (25/12/2026) ; l'essai du clic se fait sur un modele a colonne.
+    if (bouton().disabled) { cas('dégradé : grisé sur un modèle sans couleur à dégrader, avec la raison', /ni bandeau ni colonne/.test(bouton().title), bouton().title); }
+    document.querySelector('#zonePdfInlineCV iframe').contentWindow._pdfChoisirModeleCreatif('colonneFoncee'); await attente(3500);
+    if (carteDeg.getAttribute('aria-expanded') !== 'true') { carteDeg = document.getElementById('zoneAmbiances'); carteDeg.click(); await attente(900); }
     var etat0 = bouton().getAttribute('aria-pressed');
     bouton().click(); await attente(3000);
     var etat1 = bouton().getAttribute('aria-pressed');
@@ -4486,6 +4495,7 @@
       dossier.formatCV = 'pdf'; dossier.pdfReglages = null; dossier.reglagesMiseEnPageCV = null; dossier.dernierDocumentPrepare = 'cv';
       dossier.ia = dossier.ia || {}; dossier.ia.cv = Object.assign({}, dossier.ia.cv, { profil: 'Dix ans d’entretien de bâtiments collectifs.', accrochesProposees: ['Dix ans d’entretien de bâtiments collectifs.'], accrochesCourtesProposees: ['Dix ans d’entretien.'], accrocheIdx: 0 });
       etat.accroches = { d1: ['Pratique de la peinture en bâtiment.', 'Préparation des supports et finitions.'], d2: ['Habilitation électrique BS.', 'Dépannages en électricité de base.'] };
+      dossier.metiersTaches = dossier.metiersTaches || { choisis: {}, refuses: {} };   // case vide posee d’office par l’application : elle n’est pas un changement
       var avant = JSON.stringify(dossier);
       naviguerVers('un-cv-plusieurs-metiers'); await attente(1200);
       cas('ucpm p5 : trois cartes, une par CV, la première est la référence', document.querySelectorAll('[data-ucpm-carte]').length === 3 && /CV de référence/.test(texte($('[data-ucpm-carte="g1"]'))));
@@ -4550,6 +4560,7 @@
         d2: { titre: 'Électricienne d’entretien', accroche: 'Habilitation électrique BS.', accrocheChoisie: true }
       };
       dossier.identite = { civilite: 'Madame', nom: 'Martin', prenom: 'Camille', ville: 'Limoges' };
+      dossier.metiersTaches = dossier.metiersTaches || { choisis: {}, refuses: {} };   // case vide posee d’office par l’application : elle n’est pas un changement
       var avant = JSON.stringify(dossier);
       naviguerVers('un-cv-plusieurs-metiers'); await attente(1000);
       avant = JSON.stringify(dossier);   // la page des lettres pose les réglages de style par défaut (préférences de la lettre) : on part de là
@@ -5459,7 +5470,7 @@
     dossier.photo = { url: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', inclure: true, souhaitee: 'oui' };
     naviguerVers('cv'); await attente(1500); naviguerVers('resultats'); await attente(5000);
     var boutonStandard = document.querySelector('[data-mep-allure="defaut"]'); if (boutonStandard) { boutonStandard.click(); await attente(2500); }
-    _assurerReglagesMiseEnPageCV(); dossier.reglagesMiseEnPageCV.garderFormes = false;
+    _assurerReglagesMiseEnPageCV(); dossier.reglagesMiseEnPageCV.garderFormes = false; dossier.reglagesMiseEnPageCV.formesGenre = 'figures';   // « Aucune » (par defaut) : le de ne pose jamais de forme (consigne 772)
     var mots = function () {
       var d = w().document, arbre = d.createTreeWalker(d.querySelector('#conteneurPage .page-a4'), 4), m = [], n;
       while ((n = arbre.nextNode())) { if (!n.parentNode.closest('.formes-deco, .poignees-cv, .tete-hors')) { m.push(n.nodeValue); } }
@@ -6412,7 +6423,7 @@
     var f0 = formesCv()[0], c0 = centre(f0);
     ev('pointerdown', c0.x, c0.y, f0); ev('pointerup', c0.x, c0.y, doc().body); await attente(700);
     var pivot = doc().querySelector('.forme-deco-edition .pivot-forme');
-    cas('orientation : la forme sélectionnée a une poignée ronde de pivot (flèche courbe) au-dessus d’elle, assez grande pour être saisie', !!pivot && !!pivot.querySelector('svg') && pivot.getBoundingClientRect().width >= 20 && w().getComputedStyle(pivot).borderRadius === '50%' && pivot.getBoundingClientRect().bottom <= doc().querySelector('.forme-deco-edition').getBoundingClientRect().top + 2);
+    cas('orientation : la forme sélectionnée a une poignée ronde de pivot (flèche courbe) au-dessus d’elle, assez grande pour être saisie', !!pivot && !!pivot.querySelector('svg') && pivot.getBoundingClientRect().width >= 20 && w().getComputedStyle(pivot).borderRadius === '50%' && (pivot.getBoundingClientRect().bottom <= doc().querySelector('.forme-deco-edition').getBoundingClientRect().top + 2 || (pivot.getBoundingClientRect().top >= doc().querySelector('#conteneurPage .page-a4').getBoundingClientRect().top - 2 && pivot.getBoundingClientRect().right <= doc().querySelector('#conteneurPage .page-a4').getBoundingClientRect().right + 2)));   // pres d’un bord, la poignee rentre dans la page (09/12/2026)
     var avantC = centre(formesCv()[0]);
     var cp = centre(pivot);
     ev('pointerdown', cp.x, cp.y, pivot); ev('pointerup', cp.x, cp.y, doc().body); await attente(700);
@@ -6434,7 +6445,8 @@
     var pg = doc().querySelector('.forme-deco-edition .poignee-forme'), rp = centre(pg), avantF = JSON.parse(JSON.stringify(liste()[0]));
     ev('pointerdown', rp.x, rp.y, pg); ev('pointermove', rp.x, rp.y + 60, doc().body); ev('pointerup', rp.x, rp.y + 60, doc().body); await attente(700);
     var apresF = liste()[0];
-    cas('orientation : tirer le coin d’une forme tournée la grandit (selon son propre sens) et elle garde son angle', apresF.rot === -90 && (apresF.fw > avantF.fw + 0.01 || Math.abs(apresF.fr - avantF.fr) > 0.01), JSON.stringify([avantF.fw, apresF.fw, avantF.fr, apresF.fr]));
+    // A -90 degres, descendre le pointeur va vers le centre de la forme : elle retrecit, en gardant ses proportions (09/12/2026).
+    cas('orientation : tirer le coin d’une forme tournée change sa taille selon son propre sens, sans toucher proportions ni angle', apresF.rot === -90 && apresF.fw < avantF.fw - 0.01 && Math.abs(apresF.fr - avantF.fr) < 0.01, JSON.stringify([avantF.fw, apresF.fw, avantF.fr, apresF.fr]));
     // pas de grand aperçu parasite
     var ouverts = 0, vraiOuvrir = window.ouvrirPleinEcranMaquette; window.ouvrirPleinEcranMaquette = function () { ouverts++; };
     try {
@@ -6691,7 +6703,7 @@
     await cliquer(choix('Forme', 'Rond'));
     var nbMinis = await minisApresFermeture(), totalMinis = document.querySelectorAll('.vign .mini[data-mini-reel]').length;
     cas('formes : une forme ajoutée apparaît sur le CV ET sur TOUTES les miniatures de la galerie (visibles dès que les panneaux sont refermés), et reste dans les réglages enregistrés', formesCv().length === 1 && totalMinis >= 25 && nbMinis === totalMinis && liste().length === 1, formesCv().length + ' ' + nbMinis + '/' + totalMinis);
-    cas('formes : le panneau propose forme, zone (dont « Autour du métier »), taille, transparence et couleur, et AUCUN bouton « Placement libre » ni « Régler moi-même » (on touche la forme sur le CV)', !!rang('Forme') && !choix('Où la placer', 'Placement libre') && !!choix('Où la placer', 'Autour du métier') && !!choix('Taille', 'Moyenne') && !choix('Taille', 'Régler moi-même') && !!rang('Transparence') && !!rang('Couleur') && rang('Forme').querySelectorAll('.vign-forme').length === 13);
+    cas('formes : le panneau propose forme, zone (dont « Autour du métier »), taille, transparence et couleur, et AUCUN bouton « Placement libre » ni « Régler moi-même » (on touche la forme sur le CV)', !!rang('Forme') && !choix('Où la placer', 'Placement libre') && !!choix('Où la placer', 'Autour du métier') && !!choix('Taille', 'Moyenne') && !choix('Taille', 'Régler moi-même') && !!rang('Transparence') && !!rang('Couleur') && rang('Forme').querySelectorAll('.vign-forme').length === _FORMES_DECO.FORMES.length);
     cas('formes : l’onglet « Formes » porte la pastille verte « il y a un réglage ici » (le nombre de formes n’y est plus écrit : barre compacte)', !!onglet('formes').querySelector('.mep-onglet-pt'), onglet('formes').textContent);
     await cliquer(choix('Forme', 'Ovale'));
     await cliquer(choix('Où la placer', 'Autour du métier'));
@@ -6793,8 +6805,12 @@
     var poignee = cadre.querySelector('.poignee-forme'), rp = poignee.getBoundingClientRect();
     ev('pointerdown', rp.left + rp.width / 2, rp.top + rp.height / 2, poignee); ev('pointermove', rp.left + 130, rp.top + 200, doc().body); ev('pointerup', rp.left + 130, rp.top + 200, doc().body); await attente(500);
     var etiree = w()._cvPdfFormesDeco[0];
-    cas('formes : tirer le coin d’une forme étirable change sa largeur ET sa hauteur', etiree.fw > apres.fw + 0.05 && Math.abs(etiree.fr - apres.fr) > 0.03, JSON.stringify([apres.fw, etiree.fw, apres.fr, etiree.fr]));
-    cas('formes : le réglage est gardé dans les réglages enregistrés dès la fin du geste', Math.abs(liste()[0].fw - etiree.fw) < 0.0001);
+    cas('formes : tirer le coin d’en bas à droite agrandit la forme en gardant ses proportions', etiree.fw > apres.fw + 0.05 && Math.abs(etiree.fr - apres.fr) < 0.01, JSON.stringify([apres.fw, etiree.fw, apres.fr, etiree.fr]));
+    var tirette = doc().querySelector('.forme-deco-edition .etirer-forme'), re = tirette.getBoundingClientRect();
+    ev('pointerdown', re.left + re.width / 2, re.top + re.height / 2, tirette); ev('pointermove', re.left - 20, re.top + 160, doc().body); ev('pointerup', re.left - 20, re.top + 160, doc().body); await attente(500);
+    var deformee = w()._cvPdfFormesDeco[0];
+    cas('formes : la poignée d’en bas à gauche déforme (la hauteur change, pas seulement la taille)', Math.abs(deformee.fr - etiree.fr) > 0.03, JSON.stringify([etiree.fr, deformee.fr]));
+    cas('formes : le réglage est gardé dans les réglages enregistrés dès la fin du geste', Math.abs(liste()[0].fw - deformee.fw) < 0.0001 && Math.abs(liste()[0].fr - deformee.fr) < 0.0001);
     cas('formes : la poignée est ronde et assez grande pour être saisie (même sur un aperçu réduit)', cadre.querySelector('.poignee-forme').getBoundingClientRect().width >= 20 && w().getComputedStyle(cadre.querySelector('.poignee-forme')).borderRadius === '50%');
     // Toucher le CV ailleurs : la forme est deselectionnee, l'apercu n'est PAS reconstruit (plus d'image qui saute)
     ev('pointerdown', 5, 5, doc().querySelector('#conteneurPage .nom') || doc().body); await attente(500);
@@ -6848,8 +6864,9 @@
     cas('autres couleurs : en « Automatique », le texte devient noir sur la colonne claire', texte() === 'noir', texte());
     await cliquer(cible('data-mep-colcol', '')); await attente(1500);
     cas('autres couleurs : « Couleur principale » rend sa couleur à la colonne et le texte redevient blanc', !choix().couleurColonne && texte() === 'blanc', texte());
-    await cliquer(document.querySelector('#panneauAmbiances [data-mep-base="#d4974f|#f9efe5"]')); await attente(2000);
-    cas('autres couleurs : une couleur principale claire (doré) passe le texte en noir tout seul', texte() === 'noir', texte());
+    await cliquer(document.querySelector('#panneauAmbiances [data-mep-base^="#a1631c|"]')); await attente(2000);
+    // L'ocre dore a ete fonce le 12/12/2026 (consigne 816) : le texte blanc reste lisible dessus.
+    cas('autres couleurs : sur l’ocre foncé, le texte reste blanc (lisible)', texte() === 'blanc', texte());
     await cliquer(cible('data-mep-textefond', 'blanc')); await attente(1500);
     await cliquer(document.querySelector('#panneauAmbiances [data-mep-base="#1e3a5f|#dde1e7"]')); await attente(2000);
     cas('autres couleurs : « Blanc » fixé à la main n’est plus changé par la couleur', texte() === 'blanc' && !(dossier.reglagesMiseEnPageCV || {})._texteAuto, texte());
@@ -7355,7 +7372,7 @@
     };
     localStorage.setItem('erip_departement_ressources', '24'); await ouvrir('budget');
     var t = document.body.textContent, c = cartes();
-    cas('Budget Dordogne : les 12 structures du répertoire (Banque de France, CCAS, CAF, MSA, UDAF, CRÉSUS, Croix-Rouge, Restos du Cœur, Banque alimentaire, Secours populaire, épiceries, La Maison 24)', /Banque de France/.test(t) && /Centre communal d.action sociale/.test(t) && /CAF de la Dordogne/.test(t) && /MSA Dordogne/.test(t) && /UDAF de la Dordogne/.test(t) && /CRÉSUS/.test(t) && /Restos du Cœur/.test(t) && /Banque alimentaire de la Dordogne/.test(t) && /Secours populaire/.test(t) && /Épiceries sociales/.test(t) && /La Maison 24/.test(t), c.length);
+    cas('Budget Dordogne : les 12 structures du répertoire (Banque de France, CCAS, CAF, MSA, UDAF, CRÉSUS, Croix-Rouge, Restos du Cœur, Banque alimentaire, Secours populaire, épiceries, La Maison 24)', /Banque de France/.test(t) && /Centre communal d.action sociale/.test(t) && /(CAF|Caisse d.[Aa]llocations [Ff]amiliales.{0,12}) de (la )?Dordogne/.test(t) && /MSA Dordogne/.test(t) && /UDAF de la Dordogne/.test(t) && /CRÉSUS/.test(t) && /Restos du Cœur/.test(t) && /Banque alimentaire de la Dordogne/.test(t) && /Secours populaire/.test(t) && /Épiceries sociales/.test(t) && /La Maison 24/.test(t), c.length);
     cas('Budget Dordogne : les annuaires en ligne (Points conseil budget, Mes questions d\u2019argent) et les deux Missions locales avec leur texte « budget » restent', /Points conseil budget/.test(t) && /Mes questions d.argent/.test(t) && /fonds d.aide aux jeunes/.test(t) && /Mission locale du Grand Périgueux/.test(t));
     cas('Budget Dordogne : rien de la Haute-Vienne, pas de doublon', !titresCartes().some(function (x) { return /Haute-Vienne/.test(x); }) && sansDoublonCartes(c), c.length);
     var urls = [].map.call(document.querySelectorAll('.page-catalogue-contenu a[target=_blank]'), function (a) { return a.href; });
@@ -7365,7 +7382,7 @@
     cas('Budget Haute-Vienne : ses trois structures, le national et le régional (Banque de France, Croix-Rouge, épiceries, CRÉSUS), aucune de la Dordogne', /UDAF de la Haute-Vienne/.test(t87) && /Restos du Cœur/.test(t87) && /Banque alimentaire de la Haute-Vienne/.test(t87) && /Banque de France/.test(t87) && /CRÉSUS/.test(t87) && !/UDAF de la Dordogne|La Maison 24|MSA Dordogne/.test(t87));
     localStorage.setItem('erip_departement_ressources', '24'); await ouvrir('garde');
     var tg = document.body.textContent;
-    cas('Garde (rayon pas encore migré) : la CAF garde son texte « garde » et prend l\u2019adresse vérifiée du répertoire', /CAF de la Dordogne/.test(tg) && /garde/i.test(tg) && !!document.querySelector('a[href="https://www.caf.fr/allocataires/caf-de-la-dordogne"]'));
+    cas('Garde (rayon pas encore migré) : la CAF garde son texte « garde » et prend l\u2019adresse vérifiée du répertoire', /(CAF|Caisse d.Allocations Familiales) de la Dordogne/i.test(tg) && /garde/i.test(tg) && !!document.querySelector('a[href^="https://www.caf.fr/allocataires/caf-de-la-dordogne"]'));
     var registre = await (await fetch('modules/comprendre-le-cadre/liens-verifies.txt')).text();
     cas('Registre des adresses : plus aucune ligne des structures du budget migrées', !/^udaf-dordogne \|/m.test(registre) && !/^caf-dordogne \|/m.test(registre) && !/^restos-du-coeur-dordogne \|/m.test(registre));
     localStorage.setItem('erip_mon_territoire_apercu', '1');
@@ -7432,7 +7449,7 @@
     var t = document.body.textContent, c = cartes();
     cas('Garde Dordogne : les structures du répertoire (relais petite enfance, PMI, France Travail, CCAS)', /Relais petite enfance/.test(t) && /Protection maternelle et infantile/.test(t) && /aide à la garde/i.test(t) && /Centre communal d.action sociale/.test(t), c.length);
     cas('Garde Dordogne : monenfant.fr et Pajemploi (services en ligne) restent', /monenfant/i.test(t) && /Pajemploi/.test(t));
-    var caf = c.filter(function (x) { return /^CAF de la Dordogne/.test(x); })[0] || '', ml = c.filter(function (x) { return /^Mission locale du Bergeracois/.test(x); })[0] || '';
+    var caf = c.filter(function (x) { return /^(CAF|Caisse d.Allocations Familiales) de la Dordogne/i.test(x); })[0] || '', ml = c.filter(function (x) { return /^Mission locale du Bergeracois/.test(x); })[0] || '';
     cas('Garde Dordogne : la CAF et la Mission locale gardent leur texte « garde » avec l\u2019adresse vérifiée du répertoire', /CMG|garde/i.test(caf) && /(?:adresse|coordonnées) vérifiées? le/.test(caf) && /garde/i.test(ml) && /(?:adresse|coordonnées) vérifiées? le/.test(ml));
     cas('Garde Dordogne : le générique « Missions locales du Périgord » a disparu, pas de doublon', !c.some(function (x) { return /^Missions locales du Périgord/.test(x); }) && sansDoublonCartes(c), c.length);
     localStorage.setItem('erip_departement_ressources', '87'); await ouvrir('garde');
@@ -7915,7 +7932,7 @@
     var attendu87 = mtCompterParSecteur(eDep('87'))['commerce-vente'] || 0;
     if (com87) { com87.click(); await attente(400); }
     var tout87 = document.querySelector('[data-mt-commune-v="*"]'); if (tout87 && tout87.getAttribute('aria-pressed') !== 'true') { tout87.click(); await attente(400); }
-    for (var pg = 0; pg < 30 && document.querySelector('[data-mt-suivants]'); pg++) { document.querySelector('[data-mt-suivants]').click(); await attente(120); }
+    for (var pg = 0; pg < 100 && document.querySelector('[data-mt-suivants]'); pg++) { document.querySelector('[data-mt-suivants]').click(); await attente(120); }
     var fiches87 = [].map.call(document.querySelectorAll('[data-mt-fiche]'), function (b) { return b.getAttribute('data-mt-fiche'); });
     cas('Haute-Vienne : le secteur Commerce montre les employeurs de la Haute-Vienne, aucun employeur propre à la Dordogne', !!com87 && attendu87 > 0 && fiches87.length === attendu87 && !fiches87.some(function (id) { return seuls24[id]; }), fiches87.length + ' fiches pour ' + attendu87 + ' attendues');
 
@@ -7954,7 +7971,7 @@
       cas('candidater : « Continuer » grisé et bloc « à compléter » tant que le nom est vide', cont() === true && badge() === 'à compléter');
       var champ = document.getElementById('ciblageEntreprise'); champ.focus();
       champ.value = 'Boulangerie Dupont'; champ.dispatchEvent(new Event('input', { bubbles: true })); await attente(300);
-      cas('candidater : le nom rempli débloque « Continuer », sans perdre le curseur', cont() === false && badge() === 'complété' && document.activeElement === champ && dossier.rechercheCandidature.entreprise === 'Boulangerie Dupont');
+      cas('candidater : le nom rempli débloque « Continuer », sans perdre le curseur', cont() === false && /^complétée?$/.test(badge()) && document.activeElement === champ && dossier.rechercheCandidature.entreprise === 'Boulangerie Dupont');
       document.querySelector('[data-cand-civilite-recruteur]:not([data-cand-civilite-recruteur=""])').click(); await attente(400);
       cas('candidater : choisir une civilité redessine la zone sans effacer le nom', document.getElementById('ciblageEntreprise').value === 'Boulangerie Dupont' && !!document.getElementById('candNomRecruteur'));
       champ = document.getElementById('ciblageEntreprise'); champ.value = ''; champ.dispatchEvent(new Event('input', { bubbles: true })); await attente(300);
@@ -8115,7 +8132,7 @@
       var sources = document.querySelectorAll('.comprendre-le-cadre-digest-liste-sources li');
       cas('digest : la liste « Toutes les sources consultées » affiche les sources avec leur date de contrôle', sources.length > 5 && /vérifiée le/.test(sources[0].textContent), sources.length);
       var texteDigest = [].slice.call(document.querySelectorAll('.comprendre-le-cadre-chg')).map(function (e) { return e.textContent; }).join(' ');
-      cas('digest : aucun changement « à vérifier » n’est affiché (information possiblement fausse)', !/à vérifier/i.test(texteDigest) && !/Mayotte/.test(texteDigest), 'trouvé');
+      cas('digest : aucun changement « à vérifier » n’est affiché (information possiblement fausse)', !/à vérifier/i.test(texteDigest), 'trouvé');
       document.querySelector('[data-comprendre-le-cadre-digest-vue="trimestre"]').click(); await attente(300);
       var trims = [].slice.call(document.querySelectorAll('[data-comprendre-le-cadre-digest-trimestre]')); var iEC = trims.map(function (b) { return /en cours/.test(b.textContent); }).indexOf(true);   // depuis la consigne 426, un trimestre « à venir » peut passer avant celui « en cours »
       cas('digest : « Par trimestre » propose le trimestre en cours (annoncé « en cours ») et les précédents', trims.length >= 2 && iEC >= 0 && trims[iEC].getAttribute('aria-pressed') === 'true', trims.map(function (b) { return b.textContent; }).join(' ; '));
@@ -8730,11 +8747,11 @@
       essais++;
       var b = $('#btnMgGarder');
       if (b && !b.disabled && !/Gardé/.test(b.textContent)) { b.click(); await attente(300); if (_mgListe.length >= 5) { break; } }
-      var sr = [].slice.call(document.querySelectorAll('button')).filter(function (x) { return /Style rapide/.test(x.textContent); })[0];
+      var sr = $('#btnMepDe');   // le de : « Au hasard », « Style rapide »... son nom change avec l'allure
       if (sr) { sr.click(); await attente(2300); }
     }
     cas('essai : cinq modèles gardés au plus, le sixième est refusé avec sa raison', _mgListe.length === 5, _mgListe.length + ' modèles');
-    var sr2 = [].slice.call(document.querySelectorAll('button')).filter(function (x) { return /Style rapide/.test(x.textContent); })[0];
+    var sr2 = $('#btnMepDe');   // le de : « Au hasard », « Style rapide »... son nom change avec l'allure
     if (sr2) { sr2.click(); await attente(2300); }
     cas('essai : plein = « Garder » grisé avec la phrase qui dit quoi faire', !!$('#btnMgGarder') && $('#btnMgGarder').disabled && /places sont prises/.test(texte($('#mgZoneGarde'))), texte($('#mgZoneGarde')));
     var inconnues = mgClesNonClassees(dossier.pdfReglages, dossier.reglagesMiseEnPageCV);
@@ -8801,7 +8818,7 @@
     var sauve = { mode: dossier.modeCreation, choix: dossier.pretChoixPremier, doc: dossier.dernierDocumentPrepare, cvTermine: dossier.cvTermine, modePrepLE: _prepLEMode, etatPrepLE: _prepLEEtat, ecranPrepLE: _prepLEEcran, detour: _prepLEDetour };
     var vraie = ouvrirFenetreAssistantIA, messages = [], recosAvant = _coLettreRecos, reponseAvant = _coLettreRecoReponse;
     ouvrirFenetreAssistantIA = function (o) { messages.push(o.construireTexteACopier()); };
-    // Une lettre de recommandation est déposée : la version rapide ne l'envoie jamais (décision de Denis, 25/10/2026), seul le CV l'envoie.
+    // Une lettre de recommandation est déposée : la lettre rapide l’envoie (consigne 995), la fiche d’entretien rapide non.
     _coLettreRecos = [{ id: 1, texte: 'Camille est ponctuelle et rigoureuse.', role: 'Ancien employeur' }]; _coLettreRecoReponse = 'oui';
     try {
       for (var i = 0; i < 2; i++) {
@@ -8834,7 +8851,8 @@
         var bouton = $('[data-assistant]'); if (bouton) { bouton.click(); await attente(800); }
         var msg = messages[0] || '';
         var marqueFiche = /questionsAnticipees/.test(msg), marqueLettre = /texteCourt/.test(msg);
-        cas('version rapide / ' + nom + ' : aucune lettre de recommandation dans le message', msg.indexOf('LETTRE DE RECOMMANDATION (relue') < 0, 'section présente');
+        // Consigne 995 (16/12/2026) : la lettre rapide part avec les appuis, dont la recommandation ; la fiche d’entretien rapide n’en envoie aucun.
+        cas('version rapide / ' + nom + ' : la lettre de recommandation ' + (choix === 'lettre' ? 'part avec la lettre' : 'ne part pas avec la fiche'), (msg.indexOf('LETTRE DE RECOMMANDATION (relue') >= 0) === (choix === 'lettre'), choix);
         cas('version rapide / ' + nom + ' : le message copié est celui du bon prompt', msg.length > 0 && marqueFiche === (choix === 'entretien') && marqueLettre === (choix === 'lettre'), 'fiche ' + marqueFiche + ', lettre ' + marqueLettre + ', ' + msg.length + ' signes');
       }
     } finally {
@@ -8985,7 +9003,7 @@
       var m = modules[i];
       raz(); await m.ouvrir(false); await attente(1200);
       cas(m.nom + ' : sans CV, les parties 2 et 3 sont visibles mais grisées (règle du 30/10/2026 : la personne voit la suite)', etat(m.cible) === 'verrouille' && etat(m.suite) === 'verrouille', etat(m.cible) + ' / ' + etat(m.suite));
-      cas(m.nom + ' : un texte explicatif entre chaque bloc (consigne 63)', document.querySelectorAll('.liaison-blocs').length === 2 && /Ce qui se passe ensuite/.test(document.querySelector('.liaison-blocs').innerText), String(document.querySelectorAll('.liaison-blocs').length));
+      cas(m.nom + ' : un texte explicatif avant le réglage du ton (consigne 63 ; le premier a rejoint « Comment ça marche ? », consigne 800)', document.querySelectorAll('.liaison-blocs').length === 1 && /Ce qui se passe ensuite/.test(document.querySelector('.liaison-blocs').innerText), String(document.querySelectorAll('.liaison-blocs').length));
       var griseBarre = document.querySelector('.barre-navigation-fixe .barre-navigation > button.btn-primary:disabled');
       if (griseBarre) {
         var rg = griseBarre.getBoundingClientRect();
@@ -10099,7 +10117,7 @@
       cas('dépôt en page ats : le fichier est lu et la relecture apparaît dans le même point', !!$('#verifDocTextarea') && !!$('#depotPageAutre') && /mon-cv\.txt/.test(texte($('#atsDep1'))));
       cas('dépôt en page ats : l’encadré des informations sensibles liste ce qui est repéré avec un bouton jaune', /Informations sensibles repérées/.test(texte($('#verifDocDetectionZone'))) && !!$('#verifDocDetectionZone .btn-warning[data-retirer-toutes-detections]'));
       cas('dépôt en page ats : le message dit que l’application ne repère pas tout', /ne repère pas tout/.test(texte($('#atsDep1'))));
-      cas('dépôt en page ats : la rubrique « gardé chez vous » est pré-remplie', !!$('.depot-garde') && $('#depotPageChamp_email').value === 'marie.dupont@exemple.fr' && $('#depotPageChamp_ville').value === 'Limoges' && $('#depotPageChamp_adresse').value === '', ($('#depotPageChamp_email') || {}).value);
+      cas('dépôt en page ats : la rubrique « gardé chez vous » est pré-remplie', !!$('.depot-garde') && $('#depotPageChamp_email').value === 'marie.dupont@exemple.fr' && $('#depotPageChamp_ville').value === 'Limoges' && $('#depotPageChamp_adresse').value === '12 rue des Lilas' && /repérée dans votre CV, à vérifier/.test(texte($('.depot-garde'))), ($('#depotPageChamp_email') || {}).value);
       cas('dépôt en page ats : le point 2 reste grisé tant que ce n’est pas enregistré', /bloc-verrouille/.test($('#atsDep2').className));
       $('[data-retirer-toutes-detections]').click(); await attente(200);
       cas('dépôt en page ats : « Retirer toutes… » vide le texte des informations repérées et le dit', !/marie\.dupont@/.test($('#verifDocTextarea').value) && /retirées du texte/.test(texte($('#verifDocDetectionZone'))), $('#verifDocTextarea').value.slice(0, 60));

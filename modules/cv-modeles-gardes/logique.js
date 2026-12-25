@@ -27,7 +27,8 @@ var MG_CLES_PDF_STYLE = [
   'stylesTexteEntete', 'modePresentation', 'afficherLieuExp', 'afficherDuree', 'lieuDansMarge', 'nomEmpattement', 'traitVertical', 'coinCouleur', 'formesDeco',
   'composition', 'compositionTrait', 'croisement', 'decor', 'enteteMin', 'styleLieuExp', 'positionDatesExp', 'positionDatesChoisie', 'datesAlignees',
   'positionDatesFormations', 'positionDatesPerso', 'espacementFormations', 'colonnesAvantModele', 'enteteLibreMq', 'enteteDecaleeAuto', 'enteteParModele',
-  'cleModeleEntete', 'choixMq', 'titresAgrandis'
+  'cleModeleEntete', 'choixMq', 'titresAgrandis',
+  'modeleComplet'
 ];
 
 // Réglages du moteur PDF liés au CONTENU de la personne ou à son format de page : jamais rapportés d'un modèle gardé (restent ceux du vrai CV).
@@ -69,7 +70,7 @@ function mgEstStylePdf(k) {
 }
 function mgEstStyleMep(k) {
   if (MG_CLES_MEP_CONTENU.indexOf(k) >= 0) { return false; }
-  if (k.charAt(0) === '_') { return k === '_couleurChoisie'; }   // les autres états internes (« _pillAvant »...) ne sont pas du style
+  if (k.charAt(0) === '_') { return k === '_couleurChoisie' || k === '_titresChoisis'; }   // ces deux-là disent que la personne a choisi (Mini CV) ; les autres états internes (« _pillAvant »...) ne sont pas du style
   return true;
 }
 function _mgCopierCles(source, estStyle, cible) {
@@ -83,6 +84,7 @@ function mgExtraireStyle(pdfReglages, reglagesMep) {
   _mgCopierCles(pdfReglages, mgEstStylePdf, style.pdf);
   _mgCopierCles(reglagesMep, mgEstStyleMep, style.mep);
   if (style.pdf.choixMq && typeof style.pdf.choixMq === 'object') { delete style.pdf.choixMq.intitulesPerso; }
+  if (!style.pdf.modeleComplet) { delete style.pdf.modeleComplet; }   // vide = pas de modele complet : les styles deja gardes restent reconnus
   // Mini CV : un modèle gardé en A5 retient son format (debout ou couché). En A4, rien n'est noté : le format de la personne (essentiel, complet) reste le sien.
   if (reglagesMep && mgEstFormatA5(reglagesMep.format)) { style.format = reglagesMep.format; }
   return style;
@@ -96,7 +98,9 @@ function mgAppliquerStyle(pdfReel, mepReel, style) {
   var mep = mgCloner(mepReel) || {};
   var s = style || {};
   _mgCopierCles(s.pdf, mgEstStylePdf, pdf);
+  if (!(s.pdf && s.pdf.modeleComplet)) { delete pdf.modeleComplet; }   // sinon le modele complet en place continuerait de masquer le style garde
   _mgCopierCles(s.mep, mgEstStyleMep, mep);
+  ['_couleurChoisie', '_titresChoisis'].forEach(function (k) { if (!(s.mep && s.mep[k])) { delete mep[k]; } });
   // Le format suit le modèle entre A4 et A5 : un modèle A5 remet le Mini CV, un modèle A4 sort du Mini CV.
   if (mgEstFormatA5(s.format)) { mep.format = s.format; pdf.regFormatCV = 'A' + s.format.slice(1); }   // le moteur écrit « A5-portrait », le modèle « a5-portrait »
   else if (mgEstFormatA5(mep.format) || mgEstFormatA5(pdf.regFormatCV)) { mep.format = 'a4-detaille'; pdf.regFormatCV = 'A4-detaille'; }

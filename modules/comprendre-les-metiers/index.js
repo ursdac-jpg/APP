@@ -155,10 +155,11 @@ function cmvCarteMetier(fiche, extraHTML, opts) {
     '<div class="metier-carte-haut"><p class="metier-carte-nom">' + (o.etiquette ? '<span class="cml-pill" style="background:var(--accent);color:#fff;border-color:var(--accent)">' + o.etiquette + '</span> ' : '') + cmvE(nom) + '</p></div>' +
     '<div class="metier-carte-sous-titre"><p class="metier-carte-secteur">' + (fiche.secteur ? 'Secteur : ' + cmvE(fiche.secteur) : '') + '</p>' +
     '<a href="' + cmvLienFranceTravail(fiche) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary metier-carte-ft" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail</a></div>' +
-    (extraHTML || '') + (o.sansResume ? '' : cmvResume(fiche.rome)) +
+    (extraHTML || '') + (o.proposition ? gmLignesCarte(fiche.rome, null, o.note, true) : '') + (o.sansResume ? '' : cmvResume(fiche.rome)) +
+    (o.proposition ? '<div class="metier-carte-explique">' + gmAccesHTML(fiche.rome) + '</div>' : '') +
     '<div class="metier-carte-actions metier-carte-actions3">' +
-    (fiche.rome ? '<button type="button" class="btn btn-outline-secondary" data-cml="fiche" data-nom="' + cmvE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
-    ancre + (panier || '') + '</div>' + (o.retenir && typeof synBoutonRetenir === 'function' ? synBoutonRetenir(o.retenir, nom, fiche.rome) : '') + '</div>';
+    (fiche ? '<button type="button" class="btn btn-outline-secondary" data-cml="fiche" data-nom="' + cmvE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
+    ancre + (panier || '') + (o.proposition ? gmBoutonEcarterHTML(nom) : '') + '</div>' + (o.retenir && typeof synBoutonRetenir === 'function' ? synBoutonRetenir(o.retenir, nom, fiche.rome) : '') + '</div>';
 }
 // Ouvre la fiche EN PAGE de l'application (route 'fiche-metier', js/app.js) : jamais « Choisir ce métier » ni « Candidater » ici ; « Retour » ramène à ce module, état intact.
 var _cmvFicheContexte = null;   // { nom, depuisActions } : lu par la fiche pour ajouter « Pourquoi ce métier est proche de vos choix »

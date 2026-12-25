@@ -1,0 +1,111 @@
+/* Fiche métier « Au quotidien » (consigne 1070). Préfixe aq- ; chaque couleur propre a sa valeur en mode sombre. */
+:root { --aq-taches: #1d4ed8; --aq-publics: #6d28d9; --aq-lieux: #0f766e; --aq-horaires: #9d174d; --aq-conditions: #b91c1c; --aq-savoirs: #334155; --aq-ambre-fond: #fef3c7; --aq-ambre-bord: #b45309; --aq-ambre-texte: #713f12; }
+[data-theme="sombre"] { --aq-taches: #8ab4f8; --aq-publics: #c4b5fd; --aq-lieux: #5eead4; --aq-horaires: #f9a8d4; --aq-conditions: #fca5a5; --aq-savoirs: #cbd5e1; --aq-ambre-fond: #3b2a07; --aq-ambre-bord: #fbbf24; --aq-ambre-texte: #fde68a; }
+
+.aq { container-type: inline-size; }
+.aq-intro { font-size: 1.05rem; }
+.aq-partie { font-size: 1.05rem; font-weight: 800; margin: .9rem 0 .2rem; display: flex; gap: .5rem; align-items: center; }
+.aq-partie .bi { color: var(--accent); font-size: 1.3rem; }
+.aq-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.aq-departement { margin: .6rem 0; }
+.aq-choix-departement { display: flex; flex-wrap: wrap; gap: .5rem; }
+.aq-source { border-top: 1px dashed var(--border-strong); margin: .9rem 0 0; padding-top: .5rem; font-size: .9rem; }
+.aq-liste { margin: .3rem 0 .2rem; padding-left: 1.1rem; }
+.aq-famille { font-weight: 700; margin: .5rem 0 0; }
+.aq-plus > summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: .4rem 0; }
+
+/* Les étiquettes d'un métier et les deux mots expliqués */
+.aq-puces, .aq-pastilles { display: flex; flex-wrap: wrap; gap: .45rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+.aq-pastilles li { border: 1px solid var(--border-strong); border-radius: 10px; padding: .35rem .7rem; }
+.aq-puce { border: 1.5px solid var(--accent); border-radius: 10px; padding: .4rem .75rem; font-weight: 700; display: flex; gap: .45rem; align-items: center; }
+.aq-mot { cursor: pointer; background: var(--bg-card); color: var(--text-strong); border: 1.5px solid var(--accent); border-radius: 10px; padding: .4rem .75rem; font-weight: 700; display: flex; gap: .45rem; align-items: center; text-align: left; }
+.aq-mot .bi, .aq-puce .bi { color: var(--accent); font-size: 1.15rem; }
+.aq-mot:hover, .aq-mot[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 24%, var(--bg-card)); }
+.aq-bulle { border: 2px solid var(--accent); border-radius: 12px; background: var(--accent-bg-subtle); padding: .65rem .85rem; margin: .55rem 0; }
+.aq-bulle p { margin: 0 0 .5rem; }
+.aq-acces { border: 1px solid var(--border-strong); border-left: 6px solid var(--accent); border-radius: 10px; padding: .55rem .75rem; margin: .45rem 0; font-size: 1.02rem; }
+
+/* Ce que France Travail ne dit pas */
+.aq-demander { display: flex; gap: .65rem; align-items: flex-start; background: var(--aq-ambre-fond); border: 2px solid var(--aq-ambre-bord); color: var(--aq-ambre-texte); border-radius: 12px; padding: .65rem .8rem; margin: .55rem 0; }
+.aq-demander .bi { font-size: 1.4rem; line-height: 1.2; }
+.aq-demander b { display: block; }
+.aq-legende { border: 1px solid var(--border-strong); border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; background: var(--bg-subtle); }
+
+/* Les familles du quotidien, chacune sa couleur */
+.aq-cat { --aq-c: var(--accent); border: 2px solid var(--aq-c); border-radius: 14px; margin: 1.1rem 0; overflow: hidden; background: var(--bg-card); }
+.aq-cat-taches { --aq-c: var(--aq-taches); }
+.aq-cat-publics { --aq-c: var(--aq-publics); }
+.aq-cat-lieux { --aq-c: var(--aq-lieux); }
+.aq-cat-horaires { --aq-c: var(--aq-horaires); }
+.aq-cat-conditions { --aq-c: var(--aq-conditions); }
+.aq-cat-savoirs { --aq-c: var(--aq-savoirs); }
+.aq-cat > h3 { margin: 0; padding: .6rem .8rem; display: flex; gap: .6rem; align-items: center; font-size: 1.15rem; font-weight: 800; color: var(--aq-c); background: color-mix(in srgb, var(--aq-c) 12%, transparent); border-bottom: 2px solid var(--aq-c); }
+.aq-cat > h3 .bi { font-size: 1.5rem; }
+.aq-cat-nb { margin-left: auto; border: 1.5px solid var(--aq-c); border-radius: 999px; min-width: 1.9rem; text-align: center; font-size: .9rem; padding: 0 .4rem; }
+.aq-cat-corps { padding: .5rem .6rem; }
+.aq-ligne { display: flex; align-items: center; gap: .7rem; border: 1px solid var(--border-strong); border-left: 6px solid var(--aq-c, var(--accent)); border-radius: 10px; padding: .6rem .65rem; margin: .55rem 0; background: var(--bg-card); }
+.aq-ligne.r-oui { border: 2px solid var(--aq-c, var(--accent)); border-left-width: 6px; }
+.aq-ligne.r-voir { border: 2px dashed var(--aq-c, var(--accent)); border-left: 6px solid var(--aq-c, var(--accent)); }
+.aq-ligne.r-non .aq-texte { opacity: .75; }
+.aq-num { flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid var(--aq-c, var(--accent)); color: var(--aq-c, var(--accent)); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.aq-texte { flex: 1; min-width: 0; font-size: 1.04rem; line-height: 1.35; }
+.aq-note { display: block; font-size: .85rem; font-weight: 700; color: var(--warning-strong); }
+.aq-note-facile { color: var(--success-strong); }
+.aq-suite { display: block; font-size: .85rem; font-weight: 700; color: var(--accent); }
+.aq-choix { display: flex; gap: .3rem; flex-shrink: 0; }
+.aq-choix .btn { white-space: nowrap; background: var(--bg-card); }
+.aq-choix .btn:hover { background: color-mix(in srgb, var(--accent) 30%, var(--bg-card)); border-color: var(--accent); color: var(--text-strong); }
+.aq-choix .btn[aria-pressed="true"], .aq-choix .btn[aria-pressed="true"]:hover { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; font-weight: 700; }
+
+@container (max-width: 620px) {
+  .aq-ligne { flex-wrap: wrap; }
+  .aq-ligne .aq-texte { flex-basis: calc(100% - 2.8rem); }
+  .aq-choix { flex-basis: 100%; }
+  .aq-choix .btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .82rem; line-height: 1.2; padding: .3rem .1rem; white-space: normal; }
+}
+
+/* Salaire */
+.aq-salaire { border: 2px solid var(--accent); border-radius: 14px; padding: .8rem 1rem; text-align: center; background: var(--accent-bg-subtle); }
+.aq-salaire strong { display: block; font-size: 1.75rem; font-weight: 800; color: var(--text-strong); }
+.aq-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .55rem; margin: .6rem 0; }
+.aq-chiffre { border: 1px solid var(--border-strong); border-radius: 12px; padding: .6rem; text-align: center; }
+.aq-chiffre strong { display: block; font-size: 1.4rem; font-weight: 800; }
+
+/* Ce métier et vous */
+.aq-bilan { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .6rem 0; }
+.aq-col { border: 1.5px solid var(--border-strong); border-radius: 10px; padding: .5rem .65rem; background: var(--bg-card); }
+.aq-col h4 { font-size: .95rem; font-weight: 800; margin: 0 0 .3rem; }
+.aq-col .aq-liste { margin: 0; font-size: .9rem; }
+
+/* Enquête métier */
+.aq-encadre { display: flex; gap: .6rem; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 10px; padding: .6rem .8rem; background: var(--accent-bg-subtle); }
+.aq-titre { font-size: 1.1rem; font-weight: 800; color: var(--text-strong); margin: 1.2rem 0 .35rem; }
+.aq-rubrique { margin: .9rem 0; }
+.aq-rubrique h4 { font-size: 1rem; font-weight: 800; margin: 0 0 .35rem; padding-bottom: .2rem; border-bottom: 2px solid var(--border-strong); }
+.aq-question { display: flex; gap: .6rem; align-items: flex-start; border: 1px solid var(--border-strong); border-radius: 10px; padding: .5rem .65rem; margin: .4rem 0; font-size: 1.02rem; }
+.aq-question .aq-num { width: 1.7rem; height: 1.7rem; font-size: .85rem; }
+.aq-question small { display: block; font-weight: 800; }
+.aq-question.aq-manque { background: var(--aq-ambre-fond); border: 2px solid var(--aq-ambre-bord); color: var(--aq-ambre-texte); }
+.aq-question.aq-manque .aq-num { border-color: var(--aq-ambre-bord); color: var(--aq-ambre-texte); }
+
+@container (max-width: 620px) { .aq-bilan, .aq-chiffres { grid-template-columns: 1fr; } }
+
+.aq-reglemente { margin-top: .9rem; }
+.aq-reglemente .aq-encadre { margin-bottom: .5rem; }
+
+/* 8. Demander à l'assistant en ligne */
+.aq-etape{border:2px solid var(--border-strong);border-radius:14px;padding:.7rem .85rem;margin:.8rem 0}
+.aq-etape > h3{font-size:1.08rem;font-weight:800;margin:0 0 .45rem}
+.aq-etape.fermee{border-style:dashed}
+.aq-choixq{display:flex;gap:.6rem;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-card);color:var(--text-strong);padding:.5rem .65rem;margin:.35rem 0}
+.aq-choixq:hover{background:color-mix(in srgb,var(--accent) 24%,var(--bg-card));border-color:var(--accent)}
+.aq-choixq .bi{font-size:1.2rem;color:var(--accent);line-height:1.25}
+.aq-choixq[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-bg-subtle);font-weight:700}
+.aq-message{font-weight:700}
+.aq-rayons .btn[aria-pressed="true"]{background:var(--accent-solide);border-color:var(--accent-solide);color:#fff}
+.aq-etape .pastille-selection:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
+.aq-texte-copie{white-space:pre-wrap;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-subtle);padding:.7rem .85rem;font-size:.95rem;margin:.4rem 0}
+@media (max-width:620px){.aq-etape .aq-actions .pastille-selection{flex:1 1 7rem;justify-content:center;padding-left:.4rem;padding-right:.4rem}}
+.aq-etiquette{display:inline-block;font-size:.8rem;font-weight:700;border-radius:8px;padding:.05rem .5rem;margin-left:.35rem;border:1px solid var(--border-strong);white-space:nowrap}
+.aq-etiquette-voir{background:var(--warning-bg-subtle,var(--bg-subtle));border-color:var(--warning,var(--border-strong))}
+.aq-etiquette-non{background:var(--danger-bg-subtle,var(--bg-subtle));border-color:var(--danger,var(--border-strong))}

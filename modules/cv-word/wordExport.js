@@ -69,6 +69,8 @@ function exporterCvWord(dossierSource, options) {
       setTimeout(attendre, 120);
     })();
   }).then(function (doc) {
+    // Mini CV : un peu de marge en bas avant d'écrire le Word (cvPdfPanneauReglages.js, _pdfMargePourWordA5).
+    try { if (doc.defaultView && typeof doc.defaultView._pdfMargePourWordA5 === 'function') { doc.defaultView._pdfMargePourWordA5(); } } catch (e) { /* le Word garde le rendu de l'aperçu */ }
     return WordExtracteur.extraireAsync(doc, { titre: 'CV ' + nomComplet, auteur: nomComplet });
   }).then(function (resultat) {
     return _cvWordChargerJsZip().then(function (JSZipClasse) { return WordPaquet.ecrireDocx(resultat.plan, JSZipClasse); }).then(function (octets) {

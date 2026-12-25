@@ -254,7 +254,7 @@ function _pdfMqCoordonnees(objetCV, composition, opts, ed) {
   ].filter(function (l) { return l.texte; }).map(function (l) {
     var texteCoord = ed ? ed('co:' + l.icone, l.texte) : _pdfEscaperHtml(l.texte);
     // Une adresse trop longue pour sa colonne passe à la ligne avant le « @ », jamais au milieu d'un mot (21/12/2026).
-    if (l.icone === 'email') { texteCoord = texteCoord.replace('@', '<wbr>@'); }
+    if (l.icone === 'email') { texteCoord = texteCoord.replace(/@(?=[^"<>]*(<|$))/, '<wbr>@'); }   // dans le texte affiché, jamais dans l'attribut qui le recopie
     if ((l.icone === 'telephone' && gras.telephone) || (l.icone === 'email' && gras.email)) { texteCoord = '<b>' + texteCoord + '</b>'; }
     return '<div>' + (iconesCoord ? _pdfIconeSvg(l.icone) : '') + texteCoord + '</div>';
   }).join('');
@@ -471,7 +471,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
     bandeauAvant = 'box-sizing: border-box; background: none !important; ' + (bordBandeau === 'filets' ? 'inset: 6px 0 4px; border-top: 5px solid var(--cv); border-bottom: 2px solid var(--cv);' : 'inset: 8px 24px 6px; border: 3px solid var(--cv);' + (bordBandeau === 'contourRond' ? ' border-radius: 16px;' : ''));
   } else if (enteteVague) {
     var pv = ['0 0', '100% 0'];
-    for (var iv = 36; iv >= 0; iv--) { pv.push(r2(iv / 36 * 100) + '% ' + r2(90 + 10 * Math.sin(iv / 36 * Math.PI * 6)) + '%'); }
+    for (var iv = 36; iv >= 0; iv--) { pv.push(r2(iv / 36 * 100) + '% calc(100% - ' + r2(16 - 14 * Math.sin(iv / 36 * Math.PI * 6)) + 'px)'); }   // creux fixes (30 px au plus, sous les 34 px de marge) : en % de la hauteur, un grand en-tête montait sur son texte
     polyHaut = 'polygon(' + pv.join(', ') + ')';
   }
   if (colVague) {
@@ -1515,7 +1515,8 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
     var ligCoord = ligE.coord || (d5 ? '1' : ligE.coord);   // empilee : coordonnees sur une seule ligne d'office
     var defs = d5 ? defs5 : d4 ? defs4 : (g === 'sobre-frise') ? { nom: { x: 34.3, y: 12, w: 36 }, coord: { x: 71, y: 12, w: 26 }, metier: { x: 34.3, y: 52, w: 36 }, accroche: { x: 34.3, y: 84, w: 62 } } : friseFam ? { nom: { x: 31, y: 0, w: 48 }, coord: { x: 31, y: 34, w: 41 }, metier: { x: 31, y: 122, w: 55 }, accroche: { x: 31, y: 154, w: 59 } } : {
       nom: { x: xt, y: mpx, w: r1(Math.min(30, 35 - xt)) },
-      coord: { x: xt, y: mpx + 30, w: r1(Math.min(30, 35 - xt)) },
+      // Colonne colorée à gauche : les coordonnées s'arrêtent 3 % avant son bord (la fin de l'adresse électronique passait en blanc sur blanc).
+      coord: { x: xt, y: mpx + 30, w: r1(Math.min(30, 35 - xt, (colVague && !colVagueDroite) ? Math.max(16, colVagueMm / 210 * 100 - xt - 3) : 30)) },
       metier: d2 ? { x: 55, y: mpx, w: r1(Math.min(40, 100 - mx - 55)) } : { x: xm3, y: mpx + 6, w: r1(Math.min(25, 61.5 - xm3)) },
       accroche: d2 ? { x: 55, y: mpx + 52, w: r1(Math.min(40, 100 - mx - 55)) } : { x: 62, y: mpx, w: r1(Math.min(33, 100 - mx - 62)) }
     };
@@ -2135,6 +2136,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
 '  .cv .pills-2col, .cv .pills-auto { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }  .cv .pills-2col .pill, .cv .pills-auto .pill { display: block; margin: 0 0 4px 0; }' +
 '  .cv .pills-2col > div:only-child, .cv .pills-auto > div:only-child { grid-column: 1 / -1; }' +
 '  .cv .pills-1col .pill { display: block; width: max-content; max-width: 100%; margin: 0 0 4px 0; }  .cv .pills-1col .pill.texte::after { content: ""; }' +
+'  .cv .pills-2col .pill.texte::after, .cv .pills-auto .pill.texte::after { content: ""; }' +   // une compétence par ligne : pas de point de séparation en fin de ligne
 '  .cv .pills-puces .pill.texte::after { content: ""; }  .cv .pills-puces .pill.texte::before { content: var(--puce, "\\2022 "); }' +
 // TACHE (P10, retour Denis 2026-09-28) : "Competences en action" force 2 colonnes en Mixte (voir blocThemes) -- classe
 // dediee, differente de liste-2col qui attend des <div> (blocListe) et non des <ul>/<li> groupes par theme.
@@ -2169,11 +2171,11 @@ cssPuces +
 // FRISE SOBRE (etape 7, 2026-10-21, exemples 5 et 7 de Denis) : fond blanc, une couleur, pas de coins colores, colonne gris clair, nom dans un bandeau sombre pleine largeur (formes de bandeau comme les autres : meme pseudo-element), puces rondes, dates en italique.
 (g === 'sobre-frise' ?
   '  .cv-frise.frise-sobre { --bn: color-mix(in srgb, var(--cv) 22%, #20262e); }' +
-  '  .frise-sobre .fr-lat { background: #eceef2; padding-top: 112px; }' +
+  '  .frise-sobre .fr-lat { background: #eceef2; padding-top: max(112px, calc(var(--tete-bas, 0px) + 12px)); }' +   // jamais sous le bandeau : grand titre ou CV court, il descend bien plus bas que 112px
   '  .frise-sobre .fr-lat h3 { color: #3a4452; }  .frise-sobre .fr-lat .coord, .frise-sobre .fr-lat .fr-b { color: #1f2933; }' +
   '  .frise-sobre .fr-photo { margin-top: 0; }' +
   '  .frise-sobre .fr-main { padding-top: 0; }' +
-  (enteteLibre ? '  .frise-sobre.frise-libre .fr-lat { padding-top: 138px; }' : '') +   // en-tete libre : le bandeau est plus haut (et reglable), la photo commence dessous
+  (enteteLibre ? '  .frise-sobre.frise-libre .fr-lat { padding-top: max(138px, calc(var(--tete-bas, 0px) + 12px)); }' : '') +   // en-tete libre : le bandeau est plus haut (et reglable), la photo commence dessous
   '  .cv-frise.frise-sobre .fr-bandeau.large { width: 210mm; margin-left: calc(-65.1mm - 26px); }' +   // pleine largeur de la page (210 mm), la colonne de droite commençant à 31 % + 26 px de marge
   '  .frise-sobre .fr-bandeau { position: relative; z-index: 2; background: var(--bn); color: #ffffff; padding: 18px 26px 14px calc(65.1mm + 26px); margin-bottom: 16px; min-height: 90px; }' +
   '  .frise-sobre .fr-bandeau.libre { padding: 0 !important; margin-bottom: 16px; }' +
@@ -2445,6 +2447,7 @@ cssPuces +
 '  .cv .pills-2col, .cv .pills-auto { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }  .cv .pills-2col .pill, .cv .pills-auto .pill { display: block; margin: 0 0 4px 0; }' +
 '  .cv .pills-2col > div:only-child, .cv .pills-auto > div:only-child { grid-column: 1 / -1; }' +
 '  .cv .pills-1col .pill { display: block; width: max-content; max-width: 100%; margin: 0 0 4px 0; }  .cv .pills-1col .pill.texte::after { content: ""; }' +
+'  .cv .pills-2col .pill.texte::after, .cv .pills-auto .pill.texte::after { content: ""; }' +   // une compétence par ligne : pas de point de séparation en fin de ligne
 '  .cv .pills-puces .pill.texte::after { content: ""; }  .cv .pills-puces .pill.texte::before { content: var(--puce, "\\2022 "); }' +
 // TACHE (P10, retour Denis 2026-09-28) : "Competences en action" force 2 colonnes en Mixte (voir blocThemes) -- classe
 // dediee, differente de liste-2col qui attend des <div> (blocListe) et non des <ul>/<li> groupes par theme.
@@ -2458,6 +2461,7 @@ cssPuces +
 '  .cv .pill.texte:last-child::after { content: ""; }' +
 '  .cv .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }' +
 '  .cv .paire.trois { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }' +
+'  .cv .paire .pill.texte { display: block; }  .cv .paire .pill.texte::after { content: ""; }' +   // bloc étroit côte à côte : une compétence par ligne, sans point qui reste en fin de ligne
 '  .cv .bloc-fond { background: var(--cv); color: #fff; border-radius: 6px; padding: 2px 12px 10px; margin-top: 13px; }' +
 '  .cv.degr .bloc-fond { background: linear-gradient(135deg, var(--cv), var(--cv2)); }' +
 '  .cv .bloc-fond h2 { color: #fff; border-bottom-color: rgba(255,255,255,.4); margin-top: 8px; }' +
@@ -2467,6 +2471,7 @@ cssPuces +
 '  .cv.degr .col-fond { background: linear-gradient(165deg, var(--cv), var(--cv2)); }' +
 '  .cv .col-fond h2 { color: #fff; border-bottom-color: rgba(255,255,255,.4); }' +
 '  .cv .col-fond .pill { background: rgba(255,255,255,.2); color: #fff; }' +
+'  .cv .col-fond .pill.texte { padding: 1px 7px; margin-bottom: 4px; }  .cv .col-fond .pill.texte::after { content: ""; }' +   // en pastille grisée dans la colonne : pas de point de séparation à l\'intérieur
 '  .cv .col-fond .meta { color: rgba(255,255,255,.85); }' +
 '  .cv .tete-fond { background: var(--cv); color: #fff; }' +
 '  .cv.degr .tete-fond { background: linear-gradient(135deg, var(--cv), var(--cv2)); }' +
@@ -2565,7 +2570,7 @@ cssPuces +
 '  .cv .icone-titre .icone-ligne { width: 0.55em; height: 0.55em; margin: 0; stroke: #fff; }' +
 '  .cv.titres-pastille h2 { border-bottom: 0; padding-bottom: 0; color: #1b1b1b; }' +
 '  .cv.titres-pastille h2::before { display: none; }' +
-'  .cv.pille .item > .ligne { background: var(--cv); border-radius: 999px; padding: 4px 12px; align-items: center; color: #fff; }' +
+'  .cv.pille .item > .ligne { background: var(--cv); border-radius: 15px; padding: 4px 14px; align-items: center; color: #fff; }' +
 '  .cv.pille .item > .ligne .dates { color: rgba(255,255,255,.85); }' +
 '  .cv.pille .col-fond .item > .ligne { background: rgba(255,255,255,.22); }' +
 '  .cv .ent-ameliore { font-weight: 600; }' +
@@ -2678,9 +2683,9 @@ cssPuces +
   '  .cv.edito-large .accroche-large { margin: 6px 0 10px; }' +
   '  .cv.edito-large h2 { text-transform: uppercase; font-weight: 400; font-size: 1.45em; letter-spacing: .5px; color: var(--cv); border-bottom: 0 !important; }' +
   '  .cv.edito-large.edito-serif h2 { font-family: Georgia, "Times New Roman", serif; }' +
-  '  .cv.edito-large .corps.deux > div:first-child h2 { font-size: 1.05em; letter-spacing: 0; }' +
+  '  .cv.edito-large .corps.deux > div:first-child h2 { font-size: min(1.05em, 18px); letter-spacing: 0; }' +
   '  .cv.edito-large.edito-inv .corps.deux > div:first-child h2 { font-size: 1.45em; letter-spacing: .5px; }' +
-  '  .cv.edito-large.edito-inv .corps.deux > div:last-child h2 { font-size: 1.05em; letter-spacing: 0; }' : '') +
+  '  .cv.edito-large.edito-inv .corps.deux > div:last-child h2 { font-size: min(1.05em, 18px); letter-spacing: 0; }' : '') +
 (chrono ? (allure === 'sobre' ? '  .cv.chrono.col-vague-g::before, .cv.chrono.col-vague-d::before { background: var(--pale); }' : '') +
   '  .cv.chrono .item-chrono { display: grid; grid-template-columns: 25mm 1fr; column-gap: 3mm; position: relative; }' +
   '  .cv.chrono .cdates { text-align: right; color: var(--cv); font-size: .92em; line-height: 1.3; }' +
@@ -2974,12 +2979,18 @@ function _pdfMqApresRenduEntete(feuille) {
     if (cooB5) { if (t.getAttribute('data-posc') !== '1') { cooB5.style.top = y5 + 'px'; } y5 = Math.max(y5, cooB5.offsetTop + cooB5.offsetHeight + 8); }
     if (accB5 && t.getAttribute('data-posa') !== '1') { accB5.style.top = y5 + 'px'; }
   }
+  // Titre trop large pour sa place (colonne elargie au maximum) : la taille baisse d'un cran a la fois, pour qu'aucun mot ne sorte de la feuille (vu le 25/12 : « BOULANG... »).
+  var metB = qb('metier');
+  if (metB) {
+    var metT = metB.querySelector('.metier') || metB, k = parseFloat(metB.style.getPropertyValue('--k')) || 1;
+    for (var i = 0; i < 14 && metT.clientWidth > 0 && metT.scrollWidth > metT.clientWidth + 1 && k > 0.4; i++) { k = Math.round((k - 0.05) * 100) / 100; metB.style.setProperty('--k', k); }
+  }
   if (t.getAttribute('data-hfixe') === '1') { _pdfMqColonneSousEntete(feuille, t); return; }
   var maxB = 0;
   Array.prototype.forEach.call(t.querySelectorAll('.blc'), function (b) { maxB = Math.max(maxB, b.offsetTop + b.offsetHeight); });
   var besoin = maxB + 12;
   if (t.classList.contains('tete-diag')) { besoin = Math.max(besoin, Math.ceil(maxB / 0.74) + 4); }
-  if (t.classList.contains('tete-vague')) { besoin = Math.max(besoin, Math.ceil(maxB / (t.classList.contains('tete-zone76') ? 0.76 : 0.8)) + 4); }
+  if (t.classList.contains('tete-vague')) { besoin = Math.max(besoin, maxB + 34, Math.ceil(maxB / (t.classList.contains('tete-zone76') ? 0.76 : 0.8)) + 4); }
   t.style.height = Math.max(parseInt(t.getAttribute('data-h0'), 10) || 172, besoin) + 'px';
   _pdfMqColonneSousEntete(feuille, t);
 }

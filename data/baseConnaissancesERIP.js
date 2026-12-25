@@ -227,7 +227,7 @@ function rechercherBaseConnaissances(texte) {
   // Metiers
   // Les fiches generees du ROME (niveau 'rome') ne figurent pas ici : leurs intitules arrivent par le repertoire elargi (js/app.js), mieux classes
   // et en nombre limite ; sinon une recherche comme « agent » afficherait une centaine de cartes (import du ROME, consigne 263).
-  var metiersTrouves = (BASE_CONNAISSANCES_ERIP.metiers || []).filter(function (m) { return m.niveau !== 'rome' && correspond(m.nom); });
+  var metiersTrouves = (BASE_CONNAISSANCES_ERIP.metiers || []).filter(function (m) { return m.niveau !== 'rome' && (correspond(m.nom) || (!!m.aussiPour && q.indexOf(m.aussiPour) === 0)); });
   if (metiersTrouves.length) { resultats.push({ categorie: 'Métiers', icone: '💼', resultats: metiersTrouves, type: 'metier' }); }
 
   // Competences (savoir-faire) et Savoir-etre : issues de categorieCompetence

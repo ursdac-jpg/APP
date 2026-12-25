@@ -47,7 +47,7 @@ var FM_TABLE_DIPLOMES = [
   [/aide-soignant|\bdeas\b/i, ['J1501']],
   [/petite enfance|aepe/i, ['K1307', 'K1308', 'K1310']],
   [/auxiliaire de pu[ée]riculture/i, ['J1304']],
-  [/propret[ée]|nettoyage|agent d.entretien/i, ['K2204']],
+  [/propret[ée]|nettoyage|agent d.entretien/i, ['K2205']],
   [/s[ée]curit[ée]|ssiap/i, ['K2504', 'K2509']],
   [/logistique|magasinier|cariste|pr[ée]parateur de commandes|manutention/i, ['N1105', 'N4120']],
   [/conducteur routier|transport routier|livraison/i, ['N4105', 'N4121']],

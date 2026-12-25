@@ -362,6 +362,15 @@
 .bouton-externe-bloc { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
 .bouton-externe-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
 .bouton-externe { text-align: left; white-space: normal; }
+/* Un bouton qui ouvre un autre site se reconnaît partout à la même forme : contour violet en pointillés (consigne 1080, 25/12/2026). La forme compte autant que
+   la couleur : les boutons qui restent dans l'application gardent leurs couleurs et un contour plein. Les boutons des assistants gardent le vert et le bleu. */
+:root { --sortie-texte: #3C3489; --sortie-bord: #534AB7; --sortie-fond: #EEEDFE; }
+[data-theme="sombre"] { --sortie-texte: #DCD9FA; --sortie-bord: #AFA9EC; --sortie-fond: #2B2660; }
+a.bouton-externe, a.btn[target="_blank"][href^="http"], a.comprendre-le-cadre-digest-btn-source[href^="http"],
+a.comprendre-les-chiffres-pastille[target="_blank"][href^="http"], a.nv-chf-srcb[href^="http"] { color: var(--sortie-texte); background-color: var(--sortie-fond); border: 2px dashed var(--sortie-bord); }
+a.bouton-externe:hover, a.bouton-externe:focus, a.btn[target="_blank"][href^="http"]:hover, a.btn[target="_blank"][href^="http"]:focus,
+a.comprendre-le-cadre-digest-btn-source[href^="http"]:hover, a.comprendre-les-chiffres-pastille[target="_blank"][href^="http"]:hover, a.nv-chf-srcb[href^="http"]:hover {
+  color: var(--sortie-texte); background-color: color-mix(in srgb, var(--sortie-bord) 28%, var(--bg-card)); border-color: var(--sortie-bord); }
 
 /* TACHE (retour utilisateur : "taille de texte ajustable... option pour la
    lisibilité, choisir entre Arial, Times New Roman et un autre style") :
@@ -1078,7 +1087,7 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
   border-radius: 999px; padding: 0.34rem 0.9rem 0.34rem 0.7rem;
   cursor: pointer; white-space: nowrap;
 }
-.btn-revoir-module:hover { background: var(--accent-bg); }
+.btn-revoir-module:hover { background: var(--accent-bg-subtle); }
 .btn-revoir-module .bi { color: var(--accent-texte); }
 .btn-revoir-module[disabled] { opacity: 0.45; cursor: default; pointer-events: none; }
 /* Note affichee une seule fois (par personne), refermable. Retour Denis
@@ -6571,6 +6580,10 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
 .fiche-metier .fm-titre { text-align: center; margin: 1.4rem 0 .4rem; }
 .fiche-metier .fm-initiale { font-size: 1.45em; line-height: 1; }
 .fm-secteur { text-align: center; color: var(--text-muted); margin: 0 0 .4rem; }
+/* Entrée par un autre nom de la même fiche officielle (consigne 1090). */
+.fiche-metier .fm-commun { max-width: 44rem; margin: .6rem auto; border-left: 3px solid var(--accent); background: var(--accent-bg-subtle); color: var(--text-strong); border-radius: 0 10px 10px 0; padding: .6rem .9rem; }
+/* Les paragraphes d'une page sont limités à 52em : une ligne centrée garde donc des marges égales, sinon elle se décale à gauche du titre. */
+.fiche-metier :is(.fm-secteur, .fm-actions-bas p, p.text-center) { margin-left: auto; margin-right: auto; }
 .fm-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .8rem 0 1.4rem; }
 .fm-aide { font-size: var(--t-petit); color: var(--text-muted); margin: 0 0 .5rem; }
 .fm-actions-bas { text-align: center; margin: 1.4rem 0 1rem; }
@@ -6599,7 +6612,7 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
 .candidater-page .bloc-depli-corps > .grille-objectif:first-child { margin-top: .7rem; }
 .fm-liste { margin: 0 0 .4rem; padding-left: 1.2rem; }
 .fm-famille { font-weight: 700; margin: .8rem 0 .2rem; }
-.fm-acces { border-left: 3px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 10px 10px 0; padding: .6rem .9rem; }
+.fm-acces { white-space: pre-line; border-left: 3px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 0 10px 10px 0; padding: .6rem .9rem; }
 .fm-colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
 .fm-colonne { border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; background: var(--bg-subtle); }
 .fm-colonne-titre { font-size: var(--t-moyen); font-weight: 800; display: flex; align-items: center; gap: .5rem; margin: 0 0 .2rem; }
@@ -6723,6 +6736,10 @@ body.repli-droite :is(#btnCarnet, #btnJournalParcours, #btnComparerPanier).br-so
   :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-place-3 { left: 158px; }
 }
 body.br-nv-sorti #flechePastille { display: none; }
+/* Un bouton du haut est à l’écran (porte-voix sorti seul, ou rangée ouverte) : ce qui se trouve à sa place passe en dessous, pour que les deux se touchent sans gêne (Denis, 24/12/2026).
+   Concernés : les boutons « Retour » du Lexique, le fil de parcours en haut d’une fiche métier et le bandeau « Votre département » de « Qui fait quoi ». Un nouvel élément placé en haut à gauche d’une page s’ajoute à ces deux listes. */
+body:not(.repli-gauche) :is([id^="lexiqueRetour"], .fiche-metier .fil, .comprendre-le-cadre-territoire:has([data-mt-changer-departement])),
+body:has(:is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-sorti) :is([id^="lexiqueRetour"], .fiche-metier .fil, .comprendre-le-cadre-territoire:has([data-mt-changer-departement])) { margin-top: 3.8rem; }
 /* Les dernières secondes avant de se ranger, le bouton se remplit de bleu clair vers le côté où il part (consigne 1021) : ceux de gauche de droite à gauche, les autres de gauche à droite. La part remplie (--br-part) est posée par modules/boutons-repliables. « body » devant : sinon le fond de survol d’un bouton (carnet.css, chargé après) efface le bleu. */
 body :is(#btnPreferencesAffichage, #btnAide, #btnSessionTransfert, #btnNouveautes).br-remplit { background-image: linear-gradient(to left, color-mix(in srgb, var(--accent) 22%, transparent) var(--br-part), transparent var(--br-part)); }
 body :is(#btnIntroduction, #btnCarnet, #btnJournalParcours, #btnComparerPanier).br-remplit { background-image: linear-gradient(to right, color-mix(in srgb, var(--accent) 22%, transparent) var(--br-part), transparent var(--br-part)); }
@@ -7387,9 +7404,9 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
   .choix-ia-etiq .quoi { display: none; }
   .choix-ia-colonne-pastilles .pastille-selection { flex-direction: row !important; gap: .3rem; }
   .choix-ia-conseil + .bilan-choix-ia .assist-sous { display: none; }
-  /* Modèles de lettre : tuiles un peu plus larges (toujours deux par rangée), pour que leur nom tienne sur une ligne. */
-  button[data-gabarit-lettre] { width: 9.4rem !important; }
-  button[data-gabarit-lettre] > div { white-space: nowrap; font-size: .8125rem; }
+  /* Modèles de lettre : deux par rangée (grille du panneau) ; marges serrées et nom un peu plus petit, pour qu'il tienne sur une ligne. */
+  button[data-gabarit-lettre] { padding-left: .1rem !important; padding-right: .1rem !important; }
+  button[data-gabarit-lettre] > div { white-space: nowrap; font-size: .75rem; }
   /* « Responsable du recrutement » : le bouton passe à la ligne suivante plutôt que de se plier en deux. */
   #lettreDestChoix > .jeton { white-space: nowrap; }
 }
@@ -7475,3 +7492,11 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 [data-theme="sombre"] :where(.form-control, textarea, input)::placeholder { color: var(--text-muted); opacity: 1; }
 [data-theme="sombre"] :where(.form-control, .form-select, textarea, select, input):focus { background-color: var(--bg-card); color: var(--text-strong); }
 [data-theme="sombre"] :where(.form-control, .form-select, textarea, input):where(:disabled, [readonly]) { background-color: var(--bg-hover); }
+
+/* Les noms d’un métier sur sa fiche, chacun avec son bouton d’offres (consigne 1100). */
+.fm-lieux { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .6rem 0; }
+.fm-noms-liste { list-style: none; margin: .4rem 0; padding: 0; }
+.page-catalogue-contenu .fm-noms-liste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .45rem 0; border-bottom: 1px solid var(--border); max-width: none; }
+.fm-noms-autres[open] .fm-plus, .fm-noms-autres:not([open]) .fm-moins { display: none; }
+.carte-metier-proches { color: var(--text-muted); }
+.carte-metier-proches b { color: var(--text-strong); }

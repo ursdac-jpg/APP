@@ -749,7 +749,11 @@ function _formesDecoSansClic(doc) {
   doc.__formesDecoSansClicJusqua = Date.now() + 500;
   if (!doc.__formesDecoSansClicBranche) {
     doc.__formesDecoSansClicBranche = true;
-    doc.addEventListener('click', function (ev) { if (Date.now() < (doc.__formesDecoSansClicJusqua || 0)) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    // Seuls les clics sur la page du CV sont arretes : les commandes cachees de l'apercu, pressees par le panneau (« Sobre », « Creatif »), se perdaient juste apres un dessin (25/12/2026).
+    doc.addEventListener('click', function (ev) {
+      if (Date.now() >= (doc.__formesDecoSansClicJusqua || 0) || !(ev.target && ev.target.closest && ev.target.closest('.page-a4, .page-a5, #conteneurPage, .zone-apercu'))) { return; }
+      ev.stopPropagation(); ev.preventDefault();
+    }, true);
   }
 }
 function _formesDecoGeste(pageEl, i, rappels, mode, e) {

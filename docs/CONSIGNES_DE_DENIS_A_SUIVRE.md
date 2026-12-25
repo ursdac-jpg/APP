@@ -2051,6 +2051,7 @@ Demande de Denis : quand la personne demande un tirage au hasard (figures géom�
 STATUT (22/12/2026) : noté seulement. À traiter EN DEUXIÈME TEMPS, après la vérification de lecture des PDF des cinq modèles (consigne 1030). Avant de coder : auditer le tirage actuel (dé, figures, compositions), maquette et questions à Denis.
 
 STATUT (22/12/2026, consigne 1030, vérification de lecture) : faite, rapport dans docs/VERIFICATION_LECTURE_PDF_2026-12-22.md, outil scripts/rendu/verifierLecturePdf.js. Aucune information ne se perd ; trois défauts réels corrigés (Affiche A5 sans coordonnées, courriel coupé sur le Journal A5, page blanche en A4 une page pour Bento et Plan de métro). Reste un risque moyen sur Journal, Bento, Affiche et Rivière (titres espacés, titres séparés de leur contenu, nom pas en tête pour Bento et Affiche) : Denis a demandé zéro changement d'apparence ; suite proposée = remettre l'ordre du texte sans toucher au dessin, puis une mention « envoyer par courriel ou en main propre » pour ce qui reste risqué. En attente de l'accord de Denis.
+STATUT (24/12/2026) : tirage audité ; un défaut corrigé (le resserrage d’un modèle « PDF seulement » restait sur les suivants, commit `9172f815`) ; sur un CV rempli, les 45 modèles essayés remplissent la page ; sur un CV court, 13 sur 48 habillent le bas. Maquette `docs/MAQUETTE_DE_CV_COURT_2026-12-24.html`, rien d’autre de codé. Denis (24/12) : PAS de liste restreinte, les mêmes modèles quelle que soit la longueur du CV ; la mise en page doit remplir la feuille. Essai hors application : répartir la place libre remplit 46 modèles sur 48 à 80 % et plus sur un CV court (les deux à frise : 75 %). Avant / après : `docs/MAQUETTE_DE_CV_COURT_2026-12-24.html`. Denis : « Oui, toute seule ». FAIT le 24/12 (`modules/cv-pdf-html/cvPdfRemplirPage.js`) : écran, grand aperçu, PDF et Word. La page reste telle quelle si les espaces sont serrés ou le texte réduit à la main. Fermeture à confirmer par Denis.
 OUVERT au 24/12/2026 : voir `docs/RESTE_A_FAIRE_2026-12-24.md`.
 
 ## Consigne 1032 (22/12/2026) : finir le reste du chantier des modèles, proposer d'autres modèles, vérifier la récolte du 87
@@ -2185,8 +2186,7 @@ STATUT : FERMÉ le 24/12/2026, validé par Denis (« Oui, continuer »). Voir la
 
 Denis : pour les fiches d’entretien, d’autres présentations et des phrases plus simples à mémoriser ; pour la lettre de motivation, davantage de présentations.
 
-STATUT (24/12/2026) : fiche d’entretien FAITE (quatre présentations au choix, voir consigne 1057). Fiche de « Mon entretien avancé » FAITE le même jour, fermée par Denis (« Oui, fermée »), commit `61252a10` ; fiches de « Un CV, plusieurs métiers » FAITES le même jour, fermées par Denis (« Oui, fermée »), commit `7e9c6eb5`. Les fiches d’entretien sont donc toutes faites ; restent la variété des lettres et les phrases plus courtes. « Mes résultats » (synthèse, plan, ce qui compte) FAIT le même jour sur « Oui, coder », fermé par Denis (« Oui, fermée »), commit `d8a54d7d`. Restent les lettres, et des phrases plus courtes dans la fiche : elles demandent sans doute de modifier la demande à l’assistant en ligne, à soumettre à Denis avant d’y toucher. Le 24/12 : maquette de six présentations de lettre (`docs/MAQUETTE_LETTRES_NOUVELLES_2026-12-24.html`), rien de codé.
-OUVERT au 24/12/2026 : voir `docs/RESTE_A_FAIRE_2026-12-24.md`.
+STATUT (24/12/2026) : fiche d’entretien FAITE (quatre présentations au choix, voir consigne 1057). Fiche de « Mon entretien avancé » FAITE le même jour, fermée par Denis (« Oui, fermée »), commit `61252a10` ; fiches de « Un CV, plusieurs métiers » FAITES le même jour, fermées par Denis (« Oui, fermée »), commit `7e9c6eb5`. Les fiches d’entretien sont donc toutes faites ; restent la variété des lettres et les phrases plus courtes. « Mes résultats » (synthèse, plan, ce qui compte) FAIT le même jour sur « Oui, coder », fermé par Denis (« Oui, fermée »), commit `d8a54d7d`. Restent les lettres, et des phrases plus courtes dans la fiche : elles demandent sans doute de modifier la demande à l’assistant en ligne, à soumettre à Denis avant d’y toucher. Le 24/12 : maquette de six présentations de lettre (`docs/MAQUETTE_LETTRES_NOUVELLES_2026-12-24.html`). Le 24/12, sur « Les quatre conseillées » : Les initiales, Centrée, Le fil de couleur et Le poste en bandeau ajoutées (douze au total), essayées en PDF et dans Word. Phrases plus courtes : sur « Fiche rapide », paragraphe ajouté à la demande de la fiche rapide, essayé avec ChatGPT sur un profil inventé (10 mots par phrase au lieu de 16, mêmes quantités) ; la demande de l’entraînement n’a pas changé. FERMÉE le 24/12/2026, validée par Denis (« Oui, fermée »), commits `6c6c7dcb` et `d396eb49`.
 
 ## Consigne 1053 (24/12/2026) : regarder ce qui a bougé depuis la veille
 
@@ -2290,11 +2290,164 @@ STATUT (24/12/2026) : close. Faites et vérifiées dans le navigateur. Le mot pr
 
 STATUT (24/12/2026) : close. Quatre corrigés et vérifiés dans le navigateur, le cinquième (« Mon plan ») l’était déjà depuis le 19/12. Limites notées dans `docs/RESTE_A_FAIRE_2026-12-24.md`, section 3.
 
+## Consigne 1069 (24/12/2026) : Hello Work, CPF et reconversion
+
+> « Est-ce que tu peux regarder sur le site de Hello Work [...] Il y a un article. On regarde s'ils font régulièrement des publications et s'il y a des choses qu'on pourrait utiliser pour nous comme fiche. »
+
+STATUT (24/12/2026) : regardé, rien modifié dans l'application. Hello Work publie souvent (100 articles du 09/11 au 24/12) : utile pour repérer des sujets, pas comme source (l'article du 31/08 sur le financement dit encore que les demandeurs d'emploi ne paient rien sur le compte formation). Seule lacune trouvée : aucune fiche sur la période de reconversion (le Lexique seul). Source officielle relevée : https://travail-emploi.gouv.fr/la-periode-de-reconversion (mise à jour le 09/11/2026). Fiche à décider par Denis.
+
+## Consigne 1070 (24/12/2026) : métiers, le quotidien et des propositions à portée
+
+> « Il va falloir vraiment qu'on améliore [...] une journée type pour chaque métier [...] faire des ponts entre ces deux-là [...] Le but, c'est de ne pas inhiber quelqu'un [...] que tu me fasses ton retour, tes suggestions, tes propositions »
+
+STATUT (24/12/2026) : avis rendu, puis « Faire la maquette » : `docs/MAQUETTE_AU_QUOTIDIEN_METIERS_2026-12-24.html` construite et essayée. Rien codé dans l’application ; en attente des choix de Denis. Suivi : `docs/CHANTIER_METIERS_QUOTIDIEN_ET_PROPOSITIONS_2026-12-24.md`.
+
+Retour sur la maquette (24/12/2026) : « A, trois boutons » ; au survol des boutons, texte blanc sur fond blanc (corrigé) ; journée type jugée incomplète (partielle) ; « La fiche officielle ne le précise pas » pas comprise (reformulée).
+Puis (24/12/2026) : ajouter une vraie enquête métier (questionnaire, manques propres au métier, encouragement) : ajoutée à la maquette, plan de codage dans le suivi, rien codé dans l’application.
+Puis (24/12/2026) : Denis donne ses deux formulaires d’enquête métier (tronc commun, plus des questions pour ce que l’application n’a pas) : repris dans la maquette.
+Puis (24/12/2026) : « la partie qui ne dit pas » d’une autre couleur, lignes plus distinctes, introduction, pas de doublon, accès et quotidien bien plus développés, fourchette de salaire, Parcouréo ; version courte, « Garder mes avis » et « années de pratique » plus tard : d’accord. Fait dans la maquette, rien codé ; accès tronqué de 717 fiches corrigé dans l’application.
+Puis (24/12/2026), avant de coder : mettre le maximum d’informations dans la maquette ; introduction du métier bien plus longue ; salaire et chiffres ; « métier réglementé » et « métier d’avenir » expliqués et dans le Lexique ; dire d’où vient chaque information ; une question toute prête, simple, pour l’assistant en ligne (avenir, automatisation, demande, exigence, évolution, offres). Ensuite le même format pour tous les métiers proposés, et des propositions de métiers plus précises, moins aléatoires (recommandations attendues).
+Puis (24/12/2026) : les deux mots en infobulle, puis « en savoir plus » vers le Lexique avec un second niveau ; boutons d’avis plus foncés au survol ; dire qui vérifie « À vérifier » ; un seul renvoi France Travail, dans le premier bloc ; assistant en ligne : une quinzaine de questions à choisir plus un champ libre, assistants bloqués tant que rien n’est choisi, plus de bouton « Copier » (le clic sur l’assistant copie), réponse demandée lisible et illustrée, dire qu’elle n’est pas reprise par l’application, bouton des offres prérempli (métier et département).
+Puis (24/12/2026) : avertissement moins tranchant (plus de « personne ne connaît l’avenir avec certitude ») ; une question libre compte si elle porte un « ? » ; le point 2 grisé tant qu’aucune question ; ville non obligatoire quand le département est connu, avec un périmètre de 10, 30 ou 50 km repris dans la question ; ChatGPT sur fond vert (sans compte), les autres sur bleu clair (compte), avec l’explication ; « Lire ce qui sera copié » gardé. « On pourra commencer à coder. »
+Puis (24/12/2026) : première lettre en majuscule pour la ville et pour les questions écrites ; le point 2 (département, ville, périmètre) reste toujours accessible, car il sert aussi à la recherche des offres ; seul le point 3 (assistants) est bloqué sans question.
+
+## Consigne 1071 (24/12/2026) : créer la fiche sur la période de reconversion
+
+> « Oui, crée-la »
+
+STATUT (24/12/2026) : faite et mise en ligne (envoi e513464a). Fiche `former-periode-de-reconversion` (rayon « Se former » et « Les aides »), d'après Service Public et le ministère du Travail, renvoi depuis la fiche du projet de transition professionnelle, relecture programmée au 24/06/2027. Vérifiée dans le navigateur en taille téléphone.
+
+## Consigne 1072 (24/12/2026) : Hello Work ajouté à la lecture du lundi
+
+> « Oui, ajoute-le »
+
+STATUT (24/12/2026) : faite. Noté dans `.claude/commands/veille.md` (« La parole du terrain »), pour repérer des sujets seulement, hors de la liste publique « En discussion ».
+
+## Consigne 1073 (24/12/2026) : « Retour à la recherche » du Lexique passe sous le porte-voix
+Lorsque le bouton des Nouveautés est sorti, « Retour à la recherche » doit passer en dessous, pour que les deux se cliquent facilement, sur téléphone aussi.
+Puis : partout où le même comportement se retrouve, même décision.
+STATUT (24/12/2026) : fait sur les « Retour » du Lexique, le fil de parcours des fiches métiers et le bandeau « Votre département » de « Qui fait quoi » (règle dans `css/style.css`).
+
+## Consigne 1074 (24/12/2026) : fiche métier, salaire et métiers réglementés
+Salaire : l’afficher quand nous l’avons, sinon renvoyer vers France Travail (fait pour les 3 métiers relevés ; source pour tous repérée à la Dares, téléchargement à autoriser). Métiers réglementés : Denis suit la recommandation, un encadré avec un bouton vers l’annuaire de l’INPI sur chacun (fait), puis des encadrés précis vérifiés par lots (à faire).
+
+## Consigne 1075 (24/12/2026) : les informations de France Travail dans l’application
+Plutôt que de renvoyer vers France Travail (salaires d’abord), Denis veut les informations directement dans l’application. Piste vérifiée : API « Marché du travail », compte francetravail.io à créer par Denis.
+STATUT (25/12/2026) : FAIT pour les métiers, France entière (salaires, offres, difficulté à recruter ; fiche fermée au public). Le territoire suit la consigne 1076.
+
+## Consigne 1076 (24/12/2026) : trois autres données de France Travail, dans cet ordre
+Denis prend les trois pistes proposées : 1) accès à l’emploi après une formation, 2) le territoire, 3) le retour à l’emploi par métier recherché. La formation d’abord, les deux autres ensuite. Détail : `docs/IDEES_A_RECLASSER.md`, « Autres données de France Travail ».
+STATUT (25/12/2026) : 1) la formation est FAITE sur la fiche métier (par domaine de formation : France Travail ne le donne pas par métier ; fiche fermée au public). 2) le territoire et 3) le retour à l’emploi par métier : à faire.
+
+## Consigne 1077 (25/12/2026) : le but de la fiche, des suggestions de métiers plus pertinentes
+Toutes les informations ajoutées aux métiers (tâches, conditions, horaires, accès, niveau demandé, avis « Ça me va » ou « Pas pour moi ») doivent ensuite servir à rendre les suggestions de métiers plus pertinentes, selon les choix et les décisions de la personne.
+STATUT (25/12/2026) : à faire après la fiche (niveau d’accès réaliste, choix refusés pris en compte partout, loisirs vraiment pratiqués, suggestions en trois groupes). Proposition à valider avant de coder.
+
+## Consigne 1078 (25/12/2026) : les autres données de France Travail pour compléter les fiches
+Denis demande si les API « Fiches métiers », « Contexte de travail » ou d’autres apportent des informations que nos fiches n’ont pas.
+STATUT (25/12/2026) : comparé avec le paquet ROME du poste (même source) : rien de neuf en compétences ni en contextes de travail ; restent les types d’entreprises et secteurs qui emploient chaque métier, non affichés. Ajout proposé à Denis.
+
+## Consigne 1079 (25/12/2026) : les trois boutons « Ça me va / À vérifier / Pas pour moi », explication plus claire
+Le texte est ambigu : on ne sait pas qui vérifie, où va la question, si « Pas pour moi » envoie quelque chose ou élimine des métiers.
+STATUT (25/12/2026) : FAIT sur la fiche (un bouton, une ligne ; rien n’est envoyé tout seul, aucun métier retiré). Denis demande ensuite qui choisit la destination de la question : enquête métier d’office, assistant seulement si la question est cochée (écrit sous la ligne, avec un bouton « Voir la question ») ; l’envoi automatique aux deux reste possible si Denis le préfère. Fiche fermée au public.
+
+## Consigne 1080 (25/12/2026) : la fiche Puma dit qu'au chômage les frais de santé restent remboursés
+Ajouter à la fiche « Être couvert pour ses frais de santé : la Puma, la C2S et le médecin traitant » la phrase proposée pour les personnes au chômage (source : Service-Public F13905, vérifiée le 11/12/2026). La participation payante n'est pas ajoutée (décret attendu, contrôle programmé).
+STATUT (25/12/2026) : faite et mise en ligne (envoi 4c93e07c).
+
+## Consigne 1080 (25/12/2026) : un bouton qui fait quitter l’application se reconnaît
+Les boutons qui ouvrent un autre site (Ambassadeurs Métiers, Immersion facilitée, etc.) doivent se distinguer des boutons qui agissent dans l’application.
+STATUT (25/12/2026) : FAIT. Contour violet en pointillés dans toute l’application (`css/style.css`, « --sortie ») ; la fiche métier utilise le bouton commun avec la mention « Vous quittez l’application ». Les boutons des assistants gardent le vert et le bleu.
+
+## Consigne 1081 (25/12/2026) : les questions nées des avis, rangées par origine
+« Voir la question » est trop ambigu. « Ça me va » : aucune question. « À vérifier » ou « Pas pour moi » : la question va dans l’enquête métier et pour l’assistant, dans une rubrique qui dit d’où elle vient.
+STATUT (25/12/2026) : FAIT sur la fiche (« Vos questions sur les tâches », « les horaires »..., cochées d’office pour l’assistant, retirables). Remplace le bouton « Voir la question » de la consigne 1079. Fiche fermée au public.
+
+## Consigne 1082 (25/12/2026) : « Explorer les métiers » sans proposition absurde ; travail de nuit à cadrer
+Après la partie fiches : rendre les suggestions plus objectives et plus proches des choix de la personne ; jamais un métier hors de portée (expérience, diplôme, niveau), chaque proposition avec son pourquoi ; aucune absurdité ni incohérence. Denis dit avoir ajouté à son compte France Travail toutes les API trouvées, et demande quelles décisions prendre pour continuer en mode nuit.
+STATUT (25/12/2026) : plan de nuit proposé (territoire Dordogne et Haute-Vienne, retour à l’emploi par métier, types d’entreprises, méthode des suggestions à valider sans rien changer, fiche fermée au public) ; en attente du « d’accord » de Denis.
+
+## Consigne 1083 (25/12/2026) : après les programmes d’essai, enrichir les fiches puis un vrai travail de fond sur les suggestions
+Denis demande les commandes à lancer ; ensuite enrichir les fiches, finir les tâches convenues et travailler la pertinence des suggestions de métiers : un travail de fond, cohérent, pertinent et précis.
+STATUT (25/12/2026) : fiches enrichies (chiffres de Dordogne et de Haute-Vienne) ; suggestions : erreurs de données corrigées, explications en phrases complètes ; la règle proposée (quatre décisions A à D) attend Denis.
+
+## Consigne 1084 (25/12/2026) : un seul programme pour toutes les données, puis mode nuit
+Denis veut un seul programme à lancer pour toutes les données France Travail ; pendant ce temps Claude travaille en mode nuit, revient quand les données sont là et fait le nécessaire. Vaut aussi acceptation du plan de nuit (consigne 1082).
+STATUT (25/12/2026) : FAIT. Programme lancé par Denis, 17 séries reçues ; fiche enrichie ; compte rendu dans `docs/CHANTIER_NUIT_2026-12-25.md`.
+
+## Consigne 1085 (25/12/2026) : finir toute la vérification et les corrections en mode nuit, jusqu’aux seules vidéos
+« Finir l’intégralité de ce qu’il te reste comme tâche de vérification complète de l’application, finir tout ce que tu es en train de faire avec les CV et apporter les corrections nécessaires. Tu t’arrêtes uniquement quand tu auras tout fini, tout vérifié, et qu’il ne restera que les vidéos. Mode nuit. »
+STATUT (25/12/2026) : faite, sauf les vidéos. L’essai du parcours très long a été envoyé avec l’accord de Denis (réponse entière). Compte rendu : « Nuit du 25/12/2026 » dans CHANTIER_VERIFICATION_GENERALE_2026-12-23.md. Rien n’est mis en ligne.
+
+## Consigne 1086 (25/12/2026) : suggestions de métiers, les quatre décisions recommandées sont validées
+« Oui, les quatre » : A (trois groupes selon le niveau de la personne, affichés d’office), B (un loisir ne compte que si la pratique est ancienne et régulière, à part), C (le questionnaire aussi, en groupes seulement : revient sur le choix « le niveau ne joue jamais »), D (un métier écarté l’est partout, avec « Écartés par vous »). Méthode : `docs/METHODE_SUGGESTIONS_METIERS_2026-12-25.md`. Maquette avant tout code.
+STATUT (25/12/2026) : codé et essayé (commits 557a4ee8 et 3955220f). Deux écarts avec la maquette : « Ce que fait ce métier » n’est pas doublé sur les cartes qui le montrent déjà ; les loisirs se cochent sous « Idées liées à vos loisirs », pas sur un écran à part. Vider le bloc de « Mon projet » n’écarte pas les métiers partout.
+
+## Consigne 1087 (25/12/2026) : des textes plus simples sur les fiches, et les métiers sans chiffres
+Réécrire en mots simples la description officielle (comme le texte du conducteur de train de la maquette) et présenter « Au quotidien » comme une journée plus lisible, pour la plupart des métiers, avec l’invitation à échanger avec un professionnel. Rien d’inventé : exposer autrement ce que disent les données. Chercher d’autres sources pour les métiers que France Travail ne couvre pas. Des exemples à valider avant d’écrire les quelque 1 900 métiers.
+STATUT (25/12/2026) : cinq exemples à valider (`docs/MAQUETTE_TEXTES_SIMPLES_METIERS_2026-12-25.html`) ; rien dans l’application ; autres sources de chiffres pas encore cherchées. Modèle accepté (« Oui, ce modèle ») : à brancher dans la fiche, métiers les plus recherchés d’abord. 40 métiers écrits et branchés au 25/12/2026 (fiche « Au quotidien », encore fermée au public).
+SUITE (25/12/2026) : textes lus par Denis et jugés bons ; « il va falloir faire l’intégralité ». 1 920 métiers sur 1 923 écrits et branchés (fiche « Au quotidien », encore fermée au public), diplômes, obligations et conditions de travail recoupés par programme avec les fiches officielles, tests verts. Les trois derniers ont été tranchés le jour même (consigne 1099). 42 fiches officielles douteuses : `docs/RELECTURE_POINTS_A_VERIFIER_2026-12-25.html`.
+
+## Consigne 1088 (25/12/2026) : vérifier toutes les vidéos, puis tous les modèles de CV avec tous les choix, et clore le CV
+1) Vidéos : les comparer toutes aux fonctions réelles, relever les écarts, les réécrire, ajouter les informations qui manquent. 2) Ensuite : réécrire les essais des CV et essayer tous les modèles avec tous les choix et toutes les options, relever et corriger toutes les incohérences et tous les défauts. Après cela, Denis ne touche plus aux modèles ni à la création des CV : partie close. Il ne restera que les mises à jour des fiches et des textes de loi.
+STATUT (25/12/2026) : vidéos en cours ; CV à faire après les vidéos. Suivi : `docs/CHANTIER_VIDEOS_ET_CV_2026-12-25.md`.
+
+## Consigne 1089 (25/12/2026) : la pertinence des métiers proposés, dans les deux endroits
+« Votre profil » (propositions tirées des informations du CV croisées avec la base) et « Explorer les métiers », tout aussi important, voire plus : « il faut que le résultat soit vraiment cohérent et pertinent ». Contrôler sur des cas concrets et montrer ce qui ne tient pas avant de changer le classement.
+STATUT (25/12/2026) : contrôle fait (`docs/CONTROLE_PERTINENCE_METIERS_2026-12-25.md`) ; lecture des métiers au féminin corrigée ; points 1, 2 et 3 du classement acceptés (« Oui, les trois ») et faits ; quasi-doublons et recherche par le nom restent à faire.
+
+## Consigne 1090 (25/12/2026) : une fiche métier ne parle que du métier choisi, même quand plusieurs noms partagent la même fiche officielle
+Après le système en cours : recenser les métiers qui partagent une fiche ; vérifier que le rattachement et les compétences sont les bons (cas trouvé : « Agent d’entretien » renvoyait au nettoyage industriel) ; décliner le contenu pour le métier par lequel la personne est entrée, sans ambiguïté ; la fiche officielle reste consultable chez France Travail. Rien d’inventé : signaler quand les données ne permettent pas de distinguer deux métiers. Et corriger les autres défauts trouvés en route, sans les laisser de côté.
+STATUT (25/12/2026) : **fait, pas encore en ligne.** Étude (`docs/ETUDE_FICHES_PARTAGEES_CONSIGNE_1090_2026-12-25.md`) puis les trois lots validés par Denis (« Oui, les trois lots ») : noms raccourcis et accents, « Animateur », « Conseiller de vente » et « Agent de tri » corrigés, maintenance réunie, phrase sur la fiche. Restent les mots trop larges (« Vendeur », « Animateur »…), à voir à part. Première mesure : 2 codes portent deux fiches de l’application ; surtout, les 1 923 fiches officielles regroupent 14 330 noms de métiers (12 407 « autres noms »), et le contenu officiel (tâches, compétences) est donné par fiche, jamais par nom. Les cinq noms doubles (« Cuisinier / Commis de cuisine »…) sont raccourcis au premier nom (« Oui, renommer »). TERMINÉE (les trois lots, confirmé par Denis le 25/12/2026).
+
+## Consigne 1091 (25/12/2026) : un seul département sur la fiche métier, au choix
+Sur la fiche, Dordogne et Haute-Vienne côte à côte semblaient en compétition. Montrer un seul département (celui de la personne, ou celui qu’elle veut regarder), avec la Nouvelle-Aquitaine et la France, pour le retour à l’emploi comme pour les offres et le recrutement.
+STATUT (25/12/2026) : codé (deux boutons ; le département déjà donné à l’application est repris ; en regarder un autre ne change pas les ressources locales). Fiche encore fermée au public.
+
 ## Consigne 1093 (25/12/2026) : le haut-parleur se range une fois tout vu ; l'ampoule pulse tant que la personne ne bouge pas
 1) Tant qu'il reste des nouveautés non vues, le haut-parleur reste (inchangé). Dès que tout a été vu (dernière entrée ouverte), il se remplit de bleu pendant 5 secondes puis se range seul, même sur la page des nouveautés. Remplace sur ce point la consigne 1023.
 2) L'ampoule sortie après 1 min 30 pulse tant que la personne ne bouge pas ; la souris ou le défilement arrêtent le pulse (elle reste là) ; un clic (ou une frappe) la fait rentrer, comme avant.
-STATUT (25/12/2026) : codé, essayé dans le navigateur (haut-parleur et ampoule), à essayer par Denis. Les 10 secondes d’immobilité avant que l’ampoule se remette à pulser sont un choix de Claude.
+STATUT : **CLOS le 25/12/2026 sur décision de Denis, en ligne.** codé, essayé dans le navigateur (haut-parleur et ampoule), à essayer par Denis. Les 10 secondes d’immobilité avant que l’ampoule se remette à pulser sont un choix de Claude.
 
 ## Consigne 1094 (25/12/2026) : reprendre « Problèmes corrigés », avec prudence
 Dire pourquoi l'onglet n'est plus alimenté et proposer les quelques corrections qui méritent d'y figurer, sans décrédibiliser le travail ni mettre Denis en difficulté. Aucun chiffre ni sur le haut-parleur ni sur cet onglet.
-STATUT (25/12/2026) : les 8 lignes validées par Denis et ajoutées, règle inscrite dans `CLAUDE.md`, page reformulée en « les principaux problèmes ». Film laissé tel quel (décision de Denis) : à reprendre seulement s’il doit être retourné pour une autre raison. Envoi demandé : 6 lignes en ligne, les 2 du 25/12 partiront avec leurs corrections.
+STATUT : **CLOS le 25/12/2026 sur décision de Denis, en ligne.** les 8 lignes validées par Denis et ajoutées, règle inscrite dans `CLAUDE.md`, page reformulée en « les principaux problèmes ». Film laissé tel quel (décision de Denis) : à reprendre seulement s’il doit être retourné pour une autre raison. Envoi demandé : 6 lignes en ligne, les 2 du 25/12 partiront avec leurs corrections.
+
+## Consigne 1092 (25/12/2026) : plafonds 2027 de la rentrée scolaire et agrément d'assistant maternel
+Ajouter à la fiche « L'allocation de rentrée scolaire » les plafonds de revenus 2027 (arrêté du 18/12/2026) et créer une carte sur le nouveau dossier d'agrément d'assistant maternel au 1er février 2027 (arrêté du 22/12/2026).
+Pendant le travail : lire le Journal officiel du 25/12 (Denis coche la case de vérification si elle apparaît) et regarder si des tâches programmées sont faisables.
+STATUT (25/12/2026) : fiche et carte faites, testées et vues à l'écran, en ligne le 25/12 (187702eb). Légifrance n'affiche aucun Journal officiel daté du 25/12. Aucune tâche à échéance avant le 28/12. Contrôles en avance : pacte Papin présent dans le texte voté (article 36), carte proposée ; taux de la contribution émeutes toujours pas publié, rien à changer.
+
+## Consigne 1095 (25/12/2026) : questionnaire, les métiers avec peu d’offres dans une liste à part
+Après le questionnaire des envies, les métiers qui recrutent passent devant ; les métiers très rares vont dans une liste dépliable, sans être retirés (« Oui, liste à part »).
+STATUT (25/12/2026) : codé dans les résultats et dans « Ma synthèse », essayé dans le navigateur. Seuil choisi par Claude : moins de 100 offres en France sur trois mois (chiffre France Travail) ; un métier déjà exercé reste dans la liste principale.
+
+## Consigne 1096 (25/12/2026) : carte sur la reprise d’une entreprise par ses salariés
+Créer la carte dans « Créer son activité », marquée « Voté », après vérification des dates et des conditions dans le texte voté.
+STATUT (25/12/2026) : carte créée, testée, vue à l'écran et mise en ligne (7c547d7a).
+
+## Consigne 1097 (25/12/2026) : le haut-parleur reste visible dès qu'il y a des nouveautés, même après un rafraîchissement
+Il ne se cache derrière la flèche, avec le chiffre, que si la personne range elle-même les boutons alors qu'il a des nouveautés. Un rafraîchissement, ou un rangement fait quand il n'y avait rien de nouveau, ne le cache plus.
+STATUT (25/12/2026) : codé, essais verts, vu dans le navigateur, en ligne (276df9e5, site vérifié).
+
+## Consigne 1099 (25/12/2026) : noms de métiers avec « IA », et la fiche de « Chef d’équipe »
+1) Les noms officiels de métiers qui contiennent « IA » s’affichent tels quels : « ce sont des métiers, on les laisse afficher ». C’est une exception à la règle du mot, pour les noms de métiers seulement. 2) « Chef d’équipe » : suivre la recommandation, le détacher de la fiche officielle du dirigeant de petite entreprise, qui garde sa propre page.
+STATUT (25/12/2026) : fait, tests verts, vu à l’écran ; pas encore envoyé en ligne. Les 1 923 métiers ont leur texte simple.
+
+## Consigne 1100 (25/12/2026) : les autres noms d’un même métier (à étudier, puis proposer)
+Un même métier porte plusieurs noms, listés sur les fiches officielles. Réfléchir à une rubrique qui les montre et, quand une personne saisit l’un d’eux, lui faire retrouver tous les autres : cela l’aide à candidater et à chercher des offres sous ces noms (mêmes compétences, même niveau).
+STATUT (25/12/2026) : étudié, proposition faite à Denis, rien de nouveau codé. Existant : la recherche trouve les noms officiels courants (les 475 « peu usités » en sont écartés), chaque fiche a « Ce métier s’appelle aussi » (rang 11 sur 14), la demande d’offres à l’assistant en cite cinq. Manques : un même métier sort en plusieurs cartes identiques ; pas de bouton d’offres par nom. France Travail marque « synonyme » tout nom autre que le principal, spécialités comprises (« Vendeur en boucherie » sous l’épicerie). Trouvé et corrigé : accents manquants et nom répété dans la liste. TERMINÉE (confirmé par Denis le 25/12/2026).
+
+## Consigne 1101 (25/12/2026) : le secteur bien rangé sous le nom du métier (fiche métier)
+« Est-ce qu’on peut les aligner ? Épicier et puis en bas commerce et vente. » Et maquette acceptée pour les autres noms (consigne 1100 : « Oui, la maquette »).
+STATUT (25/12/2026) : alignement fait (secteur centré sous le nom), vu à l’écran ; maquette livrée (docs/MAQUETTE_AUTRES_NOMS_METIER_2026-12-25.html), en attente du choix de Denis, rien codé dans l’application. TERMINÉE (confirmé par Denis le 25/12/2026).
+
+## Consigne 1102 (25/12/2026) : coder les noms proches comme dans la maquette, en autonomie
+« Oui, coder », puis « Je vais te laisser continuer toi en autonomie, je ne serai pas là pour un certain temps, donc tu fais de ton mieux. » Réglages recommandés retenus : noms après « Le métier en bref », cinq au départ. Rien n’est envoyé en ligne ; un vrai choix qui se présente est laissé en attente.
+STATUT (25/12/2026) : codé et essayé à l’écran (recherche, fiche publique et fiche « Au quotidien », sombre, téléphone), pas encore en ligne. Sur la fiche publique, la liste suit « Ce que fait ce métier » ; sur la fiche « Au quotidien », elle suit « Le métier en bref ». Les noms du métier ne portent plus « (trice) » ou « (e) ». TERMINÉE (confirmé par Denis le 25/12/2026).
+
+## Consigne 1103 (25/12/2026) : regarder les changements du jour et les publier
+
+Denis : « Est-ce que tu veux bien regarder s’il y a des changements d’aujourd’hui et publier ces changements ». Constat : aucun Journal officiel du 25/12 sur Légifrance à 19 h. Trois sujets publiés le jour même par la presse et vérifiés sur les sites officiels : droit de vote à 18 ans (présidentielle), annulation d’une inscription en école supérieure privée (nouvelle carte « en discussion », suivi le 15/01/2027), proposition du Sénat sur le cumul AAH et ASS.
+
+STATUT (25/12/2026) : fait et en ligne (envoi 92813e05), vérifié sur le site. La ligne « Confirmé » a été retirée de la carte de la présidentielle tant que le décret n’est pas paru.

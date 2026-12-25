@@ -17,13 +17,14 @@ Règle : dès qu'une de ces lignes est faite, elle est barrée ici et notée clo
 
 | # | Tâche | Origine | Effort | Avant de coder |
 |---|---|---|---|---|
-| 5 | Davantage de présentations de lettre, et des phrases plus courtes dans la fiche d'entretien | Consigne 1052 | haut | Lettres : maquette prête (`MAQUETTE_LETTRES_NOUVELLES_2026-12-24.html`), Denis choisit. Fiche : la demande à l'assistant ne change qu'avec accord. |
-| 6 | Le dé, les figures et les compositions tirés selon le CV, et non au hasard pur | Consigne 1031 | haut | Audit du tirage, maquette, questions. |
+| 5 | ~~Davantage de présentations de lettre, et des phrases plus courtes dans la fiche d’entretien~~ **Fait et fermé le 24/12** (fiche rapide ; l’entraînement garde sa demande) | Consigne 1052 | haut | Rien. |
+| 6 | Le dé, les figures et les compositions tirés selon le CV, et non au hasard pur | Consigne 1031 | haut | Fait le 24/12 (le CV court remplit sa page tout seul) ; à fermer par Denis. |
 | 7 | ~~Proposer un mot proche quand une recherche ne trouve rien~~ **Fait le 24/12** (Lexique) | Vérification générale | moyen | Rien. |
 | 8 | ~~Montrer d’abord les métiers qui recrutent~~ **Fait le 24/12** (à pourcentage égal) | Vérification générale | moyen | Rien. |
 | 9 | ~~Champs de saisie plus lisibles en mode sombre~~ **Fait le 24/12** | Vérification générale | bas | Rien. |
 | 10 | ~~Nombre d’aides écrit à côté de chaque réponse, dans « Les aides »~~ **Fait le 24/12** | Vérification générale | moyen | Rien. |
 | 11 | ~~Les aide-mémoire : mise en page au choix~~ **Fermé le 24/12** par Denis (avec les avis sur la candidature) | Consigne 1054 | moyen | Rien. |
+| 12 | ~~Essai de la demande de CV avec un parcours très long dans ChatGPT~~ **Fait le 25/12** (réponse entière) | Vérification générale, nuit du 25/12 | bas | Rien. |
 
 ## 3. Petits points relevés (tous traités le 24/12, consigne 1068)
 

@@ -54,6 +54,10 @@ function avEtapeDepuisEtat(cle, etat) {
       if (etat.versResultats === true) { morceaux = ['documents prêts à récupérer']; }
       return { pas: null, detail: morceaux.length ? morceaux[0].charAt(0).toUpperCase() + morceaux.join(', ').slice(1) : '' };
     }
+    case 'auQuotidien': {
+      var noms = avObjet(etat.metiers) ? Object.keys(etat.metiers).map(function (c) { return etat.metiers[c] && etat.metiers[c].nom; }).filter(function (x) { return typeof x === 'string'; }) : [];
+      return { pas: null, detail: noms.slice(0, 3).join(', ') + (noms.length > 3 ? ' et ' + (noms.length - 3) + ' de plus' : '') };
+    }
     case 'ceQuiCompte':
       n = avObjet(etat.cartes) ? Object.keys(etat.cartes).length : 0;
       return { pas: null, detail: n ? avPluriel(n, 'carte gardée', 'cartes gardées') : '' };

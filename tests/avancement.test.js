@@ -54,7 +54,7 @@ test('Candidature express : ce qui est déposé, dit au fur et à mesure', () =>
 });
 
 test('un état absent, vide ou de forme inattendue ne plante jamais et ne dit rien', () => {
-  ['ats', 'regardRecruteur', 'mesCompetences', 'unCvPlusieursMetiers', 'comparerPistes', 'candidatureExpress', 'ceQuiCompte', 'modelesGardes', 'bienUtiliserIa', 'monPlan', 'comprendreLesMetiers', 'bilanCandidature', 'coherenceTransversale', 'vosDocuments', 'regardExterieur', 'inconnu'].forEach((cle) => {
+  ['ats', 'regardRecruteur', 'mesCompetences', 'unCvPlusieursMetiers', 'comparerPistes', 'candidatureExpress', 'auQuotidien', 'ceQuiCompte', 'modelesGardes', 'bienUtiliserIa', 'monPlan', 'comprendreLesMetiers', 'bilanCandidature', 'coherenceTransversale', 'vosDocuments', 'regardExterieur', 'inconnu'].forEach((cle) => {
     [null, undefined, 'texte', 42, [], {}].forEach((etat) => {
       const r = avEtapeDepuisEtat(cle, etat);
       assert.equal(r.pas, null, cle);

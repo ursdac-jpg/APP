@@ -1457,7 +1457,7 @@
 .mep-mq .ms-formes .ms-grille .ms-mini-feuille { width: 100%; }
 .mep-mq .ms-famille { margin: 0.6rem 0 0.3rem; font-size: 0.9rem; font-weight: 700; color: var(--text-strong); }
 .mep-mq .ms-mini-standard { background: linear-gradient(180deg, var(--bg-subtle) 0 18%, var(--bg-card) 18% 100%); border: 1px solid var(--border-strong); }
-.mep-mq .ms-pastilles { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.mep-mq .ms-pastilles { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
 .mep-mq .ms-pastilles .sw { width: 2.2rem; height: 2.2rem; }
 .mep-mq .ms-autre { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--accent-texte); margin-left: auto; }   /* au bout de la derniere rangee, dans la place qui reste */
 .mep-mq .ms-carte-tete { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
@@ -1568,7 +1568,7 @@
   .mep-mq .ms-pastilles .sw { min-height: 0; min-width: 0; }
 }
 /* Couleurs sur telephone : deux rangees regulieres de 7 pastilles rondes, « Autre couleur » en 14e (cercle arc-en-ciel). Ordinateur : inchange. */
-.mep-mq .ms-autre-txt { }
+.mep-mq .ms-autre-txt { width: min-content; line-height: 1.15; }   /* « Autre couleur » sur deux lignes : la place au bout de la rangée des 13 pastilles suffit */
 @media (max-width: 575px) {
   .mep-mq .ms-pastilles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.55rem 0.4rem; justify-items: center; }
   .mep-mq .ms-pastilles .sw { width: 100%; max-width: 2.6rem; height: auto; aspect-ratio: 1 / 1; }

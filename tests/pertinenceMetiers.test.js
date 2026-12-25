@@ -121,3 +121,52 @@ test('niveaux d\'accès lus sur MétierScope : dans l\'échelle 2 à 8, en compl
   assert.equal(M.niveauAccesMetier({ rome: avecRome }), METIERS_ROME_NIVEAUX[avecRome]);
   assert.equal(M.niveauAccesMetier({ rome: 'Z9999' }), null);
 });
+
+// Consigne 1089 : un poste saisi est reconnu au féminin, et le nom exact passe avant un nom voisin.
+test('l’expérience est lue au féminin comme au masculin, le nom exact d’abord', () => {
+  const nomsLus = (poste) => M.experienceDepuisPostes([{ poste }], 2026).codes;
+  const rome = (nom) => M.baseMetiers.find((m) => m.nom === nom).rome;
+  [['Hôtesse de caisse', 'Hôte de caisse'], ['Caissière', null], ['Employée libre-service', 'Employé libre-service'], ['Assistante maternelle', 'Assistant maternel'],
+    ['Vendeuse en alimentation', 'Vendeur en alimentation'], ['Maçon', 'Maçon'], ['Agent d’accueil', 'Agent d\'accueil'], ['Aide-soignante en EHPAD', 'Aide-soignant']].forEach(([poste, nom]) => {
+    const codes = nomsLus(poste);
+    if (nom) { assert.deepEqual(codes, [rome(nom)], poste); }
+  });
+});
+
+test('les métiers exercés : le plus récent d’abord, et jamais un simple nom voisin', () => {
+  const noms = M.fichesExercees([{ poste: 'Aide-soignante', dateDebut: '2010', dateFin: '2015' }, { poste: 'Hôtesse de caisse', dateDebut: '2016', dateFin: '' }, { poste: 'Vendeuse' }]).map((f) => f.nom);
+  assert.deepEqual(noms, ['Hôte de caisse', 'Aide-soignant']);
+});
+
+test('« Agent d’entretien » est le nettoyage des locaux, le nettoyage industriel a sa fiche, l’ancien nom se retrouve', () => {
+  const f = M.metierParNom('Agent d\'entretien');
+  assert.equal(f.rome, 'K2205');
+  assert.equal(M.metierParNom('Agent de propreté de locaux'), f);
+  assert.equal(M.ficheParCodeRome('K2204').nom, 'Agent de nettoyage industriel');
+});
+
+test('les noms doubles raccourcis : l’ancien nom se retrouve, aucun nom double ne recouvre une autre fiche', () => {
+  [['Cuisinier / Commis de cuisine', 'Cuisinier', 'G1609'], ['Préparateur de commandes / Magasinier', 'Préparateur de commandes', 'N1103'], ['Comptable / Assistant comptable', 'Comptable', 'M1203'],
+    ['Ouvrier horticole / Maraîcher', 'Ouvrier horticole', 'A1414'], ['Ambulancier / Auxiliaire ambulancier', 'Ambulancier', 'J1305']].forEach(([ancien, nom, rome]) => {
+    const f = M.metierParNom(ancien);
+    assert.equal(f.nom, nom, ancien);
+    assert.equal(f.rome, rome, ancien);
+  });
+  const d = { metiersExclus: ['Cuisinier / Commis de cuisine', 'Cariste'], metiersVidesProjet: ['Comptable / Assistant comptable'] };
+  M.reporterAnciensNoms(d);
+  assert.deepStrictEqual(d.metiersExclus, ['Cuisinier / Commis de cuisine', 'Cariste', 'Cuisinier']);
+  assert.ok(d.metiersVidesProjet.includes('Comptable'));
+  const noms = new Set(M.baseMetiers.map((m) => m.nom));
+  assert.deepStrictEqual(M.baseMetiers.filter((m) => m.nom.includes(' / ') && m.nom.split(' / ').some((p) => noms.has(p))).map((m) => m.nom), []);
+});
+
+test('peu d’offres : à part, jamais retirés ; un métier déjà exercé reste dans la liste principale', () => {
+  const L = require('../modules/comprendre-les-metiers/logique.js');
+  const avant = global.offresDuMetier;
+  global.offresDuMetier = (m) => m.offres;
+  const liste = [{ metier: { nom: 'Vendeur', offres: 5000 } }, { metier: { nom: 'Mascotte', offres: 30 } }, { metier: { nom: 'Musicien', offres: 30 } }, { metier: { nom: 'Juste au seuil', offres: 100 } }];
+  const sep = L.cmlSeparerPeuOffres(liste, (nom) => nom === 'Musicien');
+  global.offresDuMetier = avant;
+  assert.deepStrictEqual(sep.courants.map((x) => x.metier.nom), ['Vendeur', 'Musicien', 'Juste au seuil']);
+  assert.deepStrictEqual(sep.rares.map((x) => x.metier.nom), ['Mascotte']);
+});

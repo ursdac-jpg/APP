@@ -90,7 +90,10 @@ var NOMS_COURANTS_METIERS = [
   { nom: 'Auxiliaire de vie', fiches: ['Assistant de vie dépendance', 'Accompagnant éducatif et social (AES)', 'Employé de ménage à domicile'] },
   { nom: 'Aide à domicile', fiches: ['Assistant de vie dépendance', 'Accompagnant éducatif et social (AES)', 'Employé de ménage à domicile'] },
   { nom: 'Femme de ménage', fiches: ['Employé de ménage à domicile', "Agent d'entretien"] },
-  { nom: 'Homme de ménage', fiches: ['Employé de ménage à domicile', "Agent d'entretien"] }
+  { nom: 'Homme de ménage', fiches: ['Employé de ménage à domicile', "Agent d'entretien"] },
+  { nom: 'Cantinière', fiches: ['Employé de restauration collective'] },
+  { nom: 'Cantinier', fiches: ['Employé de restauration collective'] },
+  { nom: 'Dame de cantine', fiches: ['Employé de restauration collective'] }
 ];
 
 // Une phrase par famille de choix de l'entrée « Par actions ». Clé = libellé de la catégorie dans les catalogues.

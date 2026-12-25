@@ -25,7 +25,8 @@ const NIVEAUX_PAR_TITRE = [
 ];
 
 function niveauDepuisTexte(acces) {
-  const l = String(acces || '').toLowerCase();
+  // « 11 ans d’études après le baccalauréat » compte des années : ce n’est pas un accès au niveau du Bac.
+  const l = String(acces || '').toLowerCase().replace(/(après|suivant) (le |l[’']obtention du )?(baccalauréat|bac)\b(?!\s*\+)/g, '');
   if (!l) { return null; }
   const v = [];
   for (const x of l.matchAll(/bac\s*\+\s*(\d)/g)) { const k = +x[1]; v.push(k >= 8 ? 8 : k >= 5 ? 7 : k >= 3 ? 6 : k >= 2 ? 5 : 4); }

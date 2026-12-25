@@ -57,7 +57,7 @@ function chargerRome(dossier) {
 
   const codes = {};
   codesCsv.forEach((c) => {
-    codes[c.code_rome] = { code: c.code_rome, libelle: c.libelle_rome, parent: c.code_rome_parent, appellations: [], competences: [], savoirEtre: [], savoirs: [], contextes: [], intro: '', missions: [], acces: '', reglemente: c.emploi_reglemente === 'O', proches: [] };
+    codes[c.code_rome] = { code: c.code_rome, libelle: c.libelle_rome, parent: c.code_rome_parent, appellations: [], competences: [], savoirEtre: [], savoirs: [], contextes: [], intro: '', missions: [], acces: '', reglemente: c.emploi_reglemente === 'O', cadre: c.emploi_cadre === 'O', transitions: { eco: c.transition_eco || '', demo: c.transition_demo || '', num: c.transition_num || '' }, proches: [] };
   });
   riasecCsv.forEach((r) => { if (codes[r.code_rome]) { codes[r.code_rome].riasec = (r.riasec_majeur || '') + (r.riasec_mineur || ''); } });
   appellationsCsv.forEach((a) => {
@@ -70,7 +70,7 @@ function chargerRome(dossier) {
     const f = codes[x.code_rome];
     if (!f) { return; }
     if (x.libelle_type_texte === 'definition') { if (Number(x.position_phrase) === 1) { f.intro = proprete(x.libelle_texte); } else { f.missions.push(proprete(x.libelle_texte)); } }
-    else if (x.libelle_type_texte === 'acces_metier') { f.acces = proprete(x.libelle_texte); }
+    else if (x.libelle_type_texte === 'acces_metier') { f.acces = proprete(x.libelle_texte); (f.accesPhrases = f.accesPhrases || []).push(f.acces); }
   });
   liens.forEach((l) => {
     const f = codes[l.code_rome];
@@ -115,4 +115,12 @@ function empreinte(f) {
 // Source unique, utilisée par ajouterSavoirEtreFiches.js et par genererMetiersRome.js (champ « e » des fiches).
 function libelleSavoirEtre(l) { return String(l).replace(/'/g, '’').replace(/^Etre\b/, 'Être'); }
 
-module.exports = { lireCsv, chargerRome, empreinte, libelleSavoirEtre };
+// Texte d'accès au métier prêt à afficher : apostrophe typographique, majuscules accentuées, jamais de tiret long.
+// Le champ « a » des fiches reprend TOUTES les phrases (f.accesPhrases) ; f.acces reste la dernière, utilisée telle quelle par les niveaux d'accès et les empreintes.
+function texteAcces(t) {
+  return String(t).replace(/'/g, '’').replace(/\s*[\u2013\u2014]\s*/g, ', ')
+    .replace(/(^|[\s’(])Etat\b/g, '$1État').replace(/(^|[\s’(])Ecole/g, '$1École').replace(/(^|[\s’(])Etude/g, '$1Étude').replace(/(^|[\s’(])Etre\b/g, '$1Être').replace(/(^|[\s’(])Electr/g, '$1Électr')
+    .replace(/^A (?=partir|défaut|noter)/, 'À ').replace(/(\. )A (?=partir|défaut|noter)/g, '$1À ');
+}
+
+module.exports = { lireCsv, chargerRome, empreinte, libelleSavoirEtre, texteAcces };

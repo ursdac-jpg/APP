@@ -1224,6 +1224,15 @@ function _mqRendu() {
   f.style.width = '830px';
   feuille.style.margin = '0 auto';
   if (typeof _pdfMqApresRendu === 'function') { _pdfMqApresRendu(feuille); }
+  // Un CV court remplit sa page, comme sur l'apercu du panneau (cvPdfRemplirPage.js, meme regle) : avant le decor et les formes, qui se posent sur la mise en page finale.
+  try {
+    var remplir = (typeof w._pdfRemplirOptions === 'function') ? w._pdfRemplirOptions() : null;
+    if (remplir && _cvRemplirPage(feuille, remplir)) {
+      var teteBas = feuille.querySelector('.tete');
+      if (teteBas) { feuille.style.setProperty('--tete-bas', Math.round(teteBas.getBoundingClientRect().bottom - feuille.getBoundingClientRect().top) + 'px'); }
+      if (typeof _pdfMqApresRendu === 'function') { _pdfMqApresRendu(feuille); }
+    }
+  } catch (e) { /* le remplissage est un plus */ }
   // Formes decoratives choisies par la personne : posees sur le grand apercu comme sur l'apercu du panneau (cvPdfFormesDeco.js, une seule regle ; jamais bloquant).
   // Composition de l'en-tete (cvPdfCompositions.js) : posee avant les formes, comme sur l'apercu du panneau.
   try { if (typeof _compoPoser === 'function' && typeof _mepComposition === 'function') { _compoPoser(feuille, _mepCompositionAutorisee(_mepComposition()), _mepCompositionTrait()); } } catch (e) { /* un plus : jamais bloquer le grand apercu */ }

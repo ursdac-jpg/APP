@@ -2638,7 +2638,7 @@ function reperesCreerAvecTexte(texte, onCree) {
 }
 
 // Point d'entrée déclenché depuis la tuile "Mes Repères" de la Boîte à
-// outils (data/metiers.js, ouvrirChoixPreparationAccueil()) ET depuis le
+// outils (data/metiers.js) ET depuis le
 // lien "Voir tous mes Repères" du panneau du Journal de parcours (voir
 // _reperesMettreAJourJournal()) -- même fonction pour les deux, jamais
 // dupliquée. Repères n'a aucune précondition (contrairement au Bilan de

@@ -14,9 +14,53 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-25 | CV | Un CV d’une page et un Mini CV tiennent sur une feuille à l’impression et dans Word ; bulles d’aide de l’accueil entières ; « Affiche » : la photo ne cache plus le texte. | à condenser
+2026-12-25 | Recherche et fiche métier | Une phrase dit quand le contenu vaut pour plusieurs noms ; fiches « Animateur », « Conseiller de vente » et « Agent de tri » corrigées ; des noms raccourcis ; deux fiches de maintenance réunies. | à condenser
 2026-12-25 | Comprendre le cadre | Présidentielle : qui peut voter quand on a 18 ans en avril 2027 ; nouvelle carte sur l’annulation d’une inscription en école privée ; cumul AAH et ASS : la proposition du Sénat ajoutée
+2026-12-25 | Mon Carnet | Sur téléphone, le titre s’affiche en entier. | à condenser
+2026-12-25 | Recherche et fiche métier | Une seule carte par métier dans la recherche ; sur la fiche, « Les noms de ce métier » remonte, avec un bouton d’offres pour chaque nom. | à condenser
+2026-12-25 | CV | CV sur plusieurs pages : missions de nouveau visibles avec les formes ; « Oblique » garde toutes les coordonnées ; adresse électronique mieux coupée. | à condenser
+2026-12-25 | Fiche métier | « Chef d’équipe » ne reprend plus la fiche d’un dirigeant d’entreprise, qui a maintenant la sienne. | à condenser
+2026-12-25 | CV | Mini CV : phrases en liste sur « Années 70 », dates mieux placées en colonne étroite, adresse électronique coupée après l’arobase. | à condenser
+2026-12-25 | CV | Mini CV : les deux emplois gardés sont les plus récents, plus les deux premiers saisis. | à condenser
+2026-12-25 | CV | Colonne de gauche élargie au maximum : le métier rétrécit au lieu de sortir de la feuille. | à condenser
+2026-12-25 | CV | CV de deux pages avec un décor : le pied de page reste en bas et ne passe plus sur le texte. | à condenser
+2026-12-25 | CV | Modèles à colonne foncée : la fin de l'adresse électronique ne sort plus de la colonne. | à condenser
 2026-12-25 | Comprendre le cadre | Nouvelle carte : reprendre l’entreprise où l’on travaille, moins de frais prévus de 2027 à 2029.
+2026-12-25 | Métiers | Après le questionnaire et dans « Ma synthèse », les métiers avec moins de 100 offres en France sur trois mois sont montrés à part, sur un bouton. | à condenser
+2026-12-25 | Métiers | Noms raccourcis pour ne plus en répéter deux : « Cuisinier », « Préparateur de commandes », « Comptable », « Ouvrier horticole », « Ambulancier ». | à condenser
+2026-12-25 | CV | Modèle « Vague marine » : la vague ne passe plus sur les coordonnées, et un intitulé de poste long n'est plus rogné. | à condenser
+2026-12-25 | CV | Modèle « Plan de métro » : le nom n'est plus collé au bord haut de la feuille. | à condenser
 2026-12-25 | Comprendre le cadre | Rentrée scolaire : plafonds de revenus 2027 ajoutés ; nouvelle carte sur le dossier d'agrément d'assistant maternel au 1er février 2027. Sur une carte « Confirmé », le bandeau ne dit plus que le texte officiel est attendu.
+2026-12-25 | Métiers | Propositions : moins de noms répétés, les métiers du bâtiment courants mieux placés ; la recherche trouve « cantinière » et montre d’abord les métiers qui recrutent. | à condenser
+2026-12-25 | Métiers | « Agent d’entretien » décrit maintenant le nettoyage de locaux, et le nettoyage industriel a sa propre fiche. | à condenser
+2026-12-25 | CV | Mini CV « Une de journal » : les titres de la colonne ne sont plus coupés. | à condenser
+2026-12-25 | CV | Sur le modèle à frise sobre, le téléphone et l'adresse ne passent plus sous le bandeau du haut. | à condenser
+2026-12-25 | CV | « Mise en page » agrandit les CV courts sur les modèles à frise et ne réduit plus le texte d'une page qui tenait déjà. | à condenser
+2026-12-25 | CV | Plus de point isolé en fin de ligne dans les compétences. | à condenser
+2026-12-25 | Métiers proposés | sur votre profil, les métiers déjà exercés viennent en premier | à condenser
+2026-12-25 | Métiers proposés | à pourcentage égal, les métiers qui ont le plus d’offres passent devant ; les mots du CV sont comparés aux tâches officielles | à condenser
+2026-12-25 | Métiers proposés (tous les CV) | un métier exercé écrit au féminin est maintenant pris en compte dans les propositions | à condenser
+2026-12-25 | Métiers proposés (Mon projet) | les loisirs pratiqués depuis plusieurs années donnent des idées de métiers à part ; un loisir seul ne fait plus proposer de métiers sans rapport ; les loisirs restent sur le CV | à condenser
+2026-12-25 | Métiers proposés (Mon projet, Explorer les métiers) | les métiers sont rangés selon votre niveau (accessibles, avec une formation, études plus longues) ; « Comment y accéder » et « Écarter ce métier » sur chaque carte ; les métiers écartés ne sont plus proposés et peuvent être repris | à condenser
+2026-12-25 | Créer un CV, réponse collée | un savoir-faire écrit dans vos missions (« Encaisser les achats ») n’est plus retiré des points forts comme s’il était ajouté par l’assistant | à condenser
+2026-12-25 | Déposer un CV | la mention sous l’adresse dit la vérité : quand la rue est repérée dans le CV, elle est « à vérifier » | à condenser
+2026-12-25 | Créer un CV, dégradé | sur un modèle sans colonne ni bandeau de couleur, le bouton est grisé et dit pourquoi | à condenser
+2026-12-25 | recherche de métiers | les explications sous les métiers suggérés sont écrites en phrases complètes | à condenser
+2026-12-25 | Explorer les métiers, Mon projet | les métiers proposés correspondent mieux aux choix pour la terre, les animaux, les soins et la fabrication | à condenser
+2026-12-25 | Créer un CV, le dé | il propose de nouveau des compositions, des croisements et des décors quand le modèle les permet | à condenser
+2026-12-25 | Mes modèles | un modèle « complet » gardé est retrouvé tel quel ; « Autre couleur » reste au bout de la rangée des couleurs | à condenser
+2026-12-25 | toute l’application | les boutons qui ouvrent un autre site se reconnaissent à leur contour violet en pointillés | à condenser
+2026-12-25 | Créer un CV, tous les modèles | un CV court remplit sa page tout seul : la place libre est répartie entre les rubriques | à condenser
+2026-12-24 | Créer un CV | dans le modèle « Éditorial large », un intitulé n’est plus coupé au milieu d’un mot | à condenser
+2026-12-24 | Lexique, fiches métiers, Qui fait quoi | quand le porte-voix est sorti, ce qui se trouvait dessous (bouton « Retour », fil, département) descend : tout reste facile à toucher | à condenser
+2026-12-24 | Lexique | une nouvelle fiche « Métier d’avenir » et, pour « Profession réglementée », ce qui peut être demandé avant de se lancer | à condenser
+2026-12-24 | Créer un CV, le dé et les modèles | après un modèle « PDF seulement », les suivants retrouvent leur texte et leurs marges | à condenser
+2026-12-24 | Fiches métiers | « Comment y accéder » donne le texte complet : formation, conditions à remplir, permis | à condenser
+2026-12-24 | Fiche d’entretien rapide | des phrases plus courtes, un titre devant chaque point | à condenser
+2026-12-24 | Lettre | quatre présentations de plus : Les initiales, Centrée, Le fil de couleur, Le poste en bandeau | à condenser
+2026-12-24 | Lettre, sur téléphone | les présentations se rangent par deux | à condenser
+2026-12-24 | Un CV, plusieurs métiers | la présentation de lettre choisie est entourée, et lisible en mode sombre | à condenser
 2026-12-24 | Mise en page du CV | quand le CV sur une page ne montre pas toutes les missions, l’écran le dit et propose de les choisir | à condenser
 2026-12-24 | Refaire son CV | les titres « Mes compétences » et « Mon parcours » sont reconnus | à condenser
 2026-12-24 | CV en photo | le métier écrit sur un bandeau de couleur est mieux retrouvé | à condenser

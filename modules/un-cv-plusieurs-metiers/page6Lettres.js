@@ -177,7 +177,7 @@ function _ucpmP6HtmlLettre(etat, e) {
     (texte.trim() ? '<p class="small mt-2 mb-0" style="color:var(--text-muted);">Vos modifications faites ici partent avec la demande : l’assistant retravaille la lettre que vous voyez.</p>' : '') + '</div>';
 }
 
-// ---------------- Modèle de lettre (24/10/2026) : les cinq modèles de la lettre seule, le même pour toutes les lettres, couleur et police de chaque CV ----------------
+// ---------------- Modèle de lettre (24/10/2026) : les modèles de la lettre seule, le même pour toutes les lettres, couleur et police de chaque CV ----------------
 
 var UCPM_DESCRIPTIONS_MODELES_LETTRE = {
   g0: 'Classique, tout en noir et blanc. Passe partout.',
@@ -187,7 +187,11 @@ var UCPM_DESCRIPTIONS_MODELES_LETTRE = {
   g4: 'Grand titre, puis vos informations personnelles à côté de la lettre.',
   g5: 'Votre nom en très grand, le nom de famille dans la couleur de votre CV.',
   g6: 'Comme un journal : votre nom en titre, un double trait et une grande première lettre.',
-  g7: 'Le poste visé écrit en grand, tout le reste reste calme.'
+  g7: 'Le poste visé écrit en grand, tout le reste reste calme.',
+  g8: 'Vos initiales dans un carré de la couleur de votre CV, à côté de votre nom.',
+  g9: 'Tout l’en-tête au milieu, avec un petit trait de couleur.',
+  g10: 'Un trait de la couleur de votre CV descend le long de la lettre.',
+  g11: 'Le poste visé écrit en blanc dans une bande de la couleur de votre CV.'
 };
 var _ucpmP6MinuteurModeles = null;
 var _ucpmP6JetonModeles = 0;
@@ -214,13 +218,13 @@ function _ucpmP6HtmlModeles(etat) {
     '<p class="small mb-2" style="color:var(--text-muted);">Chaque lettre prend la couleur et la police de son CV. Vos informations sont mises en valeur dans la colonne, le bandeau ou le titre.</p>' +
     '<div class="d-flex flex-wrap gap-3" role="group" aria-label="Modèle de lettre">' + GABARITS_LETTRE_CO.map(function (g) {
       return '<button type="button" class="ucpm-modele-lettre" data-ucpm-modele="' + g.id + '" aria-pressed="' + (g.id === actif ? 'true' : 'false') + '" ' +
-        'style="flex:1 1 11rem;max-width:15rem;text-align:left;font:inherit;color:inherit;background:var(--bg-surface);padding:.5rem;border-radius:10px;cursor:pointer;border:2px solid ' + (g.id === actif ? 'var(--primary)' : 'var(--border)') + ';">' +
+        'style="flex:1 1 7rem;min-width:0;max-width:15rem;text-align:left;font:inherit;color:inherit;background:var(--bg-card);padding:.5rem;border-radius:10px;cursor:pointer;border:2px solid ' + (g.id === actif ? 'var(--accent)' : 'var(--border)') + ';">' +
         '<div class="ucpm-mini-lettre" data-ucpm-mini="' + g.id + '" style="position:relative;aspect-ratio:210/297;overflow:hidden;border:1px solid var(--border);background:#fff;margin:0 0 .4rem;">' +
         '<span class="small" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;">Aperçu en cours…</span></div>' +
         '<strong>' + _ucpmEsc(g.nom) + '</strong><br><span class="small" style="color:var(--text-muted);">' + _ucpmEsc(UCPM_DESCRIPTIONS_MODELES_LETTRE[g.id] || '') + '</span></button>';
     }).join('') + '</div>' + _ucpmP6HtmlCaseRue(etat) +
     '<p class="small mt-2 mb-0" id="ucpmAvisWordModele" style="color:var(--warning-strong);"' + (gabaritLettreCo(actif).wordFidele ? ' hidden' : '') + '>' +
-    '&#9888;&#65039; Avec ce modèle, le Word s’écarte du PDF (la colonne colorée ne couvre que la première page) : il est recommandé d’enregistrer en PDF.</p></div>';
+    '&#9888;&#65039; Avec ce modèle, le Word s’écarte du PDF (la couleur sur le côté ne couvre que la première page) : il est recommandé d’enregistrer en PDF.</p></div>';
 }
 
 // Montre une lettre rendue (css + html) dans un compartiment étanche, réduite à la largeur de son cadre (une page A4 fait 794 px de large).
@@ -235,7 +239,7 @@ function _ucpmP6MonterApercu(cadre, feuille) {
   hote.style.transform = 'scale(' + (cadre.clientWidth / 794) + ')';
 }
 
-// Remplit les cinq aperçus avec la lettre en cours de lecture, un modèle après l'autre (le rendu des lettres se fait un à la fois). Un jeton écarte les rendus devenus inutiles.
+// Remplit les aperçus avec la lettre en cours de lecture, un modèle après l'autre (le rendu des lettres se fait un à la fois). Un jeton écarte les rendus devenus inutiles.
 function _ucpmP6RemplirModeles(etat) {
   var jeton = ++_ucpmP6JetonModeles;
   var cochees = ucpmEntreesCochees(etat);
@@ -268,7 +272,7 @@ function _ucpmP6CablerModeles(etat) {
       Array.prototype.forEach.call(document.querySelectorAll('[data-ucpm-modele]'), function (b) {
         var actif = b === el;
         b.setAttribute('aria-pressed', actif ? 'true' : 'false');
-        b.style.borderColor = actif ? 'var(--primary)' : 'var(--border)';
+        b.style.borderColor = actif ? 'var(--accent)' : 'var(--border)';
       });
       var avis = document.getElementById('ucpmAvisWordModele');
       if (avis) { avis.hidden = gabaritLettreCo(etat.modeleLettre).wordFidele; }

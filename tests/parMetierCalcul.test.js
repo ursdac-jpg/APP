@@ -393,3 +393,52 @@ test('consigne 501 : chemin 1, le message ne compte que les compétences choisie
   assert.equal(r.n, 4);
   assert.equal(r.nbCouverts, D.m.filter((m) => S.comp.filter((c) => m[3].indexOf(c.i) !== -1).length >= 3).length);
 });
+
+test('les autres noms d’un métier : accents remis, et le nom du métier jamais répété', () => {
+  const { pmcNomsEmploi } = require('../modules/comprendre-les-metiers/parMetierCalcul.js');
+  assert.deepStrictEqual(pmcNomsEmploi(['Epicier / Epicière', 'Aide-éleveur / Aide-éleveuse', 'Agent d’Entretien', 'Eleveur de porcins'], 'Épicier'),
+    ['Aide-éleveur', 'Agent d’Entretien', 'Éleveur de porcins']);
+});
+
+test('noms d’un métier : marques du féminin retirées, comme dans la recherche (consigne 1100)', () => {
+  assert.strictEqual(C.pmcSansMarques('Conducteur(trice) travaux'), 'Conducteur travaux');
+  assert.strictEqual(C.pmcSansMarques('Chef(fe) d’équipe'), 'Chef d’équipe');
+  assert.strictEqual(C.pmcSansMarques('Dessinateur(trice)-projeteur(se)industriel(le)'), 'Dessinateur-projeteur industriel');
+  assert.strictEqual(C.pmcSansMarques('Mandataire d’intermédiaire(s) en assurance'), 'Mandataire d’intermédiaire(s) en assurance');
+  assert.strictEqual(C.pmcSansMarques('Chargé de projet (SMO)'), 'Chargé de projet (SMO)');
+});
+
+test('recherche : une carte par métier, avec le nom qui colle au texte tapé (consigne 1100)', () => {
+  const n = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const base = { nom: 'Vendeur en alimentation', rome: 'D1106' };
+  const fiche = (code) => (code === 'D1106' ? base : null);
+  const rep = (nom, rome) => ({ nom, rome, depuisRepertoireElargi: true });
+  // Plusieurs noms d’une même fiche : une seule carte, celle du nom tapé.
+  const a = C.pmcCartesParMetier([rep('Vendeur en épicerie fine', 'D1106'), rep('Épicier', 'D1106'), rep('Accastilleur', 'I1634'), rep('Monteur accastilleur', 'I1634')], ['epicier'], fiche, n, 8);
+  assert.deepStrictEqual(a.map((m) => m.nom), ['Épicier', 'Accastilleur']);
+  // La fiche trouvée par son propre nom garde sa carte et reçoit les autres noms.
+  assert.deepStrictEqual(C.pmcCartesParMetier([base, rep('Vendeur en boucherie', 'D1106')], ['vendeur en'], fiche, n, 8), [base]);
+  // Au plus « maxAjoutees » cartes venues du répertoire ; les noms d’une carte déjà là ne comptent pas.
+  const b = C.pmcCartesParMetier([rep('Un', 'A1'), rep('Deux', 'A2'), rep('Un bis', 'A1'), rep('Trois', 'A3')], ['u'], () => null, n, 2);
+  assert.deepStrictEqual(b.map((m) => m.nom), ['Un', 'Deux']);
+});
+
+test('fiche partagée : la phrase n’apparaît que pour un autre nom officiel de la fiche (consigne 1090)', () => {
+  const masculin = require('../data/metiers.js').normaliserTexte;
+  const noms = ['Vendeur / Vendeuse en épicerie', 'Vendeur / Vendeuse en boucherie'];
+  const dire = (nom) => C.pmcPhraseNomCommun(nom, 'Vendeur en alimentation', noms, masculin);
+  assert.match(dire('vendeur en boucherie'), /^« Vendeur en boucherie » n’a pas de fiche à part\..*« Vendeur en alimentation »/);
+  assert.equal(dire('Vendeur en alimentation'), '', 'le nom de la fiche');
+  assert.equal(dire('Vendeur BAFA'), '', 'un nom que la liste officielle ne porte pas');
+  assert.equal(C.pmcPhraseNomCommun('Aide-soignant', 'Aide-soignant (AS)', ['Aide-soignant / Aide-soignante'], masculin), '', 'sigle entre parenthèses');
+});
+
+test('recherche : un métier trouvé par ses seuls mots en plus passe après les noms qui contiennent le texte (consigne 1090)', () => {
+  const n = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const prepa = { nom: 'Préparateur de commandes', rome: 'N1103', aussiPour: 'agent de tri' };
+  const rep = (nom, rome) => ({ nom, rome, depuisRepertoireElargi: true });
+  const r = C.pmcCartesParMetier([prepa, rep('Agent de tri des déchets', 'K2303'), rep('Agent de nettoyage industriel', 'K2304')], ['agent de tri'], () => null, n, 8);
+  assert.deepStrictEqual(r.map((m) => m.nom), ['Agent de tri des déchets', 'Préparateur de commandes', 'Agent de nettoyage industriel']);
+  // Sans aucun nom qui contienne le texte, l’ordre ne change pas.
+  assert.deepStrictEqual(C.pmcCartesParMetier([prepa], ['agent de tri'], () => null, n, 8), [prepa]);
+});

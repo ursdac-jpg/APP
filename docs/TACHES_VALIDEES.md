@@ -20,6 +20,10 @@ Ce fichier est **commun à tous les comptes/sessions Claude** (ou toute autre IA
 
 La page « Problèmes corrigés » dit maintenant « les principaux problèmes ». Le film (`videos/gestes/nouveautes-corriges.mp4`, voix Kokoro), son scénario (`docs/video_presentation/court/scenarios/nouveautes-corriges.js`), son résumé écrit (`data/resumesVideos.js`) et le libellé du bouton (`modules/video-presentation/videoPresentation.js`) disent encore « tous les problèmes » et « tout est publié ». Ne pas le refaire pour cette seule phrase : à reprendre ensemble le jour où ce film devra être retourné (écran changé, par exemple).
 
+## [CLOS - 2026-12-24, validé par Denis] `[effort : haut]` Quatre présentations de lettre de plus, et des phrases plus courtes dans la fiche rapide (consigne 1052)
+
+« Les initiales », « Centrée », « Le fil de couleur », « Le poste en bandeau », en PDF et en Word (commit `6c6c7dcb`) ; fiche d’entretien rapide aux phrases courtes (commit `d396eb49`). La demande de l’entraînement n’a pas changé. « Oui, fermée » le 24/12/2026. Pas encore en ligne.
+
 ## [CLOS - 2026-12-24, validé par Denis] `[effort : moyen]` Aide-mémoire : la présentation, le papier et la couleur au choix (consigne 1054)
 
 « Les mots de mon CV », « Ma fiche de chiffres » et la vue d’ensemble des chiffres, commit `16acbf52`. Les impressions blanches sont corrigées avant (commit `7816797e`). Dernière ligne de la liste de `docs/CHANTIER_DOCUMENTS_REMIS.md`.
@@ -1639,3 +1643,11 @@ Un seul niveau d'effort par lot, un seul changement d'effort sur la série (haut
 
 - [CLOS le 19/12/2026] Vérification de chaque carte et de chaque parcours, corrections comprises (recherche des sigles, nom du métier, conseil sur les missions, compétences retirées du CV). Suivi : `docs/VERIFICATION_PARCOURS_2026-12-18.md`.
 - [CLOS (relevé du 24/12/2026) : fait, remplacé ou clos par la décision de Denis du 12/12] [À FAIRE] `[effort : haut]` Jouer en entier les trois modules restants (voir `docs/ETAT_DES_CHANTIERS.md`, Partie 0).
+
+## Séance du 25/12/2026 : les noms proches d’un métier (consignes 1100 et 1102)
+
+- [CLOS le 25/12/2026, confirmé par Denis] Une carte par métier dans la recherche, avec ses noms proches ; sur la fiche, « Les noms de ce métier » avec un bouton d’offres par nom. Maquette : `docs/MAQUETTE_AUTRES_NOMS_METIER_2026-12-25.html`.
+
+## Séance du 25/12/2026 : fiches partagées entre plusieurs noms (consigne 1090)
+
+- [CLOS le 25/12/2026, confirmé par Denis] Noms raccourcis et accents, « Animateur », « Conseiller de vente » et « Agent de tri » corrigés, maintenance réunie, phrase sur la fiche quand on entre par un autre nom. Étude : `docs/ETUDE_FICHES_PARTAGEES_CONSIGNE_1090_2026-12-25.md`. Reste à part, non engagé : les mots très généraux (« Vendeur ») qui ouvrent une seule fiche.

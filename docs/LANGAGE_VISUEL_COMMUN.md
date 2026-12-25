@@ -164,3 +164,7 @@ Elles valent pour tout nouvel écran, et pour les écrans existants au fur et à
 6. **Un petit changement ne recharge pas tout l’écran** : rien ne disparaît, les réglages sont posés en une fois.
 
 Ce qui reste propre au CV : les formes, le dé, la tenue sur une page.
+
+## Sortir de l’application (décision de Denis du 25/12/2026)
+
+Un bouton qui ouvre un autre site : contour violet en pointillés, flèche, et la mention « Vous quittez l’application » (`boutonExterneHtml`). Un bouton qui reste dans l’application : contour plein ou fond plein. Exception : les boutons des assistants gardent le vert (sans compte) et le bleu (avec compte).

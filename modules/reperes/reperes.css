@@ -201,7 +201,7 @@
 #reperesRapportsListe .reperes-rapport[open] { grid-column: 1 / -1; }
 .reperes-legende-rapports-approfondir .reperes-rapport-badge { margin: 0 3px; }
 .reperes-rapport {
-  background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
   padding: 0.6rem 0.9rem; margin-bottom: 0.6rem;
 }
 /* TACHE (retour utilisateur, 2026-08-26, bouton "Voir le rapport") :
@@ -227,7 +227,7 @@
 .reperes-rapport-badge-2e-regard { background: var(--success-bg-subtle); color: var(--success-strong); }
 .reperes-rapport-titre { font-weight: 600; color: var(--text-strong); flex: 1; }
 .reperes-rapport-date { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
-.reperes-rapport-contenu { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); }
+.reperes-rapport-contenu { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
 /* TACHE (retour utilisateur, 2026-08-26, "Aller plus loin" en tête, jamais
    négligé tout en bas) : encadré, bien visible, tout en haut du contenu. */
 .reperes-rapport-aller-plus-loin-bloc {
@@ -236,7 +236,7 @@
 /* TACHE (retour utilisateur, 2026-08-26) : "Fermer le rapport" (gauche) +
    "Supprimer ce rapport" (droite), remplace l'ancien "Aller plus loin"
    tout en bas -- même ligne, jamais empilés. */
-.reperes-rapport-bas { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; }
+.reperes-rapport-bas { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
 .reperes-rapport-reperes-concernes { margin-top: 1rem; }
 .reperes-rapport-repere { background: var(--bg-subtle); border-radius: 8px; padding: 0.4rem 0.7rem; margin-bottom: 0.4rem; }
 .reperes-rapport-repere > summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; }

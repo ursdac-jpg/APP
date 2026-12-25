@@ -92,7 +92,7 @@ function _pmApercu(D, r, t) {
   if (cle) { ids.sort(function (a, b) { return ((r.coeur[cle] && r.coeur[cle][b]) ? 1 : 0) - ((r.coeur[cle] && r.coeur[cle][a]) ? 1 : 0); }); }
   return ids.slice(0, 2);
 }
-function _pmCarte(D, S, o, vedette) {
+function _pmCarte(D, S, o, vedette, note) {
   var idx = o.i, r = D.m[idx], sc = o.sc, avec = pmcNbChoix(S) > 0;
   var h = '<div class="carte-m' + (vedette ? ' cml-vedette-c1' : '') + '">' + (vedette ? '<span class="cml-pill" style="background:var(--accent);color:#fff;border-color:var(--accent);align-self:flex-start">Première proposition</span>' : '') + '<h4>' + cmvE(r[0]) + '</h4>' + _pmSecteurPill(D, r) + _pmLigneAcces(r);
   if (avec) {
@@ -106,7 +106,8 @@ function _pmCarte(D, S, o, vedette) {
   }
   // Bloc commun des cartes (cmvResume, index.js) : sans choix, la carte montre déjà des repères du métier ci-dessus, donc seulement les conditions.
   h += cmvResume(r.code, { sansCompetences: !avec });
-  return h + '<div class="rang-boutons"><button type="button" class="btn btn-outline-primary b-fiche" data-pm="fiche" data-v="' + idx + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir la fiche</button></div>' +
+  if (avec) { h += gmLignesCarte(r.code, r[2], note, true) + '<div class="metier-carte-explique">' + gmAccesHTML(r.code) + '</div>'; }
+  return h + '<div class="rang-boutons"><button type="button" class="btn btn-outline-primary b-fiche" data-pm="fiche" data-v="' + idx + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir la fiche</button>' + (avec ? gmBoutonEcarterHTML(r[0]) : '') + '</div>' +
     (typeof synBoutonRetenir === 'function' ? synBoutonRetenir(1, r[0], r.code, 'data-pm="retenir" data-v="' + idx + '"') : '') + '</div>';
 }
 
@@ -292,7 +293,9 @@ function _pmBlocChoixLus(D, S, res) {
   return cmvBlocChoixLus('Comment vos choix ont été lus', 'Voici ce que l’application fait de chacun de vos choix pour classer les métiers. Une compétence portée par peu de métiers compte plus qu’une compétence très répandue.', lignes, savoir);
 }
 function _pmZoneResultats(D, S) {
-  var res = pmcCalculer(D, S), avec = res.avec, R = res.retenus;
+  var res = pmcCalculer(D, S), avec = res.avec;
+  // Les métiers écartés ne sont plus proposés (consigne 1086) ; sans choix, la liste complète reste entière.
+  var R = avec ? gmSansEcartes(res.retenus, function (o) { return D.m[o.i][0]; }) : res.retenus;
   var nbP = pmcNbChoixPourPlafond(S), info = cmlInfoNiveauPistes(nbP), sansListe = avec && !info.niveau;   // consigne 505 : sous le minimum de choix, aucune liste
   var h = '<section class="zone zone-res" id="zRes" aria-labelledby="zResT"><h2 id="zResT" class="zone-titre"><span class="num">2</span> Les métiers <span class="zone-sous">' + (avec ? 'Classés selon le pourcentage de chaque métier.' : 'Faites des choix : ils apparaîtront ici, classés.') + '</span>' + (!avec && S.parcourir ? '<button type="button" class="btn btn-outline-secondary tout-decocher" data-pm="parcourir" data-v="0"><i class="bi bi-x-circle" aria-hidden="true"></i> Fermer la liste</button>' : '') + '</h2>';
   if (sansListe) { return h + cmvPasDePistes(nbP) + _pmBlocChoixLus(D, S, res) + '<p class="note mt-3">' + PM_NOTE_NIVEAU + '</p></section>'; }
@@ -308,11 +311,21 @@ function _pmZoneResultats(D, S) {
     var vedette = avec ? cmlVedetteAutorisee(nbP, cmlEgalitesEnTete(R.map(function (o) { return o.sc.pct; }))) : { oui: false, raison: '' };
     var enveloppe = avec ? '<div class="cml-niv cml-niv-' + info.niveau + ' cml-niv-cartes">' : '<div>';
     if (avec && !vedette.oui) { h += cmvEncartSansVedette(nbP, vedette.raison, cmlEgalitesEnTete(R.map(function (o) { return o.sc.pct; }))); }
-    h += enveloppe + (vedette.oui ? '<div class="grille" style="--cols:1">' + _pmCarte(D, S, R[0], true) + '</div>' : '') +
-      '<div class="grille c3">' + R.slice(vedette.oui ? 1 : 0, S.plus).map(function (o) { return _pmCarte(D, S, o); }).join('') + '</div></div>';
-    if (R.length > S.plus) { h += '<div style="text-align:center;margin-top:.8rem"><button type="button" class="btn btn-outline-secondary" data-pm="plus" style="min-height:44px"><i class="bi bi-chevron-down"></i> Voir les ' + (R.length - S.plus) + ' autres métiers</button></div>'; }
+    // Niveau choisi sur cette page, sinon celui que la personne a indiqué ailleurs : les métiers proposés sont alors rangés par niveau.
+    var niveau = avec ? (S.niveau || gmNiveauCourant()) : null;
+    if (niveau === null) {
+      h += enveloppe + (vedette.oui ? '<div class="grille" style="--cols:1">' + _pmCarte(D, S, R[0], true) + '</div>' : '') +
+        '<div class="grille c3">' + R.slice(vedette.oui ? 1 : 0, S.plus).map(function (o) { return _pmCarte(D, S, o); }).join('') + '</div></div>';
+      if (R.length > S.plus) { h += '<div style="text-align:center;margin-top:.8rem"><button type="button" class="btn btn-outline-secondary" data-pm="plus" style="min-height:44px"><i class="bi bi-chevron-down"></i> Voir les ' + (R.length - S.plus) + ' autres métiers</button></div>'; }
+    } else {
+      var lire = function (o) { var r = D.m[o.i]; return { nom: r[0], code: r.code, niveau: r[2] || null }; };
+      var enTete = vedette.oui && gmPremiereAccessible(lire(R[0]), niveau);
+      h += (S.niveau ? '' : gmBlocNiveauHTML()) + enveloppe + (enTete ? '<div class="grille" style="--cols:1">' + _pmCarte(D, S, R[0], true) + '</div>' : '') +
+        gmGroupesHTML('metier', R.slice(enTete ? 1 : 0), lire, niveau, function (o, note) { return _pmCarte(D, S, o, false, note); }, 'grille c3') + '</div>';
+    }
   }
   if (avec && R.length) { h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(nbP); }
+  h += gmBlocEcartesHTML();
   if (avec) { h += _pmBlocChoixLus(D, S, res); }
   // L'interprétation de ce chemin par l'assistant (consigne 543) : le bloc est vide tant qu'elle est fermée (interpretation.js, chargé plus tard : appelé seulement à l'affichage).
   if (avec && typeof intBlocMetier === 'function') { h += intBlocMetier(); }

@@ -1,0 +1,9 @@
+/* Métiers proposés rangés selon le chemin à parcourir (consigne 1086) : ce que les cartes et les groupes ajoutent. */
+.gm-niveau { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; }
+.gm-boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gm-boutons .btn, .gm-mes-loisirs, .gm-niveau .btn, .gm-ligne .btn, .gm-ecarter { min-height: 44px; }
+.gm-groupe { margin-bottom: 1.4rem; }
+.gm-exp { font-size: .875rem; color: var(--text); }
+.gm-panneau { grid-column: 1 / -1; border-left: 3px solid var(--accent); padding: .4rem .7rem; font-size: .9rem; overflow-wrap: anywhere; }
+.gm-ligne { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid var(--border); }
+.gm-ligne:last-child { border-bottom: 0; }

@@ -244,13 +244,13 @@ var _PDF_A5_PROPRES = {
         P + ' .dates-a5 { font-weight: 800; color: #a5451f; }' +
         P + ' .item-a5-secondaire { color: #6d4f3f; font-weight: 600; }' +
         // Les compétences et les atouts : des ronds de couleur.
-        liste('.liste-a5') + ' { display: flex; flex-wrap: wrap; gap: 0 .5mm; }' +
-        liste('.liste-a5 li') + ' { display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; width: auto; min-width: ' + (c.paysage ? '17mm' : '19.5mm') + '; max-width: 26mm; height: ' + (c.paysage ? '17mm' : '19.5mm') + '; border-radius: 50%; padding: .8mm 1.6mm; background: ' + cv + '; color: #fff; font-weight: 800; font-size: .7em; line-height: 1.12; margin-bottom: -.5mm; overflow-wrap: normal; word-break: keep-all; }' +
-        liste('.liste-a5 li:nth-child(2)') + ' { background: ' + orange + '; }' +
-        liste('.liste-a5 li:nth-child(3)') + ' { background: #e8a92b; color: ' + brun + '; }' +
-        liste('.liste-a5 li:nth-child(4)') + ' { background: ' + rouge + '; }' +
-        liste('.liste-a5 li:nth-child(5)') + ' { background: ' + vert + '; }' +
-        liste('.liste-a5 li::before') + ' { display: none; }' +
+        liste('.liste-a5:not(.actions-a5)') + ' { display: flex; flex-wrap: wrap; gap: 0 .5mm; }' +
+        liste('.liste-a5:not(.actions-a5) li') + ' { display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; width: auto; min-width: ' + (c.paysage ? '17mm' : '19.5mm') + '; max-width: ' + (c.paysage ? '21mm' : '26mm') + '; height: ' + (c.paysage ? '17mm' : '19.5mm') + '; border-radius: 50%; padding: .8mm 1.6mm; background: ' + cv + '; color: #fff; font-weight: 800; font-size: .7em; line-height: 1.12; margin-bottom: -.5mm; overflow-wrap: normal; word-break: keep-all; }' +
+        liste('.liste-a5:not(.actions-a5) li:nth-child(2)') + ' { background: ' + orange + '; }' +
+        liste('.liste-a5:not(.actions-a5) li:nth-child(3)') + ' { background: #e8a92b; color: ' + brun + '; }' +
+        liste('.liste-a5:not(.actions-a5) li:nth-child(4)') + ' { background: ' + rouge + '; }' +
+        liste('.liste-a5:not(.actions-a5) li:nth-child(5)') + ' { background: ' + vert + '; }' +
+        liste('.liste-a5:not(.actions-a5) li::before') + ' { display: none; }' +
         // Les formations : un disque devant chacune.
         P + ' [data-rubrique="formations"] .item-a5 { position: relative; padding-left: 10mm; min-height: 8mm; }' +
         P + ' [data-rubrique="formations"] .item-a5::before { content: ""; position: absolute; left: 0; top: .3mm; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: radial-gradient(circle, #fbf1df 0 .5mm, #c2702f .6mm 1.7mm, #241a15 1.8mm 2.3mm, #5a4a42 2.4mm 2.7mm, #241a15 2.8mm); }';

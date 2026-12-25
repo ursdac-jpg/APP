@@ -19,8 +19,8 @@ const tousMetiers = baseMetiersDetaillees;
 // Chantier "Candidater depuis la recherche + secteurs", sous-lot 1 :
 // `secteur` de chaque fiche est une VALEUR CONTROLEE = un libelle de SECTEURS_APP.
 
-test('baseMetiersDetaillees contient bien les 135 fiches', () => {
-  assert.equal(tousMetiers.length, 135);
+test('baseMetiersDetaillees contient bien les 133 fiches', () => {
+  assert.equal(tousMetiers.length, 133);
 });
 
 test('SECTEURS_APP : 21 entrees, cles et libelles uniques', () => {
@@ -58,11 +58,11 @@ test('repartition conforme au plan (docs/PLAN_SECTEURS_2026-09-04.md)', () => {
     'Industrie, production et énergie': 15,
     'Hôtellerie, restauration et tourisme': 13,
     'Agriculture, nature et espaces verts': 9,
-    'Transport et logistique': 9,
+    'Transport et logistique': 8,
     'Santé et soins': 8,
     'Social et services à la personne': 8,
     'Commerce et vente': 11,
-    'Administration, gestion et bureau': 6,
+    'Administration, gestion et bureau': 5,
     'Communication, culture et événementiel': 5,
     'Métiers animaliers': 5,
     'Propreté et gestion des déchets': 5,
@@ -88,11 +88,11 @@ test('METIERS_SAISONNIER_ALIMENTAIRE : 25 ids, tous valides', () => {
   assert.equal(new Set(METIERS_SAISONNIER_ALIMENTAIRE).size, 25, 'doublons');
 });
 
-test('METIERS_QUI_RECRUTENT_GENERALEMENT : 39 ids, tous valides', () => {
+test('METIERS_QUI_RECRUTENT_GENERALEMENT : 38 ids, tous valides', () => {
   const ids = new Set(tousMetiers.map((f) => f.id));
   assert.deepEqual(METIERS_QUI_RECRUTENT_GENERALEMENT.filter((i) => !ids.has(i)), []);
-  assert.equal(METIERS_QUI_RECRUTENT_GENERALEMENT.length, 39);
-  assert.equal(new Set(METIERS_QUI_RECRUTENT_GENERALEMENT).size, 39, 'doublons');
+  assert.equal(METIERS_QUI_RECRUTENT_GENERALEMENT.length, 38);
+  assert.equal(new Set(METIERS_QUI_RECRUTENT_GENERALEMENT).size, 38, 'doublons');
 });
 
 test('les 2 listes "connaissance generale" ne se chevauchent pas', () => {

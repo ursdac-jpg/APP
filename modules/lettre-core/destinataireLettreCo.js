@@ -59,7 +59,12 @@ var GABARITS_LETTRE_CO = [
   // Consigne 1045 (24/12/2026), maquette docs/MAQUETTE_LETTRES_ET_FICHES_ENTRETIEN_2026-12-23.html.
   { id: 'g5', nom: 'Le grand nom', defaut: '2C4A7A', wordFidele: true },
   { id: 'g6', nom: 'La une', defaut: '2C4A7A', wordFidele: true },
-  { id: 'g7', nom: 'L’objet en titre', defaut: '2C4A7A', wordFidele: true }
+  { id: 'g7', nom: 'L’objet en titre', defaut: '2C4A7A', wordFidele: true },
+  // Consigne 1052 (24/12/2026), maquette docs/MAQUETTE_LETTRES_NOUVELLES_2026-12-24.html : les quatre retenues par Denis.
+  { id: 'g8', nom: 'Les initiales', defaut: '2C4A7A', wordFidele: true },
+  { id: 'g9', nom: 'Centrée', defaut: '2C4A7A', wordFidele: true },
+  { id: 'g10', nom: 'Le fil de couleur', defaut: '2C4A7A', wordFidele: false },
+  { id: 'g11', nom: 'Le poste en bandeau', defaut: '2C4A7A', wordFidele: true }
 ];
 function gabaritLettreCo(id) { return GABARITS_LETTRE_CO.filter(function (g) { return g.id === id; })[0] || GABARITS_LETTRE_CO[0]; }
 function hexSansDieseLettreCo(valeur) {

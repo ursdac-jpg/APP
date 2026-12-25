@@ -13,10 +13,18 @@
 
 var FILET_MOTS_VIDES = ['des', 'les', 'aux', 'pour', 'par', 'sur', 'une', 'avec', 'dans', 'son', 'ses', 'leur', 'notion', 'connaissance', 'base', 'regle', 'technique', 'methode', 'principe', 'geste'];
 
+// « Encaisser » montre « encaissement », « nettoyer » montre « nettoyage » : le verbe et le nom se comparent sur leur début commun.
+function _filetRadical(mot) {
+  var r = mot.replace(/(ement|ment|ation|age|ee|er|ir|e)$/, '');
+  return (r.length >= 4 ? r : mot).replace(/([a-z])\1$/, '$1');
+}
+
 function _filetMots(texte) {
-  return String(texte || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/)
+  // Les preuves arrivent en JSON : sans ce remplacement, « \nEncaisser » se lit « nencaisser ».
+  return String(texte || '').replace(/\\[nrt]/g, ' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z]+/)
     .map(function (m) { return m.length > 3 ? m.replace(/[sx]$/, '') : m; })
-    .filter(function (m) { return m.length >= 3 && FILET_MOTS_VIDES.indexOf(m) === -1; });
+    .filter(function (m) { return m.length >= 3 && FILET_MOTS_VIDES.indexOf(m) === -1; })
+    .map(_filetRadical);
 }
 
 function filetEcarterSavoirs(liste, savoirsDuMetier, preuves, texteDe) {

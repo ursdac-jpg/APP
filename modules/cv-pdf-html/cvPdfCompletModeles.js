@@ -309,13 +309,17 @@ var _PDF_COMPLET_CSS_MODELES = {
       S + '.cpm-tete { display: block; position: relative; padding: 36px 52px 0; }' +
       S + '.cpm-tete .nom { font-weight: 900; line-height: .86; letter-spacing: -.05em; text-transform: uppercase; color: ' + encre + '; }' +
       S + '.cpm-tete .metier { font-size: calc(34px * var(--kh, 1)); font-weight: 300; color: var(--cv); margin: 22px 0 0; letter-spacing: -.01em; }' +
-      S + '.cpm-tete .photo-mq { position: absolute; right: 56px; top: 296px; width: 32mm; height: 32mm; margin: 0; border: 6px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,.18); z-index: 2; }' +
+      S + '.cpm-tete .photo-mq { position: absolute; right: 56px; top: calc(var(--tete-bas, 293px) + 10px); width: 27mm; height: 27mm; margin: 0; border: 6px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,.18); z-index: 2; }' +
       S + '.corps.deux { display: grid; grid-template-columns: 188px 1fr; column-gap: 30px; padding: 20px 52px 0; }' +
       S + '.cpm-col h2 { border: 0; border-top: 3px solid ' + encre + '; padding-top: 6px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: ' + encre + '; }' +
       S + '.cpm-col .coord { margin: 0; }' +
       _pdfCompletCssColonneEnLignes('affiche') +
       S + '.cpm-principal h2 { border: 0; border-top: 3px solid ' + encre + '; padding-top: 6px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: ' + encre + '; }' +
       S + '.cplt-profil { font-style: italic; font-size: 14.5px; max-width: 360px; }' +
+      // La photo ronde (27 mm) est juste sous l'en-tête (le métier ne passe jamais dessous) et une place lui est gardée en haut à droite du texte, qui l'entoure
+      // (« Profil » et les compétences passaient sous la photo, 25/12/2026).
+      // --tete-bas (bas de l'en-tête) est posé après le dessin (cvPdfPanneauReglages.js).
+      '.cv.cpm-affiche.cpm-p1:has(.cpm-tete .photo-mq) .cpm-principal::before { content: ""; float: right; width: 126px; height: 114px; }' +
       // Les années en très gros, à gauche du texte.
       S + '.rub-sec > .item[data-exp] { position: relative; padding-left: 112px; }' +
       S + '.item[data-exp] > .ligne { display: block; }' +
@@ -420,7 +424,7 @@ var _PDF_COMPLET_CSS_MODELES = {
   metro: function (t) {
     var S = '.cv.cpm-metro ';
     var noir = '#1d1d1f';
-    return S + '.cpm-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: 0 44px; padding: 0 0 12px; background: none; border-bottom: 6px solid ' + noir + '; }' +
+    return S + '.cpm-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: 0 44px; padding: 32px 0 12px; background: none; border-bottom: 6px solid ' + noir + '; }' +
       S + '.cpm-id { display: flex; align-items: center; gap: 16px; min-width: 0; }' +
       S + '.cpm-id .photo-mq { width: 24mm; height: 24mm; margin: 0; flex: none; }' +
       S + '.cpm-tete .nom { color: ' + noir + '; font-size: calc(46px * var(--kh, 1)); font-weight: 800; line-height: 1; letter-spacing: -.03em; }' +
@@ -463,7 +467,8 @@ var _PDF_COMPLET_CSS_MODELES = {
   },
   oblique: function (t) {
     var S = '.cv.cpm-oblique ';
-    return S + '.cpm-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; height: 200px; box-sizing: border-box; padding: 30px 44px 0; background: var(--cv); color: ' + t + '; clip-path: polygon(0 0, 100% 0, 100% 66%, 0 100%); }' +
+    // Le bandeau grandit avec son contenu et le côté droit du biais reste à 68 px du bas : une coordonnée ne tombe jamais sous la découpe (vu le 25/12).
+    return S + '.cpm-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; min-height: 200px; box-sizing: border-box; padding: 30px 44px 70px; background: var(--cv); color: ' + t + '; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 68px), 0 100%); }' +
       S + '.cpm-tete .cpm-id { display: flex; align-items: center; gap: 16px; }' +
       S + '.cpm-tete .photo-mq { width: 25mm; height: 25mm; margin: 0; }' +
       S + '.cpm-tete .nom { color: ' + t + '; font-size: calc(32px * var(--kh, 1)); } ' + S + '.cpm-tete .metier { color: ' + t + '; margin-top: 5px; }' +
