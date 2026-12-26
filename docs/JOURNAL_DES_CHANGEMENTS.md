@@ -1102,3 +1102,5 @@
 - 2026-12-24 : « Les mots de mon CV », « Ma fiche de chiffres » et la « Vue d’ensemble » des chiffres : présentation, papier et couleur au choix, avec aperçu, avant d’imprimer.
 - 2026-12-24 : Comprendre le cadre, « Se former » : nouvelle fiche sur la période de reconversion (changer de poste ou de métier avec l’accord de l’employeur).
 2026-12-25 | Nouveautés | Le haut-parleur reste affiché tant qu’il y a du nouveau, même après un rafraîchissement ; il ne passe derrière la flèche que si vous rangez vous-même les boutons.
+2026-12-26 | Nouveautés | La ligne du film est centrée et les quatre boutons sont un peu plus bas.
+2026-12-26 | Nouveautés | « Délais à ne pas rater » et « Alertes arnaques » se lisent dans la page, avec leur nombre, la marque « Nouveau », une recherche et les fiches sur place ; les délais ont leur propre couleur. | fait le 2026-12-26

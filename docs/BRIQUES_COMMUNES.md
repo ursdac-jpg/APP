@@ -85,6 +85,10 @@
 
 ---
 
+### Délais et arnaques : cartes et données (consigne 1118, 26/12/2026)
+
+Source unique : `modules/comprendre-le-cadre/index.js`, façade `comprendreLeCadreLirePourNeRienRater` et `comprendreLeCadreRendu{Delais,Dates,Arnaques,ConseilsArnaques,Puces}`. Utilisée par les pages Délais et Arnaques de « Comprendre le cadre » et par la page « Nouveautés » (`modules/nouveautes/pourNeRienRater.js`). Toute carte ou tout champ nouveau se change dans la source, jamais dans les Nouveautés.
+
 ## Stratégie de migration - résorption de la dette AU FIL DE L'EAU (décision Denis 2026-08-30)
 
 On ne fait **jamais un « big bang »** de migration (remplacer toutes les copies d'un coup = massif et risqué, exactement ce qu'on veut éviter). À la place :

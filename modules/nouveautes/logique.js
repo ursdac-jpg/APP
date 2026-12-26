@@ -51,9 +51,10 @@ function nvGrouperParMois(liste, auj) {
   return groupes;
 }
 
-// Les quatre entrées de la page, dans l'ordre où elles s'affichent (consigne 201, puis consigne 440) : 'appli' (nouveautés de l'application), 'regles' (changements dans les règles),
-// 'chiffres' (les chiffres clés qui bougent : prix, salaires, emploi), 'corriges' (problèmes corrigés).
-var NV_ENTREES = ['appli', 'regles', 'chiffres', 'corriges'];
+// Les entrées de la page, dans l'ordre où elles s'affichent (consigne 201, puis consignes 440 et 1118) : 'appli' (nouveautés de l'application), 'regles' (changements dans les règles),
+// 'chiffres' (les chiffres clés qui bougent : prix, salaires, emploi), 'corriges' (problèmes corrigés),
+// puis, sous « Pour ne rien rater », 'delais' (délais à ne pas rater) et 'arnaques' (alertes arnaques).
+var NV_ENTREES = ['appli', 'regles', 'chiffres', 'corriges', 'delais', 'arnaques'];
 function nvEntreeValide(cle) { return NV_ENTREES.indexOf(cle) !== -1 ? cle : 'appli'; }
 
 // Origine d'un problème corrigé : 'personne' (signalé par un utilisateur) ou 'nous' (repéré par nous, aussi le défaut). Les mots affichés vont avec.
@@ -66,9 +67,9 @@ function nvLibelleIdee(n) { return n && n.origine === 'personne' ? 'Idée d’un
 function nvTranche(liste, limite) { var l = Array.isArray(liste) ? liste : []; var n = Math.floor(Number(limite)); return n > 0 ? l.slice(0, n) : l.slice(); }
 function nvLibelleAvant(p) { return nvOrigine(p) === 'personne' ? 'Ce qui avait été signalé' : 'Ce qui avait été constaté'; }
 
-// Nombre affiché sur la pastille du bouton : les nombres des quatre entrées additionnés (un nombre inconnu ou négatif compte zéro ; nChiffres est facultatif).
-function nvTotalPastille(nAppli, nRegles, nCorriges, nChiffres) {
-  return [nAppli, nRegles, nCorriges, nChiffres].reduce(function (s, n) { return s + (typeof n === 'number' && n > 0 ? n : 0); }, 0);
+// Nombre affiché sur la pastille du bouton : les nombres des entrées additionnés (un nombre inconnu ou négatif compte zéro).
+function nvTotalPastille() {
+  return Array.prototype.slice.call(arguments).reduce(function (s, n) { return s + (typeof n === 'number' && n > 0 ? n : 0); }, 0);
 }
 
 /* ------------------------------------------------------------

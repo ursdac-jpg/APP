@@ -68,6 +68,9 @@
   --warning-strong: #92400e;
   --warning-bg-subtle: #fdf1d9;
   --warning-border: #f0c675;
+  --delai-fond: #ffe0c2;
+  --delai-trait: #d45f08;
+  --delai-texte: #963a04;
   --repere-ref: #7c3aed;
   --jaune-bg-subtle: #fff6d8;
   --jaune-strong: #7a5b00;
@@ -131,6 +134,9 @@
   --warning-strong: #ffc46b;
   --warning-bg-subtle: #3a2c14;
   --warning-border: #6b4e1e;
+  --delai-fond: #45380a;
+  --delai-trait: #f5cd2f;
+  --delai-texte: #ffe27a;
   --repere-ref: #b794f6;
   --jaune-bg-subtle: #3a2f0f;
   --jaune-strong: #e6c65c;
@@ -6753,7 +6759,7 @@ body.repli-sans-transition :is(#btnPreferencesAffichage, #btnAide, #btnSessionTr
    Exception : le bouton « Revenir à ... » (classe br-retour) a besoin de la rangée. La page courante est posée sur <html> (data-route, js/app.js). */
 html[data-route]:not([data-route="cv"]) body:not(.br-retour) #app { padding-top: .8rem; }
 /* Le haut-parleur reste sur les pages tant qu'il y a des nouveautés (consigne 1023) : ce qui se trouve sous lui se pousse sur le côté, jamais vers le bas. */
-html[data-route]:not([data-route="cv"]) body.br-nv-sorti:not(.br-retour) #app :is(.nav-fil:not(.sous-titre-module), .nv-geste-video) { margin-left: 52px; }
+html[data-route]:not([data-route="cv"]) body.br-nv-sorti:not(.br-retour) #app :is(.nav-fil:not(.sous-titre-module), .nv-rappel) { margin-left: 52px; }
 html[data-route]:not([data-route="cv"]) body.br-nv-sorti:not(.br-retour) #app :is(.intro-module-parcours h1, #mcRacine h1, .barre-etapes-cadre:not(.sous-titre-module)) { padding-inline: 52px; }
 html[data-route="introduction-diaporama"] body.br-nv-sorti #btnNouveautes { visibility: hidden; }   /* le diaporama occupe tout l’écran */
 @media (max-width: 768px) {
@@ -7379,7 +7385,27 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 /* Accueil : la ligne de film « chercher depuis l'accueil » (consigne 701), centrée sous la barre de recherche, à la largeur de la barre. */
 /* Suggestion de la barre de recherche de l'accueil (le film « chercher depuis l'accueil »), affichée quand la barre est touchée sans texte. */
 .recherche-suggestion-video small { display: block; color: var(--text-muted); margin: 0 0 .4rem .2rem; }
-.nv-geste-video { max-width: 46rem; margin: .4rem auto .8rem; }
+.nv-geste-video { max-width: 46rem; margin: .4rem auto .8rem; }   /* sous le titre, donc jamais sous le haut-parleur : rien à pousser de côté, la ligne du film reste centrée */
+.nv-geste-video + .nv-entrees { margin-top: 1.7rem; }   /* les quatre boutons qui clignotent ne touchent pas la ligne du film */
+/* Délais et arnaques dans les Nouveautés (consigne 1118). Les délais ont leur propre nuance (--delai-*), pour ne pas se confondre avec « Droits et règles ». */
+.nv-entree--delais { --nv-fond: var(--delai-fond); --nv-trait: var(--delai-trait); --nv-texte: var(--delai-texte); }
+.nv-entree--arnaques { --nv-fond: var(--danger-bg-subtle); --nv-trait: var(--danger); --nv-texte: var(--danger); }
+.nv-compte--delais { color: var(--delai-texte); border: 1px solid var(--delai-trait); }
+.nv-compte--arnaques { color: var(--danger); border: 1px solid var(--danger); }
+.nv-pnrr { max-width: 46rem; margin: -.4rem auto 1.1rem; }
+.nv-pnrr-titre { margin: 0 0 .35rem; text-align: center; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); }
+.nv-pnrr-rang { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.nv-pnrr-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .4rem .7rem; border: 2px solid var(--nv-trait); border-radius: .7rem; background: var(--nv-fond); color: var(--text-strong); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.nv-pnrr-btn > .bi { flex: none; font-size: 1.4rem; color: var(--nv-texte); }
+.nv-pnrr-btn:hover, .nv-pnrr-btn:focus-visible, .nv-pnrr-btn[aria-selected="true"] { background: color-mix(in srgb, var(--nv-fond) 70%, var(--nv-trait) 30%); }
+.nv-pnrr-btn[aria-selected="true"] { box-shadow: 0 0 0 2px var(--nv-trait); }
+.nv-titre-page .bi.bi-hourglass-split { color: var(--delai-texte); }
+.nv-titre-page .bi.bi-shield-exclamation { color: var(--danger); }
+.nv-pnrr-chercher { display: flex; margin: .6rem 0; }
+.nv-pnrr-chercher .nv-f-recherche { flex: 1 1 auto; max-width: none; }
+.nv-pnrr-trouves { margin: 0 0 .5rem; font-size: .9rem; color: var(--text-muted); }
+.nv-pnrr-neuf { margin: 0 0 .3rem; }
+.nv-pnrr-bas { margin: 1.4rem 0 .6rem; text-align: center; }
 
 /* ============================================================
    Téléphone : un nom de bouton tient sur une ligne (consigne 737 de Denis, 07/12/2026). Deux lignes au maximum, jamais trois. L'ordinateur ne change pas.

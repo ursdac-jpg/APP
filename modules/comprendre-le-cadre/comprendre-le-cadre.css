@@ -638,8 +638,8 @@ details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none;
 .cc-porte span span { display: block; font-size: .9rem; color: var(--text-soft); }
 .cc-porte span .cc-porte-compte { display: inline-block; margin-top: .45rem; font-weight: 700; font-size: .82rem; padding: .15rem .55rem; border-radius: .3rem; background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text-strong); }
 .cc-porte:hover, .cc-porte:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cc-porte--delais, .cc-tete--delais { border-color: var(--warning); background: var(--warning-bg-subtle); }
-.cc-porte--delais > i, .cc-tete.cc-tete--delais h1 > i.bi { color: var(--warning-strong); }
+.cc-porte--delais, .cc-tete--delais { border-color: var(--delai-trait); background: var(--delai-fond); }
+.cc-porte--delais > i, .cc-tete.cc-tete--delais h1 > i.bi { color: var(--delai-texte); }
 .cc-porte--arnaques, .cc-tete--arnaques { border-color: var(--danger); background: var(--danger-bg-subtle); }
 .cc-porte--arnaques > i, .cc-tete.cc-tete--arnaques h1 > i.bi { color: var(--danger); }
 
@@ -656,8 +656,8 @@ details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none;
 
 /* Démarches à date fixe. */
 .cc-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .7rem; }
-.cc-date { display: flex; flex-direction: column; border: 2px dashed var(--warning); border-radius: .7rem; padding: .7rem .8rem; background: var(--bg-subtle); }
-.cc-date-reste { font-size: 1.5rem; font-weight: 800; color: var(--warning-strong); line-height: 1.2; }
+.cc-date { display: flex; flex-direction: column; border: 2px dashed var(--delai-trait); border-radius: .7rem; padding: .7rem .8rem; background: var(--bg-subtle); }
+.cc-date-reste { font-size: 1.5rem; font-weight: 800; color: var(--delai-texte); line-height: 1.2; }
 .cc-date strong { color: var(--text-strong); }
 .cc-date p { font-size: .88rem; margin: .25rem 0 .5rem; }
 .cc-date button { margin-top: auto; align-self: flex-start; }
@@ -878,3 +878,8 @@ button.comprendre-le-cadre-signaler-lien:hover, button.comprendre-le-cadre-signa
 
 /* Aide dépliée sur place, sous le bouton qui l'a demandée (consigne 975). */
 .cc-aide-deplie { border-left: 4px solid var(--aide-bord); padding: .25rem 0 .25rem 1rem; margin: 0 0 1rem; }
+/* Fiche lue sur place sous une carte (délais et arnaques dans la page « Nouveautés », consigne 1118). La classe du titre l’écarte de la règle tactile des lignes dépliables, qui le faisait chevaucher le texte. */
+.cc-lire > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .3rem .9rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--bg-card); color: var(--accent-texte); font-weight: 600; cursor: pointer; list-style: none; }
+.cc-lire > summary::-webkit-details-marker { display: none; }
+.cc-lire[open] { flex-basis: 100%; width: 100%; }
+.cc-lire[open] .cc-lire-fleche { transform: rotate(180deg); }

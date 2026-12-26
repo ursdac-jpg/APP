@@ -8,6 +8,8 @@
 //   date_limite:
 //     - "AAAA-MM-JJ (dernier jour) | Situation | Phrase de résumé | 24 ou 87 (seulement si c'est local)"
 // Elle est générée dans donnees/dates-limites.json.
+// Chaque entrée garde aussi « ajoute_le » : le jour où elle est arrivée dans la liste (page « Nouveautés », marque « Nouveau » pendant 7 jours). La date est posée
+// toute seule à la première génération puis reprise telle quelle. Changer la durée ou la situation (ou la date limite) en fait une entrée nouvelle ; corriger un résumé non.
 // La page de l'application lit ce fichier généré (une seule lecture au lieu d'ouvrir les 24 rayons). Le fichier ne se modifie
 // jamais à la main : tests/delaisFiches.test.js échoue s'il n'est plus identique à ce que ce script produit.
 //
@@ -40,6 +42,17 @@ function liste(entete, cle) {
   }
   return sortie;
 }
+
+// Les dates d'ajout déjà enregistrées, lues dans les deux fichiers générés (absents ou illisibles : aucune).
+function cleDelai(d) { return d.fiche + '|' + d.quand + '|' + d.situation; }
+function cleDate(d) { return d.fiche + '|' + d.jusqu_au + '|' + d.situation; }
+function datesConnues(fichier, cle) {
+  var connues = {};
+  try { JSON.parse(fs.readFileSync(fichier, 'utf8')).forEach(function (d) { if (d.ajoute_le) { connues[cle(d)] = d.ajoute_le; } }); } catch (e) { /* premier passage */ }
+  return connues;
+}
+function aujourdhui() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function daterLesAjouts(liste, connues, cle) { liste.forEach(function (d) { d.ajoute_le = connues[cle(d)] || aujourdhui(); }); }
 
 // Retourne { delais: [...], erreurs: [...] } ; une ligne mal formée est une erreur, jamais ignorée en silence.
 function construire() {
@@ -79,6 +92,8 @@ function construire() {
     return rang(a.theme) - rang(b.theme) || a.theme.localeCompare(b.theme, 'fr') || a.fiche.localeCompare(b.fiche) || a.quand.localeCompare(b.quand, 'fr');
   });
   dates.sort(function (a, b) { return a.jusqu_au.localeCompare(b.jusqu_au) || a.fiche.localeCompare(b.fiche); });
+  daterLesAjouts(delais, datesConnues(SORTIE, cleDelai), cleDelai);
+  daterLesAjouts(dates, datesConnues(SORTIE_DATES, cleDate), cleDate);
   return { delais: delais, dates: dates, erreurs: erreurs };
 }
 

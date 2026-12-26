@@ -43902,8 +43902,10 @@ var AIDE_PAGES = {
       texte: function () {
         var mots = ['Aucune', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
         var n = (typeof NV_ENTREES !== 'undefined') ? NV_ENTREES.length : 4;
-        return (mots[n] || n) + ' entrées en haut de la page, chacune avec son nombre : les nouveautés de l’application (les ajouts des 7 derniers jours sont réunis en premier sous « Nouveau », avec un bouton pour les essayer), ce qui vient de changer dans les droits et les règles, les chiffres clés du moment, et les problèmes corrigés après les signalements.';
+        return (mots[n] || n) + ' entrées en haut de la page, chacune avec son nombre : les nouveautés de l’application (les ajouts des 7 derniers jours sont réunis en premier sous « Nouveau », avec un bouton pour les essayer), ce qui vient de changer dans les droits et les règles, les chiffres clés du moment, les problèmes corrigés après les signalements, puis, un peu plus bas, les délais à ne pas rater et les alertes arnaques.';
       } },
+    { selecteur: '.nv-pnrr', icone: '&#9203;', titre: 'Pour ne rien rater',
+      texte: '« Délais à ne pas rater » montre le temps qu’il vous reste pour agir, et les dates à ne pas manquer. « Alertes arnaques » montre les pièges du moment. Tout se lit ici, fiches comprises.' },
     { selecteur: '.nv-onglets', icone: '&#128209;', titre: 'Choisir ce que vous voulez voir',
       texte: '« Tout » montre toute la liste. « Nouveau » garde ce qui est arrivé dans l’application depuis moins de 7 jours. « À venir », dans les droits et les chiffres, garde ce qui est déjà décidé ou annoncé, mais pas encore là.' },
     { selecteur: '.nv-filtres', icone: '&#128269;', titre: 'Filtrer et chercher',

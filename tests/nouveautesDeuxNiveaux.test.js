@@ -18,7 +18,7 @@ test('pulse : quatre pastilles, un quart de cycle chacune, jamais deux en même 
   const ordre = ['bleu', 'jaune', 'turquoise', 'vert'];
   ordre.forEach((c, i) => assert.ok(Math.abs(d[c] - i * cycle / 4) < 1e-9, c + ' démarre au ' + (i + 1) + 'e quart du cycle'));
   const logique = lire('modules', 'nouveautes', 'logique.js');
-  assert.ok(/NV_ENTREES = \['appli', 'regles', 'chiffres', 'corriges'\]/.test(logique), 'même ordre que les couleurs : bleu, jaune, turquoise, vert');
+  assert.ok(/NV_ENTREES = \['appli', 'regles', 'chiffres', 'corriges',/.test(logique), 'même ordre que les couleurs : bleu, jaune, turquoise, vert');
 });
 
 test('deux niveaux : le bouton du haut replie la suite, celui du bas replie toute la fiche', () => {

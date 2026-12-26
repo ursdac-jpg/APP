@@ -2184,7 +2184,12 @@ function _comprendreLeCadreRenduPuces(familles, choisie, libelleTout) {
   }).join('');
 }
 
-function _comprendreLeCadreBoutonFiche(d, libelle) {
+function _comprendreLeCadreBoutonFiche(d, libelle, surPlace) {
+  if (surPlace) {   // lue ici, sous la carte : comprendreLeCadreBrancherElements charge la fiche à la première ouverture
+    return '<details class="cc-lire" data-cc-fiche="' + _comprendreLeCadreEchapper(d.fiche) + '" data-cc-rayon="' + _comprendreLeCadreEchapper(d.rayon) + '" data-cc-date="" data-cc-nouvelle="0">' +
+      '<summary class="cc-lire-titre"><i class="bi bi-journal-text" aria-hidden="true"></i> ' + (libelle || 'Lire la fiche') + ' <i class="bi bi-chevron-down cc-lire-fleche" aria-hidden="true"></i></summary>' +
+      '<div data-cc-fiche-corps><p class="text-muted mt-2">Chargement...</p></div></details>';
+  }
   return '<button type="button" class="comprendre-le-cadre-digest-btn-source" data-comprendre-le-cadre-delai-fiche="' + _comprendreLeCadreEchapper(d.rayon) + '|' + _comprendreLeCadreEchapper(d.fiche) + '">' +
     '<i class="bi bi-journal-text"></i> ' + (libelle || 'Lire la fiche') + '</button>';
 }
@@ -2197,31 +2202,32 @@ function _comprendreLeCadrePastilleVerifie(dateIso, aujourdhui) {
 }
 
 // Les cartes des délais, de la plus urgente à la plus longue.
-function _comprendreLeCadreRenduListeDelais() {
-  var aujourdhui = _comprendreLeCadreAujourdhui();
-  return _comprendreLeCadreDelais.filter(function (d) { return !_comprendreLeCadreFiltreDelais || d.theme === _comprendreLeCadreFiltreDelais; })
+// `opts` (page « Nouveautés ») : { liste: délais à montrer (déjà filtrés), marque: délai -> repère « Nouveau », surPlace: la fiche se lit sous la carte }.
+function _comprendreLeCadreRenduListeDelais(opts) {
+  var aujourdhui = _comprendreLeCadreAujourdhui(), o = opts || {};
+  return (o.liste || _comprendreLeCadreDelais.filter(function (d) { return !_comprendreLeCadreFiltreDelais || d.theme === _comprendreLeCadreFiltreDelais; }))
     .map(function (d) { return { d: d, q: _comprendreLeCadreLireQuand(d.quand) }; })
     .sort(function (a, b) { return a.q.jours - b.q.jours; })
     .map(function (x) {
       var d = x.d, u = _comprendreLeCadreUrgence(x.q.jours);
       return '<article class="cc-delai cc-delai--' + u.classe + '">' +
         '<div class="cc-delai-chiffre"><b>' + x.q.nombre + '</b><small>' + _comprendreLeCadreEchapper(x.q.unite) + '</small><em>' + (x.q.repete ? 'Chaque mois' : u.libelle) + '</em></div>' +
-        '<div class="cc-delai-corps"><h3>' + _comprendreLeCadreEchapper(d.situation) + '</h3><p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' +
+        '<div class="cc-delai-corps">' + (o.marque ? o.marque(d) : '') + '<h3>' + _comprendreLeCadreEchapper(d.situation) + '</h3><p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' +
           (d.depuis ? '<p class="cc-delai-depuis"><i class="bi bi-calendar-event"></i> Compté à partir de : ' + _comprendreLeCadreEchapper(d.depuis) + '</p>' : '') +
-          '<p class="cc-delai-bas">' + _comprendreLeCadreBoutonFiche(d) + _comprendreLeCadrePastilleVerifie(d.verifie_le, aujourdhui) + '</p>' +
+          '<div class="cc-delai-bas">' + _comprendreLeCadreBoutonFiche(d, '', o.surPlace) + _comprendreLeCadrePastilleVerifie(d.verifie_le, aujourdhui) + '</div>' +
         '</div></article>';
     }).join('');
 }
 
-function _comprendreLeCadreRenduDates() {
-  var dates = _comprendreLeCadreDatesDuMoment(), aujourdhui = _comprendreLeCadreAujourdhui();
+function _comprendreLeCadreRenduDates(opts) {
+  var o = opts || {}, dates = o.liste || _comprendreLeCadreDatesDuMoment(), aujourdhui = _comprendreLeCadreAujourdhui();
   if (!dates.length) { return ''; }
   return '<h2 class="cc-titre2">Avant une date précise</h2><div class="cc-dates">' + dates.map(function (d) {
     var n = _comprendreLeCadreJoursRestants(d.jusqu_au, aujourdhui);
-    return '<div class="cc-date"><span class="cc-date-reste">' + (n === 0 ? 'Dernier jour' : 'Encore ' + n + (n > 1 ? ' jours' : ' jour')) + '</span>' +
+    return '<div class="cc-date"><span class="cc-date-reste">' + (n === 0 ? 'Dernier jour' : 'Encore ' + n + (n > 1 ? ' jours' : ' jour')) + '</span>' + (o.marque ? o.marque(d) : '') +
       '<strong>' + _comprendreLeCadreEchapper(d.situation) + '</strong>' +
       '<span class="cc-delai-depuis">Jusqu\'au ' + _comprendreLeCadreDateFr(d.jusqu_au) + '</span>' +
-      '<p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' + _comprendreLeCadreBoutonFiche(d) + '</div>';
+      '<p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' + _comprendreLeCadreBoutonFiche(d, '', o.surPlace) + '</div>';
   }).join('') + '</div>';
 }
 
@@ -2276,13 +2282,15 @@ function _comprendreLeCadreBrancherDelais() {
 
 // ---- Page « Alertes arnaques » ----
 
-function _comprendreLeCadreRenduListeArnaques() {
+// `opts` (page « Nouveautés ») : { liste: alertes à montrer (déjà filtrées), marque: alerte -> repère « Nouveau » }.
+function _comprendreLeCadreRenduListeArnaques(opts) {
+  var o = opts || {};
   var rubrique = function (libelle, texte) { return texte ? '<p class="comprendre-le-cadre-arnaque-rubrique"><strong>' + libelle + '</strong> ' + _comprendreLeCadreEchapper(texte) + '</p>' : ''; };
-  return _comprendreLeCadreArnaques.filter(function (a) { return !_comprendreLeCadreFiltreArnaques || a.theme === _comprendreLeCadreFiltreArnaques; }).map(function (a) {
+  return (o.liste || _comprendreLeCadreArnaques.filter(function (a) { return !_comprendreLeCadreFiltreArnaques || a.theme === _comprendreLeCadreFiltreArnaques; })).map(function (a) {
     var famille = COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) { return t.cle === a.theme; })[0];
     return '<article class="cc-arnaque">' +
       '<header><i class="bi ' + (famille ? famille.icone : 'bi-shield-exclamation') + '" aria-hidden="true"></i><h3>' + _comprendreLeCadreEchapper(a.titre) + '</h3></header>' +
-      '<div class="cc-arnaque-dedans">' +
+      '<div class="cc-arnaque-dedans">' + (o.marque ? o.marque(a) : '') +
         (a.statut === 'a-valider' ? '<p><span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--a">À valider : visible seulement sur cet ordinateur</span></p>' : '') +
         (a.exemple
           ? '<p class="cc-bulle">' + _comprendreLeCadreEchapper(a.exemple).replace(/\*([^*]+)\*/g, '<mark>$1</mark>') + '</p><p class="cc-legende">Exemple inventé, pour reconnaître le piège.</p>'
@@ -2300,7 +2308,7 @@ function _comprendreLeCadreRenduListeArnaques() {
 }
 
 // Les gestes viennent de la fiche « Victime d'une arnaque » (juridique-aide-escroquerie) : la modifier ici aussi si elle change.
-function _comprendreLeCadreRenduUrgence() {
+function _comprendreLeCadreRenduUrgence(surPlace) {
   return '<details class="cc-urgence"><summary><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> J\'ai déjà donné de l\'argent ou mes codes</summary>' +
     '<div class="cc-urgence-dedans"><ol class="mb-2">' +
       '<li><strong>Appelez votre banque</strong> tout de suite.</li>' +
@@ -2312,19 +2320,23 @@ function _comprendreLeCadreRenduUrgence() {
     '<p class="mb-1">Pour être conseillé, gratuitement :</p>' +
     '<p class="mb-1"><a class="cc-tel" href="tel:0805805817"><i class="bi bi-telephone"></i> 0 805 805 817</a></p>' +
     '<p class="small text-muted mb-2">Info Escroqueries, du lundi au vendredi, de 9 h à 18 h 30.</p>' +
-    _comprendreLeCadreBoutonFiche({ rayon: 'juridique', fiche: 'juridique-aide-escroquerie' }, 'Lire la fiche complète') +
+    _comprendreLeCadreBoutonFiche({ rayon: 'juridique', fiche: 'juridique-aide-escroquerie' }, 'Lire la fiche complète', surPlace) +
     '</div></details>';
+}
+
+function _comprendreLeCadreRenduReflexes() {
+  var reflexe = function (icone, titre, suite) { return '<div class="cc-reflexe"><i class="bi ' + icone + '" aria-hidden="true"></i><strong>' + titre + '</strong><span>' + suite + '</span></div>'; };
+  return '<div class="cc-reflexes">' + reflexe('bi-hand-index', 'Je ne clique pas', 'sur un lien reçu') + reflexe('bi-lock', 'Je ne donne rien', 'ni code, ni argent') + reflexe('bi-search', 'Je vérifie moi-même', 'sur le site officiel') + '</div>';
 }
 
 function _comprendreLeCadreRenduArnaques(outil) {
   var familles = COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) {
     return _comprendreLeCadreArnaques.some(function (a) { return a.theme === t.cle; });
   });
-  var reflexe = function (icone, titre, suite) { return '<div class="cc-reflexe"><i class="bi ' + icone + '" aria-hidden="true"></i><strong>' + titre + '</strong><span>' + suite + '</span></div>'; };
   return '' +
     _comprendreLeCadreRenduBoutonRetour('Tous les rayons') +
     _comprendreLeCadreRenduTete(outil, 'Si vous avez un doute, ne répondez pas sur le moment : raccrochez ou fermez la page, puis vérifiez auprès de l\'organisme lui-même, avec les coordonnées de son site officiel.') +
-    '<div class="cc-reflexes">' + reflexe('bi-hand-index', 'Je ne clique pas', 'sur un lien reçu') + reflexe('bi-lock', 'Je ne donne rien', 'ni code, ni argent') + reflexe('bi-search', 'Je vérifie moi-même', 'sur le site officiel') + '</div>' +
+    _comprendreLeCadreRenduReflexes() +
     _comprendreLeCadreRenduUrgence() +
     '<h2 class="cc-titre2">Reconnaître le piège</h2>' +
     '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreArnaques, 'Toutes') + '</div>' +
@@ -2339,6 +2351,28 @@ function _comprendreLeCadreBrancherArnaques() {
     _comprendreLeCadreFiltreArnaques = cle;
     document.getElementById('comprendreLeCadreListeArnaques').innerHTML = _comprendreLeCadreRenduListeArnaques();
   });
+}
+
+// ---- Façade « Pour ne rien rater » pour la page « Nouveautés » (consigne 1118) : mêmes données, mêmes cartes, jamais recopiées ----
+// suite({ delais, arnaques, dates, familles, themes }) une fois les trois fichiers lus.
+function comprendreLeCadreLirePourNeRienRater(suite) {
+  _comprendreLeCadreChargerPourNeRienRater(function () {
+    suite({
+      delais: _comprendreLeCadreDelais, arnaques: _comprendreLeCadreArnaques, dates: _comprendreLeCadreDatesDuMoment(),
+      themes: _comprendreLeCadreGrouperDelais(_comprendreLeCadreDelais).map(function (g) { return { cle: g.theme, libelle: g.theme }; }),
+      familles: COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) { return _comprendreLeCadreArnaques.some(function (a) { return a.theme === t.cle; }); })
+    });
+  });
+}
+function comprendreLeCadreRenduDelais(liste, marque) { return _comprendreLeCadreRenduListeDelais({ liste: liste, marque: marque, surPlace: true }); }
+function comprendreLeCadreRenduDates(liste, marque) { return liste.length ? _comprendreLeCadreRenduDates({ liste: liste, marque: marque, surPlace: true }) : ''; }
+function comprendreLeCadreRenduArnaques(liste, marque) { return _comprendreLeCadreRenduListeArnaques({ liste: liste, marque: marque }); }
+function comprendreLeCadreRenduConseilsArnaques() { return _comprendreLeCadreRenduReflexes() + _comprendreLeCadreRenduUrgence(true); }
+function comprendreLeCadreRenduPuces(familles, choisie, libelleTout) { return _comprendreLeCadreRenduPuces(familles, choisie, libelleTout); }
+// La page complète dans ce module, depuis « Nouveautés » (`ecran` : 'delais' ou 'arnaques').
+function comprendreLeCadreOuvrirPourNeRienRater(ecran) {
+  _comprendreLeCadreEtat.ecran = ecran === 'arnaques' ? 'arnaques' : 'delais';
+  naviguerVers('comprendre-le-cadre');
 }
 
 // Index courant dans COMPRENDRE_LE_CADRE_ETAPES pour l'écran affiché.

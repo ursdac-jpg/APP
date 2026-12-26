@@ -57,12 +57,12 @@ test('les données : chaque ligne a une date, un titre, un texte, un lien connu 
   });
 });
 
-test('les quatre entrées : entrée connue sinon « appli », origine par défaut « nous », mots affichés, total de la pastille', () => {
-  assert.deepStrictEqual(L.NV_ENTREES, ['appli', 'regles', 'chiffres', 'corriges'], 'l’ordre est celui du pulse et de l’écran (consigne 440)');
+test('les six entrées : entrée connue sinon « appli », origine par défaut « nous », mots affichés, total de la pastille', () => {
+  assert.deepStrictEqual(L.NV_ENTREES, ['appli', 'regles', 'chiffres', 'corriges', 'delais', 'arnaques'], 'l’ordre est celui du pulse et de l’écran (consigne 440)');
   assert.strictEqual(L.nvEntreeValide('chiffres'), 'chiffres');
   assert.strictEqual(L.nvTotalPastille(2, 3, 4, 5), 14, 'les quatre entrées s’additionnent');
   assert.strictEqual(L.nvTotalPastille(2, 3, 4, null), 9, 'les chiffres inconnus comptent zéro');
-  ['appli', 'regles', 'chiffres', 'corriges'].forEach((c) => assert.ok(L.nvMemoireNeuve(new Date()).vus[c], 'la mémoire neuve a une case pour ' + c));
+  ['appli', 'regles', 'chiffres', 'corriges', 'delais', 'arnaques'].forEach((c) => assert.ok(L.nvMemoireNeuve(new Date()).vus[c], 'la mémoire neuve a une case pour ' + c));
   assert.ok(L.nvLireMemoire(JSON.stringify({ v: 2, depart: '2026-11-01', vus: { appli: {}, regles: {}, corriges: {} } }), new Date()).vus.chiffres, 'une ancienne mémoire (sans chiffres) est complétée');
   assert.strictEqual(L.nvEntreeValide('regles'), 'regles');
   assert.strictEqual(L.nvEntreeValide('n importe quoi'), 'appli');

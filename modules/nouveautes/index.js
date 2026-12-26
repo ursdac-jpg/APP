@@ -1,7 +1,7 @@
 /* ============================================================
    Module « Nouveautés » : interface (pas de test Node : test navigateur obligatoire).
    Le bouton en haut à gauche (#btnNouveautes, index.html) est visible sur toutes les pages ; la pastille dit combien de « Nouveau » (ajoutés depuis moins de 7 jours) la personne n'a pas encore regardés.
-   La page (route 'nouveautes') a quatre entrées (consignes 201 et 440) : les nouveautés de l'application (data/nouveautes.js), les changements récents des règles (lus dans le module
+   La page (route 'nouveautes') a six entrées (consignes 201, 440 et 1118 ; les deux dernières, délais et arnaques, sont dans pourNeRienRater.js) : les nouveautés de l'application (data/nouveautes.js), les changements récents des règles (lus dans le module
    « Comprendre le cadre », jamais copiés), les chiffres clés qui bougent (lus dans « Comprendre les chiffres », jamais copiés) et les problèmes corrigés (data/problemesCorriges.js).
    Chaque entrée a sa couleur (bleu, jaune, turquoise, vert) et son nombre ; la pastille additionne les quatre. Logique pure : logique.js.
    Chantier : docs/CHANTIER_NOUVEAUTES_2026-10-26.md.
@@ -43,10 +43,11 @@ function _nvMarquerEntree(cle, liste) {
   if (!_nvInstantane[cle]) { _nvInstantane[cle] = {}; }
   nvNonVus(_nvMemoire, cle, liste).forEach(function (e) { _nvInstantane[cle][nvCleElement(cle, e)] = true; });
   _nvMemoire = nvMarquerVus(_nvMemoire, cle, liste);
-  if (cle !== 'regles' && cle !== 'chiffres') { _nvMemoire = nvNettoyer(_nvMemoire, cle, liste); }   // « Droits et règles » : la liste peut être partielle (6 mois) ; « Chiffres » : une fiche peut disparaître quand son chiffre vieillit puis revenir : on n'y efface rien
+  if (cle === 'appli' || cle === 'corriges') { _nvMemoire = nvNettoyer(_nvMemoire, cle, liste); }   // « Droits et règles » : la liste peut être partielle (6 mois) ; « Chiffres » : une fiche peut disparaître quand son chiffre vieillit puis revenir : on n'y efface rien
   _nvSauverMemoire();
   if (cle === 'regles') { _nvNbRegles = 0; }
   if (cle === 'chiffres') { _nvNbChiffres = 0; }
+  if (_NV_PNRR.indexOf(cle) !== -1) { _nvNbPnrr[cle] = 0; }
   nvMajPastille();
   var c = document.querySelector('[data-nv-compte="' + cle + '"]');
   if (c) { c.outerHTML = _nvCompteHtml(cle, 0); }
@@ -55,11 +56,11 @@ function _nvMarquerEntree(cle, liste) {
 function _nvAujIso() { return typeof comprendreLeCadreAujourdhui === 'function' ? comprendreLeCadreAujourdhui() : nvIsoDe(new Date()); }
 function _nvNbAppli() { return nvACompter(_nvMemoire, 'appli', _nvListeEntree('appli'), _nvAujIso()).length; }
 
-// Pastille du bouton : les nombres additionnés de l'application, des règles et des chiffres (les problèmes corrigés n'en ont pas, consigne 741), cachée à zéro.
+// Pastille du bouton : les nombres additionnés de l'application, des règles, des chiffres, des délais et des arnaques (les problèmes corrigés n'en ont pas, consigne 741), cachée à zéro.
 function nvMajPastille() {
   var p = document.getElementById('nvPastille'), b = document.getElementById('btnNouveautes');
   if (!p || !b) { return; }
-  var n = nvTotalPastille(_nvNbAppli(), _nvNbRegles, 0, _nvNbChiffres);
+  var n = nvTotalPastille(_nvNbAppli(), _nvNbRegles, _nvNbChiffres, _nvNbPnrr.delais, _nvNbPnrr.arnaques);
   p.textContent = n ? String(n) : '';
   p.hidden = !n;
   b.setAttribute('aria-label', n ? 'Nouveautés : ' + n + ' élément' + (n > 1 ? 's' : '') + ' récent' + (n > 1 ? 's' : '') : 'Nouveautés : voir ce qui a été ajouté');
@@ -117,7 +118,9 @@ var _NV_ENTREES_AFFICHAGE = {
   appli: { icone: 'bi-stars', titre: 'Nouveautés de l’application', couleur: 'bleu' },
   regles: { icone: 'bi-journal-text', titre: 'Droits et règles : ce qui change', couleur: 'jaune' },
   chiffres: { icone: 'bi-bar-chart', titre: 'Chiffres : ce qui bouge', couleur: 'turquoise' },
-  corriges: { icone: 'bi-check2-circle', titre: 'Problèmes corrigés', couleur: 'vert' }
+  corriges: { icone: 'bi-check2-circle', titre: 'Problèmes corrigés', couleur: 'vert' },
+  delais: { icone: 'bi-hourglass-split', titre: 'Délais à ne pas rater', couleur: 'delais' },
+  arnaques: { icone: 'bi-shield-exclamation', titre: 'Alertes arnaques', couleur: 'arnaques' }
 };
 
 function _nvCompteHtml(cle, n) {
@@ -126,12 +129,17 @@ function _nvCompteHtml(cle, n) {
 }
 
 function _nvEntreesHtml() {
-  var nb = { appli: _nvNbAppli(), regles: _nvNbRegles, chiffres: _nvNbChiffres, corriges: 0 };
-  return '<div class="nv-entrees' + (_nvEntree === 'choix' && !_nvPulseFini ? ' nv-pulse' : '') + '" role="tablist" aria-label="Que voulez-vous voir ?">' + NV_ENTREES.map(function (cle) {
+  var nb = { appli: _nvNbAppli(), regles: _nvNbRegles, chiffres: _nvNbChiffres, corriges: 0, delais: _nvNbPnrr.delais, arnaques: _nvNbPnrr.arnaques };
+  var bouton = function (cle, classe) {
     var e = _NV_ENTREES_AFFICHAGE[cle];
-    return '<button type="button" class="nv-entree nv-entree--' + e.couleur + '" role="tab" id="nvEntree-' + cle + '" aria-selected="' + (cle === _nvEntree) + '" data-nv-entree="' + cle + '">' +
+    return '<button type="button" class="' + classe + ' nv-entree--' + e.couleur + '" role="tab" id="nvEntree-' + cle + '" aria-selected="' + (cle === _nvEntree) + '" data-nv-entree="' + cle + '">' +
       '<i class="bi ' + e.icone + '" aria-hidden="true"></i> <span class="nv-entree-lib">' + e.titre + '</span> ' + _nvCompteHtml(cle, nb[cle]) + '</button>';
-  }).join('') + '</div>';
+  };
+  // Quatre boutons en rangée, puis « Pour ne rien rater » : les délais et les arnaques (emplacement choisi par Denis, consigne 1117).
+  return '<div class="nv-entrees' + (_nvEntree === 'choix' && !_nvPulseFini ? ' nv-pulse' : '') + '" role="tablist" aria-label="Que voulez-vous voir ?">' +
+      NV_ENTREES.filter(function (cle) { return _NV_PNRR.indexOf(cle) === -1; }).map(function (cle) { return bouton(cle, 'nv-entree'); }).join('') + '</div>' +
+    '<div class="nv-pnrr"><p class="nv-pnrr-titre">Pour ne rien rater</p><div class="nv-pnrr-rang" role="tablist" aria-label="Pour ne rien rater">' +
+      _NV_PNRR.map(function (cle) { return bouton(cle, 'nv-pnrr-btn'); }).join('') + '</div></div>';
 }
 
 // Page d'arrivée : à quoi correspond chacune des quatre parties, en deux phrases. Aucune n'est choisie d'avance (consigne 201).
@@ -139,12 +147,15 @@ var _NV_EXPLICATIONS = {
   appli: 'Ce qui a été ajouté ou amélioré dans l’application : une nouvelle partie, une nouvelle fonction, une amélioration importante. Les ajouts des 7 derniers jours sont réunis sous « Nouveau », avec un bouton pour les essayer. Vous pouvez filtrer, ou chercher un mot. Une partie vient d’idées de personnes qui utilisent l’application : nous les remercions, et la ligne le dit quand c’est le cas.',
   regles: 'Ce qui vient de changer dans les règles qui peuvent vous concerner : emploi, formation, aides, logement, santé. Chaque changement donne sa date et renvoie au texte officiel quand il existe. Vous pouvez filtrer par type, par date et par cadre, ou chercher un mot.',
   chiffres: 'Les chiffres clés du moment : les prix, les salaires et l’emploi, chez vous (Dordogne, Haute-Vienne), en Nouvelle-Aquitaine et en France. Chaque fiche donne ses chiffres avec leur source, et renvoie vers « Comprendre les chiffres » pour les comparer.',
-  corriges: 'Les principaux problèmes trouvés, signalés par des personnes ou repérés par nous, et maintenant corrigés, publiés en toute transparence. Pour chacun : ce qui n’allait pas, et ce qui a été corrigé.'
+  corriges: 'Les principaux problèmes trouvés, signalés par des personnes ou repérés par nous, et maintenant corrigés, publiés en toute transparence. Pour chacun : ce qui n’allait pas, et ce qui a été corrigé.',
+  delais: 'Le temps qu’il vous reste pour agir sans perdre un droit : contester, demander, déclarer. Les dates à ne pas manquer sont en tête, puis les délais du plus court au plus long, triés selon votre situation.',
+  arnaques: 'Les pièges du moment : faux messages, faux appels, fausses offres. Un exemple pour les reconnaître, les gestes à avoir, et quoi faire si c’est déjà arrivé.'
 };
 // Les explications de la page (d'où viennent les informations, comment lire une fiche, pourquoi tout est publié) ne sont plus écrites dans la page : chaque partie a son film, sous la ligne « Nouveautés » (consigne 723, 06/12/2026 ;
 // textes validés par Denis dans docs/FILMS_NOUVEAUTES_TEXTES_A_VALIDER_2026-12-06.md). La clé du film de chaque partie :
 var _NV_FILM_ENTREE = { choix: 'nouveautes', appli: 'nouveautes-appli', regles: 'nouveautes-regles', chiffres: 'nouveautes-chiffres', corriges: 'nouveautes-corriges' };
 function _nvFilmHtml(entree) {
+  if (_NV_PNRR.indexOf(entree) !== -1) { return ''; }   // leurs films viendront après (consigne 1118)
   return typeof htmlVideoGeste === 'function' ? htmlVideoGeste(_NV_FILM_ENTREE[entree] || _NV_FILM_ENTREE.choix) : '';
 }
 // Le grand titre de la page prend le nom de la partie choisie (avec son icône) ; un petit rappel « Nouveautés » reste au-dessus pour dire où l'on est (décision de Denis, 06/12/2026).
@@ -159,7 +170,7 @@ function _nvMajTitreEntree() {
 
 function _nvPanneauChoix() {
   return '<h2 class="nv-choix-titre">Que voulez-vous regarder ?</h2>' +
-    '<p class="nv-intro">Cette page a quatre parties. Choisissez celle qui vous intéresse avec l’un des quatre boutons ci-dessus, ou en cliquant sur sa présentation ci-dessous. <strong>Chaque partie a son film</strong>, juste sous la ligne « Nouveautés ».</p>' +
+    '<p class="nv-intro">Cette page a six parties. Choisissez celle qui vous intéresse avec l’un des boutons ci-dessus, ou en cliquant sur sa présentation ci-dessous. <strong>Les quatre premières ont leur film</strong>, juste sous la ligne « Nouveautés ».</p>' +
     NV_ENTREES.map(function (cle) {
       var e = _NV_ENTREES_AFFICHAGE[cle];
       // Chaque présentation est un bouton : un clic ouvre la partie, exactement comme le bouton du haut (décision de Denis du 29/11/2026).
@@ -186,7 +197,9 @@ var _NV_ICONES_CHIFFRES = { prix: 'bi-cart3', salaires: 'bi-cash-stack', emploi:
 var _NV_PHRASES = {
   regles: { tout: 'Les nouveautés d’abord, puis ce qui va changer, puis ce qui est en discussion, et le reste mois par mois.', nouveau: 'Ajouté, mis à jour ou entré en application depuis moins de 7 jours. Ensuite, chaque carte se lit à sa place : « À venir », « Abandonné » ou « Tout ».', avenir: 'Déjà décidé, pas encore appliqué. Le plus proche en premier, puis ce qui n’a pas encore de date. Le jour où la mesure s’applique, elle passe 7 jours dans « Nouveau ».', discussion: 'Pas encore décidé. Une mesure votée passe dans « À venir », ou dans « Nouveau » si elle s’applique déjà. Une mesure abandonnée passe dans « Abandonné ».', abandon: 'Ce qui s’est arrêté ou a été abandonné. La carte y arrive aussitôt et se montre aussi 7 jours dans « Nouveau ». Gardé pour mémoire, avec ce qui existe aujourd’hui quand il y a un remplacement.' },
   chiffres: { tout: 'Les nouveaux chiffres d’abord, puis ce qui est annoncé, puis le reste mois par mois.', nouveau: 'Ajouté ou mis à jour ici depuis moins de 7 jours.', avenir: 'Les prochains chiffres déjà annoncés.' },
-  appli: { tout: 'Les nouveautés d’abord, puis le reste mois par mois.', nouveau: 'Ajouté à l’application depuis moins de 7 jours.' }
+  appli: { tout: 'Les nouveautés d’abord, puis le reste mois par mois.', nouveau: 'Ajouté à l’application depuis moins de 7 jours.' },
+  delais: { tout: 'Les dates à venir en tête, puis les délais du plus court au plus long.', nouveau: 'Ajouté ou changé ici depuis moins de 7 jours.' },
+  arnaques: { tout: 'Les pièges à connaître, avec un exemple et ce qu’il faut faire.', nouveau: 'Ajouté ici depuis moins de 7 jours.' }
 };
 // Trois cartes ouvertes par rubrique dans « Tout » (nouveau, à venir, en discussion, puis ce qui est en vigueur) ; le reste attend derrière un bouton (Denis, 16/12/2026).
 var _NV_ZONE_PREMIERS = { nouveau: 3, avenir: 3, discussion: 3 };
@@ -466,11 +479,13 @@ function _nvRemettreANeuf() {
   _nvFiltres.chiffres = _nvFiltresReglesNeufs(_nvFiltres.chiffres.plie);
   _nvNbRegles = null;
   _nvNbChiffres = null;
+  _nvNbPnrr = { delais: null, arnaques: null };
   nvMajPastille();
   var c = document.querySelector('[data-nv-compte="appli"]');
   if (c) { c.outerHTML = _nvCompteHtml('appli', _nvNbAppli()); }
   _nvLireNombreRegles();   // le nombre des règles et la pastille se mettent à jour dès que la lecture est faite
   _nvLireNombreChiffres();
+  _nvLireNombrePnrr();
   var z = document.getElementById('nvNeuf');
   if (z) { z.innerHTML = '<p class="mb-0" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i> <strong>C’est fait.</strong> Le porte-voix compte de nouveau ce qui date de moins de 7 jours.</p>'; }
 }
@@ -983,11 +998,12 @@ function _nvAfficherEntree(cle) {
   var zone = document.getElementById('nvPanneau');
   if (!zone) { return; }
   if (_nvEntree === 'choix') { zone.removeAttribute('aria-labelledby'); } else { zone.setAttribute('aria-labelledby', 'nvEntree-' + _nvEntree); }
-  zone.innerHTML = _nvEntree === 'choix' ? _nvPanneauChoix() : (_nvEntree === 'regles' ? _nvPanneauRegles() : (_nvEntree === 'chiffres' ? _nvPanneauChiffres() : (_nvEntree === 'corriges' ? _nvPanneauCorriges() : _nvPanneauAppli())));
+  zone.innerHTML = _nvEntree === 'choix' ? _nvPanneauChoix() : (_nvEntree === 'regles' ? _nvPanneauRegles() : (_nvEntree === 'chiffres' ? _nvPanneauChiffres() : (_nvEntree === 'corriges' ? _nvPanneauCorriges() : (_NV_PNRR.indexOf(_nvEntree) !== -1 ? _nvPanneauPnrr() : _nvPanneauAppli()))));
   _nvBrancherPanneau(zone);
   if (_nvEntree === 'regles') { _nvBrancherRegles(); }
   if (_nvEntree === 'chiffres') { _nvBrancherChiffres(); }
   if (_nvEntree === 'corriges') { _nvBrancherCorriges(zone); }
+  if (_NV_PNRR.indexOf(_nvEntree) !== -1) { _nvBrancherPnrr(_nvEntree); }
   if (_nvEntree !== 'choix' && typeof trackEvenement === 'function') { trackEvenement('nouveautes_entree', { entree: _nvEntree }); }
 }
 
@@ -1010,6 +1026,7 @@ function pageNouveautes() {
   _nvAfficherEntree(_nvEntree);
   _nvLireNombreRegles();
   _nvLireNombreChiffres();
+  _nvLireNombrePnrr();
   if (typeof trackEvenement === 'function') { trackEvenement('nouveautes_ouvert'); }
 }
 
@@ -1019,6 +1036,7 @@ function _nvInitialiser() {
   nvMajPastille();
   _nvLireNombreRegles();   // le nombre des changements des règles complète la pastille dès qu'il est connu
   _nvLireNombreChiffres();   // idem pour les fiches « Chiffres »
+  _nvLireNombrePnrr();   // et pour les délais et les arnaques
 }
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', _nvInitialiser); } else { _nvInitialiser(); }
