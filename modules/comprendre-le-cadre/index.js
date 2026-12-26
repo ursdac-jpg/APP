@@ -121,7 +121,7 @@ var COMPRENDRE_LE_CADRE_POUR_NE_RIEN_RATER = [
     accroche: 'Un délai manqué est parfois impossible à rattraper. La date écrite sur votre courrier compte toujours en premier.' },
   { ecran: 'arnaques', icone: 'bi-shield-exclamation', titre: 'Alertes arnaques',
     quoi: 'Un message ou un appel vous paraît étrange ? Comparez ici.',
-    mots: 'arnaque escroquerie fraude faux conseiller compte formation CPF démarchage appel téléphone message SMS signaler fausse offre d\'emploi aide Caf banque code carte Vitale ameli impôts logement caution argent volé filigrane papiers pièce d\'identité usurpation location appartement photocopie DossierFacile',
+    mots: 'arnaque escroquerie fraude faux conseiller compte formation CPF démarchage appel téléphone message SMS signaler fausse offre d\'emploi aide Caf banque code carte Vitale ameli impôts logement caution argent volé filigrane papiers pièce d\'identité usurpation location appartement photocopie DossierFacile tâches likes J’aime vidéos travail à domicile cagnotte paliers',
     accroche: 'Cela arrive à beaucoup de monde. Vous avez le droit de raccrocher, sans vous justifier.' }
 ];
 var COMPRENDRE_LE_CADRE_CHEMIN_DELAIS = 'modules/comprendre-le-cadre/donnees/delais.json';
@@ -2247,7 +2247,7 @@ function _comprendreLeCadreRenduDelais(outil) {
   var familles = _comprendreLeCadreGrouperDelais(_comprendreLeCadreDelais).map(function (g) { return { cle: g.theme, libelle: g.theme }; });
   return '' +
     _comprendreLeCadreRenduBoutonRetour('Tous les rayons') +
-    _comprendreLeCadreRenduTete(outil, 'Ces délais sont donnés à titre de repère : vérifiez sur la fiche et auprès de l\'organisme concerné.') +
+    _comprendreLeCadreRenduTete(outil, COMPRENDRE_LE_CADRE_PHRASES_PNRR.delais) +
     _comprendreLeCadreRenduDates() +
     '<h2 class="cc-titre2">Que vous arrive-t-il ?</h2>' +
     '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreDelais, 'Tout') + '</div>' +
@@ -2293,12 +2293,18 @@ function _comprendreLeCadreBrancherDelais() {
   });
 }
 
+// La phrase de prudence de chaque page, reprise telle quelle dans « Nouveautés ».
+var COMPRENDRE_LE_CADRE_PHRASES_PNRR = {
+  delais: 'Ces délais sont donnés à titre de repère : vérifiez sur la fiche et auprès de l\'organisme concerné.',
+  arnaques: 'Si vous avez un doute, ne répondez pas sur le moment : raccrochez ou fermez la page, puis vérifiez auprès de l\'organisme lui-même, avec les coordonnées de son site officiel.'
+};
+
 // ---- Page « Alertes arnaques » ----
 
 // `opts` (page « Nouveautés ») : { liste: alertes à montrer (déjà filtrées), marque: alerte -> repère « Nouveau » }.
 function _comprendreLeCadreRenduListeArnaques(opts) {
   var o = opts || {};
-  var rubrique = function (libelle, texte) { return texte ? '<p class="comprendre-le-cadre-arnaque-rubrique"><strong>' + libelle + '</strong> ' + _comprendreLeCadreEchapper(texte) + '</p>' : ''; };
+  var rubrique = function (libelle, texte) { return texte ? '<p class="comprendre-le-cadre-arnaque-rubrique"><strong>' + libelle + '</strong> ' + _comprendreLeCadreEchapper(texte.charAt(0).toUpperCase() + texte.slice(1)) + '</p>' : ''; };   // majuscule après le titre de la rubrique
   return (o.liste || _comprendreLeCadreArnaques.filter(function (a) { return !_comprendreLeCadreFiltreArnaques || a.theme === _comprendreLeCadreFiltreArnaques; })).map(function (a) {
     var famille = COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) { return t.cle === a.theme; })[0];
     return '<article class="cc-arnaque">' +
@@ -2346,12 +2352,20 @@ function _comprendreLeCadreRenduReflexes() {
 // (06/11/2026), France Travail « Filigrane Facile », Banque de France (arnaque à la location), Service-Public F34092.
 function _comprendreLeCadreRenduFiligrane() {
   var bouton = function (nom, url) { return '<a class="comprendre-le-cadre-digest-btn-source" href="' + url + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> ' + nom + '</a>'; };
-  return '<section class="cc-filigrane"><h2><i class="bi bi-file-earmark-lock" aria-hidden="true"></i> Avant d’envoyer vos papiers</h2>' +
+  // Plié par défaut pour prendre peu de place ; le titre reste toujours visible (demande de Denis, 26/12/2026).
+  return '<details class="cc-filigrane"><summary><i class="bi bi-file-earmark-lock" aria-hidden="true"></i> <span>Avant d’envoyer vos papiers</span><i class="bi bi-chevron-down cc-filigrane-fleche" aria-hidden="true"></i></summary>' +
+    '<div class="cc-filigrane-dedans">' +
     '<p><strong>Ajoutez un filigrane</strong> : un texte en travers de la copie qui dit <strong>à qui</strong> vous l’envoyez, <strong>pour quoi</strong> et <strong>à quelle date</strong>. Il devient bien plus difficile de s’en servir à votre place.</p>' +
     '<p class="cc-filigrane-exemple">Exemple : « Pour l’agence Martin, location uniquement, le 4 mars »</p>' +
     '<p class="cc-filigrane-boutons">' + bouton('Filigrane Facile, gratuit', 'https://filigrane.beta.gouv.fr/') + bouton('DossierFacile, pour un logement', 'https://www.dossierfacile.logement.gouv.fr/') + '</p>' +
     '<p>Sans ordinateur : écrivez ces mots à la main sur la photocopie, bien visibles.</p>' +
-    '<p class="mb-0">Des papiers demandés <strong>avant la visite</strong> d’un logement : c’est un signe d’arnaque.</p></section>';
+    '<p class="mb-0">Des papiers demandés <strong>avant la visite</strong> d’un logement : c’est un signe d’arnaque.</p></div></details>';
+}
+
+// Les conseils au-dessus des alertes. La page de ce module ET celle des « Nouveautés » passent par ici : un bloc ajouté
+// ici se lit aux deux endroits (demande de Denis, 26/12/2026 : le filigrane manquait dans les Nouveautés).
+function _comprendreLeCadreRenduConseils(surPlace) {
+  return _comprendreLeCadreRenduReflexes() + _comprendreLeCadreRenduUrgence(surPlace) + _comprendreLeCadreRenduFiligrane();
 }
 
 function _comprendreLeCadreRenduArnaques(outil) {
@@ -2360,10 +2374,8 @@ function _comprendreLeCadreRenduArnaques(outil) {
   });
   return '' +
     _comprendreLeCadreRenduBoutonRetour('Tous les rayons') +
-    _comprendreLeCadreRenduTete(outil, 'Si vous avez un doute, ne répondez pas sur le moment : raccrochez ou fermez la page, puis vérifiez auprès de l\'organisme lui-même, avec les coordonnées de son site officiel.') +
-    _comprendreLeCadreRenduReflexes() +
-    _comprendreLeCadreRenduUrgence() +
-    _comprendreLeCadreRenduFiligrane() +
+    _comprendreLeCadreRenduTete(outil, COMPRENDRE_LE_CADRE_PHRASES_PNRR.arnaques) +
+    _comprendreLeCadreRenduConseils() +
     '<h2 class="cc-titre2">Reconnaître le piège</h2>' +
     '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreArnaques, 'Toutes') + '</div>' +
     '<div id="comprendreLeCadreListeArnaques" aria-live="polite">' + _comprendreLeCadreRenduListeArnaques() + '</div>' +
@@ -2394,7 +2406,8 @@ function comprendreLeCadreLirePourNeRienRater(suite) {
 function comprendreLeCadreRenduDelais(liste, marque) { return _comprendreLeCadreRenduListeDelais({ liste: liste, marque: marque, surPlace: true }); }
 function comprendreLeCadreRenduDates(liste, marque) { return liste.length ? _comprendreLeCadreRenduDates({ liste: liste, marque: marque, surPlace: true }) : ''; }
 function comprendreLeCadreRenduArnaques(liste, marque) { return _comprendreLeCadreRenduListeArnaques({ liste: liste, marque: marque }); }
-function comprendreLeCadreRenduConseilsArnaques() { return _comprendreLeCadreRenduReflexes() + _comprendreLeCadreRenduUrgence(true); }
+function comprendreLeCadreRenduConseilsArnaques() { return _comprendreLeCadreRenduConseils(true); }
+function comprendreLeCadrePhrasePnrr(cle) { return COMPRENDRE_LE_CADRE_PHRASES_PNRR[cle] || ''; }
 function comprendreLeCadreRenduOuLire(cle) { return _comprendreLeCadreRenduOuLire(cle); }
 function comprendreLeCadreRenduPuces(familles, choisie, libelleTout) { return _comprendreLeCadreRenduPuces(familles, choisie, libelleTout); }
 // La page complète dans ce module, depuis « Nouveautés » (`ecran` : 'delais' ou 'arnaques').
@@ -4561,6 +4574,7 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreGrouperDelais: _comprendreLeCadreGrouperDelais,
     _comprendreLeCadreParserArnaques: _comprendreLeCadreParserArnaques,
     _comprendreLeCadreArnaquesAffichables: _comprendreLeCadreArnaquesAffichables,
+    _comprendreLeCadreRenduListeArnaques: _comprendreLeCadreRenduListeArnaques,
     _comprendreLeCadreLireQuand: _comprendreLeCadreLireQuand,
     _comprendreLeCadreUrgence: _comprendreLeCadreUrgence,
     _comprendreLeCadreJoursRestants: _comprendreLeCadreJoursRestants,

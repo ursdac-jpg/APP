@@ -70,6 +70,7 @@ function _nvDessinerPnrr(zone, cle, d) {
 
   zone.innerHTML =
     _nvTeteHtml(cle, choix.onglet, nbNeufs, null, _nvSignaler(_NV_ENTREES_AFFICHAGE[cle].titre + ' (nouveautes)', '', true), undefined, undefined, tous.length) +
+    '<p class="nv-pnrr-prudence">' + comprendreLeCadrePhrasePnrr(cle) + '</p>' +
     '<div class="nv-pnrr-chercher">' + _nvChampRecherche(choix.q, textes.exemple, textes.aria) + '</div>' +
     (choix.q ? '<p class="nv-pnrr-trouves" role="status"><strong>' + trouves + '</strong> ' + (trouves > 1 ? textes.plusieurs : textes.un) + '</p>' : '') +
     (cle === 'arnaques' ? comprendreLeCadreRenduConseilsArnaques() : comprendreLeCadreRenduDates(dates, marque)) +
@@ -82,7 +83,9 @@ function _nvDessinerPnrr(zone, cle, d) {
   // Redessine sans bouger l'écran ; `repere` = l'élément à qui rendre la main.
   var redessiner = function (repere) {
     var y = window.pageYOffset, q = document.getElementById('nvQ'), pos = repere === '#nvQ' && q ? q.selectionStart : null;
+    var ouverts = ['.cc-urgence', '.cc-filigrane'].filter(function (s) { var bloc = zone.querySelector(s); return bloc && bloc.open; });
     _nvDessinerPnrr(zone, cle, d);
+    ouverts.forEach(function (s) { var bloc = zone.querySelector(s); if (bloc) { bloc.open = true; } });   // un bloc ouvert le reste quand on trie ou cherche
     var cible = repere && zone.querySelector(repere);
     if (cible) { cible.focus({ preventScroll: true }); if (pos !== null) { cible.setSelectionRange(pos, pos); } }
     window.scrollTo(0, y);

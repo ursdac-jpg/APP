@@ -9,6 +9,8 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-26', origine: 'nous', titre: 'Alertes arnaques : des phrases sans majuscule', signale: 'Sous « Que faire ? », des phrases commençaient sans majuscule.', corrige: 'Chaque phrase commence par une majuscule.' },
+  { date: '2026-12-26', origine: 'nous', titre: 'Alertes arnaques : un conseil absent des Nouveautés', signale: 'Le conseil pour protéger vos papiers avec un filigrane ne se lisait que dans « Comprendre le cadre ».', corrige: 'Il se lit aussi dans les Nouveautés, avec les autres conseils.' },
   { date: '2026-12-26', origine: 'nous', titre: 'Délais à ne pas rater : une fiche dans une colonne étroite', signale: 'Sur ordinateur, une fiche ouverte en entier restait serrée dans une colonne étroite.', corrige: 'Elle prend maintenant toute la largeur.' },
   { date: '2026-12-26', origine: 'nous', titre: 'Nouveautés : des éléments mal placés près du haut-parleur',
     signale: 'La ligne du film pouvait être décalée vers la gauche, et le mot « Nouveautés » passer sous le haut-parleur.',

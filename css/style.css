@@ -7404,6 +7404,7 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 .nv-pnrr-btn[aria-selected="true"] { box-shadow: 0 0 0 2px var(--nv-trait); }
 .nv-titre-page .bi.bi-hourglass-split { color: var(--delai-texte); }
 .nv-titre-page .bi.bi-shield-exclamation { color: var(--danger); }
+.nv-pnrr-prudence { margin: .6rem 0 0; font-size: .95rem; }
 .nv-pnrr-chercher { display: flex; margin: .6rem 0; }
 .nv-pnrr-chercher .nv-f-recherche { flex: 1 1 auto; max-width: none; }
 .nv-pnrr-trouves { margin: 0 0 .5rem; font-size: .9rem; color: var(--text-muted); }

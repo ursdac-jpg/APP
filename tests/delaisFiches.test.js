@@ -117,3 +117,24 @@ test('une ligne d\'alerte mal formée ou une adresse sans https est écartée, j
   assert.strictEqual(l.length, 1);
   assert.strictEqual(l[0].sourceUrl, '');
 });
+
+test('Délais et arnaques : « Nouveautés » donne les mêmes conseils que « Comprendre le cadre »', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const lire = (...p) => fs.readFileSync(path.join(__dirname, '..', ...p), 'utf8');
+  const cc = lire('modules', 'comprendre-le-cadre', 'index.js');
+  const nv = lire('modules', 'nouveautes', 'pourNeRienRater.js');
+  // Un seul assemblage des conseils : la page du module et la façade des Nouveautés l'appellent toutes les deux.
+  const conseils = cc.slice(cc.indexOf('function _comprendreLeCadreRenduConseils('), cc.indexOf('function _comprendreLeCadreRenduArnaques('));
+  ['Reflexes', 'Urgence', 'Filigrane'].forEach((bloc) => assert.ok(conseils.indexOf('_comprendreLeCadreRendu' + bloc + '(') !== -1, bloc + ' est dans les conseils communs'));
+  const page = cc.slice(cc.indexOf('function _comprendreLeCadreRenduArnaques('), cc.indexOf('function _comprendreLeCadreBrancherArnaques('));
+  assert.ok(page.indexOf('_comprendreLeCadreRenduConseils()') !== -1, 'la page du module passe par les conseils communs');
+  assert.ok(cc.indexOf('function comprendreLeCadreRenduConseilsArnaques() { return _comprendreLeCadreRenduConseils(true); }') !== -1);
+  assert.ok(nv.indexOf('comprendreLeCadreRenduConseilsArnaques()') !== -1 && nv.indexOf('comprendreLeCadrePhrasePnrr(cle)') !== -1, 'les Nouveautés affichent conseils et phrase de prudence');
+  assert.ok(cc.indexOf('<details class="cc-filigrane"><summary>') !== -1, 'le filigrane est plié, titre toujours visible');
+  assert.ok(cc.indexOf('COMPRENDRE_LE_CADRE_PHRASES_PNRR.delais') !== -1 && cc.indexOf('COMPRENDRE_LE_CADRE_PHRASES_PNRR.arnaques') !== -1);
+});
+
+test('Alertes arnaques : chaque rubrique commence par une majuscule à l’écran', () => {
+  const html = M._comprendreLeCadreRenduListeArnaques({ liste: [{ titre: 'Essai', theme: 'emploi', sePasse: 'un message arrive', reconnaitre: 'on presse', quoiFaire: 'raccrochez', signaler: 'au 33700', verifiee: '2026-12-26' }] });
+  ['Un message arrive', 'On presse', 'Raccrochez', 'Au 33700'].forEach((mot) => assert.ok(html.indexOf('</strong> ' + mot) !== -1, mot));
+});
