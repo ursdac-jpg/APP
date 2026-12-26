@@ -8,6 +8,8 @@ territoire: national
 statut: actif
 frein: false
 verifie_le: 2026-12-15
+delai:
+  - "Emploi et chômage | 30 jours pour demander | Vous reprenez un emploi loin de chez vous | Demandez l’aide à la mobilité à France Travail dès que vous savez que vous êtes embauché. Pour un entretien, c’est au plus tard 7 jours après. Des conditions sont dans la fiche. | la reprise d’emploi"
 lexique:
   - terme: "aide à la mobilité"
     definition: "aide de France Travail pour les frais de déplacement, de repas et d’hébergement"
@@ -34,6 +36,7 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aide-mobilite-chomage (01/07/2024), mes-aides-france-travail-mobilite (non ouverte : site bloqué))"
   - "2026-12 : fin de l'aide au permis B ajoutée, repris du mot « aide à la mobilité » du Lexique (vérifié le 02/12/2026 sur France Travail, page « Aide à la mobilité pour une formation »), pour que le texte de la fiche et le mot du Lexique disent la même chose"
   - "2026-12 : fiche complétée avec les montants, les délais et les conditions lus sur la délibération de France Travail du 28 mai 2026."
+  - "2026-12-26 : délai ajouté à la page « Délais à ne pas rater » (30 jours, relu sur francetravail.fr) ; pour un concours, demander avant qu’il commence (service-public F1011). La délibération du 28 mai 2026 ne s’ouvre plus à son adresse (erreur 404)."
 phrase_generale: "Quand un emploi, un entretien ou une formation est loin de chez vous, France Travail peut payer une partie des trajets, des repas et des nuits. Parlez-en tout de suite à votre conseiller."
 maj_resume: "2026-12-15 : la fiche indique maintenant ce que France Travail peut payer pour aller travailler loin de chez soi, et dans quel délai le demander."
 collecte: mobilite.collecte.md
@@ -61,7 +64,7 @@ France Travail peut payer une partie de vos frais pour aller travailler, passer 
 ## Comment ça se passe
 
 1. **Demandez vite**, dans votre espace personnel France Travail : au plus tard dans le mois qui suit la reprise d’emploi.
-2. Pour un entretien ou un concours : de préférence avant, et au plus tard 7 jours après.
+2. Pour un entretien : de préférence avant, et au plus tard 7 jours après. Pour un concours : demandez avant qu’il commence.
 3. Pour les trajets : 0,23 € par kilomètre, quel que soit le carburant.
 4. Repas : 6,25 € par jour, sauf si l’employeur les paie.
 5. Nuit sur place : jusqu’à 31,20 €, avec la facture.

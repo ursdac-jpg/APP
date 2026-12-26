@@ -24,3 +24,8 @@ Maquette : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`
 ## Alerte « ligne à copier » (consigne 1112)
 Validée par Denis le 26/12/2026 (« Ajouter et publier ») et ajoutée à `arnaques.txt`. Le faux site à l’origine du signalement n’est pas nommé.
 Sources : cybermalveillance.gouv.fr (virus informatique : quoi faire) et ANSSI, CERTFR-2026-CTI-002, page 31 (la technique « ClickFix »).
+
+## Ajout du 26/12/2026 (décision de Denis : « Tout mettre en ligne »)
+Six alertes et cinq délais (voir `docs/PROPOSITION_ARNAQUES_ET_DELAIS_2026-12-26.md`), limite de la page relevée de 10 à 20. Pas d’entrée à part pour les professionnels.
+
+À relire : la délibération France Travail du 28/05/2026 (aide à la mobilité) répond en erreur 404 à son adresse ; la phrase sur le concours suit désormais Service Public F1011.

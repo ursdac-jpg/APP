@@ -12,6 +12,17 @@
  },
  {
   "theme": "Emploi et chômage",
+  "quand": "30 jours pour demander",
+  "situation": "Pendant un contrat de sécurisation professionnelle, vous reprenez un emploi",
+  "resume": "Demandez à votre conseiller le formulaire de la prime de reclassement, puis renvoyez-le. Des conditions sont dans la fiche.",
+  "fiche": "emploi-aide-reprise-apres-csp",
+  "rayon": "emploi",
+  "titre": "En CSP et vous reprenez un emploi : la prime ou le complément de salaire",
+  "verifie_le": "2026-12-15",
+  "depuis": "la reprise d’emploi"
+ },
+ {
+  "theme": "Emploi et chômage",
   "quand": "21 jours pour répondre",
   "situation": "Vous êtes licencié pour motif économique et un contrat de sécurisation professionnelle vous est proposé",
   "resume": "Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé.",
@@ -54,6 +65,17 @@
   "depuis": "la notification de la décision de la commission"
  },
  {
+  "theme": "Emploi et chômage",
+  "quand": "30 jours pour demander",
+  "situation": "Vous reprenez un emploi loin de chez vous",
+  "resume": "Demandez l’aide à la mobilité à France Travail dès que vous savez que vous êtes embauché. Pour un entretien, c’est au plus tard 7 jours après. Des conditions sont dans la fiche.",
+  "fiche": "mobilite-aide-mobilite-france-travail",
+  "rayon": "mobilite",
+  "titre": "L’aide à la mobilité de France Travail : frais de déplacement, repas, hébergement",
+  "verifie_le": "2026-12-15",
+  "depuis": "la reprise d’emploi"
+ },
+ {
   "theme": "Santé et handicap",
   "quand": "48 heures pour envoyer l’arrêt",
   "situation": "Vous êtes en arrêt maladie",
@@ -82,6 +104,16 @@
   "fiche": "sante-aide-accident-du-travail",
   "rayon": "sante",
   "titre": "Accident du travail, de trajet ou maladie professionnelle : vos droits",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Santé et handicap",
+  "quand": "2 mois avant la fin, au plus tard",
+  "situation": "Vous avez la complémentaire santé solidaire",
+  "resume": "Demandez son renouvellement entre 4 et 2 mois avant la date de fin. Avec le RSA ou l’Aspa, il est automatique.",
+  "fiche": "sante-aide-complementaire-sante-solidaire",
+  "rayon": "sante",
+  "titre": "La complémentaire santé solidaire (ex-CMU) : gratuite ou à 8 € à 30 € par mois",
   "verifie_le": "2026-12-15"
  },
  {
@@ -282,5 +314,26 @@
   "titre": "J'ai un permis de conduire étranger : puis-je le garder, ou faut-il l'échanger ?",
   "verifie_le": "2026-11-27",
   "depuis": "votre installation en France comme résident"
+ },
+ {
+  "theme": "Venu de l’étranger",
+  "quand": "2 mois avant la fin, au plus tard",
+  "situation": "Votre visa de long séjour qui vaut titre de séjour se termine",
+  "resume": "Demandez votre carte de séjour à la préfecture de votre domicile. Les Européens et les Algériens ont d’autres règles.",
+  "fiche": "etranger-titre-de-sejour-et-travail",
+  "rayon": "etranger",
+  "titre": "Mon titre de séjour me permet-il de travailler ?",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Venu de l’étranger",
+  "quand": "3 mois pour valider le visa",
+  "situation": "Vous arrivez en France avec un visa de long séjour qui vaut titre de séjour",
+  "resume": "Validez le visa sur internet et payez la taxe. Les Européens et les Algériens ont d’autres règles.",
+  "fiche": "etranger-titre-de-sejour-et-travail",
+  "rayon": "etranger",
+  "titre": "Mon titre de séjour me permet-il de travailler ?",
+  "verifie_le": "2026-12-15",
+  "depuis": "votre arrivée en France"
  }
 ]

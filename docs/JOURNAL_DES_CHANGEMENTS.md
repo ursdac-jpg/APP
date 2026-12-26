@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-26 | Alertes arnaques et délais | six alertes de plus (amende, faux gendarme, colis, dépannage, nouveau numéro, faux travail), jusqu’à 20 affichées, et cinq délais de plus (mobilité, prime de reclassement, complémentaire santé solidaire, visa) | fait le 2026-12-26
 2026-12-26 | Alertes arnaques | nouvelle alerte : une page demande de copier une ligne sur votre ordinateur | à condenser
 2026-12-26 | Comprendre le cadre | Nouvelle présentation des délais (27, plus les dates à venir, tri par situation) et des arnaques (gestes, numéro, messages d’exemple) ; deux cartes colorées sur l’accueil du module. | fait le 2026-12-26
 2026-12-25 | CV | Un CV d’une page et un Mini CV tiennent sur une feuille à l’impression et dans Word ; bulles d’aide de l’accueil entières ; « Affiche » : la photo ne cache plus le texte. | à condenser

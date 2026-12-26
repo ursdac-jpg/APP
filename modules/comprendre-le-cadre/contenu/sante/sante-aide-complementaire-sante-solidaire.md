@@ -8,6 +8,8 @@ territoire: national
 statut: actif
 frein: false
 verifie_le: 2026-12-15
+delai:
+  - "Santé et handicap | 2 mois avant la fin, au plus tard | Vous avez la complémentaire santé solidaire | Demandez son renouvellement entre 4 et 2 mois avant la date de fin. Avec le RSA ou l’Aspa, il est automatique."
 lexique:
   - terme: "complémentaire santé solidaire"
     definition: "aide qui rembourse ce que l’Assurance maladie ne rembourse pas, gratuite ou payante selon les revenus"

@@ -8,6 +8,8 @@ territoire: national
 statut: actif
 frein: false
 verifie_le: 2026-12-15
+delai:
+  - "Emploi et chômage | 30 jours pour demander | Pendant un contrat de sécurisation professionnelle, vous reprenez un emploi | Demandez à votre conseiller le formulaire de la prime de reclassement, puis renvoyez-le. Des conditions sont dans la fiche. | la reprise d’emploi"
 lexique:
   - terme: "CSP"
     definition: "contrat de sécurisation professionnelle, proposé lors d’un licenciement économique"

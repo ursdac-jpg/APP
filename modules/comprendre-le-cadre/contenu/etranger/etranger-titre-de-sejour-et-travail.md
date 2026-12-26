@@ -8,6 +8,9 @@ territoire: national
 statut: actif
 frein: false
 verifie_le: 2026-12-15
+delai:
+  - "Venu de l’étranger | 3 mois pour valider le visa | Vous arrivez en France avec un visa de long séjour qui vaut titre de séjour | Validez le visa sur internet et payez la taxe. Les Européens et les Algériens ont d’autres règles. | votre arrivée en France"
+  - "Venu de l’étranger | 2 mois avant la fin, au plus tard | Votre visa de long séjour qui vaut titre de séjour se termine | Demandez votre carte de séjour à la préfecture de votre domicile. Les Européens et les Algériens ont d’autres règles."
 lexique:
   - terme: "autorisation de travail"
     definition: "Accord donné par l'administration pour qu'une personne étrangère occupe un emploi précis, chez un employeur précis. C'est l'employeur qui la demande."

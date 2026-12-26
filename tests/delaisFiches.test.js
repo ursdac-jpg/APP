@@ -100,15 +100,15 @@ test('arnaques.txt : chaque ligne est lisible, identifiants uniques, adresses en
   });
 });
 
-test('seules les alertes validées et vérifiées depuis moins de 12 mois s\'affichent, les plus récentes d\'abord, 10 au plus', () => {
+test('seules les alertes validées et vérifiées depuis moins de 12 mois s\'affichent, les plus récentes d\'abord, 20 au plus', () => {
   const a = (id, statut, verifiee) => ({ id: id, statut: statut, verifiee: verifiee });
   const liste = [a('x1', 'a-valider', '2026-11-01'), a('x2', 'valide', '2025-11-04'), a('x3', 'valide', '2025-11-06'), a('x4', 'valide', '2026-10-01'), a('x5', 'valide', 'n importe quoi')];
   assert.deepStrictEqual(M._comprendreLeCadreArnaquesAffichables(liste, '2026-11-05').map((x) => x.id), ['x4', 'x3']);
   const beaucoup = [];
-  for (let i = 1; i <= 14; i++) { beaucoup.push(a('b' + i, 'valide', '2026-10-' + (i < 10 ? '0' : '') + i)); }
+  for (let i = 1; i <= 24; i++) { beaucoup.push(a('b' + i, 'valide', '2026-10-' + (i < 10 ? '0' : '') + i)); }
   const r = M._comprendreLeCadreArnaquesAffichables(beaucoup, '2026-11-05');
-  assert.strictEqual(r.length, 10);
-  assert.strictEqual(r[0].id, 'b14');
+  assert.strictEqual(r.length, 20);
+  assert.strictEqual(r[0].id, 'b24');
 });
 
 test('une ligne d\'alerte mal formée ou une adresse sans https est écartée, jamais une exception', () => {

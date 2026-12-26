@@ -111,7 +111,7 @@ var COMPRENDRE_LE_CADRE_OUTILS = [
 //   modules/comprendre-le-cadre/donnees/delais.json (jamais modifié à la main, test tests/delaisFiches.test.js).
 // - Les démarches à date fixe (ligne `date_limite:`) sont dans donnees/dates-limites.json et sortent d'elles-mêmes une fois la date passée.
 // - Les alertes sont dans donnees/arnaques.txt ; seules celles marquées « valide » (relues par Denis) s'affichent, et seulement
-//   pendant 12 mois après leur dernière vérification, 10 au plus. Sur l'ordinateur de travail (localhost), les « a-valider » se voient aussi, marquées.
+//   pendant 12 mois après leur dernière vérification, 20 au plus. Sur l'ordinateur de travail (localhost), les « a-valider » se voient aussi, marquées.
 // Une carte de l'accueil n'apparaît que si sa page a du contenu.
 // ============================================================
 var COMPRENDRE_LE_CADRE_POUR_NE_RIEN_RATER = [
@@ -137,7 +137,7 @@ var COMPRENDRE_LE_CADRE_THEMES_ARNAQUES = [
   { cle: 'logement', libelle: 'Logement', icone: 'bi-house' },
   { cle: 'telephone', libelle: 'Téléphone', icone: 'bi-telephone' }
 ];
-var COMPRENDRE_LE_CADRE_ARNAQUES_MAX = 10;
+var COMPRENDRE_LE_CADRE_ARNAQUES_MAX = 20;
 var COMPRENDRE_LE_CADRE_ARNAQUES_MOIS_MAX = 12;
 // État de lecture des deux fichiers : 'inactif' | 'encours' | 'ok' | 'erreur'.
 var _comprendreLeCadrePnrrEtat = 'inactif';
@@ -2037,7 +2037,7 @@ function _comprendreLeCadreParserArnaques(texte) {
   }).filter(Boolean);
 }
 
-// Alertes à afficher : validées par Denis, vérifiées depuis moins de 12 mois, les plus récemment vérifiées d'abord, 10 au plus.
+// Alertes à afficher : validées par Denis, vérifiées depuis moins de 12 mois, les plus récemment vérifiées d'abord, 20 au plus.
 function _comprendreLeCadreArnaquesAffichables(liste, aujourdhui, avecBrouillons) {
   return (liste || []).filter(function (a) {
     var age = _comprendreLeCadreAgeEnMois(a.verifiee, aujourdhui);
