@@ -31,9 +31,12 @@ revisions:
   - "2026-11-04 : six semaines pour payer, délais de paiement jusqu'à trois ans, deux mois après le commandement de quitter les lieux (le juge peut l'avoir réduit), trêve et SOS loyers impayés gratuit relus et confirmés sur la page Service Public"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-loyers-impayes-expulsion (06/08/2026), ecologie-treve-hivernale-2026 (31/10/2025))"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12 : 2026-12-26 : fin de la trêve hivernale (31/03/2027) portée dans les dates à ne pas rater"
 phrase_generale: "Un propriétaire ne peut jamais vous forcer à quitter votre logement sans une décision de justice, même en cas de loyers impayés. La procédure suit des étapes, avec un délai à chacune, et la trêve hivernale suspend les expulsions."
-maj_resume: "2026-12-15 : la fiche sur la menace d’expulsion est refaite au nouveau format."
+maj_resume: "2026-12-26 : La fin de la trêve hivernale, le 31 mars 2027, est ajoutée aux dates à ne pas rater."
 collecte: logement.collecte.md
+date_limite:
+  - "2027-03-31 | Loyer en retard : la trêve hivernale se termine | Demandez de l’aide avant : à partir du 1er avril, une expulsion peut reprendre."
 ---
 
 Ce qu’il faut faire, **le plus tôt possible** : ne quittez pas le logement de vous-même, contactez une agence d’information sur le logement, un travailleur social ou le centre communal d’action sociale.

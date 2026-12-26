@@ -1,7 +1,7 @@
 # Chantier : « Délais à ne pas rater » et « Alertes arnaques » (Comprendre le cadre)
 
 Demande de Denis du 25/12/2026 : enrichir les deux pages et leur donner un visuel différent des autres cartes.
-`[effort : haut]` - **état : codé et vérifié le 26/12/2026 (maquette validée par Denis). 6 alertes nouvelles validées par Denis le 26/12/2026 (« C'est bon »). Pas encore en ligne.**
+`[effort : haut]` - **état : codé et vérifié le 26/12/2026 (maquette validée par Denis). 6 alertes nouvelles validées par Denis le 26/12/2026 (« C'est bon »). En ligne le 26/12/2026 (envoi partiel fe29a404).**
 
 Maquette : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`
 
@@ -30,8 +30,28 @@ Six alertes et cinq délais (voir `docs/PROPOSITION_ARNAQUES_ET_DELAIS_2026-12-2
 
 À relire : la délibération France Travail du 28/05/2026 (aide à la mobilité) répond en erreur 404 à son adresse ; la phrase sur le concours suit désormais Service Public F1011.
 
+## Encore manquant (noté le 26/12/2026, à proposer à Denis, rien ajouté)
+- Arnaques : les quatre relevées (webcam, démarches payantes, placements, sentimentale) ajoutées le 26/12/2026 sur décision de Denis ; textes dans `docs/PROPOSITION_COMPLEMENT_ARNAQUES_ET_DELAIS_2026-12-26.md`.
+- Délais : actualisation mensuelle France Travail (avec ses dates), déclaration d’un sinistre à l’assurance, contestation d’une amende. Absents de nos fiches : une source officielle par délai.
+
 ## Actualisation France Travail (26/12/2026)
 Ajoutée sur décision de Denis : partie dans la fiche `accompagnement-contrat-d-engagement`, délai « 15 de chaque mois » (source Service Public F1637). Le calendrier 2027 n’est pas encore publié sur les pages lues ; aucun délai de rattrapage trouvé. Restent proposés : sinistre d’assurance et contestation d’amende (deux fiches à écrire).
 
 ## Sinistre et amende de la route (26/12/2026)
 Deux fiches ajoutées sur décision de Denis (`budget-sinistre-prevenir-son-assurance`, `mobilite-amende-de-la-route-payer-ou-contester`), quatre délais, 37 en tout. Titre « L’essentiel » et non « En bref » : elles n’entrent pas dans la page « Les aides ». Recoupé avec ChatGPT sans compte le 26/12/2026 : mêmes délais (une nuance de formulation sur l’amende majorée, la fiche suit Service Public).
+
+Tâche programmée le 26/12/2026 : vérifier le calendrier 2027 de l’actualisation France Travail vers le 05/01/2027 (date estimée), dans `outils/taches_programmees.json`.
+
+## Dates de début 2027 trouvées le 26/12/2026 (proposées à Denis, pas encore ajoutées)
+
+| Date limite | Quoi | Source ouverte | Fiche porteuse |
+|---|---|---|---|
+| 31/01/2027 | Chèques emploi service préfinancés de 2026 à utiliser (sauf autre date imprimée) | service-public.gouv.fr/particuliers/vosdroits/F18675 | `emploi-cesu` |
+| 28/02/2027 | Titres-restaurant de 2026 à utiliser | economie.gouv.fr/particuliers/vie-en-entreprise/ce-quil-faut-savoir-sur-les-titres-restaurant-en-tant-que-salarie | `emploi-titres-restaurant` |
+| 05/03/2027 | Inscription sur les listes électorales (1er avril dans certains cas) | service-public.gouv.fr/particuliers/vosdroits/F34240, vérifiée le 23/12/2026 (info.gouv.fr affiche encore 12 mars : ne pas reprendre) | `juridique-inscription-listes-electorales` |
+| 11/03/2027 | Vœux Parcoursup (confirmation avant le 1er avril) | education.gouv.fr, communiqué du 16/12/2026 (article 507411) | `jeunes-parcoursup-2027` |
+| 31/03/2027 | Congé supplémentaire de naissance à commencer, enfants nés du 1er janvier au 30 juin 2026 | service-public.gouv.fr/particuliers/actualites/A18939 | `garde-conge-supplementaire-de-naissance` |
+| 31/03/2027 | Chèque énergie à utiliser (date imprimée dessus) | confirmé sur energie-info.fr (médiateur national de l’énergie), lu le 26/12/2026 | `logement-cheque-energie-et-factures-impayees` |
+| 31/03/2027 | Fin de la trêve hivernale | service-public.gouv.fr/particuliers/vosdroits/F33667 | `logement-expulsion` |
+
+Ajouté le 26/12/2026 (consigne 1126) : les sept dates sont dans l’application, **pas en ligne**. Les trois fiches neuves attendent la relecture de Denis. Point corrigé à l’écriture : un déménagement ordinaire ne donne pas jusqu’au 1er avril pour s’inscrire, seuls des cas précis (travail, 18 ans, nationalité, etc.).

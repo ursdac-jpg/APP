@@ -53,6 +53,7 @@ les 4 questions y figurent, plus 2 ajoutées.
 | `emploi-aide-reprendre-un-travail-avec-le-chomage` | Reprendre un travail et garder une partie de son allocation chômage |
 | `emploi-aide-reprise-apres-csp` | En CSP et vous reprenez un emploi : la prime ou le complément de salaire |
 | `emploi-aide-conges-evenements-familiaux` | Mariage, naissance, décès : les jours de congé auxquels vous avez droit |
+| `emploi-titres-restaurant` | Les titres-restaurant : jusqu’à quand les utiliser (ajoutée le 2026-12-26, à relire) |
 
 ## Section « à qui s'adresser »
 

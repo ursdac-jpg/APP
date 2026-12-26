@@ -44,6 +44,7 @@ jamais de diagnostic sur la personne.**
 | `juridique-aide-escroquerie` | Victime d’une arnaque |
 | `juridique-aide-femmes-victimes-de-violences-ecoute-et-accueil` | Violences faites aux femmes : où être écoutée et aidée (3919, associations en Dordogne et Haute-Vienne) |
 | `juridique-aide-cidff-droits-des-femmes-et-des-familles` | Le CIDFF : pour les femmes, s’informer sur ses droits (Dordogne et Haute-Vienne) |
+| `juridique-inscription-listes-electorales` | S’inscrire sur les listes électorales pour voter (ajoutée le 2026-12-26, à relire) |
 
 ## Recoupements
 

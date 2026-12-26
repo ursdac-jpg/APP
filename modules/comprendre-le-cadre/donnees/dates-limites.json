@@ -30,6 +30,56 @@
   "ajoute_le": "2026-12-26"
  },
  {
+  "jusqu_au": "2027-01-31",
+  "situation": "Chèques emploi service préfinancés de 2026 à utiliser",
+  "resume": "Sauf autre date écrite dessus, ils ne sont plus valables après le 31 janvier 2027.",
+  "fiche": "emploi-cesu",
+  "rayon": "emploi",
+  "titre": "Travailler chez un particulier avec le CESU",
+  "verifie_le": "2026-11-27",
+  "ajoute_le": "2026-12-26"
+ },
+ {
+  "jusqu_au": "2027-02-28",
+  "situation": "Titres-restaurant de 2026 à dépenser",
+  "resume": "Ils s’utilisent jusqu’à fin février 2027. Les titres papier restants peuvent être échangés : rendez-les à votre employeur dans les 15 jours qui suivent.",
+  "fiche": "emploi-titres-restaurant",
+  "rayon": "emploi",
+  "titre": "Les titres-restaurant : jusqu’à quand les utiliser",
+  "verifie_le": "2026-12-26",
+  "ajoute_le": "2026-12-26"
+ },
+ {
+  "jusqu_au": "2027-03-05",
+  "situation": "Voter à la présidentielle : s’inscrire sur les listes électorales",
+  "resume": "Jusqu’au 1er avril dans des cas précis : 18 ans ou nationalité française obtenue après le 5 mars, déménagement pour le travail.",
+  "fiche": "juridique-inscription-listes-electorales",
+  "rayon": "juridique",
+  "titre": "S’inscrire sur les listes électorales pour voter",
+  "verifie_le": "2026-12-26",
+  "ajoute_le": "2026-12-26"
+ },
+ {
+  "jusqu_au": "2027-03-11",
+  "situation": "Parcoursup : faire ses vœux de formation",
+  "resume": "Puis confirmez vos vœux avant le 1er avril 2027.",
+  "fiche": "jeunes-parcoursup-2027",
+  "rayon": "jeunes",
+  "titre": "Parcoursup 2027 : les dates à ne pas manquer pour ses vœux",
+  "verifie_le": "2026-12-26",
+  "ajoute_le": "2026-12-26"
+ },
+ {
+  "jusqu_au": "2027-03-31",
+  "situation": "Congé supplémentaire de naissance, pour un enfant né de janvier à juin 2026",
+  "resume": "Ce congé doit commencer avant le 1er avril 2027.",
+  "fiche": "garde-conge-supplementaire-de-naissance",
+  "rayon": "garde",
+  "titre": "Le congé supplémentaire de naissance : du temps en plus après l'arrivée d'un enfant",
+  "verifie_le": "2026-11-27",
+  "ajoute_le": "2026-12-26"
+ },
+ {
   "jusqu_au": "2027-03-31",
   "situation": "Haute-Vienne, enfant en 3e : aide Shake@do.87 pour le sport et la culture",
   "resume": "40 €, sans condition de revenus. À utiliser avant le 31/08/2027.",
@@ -38,6 +88,26 @@
   "titre": "Haute-Vienne : les aides du Département pour les enfants et les jeunes",
   "verifie_le": "2026-12-23",
   "departement": "87",
+  "ajoute_le": "2026-12-26"
+ },
+ {
+  "jusqu_au": "2027-03-31",
+  "situation": "Chèque énergie à utiliser avant qu’il n’expire",
+  "resume": "Regardez la date écrite sur votre chèque : pour beaucoup, c’est le 31 mars 2027. Ensuite, il n’est plus accepté.",
+  "fiche": "logement-cheque-energie-et-factures-impayees",
+  "rayon": "logement",
+  "titre": "Payer sa facture d’énergie : le chèque énergie, et que faire en cas d’impayé",
+  "verifie_le": "2026-12-15",
+  "ajoute_le": "2026-12-26"
+ },
+ {
+  "jusqu_au": "2027-03-31",
+  "situation": "Loyer en retard : la trêve hivernale se termine",
+  "resume": "Demandez de l’aide avant : à partir du 1er avril, une expulsion peut reprendre.",
+  "fiche": "logement-expulsion",
+  "rayon": "logement",
+  "titre": "Menacé d’expulsion : les étapes de la procédure et ce que vous pouvez faire",
+  "verifie_le": "2026-12-15",
   "ajoute_le": "2026-12-26"
  }
 ]

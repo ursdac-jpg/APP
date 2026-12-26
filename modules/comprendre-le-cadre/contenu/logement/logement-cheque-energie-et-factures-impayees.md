@@ -22,6 +22,7 @@ sources:
   - service-public-treve-hivernale-energie
   - ecologie-treve-hivernale-2026
   - service-public-heures-creuses-plages
+  - energie-info-cheque-energie
 ce_qui_change_souvent:
   - "Le montant du chèque énergie, voté chaque année, et les règles de coupure."
 chiffres:
@@ -37,11 +38,13 @@ revisions:
   - "2026-12 : 2026-12-13 : actualité Service Public A17885 (07/12/2026) lue : envois 2027 à partir du 14 janvier, barème non connu, demande 2026 jusqu'au 31/12/2026"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12 : 2026-12-23 : fermetures du site du chèque énergie avant la date limite (chequeenergie.gouv.fr, lu le 23/12/2026) ; montant 2027 annoncé à partir du 14 janvier"
+  - "2026-12 : 2026-12-26 : durée de validité du chèque énergie ajoutée, lue sur energie-info.fr (médiateur national de l’énergie) ; date limite du 31/03/2027"
 phrase_generale: "Quand une facture d’énergie ne peut pas être payée, il existe deux sortes de protections : une aide pour payer, le chèque énergie, et des règles qui encadrent les coupures. La trêve hivernale interdit les coupures de gaz."
-maj_resume: "2026-12-23 : Le site du chèque énergie ferme du 24 au 28 décembre, puis à partir du 31 décembre à midi : faites votre demande avant."
+maj_resume: "2026-12-26 : La fiche dit jusqu’à quand utiliser le chèque énergie. Toujours à savoir : Le site du chèque énergie ferme du 24 au 28 décembre, puis à partir du 31 décembre à midi : faites votre demande avant."
 collecte: logement.collecte.md
 date_limite:
   - "2026-12-31 | Vous n’avez pas reçu le chèque énergie 2026 et vous pensez y avoir droit | En ligne avant le 31/12 à midi, ou par courrier. Le site est fermé jusqu’au 28/12 à 8 h."
+  - "2027-03-31 | Chèque énergie à utiliser avant qu’il n’expire | Regardez la date écrite sur votre chèque : pour beaucoup, c’est le 31 mars 2027. Ensuite, il n’est plus accepté."
 ---
 
 Si vous êtes reconnu comme ayant droit, le chèque vous est envoyé **automatiquement** : vous n’avez rien à demander. Attention aux faux messages : aucune administration ne vous demandera vos coordonnées bancaires.
@@ -60,6 +63,8 @@ Si vous êtes reconnu comme ayant droit, le chèque vous est envoyé **automatiq
 - **Trêve hivernale** (du 1er novembre 2026 au 31 mars 2027 cette année) : les coupures de gaz sont interdites. Les coupures d’électricité aussi, mais la puissance peut être réduite. Chez EDF, l’électricité est maintenue toute l’année. En dehors de la trêve, la puissance est d’abord réduite à 1 kVA pendant au moins 60 jours, ce qui permet de garder l’éclairage et un réfrigérateur, le temps de chercher un accord.
 
 > Ce qui arrive en 2027 : les envois commencent à partir du **14 janvier 2027**, plus tôt que les années passées. Le montant de 2027 n’est pas encore connu, il sera indiqué à partir du 14 janvier 2027 sur le site du chèque énergie. Si vous pensez avoir droit au chèque de 2026 et que vous ne l’avez pas reçu, vous pouvez encore le demander jusqu’au **31 décembre 2026**, en ligne sur le site du chèque énergie ou par courrier. **Attention : le site est fermé du 24 décembre à midi au 28 décembre à 8 h, puis du 31 décembre à midi au 4 janvier à 8 h.** Faites la demande en ligne avant le 31 décembre à midi. La page officielle qui décrit ces règles a été vérifiée en octobre 2025 : relisez-la pour les règles de l’année en cours.
+
+**Jusqu’à quand l’utiliser ?** La date de fin est écrite sur le chèque. Un chèque émis avant le 1er septembre vaut jusqu’au 31 mars de l’année suivante ; à partir du 1er septembre, il vaut un an de plus.
 
 ## Comment ça se passe
 

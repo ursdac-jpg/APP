@@ -37,9 +37,12 @@ revisions:
   - "2026-11 : 2026-11-15 : COMPLÉMENT d'après la page Caf « Tout savoir sur le congé supplémentaire de naissance » (09/11/2026), relevée par ChatGPT ; page relue et vérifiée le 16/11/2026 (ligne suivante), compléments repris dans la fiche"
   - "2026-11 : 2026-11-16 : page Caf « Tout savoir sur le congé supplémentaire de naissance » (09/11/2026) ouverte et relue, foire aux questions comprise : à signaler à la Caf depuis l'espace personnel, déclaration trimestrielle de ressources, indemnités prises en compte pour le RSA, la prime d'activité, l'AAH et les aides au logement, trop-perçu en cas d'oubli, prime à la naissance non touchée, allocations de présence parentale et de proche aidant ajoutées aux cumuls interdits, délai de 9 mois prolongé en cas de naissance multiple"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-conge-supplementaire-naissance (03/06/2026), service-public-conge-supplementaire-naissance-modalites (03/06/2026), caf-conge-supplementaire-de-naissance)"
+  - "2026-12 : 2026-12-26 : date limite du 1er avril 2027 (enfants nés ou adoptés du 01/01 au 30/06/2026) relue sur l’actualité Service Public A18939 et portée dans les dates à ne pas rater"
 phrase_generale: "Un congé supplémentaire de naissance, indemnisé, peut s'ajouter aux congés existants après l'arrivée d'un enfant ; c'est un droit personnel de chaque parent. Sa durée, son indemnisation et les démarches sont récents et peuvent évoluer : confirmez-les auprès de votre employeur, de votre caisse ou sur les sources officielles indiquées plus bas."
-maj_resume: "2026-11-16 : La fiche précise comment le signaler à la Caf depuis votre espace personnel, la déclaration trimestrielle de ressources, et les indemnités du congé prises en compte pour le RSA, la prime d’activité, l’AAH et les aides au logement. La liste des allocations qui ne se cumulent pas avec ce congé s’allonge : l’allocation de présence parentale et celle de proche aidant s’y ajoutent. Le délai de 9 mois est prolongé en cas de naissance multiple."
+maj_resume: "2026-12-26 : La date limite du 1er avril 2027, pour un enfant né de janvier à juin 2026, est ajoutée aux dates à ne pas rater."
 collecte: garde.collecte.md
+date_limite:
+  - "2027-03-31 | Congé supplémentaire de naissance, pour un enfant né de janvier à juin 2026 | Ce congé doit commencer avant le 1er avril 2027."
 ---
 
 Depuis le 1er juillet 2026, chaque parent peut prendre un congé supplémentaire de naissance, de 1 à 2 mois, indemnisé. Il s'ajoute aux congés qui existent déjà (maternité, paternité et accueil de l'enfant, adoption) et ne les remplace pas.

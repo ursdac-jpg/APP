@@ -9,6 +9,7 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-26', origine: 'nous', titre: 'Délais à ne pas rater : une fiche dans une colonne étroite', signale: 'Sur ordinateur, une fiche ouverte en entier restait serrée dans une colonne étroite.', corrige: 'Elle prend maintenant toute la largeur.' },
   { date: '2026-12-26', origine: 'nous', titre: 'Nouveautés : des éléments mal placés près du haut-parleur',
     signale: 'La ligne du film pouvait être décalée vers la gauche, et le mot « Nouveautés » passer sous le haut-parleur.',
     corrige: 'La ligne du film est centrée et le mot « Nouveautés » se lit en entier.' },

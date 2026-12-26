@@ -7408,3 +7408,6 @@
 2026-12-25 12:45 | cadre | balayage/2026-12 | modifiée | Carte : reprise d’une entreprise par ses salariés
 2026-12-26 14:13 | cadre | budget-sinistre-prevenir-son-assurance | ajoutée | Nouvelle fiche : Un sinistre chez vous : prévenir son assurance à temps
 2026-12-26 14:13 | cadre | mobilite-amende-de-la-route-payer-ou-contester | ajoutée | Nouvelle fiche : Une amende de la route : payer ou contester
+2026-12-26 16:26 | cadre | juridique-inscription-listes-electorales | ajoutée | nouvelle fiche
+2026-12-26 16:26 | cadre | jeunes-parcoursup-2027 | ajoutée | nouvelle fiche
+2026-12-26 16:26 | cadre | emploi-titres-restaurant | ajoutée | nouvelle fiche

@@ -34,6 +34,7 @@ ministère du Travail, ministère de l'Éducation nationale, Agence du service c
 | `jeunes-aide-allocation-ponctuelle` | Moins de 26 ans : l’allocation ponctuelle quand l’argent manque |
 | `jeunes-aide-haute-vienne-departement` | Haute-Vienne : les aides du Département pour les enfants et les jeunes (ajoutée le 2026-12-23) |
 | `jeunes-aide-cheque-sport-dordogne` | Dordogne : le chèque-sport pour les 11 à 16 ans (ajoutée le 2026-12-23) |
+| `jeunes-parcoursup-2027` | Parcoursup 2027 : les dates à ne pas manquer pour ses vœux (ajoutée le 2026-12-26, à relire) |
 
 ## Recoupements
 

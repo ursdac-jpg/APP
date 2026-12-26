@@ -1104,3 +1104,5 @@
 2026-12-25 | Nouveautés | Le haut-parleur reste affiché tant qu’il y a du nouveau, même après un rafraîchissement ; il ne passe derrière la flèche que si vous rangez vous-même les boutons.
 2026-12-26 | Nouveautés | La ligne du film est centrée et les quatre boutons sont un peu plus bas.
 2026-12-26 | Nouveautés | « Délais à ne pas rater » et « Alertes arnaques » se lisent dans la page, avec leur nombre, la marque « Nouveau », une recherche et les fiches sur place ; les délais ont leur propre couleur. | fait le 2026-12-26
+2026-12-26 | Délais à ne pas rater | Quatre dates de début 2027 : Cesu préfinancés, chèque énergie, congé de naissance, fin de la trêve hivernale. | interne : se voit dans la liste des dates
+2026-12-26 | Délais à ne pas rater | Trois nouvelles fiches et leurs dates : listes électorales, Parcoursup 2027, titres-restaurant. Une fiche ouverte en entier prend toute la largeur. | interne : se voit dans la liste des dates
