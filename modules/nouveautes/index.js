@@ -20,7 +20,7 @@ var _nvTerritoire = null;
 // Entrée affichée : 'choix' (page d'explication des quatre parties, rien de présélectionné : la personne choisit), 'appli', 'regles', 'chiffres' ou 'corriges'.
 // Le bouton « Nouveautés » ramène toujours au choix ; la recherche de l'accueil ouvre directement une entrée.
 var _nvEntree = 'choix';
-// Vrai dès que la personne a cliqué sur l'une des quatre entrées : les boutons arrêtent alors de pulser (pour le reste de la visite).
+// Vrai dès que la personne a cliqué sur l'une des six entrées : les boutons arrêtent alors de pulser (pour le reste de la visite).
 var _nvPulseFini = false;
 
 // Mémoire du « déjà vu » (consigne 418, décision de Denis 16/11/2026) : élément par élément, gardée dans l'appareil d'une visite à l'autre (logique.js, qui l'explique).
@@ -138,7 +138,7 @@ function _nvEntreesHtml() {
   // Quatre boutons en rangée, puis « Pour ne rien rater » : les délais et les arnaques (emplacement choisi par Denis, consigne 1117).
   return '<div class="nv-entrees' + (_nvEntree === 'choix' && !_nvPulseFini ? ' nv-pulse' : '') + '" role="tablist" aria-label="Que voulez-vous voir ?">' +
       NV_ENTREES.filter(function (cle) { return _NV_PNRR.indexOf(cle) === -1; }).map(function (cle) { return bouton(cle, 'nv-entree'); }).join('') + '</div>' +
-    '<div class="nv-pnrr"><p class="nv-pnrr-titre">Pour ne rien rater</p><div class="nv-pnrr-rang" role="tablist" aria-label="Pour ne rien rater">' +
+    '<div class="nv-pnrr' + (_nvEntree === 'choix' && !_nvPulseFini ? ' nv-pulse' : '') + '"><p class="nv-pnrr-titre">Pour ne rien rater</p><div class="nv-pnrr-rang" role="tablist" aria-label="Pour ne rien rater">' +
       _NV_PNRR.map(function (cle) { return bouton(cle, 'nv-pnrr-btn'); }).join('') + '</div></div>';
 }
 
@@ -988,8 +988,7 @@ function _nvAfficherEntree(cle) {
     _nvPulseFini = true;
     var liste = _nvListeEntree(_nvEntree);   // entrée regardée : ce qu'elle contient devient « vu » et son nombre quitte le total (« Droits et règles » : une fois lue, plus bas)
     if (liste) { _nvMarquerEntree(_nvEntree, liste); }
-    var rangee = document.querySelector('.nv-entrees');
-    if (rangee) { rangee.classList.remove('nv-pulse'); }
+    document.querySelectorAll('.nv-entrees, .nv-pnrr').forEach(function (r) { r.classList.remove('nv-pulse'); });
   }
   document.querySelectorAll('[data-nv-entree]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-nv-entree') === _nvEntree)); });
   _nvMajTitreEntree();

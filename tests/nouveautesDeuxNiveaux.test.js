@@ -1,5 +1,5 @@
 // Nouveautés (17/11/2026) : deux niveaux de lecture à deux boutons différents, texte complet des changements annoncés (Ircantec, inflation à venir),
-// pulse des quatre pastilles à tour de rôle, et chiffres qui n'ont rien à faire dans « Droits et règles ».
+// pulse des six boutons à tour de rôle, et chiffres qui n'ont rien à faire dans « Droits et règles ».
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -9,16 +9,22 @@ require('./_domStub').installerStubDom();
 const R = (...p) => path.join(__dirname, '..', ...p);
 const lire = (...p) => fs.readFileSync(R(...p), 'utf8');
 
-test('pulse : quatre pastilles, un quart de cycle chacune, jamais deux en même temps', () => {
+test('pulse : six boutons, un sixième de cycle chacun, jamais deux en même temps, en boucle', () => {
   const css = lire('css', 'style.css');
-  const cycle = parseFloat((css.match(/\.nv-pulse \.nv-entree \{ animation: nvPulseFond ([\d.]+)s/) || [])[1]);
-  const d = {};
-  ['bleu', 'jaune', 'turquoise', 'vert'].forEach((c) => { d[c] = parseFloat((css.match(new RegExp('\\.nv-pulse \\.nv-entree--' + c + ' \\{ animation-delay: ([\\d.]+)s')) || [])[1]); });
-  assert.ok(cycle > 0, 'la durée du cycle est écrite');
-  const ordre = ['bleu', 'jaune', 'turquoise', 'vert'];
-  ordre.forEach((c, i) => assert.ok(Math.abs(d[c] - i * cycle / 4) < 1e-9, c + ' démarre au ' + (i + 1) + 'e quart du cycle'));
+  const cycle = parseFloat((css.match(/\.nv-pulse \.nv-entree, \.nv-pulse \.nv-pnrr-btn \{ animation: nvPulseFond ([\d.]+)s/) || [])[1]);
+  assert.ok(cycle > 0, 'la durée du cycle est écrite, la même pour les six');
+  // Ordre demandé par Denis (26/12/2026) : la rangée du haut, puis les arnaques, puis les délais, et retour au début.
+  ['bleu', 'jaune', 'turquoise', 'vert', 'arnaques', 'delais'].forEach((c, i) => {
+    const d = parseFloat((css.match(new RegExp('\\.nv-pulse \\.nv-entree--' + c + ' \\{ animation-delay: ([\\d.]+)s')) || [])[1]);
+    assert.ok(Math.abs(d - i * cycle / 6) < 1e-9, c + ' démarre au ' + (i + 1) + 'e sixième du cycle');
+  });
+  const pic = css.match(/@keyframes nvPulseFond \{\s*0%, ([\d.]+)%, 100%/);
+  assert.ok(pic && Math.abs(parseFloat(pic[1]) - 100 / 6) < 0.02, 'chacun ne bouge que pendant son sixième');
   const logique = lire('modules', 'nouveautes', 'logique.js');
   assert.ok(/NV_ENTREES = \['appli', 'regles', 'chiffres', 'corriges',/.test(logique), 'même ordre que les couleurs : bleu, jaune, turquoise, vert');
+  const nv = lire('modules', 'nouveautes', 'index.js');
+  assert.ok(nv.indexOf('<div class="nv-pnrr\' + (_nvEntree === \'choix\' && !_nvPulseFini ? \' nv-pulse\'') !== -1, 'les deux du bas pulsent aussi');
+  assert.ok(nv.indexOf("querySelectorAll('.nv-entrees, .nv-pnrr')") !== -1, 'un clic arrête les six');
 });
 
 test('deux niveaux : le bouton du haut replie la suite, celui du bas replie toute la fiche', () => {

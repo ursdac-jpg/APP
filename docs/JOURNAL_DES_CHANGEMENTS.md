@@ -1109,3 +1109,4 @@
 2026-12-26 | Nouveautés | « Délais à ne pas rater » et « Alertes arnaques » se lisent dans la page, avec leur nombre, la marque « Nouveau », une recherche et les fiches sur place ; les délais ont leur propre couleur. | fait le 2026-12-26
 2026-12-26 | Délais à ne pas rater | Quatre dates de début 2027 : Cesu préfinancés, chèque énergie, congé de naissance, fin de la trêve hivernale. | interne : se voit dans la liste des dates
 2026-12-26 | Délais à ne pas rater | Trois nouvelles fiches et leurs dates : listes électorales, Parcoursup 2027, titres-restaurant. Une fiche ouverte en entier prend toute la largeur. | interne : se voit dans la liste des dates
+2026-12-26 | Nouveautés | Les six boutons s’allument chacun à leur tour, en boucle : les délais et les arnaques en font partie. | à condenser

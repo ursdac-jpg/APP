@@ -5364,18 +5364,21 @@ button.rpast:hover, button.rpast:focus-visible { background: color-mix(in srgb, 
   .nv-entree[aria-selected="true"]:hover { box-shadow: 0 0 0 2px var(--nv-trait), 0 6px 14px rgba(0,0,0,.24); }
 }
 .nv-entree .bi { font-size: 1.2rem; color: var(--nv-texte); }
-/* Page d'arrivée : le fond des quatre boutons pulse à tour de rôle (bleu, jaune, turquoise, vert) jusqu'au premier clic. Une seule durée de 4,8 s : chaque bouton ne bouge que pendant son quart (1,2 s), décalé de 1,2 s sur le précédent. */
+/* Page d'arrivée : le fond des six boutons pulse à tour de rôle jusqu'au premier clic. L'ordre fait une boucle (demande de Denis, 26/12/2026) : la rangée du haut de gauche à droite (bleu, jaune, turquoise, vert), puis « Alertes arnaques » à droite et « Délais à ne pas rater » à gauche. Une seule durée de 7,2 s : chaque bouton ne bouge que pendant son sixième (1,2 s), décalé de 1,2 s sur le précédent. */
 @keyframes nvPulseFond {
-  0%, 25%, 100% { background: var(--nv-fond); }
-  12.5% { background: color-mix(in srgb, var(--nv-fond) 30%, var(--nv-trait) 70%); }
+  0%, 16.66%, 100% { background: var(--nv-fond); }
+  8.33% { background: color-mix(in srgb, var(--nv-fond) var(--nv-pic, 30%), var(--nv-trait)); }
 }
-.nv-pulse .nv-entree { animation: nvPulseFond 4.8s ease-in-out infinite; }
+[data-theme="sombre"] .nv-pulse { --nv-pic: 60%; }   /* mode sombre : pulsation moins forte, sinon le texte se lit mal au plus fort */
+.nv-pulse .nv-entree, .nv-pulse .nv-pnrr-btn { animation: nvPulseFond 7.2s ease-in-out infinite; }
 .nv-pulse .nv-entree--bleu { animation-delay: 0s; }
 .nv-pulse .nv-entree--jaune { animation-delay: 1.2s; }
 .nv-pulse .nv-entree--turquoise { animation-delay: 2.4s; }
 .nv-pulse .nv-entree--vert { animation-delay: 3.6s; }
-/* Survol ou clavier : la couleur foncée s'affiche par-dessus sans arrêter l'animation. L'arrêter (animation: none) la faisait repartir de zéro à la sortie, décalée des trois autres : au bout de quelques survols, l'ordre bleu, jaune, turquoise, vert se mélangeait. */
-.nv-pulse .nv-entree:hover, .nv-pulse .nv-entree:focus-visible { background: color-mix(in srgb, var(--nv-fond) 65%, var(--nv-trait) 35%) !important; }
+.nv-pulse .nv-entree--arnaques { animation-delay: 4.8s; }
+.nv-pulse .nv-entree--delais { animation-delay: 6s; }
+/* Survol ou clavier : la couleur foncée s'affiche par-dessus sans arrêter l'animation. L'arrêter (animation: none) la faisait repartir de zéro à la sortie, décalée des autres : au bout de quelques survols, l'ordre de la boucle se mélangeait. */
+.nv-pulse .nv-entree:hover, .nv-pulse .nv-entree:focus-visible, .nv-pulse .nv-pnrr-btn:hover, .nv-pulse .nv-pnrr-btn:focus-visible { background: color-mix(in srgb, var(--nv-fond) 65%, var(--nv-trait) 35%) !important; }
 .nv-compte { font-size: .8rem; font-weight: 800; padding: .05rem .6rem; border-radius: 999px; background: var(--bg-card); }
 .nv-compte[hidden] { display: none; }
 .nv-compte--bleu { color: var(--accent-texte); border: 1px solid var(--accent); }
@@ -7386,7 +7389,7 @@ button.repere-temps--clic:hover, button.repere-temps--clic:focus-visible { borde
 /* Suggestion de la barre de recherche de l'accueil (le film « chercher depuis l'accueil »), affichée quand la barre est touchée sans texte. */
 .recherche-suggestion-video small { display: block; color: var(--text-muted); margin: 0 0 .4rem .2rem; }
 .nv-geste-video { max-width: 46rem; margin: .4rem auto .8rem; }   /* sous le titre, donc jamais sous le haut-parleur : rien à pousser de côté, la ligne du film reste centrée */
-.nv-geste-video + .nv-entrees { margin-top: 1.7rem; }   /* les quatre boutons qui clignotent ne touchent pas la ligne du film */
+.nv-geste-video + .nv-entrees { margin-top: 1.7rem; }   /* les boutons qui pulsent ne touchent pas la ligne du film */
 /* Délais et arnaques dans les Nouveautés (consigne 1118). Les délais ont leur propre nuance (--delai-*), pour ne pas se confondre avec « Droits et règles ». */
 .nv-entree--delais { --nv-fond: var(--delai-fond); --nv-trait: var(--delai-trait); --nv-texte: var(--delai-texte); }
 .nv-entree--arnaques { --nv-fond: var(--danger-bg-subtle); --nv-trait: var(--danger); --nv-texte: var(--danger); }
