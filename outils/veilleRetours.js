@@ -17,7 +17,7 @@ const FICHIERS_MAX = 80;
 const QUALITES = ['ok', 'attention', 'inutilisable'];
 // Les propositions de Claude (lot 4a, puis 4b) : seulement ces noms de fichier, dans outils/retours/<jour>/propositions/.
 // chiffres.md, reseau.md, lexique.md (lot 4b), portrait.md et ue.md (lot 4c) sont le texte à mettre dans l'écran existant correspondant.
-const RE_PROPOSITION = /^(balayage\.json|fiches-(?:hebdo|mois-[0-9]{1,2}|rayon-[a-z0-9-]{1,40})\.md|chiffres\.md|reseau\.md|lexique\.md|portrait\.md|ue\.md)$/;
+const RE_PROPOSITION = /^(balayage\.json|fiches-(?:hebdo|mois-[0-9]{1,2}|delais|rayon-[a-z0-9-]{1,40})\.md|chiffres\.md|reseau\.md|lexique\.md|portrait\.md|ue\.md)$/;
 function typeDeProposition(nom) { return /\.json$/.test(nom) ? 'changements' : /^fiches-/.test(nom) ? 'fiches' : 'ecran'; }
 // « detail » : le texte complet (second niveau de lecture), 3 000 signes au plus (consigne 849).
 const COLONNES_CHANGEMENT = ['mois', 'periode', 'domaine', 'intitule', 'nature', 'en_vigueur', 'concerne', 'ce_qui_change', 'source_titre', 'source_url', 'fiche_liee', 'detail'];

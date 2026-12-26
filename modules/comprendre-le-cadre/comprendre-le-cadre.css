@@ -680,6 +680,8 @@ details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none;
 @media (max-width: 420px) { .cc-delai-chiffre { flex-basis: 5.2rem; } .cc-delai-chiffre b { font-size: 1.7rem; } }
 
 /* Arnaques : trois gestes, le bouton « J'ai déjà donné », puis une carte par piège. */
+.cc-ou-lire { margin-bottom: 1rem; }
+.cc-ou-lire li > a { text-decoration: none; }
 .cc-reflexes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .6rem; }
 .cc-reflexe { border: 1px solid var(--border-strong); border-radius: .7rem; padding: .8rem; text-align: center; background: var(--bg-subtle); }
 .cc-reflexe i { display: block; font-size: 2rem; color: var(--danger); }

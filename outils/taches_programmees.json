@@ -3031,6 +3031,122 @@
         ],
         "nouveaute": "Aucune ligne dans les nouveautés de l’application : la carte apparaît toute seule (consigne 852)."
       }
+    },
+    {
+      "id": "france-travail-actualisation-calendrier-2027",
+      "titre": "France Travail : vérifier le calendrier 2027 de l’actualisation",
+      "date": "2027-01-05",
+      "estimee": true,
+      "pourquoi": "Délai « 15 de chaque mois » ajouté le 26/12/2026 : sur la page lue (Service Public F1637, vérifiée le 01/12/2026), seul le calendrier 2026 était publié. La fenêtre de décembre 2026 se ferme le 15/01/2027.",
+      "quoi": "Chercher le calendrier 2027 des actualisations (date d’ouverture de chaque mois, date limite). Confirmer ou corriger la fiche (« à partir du 28 du mois, un peu plus tôt en février, et jusqu’au 15 du mois suivant ») et la carte de délai. Si la carte change : node scripts/genererDelais.js puis node scripts/genererBaseVeille.js.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/accompagnement/accompagnement-contrat-d-engagement.md"
+      ],
+      "sources": [
+        {
+          "nom": "Service-public.gouv.fr, actualisation du demandeur d’emploi",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1637"
+        }
+      ],
+      "faite": null,
+      "creee_le": "2026-12-26",
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "La fiche sur le contrat d’engagement",
+          "La carte de délai « 15 de chaque mois »"
+        ],
+        "nouveaute": "Non : mise à jour d’une fiche"
+      }
+    },
+    {
+      "id": "delais-apres-les-dates-de-mars-2027",
+      "titre": "Délais : chercher les dates limites d’avril à l’été 2027",
+      "date": "2027-04-01",
+      "estimee": true,
+      "pourquoi": "Les sept dates de début 2027 sont passées et sortent de la page : sans relève, le bloc « Avant une date précise » se vide.",
+      "quoi": "Ouvrir les sites des délais et relever les dates limites des mois suivants, dont la déclaration de revenus. Les porter en date_limite: sur les fiches, puis node scripts/genererDelais.js.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/",
+        "data/sourcesDelaisArnaques.js"
+      ],
+      "sources": [
+        {
+          "nom": "Service-Public : actualités",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites"
+        },
+        {
+          "nom": "Service-Public : déclaration de revenus",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F358"
+        }
+      ],
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Délais à ne pas rater : dates limites"
+        ],
+        "nouveaute": "Aucune ligne : une alerte ou une date ne change pas l’application."
+      },
+      "faite": null,
+      "creee_le": "2026-12-26"
+    },
+    {
+      "id": "delais-dates-de-rentree-2027",
+      "titre": "Délais : trouver les dates qui reviennent pour 2028",
+      "date": "2027-10-01",
+      "estimee": true,
+      "pourquoi": "Cesu préfinancés, titres-restaurant, Parcoursup, chèque énergie et trêve hivernale ont une nouvelle date chaque année.",
+      "quoi": "Chercher les dates de 2027 et 2028 sur les pages officielles et mettre à jour les lignes date_limite: des fiches qui les portent.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/",
+        "data/sourcesDelaisArnaques.js"
+      ],
+      "sources": [
+        {
+          "nom": "Parcoursup : calendrier",
+          "url": "https://www.parcoursup.gouv.fr/calendrier"
+        },
+        {
+          "nom": "Service-Public : actualités",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites"
+        }
+      ],
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Délais à ne pas rater : dates limites"
+        ],
+        "nouveaute": "Aucune ligne : une alerte ou une date ne change pas l’application."
+      },
+      "faite": null,
+      "creee_le": "2026-12-26"
+    },
+    {
+      "id": "arnaques-relire-apres-11-mois",
+      "titre": "Arnaques : rouvrir les sources des alertes avant leur sortie",
+      "date": "2027-10-15",
+      "estimee": true,
+      "pourquoi": "Une alerte sort de la page 12 mois après sa dernière vérification : les premières datent de décembre 2026.",
+      "quoi": "Rouvrir la source de chaque alerte de arnaques.txt ; si la méthode existe toujours, proposer à Denis de redater « vérifiée le » ; sinon la laisser sortir.",
+      "fichiers": [
+        "modules/comprendre-le-cadre/donnees/arnaques.txt",
+        "data/sourcesDelaisArnaques.js"
+      ],
+      "sources": [
+        {
+          "nom": "Cybermalveillance.gouv.fr",
+          "url": "https://www.cybermalveillance.gouv.fr/"
+        }
+      ],
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Alertes arnaques : dates de vérification"
+        ],
+        "nouveaute": "Aucune ligne : une alerte ou une date ne change pas l’application."
+      },
+      "faite": null,
+      "creee_le": "2026-12-26"
     }
   ]
 }

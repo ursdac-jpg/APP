@@ -85,6 +85,16 @@ Un passage refuse de se fermer tant qu'un point n'a pas été regardé. La tourn
 
 La tournée est longue et tient d'ordinaire en plusieurs séances. Elle reprend d'elle-même (`demarrer`, puis `etat` et `points`) pendant 30 jours. Après chaque passage, `marquer` date les tâches réellement finies. Avant de t'arrêter : enregistre ce qui est modifié, écris les lignes du bilan, et dis à Denis de recoller le même message.
 
+## Délais et arnaques : à chercher à chaque mise à jour (consigne 1117, 26/12/2026)
+
+Les pages « Délais à ne pas rater » et « Alertes arnaques » de « Comprendre le cadre » se nourrissent des mêmes lectures que les droits, les chiffres et les problèmes corrigés. À chaque page officielle lue, deux questions :
+
+- **Un délai ?** Un temps limité pour agir sans perdre un droit (contester, demander, déclarer), ou une démarche à date fixe. Sa seule source est la fiche : ligne `delai:` ou `date_limite:` de l'en-tête (format dans `scripts/genererDelais.js`). La fiche part dans son sas comme les autres ; après validation, `node scripts/genererDelais.js`. Jamais d'écriture à la main dans `delais.json` ni `dates-limites.json`.
+- **Une arnaque ?** Une méthode nouvelle, ou qui revient, signalée par une source officielle. Sans page officielle ouverte, rien n'est écrit. La ligne s'ajoute à `modules/comprendre-le-cadre/donnees/arnaques.txt` avec le statut `a-valider` (elle n'est pas affichée) et un message d'exemple inventé. Au bilan, Denis la lit ; elle ne passe à `valide` qu'après son « C'est bon ».
+- **Les sites à consulter** : la liste unique est `data/sourcesDelaisArnaques.js` (la même que celle montrée en bas des deux pages, « Où aller lire », et que les deux cartes de l'outil). Points `C.arnaques` et `C.delais` : chaque site montré aux personnes se lit et se note avec `controle C "<quoi>" "<résultat>" <page>` ; les entrées `aussi` (flux, listes noires) se consultent quand elles s'ouvrent. Un site nouveau et officiel s'ajoute à ce fichier, nulle part ailleurs.
+- **Programmer la suite** : toute date limite annuelle écrite reçoit une tâche pour chercher la date suivante ; toute règle annoncée sans texte reçoit une tâche « À confirmer ».
+- **Les alertes qui vieillissent** : après 12 mois, elles sortent de la page. À partir de 11 mois, rouvrir leur source et proposer à Denis de redater « vérifiée le » si la méthode existe toujours.
+
 ## La qualité d'une proposition
 
 - Une page officielle **ouverte pendant la tournée**, à l'adresse exacte (jamais une page d'accueil ni une liste), avec sa date et la phrase recopiée.

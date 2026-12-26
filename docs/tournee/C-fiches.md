@@ -18,6 +18,13 @@
 
 **Enchaîne avec le passage suivant demandé** (d'ordinaire D : `docs/tournee/D-chiffres.md`), sans attendre Denis.
 
+## Arnaques et délais (consigne 1128, points `C.arnaques` et `C.delais`)
+
+À chaque tournée, ouvrir les sites de `data/sourcesDelaisArnaques.js`, puis appliquer la section « Délais et arnaques » de `.claude/commands/tournee.md` :
+
+- `C.arnaques` : pièges nouveaux ou revenus depuis la dernière tournée (lignes `a-valider`), et alertes de plus de 11 mois à rouvrir ;
+- `C.delais` : délais nouveaux ou changés, dates limites des six prochains mois, dates passées dont il faut chercher la suivante. Le point se note après les fiches : un délai vit sur sa fiche.
+
 ## Dispositifs, conditions et financements (consigne 861, point `C.financements`)
 
 À chaque grande tournée, pour les personnes ET pour les professionnels :

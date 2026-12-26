@@ -19,7 +19,7 @@ const RE_JOUR = /^\d{4}-\d{2}-\d{2}$/;
 const FIXES = {
   A: [['A.reponses', 'Réponses collées en attente, lues'], ['A.ecartes', 'Informations déjà écartées, lues'], ['A.taches', 'Liste des tâches programmées relue en entier'], ['A.a-venir', 'Publications et échéances des prochaines semaines repérées, chaque date programmée'], ['A.dates-fixes', 'docs/VERIFICATIONS_A_DATE_FIXE.md suivi'], ['A.expire', 'Fiches et montants qui finissent bientôt']],
   B: [['B.journal-officiel', 'Journal officiel depuis la dernière tournée'], ['B.actualites', 'Actualités officielles et ministères'], ['B.sites-bloques', 'Les sites à ouvrir à la main (fermés aux robots)'], ['B.en-discussion', 'Les mesures « En discussion » : toujours en débat, confirmées ou abandonnées ; nouveaux sujets sur les sites suivis'], ['B.europe', 'Règles européennes que la France doit appliquer : en retard, à venir, décidées'], ['B.recoupement', 'Recoupement avec ChatGPT sans compte'], ['B.doublons', 'Contrôle des doublons et « Rien à corriger »']],
-  C: [['C.arnaques', 'Liste des arnaques repérées'], ['C.financements', 'Dispositifs, conditions et financements qui changent (qui paie, qui décide) : fiches à jour, fiche nouvelle si un sujet utile manque']],
+  C: [['C.arnaques', 'Liste des arnaques repérées'], ['C.delais', 'Délais à ne pas rater : délais changés et dates limites à venir'], ['C.financements', 'Dispositifs, conditions et financements qui changent (qui paie, qui décide) : fiches à jour, fiche nouvelle si un sujet utile manque']],
   D: [['D.trimestre', 'Les chiffres clés du trimestre et la lecture du territoire'], ['D.portrait', 'Le portrait du territoire (année)'], ['D.ue', 'La France dans l\'Union européenne (année)'], ['D.metiers-recrutent', 'Les métiers qui recrutent (année)'], ['D.sante', 'Les professions de santé (année)'], ['D.annuels', 'Salaires, niveau de vie, pouvoir d\'achat, découpes et autres chiffres annuels'], ['D.textes', 'Phrases qui commentent les chiffres, à relire avec Denis']],
   AIDES: [['AIDES.suivi', 'Aides encore introuvables (docs/tournee/aides-a-trouver.md), retentées'], ['AIDES.nouvelles', 'Aides nouvelles ou pas encore couvertes (État, organismes, Région, 24 et 87, associations)'], ['AIDES.arretees', 'Aides arrêtées ou remplacées : fiche gardée et marquée « Abandonné »'], ['AIDES.partout', 'Valeurs changées reprises ailleurs (node scripts/chercherValeur.js)'], ['AIDES.classement', 'Les aides nouvelles bien rangées dans la page « Les aides »']],
   E: [['E.lexique', 'Les mots du Lexique, nouveaux ou changés'], ['E.reseau', 'Ce qui circule dans le réseau']],
@@ -28,6 +28,7 @@ const FIXES = {
 };
 // Les tâches affichées par l'outil, et les points qui les couvrent : une tâche n'est « à jour » que si tous ses points sont faits.
 const COUVRE = {
+  arnaques: ['C.arnaques'], delais: ['C.delais'],
   veille: ['B.journal-officiel', 'B.actualites', 'B.en-discussion', 'B.europe', 'B.recoupement', 'B.doublons'], mois: ['B.journal-officiel', 'B.actualites', 'B.domaine-*'], manuel: ['B.sites-bloques'],
   prospection: ['F.prospection'], adresses: ['F.adresses-territoire'], adressesapp: ['F.adresses-application'],
   chiffres: ['D.trimestre'], reseau: ['E.reseau'], lexique: ['E.lexique'], portrait: ['D.portrait'], ue: ['D.ue']
@@ -233,10 +234,18 @@ function pagesLues(journal) {
   ((journal && journal.controles) || []).forEach(function (c) { if (c && c.page && c.statut !== 'bloque') { m[adresseNue(c.page)] = true; } });
   return m;
 }
+// Les sites des arnaques et des délais montrés aux personnes (data/sourcesDelaisArnaques.js, consigne 1128), lus comme un texte : liste vide si le fichier manque.
+function sitesAlertes(racine, cle) {
+  const t = lireTexte(path.join(racine, 'data', 'sourcesDelaisArnaques.js')).replace(/\r\n/g, '\n');
+  const bloc = new RegExp('\\n  ' + cle + ': \\[([\\s\\S]*?)\\n  \\]').exec(t);
+  return (bloc ? bloc[1].split('\n') : []).filter(function (l) { return !/aussi:\s*true/.test(l); })
+    .map(function (l) { const m = /url:\s*'(https:\/\/[^']+)'/.exec(l); return m ? m[1] : ''; }).filter(Boolean);
+}
 // Ce qui manque avant de pouvoir noter un point « rien » ou « propose » : les pages d'un rayon, ou les sites d'actualité.
 function manque(racine, journal, id) {
   const lues = pagesLues(journal);
-  if (/^C\./.test(id) && id !== 'C.arnaques') { return sourcesRayon(racine, id.slice(2)).filter(function (s) { return !lues[s.url]; }).map(function (s) { return s.url; }); }
+  if (id === 'C.arnaques' || id === 'C.delais') { return sitesAlertes(racine, id.slice(2)).filter(function (u) { return !lues[adresseNue(u)]; }); }
+  if (/^C\./.test(id)) { return sourcesRayon(racine, id.slice(2)).filter(function (s) { return !lues[s.url]; }).map(function (s) { return s.url; }); }
   if (id === 'B.actualites') {
     const adresses = Object.keys(lues).join(' ').toLowerCase();
     return ACTUALITES.filter(function (a) { return !a[1].split('|').some(function (d) { return adresses.indexOf(d) !== -1; }); }).map(function (a) { return a[0]; });

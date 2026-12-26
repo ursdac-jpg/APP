@@ -3831,6 +3831,43 @@
       + blocSitesNonOuvertsTexte("Ensuite, les sites que vous n'avez pas pu ouvrir (pour que je les ouvre moi-même)");
     return t;
   }
+  /* ---------- Les arnaques et les délais (consigne 1128, 26/12/2026) : une carte et un message pour chacun. ---------- */
+  // La liste des sites et ce que nous avons déjà viennent de la base de l'outil (scripts/genererBaseVeille.js, qui lit data/sourcesDelaisArnaques.js).
+  function alertesBase() { var a = window.BASE_VEILLE && window.BASE_VEILLE.alertes; return a || { sites: { arnaques: [], delais: [] }, arnaques: [], delais: [] }; }
+  function alertesSites(cle) { return (alertesBase().sites[cle] || []).map(function (s) { return '- ' + s.nom + ' : ' + s.url; }).join('\n'); }
+  function alertesDeja(cle) { var l = alertesBase()[cle] || []; return l.length ? l.map(function (t) { return '- ' + t; }).join('\n') : '- (liste non disponible)'; }
+  function alertesPreuve() { return typeof VeillePreuve !== 'undefined' ? VeillePreuve.consigneEntrees("Si tu n'as ouvert aucune page officielle qui le dit, ne l'écris pas.") + "\n\n" : ''; }
+  function alertesLignePreuve() { return typeof VeillePreuve !== 'undefined' ? VeillePreuve.LIGNE_GABARIT + "\n" : "preuve: adresse | date de la page | passage recopié\n"; }
+  function assemblerArnaques() {
+    return "Vous constituez la veille des arnaques pour un conseiller en insertion professionnelle. Son public : des personnes peu à l'aise avec l'informatique, en recherche d'emploi ou en difficulté d'argent. "
+      + "Cherchez UNIQUEMENT les arnaques signalées par une source officielle au cours des 14 DERNIERS JOURS, soit " + phraseDepuisJours(14) + " : méthodes nouvelles, ou méthodes connues qui reviennent.\n\n"
+      + "Sujets : fausses offres d'emploi ; faux messages ou faux appels au nom d'une administration ou d'une aide (Caf, Assurance maladie, impôts, compte formation, France Travail, amendes) ; faux conseiller bancaire, faux crédits et faux placements ; logement ; SMS, courriels, téléphone et ordinateur.\n\n"
+      + "Pages à ouvrir une par une (adresses à recopier telles quelles, sans en inventer d'autres) :\n" + alertesSites('arnaques') + "\n\n"
+      + "Nos alertes déjà écrites (ne les redonnez que si la méthode a changé) :\n" + alertesDeja('arnaques') + "\n\n"
+      + socleRecherche() + "\n\n"
+      + "Ne donnez jamais l'adresse d'un site frauduleux ni le nom d'une entreprise privée accusée. Aucun avis de votre part.\n\n"
+      + alertesPreuve()
+      + "Terminez par un bloc entre [ARNAQUES] et [/ARNAQUES], une entrée par arnaque, séparées par une ligne vide, avec ces lignes « champ: valeur » :\n"
+      + "[ARNAQUES]\nsignal: le nom du piège, en quelques mots\nnouveaute: nouvelle | revient | changement d'une alerte déjà écrite\nce_qui_se_passe: ...\ncomment_le_reconnaitre: ...\nquoi_faire: ...\nou_signaler: ...\nsource: nom du site et adresse\n"
+      + alertesLignePreuve() + "[/ARNAQUES]\n\n"
+      + "Si rien de nouveau n'a paru, écrivez dans le bloc la seule ligne « signal: Rien à signaler », seulement si vous avez réellement ouvert au moins trois de ces pages. Sinon écrivez « signal: Non vérifié ».\n\n"
+      + blocSitesNonOuvertsTexte("Ensuite, les sites que vous n'avez pas pu ouvrir (pour que je les ouvre moi-même)");
+  }
+  function assemblerDelais() {
+    return "Vous relevez les délais et les dates limites utiles à des personnes peu à l'aise avec l'informatique, en recherche d'emploi ou en difficulté, pour un conseiller en insertion professionnelle. "
+      + "Un délai : un temps limité pour agir sans perdre un droit (contester, demander, déclarer, répondre). Une date limite : une démarche à faire avant un jour précis.\n\n"
+      + "Cherchez deux choses : (1) les délais nouveaux ou changés depuis 35 jours, soit " + phraseDepuisJours(35) + " ; (2) les dates limites des six prochains mois qui ne figurent pas dans notre liste.\n\n"
+      + "Pages à ouvrir une par une (adresses à recopier telles quelles, sans en inventer d'autres) :\n" + alertesSites('delais') + "\n\n"
+      + "Déjà dans notre liste (ne les redonnez que si la durée ou la date a changé) :\n" + alertesDeja('delais') + "\n\n"
+      + socleRecherche() + "\n\n"
+      + "Chaque délai doit venir d'une page officielle ouverte : jamais de mémoire, jamais déduit. Aucun avis de votre part.\n\n"
+      + alertesPreuve()
+      + "Terminez par un bloc entre [DELAIS] et [/DELAIS], une entrée par délai, séparées par une ligne vide :\n"
+      + "[DELAIS]\nsignal: la situation, en une phrase\ngenre: délai | date limite\ncombien: la durée (« 21 jours pour répondre ») ou le dernier jour (AAAA-MM-JJ)\na_partir_de: ce qui fait partir le délai (ou : sans objet)\nconcerne: qui\nsource: nom du site et adresse\n"
+      + alertesLignePreuve() + "[/DELAIS]\n\n"
+      + "Si rien ne manque, écrivez dans le bloc la seule ligne « signal: Rien à signaler », seulement si vous avez réellement ouvert au moins trois de ces pages. Sinon écrivez « signal: Non vérifié ».\n\n"
+      + blocSitesNonOuvertsTexte("Ensuite, les sites que vous n'avez pas pu ouvrir (pour que je les ouvre moi-même)");
+  }
   var VH_CLES = ['signal', 'rayon', 'ce_qui_change', 'date_effet', 'source', 'preuve'];
   function veilleHebdoItemVide() { return { signal: '', rayon: '', ce_qui_change: '', date_effet: '', source: '', preuve: '' }; }
   // Un assistant écrit parfois tout sur UNE ligne (« signal: ... rayon: ... ce_qui_change: ... signal: ... ») : sans cette remise en ligne, la ligne n'était lue que jusqu'à son premier champ et plusieurs signaux n'en faisaient qu'un (constaté sur la vraie réponse du 23/11/2026).
@@ -7176,6 +7213,8 @@
   }
   var AFM_DEFS = [
     { id: 'veille', icone: '&#128270;', titre: 'La veille de la semaine', sous: 'Ce qui est paru dans les 7 derniers jours (décrets, actualités)', duree: '10 min', rythme: 7, groupe: 'Chaque semaine', guide: '', preparer: function () { assemblerVeilleRapide(); }, ouvrir: function () { entrerFocusVeilleHebdo(); } },
+    { id: 'arnaques', icone: '&#9940;', titre: 'Les arnaques', sous: 'Les pièges signalés ces deux dernières semaines', duree: '10 min', rythme: 7, groupe: 'Chaque semaine', ouvrir: function () { window.tcOuvrirCarte('arnaques'); } },
+    { id: 'delais', icone: '&#8987;', titre: 'Les délais et dates limites', sous: 'Les délais nouveaux et les dates à ne pas rater', duree: '10 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { window.tcOuvrirCarte('delais'); } },
     { id: 'adresses', icone: '&#128279;', titre: 'Le test des adresses', sous: 'Les sites de vos structures, employeurs et pages d\'offres répondent-ils encore ?', duree: '5 min', rythme: 30, groupe: 'Chaque mois', menu: true, ouvrir: function () { ouvrirMenuMajGuide(); majMontrer('mois'); } },
     { id: 'adressesapp', icone: '&#128279;', titre: 'Les adresses de l\'application', sous: 'Les pages citées par les fiches, le Lexique et les chiffres répondent-elles encore ?', duree: '10 min', rythme: 30, groupe: 'Chaque mois', menu: true, ouvrir: function () { ouvrirAdressesGuide(); } },
     { id: 'mois', icone: '&#128197;', titre: 'Ce qui a changé ce mois-ci', sous: 'Dix messages, un par groupe de domaines', duree: '25 min', rythme: 30, groupe: 'Chaque mois', ouvrir: function () { ouvrirBalayage('mois'); } },
@@ -7191,7 +7230,7 @@
     { id: 'texte', icone: '&#128203;', titre: 'Coller un texte trouvé à la main', sous: 'Un site qui bloque les robots, un document, un mail', duree: '10 min', rythme: 0, groupe: 'À la demande', ouvrir: function () { ouvrirImportManuel('cadre'); } }
   ];
   // « En cours » (décision de Denis, 02/12/2026) : des réponses sont collées dans « Travailler avec Claude » pour cette tâche, mais Denis n'a pas encore cliqué sur « Terminé ». Lit les mêmes clés que l'onglet (réponses : veille_travailler_claude, cartes terminées : veille_tc_termine).
-  var AFM_CARTES_DE = { veille: /^hebdo$/, mois: /^balayage-/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
+  var AFM_CARTES_DE = { arnaques: /^arnaques$/, delais: /^delais$/, veille: /^hebdo$/, mois: /^balayage-/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
   function afmEnCours(id) {
     var motif = AFM_CARTES_DE[id]; if (!motif) { return 0; }
     var rep = {}, term = {};
@@ -14111,7 +14150,7 @@
   // Les identifiants de la veille de la semaine restent ceux d'origine (sans suffixe) ; les autres cartes ajoutent « _<carte> ».
   function semSuf(card) { return !card || card === 'hebdo' ? '' : '_' + card; }
   // Toutes les cartes qui reçoivent la réponse d'un assistant (étape 2, 09/11/2026) ; seuls « profil des découpes » et « médecins » (tableaux copiés à la main) et les textes copiés sur un site gardent la case unique.
-  function semAvecAjout(id) { return id === 'hebdo' || /^(?:balayage|rayon)-/.test(id) || ['chiffres', 'reseau', 'lexique', 'portrait', 'ue'].indexOf(id) >= 0; }
+  function semAvecAjout(id) { return id === 'arnaques' || id === 'delais' || id === 'hebdo' || /^(?:balayage|rayon)-/.test(id) || ['chiffres', 'reseau', 'lexique', 'portrait', 'ue'].indexOf(id) >= 0; }
   // Les cartes sans format imposé (veille de la semaine, scan du mois) acceptent un texte brut ; les autres signalent l'absence de leur bloc.
   function semFormatLibre(id) { return id === 'hebdo' || /^balayage-/.test(id); }
   function semSquelette(card) {
@@ -14246,6 +14285,10 @@
     var texteHebdo = assemblerVeilleRapide();
     l.push({ id: 'hebdo', categorie: 'Chaque semaine', rubrique: 'Fiches de tous les rayons (veille rapide)', titre: 'La veille de la semaine',
       fait: 'Cherche sur Légifrance et service-public.fr ce qui est paru ' + phraseDepuisJours(7) + ' (minima sociaux, aides à l\'emploi et à la formation, chômage).', texte: texteHebdo });
+    l.push({ id: 'arnaques', categorie: 'Chaque semaine', rubrique: 'Alertes arnaques', titre: 'Les arnaques',
+      fait: 'Cherche sur les sites officiels les pièges signalés ' + phraseDepuisJours(14) + '.', texte: assemblerArnaques() });
+    l.push({ id: 'delais', categorie: 'Chaque mois', rubrique: 'Délais à ne pas rater', titre: 'Les délais et dates limites',
+      fait: 'Cherche les délais nouveaux ou changés et les dates limites à venir qui manquent.', texte: assemblerDelais() });
     assemblerBalayage();
     var periode = balInfoCourant().periode;
     _balMsgs.forEach(function (m, k) {
@@ -14314,7 +14357,7 @@
     var res = function (niveau, motif, coupee, cause) { return { niveau: niveau, motif: motif || '', coupee: !!coupee, cause: cause || '' }; };
     if (!t) { return res('ok'); }
     if (id.indexOf('main-') === 0) { return t.length < 30 ? res('attention', 'Texte très court : est-ce bien tout ce que contient la page ?') : res('ok'); }
-    var BLOCS = { hebdo: 'VEILLE-HEBDO', chiffres: 'CHIFFRES', reseau: 'CONFRONTER', lexique: 'LEXIQUE-BRUT', portrait: 'PORTRAIT', ue: 'CHIFFRES-UE' };
+    var BLOCS = { arnaques: 'ARNAQUES', delais: 'DELAIS', hebdo: 'VEILLE-HEBDO', chiffres: 'CHIFFRES', reseau: 'CONFRONTER', lexique: 'LEXIQUE-BRUT', portrait: 'PORTRAIT', ue: 'CHIFFRES-UE' };
     var attendu = /^balayage-/.test(id) ? 'BALAYAGE' : /^rayon-/.test(id) ? 'CONTROLE' : (BLOCS[id] || '');
     // Veille de la semaine (décision de Denis, 08/11/2026) : un texte brut, sans le bloc, n'est plus refusé pour son format (seuls un refus ou un texte trop court le sont) : Claude le lit tel quel.
     if (id === 'hebdo' && !/\[VEILLE-HEBDO[\s\]:]/i.test(t)) { attendu = ''; }
@@ -14332,12 +14375,13 @@
     if (/signal\s*:\s*non\s+v[ée]rifi/i.test(t) && !/https?:\/\//i.test(t)) { return res('inutilisable', 'L\u2019assistant n\u2019a rien pu vérifier (aucune adresse de source). Allez chercher vous-même, section « À aller chercher vous-même » plus bas.', false, 'rien-verifie'); }
     var suite = t.toUpperCase().lastIndexOf('SUITE DISPONIBLE');
     if ((suite >= 0 && suite > t.lastIndexOf('[/') && t.length - suite < 300) || (attendu && nFermes < nOuverts)) { return res('attention', 'Réponse coupée : répondez « oui » à l\u2019assistant, puis collez la suite à la suite de celle-ci.', true, 'coupee'); }
-    if ((id === 'hebdo' || /^(?:balayage|rayon)-/.test(id)) && !/https?:\/\//i.test(t)) { return res('attention', 'Aucune adresse de source : Claude ne pourra rien publier sans preuve.', false, 'sans-source'); }
+    var rienDit = (id === 'arnaques' || id === 'delais') && /signal\s*:\s*rien/i.test(t);
+    if ((id === 'hebdo' || /^(?:balayage|rayon)-/.test(id) || ((id === 'arnaques' || id === 'delais') && !rienDit)) && !/https?:\/\//i.test(t)) { return res('attention', 'Aucune adresse de source : Claude ne pourra rien publier sans preuve.', false, 'sans-source'); }
     return res('ok');
   }
   // Le message à coller dans la MÊME conversation quand une réponse est refusée, coupée ou sans preuve (la demande d'origine y est déjà).
   function messageRelance(id, a) {
-    var BLOCS = { hebdo: 'VEILLE-HEBDO', chiffres: 'CHIFFRES', reseau: 'CONFRONTER', lexique: 'LEXIQUE-BRUT', portrait: 'PORTRAIT', ue: 'CHIFFRES-UE' };
+    var BLOCS = { arnaques: 'ARNAQUES', delais: 'DELAIS', hebdo: 'VEILLE-HEBDO', chiffres: 'CHIFFRES', reseau: 'CONFRONTER', lexique: 'LEXIQUE-BRUT', portrait: 'PORTRAIT', ue: 'CHIFFRES-UE' };
     var b = /^balayage-/.test(id) ? 'BALAYAGE' : /^rayon-/.test(id) ? 'CONTROLE' : (BLOCS[id] || ''), bloc = b ? '[' + b + ']' : 'le bloc demandé';
     var fin = ' N\u2019invente rien : si une page ne s\u2019ouvre pas, écris son adresse dans [SITES-NON-OUVERTS] au lieu de répondre de mémoire.';
     switch (a && a.cause) {
@@ -14370,13 +14414,13 @@
     else if (id === 'chiffres') { marquerTrimFait('chiffres', infoTrim('chiMois', 'chiPeriode').moisFin); }
     else if (id === 'reseau') { marquerTrimFait('confronter', infoTrim('confMois', 'confPeriode').moisFin); }
     else if (id === 'lexique') { marquerTrimFait('lexique'); }
-    else if (id === 'portrait' || id === 'ue') { noterPassage(id, j); }   // une fois par an : la date vit dans outils/passages.json comme les autres
+    else if (id === 'arnaques' || id === 'delais' || id === 'portrait' || id === 'ue') { noterPassage(id, j); }   // une fois par an : la date vit dans outils/passages.json comme les autres
   }
 
   /* ---------- Les propositions de Claude (lot 4a) : Claude les dépose dans outils/retours/<jour>/propositions/, l'onglet les verse dans les sas qui existent déjà ---------- */
   var CLE_VERSEES = 'veille_tc_versees';
   var GENRES_FC = { maj: 'Mise à jour', nouv: 'Nouvelle fiche', ret: 'Retrait', brut: 'Information brute' };
-  function propIdDe(id) { return id === 'hebdo' ? 'fiches-hebdo' : /^balayage-\d+$/.test(id) ? 'fiches-mois-' + id.slice(9) : /^rayon-/.test(id) ? 'fiches-' + id : (id === 'chiffres' || id === 'reseau' || id === 'lexique' || id === 'portrait' || id === 'ue') ? id : ''; }
+  function propIdDe(id) { return id === 'delais' ? 'fiches-delais' : id === 'hebdo' ? 'fiches-hebdo' : /^balayage-\d+$/.test(id) ? 'fiches-mois-' + id.slice(9) : /^rayon-/.test(id) ? 'fiches-' + id : (id === 'chiffres' || id === 'reseau' || id === 'lexique' || id === 'portrait' || id === 'ue') ? id : ''; }
   function rayonDeProp(pid) { return /^fiches-rayon-/.test(pid) ? pid.slice('fiches-rayon-'.length) : ''; }
   // Une proposition est « versée » pour CE contenu-là : si Claude remplace le fichier du même nom par de nouvelles fiches, elles redeviennent à verser
   // (essai de Denis, 08/11/2026 : la veille du matin, versée sous le nom « fiches-hebdo », cachait les deux fiches du soir, pastille orange absente et sas vide).
@@ -14560,7 +14604,7 @@
       var hO = '';
       orphelines.forEach(function (pid) {
         var corps = htmlProp(pid); if (!corps) { return; }
-        var nom = pid === 'fiches-hebdo' ? 'Veille de la semaine' : rayonDeProp(pid) ? 'Rayon « ' + rayonDeProp(pid).replace(/-/g, ' ') + ' »' : pid;
+        var nom = pid === 'fiches-delais' ? 'Les délais et dates limites' : pid === 'fiches-hebdo' ? 'Veille de la semaine' : rayonDeProp(pid) ? 'Rayon « ' + rayonDeProp(pid).replace(/-/g, ' ') + ' »' : pid;
         hO += '<div class="tc-carte"><div class="tc-tete"><strong>' + echap(nom) + '</strong></div><div class="tc-prop">' + corps + '</div></div>';
       });
       z.innerHTML = hO ? '<h2 class="tc-groupe">Propositions des cartes qui ne sont pas prévues aujourd’hui</h2>' + hO : '';
@@ -14836,6 +14880,7 @@
     var id = x.id;
     if (/^balayage-/.test(id)) { return "les fiches (mises à jour, retraits [RETRAIT], nouvelles) dans fiches-mois-" + id.slice(9) + ".md, au même format que fiches-hebdo.md, et les changements officiels datés qui ne méritent pas une fiche dans balayage.json"; }
     if (id === 'hebdo') { return "les fiches (mises à jour, retraits, nouvelles) dans fiches-hebdo.md"; }
+    if (id === 'delais') { return "les fiches qui portent le délai (lignes delai: ou date_limite: de l'en-tête) dans fiches-delais.md"; }
     if (/^rayon-/.test(id)) { return "les fiches (mises à jour, retraits, nouvelles) dans fiches-" + id + ".md"; }
     var f = { chiffres: 'chiffres.md', reseau: 'reseau.md', lexique: 'lexique.md', portrait: 'portrait.md', ue: 'ue.md' };
     return f[id] ? "le texte à mettre dans l'écran correspondant, dans " + f[id] + " (format décrit dans .claude/commands/veille.md et par node scripts/veilleProposer.js gabarit)" : '';
@@ -14886,7 +14931,7 @@
       + "Ma demande : tu tries ces informations avec ce que nous possédons déjà, et tu me proposes ce qu'il faut faire, que je validerai une par une. Pas de recherche large sur Internet : seulement les vérifications bornées décrites ci-dessous.\n"
       + "1. Lis .claude/commands/veille.md et applique-le pour cette seule carte (CLAUDE.md et git status d'abord).\n"
       + consignesTri(2)
-      + (sortie ? "8. Dépose " + sortie + ", dans " + dossier + "/propositions/. Tu ne modifies pas les fiches publiées ni outils/sas/. Je verserai dans les sas depuis l'onglet, puis je validerai.\n" : "8. Cette carte n'a pas de fichier à déposer : montre-moi ce que tu calcules ou proposes dans la conversation, avant d'appliquer quoi que ce soit.\n")
+      + (x.id === 'arnaques' ? "8. Ajoute chaque alerte nouvelle à modules/comprendre-le-cadre/donnees/arnaques.txt avec le statut a-valider (elle ne s'affiche pas), après avoir ouvert sa page officielle. Elle ne passe à valide qu'après mon « C'est bon ».\n" : sortie ? "8. Dépose " + sortie + ", dans " + dossier + "/propositions/. Tu ne modifies pas les fiches publiées ni outils/sas/. Je verserai dans les sas depuis l'onglet, puis je validerai.\n" : "8. Cette carte n'a pas de fichier à déposer : montre-moi ce que tu calcules ou proposes dans la conversation, avant d'appliquer quoi que ce soit.\n")
       + "9. Contrôle : node scripts/veilleProposer.js controler, jusqu'à « Rien à corriger ».\n"
       + "10. Pour finir, dis-moi sans jargon : ce que tu as déposé, ce qui est déjà couvert, ce qui est périmé, ce que tu as vérifié toi-même (avec l'adresse de chaque page lue), et ce que je dois encore t'apporter : articles et sites à ouvrir à la main, avec le lien (liste « À aller chercher par vous »).\n\n"
       + "(Si la commande /veille n'existe pas dans cette session : lis .claude/commands/veille.md et applique-le tel quel.)";
@@ -14929,7 +14974,7 @@
       + semBloc + balBloc + blocEcartees() + blocPlan(assistants)
       + "Contexte : tu travailles sur l'application APP (application web statique) et sur son outil de veille local (outils/veille.html, que je lance). Les fiches publiées de « Comprendre le cadre » sont des fichiers : modules/comprendre-le-cadre/contenu/<rayon>/<id>.md. C'est la référence : ouvre-les, tu y as accès. Les assistants en ligne n'en voient qu'une partie (les fiches d'un seul rayon) : ils peuvent donc proposer comme « nouveau » un sujet déjà traité, parfois dans un autre rayon.\n\n"
       + "Pour chaque sujet de chaque réponse, avant de déposer la moindre fiche :\n" + consignesTri(1) + "\n"
-      + "Dépose tes propositions dans " + (_tc.dossier ? _tc.dossier + '/propositions' : 'outils/retours/' + jourLocal() + '/propositions') + "/ (balayage.json, fiches-hebdo.md, fiches-mois-<n>.md, fiches-rayon-<rayon>.md, chiffres.md, reseau.md, lexique.md, portrait.md, ue.md) : je les verserai dans les sas ou j'ouvrirai les écrans préremplis depuis l'onglet, puis je validerai une par une.\n\n"
+      + "Dépose tes propositions dans " + (_tc.dossier ? _tc.dossier + '/propositions' : 'outils/retours/' + jourLocal() + '/propositions') + "/ (balayage.json, fiches-hebdo.md, fiches-delais.md, fiches-mois-<n>.md, fiches-rayon-<rayon>.md, chiffres.md, reseau.md, lexique.md, portrait.md, ue.md) : je les verserai dans les sas ou j'ouvrirai les écrans préremplis depuis l'onglet, puis je validerai une par une.\n\n"
       + "(Si la commande /veille n'existe pas dans cette session : lis .claude/commands/veille.md et applique-le tel quel.)";
   }
 
@@ -14966,7 +15011,7 @@
     window.scrollTo(0, 0);
   };
   // « Commencer » sur l'accueil ouvre ICI la carte de la tâche : un seul parcours pour chaque tâche (décision de Denis, 02/12/2026, consigne 699). Les anciens écrans restent sous « Tous les modules et outils ».
-  var CARTE_DE_TACHE = { veille: 'hebdo', chiffres: 'chiffres', reseau: 'reseau', lexique: 'lexique', portrait: 'portrait', ue: 'ue' };
+  var CARTE_DE_TACHE = { arnaques: 'arnaques', delais: 'delais', veille: 'hebdo', chiffres: 'chiffres', reseau: 'reseau', lexique: 'lexique', portrait: 'portrait', ue: 'ue' };
   function carteDeTache(tache, arg) {
     if (CARTE_DE_TACHE[tache]) { return CARTE_DE_TACHE[tache]; }
     if (tache === 'rayon') { return arg ? 'rayon-' + arg : ''; }
@@ -14996,8 +15041,8 @@
     setTimeout(scrollerVersCarte, 150); setTimeout(scrollerVersCarte, 900);
   };
   // Les petites pastilles d'étape de l'accueil : ce qui est reçu, ce qui manque, ce que Claude a déposé. Lit les réponses gardées par le navigateur (même si l'onglet n'est pas encore ouvert) et les propositions déjà chargées.
-  var TACHE_CARTES = { veille: /^hebdo$/, mois: /^balayage-/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
-  var TACHE_PROPS = { veille: /^fiches-hebdo$/, mois: /^(?:fiches-mois-\d+|balayage)$/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^fiches-rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
+  var TACHE_CARTES = { arnaques: /^arnaques$/, delais: /^delais$/, veille: /^hebdo$/, mois: /^balayage-/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
+  var TACHE_PROPS = { arnaques: /^$/, delais: /^fiches-delais$/, veille: /^fiches-hebdo$/, mois: /^(?:fiches-mois-\d+|balayage)$/, chiffres: /^chiffres$/, reseau: /^reseau$/, lexique: /^lexique$/, rayon: /^fiches-rayon-/, portrait: /^portrait$/, ue: /^ue$/ };
   window.tcEtapes = function (tache) {
     var motif = TACHE_CARTES[tache]; if (!motif) { return null; }
     if (!Object.keys(_tc.rep).length) { _tc.rep = lireLocal(); }

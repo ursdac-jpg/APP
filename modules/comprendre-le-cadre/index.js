@@ -2231,6 +2231,18 @@ function _comprendreLeCadreRenduDates(opts) {
   }).join('') + '</div>';
 }
 
+// « Où aller lire » : les sites officiels en bas des deux pages, toujours visibles (consigne 1128). `cle` : 'delais' ou 'arnaques'.
+// La liste vit dans data/sourcesDelaisArnaques.js (la même que la veille) ; les entrées `aussi` ne sont pas montrées.
+function _comprendreLeCadreRenduOuLire(cle) {
+  var sites = (typeof SITES_DELAIS_ARNAQUES === 'undefined' ? [] : SITES_DELAIS_ARNAQUES[cle] || []).filter(function (s) { return !s.aussi; });
+  if (!sites.length) { return ''; }
+  return '<section class="cc-ou-lire"><h2 class="cc-titre2">Où aller lire</h2><p>Les sites officiels pour en savoir plus et vérifier vous-même.</p>' +
+    '<ul class="comprendre-le-cadre-digest-liste-sources">' + sites.map(function (s) {
+      return '<li><span><strong>' + _comprendreLeCadreEchapper(s.nom) + '</strong><br>' + _comprendreLeCadreEchapper(s.quoi) + '</span>' +
+        '<a class="comprendre-le-cadre-digest-btn-source" href="' + s.url.replace(/"/g, '%22') + '" target="_blank" rel="noopener" aria-label="Ouvrir le site : ' + _comprendreLeCadreEchapper(s.nom) + '"><i class="bi bi-box-arrow-up-right"></i> Ouvrir</a></li>';
+    }).join('') + '</ul><p class="small text-muted mb-0">Les boutons ouvrent d’autres sites.</p></section>';
+}
+
 function _comprendreLeCadreRenduDelais(outil) {
   var familles = _comprendreLeCadreGrouperDelais(_comprendreLeCadreDelais).map(function (g) { return { cle: g.theme, libelle: g.theme }; });
   return '' +
@@ -2240,6 +2252,7 @@ function _comprendreLeCadreRenduDelais(outil) {
     '<h2 class="cc-titre2">Que vous arrive-t-il ?</h2>' +
     '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreDelais, 'Tout') + '</div>' +
     '<div id="comprendreLeCadreListeDelais" aria-live="polite">' + _comprendreLeCadreRenduListeDelais() + '</div>' +
+    _comprendreLeCadreRenduOuLire('delais') +
     _comprendreLeCadreRenduBoutonSignaler('Délais à ne pas rater (comprendre-le-cadre)', 'Un délai qui a changé ou qui manque ? Dites-le nous : cela aide les autres.');
 }
 
@@ -2341,6 +2354,7 @@ function _comprendreLeCadreRenduArnaques(outil) {
     '<h2 class="cc-titre2">Reconnaître le piège</h2>' +
     '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreArnaques, 'Toutes') + '</div>' +
     '<div id="comprendreLeCadreListeArnaques" aria-live="polite">' + _comprendreLeCadreRenduListeArnaques() + '</div>' +
+    _comprendreLeCadreRenduOuLire('arnaques') +
     _comprendreLeCadreRenduBoutonSignaler('Alertes arnaques (comprendre-le-cadre)', 'Une arnaque qui n\'est pas ici ? Dites-le nous : cela aide les autres.');
 }
 
@@ -2368,6 +2382,7 @@ function comprendreLeCadreRenduDelais(liste, marque) { return _comprendreLeCadre
 function comprendreLeCadreRenduDates(liste, marque) { return liste.length ? _comprendreLeCadreRenduDates({ liste: liste, marque: marque, surPlace: true }) : ''; }
 function comprendreLeCadreRenduArnaques(liste, marque) { return _comprendreLeCadreRenduListeArnaques({ liste: liste, marque: marque }); }
 function comprendreLeCadreRenduConseilsArnaques() { return _comprendreLeCadreRenduReflexes() + _comprendreLeCadreRenduUrgence(true); }
+function comprendreLeCadreRenduOuLire(cle) { return _comprendreLeCadreRenduOuLire(cle); }
 function comprendreLeCadreRenduPuces(familles, choisie, libelleTout) { return _comprendreLeCadreRenduPuces(familles, choisie, libelleTout); }
 // La page complète dans ce module, depuis « Nouveautés » (`ecran` : 'delais' ou 'arnaques').
 function comprendreLeCadreOuvrirPourNeRienRater(ecran) {

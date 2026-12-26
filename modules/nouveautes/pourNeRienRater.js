@@ -76,6 +76,7 @@ function _nvDessinerPnrr(zone, cle, d) {
     '<h2 class="cc-titre2">' + textes.rubriques + '</h2>' +
     '<div class="cc-puces">' + comprendreLeCadreRenduPuces(cle === 'delais' ? d.themes : d.familles, choix.theme, textes.toutes) + '</div>' +
     '<div class="nv-pnrr-liste">' + cartes + vide + '</div>' +
+    comprendreLeCadreRenduOuLire(cle) +
     '<p class="nv-pnrr-bas"><button type="button" class="nv-btn-ovale" data-nv-pnrr-cadre="1"><i class="bi bi-journal-text" aria-hidden="true"></i> Voir aussi dans « Comprendre le cadre »</button></p>';
 
   // Redessine sans bouger l'écran ; `repere` = l'élément à qui rendre la main.

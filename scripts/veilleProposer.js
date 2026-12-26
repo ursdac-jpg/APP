@@ -24,7 +24,7 @@ const GABARIT = [
   }], null, 2),
   'Second niveau de lecture, OBLIGATOIRE (consigne 849) : « fiche_liee » (rayon/identifiant, si une fiche publiée couvre vraiment le changement) OU « detail » (le texte complet ; « ¶ » entre les éléments, « # » intertitre, « > libellé = valeur » rappel, « ! » note datée ; 3 000 signes au plus).',
   '',
-  '=== fiches-hebdo.md, fiches-mois-<n>.md (n = numéro du message du scan du mois) ou fiches-rayon-<rayon>.md : des blocs [FICHE] (mise à jour ou nouvelle) et [RETRAIT] ===',
+  '=== fiches-hebdo.md, fiches-delais.md (les fiches qui portent un délai), fiches-mois-<n>.md (n = numéro du message du scan du mois) ou fiches-rayon-<rayon>.md : des blocs [FICHE] (mise à jour ou nouvelle) et [RETRAIT] ===',
   '[FICHE]', 'id: identifiant-de-la-fiche', 'titre: ...', 'pour_qui: ...', 'tags: [mot, mot]', 'sources:', '  - Nom de la source', 'lexique:', '  - terme = définition', 'ce_qui_change_souvent:', '  - ...', 'chiffres:', '  - libellé | valeur | catégorie (date, montant, duree, pourcent, ref ou seuil ; seulement si la fiche cite un chiffre ; à recopier telle quelle depuis la fiche existante, en ne changeant que ce qui est périmé)', 'revisions:', '  - (mise à jour : les lignes déjà dans la fiche, PUIS une nouvelle « AAAA-MM : ce que vous avez changé, en une phrase »)', 'maj_resume: (mise à jour, obligatoire) une ou deux phrases simples qui disent ce qui est nouveau pour la personne (affiché dans Nouveautés)', 'texte:', '...', '[/FICHE]',
   '',
   '[RETRAIT]', 'fiche: identifiant-de-la-fiche', 'raison: ...', 'remplace_par: ...', '[/RETRAIT]',

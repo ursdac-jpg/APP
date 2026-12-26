@@ -83,6 +83,7 @@ const NOM_FICHIER = {
   'modules/comprendre-les-chiffres/index.js': 'Comprendre les chiffres',
   'data/freins.js': 'Répertoire des freins',
   'data/sitesSuivi.js': 'Nouveautés, « Où suivre ce qui se discute »',
+  'data/sourcesDelaisArnaques.js': 'Délais et arnaques, « Où aller lire »',
   'data/metiers.js': 'Répertoire des métiers',
   'js/app.js': 'Accueil et écrans généraux',
   'data/buiaFonctionne.js': 'Module « Bien utiliser l’assistant en ligne »',

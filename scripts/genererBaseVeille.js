@@ -43,9 +43,20 @@ try {
   });
 } catch (e) { console.error('Adresses du registre non lues : ' + e.message); }
 
+// Cartes « Les arnaques » et « Les délais » de l'outil (consigne 1128) : la liste des sites (data/sourcesDelaisArnaques.js) et ce que nous avons déjà,
+// pour que l'assistant ne le redonne pas.
+var lireDonnee = function (nom) { try { return fs.readFileSync(path.join(CONTENU, '..', 'donnees', nom), 'utf8'); } catch (e) { return ''; } };
+var lireJson = function (nom) { try { return JSON.parse(lireDonnee(nom)); } catch (e) { return []; } };
+var alertes = {
+  sites: require('../data/sourcesDelaisArnaques.js').SITES_DELAIS_ARNAQUES,
+  arnaques: lireDonnee('arnaques.txt').split(/\r?\n/).filter(function (l) { return l && l.charAt(0) !== '#'; }).map(function (l) { return (l.split('|')[2] || '').trim(); }).filter(Boolean),
+  delais: lireJson('delais.json').map(function (d) { return d.situation + ' (' + d.quand + ')'; })
+    .concat(lireJson('dates-limites.json').map(function (d) { return d.situation + ' (jusqu’au ' + String(d.jusqu_au).split('-').reverse().join('/') + ')'; }))
+};
+
 var contenu = '// FICHIER GENERE par scripts/genererBaseVeille.js : ne pas modifier a la main.\n'
   + '// Copie des fiches de modules/comprendre-le-cadre/contenu/ pour outils/veille.html.\n'
-  + 'window.BASE_VEILLE = ' + JSON.stringify({ genere: dateDuJour(), motifAChiffres: require('../outils/veilleFiche.js').MOTIF_A_CHIFFRES, adresses: adresses, fiches: fiches }) + ';\n';
+  + 'window.BASE_VEILLE = ' + JSON.stringify({ genere: dateDuJour(), motifAChiffres: require('../outils/veilleFiche.js').MOTIF_A_CHIFFRES, adresses: adresses, alertes: alertes, fiches: fiches }) + ';\n';
 fs.writeFileSync(SORTIE, contenu, 'utf8');
 console.log('outils/base_fiches.js ecrit : ' + fiches.length + ' fiches, ' + Math.round(contenu.length / 1024) + ' Ko.');
 
