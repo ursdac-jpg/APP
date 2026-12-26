@@ -7406,3 +7406,5 @@
 2026-12-25 00:36 | cadre | sante-puma-c2s-et-medecin-traitant | modifiée | Ajout : au chômage, les frais de santé restent remboursés
 2026-12-25 11:45 | cadre | budget-aide-rentree-scolaire | modifiée | Plafonds de revenus de la rentrée 2027
 2026-12-25 12:45 | cadre | balayage/2026-12 | modifiée | Carte : reprise d’une entreprise par ses salariés
+2026-12-26 14:13 | cadre | budget-sinistre-prevenir-son-assurance | ajoutée | Nouvelle fiche : Un sinistre chez vous : prévenir son assurance à temps
+2026-12-26 14:13 | cadre | mobilite-amende-de-la-route-payer-ou-contester | ajoutée | Nouvelle fiche : Une amende de la route : payer ou contester

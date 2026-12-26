@@ -3,6 +3,8 @@ id: mobilite.collecte
 rayon: mobilite
 collecte_le: 2026-09
 sources:
+  - "service-public-amende-code-de-la-route | Service Public : amende au code de la route, payer ou contester | https://www.service-public.gouv.fr/particuliers/vosdroits/F18509 | 2026-12-26"
+  - "securite-routiere-contester-une-amende | Sécurité routière : contester une amende | https://www.securite-routiere.gouv.fr/reglementation-liee-la-route/regles-de-circulation-et-infractions-routieres/contester-une-amende | 2026-12-26"
   - "economie-prime-coup-de-pouce-vehicules-electriques | Ministère de l’Économie : la prime « coup de pouce » pour un véhicule électrique | https://www.economie.gouv.fr/particuliers/voyager-et-se-deplacer/achat-dun-vehicule-electrique-pouvez-vous-beneficier-de-la-prime-coup-de-pouce-vehicules-particuliers-electriques | 2026-11-27"
   - "service-public-actualite-a19043 | Service Public : une nouvelle aide pour l’achat d’une voiture électrique d’occasion | https://www.service-public.gouv.fr/particuliers/actualites/A19043 | 2026-11-27"
   - "service-public-aide-grands-rouleurs-2026 | Service Public : une aide de 100 euros pour les travailleurs « grands rouleurs » | https://www.service-public.gouv.fr/particuliers/actualites/A18903 | 2026-11-18"

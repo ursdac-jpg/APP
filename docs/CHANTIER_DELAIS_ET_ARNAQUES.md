@@ -32,3 +32,6 @@ Six alertes et cinq délais (voir `docs/PROPOSITION_ARNAQUES_ET_DELAIS_2026-12-2
 
 ## Actualisation France Travail (26/12/2026)
 Ajoutée sur décision de Denis : partie dans la fiche `accompagnement-contrat-d-engagement`, délai « 15 de chaque mois » (source Service Public F1637). Le calendrier 2027 n’est pas encore publié sur les pages lues ; aucun délai de rattrapage trouvé. Restent proposés : sinistre d’assurance et contestation d’amende (deux fiches à écrire).
+
+## Sinistre et amende de la route (26/12/2026)
+Deux fiches ajoutées sur décision de Denis (`budget-sinistre-prevenir-son-assurance`, `mobilite-amende-de-la-route-payer-ou-contester`), quatre délais, 37 en tout. Titre « L’essentiel » et non « En bref » : elles n’entrent pas dans la page « Les aides ». Recoupé avec ChatGPT sans compte le 26/12/2026 : mêmes délais (une nuance de formulation sur l’amende majorée, la fiche suit Service Public).

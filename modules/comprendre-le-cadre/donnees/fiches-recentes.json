@@ -1,5 +1,19 @@
 [
  {
+  "id": "budget-sinistre-prevenir-son-assurance",
+  "rayon": "budget",
+  "titre": "Un sinistre chez vous : prévenir son assurance à temps",
+  "date": "2026-12-26",
+  "ajoutee": "2026-12-26"
+ },
+ {
+  "id": "mobilite-amende-de-la-route-payer-ou-contester",
+  "rayon": "mobilite",
+  "titre": "Une amende de la route : payer ou contester",
+  "date": "2026-12-26",
+  "ajoutee": "2026-12-26"
+ },
+ {
   "id": "budget-aide-rentree-scolaire",
   "rayon": "budget",
   "titre": "L’allocation de rentrée scolaire (ARS)",

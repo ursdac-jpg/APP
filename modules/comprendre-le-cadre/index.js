@@ -581,7 +581,7 @@ var COMPRENDRE_LE_CADRE_PHRASE_COMMUNE_PERIMEE = "Les montants, les durées et l
   "le plus sûr est de consulter les sources officielles indiquées plus bas, ou de demander à un conseiller.";
 // Le texte que voit la personne : le texte precis tant que la fiche est a jour, sinon la phrase generale de la fiche (ou la phrase commune).
 function _comprendreLeCadreCorpsAffiche(f, aujourdhui) {
-  if (!_comprendreLeCadreFichePerimee(f, aujourdhui || _comprendreLeCadreAujourdhui())) { return _comprendreLeCadreEstFicheAide(f.corps) ? _comprendreLeCadreRenduBlocsAide(f.corps, f.id) : _comprendreLeCadreRenduCorps(f.corps); }
+  if (!_comprendreLeCadreFichePerimee(f, aujourdhui || _comprendreLeCadreAujourdhui())) { return /^## /m.test(String(f.corps || '')) ? _comprendreLeCadreRenduBlocsAide(f.corps, f.id) : _comprendreLeCadreRenduCorps(f.corps); }
   var phrase = String(f.phrase_generale || '').trim() || COMPRENDRE_LE_CADRE_PHRASE_COMMUNE_PERIMEE;
   return '<p data-cadre-phrase-generale="' + (String(f.phrase_generale || '').trim() ? 'fiche' : 'commune') + '">' + phrase + '</p>';
 }
@@ -939,7 +939,8 @@ function _comprendreLeCadreRenduCorps(corps) {
 // Une ligne « [Texte](fiche:rayon/identifiant) » devient un bouton, un paragraphe « > ... » un encart.
 var COMPRENDRE_LE_CADRE_ICONES_BLOCS = {
   'En bref': 'bi-lightning-charge', 'Pour qui ?': 'bi-card-checklist', 'Les papiers à préparer': 'bi-folder2-open',
-  'Comment ça se passe': 'bi-signpost-split', 'Où s\'adresser': 'bi-telephone', 'Avec quoi ça se cumule': 'bi-puzzle'
+  'Comment ça se passe': 'bi-signpost-split', 'Où s\'adresser': 'bi-telephone', 'Avec quoi ça se cumule': 'bi-puzzle',
+  'L’essentiel': 'bi-lightning-charge', 'Comment faire': 'bi-signpost-split'
 };
 var COMPRENDRE_LE_CADRE_BLOCS_DEMI = ['Les papiers à préparer', 'Comment ça se passe'];
 function _comprendreLeCadreEstFicheAide(corps) { return /^## En bref[ \t]*\r?$/m.test(String(corps || '')); }

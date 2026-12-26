@@ -2503,3 +2503,9 @@ Symptôme : « tous les modèles essayés » alors que le CV d'essai n'avait ni 
 - **Symptôme** : « Délais à ne pas rater » annonçait « 3 jours ouvrés » pour le droit au compte, classé parmi les plus courts.
 - **Cause** : la ligne `delai:` reprenait le délai de la banque ; la vraie échéance de la personne (six mois pour se présenter) était dans la même fiche.
 - **Règle** : une ligne `delai:` dit ce que la PERSONNE doit faire avant une échéance. Avant de proposer de retirer une ligne, relire toute la fiche : la bonne échéance s'y trouve peut-être.
+
+## 9.341 Les intertitres d’une fiche qui n’est pas une aide restaient en « ## » (2026-12-26)
+
+- **Symptôme** : « ## Comment faire » écrit tel quel sur plusieurs fiches déjà en ligne.
+- **Cause** : seul le format « aide » (« En bref ») savait afficher les intertitres ; les tests ne regardaient que ce format.
+- **Règle** : une nouvelle fiche s’ouvre à l’écran avant d’être dite faite, et un affichage se teste aussi sur le format qui n’est pas celui d’origine.

@@ -19,7 +19,7 @@ consignée dans `mobilite.collecte.md`.
    - bonus écologique supprimé au 1er juillet 2025 ; leasing social rouvert le 16 juillet 2026 ;
    - Carte Solidaire Nouvelle-Aquitaine : 80 % de réduction, gratuite, valable un an.
 
-## Les 13 fiches
+## Les 17 fiches
 
 | id | titre |
 |---|---|
@@ -39,6 +39,7 @@ consignée dans `mobilite.collecte.md`.
 | `mobilite-aide-permis-region` | Le permis B avec l’aide de la Région |
 | `mobilite-aide-permis-haute-vienne` | Haute-Vienne : l’aide au permis de conduire |
 | `mobilite-aide-tarifs-solidaires` | Train, car et bus : payer moins cher quand les revenus sont petits |
+| `mobilite-amende-de-la-route-payer-ou-contester` | Une amende de la route : payer ou contester (ajoutée le 2026-12-26) |
 
 ## Section « à qui s'adresser »
 

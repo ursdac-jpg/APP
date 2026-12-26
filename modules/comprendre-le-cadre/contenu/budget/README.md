@@ -25,7 +25,7 @@
    - microcrédit : **8 000 €** max, **6 mois à 7 ans** ;
    - droit au compte : délais 1 jour ouvré / 3 jours ouvrés.
 
-## Les 42 fiches
+## Les 43 fiches
 
 | id | titre |
 |---|---|
@@ -71,6 +71,7 @@
 | `budget-aide-secours-populaire` | Le Secours populaire : accueil, aide alimentaire et accès aux droits (Dordogne et Haute-Vienne) |
 | `budget-aide-secours-catholique` | Le Secours catholique : accueil, écoute et aide (Dordogne et Haute-Vienne) |
 | `budget-aide-difficultes-de-paiement-impots` | Difficultés pour payer vos impôts : délai de paiement et remise gracieuse |
+| `budget-sinistre-prevenir-son-assurance` | Un sinistre chez vous : prévenir son assurance à temps (ajoutée le 2026-12-26) |
 
 ## Section « à qui s'adresser »
 

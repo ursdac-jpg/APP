@@ -144,3 +144,9 @@ test('fiches : jamais la Dordogne et la Haute-Vienne, avec leurs adresses, sur l
   }
   assert.deepEqual(fautives, []);
 });
+
+test('une fiche qui n’est pas une aide affiche aussi ses intertitres, sans « ## » à l’écran', () => {
+  const html = _comprendreLeCadreCorpsAffiche({ id: 'x', corps: 'Intro.\n\n## Comment faire\n\nAppelez.', verifie_le: '2026-12-20' }, '2026-12-26');
+  assert.ok(/<h2[^>]*>.*Comment faire<\/h2>/.test(html));
+  assert.ok(!html.includes('##'));
+});

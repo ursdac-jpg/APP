@@ -3,6 +3,10 @@ id: budget.collecte
 rayon: budget
 collecte_le: 2026-09
 sources:
+  - "abe-infoservice-sinistre-habitation | ABE Infoservice (Banque de France) : que faire en cas de sinistre | https://www.abe-infoservice.fr/fr/assurance/assurance-multirisques-habitation/assurance-multirisques-habitation-que-faire-en-cas-de-sinistre | 2026-12-26"
+  - "service-public-degat-des-eaux | Service Public : assurance dégâts des eaux | https://www.service-public.gouv.fr/particuliers/vosdroits/F1352 | 2026-12-26"
+  - "service-public-assurance-vol | Service Public : assurance contre le vol | https://www.service-public.gouv.fr/particuliers/vosdroits/F2028 | 2026-12-26"
+  - "service-public-catastrophe-naturelle | Service Public : catastrophe naturelle, l’indemnisation | https://www.service-public.gouv.fr/particuliers/vosdroits/F3076 | 2026-12-26"
   - "service-public-aides-permis-de-conduire | Quelles aides pour financer le permis de conduire ? | https://www.service-public.gouv.fr/particuliers/vosdroits/F13609 | 2026-09-06"
   - "service-public-credit-conso-reforme-2026 | Service Public : crédits à la consommation, les règles évoluent pour prévenir le surendettement | https://www.service-public.gouv.fr/particuliers/actualites/A18451 | 2026-11-18"
   - "legifrance-arrete-2026-12-18-plafonds-prestations | Légifrance : arrêté du 18 décembre 2026 sur les plafonds de ressources de certaines prestations familiales (Journal officiel du 24/12/2026) | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055333481 | 2026-12-25"

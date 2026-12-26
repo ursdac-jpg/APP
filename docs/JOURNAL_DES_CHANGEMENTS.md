@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-26 | Comprendre le cadre | deux nouvelles fiches, sinistre à déclarer à son assurance et amende de la route, avec quatre délais | fait le 2026-12-26
 2026-12-26 | Délais à ne pas rater | l’actualisation de chaque mois à France Travail, avec la mention « Chaque mois » | fait le 2026-12-26
 2026-12-26 | Alertes arnaques | quatre alertes de plus : chantage à la webcam, sites payants pour des démarches, faux placement, arnaque sentimentale | fait le 2026-12-26
 2026-12-26 | Alertes arnaques et délais | six alertes de plus (amende, faux gendarme, colis, dépannage, nouveau numéro, faux travail), jusqu’à 20 affichées, et cinq délais de plus (mobilité, prime de reclassement, complémentaire santé solidaire, visa) | fait le 2026-12-26

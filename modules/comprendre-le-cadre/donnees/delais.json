@@ -168,6 +168,17 @@
   "verifie_le": "2026-11-27"
  },
  {
+  "theme": "Contester",
+  "quand": "45 jours",
+  "situation": "Vous voulez contester une amende de la route",
+  "resume": "Ne payez pas : répondez en ligne sur antai.gouv.fr ou en recommandé.",
+  "fiche": "mobilite-amende-de-la-route-payer-ou-contester",
+  "rayon": "mobilite",
+  "titre": "Une amende de la route : payer ou contester",
+  "verifie_le": "2026-12-26",
+  "depuis": "l’envoi de l’avis"
+ },
+ {
   "theme": "Argent",
   "quand": "14 jours pour changer d’avis",
   "situation": "Vous avez signé un crédit à la consommation",
@@ -191,6 +202,28 @@
  },
  {
   "theme": "Argent",
+  "quand": "2 jours ouvrés",
+  "situation": "Vous avez été victime d’un vol",
+  "resume": "Prévenez votre assurance et déposez plainte. Le délai exact est dans votre contrat.",
+  "fiche": "budget-sinistre-prevenir-son-assurance",
+  "rayon": "budget",
+  "titre": "Un sinistre chez vous : prévenir son assurance à temps",
+  "verifie_le": "2026-12-26",
+  "depuis": "la découverte du vol"
+ },
+ {
+  "theme": "Argent",
+  "quand": "5 jours ouvrés",
+  "situation": "Vous avez un dégât des eaux, un incendie ou un autre sinistre",
+  "resume": "Prévenez votre assurance. Catastrophe naturelle : 30 jours après la publication de l’arrêté.",
+  "fiche": "budget-sinistre-prevenir-son-assurance",
+  "rayon": "budget",
+  "titre": "Un sinistre chez vous : prévenir son assurance à temps",
+  "verifie_le": "2026-12-26",
+  "depuis": "la découverte du sinistre"
+ },
+ {
+  "theme": "Argent",
   "quand": "15 jours pour faire un recours",
   "situation": "Votre dossier de surendettement est jugé irrecevable",
   "resume": "Le recours se fait par courrier à la Banque de France.",
@@ -198,6 +231,17 @@
   "rayon": "budget",
   "titre": "La procédure de surendettement : comment ça marche ?",
   "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Argent",
+  "quand": "15 jours",
+  "situation": "Vous avez reçu une amende de la route et vous voulez la payer",
+  "resume": "Payez dans les 15 jours pour payer moins cher (30 jours par carte en ligne). Pas de tarif réduit pour un stationnement interdit.",
+  "fiche": "mobilite-amende-de-la-route-payer-ou-contester",
+  "rayon": "mobilite",
+  "titre": "Une amende de la route : payer ou contester",
+  "verifie_le": "2026-12-26",
+  "depuis": "l’envoi de l’avis"
  },
  {
   "theme": "Famille",
