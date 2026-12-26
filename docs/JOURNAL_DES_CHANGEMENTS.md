@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-26 | Comprendre le cadre | Présidentielle : le titre de la carte dit « inscrivez-vous au plus tard le 5 mars » (le 5 mars compte encore)
 2026-12-26 | Comprendre le cadre | deux nouvelles fiches, sinistre à déclarer à son assurance et amende de la route, avec quatre délais | fait le 2026-12-26
 2026-12-26 | Délais à ne pas rater | l’actualisation de chaque mois à France Travail, avec la mention « Chaque mois » | fait le 2026-12-26
 2026-12-26 | Alertes arnaques | quatre alertes de plus : chantage à la webcam, sites payants pour des démarches, faux placement, arnaque sentimentale | fait le 2026-12-26
