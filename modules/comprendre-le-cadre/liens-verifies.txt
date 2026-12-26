@@ -201,6 +201,7 @@ code-travail-numerique-cesu | https://code.travail.gouv.fr/fiche-ministere-trava
 
 # --- Rayon « Accompagnement et structures de l'insertion » (fiches rédigées le 2026-09-04) ---
 service-public-contrat-engagement | https://www.service-public.gouv.fr/particuliers/vosdroits/F14926 | 2026-09-05 | national
+service-public-actualisation | https://www.service-public.gouv.fr/particuliers/vosdroits/F1637 | 2026-12-26 | national
 francetravail-contrat-engagement | https://www.francetravail.fr/candidat/francetravail-et-vous/contrat-d-engagement.html | 2026-12-07 | national
 travail-emploi-bareme-sanctions | https://travail-emploi.gouv.fr/nouveau-bareme-de-sanctions-en-cas-de-manquement-aux-obligations-du-contrat-dengagement-des-demandeurs-demploi | 2026-09-06 | national
 service-public-cej | https://www.service-public.gouv.fr/particuliers/vosdroits/F32700 | 2026-09-05 | national

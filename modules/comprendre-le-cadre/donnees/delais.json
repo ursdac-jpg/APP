@@ -1,6 +1,16 @@
 [
  {
   "theme": "Emploi et chômage",
+  "quand": "15 de chaque mois au plus tard",
+  "situation": "Vous êtes inscrit à France Travail",
+  "resume": "Actualisez votre situation entre la fin du mois et le 15 du mois suivant, sur internet ou au 39 49. Sans actualisation, vous n’êtes plus inscrit et l’allocation n’est plus versée.",
+  "fiche": "accompagnement-contrat-d-engagement",
+  "rayon": "accompagnement",
+  "titre": "Le contrat d'engagement : ce que je signe, mes droits, mes devoirs",
+  "verifie_le": "2026-11-27"
+ },
+ {
+  "theme": "Emploi et chômage",
   "quand": "12 mois au plus tard",
   "situation": "Votre contrat est terminé et vous demandez l’allocation chômage",
   "resume": "Inscrivez-vous à France Travail dès le lendemain de votre dernier jour, sans attendre.",

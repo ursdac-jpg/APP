@@ -45,6 +45,7 @@ test('chaque « Quand » donne un gros chiffre ; l\'unité garde « avant » et 
   assert.strictEqual(M._comprendreLeCadreLireQuand('3 mois avant ou 5 mois après').unite, 'mois avant');
   assert.strictEqual(M._comprendreLeCadreLireQuand('12 mois, 2 ans ou 3 ans pour saisir').unite, 'mois ou plus');
   assert.strictEqual(M._comprendreLeCadreLireQuand('3 jours ouvrés').unite, 'jours ouvrés');
+  assert.deepStrictEqual(M._comprendreLeCadreLireQuand('15 de chaque mois au plus tard'), { nombre: '15', unite: 'de chaque mois', jours: 15, repete: true });
   assert.strictEqual(M._comprendreLeCadreUrgence(21).classe, 'court');
   assert.strictEqual(M._comprendreLeCadreUrgence(90).classe, 'moyen');
   assert.strictEqual(M._comprendreLeCadreUrgence(91).classe, 'long');

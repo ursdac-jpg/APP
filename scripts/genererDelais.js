@@ -67,7 +67,7 @@ function construire() {
       lignes.forEach(function (l) {
         var p = l.split(' | ').map(function (x) { return x.trim(); });
         if ((p.length !== 4 && p.length !== 5) || p.some(function (x) { return !x; })) { erreurs.push(nom + ' : ligne delai mal formée (4 ou 5 parties séparées par « | » attendues) : ' + l.slice(0, 60)); return; }
-        if (!/^\d+ (heures?|jours?|mois|ans?)\b/.test(p[1])) { erreurs.push(nom + ' : « Quand » doit commencer par un nombre et son unité : ' + p[1]); return; }
+        if (!/^\d+ (heures?|jours?|mois|ans?|de chaque mois)\b/.test(p[1])) { erreurs.push(nom + ' : « Quand » doit commencer par un nombre et son unité : ' + p[1]); return; }
         var d = { theme: p[0], quand: p[1], situation: p[2], resume: p[3], fiche: valeur(m[1], 'id'), rayon: rayon, titre: valeur(m[1], 'titre'), verifie_le: valeur(m[1], 'verifie_le') };
         if (p[4]) { d.depuis = p[4]; }
         delais.push(d);

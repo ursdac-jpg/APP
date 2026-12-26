@@ -29,3 +29,6 @@ Sources : cybermalveillance.gouv.fr (virus informatique : quoi faire) et ANSSI, 
 Six alertes et cinq délais (voir `docs/PROPOSITION_ARNAQUES_ET_DELAIS_2026-12-26.md`), limite de la page relevée de 10 à 20. Pas d’entrée à part pour les professionnels.
 
 À relire : la délibération France Travail du 28/05/2026 (aide à la mobilité) répond en erreur 404 à son adresse ; la phrase sur le concours suit désormais Service Public F1011.
+
+## Actualisation France Travail (26/12/2026)
+Ajoutée sur décision de Denis : partie dans la fiche `accompagnement-contrat-d-engagement`, délai « 15 de chaque mois » (source Service Public F1637). Le calendrier 2027 n’est pas encore publié sur les pages lues ; aucun délai de rattrapage trouvé. Restent proposés : sinistre d’assurance et contestation d’amende (deux fiches à écrire).

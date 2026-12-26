@@ -2047,6 +2047,9 @@ function _comprendreLeCadreArnaquesAffichables(liste, aujourdhui, avecBrouillons
 
 // « 21 jours pour répondre » : le gros chiffre, son unité et une durée approchée en jours qui sert seulement à classer les cartes.
 function _comprendreLeCadreLireQuand(quand) {
+  // « 15 de chaque mois » : une échéance qui revient, rangée avec les plus courtes et marquée « Chaque mois ».
+  var mensuel = String(quand || '').match(/^(\d+) de chaque mois\b/);
+  if (mensuel) { return { nombre: mensuel[1], unite: 'de chaque mois', jours: parseInt(mensuel[1], 10), repete: true }; }
   var m = String(quand || '').match(/^(\d+) (heures?|jours ouvrés|jours?|mois|ans?)(.*)$/);
   if (!m) { return { nombre: '', unite: String(quand || ''), jours: 9999 }; }
   var n = parseInt(m[1], 10), u = m[2], suite = m[3];
@@ -2201,7 +2204,7 @@ function _comprendreLeCadreRenduListeDelais() {
     .map(function (x) {
       var d = x.d, u = _comprendreLeCadreUrgence(x.q.jours);
       return '<article class="cc-delai cc-delai--' + u.classe + '">' +
-        '<div class="cc-delai-chiffre"><b>' + x.q.nombre + '</b><small>' + _comprendreLeCadreEchapper(x.q.unite) + '</small><em>' + u.libelle + '</em></div>' +
+        '<div class="cc-delai-chiffre"><b>' + x.q.nombre + '</b><small>' + _comprendreLeCadreEchapper(x.q.unite) + '</small><em>' + (x.q.repete ? 'Chaque mois' : u.libelle) + '</em></div>' +
         '<div class="cc-delai-corps"><h3>' + _comprendreLeCadreEchapper(d.situation) + '</h3><p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' +
           (d.depuis ? '<p class="cc-delai-depuis"><i class="bi bi-calendar-event"></i> Compté à partir de : ' + _comprendreLeCadreEchapper(d.depuis) + '</p>' : '') +
           '<p class="cc-delai-bas">' + _comprendreLeCadreBoutonFiche(d) + _comprendreLeCadrePastilleVerifie(d.verifie_le, aujourdhui) + '</p>' +
