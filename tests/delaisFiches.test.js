@@ -29,6 +29,46 @@ test('chaque délai a ses quatre textes, une date de vérification, une fiche ex
   });
 });
 
+test('dates-limites.json est généré, à jour, sans tiret long, et chaque date est complète', () => {
+  const r = G.construire();
+  assert.strictEqual(fs.readFileSync(G.SORTIE_DATES, 'utf8').replace(/\r\n/g, '\n'), G.texteSortie(r.dates));
+  r.dates.forEach((d) => {
+    ['situation', 'resume', 'fiche', 'rayon', 'verifie_le'].forEach((k) => assert.ok(String(d[k] || '').trim(), d.fiche + ' : ' + k + ' vide'));
+    assert.match(d.jusqu_au, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!/[–—]/.test(JSON.stringify(d)), d.fiche + ' : tiret long');
+  });
+});
+
+test('chaque « Quand » donne un gros chiffre ; l\'unité garde « avant » et signale plusieurs durées', () => {
+  JSON.parse(fs.readFileSync(DELAIS, 'utf8')).forEach((d) => assert.ok(M._comprendreLeCadreLireQuand(d.quand).nombre, d.fiche + ' : ' + d.quand));
+  assert.deepStrictEqual(M._comprendreLeCadreLireQuand('24 heures pour prévenir'), { nombre: '24', unite: 'heures', jours: 1 });
+  assert.strictEqual(M._comprendreLeCadreLireQuand('3 mois avant ou 5 mois après').unite, 'mois avant');
+  assert.strictEqual(M._comprendreLeCadreLireQuand('12 mois, 2 ans ou 3 ans pour saisir').unite, 'mois ou plus');
+  assert.strictEqual(M._comprendreLeCadreLireQuand('3 jours ouvrés').unite, 'jours ouvrés');
+  assert.strictEqual(M._comprendreLeCadreUrgence(21).classe, 'court');
+  assert.strictEqual(M._comprendreLeCadreUrgence(90).classe, 'moyen');
+  assert.strictEqual(M._comprendreLeCadreUrgence(91).classe, 'long');
+});
+
+test('une date passée sort de la page ; une date locale ne se montre qu\'au bon département', () => {
+  const l = [{ jusqu_au: '2026-12-31' }, { jusqu_au: '2026-12-25' }, { jusqu_au: '2027-03-31', departement: '87' }];
+  assert.strictEqual(M._comprendreLeCadreJoursRestants('2026-12-31', '2026-12-26'), 5);
+  assert.strictEqual(M._comprendreLeCadreDatesAffichables(l, '2026-12-26', null).length, 1);
+  assert.strictEqual(M._comprendreLeCadreDatesAffichables(l, '2026-12-26', '87').length, 2);
+  assert.strictEqual(M._comprendreLeCadreDatesAffichables(l, '2026-12-31', '24').length, 1);
+  assert.strictEqual(M._comprendreLeCadreDatesAffichables(l, '2027-01-01', null).length, 0);
+});
+
+test('les alertes « a-valider » ne se montrent que sur l\'ordinateur de travail ; familles connues', () => {
+  const liste = [{ id: 'b', statut: 'a-valider', verifiee: '2026-12-26' }];
+  assert.strictEqual(M._comprendreLeCadreArnaquesAffichables(liste, '2026-12-26').length, 0);
+  assert.strictEqual(M._comprendreLeCadreArnaquesAffichables(liste, '2026-12-26', true).length, 1);
+  M._comprendreLeCadreParserArnaques(fs.readFileSync(ARNAQUES, 'utf8')).forEach((a) => {
+    assert.ok(['emploi', 'aides', 'argent', 'logement', 'telephone'].indexOf(a.theme) !== -1, a.id + ' : famille inconnue');
+    assert.ok(a.exemple, a.id + ' : message d\'exemple absent');
+  });
+});
+
 test('le regroupement par thème garde l\'ordre d\'apparition et ne perd aucun délai', () => {
   const g = M._comprendreLeCadreGrouperDelais([{ theme: 'B', n: 1 }, { theme: 'A', n: 2 }, { theme: 'B', n: 3 }]);
   assert.deepStrictEqual(g.map((x) => x.theme), ['B', 'A']);
@@ -48,7 +88,7 @@ test('arnaques.txt : chaque ligne est lisible, identifiants uniques, adresses en
   const texte = fs.readFileSync(ARNAQUES, 'utf8');
   const lignes = texte.split(/\r?\n/).filter((l) => l.trim() && l.trim()[0] !== '#');
   const lues = M._comprendreLeCadreParserArnaques(texte);
-  assert.strictEqual(lues.length, lignes.length, 'une ligne d\'alerte est mal formée (11 colonnes séparées par « | » attendues)');
+  assert.strictEqual(lues.length, lignes.length, 'une ligne d\'alerte est mal formée (13 colonnes séparées par « | » attendues)');
   const ids = {};
   lues.forEach((a) => {
     assert.ok(!ids[a.id], 'identifiant en double : ' + a.id); ids[a.id] = true;

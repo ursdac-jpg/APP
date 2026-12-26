@@ -24,6 +24,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 01/04/2026."
 phrase_generale: "Après un décès, l’Assurance maladie peut verser une somme aux proches d’un salarié, sous conditions. Son montant change : il se vérifie sur la page officielle."
 collecte: budget.collecte.md
+delai:
+  - "Famille | 1 mois pour garder la priorité | Un proche qui travaillait ou était indemnisé est décédé | Les personnes qui étaient à sa charge ont ce délai pour demander le capital décès en priorité. Les autres ont 2 ans."
 ---
 
 Une somme versée une seule fois aux proches d’un salarié du secteur privé qui est décédé.

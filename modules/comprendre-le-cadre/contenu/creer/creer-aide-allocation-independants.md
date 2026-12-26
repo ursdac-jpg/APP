@@ -27,6 +27,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
 phrase_generale: "Une personne à son compte dont l’activité s’arrête peut, sous conditions, toucher une allocation pendant quelques mois. Il faut la demander à France Travail."
 collecte: creer.collecte.md
+delai:
+  - "Créer ou se former | 12 mois au plus tard | Vous arrêtez votre activité d’indépendant | Inscrivez-vous à France Travail pour demander l’allocation. Des conditions sont dans la fiche. | l’arrêt de l’activité"
 ---
 
 Les personnes à leur compte peuvent aussi avoir une allocation quand leur activité s’arrête contre leur volonté.

@@ -43,6 +43,8 @@ revisions:
 phrase_generale: "Un arrêt de travail est prescrit par un médecin pour raison de santé. L’Assurance maladie verse des indemnités qui ne remplacent qu’une partie du salaire. Les durées maximales ont changé récemment : vérifiez votre cas auprès de votre caisse."
 maj_resume: "2026-12-15 : la fiche sur l’arrêt maladie est refaite au nouveau format, avec les nouvelles durées maximales."
 collecte: emploi.collecte.md
+delai:
+  - "Santé et handicap | 48 heures pour envoyer l’arrêt | Vous êtes en arrêt maladie | Envoyez l’arrêt à votre employeur et à votre caisse d’assurance maladie."
 ---
 
 Vous avez **quarante-huit heures** pour envoyer l’arrêt à votre employeur et à votre caisse d’assurance maladie. Depuis le 1er septembre 2026, la durée des arrêts est limitée.

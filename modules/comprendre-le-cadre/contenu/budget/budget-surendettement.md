@@ -35,6 +35,8 @@ chiffres:
   - "Délai pour se prononcer sur la recevabilité | trois mois | duree"
   - "Recours en cas d’irrecevabilité | quinze jours | duree"
 collecte: budget.collecte.md
+delai:
+  - "Argent | 15 jours pour faire un recours | Votre dossier de surendettement est jugé irrecevable | Le recours se fait par courrier à la Banque de France."
 ---
 
 Le dépôt est **gratuit**, en ligne ou par courrier. La commission n’efface pas elle-même les dettes et ne prête pas d’argent : elle examine votre situation et oriente le dossier.

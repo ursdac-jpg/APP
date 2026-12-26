@@ -27,6 +27,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, vérifiées en 2026."
 phrase_generale: "Quand un organisme réclame une somme versée en trop, il est possible de contester, de demander à payer en plusieurs fois ou de demander un effacement. Les délais se vérifient sur le courrier reçu."
 collecte: budget.collecte.md
+delai:
+  - "Contester | 2 mois pour contester | France Travail vous demande de rembourser un trop-perçu | Contestez par écrit. Si le désaccord reste, le médiateur vient ensuite."
 ---
 
 Ce courrier inquiète, mais vous avez trois possibilités : contester, payer en plusieurs fois, ou demander un effacement.

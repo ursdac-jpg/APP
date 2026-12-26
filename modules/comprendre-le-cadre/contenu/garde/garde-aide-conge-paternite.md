@@ -25,6 +25,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
 phrase_generale: "À la naissance, le second parent salarié a droit à un congé, en plus des jours de naissance. Il faut prévenir l’employeur à l’avance."
 collecte: garde.collecte.md
+delai:
+  - "Famille | 1 mois avant la naissance | Vous prenez le congé de paternité | Prévenez votre employeur avant la date prévue de la naissance. Le congé se prend dans les 6 mois après la naissance."
 ---
 
 Il s’ajoute au congé de naissance de 3 jours. Le salarié peut toucher des indemnités de la Sécurité sociale.

@@ -34,6 +34,8 @@ revisions:
 phrase_generale: "L'allocation chômage remplace une partie du salaire quand vous perdez votre emploi, sous conditions. Ses règles changent : elles se vérifient auprès de France Travail ou sur la page officielle."
 maj_resume: "2026-12-23 : L’attestation donnée par l’employeur change de nom : « document d’assurance chômage »."
 collecte: budget.collecte.md
+delai:
+  - "Emploi et chômage | 12 mois au plus tard | Votre contrat est terminé et vous demandez l’allocation chômage | Inscrivez-vous à France Travail dès le lendemain de votre dernier jour, sans attendre. | la fin du contrat"
 ---
 
 Une partie de votre ancien salaire, quand vous perdez votre emploi.

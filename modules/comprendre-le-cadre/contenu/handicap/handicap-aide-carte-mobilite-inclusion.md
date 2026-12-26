@@ -30,6 +30,8 @@ revisions:
 phrase_generale: "Une carte peut permettre de se garer plus près, d’éviter les files d’attente ou d’avoir des réductions. Elle se demande à la maison du handicap."
 maj_resume: "2026-12-23 : L’ancienne carte d’invalidité n’est plus valable après le 31 décembre 2026."
 collecte: handicap.collecte.md
+date_limite:
+  - "2026-12-31 | Ancienne carte d’invalidité ou de stationnement | Elle n’est plus valable après cette date : demandez la nouvelle carte sans attendre."
 ---
 
 Elle existe en trois mentions, selon votre situation.

@@ -9,7 +9,7 @@ statut: actif
 frein: true
 verifie_le: 2026-11-27
 delai:
-  - "Droits et recours | 12 mois, 2 ans ou 3 ans pour saisir le conseil de prud'hommes | Vous avez un litige avec votre employeur | Il faut saisir le conseil de prud'hommes dans les 12 mois après un licenciement, dans les 2 ans pour un problème lié à l'exécution du contrat, et dans les 3 ans pour des salaires non payés."
+  - "Contester | 12 mois, 2 ans ou 3 ans pour saisir le conseil de prud'hommes | Vous avez un litige avec votre employeur | Il faut saisir le conseil de prud'hommes dans les 12 mois après un licenciement, dans les 2 ans pour un problème lié à l'exécution du contrat, et dans les 3 ans pour des salaires non payés."
 lexique:
   - terme: "conseil de prud'hommes"
     definition: "Tribunal qui règle les litiges individuels entre un salarié et son employeur nés du contrat de travail."

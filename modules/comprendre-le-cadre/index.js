@@ -109,30 +109,44 @@ var COMPRENDRE_LE_CADRE_OUTILS = [
 // (05/11/2026, décisions de Denis sur la maquette docs/maquettes/maquette-delais-arnaques-signaler.html).
 // - Les délais ont UNE seule source : la ligne `delai:` de l'en-tête de chaque fiche. scripts/genererDelais.js en tire
 //   modules/comprendre-le-cadre/donnees/delais.json (jamais modifié à la main, test tests/delaisFiches.test.js).
+// - Les démarches à date fixe (ligne `date_limite:`) sont dans donnees/dates-limites.json et sortent d'elles-mêmes une fois la date passée.
 // - Les alertes sont dans donnees/arnaques.txt ; seules celles marquées « valide » (relues par Denis) s'affichent, et seulement
-//   pendant 12 mois après leur dernière vérification, 10 au plus.
+//   pendant 12 mois après leur dernière vérification, 10 au plus. Sur l'ordinateur de travail (localhost), les « a-valider » se voient aussi, marquées.
 // Une carte de l'accueil n'apparaît que si sa page a du contenu.
 // ============================================================
 var COMPRENDRE_LE_CADRE_POUR_NE_RIEN_RATER = [
   { ecran: 'delais', icone: 'bi-hourglass-split', titre: 'Délais à ne pas rater',
-    quoi: 'Les démarches à faire avant une date limite, avec le nombre de jours ou de mois.',
-    mots: 'délai date limite jours mois contester recours prud\'hommes demander avant passé ce délai',
-    accroche: 'Les délais à respecter pour ne pas perdre un droit. Chacun renvoie à la fiche qui explique tout.' },
+    quoi: 'Le temps qu\'il vous reste pour agir, sans perdre un droit.',
+    mots: 'délai date limite jours mois contester recours prud\'hommes demander avant passé ce délai arrêt maladie accident du travail rupture conventionnelle solde de tout compte trop-perçu surendettement chèque énergie allocation chômage',
+    accroche: 'Un délai manqué est parfois impossible à rattraper. La date écrite sur votre courrier compte toujours en premier.' },
   { ecran: 'arnaques', icone: 'bi-shield-exclamation', titre: 'Alertes arnaques',
-    quoi: 'Les fausses propositions qui visent les personnes en recherche d\'emploi ou de formation.',
-    mots: 'arnaque escroquerie fraude faux conseiller compte formation CPF démarchage appel téléphone message SMS signaler',
-    accroche: 'Les arnaques du moment, comment les reconnaître et que faire.' }
+    quoi: 'Un message ou un appel vous paraît étrange ? Comparez ici.',
+    mots: 'arnaque escroquerie fraude faux conseiller compte formation CPF démarchage appel téléphone message SMS signaler fausse offre d\'emploi aide Caf banque code carte Vitale ameli impôts logement caution argent volé',
+    accroche: 'Cela arrive à beaucoup de monde. Vous avez le droit de raccrocher, sans vous justifier.' }
 ];
 var COMPRENDRE_LE_CADRE_CHEMIN_DELAIS = 'modules/comprendre-le-cadre/donnees/delais.json';
 // Fiches ajoutées ou mises à jour récemment, générées depuis le journal des modifications (scripts/genererFichesRecentes.js, jamais modifié à la main).
 var COMPRENDRE_LE_CADRE_CHEMIN_FICHES_RECENTES = 'modules/comprendre-le-cadre/donnees/fiches-recentes.json';
 var COMPRENDRE_LE_CADRE_CHEMIN_ARNAQUES ='modules/comprendre-le-cadre/donnees/arnaques.txt';
+var COMPRENDRE_LE_CADRE_CHEMIN_DATES = 'modules/comprendre-le-cadre/donnees/dates-limites.json';
+// Familles d'arnaques : clé écrite dans arnaques.txt, bouton de tri et dessin.
+var COMPRENDRE_LE_CADRE_THEMES_ARNAQUES = [
+  { cle: 'emploi', libelle: 'Emploi et formation', icone: 'bi-briefcase' },
+  { cle: 'aides', libelle: 'Aides et administrations', icone: 'bi-envelope' },
+  { cle: 'argent', libelle: 'Banque', icone: 'bi-bank' },
+  { cle: 'logement', libelle: 'Logement', icone: 'bi-house' },
+  { cle: 'telephone', libelle: 'Téléphone', icone: 'bi-telephone' }
+];
 var COMPRENDRE_LE_CADRE_ARNAQUES_MAX = 10;
 var COMPRENDRE_LE_CADRE_ARNAQUES_MOIS_MAX = 12;
 // État de lecture des deux fichiers : 'inactif' | 'encours' | 'ok' | 'erreur'.
 var _comprendreLeCadrePnrrEtat = 'inactif';
 var _comprendreLeCadreDelais = [];
 var _comprendreLeCadreArnaques = [];
+var _comprendreLeCadreDates = [];
+// Bouton de tri choisi sur chaque page ('' = tout montrer) : gardé au retour d'une fiche.
+var _comprendreLeCadreFiltreDelais = '';
+var _comprendreLeCadreFiltreArnaques = '';
 
 // Barre d'étapes du module (retour Denis, 2026-09-05) : liste FIXE et
 // toujours entièrement affichée, même principe que CT_ETAPES
@@ -2008,30 +2022,67 @@ function _comprendreLeCadreGrouperDelais(liste) {
   return groupes;
 }
 
-// arnaques.txt : « id | statut | titre | ce qui se passe | comment le reconnaître | quoi faire | où signaler | libellé source | adresse source | ajoutée le | vérifiée le ».
+// arnaques.txt : « id | statut | titre | ce qui se passe | comment le reconnaître | quoi faire | où signaler | libellé source | adresse source | ajoutée le | vérifiée le | famille | message d'exemple ».
 // Une ligne mal formée est ignorée (jamais d'exception) ; une adresse qui ne commence pas par https:// n'est pas gardée.
 function _comprendreLeCadreParserArnaques(texte) {
   return String(texte || '').replace(/\r\n/g, '\n').split('\n').map(function (l) {
     var s = l.trim();
     if (!s || s.charAt(0) === '#') { return null; }
     var p = s.split('|').map(function (x) { return x.trim(); });
-    if (p.length !== 11 || !p[0] || !p[2]) { return null; }
+    if ((p.length !== 11 && p.length !== 13) || !p[0] || !p[2]) { return null; }
     return {
       id: p[0], statut: p[1], titre: p[2], sePasse: p[3], reconnaitre: p[4], quoiFaire: p[5], signaler: p[6],
-      sourceLibelle: p[7], sourceUrl: /^https:\/\//.test(p[8]) ? p[8] : '', ajoutee: p[9], verifiee: p[10]
+      sourceLibelle: p[7], sourceUrl: /^https:\/\//.test(p[8]) ? p[8] : '', ajoutee: p[9], verifiee: p[10], theme: p[11] || '', exemple: p[12] || ''
     };
   }).filter(Boolean);
 }
 
 // Alertes à afficher : validées par Denis, vérifiées depuis moins de 12 mois, les plus récemment vérifiées d'abord, 10 au plus.
-function _comprendreLeCadreArnaquesAffichables(liste, aujourdhui) {
+function _comprendreLeCadreArnaquesAffichables(liste, aujourdhui, avecBrouillons) {
   return (liste || []).filter(function (a) {
     var age = _comprendreLeCadreAgeEnMois(a.verifiee, aujourdhui);
-    return a.statut === 'valide' && age !== null && age < COMPRENDRE_LE_CADRE_ARNAQUES_MOIS_MAX;
+    return (a.statut === 'valide' || (avecBrouillons && a.statut === 'a-valider')) && age !== null && age < COMPRENDRE_LE_CADRE_ARNAQUES_MOIS_MAX;
   }).sort(function (x, y) { return x.verifiee < y.verifiee ? 1 : x.verifiee > y.verifiee ? -1 : 0; }).slice(0, COMPRENDRE_LE_CADRE_ARNAQUES_MAX);
 }
 
-// ---- Lecture des deux fichiers (une fois par session) ----
+// « 21 jours pour répondre » : le gros chiffre, son unité et une durée approchée en jours qui sert seulement à classer les cartes.
+function _comprendreLeCadreLireQuand(quand) {
+  var m = String(quand || '').match(/^(\d+) (heures?|jours ouvrés|jours?|mois|ans?)(.*)$/);
+  if (!m) { return { nombre: '', unite: String(quand || ''), jours: 9999 }; }
+  var n = parseInt(m[1], 10), u = m[2], suite = m[3];
+  var jours = u.indexOf('heure') === 0 ? n / 24 : u.indexOf('jour') === 0 ? n : u === 'mois' ? n * 30 : n * 365;
+  // « 3 mois avant… » garde « avant » ; « 12 mois, 2 ans ou 3 ans… » dit qu'il y a plusieurs durées.
+  if (/^ avant\b/.test(suite)) { u += ' avant'; } else if (suite.charAt(0) === ',') { u += ' ou plus'; }
+  return { nombre: m[1], unite: u, jours: jours };
+}
+
+function _comprendreLeCadreUrgence(jours) {
+  return jours <= 21 ? { classe: 'court', libelle: 'Très court' } : jours <= 90 ? { classe: 'moyen', libelle: 'Assez court' } : { classe: 'long', libelle: 'À prévoir' };
+}
+
+// Jours entre aujourd'hui et la date (0 = dernier jour, négatif = passée), deux dates 'AAAA-MM-JJ'.
+function _comprendreLeCadreJoursRestants(dateIso, aujourdhui) {
+  var lire = function (s) { var p = String(s || '').split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+  return Math.round((lire(dateIso) - lire(aujourdhui)) / 86400000);
+}
+
+// Dates à venir ; une démarche locale ne se montre qu'à une personne du département concerné.
+function _comprendreLeCadreDatesAffichables(liste, aujourdhui, departement) {
+  return (liste || []).filter(function (d) {
+    return _comprendreLeCadreJoursRestants(d.jusqu_au, aujourdhui) >= 0 && (!d.departement || d.departement === departement);
+  });
+}
+
+function _comprendreLeCadreOrdinateurDeTravail() {
+  try { return typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\]|[^.]+\.localhost)$/.test(String(location.hostname || '')); } catch (e) { return false; }
+}
+
+function _comprendreLeCadreDatesDuMoment() {
+  var dep = (typeof departementRessourcesMemorise === 'function') ? departementRessourcesMemorise() : null;
+  return _comprendreLeCadreDatesAffichables(_comprendreLeCadreDates, _comprendreLeCadreAujourdhui(), dep);
+}
+
+// ---- Lecture des trois fichiers (une fois par session) ----
 
 var _comprendreLeCadrePnrrAttentes = [];
 function _comprendreLeCadreChargerPourNeRienRater(apres) {
@@ -2041,9 +2092,11 @@ function _comprendreLeCadreChargerPourNeRienRater(apres) {
   _comprendreLeCadrePnrrEtat = 'encours';
   var delais = fetch(COMPRENDRE_LE_CADRE_CHEMIN_DELAIS).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   var arnaques = fetch(COMPRENDRE_LE_CADRE_CHEMIN_ARNAQUES).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
-  Promise.all([delais, arnaques]).then(function (r) {
+  var dates = fetch(COMPRENDRE_LE_CADRE_CHEMIN_DATES).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  Promise.all([delais, arnaques, dates]).then(function (r) {
     _comprendreLeCadreDelais = Array.isArray(r[0]) ? r[0] : [];
-    _comprendreLeCadreArnaques = _comprendreLeCadreArnaquesAffichables(_comprendreLeCadreParserArnaques(r[1]), _comprendreLeCadreAujourdhui());
+    _comprendreLeCadreArnaques = _comprendreLeCadreArnaquesAffichables(_comprendreLeCadreParserArnaques(r[1]), _comprendreLeCadreAujourdhui(), _comprendreLeCadreOrdinateurDeTravail());
+    _comprendreLeCadreDates = Array.isArray(r[2]) ? r[2] : [];
     _comprendreLeCadrePnrrEtat = 'ok';
     var attentes = _comprendreLeCadrePnrrAttentes; _comprendreLeCadrePnrrAttentes = [];
     attentes.forEach(function (f) { f(); });
@@ -2060,9 +2113,16 @@ function _comprendreLeCadrePnrrCartesVisibles() {
 function _comprendreLeCadreRenduPourNeRienRaterContenu() {
   var cartes = _comprendreLeCadrePnrrCartesVisibles();
   if (!cartes.length) { return ''; }
+  var compte = function (ecran) {
+    if (ecran === 'arnaques') { var a = _comprendreLeCadreArnaques.length; return a + (a > 1 ? ' pièges à connaître' : ' piège à connaître'); }
+    var n = _comprendreLeCadreDelais.length, d = _comprendreLeCadreDatesDuMoment().length;
+    return n + (n > 1 ? ' délais' : ' délai') + (d ? ' et ' + d + (d > 1 ? ' dates à venir' : ' date à venir') : '');
+  };
   return '<h2 class="h4 fw-bold text-uppercase text-muted mt-4 mb-2">Pour ne rien rater</h2>' +
-    '<div class="grille-sous-cartes-accueil">' + cartes.map(function (p) {
-      return _comprendreLeCadreRenduSousCarte('data-comprendre-le-cadre-ouvrir-pnrr', p.ecran, p.icone, p.titre, p.quoi);
+    '<div class="cc-portes">' + cartes.map(function (p) {
+      return '<button type="button" class="cc-porte cc-porte--' + p.ecran + '" data-comprendre-le-cadre-ouvrir-pnrr="' + p.ecran + '">' +
+        '<i class="bi ' + p.icone + '" aria-hidden="true"></i><span><strong>' + p.titre + '</strong><span>' + _comprendreLeCadreEchapper(p.quoi) + '</span>' +
+        '<span class="cc-porte-compte">' + compte(p.ecran) + '</span></span></button>';
     }).join('') + '</div>';
 }
 // id sur le conteneur : point d'ancrage de l'aide guidée ; data-comprendre-le-cadre-famille : la recherche de l'accueil le masque comme les rayons.
@@ -2102,77 +2162,179 @@ function _comprendreLeCadreRenduBoutonSignaler(nomPage, phrase, enHaut, libelle)
   '</div>';
 }
 
-// ---- Page « Délais à ne pas rater » ----
+// ---- Pages « Délais à ne pas rater » et « Alertes arnaques » (maquette validée le 26/12/2026 :
+//      docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html) ----
+
+// Seulement un titre et des paragraphes dans la bande : l’en-tête commun (ordonnerEnteteModule, js/app.js) pose alors le « Vous êtes ici » APRÈS elle, pas dedans.
+function _comprendreLeCadreRenduTete(outil, phrase) {
+  return '<div class="cc-tete cc-tete--' + outil.ecran + '">' +
+    '<h1><i class="bi ' + outil.icone + '" aria-hidden="true"></i> ' + outil.titre + '</h1><p>' + _comprendreLeCadreEchapper(outil.accroche) + '</p>' +
+    (phrase ? '<p class="small mb-0">' + phrase + '</p>' : '') + '</div>';
+}
+
+// Boutons de tri : « Tout » puis les familles présentes. `familles` = [{ cle, libelle }].
+function _comprendreLeCadreRenduPuces(familles, choisie, libelleTout) {
+  return [{ cle: '', libelle: libelleTout }].concat(familles).map(function (f) {
+    var actif = f.cle === choisie;
+    return '<button type="button" class="cc-puce' + (actif ? ' actif' : '') + '" aria-pressed="' + actif + '" data-cc-puce="' + _comprendreLeCadreEchapper(f.cle) + '">' + _comprendreLeCadreEchapper(f.libelle) + '</button>';
+  }).join('');
+}
+
+function _comprendreLeCadreBoutonFiche(d, libelle) {
+  return '<button type="button" class="comprendre-le-cadre-digest-btn-source" data-comprendre-le-cadre-delai-fiche="' + _comprendreLeCadreEchapper(d.rayon) + '|' + _comprendreLeCadreEchapper(d.fiche) + '">' +
+    '<i class="bi bi-journal-text"></i> ' + (libelle || 'Lire la fiche') + '</button>';
+}
+
+function _comprendreLeCadrePastilleVerifie(dateIso, aujourdhui) {
+  var age = _comprendreLeCadreAgeEnMois(dateIso, aujourdhui);
+  return (age === null || age >= COMPRENDRE_LE_CADRE_SEUIL_MOIS_CHIFFRES)
+    ? '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--a"><i class="bi bi-exclamation-triangle"></i> Vérifié il y a plus de six mois : confirmez ce délai sur la fiche</span>'
+    : '<span class="comprendre-le-cadre-pastille"><i class="bi bi-patch-check-fill"></i> Vérifié le ' + _comprendreLeCadreDateFr(dateIso) + '</span>';
+}
+
+// Les cartes des délais, de la plus urgente à la plus longue.
+function _comprendreLeCadreRenduListeDelais() {
+  var aujourdhui = _comprendreLeCadreAujourdhui();
+  return _comprendreLeCadreDelais.filter(function (d) { return !_comprendreLeCadreFiltreDelais || d.theme === _comprendreLeCadreFiltreDelais; })
+    .map(function (d) { return { d: d, q: _comprendreLeCadreLireQuand(d.quand) }; })
+    .sort(function (a, b) { return a.q.jours - b.q.jours; })
+    .map(function (x) {
+      var d = x.d, u = _comprendreLeCadreUrgence(x.q.jours);
+      return '<article class="cc-delai cc-delai--' + u.classe + '">' +
+        '<div class="cc-delai-chiffre"><b>' + x.q.nombre + '</b><small>' + _comprendreLeCadreEchapper(x.q.unite) + '</small><em>' + u.libelle + '</em></div>' +
+        '<div class="cc-delai-corps"><h3>' + _comprendreLeCadreEchapper(d.situation) + '</h3><p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' +
+          (d.depuis ? '<p class="cc-delai-depuis"><i class="bi bi-calendar-event"></i> Compté à partir de : ' + _comprendreLeCadreEchapper(d.depuis) + '</p>' : '') +
+          '<p class="cc-delai-bas">' + _comprendreLeCadreBoutonFiche(d) + _comprendreLeCadrePastilleVerifie(d.verifie_le, aujourdhui) + '</p>' +
+        '</div></article>';
+    }).join('');
+}
+
+function _comprendreLeCadreRenduDates() {
+  var dates = _comprendreLeCadreDatesDuMoment(), aujourdhui = _comprendreLeCadreAujourdhui();
+  if (!dates.length) { return ''; }
+  return '<h2 class="cc-titre2">Avant une date précise</h2><div class="cc-dates">' + dates.map(function (d) {
+    var n = _comprendreLeCadreJoursRestants(d.jusqu_au, aujourdhui);
+    return '<div class="cc-date"><span class="cc-date-reste">' + (n === 0 ? 'Dernier jour' : 'Encore ' + n + (n > 1 ? ' jours' : ' jour')) + '</span>' +
+      '<strong>' + _comprendreLeCadreEchapper(d.situation) + '</strong>' +
+      '<span class="cc-delai-depuis">Jusqu\'au ' + _comprendreLeCadreDateFr(d.jusqu_au) + '</span>' +
+      '<p>' + _comprendreLeCadreEchapper(d.resume) + '</p>' + _comprendreLeCadreBoutonFiche(d) + '</div>';
+  }).join('') + '</div>';
+}
 
 function _comprendreLeCadreRenduDelais(outil) {
-  var aujourdhui = _comprendreLeCadreAujourdhui();
-  var groupes = _comprendreLeCadreGrouperDelais(_comprendreLeCadreDelais);
-  var corps = groupes.map(function (g, i) {
-    var nb = g.delais.length;
-    return '<details class="comprendre-le-cadre-digest-panneau"' + (i === 0 ? ' open' : '') + '>' +
-      '<summary class="comprendre-le-cadre-digest-domaine">' +
-        '<span class="comprendre-le-cadre-digest-domaine-nom">' + _comprendreLeCadreEchapper(g.theme) + '</span>' +
-        '<span class="comprendre-le-cadre-digest-badge">' + nb + (nb > 1 ? ' délais' : ' délai') + '<i class="bi bi-chevron-down"></i></span>' +
-      '</summary>' +
-      g.delais.map(function (d) {
-        var age = _comprendreLeCadreAgeEnMois(d.verifie_le, aujourdhui);
-        var ancien = age === null || age >= COMPRENDRE_LE_CADRE_SEUIL_MOIS_CHIFFRES;
-        return '<div class="comprendre-le-cadre-digest-item">' +
-          '<p class="mb-1"><span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--a comprendre-le-cadre-delai-quand"><i class="bi bi-hourglass-split"></i> ' + _comprendreLeCadreEchapper(d.quand) + '</span></p>' +
-          '<p class="fw-semibold mb-1">' + _comprendreLeCadreEchapper(d.situation) + '</p>' +
-          '<p class="small mb-2">' + _comprendreLeCadreEchapper(d.resume) + '</p>' +
-          '<p class="mb-2"><button type="button" class="comprendre-le-cadre-digest-btn-source" data-comprendre-le-cadre-delai-fiche="' + _comprendreLeCadreEchapper(d.rayon) + '|' + _comprendreLeCadreEchapper(d.fiche) + '">' +
-            '<i class="bi bi-journal-text"></i> Lire la fiche</button></p>' +
-          '<p class="mb-0">' + (ancien
-            ? '<span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--a"><i class="bi bi-exclamation-triangle"></i> Vérifié il y a plus de six mois : confirmez ce délai sur la fiche</span>'
-            : '<span class="comprendre-le-cadre-pastille"><i class="bi bi-patch-check-fill"></i> Vérifié le ' + _comprendreLeCadreDateFr(d.verifie_le) + '</span>') + '</p>' +
-        '</div>';
-      }).join('') +
-    '</details>';
-  }).join('');
+  var familles = _comprendreLeCadreGrouperDelais(_comprendreLeCadreDelais).map(function (g) { return { cle: g.theme, libelle: g.theme }; });
   return '' +
     _comprendreLeCadreRenduBoutonRetour('Tous les rayons') +
-    '<h1><i class="bi ' + outil.icone + '"></i> ' + outil.titre + '</h1>' +
-    '<p class="text-muted">' + outil.accroche + '</p>' +
-    '<p class="small text-muted mb-2">Ces délais sont donnés à titre de repère. Vérifiez toujours la date sur la fiche et auprès de l\'organisme concerné : un délai manqué est parfois impossible à rattraper.</p>' +
-    corps +
+    _comprendreLeCadreRenduTete(outil, 'Ces délais sont donnés à titre de repère : vérifiez sur la fiche et auprès de l\'organisme concerné.') +
+    _comprendreLeCadreRenduDates() +
+    '<h2 class="cc-titre2">Que vous arrive-t-il ?</h2>' +
+    '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreDelais, 'Tout') + '</div>' +
+    '<div id="comprendreLeCadreListeDelais" aria-live="polite">' + _comprendreLeCadreRenduListeDelais() + '</div>' +
     _comprendreLeCadreRenduBoutonSignaler('Délais à ne pas rater (comprendre-le-cadre)', 'Un délai qui a changé ou qui manque ? Dites-le nous : cela aide les autres.');
 }
-function _comprendreLeCadreBrancherDelais() {
-  _comprendreLeCadreBrancherRetour(_comprendreLeCadreAllerVersPrecedent);
-  document.querySelectorAll('[data-comprendre-le-cadre-delai-fiche]').forEach(function (btn) {
+
+// « Lire la fiche » : le retour ramène sur la page d'où l'on vient. Rebranchable après un tri (`zone`).
+function _comprendreLeCadreBrancherBoutonsFiche(zone, ecran, titre) {
+  zone.querySelectorAll('[data-comprendre-le-cadre-delai-fiche]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var p = this.dataset.comprendreLeCadreDelaiFiche.split('|');
-      comprendreLeCadreOuvrirFiche(p[0], p[1], 'Délais à ne pas rater', 'comprendre-le-cadre', function () {
-        _comprendreLeCadreEtat.ecran = 'delais';
+      comprendreLeCadreOuvrirFiche(p[0], p[1], titre, 'comprendre-le-cadre', function () {
+        _comprendreLeCadreEtat.ecran = ecran;
         naviguerVers('comprendre-le-cadre');
       });
     });
   });
 }
 
+function _comprendreLeCadreBrancherPuces(apresChoix) {
+  document.querySelectorAll('[data-cc-puce]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var choisi = this;
+      document.querySelectorAll('[data-cc-puce]').forEach(function (b) {
+        b.classList.toggle('actif', b === choisi);
+        b.setAttribute('aria-pressed', String(b === choisi));
+      });
+      apresChoix(choisi.dataset.ccPuce);
+    });
+  });
+}
+
+function _comprendreLeCadreBrancherDelais() {
+  _comprendreLeCadreBrancherRetour(_comprendreLeCadreAllerVersPrecedent);
+  _comprendreLeCadreBrancherBoutonsFiche(document, 'delais', 'Délais à ne pas rater');
+  _comprendreLeCadreBrancherPuces(function (cle) {
+    _comprendreLeCadreFiltreDelais = cle;
+    var liste = document.getElementById('comprendreLeCadreListeDelais');
+    liste.innerHTML = _comprendreLeCadreRenduListeDelais();
+    _comprendreLeCadreBrancherBoutonsFiche(liste, 'delais', 'Délais à ne pas rater');
+  });
+}
+
 // ---- Page « Alertes arnaques » ----
 
-function _comprendreLeCadreRenduArnaques(outil) {
+function _comprendreLeCadreRenduListeArnaques() {
   var rubrique = function (libelle, texte) { return texte ? '<p class="comprendre-le-cadre-arnaque-rubrique"><strong>' + libelle + '</strong> ' + _comprendreLeCadreEchapper(texte) + '</p>' : ''; };
-  var cartes = _comprendreLeCadreArnaques.map(function (a) {
-    return '<div class="comprendre-le-cadre-arnaque">' +
-      '<h2 class="h5 fw-bold mb-2"><i class="bi bi-shield-exclamation"></i> ' + _comprendreLeCadreEchapper(a.titre) + '</h2>' +
-      rubrique('Ce qui se passe.', a.sePasse) + rubrique('Comment le reconnaître.', a.reconnaitre) + rubrique('Quoi faire.', a.quoiFaire) + rubrique('Où signaler.', a.signaler) +
-      '<p class="mb-0 mt-2"><span class="comprendre-le-cadre-pastille"><i class="bi bi-patch-check-fill"></i> Vérifié le ' + _comprendreLeCadreDateFr(a.verifiee) + '</span></p>' +
-      (a.sourceUrl
-        ? '<p class="mb-0 mt-2"><a class="comprendre-le-cadre-digest-btn-source" href="' + a.sourceUrl.replace(/"/g, '%22') + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la source officielle</a>' +
-          '<span class="small text-muted d-block mt-1">Source : ' + _comprendreLeCadreEchapper(a.sourceLibelle) + '. Ce lien ouvre un autre site.</span></p>'
-        : (a.sourceLibelle ? '<p class="small text-muted mb-0 mt-2">Source : ' + _comprendreLeCadreEchapper(a.sourceLibelle) + '.</p>' : '')) +
-    '</div>';
+  return _comprendreLeCadreArnaques.filter(function (a) { return !_comprendreLeCadreFiltreArnaques || a.theme === _comprendreLeCadreFiltreArnaques; }).map(function (a) {
+    var famille = COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) { return t.cle === a.theme; })[0];
+    return '<article class="cc-arnaque">' +
+      '<header><i class="bi ' + (famille ? famille.icone : 'bi-shield-exclamation') + '" aria-hidden="true"></i><h3>' + _comprendreLeCadreEchapper(a.titre) + '</h3></header>' +
+      '<div class="cc-arnaque-dedans">' +
+        (a.statut === 'a-valider' ? '<p><span class="comprendre-le-cadre-pastille comprendre-le-cadre-pastille--a">À valider : visible seulement sur cet ordinateur</span></p>' : '') +
+        (a.exemple
+          ? '<p class="cc-bulle">' + _comprendreLeCadreEchapper(a.exemple).replace(/\*([^*]+)\*/g, '<mark>$1</mark>') + '</p><p class="cc-legende">Exemple inventé, pour reconnaître le piège.</p>'
+          : '<p class="mb-2">' + _comprendreLeCadreEchapper(a.sePasse) + '</p>') +
+        '<details class="cc-quefaire"><summary>Que faire ?</summary>' +
+          rubrique('Ce qui se passe.', a.sePasse) + rubrique('Comment le reconnaître.', a.reconnaitre) + rubrique('Quoi faire.', a.quoiFaire) + rubrique('Où signaler.', a.signaler) +
+          '<p class="mb-0 mt-2"><span class="comprendre-le-cadre-pastille"><i class="bi bi-patch-check-fill"></i> Vérifié le ' + _comprendreLeCadreDateFr(a.verifiee) + '</span></p>' +
+          (a.sourceUrl
+            ? '<p class="mb-0 mt-2"><a class="comprendre-le-cadre-digest-btn-source" href="' + a.sourceUrl.replace(/"/g, '%22') + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la source officielle</a>' +
+              '<span class="small text-muted d-block mt-1">Source : ' + _comprendreLeCadreEchapper(a.sourceLibelle) + '. Ce lien ouvre un autre site.</span></p>'
+            : (a.sourceLibelle ? '<p class="small text-muted mb-0 mt-2">Source : ' + _comprendreLeCadreEchapper(a.sourceLibelle) + '.</p>' : '')) +
+        '</details>' +
+      '</div></article>';
   }).join('');
+}
+
+// Les gestes viennent de la fiche « Victime d'une arnaque » (juridique-aide-escroquerie) : la modifier ici aussi si elle change.
+function _comprendreLeCadreRenduUrgence() {
+  return '<details class="cc-urgence"><summary><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> J\'ai déjà donné de l\'argent ou mes codes</summary>' +
+    '<div class="cc-urgence-dedans"><ol class="mb-2">' +
+      '<li><strong>Appelez votre banque</strong> tout de suite.</li>' +
+      '<li>Faites <strong>opposition</strong> si votre carte ou vos chèques sont utilisés.</li>' +
+      '<li>Carte encore avec vous : signalez la fraude sur <strong>Perceval</strong>.</li>' +
+      '<li>Contenu trompeur sur internet : signalez-le sur <strong>Pharos</strong>.</li>' +
+      '<li><strong>Portez plainte</strong> et gardez toutes les preuves.</li>' +
+    '</ol>' +
+    '<p class="mb-1">Pour être conseillé, gratuitement :</p>' +
+    '<p class="mb-1"><a class="cc-tel" href="tel:0805805817"><i class="bi bi-telephone"></i> 0 805 805 817</a></p>' +
+    '<p class="small text-muted mb-2">Info Escroqueries, du lundi au vendredi, de 9 h à 18 h 30.</p>' +
+    _comprendreLeCadreBoutonFiche({ rayon: 'juridique', fiche: 'juridique-aide-escroquerie' }, 'Lire la fiche complète') +
+    '</div></details>';
+}
+
+function _comprendreLeCadreRenduArnaques(outil) {
+  var familles = COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) {
+    return _comprendreLeCadreArnaques.some(function (a) { return a.theme === t.cle; });
+  });
+  var reflexe = function (icone, titre, suite) { return '<div class="cc-reflexe"><i class="bi ' + icone + '" aria-hidden="true"></i><strong>' + titre + '</strong><span>' + suite + '</span></div>'; };
   return '' +
     _comprendreLeCadreRenduBoutonRetour('Tous les rayons') +
-    '<h1><i class="bi ' + outil.icone + '"></i> ' + outil.titre + '</h1>' +
-    '<p class="text-muted">' + outil.accroche + '</p>' +
-    '<p class="small text-muted mb-2">Si vous avez un doute, ne répondez pas sur le moment : raccrochez ou fermez la page, puis vérifiez auprès de l\'organisme lui-même, avec les coordonnées de son site officiel. Vous n\'avez pas à vous justifier.</p>' +
-    cartes +
+    _comprendreLeCadreRenduTete(outil, 'Si vous avez un doute, ne répondez pas sur le moment : raccrochez ou fermez la page, puis vérifiez auprès de l\'organisme lui-même, avec les coordonnées de son site officiel.') +
+    '<div class="cc-reflexes">' + reflexe('bi-hand-index', 'Je ne clique pas', 'sur un lien reçu') + reflexe('bi-lock', 'Je ne donne rien', 'ni code, ni argent') + reflexe('bi-search', 'Je vérifie moi-même', 'sur le site officiel') + '</div>' +
+    _comprendreLeCadreRenduUrgence() +
+    '<h2 class="cc-titre2">Reconnaître le piège</h2>' +
+    '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreArnaques, 'Toutes') + '</div>' +
+    '<div id="comprendreLeCadreListeArnaques" aria-live="polite">' + _comprendreLeCadreRenduListeArnaques() + '</div>' +
     _comprendreLeCadreRenduBoutonSignaler('Alertes arnaques (comprendre-le-cadre)', 'Une arnaque qui n\'est pas ici ? Dites-le nous : cela aide les autres.');
+}
+
+function _comprendreLeCadreBrancherArnaques() {
+  _comprendreLeCadreBrancherRetour(_comprendreLeCadreAllerVersPrecedent);
+  _comprendreLeCadreBrancherBoutonsFiche(document, 'arnaques', 'Alertes arnaques');
+  _comprendreLeCadreBrancherPuces(function (cle) {
+    _comprendreLeCadreFiltreArnaques = cle;
+    document.getElementById('comprendreLeCadreListeArnaques').innerHTML = _comprendreLeCadreRenduListeArnaques();
+  });
 }
 
 // Index courant dans COMPRENDRE_LE_CADRE_ETAPES pour l'écran affiché.
@@ -4195,7 +4357,7 @@ function pageComprendreLeCadre() {
       brancherCorps = _comprendreLeCadreBrancherDelais;
     } else {
       corpsHTML = _comprendreLeCadreRenduArnaques(pnrr);
-      brancherCorps = function () { _comprendreLeCadreBrancherRetour(_comprendreLeCadreAllerVersPrecedent); };
+      brancherCorps = _comprendreLeCadreBrancherArnaques;
     }
     evenement = 'comprendre_le_cadre_' + _comprendreLeCadreEtat.ecran + '_affiche';
   } else if (outilCourant) {
@@ -4333,6 +4495,10 @@ if (typeof module !== 'undefined') {
     _comprendreLeCadreGrouperDelais: _comprendreLeCadreGrouperDelais,
     _comprendreLeCadreParserArnaques: _comprendreLeCadreParserArnaques,
     _comprendreLeCadreArnaquesAffichables: _comprendreLeCadreArnaquesAffichables,
+    _comprendreLeCadreLireQuand: _comprendreLeCadreLireQuand,
+    _comprendreLeCadreUrgence: _comprendreLeCadreUrgence,
+    _comprendreLeCadreJoursRestants: _comprendreLeCadreJoursRestants,
+    _comprendreLeCadreDatesAffichables: _comprendreLeCadreDatesAffichables,
     _comprendreLeCadreRenduFiche: _comprendreLeCadreRenduFiche,
     _comprendreLeCadreBandeauAbandon: _comprendreLeCadreBandeauAbandon,
     _comprendreLeCadreRenduResumeFiche: _comprendreLeCadreRenduResumeFiche,

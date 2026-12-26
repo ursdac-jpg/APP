@@ -23,6 +23,8 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sur la page du ministère du Travail (mise à jour le 28/05/2026) : âges de 67 et 70 ans confirmés ; ajout de l'exception du contrat de valorisation de l'expérience créé par la loi n° 2025-989 du 24 octobre 2025"
 phrase_generale: "La mise à la retraite, c'est quand l'employeur met fin au contrat parce que le salarié a atteint un certain âge : ce n'est ni un licenciement ni une démission, mais une rupture à part, encadrée. Les âges, les conditions et les indemnités changent régulièrement : confirmez-les auprès de votre caisse de retraite ou sur les sources officielles indiquées plus bas."
 collecte: seniors.collecte.md
+delai:
+  - "Retraite | 1 mois pour répondre | Entre 67 et 70 ans, votre employeur vous demande si vous voulez partir à la retraite | Si vous dites non, il ne peut pas vous mettre à la retraite d’office."
 ---
 
 La mise à la retraite, c'est quand c'est l'employeur qui met fin au contrat parce que vous avez atteint un certain âge. Ce n'est ni un licenciement, ni une démission : c'est une rupture à part, encadrée.

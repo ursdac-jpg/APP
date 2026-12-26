@@ -27,6 +27,8 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (francetravail-contester-decision, caf-faire-une-reclamation (11/05/2026))"
 phrase_generale: "Une décision d'un organisme se conteste, mais il faut respecter la marche à suivre et les délais indiqués sur le courrier : souvent, une réclamation puis un réexamen règlent le problème. Les délais et les recours changent selon l'organisme : lisez attentivement votre courrier et demandez conseil à un point d'accès au droit, ou consultez les sources officielles indiquées plus bas."
 collecte: juridique.collecte.md
+delai:
+  - "Contester | 2 mois pour contester | Vous n’êtes pas d’accord avec la décision d’une administration | C’est la règle générale. Le délai écrit sur votre courrier passe avant."
 ---
 
 Une décision d'un organisme peut se contester, mais il faut respecter la marche à suivre et les délais indiqués sur le courrier.

@@ -22,6 +22,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, vérifiée le 01/04/2026."
 phrase_generale: "Une prime peut rembourser une partie des frais de déménagement des familles nombreuses, sous conditions. Ses montants changent : ils se vérifient auprès de la Caf."
 collecte: logement.collecte.md
+delai:
+  - "Logement | 6 mois pour envoyer le dossier | Vous avez déménagé et vous avez au moins trois enfants à charge | La prime de déménagement se demande à la Caf ou à la MSA de votre nouveau domicile. D’autres conditions sont dans la fiche. | le déménagement"
 ---
 
 Le remboursement d’une partie de vos frais de déménagement, quand la famille est nombreuse.

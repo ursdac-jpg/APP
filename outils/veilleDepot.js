@@ -82,7 +82,7 @@ const RAYONS_HORS_FICHES = ['balayage', 'methode'];
 const DOSSIER_CADRE = ['modules', 'comprendre-le-cadre', 'contenu'];
 const DOSSIER_CHIFFRES = ['modules', 'comprendre-les-chiffres', 'contenu'];
 // Tous les fichiers que « genererBaseVeille.js » réécrit : sauvegardés avant, remis en cas d'échec, enregistrés avec la publication (leçon 9.122 : l'index de la recherche et les délais manquaient, un échec les laissait modifiés).
-const FICHIERS_GENERES = [['outils', 'base_fiches.js'], ['data', 'lexique-renvois-cadre.js'], ['data', 'lexique.js'], ['data', 'indexFichesCadre.js'], ['modules', 'comprendre-le-cadre', 'donnees', 'delais.json'], ['modules', 'comprendre-le-cadre', 'donnees', 'fiches-recentes.json'], ['modules', 'comprendre-le-cadre', 'contenu', 'balayage', 'digests.json'], ['modules', 'comprendre-les-chiffres', 'contenu', 'digests.json']];
+const FICHIERS_GENERES = [['outils', 'base_fiches.js'], ['data', 'lexique-renvois-cadre.js'], ['data', 'lexique.js'], ['data', 'indexFichesCadre.js'], ['modules', 'comprendre-le-cadre', 'donnees', 'delais.json'], ['modules', 'comprendre-le-cadre', 'donnees', 'dates-limites.json'], ['modules', 'comprendre-le-cadre', 'donnees', 'fiches-recentes.json'], ['modules', 'comprendre-le-cadre', 'contenu', 'balayage', 'digests.json'], ['modules', 'comprendre-les-chiffres', 'contenu', 'digests.json']];
 
 // Lance une commande avec des arguments fixes (jamais un shell). Rend { code, sortie }.
 function lancerCommande(racine, programme, args, options) {

@@ -9,7 +9,7 @@ statut: actif
 frein: true
 verifie_le: 2026-12-15
 delai:
-  - "Famille et enfants | 3 mois au plus tard | Vous reprenez un emploi ou entrez en formation et vous avez des frais de garde d'enfant | La demande d'aide à la garde d'enfants de France Travail se fait au plus tard dans les trois mois qui suivent la reprise d'emploi ou l'entrée en formation, avec l'accord de votre conseiller."
+  - "Famille | 3 mois au plus tard | Vous reprenez un emploi ou entrez en formation et vous avez des frais de garde d'enfant | La demande d'aide à la garde d'enfants de France Travail se fait au plus tard dans les trois mois qui suivent la reprise d'emploi ou l'entrée en formation, avec l'accord de votre conseiller. | la reprise d’emploi ou l’entrée en formation"
 lexique:
   - terme: "AGE"
     definition: "aide à la garde d’enfants de France Travail, qui a remplacé l’AGEPI en 2024"

@@ -9,7 +9,7 @@ statut: actif
 frein: true
 verifie_le: 2026-11-27
 delai:
-  - "Famille et enfants | 9 mois au plus tard | Un enfant est né ou arrivé dans votre foyer | Le congé supplémentaire de naissance doit commencer au plus tard 9 mois après la naissance ou l'arrivée de l'enfant."
+  - "Famille | 9 mois au plus tard | Un enfant est né ou arrivé dans votre foyer | Le congé supplémentaire de naissance doit commencer au plus tard 9 mois après la naissance ou l'arrivée de l'enfant. | la naissance ou l’arrivée de l’enfant"
 lexique:
   - terme: "congé supplémentaire de naissance"
     definition: "Congé indemnisé de 1 à 2 mois pour chaque parent, qui s'ajoute aux congés de maternité, de paternité et d'accueil de l'enfant, ou d'adoption."

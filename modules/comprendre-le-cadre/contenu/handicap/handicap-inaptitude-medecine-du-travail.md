@@ -9,7 +9,7 @@ statut: actif
 frein: true
 verifie_le: 2026-11-27
 delai:
-  - "Droits et recours | 15 jours pour contester | Vous n'êtes pas d'accord avec l'avis du médecin du travail | La contestation se fait devant le conseil de prud'hommes, dans les 15 jours qui suivent la remise de l'avis. Passé ce délai, elle n'est plus recevable."
+  - "Contester | 15 jours pour contester | Vous n'êtes pas d'accord avec l'avis du médecin du travail | La contestation se fait devant le conseil de prud'hommes, dans les 15 jours qui suivent la remise de l'avis. Passé ce délai, elle n'est plus recevable. | la remise de l’avis"
 lexique:
   - terme: "visite de reprise"
     definition: "Visite auprès du médecin du travail après un arrêt d'au moins 60 jours pour maladie ou accident non professionnels, d'au moins 30 jours après un accident du travail, ou après une maladie professionnelle ou un congé maternité. Elle vérifie l'aptitude au poste."

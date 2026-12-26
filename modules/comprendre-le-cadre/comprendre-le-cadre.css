@@ -628,17 +628,81 @@ details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none;
 .comprendre-le-cadre-digest-liste-sources .comprendre-le-cadre-digest-btn-source { min-height: 34px; padding: .15rem .8rem; font-size: .82rem; }
 
 /* Pour ne rien rater : délais, alertes arnaques, bouton « Signaler ». Couleurs : uniquement des variables du thème (clair et sombre). */
-.comprendre-le-cadre-delai-quand { font-size: .95rem; }
-.comprendre-le-cadre-arnaque {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--accent);
-  border-radius: .6rem;
-  padding: .9rem 1rem;
-  margin-top: .8rem;
-}
-.comprendre-le-cadre-arnaque h2 { color: var(--text-strong); }
 .comprendre-le-cadre-arnaque-rubrique { margin: 0 0 .35rem; font-size: .93rem; }
+
+/* Les deux cartes de l'accueil du module : plus grandes et colorées, pour se distinguer des rayons (maquette du 26/12/2026). */
+.cc-portes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .9rem; margin-bottom: 1rem; }
+.cc-porte { display: flex; gap: .9rem; align-items: center; text-align: left; width: 100%; border: 2px solid; border-radius: .9rem; padding: 1rem 1.1rem; color: inherit; cursor: pointer; }
+.cc-porte > i { font-size: 2.6rem; flex: none; }
+.cc-porte strong { display: block; font-size: 1.15rem; color: var(--text-strong); }
+.cc-porte span span { display: block; font-size: .9rem; color: var(--text-soft); }
+.cc-porte span .cc-porte-compte { display: inline-block; margin-top: .45rem; font-weight: 700; font-size: .82rem; padding: .15rem .55rem; border-radius: .3rem; background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text-strong); }
+.cc-porte:hover, .cc-porte:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cc-porte--delais, .cc-tete--delais { border-color: var(--warning); background: var(--warning-bg-subtle); }
+.cc-porte--delais > i, .cc-tete.cc-tete--delais h1 > i.bi { color: var(--warning-strong); }
+.cc-porte--arnaques, .cc-tete--arnaques { border-color: var(--danger); background: var(--danger-bg-subtle); }
+.cc-porte--arnaques > i, .cc-tete.cc-tete--arnaques h1 > i.bi { color: var(--danger); }
+
+/* Tête colorée et titres de rubrique des deux pages. */
+.cc-tete { border-width: 2px; border-style: solid; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.cc-tete h1 { font-size: 1.6rem; margin: 0; font-weight: 800; color: var(--text-strong); }
+.cc-tete p { margin: .2rem 0 0; color: var(--text-soft); }
+.cc-titre2 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin: 1.4rem 0 .6rem; }
+
+/* Boutons de tri. */
+.cc-puces { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .9rem; }
+.cc-puce { border: 2px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-strong); border-radius: .5rem; padding: .4rem .75rem; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.cc-puce.actif { border-color: var(--accent-solide); background: var(--accent-solide); color: #fff; }
+
+/* Démarches à date fixe. */
+.cc-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .7rem; }
+.cc-date { display: flex; flex-direction: column; border: 2px dashed var(--warning); border-radius: .7rem; padding: .7rem .8rem; background: var(--bg-subtle); }
+.cc-date-reste { font-size: 1.5rem; font-weight: 800; color: var(--warning-strong); line-height: 1.2; }
+.cc-date strong { color: var(--text-strong); }
+.cc-date p { font-size: .88rem; margin: .25rem 0 .5rem; }
+.cc-date button { margin-top: auto; align-self: flex-start; }
+
+/* Une carte par délai : gros chiffre coloré selon l'urgence, toujours doublé d'un libellé écrit. */
+.cc-delai { display: flex; border: 1px solid var(--border); border-radius: .8rem; overflow: hidden; margin-bottom: .7rem; background: var(--bg-subtle); }
+.cc-delai-chiffre { flex: 0 0 6.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .7rem .3rem; border-right: 4px solid; }
+.cc-delai-chiffre b { font-size: 2.1rem; line-height: 1.05; }
+.cc-delai-chiffre small { font-weight: 700; font-size: .85rem; line-height: 1.15; }
+.cc-delai-chiffre em { font-style: normal; font-size: .68rem; font-weight: 800; text-transform: uppercase; margin-top: .4rem; }
+.cc-delai--court .cc-delai-chiffre { background: var(--danger-bg-subtle); border-color: var(--danger); color: var(--danger); }
+.cc-delai--moyen .cc-delai-chiffre { background: var(--warning-bg-subtle); border-color: var(--warning); color: var(--warning-strong); }
+.cc-delai--long .cc-delai-chiffre { background: var(--accent-bg-subtle); border-color: var(--accent); color: var(--accent); }
+.cc-delai-corps { flex: 1; min-width: 0; padding: .7rem .9rem; }
+.cc-delai-corps h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .25rem; color: var(--text-strong); }
+.cc-delai-corps p { font-size: .9rem; margin: 0 0 .35rem; }
+.cc-delai-depuis { font-size: .82rem; color: var(--text-muted); }
+.cc-delai-bas { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .35rem 0 0 !important; }
+@media (max-width: 420px) { .cc-delai-chiffre { flex-basis: 5.2rem; } .cc-delai-chiffre b { font-size: 1.7rem; } }
+
+/* Arnaques : trois gestes, le bouton « J'ai déjà donné », puis une carte par piège. */
+.cc-reflexes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .6rem; }
+.cc-reflexe { border: 1px solid var(--border-strong); border-radius: .7rem; padding: .8rem; text-align: center; background: var(--bg-subtle); }
+.cc-reflexe i { display: block; font-size: 2rem; color: var(--danger); }
+.cc-reflexe strong { display: block; color: var(--text-strong); }
+.cc-reflexe span { font-size: .85rem; }
+.cc-urgence { margin-top: .9rem; }
+.cc-urgence > summary { list-style: none; text-align: center; border-radius: .7rem; padding: .85rem 1rem; background: var(--danger); color: #fff; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+[data-theme="sombre"] .cc-urgence > summary { color: #1b212c; }
+.cc-urgence > summary::-webkit-details-marker, .cc-quefaire > summary::-webkit-details-marker { display: none; }
+.cc-urgence > summary > i.bi { color: inherit; }
+.cc-urgence-dedans { border: 2px solid var(--danger); border-radius: .7rem; padding: .9rem 1rem; margin-top: .6rem; background: var(--bg-subtle); }
+.cc-tel { display: inline-block; border: 2px solid var(--accent); border-radius: .5rem; padding: .4rem .8rem; font-weight: 800; text-decoration: none; }
+.cc-arnaque { border: 1px solid var(--border); border-radius: .8rem; margin-bottom: .8rem; background: var(--bg-subtle); overflow: hidden; }
+.cc-arnaque header { display: flex; gap: .7rem; align-items: center; padding: .7rem .9rem; background: var(--danger-bg-subtle); border-bottom: 1px solid var(--border); }
+.cc-arnaque header i { font-size: 1.6rem; color: var(--danger); }
+.cc-arnaque h3 { font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-strong); }
+.cc-arnaque-dedans { padding: .7rem .9rem; }
+.cc-bulle { border: 1px solid var(--border-strong); border-radius: .9rem .9rem .9rem .15rem; padding: .55rem .8rem; max-width: 30rem; margin: 0 0 .2rem; font-size: .92rem; background: var(--bg-card); }
+.cc-bulle mark { background: var(--warning-bg-subtle); color: var(--warning-strong); border-bottom: 2px solid var(--warning); padding: 0 .1rem; font-weight: 700; }
+.cc-legende { font-size: .75rem; color: var(--text-muted); font-style: italic; margin-bottom: .55rem; }
+.cc-quefaire > summary { list-style: none; display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: .4rem; padding: .35rem .9rem; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.cc-quefaire[open] > summary { margin-bottom: .6rem; background: var(--accent-bg-subtle); }
+.cc-urgence > summary:focus-visible, .cc-quefaire > summary:focus-visible, .cc-puce:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 .comprendre-le-cadre-signaler { border-top: 1px solid var(--border); padding-top: .8rem; }
 /* Lecture visuelle (consigne 422, Denis) : « Signaler une erreur ou un changement » est à DROITE et d'une couleur à part (ambre, celle de l'attention), pour ne pas se confondre avec « Ouvrir cette source » (bouton à bord bleu) ni avec les boutons pleins qui mènent vers « Comprendre le cadre ». */
 .comprendre-le-cadre-signaler { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; }

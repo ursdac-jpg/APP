@@ -9,7 +9,7 @@ statut: actif
 frein: false
 verifie_le: 2026-12-16
 delai:
-  - "Créer son activité | 60 jours pour demander | Vous créez une micro-entreprise | La demande d'ACRE (cotisations réduites au démarrage) se dépose à l'Urssaf dans les 60 jours. Elle n'est plus automatique."
+  - "Créer ou se former | 60 jours pour demander | Vous créez une micro-entreprise | La demande d'ACRE (cotisations réduites au démarrage) se dépose à l'Urssaf dans les 60 jours. Elle n'est plus automatique. | le début de l’activité"
 lexique:
   - terme: "ACRE"
     definition: "aide aux créateurs ou repreneurs d’entreprise : une exonération d’une partie des cotisations sociales la première année"

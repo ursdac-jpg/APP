@@ -2491,3 +2491,9 @@ Symptôme : « tous les modèles essayés » alors que le CV d'essai n'avait ni 
 - **Symptôme** : une vingtaine des 1 920 textes de métiers disaient comment entrer dans le métier sans citer une pièce que la fiche officielle rend obligatoire (casier, habilitation, certificat) ; les essais étaient verts.
 - **Cause** : écriture par lots ; les essais ne contrôlent que la forme.
 - **Règle** : après une écriture en série à partir de données, recouper par programme le texte avec la source (diplômes, obligations, chiffres, conditions de travail) avant de dire que c’est fini.
+
+## 9.336 Deux textes de maquette plus larges que la fiche, et une bande de titre qui avalait le « Vous êtes ici » (2026-12-26)
+
+- **Symptôme** : la maquette annonçait la prime de déménagement sans la condition des trois enfants, et « jusqu'au 1er avril » pour une démarche à faire AVANT le 1er avril ; à l'écran, la nouvelle bande de titre attirait le « Vous êtes ici » à côté du titre et élargissait la page.
+- **Cause** : phrase raccourcie sans relire la rubrique « Pour qui » ; « avant le » recopié en « jusqu'au » ; `ordonnerEnteteModule()` (js/app.js) place le chemin après le bloc du titre seulement s'il ne contient que des H1 et des P.
+- **Règle** : un résumé d'une ligne garde la condition qui exclut du monde ; « avant le X » donne pour dernier jour la veille de X ; une bande de titre sur mesure ne contient que le H1 et des paragraphes.

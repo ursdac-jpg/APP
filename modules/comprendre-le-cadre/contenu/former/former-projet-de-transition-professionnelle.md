@@ -9,7 +9,7 @@ statut: actif
 frein: false
 verifie_le: 2026-12-15
 delai:
-  - "Se former | 120 jours avant le début | Vous voulez suivre une longue formation en une fois, à temps plein, avec un projet de transition professionnelle | Il faut demander l'autorisation d'absence à votre employeur au plus tard cent vingt jours avant le début de la formation."
+  - "Créer ou se former | 120 jours avant le début | Vous voulez suivre une longue formation en une fois, à temps plein, avec un projet de transition professionnelle | Il faut demander l'autorisation d'absence à votre employeur au plus tard cent vingt jours avant le début de la formation."
 lexique:
   - terme: "projet de transition professionnelle"
     definition: "congé qui permet à un salarié de suivre une formation certifiante pour changer de métier, en gardant son contrat de travail et une rémunération"

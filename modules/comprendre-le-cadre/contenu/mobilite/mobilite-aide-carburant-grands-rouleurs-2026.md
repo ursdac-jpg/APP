@@ -33,6 +33,8 @@ revisions:
 phrase_generale: "Pour amoindrir l’effet de la hausse du prix du carburant, l’État verse une aide aux personnes qui font beaucoup de kilomètres pour travailler. Elle est renouvelée par périodes : vérifiez la période en cours sur le site des impôts."
 maj_resume: "2026-12-15 : la fiche sur l’aide carburant des grands rouleurs est refaite au nouveau format."
 collecte: mobilite.collecte.md
+date_limite:
+  - "2026-12-31 | Aide carburant pour les longs trajets de travail | Si vous ne l’avez jamais reçue, demandez-la sur le site des impôts. Des conditions de revenus s’appliquent."
 ---
 
 L’aide est renouvelée pour les mois d’octobre, novembre et décembre 2026 : **100 euros** pour cette période (50 euros auparavant), avec un plafond de ressources relevé à **22 770 euros** (16 880 euros auparavant).

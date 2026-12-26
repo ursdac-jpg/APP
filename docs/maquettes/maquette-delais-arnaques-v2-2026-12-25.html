@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maquette : délais et arnaques, nouvelle présentation</title>
+<link href="../../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../modules/comprendre-le-cadre/comprendre-le-cadre.css">
+<style>
+  /* Réglages de la maquette (hors application). */
+  .m-barre { position: sticky; top: 0; z-index: 900; background: #1b212c; color: #fff; padding: .5rem .8rem; display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; font-size: .85rem; }
+  .m-barre button { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; border-radius: 4px; padding: .25rem .7rem; cursor: pointer; }
+  .m-barre button.actif { background: #ffc94d; color: #1b212c; border-color: #ffc94d; font-weight: 700; }
+  #btnRouvrir { position: fixed; top: .4rem; right: .4rem; z-index: 901; display: none; background: var(--bg-subtle); }
+  .m-page { max-width: 900px; margin: 0 auto; padding: 1rem 14px 3rem; }
+  .m-ecran { display: none; }
+  .m-ecran.visible { display: block; }
+  .m-info { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: #1b212c; color: #fff; padding: .5rem 1rem; border-radius: 6px; font-size: .9rem; display: none; z-index: 950; max-width: 90%; }
+
+  /* ---- Styles proposés pour l'application ---- */
+  .pnrr-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem; }
+  .pnrr-porte { display: flex; gap: .9rem; align-items: center; text-align: left; width: 100%; border: 2px solid; border-radius: .9rem; padding: 1rem 1.1rem; color: inherit; cursor: pointer; }
+  .pnrr-porte > i { font-size: 2.6rem; flex: none; }
+  .pnrr-porte strong { display: block; font-size: 1.15rem; color: var(--text-strong); }
+  .pnrr-porte span { display: block; font-size: .9rem; color: var(--text-soft); }
+  .pnrr-porte .pnrr-compte { display: inline-block; margin-top: .45rem; font-weight: 700; font-size: .82rem; padding: .15rem .55rem; border-radius: .3rem; background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text-strong); }
+  .pnrr-porte--delais { border-color: var(--warning); background: var(--warning-bg-subtle); }
+  .pnrr-porte--delais > i { color: var(--warning-strong); }
+  .pnrr-porte--arnaques { border-color: var(--danger); background: var(--danger-bg-subtle); }
+  .pnrr-porte--arnaques > i { color: var(--danger); }
+  .pnrr-porte:focus-visible, .pnrr-porte:hover { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .pnrr-tete { display: flex; gap: .9rem; align-items: center; border-radius: .9rem; padding: 1rem 1.1rem; border: 2px solid; margin-bottom: 1rem; }
+  .pnrr-tete i { font-size: 2.4rem; flex: none; }
+  .pnrr-tete h1 { font-size: 1.6rem; margin: 0; font-weight: 800; color: var(--text-strong); }
+  .pnrr-tete p { margin: .2rem 0 0; color: var(--text-soft); }
+  .pnrr-tete--delais { border-color: var(--warning); background: var(--warning-bg-subtle); }
+  .pnrr-tete--delais i { color: var(--warning-strong); }
+  .pnrr-tete--arnaques { border-color: var(--danger); background: var(--danger-bg-subtle); }
+  .pnrr-tete--arnaques i { color: var(--danger); }
+  .pnrr-titre2 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin: 1.4rem 0 .6rem; }
+
+  .pnrr-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .7rem; }
+  .pnrr-date { border: 2px dashed var(--warning); border-radius: .7rem; padding: .7rem .8rem; background: var(--bg-subtle); display: flex; flex-direction: column; }
+  .pnrr-reste { font-size: 1.5rem; font-weight: 800; color: var(--warning-strong); line-height: 1.2; }
+  .pnrr-date strong { color: var(--text-strong); }
+  .pnrr-date p { font-size: .88rem; margin: .25rem 0 .5rem; }
+  .pnrr-date button { margin-top: auto; align-self: flex-start; }
+
+  .pnrr-puces { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .9rem; }
+  .pnrr-puce { border: 2px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-strong); border-radius: .5rem; padding: .4rem .75rem; font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .pnrr-puce.actif { border-color: var(--accent-solide); background: var(--accent-solide); color: #fff; }
+
+  .pnrr-delai { display: flex; border: 1px solid var(--border); border-radius: .8rem; overflow: hidden; margin-bottom: .7rem; background: var(--bg-subtle); }
+  .pnrr-chiffre { flex: 0 0 6.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .7rem .3rem; border-right: 4px solid; }
+  .pnrr-chiffre b { font-size: 2.1rem; line-height: 1.05; }
+  .pnrr-chiffre small { font-weight: 700; line-height: 1.15; }
+  .pnrr-chiffre em { font-style: normal; font-size: .68rem; font-weight: 800; text-transform: uppercase; margin-top: .4rem; }
+  .pnrr-delai--court .pnrr-chiffre { background: var(--danger-bg-subtle); border-color: var(--danger); color: var(--danger); }
+  .pnrr-delai--moyen .pnrr-chiffre { background: var(--warning-bg-subtle); border-color: var(--warning); color: var(--warning-strong); }
+  .pnrr-delai--long .pnrr-chiffre { background: var(--accent-bg-subtle); border-color: var(--accent); color: var(--accent); }
+  .pnrr-corps { flex: 1; min-width: 0; padding: .7rem .9rem; }
+  .pnrr-corps h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .25rem; color: var(--text-strong); }
+  .pnrr-corps p { font-size: .9rem; margin: 0 0 .35rem; }
+  .pnrr-depuis { font-size: .82rem; color: var(--text-muted); }
+  .pnrr-ajout { display: none; font-size: .7rem; font-weight: 800; text-transform: uppercase; border: 1px solid var(--success); color: var(--success); border-radius: .25rem; padding: 0 .3rem; margin-left: .3rem; vertical-align: middle; }
+  body.voir-ajouts .pnrr-ajout { display: inline-block; }
+
+  .pnrr-reflexes { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
+  .pnrr-reflexe { border: 1px solid var(--border-strong); border-radius: .7rem; padding: .8rem; text-align: center; background: var(--bg-subtle); }
+  .pnrr-reflexe i { font-size: 2rem; color: var(--danger); display: block; }
+  .pnrr-reflexe strong { color: var(--text-strong); }
+  .pnrr-urgence-btn { width: 100%; margin-top: .9rem; border: 0; border-radius: .7rem; padding: .85rem 1rem; background: var(--danger); color: #fff; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+  [data-theme="sombre"] .pnrr-urgence-btn { color: #1b212c; }
+  .pnrr-urgence { display: none; border: 2px solid var(--danger); border-radius: .7rem; padding: .9rem 1rem; margin-top: .6rem; background: var(--bg-subtle); }
+  .pnrr-urgence.visible { display: block; }
+  .pnrr-tel { display: inline-block; border: 2px solid var(--accent); border-radius: .5rem; padding: .4rem .8rem; font-weight: 800; text-decoration: none; margin: .2rem 0; }
+
+  .pnrr-arnaque { border: 1px solid var(--border); border-radius: .8rem; margin-bottom: .8rem; background: var(--bg-subtle); overflow: hidden; }
+  .pnrr-arnaque header { display: flex; gap: .7rem; align-items: center; padding: .7rem .9rem; background: var(--danger-bg-subtle); border-bottom: 1px solid var(--border); }
+  .pnrr-arnaque header i { font-size: 1.6rem; color: var(--danger); }
+  .pnrr-arnaque h3 { font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-strong); }
+  .pnrr-arnaque .pnrr-dedans { padding: .7rem .9rem; }
+  .pnrr-bulle { border: 1px solid var(--border-strong); border-radius: .9rem .9rem .9rem .15rem; padding: .55rem .8rem; max-width: 30rem; margin: 0 0 .2rem; font-size: .92rem; }
+  .pnrr-bulle mark { background: var(--warning-bg-subtle); color: var(--warning-strong); border-bottom: 2px solid var(--warning); padding: 0 .1rem; font-weight: 700; }
+  .pnrr-legende { font-size: .75rem; color: var(--text-muted); font-style: italic; margin-bottom: .55rem; }
+  .pnrr-suite { display: none; margin-top: .6rem; font-size: .9rem; }
+  .pnrr-arnaque.ouverte .pnrr-suite { display: block; }
+  .pnrr-arnaque--a-ecrire { border: 2px dashed var(--border-strong); }
+  .pnrr-btn { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: .4rem; padding: .3rem .8rem; font-weight: 600; font-size: .88rem; cursor: pointer; text-decoration: none; display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="m-barre" id="barre">
+  <strong>Maquette</strong>
+  <button type="button" data-ecran="accueil" class="actif">1. Accueil du module</button>
+  <button type="button" data-ecran="delais">2. Délais</button>
+  <button type="button" data-ecran="arnaques">3. Arnaques</button>
+  <button type="button" id="btnTheme">Mode sombre</button>
+  <button type="button" id="btnTel">Largeur téléphone</button>
+  <button type="button" id="btnAjouts">Montrer les ajouts</button>
+  <button type="button" id="btnFermer" aria-label="Fermer les réglages">✕</button>
+</div>
+<button type="button" class="m-rouvrir pnrr-btn" id="btnRouvrir">Réglages</button>
+
+<div class="m-page" id="page">
+
+  <!-- 1. Accueil -->
+  <section class="m-ecran visible" id="e-accueil">
+    <div class="comprendre-le-cadre-une-bloc">
+      <button type="button" class="comprendre-le-cadre-une" data-info="Cette carte existe déjà : elle ne change pas.">
+        <i class="bi bi-megaphone comprendre-le-cadre-une-icone"></i>
+        <span class="comprendre-le-cadre-une-texte"><strong>Ce qui a changé récemment</strong><span>Les changements officiels repérés dans tous les rayons, datés et sourcés.</span></span>
+        <span class="comprendre-le-cadre-une-cta">Voir ce qui a changé <i class="bi bi-chevron-right"></i></span>
+      </button>
+    </div>
+    <h2 class="pnrr-titre2">Pour ne rien rater</h2>
+    <div class="pnrr-grille">
+      <button type="button" class="pnrr-porte pnrr-porte--delais" data-aller="delais">
+        <i class="bi bi-hourglass-split"></i>
+        <span><strong>Délais à ne pas rater</strong><span>Le temps qu'il vous reste pour agir, sans perdre un droit.</span><span class="pnrr-compte" id="compteDelais"></span></span>
+      </button>
+      <button type="button" class="pnrr-porte pnrr-porte--arnaques" data-aller="arnaques">
+        <i class="bi bi-shield-exclamation"></i>
+        <span><strong>Alertes arnaques</strong><span>Un message ou un appel vous paraît étrange ? Comparez ici.</span><span class="pnrr-compte" id="compteArnaques"></span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. Délais -->
+  <section class="m-ecran" id="e-delais">
+    <div class="pnrr-tete pnrr-tete--delais">
+      <i class="bi bi-hourglass-split"></i>
+      <div><h1>Délais à ne pas rater</h1><p>Un délai manqué est parfois impossible à rattraper. La date écrite sur votre courrier compte toujours en premier.</p></div>
+    </div>
+    <h2 class="pnrr-titre2">Avant une date précise</h2>
+    <div class="pnrr-dates" id="dates"></div>
+    <h2 class="pnrr-titre2">Que vous arrive-t-il ?</h2>
+    <div class="pnrr-puces" id="pucesDelais"></div>
+    <div id="listeDelais" aria-live="polite"></div>
+    <div class="comprendre-le-cadre-signaler mt-4"><p class="small mb-2">Un délai qui a changé ou qui manque ? Dites-le nous : cela aide les autres.</p><button type="button" class="pnrr-btn" data-info="Ouvre le formulaire de signalement qui existe déjà."><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button></div>
+  </section>
+
+  <!-- 3. Arnaques -->
+  <section class="m-ecran" id="e-arnaques">
+    <div class="pnrr-tete pnrr-tete--arnaques">
+      <i class="bi bi-shield-exclamation"></i>
+      <div><h1>Alertes arnaques</h1><p>Cela arrive à beaucoup de monde. Vous avez le droit de raccrocher, sans vous justifier.</p></div>
+    </div>
+    <div class="pnrr-reflexes">
+      <div class="pnrr-reflexe"><i class="bi bi-hand-index"></i><strong>Je ne clique pas</strong><br><span class="small">sur un lien reçu</span></div>
+      <div class="pnrr-reflexe"><i class="bi bi-lock"></i><strong>Je ne donne rien</strong><br><span class="small">ni code, ni argent</span></div>
+      <div class="pnrr-reflexe"><i class="bi bi-search"></i><strong>Je vérifie moi-même</strong><br><span class="small">sur le site officiel</span></div>
+    </div>
+    <button type="button" class="pnrr-urgence-btn" id="btnUrgence" aria-expanded="false"><i class="bi bi-exclamation-triangle"></i> J'ai déjà donné de l'argent ou mes codes</button>
+    <div class="pnrr-urgence" id="urgence">
+      <ol class="mb-2">
+        <li><strong>Appelez votre banque</strong> tout de suite.</li>
+        <li>Faites <strong>opposition</strong> si votre carte ou vos chèques sont utilisés.</li>
+        <li>Carte encore avec vous : signalez la fraude sur <strong>Perceval</strong>.</li>
+        <li>Contenu trompeur sur internet : signalez-le sur <strong>Pharos</strong>.</li>
+        <li><strong>Portez plainte</strong> et gardez toutes les preuves.</li>
+      </ol>
+      <p class="mb-1">Pour être conseillé, gratuitement :</p>
+      <a class="pnrr-tel" href="tel:0805805817"><i class="bi bi-telephone"></i> 0 805 805 817</a>
+      <p class="small text-muted mb-2">Info Escroqueries, du lundi au vendredi, de 9 h à 18 h 30.</p>
+      <button type="button" class="pnrr-btn" data-info="Ouvre la fiche « Victime d'une arnaque »."><i class="bi bi-journal-text"></i> Lire la fiche complète</button>
+    </div>
+    <h2 class="pnrr-titre2">Reconnaître le piège</h2>
+    <div class="pnrr-puces" id="pucesArnaques"></div>
+    <div id="listeArnaques" aria-live="polite"></div>
+    <div class="comprendre-le-cadre-signaler mt-4"><p class="small mb-2">Une arnaque qui n'est pas ici ? Dites-le nous : cela aide les autres.</p><button type="button" class="pnrr-btn" data-info="Ouvre le formulaire de signalement qui existe déjà."><i class="bi bi-flag"></i> Signaler une erreur ou un changement</button></div>
+  </section>
+</div>
+<div class="m-info" id="info" role="status"></div>
+
+<script>
+// Délais : n = gros chiffre, u = unité, j = durée en jours (classement), t = situation, neuf = ajout proposé.
+var DELAIS = [
+  {n:'24',u:'heures',j:1,t:'sante',s:'Vous avez un accident au travail',r:'Prévenez votre employeur. Il déclare l\'accident à la caisse.',neuf:1},
+  {n:'48',u:'heures',j:2,t:'sante',s:'Vous êtes en arrêt maladie',r:'Envoyez l\'arrêt à votre employeur et à votre caisse d\'assurance maladie.',neuf:1},
+  {n:'3',u:'jours ouvrés',j:4,t:'argent',s:'Une banque a refusé de vous ouvrir un compte',r:'Quand la Banque de France en désigne une, elle envoie la liste des pièces sous ce délai, puis ouvre le compte sous ce même délai.'},
+  {n:'14',u:'jours',j:14,t:'argent',s:'Vous avez signé un crédit à la consommation',r:'Vous pouvez encore changer d\'avis.',d:'la remise des informations obligatoires du contrat',neuf:1},
+  {n:'15',u:'jours',j:15,t:'emploi',s:'Vous avez signé une rupture conventionnelle',r:'Vous pouvez encore changer d\'avis (jours calendaires).',d:'la signature',neuf:1},
+  {n:'15',u:'jours',j:15,t:'contester',s:'Vous n\'êtes pas d\'accord avec l\'avis du médecin du travail',r:'Vous pouvez le contester devant le conseil de prud\'hommes.',d:'la remise de l\'avis'},
+  {n:'15',u:'jours',j:15,t:'argent',s:'Votre dossier de surendettement est jugé irrecevable',r:'Faites un recours par courrier à la Banque de France.',neuf:1},
+  {n:'21',u:'jours',j:21,t:'emploi',s:'Un contrat de sécurisation professionnelle vous est proposé',r:'Sans réponse dans ce délai, vous êtes considéré comme ayant refusé.'},
+  {n:'1',u:'mois',j:30,t:'famille',s:'Un proche salarié est décédé : capital décès',r:'La personne prioritaire a ce délai pour le demander et garder sa priorité.',neuf:1},
+  {n:'1',u:'mois',j:30,t:'retraite',s:'Votre employeur vous demande si vous voulez partir à la retraite',r:'Vous avez ce délai pour répondre.',neuf:1},
+  {n:'1',u:'mois avant',j:30,t:'famille',s:'Vous prenez un congé de paternité',r:'Prévenez votre employeur.',d:'la date prévue de la naissance',neuf:1},
+  {n:'60',u:'jours',j:60,t:'creer',s:'Vous créez une micro-entreprise',r:'L\'ACRE se demande à l\'Urssaf.',d:'le début de l\'activité'},
+  {n:'2',u:'mois',j:61,t:'contester',s:'Vous n\'êtes pas d\'accord avec une décision d\'une administration',r:'En règle générale. Le délai écrit sur le courrier passe avant.',neuf:1},
+  {n:'2',u:'mois',j:61,t:'contester',s:'France Travail vous réclame un trop-perçu',r:'Contestez par écrit. Vient ensuite le médiateur.',neuf:1},
+  {n:'2',u:'mois',j:61,t:'sante',s:'La MDPH refuse votre demande',r:'Recours à la MDPH avec la décision, puis 2 mois pour saisir le tribunal.',d:'la réception de la décision',neuf:1},
+  {n:'2',u:'mois',j:61,t:'logement',s:'Votre demande de logement prioritaire (DALO) est refusée',r:'2 mois pour contester, 4 mois pour saisir le tribunal.'},
+  {n:'3',u:'mois',j:90,t:'famille',s:'Vous reprenez un emploi ou une formation et vous faites garder votre enfant',r:'Demandez l\'aide à la garde à France Travail.',d:'la reprise ou l\'entrée en formation'},
+  {n:'3',u:'mois avant',j:91,t:'logement',s:'Alternance : aide au loyer Mobili-Jeune',r:'La demande se fait aussi jusqu\'à 5 mois après le début du contrat.',neuf:1},
+  {n:'120',u:'jours avant',j:120,t:'creer',s:'Longue formation à temps plein avec un projet de transition professionnelle',r:'Demandez l\'autorisation d\'absence à votre employeur.',d:'le début de la formation'},
+  {n:'6',u:'mois',j:180,t:'emploi',s:'Vous avez signé le reçu pour solde de tout compte',r:'Vous pouvez le contester par lettre recommandée.',d:'la signature',neuf:1},
+  {n:'6',u:'mois',j:181,t:'emploi',s:'Vous démissionnez pour une reconversion acceptée',r:'Inscrivez-vous à France Travail et demandez l\'allocation.',d:'la décision de la commission',neuf:1},
+  {n:'6',u:'mois',j:182,t:'logement',s:'Vous avez déménagé : prime de déménagement',r:'Envoyez le dossier à la Caf ou à la MSA.',d:'le déménagement',neuf:1},
+  {n:'9',u:'mois',j:270,t:'famille',s:'Un enfant est né ou arrivé dans votre foyer',r:'Le congé supplémentaire de naissance doit commencer dans ce délai.',d:'la naissance ou l\'arrivée de l\'enfant'},
+  {n:'12',u:'mois',j:365,t:'emploi',s:'Votre contrat est terminé : allocation chômage',r:'Inscrivez-vous dès le lendemain, et au plus tard dans ce délai.',d:'la fin du contrat',neuf:1},
+  {n:'12',u:'mois',j:365,t:'creer',s:'Vous arrêtez votre activité d\'indépendant',r:'Inscrivez-vous à France Travail pour l\'allocation.',d:'l\'arrêt de l\'activité',neuf:1},
+  {n:'12',u:'mois ou plus',j:366,t:'contester',s:'Vous avez un litige avec votre employeur',r:'12 mois après un licenciement, 2 ans pour le contrat, 3 ans pour des salaires.'},
+  {n:'1',u:'an',j:367,t:'etranger',s:'Vous avez un permis de conduire étranger à échanger',r:'Passé ce délai, l\'échange n\'est plus possible.',d:'votre résidence normale en France',neuf:1}
+];
+var THEMES_DELAIS = {tous:'Tous',emploi:'Emploi et chômage',sante:'Santé et handicap',contester:'Contester',argent:'Argent',famille:'Famille',logement:'Logement',creer:'Créer ou se former',retraite:'Retraite',etranger:'Venu de l\'étranger'};
+
+// Dates fixes : disparaissent d'elles-mêmes après la date.
+var DATES = [
+  {f:'2026-12-31',s:'Chèque énergie 2026 non reçu',r:'En ligne avant le 31/12 à midi. Le site est fermé du 24/12 à midi au 28/12 à 8 h.'},
+  {f:'2026-12-31',s:'Aide carburant pour les gros rouleurs',r:'Demande sur le site des impôts jusqu\'au 31/12/2026, sous conditions.'},
+  {f:'2026-12-31',s:'Ancienne carte d\'invalidité ou de stationnement',r:'Elle n\'est plus valable après cette date : demandez la nouvelle carte.'},
+  {f:'2027-04-01',s:'Aide du Département pour les jeunes (Haute-Vienne)',r:'À demander avant le 01/04/2027. Affichée seulement pour le 87.'}
+];
+
+var ARNAQUES = [
+  {t:'emploi',i:'bi-mortarboard',h:'Faux conseiller « compte formation »',m:'Votre solde de formation <mark>expire ce soir</mark>. <mark>Donnez-moi vos identifiants</mark> et je le sauve.',p:'La Caisse des Dépôts ne demande jamais vos données personnelles et ne fait jamais d\'offre commerciale.',q:'Ne donnez rien. Identifiants déjà donnés : changez le mot de passe et gardez les preuves.',o:'Sur le site du compte formation, ou sur SignalConso.'},
+  {t:'telephone',i:'bi-telephone',h:'Appel commercial que vous n\'avez pas accepté',m:'Bonjour, nous avons une offre pour vous. <mark>Dites juste « oui »</mark> et nous envoyons le contrat.',p:'Depuis le 11/08/2026, ce démarchage est interdit sans votre accord préalable.',q:'Ne confirmez rien. Un contrat conclu ainsi n\'est pas valable.',o:'Sur SignalConso. Bloctel n\'existe plus.'},
+  {t:'aides',i:'bi-cash-coin',h:'Fausse « aide exceptionnelle » de la Caf',m:'CAF : <mark>aide exceptionnelle de 1 366 €</mark>. <mark>Cliquez ici</mark> avant vendredi.',p:'Une vraie aide s\'annonce sur les sites officiels, pas par une publication ou un lien reçu.',q:'Ne cliquez pas. Vérifiez sur caf.fr ou mesdroitssociaux.gouv.fr.',o:'Coordonnées bancaires déjà données : appelez votre banque.',neuf:1},
+  {t:'argent',i:'bi-bank',h:'Faux site ou faux conseiller de votre banque',m:'Une opération suspecte est en cours. <mark>Donnez le code reçu par SMS</mark> pour l\'annuler.',p:'Un faux site ou un faux appel cherche à obtenir vos codes.',q:'Raccrochez, puis appelez vous-même votre banque. Paiement parti sans votre accord : la banque doit d\'abord rembourser.',o:'Banque, Perceval, Info Escroqueries au 0 805 805 817.',neuf:1},
+  {t:'emploi',i:'bi-briefcase',h:'Fausse offre d\'emploi',m:'Votre CV nous plaît ! <mark>2 800 € à domicile</mark>. <mark>Payez 49 €</mark> pour le kit de démarrage.',src:'https://www.francetravail.fr/candidat/soyez-vigilants/fausses-offres-d-emploi.html',neuf:1},
+  {t:'aides',i:'bi-envelope',h:'Faux message de l\'Assurance Maladie ou des impôts',m:'Votre carte Vitale doit être renouvelée. <mark>Cliquez</mark> et <mark>payez 0,99 €</mark> de frais.',src:'https://www.economie.gouv.fr/particuliers/faux-courriels-appels-administration-usurpation',neuf:1},
+  {t:'logement',i:'bi-house',h:'Fausse annonce de logement',m:'Je suis à l\'étranger. <mark>Envoyez la caution avant la visite</mark> et je vous poste les clés.',src:'https://www.banque-france.fr/fr/vous-avez-ete-victime-dune-arnaque-la-location-immobiliere-la-banque-de-france-vous-informe-sur-les',neuf:1}
+];
+var THEMES_ARNAQUES = {tous:'Toutes',emploi:'Emploi et formation',aides:'Aides et administrations',argent:'Banque',logement:'Logement',telephone:'Téléphone'};
+
+var filtreD = 'tous', filtreA = 'tous';
+function $(id){ return document.getElementById(id); }
+function info(texte){ var e=$('info'); e.textContent=texte; e.style.display='block'; clearTimeout(info.t); info.t=setTimeout(function(){e.style.display='none';},2600); }
+function joursRestants(iso){ var p=iso.split('-'), a=new Date(), b=new Date(+p[0],+p[1]-1,+p[2]); return Math.round((b-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000); }
+function dateFr(iso){ return iso.split('-').reverse().join('/'); }
+var datesValides = DATES.filter(function(d){ return joursRestants(d.f) >= 0; });
+
+function puces(boite, themes, actif, attr){
+  $(boite).innerHTML = Object.keys(themes).map(function(k){
+    return '<button type="button" class="pnrr-puce'+(k===actif?' actif':'')+'" aria-pressed="'+(k===actif)+'" '+attr+'="'+k+'">'+themes[k]+'</button>';
+  }).join('');
+}
+function rendreDelais(){
+  puces('pucesDelais', THEMES_DELAIS, filtreD, 'data-fd');
+  $('listeDelais').innerHTML = DELAIS.filter(function(d){ return filtreD==='tous'||d.t===filtreD; }).sort(function(a,b){ return a.j-b.j; }).map(function(d){
+    var c = d.j<=21 ? ['court','Très court'] : d.j<=90 ? ['moyen','Assez court'] : ['long','À prévoir'];
+    return '<article class="pnrr-delai pnrr-delai--'+c[0]+'"><div class="pnrr-chiffre"><b>'+d.n+'</b><small>'+d.u+'</small><em>'+c[1]+'</em></div><div class="pnrr-corps">'+
+      '<h3>'+d.s+(d.neuf?'<span class="pnrr-ajout">ajout</span>':'')+'</h3><p>'+d.r+'</p>'+
+      (d.d?'<p class="pnrr-depuis"><i class="bi bi-calendar-event"></i> Compté à partir de : '+d.d+'</p>':'')+
+      '<button type="button" class="pnrr-btn" data-info="Ouvre la fiche qui explique tout."><i class="bi bi-journal-text"></i> Lire la fiche</button></div></article>';
+  }).join('');
+}
+function rendreDates(){
+  $('dates').innerHTML = datesValides.map(function(d){
+    var n = joursRestants(d.f);
+    return '<div class="pnrr-date"><span class="pnrr-reste">'+(n===0?'Dernier jour':'Encore '+n+' jour'+(n>1?'s':''))+'</span><strong>'+d.s+'<span class="pnrr-ajout">ajout</span></strong><span class="pnrr-depuis">Jusqu\'au '+dateFr(d.f)+'</span><p>'+d.r+'</p><button type="button" class="pnrr-btn" data-info="Ouvre la fiche qui explique tout."><i class="bi bi-journal-text"></i> Lire la fiche</button></div>';
+  }).join('');
+}
+function rendreArnaques(){
+  puces('pucesArnaques', THEMES_ARNAQUES, filtreA, 'data-fa');
+  $('listeArnaques').innerHTML = ARNAQUES.filter(function(a){ return filtreA==='tous'||a.t===filtreA; }).map(function(a){
+    return '<article class="pnrr-arnaque'+(a.src?' pnrr-arnaque--a-ecrire':'')+'"><header><i class="bi '+a.i+'"></i><h3>'+a.h+(a.neuf?'<span class="pnrr-ajout">ajout</span>':'')+'</h3></header><div class="pnrr-dedans">'+
+      '<p class="pnrr-bulle">'+a.m+'</p><p class="pnrr-legende">Exemple inventé, pour reconnaître le piège.</p>'+
+      (a.src
+        ? '<p class="small mb-2">Conseils à écrire après lecture de la page officielle.</p><a class="pnrr-btn" href="'+a.src+'" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Ouvrir la page officielle repérée</a>'
+        : '<button type="button" class="pnrr-btn" data-ouvrir aria-expanded="false">Que faire ?</button><div class="pnrr-suite"><p><strong>Comment le reconnaître.</strong> '+a.p+'</p><p><strong>Quoi faire.</strong> '+a.q+'</p><p class="mb-0"><strong>Où signaler.</strong> '+a.o+'</p></div>')+
+      '</div></article>';
+  }).join('');
+}
+function aller(ecran){
+  document.querySelectorAll('.m-ecran').forEach(function(e){ e.classList.toggle('visible', e.id==='e-'+ecran); });
+  document.querySelectorAll('[data-ecran]').forEach(function(b){ b.classList.toggle('actif', b.dataset.ecran===ecran); });
+  window.scrollTo(0,0);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('button'); if(!b){ return; }
+  if(b.dataset.ecran){ aller(b.dataset.ecran); }
+  else if(b.dataset.aller){ aller(b.dataset.aller); }
+  else if(b.dataset.fd){ filtreD=b.dataset.fd; rendreDelais(); }
+  else if(b.dataset.fa){ filtreA=b.dataset.fa; rendreArnaques(); }
+  else if(b.hasAttribute('data-ouvrir')){ var o=b.closest('.pnrr-arnaque').classList.toggle('ouverte'); b.textContent=o?'Refermer':'Que faire ?'; b.setAttribute('aria-expanded',o); }
+  else if(b.id==='btnUrgence'){ var v=$('urgence').classList.toggle('visible'); b.setAttribute('aria-expanded',v); }
+  else if(b.id==='btnTheme'){ var s=document.documentElement.getAttribute('data-theme')==='sombre'; if(s){document.documentElement.removeAttribute('data-theme');}else{document.documentElement.setAttribute('data-theme','sombre');} b.textContent=s?'Mode sombre':'Mode clair'; }
+  else if(b.id==='btnTel'){ var t=$('page').style.maxWidth==='390px'; $('page').style.maxWidth=t?'':'390px'; b.classList.toggle('actif',!t); }
+  else if(b.id==='btnAjouts'){ b.classList.toggle('actif', document.body.classList.toggle('voir-ajouts')); }
+  else if(b.id==='btnFermer'){ $('barre').style.display='none'; $('btnRouvrir').style.display='block'; }
+  else if(b.id==='btnRouvrir'){ $('barre').style.display=''; b.style.display='none'; }
+  else if(b.dataset.info){ info(b.dataset.info); }
+});
+rendreDates(); rendreDelais(); rendreArnaques();
+$('compteDelais').textContent = DELAIS.length + ' délais et ' + datesValides.length + ' dates à venir';
+$('compteArnaques').textContent = ARNAQUES.length + ' pièges à connaître';
+</script>
+</body>
+</html>

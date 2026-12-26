@@ -40,6 +40,8 @@ revisions:
 phrase_generale: "Quand une facture d’énergie ne peut pas être payée, il existe deux sortes de protections : une aide pour payer, le chèque énergie, et des règles qui encadrent les coupures. La trêve hivernale interdit les coupures de gaz."
 maj_resume: "2026-12-23 : Le site du chèque énergie ferme du 24 au 28 décembre, puis à partir du 31 décembre à midi : faites votre demande avant."
 collecte: logement.collecte.md
+date_limite:
+  - "2026-12-31 | Vous n’avez pas reçu le chèque énergie 2026 et vous pensez y avoir droit | En ligne avant le 31/12 à midi, ou par courrier. Le site est fermé jusqu’au 28/12 à 8 h."
 ---
 
 Si vous êtes reconnu comme ayant droit, le chèque vous est envoyé **automatiquement** : vous n’avez rien à demander. Attention aux faux messages : aucune administration ne vous demandera vos coordonnées bancaires.

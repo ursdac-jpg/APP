@@ -1,0 +1,21 @@
+# Chantier : « Délais à ne pas rater » et « Alertes arnaques » (Comprendre le cadre)
+
+Demande de Denis du 25/12/2026 : enrichir les deux pages et leur donner un visuel différent des autres cartes.
+`[effort : haut]` - **état : codé et vérifié le 26/12/2026 (maquette validée par Denis). 6 alertes nouvelles validées par Denis le 26/12/2026 (« C'est bon »). Pas encore en ligne.**
+
+Maquette : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`
+
+## Fait le 26/12/2026
+- 27 délais (ligne `delai:` des fiches, 5e partie facultative : « compté à partir de ») et 4 dates à venir (nouvelle ligne `date_limite:`, fichier généré `donnees/dates-limites.json`, sortie automatique après la date, date locale montrée au seul département).
+- Nouvelle présentation des deux pages et des deux cartes de l'accueil du module (styles `cc-` dans `comprendre-le-cadre.css`).
+- 6 alertes écrites d'après des pages officielles, passées en `valide` dans `donnees/arnaques.txt` le 26/12/2026 (une future alerte reste `a-valider`, visible sur localhost seulement, jusqu'à la relecture de Denis). Deux colonnes ajoutées : famille et message d'exemple inventé.
+
+## À faire
+- [ ] Gestes « J'ai déjà donné » : recopiés de la fiche `juridique-aide-escroquerie` ; les changer aux deux endroits.
+
+## À trancher ou à chercher
+- « 3 jours ouvrés » (droit au compte) est un délai de la **banque** : le retirer de la page ? (décision de Denis)
+- Actualisation mensuelle France Travail : nos fiches la citent sans les dates.
+- Sinistre d'assurance, contestation d'une amende : aucun délai dans nos fiches.
+- Recoupement avec ChatGPT sans compte non fait (page bloquée le 25/12/2026).
+- La page « faux courriels de l'administration » d'economie.gouv.fr refuse la lecture automatique ; impots.gouv.fr était en maintenance : les alertes santé et impôts s'appuient sur cybermalveillance.gouv.fr.

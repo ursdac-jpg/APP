@@ -11,7 +11,7 @@
 // Clés dont la valeur s'écrit entre guillemets, clés en liste (une ligne « - » par élément, éléments entre guillemets ou non).
 const CLES_TEXTE_GUILLEMETS = ['titre', 'pour_qui', 'periode', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'retire_raison', 'abandon_explication'];
 const CLES_TEXTE_BRUT = ['id', 'rayon', 'territoire', 'statut', 'verifie_le', 'chiffres_verifie_le', 'collecte', 'type', 'publie_le', 'retire_le', 'abandonne_le', 'remplace_par', 'frein'];
-const CLES_LISTES = { sources: false, structures: false, voir_aussi_lexique: false, ce_qui_change_souvent: true, chiffres: true, revisions: true, delai: false };
+const CLES_LISTES = { sources: false, structures: false, voir_aussi_lexique: false, ce_qui_change_souvent: true, chiffres: true, revisions: true, delai: false, date_limite: false };
 // Clés qu'une personne peut modifier depuis l'outil (id, rayon, collecte restent verrouillés).
 const CLES_MODIFIABLES = ['titre', 'pour_qui', 'tags', 'territoire', 'statut', 'frein', 'verifie_le', 'lexique', 'voir_aussi_lexique', 'voir_aussi_chiffres', 'phrase_generale', 'maj_resume', 'sources', 'structures', 'ce_qui_change_souvent', 'chiffres', 'chiffres_verifie_le', 'revisions', 'retire_le', 'retire_raison', 'remplace_par', 'abandonne_le', 'abandon_explication'];
 const CLES_VERROUILLEES = ['id', 'rayon', 'collecte'];

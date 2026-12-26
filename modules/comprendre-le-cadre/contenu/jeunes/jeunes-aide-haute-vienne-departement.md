@@ -36,6 +36,8 @@ revisions:
 maj_resume: "2026-12-23 : Nouvelle fiche, les aides du Département aux enfants et aux jeunes sont réunies ici."
 phrase_generale: "Le Département de la Haute-Vienne propose plusieurs coups de pouce aux enfants et aux jeunes. Les conditions se vérifient sur sa page."
 collecte: jeunes.collecte.md
+date_limite:
+  - "2027-03-31 | Haute-Vienne, enfant en 3e : aide Shake@do.87 pour le sport et la culture | 40 €, sans condition de revenus. À utiliser avant le 31/08/2027. | 87"
 ---
 
 Le Département de la Haute-Vienne aide les jeunes et les familles. Voici ses principaux coups de pouce.

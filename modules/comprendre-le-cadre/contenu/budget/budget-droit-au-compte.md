@@ -9,7 +9,7 @@ statut: actif
 frein: true
 verifie_le: 2026-12-15
 delai:
-  - "Argent et banque | 3 jours ouvrés | Une banque a refusé de vous ouvrir un compte | Après la désignation d'une banque par la Banque de France, celle-ci envoie la liste des pièces dans les trois jours ouvrés, puis ouvre le compte dans un délai de trois jours ouvrés."
+  - "Argent | 3 jours ouvrés | Une banque a refusé de vous ouvrir un compte | Après la désignation d'une banque par la Banque de France, celle-ci envoie la liste des pièces dans les trois jours ouvrés, puis ouvre le compte dans un délai de trois jours ouvrés."
 lexique:
   - terme: "droit au compte"
     definition: "droit, pour toute personne résidant en France, d’obtenir un compte bancaire ; si une banque refuse, la Banque de France en désigne une"

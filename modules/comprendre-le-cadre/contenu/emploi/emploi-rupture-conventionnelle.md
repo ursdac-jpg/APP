@@ -36,6 +36,8 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-rupture-conventionnelle (26/06/2026), travail-emploi-rupture-conventionnelle (lue au navigateur), unedic-rupture-conventionnelle (07/10/2026))"
 phrase_generale: "La rupture conventionnelle met fin à un CDI d'un commun accord : elle n'est ni un licenciement ni une démission, et personne ne peut l'imposer. Les délais, les indemnités et les démarches changent régulièrement : avant de signer, confirmez-les auprès d'un conseiller ou sur les sources officielles indiquées plus bas."
 collecte: emploi.collecte.md
+delai:
+  - "Emploi et chômage | 15 jours pour changer d’avis | Vous avez signé une rupture conventionnelle | Vous ou votre employeur pouvez revenir sur la décision. Tous les jours comptent, week-ends compris. | la signature"
 ---
 
 La rupture conventionnelle met fin à un CDI d'un commun accord. Elle n'est ni un licenciement, ni une démission, et elle ne peut être imposée par personne.

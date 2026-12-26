@@ -35,6 +35,8 @@ revisions:
 phrase_generale: "Quand un contrat se termine, quel que soit le motif, l'employeur doit remettre plusieurs documents au salarié, dont le certificat de travail et l'attestation destinée à France Travail. Les documents, les délais et les possibilités de contester changent selon la situation : vérifiez-les auprès de votre employeur ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-12-23 : L’attestation destinée à France Travail change de nom. À partir de juillet 2027, France Travail la mettra en ligne."
 collecte: emploi.collecte.md
+delai:
+  - "Emploi et chômage | 6 mois pour contester | Vous avez signé le reçu pour solde de tout compte | La contestation se fait par lettre recommandée. Un point-justice peut vous aider. | la signature"
 ---
 
 Quel que soit le motif, quand un contrat se termine, l'employeur doit vous remettre trois documents le dernier jour.

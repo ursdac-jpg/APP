@@ -25,6 +25,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
 phrase_generale: "Une aide peut payer une partie du loyer des jeunes en alternance, sous conditions. Ses montants se vérifient auprès d’Action Logement."
 collecte: logement.collecte.md
+delai:
+  - "Logement | 3 mois avant ou 5 mois après | Vous êtes en alternance, vous avez moins de 30 ans et vous payez un loyer | L’aide Mobili-Jeune se demande dans les 3 mois avant ou les 5 mois après le début du contrat."
 ---
 
 Une aide chaque mois sur le loyer, en plus de l’aide au logement.

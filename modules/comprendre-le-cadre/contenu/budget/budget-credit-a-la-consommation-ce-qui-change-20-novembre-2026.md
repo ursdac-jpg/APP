@@ -29,6 +29,8 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-credit-conso-reforme-2026 (17/09/2025))"
 phrase_generale: "De nouvelles règles s'appliquent aux crédits à la consommation, y compris aux petits crédits et aux paiements en plusieurs fois, pour mieux protéger les emprunteurs. Les détails et la date d'application se lisent sur la page de Service-Public indiquée plus bas."
 collecte: budget.collecte.md
+delai:
+  - "Argent | 14 jours pour changer d’avis | Vous avez signé un crédit à la consommation | C’est le délai de rétractation. Tous les jours comptent, week-ends compris. | la remise des informations obligatoires du contrat"
 ---
 
 À partir du 20 novembre 2026, de nouvelles règles encadrent les crédits à la consommation. Elles transposent une directive européenne, avec un objectif : mieux protéger les emprunteurs et prévenir le surendettement. Elles s'appliquent aux contrats conclus à partir du 20 novembre 2026.

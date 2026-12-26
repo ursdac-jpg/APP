@@ -1,6 +1,17 @@
 [
  {
-  "theme": "Emploi et ruptures de contrat",
+  "theme": "Emploi et chômage",
+  "quand": "12 mois au plus tard",
+  "situation": "Votre contrat est terminé et vous demandez l’allocation chômage",
+  "resume": "Inscrivez-vous à France Travail dès le lendemain de votre dernier jour, sans attendre.",
+  "fiche": "budget-aide-allocation-chomage",
+  "rayon": "budget",
+  "titre": "L'allocation chômage (ARE)",
+  "verifie_le": "2026-12-14",
+  "depuis": "la fin du contrat"
+ },
+ {
+  "theme": "Emploi et chômage",
   "quand": "21 jours pour répondre",
   "situation": "Vous êtes licencié pour motif économique et un contrat de sécurisation professionnelle vous est proposé",
   "resume": "Vous avez 21 jours de réflexion pour accepter ou refuser. Sans réponse dans ce délai, vous êtes considéré comme ayant refusé.",
@@ -10,17 +21,102 @@
   "verifie_le": "2026-12-15"
  },
  {
-  "theme": "Droits et recours",
+  "theme": "Emploi et chômage",
+  "quand": "6 mois pour contester",
+  "situation": "Vous avez signé le reçu pour solde de tout compte",
+  "resume": "La contestation se fait par lettre recommandée. Un point-justice peut vous aider.",
+  "fiche": "emploi-quand-un-contrat-se-termine",
+  "rayon": "emploi",
+  "titre": "Quand un contrat se termine : les documents, le solde de tout compte, la mutuelle",
+  "verifie_le": "2026-11-27",
+  "depuis": "la signature"
+ },
+ {
+  "theme": "Emploi et chômage",
+  "quand": "15 jours pour changer d’avis",
+  "situation": "Vous avez signé une rupture conventionnelle",
+  "resume": "Vous ou votre employeur pouvez revenir sur la décision. Tous les jours comptent, week-ends compris.",
+  "fiche": "emploi-rupture-conventionnelle",
+  "rayon": "emploi",
+  "titre": "La rupture conventionnelle, comment ça marche ?",
+  "verifie_le": "2026-11-27",
+  "depuis": "la signature"
+ },
+ {
+  "theme": "Emploi et chômage",
+  "quand": "6 mois pour vous inscrire",
+  "situation": "Vous démissionnez pour une reconversion et la commission a rendu sa décision",
+  "resume": "Inscrivez-vous à France Travail et demandez l’allocation.",
+  "fiche": "former-demission-reconversion",
+  "rayon": "former",
+  "titre": "Démissionner pour se reconvertir et garder le chômage : le dispositif démission-reconversion",
+  "verifie_le": "2026-12-13",
+  "depuis": "la notification de la décision de la commission"
+ },
+ {
+  "theme": "Santé et handicap",
+  "quand": "48 heures pour envoyer l’arrêt",
+  "situation": "Vous êtes en arrêt maladie",
+  "resume": "Envoyez l’arrêt à votre employeur et à votre caisse d’assurance maladie.",
+  "fiche": "emploi-arret-maladie",
+  "rayon": "emploi",
+  "titre": "L’arrêt maladie : combien de temps, quelles indemnités, et comment préparer la reprise",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Santé et handicap",
+  "quand": "2 mois pour faire un recours",
+  "situation": "La MDPH refuse votre demande",
+  "resume": "Faites d’abord un recours auprès de la MDPH, avec la décision. Ensuite, vous avez encore 2 mois pour saisir le tribunal.",
+  "fiche": "handicap-comment-demander-l-aah-et-que-faire-en-cas-de-refus-ou-de-renouvellement",
+  "rayon": "handicap",
+  "titre": "Comment demander l'AAH, et que faire en cas de refus ou de renouvellement ?",
+  "verifie_le": "2026-11-27",
+  "depuis": "la réception de la décision"
+ },
+ {
+  "theme": "Santé et handicap",
+  "quand": "24 heures pour prévenir",
+  "situation": "Vous avez un accident au travail",
+  "resume": "Prévenez votre employeur : c’est lui qui déclare l’accident à la caisse.",
+  "fiche": "sante-aide-accident-du-travail",
+  "rayon": "sante",
+  "titre": "Accident du travail, de trajet ou maladie professionnelle : vos droits",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Contester",
+  "quand": "2 mois pour contester",
+  "situation": "France Travail vous demande de rembourser un trop-perçu",
+  "resume": "Contestez par écrit. Si le désaccord reste, le médiateur vient ensuite.",
+  "fiche": "budget-aide-trop-percu",
+  "rayon": "budget",
+  "titre": "Une somme versée en trop vous est réclamée",
+  "verifie_le": "2026-12-14"
+ },
+ {
+  "theme": "Contester",
   "quand": "15 jours pour contester",
   "situation": "Vous n'êtes pas d'accord avec l'avis du médecin du travail",
   "resume": "La contestation se fait devant le conseil de prud'hommes, dans les 15 jours qui suivent la remise de l'avis. Passé ce délai, elle n'est plus recevable.",
   "fiche": "handicap-inaptitude-medecine-du-travail",
   "rayon": "handicap",
   "titre": "La médecine du travail et l'inaptitude : garder son emploi, ou ce qui se passe quand ce n'est plus possible",
+  "verifie_le": "2026-11-27",
+  "depuis": "la remise de l’avis"
+ },
+ {
+  "theme": "Contester",
+  "quand": "2 mois pour contester",
+  "situation": "Vous n’êtes pas d’accord avec la décision d’une administration",
+  "resume": "C’est la règle générale. Le délai écrit sur votre courrier passe avant.",
+  "fiche": "juridique-contester-une-decision",
+  "rayon": "juridique",
+  "titre": "Contester une décision de France Travail, de la CAF ou d'une autre administration",
   "verifie_le": "2026-11-27"
  },
  {
-  "theme": "Droits et recours",
+  "theme": "Contester",
   "quand": "12 mois, 2 ans ou 3 ans pour saisir le conseil de prud'hommes",
   "situation": "Vous avez un litige avec votre employeur",
   "resume": "Il faut saisir le conseil de prud'hommes dans les 12 mois après un licenciement, dans les 2 ans pour un problème lié à l'exécution du contrat, et dans les 3 ans pour des salaires non payés.",
@@ -30,37 +126,18 @@
   "verifie_le": "2026-11-27"
  },
  {
-  "theme": "Droits et recours",
-  "quand": "2 mois pour contester, 4 mois pour saisir le tribunal",
-  "situation": "Votre demande de logement prioritaire (DALO) est refusée, ou reconnue sans proposition de logement",
-  "resume": "Si la commission refuse, vous avez deux mois pour contester. Si vous êtes reconnu prioritaire mais qu'aucune proposition n'arrive, vous pouvez saisir le tribunal administratif dans un délai de quatre mois.",
-  "fiche": "logement-droit-au-logement-opposable",
-  "rayon": "logement",
-  "titre": "Le droit au logement opposable (DALO) : faire reconnaître un besoin prioritaire",
-  "verifie_le": "2026-12-15"
+  "theme": "Argent",
+  "quand": "14 jours pour changer d’avis",
+  "situation": "Vous avez signé un crédit à la consommation",
+  "resume": "C’est le délai de rétractation. Tous les jours comptent, week-ends compris.",
+  "fiche": "budget-credit-a-la-consommation-ce-qui-change-20-novembre-2026",
+  "rayon": "budget",
+  "titre": "Crédit à la consommation : ce qui change à partir du 20 novembre 2026",
+  "verifie_le": "2026-11-27",
+  "depuis": "la remise des informations obligatoires du contrat"
  },
  {
-  "theme": "Famille et enfants",
-  "quand": "3 mois au plus tard",
-  "situation": "Vous reprenez un emploi ou entrez en formation et vous avez des frais de garde d'enfant",
-  "resume": "La demande d'aide à la garde d'enfants de France Travail se fait au plus tard dans les trois mois qui suivent la reprise d'emploi ou l'entrée en formation, avec l'accord de votre conseiller.",
-  "fiche": "garde-aide-france-travail",
-  "rayon": "garde",
-  "titre": "L’aide à la garde d’enfants de France Travail (AGE) pour reprendre un emploi ou une formation",
-  "verifie_le": "2026-12-15"
- },
- {
-  "theme": "Famille et enfants",
-  "quand": "9 mois au plus tard",
-  "situation": "Un enfant est né ou arrivé dans votre foyer",
-  "resume": "Le congé supplémentaire de naissance doit commencer au plus tard 9 mois après la naissance ou l'arrivée de l'enfant.",
-  "fiche": "garde-conge-supplementaire-de-naissance",
-  "rayon": "garde",
-  "titre": "Le congé supplémentaire de naissance : du temps en plus après l'arrivée d'un enfant",
-  "verifie_le": "2026-11-27"
- },
- {
-  "theme": "Argent et banque",
+  "theme": "Argent",
   "quand": "3 jours ouvrés",
   "situation": "Une banque a refusé de vous ouvrir un compte",
   "resume": "Après la désignation d'une banque par la Banque de France, celle-ci envoie la liste des pièces dans les trois jours ouvrés, puis ouvre le compte dans un délai de trois jours ouvrés.",
@@ -70,17 +147,112 @@
   "verifie_le": "2026-12-15"
  },
  {
-  "theme": "Créer son activité",
+  "theme": "Argent",
+  "quand": "15 jours pour faire un recours",
+  "situation": "Votre dossier de surendettement est jugé irrecevable",
+  "resume": "Le recours se fait par courrier à la Banque de France.",
+  "fiche": "budget-surendettement",
+  "rayon": "budget",
+  "titre": "La procédure de surendettement : comment ça marche ?",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Famille",
+  "quand": "1 mois pour garder la priorité",
+  "situation": "Un proche qui travaillait ou était indemnisé est décédé",
+  "resume": "Les personnes qui étaient à sa charge ont ce délai pour demander le capital décès en priorité. Les autres ont 2 ans.",
+  "fiche": "budget-aide-capital-deces",
+  "rayon": "budget",
+  "titre": "Le capital décès",
+  "verifie_le": "2026-12-14"
+ },
+ {
+  "theme": "Famille",
+  "quand": "1 mois avant la naissance",
+  "situation": "Vous prenez le congé de paternité",
+  "resume": "Prévenez votre employeur avant la date prévue de la naissance. Le congé se prend dans les 6 mois après la naissance.",
+  "fiche": "garde-aide-conge-paternite",
+  "rayon": "garde",
+  "titre": "Le congé de paternité et d’accueil de l’enfant",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Famille",
+  "quand": "3 mois au plus tard",
+  "situation": "Vous reprenez un emploi ou entrez en formation et vous avez des frais de garde d'enfant",
+  "resume": "La demande d'aide à la garde d'enfants de France Travail se fait au plus tard dans les trois mois qui suivent la reprise d'emploi ou l'entrée en formation, avec l'accord de votre conseiller.",
+  "fiche": "garde-aide-france-travail",
+  "rayon": "garde",
+  "titre": "L’aide à la garde d’enfants de France Travail (AGE) pour reprendre un emploi ou une formation",
+  "verifie_le": "2026-12-15",
+  "depuis": "la reprise d’emploi ou l’entrée en formation"
+ },
+ {
+  "theme": "Famille",
+  "quand": "9 mois au plus tard",
+  "situation": "Un enfant est né ou arrivé dans votre foyer",
+  "resume": "Le congé supplémentaire de naissance doit commencer au plus tard 9 mois après la naissance ou l'arrivée de l'enfant.",
+  "fiche": "garde-conge-supplementaire-de-naissance",
+  "rayon": "garde",
+  "titre": "Le congé supplémentaire de naissance : du temps en plus après l'arrivée d'un enfant",
+  "verifie_le": "2026-11-27",
+  "depuis": "la naissance ou l’arrivée de l’enfant"
+ },
+ {
+  "theme": "Logement",
+  "quand": "3 mois avant ou 5 mois après",
+  "situation": "Vous êtes en alternance, vous avez moins de 30 ans et vous payez un loyer",
+  "resume": "L’aide Mobili-Jeune se demande dans les 3 mois avant ou les 5 mois après le début du contrat.",
+  "fiche": "logement-aide-mobili-jeune",
+  "rayon": "logement",
+  "titre": "Mobili-Jeune : une aide au loyer en alternance",
+  "verifie_le": "2026-12-14"
+ },
+ {
+  "theme": "Logement",
+  "quand": "6 mois pour envoyer le dossier",
+  "situation": "Vous avez déménagé et vous avez au moins trois enfants à charge",
+  "resume": "La prime de déménagement se demande à la Caf ou à la MSA de votre nouveau domicile. D’autres conditions sont dans la fiche.",
+  "fiche": "logement-aide-prime-demenagement",
+  "rayon": "logement",
+  "titre": "La prime de déménagement",
+  "verifie_le": "2026-12-14",
+  "depuis": "le déménagement"
+ },
+ {
+  "theme": "Logement",
+  "quand": "2 mois pour contester, 4 mois pour saisir le tribunal",
+  "situation": "Votre demande de logement prioritaire (DALO) est refusée, ou reconnue sans proposition de logement",
+  "resume": "Si la commission refuse, vous avez deux mois pour contester. Si vous êtes reconnu prioritaire mais qu'aucune proposition n'arrive, vous pouvez saisir le tribunal administratif dans un délai de quatre mois.",
+  "fiche": "logement-droit-au-logement-opposable",
+  "rayon": "logement",
+  "titre": "Le droit au logement opposable (DALO) : faire reconnaître un besoin prioritaire",
+  "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Créer ou se former",
+  "quand": "12 mois au plus tard",
+  "situation": "Vous arrêtez votre activité d’indépendant",
+  "resume": "Inscrivez-vous à France Travail pour demander l’allocation. Des conditions sont dans la fiche.",
+  "fiche": "creer-aide-allocation-independants",
+  "rayon": "creer",
+  "titre": "Votre activité indépendante s’arrête : l’allocation des travailleurs indépendants",
+  "verifie_le": "2026-12-15",
+  "depuis": "l’arrêt de l’activité"
+ },
+ {
+  "theme": "Créer ou se former",
   "quand": "60 jours pour demander",
   "situation": "Vous créez une micro-entreprise",
   "resume": "La demande d'ACRE (cotisations réduites au démarrage) se dépose à l'Urssaf dans les 60 jours. Elle n'est plus automatique.",
   "fiche": "creer-aides-a-la-creation",
   "rayon": "creer",
   "titre": "Créer son activité en gardant un filet : ACRE, ARE, ARCE, RSA",
-  "verifie_le": "2026-12-16"
+  "verifie_le": "2026-12-16",
+  "depuis": "le début de l’activité"
  },
  {
-  "theme": "Se former",
+  "theme": "Créer ou se former",
   "quand": "120 jours avant le début",
   "situation": "Vous voulez suivre une longue formation en une fois, à temps plein, avec un projet de transition professionnelle",
   "resume": "Il faut demander l'autorisation d'absence à votre employeur au plus tard cent vingt jours avant le début de la formation.",
@@ -88,5 +260,26 @@
   "rayon": "former",
   "titre": "Le projet de transition professionnelle : se former pour changer de métier en gardant son salaire",
   "verifie_le": "2026-12-15"
+ },
+ {
+  "theme": "Retraite",
+  "quand": "1 mois pour répondre",
+  "situation": "Entre 67 et 70 ans, votre employeur vous demande si vous voulez partir à la retraite",
+  "resume": "Si vous dites non, il ne peut pas vous mettre à la retraite d’office.",
+  "fiche": "seniors-mise-a-la-retraite",
+  "rayon": "seniors",
+  "titre": "La mise à la retraite par l'employeur",
+  "verifie_le": "2026-11-27"
+ },
+ {
+  "theme": "Venu de l’étranger",
+  "quand": "1 an pour demander l’échange",
+  "situation": "Vous avez un permis de conduire d’un pays hors Union européenne",
+  "resume": "L’échange est possible si ce pays a un accord avec la France. Passé ce délai, il n’est plus possible.",
+  "fiche": "etranger-permis-de-conduire-etranger",
+  "rayon": "etranger",
+  "titre": "J'ai un permis de conduire étranger : puis-je le garder, ou faut-il l'échanger ?",
+  "verifie_le": "2026-11-27",
+  "depuis": "votre installation en France comme résident"
  }
 ]

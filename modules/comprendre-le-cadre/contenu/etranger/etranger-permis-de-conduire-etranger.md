@@ -32,6 +32,8 @@ revisions:
   - "2026-12 : délai d'un an à compter de la résidence normale en France précisé (il remplace la délivrance du titre de séjour), repris du mot « accord de réciprocité » du Lexique (vérifié le 03/11/2026 sur Service-Public.fr, fiche « Échange d'un permis de conduire étranger »), pour que le texte de la fiche et le mot du Lexique disent la même chose"
 phrase_generale: "Ce qu'il faut faire d'un permis de conduire étranger dépend du pays qui l'a délivré : il peut rester valable en France, ou devoir être échangé dans un délai fixé. Les listes de pays et les délais changent régulièrement : vérifiez votre cas sur les sources officielles indiquées plus bas."
 collecte: etranger.collecte.md
+delai:
+  - "Venu de l’étranger | 1 an pour demander l’échange | Vous avez un permis de conduire d’un pays hors Union européenne | L’échange est possible si ce pays a un accord avec la France. Passé ce délai, il n’est plus possible. | votre installation en France comme résident"
 ---
 
 Que faire de votre permis étranger dépend du pays qui l'a délivré.

@@ -29,6 +29,8 @@ revisions:
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-aah (14/09/2026))"
 phrase_generale: "La demande d'AAH se dépose auprès de la MDPH du lieu de résidence, qui l'instruit et répond dans un délai fixé. Un silence prolongé vaut refus, et un refus peut être contesté dans des délais courts, d'abord auprès de la MDPH. Les délais exacts se vérifient sur la fiche officielle."
 collecte: handicap.collecte.md
+delai:
+  - "Santé et handicap | 2 mois pour faire un recours | La MDPH refuse votre demande | Faites d’abord un recours auprès de la MDPH, avec la décision. Ensuite, vous avez encore 2 mois pour saisir le tribunal. | la réception de la décision"
 ---
 
 Vous voulez demander l'AAH ? Tout passe par la maison départementale des personnes handicapées (MDPH) de votre lieu de résidence.

@@ -34,6 +34,8 @@ revisions:
 phrase_generale: "Démissionner ne donne normalement pas droit au chômage, sauf dans le cadre du dispositif démission-reconversion, pour un salarié en CDI qui a un projet réel et sérieux de reconversion, de création ou de reprise d'entreprise. Les conditions, la durée de travail exigée et les démarches changent régulièrement : avant de démissionner, confirmez-les auprès de France Travail ou sur les sources officielles indiquées plus bas."
 maj_resume: "2026-12-13 : Les conditions sont maintenant en tête de fiche. Si vous démissionnez avant que votre projet soit validé, vous n’avez pas le chômage par ce dispositif. Nouveau : ce que vous pouvez faire si vous avez déjà démissionné."
 collecte: former.collecte.md
+delai:
+  - "Emploi et chômage | 6 mois pour vous inscrire | Vous démissionnez pour une reconversion et la commission a rendu sa décision | Inscrivez-vous à France Travail et demandez l’allocation. | la notification de la décision de la commission"
 ---
 
 Normalement, démissionner ne donne pas droit au chômage. Il existe une exception : le dispositif démission-reconversion, pour un salarié en CDI qui a un projet réel et sérieux de reconversion, ou de création ou reprise d'entreprise.

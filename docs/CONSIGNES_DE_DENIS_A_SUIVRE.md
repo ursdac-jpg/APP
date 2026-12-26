@@ -2451,3 +2451,9 @@ STATUT (25/12/2026) : codé et essayé à l’écran (recherche, fiche publique 
 Denis : « Est-ce que tu veux bien regarder s’il y a des changements d’aujourd’hui et publier ces changements ». Constat : aucun Journal officiel du 25/12 sur Légifrance à 19 h. Trois sujets publiés le jour même par la presse et vérifiés sur les sites officiels : droit de vote à 18 ans (présidentielle), annulation d’une inscription en école supérieure privée (nouvelle carte « en discussion », suivi le 15/01/2027), proposition du Sénat sur le cumul AAH et ASS.
 
 STATUT (25/12/2026) : fait et en ligne (envoi 92813e05), vérifié sur le site. La ligne « Confirmé » a été retirée de la carte de la présidentielle tant que le décret n’est pas paru.
+
+## Consigne 1109 (25/12/2026) : enrichir et distinguer « Délais à ne pas rater » et « Alertes arnaques »
+
+Demande de Denis : avons-nous tous les délais et toutes les arnaques, et comment rendre ces deux pages différentes des autres cartes. Maquette validée (« Oui, comme ça ») : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`.
+
+STATUT (26/12/2026) : codé et vérifié à l'écran. Les 6 alertes nouvelles sont validées par Denis (« C'est bon »). Reste la mise en ligne, à sa demande. Détail : `docs/CHANTIER_DELAIS_ET_ARNAQUES.md`.

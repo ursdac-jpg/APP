@@ -27,6 +27,8 @@ revisions:
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
 phrase_generale: "Après un accident du travail, les soins sont pris en charge et l’Assurance maladie verse de l’argent pendant l’arrêt. Il faut déclarer l’accident très vite."
 collecte: sante.collecte.md
+delai:
+  - "Santé et handicap | 24 heures pour prévenir | Vous avez un accident au travail | Prévenez votre employeur : c’est lui qui déclare l’accident à la caisse."
 ---
 
 Les soins liés à l’accident sont pris en charge à 100 % (au tarif de l’Assurance maladie), et des indemnités remplacent une partie du salaire.
