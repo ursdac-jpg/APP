@@ -20,3 +20,7 @@ Maquette : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`
 - Sinistre d'assurance, contestation d'une amende : aucun délai dans nos fiches.
 - Recoupement avec ChatGPT sans compte non fait (page bloquée le 25/12/2026).
 - La page « faux courriels de l'administration » d'economie.gouv.fr refuse la lecture automatique ; impots.gouv.fr était en maintenance : les alertes santé et impôts s'appuient sur cybermalveillance.gouv.fr.
+
+## Alerte « ligne à copier » (consigne 1112)
+Validée par Denis le 26/12/2026 (« Ajouter et publier ») et ajoutée à `arnaques.txt`. Le faux site à l’origine du signalement n’est pas nommé.
+Sources : cybermalveillance.gouv.fr (virus informatique : quoi faire) et ANSSI, CERTFR-2026-CTI-002, page 31 (la technique « ClickFix »).
