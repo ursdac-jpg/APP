@@ -9,7 +9,7 @@ statut: actif
 frein: true
 verifie_le: 2026-12-15
 delai:
-  - "Argent | 3 jours ouvrés | Une banque a refusé de vous ouvrir un compte | Après la désignation d'une banque par la Banque de France, celle-ci envoie la liste des pièces dans les trois jours ouvrés, puis ouvre le compte dans un délai de trois jours ouvrés."
+  - "Argent | 6 mois pour vous présenter | La Banque de France vous a désigné une banque pour ouvrir un compte | Allez voir cette banque dans les six mois. Une fois tous vos papiers fournis, elle a trois jours ouvrés pour ouvrir le compte. | la décision de désignation"
 lexique:
   - terme: "droit au compte"
     definition: "droit, pour toute personne résidant en France, d’obtenir un compte bancaire ; si une banque refuse, la Banque de France en désigne une"
@@ -27,6 +27,7 @@ revisions:
   - "2026-11-03 : relu sur service-public.gouv.fr (vérifié le 19/10/2026) : la banque désignée envoie d'abord la liste des pièces dans les trois jours ouvrés après la notification de sa désignation, puis ouvre le compte dans un délai de trois jours ouvrés si tous les documents sont fournis ; la désignation est valable six mois"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-droit-au-compte (19/10/2026), banque-france-droit-au-compte)"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12-26 : la page « Délais à ne pas rater » affiche les six mois pour se présenter à la banque désignée (relu sur service-public.gouv.fr) à la place des trois jours ouvrés, qui sont un délai de la banque."
 phrase_generale: "Toute personne qui réside en France a le droit d’avoir un compte bancaire. Si une banque refuse, la Banque de France désigne une banque qui doit ouvrir le compte et propose des services bancaires de base gratuits."
 maj_resume: "2026-12-15 : la fiche sur le droit au compte est refaite au nouveau format."
 chiffres:

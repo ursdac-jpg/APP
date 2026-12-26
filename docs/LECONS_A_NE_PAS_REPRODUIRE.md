@@ -2497,3 +2497,9 @@ Symptôme : « tous les modèles essayés » alors que le CV d'essai n'avait ni 
 - **Symptôme** : la maquette annonçait la prime de déménagement sans la condition des trois enfants, et « jusqu'au 1er avril » pour une démarche à faire AVANT le 1er avril ; à l'écran, la nouvelle bande de titre attirait le « Vous êtes ici » à côté du titre et élargissait la page.
 - **Cause** : phrase raccourcie sans relire la rubrique « Pour qui » ; « avant le » recopié en « jusqu'au » ; `ordonnerEnteteModule()` (js/app.js) place le chemin après le bloc du titre seulement s'il ne contient que des H1 et des P.
 - **Règle** : un résumé d'une ligne garde la condition qui exclut du monde ; « avant le X » donne pour dernier jour la veille de X ; une bande de titre sur mesure ne contient que le H1 et des paragraphes.
+
+## 9.337 Un délai de la banque affiché parmi les délais de la personne (2026-12-26)
+
+- **Symptôme** : « Délais à ne pas rater » annonçait « 3 jours ouvrés » pour le droit au compte, classé parmi les plus courts.
+- **Cause** : la ligne `delai:` reprenait le délai de la banque ; la vraie échéance de la personne (six mois pour se présenter) était dans la même fiche.
+- **Règle** : une ligne `delai:` dit ce que la PERSONNE doit faire avant une échéance. Avant de proposer de retirer une ligne, relire toute la fiche : la bonne échéance s'y trouve peut-être.

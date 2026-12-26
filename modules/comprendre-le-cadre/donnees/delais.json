@@ -138,13 +138,14 @@
  },
  {
   "theme": "Argent",
-  "quand": "3 jours ouvrés",
-  "situation": "Une banque a refusé de vous ouvrir un compte",
-  "resume": "Après la désignation d'une banque par la Banque de France, celle-ci envoie la liste des pièces dans les trois jours ouvrés, puis ouvre le compte dans un délai de trois jours ouvrés.",
+  "quand": "6 mois pour vous présenter",
+  "situation": "La Banque de France vous a désigné une banque pour ouvrir un compte",
+  "resume": "Allez voir cette banque dans les six mois. Une fois tous vos papiers fournis, elle a trois jours ouvrés pour ouvrir le compte.",
   "fiche": "budget-droit-au-compte",
   "rayon": "budget",
   "titre": "Une banque refuse de m’ouvrir un compte : le droit au compte",
-  "verifie_le": "2026-12-15"
+  "verifie_le": "2026-12-15",
+  "depuis": "la décision de désignation"
  },
  {
   "theme": "Argent",

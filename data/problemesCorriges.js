@@ -9,6 +9,7 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-26', origine: 'nous', titre: 'Délais à ne pas rater : le droit au compte', signale: 'La page annonçait « 3 jours ouvrés » : c’est le délai de la banque, pas le vôtre.', corrige: 'Elle annonce les six mois que vous avez pour vous présenter à la banque désignée.' },
   { date: '2026-12-25', origine: 'nous', titre: 'CV « Affiche » : du texte sous la photo',
     signale: 'La photo ronde pouvait cacher une partie du profil ou des compétences.',
     corrige: 'La photo est sous le métier et le texte l’entoure : tout se lit.' },

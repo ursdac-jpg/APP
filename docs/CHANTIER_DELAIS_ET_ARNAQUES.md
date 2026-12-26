@@ -10,11 +10,12 @@ Maquette : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`
 - Nouvelle présentation des deux pages et des deux cartes de l'accueil du module (styles `cc-` dans `comprendre-le-cadre.css`).
 - 6 alertes écrites d'après des pages officielles, passées en `valide` dans `donnees/arnaques.txt` le 26/12/2026 (une future alerte reste `a-valider`, visible sur localhost seulement, jusqu'à la relecture de Denis). Deux colonnes ajoutées : famille et message d'exemple inventé.
 
+- Droit au compte : « 3 jours ouvrés » (délai de la banque) remplacé par les six mois pour se présenter à la banque désignée (décision de Denis, 26/12/2026).
+
 ## À faire
 - [ ] Gestes « J'ai déjà donné » : recopiés de la fiche `juridique-aide-escroquerie` ; les changer aux deux endroits.
 
 ## À trancher ou à chercher
-- « 3 jours ouvrés » (droit au compte) est un délai de la **banque** : le retirer de la page ? (décision de Denis)
 - Actualisation mensuelle France Travail : nos fiches la citent sans les dates.
 - Sinistre d'assurance, contestation d'une amende : aucun délai dans nos fiches.
 - Recoupement avec ChatGPT sans compte non fait (page bloquée le 25/12/2026).
