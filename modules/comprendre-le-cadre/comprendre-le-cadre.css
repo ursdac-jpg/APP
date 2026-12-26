@@ -682,6 +682,11 @@ details.comprendre-le-cadre-chg[open] > summary .cc-date-entete { display: none;
 /* Arnaques : trois gestes, le bouton « J'ai déjà donné », puis une carte par piège. */
 .cc-ou-lire { margin-bottom: 1rem; }
 .cc-ou-lire li > a { text-decoration: none; }
+.cc-filigrane { margin-top: .9rem; border: 2px solid var(--accent); border-radius: .7rem; padding: .9rem 1rem; background: var(--bg-subtle); }
+.cc-filigrane h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: .5rem; }
+.cc-filigrane-exemple { font-style: italic; }
+.cc-filigrane-boutons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cc-filigrane-boutons > a { text-decoration: none; }
 .cc-reflexes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .6rem; }
 .cc-reflexe { border: 1px solid var(--border-strong); border-radius: .7rem; padding: .8rem; text-align: center; background: var(--bg-subtle); }
 .cc-reflexe i { display: block; font-size: 2rem; color: var(--danger); }

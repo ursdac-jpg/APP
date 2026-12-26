@@ -14,6 +14,8 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-26 | Alertes arnaques | « Avant d’envoyer vos papiers » : poser un filigrane (Filigrane Facile, DossierFacile ou à la main), une alerte « Vos papiers utilisés à votre nom » et le mot « Filigrane » au Lexique
+2026-12-26 | Alertes arnaques | quatre alertes de plus : faux appel France Travail, faux vote WhatsApp, faux crédit, argent à faire passer sur son compte ; le faux coursier ajouté au faux conseiller bancaire
 2026-12-26 | Comprendre le cadre | « Délais à ne pas rater » et « Alertes arnaques » : en bas des deux pages, « Où aller lire », les sites officiels
 2026-12-26 | Comprendre le cadre | Présidentielle : le titre de la carte dit « inscrivez-vous au plus tard le 5 mars » (le 5 mars compte encore)
 2026-12-26 | Comprendre le cadre | deux nouvelles fiches, sinistre à déclarer à son assurance et amende de la route, avec quatre délais | fait le 2026-12-26

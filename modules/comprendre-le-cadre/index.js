@@ -111,7 +111,7 @@ var COMPRENDRE_LE_CADRE_OUTILS = [
 //   modules/comprendre-le-cadre/donnees/delais.json (jamais modifié à la main, test tests/delaisFiches.test.js).
 // - Les démarches à date fixe (ligne `date_limite:`) sont dans donnees/dates-limites.json et sortent d'elles-mêmes une fois la date passée.
 // - Les alertes sont dans donnees/arnaques.txt ; seules celles marquées « valide » (relues par Denis) s'affichent, et seulement
-//   pendant 12 mois après leur dernière vérification, 20 au plus. Sur l'ordinateur de travail (localhost), les « a-valider » se voient aussi, marquées.
+//   pendant 12 mois après leur dernière vérification, 30 au plus. Sur l'ordinateur de travail (localhost), les « a-valider » se voient aussi, marquées.
 // Une carte de l'accueil n'apparaît que si sa page a du contenu.
 // ============================================================
 var COMPRENDRE_LE_CADRE_POUR_NE_RIEN_RATER = [
@@ -121,7 +121,7 @@ var COMPRENDRE_LE_CADRE_POUR_NE_RIEN_RATER = [
     accroche: 'Un délai manqué est parfois impossible à rattraper. La date écrite sur votre courrier compte toujours en premier.' },
   { ecran: 'arnaques', icone: 'bi-shield-exclamation', titre: 'Alertes arnaques',
     quoi: 'Un message ou un appel vous paraît étrange ? Comparez ici.',
-    mots: 'arnaque escroquerie fraude faux conseiller compte formation CPF démarchage appel téléphone message SMS signaler fausse offre d\'emploi aide Caf banque code carte Vitale ameli impôts logement caution argent volé',
+    mots: 'arnaque escroquerie fraude faux conseiller compte formation CPF démarchage appel téléphone message SMS signaler fausse offre d\'emploi aide Caf banque code carte Vitale ameli impôts logement caution argent volé filigrane papiers pièce d\'identité usurpation location appartement photocopie DossierFacile',
     accroche: 'Cela arrive à beaucoup de monde. Vous avez le droit de raccrocher, sans vous justifier.' }
 ];
 var COMPRENDRE_LE_CADRE_CHEMIN_DELAIS = 'modules/comprendre-le-cadre/donnees/delais.json';
@@ -137,7 +137,7 @@ var COMPRENDRE_LE_CADRE_THEMES_ARNAQUES = [
   { cle: 'logement', libelle: 'Logement', icone: 'bi-house' },
   { cle: 'telephone', libelle: 'Téléphone', icone: 'bi-telephone' }
 ];
-var COMPRENDRE_LE_CADRE_ARNAQUES_MAX = 20;
+var COMPRENDRE_LE_CADRE_ARNAQUES_MAX = 30;
 var COMPRENDRE_LE_CADRE_ARNAQUES_MOIS_MAX = 12;
 // État de lecture des deux fichiers : 'inactif' | 'encours' | 'ok' | 'erreur'.
 var _comprendreLeCadrePnrrEtat = 'inactif';
@@ -2038,7 +2038,7 @@ function _comprendreLeCadreParserArnaques(texte) {
   }).filter(Boolean);
 }
 
-// Alertes à afficher : validées par Denis, vérifiées depuis moins de 12 mois, les plus récemment vérifiées d'abord, 20 au plus.
+// Alertes à afficher : validées par Denis, vérifiées depuis moins de 12 mois, les plus récemment vérifiées d'abord, 30 au plus.
 function _comprendreLeCadreArnaquesAffichables(liste, aujourdhui, avecBrouillons) {
   return (liste || []).filter(function (a) {
     var age = _comprendreLeCadreAgeEnMois(a.verifiee, aujourdhui);
@@ -2342,6 +2342,18 @@ function _comprendreLeCadreRenduReflexes() {
   return '<div class="cc-reflexes">' + reflexe('bi-hand-index', 'Je ne clique pas', 'sur un lien reçu') + reflexe('bi-lock', 'Je ne donne rien', 'ni code, ni argent') + reflexe('bi-search', 'Je vérifie moi-même', 'sur le site officiel') + '</div>';
 }
 
+// Le filigrane sur les papiers envoyés (demande de Denis, 26/12/2026). Sources : Ma Sécurité « Usurpation d'identité »
+// (06/11/2026), France Travail « Filigrane Facile », Banque de France (arnaque à la location), Service-Public F34092.
+function _comprendreLeCadreRenduFiligrane() {
+  var bouton = function (nom, url) { return '<a class="comprendre-le-cadre-digest-btn-source" href="' + url + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> ' + nom + '</a>'; };
+  return '<section class="cc-filigrane"><h2><i class="bi bi-file-earmark-lock" aria-hidden="true"></i> Avant d’envoyer vos papiers</h2>' +
+    '<p><strong>Ajoutez un filigrane</strong> : un texte en travers de la copie qui dit <strong>à qui</strong> vous l’envoyez, <strong>pour quoi</strong> et <strong>à quelle date</strong>. Il devient bien plus difficile de s’en servir à votre place.</p>' +
+    '<p class="cc-filigrane-exemple">Exemple : « Pour l’agence Martin, location uniquement, le 4 mars »</p>' +
+    '<p class="cc-filigrane-boutons">' + bouton('Filigrane Facile, gratuit', 'https://filigrane.beta.gouv.fr/') + bouton('DossierFacile, pour un logement', 'https://www.dossierfacile.logement.gouv.fr/') + '</p>' +
+    '<p>Sans ordinateur : écrivez ces mots à la main sur la photocopie, bien visibles.</p>' +
+    '<p class="mb-0">Des papiers demandés <strong>avant la visite</strong> d’un logement : c’est un signe d’arnaque.</p></section>';
+}
+
 function _comprendreLeCadreRenduArnaques(outil) {
   var familles = COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) {
     return _comprendreLeCadreArnaques.some(function (a) { return a.theme === t.cle; });
@@ -2351,6 +2363,7 @@ function _comprendreLeCadreRenduArnaques(outil) {
     _comprendreLeCadreRenduTete(outil, 'Si vous avez un doute, ne répondez pas sur le moment : raccrochez ou fermez la page, puis vérifiez auprès de l\'organisme lui-même, avec les coordonnées de son site officiel.') +
     _comprendreLeCadreRenduReflexes() +
     _comprendreLeCadreRenduUrgence() +
+    _comprendreLeCadreRenduFiligrane() +
     '<h2 class="cc-titre2">Reconnaître le piège</h2>' +
     '<div class="cc-puces">' + _comprendreLeCadreRenduPuces(familles, _comprendreLeCadreFiltreArnaques, 'Toutes') + '</div>' +
     '<div id="comprendreLeCadreListeArnaques" aria-live="polite">' + _comprendreLeCadreRenduListeArnaques() + '</div>' +

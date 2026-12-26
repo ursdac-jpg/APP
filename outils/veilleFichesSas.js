@@ -22,9 +22,9 @@ const RE_ID = /^[a-z0-9][a-z0-9-]{2,100}$/;
 const TERRITOIRES = ['national', 'region', '24', '87'];
 const EN_TETE = ['# Sas des fiches du cadre : propositions de l\'assistant (mise a jour, nouvelle fiche, retrait), PAS ENCORE verifiees. L\'application NE LIT PAS ce fichier.',
   '# Une proposition par ligne (JSON). Elle sort d\'ici quand elle est validee (outil de veille, « Mise a jour », « A valider », bouton « C\'est bon »).', ''].join('\n');
-const LIBELLES = { titre: 'Titre', pour_qui: 'Utile si', tags: 'Mots de recherche', territoire: 'Territoire', lexique: 'Mots expliqués', sources: 'Sources', ce_qui_change_souvent: 'Ce qui change souvent', phrase_generale: 'Phrase générale (affichée après six mois)', maj_resume: 'Ce qui change (affiché dans Nouveautés)', chiffres: 'Chiffres de la fiche (repris par le Lexique)', statut: 'État de l\'aide', abandonne_le: 'Arrêtée depuis le (AAAA-MM-JJ)', abandon_explication: 'Pourquoi elle s\'arrête, et ce qui la remplace' };
+const LIBELLES = { titre: 'Titre', pour_qui: 'Utile si', tags: 'Mots de recherche', territoire: 'Territoire', lexique: 'Mots expliqués', sources: 'Sources', ce_qui_change_souvent: 'Ce qui change souvent', phrase_generale: 'Phrase générale (affichée après six mois)', maj_resume: 'Ce qui change (affiché dans Nouveautés)', chiffres: 'Chiffres de la fiche (repris par le Lexique)', statut: 'État de l\'aide', abandonne_le: 'Arrêtée depuis le (AAAA-MM-JJ)', abandon_explication: 'Pourquoi elle s\'arrête, et ce qui la remplace', delai: 'Délais à ne pas rater (lignes de la fiche)', date_limite: 'Dates limites (lignes de la fiche)' };
 const CLES_LISTES = ['tags', 'sources', 'ce_qui_change_souvent'];
-const CLES_BLOC = ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'tags', 'lexique', 'sources', 'ce_qui_change_souvent', 'revisions', 'texte', 'resume', 'fiche', 'structures', 'voir_aussi_lexique', 'phrase_generale', 'maj_resume', 'chiffres', 'abandonne_le', 'abandon_explication'];
+const CLES_BLOC = ['id', 'rayon', 'titre', 'pour_qui', 'territoire', 'verifie_le', 'tags', 'lexique', 'sources', 'ce_qui_change_souvent', 'revisions', 'texte', 'resume', 'fiche', 'structures', 'voir_aussi_lexique', 'phrase_generale', 'maj_resume', 'chiffres', 'abandonne_le', 'abandon_explication', 'delai', 'date_limite'];
 
 function finDeLigne(t) { return String(t).indexOf('\r\n') !== -1 ? '\r\n' : '\n'; }
 function nettoyer(s) { return String(s === undefined || s === null ? '' : s).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -72,7 +72,7 @@ function ecrireSas(recs, fin) {
 // ---------- lire ce que l'assistant a repondu ----------
 // Un bloc [FICHE] comme celui du prompt de redaction (cles « id: », « titre: »..., listes a tirets, « texte: » suivi de la prose).
 function lireBloc(bloc) {
-  const out = { id: '', rayon: '', titre: '', pour_qui: '', territoire: '', verifie_le: '', tags: [], lexique: [], sources: [], ce_qui_change_souvent: [], revisions: [], chiffres: [], texte: '', phrase_generale: '', maj_resume: '', abandonne_le: '', abandon_explication: '', presents: {} };
+  const out = { id: '', rayon: '', titre: '', pour_qui: '', territoire: '', verifie_le: '', tags: [], lexique: [], sources: [], ce_qui_change_souvent: [], revisions: [], chiffres: [], delai: [], date_limite: [], texte: '', phrase_generale: '', maj_resume: '', abandonne_le: '', abandon_explication: '', presents: {} };
   const lignes = String(bloc || '').replace(/\r\n/g, '\n').split('\n'), prose = [];
   let cur = null;
   for (const ln of lignes) {
@@ -89,7 +89,7 @@ function lireBloc(bloc) {
       }
       if (cle === 'phrase_generale') { out.phrase_generale = retirerGuillemets(val); out.presents.phrase_generale = true; cur = 'phrase_generale'; continue; }
       if (cle === 'maj_resume') { out.maj_resume = retirerGuillemets(val); out.presents.maj_resume = true; cur = 'maj_resume'; continue; }
-      if (CLES_LISTES.indexOf(cle) !== -1 || cle === 'lexique' || cle === 'revisions' || cle === 'chiffres') { out.presents[cle] = true; cur = cle; continue; }
+      if (CLES_LISTES.indexOf(cle) !== -1 || cle === 'lexique' || cle === 'revisions' || cle === 'chiffres' || cle === 'delai' || cle === 'date_limite') { out.presents[cle] = true; cur = cle; continue; }
       cur = null; continue;   // une cle inconnue (collecte:, structures:...) coupe la liste en cours
     }
     if (cle) { cur = 'texte'; out.presents.texte = true; if (mk[2].trim()) { prose.push(mk[2].trim()); } continue; }
@@ -99,7 +99,7 @@ function lireBloc(bloc) {
     if (cur === 'phrase_generale') { out.phrase_generale = (out.phrase_generale + ' ' + retirerGuillemets(item)).trim(); }
     else if (cur === 'maj_resume') { out.maj_resume = (out.maj_resume + ' ' + retirerGuillemets(item)).trim(); }
     else if (cur === 'tags') { out.tags.push(retirerGuillemets(item)); }
-    else if (cur === 'sources' || cur === 'ce_qui_change_souvent' || cur === 'revisions' || cur === 'chiffres') { out[cur].push(retirerGuillemets(item)); }
+    else if (cur === 'sources' || cur === 'ce_qui_change_souvent' || cur === 'revisions' || cur === 'chiffres' || cur === 'delai' || cur === 'date_limite') { out[cur].push(retirerGuillemets(item)); }
     else if (cur === 'lexique') {
       const m = /^(?:terme\s*:\s*)?["«]?(.+?)["»]?\s*(?:=|\||:)\s*["«]?(.+?)["»]?$/.exec(item);
       if (m) { out.lexique.push({ terme: retirerGuillemets(m[1]), definition: retirerGuillemets(m[2]) }); }
@@ -137,6 +137,7 @@ function lireReponse(texte, ctx) {
     if (!id) { id = slug((rayonBloc || cx.rayon || '') + '-' + titre).slice(0, 100); }
     const existante = id ? (cx.trouverFiche ? cx.trouverFiche(id) : null) : null;
     const champs = { titre: titre, pour_qui: b.pour_qui, tags: b.tags, territoire: b.territoire, lexique: b.lexique, sources: b.sources, ce_qui_change_souvent: b.ce_qui_change_souvent, texte: b.texte, revisions: b.revisions, chiffres: b.chiffres, phrase_generale: b.phrase_generale, maj_resume: b.maj_resume };
+    ['delai', 'date_limite'].forEach(function (k) { if (b[k].length) { champs[k] = b[k]; } });
     if (b.abandonne_le || b.abandon_explication) { champs.abandonne_le = b.abandonne_le; champs.abandon_explication = b.abandon_explication; }
     let revision = '';
     if (existante) {
@@ -194,6 +195,7 @@ function construireFicheNouvelle(rec, aujourdhui) {
   ];
   if ((c.chiffres || []).length) { blocs.splice(blocs.length - 1, 0, ficheChamps.ecrireBloc('chiffres', c.chiffres)); }   // avant « revisions », comme dans les fiches migrées (consigne 682)
   if (String(c.phrase_generale || '').trim()) { blocs.push(ficheChamps.ecrireBloc('phrase_generale', String(c.phrase_generale).trim())); }
+  ['delai', 'date_limite'].forEach(function (k) { if ((c[k] || []).length) { blocs.push(ficheChamps.ecrireBloc(k, c[k])); } });
   blocs.push('collecte: ' + rayon + '.collecte.md');
   return '---\n' + blocs.join('\n') + '\n---\n\n' + String(c.texte || '').replace(/\r\n/g, '\n').replace(/^\n+/, '').replace(/\s+$/, '') + '\n';
 }
@@ -278,6 +280,7 @@ function evaluer(rec, ctx) {
       sortie.champsChanges.push({ cle: k, libelle: LIBELLES[k], avant: '', apres: formaterValeur(k, v) });
     });
     if (String(c.phrase_generale || '').trim()) { sortie.champsChanges.push({ cle: 'phrase_generale', libelle: LIBELLES.phrase_generale, avant: '', apres: String(c.phrase_generale).trim() }); }
+    ['delai', 'date_limite'].forEach(function (k) { if ((c[k] || []).length) { sortie.champsChanges.push({ cle: k, libelle: LIBELLES[k], avant: '', apres: formaterValeur(k, c[k]) }); } });
     sortie.corps = { avant: [], apres: paragraphes(c.texte) };
     if (!pb.length) { sortie.demande = { type: 'fiche', rayon: rec.rayon, nom: rec.fiche + '.md', texte: texte }; }
     return sortie;
@@ -309,6 +312,7 @@ function evaluer(rec, ctx) {
   if (ch.territoire && TERRITOIRES.indexOf(ch.territoire) === -1) { pb.push('Territoire inconnu (« ' + ch.territoire + ' ») : ignoré.'); delete ch.territoire; }
   ['tags', 'sources', 'ce_qui_change_souvent'].forEach(function (k) { if ((c[k] || []).length) { ch[k] = c[k]; } });
   if ((c.chiffres || []).length) { ch.chiffres = c.chiffres; }
+  ['delai', 'date_limite'].forEach(function (k) { if ((c[k] || []).length) { ch[k] = c[k]; } });
   if ((c.lexique || []).length) { ch.lexique = c.lexique; }
   if (String(c.phrase_generale || '').trim()) { ch.phrase_generale = String(c.phrase_generale).trim(); }
   if (String(c.maj_resume || '').trim()) { ch.maj_resume = String(c.maj_resume).trim().replace(/^\d{4}-\d{2}-\d{2}\s*:\s*/, ''); }

@@ -2728,7 +2728,7 @@ var LEXIQUE_FICHES = [
     type: 'terme', univers: 'dispositifs', registres: ['langage-administratif'],
     variantesRecherche: ['Visale', 'caution gratuite', 'pas de garant pour louer', 'garant Action Logement'],
     corps: "Visale est une garantie gratuite proposée par Action Logement : elle tient le rôle de caution pour un locataire qui n'a pas de garant, en remboursant le propriétaire en cas de loyers impayés, le locataire remboursant ensuite Action Logement. Elle s'adresse surtout aux jeunes, aux salariés récemment embauchés ou en mobilité, et à des ménages en logement d'insertion. La demande se fait en ligne avant de signer le bail, pour obtenir un visa à présenter au propriétaire.",
-    relations: [
+    relations: [ { ficheId: 'filigrane', type: 'voir-aussi' },
       { ficheId: 'foyer-jeunes-travailleurs', type: 'voir-aussi' },
       { ficheId: 'aides-au-logement', type: 'voir-aussi' }
     ]
@@ -6399,6 +6399,15 @@ var LEXIQUE_FICHES = [
     relations: [
       { ficheId: 'cotisations-sociales', type: 'voir-aussi' }
     ]
+  },
+  {
+    id: 'filigrane',
+    titre: "Filigrane sur un document",
+    titreDeTri: "Filigrane sur un document", type: 'terme',
+    univers: 'demarches-administratives', registres: ['langage-administratif'],
+    variantesRecherche: ["protéger sa carte d'identité", "usurpation d'identité", "Filigrane Facile", "dossier de location"],
+    corps: "Un filigrane est un texte écrit en travers de la copie d'un document. Il dit à qui la copie est envoyée, pour quoi et à quelle date. Il devient bien plus difficile de s'en servir à votre place. Le service de l'État Filigrane Facile l'ajoute gratuitement ; sans ordinateur, ces mots s'écrivent à la main sur la photocopie.",
+    relations: [ { ficheId: 'identite-numerique', type: 'voir-aussi' } ]
   },
   {
     id: 'demarchage-telephonique',

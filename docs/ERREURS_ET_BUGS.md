@@ -1,5 +1,10 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 26/12/2026 : outil de veille, les lignes « délai » et « date limite » d’une fiche déposée se perdaient (corrigé)
+Symptôme : une fiche versée dans le sas avec une ligne « delai: » ou « date_limite: » ressortait sans elle ; la carte « Les délais » ne pouvait donc rien ajouter.
+Cause : le lecteur des blocs [FICHE] ignorait ces deux champs ; la méthode (consignes 1117 et 1128) les demandait sans que le chemin ait été essayé jusqu’au bout.
+Règle : une nouvelle ligne demandée dans un dépôt s’essaie avec `node scripts/veilleProposer.js controler` avant d’écrire la méthode qui la demande (`tests/veilleSasDelais.test.js`).
+
 ## 25/12/2026 : modèle « Affiche », profil et compétences cachés par la photo (corrigé)
 
 - Symptôme : la photo ronde (placée à hauteur fixe) recouvrait le haut du texte, selon la longueur du nom, la police ou l’absence d’accroche.

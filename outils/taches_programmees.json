@@ -3147,6 +3147,66 @@
       },
       "faite": null,
       "creee_le": "2026-12-26"
+    },
+    {
+      "id": "delais-mon-master-2028",
+      "titre": "Délais : trouver les dates de Mon Master 2028",
+      "quoi": "Chercher le calendrier 2028 des candidatures en master et mettre à jour la fiche jeunes-mon-master-2027.",
+      "pourquoi": "Les dates de candidature en master changent chaque année.",
+      "date": "2027-12-20",
+      "estimee": true,
+      "faite": null,
+      "creee_le": "2026-12-26",
+      "fichiers": [
+        "modules/comprendre-le-cadre/contenu/"
+      ],
+      "sources": [
+        {
+          "nom": "Service-Public : actualités",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites"
+        },
+        {
+          "nom": "Mon Master",
+          "url": "https://www.monmaster.gouv.fr/"
+        }
+      ],
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Délais à ne pas rater : dates limites"
+        ],
+        "nouveaute": "Aucune ligne : une date ne change pas l’application."
+      }
+    },
+    {
+      "id": "confirmer-filigrane-facile-en-service",
+      "titre": "À confirmer : Filigrane Facile et DossierFacile de nouveau en service",
+      "quoi": "Ouvrir les deux sites (en maintenance le 26/12/2026) et vérifier qu’ils fonctionnent. Sinon, retirer le bouton de la page « Alertes arnaques » ou le reporter.",
+      "pourquoi": "La page « Alertes arnaques » renvoie vers ces deux services.",
+      "date": "2026-12-28",
+      "estimee": false,
+      "faite": null,
+      "creee_le": "2026-12-26",
+      "fichiers": [
+        "modules/comprendre-le-cadre/index.js"
+      ],
+      "sources": [
+        {
+          "nom": "Filigrane Facile",
+          "url": "https://filigrane.beta.gouv.fr/"
+        },
+        {
+          "nom": "DossierFacile",
+          "url": "https://www.dossierfacile.logement.gouv.fr/"
+        }
+      ],
+      "miseAJour": {
+        "module": "Comprendre le cadre",
+        "rubriques": [
+          "Alertes arnaques"
+        ],
+        "nouveaute": "Aucune ligne : un contrôle de lien ne change pas l’application."
+      }
     }
   ]
 }
