@@ -17,3 +17,29 @@
 .sit-phrase { font-size: 1.45rem; font-weight: 800; line-height: 1.3; color: var(--text-strong); overflow-wrap: anywhere; }
 .sit-choix { display: flex; flex-direction: column; gap: .6rem; }
 .sit-choix .btn { min-height: 56px; font-size: 1.1rem; font-weight: 700; }
+
+/* Le bas des cartes de métier (gmBasCarteHTML) : deux ou trois boutons, le reste sous « En savoir plus ». */
+.mc-bas { margin-top: auto; padding-top: .5rem; display: flex; flex-direction: column; gap: .5rem; }
+.mc-bas .cmr-avis { margin: 0; padding: 0; }
+.mc-bas > .mc-plus { min-height: 48px; width: 100%; font-weight: 700; }
+#pmRacine .carte-m .mc-bas .btn { margin-top: 0; min-height: 48px; }
+.mc-etats { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; }
+.mc-etats span { border: 2px solid var(--accent); border-radius: 999px; padding: .05rem .6rem; font-size: .85rem; font-weight: 700; }
+.mc-tiroir { display: flex; flex-direction: column; gap: .45rem; }
+.mc-titre { margin: .15rem 0 0; font-weight: 800; font-size: .95rem; }
+.mc-tiroir > .btn, .mc-tiroir > .cml-retenir > .btn { min-height: 48px; width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; gap: .4rem; text-align: center; font-weight: 700; font-size: .9rem; line-height: 1.2; }
+.mc-tiroir > .cp-btn-panier { border-radius: .375rem; }
+.mc-tiroir > .cml-retenir { margin: 0; }
+.mc-tiroir > .gm-ecarter { margin-top: .4rem; }
+.mc-note { margin: 0; font-size: .85rem; color: var(--text-muted); }
+/* Ce qui est ouvert : bouton plein bleu, et son contenu dans un cadre de la même couleur, collé dessous. */
+.mc-bas .btn[aria-expanded="true"] { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.mc-bas > .mc-tiroir, .mc-tiroir > .gm-panneau, .mc-tiroir > .mc-panneau, .mc-tiroir > .mc-proches, .mc-tiroir > .reperes-type-picker.is-open {
+  border: 3px solid var(--accent-solide); border-top: 0; border-radius: 0 0 12px 12px; padding: .6rem; }
+.mc-bas > .mc-tiroir { margin: -.5rem 0 0; }
+.mc-tiroir > .gm-panneau, .mc-tiroir > .mc-panneau, .mc-tiroir > .mc-proches, .mc-tiroir > .reperes-type-picker.is-open { margin: -.45rem 0 0; }
+/* Une carte ouverte ne doit pas faire descendre les boutons de sa voisine. */
+.metier-cartes-grille:has(.mc-tiroir), #pmRacine .grille:has(.mc-tiroir) { align-items: start; }
+/* « Garder comme Repère » vient du module Repères : sa flèche est ajoutée ici. */
+.mc-tiroir > [data-repere-trigger]::after { font-family: bootstrap-icons; content: "\f282"; }
+.mc-tiroir > [data-repere-trigger][aria-expanded="true"]::after { content: "\f286"; }

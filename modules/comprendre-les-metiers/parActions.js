@@ -269,8 +269,7 @@ function _cmaCarte(m, etat, N, premier, note) {
     '<p class="cml-note mb-0">' + nbTrouves + ' de vos ' + N + ' choix retrouvés dans ce métier.</p>' + _cmaLignePriorites(m, etat) +
     gmLigneAccesHTML(m.rome, niveau) + cond;
   extra += _cmaPourquoi(m, N, nbTrouves, premier);
-  if (premier) { extra += _cmaProchesDeLaPremiere(m, etat); }
-  return cmvCarteMetier(m, extra, { premier: premier, etiquette: premier ? 'Première proposition' : '', retenir: 2, aEviter: avant !== null, proposition: true, note: note });
+  return cmvCarteMetier(m, extra, { premier: premier, etiquette: premier ? 'Première proposition' : '', retenir: 2, aEviter: avant !== null, proposition: true, note: note, proches: premier ? _cmaProchesDeLaPremiere(m, etat) : '' });
 }
 // Consigne 1116 : sur la carte, les priorités que ce métier retrouve (rien tant que la personne n'en a désigné aucune).
 function _cmaLignePriorites(m, etat, retrouves) {
@@ -329,12 +328,13 @@ function _cmaProchesDeLaPremiere(m, etat) {
   var ouvert = !!etat.proches[m.nom];
   if (ouvert) {
     var noms = etat.proches[m.nom];
-    h += '<div class="cml-bloc" style="margin:.3rem 0"><b>Métiers proches de « ' + cmvE(m.nom) + ' »</b>' +
+    h += '<div class="cml-bloc mc-proches"><b>Métiers proches de « ' + cmvE(m.nom) + ' »</b>' +
       (noms === 'chargement' ? '<p class="cml-note mt-2 mb-0">Chargement…</p>'
         : (noms.length ? noms.map(function (nom) { return '<div class="cml-ligne"><b>' + cmvE(nom) + '</b><button type="button" class="btn btn-outline-primary" data-cml="fiche" data-nom="' + cmvE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir la fiche</button></div>'; }).join('')
           : '<p class="cml-note mt-2 mb-0">La fiche ne donne pas de métiers proches pour celui-ci.</p>')) + '</div>';
   }
-  return h + '<button type="button" class="btn btn-outline-primary" data-cml="proches" data-nom="' + cmvE(m.nom) + '"><i class="bi bi-diagram-3" aria-hidden="true"></i> ' + (ouvert ? 'Masquer les métiers proches' : 'Voir les métiers proches de celui-ci') + '</button>';
+  return '<button type="button" class="btn btn-outline-primary" data-cml="proches" data-nom="' + cmvE(m.nom) + '" aria-expanded="' + ouvert + '"><i class="bi bi-diagram-3" aria-hidden="true"></i> ' + (ouvert ? 'Masquer les métiers proches' : 'Voir les métiers proches de celui-ci') +
+    ' <i class="bi bi-chevron-' + (ouvert ? 'up' : 'down') + '" aria-hidden="true"></i></button>' + h;
 }
 cmvEnregistrerAction('proches', function (el, etat) {
   var nom = el.getAttribute('data-nom');

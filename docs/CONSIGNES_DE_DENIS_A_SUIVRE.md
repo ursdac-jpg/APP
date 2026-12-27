@@ -2910,4 +2910,10 @@ STATUT (27/12/2026) : mesuré et répondu (EVALUATION_SUGGESTIONS_2026-12-26.md)
 
 « Oui, puis clore » : montrer en haut les métiers d’animaux, même avec peu d’offres, puis clore le chantier sur la pertinence des métiers proposés.
 
-STATUT (27/12/2026) : fait, essayé à l’écran, pas encore en ligne. Chantier clos.
+STATUT (27/12/2026) : fait et mis en ligne. Chantier clos.
+
+## Consigne 1185 (27/12/2026) : moins de boutons sur les cartes de métier
+
+Deux ou trois boutons visibles, le reste rangé sous « En savoir plus », aucune fonction supprimée. Ce qui est ouvert doit se voir fort, pas seulement par la flèche : bouton en bleu plein et contenu encadré. Maquette validée (« Oui, coder ») : MAQUETTE_CARTES_METIERS_MOINS_DE_BOUTONS_2026-12-27.html.
+
+STATUT (27/12/2026) : codé sur les trois fabricants de cartes (source unique gmBasCarteHTML), testé (npm test et navigateur, clair et sombre, ordinateur et téléphone). Pas encore mis en ligne. Restent : les vidéos qui montrent les anciennes cartes (à vérifier avec les autres vidéos, en dernier).

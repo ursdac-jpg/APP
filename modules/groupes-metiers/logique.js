@@ -9,7 +9,7 @@
 var GM_CHOIX_NIVEAU = [[2, 'Sans diplôme'], [3, 'CAP ou BEP'], [4, 'Bac'], [5, 'Bac + 2'], [6, 'Bac + 3'], [7, 'Bac + 5 ou plus'], [0, 'Ne pas répondre']];
 
 var GM_GROUPES = [
-  { cle: 'maintenant', titre: 'Accessibles avec votre niveau', aide: 'Le diplôme obligatoire est celui que vous avez, ou en dessous. Une formation peut tout de même être conseillée : touchez « Comment y accéder ». Certains métiers demandent aussi un permis, un agrément ou une carte : c’est écrit sur la carte.' },
+  { cle: 'maintenant', titre: 'Accessibles avec votre niveau', aide: 'Le diplôme obligatoire est celui que vous avez, ou en dessous. Une formation peut tout de même être conseillée : touchez « En savoir plus », puis « Comment y accéder ». Certains métiers demandent aussi un permis, un agrément ou une carte : c’est écrit sur la carte.' },
   { cle: 'formation', titre: 'Avec une formation', aide: 'Une formation vous en sépare. Beaucoup de formations professionnelles, comme les titres professionnels, s’apprennent surtout par la pratique et les stages, pas comme à l’université.' },
   { cle: 'chef', titre: 'Postes de chef, de responsable ou de directeur', aide: 'Une expérience du métier est souvent demandée avant ces postes. Ils sont toujours là, si vous voulez les regarder.' },
   { cle: 'loin', titre: 'Avec des études plus longues', aide: 'Plusieurs années d’études sont demandées.' },

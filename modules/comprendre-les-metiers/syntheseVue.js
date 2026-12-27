@@ -50,7 +50,7 @@ function _synLigneMetier(passage, nom, rome, pastilles, details) {
 function _synBlocPassage1(etat) {
   var r = synRetenu(1), h = '<div class="cml-bloc"><h2><i class="bi bi-search" aria-hidden="true"></i> Passage 1 : le métier que j’ai retenu ' + _synPastilleEtat(!!r, 'Retenu') + '</h2>';
   if (!r) {
-    return h + _synInvite('Ce passage n’est pas encore fait. Le faire rend votre synthèse plus précise : le métier retenu apporte les compétences qu’il demande. Dans « Chercher un métier », chaque métier proposé a un bouton « Retenir pour ma synthèse » : un seul peut être retenu.', 'Faire ce passage', 'metier') + '</div>';
+    return h + _synInvite('Ce passage n’est pas encore fait. Le faire rend votre synthèse plus précise : le métier retenu apporte les compétences qu’il demande. Dans « Chercher un métier », sur chaque métier proposé, touchez « En savoir plus », puis « Retenir pour ma synthèse » : un seul peut être retenu.', 'Faire ce passage', 'metier') + '</div>';
   }
   var fiche = (typeof metierParNom === 'function') ? metierParNom(r.nom) : null;
   var niveau = fiche ? cmlNiveauDeMetier(fiche) : null;

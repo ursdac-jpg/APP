@@ -68,7 +68,7 @@ function _synpHtmlApport(etat, D) {
   var retenus = [1, 2, 3].map(function (p) { return synRetenu(p); }).filter(Boolean).filter(function (r, i, t) { return t.findIndex(function (x) { return synNormaliser(x.nom) === synNormaliser(r.nom); }) === i; });
   var h = '<div class="cml-bloc"><h2><i class="bi bi-diagram-3" aria-hidden="true"></i> Ce que mon parcours apporte</h2>';
   if (!retenus.length) {
-    return h + '<p class="mb-0">Retenez un métier dans l’un des passages (« Retenir pour ma synthèse ») : vous verrez ici ce que votre parcours lui apporte. La lecture de l’assistant le fait aussi pour chacune de ses pistes.</p></div>';
+    return h + '<p class="mb-0">Retenez un métier dans l’un des passages (« En savoir plus », puis « Retenir pour ma synthèse ») : vous verrez ici ce que votre parcours lui apporte. La lecture de l’assistant le fait aussi pour chacune de ses pistes.</p></div>';
   }
   h += '<p class="cml-note">Pour chaque métier que vous avez retenu. Calculé par l’application à partir de ce que vous avez coché : ce n’est pas une note, et une compétence non cochée n’est pas une compétence que vous n’avez pas.</p>';
   retenus.forEach(function (r) {

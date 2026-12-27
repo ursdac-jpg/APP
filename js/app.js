@@ -11102,8 +11102,8 @@ function riasecHTML(lettres) {
     Object.keys(RIASEC_TYPES).map(function (k) { return '<p class="mb-1"><strong>' + k + ' : ' + RIASEC_TYPES[k][0] + '.</strong> ' + RIASEC_TYPES[k][1] + '.</p>'; }).join('') + '</details>';
 }
 // LISTE « Métiers qui pourraient vous intéresser » (consignes 402 et 409, maquette validée docs/MAQUETTE_METIERS_QUI_POURRAIENT_VOUS_INTERESSER_2026-11-16.html, version 2).
-// Une grille régulière de cartes de même largeur ; sur chaque carte : le nom (jamais cliquable), le secteur, un bouton « France Travail », deux boutons qui ouvrent une rubrique
-// DANS la carte (« Proche de votre profil » avec ses compétences en commun, puis « Ce que fait ce métier »), et trois boutons égaux (fiche du métier, Garder comme Repère, Comparer).
+// Une grille régulière de cartes de même largeur ; sur chaque carte : le nom (jamais cliquable), le secteur, ce que l'on sait du métier, puis les boutons.
+// DANS la carte. Le bas de carte (deux ou trois boutons, le reste sous « En savoir plus ») est commun à toutes les listes : gmBasCarteHTML (modules/groupes-metiers/ecran.js).
 // Le module « Explorer les métiers » (consigne 411) n'existe pas encore : tant que cet interrupteur est faux, ses deux boutons de destination restent cachés.
 var _CM_LIMITE = 6;
 var _cmEtat = { a: {}, b: {}, comp: {}, autres: {}, plus: {} };
@@ -11268,7 +11268,7 @@ function _cmPanneauA(nom, fiche, scoreFiche) {
 function _cmPanneauB(nom, fiche) {
   var e = echapperAttribut, code = fiche && fiche.rome, h = '<div class="mc-panneau" role="region"><p class="mc-panneau-titre">Ce que fait ce métier</p>';
   if (!code) {
-    return h + '<p class="mb-0">Le détail de ce métier n’est pas encore disponible ici. Le bouton « France Travail » en haut de la carte mène à sa fiche officielle.</p></div>';
+    return h + '<p class="mb-0">Le détail de ce métier n’est pas encore disponible ici. Le bouton « France Travail », un peu plus bas, mène à sa fiche officielle.</p></div>';
   }
   if (typeof COMPETENCES_ROME === 'undefined') {
     _chargerScriptUneFois('data/competencesRome.js', function (ok) { if (ok && pageActuelle === 'revelation') { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); } });
@@ -11297,23 +11297,24 @@ function carteMetierResumeHTML(nom, blocId, index, scoreFiche, note) {
   var lienFiche = (fiche && fiche.rome) ? lienFicheROME(fiche) : 'https://candidat.francetravail.fr/metierscope/recherche?motscles=' + encodeURIComponent(nom);
   var ancre = (typeof reperesBoutonAncre === 'function') ? reperesBoutonAncre({ libelle: 'Métier : ' + nom }) : '';
   var panier = (typeof comparerBoutonPanier === 'function') ? comparerBoutonPanier(nom) : '';
-  return '<div class="metier-carte' + ((a || b) ? ' metier-carte-large' : '') + '">' +
+  var pourquoi = '<button type="button" class="btn btn-outline-primary metier-carte-bt" data-mc-act="a" data-mc-nom="' + e(nom) + '" aria-expanded="' + a + '">' + (!scoreFiche || scoreFiche.sansScore ? 'Pourquoi ce métier' : (_cmParEnvies(nom) ? 'Proche de vos envies' : 'Proche de votre profil')) + ' <i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
+    (a ? _cmPanneauA(nom, fiche, scoreFiche) : '');
+  var fait = '<button type="button" class="btn btn-outline-primary metier-carte-bt" data-mc-act="b" data-mc-nom="' + e(nom) + '" aria-expanded="' + b + '">Ce que fait ce métier <i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
+    (b ? _cmPanneauB(nom, fiche) : '');
+  return '<div class="metier-carte">' +
     '<div class="metier-carte-haut"><p class="metier-carte-nom">' + e(nom) + '</p></div>' +
-    '<div class="metier-carte-sous-titre">' + (fiche && fiche.secteur ? '<p class="metier-carte-secteur">Secteur : ' + e(fiche.secteur) + '</p>' : '<p class="metier-carte-secteur"></p>') +
-    '<a href="' + lienFiche + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary metier-carte-ft" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail</a></div>' +
+    '<p class="metier-carte-secteur">' + (fiche && fiche.secteur ? 'Secteur : ' + e(fiche.secteur) : '') + '</p>' +
     gmLignesCarte(fiche && fiche.rome, fiche ? niveauAccesMetier(fiche) : null, note) +
     (scoreFiche && !scoreFiche.sansScore ? _cmLigneRaisonsHTML(fiche) : '') +
     _cmRefusCarteHTML(nom) +
     (fiche ? sitCarteHTML(sitEtatProfil(), 'profil', fiche.rome) : '') +
     (fiche ? _cmrTachesHTML(fiche) : '') +
-    '<div class="metier-carte-explique">' +
-    '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (a ? ' est-ouvert' : '') + '" data-mc-act="a" data-mc-nom="' + e(nom) + '" aria-expanded="' + a + '">' + (!scoreFiche || scoreFiche.sansScore ? 'Pourquoi ce métier' : (_cmParEnvies(nom) ? 'Proche de vos envies' : 'Proche de votre profil')) + ' <i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
-    '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (b ? ' est-ouvert' : '') + '" data-mc-act="b" data-mc-nom="' + e(nom) + '" aria-expanded="' + b + '">Ce que fait ce métier <i class="bi bi-chevron-down" aria-hidden="true"></i></button>' +
-    (fiche ? gmJourneeHTML(fiche.nom, fiche.rome) : '') + gmAccesHTML(fiche && fiche.rome) + '</div>' +
-    (a ? _cmPanneauA(nom, fiche, scoreFiche) : '') + (b ? _cmPanneauB(nom, fiche) : '') +
-    '<div class="metier-carte-actions metier-carte-actions3">' +
-    (fiche ? '<button type="button" class="btn btn-outline-secondary" data-ouvrir-fiche-metier="' + e(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
-    ancre + (panier || '') + '</div>' + avpBoutonsHTML(nom) + '</div>';
+    gmBasCarteHTML({
+      nom: nom, avis: avpBoutonsHTML(nom),
+      fiche: fiche ? 'data-ouvrir-fiche-metier="' + e(nom) + '"' : '',
+      comprendre: [pourquoi, fait, fiche ? gmJourneeHTML(fiche.nom, fiche.rome) : '', gmAccesHTML(fiche && fiche.rome)],
+      ft: lienFiche, garder: [ancre, panier]
+    }) + '</div>';
 }
 // Un groupe titré de cartes, six d'abord puis « Voir les autres ».
 // ordre : la liste d'origine (avant tri et mise à part) ; la croix d'une carte retire le métier par sa place dans cette liste.
@@ -11565,7 +11566,7 @@ var CONFIG_BLOC_METIERS = {
     // Consigne 1116 : pendant les trois questions, la liste attend.
     if (chmEnQuestions(dossier)) { return changer + gmLoisirsHTML() + gmBlocEcartesHTML(); }
     if (!m.length && !p.length && !aPart.length) { return changer + _cmNouveauxHTML(avpRanger(_cmNomsEnvies, [])) + _cmSecteurHTML(_cmPresentsEtAjouts()) + gmLoisirsHTML() + ((dossier.loisirsLongs || []).length ? gmRencontrerHTML() : '') + gmBlocEcartesHTML(); }
-    var intro = '<p class="small text-muted mb-2 avp-debut">Des pistes pour réfléchir, jamais des métiers « certains ». Touchez « ' + (_cmSansProximite() ? 'Pourquoi ce métier' : (enEnvies ? 'Proche de vos envies' : 'Proche de votre profil')) + ' » pour comprendre pourquoi un métier est proposé. Touchez « Ça me parle » sur ceux qui vous attirent : la liste peut se ranger d’après vos réponses.</p>' + changer;
+    var intro = '<p class="small text-muted mb-2 avp-debut">Des pistes pour réfléchir, jamais des métiers « certains ». Touchez « En savoir plus », puis « ' + (_cmSansProximite() ? 'Pourquoi ce métier' : (enEnvies ? 'Proche de vos envies' : 'Proche de votre profil')) + ' » pour comprendre pourquoi un métier est proposé. Touchez « Ça me parle » sur ceux qui vous attirent : la liste peut se ranger d’après vos réponses.</p>' + changer;
     // Pourcentage et éléments en commun, calculés une fois pour les métiers proches du profil (le calcul du classement, sans rien changer).
     var scores = {};
     // Métiers « débutants » : aucun pourcentage de proximité, sauf pour ceux que la personne a ajoutés elle-même.
@@ -44695,7 +44696,7 @@ AIDE_PAGES['comprendre-les-metiers'] = [
         bmo: 'Un métier peut revenir souvent dans les offres pour trois raisons : il est difficile à pourvoir, les salariés changent souvent, ou il est saisonnier. Chaque explication renvoie à sa fiche du Lexique.',
         competence: 'Voici les métiers qui demandent cette compétence. « Voir la fiche » ouvre un métier ; « Retour » revient pas à pas, jusqu’à la page de départ.',
         secteur: 'Voici les métiers de ce secteur. « Voir la fiche » ouvre un métier ; « Retour » revient pas à pas, jusqu’à la page de départ.',
-        metier: 'Tapez le nom d’un métier, un autre nom, un sigle (AS, VRP…) ou un mot. Vous pouvez aussi choisir un secteur pour voir tous ses métiers. « Voir la fiche » ouvre le métier en détail.',
+        metier: 'Tapez le nom d’un métier, un autre nom, un sigle (AS, VRP…) ou un mot. Vous pouvez aussi choisir un secteur pour voir tous ses métiers. « Fiche du métier » ouvre le métier en détail ; « En savoir plus » montre le reste.',
         actions1: 'Choisissez ce qui vous attire, sans vous demander si vous en êtes capable. Chaque famille est expliquée ; vous pouvez tout désélectionner d’un clic.',
         actions2: 'Choisissez les actions qui vous donnent envie. Huit familles, chacune est expliquée ; vous pouvez tout désélectionner d’un clic.',
         actions3: 'Choisissez les lieux où vous vous verriez travailler.',

@@ -26,14 +26,13 @@ test('les raisons affichées portent leurs accents', () => {
   assert.ok(!toutes.some((t) => /Savoir-etre|souhaite :|partagee :/.test(t)), 'aucune raison sans accent');
 });
 
-test('la carte de métier : nom jamais cliquable, rubriques dans la carte, trois boutons égaux', () => {
+test('la carte de métier : nom jamais cliquable, rubriques dans la carte, bas de carte commun', () => {
   assert.match(app, /<p class="metier-carte-nom">/, 'le nom est un simple titre');
   assert.ok(!/class="metier-carte-nom"[^>]*(onclick|href|data-metier-cible)/.test(app), 'le nom ne porte aucune action');
   assert.match(app, /Secteur : /, 'le secteur est annoncé comme tel');
   assert.match(app, /data-mc-act="a"/);
   assert.match(app, /data-mc-act="b"/);
-  assert.match(app, /metier-carte-actions3/);
-  assert.match(css, /\.metier-carte-actions3 > \.btn/, 'les trois boutons ont le même gabarit');
+  assert.match(app, /gmBasCarteHTML\(\{/, 'le bas de la carte vient de la source commune');
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, 'grille de deux colonnes égales');
 });
 

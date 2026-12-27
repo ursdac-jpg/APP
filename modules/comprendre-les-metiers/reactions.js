@@ -102,7 +102,7 @@ function _cmrJournee(m) {
 }
 // Le concret de la carte (consigne 1130) : des tâches de la journée ; sans journée écrite, la phrase de présentation officielle.
 function _cmrTachesHTML(m) {
-  if (_gmEtat.journee[m.nom]) { return ''; }          // « Une journée, en bref » est ouverte : pas deux fois les mêmes phrases
+  if (_gmEtat.journee[m.nom] && _gmEtat.tiroir[m.nom]) { return ''; }          // « Une journée, en bref » est à l'écran : pas deux fois les mêmes phrases
   var j = _cmrJournee(m), moments = cmrTaches(j.texte);
   if (moments.length) {
     return moments.map(function (x) { return '<p class="cmr-moment">' + cmvE(x.titre) + '</p><ul class="cmr-taches">' + x.gestes.map(function (g) { return '<li>' + cmvE(g) + '</li>'; }).join('') + '</ul>'; }).join('');

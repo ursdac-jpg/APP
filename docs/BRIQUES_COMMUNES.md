@@ -1229,6 +1229,10 @@ UNE source du format de `contenu/en-attente.txt` (logique.js) : l'application et
 
 **Filet à la réception d’une réponse (19/12/2026)** : source unique `modules/cv-core/filetInventions.js` (savoirs du métier non montrés, durées, accords au masculin). Branché dans `analyserReponseIACV` et dans `brancherCollageUniquePage` (js/app.js). Un nouvel écran de collage qui rédige au nom de la personne passe `redaction: true`.
 
+### B.85 - Le bas des cartes de métier (`gmBasCarteHTML`, `modules/groupes-metiers/ecran.js`) (2026-12-27, consigne 1185)
+
+Source unique des boutons d'une carte de métier : deux ou trois visibles, le reste sous « En savoir plus », pastilles de ce qui est déjà choisi. Utilisée par `cmvCarteMetier` (premiers métiers, liste, envies, questionnaire), `_pmCarte` (« Chercher un métier ») et `carteMetierResumeHTML` (« Votre profil »). Un nouveau geste sur une carte s'ajoute ici ou dans les listes passées par l'appelant, jamais à côté. Style : `groupes-metiers.css`.
+
 ### En-tête commun des pages de module (24/12/2026)
 
 Ordre voulu, identique partout : « Revoir la présentation » (`htmlBoutonRevoirModule` ou `htmlBandeRepriseModule`), titre et phrase dans un même bloc, boutons propres au module dans `.entete-actions`, puis la barre d'étapes et « Vous êtes ici ». Les écrans peuvent continuer à écrire la barre avant le titre : `ordonnerEnteteModule()` (`js/app.js`) la replace avant l'affichage. La place du bouton est réglée une seule fois dans `css/style.css` (« En-tête commun »). Un nouveau module n'ajoute aucune marge à lui et ne met jamais un bouton sur la ligne du titre.

@@ -56,7 +56,7 @@ function pmCharger(rappel) {
 
 function _pmLib(D, t, i) { return D[t][i].lib; }
 function _pmLibC(D, c) { return _pmLib(D, c.t, c.i); }
-function _pmSecteurPill(D, r) { return '<button type="button" class="pill-btn" data-pmf="sectres" data-v="' + r[1] + '" title="Voir tous les métiers de ce secteur"><i class="bi bi-grid" aria-hidden="true"></i> ' + cmvE(D.secteurs[r[1]]) + '</button>'; }
+function _pmSecteur(D, r) { return '<p class="cml-note mb-0">Secteur : ' + cmvE(D.secteurs[r[1]]) + '</p>'; }
 function _pmLigneAcces(r) {
   var phrase = !r[2] && typeof accesSansDiplomePhrase === 'function' ? accesSansDiplomePhrase(r.code) : '';
   return '<div class="acces"><i class="bi ' + (phrase ? 'bi-card-checklist' : 'bi-mortarboard') + '" aria-hidden="true"></i> ' + (phrase || (r[2] ? 'Accès : ' + PMC_LIB_NIVEAU[r[2]] : PMC_LIB_NIVEAU[0])) + '</div>';
@@ -97,7 +97,7 @@ function _pmApercu(D, r, t) {
 }
 function _pmCarte(D, S, o, vedette, note) {
   var idx = o.i, r = D.m[idx], sc = o.sc, avec = pmcNbChoix(S) > 0;
-  var h = '<div class="carte-m' + (vedette ? ' cml-vedette-c1' : '') + '">' + (vedette ? '<span class="cml-pill" style="background:var(--accent);color:#fff;border-color:var(--accent);align-self:flex-start">Première proposition</span>' : '') + '<h4>' + cmvE(r[0]) + '</h4>' + _pmSecteurPill(D, r) + _pmLigneAcces(r);
+  var h = '<div class="carte-m' + (vedette ? ' cml-vedette-c1' : '') + '">' + (vedette ? '<span class="cml-pill" style="background:var(--accent);color:#fff;border-color:var(--accent);align-self:flex-start">Première proposition</span>' : '') + '<h4>' + cmvE(r[0]) + '</h4>' + _pmSecteur(D, r) + _pmLigneAcces(r);
   if (avec) {
     h += _pmJauge(D, S, idx, sc, r);
     if (S.comp.length) {
@@ -109,12 +109,15 @@ function _pmCarte(D, S, o, vedette, note) {
   }
   // Bloc commun des cartes (cmvResume, index.js) : sans choix, la carte montre déjà des repères du métier ci-dessus, donc seulement les conditions.
   h += cmvResume(r.code, { sansCompetences: !avec });
-  if (avec) { h += gmLignesCarte(r.code, r[2], note, true) + '<div class="metier-carte-explique">' + gmAccesHTML(r.code) + '</div>'; }
-  // Consigne 1110 : ce que les réponses aux situations en disent, et « Une journée, en bref ».
-  if (avec) { h += sitCarteHTML(cmvEtat(), 'metier', r.code); }
-  h += '<div class="metier-carte-explique">' + gmJourneeHTML(r[0], r.code) + '</div>';
-  return h + '<div class="rang-boutons"><button type="button" class="btn btn-outline-primary b-fiche" data-pm="fiche" data-v="' + idx + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir la fiche</button>' + (avec ? gmBoutonEcarterHTML(r[0]) : '') + '</div>' +
-    (typeof synBoutonRetenir === 'function' ? synBoutonRetenir(1, r[0], r.code, 'data-pm="retenir" data-v="' + idx + '"') : '') + '</div>';
+  // Consigne 1110 : ce que les réponses aux situations en disent.
+  if (avec) { h += gmLignesCarte(r.code, r[2], note, true) + sitCarteHTML(cmvEtat(), 'metier', r.code); }
+  return h + gmBasCarteHTML({
+    nom: r[0], passage: 1, fiche: 'data-pm="fiche" data-v="' + idx + '"',
+    comprendre: [gmJourneeHTML(r[0], r.code), avec ? gmAccesHTML(r.code) : ''],
+    secteur: 'data-pmf="sectres" data-v="' + r[1] + '"',
+    garder: [typeof synBoutonRetenir === 'function' ? synBoutonRetenir(1, r[0], r.code, 'data-pm="retenir" data-v="' + idx + '"') : ''],
+    ecarter: avec ? gmBoutonEcarterHTML(r[0]) : ''
+  }) + '</div>';
 }
 
 /* ---------------- La barre de recherche unique ---------------- */

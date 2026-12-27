@@ -4,7 +4,7 @@
    à chaque carte, et « Écartés par vous ». La règle de rangement est dans logique.js. Une seule source pour les quatre chemins.
    ============================================================ */
 
-var _gmEtat = { modifier: false, plus: {}, loin: {}, acces: {}, journee: {}, loisirs: false };
+var _gmEtat = { modifier: false, plus: {}, loin: {}, acces: {}, journee: {}, tiroir: {}, loisirs: false };
 var GM_PAR_GROUPE = 3;
 
 function _gmE(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -117,6 +117,40 @@ function gmBoutonEcarterHTML(nom) {
   return '<button type="button" class="btn btn-outline-secondary gm-ecarter" data-gm="ecarter" data-v="' + _gmE(nom) + '"><i class="bi bi-x-circle" aria-hidden="true"></i> Écarter ce métier</button>';
 }
 
+// ---------------- Le bas de chaque carte de métier ----------------
+// Une seule source pour toutes les listes (maquette validée docs/MAQUETTE_CARTES_METIERS_MOINS_DE_BOUTONS_2026-12-27.html) : deux ou
+// trois boutons visibles, le reste rangé sous « En savoir plus ». Ce qui est déjà choisi reste écrit sur la carte fermée.
+function _gmEtatsCarte(nom, passage) {
+  var l = [];
+  var r = passage && typeof synRetenu === 'function' ? synRetenu(passage) : null;
+  if (r && synNormaliser(r.nom) === synNormaliser(nom)) { l.push('Retenu pour ma synthèse'); }
+  if (typeof comparerPanierContient === 'function' && comparerPanierContient(nom)) { l.push('Dans la comparaison'); }
+  if (typeof dossier !== 'undefined' && (dossier.reperes || []).some(function (x) { return x && x.source === 'Métier : ' + nom; })) { l.push('Gardé comme Repère'); }
+  return l;
+}
+// b : nom ; passage (« Retenir pour ma synthèse ») ; avis (les deux boutons « Ça me parle » et « Pas pour moi », ou '') ; fiche et secteur
+// (les attributs du geste de l'appelant) ; comprendre et garder (du HTML déjà prêt) ; ft (l'adresse France Travail) ; ecarter (HTML).
+function gmBasCarteHTML(b) {
+  var ouvert = !!_gmEtat.tiroir[b.nom], etats = _gmEtatsCarte(b.nom, b.passage);
+  var bouton = function (classe, attributs, icone, libelle) {
+    return '<button type="button" class="btn ' + classe + '" ' + attributs + '><i class="bi ' + icone + '" aria-hidden="true"></i> ' + libelle + '</button>';
+  };
+  var fiche = function (classe) { return b.fiche ? bouton(classe, b.fiche, 'bi-file-earmark-person', 'Fiche du métier') : ''; };
+  var h = '<div class="mc-bas">' + (etats.length ? '<p class="mc-etats">' + etats.map(function (t) { return '<span><i class="bi bi-check-lg" aria-hidden="true"></i> ' + t + '</span>'; }).join('') + '</p>' : '');
+  h += b.avis || fiche('btn-outline-primary mc-plus');
+  h += '<button type="button" class="btn ' + (ouvert ? 'btn-primary' : 'btn-outline-primary') + ' mc-plus" data-gm="tiroir" data-v="' + _gmE(b.nom) + '" aria-expanded="' + ouvert + '">' +
+    (ouvert ? 'Refermer' : 'En savoir plus') + ' <i class="bi bi-chevron-' + (ouvert ? 'up' : 'down') + '" aria-hidden="true"></i></button>';
+  if (!ouvert) { return h + '</div>'; }
+  var comprendre = (b.avis ? [fiche('btn-outline-secondary')] : []).concat(b.comprendre || []);
+  if (b.secteur) { comprendre.push(bouton('btn-outline-secondary', b.secteur + ' title="Voir tous les métiers de ce secteur"', 'bi-grid', 'Voir tous les métiers de ce secteur')); }
+  if (b.ft) { comprendre.push('<a class="btn btn-outline-secondary" href="' + _gmE(b.ft) + '" target="_blank" rel="noopener" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail : vous quittez l’application</a>'); }
+  comprendre = comprendre.filter(Boolean);
+  var garder = (b.garder || []).filter(Boolean);
+  return h + '<div class="mc-tiroir">' + (comprendre.length ? '<p class="mc-titre">Comprendre ce métier</p>' + comprendre.join('') : '') +
+    (garder.length ? '<p class="mc-titre">Garder pour plus tard</p>' + garder.join('') : '') +
+    (b.ecarter ? b.ecarter + '<p class="mc-note">Il ne vous sera plus proposé. Vous pourrez le reprendre.</p>' : '') + '</div></div>';
+}
+
 // ---------------- « Idées liées à vos loisirs » ----------------
 // Un loisir ne compte que si la personne dit le pratiquer régulièrement depuis plusieurs années (dossier.loisirsLongs) ; ses métiers sont montrés à part (data/loisirsMetiers.js).
 function _gmLigneIdee(nom) {
@@ -217,6 +251,7 @@ var GM_ACTIONS = {
     _gmEtat.journee[v] = true;
     gmChargerTextes(fiche && fiche.rome, function (ok) { if (_gmEtat.journee[v]) { _gmEtat.journee[v] = ok ? 'pret' : 'echec'; gmRedessiner(); } });
   },
+  tiroir: function (v) { _gmEtat.tiroir[v] = !_gmEtat.tiroir[v]; },
   loisirs: function () { _gmEtat.loisirs = !_gmEtat.loisirs; },
   loisir: function (v) {
     var l = dossier.loisirsLongs || [];

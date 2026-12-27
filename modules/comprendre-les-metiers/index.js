@@ -154,19 +154,25 @@ function cmvPrechargerCompetences() {
   if (typeof COMPETENCES_ROME === 'undefined') { _chargerScriptUneFois('data/competencesRome.js', redessiner); }
   if (typeof DOMAINES_METIERS === 'undefined') { _chargerScriptUneFois('data/domainesMetiers.js', redessiner); }
 }
+// opts.simple : l'écran des premiers métiers (ni fiche, ni France Travail, ni gestes « Garder »). opts.pied : les deux boutons d'avis.
+// opts.proches : la rubrique « métiers proches » de la première proposition. Le bas de la carte est commun à toutes les listes (gmBasCarteHTML).
 function cmvCarteMetier(fiche, extraHTML, opts) {
   var nom = fiche.nom, o = opts || {};
-  var ancre = (typeof reperesBoutonAncre === 'function') ? reperesBoutonAncre({ libelle: 'Métier : ' + nom }) : '';
-  var panier = (typeof comparerBoutonPanier === 'function') ? comparerBoutonPanier(nom) : '';
+  var ancre = (!o.simple && typeof reperesBoutonAncre === 'function') ? reperesBoutonAncre({ libelle: 'Métier : ' + nom }) : '';
+  var panier = (!o.simple && typeof comparerBoutonPanier === 'function') ? comparerBoutonPanier(nom) : '';
+  var retenir = (o.retenir && typeof synBoutonRetenir === 'function') ? synBoutonRetenir(o.retenir, nom, fiche.rome) : '';
   return '<div class="metier-carte' + (o.premier ? ' metier-carte-large' : '') + (o.aEviter ? ' cml-carte-ev' : '') + '">' +
     '<div class="metier-carte-haut"><p class="metier-carte-nom">' + (o.etiquette ? '<span class="cml-pill" style="background:var(--accent);color:#fff;border-color:var(--accent)">' + o.etiquette + '</span> ' : '') + cmvE(nom) + '</p></div>' +
-    '<div class="metier-carte-sous-titre"><p class="metier-carte-secteur">' + (fiche.secteur ? 'Secteur : ' + cmvE(fiche.secteur) : '') + '</p>' +
-    (o.simple ? '</div>' : '<a href="' + cmvLienFranceTravail(fiche) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary metier-carte-ft" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail</a></div>') +
+    '<p class="metier-carte-secteur">' + (fiche.secteur ? 'Secteur : ' + cmvE(fiche.secteur) : '') + '</p>' +
     (extraHTML || '') + (o.proposition ? gmLignesCarte(fiche.rome, o.niveau, o.note, o.niveau === undefined) : '') + (o.sansResume ? '' : cmvResume(fiche.rome)) +
-    (o.proposition ? '<div class="metier-carte-explique">' + gmJourneeHTML(fiche.nom, fiche.rome) + '</div><div class="metier-carte-explique">' + gmAccesHTML(fiche.rome) + '</div>' : '') +
-    (o.simple ? '' : '<div class="metier-carte-actions metier-carte-actions3">' +
-    (fiche ? '<button type="button" class="btn btn-outline-secondary" data-cml="fiche" data-nom="' + cmvE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
-    ancre + (panier || '') + (o.proposition ? gmBoutonEcarterHTML(nom) : '') + '</div>') + (o.pied || '') + (o.retenir && typeof synBoutonRetenir === 'function' ? synBoutonRetenir(o.retenir, nom, fiche.rome) : '') + '</div>';
+    gmBasCarteHTML({
+      nom: nom, passage: o.retenir, avis: o.pied || '',
+      fiche: o.simple ? '' : 'data-cml="fiche" data-nom="' + cmvE(nom) + '"',
+      comprendre: o.proposition ? [gmJourneeHTML(fiche.nom, fiche.rome), gmAccesHTML(fiche.rome), o.proches || ''] : [],
+      ft: o.simple ? '' : cmvLienFranceTravail(fiche),
+      garder: o.simple ? [] : [ancre, panier, retenir],
+      ecarter: (!o.simple && o.proposition) ? gmBoutonEcarterHTML(nom) : ''
+    }) + '</div>';
 }
 // Ouvre la fiche EN PAGE de l'application (route 'fiche-metier', js/app.js) : jamais « Choisir ce métier » ni « Candidater » ici ; « Retour » ramène à ce module, état intact.
 var _cmvFicheContexte = null;   // { nom, depuisActions } : lu par la fiche pour ajouter « Pourquoi ce métier est proche de vos choix »

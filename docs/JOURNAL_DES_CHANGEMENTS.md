@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-27 | Explorer les métiers et « Votre profil » | Les cartes de métier montrent deux ou trois boutons ; le reste est sous « En savoir plus », et ce qui est ouvert passe en bleu. | fait le 2026-12-27
 2026-12-27 | Métiers | Après le questionnaire à six lettres, chaque carte écrit « Vous y retrouvez » avec les goûts partagés, en plus des lettres. | à condenser
 2026-12-27 | Métiers | « Explorer les métiers » et « Votre profil » : une note de pertinence range les métiers ; ceux qui correspondent moins sont repliés à part ; les métiers peu demandés proches sont proposés à part après « Ça me parle ». | fait le 2026-12-27
 2026-12-27 | Métiers | 61 métiers sans diplôme scolaire obligatoire (permis, agrément, certificat ou formation) : rangés comme tels, avec ce qu’il faut écrit sur la carte, au lieu de « niveau non précisé ». | à condenser

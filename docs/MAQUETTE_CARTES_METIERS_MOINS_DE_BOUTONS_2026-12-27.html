@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : les cartes de métier avec moins de boutons</title>
+<!-- Maquette (27/12/2026). Feuilles de style de l'application ; textes repris des fiches de trois métiers. Rien n'est enregistré, rien n'est modifié dans l'application. -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/groupes-metiers/groupes-metiers.css">
+<style>
+  body { padding: 0 0 4rem; }
+  .mq-page { max-width: 1060px; margin: 0 auto; padding: 0 .8rem; }
+  .mq-barre { background: var(--bg-card); border-bottom: 2px solid var(--accent); padding: .5rem .8rem; margin-bottom: .8rem; }
+  .mq-rang { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .35rem; }
+  .mq-rang b { min-width: 9rem; font-size: .9rem; }
+  .mq-barre .btn { min-height: 40px; }
+  .mq-ouvrir { position: fixed; top: .4rem; right: .4rem; z-index: 20; }
+  .mq-tel { display: block; width: 390px; max-width: 100%; height: 780px; margin: 0 auto; border: 6px solid var(--border-strong); border-radius: 24px; }
+
+  /* La proposition : ce sont les seules règles nouvelles */
+  .mc-etats { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .mc-etats span { border: 2px solid var(--accent); border-radius: 999px; padding: .05rem .6rem; font-size: .85rem; font-weight: 700; }
+  .mc-bas { margin-top: auto; padding-top: .5rem; display: flex; flex-direction: column; gap: .5rem; }
+  .mc-bas .cmr-avis { margin: 0; padding: 0; }
+  .mc-plus { min-height: 48px; font-weight: 700; width: 100%; }
+  .mc-tiroir { border: 1px solid var(--border-strong); border-radius: 12px; padding: .6rem; display: flex; flex-direction: column; gap: .45rem; }
+  .mc-titre { margin: .15rem 0 0; font-weight: 800; font-size: .95rem; }
+  .mc-tiroir .btn { min-height: 48px; width: 100%; display: flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 700; font-size: .9rem; border-radius: .375rem; }
+  .mc-deux { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+  .mc-note { margin: 0; font-size: .85rem; border-left: 3px solid var(--accent); padding: .3rem .6rem; }
+  .mc-types-repere { display: grid; gap: .35rem; }
+  .mc-tiroir .mc-ecarter { margin-top: .4rem; }
+  /* Ce qui est ouvert : bouton plein bleu, et son contenu dans un cadre de la même couleur, collé dessous */
+  .mc-bas .btn.mc-ouvert { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .mc-bas .mc-attache { border: 3px solid var(--accent-solide, var(--accent)); border-top: 0; border-radius: 0 0 12px 12px; padding: .6rem; }
+  .mc-bas > .mc-attache { margin-top: -.5rem; }
+  .mc-tiroir > .mc-attache { margin-top: -.45rem; }
+  @media (max-width: 420px) { .mc-deux { grid-template-columns: 1fr; } .mq-rang b { min-width: 100%; } }
+  #pmRacine .carte-m .mc-bas .btn { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="mq-barre" id="barre"></div>
+<button type="button" class="btn btn-sm btn-primary mq-ouvrir d-none" id="ouvrir">Réglages de la maquette</button>
+<div class="mq-page" id="page"></div>
+
+<script>
+'use strict';
+var params = new URLSearchParams(location.search);
+var DANS_TEL = params.has('tel');
+var R = {
+  vue: params.get('vue') || 'liste',
+  sombre: params.get('sombre') === '1',
+  tel: false,
+  nom: params.get('nom') || 'En savoir plus'
+};
+
+var VUES = [
+  ['premiers', 'Premiers métiers'],
+  ['liste', 'Votre liste (après vos réponses)'],
+  ['envies', 'Envies et questionnaire'],
+  ['profil', 'Votre profil'],
+  ['chercher', 'Chercher un métier']
+];
+var NOMS = ['En savoir plus', 'Voir plus', 'Plus de choix'];
+
+/* Trois métiers : textes des fiches de l'application */
+var METIERS = [
+  { id: 'aes', nom: 'Accompagnant éducatif et social (AES)', secteur: 'Social et services à la personne', acces: 'CAP ou BEP', code: 'K1306',
+    moments: [['La vie de tous les jours', ['Vous aidez la personne pour les repas, les déplacements et l’entretien de son logement.', 'Vous l’aidez pour la toilette, l’habillement et l’alimentation.']], ['Le lien avec les autres', ['Vous l’accompagnez dans des sorties, des activités et des loisirs.']]],
+    comment: ['Ce métier est accessible avec un Diplôme d’État d’Accompagnant Éducatif et Social (DEAES), un Diplôme d’État d’Auxiliaire de Vie Sociale (DEAVS) ou un Diplôme d’État d’Aide Médico-Psychologique (DEAMP).', 'Le DEAES peut aussi être accessible via la Validation des Acquis par l’Expérience (VAE).'],
+    taches: ['Aider la personne dans les gestes de la vie quotidienne', 'Aider une personne à gagner en autonomie', 'Proposer et animer des activités de détente ou de loisirs'] },
+  { id: 'as', nom: 'Aide-soignant', secteur: 'Santé et soins', acces: 'Bac', code: 'J1501', regl: true,
+    moments: [['Les soins', ['Vous assurez les soins de tous les jours, pour le confort et le bien-être.', 'Vous accompagnez le patient pendant ses repas, selon ses besoins.']], ['Autour du patient', ['Vous gardez son environnement propre et sûr.']]],
+    comment: ['Ce métier est accessible avec un Diplôme d’État d’Aide-Soignant, obligatoire pour exercer. Le diplôme est accessible par la VAE et en contrat d’alternance. Il faut également une Attestation de Formation aux Gestes et Soins d’Urgence (AFGSU) en cours de validité.'],
+    taches: ['Aider la personne dans les gestes de la vie quotidienne', 'Faire des soins du corps et d’esthétique', 'Surveiller l’état de santé d’une personne'] },
+  { id: 'advf', nom: 'Assistant de vie aux familles (ADVF)', secteur: 'Social et services à la personne', acces: 'CAP ou BEP', code: 'K1311',
+    moments: [['Aider chaque jour', ['Vous aidez la personne dans les gestes de la vie quotidienne.', 'Vous préparez les repas, vous aidez à les prendre.']], ['Accompagner', ['Vous faites les courses et vous l’accompagnez dans ses déplacements.']]],
+    comment: ['Ce métier est accessible avec un diplôme de niveau CAP ou BEP dans le domaine du service à la personne ou un Titre Professionnel Assistant de vie aux familles.'],
+    taches: ['Aider la personne dans les gestes de la vie quotidienne', 'Conseiller et accompagner une personne', 'Aider une personne à gagner en autonomie'] }
+];
+
+/* Ce que la personne a fait dans la maquette (oublié au rechargement) */
+var E = {};
+function etat(m) {
+  var k = R.vue + ':' + m.id;
+  if (!E[k]) { E[k] = { avis: '', ouvert: false, plis: {}, repere: '', choixRepere: false, comparer: false, retenu: false, ecarte: false, note: '' }; }
+  return E[k];
+}
+
+function icone(n) { return '<i class="bi ' + n + '" aria-hidden="true"></i> '; }
+function bouton(classe, act, m, html, plus) {
+  return '<button type="button" class="btn ' + classe + '" data-act="' + act + '" data-m="' + m.id + '"' + (plus || '') + '>' + html + '</button>';
+}
+function liste(t) { return '<ul class="cmr-taches">' + t.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+function pli(m, cle, titre, corps) {
+  var o = !!etat(m).plis[cle];
+  return bouton(o ? 'btn-primary mc-ouvert' : 'btn-outline-primary', 'pli', m, titre + ' <i class="bi bi-chevron-' + (o ? 'up' : 'down') + '" aria-hidden="true"></i>', ' data-v="' + cle + '" aria-expanded="' + o + '"') +
+    (o ? '<div class="gm-panneau mc-attache">' + corps + '</div>' : '');
+}
+function dansAppli(m, cle) { return etat(m).note === cle ? '<p class="mc-note' + (cle === 'proches' ? ' mc-attache' : '') + '" role="status">Dans l’application : ' + DIRE[cle] + '.</p>' : ''; }
+var DIRE = {
+  fiche: 'la fiche complète du métier s’ouvre, et « Retour » ramène à cette liste',
+  secteur: 'la page de tous les métiers de ce secteur s’ouvre',
+  proches: 'les métiers proches s’affichent ici, chacun avec « Voir la fiche »'
+};
+function aller(m, cle, ic, titre) {
+  var deplie = cle === 'proches', o = deplie && etat(m).note === cle;
+  var classe = o ? 'btn-primary mc-ouvert' : (deplie ? 'btn-outline-primary' : 'btn-outline-secondary');
+  var fleche = deplie ? ' <i class="bi bi-chevron-' + (o ? 'up' : 'down') + '" aria-hidden="true"></i>' : '';
+  return bouton(classe, 'aller', m, icone(ic) + titre + fleche, ' data-v="' + cle + '"' + (deplie ? ' aria-expanded="' + o + '"' : '')) + dansAppli(m, cle);
+}
+
+/* Le tiroir : UNE seule construction pour toutes les listes, seules les options changent */
+function tiroir(m, o) {
+  var s = etat(m), h = '<div class="mc-tiroir mc-attache" id="t-' + m.id + '"><p class="mc-titre">Comprendre ce métier</p>';
+  if (o.fiche) { h += aller(m, 'fiche', 'bi-file-earmark-person', 'Fiche du métier'); }
+  if (o.pourquoi) {
+    h += pli(m, 'pourquoi', 'Proche de votre profil', '<p class="mb-1"><b>Ce métier fait ce que vous avez choisi :</b> Soigner, Accompagner, aider.</p><p class="mb-1"><b>Avec qui :</b> des personnes âgées.</p><p class="mb-0"><b>51 % de cohérence.</b> Ce pourcentage est une évaluation, pas une note sur vous.</p>');
+    h += pli(m, 'fait', 'Ce que fait ce métier', liste(m.taches));
+  }
+  h += pli(m, 'journee', 'Une journée, en bref', m.moments.map(function (x) { return '<p class="mb-1"><b>' + x[0] + '</b></p>' + liste(x[1]); }).join(''));
+  h += pli(m, 'comment', 'Comment y accéder', m.comment.map(function (x) { return '<p class="mb-1">' + x + '</p>'; }).join(''));
+  if (o.proches && m === METIERS[0]) { h += aller(m, 'proches', 'bi-diagram-3', 'Voir les métiers proches de celui-ci'); }
+  if (o.secteur) { h += aller(m, 'secteur', 'bi-grid', 'Voir tous les métiers de ce secteur'); }
+  if (o.ft) { h += '<a class="btn btn-outline-secondary" href="https://candidat.francetravail.fr/metierscope/fiche-metier/' + m.code + '" target="_blank" rel="noopener">' + icone('bi-box-arrow-up-right') + 'France Travail : vous quittez l’application</a>'; }
+
+  if (o.repere || o.comparer || o.retenir) {
+    h += '<p class="mc-titre">Garder pour plus tard</p>';
+    if (o.repere) {
+      h += bouton(s.choixRepere ? 'btn-primary mc-ouvert' : 'btn-outline-secondary', 'repere', m, icone('bi-bookmark-star') + (s.repere ? 'Gardé comme Repère (' + s.repere + ')' : 'Garder comme Repère') + ' <i class="bi bi-chevron-' + (s.choixRepere ? 'up' : 'down') + '" aria-hidden="true"></i>', ' aria-expanded="' + s.choixRepere + '"');
+      if (s.choixRepere) {
+        h += '<div class="mc-types-repere mc-attache">' + [['bi-question-circle', 'Question'], ['bi-lightbulb', 'Idée'], ['bi-search', 'À approfondir'], ['bi-chat', 'À discuter']].map(function (c) {
+          return bouton('btn-outline-primary', 'typeRepere', m, icone(c[0]) + c[1], ' data-v="' + c[1] + '"');
+        }).join('') + bouton('btn-outline-secondary', 'annulerRepere', m, 'Annuler') + '</div>';
+      }
+    }
+    if (o.comparer) { h += bouton(s.comparer ? 'btn-primary' : 'btn-outline-primary', 'comparer', m, icone('bi-signpost-split') + (s.comparer ? 'Dans la comparaison' : 'Comparer cette piste'), s.comparer ? ' disabled' : ''); }
+    if (o.retenir) { h += bouton(s.retenu ? 'btn-primary' : 'btn-outline-primary', 'retenir', m, icone(s.retenu ? 'bi-bookmark-check-fill' : 'bi-bookmark-plus') + (s.retenu ? 'Retenu pour ma synthèse' : 'Retenir pour ma synthèse'), ' aria-pressed="' + s.retenu + '"'); }
+  }
+  if (o.ecarter) { h += bouton('btn-outline-secondary mc-ecarter', 'ecarter', m, icone('bi-x-circle') + 'Écarter ce métier') + '<p class="mc-note">Il ne vous sera plus proposé. Vous pourrez le reprendre.</p>'; }
+  return h + '</div>';
+}
+
+/* Le bas de carte : trois boutons avec avis, deux sans */
+function bas(m, o) {
+  var s = etat(m), etats = [];
+  if (s.retenu) { etats.push('Retenu pour ma synthèse'); }
+  if (s.comparer) { etats.push('Dans la comparaison'); }
+  if (s.repere) { etats.push('Gardé comme Repère'); }
+  var h = '<div class="mc-bas">' + (etats.length ? '<div class="mc-etats">' + etats.map(function (x) { return '<span>' + icone('bi-check-lg') + x + '</span>'; }).join('') + '</div>' : '');
+  if (o.avis) {
+    var oui = s.avis === 'oui', non = s.avis === 'non';
+    h += '<div class="cmr-avis" role="group" aria-label="Votre avis sur ' + m.nom + '">' +
+      bouton(oui ? 'btn-primary' : 'btn-outline-primary', 'oui', m, icone('bi-hand-thumbs-up') + 'Ça me parle', ' aria-pressed="' + oui + '"') +
+      bouton(non ? 'btn-secondary' : 'btn-outline-secondary', 'non', m, icone('bi-hand-thumbs-down') + 'Pas pour moi', ' aria-pressed="' + non + '"') + '</div>';
+  } else {
+    h += bouton('btn-outline-primary mc-plus', 'aller', m, icone('bi-file-earmark-person') + 'Fiche du métier', ' data-v="fiche"') + dansAppli(m, 'fiche');
+  }
+  h += bouton((s.ouvert ? 'btn-primary mc-ouvert' : 'btn-outline-primary') + ' mc-plus', 'ouvrir', m, (s.ouvert ? 'Refermer' : R.nom) + ' <i class="bi bi-chevron-' + (s.ouvert ? 'up' : 'down') + '" aria-hidden="true"></i>', ' aria-expanded="' + s.ouvert + '" aria-controls="t-' + m.id + '"');
+  if (s.ouvert) { h += tiroir(m, o.avis ? o : Object.assign({}, o, { fiche: false })); }
+  return h + '</div>';
+}
+
+var OPTIONS = {
+  premiers: { avis: true },
+  liste: { avis: true, fiche: true, ft: true, repere: true, comparer: true, retenir: true, ecarter: true },
+  envies: { fiche: true, ft: true, repere: true, comparer: true, retenir: true, ecarter: true, proches: true },
+  profil: { avis: true, fiche: true, pourquoi: true, ft: true, repere: true, comparer: true },
+  chercher: { fiche: true, secteur: true, retenir: true, ecarter: true }
+};
+
+var PHRASES = {
+  premiers: 'Les premiers métiers montrés, avant la liste.',
+  liste: 'La liste faite d’après « Ça me parle » et « Pas pour moi ».',
+  envies: 'La liste après « Partir de vos envies » ou le questionnaire : pas d’avis à donner, la fiche passe devant.',
+  profil: '« Votre profil ». Ici, « Pas pour moi » écarte le métier, comme aujourd’hui.',
+  chercher: '« Chercher un métier » : pas d’avis à donner, la fiche passe devant.'
+};
+
+function carte(m, rang) {
+  var o = OPTIONS[R.vue], retrouve = '<p class="cmr-retrouve"><b>Vous y retrouvez :</b> <span class="cml-pill pc">Soigner</span> <span class="cml-pill pc">Accompagner, aider</span> <span class="cml-pill pc">Des personnes âgées</span></p>';
+  var acces = '<p class="cml-note mb-0">' + icone('bi-mortarboard') + 'Accès : ' + m.acces + '.</p>' + (m.regl ? '<p class="cml-note mb-0">' + icone('bi-shield-check') + 'Métier réglementé : des conditions précises sont obligatoires pour l’exercer.</p>' : '');
+  if (R.vue === 'chercher') {
+    var pct = [43, 36, 31][rang];
+    return '<div class="carte-m"><h4>' + m.nom + '</h4><p class="cml-note mb-0">Secteur : ' + m.secteur + '</p>' + '<div class="acces">' + icone('bi-mortarboard') + 'Accès : ' + m.acces + '</div>' +
+      '<div class="cml-pct"><span class="cml-note">Ressemblance avec vos choix</span><div class="piste"><span style="width:' + pct + '%"></span></div><b>' + pct + ' %</b></div>' +
+      '<div class="retrouve">Retrouve 3 de vos 4 compétences : <span>Aider la personne dans les gestes de la vie quotidienne</span></div>' + bas(m, o) + '</div>';
+  }
+  var corps = m.moments.map(function (x) { return '<p class="cmr-moment">' + x[0] + '</p>' + liste(x[1]); }).join('') + retrouve;
+  if (R.vue === 'envies') {
+    var p = [68, 61, 55][rang];
+    corps = '<div class="cml-pct"><span class="cml-note">Ressemblance avec vos choix</span><div class="piste"><span style="width:' + p + '%"></span></div><b>' + p + ' %</b></div><p class="cml-note mb-0">3 de vos 4 choix retrouvés dans ce métier.</p>' + retrouve;
+  }
+  return '<div class="metier-carte"><div class="metier-carte-haut"><p class="metier-carte-nom">' + m.nom + '</p></div>' +
+    '<p class="metier-carte-secteur">Secteur : ' + m.secteur + '</p>' + corps + acces + bas(m, o) + '</div>';
+}
+
+function page() {
+  var restent = METIERS.filter(function (m) { return !etat(m).ecarte; });
+  var ecartes = METIERS.filter(function (m) { return etat(m).ecarte; });
+  var h = '<p class="text-muted">' + PHRASES[R.vue] + '</p><div class="metier-cartes-grille">' + restent.map(function (m) { return carte(m, METIERS.indexOf(m)); }).join('') + '</div>';
+  if (R.vue === 'chercher') { h = '<div id="pmRacine" class="pm">' + h + '</div>'; }
+  if (ecartes.length) {
+    h += '<div class="cml-bloc gm-ecartes mt-3"><h3>Écartés par vous <span class="cml-pill">' + ecartes.length + '</span></h3>' + ecartes.map(function (m) {
+      return '<div class="gm-ligne"><span>' + m.nom + '</span>' + bouton('btn-outline-primary', 'reprendre', m, icone('bi-arrow-counterclockwise') + 'Reprendre') + '</div>';
+    }).join('') + '</div>';
+  }
+  return h;
+}
+
+function barre() {
+  function rang(titre, act, liste, choisi) {
+    return '<div class="mq-rang"><b>' + titre + '</b>' + liste.map(function (x) {
+      return '<button type="button" class="btn btn-sm ' + (x[0] === choisi ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + (x[0] === choisi) + '" data-reg="' + act + '" data-v="' + x[0] + '">' + x[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  return '<div class="mq-rang"><strong>Maquette : les cartes de métier avec moins de boutons. Rien n’est enregistré.</strong>' +
+    '<button type="button" class="btn btn-sm btn-outline-secondary ms-auto" data-reg="fermer" aria-label="Fermer les réglages"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>' +
+    rang('Quelle liste', 'vue', VUES, R.vue) +
+    rang('Nom du bouton', 'nom', NOMS.map(function (n) { return [n, n]; }), R.nom) +
+    rang('Écran', 'tel', [['0', 'Ordinateur'], ['1', 'Téléphone']], R.tel ? '1' : '0') +
+    rang('Couleurs', 'sombre', [['0', 'Clair'], ['1', 'Sombre']], R.sombre ? '1' : '0');
+}
+
+function rendre() {
+  if (R.sombre) { document.documentElement.setAttribute('data-theme', 'sombre'); } else { document.documentElement.removeAttribute('data-theme'); }
+  var b = document.getElementById('barre');
+  if (DANS_TEL) { b.className = 'd-none'; } else { b.innerHTML = barre(); }
+  var p = document.getElementById('page');
+  if (R.tel && !DANS_TEL) {
+    p.innerHTML = '<iframe class="mq-tel" title="La maquette sur un téléphone" src="?tel=1&vue=' + R.vue + '&sombre=' + (R.sombre ? 1 : 0) + '&nom=' + encodeURIComponent(R.nom) + '"></iframe>';
+  } else {
+    p.innerHTML = page();
+  }
+}
+
+var GESTES = {
+  ouvrir: function (s) { s.ouvert = !s.ouvert; s.note = ''; },
+  pli: function (s, v) { s.plis[v] = !s.plis[v]; },
+  aller: function (s, v) { s.note = s.note === v ? '' : v; },
+  oui: function (s) { s.avis = s.avis === 'oui' ? '' : 'oui'; },
+  non: function (s) { if (R.vue === 'profil') { s.ecarte = true; } else { s.avis = s.avis === 'non' ? '' : 'non'; } },
+  ecarter: function (s) { s.ecarte = true; },
+  reprendre: function (s) { s.ecarte = false; },
+  repere: function (s) { s.choixRepere = !s.choixRepere; },
+  typeRepere: function (s, v) { s.repere = v; s.choixRepere = false; },
+  annulerRepere: function (s) { s.choixRepere = false; },
+  comparer: function (s) { s.comparer = true; },
+  retenir: function (s, v, m) {
+    var avant = s.retenu;
+    METIERS.forEach(function (x) { etat(x).retenu = false; });   // un seul métier retenu par passage, comme dans l'application
+    s.retenu = !avant;
+  }
+};
+
+document.addEventListener('click', function (ev) {
+  var reg = ev.target.closest('[data-reg]');
+  if (reg) {
+    var r = reg.getAttribute('data-reg'), v = reg.getAttribute('data-v');
+    if (r === 'fermer') { document.getElementById('barre').classList.add('d-none'); document.getElementById('ouvrir').classList.remove('d-none'); return; }
+    if (r === 'vue') { R.vue = v; } else if (r === 'nom') { R.nom = v; } else { R[r] = v === '1'; }
+    rendre();
+    return;
+  }
+  if (ev.target.closest('#ouvrir')) { document.getElementById('barre').classList.remove('d-none'); document.getElementById('ouvrir').classList.add('d-none'); return; }
+  var el = ev.target.closest('[data-act]');
+  if (!el) { return; }
+  var m = METIERS.filter(function (x) { return x.id === el.getAttribute('data-m'); })[0];
+  GESTES[el.getAttribute('data-act')](etat(m), el.getAttribute('data-v'), m);
+  var y = window.scrollY;
+  rendre();
+  window.scrollTo(0, y);
+});
+
+rendre();
+</script>
+</body>
+</html>
