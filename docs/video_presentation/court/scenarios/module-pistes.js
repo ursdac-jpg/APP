@@ -33,8 +33,10 @@ module.exports = {
     await o.cliquer(p.locator('summary', { hasText: 'Je nomme mes pistes' }), 700); await dormir(0.8);
     await o.cliquer(p.locator('[data-cp-piste-nom="0"]'), 600); await p.keyboard.type('CAP Agent de propreté', { delay: 35 }); await dormir(0.4);
     await o.cliquer(p.locator('[data-cp-piste-nom="1"]'), 600); await p.keyboard.type('Aide à domicile', { delay: 35 }); await dormir(0.6);
-    await o.cliquer(p.locator('summary', { hasText: 'Où en êtes-vous en ce moment' }), 700).catch(() => {}); await dormir(0.8);
-    await o.cliquer(p.locator('[data-cp-situation="sans-emploi"]'), 700).catch(() => {}); await dormir(0.8);
+    // La rubrique est souvent déjà ouverte : un clic sur son titre la refermerait, et la situation ne serait jamais choisie.
+    const situation = p.locator('[data-cp-situation="sans-emploi"]');
+    if (!(await situation.isVisible())) { await o.cliquer(p.locator('summary', { hasText: 'Où en êtes-vous en ce moment' }), 700); await dormir(0.8); }
+    await o.cliquer(situation, 700); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('p4');
     await o.defiler(350, 1500); await dormir(0.8);

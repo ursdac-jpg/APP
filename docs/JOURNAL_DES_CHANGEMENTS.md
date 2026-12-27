@@ -1175,6 +1175,8 @@
 2026-12-26 | Candidature express | Quand le CV déposé n’a pas de titre, le CV reprend le nom du poste écrit dans l’offre ; la personne est prévenue et peut le modifier. | à condenser
 2026-12-27 | Aide | En bas de la fenêtre d’aide, la flèche « Remonter » ne recouvre plus le bouton « Fermer », et la fenêtre dit « Partie » au lieu de « Module ». | à condenser
 2026-12-27 | Explorer les métiers | La liste des métiers proches de ceux qui vous parlent est complétée avec des métiers à votre portée (les métiers à longues études et les postes de chef n’y prennent plus de places). | à condenser
+2026-12-27 | Comparer mes pistes | Le message sous « Continuer » suit la frappe : il ne demande plus des pistes déjà écrites. | à condenser
 2026-12-27 | Explorer les métiers | Parmi les métiers proches, ceux qui ne reprennent aucun de vos choix ne sont plus proposés ; « Éducateur en locomotion » est rangé avec les métiers à études plus longues. | à condenser
 2026-12-27 | Explorer les métiers | Huit niveaux de diplôme relevés après contrôle du texte officiel de tous les métiers (chef des ventes, architecte naval, œnologue, inspecteur du travail...). | à condenser
 2026-12-27 | Explorer les métiers | Les métiers proches sont comparés sur les compétences officielles de chaque métier : moins de métiers sans rapport réel. | à condenser
+2026-12-27 | Vidéos | Les vidéos sont refaites avec les écrans d’aujourd’hui ; elles disent « partie » au lieu de « module ». | à condenser

@@ -154,12 +154,13 @@ Déjà notées à 18 ou plus entre le 16 et le 24/12 (`docs/SUIVI_VERIFICATION_P
 
 - [x] Liste des films à refaire (24/12, `docs/CHANTIER_VERIFICATION_GENERALE_2026-12-23.md`, « Vidéos à refaire »)
 - [x] Textes validés par Denis (25/12, `docs/CHANTIER_VIDEOS_ET_CV_2026-12-25.md`)
-- [ ] Revoir la liste après les corrections des blocs 1 à 5
-- [ ] Scénarios mis à jour et essayés à blanc
-- [ ] 15 films à refaire
-- [ ] 16 films où « module » devient « partie »
-- [ ] 10 petits écarts
-- [ ] Résumés sous les films, journal, enregistrement
+- [x] Revoir la liste après les corrections des blocs 1 à 5
+- [x] Scénarios mis à jour et essayés à blanc (27/12)
+- [x] Films refaits (27/12 : 44 films, voix Kokoro, images relues, clics ratés en silence recherchés)
+- [x] « module » devient « partie » dans les films refaits
+- [x] 10 petits écarts : écrans à jour (la voix de « Nouveautés règles » ne nomme toujours pas « Voté » ni « Confirmé », texte validé non modifié)
+- [x] Résumés sous les films, journal, enregistrement
+- [x] « Explorer les métiers », « Synthèse » et les chemins « Partir de vos envies » et « Chercher un métier » refilmés après la mise en ligne des changements métiers (27/12 ; « En bas de la fiche » devient « Dans la fiche », les métiers proches étant remontés)
 
 ## Bloc 8 : ce que Claude ne peut pas vérifier seul
 

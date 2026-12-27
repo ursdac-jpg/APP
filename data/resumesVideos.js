@@ -5,7 +5,7 @@
   var RESUMES_VIDEOS = {
     "aide": {
       "essentiel": "L’ampoule ouvre une fenêtre d’aide pour l’endroit où vous êtes : un guide pas à pas sur la vraie page, et le Lexique pour un mot que vous ne comprenez pas.",
-      "duree": 71.9,
+      "duree": 71.5,
       "points": [
         {
           "t": 0.4,
@@ -26,19 +26,19 @@
           "synthese": "« Un mot que je ne comprends pas » ouvre le Lexique, pour chercher le sens d’un mot. Le bouton Retour vous ramène sur la page où vous étiez."
         },
         {
-          "t": 35.7,
+          "t": 35.4,
           "cle": "Selon l’endroit",
-          "ligne": "L’aide s’adapte à l’endroit : une carte, un module.",
-          "synthese": "L’aide s’adapte à l’endroit où vous êtes. Quand une carte de l’accueil est ouverte, elle ne présente que les modules de cette carte : vous choisissez celui qui vous intéresse, avec sa vidéo et ses passages. Dans un module, elle propose le guide de ce module."
+          "ligne": "L’aide s’adapte à l’endroit : une carte, une partie.",
+          "synthese": "L’aide s’adapte à l’endroit où vous êtes. Quand une carte de l’accueil est ouverte, elle ne présente que les parties de cette carte : vous choisissez celle qui vous intéresse, avec sa vidéo et ses passages. Dans une partie, elle propose le guide de cette partie."
         },
         {
-          "t": 51.7,
+          "t": 51.3,
           "cle": "En bas de la fenêtre",
           "ligne": "En bas : signaler un problème, revoir l’introduction, fermer.",
           "synthese": "En bas de la fenêtre, « Signaler un problème » vous permet de dire ce qui ne va pas. « Revoir l’introduction » rouvre la présentation de l’application. Et « Fermer » ferme l’aide."
         },
         {
-          "t": 62,
+          "t": 61.6,
           "cle": "Une autre façon",
           "ligne": "Sur l’accueil, écrivez « ampoule » dans la recherche.",
           "synthese": "Il existe une autre façon d’ouvrir l’aide. Sur l’accueil, écrivez « ampoule » ou « besoin d’aide » dans la recherche : la même aide vous est proposée."
@@ -118,12 +118,12 @@
       ]
     },
     "ats": {
-      "essentiel": "Un module qui compare le vocabulaire de votre CV avec celui d’une offre ou d’un métier, pour mieux faire ressortir votre parcours : des mots, jamais une note.",
-      "duree": 65.4,
+      "essentiel": "Une partie qui compare le vocabulaire de votre CV avec celui d’une offre ou d’un métier, pour mieux faire ressortir votre parcours : des mots, jamais une note.",
+      "duree": 65.5,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Les mots de votre CV : le vocabulaire de votre CV face à celui d’une offre ou d’un métier.",
           "synthese": "Les mots de votre CV compare le vocabulaire de votre CV avec celui d’une offre ou d’un métier, pour mieux faire ressortir votre parcours."
         },
@@ -134,10 +134,10 @@
           "synthese": "En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, pas à pas."
         },
         {
-          "t": 15.3,
+          "t": 15.2,
           "cle": "Des mots, pas une note",
           "ligne": "Il compare des mots, jamais votre valeur. Ni une note, ni un verdict.",
-          "synthese": "Beaucoup d’entreprises trient les CV avec un logiciel qui cherche des mots. Ce module compare des mots, jamais votre valeur : ni note, ni verdict."
+          "synthese": "Beaucoup d’entreprises trient les CV avec un logiciel qui cherche des mots. Cette partie compare des mots, jamais votre valeur : ni note, ni verdict."
         },
         {
           "t": 24.4,
@@ -146,39 +146,39 @@
           "synthese": "Vous déposez votre CV, vous masquez vos coordonnées, vous choisissez l’offre ou une fiche métier. Un assistant en ligne compare les mots, et vous collez sa réponse."
         },
         {
-          "t": 38,
+          "t": 38.1,
           "cle": "Mots déjà dans le CV",
           "ligne": "Quatre listes. D’abord les mots déjà dans votre CV : rien à faire.",
           "synthese": "Le résultat se lit en quatre listes de même importance. D’abord, les mots de l’offre qui sont déjà dans votre CV : rien à faire."
         },
         {
-          "t": 46.3,
+          "t": 46.4,
           "cle": "Mots écrits autrement",
           "ligne": "Les mots écrits autrement : une piste, à n’utiliser que si c’est vrai. À garder comme Repère.",
           "synthese": "Ensuite, les mots que vous avez sûrement écrits autrement, avec une piste pour chacun, à n’utiliser que si c’est vrai. Vous pouvez en garder un comme Repère."
         },
         {
-          "t": 55.5,
+          "t": 55.6,
           "cle": "Changements et fiche",
           "ligne": "Des changements précis, une fiche à emporter. Un complément d’« Analyser ma candidature ».",
-          "synthese": "Puis des changements précis, et une fiche à emporter. Ce module complète Analyser ma candidature, qui regarde le fond : ici, seulement les mots."
+          "synthese": "Puis des changements précis, et une fiche à emporter. Cette partie complète Analyser ma candidature, qui regarde le fond : ici, seulement les mots."
         }
       ]
     },
     "bien-utiliser-ia": {
-      "essentiel": "Un module pour apprendre à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse : quatre chemins au choix, ni test, ni note.",
-      "duree": 71.8,
+      "essentiel": "Une partie pour apprendre à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse : quatre chemins au choix, ni test, ni note.",
+      "duree": 71,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Bien utiliser l’IA : écrire une demande claire, vérifier la réponse. Ni test, ni note.",
           "synthese": "Bien utiliser l’IA vous apprend à écrire une demande claire à un assistant en ligne, et à vérifier sa réponse. Ni test, ni note : vous avancez à votre rythme."
         },
         {
           "t": 10.7,
           "cle": "Deux repères",
-          "ligne": "Module : à votre rythme, des choix à faire. Chaque chemin a ses repères.",
+          "ligne": "La partie : à votre rythme, des choix à faire. Chaque chemin a ses repères.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Chaque chemin a ensuite ses propres repères."
         },
         {
@@ -203,10 +203,10 @@
           "t": 47.8,
           "cle": "Pour les professionnels",
           "ligne": "Une partie pour les professionnels. Les informations sont relues régulièrement.",
-          "synthese": "Une partie est écrite pour les professionnels qui accompagnent des personnes. Et ce que le module dit des assistants est relu régulièrement."
+          "synthese": "Un passage est écrit pour les professionnels qui accompagnent des personnes. Et ce qui est dit des assistants est relu régulièrement."
         },
         {
-          "t": 55.8,
+          "t": 55.5,
           "cle": "L’écran de départ",
           "ligne": "Chaque chemin dit son temps, son autonomie, et dans quel cas le choisir. Aucun n’est imposé.",
           "synthese": "Sur l’écran de départ, chaque chemin affiche ses deux repères, puis une phrase : choisissez ce chemin si, et la situation. Vous vous reconnaissez, et vous choisissez le vôtre. Aucun chemin n’est imposé."
@@ -405,11 +405,11 @@
     },
     "bilan": {
       "essentiel": "L’état des lieux de votre CV : ce qui est solide, ce qui peut faire hésiter un recruteur, ce qui peut s’améliorer. Ni une note, ni un jugement.",
-      "duree": 71.1,
+      "duree": 73,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Analyser ma candidature : ce qui est solide, ce qui peut faire hésiter, ce qui peut s’améliorer.",
           "synthese": "Analyser ma candidature fait l’état des lieux de votre CV : ce qui est solide, ce qui peut faire hésiter un recruteur, ce qui peut s’améliorer."
         },
@@ -438,26 +438,26 @@
           "synthese": "Chaque dimension est classée : convaincante, ou à ajuster. Pour chaque point, vous pouvez le garder comme Repère, dire que vous en avez pris connaissance, ou que vous n’êtes pas d’accord. Rien n’est effacé."
         },
         {
-          "t": 50.7,
+          "t": 50.8,
           "cle": "Les recommandations",
           "ligne": "Des recommandations concrètes. Corriger dans l’application, ou imprimer une fiche de synthèse.",
           "synthese": "Les recommandations sont concrètes, de la plus importante à la moindre. Vous corrigez dans l’application, ou vous imprimez une fiche de synthèse."
         },
         {
-          "t": 60.6,
-          "cle": "Les autres modules",
-          "ligne": "Ici, l’état du CV. Le regard d’un recruteur et les mots du CV sont d’autres modules.",
-          "synthese": "Ce module regarde l’état du CV. Un regard sur mon CV imagine la lecture d’un recruteur, et Les mots de votre CV compare le vocabulaire."
+          "t": 62.4,
+          "cle": "Les autres parties",
+          "ligne": "Ici, l’état du CV. Le regard d’un recruteur et les mots du CV sont d’autres parties.",
+          "synthese": "Cette partie regarde l’état du CV. Un regard sur mon CV imagine la lecture d’un recruteur, et Les mots de votre CV compare le vocabulaire."
         }
       ]
     },
     "cadre": {
       "essentiel": "Des fiches courtes sur les règles et les droits liés à l’emploi, à la formation et aux aides, en langage simple, avec la source officielle et la date.",
-      "duree": 58.6,
+      "duree": 59.3,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Comprendre le cadre : les règles et les droits, en langage simple.",
           "synthese": "Comprendre le cadre vous explique les règles et les droits qui touchent à l’emploi, à la formation et aux aides, en langage simple."
         },
@@ -474,19 +474,19 @@
           "synthese": "Vous choisissez votre département, parce que certaines aides changent d’un territoire à l’autre. Puis vous voyez des rubriques : emploi et contrats, se former, handicap, logement, mobilité."
         },
         {
-          "t": 32.3,
+          "t": 32.8,
           "cle": "Sources et dates",
           "ligne": "Sources officielles et dates. Ce qui a changé, les délais, les alertes arnaques.",
           "synthese": "Chaque fiche renvoie vers la source officielle et indique sa date. Vous pouvez aussi voir ce qui a changé récemment, les délais à ne pas rater, et les alertes contre les arnaques."
         },
         {
-          "t": 44.8,
+          "t": 45.4,
           "cle": "Pas un avis juridique",
           "ligne": "Pas un avis juridique : pour votre situation, un professionnel.",
           "synthese": "Ce n’est pas un avis juridique : pour votre situation précise, la bonne personne reste un professionnel."
         },
         {
-          "t": 51.3,
+          "t": 51.9,
           "cle": "Pour la suite",
           "ligne": "Les chiffres : « Comprendre les chiffres ». Les adresses : « Qui fait quoi ».",
           "synthese": "Les chiffres se lisent dans Comprendre les chiffres. Les adresses près de chez vous se trouvent dans Qui fait quoi."
@@ -499,7 +499,7 @@
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Mon Carnet : un espace à vous pour poser ce qui vous vient. Ni forme imposée, ni catégorie à choisir.",
           "synthese": "Mon Carnet est un espace à vous, pour poser ce qui vous vient : une idée, un souvenir de travail, un numéro, une offre repérée. Pas de forme imposée, pas de catégorie à choisir."
         },
@@ -516,13 +516,13 @@
           "synthese": "Écrivez votre note, puis cliquez sur Noter. Elle s’ajoute en haut de la liste, avec un titre court proposé à partir de vos premiers mots."
         },
         {
-          "t": 30.2,
+          "t": 30.3,
           "cle": "La dictée",
           "ligne": "Astuce : la dictée vocale de votre appareil permet de parler au lieu d’écrire.",
           "synthese": "Astuce : la dictée vocale de votre appareil permet de parler au lieu d’écrire."
         },
         {
-          "t": 35,
+          "t": 35.1,
           "cle": "Relire, modifier",
           "ligne": "Relire, modifier, supprimer, quand vous voulez. Le Carnet ne corrige rien et ne lit rien de lui-même.",
           "synthese": "Vous pouvez relire une note, la modifier ou la supprimer quand vous voulez. Le Carnet ne corrige rien, et ne lit jamais vos notes de lui-même."
@@ -534,7 +534,7 @@
           "synthese": "Une note peut aussi devenir un Repère : elle rejoint alors Mes Repères. Vous choisissez le moment."
         },
         {
-          "t": 49.1,
+          "t": 49.2,
           "cle": "L’icône du Carnet",
           "ligne": "L’icône du Carnet l’ouvre depuis n’importe quelle page : vous notez sans quitter ce que vous faisiez.",
           "synthese": "Et l’icône du Carnet, sur le côté de l’écran, l’ouvre depuis n’importe quelle page : vous notez sans quitter ce que vous faisiez."
@@ -543,18 +543,18 @@
     },
     "ce-qui-compte": {
       "essentiel": "Un espace pour mettre des mots sur ce que vous aimeriez, sur ce qui compte pour vous dans un travail et sur ce que vous avez vécu : huit cartes indépendantes, ni test, ni note.",
-      "duree": 115.6,
+      "duree": 114.2,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Ce qui compte pour moi : mettre des mots sur vos envies, ce qui compte pour vous, votre vécu.",
           "synthese": "Ce qui compte pour moi est un espace pour mettre des mots sur ce que vous aimeriez, sur ce qui compte pour vous dans un travail, et sur ce que vous avez vécu. Ni test, ni note."
         },
         {
           "t": 10.6,
           "cle": "Deux repères",
-          "ligne": "Module : à votre rythme, des choix à faire. Chaque carte a ses repères.",
+          "ligne": "La partie : à votre rythme, des choix à faire. Chaque carte a ses repères.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Chaque carte a ensuite ses propres repères."
         },
         {
@@ -570,31 +570,31 @@
           "synthese": "Sur l’accueil, chaque carte affiche ses propres repères de temps et d’autonomie, et chacun des trois premiers thèmes a sa vidéo."
         },
         {
-          "t": 48.4,
+          "t": 47.2,
           "cle": "La fin d’un thème",
           "ligne": "À la fin de chaque thème : ce qu’il cherche, et « Plus d’informations ».",
           "synthese": "À la fin de chaque thème, un court texte dit ce qu’il cherche. Le bouton Plus d’informations explique à quoi il sert, et détaille chaque carte."
         },
         {
-          "t": 62.8,
+          "t": 61.5,
           "cle": "Une carte",
           "ligne": "Une carte : l’invitation, puis vos réponses, à votre rythme. Vous pouvez passer une question.",
           "synthese": "Dans une carte, une page d’invitation dit ce que vous allez faire. Ensuite, vous écrivez ou vous choisissez, à votre rythme. Vous pouvez aussi passer une question."
         },
         {
-          "t": 80.5,
+          "t": 79.2,
           "cle": "Votre résultat",
           "ligne": "Votre résultat, avec vos mots. Vous le gardez, ou non.",
           "synthese": "À la fin, vous voyez votre résultat, avec vos mots. Vous choisissez de le garder, ou non. Rien n’est enregistré sans votre accord."
         },
         {
-          "t": 88.2,
+          "t": 86.8,
           "cle": "La suite",
           "ligne": "La suite : un petit pas, votre papier, votre plan. Rien n’est obligatoire.",
           "synthese": "Après les trois premiers thèmes, la suite. Mon prochain petit pas vous aide à choisir une action toute petite, pour cette semaine. Mon papier rassemble ce qui revient dans vos cartes, à partir de deux cartes gardées. Et Mon plan pour les quatre semaines qui viennent n’est jamais obligatoire."
         },
         {
-          "t": 104,
+          "t": 102.6,
           "cle": "Ce que j’ai gardé",
           "ligne": "Les résultats gardés partent avec la disquette. Vous pouvez les imprimer.",
           "synthese": "Vos résultats gardés restent dans Ce que j’ai gardé, et partent avec la disquette, votre sauvegarde personnelle. Vous pouvez aussi les imprimer, pour les apporter à un conseiller."
@@ -694,40 +694,40 @@
     "chemin-actions": {
       "essentiel": "Vous ne savez pas encore quel métier choisir, mais vous savez ce qui vous plaît : vos envies deviennent des métiers à explorer.",
       "etapes": true,
-      "duree": 90.6,
+      "duree": 94.7,
       "points": [
         {
-          "t": 0.3,
+          "t": 0.4,
           "cle": "Le chemin",
           "ligne": "Partir de vos envies : vous savez ce qui vous plaît, pas encore quel métier.",
           "synthese": "Partir de vos envies, c’est pour vous si vous ne savez pas encore quel métier choisir, mais que vous savez ce qui vous plaît, ou ce que vous ne voulez surtout pas. Ce chemin transforme vos envies en métiers à explorer."
         },
         {
-          "t": 12.8,
+          "t": 12.9,
           "cle": "Deux repères",
           "ligne": "Temps : un peu plus long. Autonomie : des choix à faire. Choix limités par page.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire. Le nombre de choix est limité sur chaque page : mieux vaut choisir ce qui vous attire le plus."
         },
         {
-          "t": 24.9,
+          "t": 25,
           "cle": "Cinq pages",
           "ligne": "Cinq pages : avec qui, quelles actions, quels lieux, ce que vous évitez, facile ou difficile.",
           "synthese": "Il y a cinq pages : avec qui ou avec quoi vous vous verriez travailler, quelles actions, quels lieux, ce que vous voulez éviter, puis ce qui serait facile ou difficile pour vous. Voyons maintenant le chemin lui-même."
         },
         {
-          "t": 37,
+          "t": 37.1,
           "cle": "Vos envies",
           "ligne": "Avec qui, avec quoi, quelles actions, quels lieux. Sans vous demander si vous en êtes capable.",
           "synthese": "Vous choisissez ce qui vous attire : avec qui ou avec quoi vous vous verriez travailler, quelles actions, quels lieux. Sans vous demander si vous en êtes capable."
         },
         {
-          "t": 62.3,
+          "t": 62.8,
           "cle": "Éviter, facile ou difficile",
           "ligne": "Ce que vous évitez, facile ou difficile : le classement s’ajuste, rien n’est retiré en silence.",
           "synthese": "Vous pouvez dire ce que vous voulez éviter, puis ce qui serait facile ou difficile pour vous. Cela ajuste le classement, mais aucun métier n’est retiré sans que vous le sachiez."
         },
         {
-          "t": 76,
+          "t": 76.7,
           "cle": "La liste de métiers",
           "ligne": "La liste porte un nom, de piste éloignée à piste précise. Le pourcentage est une évaluation.",
           "synthese": "Des métiers vous sont alors proposés, dans une liste qui porte un nom : plus vous faites de choix, plus elle se précise. Le pourcentage est une évaluation, jamais une mesure, et vous pouvez modifier vos choix à tout moment."
@@ -737,10 +737,10 @@
     "chemin-metier": {
       "essentiel": "Vous avez un métier en tête, ou vous voulez comprendre un métier que vous connaissez mal : ce chemin vous mène à sa fiche.",
       "etapes": true,
-      "duree": 87.7,
+      "duree": 93.3,
       "points": [
         {
-          "t": 0.3,
+          "t": 0.4,
           "cle": "Le chemin",
           "ligne": "Chercher un métier : vous avez un métier en tête, ou vous voulez le comprendre.",
           "synthese": "Chercher un métier, c’est pour vous si vous avez un métier en tête, ou si vous voulez mieux comprendre un métier que vous connaissez mal. Ce chemin vous mène à sa fiche, pour que vous lisiez ce que fait le métier avant de décider quoi que ce soit."
@@ -764,22 +764,22 @@
           "synthese": "Vous tapez le nom du métier, un autre nom, un sigle, ou un simple mot. Vous pouvez aussi partir de ce que vous savez faire, de votre niveau d’études ou d’un secteur."
         },
         {
-          "t": 57.3,
+          "t": 56.6,
           "cle": "La liste",
           "ligne": "La liste porte un nom qui dit sa précision. Chaque carte : ce que vous y feriez, à savoir.",
           "synthese": "Plus vous faites de choix, plus la liste se précise, et elle porte un nom, de piste éloignée à piste précise. Chaque carte montre ce que vous y feriez et ce qu’il faut savoir du métier."
         },
         {
-          "t": 68.2,
+          "t": 67.4,
           "cle": "La fiche du métier",
           "ligne": "La fiche : savoir-être, savoir-faire, savoirs, niveau, conditions de travail.",
           "synthese": "La fiche du métier dit ce qu’il demande : les savoir-être, les savoir-faire et les savoirs. Elle donne aussi le niveau pour y accéder et ses conditions de travail."
         },
         {
-          "t": 77.9,
+          "t": 81.1,
           "cle": "Métiers proches et offres",
           "ligne": "Des métiers proches, des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier.",
-          "synthese": "En bas de la fiche, vous trouvez des métiers proches, et vous pouvez chercher des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier."
+          "synthese": "Dans la fiche, vous trouvez aussi des métiers proches, et vous pouvez chercher des offres. Un pourcentage ne dit jamais si vous êtes fait pour un métier."
         }
       ]
     },
@@ -875,7 +875,7 @@
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Comprendre les chiffres : l’emploi près de chez vous, expliqué simplement.",
           "synthese": "Comprendre les chiffres vous montre l’état de l’emploi près de chez vous, avec des chiffres officiels, expliqués simplement."
         },
@@ -898,7 +898,7 @@
           "synthese": "Chaque chiffre est écrit en gros, expliqué en une phrase, daté, et comparé au trimestre précédent. Vous trouvez le chômage, le Smic, les prix."
         },
         {
-          "t": 42.4,
+          "t": 42.3,
           "cle": "Votre fiche",
           "ligne": "Vous ajoutez un chiffre à votre fiche, pour la garder.",
           "synthese": "Et vous pouvez ajouter un chiffre à votre fiche, pour la garder ou la montrer à un conseiller."
@@ -1093,7 +1093,7 @@
     },
     "cma": {
       "essentiel": "Avec votre propre assistant, vous obtenez vite votre CV mis en page et, si vous le voulez, votre lettre.",
-      "duree": 54.3,
+      "duree": 53.3,
       "points": [
         {
           "t": 0.4,
@@ -1120,7 +1120,7 @@
           "synthese": "Vous donnez votre CV et l’offre d’emploi visée. Vous pouvez ajouter des lettres de recommandation ou de motivation, si vous en avez."
         },
         {
-          "t": 35.6,
+          "t": 35.7,
           "cle": "Ce que vous obtenez",
           "ligne": "Vous collez la réponse : vos modèles de CV, et votre lettre.",
           "synthese": "Votre assistant fait le travail, vous collez sa réponse, et vous arrivez directement sur vos modèles de CV, et sur votre lettre si vous l’avez demandée."
@@ -1136,7 +1136,7 @@
     "cma-depot": {
       "essentiel": "Vous déposez vos documents, l’application prépare la demande, puis vous collez la réponse de l’assistant.",
       "etapes": true,
-      "duree": 99.9,
+      "duree": 79.1,
       "points": [
         {
           "t": 0.4,
@@ -1157,28 +1157,28 @@
           "synthese": "Ensuite, l’offre d’emploi que vous visez : collez simplement son texte. Le CV et l’offre sont indispensables. Sans eux, la suite reste fermée."
         },
         {
-          "t": 29.9,
+          "t": 30.1,
           "cle": "La lettre",
           "ligne": "Voulez-vous aussi une lettre de motivation ? Ici : non.",
           "synthese": "Vous dites si vous voulez aussi une lettre de motivation. Ici, la réponse est non."
         },
         {
-          "t": 34.8,
+          "t": 35,
           "cle": "Votre assistant",
           "ligne": "Votre assistant : l’application copie la consigne et explique la suite.",
           "synthese": "Puis vous choisissez votre assistant. L’application copie la consigne, et vous explique ce qui va se passer : coller avec Ctrl + V, envoyer, copier la réponse entière avec l’icône de copie, puis revenir ici."
         },
         {
-          "t": 56.1,
+          "t": 56.3,
           "cle": "La réponse",
           "ligne": "« Je suis de retour », puis « Coller la réponse ».",
           "synthese": "À votre retour, vous cliquez sur « Je suis de retour », puis sur « Coller la réponse ». L’application lit la réponse et vérifie qu’elle est complète."
         },
         {
-          "t": 64.6,
+          "t": 64.8,
           "cle": "Votre CV mis en page",
-          "ligne": "Vous arrivez sur la mise en page : choisissez votre modèle.",
-          "synthese": "Il ne reste qu’à continuer : vous arrivez directement sur la mise en page de votre CV, avec vos coordonnées. Vous choisissez votre modèle, puis vous cliquez sur « Valider le CV »."
+          "ligne": "« Vos documents » : votre CV, et votre lettre. Choisissez votre modèle.",
+          "synthese": "Il ne reste qu’à continuer : vous arrivez sur « Vos documents » : votre CV et, si vous l’avez demandée, votre lettre, chacun dans son onglet. Vous choisissez votre modèle, puis vous cliquez sur « Valider le CV »."
         }
       ]
     },
@@ -1233,11 +1233,11 @@
     },
     "coherence": {
       "essentiel": "Une vérification que votre CV, votre lettre et votre préparation d’entretien racontent la même histoire : on repère des écarts, jamais des fautes.",
-      "duree": 66.7,
+      "duree": 66.4,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Cohérence de mon dossier : le CV, la lettre et l’entretien racontent la même histoire.",
           "synthese": "Cohérence de mon dossier vérifie que votre CV, votre lettre et votre préparation d’entretien racontent la même histoire."
         },
@@ -1254,38 +1254,38 @@
           "synthese": "On ne cherche pas une faute : on repère des écarts, et vous gardez la main. Vous déposez votre CV et votre lettre, votre préparation d’entretien si vous en avez une. Un assistant en ligne les compare, et vous collez sa réponse."
         },
         {
-          "t": 31.4,
+          "t": 31.3,
           "cle": "Le rapport",
           "ligne": "Le rapport : une synthèse, ce qui concorde, ce qui peut s’enrichir.",
           "synthese": "Le rapport s’ouvre sur une synthèse, puis sur ce qui concorde et ce qui peut s’enrichir, entre vos documents."
         },
         {
-          "t": 41.1,
+          "t": 40.8,
           "cle": "Les recommandations",
           "ligne": "Des recommandations à appliquer à la lettre ou au CV. À garder comme Repère.",
           "synthese": "Les recommandations s’appliquent directement : à la lettre, ou au CV. Chaque point peut aussi se garder comme Repère."
         },
         {
-          "t": 48.1,
+          "t": 47.8,
           "cle": "Vos documents",
           "ligne": "Chaque document modifiable. Relancer l’analyse, ou aller plus loin avec l’entretien.",
           "synthese": "Chaque document se retrouve sur une page, modifiable. Vous pouvez relancer l’analyse, ou aller plus loin avec votre entretien."
         },
         {
-          "t": 55.7,
-          "cle": "Les autres modules",
-          "ligne": "Ici, les documents entre eux. Le CV seul et le regard d’un recruteur sont d’autres modules.",
-          "synthese": "Ce module compare les documents entre eux. Analyser ma candidature regarde le CV seul, et Un regard sur mon CV imagine la lecture d’un recruteur."
+          "t": 55.4,
+          "cle": "Les autres parties",
+          "ligne": "Ici, les documents entre eux. Le CV seul et le regard d’un recruteur sont d’autres parties.",
+          "synthese": "Cette partie compare les documents entre eux. Analyser ma candidature regarde le CV seul, et Un regard sur mon CV imagine la lecture d’un recruteur."
         }
       ]
     },
     "competences": {
-      "essentiel": "Un module qui repère ce que vous savez déjà faire dans vos documents, une compétence après l’autre, avec la phrase qui le prouve, et en tire un document « Mes compétences ».",
+      "essentiel": "Une partie qui repère ce que vous savez déjà faire dans vos documents, une compétence après l’autre, avec la phrase qui le prouve, et en tire un document « Mes compétences ».",
       "duree": 65.2,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Découvrir mes compétences : repérées dans vos documents, avec la phrase qui le prouve.",
           "synthese": "Découvrir mes compétences part de vos documents : un CV, une lettre, une recommandation. Il y repère ce que vous savez déjà faire, une compétence après l’autre, avec la phrase qui le prouve."
         },
@@ -1302,7 +1302,7 @@
           "synthese": "Vous déposez un ou plusieurs documents. Vous masquez ce qui est personnel. Puis un assistant en ligne les lit : vous copiez un message, et vous collez sa réponse dans la page."
         },
         {
-          "t": 28.8,
+          "t": 28.9,
           "cle": "Rien n’est inventé",
           "ligne": "Rien n’est inventé. « C’est exact », « En partie exact » ou « Je retire » : vous décidez.",
           "synthese": "Vous relisez ensuite chaque ligne. Rien n’est inventé : sans phrase de vos documents, pas de ligne. C’est exact, en partie exact, ou je retire : c’est vous qui décidez."
@@ -1329,7 +1329,7 @@
     },
     "creer": {
       "essentiel": "Créer un CV à partir d’une page blanche, par l’un de trois chemins : avec l’assistant, à partir de votre récit, ou à la main.",
-      "duree": 101.7,
+      "duree": 101.6,
       "points": [
         {
           "t": 0.4,
@@ -1362,7 +1362,7 @@
           "synthese": "Troisième chemin : à la main, sans assistant. Vous écrivez tout vous-même, étape par étape, et rien n’est envoyé nulle part. C’est le chemin le plus long. Temps : à votre rythme. Autonomie : vous menez."
         },
         {
-          "t": 57.3,
+          "t": 57.2,
           "cle": "Les modèles de CV",
           "ligne": "Voir les modèles avant de commencer : jusqu’à cinq gardés.",
           "synthese": "Plus bas, vous pouvez regarder les modèles de mise en page avant de remplir quoi que ce soit, et en garder jusqu’à cinq. Vous les retrouverez avec votre texte, au moment de choisir la mise en page."
@@ -1375,16 +1375,16 @@
         },
         {
           "t": 84.6,
-          "cle": "Ce que le module ne fait pas",
+          "cle": "Ce que la partie ne fait pas",
           "ligne": "Pas de CV existant ici : voir « Reprendre mon CV ». Une vidéo par chemin.",
-          "synthese": "Ce module ne part pas d’un CV que vous avez déjà : pour cela, il y a Reprendre mon CV. Il ne rédige pas votre lettre à votre place. Rien n’est envoyé sans votre accord, et vous pouvez toujours recommencer autrement. Chaque chemin a sa propre vidéo, sur sa page."
+          "synthese": "Cette partie ne part pas d’un CV que vous avez déjà : pour cela, il y a Reprendre mon CV. Elle ne rédige pas votre lettre à votre place. Rien n’est envoyé sans votre accord, et vous pouvez toujours recommencer autrement. Chaque chemin a sa propre vidéo, sur sa page."
         }
       ]
     },
     "creer-assistant": {
       "essentiel": "Vous remplissez vos informations, puis un assistant en ligne vous aide à les formuler : une phrase d’accroche, des missions bien dites.",
       "etapes": true,
-      "duree": 140.9,
+      "duree": 140.2,
       "points": [
         {
           "t": 0.4,
@@ -1399,7 +1399,7 @@
           "synthese": "En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, des choix à faire. L’application ne remplit rien toute seule : vous validez chaque étape."
         },
         {
-          "t": 21,
+          "t": 21.1,
           "cle": "Ce qui va se passer",
           "ligne": "Objectif, parcours, projet, aide à formuler, mise en forme, export PDF ou Word.",
           "synthese": "Ce qui va se passer : vous indiquez votre objectif, vous racontez votre parcours et vous précisez votre projet. L’assistant vous aide ensuite à formuler tout cela, puis vous choisissez la mise en forme et vous exportez votre CV, en PDF ou en Word."
@@ -1417,19 +1417,19 @@
           "synthese": "Avant de commencer, une seule question : qui choisit les missions et les compétences de vos expériences ? Vous les choisissez vous-même, ou l’assistant vous les propose. Il n’y a pas de mauvais choix. Une fois confirmé, il ne change plus pour ce CV."
         },
         {
-          "t": 68.5,
+          "t": 68,
           "cle": "Votre objectif",
           "ligne": "D’abord votre objectif, puis le métier visé.",
           "synthese": "Vous commencez par votre objectif : répondre à une offre, une candidature spontanée, un changement de métier, un stage, une alternance ou une formation. Puis vous indiquez le métier que vous visez."
         },
         {
-          "t": 80.3,
+          "t": 79.8,
           "cle": "Vos informations",
           "ligne": "Le poste, le métier, ce que vous avez vraiment fait. Rien n’est ajouté avant « Je valide ».",
           "synthese": "Dans Vos informations, pour chaque expérience, vous tapez le poste, vous choisissez le métier, puis vous cochez les missions et les compétences que vous avez vraiment. Rien n’est ajouté avant Je valide. Votre nom et vos coordonnées ne sont jamais transmis à l’assistant."
         },
         {
-          "t": 120.8,
+          "t": 120.1,
           "cle": "Les étapes suivantes",
           "ligne": "Parcours, profil, Assistant, documents. Vous relisez et vous modifiez. Rien n’est envoyé sans votre accord.",
           "synthese": "Viennent ensuite trois questions courtes sur votre parcours, puis votre profil. À l’étape Assistant, l’application prépare un message à copier chez l’assistant en ligne, dans un nouvel onglet, et vous rapportez sa réponse ici. Vous relisez tout, vous gardez ce qui vous va, et vous modifiez ce que vous voulez. Rien n’est envoyé sans votre accord."
@@ -1439,7 +1439,7 @@
     "creer-main": {
       "essentiel": "Vous écrivez tout vous-même, étape par étape, sans assistant : rien n’est envoyé nulle part.",
       "etapes": true,
-      "duree": 115.2,
+      "duree": 114.8,
       "points": [
         {
           "t": 0.4,
@@ -1472,13 +1472,13 @@
           "synthese": "Vous commencez par votre objectif : répondre à une offre, une candidature spontanée, un changement de métier, un stage, une alternance ou une formation. Puis vous indiquez le métier que vous visez."
         },
         {
-          "t": 58.7,
+          "t": 58.8,
           "cle": "Vos informations",
           "ligne": "Le poste, le métier, ce que vous avez vraiment fait. Rien n’est ajouté avant « Je valide ».",
           "synthese": "Dans Vos informations, pour chaque expérience, vous tapez le poste, vous choisissez le métier, puis vous cochez les missions et les compétences que vous avez vraiment. Rien n’est ajouté avant Je valide."
         },
         {
-          "t": 99,
+          "t": 98.6,
           "cle": "Les étapes suivantes",
           "ligne": "Parcours, profil, documents. Personne ne reformule : le CV reste le vôtre.",
           "synthese": "Viennent ensuite trois questions courtes sur votre parcours, puis votre profil : ce que demande le métier que vous visez. Personne ne reformule à votre place : le CV reste le vôtre. À la fin, vous choisissez un modèle et vous enregistrez votre CV."
@@ -1488,7 +1488,7 @@
     "creer-recit": {
       "essentiel": "Vous racontez ce que vous avez vécu et fait, avec vos mots, et un assistant en ligne en tire vos expériences et vos compétences.",
       "etapes": true,
-      "duree": 102.4,
+      "duree": 101.1,
       "points": [
         {
           "t": 0.4,
@@ -1515,19 +1515,19 @@
           "synthese": "Ce n’est pas un test de personnalité ni un bilan de compétences officiel. Il ne vous met aucune note, il ne décide pas du métier à viser, et il n’invente rien : une compétence n’apparaît que si elle vient de votre récit. Voyons maintenant le chemin lui-même, avec le bouton Raconter mon parcours."
         },
         {
-          "t": 53,
+          "t": 52.9,
           "cle": "Avant de commencer",
           "ligne": "Une question : vous choisissez les missions et compétences, ou l’assistant les propose.",
           "synthese": "Avant votre récit, une seule question : qui choisit les missions et les compétences de vos expériences ? Vous les choisissez vous-même, ou l’assistant vous les propose. Une fois confirmé, ce choix ne change plus pour ce CV."
         },
         {
-          "t": 69.5,
+          "t": 68.5,
           "cle": "Votre récit",
           "ligne": "Vos mots, au clavier ou à la voix. Ce que vous visez : à compléter.",
           "synthese": "Vous écrivez avec vos mots, au clavier ou à la voix. Aucune forme imposée. Vous pouvez dire ce que vous visez, mais ce n’est pas obligatoire."
         },
         {
-          "t": 79.7,
+          "t": 78.5,
           "cle": "L’assistant et la suite",
           "ligne": "L’assistant reçoit votre texte, sans votre nom. Vous choisissez les formulations. Il n’invente rien.",
           "synthese": "Vous passez ensuite à l’étape Assistant : vous choisissez un assistant en ligne, et l’application lui transmet votre texte à votre place, sans votre nom ni vos coordonnées. Vous rapportez sa réponse ici. Il en tire des expériences et des compétences ; pour chacune, vous choisissez la formulation qui vous ressemble. Vous vérifiez les expériences retrouvées, vous pouvez en retirer ou en ajouter. Il n’invente rien."
@@ -1536,11 +1536,11 @@
     },
     "employeurs": {
       "essentiel": "Des adresses d’employeurs de votre département, rangées par secteur, pour candidater même quand il n’y a pas d’annonce.",
-      "duree": 65.3,
+      "duree": 68.8,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Employeurs près de chez moi : des adresses, même sans annonce.",
           "synthese": "Employeurs près de chez moi vous donne des adresses d’employeurs de votre département, pour candidater même quand il n’y a pas d’annonce."
         },
@@ -1553,23 +1553,23 @@
         {
           "t": 13.9,
           "cle": "Département et secteur",
-          "ligne": "Beaucoup d’emplois ne sont pas annoncés. Votre département, puis un secteur ou un métier.",
-          "synthese": "Beaucoup d’emplois ne sont jamais annoncés. Vous choisissez votre département, puis un secteur, ou vous tapez un métier."
+          "ligne": "Votre département, puis un secteur ou un métier. Trois autres entrées : offres publiées, intérim, insertion.",
+          "synthese": "Beaucoup d’emplois ne sont jamais annoncés. Vous choisissez votre département, puis un des vingt et un secteurs, ou vous tapez un métier. Trois entrées sont aussi proposées : les employeurs qui publient leurs offres, les agences d’intérim, et l’insertion par l’activité économique."
         },
         {
-          "t": 30,
+          "t": 30.5,
           "cle": "La liste et une fiche",
-          "ligne": "La liste par commune. Chaque fiche : des conseils, le site, les offres publiées.",
-          "synthese": "Vous voyez la liste des employeurs, par commune. Chaque fiche donne des conseils pour candidater, et mène au site de l’employeur et à la page où il publie ses offres."
+          "ligne": "Des communes, ou toute la liste. Chaque fiche : les coordonnées, le site et les offres s’il y en a.",
+          "synthese": "Vous choisissez une ou plusieurs communes, ou toute la liste. Chaque fiche donne les coordonnées, et, quand l’employeur en a, son site et la page de ses offres."
         },
         {
-          "t": 45.6,
+          "t": 49.1,
           "cle": "Ce que ce n’est pas",
           "ligne": "Pas une liste d’offres, ni une recommandation. Une erreur peut se signaler.",
           "synthese": "Ce n’est pas une liste d’offres, ni une recommandation : les listes ne sont pas complètes, et une erreur peut être signalée. Les offres publiées se trouvent sur les pages des employeurs eux-mêmes."
         },
         {
-          "t": 56.6,
+          "t": 60.1,
           "cle": "Pour la suite",
           "ligne": "CV et lettre : « Me préparer à candidater ». Autres besoins : « Qui fait quoi ».",
           "synthese": "Votre CV et votre lettre se préparent dans Me préparer à candidater. Pour le logement ou les déplacements, c’est Qui fait quoi."
@@ -1578,43 +1578,43 @@
     },
     "entretien": {
       "essentiel": "Un entraînement à l’entretien avec un assistant en ligne, à partir de votre CV et du poste visé : sans note, sans texte à réciter, et une préparation qui revient dans la page.",
-      "duree": 89.2,
+      "duree": 95.8,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
-          "ligne": "M’entraîner à un entretien : des questions à partir de votre CV et du poste visé.",
-          "synthese": "M’entraîner à un entretien vous prépare au dialogue. Un assistant en ligne vous pose des questions à partir de votre CV et du poste visé, puis il s’ajuste à vos réponses."
+          "cle": "La partie",
+          "ligne": "M’entraîner à l’entretien : des questions à partir de votre CV et du poste visé.",
+          "synthese": "M’entraîner à l’entretien vous prépare au dialogue. Un assistant en ligne vous pose des questions à partir de votre CV et du poste visé, puis il s’ajuste à vos réponses."
         },
         {
-          "t": 11.2,
+          "t": 11,
           "cle": "Deux repères",
           "ligne": "Deux repères : un peu plus long, des choix à faire.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire."
         },
         {
-          "t": 17.7,
+          "t": 17.5,
           "cle": "Votre CV et le poste",
           "ligne": "Pas de texte à réciter, pas de note. Votre CV masqué, le poste visé.",
           "synthese": "Ce n’est pas un texte à réciter, ni une simulation notée : personne ne vous juge. Vous déposez votre CV, vous masquez vos coordonnées, vous indiquez le poste visé."
         },
         {
-          "t": 45.3,
+          "t": 44.5,
           "cle": "Répondre à l’assistant",
           "ligne": "Vous répondez, au clavier ou à voix haute, puis vous collez ici la préparation.",
           "synthese": "Vous répondez aux questions, au clavier ou à voix haute avec un assistant qui le permet. Puis vous collez ici la préparation."
         },
         {
-          "t": 67.5,
+          "t": 66.4,
           "cle": "Votre préparation",
           "ligne": "Votre présentation, les points à préparer, les questions probables, celles à poser.",
-          "synthese": "Vous obtenez votre présentation, les points à préparer, les questions probables, et celles à poser au recruteur. Vous pouvez la modifier et choisir sa couleur."
+          "synthese": "Vous obtenez votre présentation, les points à préparer, les questions probables, et celles à poser au recruteur. Vous pouvez la modifier, puis choisir la présentation, le papier et la couleur de votre fiche."
         },
         {
-          "t": 79.4,
+          "t": 85.5,
           "cle": "Ensuite",
-          "ligne": "Votre lettre avec l’assistant. Et « Cohérence de mon dossier » pour vérifier vos documents.",
-          "synthese": "Vous pouvez aussi écrire votre lettre avec l’assistant. Et pour vérifier que ce que vous direz va avec vos documents, il y a Cohérence de mon dossier."
+          "ligne": "La lettre : « Ma lettre de motivation ». Et « Cohérence de mon dossier » pour vérifier vos documents.",
+          "synthese": "La partie Ma lettre de motivation vous aide pour la lettre. Et pour vérifier que ce que vous direz va avec vos documents, il y a Cohérence de mon dossier."
         }
       ]
     },
@@ -1728,10 +1728,10 @@
     },
     "introduction": {
       "essentiel": "Une application pour avancer dans votre recherche d’emploi à votre rythme : vous choisissez ce qui vous est utile, deux repères vous aident à choisir, et vous gardez toujours la main.",
-      "duree": 284.3,
+      "duree": 286.2,
       "points": [
         {
-          "t": 0.4,
+          "t": 0.3,
           "cle": "Bienvenue",
           "ligne": "APP : Accompagnement de Parcours Professionnel. À votre rythme.",
           "synthese": "Bienvenue. Cette application s’appelle APP : Accompagnement de Parcours Professionnel. Elle vous aide à avancer dans votre recherche d’emploi, à votre rythme. Cette vidéo vous la fait découvrir. Vous pouvez l’arrêter et la reprendre quand vous voulez."
@@ -1749,73 +1749,73 @@
           "synthese": "Voici l’accueil. Six grandes cartes : Mes documents, Me préparer à candidater, la Boîte à outils, les Outils d’analyse, Se tenir informé, et Vous hésitez encore. Vous choisissez celle par laquelle commencer. Les autres restent là, pour plus tard."
         },
         {
-          "t": 47.1,
+          "t": 46.9,
           "cle": "La recherche",
           "ligne": "La barre de recherche : l’application, les métiers, les mots du Lexique.",
           "synthese": "En haut de l’accueil, une barre de recherche. Tapez quelques lettres, par exemple « lettre » : la liste apparaît pendant que vous écrivez, avec les parties de l’application, les métiers, et les mots du Lexique."
         },
         {
-          "t": 60.5,
+          "t": 60.1,
           "cle": "Les boutons du haut",
           "ligne": "Les boutons du haut. S’ils sont rangés, touchez la petite flèche.",
           "synthese": "En haut de l’écran, quelques boutons ronds. Mes réglages, pour agrandir le texte et régler le son des films. L’aide, qui vous guide sur la page. La disquette, pour enregistrer votre travail. Les nouveautés. Et à droite, le bouton Introduction, qui vous ramène à cette présentation. Après un moment, ils se rangent derrière les petites flèches, au bord de l’écran : touchez une flèche pour les revoir."
         },
         {
-          "t": 90.3,
+          "t": 89.3,
           "cle": "Deux repères",
           "ligne": "Deux repères : le temps à prévoir et l’autonomie demandée. Jamais une note.",
-          "synthese": "Sous le titre de chaque module et de chaque chemin, deux repères vous aident à choisir. Le temps à prévoir : rapide, un peu plus long, ou à votre rythme, sans aucune minute annoncée. Et l’autonomie demandée : pas à pas, des choix à faire, ou vous menez. Ce n’est jamais une note : c’est ce que le chemin vous demande."
+          "synthese": "Sous le titre de chaque partie et de chaque chemin, deux repères vous aident à choisir. Le temps à prévoir : rapide, un peu plus long, ou à votre rythme, sans aucune minute annoncée. Et l’autonomie demandée : pas à pas, des choix à faire, ou vous menez. Ce n’est jamais une note : c’est ce que le chemin vous demande."
         },
         {
-          "t": 107.3,
+          "t": 106.3,
           "cle": "La légende des repères",
           "ligne": "Un clic sur un repère : l’explication de chaque niveau, en bas de la page.",
           "synthese": "Un clic sur un repère descend directement à son explication, en bas de la page : ce que veut dire chaque niveau. Vous pouvez ainsi choisir sans mauvaise surprise."
         },
         {
-          "t": 119.9,
+          "t": 118.7,
           "cle": "Votre CV, masqué",
           "ligne": "Un exemple avec Camille : elle dépose son CV et masque ce qui est personnel.",
           "synthese": "Prenons un exemple, avec Camille, un personnage inventé. Elle écrit sa lettre de motivation. Elle dépose son CV, puis elle masque ce qui est personnel : son nom, son adresse, son téléphone. Rien de cela n’est envoyé à l’assistant."
         },
         {
-          "t": 135.1,
+          "t": 133.8,
           "cle": "La demande toute prête",
           "ligne": "L’application prépare et copie la demande. Camille la colle chez l’assistant.",
           "synthese": "Elle dit à qui elle écrit. L’application prépare une demande toute prête, et la copie. Elle choisit l’assistant en ligne qu’elle préfère, puis elle colle la demande dans sa conversation. L’application n’envoie rien : c’est elle qui garde la main."
         },
         {
-          "t": 166.4,
+          "t": 165.3,
           "cle": "Coller la réponse",
           "ligne": "Camille revient, colle la réponse. L’application la vérifie.",
           "synthese": "Quand l’assistant a répondu, Camille copie toute sa réponse et revient dans l’application. Elle clique sur « Je suis de retour », puis sur « Coller la réponse ». L’application vérifie que tout est lisible, et la lettre apparaît."
         },
         {
-          "t": 179,
+          "t": 177.9,
           "cle": "Relire, modifier",
           "ligne": "La lettre est mise en page. Elle relit, modifie, télécharge.",
           "synthese": "La lettre est mise en page, et elle est à Camille : elle relit, elle modifie ce qu’elle veut, elle choisit le format, puis elle la télécharge. L’assistant propose, elle décide."
         },
         {
-          "t": 194.4,
+          "t": 193.7,
           "cle": "Vos informations",
           "ligne": "Rien n’est gardé. La disquette enregistre votre travail dans un fichier, chez vous.",
-          "synthese": "Ce que vous écrivez reste sur votre appareil, tant que la page est ouverte. Quand vous fermez la page, tout disparaît. Pour retrouver votre travail, la disquette l’enregistre dans un fichier, chez vous. Vous choisissez où."
+          "synthese": "Vos documents restent sur votre appareil, tant que la page est ouverte. Quand vous fermez la page, tout disparaît. Pour retrouver votre travail, la disquette l’enregistre dans un fichier, chez vous. Vous choisissez où."
         },
         {
-          "t": 208.9,
+          "t": 208,
           "cle": "Les autres outils",
           "ligne": "La Boîte à outils : Repères, Carnet, Lexique, compétences, et plus.",
           "synthese": "L’application propose aussi d’autres outils. Dans la Boîte à outils : vos Repères, un Carnet, le Lexique, la découverte de vos compétences, et deux outils pour dire ce qui compte pour vous et apprendre à bien demander à un assistant. Vous les ouvrez quand vous en avez besoin."
         },
         {
-          "t": 228.1,
+          "t": 228.6,
           "cle": "Vérifier, hésiter, s’informer",
           "ligne": "Analyser, comparer, explorer, s’informer près de chez vous.",
           "synthese": "Les Outils d’analyse regardent votre candidature avant que vous postuliez. Si vous hésitez sur la direction, vous pouvez comparer vos pistes et explorer des métiers. Et Se tenir informé vous donne des repères sur les règles, les chiffres et les adresses utiles près de chez vous."
         },
         {
-          "t": 266.4,
+          "t": 268.3,
           "cle": "À votre rythme",
           "ligne": "Aucun outil n’est obligatoire. Vous avancez à votre rythme.",
           "synthese": "Aucun outil n’est obligatoire. S’il y en a trop pour vous, laissez de côté ceux qui ne vous servent pas. Vous avancez à votre rythme, et vous revenez quand vous voulez. Pour revoir cette présentation, le bouton Introduction est en haut, à droite. S’il est rangé, touchez la petite flèche."
@@ -1824,40 +1824,40 @@
     },
     "lettre": {
       "essentiel": "Une lettre de motivation écrite avec un assistant en ligne : vous n’écrivez pas seul, l’assistant propose et vous gardez la main sur chaque phrase.",
-      "duree": 85.1,
+      "duree": 95.8,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
-          "ligne": "Écrire ma lettre avec l’assistant : pas de page blanche, vous gardez la main sur chaque phrase.",
-          "synthese": "Écrire ma lettre avec l’assistant vous évite la page blanche. Vous n’écrivez pas seul : l’assistant propose, et vous gardez la main sur chaque phrase."
+          "cle": "La partie",
+          "ligne": "Ma lettre de motivation : pas de page blanche, vous gardez la main sur chaque phrase.",
+          "synthese": "Ma lettre de motivation vous évite la page blanche. Vous n’écrivez pas seul : l’assistant propose, et vous gardez la main sur chaque phrase."
         },
         {
-          "t": 9.6,
+          "t": 9.1,
           "cle": "Deux repères",
           "ligne": "Deux repères : un peu plus long, des choix à faire.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, un peu plus long, et l’autonomie demandée, des choix à faire."
         },
         {
-          "t": 16.1,
+          "t": 15.6,
           "cle": "Votre CV et le poste",
           "ligne": "Votre CV masqué, le poste visé. Rien n’est écrit sans votre accord.",
           "synthese": "Rien n’est écrit sans que vous le validiez. Vous déposez votre CV, vous masquez vos coordonnées, puis vous dites quel poste vous visez."
         },
         {
-          "t": 41.3,
+          "t": 40.1,
           "cle": "L’échange avec l’assistant",
           "ligne": "Vous échangez avec l’assistant, puis vous collez ici la lettre écrite ensemble.",
           "synthese": "Un assistant en ligne échange avec vous, au clavier ou à la voix. Vous reprenez, modifiez, coupez, autant de fois qu’il le faut. Puis vous collez ici la lettre écrite ensemble."
         },
         {
-          "t": 64.1,
+          "t": 62.3,
           "cle": "La lettre mise en page",
-          "ligne": "La lettre mise en page : feuille A4 ou message pour un courriel. Vous la validez.",
-          "synthese": "Votre lettre apparaît mise en page, modifiable. Vous choisissez la feuille A4, ou un message court pour un courriel, puis vous la validez."
+          "ligne": "Feuille A4 ou message court, présentation au choix. « Faire relire ma lettre » : trois questions, une nouvelle version.",
+          "synthese": "Votre lettre apparaît mise en page, modifiable. Vous choisissez la feuille A4 ou un message court, et la présentation qui vous plaît, puis vous validez. Avec « Faire relire ma lettre », ChatGPT vous pose trois questions et propose une nouvelle version. La vôtre est gardée."
         },
         {
-          "t": 78.5,
+          "t": 89.3,
           "cle": "Ensuite",
           "ligne": "Ensuite, « Cohérence de mon dossier » vérifie que la lettre va avec votre CV.",
           "synthese": "Pour vérifier que cette lettre va bien avec votre CV, il y a Cohérence de mon dossier."
@@ -1866,11 +1866,11 @@
     },
     "lexique": {
       "essentiel": "Un Lexique pour comprendre les mots du monde du travail : contrats, sigles, dispositifs, questions d’entretien. On cherche un mot, ou on parcourt par thème.",
-      "duree": 63.4,
+      "duree": 62.5,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Le Lexique explique les mots du monde du travail : contrats, sigles, dispositifs.",
           "synthese": "Le Lexique explique les mots du monde du travail : contrats, sigles, dispositifs, questions d’entretien. Des mots qu’on est censé connaître, sans qu’on nous les ait jamais expliqués."
         },
@@ -1893,25 +1893,25 @@
           "synthese": "Chaque fiche donne une définition courte et claire, et les chiffres à jour quand il y en a."
         },
         {
-          "t": 34.4,
+          "t": 34.1,
           "cle": "Fiches voisines",
           "ligne": "« À ne pas confondre avec » et « Voir aussi » renvoient vers les fiches voisines.",
           "synthese": "Plus bas, À ne pas confondre avec, et Voir aussi, renvoient vers les fiches voisines."
         },
         {
-          "t": 39.3,
+          "t": 39,
           "cle": "Favoris et Repère",
           "ligne": "« Ajouter aux favoris » et « Garder comme Repère » (dans Mes Repères).",
           "synthese": "Ajouter aux favoris garde la fiche dans Mes favoris. Garder comme Repère la met de côté dans Mes Repères."
         },
         {
-          "t": 45.7,
+          "t": 45.5,
           "cle": "Parcourir",
           "ligne": "Par thème, par domaine, ou de A à Z avec le Mode Livre.",
           "synthese": "Sans mot précis, parcourez les fiches par thème, par domaine, ou de A à Z avec le Mode Livre."
         },
         {
-          "t": 54.4,
+          "t": 53.4,
           "cle": "Partout dans l’application",
           "ligne": "Partout : « Mots de cette page » et la barre de recherche de l’accueil.",
           "synthese": "Le Lexique est aussi partout : le bouton Mots de cette page, et la barre de recherche de l’accueil, ouvrent directement la bonne fiche."
@@ -1919,23 +1919,23 @@
       ]
     },
     "metiers": {
-      "essentiel": "Un module pour découvrir des métiers, ou mieux comprendre ceux que vous connaissez mal : quatre chemins au choix, et une synthèse pour tout rassembler.",
+      "essentiel": "Une partie pour découvrir des métiers, ou mieux comprendre ceux que vous connaissez mal : quatre chemins au choix, et une synthèse pour tout rassembler.",
       "duree": 67.8,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Explorer les métiers : découvrir des métiers, ou mieux comprendre ceux que vous connaissez.",
           "synthese": "Explorer les métiers vous aide à découvrir des métiers, ou à mieux comprendre ceux que vous connaissez mal. Rien n’est obligatoire, et aucune réponse n’est mauvaise."
         },
         {
           "t": 9.9,
           "cle": "Deux repères",
-          "ligne": "Module : à votre rythme, des choix à faire. Chaque chemin a ses repères.",
+          "ligne": "La partie : à votre rythme, des choix à faire. Chaque chemin a ses repères.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Chaque chemin a ensuite ses propres repères, que vous verrez sur sa carte."
         },
         {
-          "t": 20.9,
+          "t": 20.8,
           "cle": "Les quatre chemins",
           "ligne": "Quatre chemins : un métier, vos envies, un questionnaire, les emplois en demande.",
           "synthese": "Il y a quatre chemins. Chercher un métier, rapide, avec des choix à faire. Partir de vos envies, un peu plus long. Répondre à un questionnaire, à votre rythme, pas à pas : il y a trois cents questions. Et les emplois en demande, ce que les employeurs de votre département veulent embaucher, rapide et pas à pas."
@@ -1947,13 +1947,13 @@
           "synthese": "Vous pouvez en essayer un, puis un autre. Chaque chemin a sa propre présentation, avec une vidéo, sur sa carte."
         },
         {
-          "t": 45.9,
+          "t": 45.8,
           "cle": "Ma synthèse",
           "ligne": "Ma synthèse : vos résultats, votre parcours, des pistes de réflexion. Jamais une note.",
           "synthese": "Quand vous avez fait un passage, Ma synthèse rassemble vos résultats sur une seule page. Vous y ajoutez les métiers que vous avez exercés. Vous pouvez demander à l’assistant en ligne de proposer des pistes de réflexion, jamais une note."
         },
         {
-          "t": 59.8,
+          "t": 59.7,
           "cle": "La disquette",
           "ligne": "Rien n’est conservé sans votre accord : la disquette garde votre synthèse.",
           "synthese": "Rien n’est conservé sans votre accord. Pour garder votre synthèse, vous utilisez la disquette de l’application."
@@ -2136,7 +2136,7 @@
     },
     "nouveautes-regles": {
       "essentiel": "Une fiche dit ce qui change, à partir de quand et pour qui, avec ses sources officielles ; ce n’est pas un avis sur votre situation, alors vérifiez toujours.",
-      "duree": 172.4,
+      "duree": 169.7,
       "points": [
         {
           "t": 0.4,
@@ -2169,55 +2169,55 @@
           "synthese": "Sous ces mesures, le bouton Où suivre ces sujets ouvre une liste de sites : des textes officiels, des chaînes publiques, des associations, des journaux. Certains défendent des idées ou ont de la publicité : comparez avec un texte officiel."
         },
         {
-          "t": 61.6,
+          "t": 61.7,
           "cle": "Abandonné",
           "ligne": "En gris : ce qui s’est arrêté. La fiche reste, avec sa date.",
           "synthese": "Abandonné réunit les aides et les mesures arrêtées. Rien n’est effacé : la fiche reste, en gris. Vous voyez depuis quand cela s’est arrêté, et ce qui existe aujourd’hui quand il y a un remplacement."
         },
         {
-          "t": 76.7,
+          "t": 76.8,
           "cle": "Comprendre les cartes",
           "ligne": "Bleu foncé : déjà appliqué. Orange : plus tard. Turquoise : sortie du texte. Rose : en discussion. Gris : abandonné.",
           "synthese": "Le bouton Comprendre les cartes explique les couleurs. Bleu foncé : la règle s’applique déjà. Orange : ce sera pour plus tard. Turquoise : la sortie du texte. Rose : pas encore décidé. Gris : abandonné. Et sur le bord des cartes : vert pour le nouveau, orange pour ce qui arrive, rose, gris, et bleu pour les autres."
         },
         {
-          "t": 104.9,
+          "t": 104.8,
           "cle": "Une carte ouverte",
           "ligne": "Carte ouverte : les dates en entier, la nature du texte et la source.",
           "synthese": "Ouvrez une carte : les dates sont écrites en entier, avec la nature du texte et sa source."
         },
         {
-          "t": 116.6,
+          "t": 115.8,
           "cle": "Des explications en plus",
           "ligne": "Sous un changement : une explication complète, ou la fiche sur le sujet.",
           "synthese": "Sous un changement, un bouton ouvre soit une explication complète, avec qui est concerné et que faire, soit la fiche sur le sujet."
         },
         {
-          "t": 126.8,
+          "t": 125.6,
           "cle": "Lire une fiche",
           "ligne": "Ce qui change, à partir de quand, pour qui. « Lire la fiche en entier » ouvre le détail.",
           "synthese": "Chaque fiche dit ce qui change, à partir de quand et pour qui. Le bouton Lire la fiche en entier ouvre le détail."
         },
         {
-          "t": 134.1,
+          "t": 132.3,
           "cle": "Les sources",
           "ligne": "En bas de la fiche : les sources, avec un bouton pour ouvrir la page.",
           "synthese": "Plus bas, les sources renvoient au texte d’origine. Un bouton ouvre la page officielle."
         },
         {
-          "t": 139.4,
+          "t": 137.6,
           "cle": "Retrouver une fiche",
           "ligne": "Les étiquettes servent de filtres. Vous pouvez aussi chercher un mot.",
           "synthese": "Les petites étiquettes d’une fiche, la date, le cadre, le type, servent de filtres. Vous pouvez aussi chercher un mot."
         },
         {
-          "t": 149.3,
+          "t": 146.6,
           "cle": "Pas un avis sur votre situation",
           "ligne": "Une information générale, pas un avis sur votre cas. Une personne qui vous accompagne peut vous aider.",
           "synthese": "Une fiche n’est pas un avis sur votre situation : c’est une information générale. Pour votre cas précis, une personne qui vous accompagne peut vous aider à la vérifier."
         },
         {
-          "t": 159.1,
+          "t": 156.5,
           "cle": "Vérifiez",
           "ligne": "Nous pouvons nous tromper ou en oublier. Ouvrez les sources, allez voir ailleurs.",
           "synthese": "Nous essayons de réunir le plus d’informations possible, mais nous pouvons nous tromper ou en oublier. Ouvrez les sources, et si cela vous donne une vision plus juste, allez voir d’autres sites. Il y en a toujours."
@@ -2226,11 +2226,11 @@
     },
     "pistes": {
       "essentiel": "Deux ou trois pistes mises côte à côte, avec la même structure, sans note ni gagnant : vous décidez vous-même.",
-      "duree": 58.6,
+      "duree": 56.6,
       "points": [
         {
-          "t": 0.3,
-          "cle": "Le module",
+          "t": 0.4,
+          "cle": "La partie",
           "ligne": "Comparer mes pistes : vous hésitez entre deux ou trois pistes.",
           "synthese": "Comparer mes pistes vous aide quand vous hésitez entre deux ou trois pistes : des métiers, des formations, des projets."
         },
@@ -2253,13 +2253,13 @@
           "synthese": "Vous ajoutez vos pistes comme vous voulez : en racontant ce qui vous fait hésiter, en les nommant, ou en collant un texte utile. Puis vous dites où vous en êtes."
         },
         {
-          "t": 40.9,
+          "t": 38.9,
           "cle": "Une fiche par piste",
           "ligne": "Une fiche par piste : ce qu’elle demande, ouvre, à vérifier, des questions.",
           "synthese": "Pour chaque piste, une fiche avec la même structure : ce qu’elle demande, ce qu’elle ouvre, ce qui est à vérifier aujourd’hui, avec la date et la source, et des questions à vous poser."
         },
         {
-          "t": 51.5,
+          "t": 49.5,
           "cle": "Ensuite",
           "ligne": "Métiers choisis : « Un CV, plusieurs métiers » prépare CV et lettres.",
           "synthese": "Quand vos métiers sont choisis, Un CV, plusieurs métiers prépare un CV et une lettre pour chacun."
@@ -2283,16 +2283,16 @@
           "synthese": "Sous le titre, deux repères vous préviennent. Le temps à prévoir : rapide. Et l’autonomie demandée : pas à pas. L’application vous guide d’écran en écran."
         },
         {
-          "t": 21.9,
+          "t": 22,
           "cle": "À quoi ça sert",
           "ligne": "Deux lettres au choix, une fiche d’entretien. Une seule réponse.",
           "synthese": "À partir de votre CV seul, l’application prépare deux lettres de motivation entre lesquelles vous choisissez, et une fiche de préparation à l’entretien. Votre CV n’est pas modifié : il sert de base. C’est le chemin rapide : une seule réponse de l’assistant, sans échange."
         },
         {
-          "t": 38.1,
+          "t": 38.2,
           "cle": "Chemin 1 : la lettre",
           "ligne": "Chemin 1 : deux lettres, vous choisissez. Rapide, pas à pas.",
-          "synthese": "Premier chemin : ma lettre de motivation rapide. L’assistant en ligne vous propose deux lettres au choix. Vous avez le papier tout de suite. Vous pouvez y ajouter vos appuis : recommandation, ancienne lettre, « Mes compétences », vos mots. Temps : rapide. Autonomie : pas à pas."
+          "synthese": "Premier chemin : ma lettre de motivation rapide. L’assistant en ligne vous propose deux lettres, vous choisissez : le papier tout de suite. Elle ne s’appuie pas sur une lettre de recommandation. Temps : rapide. Autonomie : pas à pas."
         },
         {
           "t": 51.6,
@@ -2301,17 +2301,17 @@
           "synthese": "Deuxième chemin : ma fiche de préparation à l’entretien. Une fiche de synthèse : votre présentation, les questions probables, un cas pratique et les questions à poser. Temps : rapide. Autonomie : pas à pas."
         },
         {
-          "t": 64.1,
+          "t": 64.2,
           "cle": "Aller plus loin",
           "ligne": "Votre CV reste tel quel. Plus approfondi : « Me préparer à candidater ».",
-          "synthese": "Ce module ne réécrit pas votre CV et ne change pas sa mise en page. Pour une lettre plus poussée, ou pour vous entraîner à l’entretien, la version approfondie se trouve dans Me préparer à candidater. Chaque chemin a sa propre vidéo, sur sa page."
+          "synthese": "Cette partie ne réécrit pas votre CV et ne change pas sa mise en page. Pour une lettre plus poussée, ou pour vous entraîner à l’entretien, la version approfondie se trouve dans Me préparer à candidater. Chaque chemin a sa propre vidéo, sur sa page."
         }
       ]
     },
     "pret-entretien": {
       "essentiel": "À partir de votre CV seul, une fiche de synthèse en une seule réponse de l’assistant : votre présentation, les questions probables, un cas pratique, les questions à poser.",
       "etapes": true,
-      "duree": 59.6,
+      "duree": 59.4,
       "points": [
         {
           "t": 0.4,
@@ -2332,7 +2332,7 @@
           "synthese": "Vous êtes à l’étape Assistant. Vous choisissez un assistant en ligne : l’application prépare et copie tout pour vous, puis l’ouvre dans un nouvel onglet. Vous n’avez rien à taper."
         },
         {
-          "t": 31.5,
+          "t": 31.4,
           "cle": "Coller sa réponse",
           "ligne": "Vous collez sa réponse ici. Une fiche : présentation, questions probables, cas pratique, questions à poser.",
           "synthese": "Vous revenez ensuite coller sa réponse ici, dans le deuxième bloc. Vous obtenez une fiche : votre présentation, les questions probables, un cas pratique et les questions à poser. Votre CV n’est pas modifié."
@@ -2340,15 +2340,15 @@
         {
           "t": 44.1,
           "cle": "Aller plus loin",
-          "ligne": "Pas d’échange. S’entraîner : « M’entraîner à un entretien ». La lettre : la lettre rapide.",
-          "synthese": "C’est une fiche pour se faire une première idée de l’entretien : pas d’échange, et pas de retour sur vos réponses. Pour vous entraîner, choisissez M’entraîner à un entretien, dans Me préparer à candidater. Et pour la lettre, il y a la lettre rapide."
+          "ligne": "Pas d’échange. S’entraîner : « M’entraîner à l’entretien ». La lettre : la lettre rapide.",
+          "synthese": "C’est une fiche pour se faire une première idée de l’entretien : pas d’échange, et pas de retour sur vos réponses. Pour vous entraîner, choisissez M’entraîner à l’entretien, dans Me préparer à candidater. Et pour la lettre, il y a la lettre rapide."
         }
       ]
     },
     "pret-lettre": {
-      "essentiel": "À partir de votre CV seul, un assistant en ligne vous propose deux lettres de motivation au choix. Vous avez le papier tout de suite.",
+      "essentiel": "À partir de votre CV seul, un assistant en ligne vous propose deux lettres de motivation et vous choisissez : le papier tout de suite.",
       "etapes": true,
-      "duree": 58.6,
+      "duree": 58.1,
       "points": [
         {
           "t": 0.4,
@@ -2377,18 +2377,18 @@
         {
           "t": 44.5,
           "cle": "Aller plus loin",
-          "ligne": "Plus poussée : « Écrire ma lettre avec l’assistant ». Entretien : la fiche rapide.",
-          "synthese": "Dans cette lettre rapide, vous pouvez aussi ajouter vos appuis : recommandation, ancienne lettre, « Mes compétences », vos mots. Pour une lettre plus poussée, choisissez Écrire ma lettre avec l’assistant, dans Me préparer à candidater. Et pour l’entretien, il y a la fiche rapide."
+          "ligne": "Plus poussée : « Ma lettre de motivation ». Entretien : la fiche rapide.",
+          "synthese": "Cette lettre rapide ne s’appuie pas sur une lettre de recommandation. Pour une lettre plus poussée, choisissez Ma lettre de motivation, dans Me préparer à candidater. Et pour l’entretien, il y a la fiche rapide."
         }
       ]
     },
     "quifaitquoi": {
       "essentiel": "À qui s’adresser dans votre département pour l’emploi, la formation, le logement ou les déplacements : des adresses rassemblées par territoire et par domaine.",
-      "duree": 52.2,
+      "duree": 59.3,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Qui fait quoi : à qui s’adresser dans votre département.",
           "synthese": "Qui fait quoi vous montre à qui vous adresser dans votre département, pour l’emploi, la formation, le logement ou les déplacements."
         },
@@ -2399,25 +2399,25 @@
           "synthese": "En haut de la page, deux repères : le temps à prévoir, rapide, et l’autonomie demandée, pas à pas."
         },
         {
-          "t": 13.4,
+          "t": 13.5,
           "cle": "Département et commune",
           "ligne": "Des adresses rassemblées par territoire. Votre département, et votre commune.",
           "synthese": "Les adresses utiles existent, mais elles sont dispersées. Ici, elles sont rassemblées par territoire. Vous choisissez votre département, et si vous le souhaitez, votre commune."
         },
         {
-          "t": 27.6,
+          "t": 27.7,
           "cle": "Un domaine, une fiche",
           "ligne": "Un domaine, ou un mot. Chaque fiche : où c’est, comment joindre.",
           "synthese": "Puis vous choisissez un domaine, ou vous tapez ce que vous cherchez. Vous voyez une liste, et chaque fiche dit où c’est et comment joindre la structure."
         },
         {
-          "t": 35.9,
+          "t": 43,
           "cle": "Ce que ce n’est pas",
           "ligne": "Pas d’offres d’emploi, pas de recommandation. Rien n’est enregistré ailleurs.",
           "synthese": "Ce n’est pas une liste d’offres d’emploi, et personne n’y est recommandé. Rien n’est enregistré ailleurs que sur votre appareil."
         },
         {
-          "t": 43.3,
+          "t": 50.4,
           "cle": "Pour la suite",
           "ligne": "Vos droits : « Comprendre le cadre ». Candidater : « Employeurs près de chez moi ».",
           "synthese": "Pour comprendre vos droits, voyez Comprendre le cadre. Pour candidater chez un employeur, voyez Employeurs près de chez moi."
@@ -2426,11 +2426,11 @@
     },
     "regard": {
       "essentiel": "Une simulation du regard qu’un recruteur porterait sur votre CV : ce qui ressort, ce qui peut faire hésiter, les questions probables. Jamais un verdict.",
-      "duree": 66.8,
+      "duree": 66.7,
       "points": [
         {
           "t": 0.3,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Un regard sur mon CV : ce qui ressort, ce qui peut faire hésiter, les questions probables.",
           "synthese": "Un regard sur mon CV vous prépare au regard qu’un recruteur porte sur votre dossier : ce qui ressort, ce qui peut faire hésiter, les questions probables."
         },
@@ -2453,31 +2453,31 @@
           "synthese": "Vous préparez votre CV, en image ou en texte. Vous masquez votre nom et vos coordonnées, vous indiquez le poste visé. Un assistant en ligne le lit comme le ferait un recruteur."
         },
         {
-          "t": 38.3,
+          "t": 38.2,
           "cle": "Ce qui se voit d’abord",
           "ligne": "Le résultat : d’abord ce qu’un recruteur voit en premier.",
           "synthese": "Le résultat commence par une phrase générale : ce qu’un recruteur voit d’abord."
         },
         {
-          "t": 43,
+          "t": 42.9,
           "cle": "Points forts et doutes",
           "ligne": "Chaque point : ce qui se voit, ce que cela peut dire, une piste. À garder comme Repère.",
           "synthese": "Puis viennent les points forts et les doutes possibles. Chacun dit ce qui se voit, ce que cela peut dire, et une piste. Ce qui vous parle, vous le gardez comme Repère."
         },
         {
-          "t": 52.6,
+          "t": 52.4,
           "cle": "Questions probables",
           "ligne": "Plus bas : les questions probables. Un complément d’« Analyser ma candidature » et des mots du CV.",
-          "synthese": "Plus bas, les questions qu’un recruteur pourrait poser, avec de l’aide pour y répondre. Ce module complète Analyser ma candidature, qui regarde l’état du CV, et Les mots de votre CV, qui compare le vocabulaire."
+          "synthese": "Plus bas, les questions qu’un recruteur pourrait poser, avec de l’aide pour y répondre. Cette partie complète Analyser ma candidature, qui regarde l’état du CV, et Les mots de votre CV, qui compare le vocabulaire."
         }
       ]
     },
     "reglages-cv": {
       "essentiel": "Tous les réglages du CV, du plus rapide au plus précis : vous les parcourez dans l’ordre de l’écran, et votre texte ne change jamais, seule la présentation.",
-      "duree": 218.3,
+      "duree": 194.6,
       "points": [
         {
-          "t": 0.4,
+          "t": 0.3,
           "cle": "Au hasard",
           "ligne": "Au hasard : un clic, un CV complet. Les flèches reviennent en arrière.",
           "synthese": "Ces réglages changent la présentation de votre CV, jamais votre texte. Pour aller vite, le bouton « Au hasard » compose un CV complet en un clic. Un autre clic, un autre résultat, et les flèches permettent de revenir en arrière."
@@ -2489,73 +2489,73 @@
           "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre. En dessous, des suggestions disent ce qui peut encore être gagné."
         },
         {
-          "t": 42.2,
+          "t": 23.6,
           "cle": "Choisir une ambiance",
           "ligne": "Une ambiance règle couleur, titres et icônes. Un clic pour l’annuler.",
           "synthese": "Une ambiance règle d’un coup la couleur, les titres, les coins et les icônes : sérieux, chaleureux, moderne, et d’autres. Un clic pour l’annuler."
         },
         {
-          "t": 60.3,
+          "t": 37.8,
           "cle": "Allure générale",
           "ligne": "Allure : sobre, standard ou créatif. Le standard ouvre les réglages détaillés.",
           "synthese": "L’allure générale : sobre, standard ou créatif. Le standard est une base libre : c’est lui qui ouvre tous les réglages détaillés, plus bas."
         },
         {
-          "t": 68.7,
+          "t": 46.2,
           "cle": "Les modèles",
           "ligne": "Les modèles créatifs, en familles. Des formes décoratives en transparence.",
           "synthese": "Les modèles créatifs sont rangés en familles : colonnes, bandeaux, cadres et formes. Les formes décoratives se posent en transparence, même derrière le texte."
         },
         {
-          "t": 87.8,
+          "t": 65.6,
           "cle": "Organisation du CV",
           "ligne": "Organisation : blocs, options rapides. Le « ? » donne un complément d’information.",
           "synthese": "Organisation du CV : standard, ou personnalisée. Les petits blocs se placent côte à côte ou l’un sous l’autre. Puis des options rapides : dates alignées, mois affichés, compétences en haut ou en pastilles, une ou deux colonnes, icônes. Et partout, les points d’interrogation sont des infobulles : passez dessus, ou touchez-les, pour lire un complément d’information."
         },
         {
-          "t": 106.7,
+          "t": 84.5,
           "cle": "En-tête de CV",
           "ligne": "En-tête : titre, accroche, coordonnées, photo. Le détail dans le grand aperçu.",
           "synthese": "L’en-tête : le titre sous votre nom, que vous choisissez ou modifiez ; la phrase d’accroche, ou pas d’accroche ; les coordonnées, en ligne ou en colonne ; la photo, à ajouter, changer ou retirer. Le bouton « Régler l’en-tête » ouvre le détail dans le grand aperçu."
         },
         {
-          "t": 121.4,
+          "t": 99.2,
           "cle": "Compétences",
           "ligne": "Compétences : lesquelles, disposition, style. Le nom de chaque rubrique se change.",
           "synthese": "Les compétences, professionnelles et comportementales : vous choisissez lesquelles montrer, leur disposition, à la suite ou sur une ou deux colonnes, et leur style, pastilles, rectangles ou texte. Vous pouvez aussi changer le nom de la rubrique : compétences clés, savoir-faire. C’est vrai pour toutes les rubriques du CV."
         },
         {
-          "t": 139.1,
+          "t": 116.9,
           "cle": "Expériences",
           "ligne": "Expériences : ordre, lesquelles, niveau de détail, place des dates.",
           "synthese": "Les expériences : dans l’ordre du temps, par compétences, ou un mélange des deux ; toutes, ou seulement les plus utiles ; un niveau de détail automatique, complet ou résumé ; et la place des dates, à droite, sous, avant ou juste après le poste."
         },
         {
-          "t": 152.9,
+          "t": 130.7,
           "cle": "Formations",
           "ligne": "Formations : lesquelles, version complète ou optimisée.",
           "synthese": "Les formations : toutes, ou seulement les plus utiles ; en version complète, ou optimisée pour tenir sur la page. Là aussi, vous pouvez changer le nom de la rubrique."
         },
         {
-          "t": 163,
+          "t": 140.8,
           "cle": "Autres rubriques",
           "ligne": "Autres rubriques : vous affichez ce qui vous sert.",
           "synthese": "Les autres rubriques : logiciels et outils, centres d’intérêt, langues, certifications, informations complémentaires. Vous affichez ce qui vous sert, et vous pouvez ranger les listes courtes sur deux colonnes."
         },
         {
-          "t": 175.5,
+          "t": 153.3,
           "cle": "Mise en page et texte",
           "ligne": "Police, taille, interligne, marges, forme des puces, casse des titres.",
           "synthese": "Mise en page et texte : la police et sa taille, pour le texte ou pour les titres, l’espace entre les lignes, les marges de la page, la forme des compétences et des puces, la casse des titres, le trait entre les expériences."
         },
         {
-          "t": 188.6,
+          "t": 166.4,
           "cle": "Format",
-          "ligne": "Format : A4 sur une page, complet, essentiel, ou mini CV A5.",
-          "synthese": "Le format : l’A4 sur une page, l’A4 complet, l’A4 essentiel, ou un mini CV en A5, à la verticale ou à l’horizontale."
+          "ligne": "Format : A4 sur une page, complet, ou mini CV A5.",
+          "synthese": "Le format : l’A4 sur une page, l’A4 complet, ou un mini CV en A5, à la verticale ou à l’horizontale."
         },
         {
-          "t": 197.7,
+          "t": 174,
           "cle": "Réglages avancés",
           "ligne": "Réglages avancés. « Revenir au modèle de départ » annule vos réglages.",
           "synthese": "Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages, et « Revenir au choix simple » ramène aux réglages simples. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film."
@@ -2564,10 +2564,10 @@
     },
     "reglages-cv-tel": {
       "essentiel": "Tous les réglages du CV, du plus rapide au plus précis : vous les parcourez dans l’ordre de l’écran, et votre texte ne change jamais, seule la présentation.",
-      "duree": 216.3,
+      "duree": 191.7,
       "points": [
         {
-          "t": 0.4,
+          "t": 0.3,
           "cle": "Au hasard",
           "ligne": "Au hasard : un toucher, un CV complet. Les flèches reviennent en arrière.",
           "synthese": "Ces réglages changent la présentation de votre CV, jamais votre texte. Pour aller vite, le bouton « Au hasard » compose un CV complet en un toucher. Un autre toucher, un autre résultat, et les flèches permettent de revenir en arrière."
@@ -2579,73 +2579,73 @@
           "synthese": "Le bouton mise en page fait tenir le CV sur une page, ou remplit l’espace libre. En dessous, des suggestions disent ce qui peut encore être gagné."
         },
         {
-          "t": 42.1,
+          "t": 23.6,
           "cle": "Choisir une ambiance",
           "ligne": "Une ambiance règle couleur, titres et icônes. Un toucher pour l’annuler.",
           "synthese": "Une ambiance règle d’un coup la couleur, les titres, les coins et les icônes : sérieux, chaleureux, moderne, et d’autres. Un toucher pour l’annuler."
         },
         {
-          "t": 59.9,
+          "t": 37,
           "cle": "Allure générale",
           "ligne": "Allure : sobre, standard ou créatif. Le standard ouvre les réglages détaillés.",
           "synthese": "L’allure générale : sobre, standard ou créatif. Le standard est une base libre : c’est lui qui ouvre tous les réglages détaillés, plus bas."
         },
         {
-          "t": 68.3,
+          "t": 45.4,
           "cle": "Les modèles",
           "ligne": "Les modèles créatifs, en familles. Des formes décoratives en transparence.",
           "synthese": "Les modèles créatifs sont rangés en familles : colonnes, bandeaux, cadres et formes. Les formes décoratives se posent en transparence, même derrière le texte."
         },
         {
-          "t": 86.5,
+          "t": 63.4,
           "cle": "Organisation du CV",
           "ligne": "Organisation : blocs, options rapides. Le « ? » donne un complément d’information.",
           "synthese": "Organisation du CV : standard, ou personnalisée. Les petits blocs se placent côte à côte ou l’un sous l’autre. Puis des options rapides : dates alignées, mois affichés, compétences en haut ou en pastilles, une ou deux colonnes, icônes. Et partout, les points d’interrogation sont des infobulles : touchez-les, pour lire un complément d’information."
         },
         {
-          "t": 104.7,
+          "t": 81.6,
           "cle": "En-tête de CV",
           "ligne": "En-tête : titre, accroche, coordonnées, photo. Le détail dans le grand aperçu.",
           "synthese": "L’en-tête : le titre sous votre nom, que vous choisissez ou modifiez ; la phrase d’accroche, ou pas d’accroche ; les coordonnées, en ligne ou en colonne ; la photo, à ajouter, changer ou retirer. Le bouton « Régler l’en-tête » ouvre le détail dans le grand aperçu."
         },
         {
-          "t": 119.4,
+          "t": 96.3,
           "cle": "Compétences",
           "ligne": "Compétences : lesquelles, disposition, style. Le nom de chaque rubrique se change.",
           "synthese": "Les compétences, professionnelles et comportementales : vous choisissez lesquelles montrer, leur disposition, à la suite ou sur une ou deux colonnes, et leur style, pastilles, rectangles ou texte. Vous pouvez aussi changer le nom de la rubrique : compétences clés, savoir-faire. C’est vrai pour toutes les rubriques du CV."
         },
         {
-          "t": 137.1,
+          "t": 114,
           "cle": "Expériences",
           "ligne": "Expériences : ordre, lesquelles, niveau de détail, place des dates.",
           "synthese": "Les expériences : dans l’ordre du temps, par compétences, ou un mélange des deux ; toutes, ou seulement les plus utiles ; un niveau de détail automatique, complet ou résumé ; et la place des dates, à droite, sous, avant ou juste après le poste."
         },
         {
-          "t": 150.9,
+          "t": 127.8,
           "cle": "Formations",
           "ligne": "Formations : lesquelles, version complète ou optimisée.",
           "synthese": "Les formations : toutes, ou seulement les plus utiles ; en version complète, ou optimisée pour tenir sur la page. Là aussi, vous pouvez changer le nom de la rubrique."
         },
         {
-          "t": 161,
+          "t": 137.9,
           "cle": "Autres rubriques",
           "ligne": "Autres rubriques : vous affichez ce qui vous sert.",
           "synthese": "Les autres rubriques : logiciels et outils, centres d’intérêt, langues, certifications, informations complémentaires. Vous affichez ce qui vous sert, et vous pouvez ranger les listes courtes sur deux colonnes."
         },
         {
-          "t": 173.4,
+          "t": 150.3,
           "cle": "Mise en page et texte",
           "ligne": "Police, taille, interligne, marges, forme des puces, casse des titres.",
           "synthese": "Mise en page et texte : la police et sa taille, pour le texte ou pour les titres, l’espace entre les lignes, les marges de la page, la forme des compétences et des puces, la casse des titres, le trait entre les expériences."
         },
         {
-          "t": 186.5,
+          "t": 163.4,
           "cle": "Format",
-          "ligne": "Format : A4 sur une page, complet, essentiel, ou mini CV A5.",
-          "synthese": "Le format : l’A4 sur une page, l’A4 complet, l’A4 essentiel, ou un mini CV en A5, à la verticale ou à l’horizontale."
+          "ligne": "Format : A4 sur une page, complet, ou mini CV A5.",
+          "synthese": "Le format : l’A4 sur une page, l’A4 complet, ou un mini CV en A5, à la verticale ou à l’horizontale."
         },
         {
-          "t": 195.7,
+          "t": 171,
           "cle": "Réglages avancés",
           "ligne": "Réglages avancés. « Revenir au modèle de départ » annule vos réglages.",
           "synthese": "Et les réglages avancés, pour aller plus loin : texte justifié, trait entre les deux colonnes, coin coloré en haut à gauche, petits carrés devant les coordonnées. Le bouton « Revenir au modèle de départ » annule vos réglages, et « Revenir au choix simple » ramène aux réglages simples. Et pour retoucher directement sur le CV en grand, le grand aperçu a son propre film."
@@ -2653,8 +2653,8 @@
       ]
     },
     "reglages-lettre": {
-      "essentiel": "Les réglages de la lettre : le format, la mise en page, le gabarit, la couleur, la police, vos coordonnées et le destinataire.",
-      "duree": 100.5,
+      "essentiel": "Les réglages de la lettre : le format, la mise en page, la présentation, la couleur, la police, vos coordonnées et le destinataire.",
+      "duree": 100.6,
       "points": [
         {
           "t": 0.4,
@@ -2663,43 +2663,43 @@
           "synthese": "Voici les réglages de la lettre. En haut, vous choisissez le format : la feuille A4, ou le message par mail, un texte plus court à copier dans un courriel. Le bouton « Modifier le texte » vous laisse retoucher les phrases."
         },
         {
-          "t": 14,
+          "t": 13.5,
           "cle": "Mise en page",
           "ligne": "« Mise en page » : la lettre tient sur une page.",
-          "synthese": "Le bouton « Mise en page » fait tenir la lettre sur une page, ni trop petite, ni trop serrée. Vous pouvez le relancer chaque fois que vous changez de gabarit."
+          "synthese": "Le bouton « Mise en page » fait tenir la lettre sur une page, ni trop petite, ni trop serrée. Vous pouvez le relancer chaque fois que vous changez de présentation."
         },
         {
-          "t": 23.3,
-          "cle": "Les gabarits",
-          "ligne": "Cinq gabarits : cliquez, la lettre change tout de suite.",
-          "synthese": "Il y a cinq gabarits : sobre, en-tête et filet, colonne colorée, bandeau coloré, et titre et informations. Cliquez sur un gabarit : la lettre change tout de suite."
+          "t": 23.2,
+          "cle": "Les présentations",
+          "ligne": "Plusieurs présentations : cliquez, la lettre change tout de suite.",
+          "synthese": "Plusieurs présentations vous sont proposées. Cliquez sur l’une d’elles : la lettre change tout de suite."
         },
         {
-          "t": 38.5,
-          "cle": "Les options du gabarit",
+          "t": 38.7,
+          "cle": "Les options proposées",
           "ligne": "« En-tête et filet » : avec ou sans icônes, coordonnées en colonne ou en ligne.",
           "synthese": "Avec « En-tête et filet », vous choisissez des icônes devant vos coordonnées, ou pas, et vos coordonnées en colonne, ou en ligne sous le filet."
         },
         {
-          "t": 54.3,
+          "t": 54.5,
           "cle": "La couleur",
           "ligne": "La couleur : douze pastilles, « Par défaut », ou celle de votre CV.",
           "synthese": "Pour la couleur, vous prenez une pastille parmi douze, ou « Par défaut ». Le bouton « Reprendre la couleur de mon CV » donne à vos deux documents la même allure."
         },
         {
-          "t": 67.2,
+          "t": 67.3,
           "cle": "La police",
           "ligne": "La police : Georgia, Arial ou Times New Roman.",
           "synthese": "La police d’écriture se choisit parmi trois : Georgia, Arial ou Times New Roman."
         },
         {
-          "t": 76.3,
+          "t": 76.4,
           "cle": "Vos coordonnées et le destinataire",
           "ligne": "Vos coordonnées, puis à qui s’adresse la lettre.",
           "synthese": "Plus bas, vous voyez les coordonnées imprimées en haut à gauche, et vous pouvez ajouter votre rue. Puis vous dites à qui s’adresse la lettre : le service recrutement, les ressources humaines, la direction, ou quelqu’un d’autre. La ligne imprimée se met à jour."
         },
         {
-          "t": 90.9,
+          "t": 91,
           "cle": "Word ou PDF",
           "ligne": "Colonne colorée : enregistrez plutôt en PDF.",
           "synthese": "Un dernier conseil : avec la colonne colorée, le Word peut s’écarter du PDF. Dans ce cas, enregistrez plutôt en PDF."
@@ -2708,11 +2708,11 @@
     },
     "reperes": {
       "essentiel": "Un endroit pour poser une réflexion en quelques mots et la retrouver plus tard, avec, si vous le voulez, le regard d’un assistant sur ce que vous choisissez.",
-      "duree": 65.8,
+      "duree": 66.1,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Mes Repères : poser une réflexion en quelques mots, pour la retrouver plus tard.",
           "synthese": "Mes Repères est l’endroit où poser une réflexion, en quelques mots, pour la retrouver quand vous en aurez besoin."
         },
@@ -2729,31 +2729,31 @@
           "synthese": "Cliquez sur Garder une réflexion. Vous pouvez choisir un type : une question, une idée, un sujet à approfondir, un sujet à discuter."
         },
         {
-          "t": 25.4,
+          "t": 25.8,
           "cle": "La liste",
           "ligne": "Vos Repères restent rangés ici : relire, modifier, supprimer, quand vous voulez.",
           "synthese": "Vos Repères restent rangés sur cette page, du plus récent au plus ancien. Vous les relisez, les modifiez ou les supprimez quand vous voulez."
         },
         {
-          "t": 33.5,
+          "t": 33.8,
           "cle": "Ailleurs dans l’application",
           "ligne": "Ailleurs, « Garder comme Repère » met une information de côté, ici une fiche du Lexique.",
           "synthese": "Ailleurs dans l’application, le bouton Garder comme Repère met de côté une information, ici une fiche du Lexique, pour y revenir."
         },
         {
-          "t": 41.2,
+          "t": 41.5,
           "cle": "Le Regard Extérieur",
           "ligne": "« Demander un Regard Extérieur » : l’avis d’un assistant sur les Repères choisis.",
           "synthese": "Quand vous avez quelques Repères, Demander un Regard Extérieur vous donne l’avis d’un assistant sur ceux que vous choisissez."
         },
         {
-          "t": 48.3,
+          "t": 48.6,
           "cle": "Deuxième Regard",
           "ligne": "« Déjà analysés », puis « Deuxième Regard » : aller plus loin sur ce qui vous intéresse.",
           "synthese": "L’onglet Déjà analysés réunit ce que l’assistant a lu. Le Deuxième Regard va plus loin, seulement sur les points qui vous intéressent."
         },
         {
-          "t": 56.5,
+          "t": 56.8,
           "cle": "La disquette",
           "ligne": "Rien n’est lu automatiquement. L’icône disquette sauvegarde vos Repères.",
           "synthese": "Rien n’est lu automatiquement. Et pensez à l’icône disquette : l’application ne garde pas de compte, c’est elle qui sauvegarde vos Repères."
@@ -2762,10 +2762,10 @@
     },
     "reprendre": {
       "essentiel": "Vous déposez votre CV une seule fois, puis vous choisissez : le garder et le compléter, le reformuler, ou le refaire vous-même dans un modèle.",
-      "duree": 108.8,
+      "duree": 108.6,
       "points": [
         {
-          "t": 0.3,
+          "t": 0.4,
           "cle": "Pour qui",
           "ligne": "Un CV déposé une seule fois, trois chemins.",
           "synthese": "Reprendre mon CV : vous avez déjà un CV. Vous le déposez une seule fois, puis vous choisissez parmi trois chemins ce que vous voulez en faire."
@@ -2783,7 +2783,7 @@
           "synthese": "À quoi ça sert : partir d’un CV que vous avez déjà, pour le compléter, le reformuler, ou en refaire seulement la mise en page. La mise en page d’origine n’est pas conservée : l’application récupère les informations, puis vous les propose dans l’un de ses modèles."
         },
         {
-          "t": 35.1,
+          "t": 35.2,
           "cle": "Chemin 1 : le compléter",
           "ligne": "Chemin 1 : le garder et le compléter. Rapide, pas à pas.",
           "synthese": "Premier chemin : le garder et le compléter. Un assistant en ligne ressort vos informations, puis vous les corrigez et vous les complétez, champ par champ. Vous gardez la main sur chaque correction. Temps : rapide. Autonomie : pas à pas."
@@ -2810,14 +2810,14 @@
           "t": 94.7,
           "cle": "Ce que ça ne fait pas",
           "ligne": "Pas de CV à partir de rien : voir « Créer un nouveau CV ». Une vidéo par chemin.",
-          "synthese": "Ce module ne crée pas de CV à partir de rien : pour cela, il y a Créer un nouveau CV. Il ne garde pas non plus la mise en page de votre CV d’origine. Chaque chemin a sa propre vidéo, sur sa page."
+          "synthese": "Cette partie ne crée pas de CV à partir de rien : pour cela, il y a Créer un nouveau CV. Elle ne garde pas non plus la mise en page de votre CV d’origine. Chaque chemin a sa propre vidéo, sur sa page."
         }
       ]
     },
     "reprendre-garder": {
       "essentiel": "Votre CV est à mettre à jour : un assistant en ligne en ressort vos informations, puis vous corrigez et complétez champ par champ.",
       "etapes": true,
-      "duree": 106.4,
+      "duree": 106,
       "points": [
         {
           "t": 0.4,
@@ -2850,13 +2850,13 @@
           "synthese": "Avant de commencer, une seule question : vous choisissez vous-même les missions et les compétences de vos expériences, ou l’assistant vous les propose. Une fois confirmé, ce choix ne change plus pour ce CV."
         },
         {
-          "t": 72.5,
+          "t": 72.1,
           "cle": "Votre objectif",
           "ligne": "Pourquoi ce CV : cela adapte le vocabulaire de vos compétences.",
           "synthese": "Vous dites pourquoi vous faites ce CV : répondre à une offre, une candidature spontanée, un stage. Cela permet d’adapter le vocabulaire de vos compétences."
         },
         {
-          "t": 83.7,
+          "t": 83.3,
           "cle": "L’assistant, puis la correction",
           "ligne": "L’assistant ressort vos informations. Vous corrigez expérience par expérience.",
           "synthese": "Vous passez ensuite à l’étape Assistant : vous choisissez un assistant en ligne, et l’application prépare et copie tout pour vous. Il ressort vos informations : expériences, compétences, formations. Vous rapportez sa réponse ici, puis vous les corrigez et vous les complétez expérience par expérience : le panneau vous propose le métier, ses missions et ses compétences, et votre texte d’origine est conservé."
@@ -2866,7 +2866,7 @@
     "reprendre-reformuler": {
       "essentiel": "Votre contenu est bon : un assistant en ligne reformule votre CV et vous renvoie deux versions, sans rien ajouter.",
       "etapes": true,
-      "duree": 86.3,
+      "duree": 85.9,
       "points": [
         {
           "t": 0.4,
@@ -2899,7 +2899,7 @@
           "synthese": "Vous indiquez le poste ou le domaine que vous visez : c’est ce qui permet d’adapter le vocabulaire de votre CV."
         },
         {
-          "t": 68.7,
+          "t": 68.3,
           "cle": "L’assistant et les deux versions",
           "ligne": "L’assistant reformule et renvoie deux versions. Vous choisissez. Rien n’est ajouté.",
           "synthese": "Vous passez ensuite à l’étape Assistant : vous choisissez un assistant en ligne, et l’application prépare et copie tout pour vous. Il reformule votre CV et vous renvoie deux versions, entre lesquelles vous choisissez. Il n’ajoute ni expérience, ni diplôme, ni compétence, ni date."
@@ -2909,40 +2909,40 @@
     "reprendre-sans": {
       "essentiel": "Sans assistant, vous classez et vous vérifiez vous-même les informations de votre CV, puis vous choisissez un modèle ; rien n’est reformulé.",
       "etapes": true,
-      "duree": 78.9,
+      "duree": 77.8,
       "points": [
         {
           "t": 0.4,
           "cle": "Le chemin",
           "ligne": "Le refaire moi-même : la mise en page seule, sans assistant.",
-          "synthese": "Le refaire moi-même dans un modèle. Votre CV est déjà complet : vous en refaites seulement la mise en page, sans assistant en ligne."
+          "synthese": "Le refaire moi-même. Votre CV est déjà complet : vous en refaites seulement la mise en page, sans assistant en ligne."
         },
         {
-          "t": 8.6,
+          "t": 7.5,
           "cle": "Deux repères",
           "ligne": "Temps : à votre rythme. Autonomie : des choix à faire.",
           "synthese": "En haut de la page, deux repères : le temps à prévoir, à votre rythme, et l’autonomie demandée, des choix à faire. Vous classez et vous vérifiez tout vous-même."
         },
         {
-          "t": 17.8,
+          "t": 16.7,
           "cle": "Ce qui va se passer",
           "ligne": "Classer, vérifier, choisir un modèle, exporter en PDF ou en Word.",
           "synthese": "Ce qui va se passer : votre CV est déposé une seule fois. Vous le classez : il est découpé en blocs, ce qui est sûr est déjà classé, et pour le reste, vous choisissez la rubrique. Vous le vérifiez : une fiche par rubrique, déjà remplie. Puis vous choisissez l’un de nos modèles et vous exportez, en PDF ou en Word."
         },
         {
-          "t": 35.8,
+          "t": 34.7,
           "cle": "Ce que ça ne fait pas",
           "ligne": "Rien n’est reformulé ni ajouté. Aucun assistant : tout se passe ici.",
           "synthese": "Ce chemin ne reformule rien et ne corrige rien à votre place : vos mots restent les vôtres. Il n’ajoute rien à votre CV. Tout se passe ici, sans copier-coller chez un assistant. Voyons maintenant le chemin lui-même."
         },
         {
-          "t": 52.1,
+          "t": 51,
           "cle": "Classer",
           "ligne": "Votre CV en blocs. Ce qui est sûr est classé. Le reste : vous choisissez la rubrique.",
           "synthese": "Votre CV est découpé en blocs. Ce qui est sûr est déjà classé. Pour le reste, c’est vous qui choisissez la rubrique, en touchant la pastille du bloc. Les ciseaux coupent un bloc après une ligne."
         },
         {
-          "t": 63.9,
+          "t": 62.8,
           "cle": "Vérifier, puis le modèle",
           "ligne": "Une fiche par rubrique, à vérifier. Puis un modèle, et l’export.",
           "synthese": "Vous passez ensuite à la vérification : une fiche par rubrique, déjà remplie. Les cases marquées à vérifier ont été lues d’après leur place dans votre CV : vous les corrigez si besoin. Puis vous choisissez un modèle et vous exportez."
@@ -2951,7 +2951,7 @@
     },
     "synthese": {
       "essentiel": "Une seule page pour rassembler ce que vous avez trouvé dans Explorer les métiers : vos résultats, votre parcours, des pistes de réflexion.",
-      "duree": 73.1,
+      "duree": 73.3,
       "points": [
         {
           "t": 0.4,
@@ -2972,19 +2972,19 @@
           "synthese": "Dans Mon parcours, vous ajoutez les métiers que vous avez déjà exercés, jusqu’à cinq. Pour chacun, vous cochez ce que vous avez vraiment pratiqué."
         },
         {
-          "t": 35.2,
+          "t": 35.3,
           "cle": "Ce qui vous servirait déjà",
           "ligne": "Ce qui vous servirait déjà, ce qui resterait à construire. Ce n’est pas un CV.",
           "synthese": "L’application montre alors ce qui vous servirait déjà pour une piste, et ce qui resterait à construire. Ce n’est pas un CV : seuls des noms de métiers et de compétences peuvent être lus."
         },
         {
-          "t": 46.1,
+          "t": 46.2,
           "cle": "L’assistant en ligne",
           "ligne": "L’assistant en ligne lit l’ensemble : vous relisez la demande, puis vous collez sa réponse.",
           "synthese": "Si vous le souhaitez, vous demandez à l’assistant en ligne de lire l’ensemble. Vous relisez la demande avant qu’elle parte, puis vous revenez coller sa réponse. Il propose des pistes de réflexion, jamais une note."
         },
         {
-          "t": 65.4,
+          "t": 65.6,
           "cle": "La disquette",
           "ligne": "Garder la synthèse dans la disquette, ou l’imprimer.",
           "synthese": "Enfin, vous pouvez garder votre synthèse dans la disquette, ou l’imprimer. Rien n’est conservé sans votre accord."
@@ -2993,11 +2993,11 @@
     },
     "ucpm": {
       "essentiel": "Un seul CV de départ, jusqu’à dix métiers visés : un CV, une phrase d’accroche et une lettre pour chacun, sans rien inventer.",
-      "duree": 62.4,
+      "duree": 62.1,
       "points": [
         {
           "t": 0.4,
-          "cle": "Le module",
+          "cle": "La partie",
           "ligne": "Un CV, plusieurs métiers : un seul CV de départ.",
           "synthese": "Un CV, plusieurs métiers : vous pouvez viser plusieurs métiers, et vous partez d’un seul CV."
         },
@@ -3020,16 +3020,16 @@
           "synthese": "Vous déposez votre CV et vous masquez ce qui est personnel. Un assistant en ligne vous propose d’autres intitulés pour votre métier, et d’autres métiers qui utilisent les mêmes compétences."
         },
         {
-          "t": 38.6,
+          "t": 38.4,
           "cle": "Dix métiers au plus",
           "ligne": "Dix métiers au plus. Un CV, une accroche et une lettre par métier.",
           "synthese": "Vous cochez les métiers qui vous intéressent, dix au plus. Puis vous obtenez un CV, une phrase d’accroche et une lettre de motivation pour chacun, côte à côte."
         },
         {
-          "t": 49.7,
+          "t": 49.5,
           "cle": "Avant ou à côté",
           "ligne": "Vous décidez. Pour hésiter d’abord : « Comparer mes pistes ». Sans CV : « Créer un nouveau CV ».",
-          "synthese": "Ce module ne choisit pas un métier à votre place : vous décidez. Si vous hésitez encore entre vos métiers, commencez par Comparer mes pistes. Sans CV, voyez Créer un nouveau CV."
+          "synthese": "Cette partie ne choisit pas un métier à votre place : vous décidez. Si vous hésitez encore entre vos métiers, commencez par Comparer mes pistes. Sans CV, voyez Créer un nouveau CV."
         }
       ]
     }

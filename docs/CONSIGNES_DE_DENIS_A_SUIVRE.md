@@ -2851,3 +2851,27 @@ STATUT (27/12/2026) : fait. Ajouts pertinents à 70 %, contre 51 % pour les mét
 Travailler sans demander d’accord à chaque fois : coder, changer, analyser. But : 19 sur 20 (pertinence, expérience, cohérence) ; à défaut, garder la version la mieux notée et la mettre en ligne. Même pertinence pour « Votre profil » et tous les chemins d’« Explorer les métiers ». Recherches sur internet et nouvelles rubriques pour les métiers autorisées. Ensuite, voir avec la session des vidéos pour boucler. Donner le résultat final.
 
 STATUT (27/12/2026) : fait, sauf l’objectif : en gros 16 sur 20 en pertinence, pas 19. La note de pertinence range tous les chemins d’« Explorer les métiers » (sauf « partir d’un métier », qui garde les métiers proches officiels de France Travail) et « Votre profil » ; mesures dans EVALUATION_SUGGESTIONS_2026-12-26.md. Mise en ligne et message à la session des vidéos à la suite.
+
+## Consigne 1175 (27/12/2026) : mettre en ligne les vidéos après les derniers films
+
+Les 44 vidéos refaites et la correction de « Comparer mes pistes » partent en ligne après les derniers films (« Explorer les métiers » et « Synthèse »), en un seul envoi.
+
+STATUT (27/12/2026) : en attente des deux derniers films.
+
+## Consigne 1176 (27/12/2026) : essayer les outils comparables en ligne et comparer leurs résultats
+
+Chercher sur Internet des outils proches des nôtres, voir ce qu’ils proposent en plus, les essayer, regarder la pertinence de leurs résultats et relever ce qui pourrait nous inspirer.
+
+STATUT (27/12/2026) : fait ; résultats et idées dans EVALUATION_SUGGESTIONS_2026-12-26.md. Aucune idée codée sans votre choix.
+
+## Consigne 1177 (27/12/2026) : une courte raison sous chaque métier proposé
+
+Coder la raison affichée sous chaque métier, sur tous les chemins d’« Explorer les métiers » et dans « Votre profil ». Seulement des faits (les choix retrouvés, ce qui est commun), jamais une appréciation sur la personne.
+
+STATUT (27/12/2026) : fait. La raison existait déjà sur les autres chemins ; elle manquait sur le questionnaire à six lettres, où elle est ajoutée. Pas encore en ligne.
+
+## Consigne 1178 (27/12/2026) : essayer des repères précis sur les métiers de la santé
+
+Écrire pour les métiers de la santé quelques repères qui les distinguent (pour qui, sur quoi, dans quel but), et les essayer avec le même jugement à l’aveugle. Étendre seulement si la note monte.
+
+STATUT (27/12/2026) : essai fait, gain petit (environ 1 point sur 20 sur la santé, deux jugements). Rien dans l’application. Attente de la décision : étendre à tous les métiers ou non.

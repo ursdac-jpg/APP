@@ -612,3 +612,32 @@ Un réglage unique (modules/comprendre-les-metiers/affiniteLogique.js) appris su
 - Texte des fiches comparé mot à mot : aucun gain. Non retenu.
 - Faiblesses qui restent : métiers de santé à longues études proposés à un opticien ou à un aide-soignant (rangés à part à l'écran) ; métiers voisins sur le papier mais sans rapport réel (réseau pour le web, ferroviaire pour le bus).
 - **Objectif de 19 sur 20 non atteint** : en gros 16 sur 20 en pertinence.
+
+## Comparaison avec d'autres outils en ligne (27/12/2026, consigne 1176)
+
+Cinq profils inventés (bâtiment, salle, soin, classement, conduite), mêmes listes mélangées, jugées ensemble à l'aveugle par ChatGPT.
+
+| Outil | Métiers pertinents | À longueur de liste égale |
+|---|---|---|
+| Notre application | 40 sur 42 (95 %) | 40 sur 42 (95 %) |
+| Test Pass Éducation (gratuit, sans compte, mêmes fiches officielles) | 38 sur 50 (76 %) | 31 sur 42 (74 %) |
+| Quiz de l'Onisep « Quels métiers selon mes goûts ? » (pensé pour les collégiens) | 12 sur 50 (24 %) | 10 sur 42 (24 %) |
+
+- Seul le classement compte : le juge est plus ou moins sévère d'une fois à l'autre (les listes des mêmes profils avaient reçu environ 66 % la fois précédente). Le 95 % n'est pas la preuve que l'objectif de 19 sur 20 est atteint.
+- Les réponses aux questionnaires des autres outils ont été choisies pour correspondre au profil : une autre personne aurait pu cocher un peu autrement.
+- France Travail « Changer de métier » : non testé, la recherche de métier du site répondait par une erreur.
+- Idées relevées (non codées) : une raison sous chaque métier (déjà là sur la plupart de nos chemins ; elle ne manquait que sur le questionnaire à six lettres, ajoutée le 27/12) ; dire pourquoi le métier que la personne a en tête n'apparaît pas ; pouvoir écarter un domaine entier ; dire combien de métiers les refus ont écartés.
+- À ne pas reprendre : les pourcentages de compatibilité, qui donnent une fausse certitude.
+
+## Essai de repères précis sur la santé et le social (27/12/2026, consigne 1178)
+
+Repères « quoi » et « pour qui » écrits pour les 159 métiers du domaine (`outils/verification/reperes_sante_essai.json`). Règle fixée avant l’essai : à la note actuelle s’ajoute la ressemblance des repères avec le métier qui parle (logit + 3 × (ressemblance − 0,3) ; 0,7 « quoi » + 0,3 « pour qui »). 12 profils de santé inventés, liste « Ça me parle », 12 métiers à portée au plus, même juge à l’aveugle (ChatGPT sans compte), listes mélangées.
+
+| | Sans repères | Avec repères |
+|---|---|---|
+| Premier jugement | 62 sur 93 (66,7 %) | 64 sur 91 (70,3 %) |
+| Second jugement des seuls métiers différents | 62 sur 93 (66,7 %) | 66 sur 91 (72,5 %) |
+
+Gain d’environ 1 point sur 20, sur un petit échantillon. Une partie vient d’un effet indirect (des métiers hors santé prennent les places libérées, profil laboratoire). L’application n’est pas modifiée.
+
+Autre piste vérifiée sur les mêmes jugements : ne garder que les métiers d’un domaine commun avec le métier qui parle ne retire rien (ils en ont déjà tous un) ; n’exiger que le même domaine principal fait baisser la note (55,9 %).

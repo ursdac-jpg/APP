@@ -1,5 +1,10 @@
 # Registre des erreurs et bugs - fichier central, commun à toute IA du dépôt
 
+## 27/12/2026 : « Comparer mes pistes » : la phrase sous « Continuer » restait en retard (corrigé)
+Symptôme : les pistes écrites, le bouton restait gris et la phrase demandait toujours de parler de ses pistes, au lieu de « Indiquez où vous en êtes en ce moment ».
+Cause : pendant la frappe, seule l’info-bulle du bouton était mise à jour ; la phrase visible (`definirRaisonSuivantBarre`) ne l’était pas. Même oubli dans `majEtatBoutonRevelation`.
+Règle : tout code qui grise ou dégrise « Continuer » sans redessiner la page met aussi à jour la phrase visible.
+
 ## 26/12/2026 : outil de veille, les lignes « délai » et « date limite » d’une fiche déposée se perdaient (corrigé)
 Symptôme : une fiche versée dans le sas avec une ligne « delai: » ou « date_limite: » ressortait sans elle ; la carte « Les délais » ne pouvait donc rien ajouter.
 Cause : le lecteur des blocs [FICHE] ignorait ces deux champs ; la méthode (consignes 1117 et 1128) les demandait sans que le chemin ait été essayé jusqu’au bout.

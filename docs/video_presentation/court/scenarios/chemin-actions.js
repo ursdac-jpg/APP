@@ -46,7 +46,9 @@ module.exports = {
     await o.defiler(300, 1800); await dormir(0.8);
     await o.finDeVoix(0.3);
     await o.bloc('a4');
-    await o.cliquer(p.locator('#btnSuivantNavigation'), 800); await dormir(3.5);
+    await o.cliquer(p.locator('#btnSuivantNavigation'), 800); await dormir(2.5);
+    // Avant la liste, quelques métiers sont proposés à aimer ou écarter : l'écran se voit, puis le film va à la liste.
+    await o.cliquer(p.locator('[data-cml="aller"][data-vue="resultats2"]').first(), 800); await dormir(2.5);
     await p.evaluate(() => window.scrollTo(0, 0)); await o.defiler(1100, 3000); await dormir(1.0);
     await o.defiler(500, 2000); await dormir(1.0);
     await o.finDeVoix(1.0);

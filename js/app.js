@@ -9442,6 +9442,7 @@ function majEtatBoutonRevelation() {
   var etat = etatAccesRevelation();
   bouton.disabled = !etat.accessible;
   bouton.title = etat.accessible ? '' : (etat.message || '');
+  if (typeof definirRaisonSuivantBarre === 'function') { definirRaisonSuivantBarre(bouton, bouton.title); }
 }
 
 // TACHE (refonte Potentiel, Etape A) : bandeau "Metier cible", toujours

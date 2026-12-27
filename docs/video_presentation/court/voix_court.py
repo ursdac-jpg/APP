@@ -6,7 +6,7 @@ blocs = json.load(open(f'{vt}/{vid}/blocs.json', encoding='utf-8'))
 # Prononciations : une seule liste pour les deux moteurs (écriture « comme ça se dit »).
 PRON = [(r'\bAPP\b', 'A P P'), (r'\bCV\b', 'cé vé'), (r'\bPDF\b', 'pé dé éf'), (r'\bWord\b', 'Ouorde'), (r'\bChatGPT\b', 'tchatte gé pé té'), (r'\bPerplexity\b', 'Perplexité'), (r'\bIA\b', 'i a'),
         # Mots que le moteur prend pour de l'anglais (accent anglais au milieu d'une phrase française) : on les écrit « comme ça se dit » (02/12/2026, retour de Denis sur « Candidature express »).
-        (r'\b[Ee]xpress\b', 'expresse'), (r'\b[Rr]ythme', lambda m: m.group(0).replace('ythme', 'itme')), (r'\b[Ww]eb\b', 'ouèbe'), (r'\b[Ss]can\b', 'skanne'), (r'\bInsee\b', 'Insé'),(r"\b[Dd]['’]aujourd['’]hui", 'de aujourd’hui')]
+        (r'\b[Ee]xpress\b', 'expresse'), (r'\b[Rr]ythme', lambda m: m.group(0).replace('ythme', 'itme')), (r'\b[Ww]eb\b', 'ouèbe'), (r'\b[Ss]can\b', 'skanne'), (r'\bInsee\b', 'Insé'),(r"\b[Dd]['’]aujourd['’]hui", 'de aujourd’hui'), (r'\b[Mm]ail\b', 'mèle'), (r'\bTimes New Roman\b', 'Taïmse Niou Romane')]
 os.makedirs(f'{vt}/{vid}/blocs', exist_ok=True)
 if moteur == 'kokoro':
     import soundfile as sf

@@ -2959,6 +2959,8 @@ function ouvrirComparerPistes() {
     btn.disabled = !ok;
     var raison = ok ? '' : ecranRaisonBlocage(etat.ecran);
     if (raison) { btn.setAttribute('title', raison); } else { btn.removeAttribute('title'); }
+    // La phrase visible sous le bouton suit la frappe, elle aussi (sinon elle demandait encore des pistes déjà écrites).
+    if (typeof definirRaisonSuivantBarre === 'function') { definirRaisonSuivantBarre(btn, raison); }
   }
 
   function afficherEcran(ecran) {
