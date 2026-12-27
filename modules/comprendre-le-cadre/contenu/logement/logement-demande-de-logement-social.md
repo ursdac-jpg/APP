@@ -18,14 +18,16 @@ voir_aussi_lexique:
   - numero-unique-enregistrement
 sources:
   - service-public-demande-logement-social
+  - jo-plafonds-logement-social-2027
 ce_qui_change_souvent:
   - "Les plafonds de ressources, revus chaque année, les pièces et les modalités de dépôt."
 revisions:
   - "2026-11-04 : la page Service Public (F869) confirme une demande par département (un seul dossier en Île-de-France), le dépôt en ligne ou à un guichet enregistreur, les plafonds selon la région et le foyer, les priorités ; le numéro unique, le renouvellement annuel, l'avis d'imposition d'il y a deux ans et la commission d'attribution n'y figurent pas (assouplis)"
   - "2026-11 : 2026-11-27 : relue le 27/11/2026 sans écart : chiffres, dates et durées de la fiche retrouvés sur ses sources (service-public-demande-logement-social (11/09/2026))"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
+  - "2026-12 : 2026-12-27 : nouveaux plafonds de revenus au 1er janvier 2027 signalés (arrêté publié au Journal officiel du 27/12/2026) et exemple d’année mis à jour"
 phrase_generale: "Le logement social est un logement à loyer modéré, attribué sous conditions de ressources. Vous pouvez déposer une demande quel que soit votre revenu : faites-le sans attendre, le délai d’attente varie beaucoup selon les territoires."
-maj_resume: "2026-12-15 : la fiche sur la demande de logement social est refaite au nouveau format, avec les conditions de revenus et la démarche."
+maj_resume: "2026-12-27 : De nouveaux plafonds de revenus s’appliquent au logement social à partir du 1er janvier 2027."
 chiffres:
   - "Revenu retenu : revenu fiscal de référence de l’année | n-2 | date"
 collecte: logement.collecte.md
@@ -42,7 +44,7 @@ Déposer une demande est **gratuit** et se fait dès maintenant. Vous pouvez la 
 
 ## Pour qui ?
 
-- **Revenus** : le total des revenus annuels des personnes à loger ne doit pas dépasser un maximum. Il dépend du nombre de personnes à loger et de la localisation du logement (Île-de-France, province, outre-mer). Il se base sur le revenu fiscal de référence de l’année n-2 : pour une demande en 2026, celui de 2024, inscrit sur l’avis d’impôt de 2025.
+- **Revenus** : le total des revenus annuels des personnes à loger ne doit pas dépasser un maximum. Il dépend du nombre de personnes à loger et de la localisation du logement (Île-de-France, province, outre-mer). Il se base sur le revenu fiscal de référence de l’année n-2 : pour une demande en 2027, celui de 2025, inscrit sur l’avis d’impôt de 2026. De **nouveaux plafonds** s’appliquent au 1er janvier 2027.
 - **Personnes à loger** : vous, votre codemandeur (conjoint, partenaire de Pacs, concubin, ou un membre de votre famille non à votre charge), et les personnes ou enfants figurant sur vos avis d’imposition (enfants handicapés quel que soit leur âge, enfants de moins de 21 ans, étudiants de moins de 25 ans, personnes avec une carte mobilité inclusion invalidité). Un colocataire ne compte pas.
 - **Exceptions** : vos revenus peuvent être évalués autrement si vos ressources ont baissé, si vous ne vivez plus avec la personne avec qui vous avez déclaré vos impôts, ou si votre conjoint est en Ehpad.
 - **Si vous dépassez le plafond**, un autre logement social, dit PLI, peut vous être proposé.

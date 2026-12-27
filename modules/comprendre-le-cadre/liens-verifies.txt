@@ -883,3 +883,6 @@ service-public-presidentielle-2027-date-limite | https://www.service-public.gouv
 service-public-listes-electorales-premiere-inscription | https://www.service-public.gouv.fr/particuliers/vosdroits/F1367 | 2026-12-26 | national
 education-parcoursup-2027 | https://www.education.gouv.fr/parcoursup-2027-une-session-plus-transparente-et-plus-lisible-s-ouvre-le-17-decembre-507411 | 2026-12-26 | national
 economie-titres-restaurant-salarie | https://www.economie.gouv.fr/particuliers/vie-en-entreprise/ce-quil-faut-savoir-sur-les-titres-restaurant-en-tant-que-salarie | 2026-12-26 | national
+service-public-cpf-absence-examen | https://www.service-public.gouv.fr/particuliers/actualites/A18979 | 2026-12-27 | national
+jo-decret-cpf-absence-examen | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055345909 | 2026-12-27 | national
+jo-plafonds-logement-social-2027 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118 | 2026-12-27 | national

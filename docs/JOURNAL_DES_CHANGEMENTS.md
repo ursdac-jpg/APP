@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-27 | Droits et règles | Six nouveautés (logement social 2027, pompe à chaleur, épargne retraite, « taxe attentat », examen du compte formation, absences des agents publics), deux fiches à jour et deux cartes corrigées. | interne
 2026-12-27 | Explorer les métiers et « Votre profil » | Les cartes de métier montrent deux ou trois boutons ; le reste est sous « En savoir plus », et ce qui est ouvert passe en bleu. | fait le 2026-12-27
 2026-12-27 | Métiers | Après le questionnaire à six lettres, chaque carte écrit « Vous y retrouvez » avec les goûts partagés, en plus des lettres. | à condenser
 2026-12-27 | Métiers | « Explorer les métiers » et « Votre profil » : une note de pertinence range les métiers ; ceux qui correspondent moins sont repliés à part ; les métiers peu demandés proches sont proposés à part après « Ça me parle ». | fait le 2026-12-27

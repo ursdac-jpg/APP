@@ -22,6 +22,8 @@ sources:
   - service-public-cpf
   - moncompteformation
   - moncompteformation-evolution-octobre-2026
+  - service-public-cpf-absence-examen
+  - jo-decret-cpf-absence-examen
 ce_qui_change_souvent:
   - "La participation forfaitaire, revue chaque année, les nouvelles règles du budget 2027 et les plafonds de prise en charge."
 chiffres_verifie_le: 2026-12-02
@@ -36,8 +38,9 @@ revisions:
   - "2026-12 : effet du projet de budget 2027 sur les demandeurs d'emploi ajouté, d'après la page Mon Compte Formation publiée le 02/10/2026, lue le 2026-12-10"
   - "2026-12 : fiche créée à partir de la page officielle, lue en décembre 2026."
   - "2026-12-22 : budget 2027 voté le 18/12/2026 (article 89) : participation des demandeurs d’emploi, permis de conduire et somme en plus, d’après le texte de l’Assemblée nationale et la page Mon Compte Formation du 02/10/2026, lus le 22/12/2026"
+  - "2026-12 : 2026-12-27 : absence à l’examen ajoutée, d’après Service-Public (07/07/2026) et le décret n° 2026-1250 (Journal officiel du 26/12/2026), lus le 27/12/2026"
 phrase_generale: "Le compte personnel de formation est un compte en euros alimenté en travaillant, qui suit toute la vie active et finance des formations reconnues. Une participation reste à votre charge selon votre situation."
-maj_resume: "2026-12-22 : Le budget 2027 est voté : des demandeurs d’emploi devront aussi payer une participation, par exemple pour le permis de conduire."
+maj_resume: "2026-12-27 : Si un examen termine votre formation, allez-y : sans motif légitime, une absence peut vous obliger à rembourser. Les excuses acceptées sont maintenant précisées."
 collecte: former.collecte.md
 ---
 
@@ -65,6 +68,12 @@ Tout se passe sur l’application ou le site **Mon compte formation**, avec l’
 2. Consultez votre montant et cherchez une formation.
 3. Quand le compte ne suffit pas, un **abondement** peut le compléter : votre conseiller ou un conseil en évolution professionnelle vous aide à monter le financement.
 4. Inscrivez-vous directement à la formation.
+
+## Si un examen termine la formation
+
+Vous vous engagez à vous y présenter. Sans **motif légitime**, une absence vous oblige à rembourser ce que votre compte a payé pour cette formation. Rater l’examen n’est pas concerné.
+
+Le motif est légitime quand l’empêchement ne dépend pas de vous. La Caisse des dépôts, qui gère le compte, regarde votre situation (santé, famille, travail) et vos justificatifs. Gardez-les et prévenez l’organisme de formation.
 
 ## Où s'adresser
 

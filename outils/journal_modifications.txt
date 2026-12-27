@@ -7411,3 +7411,8 @@
 2026-12-26 16:26 | cadre | juridique-inscription-listes-electorales | ajoutée | nouvelle fiche
 2026-12-26 16:26 | cadre | jeunes-parcoursup-2027 | ajoutée | nouvelle fiche
 2026-12-26 16:26 | cadre | emploi-titres-restaurant | ajoutée | nouvelle fiche
+2026-12-27 19:44 | liens | service-public-cpf-absence-examen | ajoutée
+2026-12-27 19:44 | liens | jo-decret-cpf-absence-examen | ajoutée
+2026-12-27 19:44 | liens | jo-plafonds-logement-social-2027 | ajoutée
+2026-12-27 19:44 | cadre | former-compte-personnel-de-formation | modifiée | 2026-12-27 : absence à l’examen ajoutée, d’après Service-Public (07/07/2026) et le décret n° 2026-1250 (Journal officiel du 26/12/2026), lus le 27/12/2026
+2026-12-27 19:44 | cadre | logement-demande-de-logement-social | modifiée | 2026-12-27 : nouveaux plafonds de revenus au 1er janvier 2027 signalés (arrêté publié au Journal officiel du 27/12/2026) et exemple d’année mis à jour

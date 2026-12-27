@@ -2465,7 +2465,7 @@
           "url": "https://www.franceinfo.fr/sante/handicap/handicap-le-cumul-des-allocations-aah-et-ass-maintenu-jusqu-a-fin-2027_8338107.html"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-27",
       "creee_le": "2026-12-23",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -2517,7 +2517,7 @@
           "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055318233"
         }
       ],
-      "faite": null,
+      "faite": "2026-12-27",
       "creee_le": "2026-12-23",
       "miseAJour": {
         "module": "à préciser avec Denis",
@@ -3080,15 +3080,15 @@
           "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F358"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-12-26",
       "miseAJour": {
         "module": "Comprendre le cadre",
         "rubriques": [
           "Délais à ne pas rater : dates limites"
         ],
         "nouveaute": "Aucune ligne : une alerte ou une date ne change pas l’application."
-      },
-      "faite": null,
-      "creee_le": "2026-12-26"
+      }
     },
     {
       "id": "delais-dates-de-rentree-2027",
@@ -3111,15 +3111,15 @@
           "url": "https://www.service-public.gouv.fr/particuliers/actualites"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-12-26",
       "miseAJour": {
         "module": "Comprendre le cadre",
         "rubriques": [
           "Délais à ne pas rater : dates limites"
         ],
         "nouveaute": "Aucune ligne : une alerte ou une date ne change pas l’application."
-      },
-      "faite": null,
-      "creee_le": "2026-12-26"
+      }
     },
     {
       "id": "arnaques-relire-apres-11-mois",
@@ -3138,25 +3138,23 @@
           "url": "https://www.cybermalveillance.gouv.fr/"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-12-26",
       "miseAJour": {
         "module": "Comprendre le cadre",
         "rubriques": [
           "Alertes arnaques : dates de vérification"
         ],
         "nouveaute": "Aucune ligne : une alerte ou une date ne change pas l’application."
-      },
-      "faite": null,
-      "creee_le": "2026-12-26"
+      }
     },
     {
       "id": "delais-mon-master-2028",
       "titre": "Délais : trouver les dates de Mon Master 2028",
-      "quoi": "Chercher le calendrier 2028 des candidatures en master et mettre à jour la fiche jeunes-mon-master-2027.",
-      "pourquoi": "Les dates de candidature en master changent chaque année.",
       "date": "2027-12-20",
       "estimee": true,
-      "faite": null,
-      "creee_le": "2026-12-26",
+      "pourquoi": "Les dates de candidature en master changent chaque année.",
+      "quoi": "Chercher le calendrier 2028 des candidatures en master et mettre à jour la fiche jeunes-mon-master-2027.",
       "fichiers": [
         "modules/comprendre-le-cadre/contenu/"
       ],
@@ -3170,6 +3168,8 @@
           "url": "https://www.monmaster.gouv.fr/"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-12-26",
       "miseAJour": {
         "module": "Comprendre le cadre",
         "rubriques": [
@@ -3181,12 +3181,10 @@
     {
       "id": "confirmer-filigrane-facile-en-service",
       "titre": "À confirmer : Filigrane Facile et DossierFacile de nouveau en service",
-      "quoi": "Ouvrir les deux sites (en maintenance le 26/12/2026) et vérifier qu’ils fonctionnent. Sinon, retirer le bouton de la page « Alertes arnaques » ou le reporter.",
-      "pourquoi": "La page « Alertes arnaques » renvoie vers ces deux services.",
-      "date": "2026-12-28",
+      "date": "2027-01-08",
       "estimee": false,
-      "faite": null,
-      "creee_le": "2026-12-26",
+      "pourquoi": "La page « Alertes arnaques » renvoie vers ces deux services.",
+      "quoi": "Ouvrir les deux sites (en maintenance le 26/12/2026) et vérifier qu’ils fonctionnent. Sinon, retirer le bouton de la page « Alertes arnaques » ou le reporter.",
       "fichiers": [
         "modules/comprendre-le-cadre/index.js"
       ],
@@ -3200,6 +3198,8 @@
           "url": "https://www.dossierfacile.logement.gouv.fr/"
         }
       ],
+      "faite": null,
+      "creee_le": "2026-12-26",
       "miseAJour": {
         "module": "Comprendre le cadre",
         "rubriques": [

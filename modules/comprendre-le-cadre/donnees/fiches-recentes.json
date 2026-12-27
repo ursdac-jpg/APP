@@ -1,5 +1,19 @@
 [
  {
+  "id": "former-compte-personnel-de-formation",
+  "rayon": "former",
+  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
+  "date": "2026-12-27",
+  "ajoutee": ""
+ },
+ {
+  "id": "logement-demande-de-logement-social",
+  "rayon": "logement",
+  "titre": "Demander un logement social (HLM) : conditions, pièces, démarche",
+  "date": "2026-12-27",
+  "ajoutee": ""
+ },
+ {
   "id": "budget-sinistre-prevenir-son-assurance",
   "rayon": "budget",
   "titre": "Un sinistre chez vous : prévenir son assurance à temps",
@@ -131,13 +145,6 @@
   "titre": "Soins : les petites sommes qui restent à votre charge",
   "date": "2026-12-23",
   "ajoutee": "2026-12-13"
- },
- {
-  "id": "former-compte-personnel-de-formation",
-  "rayon": "former",
-  "titre": "Le compte personnel de formation (CPF) : comment ça marche ?",
-  "date": "2026-12-22",
-  "ajoutee": ""
  },
  {
   "id": "seniors-aspa-minimum-vieillesse",
@@ -997,13 +1004,6 @@
   "id": "logement-aides-au-logement-caf",
   "rayon": "logement",
   "titre": "Les aides au logement de la Caf (APL, ALF, ALS) : qui y a droit ?",
-  "date": "2026-12-15",
-  "ajoutee": ""
- },
- {
-  "id": "logement-demande-de-logement-social",
-  "rayon": "logement",
-  "titre": "Demander un logement social (HLM) : conditions, pièces, démarche",
   "date": "2026-12-15",
   "ajoutee": ""
  },
