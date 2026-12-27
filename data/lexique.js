@@ -573,7 +573,7 @@ var LEXIQUE_FICHES = [
   {
     id: 'cv-lecture-recruteur', titre: 'Ce que regarde un recruteur sur un CV', titreDeTri: 'CV, lecture par un recruteur',
     type: 'notion', gabarit: 'decryptage', univers: 'emploi-recrutement', registres: ['langage-rh'],
-    variantesRecherche: ['ce qui compte sur un CV', 'comment un recruteur lit mon CV', "ce qu'un recruteur regarde en premier"],
+    variantesRecherche: ['ce qui compte sur un CV', 'comment un recruteur lit mon CV', "ce qu'un recruteur regarde en premier", 'curriculum vitae'],
     corps: "Un recruteur repère d'abord les informations qui lui permettent de vérifier rapidement l'adéquation avec le poste : intitulés de postes précédents, durée des expériences, compétences citées explicitement. Un CV mal structuré peut faire perdre ces informations même quand le contenu est solide.",
     relations: [
       { ficheId: 'lettre-motivation', type: 'voir-aussi' }, { ficheId: 'savoir-faire', type: 'voir-aussi' }

@@ -64,7 +64,8 @@ function ctMemoriserCandidatureAppWide(valeurs) {
   if (typeof dossier === 'undefined') { return; }
   dossier.rechercheCandidature = dossier.rechercheCandidature || {};
   if (valeurs.entrepriseCiblee) { dossier.rechercheCandidature.entreprise = valeurs.entrepriseCiblee; }
-  if (valeurs.offreEmploi) { dossier.rechercheCandidature.texteOffre = valeurs.offreEmploi; }
+  // Les deux champs ensemble, comme le panneau « Votre candidature » : le CV, la lettre et l'entretien lisent lienOffre, le Bilan lit texteOffre.
+  if (valeurs.offreEmploi) { dossier.rechercheCandidature.texteOffre = valeurs.offreEmploi; dossier.rechercheCandidature.lienOffre = valeurs.offreEmploi; }
   if (valeurs.siteEntreprise) { dossier.rechercheCandidature.site = valeurs.siteEntreprise; }
   if (valeurs.typeStructure) { dossier.rechercheCandidature.typeStructure = valeurs.typeStructure; }
 }

@@ -103,7 +103,7 @@ function _pdfA5LignesPratique(objetCV, composition, opts) {
   if (dispo) { lignes.push(dispo); }
   var permis = objetCV.permis || {};
   if (permis.possede) { lignes.push(libellePermis(permis.categories, '/') + (permis.vehicule ? ' et véhicule' : '')); }
-  (composition.langues || []).forEach(function (l) { lignes.push(l.langue + (l.niveau ? ' : niveau ' + l.niveau : '')); });
+  (composition.langues || []).forEach(function (l) { lignes.push(l.langue + (l.niveau ? (/^(notions|langue maternelle|bilingue)/i.test(l.niveau) ? ' : ' : ' : niveau ') + l.niveau : '')); });
   if (opts.a5Habilitations) {
     (composition.habilitations || []).forEach(function (h) { var t = _pdfA5TexteItem(h) || (h && h.nom) || ''; if (t) { lignes.push('Habilitation : ' + t); } });
   }

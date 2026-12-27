@@ -71,6 +71,30 @@ function motsProchesERIP(a, b) {
   return distanceLevenshteinERIP(a, b) <= seuil;
 }
 
+// Barre de recherche sans resultat : chaque mot inconnu (quatre lettres au moins) est remplace par le mot connu le plus proche.
+// `connus` : Map « mot sans accents » -> { forme, nb } ; `normaliser` : normaliserTexte. Rend '' quand il n'y a rien a proposer.
+// Un mot en cours de frappe (debut d'un mot connu) est laisse tel quel ; a deux lettres d'ecart, la premiere doit etre la meme.
+function corrigerMotsERIP(texte, connus, normaliser) {
+  var morceaux = String(texte || '').trim().toLowerCase().split(/(\s+|['’-])/), change = false;
+  var cles = Array.from(connus.keys());
+  for (var i = 0; i < morceaux.length; i += 2) {
+    var mot = normaliser(morceaux[i]);
+    if (mot.length < 4 || connus.has(mot)) { continue; }
+    if (cles.some(function (c) { return c.indexOf(mot) === 0; })) { continue; }
+    var meilleur = null, note = 0;
+    cles.forEach(function (c) {
+      if (Math.abs(c.length - mot.length) > 2 || !motsProchesERIP(mot, c)) { return; }
+      var ecart = distanceLevenshteinERIP(mot, c), memeDebut = c.charAt(0) === mot.charAt(0);
+      if (ecart > 1 && !memeDebut) { return; }
+      var n = ecart * 1000000 - (memeDebut ? 500000 : 0) - connus.get(c).nb;
+      if (meilleur === null || n < note) { meilleur = c; note = n; }
+    });
+    if (meilleur === null) { return ''; }
+    morceaux[i] = connus.get(meilleur).forme; change = true;
+  }
+  return change ? morceaux.join('') : '';
+}
+
 // Un mot est-il present, exactement ou approximativement, dans une liste
 // de mots ?
 function motDansListeApprocheERIP(mot, liste) {

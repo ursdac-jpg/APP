@@ -23,3 +23,10 @@ test('quotidien des métiers : conducteur de train', () => {
   assert.ok(textes('N4301', 'l').length > 0);
   assert.ok((K.parCode.N4301.a || '').length > 0);
 });
+
+test('consigne 1149 : la maçonnerie du paysage signale le port de charges, pas le conducteur de travaux', () => {
+  ['F1703', 'F1707', 'F1708', 'A1211'].forEach((code) => assert.ok(CONDITIONS_ROME.parCode[code].includes('charges'), code));
+  assert.ok(!CONDITIONS_ROME.parCode.A1221.includes('charges'));
+  // Consigne 1150 : brancardage et port du cercueil.
+  ['J1305', 'J1310', 'K2601'].forEach((code) => assert.ok(CONDITIONS_ROME.parCode[code].includes('charges'), code));
+});

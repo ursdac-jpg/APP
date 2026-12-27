@@ -77,6 +77,14 @@ function _dnTexteJoint(valeur) { return Array.isArray(valeur) ? valeur.filter(Bo
 // JAMAIS modifiée (partagée avec permis.categories/loisirs, qui restent
 // de simples chaînes, zéro risque de régression pour eux) -- cette
 // fonction dédiée gère les deux formes, uniquement pour les engagements.
+// Période d'une expérience, comme sur le PDF : une date de début sans fin veut dire « en cours » ; même année au début et à la fin : une seule.
+function _dnPeriode(dateDebut, dateFin) {
+  var d = String(dateDebut || '').trim(), f = String(dateFin || '').trim();
+  if (d && !f) { return d + ' - en cours'; }
+  if (d && d === f) { return d; }
+  return [d, f].filter(Boolean).join(' - ');
+}
+
 function _dnTexteEngagement(t) {
   if (typeof t === 'string') { return t; }
   return (t && t.texte) || '';
@@ -207,7 +215,7 @@ function _dnConstruireDeuxColonnes(docx, objetCV, opts) {
     contenuPrincipal.push(titrePrincipal('Expérience professionnelle'));
     experiences.forEach(function (e) {
       contenuPrincipal.push(texteSimple(e.poste, { bold: true, size: 19, after: 20 }));
-      var meta = [e.entreprise, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' · ');
+      var meta = [e.entreprise, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' · ');
       contenuPrincipal.push(texteSimple(meta, { italics: true, size: 17, color: PRIMAIRE, after: 60 }));
       if (e.missions) { contenuPrincipal.push(puce(e.missions, refPucesPrincipal, PRIMAIRE, 17)); }
     });
@@ -492,7 +500,7 @@ function _dnConstruireUneColonne(docx, objetCV, opts) {
       var r = [ titreSection('Expérience professionnelle') ];
       exp.forEach(function (e) {
         r.push(texte(e.poste + (e.entreprise ? ' - ' + e.entreprise : ''), { bold: true, size: 20, after: 20 }));
-        var meta = [e.lieu, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' · ');
+        var meta = [e.lieu, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' · ');
         if (meta) { r.push(texte(meta, { italics: true, size: 18, color: SECONDAIRE, after: 60 })); }
         if (e.missions) { r.push(puce(e.missions)); }
       });

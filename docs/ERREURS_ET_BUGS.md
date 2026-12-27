@@ -5,6 +5,93 @@ Symptôme : une fiche versée dans le sas avec une ligne « delai: » ou « date
 Cause : le lecteur des blocs [FICHE] ignorait ces deux champs ; la méthode (consignes 1117 et 1128) les demandait sans que le chemin ait été essayé jusqu’au bout.
 Règle : une nouvelle ligne demandée dans un dépôt s’essaie avec `node scripts/veilleProposer.js controler` avant d’écrire la méthode qui la demande (`tests/veilleSasDelais.test.js`).
 
+## 26/12/2026 : « Analyser ma candidature » : poste et employeur répétés dans les missions (corrigé)
+Symptôme : une proposition de missions commençait par la ligne « Poste - Employeur, ville (années) », écrite dans le CV sous la même ligne déjà affichée.
+Cause : seul le poste suivi de deux-points était retiré (retour C6 du 30/09/2026).
+Règle : retirer aussi la première ligne quand elle reprend le poste avec l’employeur ou les années.
+
+## 26/12/2026 : « Analyser ma candidature » : des consignes écrites dans le CV (corrigé)
+Symptôme : une proposition appliquée pouvait ajouter au CV « Encaissement (à ajouter uniquement si vous avez déjà pratiqué) » ou « Période 2020-2023 : [préciser votre situation] ».
+Cause : seuls les crochets contenant « compléter » étaient retirés avant l’écriture (retour C6 du 30/09/2026).
+Règle : tout ce que l’assistant adresse à la personne (condition, passage à remplir) est retiré avant d’écrire dans un document ; une ligne sous condition n’est pas un fait, elle part en entier.
+
+## 26/12/2026 : « Mots de cette page » : la liste se refermait aussitôt (corrigé)
+Symptôme : au premier appui, la liste s’ouvrait puis disparaissait ; elle ne restait ouverte qu’un appui sur deux.
+Cause : la liste ouverte était comptée comme du texte nouveau de la page (le retrait du texte de la zone par `replace` échouait), donc la zone était reconstruite, fermée.
+Règle : pour lire le texte d’une page sans un bloc qu’on y a soi-même ajouté, sortir ce bloc de l’affichage pendant la lecture, jamais retirer sa chaîne de texte. Un essai de bouton doit vérifier que l’effet tient encore une seconde après.
+
+## 26/12/2026 : « + Ajouter » sans rien écrit ne faisait rien (corrigé)
+
+- **Symptôme** : clic sur « Ajouter » avec la case vide (missions et compétences, catalogues, listes libres, mise en page du CV, panneau des pistes) : aucune réaction.
+- **Cause** : la case vide était ignorée en silence.
+- **Règle** : un bouton qui ne peut pas agir dit pourquoi et ramène à la case. Tout nouveau « Ajouter » d’une case libre passe par `caseVideASignaler` (`js/app.js`).
+
+## 26/12/2026 : la flèche « Remonter » posée sur « Accueil » (corrigé)
+
+- **Symptôme** : téléphone 375 px, texte très grand : la flèche recouvre le bas de la barre (bouton « Accueil »).
+- **Cause** : hauteur fixe (5,2rem), alors que la barre passe sur deux rangées.
+- **Règle** : un élément fixe posé « au-dessus de la barre » mesure la barre ; contrôle par `scripts/rendu/balayageChevauchements.js`.
+
+## 26/12/2026 : « à indiquer » restait affiché après la réponse (corrigé)
+
+- **Symptôme** : lettre et entretien, « Votre situation en ce moment » gardait la pastille « à indiquer » alors qu’un choix était coché.
+- **Cause** : la pastille dépendait seulement du caractère obligatoire, jamais de la réponse.
+- **Règle** : une pastille d’attente s’écrit avec sa condition « pas encore répondu ».
+
+## 26/12/2026 : « Les mots de votre CV » envoyait les titres de travail du fichier (corrigé)
+
+- **Symptôme** : la demande commençait par « # PROMPT : ... » et « ### À coller ... sur ChatGPT, Claude, Gemini ».
+- **Cause** : ce chemin lit le fichier par un autre chargeur, qui ne retirait pas les titres (le retrait du 17/12 ne l'avait pas couvert).
+- **Règle** : un retrait fait à la lecture se met dans tous les chargeurs, pas dans un seul.
+
+## 26/12/2026 : lettre et fiche d'entretien cachées par le CV après « Découvrir mes compétences » (corrigé)
+
+- **Symptôme** : découverte terminée, puis lettre préparée : « Vos documents » montre le CV, la lettre est invisible.
+- **Cause** : la marque durable « découverte terminée » forçait le document affiché sur le CV ; les accès à la lettre et à l'entretien par leur module ne l'effaçaient pas.
+- **Règle** : une marque qui dit d'où vient le CV ne décide jamais à la place du document que la personne vient de demander (une seule fonction : `vosDocumentsDepuisDecouverte`). Essai ajouté au parcours « modifier sur place ».
+
+## 26/12/2026 : lettre vidée puis enregistrée, elle disparaissait (corrigé)
+
+- **Symptôme** : texte effacé dans « Modifier le texte », « Enregistrer » : la page repartait au début, sans la lettre.
+- **Cause** : aucun contrôle du texte vide à l'enregistrement.
+- **Règle** : un enregistrement qui ferait disparaître le document est refusé avec une phrase.
+
+## 26/12/2026 : « Ma fiche de chiffres », la tendance des prix se lisait à l'envers (corrigé)
+
+- **Symptôme** : la fiche écrivait « 2,8 % (en baisse) » sous « De combien les prix ont-ils augmenté ».
+- **Cause** : la fiche reprenait l'étiquette de tendance seule, sans la phrase de la carte qui l'explique.
+- **Règle** : une valeur sortie de sa carte emporte la phrase qui permet de la comprendre.
+
+## 25/12/2026 : CV complet, bloc en pleine largeur coupé en bas de la page 1 (corrigé)
+
+- **Symptôme** : « Formations en bas » sur un CV complet à deux colonnes : formations et certifications hors de la feuille, aucune page suivante (14 modèles).
+- **Cause** : `_pdfCompletPaginer` ne répartit que la colonne qui continue ; `.corps-pleine-largeur` restait sur la page 1 et le contrôle final ne la regardait pas.
+- **Règle** : un bloc posé hors des colonnes qui dépasse rejoint la fin de la colonne découpée ; tout réglage d'organisation s'essaie aussi en « complet » avec un CV long.
+
+## 25/12/2026 : offre saisie dans la Cohérence absente de la lettre et de l'entretien (corrigé)
+
+- **Symptôme** : après avoir saisi une offre dans la Cohérence, le champ « offre » la montrait partout, mais la demande de lettre ou d'entretien partait sans elle.
+- **Cause** : la Cohérence n'écrivait que `texteOffre` ; la demande lit `lienOffre`, le panneau « Votre candidature » écrivant les deux.
+- **Règle** : qui écrit l'offre écrit les deux champs ; `lienOffreCibleActuel()` lit `texteOffre` puis `lienOffre`, comme les autres lecteurs (rattrape les fichiers déjà enregistrés).
+
+## 25/12/2026 : écrans qui sortaient du téléphone et textes illisibles en mode sombre (corrigé)
+
+- **Symptôme** : à 375 px en mode sombre : « Vos informations » de Découvrir débordait de 25 px, la liste « Ordre » de 150 px, « Plus d'options » et « Revenir à… » hors écran ; « Modèle 1 » noir sur fond sombre ; encadré « Coordonnées » resté jaune clair.
+- **Cause** : lignes et boutons interdits de passer à la ligne, marges de trois cadres empilées, couleur écrite en dur, bouton sans couleur de texte.
+- **Règle** : les parcours se rejouent aussi à 375 px en mode sombre (contrôle des débordements et des contrastes), pas seulement en 1 043 px clair.
+
+## 25/12/2026 : CV en PDF relu en un seul bloc, ville lue avec le mot suivant (corrigé)
+
+- **Symptôme** : après le dépôt d'un CV en PDF, le texte à relire et masquer ne faisait qu'une ligne ; la ville repérée pouvait être « Périgueux Tél ».
+- **Cause** : la lecture du PDF recollait tous les morceaux avec une espace, sans les retours à la ligne.
+- **Règle** : garder l'ordre de lecture (prénom à côté du nom, pour le masquage) et ajouter les retours à la ligne ; toute lecture de fichier se compare sur les CV produits par l'application (mots, noms et coordonnées repérés).
+
+## 25/12/2026 : le signe choisi entre les compétences ne s’affichait pas partout (corrigé)
+
+- Symptôme : quand deux rubriques sont côte à côte, choisir le carré, le losange ou le point entre les compétences ne changeait rien.
+- Cause : ces blocs imposaient une compétence par ligne, même après un choix de signe.
+- Règle : une présentation par défaut ne doit jamais écraser un réglage choisi par la personne.
+
 ## 25/12/2026 : modèle « Affiche », profil et compétences cachés par la photo (corrigé)
 
 - Symptôme : la photo ronde (placée à hauteur fixe) recouvrait le haut du texte, selon la longueur du nom, la police ou l’absence d’accroche.
@@ -960,3 +1047,115 @@ Symptôme : sur un CV court (texte au plus grand), l’intitulé de la colonne �
 - **Cause** : un nom général choisi à la main, rattaché à la fiche officielle la plus proche, dont le contenu est plus étroit que le nom.
 - **Correction** : rattachements refaits, noms raccourcis, anciens noms reconnus (`_ANCIENS_NOMS_FICHES`), phrase sur la fiche quand on y entre par un autre nom.
 - **Règle** : avant de nommer une fiche, lire le libellé officiel du code ; s’il est plus étroit que le nom, renommer ou laisser la fiche sans code.
+
+## « Mon projet » : des métiers annoncés « du même domaine » sans l’être (corrigé le 25/12/2026)
+
+La seconde liste était simplement la suite du classement, sans filtre de domaine ; son titre, son bouton, son explication et la phrase d’introduction disaient le contraire. Les quatre textes sont remis d’accord avec le calcul.
+
+## « Mon projet » : métiers sans rapport et compétences ignorées (corrigé le 25/12/2026)
+
+- **Symptôme** : perceur corporel pour une aide à domicile, skipper pour un cariste, officier de port avec seulement des qualités ; « Encaissement » et « Mise en rayon » sans effet.
+- **Cause** : tout score positif suffisait, même sur un mot très répandu ; les compétences rangées en « Savoirs » n’entraient dans aucune liste du profil.
+- **Correction** : `metiersProposes` (data/metiers.js) et ajout des connaissances écrites dans `construireProfil`. Mesure : `node scripts/auditSuggestions/monProjet.js`.
+- **Règle** : après tout réglage du classement, mesurer aussi que le métier de départ reste proposé, pas seulement que les intrus disparaissent.
+
+## Intitulés et mots de tous les jours non compris (corrigé le 25/12/2026)
+
+- **Symptôme** : « Mécanicien » compris comme mécanicien avion, « Vendeuse en boulangerie » comme boulanger ; 24 phrases de CV courantes sur 35 sans aucun métier.
+- **Cause** : les intitulés inconnus étaient rapprochés par ressemblance de nom ; la table des mots de CV ne couvrait que des formulations professionnelles.
+- **Correction** : table `INTITULES_COURANTS` (data/metiers.js, lue aussi par la recherche), mots ajoutés à data/motsTaches.js. Liste à relire : docs/LISTE_MOTS_COURANTS_2026-12-25.md.
+- **Règle** : un intitulé qui peut désigner plusieurs métiers ouvre leurs domaines, sans en présenter un comme exercé.
+- **Suite (25/12/2026, avant mise en ligne)** : « Repasser le linge » proposait « Préparateur en tôlerie automobile » (tâche « finitions » commune à toute la fabrication). Les mots de couture et de repassage ne valent plus que pour les métiers du textile et du linge (`MOTS_TACHES_RESERVES`). Règle : un mot relié à une tâche très partagée se réserve à ses domaines.
+
+## « Mon projet » : un métier exercé sans compétence cochée donnait des métiers au hasard (corrigé le 26/12/2026)
+
+- **Symptôme** : avec des expériences « Cariste » et aucune compétence, la liste proposait des métiers pour débutants tirés au sort (« Vendeur en alimentation », « Plongeur »).
+- **Cause** : la règle « même domaine qu’un métier exercé » n’était appliquée qu’aux métiers ayant déjà des points communs (score non nul).
+- **Correction** : les métiers du même domaine sont ajoutés après les métiers à points communs, sans niveau hors de portée (`_voisinsDuDomaine`, data/metiers.js).
+- **Règle** : essayer une règle de proposition sur un profil réduit à un seul de ses critères.
+- **Suite (26/12/2026)** : un intitulé large (« Vendeur ») ouvrait des domaines entiers (boulanger, coiffeur). Le domaine entier ne vaut plus que pour un métier précis.
+
+## « Votre profil » : après un tri, la croix pouvait retirer un autre métier (corrigé le 26/12/2026)
+
+- **Symptôme** : avec des réponses aux situations concrètes et sans niveau indiqué, la croix d'une carte écartait le métier situé à la même place avant le tri. Jamais mis en ligne.
+- **Correction** : la carte porte la place du métier dans la liste d'origine (`_cmGroupeHTML`, js/app.js).
+
+## Métiers décrits avec « préparer des commandes », « livrer », « entrepôt » à tort (corrigé le 26/12/2026)
+
+- **Symptôme** : « Conseiller funéraire », « Galeriste », « Chanteur » ou « Maraîcher » portaient ces étiquettes et sortaient pour elles.
+- **Cause** : le générateur traduisait la rubrique officielle 3I1, « Gérer la logistique » (organiser un évènement, un transport), par la préparation de commandes et la livraison.
+- **Correction** : la rubrique ne compte que dans le secteur « Transport et logistique », avec quatre exceptions (`OBJECTIFS_LIMITES_AU_SECTEUR`, scripts/importRome/tablesRome.js). Seules les lignes changées ont été reportées dans data/metiersRome.js : une nouvelle génération complète efface des retouches faites après coup.
+- **Règle** : quand un métier surprend, lire ses étiquettes avant de régler le calcul ; une traduction de rubrique se vérifie sur son nom officiel.
+
+## « Pourquoi ce métier » disait « ouvert aux débutants » sur un métier ajouté (26/12/2026)
+
+- **Symptôme** : sur un métier ajouté par « Ça me parle », le volet annonçait que ce qui était indiqué ne permettait pas de choisir et que le métier était ouvert aux débutants.
+- **Cause** : la carte était dessinée sans note ; le volet prend alors le texte des listes pour débutants.
+- **Correction** : les métiers ajoutés reçoivent leur note (`_cmScoreAjoute`, js/app.js). Jamais en ligne.
+- **Règle** : quand une carte est réutilisée pour une nouvelle liste, ouvrir chacun de ses boutons sur cette liste.
+
+## « Mise en page » lente, CV qui blanchit, recherche muette sur une faute (26/12/2026)
+
+- **Symptôme** : 8 s d’attente sur ordinateur et plus de 15 s sur téléphone simulé après « Mise en page » ; CV blanc un instant (couleur, format, « Annuler ») ; « Aucun résultat » pour « boulanjer ».
+- **Cause** : le contrôle des couleurs de secours, le texte à deux tons et les propositions étaient refaits à chaque essai de taille, avant l’affichage ; la copie d’attente ne visait que le format A4 ; la recherche ne corrigeait aucun mot.
+- **Correction** : ces étapes attendent la fin du calcul (`_pdfPendantUnCalcul`), les propositions viennent après l’affichage, les noms de métiers sont indexés ; résultat comparé sur les 62 modèles, identique. Recherche : `corrigerMotsERIP`.
+- **Règle** : un calcul qui essaie dix tailles ne doit refaire à chaque essai que ce qui change une hauteur ; mesurer sur un téléphone ralenti, pas seulement sur l’ordinateur.
+
+## Reprendre mon CV : compétences perdues, « [object Object] », « en cours » absent (26/12/2026)
+
+- **Symptôme** : au rejeu de la voie 1 avec ChatGPT, « Mise en rayon » et « Encaissement » absents du CV ; « [object Object] » dans le texte copié ; « 2021 » seul dans le Word ; « niveau un peu » ; « 2 missions par emploi » annoncé pour 3 affichées.
+- **Cause** : les éléments écrits mais rangés « Savoirs » n'étaient repris ni par les savoir-faire ni par les savoirs ; les engagements sont des objets ; les exports joignaient les dates sans règle ; la phrase comptait toutes les expériences.
+- **Correction** : `savoirsDeLaPersonne`, `_dnTexteJointEngagements`, `_dnPeriode`, `niveauLangueImporte`, ordre des compétences donné par l'assistant (`_composeurOrdonnerParAssistant`).
+- **Règle** : un parcours se juge sur le CV produit ET sur ses exports, avec une vraie réponse ; les réponses simulées n'avaient ni engagement ni connaissance écrite.
+
+## Reprendre mon CV, voie « reformuler » : « Été 2017 » devenait « Été » (26/12/2026)
+
+- **Symptôme** : au rejeu avec ChatGPT, la cueillette d'été 2017 s'affichait « Été » et passait avant l'emploi actuel ; « (Été 2017 - Été 2017) » et « (aujourd'hui) » sans date sur l'écran des deux versions.
+- **Cause** : les dates de la réponse n'étaient pas ramenées au format du dossier sur cette voie.
+- **Correction** : `_reformulerCvDate` (data/metiers.js) et affichage des dates de l'écran des versions.
+
+## CV avec l'assistant : des emplois disparaissaient (26/12/2026)
+
+- **Symptôme** : sur trois emplois, un seul sur le CV (plongeur 2019-2021 et vendanges retirés) ; même chose pour la cueillette d'un CV repris.
+- **Cause** : la réponse s'applique toute seule ; les emplois non « mis en avant » par l'assistant arrivaient décochés, alors que la consigne envoyée promet qu'ils restent cités.
+- **Correction** : au premier passage ils sont cochés (cités) ; seul un retrait fait par la personne les enlève. Les lecteurs de « mises en avant » ne prennent que les expériences justifiées.
+
+## Métiers de la beauté rangés avec la vente (26/12/2026)
+
+- **Symptôme** : « Prothésiste ongulaire » proposé à une personne de la vente ; « Barbier » ou « Tatoueur » affichés « Commerce et vente ».
+- **Cause** : la famille D12 du ROME mêle vente et soins du corps ; le secteur venait de cette famille, la rubrique « Mode, textile et accessoires » ajoutait « tissus et vêtements », et la même famille suffisait à proposer un métier.
+- **Correction** : tables du générateur (secteur de 12 métiers, pas de « tissus et vêtements » en coiffure et esthétique sauf le conseiller en image) et `_autreCoteDeD12` (data/metiers.js).
+
+## La liste des métiers ne se régénère pas à l’identique (26/12/2026, à voir)
+
+- **Symptôme** : relancer `genererMetiersRome.js` sans rien changer modifie 6 fiches de data/metiersRome.js (D1402, D1405, D1443, K1418, M1707, N1106) et les fiches détaillées data/rome/fiche_*.js.
+- **Cause** : non recherchée ; le fichier et les tables ne disent plus tout à fait la même chose.
+- **En attendant** : reprendre de la liste régénérée seulement les fiches voulues, comme fait pour la consigne 1148.
+
+## Professeur de musique ou moniteur d'auto-école proposés pour « Former » (26/12/2026)
+
+- **Symptôme** : une comptable qui veut former des adolescents et des salariés voyait professeur de musique, d'arts et moniteur d'auto-école.
+- **Cause** : le calcul compte les gestes et les publics en commun, sans regarder la matière enseignée.
+- **Correction** : `matiereAbsente` (data/metiers.js), une seule règle pour les listes d'« Explorer les métiers », les trois questions et la liste de « Votre profil » (étendue le même jour, consigne 1153 : elle ne valait d'abord que pour une partie).
+
+## « Cuisiner » désigné comme comptant le plus, aucun métier de cuisine devant (26/12/2026)
+
+- **Symptôme** : enfants, cuisiner, accompagner désignés ; les dix métiers montrés étaient tous des métiers auprès d'enfants ou de personnes âgées.
+- **Cause** : les métiers étaient rangés au nombre de priorités retrouvées ; un métier qui en retrouve deux passait toujours devant un métier de cuisine qui n'en retrouve qu'une.
+- **Correction** : `cmlTrierParPriorites` donne à chaque priorité des métiers en tête, dont elle est le cœur.
+
+## Niveaux d’accès calculés sur la seule dernière phrase du texte officiel (27/12/2026, corrigé)
+
+- **Symptôme** : « Agent immobilier » annoncé accessible sans diplôme ; « Assistant maîtrise d’œuvre en architecture » annoncé à Bac+5 alors que le texte dit « Bac à BTS ».
+- **Cause** : `scripts/importRome/lireRome.js` garde dans `acces` la dernière phrase seulement (717 métiers en ont plusieurs) ; les niveaux sont calculés dessus.
+- **Étendue mesurée** : 127 métiers ont un niveau différent de celui que donne le texte entier (69 plus bas chez nous, 54 plus haut, dont 4 sans niveau). Une lecture automatique du texte entier se trompe aussi (« Artiste peintre » : aucun diplôme obligatoire, mais « Licence » citée) : les textes sont à relire un par un.
+
+- **Correction (consigne 1159)** : 127 textes relus, 76 niveaux changés (32 relevés, 44 abaissés), liste dans `docs/NIVEAUX_CORRIGES_2026-12-27.md`. Table `docs/NIVEAUX_RELUS_2026-12-27.json`, écrite dans `data/niveauxAccesVerifies.js` et lue avant les autres. Règle : le plus bas diplôme qui permet d’entrer sans avoir déjà exercé.
+- **Reste** : `lireRome.js` ne garde toujours que la dernière phrase dans `acces`.
+- **Complément (consigne 1160)** : la comparaison automatique ne voyait pas les textes « accessible sans qualification, un CAP peut aider » (le CAP cité l’emportait). 57 textes relus, 47 métiers passent à « sans diplôme ». La phrase « les niveaux non relus donnent le même résultat sur le texte entier » était donc trompeuse.
+
+## Une partie des métiers tirée au sort pour une personne sans expérience (27/12/2026, corrigé)
+
+- **Symptôme** : avec les mêmes réponses, « Votre profil » montrait des métiers différents d’une visite à l’autre.
+- **Cause** : la liste « ouverts aux débutants » était mélangée au hasard, même quand la personne avait répondu.
+- **Correction (consigne 1160)** : `rechercherMetiersDebutants` les range d’après les réponses (dont les trois questions), puis les offres ; le hasard ne reste que lorsqu’il n’y a rien à comparer.

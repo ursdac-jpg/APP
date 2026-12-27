@@ -104,13 +104,18 @@ const MINIMUM_COMPETENCES = 3; // une fiche à moins de 3 savoir-faire ou 3 savo
 const { traduireCompetence, calculerFrequences, motsDuCode } = require('./traducteurCompetences.js'); // calcul partagé (aussi utilisé par completerFichesMain.js)
 // ---- Déduction des listes d'une fiche
 function deduire(f, secteur) {
+  // Une rubrique officielle trop large pour être traduite hors de son secteur (voir OBJECTIFS_LIMITES_AU_SECTEUR) ne compte pas ailleurs.
+  const competences = f.competences.filter((c) => {
+    const limite = T.OBJECTIFS_LIMITES_AU_SECTEUR[c.objectif];
+    return !limite || limite.secteur === secteur || limite.sauf.indexOf(f.code) !== -1;
+  });
   // Actions : poids = nombre de compétences du code qui relèvent d'un objectif relié à l'action, ou dont la macro-compétence nomme l'action
   const pa = {}, ordreA = [];
   const compter = (id) => { if (!(id in pa)) { pa[id] = 0; ordreA.push(id); } pa[id]++; };
   const pg = {}, ordreG = []; // actions venues d'un objectif trop général (voir SEUIL_OBJECTIF_GENERAL)
   const compterGeneral = (id) => { if (!(id in pg)) { pg[id] = 0; ordreG.push(id); } pg[id]++; };
   const pv = {}; // actions lues dans le verbe de la compétence (rédiger, installer, monter, découper, imaginer)
-  f.competences.forEach((c) => {
+  competences.forEach((c) => {
     (T.OBJECTIFS_ACTIONS[c.objectif] || []).forEach((id) => {
       if (c.objectif === '1E4' && T.METIERS_SANS_SOINS_ANIMAUX.test(f.libelle)) { return; }
       if (FREQ_OBJECTIF[c.objectif] / NB_CODES > T.SEUIL_OBJECTIF_GENERAL) { compterGeneral(id); } else { compter(id); }
@@ -155,7 +160,7 @@ function deduire(f, secteur) {
 
   // COMBLER LES « RIEN » : ce que le ROME ne dit pas, on le déduit des objectifs de compétences (règles de tablesRome.js)
   const poidsObjectif = {};
-  f.competences.forEach((c) => { poidsObjectif[c.objectif] = (poidsObjectif[c.objectif] || 0) + 1; });
+  competences.forEach((c) => { poidsObjectif[c.objectif] = (poidsObjectif[c.objectif] || 0) + 1; });
   const objectifRetenu = (o) => poidsObjectif[o] >= (T.OBJECTIFS_SANS_SEUIL.indexOf(o) !== -1 ? 1 : T.SEUIL_OBJECTIF_IMPLICITE);
   const objectifsTries = Object.keys(poidsObjectif).sort((a, b) => poidsObjectif[b] - poidsObjectif[a]).filter(objectifRetenu);
   const texteMetier = [f.libelle].concat(f.appellations.map((a) => a.libelle), f.competences.map((c) => c.libelle), f.savoirs.map((s) => s.libelle)).join(' ');
@@ -165,7 +170,8 @@ function deduire(f, secteur) {
   // Animaux et végétaux : l'objectif « soigner les animaux » (1E4) ou « cultiver » (3B4) nomme l'objet, on cherche lequel dans le texte de la fiche
   const animalDuTexte = () => { const motifs = [['chevaux', /équin|équid|cheva(l|ux|ls)|poney|équitation/i]].concat(T.MOTS_ANIMAUX), titre = f.libelle + ' ' + f.appellations.map((x) => x.libelle).join(' '); const a = motifs.filter((m) => m[1].test(titre))[0] || motifs.filter((m) => m[1].test(texteMetier))[0]; return a ? a[0] : null; };
   const animalOuNull = animalDuTexte();
-  if (poidsObjectif['1E4'] && !(pm.animaux_compagnie || pm.chevaux || pm.elevage_ferme || pm.abeilles || pm.soins_veterinaires)) { ajouterImplicite(animalOuNull || 'animaux_compagnie'); }
+  // L'objectif officiel « Prendre soin d'un animal » regroupe aussi des gestes de médecins (examens, manipulations) : sans le mot « animal » dans la fiche, rien.
+  if (poidsObjectif['1E4'] && (animalOuNull || /animal|animaux/i.test(texteMetier)) && !(pm.animaux_compagnie || pm.chevaux || pm.elevage_ferme || pm.abeilles || pm.soins_veterinaires)) { ajouterImplicite(animalOuNull || 'animaux_compagnie'); }
   if (poidsObjectif['3B4'] && !pm.vegetaux) { if (animalOuNull && animalOuNull !== 'animaux_compagnie') { ajouterImplicite(animalOuNull); } else if (T.MOTS_VEGETAUX.test(texteMetier) || !animalOuNull) { ajouterImplicite('vegetaux'); } }
   Object.keys(poidsObjectif).forEach((o) => { if (poidsObjectif[o] >= 2) { (T.OBJECTIFS_ACTIVITES_TOUJOURS[o] || []).forEach(ajouterImplicite); } });
   const nbAvant = matieres.length + publics.length;
@@ -173,7 +179,9 @@ function deduire(f, secteur) {
     f.contextes.forEach((c) => (T.CONDITIONS_VERS_ACTIVITES[c.libelle] || []).forEach(ajouterImplicite));
     objectifsTries.forEach((o) => (T.OBJECTIFS_ACTIVITES[o] || []).forEach(ajouterImplicite));
   }
-  const activitesFinales = matieres.concat(publics).concat(implicites.slice(0, T.PLAFONDS.implicites + (poidsObjectif['1E4'] || poidsObjectif['3B4'] ? 1 : 0)));
+  const absente = T.ACTIVITE_ABSENTE_DU_SECTEUR, sansElle = secteur === absente.secteur && absente.sauf.indexOf(f.code) === -1;
+  const activitesFinales = matieres.concat(publics).concat(implicites.slice(0, T.PLAFONDS.implicites + (poidsObjectif['1E4'] || poidsObjectif['3B4'] ? 1 : 0)))
+    .filter((id) => !(sansElle && id === absente.activite));
   if (secteur === 'Agriculture, nature et espaces verts' && lieux.indexOf('espaces_verts') === -1 && T.MOTS_ESPACES_VERTS.test(f.libelle + ' ' + f.appellations.map((a) => a.libelle).join(' ')) && idsLieux.has('espaces_verts')) { lieux = ['espaces_verts'].concat(lieux).slice(0, T.PLAFONDS.lieux); }
   if (!lieux.length) {
     objectifsTries.forEach((o) => (T.OBJECTIFS_LIEUX[o] || []).forEach((id) => { if (lieux.indexOf(id) === -1 && idsLieux.has(id)) { lieux.push(id); } }));
@@ -281,13 +289,14 @@ fs.writeFileSync(path.join(RACINE, 'data', 'metiersRome.js'), entete + corpsFina
 const parCode = {};
 Object.keys(rome.codes).sort().forEach((code) => {
   const libelles = rome.codes[code].contextes.map((c) => c.libelle);
-  const ids = T.CONDITIONS_REGLES.filter((r) => libelles.some((l) => r[1].test(l))).map((r) => r[0]);
+  const manutention = !T.CHARGES_SANS_LA_POSE.includes(code) && rome.codes[code].taches.some((o) => T.CHARGES_PAR_TACHE.includes(o));
+  const ids = T.CONDITIONS_REGLES.filter((r) => libelles.some((l) => r[1].test(l)) || (r[0] === 'charges' && manutention)).map((r) => r[0]);
   if (ids.length) { parCode[code] = ids; }
 });
 const enteteCond = '/* ============================================================\n' +
   '   data/conditionsRome.js -- FICHIER GÉNÉRÉ, NE JAMAIS LE MODIFIER À LA MAIN.\n' +
   '   « À savoir sur ce métier » : conditions de travail du ROME (horaires, déplacements, charges, tenue, statuts) par code ROME, en phrases simples.\n' +
-  '   Affichées seulement dans la fiche d\'un métier (js/app.js, ouvrirDescriptifMetier) ; jamais un critère de score, sauf pour départager des égalités à la demande de la personne (Ma synthèse, questions « Affiner mes métiers »).\n' +
+  '   Affichées seulement dans la fiche d\'un métier (js/app.js, ouvrirDescriptifMetier) ; jamais un critère de score, sauf pour départager des égalités à la demande de la personne (Ma synthèse, questions « Affiner mes métiers »). Les métiers qui demandent ce qu\'une personne a dit difficile ou refusé sont rangés à part.\n' +
   '   Produit par : node scripts/importRome/genererMetiersRome.js <dossier CSV ROME>  (règles : CONDITIONS_REGLES, scripts/importRome/tablesRome.js)\n' +
   '   ============================================================ */\n';
 const libellesCond = {}; T.CONDITIONS_REGLES.forEach((r) => { libellesCond[r[0]] = r[2]; });

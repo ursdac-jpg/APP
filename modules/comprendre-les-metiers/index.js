@@ -49,8 +49,8 @@ function cmvEtatInitial() {
     // entrée 1
     secteur: null, depuis: 'metier',
     // entrée 2 : identifiants des catalogues de l'application (activites = personnes, matériels, animaux ; actions ; environnement)
-    choix: { activites: [], actions: [], environnement: [], conditions: [], faciles: [], eviter: [] },
-    masquerConditions: false, masquerEvites: false, grouper: false, nbMetiersA: {}, nbMetiersQ: 0, proches: {}, pont: null, plusPont: false, gardeChoix: null,
+    choix: { activites: [], actions: [], environnement: [], conditions: [], faciles: [], eviter: [], priorites: [] },
+    masquerEvites: false, grouper: false, nbMetiersA: {}, nbMetiersQ: 0, proches: {}, pont: null, plusPont: false, gardeChoix: null,
     // entrée 3
     q: { p1: {}, p2: {}, p3: {}, p4: {}, partie4Passee: false, partie: 1, page: { p1: 0, p2: 0, p3: 0, p4: 0 }, graine: 0, ordre: null, resultat: null, terminee: false, garde: false },
     // « Ma synthèse » (chantier du 18/11/2026) : jamais une réponse du questionnaire. retenu1, retenu2, retenu3 = le métier que la personne a retenu à chaque passage
@@ -154,12 +154,12 @@ function cmvCarteMetier(fiche, extraHTML, opts) {
   return '<div class="metier-carte' + (o.premier ? ' metier-carte-large' : '') + (o.aEviter ? ' cml-carte-ev' : '') + '">' +
     '<div class="metier-carte-haut"><p class="metier-carte-nom">' + (o.etiquette ? '<span class="cml-pill" style="background:var(--accent);color:#fff;border-color:var(--accent)">' + o.etiquette + '</span> ' : '') + cmvE(nom) + '</p></div>' +
     '<div class="metier-carte-sous-titre"><p class="metier-carte-secteur">' + (fiche.secteur ? 'Secteur : ' + cmvE(fiche.secteur) : '') + '</p>' +
-    '<a href="' + cmvLienFranceTravail(fiche) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary metier-carte-ft" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail</a></div>' +
-    (extraHTML || '') + (o.proposition ? gmLignesCarte(fiche.rome, null, o.note, true) : '') + (o.sansResume ? '' : cmvResume(fiche.rome)) +
-    (o.proposition ? '<div class="metier-carte-explique">' + gmAccesHTML(fiche.rome) + '</div>' : '') +
-    '<div class="metier-carte-actions metier-carte-actions3">' +
+    (o.simple ? '</div>' : '<a href="' + cmvLienFranceTravail(fiche) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary metier-carte-ft" title="Ouvre la fiche de ce métier sur le site de France Travail"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> France Travail</a></div>') +
+    (extraHTML || '') + (o.proposition ? gmLignesCarte(fiche.rome, o.niveau, o.note, o.niveau === undefined) : '') + (o.sansResume ? '' : cmvResume(fiche.rome)) +
+    (o.proposition ? '<div class="metier-carte-explique">' + gmJourneeHTML(fiche.nom, fiche.rome) + '</div><div class="metier-carte-explique">' + gmAccesHTML(fiche.rome) + '</div>' : '') +
+    (o.simple ? '' : '<div class="metier-carte-actions metier-carte-actions3">' +
     (fiche ? '<button type="button" class="btn btn-outline-secondary" data-cml="fiche" data-nom="' + cmvE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
-    ancre + (panier || '') + (o.proposition ? gmBoutonEcarterHTML(nom) : '') + '</div>' + (o.retenir && typeof synBoutonRetenir === 'function' ? synBoutonRetenir(o.retenir, nom, fiche.rome) : '') + '</div>';
+    ancre + (panier || '') + (o.proposition ? gmBoutonEcarterHTML(nom) : '') + '</div>') + (o.pied || '') + (o.retenir && typeof synBoutonRetenir === 'function' ? synBoutonRetenir(o.retenir, nom, fiche.rome) : '') + '</div>';
 }
 // Ouvre la fiche EN PAGE de l'application (route 'fiche-metier', js/app.js) : jamais « Choisir ce métier » ni « Candidater » ici ; « Retour » ramène à ce module, état intact.
 var _cmvFicheContexte = null;   // { nom, depuisActions } : lu par la fiche pour ajouter « Pourquoi ce métier est proche de vos choix »
@@ -374,7 +374,7 @@ function cmvRetourVersPresentation(detour, chemin) {
   if (typeof naviguerVers === 'function') { naviguerVers(_cmvDetourChemin ? CMV_ROUTES_CHEMINS[_cmvDetourChemin] : CMV_ROUTE_INTRO); }
 }
 // Le chemin auquel appartient chaque écran de travail (l'accueil du module, les ponts et « Pourquoi ils recrutent » relèvent de la présentation générale).
-var CMV_CHEMIN_DE_VUE = { metier: 'metier', competence: 'metier', secteur: 'metier', actions1: 'actions', actions2: 'actions', actions3: 'actions', actionsEviter: 'actions', actions4: 'actions', resultats2: 'actions',
+var CMV_CHEMIN_DE_VUE = { metier: 'metier', competence: 'metier', secteur: 'metier', actions1: 'actions', actions2: 'actions', actions3: 'actions', actionsEviter: 'actions', actions4: 'actions', reactions: 'actions', resultats2: 'actions',
   'q-avant': 'q', 'q-ouverture': 'q', 'q-page': 'q', 'q-fin': 'q', resultat: 'q', recrute: 'recrute' };
 function cmvCheminDeVue(vue) { return CMV_CHEMIN_DE_VUE[vue] || ''; }
 // Entrée directe dans un chemin (sans page d'introduction) : l'écran où la personne commence, ou retrouve son travail.

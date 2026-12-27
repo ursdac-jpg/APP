@@ -2392,17 +2392,26 @@ SUITE (25/12/2026) : textes lus par Denis et jugés bons ; « il va falloir fair
 1) Vidéos : les comparer toutes aux fonctions réelles, relever les écarts, les réécrire, ajouter les informations qui manquent. 2) Ensuite : réécrire les essais des CV et essayer tous les modèles avec tous les choix et toutes les options, relever et corriger toutes les incohérences et tous les défauts. Après cela, Denis ne touche plus aux modèles ni à la création des CV : partie close. Il ne restera que les mises à jour des fiches et des textes de loi.
 STATUT (25/12/2026) : vidéos en cours ; CV à faire après les vidéos. Suivi : `docs/CHANTIER_VIDEOS_ET_CV_2026-12-25.md`.
 
+**Complément (25/12/2026)** : essayer aussi le bouton « Mise en page » (un CV trop long doit tenir, un CV trop court doit être agrandi, les informations bien disposées) et les formes et compositions de formes : juger l'aspect d'ensemble et trouver la couleur de formes la mieux adaptée à chaque thème de couleur du CV.
+
+**Décision (25/12/2026)** : le dé garde toutes les couleurs de formes, comme avant (le rose sur un CV vert plaît à Denis).
+
 ## Consigne 1089 (25/12/2026) : la pertinence des métiers proposés, dans les deux endroits
 « Votre profil » (propositions tirées des informations du CV croisées avec la base) et « Explorer les métiers », tout aussi important, voire plus : « il faut que le résultat soit vraiment cohérent et pertinent ». Contrôler sur des cas concrets et montrer ce qui ne tient pas avant de changer le classement.
 STATUT (25/12/2026) : contrôle fait (`docs/CONTROLE_PERTINENCE_METIERS_2026-12-25.md`) ; lecture des métiers au féminin corrigée ; points 1, 2 et 3 du classement acceptés (« Oui, les trois ») et faits ; quasi-doublons et recherche par le nom restent à faire.
 
 ## Consigne 1090 (25/12/2026) : une fiche métier ne parle que du métier choisi, même quand plusieurs noms partagent la même fiche officielle
 Après le système en cours : recenser les métiers qui partagent une fiche ; vérifier que le rattachement et les compétences sont les bons (cas trouvé : « Agent d’entretien » renvoyait au nettoyage industriel) ; décliner le contenu pour le métier par lequel la personne est entrée, sans ambiguïté ; la fiche officielle reste consultable chez France Travail. Rien d’inventé : signaler quand les données ne permettent pas de distinguer deux métiers. Et corriger les autres défauts trouvés en route, sans les laisser de côté.
-STATUT (25/12/2026) : **fait, pas encore en ligne.** Étude (`docs/ETUDE_FICHES_PARTAGEES_CONSIGNE_1090_2026-12-25.md`) puis les trois lots validés par Denis (« Oui, les trois lots ») : noms raccourcis et accents, « Animateur », « Conseiller de vente » et « Agent de tri » corrigés, maintenance réunie, phrase sur la fiche. Restent les mots trop larges (« Vendeur », « Animateur »…), à voir à part. Première mesure : 2 codes portent deux fiches de l’application ; surtout, les 1 923 fiches officielles regroupent 14 330 noms de métiers (12 407 « autres noms »), et le contenu officiel (tâches, compétences) est donné par fiche, jamais par nom. Les cinq noms doubles (« Cuisinier / Commis de cuisine »…) sont raccourcis au premier nom (« Oui, renommer »). TERMINÉE (les trois lots, confirmé par Denis le 25/12/2026).
+STATUT (25/12/2026) : **fait et en ligne** (envoi 738b08a7). Étude (`docs/ETUDE_FICHES_PARTAGEES_CONSIGNE_1090_2026-12-25.md`) puis les trois lots validés par Denis (« Oui, les trois lots ») : noms raccourcis et accents, « Animateur », « Conseiller de vente » et « Agent de tri » corrigés, maintenance réunie, phrase sur la fiche. Restent les mots trop larges (« Vendeur », « Animateur »…), à voir à part. Première mesure : 2 codes portent deux fiches de l’application ; surtout, les 1 923 fiches officielles regroupent 14 330 noms de métiers (12 407 « autres noms »), et le contenu officiel (tâches, compétences) est donné par fiche, jamais par nom. Les cinq noms doubles (« Cuisinier / Commis de cuisine »…) sont raccourcis au premier nom (« Oui, renommer »). TERMINÉE (les trois lots, confirmé par Denis le 25/12/2026).
 
 ## Consigne 1091 (25/12/2026) : un seul département sur la fiche métier, au choix
 Sur la fiche, Dordogne et Haute-Vienne côte à côte semblaient en compétition. Montrer un seul département (celui de la personne, ou celui qu’elle veut regarder), avec la Nouvelle-Aquitaine et la France, pour le retour à l’emploi comme pour les offres et le recrutement.
 STATUT (25/12/2026) : codé (deux boutons ; le département déjà donné à l’application est repris ; en regarder un autre ne change pas les ressources locales). Fiche encore fermée au public.
+
+## Consigne 1092 (25/12/2026) : plafonds 2027 de la rentrée scolaire et agrément d'assistant maternel
+Ajouter à la fiche « L'allocation de rentrée scolaire » les plafonds de revenus 2027 (arrêté du 18/12/2026) et créer une carte sur le nouveau dossier d'agrément d'assistant maternel au 1er février 2027 (arrêté du 22/12/2026).
+Pendant le travail : lire le Journal officiel du 25/12 (Denis coche la case de vérification si elle apparaît) et regarder si des tâches programmées sont faisables.
+STATUT (25/12/2026) : fiche et carte faites, testées et vues à l'écran, en ligne le 25/12 (187702eb). Légifrance n'affiche aucun Journal officiel daté du 25/12. Aucune tâche à échéance avant le 28/12. Contrôles en avance : pacte Papin présent dans le texte voté (article 36), carte proposée ; taux de la contribution émeutes toujours pas publié, rien à changer.
 
 ## Consigne 1093 (25/12/2026) : le haut-parleur se range une fois tout vu ; l'ampoule pulse tant que la personne ne bouge pas
 1) Tant qu'il reste des nouveautés non vues, le haut-parleur reste (inchangé). Dès que tout a été vu (dernière entrée ouverte), il se remplit de bleu pendant 5 secondes puis se range seul, même sur la page des nouveautés. Remplace sur ce point la consigne 1023.
@@ -2412,11 +2421,6 @@ STATUT : **CLOS le 25/12/2026 sur décision de Denis, en ligne.** codé, essayé
 ## Consigne 1094 (25/12/2026) : reprendre « Problèmes corrigés », avec prudence
 Dire pourquoi l'onglet n'est plus alimenté et proposer les quelques corrections qui méritent d'y figurer, sans décrédibiliser le travail ni mettre Denis en difficulté. Aucun chiffre ni sur le haut-parleur ni sur cet onglet.
 STATUT : **CLOS le 25/12/2026 sur décision de Denis, en ligne.** les 8 lignes validées par Denis et ajoutées, règle inscrite dans `CLAUDE.md`, page reformulée en « les principaux problèmes ». Film laissé tel quel (décision de Denis) : à reprendre seulement s’il doit être retourné pour une autre raison. Envoi demandé : 6 lignes en ligne, les 2 du 25/12 partiront avec leurs corrections.
-
-## Consigne 1092 (25/12/2026) : plafonds 2027 de la rentrée scolaire et agrément d'assistant maternel
-Ajouter à la fiche « L'allocation de rentrée scolaire » les plafonds de revenus 2027 (arrêté du 18/12/2026) et créer une carte sur le nouveau dossier d'agrément d'assistant maternel au 1er février 2027 (arrêté du 22/12/2026).
-Pendant le travail : lire le Journal officiel du 25/12 (Denis coche la case de vérification si elle apparaît) et regarder si des tâches programmées sont faisables.
-STATUT (25/12/2026) : fiche et carte faites, testées et vues à l'écran, en ligne le 25/12 (187702eb). Légifrance n'affiche aucun Journal officiel daté du 25/12. Aucune tâche à échéance avant le 28/12. Contrôles en avance : pacte Papin présent dans le texte voté (article 36), carte proposée ; taux de la contribution émeutes toujours pas publié, rien à changer.
 
 ## Consigne 1095 (25/12/2026) : questionnaire, les métiers avec peu d’offres dans une liste à part
 Après le questionnaire des envies, les métiers qui recrutent passent devant ; les métiers très rares vont dans une liste dépliable, sans être retirés (« Oui, liste à part »).
@@ -2429,6 +2433,16 @@ STATUT (25/12/2026) : carte créée, testée, vue à l'écran et mise en ligne (
 ## Consigne 1097 (25/12/2026) : le haut-parleur reste visible dès qu'il y a des nouveautés, même après un rafraîchissement
 Il ne se cache derrière la flèche, avec le chiffre, que si la personne range elle-même les boutons alors qu'il a des nouveautés. Un rafraîchissement, ou un rangement fait quand il n'y avait rien de nouveau, ne le cache plus.
 STATUT (25/12/2026) : codé, essais verts, vu dans le navigateur, en ligne (276df9e5, site vérifié).
+
+## Consigne 1088, rappel (25/12/2026) : les vidéos en tout dernier
+Aucun tournage tant que l'application et les CV ne sont pas entièrement vérifiés et corrigés. Textes des films validés par Denis le 25/12 : ils attendent ce moment.
+
+## Consigne 1088, suite (25/12/2026) : tout vérifier, cocher, dater
+Aucun module ni point « non vérifié » laissé de côté ; une liste à cocher avec la date, tenue à jour et lue après chaque compactage (`docs/CHANTIER_VERIFICATION_TOTALE.md`) ; les vidéos en tout dernier. Objectif : ne pas avoir à refaire cette vérification.
+
+## Consigne 1098 (25/12/2026) : Mini CV (A5), choisir les expériences qui apparaissent
+Au passage en A5, demander clairement à la personne quelles expériences garder : il faut en privilégier quelques-unes, d’après le métier visé. Ce ne sont pas forcément les premières ni les dernières, parfois un mélange.
+À faire : maquette d’abord (à la sélection du format A5, ou dans les réglages détaillés), proposition que la personne peut changer. Aucun code avant son accord.
 
 ## Consigne 1099 (25/12/2026) : noms de métiers avec « IA », et la fiche de « Chef d’équipe »
 1) Les noms officiels de métiers qui contiennent « IA » s’affichent tels quels : « ce sont des métiers, on les laisse afficher ». C’est une exception à la règle du mot, pour les noms de métiers seulement. 2) « Chef d’équipe » : suivre la recommandation, le détacher de la fiche officielle du dirigeant de petite entreprise, qui garde sa propre page.
@@ -2452,8 +2466,304 @@ Denis : « Est-ce que tu veux bien regarder s’il y a des changements d’aujou
 
 STATUT (25/12/2026) : fait et en ligne (envoi 92813e05), vérifié sur le site. La ligne « Confirmé » a été retirée de la carte de la présidentielle tant que le décret n’est pas paru.
 
+## Consigne 1104 (25/12/2026) : tout ce qui devait améliorer les suggestions de métiers, et des résultats de tests plus concrets
+
+> « Est-ce que l’intégralité du travail [...] pour améliorer ce système de suggestion a été fait ? Si tu n’as pas fini l’intégralité, il va falloir le faire. » Puis : « Est-ce que [...] ces tests permettent d’avoir des métiers pertinents [...] ? Comment les rendre plus concrètes, pertinentes, cohérentes ? »
+
+STATUT (25/12/2026) : relevé fait ; bloc « parlez à une personne du métier » ajouté sous les listes de métiers ; mesure des tests faite ; 21 niveaux d’accès ajoutés et métiers à expérience ou longue pratique signalés (faits, essayés). Restent à décider : métiers à permis, certificat ou agrément sans diplôme ; des situations concrètes après les tests. Maquette demandée (« Oui, la maquette ») et faite : `docs/MAQUETTE_SITUATIONS_CONCRETES_2026-12-25.html`. « Oui, coder » : fait le 25/12/2026 sous les deux tests (`modules/groupes-metiers/situations.js` et `situationsEcran.js`, phrases dans `data/situationsMetiers.js`, à relire par Denis) ; pas encore en ligne. **Situations concrètes : CLOS le 25/12/2026**, confirmé par Denis (« Oui, fermées »), phrases comprises. Reste ouvert : les métiers à permis, certificat ou agrément sans diplôme.
+
+## Consigne 1105 (25/12/2026) : resserrer les métiers proposés dans « Mon projet »
+
+Denis : « Oui, resserrer », après le relevé : sur « Mon projet », un métier peut être proposé sur un seul mot général (soins, conduite, gestion administrative). Demandé : des propositions plus précises, pertinentes, cohérentes, dans lesquelles la personne se reconnaît.
+
+Puis : « On part avec la première proposition, mais les quatre autres seront aussi faites. » Ordre annoncé, à la suite : 1. resserrer (en cours) ; 2. dire « pourquoi » avec les mots de la personne ; 3. demander ce qu’elle ne veut plus ; 4. journée et situations concrètes sur « Mon projet » et « Chercher un métier » ; 5. ouvrir « Au quotidien » après relecture des textes par Denis. Maquette avant de coder dès que l’écran change.
+
+STATUT (25/12/2026) : n° 1 fait et essayé (métier proposé sur deux points précis, trois points quelconques, ou proximité avec un métier exercé ou visé ; connaissances écrites prises en compte), pas encore confirmé par Denis ni mis en ligne ; n° 2 à 5 à faire.
+SUITE (26/12/2026) : défaut corrigé, un métier exercé sans compétence cochée donnait des métiers au hasard ; les métiers du même domaine sont maintenant proposés.
+
+## Consigne 1106 (25/12/2026) : comprendre les mots et les intitulés de tous les jours
+
+Denis : « Oui, commencer », après le constat : 24 phrases de CV courantes sur 35 ne mènent à aucun métier, et des intitulés sont mal reconnus (« Mécanicien » devient mécanicien avion). La liste des correspondances ajoutées lui est donnée à relire.
+
+STATUT (25/12/2026) : fait et essayé, pas mis en ligne. Liste validée par Denis (« Oui, la suite ») : **CLOS le 25/12/2026**.
+
+## Consigne 1107 (25/12/2026) : dire « pourquoi » avec les mots de la personne
+
+Denis : « Oui, la suite » : sur chaque métier proposé, montrer les mots que la personne a écrits ou choisis et qui le justifient. Maquette avant de coder (l’écran change).
+
+STATUT (25/12/2026) : maquette prête (`docs/MAQUETTE_POURQUOI_METIER_2026-12-25.html`, à ouvrir avec le serveur de développement) . Denis : « La A, une ligne ». **Codé et essayé le 25/12/2026** (ordinateur, téléphone, mode sombre) . Confirmé par Denis (« Oui, terminé ») : **CLOS le 26/12/2026** ; pas mis en ligne.
+
+## Consigne 1108 (26/12/2026) : demander à la personne ce qu’elle ne veut plus
+
+Point 3 de la suite annoncée après la consigne 1105 (« les quatre autres seront aussi faites »). Maquette avant de coder : `docs/MAQUETTE_NE_VEUT_PLUS_2026-12-26.html` (A mettre à part, recommandé ; B signaler sur place ; C ranger derrière un bouton). Aucun métier supprimé ; données : conditions de travail des fiches officielles (`data/conditionsRome.js`) et tâches désignées par les mots de la personne.
+
+Choix de Denis : « A, à part ».
+
+STATUT (26/12/2026) : codé et essayé (ordinateur, téléphone, mode sombre, disquette, écarter un métier) ; branché dans la recherche de l’accueil. Confirmé par Denis (« Oui, terminé ») : **CLOS le 26/12/2026** ; pas mis en ligne.
+
 ## Consigne 1109 (25/12/2026) : enrichir et distinguer « Délais à ne pas rater » et « Alertes arnaques »
 
 Demande de Denis : avons-nous tous les délais et toutes les arnaques, et comment rendre ces deux pages différentes des autres cartes. Maquette validée (« Oui, comme ça ») : `docs/maquettes/maquette-delais-arnaques-v2-2026-12-25.html`.
 
-STATUT (26/12/2026) : codé et vérifié à l'écran. Les 6 alertes nouvelles sont validées par Denis (« C'est bon »). Reste la mise en ligne, à sa demande. Détail : `docs/CHANTIER_DELAIS_ET_ARNAQUES.md`.
+STATUT (26/12/2026) : codé et vérifié à l'écran. Les 6 alertes nouvelles sont validées par Denis (« C'est bon »). En ligne le 26/12/2026 (envoi fe29a404, à sa demande). Détail : `docs/CHANTIER_DELAIS_ET_ARNAQUES.md`.
+
+## Consigne 1110 (26/12/2026) : la journée et les situations concrètes sur « Votre profil » et « Chercher un métier »
+
+Point 4 de la suite de la consigne 1105. Maquette avant de coder : `docs/MAQUETTE_JOURNEE_SITUATIONS_2026-12-26.html` (journée dans « Votre profil » : A son propre bouton, recommandé ; B dans « Ce que fait ce métier »). Les 1923 métiers ont une journée écrite. Défaut corrigé au passage : « 1 situations de plus » (jamais mis en ligne).
+
+Choix de Denis : « A, son bouton ».
+
+STATUT : **CLOS le 26/12/2026**, confirmé par Denis (« Oui, terminés »). Codé et essayé ; pas mis en ligne.
+
+## Consigne 1111 (26/12/2026) : ouvrir « Au quotidien », avec un sommaire en haut de la fiche
+Constat : la fiche fait environ 34 écrans de téléphone, en 14 parties. Choix de Denis : « Avec un sommaire » (un bouton par partie, toutes les parties restent ouvertes).
+STATUT : **CLOS le 26/12/2026**, confirmé par Denis (« Oui, terminés »). Codé, module ouvert (AU_QUOTIDIEN_OUVERT), essayé ; pas mis en ligne.
+
+## Consigne 1112 (26/12/2026) : une alerte pour la ligne à copier dans le terminal
+Une page demande d'ouvrir une fenêtre de commandes et d'y coller une ligne (déjà vu sur un faux site, signalé). L'ajouter aux « Alertes arnaques ».
+STATUT (26/12/2026) : validé par Denis, ajouté à `arnaques.txt` et publié.
+
+## Consigne 1113 (26/12/2026) : les tests de métiers, notés par profil, jusqu’à 19 sur 20
+Denis : passer les tests comme une personne qui n’en a pas l’habitude, comme quelqu’un qui connaît les mécanismes (trous, failles), comme un concepteur, comme un conseiller en entretien direct (le donner sans crainte, le défendre sans rougir), et d’autres situations. Pour chaque profil : une note du résultat et une note de l’expérience sur 20, sans complaisance, puis les solutions. Travail abouti quand tous les profils sont à 19 sur 20 : les métiers proposés doivent refléter réellement les choix.
+Seuils précisés le même jour : « Explorer les métiers » noté à part, **19 sur 20** (exigence bien plus élevée) ; métiers proposés pendant le parcours CV (« Votre profil »), **18 sur 20 en moyenne** (moins de choix possibles). Mêmes profils de personnes pour les deux.
+STATUT (26/12/2026) : évaluation faite et notes données (`docs/EVALUATION_SUGGESTIONS_2026-12-26.md`) ; aucun profil au seuil. Solutions proposées, **en attente du choix de Denis**.
+
+## Consigne 1114 (26/12/2026) : métiers proposés, faire les solutions 1, 2 et 3 de l’évaluation
+Denis : « Oui, ces trois » (`docs/EVALUATION_SUGGESTIONS_2026-12-26.md`) : 1. mettre à part les métiers qui demandent ce qui est dit difficile ; 2. mettre à part les métiers peu demandés, dans toutes les listes ; 3. faire comprendre à la recherche les phrases de tous les jours et les fautes courantes.
+Denis, pendant le travail : une fois les corrections faites, rejouer les profils, donner les nouvelles notes, puis améliorer.
+STATUT (26/12/2026) : solutions 1, 2 et 3 codées, essayées et enregistrées ; nouvelles notes données. Suite en attente du choix de Denis.
+
+## Consigne 1115 (26/12/2026) : métiers proposés, faire les solutions 6 et 8 de l’évaluation
+Denis : « Oui, 6 et 8 » : 6. compléter le port de charges et les autres conditions manquantes, métier par métier, sources à l’appui ; 8. corriger les étiquettes fausses des métiers (« Couturier » et les matériaux). Puis rejouer les profils et donner les notes.
+STATUT (26/12/2026) : faites, essayées et enregistrées ; nouvelles notes données (`docs/EVALUATION_SUGGESTIONS_2026-12-26.md`).
+
+## Consigne 1116 (26/12/2026) : métiers proposés, maquette des solutions 5 et 7
+Denis : « Oui, la maquette » : 5. dans « Votre profil », demander « continuer ou changer ? » puis suivre les envies ; 7. aider la personne qui coche tout (pas de « première proposition », demander les choses qui comptent le plus). Maquette avant tout code.
+Denis : « Oui, coder » (26/12/2026).
+STATUT (26/12/2026) : codés, essayés à l’écran et enregistrés ; pas en ligne.
+
+## Consigne 1117 (26/12/2026) : page « Nouveautés », film centré et raccourcis vers les délais et les alertes arnaques
+1) La ligne du film est trop à gauche : la centrer, et descendre un peu les quatre boutons qui clignotent. 2) Ajouter sur la page des raccourcis vers « Délais à ne pas rater » et « Alertes arnaques » (utiles à tous, trop loin dans « Comprendre le cadre ») : maquette des emplacements avant tout code ; une seule source, les contenus restent dans « Comprendre le cadre ». 3) Aux mises à jour (droits et règles, chiffres, problèmes corrigés), chercher aussi les nouvelles arnaques et les nouveaux délais.
+STATUT (26/12/2026) : point 1 codé et vérifié à l’écran (ordinateur et téléphone) ; point 3 ajouté aux marches à suivre de la tournée et de la veille ; point 2 : maquette prête (`docs/maquettes/maquette-raccourcis-nouveautes-2026-12-26.html`, trois emplacements), en attente de votre choix.
+
+## Consigne 1118 (26/12/2026) : « Délais à ne pas rater » et « Alertes arnaques » à l’intérieur des Nouveautés
+Emplacement A choisi. Denis : 1) même système que « Droits et règles », chiffres et application : nombre de nouveautés et marque « Nouveau » ; 2) peut-être un film pour chacune de ces deux parties ; 3) on reste dans les Nouveautés (un panneau par partie), sans être envoyé dans « Comprendre le cadre » (une seule source) ; reprendre les filtres et « voir les nouveaux » ; garder ce qu’il aime de la page des délais (dates à venir en haut, rubriques, gros chiffres des durées) ; « Comprendre le cadre » reste accessible tout en bas.
+Puis Denis : garder la couleur de « Droits et règles », et donner aux délais une autre nuance de la même famille, pour voir que ce sont deux choses (faite dans la maquette : orange soutenu en clair, doré en sombre).
+STATUT (26/12/2026) : maquette prête (`docs/maquettes/maquette-nouveautes-delais-arnaques-2026-12-26.html`), en attente de votre avis avant tout code ; films après validation de l’écran.
+
+**Consigne 1118, suite (26/12/2026).** Denis : « Oui, coder » (orange soutenu, ordre habituel), puis « on laisse que la barre de recherche » (pas de bouton « Filtres »). STATUT (26/12/2026) : codé, essais verts, vérifié à l’écran (ordinateur, téléphone, sombre, recherche de l’accueil, retour depuis « Comprendre le cadre »), pas en ligne. RESTE : les films des deux parties, et revoir le film et son texte de la page Nouveautés, qui parlent encore de quatre parties.
+
+## Consigne 1119 (26/12/2026) : métiers proposés, l’écart avec le but reste trop grand
+Denis : « Non, je ne peux pas considérer comme étant fini parce qu’on est très très loin de ce que j’aimerais bien attendre comme résultat. Donc on regarde l’écart important entre le résultat qu’on a et celui visé, et dis-moi comment est-ce que on peut concrètement réduire cet écart. »
+La série des consignes 1113 à 1116 reste ouverte. Buts : Explorer les métiers 19 sur 20, « Votre profil » 18 sur 20 en moyenne.
+STATUT (26/12/2026) : écart mesuré et leviers essayés en simulation ; en attente de votre choix.
+
+## Consigne 1120 (26/12/2026) : « Les deux leviers » (suite de la consigne 1119)
+Denis : « Les deux leviers » : 1) coder les métiers proches officiels de France Travail dans « Votre profil » ; 2) faire la maquette « Ça me parle / Pas pour moi » pour « Explorer les métiers ».
+STATUT (26/12/2026) : point 1 codé, comparé avant et après, corrigé (rien ne disparaît de la liste), pas en ligne. Point 2 : maquette `docs/MAQUETTE_CA_ME_PARLE_2026-12-26.html` en attente de votre avis.
+
+## Consigne 1121 (26/12/2026) : corriger les demandes notées sous 18
+Denis : « Oui, corrigez » (mail de candidature au masculin, métiers proches et accroches sur un CV très court, reformulation d’un CV).
+STATUT (26/12/2026) : fait et rejoué sur ChatGPT sans compte (métiers proches 18,5, mail 18,5, reformulation 19) ; les accroches restent à 17,5 sur un CV d’un seul mot. 4690 essais sur 4690. Pas en ligne.
+
+## Consigne 1122 (26/12/2026) : corriger le titre de la carte de la présidentielle
+
+Denis : « Oui, corrige », après vérification de la carte. Le titre disait « inscrivez-vous avant le 5 mars » alors que le 5 mars compte encore : « au plus tard le 5 mars », puis mise en ligne.
+
+STATUT (26/12/2026) : fait et en ligne (envoi c5b841f1), vérifié sur le site.
+
+## Consigne 1123 (26/12/2026) : coder « Ça me parle / Pas pour moi » (maquette de la consigne 1120)
+Denis : « Oui, coder ». Écran avant la liste des métiers d’« Explorer les métiers », comme dans `docs/MAQUETTE_CA_ME_PARLE_2026-12-26.html`.
+STATUT (26/12/2026) : codé et essayé à l’écran (ordinateur, téléphone, sombre, disquette), pas en ligne. Deux ajouts par rapport à la maquette : le choix du niveau (diplôme) reste visible sur la nouvelle liste, et la synthèse reprend « Ceux qui vous parlent ». « Une journée, en bref » tient la place de « Ce que fait ce métier ». Objectif de 19/20 : notes à rejouer.
+
+## Consigne 1124 (26/12/2026) : demander le niveau avant les métiers à regarder
+Denis : « Oui, le demander » (suite de la consigne 1123). L’écran « Ça me parle » demande le niveau, et les métiers montrés en tiennent compte, avec « Ne pas répondre ».
+STATUT (26/12/2026) : codé et essayé à l’écran, pas en ligne. Notes rejouées : 15,9 et 15,1 ; le 19 n’est pas atteint.
+
+## Consigne 1125 (26/12/2026) : corriger les métiers qui surprennent encore
+Denis : « Continue à améliorer » (suite de la consigne 1124) : « Conseiller funéraire » pour le social, « Couturier » pour les matériaux et la vente, beaucoup de métiers du spectacle pour « créer ». Corriger à la source, pas profil par profil.
+STATUT (26/12/2026) : fait en partie, pas en ligne : étiquettes fausses corrigées (environ 90 métiers), spectacle limité, « Couturier » laissé (étiquettes justes). Funéraire : réglé par la consigne 1127.
+
+## Consigne 1126 (26/12/2026) : les sept dates de début 2027
+Denis : « Les sept dates » : les ajouter aux délais, avec trois petites fiches neuves (listes électorales, Parcoursup, titres-restaurant) à relire avant publication.
+STATUT (26/12/2026) : FAIT. Fiches lues par Denis, en ligne (envoi partiel e5e7699f, site vérifié identique).
+
+## Consigne 1127 (26/12/2026) : ne pas montrer d’office les métiers du funéraire
+
+Denis : « Oui, les écarter » : plus montrés sur l’écran des métiers à regarder ni parmi les métiers proches, sauf si la personne en a aimé un. Ils restent dans la recherche et la liste complète.
+STATUT (26/12/2026) : codé, essayé à l’écran, pas en ligne.
+
+## Consigne 1128 (26/12/2026) : les rubriques « Arnaques » et « Délais » dans l’outil, la méthode et les mises à jour
+Les deux rubriques doivent être couvertes à chaque mise à jour des fiches et à chaque balayage, dans l’outil de veille comme dans la méthode de travail. Chercher les sources, les noter en bas des deux pages pour que la personne puisse aller lire, les consulter à chaque mise à jour, créer les fiches et programmer les tâches de révision.
+STATUT (26/12/2026) : fait et en ligne (envoi partiel 8711c83e). Une seule liste de sites (`data/sourcesDelaisArnaques.js`) : « Où aller lire » en bas des deux pages ; dans l’outil, les cartes « Les arnaques » (chaque semaine) et « Les délais et dates limites » (chaque mois) ; points `C.arnaques` et `C.delais` de la tournée ; méthode (`veille.md`, `tournee.md`, `docs/tournee/C-fiches.md`) ; trois tâches programmées. Aucune alerte ni fiche nouvelle : aucun relevé n’a encore été fait avec ces cartes.
+
+## Consigne 1129 (26/12/2026) : maquette de cartes de métiers plus concrètes
+
+Denis : « Oui, la maquette » : sur l’écran « Ça me parle », des tâches réelles sur la carte et les choix de la personne que le métier reprend.
+STATUT (26/12/2026) : maquette validée, codée (consigne 1130).
+
+## Consigne 1130 (26/12/2026) : coder les cartes de métiers plus concrètes (maquette de la consigne 1129)
+
+Denis : « Oui, coder » : trois tâches de la journée, « Vous y retrouvez », plus de phrase de présentation ; choix non indiqués cachés.
+STATUT (26/12/2026) : codé, essayé à l’écran (ordinateur, téléphone, mode sombre), pas en ligne.
+
+## Consigne 1131 (26/12/2026) : maquette de « Ça me parle » dans « Votre profil »
+
+Denis : « Oui, la maquette » : réagir aux métiers proposés depuis le CV, la liste se range d’après les réponses.
+STATUT (26/12/2026) : maquette validée, codée (consigne 1132).
+
+## Consigne 1132 (26/12/2026) : coder « Ça me parle » dans « Votre profil » (maquette de la consigne 1131)
+
+Denis : « Oui, coder » avec les réglages conseillés : « Ça me parle » et « Pas pour moi », rangement avec un bouton, métiers proches ajoutés, tâches sur la carte.
+STATUT (26/12/2026) : codé, essayé à l’écran (ordinateur, téléphone, mode sombre, session relue), pas en ligne. Corrigé pendant l’évaluation : les métiers ajoutés ne suivent plus le lien de France Travail à l’envers.
+
+## Consigne 1133 (26/12/2026) : premier relevé des arnaques et des délais
+Denis : « Fais le premier relevé des arnaques et des délais ».
+STATUT (26/12/2026) : relevé fait. Les quatre alertes validées par Denis (« Oui, affiche-les »), limite de la page portée de 20 à 30, faux coursier ajouté ; pas en ligne. En attente : deux propositions de fiches (procurations, Mon Master 2027) dans `outils/retours/2026-12-26/propositions/fiches-delais.md` ; une tâche Mon Master 2028. Défaut de l’outil corrigé (lignes de délai perdues). Alertes et outil réparé en ligne le 26/12 (3d64ec04) ; les deux fiches attendent sa validation.
+
+## Consigne 1134 (26/12/2026) : refaire l’évaluation, but 19 sur 20 pour les deux parcours
+
+Denis : « faire une autre évaluation pour voir d’où est-ce qu’on est parti, quelle note on a actuellement et qu’est-ce qu’il faut faire pour atteindre l’objectif qui est 19 sur 20, à la fois pour explorer les métiers et pour votre profil au niveau de la création de CV ».
+STATUT (26/12/2026) : fait (docs/EVALUATION_SUGGESTIONS_2026-12-26.md). But de 19 non atteint ; leviers proposés, en attente de sa décision.
+
+## Consigne 1135 (26/12/2026) : maquette « les envies quand le passé n’aide pas »
+
+Denis : « Oui, la maquette », pour le premier levier de l’évaluation : dans « Votre profil », proposer les questions « ce qui vous attire » quand il y a peu de métiers, aucune expérience ou des expériences très différentes.
+STATUT (26/12/2026) : maquette faite (docs/MAQUETTE_PROFIL_ENVIES_2026-12-26.html), validée et codée (consigne 1138).
+
+## Consigne 1136 (26/12/2026) : terminer les points de la vérification, avec trois exigences
+Denis : « Oui, terminez-les », puis : on a du temps et un peu de crédit, avancer au maximum. (1) « Reprendre mon CV » et les autres parties sous la barre doivent avoir impérativement 18 sur 20. (2) Le bouton « Mise en page » ne doit plus prendre 3 à 8 secondes : le plus vite possible. (3) Les lettres de motivation en dernier (beaucoup de temps déjà passé sans réussir à monter les notes).
+Ordre fixé ensuite par Denis : les points cités et 18 sur 20 partout sauf les lettres, puis les vidéos, puis les lettres de motivation (elles ne changeraient que par le contenu, donc ne bloquent pas les vidéos).
+STATUT (26/12/2026) : (2) fait et vérifié (« Mise en page » : 8 s à moins d’une seconde sur ordinateur, plus de 15 s à 1 à 2 s sur téléphone simulé ; même CV sur les 62 modèles). Recherche de l’accueil : fautes de frappe comprises. (1) en cours.
+
+## Consigne 1137 (26/12/2026) : le filigrane sur les papiers envoyés, et un site officiel à chaque arnaque
+Denis : dans les arnaques, avertir qu’avant d’envoyer des papiers (visite d’un appartement ou autre) il faut poser un filigrane avec le service de l’État ; chaque arnaque doit mener à un site officiel où aller lire.
+STATUT (26/12/2026) : mis en ligne (3d64ec04) après « Oui, mets en ligne » : encadré, alerte affichée, mot du Lexique, ligne dans les Nouveautés ; les 24 alertes ont leur source officielle. Filigrane Facile et DossierFacile en maintenance le 26/12 : contrôle programmé le 28/12.
+
+## Consigne 1138 (26/12/2026) : coder la carte des envies (maquette de la consigne 1135)
+
+Denis : « Oui, coder » avec les réglages conseillés : les nouveaux métiers s’ajoutent en haut, et la carte est aussi proposée quand les expériences sont très différentes.
+STATUT (26/12/2026) : codé, essayé à l’écran (ordinateur, téléphone, mode sombre), pas en ligne. En plus de la maquette : « Changer de métier » reste proposé sur la carte aux personnes qui ont une expérience.
+
+## Consigne 1139 (26/12/2026) : deuxième levier, des métiers ajoutés qui ressemblent à ce qui plaît
+
+Denis : « Oui, continuer » : un métier « proche » n’est ajouté par « Ça me parle » que s’il ressemble aussi au métier qui plaît.
+STATUT (26/12/2026) : codé et essayé à l’écran, pas en ligne. Un métier d’un autre domaine doit avoir au moins un quart de traits communs : 312 ajouts retirés sur 7692, trois métiers n’en ont plus aucun.
+
+## Consigne 1140 (26/12/2026) : les six boutons des Nouveautés pulsent en boucle
+Denis : mettre les délais et les arnaques dans la même boucle que les quatre autres boutons, dans cet ordre : nouveautés, droits, chiffres, problèmes corrigés, alertes arnaques, délais, puis on recommence.
+STATUT (26/12/2026) : FAIT, essayé à l’écran, en ligne (envoi partiel b0f1bf65, site vérifié identique).
+
+## Consigne 1141 (26/12/2026) : maquette du troisième levier, départager des métiers proches
+
+Denis : « Oui, la maquette » : dans « Explorer les métiers », une question pour départager les métiers proches, et la sortie du glissement de la vente en alimentation vers la cuisine.
+STATUT (26/12/2026) : maquette faite (docs/MAQUETTE_DEPARTAGER_METIERS_2026-12-26.html), validée et codée (consigne 1142). Corrigé au passage : les priorités désignées par la personne rangent aussi la liste faite d’après ses réponses (pas en ligne).
+
+## Consigne 1142 (26/12/2026) : coder la carte « Pour départager ces métiers » (maquette de la consigne 1141)
+
+Denis : « Oui, coder » la carte comme dans la maquette, sans cuisine cochée d’avance.
+STATUT (26/12/2026) : codé, essayé à l’écran (ordinateur, téléphone, mode sombre, sauvegarde relue), pas en ligne. Deux écarts avec la maquette : « Certains demandent » au lieu de « Ils demandent », et « D’autres prennent leur place » seulement quand c’est vrai.
+
+## Consigne 1143 (26/12/2026) : le filigrane aussi dans les Nouveautés, plié
+Denis : les mêmes informations qu’à « Comprendre le cadre » doivent se lire par le haut-parleur ; « Avant d’envoyer vos papiers » toujours visible mais pliable.
+STATUT (26/12/2026) : FAIT aux deux endroits, essayé à l’écran (ordinateur et téléphone) ; en ligne (envoi partiel 02f84a9f, site vérifié identique).
+
+## Consigne 1144 (26/12/2026) : l’arnaque aux « J’aime » complétée
+Denis : décrire l’arnaque où l’on paie pour débloquer des paliers ; texte proposé, puis « Compléter et envoyer ».
+STATUT (26/12/2026) : FAIT, essayé à l’écran ; en ligne (envoi partiel 02f84a9f, site vérifié identique).
+
+## Consigne 1145 (26/12/2026) : « Pour départager » regarde les deux gestes principaux
+
+Réponse de Denis : « Oui, deux gestes ». La carte ne regarde plus que les deux premiers gestes de chaque métier.
+
+STATUT (26/12/2026) : FAIT, essayé à l’écran, profils d’« Explorer » rejoués (16,3 et 16,1 sur 20) ; pas en ligne.
+
+## Consigne 1146 (26/12/2026) : la question « ce qui compte le plus » aussi après « Ça me parle », dès 16 choix
+
+Réponse de Denis : « Oui, l’afficher ».
+
+STATUT (26/12/2026) : FAIT, essayé à l’écran (ordinateur, téléphone, mode sombre) ; pas en ligne.
+
+## Consigne 1147 (26/12/2026) : maquette « ce qui compte » pour « Votre profil »
+
+Réponse de Denis : « Oui, la maquette ».
+
+STATUT (26/12/2026) : maquette prête (docs/MAQUETTE_PROFIL_CONTINUER_2026-12-26.html), à valider ; rien n’est codé dans l’application.
+
+## Consigne 1148 (26/12/2026) : coder « Qu’aimeriez-vous continuer ? » dans « Votre profil »
+
+Réponse de Denis : « Oui, coder », sur la maquette de la consigne 1147.
+
+STATUT (26/12/2026) : FAIT, essayé à l’écran (ordinateur, téléphone, mode sombre, sauvegarde et reprise) ; pas en ligne. Corrigé au passage : des métiers de la beauté rangés dans « Commerce et vente » et proposés après un passé dans la vente.
+
+## Consigne 1149 (26/12/2026) : reprendre le profil « mal au dos » (15 sur 20)
+
+Réponse de Denis : « Oui, le reprendre » : chercher ce qui bloque ce profil et le lui montrer.
+
+STATUT (26/12/2026) : FAIT pour la recherche ; un défaut corrigé (port de charges de la maçonnerie paysagère), pas en ligne. Reste à décider : montrer les métiers du même secteur sans ce qui est refusé (maquette d’abord).
+
+## Consigne 1150 (26/12/2026) : maquette « Dans votre secteur, sans port de charges » dans « Votre profil »
+
+Réponse de Denis : « Oui, la maquette ».
+
+STATUT (26/12/2026) : FAIT (maquette `docs/MAQUETTE_PROFIL_MEME_SECTEUR_2026-12-26.html`), pas codé : attend l’avis de Denis. Défaut trouvé en préparant les exemples et corrigé à part : ambulanciers et porteur funéraire présentés sans port de charges.
+
+## Consigne 1151 (26/12/2026) : coder les métiers du même secteur dans « Votre profil »
+
+Réponse de Denis : « Oui, coder » : le groupe de la maquette, avec les trois réglages conseillés (quand il reste peu de métiers ; pour le port de charges seulement ; préparation, conseil et suivi en premier).
+
+STATUT (26/12/2026) : FAIT (`modules/groupes-metiers/memeSecteur.js`), pas en ligne. Ajout par rapport à la maquette : sans niveau d’études indiqué, rien au-dessus du Bac.
+
+## Consigne 1152 (26/12/2026) : reprendre le profil « diplômé qui veut changer » (16 sur 20)
+
+Réponse de Denis : « Oui, continuer » : chercher ce qui bloque ce profil.
+
+STATUT (26/12/2026) : FAIT (règle des matières enseignées, `modules/comprendre-les-metiers/logique.js`), pas en ligne. Profil rejoué.
+
+## Consigne 1153 (26/12/2026) : rejouer les neuf profils dans « Explorer les métiers »
+
+Réponse de Denis : « Oui, les rejouer » : redonner de vraies notes après les corrections du jour, et corriger les défauts évidents.
+
+STATUT (26/12/2026) : FAIT, pas en ligne. Défaut trouvé et corrigé : la règle des matières enseignées (1152) ne valait ni pour la liste faite après « Ça me parle », ni pour la liste de « Votre profil ». Notes dans `docs/EVALUATION_SUGGESTIONS_2026-12-26.md`. À trancher par Denis : les métiers de « chef » jamais exercés.
+
+## Consigne 1154 (26/12/2026) : les postes de chef jamais exercés passent plus bas
+
+Réponse de Denis : « Oui, plus bas » : dans « Explorer les métiers » et « Votre profil », les métiers de chef, de responsable et de directeur que la personne n'a jamais exercés sont rangés plus bas. Rien n'est retiré.
+
+STATUT (26/12/2026) : FAIT, pas en ligne. Groupe « Postes de chef, de responsable ou de directeur » sous les métiers accessibles ; à la fin de la liste si le niveau n'est pas indiqué. Qui a déjà été chef dans le même domaine n'est pas concerné. « Manager » et « Gérant » ne sont pas visés.
+
+## Consigne 1155 (26/12/2026) : reprendre le profil « Tout l'intéresse » (15 sur 20)
+
+Réponse de Denis : « Oui, le reprendre » : « Cuisiner » est désigné comme comptant le plus, et la liste refaite ne montre aucun métier de cuisine.
+
+STATUT (26/12/2026) : FAIT, pas en ligne. Chaque chose désignée comme comptant le plus a maintenant des métiers en tête, dont elle est le cœur (premier geste, premier public, premier lieu). Avec cinq choses désignées, les trois métiers visibles ne peuvent pas toutes les montrer.
+
+## Consigne 1156 (26/12/2026) : reprendre le profil « Concepteur » (16 et 15 sur 20)
+
+Réponse de Denis : « Oui, le reprendre » : la personne choisit les objets d'art, et « Chocolatier » ou « Fleuriste » lui sont proposés sans ce lien. Les métiers qui touchent à ce qui est choisi passent devant ; les neuf profils sont à rejouer.
+
+STATUT (27/12/2026) : FAIT. Après « Ça me parle », qui a choisi une matière précise (végétaux, véhicules, objets d'art...) voit passer après les métiers qui n'en travaillent qu'une autre. Rien n'est retiré. « Chocolatier » et « Fleuriste » sortent des dix de « Concepteur ». Neuf profils rejoués.
+
+## Consigne 1157 (27/12/2026) : peser les gestes selon le « cœur de métier » officiel
+
+Réponse de Denis : « Oui, peser les gestes » : un geste que seules des compétences secondaires apportent compte moins dans le classement des métiers, pour tous les profils. Les neuf profils sont à rejouer.
+
+STATUT (27/12/2026) : ESSAYÉ, NON GARDÉ. La pesée faisait reculer des résultats sur les neuf profils (« Ouvrier paysagiste / Jardinier » sortait d’un profil qui choisit les plantes) ; le code a été retiré. Détail dans docs/EVALUATION_SUGGESTIONS_2026-12-26.md.
+
+## Consigne 1158 (27/12/2026) : utiliser aussi l’Onisep et ESCO pour mieux décrire les métiers
+
+Réponse de Denis : même si les notes montent avec les gestes pesés, si ces sources font gagner en précision et en cohérence, « je valide, je veux bien qu'on le fasse ». Après la consigne 1157 : vérifier la licence et le rattachement aux fiches, annoncer chaque fichier (nom, source, taille) avant de le télécharger, ne garder que ce qui améliore réellement les propositions.
+
+STATUT (27/12/2026) : Onisep téléchargé (accord : « Oui, télécharger ») et mesuré : pas d’amélioration des propositions, non utilisé (détail dans docs/EVALUATION_SUGGESTIONS_2026-12-26.md). ESCO non poursuivi à ce stade : adresse électronique demandée et aucune table ROME vers ESCO trouvée. Défaut trouvé au passage sur les niveaux d’accès (docs/ERREURS_ET_BUGS.md), accord attendu pour le corriger.
+
+## Consigne 1159 (27/12/2026) : relire les 127 textes officiels et corriger les niveaux d’accès
+
+Réponse de Denis : « Oui, corriger ». Chaque texte est lu en entier ; les niveaux faux sont corrigés ; les neuf profils sont rejoués ; les niveaux déjà tranchés par Denis et revus lui sont listés.
+
+STATUT (27/12/2026) : FAIT. 127 textes relus, 76 niveaux changés, dont 11 de la table du 17/11 (liste : `docs/NIVEAUX_CORRIGES_2026-12-27.md`). Règle : la voie « avec une expérience, sans diplôme » n’abaisse pas le niveau. Tests verts, neuf personnages rejoués, notes inchangées. Non publié.
+
+## Consigne 1160 (27/12/2026) : sans expérience, classer les métiers d’après les réponses
+
+Réponse de Denis : « Oui, classer ». Les métiers tirés au sort pour une personne sans expérience sont rangés d’après ses réponses ; le tirage ne reste que lorsqu’elle n’a rien répondu.
+
+STATUT (27/12/2026) : FAIT, testé à l’écran. Trouvé au passage et corrigé : 47 métiers ouverts sans diplôme étaient annoncés au CAP ou plus (reste du défaut de la consigne 1159). Non publié.

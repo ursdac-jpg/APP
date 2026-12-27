@@ -57,7 +57,7 @@ function chargerRome(dossier) {
 
   const codes = {};
   codesCsv.forEach((c) => {
-    codes[c.code_rome] = { code: c.code_rome, libelle: c.libelle_rome, parent: c.code_rome_parent, appellations: [], competences: [], savoirEtre: [], savoirs: [], contextes: [], intro: '', missions: [], acces: '', reglemente: c.emploi_reglemente === 'O', cadre: c.emploi_cadre === 'O', transitions: { eco: c.transition_eco || '', demo: c.transition_demo || '', num: c.transition_num || '' }, proches: [] };
+    codes[c.code_rome] = { code: c.code_rome, libelle: c.libelle_rome, parent: c.code_rome_parent, appellations: [], competences: [], taches: [], savoirEtre: [], savoirs: [], contextes: [], intro: '', missions: [], acces: '', reglemente: c.emploi_reglemente === 'O', cadre: c.emploi_cadre === 'O', transitions: { eco: c.transition_eco || '', demo: c.transition_demo || '', num: c.transition_num || '' }, proches: [] };
   });
   riasecCsv.forEach((r) => { if (codes[r.code_rome]) { codes[r.code_rome].riasec = (r.riasec_majeur || '') + (r.riasec_mineur || ''); } });
   appellationsCsv.forEach((a) => {
@@ -75,6 +75,8 @@ function chargerRome(dossier) {
   liens.forEach((l) => {
     const f = codes[l.code_rome];
     if (!f) { return; }
+    // Toutes les tâches officielles liées au code, y compris celles absentes de l'arborescence des compétences (consigne 1115).
+    if (l.code_compo_bloc === '5' && l.code_rubrique === '1') { f.taches.push(l.code_ogr); }
     if (l.code_compo_bloc === '5' && l.code_rubrique === '1') {
       const a = parCompetence[l.code_ogr];
       if (a) { f.competences.push({ objectif: a.code_objectif, macro: a.libelle_macro_competence, libelle: a.libelle_competence, coeur: coeur.has(l.code_rome + '|' + l.code_ogr) }); }

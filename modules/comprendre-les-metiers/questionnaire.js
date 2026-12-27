@@ -270,20 +270,25 @@ function cmvInfosPeuOffres(metier) {
   return (n ? '<p class="cml-note mb-0"><i class="bi bi-megaphone" aria-hidden="true"></i> Environ ' + cmvNombre(n) + ' offres en France sur trois mois.</p>' : '') +
     (statuts.length ? '<p class="cml-note mb-0"><i class="bi bi-signpost-split" aria-hidden="true"></i> Possible ' + statuts.join(', ') + '.</p>' : '');
 }
-function cmvBlocPeuOffres(rares, etat, cle, rendreUn, grille) {
-  var nb = rares.length;
+// Le cadre commun d'un groupe mis à part (peu d'offres, ce qui est difficile) : un titre, une phrase, un bouton pour le montrer. attrBouton dit quoi faire au clic ; contenu() n'est appelé qu'ouvert.
+function cmvCadreAPartHTML(titre, aide, nb, ouvert, attrBouton, contenu) {
+  return '<div class="metier-groupe gm-groupe cml-peu-offres"><h3 class="metier-groupe-titre">' + titre + ' <span class="metier-groupe-nb">' + cmvNombre(nb) + '</span></h3><p class="metier-groupe-aide">' + aide + '</p>' +
+    '<button type="button" class="btn btn-outline-primary" ' + attrBouton + ' aria-expanded="' + ouvert + '"><i class="bi bi-chevron-' + (ouvert ? 'up' : 'down') + '" aria-hidden="true"></i> ' +
+    (ouvert ? (nb > 1 ? 'Masquer ces métiers' : 'Masquer ce métier') : (nb > 1 ? 'Montrer ces ' + cmvNombre(nb) + ' métiers' : 'Montrer ce métier')) + '</button>' + (ouvert ? contenu() : '') + '</div>';
+}
+var CMV_AIDE_PEU_OFFRES = 'Moins de 100 offres en France sur trois mois chez France Travail. Ces métiers restent possibles : certains recrutent par concours, sur audition, de bouche à oreille ou à son compte. Parlez-en avec une personne du métier avant de vous lancer.';
+var CMV_TITRE_DIFFICILES = 'Ils peuvent demander ce qui est difficile pour vous';
+var CMV_AIDE_DIFFICILES = 'Ils sont toujours là, si vous voulez les regarder. Selon l’entreprise, ce n’est pas toujours le cas : une personne du métier peut vous le dire.';
+function cmvBlocAPart(titre, aide, liste, etat, cle, rendreUn, grille) {
+  var nb = liste.length;
   if (!nb) { return ''; }
   var ouvert = !!(etat.rares && etat.rares[cle]), attr = 'data-cle="' + cle + '"';
-  var h = '<div class="metier-groupe gm-groupe cml-peu-offres"><h3 class="metier-groupe-titre">Métiers avec peu d’offres <span class="metier-groupe-nb">' + cmvNombre(nb) + '</span></h3>' +
-    '<p class="metier-groupe-aide">Moins de ' + CML_SEUIL_OFFRES + ' offres en France sur trois mois chez France Travail. Ces métiers restent possibles : certains recrutent par concours, sur audition, de bouche à oreille ou à son compte. Parlez-en avec une personne du métier avant de vous lancer.</p>' +
-    '<button type="button" class="btn btn-outline-primary" data-cml="rares" ' + attr + ' aria-expanded="' + ouvert + '"><i class="bi bi-chevron-' + (ouvert ? 'up' : 'down') + '" aria-hidden="true"></i> ' +
-    (ouvert ? (nb > 1 ? 'Masquer ces métiers' : 'Masquer ce métier') : (nb > 1 ? 'Montrer ces ' + cmvNombre(nb) + ' métiers' : 'Montrer ce métier')) + '</button>';
-  if (ouvert) {
+  return cmvCadreAPartHTML(titre, aide, nb, ouvert, 'data-cml="rares" ' + attr, function () {
     var vus = (etat.raresNb && etat.raresNb[cle]) || CMQV_METIERS_D_ABORD;
-    h += '<div class="' + (grille || '') + '" style="margin-top:.8rem">' + rares.slice(0, vus).map(rendreUn).join('') + '</div>' + cmvBoutonMetiersDePlus(nb - vus, 'data-cml="raresPlus" ' + attr);
-  }
-  return h + '</div>';
+    return '<div class="' + (grille || '') + '" style="margin-top:.8rem">' + liste.slice(0, vus).map(rendreUn).join('') + '</div>' + cmvBoutonMetiersDePlus(nb - vus, 'data-cml="raresPlus" ' + attr);
+  });
 }
+function cmvBlocPeuOffres(rares, etat, cle, rendreUn, grille) { return cmvBlocAPart('Métiers avec peu d’offres', CMV_AIDE_PEU_OFFRES, rares, etat, cle, rendreUn, grille); }
 cmvEnregistrerAction('rares', function (el, etat) { var k = el.getAttribute('data-cle'); etat.rares = etat.rares || {}; etat.rares[k] = !etat.rares[k]; });
 cmvEnregistrerAction('raresPlus', function (el, etat) { var k = el.getAttribute('data-cle'); etat.raresNb = etat.raresNb || {}; etat.raresNb[k] = (etat.raresNb[k] || CMQV_METIERS_D_ABORD) + CMV_METIERS_DE_PLUS; });
 
@@ -291,21 +296,25 @@ cmvEnregistrerAction('raresPlus', function (el, etat) { var k = el.getAttribute(
 var CMQV_METIERS_D_ABORD = 6;
 function cmvCartesMetiersLettres(lettres, etat) {
   var sep = cmlSeparerPeuOffres(gmSansEcartes(cmlMetiersPourLettres(lettres), function (x) { return x.metier.nom; }), cmvExerceDeja);
-  var liste = sep.courants;
+  // « Des situations concrètes » (consigne 1104) : après les réponses, les métiers dont les tâches correspondent passent devant.
+  var codeDe = function (x) { return x.metier.rome; };
+  sitPreparer(etat, 'q', 'q:' + String(lettres), sep.courants.slice(0, 200).map(codeDe));
+  var liste = sitListe(etat, 'q', sep.courants, codeDe), rares = sitListe(etat, 'q', sep.rares, codeDe);
   var carte = function (x, note, infos) {
     var niv = '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(x.niveau) + '</p>';
-    return cmvCarteMetier(x.metier, '<div class="cml-let">' + cmvLettres(x.lettres || '') + '</div>' + niv + (infos || ''), { retenir: 3, proposition: true, note: note });
+    return cmvCarteMetier(x.metier, '<div class="cml-let">' + cmvLettres(x.lettres || '') + '</div>' + niv + (infos || '') + sitCarteHTML(etat, 'q', x.metier.rome), { retenir: 3, proposition: true, note: note });
   };
-  var aPart = cmvBlocPeuOffres(sep.rares, etat, 'q', function (x) { return carte(x, null, cmvInfosPeuOffres(x.metier)); }, 'metier-cartes-grille');
+  var aPart = cmvBlocPeuOffres(rares, etat, 'q', function (x) { return carte(x, null, cmvInfosPeuOffres(x.metier)); }, 'metier-cartes-grille');
   // Consigne 1086 : niveau connu = les métiers sont rangés par niveau, sans changer leur ordre dans chaque groupe.
   var niveau = gmNiveauCourant();
   if (niveau !== null) {
     var lire = function (x) { return { nom: x.metier.nom, code: x.metier.rome, niveau: x.niveau || null }; };
-    return gmBlocNiveauHTML() + gmGroupesHTML('q', liste, lire, niveau, function (x, note) { return carte(x, note); }) + aPart + gmBlocEcartesHTML();
+    return gmBlocNiveauHTML() + sitBlocHTML(etat, 'q') + gmGroupesHTML('q', liste, lire, niveau, function (x, note) { return carte(x, note); }) + aPart + gmRencontrerHTML() + gmBlocEcartesHTML();
   }
+  liste = gmChefsEnDernier(liste, function (x) { return { nom: x.metier.nom, code: x.metier.rome }; }, gmParcours());
   var vus = liste.slice(0, etat.nbMetiersQ || CMQV_METIERS_D_ABORD);
-  var html = gmBlocNiveauHTML() + '<div class="metier-cartes-grille">' + vus.map(function (x) { return carte(x); }).join('') + '</div>';
-  return html + cmvBoutonMetiersDePlus(liste.length - vus.length, 'data-cml="plusMetiersQ"') + aPart + gmBlocEcartesHTML();
+  var html = gmBlocNiveauHTML() + sitBlocHTML(etat, 'q') + '<div class="metier-cartes-grille">' + vus.map(function (x) { return carte(x); }).join('') + '</div>';
+  return html + cmvBoutonMetiersDePlus(liste.length - vus.length, 'data-cml="plusMetiersQ"') + aPart + gmRencontrerHTML() + gmBlocEcartesHTML();
 }
 cmvEnregistrerAction('plusMetiersQ', function (el, etat) { etat.nbMetiersQ = (etat.nbMetiersQ || CMQV_METIERS_D_ABORD) + CMV_METIERS_DE_PLUS; });
 // « Comment vos réponses ont été lues » (consigne 499) : une ligne par lettre du code. Comptages : cmlChoixLus3 (logique.js). Jamais un jugement : chaque lettre est un goût de travail.

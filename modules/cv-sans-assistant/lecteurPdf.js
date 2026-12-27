@@ -2,8 +2,8 @@
    Module « Mettre mon CV en page, sans rien changer » : lecteur de PDF qui GARDE LES LIGNES.
    Chantier : docs/CHANTIER_CV_SANS_ASSISTANT_2026-10-22.md (section 4ter, essai 1).
 
-   Pourquoi un lecteur à part : lireFichierCV() (data/metiers.js) recolle tous les morceaux de texte d'un PDF avec une espace, donc tout le CV
-   devient UNE seule ligne ; il est partagé par d'autres parcours et n'est volontairement pas modifié ici.
+   Pourquoi un lecteur à part : lireFichierCV() (data/metiers.js) lit le PDF dans son ordre d'écriture (le prénom reste à côté du nom, ce qu'il faut pour les
+   repérer avant masquage) ; ici, la mise en page doit être reprise telle qu'on la voit : lecture par position, colonne après colonne.
 
    Ce fichier contient des fonctions PURES (testées par `npm test`, avec des morceaux de texte fabriqués) et une seule fonction qui touche pdf.js
    (csaLirePdfEnLignes, test navigateur). Un « morceau » est { s: texte, x, y, w, h } en points de page, y croissant vers le haut (comme pdf.js).

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : ce que vous ne voulez plus</title>
+<!-- Maquette de la consigne 1108 (26/12/2026). L'application réelle est chargée dans le cadre ci-dessous, avec des personnes inventées :
+     seul ce qui touche à « ce que vous ne voulez plus » est ajouté, et rien n'est enregistré. À ouvrir avec le serveur de développement. -->
+<style>
+  body { margin:0; font-family:system-ui, "Segoe UI", sans-serif; background:#e5e7eb; color:#111827; display:flex; flex-direction:column; height:100vh }
+  #reglages { background:#fff; border-bottom:2px solid #cbd5e1; padding:8px 12px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center }
+  #reglages[hidden], #ouvrir[hidden] { display:none }
+  .groupe { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+  .groupe b { font-size:.85rem }
+  button { font:inherit; font-size:.85rem; min-height:38px; padding:4px 10px; border:1px solid #2563eb; border-radius:8px; background:#fff; color:#1d4ed8; cursor:pointer }
+  button[aria-pressed="true"] { background:#1d4ed8; color:#fff }
+  #explication { flex:1 1 100%; margin:0; font-size:.9rem }
+  #ouvrir { position:fixed; right:10px; bottom:10px; z-index:5 }
+  #cadre { flex:1; min-height:0; display:flex; justify-content:center }
+  iframe { border:0; width:100%; height:100%; background:#fff }
+  iframe.telephone { width:375px; border:2px solid #111827 }
+  #attente { position:fixed; top:50%; left:0; right:0; text-align:center; font-size:1.1rem }
+</style>
+</head>
+<body>
+<div id="reglages">
+  <div class="groupe"><b>Les métiers concernés</b>
+    <button type="button" data-v="A" aria-pressed="true">A. Les mettre à part (recommandé)</button>
+    <button type="button" data-v="B" aria-pressed="false">B. Les signaler sur place</button>
+    <button type="button" data-v="C" aria-pressed="false">C. Les ranger derrière un bouton</button>
+  </div>
+  <div class="groupe"><b>Personne inventée</b>
+    <button type="button" data-p="menage" aria-pressed="true">CV : ménage</button>
+    <button type="button" data-p="vente" aria-pressed="false">CV : vente</button>
+    <button type="button" data-p="choix" aria-pressed="false">Sans CV : des choix</button>
+  </div>
+  <div class="groupe">
+    <button type="button" id="telephone" aria-pressed="false">Téléphone</button>
+    <button type="button" id="sombre" aria-pressed="false">Mode sombre</button>
+    <button type="button" id="fermer" aria-label="Fermer la barre de la maquette">✕ Fermer</button>
+  </div>
+  <p id="explication"></p>
+</div>
+<div id="cadre"><iframe id="app" src="../index.html" title="Application"></iframe></div>
+<button type="button" id="ouvrir" hidden>Réglages de la maquette</button>
+<p id="attente">Préparation de la maquette…</p>
+
+<script>
+var PERSONNES = {
+  menage: { experiences: [{ poste: 'Femme de ménage' }], competencesCV: ['Passer la serpillière', 'Faire les lits', 'Repasser le linge', 'Faire les courses', 'Ponctualité'], actions: [], activites: [], environnement: [] },
+  vente: { experiences: [{ poste: 'Vendeuse' }], competencesCV: ['Mettre en rayon', 'Rendre la monnaie', 'Servir les clients', 'Prendre les commandes'], actions: [], activites: [], environnement: [] },
+  choix: { experiences: [], competencesCV: [], actions: ['accompagner', 'soigner', 'nettoyer'], activites: ['personnes_agees', 'patients'], environnement: [] }
+};
+var TEXTES = {
+  A: 'Touchez un élément dans le bloc « Ce que vous ne voulez plus ». A : les métiers concernés descendent dans un groupe à part, en bas, avec la raison écrite.',
+  B: 'B : les métiers concernés restent à leur place, avec un avertissement sur la carte.',
+  C: 'C : les métiers concernés sont rangés derrière un bouton « Voir les métiers mis de côté ».'
+};
+var variante = 'A', personne = 'menage', sombre = false, pret = false;
+var cadre = document.getElementById('app');
+
+// ---- Ce qui suit s'exécute DANS l'application (c'est l'ébauche du code à écrire).
+function installer() {
+  var st = document.createElement('style');
+  st.textContent = '.mc-refus-bloc .mc-puces{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.4rem}.mc-refus-bloc .mc-puces .btn{min-height:44px;text-align:left}' +
+    '.mc-refus{border:1px solid var(--warning-border);background:var(--warning-bg-subtle);border-radius:6px;padding:.35rem .6rem;color:var(--text-strong);font-size:.92rem}';
+  document.head.appendChild(st);
+  window._mqRefus = []; window._mqVoir = false;
+  var e = echapperAttribut;
+
+  function proposes() { return metiersRecommandes().concat(pistesRecommandees()); }
+  function conditionsDe(f) { return (f && f.rome && CONDITIONS_ROME.parCode[f.rome]) || []; }
+  function tachesDe(f) { return ((f && f.rome && _tachesMetiers.parCode[f.rome]) || []).map(function (x) { return _tachesMetiers.taches[x[0]]; }); }
+  function demande(f, cle) { return cle.indexOf('t:') === 0 ? tachesDe(f).indexOf(cle.slice(2)) !== -1 : conditionsDe(f).indexOf(cle) !== -1; }
+  function libelle(cle) { return cle.indexOf('t:') === 0 ? cle.slice(2) : CONDITIONS_ROME.libelles[cle]; }
+  function concerne(nom) { var f = metierParNom(nom); return window._mqRefus.filter(function (c) { return demande(f, c); }); }
+
+  function puce(cle, fiches) {
+    var oui = window._mqRefus.indexOf(cle) !== -1, nb = fiches.filter(function (f) { return demande(f, cle); }).length;
+    if (!nb && !oui) { return ''; }
+    return '<button type="button" class="btn btn-sm ' + (oui ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + oui + '" data-mq="' + e(cle) + '">' +
+      (oui ? '<i class="bi bi-check-lg" aria-hidden="true"></i> ' : '') + e(libelle(cle)) + ' (' + nb + ')</button>';
+  }
+  function famille(titre, puces) { return puces ? '<p class="mc-sous">' + titre + '</p><div class="mc-puces">' + puces + '</div>' : ''; }
+  function bloc() {
+    var fiches = proposes().map(metierParNom).filter(Boolean), profil = construireProfil(), taches = [];
+    // Les tâches proposées à refuser sont celles que ses propres mots désignent : une liste courte et personnelle.
+    fiches.forEach(function (f) { raisonsDuMetier(profil, f).lignes.forEach(function (l) { if (l.cat === 'tache' && taches.indexOf(l.quoi) === -1) { taches.push(l.quoi); } }); });
+    var h = famille('Dans ce que vous avez déjà fait', taches.map(function (t) { return puce('t:' + t, fiches); }).join('')) +
+      CMA_CONDITIONS_GROUPES.concat([CMA_CONDITIONS_LIEUX]).map(function (g) { return famille(g.titre, g.ids.map(function (id) { return puce(id, fiches); }).join('')); }).join('');
+    return '<div class="cml-bloc mc-refus-bloc"><h3>Ce que vous ne voulez plus</h3><p class="mb-2">Touchez ce que vous ne voulez plus, ou ne pouvez plus faire. Pas besoin de dire pourquoi. Aucun métier n’est supprimé. Entre parenthèses : le nombre de métiers concernés.</p>' +
+      h + '<p class="cml-note mb-0">Les fiches officielles ne disent pas tout. Avant de choisir, vérifiez avec une personne du métier.</p></div>';
+  }
+
+  var niveauDorigine = gmBlocNiveauHTML;
+  window.gmBlocNiveauHTML = function () { return niveauDorigine.apply(this, arguments) + bloc(); };
+
+  var carteDorigine = carteMetierResumeHTML;
+  window.carteMetierResumeHTML = function (nom) {
+    var h = carteDorigine.apply(this, arguments), c = concerne(nom);
+    if (!c.length) { return h; }
+    var mention = '<div class="mc-refus"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Vous n’en voulez plus, et sa fiche l’indique\u00a0: ' + c.map(function (x) { return e(libelle(x)); }).join(' ; ') + '.</div>';
+    return h.replace('<div class="metier-carte-explique">', mention + '<div class="metier-carte-explique">');
+  };
+
+  var groupesDorigine = gmGroupesHTML;
+  window.gmGroupesHTML = function (cle, elements, lire, niveau, carte, grille) {
+    if (cle !== 'projet' || window._mqVariante === 'B' || !window._mqRefus.length) { return groupesDorigine.apply(this, arguments); }
+    var gardes = [], cotes = [];
+    elements.forEach(function (x) { (concerne(lire(x).nom).length ? cotes : gardes).push(x); });
+    var h = groupesDorigine.call(this, cle, gardes, lire, niveau, carte, grille);
+    if (!cotes.length) { return h; }
+    if (gardes.length < 4) { h = '<p class="small mc-avis-liste" role="note">Il reste peu de métiers avec ces choix. Ajoutez ce que vous savez faire ou aimeriez faire, ou retirez un choix.</p>' + h; }
+    var cartes = '<div class="metier-cartes-grille">' + cotes.map(function (x) {
+      return carte(x, _cmNomsExerces().indexOf(lire(x).nom) !== -1 ? 'Vous avez déjà exercé ce métier.' : '');
+    }).join('') + '</div>';
+    var titre = '<h3 class="metier-groupe-titre">Ils demandent ce que vous ne voulez plus <span class="metier-groupe-nb">' + cotes.length + '</span></h3>';
+    if (window._mqVariante === 'C') {
+      return h + '<div class="metier-groupe"><button type="button" class="btn btn-outline-secondary" data-mq-voir="1" aria-expanded="' + !!window._mqVoir + '">' +
+        '<i class="bi bi-chevron-' + (window._mqVoir ? 'up' : 'down') + '" aria-hidden="true"></i> ' + (window._mqVoir ? 'Refermer' : 'Voir') + ' les métiers mis de côté (' + cotes.length + ')</button>' +
+        (window._mqVoir ? titre + cartes : '') + '</div>';
+    }
+    return h + '<div class="metier-groupe">' + titre + '<p class="metier-groupe-aide">Ils sont toujours là, si vous voulez les regarder.</p>' + cartes + '</div>';
+  };
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-mq], [data-mq-voir]');
+    if (!b) { return; }
+    if (b.hasAttribute('data-mq-voir')) { window._mqVoir = !window._mqVoir; }
+    else {
+      var c = b.getAttribute('data-mq'), i = window._mqRefus.indexOf(c);
+      if (i === -1) { window._mqRefus.push(c); } else { window._mqRefus.splice(i, 1); }
+    }
+    var y = window.scrollY;
+    pageRevelation(true);
+    window.scrollTo(0, y);
+  });
+}
+
+function redessiner() {
+  if (!pret) { return; }
+  var w = cadre.contentWindow;
+  w.eval('window._mqVariante = ' + JSON.stringify(variante) + '; window._mqVoir = false; pageRevelation(true);');
+  document.getElementById('explication').textContent = TEXTES[variante];
+}
+
+function montrer() {
+  if (!pret) { return; }
+  var w = cadre.contentWindow;
+  w.eval('window._mqVariante = ' + JSON.stringify(variante) + ';' +
+    'Object.assign(dossier, ' + JSON.stringify(PERSONNES[personne]) + ');' +
+    'dossier.formations = [{ niveau: "Sans diplôme", intitule: "", annee: "" }];' +
+    'dossier.metiersAjoutes = []; dossier.metiersExclus = []; dossier.loisirs = [];' +
+    '_cmEtat.a = {}; _cmEtat.b = {}; window._mqRefus = []; window._mqVoir = false;' +
+    'invaliderCacheMetiersRecommandes(); invaliderCachePistes(); pageRevelation(true);');
+  w.document.documentElement[sombre ? 'setAttribute' : 'removeAttribute']('data-theme', 'sombre');
+  setTimeout(function () {
+    var entete = w.document.querySelector('[data-bloc-toggle="metiers"]');
+    if (entete && entete.getAttribute('aria-expanded') !== 'true') { entete.click(); }
+    setTimeout(function () { var g = w.document.querySelector('.metier-groupe'); if (g) { g.scrollIntoView(); } }, 300);
+  }, 100);
+  document.getElementById('explication').textContent = TEXTES[variante];
+}
+
+function demarrer() {
+  var w = cadre.contentWindow;
+  if (!w || typeof w.naviguerVers !== 'function' || typeof w.chargerRepertoireElargi !== 'function' || w.document.readyState !== 'complete') { setTimeout(demarrer, 300); return; }
+  setTimeout(function () {
+    w.chargerRepertoireElargi(function () {
+      w.eval('(' + installer.toString() + ')()');
+      w.eval('naviguerVers("revelation")');
+      pret = true;
+      document.getElementById('attente').hidden = true;
+      montrer();
+    });
+  }, 1500);
+}
+
+function presser(attribut, bouton) {
+  [].slice.call(document.querySelectorAll('[' + attribut + ']')).forEach(function (x) { x.setAttribute('aria-pressed', x === bouton); });
+}
+document.getElementById('reglages').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b) { return; }
+  if (b.dataset.v) { variante = b.dataset.v; presser('data-v', b); redessiner(); }
+  else if (b.dataset.p) { personne = b.dataset.p; presser('data-p', b); montrer(); }
+  else if (b.id === 'telephone') { var t = cadre.classList.toggle('telephone'); b.setAttribute('aria-pressed', t); }
+  else if (b.id === 'sombre') { sombre = !sombre; b.setAttribute('aria-pressed', sombre); cadre.contentWindow.document.documentElement[sombre ? 'setAttribute' : 'removeAttribute']('data-theme', 'sombre'); }
+  else if (b.id === 'fermer') { document.getElementById('reglages').hidden = true; document.getElementById('ouvrir').hidden = false; }
+});
+document.getElementById('ouvrir').addEventListener('click', function () { document.getElementById('reglages').hidden = false; this.hidden = true; });
+demarrer();
+</script>
+</body>
+</html>

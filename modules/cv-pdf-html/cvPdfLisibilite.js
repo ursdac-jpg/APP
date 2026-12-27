@@ -35,12 +35,23 @@ function _lisibiliteDecision(texteHex, fondsHex, seuil) {
 }
 
 // Un point est-il dans la forme (clip-path polygon(...) d'une boite w x h) ? Les autres formes (inset, cercle...) comptent comme la boite entiere.
+var _lisibFormesLues = new Map();
+function _lisibilitePoints(clip, w, h) {
+  var cle = clip + '|' + w + '|' + h;
+  if (_lisibFormesLues.has(cle)) { return _lisibFormesLues.get(cle); }
+  var m = String(clip || '').trim().match(/^polygon\((.*)\)$/i), longueur = _lisibFn('_texteHorsLongueur'), jetons = _lisibFn('_texteHorsJetons'), pts = null;
+  if (m && longueur && jetons) {
+    pts = m[1].split(/,(?![^(]*\))/).map(function (p) { var q = jetons(p.trim()); return q.length === 2 ? [longueur(q[0], w), longueur(q[1], h)] : null; });
+    if (pts.length < 3 || pts.some(function (p) { return !p; })) { pts = null; }
+  }
+  if (_lisibFormesLues.size > 500) { _lisibFormesLues.clear(); }
+  _lisibFormesLues.set(cle, pts);
+  return pts;
+}
 function _lisibiliteDansForme(clip, w, h, x, y) {
   if (x < 0 || y < 0 || x > w || y > h) { return false; }
-  var m = String(clip || '').trim().match(/^polygon\((.*)\)$/i), longueur = _lisibFn('_texteHorsLongueur'), jetons = _lisibFn('_texteHorsJetons'), dedans = _lisibFn('_compoDansForme');
-  if (!m || !longueur || !jetons || !dedans) { return true; }
-  var pts = m[1].split(/,(?![^(]*\))/).map(function (p) { var q = jetons(p.trim()); return q.length === 2 ? [longueur(q[0], w), longueur(q[1], h)] : null; });
-  if (pts.length < 3 || pts.some(function (p) { return !p; })) { return true; }
+  var pts = _lisibilitePoints(clip, w, h), dedans = _lisibFn('_compoDansForme');
+  if (!pts || !dedans) { return true; }
   return dedans({ poly: pts }, x, y);
 }
 
@@ -70,6 +81,14 @@ function _lisibiliteDegradeA(img, t) {
 // ------------------------------------------------------------------------------------------------------------------------------
 var _LISIB_HORS = '.tete-hors, .tete-hors-env, .tete-hors-colonne, .compo-z, .croi-z, .formes-deco, .forme-deco-edition, .marque-page, .poignees-cv, .poi-l, .poi-h, script, style';
 
+// « Mise en page » : les suggestions se cherchent une fois le résultat affiché. Lancé par la fenêtre de l'application, qui reste là même si l'aperçu est refait entre-temps.
+function _pdfSuggestionsPlusTard(cadre) {
+  setTimeout(function () {
+    var vivant = cadre && cadre.frameElement && cadre.frameElement.isConnected, zone = vivant ? null : document.querySelector('#zonePdfInlineCV iframe');
+    var w = vivant ? cadre : (zone && zone.contentWindow);
+    if (w && typeof w._pdfSuggestionsApresCalcul === 'function') { w._pdfSuggestionsApresCalcul(); }
+  }, 60);
+}
 function _lisibiliteGarder(pageEl) {
   try { _lisibiliteGarderCorps(pageEl); } catch (e) { /* un plus : jamais bloquer l'affichage du CV */ }
 }
@@ -110,6 +129,7 @@ function _lisibiliteGarderCorps(pageEl) {
       row.style.setProperty('flex-direction', 'column'); row.style.setProperty('gap', '0'); row.style.setProperty('align-items', 'flex-start'); row.style.setProperty('max-width', Math.max(40, Math.floor(droiteCol - left - 8)) + 'px'); row.setAttribute('data-lisib-place', '1');
     });
   }
+  if (vue.__cvCalculEnCours) { return; }   // calcul de taille en cours : seules les places (ci-dessus) changent les hauteurs, les couleurs seront posées à la fin
   var marcheur = doc.createTreeWalker(pageEl, 4, null, false), n, parElement = [];
   while ((n = marcheur.nextNode())) {
     if (!/\S/.test(n.nodeValue)) { continue; }
@@ -122,6 +142,36 @@ function _lisibiliteGarderCorps(pageEl) {
     enregistre.items.push(q);
   }
   var decisions = [];
+  var lus = new Map(), melanges = new Map();
+  function composerUneFois(a, b) {
+    var cle = a + '/' + b, v = melanges.get(cle);
+    if (v === undefined) { v = composer(a, b); melanges.set(cle, v); }
+    return v;
+  }
+  function lireElement(e) {
+    var info = lus.get(e); if (info) { return info; }
+    var se = vue.getComputedStyle(e), degr = _lisibiliteCouleursDegrade(se.backgroundImage);
+    info = { degr: degr, fond: se.backgroundColor, inconnu: false, couches: [] };
+    if (parseFloat(se.opacity) < 1 || (se.mixBlendMode && se.mixBlendMode !== 'normal') || (se.filter && se.filter !== 'none')) { info.inconnu = true; }
+    if (se.backgroundImage && se.backgroundImage !== 'none' && !degr.length) { info.inconnu = true; }
+    ['::before', '::after'].forEach(function (ps) {
+      var s2 = vue.getComputedStyle(e, ps); if (!s2 || s2.content === 'none') { return; }
+      var c2 = cssRgba(s2.backgroundColor), degr2 = _lisibiliteCouleursDegrade(s2.backgroundImage), visible = (c2 && c2[3] > 0) || (s2.backgroundImage && s2.backgroundImage !== 'none');
+      if (!visible) { return; }
+      var w2 = parseFloat(s2.width), h2 = parseFloat(s2.height);
+      if (isFinite(w2) && isFinite(h2) && (w2 < 30 || h2 < 30)) { return; }   // petite puce ou filet decoratif
+      // un ::before dessine un fond SOUS le texte (forme decoupee d'un bandeau) : sa boite, sa forme et sa couleur sont lues telles qu'affichees ; un ::after (au-dessus du texte) reste inconnu
+      var l2 = parseFloat(s2.left), t2 = parseFloat(s2.top);
+      if (ps === '::before' && s2.position === 'absolute' && isFinite(w2) && isFinite(h2) && isFinite(l2) && isFinite(t2) && (s2.backgroundImage === 'none' || degr2.length) && (!s2.mixBlendMode || s2.mixBlendMode === 'normal') && parseFloat(s2.opacity) >= 1) {
+        var er = e.getBoundingClientRect();
+        info.couches.push({ e: e, x: (er.left - pr.left) / k + l2, y: (er.top - pr.top) / k + t2, w: w2, h: h2, clip: s2.clipPath, couleurs: degr2.length ? degr2 : [s2.backgroundColor], img: degr2.length ? s2.backgroundImage : '' });
+        return;
+      }
+      info.inconnu = true;
+    });
+    lus.set(e, info);
+    return info;
+  }
   // les couleurs du fond d'une couche a la hauteur `y` de la page : la couleur exacte d'un degrade vertical simple, sinon toutes ses couleurs (cas prudent d'avant)
   function aLaHauteur(couche, y) {
     var u = couche.img && couche.h > 0 ? _lisibiliteDegradeA(couche.img, (y - couche.y) / couche.h) : '';
@@ -133,31 +183,13 @@ function _lisibiliteGarderCorps(pageEl) {
     var texteHex = hexDe(st.webkitTextFillColor && cssRgba(st.webkitTextFillColor) ? st.webkitTextFillColor : st.color);
     // couches derriere le texte : les ancetres (du plus exterieur au plus interieur), jamais plus de ce qu'on comprend
     var chaine = []; for (var e = p; e && e !== pageEl; e = e.parentElement) { chaine.unshift(e); }
-    var inconnu = false, couches = [];
-    chaine.forEach(function (e) {
-      var se = vue.getComputedStyle(e);
-      if (parseFloat(se.opacity) < 1 || (se.mixBlendMode && se.mixBlendMode !== 'normal') || (se.filter && se.filter !== 'none')) { inconnu = true; }
-      if (se.backgroundImage && se.backgroundImage !== 'none' && !_lisibiliteCouleursDegrade(se.backgroundImage).length) { inconnu = true; }
-      ['::before', '::after'].forEach(function (ps) {
-        var s2 = vue.getComputedStyle(e, ps); if (!s2 || s2.content === 'none') { return; }
-        var c2 = cssRgba(s2.backgroundColor), degr2 = _lisibiliteCouleursDegrade(s2.backgroundImage), visible = (c2 && c2[3] > 0) || (s2.backgroundImage && s2.backgroundImage !== 'none');
-        if (!visible) { return; }
-        var w2 = parseFloat(s2.width), h2 = parseFloat(s2.height);
-        if (isFinite(w2) && isFinite(h2) && (w2 < 30 || h2 < 30)) { return; }   // petite puce ou filet decoratif
-        // un ::before dessine un fond SOUS le texte (forme decoupee d'un bandeau) : sa boite, sa forme et sa couleur sont lues telles qu'affichees ; un ::after (au-dessus du texte) reste inconnu
-        var l2 = parseFloat(s2.left), t2 = parseFloat(s2.top);
-        if (ps === '::before' && s2.position === 'absolute' && isFinite(w2) && isFinite(h2) && isFinite(l2) && isFinite(t2) && (s2.backgroundImage === 'none' || degr2.length) && (!s2.mixBlendMode || s2.mixBlendMode === 'normal') && (!s2.filter || s2.filter === 'none')) {
-          var er = e.getBoundingClientRect();
-          couches.push({ e: e, x: (er.left - pr.left) / k + l2, y: (er.top - pr.top) / k + t2, w: w2, h: h2, clip: s2.clipPath, couleurs: degr2.length ? degr2 : [s2.backgroundColor], img: degr2.length ? s2.backgroundImage : '' });
-          return;
-        }
-        inconnu = true;
-      });
-    });
+    var inconnu = false, couches = [], infos = chaine.map(lireElement);
+    infos.forEach(function (info) { if (info.inconnu) { inconnu = true; } info.couches.forEach(function (cc) { couches.push(cc); }); });
     if (inconnu) { return; }
     // Texte de l'en-tete a deux tons : la partie qui sort de la forme est deja reprise par la copie `.tete-hors` (couleur du bandeau) ; seuls les points DANS une couche coloree comptent.
     var teteP = p.closest('.tete'), deuxTons = !!(teteP && !teteP.classList.contains('tete-vide') && String(vue.getComputedStyle(teteP).getPropertyValue('--hors-actif')).trim() === '1');
-    var fondsTotal = [], fondsCouleur = [], fondsForme = [];
+    var fondsTotal = [], fondsCouleur = [], fondsForme = [], vus = new Map();   // vus : des points posés sur les mêmes couches donnent les mêmes fonds, calculés une fois
+    var ajouter = function (liste, valeurs) { valeurs.forEach(function (v) { if (liste.indexOf(v) === -1) { liste.push(v); } }); };
     o.items.forEach(function (q) {
       // une grille de points sur le texte (5 en largeur, 3 en hauteur) : un texte a cheval sur le bord d'une forme est vu des deux cotes
       var gx = [], gy = [], i2, j2;
@@ -165,22 +197,25 @@ function _lisibiliteGarderCorps(pageEl) {
       for (j2 = 0; j2 < 3; j2++) { gy.push((q.top + q.height * (0.25 + 0.25 * j2) - pr.top) / k); }
       var pointsXY = []; gy.forEach(function (yy) { gx.forEach(function (xx) { pointsXY.push([xx, yy]); }); });
       pointsXY.forEach(function (pt) {
-        var x = pt[0], y = pt[1], dansBandeau = false;
-        var fonds = [base];
-        if (colonne && _lisibiliteDansForme(colonne.clip, colonne.w, colonne.h, x - colonne.x, y - colonne.y)) {
-          fonds = aLaHauteur(colonne, y).map(function (c) { return composer(base, c); });
-        }
-        chaine.forEach(function (e) {
-          var se = vue.getComputedStyle(e), degr = _lisibiliteCouleursDegrade(se.backgroundImage);
-          if (degr.length) { fonds = degr.map(function (c) { return composer(fonds[0], c); }); }
-          else { fonds = fonds.map(function (f) { return composer(f, se.backgroundColor); }); }
-          couches.forEach(function (cc) {
-            if (cc.e === e && _lisibiliteDansForme(cc.clip, cc.w, cc.h, x - cc.x, y - cc.y)) { var dessous = fonds[0]; fonds = aLaHauteur(cc, y).map(function (c) { return composer(dessous, c); }); dansBandeau = true; }
+        var x = pt[0], y = pt[1];
+        var dansColonne = !!(colonne && _lisibiliteDansForme(colonne.clip, colonne.w, colonne.h, x - colonne.x, y - colonne.y));
+        var couleursColonne = dansColonne ? aLaHauteur(colonne, y) : null;
+        var touchees = couches.map(function (cc) { return _lisibiliteDansForme(cc.clip, cc.w, cc.h, x - cc.x, y - cc.y) ? aLaHauteur(cc, y) : null; });
+        var cle = (couleursColonne ? couleursColonne.join(';') : '-') + '|' + touchees.map(function (c) { return c ? c.join(';') : '-'; }).join('|');
+        if (vus.has(cle)) { return; }
+        vus.set(cle, true);
+        var fonds = dansColonne ? couleursColonne.map(function (c) { return composerUneFois(base, c); }) : [base], dansBandeau = false, rang = 0;
+        infos.forEach(function (info) {
+          if (info.degr.length) { fonds = info.degr.map(function (c) { return composerUneFois(fonds[0], c); }); }
+          else { fonds = fonds.map(function (f) { return composerUneFois(f, info.fond); }); }
+          info.couches.forEach(function () {
+            var c = touchees[rang++];
+            if (c) { var dessous = fonds[0]; fonds = c.map(function (x2) { return composerUneFois(dessous, x2); }); dansBandeau = true; }
           });
         });
-        fondsTotal = fondsTotal.concat(fonds);
-        if (fonds.length !== 1 || fonds[0] !== base) { fondsCouleur = fondsCouleur.concat(fonds); }
-        if (dansBandeau) { fondsForme = fondsForme.concat(fonds); }
+        ajouter(fondsTotal, fonds);
+        if (fonds.length !== 1 || fonds[0] !== base) { ajouter(fondsCouleur, fonds); }
+        if (dansBandeau) { ajouter(fondsForme, fonds); }
       });
     });
     // Texte a deux tons : seule la partie DANS la forme du bandeau est jugee ici (la colonne coloree de la page, par exemple le beige de « Colonne claire », ne compte pas : la partie qui sort du bandeau

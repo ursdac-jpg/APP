@@ -147,6 +147,8 @@ test('chaque fiche offre au moins un choix dans les trois questions du parcours'
   assert.deepEqual(vides, []);
 });
 
+// Consigne 1115 : un métier du textile ne porte pas « matériaux » (bois, métal, béton), même écrit à la main (data/metiers.js).
+const sansMateriauxDuTextile = (m, l) => (l.includes('tissus_vetements') && !/vannier|canneur|rempailleur|tapissier|décorateur/i.test(m.nom) ? l.filter((x) => x !== 'materiaux') : l);
 test('une fiche du ROME qui a une seconde description écrite la porte comme une fiche à la main (listes écrites + signature du ROME)', () => {
   const { DESCRIPTIONS_ECRITES } = require('../data/descriptionsEcrites.js');
   const ids = Object.keys(DESCRIPTIONS_ECRITES);
@@ -155,9 +157,16 @@ test('une fiche du ROME qui a une seconde description écrite la porte comme une
   ids.forEach((id) => {
     const m = baseMetiers.find((x) => x.id === id), d = DESCRIPTIONS_ECRITES[id];
     if (!m || m.niveau !== 'rome') { fautifs.push(id + ' : fiche du ROME introuvable'); return; }
-    if (JSON.stringify(m.actions) !== JSON.stringify(d.actions) || JSON.stringify(m.activites) !== JSON.stringify(d.activites) || JSON.stringify(m.environnement) !== JSON.stringify(d.environnement)) { fautifs.push(id + ' : listes différentes'); }
+    if (JSON.stringify(m.actions) !== JSON.stringify(d.actions) || JSON.stringify(m.activites) !== JSON.stringify(sansMateriauxDuTextile(m, d.activites)) || JSON.stringify(m.environnement) !== JSON.stringify(d.environnement)) { fautifs.push(id + ' : listes différentes'); }
     if (!m.signatureRome) { fautifs.push(id + ' : pas de seconde signature'); }
     ['actions', 'activites', 'environnement'].forEach((c) => { if (!d[c].length) { fautifs.push(id + ' : liste vide ' + c); } });
   });
   assert.deepEqual(fautifs, []);
+});
+
+test('consigne 1115 : ni « matériaux » sur la couture, ni animaux sur des médecins', () => {
+  const porte = (nom, id) => { const m = baseMetiers.find((x) => x.nom === nom); return [m, m.signatureRome].filter(Boolean).some((l) => l.activites.includes(id)); };
+  ['Couturier', 'Maroquinier', 'Sellier'].forEach((nom) => assert.equal(porte(nom, 'materiaux'), false, nom));
+  ['Ostéopathe', 'Chiropracteur', 'Stomatologue'].forEach((nom) => assert.equal(porte(nom, 'animaux_compagnie'), false, nom));
+  assert.equal(porte('Vannier', 'materiaux'), true);
 });

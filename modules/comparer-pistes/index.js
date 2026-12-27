@@ -483,7 +483,7 @@ function _comparerPanneauValiderNotePiste(id) {
 // une seule source de verite pour le sac).
 function _comparerPanneauAjouterPisteLibre() {
   var champ = (typeof document !== 'undefined') ? document.getElementById('panneauComparerPanier').querySelector('[data-cp-panneau-nouvelle-piste]') : null;
-  if (!champ) { return; }
+  if (!champ || caseVideASignaler(champ, 'Ajouter')) { return; }
   var nom = champ.value.trim();
   if (!nom) { return; }
   comparerPanierAjouter(nom);

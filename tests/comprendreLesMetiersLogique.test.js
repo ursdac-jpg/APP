@@ -379,7 +379,7 @@ test('entrée 2 (consigne 488) : des choix que la base ne retrouve dans aucun m�
   assert.deepEqual(L.cmlEntree2Metiers({ actions: ['choix_inconnu_1', 'choix_inconnu_2'] }), []);
 });
 
-test('entrée 2 : maximum de choix par page, phrase « choix très variés » au-delà de 20, rien sans choix', () => {
+test('entrée 2 : maximum de choix par page, question « ce qui compte le plus » dès 16 choix, rien sans choix', () => {
   assert.deepEqual(L.CML_MAX_CHOIX, { actions: 16, activites: 16, environnement: 12 });
   const trop = { actions: Array(30).fill('x').map((x, i) => x + i), activites: Array(30).fill('y').map((x, i) => x + i), environnement: Array(30).fill('z').map((x, i) => x + i) };
   const profil = L.cmlEntree2Profil(trop);
@@ -390,7 +390,8 @@ test('entrée 2 : maximum de choix par page, phrase « choix très variés » au
   const vingtEtUn = { actions: Array(10).fill('a').map((x, i) => x + i), activites: Array(8).fill('b').map((x, i) => x + i), environnement: ['c1', 'c2', 'c3'] };
   assert.equal(L.cmlEntree2NombreChoix(vingtEtUn), 21);
   assert.equal(L.cmlEntree2ChoixVaries(vingtEtUn), true);
-  assert.equal(L.cmlEntree2ChoixVaries({ actions: Array(20).fill('a').map((x, i) => x + i) }), false, 'vingt choix : pas encore');
+  assert.equal(L.cmlEntree2ChoixVaries({ actions: Array(15).fill('a').map((x, i) => x + i) }), false, 'quinze choix : pas encore');
+  assert.equal(L.cmlEntree2ChoixVaries({ actions: Array(16).fill('a').map((x, i) => x + i) }), true, 'seize choix : la question apparaît');
   assert.deepEqual(L.cmlEntree2Metiers({}), []);
   assert.deepEqual(L.cmlEntree2Metiers(null), []);
 });
@@ -781,4 +782,58 @@ test('ordre des tâches classé à la main : chaque code suit scripts/importRome
   });
   var sans = Object.keys(CP.parCode).filter(function (c) { return CP.parCode[c].length && !classes[c]; });
   assert.deepEqual(sans, [], 'codes sans ordre classé à la main : les ajouter dans scripts/importRome/ordreTaches.txt');
+});
+
+test('consigne 1152 : un métier qui enseigne une matière demande que la personne ait montré cette matière', () => {
+  const prof = { actions: ['former', 'expliquer_presenter'], activites: ['instruments_objets_art', 'adolescents'] };
+  const auto = { actions: ['former', 'conduire'], activites: ['vehicules', 'adolescents'] };
+  const sport = { actions: ['former', 'accompagner'], activites: ['sportifs', 'clients'] };
+  const envies = { actions: ['former', 'organiser'], activites: ['adolescents'], environnement: ['ecole_formation'] };
+  [prof, auto, sport].forEach((m) => assert.equal(L.cmlMatiereAbsente(m, envies), true));
+  assert.equal(L.cmlMatiereAbsente({ actions: ['former', 'creer'], activites: ['instruments_objets_art'] }, { actions: ['former', 'creer'] }), false);
+  assert.equal(L.cmlMatiereAbsente(prof, { actions: ['former', 'creer'] }), true);
+  assert.equal(L.cmlMatiereAbsente(auto, { activites: ['vehicules'] }), false);
+  assert.equal(L.cmlMatiereAbsente(sport, { environnement: ['salle_sport'] }), false);
+  // Sans matière, ou quand enseigner n'est pas le cœur du métier : rien n'est retiré.
+  assert.equal(L.cmlMatiereAbsente({ actions: ['former'], activites: ['adolescents', 'ordinateur'] }, envies), false);
+  assert.equal(L.cmlMatiereAbsente({ actions: ['reparer', 'former'], activites: ['machines'] }, envies), false);
+});
+
+test('consigne 1153 : la matière d’un métier qui parle compte comme montrée', () => {
+  const prof = { actions: ['former'], activites: ['instruments_objets_art', 'adolescents'] };
+  const choix = { actions: ['former'], activites: ['adolescents'], environnement: [] };
+  assert.equal(L.cmlMatiereAbsente(prof, L.cmlMatieresMontrees(choix, [])), true);
+  assert.equal(L.cmlMatiereAbsente(prof, L.cmlMatieresMontrees(choix, [{ activites: ['instruments_objets_art'] }])), false);
+});
+
+test('consigne 1155 : chaque priorité se voit en tête, aucun métier retiré', () => {
+  const liste = [['garde', ['enfants', 'accompagner']], ['creche', ['enfants', 'accompagner']], ['aide', ['enfants', 'accompagner']],
+    ['ecole', ['enfants', 'accompagner']], ['auxiliaire', ['enfants', 'accompagner']], ['cuisinier', ['cuisiner']], ['commis', ['cuisiner']], ['caisse', []]];
+  const tri = L.cmlTrierParPriorites(liste, ['enfants', 'cuisiner', 'accompagner'], (m) => m[1]).map((m) => m[0]);
+  assert.deepEqual(tri, ['garde', 'cuisinier', 'creche', 'commis', 'aide', 'ecole', 'auxiliaire', 'caisse']);
+  assert.equal(tri.length, liste.length);
+});
+
+test('consigne 1155 : c’est le cœur du métier qui représente une priorité', () => {
+  const aide = { nom: 'aide', actions: ['accompagner', 'cuisiner'], activites: ['familles'], environnement: ['domicile'] };
+  const garde = { nom: 'garde', actions: ['accompagner'], activites: ['enfants'], environnement: ['domicile'] };
+  const commis = { nom: 'commis', actions: ['cuisiner'], activites: ['aliments'], environnement: ['cuisine'] };
+  const creche = { nom: 'creche', actions: ['accompagner'], activites: ['enfants'], environnement: ['social_creche'] };
+  const communes = (m) => [].concat(m.actions, m.activites);
+  const tri = L.cmlTrierParPriorites([garde, creche, aide, commis], ['cuisiner', 'accompagner'], communes, (m) => m).map((m) => m.nom);
+  // « aide » retrouve les deux et reste devant ; la cuisine n’en est pas le cœur : « commis » vient juste après.
+  assert.deepEqual(tri, ['aide', 'commis', 'garde', 'creche']);
+  assert.deepEqual(L.cmlCoeur(commis), ['cuisiner', 'aliments', 'cuisine']);
+});
+
+test('consigne 1156 : la matière choisie passe devant ; sans matière précise, rien ne recule', () => {
+  const art = { actions: ['creer'], activites: ['instruments_objets_art'], environnement: [] };
+  const chocolat = { actions: ['cuisiner', 'creer'], activites: ['aliments', 'outils'] };
+  const bois = { actions: ['fabriquer'], activites: ['materiaux', 'outils'] };
+  const bureau = { actions: ['former'], activites: ['salaries_professionnels', 'documents'] };
+  const apres = L.cmlMatiereEtrangere(art, [bois]);
+  assert.deepEqual([chocolat, bois, bureau].map(apres), [true, false, false]);
+  // « Des marchandises » n'est pas une matière précise : aucun métier de vente ne recule.
+  const vente = L.cmlMatiereEtrangere({ actions: ['vendre'], activites: ['clients', 'marchandises'] }, [{ activites: ['aliments'] }]);
+  assert.equal(vente({ actions: ['vendre'], activites: ['materiaux'] }), false);
 });

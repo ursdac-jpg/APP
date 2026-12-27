@@ -148,7 +148,7 @@ function _dnConstruireImpact(docx, objetCV, opts) {
     principal.push(titrePrincipal('Expérience professionnelle'));
     experiences.forEach(function (e) {
       principal.push(texte(e.poste, { gras: true, size: 20, after: 20 }));
-      var meta = [e.entreprise, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' · ');
+      var meta = [e.entreprise, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' · ');
       principal.push(texte(meta, { italique: true, size: 17, couleur: ACCENT, after: 60 }));
       if (e.missions) { principal.push(puce(e.missions)); }
     });
@@ -254,7 +254,7 @@ function _dnConstruireDispo(docx, objetCV, opts) {
     enfants.push(titre('Expérience'));
     experiences.forEach(function (e) {
       enfants.push(texte(e.poste + (e.entreprise ? ' - ' + e.entreprise : ''), { gras: true, size: 19, after: 20 }));
-      var meta = [e.lieu, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' · ');
+      var meta = [e.lieu, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' · ');
       if (meta) { enfants.push(texte(meta, { italique: true, size: 16, couleur: TEXTE_MUTED, after: 60 })); }
       if (e.missions) { enfants.push(puce(e.missions)); }
     });
@@ -385,7 +385,7 @@ function _dnConstruireCreatif(docx, objetCV, opts) {
     principal.push(titrePrincipal('Expérience'));
     experiences.forEach(function (e) {
       principal.push(texte(e.poste, { gras: true, size: 20, after: 20 }));
-      var meta = [e.entreprise, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' · ');
+      var meta = [e.entreprise, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' · ');
       principal.push(texte(meta, { italique: true, size: 17, couleur: PRIMAIRE, after: 60 }));
       if (e.missions) { principal.push(puce(e.missions)); }
     });

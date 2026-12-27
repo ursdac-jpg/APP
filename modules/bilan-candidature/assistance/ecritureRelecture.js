@@ -147,19 +147,40 @@ function bilanValiderElementsRelectureAvantEcriture(dossier, elements) {
 // Retour Denis 2026-09-30 (C6) : l'assistant met parfois dans sa proposition une consigne entre crochets a l'attention de la personne
 // (« [À compléter avec les tâches réellement effectuées...] »). Ce texte n'a jamais sa place dans un CV : il est retire avant l'ecriture.
 // Un crochet qui ne parle pas de completer (ex. « [Word] ») est laisse tel quel.
+// Essais du 26/12/2026 : l'assistant écrit aussi « Encaissement (à ajouter uniquement si vous avez déjà pratiqué) » ou
+// « Période 2020-2023 : [préciser votre situation] ». Une ligne sous condition n'est pas un fait confirmé : la ligne entière est retirée.
+// Un crochet à remplir est retiré ; la ligne part avec lui s'il n'en reste qu'un intitulé suivi de deux-points.
+var _BILAN_LIGNE_SOUS_CONDITION = /[([][^)\]]*(?:(?:uniquement|seulement) si\b|\bsi (?:vous\b|c['’]est)|à (?:ajouter|mentionner|préciser|vérifier|confirmer|garder)\b[^)\]]*\b(?:si|selon)\b)[^)\]]*[)\]]/i;
+var _BILAN_CROCHET_A_REMPLIR = /\s*\[[^\]]*(?:compl[ée]t|pr[ée]cis|indiqu)[^\]]*\]/gi;
+
 function _bilanRetirerPassagesACompleter(texte) {
   var brut = String(texte == null ? '' : texte);
-  var propre = brut.replace(/\s*\[[^\]]*compl[ée]t[^\]]*\]/gi, '').replace(/[ \t]{2,}/g, ' ').trim();
-  return propre;
+  var lignes = [];
+  brut.split('\n').forEach(function (ligne) {
+    var sansCrochet = ligne.replace(_BILAN_CROCHET_A_REMPLIR, '');
+    if (_BILAN_LIGNE_SOUS_CONDITION.test(sansCrochet)) { return; }
+    if (sansCrochet !== ligne && /(?:^|:)\s*[-•.]?\s*$/.test(sansCrochet)) { return; }
+    lignes.push(sansCrochet);
+  });
+  return lignes.join('\n').replace(/[ \t]{2,}/g, ' ').trim();
 }
 
 // Retour Denis 2026-09-30 (C6) : une proposition de missions commence parfois par le titre du poste suivi de deux-points
 // (« Entretien chez les particuliers : realisation de... ») : ce titre est deja affiche au-dessus, il est retire de la mission.
-function _bilanRetirerTitreEnTete(texte, poste) {
+// Essais du 26/12/2026 : elle commence aussi par une ligne entière « Poste – Employeur, ville (2016-2020) », elle aussi déjà affichée.
+function _bilanRetirerTitreEnTete(texte, poste, entreprise) {
   var brut = String(texte == null ? '' : texte);
   var titre = String(poste == null ? '' : poste).trim();
   if (!titre || brut.toLowerCase().indexOf(titre.toLowerCase()) !== 0) { return brut; }
   var suite = brut.slice(titre.length);
+  var fin = suite.indexOf('\n');
+  if (fin !== -1) {
+    var entete = suite.slice(0, fin).toLowerCase();
+    var employeur = String(entreprise == null ? '' : entreprise).trim().toLowerCase();
+    if (/^\s*[-–—,(|·]/.test(entete) && (/\b(?:19|20)\d\d\b/.test(entete) || (employeur && entete.indexOf(employeur) !== -1))) {
+      return suite.slice(fin + 1).trim();
+    }
+  }
   var m = /^\s*:\s*(\S[\s\S]*)$/.exec(suite);
   if (!m) { return brut; }
   var reste = m[1];
@@ -191,7 +212,7 @@ function bilanAppliquerElementsRelecture(dossier, elements) {
     var champReel = _bilanChampReelEcriture(element.destination.liste || 'experiences', element.destination.champ);
     var valeurExistante = tableau[element.destination.index][champReel];
     var texteAEcrire = element.texteApres;
-    if (champReel === 'missions') { texteAEcrire = _bilanRetirerTitreEnTete(texteAEcrire, tableau[element.destination.index].poste); }
+    if (champReel === 'missions') { texteAEcrire = _bilanRetirerTitreEnTete(texteAEcrire, tableau[element.destination.index].poste, tableau[element.destination.index].entreprise); }
     tableau[element.destination.index][champReel] = _bilanValeurApresEcriture(valeurExistante, texteAEcrire, element.ecriture);
   });
   return dossier;

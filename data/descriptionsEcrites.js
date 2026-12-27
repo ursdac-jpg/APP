@@ -1376,7 +1376,7 @@ var DESCRIPTIONS_ECRITES = {
   "rome_K2514": { actions: ["analyser","rediger","organiser","encadrer_animer"], activites: ["installations_electriques","documents","collegues"], environnement: ["port","bureau"] },
   "rome_K2515": { actions: ["surveiller_securiser","controler","reagir_urgence","appliquer_consignes_securite"], activites: ["animaux_compagnie","marchandises","produits_dangereux"], environnement: ["aeroport_gare","exterieur"] },
   "rome_K2601": { actions: ["manutentionner_emballer","accompagner","transporter","accueillir"], activites: ["familles","vehicules","materiaux"], environnement: ["exterieur","administration"] },
-  "rome_K2602": { actions: ["accompagner","conseiller","informer","organiser"], activites: ["familles","documents","personnes_en_difficulte"], environnement: ["association","domicile"] },
+  "rome_K2602": { actions: ["accompagner","conseiller","informer","organiser"], activites: ["familles","clients","documents"], environnement: ["bureau","domicile"] },
   "rome_K2603": { actions: ["soigner","entretenir_maintenir","accompagner","manipuler_produits"], activites: ["familles","produits_dangereux","outils"], environnement: ["sante","laboratoire"] },
   "rome_K2604": { actions: ["accueillir","accompagner","utiliser_machines_outils","appliquer_consignes_securite"], activites: ["familles","machines","personnes_en_difficulte"], environnement: ["association","administration"] },
   "rome_K2605": { actions: ["organiser","accueillir","accompagner","encadrer_animer"], activites: ["familles","vehicules","collegues"], environnement: ["exterieur","administration"] },

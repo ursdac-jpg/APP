@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : « Ça me parle » ou « Pas pour moi »</title>
+<!-- Maquette du levier 2 (consigne 1120, point 2). Feuilles de style et données de l'application : les métiers sont les vrais, calculés en direct. Rien n'est enregistré, rien n'est modifié dans l'application. -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { padding: 0 0 6rem; }
+  .mq-page { max-width: 1060px; margin: 0 auto; padding: 0 1rem; }
+  .mq-barre { background: var(--bg-card); border-bottom: 2px solid var(--accent); padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: 1rem; }
+  .mq-barre .btn { min-height: 40px; }
+  .mq-mots { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+  .mq-reagir { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: auto; }
+  .mq-reagir .btn { min-height: 48px; font-weight: 700; }
+  .metier-carte { display: flex; flex-direction: column; }
+  .metier-carte-explique { grid-template-columns: 1fr 1fr; }
+  .mq-carte-oui { border: 2px solid var(--accent); }
+  .mq-carte-non { opacity: .65; }
+  .mq-fait { margin: 0; font-size: .95rem; }
+  .mq-suite { position: sticky; bottom: 0; background: var(--bg-card); border-top: 2px solid var(--accent); padding: .7rem 1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; margin-top: 1rem; z-index: 10; }
+  .mq-suite .btn { min-height: 48px; }
+  h2 { font-size: 1.35rem; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="mq-barre" id="barre">
+  <strong>Maquette, essayez avec :</strong>
+  <span id="personnes" class="d-contents"></span>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="theme">Mode sombre ou clair</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="fermer" aria-label="Fermer la barre de la maquette"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+</div>
+<div class="mq-page" id="page">Chargement des métiers…</div>
+
+<script src="../data/certificationsConnues.js"></script>
+<script src="../data/incoherencesImport.js"></script>
+<script src="../data/metiersRome.js"></script>
+<script src="../data/niveauxAccesVerifies.js"></script>
+<script src="../data/pratiqueDemandee.js"></script>
+<script src="../data/conditionsRome.js"></script>
+<script src="../data/descriptionsEcrites.js"></script>
+<script src="../data/rapprochementCompetences.js"></script>
+<script src="../data/offresMetiers.js"></script>
+<script src="../data/motsTaches.js"></script>
+<script src="../data/tachesMetiers.js"></script>
+<script src="../data/metiers.js"></script>
+<script src="../data/actionsProfessionnelles.js"></script>
+<script src="../data/personnesMaterielsLieux.js"></script>
+<script src="../data/environnementsTravail.js"></script>
+<script src="../data/questionnaireRiasec.js"></script>
+<script src="../data/lettresRiasecRome.js"></script>
+<script src="../modules/comprendre-les-metiers/logique.js"></script>
+<script src="../data/rome/fiche_A.js"></script>
+<script src="../data/rome/fiche_B.js"></script>
+<script src="../data/rome/fiche_C.js"></script>
+<script src="../data/rome/fiche_D.js"></script>
+<script src="../data/rome/fiche_E.js"></script>
+<script src="../data/rome/fiche_F.js"></script>
+<script src="../data/rome/fiche_G.js"></script>
+<script src="../data/rome/fiche_H.js"></script>
+<script src="../data/rome/fiche_I.js"></script>
+<script src="../data/rome/fiche_J.js"></script>
+<script src="../data/rome/fiche_K.js"></script>
+<script src="../data/rome/fiche_L.js"></script>
+<script src="../data/rome/fiche_M.js"></script>
+<script src="../data/rome/fiche_N.js"></script>
+<script>
+'use strict';
+var CAT = [CATALOGUE_ACTIONS_PRO, CATALOGUE_PERSONNES_MATERIELS_LIEUX, CATALOGUE_ENVIRONNEMENTS_TRAVAIL];
+var LIB = {};
+CAT.forEach(function (c) { c.forEach(function (g) { g.items.forEach(function (i) { LIB[i.id] = i.label.replace(/\s*\(.*\)$/, ''); }); }); });
+function e(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+var PERSONNES = [
+  { nom: 'Aide à la personne', a: ['accompagner', 'nettoyer', 'cuisiner'], ac: ['enfants', 'personnes_agees'], l: ['domicile'], d: ['nuit'] },
+  { nom: 'Réparer et conduire', a: ['reparer', 'conduire'], ac: ['ordinateur', 'vehicules'], l: ['exterieur'], d: [] },
+  { nom: 'Seul, horaires réguliers', a: ['controler', 'surveiller_securiser', 'conduire'], ac: ['machines'], l: ['route'], d: ['horaires', 'nuit', 'weekend'] },
+  { nom: 'Créer, imaginer', a: ['creer', 'imaginer'], ac: ['instruments_objets_art'], l: ['evenementiel'], d: [] },
+  { nom: 'Matériaux, mal au dos', a: ['conseiller', 'controler', 'vendre'], ac: ['materiaux', 'clients'], l: ['magasin'], d: ['charges'] },
+  { nom: 'Accompagner, conseiller', a: ['accompagner', 'conseiller', 'former'], ac: ['personnes_en_difficulte', 'familles'], l: ['association', 'social_creche'], d: [] }
+];
+
+/* ---------- Calcul (essai : passera dans l'application si la maquette est retenue) ---------- */
+function signatures(m) { return [m, m.signatureRome].filter(Boolean); }
+function place(m, cat, id) { var best = -1; signatures(m).forEach(function (s) { var i = (s[cat] || []).indexOf(id); if (i >= 0 && (best < 0 || i < best)) { best = i; } }); return best; }
+var FREQ = {};
+function frequence(cat, id) { var k = cat + id; if (!(k in FREQ)) { FREQ[k] = baseMetiers.filter(function (m) { return place(m, cat, id) >= 0; }).length; } return FREQ[k]; }
+function difficile(m, d) { var c = (typeof CONDITIONS_ROME !== 'undefined' && CONDITIONS_ROME.parCode[m.rome]) || []; return d.filter(function (x) { return c.indexOf(x) !== -1; }); }
+function rare(m) { return cmlPeuOffres(m, function () { return false; }); }
+function candidats(p) {
+  var choix = p.a.map(function (i) { return ['actions', i, 1]; }).concat(p.ac.map(function (i) { return ['activites', i, 1]; }), p.l.map(function (i) { return ['environnement', i, 0.35]; }));
+  var poids = function (x) { return x[2] * Math.log((baseMetiers.length + 1) / (frequence(x[0], x[1]) + 1)); };
+  var total = choix.reduce(function (t, x) { return t + poids(x); }, 0);
+  return baseMetiers.map(function (m) {
+    var g = 0, n = 0;
+    choix.forEach(function (x) { var i = place(m, x[0], x[1]); if (i < 0) { return; } if (x[0] !== 'environnement') { n++; } g += poids(x) * (i === 0 ? 1 : i === 1 ? 0.85 : i === 2 ? 0.7 : 0.55); });
+    return { m: m, s: g / total, n: n };
+  }).filter(function (x) { return x.n >= 2 && !rare(x.m); }).sort(function (a, b) { return b.s - a.s || offresDuMetier(b.m) - offresDuMetier(a.m); });
+}
+// Huit métiers variés : d'abord un par secteur, puis deux au plus, parmi ceux qui ressemblent assez.
+function echantillon(liste, vus, d) {
+  var libres = liste.filter(function (x) { return !vus[x.m.nom] && !difficile(x.m, d).length; });
+  var seuil = libres.length ? libres[0].s * 0.4 : 0, pris = [], codes = {}, secteurs = {};
+  [1, 2, 99].forEach(function (max) {
+    libres.forEach(function (x) {
+      if (pris.length >= 8 || pris.indexOf(x.m) !== -1 || codes[x.m.rome] || (max < 99 && x.s < seuil) || (secteurs[x.m.secteur] || 0) >= max) { return; }
+      pris.push(x.m); codes[x.m.rome] = true; secteurs[x.m.secteur] = (secteurs[x.m.secteur] || 0) + 1;
+    });
+  });
+  return pris;
+}
+function officiel(a, b) { var f = window.FICHES_ROME || {}; return a.rome === b.rome || ((f[a.rome] && f[a.rome].p) || []).indexOf(b.rome) !== -1 || ((f[b.rome] && f[b.rome].p) || []).indexOf(a.rome) !== -1; }
+function points(m) { var t = []; signatures(m).forEach(function (s) { t = t.concat(s.actions || [], s.activites || []); }); return t.filter(function (x, i) { return t.indexOf(x) === i; }); }
+function ressemble(a, b) {
+  var x = points(a), y = points(b), i = x.filter(function (t) { return y.indexOf(t) !== -1; }).length;
+  return i / (x.length + y.length - i || 1) + (a.secteur === b.secteur ? 0.3 : 0) + (officiel(a, b) ? 0.5 : 0);
+}
+function refaire(p, oui, non) {
+  var base = {}; candidats(p).forEach(function (x) { base[x.m.nom] = x.s; });
+  var juges = {}; oui.concat(non).forEach(function (m) { juges[m.nom] = true; });
+  var liste = baseMetiers.filter(function (m) { return !juges[m.nom] && !rare(m); }).map(function (m) {
+    var meilleur = null, somme = 0, max = 0;
+    oui.forEach(function (o) { var r = ressemble(m, o); somme += r; if (r > max) { max = r; meilleur = o; } });
+    var repousse = non.reduce(function (t, n) { return Math.max(t, ressemble(m, n)); }, 0);
+    return { m: m, de: meilleur, proche: max, v: somme / oui.length + 0.6 * (base[m.nom] || 0) + Math.min(offresDuMetier(m), 2000) / 20000 - 0.3 * repousse };
+  }).filter(function (x) { return x.proche > 0.3; }).sort(function (a, b) { return b.v - a.v; });
+  return { liste: liste.filter(function (x) { return !difficile(x.m, p.d).length; }).slice(0, 10), difficiles: liste.filter(function (x) { return difficile(x.m, p.d).length; }).slice(0, 4) };
+}
+
+/* ---------- Écrans ---------- */
+var etat;
+function commencer(i) {
+  var p = PERSONNES[i];
+  etat = { i: i, p: p, liste: candidats(p), lot: [], vus: {}, avis: {}, ecran: 'reagir', ouvert: {}, complete: false };
+  nouveauLot();
+}
+function nouveauLot() {
+  etat.lot = echantillon(etat.liste, etat.vus, etat.p.d);
+  etat.lot.forEach(function (m) { etat.vus[m.nom] = true; });
+}
+function parNom(nom) { return baseMetiers.filter(function (m) { return m.nom === nom; })[0]; }
+function juges(v) { return Object.keys(etat.avis).filter(function (n) { return etat.avis[n] === v; }).map(parNom); }
+function accesDe(m) { var n = niveauAccesMetier(m); return '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(n) + '.</p>'; }
+function carte(m, mention, avecReactions) {
+  var f = (window.FICHES_ROME || {})[m.rome] || {}, avis = etat.avis[m.nom], o = etat.ouvert[m.nom];
+  var bouton = function (quoi, texte) { return '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (o === quoi ? ' est-ouvert' : '') + '" data-ouvrir="' + quoi + '" data-nom="' + e(m.nom) + '" aria-expanded="' + (o === quoi) + '">' + texte + ' <i class="bi bi-chevron-' + (o === quoi ? 'up' : 'down') + '" aria-hidden="true"></i></button>'; };
+  var h = '<div class="metier-carte' + (avis === 'oui' ? ' mq-carte-oui' : '') + (avis === 'non' ? ' mq-carte-non' : '') + '"><p class="metier-carte-nom">' + e(m.nom) + '</p>' +
+    '<p class="metier-carte-secteur">Secteur : ' + e(m.secteur) + '</p>' +
+    (f.d ? '<p class="mq-fait">' + e(String(f.d).split(/(?<=\.)\s/)[0]) + '</p>' : '') + accesDe(m) +
+    (mention ? '<p class="gm-exp mb-0"><i class="bi bi-signpost-2" aria-hidden="true"></i> ' + mention + '</p>' : '') +
+    (difficile(m, etat.p.d).length ? '<p class="cml-note mb-0"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> <b>À vérifier :</b> ' + difficile(m, etat.p.d).map(function (x) { return CONDITIONS_ROME.libelles[x].toLowerCase(); }).join(' ; ') + '.</p>' : '') +
+    '<div class="metier-carte-explique">' + bouton('fait', 'Ce que fait ce métier') + bouton('acces', 'Comment y accéder') + '</div>';
+  if (o === 'fait') { h += '<div class="mc-panneau">' + ((f.m || []).length ? '<ul class="mb-0">' + f.m.slice(0, 5).map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>' : '<p class="mb-0">La fiche officielle ne le précise pas.</p>') + '</div>'; }
+  if (o === 'acces') { h += '<div class="mc-panneau"><p class="mb-0">' + (f.a ? e(String(f.a)) : 'La fiche officielle ne le précise pas.') + '</p></div>'; }
+  if (avecReactions) {
+    h += '<div class="mq-reagir" role="group" aria-label="Votre avis sur ' + e(m.nom) + '">' +
+      '<button type="button" class="btn ' + (avis === 'oui' ? 'btn-primary' : 'btn-outline-primary') + '" data-avis="oui" data-nom="' + e(m.nom) + '" aria-pressed="' + (avis === 'oui') + '"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i> Ça me parle</button>' +
+      '<button type="button" class="btn ' + (avis === 'non' ? 'btn-secondary' : 'btn-outline-secondary') + '" data-avis="non" data-nom="' + e(m.nom) + '" aria-pressed="' + (avis === 'non') + '"><i class="bi bi-hand-thumbs-down" aria-hidden="true"></i> Pas pour moi</button></div>';
+  }
+  return h + '</div>';
+}
+function mots() {
+  return '<p class="mb-1"><b>Vos choix</b></p><div class="mq-mots">' + etat.p.a.concat(etat.p.ac, etat.p.l).map(function (id) { return '<span class="mc-mot">' + e(LIB[id] || id) + '</span>'; }).join('') + '</div>';
+}
+function groupe(titre, aide, cartes) {
+  return '<div class="metier-groupe"><h3 class="metier-groupe-titre">' + titre + ' <span class="metier-groupe-nb">' + cartes.length + '</span></h3>' + (aide ? '<p class="metier-groupe-aide">' + aide + '</p>' : '') + '<div class="metier-cartes-grille">' + cartes.join('') + '</div></div>';
+}
+function rendre() {
+  var y = window.scrollY, h = '';
+  var oui = juges('oui'), non = juges('non');
+  if (etat.ecran === 'reagir') {
+    h = mots() + '<h2>Quelques métiers, pour commencer</h2><p>Regardez-les et dites ce que vous en pensez. La liste se fera d’après vos réponses. Il n’y a pas de mauvaise réponse, et vous pouvez en laisser de côté.</p>' +
+      '<div class="metier-cartes-grille">' + etat.lot.map(function (m) { return carte(m, '', true); }).join('') + '</div>' +
+      '<div class="mq-suite"><span role="status"><b>' + (oui.length + non.length) + (oui.length + non.length > 1 ? ' réponses' : ' réponse') + '.</b>' + (oui.length ? '' : ' Touchez « Ça me parle » sur au moins un métier.') + '</span>' +
+      '<button type="button" class="btn btn-outline-primary" data-geste="autres"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Voir d’autres métiers</button>' +
+      '<button type="button" class="btn btn-primary" data-geste="refaire"' + (oui.length ? '' : ' disabled') + '>Faire ma liste <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>';
+  } else {
+    var r = refaire(etat.p, oui, non);
+    h = mots() + '<h2>Votre liste, d’après vos réponses</h2>' +
+      '<p><button type="button" class="btn btn-outline-primary" data-geste="revenir"><i class="bi bi-arrow-left" aria-hidden="true"></i> Modifier mes réponses</button></p>' +
+      groupe('Ceux qui vous parlent', '', oui.map(function (m) { return carte(m, '', true); })) +
+      groupe('Métiers proches de ceux-là', 'Une piste à regarder, jamais un métier « certain ».', r.liste.map(function (x) { return carte(x.m, 'Proche de « ' + e(x.de.nom) + ' », qui vous parle.', true); })) +
+      (r.difficiles.length ? groupe('Ils demandent ce que vous avez dit difficile', 'Ils sont toujours là, si vous voulez les regarder.', r.difficiles.map(function (x) { return carte(x.m, '', false); })) : '') +
+      '<p class="mt-3"><button type="button" class="btn btn-outline-secondary" data-geste="complete" aria-expanded="' + etat.complete + '">Voir aussi la liste faite avec vos seuls choix <i class="bi bi-chevron-' + (etat.complete ? 'up' : 'down') + '" aria-hidden="true"></i></button></p>';
+    if (etat.complete) {
+      var actuelle = cmlEntree2Metiers({ actions: etat.p.a, activites: etat.p.ac, environnement: etat.p.l }, 5000).map(function (x) { return parNom(x.nom); })
+        .filter(function (m) { return m && !rare(m) && !difficile(m, etat.p.d).length; }).slice(0, 10);
+      h += groupe('D’après vos choix', 'La liste d’aujourd’hui, avant vos réponses.', actuelle.map(function (m) { return carte(m, '', true); }));
+    }
+  }
+  document.getElementById('page').innerHTML = h;
+  document.getElementById('personnes').innerHTML = PERSONNES.map(function (p, i) { return '<button type="button" class="btn btn-sm ' + (i === etat.i ? 'btn-primary' : 'btn-outline-primary') + '" data-personne="' + i + '">' + p.nom + '</button>'; }).join('');
+  window.scrollTo(0, y);
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b) { return; }
+  if (b.id === 'theme') { var r = document.documentElement; if (r.getAttribute('data-theme') === 'sombre') { r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme', 'sombre'); } return; }
+  if (b.id === 'fermer') { document.getElementById('barre').classList.add('d-none'); return; }
+  var haut = false, nom = b.getAttribute('data-nom'), geste = b.getAttribute('data-geste');
+  if (b.hasAttribute('data-personne')) { commencer(+b.getAttribute('data-personne')); haut = true; }
+  else if (b.hasAttribute('data-avis')) { var v = b.getAttribute('data-avis'); if (etat.avis[nom] === v) { delete etat.avis[nom]; } else { etat.avis[nom] = v; } }
+  else if (b.hasAttribute('data-ouvrir')) { var q = b.getAttribute('data-ouvrir'); etat.ouvert[nom] = etat.ouvert[nom] === q ? '' : q; }
+  else if (geste === 'autres') { nouveauLot(); if (!etat.lot.length) { etat.vus = {}; nouveauLot(); } haut = true; }
+  else if (geste === 'refaire') { etat.ecran = 'liste'; etat.ouvert = {}; haut = true; }
+  else if (geste === 'revenir') { etat.ecran = 'reagir'; etat.ouvert = {}; haut = true; }
+  else if (geste === 'complete') { etat.complete = !etat.complete; }
+  else { return; }
+  rendre();
+  if (haut) { window.scrollTo(0, 0); }
+});
+commencer(1);
+rendre();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : changer de métier, et beaucoup de choix</title>
+<!-- Maquette des solutions 5 et 7 (consigne 1116). Les feuilles de style et le moteur sont ceux de l'application : les métiers affichés sont calculés en direct. Rien n'est enregistré, rien n'est modifié dans l'application. -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../modules/groupes-metiers/groupes-metiers.css">
+<style>
+  body { padding: 0 0 3rem; }
+  .mq-page { max-width: 1060px; margin: 0 auto; padding: 0 1rem; }
+  .mq-barre { position: sticky; top: 0; z-index: 20; background: var(--bg-card); border-bottom: 2px solid var(--accent); padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .mq-barre .btn { min-height: 40px; }
+  .mq-rouvrir { position: fixed; right: .6rem; top: .6rem; z-index: 21; }
+  .mq-neuf { border: 2px solid var(--accent); }
+  .mq-boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mq-boutons .btn { min-height: 46px; }
+  .mq-famille { font-weight: 700; margin: .7rem 0 .3rem; font-size: .95rem; }
+  .mq-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
+  .mq-carte { margin: 0; display: flex; flex-direction: column; gap: .35rem; }
+  .mq-carte h4 { font-size: 1.1rem; font-weight: 800; margin: 0; }
+  .mq-carte .mq-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .mq-note { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: var(--text-strong); color: var(--bg-card); padding: .5rem .9rem; border-radius: 8px; z-index: 30; max-width: 90vw; }
+</style>
+</head>
+<body>
+<div class="mq-barre" id="barre">
+  <strong>Maquette</strong>
+  <button type="button" class="btn btn-sm" data-ecran="profil">Votre profil (changer de métier)</button>
+  <button type="button" class="btn btn-sm" data-ecran="envies">Explorer les métiers (beaucoup de choix)</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="theme">Mode sombre ou clair</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="fermer" aria-label="Fermer la barre de la maquette"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+</div>
+<button type="button" class="btn btn-sm btn-outline-primary mq-rouvrir d-none" id="rouvrir">Maquette</button>
+<div class="mq-page" id="page"></div>
+<div class="mq-note d-none" id="note" role="status"></div>
+
+<script src="../data/certificationsConnues.js"></script>
+<script src="../data/incoherencesImport.js"></script>
+<script src="../data/metiersRome.js"></script>
+<script src="../data/niveauxAccesVerifies.js"></script>
+<script src="../data/pratiqueDemandee.js"></script>
+<script src="../data/conditionsRome.js"></script>
+<script src="../data/descriptionsEcrites.js"></script>
+<script src="../data/rapprochementCompetences.js"></script>
+<script src="../data/offresMetiers.js"></script>
+<script src="../data/motsTaches.js"></script>
+<script src="../data/tachesMetiers.js"></script>
+<script src="../data/metiers.js"></script>
+<script src="../data/actionsProfessionnelles.js"></script>
+<script src="../data/personnesMaterielsLieux.js"></script>
+<script src="../data/environnementsTravail.js"></script>
+<script src="../data/questionnaireRiasec.js"></script>
+<script src="../modules/comprendre-les-metiers/logique.js"></script>
+<script>
+'use strict';
+var CAT = { actions: CATALOGUE_ACTIONS_PRO, activites: CATALOGUE_PERSONNES_MATERIELS_LIEUX, environnement: CATALOGUE_ENVIRONNEMENTS_TRAVAIL };
+var LIB = {};
+Object.keys(CAT).forEach(function (k) { CAT[k].forEach(function (g) { g.items.forEach(function (i) { LIB[i.id] = i.label.replace(/\s*\(.*\)$/, ''); }); }); });
+function e(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+function communes(m) { var c = m.communes || {}; return (c.activites || []).concat(c.actions || [], c.environnement || []); }
+function nbMot(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+function acces(m) { var n = niveauAccesMetier(metierParNom(m.nom) || m); if (n === null || n === undefined) { return ''; } var t = { 3: 'CAP ou BEP', 4: 'Bac', 5: 'Bac + 2', 6: 'Bac + 3', 7: 'Bac + 5', 8: 'Bac + 8' }[n]; return '<div>Accès : ' + (t || 'sans diplôme obligatoire') + '.</div>'; }
+function boutonsFiche() {
+  return '<div class="mq-actions">' + ['Ce que fait ce métier', 'Une journée, en bref', 'Comment y accéder', 'Écarter ce métier'].map(function (t) {
+    return '<button type="button" class="btn btn-outline-primary btn-sm" data-inchange>' + t + '</button>';
+  }).join('') + '</div>';
+}
+
+/* ---------- Écran 1 : Votre profil ---------- */
+var EXERCE = 'Chargé de communication';
+var COMPETENCES = ['écoute', 'accompagnement', 'animation de réunions'];
+var LISTE_ACTUELLE = ['Chargé de communication', 'Chef de projet événementiel', 'Chargé des relations publiques', 'Community manager', 'Responsable e-commerce', 'Directeur de la communication'];
+var voie = null;       // null, 'rester' ou 'changer'
+var etape = 0;         // 0 à 2 : les trois questions ; 3 : la liste
+var envies = { actions: [], activites: [], environnement: [] };
+var montres = 6;
+var QUESTIONS = [
+  { champ: 'actions', titre: 'Qu’avez-vous envie de faire ?', max: 5 },
+  { champ: 'activites', titre: 'Avec qui ou avec quoi ?', max: 5 },
+  { champ: 'environnement', titre: 'Où vous verriez-vous travailler ?', max: 3 }
+];
+function nbEnvies() { return envies.actions.length + envies.activites.length + envies.environnement.length; }
+
+function blocQuestion() {
+  var q = QUESTIONS[etape], pris = envies[q.champ];
+  var h = '<div class="cml-bloc mq-neuf"><p class="cml-note mb-1">Question ' + (etape + 1) + ' sur 3</p><h3>' + q.titre + '</h3><p>Pensez à la suite, pas à ce que vous avez déjà fait. ' + q.max + ' choix au plus. Vous pouvez passer une question.</p>';
+  CAT[q.champ].forEach(function (g) {
+    h += '<div class="mq-famille">' + e(g.categorie) + '</div><div class="mq-boutons">' + g.items.map(function (i) {
+      var oui = pris.indexOf(i.id) !== -1;
+      return '<button type="button" class="btn ' + (oui ? 'btn-primary' : 'btn-outline-primary') + '" data-envie="' + i.id + '" aria-pressed="' + oui + '">' + e(LIB[i.id]) + '</button>';
+    }).join('') + '</div>';
+  });
+  h += '<p class="mt-3 mb-2" role="status"><b>' + pris.length + ' choix sur ' + q.max + '.</b></p>';
+  h += '<div class="mq-boutons"><button type="button" class="btn btn-outline-secondary" data-pas="-1"><i class="bi bi-arrow-left" aria-hidden="true"></i> Retour</button>' +
+    '<button type="button" class="btn btn-primary" data-pas="1"' + (etape === 2 && nbEnvies() < 3 ? ' disabled' : '') + '>' + (etape === 2 ? 'Voir les métiers' : 'Continuer') + ' <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>';
+  if (etape === 2 && nbEnvies() < 3) { h += '<p class="cml-note mt-2 mb-0">Choisissez au moins 3 choses en tout pour voir des métiers.</p>'; }
+  return h + '</div>';
+}
+
+function listeChanger() {
+  var tous = cmlEntree2Metiers({ actions: envies.actions, activites: envies.activites, environnement: envies.environnement }, 5000).filter(function (m) { return m.nom !== EXERCE; });
+  var sep = cmlMettreAPart(tous, function (m) { return { nom: m.nom, rome: m.rome, difficile: false }; }, function () { return false; });
+  return sep;
+}
+function ponts(m) {
+  var f = metierParNom(m.nom); if (!f) { return ''; }
+  var r = raisonsDuMetier({ savoirFaire: COMPETENCES, savoirEtre: COMPETENCES }, f), dits = [];
+  r.lignes.concat(r.qualites).forEach(function (x) { x.dits.forEach(function (d) { if (dits.indexOf(d) === -1) { dits.push(d); } }); });
+  return dits.length ? '<div class="mc-mots">Vous savez déjà : ' + e(dits.slice(0, 3).join(', ')) + '</div>' : '';
+}
+function resultatsChanger() {
+  var sep = listeChanger(), liste = sep.principaux;
+  var h = '<div class="cml-bloc"><h3>Ce qui vous attire maintenant</h3><div class="mq-boutons mb-2">' + [].concat(envies.actions, envies.activites, envies.environnement).map(function (id) { return '<span class="cml-chip-x">' + e(LIB[id]) + '</span>'; }).join('') +
+    '</div><button type="button" class="btn btn-outline-primary" data-modifier>Modifier mes envies</button></div>';
+  if (!liste.length) { return h + '<div class="cml-bloc">Avec ces choix, aucun métier ne ressort. Ajoutez une envie ou retirez-en une.</div>'; }
+  h += '<p>Ces métiers ressemblent à vos envies, pas à votre ancien métier. ' + nbMot(liste.length, 'métier') + ' dans la liste.</p><div class="mq-cartes">' + liste.slice(0, montres).map(function (m) {
+    return '<div class="cml-bloc mq-carte"><h4>' + e(m.nom) + '</h4>' + (m.secteur ? '<div class="cml-note">Secteur : ' + e(m.secteur) + '</div>' : '') + acces(m) +
+      '<div>Retrouve : ' + communes(m).map(function (id) { return e(LIB[id] || id); }).join(', ') + '.</div>' + ponts(m) + boutonsFiche() + '</div>';
+  }).join('') + '</div>';
+  if (liste.length > montres) { h += '<p class="mt-2"><button type="button" class="btn btn-outline-primary" data-plus>Voir les métiers suivants</button></p>'; }
+  if (sep.rares.length) { h += '<p class="cml-note mt-2">Métiers avec peu d’offres : ' + sep.rares.length + ', rangés à part comme aujourd’hui.</p>'; }
+  return h;
+}
+
+function ecranProfil() {
+  var h = '<div class="text-center mt-3"><h1><span aria-hidden="true">👤</span> Votre profil</h1><p class="sousTitre">Exemple : une personne chargée de communication de 2015 à 2024, avec un Bac + 5.</p></div>' +
+    '<div class="cml-bloc"><h2><span aria-hidden="true">💼</span> Métiers qui pourraient vous intéresser</h2><p class="cml-note">Des pistes pour réfléchir, jamais des métiers « certains ».</p>' +
+    '<div class="cml-bloc mq-neuf"><h3>Pour la suite, que souhaitez-vous ?</h3><div class="mq-boutons">' +
+    '<button type="button" class="btn ' + (voie === 'rester' ? 'btn-primary' : 'btn-outline-primary') + '" data-voie="rester" aria-pressed="' + (voie === 'rester') + '"><i class="bi bi-briefcase" aria-hidden="true"></i> Rester dans mon domaine</button>' +
+    '<button type="button" class="btn ' + (voie === 'changer' ? 'btn-primary' : 'btn-outline-primary') + '" data-voie="changer" aria-pressed="' + (voie === 'changer') + '"><i class="bi bi-signpost-split" aria-hidden="true"></i> Changer de métier</button>' +
+    '</div><p class="cml-note mt-2 mb-0">' + (voie ? 'Vous pouvez changer d’avis à tout moment. Rien n’est effacé.' : 'Sans réponse, la liste reste celle d’aujourd’hui.') + '</p></div>';
+  if (voie !== 'changer') {
+    h += '<div class="mq-cartes">' + LISTE_ACTUELLE.map(function (nom) {
+      var m = metierParNom(nom); if (!m) { return ''; }
+      return '<div class="cml-bloc mq-carte"><h4>' + e(nom) + '</h4><div class="cml-note">Secteur : ' + e(m.secteur) + '</div>' + acces(m) + '<div class="mc-mots">Il est dans le même domaine que vos expériences.</div>' + boutonsFiche() + '</div>';
+    }).join('') + '</div>';
+  } else {
+    h += etape < 3 ? blocQuestion() : resultatsChanger();
+  }
+  return h + '</div>';
+}
+
+/* ---------- Écran 2 : Explorer les métiers, beaucoup de choix ---------- */
+var COCHES = {
+  actions: ['organiser', 'conseiller', 'vendre', 'cuisiner', 'reparer', 'nettoyer', 'conduire', 'creer', 'soigner', 'accueillir', 'construire', 'classer'],
+  activites: ['clients', 'enfants', 'ordinateur', 'outils', 'animaux_compagnie', 'aliments', 'documents', 'vegetaux'],
+  environnement: ['bureau', 'magasin', 'exterieur', 'sante', 'cuisine']
+};
+var NB_COCHES = COCHES.actions.length + COCHES.activites.length + COCHES.environnement.length;
+var priorites = [], montres2 = 6, memo = null;
+function base2() {
+  if (!memo) { memo = cmlMettreAPart(cmlEntree2Metiers(COCHES, 5000), function (m) { return { nom: m.nom, rome: m.rome, difficile: false }; }, function () { return false; }).principaux; }
+  return memo;
+}
+function nbPrio(m) { var c = communes(m); return priorites.filter(function (id) { return c.indexOf(id) !== -1; }).length; }
+function ecranEnvies() {
+  var liste = base2().slice();
+  if (priorites.length) { liste.sort(function (a, b) { return (nbPrio(b) - nbPrio(a)) || ((b.scoreExact || 0) - (a.scoreExact || 0)); }); }
+  var h = '<div class="text-center mt-3"><h1><i class="bi bi-compass" aria-hidden="true"></i> Explorer les métiers</h1><p class="sousTitre">Des métiers qui ressemblent à vos choix</p></div>' +
+    '<div class="cml-bloc mq-neuf"><h3>Vous avez coché beaucoup de choses</h3><p>' + NB_COCHES + ' choix : c’est une richesse, mais la liste ne peut pas deviner ce qui compte le plus pour vous. Touchez jusqu’à 5 choses qui comptent vraiment.</p>';
+  [['actions', 'Ce que je fais'], ['activites', 'Avec qui ou quoi'], ['environnement', 'Où']].forEach(function (p) {
+    h += '<div class="mq-famille">' + p[1] + '</div><div class="mq-boutons">' + COCHES[p[0]].map(function (id) {
+      var oui = priorites.indexOf(id) !== -1;
+      return '<button type="button" class="btn ' + (oui ? 'btn-primary' : 'btn-outline-primary') + '" data-prio="' + id + '" aria-pressed="' + oui + '">' + (oui ? '<i class="bi bi-check2" aria-hidden="true"></i> ' : '') + e(LIB[id]) + '</button>';
+    }).join('') + '</div>';
+  });
+  h += '<p class="mt-3 mb-2" role="status"><b>' + priorites.length + ' sur 5.</b>' + (priorites.length >= 5 ? ' Pour en prendre un autre, retirez-en un.' : '') + '</p>' +
+    (priorites.length ? '<button type="button" class="btn btn-outline-secondary" data-vider style="min-height:46px"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout retirer</button>' : '') +
+    '<p class="cml-note mt-2 mb-0">Aucun métier n’est retiré : ceux qui retrouvent ces choses passent devant.</p></div>';
+  if (!priorites.length) {
+    h += '<p>' + liste.length + ' métiers retrouvent au moins ' + cmlChoixMinimum(NB_COCHES) + ' de vos ' + NB_COCHES + ' choix. Aucun n’est mis en avant tant que vous n’avez pas dit ce qui compte.</p>';
+  } else {
+    var complets = liste.filter(function (m) { return nbPrio(m) === priorites.length; }).length;
+    h += '<p role="status">' + (complets ? '<b>' + nbMot(complets, 'métier') + '</b> ' + (complets > 1 ? 'retrouvent' : 'retrouve') + (priorites.length > 1 ? ' vos ' + priorites.length + ' priorités.' : ' votre priorité.')
+      : 'Aucun métier ne retrouve vos ' + priorites.length + ' priorités en même temps. Les plus proches sont devant.') + '</p>';
+  }
+  h += '<div class="mq-cartes">' + liste.slice(0, montres2).map(function (m) {
+    var mes = priorites.filter(function (id) { return communes(m).indexOf(id) !== -1; });
+    return '<div class="cml-bloc mq-carte"><h4>' + e(m.nom) + '</h4>' + (m.secteur ? '<div class="cml-note">Secteur : ' + e(m.secteur) + '</div>' : '') + acces(m) +
+      (priorites.length ? '<div class="mc-mots"><b>' + mes.length + ' de vos ' + priorites.length + (priorites.length > 1 ? ' priorités' : ' priorité') + '</b>' + (mes.length ? ' : ' + mes.map(function (id) { return e(LIB[id]); }).join(', ') : '') + '</div>' : '') +
+      '<div class="cml-note">Retrouve ' + communes(m).length + ' de vos ' + NB_COCHES + ' choix.</div>' + boutonsFiche() + '</div>';
+  }).join('') + '</div>';
+  if (liste.length > montres2) { h += '<p class="mt-2"><button type="button" class="btn btn-outline-primary" data-plus2>Voir les métiers suivants</button></p>'; }
+  return h;
+}
+
+/* ---------- Commandes ---------- */
+var ecran = location.hash === '#envies' ? 'envies' : 'profil', minuterie = null;
+function rendre() {
+  var y = window.scrollY;
+  document.getElementById('page').innerHTML = ecran === 'envies' ? ecranEnvies() : ecranProfil();
+  document.querySelectorAll('[data-ecran]').forEach(function (b) { b.className = 'btn btn-sm ' + (b.dataset.ecran === ecran ? 'btn-primary' : 'btn-outline-primary'); });
+  window.scrollTo(0, y);
+}
+function dire(t) { var n = document.getElementById('note'); n.textContent = t; n.classList.remove('d-none'); clearTimeout(minuterie); minuterie = setTimeout(function () { n.classList.add('d-none'); }, 2500); }
+function basculer(liste, id, max) { var i = liste.indexOf(id); if (i !== -1) { liste.splice(i, 1); } else if (liste.length < max) { liste.push(id); } else { dire(max + ' choix sont déjà faits. Retirez-en un pour en prendre un autre.'); } }
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) { return; }
+  var d = b.dataset;
+  if (b.id === 'theme') { var r = document.documentElement; if (r.getAttribute('data-theme') === 'sombre') { r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme', 'sombre'); } return; }
+  if (b.id === 'fermer') { document.getElementById('barre').classList.add('d-none'); document.getElementById('rouvrir').classList.remove('d-none'); return; }
+  if (b.id === 'rouvrir') { document.getElementById('barre').classList.remove('d-none'); b.classList.add('d-none'); return; }
+  if ('inchange' in d) { dire('Ce bouton reste comme aujourd’hui.'); return; }
+  if (d.ecran) { ecran = d.ecran; window.scrollTo(0, 0); }
+  else if (d.voie) { voie = d.voie; if (voie === 'changer' && etape > 2 && !nbEnvies()) { etape = 0; } }
+  else if (d.envie) { basculer(envies[QUESTIONS[etape].champ], d.envie, QUESTIONS[etape].max); }
+  else if (d.pas) { etape += Number(d.pas); if (etape < 0) { etape = 0; voie = null; } montres = 6; }
+  else if ('modifier' in d) { etape = 0; }
+  else if ('plus' in d) { montres += 6; }
+  else if (d.prio) { basculer(priorites, d.prio, 5); montres2 = 6; }
+  else if ('vider' in d) { priorites = []; montres2 = 6; }
+  else if ('plus2' in d) { montres2 += 6; }
+  rendre();
+});
+rendre();
+</script>
+</body>
+</html>

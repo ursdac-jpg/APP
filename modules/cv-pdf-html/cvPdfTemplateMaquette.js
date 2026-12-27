@@ -810,7 +810,7 @@ function _pdfConstruireMaquette(objetCV, composition, opts, gabarit) {
   }
   function blocLogi() { return blocListe(_PDF_INTITULES.logiciels, contenu.logiciels); }
   function libellesLangues() {
-    return (contenu.langues || []).map(function (l) { return (l && l.langue) ? (l.langue + (l.niveau ? ' - niveau ' + String(l.niveau).replace(/^[A-ZÉ](?=[a-zé])/, function (c) { return c.toLowerCase(); }) : '')) : String(l); });
+    return (contenu.langues || []).map(function (l) { return (l && l.langue) ? (l.langue + (l.niveau ? (/^(notions|langue maternelle|bilingue)/i.test(l.niveau) ? ' - ' : ' - niveau ') + String(l.niveau).replace(/^[A-ZÉ](?=[a-zé])/, function (c) { return c.toLowerCase(); }) : '')) : String(l); });
   }
   function blocLangues() { return blocListe(_PDF_INTITULES.langues, libellesLangues()); }
   // Certifications (retour Denis 2026-10-03) : quand « Dates alignées » est cochée (par défaut), chaque certification est une vraie ligne datée, placée comme celles des
@@ -2461,7 +2461,7 @@ cssPuces +
 '  .cv .pill.texte:last-child::after { content: ""; }' +
 '  .cv .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }' +
 '  .cv .paire.trois { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }' +
-'  .cv .paire .pill.texte { display: block; }  .cv .paire .pill.texte::after { content: ""; }' +   // bloc étroit côte à côte : une compétence par ligne, sans point qui reste en fin de ligne
+'  .cv .paire div:not([style*="--sep"]) > .pill.texte { display: block; }  .cv .paire div:not([style*="--sep"]) > .pill.texte::after { content: ""; }' +   // bloc étroit côte à côte : une compétence par ligne, sans point qui reste en fin de ligne ; un signe choisi à la main reste affiché (25/12/2026)
 '  .cv .bloc-fond { background: var(--cv); color: #fff; border-radius: 6px; padding: 2px 12px 10px; margin-top: 13px; }' +
 '  .cv.degr .bloc-fond { background: linear-gradient(135deg, var(--cv), var(--cv2)); }' +
 '  .cv .bloc-fond h2 { color: #fff; border-bottom-color: rgba(255,255,255,.4); margin-top: 8px; }' +

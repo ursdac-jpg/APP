@@ -1666,7 +1666,8 @@ function _mepMajAvisMissionsExp() {
   var reglages = dossier.reglagesMiseEnPageCV || {};
   if (typeof _mepModeSimple === 'function' && _mepModeSimple() && reglages.format === 'a4-detaille' &&
       !document.getElementById('styleAspectUcpm')) {   // « Voir nos modèles » et « Un CV, plusieurs métiers » masquent ce réglage
-    var experiences = dossier.experiences || [];
+    // La même liste que l'aperçu (les expériences que le CV montre), sinon le nombre annoncé est faux (26/12/2026 : « 2 missions » pour 3 affichées).
+    var experiences = (typeof _mepListeExperiencesMoteur === 'function') ? _mepListeExperiencesMoteur() : (dossier.experiences || []);
     var etat = _mepEtatExperiences();
     var nb = etat.missionsGlobal || ((typeof _cvMissionsParDefaut === 'function') ? _cvMissionsParDefaut(experiences.length) : 3);
     var enTrop = experiences.some(function (e) {
@@ -1835,6 +1836,7 @@ function _mepCablerEditionCompetences(racine) {
   });
   var ajouterCompetence = function (famille) {
     var champ = document.querySelector('[data-mep-comp-nouvelle="' + famille + '"]');
+    if (caseVideASignaler(champ)) { return; }
     var v = champ ? champ.value.trim() : '';
     if (!v) { return; }
     var cur = Object.assign({}, _mepEtatChoixMq().competencesAjoutees || {});
@@ -2641,6 +2643,7 @@ function _mepCablerCartesMaquette() {
   var champInfo = document.getElementById('mepInfoNouvelle');
   if (btnInfoAjout && champInfo) {
     var ajouterInfo = function () {
+      if (caseVideASignaler(champInfo)) { return; }
       var t = champInfo.value.trim();
       if (!t) { return; }
       dossier.informationsNonClassees = dossier.informationsNonClassees || [];

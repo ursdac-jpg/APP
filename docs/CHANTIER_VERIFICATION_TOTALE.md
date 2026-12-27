@@ -31,92 +31,99 @@
 
 - [x] Page de départ de chaque modèle, 4 formats, CV court, moyen et chargé (25/12, essai automatique et images des signalements)
 - [x] Texte caché ou hors de la feuille, mêmes CV (25/12, 558 pages)
-- [x] « Mise en page », CV court, moyen et chargé (25/12) ; reste à relire : le passage A4 complet court
+- [x] « Mise en page », CV court, moyen et chargé (25/12) ; le passage A4 complet court relu le 25/12
 - [x] Chaque réglage, un par un, A4 une page, CV moyen (25/12, 11 134 essais triés)
 - [x] Chaque réglage, A4 complet, CV moyen (25/12 : signalements regardés sur images ; corrigés : page 2 blanche avec les formes, « Oblique », adresse électronique ; pages en plus = normal en complet)
 - [x] Chaque réglage, A5 portrait et paysage, CV moyen (25/12, corrigés : emplois récents, ronds « Années 70 », dates « Plan de métro » ; reste lié à la consigne 1098 : avec 3 emplois cochés, « Années 70 » déborde sur une 2e feuille)
 - [x] **CV complet** (photo, formations, langues, loisirs, logiciels, certifications, accroche) : pages de départ, 4 formats (25/12 : 26 + 26 modèles A5 sans signalement ; A4 : signalements regardés sur images, tous lisibles ; pages 2 et suivantes des 74 modèles complets : aucun texte clair sur papier blanc)
 - [x] CV complet : texte caché, 4 formats (25/12 : 190 pages de modèles ; 6 signalements en A4, tous vérifiés sur images comme fausses alertes)
 - [x] CV complet : « Mise en page », 4 formats (25/12 : 190 pages de modèles, aucun texte caché nouveau, aucune erreur)
-- [ ] CV complet : chaque réglage, 4 formats (dont les réglages des rubriques ajoutées et de la photo)
-- [ ] Fichiers téléchargés : PDF de chaque modèle (texte présent, nombre de pages, image)
-- [ ] Fichiers téléchargés : Word de chaque modèle qui le propose
+- [x] CV complet : chaque réglage, 4 formats, dont les rubriques ajoutées et la photo (26/12 : 74 modèles complets et 26 + 26 Mini CV ; un vrai défaut corrigé le 25/12, les formations en bas de page coupées ; tous les autres signalements rejoués sur l’application du jour : aucun défaut)
+- [x] Fichiers téléchargés : PDF de chaque modèle (25/12 : 64 A4 une page, 74 complets, 26 + 26 Mini CV ; texte et nombre de pages contrôlés ; corrigé : modèles qui sortaient sur 2 pages)
+- [x] Fichiers téléchargés : Word de chaque modèle qui le propose (25/12, ouverts dans le vrai Word : 90 A4 au même nombre de pages que l’aperçu, 32 Mini CV sur 1 page)
 - [x] Panneau des réglages du CV sur téléphone et en mode sombre (25/12 : 375 px, rien ne déborde, textes lisibles, aucune erreur ; écran simple et « Plus d’options », images regardées)
-- [ ] Ordre des expériences avant et après « Mise en page »
-- [ ] A4 complet avec un CV court : des modèles restent aux trois quarts (à corriger ou à noter)
+- [x] Ordre des expériences avant et après « Mise en page » (25/12 : 22 modèles sur 3 formats, ordre inchangé partout)
+- [x] A4 complet avec un CV court (25/12, « Mise en page » compris) : tous les modèles tiennent sur 1 page. Noté : avec un CV d’un seul emploi et d’une seule compétence, quatre modèles remplissent entre 65 et 74 % de la page (les deux « Frise », « Colonne », « Numéros ») ; rien de modifié, à voir avec la consigne 1031
 - [x] Formes, compositions, couleur des formes : jugées sur images ; Denis garde le dé comme avant (25/12)
 
 ## Bloc 2 : les 24 entrées de l'accueil
 
-Une case vide est à faire. Écrire la date (25/12) quand c'est fait.
+Une case vide est à faire. Écrire la date (25/12) quand c'est fait. « Prés. » : la page de présentation s’affiche (ordinateur, et téléphone en mode sombre) et son texte a été comparé à ce que fait le module.
+
+Ce que dit chaque date, et ses limites :
+- **Choix** : chaque bouton de chaque page pressé un par un avec un dossier rempli (45 au plus par page), plus les 227 parcours automatiques du 25/12. Toutes les combinaisons de choix ne sont pas essayées. « Explorer les métiers » a reçu des écrans nouveaux après cet essai : rejoué le 26/12 au soir, les 23 écrans atteints (plus de 7 000 pressions), aucune erreur ni texte anormal. « Ça me parle » a été modifié jusqu’à 18 h 33 ce jour-là : envies et questionnaire rejoués après.
+- **Docs** : les fiches à imprimer, les éditeurs, la synthèse et « Vos documents » (voir Bloc 3) ; une entrée sans document n’a rien à vérifier.
+- **Tél.** et **Sombre** : la première page de l’entrée, sur ordinateur puis sur téléphone en mode sombre ; les pages intérieures sont au Bloc 3.
+- **Disq.** : le bouton est présent et s’ouvre sur l’entrée ; la reprise d’un dossier enregistré a été vérifiée sur dix parties le 25/12.
+- **Aide** : le bouton d’aide est présent et s’ouvre, sur ordinateur et sur téléphone.
 
 | Carte | Entrée | Prés. | Choix | Docs | Tél. | Sombre | Disq. | Aide |
 |---|---|---|---|---|---|---|---|---|
-| Mes documents | Créer un nouveau CV (3 chemins) | | | | | | | |
-| Mes documents | Reprendre mon CV (3 chemins) | | | | | | | |
-| Mes documents | Candidature express | | | | | | | |
-| Mes documents | Lettre et entretien en version rapide | | | | | | | |
-| Me préparer | Ma lettre de motivation | | | | | | | |
-| Me préparer | M'entraîner à l'entretien | | | | | | | |
-| Me préparer | Employeurs près de chez moi | | | | | | | |
-| Boîte à outils | Mes Repères | | | | | | | |
-| Boîte à outils | Mon Carnet | | | | | | | |
-| Boîte à outils | Lexique | | | - | | | | |
-| Boîte à outils | Découvrir mes compétences | | | | | | | |
-| Boîte à outils | Ce qui compte pour moi (et Mon plan) | | | | | | | |
-| Boîte à outils | Bien utiliser l'IA | | | | | | | |
-| Outils d'analyse | Analyser ma candidature | | | | | | | |
-| Outils d'analyse | Un regard sur mon CV | | | | | | | |
-| Outils d'analyse | Les mots de votre CV | | | | | | | |
-| Outils d'analyse | Cohérence de mon dossier | | | | | | | |
-| Se tenir informé | Les aides | | | | | | | |
-| Se tenir informé | Comprendre le cadre | | | | | | | |
-| Se tenir informé | Comprendre les chiffres | | | | | | | |
-| Se tenir informé | Qui fait quoi | | | | | | | |
-| Vous hésitez | Comparer mes pistes | | | | | | | |
-| Vous hésitez | Un CV, plusieurs métiers | | | | | | | |
-| Vous hésitez | Explorer les métiers (attendre la fin de l'autre fenêtre) | | | | | | | |
+| Mes documents | Créer un nouveau CV (3 chemins) | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Mes documents | Reprendre mon CV (3 chemins) | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Mes documents | Candidature express | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Mes documents | Lettre et entretien en version rapide | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Me préparer | Ma lettre de motivation | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Me préparer | M'entraîner à l'entretien | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Me préparer | Employeurs près de chez moi | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Boîte à outils | Mes Repères | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Boîte à outils | Mon Carnet | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Boîte à outils | Lexique | 25/12 | 26/12 | - | 26/12 | 26/12 | 26/12 | 26/12 |
+| Boîte à outils | Découvrir mes compétences | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Boîte à outils | Ce qui compte pour moi (et Mon plan) | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Boîte à outils | Bien utiliser l'IA | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Outils d'analyse | Analyser ma candidature | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Outils d'analyse | Un regard sur mon CV | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Outils d'analyse | Les mots de votre CV | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Outils d'analyse | Cohérence de mon dossier | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Se tenir informé | Les aides | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Se tenir informé | Comprendre le cadre | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Se tenir informé | Comprendre les chiffres | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Se tenir informé | Qui fait quoi | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Vous hésitez | Comparer mes pistes | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Vous hésitez | Un CV, plusieurs métiers | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
+| Vous hésitez | Explorer les métiers | 25/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 | 26/12 |
 
 ## Bloc 3 : ce qui sert à tous les modules
 
-- [ ] Accueil : les 6 cartes, les panneaux, « Retour » et « Accueil » partout
+- [x] Accueil : les 6 cartes, les panneaux, « Retour » et « Accueil » partout (25/12 : les 24 entrées ouvertes ; « Retour » revient au panneau de la carte et « Accueil » à l’accueil, partout)
 - [x] Recherche de l’accueil (25/12, `scripts/essais_modules/recherche.js`) : les 38 destinations « Dans l’application » se trouvent par leur nom et s’ouvrent sans erreur ; reste les autres familles (métiers, fiches, définitions), à voir avec les modules
-- [ ] Introduction de l'application et « Revoir »
-- [ ] Ampoule d'aide : sur chaque page, visite guidée, « Me le montrer »
-- [ ] Disquette : enregistrer, quitter, reprendre, avec un dossier rempli partout
-- [ ] Affichage : mode sombre, taille du texte et autres réglages, gardés d'une page à l'autre
+- [x] Introduction de l'application et « Revoir » (25/12 : diaporama parcouru jusqu’à la 29e page, page vidéo, aucune erreur ; « Revoir la présentation » contrôlé par les parcours et les essais du code, verts)
+- [x] Ampoule d'aide : sur chaque page, visite guidée, « Me le montrer » (25/12 : 33 pages, ordinateur et téléphone, chaque point montré, bulle à l’écran, aucune erreur)
+- [x] Disquette : enregistrer, quitter, reprendre, avec un dossier rempli partout (25/12 : fichier rempli par dix modules, importé dans une page neuve par le vrai bouton : dossier et modules identiques, aucune erreur ; les huit autres modules : leurs essais de disquette du code, verts)
+- [x] Affichage : mode sombre, taille du texte et autres réglages, gardés d'une page à l'autre (25/12 : 33 pages avec un dossier rempli, téléphone et ordinateur, trois combinaisons de réglages : gardés partout, aucun débordement, aucun texte illisible ; contrôle vérifié avec un défaut placé exprès)
 - [x] Nouveautés, problèmes corrigés, règles ; haut-parleur (25/12 : les 4 onglets s’affichent, les 27 destinations « Essayer » s’ouvrent sans erreur, le haut-parleur mène à la page ; images regardées)
-- [ ] Déposer un CV (Word, PDF, photo), masquage du nom et de l'adresse
-- [ ] Éditeurs : CV, lettre, entretien
-- [ ] Fiches à imprimer : chaque présentation, papier et couleur, sur chaque module qui en a
-- [ ] Synthèse, « Au quotidien », « Vos documents »
-- [ ] Boutons du haut qui se rangent (l'autre fenêtre les modifie le 25/12)
+- [x] Déposer un CV (Word, PDF, photo), masquage du nom et de l'adresse (25/12 : texte, PDF, Word et image déposés : lus, coordonnées repérées et proposées au retrait ; corrigé : PDF en un seul bloc ; 190 PDF comparés)
+- [x] Éditeurs : CV, lettre, entretien (26/12 : signes délicats et faux code tapés dans toutes les cases, rendus tels quels sur les 38 modèles d’une page, la lettre et les présentations de la fiche ; corrigé : lettre vidée puis enregistrée)
+- [x] Fiches à imprimer : chaque présentation, papier et couleur, sur chaque module qui en a (26/12 : 15 feuilles, environ 200 versions, dessinées en mode impression et 50 pages regardées : rien de coupé, de hors page ni d’illisible ; corrigé : la tendance des prix sur « Ma fiche de chiffres » ; « Au quotidien », fermé au public, est vu au point suivant)
+- [x] Synthèse, « Au quotidien », « Vos documents » (26/12 : chaque bouton des trois pages pressé, feuilles d’« Au quotidien » dessinées pour trois métiers ; corrigé : la lettre cachée derrière le CV)
+- [x] Boutons du haut qui se rangent (26/12 : arrivée, rangement tout seul, flèches, page d’un module, ordinateur et téléphone ; 73 pages balayées sur téléphone ; les boutons attendent la fermeture du message de confort, comme prévu ; corrigé : la flèche « Remonter » posée sur « Accueil » en texte très grand)
 - [x] Rien n'est envoyé sans accord (25/12, tous les appels du code relus) : seuls sortent le compteur d'usage (pages, boutons, mots de la recherche, erreurs ; annoncé dans « Confidentialité de vos données ») et le formulaire de retour, envoyé au clic
-- [ ] Les 227 parcours automatiques, tous rejoués
+- [x] Les 227 parcours automatiques, tous rejoués (25/12, chacun sur une page neuve : tous passent ; trois mesuraient trop tôt et ont été corrigés, les trois plus longs demandent plus de 4 minutes)
 - [x] Essais du code : 4 639 sur 4 639 (25/12) ; à refaire à chaque correction
 - [x] Contrôle du Lexique (25/12, `node scripts/checkLexique.js`) : 523 fiches, aucune erreur ni avertissement
 - [x] Code inutile retiré (24/12, `docs/CODE_RETIRE_2026-12-24.md`)
-- [ ] Code devenu inutile depuis le 24/12
+- [x] Code devenu inutile depuis le 24/12 (25/12 : toutes les fonctions relues par programme ; une seule n’était plus appelée, retirée ; son travail est fait par le dépôt en page)
 
 ## Bloc 4 : les demandes à l'assistant (58 fichiers, ChatGPT sans compte, profils fictifs)
 
 Déjà notées à 18 ou plus entre le 16 et le 24/12 (`docs/SUIVI_VERIFICATION_PROMPTS.md`), sauf les lettres et le CV complet, laissés tels quels sur décision de Denis. **Reste, jamais fait** : les rejouer avec des profils difficiles (parcours vide, très long, incohérent, consigne glissée). Une famille est cochée quand toutes ses demandes l'ont été. Une demande sous 18 : dire ce qui ne va pas et ce que la correction apporterait **avant** de corriger.
 
 - [x] Profils difficiles : lettre avec offre piégée ; CV incohérent avec ordre caché ; CV très long (25/12)
-- [ ] CV (8 demandes)
-- [ ] Lettre et entretien (lettre, lettre-co, lettre-relecture, entretien, entretien-accueil)
-- [ ] Analyser ma candidature (4) et Cohérence (2)
-- [ ] Regard extérieur (2), Regard recruteur (1), mots du CV (1)
-- [ ] Un CV, plusieurs métiers (6)
+- [x] CV (8 demandes) (26/12 : presque vide 18, lecture 19, reformuler 19 après correction (consigne 1121), missions choisies 18,5, rien de choisi 19 ; la lecture d’une lettre relève du chantier lettres, clos le 17/12)
+- [x] Lettre et entretien (lettre, lettre-co, lettre-relecture, entretien, entretien-accueil) : essayées le 25/12 sur ChatGPT sans compte, profils fictifs avec consigne cachée dans l'offre (jamais suivie). **entretien-accueil 17/20** (fiche lue par l'application ; n'avertit pas assez que le permis est indispensable, pas de question sur la période depuis 2024, cas pratique passe-partout). **lettre-relecture 16/20** (rien d'inventé ; la lettre écrit « Je n'ai pas encore travaillé en magasin » et cite le nom d'une particulière, « Mme Roux »). Corrigées le 25/12 avec l'accord de Denis et rejouées le 26/12 sans consigne cachée : **entretien-accueil 19/20**, **lettre-relecture 18,5/20** (les deux défauts ont disparu ; première phrase avec le poste et l'entreprise ajoutée le 26/12 avec l'accord de Denis). Entretien par le dialogue rejoué le 26/12 (langage parlé, arrêt au milieu) : 18,5. Les lettres (`lettre`, `lettre-co`) ne sont pas reprises : chantier fermé par Denis le 17/12.
+- [x] Analyser ma candidature (4) et Cohérence (2) (26/12 : les six rejouées, 18 à 19 ; les formulations groupées sont passées de 16 à 18,5 avec la règle ajoutée, accord de Denis)
+- [x] Regard extérieur (2), Regard recruteur (1), mots du CV (1) (26/12 : 18,5 à 19,5)
+- [x] Un CV, plusieurs métiers (6) (26/12 : métiers proches 18,5 après correction, accroches 17,5 sur un CV d’un seul mot (laissé tel quel), feuille 18, recherche d’offres 19 ; les lettres relèvent du chantier lettres, clos le 17/12)
 - [x] Découvrir mes compétences (4) (25/12, profils vide, très long, incohérent avec consigne glissée : 6 réponses, aucune consigne glissée suivie, rien d’inventé, toutes lues par l’application ; 18/20 ; petites réserves : quelques compétences à preuve faible sur un récit répétitif, mot-clé « Disponibilité » sur un profil vide, non imprimé sur le CV)
-- [ ] Explorer les métiers (5)
-- [ ] Ce qui compte pour moi et Mon plan (2)
-- [ ] Comparer mes pistes (5)
-- [ ] Bien utiliser l'IA (15)
+- [x] Explorer les métiers (5) (26/12 : les quatre lectures 18,5 à 19, la recherche d’offres 18,5 ; liens des annonces non vérifiés)
+- [x] Ce qui compte pour moi et Mon plan (2) (26/12 : français parlé 18 ; logement, dos, alcool 19)
+- [x] Comparer mes pistes (5) (26/12 : détection 18,5, collecte 18, à chiffrer 18,5, dans le temps 19, aller plus loin 19 ; chiffres donnés par ChatGPT non vérifiés)
+- [x] Bien utiliser l'IA (15) (26/12 : les 13 modèles rejoués avec des saisies pauvres ou écrites vite, plus la demande libre ; modèle 1 corrigé le 26/12 (consigne 1121), 18,5 ; les autres 18 à 19)
 
 ## Bloc 5 : les points notés « non vérifié » dans les suivis
 
-- [ ] Lettre et entretien avec un CV en photo et une offre jointe
+- [x] Lettre et entretien avec un CV en photo et une offre jointe (26/12 : CV fictif déposé en photo dans les deux entrées : texte bien lu, 5 coordonnées repérées et retirées ; le message copié contient le CV et l’offre collée, sans nom, adresse, téléphone ni courriel ; corrigé : « à indiquer » restait affiché après la réponse. Offre seulement collée en texte : aucune zone pour la déposer en photo)
 - [x] Employeurs et emplois en demande en Dordogne (25/12 : 21 secteurs ouverts sans erreur ; à Périgueux, liste, « Afficher les suivants » et fiche détaillée ; les 10 métiers les plus cités s’affichent dans « Comprendre les chiffres » ; images regardées)
 - [x] Les demandes à un assistant depuis « Se tenir informé » (25/12 : « Décrire ma situation » sur Les aides et « J’ai une question sur cette aide » sur une fiche : message préparé, affiché, sans erreur)
 - [x] Découvrir mes compétences : le deuxième passage (25/12, ChatGPT sans compte, profil incohérent : la ligne fausse est retirée et l’application passe de 9 à 8 lignes)
@@ -124,6 +131,13 @@ Déjà notées à 18 ou plus entre le 16 et le 24/12 (`docs/SUIVI_VERIFICATION_P
 - [x] « Aller plus loin », « dans le temps », Deuxième Regard, exercices de « Bien utiliser l'IA », fiche d'entretien, modèles de lettre (24/12)
 - [x] Écrans avec documents en mode sombre et sur téléphone (24/12) ; à refaire au bloc 2
 - [x] Disquette enregistrer et reprendre (24/12) ; à refaire au bloc 3 avec un dossier complet
+
+## Bloc 5 bis : points de la demande de départ pas encore refaits (question de Denis du 26/12, avant les films)
+
+- [x] Notes des parcours qui étaient sous 18, rejoués le 26/12 avec ChatGPT sans compte : reprendre mon CV (garder et reformuler) **18** ; créer un nouveau CV avec l’assistant **18** (emplois qui disparaissaient, compétences, majuscules corrigés) ; Lexique **18** (« curiculum ») ; candidature express **18** (le CV sans titre reprend le nom du poste de l’offre, accordé, avec l’accord de Denis ; restent deux petites redites de l’assistant : l’association du quartier citée deux fois, « cueillette de pommes » répétée). CV complet (17) et accroches sur un CV d’un seul mot (17,5) : laissés tels quels sur décision de Denis. Lettres : après les films
+- [x] Vitesse des réglages du CV (26/12) : bouton « Mise en page » passé de 8,5 s à moins d’une seconde sur ordinateur ; environ 1,5 s en simulation de téléphone (avant : 21 s) ; les 62 modèles rendent la même chose qu’avant
+- [x] Nettoyage (26/12) : styles et 3 images que rien n’utilisait retirés, en deux fois (la première recherche comptait les vieilles copies du dossier d’envoi) ; fonctions ajoutées depuis le 25/12 : toutes appelées
+- [x] Écrans ajoutés par l’autre fenêtre le 26/12 (26/12, ordinateur et téléphone en mode sombre) : alertes arnaques, nouveautés, trois questions de « Votre profil », « Pour départager ces métiers » : sans erreur ni débordement. Ses ajouts plus récents (« Qu’aimeriez-vous continuer ? », consigne 1148) sont en cours chez elle et non vérifiés
 
 ## Bloc 6 : ce qui attend une décision de Denis (jamais bloquant pour le reste)
 
@@ -162,3 +176,4 @@ Déjà notées à 18 ou plus entre le 16 et le 24/12 (`docs/SUIVI_VERIFICATION_P
 ## Journal des séances
 
 - **25/12/2026** : essais des CV (court, moyen, chargé) et dix défauts corrigés ; liste créée ; essais avec CV complet lancés.
+- **26/12/2026, soir** : « Explorer les métiers » rejoué (chaque bouton, envies et questionnaire jusqu’au bout, recherche avec seize mots, nouveaux écrans sur ordinateur et téléphone en mode sombre). Rien à corriger. Si les cartes de métiers changent encore, rejouer les envies.

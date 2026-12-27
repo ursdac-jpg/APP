@@ -587,7 +587,6 @@
 @media (max-width: 560px) {
   .reperes-row-actions .btn { flex: 1 1 100%; }
 }
-.reperes-lien-enrichir { min-height: 48px; font-size: 1rem; }
 .reperes-etat-vide {
   text-align: center;
   padding: 40px 20px;

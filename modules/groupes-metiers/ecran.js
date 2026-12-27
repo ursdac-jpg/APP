@@ -4,7 +4,7 @@
    à chaque carte, et « Écartés par vous ». La règle de rangement est dans logique.js. Une seule source pour les quatre chemins.
    ============================================================ */
 
-var _gmEtat = { modifier: false, plus: {}, loin: {}, acces: {}, loisirs: false };
+var _gmEtat = { modifier: false, plus: {}, loin: {}, acces: {}, journee: {}, loisirs: false };
 var GM_PAR_GROUPE = 3;
 
 function _gmE(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -29,10 +29,11 @@ function gmLigneNiveauHTML(niveau) {
   return '<div class="cml-bloc gm-niveau"><p class="mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Votre niveau : <b>' + (niveau ? _gmLibelle(niveau) : 'non indiqué') + '</b></p>' +
     '<button type="button" class="btn btn-outline-secondary" data-gm="modifier">Modifier</button></div>';
 }
-function gmBlocNiveauHTML() {
+// aide : la phrase sous la question, quand l'écran se sert du niveau autrement que pour ranger une liste.
+function gmBlocNiveauHTML(aide) {
   var repondu = typeof dossier.niveauDeclare === 'number', niveau = gmNiveauCourant();
   if ((repondu || niveau !== null) && !_gmEtat.modifier) { return gmLigneNiveauHTML(niveau); }
-  return '<div class="cml-bloc gm-question"><h3>Quel est votre niveau aujourd’hui ?</h3><p class="mb-2">Il sert à ranger les métiers : ceux qui vous sont accessibles maintenant, et ceux qui demandent une formation. Aucun métier n’est retiré.</p><div class="gm-boutons">' +
+  return '<div class="cml-bloc gm-question"><h3>Quel est votre niveau aujourd’hui ?</h3><p class="mb-2">' + (aide || 'Il sert à ranger les métiers : ceux qui vous sont accessibles maintenant, et ceux qui demandent une formation. Aucun métier n’est retiré.') + '</p><div class="gm-boutons">' +
     GM_CHOIX_NIVEAU.map(function (c) {
       var choisi = repondu && dossier.niveauDeclare === c[0];
       return '<button type="button" class="btn ' + (choisi ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + choisi + '" data-gm="niveau" data-v="' + c[0] + '">' + c[1] + '</button>';
@@ -62,7 +63,15 @@ function gmGroupesHTML(cle, elements, lire, niveau, carte, grille) {
 function gmLignesCarte(code, niveau, note, sansAcces) {
   return (sansAcces ? '' : '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(niveau) + '.</p>') +
     (typeof METIERS_REGLEMENTES !== 'undefined' && METIERS_REGLEMENTES[code] ? '<p class="cml-note mb-0"><i class="bi bi-shield-check" aria-hidden="true"></i> Métier réglementé : des conditions précises sont obligatoires pour l’exercer.</p>' : '') +
-    (note ? '<p class="gm-exp mb-0"><i class="bi bi-briefcase" aria-hidden="true"></i> ' + note + '</p>' : '');
+    (note ? '<p class="gm-exp mb-0"><i class="bi bi-briefcase" aria-hidden="true"></i> ' + note + '</p>' : '') +
+    (note === 'Vous avez déjà exercé ce métier.' ? '' : gmLignePratiqueHTML(code));
+}
+function gmLignePratiqueHTML(code) {
+  var demande = gmPratiqueDemandee('', code, []);
+  if (!demande) { return ''; }
+  return '<p class="cml-note mb-0"><i class="bi bi-clock-history" aria-hidden="true"></i> ' + (demande === 'pratique'
+    ? 'Ce métier demande une longue pratique, même quand aucun diplôme n’est obligatoire.'
+    : 'La fiche officielle parle d’une expérience à avoir avant ce poste.') + '</p>';
 }
 // « Comment y accéder » : le texte officiel tel quel, chargé au premier clic.
 function gmAccesHTML(code) {
@@ -75,6 +84,30 @@ function gmAccesHTML(code) {
     : (f.a ? String(f.a).split('\n').filter(Boolean).map(function (x) { return '<p class="mb-1">' + _gmE(x) + '</p>'; }).join('') : '<p class="mb-0">La fiche officielle ne le précise pas.</p>');
   return h + '<div class="gm-panneau">' + corps + '</div>';
 }
+// Charge les journées écrites de la lettre du code (la liste d'abord, puis le fichier de la lettre) : le bouton et les cartes passent par ici.
+function gmChargerTextes(code, fini) {
+  _chargerScriptUneFois('data/textesMetiers.js', function (ok) {
+    if (!ok || !code) { fini(ok); return; }
+    _chargerScriptUneFois('data/textesMetiers/' + code.charAt(0) + '.js', fini);
+  });
+}
+// « Une journée, en bref » : les deux premiers moments du métier, en phrases simples (data/textesMetiers/, consigne 1087), chargées au premier clic.
+function gmJourneeHTML(nom, code) {
+  if (!code) { return ''; }
+  var ouvert = !!_gmEtat.journee[nom];
+  var h = '<button type="button" class="btn btn-outline-primary metier-carte-bt' + (ouvert ? ' est-ouvert' : '') + '" data-gm="journee" data-v="' + _gmE(nom) + '" aria-expanded="' + ouvert + '">Une journée, en bref <i class="bi bi-chevron-' + (ouvert ? 'up' : 'down') + '" aria-hidden="true"></i></button>';
+  if (!ouvert) { return h; }
+  var t = typeof TEXTES_METIERS !== 'undefined' && TEXTES_METIERS[code], corps;
+  if (t && t.nom === nom && t.t && t.t.length) {
+    corps = (t.r ? '<p class="mb-1"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ' + _gmE(t.r) + '</p>' : '') + t.t.slice(0, 2).map(function (moment) {
+      return '<p class="mb-1"><b>' + _gmE(moment[0]) + '</b></p><ul>' + moment[1].slice(0, 3).map(function (x) { return '<li>' + _gmE(x) + '</li>'; }).join('') + '</ul>';
+    }).join('');
+  } else {
+    corps = '<p class="mb-0">' + (_gmEtat.journee[nom] === 'echec' ? 'Ce texte ne s’est pas chargé. Vérifiez votre connexion, puis touchez de nouveau le bouton.'
+      : (_gmEtat.journee[nom] === 'pret' ? 'La journée de ce métier n’est pas encore écrite.' : 'Chargement…')) + '</p>';
+  }
+  return h + '<div class="gm-panneau gm-journee">' + corps + '</div>';
+}
 function gmBoutonEcarterHTML(nom) {
   return '<button type="button" class="btn btn-outline-secondary gm-ecarter" data-gm="ecarter" data-v="' + _gmE(nom) + '"><i class="bi bi-x-circle" aria-hidden="true"></i> Écarter ce métier</button>';
 }
@@ -83,7 +116,7 @@ function gmBoutonEcarterHTML(nom) {
 // Un loisir ne compte que si la personne dit le pratiquer régulièrement depuis plusieurs années (dossier.loisirsLongs) ; ses métiers sont montrés à part (data/loisirsMetiers.js).
 function _gmLigneIdee(nom) {
   var f = metierParNom(nom);
-  return '<div class="gm-ligne"><span><b>' + _gmE(nom) + '</b> <span class="cml-pill">Accès : ' + cmlLibelleNiveauAcces(f ? niveauAccesMetier(f) : null) + '</span></span><span class="gm-boutons">' +
+  return '<div class="gm-ligne"><span><b>' + _gmE(nom) + '</b> <span class="cml-pill">Accès : ' + cmlLibelleNiveauAcces(f ? niveauAccesMetier(f) : null) + '</span></span>' + gmLignePratiqueHTML(f && f.rome) + '<span class="gm-boutons">' +
     (f && f.rome ? '<button type="button" class="btn btn-outline-secondary" data-ouvrir-fiche-metier="' + _gmE(nom) + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Fiche du métier</button>' : '') +
     gmBoutonEcarterHTML(nom) + '</span></div>';
 }
@@ -106,6 +139,19 @@ function gmLoisirsHTML() {
       }).join('') + '</div></div>';
   }
   return h + '<button type="button" class="btn btn-outline-primary gm-mes-loisirs" aria-expanded="' + _gmEtat.loisirs + '" data-gm="loisirs">' + (_gmEtat.loisirs ? 'Refermer la liste de mes loisirs' : 'Voir mes loisirs') + '</button></div>';
+}
+
+// ---------------- « Rencontrer une personne du métier » ----------------
+// Sous chaque liste de métiers proposés, et dans la fiche « Au quotidien » : une liste donne des idées, seule une personne du métier raconte ses journées.
+// « Ambassadeurs Métiers » vient de la liste de « Ma synthèse » ; les autres adresses ont été vérifiées le 24/12/2026.
+function gmSitesRencontre() {
+  var a = (typeof SYN_LIENS_ESSAYER !== 'undefined' ? SYN_LIENS_ESSAYER : []).filter(function (l) { return l.cle === 'ambassadeurs'; })[0];
+  return (a ? [['Ambassadeurs Métiers (Nouvelle-Aquitaine)', a.url]] : []).concat([['ExplorJob (service gratuit)', 'https://explorjob.com'], ['My Job Glasses (toute la France)', 'https://www.myjobglasses.com']]);
+}
+function gmRencontrerHTML() {
+  return '<div class="cml-bloc gm-rencontrer"><h3>Avant de choisir, parlez à une personne du métier</h3>' +
+    '<p class="mb-2">Une liste donne des idées, pas une décision. Une personne qui fait le métier peut raconter ses journées : les tâches, les horaires, ce qui plaît et ce qui pèse. C’est vivement conseillé. Regardez d’abord autour de vous (famille, voisins, commerçants, conseiller), ou passez par ces sites.</p>' +
+    '<div class="gm-boutons">' + gmSitesRencontre().map(function (x) { return boutonExterneHtml(x[1], x[0]); }).join('') + '</div></div>';
 }
 
 // ---------------- « Écartés par vous » ----------------
@@ -132,9 +178,10 @@ function gmBlocEcartesHTML() {
     l.map(function (n) { return '<div class="gm-ligne"><span>' + _gmE(n) + '</span><button type="button" class="btn btn-outline-primary" data-gm="reprendre" data-v="' + _gmE(n) + '"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reprendre</button></div>'; }).join('') + '</div>';
 }
 
-// La « première proposition » n'est jamais un métier à études longues ou au niveau inconnu quand le niveau de la personne est connu.
+// La « première proposition » n'est jamais un métier qui demande une expérience ou une longue pratique, ni, quand le niveau de la personne est connu, à études longues ou au niveau inconnu.
 function gmPremiereAccessible(metier, niveau) {
-  if (niveau === null) { return true; }
+  if (gmPratiqueDemandee(metier.nom, metier.code, gmParcours().experiences)) { return false; }
+  if (niveau === null) { return !gmChefNonExerce(metier.nom, metier.code, gmParcours()); }
   var cle = gmGroupe(metier, niveau, gmParcours()).cle;
   return cle === 'maintenant' || cle === 'formation';
 }
@@ -158,6 +205,12 @@ var GM_ACTIONS = {
     _gmEtat.acces[v] = true;
     if (window.FICHES_ROME && window.FICHES_ROME[v]) { return; }
     chargerFicheRome(v, function (f) { if (_gmEtat.acces[v]) { if (!f) { _gmEtat.acces[v] = 'echec'; } gmRedessiner(); } });
+  },
+  journee: function (v) {
+    if (_gmEtat.journee[v] && _gmEtat.journee[v] !== 'echec') { delete _gmEtat.journee[v]; return; }
+    var fiche = metierParNom(v);
+    _gmEtat.journee[v] = true;
+    gmChargerTextes(fiche && fiche.rome, function (ok) { if (_gmEtat.journee[v]) { _gmEtat.journee[v] = ok ? 'pret' : 'echec'; gmRedessiner(); } });
   },
   loisirs: function () { _gmEtat.loisirs = !_gmEtat.loisirs; },
   loisir: function (v) {

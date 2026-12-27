@@ -57,7 +57,44 @@ function _cmpIndexerSigles() {
 
 // Résultats de la recherche : [{ fiche, rang, raison }], une seule ligne par métier (la meilleure raison).
 //   rang 0 sigle exact · 0,8 mot de tous les jours · 1 le nom commence par le texte · 2 le nom contient les mots · 3 un autre nom · 4 sigle commencé
-function cmpRechercher(texte) {
+// Les mots d'une phrase qui ne disent rien du métier (« je voudrais travailler avec les… »).
+var CMP_MOTS_VIDES = ' je j veux voudrais aimerais aime aimer souhaite cherche chercher travailler travail metier metiers boulot emploi etre devenir faire avec dans pour les le la l des du de d un une aux au en et ou qui que quelque chose me m mon ma mes plus sur chez sais ne pas quoi moi ';
+function _cmpSansPonctuation(q) { return ' ' + q.replace(/[^a-z0-9œ]+/g, ' ').trim() + ' '; }
+function _cmpMotsUtiles(q) { return _cmpSansPonctuation(q).split(' ').filter(function (m) { return m.length > 1 && CMP_MOTS_VIDES.indexOf(' ' + m + ' ') === -1; }); }
+
+// Fautes de frappe : chaque mot inconnu (cinq lettres et plus) est rapproché du mot le plus proche des noms de métiers (même première lettre ; une lettre d’écart, deux à partir de dix).
+function _cmpEcart(a, b, maxi) {
+  if (Math.abs(a.length - b.length) > maxi) { return maxi + 1; }
+  var avant = [], i, j;
+  for (j = 0; j <= b.length; j++) { avant[j] = j; }
+  for (i = 1; i <= a.length; i++) {
+    var ligne = [i];
+    for (j = 1; j <= b.length; j++) { ligne[j] = Math.min(avant[j] + 1, ligne[j - 1] + 1, avant[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); }
+    avant = ligne;
+  }
+  return avant[b.length];
+}
+var _cmpVocabulaire = null;
+function _cmpCorriger(mots) {
+  if (!_cmpVocabulaire) {
+    _cmpVocabulaire = {};
+    var textes = (typeof baseMetiers !== 'undefined' ? baseMetiers : []).map(function (m) { return m.nom; });
+    (typeof MOTS_DE_TOUS_LES_JOURS !== 'undefined' ? MOTS_DE_TOUS_LES_JOURS : []).forEach(function (t) { textes = textes.concat(t.mots); });
+    textes.forEach(function (t) { _cmpSansPonctuation(_cmpNorm(t)).split(' ').forEach(function (m) { if (m.length >= 4) { _cmpVocabulaire[m] = true; } }); });
+  }
+  var change = false;
+  var res = mots.map(function (m) {
+    if (m.length < 5 || _cmpVocabulaire[m]) { return m; }
+    var maxi = m.length >= 10 ? 2 : 1, meilleur = m, note = maxi + 1;
+    Object.keys(_cmpVocabulaire).forEach(function (v) { if (v.charAt(0) !== m.charAt(0)) { return; } var e = _cmpEcart(m, v, maxi); if (e < note) { note = e; meilleur = v; } });
+    if (meilleur !== m) { change = true; }
+    return meilleur;
+  });
+  return change ? res : null;
+}
+
+// Résultats de la recherche : [{ fiche, rang, raison }], une seule ligne par métier (la meilleure raison). « repli » : second essai, sans les mots vides ou corrigé.
+function cmpRechercher(texte, repli) {
   var q = _cmpNorm(texte);
   if (q.length < 2) { return []; }
   var variantes = _cmpVariantes(texte);
@@ -110,6 +147,28 @@ function cmpRechercher(texte) {
       if (q.length <= 4 && (' ' + _cmpNorm(a.nom).replace(/[-'()]/g, ' ')).indexOf(' ' + q) === -1) { return; }
       poser(f, 3, 'Autre nom : ' + a.nom);
     });
+  }
+  // 5. Phrases de tous les jours. Si tout ce qui est tapé y est reconnu, ces métiers passent devant ; sinon après les noms.
+  var utiles = _cmpMotsUtiles(q), phrase = _cmpSansPonctuation(q), reconnus = [];
+  var themes = (typeof MOTS_DE_TOUS_LES_JOURS !== 'undefined' ? MOTS_DE_TOUS_LES_JOURS : []).map(function (t) {
+    var dits = t.mots.filter(function (m) { return phrase.indexOf(' ' + m + ' ') !== -1; });
+    dits.forEach(function (m) { reconnus = reconnus.concat(m.split(' ')); });
+    return { dit: dits[0], fiches: t.fiches };
+  }).filter(function (t) { return t.dit; });
+  var toutReconnu = utiles.every(function (m) { return reconnus.indexOf(m) !== -1; });
+  themes.forEach(function (t) {
+    t.fiches.forEach(function (nomFiche, i) { poser(_cmpFicheParNom(nomFiche), (toutReconnu ? 0.9 : 3.5) + i / 100, 'Pour « ' + t.dit + ' »'); });
+  });
+  // 6. Toujours rien : les mots utiles un par un (« je veux être boulanger »), puis les fautes de frappe (« boulanjer »).
+  if (!ordre.length && !repli && utiles.length) {
+    var essai = function (mots, raison) {
+      mots.forEach(function (m) { cmpRechercher(m, true).forEach(function (x) { poser(x.fiche, x.rang < 1 ? 1 : x.rang, raison ? raison(m) : x.raison); }); });
+    };
+    if (utiles.join(' ') !== q) { essai(utiles.filter(function (m) { return m.length >= 4; })); }
+    if (!ordre.length) {
+      var corriges = _cmpCorriger(utiles);
+      if (corriges) { essai(corriges, function (m) { return 'Proche de ce que vous avez écrit : « ' + m + ' »'; }); }
+    }
   }
   // À raison égale, le métier qui a le plus d'offres d'emploi d'abord (« vendeuse », « secrétaire » sortaient par ordre alphabétique) ; puis le nom.
   var offres = typeof offresDuMetier === 'function' ? offresDuMetier : function () { return 0; };

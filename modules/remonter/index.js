@@ -30,6 +30,11 @@ function remonterMettreAJour() {
   f.hidden = !remonterDoitEtreVisible(window.pageYOffset || 0, window.innerHeight || 0, el ? el.getBoundingClientRect().bottom : null, route);
   f.setAttribute('aria-label', el ? 'Remonter aux filtres' : 'Remonter en haut de la page');
   f.title = f.getAttribute('aria-label');
+  // La barre du bas peut passer sur deux rangées (texte très grand, téléphone) : la flèche se pose au-dessus d'elle, jamais sur ses boutons.
+  var barre = document.querySelector('.barre-navigation-fixe');
+  var cadre = barre ? barre.getBoundingClientRect() : null;
+  var hauteur = cadre && cadre.height ? Math.ceil((window.innerHeight || 0) - cadre.top) : 0;
+  f.style.bottom = hauteur > 0 ? 'max(calc(5.2rem + env(safe-area-inset-bottom, 0px)), ' + (hauteur + 8) + 'px)' : '';
 }
 
 function remonterAller() {

@@ -142,6 +142,7 @@ function _texteHorsPoser(pageEl) {
   Array.prototype.forEach.call(pageEl.querySelectorAll('.tete-hors'), function (x) { x.remove(); });
   var tete = pageEl.querySelector('.tete.tete-fond'), enColonne = false;
   var vue = pageEl.ownerDocument.defaultView; if (!vue) { return; }
+  if (vue.__cvCalculEnCours) { return; }   // calcul de taille en cours : la copie à deux tons (posée par-dessus, sans effet sur les hauteurs) sera refaite à la fin
   if (!tete) { tete = pageEl.querySelector('.tete'); enColonne = !!tete; }   // pas de bandeau colore : le texte blanc du nom ou des coordonnees est dans la COLONNE coloree
   if (!tete || tete.classList.contains('tete-vide') || !tete.parentNode) { return; }
   var cs = vue.getComputedStyle(tete);

@@ -107,6 +107,9 @@ function _pmCarte(D, S, o, vedette, note) {
   // Bloc commun des cartes (cmvResume, index.js) : sans choix, la carte montre déjà des repères du métier ci-dessus, donc seulement les conditions.
   h += cmvResume(r.code, { sansCompetences: !avec });
   if (avec) { h += gmLignesCarte(r.code, r[2], note, true) + '<div class="metier-carte-explique">' + gmAccesHTML(r.code) + '</div>'; }
+  // Consigne 1110 : ce que les réponses aux situations en disent, et « Une journée, en bref ».
+  if (avec) { h += sitCarteHTML(cmvEtat(), 'metier', r.code); }
+  h += '<div class="metier-carte-explique">' + gmJourneeHTML(r[0], r.code) + '</div>';
   return h + '<div class="rang-boutons"><button type="button" class="btn btn-outline-primary b-fiche" data-pm="fiche" data-v="' + idx + '"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> Voir la fiche</button>' + (avec ? gmBoutonEcarterHTML(r[0]) : '') + '</div>' +
     (typeof synBoutonRetenir === 'function' ? synBoutonRetenir(1, r[0], r.code, 'data-pm="retenir" data-v="' + idx + '"') : '') + '</div>';
 }
@@ -125,7 +128,7 @@ function _pmSuggestions(D, S) {
       if (i === undefined || liste.indexOf(i) !== -1) { return; }
       liste.push(i);
       if (x.rang < 1) { tri[i] = -1; } else { var n = D.m[i].n; tri[i] = n.indexOf(qn) === 0 ? 0 : ((' ' + n).indexOf(' ' + qn) !== -1 ? 1 : 2); }
-      if (x.rang >= 3 || x.rang < 1) { raisons[i] = x.raison; }
+      if (x.rang >= 3 || x.rang < 1 || /^(Pour|Proche) /.test(x.raison)) { raisons[i] = x.raison; }
     });
     // Un sigle exact d'abord, puis les noms qui commencent par ce qui est tapé, puis ceux qui le contiennent (ordre alphabétique conservé dans chaque groupe).
     liste = liste.map(function (i, k) { return { i: i, k: k }; }).sort(function (a, b) { return tri[a.i] - tri[b.i] || a.k - b.k; }).map(function (o) { return o.i; });
@@ -155,7 +158,7 @@ function _pmSuggestions(D, S) {
     h += '<div class="sg-groupe"><div class="sg-titre"><i class="bi bi-sliders2" aria-hidden="true"></i> Conditions de travail</div>' +
       res.conditions.items.map(function (k) { return '<div class="sg sg-cond"><span>' + cmvE(D.cond[k]) + '</span><span class="duo"><button type="button" class="fac" data-pm="sgf" data-v="' + k + '" aria-pressed="' + (S.fac.indexOf(k) !== -1) + '">Facile pour moi</button><button type="button" class="dif" data-pm="sgd" data-v="' + k + '" aria-pressed="' + (S.dif.indexOf(k) !== -1) + '">Difficile pour moi</button></span></div>'; }).join('') + '</div>';
   }
-  if (!h) { h = '<div class="sg-vide note">Rien ne correspond à « ' + cmvE(S.q) + ' ». Essayez un autre mot, ou utilisez les quatre boutons ci-dessous.</div>'; }
+  if (!h) { h = '<div class="sg-vide note"><p>Rien ne correspond à « ' + cmvE(S.q) + ' ». Essayez un autre mot, ou utilisez les quatre boutons ci-dessous.</p><p class="mb-1">Vous ne savez pas quoi chercher ?</p><button type="button" class="btn btn-outline-primary" data-cml="entrer" data-chemin="actions">Partir de vos envies</button></div>'; }
   return '<div class="suggestions" role="region" aria-label="Suggestions">' + h + '</div>';
 }
 
@@ -196,7 +199,7 @@ function _pmBlocSecteur(D, S) {
 }
 function _pmBlocConditions(D, S) {
   return '<div class="bloc"><h3><i class="bi bi-sliders2"></i> Conditions de travail' + _pmFermer('cond') + '</h3>' +
-    '<p class="legende">Pour chaque condition de travail, dites si elle serait facile ou difficile pour vous. Cela pèse peu dans le pourcentage : c’est une nuance, jamais un barrage.</p>' +
+    '<p class="legende">Pour chaque condition de travail, dites si elle serait facile ou difficile pour vous. Aucun métier n’est retiré : ceux qui peuvent demander ce qui est difficile pour vous sont rangés à part, en bas de la liste.</p>' +
     // Mêmes familles, mêmes lignes et mêmes couleurs que la page « Facile ou difficile » de « Partir de vos envies » (consigne 480) : briques cmvFamilleConditions et cmvLigneFacDif.
     _pmFamillesConditions(D).map(function (g) {
       var ks = g.ids.map(function (id) { return D.condCles.indexOf(id); }).filter(function (k) { return k >= 0; });
@@ -284,7 +287,7 @@ function _pmBlocChoixLus(D, S, res) {
       dit = '<p><b>' + pmcPluriel(x.nb, 'métier') + '</b> dans ce secteur. Les métiers des autres secteurs gardent très peu de poids : ils n’apparaissent que s’ils retrouvent presque tout le reste.</p>';
     } else {
       qui = 'Conditions de travail'; famille = pmcPluriel(x.nb, 'condition') + ' signalée' + (x.nb > 1 ? 's' : '');
-      dit = '<p>Elles décalent un peu le classement : une nuance, jamais un barrage. Chaque fiche vous dit si le métier peut les demander.</p>';
+      dit = '<p>Les métiers qui peuvent demander ce qui est difficile pour vous sont rangés à part, sans être retirés. Chaque fiche vous dit ce que le métier peut demander.</p>';
     }
     return cmvLigneLue('<span class="cml-pill pc">' + cmvE(qui) + '</span>', famille, dit);
   }).join('');
@@ -297,25 +300,48 @@ function _pmZoneResultats(D, S) {
   // Les métiers écartés ne sont plus proposés (consigne 1086) ; sans choix, la liste complète reste entière.
   var R = avec ? gmSansEcartes(res.retenus, function (o) { return D.m[o.i][0]; }) : res.retenus;
   var nbP = pmcNbChoixPourPlafond(S), info = cmlInfoNiveauPistes(nbP), sansListe = avec && !info.niveau;   // consigne 505 : sous le minimum de choix, aucune liste
-  var h = '<section class="zone zone-res" id="zRes" aria-labelledby="zResT"><h2 id="zResT" class="zone-titre"><span class="num">2</span> Les métiers <span class="zone-sous">' + (avec ? 'Classés selon le pourcentage de chaque métier.' : 'Faites des choix : ils apparaîtront ici, classés.') + '</span>' + (!avec && S.parcourir ? '<button type="button" class="btn btn-outline-secondary tout-decocher" data-pm="parcourir" data-v="0"><i class="bi bi-x-circle" aria-hidden="true"></i> Fermer la liste</button>' : '') + '</h2>';
+  // Consigne 1110 : les situations concrètes. Les métiers qui les demandent passent devant ; aucun pourcentage ne change.
+  var sit = avec && !sansListe && !!_sitParCode(), trie = false;
+  if (sit) {
+    var codeDe = function (o) { return D.m[o.i].code; }, codes = R.map(codeDe);
+    sitPreparer(cmvEtat(), 'metier', codes.join(), codes);
+    R = sitListe(cmvEtat(), 'metier', R, codeDe);
+    trie = sitTrie(cmvEtat(), 'metier');
+  } else if (avec && !sansListe) {
+    _chargerScriptUneFois('data/competencesRome.js', function (ok) { if (ok && cmvEtat().vue === 'metier') { pmRendre(true); } });
+  }
+  // Consigne 1114 : ce qui est dit difficile, et les métiers peu demandés, passent à part ; rien n'est retiré. La liste complète (sans choix) reste entière.
+  var sep = { principaux: R, difficiles: [], rares: [] };
+  if (avec && !sansListe) {
+    sep = cmlMettreAPart(R, function (o) { var m = D.m[o.i]; return { nom: m[0], rome: m.code, difficile: cmaConditionsDemandees({ rome: m.code }, S.dif).length > 0 }; }, cmvExerceDeja);
+    R = sep.principaux;
+  }
+  var h = '<section class="zone zone-res" id="zRes" aria-labelledby="zResT"><h2 id="zResT" class="zone-titre"><span class="num">2</span> Les métiers <span class="zone-sous">' + (trie ? 'Rangés selon vos réponses, puis selon le pourcentage.' : avec ? 'Classés selon le pourcentage de chaque métier.' : 'Faites des choix : ils apparaîtront ici, classés.') + '</span>' + (!avec && S.parcourir ? '<button type="button" class="btn btn-outline-secondary tout-decocher" data-pm="parcourir" data-v="0"><i class="bi bi-x-circle" aria-hidden="true"></i> Fermer la liste</button>' : '') + '</h2>';
   if (sansListe) { return h + cmvPasDePistes(nbP) + _pmBlocChoixLus(D, S, res) + '<p class="note mt-3">' + PM_NOTE_NIVEAU + '</p></section>'; }
   if (avec) { var dir = pmcDirections(D, S); h += cmvBandeauNiveau(nbP) + _pmEntonnoir(S, res) + cmvMessageDirections(dir, dir.retirer ? _pmLibC(D, dir.retirer.comp) : ''); }
+  if (sit) { h += sitBlocHTML(cmvEtat(), 'metier'); }
   h += '<div class="compteur" role="status">' + pmcPluriel(R.length, 'métier') + (avec ? ' à ' + pmcSeuilAffiche(S, S.seuil) + ' % ou plus' : ' au total') + '</div>';
   if (avec) { h += '<details class="comment"><summary>Comment est calculé le pourcentage ?</summary><p>Chaque métier reçoit un pourcentage. Il monte quand le métier demande ce que vous avez choisi : plus la fiche du métier retrouve de vos compétences, plus il monte. <b>Il dépend aussi du nombre de choix que vous avez faits : nous ne proposons pas de métiers avant trois choix, il ne dépasse pas 30 % avec trois choix, 60 % avec six, 90 % avec neuf, et jamais 95 %.</b> Il baisse un peu quand le niveau d’accès est plus haut que votre niveau, quand le secteur est différent, ou quand une condition de travail vous est difficile. Aucun choix ne décide tout seul. Ce n’est pas une note sur vous : c’est une façon de classer des pistes. À pourcentage égal, les métiers où l’on recrute souvent sont montrés en premier. <b>Passez la souris sur la barre d’un métier (ou appuyez dessus) pour voir ce qui compte dans son pourcentage.</b></p></details>'; }
-  if (!R.length) {
+  if (!R.length && sep.difficiles.length) {
+    h += '<div class="vide"><p class="mb-0"><b>Tous les métiers trouvés peuvent demander ce qui est difficile pour vous.</b> Ils sont rangés juste en dessous.</p></div>';
+  } else if (!R.length) {
     h += '<div class="vide"><p class="mb-1"><b>Avec ces choix, notre base ne reconnaît aucun métier.</b></p><p class="note mb-2">Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas. Vous pouvez retirer un choix ou en changer, puis regarder à nouveau.</p>' +
       (S.comp.length ? '<button type="button" class="btn btn-outline-primary" data-pm="ret" data-v="' + (S.comp.length - 1) + '">Retirer « ' + cmvE(_pmLibC(D, S.comp[S.comp.length - 1])) + ' »</button>' : '') + '</div>';
   } else if (!avec && !S.parcourir) {
     h += '<div class="vide"><p class="mb-1"><b>Faites un choix ou tapez un métier.</b></p><p class="note mb-2">Il y a ' + D.m.length + ' métiers dans cette liste : vos choix les classent au fur et à mesure.</p><button type="button" class="btn btn-primary" data-pm="parcourir" data-v="1"><i class="bi bi-list-ul" aria-hidden="true"></i> Parcourir tous les métiers</button></div>';
   } else {
-    var vedette = avec ? cmlVedetteAutorisee(nbP, cmlEgalitesEnTete(R.map(function (o) { return o.sc.pct; }))) : { oui: false, raison: '' };
+    // Liste rangée selon les réponses : pas de « première proposition », qui se lit sur le seul pourcentage.
+    var vedette = avec && !trie ? cmlVedetteAutorisee(nbP, cmlEgalitesEnTete(R.map(function (o) { return o.sc.pct; }))) : { oui: false, raison: '' };
     var enveloppe = avec ? '<div class="cml-niv cml-niv-' + info.niveau + ' cml-niv-cartes">' : '<div>';
-    if (avec && !vedette.oui) { h += cmvEncartSansVedette(nbP, vedette.raison, cmlEgalitesEnTete(R.map(function (o) { return o.sc.pct; }))); }
+    if (avec && !trie && !vedette.oui) { h += cmvEncartSansVedette(nbP, vedette.raison, cmlEgalitesEnTete(R.map(function (o) { return o.sc.pct; }))); }
     // Niveau choisi sur cette page, sinon celui que la personne a indiqué ailleurs : les métiers proposés sont alors rangés par niveau.
     var niveau = avec ? (S.niveau || gmNiveauCourant()) : null;
     if (niveau === null) {
-      h += enveloppe + (vedette.oui ? '<div class="grille" style="--cols:1">' + _pmCarte(D, S, R[0], true) + '</div>' : '') +
-        '<div class="grille c3">' + R.slice(vedette.oui ? 1 : 0, S.plus).map(function (o) { return _pmCarte(D, S, o); }).join('') + '</div></div>';
+      var lireSeul = function (o) { var r = D.m[o.i]; return { nom: r[0], code: r.code, niveau: null }; };
+      var devant = vedette.oui && gmPremiereAccessible(lireSeul(R[0]), null);
+      if (avec) { R = gmChefsEnDernier(R, lireSeul, gmParcours()); }   // consigne 1154 : pas dans la liste de tous les métiers
+      h += enveloppe + (devant ? '<div class="grille" style="--cols:1">' + _pmCarte(D, S, R[0], true) + '</div>' : '') +
+        '<div class="grille c3">' + R.slice(devant ? 1 : 0, S.plus).map(function (o) { return _pmCarte(D, S, o); }).join('') + '</div></div>';
       if (R.length > S.plus) { h += '<div style="text-align:center;margin-top:.8rem"><button type="button" class="btn btn-outline-secondary" data-pm="plus" style="min-height:44px"><i class="bi bi-chevron-down"></i> Voir les ' + (R.length - S.plus) + ' autres métiers</button></div>'; }
     } else {
       var lire = function (o) { var r = D.m[o.i]; return { nom: r[0], code: r.code, niveau: r[2] || null }; };
@@ -324,8 +350,12 @@ function _pmZoneResultats(D, S) {
         gmGroupesHTML('metier', R.slice(enTete ? 1 : 0), lire, niveau, function (o, note) { return _pmCarte(D, S, o, false, note); }, 'grille c3') + '</div>';
     }
   }
-  if (avec && R.length) { h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(nbP); }
-  h += gmBlocEcartesHTML();
+  if (avec) {
+    var carte = function (o) { return _pmCarte(D, S, o); };
+    h += cmvBlocAPart(CMV_TITRE_DIFFICILES, CMV_AIDE_DIFFICILES, sep.difficiles, cmvEtat(), 'metier-dif', carte, 'grille c3') + cmvBlocPeuOffres(sep.rares, cmvEtat(), 'metier-rares', carte, 'grille c3');
+  }
+  if (avec && (R.length || sep.difficiles.length)) { h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(nbP); }
+  h += (avec && (R.length || sep.difficiles.length) ? gmRencontrerHTML() : '') + gmBlocEcartesHTML();
   if (avec) { h += _pmBlocChoixLus(D, S, res); }
   // L'interprétation de ce chemin par l'assistant (consigne 543) : le bloc est vide tant qu'elle est fermée (interpretation.js, chargé plus tard : appelé seulement à l'affichage).
   if (avec && typeof intBlocMetier === 'function') { h += intBlocMetier(); }

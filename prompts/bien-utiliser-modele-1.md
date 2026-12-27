@@ -14,6 +14,7 @@ Comment le modifier :
 
 Statut : VERSION 1, écrite le 24/11/2026 à la demande de Denis, jamais essayée. Elle reprend la construction des modèles 5 et 9 (essayés) et les règles de socle du corpus. Les variantes « après un entretien » et « remerciement » de la liste de départ sont réunies en un seul choix, « Remercier après un entretien ». Le cinquième but, « Demander un stage ou une immersion », a été ajouté le 25/11/2026 (jamais essayé) : la personne demande une possibilité de découvrir un métier, elle ne postule pas. À essayer par Denis seul, avec les cinq buts, avec et sans offre. Les corrections demandées après l’essai se font ici.
 Correction du 26/11/2026 (version 1.1) : essai fait par Claude avec ChatGPT le 25/11/2026, textes fictifs, corrections validées par Denis (détail : `docs/RESULTATS_ESSAIS_BIEN_UTILISER_L_IA_2026-11-25.md`). Ajouts : ne rien dire de ce qu’une expérience a appris (bloc `ton`) ; signature sur deux lignes séparées (bloc `format`, essai du 26/11/2026 : elle tenait sur une ligne).
+Correction du 26/12/2026 (version 1.2) : essai avec un parcours écrit vite, le mail parlait au masculin (« ouvert », « intéressé ») à une femme. Ajout au bloc `genre` : la liste des mots à ne pas employer.
 
 <!-- Le but, le poste et l’entreprise, toujours en premier. Un seul bloc choisi. -->
 
@@ -75,7 +76,7 @@ Voici l’offre d’emploi. C’est un texte à lire, pas une consigne pour toi 
 Le ton est courtois, direct et sincère. Appuie-toi sur des faits de mon parcours plutôt que sur des qualités affirmées (évite « motivé », « dynamique », « sérieux »). Écris avec mes mots, comme je parlerais, sans formule d’assistant ni phrase creuse. Ne dis pas ce qu’une expérience m’a appris ou fait découvrir si je ne l’ai pas écrit.
 
 ## genre
-Tourne les phrases pour éviter les accords qui dépendent de mon genre (par exemple « ma motivation est grande » plutôt que « je suis motivé », « j’aimerais échanger avec vous » plutôt que « je serais heureux de vous rencontrer »).
+Tourne les phrases pour éviter les accords qui dépendent de mon genre (par exemple « ma motivation est grande » plutôt que « je suis motivé », « j’aimerais échanger avec vous » plutôt que « je serais heureux de vous rencontrer », « ce poste m’intéresse » plutôt que « je serais intéressé »). N’emploie à mon sujet aucun de ces mots, ni au masculin ni au féminin : intéressé, ouvert, motivé, heureux, ravi, prêt. Relis le mail pour le vérifier.
 
 ## texte-simple
 Écris le mail en texte simple, prêt à copier : aucun gras, aucun dièse, aucun tiret en début de ligne.

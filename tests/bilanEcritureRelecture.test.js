@@ -273,3 +273,34 @@ test('titre du poste : une proposition qui vise le titre n\'est pas modifiée pa
   bilanAppliquerElementsRelecture(dossier, [element({ texteApres: 'Vendeur : conseil client', destination: { index: 0, champ: 'poste' } })]);
   assert.equal(dossier.experiences[0].poste, 'Vendeur : conseil client');
 });
+
+test('consigne sous condition : la ligne entière n\'est pas écrite dans le CV (essais du 26/12/2026)', () => {
+  const dossier = dossierAvecExperiences([{ poste: 'Vendeuse', missions: '' }]);
+  bilanAppliquerElementsRelecture(dossier, [element({ texteApres: [
+    '- Mise en rayon et réassort',
+    '- Encaissement (à ajouter uniquement si vous avez déjà pratiqué)',
+    '- Port de charges (à mentionner uniquement si vous êtes habituée)',
+    '- Végétaux et entretien (à préciser selon les connaissances maîtrisées)',
+    'Période 2020-2023 : [préciser votre situation pendant cette période].',
+    '- Disponible le week-end (si besoin)'
+  ].join('\n') })]);
+  assert.equal(dossier.experiences[0].missions, '- Mise en rayon et réassort\n- Disponible le week-end (si besoin)');
+});
+
+test('consigne sous condition : un texte entièrement sous condition n\'écrase pas le contenu existant', () => {
+  const dossier = dossierAvecExperiences([{ poste: 'Aide', missions: 'Mission déjà là.' }]);
+  bilanAppliquerElementsRelecture(dossier, [element({ texteApres: 'Période 2020-2023 : [préciser votre situation].' })]);
+  assert.equal(dossier.experiences[0].missions, 'Mission déjà là.');
+});
+
+test('missions : la ligne « Poste – Employeur (dates) » répétée en tête est retirée (essais du 26/12/2026)', () => {
+  const dossier = dossierAvecExperiences([{ poste: 'Employée libre-service', entreprise: 'Super U', missions: '' }]);
+  bilanAppliquerElementsRelecture(dossier, [element({ texteApres: 'Employée libre-service - Super U, Uzerche (2016-2020)\nMise en rayon des marchandises.' })]);
+  assert.equal(dossier.experiences[0].missions, 'Mise en rayon des marchandises.');
+});
+
+test('missions : une première mission qui commence comme le poste est gardée', () => {
+  const dossier = dossierAvecExperiences([{ poste: 'Accueil', entreprise: 'Mairie', missions: '' }]);
+  bilanAppliquerElementsRelecture(dossier, [element({ texteApres: 'Accueil - orientation du public\nClassement des dossiers' })]);
+  assert.equal(dossier.experiences[0].missions, 'Accueil - orientation du public\nClassement des dossiers');
+});

@@ -25,6 +25,8 @@ function _cmlSource() {
       niveauAcces: typeof niveauAccesMetier === 'function' ? niveauAccesMetier : function () { return null; },
       rechercher: typeof rechercherMetiers === 'function' ? rechercherMetiers : null,
       correspond: typeof correspond === 'function' ? correspond : null,
+      matiereAbsente: typeof matiereAbsente === 'function' ? matiereAbsente : function () { return false; },
+      matieres: typeof matieresPrecises === 'function' ? matieresPrecises : function () { return []; },
       normaliser: typeof normaliserTexte === 'function' ? normaliserTexte : function (s) { return String(s).toLowerCase(); }
     };
   }
@@ -33,7 +35,7 @@ function _cmlSource() {
   return {
     p1: q.RIASEC_PARTIE_1, p2: q.RIASEC_PARTIE_2, p3: q.RIASEC_PARTIE_3, p4: q.RIASEC_PARTIE_4,
     lettresRome: require('../../data/lettresRiasecRome.js').LETTRES_RIASEC_ROME,
-    base: m.baseMetiers, niveauAcces: m.niveauAccesMetier, rechercher: m.rechercherMetiers, correspond: m.correspond, normaliser: m.normaliserTexte
+    base: m.baseMetiers, niveauAcces: m.niveauAccesMetier, rechercher: m.rechercherMetiers, correspond: m.correspond, matiereAbsente: m.matiereAbsente, matieres: m.matieresPrecises, normaliser: m.normaliserTexte
   };
 }
 var _cmlMemo = null;
@@ -397,22 +399,35 @@ function cmlMetiersPourLettres(lettres) {
 // Métiers qui ont peu d’offres chez France Travail (moins de CML_SEUIL_OFFRES en France sur trois mois) : montrés à part, jamais retirés.
 // Un métier que la personne a déjà exercé (estExerce) reste dans la liste principale.
 var CML_SEUIL_OFFRES = 100;
+// Métiers courants recrutés surtout par les familles : les offres de France Travail ne les comptent presque pas.
+var CML_RECRUTE_AUTREMENT = ['Assistant maternel', 'Assistant familial'];
+function cmlPeuOffres(metier, estExerce) {
+  return typeof offresDuMetier === 'function' && !metier.noteSansFiche && CML_RECRUTE_AUTREMENT.indexOf(metier.nom) === -1 && offresDuMetier(metier) < CML_SEUIL_OFFRES && !(estExerce && estExerce(metier.nom));
+}
 function cmlSeparerPeuOffres(liste, estExerce) {
   var courants = [], rares = [];
-  liste.forEach(function (x) {
-    var peu = typeof offresDuMetier === 'function' && !x.metier.noteSansFiche && offresDuMetier(x.metier) < CML_SEUIL_OFFRES && !(estExerce && estExerce(x.metier.nom));
-    (peu ? rares : courants).push(x);
-  });
+  liste.forEach(function (x) { (cmlPeuOffres(x.metier, estExerce) ? rares : courants).push(x); });
   return { courants: courants, rares: rares };
+}
+// Consigne 1114 : une liste rangée en trois, sans rien retirer. La principale ; ceux qui demandent ce que la personne a dit difficile ; ceux qui ont peu d'offres.
+// lire(x) rend { nom, rome, noteSansFiche, difficile }. S'il ne reste que des métiers peu demandés, ils restent dans la liste principale.
+function cmlMettreAPart(liste, lire, estExerce) {
+  var res = { principaux: [], difficiles: [], rares: [] };
+  liste.forEach(function (x) {
+    var m = lire(x);
+    (m.difficile ? res.difficiles : cmlPeuOffres(m, estExerce) ? res.rares : res.principaux).push(x);
+  });
+  if (!res.principaux.length && !res.difficiles.length) { res.principaux = res.rares; res.rares = []; }
+  return res;
 }
 
 /* ------------------------------------------------------------
    3. ENTRÉE 2 « Par actions »
    ------------------------------------------------------------ */
 
-// Maximum de choix par page (les mêmes limites que la création du CV) et seuil de la phrase « Vos choix sont très variés ».
+// Maximum de choix par page (les mêmes limites que la création du CV) et seuil au-delà duquel la question « ce qui compte le plus » apparaît (16 choix et plus).
 var CML_MAX_CHOIX = { actions: 16, activites: 16, environnement: 12 };
-var CML_SEUIL_CHOIX_VARIES = 20;
+var CML_SEUIL_CHOIX_VARIES = 15;
 // Réglages réservés à cette entrée (mesure du 17/11/2026 : docs/CALIBRATION_POURCENTAGE_ENTREE_2_2026-11-16.md). Aucun autre écran ne les passe.
 var CML_REGLAGES_ENTREE_2 = { pleinMax: 16 };
 
@@ -421,6 +436,49 @@ function cmlEntree2NombreChoix(choix) {
   return ['actions', 'activites', 'environnement'].reduce(function (t, k) { return t + (Array.isArray(c[k]) ? c[k].length : 0); }, 0);
 }
 function cmlEntree2ChoixVaries(choix) { return cmlEntree2NombreChoix(choix) > CML_SEUIL_CHOIX_VARIES; }
+
+// Consigne 1116 : quand les choix sont très variés, la personne désigne jusqu'à 5 choses qui comptent le plus. Seules celles qui sont encore dans ses choix comptent.
+var CML_MAX_PRIORITES = 5;
+function cmlPriorites(choix) {
+  if (!cmlEntree2ChoixVaries(choix)) { return []; }
+  var c = choix || {}, tous = [].concat(c.activites || [], c.actions || [], c.environnement || []);
+  return (c.priorites || []).filter(function (id, i, l) { return tous.indexOf(id) !== -1 && l.indexOf(id) === i; }).slice(0, CML_MAX_PRIORITES);
+}
+// Les métiers qui retrouvent le plus de priorités passent devant ; à égalité, l'ordre reçu est gardé. Aucun métier n'est retiré. communesDe(m) = les choix que ce métier retrouve.
+// En tête, chaque priorité a au moins CML_PAR_PRIORITE métiers dont elle est le cœur (consigne 1155) : sinon « Cuisiner » disparaissait
+// derrière les métiers qui retrouvent deux autres priorités. ficheDe(m) = la fiche ; sans elle, tout choix retrouvé compte.
+var CML_PAR_PRIORITE = 2;
+// Le cœur d'un métier : son premier geste, ce avec quoi ou avec qui il travaille d'abord, son premier lieu.
+function cmlCoeur(fiche) {
+  return ['actions', 'activites', 'environnement'].map(function (k) { return ((fiche && fiche[k]) || [])[0]; }).filter(Boolean);
+}
+function cmlTrierParPriorites(liste, priorites, communesDe, ficheDe) {
+  if (!priorites || !priorites.length) { return liste; }
+  var reste = liste.map(function (m, i) {
+    var c = communesDe(m), a = priorites.filter(function (id) { return c.indexOf(id) !== -1; });
+    var coeur = ficheDe ? cmlCoeur(ficheDe(m)) : a;
+    return { m: m, i: i, a: a, coeur: a.filter(function (id) { return coeur.indexOf(id) !== -1; }) };
+  }).sort(function (a, b) { return (b.a.length - a.a.length) || (a.i - b.i); });
+  var tete = [], vus = {};
+  var prendre = function (k) {
+    var pris = reste.splice(k, 1)[0];
+    pris.coeur.forEach(function (id) { vus[id] = (vus[id] || 0) + 1; });
+    tete.push(pris);
+  };
+  // Un métier qui retrouve toutes les priorités reste tout devant.
+  while (reste.length && priorites.length > 1 && reste[0].a.length === priorites.length) { prendre(0); }
+  // Puis chaque priorité est montrée une fois, avant qu'aucune ne le soit deux fois ; à apport égal, le métier qui était devant.
+  for (var seuil = 1; seuil <= CML_PAR_PRIORITE; seuil++) {
+    var apport = function (x) { return x.coeur.filter(function (id) { return (vus[id] || 0) < seuil; }).length; };
+    for (;;) {
+      var mieux = 0, k = -1;
+      for (var n = 0; n < reste.length; n++) { var v = apport(reste[n]); if (v > mieux) { mieux = v; k = n; } }
+      if (k < 0) { break; }
+      prendre(k);
+    }
+  }
+  return tete.concat(reste).map(function (x) { return x.m; });
+}
 
 // Profil envoyé au moteur de pourcentage. Les listes sont tronquées au maximum de chaque page.
 function cmlEntree2Profil(choix) {
@@ -529,6 +587,24 @@ function _cmlFlagsMetier(m, choisis, corr) {
   return { flags: meilleure ? meilleure.flags : choisis.map(function () { return false; }), nb: meilleure ? meilleure.nb : 0, taille: meilleure ? meilleure.taille : 0 };
 }
 // Pour chacun des choix : la fiche (ses deux signatures, la meilleure est gardée) le retrouve-t-elle ? Un choix large (très répandu dans la base) pèse moins qu'un choix précis.
+// Consigne 1152 : une matière enseignée demande que la personne l'ait montrée (règle : matiereAbsente, data/metiers.js).
+function cmlMatiereAbsente(m, profil) { return _cmlSrc().matiereAbsente(m, profil); }
+// Consigne 1156 : qui a choisi une matière précise voit passer après les métiers qui n'en travaillent qu'une autre, jamais montrée.
+// Un métier sans matière (auprès des personnes, au bureau) ne recule pas. Rend une fonction : métier -> il passe après.
+function cmlMatiereEtrangere(choix, aimes) {
+  var matieres = _cmlSrc().matieres;
+  if (!matieres((choix && choix.activites) || []).length) { return function () { return false; }; }
+  var montre = matieres(cmlMatieresMontrees(choix, aimes).activites);
+  return function (m) {
+    var siennes = matieres(m.activites);
+    return siennes.length > 0 && !siennes.some(function (a) { return montre.indexOf(a) !== -1; });
+  };
+}
+// La matière montrée : ses choix, et celle des métiers dont elle a dit « Ça me parle ».
+function cmlMatieresMontrees(choix, aimes) {
+  var c = choix || {};
+  return { actions: c.actions || [], environnement: c.environnement || [], activites: (aimes || []).reduce(function (l, m) { return l.concat(m.activites || []); }, (c.activites || []).slice()) };
+}
 function cmlEntree2Reclasser(liste, profil, src) {
   var corr = src.correspond;
   if (!corr) { return liste; }
@@ -549,7 +625,7 @@ function cmlEntree2Reclasser(liste, profil, src) {
   var mini = cmlChoixMinimum(n);
   var retenues = [];
   lignes.forEach(function (l) {
-    if (l.nb < mini || total <= 0) { return; }
+    if (l.nb < mini || total <= 0 || cmlMatiereAbsente(l.m, profil)) { return; }
     var gagne = 0;
     l.flags.forEach(function (ok, i) { if (ok) { gagne += poids[i]; } });
     var part = Math.min(1, gagne / total);
@@ -764,9 +840,9 @@ if (typeof module !== 'undefined' && module.exports) {
     cmqResultatAGarder: cmqResultatAGarder, cmqNormaliserResultatGarde: cmqNormaliserResultatGarde, cmqCalculDepuisGarde: cmqCalculDepuisGarde,
     CML_LIBELLES_NIVEAU: CML_LIBELLES_NIVEAU, CML_GROUPES_NIVEAU: CML_GROUPES_NIVEAU,
     cmlLibelleNiveauAcces: cmlLibelleNiveauAcces, cmlGroupeNiveau: cmlGroupeNiveau, cmlGrouperParNiveau: cmlGrouperParNiveau, cmlNiveauDeMetier: cmlNiveauDeMetier,
-    cmlIndiceLettres: cmlIndiceLettres, cmlMetiersPourLettres: cmlMetiersPourLettres, cmlSeparerPeuOffres: cmlSeparerPeuOffres,
+    cmlIndiceLettres: cmlIndiceLettres, cmlMetiersPourLettres: cmlMetiersPourLettres, cmlSeparerPeuOffres: cmlSeparerPeuOffres, cmlPeuOffres: cmlPeuOffres, cmlMettreAPart: cmlMettreAPart,
     CML_MAX_CHOIX: CML_MAX_CHOIX, CML_SEUIL_CHOIX_VARIES: CML_SEUIL_CHOIX_VARIES, CML_REGLAGES_ENTREE_2: CML_REGLAGES_ENTREE_2,
-    cmlEntree2NombreChoix: cmlEntree2NombreChoix, cmlEntree2ChoixVaries: cmlEntree2ChoixVaries, cmlEntree2Profil: cmlEntree2Profil, cmlEntree2Metiers: cmlEntree2Metiers, cmlPlafondChoix: cmlPlafondChoix, cmlChoixMinimum: cmlChoixMinimum, CML_MINI_CHOIX_PLAFOND: CML_MINI_CHOIX_PLAFOND, CML_PLAFOND_PAR_NB_CHOIX: CML_PLAFOND_PAR_NB_CHOIX,
+    cmlEntree2NombreChoix: cmlEntree2NombreChoix, cmlEntree2ChoixVaries: cmlEntree2ChoixVaries, CML_MAX_PRIORITES: CML_MAX_PRIORITES, cmlPriorites: cmlPriorites, cmlTrierParPriorites: cmlTrierParPriorites, cmlCoeur: cmlCoeur, cmlEntree2Profil: cmlEntree2Profil, cmlEntree2Metiers: cmlEntree2Metiers, cmlMatiereAbsente: cmlMatiereAbsente, cmlMatieresMontrees: cmlMatieresMontrees, cmlMatiereEtrangere: cmlMatiereEtrangere, cmlPlafondChoix: cmlPlafondChoix, cmlChoixMinimum: cmlChoixMinimum, CML_MINI_CHOIX_PLAFOND: CML_MINI_CHOIX_PLAFOND, CML_PLAFOND_PAR_NB_CHOIX: CML_PLAFOND_PAR_NB_CHOIX,
     CML_MIN_CHOIX_PISTES: CML_MIN_CHOIX_PISTES, CML_BORNES_NIVEAUX: CML_BORNES_NIVEAUX, CML_NIVEAU_PROPOSITION: CML_NIVEAU_PROPOSITION, CML_MAX_EGALITES_VEDETTE: CML_MAX_EGALITES_VEDETTE, CML_NIVEAUX_PISTES: CML_NIVEAUX_PISTES, CML_BORNES_NIVEAUX_Q: CML_BORNES_NIVEAUX_Q, cmlNiveauQuestionnaire: cmlNiveauQuestionnaire, cmlInfoNiveauQuestionnaire: cmlInfoNiveauQuestionnaire,
     cmlNiveauPistes: cmlNiveauPistes, cmlInfoNiveauPistes: cmlInfoNiveauPistes, cmlEgalitesEnTete: cmlEgalitesEnTete, cmlVedetteAutorisee: cmlVedetteAutorisee,
     CML_MOTS_AIDE: CML_MOTS_AIDE, cmlNiveauAide: cmlNiveauAide, CML_PART_CHOIX_PEU_PRESENT: CML_PART_CHOIX_PEU_PRESENT, cmlChoixLus2: cmlChoixLus2, cmlChoixLus3: cmlChoixLus3,

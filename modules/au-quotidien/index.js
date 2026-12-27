@@ -3,9 +3,9 @@
    maquette docs/MAQUETTE_AU_QUOTIDIEN_METIERS_2026-12-24.html).
    Ce fichier dessine les blocs ; js/app.js (ficheMetierCorpsHTML) les range avec les blocs communs de la fiche.
    Données : la fiche du ROME (data/rome/) et data/contextesRome.js, chargées à la demande.
-   Fermé au public tant que AU_QUOTIDIEN_OUVERT est faux : visible seulement sur l'ordinateur de travail.
+   Ouvert au public le 26/12/2026 (consigne 1111) : AU_QUOTIDIEN_OUVERT à faux le referme, sauf sur l'ordinateur de travail.
    ============================================================ */
-var AU_QUOTIDIEN_OUVERT = false;
+var AU_QUOTIDIEN_OUVERT = true;
 function auQuotidienOuvert() {
   if (AU_QUOTIDIEN_OUVERT) { return true; }
   try { return typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\]|[^.]+\.localhost)$/.test(String(location.hostname || '')); } catch (e) { return false; }
@@ -360,18 +360,13 @@ function _aqQuestionsCorps() {
     }).join('') + '</div>';
   }).join('');
 }
-// Où rencontrer une personne du métier. « Ambassadeurs Métiers » vient de la liste déjà utilisée par « Ma synthèse ».
-function _aqSites() {
-  var a = (typeof SYN_LIENS_ESSAYER !== 'undefined' ? SYN_LIENS_ESSAYER : []).filter(function (l) { return l.cle === 'ambassadeurs'; })[0];
-  return (a ? [['Ambassadeurs Métiers (Nouvelle-Aquitaine)', a.url]] : []).concat([['ExplorJob (service gratuit)', 'https://explorjob.com'], ['My Job Glasses (toute la France)', 'https://www.myjobglasses.com']]);
-}
 function _aqEnquete() {
   var immersion = (typeof RESSOURCES_NATIONALES !== 'undefined') ? RESSOURCES_NATIONALES.filter(function (r) { return r.id === 'pmsmp'; })[0] : null;
   return '<div data-aq-bloc="enquete">' + _aqEnveloppe(
     '<p class="aq-intro">Une enquête métier, c’est une rencontre avec une personne qui fait ce métier. Elle vous apporte bien plus qu’une fiche : plus de détails, des réponses pour vous, et le parcours de la personne.</p>' +
     '<p class="aq-encadre">' + _aqIcone('bi-patch-check') + ' <span><b>Une enquête métier compte dans la validation d’un projet professionnel.</b> Elle montre que votre choix s’appuie sur le terrain.</span></p>' +
     '<h3 class="aq-titre">1. Trouver une personne</h3><p class="fm-aide">Autour de vous d’abord : famille, voisins, commerçants, conseiller. Ou par ces sites.</p><div class="aq-actions">' +
-    _aqSites().map(function (x) { return boutonExterneHtml(x[1], x[0]); }).join('') + '</div>' +
+    gmSitesRencontre().map(function (x) { return boutonExterneHtml(x[1], x[0]); }).join('') + '</div>' +
     '<h3 class="aq-titre">2. Vos questions</h3>' + _aqDemander('Les questions de cette couleur portent sur ce que la fiche ne dit pas. Si le temps manque, commencez par elles.') +
     '<div data-aq-questions="1">' + _aqQuestionsCorps() + '</div>' +
     '<div class="aq-actions"><button type="button" class="btn btn-primary" data-aq-imprimer="long">' + _aqIcone('bi-printer') + ' Imprimer la version complète</button>' +

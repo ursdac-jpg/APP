@@ -11,6 +11,7 @@ var GM_CHOIX_NIVEAU = [[2, 'Sans diplôme'], [3, 'CAP ou BEP'], [4, 'Bac'], [5, 
 var GM_GROUPES = [
   { cle: 'maintenant', titre: 'Accessibles avec votre niveau', aide: 'Le diplôme obligatoire est celui que vous avez, ou en dessous. Une formation peut tout de même être conseillée : touchez « Comment y accéder ».' },
   { cle: 'formation', titre: 'Avec une formation', aide: 'Une formation vous en sépare. Beaucoup de formations professionnelles, comme les titres professionnels, s’apprennent surtout par la pratique et les stages, pas comme à l’université.' },
+  { cle: 'chef', titre: 'Postes de chef, de responsable ou de directeur', aide: 'Une expérience du métier est souvent demandée avant ces postes. Ils sont toujours là, si vous voulez les regarder.' },
   { cle: 'loin', titre: 'Avec des études plus longues', aide: 'Plusieurs années d’études sont demandées.' },
   { cle: 'verifier', titre: 'Niveau à vérifier', aide: 'La fiche officielle ne dit pas quel niveau il faut. La fiche du métier ou une personne du métier peut répondre.' }
 ];
@@ -33,10 +34,37 @@ function gmDejaExerce(nomMetier, experiences) {
   });
 }
 
+// Consigne 1154 : un poste de chef, de responsable ou de directeur jamais exercé est rangé plus bas, jamais retiré.
+// Qui a déjà encadré dans le même domaine n'est pas concerné.
+function gmPosteDeChef(nom) { return /^(chef|cheffe|responsable|directeur|directrice)\b/.test(_gmNorm(nom)); }
+function gmChefNonExerce(nom, code, parcours) {
+  var p = parcours || {}, experiences = Array.isArray(p.experiences) ? p.experiences : [];
+  if (!gmPosteDeChef(nom) || gmDejaExerce(nom, experiences)) { return false; }
+  var aEncadre = experiences.some(function (e) { return gmPosteDeChef(e && e.poste); });
+  return !(aEncadre && code && p.domaines && p.domaines.indexOf(code.slice(0, 3)) !== -1);
+}
+// Quand le niveau n'est pas indiqué, il n'y a pas de groupes : ces postes passent à la fin de la liste. lire(x) rend { nom, code }.
+function gmChefsEnDernier(liste, lire, parcours) {
+  var chef = function (x) { var m = lire(x); return gmChefNonExerce(m.nom, m.code, parcours); };
+  return liste.filter(function (x) { return !chef(x); }).concat(liste.filter(chef));
+}
+
+// Métier qui demande plus qu'un diplôme (data/pratiqueDemandee.js) : 'experience', 'pratique', ou null. Un métier déjà exercé ne demande plus rien.
+function gmPratiqueDemandee(nom, code, experiences) {
+  var lire = typeof pratiqueDemandee === 'function' ? pratiqueDemandee : (typeof require === 'function' ? require('../../data/pratiqueDemandee.js').pratiqueDemandee : null);
+  var demande = lire ? lire(code) : null;
+  return demande && !gmDejaExerce(nom, experiences) ? demande : null;
+}
+
 // Le groupe d'un métier pour une personne de niveau connu.
 // metier : { nom, code, niveau (null ou 0 = non précisé) } ; parcours : { experiences: dossier.experiences, domaines: ['G16', ...] }.
 // Une expérience rapproche : un métier déjà exercé est accessible ; le même domaine sort un métier des « études plus longues », sans jamais le dire accessible.
 function gmGroupe(metier, niveau, parcours) {
+  var g = _gmGroupeNiveau(metier, niveau, parcours);
+  // Seuls les postes présentés comme à portée descendent : ceux à études longues ou au niveau inconnu sont déjà plus bas.
+  return (g.cle === 'maintenant' || g.cle === 'formation') && gmChefNonExerce(metier.nom, metier.code, parcours) ? { cle: 'chef', note: '' } : g;
+}
+function _gmGroupeNiveau(metier, niveau, parcours) {
   var p = parcours || {}, v = metier.niveau;
   if (gmDejaExerce(metier.nom, p.experiences)) { return { cle: 'maintenant', note: 'Vous avez déjà exercé ce métier.' }; }
   if (!v) { return { cle: 'verifier', note: '' }; }
@@ -49,12 +77,18 @@ function gmGroupe(metier, niveau, parcours) {
 
 // Range une liste déjà ordonnée. lire(element) rend { nom, code, niveau }. Rend les groupes non vides, plus « Accessibles » même vide (la personne doit le savoir).
 function gmRanger(liste, lire, niveau, parcours) {
-  var rangs = liste.map(function (x) { var g = gmGroupe(lire(x), niveau, parcours); return { element: x, cle: g.cle, note: g.note }; });
+  var experiences = (parcours || {}).experiences;
+  var rangs = liste.map(function (x) {
+    var m = lire(x), g = gmGroupe(m, niveau, parcours);
+    return { element: x, cle: g.cle, note: g.note, apres: !!gmPratiqueDemandee(m.nom, m.code, experiences) };
+  });
   return GM_GROUPES.map(function (g) {
-    return { cle: g.cle, titre: g.titre, aide: g.aide, elements: rangs.filter(function (r) { return r.cle === g.cle; }) };
+    var siens = rangs.filter(function (r) { return r.cle === g.cle; });
+    // Dans son groupe, un métier qui demande une expérience ou une longue pratique passe après les autres : jamais retiré.
+    return { cle: g.cle, titre: g.titre, aide: g.aide, elements: siens.filter(function (r) { return !r.apres; }).concat(siens.filter(function (r) { return r.apres; })) };
   }).filter(function (g) { return g.cle === 'maintenant' || g.elements.length > 0; });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { GM_CHOIX_NIVEAU: GM_CHOIX_NIVEAU, GM_GROUPES: GM_GROUPES, gmNiveau: gmNiveau, gmDejaExerce: gmDejaExerce, gmGroupe: gmGroupe, gmRanger: gmRanger };
+  module.exports = { GM_CHOIX_NIVEAU: GM_CHOIX_NIVEAU, GM_GROUPES: GM_GROUPES, gmNiveau: gmNiveau, gmDejaExerce: gmDejaExerce, gmPosteDeChef: gmPosteDeChef, gmChefNonExerce: gmChefNonExerce, gmChefsEnDernier: gmChefsEnDernier, gmPratiqueDemandee: gmPratiqueDemandee, gmGroupe: gmGroupe, gmRanger: gmRanger };
 }

@@ -1651,3 +1651,7 @@ Un seul niveau d'effort par lot, un seul changement d'effort sur la série (haut
 ## Séance du 25/12/2026 : fiches partagées entre plusieurs noms (consigne 1090)
 
 - [CLOS le 25/12/2026, confirmé par Denis] Noms raccourcis et accents, « Animateur », « Conseiller de vente » et « Agent de tri » corrigés, maintenance réunie, phrase sur la fiche quand on entre par un autre nom. Étude : `docs/ETUDE_FICHES_PARTAGEES_CONSIGNE_1090_2026-12-25.md`. Reste à part, non engagé : les mots très généraux (« Vendeur ») qui ouvrent une seule fiche.
+
+## Séance du 25/12/2026 : des métiers proposés plus concrets (consigne 1104)
+
+- [CLOS le 25/12/2026, confirmé par Denis] Des situations concrètes après le questionnaire et « Partir de vos envies » (dix, puis dix de plus) qui font passer devant les métiers correspondants ; « Une journée, en bref » sur les cartes. Maquette : `docs/MAQUETTE_SITUATIONS_CONCRETES_2026-12-25.html`. Pas encore en ligne.

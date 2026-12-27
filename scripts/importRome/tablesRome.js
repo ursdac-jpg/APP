@@ -268,12 +268,32 @@ const MOTS_INSTALLATIONS_ELECTRIQUES = /électrique|electrique|haute tension|bas
 const LIEUX_SEULEMENT_DANS_SECTEUR = { cabinet_pharmacie: 'Santé et soins' };
 // Secteur corrigé à la main pour quelques codes (consigne 506, audit du 21/11/2026) : le domaine du répertoire, voté par appellations, les range dans un secteur qui surprend la personne qui filtre par secteur.
 // Jamais une correction de fiche à la main : la table est lue par genererMetiersRome.js, puis data/metiersRome.js est régénéré.
+// Rubriques officielles traduites seulement dans leur secteur. 3I1 s'appelle « Gérer la logistique » : organiser un évènement ou des obsèques n'est ni
+// préparer des commandes, ni livrer, ni travailler en entrepôt (Conseiller funéraire, Galeriste, Maraîcher... l'étaient à tort, relevé le 26/12/2026).
+// « sauf » : les codes d'un autre secteur qui préparent ou livrent vraiment (magasinier en matériaux, emballeur, transporteur de santé, approvisionneur).
+const OBJECTIFS_LIMITES_AU_SECTEUR = { '3I1': { secteur: 'Transport et logistique', sauf: ['F1710', 'H3308', 'J1311', 'M1619'] } };
+// Consigne 1148 : en coiffure et esthétique, la rubrique « Mode, textile et accessoires » désigne des perruques, des faux ongles ou des bijoux, pas des vêtements.
+// « sauf » : le conseiller en image, qui conseille bien sur les vêtements.
+const ACTIVITE_ABSENTE_DU_SECTEUR = { secteur: 'Coiffure et esthétique', activite: 'tissus_vetements', sauf: ['D1241'] };
 const SECTEUR_CORRIGE_PAR_CODE = {
   M1603: 'Transport et logistique',                 // Facteur : distribution du courrier (était Administration)
   D1235: 'Hôtellerie, restauration et tourisme',    // Plagiste : plage, accueil des vacanciers (était Commerce et vente)
   D1217: 'Coiffure et esthétique',                  // Socio-coiffeur (était Commerce et vente)
   D1237: 'Coiffure et esthétique',                  // Socio-esthéticien (était Commerce et vente)
   D1203: 'Santé et soins',                          // Agent de soins en hydrothérapie : soins d'eau, balnéothérapie (était Commerce et vente)
+  // Consigne 1148 : la beauté et le soin du corps étaient rangés dans « Commerce et vente » (proposés à une personne de la vente).
+  D1215: 'Coiffure et esthétique',                  // Posticheur
+  D1216: 'Coiffure et esthétique',                  // Barbier
+  D1218: 'Coiffure et esthétique',                  // Formateur coiffeur
+  D1220: 'Coiffure et esthétique',                  // Gérant salon de coiffure
+  D1222: 'Coiffure et esthétique',                  // Masseur bien-être
+  D1225: 'Coiffure et esthétique',                  // Responsable d’institut de beauté
+  D1231: 'Coiffure et esthétique',                  // Responsable espace bien-être
+  D1232: 'Coiffure et esthétique',                  // Formateur en esthétisme
+  D1239: 'Coiffure et esthétique',                  // Perceur corporel
+  D1240: 'Coiffure et esthétique',                  // Prothésiste ongulaire
+  D1241: 'Coiffure et esthétique',                  // Conseiller en image personnelle
+  D1244: 'Coiffure et esthétique',                  // Tatoueur
   K1411: 'Métiers animaliers'                       // Inspecteur vétérinaire : contrôle sanitaire des animaux (était Administration)
 };
 
@@ -393,6 +413,14 @@ const CONDITIONS_VERS_ACTIVITES = {
 // « À SAVOIR SUR CE MÉTIER » (décision Denis 12/11/2026) : les conditions de travail du ROME (horaires, déplacements, charges, tenue, statut...) ne sont PAS des choix demandés à
 // la personne ni des critères de score : elles s'affichent seulement dans la fiche du métier, en phrases simples et rassurantes. Ordre = ordre d'affichage.
 // Chaque règle : [identifiant, motif sur le libellé du ROME, phrase affichée]. Les identifiants en « s_ » sont des statuts d'emploi (affichés sur une seule ligne).
+// Consigne 1115 : le ROME ne signale pas toujours les charges dans les conditions de travail (« Manœuvre »). Une tâche officielle de manutention suffit aussi.
+// Codes OGR : charger, décharger, manutentionner des produits ; gestes et postures de manutention ; moyens de transport ; levage et manutention ; marchandises ;
+// « charger et décharger » ; consignes de manutention des charges ; bagages ; matériaux ; déchets et gravats ; déménagement (objets, biens). Les engins seuls ne comptent pas.
+const CHARGES_PAR_TACHE = ['300265', '400094', '400110', '485777', '512837', '512860', '484042', '114524', '110504', '400526', '512972', '520901', '140913', '116715', '513184', '511330'];
+// 116715 et 513184 : brancarder un patient ; 511330 : porter le cercueil (consigne 1150 : ambulanciers et porteur funéraire n’étaient pas signalés).
+// Consigne 1149 : « maçonnerie paysagère (dallages, pavages, murets) » (140913) demande de porter, comme toute maçonnerie, que le ROME ne signale pas pour le paysage.
+// Sauf le conducteur de travaux, qui dirige le chantier sans faire la pose.
+const CHARGES_SANS_LA_POSE = ['A1221'];
 const CONDITIONS_REGLES = [
   ['nuit', /^Travail de nuit/, 'Travail de nuit possible'],
   ['weekend', /week-ends|dimanche|samedi/, 'Travail le week-end ou les jours fériés possible'],
@@ -434,4 +462,4 @@ const MIN_SAVOIRS_MATIERE_GENERALE = 2;
 // Métiers qui travaillent avec des animaux sans les soigner (animaux morts, observation de la faune) : l'objectif « Prendre soin d'un animal » ne leur donne pas l'action « Soigner »
 const METIERS_SANS_SOINS_ANIMAUX = /taxiderm|ostéolog|ornitholog|naturalis|empaill/i;
 
-module.exports = { SEUIL_OBJECTIF_GENERAL, POIDS_OBJECTIF_GENERAL, MATIERES_GENERALES, MIN_SAVOIRS_MATIERE_GENERALE, METIERS_SANS_SOINS_ANIMAUX, SEUIL_ACTION_MIN, SEUIL_ACTION_PART, SAVOIR_ETRE_ACTIONS, OBJECTIFS_ACTIVITES_TOUJOURS, CONDITIONS_REGLES, VERBES_ACTIONS, MOTS_APPAREILS_NUMERIQUES, MOTS_ESPACES_VERTS, CONDITIONS_VERS_ACTIVITES, SEUIL_OBJECTIF_IMPLICITE, OBJECTIFS_SANS_SEUIL, OBJECTIFS_ACTIVITES, OBJECTIFS_LIEUX, LIEU_PAR_DEFAUT_DU_SECTEUR, LIEUX_SEULEMENT_DANS_SECTEUR, SECTEUR_CORRIGE_PAR_CODE, PUBLICS, LIEUX, MATIERES, MOTS_ANIMAUX, MOTS_VEGETAUX, MOTS_PRODUITS_DANGEREUX, MOTS_INSTALLATIONS_ELECTRIQUES, OBJECTIFS_ACTIONS, MACROS_ACTIONS, SAVOIR_ETRE, CATEGORIES_SAVOIRS, SOUS_CATEGORIES_SAVOIRS_EXCLUES, PLAFONDS };
+module.exports = { CHARGES_SANS_LA_POSE, ACTIVITE_ABSENTE_DU_SECTEUR, OBJECTIFS_LIMITES_AU_SECTEUR, CHARGES_PAR_TACHE, SEUIL_OBJECTIF_GENERAL, POIDS_OBJECTIF_GENERAL, MATIERES_GENERALES, MIN_SAVOIRS_MATIERE_GENERALE, METIERS_SANS_SOINS_ANIMAUX, SEUIL_ACTION_MIN, SEUIL_ACTION_PART, SAVOIR_ETRE_ACTIONS, OBJECTIFS_ACTIVITES_TOUJOURS, CONDITIONS_REGLES, VERBES_ACTIONS, MOTS_APPAREILS_NUMERIQUES, MOTS_ESPACES_VERTS, CONDITIONS_VERS_ACTIVITES, SEUIL_OBJECTIF_IMPLICITE, OBJECTIFS_SANS_SEUIL, OBJECTIFS_ACTIVITES, OBJECTIFS_LIEUX, LIEU_PAR_DEFAUT_DU_SECTEUR, LIEUX_SEULEMENT_DANS_SECTEUR, SECTEUR_CORRIGE_PAR_CODE, PUBLICS, LIEUX, MATIERES, MOTS_ANIMAUX, MOTS_VEGETAUX, MOTS_PRODUITS_DANGEREUX, MOTS_INSTALLATIONS_ELECTRIQUES, OBJECTIFS_ACTIONS, MACROS_ACTIONS, SAVOIR_ETRE, CATEGORIES_SAVOIRS, SOUS_CATEGORIES_SAVOIRS_EXCLUES, PLAFONDS };

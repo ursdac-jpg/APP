@@ -1711,6 +1711,16 @@ _romeGenere.fiches.forEach(function (m) {
   m.actions = d.actions; m.activites = d.activites; m.environnement = d.environnement;
 });
 
+// Consigne 1115 : « Des matériaux » veut dire bois, métal, béton. Le textile et le cuir ont leur propre choix (« Des tissus et des vêtements ») : un métier qui le porte
+// ne garde « matériaux » que s'il travaille aussi le bois, la paille, l'osier ou les meubles. Sans cela, « Couturier » sortait premier pour du bâtiment et de la vente.
+var _TEXTILE_ET_MATERIAUX = /vannier|canneur|rempailleur|tapissier|décorateur/i;
+baseMetiers.forEach(function (m) {
+  if (_TEXTILE_ET_MATERIAUX.test(m.nom)) { return; }
+  [m, m.signatureRome].forEach(function (l) {
+    if (l && l.activites && l.activites.indexOf('tissus_vetements') !== -1) { l.activites = l.activites.filter(function (a) { return a !== 'materiaux'; }); }
+  });
+});
+
 // Nombre d'offres d'emploi d'un métier (data/offresMetiers.js, France Travail) ; 0 quand le chiffre n'existe pas (métier rare).
 var _offresMetiers = (typeof OFFRES_METIERS !== 'undefined') ? OFFRES_METIERS
   : (typeof require === 'function' ? (function () { try { return require('./offresMetiers.js').OFFRES_METIERS; } catch (e) { return {}; } })() : {});
@@ -1754,8 +1764,7 @@ var _ANCIENS_NOMS_FICHES = {
 
 // Une sauvegarde qui écarte un métier sous son ancien nom continue de l'écarter sous le nouveau (les métiers choisis, eux, restent écrits comme la personne les a gardés).
 function reporterAnciensNoms(d) {
-  ['metiersExclus', 'metiersVidesProjet'].forEach(function (champ) {
-    var liste = d && d[champ];
+  [d && d.metiersExclus, d && d.metiersVidesProjet, d && d.changerMetier && d.changerMetier.continuer].forEach(function (liste) {
     if (!Array.isArray(liste)) { return; }
     liste.slice().forEach(function (nom) {
       var code = _ANCIENS_NOMS_FICHES[normaliserTexte(nom)], fiche = code ? ficheParCodeRome(code) : null;
@@ -2011,8 +2020,13 @@ var _niveauxAccesVerifies = (typeof METIERS_ROME_NIVEAUX_VERIFIES !== 'undefined
     : {});
 
 // Niveau d'accès d'un métier (2 sans diplôme, 3 CAP/BEP, 4 Bac, 5 Bac+2, 6 Bac+3, 7 Bac+5, 8 doctorat) ; null = non précisé.
+// Consigne 1159 : les niveaux relus sur le texte officiel entier passent avant tous les autres.
+var _niveauxAccesRelus = (typeof METIERS_ROME_NIVEAUX_RELUS !== 'undefined') ? METIERS_ROME_NIVEAUX_RELUS
+  : (typeof require === 'function' ? (function () { try { return require('./niveauxAccesVerifies.js').METIERS_ROME_NIVEAUX_RELUS || {}; } catch (e) { return {}; } })() : {});
+
 function niveauAccesMetier(metier) {
-  var n = metier && metier.rome ? _niveauxAccesRome[metier.rome] : undefined;
+  var n = metier && metier.rome ? _niveauxAccesRelus[metier.rome] : undefined;
+  if (typeof n !== "number" && metier && metier.rome) { n = _niveauxAccesRome[metier.rome]; }
   if (typeof n !== "number" && metier && metier.rome) { n = _niveauxAccesVerifies[metier.rome]; }
   return typeof n === "number" ? n : null;
 }
@@ -2067,19 +2081,72 @@ function _intituleDuRepertoire(poste) {
 // La fiche d'un poste saisi, au masculin comme au féminin (« Hôtesse de caisse », « Assistante maternelle ») : d'abord le même nom ; sinon le nom de fiche
 // le plus précis contenu dans le poste (« Aide-soignante en EHPAD ») ; sinon le plus proche des noms qui contiennent le poste. Jamais un nom voisin avant le nom exact
 // (« Maçon » était lu « Maçon du paysage », correction du 25/12/2026).
+/* ------------------------------------------------------------
+   INTITULÉS DE TOUS LES JOURS (consignes 1089 et 1106). Ce que la personne écrit n'est pas toujours le nom d'un métier. Clés en minuscules, sans accent.
+   - une chaîne : le métier, sans doute possible (il compte comme exercé) ;
+   - { metier, aussi } : ce métier compte comme exercé, et les domaines des autres comptent aussi ;
+   - une liste : plusieurs métiers possibles, leurs domaines comptent, aucun n'est présenté comme exercé.
+   Une clé d'un seul mot ne vaut que seule ; une clé de plusieurs mots vaut aussi quand la suite la complète, la plus longue d'abord.
+   Jamais une équivalence douteuse. La recherche de métiers de l'application lit la même table.
+   ------------------------------------------------------------ */
+var _MENAGE = { metier: "Agent d'entretien", aussi: ['Employé de ménage à domicile'] };
+var _AESH = "Accompagnant d'élèves en situation de handicap (AESH)";
+var INTITULES_COURANTS = {
+  'femme de menage': _MENAGE, 'homme de menage': _MENAGE, 'agent de menage': _MENAGE, 'menagere': _MENAGE,
+  'aide menagere': 'Employé de ménage à domicile',
+  'nounou': "Garde d'enfants à domicile", "gardienne d'enfants": "Garde d'enfants à domicile", 'gardienne d enfants': "Garde d'enfants à domicile",
+  'auxiliaire de vie': 'Assistant de vie aux familles (ADVF)', 'auxiliaire de vie scolaire': _AESH,
+  "auxiliaire de vie aupres d'enfants": "Auxiliaire de vie sociale auprès d'enfants",
+  'aesh': _AESH, 'atsem': 'Agent territorial spécialisé des écoles maternelles (ATSEM)',
+  'ash': 'Agent de service hospitalier (ASH)', 'agent de service hospitalier': 'Agent de service hospitalier (ASH)',
+  'els': 'Employé libre-service', 'agent de quai': 'Manutentionnaire / Agent de quai',
+  'conditionneur': 'Agent de conditionnement', 'conditionneuse': 'Agent de conditionnement',
+  'vendeur en boulangerie': 'Vendeur en alimentation', 'vendeuse en boulangerie': 'Vendeur en alimentation',
+  'employe de boulangerie': 'Vendeur en alimentation', 'employee de boulangerie': 'Vendeur en alimentation',
+  'vendeur pret a porter': 'Vendeur en prêt-à-porter', 'vendeuse pret a porter': 'Vendeur en prêt-à-porter', 'vendeuse en pret a porter': 'Vendeur en prêt-à-porter',
+  'plongeur': 'Plongeur en restauration', 'plongeuse': 'Plongeur en restauration',
+  'cantiniere': 'Employé de restauration collective', 'cantinier': 'Employé de restauration collective', 'agent de cantine': 'Employé de restauration collective',
+  'equipier polyvalent': 'Employé polyvalent de restauration', 'equipiere polyvalente': 'Employé polyvalent de restauration',
+  'mecanicien auto': 'Mécanicien automobile', 'mecanicienne auto': 'Mécanicien automobile',
+  'agent des espaces verts': "Agent d'entretien des espaces verts", 'paysagiste': 'Ouvrier paysagiste / Jardinier',
+  'vendeur': ['Vendeur en alimentation', 'Vendeur en prêt-à-porter'], 'vendeuse': ['Vendeur en alimentation', 'Vendeur en prêt-à-porter'],
+  'mecanicien': ['Mécanicien automobile', 'Mécanicien de maintenance industrielle'], 'mecanicienne': ['Mécanicien automobile', 'Mécanicien de maintenance industrielle'],
+  'agent de service': ['Agent de service hospitalier (ASH)', "Agent d'entretien"],
+  'agent de proprete': ["Agent d'entretien", 'Agent de propreté urbaine'],
+  'surveillant': ['Surveillant en milieu scolaire', 'Agent de sécurité'], 'surveillante': ['Surveillant en milieu scolaire', 'Agent de sécurité'],
+  'avs': [_AESH, 'Assistant de vie aux familles (ADVF)'],
+  'concierge': ["Gardien d'immeuble", "Concierge d'hôtel"],
+  'ouvrier du batiment': ['Maçon', 'Peintre en bâtiment']
+};
+function _sansApostropheCourbe(t) { return String(t).replace(/’/g, "'"); }
+// L'entrée de la table pour un intitulé : { metier: nom ou null, aussi: [noms] }, ou null.
+function intituleCourant(intitule) {
+  var formes = [normaliserTexte(intitule || ''), _nomMetierAuMasculin(intitule || '')].map(function (f) { return _sansApostropheCourbe(f).trim(); });
+  var cles = Object.keys(INTITULES_COURANTS).sort(function (a, b) { return b.length - a.length; });
+  for (var i = 0; i < formes.length; i++) {
+    for (var j = 0; j < cles.length; j++) {
+      var c = cles[j];
+      if (formes[i] === c || (c.indexOf(' ') !== -1 && formes[i].indexOf(c + ' ') === 0)) {
+        var v = INTITULES_COURANTS[c];
+        if (typeof v === 'string') { return { metier: v, aussi: [] }; }
+        return Array.isArray(v) ? { metier: null, aussi: v } : v;
+      }
+    }
+  }
+  return null;
+}
+
 function _ficheDuPoste(intitule, surSeulement) {
   var poste = normaliserTexte(intitule || ""), masculin = _nomMetierAuMasculin(intitule || "");
   var exacte = _metierParNomExact(poste) || _metierParNomExact(masculin);
   if (exacte && exacte.rome) { return exacte; }
+  var courant = intituleCourant(intitule);
+  if (courant) { return courant.metier ? _metierParNomExact(normaliserTexte(courant.metier)) : null; }
   // Le même nom dans la liste officielle des intitulés (chargée à la demande) : « Caissière » est une caissière de magasin, pas « Caissier de l'emballage industriel ».
   var officielle = ficheParCodeRome(_codeRomeAppellationExacte(intitule || ""));
   if (officielle && officielle.rome) { return officielle; }
   // Rapprochement par mots entiers seulement (« Secrétaire » n'est pas « Télésecrétaire »).
   var formes = masculin === poste ? [poste] : [poste, masculin];
-  // Mots du quotidien (« femme de ménage »), table partagée avec la recherche de l'application.
-  if (typeof ALIAS_METIERS_COURANTS !== 'undefined') {
-    Object.keys(ALIAS_METIERS_COURANTS).forEach(function (cle) { if (poste.indexOf(cle) === 0) { formes = formes.concat(ALIAS_METIERS_COURANTS[cle]); } });
-  }
   var precise = null, proches = [];
   var contient = function (grand, petit) { return (" " + grand + " ").indexOf(" " + petit + " ") !== -1 || (" " + grand + " ").indexOf(" " + petit + "-") !== -1; };
   baseMetiers.forEach(function (m) {
@@ -2120,14 +2187,23 @@ function fichesExercees(experiences) {
 function experienceDepuisPostes(experiences, anneeCourante) {
   var liste = Array.isArray(experiences) ? experiences : [];
   var annee = anneeCourante || new Date().getFullYear();
-  var codes = [], domaines = [], secteurs = [], annees = 0;
+  var codes = [], domaines = [], secteurs = [], annees = 0, nommes = [];
   liste.forEach(function (e) {
     if (!e) { return; }
     var debut = parseInt(String(e.dateDebut || "").slice(0, 4), 10);
     var fin = e.dateFin ? parseInt(String(e.dateFin).slice(0, 4), 10) : annee;
     if (debut && fin >= debut) { annees += Math.min(fin - debut, 40); }
     var poste = normaliserTexte(e.poste || "");
-    if (poste.length < 5) { return; }
+    // Les domaines des autres métiers possibles d'un intitulé courant (« Vendeuse ») comptent, sans le présenter comme exercé.
+    var courant = intituleCourant(e.poste);
+    if (courant) {
+      courant.aussi.forEach(function (nom) {
+        var f = _metierParNomExact(normaliserTexte(nom));
+        if (f && f.rome && domaines.indexOf(f.rome.slice(0, 3)) === -1) { domaines.push(f.rome.slice(0, 3)); }
+        if (f && f.rome && nommes.indexOf(f.rome) === -1) { nommes.push(f.rome); }
+      });
+      if (!courant.metier) { return; }
+    } else if (poste.length < 5) { return; }
     var meilleur = _ficheDuPoste(e.poste);
     if (meilleur) {
       if (codes.indexOf(meilleur.rome) === -1) { codes.push(meilleur.rome); }
@@ -2147,7 +2223,7 @@ function experienceDepuisPostes(experiences, anneeCourante) {
       }
     }
   });
-  return { codes: codes, domaines: domaines, secteurs: secteurs, annees: annees };
+  return { codes: codes, domaines: domaines, secteurs: secteurs, annees: annees, nommes: nommes };
 }
 
 // Fréquence de chaque choix dans la base (calculée une fois) : sert à la rareté.
@@ -2197,13 +2273,23 @@ function _raretePoids(cat, item) {
    ------------------------------------------------------------ */
 var _motsTaches = (typeof MOTS_TACHES !== 'undefined') ? MOTS_TACHES
   : (typeof require === 'function' ? (function () { try { return require('./motsTaches.js').MOTS_TACHES; } catch (e) { return {}; } })() : {});
+var _motsReserves = (typeof MOTS_TACHES_RESERVES !== 'undefined') ? MOTS_TACHES_RESERVES
+  : (typeof require === 'function' ? (function () { try { return require('./motsTaches.js').MOTS_TACHES_RESERVES || []; } catch (e) { return []; } })() : []);
 var _tachesMetiers = (typeof TACHES_METIERS !== 'undefined') ? TACHES_METIERS
   : (typeof require === 'function' ? (function () { try { return require('./tachesMetiers.js').TACHES_METIERS; } catch (e) { return { taches: [], parCode: {} }; } })() : { taches: [], parCode: {} });
 var _motsTachesPrets = null;
 var _tachesMemo = Object.create(null);
 function _entoure(texte) { return ' ' + normaliserTexte(texte).replace(/[^a-z0-9']+/g, ' ').trim() + ' '; }
-// Les tâches officielles dont parle un texte de CV (mots entiers).
-function tachesDuTexte(texte) {
+// Les tâches officielles dont parle un texte de CV (mots entiers). Avec le code du métier comparé, les mots réservés à un domaine ne valent que là.
+function tachesDuTexte(texte, code) {
+  var generales = _tachesGenerales(texte);
+  var dit = _entoure(texte);
+  var reservees = _motsReserves.filter(function (r) {
+    return (!code || r.domaines.indexOf(String(code).slice(0, 3)) !== -1) && generales.indexOf(r.tache) === -1 && r.mots.some(function (m) { return dit.indexOf(_entoure(m)) !== -1; });
+  }).map(function (r) { return r.tache; });
+  return reservees.length ? generales.concat(reservees) : generales;
+}
+function _tachesGenerales(texte) {
   var cle = String(texte);
   if (_tachesMemo[cle]) { return _tachesMemo[cle]; }
   if (!_motsTachesPrets) { _motsTachesPrets = Object.keys(_motsTaches).map(function (t) { return { tache: t, mots: _motsTaches[t].map(_entoure) }; }); }
@@ -2221,7 +2307,7 @@ function comparerAuxTaches(cat, profil, fiche) {
   var poids = profil.map(function (x) { return _raretePoids(cat, x); });
   var gain = 0, trouvees = [], libelles = [];
   profil.forEach(function (item, k) {
-    var dites = tachesDuTexte(item);
+    var dites = tachesDuTexte(item, fiche.rome);
     for (var j = 0; dites.length && j < taches.length; j++) {
       var libelle = _tachesMetiers.taches[taches[j][0]];
       if (dites.indexOf(libelle) !== -1) {
@@ -2238,6 +2324,45 @@ function comparerAuxTaches(cat, profil, fiche) {
   return { taux: 0.6 * couverture + 0.4 * Math.min(1, (trouvees.length / NB_TACHES_COMPAREES) * 2), taches: libelles, trouvees: trouvees };
 }
 
+/* Consigne 1107 : « pourquoi » ce métier, avec les mots de la personne. Les mêmes comparaisons que le classement, rangées par ce que le métier fait ou demande.
+   Retourne { lignes: [{ cat, quoi, dits }], qualites: [...], lieux: [identifiants choisis], domaine } ; cat = 'tache', 'actions', 'activites', 'savoirs' ou 'savoirFaire'.
+   « dits » sont les mots ou les choix de la personne ; chacun n'apparaît qu'une fois. Les lignes précises passent avant les lignes générales. */
+function raisonsDuMetier(profil, fiche) {
+  var taches = [], precis = [], generaux = [], qualites = [], lieux = [], vus = Object.create(null);
+  function ajouter(liste, cat, quoi, dit) {
+    var l = liste.filter(function (x) { return x.cat === cat && x.quoi === quoi; })[0];
+    if (!l) { l = { cat: cat, quoi: quoi, dits: [] }; liste.push(l); }
+    if (l.dits.indexOf(dit) === -1) { l.dits.push(dit); }
+  }
+  if (!profil || !fiche) { return { lignes: [], qualites: [], lieux: [], domaine: false }; }
+  var duMetier = fiche.rome ? _tachesMetiers.parCode[fiche.rome] || [] : [];
+  (profil.savoirFaire || []).forEach(function (dit) {
+    var dites = tachesDuTexte(dit, fiche.rome);
+    for (var j = 0; dites.length && j < duMetier.length; j++) {
+      var libelle = _tachesMetiers.taches[duMetier[j][0]];
+      if (dites.indexOf(libelle) !== -1) { ajouter(taches, 'tache', libelle, dit); vus[dit] = true; return; }
+    }
+  });
+  [fiche, fiche.signatureRome].forEach(function (l) {
+    if (!l) { return; }
+    ['actions', 'activites', 'savoirs', 'savoirFaire', 'savoirEtre'].forEach(function (cat) {
+      (comparerListesPonderees(cat, profil[cat], l[cat]).accords || []).forEach(function (a) {
+        if (vus[a.dit]) { return; }
+        vus[a.dit] = true;
+        if (cat === 'savoirEtre') { ajouter(qualites, cat, a.libelle, a.dit); }
+        else if (cat === 'actions' || cat === 'activites' || libellePrecis(cat, a.libelle)) { ajouter(precis, cat, a.libelle, a.dit); }
+        else { ajouter(generaux, cat, a.libelle, a.dit); }
+      });
+    });
+    (profil.environnement || []).forEach(function (e) {
+      if (lieux.indexOf(e) === -1 && (l.environnement || []).some(function (m) { return correspond(e, m); })) { lieux.push(e); }
+    });
+  });
+  var exp = profil.experience;
+  return { lignes: taches.concat(precis, generaux), qualites: qualites, lieux: lieux,
+    domaine: !!(exp && exp.domaines && fiche.rome && exp.domaines.indexOf(fiche.rome.slice(0, 3)) !== -1) };
+}
+
 // Compare une liste du profil à celle du métier avec rareté, rang et précision. Retourne { taux, correspondances, vide }.
 function comparerListesPonderees(cat, listeProfil, listeMetier) {
   // Compétences : les formulations courantes d'un CV sont reliées aux libellés des fiches (consigne 410, data/rapprochementCompetences.js).
@@ -2247,7 +2372,7 @@ function comparerListesPonderees(cat, listeProfil, listeMetier) {
   if (profil.length === 0) { return { taux: 0, correspondances: [], vide: true, nonTrouves: 0 }; }
   if (metier.length === 0) { return { taux: 0, correspondances: [], vide: false, nonTrouves: 0 }; }   // une fiche muette sur ce point ne permet pas de juger : aucun contresens
   var poids = profil.map(function (x) { return _raretePoids(cat, x); });
-  var gain = 0, trouves = 0, correspondances = [], nonReconnus = 0, nonLus = [];
+  var gain = 0, trouves = 0, correspondances = [], nonReconnus = 0, nonLus = [], accords = [];
   profil.forEach(function (brut, k) {
     var item = correspond_ === correspondCompetence ? _sansMotsTrompeurs(brut) : brut;
     var trouve = false;
@@ -2257,6 +2382,7 @@ function comparerListesPonderees(cat, listeProfil, listeMetier) {
         trouves++;
         trouve = true;
         if (correspondances.indexOf(metier[i]) === -1) { correspondances.push(metier[i]); }
+        accords.push({ dit: brut, libelle: metier[i] });
         break;
       }
     }
@@ -2269,14 +2395,22 @@ function comparerListesPonderees(cat, listeProfil, listeMetier) {
   var meilleur = tries.reduce(function (s, p, j) { return s + p / (1 + 0.35 * j); }, 0);
   var couverture = meilleur > 0 ? Math.min(1, gain / meilleur) : 0;
   var precision = Math.min(1, (trouves / metier.length) * 2);
-  return { taux: 0.6 * couverture + 0.4 * precision, correspondances: correspondances, vide: false, nonTrouves: profil.length - trouves, nonTrouvesReconnus: nonReconnus, nonLus: nonLus };
+  return { taux: 0.6 * couverture + 0.4 * precision, correspondances: correspondances, vide: false, nonTrouves: profil.length - trouves, nonTrouvesReconnus: nonReconnus, nonLus: nonLus, accords: accords };
+}
+
+// Consigne 1148 : la famille D12 du ROME mêle la vente et les soins du corps. La même famille ne suffit pas pour passer de l'une aux autres
+// (un vendeur en prêt-à-porter se voyait proposer « Prothésiste ongulaire ») ; des compétences en commun, elles, comptent toujours.
+function _autreCoteDeD12(metier, secteurs) {
+  if (!secteurs || !secteurs.length || String(metier.rome || '').slice(0, 3) !== 'D12') { return false; }
+  var soins = 'Coiffure et esthétique';
+  return metier.secteur === soins ? secteurs.indexOf(soins) === -1 : secteurs.every(function (s) { return s === soins; });
 }
 
 var _FACTEUR_ECART_NIVEAU = [1, 0.92, 0.78, 0.6, 0.45];
 function _facteurNiveauEtExperience(profil, metier) {
   var facteur = 1;
   var exp = profil.experience;
-  var memeDomaine = !!(exp && metier.rome && exp.domaines && exp.domaines.indexOf(metier.rome.slice(0, 3)) !== -1);
+  var memeDomaine = !!(exp && metier.rome && exp.domaines && exp.domaines.indexOf(metier.rome.slice(0, 3)) !== -1) && !_autreCoteDeD12(metier, exp.secteurs);
   var rp = typeof profil.niveauPersonne === "number" ? profil.niveauPersonne : null;
   var rm = niveauAccesMetier(metier);
   if (rp !== null && rm !== null) {
@@ -2307,6 +2441,17 @@ function _brutPourListes(profil, l, fiche) {
   // Ce qui se recoupe, par catégorie (identifiants et libellés de la fiche) : sert à EXPLIQUER le classement à la personne (panneau « Proche de votre profil »).
   var communes = { activites: [], actions: [], savoirFaire: [], savoirEtre: [], savoirs: [], environnement: [], taches: [] };
   var contresens = 0;   // éléments indiqués par la personne qui ne figurent pas dans la fiche (consigne 410)
+  // Consigne 1105 : ce que la personne fait et que ce métier demande (« faire »), et avec qui ou quoi (« avec »). Sert à metiersProposes.
+  // « faire » et « points » : les mots précis de la personne, et ce qu'ils rejoignent du côté du métier. « gestes » et « touches » : la même chose, mots généraux compris
+  // (les « avec qui » n'y entrent pas). Deux formulations qui rejoignent la même chose ne font qu'un point.
+  var preuves = { faire: [], avec: [], points: [], gestes: [], touches: [] };
+  function prouver(liste, dit) { if (liste.indexOf(dit) === -1) { liste.push(dit); } }
+  function prouverLesAccords(resultat, cat, liste, precisSeulement) {
+    (resultat.accords || []).forEach(function (a) {
+      if (cat !== 'activites') { prouver(preuves.gestes, a.dit); prouver(preuves.touches, cat + ':' + a.libelle); }
+      if (!precisSeulement || libellePrecis(cat, a.libelle)) { prouver(liste, a.dit); prouver(preuves.points, cat + ':' + a.libelle); }
+    });
+  }
 
   function ajouter(resultat, poids, formatRaison, cle, compter) {
     if (!resultat.vide) {
@@ -2320,12 +2465,23 @@ function _brutPourListes(profil, l, fiche) {
     }
   }
 
-  ajouter(comparerListesPonderees("activites", profil.activites, l.activites), PONDERATION.activites,
+  var avecQui = comparerListesPonderees("activites", profil.activites, l.activites);
+  var gestes = comparerListesPonderees("actions", profil.actions, l.actions);
+  var connaissances = comparerListesPonderees("savoirs", profil.savoirs, l.savoirs);
+  prouverLesAccords(avecQui, "activites", preuves.avec, true);
+  prouverLesAccords(gestes, "actions", preuves.faire, false);
+  prouverLesAccords(connaissances, "savoirs", preuves.faire, true);
+  ajouter(avecQui, PONDERATION.activites,
     function (c) { return "Vous vous verriez travailler " + libelleActivite(c); }, "activites", true);
-  ajouter(comparerListesPonderees("actions", profil.actions, l.actions), PONDERATION.actions,
+  ajouter(gestes, PONDERATION.actions,
     function (c) { return "Vous aimez " + (LIBELLES_RAISON_ACTION[c] || normaliserTexte(c)); }, "actions", true);
   var direct = comparerListesPonderees("savoirFaire", profil.savoirFaire, l.savoirFaire);
   var parTaches = fiche ? comparerAuxTaches("savoirFaire", profil.savoirFaire, fiche) : null;
+  prouverLesAccords(direct, "savoirFaire", preuves.faire, true);
+  if (parTaches) {
+    parTaches.trouvees.forEach(function (dit) { prouver(preuves.faire, dit); prouver(preuves.gestes, dit); });
+    parTaches.taches.forEach(function (t) { prouver(preuves.points, 'tache:' + t); prouver(preuves.touches, 'tache:' + t); });
+  }
   if (parTaches && parTaches.trouvees.length) {
     // La meilleure des deux lectures ; un texte retrouvé dans une tâche n'est pas un contresens.
     direct.nonTrouvesReconnus = (direct.nonLus || []).filter(function (x) { return parTaches.trouvees.indexOf(x) === -1 && competencesProches(x).length > 0; }).length;
@@ -2340,7 +2496,7 @@ function _brutPourListes(profil, l, fiche) {
     function (c) { return "Savoir-faire en commun : " + c; }, "savoirFaire");
   ajouter(comparerListesPonderees("savoirEtre", profil.savoirEtreDeduits, l.savoirEtre), PONDERATION.savoirEtreDeduits,
     function (c) { return "Savoir-être en commun : " + c; }, "savoirEtre");
-  ajouter(comparerListesPonderees("savoirs", profil.savoirs, l.savoirs), PONDERATION.savoirs,
+  ajouter(connaissances, PONDERATION.savoirs,
     function (c) { return "Connaissance utile : " + c; }, "savoirs");
 
   var rValeurs = comparerListes(profil.valeurs, l.valeurs);
@@ -2362,7 +2518,7 @@ function _brutPourListes(profil, l, fiche) {
   }
   var taille = ["activites", "actions", "environnement", "savoirFaire", "savoirEtre", "savoirs"].reduce(function (t, k) { return t + (Array.isArray(l[k]) ? l[k].length : 0); }, 0);
 
-  return { brut: poidsUtilise > 0 ? (points / poidsUtilise) * 100 : 0, raisons: raisons, communes: communes, contresens: contresens, taille: taille };
+  return { brut: poidsUtilise > 0 ? (points / poidsUtilise) * 100 : 0, raisons: raisons, communes: communes, contresens: contresens, taille: taille, preuves: preuves };
 }
 
 // Consigne 410 : le pourcentage dit à quel point la personne est proche de ce que LA FICHE demande. Une personne qui a tout ce que la fiche demande doit pouvoir atteindre 100 % :
@@ -2421,7 +2577,10 @@ function calculerScoreMetier(profil, metier) {
     var r2 = _brutPourListes(profil, metier.signatureRome, metier);
     var propre2 = _brutPropre(metier.signatureRome);
     var rapporte2 = propre2 > 0 ? Math.min(100, (r2.brut / propre2) * 100) : r2.brut;
+    var preuves = {};
+    ['faire', 'avec', 'points', 'gestes', 'touches'].forEach(function (k) { preuves[k] = _sansDoublons(r.preuves[k].concat(r2.preuves[k])); });
     if (rapporte2 > rapporte) { r = r2; rapporte = rapporte2; }
+    r.preuves = preuves;
   }
   var raisons = r.raisons;
   var infoFacteur = facteurInformation(profil, r.taille, reglages && reglages.pleinMax);
@@ -2437,6 +2596,7 @@ function calculerScoreMetier(profil, metier) {
   copie.communes = r.communes;
   copie.facteurInformation = infoFacteur;
   copie.contresens = r.contresens;
+  copie.preuves = r.preuves;
   return copie;
 }
 
@@ -2544,6 +2704,138 @@ function rechercherMetiers(profil, nombreMax) {
 }
 
 /* ------------------------------------------------------------
+   MÉTIERS PROPOSÉS DANS « MON PROJET » (consigne 1105, 25/12/2026)
+   Un seul mot général ne suffit plus : « soins » et « entretien » menaient une aide à domicile au perçage corporel, « conduite » un cariste au métro.
+   Un métier est proposé s'il est du même domaine qu'un métier exercé ou visé, ou s'il rejoint la personne sur deux points précis au moins
+   (une tâche officielle du métier, une action choisie, un libellé porté par 5 % des fiches au plus), ou sur trois points, même généraux.
+   Les qualités (savoir-être) ne comptent jamais. Réglage mesuré : scripts/auditSuggestions/monProjet.js.
+   ------------------------------------------------------------ */
+var PART_LIBELLE_PRECIS = 0.05;
+function libellePrecis(cat, libelle) {
+  var f = _frequencesDeLaBase();
+  return (f[cat][libelle] || 0) <= f.taille * PART_LIBELLE_PRECIS;
+}
+function _sansDoublons(liste) { return liste.filter(function (x, i) { return liste.indexOf(x) === i; }); }
+// 2 : proposé ; 1 : un seul point concret en commun ; 0 : rien de concret.
+// Consigne 1152 : un métier qui enseigne une matière (musique, arts, sport, conduite, atelier, animaux...) n'est proposé que si la
+// personne a montré cette matière : « former » seul ne fait ni un professeur de musique, ni un moniteur d'auto-école.
+// Les publics et les supports communs (documents, ordinateur) ne sont pas des matières.
+var _SANS_MATIERE = ["clients", "collegues", "enfants", "personnes_agees", "patients", "eleves_etudiants", "adolescents", "personnes_handicap",
+  "personnes_en_difficulte", "familles", "salaries_professionnels", "partenaires_fournisseurs", "usagers_public", "documents", "ordinateur", "appareils_numeriques"];
+var _GESTES_DE_MATIERE = ["conduire", "creer", "soigner"];
+// Consigne 1156 : les matières précises d'une liste « avec quoi » (végétaux, véhicules, objets d'art...). Les publics et les supports
+// que presque tous les métiers ont (outils, machines, produits, marchandises) n'en sont pas.
+var _SUPPORTS_COMMUNS = ["outils", "machines", "produits", "marchandises"];
+function matieresPrecises(activites) {
+  return (activites || []).filter(function (a) { return _SANS_MATIERE.indexOf(a) === -1 && _SUPPORTS_COMMUNS.indexOf(a) === -1; });
+}
+function matiereAbsente(metier, profil) {
+  var actions = (metier && metier.actions) || [];
+  if (actions[0] !== "former") { return false; }
+  var matieres = (metier.activites || []).filter(function (a) { return _SANS_MATIERE.indexOf(a) === -1; });
+  if (!matieres.length) { return false; }
+  var p = profil || {}, a = p.activites || [], g = p.actions || [], env = p.environnement || [];
+  return !matieres.some(function (x) { return a.indexOf(x) !== -1; }) &&
+    !actions.some(function (x) { return _GESTES_DE_MATIERE.indexOf(x) !== -1 && g.indexOf(x) !== -1; }) &&
+    !(matieres.indexOf("sportifs") !== -1 && env.indexOf("salle_sport") !== -1);
+}
+// La matière montrée : les choix de la personne, et ce que manient les métiers qu'elle a déjà exercés ou qu'elle vise.
+function _profilAvecMatieresExercees(profil) {
+  var codes = ((profil && profil.experience && profil.experience.codes) || []).concat(profil && profil.codeVise ? [profil.codeVise] : []);
+  var activites = ((profil && profil.activites) || []).slice();
+  if (codes.length) { baseMetiers.forEach(function (m) { if (codes.indexOf(m.rome) !== -1) { activites = activites.concat(m.activites || []); } }); }
+  return { actions: profil && profil.actions, environnement: profil && profil.environnement, activites: activites };
+}
+function degreDeProposition(metier, domaines, secteurs) {
+  if (metier.rome && (domaines || []).indexOf(metier.rome.slice(0, 3)) !== -1 && !_autreCoteDeD12(metier, secteurs)) { return 2; }
+  var p = metier.preuves || { faire: [], avec: [], points: [], gestes: [], touches: [] };
+  if (Math.min((p.gestes || []).length, (p.touches || []).length) >= 3) { return 2; }
+  if (!p.faire.length) { return 0; }
+  return Math.min(p.faire.length + p.avec.length, p.points.length) >= 2 ? 2 : 1;
+}
+// Les métiers du même domaine qu'un métier exercé ou visé, sans aucun point commun noté : leur score est nul, ils n'étaient donc pas dans la liste
+// comparée, et un métier exercé sans compétence cochée menait à des métiers tirés au sort (26/12/2026). Jamais un niveau hors de portée ; le même métier d'abord, puis ceux qui ont le plus d'offres.
+function _voisinsDuDomaine(profil, domaineVise) {
+  var exp = (profil && profil.experience) || {};
+  // Le domaine entier ne vaut que pour un métier précis, exercé ou visé. Un intitulé large (« Vendeur ») ouvre seulement les métiers qu'il nomme :
+  // son domaine entier proposait boulanger ou coiffeur à un vendeur.
+  var domaines = (exp.codes || []).map(function (c) { return c.slice(0, 3); }).concat(domaineVise ? [domaineVise] : []), nommes = exp.nommes || [];
+  if (!domaines.length && !nommes.length) { return []; }
+  var rp = profil && typeof profil.niveauPersonne === 'number' ? profil.niveauPersonne : null;
+  var marge = exp.annees >= 5 ? 2 : 1;   // un cran de plus se rattrape par une formation courte : la carte le range à part
+  function rang(m) { return (exp.codes && exp.codes.indexOf(m.rome) !== -1 ? 0 : 2) + (niveauAccesMetier(m) === null ? 1 : 0); }
+  return baseMetiers.filter(function (m) {
+    if (!m.rome || (nommes.indexOf(m.rome) === -1 && (domaines.indexOf(m.rome.slice(0, 3)) === -1 || _autreCoteDeD12(m, domaineVise === 'D12' ? [] : exp.secteurs)))) { return false; }
+    var rm = niveauAccesMetier(m);
+    return rp === null || rm === null || rm - rp <= marge;
+  }).map(function (m) { return calculerScoreMetier(profil, m); })
+    .filter(function (m) { return m.score === 0; })
+    .sort(function (a, b) { return rang(a) - rang(b) || offresDuMetier(b) - offresDuMetier(a); });
+}
+// Rend { degre: 'solide' | 'un-point' | 'debutants', liste }. Jamais une liste vide : sans point concret, les métiers ouverts aux débutants.
+function metiersProposes(profil, nombreMax, domaineVise, envies) {
+  var domaines = ((profil && profil.experience && profil.experience.domaines) || []).concat(domaineVise ? [domaineVise] : []);
+  var montre = _profilAvecMatieresExercees(profil);
+  var avecMatiere = function (m) { return !matiereAbsente(m, montre); };
+  var tous = rechercherMetiers(profil, baseMetiers.length).filter(avecMatiere);
+  var secteurs = domaineVise === 'D12' ? [] : ((profil && profil.experience && profil.experience.secteurs) || []);
+  var parDegre = function (d) { return tous.filter(function (m) { return degreDeProposition(m, domaines, secteurs) === d; }).slice(0, nombreMax); };
+  var solides = parDegre(2).concat(_voisinsDuDomaine(profil, domaineVise).filter(avecMatiere)).filter(unSeulParProfession()).slice(0, nombreMax);
+  if (solides.length) { return { degre: 'solide', liste: solides }; }
+  var unPoint = parDegre(1);
+  if (unPoint.length) { return { degre: 'un-point', liste: unPoint }; }
+  return { degre: 'debutants', liste: rechercherMetiersDebutants(nombreMax, profil, envies) };
+}
+
+// Consigne 1120 : les métiers proches officiels (France Travail, « mobilités » du ROME) des métiers déjà exercés.
+// codesProches(code) rend les codes proches dans l'ordre officiel ; garder(nom) écarte ce qui ne doit pas être proposé.
+// Trois garde-fous : pas plus d'études que le métier exercé ET que la personne ; au moins deux points communs (la liste officielle
+// va parfois loin : aide-soignant vers service juridique) ; le même secteur d'abord, les autres ensuite selon le nombre d'offres.
+// Tour à tour entre les métiers exercés.
+function metiersProchesOfficiels(exercees, codesProches, max, niveauPersonne, garder) {
+  var liste = Array.isArray(exercees) ? exercees : [];
+  var vus = {};
+  liste.forEach(function (f) { if (f.rome) { vus[f.rome] = true; } });
+  var points = function (m) {
+    var t = [];
+    [m, m.signatureRome].forEach(function (s) { if (s) { t = t.concat(s.actions || [], s.activites || []); } });
+    return t.filter(function (x, i) { return t.indexOf(x) === i; });
+  };
+  var files = liste.map(function (f) {
+    var plafond = niveauAccesMetier(f), siens = points(f);
+    if (typeof niveauPersonne === 'number' && (plafond === null || niveauPersonne > plafond)) { plafond = niveauPersonne; }
+    var candidats = ((f.rome && codesProches(f.rome)) || []).map(function (code) {
+      var fiches = baseMetiers.filter(function (m) { return m.rome === code; });
+      return fiches.filter(function (m) { return m.niveau !== 'rome'; })[0] || fiches[0];
+    }).filter(function (m) {
+      if (!m || vus[m.rome]) { return false; }
+      var niveau = niveauAccesMetier(m);
+      if (niveau !== null && plafond !== null && niveau > plafond) { return false; }
+      return points(m).filter(function (x) { return siens.indexOf(x) !== -1; }).length >= 2 && (!garder || garder(m.nom));
+    });
+    var voisins = candidats.filter(function (m) { return m.secteur === f.secteur; });
+    var autres = candidats.filter(function (m) { return m.secteur !== f.secteur; }).sort(function (a, b) { return offresDuMetier(b) - offresDuMetier(a); });
+    return { depuis: f.nom, fiches: voisins.concat(autres), i: 0 };
+  });
+  var choisis = [], avance = true;
+  while (avance && choisis.length < max) {
+    avance = false;
+    for (var k = 0; k < files.length && choisis.length < max; k++) {
+      var file = files[k];
+      while (file.i < file.fiches.length) {
+        var fiche = file.fiches[file.i++];
+        avance = true;
+        if (vus[fiche.rome]) { continue; }
+        vus[fiche.rome] = true;
+        choisis.push({ nom: fiche.nom, depuis: file.depuis });
+        break;
+      }
+    }
+  }
+  return choisis;
+}
+
+/* ------------------------------------------------------------
    FICHE D'UN MÉTIER (lien, recherche par nom)
    ------------------------------------------------------------ */
 
@@ -2612,17 +2904,31 @@ function _nomMetierAuMasculin(nom) {
 }
 
 // Nom exact d'une fiche (nom court sans « / » ni parenthese), sans aucun rapprochement.
+// Les noms sont préparés une fois : cette recherche est faite à chaque dessin du CV.
+var _indexNomsMetiers = null, _indexNomsMetiersTaille = 0;
 function _metierParNomExact(nom) {
   var cible = normaliserTexte(nom);
   if (cible.length < 3) { return null; }
-  for (var i = 0; i < baseMetiers.length; i++) {
-    var court = normaliserTexte(baseMetiers[i].nom.split('/')[0].split('(')[0]);
-    if (court === cible || normaliserTexte(baseMetiers[i].nom) === cible) { return baseMetiers[i]; }
+  if (!_indexNomsMetiers || _indexNomsMetiersTaille !== baseMetiers.length) {
+    _indexNomsMetiers = new Map(); _indexNomsMetiersTaille = baseMetiers.length;
+    baseMetiers.forEach(function (m) {
+      [normaliserTexte(m.nom.split('/')[0].split('(')[0]), normaliserTexte(m.nom)].forEach(function (cle) { if (!_indexNomsMetiers.has(cle)) { _indexNomsMetiers.set(cle, m); } });
+    });
   }
-  return null;
+  return _indexNomsMetiers.get(cible) || null;
 }
+var _metiersParMots = new Map(), _metiersParMotsTaille = 0;
 function _metierParNomTelQuel(nom) {
   if (normaliserTexte(nom).length < 3) { return null; }
+  // Le même nom est cherché à chaque dessin du CV : la réponse est gardée.
+  if (_metiersParMotsTaille !== baseMetiers.length) { _metiersParMots = new Map(); _metiersParMotsTaille = baseMetiers.length; }
+  if (_metiersParMots.has(nom)) { return _metiersParMots.get(nom); }
+  var trouve = _metierParNomParLesMots(nom);
+  if (_metiersParMots.size > 2000) { _metiersParMots.clear(); }
+  _metiersParMots.set(nom, trouve);
+  return trouve;
+}
+function _metierParNomParLesMots(nom) {
   var exacte = _metierParNomExact(nom);
   if (exacte) { return exacte; }
   // Correspondance partielle par mots-cles
@@ -2696,19 +3002,41 @@ var METIERS_SAISONNIERS = [
   "receptionniste", "employe_etage", "accueil_touristique", "animateur"
 ];
 
-function rechercherMetiersDebutants(nombreMax) {
+// Tout ce que la personne a répondu, les envies des trois questions comprises. Rend null quand il n'y a rien à comparer.
+function _reponsesPourDebutants(profil, envies) {
+  var p = profil || {}, e = envies || {}, reponses = {}, vide = true;
+  Object.keys(p).forEach(function (k) { reponses[k] = p[k]; });
+  ['actions', 'activites', 'environnement'].forEach(function (k) {
+    reponses[k] = (p[k] || []).concat((e[k] || []).filter(function (x) { return (p[k] || []).indexOf(x) === -1; }));
+  });
+  ['actions', 'activites', 'environnement', 'savoirFaire', 'savoirEtre', 'savoirs', 'savoirFaireDeduits', 'savoirEtreDeduits']
+    .forEach(function (k) { if ((reponses[k] || []).length) { vide = false; } });
+  return vide ? null : reponses;
+}
+// Consigne 1160 : qui a répondu quelque chose voit ces métiers rangés d'après ses réponses (à égalité : ceux qui ont le plus d'offres), toujours dans
+// le même ordre. Le tirage au sort ne reste que lorsqu'il n'y a rien à comparer.
+function rechercherMetiersDebutants(nombreMax, profil, envies) {
   var max = nombreMax || 5;
-  var ids = METIERS_DEBUTANTS.slice();
-  for (var i = ids.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+  var fiches = METIERS_DEBUTANTS.map(function (id) {
+    for (var k = 0; k < baseMetiers.length; k++) { if (baseMetiers[k].id === id) { return baseMetiers[k]; } }
+    return null;
+  }).filter(Boolean);
+  var reponses = _reponsesPourDebutants(profil, envies);
+  if (reponses) {
+    var notes = fiches.map(function (f, rang) {
+      var s = calculerScoreMetier(reponses, f);
+      return { fiche: f, note: s.scoreExact, points: s.preuves.touches.length + s.preuves.gestes.length, offres: offresDuMetier(f), rang: rang };
+    });
+    notes.sort(function (a, b) { return b.note - a.note || b.points - a.points || b.offres - a.offres || a.rang - b.rang; });
+    fiches = notes.map(function (n) { return n.fiche; });
+  } else {
+    for (var i = fiches.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = fiches[i]; fiches[i] = fiches[j]; fiches[j] = tmp;
+    }
   }
   var resultats = [];
-  ids.slice(0, max).forEach(function (id) {
-    var metier = null;
-    for (var k = 0; k < baseMetiers.length; k++) {
-      if (baseMetiers[k].id === id) { metier = baseMetiers[k]; break; }
-    }
+  fiches.slice(0, max).forEach(function (metier) {
     if (metier) {
       var copie = {};
       for (var cle in metier) { copie[cle] = metier[cle]; }
@@ -2891,10 +3219,10 @@ function lireFichierCV(fichier) {
         return pdf.getPage(num).then(function (page) {
           return page.getTextContent();
         }).then(function (contenu) {
-          return contenu.items.map(function (item) { return item.str; }).join(' ');
+          return texteDepuisItemsPdf(contenu.items);
         });
       }));
-    }).then(function (textes) { return textes.join(' '); });
+    }).then(function (textes) { return textes.join('\n\n'); });
   }
   if (nom.endsWith('.docx')) {
     var promesseMammoth = window.mammoth
@@ -2908,6 +3236,12 @@ function lireFichierCV(fichier) {
     }).then(function (resultat) { return texteDepuisHtmlWord(resultat.value); });
   }
   return Promise.reject(new Error('Format non pris en charge. Utilisez un fichier PDF, DOCX ou TXT.'));
+}
+
+// Le texte d'une page PDF : les morceaux dans leur ordre d'écriture (le prénom reste à côté du nom), avec les retours à la ligne du document.
+// Sans eux, tout le CV faisait une seule ligne à relire et la ville se lisait « Périgueux Tél » (25/12/2026).
+function texteDepuisItemsPdf(items) {
+  return (items || []).map(function (item) { return item.str + (item.hasEOL ? '\n' : ' '); }).join('').replace(/[ \t]+\n/g, '\n');
 }
 
 // Le texte d'un CV Word à partir du HTML de sa lecture : un paragraphe, puis une ligne vide ; un retour à la ligne (Maj+Entrée) reste un retour à la ligne.
@@ -3011,13 +3345,20 @@ function _detecterRues(texte) {
 
 // Nom en tête de CV (« Julie MARTEAU » ou « MARTEAU Julie » en première ligne) : un mot en minuscules et un mot tout en majuscules, jamais un intitulé de métier.
 function _detecterNomEnTete(texte) {
-  var ligne = String(texte || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean)[0] || '';
+  var lignes = String(texte || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+  var ligne = lignes[0] || '';
   var mixte = "[A-ZÀ-Ý][a-zà-ÿ'’]+(?:-[A-ZÀ-Ý][a-zà-ÿ'’]+)?", majuscules = "[A-ZÀ-Ý][A-ZÀ-Ý'’-]+";
   var fin = "(?=$|[ \\t]*[,;|•]|[ \\t]+\\d)";
   var trouve = new RegExp('^(?:' + mixte + '[ \\t]+' + majuscules + '|' + majuscules + '[ \\t]+' + mixte + ')' + fin).exec(ligne);
+  // Prénom et nom sur les deux premières lignes, seuls sur leur ligne (grand titre du CV, 25/12/2026) : la valeur rendue est le passage tel qu'il est écrit.
+  if (!trouve && lignes.length > 1) {
+    var deux = new RegExp('(?:^|\\n)[ \\t]*((?:' + mixte + '\\s+' + majuscules + '|' + majuscules + '\\s+' + mixte + '))[ \\t\\r]*(?=\\n|$)').exec(String(texte || ''));
+    var debut = deux ? String(texte || '').slice(0, deux.index).trim() : null;
+    if (deux && !debut && lignes[0].split(/[ \t]+/).length === 1) { trouve = [deux[1]]; }
+  }
   if (!trouve) { return []; }
   var metier = /^(cv|curriculum|vitae|employee?|agente?|aide|chef|cheffe|assistante?|conducteur|conductrice|vendeur|vendeuse|ouvrier|ouvriere|technicien|technicienne|responsable|profil|poste|contact|adresse|candidature|recherche|emploi|serveur|serveuse|cuisinier|cuisiniere|animateur|animatrice|hotesse|secretaire|auxiliaire|preparateur|preparatrice|chauffeur|manutentionnaire|accompagnante?|educateur|educatrice|infirmiere?|madame|monsieur)$/;
-  var estMetier = trouve[0].split(/[ \t-]+/).some(function (mot) { return metier.test(mot.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')); });
+  var estMetier = trouve[0].split(/[\s-]+/).some(function (mot) { return metier.test(mot.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')); });
   return estMetier ? [] : [trouve[0]];
 }
 
@@ -3222,7 +3563,8 @@ function extraireIdentiteCapteeDepuisTexte(texte) {
     // La detection partagee peut avaler « Nom : X » ET l'etiquette suivante : les noms etiquetes sont lus
     // directement dans le texte (plus haut) ; ici, seulement la suggestion (courriel, « je m'appelle »).
     if (/(?<![a-zà-ÿ])(?:pr[ée]nom|nom)\s*:/i.test(x.valeur)) { return; }
-    var v = String(x.valeur).split(String.fromCharCode(10))[0].trim();
+    // « je m'appelle Julie » suivi d'une autre ligne : la suite n'est pas un nom ; un prénom et un nom sur deux lignes, si.
+    var v = /m['’]appelle/i.test(x.valeur) ? String(x.valeur).split(String.fromCharCode(10))[0].trim() : String(x.valeur).replace(/\s+/g, ' ').trim();
     var appelle = /m['’]appelle\s+(.+)$/i.exec(v);
     var brut = (appelle ? appelle[1] : v).trim().split(/\s+/);
     // « MARTEAU Julie » : le nom écrit en majuscules passe en second.
@@ -3249,7 +3591,7 @@ function _nomPrenomCertainsDepuisEmail(texte, email) {
   var prenomPropre = function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); };
   for (var i = 0; i < jetons.length - 1; i++) {
     var a = jetons[i], b = jetons[i + 1];
-    var paire = new RegExp('(?<![A-Za-zà-ÿ])(' + a + '|' + b + ')[ 	]+(' + (a === b ? a : '(?:' + a + '|' + b + ')') + ')(?![A-Za-zà-ÿ])', 'i').exec(texte);
+    var paire = new RegExp('(?<![A-Za-zà-ÿ])(' + a + '|' + b + ')\\s{1,8}(' + (a === b ? a : '(?:' + a + '|' + b + ')') + ')(?![A-Za-zà-ÿ])', 'i').exec(texte);
     if (!paire || paire[1].toLowerCase() === paire[2].toLowerCase()) { continue; }
     var x = paire[1], y = paire[2];
     if (toutMajuscule(x) && !toutMajuscule(y)) { return { prenom: prenomPropre(y), nom: x }; }
@@ -5635,52 +5977,6 @@ function _coLettreRendreDepot() {
   if (typeof trackEvenement === 'function') { trackEvenement('co_lettre_depot_affiche'); }
 }
 
-// TACHE (retour utilisateur 2026-09-17, point 3 : "le CV n'est pas
-// anonymise, l'application redemande quand meme les coordonnees") :
-// detecterCoordonneesSensibles() (plus haut dans ce fichier) est deja
-// utilisee pour surligner ce qu'il faudrait masquer avant transmission a
-// l'assistant -- reutilisee ICI pour pre-remplir dossier.identite,
-// jamais une 2e logique de reperage. Seuls telephone et e-mail sont assez
-// fiables pour un pre-remplissage sans relecture humaine (le nom n'est
-// repere que sous des formes etiquetees "Nom : ...", rarement la facon
-// d'ecrire son nom en tete de CV ; l'adresse postale n'est pas detectee du
-// tout) -- ces deux champs restent a completer a la main comme avant,
-// via le meme encart "Vos coordonnees" (_coLettreBlocCoordonnees()). Sur le
-// chemin fichier/photo, ce texte peut deja avoir ete masque dans la fenetre
-// de depot elle-meme (voir onDocumentPrepare) : sans effet la ou la
-// personne a deja retire ces informations, la detection echoue simplement
-// -- comportement attendu, jamais une erreur. N'ecrase jamais une valeur
-// deja saisie par la personne (Vos informations, ou un depot precedent).
-// TACHE (retour utilisateur 2026-09-17, "il y a l'adresse, il y a le mail,
-// autant les mettre directement dans le formulaire") : code postal + ville
-// desormais repris aussi (voir regexCodePostalVille, detecterCoordonneesSensibles())
-// -- la rue elle-meme (numero + nom de voie) reste hors de portee d'une
-// regex fiable, comme le nom/prenom, jamais tentee pour ne pas risquer une
-// valeur fausse.
-function _coLettreDetecterCoordonneesDepuisCV(texte) {
-  if (typeof dossier === 'undefined' || !dossier || !dossier.identite || !texte) { return; }
-  if (typeof detecterCoordonneesSensibles !== 'function') { return; }
-  var trouves = detecterCoordonneesSensibles(texte);
-  if (!dossier.identite.telephone) {
-    var tel = trouves.filter(function (t) { return t.icone === '📞'; })[0];
-    if (tel) { dossier.identite.telephone = tel.valeur; }
-  }
-  if (!dossier.identite.email) {
-    var mail = trouves.filter(function (t) { return t.icone === '📧'; })[0];
-    if (mail) { dossier.identite.email = mail.valeur; }
-  }
-  if (!dossier.identite.adresse) {
-    var rue = trouves.filter(function (t) { return t.icone === '🏠'; })[0];
-    if (rue) { dossier.identite.adresse = rue.valeur; }
-  }
-  if (!dossier.identite.codePostal && !dossier.identite.ville) {
-    var cpVille = trouves.filter(function (t) { return t.icone === '📍'; })[0];
-    if (cpVille) {
-      var m = communeDepuisDetection(cpVille.valeur);
-      if (m) { dossier.identite.codePostal = m.codePostal; dossier.identite.ville = m.ville; }
-    }
-  }
-}
 // Etape (c1), 24/10/2026 : etat du bouton « Choisir mon assistant » = regles de modules/lettre-core/raisonsBlocageLettreCo.js
 // appliquees au dossier. Une seule lecture du dossier, partagee par la page, la barre du bas et le clic.
 function _coLettreEtatCta() {
@@ -7540,6 +7836,14 @@ function _reformulerCvRendreEchange() {
 //   { propositions: [ {struct, piste}, ... ] }        sinon (0 a 2 entrees)
 function _reformulerCvStr(v) { return (typeof v === 'string') ? v.trim() : ''; }
 function _reformulerCvArr(v) { return Array.isArray(v) ? v : []; }
+
+// Niveau de langue lu dans un CV déposé : « Un peu » se lit mal sur un CV (« niveau un peu ») et devient « notions » ; la majuscule
+// d'un mot seul est retirée (« Courant » -> « courant »). Les niveaux A1 à C2 restent tels quels.
+function niveauLangueImporte(v) {
+  var t = String(v || '').trim();
+  if (/^(un (petit )?peu|quelques (mots|notions|bases)|les bases|bases?|notions?)\.?$/i.test(t)) { return 'notions'; }
+  return t.replace(/^[A-ZÉ](?=[a-zé])/, function (c) { return c.toLowerCase(); });
+}
 // Nettoie une proposition brute (JSON.parse direct de la reponse) en
 // structure fiable, chaque champ toujours du bon type -- jamais undefined,
 // jamais une exception si l'assistant omet ou deforme un champ.
@@ -7673,6 +7977,14 @@ function _reformulerCvFinExperience(debut, finBrute, enCoursDuTitre) {
   var f = (typeof dateFinImportee === 'function') ? dateFinImportee : ((typeof require === 'function') ? require('../modules/cv-core/dates.js').dateFinImportee : null);
   return f ? f(debut, finBrute, enCoursDuTitre) : finBrute;
 }
+// « Été 2017 », « sept. 2023 » : la date est ramenée à « 2017 », « 2023-09 ». Sans cela le CV écrivait « Été » et rangeait l'emploi en tête,
+// comme s'il était toujours occupé (26/12/2026). Une date illisible reste telle quelle.
+function _reformulerCvDate(v) {
+  var f = (typeof normaliserDateImport === 'function') ? normaliserDateImport : ((typeof require === 'function') ? require('../modules/cv-core/dates.js').normaliserDateImport : null);
+  // Deux années dans le même champ : on ne tranche pas, la valeur reste entière.
+  if (!v || !f || (String(v).match(/(19|20)\d{2}/g) || []).length > 1) { return v; }
+  return f(v) || v;
+}
 function _reformulerCvNettoyerStruct(p) {
   p = p || {};
   var _se = _reformulerCvSavoirEtreEtReste(p);
@@ -7683,11 +7995,11 @@ function _reformulerCvNettoyerStruct(p) {
     experiences: _reformulerCvArr(p.experiences).map(function (e) {
       e = e || {};
       var _sd = _reformulerCvSansDatesDuTitre(_reformulerCvStr(e.poste), e);
-      var _debut = _sd.dateDebut || _reformulerCvStr(e.dateDebut);
+      var _debut = _reformulerCvDate(_sd.dateDebut || _reformulerCvStr(e.dateDebut));
       return {
         poste: _sd.poste, entreprise: _reformulerCvStr(e.entreprise), lieu: _reformulerCvStr(e.lieu),
         // Annee seule : « cette annee-la », jamais « jusqu'a aujourd'hui » (retour Denis 2026-10-01, voir dateFinImportee, cv-core/dates.js)
-        dateDebut: _debut, dateFin: _reformulerCvFinExperience(_debut, _reformulerCvStr(e.dateFin) || _sd.dateFin, _sd.enCours),
+        dateDebut: _debut, dateFin: _reformulerCvDate(_reformulerCvFinExperience(_debut, _reformulerCvStr(e.dateFin) || _sd.dateFin, _sd.enCours)),
         missions: _reformulerCvArr(e.missions).map(_reformulerCvStr).filter(Boolean).filter(function (m, i, tab) {
           // une mission recopiee deux fois par l'assistant n'apparait qu'une fois (retour Denis 2026-09-30)
           return tab.findIndex(function (x) { return _precisionNorm(x) === _precisionNorm(m); }) === i;
@@ -7704,7 +8016,7 @@ function _reformulerCvNettoyerStruct(p) {
     }).filter(function (c) { return c.intitule; }),
     langues: _reformulerCvArr(p.langues).map(function (l) {
       l = l || {};
-      return { langue: _reformulerCvStr(l.langue), niveau: _reformulerCvStr(l.niveau) };
+      return { langue: _reformulerCvStr(l.langue), niveau: niveauLangueImporte(_reformulerCvStr(l.niveau)) };
     }).filter(function (l) { return l.langue; }),
     loisirs: _reformulerCvArr(p.loisirs).map(_reformulerCvStr).filter(Boolean),
     certifications: _reformulerCvArr(p.certifications).map(_reformulerCvStr).filter(Boolean),
@@ -7814,7 +8126,8 @@ function _reformulerCvRenduCorpsProposition(struct) {
     html += '<h3 class="reformuler-rubrique">Expériences professionnelles</h3>';
     struct.experiences.forEach(function (e) {
       var entete = [e.poste, e.entreprise].filter(Boolean).join(' - ');
-      var dates = [e.dateDebut, e.dateFin || 'aujourd’hui'].filter(Boolean).join(' - ');
+      var lisible = function (d) { return (typeof formaterDateCourte === 'function' && /^\d{4}-\d{2}$/.test(d)) ? formaterDateCourte(d) : d; };
+      var dates = !e.dateDebut ? lisible(e.dateFin || '') : (e.dateFin === e.dateDebut ? lisible(e.dateDebut) : lisible(e.dateDebut) + ' - ' + (lisible(e.dateFin) || 'aujourd’hui'));
       if (entete || dates) {
         html += '<p class="reformuler-ligne"><strong>' + echapperAttribut(entete) + '</strong>' +
           (dates ? ' <span class="reformuler-origine">(' + echapperAttribut(dates) + ')</span>' : '') + '</p>';
@@ -12861,7 +13174,7 @@ function pageIntroAideDecision() {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { tachesDuTexte: tachesDuTexte, offresDuMetier: offresDuMetier, fichesExercees: fichesExercees,
     communeDepuisDetection: communeDepuisDetection,
-    texteDepuisHtmlWord: texteDepuisHtmlWord,
+    texteDepuisHtmlWord: texteDepuisHtmlWord, texteDepuisItemsPdf: texteDepuisItemsPdf,
     recollerCourriels: recollerCourriels,
     inverserZonesFoncees: inverserZonesFoncees,
     baseMetiers: baseMetiers,
@@ -12873,6 +13186,14 @@ if (typeof module !== "undefined" && module.exports) {
     baseMetiersDetaillees: baseMetiersDetaillees,
     comparerMetiersParScore: comparerMetiersParScore,
     rechercherMetiers: rechercherMetiers,
+    matiereAbsente: matiereAbsente,
+    matieresPrecises: matieresPrecises,
+    metiersProposes: metiersProposes, rechercherMetiersDebutants: rechercherMetiersDebutants,
+    metiersProchesOfficiels: metiersProchesOfficiels,
+    raisonsDuMetier: raisonsDuMetier,
+    intituleCourant: intituleCourant,
+    INTITULES_COURANTS: INTITULES_COURANTS,
+    degreDeProposition: degreDeProposition,
     niveauAccesMetier: niveauAccesMetier,
     niveauPersonneDepuisFormations: niveauPersonneDepuisFormations,
     niveauConnuDepuisFormations: niveauConnuDepuisFormations,

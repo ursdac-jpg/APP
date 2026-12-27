@@ -2146,6 +2146,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '}' +
 // Poignees rondes sur l'apercu (cvPdfPoigneesCv.js, cote parent) : epaisseur du bandeau et largeur de la colonne, visibles seulement quand le panneau Bandeau ou Colonne est ouvert. Un plus : toute erreur est ignoree.
 'function _pdfPoserPoigneesCv() {' +
+'  if (window.__cvCalculEnCours) { return; }' +
 '  try {' +
 '    if (typeof window.parent._poigneesCvPoser !== "function") { return; }' +
 '    var page = document.querySelector("#conteneurPage .page-a4");' +
@@ -2508,7 +2509,8 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  _pdfPlacerEtablissements();' +
 '  _pdfPoserComposition();' +
 '  _pdfPoserFormesDeco();' +
-'  setTimeout(function () { if (window.parent && typeof window.parent._mepMajInfoPage === "function") { window.parent._mepMajInfoPage(); } }, 0);' +
+// Un seul rafraîchissement du panneau à la fois, même quand le CV est redessiné dix fois de suite.
+'  if (!window.__majInfoPrevue) { window.__majInfoPrevue = true; setTimeout(function () { window.__majInfoPrevue = false; if (window.parent && typeof window.parent._mepMajInfoPage === "function") { window.parent._mepMajInfoPage(); } }, 0); }' +
 '  document.getElementById("stylePage").textContent = "@page { size: " + resultat.largeurPage + " " + resultat.hauteurPage + "; margin: 0; }" + ((format === "A4-integral") ? _pdfCssPagesSuivantes() : "");' +
 '  document.getElementById("valeurEchelle").textContent = Math.round(_cvPdfEchelle * 11 * 10) / 10;' +
 '  document.getElementById("regEchelle").value = Math.round(_cvPdfEchelle * 11 * 10) / 10;' +
@@ -2603,8 +2605,11 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  if (!page) { return; }' +
 '  var cible = _pdfHauteurCibleA5Px() * 0.9;' +
 // Les mini CV règlent leur texte par la taille de la page (cvPdfModelesA5.js, _pdfA5AjusterALaPage), jamais sous 8,5 pt (11,3 px).
-'  var taille = parseFloat(window.getComputedStyle(page).fontSize);' +
-'  while (taille > 11.3 && _pdfMesurerHauteurPageA5() > cible) { taille = Math.max(11.3, taille - 0.25); page.style.fontSize = taille + "px"; }' +
+// La feuille a une hauteur minimale : elle est retirée le temps de mesurer le contenu seul, sinon le texte descendait toujours au plus petit.
+'  var taille = parseFloat(window.getComputedStyle(page).fontSize), mini = page.style.minHeight;' +
+'  page.style.minHeight = "0";' +
+'  while (taille > 11.3 && page.offsetHeight > cible) { taille = Math.max(11.3, taille - 0.25); page.style.fontSize = taille + "px"; }' +
+'  page.style.minHeight = mini;' +
 '}' +
 // TACHE (retour utilisateur, bug reel confirme : "chevauchement de texte
 // quand je passe de 3 colonnes a 2 colonnes en en-tete") : positionsEntete
@@ -3815,7 +3820,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  _pdfAfficherMessageMiseEnPage("Calcul en cours...");' +
 '  setTimeout(function () {' +
 '    try {' +
-'      _pdfAjusterMiseEnPageCalcul();' +
+'      _pdfPendantUnCalcul(_pdfAjusterMiseEnPageCalcul);' +
 '    } finally {' +
 '      boutonMEP.disabled = false;' +
 '      _cvPdfMiseEnPageEnCours = false;' +
@@ -4502,7 +4507,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '}' +
 'function _pdfRecalculerSuggestions(sens) {' +
 '  var liste = [];' +
-'  try { _pdfRafraichir(); liste = _pdfCalculerSuggestions(_pdfMesurerHauteurPage(), sens || undefined); } catch (e) { liste = []; }' +
+'  try { _pdfPendantUnCalcul(function () { _pdfRafraichir(); liste = _pdfCalculerSuggestions(_pdfMesurerHauteurPage(), sens || undefined); }); } catch (e) { liste = []; }' +
 '  if (window.parent && typeof window.parent._mepSuggestionsRecues === "function") { window.parent._mepSuggestionsRecues(liste, true); }' +
 '}' +
 'function _pdfNA(origine) { try { return window.parent._mepIntitule(origine) || origine; } catch (e) { return origine; } }' +
@@ -4829,8 +4834,27 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  var noteEq = _pdfEssayerEquilibreCompetencesAuto(hauteurCible);' +
 '  if (noteEq) { var lignesMsg = message.split("<br>"); lignesMsg.splice(lignesMsg.length - 1, 0, noteEq); message = lignesMsg.join("<br>"); }' +
 '  _pdfAfficherMessageMiseEnPage(message);' +
-'  var suggestionsMEP = _pdfCalculerSuggestions(_pdfMesurerHauteurPage());' +
-'  if (window.parent && typeof window.parent._mepSuggestionsRecues === "function") { window.parent._mepSuggestionsRecues(suggestionsMEP); }' +
+'  if (window.parent && typeof window.parent._pdfSuggestionsPlusTard === "function") { window.parent._pdfSuggestionsPlusTard(window); }' +
+'}' +
+// Chercher les suggestions redessine le CV une dizaine de fois : le résultat du bouton s\'affiche d\'abord (consigne 1136).
+'function _pdfSuggestionsApresCalcul() {' +
+'  var liste = [];' +
+'  _pdfPendantUnCalcul(function () { liste = _pdfCalculerSuggestions(_pdfMesurerHauteurPage()); });' +
+'  if (window.parent && typeof window.parent._mepSuggestionsRecues === "function") { window.parent._mepSuggestionsRecues(liste); }' +
+'}' +
+// Pendant qu\'un calcul essaie des tailles, ce qui ne sert qu\'à l\'affichage (couleurs de secours, texte à deux tons, poignées) est mis de côté,
+// puis posé une seule fois sur la page finale : chaque essai devient plusieurs fois plus rapide (consigne 1136).
+'function _pdfPendantUnCalcul(calcul) {' +
+'  window.__cvCalculEnCours = (window.__cvCalculEnCours || 0) + 1;' +
+'  try { return calcul(); } finally {' +
+'    window.__cvCalculEnCours -= 1;' +
+'    if (!window.__cvCalculEnCours) {' +
+'      var page = document.querySelector("#conteneurPage .page-a4");' +
+'      try { if (typeof window.parent._texteHorsPoser === "function") { window.parent._texteHorsPoser(page); } } catch (e) { /* un plus */ }' +
+'      try { if (typeof window.parent._lisibiliteGarder === "function") { window.parent._lisibiliteGarder(page); } } catch (e) { /* un plus */ }' +
+'      try { _pdfPoserPoigneesCv(); } catch (e) { /* un plus */ }' +
+'    }' +
+'  }' +
 '}' +
 'document.getElementById("btnMiseEnPage").addEventListener("click", _pdfAjusterMiseEnPage);' +
 // TACHE (retour utilisateur : "le bouton Mise en page doit aussi marcher
@@ -4867,7 +4891,7 @@ _PDF_MODELES_A5.map(function (m) { return '<option value="' + m.id + '">' + m.no
 '  document.getElementById("messageMiseEnPageA5").textContent = "Calcul en cours...";' +
 '  setTimeout(function () {' +
 '    try {' +
-'      _pdfAjusterMiseEnPageA5Calcul();' +
+'      _pdfPendantUnCalcul(_pdfAjusterMiseEnPageA5Calcul);' +
 '    } finally {' +
 '      boutonMEPA5.disabled = false;' +
 '      _cvPdfMiseEnPageA5EnCours = false;' +

@@ -48,7 +48,7 @@
     coherence: async function () {
       window.ESSAIS_poser({ identite: { civilite: 'Mme' }, metierCible: 'Agent de service hôtelier' });
       ctReinitialiserPourTests();
-      var d = await ctDeposerDossier({ cv: CV, lettre: LETTRE, offreEmploi: OFFRE, questionsPersonne: 'Est-ce que je parle assez de mon expérience avec les personnes âgées ?' }, { collecte: { cvDejaRelu: true, dejaRelu: true } });
+      var d = await ctDeposerDossier({ cv: CV, lettre: LETTRE, offreEmploi: OFFRE, questionsPersonne: 'Est-ce que je parle assez de mon expérience avec les personnes âgées ?' }, { collecte: { cvDejaRelu: true, dejaRelu: { cv: true, lettre: true } } });
       d.confidentialiteValidee = true;
       var diag = await ctDemarrerDiagnostic({});
       return diag.promptTexte;

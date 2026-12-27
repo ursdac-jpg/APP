@@ -48,7 +48,7 @@ function genererBlocsTexteCV(objetCV) {
     experiences.forEach(function (e, i) {
       if (i > 0) { lignes.push(''); }
       ligne(e.poste + (e.entreprise ? ' - ' + e.entreprise : ''));
-      var meta = [e.lieu, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' · ');
+      var meta = [e.lieu, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' · ');
       if (meta) { ligne(meta); }
       if (e.missions) { ligne(e.missions); }
     });
@@ -83,7 +83,7 @@ function genererBlocsTexteCV(objetCV) {
   var loisirsTexte = _dnTexteJoint(objetCV.loisirs);
   if (loisirsTexte) { titre("Centres d'intérêt"); ligne(loisirsTexte); }
 
-  var engagementsTexte = _dnTexteJoint(objetCV.engagements);
+  var engagementsTexte = _dnTexteJointEngagements(objetCV.engagements);
   if (engagementsTexte) { titre('Engagements'); ligne(engagementsTexte); }
 
   return lignes.join('\n');

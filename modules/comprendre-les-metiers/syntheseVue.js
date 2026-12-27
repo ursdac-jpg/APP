@@ -12,6 +12,14 @@ var SYN_NB_METIERS_AFFICHES = { 2: 5, 3: 6 };
 function _synPastilleEtat(fait, texteFait) {
   return '<span class="cml-etat ' + (fait ? 'fait' : 'afaire') + '">' + (fait ? (texteFait || 'Fait') : 'Pas encore fait') + '</span>';
 }
+// Consigne 1123 : les métiers marqués « Ça me parle », à retenir d'ici aussi.
+function _synCeuxQuiParlent(etat) {
+  var oui = typeof cmrMesAvis === 'function' && etat.reactions ? cmrMesAvis(etat, 'oui') : [];
+  if (!oui.length) { return ''; }
+  return '<p class="cml-note mb-1 mt-2">Ceux qui vous parlent :</p>' + oui.slice(0, SYN_NB_METIERS_AFFICHES[2]).map(function (m) {
+    return _synLigneMetier(2, m.nom, m.rome, '', '<span class="cml-pill">Niveau d’accès : ' + cmlLibelleNiveauAcces(cmlNiveauDeMetier(m)) + '</span>');
+  }).join('');
+}
 // Un passage non fait : une invitation, jamais une obligation. Le bouton mène au chemin correspondant.
 function _synInvite(texte, bouton, chemin) {
   return '<div class="cml-invite"><i class="bi bi-lightbulb" aria-hidden="true"></i><div><p class="mb-1">' + texte + '</p>' +
@@ -81,6 +89,7 @@ function _synBlocPassage2(etat) {
   var ap2 = synAppliquerFormation(_cmaListeMetiers(etat).slice(0, 300).map(function (m) { return { nom: m.nom, niveau: cmlNiveauDeMetier(m), m: m }; }), synEtat().formation, SYN_NB_METIERS_AFFICHES[2], (synRetenu(2) || {}).nom);
   var liste = ap2.visibles.map(function (x) { return x.m; });
   h += _cmaBlocChoix(etat) + _synLigneRetenu(2) + _synBlocFiltreFormation(2, ap2.caches) +
+    _synCeuxQuiParlent(etat) +
     '<p class="cml-note mb-1 mt-2">Les métiers qui retrouvent le plus de vos choix. Retenez celui qui vous attire le plus (un seul) :</p>' +
     liste.map(function (m) {
       var pct = Math.max(0, Math.min(100, Math.round(m.score || 0)));

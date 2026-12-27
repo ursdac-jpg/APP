@@ -556,7 +556,10 @@ function cvReglagesToutApparait(reglagesAvant, dossierSource) {
   var plusLongue = (dossierSource.experiences || []).reduce(function (m, x) { return Math.max(m, String(x.missions || '').split('\n').filter(Boolean).length); }, 0);
   var reglages = Object.assign({}, reglagesAvant || {});
   reglages.missionsGlobal = Math.max(10, plusLongue);
-  reglages.choixMq = Object.assign({}, reglages.choixMq || {}, { infosCompAffichees: (dossierSource.informationsNonClassees || []).slice() });
+  // Une ligne qui dit seulement qu'il n'y a pas de voiture reste dans le dossier, mais ne s'écrit pas d'office sur le CV (26/12/2026) : la personne peut la cocher.
+  reglages.choixMq = Object.assign({}, reglages.choixMq || {}, { infosCompAffichees: (dossierSource.informationsNonClassees || []).filter(function (x) {
+    return !/^\s*(?:(?:pas de|sans|aucun) (?:voiture|v[eé]hicule)(?: personnel(?:le)?)?|non v[eé]hicul[eé]e?)\s*\.?\s*$/i.test(String(x));
+  }) });
   return reglages;
 }
 

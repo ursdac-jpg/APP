@@ -998,6 +998,7 @@ Format : dans `AskUserQuestion`, le champ `description` de chaque option porte s
 - **Symptôme** : j'ai annoncé à Denis que « Reformuler utilise l'écran partagé Importer la réponse (ActionIA) ». Faux : Reformuler a son propre appel `htmlCollageInstantane('ReformulerCv')` dans `data/metiers.js`, comme `Wizard`, `PrepLE`, `LettreV1` et `Entretien`. L'écran partagé `ActionIA` ne sert que Créer mon CV (page « L'assistant en ligne »), Découverte (étape 12) et Un CV plusieurs métiers (page 3).
 - **Cause** : le grep de l'inventaire avait visé `js/` et `modules/` seulement ; `data/` contient du code de rendu (`data/metiers.js`).
 - **Règle** : avant d'annoncer qui utilise une brique, `grep -rn` sur **tout le dépôt** (hors `A_envoyer_sur_GitHub`, `node_modules`, `docs`). Même règle que « grep sur tout le dépôt » avant de toucher une signature partagée.
+- **Encore (26/12/2026)** : la recherche des styles inutiles a parcouru `A_envoyer_sur_GitHub`, qui garde de vieilles copies du code : 87 règles mortes comptées comme utilisées, et le nettoyage annoncé terminé. **Règle** : ce dossier est exclu de toute recherche, dans les deux sens (qui appelle, et ce qui ne sert plus).
 
 ## 9.72 Une maquette doit être autonome (styles et scripts dans le fichier) : l'aperçu de fichier de l'application ne charge pas les liens relatifs (2026-10-28)
 - **Symptôme** : Denis ouvre la maquette de l'écran de décompte et voit une page sans mise en forme, sans fenêtre, avec seulement les notes (« je n'arrive pas à voir »). Dans mon propre navigateur de test (adresse http du serveur local), elle s'affichait parfaitement.
@@ -2023,6 +2024,7 @@ Symptôme : en filmant le chemin « Écrire ma propre demande », l'écran « Ga
 
 ### 9.254 Annoncer « pas fait » d’après un titre de chantier jamais mis à jour (2026-12-06)
 - Symptôme : deux travaux déjà codés (rappels vidéo par carte, film des propositions du Bilan) annoncés à Denis comme restant à faire. Cause : ligne ancienne de `ETAT_DES_CHANTIERS.md` reprise sans ouvrir le code ; des titres « EN COURS » ou « RIEN CODÉ » restaient après la fin du travail. Règle : vérifier dans le code avant de dire qu’une chose n’est pas faite (voir 9.23), et changer le titre du bloc dans le commit qui termine le travail.
+- **Récidive du 26/12/2026** : « Au quotidien » annoncé en attente de la relecture de Denis, faite le 25/12 et notée dans le registre (« textes lus et jugés bons »). Cause : phrase reprise d'un résumé de séance sans relire la consigne. Règle : avant d'écrire « il reste » ou « cela attend votre accord », relire le statut dans le registre.
 
 ### 9.261 Créer une fonction sous un nom qui existait déjà (2026-12-06)
 - Symptôme : sur « Vos informations » de « Un CV, plusieurs métiers », le clic sur une étape ramenait à la page 3 au lieu de la page choisie. Cause : la nouvelle fonction portait le nom d’une fonction écrite plus bas dans le même fichier, qui la remplaçait sans erreur ; aucun test ne charge cet écran. Règle : chercher le nom dans tout le dépôt avant de créer une fonction, puis cliquer réellement chaque nouveau bouton dans le navigateur et contrôler la page d’arrivée.
@@ -2492,6 +2494,30 @@ Symptôme : « tous les modèles essayés » alors que le CV d'essai n'avait ni 
 - **Cause** : écriture par lots ; les essais ne contrôlent que la forme.
 - **Règle** : après une écriture en série à partir de données, recouper par programme le texte avec la source (diplômes, obligations, chiffres, conditions de travail) avant de dire que c’est fini.
 
+## 9.334 Une hauteur mesurée sur une feuille à hauteur minimale (2026-12-25)
+- Symptôme : la mesure « aucune feuille trop haute » était fausse (chaque feuille comparée à sa propre hauteur), puis la marge du fichier Word réduisait toujours le texte au plus petit.
+- Cause : une feuille a une hauteur minimale ; sa hauteur ne dit ni ce qu’occupe le contenu ni si elle dépasse la taille prévue.
+- Règle : comparer à la taille attendue (A4, A5), jamais à la feuille elle-même ; pour mesurer le contenu, retirer la hauteur minimale le temps de la mesure.
+
+## 9.335 Une ligne ajoutée par script s’est collée à la suivante (2026-12-25)
+- Symptôme : la ligne ajoutée au journal des changements et celle d’une autre session n’en faisaient plus qu’une.
+- Cause : le script insérait après le titre sans regarder s’il y avait une ligne vide, et sans saut de ligne après le texte ajouté.
+- Règle : finir la ligne insérée par un saut de ligne, puis relire les lignes retirées du diff avant d’enregistrer (un ajout seul ne doit rien retirer).
+- Aussi (même jour) : un script a cassé `js/app.js`, qui portait des lignes non enregistrées d’une autre session, en cherchant « } else { » n’importe où dans la ligne. Règle : copier le fichier avant de le transformer, chercher un repère en début de ligne, et vérifier la syntaxe avant d’aller plus loin.
+- Aussi (25/12/2026) : un script Python a vidé `js/app.js` : `open(p, 'w').write(f(s))` ouvre et vide le fichier avant d’appeler `f`, qui a échoué. Règle : calculer le résultat dans une variable, puis ouvrir en écriture ; garder la copie faite avant.
+
+## 9.335 Un essai construit avec des données que l'application ne produit jamais (2026-12-25)
+
+- Symptôme : le texte piégé de l'offre n'est jamais parti dans la demande ; la résistance au piège n'était donc pas testée.
+- Cause : le profil fictif remplissait `lienOffre` et `texteOffre` avec deux valeurs différentes, ce que l'écran ne fait jamais.
+- Règle : relire le message construit (le passage attendu y est-il ?) avant de l'envoyer.
+
+## Nommer un écran par son nom interne (25/12/2026)
+
+- **Symptôme** : les annonces « Nouveautés » et « Problèmes corrigés » parlaient de « Mon projet », un nom qui ne s’affiche plus.
+- **Cause** : le nom venait des commentaires du code et des échanges, pas de l’écran.
+- **Règle** : avant d’écrire un texte pour le public, relever le titre tel qu’il s’affiche (ici « Votre profil »).
+
 ## 9.336 Deux textes de maquette plus larges que la fiche, et une bande de titre qui avalait le « Vous êtes ici » (2026-12-26)
 
 - **Symptôme** : la maquette annonçait la prime de déménagement sans la condition des trois enfants, et « jusqu'au 1er avril » pour une démarche à faire AVANT le 1er avril ; à l'écran, la nouvelle bande de titre attirait le « Vous êtes ici » à côté du titre et élargissait la page.
@@ -2504,8 +2530,109 @@ Symptôme : « tous les modèles essayés » alors que le CV d'essai n'avait ni 
 - **Cause** : la ligne `delai:` reprenait le délai de la banque ; la vraie échéance de la personne (six mois pour se présenter) était dans la même fiche.
 - **Règle** : une ligne `delai:` dit ce que la PERSONNE doit faire avant une échéance. Avant de proposer de retirer une ligne, relire toute la fiche : la bonne échéance s'y trouve peut-être.
 
+## 9.338 Une règle annoncée à Denis, jamais essayée seule (2026-12-26)
+
+- **Symptôme** : « proche d’un métier exercé » annoncé comme suffisant pour qu’un métier soit proposé ; sans compétence cochée, rien de proche ne sortait.
+- **Cause** : essais faits seulement sur des profils complets ; le test du domaine vérifiait la petite fonction, pas la liste rendue.
+- **Règle** : pour chaque critère annoncé, un essai où ce critère est le seul présent, sur la sortie que la personne voit.
+
+## 9.339 Trier une liste change la place : la croix visait la place (2026-12-26)
+
+- **Symptôme** : après un tri selon les situations concrètes, la croix d'une carte de « Votre profil » pouvait écarter un autre métier.
+- **Cause** : la carte portait sa place dans la liste affichée, la suppression lisait la liste d'origine.
+- **Règle** : après tout tri, filtre ou découpage d'une liste, toucher la croix d'une carte et vérifier le nom retiré.
+
+## 9.340 Proposer de fermer une consigne dont le but chiffré n’est pas atteint (2026-12-26)
+Symptôme : « je la note fermée ? » alors que Denis visait 19 et 18 sur 20 et que les listes en étaient à 13.
+Cause : les solutions codées ont été prises pour la tâche, alors que la tâche est le résultat ; leurs gains n’avaient pas été essayés avant de les proposer.
+Règle : un but chiffré reste ouvert tant qu’il n’est pas atteint ou abandonné par Denis. Essayer chaque levier sur les personnages (simulation) avant de le proposer.
+
 ## 9.341 Les intertitres d’une fiche qui n’est pas une aide restaient en « ## » (2026-12-26)
 
 - **Symptôme** : « ## Comment faire » écrit tel quel sur plusieurs fiches déjà en ligne.
 - **Cause** : seul le format « aide » (« En bref ») savait afficher les intertitres ; les tests ne regardaient que ce format.
 - **Règle** : une nouvelle fiche s’ouvre à l’écran avant d’être dite faite, et un affichage se teste aussi sur le format qui n’est pas celui d’origine.
+
+## 9.342 Une note donnée sur la seule réponse de l’assistant, sans les contrôles de l’application (2026-12-26)
+Symptôme : « Reformuler mon CV » noté 17 à Denis parce que la réponse ne signalait pas une fin avant le début. L’application pose elle-même cette question après la réponse (`pointsDatesIncoherentes`). Cause : la note portait sur le texte de l’assistant, pas sur ce que la personne voit. Règle : avant de noter une demande sous 18, passer la réponse par la lecture de l’application (ou chercher le contrôle dans le code) et ne compter que les défauts que la personne verrait.
+
+## 9.343 Ajouter à une liste limitée en chasse d’autres métiers (2026-12-26)
+Symptôme : avec les métiers proches officiels, « Gardien d’immeuble » sortait de la liste d’un agent de sécurité.
+Cause : la liste était limitée à dix ; les nouveaux prenaient la place des anciens. L’essai n’avait regardé que les nouveaux.
+Règle : après un ajout à une liste, comparer avant et après sur la même saisie et lister ce qui disparaît. Écrire la saisie des personnages d’essai.
+
+## 9.344 Le résumé en tête d’une page officielle est plus large que ses cas (2026-12-26)
+Symptôme : « déménagement récent » donnait jusqu’au 1er avril pour s’inscrire sur les listes électorales. C’est faux pour un déménagement ordinaire.
+Cause : la phrase de tête de la page Service Public recopiée sans ouvrir les cas dépliés, qui la restreignent (travail, retraite d’un agent public, militaire).
+Règle : pour une date ou un droit « selon votre situation », lire chaque cas déplié avant d’écrire, surtout le cas ordinaire.
+
+## 9.345 Un lien « métiers proches » lu dans les deux sens (2026-12-26)
+
+- **Symptôme** : à qui veut devenir formateur, « Cuisinier » était ajouté comme métier proche « d’après France Travail ».
+- **Cause** : la fonction d’appui sert à comparer deux métiers (dans les deux sens) ; elle a été reprise pour proposer un métier, alors que la mobilité officielle va d’un métier vers un autre.
+- **Règle** : avant de reprendre une fonction de comparaison pour écrire une phrase (« d’après… »), vérifier que la source dit bien cette phrase, dans ce sens.
+
+## 9.346 « Les vérifications sont terminées » alors que des points ne l’étaient pas (2026-12-26)
+
+- **Symptôme** : les vidéos proposées avec la phrase « les vérifications avant les vidéos sont terminées » ; à la question de Denis, des points de sa demande restaient non refaits (notes par partie, vitesse du CV, nettoyage).
+- **Cause** : la liste à cocher ne reprenait pas tous les points de la demande de départ ; cases toutes cochées pris pour demande entièrement faite.
+- **Règle** : avant d’annoncer qu’un chantier est terminé, relire la demande de départ mot à mot, point par point, et dire les limites de chacun.
+
+## 9.347 Des choix d’essai qui n’existent pas, ignorés sans rien dire (2026-12-26)
+
+- **Symptôme** : trois profils d’évaluation cochaient « expliquer », « entretenir », « cultiver » ou « personnes en difficulté » sous des identifiants inventés ; le moteur les ignorait.
+- **Cause** : identifiants écrits de mémoire, sans les relire dans le catalogue ; rien ne signale un identifiant inconnu.
+- **Règle** : avant de noter un essai, vérifier que chaque identifiant saisi existe dans son catalogue.
+
+## 9.348 Un seuil réglé sur une autre mesure que celle du code (26/12/2026)
+
+- **Symptôme** : le seuil choisi devait écarter « Croupier » ; il ne l’écartait pas.
+- **Cause** : la mesure faite à part ne comptait pas la signature officielle, que la fonction du code ajoute.
+- **Règle** : régler un seuil avec la fonction même que le code appellera.
+
+## 9.349 Un bloc ajouté à une page qui a une seconde vue (26/12/2026)
+**Symptôme** : le bloc du filigrane se lisait dans « Alertes arnaques » de « Comprendre le cadre », pas dans les Nouveautés.
+**Cause** : le bloc a été ajouté à la page seule, alors que les Nouveautés assemblent leurs conseils par leur propre façade.
+**Règle** : « Délais » et « Alertes arnaques » se lisent à deux endroits. Un nouveau bloc passe par la fonction commune (`_comprendreLeCadreRenduConseils`), puis se vérifie à l’écran aux deux endroits.
+
+## 9.350 Une note annoncée avant d’avoir rejoué (26/12/2026)
+
+- **Symptôme** : « Explorer les métiers » annoncé à environ 17 sur 20 après le troisième levier ; rejoué, il est à 16,2.
+- **Cause** : estimation faite sur le seul profil que le levier corrige, sans regarder ce qu’il dérange ailleurs.
+- **Règle** : rejouer tous les profils avant d’annoncer une note ; sinon, ne pas en donner.
+
+## 9.351 Relire un CV produit contre la liste de ce que la personne a donné (26/12/2026)
+
+- **Symptôme** : voie « garder et compléter » jugée corrigée et enregistrée alors que la cueillette de 2017 manquait dans les expériences.
+- **Cause** : relecture de ce qui est écrit sur le CV, pas de ce qui aurait dû y être.
+- **Règle** : avant de noter un CV, cocher un à un les emplois, formations, langues et permis donnés au départ.
+
+## 9.352 Une règle de proposition posée sur un seul des calculs (26/12/2026)
+
+- **Symptôme** : « Professeur de musique » annoncé comme retiré, encore proposé après « Ça me parle » et dans « Votre profil ».
+- **Cause** : la règle était écrite dans un module, sur un seul des trois chemins qui classent des métiers.
+- **Règle** : une règle « ne pas proposer » s'écrit à côté des données (data/metiers.js) et se vérifie à l'écran sur les trois listes : après les réponses, après « Ça me parle », « Votre profil ».
+
+## 9.353 Une commande bloquée et un ancien journal de tests pris pour le nouveau (27/12/2026)
+
+- **Symptôme** : modifications annoncées « en cours de test » alors qu’aucune n’était faite ; le journal affichait encore « 4728 tests réussis ».
+- **Cause** : un `cat > /dev/null` placé avant un heredoc attendait une saisie ; le journal lu datait du lancement précédent.
+- **Règle** : après un patch, contrôler `git status` avant de lire un résultat, et vérifier l’heure du journal ; patch par fichier script, jamais enchaîné après une commande qui lit l’entrée.
+
+### 9.354 Un texte officiel de plusieurs phrases, lu sur sa seule dernière phrase (27/12/2026)
+
+- **Symptôme** : des métiers annoncés « sans diplôme » ou à Bac+5 à tort, en ligne.
+- **Cause** : la lecture des fichiers gardait la dernière phrase du texte d’accès.
+- **Règle** : avant de calculer une valeur sur un champ officiel, compter les fiches qui ont plusieurs lignes et comparer le résultat sur le texte entier.
+
+### 9.355 Comparer avant et après : figer le tirage au sort et poser l’état directement (27/12/2026)
+
+- **Symptôme** : des listes différentes pour les mêmes réponses, prises d’abord pour un effet du changement.
+- **Cause** : sans expérience, une partie des métiers est tirée au sort ; et le script d’essai recliquait des réponses déjà cochées, ce qui les décochait.
+- **Règle** : rejouer deux fois à l’identique avant de comparer ; figer `Math.random` ; écrire les réponses dans le dossier au lieu de cliquer.
+
+### 9.356 Une comparaison automatique ne prouve pas que le reste est juste (27/12/2026)
+
+- **Symptôme** : après la relecture de 127 niveaux d’accès, 47 métiers « sans diplôme » restaient annoncés au CAP ou plus, et le reste avait été dit cohérent.
+- **Cause** : la liste à relire venait d’une comparaison avec une lecture automatique qui ignorait « sans qualification » dès qu’un diplôme était cité.
+- **Règle** : après une correction, chercher le défaut par un second chemin (ici les mots « sans diplôme ») avant de dire que le reste va bien.

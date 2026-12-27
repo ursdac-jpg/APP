@@ -12,6 +12,7 @@ Règle : dès qu'une de ces lignes est faite, elle est barrée ici et notée clo
 | 2 | Texte caché dans le CV | 24/12 | Avis de Claude : déconseillé. |
 | 3 | « Ce que fait ce métier » sous le métier choisi (lettre, entretien, « Votre objectif ») | Consigne 822, maquette `MAQUETTE_PHRASES_DU_METIER_2026-12-12.html` | Valider la maquette ou abandonner. |
 | 4 | Garder l'historique des chiffres année par année (portrait, Europe) | Consigne 859, maquette `MAQUETTE_ONGLETS_ET_HISTORIQUE_2026-12-13.html`, partie 2 | Valider la maquette ou abandonner. |
+| 5 | Métiers proposés qui demandent un permis, un certificat ou un agrément et aucun diplôme : ils sont rangés dans « Niveau à vérifier » | Consigne 1104, 25/12 | Les laisser ainsi, ou les ranger « Avec une formation » avec une phrase. |
 
 ## 2. À faire
 

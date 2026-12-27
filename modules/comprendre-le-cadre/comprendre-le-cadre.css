@@ -515,14 +515,6 @@
   text-transform: none;
 }
 .comprendre-le-cadre-digest-panneau[open] .comprendre-le-cadre-digest-badge i { transform: rotate(180deg); }
-.comprendre-le-cadre-digest-vide {
-  padding: .5rem .2rem;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: .86rem;
-}
-.comprendre-le-cadre-digest-vide-nom { font-weight: 800; text-transform: uppercase; font-size: .8rem; display: block; }
-.comprendre-le-cadre-digest-vide p { margin: 0; }
 
 /* Un changement = une carte. */
 .comprendre-le-cadre-digest-item {
@@ -554,7 +546,6 @@
 .comprendre-le-cadre-digest-note:first-child { margin-top: 0; }
 
 /* Pastilles : nature du texte, dates. Texte toujours lisible (clair et sombre). */
-.comprendre-le-cadre-digest-pastilles { display: flex; flex-wrap: wrap; gap: .35rem; }
 .comprendre-le-cadre-pastille {
   display: inline-block;
   border-radius: .6rem;

@@ -39,6 +39,12 @@ function cmvExporterEtatPourSauvegarde() {
   }
   if (etat.gardeChoix && etat.gardeChoix.choix) {
     parActions = { version: 1, date: etat.gardeChoix.date, choix: _cmgCopie(etat.gardeChoix.choix) };
+    // Consigne 1123 : les réponses « Ça me parle » suivent les choix gardés.
+    var avis = etat.reactions && etat.reactions.avis;
+    if (avis && Object.keys(avis).length) { parActions.avis = _cmgCopie(avis); }
+    // Consigne 1142 : ce qui a été touché pour départager les métiers suit les réponses.
+    var depart = etat.reactions && etat.reactions.depart;
+    if (depart && depart.length) { parActions.depart = depart.slice(); }
   }
   // « Ma synthèse » : seulement si la personne l'a gardée (métiers retenus, niveau, suivi, compléments), jamais le texte libre ni la lecture.
   var synthese = (typeof synPourFichier === 'function') ? synPourFichier(etat.synthese) : null;
@@ -68,6 +74,16 @@ function _cmgConditionsConnues(brut) {
   return brut.filter(function (id, i, t) { return typeof id === 'string' && CONDITIONS_ROME.libelles[id] && t.indexOf(id) === i; }).slice(0, 20);
 }
 
+// Réponses « Ça me parle » relues : seulement des métiers de la base, « oui » ou « non », soixante au plus.
+function _cmgAvisConnus(brut) {
+  var res = {};
+  if (!brut || typeof brut !== 'object' || typeof baseMetiers === 'undefined') { return res; }
+  var connus = {};
+  baseMetiers.forEach(function (m) { connus[m.nom] = true; });
+  Object.keys(brut).filter(function (n) { return connus[n] === true && (brut[n] === 'oui' || brut[n] === 'non'); }).slice(0, 60).forEach(function (n) { res[n] = brut[n]; });
+  return res;
+}
+
 // ---------------- Depuis la disquette ----------------
 function cmvRestaurerEtatDepuisSauvegarde(brut) {
   cmvReinitialiser();   // nouvelle session : l'historique du navigateur ne rejoue pas l'ancien travail
@@ -90,9 +106,13 @@ function cmvRestaurerEtatDepuisSauvegarde(brut) {
       faciles: _cmgConditionsConnues(pa.choix.faciles).filter(function (id) { return _cmgConditionsConnues(pa.choix.conditions).indexOf(id) === -1; })
     };
     choix.eviter = _cmgEvitesConnus(pa.choix.eviter, choix);
+    var faits = choix.activites.concat(choix.actions, choix.environnement);
+    choix.priorites = (Array.isArray(pa.choix.priorites) ? pa.choix.priorites : []).filter(function (id, i, l) { return faits.indexOf(id) !== -1 && l.indexOf(id) === i; }).slice(0, CML_MAX_PRIORITES);
     if (choix.activites.length + choix.actions.length + choix.environnement.length) {
       etat.choix = _cmgCopie(choix);
       etat.gardeChoix = { date: typeof pa.date === 'string' ? pa.date.slice(0, 40) : '', choix: _cmgCopie(choix) };
+      var avis = _cmgAvisConnus(pa.avis);
+      if (Object.keys(avis).length) { etat.reactions = { avis: avis, vus: [], lot: [], cle: '', complete: false, depart: _cmgIdentifiantsConnus('actions', pa.depart, 20) }; }
     }
   }
   // Un nom de métier inconnu aujourd'hui est ignoré ; un nom écrit autrement (accents corrigés...) est retrouvé et remis comme dans la base.

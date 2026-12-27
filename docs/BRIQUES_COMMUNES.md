@@ -1240,3 +1240,13 @@ Source unique : `modules/entretien-editor/presentationsEntretien.js` (`peHtmlReg
 Les avis sur la candidature l’utilisent aussi depuis le 24/12/2026 (consigne 1054) : `pfConfig` avec `pfListeAvis`, `PF_CSS_AVIS` et `pfListe` pour « L’essentiel d’abord » (rapport du Bilan dans `js/app.js`, « Point sur ma situation » dans `modules/regard-exterieur/`, fiche d’« Un regard sur mon CV »).
 
 Les aide-mémoire aussi (consigne 1054) : « Les mots de mon CV » (`modules/ats/index.js`), « Ma fiche de chiffres » et la vue d’ensemble (`modules/comprendre-les-chiffres/index.js`). La feuille de départ d’un aide-mémoire se construit avec `pfFeuille({ titre, debut, parties, pied })` et `PF_CSS_AIDE` (`presentationsFeuilles.js`). Un seul bloc de choix à la fois sur une page (identifiants communs).
+
+## « Ça me parle » (26/12/2026, consignes 1123 à 1132)
+
+- **Source unique** : `modules/comprendre-les-metiers/reactionsLogique.js` (ressemblance, rangement, métiers ajoutés, tâches de la journée) ; `reactions.js` (`_cmrTachesHTML`, `_cmrChargerMobilites`).
+- **Utilisée par** : « Explorer les métiers » (`reactions.js`) et « Votre profil » (`modules/groupes-metiers/avisProfil.js`, cartes de `carteMetierResumeHTML`, js/app.js).
+- **À savoir** : les réponses sont gardées à deux endroits, l’état du module pour « Explorer » et `dossier.avisMetiers` pour « Votre profil » ; un « Ça me parle » de l’un n’apparaît pas dans l’autre.
+
+## Les trois questions « ce qui vous attire » de « Votre profil » (consignes 1116 et 1138)
+
+- **Source unique** : `modules/groupes-metiers/changerMetier.js` (questions, cas où le passé n’aide pas, carte). Deux usages du même état `dossier.changerMetier` : « Changer de métier » (les envies remplacent la liste) et « compléter » (des métiers s’ajoutent, js/app.js `_cmNouveaux`).

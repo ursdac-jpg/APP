@@ -133,7 +133,7 @@ function _pdfCompetencesEnAction(variante, composition, objetCV, dossierSource, 
   if (!exps.length) { return groupesAssistant; }
   var fiche = (dossierSource.metierCible && typeof metierParNom === 'function') ? metierParNom(dossierSource.metierCible) : null;
   var mots = fiche ? [].concat(fiche.savoirFaire || [], fiche.savoirEtre || [], fiche.savoirs || []) : [];
-  var misesEnAvant = (recoIA && recoIA.experiencesAMettreEnAvant) || [];
+  var misesEnAvant = ((recoIA && recoIA.experiencesAMettreEnAvant) || []).filter(function (m) { return m.justification; });
   var ok = (typeof correspond === 'function');
   var signal = !!(mots.length || misesEnAvant.length || dossierSource.metierCible);
   function missionsDe(e) { return String(e.missions || '').split('\n').map(function (m) { return m.trim(); }).filter(Boolean); }

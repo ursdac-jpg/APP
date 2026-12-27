@@ -14,6 +14,24 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-27 | Métiers | Sans expérience, les métiers suivent vos réponses au lieu d’être tirés au sort. | à condenser
+2026-12-27 | Métiers | Des métiers ouverts sans diplôme ne sont plus annoncés au CAP ou plus. | à condenser
+2026-12-27 | Métiers | Niveaux de diplôme relus sur les textes officiels et corrigés pour 76 métiers. | à condenser
+2026-12-27 | Métiers | Après « Ça me parle », les métiers qui travaillent une autre matière que celle choisie passent après les autres. | interne : réglage d’une liste pas encore en ligne
+2026-12-26 | Métiers | « Ce qui compte le plus » : chaque chose désignée se voit dans les premiers métiers. | interne : réglage d’une liste pas encore en ligne
+2026-12-26 | Métiers | Les postes de chef, de responsable ou de directeur jamais exercés sont rangés à part, sous les métiers accessibles. | à condenser
+2026-12-26 | Métiers | La règle des matières enseignées vaut aussi après « Ça me parle » et dans la liste de « Votre profil ». | interne : suite de la correction du jour
+2026-12-26 | Métiers | Un métier qui enseigne une matière (musique, arts, sport, conduite) n’est plus proposé à qui n’a pas montré cette matière. | interne : correction, notée dans les problèmes corrigés
+2026-12-26 | Votre profil | Quand il reste peu de métiers à une personne qui ne veut plus porter, des métiers de son secteur sont ajoutés. | à condenser
+2026-12-26 | Métiers | Ambulancier, auxiliaire ambulancier et porteur funéraire signalent le port de charges. | interne : correction, notée dans les problèmes corrigés
+2026-12-26 | Métiers | Les métiers de maçonnerie du paysage signalent le port de charges. | interne : correction, notée dans les problèmes corrigés
+2026-12-26 | Votre profil | Quand les expériences sont très différentes, « Qu’aimeriez-vous continuer ? » : les métiers proches du choix passent devant, sans rien retirer. | fait le 2026-12-26
+2026-12-26 | Métiers | Les métiers de la beauté et du soin du corps sont rangés dans « Coiffure et esthétique », plus avec la vente. | interne : correction, notée dans les problèmes corrigés
+2026-12-26 | CV | Tous vos emplois restent sur le CV ; « Préparation de commandes » et « Vente » apparaissent quand vous les cochez ; majuscule au début des postes et des missions. | à condenser
+2026-12-26 | CV | Les compétences les plus utiles au poste visé passent en premier ; « Un peu » s’écrit « notions ». | à condenser
+2026-12-26 | CV | « Mise en page » montre le CV réorganisé en une à deux secondes sur un téléphone (moins d’une seconde sur ordinateur) au lieu de plusieurs ; les propositions arrivent juste après. | à condenser
+2026-12-26 | CV | Changer de couleur ou de format, ou « Annuler », ne fait plus disparaître le CV un instant. | à condenser
+2026-12-26 | Accueil | La barre de recherche comprend un mot mal écrit (« boulanjer », « logemant ») et propose les résultats du bon mot. | à condenser
 2026-12-26 | Alertes arnaques | « Avant d’envoyer vos papiers » : poser un filigrane (Filigrane Facile, DossierFacile ou à la main), une alerte « Vos papiers utilisés à votre nom » et le mot « Filigrane » au Lexique
 2026-12-26 | Alertes arnaques | quatre alertes de plus : faux appel France Travail, faux vote WhatsApp, faux crédit, argent à faire passer sur son compte ; le faux coursier ajouté au faux conseiller bancaire
 2026-12-26 | Comprendre le cadre | « Délais à ne pas rater » et « Alertes arnaques » : en bas des deux pages, « Où aller lire », les sites officiels
@@ -22,8 +40,23 @@
 2026-12-26 | Délais à ne pas rater | l’actualisation de chaque mois à France Travail, avec la mention « Chaque mois » | fait le 2026-12-26
 2026-12-26 | Alertes arnaques | quatre alertes de plus : chantage à la webcam, sites payants pour des démarches, faux placement, arnaque sentimentale | fait le 2026-12-26
 2026-12-26 | Alertes arnaques et délais | six alertes de plus (amende, faux gendarme, colis, dépannage, nouveau numéro, faux travail), jusqu’à 20 affichées, et cinq délais de plus (mobilité, prime de reclassement, complémentaire santé solidaire, visa) | fait le 2026-12-26
+2026-12-26 | Votre profil | un métier déjà exercé amène des métiers du même domaine, même sans compétence cochée | fait le 2026-12-25
 2026-12-26 | Alertes arnaques | nouvelle alerte : une page demande de copier une ligne sur votre ordinateur | à condenser
+2026-12-26 | Fiche d’un métier | « Au quotidien » ouvert : journée, salaire, offres, avis sur les tâches, enquête métier, avec un sommaire en haut | fait le 2026-12-26
+2026-12-26 | Votre profil et Chercher un métier | « Une journée, en bref » sur chaque carte et des situations concrètes pour ranger la liste | à condenser
+2026-12-26 | Votre profil | « Ce que vous ne voulez plus » : les métiers concernés sont mis à part, sans être supprimés | à condenser
+2026-12-26 | Lettre relue | la lettre relue commence par dire le poste visé et l'entreprise | à condenser
 2026-12-26 | Comprendre le cadre | Nouvelle présentation des délais (27, plus les dates à venir, tri par situation) et des arnaques (gestes, numéro, messages d’exemple) ; deux cartes colorées sur l’accueil du module. | fait le 2026-12-26
+2026-12-26 | Entretien et lettre | la fiche d'entretien signale en premier un permis ou un diplôme indispensable qui manque ; la lettre relue ne parle plus de ce qui n'a pas été fait et ne nomme plus un particulier | à condenser
+2026-12-25 | Métiers | sur « Votre profil », chaque métier proposé reprend les mots ou les choix de la personne ; le détail dit ce que le métier fait et ce qui le rejoint
+2026-12-25 | Affichage sur téléphone | rien ne sort plus de l'écran (« Découvrir », réglages du CV, gros boutons), textes lisibles en mode sombre ; l'offre saisie dans la Cohérence est reprise partout | à condenser
+2026-12-25 | Métiers | les intitulés et les mots de tous les jours sont mieux compris (« Vendeuse », « Nounou », « ASH », « passer la serpillière », « garder des enfants »...) dans les métiers proposés et la recherche d’un métier
+2026-12-25 | CV déposé | Un CV en PDF se relit ligne par ligne ; prénom et nom écrits sur deux lignes repérés | à condenser
+2026-12-25 | Mon projet | les métiers proposés demandent au moins deux points communs précis, ou trois points, ou un métier proche de ceux exercés ; « Encaissement », « Mise en rayon » et les autres connaissances écrites comptent ; la page dit quand la liste est courte ou seulement ouverte aux débutants
+2026-12-25 | Explorer les métiers | après le questionnaire et « Partir de vos envies » : dix situations concrètes (et dix de plus) qui font passer devant les métiers correspondants ; « Une journée, en bref » sur les cartes | à condenser
+2026-12-25 | CV | Le signe choisi entre les compétences s’affiche aussi quand deux rubriques sont côte à côte | à condenser
+2026-12-25 | Métiers proposés | 21 niveaux d’accès ajoutés ; les métiers qui demandent une expérience ou une longue pratique le disent et passent après les autres | à condenser
+2026-12-25 | Métiers proposés | Sous chaque liste de métiers : le conseil de parler à une personne du métier, avec trois sites pour en trouver une | à condenser
 2026-12-25 | CV | Un CV d’une page et un Mini CV tiennent sur une feuille à l’impression et dans Word ; bulles d’aide de l’accueil entières ; « Affiche » : la photo ne cache plus le texte. | à condenser
 2026-12-25 | Recherche et fiche métier | Une phrase dit quand le contenu vaut pour plusieurs noms ; fiches « Animateur », « Conseiller de vente » et « Agent de tri » corrigées ; des noms raccourcis ; deux fiches de maintenance réunies. | à condenser
 2026-12-25 | Comprendre le cadre | Présidentielle : qui peut voter quand on a 18 ans en avril 2027 ; nouvelle carte sur l’annulation d’une inscription en école privée ; cumul AAH et ASS : la proposition du Sénat ajoutée
@@ -43,8 +76,8 @@
 2026-12-25 | CV | Modèle « Plan de métro » : le nom n'est plus collé au bord haut de la feuille. | à condenser
 2026-12-25 | Comprendre le cadre | Rentrée scolaire : plafonds de revenus 2027 ajoutés ; nouvelle carte sur le dossier d'agrément d'assistant maternel au 1er février 2027. Sur une carte « Confirmé », le bandeau ne dit plus que le texte officiel est attendu.
 2026-12-25 | Métiers | Propositions : moins de noms répétés, les métiers du bâtiment courants mieux placés ; la recherche trouve « cantinière » et montre d’abord les métiers qui recrutent. | à condenser
-2026-12-25 | Métiers | « Agent d’entretien » décrit maintenant le nettoyage de locaux, et le nettoyage industriel a sa propre fiche. | à condenser
 2026-12-25 | CV | Mini CV « Une de journal » : les titres de la colonne ne sont plus coupés. | à condenser
+2026-12-25 | Métiers | « Agent d’entretien » décrit maintenant le nettoyage de locaux, et le nettoyage industriel a sa propre fiche. | à condenser
 2026-12-25 | CV | Sur le modèle à frise sobre, le téléphone et l'adresse ne passent plus sous le bandeau du haut. | à condenser
 2026-12-25 | CV | « Mise en page » agrandit les CV courts sur les modèles à frise et ne réduit plus le texte d'une page qui tenait déjà. | à condenser
 2026-12-25 | CV | Plus de point isolé en fin de ligne dans les compétences. | à condenser
@@ -1105,10 +1138,34 @@
 - 2026-12-24 : « Les mots de mon CV », « Ma fiche de chiffres » et la « Vue d’ensemble » des chiffres : présentation, papier et couleur au choix, avec aperçu, avant d’imprimer.
 - 2026-12-24 : Comprendre le cadre, « Se former » : nouvelle fiche sur la période de reconversion (changer de poste ou de métier avec l’accord de l’employeur).
 2026-12-25 | Nouveautés | Le haut-parleur reste affiché tant qu’il y a du nouveau, même après un rafraîchissement ; il ne passe derrière la flèche que si vous rangez vous-même les boutons.
+2026-12-26 | Explorer les métiers et Votre profil | Les métiers qui demandent ce qui est dit difficile, et ceux qui ont peu d’offres, sont rangés à part, avec un bouton pour les voir ; la croix retire bien le métier touché.
+2026-12-26 | Lettre et entretien | la pastille « à indiquer » de votre situation disparaît dès que vous avez répondu
+2026-12-26 | Explorer les métiers | La recherche comprend les phrases de tous les jours (« garder des enfants ») et les petites fautes de frappe.
+2026-12-26 | Toutes les pages, téléphone | en texte très grand, la flèche « Remonter » ne recouvre plus les boutons du bas
+2026-12-26 | Boutons « Ajouter » | partout où la case est vide, une phrase dit d’écrire d’abord et le curseur y revient
+2026-12-26 | Fiches et métiers proposés | « Port de charges » est signalé sur 49 métiers de plus (dont « Manœuvre »), d’après les tâches officielles.
+2026-12-26 | Métiers proposés | Les métiers de la couture et du cuir ne ressortent plus pour « des matériaux » (bois, métal, béton), et quatre métiers médicaux ne ressortent plus pour les animaux.
 2026-12-26 | Nouveautés | La ligne du film est centrée et les quatre boutons sont un peu plus bas.
+2026-12-26 | Votre profil | « Rester dans mon domaine » ou « Changer de métier » : en changeant, trois questions sur les envies, et la liste des métiers les suit.
+2026-12-26 | Explorer les métiers | Quand beaucoup de choses sont cochées, la personne désigne jusqu’à 5 priorités et ces métiers passent devant.
+2026-12-26 | Votre profil | Les métiers proches officiels de France Travail sont proposés après les métiers déjà exercés (cinq au plus, sans monter en diplôme).
+2026-12-26 | Demandes à l’assistant | Sur un CV très court ou un parcours écrit vite : plus de limite présentée comme un atout, moins de mots au masculin et de phrases de remplissage.
 2026-12-26 | Nouveautés | « Délais à ne pas rater » et « Alertes arnaques » se lisent dans la page, avec leur nombre, la marque « Nouveau », une recherche et les fiches sur place ; les délais ont leur propre couleur. | fait le 2026-12-26
+2026-12-26 | Explorer les métiers | « Ça me parle » ou « Pas pour moi » sur quelques métiers avant la liste : la liste se refait autour de ceux qui parlent, la liste des seuls choix reste à un bouton.
+2026-12-26 | Explorer les métiers | Le niveau est demandé avant les métiers à regarder (« Ne pas répondre » possible) : ceux qui demandent plusieurs années d’études de plus n’y sont pas montrés.
 2026-12-26 | Délais à ne pas rater | Quatre dates de début 2027 : Cesu préfinancés, chèque énergie, congé de naissance, fin de la trêve hivernale. | interne : se voit dans la liste des dates
 2026-12-26 | Délais à ne pas rater | Trois nouvelles fiches et leurs dates : listes électorales, Parcoursup 2027, titres-restaurant. Une fiche ouverte en entier prend toute la largeur. | interne : se voit dans la liste des dates
+2026-12-26 | Explorer les métiers et métiers proposés | Environ 90 métiers ne portent plus à tort « préparer des commandes » ou « livrer » ; l’écran des métiers à regarder montre au plus deux métiers d’un même domaine quand il y en a d’autres.
+2026-12-26 | Explorer les métiers | Les métiers du funéraire ne sont plus montrés d’office parmi les métiers à regarder ; ils restent dans la recherche et la liste complète.
+2026-12-26 | Explorer les métiers | Sur les métiers à regarder, chaque carte montre trois tâches de la journée et « Vous y retrouvez » (vos choix que le métier reprend).
+2026-12-26 | Votre profil | « Ça me parle » sur chaque métier proposé, puis un bouton range la liste d’après les réponses et ajoute quelques métiers proches ; « Pas pour moi » remplace « Écarter ce métier » ; chaque carte montre trois tâches de la journée.
+2026-12-26 | Votre profil | Quand le passé n’aide pas (aucune expérience, peu de métiers, expériences très différentes), trois questions sur ce qui attire ajoutent des métiers en haut de la liste ; « Pourquoi ce métier » explique aussi les métiers ajoutés.
+2026-12-26 | Votre profil | « Ça me parle » n’ajoute plus un métier d’un autre domaine qui ressemble peu au métier choisi.
 2026-12-26 | Nouveautés | Les six boutons s’allument chacun à leur tour, en boucle : les délais et les arnaques en font partie. | à condenser
+2026-12-26 | Explorer les métiers | Les priorités désignées par la personne rangent aussi la liste faite d’après ses réponses.
+2026-12-26 | Explorer les métiers | Après « Faire ma liste », la carte « Pour départager ces métiers » : ce qui est touché fait passer des métiers plus bas, d’autres prennent leur place.
 2026-12-26 | Alertes arnaques | « Avant d’envoyer vos papiers » (filigrane) se lit aussi dans les Nouveautés, plié avec son titre visible ; la phrase de prudence y est aussi. | à condenser
 2026-12-26 | Alertes arnaques | L’alerte sur les faux travaux (des « J’aime » contre de l’argent) est complétée : déroulement, paliers, quoi faire si on a déjà payé, numéro de France Victimes. | interne : contenu d’une alerte
+2026-12-26 | Explorer les métiers | « Pour départager ces métiers » ne regarde plus que les deux gestes principaux de chaque métier : moins de métiers justes passent plus bas.
+2026-12-26 | Explorer les métiers | La question « ce qui compte le plus » apparaît dès 16 choix (21 avant), et aussi sur la liste faite d’après « Ça me parle ».
+2026-12-26 | Candidature express | Quand le CV déposé n’a pas de titre, le CV reprend le nom du poste écrit dans l’offre ; la personne est prévenue et peut le modifier. | à condenser

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : départager des métiers proches</title>
+<!-- Maquette du troisième levier (consigne 1141). L'application est ouverte telle quelle en dessous ; seule la carte « Pour départager ces métiers » y est ajoutée.
+     Les métiers sont les vrais, calculés en direct. Rien n'est enregistré, rien n'est modifié dans l'application. À ouvrir depuis le serveur local, pas depuis le fichier. -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+  .mq-barre { border-bottom: 2px solid #1452d6; padding: .5rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; background: #fff; }
+  .mq-barre .btn { min-height: 40px; }
+  iframe { flex: 1; border: 0; width: 100%; min-height: 300px; }
+  .mq-attente { padding: 1rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre" id="barre">
+  <strong>Essayez avec :</strong>
+  <span id="personnes" class="d-contents"></span>
+  <span class="ms-2 text-nowrap">Cuisine déjà cochée si non choisie :
+    <button type="button" class="btn btn-sm" data-cuisine="0">Non (conseillé)</button>
+    <button type="button" class="btn btn-sm" data-cuisine="1">Oui</button></span>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="theme">Mode sombre ou clair</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="fermer" aria-label="Fermer la barre de la maquette"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+</div>
+<p class="mq-attente" id="attente" role="status">Ouverture de l’application…</p>
+<iframe id="app" title="L’application" src="../index.html?maquette=departager"></iframe>
+
+<!-- Ce texte est exécuté dans l'application : c'est ce qui serait codé si la maquette est retenue. -->
+<script type="text/plain" id="ajout">
+var MQ_CUISINE = false;
+function mqDemandes(m) { return (m.actions || []).slice(0, 3); }
+cmrBlocResultats = function (etat) {
+  var oui = cmrMesAvis(etat, 'oui');
+  if (!oui.length) { return ''; }
+  var max = CMR_MAX_PROCHES;
+  CMR_MAX_PROCHES = 5000;
+  var r = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), _cmrOptions(etat));
+  CMR_MAX_PROCHES = max;
+  var tous = cmlTrierParPriorites(r.liste, cmlPriorites(etat.choix), function (x) { return cmrRetrouves(x.m, etat.choix).map(function (y) { return y.id; }); });
+  var avant = tous.slice(0, max);
+  // Les gestes que ces métiers demandent sans que la personne les ait choisis, ni dans un métier qui lui parle.
+  var connus = etat.choix.actions.slice();
+  oui.forEach(function (m) { connus = connus.concat(mqDemandes(m)); });
+  var nombre = {};
+  avant.forEach(function (x) { mqDemandes(x.m).forEach(function (a) { if (connus.indexOf(a) === -1) { nombre[a] = (nombre[a] || 0) + 1; } }); });
+  var gestes = Object.keys(nombre).filter(function (a) { return nombre[a] >= 2; }).sort(function (a, b) { return nombre[b] - nombre[a]; }).slice(0, 5);
+  if (!etat.departager) { etat.departager = MQ_CUISINE ? gestes.filter(function (a) { return a === 'cuisiner' || a === 'preparer_boissons'; }) : []; }
+  var refus = etat.departager.filter(function (a) { return gestes.indexOf(a) !== -1; });
+  var moins = function (m) { return mqDemandes(m).filter(function (a) { return refus.indexOf(a) !== -1; }); };
+  var devant = tous.filter(function (x) { return !moins(x.m).length; }).slice(0, max);
+  var derriere = avant.filter(function (x) { return moins(x.m).length; });
+  var libelle = function (a) { return _cmaLibelle('actions', a).replace(/\s*\(.*\)$/, ''); };
+
+  var mention = function (x) { return 'Proche de « ' + cmvE(x.de.nom) + ' », qui vous parle.'; };
+  var niveau = gmNiveauCourant();
+  var proches = niveau === null ? _cmrGrille(devant.map(function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }))
+    : gmGroupesHTML('avis', devant.map(function (x) { return { nom: x.m.nom, x: x }; }), function (e) { return { nom: e.nom, code: e.x.m.rome, niveau: cmlNiveauDeMetier(e.x.m) }; }, niveau,
+      function (e) { return _cmrCarte(e.x.m, etat, { mention: mention(e.x) }); });
+
+  var carte = !gestes.length ? '' : '<div class="cml-bloc mc-refus-bloc" id="cmrDepart"><h3>Pour départager ces métiers</h3>' +
+    '<p class="mb-2">Ils demandent aussi ce que vous n’avez pas choisi. Touchez ce qui ne vous attire pas. Aucun métier n’est supprimé. Entre parenthèses : le nombre de métiers concernés.</p>' +
+    '<div class="mc-puces">' + gestes.map(function (a) {
+      var choisi = refus.indexOf(a) !== -1;
+      return '<button type="button" class="btn btn-sm ' + (choisi ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + choisi + '" data-cml="cmr-depart" data-id="' + cmvE(a) + '">' +
+        (choisi ? '<i class="bi bi-check-lg" aria-hidden="true"></i> ' : '') + cmvE(libelle(a)) + ' (' + nombre[a] + ')</button>';
+    }).join('') + '</div>' +
+    (derriere.length ? '<p class="mb-0" role="status"><b>' + cmvPluriel(derriere.length, 'métier') + (derriere.length > 1 ? ' passent' : ' passe') + ' plus bas.</b> D’autres prennent leur place.</p>' : '') + '</div>';
+
+  var h = '<div class="cml-bloc"><h3>Votre liste, d’après vos réponses</h3><p class="mb-2">Des pistes à regarder, jamais un métier « certain ».</p>' +
+    '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="aller" data-vue="reactions"><i class="bi bi-arrow-left" aria-hidden="true"></i> Modifier mes réponses</button></div>' +
+    (_cmrEtat(etat).complete ? '' : gmBlocNiveauHTML()) +
+    '<div class="metier-groupe"><h3 class="metier-groupe-titre">Ceux qui vous parlent <span class="metier-groupe-nb">' + oui.length + '</span></h3>' + _cmrGrille(oui.map(function (m) { return _cmrCarte(m, etat); })) + '</div>' +
+    carte +
+    '<div class="metier-groupe"><h3 class="metier-groupe-titre">Métiers proches de ceux-là <span class="metier-groupe-nb">' + devant.length + '</span></h3>' +
+    (devant.length ? proches : '<p class="text-muted small mb-0">Aucun autre métier proche pour le moment.</p>') + '</div>';
+  if (derriere.length) {
+    h += '<div class="metier-groupe"><h3 class="metier-groupe-titre">Ceux-ci passent plus bas <span class="metier-groupe-nb">' + derriere.length + '</span></h3><p class="metier-groupe-aide">Ils demandent ce qui vous attire moins. Ils sont toujours là, si vous voulez les regarder.</p>' +
+      _cmrGrille(derriere.map(function (x) { return _cmrCarte(x.m, etat, { mention: 'Il demande aussi : ' + moins(x.m).map(function (a) { return cmvE(cmvMinuscule1(libelle(a))); }).join(' ; ') + '.' }); })) + '</div>';
+  }
+  if (r.difficiles.length) {
+    h += '<div class="metier-groupe"><h3 class="metier-groupe-titre">' + CMV_TITRE_DIFFICILES + ' <span class="metier-groupe-nb">' + r.difficiles.slice(0, 4).length + '</span></h3><p class="metier-groupe-aide">' + CMV_AIDE_DIFFICILES + '</p>' +
+      _cmrGrille(r.difficiles.slice(0, 4).map(function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); })) + '</div>';
+  }
+  var ouverte = _cmrEtat(etat).complete;
+  return h + '<p><button type="button" class="btn btn-outline-secondary" style="min-height:46px" data-cml="cmr-complete" aria-expanded="' + ouverte + '">Voir aussi la liste faite avec vos seuls choix <i class="bi bi-chevron-' + (ouverte ? 'up' : 'down') + '" aria-hidden="true"></i></button></p>';
+};
+cmvEnregistrerAction('cmr-depart', function (el, etat) {
+  var a = el.getAttribute('data-id'), l = (etat.departager || []).slice(), i = l.indexOf(a);
+  if (i === -1) { l.push(a); } else { l.splice(i, 1); }
+  etat.departager = l;
+});
+function mqMontrer(p, cuisine) {
+  MQ_CUISINE = cuisine;
+  var etat = cmvEtat();
+  etat.choix = { activites: p.o.slice(), actions: p.a.slice(), environnement: p.l.slice(), conditions: [], faciles: [], eviter: [], priorites: [] };
+  etat.reactions = null; etat.departager = null;
+  dossier.niveauDeclare = p.n;
+  var r = _cmrEtat(etat);
+  p.oui.forEach(function (n) { r.avis[n] = 'oui'; });
+  p.non.forEach(function (n) { r.avis[n] = 'non'; });
+  cmvAller('resultats2');
+  window.scrollTo(0, 0);
+}
+</script>
+
+<script>
+'use strict';
+var PERSONNES = [
+  { nom: 'Vendre et conseiller', a: ['vendre', 'conseiller', 'encaisser'], o: ['clients', 'marchandises'], l: ['magasin'], n: 3, oui: ['Vendeur en alimentation'], non: ['Croupier'] },
+  { nom: 'Aider les personnes', a: ['accompagner', 'conseiller', 'former'], o: ['personnes_en_difficulte', 'familles'], l: ['association', 'social_creche'], n: 3, oui: ['Conseiller en économie sociale et familiale (CESF)'], non: ['Secouriste'] },
+  { nom: 'Créer de ses mains', a: ['creer', 'imaginer', 'fabriquer'], o: ['instruments_objets_art'], l: ['evenementiel'], n: 5, oui: ['Ébéniste', 'Maroquinier'], non: ['Comédien', 'Danseur'] },
+  { nom: 'Réparer et conduire', a: ['reparer', 'conduire'], o: ['ordinateur', 'vehicules'], l: ['exterieur'], n: 3, oui: ['Dépanneur-remorqueur de véhicules'], non: ['Pilote de ligne'] }
+];
+var cadre = document.getElementById('app'), choisi = 0, cuisine = false, pret = false;
+function dansApp(code) { return cadre.contentWindow.eval(code); }
+function boutons() {
+  document.getElementById('personnes').innerHTML = PERSONNES.map(function (p, i) { return '<button type="button" class="btn btn-sm ' + (i === choisi ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + (i === choisi) + '" data-personne="' + i + '">' + p.nom + '</button>'; }).join('');
+  [].forEach.call(document.querySelectorAll('[data-cuisine]'), function (b) { var on = (b.getAttribute('data-cuisine') === '1') === cuisine; b.className = 'btn btn-sm ' + (on ? 'btn-primary' : 'btn-outline-primary'); b.setAttribute('aria-pressed', on); });
+}
+function montrer() {
+  boutons();
+  if (pret) { dansApp('mqMontrer(' + JSON.stringify(PERSONNES[choisi]) + ',' + cuisine + ')'); }
+}
+function attendre(condition, suite, essais) {
+  var ok = false;
+  try { ok = dansApp(condition); } catch (e) { ok = false; }
+  if (ok) { suite(); return; }
+  if ((essais || 0) > 150) { document.getElementById('attente').textContent = 'L’application ne s’ouvre pas : rechargez la page, depuis le serveur local.'; return; }
+  setTimeout(function () { attendre(condition, suite, (essais || 0) + 1); }, 200);
+}
+cadre.addEventListener('load', function () {
+  pret = false;
+  attendre('typeof naviguerVers === "function" && typeof cmvAller === "function" && typeof baseMetiers !== "undefined" && typeof dossier !== "undefined"', function () {
+    // L'application finit son démarrage avant d'être conduite.
+    setTimeout(function () {
+      dansApp('naviguerVers("comprendre-les-metiers")');
+      attendre('typeof cmvEtat === "function" && typeof cmrBlocResultats === "function"', function () {
+        dansApp(document.getElementById('ajout').textContent);
+        dansApp('_cmrChargerMobilites()');
+        attendre('typeof MOBILITES_ROME !== "undefined"', function () { pret = true; document.getElementById('attente').hidden = true; montrer(); });
+      });
+    }, 1500);
+  });
+});
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b) { return; }
+  if (b.id === 'fermer') { document.getElementById('barre').hidden = true; document.getElementById('barre').style.display = 'none'; return; }
+  if (b.id === 'theme') { var r = cadre.contentDocument.documentElement; if (r.getAttribute('data-theme') === 'sombre') { r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme', 'sombre'); } return; }
+  if (b.hasAttribute('data-personne')) { choisi = +b.getAttribute('data-personne'); montrer(); }
+  if (b.hasAttribute('data-cuisine')) { cuisine = b.getAttribute('data-cuisine') === '1'; montrer(); }
+});
+boutons();
+</script>
+</body>
+</html>

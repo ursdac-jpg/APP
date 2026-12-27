@@ -155,7 +155,7 @@ function _dnConstruireChic(docx, objetCV, opts) {
     principal.push(bandeauSombre('Expériences professionnelles'));
     experiences.forEach(function (e) {
       principal.push(texte(e.poste, { gras: true, size: 18, after: 15 }));
-      var meta = [e.entreprise, e.lieu, [e.dateDebut, e.dateFin].filter(Boolean).join(' - '), e.contrat].filter(Boolean).join(' | ');
+      var meta = [e.entreprise, e.lieu, _dnPeriode(e.dateDebut, e.dateFin), e.contrat].filter(Boolean).join(' | ');
       if (meta) { principal.push(texte(meta, { italique: true, size: 15, couleur: '6B6560', after: 60 })); }
       if (e.missions) { principal.push(puce(e.missions)); }
     });

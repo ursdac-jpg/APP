@@ -237,6 +237,21 @@ function _cvRepartirExperiencesPersonnelles(experiencesPro, experiencesPerso) {
   return { experiences: pro, experiencesPersonnelles: perso };
 }
 
+// Ce que la personne a tapé en minuscules (« plongeur », « vendanges ») prend une majuscule sur le CV ; rien d'autre n'est touché (26/12/2026).
+// Un mot comme « iPhone » (majuscule en deuxième lettre) reste tel quel.
+function _cvMajuscule(t) {
+  var s = String(t == null ? '' : t);
+  return /^[a-zà-ÿ](?![A-ZÀ-Ö])/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+function _cvMajuscules(liste, champs) {
+  return (liste || []).map(function (e) {
+    if (!e || typeof e !== 'object') { return e; }
+    var copie = {};
+    Object.keys(e).forEach(function (k) { copie[k] = e[k]; });
+    champs.forEach(function (c) { if (typeof copie[c] === 'string') { copie[c] = copie[c].split('\n').map(_cvMajuscule).join('\n'); } });
+    return copie;
+  });
+}
 function normaliserDonneesCV(dossierSource) {
   var brut = extraireDonneesCV(dossierSource);
   var repartition = _cvRepartirExperiencesPersonnelles(brut.experiences, brut.experiencesPersonnelles);
@@ -284,7 +299,7 @@ function normaliserDonneesCV(dossierSource) {
     motsCles: (dossierSource.ia && dossierSource.ia.cv && dossierSource.ia.cv.motsCles) || [],
     competences: brut.competences,
     // Mode fidele : aucune mission « jugee trop proche » n'est retiree (les mots de la personne restent tous la).
-    experiences: (dossierSource.modeFidele === true) ? repartition.experiences : _cvSansMissionsRedondantes(repartition.experiences),
+    experiences: _cvMajuscules((dossierSource.modeFidele === true) ? repartition.experiences : _cvSansMissionsRedondantes(repartition.experiences), ['poste', 'missions']),
     experiencesPersonnelles: repartition.experiencesPersonnelles,
     // TACHE (Tache 1 : formations en tableau) : "dossier" stocke desormais
     // un veritable tableau de formations (dossier.formations), plus besoin
@@ -293,7 +308,7 @@ function normaliserDonneesCV(dossierSource) {
     // afficher sur un CV -- filtre uniquement ici (rendu CV), la donnee
     // reste intacte dans dossier.formations (toujours utilisee ailleurs :
     // Mon Projet, texteProfil()/IA).
-    formations: (brut.formations || []).filter(function (f) { return f.niveau !== 'Sans diplôme'; }),
+    formations: _cvMajuscules((brut.formations || []).filter(function (f) { return f.niveau !== 'Sans diplôme'; }), ['intitule']),
     certifications: brut.certifications,
     // TACHE (J3, 2026-09-28) : missions d'une certification captees a l'import d'un CV (extraction-cv.md)
     // -- dossier.certifications RESTE une liste de simples chaines (decision du 2026-09-26, voir

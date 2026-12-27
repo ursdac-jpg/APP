@@ -291,6 +291,25 @@ function composeurComposerA5Portrait(objetCV, theme, dossierSource, recommandati
   };
 }
 
+// Les compétences que l'assistant a jugées utiles au poste passent devant, dans son ordre ; les autres gardent leur place (26/12/2026 : sur un CV de
+// vente, « Cueillette de pommes » passait devant « Encaissement »). Rien n'est ajouté ni retiré.
+function _composeurOrdonnerParAssistant(liste, recommandationsIACV) {
+  var norme = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
+  var rang = {};
+  ((recommandationsIACV && recommandationsIACV.competencesAValoriser) || []).forEach(function (c, i) {
+    var cle = norme(c && (c.competence || c.texte || c));
+    if (cle && rang[cle] === undefined) { rang[cle] = i; }
+  });
+  var cles = Object.keys(rang);
+  return liste.map(function (x, i) {
+    var mot = norme(x), r = rang[mot];
+    // « Préparation de commandes au scan » désigne aussi « Préparation de commandes ».
+    if (r === undefined && mot) { cles.forEach(function (c) { if (c.indexOf(mot + ' ') === 0 && (r === undefined || rang[c] < r)) { r = rang[c]; } }); }
+    return { x: x, r: r === undefined ? 1000 + i : r };
+  })
+    .sort(function (a, b) { return a.r - b.r; }).map(function (o) { return o.x; });
+}
+
 function composeurComposer(objetCV, profil, decisions, variantesChoisies, formatPage, theme, dossierSource, recommandationsIACV) {
   variantesChoisies = variantesChoisies || {};
   // TACHE (format Mini CV A5 -- Portrait, refonte) : branchement précoce,
@@ -754,7 +773,7 @@ function composeurComposer(objetCV, profil, decisions, variantesChoisies, format
           competencesBrutes.savoirEtre || [], competencesBrutes.savoirs || [], objetCV.competencesPersonnelles || []
         )).slice(0, COMPOSEUR_XXL_CAP_COMPETENCES_ESSENTIEL_FUSIONNE + ((theme.bonusCapacites && theme.bonusCapacites.competencesPersonnelles) || 0))
       : estProjetXXL
-        ? dedoublonner((competencesBrutes.savoirFaire || []).concat(competencesBrutes.savoirs || [])).slice(0, capacites.competences)
+        ? _composeurOrdonnerParAssistant(dedoublonner((competencesBrutes.savoirFaire || []).concat(competencesBrutes.savoirs || [])), recommandationsIACV).slice(0, capacites.competences)
         : dedoublonner((competencesBrutes.savoirFaire || []).concat(competencesBrutes.savoirEtre || [], competencesBrutes.savoirs || [])).slice(0, capacites.competences),
     // TACHE (retour utilisateur : "combiner experiencesPersonnelles ET
     // engagements dans le bloc Expérience personnelle") : objetCV.

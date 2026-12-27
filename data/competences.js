@@ -65,7 +65,7 @@ var categorieCompetence = {
   // reellement presents sur les fiches officielles, reformules en libelles
   // courts coherents avec le reste du referentiel.
   'Maquillage': 'Savoir-faire', 'Épilation': 'Savoir-faire', 'Brancardage': 'Savoir-faire',
-  'Manutention': 'Savoir-faire', 'Accompagnement': 'Savoir-faire', 'Observation': 'Savoir-faire',
+  'Manutention': 'Savoir-faire', 'Préparation de commandes': 'Savoir-faire', 'Accompagnement': 'Savoir-faire', 'Observation': 'Savoir-faire',
   'Soutien scolaire': 'Savoir-faire', 'Collaboration': 'Savoir-faire',
   'Gestion des réservations': 'Savoir-faire', 'Coaching': 'Savoir-faire', 'Animation': 'Savoir-faire',
   'Assistance': 'Savoir-faire', 'Collecte': 'Savoir-faire', 'Vigilance': 'Savoir-faire',
@@ -180,6 +180,7 @@ var DESCRIPTIFS_COMPETENCES = {
   'Épilation': 'Retirer les poils avec les techniques et le matériel adaptés, en toute sécurité.',
   'Brancardage': 'Transporter une personne allongée en toute sécurité, avec les bons gestes.',
   'Manutention': 'Porter, déplacer ou installer des charges avec les bons gestes, sans se blesser.',
+  'Préparation de commandes': 'Rassembler les articles demandés, les vérifier et les emballer pour l’expédition.',
   'Accompagnement': 'Guider une personne dans une démarche ou un déplacement, à son rythme.',
   'Observation': 'Repérer les signes qui comptent chez une personne ou une situation, pour agir au bon moment.',
   'Soutien scolaire': 'Aider un élève à comprendre et à suivre les apprentissages de sa classe.',

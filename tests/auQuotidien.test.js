@@ -49,9 +49,9 @@ test('au quotidien : une condition marquée sans ligne pour la porter est rappel
   assert.deepEqual(aqMarquesSansLigne(marques, [{ t: 'Travail de nuit', c: 'nuit' }]), { facile: [], difficile: ['Assis'] });
 });
 
-test('au quotidien : fermé au public tant que les étapes suivantes ne sont pas faites', () => {
+test('au quotidien : ouvert au public depuis le 26/12/2026', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'modules', 'au-quotidien', 'index.js'), 'utf8');
-  assert.match(source, /var AU_QUOTIDIEN_OUVERT = false;/);
+  assert.match(source, /var AU_QUOTIDIEN_OUVERT = true;/);
 });
 
 test('avis cochés : rangés par réponse, avec une question par « À vérifier » et « Pas pour moi »', () => {

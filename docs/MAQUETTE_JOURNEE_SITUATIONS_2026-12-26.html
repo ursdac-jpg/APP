@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : la journée et les situations concrètes</title>
+<!-- Maquette de la consigne 1110 (26/12/2026). L'application réelle est chargée dans le cadre ci-dessous, avec des personnes inventées :
+     seuls la journée et les situations concrètes sont ajoutées à « Votre profil » et « Chercher un métier », et rien n'est enregistré. À ouvrir avec le serveur de développement. -->
+<style>
+  body { margin:0; font-family:system-ui, "Segoe UI", sans-serif; background:#e5e7eb; color:#111827; display:flex; flex-direction:column; height:100vh }
+  #reglages { background:#fff; border-bottom:2px solid #cbd5e1; padding:8px 12px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center }
+  #reglages[hidden], #ouvrir[hidden] { display:none }
+  .groupe { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+  .groupe b { font-size:.85rem }
+  button { font:inherit; font-size:.85rem; min-height:38px; padding:4px 10px; border:1px solid #2563eb; border-radius:8px; background:#fff; color:#1d4ed8; cursor:pointer }
+  button[aria-pressed="true"] { background:#1d4ed8; color:#fff }
+  #explication { flex:1 1 100%; margin:0; font-size:.9rem }
+  #ouvrir { position:fixed; right:10px; bottom:10px; z-index:5 }
+  #cadre { flex:1; min-height:0; display:flex; justify-content:center }
+  iframe { border:0; width:100%; height:100%; background:#fff }
+  iframe.telephone { width:375px; border:2px solid #111827 }
+  #attente { position:fixed; top:50%; left:0; right:0; text-align:center; font-size:1.1rem }
+</style>
+</head>
+<body>
+<div id="reglages">
+  <div class="groupe"><b>Écran</b> <button type="button" data-e="profil" aria-pressed="true">Votre profil</button> <button type="button" data-e="chercher" aria-pressed="false">Chercher un métier</button> <b>La journée, dans « Votre profil »</b>
+    <button type="button" data-v="A" aria-pressed="true">A. Son propre bouton (recommandé)</button>
+    <button type="button" data-v="B" aria-pressed="false">B. Dans « Ce que fait ce métier »</button>
+  </div>
+  <div class="groupe"><b>Personne inventée</b>
+    <button type="button" data-p="menage" aria-pressed="true">CV : ménage</button>
+    <button type="button" data-p="vente" aria-pressed="false">CV : vente</button>
+    <button type="button" data-p="choix" aria-pressed="false">Sans CV : des choix</button>
+  </div>
+  <div class="groupe">
+    <button type="button" id="telephone" aria-pressed="false">Téléphone</button>
+    <button type="button" id="sombre" aria-pressed="false">Mode sombre</button>
+    <button type="button" id="fermer" aria-label="Fermer la barre de la maquette">✕ Fermer</button>
+  </div>
+  <p id="explication"></p>
+</div>
+<div id="cadre"><iframe id="app" src="../index.html" title="Application"></iframe></div>
+<button type="button" id="ouvrir" hidden>Réglages de la maquette</button>
+<p id="attente">Préparation de la maquette…</p>
+
+<script>
+var PERSONNES = {
+  menage: { experiences: [{ poste: 'Femme de ménage' }], competencesCV: ['Passer la serpillière', 'Faire les lits', 'Repasser le linge', 'Faire les courses', 'Ponctualité'], actions: [], activites: [], environnement: [] },
+  vente: { experiences: [{ poste: 'Vendeuse' }], competencesCV: ['Mettre en rayon', 'Rendre la monnaie', 'Servir les clients', 'Prendre les commandes'], actions: [], activites: [], environnement: [] },
+  choix: { experiences: [], competencesCV: [], actions: ['accompagner', 'soigner', 'nettoyer'], activites: ['personnes_agees', 'patients'], environnement: [] }
+};
+var TEXTES = {
+  A: 'Dépliez « Vos métiers ». A : chaque carte a un bouton « Une journée, en bref », comme dans « Explorer les métiers ». Au-dessus de la liste : « Commencer » les situations concrètes.',
+  B: 'B : pas de bouton en plus. La journée s’affiche en haut de « Ce que fait ce métier ».'
+};
+var ecran = 'profil';
+var variante = 'A', personne = 'menage', sombre = false, pret = false;
+var cadre = document.getElementById('app');
+
+// ---- Ce qui suit s'exécute DANS l'application (c'est l'ébauche du code à écrire).
+function installer() {
+  var st = document.createElement('style');
+  st.textContent = '.metier-carte-explique .gm-journee{width:100%}';
+  document.head.appendChild(st);
+  _chargerScriptUneFois('data/competencesRome.js', function () {});
+  _chargerScriptUneFois('data/textesMetiers.js', function () { 'ABCDEFGHIJKLMN'.split('').forEach(function (l) { _chargerScriptUneFois('data/textesMetiers/' + l + '.js', function () {}); }); });
+  function codeDe(nom) { var f = metierParNom(nom); return f && f.rome; }
+  function profil() { return { sit: window._mqSit }; }
+  window._mqSit = {};
+
+  // ---- Les situations, dans « Votre profil » : la question s'affiche dans le bloc, sans changer de page.
+  function preparer() {
+    var codes = metiersRecommandes().concat(pistesRecommandees()).map(codeDe).filter(Boolean);
+    return sitPreparer(profil(), 'profil', codes.join(), codes);
+  }
+  function question(s) {
+    var q = _sitPosees(s), rang = Math.min(s.rang, q.length - 1), id = q[rang], r = s.reponses[id];
+    function choix(v, icone, t) { return '<button type="button" class="btn ' + (r === v ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + (r === v) + '" data-mqs="rep" data-v="' + v + '"><i class="bi ' + icone + '" aria-hidden="true"></i> ' + t + '</button>'; }
+    function petit(a, icone, t) { return '<button type="button" class="btn btn-outline-secondary" data-mqs="' + a + '"><i class="bi ' + icone + '" aria-hidden="true"></i> ' + t + '</button>'; }
+    return '<div class="cml-bloc sit-question" id="sitBloc"><h3>Des situations concrètes</h3><p class="cml-note mb-1">Situation ' + (rang + 1) + ' sur ' + q.length + '</p>' +
+      '<div class="progress mb-3" aria-hidden="true"><div class="progress-bar" style="width:' + Math.round(100 * (rang + 1) / q.length) + '%"></div></div>' +
+      '<p class="sit-phrase">' + _gmE(_sitPhrase(id)) + '</p><p>Est-ce que vous vous verriez le faire ?</p>' +
+      '<div class="sit-choix">' + choix('oui', 'bi-check-lg', 'Oui, ça me plairait') + choix('non', 'bi-dash-circle', 'Non, pas pour moi') + choix('nsp', 'bi-question-lg', 'Je ne sais pas') + '</div>' +
+      '<div class="sit-boutons">' + (rang ? petit('avant', 'bi-arrow-left', 'Situation précédente') : '') +
+      (q.some(function (x) { return s.reponses[x]; }) ? petit('voir', 'bi-list-ul', 'Voir ma liste maintenant') : '') + petit('annuler', 'bi-x-lg', 'Revenir à la liste sans changer') + '</div></div>';
+  }
+  function renommer(h) { return h.replace('Revenir à la liste du test', 'Revenir à la liste d’avant'); }
+  var niveauDorigine = gmBlocNiveauHTML;
+  window.gmBlocNiveauHTML = function () {
+    var h = niveauDorigine.apply(this, arguments);
+    if (pageActuelle !== 'revelation' || !_sitParCode()) { return h; }
+    var s = preparer();
+    return h + (s.enCours ? question(s) : renommer(sitBlocHTML(profil(), 'profil')));
+  };
+  function trie() { return pageActuelle === 'revelation' && window._mqSit.profil && sitTrie(profil(), 'profil'); }
+  var groupes = gmGroupesHTML;
+  window.gmGroupesHTML = function (cle, elements, lire) {
+    var a = Array.prototype.slice.call(arguments);
+    if (cle === 'projet' && trie()) { a[1] = sitListe(profil(), 'profil', elements, function (x) { return lire(x).code; }); }
+    return groupes.apply(this, a);
+  };
+  var groupe = _cmGroupeHTML;
+  window._cmGroupeHTML = function () {
+    var a = Array.prototype.slice.call(arguments);
+    if (trie()) { a[2] = sitListe(profil(), 'profil', a[2], codeDe); }
+    return groupe.apply(this, a);
+  };
+
+  // ---- La carte de « Votre profil » : la journée, et ce que les réponses en disent.
+  var carte = carteMetierResumeHTML;
+  window.carteMetierResumeHTML = function (nom) {
+    var h = carte.apply(this, arguments), code = codeDe(nom);
+    if (trie() && code) { h = h.replace('<div class="metier-carte-explique">', sitCarteHTML(profil(), 'profil', code) + '<div class="metier-carte-explique">'); }
+    if (window._mqVariante !== 'B' && code) { var acces = gmAccesHTML(code); h = h.replace(acces, gmJourneeHTML(nom, code) + acces); }
+    return h;
+  };
+  var panneau = _cmPanneauB;
+  window._cmPanneauB = function (nom, fiche) {
+    var h = panneau.apply(this, arguments), t = window._mqVariante === 'B' && fiche && typeof TEXTES_METIERS !== 'undefined' && TEXTES_METIERS[fiche.rome];
+    if (!t || t.nom !== nom) { return h; }
+    var j = '<p class="mc-sous">Une journée, en bref</p>' + (t.r ? '<p class="mb-1">' + _gmE(t.r) + '</p>' : '') + t.t.slice(0, 2).map(function (m) {
+      return '<p class="mb-1"><b>' + _gmE(m[0]) + '</b></p><ul>' + m[1].slice(0, 3).map(function (x) { return '<li>' + _gmE(x) + '</li>'; }).join('') + '</ul>'; }).join('') + '<p class="mc-sous">Les tâches officielles</p>';
+    return h.replace('Ce que fait ce métier</p>', 'Ce que fait ce métier</p>' + j);
+  };
+
+  // ---- « Chercher un métier » : mêmes composants que dans « Explorer les métiers ».
+  SIT_ORIGINES.metier = { vue: 'metier', chemin: 'metier' };
+  var ecartes = gmSansEcartes;
+  window.gmSansEcartes = function (liste, nomDe) {
+    var R = ecartes.apply(this, arguments);
+    if (pageActuelle !== CMV_ROUTE || cmvEtat().vue !== 'metier' || !_pmD || !_sitParCode()) { return R; }
+    var code = function (o) { return _pmD.m[o.i].code; }, codes = R.map(code);
+    sitPreparer(cmvEtat(), 'metier', codes.join(), codes);
+    return sitListe(cmvEtat(), 'metier', R, code);
+  };
+  var zone = _pmZoneResultats;
+  window._pmZoneResultats = function () {
+    var h = zone.apply(this, arguments);
+    if (h.indexOf('<div class="compteur"') === -1 || !_sitParCode() || h.indexOf('% ou plus') === -1) { return h; }
+    var bloc = renommer(sitBlocHTML(cmvEtat(), 'metier'));   // après le calcul : la liste est déjà connue
+    if (sitTrie(cmvEtat(), 'metier')) { h = h.replace('Classés selon le pourcentage de chaque métier.', 'Rangés selon vos réponses, puis selon le pourcentage.'); }
+    return h.replace('<div class="compteur"', bloc + '<div class="compteur"');
+  };
+  var carteM = _pmCarte;
+  window._pmCarte = function (D, S, o) {
+    var h = carteM.apply(this, arguments), r = D.m[o.i];
+    var ajout = (sitTrie(cmvEtat(), 'metier') ? sitCarteHTML(cmvEtat(), 'metier', r.code) : '') + '<div class="metier-carte-explique">' + gmJourneeHTML(r[0], r.code) + '</div>';
+    return h.replace('<div class="rang-boutons">', ajout + '<div class="rang-boutons">');
+  };
+
+  function redessine(remonter) {
+    var y = window.scrollY;
+    pageRevelation(true);
+    window.scrollTo(0, y);
+    var b = remonter && document.getElementById('sitBloc');
+    if (b) { b.scrollIntoView({ block: 'nearest' }); }
+  }
+  document.addEventListener('click', function (ev) {
+    if (pageActuelle !== 'revelation' || !ev.target.closest) { return; }
+    var b = ev.target.closest('[data-mqs], #sitBloc [data-cml^="sit-"]');
+    if (!b) { return; }
+    var s = window._mqSit.profil, a = b.getAttribute('data-mqs') || b.getAttribute('data-cml').slice(4);
+    var sansReponse = function () { return Math.max(0, _sitPosees(s).findIndex(function (id) { return !s.reponses[id]; })); };
+    if (a === 'commencer') { s.enCours = true; s.avant = Object.assign({}, s.reponses); s.rang = sansReponse(); }
+    else if (a === 'suite') { s.enCours = true; s.avant = Object.assign({}, s.reponses); s.series = 2; s.rang = s.premiere.length; }
+    else if (a === 'sans') { s.trie = false; }
+    else if (a === 'annuler') { s.enCours = false; s.reponses = s.avant || {}; }
+    else if (a === 'voir') { s.enCours = false; s.trie = true; }
+    else if (a === 'avant') { s.rang = Math.max(0, s.rang - 1); }
+    else if (a === 'rep') {
+      var q = _sitPosees(s);
+      s.reponses[q[s.rang]] = b.getAttribute('data-v');
+      if (s.rang + 1 < q.length) { s.rang++; } else { s.enCours = false; s.trie = true; }
+    }
+    redessine(true);
+  });
+}
+
+// La recherche de « Chercher un métier » avec des choix déjà faits, pour la personne inventée.
+var CHOIX = { menage: /nettoy|linge|repas|entretien des locaux|aider .* personne/i, vente: /vente|client|caisse|rayon/i, choix: /accompagn|soin|personne .g/i };
+function ouvrirRecherche(w) {
+  w.eval("_mqSit = {}; naviguerVers(CMV_ROUTE); cmvEtat().vue = 'metier'; cmvEtat().pm = null; cmvEtat().sit = {}; cmvRendre();");
+  var essai = setInterval(function () {
+    if (!w.eval('_pmD && typeof COMPETENCES_ROME !== "undefined"')) { return; }
+    clearInterval(essai);
+    var D = w.eval('_pmD'), S = w.eval('pmEtat()'), motif = CHOIX[personne];
+    S.comp = [];
+    ['sf', 'sv', 'se'].forEach(function (t) { D[t].forEach(function (c, i) { if (S.comp.length < 5 && c && c.lib && motif.test(c.lib)) { S.comp.push({ t: t, i: i }); } }); });
+    S.ecran = 'res';
+    w.eval('pmRendre(false)');
+    var z = w.document.getElementById('zRes');
+    if (z) { z.scrollIntoView(); }
+  }, 300);
+}
+
+function redessiner() {
+  if (!pret) { return; }
+  var w = cadre.contentWindow;
+  w.eval('window._mqVariante = ' + JSON.stringify(variante) + '; if (pageActuelle === "revelation") { pageRevelation(true); }');
+  document.getElementById('explication').textContent = TEXTES[variante];
+}
+
+function montrer() {
+  if (!pret) { return; }
+  var w = cadre.contentWindow;
+  w.document.documentElement[sombre ? 'setAttribute' : 'removeAttribute']('data-theme', 'sombre');
+  document.getElementById('explication').textContent = TEXTES[variante];
+  if (ecran === 'chercher') {
+    document.getElementById('explication').textContent = 'Une recherche est déjà remplie pour la personne inventée. Sous « Les métiers » : « Commencer » les situations. Sur chaque carte : « Une journée, en bref ».';
+    w.eval('Object.assign(dossier, ' + JSON.stringify(PERSONNES[personne]) + '); dossier.refusMetiers = []; dossier.metiersExclus = [];');
+    ouvrirRecherche(w);
+    return;
+  }
+  w.eval('naviguerVers("revelation"); _mqSit = {}; window._mqVariante = ' + JSON.stringify(variante) + ';' +
+    'Object.assign(dossier, ' + JSON.stringify(PERSONNES[personne]) + ');' +
+    'dossier.formations = [{ niveau: "Sans diplôme", intitule: "", annee: "" }];' +
+    'dossier.metiersAjoutes = []; dossier.metiersExclus = []; dossier.loisirs = [];' +
+    '_cmEtat.a = {}; _cmEtat.b = {}; dossier.refusMetiers = []; _gmEtat.journee = {};' +
+    'invaliderCacheMetiersRecommandes(); invaliderCachePistes(); pageRevelation(true);');
+  setTimeout(function () {
+    var entete = w.document.querySelector('[data-bloc-toggle="metiers"]');
+    if (entete && entete.getAttribute('aria-expanded') !== 'true') { entete.click(); }
+    setTimeout(function () { var g = w.document.querySelector('.metier-groupe'); if (g) { g.scrollIntoView(); } }, 300);
+  }, 100);
+}
+
+function demarrer() {
+  var w = cadre.contentWindow;
+  if (!w || typeof w.naviguerVers !== 'function' || typeof w.chargerRepertoireElargi !== 'function' || w.document.readyState !== 'complete') { setTimeout(demarrer, 300); return; }
+  setTimeout(function () {
+    w.chargerRepertoireElargi(function () {
+      w.eval('(' + installer.toString() + ')()');
+      w.eval('naviguerVers("revelation")');
+      pret = true;
+      document.getElementById('attente').hidden = true;
+      montrer();
+    });
+  }, 1500);
+}
+
+function presser(attribut, bouton) {
+  [].slice.call(document.querySelectorAll('[' + attribut + ']')).forEach(function (x) { x.setAttribute('aria-pressed', x === bouton); });
+}
+document.getElementById('reglages').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b) { return; }
+  if (b.dataset.v) { variante = b.dataset.v; presser('data-v', b); redessiner(); }
+  else if (b.hasAttribute('data-e')) { ecran = b.getAttribute('data-e'); presser('data-e', b); montrer(); }
+  else if (b.dataset.p) { personne = b.dataset.p; presser('data-p', b); montrer(); }
+  else if (b.id === 'telephone') { var t = cadre.classList.toggle('telephone'); b.setAttribute('aria-pressed', t); }
+  else if (b.id === 'sombre') { sombre = !sombre; b.setAttribute('aria-pressed', sombre); cadre.contentWindow.document.documentElement[sombre ? 'setAttribute' : 'removeAttribute']('data-theme', 'sombre'); }
+  else if (b.id === 'fermer') { document.getElementById('reglages').hidden = true; document.getElementById('ouvrir').hidden = false; }
+});
+document.getElementById('ouvrir').addEventListener('click', function () { document.getElementById('reglages').hidden = false; this.hidden = true; });
+demarrer();
+</script>
+</body>
+</html>

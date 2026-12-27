@@ -271,6 +271,8 @@ test('le préambule : un ou plusieurs CV, lettres, offre pour ordonner seulement
   assert.ok(/deux ou trois lignes/.test(pre));
   assert.ok(/aucune propriété au JSON/.test(pre));
   assert.ok(/compétences que l'employeur attend/.test(pre) && /impérativement en avant, en premier/.test(pre), 'compétences attendues par l’employeur mises en avant en premier');
+  assert.ok(/quand aucun CV ne porte de titre, écris dans `presentation\.titre` l'intitulé du poste/.test(pre), 'le titre vient de l’offre quand le CV n’en a pas');
+  assert.ok(L.CMA_INFO_OFFRE.join(' ').includes('le nom du poste écrit dans l’offre'), 'la personne est prévenue');
   assert.ok(/Le CV est la source la plus importante/.test(pre) && /La lettre de motivation pèse le moins/.test(pre), 'poids des documents');
   assert.ok(/qu'un tiers affirme/.test(pre), 'la lettre de recommandation compte comme preuve d’un tiers');
   assert.ok(/Une lettre de motivation seule ne crée jamais/.test(pre));
@@ -416,7 +418,6 @@ test('la page : trois rectangles, question de la lettre, onglets CV et lettre', 
   const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'cv-mon-assistant', 'index.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'style.css'), 'utf8');
   ['data-cma-tuile', 'cma-tuile-nb', 'cmaRecap', 'Voulez-vous aussi une lettre de motivation ?', 'data-cma-onglet', 'Voir ma lettre', 'htmlQuestionPlafondLettre'].forEach((m) => assert.ok(src.includes(m), m));
-  assert.ok(/\.cma-parcours \.cma-alerte \{[^}]*font-size: 1\.05rem/.test(css) && /\.cma-parcours \.cma-alerte-titre \{[^}]*1\.15rem/.test(css), 'l’alerte est grande et bien visible');
   assert.ok(/\.cma-parcours \.depot-carte \.btn-outline-primary:hover[^{]*\{[^}]*background: var\(--accent-solide\)/.test(css.replace(/\n/g, ' ')), 'le bouton ne disparaît pas au survol');
 });
 

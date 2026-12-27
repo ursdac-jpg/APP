@@ -1,6 +1,6 @@
 # Métiers : le quotidien, le pont avec les choix, des propositions à portée (24/12/2026)
 
-Mode A, effort haut. **Avis rendu, rien codé, en attente des décisions de Denis** (consigne 1070).
+Mode A, effort haut. **Fiche « Au quotidien » codée, ouverte et close le 26/12/2026** (consignes 1070 et 1111) ; le plan et son suivi sont plus bas.
 
 ## Demande
 
@@ -70,7 +70,7 @@ Nouveaux blocs fermés au public par un interrupteur tant que l’ensemble n’e
 - [x] 4 sexies. Chiffres de Dordogne et de Haute-Vienne sur la fiche (25/12/2026) : retour à l’emploi, offres en 12 mois, difficulté à recruter, contrats signés (`data/territoireMetiers.js`). Un pourcentage de retour à l’emploi n’est montré qu’à partir de 30 retours ; sinon la région puis la France. **Pour rafraîchir** : Denis lance `recupererTout.js` après avoir renommé le dossier `FRANCETRAVAIL_donnees\tout` (sinon le programme reprend ce qui est déjà là), puis `node scripts/importFranceTravail/genererTerritoire.js`.
 - [ ] 4 ter. Encadrés précis des métiers réglementés (organisme, âge, diplôme, santé), par lots vérifiés, les plus demandés d’abord `[effort : haut]`.
 - [x] 5. Assistant : fait le 25/12/2026 (bloc « Demander à l’assistant en ligne », `data/departements.js`, villes reconnues pour les offres en Dordogne et Haute-Vienne seulement, avec les fichiers de « Mon territoire » ; choix gardés le temps de la visite). Cahier d’origine : questions à choisir, champ libre (« ? », majuscule automatique), point 2 toujours libre, département puis ville et périmètre, `lignePastillesAssistantsIA` (vert sans compte, bleu avec compte), offres préremplies. Départements en un seul fichier.
-- [ ] 6. `[effort : bas]` : faute « et les horaires » corrigée à l’affichage ; la fiche est déjà atteinte par la recherche des métiers. Restent le journal et la page Nouveautés, **le jour de l’ouverture** (`AU_QUOTIDIEN_OUVERT`).
+- [x] 6. Ouverture : fait le 26/12/2026 (`AU_QUOTIDIEN_OUVERT`, sommaire en haut de la fiche, recherche, journal, Nouveautés ; consigne 1111). Pas mis en ligne.
 
 Points à régler :
 - **Villes** : codes des communes présents seulement pour la Dordogne et la Haute-Vienne (module Mon territoire). Recommandé : un fichier par département (API Géo, Licence Ouverte), chargé à la demande, sans appel depuis le navigateur de la personne.

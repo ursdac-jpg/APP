@@ -536,11 +536,13 @@ function _mcAgir(t) {
   if (t.hasAttribute('data-mc-cible')) { mcBasculerCarteCible(etat, _mcFichesActives(), t.getAttribute('data-mc-cible'), t.getAttribute('data-v')); _mcAppliquer(); _mcRendre(); return; }
   if (t.hasAttribute('data-mc-ajout-c')) {
     var nc = t.getAttribute('data-mc-ajout-c'), cc = document.getElementById('mcAjoutC-' + nc);
+    if (caseVideASignaler(cc)) { return; }
     if (cc) { mcAjouterCompetencePerso(etat, nc, cc.value); }
     _mcAppliquer(); _mcRendre(); return;
   }
   if (t.hasAttribute('data-mc-ajout-m')) {
     var n = t.getAttribute('data-mc-ajout-m'), ch = document.getElementById('mcAjoutM-' + n);
+    if (caseVideASignaler(ch)) { return; }
     if (ch) { mcAjouterMissionPerso(etat, n, ch.value); }
     _mcAppliquer(); _mcRendre(); return;
   }

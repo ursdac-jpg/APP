@@ -516,7 +516,9 @@ function _mcPanNettoyer(b) {
   MC_TYPES.forEach(function (t) { b.comp[t] = b.comp[t].filter(function (x) { return (fusion[t] || []).indexOf(x) !== -1; }); });
 }
 function _mcPanAjouterLibre(b, cle, idChamp, rerender) {
-  var champ = document.getElementById(idChamp), t = champ ? mcPropre(_mcPanMaj1(champ.value)) : '';
+  var champ = document.getElementById(idChamp);
+  if (caseVideASignaler(champ)) { return; }
+  var t = champ ? mcPropre(_mcPanMaj1(champ.value)) : '';
   if (!t) { return; }
   if (b[cle].some(function (x) { return mcCleTexte(x) === mcCleTexte(t); })) { champ.value = ''; return; }
   b[cle].push(t);

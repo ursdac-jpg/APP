@@ -41,7 +41,7 @@ test('expérience : un métier déjà exercé est accessible ; le même domaine 
   const exerce = G.gmGroupe(metier('Commis de cuisine', 3, 'G1602'), 2, parcours);
   assert.equal(exerce.cle, 'maintenant');
   assert.match(exerce.note, /déjà exercé/);
-  assert.equal(G.gmGroupe(metier('Chef de cuisine', 4, 'G1601'), 2, parcours).cle, 'formation');
+  assert.equal(G.gmGroupe(metier('Chef de cuisine', 4, 'G1601'), 2, parcours).cle, 'chef');
   const rapproche = G.gmGroupe(metier('Gestionnaire de restauration', 6, 'G1604'), 2, parcours);
   assert.equal(rapproche.cle, 'formation');
   assert.match(rapproche.note, /rapproche/);
@@ -83,4 +83,40 @@ test('métiers réglementés : la liste générée suit les fiches officielles',
   fs.readdirSync(dossier).filter((f) => /^fiche_[A-N]\.js$/.test(f)).forEach((f) => { new Function('window', fs.readFileSync(path.join(dossier, f), 'utf8'))(fenetre); });
   const attendus = Object.keys(fenetre.FICHES_ROME).filter((c) => fenetre.FICHES_ROME[c].r).sort();
   assert.deepEqual(Object.keys(METIERS_REGLEMENTES).sort(), attendus);
+});
+
+test('expérience ou longue pratique : le métier passe après les autres de son groupe, sauf s’il a déjà été exercé (consigne 1104)', () => {
+  const liste = [metier('Chanteur', 2, 'L1212'), metier('Plongeur', 2, 'G1605'), metier('Vendeur grands comptes', 2, 'D1417')];
+  const noms = (experiences) => G.gmRanger(liste, lire, 2, { experiences }).find((g) => g.cle === 'maintenant').elements.map((r) => r.element.nom);
+  assert.deepEqual(noms([]), ['Plongeur', 'Chanteur', 'Vendeur grands comptes']);
+  assert.deepEqual(noms([{ poste: 'Chanteur' }]), ['Chanteur', 'Plongeur', 'Vendeur grands comptes']);
+  assert.equal(G.gmPratiqueDemandee('Chanteur', 'L1212', []), 'pratique');
+  assert.equal(G.gmPratiqueDemandee('Vendeur grands comptes', 'D1417', []), 'experience');
+  assert.equal(G.gmPratiqueDemandee('Plongeur', 'G1605', []), null);
+});
+
+test('chaque code de la liste de pratique existe dans les métiers', () => {
+  const P = require('../data/pratiqueDemandee.js').PRATIQUE_DEMANDEE;
+  const codes = new Set(M.baseMetiers.map((m) => m.rome));
+  const inconnus = (P.experience + ' ' + P.pratique).split(' ').filter((c) => !codes.has(c));
+  assert.deepEqual(inconnus, []);
+});
+
+test('consigne 1154 : un poste de chef jamais exercé est rangé plus bas, jamais retiré', () => {
+  const chef = metier('Chef boucher', 3, 'D1101');
+  assert.equal(G.gmGroupe(chef, 3).cle, 'chef');
+  assert.equal(G.gmGroupe(metier('Responsable de caisses', 4, 'D1508'), 3).cle, 'chef');
+  assert.equal(G.gmGroupe(metier('Directeur de restaurant', 3, 'G1402'), 3).cle, 'chef');
+  // Déjà exercé, ou déjà chef dans le même domaine : il reste à sa place.
+  assert.equal(G.gmGroupe(chef, 3, { experiences: [{ poste: 'Chef boucher' }] }).cle, 'maintenant');
+  assert.equal(G.gmGroupe(chef, 3, { experiences: [{ poste: 'Chef de rayon' }], domaines: ['D11'] }).cle, 'maintenant');
+  assert.equal(G.gmGroupe(chef, 3, { experiences: [{ poste: 'Chef de rayon' }], domaines: ['N11'] }).cle, 'chef');
+  // Études longues ou niveau inconnu : déjà plus bas, inchangé.
+  assert.equal(G.gmGroupe(metier('Directeur de magasin', 7, 'D1509'), 3).cle, 'loin');
+  assert.equal(G.gmGroupe(metier('Chef d’équipe', null), 3).cle, 'verifier');
+  // Le mot doit commencer le nom : un assistant n'est pas un chef.
+  assert.equal(G.gmPosteDeChef('Assistant chef de produit tourisme'), false);
+  const groupes = G.gmRanger([chef, metier('Boucher', 3, 'D1101')], (m) => m, 3, {});
+  assert.deepEqual(groupes.map((g) => [g.cle, g.elements.map((r) => r.element.nom)]), [['maintenant', ['Boucher']], ['chef', ['Chef boucher']]]);
+  assert.deepEqual(G.gmChefsEnDernier([chef, metier('Boucher', 3, 'D1101')], (m) => m, {}).map((m) => m.nom), ['Boucher', 'Chef boucher']);
 });

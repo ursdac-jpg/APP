@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : raccourcis « Délais » et « Arnaques » dans les Nouveautés</title>
+<!-- Maquette (26/12/2026, consigne 1117) : la VRAIE application est chargée dans le cadre ci-dessous, puis les deux raccourcis y sont ajoutés.
+     Rien n'est changé dans l'application. À ouvrir par le serveur local (un fichier ouvert d'un double-clic ne peut pas le faire). -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: system-ui, "Segoe UI", sans-serif; background: #e5e7eb; color: #111827; }
+  body { display: flex; flex-direction: column; }
+  #panneau { background: #111827; color: #fff; padding: .6rem 2.8rem .6rem .8rem; position: relative; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; }
+  #panneau label { font-size: .85rem; font-weight: 700; display: flex; gap: .4rem; align-items: center; }
+  #panneau select { font: inherit; padding: .25rem .4rem; border-radius: 6px; }
+  #avis { flex: 1 1 100%; margin: 0; font-size: .85rem; line-height: 1.35; }
+  #fermer { position: absolute; top: .4rem; right: .5rem; width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid #fff; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+  #rouvrir { position: fixed; right: .6rem; bottom: 4.5rem; z-index: 5; padding: .5rem .8rem; border-radius: 999px; border: 0; background: #111827; color: #fff; font-weight: 700; cursor: pointer; }
+  [hidden] { display: none !important; }
+  #zone { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  iframe { border: 0; width: 100%; height: 100%; background: #fff; }
+  #zone.tel iframe { width: 390px; border: 8px solid #111827; border-radius: 28px; height: 100%; }
+  #panne { margin: 2rem; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<div id="panneau">
+  <label>Emplacement
+    <select id="place">
+      <option value="A">A. Sous les quatre boutons, partout (recommandé)</option>
+      <option value="B">B. Deux grandes cartes à l'arrivée seulement</option>
+      <option value="C">C. Dans « Droits et règles » seulement</option>
+    </select>
+  </label>
+  <label>Partie ouverte
+    <select id="partie">
+      <option value="choix">Arrivée sur la page</option>
+      <option value="appli">Nouveautés de l'application</option>
+      <option value="regles">Droits et règles</option>
+      <option value="chiffres">Chiffres</option>
+    </select>
+  </label>
+  <label>Écran <select id="ecran"><option value="ordi">Ordinateur</option><option value="tel">Téléphone</option></select></label>
+  <label>Couleurs <select id="theme"><option value="clair">Clair</option><option value="sombre">Sombre</option></select></label>
+  <label>Repère « Nouveau » sur les arnaques <select id="neuf"><option value="non">Non</option><option value="oui">Oui</option></select></label>
+  <p id="avis"></p>
+  <button type="button" id="fermer" aria-label="Fermer les réglages de la maquette">✕</button>
+</div>
+<button type="button" id="rouvrir" hidden>Réglages de la maquette</button>
+<div id="zone"><iframe id="appli" src="../../index.html" title="Application, avec les raccourcis ajoutés"></iframe></div>
+<p id="panne" hidden>Cette maquette doit être ouverte par le serveur local de l'application, et non d'un double-clic sur le fichier.</p>
+
+<script>
+(function () {
+  var cadre = document.getElementById('appli');
+  var champ = function (id) { return document.getElementById(id); };
+  var AVIS = {
+    A: 'A : visible dès l’arrivée et dans chaque partie, sur une ligne. Risque : une ligne de plus sur un écran déjà chargé, surtout au téléphone.',
+    B: 'B : plus explicatif (les mêmes cartes que dans « Comprendre le cadre »). Risque : elles disparaissent dès qu’une partie est ouverte, et repoussent les quatre présentations.',
+    C: 'C : rangé avec les droits, le plus logique. Risque : invisible tant que la personne n’a pas ouvert cette partie, donc proche du problème actuel.'
+  };
+  var RACCOURCIS = [
+    { ecran: 'delais', icone: 'bi-hourglass-split', titre: 'Délais à ne pas rater', quoi: 'Le temps qu’il vous reste pour agir, sans perdre un droit.' },
+    { ecran: 'arnaques', icone: 'bi-shield-exclamation', titre: 'Alertes arnaques', quoi: 'Un message ou un appel vous paraît étrange ? Comparez ici.' }
+  ];
+  var STYLE = '.mq-rac{max-width:46rem;margin:-.4rem auto 1.1rem}.mq-rac p{margin:0 0 .35rem;text-align:center;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted)}' +
+    '.mq-rang{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mq-btn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.4rem .7rem;border:2px solid;border-radius:.7rem;font-weight:700;line-height:1.2;color:var(--text-strong);cursor:pointer}' +
+    '.mq-btn i{font-size:1.4rem;flex:none}.mq-btn--delais{border-color:var(--warning);background:var(--warning-bg-subtle)}.mq-btn--delais i{color:var(--warning-strong)}.mq-btn--arnaques{border-color:var(--danger);background:var(--danger-bg-subtle)}.mq-btn--arnaques i{color:var(--danger)}' +
+    '.mq-neuf{font-size:.72rem;font-weight:800;padding:.05rem .45rem;border-radius:999px;background:var(--danger);color:#fff}.mq-cartes{max-width:46rem;margin:0 auto 1rem}.mq-cartes .cc-portes{margin-bottom:.4rem}';
+
+  function app() { return cadre.contentWindow; }
+  function doc() { return cadre.contentDocument; }
+
+  function compte(ecran) {
+    var w = app();
+    var liste = ecran === 'delais' ? w._comprendreLeCadreDelais : w._comprendreLeCadreArnaques;
+    var n = liste ? liste.length : 0;
+    return n ? n + (ecran === 'delais' ? ' délais' : ' pièges à connaître') : '';
+  }
+  function neuf(ecran) { return ecran === 'arnaques' && champ('neuf').value === 'oui' ? ' <span class="mq-neuf">Nouveau</span>' : ''; }
+
+  function htmlLigne() {
+    return '<div class="mq-rac" data-mq><p>Pour ne rien rater</p><div class="mq-rang">' + RACCOURCIS.map(function (r) {
+      return '<button type="button" class="mq-btn mq-btn--' + r.ecran + '" data-mq-va="' + r.ecran + '"><i class="bi ' + r.icone + '" aria-hidden="true"></i><span>' + r.titre + neuf(r.ecran) + '</span></button>';
+    }).join('') + '</div></div>';
+  }
+  function htmlCartes() {
+    return '<div class="mq-cartes" data-mq><div class="cc-portes">' + RACCOURCIS.map(function (r) {
+      var c = compte(r.ecran);
+      return '<button type="button" class="cc-porte cc-porte--' + r.ecran + '" data-mq-va="' + r.ecran + '"><i class="bi ' + r.icone + '" aria-hidden="true"></i><span><strong>' + r.titre + neuf(r.ecran) + '</strong><span>' + r.quoi + '</span>' + (c ? '<span class="cc-porte-compte">' + c + '</span>' : '') + '</span></button>';
+    }).join('') + '</div></div>';
+  }
+
+  function aller(ecran) {
+    var w = app(), partie = champ('partie').value;
+    w._comprendreLeCadreChargerPourNeRienRater(function () {
+      w._comprendreLeCadreEtat.ecran = ecran;
+      w.naviguerVers('comprendre-le-cadre');
+      w.definirRetourModuleExterne('Nouveautés', function () { w.nvOuvrirEntree(partie); }, 'nouveautes', 'comprendre-le-cadre');
+    });
+  }
+
+  var observateur = null;
+  function poser() {
+    var d = doc(), page = d.querySelector('.nv-page');
+    if (observateur) { observateur.disconnect(); }
+    Array.prototype.forEach.call(d.querySelectorAll('[data-mq]'), function (e) { e.remove(); });
+    if (page) {
+      var place = champ('place').value, panneau = d.getElementById('nvPanneau'), entrees = page.querySelector('.nv-entrees');
+      var choisie = entrees.querySelector('[aria-selected="true"]');
+      var partie = choisie ? choisie.getAttribute('data-nv-entree') : 'choix';
+      if (place === 'A') { entrees.insertAdjacentHTML('afterend', htmlLigne()); }
+      if (place === 'B' && partie === 'choix') { panneau.insertAdjacentHTML('beforebegin', htmlCartes()); }
+      if (place === 'C' && partie === 'regles') { panneau.insertAdjacentHTML('beforebegin', htmlCartes()); }
+      Array.prototype.forEach.call(d.querySelectorAll('[data-mq-va]'), function (b) { b.addEventListener('click', function () { aller(b.getAttribute('data-mq-va')); }); });
+    }
+    observer();
+  }
+  function observer() {
+    var d = doc();
+    observateur = new (app().MutationObserver)(function () {
+      var page = d.querySelector('.nv-page');
+      if (page && !page.hasAttribute('data-mq-vue')) { page.setAttribute('data-mq-vue', '1'); poser(); }
+    });
+    observateur.observe(d.getElementById('app'), { childList: true, subtree: true });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-nv-entree]'), function (b) {
+      if (!b.__mq) { b.__mq = true; b.addEventListener('click', function () { setTimeout(poser, 50); }); }
+    });
+  }
+
+  function couleurs() {
+    var r = doc().documentElement;
+    if (champ('theme').value === 'sombre') { r.setAttribute('data-theme', 'sombre'); } else { r.removeAttribute('data-theme'); }
+  }
+  function ouvrirPartie() {
+    champ('avis').textContent = AVIS[champ('place').value];
+    champ('zone').classList.toggle('tel', champ('ecran').value === 'tel');
+    var w = app();
+    if (champ('partie').value === 'choix') { w._nvEntree = 'choix'; w.naviguerVers('nouveautes'); w.pageNouveautes(); }
+    else { w.nvOuvrirEntree(champ('partie').value); w.pageNouveautes(); }
+    couleurs();
+    setTimeout(poser, 100);
+  }
+
+  champ('fermer').addEventListener('click', function () { champ('panneau').hidden = true; champ('rouvrir').hidden = false; });
+  champ('rouvrir').addEventListener('click', function () { champ('panneau').hidden = false; champ('rouvrir').hidden = true; });
+
+  cadre.addEventListener('load', function () {
+    try { doc().getElementById('app'); } catch (e) { champ('panne').hidden = false; champ('zone').hidden = true; return; }
+    var essais = 0;
+    var attente = setInterval(function () {
+      var w = app();
+      if (++essais > 100) { clearInterval(attente); }
+      if (typeof w.pageNouveautes !== 'function' || typeof w.naviguerVers !== 'function' || typeof w._comprendreLeCadreChargerPourNeRienRater !== 'function') { return; }
+      clearInterval(attente);
+      var style = doc().createElement('style'); style.textContent = STYLE; doc().head.appendChild(style);
+      w._comprendreLeCadreChargerPourNeRienRater(function () {
+        ['place', 'partie', 'ecran', 'theme', 'neuf'].forEach(function (id) { champ(id).addEventListener('change', ouvrirPartie); });
+        setTimeout(ouvrirPartie, 600);
+      });
+    }, 150);
+  });
+})();
+</script>
+</body>
+</html>

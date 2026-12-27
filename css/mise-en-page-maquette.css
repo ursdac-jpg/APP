@@ -98,7 +98,6 @@
 .mep-mq .vign .vign-nom { flex: 1; display: flex; align-items: center; justify-content: center; line-height: 1.15; overflow: hidden; }
 .mep-mq .vign.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-bg-subtle); color: var(--accent-texte); }
 .mep-mq .mini { height: 56px; background: #fff; border: 1px solid #d9dee6; border-radius: 4px; position: relative; overflow: hidden; margin-bottom: 0.2188rem; }
-.mep-mq .legende-vign { font-size: 0.875rem; color: var(--text-muted); margin: 0.35rem 0 0; line-height: 1.3; }
 .mep-mq .org { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0.7rem; }
 .mep-mq .org h4 { margin: 0 0 0.2188rem; font-size: 0.875rem; color: var(--text-strong); }
 .mep-mq .radio-gros { display: flex; gap: 0.3937rem; margin-top: 0.2625rem; flex-wrap: wrap; }
@@ -127,8 +126,6 @@
 .mep-mq .pas span { min-width: 2.1rem; text-align: center; font-weight: 700; color: var(--text-strong); }
 .mep-mq .rappel-missions { margin: 0.4rem 0; padding: 0.35rem 0.6rem; border: 1px solid var(--warning-border); border-left-width: 4px; border-radius: 6px; background: var(--warning-bg-subtle); color: var(--text-strong); font-size: 0.875rem; }
 .mep-mq .info-auto { margin-top: 0.3937rem; padding: 0.3062rem 0.525rem; border-left: 3px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; font-size: 0.875rem; color: var(--text-strong); }
-.mep-mq .lien-ecartees { margin-top: 0.3937rem; padding: 0.3062rem 0.525rem; border: 1px solid var(--warning-border); background: var(--warning-bg-subtle); border-radius: 9px; font-size: 0.875rem; color: var(--text-strong); }
-.mep-mq .lien-ecartees button { border: 0; background: none; color: var(--accent-texte); text-decoration: underline; padding: 0; font-weight: 600; }
 .mep-mq .grille-el { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4375rem 0.6125rem; }
 .mep-mq .curseur { display: flex; align-items: center; gap: 0.525rem; }
 .mep-mq .curseur input[type=range] { flex: 1; accent-color: var(--accent); }
@@ -143,9 +140,6 @@
 /* Une seule rangee de hauteur FIXE (Sobre, Standard, Creatif) : le panneau ne bouge plus quand on change de mode ; la rangee defile si elle est trop longue. */
 .mep-mq .gab-ligne .vignettes { margin: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; height: 7rem; align-items: flex-start; padding-bottom: 0.3rem; }
 .mep-mq .gab-ligne .vign { flex: 0 0 78px; }
-.mep-mq .gab-ligne .legende-vign { margin: 0; min-height: 2.4em; }
-.mep-mq .vign-info { flex: 1 1 100%; height: 96px; border: 1px dashed var(--border-strong); background: var(--bg-subtle); border-radius: 9px; padding: 0.5rem 0.8rem; display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; font-size: 0.875rem; color: var(--text); line-height: 1.35; }
-.mep-mq .vign-info b { color: var(--text-strong); font-size: 0.875rem; }
 .mep-mq .case.sans-objet { opacity: .5; }
 .mep-mq .org-tete { display: flex; align-items: center; justify-content: space-between; gap: 0.4375rem 0.7875rem; flex-wrap: wrap; }
 .mep-mq .org-tete .radio-gros { margin-top: 0; }
@@ -155,6 +149,7 @@
 .mep-mq .mini-titre { margin: 0.4375rem 0 0.0875rem; font-size: 0.875rem; color: var(--text-strong); }
 .mep-mq .checks.auto { grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); }
 .mep-mq .quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; align-items: stretch; }
+@media (max-width: 480px) { .mep-mq .quatre { grid-template-columns: minmax(0, 1fr); } }   /* téléphone : les cartes l'une sous l'autre, à deux de front elles étaient coupées avec les gros boutons */
 .mep-mq .quatre .boite { padding: 0.55rem 0.7rem; }
 .mep-mq .quatre .boite h4 { font-size: 0.875rem; margin-bottom: 0.3rem; }
 .mep-mq .quatre .rad { font-size: 0.875rem; padding: 0.15rem 0; }
@@ -164,6 +159,11 @@
 .mep-mq .inline { display: flex; align-items: center; gap: 0.3937rem; }
 .mep-mq .inline label { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--text-strong); white-space: nowrap; }
 .mep-mq .inline select { width: auto; }
+/* Téléphone : une ligne « libellé + liste » passe à la ligne au lieu de sortir de l'écran (25/12/2026). */
+@media (max-width: 480px) {
+  .mep-mq .inline { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .mep-mq .inline select { max-width: 100%; }
+}
 .mep-mq .choix-exp { margin-top: 0.4375rem; }
 .mep-mq .choix-corps { margin-top: 0.4rem; padding: 0.4rem 0.525rem 0.4375rem; border-left: 3px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 9px; }
 .mep-mq .choix-exp.desactivee > summary { opacity: .45; pointer-events: none; cursor: not-allowed; }
@@ -368,8 +368,6 @@
 .mep-mq .fenetre .gros { display: block; width: 100%; margin-top: 0.525rem; padding: 0.7rem 0.875rem; border-radius: 12px; border: 1px solid var(--accent-solide); background: var(--accent-solide); color: #fff; font-weight: 700; text-align: left; }
 .mep-mq .fenetre .sec { display: block; width: 100%; margin-top: 0.4375rem; padding: 0.525rem 0.875rem; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-strong); text-align: left; }
 .mep-mq .fenetre .sec:hover { border-color: var(--accent); color: var(--accent-texte); }
-.mep-mq .fenetre .lien-odt { display: inline-block; margin-top: 0.6125rem; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 0.875rem; text-decoration: underline; }
-.mep-mq .fenetre .aide-odt { margin-top: 0.3rem; font-size: 0.875rem; color: var(--text-strong); }
 
 /* Petits ecrans (telephone) : la maquette ne definit rien sous 1050 px hors « une colonne ». Regles ajoutees pour qu'aucun texte
    ne soit coupe ou ne sorte d'un bouton (regle de Denis) : les 2 grandes actions du haut s'empilent, la barre du bas passe a la ligne. */
@@ -474,11 +472,9 @@
   12% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 30%, transparent); }
   33%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
 }
-.mep-mq .prop-carte .etiquette-appliquee { font-size: 0.875rem; font-weight: 700; color: var(--accent-texte); }
 .mep-mq .sugg-detail { margin-top: 0.6rem; padding: 0.5rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); font-size: 0.875rem; color: var(--text-strong); }
 .mep-mq .sugg-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 .mep-mq .sugg-pager { display: flex; align-items: center; gap: 0.6rem; justify-content: center; margin-top: 0.5rem; font-size: 0.875rem; }
-.mep-mq .pills-2col-info { display: none; }
 .mep-mq .style-grille .gab-ligne { border-top: 0; margin-top: 0.5rem; padding-top: 0; }
 .mep-mq .style-grille .gab-ligne .vignettes { height: 7rem; }
 @media (max-width: 640px) { .mep-mq .props { grid-template-columns: 1fr; } }
@@ -679,32 +675,13 @@
 [data-grands-boutons="1"] .mep-mq .sw-entreprise-indispo { flex-wrap: wrap; min-width: 0; }
 
 /* Zone « Couleurs » : sans le mode Grands boutons, elle reste ouverte et son bouton est masqué (rien ne change) ; avec le mode, un seul bouton ouvre toutes les options de couleur. */
-.mep-mq .zone-couleurs { margin-top: 0; }
-.mep-mq .zone-couleurs > summary.choix-bouton { display: none; }
-.mep-mq .zone-couleurs > .choix-corps { margin-top: 0; padding: 0; border-left: 0; background: transparent; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs > summary.choix-bouton { display: flex; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs > .choix-corps { margin-top: 0.4rem; padding: 0.4rem 0.525rem 0.4375rem; border-left: 3px solid var(--accent); background: var(--accent-bg-subtle); }
-.mep-mq .cb-pastille { width: 2rem; height: 2rem; border-radius: 50%; flex: 0 0 auto; border: 3px solid var(--bg-card); outline: 1px solid var(--border-strong); }
 [data-grands-boutons="1"] .mep-mq .miss-tete,
 [data-grands-boutons="1"] .mep-mq .miss-tete span,
 [data-grands-boutons="1"] .mep-mq .rappel-missions { font-size: 0.9rem !important; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs > summary.choix-bouton { flex-wrap: nowrap; min-height: 3.6rem; }
 
 /* Zone « Choisir mes couleurs » (mode Grands boutons) : bouton compact, contenu rangé en sections titrées alignées. */
 .mep-mq .coul-titre { display: none; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs > summary.choix-bouton { min-height: 2.75rem; padding: 0.25rem 0.8rem; justify-content: flex-start; text-align: left; gap: 0.6rem; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .cb-texte { align-items: flex-start; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .cb-pastille { width: 1.6rem; height: 1.6rem; border-width: 2px; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .chev { margin-left: auto; font-size: 1.2rem; }
 [data-grands-boutons="1"] .mep-mq .coul-titre { display: block; margin: 0 0 0.4rem; font-size: 0.9rem; font-weight: 700; color: var(--text-strong); }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .swatches-ligne2 > .coul-titre,
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .choix-corps > .coul-titre:not(:first-child) { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .swatches-une-ligne { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); justify-items: center; gap: 0.5rem; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .swatches-ligne2 { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; margin-top: 0.7rem !important; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .sw-perso { border-left: 0; padding: 0.3rem 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); min-height: 2.75rem; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .sw-entreprise-indispo,
-[data-grands-boutons="1"] .mep-mq .zone-couleurs .swatches-ligne2 > .sw.entreprise { align-self: flex-start; }
-[data-grands-boutons="1"] .mep-mq .zone-couleurs label.case { margin-top: 0 !important; padding: 0.3rem 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); min-height: 2.75rem; align-items: center; gap: 0.5rem; }
 
 /* Option courte + petit « ? » (retour Denis 2026-10-03) */
 .mep-mq .opt-aide { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; min-width: 0; }
@@ -767,7 +744,8 @@
 .mep-mq .conseil-missions { margin: 0.1rem 0 0.3rem 1rem; font-size: 0.875rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 .mep-mq .boite-titre-bouton { display: flex; align-items: center; justify-content: flex-start; gap: .6rem; flex-wrap: wrap; }
 .mep-mq .boite-titre-bouton h4 { margin: 0; }
-.mep-mq .dates-plus { display: inline-flex; align-items: center; gap: .4rem; }
+.mep-mq .dates-plus { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; max-width: 100%; min-width: 0; }
+.mep-mq .pied-options-supp .btn-miss { white-space: normal; text-align: left; max-width: 100%; }   /* un titre de carte long passe à la ligne au lieu de sortir de l'écran */
 /* Lot N2 (2026-10-04) : pied de carte « Options supplementaires » et retour depuis « Reglages supplementaires ». */
 .mep-mq .pied-options-supp { margin-top: 0.6rem; padding-top: 0.45rem; border-top: 1px dashed var(--border-strong); }
 .mep-mq .flash-supp { animation: flash-supp 1.6s ease-out; }
@@ -837,7 +815,8 @@
 .mep-mq .puces-par-rubrique { margin-top: 0.4rem; display: grid; gap: 0.25rem; }
 .mep-mq .puces-par-rubrique .inline label { min-width: 9.5rem; }
 /* Grands boutons : une option par ligne, pour qu'aucun intitule (« Meme ecriture partout ») ne passe sur deux lignes. */
-[data-grands-boutons="1"] .mep-mq .checks.auto { grid-template-columns: 1fr; }
+[data-grands-boutons="1"] .mep-mq .checks.auto { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 480px) { [data-grands-boutons="1"] .mep-mq .checks.auto .mot-final { white-space: normal; } }
 
 /* Infobulle flottante des « ? » (retour Denis 2026-10-03) : posee par-dessus la page, rien ne bouge ; croix, clic ailleurs ou Echap pour fermer. */
 .mep-bulle-aide { position: fixed; z-index: 3000; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; text-align: left; background: var(--bg-card); color: var(--text-strong); border: 1px solid var(--border-strong); border-radius: 1rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); padding: 0.9rem 2.4rem 0.9rem 1rem; }
@@ -868,8 +847,6 @@
 .mep-mq .look-bouton:hover:not(:disabled) { border-color: var(--accent); }
 .mep-mq .look-bouton.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-bg-subtle); }
 .mep-mq .look-bouton:disabled { opacity: .45; cursor: default; }
-.mep-mq .look-pas { display: flex; gap: 3px; margin: 3px 0; }
-.mep-mq .look-pas i { display: block; width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, .2); }
 .mep-mq .look-desc { display: block; color: var(--text-muted, var(--text)); font-size: 0.875rem; }
 .mep-mq .looks-pied { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
 .mep-mq .look-annuler { border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: 10px; padding: 0.3rem 0.7rem; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
@@ -976,7 +953,6 @@
 .mep-mq .ligne-comp > .pas span { display: flex; align-items: center; justify-content: center; }
 [data-grands-boutons="1"] .mep-mq .ligne-comp > .pas button { height: auto !important; }
 /* ===== Couleurs regroupees dans la carte « Choisir une ambiance » (decisions de Denis, 2026-10-08) ===== */
-.mep-mq .panneau-looks .ligne-autre-couleur { margin-top: 0.7rem; }
 .mep-mq .nuancier-amb { margin-top: 0.5rem; padding: 0.6rem 0.7rem; border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--bg-card); }
 .mep-mq .nuancier-amb[hidden] { display: none; }
 .mep-mq .nuancier-amb .coul-titre { display: block; margin: 0 0 0.35rem; font-size: 0.875rem; font-weight: 700; color: var(--text-strong); }
@@ -987,13 +963,7 @@
 .mep-mq .looks-pied .pied-droite { margin-left: auto; }
 [data-grands-boutons="1"] .mep-mq .nuancier-amb .coul-titre { font-size: 0.9rem; }
 /* Petite roue de couleurs dans « Autre couleur » : on voit tout de suite que des couleurs se cachent derriere (retour de Denis, 2026-10-08). */
-.mep-mq .roue-mini { display: inline-block; width: 1.05rem; height: 1.05rem; border-radius: 50%; vertical-align: middle; margin-right: 0.45rem; background: conic-gradient(#e53935, #fdd835, #43a047, #00acc1, #1e88e5, #8e24aa, #e53935); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
-[data-grands-boutons="1"] .mep-mq .roue-mini { width: 1.4rem; height: 1.4rem; }
 /* « Degrade » : meme hauteur que « Autre couleur », et un fond qui est LUI-MEME un degrade (on voit ce que c'est) : retour de Denis, 2026-10-08. */
-.mep-mq .ligne-autre-couleur { align-items: stretch; }
-.mep-mq .ligne-autre-couleur > .btn-miss, .mep-mq .ligne-autre-couleur > .degrade-bloc > .btn-degrade { display: inline-flex; align-items: center; }
-.mep-mq .ligne-autre-couleur > .degrade-bloc { align-items: stretch; }
-.mep-mq .ligne-autre-couleur > .degrade-bloc > .aide-option { align-self: center; }
 .mep-mq .btn-degrade { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, var(--bg-card)), color-mix(in srgb, var(--accent) 42%, var(--bg-card))); }
 .mep-mq .btn-degrade:hover:not(:disabled) { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, var(--bg-card)), color-mix(in srgb, var(--accent) 52%, var(--bg-card))); }
 .mep-mq .btn-degrade[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #ffffff)); color: #fff; }
@@ -1003,7 +973,6 @@
 .mep-mq .ligne-effet-options .btn-degrade[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--accent-hover); background: linear-gradient(90deg, var(--accent-hover), color-mix(in srgb, var(--accent-hover) 62%, #ffffff)); color: #fff; }
 [data-theme="sombre"] .mep-mq .ligne-effet-options .btn-degrade[aria-pressed="true"]:hover:not(:disabled) { border-color: #2358b3; background: linear-gradient(90deg, #2358b3, #5b88de); color: #fff; }
 /* « Options supplementaires » : tout a droite de la ligne, a part des deux premiers boutons. */
-.mep-mq .ligne-autre-couleur > [data-mep-options-supp] { margin-left: auto; }
 /* « Degrade » inactif : le fond en degrade doit l'emporter sur le fond uni des boutons de la ligne. */
 .mep-mq .ligne-effet-options .btn-degrade:not([aria-pressed="true"]):not(:hover) { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, var(--bg-card)), color-mix(in srgb, var(--accent) 42%, var(--bg-card))); }
 /* ===== Familles de modeles Creatif : grands onglets (choix de Denis, 2026-10-08, option B) ===== */
@@ -1140,7 +1109,6 @@
 .mep-mq .vign-forme:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .mep-mq .gab-tiroir { flex: 0 0 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--accent-bg-subtle); }
 .mep-mq .gab-tiroir-tete { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.7rem; font-size: 0.875rem; }
-.mep-mq .gab-tiroir-modele { color: var(--text-muted, var(--text)); flex: 1 1 auto; }
 .mep-mq .gab-tiroir-choix { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .mep-mq .vign-forme { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text); border-radius: 9px; font-size: 0.88rem; cursor: pointer; }
 .mep-mq .vign-forme:hover { border-color: var(--accent); }
@@ -1172,9 +1140,8 @@
 [data-grands-boutons="1"] .mep-mq .gab-tiroir .vign-forme { padding: 0.55rem 0.9rem; font-size: 1rem; }
 /* Boutons plus grands : aucun texte de reglage sous 14 px (regle de l'essai grandsBoutons). */
 [data-grands-boutons="1"] .mep-mq .gab-tiroir-lib { font-size: 1rem; }
-[data-grands-boutons="1"] .mep-mq .gab-tiroir-note, [data-grands-boutons="1"] .mep-mq .gab-tiroir-edition, [data-grands-boutons="1"] .mep-mq .gab-sw-libre, [data-grands-boutons="1"] .mep-mq .gab-tiroir-tete { font-size: 1rem; }
+[data-grands-boutons="1"] .mep-mq .gab-tiroir-note, [data-grands-boutons="1"] .mep-mq .gab-sw-libre, [data-grands-boutons="1"] .mep-mq .gab-tiroir-tete { font-size: 1rem; }
 [data-grands-boutons="1"] .mep-mq .gab-sw { width: 38px; height: 38px; }
-.mep-mq .gab-tiroir-edition { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 0.45rem 0.6rem; border: 1px dashed var(--accent); border-radius: 9px; background: var(--bg-card); font-size: 0.875rem; }
 .mep-mq .gab-formes-corps { display: flex; flex-direction: column; gap: 0.5rem; }
 .mep-mq .gab-tiroir-rang { display: flex; flex-direction: column; gap: 0.25rem; }
 .mep-mq .gab-tiroir-lib { font-size: 0.875rem; font-weight: 700; }
@@ -1415,8 +1382,6 @@
 .mep-mq .ms-bulle[hidden] { display: none; }
 .mep-mq .ms-bulle ul { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.35rem; font-size: 0.9rem; }
 .mep-mq .ms-lien { border: 0; background: none; padding: 0; color: var(--accent-texte); font-weight: 600; text-decoration: underline; cursor: pointer; }
-.mep-mq .ms-message { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.6rem; padding: 0.5rem 0.7rem; border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; color: var(--text-strong); }
-.mep-mq .ms-message p { margin: 0; flex: 1 1 14rem; }
 /* Les trois boutons sur UNE ligne, telephone compris, icone seule : de et equerre se partagent la place, le retour est plus petit et un peu a l'ecart. */
 .mep-mq .ms-duo { display: grid; grid-template-columns: 1fr 1fr 3.6rem; gap: 6px; align-items: stretch; }
 .mep-mq .ms-gros, .mep-mq .ms-petit { min-width: 0; min-height: 3rem; border: 1px solid var(--accent); background: var(--bg-card); color: var(--accent-texte); border-radius: var(--radius); display: grid; place-items: center; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0; }
@@ -1524,14 +1489,13 @@
 }
 .mep-mq .ms-vig .vign-nom { font-size: 0.78rem; overflow-wrap: anywhere; hyphens: auto; }
 
-.mep-mq .ms-note-formes { margin: 0.5rem 0; padding: 0.5rem 0.7rem; border-left: 4px solid var(--accent); background: var(--accent-bg-subtle); border-radius: 8px; font-size: 0.9rem; color: var(--text); }
 
 .mep-mq .ms-presentation { margin-top: 0.7rem; }
-.mep-mq .ms-modes, .mep-mq .ms-fmodes { display: flex; gap: 0.35rem; }
-.mep-mq .ms-mode, .mep-mq .ms-fmode { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent-texte); font-weight: 700; font-size: 0.85rem; line-height: 1.2; border-radius: var(--radius); padding: 0.4rem 0.35rem; min-height: 2.6rem; cursor: pointer; }
-.mep-mq .ms-mode:hover, .mep-mq .ms-fmode:hover { background: var(--accent-bg-subtle); }
-.mep-mq .ms-mode.on, .mep-mq .ms-fmode.on { border: 2px solid var(--accent); background: var(--accent-bg-subtle); padding: calc(0.4rem - 1px) calc(0.35rem - 1px); }
-.mep-mq .ms-mode:focus-visible, .mep-mq .ms-fmode:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mep-mq .ms-modes { display: flex; gap: 0.35rem; }
+.mep-mq .ms-mode { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent-texte); font-weight: 700; font-size: 0.85rem; line-height: 1.2; border-radius: var(--radius); padding: 0.4rem 0.35rem; min-height: 2.6rem; cursor: pointer; }
+.mep-mq .ms-mode:hover { background: var(--accent-bg-subtle); }
+.mep-mq .ms-mode.on { border: 2px solid var(--accent); background: var(--accent-bg-subtle); padding: calc(0.4rem - 1px) calc(0.35rem - 1px); }
+.mep-mq .ms-mode:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .mep-mq .ms-i { margin-left: 0; font-weight: 700; font-family: Georgia, serif; font-style: italic; }
 .mep-mq .ms-bulle-pres { position: static; box-shadow: none; margin: 0 0 0.5rem; }
 .mep-mq .ms-bulle-pres ul { margin: 0; }
@@ -1590,7 +1554,6 @@
 /* ---- Carte « Formes geometriques » : Aucune / Figures / Composition (Denis, 09/12/2026, consignes 765 a 770) ---- */
 .mep-mq .ms-formes .ms-sous-titre { margin: 0.7rem 0 0.3rem; font-size: 0.92rem; }
 .mep-mq .ms-formes .ms-aide { margin: 0.4rem 0 0; }
-.mep-mq .ms-formes .ms-fmodes { margin-bottom: 0.2rem; }
 /* Defile d'images (comme les modeles) : la feuille miniature remplace le « mini » des modeles. */
 .mep-mq .ms-formes .ms-carte-tete { position: relative; }
 .mep-mq .ms-formes .ms-vig .ms-mini-feuille { margin-bottom: 0.2188rem; }
@@ -1602,8 +1565,6 @@
 .mep-mq .ms-fvigs .ms-mini-feuille { aspect-ratio: 4 / 3; }
 .mep-mq .ms-fvigs .ms-mini-zoom { aspect-ratio: 4 / 3; }
 .mep-mq .ms-fvigs .ms-mini-zoom .ms-mini-feuille { aspect-ratio: 794 / 1123; width: 170%; }
-.mep-mq .ms-exemples { display: flex; gap: 6px; margin: 0.3rem 0 0.5rem; align-items: center; }
-.mep-mq .ms-exemples svg { width: 34px; height: 34px; color: #2f6690; flex: 0 0 auto; }
 .mep-mq .ms-reglages-formes.ms-sans-filet { border-top: 0; margin-top: 0; padding-top: 0; }
 .mep-mq .ms-reglages-formes { border-top: 1px dashed var(--border-strong); margin-top: 0.6rem; padding-top: 0.4rem; }
 .mep-mq .ms-coins4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }

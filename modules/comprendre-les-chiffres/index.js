@@ -5339,10 +5339,12 @@ function _comprendreLesChiffresMaFicheDepuisCarte(carte) {
     var c = v.querySelector('.chiffre');
     if (c && c.getAttribute('data-source')) { sources.push(c.getAttribute('data-source')); }
   }
+  // Les prix : « en baisse » seul ferait croire qu’ils ont baissé. La fiche reprend la phrase de la carte (26/12/2026).
+  var phrase = carte.id === 'carte-inflation' ? _comprendreLesChiffresMaFichePropres(carte, '.comprendre-les-chiffres-indic-phrase')[0] : null;
   var question = _comprendreLesChiffresMaFicheNet(q.textContent), territoire = _comprendreLesChiffresLibelleNiveauCourt();
   return {
     cle: territoire + '|' + question, q: question, territoire: territoire,
-    valeur: resume || (_comprendreLesChiffresMaFicheNet(v.textContent) + (tendance ? ' (' + tendance + ')' : '')),
+    valeur: resume || (_comprendreLesChiffresMaFicheNet(v.textContent) + (phrase ? '. ' + _comprendreLesChiffresMaFicheNet(phrase.textContent) : (tendance ? ' (' + tendance + ')' : ''))),
     groupes: groupes,
     source: sources.slice(0, 2).join(' ; ')
   };

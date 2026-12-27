@@ -16,7 +16,7 @@ Document de reprise, destiné à permettre de continuer ce travail depuis un aut
 
 **Lire en premier : `docs/CHANTIER_VERIFICATION_TOTALE.md`** (liste à cocher, méthode, journal). Aucun film n'est tourné avant que tout le reste soit coché.
 
-**[EN COURS, 24/12/2026] « Au quotidien » dans la fiche métier (consigne 1070) `[effort : haut]`** : maquette validée, plan dans `docs/CHANTIER_METIERS_QUOTIDIEN_ET_PROPOSITIONS_2026-12-24.md`. Étapes 1 à 4 faites (Lexique, données, fiche, « Ce métier et vous » et enquête métier ; fermée au public : `AU_QUOTIDIEN_OUVERT`, visible en local). Salaires, offres et difficulté à recruter de France Travail branchés (1 911 métiers, consigne 1075) ; retour à l’emploi après formation, par domaine (consigne 1076). Reste : encadrés précis des métiers réglementés, étape 5 (assistant), étape 6 (recherche, journal, Nouveautés).
+**[CLOS LE 26/12/2026, confirmé par Denis ; pas mis en ligne] « Au quotidien » dans la fiche métier (consignes 1070 et 1111) : fiche complète avec un sommaire en haut, assistant, recherche, journal et Nouveautés faits. Reste : encadrés précis des métiers réglementés `[effort : haut]`, 42 fiches officielles douteuses à relire (`docs/RELECTURE_POINTS_A_VERIFIER_2026-12-25.html`). Plan : `docs/CHANTIER_METIERS_QUOTIDIEN_ET_PROPOSITIONS_2026-12-24.md`.
 
 **[24/12/2026] Clôture des tâches faite. La seule liste de ce qui reste est `docs/RESTE_A_FAIRE_2026-12-24.md`.** La vérification générale du 23 et du 24/12 est faite (`docs/CHANTIER_VERIFICATION_GENERALE_2026-12-23.md`) ; restent les décisions de Denis, puis les vidéos en dernier. Les blocs plus bas sont l’historique.
 

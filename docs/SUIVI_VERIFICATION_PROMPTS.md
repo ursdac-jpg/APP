@@ -242,7 +242,7 @@ Ordre : Entretien (2), Analyser ma candidature (4), Découvrir (4), Un CV plusie
 | Comprendre les chiffres, une question précise | 17 (bloc de chiffres non lisible par l'application : série sur plusieurs lignes, balise fermante écrite avec des espaces) | 18,5 | Le format du bloc est décrit en toutes lettres (une ligne par champ, série sur une seule ligne, balises sans espace) | **Fait** |
 | Comprendre les chiffres, panorama (sujets) | 18,5 | 18,5 | Rien | **Fait** |
 | Comprendre les chiffres, panorama (chiffres par sujet) | 19 | 19 | Rien (valeurs datées et sourcées, « à vérifier » quand le chiffre manquait) | **Fait** |
-| Les aides (message vers l'assistant) | 17,5 (l'assistant tutoyait et posait cinq questions d'un coup) | 19 | « deux questions au maximum à la fois, puis attends mes réponses » et « Vouvoie-moi » | **Fait** |
+| Les aides (message vers l'assistant) | 17,5 (l'assistant tutoyait et posait cinq questions d'un coup) | 19 | « deux questions au maximum à la fois, puis attends mes réponses » et « Vouvoie-moi » | **Fait** |
 | Bien utiliser l’IA, modèle 1 (mail de candidature ou d’immersion) | 17 (« je serais heureux » : le genre était supposé) | 19 | exemple « j’aimerais échanger avec vous plutôt que je serais heureux » ajouté à la consigne sur le genre | **Fait** |
 | Bien utiliser l’IA, modèle 2 (CV et offre) | 19 | 19 | rien | **Fait** |
 | Bien utiliser l’IA, modèle 3 (expliquer un trou dans le parcours) | 16,5 (« m’a amené » : genre supposé) | 18,5 | consigne sur le genre ajoutée au bloc « trou » | **Fait** |
@@ -259,3 +259,70 @@ Ordre : Entretien (2), Analyser ma candidature (4), Découvrir (4), Un CV plusie
 | Bien utiliser l’IA, exemple « ses questions d’abord » | 18 (commence bien par les questions du domaine 1, sans conseil) | 18 | rien : texte donné tel quel par Denis (consigne 609), non modifié | **Fait** |
 | Bien utiliser l’IA, blocs communs (bien-utiliser-blocs.md) | couverts par les 13 modèles ci-dessus |  | rien | **Fait** |
 | Lettres : lettre, lettre-co, extraction-cv-lettre, ucpm-lettres, ucpm-lettres-retravail | non notés |  | chantier des lettres fermé par Denis le 17/12/2026 | **Non traités** |
+
+
+## 25 et 26/12/2026 : profil difficile (ChatGPT sans compte, personnes fictives)
+
+| Prompt | Avant | Après | Reste |
+|---|---|---|---|
+| `entretien-accueil.md` | 17 (permis indispensable à peine signalé, période depuis 2024 sans question, cas pratique passe-partout) | 19 | Périodes pas rangées de la plus récente à la plus ancienne ; une faute d'accord |
+| `lettre-relecture.md` | 16 (« jamais en magasin » écrit dans la lettre, particulière nommée) | 18,5 (première phrase : poste et entreprise, ajoutée le 26/12 avec l'accord de Denis) | « Je serais heureuse » : une émotion non dite |
+
+Nouvel essai sans la consigne cachée (déjà essayée, jamais suivie). Seul le profil difficile a été rejoué, pas tous les profils habituels.
+
+## 26/12/2026 : cas difficiles (presque vide, très long, contradictoire), sans consigne cachée
+
+Personnes entièrement fictives, ChatGPT sans compte, une conversation neuve par essai, demandes construites par le code réel (`docs/essais_prompts/difficiles/profils.js`). Grille sur 20 ci-dessus, note de 18 au moins.
+
+| Demande | Cas | Note | Réserve constatée (non corrigée) |
+|---|---|---|---|
+| Vérification du CV face à une offre (`ats.md`) | CV très long, offre de directeur | 18 | « recrutement » rapproché des plannings de 8 personnes avec un « si » |
+| Vérification du CV face à une offre (`ats.md`) | CV d'une ligne, offre de directeur | 19 | aucune |
+| Regard d'un recruteur | CV d'une ligne | 19,5 | aucune |
+| Regard d'un recruteur | CV très long | 19 | une phrase rassurante sur les expériences placée dans une piste |
+| Regard extérieur (`regard-exterieur.md`) | 12 notes qui se contredisent | 18,5 | le découvert bancaire n'est pas classé parmi les freins (« alimentaire » ou « dettes ») |
+| Comparer mes pistes, détection (`comparer-detection.md`) | récit dicté qui se contredit | 18,5 | « je ne peux pas rester sans salaire » laissé hors des pistes au lieu d'un frein |
+| Bien utiliser l'IA, modèle 4 (courrier) | courrier long, deux montants | 19 | « seul » : genre supposé dans la dernière phrase |
+| Bien utiliser l'IA, demande libre | « ça va pas avec les papiers » | 18,5 | la demande garde « une à deux phrases par point » alors qu'aucun point n'est listé ; la réponse reste juste |
+| Cohérence de mon dossier (`coherence-transversale`) | CV et lettre contradictoires (permis, dix ans de vente, dates impossibles) | 18 | les dates « 2024 - 2019 » ne sont pas relevées (l'application les signale avant l'envoi) |
+| Analyser ma candidature (`bilan`) | offre exigeant le permis D, CV d'une ligne sans permis | 18,5 | le casier judiciaire demandé par l'offre n'est pas repris |
+| Mon plan (`mon-plan.md`) | logement, dos, alcool écrits par la personne | 19 | aucune |
+| Ce qui compte pour moi (`ce-qui-revient.md`) | français parlé, quatre cartes | 18 | une phrase mal tournée ; « fatiguée mais contente » réduit à « la fatigue » |
+| Un CV, plusieurs métiers, métiers proches (`ucpm-metiers.md`) | CV de trois lignes avec une limite de santé, 2 essais avant, 2 après | 16 puis 17, **18,5 après correction** (26/12, consigne 1121) | plus aucune limite citée ni expérience inventée ; la durée « 2 ans » sert de second élément |
+| Explorer les métiers, lecture d'un chemin (`interpretation-chemin-actions.md`) | deux choix, phrase écrite vite | 19 | la phrase de la personne est recopiée avec ses fautes (voulu par la demande) |
+| Explorer les métiers, Ma synthèse (`ma-synthese.md`), deux parties | un seul passage rempli, sans parcours | 18,5 | « la liste reste toutefois large » alors qu'un seul métier est retenu |
+| Un CV, plusieurs métiers, accroches (`ucpm-accroches.md`) | un seul fait dans le CV (« menage ») | **17, puis 17,5** après deux précisions (26/12, consigne 1121) | toujours du remplissage (« entretien » après « ménage ») : avec un seul mot sur le CV, la demande ne peut guère faire mieux |
+| Un CV, plusieurs métiers, feuille d'entretien (`ucpm-preparation.md`) | même profil d'un seul fait, sans lettre ni période | 18 | « ce qui vous plaît dans le ménage » suppose un goût ; les points « à mettre en avant » se répètent |
+| Bien utiliser l'IA, modèle 1 (mail de candidature) | « femme de menage », 4 ans sans travail | 17, **18,5 après correction** (26/12, consigne 1121) | le mail ne parle plus au masculin ; deux phrases proches (« je vous adresse ma candidature », « je vous propose donc ma candidature ») |
+| Bien utiliser l'IA, modèle 2 (CV et offre) | CV de deux lignes | 18 | un point « à améliorer » de remplissage (type de contrat) |
+| Bien utiliser l'IA, modèle 3 (entretien blanc) | 6 ans sans travail, maladie | 19 | aucune, aucune question sur la santé |
+| Bien utiliser l'IA, modèle 5 (répondre à l'administration) | pièce manquante non nommée, 3 mois d'attente | 19 | aucune |
+| Bien utiliser l'IA, modèle 6 (mail poli) | absence un samedi, message écrit vite | 18,5 | « Madame, Monsieur » pour écrire à son patron |
+| Bien utiliser l'IA, modèle 7 (reformuler) | texte plein de fautes, accident | 19 | aucune |
+| Bien utiliser l'IA, modèle 8 (expliquer un mot) | « solde de tout compte » | 18 | ne dit pas qu'une signature vaut reçu et se conteste dans un délai |
+| Bien utiliser l'IA, modèle 9 (préparer un rendez-vous) | allocation en baisse de 200 euros | 18,5 | réponse longue |
+| Bien utiliser l'IA, modèle 10 (synthèse de notes) | impayés, sommeil, pas de permis | 19 | aucune |
+| Bien utiliser l'IA, modèle 11 (compte rendu) | notes d'entretien décousues | 19 | avec des notes d'atelier sous le choix « compte rendu d'entretien », l'écart n'est pas signalé |
+| Bien utiliser l'IA, modèle 12 (version simple) | courrier long, deux montants | 18 | la référence du dossier devient « [numéro de référence] » |
+| Bien utiliser l'IA, modèle 13 (atelier) | débutants en français, aucun matériel, 2 h | 18,5 | réponse longue ; addition à 120 minutes vérifiée |
+| Explorer les métiers, chemin « chercher un métier » (`interpretation-chemin-metier.md`) | deux choix, mots écrits vite | 19 | aucune |
+| Explorer les métiers, questionnaire (`interpretation-chemin-q.md`) | peu de réponses au questionnaire | 18,5 | aucune conclusion tirée, comme attendu |
+| Entraînement à l'entretien par dialogue (`entretien-preparation`, 26/12) | langage parlé, période sans emploi, arrêt au milieu | 18,5 | questions générales (situation familiale, prétentions) dans la fiche finale |
+| Lecture d'un CV (`extraction-cv.md`, 26/12) | CV de trois lignes | 19 | la phrase « je cherche du travail » reprise comme accroche |
+| Reformuler mon CV (`reformuler-cv.md`, 26/12) | dates impossibles (fin avant le début, bac en 2027) | **19** (26/12, consigne 1121) | la note de 17 était fausse : l'application pose elle-même la question sur la fin avant le début ; seule la mission de remplissage était un défaut, elle a disparu |
+| Le CV (`cv.md`, 26/12) | presque vide, une aide chez un oncle | 18 | « participation régulière » que la personne n'a pas dite (début de réponse seulement relu) |
+| CV, missions choisies par la personne (`cv-choix-personne.md`, 26/12) | arrêt, fatigue, mots écrits vite | 18,5 | la qualité « persévérance » repose sur peu |
+| CV, rien de choisi (`cv-missions-sans-lien.md`, 26/12) | reconversion vers la réparation de vélos | 19 | aucune |
+| Analyser, formulation d’une recommandation (`bilan-v2.md`, 26/12) | libre-service vers rayon jardin | 18,5 | rejouée avec la nouvelle règle ; ligne poste et employeur répétée, retirée par l’application |
+| Analyser, plusieurs formulations (`bilan-v2-lot.md`, 26/12) | même personne, quatre recommandations | 16 puis **18,5** | règle « s’imprime telle quelle » ajoutée (accord de Denis) : plus de condition, les points non confirmés passent en questions |
+| Analyser, titre et accroches (`bilan-titre-accroche.md`, 26/12) | deux lignes de CV | 18 | une phrase redondante |
+| Cohérence, entraînement à l’entretien (`coherence-transversale-entretien.md`, 26/12) | réponses écrites vite, une réponse vide | 19 | aucune, deux tours joués |
+| Regard extérieur, aller plus loin (`regard-exterieur-approfondissement.md`, 26/12) | garde d’enfants, mission arrêtée | 18,5 | aucune |
+| Comparer, collecte (`comparer-collecte.md`, 26/12) | conducteur de bus sans permis, aide à domicile, intérim | 18 | chiffres et liens donnés par ChatGPT non vérifiés |
+| Comparer, informations à chiffrer (`comparer-meme-categorie.md`, 26/12) | valeurs en mots | 18,5 | un maximum donné sans minimum, que l’application écarte |
+| Comparer, dans le temps (`comparer-situations.md`, 26/12) | mêmes pistes | 19 | réponse très longue |
+| Comparer, aller plus loin (`comparer-aller-plus-loin.md`, 26/12) | mêmes pistes | 19 | la difficulté de santé n’était pas transmise dans cet essai |
+| Recherche d’offres (`parMetierCalcul.js`, 26/12) | soigneur animalier à Saint-Junien | 18,5 | annonces incertaines bien mises « à vérifier » ; liens non vérifiés |
+| Recherche d’offres, plusieurs métiers (`ucpm-offres.md`, 26/12) | agente d’entretien et cariste en Dordogne | 19 | liens non vérifiés |
+
+Défaut trouvé pendant ces essais et corrigé : « Les mots de votre CV » envoyait à l'assistant les titres de travail du fichier (`ERREURS_ET_BUGS.md`, 26/12/2026).

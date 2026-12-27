@@ -16,7 +16,7 @@ const PAGES = ['accueil', 'resultats', 'creer-cv', 'reprendre-cv', 'cv-mon-assis
     p.on('pageerror', (e) => erreurs.push(e.message.slice(0, 200)));
     for (const page of PAGES) {
       erreurs.length = 0;
-      await p.goto('http://app.local/index.html', { timeout: 90000 }); await p.waitForTimeout(1200);
+      await p.goto('http://app.local/index.html', { timeout: 90000 }); await p.waitForFunction(() => typeof dossier !== 'undefined' && typeof naviguerVers === 'function', null, { timeout: 90000 }); await p.waitForTimeout(1200);
       await p.evaluate(([page, d]) => { if (d) { Object.assign(dossier, d); dossier.dernierDocumentPrepare = 'cv'; } naviguerVers(page); }, [page, d]);
       await p.waitForTimeout(1500);
       const info = await p.evaluate(() => ({ route: pageActuelle, ampoule: !!document.getElementById('btnAide') && document.getElementById('btnAide').getClientRects().length > 0 }));

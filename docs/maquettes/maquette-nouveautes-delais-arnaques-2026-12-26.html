@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : délais et arnaques dans les Nouveautés</title>
+<!-- Maquette (26/12/2026, consigne 1118) : la VRAIE application est chargée dans le cadre, puis les deux parties y sont ajoutées.
+     Les listes, les cartes, les rubriques et la lecture des fiches sont celles de l'application. Rien n'est changé dans l'application.
+     À ouvrir par le serveur local. Les dates d'ajout viennent de l'historique du projet (donc réelles). -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: system-ui, "Segoe UI", sans-serif; background: #e5e7eb; color: #111827; }
+  body { display: flex; flex-direction: column; }
+  #panneau { background: #111827; color: #fff; padding: .5rem 2.8rem .5rem .8rem; position: relative; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-items: center; }
+  #panneau label { font-size: .82rem; font-weight: 700; display: flex; gap: .35rem; align-items: center; }
+  #panneau select { font: inherit; padding: .2rem .35rem; border-radius: 6px; max-width: 100%; }
+  #fermer { position: absolute; top: .35rem; right: .5rem; width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid #fff; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+  #rouvrir { position: fixed; right: .6rem; bottom: 4.5rem; z-index: 5; padding: .5rem .8rem; border-radius: 999px; border: 0; background: #111827; color: #fff; font-weight: 700; cursor: pointer; }
+  [hidden] { display: none !important; }
+  #zone { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  iframe { border: 0; width: 100%; height: 100%; background: #fff; }
+  #zone.tel iframe { width: 390px; border: 8px solid #111827; border-radius: 28px; }
+  #panne { margin: 2rem; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<div id="panneau">
+  <label>Partie <select id="partie">
+    <option value="delais">Délais à ne pas rater</option>
+    <option value="arnaques">Alertes arnaques</option>
+    <option value="choix">Arrivée sur la page</option>
+  </select></label>
+  <label>Écran <select id="ecran"><option value="ordi">Ordinateur</option><option value="tel">Téléphone</option></select></label>
+  <label>Couleurs <select id="theme"><option value="clair">Clair</option><option value="sombre">Sombre</option></select></label>
+  <label>Couleur des délais <select id="nuance"><option value="orange">Orange soutenu (recommandé)</option><option value="caramel">Caramel</option></select></label>
+  <label>Dans « Tout » <select id="ordre">
+    <option value="liste">Ordre habituel, avec la marque « Nouveau » (recommandé)</option>
+    <option value="neufs">Les nouveaux d'abord</option>
+  </select></label>
+  <button type="button" id="fermer" aria-label="Fermer les réglages de la maquette">✕</button>
+</div>
+<button type="button" id="rouvrir" hidden>Réglages de la maquette</button>
+<div id="zone"><iframe id="appli" src="../../index.html" title="Application, avec les deux parties ajoutées"></iframe></div>
+<p id="panne" hidden>Cette maquette doit être ouverte par le serveur local de l'application, et non d'un double-clic sur le fichier.</p>
+
+<script>
+(function () {
+  var DATES = {"delais": {"Vous êtes inscrit à France Travail": "2026-12-26", "Votre contrat est terminé et vous demandez l’allocation chômage": "2026-12-26", "Pendant un contrat de sécurisation professionnelle, vous reprenez un emploi": "2026-12-26", "Vous êtes licencié pour motif économique et un contrat de sécurisation professionnelle vous est proposé": "2026-12-19", "Vous avez signé le reçu pour solde de tout compte": "2026-12-26", "Vous avez signé une rupture conventionnelle": "2026-12-26", "Vous démissionnez pour une reconversion et la commission a rendu sa décision": "2026-12-26", "Vous reprenez un emploi loin de chez vous": "2026-12-26", "Vous êtes en arrêt maladie": "2026-12-26", "La MDPH refuse votre demande": "2026-12-26", "Vous avez un accident au travail": "2026-12-26", "Vous avez la complémentaire santé solidaire": "2026-12-26", "France Travail vous demande de rembourser un trop-perçu": "2026-12-26", "Vous n'êtes pas d'accord avec l'avis du médecin du travail": "2026-11-05", "Vous n’êtes pas d’accord avec la décision d’une administration": "2026-12-26", "Vous avez un litige avec votre employeur": "2026-11-05", "Vous avez signé un crédit à la consommation": "2026-12-26", "La Banque de France vous a désigné une banque pour ouvrir un compte": "2026-12-26", "Votre dossier de surendettement est jugé irrecevable": "2026-12-26", "Un proche qui travaillait ou était indemnisé est décédé": "2026-12-26", "Vous prenez le congé de paternité": "2026-12-26", "Vous reprenez un emploi ou entrez en formation et vous avez des frais de garde d'enfant": "2026-11-05", "Un enfant est né ou arrivé dans votre foyer": "2026-11-05", "Vous êtes en alternance, vous avez moins de 30 ans et vous payez un loyer": "2026-12-26", "Vous avez déménagé et vous avez au moins trois enfants à charge": "2026-12-26", "Votre demande de logement prioritaire (DALO) est refusée, ou reconnue sans proposition de logement": "2026-11-05", "Vous arrêtez votre activité d’indépendant": "2026-12-26", "Vous créez une micro-entreprise": "2026-11-05", "Vous voulez suivre une longue formation en une fois, à temps plein, avec un projet de transition professionnelle": "2026-11-05", "Entre 67 et 70 ans, votre employeur vous demande si vous voulez partir à la retraite": "2026-12-26", "Vous avez un permis de conduire d’un pays hors Union européenne": "2026-12-26", "Votre visa de long séjour qui vaut titre de séjour se termine": "2026-12-26", "Vous arrivez en France avec un visa de long séjour qui vaut titre de séjour": "2026-12-26"}, "dates": {"Ancienne carte d’invalidité ou de stationnement": "2026-12-26", "Vous n’avez pas reçu le chèque énergie 2026 et vous pensez y avoir droit": "2026-12-26", "Aide carburant pour les longs trajets de travail": "2026-12-26", "Haute-Vienne, enfant en 3e : aide Shake@do.87 pour le sport et la culture": "2026-12-26"}};
+  var cadre = document.getElementById('appli');
+  var champ = function (id) { return document.getElementById(id); };
+  var app = function () { return cadre.contentWindow; };
+  var doc = function () { return cadre.contentDocument; };
+
+  var PARTIES = {
+    delais: { icone: 'bi-hourglass-split', titre: 'Délais à ne pas rater', nom: 'délai', fem: false,
+      explication: 'Le temps qu’il vous reste pour agir sans perdre un droit : contester, demander, déclarer. Les dates à ne pas manquer sont en tête, puis les délais du plus court au plus long, triés selon votre situation.',
+      phrases: { tout: 'Les dates à venir en tête, puis les délais du plus court au plus long.', nouveau: 'Ajouté ou changé ici depuis moins de 7 jours.' } },
+    arnaques: { icone: 'bi-shield-exclamation', titre: 'Alertes arnaques', nom: 'piège', fem: false,
+      explication: 'Les pièges du moment : faux messages, faux appels, fausses offres. Un exemple pour les reconnaître, les gestes à avoir, et quoi faire si c’est déjà arrivé.',
+      phrases: { tout: 'Les pièges à connaître, avec un exemple et ce qu’il faut faire.', nouveau: 'Ajouté ici depuis moins de 7 jours.' } }
+  };
+  function neufsFiltres() { return { onglet: 'tout', montrer: 'tout', theme: '', q: '', plie: true }; }
+  var etat = { actif: null, vus: { delais: false, arnaques: false }, f: { delais: neufsFiltres(), arnaques: neufsFiltres() }, pasVus: { delais: null, arnaques: null } };
+
+  var STYLE = ':root{--mq-d-fond:#ffe0c2;--mq-d-trait:#d45f08;--mq-d-fort:#963a04}[data-theme="sombre"]{--mq-d-fond:#45380a;--mq-d-trait:#f5cd2f;--mq-d-fort:#ffe27a}' +
+    ':root[data-mq-nuance="caramel"]{--mq-d-fond:#f0d59c;--mq-d-trait:#8a5a00;--mq-d-fort:#654100}:root[data-mq-nuance="caramel"][data-theme="sombre"]{--mq-d-fond:#54400f;--mq-d-trait:#c79a2b;--mq-d-fort:#f7d27c}' +
+    '.cc-date{border-color:var(--mq-d-trait)!important}.cc-date-reste{color:var(--mq-d-fort)!important}#nvTitrePage .bi-hourglass-split{color:var(--mq-d-fort)}' +
+    '.mq-rac{max-width:46rem;margin:-.4rem auto 1.1rem}.mq-rac>p{margin:0 0 .35rem;text-align:center;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted)}' +
+    '.mq-rang{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mq-btn{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.4rem .7rem;border:2px solid;border-radius:.7rem;font-weight:700;line-height:1.2;color:var(--text-strong);cursor:pointer}' +
+    '.mq-btn i{font-size:1.4rem;flex:none}.mq-btn--delais{border-color:var(--mq-d-trait);background:var(--mq-d-fond)}.mq-btn--delais i{color:var(--mq-d-fort)}.mq-btn--arnaques{border-color:var(--danger);background:var(--danger-bg-subtle)}.mq-btn--arnaques i{color:var(--danger)}' +
+    '.mq-btn[aria-selected="true"]{box-shadow:0 0 0 3px var(--accent)}.mq-n{min-width:1.7rem;padding:0 .4rem;border-radius:999px;background:var(--bg-card);border:2px solid currentColor;font-size:.85rem;text-align:center}' +
+    '.mq-marque{display:inline-block;margin:0 0 .3rem}.mq-neuf-bord{outline:3px solid var(--success,#198754);outline-offset:-1px}' +
+    '.mq-lire{margin-top:.5rem;width:100%;text-align:left}.mq-lire>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:999px;color:var(--accent-texte);font-weight:600;background:var(--bg-card)}' +
+    '.mq-lire>summary::-webkit-details-marker{display:none}.mq-film .vm-bouton{cursor:default;opacity:.75}.mq-bas{text-align:center;margin:1.4rem 0 .6rem}';
+
+  function auj() { return app()._nvAujIso(); }
+  function neuf(date) { if (!date) { return false; } var j = app().nvJoursEntreIso(date, auj()); return j >= 0 && j < 7; }
+  function estNeuf(cle, x) {
+    if (cle === 'arnaques') { return neuf(x.ajoutee); }
+    var date = x.jusqu_au ? DATES.dates[x.situation] : DATES.delais[x.situation];
+    return date === undefined ? true : neuf(date);   // absent de l'historique : ajouté depuis la création de la maquette
+  }
+  function tout(cle) { var w = app(); return cle === 'delais' ? w.__mqDelais.concat(w._comprendreLeCadreDatesDuMoment()) : w.__mqArnaques; }
+  function nbNeufs(cle) { return tout(cle).filter(function (x) { return estNeuf(cle, x); }).length; }
+  function aCompter(cle) { return etat.vus[cle] ? 0 : nbNeufs(cle); }
+
+  function htmlEntrees() {
+    return '<div class="mq-rac" data-mq><p>Pour ne rien rater</p><div class="mq-rang">' + Object.keys(PARTIES).map(function (cle) {
+      var p = PARTIES[cle], n = aCompter(cle);
+      return '<button type="button" class="mq-btn mq-btn--' + cle + '" role="tab" data-mq-entree="' + cle + '" aria-selected="' + (etat.actif === cle) + '"><i class="bi ' + p.icone + '" aria-hidden="true"></i><span>' + p.titre + '</span>' + (n ? '<span class="mq-n" aria-label="' + n + ' récents">' + n + '</span>' : '') + '</button>';
+    }).join('') + '</div></div>';
+  }
+
+  function poserEntrees() {
+    var d = doc(), page = d.querySelector('.nv-page');
+    if (!page) { return; }
+    var ancien = d.querySelector('.mq-rac');
+    if (ancien) { ancien.remove(); }
+    page.querySelector('.nv-entrees').insertAdjacentHTML('afterend', htmlEntrees());
+    Array.prototype.forEach.call(d.querySelectorAll('[data-mq-entree]'), function (b) {
+      b.addEventListener('click', function () { champ('partie').value = b.getAttribute('data-mq-entree'); ouvrir(b.getAttribute('data-mq-entree')); });
+    });
+  }
+
+  // Les textes de la page d'arrivée : six parties au lieu de quatre.
+  function completerArrivee() {
+    var d = doc(), zone = d.getElementById('nvPanneau'), intro = zone && zone.querySelector('.nv-intro');
+    if (!intro || zone.querySelector('[data-mq-explic]')) { return; }
+    intro.innerHTML = 'Cette page a six parties. Choisissez celle qui vous intéresse avec les boutons ci-dessus, ou en cliquant sur sa présentation ci-dessous. <strong>Chaque partie a son film</strong>, juste sous la ligne « Nouveautés ».';
+    var neufRang = zone.querySelector('#nvNeuf');
+    Object.keys(PARTIES).forEach(function (cle) {
+      var p = PARTIES[cle];
+      neufRang.insertAdjacentHTML('beforebegin', '<button type="button" class="nv-explic" style="border-left-color:var(' + (cle === 'delais' ? '--mq-d-trait' : '--danger') + ')" data-mq-explic="' + cle + '"><span class="nv-explic-titre"><i class="bi ' + p.icone + '" aria-hidden="true"></i> ' + p.titre + '<span class="nv-explic-ouvrir">Ouvrir <i class="bi bi-chevron-right" aria-hidden="true"></i></span></span><span class="nv-explic-texte">' + p.explication + '</span></button>');
+    });
+    Array.prototype.forEach.call(zone.querySelectorAll('[data-mq-explic]'), function (b) {
+      b.addEventListener('click', function () { champ('partie').value = b.getAttribute('data-mq-explic'); ouvrir(b.getAttribute('data-mq-explic')); doc().querySelector('.nv-entrees').scrollIntoView({ block: 'start' }); });
+    });
+  }
+
+  // La liste des cartes : les fonctions de l'application, sur les seuls éléments voulus, puis la marque « Nouveau ».
+  function cartes(cle, elements) {
+    var w = app(), f = etat.f[cle], garde, html;
+    if (cle === 'delais') {
+      garde = w._comprendreLeCadreDelais; w._comprendreLeCadreDelais = elements; w._comprendreLeCadreFiltreDelais = '';
+      html = w._comprendreLeCadreRenduListeDelais(); w._comprendreLeCadreDelais = garde;
+    } else {
+      garde = w._comprendreLeCadreArnaques; w._comprendreLeCadreArnaques = elements; w._comprendreLeCadreFiltreArnaques = '';
+      html = w._comprendreLeCadreRenduListeArnaques(); w._comprendreLeCadreArnaques = garde;
+    }
+    return html;
+  }
+
+  function filtrer(cle, liste) {
+    var w = app(), f = etat.f[cle];
+    return liste.filter(function (x) {
+      if (f.onglet === 'nouveau' && !estNeuf(cle, x)) { return false; }
+      if (f.montrer === 'nonvus' && !(etat.pasVus[cle] && estNeuf(cle, x))) { return false; }
+      if (cle === 'delais' && f.theme && !x.jusqu_au && x.theme !== f.theme) { return false; }
+      if (cle === 'arnaques' && f.theme && x.theme !== f.theme) { return false; }
+      return w.nvTexteContient([x.situation, x.resume, x.quand, x.theme, x.titre, x.sePasse, x.reconnaitre, x.quoiFaire, x.exemple].filter(Boolean).join(' '), f.q);
+    });
+  }
+
+  function marquer(zone, cle, liste, selecteur, titre, nomDe) {
+    Array.prototype.forEach.call(zone.querySelectorAll(selecteur), function (carte) {
+      var h = carte.querySelector(titre).textContent.trim();
+      var x = liste.filter(function (e) { return nomDe(e) === h; })[0];
+      if (x && estNeuf(cle, x)) {
+        var marque = '<span class="comprendre-le-cadre-chg-nouveau mq-marque"><i class="bi bi-stars" aria-hidden="true"></i> Nouveau</span>';
+        var dedans = carte.querySelector('.cc-arnaque-dedans');
+        if (dedans) { dedans.insertAdjacentHTML('afterbegin', '<div>' + marque + '</div>'); }
+        else { carte.querySelector(titre).insertAdjacentHTML('beforebegin', '<div>' + marque + '</div>'); }
+      }
+    });
+  }
+
+  // « Lire la fiche » : la fiche s'ouvre ici, sous la carte, comme pour « Droits et règles ».
+  function lireSurPlace(zone, cle) {
+    var w = app(), d = doc();
+    Array.prototype.forEach.call(zone.querySelectorAll('[data-comprendre-le-cadre-delai-fiche]'), function (b) {
+      var ref = b.getAttribute('data-comprendre-le-cadre-delai-fiche').split('|');
+      var det = d.createElement('details');
+      det.className = 'mq-lire';
+      det.setAttribute('data-cc-fiche', ref[1]); det.setAttribute('data-cc-rayon', ref[0]); det.setAttribute('data-cc-date', ''); det.setAttribute('data-cc-nouvelle', '0');
+      det.innerHTML = '<summary><i class="bi bi-journal-text" aria-hidden="true"></i> ' + b.textContent.trim() + ' <i class="bi bi-chevron-down" aria-hidden="true"></i></summary><div data-cc-fiche-corps><p class="text-muted mt-2">Chargement...</p></div>';
+      var hote = b.closest('.cc-delai-corps, .cc-date, .cc-urgence-dedans') || b.parentNode;
+      b.remove(); hote.appendChild(det);
+    });
+    w.comprendreLeCadreBrancherElements(zone, { label: 'Nouveautés', route: 'nouveautes', retour: function () { w.nvOuvrirEntree('choix'); setTimeout(function () { ouvrir(cle); }, 200); } });
+  }
+
+  function dessiner(cle) {
+    var w = app(), d = doc(), f = etat.f[cle], p = PARTIES[cle], zone = d.getElementById('nvPanneau');
+    var liste = cle === 'delais' ? w.__mqDelais : w.__mqArnaques;
+    var trouves = filtrer(cle, liste);
+    var dates = cle === 'delais' ? filtrer(cle, w._comprendreLeCadreDatesDuMoment()) : [];
+    var familles = cle === 'delais'
+      ? w._comprendreLeCadreGrouperDelais(w.__mqDelais).map(function (g) { return { cle: g.theme, libelle: g.theme }; })
+      : w.COMPRENDRE_LE_CADRE_THEMES_ARNAQUES.filter(function (t) { return w.__mqArnaques.some(function (a) { return a.theme === t.cle; }); });
+    var total = tout(cle).length, nTrouves = trouves.length + dates.length, nPasVus = etat.pasVus[cle] ? nbNeufs(cle) : 0;
+    var parDefaut = f.montrer === 'tout' && !f.theme && !f.q;
+    var mot = p.nom + (nTrouves > 1 ? 's' : '');
+
+    var barre = '<div class="nv-filtres' + (f.plie ? ' nv-plie' : '') + '" role="group" aria-label="Filtrer">' +
+      '<div class="nv-f-tete"><div class="nv-filtres-titre"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrer</div>' +
+      '<button type="button" class="nv-f-plier" id="nvPlier" aria-expanded="' + !f.plie + '"><i class="bi ' + (f.plie ? 'bi-funnel-fill' : 'bi-chevron-up') + '" aria-hidden="true"></i> ' + (f.plie ? 'Filtres' : 'Replier') + '</button></div>' +
+      '<div class="nv-f-corps"' + (f.plie ? ' hidden' : '') + '><div class="nv-f-rang"><span class="nv-f-lib">Afficher</span>' +
+        [['tout', 'Tout', total], ['nonvus', 'Ce que je n’ai pas encore vu', nPasVus]].map(function (o) { return '<button type="button" class="nv-f-btn" aria-pressed="' + (f.montrer === o[0]) + '" data-mq-montrer="' + o[0] + '"' + (!o[2] ? ' disabled' : '') + '>' + o[1] + '<span class="nv-f-n">' + o[2] + '</span></button>'; }).join('') + '</div></div>' +
+      '<div class="nv-f-resultat nv-f-resultat--3"><span aria-live="polite"><strong>' + nTrouves + '</strong> ' + mot + ' trouvé' + (nTrouves > 1 ? 's' : '') + ' sur ' + total + '</span>' +
+        w._nvChampRecherche(f.q, cle === 'delais' ? 'Chercher un mot (arrêt, loyer, recours…)' : 'Chercher un mot (SMS, banque, colis…)', 'Chercher dans cette partie') +
+        '<button type="button" class="nv-f-reinit" data-mq-reinit="1"' + (parDefaut ? ' hidden' : '') + '><i class="bi bi-x-circle" aria-hidden="true"></i> Tout réinitialiser</button></div></div>';
+
+    var listeHtml;
+    if (champ('ordre').value === 'neufs' && f.onglet === 'tout') {
+      var a = trouves.filter(function (x) { return estNeuf(cle, x); }), b = trouves.filter(function (x) { return !estNeuf(cle, x); });
+      listeHtml = cartes(cle, a) + cartes(cle, b);
+    } else { listeHtml = cartes(cle, trouves); }
+
+    var datesHtml = '';
+    if (dates.length) {
+      var garde = w._comprendreLeCadreDates; w._comprendreLeCadreDates = dates; datesHtml = w._comprendreLeCadreRenduDates(); w._comprendreLeCadreDates = garde;
+    }
+    var reflexes = '';
+    if (cle === 'arnaques') {
+      var r = function (i, t, s) { return '<div class="cc-reflexe"><i class="bi ' + i + '" aria-hidden="true"></i><strong>' + t + '</strong><span>' + s + '</span></div>'; };
+      reflexes = '<div class="cc-reflexes">' + r('bi-hand-index', 'Je ne clique pas', 'sur un lien reçu') + r('bi-lock', 'Je ne donne rien', 'ni code, ni argent') + r('bi-search', 'Je vérifie moi-même', 'sur le site officiel') + '</div>' + w._comprendreLeCadreRenduUrgence();
+    }
+
+    var signaler = w._nvSignaler(p.titre + ' (nouveautes)', '', true);
+    zone.innerHTML = w._nvTeteHtml(cle, f.onglet, nbNeufs(cle), null, signaler, undefined, undefined, total) + barre + reflexes + datesHtml +
+      '<h2 class="cc-titre2">' + (cle === 'delais' ? 'Que vous arrive-t-il ?' : 'Reconnaître le piège') + '</h2>' +
+      '<div class="cc-puces">' + w._comprendreLeCadreRenduPuces(familles, f.theme, cle === 'delais' ? 'Tout' : 'Toutes') + '</div>' +
+      '<div data-mq-liste>' + (listeHtml || (datesHtml ? '' : '<div class="nv-vide"><p class="mb-2"><strong>Rien ne correspond à ce filtre.</strong></p><button type="button" class="nv-btn-ovale" data-mq-reinit="1"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout afficher</button></div>')) + '</div>' +
+      '<p class="mq-bas"><button type="button" class="nv-btn-ovale" data-mq-cadre="1"><i class="bi bi-journal-text" aria-hidden="true"></i> Voir aussi dans « Comprendre le cadre »</button></p>';
+
+    marquer(zone, cle, liste, '.cc-delai, .cc-arnaque', 'h3', function (e) { return e.situation || e.titre; });
+    marquer(zone, cle, dates, '.cc-date', 'strong', function (e) { return e.situation; });
+    lireSurPlace(zone, cle);
+    brancher(zone, cle);
+  }
+
+  function brancher(zone, cle) {
+    var w = app(), f = etat.f[cle];
+    var redessiner = function () { var y = w.pageYOffset; dessiner(cle); w.scrollTo(0, y); };
+    zone.querySelectorAll('[data-nv-onglet]').forEach(function (b) { b.addEventListener('click', function () { f.onglet = b.getAttribute('data-nv-onglet'); redessiner(); }); });
+    zone.querySelectorAll('[data-mq-montrer]').forEach(function (b) { b.addEventListener('click', function () { f.montrer = b.getAttribute('data-mq-montrer'); redessiner(); }); });
+    zone.querySelectorAll('[data-cc-puce]').forEach(function (b) { b.addEventListener('click', function () { f.theme = b.getAttribute('data-cc-puce'); redessiner(); }); });
+    zone.querySelectorAll('[data-mq-reinit]').forEach(function (b) { b.addEventListener('click', function () { var o = f.onglet, p = f.plie; etat.f[cle] = neufsFiltres(); etat.f[cle].onglet = o; etat.f[cle].plie = p; redessiner(); }); });
+    var pl = zone.querySelector('#nvPlier');
+    if (pl) { pl.addEventListener('click', function () { f.plie = !f.plie; redessiner(); }); }
+    var q = zone.querySelector('#nvQ'), ef = zone.querySelector('#nvQEffacer');
+    if (q) { q.addEventListener('input', function () { f.q = q.value; var pos = q.selectionStart; redessiner(); var n = doc().getElementById('nvQ'); n.focus({ preventScroll: true }); n.setSelectionRange(pos, pos); }); }
+    if (ef) { ef.addEventListener('click', function () { f.q = ''; redessiner(); }); }
+    var c = zone.querySelector('[data-mq-cadre]');
+    if (c) {
+      c.addEventListener('click', function () {
+        w._comprendreLeCadreEtat.ecran = cle; w.naviguerVers('comprendre-le-cadre');
+        w.definirRetourModuleExterne('Nouveautés', function () { w.nvOuvrirEntree('choix'); setTimeout(function () { ouvrir(cle); }, 200); }, 'nouveautes', 'comprendre-le-cadre');
+      });
+    }
+  }
+
+  function habiller(cle) {
+    var d = doc(), p = PARTIES[cle];
+    d.getElementById('nvTitrePage').innerHTML = '<i class="bi ' + p.icone + '" aria-hidden="true"></i> ' + p.titre;
+    d.getElementById('nvRappel').hidden = false;
+    var film = d.querySelector('.nv-geste-video');
+    film.innerHTML = '<div class="vm mq-film"><button type="button" class="vm-bouton" disabled><span class="vm-icone" aria-hidden="true">&#9654;</span><span class="vm-texte"><strong>Le film de cette partie (à faire plus tard)</strong></span></button></div>';
+  }
+
+  // Ouvre une partie : 'choix' = la page d'arrivée de l'application ; les deux autres = les panneaux de la maquette.
+  function ouvrir(cle) {
+    var w = app(), d = doc();
+    if (cle === 'choix') { etat.actif = null; }
+    if (d.documentElement.getAttribute('data-route') !== 'nouveautes' || !d.querySelector('.nv-page') || cle === 'choix') {
+      w._nvEntree = 'choix'; w.naviguerVers('nouveautes'); w.pageNouveautes();
+    }
+    d.querySelector('.nv-entrees').classList.remove('nv-pulse');
+    if (cle !== 'choix') {
+      etat.actif = cle;
+      if (etat.pasVus[cle] === null) { etat.pasVus[cle] = !etat.vus[cle]; }
+      etat.vus[cle] = true;
+      w._nvEntree = 'choix';
+      Array.prototype.forEach.call(d.querySelectorAll('[data-nv-entree]'), function (b) { b.setAttribute('aria-selected', 'false'); });
+      habiller(cle);
+      poserEntrees();
+      dessiner(cle);
+      w.nvMajPastille();
+    } else { poserEntrees(); completerArrivee(); }
+    surveiller();
+  }
+
+  // Les quatre boutons de l'application gardent leur rôle : quand on en choisit un, nos deux boutons se désélectionnent.
+  function surveiller() {
+    Array.prototype.forEach.call(doc().querySelectorAll('[data-nv-entree]'), function (b) {
+      if (b.__mq) { return; }
+      b.__mq = true;
+      b.addEventListener('click', function () { etat.actif = null; setTimeout(poserEntrees, 30); });
+    });
+  }
+
+  function reglages() {
+    champ('zone').classList.toggle('tel', champ('ecran').value === 'tel');
+    var r = doc().documentElement;
+    r.setAttribute('data-mq-nuance', champ('nuance').value);
+    if (champ('theme').value === 'sombre') { r.setAttribute('data-theme', 'sombre'); } else { r.removeAttribute('data-theme'); }
+  }
+
+  champ('fermer').addEventListener('click', function () { champ('panneau').hidden = true; champ('rouvrir').hidden = false; });
+  champ('rouvrir').addEventListener('click', function () { champ('panneau').hidden = false; champ('rouvrir').hidden = true; });
+
+  cadre.addEventListener('load', function () {
+    try { doc().getElementById('app'); } catch (e) { champ('panne').hidden = false; champ('zone').hidden = true; return; }
+    var essais = 0;
+    var attente = setInterval(function () {
+      var w = app();
+      if (++essais > 100) { clearInterval(attente); }
+      if (typeof w.pageNouveautes !== 'function' || typeof w.naviguerVers !== 'function' || typeof w._comprendreLeCadreChargerPourNeRienRater !== 'function') { return; }
+      clearInterval(attente);
+      var style = doc().createElement('style'); style.textContent = STYLE; doc().head.appendChild(style);
+      w._comprendreLeCadreChargerPourNeRienRater(function () {
+        w.__mqDelais = w._comprendreLeCadreDelais.slice();
+        w.__mqArnaques = w._comprendreLeCadreArnaques.filter(function (a) { return a.statut === 'valide'; });
+        w._NV_PHRASES.delais = PARTIES.delais.phrases; w._NV_PHRASES.arnaques = PARTIES.arnaques.phrases;
+        // Le porte-voix compte aussi les deux nouvelles parties.
+        var pastille = w.nvMajPastille;
+        w.nvMajPastille = function () {
+          pastille();
+          var p = doc().getElementById('nvPastille');
+          var n = (parseInt(p.textContent, 10) || 0) + aCompter('delais') + aCompter('arnaques');
+          p.textContent = n ? String(n) : ''; p.hidden = !n;
+        };
+        champ('partie').addEventListener('change', function () { ouvrir(champ('partie').value); });
+        champ('ordre').addEventListener('change', function () { if (etat.actif) { dessiner(etat.actif); } });
+        champ('ecran').addEventListener('change', function () { reglages(); setTimeout(function () { ouvrir(champ('partie').value); }, 300); });
+        champ('theme').addEventListener('change', reglages);
+        champ('nuance').addEventListener('change', reglages);
+        setTimeout(function () { ouvrir(champ('partie').value); w.nvMajPastille(); }, 900);
+      });
+    }, 150);
+  });
+})();
+</script>
+</body>
+</html>

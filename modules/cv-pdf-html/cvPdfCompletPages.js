@@ -329,6 +329,17 @@ function _pdfCompletPaginer(conteneur) {
 
     _pdfCompletDelester(page, flux, doc);
 
+    // Un bloc posé en pleine largeur sous les colonnes (« Formations en bas ») n'est pas découpé en pages : s'il dépasse la feuille,
+    // il rejoint la fin de la partie qui continue, sinon il serait coupé (vu le 25/12/2026).
+    if (corps) {
+      var limiteP1 = page.getBoundingClientRect().top + _PDF_COMPLET_HAUTEUR_PAGE - _PDF_COMPLET_BAS_RESERVE;
+      Array.prototype.forEach.call(page.querySelectorAll(':scope > .corps ~ .corps-pleine-largeur'), function (pl) {
+        if (pl.getBoundingClientRect().bottom <= limiteP1) { return; }
+        while (pl.firstElementChild) { flux.appendChild(pl.firstElementChild); }
+        pl.parentNode.removeChild(pl);
+      });
+    }
+
     var blocs = Array.prototype.slice.call(flux.children);
     blocs.forEach(function (b) { flux.removeChild(b); });
     var pages = [page];

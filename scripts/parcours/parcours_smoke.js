@@ -2135,7 +2135,9 @@
     for (var sg in signes) {
       await clic('[data-mep-sepcomp-comp="' + sg + '"]');
       var ap = getComputedStyle(sect('comp').querySelector('.pill'), '::after').content;
-      cas('carte Compétences : signe « ' + sg + ' » appliqué au CV', ap.indexOf(signes[sg]) !== -1 && on('data-mep-sepcomp-comp') === sg, ap);
+      // « rond » n'enregistre rien : dans un bloc étroit côte à côte, c'est alors une compétence par ligne, sans signe (25/12/2026).
+      var uneParLigne = sg === 'rond' && getComputedStyle(sect('comp').querySelector('.pill')).display === 'block';
+      cas('carte Compétences : signe « ' + sg + ' » appliqué au CV', (ap.indexOf(signes[sg]) !== -1 || uneParLigne) && on('data-mep-sepcomp-comp') === sg, ap);
     }
     cas('carte Compétences : « rond » n’enregistre rien (comportement d’avant)', !((W()._cvPdfChoixMq || {}).separateurCompetences), JSON.stringify((W()._cvPdfChoixMq || {}).separateurCompetences));
     await clic('[data-mep-sepcomp-comp="carre"]');
@@ -4793,7 +4795,7 @@
       cas('ucpm retravail : la lecture propose « Retravailler cette lettre avec l’assistant »', !!$('[data-ucpm-lettre-retravail="g1"]') && /Retravailler cette lettre/.test(texte($('[data-ucpm-lettre-retravail="g1"]'))));
       cas('ucpm retravail : « Revenir à la lettre d’avant » n’apparaît pas tant qu’il n’y a rien à retrouver', !$('[data-ucpm-lettre-avant]'));
       var champ = $('[data-ucpm-lettre-texte]'); champ.value = champ.value.replace('Lettre un.', 'Lettre un modifiée à la main.'); champ.dispatchEvent(new Event('input', { bubbles: true })); await attente(200);
-      $('[data-ucpm-lettre-retravail="g1"]').click(); await attente(800);
+      $('[data-ucpm-lettre-retravail="g1"]').click(); await attente(800); await attenteFixe(1200);   // le style d’écriture par défaut s’inscrit dans le dossier après l’affichage
       cas('ucpm retravail : le passage s’ouvre en haut, avec le choix de la lettre, les remarques, le style d’écriture puis le choix de l’assistant', etat.p6Vue === 'retravail' && !!$('[data-ucpm-retravail="choix"]') && !!$('#ucpmRetravailRemarque') && !!$('#ucpmStyleEcriture') && !!$('.ucpm-choix-ia') && window.scrollY === 0);
       avant = JSON.stringify(dossier);
       cas('ucpm retravail : la lettre choisie est cochée, la case « les autres lettres » est proposée', $('[data-ucpm-retravail-id="g1"]').checked && !!$('#ucpmRetravailToutes') && !$('#ucpmRetravailToutes').checked);
@@ -5774,7 +5776,7 @@
     }
     cas('compositions : sur Technique (bandes de rubriques juste sous l’en-tête), le ruban, l’étiquette et le coin du L ne débordent pas sur le corps', pbT.length === 0, pbT.join(' ; '));
     // annuler (sans composition au départ : « Annuler » ramène à « comme aujourd’hui »)
-    _mepDefinirComposition(''); await attente(2500);
+    _mepDefinirComposition(''); await attente(2500); await attenteFixe(900);   // deux choix à moins de 0,7 s ne font qu’une étape d’« Annuler »
     _mepDefinirComposition('plaque'); await attente(2500);
     var avant = page().getAttribute('data-compo');
     _mepAnnulerMiseEnPage(); await attente(6000);
@@ -9610,6 +9612,10 @@
         $('#btnEnregistrerVersionLettre').click(); await attente(900);
         cas('modifier sur place : « Enregistrer » corrige la version active, la version courte reste', dossier.ia.lettre.versions[0].texte === 'Madame, Monsieur, version un corrigée.' && dossier.ia.lettre.versions[0].texteCourt === 'Court' && dossier.ia.lettre.versions[1].texte === 'Bonjour, version deux.' && !$('#fenetreERIP'), JSON.stringify(dossier.ia.lettre.versions));
       }
+      // Après « Découvrir mes compétences », la lettre ne doit pas être remplacée par le CV (26/12/2026).
+      var decouverteAvant = dossier.decouverteTerminee; dossier.decouverteTerminee = true; naviguerVers('accueil'); await attente(300); naviguerVers('resultats'); await attente(1500);
+      cas('après « Découvrir mes compétences » : la lettre s’affiche toujours, pas le CV', !!$('#btnModifierVersionLettre'), pageActuelle + ' / ' + docActifActuel());
+      dossier.decouverteTerminee = decouverteAvant;
       // --- Texte transmis à l'assistant ---
       // Pas encore de document préparé : la page « Assistant » s'ouvre sur le choix de l'assistant (sinon elle saute à « Vos documents »).
       dossier.profilTexteManuel = null; dossier.ia.lettre = null; dossier.ia.cv = null; dossier.ia.entretien = null; dossier.dernierDocumentPrepare = 'cv'; dossier.cvTermine = false; naviguerVers('accueil'); await attente(300); naviguerVers('assistant'); await attente(1200);

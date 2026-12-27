@@ -117,7 +117,8 @@ test('niveaux d\'accès lus sur MétierScope : dans l\'échelle 2 à 8, en compl
   // un code sans niveau dans le ROME prend le niveau vérifié ; un code avec niveau dans le ROME garde le sien
   const sansRome = codes.find((c) => METIERS_ROME_NIVEAUX[c] === undefined);
   assert.equal(M.niveauAccesMetier({ rome: sansRome }), METIERS_ROME_NIVEAUX_VERIFIES[sansRome]);
-  const avecRome = Object.keys(METIERS_ROME_NIVEAUX)[0];
+  const relus = require('../data/niveauxAccesVerifies.js').METIERS_ROME_NIVEAUX_RELUS;
+  const avecRome = Object.keys(METIERS_ROME_NIVEAUX).find((c) => relus[c] === undefined);
   assert.equal(M.niveauAccesMetier({ rome: avecRome }), METIERS_ROME_NIVEAUX[avecRome]);
   assert.equal(M.niveauAccesMetier({ rome: 'Z9999' }), null);
 });
@@ -169,4 +170,37 @@ test('peu d’offres : à part, jamais retirés ; un métier déjà exercé rest
   global.offresDuMetier = avant;
   assert.deepStrictEqual(sep.courants.map((x) => x.metier.nom), ['Vendeur', 'Musicien', 'Juste au seuil']);
   assert.deepStrictEqual(sep.rares.map((x) => x.metier.nom), ['Mascotte']);
+});
+
+test('consigne 1114 : le difficile et le peu demandé passent à part, rien n’est retiré', () => {
+  const L = require('../modules/comprendre-les-metiers/logique.js');
+  const avant = global.offresDuMetier;
+  global.offresDuMetier = (m) => m.offres;
+  const liste = [{ nom: 'A', offres: 900 }, { nom: 'B', offres: 900, difficile: true }, { nom: 'C', offres: 5 }];
+  const sep = L.cmlMettreAPart(liste, (x) => x, () => false);
+  assert.deepEqual([sep.principaux, sep.difficiles, sep.rares].map((l) => l.map((x) => x.nom)), [['A'], ['B'], ['C']]);
+  assert.equal(L.cmlPeuOffres({ nom: 'Assistant maternel', offres: 5 }), false);
+  // Rien que des métiers peu demandés : ils restent dans la liste principale.
+  assert.equal(L.cmlMettreAPart([liste[2]], (x) => x).principaux.length, 1);
+  global.offresDuMetier = avant;
+});
+
+test('consigne 1116 : les priorités ne servent que pour des choix très variés, et rangent sans rien retirer', () => {
+  const L = require('../modules/comprendre-les-metiers/logique.js');
+  const beaucoup = (k) => Array.from({ length: k }, (_, i) => 'c' + i);
+  assert.deepEqual(L.cmlPriorites({ actions: ['vendre'], activites: [], environnement: [], priorites: ['vendre'] }), []);
+  const choix = { actions: beaucoup(21), activites: [], environnement: [], priorites: ['c1', 'absent', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6'] };
+  assert.deepEqual(L.cmlPriorites(choix), ['c1', 'c2', 'c3', 'c4', 'c5']);
+  const liste = [{ n: 'a', c: [] }, { n: 'b', c: ['c1'] }, { n: 'c', c: ['c1', 'c2'] }, { n: 'd', c: ['c2'] }];
+  assert.deepEqual(L.cmlTrierParPriorites(liste, ['c1', 'c2'], (m) => m.c).map((m) => m.n), ['c', 'b', 'd', 'a']);
+  assert.deepEqual(L.cmlTrierParPriorites(liste, [], (m) => m.c), liste);
+});
+
+test('consigne 1159 : les niveaux relus sur le texte entier passent avant les autres', () => {
+  const { METIERS_ROME_NIVEAUX_RELUS } = require('../data/niveauxAccesVerifies.js');
+  assert.equal(METIERS_ROME_NIVEAUX_RELUS.C1504, 5);
+  assert.equal(M.niveauAccesMetier({ rome: 'C1504' }), 5);
+  assert.equal(M.niveauAccesMetier({ rome: 'F1126' }), 4);
+  assert.equal(M.niveauAccesMetier({ rome: 'B1104' }), 2);
+  Object.keys(METIERS_ROME_NIVEAUX_RELUS).forEach((c) => assert.equal(M.niveauAccesMetier({ rome: c }), METIERS_ROME_NIVEAUX_RELUS[c], c));
 });

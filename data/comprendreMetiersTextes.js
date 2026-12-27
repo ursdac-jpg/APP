@@ -96,6 +96,41 @@ var NOMS_COURANTS_METIERS = [
   { nom: 'Dame de cantine', fiches: ['Employé de restauration collective'] }
 ];
 
+// Des phrases de tous les jours (« garder des enfants », « travailler dehors ») : les mots reconnus, puis les métiers, dans l’ordre montré.
+// Écrits sans accents ni majuscules, comme la recherche les compare. Principe : un mot absent plutôt qu’un métier sans rapport.
+var MOTS_DE_TOUS_LES_JOURS = [
+  { mots: ['enfant', 'enfants', 'bebe', 'bebes', 'petite enfance'], fiches: ['Garde d\'enfants à domicile', 'Agent territorial spécialisé des écoles maternelles (ATSEM)', 'Assistant maternel', 'Auxiliaire de puériculture', 'Animateur de séjour de vacances', 'Accompagnant d\'élèves en situation de handicap (AESH)'] },
+  { mots: ['personnes agees', 'personne agee', 'anciens', 'seniors', 'vieux', 'aines'], fiches: ['Assistant de vie dépendance', 'Accompagnant éducatif et social (AES)', 'Assistant de vie aux familles (ADVF)', 'Agent de service hospitalier (ASH)', 'Aide-soignant'] },
+  { mots: ['aider', 'les gens', 'social'], fiches: ['Assistant de vie aux familles (ADVF)', 'Accompagnant éducatif et social (AES)', 'Agent de service hospitalier (ASH)', 'Aide-soignant', 'Médiateur social', 'Moniteur éducateur'] },
+  { mots: ['soigner', 'soins', 'malade', 'malades', 'sante', 'hopital'], fiches: ['Aide-soignant', 'Agent de service hospitalier (ASH)', 'Infirmier', 'Auxiliaire de puériculture', 'Ambulancier'] },
+  { mots: ['handicap', 'handicapes', 'handicapees'], fiches: ['Accompagnant éducatif et social (AES)', 'Accompagnant d\'élèves en situation de handicap (AESH)', 'Moniteur éducateur', 'Conducteur accompagnateur de personnes à mobilité réduite'] },
+  { mots: ['animal', 'animaux', 'chien', 'chiens', 'chat', 'chats', 'cheval', 'chevaux'], fiches: ['Agent animalier', 'Auxiliaire vétérinaire', 'Agent équestre / Palefrenier', 'Toiletteur animalier', 'Aide d\'élevage agricole', 'Vétérinaire'] },
+  { mots: ['dehors', 'exterieur', 'plein air', 'nature'], fiches: ['Ouvrier paysagiste / Jardinier', 'Agent d\'entretien des espaces verts', 'Manœuvre / Aide de chantier', 'Facteur', 'Agent de collecte des déchets', 'Maraîcher'] },
+  { mots: ['plantes', 'plante', 'jardin', 'jardinage', 'fleurs', 'legumes'], fiches: ['Ouvrier paysagiste / Jardinier', 'Ouvrier horticole', 'Maraîcher', 'Fleuriste', 'Vendeur conseil en jardinerie'] },
+  { mots: ['cuisine', 'cuisiner', 'repas', 'manger'], fiches: ['Cuisinier', 'Commis de cuisine', 'Employé polyvalent de restauration', 'Employé de restauration collective', 'Cuisinier de collectivité'] },
+  { mots: ['menage', 'nettoyer', 'nettoyage', 'proprete', 'laver', 'linge', 'repassage', 'repasser'], fiches: ['Agent d\'entretien', 'Employé de ménage à domicile', 'Agent de nettoyage industriel', 'Employé de blanchisserie industrielle'] },
+  { mots: ['conduire', 'conduite', 'camion', 'camions', 'voiture', 'volant', 'rouler'], fiches: ['Chauffeur-livreur', 'Chauffeur routier', 'Conducteur de transport en commun', 'Ambulancier', 'Auxiliaire ambulancier', 'Conducteur de taxi'] },
+  { mots: ['livrer', 'livraison', 'livraisons', 'colis'], fiches: ['Chauffeur-livreur', 'Facteur', 'Livreur à vélo'] },
+  { mots: ['vendre', 'vente', 'magasin', 'boutique', 'commerce'], fiches: ['Vendeur en alimentation', 'Vendeur en prêt-à-porter', 'Hôte de caisse', 'Employé libre-service', 'Vendeur en équipement de la maison'] },
+  { mots: ['accueil', 'accueillir', 'renseigner'], fiches: ['Agent d\'accueil', 'Hôte de caisse', 'Réceptionniste en hôtellerie', 'Agent d\'accueil touristique'] },
+  { mots: ['bureau', 'papiers', 'dossiers', 'administratif', 'secretariat'], fiches: ['Assistant administratif', 'Secrétaire médicale', 'Opérateur de saisie', 'Aide-comptable', 'Agent d\'accueil'] },
+  { mots: ['ordinateur', 'ordinateurs', 'informatique'], fiches: ['Technicien de maintenance en informatique', 'Conseiller support technique informatique', 'Technicien réseau informatique', 'Développeur web', 'Opérateur de saisie'] },
+  { mots: ['reparer', 'reparation', 'mecanique', 'moteur', 'moteurs', 'bricoler', 'bricolage'], fiches: ['Mécanicien automobile', 'Agent de maintenance des bâtiments', 'Technicien de maintenance en appareils électroménagers', 'Mécanicien cycles'] },
+  { mots: ['construire', 'batiment', 'chantier', 'maconnerie'], fiches: ['Maçon', 'Manœuvre / Aide de chantier', 'Peintre en bâtiment', 'Plombier', 'Électricien', 'Carreleur', 'Couvreur'] },
+  { mots: ['gateau','gateaux','patisserie','pain'], fiches: ['Pâtissier', 'Boulanger', 'Chocolatier'] },
+  { mots: ['poubelles','poubelle','dechets','ordures'], fiches: ['Agent de collecte des déchets', 'Agent de propreté urbaine'] },
+  { mots: ['bois'], fiches: ['Menuisier', 'Menuisier poseur'] },
+  { mots: ['peindre', 'peinture'], fiches: ['Peintre en bâtiment', 'Peintre industriel', 'Carrossier-peintre automobile'] },
+  { mots: ['electricite'], fiches: ['Électricien', 'Électricien de maintenance'] },
+  { mots: ['coudre', 'couture', 'vetements'], fiches: ['Couturier', 'Couturier industriel', 'Retoucheur', 'Vendeur en prêt-à-porter'] },
+  { mots: ['coiffure', 'cheveux'], fiches: ['Coiffeur', 'Barbier'] },
+  { mots: ['beaute', 'maquillage', 'ongles'], fiches: ['Esthéticienne', 'Vendeur en parfumerie', 'Coiffeur'] },
+  { mots: ['securite', 'surveiller', 'surveillance'], fiches: ['Agent de sécurité', 'Gardien d\'immeuble', 'Surveillant en milieu scolaire'] },
+  { mots: ['sport', 'sports'], fiches: ['Éducateur sportif', 'Animateur de loisirs sportifs', 'Vendeur d\'articles de sport et loisirs'] },
+  { mots: ['musique', 'chanter', 'chant', 'guitare', 'piano'], fiches: ['Professeur de musique'] },
+  { mots: ['dessin', 'dessiner'], fiches: ['Graphiste', 'Dessinateur-illustrateur', 'Dessinateur-projeteur en électricité-électronique'] }
+];
+
 // Une phrase par famille de choix de l'entrée « Par actions ». Clé = libellé de la catégorie dans les catalogues.
 var EXPLICATIONS_CHOIX_METIERS = {
   'Personnes': 'Les personnes avec qui vous aimeriez être en contact dans votre travail : un public, des collègues, des personnes à accompagner.',
@@ -119,6 +154,7 @@ if (typeof window !== 'undefined') {
   window.TEXTES_LETTRES_RIASEC = TEXTES_LETTRES_RIASEC;
   window.SIGLES_METIERS = SIGLES_METIERS;
   window.NOMS_COURANTS_METIERS = NOMS_COURANTS_METIERS;
+  window.MOTS_DE_TOUS_LES_JOURS = MOTS_DE_TOUS_LES_JOURS;
   window.EXPLICATIONS_CHOIX_METIERS = EXPLICATIONS_CHOIX_METIERS;
 }
 if (typeof module !== 'undefined' && module.exports) {

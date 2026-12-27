@@ -30,6 +30,9 @@ function ctLecteurTemplateParDefaut(cheminFichier) {
     return fetch(cheminFichier, { cache: 'no-cache' }).then(function (reponse) {
       if (!reponse.ok) { throw new Error('Template introuvable (' + cheminFichier + ').'); }
       return reponse.text();
+    }).then(function (texte) {
+      // Les titres de travail en tête des fichiers (« # PROMPT ... ») ne partent jamais chez l'assistant (26/12/2026 : « Les mots de votre CV » les envoyait encore).
+      return typeof sansNotesDeVersion === 'function' ? sansNotesDeVersion(texte).trim() : texte;
     });
   };
 }

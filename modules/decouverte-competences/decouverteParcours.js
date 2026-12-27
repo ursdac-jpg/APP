@@ -2940,6 +2940,7 @@ function ouvrirDecouverteCompetences() {
     // CV". Remis a false par fermerDecouverteCompetences() (recommencer) et
     // par le demarrage d'une creation de CV "normale" (voir data/metiers.js).
     dossier.decouverteTerminee = true;
+    dossier.dernierDocumentPrepare = 'cv';   // c'est le CV qui vient d'être fait, même si une lettre avait été préparée avant
     naviguerVers('resultats');
   }
 

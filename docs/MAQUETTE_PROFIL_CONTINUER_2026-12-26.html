@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : ce que la personne veut continuer</title>
+<!-- Maquette (consigne 1147). L'application est ouverte telle quelle en dessous ; seule la question « Qu’aimeriez-vous continuer ? » est ajoutée
+     à la carte « Vos expériences sont très différentes » de « Votre profil ». Les métiers sont les vrais, calculés en direct.
+     Rien n'est enregistré, rien n'est modifié dans l'application. À ouvrir depuis le serveur local, pas depuis le fichier. -->
+<link href="../vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+  .mq-barre { border-bottom: 2px solid #1452d6; padding: .5rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; background: #fff; }
+  .mq-barre .btn { min-height: 40px; }
+  iframe { flex: 1; border: 0; width: 100%; min-height: 300px; }
+  .mq-attente { padding: 1rem; }
+</style>
+</head>
+<body>
+<div class="mq-barre" id="barre">
+  <strong>Essayez avec :</strong>
+  <span id="personnes" class="d-contents"></span>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="theme">Mode sombre ou clair</button>
+  <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="fermer" aria-label="Fermer la barre de la maquette"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+</div>
+<p class="mq-attente" id="attente" role="status">Ouverture de l’application…</p>
+<iframe id="app" title="L’application" src="../index.html?maquette=continuer"></iframe>
+
+<!-- Ce texte est exécuté dans l'application : c'est ce qui serait codé si la maquette est retenue. -->
+<script type="text/plain" id="ajout">
+var MQ_BASE = JSON.stringify(dossier);
+var MQ_GARDE = [];
+function mqExerces() { return (dossier.experiences || []).map(function (x) { return x.poste; }).filter(function (n) { return n && metierParNom(n); }); }
+function mqQuestion() {
+  var noms = mqExerces(), garde = MQ_GARDE.filter(function (n) { return noms.indexOf(n) !== -1; });
+  return '<p class="mb-1"><b>Qu’aimeriez-vous continuer ?</b></p>' +
+    '<p class="mb-2">Touchez ce que vous vous verriez reprendre : les métiers proches passent devant. Aucun métier n’est supprimé.</p>' +
+    '<div class="d-flex flex-wrap gap-2 mb-2">' + noms.map(function (n) {
+      var on = garde.indexOf(n) !== -1;
+      return '<button type="button" class="btn ' + (on ? 'btn-primary' : 'btn-outline-primary') + '" style="min-height:44px" aria-pressed="' + on + '" data-mq="' + cmvE(n) + '">' +
+        (on ? '<i class="bi bi-check-lg" aria-hidden="true"></i> ' : '') + cmvE(n) + '</button>';
+    }).join('') + '</div>' +
+    (garde.length ? '<p class="mb-2" role="status"><b>La liste commence par les métiers proches de : ' + cmvE(garde.join(', ')) + '.</b></p>' : '');
+}
+var mqCarteAvant = _chmCarteEnviesHTML;
+_chmCarteEnviesHTML = function (d, cas, refusent) {
+  var h = mqCarteAvant(d, cas, refusent);
+  if (cas !== 'differents' || chmEnQuestions(d)) { return h; }
+  if (chmComplete(d)) { return h.replace('<h3>Ce qui vous attire</h3>', mqQuestion() + '<h3 class="mt-3">Ce qui vous attire</h3>'); }
+  return h.replace('<p class="mb-2">' + CHM_TEXTES_CAS.differents[1] + '</p>', mqQuestion() +
+    '<p class="mb-2 mt-3">Vous voulez aussi autre chose ? Trois questions courtes ajoutent des métiers choisis d’après vos réponses.</p>');
+};
+var mqRangerAvant = avpRanger;
+avpRanger = function (noms, exerces) {
+  // La liste « D’après ce qui vous attire » garde son ordre.
+  var garde = MQ_GARDE.map(metierParNom).filter(Boolean);
+  if (!garde.length || noms === _cmNomsEnvies) { return mqRangerAvant(noms, exerces); }
+  _cmrChargerMobilites();
+  var r = avpRange();
+  // Seul ce qui est choisi garde l'avantage du métier déjà exercé : ses métiers proches passent avant les autres anciens métiers.
+  var choisis = garde.map(function (m) { return m.nom; });
+  return cmrRanger(noms, choisis.concat(r ? r.oui : []), r ? r.non : [],
+    { fiche: metierParNom, exerces: choisis, mobilites: typeof MOBILITES_ROME !== 'undefined' ? MOBILITES_ROME : {} });
+};
+// Les métiers proches de ce qui est choisi et absents de la liste s’ajoutent, comme après « Ça me parle ».
+var mqAjoutsAvant = avpAjoutes;
+avpAjoutes = function (presents, garder) {
+  if (!MQ_GARDE.length) { return mqAjoutsAvant(presents, garder); }
+  var garde = avpRange;
+  avpRange = function () { var r = garde(); return { oui: MQ_GARDE.concat(r ? r.oui : []), non: r ? r.non : [] }; };
+  try { return mqAjoutsAvant(presents, garder); } finally { avpRange = garde; }
+};
+function mqRefaire() {
+  var y = window.scrollY;
+  pageRevelation(true);
+  window.scrollTo(0, y);
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-mq]');
+  if (!b) { return; }
+  var n = b.getAttribute('data-mq'), i = MQ_GARDE.indexOf(n);
+  if (i === -1) { MQ_GARDE.push(n); } else { MQ_GARDE.splice(i, 1); }
+  mqRefaire();
+});
+function mqMontrer(p) {
+  MQ_GARDE = [];
+  dossier = JSON.parse(MQ_BASE);
+  dossier.experiences = p.po.map(function (x) { return { poste: x }; });
+  dossier.competences = { savoirFaire: [], savoirEtre: p.se };
+  dossier.niveauDeclare = p.n;
+  invaliderCacheMetiersRecommandes();
+  invaliderCachePistes();
+  naviguerVers('revelation');
+  setTimeout(function () {
+    if (!document.getElementById('chmBloc') || !document.getElementById('chmBloc').offsetParent) {
+      var titre = [].slice.call(document.querySelectorAll('*')).filter(function (x) { return !x.childElementCount && /pour ouvrir/.test(x.textContent); })[0];
+      if (titre) { titre.click(); }
+    }
+    setTimeout(function () {
+      var c = document.getElementById('chmBloc');
+      if (c) { c.scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); }
+    }, 700);
+  }, 700);
+}
+</script>
+
+<script>
+'use strict';
+var PERSONNES = [
+  { nom: 'Commandes, service, vente', po: ['Préparateur de commandes', 'Serveur en restauration', 'Vendeur en prêt-à-porter'], se: ['Accueil', 'Rigueur'], n: 4 },
+  { nom: 'Chantier, ménage, sécurité', po: ['Maçon', 'Employé de ménage à domicile', 'Agent de sécurité'], se: ['Rigueur', 'Travail en équipe'], n: 3 },
+  { nom: 'Cuisine, accueil, entrepôt', po: ['Employé polyvalent de restauration', 'Agent d\'accueil', 'Cariste'], se: ['Accueil', 'Organisation'], n: 3 }
+];
+var cadre = document.getElementById('app'), choisi = 0, pret = false;
+function dansApp(code) { return cadre.contentWindow.eval(code); }
+function boutons() {
+  document.getElementById('personnes').innerHTML = PERSONNES.map(function (p, i) { return '<button type="button" class="btn btn-sm ' + (i === choisi ? 'btn-primary' : 'btn-outline-primary') + '" aria-pressed="' + (i === choisi) + '" data-personne="' + i + '">' + p.nom + '</button>'; }).join('');
+}
+function montrer() {
+  boutons();
+  if (pret) { dansApp('mqMontrer(' + JSON.stringify(PERSONNES[choisi]) + ')'); }
+}
+function attendre(condition, suite, essais) {
+  var ok = false;
+  try { ok = dansApp(condition); } catch (e) { ok = false; }
+  if (ok) { suite(); return; }
+  if ((essais || 0) > 150) { document.getElementById('attente').textContent = 'L’application ne s’ouvre pas : rechargez la page, depuis le serveur local.'; return; }
+  setTimeout(function () { attendre(condition, suite, (essais || 0) + 1); }, 200);
+}
+cadre.addEventListener('load', function () {
+  pret = false;
+  attendre('typeof naviguerVers === "function" && typeof _chmCarteEnviesHTML === "function" && typeof avpRanger === "function" && typeof baseMetiers !== "undefined" && typeof dossier !== "undefined"', function () {
+    // L'application finit son démarrage avant d'être conduite.
+    setTimeout(function () {
+      dansApp(document.getElementById('ajout').textContent);
+      dansApp('_cmrChargerMobilites()');
+      attendre('typeof MOBILITES_ROME !== "undefined"', function () { pret = true; document.getElementById('attente').hidden = true; montrer(); });
+    }, 1500);
+  });
+});
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b) { return; }
+  if (b.id === 'fermer') { document.getElementById('barre').hidden = true; document.getElementById('barre').style.display = 'none'; return; }
+  if (b.id === 'theme') { var r = cadre.contentDocument.documentElement; if (r.getAttribute('data-theme') === 'sombre') { r.removeAttribute('data-theme'); } else { r.setAttribute('data-theme', 'sombre'); } return; }
+  if (b.hasAttribute('data-personne')) { choisi = +b.getAttribute('data-personne'); montrer(); }
+});
+boutons();
+</script>
+</body>
+</html>

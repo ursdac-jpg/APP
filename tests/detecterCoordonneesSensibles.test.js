@@ -2,11 +2,9 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 
 // detecterCoordonneesSensibles() (data/metiers.js) est la brique partagee du
-// surlignage de masquage (Bilan, Cohérence, "Créer un nouveau CV", "Préparer
-// ma lettre et mon entretien"...) et, depuis le 2026-09-17, du pre-remplissage
-// automatique de dossier.identite.telephone/.email dans "Co-construire ma
-// lettre" (_coLettreDetecterCoordonneesDepuisCV(), meme fichier). Logique
-// pure (regex uniquement), aucune dependance DOM.
+// surlignage de masquage (Bilan, Cohérence, « Créer un nouveau CV », « Préparer
+// ma lettre et mon entretien »...) et des coordonnées que le dépôt en page relève
+// dans le CV. Logique pure (expressions régulières), aucune dépendance à la page.
 const { detecterCoordonneesSensibles } = require('../data/metiers.js');
 
 function valeurs(trouves, icone) {

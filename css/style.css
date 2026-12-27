@@ -649,15 +649,8 @@ body {
 }
 
 /* Contenu de la fenetre "Explication rapide" (recap des outils de la page) */
-.aide-liste { display: flex; flex-direction: column; gap: 0.9rem; }
-.aide-item { display: flex; align-items: flex-start; gap: 0.7rem; }
-.aide-item-icone { font-size: 1.4rem; line-height: 1.4rem; flex: 0 0 auto; }
 /* Les pictos d'aide (fenetre "A quoi sert cette page ?") reprennent la
    couleur d'accent de la page, comme les icones de module. */
-.aide-item-icone .bi { color: var(--accent-texte); }
-.aide-item > div > strong { display: block; color: var(--text-strong); }   /* le titre seulement : un mot en gras dans une phrase reste dans la phrase (29/10/2026) */
-.aide-item p strong { color: var(--text-strong); }
-.aide-item p { margin-top: 0.15rem; }
 /* ============================================================
    Rappel de sauvegarde de la session (consigne 49, maquette validee le 29/10/2026 : docs/MAQUETTE_RAPPEL_SAUVEGARDE_2026-10-29.html).
    Une seule brique, htmlRappelSauvegarde() (js/app.js) : actif (couleur d'accent) tant que la session a du travail non sauvegarde, calme (gris) ensuite.
@@ -797,39 +790,8 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
 .sousTitre { font-size: 1.2rem; color: var(--text-soft); max-width: 760px; margin: 0 auto 1.5rem; }
 
 /* titre de categorie (Question 1 : Personnes / Objets / Lieux) */
-.categorie-titre {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--text-strong);
-  text-align: center;
-  margin: 1.8rem 0 0.4rem;
-}
 
 /* Question 1 : 3 colonnes (une par groupe), 2 cartes par ligne dans chaque colonne */
-.colonnes-cat {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 1rem 0 2rem;
-}
-.colonne-cat {
-  flex: 1 1 300px;
-  max-width: 380px;
-}
-.colonne-cat .categorie-titre { margin-top: 0.4rem; }
-.grille-cat {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-.grille-cat .carte {
-  min-width: 0;
-  max-width: none;
-  flex: none;
-  padding: 1.2rem 0.6rem;
-}
 
 /* carte non selectionnable quand la limite de choix est atteinte */
 .carte-desactivee {
@@ -847,17 +809,6 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
 }
 
 /* message de limite de choix atteinte */
-.message-limite {
-  background: var(--warning-bg-subtle);
-  border-left: 6px solid var(--warning-border);
-  padding: 0.9rem 1.4rem;
-  border-radius: 1rem;
-  margin: 1rem auto 1.2rem;
-  max-width: 760px;
-  text-align: center;
-  font-weight: 600;
-  color: var(--warning-strong);
-}
 
 /* ===== CARTES ===== */
 .objectifs {
@@ -892,17 +843,6 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
    compactes (moins d'espace perdu autour de chaque carte). Scope uniquement
    a .objectifs-catalogue -- n'affecte pas .objectifs ailleurs (pageCartes,
    ecrans simples type "objectif"/permis/vehicule, inchanges). */
-.objectifs-catalogue {
-  min-height: 150px;
-  align-content: flex-start;
-}
-.objectifs-catalogue .carte {
-  padding: 0.7rem 0.8rem;
-  min-width: 150px;
-  max-width: 200px;
-}
-.objectifs-catalogue .carte i { font-size: 2.1rem; margin-bottom: 0.3rem; }
-.objectifs-catalogue .carte h5 { font-size: 0.95rem; margin-top: 0.2rem; }
 
 /* TACHE 18 : carte "Ateliers & visites d'entreprise" sur la page d'accueil.
    Harmonise la hauteur entre les 3 cartes principales et cette carte plus large,
@@ -935,15 +875,6 @@ h1 { font-size: 2.8rem; font-weight: 900; color: var(--text-strong); }
    queries qui compensaient ce hack (1024px et 1025-1536px) ne sont donc
    plus necessaires pour ce point precis. */
 .objectifs-accueil { margin-bottom: 0.5rem; }
-.zone-ateliers-entretien {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 0.8rem;
-  margin-bottom: 1.5rem;
-}
 .carte-erip {
   max-width: 300px;
   min-height: 260px;
@@ -1688,13 +1619,6 @@ summary > .bi:first-child { color: var(--accent-texte); }
 .ligne-metier-associe:hover { border-color: var(--accent); background: var(--bg-hover); }
 .ligne-metier-associe a { color: var(--accent-texte); text-decoration: none; }
 
-.pastilles-parcours-guide { margin: 0.8rem 0; }
-.pastille-parcours {
-  display: block; padding: 0.7rem 1rem; margin-bottom: 0.5rem; border-radius: 0.8rem;
-  border: 2px solid var(--border); cursor: pointer; font-weight: 600; color: var(--text-strong); transition: 0.15s;
-}
-.pastille-parcours:hover { border-color: var(--accent); background: var(--bg-subtle); }
-.pastille-parcours input { margin-right: 0.5rem; }
 .carte-erip:hover { color: inherit; }
 .carte-erip-action { font-size: 0.9rem; font-weight: 700; color: var(--accent-texte); margin-top: 0.8rem; }
 
@@ -1810,12 +1734,6 @@ select.form-select.select-type-structure {
 .btn-nav-erip:focus-visible .bi { color: #fff; }
 
 /* bouton tout deselectionner (rectangulaire, arrondi, discret) */
-.btn-effacer {
-  border-radius: 30px !important;
-  font-weight: 600;
-  padding: 0.4rem 1.4rem !important;
-  font-size: 0.95rem !important;
-}
 
 /* TACHE (retour utilisateur : "quand le bouton Je passe à l'étape suivante
    devient cliquable, je veux qu'il se démarque -- l'information est déjà
@@ -1835,13 +1753,6 @@ select.form-select.select-type-structure {
 }
 
 /* ===== MESSAGES ===== */
-.message-competences {
-  background: var(--accent-bg-subtle);
-  border-left: 6px solid var(--accent);
-  padding: 1rem 1.5rem;
-  border-radius: 1rem;
-  margin: 1.5rem 0;
-}
 /* ===== OUTILS ===== */
 /* Etape 3 : composant generique catalogue + pastilles (Loisirs, Engagements,
    Experiences et savoir-faire personnels). Prepare a l'avance, sans impact
@@ -1957,17 +1868,14 @@ html, :root { scroll-behavior: auto; }
   border-radius: 999px; font-size: 0.7rem; font-weight: 700;
   background: var(--accent-bg-subtle); color: var(--accent-texte);
 }
-.onglet-action.actif .badge-onglet-nb { background: rgba(255,255,255,0.3); color: #fff; }
 .rangee-mon-projet { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: flex-start; }
-.rangee-mon-projet > .cv-section,
-.rangee-mon-projet > .bloc-preferences {
+.rangee-mon-projet > .cv-section {
   margin: 0;
   padding: 1rem 1.2rem;
   flex: 1 1 260px;
   min-width: 260px;
 }
-.rangee-mon-projet > .cv-section h5,
-.rangee-mon-projet > .bloc-preferences h5 {
+.rangee-mon-projet > .cv-section h5 {
   font-size: 0.95rem;
   margin-bottom: 0.6rem;
 }
@@ -1976,27 +1884,21 @@ html, :root { scroll-behavior: auto; }
 }
 @media (max-width: 700px) {
   .rangee-mon-projet { flex-direction: column; }
-  .rangee-mon-projet > .cv-section,
-  .rangee-mon-projet > .bloc-preferences { min-width: 0; }
+  .rangee-mon-projet > .cv-section { min-width: 0; }
+  .rangee-mon-projet { align-items: stretch; }   /* en colonne, chaque bloc prend la largeur disponible au lieu de dépasser (25/12/2026) */
+}
+/* « Découvrir » sur téléphone : les marges de trois cadres l'un dans l'autre faisaient sortir « Vos informations » de l'écran (25/12/2026). */
+@media (max-width: 480px) {
+  .decouverte-parcours #contenuEtapeDecouverte { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .decouverte-parcours .rangee-mon-projet > .cv-section { padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 
 /* TACHE (refonte Mon projet, bloc 1) : rubrique "Mon identite" compactee
    (environ 1/3 de la hauteur precedente : padding reduit, champs plus
    petits, tout sur une seule ligne). */
-.bloc-identite-compact { padding: 1rem 1.2rem; margin: 1rem 0; }
-.bloc-identite-compact h5 { margin-bottom: 0.6rem; font-size: 1rem; }
-.bloc-identite-compact .pastille { padding: 0.3rem 0.85rem; font-size: 0.82rem; }
-.bloc-identite-compact input { font-size: 0.85rem; }
-.bloc-identite-compact hr { border-color: var(--border); }
 
 /* Bouton discret mais qui attire l'oeil (leger halo pulsant), invite a
    comprendre l'usage des informations d'identite avant de les saisir. */
-.btn-info-confidentialite {
-  background: var(--warning-bg-subtle); border: 2px solid var(--warning-border); color: var(--warning-strong); border-radius: 20px;
-  padding: 0.35rem 0.9rem; font-size: 0.78rem; font-weight: 600; cursor: pointer;
-  animation: pulseInfoIdentite 1.8s ease-in-out 6;
-}
-.btn-info-confidentialite:hover { background: var(--warning-border); }
 /* TACHE (homogeneisation de l'intensite des pulses, 2026-08-28, DECISION DE
    DENIS : "je veux que ce soit homogene partout") : intensite standard de
    TOUS les pulses de l'app -> anneau qui part de rgba(couleur, 0.4) et
@@ -2052,10 +1954,7 @@ html, :root { scroll-behavior: auto; }
   font-size: 1.1rem; font-weight: 700; padding: 0.85rem 1.75rem; border-radius: 2rem;
   animation: pulseBoutonExperiencesGrand 1.8s ease-in-out 6;
 }
-.btn-ouvrir-experiences.pulse-terminee { animation: none; }
 .remove-item { color: var(--danger); cursor: pointer; font-weight: 700; }
-.tag-metier { display: inline-block; background: var(--bg-subtle); border-radius: 30px; padding: 0.2rem 0.8rem; margin: 0.2rem 0.4rem 0.2rem 0; }
-.tag-metier .remove-tag { margin-left: 0.5rem; cursor: pointer; color: var(--danger); }
 
 /* TACHE 47 : composant generique accordeon (replie par defaut), reutilisable */
 .accordeon { background: var(--bg-subtle); border-radius: 1.2rem; border: 2px solid var(--border); padding: 1rem 1.2rem; margin: 1.2rem 0; }
@@ -2064,33 +1963,19 @@ html, :root { scroll-behavior: auto; }
    classe existait deja dans le HTML (voir blocAccordeon() dans app.js) mais
    n'avait jamais recu de style -- aucune difference visuelle avec un
    accordeon non valide jusqu'ici. */
-.accordeon.accordeon-deja-visitee { background: var(--success-bg-subtle); border-color: var(--success); }
 /* TACHE (retour utilisateur : "je ferme juste la pyramide sans avoir
    continué -- je veux un message sur fond jaune, même style que le vert,
    pour indiquer où la personne s'est arrêtée") : variante jaune du fond et
    du badge verts ci-dessus, pour les etapes fermees SANS validation reelle
    (pas de clic sur "Continuer" -- voir etatAccordeonValide dans app.js). */
-.accordeon.accordeon-en-attente { background: #fffaeb; border-color: #f5dd94; }
-.accordeon-badge-attente {
-  display: inline-flex; align-items: center; gap: 0.3rem;
-  font-size: 0.8rem; font-weight: 700; color: #92720c;
-  background: #fef0c7; border-radius: 20px; padding: 0.25rem 0.7rem;
-  white-space: nowrap;
-}
 /* TACHE (retour utilisateur 2026-09-13, LECONS 9.1) : meme jaune que
    .pastille-etape-action-courante (deja adapte au mode sombre plus haut),
    jamais reçu son propre correctif. */
-[data-theme="sombre"] .accordeon.accordeon-en-attente { background: rgba(245, 221, 148, 0.14); border-color: #7a6a35; }
-[data-theme="sombre"] .accordeon-badge-attente { background: rgba(245, 221, 148, 0.2); color: #f2dd9a; }
 /* TACHE (retour utilisateur : "bouton en haut à droite, en jaune, pour
    reprendre les choix du CV/de la lettre") : rangee dediee au-dessus de
    l'entete (pas de positionnement absolu -- evite tout chevauchement avec
    la fleche ▼/▲ situee au meme niveau a droite dans .accordeon-entete). */
 .accordeon-actions-coin { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
-.accordeon-entete {
-  background: none; border: none; width: 100%; display: flex; justify-content: space-between;
-  align-items: center; padding: 0; cursor: pointer; font-size: 1rem; color: var(--text-strong); text-align: left;
-}
 .accordeon-titre-groupe { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 /* TACHE (retour utilisateur) : remplace l'ancien "✔" minuscule, quasi
    invisible -- message explicite, a la fois etat ET action possible. */
@@ -2100,7 +1985,6 @@ html, :root { scroll-behavior: auto; }
   background: var(--success-bg-subtle); border-radius: 20px; padding: 0.25rem 0.7rem;
   white-space: nowrap;
 }
-.accordeon-fleche { color: var(--accent-texte); font-size: 0.85rem; }
 .accordeon-intro { margin: 0.5rem 0 0; }
 .accordeon.ouvert .accordeon-intro { margin-bottom: 0.5rem; }
 .accordeon-corps { margin-top: 0.5rem; }
@@ -2150,11 +2034,6 @@ html, :root { scroll-behavior: auto; }
    arrondis que .pastille-etape-action) plutot qu'un simple rond -- se
    rapproche visuellement de la vraie forme des pastilles d'etape, plus
    facile a associer que deux ronds neutres. */
-.legende-etapes-action { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1.2rem; font-size: 0.85rem; color: var(--text-muted); }
-.legende-etapes-item { display: inline-flex; align-items: center; gap: 0.4rem; }
-.legende-etapes-pastille { width: 1.4rem; height: 0.8rem; border-radius: 999px; flex-shrink: 0; border: 2px solid; }
-.legende-etapes-pastille-validee { background: var(--success-bg-subtle); border-color: var(--success); }
-.legende-etapes-pastille-courante { background: #fffaeb; border-color: #f5dd94; }
 .pastille-etape-action {
   display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
   padding: 0.5rem 0.9rem; border-radius: 999px; border: 2px solid;
@@ -2179,7 +2058,6 @@ html, :root { scroll-behavior: auto; }
    s'ajoute PAR-DESSUS .pastille-etape-action-validee/-courante, ne les
    remplace pas (le statut valide/en cours reste toujours visible aussi). */
 .pastille-etape-action-ouverte { box-shadow: 0 0 0 3px var(--accent-bg-subtle), 0 0 0 5px var(--accent); }
-.pastille-etape-action-caret { font-size: 0.65rem; margin-left: -0.1rem; }
 .pastille-etape-action-validee { background: var(--success-bg-subtle); border-color: var(--success); color: var(--success-strong); }
 .pastille-etape-action-courante { background: #fffaeb; border-color: #f5dd94; color: #92720c; }
 .chevron-etape-action {
@@ -2242,9 +2120,6 @@ html, :root { scroll-behavior: auto; }
 /* TACHE (retour utilisateur 2026-09-13, LECONS 9.1) : jumeau visuel exact
    de .pastille-etape-action-courante ci-dessus (meme jaune #fffaeb/#f5dd94),
    qui n'avait jamais recu son propre correctif sombre -- memes valeurs. */
-[data-theme="sombre"] .legende-etapes-pastille-courante {
-  background: rgba(245, 221, 148, 0.14); border-color: #7a6a35;
-}
 
 /* TACHE (refonte Mon projet, Etape A) : composant generique "Bloc ERIP".
    Distinct de .accordeon ci-dessus (qui reste utilise par "Ressources et
@@ -2272,21 +2147,11 @@ html, :root { scroll-behavior: auto; }
    tag + pastille d'etat calme a la place du compteur X/Y. Les jetons de
    couleur ont deja leurs valeurs [data-theme="sombre"] (--accent, --success,
    --text-muted, --border-strong). */
-.cv-section.bloc-erip.bloc-erip-recommande { border-left: 4px solid var(--accent); }
-.cv-section.bloc-erip.bloc-erip-facultatif { border-left: 4px solid var(--border-strong); }
 /* TACHE (retour utilisateur 2026-09-13, "Votre objectif") : une fois complet,
    le filet gauche (accent ou gris) doit lui aussi passer au vert -- sinon le
    contour "complet" (regle ci-dessus, meme specificite mais declaree avant)
    perd la bataille de cascade sur ce seul cote, et le rectangle semble
    incomplet malgre le badge "complete". */
-.cv-section.bloc-erip.bloc-erip-recommande.bloc-erip-complet-fond,
-.cv-section.bloc-erip.bloc-erip-facultatif.bloc-erip-complet-fond { border-left-color: var(--success); }
-.bloc-erip-tag {
-  font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px;
-  text-transform: none; letter-spacing: 0;
-}
-.bloc-erip-tag-rec { background: var(--accent-bg-subtle); color: var(--accent-texte); }
-.bloc-erip-tag-fac { background: var(--bg-subtle); color: var(--text-muted); }
 .bloc-erip-badge-etat {
   font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 999px;
   background: var(--warning-bg-subtle, #FEF3C7); color: var(--warning-strong, #92400E);
@@ -2403,8 +2268,6 @@ html, :root { scroll-behavior: auto; }
 .cma-parcours .cma-ajouts .btn-primary:focus-visible,
 .cma-parcours .cma-ajouts .btn-primary:active { background: var(--accent-solide); border-color: var(--accent-solide); color: #fff; filter: brightness(1.12); }
 .cma-parcours .depot-revoir { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-bg-subtle); color: var(--accent-texte); font-size: 0.95rem; font-weight: 600; }
-.cma-parcours .cma-offre { border: 2px solid var(--accent); border-radius: 14px; background: var(--accent-bg-subtle); padding: 1rem; }
-.cma-parcours .cma-offre textarea { background: var(--bg-card); border: 2px solid var(--border-strong); }
 .cma-parcours .cma-consigne-centre { text-align: center; margin: 1.1rem 0 0.8rem; }
 .cma-parcours .cma-consigne-centre .btn { min-width: min(100%, 18rem); font-weight: 700; }
 /* Rectangles de documents (consigne 651) : bleus tant qu'ils sont vides, verts avec le nombre dès qu'un document est déposé. */
@@ -2444,11 +2307,6 @@ html, :root { scroll-behavior: auto; }
 .cma-parcours .cma-recap ul ul { margin: 0.1rem 0 0.2rem 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
 .cma-parcours .cma-recap-ok { color: var(--success); font-weight: 700; }
 .cma-parcours .cma-bas { margin-top: 1rem; border: 2px solid var(--border-strong); border-radius: 12px; padding: 0.7rem 0.9rem; background: var(--bg-subtle); font-size: 0.93rem; }
-.cma-parcours .cma-alerte { margin-top: 1rem; border: 2px solid var(--warning-strong); border-left-width: 8px; border-radius: 12px; background: var(--warning-bg-subtle); color: var(--text-strong); padding: 1rem 1.1rem; font-size: 1.05rem; line-height: 1.45; }
-.cma-parcours .cma-alerte[hidden] { display: none; }
-.cma-parcours .cma-alerte p { margin: 0 0 0.5rem; }
-.cma-parcours .cma-alerte-titre { font-size: 1.15rem; font-weight: 700; }
-.cma-parcours .cma-alerte-titre .bi { color: var(--warning-strong); }
 /* Onglets « Voir mon CV » / « Voir ma lettre » (consigne 652) : grands, deux grosses cases qui se partagent la largeur ; l'onglet ouvert est plein, l'autre est cerné de bleu pour dire qu'on peut y aller. */
 .cma-onglets { display: flex; gap: 0.6rem; margin-bottom: 0.7rem; }
 .cma-onglet { flex: 1 1 0; min-height: 60px; padding: 0.6rem 1rem; border: 3px solid var(--accent-solide); border-radius: 12px; background: var(--bg-card); color: var(--accent-texte); font-size: 1.15rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
@@ -2641,8 +2499,6 @@ html, :root { scroll-behavior: auto; }
 /* Le nom du métier est un titre, jamais une ligne cliquable (retour de Denis, 16/11/2026) : deux lignes réservées pour que tous les noms s'alignent. */
 .metier-carte-nom { flex: 1; margin: 0; font-weight: 800; font-size: 1.05rem; line-height: 1.25; color: var(--text-strong); min-height: 2.5em; cursor: default; }
 .metier-carte-large .metier-carte-nom { min-height: 0; }
-.metier-carte-suppr { flex: none; width: 34px; height: 34px; margin: -0.25rem -0.35rem 0 0; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 8px; color: var(--text-muted); cursor: pointer; }
-.metier-carte-suppr:hover, .metier-carte-suppr:focus-visible { background: var(--bg-subtle); color: var(--danger); }
 .metier-carte-sous-titre { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 .metier-carte-secteur { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
 .metier-carte-ft { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.76rem; padding: 0.2rem 0.55rem; text-decoration: none; }
@@ -2658,6 +2514,17 @@ html, :root { scroll-behavior: auto; }
 .mc-panneau ul { margin: 0.2rem 0 0.3rem; padding-left: 1.15rem; font-size: 0.9rem; }
 .mc-panneau li { margin: 0.12rem 0; }
 .mc-panneau-titre { font-weight: 800; font-size: 0.95rem; margin: 0 0 0.4rem; color: var(--text-strong); }
+/* « Pourquoi » avec les mots de la personne (consigne 1107) : la ligne sur la carte et les raisons du détail. */
+.mc-mots { border-left: 4px solid var(--accent); background: var(--bg-subtle); border-radius: 6px; padding: 0.4rem 0.6rem; color: var(--text-strong); font-size: 0.95rem; overflow-wrap: anywhere; }
+.mc-mot { display: inline-block; border: 1px solid var(--border); border-radius: 6px; padding: 0 0.35rem; margin: 0.1rem 0.15rem 0.1rem 0; background: var(--bg-card); font-weight: 600; }
+.mc-panneau ul.mc-paires { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+.mc-panneau .mc-paires li { border-top: 1px solid var(--border); padding: 0.4rem 0; margin: 0; color: var(--text-strong); }
+.mc-panneau .mc-paires li:first-child { border-top: 0; padding-top: 0; }
+.mc-paire-mots { display: block; }
+/* Consigne 1108 : « Ce que vous ne voulez plus » et la raison écrite sur un métier mis à part. */
+.mc-refus-bloc .mc-puces { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
+.mc-refus-bloc .mc-puces .btn { min-height: 44px; text-align: left; }
+.mc-refus { border: 1px solid var(--warning-border); background: var(--warning-bg-subtle); border-radius: 6px; padding: .35rem .6rem; color: var(--text-strong); font-size: .92rem; }
 .mc-sous { font-weight: 700; font-size: 0.85rem; margin: 0.6rem 0 0.25rem; }
 .mc-barre { height: 18px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; margin: 0.3rem 0 0.5rem; }
 .mc-barre span { display: block; height: 100%; background: var(--accent-solide, var(--accent)); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 16px; padding-left: 0.6rem; white-space: nowrap; }
@@ -2672,6 +2539,17 @@ html, :root { scroll-behavior: auto; }
 .metier-carte-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
 .metier-carte-actions3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
 @media (max-width: 759px) { .metier-carte-actions3 { grid-template-columns: 1fr 1fr; } .metier-carte-actions3 > [data-ouvrir-fiche-metier] { grid-column: 1 / -1; } }
+/* « Ça me parle / Pas pour moi » (consigne 1123) : deux boutons égaux au bas de la carte ; « Voir d’autres métiers » sous la liste. */
+.cmr-avis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+.cmr-avis .btn { min-height: 48px; min-width: 0; padding-left: 0.35rem; padding-right: 0.35rem; font-weight: 700; white-space: normal; line-height: 1.2; }
+.cmr-suite { text-align: center; }
+.avp-ranger { position: sticky; bottom: 4.5rem; z-index: 5; background: var(--bg-card); border: 2px solid var(--accent); border-radius: 12px; padding: 0.6rem 0.8rem; margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: center; }
+.avp-ranger .btn { min-height: 48px; font-weight: 700; }
+.avp-entete, .avp-debut { scroll-margin-top: 1rem; }
+.cmr-moment { margin: 0.2rem 0 0; font-weight: 700; font-size: 0.95rem; }
+.cmr-taches { margin: 0; padding-left: 1.15rem; line-height: 1.4; }
+.cmr-taches li { margin-bottom: 0.2rem; }
+.cmr-retrouve { margin: 0.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; font-size: 0.9rem; }
 .metier-carte-actions3 > .btn, .metier-carte-actions3 .btn[data-repere-trigger], .metier-carte-actions3 .cp-btn-panier {
   min-height: 48px !important; display: flex; align-items: center; justify-content: center; gap: 0.35rem; text-align: center;
   font-size: 0.8rem !important; line-height: 1.15; padding: 0.3rem 0.45rem !important; width: 100%; margin: 0;
@@ -2695,9 +2573,6 @@ html, :root { scroll-behavior: auto; }
 /* TACHE (retour utilisateur 2026-09-13) : "Pourquoi ces metiers ?" -- 2
    colonnes pour optimiser l'espace (auparavant : une carte pleine largeur
    par metier, empilees). Repli 1 colonne sous 700px (mobile). */
-.pourquoi-metiers-grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; align-items: start; }
-.pourquoi-metiers-grille .card { margin-bottom: 0; height: 100%; }
-@media (max-width: 700px) { .pourquoi-metiers-grille { grid-template-columns: 1fr; } }
 /* TACHE (retour utilisateur 2026-09-13) : Denis demandait aussi "Garder
    comme Repere" plus petit ici -- NON applique volontairement : ce bouton
    est agrandi PARTOUT dans l'application via [data-repere-trigger] en
@@ -2708,11 +2583,6 @@ html, :root { scroll-behavior: auto; }
    precis -- signale plutot que fait en silence (voir reponse a Denis).
 
 /* TACHE (sous-etape 4.5) : encart Repere + phrase "et apres" en bas de "Votre profil". */
-.revelation-encart-repere {
-  border-left: 3px solid var(--accent); background: var(--accent-bg-subtle);
-  border-radius: 6px; padding: 0.75rem 0.95rem; margin: 1.4rem 0 0.6rem;
-}
-.revelation-encart-repere p { font-size: 0.85rem; color: var(--text-strong); margin: 0 0 0.55rem; }
 .revelation-et-apres { font-size: 0.82rem; color: var(--text-muted); text-align: center; margin: 0.6rem 0 0; }
 
 /* TACHE (refonte parcours guide, etape 5, maquette MAQUETTE_ASSISTANT v5 +
@@ -2810,19 +2680,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
 }
 
 /* Rectangle 2 "Choisissez votre assistant" (sous-etape 5.3) -- maquette v5. */
-.assistant-choix-grp { border-radius: 10px; padding: 0.7rem 0.85rem; margin: 0.5rem 0; }
-.assistant-choix-grp-sans { background: var(--success-bg-subtle); border: 1px solid var(--success); }
-.assistant-choix-grp-compte { background: var(--accent-bg-subtle); border: 1px solid var(--accent); }
-.assistant-choix-grp-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.45rem; }
-.assistant-choix-grp-sans .assistant-choix-grp-label { color: var(--success-strong); }
-.assistant-choix-grp-compte .assistant-choix-grp-label { color: var(--accent-texte); }
-.assistant-choix-etapes { border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.85rem; margin: 0.65rem 0 0.4rem; }
-.assistant-choix-etapes-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.4rem; }
-.assistant-choix-num {
-  display: inline-flex; align-items: center; justify-content: center; width: 1.05rem; height: 1.05rem;
-  border-radius: 50%; background: var(--accent-solide); color: #fff; font-size: 0.62rem; margin-right: 0.35rem; flex: 0 0 auto;
-}
-.assistant-choix-detail { margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-muted); background: var(--bg-subtle); border-radius: 8px; padding: 0.5rem 0.7rem; }
 
 /* TACHE (audit de stabilisation, 2026-09-13, finding 9) : pastille des
    3 blocs numerotes de l'ecran "Preparer" du module ATS
@@ -2834,7 +2691,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
   display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem;
   border-radius: 50%; background: var(--accent-solide); color: #fff; font-size: 0.8rem; margin-right: 0.3rem; flex: 0 0 auto;
 }
-.assistant-confid { font-size: 0.78rem; color: var(--text-muted); margin: 0.7rem 0 0; display: flex; align-items: flex-start; gap: 0.4rem; }
 .assistant-btn-texte-discret {
   margin-top: 0.75rem; font: inherit; font-size: 0.8rem; color: var(--text-muted);
   background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 8px;
@@ -2858,8 +2714,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
    partagee par les 8 occurrences identiques (Bilan, Reformuler/Mettre a
    jour, Coherence transversale, Co-construire ma lettre, Preparer un
    entretien) -- une seule regle, jamais recopiee. */
-.btn-changer-document { background: var(--warning-bg-subtle); border: 1px solid var(--warning-border); color: var(--warning-strong); }
-.btn-changer-document:hover { background: var(--warning-border); }
 .bloc-erip-entete {
   display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; cursor: pointer;
   padding: 0.5rem 0; min-height: 2.6rem;
@@ -2973,12 +2827,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
    (fond + bordure pointillée) retiré maintenant que la vidéo est reelle --
    ne reste qu'un simple conteneur centré pour la phrase d'invitation + le
    bouton. */
-.encart-video-mon-projet {
-  max-width: 640px; margin: 0 auto 1.2rem; text-align: center;
-}
-.encart-video-mon-projet p {
-  margin: 0 0 0.5rem; color: var(--text-muted); font-size: 0.9rem;
-}
 /* TACHE (retour utilisateur : "un message grand et visible sur chaque
    bandeau quand ils ont fini, qui invite à compléter les autres") : le HTML
    existait deja (bloc-erip-message-complet, voir blocERIP() dans app.js)
@@ -3253,11 +3101,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
 
 /* TACHE (refonte Potentiel, Etape A) : bandeau "Metier cible", toujours
    visible en haut de la page Potentiel. */
-.banniere-metier-cible {
-  position: relative;
-  background: var(--bg-subtle); border: 2px solid var(--border-strong); border-radius: 1rem;
-  padding: 0.9rem 1.3rem; margin: 1rem 0 1.5rem;
-}
 /* TACHE (retour utilisateur 2026-09-13, rebranchement sur "Votre objectif") :
    cette classe n'avait plus aucun appelant depuis une refonte anterieure
    (voir banniereMetierCible() dans app.js), donc jamais reprise quand
@@ -3267,38 +3110,20 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
    entoure d'autres cartes blocERIP sur "Votre objectif". Couleurs de fond
    passees en jetons (etaient en hexadecimal fixe, invisibles en mode
    sombre -- texte clair sur fond reste clair, LECONS 9.1). */
-.banniere-metier-cible-titre { font-weight: 800; color: var(--text-strong); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.02em; }
-.banniere-metier-cible-actif {
-  background: var(--accent-bg-subtle); border-color: var(--accent);
-}
-.banniere-metier-cible-actif .pastille.actif { background: var(--accent); border-color: var(--accent); }
 
 /* Message de confirmation (metier ou domaine cible) -- ton positif. */
-.banniere-metier-cible-max {
-  color: var(--success-strong); font-weight: 600;
-}
 
 /* TACHE (complement) : texte de confirmation du metier cible, agrandi pour
    etre bien visible juste sous la zone de recherche -- pas de couleur ici
    (laisse .banniere-metier-cible-max, tjrs presente a cote, fournir le
    vert de succes ; sinon les deux classes se disputent la propriete color
    et la plus tardive dans la feuille l'emporte, ecrasant le vert). */
-.banniere-metier-cible-confirmation {
-  font-size: 1rem;
-}
 
 .banniere-metier-cible-hors-repertoire { margin-top: 0.8rem; }
 
 /* TACHE (demande) : bandeau "Je postule", visible plus bas sur la page une
    fois qu'un metier ou un secteur a ete choisi -- reprend la confirmation du
    bandeau "Metier(s) cible(s)" dans un encart separe, bien visible. */
-.banniere-je-postule {
-  background: var(--success-bg-subtle); border: 2px solid var(--success); border-radius: 1rem;
-  padding: 1.1rem 1.4rem; margin: 0 0 1.5rem;
-}
-.banniere-je-postule-titre {
-  font-weight: 700; font-size: 1.2rem; color: var(--success-strong); margin-bottom: 0.4rem;
-}
 
 /* TACHE (complement) : zone de recherche du metier cible, volontairement
    plus grande et visible -- invite clairement a l'utiliser. */
@@ -3376,8 +3201,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
 .metier-resume-suppr:hover { opacity: 1; }
 .metier-resume-nom { cursor: pointer; color: inherit; text-decoration: none; }
 .metier-resume-nom:hover { text-decoration: underline; }
-.metier-resume-rome { color: white; text-decoration: none; opacity: 0.9; }
-.metier-resume-rome:hover { opacity: 1; }
 
 /* TACHE (complement, limite 5 metiers) : une fois les 5 metiers cibles
    selectionnes, tous les AUTRES metiers proposes ailleurs sur la page
@@ -3386,17 +3209,6 @@ body:has(.fc-recu) .note-attente-reponse { display: none; }
    curseur "interdit" confirme visuellement l'impossibilite d'en ajouter un
    6e sans en retirer un d'abord. Le lien fiche ROME, lui, reste utilisable
    (simple consultation, pas un ajout). */
-.metier-resume-chip.metier-resume-bloque,
-.metier-chip.metier-chip-bloque {
-  opacity: 0.4;
-}
-.metier-resume-chip.metier-resume-bloque .metier-resume-nom,
-.metier-chip.metier-chip-bloque {
-  cursor: not-allowed;
-}
-.metier-resume-chip.metier-resume-bloque .metier-resume-suppr {
-  cursor: pointer; /* le retrait reste possible s'il s'agit d'un metier deja liste ailleurs */
-}
 
 /* Resultats de recherche (bandeau Metier(s) cible(s)) : meme traitement. */
 .option-metier-ajout.option-metier-ajout-bloque {
@@ -3668,6 +3480,7 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 .carte-version-lettre {
   border: 2px solid var(--border-strong); border-radius: 0.8rem; padding: 0.8rem 1rem;
   cursor: pointer; background: var(--bg-subtle); flex: 1 1 200px; min-width: 180px; max-width: 260px;
+  color: inherit;   /* sans cela, le texte d'un bouton reste noir, illisible en mode sombre (« Modèle 1 », 25/12/2026) */
   transition: 0.15s;
 }
 .carte-version-lettre:hover { border-color: var(--accent); background: var(--accent-bg-subtle); }
@@ -3775,16 +3588,8 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 
 /* Une pastille revient à la ligne au lieu de dépasser de sa carte (Bootstrap la force sur une seule ligne : « 17 enseignes ou employeurs » sortait du cadre, consigne de Denis du 14/11/2026). Valable pour toutes les pastilles de l'application. */
 .badge { font-size: 0.9rem; padding: 0.4rem 0.8rem; white-space: normal; max-width: 100%; }
-.suggestion-loisirs .badge { cursor: pointer; }
-.suggestion-loisirs .badge:hover { background: var(--accent-solide); color: white; }
 
 /* ===== PASTILLES (choix multiple : contrat, temps de travail, disponibilite) ===== */
-.bloc-preferences {
-  background: var(--bg-subtle);
-  border: 2px solid var(--border);
-  border-radius: 1.2rem;
-  padding: 1.2rem 1.5rem;
-}
 
 /* Complement tache 8 : mise en evidence generique (contour rouge) reutilisee pour
    plusieurs blocs de l'ecran Revelation (candidature, mobilite, formation, metier)
@@ -3795,15 +3600,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
   outline-offset: 2px;
   border-radius: 1rem;
 }
-.label-fort {
-  font-weight: 700;
-  color: var(--text-strong);
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0.2rem 0 0.2rem;
-}
-.label-fort i { color: var(--accent-texte); font-size: 1.15rem; }
 
 /* ============================================================
    BRIQUE COMMUNE - jetons de choix (case a cocher / radio)
@@ -3910,12 +3706,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
    conflit de specificite avec .accordeon-erip-corps .pastille (coins
    ecrases a 0.375rem a l'interieur d'un sous-accordeon). Ici, rien a
    ecraser : aucune regle .pastille ne peut interferer. */
-.pastille-metier-info {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  background: var(--bg-subtle); color: var(--text-soft); border-radius: 20px;
-  padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 600;
-  cursor: default;
-}
 /* TACHE (retour utilisateur : "les pastilles des choix deja faits [Loisirs/
    Engagements] a la taille des petites pastilles vertes du bandeau
    recapitulatif" -- meme comparaison de taille que .pastille-metier-info
@@ -3950,13 +3740,10 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 }
 /* Consigne 357 : quand la question « citer ou développer » est posée, le rectangle prend toute la largeur (la liste de missions y tient). */
 .pastille-mini-edition--large { max-width: none; }
-.pastille-metier-info .rome-link { color: inherit; text-decoration: none; opacity: 0.85; }
-.pastille-metier-info .rome-link:hover { opacity: 1; }
 /* TACHE (retour utilisateur : pastilles metier harmonisees avec les
    pastilles points forts) : meme traitement "bloque" que .metier-chip-bloque/
    .metier-resume-bloque (voir plus bas) -- une seule pastille cible a la
    fois, curseur "interdit" sur les autres. */
-.pastille.pastille-metier-bloquee { opacity: 0.4; cursor: not-allowed; }
 /* TACHE (retour utilisateur : "le bouton aucune langue, je le veux en
    jaune clair, pas trop le cas actuellement") : variante dediee -- jaune
    clair au repos, jaune plus soutenu une fois selectionnee (etat "actif"),
@@ -3971,7 +3758,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 /* TACHE (complement) : bouton rouge "Tout effacer" du bandeau Métier(s)
    cible(s) -- remplace l'ancienne croix ronde discrete, reutilise le style
    .btn-effacer deja existant ailleurs dans l'application (coherence). */
-.banniere-metier-cible-effacer { border-radius: 30px; }
 /* TACHE (retour utilisateur : "Changer de domaine" passe presque
    inapercu, contrairement a "Changer de mode" bien visible") : meme
    gabarit pilule que .btn-changer-mode-recherche (voir plus bas), mais en
@@ -4019,22 +3805,9 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 /* TACHE (retour utilisateur : bouton "changer de mode" trop discret en
    lien texte) : vrai petit bouton pilule, coherent avec les autres boutons
    d'action de ce bandeau (Tout effacer, Changer de domaine). */
-.btn-changer-mode-recherche {
-  border-radius: 30px; font-size: 0.8rem; padding: 0.3rem 0.9rem; white-space: nowrap; flex-shrink: 0;
-}
 
 /* ===== PUCES METIERS RECOMMANDES (selection du metier cible) ===== */
 .metiers-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.metier-chip {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  background: var(--bg-subtle); color: var(--text-strong); border: 2px solid var(--border-strong);
-  border-radius: 30px; padding: 0.45rem 1rem; cursor: pointer; transition: 0.15s;
-  font-weight: 600;
-}
-.metier-chip:hover { background: var(--bg-hover); transform: translateY(-2px); }
-.metier-chip.metier-actif { background: var(--accent-solide); color: white; border-color: var(--accent-solide); }
-.metier-chip .rome-link { color: inherit; text-decoration: none; }
-.metier-chip.metier-actif .rome-link { color: #fff; }
 
 @media (max-width: 768px) {
   /* TACHE (correctif chevauchement mobile, 2026-09-09) : sur mobile, les 3
@@ -4265,14 +4038,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
    d'autres écrans qui n'ont pas ce problème de visibilité) -- utilisée
    uniquement dans le bandeau Catalogue des 4 écrans de sélection
    (Expérience, Ce que vous faisiez, Environnement, Attentes). */
-.sous-titre-catalogue-agrandi {
-  font-size: 1.35rem; font-weight: 600; color: var(--text-strong); text-align: center;
-  max-width: 720px; margin: 0 auto 1rem;
-}
-.message-instruction-catalogue {
-  background: var(--accent-bg-subtle); border-radius: 0.6rem; padding: 0.6rem 0.9rem;
-  font-size: 1.05rem; font-weight: 700; color: var(--accent-texte); margin-bottom: 1rem;
-}
 
 /* TACHE 21A : ecran "Que faisiez-vous souvent ?" - onglets + recherche */
 .onglets-actions {
@@ -4284,35 +4049,16 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
    encore ete clique sur cette page (voir etat.aExplore, js/app.js) --
    .onglet-action garde sa transition existante (0.15s), donc le retour a
    la taille normale au premier clic est deja fluide, sans code CSS de plus. */
-.onglets-actions.onglets-intro .onglet-action { padding: 0.85rem 1.7rem; font-size: 1.15rem; }
-.onglet-action {
-  background: var(--bg-subtle); border: 2px solid var(--border); border-radius: 30px;
-  padding: 0.5rem 1.1rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: 0.15s;
-}
-.onglet-action:hover { background: var(--bg-hover); border-color: var(--accent); color: var(--accent-texte); }
-.onglet-action.actif { background: var(--accent-solide); border-color: var(--accent-solide); color: white; }
 
 /* TACHE 21B : compteur de selection + animation legere d'apparition des cartes */
-.compteur-actions {
-  text-align: center; font-weight: 700; color: var(--accent-texte); font-size: 1.05rem; margin-bottom: 0.4rem;
-}
 @keyframes actionCarteApparition {
   from { opacity: 0; transform: scale(0.92); }
   to { opacity: 1; transform: scale(1); }
 }
-.action-carte-anim { animation: actionCarteApparition 0.22s ease; }
 
 /* TACHE (suite) : cartes compactes dans la zone "priorites"/"selection" des
    ecrans catalogue (Actions, Personnes/Materiels/Lieux, Environnements de
    travail, Valeurs). Meme rendu pour les 4 ecrans (composant partage). */
-.grille-selection-compacte {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: flex-start;
-  min-height: 56px;
-  align-content: flex-start;
-}
 .carte-selection-compacte {
   min-width: 110px;
   max-width: 150px;
@@ -4326,7 +4072,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
    Environnement, Valeurs...), remplace un style en ligne fixe par une classe
    nommee -- plus facile a retrouver et modifier (voir aussi la reduction
    pour ecran portable, dans le bloc "adaptation ecran portable" plus haut). */
-.icone-grille-cat { font-size: 2.5rem; display: block; }
 
 /* TACHE (complement, icones trop grandes sur un ecran de laptop standard) :
    toutes les icones/emoji de grande taille regroupees ici, reduites sur un
@@ -4337,7 +4082,6 @@ details[open] > .ct-resume-accordeon > p:first-child::before { transform: rotate
 @media (max-width: 1024px) {
   .carte i { font-size: 2rem; }
   .carte-selection-compacte span { font-size: 1.2rem; }
-  .icone-grille-cat { font-size: 1.9rem; }
 }
 
 /* TACHE (retour utilisateur, rapport du Bilan de candidature, 2026-08-22) :
@@ -4375,6 +4119,15 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
    ponctuelle en dur). Aucune fonction touchee : pur habillage.
    ============================================================ */
 .bloc-depli { border: 1px solid var(--border); border-radius: 12px; margin: 0.6rem 0; overflow: hidden; background: var(--bg-card); }
+/* Sommaire de la fiche « Au quotidien » (26/12/2026) : un bouton par partie. */
+.fm-sommaire { border: 1px solid var(--border); border-radius: 12px; margin: .6rem 0; padding: .7rem .8rem .8rem; background: var(--bg-card); }
+.fm-sommaire-titre { font-weight: 800; margin: 0 0 .5rem; }
+.fm-sommaire-boutons { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .45rem; }
+.fm-sommaire-boutons .btn { display: flex; align-items: center; gap: .55rem; min-height: 44px; text-align: left; }
+.fm-sommaire-boutons .preparer-num { flex: none; }
+.fiche-metier .bloc-depli { scroll-margin-top: 4.5rem; }
+@media print { .fm-sommaire { display: none; } }
+@media (max-width: 575px) { .fm-sommaire-boutons { grid-template-columns: 1fr; gap: .35rem; } .fm-sommaire-boutons .btn { padding-top: .25rem; padding-bottom: .25rem; line-height: 1.25; } .fm-sommaire-boutons .preparer-num, .bilan-preparer .fm-sommaire-boutons .preparer-num { width: 1.75rem; height: 1.75rem; font-size: .9rem; } }
 .bloc-depli > summary {
   list-style: none; cursor: pointer; padding: 0.8rem 1rem;
   font-weight: 700; color: var(--text-strong);
@@ -4462,13 +4215,6 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
    "CV anonymise" sont des infos passives, a titre informatif -- separees
    visuellement des blocs d'analyse (rectangles sans fond de couleur,
    filet neutre en pointilles, regroupees sous un intitule discret). */
-.bilan-groupe-info { margin: 1rem 0; }
-.bilan-groupe-info > .bilan-groupe-info-titre {
-  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.03em; color: var(--text-muted); margin: 0 0 0.4rem 0.2rem;
-}
-.bilan-groupe-info .bloc-depli { border-style: dashed; background: var(--bg-subtle); }
-.bilan-groupe-info .bloc-depli > summary { background: transparent; font-weight: 600; }
 
 /* Pastille de verdict dessinee - remplace les ronds emoji 🟢🟡🔴 (Lot 2.2, R15). */
 .pastille-verdict {
@@ -4624,10 +4370,6 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
    partage (rond bleu + coller manuellement + confirmation) est place dans
    une carte teintee accent, comme la maquette. Le composant lui-meme n'est
    pas touche (7 consommateurs). */
-.bilan-zone-collage {
-  border: 1px solid var(--accent); border-radius: 12px;
-  padding: 0.6rem 1rem 1rem; background: var(--accent-bg-subtle); margin-top: 0.6rem;
-}
 
 /* M3+ : phase "decompte" de htmlBanniereTransitionIA (partagee page Action
    / Decouverte / Bilan) -- gros chiffre en pastille accent + piste qui se
@@ -4721,12 +4463,6 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
 .decouverte-parcours .carte h5 { margin: 0; font-size: 0.98rem; }
 /* Pastille "choix retenu" (metier / domaine cible) -- remplace l'ancien
    style inline #DBEAFE/#1D4ED8. */
-.decouverte-pastille-choisie {
-  display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;
-  background: var(--accent-bg-subtle); color: var(--accent-texte);
-  border: 1px solid var(--accent); border-radius: 999px;
-  font-weight: 700; font-size: 1rem; padding: 0.25rem 0.85rem;
-}
 /* La barre Retour / Continuer interne : filet de separation via jeton. */
 .decouverte-parcours .decouverte-barre-actions { border-top: 1px solid var(--border); }
 
@@ -4748,7 +4484,6 @@ details[open] > summary .bilan-accordeon-invite { display: none; }
    plutot" deviennent de vraies cartes (icone en rond teinte + titre +
    une ligne d'explication), au lieu d'une simple ligne de texte. Scope
    au module. */
-.decouverte-parcours .cartes-choix-decouverte { gap: 0.6rem; }
 .decouverte-parcours .carte-choix-decouverte {
   display: flex; flex-direction: column; gap: 0.15rem;
   flex: 1 1 260px; padding: 0.9rem 1rem;
@@ -5131,15 +4866,6 @@ body:has(.barre-navigation-fixe) #toastEphemere { bottom: 5.5rem; }
    boutons cites par Denis). !important : les <style> scopes
    (.carte-mep-simple .mep-lien, plusieurs copies dans app.js) ont une
    specificite plus forte qu'une simple classe globale. */
-.mep-lien.mep-lien-bouton {
-  text-decoration: none !important;
-  border: 1px solid var(--border-strong) !important;
-  border-radius: 7px !important;
-  padding: 0.35rem 0.7rem !important;
-  background: var(--bg-card) !important;
-}
-.mep-lien.mep-lien-bouton:hover:not([disabled]) { background: var(--accent-bg-subtle) !important; }
-.mep-lien.mep-lien-bouton[disabled] { opacity: 0.5; }
 
 /* ============================================================
    Recadrage de la photo du CV (modules/photo-cadrage/photoCadrage.js), maquette
@@ -5184,15 +4910,11 @@ body:has(.barre-navigation-fixe) #toastEphemere { bottom: 5.5rem; }
 .ucpm-portee-titre { font-weight: 600; }
 .ucpm-portee-resume { font-size: .85rem; color: var(--text-muted); }
 /* Où en est l'objectif de chaque colonne (retour de Denis, 2026-10-13) : le oui et le non se voient d'un coup d'œil, sans dépendre de la seule couleur (signe et mots). */
-.ucpm-portee-resume.is-ok, .ucpm-statuts li.is-ok { color: var(--success-strong); }
-.ucpm-portee-resume.is-vide, .ucpm-statuts li.is-vide { color: var(--warning-strong); }
+.ucpm-portee-resume.is-ok { color: var(--success-strong); }
+.ucpm-portee-resume.is-vide { color: var(--warning-strong); }
 .ucpm-statut-colonne { margin: 0 0 .4rem; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ucpm-statut-colonne.is-ok { color: var(--success-strong); border-color: var(--success); background: var(--success-bg-subtle); }
 .ucpm-statut-colonne.is-vide { color: var(--warning-strong); border-color: var(--warning-border); background: var(--warning-bg-subtle); }
-.ucpm-statuts { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
-.ucpm-statuts li { padding: .35rem .6rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); }
-.ucpm-statuts li.is-ok { border-color: var(--success); background: var(--success-bg-subtle); }
-.ucpm-statuts li.is-vide { border-color: var(--warning-border); background: var(--warning-bg-subtle); }
 .ucpm-statut-signe { font-weight: 700; }
 .ucpm-question { border: 2px solid var(--accent); border-radius: 10px; padding: .75rem 1rem; background: var(--bg-card); margin-bottom: .75rem; }
 .ucpm-note-reprise { font-size: .9rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-bg-subtle); border-left: 4px solid var(--accent); }
@@ -5853,7 +5575,7 @@ html[data-route="cv"], html[data-route="introduction"], html[data-route$="-intro
 /* « Vos informations » et pages a blocs (31/10/2026, point 12) : etiquettes, petits boutons et textes d'aide Bootstrap (.small) a 14 px minimum, croix des messages plus facile a toucher. */
 #app .btn-sm { font-size: 0.9rem; }
 #app small, #app .small { font-size: max(0.875em, 0.875rem); }
-.bloc-erip-tag, .bloc-erip-badge-etat { font-size: 0.875rem; }
+.bloc-erip-badge-etat { font-size: 0.875rem; }
 @media (pointer: coarse), (max-width: 768px) {
   #app .form-control, #app .form-select { min-height: 44px; }
 }
@@ -5970,7 +5692,6 @@ body:has(.ip-barre-fixe) #fenetreERIP .fenetre-erip-boite { max-height: calc(100
 .ip-modeles { display: grid; grid-template-columns: 1.15fr .85fr; gap: .9rem; align-items: start; }
 .ip-pied { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 1.6rem 0 .4rem; }
 .ip-pied .btn { border-radius: 8px; font-weight: 700; min-height: 44px; }
-.ip-pied-haut { margin: .2rem 0 1rem; }
 /* Deux façons de découvrir l'application (diaporama, vidéo) : deux boutons de même taille, côte à côte, sans que l'un passe avant l'autre (décision Denis 02/11/2026). */
 .ip-voies-deux { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
 .ip-voie { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .35rem; text-align: center; padding: 1.1rem 1rem; min-height: 132px;
@@ -6155,16 +5876,10 @@ body:has(.ip-barre-fixe) #fenetreERIP .fenetre-erip-boite { max-height: calc(100
 .cml-depli > summary::before { content: "\f285"; font-family: "bootstrap-icons"; transition: transform .15s; }
 .cml-depli[open] > summary::before { transform: rotate(90deg); }
 .cml-depli .corps { padding: .7rem .9rem; }
-.cml-secteurs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-.cml-secteurs .btn { min-height: 46px; display: flex; justify-content: space-between; align-items: center; gap: .5rem; text-align: left; font-weight: 600; }
-.cml-secteurs .btn .nb { font-size: .78rem; font-weight: 700; background: var(--accent-bg-subtle); color: var(--accent-texte, var(--accent)); border-radius: 999px; padding: .05rem .5rem; flex: none; }
-.cml-secteurs .btn.actif { background: var(--accent); color: #fff; border-color: var(--accent); }
-.cml-secteurs .btn.actif .nb { background: rgba(255, 255, 255, .25); color: #fff; }
 .cml-ligne { display: flex; align-items: center; justify-content: space-between; gap: .6rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem .45rem .8rem; min-height: 52px; margin: .35rem 0; flex-wrap: wrap; }
 .cml-ligne .btn { min-height: 40px; font-size: .8rem; }
 .cml-ligne .sub { font-size: .8rem; color: var(--text-muted); }
 .cml-coche { color: var(--success, #1f7a4d); }
-.cml-ff { border: 1px solid var(--border); border-radius: 12px; padding: .7rem .85rem; margin: .55rem 0; background: var(--bg-card); }
 
 /* ===== Chemins 2 et 3 : fil des parties, bandeau de partie, suivi des choix, familles, jetons pleins.
    Maquette validée le 18/11/2026 (docs/MAQUETTE_CHEMINS_2_3_4_EXPLORER_LES_METIERS_2026-11-18.html, consignes 476 à 479).
@@ -6422,7 +6137,7 @@ button.cml-rep:focus-visible { outline: 3px solid var(--accent); outline-offset:
 
 @media (max-width: 640px) { .cml-fil, .cml-fil.n5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
-  .cml-hex-zone, .cml-grille3, .cml-grille3.cml-grille4, .cml-six, .cml-secteurs { grid-template-columns: 1fr; }
+  .cml-hex-zone, .cml-grille3, .cml-grille3.cml-grille4, .cml-six { grid-template-columns: 1fr; }
   .cml-barre-l { grid-template-columns: 40px 1fr; }
   .cml-barre-l .nom { grid-column: 1 / -1; min-width: 0; text-align: left; }
 }
@@ -6901,10 +6616,6 @@ html[data-route="introduction-diaporama"] body.br-nv-sorti #btnNouveautes { visi
 #pmRacine .onglets button{border:2px solid var(--border-strong);border-radius:10px;background:var(--bg-card);color:var(--text-strong);padding:.45rem .8rem;min-height:44px;font-weight:700}
 #pmRacine .onglets button.actif{border-color:var(--accent);background:var(--accent-bg-subtle)}
 #pmRacine .legende{font-size:.88rem;color:var(--text-muted);margin:.2rem 0 .6rem}
-#pmRacine .suggest{border:1px solid var(--border-strong);border-radius:10px;margin:.4rem 0;background:var(--bg-card)}
-#pmRacine .suggest button{display:flex;justify-content:space-between;gap:.5rem;width:100%;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text-strong);padding:.5rem .8rem;min-height:44px;text-align:left}
-#pmRacine .suggest button:last-child{border-bottom:0}
-#pmRacine .suggest button:hover{background:var(--bg-subtle)}
 #pmRacine details.fam{border:1px solid var(--border);border-radius:10px;margin:.4rem 0;background:var(--bg-card)}
 #pmRacine details.fam>summary{cursor:pointer;padding:.55rem .8rem;font-weight:700;min-height:44px;display:flex;align-items:center;gap:.5rem}
 #pmRacine details.fam>summary .pm-nb{margin-left:auto;font-weight:400;font-size:.82rem;color:var(--text-muted)}
@@ -7017,13 +6728,11 @@ html[data-route="introduction-diaporama"] body.br-nv-sorti #btnNouveautes { visi
 #pmRacine .fm-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
 #pmRacine .fm-actions .btn{min-height:46px}
 #pmRacine .pastilles{display:flex;flex-wrap:wrap;gap:.4rem}
-#pmRacine .cond-pastille{border:1px solid var(--border-strong);border-radius:999px;padding:.25rem .8rem;font-size:.88rem;background:var(--bg-subtle)}
 #pmRacine .lab.check{font-weight:400;display:flex;gap:.5rem;align-items:flex-start}
 #pmRacine .demande-boite textarea{font-size:.85rem}
 #pmRacine .fil .sep{color:var(--text-muted)}
 #pmRacine .rang-retour{display:flex;flex-wrap:wrap;gap:.5rem}
 #pmRacine .rang-retour .btn{min-height:44px}
-#pmRacine .bloc-cond{border-color:var(--accent);border-width:2px}
 #pmRacine .cond-familles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 #pmRacine.tel .cond-familles{grid-template-columns:1fr}
 #pmRacine .cond-fam{border:1px solid var(--border);border-radius:12px;padding:.5rem .6rem;background:var(--bg-page)}

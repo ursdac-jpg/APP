@@ -6,7 +6,7 @@
    Règles tenues ici :
    - les choix viennent des catalogues de l'application (CATALOGUE_PERSONNES_MATERIELS_LIEUX, CATALOGUE_ACTIONS_PRO, CATALOGUE_ENVIRONNEMENTS_TRAVAIL), jamais recopiés ;
    - « Ce qui serait facile ou difficile pour vous » (consigne 453, harmonisé avec « Chercher un métier ») : chaque condition peut être dite facile OU difficile ; l'effet sur le pourcentage passe par
-     la SEULE fonction pmcEffetConditions (parMetierCalcul.js), même petit poids (une nuance, jamais un barrage) ; chaque carte prévient aussi, métier par métier (conditions du ROME) ;
+     la SEULE fonction pmcEffetConditions (parMetierCalcul.js), même petit poids ; un métier qui demande du difficile est rangé à part (cmlMettreAPart, jamais retiré) ; chaque carte prévient aussi, métier par métier (conditions du ROME) ;
    - le niveau d'accès est écrit sur chaque carte ; le bouton visible « Grouper par niveau d'accès » range la liste, il ne filtre jamais ;
    - le pourcentage est une évaluation, jamais une mesure : la phrase le dit.
    ============================================================ */
@@ -75,7 +75,9 @@ function _cmaListeMetiers(etat) {
   if (_cmaMemo.cle !== cle) { _cmaMemo = { cle: cle, liste: cmlEntree2Metiers(choix, 5000) }; }
   var liste = cmlAppliquerEvites(pmcAjusterListeConditions(_cmaMemo.liste, etat.choix.faciles, etat.choix.conditions, function (m) { return (typeof CONDITIONS_ROME !== 'undefined' && CONDITIONS_ROME.parCode[m.rome]) || []; }, PMC_REGLAGES.unite * cmlPlafondChoix(_cmaNombreChoix(etat)) / 100), _cmaEvites(etat));
   // Un métier écarté par la personne n'est plus proposé, ni ici ni dans « Ma synthèse » (consigne 1086).
-  return typeof gmSansEcartes === 'function' ? gmSansEcartes(liste, function (m) { return m.nom; }) : liste;
+  liste = typeof gmSansEcartes === 'function' ? gmSansEcartes(liste, function (m) { return m.nom; }) : liste;
+  // Consigne 1116 : les priorités désignées par la personne rangent la liste partout où elle est lue (résultats, synthèse).
+  return cmlTrierParPriorites(liste, cmlPriorites(etat.choix), _cmaCommunes, function (m) { return m; });
 }
 
 // Le fil des cinq pages (consignes 479 et 502) : n = la page en cours (1 à 5), 6 = résultats (tout est fait). Une page déjà faite se rouvre d'un clic.
@@ -198,18 +200,18 @@ cmvEnregistrerAction('eviter', function (el, etat) {
 });
 cmvEnregistrerAction('masquer-evites', function (el, etat) { etat.masquerEvites = !etat.masquerEvites; etat.nbMetiersA = {}; });
 
-// ---------------- Page 5 : ce qui serait facile ou difficile pour vous (une nuance dans le pourcentage, jamais un barrage) ----------------
+// ---------------- Page 5 : ce qui serait facile ou difficile pour vous (les métiers qui demandent du difficile sont rangés à part, jamais retirés) ----------------
 cmvEnregistrerVue('actions4', {
   titre: 'Ce qui serait facile ou difficile pour vous ?',
   barre: function (etat) {
     var vide = _cmaNombreChoix(etat) === 0;
-    return { retour: 'actionsEviter', suivant: { libelle: 'Voir les métiers &#8594;', libelleExact: true, desactive: vide, message: 'Choisissez au moins un élément dans les pages précédentes pour voir des métiers.', action: function () { etat.nbMetiersA = {}; cmvAller('resultats2'); } } };
+    return { retour: 'actionsEviter', suivant: { libelle: 'Voir les métiers &#8594;', libelleExact: true, desactive: vide, message: 'Choisissez au moins un élément dans les pages précédentes pour voir des métiers.', action: function () { etat.nbMetiersA = {}; cmvAller(cmlInfoNiveauPistes(_cmaNombreChoix(etat)).niveau ? 'reactions' : 'resultats2'); } } };
   },
   rendre: function (etat) {
     var nd = etat.choix.conditions.length, nf = etat.choix.faciles.length, n = nd + nf;
     return _cmaEtapes(5) +
       cmvBandeau(5, 'Ce qui serait facile ou difficile pour vous ?', 'Certains métiers demandent de travailler la nuit, le week-end, de porter des charges ou de beaucoup se déplacer. Pour chaque condition, indiquez si elle serait facile ou difficile pour vous en ce moment : cela dépend de votre situation, pas de vos capacités. <span class="cml-pill">à compléter</span>') +
-      cmvEncart('bi-shield-check', '<b>Cela pèse peu dans les pourcentages : une nuance, jamais un barrage.</b> Chaque métier vous prévient aussi quand il peut demander ce que vous avez indiqué. Vous pouvez passer cette page sans rien choisir.') +
+      cmvEncart('bi-shield-check', '<b>Aucun métier n’est retiré.</b> Ceux qui peuvent demander ce qui est difficile pour vous sont rangés à part, en bas de la liste. Vous pouvez passer cette page sans rien choisir.') +
       '<div class="cml-suivi" role="status"><div class="haut"><div><span class="n">' + n + '</span> choix : ' + _cmaPillsFd(nf, nd) + '</div>' +
       '<button type="button" class="btn btn-outline-secondary btn-sm" data-cml="vider" data-cle="conditions"' + (n ? '' : ' disabled') + '><i class="bi bi-x-circle" aria-hidden="true"></i> Tout désélectionner</button></div></div>' +
       CMA_CONDITIONS_GROUPES.map(function (g, i) {
@@ -246,18 +248,62 @@ function _cmaCarte(m, etat, N, premier, note) {
       ? '<p class="mb-0" style="font-size:.875rem"><i class="bi bi-exclamation-triangle" style="color:var(--warning-strong)" aria-hidden="true"></i> <b>À vérifier :</b> ce métier peut demander ' + d.map(function (x) { return cmvE(cmvMinuscule1(x)); }).join(' ; ') + '.</p>'
       : '<p class="cml-note mb-0"><i class="bi bi-check2 cml-coche" aria-hidden="true"></i> Rien de ce que vous avez indiqué comme difficile.</p>';
   }
+  cond += sitCarteHTML(etat, 'envies', m.rome);
   if (etat.choix.faciles.length) {
     var f = cmaConditionsDemandees(m, etat.choix.faciles);
     if (f.length) { cond += '<p class="cml-note mb-0"><i class="bi bi-check2 cml-coche" aria-hidden="true"></i> Ce métier peut demander ' + f.map(function (x) { return cmvE(cmvMinuscule1(x)); }).join(' ; ') + ', ce qui serait facile pour vous.</p>'; }
   }
   var extra = '<div class="cml-let">' + cmvLettres((typeof LETTRES_RIASEC_ROME !== 'undefined' && LETTRES_RIASEC_ROME[m.rome]) || '') + '</div>' +
     '<div class="cml-pct" role="img" aria-label="Ressemblance avec vos choix : ' + pct + ' pour cent' + (avant !== null ? ' (avant ce que vous voulez éviter : ' + avant + ' pour cent)' : '') + '"><span class="cml-note">Ressemblance avec vos choix</span><div class="piste"><span style="width:' + pct + '%"></span></div><b>' + (avant !== null ? '<span class="cml-avant">' + avant + ' %</span>' : '') + pct + ' %</b></div>' +
-    '<p class="cml-note mb-0">' + nbTrouves + ' de vos ' + N + ' choix retrouvés dans ce métier.</p>' +
+    '<p class="cml-note mb-0">' + nbTrouves + ' de vos ' + N + ' choix retrouvés dans ce métier.</p>' + _cmaLignePriorites(m, etat) +
     '<p class="cml-note mb-0"><i class="bi bi-mortarboard" aria-hidden="true"></i> Accès : ' + cmlLibelleNiveauAcces(niveau) + '.</p>' + cond;
   extra += _cmaPourquoi(m, N, nbTrouves, premier);
   if (premier) { extra += _cmaProchesDeLaPremiere(m, etat); }
   return cmvCarteMetier(m, extra, { premier: premier, etiquette: premier ? 'Première proposition' : '', retenir: 2, aEviter: avant !== null, proposition: true, note: note });
 }
+// Consigne 1116 : sur la carte, les priorités que ce métier retrouve (rien tant que la personne n'en a désigné aucune).
+function _cmaLignePriorites(m, etat, retrouves) {
+  var p = cmlPriorites(etat.choix);
+  if (!p.length) { return ''; }
+  var c = retrouves || _cmaCommunes(m), mes = p.filter(function (id) { return c.indexOf(id) !== -1; });
+  return '<div class="mc-mots"><b>' + mes.length + ' de vos ' + p.length + (p.length > 1 ? ' priorités' : ' priorité') + '</b>' +
+    (mes.length ? ' : ' + mes.map(function (id) { return cmvE(_cmaLibelle(_cmaCatDeId(id), id)); }).join(', ') : '') + '</div>';
+}
+// Consigne 1116 : choix très variés. La personne touche jusqu'à 5 choses qui comptent le plus ; les métiers qui les retrouvent passent devant. liste = la liste principale.
+function _cmaBlocPriorites(etat, liste, N, communesDe) {
+  var p = cmlPriorites(etat.choix), plein = p.length >= CML_MAX_PRIORITES;
+  var h = '<div class="cml-bloc cml-priorites" id="cmlPriorites"><h3>Vous avez coché beaucoup de choses</h3><p>' + N + ' choix : la liste ne peut pas deviner ce qui compte le plus pour vous. Touchez jusqu’à ' + CML_MAX_PRIORITES + ' choses qui comptent vraiment.</p>';
+  [['activites', 0], ['actions', 1], ['environnement', 2]].forEach(function (x) {
+    var cle = x[0];
+    if (!etat.choix[cle].length) { return; }
+    h += '<p class="mb-1 mt-2"><b>' + CMA_RESUME_LIBELLES[x[1]] + '</b></p><div class="cml-jetons" role="group" aria-label="' + CMA_RESUME_LIBELLES[x[1]] + '">' + etat.choix[cle].map(function (id) {
+      var on = p.indexOf(id) !== -1;
+      return '<button type="button" class="cml-jt' + (on ? ' is-actif' : '') + '" data-cml="priorite" data-id="' + cmvE(id) + '" aria-pressed="' + on + '"><i class="bi bi-check-lg" aria-hidden="true"></i>' + cmvE(_cmaLibelle(cle, id)) + '</button>';
+    }).join('') + '</div>';
+  });
+  h += '<p class="mt-3 mb-2" role="status"><b>' + p.length + ' sur ' + CML_MAX_PRIORITES + '.</b>' + (plein ? ' Pour en prendre un autre, retirez-en un.' : '') + '</p>';
+  if (p.length && liste.length) {
+    var complets = liste.filter(function (m) { var c = (communesDe || _cmaCommunes)(m); return p.every(function (id) { return c.indexOf(id) !== -1; }); }).length;
+    h += '<p class="mb-2" role="status">' + (complets
+      ? '<b>' + cmvPluriel(complets, 'métier') + '</b> ' + (complets > 1 ? 'retrouvent' : 'retrouve') + (p.length > 1 ? ' vos ' + p.length + ' priorités.' : ' votre priorité.')
+      : 'Aucun métier ne retrouve vos ' + p.length + ' priorités en même temps. Les plus proches sont devant.') + '</p>';
+  }
+  return h + (p.length ? '<button type="button" class="btn btn-outline-secondary" style="min-height:46px" data-cml="vider-priorites"><i class="bi bi-x-circle" aria-hidden="true"></i> Tout retirer</button>' : '') +
+    '<p class="cml-note mt-2 mb-0">Aucun métier n’est retiré : ceux qui retrouvent ces choses passent devant.</p></div>';
+}
+cmvEnregistrerAction('priorite', function (el, etat) {
+  var id = el.getAttribute('data-id'), p = cmlPriorites(etat.choix), i = p.indexOf(id);
+  if (i !== -1) { p.splice(i, 1); }
+  else if (p.length < CML_MAX_PRIORITES) { p.push(id); }
+  else {
+    if (typeof afficherToast === 'function') { afficherToast(CML_MAX_PRIORITES + ' choix sont déjà faits. Retirez-en un pour en prendre un autre.'); }
+    return false;
+  }
+  etat.choix.priorites = p;
+  etat.nbMetiersA = {};
+});
+cmvEnregistrerAction('vider-priorites', function (el, etat) { etat.choix.priorites = []; etat.nbMetiersA = {}; });
+
 // « Pourquoi ce métier » : trois lignes à icône (avec qui ou quoi, ce que vous aimeriez faire, où), les choix retrouvés en pastilles d'accent. La phrase d'introduction n'est écrite que sur la première proposition.
 function _cmaPourquoi(m, N, nbTrouves, premier) {
   var c = m.communes || {};
@@ -310,18 +356,16 @@ function _cmaBlocChoix(etat) {
       : '<span class="cml-note">Vous n’avez rien indiqué. Le classement en tient compte un peu quand vous le faites, et chaque métier vous prévient.</span>') +
     '</span><button type="button" class="btn btn-outline-secondary btn-sm" data-cml="aller" data-vue="actions4" aria-label="Modifier mes conditions">Modifier</button></div>';
   var masquer = (cs.length || fs.length)
-    ? '<p class="cml-note mb-2 mt-2">Elles pèsent peu dans le pourcentage : une nuance, jamais un barrage. Chaque métier vous dit aussi s’il peut les demander.</p>' +
-      '<button type="button" class="btn ' + (etat.masquerConditions ? 'btn-primary' : 'btn-outline-primary') + ' btn-sm" data-cml="masquer" aria-pressed="' + !!etat.masquerConditions + '"><i class="bi bi-funnel" aria-hidden="true"></i> ' + (etat.masquerConditions ? 'Métiers masqués : cliquez pour les montrer' : 'Masquer les métiers qui peuvent demander ce qui est difficile pour vous') + '</button>'
+    ? '<p class="cml-note mb-2 mt-2">Les métiers qui peuvent demander ce qui est difficile pour vous sont rangés à part, en bas de la liste. Aucun n’est retiré.</p>'
     : '';
   return '<div class="cml-bloc"><h3>Vos choix</h3>' + ['actions1', 'actions2', 'actions3'].map(ligne).join('') + ligneEviter + ligneConditions + masquer + '</div>';
 }
 var CMA_RESUME_LIBELLES = ['Avec qui ou quoi', 'Ce que je fais', 'Où'];
-cmvEnregistrerAction('masquer', function (el, etat) { etat.masquerConditions = !etat.masquerConditions; etat.nbMetiersA = {}; });
 cmvEnregistrerAction('grouper', function (el, etat) { etat.grouper = !etat.grouper; etat.nbMetiersA = {}; });
 function _cmaBlocGrouper(etat) {
   var oui = etat.grouper;
   return '<div class="cml-bloc"><h3>Comment lire la liste</h3><p class="mb-2">' +
-    (oui ? 'Les métiers sont rangés par niveau d’accès : vous voyez d’abord ceux qui se préparent le plus vite. Le pourcentage ne change pas.'
+    (sitTrie(etat, 'envies') && !oui ? 'Les métiers sont rangés selon vos réponses aux situations, puis du plus proche de vos choix au moins proche. Le niveau d’accès est écrit sur chaque carte.' : oui ? 'Les métiers sont rangés par niveau d’accès : vous voyez d’abord ceux qui se préparent le plus vite. Le pourcentage ne change pas.'
       : 'Les métiers sont rangés du plus proche de vos choix au moins proche. Le niveau d’accès est écrit sur chaque carte.') + '</p>' +
     '<button type="button" class="btn btn-outline-primary" data-cml="grouper"><i class="bi bi-mortarboard" aria-hidden="true"></i> ' + (oui ? 'Revenir à un seul classement' : 'Grouper par niveau d’accès') + '</button></div>';
 }
@@ -388,9 +432,18 @@ function _cmaBlocEvites(etat, tous) {
   return h;
 }
 
+// Le bloc « Garder mes pistes », au bas des résultats (avec ou sans réponses « Ça me parle »).
+function _cmaBlocGarder(etat) {
+  return '<div class="cml-bloc"><h3>Garder mes pistes</h3><p>Pour retrouver vos choix et ces métiers plus tard, ou pour en parler avec un conseiller, gardez-les dans la disquette de l’application. Sans cela, rien n’est conservé.</p>' +
+    (etat.gardeChoix
+      ? cmvEncart('bi-check2-circle', '<b>Choix gardés.</b> Ils seront dans la disquette quand vous l’enregistrerez : vos choix et vos réponses « Ça me parle », les métiers proposés se recalculent à chaque fois.') +
+        '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="garder-choix"><i class="bi bi-x-circle" aria-hidden="true"></i> Ne plus garder mes choix</button></div>'
+      : '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="garder-choix"><i class="bi bi-save" aria-hidden="true"></i> Garder mon résultat</button></div>');
+}
+
 cmvEnregistrerVue('resultats2', {
   titre: 'Des métiers qui ressemblent à vos choix',
-  barre: function () { return { retour: 'actions4' }; },
+  barre: function (etat) { return { retour: cmlInfoNiveauPistes(_cmaNombreChoix(etat)).niveau ? 'reactions' : 'actions4' }; },
   rendre: function (etat) {
     var N = _cmaNombreChoix(etat);
     if (N === 0) {
@@ -406,42 +459,60 @@ cmvEnregistrerVue('resultats2', {
     if (!info.niveau) {
       return intro + cmvPasDePistes(N, '<button type="button" class="btn btn-primary" style="min-height:46px" data-cml="aller" data-vue="actions1"><i class="bi bi-plus-lg" aria-hidden="true"></i> Retourner choisir</button>');
     }
+    // Consigne 1123 : quand un métier « parle » à la personne, la liste se fait autour ; celle des seuls choix reste à un bouton.
+    var avis = typeof cmrBlocResultats === 'function' ? cmrBlocResultats(etat) : '';
+    if (avis && !etat.reactions.complete) {
+      return _cmaEtapes(6) + (typeof _synLigneRetenu === 'function' ? _synLigneRetenu(2) : '') + _cmaBlocChoix(etat) + avis +
+        gmRencontrerHTML() + gmBlocEcartesHTML() + (typeof intBloc === 'function' ? intBloc('actions') : '') + _cmaBlocGarder(etat);
+    }
+    var donnerAvis = avis ? avis : '<p><button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="aller" data-vue="reactions"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i> Donner mon avis sur quelques métiers</button></p>';
     var tous = _cmaListeMetiers(etat);
-    var liste = tous.filter(function (m) { return !(etat.masquerConditions && cmaConditionsDemandees(m, etat.choix.conditions).length) && !(etat.masquerEvites && m.evitesPortes && m.evitesPortes.length); });
-    var pcts = liste.map(function (m) { return Math.max(0, Math.min(100, Math.round(m.score || 0))); });
-    var egalites = cmlEgalitesEnTete(pcts), vedette = liste.length ? cmlVedetteAutorisee(N, egalites) : { oui: false, raison: '' };
-    var h = intro +
+    var liste = tous.filter(function (m) { return !(etat.masquerEvites && m.evitesPortes && m.evitesPortes.length); });
+    // Consigne 1114 : ce qui est dit difficile, et les métiers peu demandés, passent à part ; rien n'est retiré.
+    var sep = cmlMettreAPart(liste, function (m) { return { nom: m.nom, rome: m.rome, difficile: cmaConditionsDemandees(m, etat.choix.conditions).length > 0 }; }, cmvExerceDeja);
+    var aPart = function () {
+      var carte = function (m) { return _cmaCarte(m, etat, N, false); };
+      return cmvBlocAPart(CMV_TITRE_DIFFICILES, CMV_AIDE_DIFFICILES, sep.difficiles, etat, 'envies-dif', carte, 'metier-cartes-grille') +
+        cmvBlocPeuOffres(sep.rares, etat, 'envies-rares', carte, 'metier-cartes-grille');
+    };
+    var principaux = sep.principaux;
+    var pcts = principaux.map(function (m) { return Math.max(0, Math.min(100, Math.round(m.score || 0))); });
+    // Consigne 1116 : choix très variés = pas de « première proposition », la personne désigne ce qui compte le plus.
+    var varies = cmlEntree2ChoixVaries(_cmaChoixPourMoteur(etat));
+    var egalites = cmlEgalitesEnTete(pcts), vedette = principaux.length && !varies ? cmlVedetteAutorisee(N, egalites) : { oui: false, raison: '' };
+    var h = intro + donnerAvis +
       _cmaBlocEvites(etat, tous) +
       cmvBandeauNiveau(N) +
-      (cmlEntree2ChoixVaries(_cmaChoixPourMoteur(etat)) ? cmvEncart('bi-info-circle', '<b>Vos choix sont très variés.</b> Beaucoup de métiers ressortent. Gardez ceux qui comptent le plus pour vous afin d’affiner la liste.', true) : '') +
-      _cmaMessageDirections(etat) +
-      (liste.length ? cmvEncart('bi-bar-chart', cmvPluriel(liste.length, 'métier') + (liste.length > 1 ? ' retrouvent' : ' retrouve') + (cmlChoixMinimum(N) < N ? ' au moins ' + cmlChoixMinimum(N) + ' de vos ' + N + ' choix' : ' vos choix') + (egalites > 1 ? ', dont <b>' + cmvPluriel(egalites, 'métier') + '</b> à égalité en tête à ' + pcts[0] + ' %' : '') + '. Ce sont des pistes à explorer, pas une réponse unique.') : '');
+      (varies ? _cmaBlocPriorites(etat, principaux, N) : _cmaMessageDirections(etat)) +
+      (principaux.length ? cmvEncart('bi-bar-chart', cmvPluriel(principaux.length, 'métier') + (principaux.length > 1 ? ' retrouvent' : ' retrouve') + (cmlChoixMinimum(N) < N ? ' au moins ' + cmlChoixMinimum(N) + ' de vos ' + N + ' choix' : ' vos choix') + (egalites > 1 ? ', dont <b>' + cmvPluriel(egalites, 'métier') + '</b> à égalité en tête à ' + pcts[0] + ' %' : '') + '. Ce sont des pistes à explorer, pas une réponse unique.') : '');
     if (!liste.length) {
-      return h + gmBlocEcartesHTML() + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + (etat.masquerConditions ? ' Montrez de nouveau les métiers masqués ou modifiez vos choix.' : ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.'), true) + cmvLegendeNiveaux(N);
+      return h + gmBlocEcartesHTML() + cmvEncart('bi-info-circle', '<b>Avec ces choix, notre base ne reconnaît aucun métier.</b> Cela ne veut pas dire qu’il n’existe pas : seulement que nous ne le connaissons pas.' + ' Vous pouvez retirer un choix ou en changer pour voir ce qui ressort.', true) + cmvLegendeNiveaux(N);
     }
+    // « Des situations concrètes » (consigne 1104) : une liste rangée selon les réponses n'a plus de « première proposition ».
+    sitPreparer(etat, 'envies', 'envies:' + JSON.stringify(_cmaChoixPourMoteur(etat)), principaux.slice(0, 60).map(function (m) { return m.rome; }));
+    // Les priorités passent d'abord ; à priorités égales, les situations concrètes puis le pourcentage départagent.
+    var trie = sitTrie(etat, 'envies'), rangee = cmlTrierParPriorites(sitListe(etat, 'envies', principaux, function (m) { return m.rome; }), cmlPriorites(etat.choix), _cmaCommunes, function (m) { return m; });
     var enveloppe = '<div class="cml-niv cml-niv-' + info.niveau + ' cml-niv-cartes">';
     // Consigne 1086 : niveau connu = les métiers sont rangés par niveau ; sinon la page reste comme avant, avec son bouton « Grouper par niveau d’accès ».
     var niveau = gmNiveauCourant();
     var lire = function (m) { return { nom: m.nom, code: m.rome, niveau: cmlNiveauDeMetier(m) }; };
     var autres = function (reste, titre) {
-      return niveau === null ? _cmaListeAutres(reste, etat, N, titre)
+      return niveau === null ? _cmaListeAutres(gmChefsEnDernier(reste, lire, gmParcours()), etat, N, titre)
         : gmGroupesHTML('envies', reste, lire, niveau, function (m, note) { return _cmaCarte(m, etat, N, false, note); });
     };
-    h += gmBlocNiveauHTML() + (niveau === null ? _cmaBlocGrouper(etat) : '');
-    if (vedette.oui && gmPremiereAccessible(lire(liste[0]), niveau)) {
-      h += enveloppe + '<div class="metier-cartes-grille">' + _cmaCarte(liste[0], etat, N, true) + '</div>' + autres(liste.slice(1)) + '</div>';
+    h += gmBlocNiveauHTML() + sitBlocHTML(etat, 'envies') + (niveau === null ? _cmaBlocGrouper(etat) : '');
+    if (!principaux.length) {
+      h += cmvEncart('bi-info-circle', '<b>Tous les métiers trouvés peuvent demander ce qui est difficile pour vous.</b> Ils sont rangés juste en dessous.', true);
+    } else if (!trie && vedette.oui && gmPremiereAccessible(lire(principaux[0]), niveau)) {
+      h += enveloppe + '<div class="metier-cartes-grille">' + _cmaCarte(principaux[0], etat, N, true) + '</div>' + autres(principaux.slice(1)) + '</div>';
     } else {
-      h += (vedette.oui ? '' : cmvEncartSansVedette(N, vedette.raison, egalites)) + enveloppe + autres(liste, 'Vos pistes (' + cmvNombre(liste.length) + ')') + '</div>';
+      h += (vedette.oui || trie || varies ? '' : cmvEncartSansVedette(N, vedette.raison, egalites)) + enveloppe + autres(rangee, 'Vos pistes (' + cmvNombre(principaux.length) + ')') + '</div>';
     }
-    h += gmBlocEcartesHTML();
+    h += aPart() + gmRencontrerHTML() + gmBlocEcartesHTML();
     h += cmvEncartQuestionnaire() + cmvLegendeNiveaux(N) +
       _cmaBlocChoixLus(etat, liste) +
       (typeof intBloc === 'function' ? intBloc('actions') : '') +
-      '<div class="cml-bloc"><h3>Garder mes pistes</h3><p>Pour retrouver vos choix et ces métiers plus tard, ou pour en parler avec un conseiller, gardez-les dans la disquette de l’application. Sans cela, rien n’est conservé.</p>' +
-      (etat.gardeChoix
-        ? cmvEncart('bi-check2-circle', '<b>Choix gardés.</b> Ils seront dans la disquette quand vous l’enregistrerez : vos choix seulement, les métiers proposés se recalculent à chaque fois.') +
-          '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="garder-choix"><i class="bi bi-x-circle" aria-hidden="true"></i> Ne plus garder mes choix</button></div>'
-        : '<button type="button" class="btn btn-outline-primary" style="min-height:46px" data-cml="garder-choix"><i class="bi bi-save" aria-hidden="true"></i> Garder mon résultat</button></div>');
+      _cmaBlocGarder(etat);
     return h;
   }
 });

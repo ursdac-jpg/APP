@@ -2038,8 +2038,15 @@ var _lexiqueMotsPageContexte = null; // { label, route, mots, retour } : le modu
 var _lexiqueMotsPageResultat = null; // dernier repérage de la page affichée
 function _lexiqueMotsPageTexte() {
   var zone = app.querySelector('.mots-page-zone');
+  if (!zone) { return app.innerText || ''; }
+  // La zone (liste ouverte comprise) ne compte pas comme texte de la page : sinon la page semble avoir changé, la zone est reconstruite et la liste se referme.
+  // Elle est retirée de l'affichage le temps de la lecture, sans rien peindre entre les deux ; la hauteur de défilement est remise.
+  var x = window.scrollX, y = window.scrollY, avant = zone.style.display;
+  zone.style.display = 'none';
   var t = app.innerText || '';
-  return zone ? t.replace(zone.innerText || '', ' ') : t;
+  zone.style.display = avant;
+  if (window.scrollY !== y) { window.scrollTo(x, y); }
+  return t;
 }
 function _lexiqueMotsPageLabel() {
   var h = app.querySelector('h1, h2');

@@ -30,7 +30,7 @@ function _mesCompEtiquetteLigne(l) {
   if (l.confirmation === 'aPreciser') {
     if (l.passee) { return { texte: 'Passée', couleur: 'var(--text-muted)' }; }
     return (l.id && _mesCompEtat && _mesCompEtat.reponses && _mesCompEtat.reponses[l.id])
-      ? { texte: 'Réponse notée', couleur: 'var(--success-strong)' } : { texte: 'À préciser', couleur: '#92720c' };
+      ? { texte: 'Réponse notée', couleur: 'var(--success-strong)' } : { texte: 'À préciser', couleur: 'var(--warning-strong)' };
   }
   if (l.confirmation === 'confirmee') { return { texte: '&#10003; Confirmée par une autre personne', couleur: 'var(--success-strong)' }; }
   return { texte: 'Relevée dans vos documents', couleur: 'var(--accent)' };

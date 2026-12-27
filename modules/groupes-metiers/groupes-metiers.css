@@ -7,3 +7,13 @@
 .gm-panneau { grid-column: 1 / -1; border-left: 3px solid var(--accent); padding: .4rem .7rem; font-size: .9rem; overflow-wrap: anywhere; }
 .gm-ligne { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid var(--border); }
 .gm-ligne:last-child { border-bottom: 0; }
+/* « Une journée, en bref » et « Des situations concrètes » (consigne 1104). */
+.gm-journee ul { margin-bottom: .4rem; padding-left: 1.1rem; }
+.sit-boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sit-boutons .btn, .sit-bloc .btn { min-height: 44px; }
+.sit-bloc { scroll-margin-top: 4.5rem; }
+.sit-avis .cml-pill-fd, .sit-avis .cml-pill-ev { white-space: normal; margin-bottom: .25rem; }
+.sit-question .progress { background: var(--border); }
+.sit-phrase { font-size: 1.45rem; font-weight: 800; line-height: 1.3; color: var(--text-strong); overflow-wrap: anywhere; }
+.sit-choix { display: flex; flex-direction: column; gap: .6rem; }
+.sit-choix .btn { min-height: 56px; font-size: 1.1rem; font-weight: 700; }

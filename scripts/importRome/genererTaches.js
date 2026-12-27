@@ -18,8 +18,8 @@ function calculer() {
   vm.createContext(contexte);
   vm.runInContext(fs.readFileSync(path.join(RACINE, 'data', 'competencesRome.js'), 'utf8'), contexte);
   const C = contexte.COMPETENCES_ROME;
-  const { MOTS_TACHES } = require(path.join(RACINE, 'data', 'motsTaches.js'));
-  const taches = Object.keys(MOTS_TACHES);
+  const { MOTS_TACHES, MOTS_TACHES_RESERVES } = require(path.join(RACINE, 'data', 'motsTaches.js'));
+  const taches = [...new Set(Object.keys(MOTS_TACHES).concat((MOTS_TACHES_RESERVES || []).map((r) => r.tache)))];
   const numeros = taches.map((t) => {
     const i = C.phrases.indexOf(t);
     if (i === -1) { throw new Error('Tâche inconnue dans data/competencesRome.js : ' + t); }
