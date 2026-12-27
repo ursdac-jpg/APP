@@ -2874,4 +2874,28 @@ STATUT (27/12/2026) : fait. La raison existait déjà sur les autres chemins ; e
 
 Écrire pour les métiers de la santé quelques repères qui les distinguent (pour qui, sur quoi, dans quel but), et les essayer avec le même jugement à l’aveugle. Étendre seulement si la note monte.
 
-STATUT (27/12/2026) : essai fait, gain petit (environ 1 point sur 20 sur la santé, deux jugements). Rien dans l’application. Attente de la décision : étendre à tous les métiers ou non.
+STATUT (27/12/2026) : essai fait, gain petit (environ 1 point sur 20 sur la santé, deux jugements). Rien dans l’application. Décision : étendre (consigne 1179).
+
+## Consigne 1179 (27/12/2026) : des repères précis pour tous les métiers
+
+Écrire les repères de tous les métiers, les essayer avec le même jugement à l’aveugle sur des profils variés, et ne les mettre dans l’application que si la note monte. Denis a compris la note de la santé (14) comme une perte par rapport à 16 : toujours dire sur quels profils une note est mesurée et donner la note « sans » à côté de la note « avec ».
+
+STATUT (27/12/2026) : essai fait sur les 1 925 métiers, aucun gain (12,9 sans, 12,8 avec) : rien mis dans l’application. Constat : le même juge donne 13 ou 16 aux mêmes métiers ; les notes annoncées avant ne sont pas fiables à moins de 3 points.
+
+## Consigne 1180 (27/12/2026) : Denis juge lui-même trois listes
+
+Préparer trois listes à juger par Denis. Claude se met aussi à la place d’un conseiller en insertion (CIP) et en évolution professionnelle (CEP) et donne ses recommandations sur les points à juger.
+
+STATUT (27/12/2026) : page prête (docs/JUGEMENT_LISTES_2026-12-27.html, 4 listes, 29 métiers, avis de conseiller caché jusqu’à la réponse) ; en attente du jugement de Denis. À vérifier ensuite : niveaux affichés qui paraissent trop hauts (Professeur à domicile « Bac + 5 », Barman « Bac »).
+
+## Consigne 1181 (27/12/2026) : Denis a jugé les quatre listes et me laisse décider
+
+Réponses de Denis : « Je le propose » pour 28 métiers sur 29, « À discuter » pour Professeur à domicile. Sans la description détaillée, certains métiers ne sont pour lui que des noms. Suivre les recommandations de Claude, sans être strict au point de ne plus rien proposer : il faut toujours des suggestions. Claude prend les décisions.
+
+STATUT (27/12/2026) : fait, pas en ligne. Aucun métier retiré. Ajouts : groupe « D’autres pistes à regarder » (jusqu’à douze métiers, jamais sous 65), recul seulement si le métier ressemble davantage à l’écarté qu’à l’aimé, seuil des métiers à peu d’offres abaissé à 65, fiches « Réceptionniste » et « Employé d’étage » rangées à l’hôtel. Essayé sur les quatre profils jugés. Reste : niveaux affichés « Professeur à domicile » et « Barman » à vérifier.
+
+## Consigne 1182 (27/12/2026) : les lettres de motivation
+
+Passer par ChatGPT sans compte, une fenêtre neuve à chaque demande (Chrome si la limite gratuite est atteinte). Reprendre tout ce qui a été essayé, chercher de très bonnes lettres sur Internet, comprendre leur mécanisme, relever la note. Coder dans les modules seulement si le résultat est bien meilleur que l’actuel.
+
+STATUT (27/12/2026) : lettre rapide refaite (16,1 → 17,1 en moyenne, 18 pas atteint). Essayée sur la lettre écrite avec le CV et sur « Un CV, plusieurs métiers » : pas de gain, demandes gardées. Détail : SUIVI_VERIFICATION_PROMPTS.md.

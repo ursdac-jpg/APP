@@ -69,6 +69,10 @@ function cmvE(s) { return typeof echapperAttribut === 'function' ? echapperAttri
 function cmvPastille(l, gros) { return '<span class="cml-p cml-ri-' + l + (gros ? ' gros' : '') + '" aria-hidden="true">' + l + '</span>'; }
 function cmvLettres(s) { return String(s || '').split('').filter(function (l) { return CMV_NOMS_LETTRES[l]; }).map(function (l) { return cmvPastille(l); }).join('');
 }
+// La raison écrite sur une carte (consigne 1177) : une seule présentation. textes = des faits déjà écrits (choix repris, goûts des lettres), jamais un jugement.
+function cmvRetrouveHTML(textes) {
+  return textes.length ? '<p class="cmr-retrouve"><b>Vous y retrouvez :</b> ' + textes.map(function (x) { return '<span class="cml-pill pc">' + cmvE(x) + '</span>'; }).join('') + '</p>' : '';
+}
 // Nombre de questions du questionnaire, calculé depuis les données (jamais écrit en dur). Aucune durée n'est annoncée (consigne 445, 17/11/2026).
 function cmvNombreQuestions() { return CMQ_PARTIES.reduce(function (n, p) { return n + cmqEnonces(p).length; }, 0); }
 function cmvMinuscule1(s) { return s.charAt(0).toLowerCase() + s.slice(1); }

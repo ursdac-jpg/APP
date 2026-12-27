@@ -304,7 +304,9 @@ function cmvCartesMetiersLettres(lettres, etat) {
   var liste = sitListe(etat, 'q', sep.courants, codeDe), rares = sitListe(etat, 'q', sep.rares, codeDe);
   var carte = function (x, note, infos) {
     var niv = gmLigneAccesHTML(x.metier.rome, x.niveau);
-    return cmvCarteMetier(x.metier, '<div class="cml-let">' + cmvLettres(x.lettres || '') + '</div>' + niv + (infos || '') + sitCarteHTML(etat, 'q', x.metier.rome), { retenir: 3, proposition: true, note: note });
+    // Consigne 1177 : les lettres seules ne disent rien ; la carte écrit les goûts que ce métier partage avec la personne.
+    var gouts = String(x.lettres || '').split('').filter(function (l) { return lettres.indexOf(l) !== -1 && TEXTES_LETTRES_RIASEC[l]; }).map(function (l) { return TEXTES_LETTRES_RIASEC[l].court; });
+    return cmvCarteMetier(x.metier, '<div class="cml-let">' + cmvLettres(x.lettres || '') + '</div>' + cmvRetrouveHTML(gouts) + niv + (infos || '') + sitCarteHTML(etat, 'q', x.metier.rome), { retenir: 3, proposition: true, note: note });
   };
   var aPart = cmvBlocPeuOffres(rares, etat, 'q', function (x) { return carte(x, null, cmvInfosPeuOffres(x.metier)); }, 'metier-cartes-grille');
   // Consigne 1086 : niveau connu = les métiers sont rangés par niveau, sans changer leur ordre dans chaque groupe.

@@ -168,3 +168,30 @@ test('consigne 1171 : « Explorer les métiers » compare les compétences offic
   assert.strictEqual(R.cmrRessemble(couturier, sansCode, MOBILITES_ROME, COMPETENCES_ROME), R.cmrRessemble(couturier, sansCode, MOBILITES_ROME));
   assert.ok(Math.abs(R.cmrPartCompetences(couturier, couturier, COMPETENCES_ROME) - 1) < 1e-9);
 });
+
+test('consigne 1181 : sous la note demandée, des pistes à regarder, jamais mêlées à la liste', () => {
+  const aime = fiche('Serveur en restauration');
+  const notes = { 'Barista': 0.9, 'Barman / Employé de café': 0.8, 'Crêpier': 0.7, 'Sommelier': 0.6 };
+  const o = Object.assign({ max: Infinity, note: (m) => notes[m.nom] || 0.1, aussi: () => true }, opts);
+  const r = R.cmrRefaire(M.baseMetiers, [], [aime], [], o);
+  const liste = r.liste.map((x) => x.m.nom);
+  // Liste trop courte : le repli garde jusqu'à six métiers au-dessus de 0,5 ; rien n'est alors répété dans les autres pistes.
+  assert.ok(r.aussi.every((x) => !liste.includes(x.m.nom) && x.n >= 0.65 && x.n < 0.75));
+  const sures = {}; R.cmrRefaire(M.baseMetiers, [], [aime], [], Object.assign({ max: Infinity }, opts)).liste.slice(0, 9).forEach((x) => { sures[x.m.nom] = 0.9; });
+  const autres = Object.assign({}, sures, { 'Crêpier': 0.7, 'Sommelier': 0.6 });
+  delete autres['Barista']; autres['Barista'] = 0.7;
+  const r2 = R.cmrRefaire(M.baseMetiers, [], [aime], [], Object.assign({}, o, { note: (m) => autres[m.nom] || 0.1 }));
+  assert.ok(r2.aussi.some((x) => x.m.nom === 'Barista'), 'une piste juste sous la note est proposée à part');
+  assert.ok(!r2.aussi.some((x) => x.n < 0.65), 'jamais sous le plancher');
+  assert.strictEqual(R.cmrRefaire(M.baseMetiers, [], [aime], [], Object.assign({}, o, { aussi: null })).aussi, undefined);
+});
+
+test('consigne 1181 : le métier le plus proche ne recule pas parce qu’il ressemble un peu à un métier écarté', () => {
+  const aime = fiche('Ouvrier paysagiste / Jardinier'), ecarte = fiche('Fleuriste');
+  const proche = fiche("Agent d'entretien des espaces verts");
+  assert.ok(R.cmrRessemble(proche, aime, MOBILITES_ROME) > R.cmrRessemble(proche, ecarte, MOBILITES_ROME));
+  const o = Object.assign({ max: Infinity, note: () => 0.9 }, opts);
+  const sans = R.cmrRefaire(M.baseMetiers, [], [aime], [], o).liste.map((x) => x.m.nom);
+  const avec = R.cmrRefaire(M.baseMetiers, [], [aime], [ecarte], o).liste.map((x) => x.m.nom).filter((n) => sans.includes(n));
+  assert.ok(avec.indexOf(proche.nom) <= sans.filter((n) => n !== ecarte.nom).indexOf(proche.nom));
+});

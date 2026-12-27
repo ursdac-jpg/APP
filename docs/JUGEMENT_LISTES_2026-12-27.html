@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon jugement sur quatre listes de métiers</title>
+<style>
+:root { --fond:#f6f7fb; --carte:#fff; --texte:#1d2233; --doux:#56607a; --trait:#d9deea; --accent:#1f5fbf; --oui:#1e7d46; --voir:#8a5a00; --non:#a8323c; --avis:#eef3ff; }
+@media (prefers-color-scheme: dark) { :root { --fond:#12141b; --carte:#1b1f2a; --texte:#e9ecf5; --doux:#a7b0c6; --trait:#333a4c; --accent:#8ab4ff; --oui:#6fd39a; --voir:#f0c160; --non:#ff9aa2; --avis:#222a3d; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fond); color:var(--texte); font:17px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width:880px; margin:0 auto; padding:1.2rem 1rem 7rem; }
+h1 { font-size:1.5rem; margin:.2rem 0 .8rem; }
+h2 { font-size:1.2rem; margin:0 0 .4rem; }
+.carte { background:var(--carte); border:1px solid var(--trait); border-radius:14px; padding:1rem 1.1rem; margin:0 0 1rem; }
+.profil { color:var(--doux); margin:0 0 .6rem; }
+.metier { border-top:1px solid var(--trait); padding:.8rem 0; }
+.metier h3 { margin:0; font-size:1.02rem; }
+.acces, .taches { color:var(--doux); font-size:.9rem; margin:.1rem 0 .4rem; }
+.choix { display:flex; flex-wrap:wrap; gap:.45rem; }
+button { font:inherit; min-height:44px; padding:.35rem .9rem; border-radius:10px; border:2px solid var(--trait); background:var(--carte); color:var(--texte); cursor:pointer; }
+button[aria-pressed="true"] { font-weight:700; }
+button[data-v="O"][aria-pressed="true"] { border-color:var(--oui); color:var(--oui); }
+button[data-v="D"][aria-pressed="true"] { border-color:var(--voir); color:var(--voir); }
+button[data-v="N"][aria-pressed="true"] { border-color:var(--non); color:var(--non); }
+button.principal { border-color:var(--accent); color:var(--accent); font-weight:700; }
+button:disabled { opacity:.5; cursor:default; }
+.avis { background:var(--avis); border-radius:10px; padding:.45rem .7rem; margin-top:.5rem; font-size:.93rem; }
+textarea, input[type=text] { width:100%; font:inherit; color:var(--texte); background:var(--carte); border:2px solid var(--trait); border-radius:10px; padding:.5rem .7rem; }
+label { display:block; font-weight:600; margin:.8rem 0 .3rem; }
+.barre { position:fixed; left:0; right:0; bottom:0; background:var(--carte); border-top:1px solid var(--trait); padding:.6rem 1rem; display:flex; gap:1rem; align-items:center; justify-content:center; flex-wrap:wrap; }
+ol { padding-left:1.2rem; margin:.4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Mon jugement sur quatre listes de métiers</h1>
+<div class="carte">
+  <h2>Comment juger</h2>
+  <p>Ces personnes sont inventées. Les listes sont celles que l’application propose aujourd’hui. Pour chaque métier, quatre questions :</p>
+  <ol>
+    <li><b>Le lien</b> : y a-t-il quelque chose de concret en commun avec ce qu’elle aime faire ou le métier qui lui parle (les gestes, la matière, le public) ?</li>
+    <li><b>L’accès</b> : est-ce atteignable depuis son niveau, avec une formation raisonnable ?</li>
+    <li><b>Le refus</b> : est-ce que cela ressemble à ce qu’elle a écarté ?</li>
+    <li><b>L’entretien</b> : le proposeriez-vous en face d’elle, avec une phrase pour dire pourquoi ?</li>
+  </ol>
+  <p><b>Je le propose</b> : oui sans hésiter. <b>À discuter</b> : une piste à vérifier avec la personne. <b>Je ne le propose pas</b> : hors sujet.</p>
+  <p class="profil">Mon avis de conseiller reste caché tant que la liste n’est pas entièrement cochée, pour ne pas vous influencer. Une fois affiché, les réponses de cette liste sont fixées. Vos réponses sont gardées sur cet ordinateur.</p>
+</div>
+<div id="listes"></div>
+<div class="carte">
+  <h2>Me renvoyer vos réponses</h2>
+  <p class="profil">Appuyez sur « Copier mes réponses », puis collez dans la conversation.</p>
+  <textarea id="sortie" rows="8" readonly aria-label="Vos réponses à copier"></textarea>
+</div>
+</main>
+<div class="barre"><span id="compte"></span><button type="button" class="principal" id="copier">Copier mes réponses</button><span id="copie" role="status"></span></div>
+<script>
+var L = [
+ { titre:'Liste 1 : l’école', profil:'Aime former, expliquer, animer un groupe. Avec des élèves et des enfants. À l’école. Métier qui lui parle : Professeur des écoles. Ne veut pas : Animateur. Niveau : Bac + 3 ou plus.',
+   aussi:'Éducateur de jeunes enfants, Conseiller principal d’éducation.', m:[
+  ['Professeur de collège et de lycée','Bac + 5','Enseigner, préparer des séances et des supports','O','Le même cœur de métier, atteignable par un master ; le public est adolescent.'],
+  ['Professeur à domicile','Bac + 5','Enseigner, accompagner une personne dans ses progrès','D','Bien l’enseignement, mais une activité souvent à temps partiel et peu stable.'],
+  ['Surveillant en milieu scolaire','Bac','Encadrer des enfants, faire respecter les règles, contrôler les accès','D','Le bon lieu et le bon public, mais peu de transmission ; utile comme étape.'],
+  ['Formateur','Bac + 3','Enseigner, préparer des séances et des supports','D','Transmettre oui, mais à des adultes, alors qu’elle parle d’élèves et d’enfants.'],
+  ['Assistant pédagogique en milieu scolaire','Bac + 3','Encadrer des élèves, aider aux apprentissages','O','Au contact des élèves, dans les apprentissages ; un tremplin vers le concours.'],
+  ['Animateur-coordinateur de formation','Bac + 3','Organiser un programme de formation, organiser une équipe','N','De l’organisation de formations pour adultes, loin des enfants.'],
+  ['Agent territorial spécialisé des écoles maternelles (ATSEM)','CAP ou BEP','Aider l’enfant dans les gestes du quotidien, animer un jeu','D','Des enfants et l’école, mais peu d’enseignement et un niveau bien en dessous.'],
+  ['Accompagnant d’élèves en situation de handicap (AESH)','Bac','Accompagner un enfant dans son développement et son autonomie','O','Au cœur de la classe, auprès des élèves.']]},
+ { titre:'Liste 2 : la salle', profil:'Aime servir à table ou au comptoir, accueillir, encaisser. Avec des clients. En hôtel et en restaurant. Métier qui lui parle : Serveur en restauration. Ne veut pas : Cuisinier. Niveau : CAP ou BEP.',
+   aussi:'Réceptionniste en hôtellerie.', m:[
+  ['Barman / Employé de café','Bac','Préparer des boissons, accueillir, tenir une caisse','O','Service, accueil et caisse : les trois choses qu’elle aime.'],
+  ['Barista','CAP ou BEP','Préparer des boissons, accueillir, soigner la présentation','O','Service au comptoir, accessible à son niveau.'],
+  ['Maître d’hôtel','Bac','Accueillir, organiser le travail de l’équipe, répondre aux attentes','O','L’évolution naturelle du serveur, avec de l’expérience.'],
+  ['Sommelier','CAP ou BEP','Conseiller le client, reconnaître les arômes, goûter','D','En salle et dans le conseil, mais tout un savoir sur le vin à acquérir.'],
+  ['Gérant de café, bar-brasserie','Bac','Animer une équipe, gérer les stocks, préparer des boissons','D','Accueil et caisse, mais diriger une affaire vient plus tard.'],
+  ['Employé de restauration collective','Sans diplôme','Préparer des plats, nettoyer le matériel, tenir une caisse','D','Un peu de service, surtout de la préparation et du nettoyage, près de la cuisine écartée.'],
+  ['Crêpier','CAP ou BEP','Préparer des plats, tenir une caisse, gérer les stocks','N','C’est d’abord de la cuisine, qu’elle a écartée.']]},
+ { titre:'Liste 3 : le dehors', profil:'Aime construire, cultiver, aménager un espace. Avec des végétaux et des outils. Dehors, dans les espaces verts. Métier qui lui parle : Ouvrier paysagiste / Jardinier. Ne veut pas : Fleuriste. Niveau : CAP ou BEP.',
+   aussi:'Maçon du paysage, Pépiniériste.', m:[
+  ['Ouvrier forestier','Sans diplôme','Cultiver, entretenir la forêt, découper et tailler','O','Des végétaux, des outils, dehors.'],
+  ['Élagueur','CAP ou BEP','Tailler, entretenir les espaces verts et naturels','O','Une évolution classique du jardinier ; vérifier le travail en hauteur.'],
+  ['Vigneron','Sans diplôme','Cultiver et récolter, planifier la production, entretenir le matériel','D','Cultiver dehors oui, mais aussi mener une exploitation et vendre.'],
+  ['Bûcheron','CAP ou BEP','Couper, tailler, utiliser des machines en forêt','D','Dehors avec des outils, mais loin du jardin, et un travail rude et à risque.'],
+  ['Ouvrier d’entretien des espaces naturels','CAP ou BEP','Entretenir les espaces naturels et verts','O','Tout près de ce qui lui parle.'],
+  ['Ouvrier agricole','Sans diplôme','Cultiver, récolter, parfois s’occuper d’un élevage','D','Dehors et cultiver, mais loin du paysage.'],
+  ['Agent d’entretien des espaces verts','Sans diplôme','Entretenir un espace vert, tailler, planter','O','Le plus proche du métier qui lui parle.'],
+  ['Aide agricole en production végétale','Sans diplôme','Cultiver et récolter, régler des machines','D','Cultiver oui, mais sans aménagement.']]},
+ { titre:'Liste 4 : le magasin d’optique', profil:'Aime conseiller, vendre, contrôler. Avec des clients et des patients. En magasin. Métier qui lui parle : Opticien. Ne veut pas : Coiffeur. Niveau : Bac + 2.',
+   aussi:'Audioprothésiste, Conseiller en matériel médical ou paramédical.', m:[
+  ['Diététicien','Bac + 2','Conseiller et informer un patient','N','Du conseil à des patients, mais sur l’alimentation, avec un diplôme à part et sans vente.'],
+  ['Orthoprothésiste','Bac + 2','Concevoir, régler et poser un appareil médical','D','Un appareil posé sur une personne, mais beaucoup d’atelier.'],
+  ['Ergothérapeute','Bac + 3','Faire un bilan, aider à gagner en autonomie, rééduquer','N','De la rééducation, sans vente ; trois ans d’études spécifiques.'],
+  ['Prothésiste dentaire','Bac + 2','Concevoir et fabriquer un appareil, soigner les finitions','N','Un travail d’atelier, presque sans contact avec les personnes.'],
+  ['Préparateur en pharmacie','Bac + 2','Délivrer des médicaments, conseiller, mesurer et contrôler','O','Conseil, vente et contrôle auprès de patients, au même niveau.'],
+  ['Assistant dentaire','Titre en alternance','Préparer et nettoyer le matériel, accueillir','N','Des patients, mais ni conseil ni vente.']]}
+];
+var NOM = { O:'Je le propose', D:'À discuter', N:'Je ne le propose pas' };
+var CLE = 'jugement-listes-2026-12-27';
+var etat = { r:{}, manque:{}, vu:{} };
+try { var g = JSON.parse(localStorage.getItem(CLE)); if (g && g.r) { etat = g; } } catch (e) {}
+function garder() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+function el(t, classe, texte) { var e = document.createElement(t); if (classe) { e.className = classe; } if (texte) { e.textContent = texte; } return e; }
+function toutes(i) { return L[i].m.every(function (x, j) { return etat.r[i + '-' + j]; }); }
+function total() { return L.reduce(function (n, l) { return n + l.m.length; }, 0); }
+function sortie() {
+  return 'MES RÉPONSES (listes du 27/12/2026)\n' + L.map(function (l, i) {
+    return l.titre + '\n' + l.m.map(function (x, j) { var v = etat.r[i + '-' + j]; return '- ' + x[0] + ' : ' + (v ? NOM[v] : 'pas de réponse'); }).join('\n') + (etat.manque[i] ? '\nIl manque : ' + etat.manque[i] : '') + (etat.vu[i] ? '' : '\n(mon avis pas encore affiché)');
+  }).join('\n\n');
+}
+function maj() {
+  var faits = Object.keys(etat.r).length;
+  document.getElementById('compte').textContent = faits + ' métiers cochés sur ' + total();
+  document.getElementById('sortie').value = sortie();
+  L.forEach(function (l, i) { var b = document.getElementById('voir' + i); if (b) { b.disabled = !toutes(i); } });
+  garder();
+}
+function dessiner() {
+  var zone = document.getElementById('listes'); zone.textContent = '';
+  L.forEach(function (l, i) {
+    var c = el('section', 'carte'); c.appendChild(el('h2', '', l.titre)); c.appendChild(el('p', 'profil', l.profil));
+    l.m.forEach(function (x, j) {
+      var k = i + '-' + j, d = el('div', 'metier');
+      d.appendChild(el('h3', '', x[0])); d.appendChild(el('p', 'acces', 'Accès : ' + x[1] + '. ' + x[2] + '.'));
+      var ch = el('div', 'choix'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', x[0]);
+      ['O', 'D', 'N'].forEach(function (v) {
+        var b = el('button', '', NOM[v]); b.type = 'button'; b.setAttribute('data-v', v); b.setAttribute('aria-pressed', etat.r[k] === v ? 'true' : 'false'); b.disabled = !!etat.vu[i];
+        b.addEventListener('click', function () { etat.r[k] = v; Array.prototype.forEach.call(ch.children, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); maj(); });
+        ch.appendChild(b);
+      });
+      d.appendChild(ch);
+      if (etat.vu[i]) { d.appendChild(el('div', 'avis', 'Mon avis : ' + NOM[x[3]] + '. ' + x[4])); }
+      c.appendChild(d);
+    });
+    var lab = el('label', '', 'Un métier qui manque dans cette liste ? (à compléter)'); lab.htmlFor = 'manque' + i; c.appendChild(lab);
+    var t = el('input'); t.type = 'text'; t.id = 'manque' + i; t.value = etat.manque[i] || ''; t.addEventListener('input', function () { etat.manque[i] = t.value; maj(); }); c.appendChild(t);
+    if (etat.vu[i]) {
+      var pareil = l.m.filter(function (x, j) { return etat.r[i + '-' + j] === x[3]; }).length;
+      c.appendChild(el('div', 'avis', 'Même réponse que moi : ' + pareil + ' sur ' + l.m.length + '. Métiers que j’aurais aussi proposés : ' + l.aussi));
+    } else {
+      var p = el('p'), b = el('button', 'principal', 'Voir mon avis sur cette liste'); b.type = 'button'; b.id = 'voir' + i;
+      b.addEventListener('click', function () { if (toutes(i)) { etat.vu[i] = true; var y = window.scrollY; dessiner(); window.scrollTo(0, y); } }); p.appendChild(b); c.appendChild(p);
+    }
+    zone.appendChild(c);
+  });
+  maj();
+}
+document.getElementById('copier').addEventListener('click', function () {
+  var z = document.getElementById('sortie'), dit = document.getElementById('copie');
+  function main() { z.focus(); z.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} dit.textContent = ok ? 'Copié.' : 'Sélectionnez le texte du bas et copiez-le.'; }
+  if (navigator.clipboard) { navigator.clipboard.writeText(z.value).then(function () { dit.textContent = 'Copié.'; }, main); } else { main(); }
+});
+dessiner();
+</script>
+</body>
+</html>

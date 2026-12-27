@@ -11203,6 +11203,8 @@ function _cmRaisons(fiche) {
 // Quand aucun mot ne rejoint le métier : ce qui l'a fait proposer, ou rien.
 function _cmRaisonParDefaut(r, fiche) {
   var vise = dossier.metierCible ? metierParNom(dossier.metierCible) : null;
+  var de = fiche ? _cmProcheDe(fiche.nom) : '';   // consigne 1177 : le fait le plus précis d'abord
+  if (de) { return 'D’après France Travail, il est proche de «\u00a0' + echapperAttribut(de) + '\u00a0».'; }
   if (r.domaine) { return 'Il est dans le même domaine que vos expériences.'; }
   if (vise && vise.rome && fiche && fiche.rome && vise.rome.slice(0, 3) === fiche.rome.slice(0, 3)) { return 'Il est dans le même domaine que le métier que vous visez.'; }
   return r.qualites.length ? 'Il demande des qualités que vous avez indiquées\u00a0: ' + r.qualites.map(function (x) { return echapperAttribut(x.quoi); }).join(', ') + '.' : '';

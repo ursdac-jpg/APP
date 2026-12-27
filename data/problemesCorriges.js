@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : de bonnes pistes absentes de la liste',
+    signale: 'La liste « d’après vos réponses » pouvait oublier des métiers proches, comme « Réceptionniste en hôtellerie », et placer loin le métier qui ressemblait le plus à votre choix.',
+    corrige: 'Un groupe « D’autres pistes à regarder » complète la liste, le métier le plus proche remonte, et deux métiers d’hôtel sont maintenant rangés à l’hôtel.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Métiers : des métiers proches sans rapport réel',
     signale: 'Après « Ça me parle », la liste pouvait proposer un métier qui ne ressemblait à votre choix qu’en apparence : « Menuisier » après « Couturier », parce que les deux fabriquent et découpent.',
     corrige: 'Les métiers sont maintenant comparés sur les compétences officielles de chacun : la matière et le travail réel comptent davantage.' },

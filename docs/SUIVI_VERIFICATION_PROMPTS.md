@@ -326,3 +326,19 @@ Personnes entièrement fictives, ChatGPT sans compte, une conversation neuve par
 | Recherche d’offres, plusieurs métiers (`ucpm-offres.md`, 26/12) | agente d’entretien et cariste en Dordogne | 19 | liens non vérifiés |
 
 Défaut trouvé pendant ces essais et corrigé : « Les mots de votre CV » envoyait à l'assistant les titres de travail du fichier (`ERREURS_ET_BUGS.md`, 26/12/2026).
+
+## 27/12/2026 : lettres de motivation, méthode « répondre aux demandes de l’employeur »
+
+Source : conseils de recrutement consultés sur le web (parler de l’employeur, puis de soi, puis de la suite ; répondre à deux ou trois demandes précises avec une preuve ; dire ce que le CV ne dit pas ; pas de formule générale). Essais sur ChatGPT sans compte, personnes fictives, lettres mélangées et notées à l’aveugle sur 20. Le juge varie d’environ 0,75 point.
+
+| Lettre | Avant | Après | Décision |
+|---|---|---|---|
+| Lettre rapide (`lettre.md`), 5 profils, moyenne des deux versions | 16,1 (meilleure des deux : 16,7) | 17,1 (meilleure : 17,7) | **adoptée** |
+| Lettre écrite avec le CV (`extraction-cv-lettre.md`), 2 profils | 17 et 17 | 16 et 15,5 | gardée telle quelle |
+| « Un CV, plusieurs métiers » (`ucpm-lettres.md`), 1 personne, 2 métiers, 2 notations | 16,5 | 16,3 | gardée telle quelle |
+
+- **Lettre rapide** : gain surtout sur les profils pauvres (+1,1 et +1,7) et riche (+2) ; un profil baisse un peu (-0,3). La moyenne de 18 n’est pas atteinte sans les mots de la personne : « Faire relire ma lettre » (trois questions) reste le moyen d’y monter.
+- **Défauts restants** : annonce parfois récitée (« Vous recherchez… »), savoir-être affirmé en adjectif, lettre plate quand la personne n’a rien ajouté.
+- **Écarté, à ne pas retenter tel quel** : version plus courte (15,3, trop sèche) ; règles en plus contre les commentaires (16,6, pas mieux) ; la même méthode collée aux deux autres lettres (pas de gain).
+- La lettre construite avec l’assistant (`lettre-co.md`) n’a pas été touchée.
+- Essais : `docs/essais_prompts/lettre-methode-2026-12-27/`.

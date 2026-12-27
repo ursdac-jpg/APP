@@ -111,8 +111,7 @@ function _cmrTachesHTML(m) {
   return phrase ? '<p class="mb-1">' + cmvE(phrase) + '</p>' : '';
 }
 function _cmrRetrouvesHTML(m, etat) {
-  var r = cmrRetrouves(m, etat.choix);
-  return r.length ? '<p class="cmr-retrouve"><b>Vous y retrouvez :</b> ' + r.map(function (x) { return '<span class="cml-pill pc">' + cmvE(_cmaLibelle(x.cat, x.id).replace(/\s*\(.*\)$/, '')) + '</span>'; }).join('') + '</p>' : '';
+  return cmvRetrouveHTML(cmrRetrouves(m, etat.choix).map(function (x) { return _cmaLibelle(x.cat, x.id).replace(/\s*\(.*\)$/, ''); }));
 }
 // Une carte : celle du module, en court (des tâches et les choix repris à la place du résumé). options.simple = l'écran des réponses
 // (ni fiche ni autres gestes) ; options.mention = « Proche de … ».
@@ -187,6 +186,11 @@ function cmrBlocResultats(etat) {
   options.competences = typeof COMPETENCES_ROME !== 'undefined' ? COMPETENCES_ROME : null;
   options.apres = cmlMatiereEtrangere(etat.choix, oui);   // consigne 1156 : la matière choisie passe devant
   options.note = cmrNoteur(etat.choix, oui, cmrMesAvis(etat, 'non'));              // consigne 1174 : la note de pertinence range la liste
+  // Consigne 1181 : une autre piste partage un lieu choisi ou ressemble vraiment à un métier qui parle, et reprend au moins un choix.
+  var lieux = etat.choix.environnement || [];
+  options.aussi = function (x) {
+    return !cmrSansAucunChoix(x.m, etat.choix) && (x.proche >= CMR_PROCHE_MINI || (x.m.environnement || []).some(function (l) { return lieux.indexOf(l) !== -1; }));
+  };
   var r = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), options);
   // Les priorités désignées par la personne rangent aussi cette liste (consigne 1116 : « partout où elle est lue »).
   var classes = cmlTrierParPriorites(r.liste, cmlPriorites(etat.choix), function (x) { return _cmrIdsRetrouves(x.m, etat); }, function (x) { return x.m; });
@@ -206,6 +210,10 @@ function cmrBlocResultats(etat) {
   var justes = d.devant.filter(function (x) { return !cmrSansAucunChoix(x.m, etat.choix); });
   if (justes.length >= 3) { d.devant = justes; }
   var mention = function (x) { return 'Proche de « ' + cmvE(x.de.nom) + ' », qui vous parle.'; };
+  // Consigne 1181 : la liste est complétée jusqu’à CMR_VISES métiers par des pistes à regarder, dans un groupe à part.
+  var montres = aPortee ? d.devant.filter(aPortee) : d.devant;
+  var aussi = (r.aussi || []).filter(function (x) { return (!aPortee || aPortee(x)) && !cmrGestes(x.m).some(function (a) { return (_cmrEtat(etat).depart || []).indexOf(a) !== -1; }); })
+    .slice(0, Math.max(0, CMR_VISES - montres.length));
   var proches = niveau === null ? _cmrGrille(gmChefsEnDernier(d.devant, function (x) { return { nom: x.m.nom, code: x.m.rome }; }, gmParcours()).map(function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }))
     : gmGroupesHTML('avis', d.devant.map(function (x) { return { nom: x.m.nom, x: x }; }), function (e) { return { nom: e.nom, code: e.x.m.rome, niveau: cmlNiveauDeMetier(e.x.m) }; }, niveau,
       function (e) { return _cmrCarte(e.x.m, etat, { mention: mention(e.x) }); });
@@ -220,6 +228,11 @@ function cmrBlocResultats(etat) {
     _cmrDepartHTML(d) +
     '<div class="metier-groupe"><h3 class="metier-groupe-titre">Métiers proches de ceux-là <span class="metier-groupe-nb">' + d.devant.length + '</span></h3>' +
     (d.devant.length ? proches : '<p class="text-muted small mb-0">Aucun autre métier proche pour le moment.</p>') + '</div>';
+  if (aussi.length) {
+    h += '<div class="metier-groupe"><h3 class="metier-groupe-titre">D’autres pistes à regarder <span class="metier-groupe-nb">' + aussi.length + '</span></h3>' +
+      '<p class="metier-groupe-aide">Elles reprennent une partie de vos réponses, d’un peu plus loin. Ouvrez la fiche d’un métier avant de l’écarter.</p>' +
+      _cmrGrille(aussi.map(function (x) { return _cmrCarte(x.m, etat, { mention: 'Un peu plus loin de « ' + cmvE(x.de.nom) + ' », qui vous parle.' }); })) + '</div>';
+  }
   if (d.derriere.length) {
     h += '<div class="metier-groupe"><h3 class="metier-groupe-titre">Ceux-ci passent plus bas <span class="metier-groupe-nb">' + d.derriere.length + '</span></h3>' +
       '<p class="metier-groupe-aide">Ils demandent ce qui vous attire moins. Ils sont toujours là, si vous voulez les regarder.</p>' +
@@ -230,7 +243,7 @@ function cmrBlocResultats(etat) {
     var montre = cmlMatieresMontrees(etat.choix, oui);
     var rares = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), Object.assign({}, options, {
       exclure: function (m) { return !cmlPeuOffres(m, cmvExerceDeja) || _cmrEcarte(m) || cmlMatiereAbsente(m, montre) || options.difficile(m) || gmChefNonExerce(m.nom, m.rome, gmParcours()); },
-      max: CMR_MAX_RARES })).liste.filter(function (x) { return options.note(x.m) >= CMR_NOTE_MINI; });
+      aussi: null, max: CMR_MAX_RARES })).liste.filter(function (x) { return options.note(x.m) >= CMR_NOTE_AUSSI; });
     h += cmvBlocPeuOffres(rares, etat, 'avis-rares', function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }, 'metier-cartes-grille');
   }
   if (r.difficiles.length) {

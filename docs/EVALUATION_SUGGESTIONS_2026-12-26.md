@@ -631,7 +631,7 @@ Cinq profils inventés (bâtiment, salle, soin, classement, conduite), mêmes li
 
 ## Essai de repères précis sur la santé et le social (27/12/2026, consigne 1178)
 
-Repères « quoi » et « pour qui » écrits pour les 159 métiers du domaine (`outils/verification/reperes_sante_essai.json`). Règle fixée avant l’essai : à la note actuelle s’ajoute la ressemblance des repères avec le métier qui parle (logit + 3 × (ressemblance − 0,3) ; 0,7 « quoi » + 0,3 « pour qui »). 12 profils de santé inventés, liste « Ça me parle », 12 métiers à portée au plus, même juge à l’aveugle (ChatGPT sans compte), listes mélangées.
+Repères « quoi » et « pour qui » écrits pour les 159 métiers du domaine (`outils/verification/reperes_essai.json`). Règle fixée avant l’essai : à la note actuelle s’ajoute la ressemblance des repères avec le métier qui parle (logit + 3 × (ressemblance − 0,3) ; 0,7 « quoi » + 0,3 « pour qui »). 12 profils de santé inventés, liste « Ça me parle », 12 métiers à portée au plus, même juge à l’aveugle (ChatGPT sans compte), listes mélangées.
 
 | | Sans repères | Avec repères |
 |---|---|---|
@@ -641,3 +641,16 @@ Repères « quoi » et « pour qui » écrits pour les 159 métiers du domaine (
 Gain d’environ 1 point sur 20, sur un petit échantillon. Une partie vient d’un effet indirect (des métiers hors santé prennent les places libérées, profil laboratoire). L’application n’est pas modifiée.
 
 Autre piste vérifiée sur les mêmes jugements : ne garder que les métiers d’un domaine commun avec le métier qui parle ne retire rien (ils en ont déjà tous un) ; n’exiger que le même domaine principal fait baisser la note (55,9 %).
+
+## Repères sur les 1 925 métiers (27/12/2026, consigne 1179) et fiabilité du juge
+
+Repères écrits pour tous les métiers (`outils/verification/reperes_essai.json`), même règle que pour la santé. Essai sur les 12 profils de la « série 3 », liste « Ça me parle », sans les métiers rangés à part, même conversation de jugement pour les deux versions.
+
+| | Propositions retenues | Sur 20 |
+|---|---|---|
+| Sans repères (application actuelle) | 56 sur 87 (64,4 %) | 12,9 |
+| Avec repères | 57 sur 89 (64,0 %) | 12,8 |
+
+**Aucun gain. Non branché.**
+
+**Le juge n’est pas stable.** La version actuelle avait obtenu 68 sur 87 (78,2 %, soit 15,6) sur ces mêmes profils. Sur 74 propositions identiques jugées les deux fois, 15 avis sont contraires (56 retenues la première fois, 47 la seconde). Une note sur 20 tirée d’un seul jugement vaut donc à 3 points près ; le gain d’un point vu sur la santé est dans cette marge et ne prouve rien. Les notes plus haut dans ce document sont à lire avec la même réserve.

@@ -13,6 +13,9 @@ var CMR_NOTE_MINI = 0.75;           // classement noté (consigne 1174) : en des
 var CMR_LIEN_MINI = 0.1;            // et il lui faut au moins un léger lien avec un métier qui parle
 var CMR_NOTE_REPLI = 0.5;           // liste trop courte : jusqu’à six métiers, sans descendre sous cette note
 var CMR_NOTEES_MINI = 6;
+// Consigne 1181 : la liste ne coupe plus net. Sous la note demandée, des pistes à regarder complètent jusqu’à douze métiers.
+var CMR_NOTE_AUSSI = 0.65;          // « D’autres pistes à regarder » : jamais sous cette note
+var CMR_VISES = 12;                 // le nombre de métiers à proposer, liste et autres pistes réunies
 var CMR_NOTE_LOT = 0.75;            // les métiers montrés pour réagir
 var CMR_NOTE_CHOIX = 0.7;           // « avec vos seuls choix » : en dessous, le métier est rangé à part
 var CMR_NOTE_PROFIL = 0.4;          // « Votre profil » : en dessous, le métier est rangé à part
@@ -158,23 +161,32 @@ function cmrRefaire(base, candidats, oui, non, opts) {
   candidats.forEach(function (x) { note[x.m.nom] = x.s; });
   oui.concat(non).forEach(function (m) { juges[m.nom] = true; });
   var delicatAime = oui.some(cmrDelicat);
-  var classe = base.filter(function (m) { return !juges[m.nom] && (delicatAime || !cmrDelicat(m)) && !(o.exclure && o.exclure(m)); }).map(function (m) {
+  var tout = base.filter(function (m) { return !juges[m.nom] && (delicatAime || !cmrDelicat(m)) && !(o.exclure && o.exclure(m)); }).map(function (m) {
     var de = null, somme = 0, proche = 0;
     oui.forEach(function (a) { var r = cmrRessemble(m, a, o.mobilites, o.competences); somme += r; if (r > proche) { proche = r; de = a; } });
     var repousse = non.reduce(function (t, n) { return Math.max(t, cmrRessemble(m, n, o.mobilites, o.competences)); }, 0);
     // o.note(métier) : la note de pertinence (affiniteLogique.js) ; elle remplace alors la ressemblance pour ranger (consigne 1174).
     var n = o.note ? o.note(m) : null;
-    return { m: m, de: de, proche: proche, n: n, v: n !== null ? n - 0.15 * repousse : somme / oui.length + 0.6 * (note[m.nom] || 0) + Math.min(offres(m), 2000) / 20000 - 0.3 * repousse };
-  }).filter(function (x) { return o.note ? x.n >= CMR_NOTE_REPLI && x.proche > CMR_LIEN_MINI : x.proche > CMR_PROCHE_MINI; }).sort(function (a, b) { return b.v - a.v || String(a.m.nom).localeCompare(String(b.m.nom), 'fr'); });
+    // Consigne 1181 : un métier ne recule que s’il ressemble davantage à ce qui est écarté qu’à ce qui parle (sinon le plus
+    // proche du métier aimé descendait, comme l’agent des espaces verts quand « Fleuriste » est écarté).
+    return { m: m, de: de, proche: proche, n: n, v: n !== null ? n - 0.15 * Math.max(0, repousse - proche) : somme / oui.length + 0.6 * (note[m.nom] || 0) + Math.min(offres(m), 2000) / 20000 - 0.3 * repousse };
+  }).sort(function (a, b) { return b.v - a.v || String(a.m.nom).localeCompare(String(b.m.nom), 'fr'); });
+  var classe = tout.filter(function (x) { return o.note ? x.n >= CMR_NOTE_REPLI && x.proche > CMR_LIEN_MINI : x.proche > CMR_PROCHE_MINI; });
   // o.apres(métier) : il passe derrière les autres, sans être retiré (consigne 1156).
   if (o.note) { var sures = classe.filter(function (x) { return x.n >= CMR_NOTE_MINI; }).length; classe = classe.filter(function (x, i) { return x.n >= CMR_NOTE_MINI || (sures < CMR_NOTEES_MINI && i < CMR_NOTEES_MINI); }); }
   var apres = o.apres || function () { return false; };
+  var gardes = {}; classe.forEach(function (x) { gardes[x.m.nom] = true; });
   classe = classe.filter(function (x) { return !apres(x.m); }).concat(classe.filter(function (x) { return apres(x.m); }));
   var difficile = o.difficile || function () { return false; };
-  return {
+  var rendu = {
     liste: classe.filter(function (x) { return !difficile(x.m); }).slice(0, o.max || CMR_MAX_PROCHES),
     difficiles: classe.filter(function (x) { return difficile(x.m); }).slice(0, 4)
   };
+  // o.aussi(x) (consigne 1181) : les métiers juste sous la note demandée que la personne peut aussi regarder.
+  if (o.note && o.aussi) {
+    rendu.aussi = tout.filter(function (x) { return !gardes[x.m.nom] && x.n >= CMR_NOTE_AUSSI && x.n < CMR_NOTE_MINI && x.proche > CMR_LIEN_MINI && !difficile(x.m) && !apres(x.m) && o.aussi(x); });
+  }
+  return rendu;
 }
 
 // Les gestes principaux d'un métier : les deux premiers de sa description (avec trois, un mot large faisait descendre des métiers justes).

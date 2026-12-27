@@ -507,6 +507,7 @@ En plus, l'outil WebFetch lui-même renvoie régulièrement le **contenu d'une p
 
 ### 9.53 Un jeu de données ouvert se lit après avoir regardé CE QU'IL COMPTE : une annonce n'est pas un événement (2026-10-18)
 - **Symptôme** : le portrait de « Comprendre les chiffres » publiait « environ 1 480 procédures collectives en Dordogne » tirées du BODACC ; les annonces de jugement d'ouverture sont près de 4 fois moins nombreuses (372 sur 12 mois). Le même jeu a montré que les « radiations d'office » n'existent que pour la Dordogne (0 en Haute-Vienne) et que les « créations » du BODACC valent environ la moitié de celles de l'Insee. **Cause** : on a compté les lignes de la famille « Procédures collectives » sans regarder leur nature (ouvertures, clôtures, dépôts d'état des créances, plans...), et sans comparer deux départements sur le même champ. **Règle** : avant de publier un chiffre tiré d'un jeu ouvert, répartir les lignes par nature, vérifier que le champ est rempli de la même façon dans chaque territoire, et dire ce qu'on compte (annonces ou entreprises) dans la phrase publiée. Plan et chiffres : `docs/CHANTIER_REPERES_ENTREPRISES_TERRITOIRE_2026-10-18.md`.
+- **Vu à nouveau le 27/12/2026** : un fichier commun (journal, nouveautés, consignes) modifié par deux séances part en entier avec `git commit -- chemin`, lignes de l’autre comprises. Avant d’enregistrer : `git status` ; si une ligne est « MM » ou porte un autre travail, lire `git diff HEAD` de ce fichier.
 
 ### 9.53 Plusieurs sessions dans le même dossier : jamais `git commit -a`, toujours `git add <fichier>` (2026-10-19)
 - **Symptôme** : un commit de documentation fait avec `git commit -am` a emporté les modifications non commitées d'une autre session (Lexique, module Comprendre les chiffres, outil de veille, tests) sous un faux message. **Cause** : `-a` valide tout ce qui est modifié dans le dossier, pas seulement le fichier de la session ; deux sessions travaillaient en même temps dans le même dépôt. **Règle** : dès qu'une autre session est liée ou active, ne jamais utiliser `commit -a` ni `add -A` ; ajouter seulement les fichiers de sa propre tâche, puis vérifier `git show --stat HEAD` avant de poursuivre. Réparation faite le jour même : `git reset --mixed HEAD~1` (rien perdu, rien poussé) puis nouveau commit du seul fichier concerné.
@@ -2653,8 +2654,30 @@ Symptôme : après la consigne 1160, « Cascadeur » restait affiché « Bac + 3
 - **Cause** : une explication plausible prise pour un résultat ; des notes d’impression traitées comme une mesure.
 - **Règle** : essayer sur un lot, listes mélangées, avant de recommander ; ne pas annoncer un écart plus petit que le bruit de la note.
 
+### 9.360 Un film qui saute une étape sans le dire : « .catch(() => {}) » sur un clic (27/12/2026)
+
+- **Symptôme** : le film « Comparer mes pistes » finissait sur un bouton gris ; la situation n’avait jamais été choisie, et l’essai à blanc passait.
+- **Cause** : le clic refermait une rubrique déjà ouverte, puis le clic suivant échouait en silence, avalé par `.catch(() => {})`.
+- **Règle** : dans un film, un clic raté se voit ; vérifier l’état (`isVisible`) au lieu d’avaler l’erreur, et regarder les images jusqu’à la dernière.
+
+### 9.361 Une note sur 20 sans juge fixe n’est pas une mesure (27/12/2026)
+Symptôme : des notes suivies pendant des dizaines de consignes (16,3), données par Claude seul, avec une méthode qui a changé. Les mêmes 17 listes valent 17,4 pour ChatGPT et 13,1 pour Claude.
+Règle : dire qui juge et comment ; ne jamais comparer deux notes de juges ou de grilles différents ; mesurer un gain par deux versions jugées en même temps, à l’aveugle.
+
 ### 9.360 Compléter une liste sans regarder ce qui est ajouté (27/12/2026)
 
 - **Symptôme** : la liste complétée jusqu’à dix métiers à portée allait chercher « Esthéticienne » pour une personne qui veut aider, nettoyer et cuisiner.
 - **Cause** : correction vérifiée sur le nombre de métiers, pas sur les métiers ajoutés.
 - **Règle** : après une correction qui ajoute des résultats, lire un par un les résultats ajoutés.
+
+### 9.362 Dire que l’application n’a pas quelque chose sans avoir lu le code (27/12/2026)
+
+- **Symptôme** : en comparant avec un test en ligne, Claude a annoncé que la raison sous chaque métier n’existait que sur un chemin ; Denis a demandé de la coder, alors qu’elle existait sur presque tous.
+- **Cause** : comparaison faite de mémoire avec l’application, sans ouvrir les écrans.
+- **Règle** : avant de proposer « ce que l’autre outil a et pas nous », vérifier dans le code chaque chemin concerné (déjà exigé par « audit du code réel avant tout plan »).
+
+### 9.363 Annoncer une note sans avoir mesuré la variation du juge (27/12/2026)
+
+- **Symptôme** : « 16 sur 20 » annoncé, puis 13 pour les mêmes métiers et les mêmes personnes, jugés une autre fois ; Denis a cru à une perte de 2 points.
+- **Cause** : un seul jugement d’un assistant pris comme mesure ; les comparaisons étaient faites à juge égal (9.361), mais la note elle-même n’avait jamais été rejugée.
+- **Règle** : avant d’annoncer une note ou un gain, faire juger deux fois la même liste et donner l’écart avec la note. Un gain plus petit que cet écart n’en est pas un.

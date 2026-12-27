@@ -313,8 +313,8 @@ const baseMetiersDetaillees = [
   },
   {
     id: "receptionniste", nom: "Réceptionniste en hôtellerie", rome: "G1703", secteur: "Hôtellerie, restauration et tourisme",    activites: ["clients", "ordinateur", "documents"],
-    actions: ["conseiller", "organiser"],
-    environnement: ["bureau"],
+    actions: ["accueillir", "conseiller", "encaisser", "organiser"],
+    environnement: ["hotel"],
     savoirFaire: ["Bureautique", "Gestion administrative", "Conseil", "Planification"],
     savoirEtre: ["Accueil", "Communication", "Sens du service", "Adaptabilité"],
     savoirs: ["Anglais et langues étrangères", "Logiciels de réservation", "Encaissement"]
@@ -322,7 +322,7 @@ const baseMetiersDetaillees = [
   {
     id: "employe_etage", nom: "Employé d'étage en hôtellerie", rome: "G1501", secteur: "Hôtellerie, restauration et tourisme",    activites: ["collegues"],
     actions: ["nettoyer", "organiser"],
-    environnement: ["bureau"],
+    environnement: ["hotel"],
     savoirFaire: ["Hygiène", "Entretien", "Manutention"],
     savoirEtre: ["Rigueur", "Autonomie", "Fiabilité"],
     savoirs: ["Protocoles de nettoyage", "Présentation des chambres"]
