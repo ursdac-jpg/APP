@@ -9,6 +9,14 @@ var CMR_TAILLE_LOT = 8;
 var CMR_MAX_PROCHES = 10;
 var CMR_POIDS_LIEU = 0.35;          // le lieu départage, il ne décide pas
 var CMR_PROCHE_MINI = 0.3;          // en dessous, deux métiers ne sont pas dits « proches »
+var CMR_NOTE_MINI = 0.75;           // classement noté (consigne 1174) : en dessous, un métier n’est pas proposé
+var CMR_LIEN_MINI = 0.1;            // et il lui faut au moins un léger lien avec un métier qui parle
+var CMR_NOTE_REPLI = 0.5;           // liste trop courte : jusqu’à six métiers, sans descendre sous cette note
+var CMR_NOTEES_MINI = 6;
+var CMR_NOTE_LOT = 0.75;            // les métiers montrés pour réagir
+var CMR_NOTE_CHOIX = 0.7;           // « avec vos seuls choix » : en dessous, le métier est rangé à part
+var CMR_NOTE_PROFIL = 0.4;          // « Votre profil » : en dessous, le métier est rangé à part
+var CMR_MAX_RARES = 4;              // métiers peu demandés proposés à côté de la liste refaite (consigne 1173)
 var CMR_MAX_AJOUTS = 4;             // métiers ajoutés dans « Votre profil » (consigne 1132)
 var CMR_AJOUT_COMMUN = 0.25;        // métier ajouté d'un autre domaine : au moins un quart de traits communs (consigne 1139)
 var CMR_NB_TACHES = 3;              // tâches de la journée montrées sur la carte (consigne 1130)
@@ -98,9 +106,42 @@ function cmrOfficiel(a, b, mobilites) {
   var mob = mobilites || {}, va = ' ' + (mob[a.rome] || '') + ' ', vb = ' ' + (mob[b.rome] || '') + ' ';
   return va.indexOf(' ' + b.rome + ' ') !== -1 || vb.indexOf(' ' + a.rome + ' ') !== -1;
 }
-function cmrRessemble(a, b, mobilites) {
-  var x = _cmrPoints(a), y = _cmrPoints(b), i = x.filter(function (t) { return y.indexOf(t) !== -1; }).length;
-  return i / (x.length + y.length - i || 1) + (a.secteur === b.secteur ? 0.3 : 0) + (cmrOfficiel(a, b, mobilites) ? 0.5 : 0);
+// Consigne 1171 : la part commune de deux métiers d'après leurs compétences officielles (data/competencesRome.js), de 0 à 1. Une
+// compétence partagée par peu de métiers (« réaliser des coupes sur du tissu ») compte bien plus qu'une compétence répandue
+// (« accueillir »). Rend null si l'un des deux métiers n'a pas de compétences écrites.
+var _cmrPoids = { donnees: null, total: 0, portes: {}, vecteurs: {} };
+function cmrPartCompetences(a, b, competences) {
+  if (!competences || !competences.parCode) { return null; }
+  if (_cmrPoids.donnees !== competences) {
+    var listes = Object.keys(competences.parCode).map(function (c) { return competences.parCode[c]; }), portes = {};
+    listes.forEach(function (l) { l.forEach(function (i, rang) { if (l.indexOf(i) === rang) { portes[i] = (portes[i] || 0) + 1; } }); });
+    _cmrPoids = { donnees: competences, total: listes.length, portes: portes, vecteurs: {} };
+  }
+  var vecteur = function (code) {
+    var l = competences.parCode[code];
+    if (!l) { return null; }
+    if (!_cmrPoids.vecteurs[code]) {
+      var v = {}, somme = 0;
+      l.forEach(function (i) { v[i] = Math.log(_cmrPoids.total / _cmrPoids.portes[i]); });
+      Object.keys(v).forEach(function (i) { somme += v[i] * v[i]; });
+      _cmrPoids.vecteurs[code] = { v: v, taille: Math.sqrt(somme) || 1 };
+    }
+    return _cmrPoids.vecteurs[code];
+  };
+  var x = vecteur(a.rome), y = vecteur(b.rome);
+  if (!x || !y) { return null; }
+  var commun = Object.keys(x.v).reduce(function (s, i) { return s + x.v[i] * (y.v[i] || 0); }, 0);
+  return commun / (x.taille * y.taille);
+}
+// competences : donné par « Explorer les métiers » seulement (consigne 1171). Sans lui, ou pour un métier sans compétences
+// écrites, la part commune vient des gestes et des objets cochés.
+function cmrRessemble(a, b, mobilites, competences) {
+  var part = cmrPartCompetences(a, b, competences);
+  if (part === null) {
+    var x = _cmrPoints(a), y = _cmrPoints(b), i = x.filter(function (t) { return y.indexOf(t) !== -1; }).length;
+    part = i / (x.length + y.length - i || 1);
+  }
+  return part + (a.secteur === b.secteur ? 0.3 : 0) + (cmrOfficiel(a, b, mobilites) ? 0.5 : 0);
 }
 // La part de traits communs à deux descriptions écrites (actions, avec quoi, lieux), de 0 à 1. La signature officielle n'y
 // entre pas : elle est si large qu'un croupier y ressemble au barman autant qu'un vendeur en alimentation.
@@ -119,11 +160,14 @@ function cmrRefaire(base, candidats, oui, non, opts) {
   var delicatAime = oui.some(cmrDelicat);
   var classe = base.filter(function (m) { return !juges[m.nom] && (delicatAime || !cmrDelicat(m)) && !(o.exclure && o.exclure(m)); }).map(function (m) {
     var de = null, somme = 0, proche = 0;
-    oui.forEach(function (a) { var r = cmrRessemble(m, a, o.mobilites); somme += r; if (r > proche) { proche = r; de = a; } });
-    var repousse = non.reduce(function (t, n) { return Math.max(t, cmrRessemble(m, n, o.mobilites)); }, 0);
-    return { m: m, de: de, proche: proche, v: somme / oui.length + 0.6 * (note[m.nom] || 0) + Math.min(offres(m), 2000) / 20000 - 0.3 * repousse };
-  }).filter(function (x) { return x.proche > CMR_PROCHE_MINI; }).sort(function (a, b) { return b.v - a.v || String(a.m.nom).localeCompare(String(b.m.nom), 'fr'); });
+    oui.forEach(function (a) { var r = cmrRessemble(m, a, o.mobilites, o.competences); somme += r; if (r > proche) { proche = r; de = a; } });
+    var repousse = non.reduce(function (t, n) { return Math.max(t, cmrRessemble(m, n, o.mobilites, o.competences)); }, 0);
+    // o.note(métier) : la note de pertinence (affiniteLogique.js) ; elle remplace alors la ressemblance pour ranger (consigne 1174).
+    var n = o.note ? o.note(m) : null;
+    return { m: m, de: de, proche: proche, n: n, v: n !== null ? n - 0.15 * repousse : somme / oui.length + 0.6 * (note[m.nom] || 0) + Math.min(offres(m), 2000) / 20000 - 0.3 * repousse };
+  }).filter(function (x) { return o.note ? x.n >= CMR_NOTE_REPLI && x.proche > CMR_LIEN_MINI : x.proche > CMR_PROCHE_MINI; }).sort(function (a, b) { return b.v - a.v || String(a.m.nom).localeCompare(String(b.m.nom), 'fr'); });
   // o.apres(métier) : il passe derrière les autres, sans être retiré (consigne 1156).
+  if (o.note) { var sures = classe.filter(function (x) { return x.n >= CMR_NOTE_MINI; }).length; classe = classe.filter(function (x, i) { return x.n >= CMR_NOTE_MINI || (sures < CMR_NOTEES_MINI && i < CMR_NOTEES_MINI); }); }
   var apres = o.apres || function () { return false; };
   classe = classe.filter(function (x) { return !apres(x.m); }).concat(classe.filter(function (x) { return apres(x.m); }));
   var difficile = o.difficile || function () { return false; };
@@ -211,6 +255,24 @@ function cmrRetrouves(m, choix) {
   return liste;
 }
 
+// « Avec vos seuls choix » (consigne 1174) : le pourcentage affiché reste l'ordre ; à pourcentage égal, la note départage. Les métiers
+// sous le seuil vont à la fin, et moins donne leurs noms (rangés à part), seulement s'il en reste au moins mini au-dessus. Rien n'est retiré.
+// compte(métier) (facultatif) : ceux qui occupent la liste principale (pas les métiers peu demandés, rangés à part).
+function cmrClasserChoix(liste, note, seuil, mini, compte) {
+  var l = liste.map(function (m, i) { return { m: m, i: i, n: note(m) }; });
+  var assez = l.filter(function (x) { return x.n >= seuil && (!compte || compte(x.m)); }).length >= mini;
+  l.sort(function (a, b) { return (assez ? (b.n >= seuil ? 1 : 0) - (a.n >= seuil ? 1 : 0) : 0) || (b.m.score - a.m.score) || (b.n - a.n) || a.i - b.i; });
+  return { liste: l.map(function (x) { return x.m; }), moins: assez ? l.filter(function (x) { return x.n < seuil; }).map(function (x) { return x.m.nom; }) : [] };
+}
+// « Votre profil » (consigne 1174) : les métiers épinglés (exercés, visés, ajoutés par la personne) gardent leur place en tête ; les
+// autres sont rangés par la note. moins = les noms rangés à part, seulement s'il reste au moins mini métiers dans la liste.
+function cmrClasserProfil(noms, note, epingles, seuil, mini) {
+  var l = noms.map(function (nom, i) { var e = epingles.indexOf(nom) !== -1; return { nom: nom, i: i, e: e, n: e ? 1 : note(nom) }; });
+  l.sort(function (a, b) { return (b.e ? 1 : 0) - (a.e ? 1 : 0) || (a.e ? 0 : b.n - a.n) || a.i - b.i; });
+  var faibles = l.filter(function (x) { return !x.e && x.n < seuil; }).map(function (x) { return x.nom; });
+  return { noms: l.map(function (x) { return x.nom; }), moins: l.length - faibles.length >= mini ? faibles : [] };
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { CMR_TAILLE_LOT: CMR_TAILLE_LOT, cmrSansAucunChoix: cmrSansAucunChoix, CMR_MAX_PROCHES: CMR_MAX_PROCHES, cmrDelicat: cmrDelicat, cmrTaches: cmrTaches, cmrDepartager: cmrDepartager, cmrGestes: cmrGestes, cmrRanger: cmrRanger, cmrAjouts: cmrAjouts, cmrRetrouves: cmrRetrouves, cmrCandidats: cmrCandidats, cmrLot: cmrLot, cmrOfficiel: cmrOfficiel, cmrRessemble: cmrRessemble, cmrRefaire: cmrRefaire };
+  module.exports = { CMR_NOTE_MINI: CMR_NOTE_MINI, CMR_NOTE_LOT: CMR_NOTE_LOT, cmrClasserChoix: cmrClasserChoix, cmrClasserProfil: cmrClasserProfil, CMR_TAILLE_LOT: CMR_TAILLE_LOT, cmrSansAucunChoix: cmrSansAucunChoix, cmrPartCompetences: cmrPartCompetences, CMR_MAX_PROCHES: CMR_MAX_PROCHES, cmrDelicat: cmrDelicat, cmrTaches: cmrTaches, cmrDepartager: cmrDepartager, cmrGestes: cmrGestes, cmrRanger: cmrRanger, cmrAjouts: cmrAjouts, cmrRetrouves: cmrRetrouves, cmrCandidats: cmrCandidats, cmrLot: cmrLot, cmrOfficiel: cmrOfficiel, cmrRessemble: cmrRessemble, cmrRefaire: cmrRefaire };
 }

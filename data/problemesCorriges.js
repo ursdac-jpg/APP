@@ -9,6 +9,9 @@
    RÈGLE (décision de Denis, 16/11/2026, consigne 419) : toute incohérence ou tout bug visible trouvé ET corrigé reçoit sa ligne ici, dans le même commit que la correction.
    ============================================================ */
 var PROBLEMES_CORRIGES = [
+  { date: '2026-12-27', origine: 'nous', titre: 'Métiers : des métiers proches sans rapport réel',
+    signale: 'Après « Ça me parle », la liste pouvait proposer un métier qui ne ressemblait à votre choix qu’en apparence : « Menuisier » après « Couturier », parce que les deux fabriquent et découpent.',
+    corrige: 'Les métiers sont maintenant comparés sur les compétences officielles de chacun : la matière et le travail réel comptent davantage.' },
   { date: '2026-12-27', origine: 'nous', titre: 'Métiers : huit niveaux de diplôme annoncés trop bas',
     signale: 'La carte de certains métiers annonçait un niveau plus bas que le texte officiel : « Chef des ventes » apparaissait sans diplôme alors qu’il demande de longues études ou des années d’expérience.',
     corrige: 'Huit cartes sont corrigées : chef des ventes, architecte naval, œnologue, directeur administratif et financier, actuaire, inspecteur du travail, cavalier de spectacle et armurier.' },

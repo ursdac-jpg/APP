@@ -141,11 +141,14 @@ function cmvResume(code, opts) {
 }
 // Les phrases des compétences (data/competencesRome.js, environ 250 Ko) se chargent à la demande : on les demande dès qu'une page du module s'affiche, bien avant les cartes.
 // Si elles arrivent alors que des cartes sont déjà à l'écran, la page est redessinée une fois (position conservée) ; si le chargement échoue, les cartes gardent leurs conditions.
+// Le domaine de chaque métier (data/domainesMetiers.js, consigne 1174) arrive de la même façon : la liste notée en a besoin.
 function cmvPrechargerCompetences() {
-  if (typeof COMPETENCES_ROME !== 'undefined' || typeof _chargerScriptUneFois !== 'function') { return; }
-  _chargerScriptUneFois('data/competencesRome.js', function (ok) {
+  if (typeof _chargerScriptUneFois !== 'function') { return; }
+  var redessiner = function (ok) {
     if (ok && typeof pageActuelle !== 'undefined' && pageActuelle === CMV_ROUTE && document.querySelector('#cmlRacine .metier-carte')) { cmvRendre(); }
-  });
+  };
+  if (typeof COMPETENCES_ROME === 'undefined') { _chargerScriptUneFois('data/competencesRome.js', redessiner); }
+  if (typeof DOMAINES_METIERS === 'undefined') { _chargerScriptUneFois('data/domainesMetiers.js', redessiner); }
 }
 function cmvCarteMetier(fiche, extraHTML, opts) {
   var nom = fiche.nom, o = opts || {};

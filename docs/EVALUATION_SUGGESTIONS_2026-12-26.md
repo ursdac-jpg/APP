@@ -539,3 +539,76 @@ Neuf personnages rejoués à l’écran pour « Votre profil » et dans le moteu
 - Plus tard si besoin : proximités calculées à l’avance par un modèle de langue multilingue, sous forme de tableau (rien ne tourne chez la personne ; téléchargement sur le poste, accord requis).
 - Écarté : modèle de langue chargé dans le navigateur (téléchargement lourd pour le public ; celui cité par DeepSeek est prévu pour l’anglais), apprentissage sur les réponses des personnes (rien n’est collecté).
 - Prudence : « exiger deux indices » retire aussi des métiers jugés justes (essais de la consigne 1167).
+
+## Essai : comparer les métiers sur les compétences officielles (27/12/2026, consigne 1169), rien codé
+
+Dans le navigateur, la seule ressemblance entre métiers est remplacée le temps de l’essai (mêmes neuf profils, même application). Trois variantes fixées avant de rejouer : B compétences officielles seules (les plus rares pèsent davantage) ; C moitié compétences, moitié gestes et matières actuels ; D comme C avec les premières compétences de la fiche pesant davantage.
+
+| Liste | Sans objection des deux juges | Rejetés par les deux |
+|---|---|---|
+| Actuelle | 79 % (71 sur 90) | 7 |
+| B | 83 % (74 sur 89) | 4 |
+| C | 82 % (74 sur 90) | 5 |
+| D | 80 % (72 sur 90) | 4 |
+
+- 26 métiers différaient ; jugés par ChatGPT sans compte sans savoir d’où ils venaient, et par Claude (qui avait vu les listes : pas à l’aveugle). 4 métiers communs non jugés, comptés sans objection partout.
+- Gain modeste mais dans le même sens pour les deux juges. Variante retenue pour la suite : B.
+- Limites : neuf profils inventés, toujours les mêmes ; meilleure de trois variantes (léger effet de choix). À confirmer sur des profils nouveaux avant de coder ; « Votre profil » utilise la même ressemblance et n’a pas été mesuré.
+
+## Confirmation sur des profils neufs (27/12/2026, consigne 1170), rien codé
+
+Variante B seule (compétences officielles), 8 profils jamais utilisés (animaux, bureau, entrepôt, bâtiment, sécurité, accueil, santé, textile). 27 métiers différaient, jugés à l’aveugle par Claude (avis écrit avant) et par ChatGPT sans compte.
+
+| « Explorer les métiers » | Métiers qui sortent (15) | Métiers qui entrent (12) |
+|---|---|---|
+| Rejetés par au moins un juge | 12 | 6 |
+| Rejetés par les deux | 6 | 3 |
+
+- Gain confirmé, dans le même sens que sur les neuf premiers profils. Listes : 80 métiers avant, 77 après.
+- « Votre profil » (parcours CV, 17 profils, juge unique à l’aveugle, sans expérience saisie) : aucun gain (7 hors sujet sur 19 avant comme après dans les dix premiers ; ajouts 0 sur 3 puis 1 sur 3). Ne pas y toucher.
+- Décision proposée : appliquer B à « Explorer les métiers » seulement.
+
+Codé le 27/12/2026 (consigne 1171) pour « Explorer les métiers » seulement : mêmes listes qu’à l’essai sur 17 profils, « Votre profil » inchangé.
+
+## Où en est-on de 19 sur 20 : jugement des listes complètes et essai des « métiers voisins » (27/12/2026, consigne 1172)
+
+17 profils, 166 métiers, listes après la consigne 1171.
+
+| | ChatGPT sans compte | Claude |
+|---|---|---|
+| Note moyenne | 17,4 | 13,1 |
+| Métiers rejetés | 26 | 38 |
+
+- Rejetés par les deux : 21. Causes principales : l’objet choisi (animaux, tissus) ou le lieu choisi (domicile, santé) est absent du métier.
+- Ces notes ne sont pas comparables aux 16,3 d’avant (autre méthode : les métiers manquants comptent). La note dépend davantage du juge que de l’application : mêmes listes, 4 points d’écart.
+- Métiers attendus absents : presque tous existent dans l’application. Ils sont au-delà du dixième rang, rangés avec les métiers difficiles (nuit), ou cachés parce qu’ils ont peu d’offres (Retoucheur, 40 ; Gardien d’animaux, 10 ; Luthier, 10).
+- Filtres essayés sur les 166 métiers (objet, lieu choisis) : ils retirent autant de bons métiers que de mauvais. Non retenus.
+- Essai « métiers voisins » écrits par Claude avant de voir les listes, 8 profils neufs, ChatGPT à l’aveugle : **18,0 contre 18,0**. NO GO.
+- Perte connue de la consigne 1171 : « Agent de conditionnement » ne figure plus pour le profil entrepôt.
+
+## Les métiers à peu d’offres (27/12/2026, consigne 1173)
+
+La liste après « Ça me parle » retirait les métiers de moins de 100 offres, contrairement à la règle « montrés à part, jamais retirés » (consigne 1095). Essai : 74 de ces métiers (ceux qui auraient eu leur place, 4 au plus par profil) mélangés à 74 métiers affichés, jugés à l’aveugle par ChatGPT sur 24 profils.
+
+- Pertinents : **70 %** (52/74) contre **51 %** (38/74) pour les métiers affichés.
+- Sans aucune offre : 59 % (13/22) ; 10 à 49 offres : 69 % ; 50 à 99 : 83 %.
+- Gain net : à garder.
+
+## La note de pertinence (27/12/2026, consigne 1174)
+
+Un réglage unique (modules/comprendre-les-metiers/affiniteLogique.js) appris sur près de 800 métiers jugés pour 56 profils fictifs. Il utilise les compétences officielles, les gestes et les supports communs, le domaine de chaque métier (data/domainesMetiers.js, nouveau), le niveau d'études, le nombre d'offres, les postes de chef et ce que la personne a refusé. Jugement : ChatGPT, à l'aveugle, listes mélangées, profils jamais vus. Part des métiers proposés jugés pertinents, ancien classement puis note :
+
+| Chemin | Ancien | Avec la note |
+|---|---|---|
+| Après « Ça me parle », série 1 (15 profils) | 68,7 % | 78,6 % |
+| Après « Ça me parle », série 2 (15 profils) | 81,3 % | 86,7 % |
+| Après « Ça me parle », série 3 (12 profils, version publiée) | 64,4 % | 68,6 % |
+| Série 3, sans les métiers rangés à part à l'écran (longues études, chefs) | 76,6 % | 78,2 % |
+| Liste faite avec les seuls choix (12 profils) | 75,9 % | 82,6 % |
+| « Votre profil » (12 CV) | 70,0 % | 81,7 % |
+
+- Huit premiers métiers montrés (20 profils) : parmi les métiers qui changent, 23 ajoutés sur 26 sont pertinents, contre 10 retirés sur 26.
+- Seuil plus sévère (0,85) essayé sur la série 3 : listes plus courtes, gain négligeable (78,8 %). Non retenu.
+- Texte des fiches comparé mot à mot : aucun gain. Non retenu.
+- Faiblesses qui restent : métiers de santé à longues études proposés à un opticien ou à un aide-soignant (rangés à part à l'écran) ; métiers voisins sur le papier mais sans rapport réel (réseau pour le web, ferroviaire pour le bus).
+- **Objectif de 19 sur 20 non atteint** : en gros 16 sur 20 en pertinence.

@@ -61,7 +61,14 @@ function _cmrLotCourant(etat) {
   if (r.cle !== cle) { r.cle = cle; r.vus = []; r.lot = []; }
   if (!r.lot.length) {
     var difficile = _cmrDifficile(etat), aPart = function (m) { return difficile(m) || _cmrTropLoin(m) || gmChefNonExerce(m.nom, m.rome, gmParcours()); };
-    var lot = function () { return cmrLot(_cmrCandidatsDe(etat), r.vus, aPart, _cmrOptions(etat).offres).map(function (m) { return m.nom; }); };
+    // Consigne 1174 : on ne montre pour réagir que des métiers bien notés, tant qu'il en reste assez.
+    var note = cmrNoteur(etat.choix, [], []);
+    var vivier = function () {
+      var tous = _cmrCandidatsDe(etat);
+      var bons = note ? tous.filter(function (x) { return r.vus.indexOf(x.m.nom) === -1 && note(x.m) >= CMR_NOTE_LOT; }) : [];
+      return bons.length >= CMR_TAILLE_LOT ? bons : tous;
+    };
+    var lot = function () { return cmrLot(vivier(), r.vus, aPart, _cmrOptions(etat).offres).map(function (m) { return m.nom; }); };
     r.lot = lot();
     if (!r.lot.length && r.vus.length) { r.vus = []; r.lot = lot(); }
   }
@@ -158,6 +165,17 @@ function _cmrDepartHTML(d) {
     (nb ? '<p class="mb-0" role="status"><b>' + cmvPluriel(nb, 'métier') + (nb > 1 ? ' passent' : ' passe') + ' plus bas.</b>' + (d.remplaces ? ' D’autres prennent leur place.' : '') + '</p>' : '') + '</div>';
 }
 
+// La note de pertinence d'un métier pour ces choix et ces métiers aimés (affiniteLogique.js) ; null tant que ses données ne sont pas là.
+function cmrNoteur(choix, aimes, refus) {
+  if (typeof affNote !== 'function' || typeof DOMAINES_METIERS === 'undefined') { return null; }
+  var profil = { actions: choix.actions || [], activites: choix.activites || [], environnement: choix.environnement || [], aimes: aimes || [], refus: refus || [], niveau: gmNiveauCourant() };
+  var notes = {};
+  cmrCandidats(baseMetiers, profil, {}).forEach(function (x) { notes[x.m.nom] = x.s; });
+  var outils = { noteChoix: function (m) { return notes[m.nom] || 0; }, domaines: DOMAINES_METIERS, competences: typeof COMPETENCES_ROME !== 'undefined' ? COMPETENCES_ROME : null, partCompetences: cmrPartCompetences,
+    offres: typeof offresDuMetier === 'function' ? offresDuMetier : null, niveauMetier: niveauAccesMetier };
+  return function (m) { return affNote(m, profil, outils); };
+}
+
 // ---------------- La liste refaite, en tête des résultats ('' tant que rien ne « parle ») ----------------
 function cmrBlocResultats(etat) {
   var oui = cmrMesAvis(etat, 'oui');
@@ -165,7 +183,10 @@ function cmrBlocResultats(etat) {
   _cmrChargerMobilites();
   var options = _cmrOptions(etat, oui);
   options.max = Infinity;            // au complet : d'autres métiers prennent la place de ceux qui passent plus bas
+  // Consigne 1171 : les métiers se comparent sur leurs compétences officielles (chargées dès l'entrée dans le module).
+  options.competences = typeof COMPETENCES_ROME !== 'undefined' ? COMPETENCES_ROME : null;
   options.apres = cmlMatiereEtrangere(etat.choix, oui);   // consigne 1156 : la matière choisie passe devant
+  options.note = cmrNoteur(etat.choix, oui, cmrMesAvis(etat, 'non'));              // consigne 1174 : la note de pertinence range la liste
   var r = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), options);
   // Les priorités désignées par la personne rangent aussi cette liste (consigne 1116 : « partout où elle est lue »).
   var classes = cmlTrierParPriorites(r.liste, cmlPriorites(etat.choix), function (x) { return _cmrIdsRetrouves(x.m, etat); }, function (x) { return x.m; });
@@ -203,6 +224,14 @@ function cmrBlocResultats(etat) {
     h += '<div class="metier-groupe"><h3 class="metier-groupe-titre">Ceux-ci passent plus bas <span class="metier-groupe-nb">' + d.derriere.length + '</span></h3>' +
       '<p class="metier-groupe-aide">Ils demandent ce qui vous attire moins. Ils sont toujours là, si vous voulez les regarder.</p>' +
       _cmrGrille(d.derriere.map(function (x) { return _cmrCarte(x.m, etat, { mention: 'Il demande aussi : ' + x.moins.map(function (a) { return cmvE(cmvMinuscule1(_cmrGesteLibelle(a))); }).join(' ; ') + '.' }); })) + '</div>';
+  }
+  // Consigne 1173 : les métiers peu demandés qui correspondent bien, à part et repliés (jamais mêlés aux autres).
+  if (options.note) {
+    var montre = cmlMatieresMontrees(etat.choix, oui);
+    var rares = cmrRefaire(baseMetiers, _cmrCandidatsDe(etat), oui, cmrMesAvis(etat, 'non'), Object.assign({}, options, {
+      exclure: function (m) { return !cmlPeuOffres(m, cmvExerceDeja) || _cmrEcarte(m) || cmlMatiereAbsente(m, montre) || options.difficile(m) || gmChefNonExerce(m.nom, m.rome, gmParcours()); },
+      max: CMR_MAX_RARES })).liste.filter(function (x) { return options.note(x.m) >= CMR_NOTE_MINI; });
+    h += cmvBlocPeuOffres(rares, etat, 'avis-rares', function (x) { return _cmrCarte(x.m, etat, { mention: mention(x) }); }, 'metier-cartes-grille');
   }
   if (r.difficiles.length) {
     h += '<div class="metier-groupe"><h3 class="metier-groupe-titre">' + CMV_TITRE_DIFFICILES + ' <span class="metier-groupe-nb">' + r.difficiles.length + '</span></h3><p class="metier-groupe-aide">' + CMV_AIDE_DIFFICILES + '</p>' +

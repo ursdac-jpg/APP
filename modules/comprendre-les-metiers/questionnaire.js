@@ -277,6 +277,8 @@ function cmvCadreAPartHTML(titre, aide, nb, ouvert, attrBouton, contenu) {
     (ouvert ? (nb > 1 ? 'Masquer ces métiers' : 'Masquer ce métier') : (nb > 1 ? 'Montrer ces ' + cmvNombre(nb) + ' métiers' : 'Montrer ce métier')) + '</button>' + (ouvert ? contenu() : '') + '</div>';
 }
 var CMV_AIDE_PEU_OFFRES = 'Moins de 100 offres en France sur trois mois chez France Travail. Ces métiers restent possibles : certains recrutent par concours, sur audition, de bouche à oreille ou à son compte. Parlez-en avec une personne du métier avant de vous lancer.';
+var CMV_TITRE_MOINS = 'Moins proches de ce que vous avez choisi';
+var CMV_AIDE_MOINS = 'Ils reprennent vos choix, mais de plus loin. Ils sont toujours là, si vous voulez les regarder.';
 var CMV_TITRE_DIFFICILES = 'Ils peuvent demander ce qui est difficile pour vous';
 var CMV_AIDE_DIFFICILES = 'Ils sont toujours là, si vous voulez les regarder. Selon l’entreprise, ce n’est pas toujours le cas : une personne du métier peut vous le dire.';
 function cmvBlocAPart(titre, aide, liste, etat, cle, rendreUn, grille) {

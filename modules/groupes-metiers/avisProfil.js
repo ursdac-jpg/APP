@@ -26,9 +26,28 @@ function avpRange() {
 function avpRanger(noms, exerces, continuer) {
   var r = avpRange(), garde = continuer || [];
   if (!r && !garde.length) { return noms; }
+  // Consigne 1174 : quand ses données sont là, la note de pertinence range : ce qui parle et ce que la personne veut reprendre d'abord.
+  var note = avpNoteur(garde);
+  if (note) { return cmrClasserProfil(noms, note, (r ? r.oui : []).concat(garde.length ? garde : exerces || []), 0, 0).noms; }
   _cmrChargerMobilites();
   return cmrRanger(noms, garde.concat(r ? r.oui : []), r ? r.non : [],
     { fiche: metierParNom, exerces: garde.length ? garde : exerces, mobilites: typeof MOBILITES_ROME !== 'undefined' ? MOBILITES_ROME : {} });
+}
+// La note de pertinence des métiers de « Votre profil » (consigne 1174) : les métiers exercés (ou seulement ceux à reprendre), visés ou
+// qui parlent servent de repères, et leurs gestes, supports et lieux comptent comme des choix. null tant qu'il n'y a rien à comparer.
+function avpNoteur(continuer) {
+  if (typeof cmrNoteur !== 'function' || typeof _cmNomsExerces !== 'function') { return null; }
+  var r = avpRange(), garde = continuer || [];
+  var noms = (garde.length ? garde : _cmNomsExerces()).concat(dossier.metierCible ? [dossier.metierCible] : [], r ? r.oui : []);
+  var fiches = noms.filter(function (n, i) { return noms.indexOf(n) === i; }).map(metierParNom).filter(Boolean);
+  var union = function (c) {
+    var l = fiches.reduce(function (t, f) { return t.concat(f[c] || []); }, (dossier[c] || []).slice());
+    return l.filter(function (x, i) { return l.indexOf(x) === i; });
+  };
+  var choix = { actions: union('actions'), activites: union('activites'), environnement: union('environnement') };
+  if (!fiches.length && choix.actions.length + choix.activites.length + choix.environnement.length < 3) { return null; }
+  var note = cmrNoteur(choix, fiches, r ? r.non.map(metierParNom).filter(Boolean) : []);
+  return note ? function (nom) { var f = metierParNom(nom); return f ? note(f) : 0.5; } : null;
 }
 // [ { nom, de } ] ; presents = les noms déjà dans la page, garder(nom) = ce que la page accepte encore de proposer.
 function avpAjoutes(presents, garder, continuer) {

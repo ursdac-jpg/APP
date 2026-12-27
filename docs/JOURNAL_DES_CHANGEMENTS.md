@@ -14,6 +14,7 @@
 4. `npm test` (le test des nouveautés contrôle les routes et les tirets longs), puis envoi sur GitHub à la demande de Denis.
 
 ## Journal
+2026-12-27 | Métiers | « Explorer les métiers » et « Votre profil » : une note de pertinence range les métiers ; ceux qui correspondent moins sont repliés à part ; les métiers peu demandés proches sont proposés à part après « Ça me parle ». | fait le 2026-12-27
 2026-12-27 | Métiers | 61 métiers sans diplôme scolaire obligatoire (permis, agrément, certificat ou formation) : rangés comme tels, avec ce qu’il faut écrit sur la carte, au lieu de « niveau non précisé ». | à condenser
 2026-12-27 | Métiers | « Explorer les métiers » : les premières cartes à aimer ou écarter ne sont plus des postes de chef ou de directeur ; ils restent dans les listes. | à condenser
 2026-12-27 | Métiers | Cascadeur et bagagiste : affichés « Sans diplôme », comme le dit le texte officiel ; le cascadeur reste signalé « longue pratique ». | à condenser
@@ -1176,3 +1177,4 @@
 2026-12-27 | Explorer les métiers | La liste des métiers proches de ceux qui vous parlent est complétée avec des métiers à votre portée (les métiers à longues études et les postes de chef n’y prennent plus de places). | à condenser
 2026-12-27 | Explorer les métiers | Parmi les métiers proches, ceux qui ne reprennent aucun de vos choix ne sont plus proposés ; « Éducateur en locomotion » est rangé avec les métiers à études plus longues. | à condenser
 2026-12-27 | Explorer les métiers | Huit niveaux de diplôme relevés après contrôle du texte officiel de tous les métiers (chef des ventes, architecte naval, œnologue, inspecteur du travail...). | à condenser
+2026-12-27 | Explorer les métiers | Les métiers proches sont comparés sur les compétences officielles de chaque métier : moins de métiers sans rapport réel. | à condenser

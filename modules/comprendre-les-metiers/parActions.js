@@ -76,8 +76,19 @@ function _cmaListeMetiers(etat) {
   var liste = cmlAppliquerEvites(pmcAjusterListeConditions(_cmaMemo.liste, etat.choix.faciles, etat.choix.conditions, function (m) { return (typeof CONDITIONS_ROME !== 'undefined' && CONDITIONS_ROME.parCode[m.rome]) || []; }, PMC_REGLAGES.unite * cmlPlafondChoix(_cmaNombreChoix(etat)) / 100), _cmaEvites(etat));
   // Un métier écarté par la personne n'est plus proposé, ni ici ni dans « Ma synthèse » (consigne 1086).
   liste = typeof gmSansEcartes === 'function' ? gmSansEcartes(liste, function (m) { return m.nom; }) : liste;
+  // Consigne 1174 : la note de pertinence départage et met à la fin ce qui correspond mal (résultats, synthèse).
+  liste = _cmaClasser(etat, liste).liste;
   // Consigne 1116 : les priorités désignées par la personne rangent la liste partout où elle est lue (résultats, synthèse).
   return cmlTrierParPriorites(liste, cmlPriorites(etat.choix), _cmaCommunes, function (m) { return m; });
+}
+
+var _cmaNoteMemo = { cle: '', res: null };
+function _cmaClasser(etat, liste) {
+  var note = typeof cmrNoteur === 'function' ? cmrNoteur(etat.choix, [], []) : null;
+  if (!note) { return { liste: liste, moins: [] }; }
+  var cle = JSON.stringify([etat.choix.actions, etat.choix.activites, etat.choix.environnement, gmNiveauCourant(), liste.map(function (m) { return m.nom + ':' + m.score; })]);
+  if (_cmaNoteMemo.cle !== cle) { _cmaNoteMemo = { cle: cle, res: cmrClasserChoix(liste, note, CMR_NOTE_CHOIX, 6, function (m) { return !cmlPeuOffres(m, cmvExerceDeja); }) }; }
+  return _cmaNoteMemo.res;
 }
 
 // Le fil des cinq pages (consignes 479 et 502) : n = la page en cours (1 à 5), 6 = résultats (tout est fait). Une page déjà faite se rouvre d'un clic.
@@ -472,10 +483,14 @@ cmvEnregistrerVue('resultats2', {
     var sep = cmlMettreAPart(liste, function (m) { return { nom: m.nom, rome: m.rome, difficile: cmaConditionsDemandees(m, etat.choix.conditions).length > 0 }; }, cmvExerceDeja);
     var aPart = function () {
       var carte = function (m) { return _cmaCarte(m, etat, N, false); };
-      return cmvBlocAPart(CMV_TITRE_DIFFICILES, CMV_AIDE_DIFFICILES, sep.difficiles, etat, 'envies-dif', carte, 'metier-cartes-grille') +
+      return cmvBlocAPart(CMV_TITRE_MOINS, CMV_AIDE_MOINS, moinsProches, etat, 'envies-moins', carte, 'metier-cartes-grille') +
+        cmvBlocAPart(CMV_TITRE_DIFFICILES, CMV_AIDE_DIFFICILES, sep.difficiles, etat, 'envies-dif', carte, 'metier-cartes-grille') +
         cmvBlocPeuOffres(sep.rares, etat, 'envies-rares', carte, 'metier-cartes-grille');
     };
-    var principaux = sep.principaux;
+    // Consigne 1174 : ce qui correspond moins à vos choix est rangé à part (rien n'est retiré).
+    var faibles = _cmaClasser(etat, sep.principaux).moins;
+    var principaux = sep.principaux.filter(function (m) { return faibles.indexOf(m.nom) === -1; });
+    var moinsProches = sep.principaux.filter(function (m) { return faibles.indexOf(m.nom) !== -1; });
     var pcts = principaux.map(function (m) { return Math.max(0, Math.min(100, Math.round(m.score || 0))); });
     // Consigne 1116 : choix très variés = pas de « première proposition », la personne désigne ce qui compte le plus.
     var varies = cmlEntree2ChoixVaries(_cmaChoixPourMoteur(etat));

@@ -152,3 +152,19 @@ test('consigne 1167 : un métier qui ne reprend aucun choix est reconnu comme te
   assert.strictEqual(R.cmrSansAucunChoix({ actions: [], activites: [], signatureRome: { activites: ['instruments_objets_art'] } }, choix), false, 'la signature officielle compte');
   assert.strictEqual(R.cmrSansAucunChoix({ actions: ['former'] }, { actions: [], activites: [] }), false, 'rien de choisi : personne n’est écarté');
 });
+
+test('consigne 1171 : « Explorer les métiers » compare les compétences officielles ; sans elles, rien ne change', () => {
+  const { COMPETENCES_ROME } = require('../data/competencesRome.js');
+  const couturier = fiche('Couturier'), menuisier = fiche('Menuisier');
+  // Des gestes cochés en commun (fabriquer, découper, des machines) ne suffisent plus à rapprocher le bois du tissu.
+  const avant = R.cmrRessemble(couturier, menuisier, MOBILITES_ROME), apres = R.cmrRessemble(couturier, menuisier, MOBILITES_ROME, COMPETENCES_ROME);
+  assert.ok(avant > 0.3 && apres < 0.3, avant + ' / ' + apres);
+  const liste = (o) => R.cmrRefaire(M.baseMetiers, [], [couturier], [], Object.assign({ max: Infinity }, opts, o)).liste.map((x) => x.m.nom);
+  assert.ok(liste().includes('Menuisier'));
+  assert.ok(!liste({ competences: COMPETENCES_ROME }).includes('Menuisier'));
+  // Un métier sans compétences écrites garde la comparaison d'avant.
+  const sansCode = Object.assign({}, menuisier, { rome: 'Z9999' });
+  assert.strictEqual(R.cmrPartCompetences(couturier, sansCode, COMPETENCES_ROME), null);
+  assert.strictEqual(R.cmrRessemble(couturier, sansCode, MOBILITES_ROME, COMPETENCES_ROME), R.cmrRessemble(couturier, sansCode, MOBILITES_ROME));
+  assert.ok(Math.abs(R.cmrPartCompetences(couturier, couturier, COMPETENCES_ROME) - 1) < 1e-9);
+});

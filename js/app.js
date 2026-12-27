@@ -11351,6 +11351,7 @@ document.addEventListener('click', function (ev) {
   else if (act === 'plus') { _cmEtat.plus[cle] = true; }
   else if (act === 'refus') { _cmRefusBasculer(el.getAttribute('data-mc-c')); }
   else if (act === 'rares') { _cmEtat.rares = !_cmEtat.rares; }
+  else if (act === 'moins') { _cmEtat.moins = !_cmEtat.moins; }
   else if (act.indexOf('chm-') === 0) {
     var actif = chmActif(dossier) || chmComplete(dossier);
     var trop = chmGeste(dossier, act, el.getAttribute('data-mc-c'));
@@ -11570,6 +11571,18 @@ var CONFIG_BLOC_METIERS = {
     var courant = function (nom) { return rares.indexOf(nom) === -1; };
     m = m.filter(courant); p = p.filter(courant);
     var blocRares = _cmRaresHTML(rares, ordre, scores);
+    // Consigne 1174 : la liste est rangée par la note de pertinence, et ce qui correspond moins passe à part. Pas pour les envies
+    // (autre direction) ni pour la liste « débutants » (rien à comparer).
+    _cmChargerNote();
+    var noteur = enEnvies || _cmSansProximite() ? null : avpNoteur(garde), moins = [];
+    if (noteur) {
+      var epingles = (garde.length ? garde : _cmNomsExerces()).concat(dossier.metiersAjoutes || [], dossier.metierCible ? [dossier.metierCible] : []);
+      var classe = cmrClasserProfil(m.concat(p), noteur, epingles, CMR_NOTE_PROFIL, 6);
+      moins = classe.moins;
+      var retenus = classe.noms.filter(function (nom) { return moins.indexOf(nom) === -1; });
+      var nbProches = Math.min(m.length, retenus.length);
+      m = retenus.slice(0, nbProches); p = retenus.slice(nbProches);
+    }
     // Consigne 1110 : les situations concrètes. Les métiers qui les demandent passent devant, sans en ajouter ni en retirer.
     var situations = _cmSituations(m, p);
     m = situations.m; p = situations.p;
@@ -11587,14 +11600,14 @@ var CONFIG_BLOC_METIERS = {
       return intro + gmBlocNiveauHTML() + situations.bloc + _cmRefusBlocHTML() + avisPeu(m.length + p.length) + avpEnteteHTML() +
         _cmGroupeHTML(enEnvies ? 'Proches de vos envies' : 'Proches de votre profil', enEnvies ? 'Ces métiers ressemblent à ce qui vous attire.' : 'Ces métiers ressemblent à ce que vous avez indiqué.', m, ordre, scores, 'p') +
         (p.length || (!aPart.length && !rares.length) ? _cmGroupeHTML('D’autres métiers à regarder', 'Ils ressemblent un peu moins à ce que vous avez indiqué.', p, ordre, scores, 'm') : '') +
-        ajouts + blocRares + autresSecteur + _cmAPartHTML(ordre.length, scores) + gmLoisirsHTML() + gmRencontrerHTML() + gmBlocEcartesHTML() + avpBarreHTML();
+        ajouts + _cmMoinsHTML(moins, ordre, scores) + blocRares + autresSecteur + _cmAPartHTML(ordre.length, scores) + gmLoisirsHTML() + gmRencontrerHTML() + gmBlocEcartesHTML() + avpBarreHTML();
     }
     var elements = avpRanger(m.concat(p), exerces, garde).map(function (nom) { return { nom: nom, index: ordre.indexOf(nom) }; });
     var lire = function (x) { var f = metierParNom(x.nom); return { nom: x.nom, code: f && f.rome, niveau: f ? niveauAccesMetier(f) : null }; };
     return intro + gmBlocNiveauHTML() + situations.bloc + _cmRefusBlocHTML() + avisPeu(elements.length) + avpEnteteHTML() + gmGroupesHTML('projet', elements, lire, niveau, function (x, note) {
       var f = metierParNom(x.nom);
       return carteMetierResumeHTML(x.nom, 'metiers', x.index, (f && scores[f.nom]) || null, note || _cmMention(x.nom));
-    }) + ajouts + blocRares + autresSecteur + _cmAPartHTML(ordre.length, scores) + gmLoisirsHTML() + gmRencontrerHTML() + gmBlocEcartesHTML() + avpBarreHTML();
+    }) + ajouts + _cmMoinsHTML(moins, ordre, scores) + blocRares + autresSecteur + _cmAPartHTML(ordre.length, scores) + gmLoisirsHTML() + gmRencontrerHTML() + gmBlocEcartesHTML() + avpBarreHTML();
   },
   resumeOnSuppression: function (idx) {
     var nbM = metiersRecommandes().length, nbP = pistesRecommandees().length;
@@ -14329,6 +14342,17 @@ function _cmAttendreRepertoire() {
     if (pageActuelle === 'revelation') { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); }
   });
 }
+// Consigne 1174 : les données de la note de pertinence (domaines et compétences) arrivent à la demande ; la page se redessine alors.
+var _cmNoteDemandee = false;
+function _cmChargerNote() {
+  if (_cmNoteDemandee || (typeof DOMAINES_METIERS !== 'undefined' && typeof COMPETENCES_ROME !== 'undefined') || typeof _chargerScriptUneFois !== 'function') { return; }
+  _cmNoteDemandee = true;
+  var redessiner = function (ok) {
+    if (ok && typeof DOMAINES_METIERS !== 'undefined' && pageActuelle === 'revelation') { var y = window.scrollY; pageRevelation(true); window.scrollTo(0, y); }
+  };
+  _chargerScriptUneFois('data/competencesRome.js', redessiner);
+  _chargerScriptUneFois('data/domainesMetiers.js', redessiner);
+}
 // Vraiment rien à comparer : ni choix, ni expérience, ni compétence de CV. Sinon la liste « débutants », tirée au sort, ne doit pas remplacer ce que la personne a saisi.
 function _cmRienDuTout() {
   return rienEteChoisi() && !(dossier.experiences || []).some(function (e) { return e && e.poste; }) && !(dossier.competencesCV || []).length;
@@ -14467,6 +14491,17 @@ function _cmMetiersRares(noms) {
   if (typeof cmlMettreAPart !== 'function') { return []; }
   var gardes = _cmNomsExerces().concat(dossier.metiersAjoutes || [], dossier.metierCible || []);
   return cmlMettreAPart(noms, function (nom) { var f = metierParNom(nom); return { nom: nom, rome: f && f.rome, noteSansFiche: !f || f.noteSansFiche }; }, function (nom) { return gardes.indexOf(nom) !== -1; }).rares;
+}
+// Consigne 1174 : les métiers qui correspondent moins au parcours, repliés ; rien n'est retiré.
+function _cmMoinsHTML(noms, ordre, scores) {
+  if (!noms.length) { return ''; }
+  var ouvert = !!_cmEtat.moins;
+  return cmvCadreAPartHTML('Moins proches de votre parcours', 'Ils ressemblent de plus loin à ce que vous avez indiqué. Ils sont toujours là, si vous voulez les regarder.', noms.length, ouvert, 'data-mc-act="moins"', function () {
+    return '<div class="metier-cartes-grille" style="margin-top:.8rem">' + noms.map(function (nom) {
+      var f = metierParNom(nom);
+      return carteMetierResumeHTML(nom, 'metiers', ordre.indexOf(nom), (f && scores[f.nom]) || null, _cmMention(nom));
+    }).join('') + '</div>';
+  });
 }
 function _cmRaresHTML(noms, ordre, scores) {
   if (!noms.length) { return ''; }
